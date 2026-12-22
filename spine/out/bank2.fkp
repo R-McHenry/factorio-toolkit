@@ -1,0 +1,71 @@
+fkp 3 bank
+inst c1 module origin 10,36 rot 0 box 0,1,6,6
+inst c1/a module origin 11,39 rot 0 box -1,-1,0,0
+inst c1/a/m literal origin 11,39 rot 0
+inst c1/b module origin 16,39 rot 0 box -1,-1,0,0
+inst c1/b/m literal origin 16,39 rot 0
+inst c1/h literal origin 10,36 rot 0
+inst c2 module origin 3,36 rot 0 box 0,1,6,6
+inst c2/a module origin 4,39 rot 0 box -1,-1,0,0
+inst c2/a/m literal origin 4,39 rot 0
+inst c2/b module origin 9,39 rot 0 box -1,-1,0,0
+inst c2/b/m literal origin 9,39 rot 0
+inst c2/h literal origin 3,36 rot 0
+inst p4 module origin 17,36 rot 0 box 0,1,6,6
+inst p4/a module origin 18,39 rot 0 box -1,-1,0,0
+inst p4/a/m literal origin 18,39 rot 0
+inst p4/b module origin 23,39 rot 0 box -1,-1,0,0
+inst p4/b/m literal origin 23,39 rot 0
+inst p4/h literal origin 17,36 rot 0
+inst stone module origin 0,0 rot 0 box 66,4,66,5
+inst stone/h literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +stands/p6_40 +stands/p13_40
+w 0 copper +stands/p6_40 +stands/p-2_40
+w 0 copper +stands/p13_40 +stands/p20_40
+w 0 copper +stands/p20_40 +stands/p22_33
+w 0 copper +stands/p20_40 +stands/p27_40
+w 0 copper +stands/p62_14 +stands/p64_7
+w 0 copper +stands/p64_7 +stands/p64_-1
+e +stands/p6_40 medium-electric-pole 6,40
+e +stands/p13_40 medium-electric-pole 13,40
+e +stands/p20_40 medium-electric-pole 20,40
+e +stands/p22_33 medium-electric-pole 22,33
+e +stands/p27_40 medium-electric-pole 27,40
+e +stands/p62_14 medium-electric-pole 62,14
+e +stands/p64_7 medium-electric-pole 64,7
+e +stands/p64_-1 medium-electric-pole 64,-1
+e +stands/p-2_40 medium-electric-pole -2,40
+e c1/a/m/m stone-furnace 11,39 recipe=copper-plate fuel=coal
+e c1/b/m/m stone-furnace 16,39 recipe=copper-plate fuel=coal
+e c1/h/7 underground-belt 13,39 S ug=in
+e c1/h/8 underground-belt 13,42 S ug=out
+e c1/h/ca inserter 10,40 S
+e c1/h/cb inserter 16,40 S
+e c1/h/fa long-handed-inserter 11,37
+e c1/h/fb long-handed-inserter 15,37
+e c1/h/oa inserter 12,39 W
+e c1/h/ob inserter 14,39 E
+e c2/a/m/m stone-furnace 4,39 recipe=copper-plate fuel=coal
+e c2/b/m/m stone-furnace 9,39 recipe=copper-plate fuel=coal
+e c2/h/7 underground-belt 6,39 S ug=in
+e c2/h/8 underground-belt 6,42 S ug=out
+e c2/h/ca inserter 3,40 S
+e c2/h/cb inserter 9,40 S
+e c2/h/fa long-handed-inserter 4,37
+e c2/h/fb long-handed-inserter 8,37
+e c2/h/oa inserter 5,39 W
+e c2/h/ob inserter 7,39 E
+e p4/a/m/m stone-furnace 18,39 recipe=iron-plate fuel=coal
+e p4/b/m/m stone-furnace 23,39 recipe=iron-plate fuel=coal
+e p4/h/7 underground-belt 20,39 S ug=in
+e p4/h/8 underground-belt 20,42 S ug=out
+e p4/h/ca inserter 17,40 S
+e p4/h/cb inserter 23,40 S
+e p4/h/fa inserter 18,37
+e p4/h/fb inserter 22,37
+e p4/h/oa inserter 19,39 W
+e p4/h/ob inserter 21,39 E
+e stone/h/chest storage-chest 66,5
+e stone/h/pick inserter 66,4 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"stone","type":"item"}}'

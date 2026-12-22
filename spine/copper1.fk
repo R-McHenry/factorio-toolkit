@@ -1,0 +1,12 @@
+# The west copper patch: rows of drills running east into trunk row 35.
+import OreCell from "field.fk"
+import Lane from "lanes.fk"
+
+r1 = Stack<cell=OreCell, item=copper-ore, n=3> @(-56, 27)
+r2 = Stack<cell=OreCell, item=copper-ore, n=3> @(-54, 34)
+down = Stack<cell=Lane, item=copper-ore, n=6> @(-32, 28, rot 1)
+run = Stack<cell=Lane, item=copper-ore, n=78> @(-28, 35)
+port ore: out copper-ore @(50, 35, e)
+net a: r1[-1].o -> down[0].i
+net b: down[-1].o, r2[-1].o -> run[0].i
+net c: run[-1].o -> ore

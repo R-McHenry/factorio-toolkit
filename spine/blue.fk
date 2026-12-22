@@ -1,0 +1,27 @@
+# Blue science (second east rib): engines at the spine end, the packs in a row beyond them; gears and pipes
+# made here. The packs come back along the rib's top row and pass under the spine to the labs' loop.
+import Assembler from "machines.fk"
+import Twin from "twin.fk"
+param n = 8
+param e = 7
+param m = assembling-machine-2
+
+eng = Stack<cell=Twin, recipe=engine-unit, a=steel-plate, b=iron-gear-wheel, c=pipe, m=$m, n=$e, along=na_o> @(156, 193)
+row = Stack<cell=Twin, recipe=chemical-science-pack, a=engine-unit, b=sulfur, c=advanced-circuit, m=$m, n=$n, along=na_o> @(188, 193)
+g = Assembler<entity=$m, recipe=iron-gear-wheel> @(147, 196)
+p1 = Assembler<entity=$m, recipe=pipe> @(147, 200)
+p2 = Assembler<entity=$m, recipe=pipe> @(147, 204)
+port fe: in iron-plate @(141, 194, w) rate=4/s
+port st: in steel-plate @(141, 199, w) rate=1/s
+port rc: in advanced-circuit @(141, 201, w) rate=1.5/s
+port su: in sulfur @(141, 206, w) rate=0.5/s
+port packs: out chemical-science-pack @(141, 208, w) rate=1/s
+net fe: fe -> g.feed, p1.feed, p2.feed
+net g: g.take -> eng[0].nb_i, eng[0].sb_i
+net pn: p1.take -> eng[0].nc_i
+net ps: p2.take -> eng[0].sc_i
+net st: st -> eng[0].na_i, eng[0].sa_i
+net en: eng[0].p_o -> row[0].na_i, row[0].sa_i
+net su: su -> row[0].nb_i, row[0].sb_i
+net rc: rc -> row[0].nc_i, row[0].sc_i
+net packs: row[0].p_o -> packs

@@ -1,0 +1,3 @@
+# copper ore off the trunk (row 35) for the starter's ovens
+pick: inserter 28,34 S
+chest: storage-chest 28,33

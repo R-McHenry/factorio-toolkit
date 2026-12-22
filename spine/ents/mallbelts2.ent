@@ -1,0 +1,43 @@
+# written by make_mall.py: the lines of the later parts: brick (row 153), steel (162), stone (163)
+$belt 88,153 W
+$belt 89,153 W
+$belt 90,153 W
+$belt 91,153 W
+$belt 92,153 W
+$belt 83,162 W
+$belt 84,162 W
+$belt 85,162 W
+$belt 86,162 W
+$belt 87,162 W
+$belt 88,162 W
+$belt 89,162 W
+$belt 90,162 W
+$belt 91,162 W
+$belt 92,162 W
+$belt 82,162 N
+$belt 82,161 N
+underground-belt 82,160 N ug=in
+underground-belt 82,158 N ug=out
+$belt 82,157 N
+$belt 82,156 N
+$belt 82,155 N
+$belt 81,163 W
+$belt 82,163 W
+$belt 83,163 W
+$belt 84,163 W
+$belt 85,163 W
+$belt 86,163 W
+$belt 87,163 W
+$belt 88,163 W
+$belt 89,163 W
+$belt 90,163 W
+$belt 91,163 W
+$belt 92,163 W
+$belt 80,163 N
+$belt 80,162 N
+$belt 80,161 N
+underground-belt 80,160 N ug=in
+underground-belt 80,158 N ug=out
+$belt 80,157 N
+$belt 80,156 N
+$belt 80,155 N

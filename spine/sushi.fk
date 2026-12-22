@@ -1,0 +1,38 @@
+# Pieces round a sushi loop: one endless belt of many items. Every hand that puts an item on the loop is
+# wired to one tile that counts the whole loop and stops while the loop holds `limit` of its item.
+import Assembler from "machines.fk"
+
+# The counting tile.
+module Reader<belt = transport-belt> box (0, 0) (0, 0) {
+  r = Literal<file="ents/reader.ent", belt=$belt> @(0, 0)
+  set b: circuit_read_hand_contents = true
+  set b: circuit_contents_read_mode = 2
+  port count: wire b.circuit
+}
+
+# A hand that puts one item on the loop, picking from its north (turn it with rot).
+module Onto<item, limit, hand = inserter> box (0, 0) (0, 0) {
+  l = Literal<file="ents/hand.ent", hand=$hand> @(0, 0)
+  set h: use_filters = true
+  set h: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h: circuit_enabled = true
+  set h: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  port gate: wire h.circuit
+}
+
+# An intermediate made inside the loop, taken from its top run and given to its bottom run.
+module Inner<recipe, limit, m = assembling-machine-1, hand = inserter> box (-1, -2) (1, 2) {
+  l = Literal<file="ents/inner.ent", hand=$hand> @(0, 0)
+  a = Assembler<entity=$m, recipe=$recipe> @(0, 0)
+  set out: circuit_enabled = true
+  set out: circuit_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
+  port gate: wire out.circuit
+}
+
+# A product made outside the loop while the logistic network holds fewer than `limit`.
+module Make<recipe, limit, m = assembling-machine-1, hand = inserter> box (-1, -5) (1, -1) {
+  l = Literal<file="ents/make.ent", hand=$hand> @(0, 0)
+  a = Assembler<entity=$m, recipe=$recipe> @(0, -3)
+  set out: connect_to_logistic_network = true
+  set out: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
+}

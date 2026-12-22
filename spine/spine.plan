@@ -1,0 +1,71 @@
+# Spine: the whole run, from the kit to the solar system edge.
+from start
+
+# The kit's reactor on the lake, and robot-fed hubs round its roboport until belts take over.
+paste out/plant.fkp @0,0 ghosts
+[ at 6m      # the reactor is warm: the roboports out to the patches
+  paste out/chain1.fkp @0,0 ghosts
+]
+[ paste out/starter1.fkp @0,0 ghosts
+  paste out/ovens.fkp @0,0 ghosts
+  when made stone-furnace >= 10
+  decon 23,24,25,29
+  paste out/starter_gear.fkp @0,0 ghosts
+  when made iron-gear-wheel >= 36
+  decon 23,0,25,5
+  lab: paste out/starter_lab.fkp @0,0 ghosts
+  when made lab >= 1
+  decon 23,17,25,22
+  paste out/starter_red.fkp @0,0 ghosts
+  research automation electric-mining-drill
+  when research automation
+  decon -4,-2,1,0
+  paste out/starter_am1.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 1
+  wheels: paste out/starter_gear.fkp @0,0 ghosts      # the first assembler made goes back to wheels
+  when built wheels
+  paste out/starter_drill.fkp @0,0 ghosts
+  paste out/starter_red.fkp @0,0 ghosts
+  when research electric-mining-drill
+  first: paste out/bank1.fkp @0,0 ghosts                # its coal drill before the ore
+  when built first
+  field: paste out/iron1a.fkp @0,0 ghosts
+  when built field
+  paste out/starter_belt.fkp @0,0 ghosts
+  bank: paste out/bank2.fkp @0,0 ghosts
+  copper: paste out/copper1a.fkp @0,0 ghosts
+  when built copper and built bank
+  decon 23,-11,24,-7                    # the ovens: the bank smelts now
+  decon 25,-7,29,-6
+  decon 24,-5,25,-1
+  decon 19,-6,23,-5
+  paste out/starter.fkp @0,0 ghosts
+  ore: paste out/iron1b.fkp @0,0 ghosts
+  when built ore
+  chain2: paste out/chain2.fkp @0,0 ghosts
+  stone: paste out/stone1.fkp @0,0 ghosts
+  coal: paste out/coal1a.fkp @0,0 ghosts
+  when built coal
+  fe1: paste out/fe1.fkp @0,0 ghosts
+  paste out/chain3.fkp @0,0 ghosts
+  when built fe1
+  s0: paste out/spine_a0.fkp @0,0 ghosts
+  paste out/kiosk.fkp @0,0 ghosts
+  when built s0
+  cu1: paste out/cu1.fkp @0,0 ghosts
+  when built cu1
+  gc: paste out/circuits.fkp @0,0 ghosts
+  s1: paste out/spine_a1.fkp @0,0 ghosts
+  when built gc and built s1
+  decon -4,-2,1,0                       # red science's chest goes to the mall
+  mall: paste out/mall1.fkp @0,0 ghosts
+]
+[ game --file spider.lua go 38,62       # wood for poles: a stand of trees beside the coal patch
+  at 7m
+  game --file spider.lua clear x=38 y=72 radius=12
+  at 10m
+  game --file spider.lua trash wood unrequested=yes
+  game --file spider.lua go 38,46
+]
+on keep repeat 1m when alert no-research and built copper do research logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe
+end 150m

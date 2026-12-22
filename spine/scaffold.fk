@@ -1,0 +1,30 @@
+# The starter's pieces: robot-fed, taken out once the bus factory stands. A hub is one requester chest
+# with up to four arms round it, one a side (rot 0 to 3).
+import Assembler, Furnace, Chest, Lab from "machines.fk"
+
+# The hub's chest; `asks` is its request filters (asks.py writes them).
+module Ask<asks> box (0, 0) (0, 0) {
+  h = Literal<file="ents/ask.ent"> @(0, 0)
+  set req: request_filters = {sections: [{index: 1, filters: $asks}]}
+}
+
+# An assembler fed from the hub, its product put in a chest while the network holds fewer than `limit`.
+module Arm<recipe, limit, entity = assembling-machine-1, chest = passive-provider-chest, hand = inserter> box (1, -1) (6, 1) {
+  h = Literal<file="ents/arm.ent", hand=$hand> @(0, 0)
+  m = Assembler<entity=$entity, recipe=$recipe> @(3, 0)
+  c = Chest<entity=$chest> @(6, 0)
+  set out: connect_to_logistic_network = true
+  set out: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
+}
+
+# A stone furnace fed ore and coal from the hub.
+module Oven<recipe, chest = storage-chest> box (1, -1) (5, 0) {
+  h = Literal<file="ents/oven.ent"> @(0, 0)
+  f = Furnace<recipe=$recipe, fuel=coal> @(3, 0)
+  c = Chest<entity=$chest> @(5, 0)
+}
+
+module LabArm box (1, -1) (4, 1) {
+  h = Literal<file="ents/labarm.ent"> @(0, 0)
+  m = Lab @(3, 0)
+}

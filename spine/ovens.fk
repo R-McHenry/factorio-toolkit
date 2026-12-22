@@ -1,0 +1,7 @@
+# The starter's ovens: four stone furnaces round one requester chest, until the bank's furnaces run.
+import Ask, Oven from "scaffold.fk"
+ore = Ask<asks=[{index: 1, name: iron-ore, quality: normal, comparator: "=", count: 40}, {index: 2, name: coal, quality: normal, comparator: "=", count: 5}, {index: 3, name: copper-ore, quality: normal, comparator: "=", count: 20}]> @(24, -6)
+o1 = Oven<recipe=iron-plate> @(24, -6)
+o2 = Oven<recipe=iron-plate> @(24, -6, rot 1)
+o3 = Oven<recipe=iron-plate> @(24, -6, rot 2)
+o4 = Oven<recipe=iron-plate> @(24, -6, rot 3)

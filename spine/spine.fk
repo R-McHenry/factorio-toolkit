@@ -1,0 +1,14 @@
+# The spine: the groups of belts running south from the smelters, one section a slot (24 rows), each with
+# the taps and loads its two ribs use: `a` iron, copper and circuits, `b` plastic, steel, coal, stone, brick.
+# make_spine.py holds the table and writes the sections' belts.
+module Section<n> box (74, 96) (152, 470) {
+  b = Literal<file="ents/spine_$n.ent"> @(0, 0)
+}
+a0 = Section<n=a0> @(0, 0)
+b0 = Section<n=b0> @(0, 0)
+a1 = Section<n=a1> @(0, 0)
+b1 = Section<n=b1> @(0, 0)
+a2 = Section<n=a2> @(0, 0)
+b2 = Section<n=b2> @(0, 0)
+a3 = Section<n=a3> @(0, 0)
+b3 = Section<n=b3> @(0, 0)

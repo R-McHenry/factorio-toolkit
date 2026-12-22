@@ -1,0 +1,27 @@
+# Stone and coal to the east strip: the stone line along row 33 over the smelters, a brick column at its
+# end, and the coal line's end. All three leave south down the strip: coal x 136, stone 137, brick 138.
+import Lane from "lanes.fk"
+import SmeltCol from "smelt.fk"
+
+run1 = Stack<cell=Lane, item=stone, n=29> @(66, 4, rot 1)
+run2 = Stack<cell=Lane, item=stone, n=70> @(67, 33)
+col = SmeltCol<plate=stone-brick, ore=stone, n=12, on=0.1> @(141, 41)
+port stone: in stone @(66, 4, n) rate=15/s
+port coal: in coal @(124, 41, w) rate=5/s
+port coal_s: out coal @(136, 97, s) rate=3/s
+port stone_s: out stone @(137, 97, s) rate=2/s
+port brick_s: out stone-brick @(138, 97, s) rate=3/s
+net a: stone -> run1[0].i
+net b: run1[-1].o -> run2[0].i
+net c: run2[-1].o -> col.ore, stone_s
+net d: coal -> col.coal, coal_s
+net e: col.plate -> brick_s
+
+module Poles box (139, 78) (139, 94) {
+  p = Literal<file="ents/eastpoles.ent"> @(0, 0)
+}
+strip = Poles @(0, 0)
+module TrunkPoles box (104, 40) (136, 40) {
+  p = Literal<file="ents/trunkpoles.ent"> @(0, 0)
+}
+trunk = TrunkPoles @(0, 0)

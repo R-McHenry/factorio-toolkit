@@ -1,0 +1,3 @@
+# stone off the end of the patch's belt for the starter's furnace maker
+pick: inserter 66,4 N
+chest: storage-chest 66,5

@@ -1,0 +1,13 @@
+# An ore field's row: drills both sides of one belt running east, a pole's gap after every second drill.
+import Drill from "machines.fk"
+
+module OreCell<item, belt = transport-belt> box (0, -3) (6, 3) {
+  b = Literal<file="ents/orecell.ent", belt=$belt> @(0, 0)
+  n1 = Drill<item=$item> @(1, -2, rot 2)
+  n2 = Drill<item=$item> @(4, -2, rot 2)
+  s1 = Drill<item=$item> @(1, 2)
+  s2 = Drill<item=$item> @(4, 2)
+  port i: in $item @(0, 0, w)
+  port o: out $item @(6, 0, e)
+  net a: i, n1.out, n2.out, s1.out, s2.out -> o
+}

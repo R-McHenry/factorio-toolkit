@@ -1,0 +1,56 @@
+fkp 3 starter
+inst hand module origin 24,23 rot 3 box 1,-1,6,1
+inst hand/c module origin 24,17 rot 3 box 0,0,0,0
+inst hand/c/m literal origin 24,17 rot 3
+inst hand/h literal origin 24,23 rot 3
+inst hand/m module origin 24,20 rot 3 box -1,-1,1,1
+inst hand/m/m literal origin 24,20 rot 3
+cover power
+cover stands
+w 0 copper +power/p0 +power/p4
+w 0 copper +power/p0 +power/p8
+w 0 copper +power/p1 +power/p5
+w 0 copper +power/p2 +power/p9
+w 0 copper +power/p3 +power/p8
+w 0 copper +power/p4 +stands/p21_13
+w 0 copper +power/p5 +stands/p21_17
+w 0 copper +power/p6 +power/p9
+w 0 copper +power/p7 +stands/p4_3
+w 0 copper +power/p9 +stands/p8_11
+w 0 copper +stands/p4_3 +stands/p8_11
+w 0 copper +stands/p4_3 +stands/p-4_0
+w 0 copper +stands/p8_11 +stands/p10_14
+w 0 copper +stands/p10_14 +stands/p10_18
+w 0 copper +stands/p10_14 +stands/p14_14
+w 0 copper +stands/p10_18 +stands/p14_18
+w 0 copper +stands/p14_14 +stands/p14_18
+w 0 copper +stands/p14_14 +stands/p21_13
+w 0 copper +stands/p14_18 +stands/p21_17
+w 0 copper +stands/p21_13 +stands/p21_17
+w 0 copper +stands/p-4_0 +stands/p-12_-4
+w 0 copper +stands/p-12_-4 +stands/p-13_-11
+e +power/p0 medium-electric-pole 22,4 power=0
+e +power/p1 medium-electric-pole 22,25 power=0
+e +power/p2 medium-electric-pole -6,21 power=0
+e +power/p3 medium-electric-pole 21,-8 power=0
+e +power/p4 medium-electric-pole 26,9 power=0
+e +power/p5 medium-electric-pole 26,20 power=0
+e +power/p6 medium-electric-pole -5,12 power=0
+e +power/p7 medium-electric-pole 4,2 power=0
+e +power/p8 medium-electric-pole 22,-5 power=0
+e +power/p9 medium-electric-pole 0,15 power=0
+e +stands/p4_3 medium-electric-pole 4,3
+e +stands/p8_11 medium-electric-pole 8,11
+e +stands/p10_14 medium-electric-pole 10,14
+e +stands/p10_18 medium-electric-pole 10,18
+e +stands/p14_14 medium-electric-pole 14,14
+e +stands/p14_18 medium-electric-pole 14,18
+e +stands/p21_13 medium-electric-pole 21,13
+e +stands/p21_17 medium-electric-pole 21,17
+e +stands/p-4_0 medium-electric-pole -4,0
+e +stands/p-12_-4 medium-electric-pole -12,-4
+e +stands/p-13_-11 medium-electric-pole -13,-11
+e hand/c/m/m passive-provider-chest 24,17 W
+e hand/h/feed fast-inserter 24,22 S
+e hand/h/out fast-inserter 24,18 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"lab","type":"item"}}'
+e hand/m/m/m assembling-machine-1 24,20 W recipe=lab

@@ -1,0 +1,162 @@
+fkp 3 bank
+inst p1 module origin 38,36 rot 0 box 0,1,6,6
+inst p1/a module origin 39,39 rot 0 box -1,-1,0,0
+inst p1/a/m literal origin 39,39 rot 0
+inst p1/b module origin 44,39 rot 0 box -1,-1,0,0
+inst p1/b/m literal origin 44,39 rot 0
+inst p1/h literal origin 38,36 rot 0
+inst p2 module origin 31,36 rot 0 box 0,1,6,6
+inst p2/a module origin 32,39 rot 0 box -1,-1,0,0
+inst p2/a/m literal origin 32,39 rot 0
+inst p2/b module origin 37,39 rot 0 box -1,-1,0,0
+inst p2/b/m literal origin 37,39 rot 0
+inst p2/h literal origin 31,36 rot 0
+inst p3 module origin 24,36 rot 0 box 0,1,6,6
+inst p3/a module origin 25,39 rot 0 box -1,-1,0,0
+inst p3/a/m literal origin 25,39 rot 0
+inst p3/b module origin 30,39 rot 0 box -1,-1,0,0
+inst p3/b/m literal origin 30,39 rot 0
+inst p3/h literal origin 24,36 rot 0
+inst row module origin 0,0 rot 0 box 3,41,46,45
+inst row/h literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p41_40
+w 0 copper +stands/p6_40 +stands/p13_40
+w 0 copper +stands/p6_40 +stands/p-2_40
+w 0 copper +stands/p13_40 +stands/p20_40
+w 0 copper +stands/p20_40 +stands/p22_33
+w 0 copper +stands/p20_40 +stands/p27_40
+w 0 copper +stands/p27_40 +stands/p34_40
+w 0 copper +stands/p34_40 +stands/p41_40
+w 0 copper +stands/p41_40 +stands/p48_40
+w 0 copper +stands/p46_32 +stands/p48_40
+w 0 copper +stands/p48_40 +stands/p54_40
+e +power/p0 medium-electric-pole 38,42 power=0
+e +stands/p6_40 medium-electric-pole 6,40
+e +stands/p13_40 medium-electric-pole 13,40
+e +stands/p20_40 medium-electric-pole 20,40
+e +stands/p22_33 medium-electric-pole 22,33
+e +stands/p27_40 medium-electric-pole 27,40
+e +stands/p34_40 medium-electric-pole 34,40
+e +stands/p41_40 medium-electric-pole 41,40
+e +stands/p46_32 medium-electric-pole 46,32
+e +stands/p48_40 medium-electric-pole 48,40
+e +stands/p54_40 medium-electric-pole 54,40
+e +stands/p-2_40 medium-electric-pole -2,40
+e p1/a/m/m stone-furnace 39,39 recipe=iron-plate fuel=coal
+e p1/b/m/m stone-furnace 44,39 recipe=iron-plate fuel=coal
+e p1/h/7 underground-belt 41,39 S ug=in
+e p1/h/8 underground-belt 41,42 S ug=out
+e p1/h/ca inserter 38,40 S
+e p1/h/cb inserter 44,40 S
+e p1/h/fa inserter 39,37
+e p1/h/fb inserter 43,37
+e p1/h/oa inserter 40,39 W
+e p1/h/ob inserter 42,39 E
+e p2/a/m/m stone-furnace 32,39 recipe=iron-plate fuel=coal
+e p2/b/m/m stone-furnace 37,39 recipe=iron-plate fuel=coal
+e p2/h/7 underground-belt 34,39 S ug=in
+e p2/h/8 underground-belt 34,42 S ug=out
+e p2/h/ca inserter 31,40 S
+e p2/h/cb inserter 37,40 S
+e p2/h/fa inserter 32,37
+e p2/h/fb inserter 36,37
+e p2/h/oa inserter 33,39 W
+e p2/h/ob inserter 35,39 E
+e p3/a/m/m stone-furnace 25,39 recipe=iron-plate fuel=coal
+e p3/b/m/m stone-furnace 30,39 recipe=iron-plate fuel=coal
+e p3/h/7 underground-belt 27,39 S ug=in
+e p3/h/8 underground-belt 27,42 S ug=out
+e p3/h/ca inserter 24,40 S
+e p3/h/cb inserter 30,40 S
+e p3/h/fa inserter 25,37
+e p3/h/fb inserter 29,37
+e p3/h/oa inserter 26,39 W
+e p3/h/ob inserter 28,39 E
+e row/h/2 transport-belt 45,41 W
+e row/h/3 transport-belt 44,41 W
+e row/h/4 transport-belt 43,41 W
+e row/h/5 transport-belt 42,41 W
+e row/h/6 transport-belt 41,41 W
+e row/h/7 transport-belt 40,41 W
+e row/h/8 transport-belt 39,41 W
+e row/h/9 transport-belt 38,41 W
+e row/h/10 transport-belt 37,41 W
+e row/h/11 transport-belt 36,41 W
+e row/h/12 transport-belt 35,41 W
+e row/h/13 transport-belt 34,41 W
+e row/h/14 transport-belt 33,41 W
+e row/h/15 transport-belt 32,41 W
+e row/h/16 transport-belt 31,41 W
+e row/h/17 transport-belt 30,41 W
+e row/h/18 transport-belt 29,41 W
+e row/h/19 transport-belt 28,41 W
+e row/h/20 transport-belt 27,41 W
+e row/h/21 transport-belt 26,41 W
+e row/h/22 transport-belt 25,41 W
+e row/h/23 transport-belt 24,41 W
+e row/h/24 transport-belt 23,41 W
+e row/h/25 transport-belt 22,41 W
+e row/h/26 transport-belt 21,41 W
+e row/h/27 transport-belt 20,41 W
+e row/h/28 transport-belt 19,41 W
+e row/h/29 transport-belt 18,41 W
+e row/h/30 transport-belt 17,41 W
+e row/h/31 transport-belt 16,41 W
+e row/h/32 transport-belt 15,41 W
+e row/h/33 transport-belt 14,41 W
+e row/h/34 transport-belt 13,41 W
+e row/h/35 transport-belt 12,41 W
+e row/h/36 transport-belt 11,41 W
+e row/h/37 transport-belt 10,41 W
+e row/h/38 transport-belt 9,41 W
+e row/h/39 transport-belt 8,41 W
+e row/h/40 transport-belt 7,41 W
+e row/h/41 transport-belt 6,41 W
+e row/h/42 transport-belt 5,41 W
+e row/h/43 transport-belt 4,41 W
+e row/h/44 transport-belt 3,41 W
+e row/h/45 transport-belt 6,43 E
+e row/h/46 transport-belt 7,43 E
+e row/h/47 transport-belt 8,43 E
+e row/h/48 transport-belt 9,43 E
+e row/h/49 transport-belt 10,43 E
+e row/h/50 transport-belt 11,43 E
+e row/h/51 transport-belt 12,43 E
+e row/h/52 transport-belt 13,43 E
+e row/h/53 transport-belt 14,43 E
+e row/h/54 transport-belt 15,43 E
+e row/h/55 transport-belt 16,43 E
+e row/h/56 transport-belt 17,43 E
+e row/h/57 transport-belt 18,43 E
+e row/h/58 transport-belt 19,43 E
+e row/h/59 transport-belt 20,43 E
+e row/h/60 transport-belt 21,43 E
+e row/h/61 transport-belt 22,43 E
+e row/h/62 transport-belt 23,43 E
+e row/h/63 transport-belt 24,43 E
+e row/h/64 transport-belt 25,43 E
+e row/h/65 transport-belt 26,43 E
+e row/h/66 transport-belt 27,43 E
+e row/h/67 transport-belt 28,43 E
+e row/h/68 transport-belt 29,43 E
+e row/h/69 transport-belt 30,43 E
+e row/h/70 transport-belt 31,43 E
+e row/h/71 transport-belt 32,43 E
+e row/h/72 transport-belt 33,43 E
+e row/h/73 transport-belt 34,43 E
+e row/h/74 transport-belt 35,43 E
+e row/h/75 transport-belt 36,43 E
+e row/h/76 transport-belt 37,43 E
+e row/h/77 transport-belt 38,43 E
+e row/h/78 transport-belt 39,43 E
+e row/h/79 transport-belt 40,43 E
+e row/h/80 transport-belt 41,43 E
+e row/h/81 fast-inserter 42,43 W
+e row/h/82 fast-inserter 41,44
+e row/h/83 fast-inserter 40,44
+e row/h/84 storage-chest 43,43
+e row/h/85 storage-chest 41,45
+e row/h/86 storage-chest 40,45
+e row/h/drill electric-mining-drill 45,43 resource=coal

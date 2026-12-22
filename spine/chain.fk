@@ -1,0 +1,7 @@
+# The kit's roboports in a chain, each within 50 of the last, and the pole trunk that powers them.
+module Link<n> box (-32, 25) (141, 152) {
+  e = Literal<file="ents/chain$n.ent"> @(0, 0)
+}
+one = Link<n=1> @(0, 0)
+two = Link<n=2> @(0, 0)
+three = Link<n=3> @(0, 0)

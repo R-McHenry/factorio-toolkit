@@ -1,0 +1,15 @@
+# The stone patch north of the trunk: a column of drills on one belt running south to the starter's chest,
+# later to the spine.
+import OreCell from "field.fk"
+import Lane from "lanes.fk"
+
+r1 = Stack<cell=OreCell, item=stone, n=1> @(66, -12, rot 1)
+run = Stack<cell=Lane, item=stone, n=8> @(66, -4, rot 1)
+port stone: out stone @(66, 3, s)
+net a: r1[-1].o -> run[0].i
+net b: run[-1].o -> stone
+
+module Link box (53, -1) (64, 28) {
+  l = Literal<file="ents/stonelink.ent"> @(0, 0)
+}
+link = Link @(0, 0)

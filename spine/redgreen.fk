@@ -1,0 +1,45 @@
+# Red and green science (rib W3): the makers of gears, inserters and belts at the west end, their products
+# running east past a row of red and a row of green assemblers that share one pack belt to the spine.
+import Assembler from "machines.fk"
+param n = 9
+param m = assembling-machine-1
+param hand = inserter
+
+module PackPair<m, hand, belt = transport-belt> box (-1, 0) (1, 12) {
+  b = Literal<file="ents/packpair.ent", hand=$hand, belt=$belt> @(0, 0)
+  r = Assembler<entity=$m, recipe=automation-science-pack> @(0, 3)
+  g = Assembler<entity=$m, recipe=logistic-science-pack> @(0, 9)
+  port ge_i, cu_i: in iron-gear-wheel | copper-plate @(-1, 0, w)
+  port ge_o, cu_o: out iron-gear-wheel | copper-plate @(1, 0, e)
+  port gp_i, rp_i: in logistic-science-pack | automation-science-pack @(-1, 6, w)
+  port gp_o, rp_o: out logistic-science-pack | automation-science-pack @(1, 6, e)
+  port in_i, tb_i: in inserter | transport-belt @(-1, 12, w)
+  port in_o, tb_o: out inserter | transport-belt @(1, 12, e)
+  net ge: ge_i -> ge_o, r.feed
+  net cu: cu_i -> cu_o, r.feed
+  net in_: in_i -> in_o, g.feed
+  net tb: tb_i -> tb_o, g.feed
+  net rp: rp_i, r.take -> rp_o
+  net gp: gp_i, g.take -> gp_o
+}
+
+row = Stack<cell=PackPair, m=$m, hand=$hand, n=$n, along=ge_o> @(67, 189)
+ge1 = Assembler<entity=$m, recipe=iron-gear-wheel> @(58, 191)
+ge2 = Assembler<entity=$m, recipe=iron-gear-wheel> @(52, 193)
+ge3 = Assembler<entity=$m, recipe=iron-gear-wheel> @(52, 199)
+ins = Assembler<entity=$m, recipe=inserter> @(58, 199)
+blt = Assembler<entity=$m, recipe=transport-belt> @(58, 195)
+
+port fe: in iron-plate @(93, 203, e) rate=8/s
+port cu: in copper-plate @(93, 188, e) rate=2/s
+port gc: in electronic-circuit @(93, 204, e) rate=2/s
+port green, red: out logistic-science-pack | automation-science-pack @(93, 195, e)
+
+net fe: fe -> ge1.feed, ge2.feed, ge3.feed, ins.feed, blt.feed
+net gc: gc -> ins.feed
+net cu: cu -> row[0].cu_i
+net gears: ge1.take, ge2.take, ge3.take -> row[0].ge_i, ins.feed, blt.feed
+net ins_: ins.take -> row[0].in_i
+net blt_: blt.take -> row[0].tb_i
+net r: row[-1].rp_o -> red
+net g: row[-1].gp_o -> green

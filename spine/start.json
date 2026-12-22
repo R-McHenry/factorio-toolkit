@@ -1,0 +1,917 @@
+{
+ "area": [
+  2,
+  1,
+  21,
+  20
+ ],
+ "entities": [
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/10,14,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/10,18,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/12,15,solar-panel",
+   "name": "solar-panel",
+   "x": 12,
+   "y": 15
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/12,19,solar-panel",
+   "name": "solar-panel",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/14,14,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 14,
+   "y": 14
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/14,18,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 14,
+   "y": 18
+  },
+  {
+   "attrs": [
+    [
+     "automatic_targeting_parameters",
+     "{\"auto_target_with_gunner\":false,\"auto_target_without_gunner\":true}"
+    ],
+    [
+     "driver_is_main_gunner",
+     "false"
+    ],
+    [
+     "enable_logistics_while_moving",
+     "true"
+    ],
+    [
+     "grid",
+     "[{\"equipment\":{\"name\":\"fission-reactor-equipment\"},\"position\":{\"x\":0,\"y\":0}},{\"equipment\":{\"name\":\"personal-roboport-equipment\"},\"position\":{\"x\":4,\"y\":0}},{\"equipment\":{\"name\":\"personal-roboport-equipment\"},\"position\":{\"x\":6,\"y\":0}}]"
+    ],
+    [
+     "items",
+     "[{\"id\":{\"name\":\"fission-reactor-equipment\"},\"items\":{\"grid_count\":1}},{\"id\":{\"name\":\"personal-roboport-equipment\"},\"items\":{\"grid_count\":2}}]"
+    ],
+    [
+     "label",
+     "kit-spider"
+    ],
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ],
+    [
+     "selected_gun_index",
+     "1"
+    ]
+   ],
+   "d": 0,
+   "key": "?/14,4,spidertron",
+   "name": "spidertron",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/16,15,solar-panel",
+   "name": "solar-panel",
+   "x": 16,
+   "y": 15
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/16,19,solar-panel",
+   "name": "solar-panel",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/2,8,storage-chest",
+   "name": "storage-chest",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/2,9,storage-chest",
+   "name": "storage-chest",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/21,13,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/21,15,accumulator",
+   "name": "accumulator",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/21,17,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/21,19,accumulator",
+   "name": "accumulator",
+   "x": 21,
+   "y": 19
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/3,8,storage-chest",
+   "name": "storage-chest",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/3,9,storage-chest",
+   "name": "storage-chest",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/4,8,storage-chest",
+   "name": "storage-chest",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/4,9,storage-chest",
+   "name": "storage-chest",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/8,11,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/8,15,solar-panel",
+   "name": "solar-panel",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/8,19,solar-panel",
+   "name": "solar-panel",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/8,8,roboport",
+   "name": "roboport",
+   "x": 8,
+   "y": 8
+  }
+ ],
+ "nets": [],
+ "seen": {
+  "?/10,14,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/10,18,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/12,15,solar-panel": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/12,19,solar-panel": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/14,14,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/14,18,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/14,4,spidertron": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "spider_trunk",
+     "construction-robot",
+     10
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/16,15,solar-panel": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/16,19,solar-panel": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/2,8,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "transport-belt",
+     200
+    ],
+    [
+     "chest",
+     "inserter",
+     50
+    ],
+    [
+     "chest",
+     "long-handed-inserter",
+     20
+    ],
+    [
+     "chest",
+     "fast-inserter",
+     20
+    ],
+    [
+     "chest",
+     "medium-electric-pole",
+     93
+    ],
+    [
+     "chest",
+     "active-provider-chest",
+     1
+    ],
+    [
+     "chest",
+     "passive-provider-chest",
+     10
+    ],
+    [
+     "chest",
+     "storage-chest",
+     10
+    ],
+    [
+     "chest",
+     "requester-chest",
+     10
+    ],
+    [
+     "chest",
+     "roboport",
+     5
+    ],
+    [
+     "chest",
+     "nuclear-reactor",
+     1
+    ],
+    [
+     "chest",
+     "heat-pipe",
+     30
+    ],
+    [
+     "chest",
+     "heat-exchanger",
+     8
+    ],
+    [
+     "chest",
+     "steam-turbine",
+     10
+    ],
+    [
+     "chest",
+     "offshore-pump",
+     4
+    ],
+    [
+     "chest",
+     "assembling-machine-1",
+     3
+    ],
+    [
+     "chest",
+     "coal",
+     200
+    ],
+    [
+     "chest",
+     "stone",
+     200
+    ],
+    [
+     "chest",
+     "iron-ore",
+     400
+    ],
+    [
+     "chest",
+     "copper-ore",
+     400
+    ],
+    [
+     "chest",
+     "iron-plate",
+     200
+    ],
+    [
+     "chest",
+     "copper-plate",
+     200
+    ],
+    [
+     "chest",
+     "uranium-fuel-cell",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 1,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/2,9,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": 1,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/21,13,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/21,15,accumulator": {
+   "awaits": [],
+   "doing": "no_power",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/21,17,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/21,19,accumulator": {
+   "awaits": [],
+   "doing": "no_power",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/3,8,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "iron-chest",
+     1
+    ],
+    [
+     "chest",
+     "underground-belt",
+     20
+    ],
+    [
+     "chest",
+     "splitter",
+     10
+    ],
+    [
+     "chest",
+     "pipe",
+     200
+    ],
+    [
+     "chest",
+     "burner-mining-drill",
+     10
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 1,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/3,9,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": 1,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/4,8,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": 1,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/4,9,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": 1,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/8,11,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/8,15,solar-panel": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/8,19,solar-panel": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/8,8,roboport": {
+   "awaits": [],
+   "doing": "low_power",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "roboport_robot",
+     "logistic-robot",
+     50
+    ],
+    [
+     "roboport_robot",
+     "construction-robot",
+     40
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 1,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  }
+ },
+ "skipped": [
+  [
+   "spidertron-leg-5",
+   11.75,
+   1.5,
+   "not in the catalog"
+  ],
+  [
+   "spidertron-leg-1",
+   16.25,
+   1.5,
+   "not in the catalog"
+  ],
+  [
+   "spidertron-leg-6",
+   11,
+   3,
+   "not in the catalog"
+  ],
+  [
+   "spidertron-leg-2",
+   17,
+   3,
+   "not in the catalog"
+  ],
+  [
+   "spidertron-leg-7",
+   11,
+   5,
+   "not in the catalog"
+  ],
+  [
+   "spidertron-leg-3",
+   17,
+   5,
+   "not in the catalog"
+  ],
+  [
+   "spidertron-leg-8",
+   11.75,
+   6.5,
+   "not in the catalog"
+  ],
+  [
+   "spidertron-leg-4",
+   16.25,
+   6.5,
+   "not in the catalog"
+  ]
+ ],
+ "surface": "nauvis",
+ "tick": 25,
+ "wires": [
+  [
+   "1",
+   "copper",
+   "?/8,11,medium-electric-pole",
+   "?/10,14,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/10,14,medium-electric-pole",
+   "?/10,18,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/10,14,medium-electric-pole",
+   "?/14,14,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/10,18,medium-electric-pole",
+   "?/14,18,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/14,14,medium-electric-pole",
+   "?/14,18,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/14,14,medium-electric-pole",
+   "?/21,13,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/14,18,medium-electric-pole",
+   "?/21,17,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/21,13,medium-electric-pole",
+   "?/21,17,medium-electric-pole"
+  ]
+ ]
+}

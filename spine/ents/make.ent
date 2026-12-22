@@ -1,0 +1,5 @@
+# a maker off the loop (y=0): its parts in by the hands on y=-1, its product out by the one on y=-5 to the
+# product belt on y=-6
+in1: $hand -1,-1 S
+in2: $hand 1,-1 S
+out: $hand 0,-5 S

@@ -1,0 +1,20 @@
+# Red circuits (first east rib): cable makers at the spine end, then pairs of circuit makers in a row that
+# grows east.
+import Assembler from "machines.fk"
+import Twin from "twin.fk"
+param n = 6
+param m = assembling-machine-2
+
+row = Stack<cell=Twin, recipe=advanced-circuit, a=plastic-bar, b=electronic-circuit, c=copper-cable, m=$m, n=$n, along=na_o> @(156, 167)
+k1 = Assembler<entity=$m, recipe=copper-cable> @(149, 170)
+k2 = Assembler<entity=$m, recipe=copper-cable> @(149, 178)
+port cu: in copper-plate @(141, 165, w) rate=3.5/s
+port gc: in electronic-circuit @(141, 170, w) rate=3/s
+port pl: in plastic-bar @(141, 172, w) rate=3/s
+port rc: out advanced-circuit @(141, 186, w) rate=1.5/s
+net cu: cu -> k1.feed, k2.feed
+net kn: k1.take -> row[0].nc_i
+net ks: k2.take -> row[0].sc_i
+net gc: gc -> row[0].nb_i, row[0].sb_i
+net pl: pl -> row[0].na_i, row[0].sa_i
+net rc: row[0].p_o -> rc

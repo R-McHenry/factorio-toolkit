@@ -1,0 +1,94 @@
+fkp 3 chain
+inst one module origin 0,0 rot 0 box -32,25,141,152
+inst one/e literal origin 0,0 rot 0
+inst three module origin 0,0 rot 0 box -32,25,141,152
+inst three/e literal origin 0,0 rot 0
+inst two module origin 0,0 rot 0 box -32,25,141,152
+inst two/e literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p0_15
+w 0 copper +power/p0 +stands/p10_18
+w 0 copper +stands/p0_15 +stands/p-6_21
+w 0 copper +stands/p10_18 +stands/p14_18
+w 0 copper +stands/p14_18 +stands/p21_17
+w 0 copper +stands/p21_17 +stands/p26_20
+w 0 copper +stands/p22_25 +stands/p26_20
+w 0 copper +stands/p22_25 one/e/3
+w 0 copper one/e/3 one/e/4
+w 0 copper one/e/4 one/e/5
+w 0 copper one/e/4 one/e/11
+w 0 copper one/e/5 one/e/6
+w 0 copper one/e/6 one/e/7
+w 0 copper one/e/7 one/e/8
+w 0 copper one/e/8 one/e/9
+w 0 copper one/e/9 one/e/10
+w 0 copper one/e/11 one/e/12
+w 0 copper one/e/12 one/e/13
+w 0 copper one/e/13 one/e/14
+w 0 copper one/e/14 one/e/15
+w 0 copper one/e/14 two/e/2
+w 0 copper three/e/2 three/e/3
+w 0 copper three/e/2 two/e/8
+w 0 copper three/e/3 three/e/4
+w 0 copper three/e/4 three/e/5
+w 0 copper three/e/5 three/e/6
+w 0 copper three/e/6 three/e/7
+w 0 copper three/e/7 three/e/8
+w 0 copper three/e/8 three/e/9
+w 0 copper three/e/9 three/e/10
+w 0 copper three/e/10 three/e/11
+w 0 copper three/e/11 three/e/12
+w 0 copper three/e/12 three/e/13
+w 0 copper three/e/13 three/e/14
+w 0 copper two/e/2 two/e/3
+w 0 copper two/e/3 two/e/4
+w 0 copper two/e/4 two/e/5
+w 0 copper two/e/5 two/e/6
+w 0 copper two/e/6 two/e/7
+w 0 copper two/e/7 two/e/8
+e +power/p0 medium-electric-pole 6,10 power=0
+e +stands/p0_15 medium-electric-pole 0,15
+e +stands/p10_18 medium-electric-pole 10,18
+e +stands/p14_18 medium-electric-pole 14,18
+e +stands/p21_17 medium-electric-pole 21,17
+e +stands/p22_25 medium-electric-pole 22,25
+e +stands/p26_20 medium-electric-pole 26,20
+e +stands/p-6_21 medium-electric-pole -6,21
+e one/e/1 roboport -30,52
+e one/e/2 roboport 47,28
+e one/e/3 medium-electric-pole 22,33
+e one/e/4 medium-electric-pole 20,40
+e one/e/5 medium-electric-pole 13,40
+e one/e/6 medium-electric-pole 6,40
+e one/e/7 medium-electric-pole -2,40
+e one/e/8 medium-electric-pole -10,42
+e one/e/9 medium-electric-pole -18,45
+e one/e/10 medium-electric-pole -26,48
+e one/e/11 medium-electric-pole 27,40
+e one/e/12 medium-electric-pole 34,40
+e one/e/13 medium-electric-pole 41,40
+e one/e/14 medium-electric-pole 48,40
+e one/e/15 medium-electric-pole 46,32
+e three/e/1 roboport 97,100
+e three/e/2 medium-electric-pole 97,54
+e three/e/3 medium-electric-pole 97,62
+e three/e/4 medium-electric-pole 97,70
+e three/e/5 medium-electric-pole 97,78
+e three/e/6 medium-electric-pole 97,86
+e three/e/7 medium-electric-pole 97,94
+e three/e/8 medium-electric-pole 94,102
+e three/e/9 medium-electric-pole 94,110
+e three/e/10 medium-electric-pole 94,118
+e three/e/11 medium-electric-pole 94,125
+e three/e/12 medium-electric-pole 94,133
+e three/e/13 medium-electric-pole 94,141
+e three/e/14 medium-electric-pole 94,149
+e two/e/1 roboport 97,50
+e two/e/2 medium-electric-pole 54,40
+e two/e/3 medium-electric-pole 62,40
+e two/e/4 medium-electric-pole 70,40
+e two/e/5 medium-electric-pole 78,40
+e two/e/6 medium-electric-pole 86,40
+e two/e/7 medium-electric-pole 94,40
+e two/e/8 medium-electric-pole 97,47

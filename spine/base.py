@@ -1,0 +1,183 @@
+"""What every make script of this run shares: the ground, what earlier districts stand on, and the
+compile steps in one call.
+
+    from base import district
+    district("mall", box=(45, 114, 97, 134))        # mall.fk -> out/mall.fkp
+
+A district routes and puts its poles inside its own box and keeps off the ground's obstacles and
+every layout compiled before it (ORDER in make_all.py). Its poles join the poles of those layouts: the
+file carries the near ones with their wires, since a pasted pole gets only the wires its file lists.
+"""
+import dataclasses, glob, os, sys
+from fk.api import *
+from fk.layout.record import WireRec
+from scripts.bill import bill_of
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "out")
+os.makedirs(OUT, exist_ok=True)
+CAT = Catalog.load()
+GROUND = read_terrain(os.path.join(HERE, "ground.txt"))
+HARD = frozenset(GROUND.blocking()) | frozenset(GROUND.cliffs)
+SOFT = frozenset(GROUND.trees) | frozenset(c for v in GROUND.rocks.values() for c in v)
+WOOD, IRON = "small-electric-pole", "medium-electric-pole"
+REACH = 9
+
+
+def rect(x0, y0, x1, y1):
+    return {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
+
+
+def cells(layout, but=()):
+    out = set()
+    for k, e in layout.entities.items():
+        if not k.startswith(tuple(but) or ("\0",)):
+            out |= {tuple(c) for c in layout.cells(CAT, e)}
+    return out
+
+
+def is_pole(e):
+    return e.name.endswith("electric-pole") or e.name == "substation"
+
+
+class Stands:
+    """The layouts compiled before `name`: the cells they take, their poles and the copper between them."""
+    def __init__(self, before):
+        self.cells, self.poles, self.wires, self.ports = set(), {}, set(), {}
+        for n in before:
+            f = os.path.join(OUT, n + ".fkp")
+            if not os.path.exists(f):
+                continue
+            l = read_layout(f)
+            self.cells |= cells(l)
+            at = {}
+            for k, e in l.entities.items():
+                p = tuple(l.xy(e))
+                if is_pole(e):
+                    self.poles[p] = e.name
+                    at[k] = p
+                if e.name == "roboport":
+                    self.ports[p] = n
+            for w in l.wires:
+                if w.colour == "copper" and w.a in at and w.b in at:
+                    self.wires.add(frozenset((at[w.a], at[w.b])))
+
+    def near(self, lay, box, reach=REACH + 1):
+        x0, y0, x1, y1 = box
+        ps = sorted(p for p in self.poles if x0 - reach <= p[0] <= x1 + reach and y0 - reach <= p[1] <= y1 + reach)
+        key = {p: f"+stands/p{p[0]}_{p[1]}" for p in ps}
+        lay = lay.with_entities(add=[lay.entity(key[p], self.poles[p], *p) for p in ps])
+        ws = [tuple(sorted(key[p] for p in w)) for w in self.wires if all(p in key for p in w)]
+        return dataclasses.replace(lay, covers=tuple(lay.covers) + ("stands",),
+                                   wires=tuple(lay.wires) + tuple(WireRec("0", "copper", *w) for w in sorted(ws))), list(key.values())
+
+
+def order():
+    from make_all import ORDER
+    return ORDER
+
+
+YELLOW = Effort(inserters=("inserter", "long-handed-inserter", "fast-inserter"), lanes=True, ground=True, tier="transport-belt")
+
+
+def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=(), research="all", edit=None,
+             quiet=False, options=None, targets=None, gone=()):
+    """Compile NAME.fk (or `src`) into out/NAME.fkp and say what came of it. `edit(design, layout)` may return a
+    changed (design, layout) between the route and the wires. `gone`: earlier districts (scaffolding) that no
+    longer stand when this one is pasted."""
+    force(research=research)
+    before = ["kit"] + (order()[:order().index(name)] if name in order() else order())
+    stands = Stands([b for b in before if b not in gone])
+    d = elaborate(os.path.join(HERE, src or name + ".fk"), params)
+    say = [f for f in d.findings if not f.warning]
+    t = asks(d)
+    base = standing_layout(d)
+    mine = cells(base)
+    hit = mine & (stands.cells | HARD)
+    out = mine - rect(*box)
+    if hit:
+        print(f"  OVERLAP {len(hit)} cells: {sorted(hit)[:10]}")
+    if out:
+        print(f"  OUTSIDE its box: {len(out)} cells {sorted(out)[:10]}")
+    x0, y0, x1, y1 = box
+    ring = rect(x0 - 12, y0 - 12, x1 + 12, y1 + 12) - rect(*box)
+    off = frozenset((stands.cells | HARD | ring | set(keep)) - mine)
+    lay, routed = base, None
+    if d.nets:
+        opt = dict(keep_off=off, effort=Scoped(effort)); opt.update(options or {})
+        routed = route(d, base, t, options=Options(**opt))
+        lay = routed.layout
+    j = judge(d, lay, t, routed=routed)
+    say += [f for f in j.findings if not f.warning]
+    if edit:
+        d, lay = edit(d, lay)
+    wired = place_wires(d, lay, keep_off=off, pole=pole or IRON)
+    say += [f for f in wired.findings if not f.warning]
+    lay = wired.layout
+    if pole:
+        lay, keys = stands.near(lay, box)
+        own = [k for k, e in lay.entities.items() if is_pole(e) and k not in keys]
+        c = place_poles(lay, targets, pole=pole, standing=keys + own, keep_off=off)
+        say += [f for f in c.findings if not f.warning]
+        lay = merge(lay, c.layout)
+    w = write_layout(lay, os.path.join(OUT, name + ".fkp"))
+    lone = islands(read_layout(os.path.join(OUT, name + ".fkp")))
+    if lone:
+        print(f"  ISLAND: poles joined to nothing that stands: {lone[:6]}")
+    v = j.verdict
+    print(f"{name}: {'complete' if v.complete and not say else 'SHORT ' + str(v)} {w.entities} entities in {box}")
+    for f in say[:20]:
+        print("  ", f.code, f.where, f.msg[:260])
+    if not quiet:
+        print("  bill", bill(lay))
+    return d, lay
+
+
+def islands(lay):
+    """The poles of a layout no copper path joins to a pole that stood before it."""
+    at = {k: k for k, e in lay.entities.items() if is_pole(e)}
+
+    def root(k):
+        while at[k] != k:
+            k = at[k]
+        return k
+    for w in lay.wires:
+        if w.colour == "copper" and w.a in at and w.b in at:
+            at[root(w.a)] = root(w.b)
+    good = {root(k) for k in at if k.startswith("+stands")}
+    return sorted(tuple(lay.xy(lay.entities[k])) for k in at if root(k) not in good)
+
+
+def part(name, d, lay, paths, near=None, nets=None):
+    """out/NAME.fkp: only the instances named, for a district pasted in stages. It carries every pole of the
+    district, or with `near`=N the poles within N cells of what it holds."""
+    poles = {k for k, e in lay.entities.items() if is_pole(e)}
+    s = select(lay, d, paths, anchors=tuple(poles), nets=nets)
+    if near is not None:
+        own = [lay.xy(e) for k, e in s.entities.items() if any(k.startswith(p) for p in paths)]
+        far = [k for k in s.entities if k in poles and not any(k.startswith(p) for p in paths)
+               and min(max(abs(lay.xy(s.entities[k])[0] - x), abs(lay.xy(s.entities[k])[1] - y)) for x, y in own) > near]
+        s = s.with_entities(remove=far)
+        s = dataclasses.replace(s, wires=tuple(w for w in s.wires if w.a in s.entities and w.b in s.entities))
+    w = write_layout(s, os.path.join(OUT, name + ".fkp"))
+    print(f"  {name}: {w.entities} entities, bill {bill(s)}")
+
+
+def worked_out(least=1500, reach=2):
+    """An `edit` that leaves out the drills with less than `least` ore under them (5x5 cells)."""
+    def edit(d, lay):
+        gone = []
+        for k, e in lay.entities.items():
+            if e.name == "electric-mining-drill":
+                x, y = lay.xy(e)
+                ore = GROUND.resources[dict(e.attrs)["resource"]]
+                if sum(ore.get(c, 0) for c in rect(x - reach, y - reach, x + reach, y + reach)) < least:
+                    gone.append(k)
+        print(f"  {len(gone)} drills left out: too little ore")
+        return d, lay.with_entities(remove=gone)
+    return edit
+
+
+def bill(lay):
+    keep = lay.with_entities(remove=[k for k in lay.entities if k.startswith("+stands")])
+    return {l.item: l.count for l in bill_of(dataclasses.replace(keep, wires=())).lines}

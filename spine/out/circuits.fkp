@@ -1,0 +1,259 @@
+fkp 3 circuits
+inst row stack origin 84,116 rot 0
+inst row/0 module origin 84,116 rot 0 box 0,0,8,21
+inst row/0/a1 module origin 85,119 rot 0 box -1,-1,1,1
+inst row/0/a1/m literal origin 85,119 rot 0
+inst row/0/a2 module origin 88,119 rot 0 box -1,-1,1,1
+inst row/0/a2/m literal origin 88,119 rot 0
+inst row/0/a3 module origin 91,119 rot 0 box -1,-1,1,1
+inst row/0/a3/m literal origin 91,119 rot 0
+inst row/0/a4 module origin 85,134 rot 0 box -1,-1,1,1
+inst row/0/a4/m literal origin 85,134 rot 0
+inst row/0/a5 module origin 88,134 rot 0 box -1,-1,1,1
+inst row/0/a5/m literal origin 88,134 rot 0
+inst row/0/a6 module origin 91,134 rot 0 box -1,-1,1,1
+inst row/0/a6/m literal origin 91,134 rot 0
+inst row/0/b literal origin 84,116 rot 0
+inst row/0/g1 module origin 86,123 rot 0 box -1,-1,1,1
+inst row/0/g1/m literal origin 86,123 rot 0
+inst row/0/g2 module origin 90,123 rot 0 box -1,-1,1,1
+inst row/0/g2/m literal origin 90,123 rot 0
+inst row/0/g3 module origin 86,130 rot 0 box -1,-1,1,1
+inst row/0/g3/m literal origin 86,130 rot 0
+inst row/0/g4 module origin 90,130 rot 0 box -1,-1,1,1
+inst row/0/g4/m literal origin 90,130 rot 0
+inst row/1 module origin 75,116 rot 0 box 0,0,8,21
+inst row/1/a1 module origin 76,119 rot 0 box -1,-1,1,1
+inst row/1/a1/m literal origin 76,119 rot 0
+inst row/1/a2 module origin 79,119 rot 0 box -1,-1,1,1
+inst row/1/a2/m literal origin 79,119 rot 0
+inst row/1/a3 module origin 82,119 rot 0 box -1,-1,1,1
+inst row/1/a3/m literal origin 82,119 rot 0
+inst row/1/a4 module origin 76,134 rot 0 box -1,-1,1,1
+inst row/1/a4/m literal origin 76,134 rot 0
+inst row/1/a5 module origin 79,134 rot 0 box -1,-1,1,1
+inst row/1/a5/m literal origin 79,134 rot 0
+inst row/1/a6 module origin 82,134 rot 0 box -1,-1,1,1
+inst row/1/a6/m literal origin 82,134 rot 0
+inst row/1/b literal origin 75,116 rot 0
+inst row/1/g1 module origin 77,123 rot 0 box -1,-1,1,1
+inst row/1/g1/m literal origin 77,123 rot 0
+inst row/1/g2 module origin 81,123 rot 0 box -1,-1,1,1
+inst row/1/g2/m literal origin 81,123 rot 0
+inst row/1/g3 module origin 77,130 rot 0 box -1,-1,1,1
+inst row/1/g3/m literal origin 77,130 rot 0
+inst row/1/g4 module origin 81,130 rot 0 box -1,-1,1,1
+inst row/1/g4/m literal origin 81,130 rot 0
+net a
+net b
+net c
+net d
+net row/0/cb
+net row/0/ct
+net row/0/fe
+net row/0/gc
+net row/0/kb
+net row/0/kt
+net row/1/cb
+net row/1/ct
+net row/1/fe
+net row/1/gc
+net row/1/kb
+net row/1/kt
+net row/mate0.0
+net row/mate1.0
+net row/mate2.0
+net row/mate3.0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p4
+w 0 copper +power/p0 +power/p8
+w 0 copper +power/p0 +power/p10
+w 0 copper +power/p0 +power/p14
+w 0 copper +power/p1 +power/p5
+w 0 copper +power/p1 +power/p9
+w 0 copper +power/p1 +power/p11
+w 0 copper +power/p1 +power/p15
+w 0 copper +power/p2 +power/p4
+w 0 copper +power/p2 +stands/p94_125
+w 0 copper +power/p3 +power/p5
+w 0 copper +power/p6 +power/p12
+w 0 copper +power/p7 +power/p13
+w 0 copper +power/p8 +power/p9
+w 0 copper +power/p12 +power/p14
+w 0 copper +power/p13 +power/p15
+w 0 copper +stands/p94_110 +stands/p94_118
+w 0 copper +stands/p94_110 +stands/p99_110
+w 0 copper +stands/p94_118 +stands/p94_125
+w 0 copper +stands/p94_125 +stands/p94_133
+w 0 copper +stands/p94_133 +stands/p94_141
+e +power/p0 small-electric-pole 79,122 power=0
+e +power/p1 small-electric-pole 79,131 power=0
+e +power/p2 small-electric-pole 88,123 power=0
+e +power/p3 small-electric-pole 88,130 power=0
+e +power/p4 small-electric-pole 83,123 power=0
+e +power/p5 small-electric-pole 83,130 power=0
+e +power/p6 small-electric-pole 86,117 power=0
+e +power/p7 small-electric-pole 86,136 power=0
+e +power/p8 small-electric-pole 79,125 power=0
+e +power/p9 small-electric-pole 79,128 power=0
+e +power/p10 small-electric-pole 75,123 power=0
+e +power/p11 small-electric-pole 75,130 power=0
+e +power/p12 small-electric-pole 81,117 power=0
+e +power/p13 small-electric-pole 81,136 power=0
+e +power/p14 small-electric-pole 78,117 power=0
+e +power/p15 small-electric-pole 78,136 power=0
+e +stands/p94_110 medium-electric-pole 94,110
+e +stands/p94_118 medium-electric-pole 94,118
+e +stands/p94_125 medium-electric-pole 94,125
+e +stands/p94_133 medium-electric-pole 94,133
+e +stands/p94_141 medium-electric-pole 94,141
+e +stands/p99_110 medium-electric-pole 99,110
+e row/0/a1/m/m assembling-machine-1 85,119 recipe=copper-cable
+e row/0/a2/m/m assembling-machine-1 88,119 recipe=copper-cable
+e row/0/a3/m/m assembling-machine-1 91,119 recipe=copper-cable
+e row/0/a4/m/m assembling-machine-1 85,134 recipe=copper-cable
+e row/0/a5/m/m assembling-machine-1 88,134 recipe=copper-cable
+e row/0/a6/m/m assembling-machine-1 91,134 recipe=copper-cable
+e row/0/b/1 inserter 85,117
+e row/0/b/2 inserter 88,117
+e row/0/b/3 inserter 91,117
+e row/0/b/4 inserter 85,121
+e row/0/b/5 inserter 86,121
+e row/0/b/6 inserter 87,121
+e row/0/b/7 inserter 89,121
+e row/0/b/8 inserter 90,121
+e row/0/b/9 inserter 91,121
+e row/0/b/10 inserter 85,125 S
+e row/0/b/11 inserter 89,125 S
+e row/0/b/12 long-handed-inserter 87,125
+e row/0/b/13 long-handed-inserter 91,125
+e row/0/b/14 long-handed-inserter 85,128
+e row/0/b/15 long-handed-inserter 89,128
+e row/0/b/16 inserter 87,128 S
+e row/0/b/17 inserter 91,128 S
+e row/0/b/18 inserter 85,132 S
+e row/0/b/19 inserter 86,132 S
+e row/0/b/20 inserter 87,132 S
+e row/0/b/21 inserter 89,132 S
+e row/0/b/22 inserter 90,132 S
+e row/0/b/23 inserter 91,132 S
+e row/0/b/24 inserter 85,136 S
+e row/0/b/25 inserter 88,136 S
+e row/0/b/26 inserter 91,136 S
+e row/0/b/27 transport-belt 84,116 W
+e row/0/b/28 transport-belt 84,126 W
+e row/0/b/29 transport-belt 84,127 E
+e row/0/b/30 transport-belt 84,137 W
+e row/0/b/31 transport-belt 85,116 W
+e row/0/b/32 transport-belt 85,126 W
+e row/0/b/33 transport-belt 85,127 E
+e row/0/b/34 transport-belt 85,137 W
+e row/0/b/35 transport-belt 86,116 W
+e row/0/b/36 transport-belt 86,126 W
+e row/0/b/37 transport-belt 86,127 E
+e row/0/b/38 transport-belt 86,137 W
+e row/0/b/39 transport-belt 87,116 W
+e row/0/b/40 transport-belt 87,126 W
+e row/0/b/41 transport-belt 87,127 E
+e row/0/b/42 transport-belt 87,137 W
+e row/0/b/43 transport-belt 88,116 W
+e row/0/b/44 transport-belt 88,126 W
+e row/0/b/45 transport-belt 88,127 E
+e row/0/b/46 transport-belt 88,137 W
+e row/0/b/47 transport-belt 89,116 W
+e row/0/b/48 transport-belt 89,126 W
+e row/0/b/49 transport-belt 89,127 E
+e row/0/b/50 transport-belt 89,137 W
+e row/0/b/51 transport-belt 90,116 W
+e row/0/b/52 transport-belt 90,126 W
+e row/0/b/53 transport-belt 90,127 E
+e row/0/b/54 transport-belt 90,137 W
+e row/0/b/55 transport-belt 91,116 W
+e row/0/b/56 transport-belt 91,126 W
+e row/0/b/57 transport-belt 91,127 E
+e row/0/b/58 transport-belt 91,137 W
+e row/0/b/59 transport-belt 92,116 W
+e row/0/b/60 transport-belt 92,126 W
+e row/0/b/61 transport-belt 92,127 E
+e row/0/b/62 transport-belt 92,137 W
+e row/0/g1/m/m assembling-machine-1 86,123 recipe=electronic-circuit
+e row/0/g2/m/m assembling-machine-1 90,123 recipe=electronic-circuit
+e row/0/g3/m/m assembling-machine-1 86,130 recipe=electronic-circuit
+e row/0/g4/m/m assembling-machine-1 90,130 recipe=electronic-circuit
+e row/1/a1/m/m assembling-machine-1 76,119 recipe=copper-cable
+e row/1/a2/m/m assembling-machine-1 79,119 recipe=copper-cable
+e row/1/a3/m/m assembling-machine-1 82,119 recipe=copper-cable
+e row/1/a4/m/m assembling-machine-1 76,134 recipe=copper-cable
+e row/1/a5/m/m assembling-machine-1 79,134 recipe=copper-cable
+e row/1/a6/m/m assembling-machine-1 82,134 recipe=copper-cable
+e row/1/b/1 inserter 76,117
+e row/1/b/2 inserter 79,117
+e row/1/b/3 inserter 82,117
+e row/1/b/4 inserter 76,121
+e row/1/b/5 inserter 77,121
+e row/1/b/6 inserter 78,121
+e row/1/b/7 inserter 80,121
+e row/1/b/8 inserter 81,121
+e row/1/b/9 inserter 82,121
+e row/1/b/10 inserter 76,125 S
+e row/1/b/11 inserter 80,125 S
+e row/1/b/12 long-handed-inserter 78,125
+e row/1/b/13 long-handed-inserter 82,125
+e row/1/b/14 long-handed-inserter 76,128
+e row/1/b/15 long-handed-inserter 80,128
+e row/1/b/16 inserter 78,128 S
+e row/1/b/17 inserter 82,128 S
+e row/1/b/18 inserter 76,132 S
+e row/1/b/19 inserter 77,132 S
+e row/1/b/20 inserter 78,132 S
+e row/1/b/21 inserter 80,132 S
+e row/1/b/22 inserter 81,132 S
+e row/1/b/23 inserter 82,132 S
+e row/1/b/24 inserter 76,136 S
+e row/1/b/25 inserter 79,136 S
+e row/1/b/26 inserter 82,136 S
+e row/1/b/27 transport-belt 75,116 W
+e row/1/b/28 transport-belt 75,126 W
+e row/1/b/29 transport-belt 75,127 E
+e row/1/b/30 transport-belt 75,137 W
+e row/1/b/31 transport-belt 76,116 W
+e row/1/b/32 transport-belt 76,126 W
+e row/1/b/33 transport-belt 76,127 E
+e row/1/b/34 transport-belt 76,137 W
+e row/1/b/35 transport-belt 77,116 W
+e row/1/b/36 transport-belt 77,126 W
+e row/1/b/37 transport-belt 77,127 E
+e row/1/b/38 transport-belt 77,137 W
+e row/1/b/39 transport-belt 78,116 W
+e row/1/b/40 transport-belt 78,126 W
+e row/1/b/41 transport-belt 78,127 E
+e row/1/b/42 transport-belt 78,137 W
+e row/1/b/43 transport-belt 79,116 W
+e row/1/b/44 transport-belt 79,126 W
+e row/1/b/45 transport-belt 79,127 E
+e row/1/b/46 transport-belt 79,137 W
+e row/1/b/47 transport-belt 80,116 W
+e row/1/b/48 transport-belt 80,126 W
+e row/1/b/49 transport-belt 80,127 E
+e row/1/b/50 transport-belt 80,137 W
+e row/1/b/51 transport-belt 81,116 W
+e row/1/b/52 transport-belt 81,126 W
+e row/1/b/53 transport-belt 81,127 E
+e row/1/b/54 transport-belt 81,137 W
+e row/1/b/55 transport-belt 82,116 W
+e row/1/b/56 transport-belt 82,126 W
+e row/1/b/57 transport-belt 82,127 E
+e row/1/b/58 transport-belt 82,137 W
+e row/1/b/59 transport-belt 83,116 W
+e row/1/b/60 transport-belt 83,126 W
+e row/1/b/61 transport-belt 83,127 E
+e row/1/b/62 transport-belt 83,137 W
+e row/1/g1/m/m assembling-machine-1 77,123 recipe=electronic-circuit
+e row/1/g2/m/m assembling-machine-1 81,123 recipe=electronic-circuit
+e row/1/g3/m/m assembling-machine-1 77,130 recipe=electronic-circuit
+e row/1/g4/m/m assembling-machine-1 81,130 recipe=electronic-circuit
+e ~a/b0 transport-belt 93,116 W net=a
+e ~b/b0 transport-belt 93,137 W net=b
+e ~c/b0 transport-belt 93,126 W net=c
+e ~d/b0 transport-belt 93,127 E net=d

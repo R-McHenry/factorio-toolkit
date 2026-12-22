@@ -1,0 +1,144 @@
+fkp 3 ovens
+inst o1 module origin 24,-6 rot 0 box 1,-1,5,0
+inst o1/c module origin 29,-6 rot 0 box 0,0,0,0
+inst o1/c/m literal origin 29,-6 rot 0
+inst o1/f module origin 27,-6 rot 0 box -1,-1,0,0
+inst o1/f/m literal origin 27,-6 rot 0
+inst o1/h literal origin 24,-6 rot 0
+inst o2 module origin 24,-6 rot 1 box 1,-1,5,0
+inst o2/c module origin 24,-1 rot 1 box 0,0,0,0
+inst o2/c/m literal origin 24,-1 rot 1
+inst o2/f module origin 24,-3 rot 1 box -1,-1,0,0
+inst o2/f/m literal origin 24,-3 rot 1
+inst o2/h literal origin 24,-6 rot 1
+inst o3 module origin 24,-6 rot 2 box 1,-1,5,0
+inst o3/c module origin 19,-6 rot 2 box 0,0,0,0
+inst o3/c/m literal origin 19,-6 rot 2
+inst o3/f module origin 21,-6 rot 2 box -1,-1,0,0
+inst o3/f/m literal origin 21,-6 rot 2
+inst o3/h literal origin 24,-6 rot 2
+inst o4 module origin 24,-6 rot 3 box 1,-1,5,0
+inst o4/c module origin 24,-11 rot 3 box 0,0,0,0
+inst o4/c/m literal origin 24,-11 rot 3
+inst o4/f module origin 24,-9 rot 3 box -1,-1,0,0
+inst o4/f/m literal origin 24,-9 rot 3
+inst o4/h literal origin 24,-6 rot 3
+inst ore module origin 24,-6 rot 0 box 0,0,0,0
+inst ore/h literal origin 24,-6 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +stands/p-23_38
+w 0 copper +power/p1 +stands/p-10_42
+w 0 copper +stands/p0_15 +stands/p5_8
+w 0 copper +stands/p0_15 +stands/p6_10
+w 0 copper +stands/p0_15 +stands/p8_11
+w 0 copper +stands/p0_15 +stands/p-5_12
+w 0 copper +stands/p0_15 +stands/p-6_21
+w 0 copper +stands/p4_2 +stands/p4_3
+w 0 copper +stands/p4_3 +stands/p8_11
+w 0 copper +stands/p4_3 +stands/p-4_0
+w 0 copper +stands/p5_8 +stands/p10_14
+w 0 copper +stands/p6_10 +stands/p10_18
+w 0 copper +stands/p6_40 +stands/p13_40
+w 0 copper +stands/p6_40 +stands/p14_40
+w 0 copper +stands/p6_40 +stands/p-2_40
+w 0 copper +stands/p8_11 +stands/p10_14
+w 0 copper +stands/p9_-9 +stands/p13_-9
+w 0 copper +stands/p10_14 +stands/p10_18
+w 0 copper +stands/p10_14 +stands/p14_14
+w 0 copper +stands/p10_18 +stands/p14_18
+w 0 copper +stands/p13_40 +stands/p20_40
+w 0 copper +stands/p13_-9 +stands/p18_-4
+w 0 copper +stands/p14_14 +stands/p14_18
+w 0 copper +stands/p14_14 +stands/p21_13
+w 0 copper +stands/p14_18 +stands/p21_17
+w 0 copper +stands/p14_40 +stands/p22_40
+w 0 copper +stands/p18_-4 +stands/p22_4
+w 0 copper +stands/p18_-4 +stands/p23_-5
+w 0 copper +stands/p20_40 +stands/p22_33
+w 0 copper +stands/p20_40 +stands/p27_40
+w 0 copper +stands/p21_13 +stands/p21_17
+w 0 copper +stands/p21_13 +stands/p26_9
+w 0 copper +stands/p21_17 +stands/p26_20
+w 0 copper +stands/p22_4 +stands/p22_-4
+w 0 copper +stands/p22_4 +stands/p26_9
+w 0 copper +stands/p22_25 +stands/p22_33
+w 0 copper +stands/p22_25 +stands/p26_20
+w 0 copper +stands/p22_33 +stands/p22_40
+w 0 copper +stands/p22_40 +stands/p30_40
+w 0 copper +stands/p22_-4 +stands/p25_-7
+w 0 copper +stands/p23_-5 +stands/p26_-8
+w 0 copper +stands/p27_40 +stands/p34_40
+w 0 copper +stands/p30_40 +stands/p31_37
+w 0 copper +stands/p30_40 +stands/p38_40
+w 0 copper +stands/p34_40 +stands/p41_40
+w 0 copper +stands/p38_42 +stands/p41_40
+w 0 copper +stands/p-2_40 +stands/p-10_42
+w 0 copper +stands/p-4_0 +stands/p-12_-4
+w 0 copper +stands/p-12_-4 +stands/p-13_-11
+w 0 copper +stands/p-13_-11 +stands/p-16_-19
+e +power/p0 medium-electric-pole -19,45 power=0
+e +power/p1 medium-electric-pole -17,45 power=0
+e +stands/p0_15 medium-electric-pole 0,15
+e +stands/p4_2 medium-electric-pole 4,2
+e +stands/p4_3 medium-electric-pole 4,3
+e +stands/p5_8 medium-electric-pole 5,8
+e +stands/p6_10 medium-electric-pole 6,10
+e +stands/p6_40 medium-electric-pole 6,40
+e +stands/p8_11 medium-electric-pole 8,11
+e +stands/p9_-9 small-electric-pole 9,-9
+e +stands/p10_14 medium-electric-pole 10,14
+e +stands/p10_18 medium-electric-pole 10,18
+e +stands/p13_40 medium-electric-pole 13,40
+e +stands/p13_-9 small-electric-pole 13,-9
+e +stands/p14_14 medium-electric-pole 14,14
+e +stands/p14_18 medium-electric-pole 14,18
+e +stands/p14_40 medium-electric-pole 14,40
+e +stands/p18_-4 medium-electric-pole 18,-4
+e +stands/p20_40 medium-electric-pole 20,40
+e +stands/p21_13 medium-electric-pole 21,13
+e +stands/p21_17 medium-electric-pole 21,17
+e +stands/p22_4 medium-electric-pole 22,4
+e +stands/p22_25 medium-electric-pole 22,25
+e +stands/p22_33 medium-electric-pole 22,33
+e +stands/p22_40 medium-electric-pole 22,40
+e +stands/p22_-4 medium-electric-pole 22,-4
+e +stands/p23_-5 medium-electric-pole 23,-5
+e +stands/p25_-7 medium-electric-pole 25,-7
+e +stands/p26_9 medium-electric-pole 26,9
+e +stands/p26_20 medium-electric-pole 26,20
+e +stands/p26_-8 medium-electric-pole 26,-8
+e +stands/p27_40 medium-electric-pole 27,40
+e +stands/p30_40 medium-electric-pole 30,40
+e +stands/p31_37 medium-electric-pole 31,37
+e +stands/p34_40 medium-electric-pole 34,40
+e +stands/p38_40 medium-electric-pole 38,40
+e +stands/p38_42 medium-electric-pole 38,42
+e +stands/p41_40 medium-electric-pole 41,40
+e +stands/p-2_40 medium-electric-pole -2,40
+e +stands/p-4_0 medium-electric-pole -4,0
+e +stands/p-5_12 medium-electric-pole -5,12
+e +stands/p-6_21 medium-electric-pole -6,21
+e +stands/p-10_42 medium-electric-pole -10,42
+e +stands/p-12_-4 medium-electric-pole -12,-4
+e +stands/p-13_-11 medium-electric-pole -13,-11
+e +stands/p-16_-19 medium-electric-pole -16,-19
+e +stands/p-23_38 medium-electric-pole -23,38
+e o1/c/m/m storage-chest 29,-6
+e o1/f/m/m stone-furnace 27,-6 recipe=iron-plate fuel=coal
+e o1/h/feed inserter 25,-6 W
+e o1/h/out inserter 28,-6 W
+e o2/c/m/m storage-chest 24,-1 E
+e o2/f/m/m stone-furnace 24,-3 E recipe=iron-plate fuel=coal
+e o2/h/feed inserter 24,-5
+e o2/h/out inserter 24,-2
+e o3/c/m/m storage-chest 19,-6 S
+e o3/f/m/m stone-furnace 21,-6 S recipe=iron-plate fuel=coal
+e o3/h/feed inserter 23,-6 E
+e o3/h/out inserter 20,-6 E
+e o4/c/m/m storage-chest 24,-11 W
+e o4/f/m/m stone-furnace 24,-9 W recipe=iron-plate fuel=coal
+e o4/h/feed inserter 24,-7 S
+e o4/h/out inserter 24,-10 S
+e ore/h/req requester-chest 24,-6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-ore","quality":"normal"},{"comparator":"=","count":5,"index":2,"name":"coal","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"copper-ore","quality":"normal"}],"index":1}]}'

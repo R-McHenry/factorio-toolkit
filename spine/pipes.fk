@@ -1,0 +1,26 @@
+# The long pipes from the west to the refineries: water off the plant's line (row -26), crude from the
+# three wells by the starter (row -24). Dives of eleven tiles.
+import Pumpjack from "machines.fk"
+
+module Dive<fluid> box (0, 0) (10, 0) {
+  p = Literal<file="ents/dive.ent"> @(0, 0)
+  port i: in $fluid @(0, 0, w)
+  port o: out $fluid @(10, 0, e)
+  net a: i -> o
+}
+w2 = Stack<cell=Dive, fluid=water, n=15> @(-7, -26)
+w3 = Stack<cell=Dive, fluid=water, n=11> @(158, -21, rot 1)
+j1 = Pumpjack @(6, -9)
+j2 = Pumpjack @(11, -9)
+j3 = Pumpjack @(16, -9)
+c2 = Stack<cell=Dive, fluid=crude-oil, n=12> @(22, -24)
+c3 = Stack<cell=Dive, fluid=crude-oil, n=11> @(155, -21, rot 1)
+port water: out water @(158, 99, s)
+port crude: out crude-oil @(155, 99, s)
+port lake: in water @(-7, -26, w)
+net wb: lake -> w2[0].i
+net wc: w2[-1].o -> w3[0].i
+net wd: w3[-1].o -> water
+net ca: j1.out, j2.out, j3.out -> c2[0].i
+net cb: c2[-1].o -> c3[0].i
+net cc: c3[-1].o -> crude

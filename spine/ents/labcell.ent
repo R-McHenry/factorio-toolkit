@@ -1,0 +1,11 @@
+# four labs across the loop's two rows, the outer ones fed out of the inner ones
+$hand 0,-1 S
+$hand 0,-5 S
+$hand 0,2 N
+$hand 0,6 N
+$belt -1,0 W
+$belt 0,0 W
+$belt 1,0 W
+$belt -1,1 E
+$belt 0,1 E
+$belt 1,1 E

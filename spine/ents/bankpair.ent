@@ -1,0 +1,10 @@
+# two furnaces between the ore lines (y=0 iron, y=-1 copper) and a coal belt (y=5); their plates go down
+# between them, under the trunk pole and the coal, to the bank's plate row (y=7)
+fa: $hand 1,1 N
+fb: $hand 5,1 N
+ca: inserter 0,4 S
+cb: inserter 6,4 S
+oa: inserter 2,3 W
+ob: inserter 4,3 E
+underground-belt 3,3 S ug=in
+underground-belt 3,6 S ug=out

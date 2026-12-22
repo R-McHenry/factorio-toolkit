@@ -1,0 +1,14 @@
+# red makers over a pack belt over green makers, 3 wide; every belt runs east
+$belt -1,0 E
+$belt 0,0 E
+$belt 1,0 E
+$hand 0,1 N
+$hand 0,5 N
+$belt -1,6 E
+$belt 0,6 E
+$belt 1,6 E
+$hand 0,7 S
+$hand 0,11 S
+$belt -1,12 E
+$belt 0,12 E
+$belt 1,12 E

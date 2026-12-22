@@ -1,0 +1,27 @@
+# one coal drill for the bank, its belt running west under the furnaces into a chest at the end
+d: electric-mining-drill 45,43 resource=coal
+end: inserter 23,42 N
+chest: storage-chest 23,43
+transport-belt 23,41 W
+transport-belt 24,41 W
+transport-belt 25,41 W
+transport-belt 26,41 W
+transport-belt 27,41 W
+transport-belt 28,41 W
+transport-belt 29,41 W
+transport-belt 30,41 W
+transport-belt 31,41 W
+transport-belt 32,41 W
+transport-belt 33,41 W
+transport-belt 34,41 W
+transport-belt 35,41 W
+transport-belt 36,41 W
+transport-belt 37,41 W
+transport-belt 38,41 W
+transport-belt 39,41 W
+transport-belt 40,41 W
+transport-belt 41,41 W
+transport-belt 42,41 W
+transport-belt 43,41 W
+transport-belt 44,41 W
+transport-belt 45,41 W

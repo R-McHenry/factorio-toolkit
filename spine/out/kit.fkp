@@ -1,0 +1,31 @@
+fkp 3 reading
+w 1 copper ?/8,11,medium-electric-pole ?/10,14,medium-electric-pole
+w 1 copper ?/10,14,medium-electric-pole ?/10,18,medium-electric-pole
+w 1 copper ?/10,14,medium-electric-pole ?/14,14,medium-electric-pole
+w 1 copper ?/10,18,medium-electric-pole ?/14,18,medium-electric-pole
+w 1 copper ?/14,14,medium-electric-pole ?/14,18,medium-electric-pole
+w 1 copper ?/14,14,medium-electric-pole ?/21,13,medium-electric-pole
+w 1 copper ?/14,18,medium-electric-pole ?/21,17,medium-electric-pole
+w 1 copper ?/21,13,medium-electric-pole ?/21,17,medium-electric-pole
+e ?/2,8,storage-chest storage-chest 2,8 request_filters='{"sections":[{"index":1}]}'
+e ?/2,9,storage-chest storage-chest 2,9 request_filters='{"sections":[{"index":1}]}'
+e ?/3,8,storage-chest storage-chest 3,8 request_filters='{"sections":[{"index":1}]}'
+e ?/3,9,storage-chest storage-chest 3,9 request_filters='{"sections":[{"index":1}]}'
+e ?/4,8,storage-chest storage-chest 4,8 request_filters='{"sections":[{"index":1}]}'
+e ?/4,9,storage-chest storage-chest 4,9 request_filters='{"sections":[{"index":1}]}'
+e ?/8,8,roboport roboport 8,8 request_filters='{"sections":[{"index":1}]}'
+e ?/8,11,medium-electric-pole medium-electric-pole 8,11
+e ?/8,15,solar-panel solar-panel 8,15
+e ?/8,19,solar-panel solar-panel 8,19
+e ?/10,14,medium-electric-pole medium-electric-pole 10,14
+e ?/10,18,medium-electric-pole medium-electric-pole 10,18
+e ?/12,15,solar-panel solar-panel 12,15
+e ?/12,19,solar-panel solar-panel 12,19
+e ?/14,14,medium-electric-pole medium-electric-pole 14,14
+e ?/14,18,medium-electric-pole medium-electric-pole 14,18
+e ?/16,15,solar-panel solar-panel 16,15
+e ?/16,19,solar-panel solar-panel 16,19
+e ?/21,13,medium-electric-pole medium-electric-pole 21,13
+e ?/21,15,accumulator accumulator 21,15
+e ?/21,17,medium-electric-pole medium-electric-pole 21,17
+e ?/21,19,accumulator accumulator 21,19

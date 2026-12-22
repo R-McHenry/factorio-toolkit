@@ -1,0 +1,6 @@
+# The pole trunk down the east strip (x 139, every 7 rows), a piece a slot from row 161 on.
+module Poles<n> box (139, 161) (139, 470) {
+  p = Literal<file="ents/strip$n.ent"> @(0, 0)
+}
+s1 = Poles<n=1> @(0, 0)
+s2 = Poles<n=2> @(0, 0)

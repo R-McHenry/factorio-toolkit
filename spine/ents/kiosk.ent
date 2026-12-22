@@ -1,0 +1,13 @@
+# iron off lane 103 (rows 109-111), copper off lane 106 (rows 113-114)
+medium-electric-pole 99,110
+medium-electric-pole 104,112
+fe: fast-inserter 104,109 W
+fe2: fast-inserter 104,110 W
+fe3: fast-inserter 104,111 W
+storage-chest 105,109
+storage-chest 105,110
+storage-chest 105,111
+cu: inserter 105,113 E
+cu2: inserter 105,114 E
+storage-chest 104,113
+storage-chest 104,114

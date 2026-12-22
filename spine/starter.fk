@@ -1,0 +1,33 @@
+# The starter: hubs round the kit's roboport, all robot-fed. The kit holds three assemblers, so it is
+# pasted in the stages make_starter.py names.
+import Ask, Arm, LabArm from "scaffold.fk"
+param third = inserter
+param makers = 4     # assemblers kept in stock: 1 while iron is short
+param reds = 20
+param depth = 5     # how many robot trips a hub asks ahead: 1 while iron is short
+param quick = fast-inserter
+
+parts = Ask<asks=[{index: 1, name: copper-plate, quality: normal, comparator: "=", count: ($depth * 20)}, {index: 2, name: copper-cable, quality: normal, comparator: "=", count: ($depth * 30)}, {index: 3, name: iron-plate, quality: normal, comparator: "=", count: ($depth * 20)}, {index: 4, name: iron-gear-wheel, quality: normal, comparator: "=", count: ($depth * 10)}]> @(24, 6)
+cable = Arm<recipe=copper-cable, limit=30, hand=$quick> @(24, 6, rot 2)
+circuit = Arm<recipe=electronic-circuit, limit=($depth * 10), hand=$quick> @(24, 6)
+gear = Arm<recipe=iron-gear-wheel, limit=($depth * 10 + 10), hand=$quick> @(24, 6, rot 3)
+belt = Arm<recipe=transport-belt, limit=400, hand=$quick> @(24, 6, rot 1)
+
+tools = Ask<asks=[{index: 1, name: iron-plate, quality: normal, comparator: "=", count: ($depth * 20)}, {index: 2, name: iron-gear-wheel, quality: normal, comparator: "=", count: ($depth * 10)}, {index: 3, name: electronic-circuit, quality: normal, comparator: "=", count: ($depth * 10)}, {index: 4, name: stone, quality: normal, comparator: "=", count: ($depth * 20)}, {index: 5, name: transport-belt, quality: normal, comparator: "=", count: ($depth * 4)}]> @(24, 23)
+drill = Arm<recipe=electric-mining-drill, limit=6, hand=$quick> @(24, 23, rot 2)
+maker = Arm<recipe=assembling-machine-1, limit=$makers, hand=$quick> @(24, 23)
+hand = Arm<recipe=$third, limit=60, hand=$quick> @(24, 23, rot 3)   # a lab first, inserters after
+kiln = Arm<recipe=stone-furnace, limit=10> @(24, 23, rot 1)
+
+wood = Ask<asks=[{index: 1, name: wood, quality: normal, comparator: "=", count: 10}, {index: 2, name: copper-cable, quality: normal, comparator: "=", count: 10}]> @(24, -6)      # where the ovens stood
+twig = Arm<recipe=small-electric-pole, limit=60, chest=storage-chest> @(24, -6, rot 3)
+
+redhub = Ask<asks=[{index: 1, name: copper-plate, quality: normal, comparator: "=", count: 10}, {index: 2, name: iron-gear-wheel, quality: normal, comparator: "=", count: 10}]> @(2, -1)
+red1 = Arm<recipe=automation-science-pack, limit=$reds> @(2, -1, rot 2)
+
+joints = Ask<asks=[{index: 1, name: iron-plate, quality: normal, comparator: "=", count: ($depth * 20)}, {index: 2, name: electronic-circuit, quality: normal, comparator: "=", count: ($depth * 10)}, {index: 3, name: transport-belt, quality: normal, comparator: "=", count: ($depth * 10)}]> @(-9, 24)
+split = Arm<recipe=splitter, limit=20> @(-9, 24)
+under = Arm<recipe=underground-belt, limit=20, chest=active-provider-chest> @(-9, 24, rot 3)
+
+packs = Ask<asks=[{index: 1, name: automation-science-pack, quality: normal, comparator: "=", count: 8}]> @(-9, 10)
+l1 = LabArm @(-9, 10)

@@ -1,0 +1,21 @@
+# A smelter column and the run of its ore along its own trunk row; make_columns.py says which stands where.
+import Lane from "lanes.fk"
+import SmeltCol from "smelt.fk"
+param plate
+param ore
+param x              # the column's west edge
+param row            # its ore's trunk row
+param coal = 7       # what the coal line carries here, and past here
+param on = 5
+
+run = Stack<cell=Lane, item=$ore, n=$x + 3 - 51 + 1> @(51, $row)
+col = SmeltCol<plate=$plate, ore=$ore, on=$on> @($x, 41)
+port ore: in $ore @(51, $row, w) rate=15/s
+port coal: in coal @($x - 1, 41, w) rate=($coal)/s
+port coal_on: out coal @($x + 10, 41, e) rate=($on)/s
+port plate: out $plate @($x + 5, 96, s)
+net o0: ore -> run[0].i
+net o: run[-1].o -> col.ore
+net c: coal -> col.coal
+net k: col.coal_on -> coal_on
+net p: col.plate -> plate

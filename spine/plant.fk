@@ -1,0 +1,5 @@
+# The kit's nuclear plant: 20 MW, fuelling itself one cell at a time below 650 degrees. It stays.
+import StarterPlant, OffshorePump from "power.fk"
+plant = StarterPlant @(-12, -14)
+pump = OffshorePump @(-33, -33, rot 0)
+net water: pump.out -> plant.water

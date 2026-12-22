@@ -1,0 +1,31 @@
+fkp 3 plant2
+inst e1 module origin -10,-17 rot 0 box -1,-1,1,0
+inst e1/m literal origin -10,-17 rot 0
+inst e2 module origin -14,-17 rot 0 box -1,-1,1,0
+inst e2/m literal origin -14,-17 rot 0
+inst j module origin -12,-17 rot 0 box 0,0,0,0
+inst j/p literal origin -12,-17 rot 0
+inst t1 module origin -10,-21 rot 0 box -1,-2,1,2
+inst t1/m literal origin -10,-21 rot 0
+inst t2 module origin -10,-26 rot 0 box -1,-2,1,2
+inst t2/m literal origin -10,-26 rot 0
+inst t3 module origin -14,-21 rot 0 box -1,-2,1,2
+inst t3/m literal origin -14,-21 rot 0
+inst t4 module origin -14,-26 rot 0 box -1,-2,1,2
+inst t4/m literal origin -14,-26 rot 0
+net s1
+net s2
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 +stands/p-13_-11
+e +power/p0 medium-electric-pole -12,-24 power=0
+e +power/p1 medium-electric-pole -16,-19 power=0
+e +stands/p-13_-11 medium-electric-pole -13,-11
+e e1/m/m heat-exchanger -10,-17
+e e2/m/m heat-exchanger -14,-17
+e j/p/m pipe -12,-17
+e t1/m/m steam-turbine -10,-21
+e t2/m/m steam-turbine -10,-26
+e t3/m/m steam-turbine -14,-21
+e t4/m/m steam-turbine -14,-26

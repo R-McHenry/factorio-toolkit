@@ -1,0 +1,49 @@
+# A smelter column: ore in at the top, coal passing over it, one belt of plates out at the bottom.
+import Furnace from "machines.fk"
+
+module SmeltPair<plate, ore, furnace = stone-furnace, belt = transport-belt, hand = inserter> box (0, 0) (10, 1) {
+  b = Literal<file="ents/smeltpair.ent", belt=$belt, hand=$hand> @(0, 0)
+  l = Furnace<entity=$furnace, recipe=$plate, fuel=coal> @(3, 1)
+  r = Furnace<entity=$furnace, recipe=$plate, fuel=coal> @(8, 1)
+  port lo_i, lc_i: in $ore | coal @(0, 0, n)
+  port lo_o, lc_o: out $ore | coal @(0, 1, s)
+  port rc_i, ro_i: in coal | $ore @(10, 0, n)
+  port rc_o, ro_o: out coal | $ore @(10, 1, s)
+  port p_i: in $plate @(5, 0, n)
+  port p_o: out $plate @(5, 1, s)
+  net lo: lo_i -> lo_o, l.feed
+  net lc: lc_i -> lc_o, l.feed
+  net ro: ro_i -> ro_o, r.feed
+  net rc: rc_i -> rc_o, r.feed
+  net p: p_i, l.take, r.take -> p_o
+}
+
+module SmeltHead<ore, belt = transport-belt> box (0, -1) (10, 6) {
+  b = Literal<file="ents/smelthead.ent", belt=$belt> @(0, 0)
+  port ore: in $ore @(5, -1, n)
+  port coal: in coal @(0, 0, w)
+  port coal_on: out coal @(10, 0, e)
+  port lo, lc: out $ore | coal @(0, 6, s)
+  port rc, ro: out coal | $ore @(10, 6, s)
+  net o: ore -> lo, ro
+  net c: coal -> lc, rc, coal_on
+}
+
+# The whole column, 11 wide; n=24 is 48 furnaces, a yellow belt of ore with stone ones. `on` is the coal a
+# second that passes it for the next column.
+module SmeltCol<plate, ore, n = 24, furnace = stone-furnace, belt = transport-belt, hand = inserter, on = 5> box (0, -1) (10, 6 + 2 * $n) {
+  h = SmeltHead<ore=$ore, belt=$belt> @(0, 0)
+  s = Stack<cell=SmeltPair, plate=$plate, ore=$ore, furnace=$furnace, belt=$belt, hand=$hand, n=$n, along=p_o> @(0, 7)
+  port ore: in $ore @(5, -1, n)
+  port coal: in coal @(0, 0, w)
+  port coal_on: out coal @(10, 0, e) rate=($on)/s
+  port plate: out $plate @(5, 6 + 2 * $n, s)
+  net o: ore -> h.ore
+  net c: coal -> h.coal
+  net k: h.coal_on -> coal_on
+  net lo: h.lo -> s[0].lo_i
+  net lc: h.lc -> s[0].lc_i
+  net ro: h.ro -> s[0].ro_i
+  net rc: h.rc -> s[0].rc_i
+  net p: s[-1].p_o -> plate
+}

@@ -1,0 +1,4 @@
+# a maker inside the loop: parts from the loop's top run (y=-3), product to its bottom run (y=3)
+in1: $hand -1,-2 N
+in2: $hand 1,-2 N
+out: $hand 0,2 N

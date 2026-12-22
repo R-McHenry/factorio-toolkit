@@ -1,0 +1,894 @@
+fkp 3 pipes
+inst c2 stack origin 22,-24 rot 0
+inst c2/0 module origin 22,-24 rot 0 box 0,0,10,0
+inst c2/0/p literal origin 22,-24 rot 0
+inst c2/1 module origin 33,-24 rot 0 box 0,0,10,0
+inst c2/1/p literal origin 33,-24 rot 0
+inst c2/2 module origin 44,-24 rot 0 box 0,0,10,0
+inst c2/2/p literal origin 44,-24 rot 0
+inst c2/3 module origin 55,-24 rot 0 box 0,0,10,0
+inst c2/3/p literal origin 55,-24 rot 0
+inst c2/4 module origin 66,-24 rot 0 box 0,0,10,0
+inst c2/4/p literal origin 66,-24 rot 0
+inst c2/5 module origin 77,-24 rot 0 box 0,0,10,0
+inst c2/5/p literal origin 77,-24 rot 0
+inst c2/6 module origin 88,-24 rot 0 box 0,0,10,0
+inst c2/6/p literal origin 88,-24 rot 0
+inst c2/7 module origin 99,-24 rot 0 box 0,0,10,0
+inst c2/7/p literal origin 99,-24 rot 0
+inst c2/8 module origin 110,-24 rot 0 box 0,0,10,0
+inst c2/8/p literal origin 110,-24 rot 0
+inst c2/9 module origin 121,-24 rot 0 box 0,0,10,0
+inst c2/9/p literal origin 121,-24 rot 0
+inst c2/10 module origin 132,-24 rot 0 box 0,0,10,0
+inst c2/10/p literal origin 132,-24 rot 0
+inst c2/11 module origin 143,-24 rot 0 box 0,0,10,0
+inst c2/11/p literal origin 143,-24 rot 0
+inst c3 stack origin 155,-21 rot 1
+inst c3/0 module origin 155,-21 rot 1 box 0,0,10,0
+inst c3/0/p literal origin 155,-21 rot 1
+inst c3/1 module origin 155,-10 rot 1 box 0,0,10,0
+inst c3/1/p literal origin 155,-10 rot 1
+inst c3/2 module origin 155,1 rot 1 box 0,0,10,0
+inst c3/2/p literal origin 155,1 rot 1
+inst c3/3 module origin 155,12 rot 1 box 0,0,10,0
+inst c3/3/p literal origin 155,12 rot 1
+inst c3/4 module origin 155,23 rot 1 box 0,0,10,0
+inst c3/4/p literal origin 155,23 rot 1
+inst c3/5 module origin 155,34 rot 1 box 0,0,10,0
+inst c3/5/p literal origin 155,34 rot 1
+inst c3/6 module origin 155,45 rot 1 box 0,0,10,0
+inst c3/6/p literal origin 155,45 rot 1
+inst c3/7 module origin 155,56 rot 1 box 0,0,10,0
+inst c3/7/p literal origin 155,56 rot 1
+inst c3/8 module origin 155,67 rot 1 box 0,0,10,0
+inst c3/8/p literal origin 155,67 rot 1
+inst c3/9 module origin 155,78 rot 1 box 0,0,10,0
+inst c3/9/p literal origin 155,78 rot 1
+inst c3/10 module origin 155,89 rot 1 box 0,0,10,0
+inst c3/10/p literal origin 155,89 rot 1
+inst j1 module origin 6,-9 rot 0 box -1,-1,1,1
+inst j1/m literal origin 6,-9 rot 0
+inst j2 module origin 11,-9 rot 0 box -1,-1,1,1
+inst j2/m literal origin 11,-9 rot 0
+inst j3 module origin 16,-9 rot 0 box -1,-1,1,1
+inst j3/m literal origin 16,-9 rot 0
+inst w2 stack origin -7,-26 rot 0
+inst w2/0 module origin -7,-26 rot 0 box 0,0,10,0
+inst w2/0/p literal origin -7,-26 rot 0
+inst w2/1 module origin 4,-26 rot 0 box 0,0,10,0
+inst w2/1/p literal origin 4,-26 rot 0
+inst w2/2 module origin 15,-26 rot 0 box 0,0,10,0
+inst w2/2/p literal origin 15,-26 rot 0
+inst w2/3 module origin 26,-26 rot 0 box 0,0,10,0
+inst w2/3/p literal origin 26,-26 rot 0
+inst w2/4 module origin 37,-26 rot 0 box 0,0,10,0
+inst w2/4/p literal origin 37,-26 rot 0
+inst w2/5 module origin 48,-26 rot 0 box 0,0,10,0
+inst w2/5/p literal origin 48,-26 rot 0
+inst w2/6 module origin 59,-26 rot 0 box 0,0,10,0
+inst w2/6/p literal origin 59,-26 rot 0
+inst w2/7 module origin 70,-26 rot 0 box 0,0,10,0
+inst w2/7/p literal origin 70,-26 rot 0
+inst w2/8 module origin 81,-26 rot 0 box 0,0,10,0
+inst w2/8/p literal origin 81,-26 rot 0
+inst w2/9 module origin 92,-26 rot 0 box 0,0,10,0
+inst w2/9/p literal origin 92,-26 rot 0
+inst w2/10 module origin 103,-26 rot 0 box 0,0,10,0
+inst w2/10/p literal origin 103,-26 rot 0
+inst w2/11 module origin 114,-26 rot 0 box 0,0,10,0
+inst w2/11/p literal origin 114,-26 rot 0
+inst w2/12 module origin 125,-26 rot 0 box 0,0,10,0
+inst w2/12/p literal origin 125,-26 rot 0
+inst w2/13 module origin 136,-26 rot 0 box 0,0,10,0
+inst w2/13/p literal origin 136,-26 rot 0
+inst w2/14 module origin 147,-26 rot 0 box 0,0,10,0
+inst w2/14/p literal origin 147,-26 rot 0
+inst w3 stack origin 158,-21 rot 1
+inst w3/0 module origin 158,-21 rot 1 box 0,0,10,0
+inst w3/0/p literal origin 158,-21 rot 1
+inst w3/1 module origin 158,-10 rot 1 box 0,0,10,0
+inst w3/1/p literal origin 158,-10 rot 1
+inst w3/2 module origin 158,1 rot 1 box 0,0,10,0
+inst w3/2/p literal origin 158,1 rot 1
+inst w3/3 module origin 158,12 rot 1 box 0,0,10,0
+inst w3/3/p literal origin 158,12 rot 1
+inst w3/4 module origin 158,23 rot 1 box 0,0,10,0
+inst w3/4/p literal origin 158,23 rot 1
+inst w3/5 module origin 158,34 rot 1 box 0,0,10,0
+inst w3/5/p literal origin 158,34 rot 1
+inst w3/6 module origin 158,45 rot 1 box 0,0,10,0
+inst w3/6/p literal origin 158,45 rot 1
+inst w3/7 module origin 158,56 rot 1 box 0,0,10,0
+inst w3/7/p literal origin 158,56 rot 1
+inst w3/8 module origin 158,67 rot 1 box 0,0,10,0
+inst w3/8/p literal origin 158,67 rot 1
+inst w3/9 module origin 158,78 rot 1 box 0,0,10,0
+inst w3/9/p literal origin 158,78 rot 1
+inst w3/10 module origin 158,89 rot 1 box 0,0,10,0
+inst w3/10/p literal origin 158,89 rot 1
+net c2/0/a
+net c2/1/a
+net c2/2/a
+net c2/3/a
+net c2/4/a
+net c2/5/a
+net c2/6/a
+net c2/7/a
+net c2/8/a
+net c2/9/a
+net c2/10/a
+net c2/11/a
+net c2/mate0.0
+net c2/mate0.1
+net c2/mate0.2
+net c2/mate0.3
+net c2/mate0.4
+net c2/mate0.5
+net c2/mate0.6
+net c2/mate0.7
+net c2/mate0.8
+net c2/mate0.9
+net c2/mate0.10
+net c3/0/a
+net c3/1/a
+net c3/2/a
+net c3/3/a
+net c3/4/a
+net c3/5/a
+net c3/6/a
+net c3/7/a
+net c3/8/a
+net c3/9/a
+net c3/10/a
+net c3/mate0.0
+net c3/mate0.1
+net c3/mate0.2
+net c3/mate0.3
+net c3/mate0.4
+net c3/mate0.5
+net c3/mate0.6
+net c3/mate0.7
+net c3/mate0.8
+net c3/mate0.9
+net ca
+net cb
+net cc
+net w2/0/a
+net w2/1/a
+net w2/2/a
+net w2/3/a
+net w2/4/a
+net w2/5/a
+net w2/6/a
+net w2/7/a
+net w2/8/a
+net w2/9/a
+net w2/10/a
+net w2/11/a
+net w2/12/a
+net w2/13/a
+net w2/14/a
+net w2/mate0.0
+net w2/mate0.1
+net w2/mate0.2
+net w2/mate0.3
+net w2/mate0.4
+net w2/mate0.5
+net w2/mate0.6
+net w2/mate0.7
+net w2/mate0.8
+net w2/mate0.9
+net w2/mate0.10
+net w2/mate0.11
+net w2/mate0.12
+net w2/mate0.13
+net w3/0/a
+net w3/1/a
+net w3/2/a
+net w3/3/a
+net w3/4/a
+net w3/5/a
+net w3/6/a
+net w3/7/a
+net w3/8/a
+net w3/9/a
+net w3/10/a
+net w3/mate0.0
+net w3/mate0.1
+net w3/mate0.2
+net w3/mate0.3
+net w3/mate0.4
+net w3/mate0.5
+net w3/mate0.6
+net w3/mate0.7
+net w3/mate0.8
+net w3/mate0.9
+net wb
+net wc
+net wd
+cover power
+cover stands
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p1 +stands/p-4_78
+w 0 copper +power/p1 +stands/p-10_88
+w 0 copper +power/p2 +stands/p21_-8
+w 0 copper +power/p3 +power/p4
+w 0 copper +power/p3 +stands/p-4_72
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p6 +stands/p6_40
+w 0 copper +stands/p0_15 +stands/p5_8
+w 0 copper +stands/p0_15 +stands/p6_10
+w 0 copper +stands/p0_15 +stands/p8_11
+w 0 copper +stands/p0_15 +stands/p-5_12
+w 0 copper +stands/p0_15 +stands/p-6_21
+w 0 copper +stands/p4_2 +stands/p4_3
+w 0 copper +stands/p4_3 +stands/p8_11
+w 0 copper +stands/p4_3 +stands/p-4_0
+w 0 copper +stands/p5_8 +stands/p10_14
+w 0 copper +stands/p6_10 +stands/p10_18
+w 0 copper +stands/p6_40 +stands/p13_40
+w 0 copper +stands/p6_40 +stands/p-2_40
+w 0 copper +stands/p8_11 +stands/p10_14
+w 0 copper +stands/p10_14 +stands/p10_18
+w 0 copper +stands/p10_14 +stands/p14_14
+w 0 copper +stands/p10_18 +stands/p14_18
+w 0 copper +stands/p13_40 +stands/p20_40
+w 0 copper +stands/p14_14 +stands/p14_18
+w 0 copper +stands/p14_14 +stands/p21_13
+w 0 copper +stands/p14_18 +stands/p21_17
+w 0 copper +stands/p20_40 +stands/p22_33
+w 0 copper +stands/p20_40 +stands/p27_40
+w 0 copper +stands/p21_13 +stands/p21_17
+w 0 copper +stands/p21_13 +stands/p26_9
+w 0 copper +stands/p21_17 +stands/p26_20
+w 0 copper +stands/p21_-8 +stands/p22_-5
+w 0 copper +stands/p22_4 +stands/p22_-5
+w 0 copper +stands/p22_4 +stands/p26_9
+w 0 copper +stands/p22_25 +stands/p22_33
+w 0 copper +stands/p22_25 +stands/p26_20
+w 0 copper +stands/p27_40 +stands/p34_40
+w 0 copper +stands/p33_52 +stands/p40_52
+w 0 copper +stands/p34_40 +stands/p41_40
+w 0 copper +stands/p38_42 +stands/p41_40
+w 0 copper +stands/p40_52 +stands/p47_52
+w 0 copper +stands/p41_40 +stands/p48_40
+w 0 copper +stands/p46_32 +stands/p48_40
+w 0 copper +stands/p46_32 +stands/p53_28
+w 0 copper +stands/p47_45 +stands/p47_52
+w 0 copper +stands/p47_45 +stands/p48_43
+w 0 copper +stands/p47_52 +stands/p54_52
+w 0 copper +stands/p48_40 +stands/p48_43
+w 0 copper +stands/p48_40 +stands/p54_40
+w 0 copper +stands/p53_28 +stands/p58_21
+w 0 copper +stands/p54_40 +stands/p62_40
+w 0 copper +stands/p58_21 +stands/p62_14
+w 0 copper +stands/p62_14 +stands/p64_7
+w 0 copper +stands/p62_14 +stands/p68_18
+w 0 copper +stands/p62_40 +stands/p70_40
+w 0 copper +stands/p64_7 +stands/p64_-1
+w 0 copper +stands/p64_-1 +stands/p65_-6
+w 0 copper +stands/p65_-6 +stands/p66_-13
+w 0 copper +stands/p68_18 +stands/p74_22
+w 0 copper +stands/p70_40 +stands/p70_42
+w 0 copper +stands/p70_40 +stands/p78_40
+w 0 copper +stands/p70_42 +stands/p71_49
+w 0 copper +stands/p71_49 +stands/p71_51
+w 0 copper +stands/p71_51 +stands/p74_51
+w 0 copper +stands/p71_55 +stands/p74_55
+w 0 copper +stands/p71_59 +stands/p74_59
+w 0 copper +stands/p71_63 +stands/p74_63
+w 0 copper +stands/p71_67 +stands/p74_67
+w 0 copper +stands/p71_71 +stands/p74_71
+w 0 copper +stands/p71_75 +stands/p74_75
+w 0 copper +stands/p71_79 +stands/p74_79
+w 0 copper +stands/p71_83 +stands/p74_83
+w 0 copper +stands/p71_87 +stands/p74_87
+w 0 copper +stands/p71_91 +stands/p71_93
+w 0 copper +stands/p71_91 +stands/p74_91
+w 0 copper +stands/p74_22 +stands/p81_24
+w 0 copper +stands/p74_49 +stands/p74_51
+w 0 copper +stands/p74_51 +stands/p74_55
+w 0 copper +stands/p74_55 +stands/p74_59
+w 0 copper +stands/p74_59 +stands/p74_63
+w 0 copper +stands/p74_63 +stands/p74_67
+w 0 copper +stands/p74_67 +stands/p74_71
+w 0 copper +stands/p74_71 +stands/p74_75
+w 0 copper +stands/p74_71 +stands/p81_70
+w 0 copper +stands/p74_75 +stands/p74_79
+w 0 copper +stands/p74_79 +stands/p74_83
+w 0 copper +stands/p74_83 +stands/p74_87
+w 0 copper +stands/p74_87 +stands/p74_91
+w 0 copper +stands/p74_91 +stands/p74_93
+w 0 copper +stands/p78_40 +stands/p86_40
+w 0 copper +stands/p81_24 +stands/p88_26
+w 0 copper +stands/p81_50 +stands/p81_52
+w 0 copper +stands/p81_50 +stands/p83_49
+w 0 copper +stands/p81_58 +stands/p83_59
+w 0 copper +stands/p81_64 +stands/p83_63
+w 0 copper +stands/p81_70 +stands/p83_71
+w 0 copper +stands/p81_76 +stands/p83_75
+w 0 copper +stands/p81_82 +stands/p83_83
+w 0 copper +stands/p81_88 +stands/p83_87
+w 0 copper +stands/p81_92 +stands/p83_91
+w 0 copper +stands/p83_49 +stands/p83_51
+w 0 copper +stands/p83_51 +stands/p86_51
+w 0 copper +stands/p83_55 +stands/p86_55
+w 0 copper +stands/p83_59 +stands/p86_59
+w 0 copper +stands/p83_63 +stands/p86_63
+w 0 copper +stands/p83_67 +stands/p86_67
+w 0 copper +stands/p83_71 +stands/p86_71
+w 0 copper +stands/p83_75 +stands/p86_75
+w 0 copper +stands/p83_79 +stands/p86_79
+w 0 copper +stands/p83_83 +stands/p86_83
+w 0 copper +stands/p83_87 +stands/p86_87
+w 0 copper +stands/p83_91 +stands/p83_93
+w 0 copper +stands/p83_91 +stands/p86_91
+w 0 copper +stands/p86_40 +stands/p94_40
+w 0 copper +stands/p86_49 +stands/p86_51
+w 0 copper +stands/p86_51 +stands/p86_55
+w 0 copper +stands/p86_55 +stands/p86_59
+w 0 copper +stands/p86_59 +stands/p86_63
+w 0 copper +stands/p86_63 +stands/p86_67
+w 0 copper +stands/p86_67 +stands/p86_71
+w 0 copper +stands/p86_71 +stands/p86_75
+w 0 copper +stands/p86_71 +stands/p93_70
+w 0 copper +stands/p86_75 +stands/p86_79
+w 0 copper +stands/p86_79 +stands/p86_83
+w 0 copper +stands/p86_83 +stands/p86_87
+w 0 copper +stands/p86_87 +stands/p86_91
+w 0 copper +stands/p86_91 +stands/p86_93
+w 0 copper +stands/p88_26 +stands/p95_28
+w 0 copper +stands/p93_50 +stands/p93_52
+w 0 copper +stands/p93_52 +stands/p97_54
+w 0 copper +stands/p93_58 +stands/p97_54
+w 0 copper +stands/p93_64 +stands/p97_62
+w 0 copper +stands/p93_70 +stands/p97_70
+w 0 copper +stands/p93_76 +stands/p97_78
+w 0 copper +stands/p93_82 +stands/p97_78
+w 0 copper +stands/p93_88 +stands/p93_92
+w 0 copper +stands/p93_88 +stands/p97_86
+w 0 copper +stands/p94_40 +stands/p97_40
+w 0 copper +stands/p94_40 +stands/p97_47
+w 0 copper +stands/p94_102 +stands/p97_94
+w 0 copper +stands/p95_28 +stands/p102_30
+w 0 copper +stands/p97_40 +stands/p104_40
+w 0 copper +stands/p97_47 +stands/p97_54
+w 0 copper +stands/p97_54 +stands/p97_62
+w 0 copper +stands/p97_54 +stands/p101_55
+w 0 copper +stands/p97_62 +stands/p97_70
+w 0 copper +stands/p97_70 +stands/p97_78
+w 0 copper +stands/p97_78 +stands/p97_86
+w 0 copper +stands/p97_86 +stands/p97_94
+w 0 copper +stands/p101_49 +stands/p101_51
+w 0 copper +stands/p101_49 +stands/p106_44
+w 0 copper +stands/p101_51 +stands/p101_55
+w 0 copper +stands/p101_51 +stands/p104_51
+w 0 copper +stands/p101_55 +stands/p101_59
+w 0 copper +stands/p101_55 +stands/p104_55
+w 0 copper +stands/p101_59 +stands/p101_63
+w 0 copper +stands/p101_59 +stands/p104_59
+w 0 copper +stands/p101_63 +stands/p101_67
+w 0 copper +stands/p101_63 +stands/p104_63
+w 0 copper +stands/p101_67 +stands/p101_71
+w 0 copper +stands/p101_67 +stands/p104_67
+w 0 copper +stands/p101_71 +stands/p101_75
+w 0 copper +stands/p101_71 +stands/p104_71
+w 0 copper +stands/p101_75 +stands/p101_79
+w 0 copper +stands/p101_75 +stands/p104_75
+w 0 copper +stands/p101_79 +stands/p101_83
+w 0 copper +stands/p101_79 +stands/p104_79
+w 0 copper +stands/p101_83 +stands/p101_87
+w 0 copper +stands/p101_83 +stands/p104_83
+w 0 copper +stands/p101_87 +stands/p101_91
+w 0 copper +stands/p101_87 +stands/p104_87
+w 0 copper +stands/p101_91 +stands/p101_93
+w 0 copper +stands/p101_91 +stands/p104_91
+w 0 copper +stands/p102_30 +stands/p106_36
+w 0 copper +stands/p102_30 +stands/p109_32
+w 0 copper +stands/p104_40 +stands/p112_40
+w 0 copper +stands/p104_49 +stands/p104_51
+w 0 copper +stands/p104_51 +stands/p104_55
+w 0 copper +stands/p104_55 +stands/p104_59
+w 0 copper +stands/p104_59 +stands/p104_63
+w 0 copper +stands/p104_63 +stands/p104_67
+w 0 copper +stands/p104_67 +stands/p104_71
+w 0 copper +stands/p104_71 +stands/p104_75
+w 0 copper +stands/p104_71 +stands/p111_70
+w 0 copper +stands/p104_75 +stands/p104_79
+w 0 copper +stands/p104_79 +stands/p104_83
+w 0 copper +stands/p104_83 +stands/p104_87
+w 0 copper +stands/p104_87 +stands/p104_91
+w 0 copper +stands/p104_91 +stands/p104_93
+w 0 copper +stands/p106_36 +stands/p106_43
+w 0 copper +stands/p106_43 +stands/p106_44
+w 0 copper +stands/p109_32 +stands/p115_32
+w 0 copper +stands/p111_50 +stands/p111_52
+w 0 copper +stands/p111_50 +stands/p116_51
+w 0 copper +stands/p111_52 +stands/p111_58
+w 0 copper +stands/p111_58 +stands/p111_64
+w 0 copper +stands/p111_64 +stands/p111_70
+w 0 copper +stands/p111_70 +stands/p111_76
+w 0 copper +stands/p111_76 +stands/p111_82
+w 0 copper +stands/p111_82 +stands/p111_88
+w 0 copper +stands/p111_88 +stands/p111_92
+w 0 copper +stands/p112_40 +stands/p120_40
+w 0 copper +stands/p115_32 +stands/p122_32
+w 0 copper +stands/p116_49 +stands/p116_51
+w 0 copper +stands/p116_51 +stands/p116_55
+w 0 copper +stands/p116_55 +stands/p116_59
+w 0 copper +stands/p116_59 +stands/p116_63
+w 0 copper +stands/p116_63 +stands/p116_67
+w 0 copper +stands/p116_67 +stands/p116_71
+w 0 copper +stands/p116_71 +stands/p116_75
+w 0 copper +stands/p116_71 +stands/p123_70
+w 0 copper +stands/p116_75 +stands/p116_79
+w 0 copper +stands/p116_79 +stands/p116_83
+w 0 copper +stands/p116_83 +stands/p116_87
+w 0 copper +stands/p116_87 +stands/p116_91
+w 0 copper +stands/p116_91 +stands/p116_93
+w 0 copper +stands/p120_40 +stands/p128_40
+w 0 copper +stands/p122_32 +stands/p129_32
+w 0 copper +stands/p123_50 +stands/p123_52
+w 0 copper +stands/p123_50 +stands/p128_51
+w 0 copper +stands/p123_52 +stands/p123_58
+w 0 copper +stands/p123_58 +stands/p123_64
+w 0 copper +stands/p123_64 +stands/p123_70
+w 0 copper +stands/p123_70 +stands/p123_76
+w 0 copper +stands/p123_76 +stands/p123_82
+w 0 copper +stands/p123_82 +stands/p123_88
+w 0 copper +stands/p123_88 +stands/p123_92
+w 0 copper +stands/p128_40 +stands/p136_40
+w 0 copper +stands/p128_49 +stands/p128_51
+w 0 copper +stands/p128_51 +stands/p128_55
+w 0 copper +stands/p128_55 +stands/p128_59
+w 0 copper +stands/p128_59 +stands/p128_63
+w 0 copper +stands/p128_63 +stands/p128_67
+w 0 copper +stands/p128_67 +stands/p128_71
+w 0 copper +stands/p128_71 +stands/p128_75
+w 0 copper +stands/p128_75 +stands/p128_79
+w 0 copper +stands/p128_79 +stands/p128_83
+w 0 copper +stands/p128_83 +stands/p128_87
+w 0 copper +stands/p128_87 +stands/p128_91
+w 0 copper +stands/p128_91 +stands/p128_93
+w 0 copper +stands/p129_32 +stands/p136_34
+w 0 copper +stands/p135_50 +stands/p135_52
+w 0 copper +stands/p135_52 +stands/p140_52
+w 0 copper +stands/p135_58 +stands/p140_58
+w 0 copper +stands/p135_64 +stands/p140_64
+w 0 copper +stands/p135_70 +stands/p137_71
+w 0 copper +stands/p135_76 +stands/p139_78
+w 0 copper +stands/p135_82 +stands/p139_78
+w 0 copper +stands/p135_88 +stands/p135_92
+w 0 copper +stands/p135_88 +stands/p139_86
+w 0 copper +stands/p136_34 +stands/p136_40
+w 0 copper +stands/p136_40 +stands/p140_46
+w 0 copper +stands/p137_71 +stands/p139_78
+w 0 copper +stands/p137_71 +stands/p142_69
+w 0 copper +stands/p139_78 +stands/p139_86
+w 0 copper +stands/p139_86 +stands/p139_94
+w 0 copper +stands/p139_94 +stands/p139_98
+w 0 copper +stands/p139_98 +stands/p139_105
+w 0 copper +stands/p140_46 +stands/p145_49
+w 0 copper +stands/p140_52 +stands/p145_51
+w 0 copper +stands/p140_58 +stands/p145_59
+w 0 copper +stands/p140_64 +stands/p145_63
+w 0 copper +stands/p142_69 +stands/p145_69
+w 0 copper +stands/p145_49 +stands/p145_51
+w 0 copper +stands/p145_49 +stands/p150_49
+w 0 copper +stands/p145_51 +stands/p145_55
+w 0 copper +stands/p145_55 +stands/p145_59
+w 0 copper +stands/p145_59 +stands/p145_63
+w 0 copper +stands/p145_63 +stands/p145_67
+w 0 copper +stands/p145_67 +stands/p145_69
+w 0 copper +stands/p145_69 +stands/p150_69
+w 0 copper +stands/p150_49 +stands/p152_52
+w 0 copper +stands/p150_69 +stands/p152_64
+w 0 copper +stands/p152_58 +stands/p152_64
+w 0 copper +stands/p-2_40 +stands/p-10_42
+w 0 copper +stands/p-4_0 +stands/p-12_-4
+w 0 copper +stands/p-4_72 +stands/p-4_78
+w 0 copper +stands/p-4_78 +stands/p-11_78
+w 0 copper +stands/p-11_72 +stands/p-11_78
+w 0 copper +stands/p-12_-4 +stands/p-13_-11
+w 0 copper +stands/p-12_-24 +stands/p-16_-19
+w 0 copper +stands/p-13_-11 +stands/p-16_-19
+e +power/p0 small-electric-pole 9,-9 power=0
+e +power/p1 small-electric-pole -4,85 power=0
+e +power/p2 small-electric-pole 15,-12 power=0
+e +power/p3 small-electric-pole -1,66 power=0
+e +power/p4 small-electric-pole 3,60 power=0
+e +power/p5 small-electric-pole 7,54 power=0
+e +power/p6 small-electric-pole 5,47 power=0
+e +stands/p0_15 medium-electric-pole 0,15
+e +stands/p4_2 medium-electric-pole 4,2
+e +stands/p4_3 medium-electric-pole 4,3
+e +stands/p5_8 medium-electric-pole 5,8
+e +stands/p6_10 medium-electric-pole 6,10
+e +stands/p6_40 medium-electric-pole 6,40
+e +stands/p8_11 medium-electric-pole 8,11
+e +stands/p10_14 medium-electric-pole 10,14
+e +stands/p10_18 medium-electric-pole 10,18
+e +stands/p13_40 medium-electric-pole 13,40
+e +stands/p14_14 medium-electric-pole 14,14
+e +stands/p14_18 medium-electric-pole 14,18
+e +stands/p20_40 medium-electric-pole 20,40
+e +stands/p21_13 medium-electric-pole 21,13
+e +stands/p21_17 medium-electric-pole 21,17
+e +stands/p21_-8 medium-electric-pole 21,-8
+e +stands/p22_4 medium-electric-pole 22,4
+e +stands/p22_25 medium-electric-pole 22,25
+e +stands/p22_33 medium-electric-pole 22,33
+e +stands/p22_-5 medium-electric-pole 22,-5
+e +stands/p26_9 medium-electric-pole 26,9
+e +stands/p26_20 medium-electric-pole 26,20
+e +stands/p27_40 medium-electric-pole 27,40
+e +stands/p33_52 medium-electric-pole 33,52
+e +stands/p34_40 medium-electric-pole 34,40
+e +stands/p38_42 medium-electric-pole 38,42
+e +stands/p40_52 medium-electric-pole 40,52
+e +stands/p41_40 medium-electric-pole 41,40
+e +stands/p46_32 medium-electric-pole 46,32
+e +stands/p47_45 medium-electric-pole 47,45
+e +stands/p47_52 medium-electric-pole 47,52
+e +stands/p48_40 medium-electric-pole 48,40
+e +stands/p48_43 medium-electric-pole 48,43
+e +stands/p53_28 medium-electric-pole 53,28
+e +stands/p54_40 medium-electric-pole 54,40
+e +stands/p54_52 medium-electric-pole 54,52
+e +stands/p58_21 medium-electric-pole 58,21
+e +stands/p62_14 medium-electric-pole 62,14
+e +stands/p62_40 medium-electric-pole 62,40
+e +stands/p64_7 medium-electric-pole 64,7
+e +stands/p64_-1 medium-electric-pole 64,-1
+e +stands/p65_-6 medium-electric-pole 65,-6
+e +stands/p66_-13 medium-electric-pole 66,-13
+e +stands/p68_18 small-electric-pole 68,18
+e +stands/p70_40 medium-electric-pole 70,40
+e +stands/p70_42 small-electric-pole 70,42
+e +stands/p71_49 small-electric-pole 71,49
+e +stands/p71_51 small-electric-pole 71,51
+e +stands/p71_55 small-electric-pole 71,55
+e +stands/p71_59 small-electric-pole 71,59
+e +stands/p71_63 small-electric-pole 71,63
+e +stands/p71_67 small-electric-pole 71,67
+e +stands/p71_71 small-electric-pole 71,71
+e +stands/p71_75 small-electric-pole 71,75
+e +stands/p71_79 small-electric-pole 71,79
+e +stands/p71_83 small-electric-pole 71,83
+e +stands/p71_87 small-electric-pole 71,87
+e +stands/p71_91 small-electric-pole 71,91
+e +stands/p71_93 small-electric-pole 71,93
+e +stands/p74_22 small-electric-pole 74,22
+e +stands/p74_49 small-electric-pole 74,49
+e +stands/p74_51 small-electric-pole 74,51
+e +stands/p74_55 small-electric-pole 74,55
+e +stands/p74_59 small-electric-pole 74,59
+e +stands/p74_63 small-electric-pole 74,63
+e +stands/p74_67 small-electric-pole 74,67
+e +stands/p74_71 small-electric-pole 74,71
+e +stands/p74_75 small-electric-pole 74,75
+e +stands/p74_79 small-electric-pole 74,79
+e +stands/p74_83 small-electric-pole 74,83
+e +stands/p74_87 small-electric-pole 74,87
+e +stands/p74_91 small-electric-pole 74,91
+e +stands/p74_93 small-electric-pole 74,93
+e +stands/p78_40 medium-electric-pole 78,40
+e +stands/p81_24 small-electric-pole 81,24
+e +stands/p81_50 small-electric-pole 81,50
+e +stands/p81_52 small-electric-pole 81,52
+e +stands/p81_58 small-electric-pole 81,58
+e +stands/p81_64 small-electric-pole 81,64
+e +stands/p81_70 small-electric-pole 81,70
+e +stands/p81_76 small-electric-pole 81,76
+e +stands/p81_82 small-electric-pole 81,82
+e +stands/p81_88 small-electric-pole 81,88
+e +stands/p81_92 small-electric-pole 81,92
+e +stands/p83_49 small-electric-pole 83,49
+e +stands/p83_51 small-electric-pole 83,51
+e +stands/p83_55 small-electric-pole 83,55
+e +stands/p83_59 small-electric-pole 83,59
+e +stands/p83_63 small-electric-pole 83,63
+e +stands/p83_67 small-electric-pole 83,67
+e +stands/p83_71 small-electric-pole 83,71
+e +stands/p83_75 small-electric-pole 83,75
+e +stands/p83_79 small-electric-pole 83,79
+e +stands/p83_83 small-electric-pole 83,83
+e +stands/p83_87 small-electric-pole 83,87
+e +stands/p83_91 small-electric-pole 83,91
+e +stands/p83_93 small-electric-pole 83,93
+e +stands/p86_40 medium-electric-pole 86,40
+e +stands/p86_49 small-electric-pole 86,49
+e +stands/p86_51 small-electric-pole 86,51
+e +stands/p86_55 small-electric-pole 86,55
+e +stands/p86_59 small-electric-pole 86,59
+e +stands/p86_63 small-electric-pole 86,63
+e +stands/p86_67 small-electric-pole 86,67
+e +stands/p86_71 small-electric-pole 86,71
+e +stands/p86_75 small-electric-pole 86,75
+e +stands/p86_79 small-electric-pole 86,79
+e +stands/p86_83 small-electric-pole 86,83
+e +stands/p86_87 small-electric-pole 86,87
+e +stands/p86_91 small-electric-pole 86,91
+e +stands/p86_93 small-electric-pole 86,93
+e +stands/p88_26 small-electric-pole 88,26
+e +stands/p93_50 small-electric-pole 93,50
+e +stands/p93_52 small-electric-pole 93,52
+e +stands/p93_58 small-electric-pole 93,58
+e +stands/p93_64 small-electric-pole 93,64
+e +stands/p93_70 small-electric-pole 93,70
+e +stands/p93_76 small-electric-pole 93,76
+e +stands/p93_82 small-electric-pole 93,82
+e +stands/p93_88 small-electric-pole 93,88
+e +stands/p93_92 small-electric-pole 93,92
+e +stands/p94_40 medium-electric-pole 94,40
+e +stands/p94_102 medium-electric-pole 94,102
+e +stands/p95_28 small-electric-pole 95,28
+e +stands/p97_40 small-electric-pole 97,40
+e +stands/p97_47 medium-electric-pole 97,47
+e +stands/p97_54 medium-electric-pole 97,54
+e +stands/p97_62 medium-electric-pole 97,62
+e +stands/p97_70 medium-electric-pole 97,70
+e +stands/p97_78 medium-electric-pole 97,78
+e +stands/p97_86 medium-electric-pole 97,86
+e +stands/p97_94 medium-electric-pole 97,94
+e +stands/p101_49 small-electric-pole 101,49
+e +stands/p101_51 small-electric-pole 101,51
+e +stands/p101_55 small-electric-pole 101,55
+e +stands/p101_59 small-electric-pole 101,59
+e +stands/p101_63 small-electric-pole 101,63
+e +stands/p101_67 small-electric-pole 101,67
+e +stands/p101_71 small-electric-pole 101,71
+e +stands/p101_75 small-electric-pole 101,75
+e +stands/p101_79 small-electric-pole 101,79
+e +stands/p101_83 small-electric-pole 101,83
+e +stands/p101_87 small-electric-pole 101,87
+e +stands/p101_91 small-electric-pole 101,91
+e +stands/p101_93 small-electric-pole 101,93
+e +stands/p102_30 small-electric-pole 102,30
+e +stands/p104_40 medium-electric-pole 104,40
+e +stands/p104_49 small-electric-pole 104,49
+e +stands/p104_51 small-electric-pole 104,51
+e +stands/p104_55 small-electric-pole 104,55
+e +stands/p104_59 small-electric-pole 104,59
+e +stands/p104_63 small-electric-pole 104,63
+e +stands/p104_67 small-electric-pole 104,67
+e +stands/p104_71 small-electric-pole 104,71
+e +stands/p104_75 small-electric-pole 104,75
+e +stands/p104_79 small-electric-pole 104,79
+e +stands/p104_83 small-electric-pole 104,83
+e +stands/p104_87 small-electric-pole 104,87
+e +stands/p104_91 small-electric-pole 104,91
+e +stands/p104_93 small-electric-pole 104,93
+e +stands/p106_36 small-electric-pole 106,36
+e +stands/p106_43 small-electric-pole 106,43
+e +stands/p106_44 small-electric-pole 106,44
+e +stands/p109_32 small-electric-pole 109,32
+e +stands/p111_50 small-electric-pole 111,50
+e +stands/p111_52 small-electric-pole 111,52
+e +stands/p111_58 small-electric-pole 111,58
+e +stands/p111_64 small-electric-pole 111,64
+e +stands/p111_70 small-electric-pole 111,70
+e +stands/p111_76 small-electric-pole 111,76
+e +stands/p111_82 small-electric-pole 111,82
+e +stands/p111_88 small-electric-pole 111,88
+e +stands/p111_92 small-electric-pole 111,92
+e +stands/p112_40 medium-electric-pole 112,40
+e +stands/p115_32 small-electric-pole 115,32
+e +stands/p116_49 small-electric-pole 116,49
+e +stands/p116_51 small-electric-pole 116,51
+e +stands/p116_55 small-electric-pole 116,55
+e +stands/p116_59 small-electric-pole 116,59
+e +stands/p116_63 small-electric-pole 116,63
+e +stands/p116_67 small-electric-pole 116,67
+e +stands/p116_71 small-electric-pole 116,71
+e +stands/p116_75 small-electric-pole 116,75
+e +stands/p116_79 small-electric-pole 116,79
+e +stands/p116_83 small-electric-pole 116,83
+e +stands/p116_87 small-electric-pole 116,87
+e +stands/p116_91 small-electric-pole 116,91
+e +stands/p116_93 small-electric-pole 116,93
+e +stands/p120_40 medium-electric-pole 120,40
+e +stands/p122_32 small-electric-pole 122,32
+e +stands/p123_50 small-electric-pole 123,50
+e +stands/p123_52 small-electric-pole 123,52
+e +stands/p123_58 small-electric-pole 123,58
+e +stands/p123_64 small-electric-pole 123,64
+e +stands/p123_70 small-electric-pole 123,70
+e +stands/p123_76 small-electric-pole 123,76
+e +stands/p123_82 small-electric-pole 123,82
+e +stands/p123_88 small-electric-pole 123,88
+e +stands/p123_92 small-electric-pole 123,92
+e +stands/p128_40 medium-electric-pole 128,40
+e +stands/p128_49 small-electric-pole 128,49
+e +stands/p128_51 small-electric-pole 128,51
+e +stands/p128_55 small-electric-pole 128,55
+e +stands/p128_59 small-electric-pole 128,59
+e +stands/p128_63 small-electric-pole 128,63
+e +stands/p128_67 small-electric-pole 128,67
+e +stands/p128_71 small-electric-pole 128,71
+e +stands/p128_75 small-electric-pole 128,75
+e +stands/p128_79 small-electric-pole 128,79
+e +stands/p128_83 small-electric-pole 128,83
+e +stands/p128_87 small-electric-pole 128,87
+e +stands/p128_91 small-electric-pole 128,91
+e +stands/p128_93 small-electric-pole 128,93
+e +stands/p129_32 small-electric-pole 129,32
+e +stands/p135_50 small-electric-pole 135,50
+e +stands/p135_52 small-electric-pole 135,52
+e +stands/p135_58 small-electric-pole 135,58
+e +stands/p135_64 small-electric-pole 135,64
+e +stands/p135_70 small-electric-pole 135,70
+e +stands/p135_76 small-electric-pole 135,76
+e +stands/p135_82 small-electric-pole 135,82
+e +stands/p135_88 small-electric-pole 135,88
+e +stands/p135_92 small-electric-pole 135,92
+e +stands/p136_34 small-electric-pole 136,34
+e +stands/p136_40 medium-electric-pole 136,40
+e +stands/p137_71 small-electric-pole 137,71
+e +stands/p139_78 medium-electric-pole 139,78
+e +stands/p139_86 medium-electric-pole 139,86
+e +stands/p139_94 medium-electric-pole 139,94
+e +stands/p139_98 small-electric-pole 139,98
+e +stands/p139_105 small-electric-pole 139,105
+e +stands/p140_46 small-electric-pole 140,46
+e +stands/p140_52 small-electric-pole 140,52
+e +stands/p140_58 small-electric-pole 140,58
+e +stands/p140_64 small-electric-pole 140,64
+e +stands/p142_69 small-electric-pole 142,69
+e +stands/p145_49 small-electric-pole 145,49
+e +stands/p145_51 small-electric-pole 145,51
+e +stands/p145_55 small-electric-pole 145,55
+e +stands/p145_59 small-electric-pole 145,59
+e +stands/p145_63 small-electric-pole 145,63
+e +stands/p145_67 small-electric-pole 145,67
+e +stands/p145_69 small-electric-pole 145,69
+e +stands/p150_49 small-electric-pole 150,49
+e +stands/p150_69 small-electric-pole 150,69
+e +stands/p152_52 small-electric-pole 152,52
+e +stands/p152_58 small-electric-pole 152,58
+e +stands/p152_64 small-electric-pole 152,64
+e +stands/p-2_40 medium-electric-pole -2,40
+e +stands/p-4_0 medium-electric-pole -4,0
+e +stands/p-4_72 medium-electric-pole -4,72
+e +stands/p-4_78 medium-electric-pole -4,78
+e +stands/p-5_12 medium-electric-pole -5,12
+e +stands/p-6_21 medium-electric-pole -6,21
+e +stands/p-10_42 medium-electric-pole -10,42
+e +stands/p-10_88 medium-electric-pole -10,88
+e +stands/p-11_72 medium-electric-pole -11,72
+e +stands/p-11_78 medium-electric-pole -11,78
+e +stands/p-12_-4 medium-electric-pole -12,-4
+e +stands/p-12_-24 medium-electric-pole -12,-24
+e +stands/p-13_-11 medium-electric-pole -13,-11
+e +stands/p-16_-19 medium-electric-pole -16,-19
+e c2/0/p/a pipe-to-ground 22,-24 W
+e c2/0/p/b pipe-to-ground 32,-24 E
+e c2/1/p/a pipe-to-ground 33,-24 W
+e c2/1/p/b pipe-to-ground 43,-24 E
+e c2/2/p/a pipe-to-ground 44,-24 W
+e c2/2/p/b pipe-to-ground 54,-24 E
+e c2/3/p/a pipe-to-ground 55,-24 W
+e c2/3/p/b pipe-to-ground 65,-24 E
+e c2/4/p/a pipe-to-ground 66,-24 W
+e c2/4/p/b pipe-to-ground 76,-24 E
+e c2/5/p/a pipe-to-ground 77,-24 W
+e c2/5/p/b pipe-to-ground 87,-24 E
+e c2/6/p/a pipe-to-ground 88,-24 W
+e c2/6/p/b pipe-to-ground 98,-24 E
+e c2/7/p/a pipe-to-ground 99,-24 W
+e c2/7/p/b pipe-to-ground 109,-24 E
+e c2/8/p/a pipe-to-ground 110,-24 W
+e c2/8/p/b pipe-to-ground 120,-24 E
+e c2/9/p/a pipe-to-ground 121,-24 W
+e c2/9/p/b pipe-to-ground 131,-24 E
+e c2/10/p/a pipe-to-ground 132,-24 W
+e c2/10/p/b pipe-to-ground 142,-24 E
+e c2/11/p/a pipe-to-ground 143,-24 W
+e c2/11/p/b pipe-to-ground 153,-24 E
+e c3/0/p/a pipe-to-ground 155,-21
+e c3/0/p/b pipe-to-ground 155,-11 S
+e c3/1/p/a pipe-to-ground 155,-10
+e c3/1/p/b pipe-to-ground 155,0 S
+e c3/2/p/a pipe-to-ground 155,1
+e c3/2/p/b pipe-to-ground 155,11 S
+e c3/3/p/a pipe-to-ground 155,12
+e c3/3/p/b pipe-to-ground 155,22 S
+e c3/4/p/a pipe-to-ground 155,23
+e c3/4/p/b pipe-to-ground 155,33 S
+e c3/5/p/a pipe-to-ground 155,34
+e c3/5/p/b pipe-to-ground 155,44 S
+e c3/6/p/a pipe-to-ground 155,45
+e c3/6/p/b pipe-to-ground 155,55 S
+e c3/7/p/a pipe-to-ground 155,56
+e c3/7/p/b pipe-to-ground 155,66 S
+e c3/8/p/a pipe-to-ground 155,67
+e c3/8/p/b pipe-to-ground 155,77 S
+e c3/9/p/a pipe-to-ground 155,78
+e c3/9/p/b pipe-to-ground 155,88 S
+e c3/10/p/a pipe-to-ground 155,89
+e c3/10/p/b pipe-to-ground 155,99 S
+e j1/m/m pumpjack 6,-9
+e j2/m/m pumpjack 11,-9
+e j3/m/m pumpjack 16,-9
+e w2/0/p/a pipe-to-ground -7,-26 W
+e w2/0/p/b pipe-to-ground 3,-26 E
+e w2/1/p/a pipe-to-ground 4,-26 W
+e w2/1/p/b pipe-to-ground 14,-26 E
+e w2/2/p/a pipe-to-ground 15,-26 W
+e w2/2/p/b pipe-to-ground 25,-26 E
+e w2/3/p/a pipe-to-ground 26,-26 W
+e w2/3/p/b pipe-to-ground 36,-26 E
+e w2/4/p/a pipe-to-ground 37,-26 W
+e w2/4/p/b pipe-to-ground 47,-26 E
+e w2/5/p/a pipe-to-ground 48,-26 W
+e w2/5/p/b pipe-to-ground 58,-26 E
+e w2/6/p/a pipe-to-ground 59,-26 W
+e w2/6/p/b pipe-to-ground 69,-26 E
+e w2/7/p/a pipe-to-ground 70,-26 W
+e w2/7/p/b pipe-to-ground 80,-26 E
+e w2/8/p/a pipe-to-ground 81,-26 W
+e w2/8/p/b pipe-to-ground 91,-26 E
+e w2/9/p/a pipe-to-ground 92,-26 W
+e w2/9/p/b pipe-to-ground 102,-26 E
+e w2/10/p/a pipe-to-ground 103,-26 W
+e w2/10/p/b pipe-to-ground 113,-26 E
+e w2/11/p/a pipe-to-ground 114,-26 W
+e w2/11/p/b pipe-to-ground 124,-26 E
+e w2/12/p/a pipe-to-ground 125,-26 W
+e w2/12/p/b pipe-to-ground 135,-26 E
+e w2/13/p/a pipe-to-ground 136,-26 W
+e w2/13/p/b pipe-to-ground 146,-26 E
+e w2/14/p/a pipe-to-ground 147,-26 W
+e w2/14/p/b pipe-to-ground 157,-26 E
+e w3/0/p/a pipe-to-ground 158,-21
+e w3/0/p/b pipe-to-ground 158,-11 S
+e w3/1/p/a pipe-to-ground 158,-10
+e w3/1/p/b pipe-to-ground 158,0 S
+e w3/2/p/a pipe-to-ground 158,1
+e w3/2/p/b pipe-to-ground 158,11 S
+e w3/3/p/a pipe-to-ground 158,12
+e w3/3/p/b pipe-to-ground 158,22 S
+e w3/4/p/a pipe-to-ground 158,23
+e w3/4/p/b pipe-to-ground 158,33 S
+e w3/5/p/a pipe-to-ground 158,34
+e w3/5/p/b pipe-to-ground 158,44 S
+e w3/6/p/a pipe-to-ground 158,45
+e w3/6/p/b pipe-to-ground 158,55 S
+e w3/7/p/a pipe-to-ground 158,56
+e w3/7/p/b pipe-to-ground 158,66 S
+e w3/8/p/a pipe-to-ground 158,67
+e w3/8/p/b pipe-to-ground 158,77 S
+e w3/9/p/a pipe-to-ground 158,78
+e w3/9/p/b pipe-to-ground 158,88 S
+e w3/10/p/a pipe-to-ground 158,89
+e w3/10/p/b pipe-to-ground 158,99 S
+e ~ca/g0 pipe-to-ground 17,-23 net=ca
+e ~ca/g1 pipe-to-ground 17,-13 S net=ca
+e ~ca/p0 pipe 12,-11 net=ca
+e ~ca/p1 pipe 11,-11 net=ca
+e ~ca/p1.p0 pipe 155,-22 net=ca
+e ~ca/p1.p1 pipe 155,-23 net=ca
+e ~ca/p1.p2 pipe 155,-24 net=ca
+e ~ca/p1.p3 pipe 154,-24 net=ca
+e ~ca/p2 pipe 10,-11 net=ca
+e ~ca/p3 pipe 9,-11 net=ca
+e ~ca/p4 pipe 8,-11 net=ca
+e ~ca/p5 pipe 7,-11 net=ca
+e ~ca/p6 pipe 17,-11 net=ca
+e ~ca/p7 pipe 16,-11 net=ca
+e ~ca/p8 pipe 15,-11 net=ca
+e ~ca/p9 pipe 14,-11 net=ca
+e ~ca/p10 pipe 13,-11 net=ca
+e ~ca/p11 pipe 21,-24 net=ca
+e ~ca/p12 pipe 20,-24 net=ca
+e ~ca/p13 pipe 19,-24 net=ca
+e ~ca/p14 pipe 18,-24 net=ca
+e ~ca/p15 pipe 17,-24 net=ca
+e ~ca/p16 pipe 17,-12 net=ca
+e ~wb/p0 pipe 158,-22 net=wb
+e ~wb/p1 pipe 158,-23 net=wb
+e ~wb/p2 pipe 158,-24 net=wb
+e ~wb/p3 pipe 158,-25 net=wb
+e ~wb/p4 pipe 158,-26 net=wb

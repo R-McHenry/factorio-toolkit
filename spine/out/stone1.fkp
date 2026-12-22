@@ -1,0 +1,100 @@
+fkp 3 stone1
+inst link module origin 0,0 rot 0 box 53,-1,64,28
+inst link/l literal origin 0,0 rot 0
+inst r1 stack origin 66,-12 rot 1
+inst r1/0 module origin 66,-12 rot 1 box 0,-3,6,3
+inst r1/0/b literal origin 66,-12 rot 1
+inst r1/0/n1 module origin 68,-11 rot 3 box -1,-1,1,1
+inst r1/0/n1/m literal origin 68,-11 rot 3
+inst r1/0/n2 module origin 68,-8 rot 3 box -1,-1,1,1
+inst r1/0/n2/m literal origin 68,-8 rot 3
+inst r1/0/s1 module origin 64,-11 rot 1 box -1,-1,1,1
+inst r1/0/s1/m literal origin 64,-11 rot 1
+inst r1/0/s2 module origin 64,-8 rot 1 box -1,-1,1,1
+inst r1/0/s2/m literal origin 64,-8 rot 1
+inst run stack origin 66,-4 rot 1
+inst run/0 module origin 66,-4 rot 1 box 0,0,0,0
+inst run/0/b literal origin 66,-4 rot 1
+inst run/1 module origin 66,-3 rot 1 box 0,0,0,0
+inst run/1/b literal origin 66,-3 rot 1
+inst run/2 module origin 66,-2 rot 1 box 0,0,0,0
+inst run/2/b literal origin 66,-2 rot 1
+inst run/3 module origin 66,-1 rot 1 box 0,0,0,0
+inst run/3/b literal origin 66,-1 rot 1
+inst run/4 module origin 66,0 rot 1 box 0,0,0,0
+inst run/4/b literal origin 66,0 rot 1
+inst run/5 module origin 66,1 rot 1 box 0,0,0,0
+inst run/5/b literal origin 66,1 rot 1
+inst run/6 module origin 66,2 rot 1 box 0,0,0,0
+inst run/6/b literal origin 66,2 rot 1
+inst run/7 module origin 66,3 rot 1 box 0,0,0,0
+inst run/7/b literal origin 66,3 rot 1
+net a
+net b
+net r1/0/a
+net run/0/a
+net run/1/a
+net run/2/a
+net run/3/a
+net run/4/a
+net run/5/a
+net run/6/a
+net run/7/a
+net run/mate0.0
+net run/mate0.1
+net run/mate0.2
+net run/mate0.3
+net run/mate0.4
+net run/mate0.5
+net run/mate0.6
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 link/l/5
+w 0 copper +stands/p41_40 +stands/p48_40
+w 0 copper +stands/p46_32 +stands/p48_40
+w 0 copper +stands/p46_32 link/l/1
+w 0 copper +stands/p48_40 +stands/p54_40
+w 0 copper +stands/p54_40 +stands/p62_40
+w 0 copper +stands/p62_40 +stands/p70_40
+w 0 copper +stands/p70_40 +stands/p78_40
+w 0 copper +stands/p78_40 +stands/p86_40
+w 0 copper link/l/1 link/l/2
+w 0 copper link/l/2 link/l/3
+w 0 copper link/l/3 link/l/4
+w 0 copper link/l/4 link/l/5
+e +power/p0 medium-electric-pole 66,-13 power=0
+e +power/p1 medium-electric-pole 65,-6 power=0
+e +stands/p41_40 medium-electric-pole 41,40
+e +stands/p46_32 medium-electric-pole 46,32
+e +stands/p48_40 medium-electric-pole 48,40
+e +stands/p54_40 medium-electric-pole 54,40
+e +stands/p62_40 medium-electric-pole 62,40
+e +stands/p70_40 medium-electric-pole 70,40
+e +stands/p78_40 medium-electric-pole 78,40
+e +stands/p86_40 medium-electric-pole 86,40
+e link/l/1 medium-electric-pole 53,28
+e link/l/2 medium-electric-pole 58,21
+e link/l/3 medium-electric-pole 62,14
+e link/l/4 medium-electric-pole 64,7
+e link/l/5 medium-electric-pole 64,-1
+e r1/0/b/1 transport-belt 66,-12 S
+e r1/0/b/2 transport-belt 66,-11 S
+e r1/0/b/3 transport-belt 66,-10 S
+e r1/0/b/4 transport-belt 66,-9 S
+e r1/0/b/5 transport-belt 66,-8 S
+e r1/0/b/6 transport-belt 66,-7 S
+e r1/0/b/7 transport-belt 66,-6 S
+e r1/0/n1/m/m electric-mining-drill 68,-11 W resource=stone
+e r1/0/n2/m/m electric-mining-drill 68,-8 W resource=stone
+e r1/0/s1/m/m electric-mining-drill 64,-11 E resource=stone
+e r1/0/s2/m/m electric-mining-drill 64,-8 E resource=stone
+e run/0/b/b transport-belt 66,-4 S
+e run/1/b/b transport-belt 66,-3 S
+e run/2/b/b transport-belt 66,-2 S
+e run/3/b/b transport-belt 66,-1 S
+e run/4/b/b transport-belt 66,0 S
+e run/5/b/b transport-belt 66,1 S
+e run/6/b/b transport-belt 66,2 S
+e run/7/b/b transport-belt 66,3 S
+e ~a/b0 transport-belt 66,-5 S net=a

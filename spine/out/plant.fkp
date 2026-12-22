@@ -1,0 +1,113 @@
+fkp 3 plant
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p3 +stands/p8_11
+w 0 copper +stands/p8_11 +stands/p10_14
+w 0 copper +stands/p10_14 +stands/p10_18
+w 0 copper +stands/p10_14 +stands/p14_14
+w 0 copper +stands/p10_18 +stands/p14_18
+w 0 copper +stands/p14_14 +stands/p14_18
+w plant/temp red plant/c/feed plant/reactor/m/m
+e +power/p0 medium-electric-pole -12,-4 power=0
+e +power/p1 medium-electric-pole -13,-11 power=0
+e +power/p2 medium-electric-pole -4,0 power=0
+e +power/p3 medium-electric-pole 4,3 power=0
+e +stands/p8_11 medium-electric-pole 8,11
+e +stands/p10_14 medium-electric-pole 10,14
+e +stands/p10_18 medium-electric-pole 10,18
+e +stands/p14_14 medium-electric-pole 14,14
+e +stands/p14_18 medium-electric-pole 14,18
+e plant/c/3 heat-pipe -14,-11
+e plant/c/4 heat-pipe -14,-10
+e plant/c/5 heat-pipe -14,-9
+e plant/c/6 heat-pipe -13,-9
+e plant/c/7 heat-pipe -12,-9
+e plant/c/8 heat-pipe -11,-9
+e plant/c/9 heat-pipe -10,-11
+e plant/c/10 heat-pipe -10,-10
+e plant/c/11 heat-pipe -10,-9
+e plant/c/12 pipe -12,-8
+e plant/c/feed inserter -15,-14 W circuit_condition='{"comparator":"<","constant":650,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true
+e plant/c/req requester-chest -16,-14 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"uranium-fuel-cell","quality":"normal"}],"index":1}]}'
+e plant/e1/m/m steam-turbine -10,-4 S
+e plant/e2/m/m steam-turbine -10,1 S
+e plant/east/m/m heat-exchanger -10,-8 S
+e plant/reactor/m/m nuclear-reactor -12,-14 fuel=uranium-fuel-cell read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
+e plant/w1/m/m steam-turbine -14,-4 S
+e plant/w2/m/m steam-turbine -14,1 S
+e plant/west/m/m heat-exchanger -14,-8 S
+e pump/m/m offshore-pump -33,-33
+e ~water/p0 pipe -8,-8 S net=water
+e ~water/p1 pipe -8,-9 S net=water
+e ~water/p2 pipe -8,-10 S net=water
+e ~water/p3 pipe -8,-11 S net=water
+e ~water/p4 pipe -8,-12 S net=water
+e ~water/p5 pipe -8,-13 S net=water
+e ~water/p6 pipe -8,-14 S net=water
+e ~water/p7 pipe -8,-15 S net=water
+e ~water/p8 pipe -8,-16 S net=water
+e ~water/p9 pipe -8,-17 S net=water
+e ~water/p10 pipe -8,-18 S net=water
+e ~water/p11 pipe -8,-19 S net=water
+e ~water/p12 pipe -8,-20 S net=water
+e ~water/p13 pipe -8,-21 S net=water
+e ~water/p14 pipe -8,-22 S net=water
+e ~water/p15 pipe -8,-23 S net=water
+e ~water/p16 pipe -8,-24 S net=water
+e ~water/p17 pipe -8,-25 S net=water
+e ~water/p18 pipe -8,-26 S net=water
+e ~water/p19 pipe -8,-27 S net=water
+e ~water/p20 pipe -8,-28 S net=water
+e ~water/p21 pipe -8,-29 S net=water
+e ~water/p22 pipe -8,-30 S net=water
+e ~water/p23 pipe -8,-31 S net=water
+e ~water/p24 pipe -8,-32 S net=water
+e ~water/p25 pipe -9,-32 S net=water
+e ~water/p26 pipe -10,-32 S net=water
+e ~water/p27 pipe -11,-32 S net=water
+e ~water/p28 pipe -12,-32 S net=water
+e ~water/p29 pipe -13,-32 S net=water
+e ~water/p30 pipe -14,-32 S net=water
+e ~water/p31 pipe -15,-32 S net=water
+e ~water/p32 pipe -16,-32 S net=water
+e ~water/p33 pipe -17,-32 S net=water
+e ~water/p34 pipe -18,-32 S net=water
+e ~water/p35 pipe -19,-32 S net=water
+e ~water/p36 pipe -20,-32 S net=water
+e ~water/p37 pipe -21,-32 S net=water
+e ~water/p38 pipe -22,-32 S net=water
+e ~water/p39 pipe -23,-32 S net=water
+e ~water/p40 pipe -24,-32 S net=water
+e ~water/p41 pipe -25,-32 S net=water
+e ~water/p42 pipe -26,-32 S net=water
+e ~water/p43 pipe -27,-32 S net=water
+e ~water/p44 pipe -28,-32 S net=water
+e ~water/p45 pipe -29,-32 S net=water
+e ~water/p46 pipe -30,-32 S net=water
+e ~water/p47 pipe -31,-32 S net=water
+e ~water/p48 pipe -32,-32 S net=water
+e ~water/p49 pipe -33,-32 S net=water

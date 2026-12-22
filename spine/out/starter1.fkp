@@ -1,0 +1,91 @@
+fkp 3 starter
+inst cable module origin 24,6 rot 2 box 1,-1,6,1
+inst cable/c module origin 18,6 rot 2 box 0,0,0,0
+inst cable/c/m literal origin 18,6 rot 2
+inst cable/h literal origin 24,6 rot 2
+inst cable/m module origin 21,6 rot 2 box -1,-1,1,1
+inst cable/m/m literal origin 21,6 rot 2
+inst circuit module origin 24,6 rot 0 box 1,-1,6,1
+inst circuit/c module origin 30,6 rot 0 box 0,0,0,0
+inst circuit/c/m literal origin 30,6 rot 0
+inst circuit/h literal origin 24,6 rot 0
+inst circuit/m module origin 27,6 rot 0 box -1,-1,1,1
+inst circuit/m/m literal origin 27,6 rot 0
+inst kiln module origin 24,23 rot 1 box 1,-1,6,1
+inst kiln/c module origin 24,29 rot 1 box 0,0,0,0
+inst kiln/c/m literal origin 24,29 rot 1
+inst kiln/h literal origin 24,23 rot 1
+inst kiln/m module origin 24,26 rot 1 box -1,-1,1,1
+inst kiln/m/m literal origin 24,26 rot 1
+inst l1 module origin -9,10 rot 0 box 1,-1,4,1
+inst l1/h literal origin -9,10 rot 0
+inst l1/m module origin -6,10 rot 0 box -1,-1,1,1
+inst l1/m/m literal origin -6,10 rot 0
+inst packs module origin -9,10 rot 0 box 0,0,0,0
+inst packs/h literal origin -9,10 rot 0
+inst parts module origin 24,6 rot 0 box 0,0,0,0
+inst parts/h literal origin 24,6 rot 0
+inst tools module origin 24,23 rot 0 box 0,0,0,0
+inst tools/h literal origin 24,23 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p4
+w 0 copper +power/p0 +power/p8
+w 0 copper +power/p1 +power/p5
+w 0 copper +power/p2 +power/p9
+w 0 copper +power/p3 +power/p8
+w 0 copper +power/p4 +stands/p21_13
+w 0 copper +power/p5 +stands/p21_17
+w 0 copper +power/p6 +power/p9
+w 0 copper +power/p7 +stands/p4_3
+w 0 copper +power/p9 +stands/p8_11
+w 0 copper +stands/p4_3 +stands/p8_11
+w 0 copper +stands/p4_3 +stands/p-4_0
+w 0 copper +stands/p8_11 +stands/p10_14
+w 0 copper +stands/p10_14 +stands/p10_18
+w 0 copper +stands/p10_14 +stands/p14_14
+w 0 copper +stands/p10_18 +stands/p14_18
+w 0 copper +stands/p14_14 +stands/p14_18
+w 0 copper +stands/p14_14 +stands/p21_13
+w 0 copper +stands/p14_18 +stands/p21_17
+w 0 copper +stands/p21_13 +stands/p21_17
+w 0 copper +stands/p-4_0 +stands/p-12_-4
+w 0 copper +stands/p-12_-4 +stands/p-13_-11
+e +power/p0 medium-electric-pole 22,4 power=0
+e +power/p1 medium-electric-pole 22,25 power=0
+e +power/p2 medium-electric-pole -6,21 power=0
+e +power/p3 medium-electric-pole 21,-8 power=0
+e +power/p4 medium-electric-pole 26,9 power=0
+e +power/p5 medium-electric-pole 26,20 power=0
+e +power/p6 medium-electric-pole -5,12 power=0
+e +power/p7 medium-electric-pole 4,2 power=0
+e +power/p8 medium-electric-pole 22,-5 power=0
+e +power/p9 medium-electric-pole 0,15 power=0
+e +stands/p4_3 medium-electric-pole 4,3
+e +stands/p8_11 medium-electric-pole 8,11
+e +stands/p10_14 medium-electric-pole 10,14
+e +stands/p10_18 medium-electric-pole 10,18
+e +stands/p14_14 medium-electric-pole 14,14
+e +stands/p14_18 medium-electric-pole 14,18
+e +stands/p21_13 medium-electric-pole 21,13
+e +stands/p21_17 medium-electric-pole 21,17
+e +stands/p-4_0 medium-electric-pole -4,0
+e +stands/p-12_-4 medium-electric-pole -12,-4
+e +stands/p-13_-11 medium-electric-pole -13,-11
+e cable/c/m/m passive-provider-chest 18,6 S
+e cable/h/feed fast-inserter 23,6 E
+e cable/h/out fast-inserter 19,6 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cable/m/m/m assembling-machine-1 21,6 S recipe=copper-cable
+e circuit/c/m/m passive-provider-chest 30,6
+e circuit/h/feed fast-inserter 25,6 W
+e circuit/h/out fast-inserter 29,6 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e circuit/m/m/m assembling-machine-1 27,6 recipe=electronic-circuit
+e kiln/c/m/m passive-provider-chest 24,29 E
+e kiln/h/feed inserter 24,24
+e kiln/h/out inserter 24,28 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"stone-furnace","type":"item"}}'
+e kiln/m/m/m assembling-machine-1 24,26 E recipe=stone-furnace
+e l1/h/feed inserter -8,10 W
+e l1/m/m/m lab -6,10
+e packs/h/req requester-chest -9,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"automation-science-pack","quality":"normal"}],"index":1}]}'
+e parts/h/req requester-chest 24,6 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}'
+e tools/h/req requester-chest 24,23 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"stone","quality":"normal"},{"comparator":"=","count":4,"index":5,"name":"transport-belt","quality":"normal"}],"index":1}]}'

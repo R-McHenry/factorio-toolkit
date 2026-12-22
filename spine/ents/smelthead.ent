@@ -1,0 +1,40 @@
+# The top of a column. Coal passes east on y=0, a splitter over each feed belt taking its share; ore comes
+# down x=5 under it and splits both ways; each feed belt starts with coal from the north, ore from the south.
+$belt.underground 5,-1 S ug=in
+$belt.underground 5,1 S ug=out
+$belt 5,2 S
+$belt.splitter 4,3 S
+$belt 4,4 W
+$belt 3,4 W
+$belt 2,4 N
+$belt 5,4 E
+$belt 6,4 E
+$belt 7,4 E
+$belt 8,4 N
+$belt 0,0 E
+$belt.splitter 1,1 E
+$belt 2,0 E
+$belt 3,0 E
+$belt 4,0 E
+$belt 5,0 E
+$belt 6,0 E
+$belt.splitter 7,1 E
+$belt 8,0 E
+$belt 9,0 E
+$belt 10,0 E
+$belt 2,1 S
+$belt 2,2 S
+$belt 8,1 S
+$belt 8,2 S
+$belt 2,3 W
+$belt 1,3 W
+$belt 0,3 S
+$belt 0,4 S
+$belt 0,5 S
+$belt 0,6 S
+$belt 8,3 E
+$belt 9,3 E
+$belt 10,3 S
+$belt 10,4 S
+$belt 10,5 S
+$belt 10,6 S

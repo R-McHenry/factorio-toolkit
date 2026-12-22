@@ -1,0 +1,230 @@
+fkp 3 coal1
+inst r1/2 module origin 48,47 rot 0 box 0,-3,6,3
+inst r1/2/b literal origin 48,47 rot 0
+inst r1/2/n1 module origin 49,45 rot 2 box -1,-1,1,1
+inst r1/2/n1/m literal origin 49,45 rot 2
+inst r1/2/n2 module origin 52,45 rot 2 box -1,-1,1,1
+inst r1/2/n2/m literal origin 52,45 rot 2
+inst r1/2/s1 module origin 49,49 rot 0 box -1,-1,1,1
+inst r1/2/s1/m literal origin 49,49 rot 0
+inst r1/2/s2 module origin 52,49 rot 0 box -1,-1,1,1
+inst r1/2/s2/m literal origin 52,49 rot 0
+inst run stack origin 59,41 rot 0
+inst run/0 module origin 59,41 rot 0 box 0,0,0,0
+inst run/0/b literal origin 59,41 rot 0
+inst run/1 module origin 60,41 rot 0 box 0,0,0,0
+inst run/1/b literal origin 60,41 rot 0
+inst run/2 module origin 61,41 rot 0 box 0,0,0,0
+inst run/2/b literal origin 61,41 rot 0
+inst run/3 module origin 62,41 rot 0 box 0,0,0,0
+inst run/3/b literal origin 62,41 rot 0
+inst run/4 module origin 63,41 rot 0 box 0,0,0,0
+inst run/4/b literal origin 63,41 rot 0
+inst run/5 module origin 64,41 rot 0 box 0,0,0,0
+inst run/5/b literal origin 64,41 rot 0
+inst run/6 module origin 65,41 rot 0 box 0,0,0,0
+inst run/6/b literal origin 65,41 rot 0
+inst run/7 module origin 66,41 rot 0 box 0,0,0,0
+inst run/7/b literal origin 66,41 rot 0
+inst run/8 module origin 67,41 rot 0 box 0,0,0,0
+inst run/8/b literal origin 67,41 rot 0
+inst run/9 module origin 68,41 rot 0 box 0,0,0,0
+inst run/9/b literal origin 68,41 rot 0
+inst run/10 module origin 69,41 rot 0 box 0,0,0,0
+inst run/10/b literal origin 69,41 rot 0
+inst run/11 module origin 70,41 rot 0 box 0,0,0,0
+inst run/11/b literal origin 70,41 rot 0
+inst run/12 module origin 71,41 rot 0 box 0,0,0,0
+inst run/12/b literal origin 71,41 rot 0
+inst run/13 module origin 72,41 rot 0 box 0,0,0,0
+inst run/13/b literal origin 72,41 rot 0
+inst run/14 module origin 73,41 rot 0 box 0,0,0,0
+inst run/14/b literal origin 73,41 rot 0
+inst run/15 module origin 74,41 rot 0 box 0,0,0,0
+inst run/15/b literal origin 74,41 rot 0
+inst run/16 module origin 75,41 rot 0 box 0,0,0,0
+inst run/16/b literal origin 75,41 rot 0
+inst run/17 module origin 76,41 rot 0 box 0,0,0,0
+inst run/17/b literal origin 76,41 rot 0
+inst run/18 module origin 77,41 rot 0 box 0,0,0,0
+inst run/18/b literal origin 77,41 rot 0
+inst run/19 module origin 78,41 rot 0 box 0,0,0,0
+inst run/19/b literal origin 78,41 rot 0
+inst run/20 module origin 79,41 rot 0 box 0,0,0,0
+inst run/20/b literal origin 79,41 rot 0
+inst run/21 module origin 80,41 rot 0 box 0,0,0,0
+inst run/21/b literal origin 80,41 rot 0
+inst run/22 module origin 81,41 rot 0 box 0,0,0,0
+inst run/22/b literal origin 81,41 rot 0
+inst run/23 module origin 82,41 rot 0 box 0,0,0,0
+inst run/23/b literal origin 82,41 rot 0
+inst run/24 module origin 83,41 rot 0 box 0,0,0,0
+inst run/24/b literal origin 83,41 rot 0
+inst run/25 module origin 84,41 rot 0 box 0,0,0,0
+inst run/25/b literal origin 84,41 rot 0
+inst run/26 module origin 85,41 rot 0 box 0,0,0,0
+inst run/26/b literal origin 85,41 rot 0
+inst run/27 module origin 86,41 rot 0 box 0,0,0,0
+inst run/27/b literal origin 86,41 rot 0
+inst run/28 module origin 87,41 rot 0 box 0,0,0,0
+inst run/28/b literal origin 87,41 rot 0
+inst run/29 module origin 88,41 rot 0 box 0,0,0,0
+inst run/29/b literal origin 88,41 rot 0
+inst run/30 module origin 89,41 rot 0 box 0,0,0,0
+inst run/30/b literal origin 89,41 rot 0
+inst run/31 module origin 90,41 rot 0 box 0,0,0,0
+inst run/31/b literal origin 90,41 rot 0
+inst run/32 module origin 91,41 rot 0 box 0,0,0,0
+inst run/32/b literal origin 91,41 rot 0
+inst run/33 module origin 92,41 rot 0 box 0,0,0,0
+inst run/33/b literal origin 92,41 rot 0
+inst run/34 module origin 93,41 rot 0 box 0,0,0,0
+inst run/34/b literal origin 93,41 rot 0
+inst run/35 module origin 94,41 rot 0 box 0,0,0,0
+inst run/35/b literal origin 94,41 rot 0
+inst run/36 module origin 95,41 rot 0 box 0,0,0,0
+inst run/36/b literal origin 95,41 rot 0
+inst run/37 module origin 96,41 rot 0 box 0,0,0,0
+inst run/37/b literal origin 96,41 rot 0
+inst run/38 module origin 97,41 rot 0 box 0,0,0,0
+inst run/38/b literal origin 97,41 rot 0
+inst up stack origin 56,52 rot 3
+inst up/0 module origin 56,52 rot 3 box 0,0,0,0
+inst up/0/b literal origin 56,52 rot 3
+inst up/1 module origin 56,51 rot 3 box 0,0,0,0
+inst up/1/b literal origin 56,51 rot 3
+inst up/2 module origin 56,50 rot 3 box 0,0,0,0
+inst up/2/b literal origin 56,50 rot 3
+inst up/3 module origin 56,49 rot 3 box 0,0,0,0
+inst up/3/b literal origin 56,49 rot 3
+inst up/4 module origin 56,48 rot 3 box 0,0,0,0
+inst up/4/b literal origin 56,48 rot 3
+inst up/5 module origin 56,47 rot 3 box 0,0,0,0
+inst up/5/b literal origin 56,47 rot 3
+inst up/6 module origin 56,46 rot 3 box 0,0,0,0
+inst up/6/b literal origin 56,46 rot 3
+inst up/7 module origin 56,45 rot 3 box 0,0,0,0
+inst up/7/b literal origin 56,45 rot 3
+inst up/8 module origin 56,44 rot 3 box 0,0,0,0
+inst up/8/b literal origin 56,44 rot 3
+inst up/9 module origin 56,43 rot 3 box 0,0,0,0
+inst up/9/b literal origin 56,43 rot 3
+net a
+net b
+net c
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p0 +power/p5
+w 0 copper +power/p1 +power/p4
+w 0 copper +power/p2 +power/p5
+w 0 copper +power/p2 +stands/p48_40
+w 0 copper +stands/p27_40 +stands/p34_40
+w 0 copper +stands/p34_40 +stands/p41_40
+w 0 copper +stands/p38_42 +stands/p41_40
+w 0 copper +stands/p41_40 +stands/p48_40
+w 0 copper +stands/p46_32 +stands/p48_40
+w 0 copper +stands/p48_40 +stands/p54_40
+w 0 copper +stands/p54_40 +stands/p62_40
+w 0 copper +stands/p62_40 +stands/p70_40
+w 0 copper +stands/p70_40 +stands/p78_40
+w 0 copper +stands/p78_40 +stands/p86_40
+w 0 copper +stands/p86_40 +stands/p94_40
+w 0 copper +stands/p94_40 +stands/p97_47
+w 0 copper +stands/p97_47 +stands/p97_54
+w 0 copper +stands/p97_54 +stands/p97_62
+e +power/p0 medium-electric-pole 47,52 power=0
+e +power/p1 medium-electric-pole 40,52 power=0
+e +power/p2 medium-electric-pole 48,43 power=0
+e +power/p3 medium-electric-pole 54,52 power=0
+e +power/p4 medium-electric-pole 33,52 power=0
+e +power/p5 medium-electric-pole 47,45 power=0
+e +stands/p27_40 medium-electric-pole 27,40
+e +stands/p34_40 medium-electric-pole 34,40
+e +stands/p38_42 medium-electric-pole 38,42
+e +stands/p41_40 medium-electric-pole 41,40
+e +stands/p46_32 medium-electric-pole 46,32
+e +stands/p48_40 medium-electric-pole 48,40
+e +stands/p54_40 medium-electric-pole 54,40
+e +stands/p62_40 medium-electric-pole 62,40
+e +stands/p70_40 medium-electric-pole 70,40
+e +stands/p78_40 medium-electric-pole 78,40
+e +stands/p86_40 medium-electric-pole 86,40
+e +stands/p94_40 medium-electric-pole 94,40
+e +stands/p97_47 medium-electric-pole 97,47
+e +stands/p97_54 medium-electric-pole 97,54
+e +stands/p97_62 medium-electric-pole 97,62
+e r1/2/b/1 transport-belt 48,47 E
+e r1/2/b/2 transport-belt 49,47 E
+e r1/2/b/3 transport-belt 50,47 E
+e r1/2/b/4 transport-belt 51,47 E
+e r1/2/b/5 transport-belt 52,47 E
+e r1/2/b/6 transport-belt 53,47 E
+e r1/2/b/7 transport-belt 54,47 E
+e r1/2/n1/m/m electric-mining-drill 49,45 S resource=coal
+e r1/2/n2/m/m electric-mining-drill 52,45 S resource=coal
+e r1/2/s1/m/m electric-mining-drill 49,49 resource=coal
+e r1/2/s2/m/m electric-mining-drill 52,49 resource=coal
+e run/0/b/b transport-belt 59,41 E
+e run/1/b/b transport-belt 60,41 E
+e run/2/b/b transport-belt 61,41 E
+e run/3/b/b transport-belt 62,41 E
+e run/4/b/b transport-belt 63,41 E
+e run/5/b/b transport-belt 64,41 E
+e run/6/b/b transport-belt 65,41 E
+e run/7/b/b transport-belt 66,41 E
+e run/8/b/b transport-belt 67,41 E
+e run/9/b/b transport-belt 68,41 E
+e run/10/b/b transport-belt 69,41 E
+e run/11/b/b transport-belt 70,41 E
+e run/12/b/b transport-belt 71,41 E
+e run/13/b/b transport-belt 72,41 E
+e run/14/b/b transport-belt 73,41 E
+e run/15/b/b transport-belt 74,41 E
+e run/16/b/b transport-belt 75,41 E
+e run/17/b/b transport-belt 76,41 E
+e run/18/b/b transport-belt 77,41 E
+e run/19/b/b transport-belt 78,41 E
+e run/20/b/b transport-belt 79,41 E
+e run/21/b/b transport-belt 80,41 E
+e run/22/b/b transport-belt 81,41 E
+e run/23/b/b transport-belt 82,41 E
+e run/24/b/b transport-belt 83,41 E
+e run/25/b/b transport-belt 84,41 E
+e run/26/b/b transport-belt 85,41 E
+e run/27/b/b transport-belt 86,41 E
+e run/28/b/b transport-belt 87,41 E
+e run/29/b/b transport-belt 88,41 E
+e run/30/b/b transport-belt 89,41 E
+e run/31/b/b transport-belt 90,41 E
+e run/32/b/b transport-belt 91,41 E
+e run/33/b/b transport-belt 92,41 E
+e run/34/b/b transport-belt 93,41 E
+e run/35/b/b transport-belt 94,41 E
+e run/36/b/b transport-belt 95,41 E
+e run/37/b/b transport-belt 96,41 E
+e run/38/b/b transport-belt 97,41 E
+e up/0/b/b transport-belt 56,52
+e up/1/b/b transport-belt 56,51
+e up/2/b/b transport-belt 56,50
+e up/3/b/b transport-belt 56,49
+e up/4/b/b transport-belt 56,48
+e up/5/b/b transport-belt 56,47
+e up/6/b/b transport-belt 56,46
+e up/7/b/b transport-belt 56,45
+e up/8/b/b transport-belt 56,44
+e up/9/b/b transport-belt 56,43
+e ~a/b0 transport-belt 55,47 S net=a|a
+e ~a/b1 transport-belt 55,48 S net=a|a
+e ~a/b2 transport-belt 55,49 S net=a|a
+e ~a/b3 transport-belt 55,50 S net=a|a
+e ~a/b4 transport-belt 55,51 S net=a|a
+e ~a/b5 transport-belt 55,52 S net=a|a
+e ~a/b6 transport-belt 55,53 E net=a|a
+e ~a/b7 transport-belt 56,53 net=a|a
+e ~a/b8 transport-belt 55,54 net=a|a
+e ~a/p1.b0 transport-belt 56,42 net=a
+e ~a/p1.b1 transport-belt 56,41 E net=a
+e ~a/p1.b2 transport-belt 57,41 E net=a
+e ~a/p1.b3 transport-belt 58,41 E net=a

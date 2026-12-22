@@ -1,0 +1,16 @@
+# west to the iron and copper patches, east to the bank
+roboport -30,52
+roboport 47,28
+medium-electric-pole 22,33
+medium-electric-pole 20,40
+medium-electric-pole 13,40
+medium-electric-pole 6,40
+medium-electric-pole -2,40
+medium-electric-pole -10,42
+medium-electric-pole -18,45
+medium-electric-pole -26,48
+medium-electric-pole 27,40
+medium-electric-pole 34,40
+medium-electric-pole 41,40
+medium-electric-pole 48,40
+medium-electric-pole 46,32

@@ -1,0 +1,27 @@
+fkp 3 chain
+inst one/e literal origin 0,0 rot 0
+inst three/e literal origin 0,0 rot 0
+inst two module origin 0,0 rot 0 box -32,25,141,152
+inst two/e literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper one/e/14 one/e/15
+w 0 copper one/e/14 two/e/2
+w 0 copper three/e/2 two/e/8
+w 0 copper two/e/2 two/e/3
+w 0 copper two/e/3 two/e/4
+w 0 copper two/e/4 two/e/5
+w 0 copper two/e/5 two/e/6
+w 0 copper two/e/6 two/e/7
+w 0 copper two/e/7 two/e/8
+e one/e/14 medium-electric-pole 48,40
+e one/e/15 medium-electric-pole 46,32
+e three/e/2 medium-electric-pole 97,54
+e two/e/1 roboport 97,50
+e two/e/2 medium-electric-pole 54,40
+e two/e/3 medium-electric-pole 62,40
+e two/e/4 medium-electric-pole 70,40
+e two/e/5 medium-electric-pole 78,40
+e two/e/6 medium-electric-pole 86,40
+e two/e/7 medium-electric-pole 94,40
+e two/e/8 medium-electric-pole 97,47

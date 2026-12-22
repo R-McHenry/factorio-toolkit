@@ -1,0 +1,25 @@
+# The first plates: furnaces in pairs between the ore trunk and a coal belt, all on one plate row that ends
+# in the starter's chests; and stone for its furnace maker. Scaffolding.
+import Furnace from "machines.fk"
+
+module BankPair<plate = iron-plate, hand = inserter> box (0, 1) (6, 6) {
+  h = Literal<file="ents/bankpair.ent", hand=$hand> @(0, 0)
+  a = Furnace<recipe=$plate, fuel=coal> @(1, 3)
+  b = Furnace<recipe=$plate, fuel=coal> @(6, 3)
+}
+module Row box (3, 41) (46, 45) {
+  h = Literal<file="ents/bankrow.ent"> @(0, 0)
+}
+module Stone box (66, 4) (66, 5) {
+  h = Literal<file="ents/stonechest.ent"> @(0, 0)
+  set pick: connect_to_logistic_network = true
+  set pick: logistic_condition = {first_signal: {type: item, name: stone}, comparator: "<", constant: 300}
+}
+row = Row @(0, 0)
+p1 = BankPair @(38, 36)
+p2 = BankPair @(31, 36)
+p3 = BankPair @(24, 36)
+p4 = BankPair @(17, 36)
+c1 = BankPair<plate=copper-plate, hand=long-handed-inserter> @(10, 36)
+c2 = BankPair<plate=copper-plate, hand=long-handed-inserter> @(3, 36)
+stone = Stone @(0, 0)

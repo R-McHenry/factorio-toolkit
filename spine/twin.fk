@@ -1,0 +1,27 @@
+# The row most ribs are made of: pairs of makers with the product belt between them and two feed belts on
+# each outer side, one item a lane. The outer belts hold `a` | `b`, the inner ones `c` (or `c` | `d`).
+# Feeds run east; the product runs west (Twin) or east (TwinOn).
+import Assembler from "machines.fk"
+
+module Twin<recipe, a, b, c, out = $recipe, m = assembling-machine-2, hand = inserter, long = long-handed-inserter, belt = transport-belt> box (-1, 0) (1, 14) {
+  l = Literal<file="ents/twin.ent", hand=$hand, out=$hand, long=$long, belt=$belt, way=W> @(0, 0)
+  n = Assembler<entity=$m, recipe=$recipe> @(0, 4)
+  s = Assembler<entity=$m, recipe=$recipe> @(0, 10)
+  port na_i, nb_i: in $a | $b @(-1, 0, w)
+  port na_o, nb_o: out $a | $b @(1, 0, e)
+  port nc_i: in $c @(-1, 1, w)
+  port nc_o: out $c @(1, 1, e)
+  port sc_i: in $c @(-1, 13, w)
+  port sc_o: out $c @(1, 13, e)
+  port sa_i, sb_i: in $a | $b @(-1, 14, w)
+  port sa_o, sb_o: out $a | $b @(1, 14, e)
+  port p_i: in $out @(1, 7, e)
+  port p_o: out $out @(-1, 7, w)
+  net na: na_i -> na_o, n.feed
+  net nb: nb_i -> nb_o, n.feed
+  net nc: nc_i -> nc_o, n.feed
+  net sa: sa_i -> sa_o, s.feed
+  net sb: sb_i -> sb_o, s.feed
+  net sc: sc_i -> sc_o, s.feed
+  net p: p_i, n.take, s.take -> p_o
+}

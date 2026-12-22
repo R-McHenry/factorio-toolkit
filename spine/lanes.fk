@@ -1,0 +1,9 @@
+# Straight belts and the poles that stand along them.
+
+# One tile of a one-item belt running east; a Stack of them is a run.
+module Lane<item, belt = transport-belt> box (0, 0) (0, 0) {
+  b = Literal<file="ents/lane.ent", belt=$belt> @(0, 0)
+  port i: in $item @(0, 0, w)
+  port o: out $item @(0, 0, e)
+  net a: i -> o
+}

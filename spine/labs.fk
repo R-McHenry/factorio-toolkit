@@ -1,0 +1,30 @@
+# The labs (rib W2) on one sushi loop of every pack: down the service strip past the science ribs' ends,
+# back up beside it, and through the rib. A new pack is an Onto and a Reader beside its rib's end.
+import Lab from "machines.fk"
+import Reader, Onto from "sushi.fk"
+param n = 6
+param hand = inserter
+
+module LabCell<hand, belt = transport-belt> box (-1, -8) (1, 9) {
+  h = Literal<file="ents/labcell.ent", hand=$hand, belt=$belt> @(0, 0)
+  n2 = Lab @(0, -7)
+  n1 = Lab @(0, -3)
+  s1 = Lab @(0, 4)
+  s2 = Lab @(0, 8)
+  port west_i: in automation-science-pack @(1, 0, e)      # the packs' two rows, here only to set the step
+  port west_o: out automation-science-pack @(-1, 0, w)
+}
+module Belts box (45, 175) (97, 235) {
+  l = Literal<file="ents/labbelts.ent"> @(0, 0)
+}
+module Poles box (94, 157) (94, 235) {
+  p = Literal<file="ents/labpoles.ent"> @(0, 0)
+}
+loop = Belts @(0, 0)
+strip = Poles @(0, 0)
+
+r1 = Reader @(96, 195)
+red = Onto<item=automation-science-pack, limit=120, hand=$hand> @(95, 195, rot 3)
+green = Onto<item=logistic-science-pack, limit=120, hand=$hand> @(95, 196, rot 3)
+wire c1 red: r1.count -> red.gate, green.gate
+row = Stack<cell=LabCell, hand=$hand, n=$n, along=west_o> @(91, 175)

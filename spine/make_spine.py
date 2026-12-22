@@ -1,0 +1,143 @@
+"""The spine's table: its groups, and for each rib the row each belt leaves or joins on.
+
+A tap is a staircase of splitters across the group (the far belt first), one row a belt, its stub on
+`row`. A line then goes straight to the rib, under every lane between (two free cells beside every group,
+so an underground pair always fits). A load is the same staircase backwards, starting on its row.
+"""
+import sys
+from base import *
+
+GROUPS = {                       # name: (first column, belts, first row of each belt)
+    "iron": (100, 4, [107, 105, 103, 98]), "copper": (106, 4, [98, 100, 102, 104]), "circuit": (112, 2, [128, 128]),
+    "plastic": (116, 1, [160]),  # plastic | sulfur, a lane each
+    "steel": (119, 1, [155]), "coal": (122, 1, [101]), "stone": (125, 1, [102]), "brick": (128, 1, [103]),
+    "fe1": (103, 1, [])}         # the iron belt right under the first column, for the steel column
+STRIP = {94, 95, 96, 97}         # the service strip
+SPARE = {131, 134, 137}          # lanes still to come, from row 108 on
+FAR = {157, 160}                 # rows that run on to x 152, past the steel column
+WEST, EAST = 93, 140             # where a rib's line starts or ends
+SLOTS = [(97, 139), (140, 163), (164, 187), (188, 211)]   # the first section holds the manifold under the smelters
+HEAD = {                         # the smelter columns' outlets and the east strip, each to its lane
+    "iron": [[(105, 97), (103, 97), (103, 98)], [(87, 97), (87, 103), (102, 103)], [(75, 97), (75, 105), (101, 105)]],
+    "copper": [[(117, 97), (106, 97), (106, 98)], [(129, 97), (129, 99), (107, 99), (107, 100)]],
+    "coal": [[(136, 98), (136, 101), (122, 101)]],
+    "stone": [[(137, 98), (137, 102), (125, 102)]], "brick": [[(138, 98), (138, 103), (128, 103)]]}
+TAPS = [("copper", 116, "W"), ("iron", 126, "W"), ("copper", 137, "W"),                        # circuits
+        ("fe1", 106, "E"), ("coal", 108, "E"), ("coal", 157, "E"),                              # steel, oil
+        ("iron", 150, "W"), ("circuit", 151, "W"), ("brick", 153, "W"), ("copper", 161, "W"),
+        ("steel", 162, "W"), ("stone", 163, "W"),                                              # mall
+        ("copper", 188, "W"), ("iron", 203, "W"), ("circuit", 204, "W")]                       # red and green
+LOADS = [("circuit", 127, "W"), ("steel", 155, "E"), ("plastic", 160, "E")]
+LATER = {"plastic", "steel", "coal", "stone", "brick", "fe1"}   # pasted with the east side, after the mall
+
+D = {(0, 1): "S", (0, -1): "N", (1, 0): "E", (-1, 0): "W"}
+E = {}                           # cell -> (kind, dir, extra words, group)
+now = None                       # the group being drawn
+
+
+def put(x, y, kind, d, extra="", free=False):
+    old = E.get((x, y))
+    if old and not free:
+        sys.exit(f"spine: {kind} at {x},{y} on {old}")
+    E[x, y] = (kind, d, extra, now)
+
+
+def split(x, y, extra):
+    """a south-facing splitter over columns x and x+1"""
+    for c in (x, x + 1):
+        E.pop((c, y), None)
+    E[x, y] = ("splitter", "S", extra, now)
+    E[x + 1, y] = ("half", "", "", now)
+
+
+def straight(pts):
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        dx, dy = (x1 > x0) - (x1 < x0), (y1 > y0) - (y1 < y0)
+        while (x0, y0) != (x1, y1):
+            put(x0, y0, "belt", D[dx, dy], free=True)
+            x0, y0 = x0 + dx, y0 + dy
+
+
+def held(x, row):
+    if 153 > x > 140:
+        return False
+    return x in STRIP or (x, row) in E or (x in SPARE and row >= 108)
+
+
+def cross(x, row, x1):
+    """a line along `row` from column x to x1, under every lane between, as many a dive as fit"""
+    s = 1 if x1 > x else -1
+    d = "E" if s > 0 else "W"
+    while x != x1 + s:
+        if held(x + s, row) and x != x1:
+            free = [q for q in range(x + 2 * s, x + 6 * s, s) if not held(q, row) and q * s <= x1 * s]
+            out = max([q for q in free if not held(q + s, row)] or free[:1], key=lambda q: q * s)
+            while not held(out - s, row):
+                out -= s
+            put(x, row, "underground", d, "ug=in")
+            put(out, row, "underground", d, "ug=out")
+            x = out + s
+        else:
+            put(x, row, "belt", d)
+            x += s
+
+
+def east(row):
+    return 152 if row in FAR else EAST
+
+
+def tap(group, row, side):
+    x0, n, _ = GROUPS[group]
+    even = "" if group == "fe1" else None
+    for k in range(n):
+        if side == "W":
+            split(x0 + n - 2 - k, row - n + k, even if even is not None else "input_priority=left output_priority=right")
+        else:
+            split(x0 + k, row - n + k, even if even is not None else "input_priority=right output_priority=left")
+    x = x0 - 1 if side == "W" else x0 + n
+    put(x, row, "belt", side)
+    cross(x + (-1 if side == "W" else 1), row, WEST if side == "W" else east(row))
+
+
+def load(group, row, side):
+    x0, n, tops = GROUPS[group]
+    if n == 1 and tops[0] == row:                    # the lane starts here
+        cross(WEST if side == "W" else east(row), row, x0 - 1 if side == "W" else x0 + 1)
+        return
+    x = x0 - 1 if side == "W" else x0 + n
+    cross(WEST if side == "W" else east(row), row, x - 1 if side == "W" else x + 1)
+    put(x, row, "belt", "S")
+    for k in range(n):
+        if side == "W":
+            split(x0 - 1 + k, row + 1 + k, "input_priority=right output_priority=left")
+        else:
+            split(x0 + n - 1 - k, row + 1 + k, "input_priority=left output_priority=right")
+
+
+end = SLOTS[-1][1]
+for now, (x0, n, tops) in GROUPS.items():
+    for x, top in zip(range(x0, x0 + n), tops):
+        for y in range(top, end + 1):
+            put(x, y, "belt", "S")
+for now, lines in HEAD.items():
+    for p in lines:
+        straight(p)
+for t in TAPS:
+    now = t[0]
+    tap(*t)
+for l in LOADS:
+    now = l[0]
+    load(*l)
+
+NAME = {"belt": "transport-belt", "underground": "underground-belt", "splitter": "splitter"}
+for i, (y0, y1) in enumerate(SLOTS):
+    for side, late in (("a", False), ("b", True)):
+        with open(os.path.join(HERE, "ents", f"spine_{side}{i}.ent"), "w") as f:
+            f.write(f"# written by make_spine.py: the spine's rows {y0} to {y1}, " + ("steel to brick\n" if late else "iron, copper, circuits\n"))
+            for (x, y), (k, d, extra, g) in sorted(E.items(), key=lambda t: (t[0][1], t[0][0])):
+                if k != "half" and y0 <= y <= y1 and (g in LATER) == late:
+                    f.write(f"{NAME[k]} {x},{y} {d} {extra}".rstrip() + "\n")
+d, lay = district("spine", box=(74, 96, 153, end), pole=None)
+for i in range(len(SLOTS)):
+    for side in "ab":
+        part(f"spine_{side}{i}", d, lay, [f"{side}{i}"])

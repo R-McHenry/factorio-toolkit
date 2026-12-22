@@ -1,0 +1,4 @@
+# out of the middle chest into the machine, out of the machine into the end chest; a hand faces the
+# side it picks from
+feed: $hand 1,0 W
+out: $hand 5,0 W
