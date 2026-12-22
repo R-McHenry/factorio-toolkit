@@ -16,14 +16,20 @@ transport-belt 9,-9 E
 transport-belt 10,-9 E
 transport-belt 11,-9 E
 transport-belt 12,-9 E
-underground-belt 13,-9 E ug=in
-underground-belt 18,-9 E ug=out
+transport-belt 13,-9 E
+long-handed-inserter 15,-9 W
+transport-belt 17,-9 E
+transport-belt 18,-9 E
 transport-belt 19,-9 E
 transport-belt 20,-9 E
-underground-belt 21,-9 E ug=in
-underground-belt 26,-9 E ug=out
+transport-belt 21,-9 E
+long-handed-inserter 23,-9 W
+transport-belt 25,-9 E
+transport-belt 26,-9 E
 transport-belt 27,-9 S
 transport-belt 27,-8 S
 transport-belt 27,-7 S
 transport-belt 27,-6 S
 transport-belt 27,-5 S
+small-electric-pole 14,-9
+small-electric-pole 21,-8

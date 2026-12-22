@@ -2,14 +2,15 @@
 
 [Interactive map](Kilnway-atlas.html) · [Campaign](kilnway-open.plan) · [Layout generator](kw_rim.py) · [Patrol](kw_patrol.lua) · [Factorio test](kw_rim_test.py)
 
-The map opens on the whole base. Turn on **Construction range** to see the 110-tile squares. Toggle **Interior branches** to show the 47,659 land tiles that lose coverage in orange. Turn off **Factory** to isolate the four mint rows, orange attack groups and charging stations. The threat markers show the spider survey at 1h43m55s in `kw_surge136`. The patrol reports live enemy locations after land-mine research.
+The map opens on the whole base. Turn on **Construction range** to see the 110-tile squares. Toggle **Interior branches** to see which areas depend on them. The current plan adds coverage for 51,359 dry tiles with these routes. Turn off **Factory** to isolate the four mint rows, orange attack groups and charging stations. The threat markers show the spider survey at 1h43m55s in `kw_surge136`. The patrol reports live enemy locations after land-mine research.
 
 ## Geometry and clearance
 
 The perimeter runs from x −310 to 606 and y −332 to 266. Four chamfered corners form the octagon. The northern edge turns inland at the lake so all four rows stay on dry ground. The west iron and stone, northern copper, southern oil, eastern metals and uranium are inside. Every tile of every planned Nauvis stamp was checked for containment.
 
 * The four closed paths contain **979, 976, 968 and 964** positions. Rows are two tiles apart and staggered. The largest interval including a corner is √10 tiles. The paths contain 3,887 distinct mine tiles.
-* The ring and its western connection add **56 ports and 414 small poles**. Each port and its power approach fit in the previous port's construction range. Fifty-two charging stations form a closed logistic route using two existing anchors. The remaining ports connect the interior.
+* The quarry port at (−106,47) reaches a new shared branch at (−156,7). Its eight poles run from the existing line at (−127,54) to (−153,10). The western line then heads for (−206,26) and (−256,26). The northern line reaches (−156,−43) for the 60-mine Hollow attack. Sharing this branch saves two ports and four poles.
+* The ring adds **54 ports and 402 small poles** beyond the shared branch. Each port and its power approach fit in the previous port's construction range. Fifty-two charging stations form a closed logistic route using two existing anchors. The remaining ports connect the interior.
 * The [nine interior routes](kw_inland.py) bring **31 more ports and 233 poles** online behind the ring. Each starts from a powered perimeter branch and reserves one spare port. A tile-by-tile check excludes water and cliffs and removes the old port at (−7,38). The completed design covers **493,027 of 493,027 land tiles** inside the outline. A port's reach is a geometric prerequisite. Actual attacks also need power, stock and idle robots.
 * The design survey found 21 spawners and 17 worms inside. Every one has an attack position within seven tiles. The earlier north, quarry and eastern attacks are joined by 60 mines west of the starter, 64 on the north ridge, 100 by the lake and 50 outside the south edge. Each new attack orders a whole group together with 50 idle construction robots. Each section checks for its own bill plus 100 reserve mines.
 * Every 90 seconds after land-mine research, the patrol counts each row, remaining spawners, worms and mobile units inside. It orders one 50-mine wave against a surviving nest or worm when a powered port can reach all the sites and its network has the mines and idle bots. Spawners take priority over worms and stragglers. The patrol places twelve mine ghosts near a surviving mobile unit when higher priority targets are out of reach. Ordinary construction robots deliver the materials. `closed` requires all 3,887 mines and zero hostile spawners, worms and units in the boundary.
@@ -19,8 +20,8 @@ The perimeter runs from x −310 to 606 and y −332 to 266. Four chamfered corn
 | Order | Quantity | Resource demand |
 |---|---:|---|
 | Perimeter and four additional attacks | 4,161 mines | 1,041 steel, 1,041 coal, 1,041 sulfur, 10,410 water |
-| Ring and interior ports | 87 | 3,915 each of steel, gears and advanced circuits |
-| Power lines | 647 small poles | 324 wood and 648 cable for 648 poles |
+| Ring, interior and shared quarry branch | 86 ports | 3,870 each of steel, gears and advanced circuits |
+| Power lines including the shared branch | 643 small poles | 322 wood and 644 cable for 644 poles |
 
 The [ordnance shop](kw_ordnance.py) has four AM2s and two explosives plants. In the [supplied production test](kw_ordnance_test.py), the west and east chests each gained 298 mines over minutes 2–7, giving **119.2 mines/min** together. Its 120 mines/min ceiling needs 30 each of steel, coal and sulfur and 300 water/min. The 1,200-mine inventory cap reopens as robots draw stock. All planned attacks, screens and rows total 4,982 mines before replacements, or 41.52 minutes of uninterrupted production. Port production and long robot journeys also determine the finish time.
 
@@ -44,7 +45,7 @@ The longer `kw_share121` run made four military packs by 2h01. The quarry had on
 
 The [western approach test](kw_approach_test.py) challenged three guns with separate waves of 50 and 36 small biters. Both tests passed. The sustained test then sent three groups of 64 at all four guns. The fixture reloaded ammunition before each wave and left all damage in place. With one barrier layer the third wave destroyed a gun. With the reinforced barrier all 192 attackers died, all four guns and all 27 furnace and belt pieces survived, and 28 of 33 pipes remained. The lowest gun health was 386/400.
 
-The [isolated Factorio test](kw_rim_test.py) placed 4,626 entities. All 87 new ports joined five anchors on one network. The patrol counted 3,887 mines and no enemies. The test then checked three events.
+The [offline check](kw_perimeter_shift.py) verifies the shared branch against both plans, including electrical reach, mine coverage, known ore and the twenty western drills. The [isolated Factorio test](kw_rim_test.py) now expects 85 new ports and five anchors on one network. The following results came from the earlier 87-port layout with five anchors and 4,626 entities. The patrol counted 3,887 mines and no enemies. The test then checked three events.
 
 1. A new spawner in the western hollow triggered a 50-mine wave. The next observation 90 seconds later found no spawner or units inside.
 2. A roaming biter appeared in the meadow beyond the original coverage. The patrol reported an open perimeter and sent two 12-mine waves. The second 90-second check found no survivors.
@@ -53,6 +54,7 @@ The [isolated Factorio test](kw_rim_test.py) placed 4,626 entities. All 87 new p
 The supplied lab has its own robots, stock and research. The campaign builds every port, pole and mine from the base economy.
 
 ```powershell
+python -B kw_perimeter_shift.py
 python -B kw_rim.py
 python -B kw_inland.py
 python -B kw_approach_test.py

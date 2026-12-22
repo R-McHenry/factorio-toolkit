@@ -9,6 +9,7 @@ from collections import Counter,defaultdict
 import re,sys,json
 from fk.api import Catalog,read_layout,read_reading
 from spine_build import Parts
+from kw_westmill import FORK,APPROACH
 
 MAP=Path('kw_rim_survey.json')
 P='small-electric-pole'
@@ -77,9 +78,9 @@ def loops():
     return rows
 
 
-def existing():
+def existing(plan=None):
     cat=Catalog.load()
-    plan=Path('kilnway.plan').read_text()
+    if plan is None:plan=Path('kilnway.plan').read_text()
     cells={}
     ports=[]
     for stem,i,j,tail in [('base',0,0,'')]+re.findall(r'paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)(.*)',plan):
@@ -110,9 +111,9 @@ BRANCHES={
  'Lake':('frontTip',(514,-152),(517,-152),[(563,-201),(551,-250),(501,-231),(452,-185)]),
  'East':('frontTip',(514,-152),(517,-152),[(561,-151),(568,-101),(568,-51),(568,-1),(570,48),(591,97),(591,146),(568,192),(519,233)]),
  'South':('wellPorts',(174,229),(171,229),[(223,232),(272,232),(321,232),(370,232),(419,247),(469,241)]),
- 'West':('westAnchor',(-130,54),(-127,54),[(-174,26),(-222,26),(-270,26),(-270,75),(-270,124),(-262,173),(-213,222),(-164,228),(-115,228),(-66,228),(-17,228),(32,228),(81,228),(130,228)]),
+ 'West':('westAnchor',FORK,APPROACH[-1],[(-206,26),(-256,26),(-270,75),(-270,124),(-262,173),(-213,222),(-164,228),(-115,228),(-66,228),(-17,228),(32,228),(81,228),(130,228)]),
  'Cliff':('masonPost5',(-223,-194),(-226,-191),[(-270,-166),(-270,-118),(-270,-70),(-270,-22)]),
- 'Hollow':('westAnchor',(-130,54),(-127,54),[(-130,5),(-156,-43),(-156,-92),(-156,-139)]),
+ 'Hollow':('westAnchor',FORK,APPROACH[-1],[(-156,-43),(-156,-92),(-156,-139)]),
 }
 # Reinforce the existing north, basin, iron and quarry volleys with
 # independent concentrated attacks at the remaining surveyed positions.
@@ -151,8 +152,15 @@ def route(root,end,free):
     raise AssertionError((root,end))
 
 
-def layout(rows):
-    cells,ports=existing()
+def stations(name):
+    # West and Hollow share their first station. Keep the remaining station
+    # numbers stable so downstream sector files and interior ties stay intact.
+    first=2 if name in ('West','Hollow') else 1
+    return range(first,first+len(BRANCHES[name][3]))
+
+
+def layout(rows,plan=None):
+    cells,ports=existing(plan)
     chunks,blocked,nests=terrain()
     border=set().union(*rows)
     assert not cells.keys()&border,cells.keys()&border
@@ -166,7 +174,7 @@ def layout(rows):
     nodes={}
     for name,(parent,base,root,points) in BRANCHES.items():
         assert base in ports and cells[root]==P,(base,root)
-        for i,goal in enumerate(points,1):
+        for i,goal in zip(stations(name),points):
             label=name+str(i)
             pos=choose(goal,9,lambda v:max(abs(x-y)for x,y in zip(v,base))<=50 and all(dry(p) and reach(p,base) for p in pad(v)))
             assert pos,(label,goal,base)
@@ -186,7 +194,12 @@ def sections(rows,nodes):
     for row in rows:
         for q in row:
             close=[n for n,v in nodes.items() if reach(q,v[3])]
-            name=min(close,key=lambda n:(dist(q,nodes[n][3]),n))
+            # The west and cliff sections meet along a straight wall.
+            # Split that overlap by height to give both crews equal sectors.
+            if 'West3' in close and 'Cliff4' in close:
+                name=min(close,key=lambda n:(abs(q[1]-nodes[n][3][1]),n))
+            else:
+                name=min(close,key=lambda n:(dist(q,nodes[n][3]),n))
             groups[name].append(q)
     return groups
 
@@ -233,10 +246,10 @@ def sync_patrol(rows,build):
     assert source==script.read_text(),'Rebuild the patrol coordinates with --build'
 
 
-def compile_rim(build=False):
+def compile_rim(build=False,plan=None):
     rows=loops()
     sync_patrol(rows,build)
-    nodes,occupied,cells,ports,nests=layout(rows)
+    nodes,occupied,cells,ports,nests=layout(rows,plan)
     groups=sections(rows,nodes)
     assert set(groups)<=nodes.keys()
     waves={p for p,n in cells.items() if n==M}
@@ -269,10 +282,11 @@ def compile_rim(build=False):
         lines.append(']')
     for name,(anchor,base,root,points) in BRANCHES.items():
         # A two-port section gives the swarm its next pad and its power line.
-        for start in range(1,len(points)+1,2):
-            labels=[name+str(i) for i in range(start,min(start+2,len(points)+1))]
+        numbers=stations(name)
+        for start in range(1,numbers.stop,2):
+            labels=[name+str(i) for i in (start,start+1) if i in numbers]
             first=nodes[labels[0]]
-            relay='rim'+labels[0]
+            relay='rim'+name+str(start)
             previous=anchor if start==1 else 'rim'+name+str(start-2)
             supplies=[]
             border=[]
@@ -306,9 +320,9 @@ def compile_rim(build=False):
     chain=['Quarry','Ridge','Lake','East','South','West','Cliff']
     seq=[]
     for name in chain:
-        routepoints=[nodes[name+str(i+1)][3] for i in range(len(BRANCHES[name][3]))]
+        routepoints=[nodes[name+str(i)][3] for i in stations(name)]
         if name in ('Lake','South','West','Cliff'):routepoints.reverse()
-        if name=='West':routepoints=routepoints[:-2]
+        if name=='West':routepoints=routepoints[:-1]
         seq+=routepoints
         if name=='South':seq.append((174,229))
         if name=='Cliff':seq.append((-223,-194))

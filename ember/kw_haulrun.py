@@ -21,7 +21,8 @@ on courierRed repeat 160s when research logistic-robotics and built hatchTip and
 ORDERS="""# Only red circuits left after the final blue science pickup reach this bin.
 # The engine lane stays on the belt. The first ten ports have first claim.
 [
-  when research explosives
+  # Collect the full belt before the explosives research completes.
+  when made roboport >= 2 or time >= 106m
   blueTail: paste kw_haulrun.fkp @0,0 ghosts strict
 ]
 # The north press keeps its two frame sources and makes builders. Feed

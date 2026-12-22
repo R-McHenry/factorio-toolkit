@@ -22,7 +22,7 @@ def check(path='kilnway.plan'):
     original=read_reading('history90_layout.json').layout
     assert not any((39,61) in original.cells(cat,e) for e in original.entities.values())
     assert starter.pop((39,61))=='transport-belt'
-    stems={'kw_ordnance_plant','kw_ordnance_store','kw_ordnance_tools','kw_ordnance_west','kw_ordnance_east','kw_coalspur','kw_twintap','kw_localsteel',
+    stems={'kw_ordnance_pair','kw_ordnance_plant','kw_ordnance_store','kw_ordnance_tools','kw_ordnance_west','kw_ordnance_east','kw_coalspur','kw_twintap','kw_localsteel',
            'kw_stocktap','kw_swarm','kw_coalbox','kw_reserve','kw_reclaim'}
     through='kw_steelstart.fkp' in plan
     if through:

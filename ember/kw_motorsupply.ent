@@ -1,0 +1,44 @@
+inserter 0,0 W
+small-electric-pole 0,-1
+transport-belt 1,0 E
+transport-belt 2,0 N
+transport-belt 2,-1 N
+transport-belt 2,-2 N
+transport-belt 2,-3 N
+transport-belt 2,-4 N
+transport-belt 2,-5 N
+transport-belt 2,-6 E
+transport-belt 3,-6 E
+transport-belt 4,-6 E
+long-handed-inserter 4,-8 S
+small-electric-pole 5,-8
+underground-belt 4,-10 N ug=in
+underground-belt 4,-15 N ug=out
+transport-belt 4,-16 N
+transport-belt 4,-17 N
+transport-belt 4,-18 N
+transport-belt 4,-19 N
+transport-belt 4,-20 N
+transport-belt 4,-21 N
+transport-belt 4,-22 N
+transport-belt 4,-23 N
+transport-belt 4,-24 N
+transport-belt 4,-25 E
+transport-belt 5,-25 E
+transport-belt 6,-25 E
+transport-belt 7,-25 E
+transport-belt 8,-25 E
+transport-belt 9,-25 E
+underground-belt 10,-25 E ug=in
+underground-belt 15,-25 E ug=out
+transport-belt 16,-25 N
+transport-belt 16,-26 E
+transport-belt 17,-26 E
+transport-belt 18,-26 E
+transport-belt 19,-26 E
+transport-belt 20,-26 E
+transport-belt 21,-26 E
+transport-belt 22,-26 E
+transport-belt 23,-26 E
+transport-belt 24,-26 E
+transport-belt 25,-26 E

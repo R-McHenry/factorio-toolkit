@@ -1,0 +1,6 @@
+splitter 0,0 E
+underground-belt 1,0 E ug=in
+underground-belt 5,0 E ug=out
+transport-belt 1,-1 E
+transport-belt 2,-1 E
+transport-belt 3,-1 S

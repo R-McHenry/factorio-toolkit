@@ -1,6 +1,7 @@
 fkp 3 kw_redstock_iron
 inst overflow module origin -33,-26 rot 0 box 0,-9,27,0
 inst overflow/line literal origin -33,-26 rot 0
+w 0 copper overflow/line/34 overflow/line/35
 e overflow/line/1 transport-belt -33,-26
 e overflow/line/2 underground-belt -33,-27 ug=in
 e overflow/line/3 underground-belt -33,-32 ug=out
@@ -19,14 +20,20 @@ e overflow/line/15 transport-belt -24,-35 E
 e overflow/line/16 transport-belt -23,-35 E
 e overflow/line/17 transport-belt -22,-35 E
 e overflow/line/18 transport-belt -21,-35 E
-e overflow/line/19 underground-belt -20,-35 E ug=in
-e overflow/line/20 underground-belt -15,-35 E ug=out
-e overflow/line/21 transport-belt -14,-35 E
-e overflow/line/22 transport-belt -13,-35 E
-e overflow/line/23 underground-belt -12,-35 E ug=in
-e overflow/line/24 underground-belt -7,-35 E ug=out
-e overflow/line/25 transport-belt -6,-35 S
-e overflow/line/26 transport-belt -6,-34 S
-e overflow/line/27 transport-belt -6,-33 S
-e overflow/line/28 transport-belt -6,-32 S
-e overflow/line/29 transport-belt -6,-31 S
+e overflow/line/19 transport-belt -20,-35 E
+e overflow/line/20 long-handed-inserter -18,-35 W
+e overflow/line/21 transport-belt -16,-35 E
+e overflow/line/22 transport-belt -15,-35 E
+e overflow/line/23 transport-belt -14,-35 E
+e overflow/line/24 transport-belt -13,-35 E
+e overflow/line/25 transport-belt -12,-35 E
+e overflow/line/26 long-handed-inserter -10,-35 W
+e overflow/line/27 transport-belt -8,-35 E
+e overflow/line/28 transport-belt -7,-35 E
+e overflow/line/29 transport-belt -6,-35 S
+e overflow/line/30 transport-belt -6,-34 S
+e overflow/line/31 transport-belt -6,-33 S
+e overflow/line/32 transport-belt -6,-32 S
+e overflow/line/33 transport-belt -6,-31 S
+e overflow/line/34 small-electric-pole -19,-35
+e overflow/line/35 small-electric-pole -12,-34

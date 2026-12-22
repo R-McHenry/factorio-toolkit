@@ -43,8 +43,8 @@ SPURS={
     'Crest':('Quarry3',[(-151,-254),(-101,-238),(-51,-242)]),
 }
 
-def survey():
-    nodes,occupied,_,ports,_=m.layout(m.loops())
+def survey(plan=None):
+    nodes,occupied,_,ports,_=m.layout(m.loops(),plan)
     chunks,blocked,_=m.terrain()
     allports=(set(ports)|{v[3]for v in nodes.values()})-{(-7,38)}
     # Exclude every strike tile already reserved by the main perimeter plan.
@@ -86,10 +86,10 @@ def survey():
     if count:describe(mask)
     assert count==0
 
-def compile_routes(build=False,scan=False):
+def compile_routes(build=False,scan=False,plan=None):
     lines=['# Interior coverage. Let the outer loop claim the first available ports.']
     bill=Counter()
-    for name,source,root,items in survey():
+    for name,source,root,items in survey(plan):
         stem='kw_rim_spur'+name.lower()
         key='inland'+name
         first=items[0][1]

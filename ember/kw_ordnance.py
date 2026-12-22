@@ -24,8 +24,9 @@ HUB = (4,-42)
 PRESSES = (0,8)
 ROWS = (-45,-39)
 STORE='kw_ordnance_store'
+PLANTS='kw_ordnance_pair'
 HANDLING='kw_ordnance_arms'
-ALL = (BAY, FEED, STORE, GREY, HANDLING, WEST, EAST)
+ALL = (BAY, PLANTS, FEED, STORE, GREY, HANDLING, WEST, EAST)
 OLD = ('kw_blast','kw_blastfinish','kw_gray','kw_redtap')
 
 
@@ -56,8 +57,11 @@ def build():
     p.put('pipe',5,-37)
     for x,y in ((2,-44),(6,-44),(2,-40),(6,-40),(8,-42)):
         p.pole(x,y)
-    p.put(CP,4,-45,'N recipe=explosives')
-    p.put(CP,4,-39,'S recipe=explosives')
+    # Give the pair a separate completion signal from its water supply.
+    machines=Parts()
+    machines.put(CP,4,-45,'N')
+    machines.put(CP,4,-39,'S')
+    machines.save(PLANTS)
     p.put(I,4,-43,'S')
     p.put(I,4,-41,'N')
     for x,d in ((3,'E'),(5,'W')):
@@ -112,10 +116,10 @@ def hardware():
   wire @-3,-27 {P} @-3,-33 {P} copper
   when done chargeTools
   # A ghost starts every unslotted order at slot zero. Specify all four.
-  carry steel-plate 10 in @-4,-42 --slot 0
-  carry iron-gear-wheel 10 in @-4,-42 --slot 1
-  carry electronic-circuit 10 in @-4,-42 --slot 2
-  carry pipe 10 in @-4,-42 --slot 3
+  carry steel-plate 20 in @-4,-42 --slot 0
+  carry iron-gear-wheel 20 in @-4,-42 --slot 1
+  carry electronic-circuit 20 in @-4,-42 --slot 2
+  carry pipe 20 in @-4,-42 --slot 3
   # Draw the spare stock before underground pipe and storage orders.
   at 100m
   carry pipe 13 out @7,-1
@@ -123,17 +127,29 @@ def hardware():
   carry iron-gear-wheel 10 out @5,25 --inventory crafter_input
 ]
 [
-  # The coal line keeps its arms. Its recovered requester feeds this cell.
-  when research explosives and done pitFuel and done chargeTools
+  # Reserve the first two chemical plants for explosives. The next two
+  # serve solid fuel and batteries. Install the empty machines during research.
+  at 95m
+  when done chargeTools
+  kilnPair: paste {PLANTS}.fkp @0,0 ghosts strict
+  when research explosives and built kilnPair
+  recipe @4,-45 chemical-plant explosives
+  recipe @4,-39 chemical-plant explosives
+]
+[
+  # Power and pipes build independently of the research clock.
+  at 108m
+  when done pitFuel and done chargeTools
   blast: paste {FEED}.fkp @0,0 ghosts strict
   wire @0,-42 {P} @2,-44 {P} copper
   wire @0,-42 {P} @2,-40 {P} copper
+  when research explosives
   blastStore: paste kw_ordnance_store.fkp @0,0 ghosts strict
   when built blastStore
   request @4,-42 requester-chest coal=64 sulfur=36 steel-plate=48
 ]
 [
-  when done blast
+  when done blastStore
   carry chemical-plant 2 out @-4,-42
   # Pull from the plant while the permanent sulfur pickup is going in.
   carry sulfur 50 out @8,-24
@@ -299,14 +315,17 @@ def check_plan(plan,cat):
         for line in (unlock.ORDERS+unlock.FEEDS).splitlines():
             if 'recipe @' in line or 'paste ' in line or 'request @' in line:
                 assert line in plan,line
-        selected=(BAY,FEED,STORE,WEST,EAST,*unlock.STEMS)
+        selected=(BAY,PLANTS,FEED,STORE,WEST,EAST,*unlock.STEMS)
     else:
         assert grey() in plan
         selected=ALL
     for stem in selected:
         assert plan.count('paste '+stem+'.fkp @0,0 ghosts strict')==1,stem
     for slot,ing in enumerate(cat.recipe(CP)['ingredients']):
-        assert f"carry {ing['name']} {2*ing['amount']} in @-4,-42 --slot {slot}" in plan
+        assert f"carry {ing['name']} {4*ing['amount']} in @-4,-42 --slot {slot}" in plan
+    assert 'when research explosives and built kilnPair' in plan
+    assert plan.index('kilnPair:')<plan.index('when research explosives and built kilnPair')
+    assert all('recipe' not in dict(e.attrs) for e in read_layout(PLANTS+'.fkp').entities.values())
     check_queue(plan)
     world, ports, graph, placed, fluid, links = {},set(),{}, {}, {}, {}
     counts = Counter()

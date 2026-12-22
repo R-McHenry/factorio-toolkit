@@ -15,7 +15,7 @@ from kw_presslift import CAT, stamp
 
 BANK='kw_redpower_bank'
 OLD_GATE='  when (built machineFeed and built gray) or time >= 117m\n  portChips:'
-GATE=OLD_GATE.replace('117m','110m')
+GATE=OLD_GATE.replace('117m','105m')
 COPPER='  when made steel-furnace >= 32\n  upgrade @-70,5 '
 NEW_COPPER='  at 110m\n  when made steel-furnace >= 5\n  upgrade @-70,5 '
 # Keep the single 72-plate fill on deployment and the normal iron belt.

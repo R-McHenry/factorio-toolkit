@@ -251,8 +251,13 @@ def check(replay='kw_foundry155'):
     path((-50,7),(-49,7),'copper-plate')
     path((-50,8),(-42,23),'copper-plate')
     path((30,-33),(31,-33),'copper-plate')
-    path((30,-34),(54,-28),'copper-plate')
-    path((42,-33),(43,-28),'copper-plate')
+    if red=='kw_redpower_bank':
+        for x,p in [(54,(30,-34)),(43,(42,-33))]:
+            path(p,(x,-33),'copper-plate')
+            path((x,-29),(x,-28),'copper-plate')
+    else:
+        path((30,-34),(54,-28),'copper-plate')
+        path((42,-33),(43,-28),'copper-plate')
     if red=='kw_redpower_bank':
         # The two supply lines meet just behind the eastern pickup.
         path((96,54),(47,-30),IRON)
@@ -268,6 +273,9 @@ def check(replay='kw_foundry155'):
         dx,dy=STEP[d]
         a=2 if n==LONG else 1
         src,dst=(x+a*dx,y+a*dy),(x-a*dx,y-a*dy)
+        if red=='kw_redpower_bank' and p in ((43,-31),(54,-31)):
+            assert items[src]==items[dst]=='copper-plate'
+            continue
         if red=='kw_redpower_bank' and p==(49,-19):
             assert src==(48,-19) and cell[dst][0]=='storage-chest'
             assert all(cell[x,-19][:2]==(BELT,4) for x in range(39,49))

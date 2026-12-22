@@ -1,0 +1,9 @@
+fkp 3 kw_motorsupply_split
+inst branch module origin -20,12 rot 0 box 0,-1,5,0
+inst branch/bypass literal origin -20,12 rot 0
+e branch/bypass/1 splitter -20,12 E
+e branch/bypass/2 underground-belt -19,12 E ug=in
+e branch/bypass/3 underground-belt -15,12 E ug=out
+e branch/bypass/4 transport-belt -19,11 E
+e branch/bypass/5 transport-belt -18,11 E
+e branch/bypass/6 transport-belt -17,11 S

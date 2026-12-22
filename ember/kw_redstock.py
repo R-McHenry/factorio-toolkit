@@ -45,7 +45,7 @@ def check():
         for e in layout.entities.values():
             p = layout.xy(e)
             d = layout.dir(e) or 0
-            if stem=='kw_steamfeed_iron' and e.name=='long-handed-inserter':
+            if stem in ('kw_steamfeed_iron','kw_redstock_iron') and e.name=='long-handed-inserter':
                 x,y=p
                 dx,dy=STEP[d]
                 transfers[x+2*dx,y+2*dy]=(x-2*dx,y-2*dy)

@@ -27,7 +27,7 @@ transport-belt 11,37 E
 transport-belt 12,37 E
 transport-belt 13,37 E
 transport-belt 14,37 E
-transport-belt 15,37 E
+splitter 15,37 E
 transport-belt 16,37 E
 transport-belt 17,37 N
 underground-belt 17,36 N ug=in

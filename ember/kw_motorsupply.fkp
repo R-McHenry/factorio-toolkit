@@ -1,0 +1,47 @@
+fkp 3 kw_motorsupply
+inst bridge module origin -55,69 rot 0 box 0,-26,25,0
+inst bridge/line literal origin -55,69 rot 0
+e bridge/line/1 inserter -55,69 W
+e bridge/line/2 small-electric-pole -55,68
+e bridge/line/3 transport-belt -54,69 E
+e bridge/line/4 transport-belt -53,69
+e bridge/line/5 transport-belt -53,68
+e bridge/line/6 transport-belt -53,67
+e bridge/line/7 transport-belt -53,66
+e bridge/line/8 transport-belt -53,65
+e bridge/line/9 transport-belt -53,64
+e bridge/line/10 transport-belt -53,63 E
+e bridge/line/11 transport-belt -52,63 E
+e bridge/line/12 transport-belt -51,63 E
+e bridge/line/13 long-handed-inserter -51,61 S
+e bridge/line/14 small-electric-pole -50,61
+e bridge/line/15 underground-belt -51,59 ug=in
+e bridge/line/16 underground-belt -51,54 ug=out
+e bridge/line/17 transport-belt -51,53
+e bridge/line/18 transport-belt -51,52
+e bridge/line/19 transport-belt -51,51
+e bridge/line/20 transport-belt -51,50
+e bridge/line/21 transport-belt -51,49
+e bridge/line/22 transport-belt -51,48
+e bridge/line/23 transport-belt -51,47
+e bridge/line/24 transport-belt -51,46
+e bridge/line/25 transport-belt -51,45
+e bridge/line/26 transport-belt -51,44 E
+e bridge/line/27 transport-belt -50,44 E
+e bridge/line/28 transport-belt -49,44 E
+e bridge/line/29 transport-belt -48,44 E
+e bridge/line/30 transport-belt -47,44 E
+e bridge/line/31 transport-belt -46,44 E
+e bridge/line/32 underground-belt -45,44 E ug=in
+e bridge/line/33 underground-belt -40,44 E ug=out
+e bridge/line/34 transport-belt -39,44
+e bridge/line/35 transport-belt -39,43 E
+e bridge/line/36 transport-belt -38,43 E
+e bridge/line/37 transport-belt -37,43 E
+e bridge/line/38 transport-belt -36,43 E
+e bridge/line/39 transport-belt -35,43 E
+e bridge/line/40 transport-belt -34,43 E
+e bridge/line/41 transport-belt -33,43 E
+e bridge/line/42 transport-belt -32,43 E
+e bridge/line/43 transport-belt -31,43 E
+e bridge/line/44 transport-belt -30,43 E

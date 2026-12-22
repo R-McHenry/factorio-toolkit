@@ -18,7 +18,10 @@ def spur():
     p.put('long-handed-inserter', 11, 36, 'S')
     p.col(11, 34, 34, 'N')
     p.put('inserter', 11, 33, 'S')
-    p.row(11, 16, 37)
+    # The north output feeds the drill and machine lift across the two lanes.
+    p.row(11, 14, 37)
+    p.put('splitter', 15, 37, 'E')
+    p.row(16, 16, 37)
     p.col(17, 37, 37, 'N')
     p.put('underground-belt', 17, 36, 'N ug=in')
     p.put('underground-belt', 17, 31, 'N ug=out')

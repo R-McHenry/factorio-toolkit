@@ -1,0 +1,4 @@
+fkp 3 kw_ordnance_pair
+inst parts literal origin 0,0 rot 0
+e parts/1 chemical-plant 4,-45
+e parts/2 chemical-plant 4,-39 S

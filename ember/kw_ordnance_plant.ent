@@ -40,8 +40,6 @@ small-electric-pole 6,-44
 small-electric-pole 2,-40
 small-electric-pole 6,-40
 small-electric-pole 8,-42
-chemical-plant 4,-45 N recipe=explosives
-chemical-plant 4,-39 S recipe=explosives
 inserter 4,-43 S
 inserter 4,-41 N
 inserter 3,-42 E use_filters=true filters='[{"index":1,"name":"steel-plate"}]'

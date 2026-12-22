@@ -18,6 +18,9 @@ import json
 PORT='kw_westmill_port'
 PITPORT='kw_westmill_relay'
 ROAD='kw_westmill_road'
+ANCHOR='kw_westmill_anchor'
+FORK=(-156,7)
+APPROACH=[(-130,48),(-133,42),(-136,37),(-139,32),(-143,26),(-146,21),(-149,16),(-153,10)]
 PIT='kw_westmill_pit'
 BLEND='kw_westmill_bridge'
 BANK='kw_westmill_bank'
@@ -25,7 +28,7 @@ BINS='kw_westmill_bins'
 END='kw_westmill_end'
 PORTS=[(-7,54),(-56,41),(-106,47)]
 LINKS={PORT:((-50,41),(-53,41)),PITPORT:((-60,56),(-65,56)),ROAD:((-108,49),(-114,49)),
-       PIT:((-127,54),(-128,61)),BLEND:((-120,49),(-118,55)),BANK:((-76,56),(-78,56)),BINS:((-71,56),(-71,61))}
+       ANCHOR:((-127,54),APPROACH[0]),PIT:((-127,54),(-128,61)),BLEND:((-120,49),(-118,55)),BANK:((-76,56),(-78,56)),BINS:((-71,56),(-71,61))}
 ROWS=[(-157,76),(-156,84)]
 OUT=(-60,60)
 
@@ -43,9 +46,8 @@ def plan():
     track('westQuarry',PITPORT,'done westRelay and done westFuel')
     track('westRoad',ROAD,'done westQuarry')
     lines.extend(['[','  when done westQuarry and made roboport >= 2',
-                  '  westBooster: paste kw_port.fkp @-81,47 ghosts strict',']',
-                  '[','  when done westRoad and (made roboport >= 10 or research land-mine)',
-                  '  westAnchor: paste kw_port.fkp @-130,54 ghosts strict',']'])
+                  '  westBooster: paste kw_port.fkp @-81,47 ghosts strict',']'])
+    track('westAnchor',ANCHOR,'done westRoad and (made roboport >= 10 or research land-mine)')
     track('westDig',PIT,'done westRoad')
     track('westMix',BLEND,'done westRoad')
     track('westRow',BANK,'done westRelay')
@@ -74,6 +76,10 @@ def build_relays():
     for x in range(-114,-127,-6):p.pole(x,49)
     p.pole(-127,54)
     p.save(ROAD)
+    p=Parts()
+    for q in APPROACH:p.pole(*q)
+    p.put('roboport',*FORK)
+    p.save(ANCHOR)
 
 def build():
     build_relays()
@@ -130,7 +136,7 @@ site = StoneBank @(-108,60)
     p.save(END)
 
 
-def check():
+def check(p=None):
     cat=Catalog.load()
     blocked=terrain()[1]
     m=json.loads(Path('kw_masonry_survey.json').read_text())
@@ -146,7 +152,7 @@ def check():
                 if e.name in ('transport-belt','underground-belt','splitter'):
                     belts[q]=e.name,l.dir(e) or 0,dict(e.attrs).get('ug')
     collect(read_reading('history90_layout.json').layout,'starter')
-    p=Path('kilnway.plan').read_text()
+    if p is None:p=Path('kilnway.plan').read_text()
     placements=set(re.findall(r'paste ([-\w]+)\.fkp @(-?\d+),(-?\d+)',p))
     from kw_stores import alias
     bins=alias(BINS,p)
@@ -169,7 +175,7 @@ def check():
     total=Counter()
     seen=set()
     def cheb(a,b):return max(abs(x-y) for x,y in zip(a,b))
-    for s in (PORT,PITPORT,ROAD,PIT,BLEND,BANK,BINS,END):
+    for s in (PORT,PITPORT,ROAD,PIT,BLEND,BANK,BINS,END,ANCHOR):
         l=read_layout((bins if s==BINS else s)+'.fkp')
         poles=set()
         use=[]
@@ -210,7 +216,9 @@ def check():
         for q,foot in use:
             assert any(cheb(a,b)<=2 for a in live for b in foot),('power',s,q)
         collect(l,s)
-    assert relays==set(PORTS)
+    assert relays==set(PORTS)|{FORK}
+    assert all(occupied[q][:2]==(ANCHOR,'small-electric-pole') for q in APPROACH)
+    assert 'westAnchor: paste '+ANCHOR+'.fkp @0,0 ghosts strict' in p
     # Every chest formerly within the starter port's orange area remains served.
     active=[(-14,-23),(8,8),(33,41),(54,0),*PORTS]
     def inside(q,r):
@@ -218,9 +226,9 @@ def check():
     for q,(_,kind,_) in occupied.items():
         if kind.endswith('-chest') and inside(q,(-33,34)):
             assert any(inside(q,r) for r in active),q
-    for q in [(-81,47),(-130,54)]:
+    for q in [(-81,47),FORK]:
         assert occupied[q][1]=='roboport'
-        assert any(cheb(q,a)<=50 for a in relays)
+        assert any(cheb(q,a)<=50 for a in PORTS)
     assert any(inside((-73,71),a) for a in [(-81,47),*PORTS])
     assert 'moveWest: decon -33,34,-33,34' in p
     assert min(amounts)>3500 and Counter(drills.values())=={0:10,8:10}

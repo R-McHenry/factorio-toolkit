@@ -7,27 +7,12 @@ w 0 copper parts/4 parts/5
 w 0 copper parts/5 parts/6
 w 0 copper parts/6 parts/7
 w 0 copper parts/7 parts/8
-w 0 copper parts/8 parts/10
-w 0 copper parts/10 parts/11
-w 0 copper parts/11 parts/12
-w 0 copper parts/12 parts/13
-w 0 copper parts/13 parts/14
-w 0 copper parts/14 parts/15
-w 0 copper parts/15 parts/16
-e parts/1 small-electric-pole -133,51
-e parts/2 small-electric-pole -139,48
-e parts/3 small-electric-pole -144,45
-e parts/4 small-electric-pole -149,42
-e parts/5 small-electric-pole -154,39
-e parts/6 small-electric-pole -160,36
-e parts/7 small-electric-pole -165,33
-e parts/8 small-electric-pole -171,29
-e parts/9 roboport -174,26
-e parts/10 small-electric-pole -177,29
-e parts/11 small-electric-pole -184,29
-e parts/12 small-electric-pole -191,29
-e parts/13 small-electric-pole -198,29
-e parts/14 small-electric-pole -205,29
-e parts/15 small-electric-pole -212,29
-e parts/16 small-electric-pole -219,29
-e parts/17 roboport -222,26
+e parts/1 small-electric-pole -160,12
+e parts/2 small-electric-pole -167,14
+e parts/3 small-electric-pole -174,16
+e parts/4 small-electric-pole -180,17
+e parts/5 small-electric-pole -186,18
+e parts/6 small-electric-pole -193,20
+e parts/7 small-electric-pole -198,21
+e parts/8 small-electric-pole -203,22
+e parts/9 roboport -206,26

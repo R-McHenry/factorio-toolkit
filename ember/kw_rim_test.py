@@ -29,7 +29,7 @@ local out={}
 for _,net in pairs(game.forces.oracle.logistic_networks[s.name] or {}) do out[#out+1]=#net.cells end
 rcon.print(helpers.table_to_json(out))"""))
         print("Connected ports",cells,flush=True)
-        assert cells==[92],cells
+        assert cells==[90],cells
         before=json.loads(game._send(patrol))
         print('Complete',before,flush=True)
         assert before['closed'] and before['rows']==list(map(len,loops()))
@@ -73,7 +73,7 @@ rcon.print(helpers.table_to_json{contact=b.valid,bots=n})"""),flush=True)
         # Drive a contact on the west face. Supply a nearby port so the
         # replacement flight does not need the entire circuit of the base.
         print(game._send("""local s=game.get_surface('oracle')
-local p=s.find_entity('roboport',{-270,26})
+local p=s.find_entity('roboport',{-256,26})
 local c=s.create_entity{name='storage-chest',position={-265.5,29.5},force='oracle'}
 p.get_inventory(defines.inventory.roboport_robot).insert{name='construction-robot',count=50}
 c.insert{name='land-mine',count=50}

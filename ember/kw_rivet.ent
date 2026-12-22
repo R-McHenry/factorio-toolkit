@@ -1,12 +1,13 @@
-inserter 14,38 N
-transport-belt 14,39 E
-transport-belt 15,39 E
-transport-belt 16,39 N
-transport-belt 16,38 E
-underground-belt 17,38 E ug=in
-underground-belt 22,38 E ug=out
-underground-belt 23,38 E ug=in
-underground-belt 26,38 E ug=out
-transport-belt 27,38 S
-transport-belt 27,39 E
-transport-belt 28,39 E
+transport-belt 0,0 E
+long-handed-inserter 2,0 W
+transport-belt 4,0 E
+transport-belt 5,0 E
+transport-belt 6,0 S
+transport-belt 6,1 S
+transport-belt 6,2 E
+small-electric-pole 7,1
+long-handed-inserter 8,2 W
+transport-belt 10,2 E
+transport-belt 11,2 S
+transport-belt 11,3 E
+transport-belt 12,3 E

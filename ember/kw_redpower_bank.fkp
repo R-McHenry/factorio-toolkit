@@ -4,6 +4,7 @@ inst shop/bank literal origin 39,-27 rot 0
 w 0 copper shop/bank/32 shop/bank/40
 w 0 copper shop/bank/32 shop/bank/41
 w 0 copper shop/bank/32 shop/bank/44
+w 0 copper shop/bank/40 shop/bank/lift_15
 w 0 copper shop/bank/44 shop/bank/52
 w 0 copper shop/bank/44 shop/bank/53
 w 0 copper shop/bank/52 shop/bank/69
@@ -37,8 +38,6 @@ e shop/bank/22 transport-belt 52,-34 E
 e shop/bank/23 transport-belt 53,-34 E
 e shop/bank/24 transport-belt 54,-34 S
 e shop/bank/25 transport-belt 43,-33 S
-e shop/bank/26 underground-belt 43,-32 S ug=in
-e shop/bank/27 underground-belt 43,-28 S ug=out
 e shop/bank/28 inserter 43,-27
 e shop/bank/29 assembling-machine-1 43,-25 recipe=copper-cable
 e shop/bank/30 inserter 41,-26 E
@@ -65,9 +64,6 @@ e shop/bank/50 long-handed-inserter 47,-21 connect_to_logistic_network=true logi
 e shop/bank/51 transport-belt 47,-19 E
 e shop/bank/52 small-electric-pole 46,-29
 e shop/bank/53 small-electric-pole 46,-21
-e shop/bank/54 transport-belt 54,-33 S
-e shop/bank/55 underground-belt 54,-32 S ug=in
-e shop/bank/56 underground-belt 54,-28 S ug=out
 e shop/bank/57 inserter 54,-27
 e shop/bank/58 assembling-machine-1 54,-25 recipe=copper-cable
 e shop/bank/59 inserter 52,-26 E
@@ -145,13 +141,29 @@ e shop/bank/collector_5 transport-belt 55,-19 W
 e shop/bank/collector_6 transport-belt 56,-19 W
 e shop/bank/collector_7 transport-belt 57,-19 W
 e shop/bank/collector_9 inserter 51,-19 E
+e shop/bank/lift_0 transport-belt 45,-31
+e shop/bank/lift_1 transport-belt 45,-32
+e shop/bank/lift_2 transport-belt 45,-33 E
+e shop/bank/lift_3 transport-belt 46,-33 E
+e shop/bank/lift_4 transport-belt 47,-33 E
+e shop/bank/lift_5 transport-belt 48,-33 E
+e shop/bank/lift_6 transport-belt 49,-33 E
+e shop/bank/lift_7 transport-belt 50,-33 E
+e shop/bank/lift_8 transport-belt 51,-33 E
+e shop/bank/lift_9 transport-belt 52,-33 E
+e shop/bank/lift_10 transport-belt 53,-33 S
+e shop/bank/lift_11 transport-belt 53,-32 E
+e shop/bank/lift_12 transport-belt 54,-32 E
+e shop/bank/lift_13 transport-belt 55,-32 S
+e shop/bank/lift_14 transport-belt 54,-33 E
+e shop/bank/lift_15 small-electric-pole 43,-32
+e shop/bank/lift_16 long-handed-inserter 43,-31
+e shop/bank/lift_17 transport-belt 43,-29 S
+e shop/bank/lift_18 transport-belt 43,-28 S
+e shop/bank/lift_19 long-handed-inserter 54,-31
+e shop/bank/lift_20 transport-belt 54,-29 S
+e shop/bank/lift_21 transport-belt 54,-28 S
 e shop/bank/port_6 transport-belt 38,-30 E
-e shop/bank/port_14 transport-belt 45,-31 E
-e shop/bank/port_15 underground-belt 46,-31 E ug=in
-e shop/bank/port_16 underground-belt 51,-31 E ug=out
-e shop/bank/port_17 transport-belt 52,-31 E
-e shop/bank/port_18 transport-belt 53,-31 E
-e shop/bank/port_19 transport-belt 54,-31 E
 e shop/bank/port_20 transport-belt 55,-31 E
 e shop/bank/port_21 transport-belt 56,-31 E
 e shop/bank/port_22 transport-belt 57,-31 S

@@ -61,7 +61,8 @@ def bank():
         put(x,-19)
     put(49,-19, 'inserter', 12)
     changed = shop.with_entities(add=add, remove=remove)
-    return replace(changed, name=BANK)
+    from kw_redforge import reroute
+    return reroute(replace(changed, name=BANK))
 
 
 @lru_cache(None)
@@ -148,7 +149,9 @@ def check():
         assert drop==(50,-19) and site[drop][0].name=='storage-chest'
     for x in (43,54):
         inlet,drop = arm(x,-27)
-        walk((42 if x==43 else 31,-33 if x==43 else -34),inlet)
+        walk((42 if x==43 else 31,-33 if x==43 else -34),(x,-33))
+        assert arm(x,-31)==((x,-33),(x,-29))
+        walk((x,-29),inlet)
         assert drop in site[x,-25][2]
 
     shop = stamp(BANK)

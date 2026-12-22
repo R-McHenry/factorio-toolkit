@@ -1,14 +1,16 @@
 fkp 3 kw_rivet
-inst parts literal origin 0,0 rot 0
-e parts/1 inserter 14,38
-e parts/2 transport-belt 14,39 E
-e parts/3 transport-belt 15,39 E
-e parts/4 transport-belt 16,39
-e parts/5 transport-belt 16,38 E
-e parts/6 underground-belt 17,38 E ug=in
-e parts/7 underground-belt 22,38 E ug=out
-e parts/8 underground-belt 23,38 E ug=in
-e parts/9 underground-belt 26,38 E ug=out
-e parts/10 transport-belt 27,38 S
-e parts/11 transport-belt 27,39 E
-e parts/12 transport-belt 28,39 E
+inst line module origin 16,36 rot 0 box 0,0,12,3
+inst line/deck literal origin 16,36 rot 0
+e line/deck/1 transport-belt 16,36 E
+e line/deck/2 long-handed-inserter 18,36 W
+e line/deck/3 transport-belt 20,36 E
+e line/deck/4 transport-belt 21,36 E
+e line/deck/5 transport-belt 22,36 S
+e line/deck/6 transport-belt 22,37 S
+e line/deck/7 transport-belt 22,38 E
+e line/deck/8 small-electric-pole 23,37
+e line/deck/9 long-handed-inserter 24,38 W
+e line/deck/10 transport-belt 26,38 E
+e line/deck/11 transport-belt 27,38 S
+e line/deck/12 transport-belt 27,39 E
+e line/deck/13 transport-belt 28,39 E

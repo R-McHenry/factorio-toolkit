@@ -169,11 +169,11 @@ def compile_zones(save=False):
 # "made" covers the force's entire history. The starting factory has made
 # 3,574 belts, so the two new runs of 1,650 and 3,000 end at 5,224 and 6,574.
 WAVES = [
-    ('Construction supplies', 'at 96m\n  when built westQuarry or made roboport >= 2 or time >= 108m', 'plantWorks'),
+    ('Construction supplies', 'at 96m\n  when built westQuarry or made roboport >= 2 or time >= 112m', 'plantWorks'),
     ('Bus ore feeds', 'at 99m\n  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or built westBooster or time >= 114m)',
      'busPort coal steelrow mill cuMill plantEastIron east2 plantCopper'),
     ('Power, lab feed and main workshop', 'when done plantCopper and ((built westMix and built armSpan and made transport-belt >= 5224) or time >= 121m)',
-     'shopPort shop plantUtilities labLine'),
+     'shop plantUtilities labLine'),
     ('Circuits, engines and the second mill', 'when done plantUtilities and ((made roboport >= 5 and made transport-belt >= 6074) or time >= 126m)',
      'plantService bluePort plantIndustry refineryshop motorsLine motorReturn blueBay secondMill'),
     ('Full bus and outlying districts', 'when done secondMill and ((made roboport >= 10 and made transport-belt >= 6574) or time >= 135m)', '*'),
@@ -303,9 +303,12 @@ def check_priority():
                   built=frozenset(built),done=frozenset([required[group]] if previous else []))
         return holds(gates[group],look)[0]
     assert WAVES[0][1].startswith('at 96m') and WAVES[0][2]=='plantWorks'
+    # (88,97) is useful to the belt upgrade lines. The first east port and bus
+    # relay already cover all of the early workshop and lab feed between them.
+    assert not any("shopPort" in row[2].split() for row in WAVES[:-1])
     # Keep the first new port on the western pit even when steel arrives after 102m.
     assert not ready(0,107,ports=1)
-    assert ready(0,96,ports=2) and ready(0,96,built=['westQuarry']) and ready(0,108)
+    assert ready(0,96,ports=2) and ready(0,96,built=['westQuarry']) and not ready(0,110,ports=1) and ready(0,112)
     # The 90-minute factory has made 47 furnaces. Deliver enough for the
     # western rows and a third relay before competing for ore infrastructure.
     assert not ready(1,108,ports=3,furnaces=78)
@@ -336,6 +339,10 @@ def check_supply(plan):
         block, = [s for s in re.findall(r'^\[\n([\s\S]*?)^\]',plan,re.M) if line in s]
         return [q.strip() for q in block.splitlines() if q.strip() and not q.strip().startswith('#')]
 
+    pickup = track('starterReach: paste')
+    assert pickup[:2] == ['at 90m05s', 'starterReach: paste rangeeast.fkp @0,0 ghosts']
+    assert len([s for s in pickup if s.startswith('wire ')]) == 2
+    assert 'at 93m10s' in track('topCopperBin: decon')
     bank = track('bank: paste kw_scholar_steel.')
     assert bank[0]=='at 94m15s' and bank[1].startswith('bank: paste ')
     assert track('moveWest: decon')[:2]==['at 94m15s','when done starterReach and done copper']

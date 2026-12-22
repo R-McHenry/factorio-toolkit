@@ -1,0 +1,7 @@
+module EngineQueue box (0,-1) (5,0) {
+  bypass = Literal<file="kw_motorsupply_split.ent"> @(0,0)
+  port engines: in engine-unit @(0,0,w)
+  port science: out engine-unit @(5,0,e)
+  port robots: out engine-unit @(3,-1,s)
+}
+branch = EngineQueue @(-20,12)

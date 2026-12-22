@@ -5,4 +5,5 @@
   when done hatchery and (have iron-plate >= 80 or time >= 100m10s)
   carry iron-plate 80 in @-51,10 --slot 0
 ]
-on hivePressIron repeat 120s when time >= 104m and time < 150m and done hatchery and robots construction < 800 and flow construction-robot < 0.05/s and (flow flying-robot-frame >= 0.03/s or have iron-plate >= 40) do carry iron-plate 32 in @-51,10 --slot 0
+# Once the steam shop iron belt is running it feeds both board machines.
+on hivePressIron repeat 120s when time >= 104m and time < 115m and done hatchery and finished @-51,10 < 48 and free iron-plate >= 40 do carry iron-plate 32 in @-51,10 --slot 0
