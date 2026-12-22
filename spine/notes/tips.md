@@ -115,3 +115,10 @@
 - What a trip leaves over stays aboard and takes the next trip's room, unless the pad goes on asking for it.
 - Speed is a weapon's worst enemy out there. The same ship with the same rounds meets half as many huge asteroids at a time at half the speed.
 - On a platform the floor is the grid: nothing there needs a power pole, only wires do.
+- Rehearse the planets side by side. A bench whose first planet may be any of them (`lab/landing.sh PLANET END 3 BENCH`), with a stand-in yard on the
+  ones before, showed Fulgora's and Gleba's faults hours before the play in a row came to them: a launch that looked for its silo on the wrong
+  planet, a spider that stood where it reached half the yard.
+- When a bench goes through its lines at one tick, nothing happened: a `when built` over a paste that was refused is true at once. Read what
+  each line answered (`lab/said.py`) before believing how far it is.
+- A line that everything queues behind must be able to move by itself. Military research at the head of the queue waited for packs, the packs for a
+  bus piece, the piece for a port, the port for research further back in the same queue. Each was sensible; together they were a ring.
