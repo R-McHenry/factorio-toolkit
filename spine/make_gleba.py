@@ -42,6 +42,7 @@ works += [  # the north row: what goes from machine to machine, the loop's side,
     "fast-inserter -74,-299 N", "fast-inserter -66,-299 N",
     "fast-inserter -79,-295 S" + pick("carbon", "nutrients"), "inserter -77,-295 N" + under("carbon-fiber", 400),
     "fast-inserter -73,-295 N" + pick("yumako-seed", "spoilage"),
+    "inserter -75,-295 S" + pick("nutrients"), "inserter -67,-295 S" + pick("nutrients"),        # for the choppers, when those are chambers too
     "inserter -71,-295 S" + pick("nutrients"), "fast-inserter -65,-295 N" + pick("jellynut-seed", "spoilage"),
     "inserter -63,-295 S" + pick("bioflux", "nutrients"), "inserter -61,-295 N" + under("rocket-fuel", 200),
     "fast-inserter -60,-295 S" + pick("spoilage"),
@@ -63,12 +64,41 @@ works += [  # the north row: what goes from machine to machine, the loop's side,
     # the yumako tower
     f"agricultural-tower {TOWER[0]},{TOWER[1]}", "fast-inserter -81,-297 W", "inserter -83,-295 S", "requester-chest -83,-294 " + ask({"yumako-seed": 10}),
     # wild fruit the spider picks, for the first seeds: robots bring it to the belt (the jellynut's hand is on its line)
-    "inserter -77,-301 N", "requester-chest -77,-302 " + ask({"yumako": 200}),
-    # what rots on the fruit belt goes back into stock, whether the tower is hungry or not: a lane of it lets no fruit through
-    "fast-inserter -59,-305 E" + pick("spoilage"), "passive-provider-chest -60,-305",
+    "inserter -77,-301 N" + pick("yumako"), "requester-chest -77,-302 " + ask({"yumako": 200}, only=True),
+    # what rots on the fruit belt goes back into stock, and the odd wood, whether the tower is hungry or not: a lane of it lets no fruit through
+    "fast-inserter -59,-305 E" + pick("spoilage", "wood"), "passive-provider-chest -60,-305",
     # heat: fruit to the one tower, waste to the other
     "fast-inserter -56,-314 W", "requester-chest -54,-307 " + ask({"rocket-fuel": 10}),
     "heat-pipe -54,-312 N", "heat-pipe -52,-310 N", "heat-pipe -52,-314 N"]
+
+
+def soil():
+    """out/gleba_soil.lua: made soil, as tile ghosts, under every plot of the yumako tower that is wetland and free."""
+    p = [l.split() for l in open(os.path.join(HERE, "ground-gleba-wet.txt"))]
+    rows = {int(q[0]): q[1] for q in p if len(q) == 2 and q[0].lstrip("-").isdigit()}
+    taken = set().union(*(cells(read_layout(os.path.join(OUT, f + ".fkp"))) for f in ("gleba", "gleba_yard", "gleba_line")))
+    plots = [rect(x - 1, y - 1, x + 1, y + 1) for x, y in sorted(((TOWER[0] + 3 * i, TOWER[1] + 3 * j) for i in range(-3, 4) for j in range(-3, 4)), key=lambda c: abs(c[0] - TOWER[0]) + abs(c[1] - TOWER[1]))]
+    plots = [c for c in plots if not c & taken and all(rows.get(y, "")[x + 130:x + 131] in ("y", "Y") for x, y in c)]
+    tiles = ", ".join(f"{{{x}, {y}}}" for c in plots for x, y in sorted(c) if rows[y][x + 130] == "y")
+    with open(os.path.join(OUT, "gleba_soil.lua"), "w", encoding="utf8", newline="\n") as f:
+        f.write(f"""-- Soil for the yumako tower, laid as tile ghosts, nearest plot first (make_gleba.py): {len(plots)} plots of nine.
+local s, n = game.surfaces.gleba, 0
+for _, t in ipairs{{{tiles}}} do
+  if s.get_tile(t[1], t[2]).name == "wetland-yumako" and s.create_entity{{name = "tile-ghost", inner_name = "artificial-yumako-soil", position = {{t[1] + 0.5, t[2] + 0.5}}, force = "player"}} then n = n + 1 end
+end
+rcon.print(n .. " soil ghosts")
+""")
+    print(f"yumako: {len(plots)} plots")
+
+
+def chop():
+    """out/gleba_chop.fkp: chambers where the choppers' assemblers stood, for half as many seeds again."""
+    P = "productivity-module"
+    lay = read_layout(os.path.join(OUT, "gleba.fkp"))
+    out = [dataclasses.replace(e, name="biochamber", attrs=type(e.attrs)((dict(e.attrs) | {"items": json.dumps(CAT.module_requests("biochamber", [P] * 4), separators=(",", ":"))}).items()))
+           for k, e in lay.entities.items() if e.name == "assembling-machine-3"]
+    write_layout(dataclasses.replace(lay.with_entities(remove=list(lay.entities), add=out), wires=()), os.path.join(OUT, "gleba_chop.fkp"))
+
 
 if __name__ == "__main__":
     ent("gleba_yard", yard)
@@ -85,7 +115,7 @@ if __name__ == "__main__":
     way += [((-62, -301), "W", "in"), ((-67, -301), "W", "out"), ((-68, -301), "S", "belt")]
     bad = ground | mine | body | {c for c, _, _ in way}
     port = next((x, y) for r in range(20) for x, y in sorted(rect(-24 - r, -262 - r, -24 + r, -262 + r)) if not rect(x - 2, y - 2, x + 1, y + 1) & bad)
-    line = belts(way, LINE) + ["inserter -47,-303 N", "requester-chest -47,-304 " + ask({"jellynut": 200}), f"agricultural-tower {JELLY[0]},{JELLY[1]}", f"fast-inserter {JELLY[0] + 2},{JELLY[1]} W", f"roboport {port[0]},{port[1]}",
+    line = belts(way, LINE) + ["inserter -47,-303 N" + pick("jellynut"), "requester-chest -47,-304 " + ask({"jellynut": 200}, only=True), f"agricultural-tower {JELLY[0]},{JELLY[1]}", f"fast-inserter {JELLY[0] + 2},{JELLY[1]} W", f"roboport {port[0]},{port[1]}",
                                f"inserter {JELLY[0]},{JELLY[1] - 2} N", f"requester-chest {JELLY[0]},{JELLY[1] - 3} " + ask({"jellynut-seed": 10})]
     bad |= rect(port[0] - 2, port[1] - 2, port[0] + 1, port[1] + 1) | {(JELLY[0] + 2, JELLY[1]), (JELLY[0], JELLY[1] - 2), (JELLY[0], JELLY[1] - 3)} | shore
     line += [f"big-electric-pole {x},{y}" for x, y in poles(way[:-8], bad, ports=[port])]
@@ -96,3 +126,5 @@ if __name__ == "__main__":
     # the spoilage goes to nutrients only from then on: ten of it make one, which rots in five minutes if nobody eats it
     district("gleba", box=(-86, -316, -35, -283), planet="gleba", before=["gleba_yard", "gleba_line"],
              later={"gleba_first": ["flux/", "food/", "egg1/", "hands/spoil"], "gleba_cells": [f"{k}/" for k in ("fiber", "fuel", "egg2", "pack")]})
+    soil()
+    chop()

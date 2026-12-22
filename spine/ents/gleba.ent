@@ -120,6 +120,8 @@ fast-inserter -66,-299 N
 fast-inserter -79,-295 S use_filters=true filters='[{"index":1,"name":"carbon","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]'
 inserter -77,-295 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"carbon-fiber"},"comparator":"<","constant":400}'
 fast-inserter -73,-295 N use_filters=true filters='[{"index":1,"name":"yumako-seed","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]'
+inserter -75,-295 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
+inserter -67,-295 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
 inserter -71,-295 S use_filters=true filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]'
 fast-inserter -65,-295 N use_filters=true filters='[{"index":1,"name":"jellynut-seed","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]'
 inserter -63,-295 S use_filters=true filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]'
@@ -158,9 +160,9 @@ agricultural-tower -83,-297
 fast-inserter -81,-297 W
 inserter -83,-295 S
 requester-chest -83,-294 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"yumako-seed","quality":"normal"}],"index":1}]}'
-inserter -77,-301 N
-requester-chest -77,-302 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"yumako","quality":"normal"}],"index":1}]}'
-fast-inserter -59,-305 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+inserter -77,-301 N use_filters=true filters='[{"index":1,"name":"yumako","quality":"normal","comparator":"="}]'
+requester-chest -77,-302 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"yumako","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+fast-inserter -59,-305 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="},{"index":2,"name":"wood","quality":"normal","comparator":"="}]'
 passive-provider-chest -60,-305
 fast-inserter -56,-314 W
 requester-chest -54,-307 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'

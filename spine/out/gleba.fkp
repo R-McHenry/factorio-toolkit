@@ -75,15 +75,16 @@ net water
 cover power
 cover stands
 w 0 copper +power/p0 +power/p2
-w 0 copper +power/p1 +power/p6
-w 0 copper +power/p2 +power/p8
+w 0 copper +power/p0 +power/p8
+w 0 copper +power/p1 +power/p8
+w 0 copper +power/p1 +power/p10
+w 0 copper +power/p2 +power/p7
 w 0 copper +power/p2 +stands/p-60_-297
-w 0 copper +power/p3 +stands/p-48_-303
-w 0 copper +power/p4 +power/p8
-w 0 copper +power/p5 +power/p6
-w 0 copper +power/p6 +stands/p-75_-287
-w 0 copper +power/p7 +power/p10
-w 0 copper +power/p7 +stands/p-55_-304
+w 0 copper +power/p3 +power/p10
+w 0 copper +power/p4 +stands/p-48_-303
+w 0 copper +power/p5 +power/p7
+w 0 copper +power/p6 +power/p11
+w 0 copper +power/p6 +stands/p-55_-304
 w 0 copper +power/p9 +stands/p-57_-289
 w 0 copper +stands/p-26_-289 +stands/p-48_-303
 w 0 copper +stands/p-48_-303 +stands/p-55_-304
@@ -113,16 +114,17 @@ w loop red seeds1/l/h seeds2/l/h
 w temp red hot1/m/m nuts/l/h
 w temp red hot1/m/m spark/l/h
 e +power/p0 medium-electric-pole -70,-295 power=0
-e +power/p1 medium-electric-pole -80,-294 power=0
+e +power/p1 medium-electric-pole -77,-293 power=0
 e +power/p2 medium-electric-pole -64,-296 power=0
-e +power/p3 medium-electric-pole -47,-312 power=0
-e +power/p4 medium-electric-pole -68,-289 power=0
-e +power/p5 medium-electric-pole -75,-299 power=0
-e +power/p6 medium-electric-pole -77,-293 power=0
-e +power/p7 medium-electric-pole -59,-307 power=0
-e +power/p8 medium-electric-pole -64,-293 power=0
+e +power/p3 medium-electric-pole -79,-299 power=0
+e +power/p4 medium-electric-pole -47,-312 power=0
+e +power/p5 medium-electric-pole -68,-289 power=0
+e +power/p6 medium-electric-pole -59,-307 power=0
+e +power/p7 medium-electric-pole -64,-293 power=0
+e +power/p8 medium-electric-pole -72,-296 power=0
 e +power/p9 medium-electric-pole -57,-288 power=0
-e +power/p10 medium-electric-pole -58,-312 power=0
+e +power/p10 medium-electric-pole -80,-295 power=0
+e +power/p11 medium-electric-pole -58,-312 power=0
 e +stands/p-26_-289 big-electric-pole -26,-289
 e +stands/p-48_-303 big-electric-pole -48,-303
 e +stands/p-55_-304 big-electric-pole -55,-304
@@ -267,52 +269,54 @@ e hands/118 fast-inserter -66,-299
 e hands/119 fast-inserter -79,-295 S filters='[{"index":1,"name":"carbon","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]' use_filters=true
 e hands/120 inserter -77,-295 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"carbon-fiber"},"comparator":"<","constant":400}'
 e hands/121 fast-inserter -73,-295 filters='[{"index":1,"name":"yumako-seed","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
-e hands/122 inserter -71,-295 S filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]' use_filters=true
-e hands/123 fast-inserter -65,-295 filters='[{"index":1,"name":"jellynut-seed","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
-e hands/124 inserter -63,-295 S filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]' use_filters=true
-e hands/125 inserter -61,-295 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":200}'
-e hands/126 fast-inserter -60,-295 S filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
-e hands/127 inserter -77,-289
-e hands/128 bulk-inserter -75,-291 E
-e hands/129 fast-inserter -73,-293 filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]' use_filters=true
-e hands/130 bulk-inserter -71,-291 W
-e hands/131 inserter -69,-289
-e hands/132 fast-inserter -61,-291 W
-e hands/133 passive-provider-chest -60,-291
-e hands/134 inserter -59,-291 W filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
-e hands/135 inserter -80,-293 E filters='[{"index":1,"name":"carbon-fiber","quality":"normal","comparator":"="}]' use_filters=true
-e hands/136 passive-provider-chest -81,-293
-e hands/137 requester-chest -81,-292 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"pentapod-egg","quality":"normal"}],"index":1}]}'
-e hands/138 inserter -80,-291 E filters='[{"index":1,"name":"yumako-seed","quality":"normal","comparator":"="},{"index":2,"name":"jellynut-seed","quality":"normal","comparator":"="}]' use_filters=true
-e hands/139 passive-provider-chest -81,-291
-e hands/140 inserter -80,-290 E connect_to_logistic_network=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"spoilage"},"comparator":"<","constant":3000}' use_filters=true
-e hands/141 passive-provider-chest -81,-290
-e hands/142 requester-chest -56,-290 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"carbon","quality":"normal"}],"index":1}]}'
-e hands/143 inserter -68,-287 filters='[{"index":1,"name":"rocket-fuel","quality":"normal","comparator":"="}]' use_filters=true
-e hands/144 passive-provider-chest -68,-286
-e hands/145 assembling-machine-2 -66,-285 recipe=biochamber
-e hands/146 inserter -64,-285 E
-e hands/147 inserter -64,-286 W
-e hands/148 requester-chest -63,-285 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"landfill","quality":"normal"},{"comparator":"=","count":4,"index":4,"name":"yumako-seed","quality":"normal"}],"index":1}]}'
-e hands/149 passive-provider-chest -63,-286
-e hands/150 assembling-machine-2 -60,-285 recipe=artificial-yumako-soil
-e hands/151 inserter -62,-285 W
-e hands/152 inserter -62,-286 E
-e hands/153 assembling-machine-2 -57,-285 recipe=nutrients-from-spoilage
-e hands/154 inserter -55,-285 E
-e hands/156 agricultural-tower -83,-297
-e hands/157 fast-inserter -81,-297 W
-e hands/158 inserter -83,-295 S
-e hands/159 requester-chest -83,-294 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"yumako-seed","quality":"normal"}],"index":1}]}'
-e hands/160 inserter -77,-301
-e hands/161 requester-chest -77,-302 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"yumako","quality":"normal"}],"index":1}]}'
-e hands/162 fast-inserter -59,-305 E filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
-e hands/163 passive-provider-chest -60,-305
-e hands/164 fast-inserter -56,-314 W
-e hands/165 requester-chest -54,-307 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-e hands/166 heat-pipe -54,-312
-e hands/167 heat-pipe -52,-310
-e hands/168 heat-pipe -52,-314
+e hands/122 inserter -75,-295 S filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]' use_filters=true
+e hands/123 inserter -67,-295 S filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]' use_filters=true
+e hands/124 inserter -71,-295 S filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]' use_filters=true
+e hands/125 fast-inserter -65,-295 filters='[{"index":1,"name":"jellynut-seed","quality":"normal","comparator":"="},{"index":2,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
+e hands/126 inserter -63,-295 S filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]' use_filters=true
+e hands/127 inserter -61,-295 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":200}'
+e hands/128 fast-inserter -60,-295 S filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
+e hands/129 inserter -77,-289
+e hands/130 bulk-inserter -75,-291 E
+e hands/131 fast-inserter -73,-293 filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]' use_filters=true
+e hands/132 bulk-inserter -71,-291 W
+e hands/133 inserter -69,-289
+e hands/134 fast-inserter -61,-291 W
+e hands/135 passive-provider-chest -60,-291
+e hands/136 inserter -59,-291 W filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
+e hands/137 inserter -80,-293 E filters='[{"index":1,"name":"carbon-fiber","quality":"normal","comparator":"="}]' use_filters=true
+e hands/138 passive-provider-chest -81,-293
+e hands/139 requester-chest -81,-292 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"pentapod-egg","quality":"normal"}],"index":1}]}'
+e hands/140 inserter -80,-291 E filters='[{"index":1,"name":"yumako-seed","quality":"normal","comparator":"="},{"index":2,"name":"jellynut-seed","quality":"normal","comparator":"="}]' use_filters=true
+e hands/141 passive-provider-chest -81,-291
+e hands/142 inserter -80,-290 E connect_to_logistic_network=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' logistic_condition='{"first_signal":{"type":"item","name":"spoilage"},"comparator":"<","constant":3000}' use_filters=true
+e hands/143 passive-provider-chest -81,-290
+e hands/144 requester-chest -56,-290 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"carbon","quality":"normal"}],"index":1}]}'
+e hands/145 inserter -68,-287 filters='[{"index":1,"name":"rocket-fuel","quality":"normal","comparator":"="}]' use_filters=true
+e hands/146 passive-provider-chest -68,-286
+e hands/147 assembling-machine-2 -66,-285 recipe=biochamber
+e hands/148 inserter -64,-285 E
+e hands/149 inserter -64,-286 W
+e hands/150 requester-chest -63,-285 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"landfill","quality":"normal"},{"comparator":"=","count":4,"index":4,"name":"yumako-seed","quality":"normal"}],"index":1}]}'
+e hands/151 passive-provider-chest -63,-286
+e hands/152 assembling-machine-2 -60,-285 recipe=artificial-yumako-soil
+e hands/153 inserter -62,-285 W
+e hands/154 inserter -62,-286 E
+e hands/155 assembling-machine-2 -57,-285 recipe=nutrients-from-spoilage
+e hands/156 inserter -55,-285 E
+e hands/158 agricultural-tower -83,-297
+e hands/159 fast-inserter -81,-297 W
+e hands/160 inserter -83,-295 S
+e hands/161 requester-chest -83,-294 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"yumako-seed","quality":"normal"}],"index":1}]}'
+e hands/162 inserter -77,-301 filters='[{"index":1,"name":"yumako","quality":"normal","comparator":"="}]' use_filters=true
+e hands/163 requester-chest -77,-302 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"yumako","quality":"normal"}],"index":1}],"trash_not_requested":true}'
+e hands/164 fast-inserter -59,-305 E filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="},{"index":2,"name":"wood","quality":"normal","comparator":"="}]' use_filters=true
+e hands/165 passive-provider-chest -60,-305
+e hands/166 fast-inserter -56,-314 W
+e hands/167 requester-chest -54,-307 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e hands/168 heat-pipe -54,-312
+e hands/169 heat-pipe -52,-310
+e hands/170 heat-pipe -52,-314
 e hot0/m/m heating-tower -54,-314 read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
 e hot1/m/m heating-tower -54,-310 read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
 e jelly/m/m assembling-machine-3 -66,-297 recipe=jellynut-processing

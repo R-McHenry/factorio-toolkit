@@ -146,3 +146,11 @@
 - After a change to a rib that stands early, look at what it takes that was counted out by hand (one more chest from the starter): the play waits for it in silence.
 - Batteries are also the mouth of the lightning: what they cannot swallow in the second of the stroke is gone.
 - Two designs that each compile clean can still cut each other below ground. Check the whole site at once, not file by file.
+- A hand that faces a place where nothing stands yet picks up whatever passes and lays it on the ground, or holds it for good. The chambers of Gleba stood
+  hungry for an hour beside hands full of carbon. Whatever serves a machine that comes later gets a filter, or comes with the machine.
+- A spider loads its launchers out of its own trunk, once each has a first round in it. So carriers fill the trunk beside the store, and it goes
+  round all the nests in one go; builders are always busy just when it matters.
+- Nests move: expansions land elsewhere in every replay. Before a tour, list what stands (`lab/units.lua`, the nests by cluster), nearest first. The one beside the
+  oil rib was on nobody's list, and its twenty biters ate a thousand pieces in a quarter of an hour.
+- A field where every tree gives one seed back on the average never grows, and dies of bad luck. Productivity goes into the choppers first.
+- A ship's hold is a budget: what the timetable asks for in ammunition takes slots from the freight. Ask for what the next legs eat, not for a full rack.

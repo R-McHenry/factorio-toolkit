@@ -150,8 +150,8 @@ e all/112 fast-transport-belt -61,-301 W
 e all/113 fast-underground-belt -62,-301 W ug=in
 e all/114 fast-underground-belt -67,-301 W ug=out
 e all/115 fast-transport-belt -68,-301 S
-e all/116 inserter -47,-303
-e all/117 requester-chest -47,-304 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"jellynut","quality":"normal"}],"index":1}]}'
+e all/116 inserter -47,-303 filters='[{"index":1,"name":"jellynut","quality":"normal","comparator":"="}]' use_filters=true
+e all/117 requester-chest -47,-304 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"jellynut","quality":"normal"}],"index":1}],"trash_not_requested":true}'
 e all/118 agricultural-tower -10,-240
 e all/119 fast-inserter -8,-240 W
 e all/120 roboport -24,-262
