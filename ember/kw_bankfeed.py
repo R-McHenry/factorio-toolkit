@@ -67,13 +67,15 @@ def build():
     p.col(188,11,12)
     p.save('kw_bankfeed','''module BankFeed box (106,7) (236,58) {
   belts = Literal<file="kw_bankfeed.ent"> @(0,0)
-  port copper: in copper-plate @(106,50,n)
+  port copper: in copper-plate @cells (106,50)
   port iron: in iron-plate @(144,58,s)
-  port westCu: out copper-plate @(154,12,s)
-  port westFe: out iron-plate @(153,12,s)
-  port eastCu: out copper-plate @(189,12,s)
-  port cableCu: out copper-plate @(236,21,s)
-  port eastFe: out iron-plate @(188,12,s)
+  port westCu: out copper-plate @cells (154,12)
+  port westFe: out iron-plate @cells (153,12)
+  port eastCu: out copper-plate @cells (189,12)
+  port cableCu: out copper-plate @cells (236,21)
+  port eastFe: out iron-plate @cells (188,12)
+  net copperFeed: copper -> westCu, eastCu, cableCu
+  net ironFeed: iron -> westFe, eastFe
 }
 lines = BankFeed @(0,0)
 ''')

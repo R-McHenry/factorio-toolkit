@@ -4112,6 +4112,20 @@ on lineIron77 repeat 180s when time >= 108m and time < 145m and finished @-77,63
   upgrade @-70,74 inserter fast-inserter
 ]
 [
+  # Direct gear transfers serve the two belt presses independently of the tunnel shop.
+  when built westBelts and have fast-inserter >= 2
+  upgrade @-69,65 inserter fast-inserter
+  upgrade @-68,71 inserter fast-inserter
+]
+[
+  # Four more pickups bring the two iron feeds to their full six plates per second.
+  when built westBelts and have fast-inserter >= 4
+  upgrade @-68,61 inserter fast-inserter
+  upgrade @-67,61 inserter fast-inserter
+  upgrade @-71,67 inserter fast-inserter
+  upgrade @-70,69 inserter fast-inserter
+]
+[
   # One live gear press can speed up both AM1s and AM2s as soon as it starts.
   when done machineFeed and finished @-75,40 >= 1 and have fast-inserter >= 1
   upgrade @-77,40 inserter fast-inserter

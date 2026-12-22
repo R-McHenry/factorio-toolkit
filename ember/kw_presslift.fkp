@@ -1,6 +1,7 @@
 fkp 3 kw_presslift
 inst feed module origin -42,27 rot 0 box 0,0,0,4
 inst feed/crossing literal origin -42,27 rot 0
+net feed/copper
 e feed/crossing/1 transport-belt -42,27 S
 e feed/crossing/2 underground-belt -42,28 S ug=in
 e feed/crossing/3 underground-belt -42,31 S ug=out

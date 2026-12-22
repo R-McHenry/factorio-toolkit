@@ -1,6 +1,8 @@
 fkp 3 kw_bankfeed
 inst lines module origin 0,0 rot 0 box 106,7,236,58
 inst lines/belts literal origin 0,0 rot 0
+net lines/copperFeed
+net lines/ironFeed
 e lines/belts/1 transport-belt 106,50 E
 e lines/belts/2 transport-belt 107,50 E
 e lines/belts/3 transport-belt 108,50 E
