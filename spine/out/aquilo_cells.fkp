@@ -1,0 +1,74 @@
+fkp 3 aquilo
+inst cool1 module origin 10,-14 rot 1 box -2,-2,2,2
+inst cool1/m literal origin 10,-14 rot 1
+inst cool2 module origin 18,-11 rot 3 box -2,-2,2,2
+inst cool2/m literal origin 18,-11 rot 3
+inst fuel module origin -24,-21 rot 0 box -1,-1,1,1
+inst fuel/m literal origin -24,-21 rot 0
+inst gun module origin -1,-20 rot 1 box -2,-2,2,2
+inst gun/m literal origin -1,-20 rot 1
+inst hands literal origin 0,0 rot 0
+inst hot0 module origin -20,-19 rot 0 box -1,-1,1,1
+inst hot0/m literal origin -20,-19 rot 0
+inst hot1 module origin -20,-23 rot 0 box -1,-1,1,1
+inst hot1/m literal origin -20,-23 rot 0
+inst jack module origin -16,-30 rot 3 box -1,-1,1,1
+inst jack/m literal origin -16,-30 rot 3
+inst ket module origin 4,7 rot 1 box -2,-2,2,2
+inst ket/m literal origin 4,7 rot 1
+inst li1 module origin -9,7 rot 2 box -1,-1,1,1
+inst li1/m literal origin -9,7 rot 2
+inst li2 module origin -2,7 rot 2 box -1,-1,1,1
+inst li2/m literal origin -2,7 rot 2
+inst melt module origin -24,-14 rot 0 box -1,-1,1,1
+inst melt/m literal origin -24,-14 rot 0
+inst part module origin -29,-14 rot 0 box -1,-1,1,1
+inst part/m literal origin -29,-14 rot 0
+inst pk1 module origin -5,-4 rot 1 box -2,-2,2,2
+inst pk1/m literal origin -5,-4 rot 1
+inst pk2 module origin 3,-4 rot 1 box -2,-2,2,2
+inst pk2/m literal origin 3,-4 rot 1
+inst pk3 module origin 11,-4 rot 1 box -2,-2,2,2
+inst pk3/m literal origin 11,-4 rot 1
+inst pk4 module origin 12,4 rot 3 box -2,-2,2,2
+inst pk4/m literal origin 12,4 rot 3
+inst quant module origin -5,-14 rot 0 box -2,-2,1,1
+inst quant/m literal origin -5,-14 rot 0
+inst sea module origin -34,-11 rot 3 box 0,0,0,0
+inst sea/m literal origin -34,-11 rot 3
+inst spark0 module origin -22,-18 rot 3 box 0,0,0,0
+inst spark0/l literal origin -22,-18 rot 3
+inst spark1 module origin -22,-24 rot 3 box 0,0,0,0
+inst spark1/l literal origin -22,-24 rot 3
+inst t1 module origin -13,-23 rot 1 box -1,-2,1,2
+inst t1/m literal origin -13,-23 rot 1
+inst t2 module origin -8,-23 rot 1 box -1,-2,1,2
+inst t2/m literal origin -8,-23 rot 1
+inst t3 module origin -13,-19 rot 1 box -1,-2,1,2
+inst t3/m literal origin -13,-19 rot 1
+inst t4 module origin -8,-19 rot 1 box -1,-2,1,2
+inst t4/m literal origin -8,-19 rot 1
+inst x0 module origin -17,-19 rot 1 box -1,-1,1,0
+inst x0/m literal origin -17,-19 rot 1
+inst x1 module origin -17,-23 rot 1 box -1,-1,1,0
+inst x1/m literal origin -17,-23 rot 1
+net ammonia
+net brine
+net cold
+net crude
+net fluor
+net hot
+net sol
+net steam0
+net steam1
+net water
+cover power
+cover stands
+e cool1/m/m cryogenic-plant 10,-14 E recipe=fluoroketone-cooling items=[]
+e cool2/m/m cryogenic-plant 18,-11 W recipe=fluoroketone-cooling items=[]
+e gun/m/m cryogenic-plant -1,-20 E recipe=railgun-turret items=[]
+e ket/m/m cryogenic-plant 4,7 E recipe=fluoroketone items=[]
+e pk1/m/m cryogenic-plant -5,-4 E recipe=cryogenic-science-pack items=[]
+e pk2/m/m cryogenic-plant 3,-4 E recipe=cryogenic-science-pack items=[]
+e pk3/m/m cryogenic-plant 11,-4 E recipe=cryogenic-science-pack items=[]
+e pk4/m/m cryogenic-plant 12,4 W recipe=cryogenic-science-pack items=[]

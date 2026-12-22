@@ -16,14 +16,15 @@ WARES = [("lubricant-barrel", {"barrel": 5}, 10),
          ("rocket-turret", {"steel-plate": 40, "iron-gear-wheel": 40, "processing-unit": 8, "carbon-fiber": 40, "rocket-launcher": 8}, 4),
          ("decider-combinator", {"copper-cable": 10, "electronic-circuit": 10}, 2),
          ("constant-combinator", {"copper-cable": 10, "electronic-circuit": 4}, 2)]
-X, Y = 209, 220
+# one over another on the lubricant main's side, then a second row that faces it, as far as the robots rib's port serves
+AT = [(209, 220 + 3 * i, -1) for i in range(8)] + [(201, y, 1) for y in (220, 223, 228, 231, 234, 237, 240)]
 if __name__ == "__main__":
     L = []
-    for i, (recipe, parts, n) in enumerate(WARES):
-        y = Y + 3 * i
-        L += [("fill: " if "lubricant" in recipe else "") + f"assembling-machine-2 {X},{y} recipe={recipe}",
-              f"requester-chest {X - 3},{y - 1} " + ask(parts), f"inserter {X - 2},{y - 1} W",
-              f"inserter {X - 2},{y + 1} E" + keep(recipe, n), f"passive-provider-chest {X - 3},{y + 1}"]
-        L += [f"medium-electric-pole {X - 2},{y}"]
+    for (recipe, parts, n), (x, y, s) in zip(WARES, AT):
+        a, b, d = x + 2 * s, x + 3 * s, "WE"
+        L += [("fill: " if "lubricant" in recipe else "") + f"assembling-machine-2 {x},{y} recipe={recipe}",
+              f"requester-chest {b},{y - 1} " + ask(parts), f"inserter {a},{y - 1} {d[s > 0]}",
+              f"inserter {a},{y + 1} {d[s < 0]}" + keep(recipe, n), f"passive-provider-chest {b},{y + 1}"]
+        L += [f"medium-electric-pole {a},{y}"]
     ent("wares", L)
-    district("wares", box=(204, 216, 213, 254))
+    district("wares", box=(200, 216, 213, 245))

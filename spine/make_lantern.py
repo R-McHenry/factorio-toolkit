@@ -87,9 +87,9 @@ def floor(name, layout):
     return c
 
 
-def ship(name, box, keep=()):
+def ship(name, box, keep=(), later=None):
     """Compile a platform: its fluids by the router, its wires, and the ground its paste lays under it. `keep`: cells its
-    pipes stay off."""
+    pipes stay off. `later`: {file: how the keys of its pieces start}, pasted by itself when they are made."""
     force(research="all")
     d = elaborate(os.path.join(HERE, name + ".fk"))
     say, base = [f for f in d.findings if not f.warning], standing_layout(d)
@@ -107,8 +107,11 @@ def ship(name, box, keep=()):
     laid = floor(name, w.layout)
     ground = platform_ground(laid, box=(box[0] - 5, box[1] - 5, box[2] + 5, box[3] + 110), hub=(0, 0))
     say += [f for f in check_ground(w.layout, ground, paste=True) if "asteroid-collector" not in f.msg]
-    write_layout(w.layout, os.path.join(OUT, name + ".fkp"))
-    print(f"{name}: {len(w.layout.entities)} entities, {len(laid)} floor, {bill(w.layout)}")
+    lay = w.layout
+    for file, which in (later or {}).items():
+        lay = split(lay, which, os.path.join(OUT, file + ".fkp"))
+    write_layout(lay, os.path.join(OUT, name + ".fkp"))
+    print(f"{name}: {len(lay.entities)} entities, {len(laid)} floor, {bill(w.layout)}")
     for f in say:
         print("  ", f.code, f.where, f.msg[:240])
 

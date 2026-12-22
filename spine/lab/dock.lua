@@ -19,14 +19,14 @@ for i = 0, 3 do put("storage-chest", 212 + i, 290) end
 local i = 0
 local function chest() return s.find_entity("passive-provider-chest", {206.5 + i % 8, 270.5 + math.floor(i / 8)}) or put("passive-provider-chest", 206.5 + i % 8, 270.5 + math.floor(i / 8)) end
 for name, trip in pairs(TRIPS) do
-  if name == "own" then trip = {["firearm-magazine"] = 2000, ["repair-pack"] = 100} end
-  for item, n in pairs(trip) do
+  if name == "vulcanus-own" then trip = {["firearm-magazine"] = 2000, ["repair-pack"] = 100} end
+  for item, n in pairs(trip) do if not FROM[item] then
     n = 2 * n                     -- the ship fetches a trip once more while the last of it is being built
     while n > 0 do
       n = n - chest().insert{name = item, count = n}
       if n > 0 then i = i + 1 end
     end
-  end
+  end end
   i = i + 1
 end
 silo.use_transitional_requests = true
@@ -34,6 +34,8 @@ for k, item in ipairs{"processing-unit", "low-density-structure", "rocket-fuel"}
   put("infinity-chest", 227 + 2 * k, 282).set_infinity_container_filter(1, {name = item, count = 200, index = 1})
   put("bulk-inserter", 227 + 2 * k, 281, {direction = defines.direction.south})
 end
-local p = f.create_space_platform{name = "swallow", planet = "nauvis", starter_pack = "space-platform-starter-pack"}
-p.apply_starter_pack()
-rcon.print("silo at " .. silo.position.x .. "," .. silo.position.y .. ", platform " .. p.surface.name)
+for _, name in ipairs{"swallow", "martin"} do
+  local p = f.create_space_platform{name = name, planet = "nauvis", starter_pack = "space-platform-starter-pack"}
+  p.apply_starter_pack()
+  rcon.print("silo at " .. silo.position.x .. "," .. silo.position.y .. ", platform " .. p.surface.name)
+end

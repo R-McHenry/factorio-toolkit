@@ -1,3 +1,4 @@
+from dock
 [
       # first the spider: its yard goes up in one trip, then the spider empties its trunk and takes a rocket by itself
       game --file ../out/cargo_vulcanus.lua hub=swallow trip=own as=own
@@ -25,10 +26,17 @@
       when arrived kit-spider
       paste ../out/guns.fkp @-62,-138 ghosts on vulcanus
       game --file ../lua/arm.lua surface=vulcanus -70,-146,-54,-130 uranium-rounds-magazine=5
-      at +90s
+      at +8m                             # a lap and more: it comes by while the spider stays for bait
       decon -70,-146,-54,-130 on vulcanus
-      at +1m
-      game --file spider.lua go -12,-100 -2,-32
+      at +1m                             # the next ground's worm comes through the ore field: the same turrets meet it there, and stay
+      game --file spider.lua go -33,-133 -42,-212
+      when arrived kit-spider
+      paste ../out/guns.fkp @-46,-222 ghosts on vulcanus
+      at +20s
+      game --file ../lua/arm.lua surface=vulcanus -54,-228,-38,-216 uranium-rounds-magazine=4
+      game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them
+      at +20m
+      game --file spider.lua go -33,-133 -12,-100 -2,-32
       when arrived kit-spider
       game --file spider.lua empty x=-2 y=-20 radius=6
       at +20s
@@ -47,17 +55,7 @@
       lime1v: paste ../out/vulcan_calcite.fkp @0,0 ghosts on vulcanus
       acid1v: paste ../out/vulcan_acid.fkp @0,0 ghosts on vulcanus
       paste ../out/vulcanus_cast.fkp @0,0 ghosts on vulcanus
-      # the ore: turrets stand over the drills for good, for the worm whose ground it is comes round
-      game --file spider.lua go -2,-32 -33,-133 -36,-215
-      when arrived kit-spider
       ore1v: paste ../out/vulcan_ore.fkp @0,0 ghosts on vulcanus
-      paste ../out/guns.fkp @-40,-222 ghosts on vulcanus
-      game --file ../lua/arm.lua surface=vulcanus -48,-228,-32,-216 uranium-rounds-magazine=4
-      at +1m
-      game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them
-      at +2m
-      game --file spider.lua go -33,-133 -10,-70
-      when arrived kit-spider
       game --file spider.lua trash tungsten-ore stone iron-ore copper-ore
       when built ore1v and built coal1v and built acid1v and built lime1v
       game --file ../out/cargo_vulcanus.lua pad=-10,-42 trip=4
@@ -68,5 +66,6 @@
       game --file ../out/cargo_vulcanus.lua pad=-10,-42 trip=keep
       game --file ../out/cargo_vulcanus.lua hub=swallow trip=0
       game --file ../out/cargo_vulcanus.lua hub=swallow trip=keep as=vulcanus
+      game --file ../out/cargo_nauvis.lua hub=swallow trip=vulcanus as=home
 ]
 end +14h

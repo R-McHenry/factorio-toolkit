@@ -348,3 +348,8 @@ if __name__ == "__main__":
     con, plat = floor("aquilo", lay, SITES["aquilo", "ice"], sea)
     print(len(con), "concrete", len(plat), "ice platform")
     lines(lay, [("brine", (1, 15), [(79, 2), (90, 10), (92, 17)]), ("fluor", (-3, 15), [(-50, 63)])], (-60, -20, 98, 80), hard("aquilo"))
+    # what the works make for themselves, and the silo, are pasted when the rest stands
+    rest = lay
+    for file, keys in (("aquilo_silo", ["hands/silo"]), ("aquilo_cells", [f"{k}/" for k in ("ket", "pk1", "pk2", "pk3", "pk4", "cool1", "cool2", "gun")])):
+        rest = split(rest, keys, os.path.join(OUT, file + ".fkp"))
+    print("  aquilo without them:", write_layout(rest, os.path.join(OUT, "aquilo.fkp")).entities, "entities")

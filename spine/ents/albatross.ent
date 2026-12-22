@@ -210,6 +210,10 @@ rocket-turret -15,-6 ignore-unprioritised=true priority-list='["big-metallic-ast
 inserter -13,-6 E
 rocket-turret 14,-6 ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
 inserter 12,-6 W
+rocket-turret -15,34 ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter -13,34 E
+rocket-turret 14,34 ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter 12,34 W
 gun-turret -14,1 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
 inserter -13,1 E
 gun-turret 14,1 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
@@ -374,9 +378,17 @@ medium-electric-pole -6,18
 medium-electric-pole 6,18
 medium-electric-pole -11,18
 medium-electric-pole 10,18
-railgun-turret -10,-15 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
-inserter -10,-12 S
-railgun-turret -2,-15 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
-inserter -2,-12 S
-railgun-turret 6,-15 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
-inserter 6,-12 S
+rail-10: railgun-turret -10,-15 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
+railhand-10: inserter -10,-12 S
+rail-2: railgun-turret -2,-15 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
+railhand-2: inserter -2,-12 S
+rail6: railgun-turret 6,-15 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
+railhand6: inserter 6,-12 S
+railw-3: railgun-turret -16,-3 W ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
+railhandw-3: inserter -13,-3 E
+raile-3: railgun-turret 15,-3 E ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
+railhande-3: inserter 12,-3 W
+railw38: railgun-turret -16,38 W ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
+railhandw38: inserter -13,38 E
+raile38: railgun-turret 15,38 E ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
+railhande38: inserter 12,38 W

@@ -1,5 +1,5 @@
--- does a spider's way cross water? ARGS X,Y X,Y ... on Nauvis: the first and last wet tile of each stretch, and how wide the water is there; and enemy bases within 60 of the last point
-local s = game.surfaces.nauvis
+-- does a spider's way cross water? ARGS X,Y X,Y ... on Nauvis (or surface=S): the first and last wet tile of each stretch, and how wide the water is there; and enemy bases within 60 of the last point
+local s = game.surfaces[ARGS.kv.surface or "nauvis"]
 local p = {} for _, w in ipairs(ARGS.words) do local x, y = w:match("^(-?%d+),(-?%d+)$") p[#p + 1] = {tonumber(x), tonumber(y)} end
 for i = 1, #p - 1 do
   local a, b = p[i], p[i + 1]

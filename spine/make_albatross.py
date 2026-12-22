@@ -36,7 +36,11 @@ for x in (-7, 1, 9):
 for x in (-12, -4, 4, 12):
     L += [f"gun-turret {x},-13" + GUN, f"inserter {min(x, E)},-12 S"]
 for x in (-10, -2, 6):
-    RAIL += [f"railgun-turret {x},-15 N" + aim("huge"), f"inserter {x},-12 S"]
+    RAIL += [f"rail{x}: railgun-turret {x},-15 N" + aim("huge"), f"railhand{x}: inserter {x},-12 S"]
+# a railgun turns 36 degrees either way: what drifts in from the side is the flanks' to stop. One huge asteroid takes the hub at a blow
+for y in (-3, 35 + D // 12 * 3):
+    RAIL += [f"railw{y}: railgun-turret -16,{y} W" + aim("huge"), f"railhandw{y}: inserter -13,{y} E",
+             f"raile{y}: railgun-turret 15,{y} E" + aim("huge"), f"railhande{y}: inserter 12,{y} W"]
 L += [f"transport-belt {x},-10 W" for x in range(9, -11, -1)]
 L += ["underground-belt -11,-10 W ug=in", "underground-belt -13,-10 W ug=out", "fast-inserter -14,-10 E"]
 # the hub has 59 slots, a bay 20 more, and a full hub stops everything. It leaves for the edge with its ammunition made:
@@ -50,7 +54,8 @@ for key, x, chunk, product, n in (("cm", -3, "metallic", "iron-ore", 500), ("cc"
 L += ["rocket-turret -7,-7" + BIG, "long-handed-inserter -7,-9 N", "gun-turret -9,-7" + GUN, "long-handed-inserter -9,-9 N",
       "rocket-turret 7,-7" + BIG, "long-handed-inserter 7,-9 N", "gun-turret 10,-7" + GUN, "long-handed-inserter 9,-9 N"]
 # the sides and the stern
-L += ["rocket-turret -15,-6" + BIG, "inserter -13,-6 E", "rocket-turret 14,-6" + BIG, "inserter 12,-6 W"]
+for y in (-6, 34):
+    L += [f"rocket-turret -15,{y}" + BIG, f"inserter -13,{y} E", f"rocket-turret 14,{y}" + BIG, f"inserter 12,{y} W"]
 for y in (1, 16, 31, 31 + D):
     L += [f"gun-turret -14,{y}" + GUN, f"inserter -13,{y} E", f"gun-turret 14,{y}" + GUN, f"inserter 12,{y} W"]
 # a magazine works on each flank: the ring's ore through two furnaces straight into the maker, magazines back on the ring.
@@ -86,4 +91,4 @@ L += [f"medium-electric-pole {x},{y}" for y in range(12, 8 + D, 6) for x in (-6,
 ent("albatross", L + RAIL)
 
 if __name__ == "__main__":
-    ship("albatross", box=(-17, -18, 16, 35 + D), keep=rect(12, -18, 16, 35 + D) | rect(-17, -18, -13, 35 + D) | rect(-17, -18, 16, -5) | rect(-17, 35 + D, 16, 35 + D))
+    ship("albatross", box=(-18, -18, 17, 35 + D), keep=rect(12, -18, 17, 35 + D) | rect(-18, -18, -13, 35 + D) | rect(-18, -18, 17, -5) | rect(-18, 35 + D, 17, 35 + D), later={"albatross_rail": [f"hull/l/rail{c}" for c in "mhwe-6"]})

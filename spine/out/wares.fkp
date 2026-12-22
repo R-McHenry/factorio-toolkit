@@ -1,9 +1,11 @@
 fkp 3 wares
-inst w module origin 0,0 rot 0 box 205,216,212,254
+inst w module origin 0,0 rot 0 box 200,216,212,245
 inst w/l literal origin 0,0 rot 0
 net l
 cover power
 cover stands
+w 0 copper +power/p0 +stands/p192_242
+w 0 copper +power/p0 +stands/p194_231
 w 0 copper +stands/p194_215 +stands/p194_224
 w 0 copper +stands/p194_215 +stands/p196_215
 w 0 copper +stands/p194_224 +stands/p194_231
@@ -11,14 +13,16 @@ w 0 copper +stands/p194_224 +stands/p200_225
 w 0 copper +stands/p200_225 w/l/12
 w 0 copper w/l/6 w/l/12
 w 0 copper w/l/12 w/l/18
+w 0 copper w/l/12 w/l/54
 w 0 copper w/l/18 w/l/24
 w 0 copper w/l/24 w/l/30
+w 0 copper w/l/24 w/l/66
 w 0 copper w/l/30 w/l/36
 w 0 copper w/l/36 w/l/42
 w 0 copper w/l/42 w/l/48
-w 0 copper w/l/48 w/l/54
 w 0 copper w/l/54 w/l/60
-w 0 copper w/l/60 w/l/66
+e +power/p0 medium-electric-pole 187,235 power=0
+e +stands/p192_242 medium-electric-pole 192,242
 e +stands/p194_215 medium-electric-pole 194,215
 e +stands/p194_224 medium-electric-pole 194,224
 e +stands/p194_231 medium-electric-pole 194,231
@@ -71,28 +75,28 @@ e w/l/45 inserter 207,240 W
 e w/l/46 inserter 207,242 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"uranium-rounds-magazine"},"comparator":"<","constant":300}'
 e w/l/47 passive-provider-chest 206,242
 e w/l/48 medium-electric-pole 207,241
-e w/l/49 assembling-machine-2 209,244 recipe=rocket-turret
-e w/l/50 requester-chest 206,243 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":8,"index":3,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":40,"index":4,"name":"carbon-fiber","quality":"normal"},{"comparator":"=","count":8,"index":5,"name":"rocket-launcher","quality":"normal"}],"index":1}]}'
-e w/l/51 inserter 207,243 W
-e w/l/52 inserter 207,245 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-turret"},"comparator":"<","constant":4}'
-e w/l/53 passive-provider-chest 206,245
-e w/l/54 medium-electric-pole 207,244
-e w/l/55 assembling-machine-2 209,247 recipe=decider-combinator
-e w/l/56 requester-chest 206,246 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
-e w/l/57 inserter 207,246 W
-e w/l/58 inserter 207,248 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"decider-combinator"},"comparator":"<","constant":2}'
-e w/l/59 passive-provider-chest 206,248
-e w/l/60 medium-electric-pole 207,247
-e w/l/61 assembling-machine-2 209,250 recipe=constant-combinator
-e w/l/62 requester-chest 206,249 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":4,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
-e w/l/63 inserter 207,249 W
-e w/l/64 inserter 207,251 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"constant-combinator"},"comparator":"<","constant":2}'
-e w/l/65 passive-provider-chest 206,251
-e w/l/66 medium-electric-pole 207,250
+e w/l/49 assembling-machine-2 201,220 recipe=rocket-turret
+e w/l/50 requester-chest 204,219 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":8,"index":3,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":40,"index":4,"name":"carbon-fiber","quality":"normal"},{"comparator":"=","count":8,"index":5,"name":"rocket-launcher","quality":"normal"}],"index":1}]}'
+e w/l/51 inserter 203,219 E
+e w/l/52 inserter 203,221 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-turret"},"comparator":"<","constant":4}'
+e w/l/53 passive-provider-chest 204,221
+e w/l/54 medium-electric-pole 203,220
+e w/l/55 assembling-machine-2 201,223 recipe=decider-combinator
+e w/l/56 requester-chest 204,222 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e w/l/57 inserter 203,222 E
+e w/l/58 inserter 203,224 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"decider-combinator"},"comparator":"<","constant":2}'
+e w/l/59 passive-provider-chest 204,224
+e w/l/60 medium-electric-pole 203,223
+e w/l/61 assembling-machine-2 201,228 recipe=constant-combinator
+e w/l/62 requester-chest 204,227 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":4,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e w/l/63 inserter 203,227 E
+e w/l/64 inserter 203,229 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"constant-combinator"},"comparator":"<","constant":2}'
+e w/l/65 passive-provider-chest 204,229
+e w/l/66 medium-electric-pole 203,228
 e w/l/fill assembling-machine-2 209,220 recipe=lubricant-barrel
-e ~l/p0 pipe 209,218 net=l
-e ~l/p1 pipe 209,217 net=l
-e ~l/p2 pipe 209,216 net=l
-e ~l/p3 pipe 210,216 net=l
-e ~l/p4 pipe 211,216 net=l
-e ~l/p5 pipe 212,216 net=l
+e ~l/p0 pipe 209,218 S net=l
+e ~l/p1 pipe 209,217 S net=l
+e ~l/p2 pipe 210,217 S net=l
+e ~l/p3 pipe 211,217 S net=l
+e ~l/p4 pipe 212,217 S net=l
+e ~l/p5 pipe 212,216 S net=l

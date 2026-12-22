@@ -127,10 +127,7 @@ e +power/p27 medium-electric-pole 9,2 power=0
 e +power/p28 medium-electric-pole 11,-17 power=0
 e +power/p29 medium-electric-pole -25,-19 power=0
 e +power/p30 medium-electric-pole 4,-10 power=0
-e cool1/m/m cryogenic-plant 10,-14 E recipe=fluoroketone-cooling items=[]
-e cool2/m/m cryogenic-plant 18,-11 W recipe=fluoroketone-cooling items=[]
 e fuel/m/m chemical-plant -24,-21 recipe=solid-fuel-from-ammonia
-e gun/m/m cryogenic-plant -1,-20 E recipe=railgun-turret items=[]
 e hands/1 transport-belt -29,-11 E
 e hands/2 underground-belt -28,-11 E type=input
 e hands/5 underground-belt -25,-11 E type=output
@@ -266,14 +263,6 @@ e hands/146 solar-panel -29,4
 e hands/147 solar-panel -26,4
 e hands/148 solar-panel -23,4
 e hands/149 solar-panel -20,4
-e hands/silo rocket-silo 13,-23 recipe=rocket-part use_transitional_requests=true
-e hands/silo_hand1 fast-inserter 8,-23 W
-e hands/silo_hand2 fast-inserter 19,-22 S
-e hands/silo_hand3 fast-inserter 20,-26 S
-e hands/silo_load requester-chest 7,-23 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-e hands/silo_maker assembling-machine-2 20,-24 recipe=rocket-silo
-e hands/silo_out passive-provider-chest 20,-27
-e hands/silo_parts requester-chest 19,-21 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1000,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":200,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":1000,"index":5,"name":"concrete","quality":"normal"}],"index":1}]}'
 e hands/warm0_0 heat-pipe 0,0
 e hands/warm0_1 heat-pipe 0,1
 e hands/warm0_2 heat-pipe 0,2
@@ -753,15 +742,10 @@ e hands/warm-34_-20 heat-pipe -34,-20
 e hot0/m/m heating-tower -20,-19 read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
 e hot1/m/m heating-tower -20,-23 read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
 e jack/m/m pumpjack -16,-30 W
-e ket/m/m cryogenic-plant 4,7 E recipe=fluoroketone items=[]
 e li1/m/m chemical-plant -9,7 S recipe=lithium
 e li2/m/m chemical-plant -2,7 S recipe=lithium
 e melt/m/m chemical-plant -24,-14 recipe=ice-melting
 e part/m/m chemical-plant -29,-14 recipe=ammoniacal-solution-separation
-e pk1/m/m cryogenic-plant -5,-4 E recipe=cryogenic-science-pack items=[]
-e pk2/m/m cryogenic-plant 3,-4 E recipe=cryogenic-science-pack items=[]
-e pk3/m/m cryogenic-plant 11,-4 E recipe=cryogenic-science-pack items=[]
-e pk4/m/m cryogenic-plant 12,4 W recipe=cryogenic-science-pack items=[]
 e quant/m/m electromagnetic-plant -5,-14 recipe=quantum-processor items=[]
 e sea/m/m offshore-pump -34,-11 W
 e spark0/l/h burner-inserter -22,-18 W circuit_condition='{"comparator":"<","constant":530,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"rocket-fuel","quality":"normal"}]' use_filters=true

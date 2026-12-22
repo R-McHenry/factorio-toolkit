@@ -114,6 +114,8 @@ fast-transport-belt -61,-301 W
 fast-underground-belt -62,-301 W ug=in
 fast-underground-belt -67,-301 W ug=out
 fast-transport-belt -68,-301 S
+inserter -47,-303 N
+requester-chest -47,-304 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"jellynut","quality":"normal"}],"index":1}]}'
 agricultural-tower -10,-240
 fast-inserter -8,-240 W
 roboport -24,-262

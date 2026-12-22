@@ -7,7 +7,7 @@ import Thrust from "swallow.fk"
 import ChemPlant from "machines.fk"
 import Reactor, HeatExchanger, SteamTurbine, Tank, Pump from "power.fk"
 
-module Hull box (-17, -18) (16, 47) {
+module Hull box (-18, -18) (17, 47) {
   l = Literal<file="ents/albatross.ent"> @(0, 0)
   set rocketm: modules = [speed-module * 4]        # a rocket a second: a leg to Aquilo takes a thousand
   set railm: modules = [speed-module * 4]

@@ -61,6 +61,8 @@ works += [  # the north row: what goes from machine to machine, the loop's side,
     "assembling-machine-2 -57,-285 recipe=nutrients-from-spoilage", "inserter -55,-285 E", "requester-chest -54,-285 " + ask({"spoilage": 100}),
     # the yumako tower
     f"agricultural-tower {TOWER[0]},{TOWER[1]}", "fast-inserter -81,-297 W", "inserter -83,-295 S", "requester-chest -83,-294 " + ask({"yumako-seed": 10}),
+    # wild fruit the spider picks, for the first seeds: robots bring it to the belt (the jellynut's hand is on its line)
+    "inserter -77,-301 N", "requester-chest -77,-302 " + ask({"yumako": 200}),
     # heat: fruit to the one tower, waste to the other
     "fast-inserter -56,-314 W", "requester-chest -54,-307 " + ask({"rocket-fuel": 10}),
     "heat-pipe -54,-312 N", "heat-pipe -52,-310 N", "heat-pipe -52,-314 N"]
@@ -80,7 +82,7 @@ if __name__ == "__main__":
     way += [((-62, -301), "W", "in"), ((-67, -301), "W", "out"), ((-68, -301), "S", "belt")]
     bad = ground | mine | body | {c for c, _, _ in way}
     port = next((x, y) for r in range(20) for x, y in sorted(rect(-24 - r, -262 - r, -24 + r, -262 + r)) if not rect(x - 2, y - 2, x + 1, y + 1) & bad)
-    line = belts(way, LINE) + [f"agricultural-tower {JELLY[0]},{JELLY[1]}", f"fast-inserter {JELLY[0] + 2},{JELLY[1]} W", f"roboport {port[0]},{port[1]}",
+    line = belts(way, LINE) + ["inserter -47,-303 N", "requester-chest -47,-304 " + ask({"jellynut": 200}), f"agricultural-tower {JELLY[0]},{JELLY[1]}", f"fast-inserter {JELLY[0] + 2},{JELLY[1]} W", f"roboport {port[0]},{port[1]}",
                                f"inserter {JELLY[0]},{JELLY[1] - 2} N", f"requester-chest {JELLY[0]},{JELLY[1] - 3} " + ask({"jellynut-seed": 10})]
     bad |= rect(port[0] - 2, port[1] - 2, port[0] + 1, port[1] + 1) | {(JELLY[0] + 2, JELLY[1]), (JELLY[0], JELLY[1] - 2), (JELLY[0], JELLY[1] - 3)} | shore
     line += [f"big-electric-pole {x},{y}" for x, y in poles(way[:-8], bad, ports=[port])]

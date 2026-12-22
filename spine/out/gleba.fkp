@@ -80,9 +80,9 @@ w 0 copper +power/p1 +power/p2
 w 0 copper +power/p1 +power/p8
 w 0 copper +power/p2 +power/p7
 w 0 copper +power/p2 +stands/p-60_-297
-w 0 copper +power/p3 +stands/p-48_-303
-w 0 copper +power/p4 +power/p7
-w 0 copper +power/p5 +power/p10
+w 0 copper +power/p3 +power/p10
+w 0 copper +power/p4 +stands/p-48_-303
+w 0 copper +power/p5 +power/p7
 w 0 copper +power/p6 +stands/p-55_-304
 w 0 copper +power/p9 +stands/p-57_-289
 w 0 copper +stands/p-26_-289 +stands/p-48_-303
@@ -115,9 +115,9 @@ w temp red hot1/m/m spark/l/h
 e +power/p0 medium-electric-pole -77,-293 power=0
 e +power/p1 medium-electric-pole -70,-295 power=0
 e +power/p2 medium-electric-pole -64,-296 power=0
-e +power/p3 medium-electric-pole -47,-312 power=0
-e +power/p4 medium-electric-pole -68,-289 power=0
-e +power/p5 medium-electric-pole -79,-299 power=0
+e +power/p3 medium-electric-pole -79,-299 power=0
+e +power/p4 medium-electric-pole -47,-312 power=0
+e +power/p5 medium-electric-pole -68,-289 power=0
 e +power/p6 medium-electric-pole -56,-311 power=0
 e +power/p7 medium-electric-pole -64,-293 power=0
 e +power/p8 medium-electric-pole -72,-296 power=0
@@ -313,11 +313,13 @@ e hands/158 agricultural-tower -83,-297
 e hands/159 fast-inserter -81,-297 W
 e hands/160 inserter -83,-295 S
 e hands/161 requester-chest -83,-294 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"yumako-seed","quality":"normal"}],"index":1}]}'
-e hands/162 fast-inserter -56,-314 W
-e hands/163 requester-chest -54,-307 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-e hands/164 heat-pipe -54,-312
-e hands/165 heat-pipe -52,-310
-e hands/166 heat-pipe -52,-314
+e hands/162 inserter -77,-301
+e hands/163 requester-chest -77,-302 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"yumako","quality":"normal"}],"index":1}]}'
+e hands/164 fast-inserter -56,-314 W
+e hands/165 requester-chest -54,-307 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e hands/166 heat-pipe -54,-312
+e hands/167 heat-pipe -52,-310
+e hands/168 heat-pipe -52,-314
 e hot0/m/m heating-tower -54,-314 read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
 e hot1/m/m heating-tower -54,-310 read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
 e jelly/m/m biochamber -66,-297 recipe=jellynut-processing fuel=nutrients

@@ -9,7 +9,7 @@ from make_landfall import MAKER, ROCKET
 
 ITEMS = json.load(open(os.path.join(HERE, "items.json")))        # item: [stack, how many one rocket lifts], from the game
 AS = {"curved-rail-a": "rail"}
-SLOTS = 40           # of the hub's 59, what the ship's own ammunition, ore and fuel leave free
+SLOTS = {"aquilo": 120}           # of the hub's 59, what the ship's own ammunition, ore and fuel leave free
 # the first trip goes down with the spider: the yard's pieces, its robots, ten carriers for the port, a few hands and poles over
 LAND = {"construction-robot": 50, "logistic-robot": 10, "medium-electric-pole": 10, "inserter": 2, "requester-chest": 2}
 GUNS = {"gun-turret": 30, "uranium-rounds-magazine": 150}
@@ -38,8 +38,8 @@ TRIPS = {
     "vulcanus": ([(["vulcanus_yard"], {**LAND, **GUNS}), (["vulcanus"], ROBOTS), (["vulcan_acid", "vulcan_calcite", "vulcan_coal", "vulcan_ore"], GUNS), (["vulcanus_silo"], SILO)],
                  ["foundry", "big-mining-drill", "tungsten-carbide", "tungsten-ore"]),
     "fulgora": ([(["fulgora_base"], LAND), (["scrap"], ROBOTS), (["fulgora"], {}), (["fulgora_silo"], SILO)], ["electromagnetic-plant", "recycler", "holmium-plate"]),
-    "gleba": ([(["gleba_yard"], {**LAND, **GUNS, "land-mine": 150}), (["gleba_line"], ROBOTS), (["gleba"], {}), (["gleba_silo"], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage", "agricultural-tower"]),
-    "aquilo": ([(["aquilo"], ROBOTS), (["aquilo_lines"], {}), ([], SILO)], ["cryogenic-plant", "ice-platform", "lithium-plate", "solid-fuel", "quantum-processor"]),
+    "gleba": ([(["gleba_yard"], {**LAND, **GUNS, "land-mine": 150}), (["gleba_line"], ROBOTS), (["gleba"], {}), (["gleba_silo"], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage", "agricultural-tower", "yumako", "jellynut"]),
+    "aquilo": ([(["aquilo"], {**LAND, **ROBOTS, "rocket-fuel": 50}), (["aquilo_lines"], {}), (["aquilo_cells"], {}), (["aquilo_silo"], SILO)], ["cryogenic-plant", "ice-platform", "lithium-plate", "solid-fuel", "quantum-processor"]),
 }
 
 
@@ -86,12 +86,13 @@ if __name__ == "__main__":
     for planet in sys.argv[1:] or [*TRIPS, "nauvis"]:
         rows = []
         trips, made = TRIPS.get(planet, ((), ()))
+        room = SLOTS.get(planet, 40)
         for i, (files, more) in [(k, ([], v)) for k, v in HOME.items()] if planet == "nauvis" else \
                 list(enumerate(trips, 1)) + [("keep", ([], KEEP[planet])), ("own", ([], OWN))]:
             c = load(files, more, made if type(i) is int else [])
             slots = sum(-(-n // ITEMS[k][0]) for k, n in c.items())
             lifts = sum(n / ITEMS[k][1] for k, n in c.items())
-            print(f"{planet} {i}: {len(c)} items, {lifts:.1f} launches, {slots} slots" + (f" OVER {SLOTS}" if slots > SLOTS else ""))
+            print(f"{planet} {i}: {len(c)} items, {lifts:.1f} launches, {slots} slots" + (f" OVER {room}" if slots > room else ""))
             print("   nobody makes:", *sorted(f"{k} {n}" for k, n in c.items() if k not in known and k not in FROM))
             rows.append(f'["{i}"] = {{' + ", ".join(f'["{k}"] = {n}' for k, n in sorted(c.items())) + "}")
         with open(os.path.join(OUT, f"cargo_{planet}.lua"), "w", newline="\n") as f:
