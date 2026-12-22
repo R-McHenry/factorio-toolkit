@@ -317,6 +317,11 @@ on earlyRounds repeat 15s when time < 105m and finished @-10,7 >= 1 do carry fir
 
 [
   when done nearStone
+  pitFace: paste kw_pitface.fkp @0,0 ghosts strict
+  wire @64,-4 small-electric-pole @69,-5 small-electric-pole copper
+]
+[
+  when done nearStone
   stonePress: paste kw_stonepress.fkp @0,0 ghosts strict
   wire @69,4 small-electric-pole @71,2 small-electric-pole copper
 ]

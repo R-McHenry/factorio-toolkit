@@ -1,0 +1,5 @@
+fkp 3 kw_pitface
+inst site module origin 70,-3 rot 0 box -1,-2,1,1
+inst site/head literal origin 70,-3 rot 0
+e site/head/1 electric-mining-drill 70,-3 S
+e site/head/2 small-electric-pole 69,-5

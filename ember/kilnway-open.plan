@@ -34,7 +34,7 @@ from steady50_ninety
   game --file spider.lua go -105,-80 -240,-51 -197,-205 -238,-238 -90,-225 90,-238 260,-235 420,-227 552,-200 560,-20 552,38 446,18 407,97 302,91 235,104 405,229 292,218 112,210 -78,224 -178,218 -160,60 14,4
   at +210s
   when arrived kit-spider
-  game --file spider.lua state
+  scoutHome: game --file spider.lua state
   # Return the starter's recovered reactor supplies before loading the ore line.
   carry storage-chest 1 out @15,3 --name spidertron --inventory spider_trunk
   carry offshore-pump 1 out @15,3 --name spidertron --inventory spider_trunk
@@ -123,6 +123,12 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   when arrived kit-spider
   game --file spider.lua state
 ]
+# Reserve the western coal hopper and the other eight bins during loading.
+[
+  at 90m06s
+  recipe @-4,2 assembling-machine-1 iron-chest
+  carry iron-plate 72 in @-4,2
+]
 [
   restore: paste sproutarms.fkp @0,0 ghosts
   at 90m18s
@@ -132,6 +138,9 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 [
   firstShift: paste kw_firstshift.fkp @0,0 ghosts strict
 ]
+# Western ore, smelting, arms and starter steel have first claim on parts.
+# Release extra steel, machine assembly and frame feeders together once
+# iron is connected or the starter has made 1200 belts and 260 inserters.
 # Begin district orders
 # Spider construction on the eastern ore line
 [
@@ -154,7 +163,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 # Construction supplies
 [
   at 96m
-  when built westQuarry or made roboport >= 2 or time >= 112m
+  when done scoutHome and (built westQuarry or made roboport >= 2 or time >= 112m)
   plantWorks: paste kw_district_works.fkp @0,0 ghosts strict
   wire @42,44 medium-electric-pole @48,44 small-electric-pole copper
   wire @77,7 small-electric-pole @77,13 small-electric-pole copper
@@ -216,7 +225,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 ]
 # Northern copper and service ports
 [
-  when done secondMill and stands roboport >= 13
+  when done secondMill and (stands roboport >= 13 or time >= 132m)
   plantCopper: paste kw_district_copper.fkp @0,0 ghosts strict
   northClaim: paste kw_sortie_point.fkp @0,0 ghosts strict
   plantService: paste kw_district_service.fkp @0,0 ghosts strict
@@ -381,11 +390,10 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   carry iron-plate 66 in @-8,50
 ]
 
-# Reserve three of the five drills in stock. The starter takes the first inserters.
+# The spider takes the first five drills. Open the stone press and belt mill next.
 [
-  at 92m55s
+  at 91m40s
   pitDrills: paste kw_pitstart.fkp @0,0 ghosts strict
-  at 92m20s
   eastpit: paste kw_pitstart_works.fkp @0,0 ghosts
 ]
 [
@@ -457,8 +465,6 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   carry electronic-circuit 18 in @24,32
   motors: paste loftsteelbin.fkp @16,-39 ghosts
   tank: paste sprouttank.fkp @0,0 ghosts
-  at +30s
-  request @-20,-18 requester-chest engine-unit=10 electronic-circuit=18
   at 91m20s
   request @3,-1 requester-chest iron-gear-wheel=14 steel-plate=5 electronic-circuit=9 assembling-machine-1=2 wood=20 copper-cable=32
   # Supply the AM1 maker while the starter circuit belt fills.
@@ -692,6 +698,11 @@ on earlyRounds repeat 15s when time < 105m and finished @-10,7 >= 1 do carry fir
 
 [
   when done nearStone
+  pitFace: paste kw_pitface.fkp @0,0 ghosts strict
+  wire @64,-4 small-electric-pole @69,-5 small-electric-pole copper
+]
+[
+  when done nearStone
   stonePress: paste kw_stonepress.fkp @0,0 ghosts strict
   wire @69,4 small-electric-pole @71,2 small-electric-pole copper
 ]
@@ -715,7 +726,8 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   decon -14,65,-14,67
   decon -11,65,-11,67
   decon -39,28,-39,28
-  at +35s
+]
+[
   when done eastpit
   nearStone: paste kw_nearstone.fkp @0,0 ghosts strict
   wire @61,-3 small-electric-pole @64,-4 small-electric-pole copper
@@ -830,7 +842,7 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
 [
   # Make the bridge arms in the starter before the belt mill and remote shops compete.
   at 91m05s
-  when made iron-chest >= 9 or time >= 91m30s
+  when made iron-chest >= 9 or time >= 93m05s
   recipe @-4,2 assembling-machine-1 long-handed-inserter
   carry inserter 10 in @-4,2
   carry iron-plate 10 in @-4,2
@@ -921,10 +933,14 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
 ]
 on fastStock repeat 75s when built foundryFast and have fast-inserter < 18 and have iron-plate >= 12 do carry iron-plate 12 in @-14,46 --slot 0
 on fastGreen repeat 120s when built foundryFast and have fast-inserter < 18 and have electronic-circuit >= 16 do carry electronic-circuit 12 in @-14,46 --slot 1
+# Send the engine request once the requester is standing. Copper and the drill
+# presses can go ahead while its construction robot is in flight.
+[
+  when built motors
+  request @-20,-18 requester-chest engine-unit=10 electronic-circuit=18
+]
 # Nine iron chests. Three for reactor and copper, four for coal, two for flight.
 [
-  recipe @-4,2 assembling-machine-1 iron-chest
-  carry iron-plate 72 in @-4,2
   at 92m
   when have iron-chest >= 1 and built motors
   # Prime one burn before replacing the box. Keep the thermostat and loader.
@@ -2354,7 +2370,7 @@ on wetHeader repeat 25s when done turbines and finished @-10,16 >= 1 and ghosts 
   # The first two rows keep their old red feed. This second bank
   # supplies network stock and lets the blue packs draw more freely.
   at 103m
-  when (built machineFeed and built gray) or time >= 105m
+  when done machineFeed and ((built machineFeed and built gray) or time >= 105m)
   portChips: paste kw_redpower_bank.fkp @0,0 ghosts strict
   wire @37,-29 small-electric-pole @40,-29 small-electric-pole copper
   wire @36,-19 small-electric-pole @40,-21 small-electric-pole copper
@@ -2807,6 +2823,7 @@ on coalDispatch repeat 60s when done quarrySeven and (ghosts iron-chest < 1 or b
 ]
 on spareStone repeat 100s when built spareOvens and have stone >= 50 and (ghosts stone-furnace >= 4 or ghosts boiler >= 1) do carry stone 50 in @-38,-17
 [
+  when (built westMix and made stone-furnace >= 85) or (made transport-belt >= 4774 and made inserter >= 2003) or time >= 105m
   when done westRow and done westBins
   relaySteel: paste kw_relayworks_steel.fkp @0,0 ghosts strict
   wire @-78,64 small-electric-pole @-80,67 small-electric-pole copper
@@ -3307,7 +3324,7 @@ on frameEngines repeat 60s when time < 108m and made roboport < 2 and have engin
 ]
 # Feed both belt-press rows from eleven drills on the starter patch.
 [
-  at 93m30s
+  at 91m50s
   pressOre: paste kw_pressore.fkp @0,0 ghosts strict
   wire @-15,87 small-electric-pole @-16,81 small-electric-pole copper
 ]
@@ -3323,8 +3340,8 @@ on frameEngines repeat 60s when time < 108m and made roboport < 2 and have engin
 [
   # The six additional belt furnaces draw six long arms.
   # Let the starter's first circuit and gear transfers stand before that draw.
-  at 94m
-  when built millClear and (built firstShift or time >= 95m)
+  at 92m
+  when built millClear and (built firstShift or time >= 93m)
   beltMill: paste kw_beltmill.fkp @0,0 ghosts strict
   wire @3,64 medium-electric-pole @1,70 small-electric-pole copper
   when built beltMill and research fast-inserter
@@ -3498,6 +3515,7 @@ on bankCoal repeat 140s when built bankFuel and have coal >= 300 do carry coal 6
   at 92m40s
   redSpur: paste kw_redstock_iron.fkp @0,0 ghosts strict
   at 95m
+  when (built westMix and made stone-furnace >= 85) or (made transport-belt >= 4774 and made inserter >= 2003) or time >= 105m
   machineFeed: paste kw_machinefeed.fkp @0,0 ghosts strict
   when done copper
   wire @-50,41 small-electric-pole @-52,44 small-electric-pole copper
@@ -4066,6 +4084,7 @@ on redPickup58 repeat 30s when time >= 108m and time < 145m and done portChips a
 # Long arms carry steel across the frame returns to the original machines.
 [
   at 93m05s
+  when (built westMix and made stone-furnace >= 85) or (made transport-belt >= 4774 and made inserter >= 2003) or time >= 105m
   when done steamIron and done wingBridge
   frameSteel: paste kw_botboost.fkp @0,0 ghosts strict
   wire @-49,5 small-electric-pole @-52,1 small-electric-pole copper
@@ -4083,6 +4102,7 @@ on chargeBoards repeat 15s when time >= 100m and time < 135m and done robotBoard
 # The three extra furnaces have their own ore pickup and hopper arm.
 # Long arms feed the circuit return across both sides of the row.
 [
+  when (built westMix and made stone-furnace >= 85) or (made transport-belt >= 4774 and made inserter >= 2003) or time >= 105m
   when done steamIron and done rowFuel
   frameIron: paste kw_boostiron.fkp @0,0 ghosts strict
   wire @-58,51 small-electric-pole @-61,51 small-electric-pole copper

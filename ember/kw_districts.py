@@ -170,7 +170,7 @@ def compile_zones(save=False):
 # 3,574 belts, so the two new runs of 1,650 and 3,000 end at 5,224 and 6,574.
 SCOUT = ('Spider construction on the eastern ore line', 'at 92m55s\n  when arrived kit-spider or time >= 93m30s', 'plantEastIron east2')
 FACTORY = [
-    ('Construction supplies', 'at 96m\n  when built westQuarry or made roboport >= 2 or time >= 112m', 'plantWorks'),
+    ('Construction supplies', 'at 96m\n  when done scoutHome and (built westQuarry or made roboport >= 2 or time >= 112m)', 'plantWorks'),
     ('Eastern iron and bus relay', 'at 99m\n  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or built westBooster or time >= 114m)',
      'busPort coal steelrow mill cuMill oreline'),
     ('Power, lab feed and main workshop', 'when done mill and ((built westMix and built armSpan and made transport-belt >= 5224) or time >= 121m)',
@@ -179,7 +179,7 @@ FACTORY = [
      'plantIndustry refineryshop motorsLine motorReturn blueBay secondMill'),
     # Six original ports and seven new ones. Reserve the only reachable links
     # to the shop and eastern iron before asking for outlying port construction.
-    ('Northern copper and service ports', 'when done secondMill and stands roboport >= 13',
+    ('Northern copper and service ports', 'when done secondMill and (stands roboport >= 13 or time >= 132m)',
      'plantCopper northClaim plantService bluePort'),
     ('Full bus and outlying districts', 'when done secondMill and done bluePort and ((made roboport >= 10 and made transport-belt >= 6574) or time >= 135m)', '*'),
 ]
@@ -308,7 +308,7 @@ def check_priority():
         gates.append(gate)
     start=3574
     def ready(group,minute,belts=0,ports=0,built=(),previous=True,furnaces=0,standing=6):
-        required=('', 'plantWorks', 'mill', 'plantUtilities', 'secondMill', 'secondMill bluePort')
+        required=('scoutHome', 'plantWorks', 'mill', 'plantUtilities', 'secondMill', 'secondMill bluePort')
         look=Look(tick=minute*3600,
                   made={'transport-belt':start+belts,'roboport':ports,'stone-furnace':47+furnaces},
                   stands={'roboport':standing},built=frozenset(built),
@@ -320,6 +320,7 @@ def check_priority():
     assert not any("shopPort" in row[2].split() for row in WAVES[:-1])
     # Keep the first new port on the western pit even when steel arrives after 102m.
     assert not ready(0,107,ports=1)
+    assert not ready(0,99,ports=2,previous=False) and not ready(0,112,previous=False)
     assert ready(0,96,ports=2) and ready(0,96,built=['westQuarry']) and not ready(0,110,ports=1) and ready(0,112)
     # The 90-minute factory has made 47 furnaces. Deliver enough for the
     # western rows and a third relay before competing for ore infrastructure.
@@ -333,7 +334,8 @@ def check_priority():
     assert not ready(2,120,1649,built=shops) and ready(2,120,1650,built=shops)
     assert not any(ready(2,120,3000,built=[s]) for s in shops)
     assert ready(2,121) and not ready(2,121,previous=False)
-    assert not ready(4,151,ports=7,standing=12)
+    assert not ready(4,131,ports=7,standing=12)
+    assert ready(4,132,ports=6,standing=12) and not ready(4,132,previous=False)
     assert ready(4,120,ports=7,standing=13)
     assert not ready(4,150,standing=13,previous=False)
     for wave,limit,belt,ports in ((3,126,2500,5),(5,135,3000,10)):
@@ -392,7 +394,11 @@ def check_supply(plan):
     # electric feed from the standing starter grid.
     shop = track('machineFeed: paste')
     tie = 'wire @-50,41 small-electric-pole @-52,44 small-electric-pole copper'
-    assert [s for s in shop[:shop.index(tie)] if s.startswith('when ')]==['when done copper']
+    release = 'when (built westMix and made stone-furnace >= 85) or (made transport-belt >= 4774 and made inserter >= 2003) or time >= 105m'
+    for label in ('machineFeed', 'frameIron', 'frameSteel', 'relaySteel'):
+        order = track(label+': paste')
+        assert release in order[:next(i for i,s in enumerate(order) if s.startswith(label+':'))]
+    assert [s for s in shop[:shop.index(tie)] if s.startswith('when ')]==[release,'when done copper']
     machines = layout('kw_machinefeed')
     poles={machines.xy(e) for e in machines.entities.values() if e.name.endswith('electric-pole')}
     # The remote copper tap is a separate pair of poles with its own tie.
@@ -439,6 +445,8 @@ def verify():
         return
     check_priority()
     check_backbone(compiled)
+    assert 'at +210s\n  when arrived kit-spider\n  scoutHome: game --file spider.lua state' in current
+    assert 'when built motors\n  request @-20,-18 requester-chest engine-unit=10 electronic-circuit=18' in current
     check_supply(current)
     check_early_power(current)
     # Do not let a missing long arm hold the iron or port workshops.
