@@ -1,0 +1,507 @@
+fkp 3 kw_supply_bulk
+inst backhaul module origin 0,0 rot 0
+inst backhaul/parts literal origin 0,0 rot 0
+inst localSteel module origin 0,0 rot 0
+inst localSteel/steel module origin 124,67 rot 0 box 0,0,0,1
+inst localSteel/steel/tap literal origin 124,67 rot 0
+inst moreOre module origin 0,0 rot 0
+inst moreOre/block literal origin 0,0 rot 0
+inst secondOre module origin 0,0 rot 0
+inst secondOre/parts literal origin 0,0 rot 0
+inst yard module origin 0,0 rot 0
+inst yard/yard module origin 158,47 rot 0 box 0,0,30,14
+inst yard/yard/line literal origin 158,47 rot 0
+w 0 copper secondOre/parts/1 secondOre/parts/2
+w 0 copper secondOre/parts/2 secondOre/parts/3
+w 0 copper secondOre/parts/4 secondOre/parts/5
+w 0 copper yard/yard/line/95 yard/yard/line/96
+w 0 copper yard/yard/line/95 yard/yard/line/102
+w 0 copper yard/yard/line/96 yard/yard/line/97
+w 0 copper yard/yard/line/97 yard/yard/line/98
+w 0 copper yard/yard/line/97 yard/yard/line/104
+w 0 copper yard/yard/line/98 yard/yard/line/99
+w 0 copper yard/yard/line/98 yard/yard/line/105
+w 0 copper yard/yard/line/99 yard/yard/line/100
+w 0 copper yard/yard/line/99 yard/yard/line/106
+w 0 copper yard/yard/line/100 yard/yard/line/107
+w 0 copper yard/yard/line/101 yard/yard/line/108
+w 0 copper yard/yard/line/102 yard/yard/line/109
+w 0 copper yard/yard/line/103 yard/yard/line/109
+w 0 copper yard/yard/line/107 yard/yard/line/108
+w 0 copper yard/yard/line/109 yard/yard/line/110
+e backhaul/parts/1 fast-inserter 89,60 E
+e backhaul/parts/2 transport-belt 88,60 S
+e backhaul/parts/3 transport-belt 88,61 W
+e backhaul/parts/4 transport-belt 87,61 W
+e backhaul/parts/5 transport-belt 86,61 W
+e backhaul/parts/6 transport-belt 85,61 W
+e backhaul/parts/7 transport-belt 84,61 W
+e backhaul/parts/8 transport-belt 83,61 W
+e backhaul/parts/9 transport-belt 82,61 W
+e backhaul/parts/10 transport-belt 81,61 W
+e backhaul/parts/11 transport-belt 80,61 W
+e backhaul/parts/12 transport-belt 79,61 W
+e backhaul/parts/13 transport-belt 78,61 W
+e backhaul/parts/14 transport-belt 77,61 W
+e backhaul/parts/15 transport-belt 76,61 W
+e backhaul/parts/16 transport-belt 75,61 W
+e backhaul/parts/17 transport-belt 74,61 W
+e backhaul/parts/18 transport-belt 73,61 W
+e backhaul/parts/19 transport-belt 72,61 W
+e backhaul/parts/20 transport-belt 71,61 W
+e backhaul/parts/21 transport-belt 70,61 W
+e backhaul/parts/22 transport-belt 69,61 W
+e backhaul/parts/23 transport-belt 68,61 W
+e backhaul/parts/24 transport-belt 67,61 W
+e backhaul/parts/25 transport-belt 66,61 W
+e backhaul/parts/26 transport-belt 65,61 W
+e backhaul/parts/27 transport-belt 64,61 W
+e backhaul/parts/28 transport-belt 63,61 W
+e backhaul/parts/29 transport-belt 62,61 W
+e backhaul/parts/30 transport-belt 61,61 W
+e backhaul/parts/31 transport-belt 60,61 W
+e backhaul/parts/32 transport-belt 59,61 W
+e backhaul/parts/33 transport-belt 58,61 W
+e backhaul/parts/34 underground-belt 57,61 W ug=in
+e backhaul/parts/35 underground-belt 55,61 W ug=out
+e backhaul/parts/36 transport-belt 54,61 W
+e backhaul/parts/37 transport-belt 53,61 W
+e backhaul/parts/38 transport-belt 52,61 W
+e backhaul/parts/39 transport-belt 51,61 W
+e backhaul/parts/40 transport-belt 50,61 W
+e backhaul/parts/41 transport-belt 49,61 W
+e backhaul/parts/42 transport-belt 48,61 W
+e backhaul/parts/43 transport-belt 47,61 W
+e backhaul/parts/44 transport-belt 46,61 W
+e backhaul/parts/45 transport-belt 45,61 W
+e backhaul/parts/46 transport-belt 44,61 W
+e backhaul/parts/47 transport-belt 43,61 W
+e backhaul/parts/48 transport-belt 42,61 W
+e backhaul/parts/49 transport-belt 41,61 W
+e backhaul/parts/50 underground-belt 40,61 W ug=in
+e backhaul/parts/51 underground-belt 38,61 W ug=out
+e backhaul/parts/52 transport-belt 37,61 W
+e backhaul/parts/53 underground-belt 36,61 W ug=in
+e backhaul/parts/54 underground-belt 34,61 W ug=out
+e backhaul/parts/55 transport-belt 33,61 W
+e backhaul/parts/56 transport-belt 32,61 W
+e backhaul/parts/57 underground-belt 31,61 W ug=in
+e backhaul/parts/58 underground-belt 29,61 W ug=out
+e backhaul/parts/59 transport-belt 28,61 W
+e backhaul/parts/60 underground-belt 27,61 W ug=in
+e backhaul/parts/61 underground-belt 25,61 W ug=out
+e backhaul/parts/62 transport-belt 24,61 W
+e backhaul/parts/63 transport-belt 23,61 W
+e backhaul/parts/64 transport-belt 22,61 W
+e backhaul/parts/65 transport-belt 21,61 W
+e backhaul/parts/66 transport-belt 20,61 W
+e backhaul/parts/67 transport-belt 19,61 W
+e backhaul/parts/68 underground-belt 18,61 W ug=in
+e backhaul/parts/69 underground-belt 16,61 W ug=out
+e backhaul/parts/70 transport-belt 15,61 W
+e backhaul/parts/71 transport-belt 14,61 W
+e backhaul/parts/72 transport-belt 13,61 W
+e backhaul/parts/73 transport-belt 12,61 W
+e backhaul/parts/74 underground-belt 11,61 W ug=in
+e backhaul/parts/75 underground-belt 9,61 W ug=out
+e backhaul/parts/76 transport-belt 8,61 W
+e backhaul/parts/77 transport-belt 7,61 W
+e backhaul/parts/78 transport-belt 6,61 W
+e backhaul/parts/79 transport-belt 5,61 W
+e backhaul/parts/80 transport-belt 4,61 W
+e backhaul/parts/81 transport-belt 3,61 W
+e backhaul/parts/82 transport-belt 2,61 W
+e backhaul/parts/83 transport-belt 1,61 W
+e backhaul/parts/84 transport-belt 0,61 W
+e backhaul/parts/85 transport-belt -1,61 W
+e localSteel/steel/tap/1 inserter 124,67 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":140,"first_signal":{"name":"steel-plate","type":"item"}}'
+e localSteel/steel/tap/2 storage-chest 124,68
+e moreOre/block/33 electric-mining-drill 290,-55 S
+e moreOre/block/34 electric-mining-drill 290,-51
+e moreOre/block/35 electric-mining-drill 293,-55 S
+e moreOre/block/36 electric-mining-drill 293,-51
+e moreOre/block/37 electric-mining-drill 296,-55 S
+e moreOre/block/38 electric-mining-drill 296,-51
+e moreOre/block/39 electric-mining-drill 299,-55 S
+e moreOre/block/40 electric-mining-drill 299,-51
+e moreOre/block/41 electric-mining-drill 278,-63 S
+e moreOre/block/42 electric-mining-drill 278,-59
+e moreOre/block/43 electric-mining-drill 281,-63 S
+e moreOre/block/44 electric-mining-drill 281,-59
+e moreOre/block/45 electric-mining-drill 284,-63 S
+e moreOre/block/46 electric-mining-drill 284,-59
+e moreOre/block/47 electric-mining-drill 287,-63 S
+e moreOre/block/48 electric-mining-drill 287,-59
+e moreOre/block/49 electric-mining-drill 290,-63 S
+e moreOre/block/50 electric-mining-drill 290,-59
+e moreOre/block/51 electric-mining-drill 293,-63 S
+e moreOre/block/52 electric-mining-drill 293,-59
+e moreOre/block/53 electric-mining-drill 296,-63 S
+e moreOre/block/54 electric-mining-drill 296,-59
+e moreOre/block/55 electric-mining-drill 299,-63 S
+e moreOre/block/56 electric-mining-drill 299,-59
+e moreOre/block/57 transport-belt 299,-61 W
+e moreOre/block/58 transport-belt 298,-61 W
+e moreOre/block/59 transport-belt 297,-61 W
+e moreOre/block/60 transport-belt 296,-61 W
+e moreOre/block/61 transport-belt 295,-61 W
+e moreOre/block/62 transport-belt 294,-61 W
+e moreOre/block/63 transport-belt 293,-61 W
+e moreOre/block/64 transport-belt 292,-61 W
+e moreOre/block/65 transport-belt 291,-61 W
+e moreOre/block/66 transport-belt 290,-61 W
+e moreOre/block/67 transport-belt 289,-61 W
+e moreOre/block/68 transport-belt 288,-61 W
+e moreOre/block/69 transport-belt 287,-61 W
+e moreOre/block/70 transport-belt 286,-61 W
+e moreOre/block/71 transport-belt 285,-61 W
+e moreOre/block/72 transport-belt 284,-61 W
+e moreOre/block/73 transport-belt 283,-61 W
+e moreOre/block/74 transport-belt 282,-61 W
+e moreOre/block/75 transport-belt 281,-61 W
+e moreOre/block/76 transport-belt 280,-61 W
+e moreOre/block/77 transport-belt 279,-61 W
+e moreOre/block/78 transport-belt 278,-61 W
+e moreOre/block/79 transport-belt 277,-61 W
+e moreOre/block/80 transport-belt 276,-61 W
+e moreOre/block/81 transport-belt 275,-61 W
+e moreOre/block/82 transport-belt 274,-61 W
+e moreOre/block/83 transport-belt 273,-61 W
+e moreOre/block/84 transport-belt 272,-61 W
+e moreOre/block/85 transport-belt 271,-61 W
+e moreOre/block/86 transport-belt 270,-61 W
+e moreOre/block/87 transport-belt 269,-61 W
+e moreOre/block/88 transport-belt 268,-61 W
+e moreOre/block/89 transport-belt 267,-61 W
+e moreOre/block/90 transport-belt 266,-61 W
+e moreOre/block/91 transport-belt 265,-61 W
+e moreOre/block/92 transport-belt 264,-61 S
+e moreOre/block/93 transport-belt 264,-60 S
+e moreOre/block/94 transport-belt 264,-59 S
+e moreOre/block/95 transport-belt 264,-58 S
+e moreOre/block/96 transport-belt 264,-57 S
+e moreOre/block/97 transport-belt 264,-56 S
+e moreOre/block/98 transport-belt 264,-55 S
+e moreOre/block/99 transport-belt 264,-54 W
+e moreOre/block/100 transport-belt 263,-54 W
+e moreOre/block/101 transport-belt 262,-54 W
+e moreOre/block/102 transport-belt 299,-53 W
+e moreOre/block/103 transport-belt 298,-53 W
+e moreOre/block/104 transport-belt 297,-53 W
+e moreOre/block/105 transport-belt 296,-53 W
+e moreOre/block/106 transport-belt 295,-53 W
+e moreOre/block/107 transport-belt 294,-53 W
+e moreOre/block/108 transport-belt 293,-53 W
+e moreOre/block/109 transport-belt 292,-53 W
+e moreOre/block/110 transport-belt 291,-53 W
+e moreOre/block/111 transport-belt 290,-53 W
+e moreOre/block/112 transport-belt 289,-53 W
+e moreOre/block/113 transport-belt 288,-53 W
+e secondOre/parts/1 small-electric-pole 279,-43
+e secondOre/parts/2 small-electric-pole 285,-41
+e secondOre/parts/3 small-electric-pole 291,-41
+e secondOre/parts/4 small-electric-pole 305,-49
+e secondOre/parts/5 small-electric-pole 308,-54
+e secondOre/parts/6 electric-mining-drill 283,-67
+e secondOre/parts/7 electric-mining-drill 286,-67
+e secondOre/parts/8 electric-mining-drill 289,-67
+e secondOre/parts/9 electric-mining-drill 292,-67
+e secondOre/parts/10 electric-mining-drill 295,-67
+e secondOre/parts/11 electric-mining-drill 298,-67
+e secondOre/parts/12 transport-belt 283,-69 W
+e secondOre/parts/13 transport-belt 284,-69 W
+e secondOre/parts/14 transport-belt 285,-69 W
+e secondOre/parts/15 transport-belt 286,-69 W
+e secondOre/parts/16 transport-belt 287,-69 W
+e secondOre/parts/17 transport-belt 288,-69 W
+e secondOre/parts/18 transport-belt 289,-69 W
+e secondOre/parts/19 transport-belt 290,-69 W
+e secondOre/parts/20 transport-belt 291,-69 W
+e secondOre/parts/21 transport-belt 292,-69 W
+e secondOre/parts/22 transport-belt 293,-69 W
+e secondOre/parts/23 transport-belt 294,-69 W
+e secondOre/parts/24 transport-belt 295,-69 W
+e secondOre/parts/25 transport-belt 296,-69 W
+e secondOre/parts/26 transport-belt 297,-69 W
+e secondOre/parts/27 transport-belt 298,-69 W
+e secondOre/parts/28 underground-belt 282,-69 W ug=in
+e secondOre/parts/29 underground-belt 277,-69 W ug=out
+e secondOre/parts/30 underground-belt 276,-69 W ug=in
+e secondOre/parts/31 underground-belt 271,-69 W ug=out
+e secondOre/parts/32 transport-belt 270,-69 W
+e secondOre/parts/33 transport-belt 269,-69 S
+e secondOre/parts/34 transport-belt 269,-68 S
+e secondOre/parts/35 transport-belt 269,-67 S
+e secondOre/parts/36 transport-belt 269,-66 S
+e secondOre/parts/37 transport-belt 269,-65 S
+e secondOre/parts/38 transport-belt 269,-64 S
+e secondOre/parts/39 underground-belt 269,-63 S ug=in
+e secondOre/parts/40 underground-belt 269,-58 S ug=out
+e secondOre/parts/41 transport-belt 269,-57 S
+e secondOre/parts/42 transport-belt 269,-56 S
+e secondOre/parts/43 underground-belt 269,-55 S ug=in
+e secondOre/parts/44 underground-belt 269,-50 S ug=out
+e secondOre/parts/45 transport-belt 269,-49 S
+e secondOre/parts/46 transport-belt 269,-48 S
+e secondOre/parts/47 transport-belt 269,-47 S
+e secondOre/parts/48 transport-belt 269,-46 W
+e secondOre/parts/49 electric-mining-drill 302,-63 E
+e secondOre/parts/50 electric-mining-drill 302,-60 E
+e secondOre/parts/51 electric-mining-drill 302,-57 E
+e secondOre/parts/52 electric-mining-drill 302,-54 E
+e secondOre/parts/53 electric-mining-drill 302,-51 E
+e secondOre/parts/54 electric-mining-drill 306,-57 W
+e secondOre/parts/55 electric-mining-drill 306,-54 W
+e secondOre/parts/56 electric-mining-drill 306,-51 W
+e secondOre/parts/57 transport-belt 304,-63 S
+e secondOre/parts/58 transport-belt 304,-62 S
+e secondOre/parts/59 transport-belt 304,-61 S
+e secondOre/parts/60 transport-belt 304,-60 S
+e secondOre/parts/61 transport-belt 304,-59 S
+e secondOre/parts/62 transport-belt 304,-58 S
+e secondOre/parts/63 transport-belt 304,-57 S
+e secondOre/parts/64 transport-belt 304,-56 S
+e secondOre/parts/65 transport-belt 304,-55 S
+e secondOre/parts/66 transport-belt 304,-54 S
+e secondOre/parts/67 transport-belt 304,-53 S
+e secondOre/parts/68 transport-belt 304,-52 S
+e secondOre/parts/69 transport-belt 304,-51 S
+e secondOre/parts/70 transport-belt 304,-50 S
+e secondOre/parts/71 transport-belt 304,-49 S
+e secondOre/parts/72 transport-belt 304,-48 S
+e secondOre/parts/73 transport-belt 304,-47 S
+e secondOre/parts/74 transport-belt 304,-46 S
+e secondOre/parts/75 electric-mining-drill 275,-47 S
+e secondOre/parts/76 electric-mining-drill 278,-47 S
+e secondOre/parts/77 electric-mining-drill 281,-47 S
+e secondOre/parts/78 electric-mining-drill 284,-47 S
+e secondOre/parts/79 electric-mining-drill 287,-47 S
+e secondOre/parts/80 electric-mining-drill 290,-47 S
+e secondOre/parts/81 electric-mining-drill 293,-47 S
+e secondOre/parts/82 electric-mining-drill 296,-47 S
+e secondOre/parts/83 electric-mining-drill 299,-47 S
+e secondOre/parts/84 electric-mining-drill 282,-43
+e secondOre/parts/85 electric-mining-drill 285,-43
+e secondOre/parts/86 electric-mining-drill 291,-43
+e secondOre/parts/87 electric-mining-drill 294,-43
+e secondOre/parts/88 transport-belt 269,-45 W
+e secondOre/parts/89 transport-belt 270,-45 W
+e secondOre/parts/90 transport-belt 271,-45 W
+e secondOre/parts/91 transport-belt 272,-45 W
+e secondOre/parts/92 transport-belt 273,-45 W
+e secondOre/parts/93 transport-belt 274,-45 W
+e secondOre/parts/94 transport-belt 275,-45 W
+e secondOre/parts/95 transport-belt 276,-45 W
+e secondOre/parts/96 transport-belt 277,-45 W
+e secondOre/parts/97 transport-belt 278,-45 W
+e secondOre/parts/98 transport-belt 279,-45 W
+e secondOre/parts/99 transport-belt 280,-45 W
+e secondOre/parts/100 transport-belt 281,-45 W
+e secondOre/parts/101 transport-belt 282,-45 W
+e secondOre/parts/102 transport-belt 283,-45 W
+e secondOre/parts/103 transport-belt 284,-45 W
+e secondOre/parts/104 transport-belt 285,-45 W
+e secondOre/parts/105 transport-belt 286,-45 W
+e secondOre/parts/106 transport-belt 287,-45 W
+e secondOre/parts/107 transport-belt 288,-45 W
+e secondOre/parts/108 transport-belt 289,-45 W
+e secondOre/parts/109 transport-belt 290,-45 W
+e secondOre/parts/110 transport-belt 291,-45 W
+e secondOre/parts/111 transport-belt 292,-45 W
+e secondOre/parts/112 transport-belt 293,-45 W
+e secondOre/parts/113 transport-belt 294,-45 W
+e secondOre/parts/114 transport-belt 295,-45 W
+e secondOre/parts/115 transport-belt 296,-45 W
+e secondOre/parts/116 transport-belt 297,-45 W
+e secondOre/parts/117 transport-belt 298,-45 W
+e secondOre/parts/118 transport-belt 299,-45 W
+e secondOre/parts/119 transport-belt 300,-45 W
+e secondOre/parts/120 transport-belt 301,-45 W
+e secondOre/parts/121 transport-belt 302,-45 W
+e secondOre/parts/122 transport-belt 303,-45 W
+e secondOre/parts/123 transport-belt 304,-45 W
+e secondOre/parts/124 splitter 268,-46 W
+e secondOre/parts/125 underground-belt 267,-45 W ug=in
+e secondOre/parts/126 underground-belt 262,-45 W ug=out
+e secondOre/parts/127 underground-belt 261,-45 W ug=in
+e secondOre/parts/128 underground-belt 256,-45 W ug=out
+e secondOre/parts/129 underground-belt 255,-45 W ug=in
+e secondOre/parts/130 underground-belt 250,-45 W ug=out
+e secondOre/parts/131 transport-belt 247,-45 W
+e secondOre/parts/132 transport-belt 248,-45 W
+e secondOre/parts/133 transport-belt 249,-45 W
+e secondOre/parts/134 transport-belt 246,-45 S
+e secondOre/parts/135 underground-belt 246,-44 S ug=in
+e secondOre/parts/136 underground-belt 246,-39 S ug=out
+e secondOre/parts/137 underground-belt 246,-38 S ug=in
+e secondOre/parts/138 underground-belt 246,-33 S ug=out
+e secondOre/parts/139 underground-belt 246,-32 S ug=in
+e secondOre/parts/140 underground-belt 246,-27 S ug=out
+e secondOre/parts/141 underground-belt 246,-26 S ug=in
+e secondOre/parts/142 underground-belt 246,-21 S ug=out
+e secondOre/parts/143 underground-belt 246,-20 S ug=in
+e secondOre/parts/144 underground-belt 246,-15 S ug=out
+e secondOre/parts/145 underground-belt 246,-14 S ug=in
+e secondOre/parts/146 underground-belt 246,-9 S ug=out
+e secondOre/parts/147 underground-belt 246,-8 S ug=in
+e secondOre/parts/148 underground-belt 246,-3 S ug=out
+e secondOre/parts/149 transport-belt 246,-2 W
+e secondOre/parts/150 underground-belt 245,-2 W ug=in
+e secondOre/parts/151 underground-belt 240,-2 W ug=out
+e secondOre/parts/152 underground-belt 239,-2 W ug=in
+e secondOre/parts/153 underground-belt 234,-2 W ug=out
+e secondOre/parts/154 underground-belt 233,-2 W ug=in
+e secondOre/parts/155 underground-belt 228,-2 W ug=out
+e secondOre/parts/156 underground-belt 227,-2 W ug=in
+e secondOre/parts/157 underground-belt 222,-2 W ug=out
+e secondOre/parts/158 underground-belt 221,-2 W ug=in
+e secondOre/parts/159 underground-belt 216,-2 W ug=out
+e secondOre/parts/160 underground-belt 215,-2 W ug=in
+e secondOre/parts/161 underground-belt 210,-2 W ug=out
+e secondOre/parts/162 underground-belt 209,-2 W ug=in
+e secondOre/parts/163 underground-belt 204,-2 W ug=out
+e secondOre/parts/164 underground-belt 203,-2 W ug=in
+e secondOre/parts/165 underground-belt 198,-2 W ug=out
+e secondOre/parts/166 underground-belt 197,-2 W ug=in
+e secondOre/parts/167 underground-belt 192,-2 W ug=out
+e secondOre/parts/168 underground-belt 191,-2 W ug=in
+e secondOre/parts/169 underground-belt 186,-2 W ug=out
+e secondOre/parts/170 underground-belt 185,-2 W ug=in
+e secondOre/parts/171 underground-belt 180,-2 W ug=out
+e secondOre/parts/172 underground-belt 179,-2 W ug=in
+e secondOre/parts/173 underground-belt 174,-2 W ug=out
+e secondOre/parts/174 underground-belt 173,-2 W ug=in
+e secondOre/parts/175 underground-belt 168,-2 W ug=out
+e secondOre/parts/176 underground-belt 167,-2 W ug=in
+e secondOre/parts/177 underground-belt 162,-2 W ug=out
+e secondOre/parts/178 underground-belt 161,-2 W ug=in
+e secondOre/parts/179 underground-belt 156,-2 W ug=out
+e secondOre/parts/180 underground-belt 155,-2 W ug=in
+e secondOre/parts/181 underground-belt 150,-2 W ug=out
+e secondOre/parts/182 underground-belt 149,-2 W ug=in
+e secondOre/parts/183 underground-belt 144,-2 W ug=out
+e secondOre/parts/184 underground-belt 143,-2 W ug=in
+e secondOre/parts/185 underground-belt 138,-2 W ug=out
+e secondOre/parts/186 transport-belt 134,-2 W
+e secondOre/parts/187 transport-belt 135,-2 W
+e secondOre/parts/188 transport-belt 136,-2 W
+e secondOre/parts/189 transport-belt 137,-2 W
+e secondOre/parts/190 transport-belt 133,-2 S
+e secondOre/parts/191 underground-belt 133,-1 S ug=in
+e secondOre/parts/192 underground-belt 133,4 S ug=out
+e secondOre/parts/193 underground-belt 133,5 S ug=in
+e secondOre/parts/194 underground-belt 133,10 S ug=out
+e secondOre/parts/195 underground-belt 133,11 S ug=in
+e secondOre/parts/196 underground-belt 133,16 S ug=out
+e secondOre/parts/197 underground-belt 133,17 S ug=in
+e secondOre/parts/198 underground-belt 133,22 S ug=out
+e secondOre/parts/199 transport-belt 133,23 S
+e secondOre/parts/200 transport-belt 133,24 S
+e secondOre/parts/201 transport-belt 133,25 S
+e yard/yard/line/1 transport-belt 158,58
+e yard/yard/line/2 underground-belt 158,57 ug=in
+e yard/yard/line/3 underground-belt 158,53 ug=out
+e yard/yard/line/4 transport-belt 158,48
+e yard/yard/line/5 transport-belt 158,49
+e yard/yard/line/6 transport-belt 158,50
+e yard/yard/line/7 transport-belt 158,51
+e yard/yard/line/8 transport-belt 158,52
+e yard/yard/line/9 transport-belt 158,47 E
+e yard/yard/line/10 transport-belt 159,47 E
+e yard/yard/line/11 transport-belt 160,47 E
+e yard/yard/line/12 transport-belt 161,47 E
+e yard/yard/line/13 transport-belt 162,47 E
+e yard/yard/line/14 transport-belt 163,47 E
+e yard/yard/line/15 transport-belt 164,47 E
+e yard/yard/line/16 transport-belt 165,47 E
+e yard/yard/line/17 transport-belt 166,47 E
+e yard/yard/line/18 transport-belt 167,47 E
+e yard/yard/line/19 transport-belt 168,47 E
+e yard/yard/line/20 transport-belt 169,47 E
+e yard/yard/line/21 transport-belt 170,47 E
+e yard/yard/line/22 transport-belt 171,47 E
+e yard/yard/line/23 transport-belt 172,47 E
+e yard/yard/line/24 transport-belt 173,47 E
+e yard/yard/line/25 transport-belt 174,47 E
+e yard/yard/line/26 transport-belt 175,47 E
+e yard/yard/line/27 transport-belt 176,47 E
+e yard/yard/line/28 transport-belt 177,47 E
+e yard/yard/line/29 transport-belt 178,47 E
+e yard/yard/line/30 transport-belt 179,47 E
+e yard/yard/line/31 transport-belt 180,47 E
+e yard/yard/line/32 transport-belt 181,47 E
+e yard/yard/line/33 transport-belt 182,47 E
+e yard/yard/line/34 transport-belt 183,47 E
+e yard/yard/line/35 transport-belt 184,47 E
+e yard/yard/line/36 transport-belt 185,47 E
+e yard/yard/line/37 transport-belt 186,47 E
+e yard/yard/line/38 transport-belt 187,47 E
+e yard/yard/line/39 assembling-machine-2 161,50 recipe=iron-gear-wheel
+e yard/yard/line/40 assembling-machine-2 165,50 recipe=transport-belt
+e yard/yard/line/41 fast-inserter 160,48
+e yard/yard/line/42 fast-inserter 162,48
+e yard/yard/line/43 fast-inserter 164,48
+e yard/yard/line/44 fast-inserter 163,50 W
+e yard/yard/line/45 fast-inserter 164,52
+e yard/yard/line/46 fast-inserter 166,52
+e yard/yard/line/47 assembling-machine-2 169,50 recipe=iron-gear-wheel
+e yard/yard/line/48 assembling-machine-2 173,50 recipe=transport-belt
+e yard/yard/line/49 fast-inserter 168,48
+e yard/yard/line/50 fast-inserter 170,48
+e yard/yard/line/51 fast-inserter 172,48
+e yard/yard/line/52 fast-inserter 171,50 W
+e yard/yard/line/53 fast-inserter 172,52
+e yard/yard/line/54 fast-inserter 174,52
+e yard/yard/line/55 transport-belt 164,53 E
+e yard/yard/line/56 transport-belt 165,53 E
+e yard/yard/line/57 transport-belt 166,53 E
+e yard/yard/line/58 transport-belt 167,53 E
+e yard/yard/line/59 transport-belt 168,53 E
+e yard/yard/line/60 transport-belt 169,53 E
+e yard/yard/line/61 transport-belt 170,53 E
+e yard/yard/line/62 transport-belt 171,53 E
+e yard/yard/line/63 transport-belt 172,53 E
+e yard/yard/line/64 transport-belt 173,53 E
+e yard/yard/line/65 transport-belt 174,53 E
+e yard/yard/line/66 transport-belt 175,53 E
+e yard/yard/line/67 transport-belt 176,53 E
+e yard/yard/line/68 transport-belt 177,53 E
+e yard/yard/line/69 transport-belt 178,53 E
+e yard/yard/line/70 transport-belt 179,53 E
+e yard/yard/line/71 transport-belt 180,53 E
+e yard/yard/line/72 transport-belt 181,53 E
+e yard/yard/line/73 transport-belt 182,53 E
+e yard/yard/line/74 transport-belt 183,53 E
+e yard/yard/line/75 transport-belt 184,53 E
+e yard/yard/line/76 transport-belt 185,53 E
+e yard/yard/line/77 transport-belt 186,53 E
+e yard/yard/line/78 assembling-machine-2 180,50 recipe=underground-belt
+e yard/yard/line/79 assembling-machine-2 187,50 recipe=splitter
+e yard/yard/line/80 fast-inserter 180,48
+e yard/yard/line/81 fast-inserter 180,52 S
+e yard/yard/line/82 fast-inserter 186,48
+e yard/yard/line/83 fast-inserter 186,52 S
+e yard/yard/line/84 long-handed-inserter 188,53 S
+e yard/yard/line/85 fast-inserter 182,49 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":160,"first_signal":{"name":"underground-belt","type":"item"}}'
+e yard/yard/line/86 storage-chest 183,49
+e yard/yard/line/87 long-handed-inserter 185,49 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":64,"first_signal":{"name":"splitter","type":"item"}}'
+e yard/yard/line/89 fast-inserter 182,52 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1050,"first_signal":{"name":"transport-belt","type":"item"}}'
+e yard/yard/line/90 storage-chest 182,51 bar=8
+e yard/yard/line/91 fast-inserter 184,52 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1050,"first_signal":{"name":"transport-belt","type":"item"}}'
+e yard/yard/line/92 storage-chest 184,51 bar=8
+e yard/yard/line/95 small-electric-pole 161,48
+e yard/yard/line/96 small-electric-pole 165,48
+e yard/yard/line/97 small-electric-pole 169,48
+e yard/yard/line/98 small-electric-pole 173,48
+e yard/yard/line/99 small-electric-pole 178,48
+e yard/yard/line/100 small-electric-pole 182,48
+e yard/yard/line/101 small-electric-pole 187,48
+e yard/yard/line/102 small-electric-pole 161,52
+e yard/yard/line/103 small-electric-pole 165,52
+e yard/yard/line/104 small-electric-pole 169,52
+e yard/yard/line/105 small-electric-pole 173,52
+e yard/yard/line/106 small-electric-pole 178,52
+e yard/yard/line/107 small-electric-pole 183,52
+e yard/yard/line/108 small-electric-pole 187,52
+e yard/yard/line/109 small-electric-pole 162,54
+e yard/yard/line/110 small-electric-pole 162,61

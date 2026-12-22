@@ -1,0 +1,739 @@
+fkp 3 kw_supply_industry
+inst circuitBay module origin 0,0 rot 0
+inst circuitBay/parts literal origin 0,0 rot 0
+inst circuits module origin 0,0 rot 0
+inst circuits/boards module origin 144,68 rot 0 box 0,0,10,12
+inst circuits/boards/a module origin 151,71 rot 0 box -1,-1,1,1
+inst circuits/boards/a/m literal origin 151,71 rot 0
+inst circuits/boards/b module origin 151,77 rot 0 box -1,-1,1,1
+inst circuits/boards/b/m literal origin 151,77 rot 0
+inst circuits/boards/binA module origin 147,74 rot 0 box 0,0,0,0
+inst circuits/boards/binA/m literal origin 147,74 rot 0
+inst circuits/boards/binB module origin 147,80 rot 0 box 0,0,0,0
+inst circuits/boards/binB/m literal origin 147,80 rot 0
+inst circuits/boards/greenA module origin 147,71 rot 0 box -1,-1,1,1
+inst circuits/boards/greenA/m literal origin 147,71 rot 0
+inst circuits/boards/greenB module origin 147,77 rot 0 box -1,-1,1,1
+inst circuits/boards/greenB/m literal origin 147,77 rot 0
+inst circuits/boards/lanes literal origin 144,68 rot 0
+inst eastBus module origin 0,0 rot 0
+inst eastBus/parts literal origin 0,0 rot 0
+inst engineBay module origin 0,0 rot 0
+inst engineBay/parts literal origin 0,0 rot 0
+inst extension module origin 0,0 rot 0
+inst extension/parts literal origin 0,0 rot 0
+inst greenReturn module origin 0,0 rot 0
+inst greenReturn/parts literal origin 0,0 rot 0
+inst moreBoards module origin 0,0 rot 0
+inst moreBoards/joins literal origin 0,0 rot 0
+inst moreBoards/second module origin 144,82 rot 0 box 0,0,10,12
+inst moreBoards/second/a module origin 151,85 rot 0 box -1,-1,1,1
+inst moreBoards/second/a/m literal origin 151,85 rot 0
+inst moreBoards/second/b module origin 151,91 rot 0 box -1,-1,1,1
+inst moreBoards/second/b/m literal origin 151,91 rot 0
+inst moreBoards/second/binA module origin 147,88 rot 0 box 0,0,0,0
+inst moreBoards/second/binA/m literal origin 147,88 rot 0
+inst moreBoards/second/binB module origin 147,94 rot 0 box 0,0,0,0
+inst moreBoards/second/binB/m literal origin 147,94 rot 0
+inst moreBoards/second/greenA module origin 147,85 rot 0 box -1,-1,1,1
+inst moreBoards/second/greenA/m literal origin 147,85 rot 0
+inst moreBoards/second/greenB module origin 147,91 rot 0 box -1,-1,1,1
+inst moreBoards/second/greenB/m literal origin 147,91 rot 0
+inst moreBoards/second/lanes literal origin 144,82 rot 0
+inst oilBay module origin 0,0 rot 0
+inst oilBay/parts literal origin 0,0 rot 0
+net circuits/boards/resultA
+net circuits/boards/resultB
+net circuits/boards/sheet
+net circuits/boards/winding
+net circuits/boards/wireA
+net circuits/boards/wireB
+net moreBoards/second/resultA
+net moreBoards/second/resultB
+net moreBoards/second/sheet
+net moreBoards/second/winding
+net moreBoards/second/wireA
+net moreBoards/second/wireB
+w 0 copper circuits/boards/lanes/29 circuits/boards/lanes/31
+w 0 copper circuits/boards/lanes/30 circuits/boards/lanes/31
+w 0 copper circuits/boards/lanes/31 circuits/boards/lanes/43
+w 0 copper circuits/boards/lanes/31 circuits/boards/lanes/44
+w 0 copper circuits/boards/lanes/39 circuits/boards/lanes/41
+w 0 copper circuits/boards/lanes/40 circuits/boards/lanes/41
+w 0 copper circuits/boards/lanes/41 circuits/boards/lanes/44
+w 0 copper circuits/boards/lanes/41 moreBoards/second/lanes/43
+w 0 copper eastBus/parts/170 eastBus/parts/171
+w 0 copper eastBus/parts/171 eastBus/parts/172
+w 0 copper eastBus/parts/172 eastBus/parts/173
+w 0 copper eastBus/parts/173 eastBus/parts/176
+w 0 copper eastBus/parts/174 eastBus/parts/175
+w 0 copper eastBus/parts/175 eastBus/parts/176
+w 0 copper moreBoards/second/lanes/29 moreBoards/second/lanes/31
+w 0 copper moreBoards/second/lanes/30 moreBoards/second/lanes/31
+w 0 copper moreBoards/second/lanes/31 moreBoards/second/lanes/43
+w 0 copper moreBoards/second/lanes/31 moreBoards/second/lanes/44
+w 0 copper moreBoards/second/lanes/39 moreBoards/second/lanes/41
+w 0 copper moreBoards/second/lanes/40 moreBoards/second/lanes/41
+w 0 copper moreBoards/second/lanes/41 moreBoards/second/lanes/44
+e circuitBay/parts/1 splitter 143,61 E
+e circuitBay/parts/2 transport-belt 144,60 E
+e circuitBay/parts/3 transport-belt 145,60 E
+e circuitBay/parts/4 transport-belt 146,60 E
+e circuitBay/parts/5 transport-belt 147,60 E
+e circuitBay/parts/6 transport-belt 148,60 E
+e circuitBay/parts/7 transport-belt 149,60 E
+e circuitBay/parts/8 transport-belt 150,60 E
+e circuitBay/parts/9 transport-belt 151,60 E
+e circuitBay/parts/10 transport-belt 152,60 E
+e circuitBay/parts/11 transport-belt 153,60 E
+e circuitBay/parts/12 transport-belt 154,60 E
+e circuitBay/parts/13 transport-belt 155,60 E
+e circuitBay/parts/14 transport-belt 156,60 E
+e circuitBay/parts/15 transport-belt 144,61 S
+e circuitBay/parts/16 underground-belt 144,62 S ug=in
+e circuitBay/parts/17 underground-belt 144,67 S ug=out
+e circuitBay/parts/18 transport-belt 143,63 E
+e circuitBay/parts/19 transport-belt 144,63 E
+e circuitBay/parts/20 transport-belt 145,63 E
+e circuitBay/parts/21 transport-belt 146,63 E
+e circuitBay/parts/22 transport-belt 147,63 E
+e circuitBay/parts/23 transport-belt 148,63 E
+e circuitBay/parts/24 transport-belt 149,63 E
+e circuitBay/parts/25 transport-belt 150,63 E
+e circuitBay/parts/26 transport-belt 151,63 E
+e circuitBay/parts/27 transport-belt 152,63 E
+e circuitBay/parts/28 splitter 153,64 E
+e circuitBay/parts/29 transport-belt 154,63 E
+e circuitBay/parts/30 transport-belt 155,63 E
+e circuitBay/parts/31 transport-belt 156,63 E
+e circuitBay/parts/32 transport-belt 154,64 S
+e circuitBay/parts/33 underground-belt 154,65 S ug=in
+e circuitBay/parts/34 underground-belt 154,67 S ug=out
+e circuitBay/parts/35 transport-belt 143,66 E
+e circuitBay/parts/36 transport-belt 144,66 E
+e circuitBay/parts/37 transport-belt 145,66 E
+e circuitBay/parts/38 transport-belt 146,66 E
+e circuitBay/parts/39 transport-belt 147,66 E
+e circuitBay/parts/40 transport-belt 148,66 E
+e circuitBay/parts/41 transport-belt 149,66 E
+e circuitBay/parts/42 transport-belt 150,66 E
+e circuitBay/parts/43 transport-belt 151,66 E
+e circuitBay/parts/44 transport-belt 152,66 E
+e circuitBay/parts/45 transport-belt 153,66 E
+e circuitBay/parts/46 transport-belt 154,66 E
+e circuitBay/parts/47 transport-belt 155,66 E
+e circuitBay/parts/48 transport-belt 156,66 E
+e circuits/boards/a/m/m assembling-machine-2 151,71 recipe=copper-cable
+e circuits/boards/b/m/m assembling-machine-2 151,77 recipe=copper-cable
+e circuits/boards/binA/m/m storage-chest 147,74
+e circuits/boards/binB/m/m transport-belt 147,80 W
+e circuits/boards/greenA/m/m assembling-machine-2 147,71 recipe=electronic-circuit
+e circuits/boards/greenB/m/m assembling-machine-2 147,77 recipe=electronic-circuit
+e circuits/boards/lanes/1 transport-belt 144,68 S
+e circuits/boards/lanes/2 transport-belt 154,68 S
+e circuits/boards/lanes/3 transport-belt 144,69 S
+e circuits/boards/lanes/4 transport-belt 154,69 S
+e circuits/boards/lanes/5 transport-belt 144,70 S
+e circuits/boards/lanes/6 transport-belt 154,70 S
+e circuits/boards/lanes/7 transport-belt 144,71 S
+e circuits/boards/lanes/8 transport-belt 154,71 S
+e circuits/boards/lanes/9 transport-belt 144,72 S
+e circuits/boards/lanes/10 transport-belt 154,72 S
+e circuits/boards/lanes/11 transport-belt 144,73 S
+e circuits/boards/lanes/12 transport-belt 154,73 S
+e circuits/boards/lanes/13 transport-belt 144,74 S
+e circuits/boards/lanes/14 transport-belt 154,74 S
+e circuits/boards/lanes/15 transport-belt 144,75 S
+e circuits/boards/lanes/16 transport-belt 154,75 S
+e circuits/boards/lanes/17 transport-belt 144,76 S
+e circuits/boards/lanes/18 transport-belt 154,76 S
+e circuits/boards/lanes/19 transport-belt 144,77 S
+e circuits/boards/lanes/20 transport-belt 154,77 S
+e circuits/boards/lanes/21 transport-belt 144,78 S
+e circuits/boards/lanes/22 transport-belt 154,78 S
+e circuits/boards/lanes/23 inserter 145,71 W
+e circuits/boards/lanes/24 inserter 153,71 E
+e circuits/boards/lanes/25 inserter 153,70 E
+e circuits/boards/lanes/26 inserter 149,70 E
+e circuits/boards/lanes/27 inserter 149,71 E
+e circuits/boards/lanes/28 inserter 149,72 E
+e circuits/boards/lanes/29 small-electric-pole 145,72
+e circuits/boards/lanes/30 small-electric-pole 153,72
+e circuits/boards/lanes/31 small-electric-pole 149,73
+e circuits/boards/lanes/32 inserter 147,73 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e circuits/boards/lanes/33 inserter 145,77 W
+e circuits/boards/lanes/34 inserter 153,77 E
+e circuits/boards/lanes/35 inserter 153,76 E
+e circuits/boards/lanes/36 inserter 149,76 E
+e circuits/boards/lanes/37 inserter 149,77 E
+e circuits/boards/lanes/38 inserter 149,78 E
+e circuits/boards/lanes/39 small-electric-pole 145,78
+e circuits/boards/lanes/40 small-electric-pole 153,78
+e circuits/boards/lanes/41 small-electric-pole 149,79
+e circuits/boards/lanes/42 inserter 147,79 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e circuits/boards/lanes/43 small-electric-pole 149,69
+e circuits/boards/lanes/44 small-electric-pole 149,75
+e eastBus/parts/1 transport-belt 209,53 E
+e eastBus/parts/2 transport-belt 210,53 E
+e eastBus/parts/3 transport-belt 211,53 E
+e eastBus/parts/4 transport-belt 212,53 E
+e eastBus/parts/5 transport-belt 213,53 E
+e eastBus/parts/6 transport-belt 214,53 E
+e eastBus/parts/7 transport-belt 215,53 E
+e eastBus/parts/8 transport-belt 216,53 E
+e eastBus/parts/9 transport-belt 217,53 E
+e eastBus/parts/10 transport-belt 218,53 E
+e eastBus/parts/11 transport-belt 219,53 E
+e eastBus/parts/12 transport-belt 220,53 E
+e eastBus/parts/13 splitter 221,54 E
+e eastBus/parts/14 transport-belt 222,53 E
+e eastBus/parts/15 transport-belt 223,53 E
+e eastBus/parts/16 transport-belt 224,53 E
+e eastBus/parts/17 transport-belt 225,53 E
+e eastBus/parts/18 transport-belt 226,53 E
+e eastBus/parts/19 transport-belt 227,53 E
+e eastBus/parts/20 transport-belt 228,53 E
+e eastBus/parts/21 transport-belt 229,53 E
+e eastBus/parts/22 underground-belt 230,53 E ug=in
+e eastBus/parts/23 underground-belt 232,53 E ug=out
+e eastBus/parts/24 transport-belt 207,55 E
+e eastBus/parts/25 transport-belt 208,55 E
+e eastBus/parts/26 transport-belt 209,55 E
+e eastBus/parts/27 transport-belt 210,55 E
+e eastBus/parts/28 transport-belt 211,55 E
+e eastBus/parts/29 transport-belt 212,55 E
+e eastBus/parts/30 splitter 213,56 E
+e eastBus/parts/31 transport-belt 214,55 E
+e eastBus/parts/32 transport-belt 215,55 E
+e eastBus/parts/33 transport-belt 216,55 E
+e eastBus/parts/34 transport-belt 217,55 E
+e eastBus/parts/35 transport-belt 218,55 E
+e eastBus/parts/36 transport-belt 219,55 E
+e eastBus/parts/37 transport-belt 220,55 E
+e eastBus/parts/38 underground-belt 221,55 E ug=in
+e eastBus/parts/39 underground-belt 223,55 E ug=out
+e eastBus/parts/40 transport-belt 224,55 E
+e eastBus/parts/41 transport-belt 225,55 E
+e eastBus/parts/42 transport-belt 226,55 E
+e eastBus/parts/43 transport-belt 227,55 E
+e eastBus/parts/44 transport-belt 228,55 E
+e eastBus/parts/45 transport-belt 229,55 E
+e eastBus/parts/46 transport-belt 230,55 E
+e eastBus/parts/47 transport-belt 231,55 E
+e eastBus/parts/48 transport-belt 232,55 E
+e eastBus/parts/49 transport-belt 207,57 E
+e eastBus/parts/50 transport-belt 208,57 E
+e eastBus/parts/51 transport-belt 209,57 E
+e eastBus/parts/52 transport-belt 210,57 E
+e eastBus/parts/53 transport-belt 211,57 E
+e eastBus/parts/54 transport-belt 212,57 E
+e eastBus/parts/55 underground-belt 213,57 E ug=in
+e eastBus/parts/56 underground-belt 215,57 E ug=out
+e eastBus/parts/57 transport-belt 216,57 E
+e eastBus/parts/58 transport-belt 217,57 E
+e eastBus/parts/59 transport-belt 218,57 E
+e eastBus/parts/60 transport-belt 219,57 E
+e eastBus/parts/61 transport-belt 220,57 E
+e eastBus/parts/62 underground-belt 221,57 E ug=in
+e eastBus/parts/63 underground-belt 223,57 E ug=out
+e eastBus/parts/64 transport-belt 224,57 E
+e eastBus/parts/65 transport-belt 225,57 E
+e eastBus/parts/66 transport-belt 226,57 E
+e eastBus/parts/67 splitter 227,58 E
+e eastBus/parts/68 transport-belt 228,57 E
+e eastBus/parts/69 transport-belt 229,57 E
+e eastBus/parts/70 transport-belt 230,57 E
+e eastBus/parts/71 transport-belt 231,57 E
+e eastBus/parts/72 transport-belt 232,57 E
+e eastBus/parts/73 transport-belt 207,60 E
+e eastBus/parts/74 transport-belt 208,60 E
+e eastBus/parts/75 transport-belt 209,60 E
+e eastBus/parts/76 transport-belt 210,60 E
+e eastBus/parts/77 transport-belt 211,60 E
+e eastBus/parts/78 transport-belt 212,60 E
+e eastBus/parts/79 transport-belt 213,60 E
+e eastBus/parts/80 transport-belt 214,60 E
+e eastBus/parts/81 transport-belt 215,60 E
+e eastBus/parts/82 transport-belt 216,60 E
+e eastBus/parts/83 transport-belt 217,60 E
+e eastBus/parts/84 transport-belt 218,60 E
+e eastBus/parts/85 transport-belt 219,60 E
+e eastBus/parts/86 transport-belt 220,60 E
+e eastBus/parts/87 transport-belt 221,60 E
+e eastBus/parts/88 transport-belt 222,60 E
+e eastBus/parts/89 transport-belt 223,60 E
+e eastBus/parts/90 transport-belt 224,60 E
+e eastBus/parts/91 transport-belt 225,60 E
+e eastBus/parts/92 transport-belt 226,60 E
+e eastBus/parts/93 transport-belt 227,60 E
+e eastBus/parts/94 transport-belt 228,60 E
+e eastBus/parts/95 transport-belt 229,60 E
+e eastBus/parts/96 transport-belt 230,60 E
+e eastBus/parts/97 transport-belt 231,60 E
+e eastBus/parts/98 transport-belt 232,60 E
+e eastBus/parts/99 transport-belt 207,63 E
+e eastBus/parts/100 transport-belt 208,63 E
+e eastBus/parts/101 transport-belt 209,63 E
+e eastBus/parts/102 transport-belt 210,63 E
+e eastBus/parts/103 transport-belt 211,63 E
+e eastBus/parts/104 transport-belt 212,63 E
+e eastBus/parts/105 transport-belt 213,63 E
+e eastBus/parts/106 transport-belt 214,63 E
+e eastBus/parts/107 transport-belt 215,63 E
+e eastBus/parts/108 transport-belt 216,63 E
+e eastBus/parts/109 splitter 217,64 E
+e eastBus/parts/110 transport-belt 218,63 E
+e eastBus/parts/111 transport-belt 219,63 E
+e eastBus/parts/112 transport-belt 220,63 E
+e eastBus/parts/113 transport-belt 221,63 E
+e eastBus/parts/114 transport-belt 222,63 E
+e eastBus/parts/115 transport-belt 223,63 E
+e eastBus/parts/116 transport-belt 224,63 E
+e eastBus/parts/117 transport-belt 225,63 E
+e eastBus/parts/118 transport-belt 226,63 E
+e eastBus/parts/119 underground-belt 227,63 E ug=in
+e eastBus/parts/120 underground-belt 229,63 E ug=out
+e eastBus/parts/121 transport-belt 230,63 E
+e eastBus/parts/122 transport-belt 231,63 E
+e eastBus/parts/123 transport-belt 232,63 E
+e eastBus/parts/124 transport-belt 207,66 E
+e eastBus/parts/125 transport-belt 208,66 E
+e eastBus/parts/126 transport-belt 209,66 E
+e eastBus/parts/127 transport-belt 210,66 E
+e eastBus/parts/128 transport-belt 211,66 E
+e eastBus/parts/129 transport-belt 212,66 E
+e eastBus/parts/130 transport-belt 213,66 E
+e eastBus/parts/131 transport-belt 214,66 E
+e eastBus/parts/132 transport-belt 215,66 E
+e eastBus/parts/133 transport-belt 216,66 E
+e eastBus/parts/134 transport-belt 217,66 E
+e eastBus/parts/135 transport-belt 218,66 E
+e eastBus/parts/136 transport-belt 219,66 E
+e eastBus/parts/137 transport-belt 220,66 E
+e eastBus/parts/138 transport-belt 221,66 E
+e eastBus/parts/139 transport-belt 222,66 E
+e eastBus/parts/140 transport-belt 223,66 E
+e eastBus/parts/141 transport-belt 224,66 E
+e eastBus/parts/142 transport-belt 225,66 E
+e eastBus/parts/143 transport-belt 226,66 E
+e eastBus/parts/144 transport-belt 227,66 E
+e eastBus/parts/145 transport-belt 228,66 E
+e eastBus/parts/146 transport-belt 229,66 E
+e eastBus/parts/147 transport-belt 230,66 E
+e eastBus/parts/148 transport-belt 231,66 E
+e eastBus/parts/149 transport-belt 232,66 E
+e eastBus/parts/150 transport-belt 214,56 S
+e eastBus/parts/151 underground-belt 214,57 S ug=in
+e eastBus/parts/152 underground-belt 214,61 S ug=out
+e eastBus/parts/153 underground-belt 214,62 S ug=in
+e eastBus/parts/154 underground-belt 214,67 S ug=out
+e eastBus/parts/155 transport-belt 218,64 S
+e eastBus/parts/156 underground-belt 218,65 S ug=in
+e eastBus/parts/157 underground-belt 218,67 S ug=out
+e eastBus/parts/158 transport-belt 222,54 S
+e eastBus/parts/159 underground-belt 222,55 S ug=in
+e eastBus/parts/160 underground-belt 222,57 S ug=out
+e eastBus/parts/161 underground-belt 222,58 S ug=in
+e eastBus/parts/162 underground-belt 222,61 S ug=out
+e eastBus/parts/163 underground-belt 222,62 S ug=in
+e eastBus/parts/164 underground-belt 222,67 S ug=out
+e eastBus/parts/165 transport-belt 228,58 S
+e eastBus/parts/166 underground-belt 228,59 S ug=in
+e eastBus/parts/167 underground-belt 228,62 S ug=out
+e eastBus/parts/168 underground-belt 228,63 S ug=in
+e eastBus/parts/169 underground-belt 228,67 S ug=out
+e eastBus/parts/170 small-electric-pole 197,67
+e eastBus/parts/171 small-electric-pole 203,67
+e eastBus/parts/172 small-electric-pole 208,67
+e eastBus/parts/173 small-electric-pole 212,67
+e eastBus/parts/174 small-electric-pole 212,52
+e eastBus/parts/175 small-electric-pole 212,58
+e eastBus/parts/176 small-electric-pole 212,64
+e engineBay/parts/1 transport-belt 157,60 E
+e engineBay/parts/2 transport-belt 158,60 E
+e engineBay/parts/3 splitter 159,61 E
+e engineBay/parts/4 transport-belt 160,60 E
+e engineBay/parts/5 transport-belt 161,60 E
+e engineBay/parts/6 transport-belt 162,60 E
+e engineBay/parts/7 transport-belt 163,60 E
+e engineBay/parts/8 transport-belt 164,60 E
+e engineBay/parts/9 transport-belt 165,60 E
+e engineBay/parts/10 transport-belt 166,60 E
+e engineBay/parts/11 transport-belt 167,60 E
+e engineBay/parts/12 transport-belt 168,60 E
+e engineBay/parts/13 transport-belt 169,60 E
+e engineBay/parts/14 transport-belt 170,60 E
+e engineBay/parts/15 transport-belt 171,60 E
+e engineBay/parts/16 transport-belt 172,60 E
+e engineBay/parts/17 transport-belt 173,60 E
+e engineBay/parts/18 transport-belt 160,61 S
+e engineBay/parts/19 underground-belt 160,62 S ug=in
+e engineBay/parts/20 underground-belt 160,67 S ug=out
+e engineBay/parts/21 transport-belt 157,63 E
+e engineBay/parts/22 transport-belt 158,63 E
+e engineBay/parts/23 transport-belt 159,63 E
+e engineBay/parts/24 transport-belt 160,63 E
+e engineBay/parts/25 transport-belt 161,63 E
+e engineBay/parts/26 transport-belt 162,63 E
+e engineBay/parts/27 transport-belt 163,63 E
+e engineBay/parts/28 transport-belt 164,63 E
+e engineBay/parts/29 transport-belt 165,63 E
+e engineBay/parts/30 transport-belt 166,63 E
+e engineBay/parts/31 transport-belt 167,63 E
+e engineBay/parts/32 transport-belt 168,63 E
+e engineBay/parts/33 transport-belt 169,63 E
+e engineBay/parts/34 transport-belt 170,63 E
+e engineBay/parts/35 transport-belt 171,63 E
+e engineBay/parts/36 transport-belt 172,63 E
+e engineBay/parts/37 transport-belt 173,63 E
+e engineBay/parts/38 splitter 157,67 E
+e engineBay/parts/39 transport-belt 158,66 E
+e engineBay/parts/40 transport-belt 159,66 E
+e engineBay/parts/41 transport-belt 160,66 E
+e engineBay/parts/42 transport-belt 161,66 E
+e engineBay/parts/43 transport-belt 162,66 E
+e engineBay/parts/44 transport-belt 163,66 E
+e engineBay/parts/45 transport-belt 164,66 E
+e engineBay/parts/46 transport-belt 165,66 E
+e engineBay/parts/47 transport-belt 166,66 E
+e engineBay/parts/48 transport-belt 167,66 E
+e engineBay/parts/49 transport-belt 168,66 E
+e engineBay/parts/50 transport-belt 169,66 E
+e engineBay/parts/51 transport-belt 170,66 E
+e engineBay/parts/52 transport-belt 171,66 E
+e engineBay/parts/53 transport-belt 172,66 E
+e engineBay/parts/54 transport-belt 173,66 E
+e engineBay/parts/55 transport-belt 158,67 S
+e engineBay/parts/56 transport-belt 160,68 E
+e engineBay/parts/57 transport-belt 158,68 S
+e engineBay/parts/58 transport-belt 158,69 S
+e engineBay/parts/59 transport-belt 158,70 S
+e engineBay/parts/60 transport-belt 158,71 S
+e engineBay/parts/61 transport-belt 158,72 S
+e engineBay/parts/62 transport-belt 158,73 S
+e engineBay/parts/63 transport-belt 158,74 E
+e engineBay/parts/64 transport-belt 159,74 E
+e engineBay/parts/65 transport-belt 160,74 E
+e engineBay/parts/66 transport-belt 161,74 E
+e engineBay/parts/67 transport-belt 162,74 E
+e engineBay/parts/68 transport-belt 163,74 E
+e engineBay/parts/69 transport-belt 164,74 E
+e extension/parts/1 transport-belt 199,60 E
+e extension/parts/2 transport-belt 200,60 E
+e extension/parts/3 transport-belt 201,60 E
+e extension/parts/4 transport-belt 202,60 E
+e extension/parts/5 transport-belt 203,60 E
+e extension/parts/6 transport-belt 204,60 E
+e extension/parts/7 transport-belt 205,60 E
+e extension/parts/8 transport-belt 206,60 E
+e extension/parts/9 transport-belt 199,63 E
+e extension/parts/10 transport-belt 200,63 E
+e extension/parts/11 transport-belt 201,63 E
+e extension/parts/12 transport-belt 202,63 E
+e extension/parts/13 transport-belt 203,63 E
+e extension/parts/14 transport-belt 204,63 E
+e extension/parts/15 transport-belt 205,63 E
+e extension/parts/16 transport-belt 206,63 E
+e extension/parts/17 transport-belt 199,66 E
+e extension/parts/18 transport-belt 200,66 E
+e extension/parts/19 transport-belt 201,66 E
+e extension/parts/20 transport-belt 202,66 E
+e extension/parts/21 transport-belt 203,66 E
+e extension/parts/22 transport-belt 204,66 E
+e extension/parts/23 transport-belt 205,66 E
+e extension/parts/24 transport-belt 206,66 E
+e greenReturn/parts/1 inserter 146,74 E
+e greenReturn/parts/2 inserter 146,80 E
+e greenReturn/parts/3 transport-belt 143,80 W
+e greenReturn/parts/4 transport-belt 144,80 W
+e greenReturn/parts/5 transport-belt 145,80 W
+e greenReturn/parts/6 underground-belt 145,74 W ug=in
+e greenReturn/parts/7 underground-belt 143,74 W ug=out
+e greenReturn/parts/8 transport-belt 142,68
+e greenReturn/parts/9 transport-belt 142,69
+e greenReturn/parts/10 transport-belt 142,70
+e greenReturn/parts/11 transport-belt 142,71
+e greenReturn/parts/12 transport-belt 142,72
+e greenReturn/parts/13 transport-belt 142,73
+e greenReturn/parts/14 transport-belt 142,74
+e greenReturn/parts/15 transport-belt 142,75
+e greenReturn/parts/16 transport-belt 142,76
+e greenReturn/parts/17 transport-belt 142,77
+e greenReturn/parts/18 transport-belt 142,78
+e greenReturn/parts/19 transport-belt 142,79
+e greenReturn/parts/20 transport-belt 142,80
+e greenReturn/parts/21 underground-belt 142,67 ug=in
+e greenReturn/parts/22 underground-belt 142,62 ug=out
+e greenReturn/parts/23 underground-belt 142,61 ug=in
+e greenReturn/parts/24 underground-belt 142,58 ug=out
+e greenReturn/parts/25 transport-belt 142,56
+e greenReturn/parts/26 transport-belt 142,57
+e greenReturn/parts/27 transport-belt 142,55 E
+e greenReturn/parts/28 transport-belt 143,55 E
+e greenReturn/parts/29 transport-belt 144,55 E
+e greenReturn/parts/30 transport-belt 145,55 E
+e greenReturn/parts/31 transport-belt 146,55 E
+e greenReturn/parts/32 transport-belt 147,55 E
+e greenReturn/parts/33 transport-belt 148,55 E
+e greenReturn/parts/34 transport-belt 149,55 E
+e greenReturn/parts/35 transport-belt 150,55 E
+e greenReturn/parts/36 transport-belt 151,55 E
+e greenReturn/parts/37 transport-belt 152,55 E
+e greenReturn/parts/38 transport-belt 153,55 E
+e greenReturn/parts/39 transport-belt 154,55 E
+e greenReturn/parts/40 splitter 155,55 E
+e greenReturn/parts/41 transport-belt 156,55 E
+e greenReturn/parts/42 transport-belt 157,55 E
+e greenReturn/parts/43 transport-belt 158,55 E
+e greenReturn/parts/44 transport-belt 159,55 E
+e greenReturn/parts/45 transport-belt 160,55 E
+e greenReturn/parts/46 transport-belt 161,55 E
+e greenReturn/parts/47 transport-belt 162,55 E
+e greenReturn/parts/48 transport-belt 163,55 E
+e greenReturn/parts/49 transport-belt 164,55 E
+e greenReturn/parts/50 transport-belt 165,55 E
+e greenReturn/parts/51 transport-belt 166,55 E
+e greenReturn/parts/52 transport-belt 167,55 E
+e greenReturn/parts/53 transport-belt 168,55 E
+e greenReturn/parts/54 transport-belt 169,55 E
+e greenReturn/parts/55 transport-belt 170,55 E
+e greenReturn/parts/56 transport-belt 171,55 E
+e greenReturn/parts/57 transport-belt 172,55 E
+e greenReturn/parts/58 transport-belt 173,55 E
+e greenReturn/parts/59 transport-belt 174,55 E
+e greenReturn/parts/60 transport-belt 175,55 E
+e greenReturn/parts/61 transport-belt 176,55 E
+e greenReturn/parts/62 transport-belt 177,55 E
+e greenReturn/parts/63 transport-belt 178,55 E
+e greenReturn/parts/64 transport-belt 179,55 E
+e greenReturn/parts/65 transport-belt 180,55 E
+e greenReturn/parts/66 transport-belt 181,55 E
+e greenReturn/parts/67 transport-belt 182,55 E
+e greenReturn/parts/68 transport-belt 183,55 E
+e greenReturn/parts/69 transport-belt 184,55 E
+e greenReturn/parts/70 transport-belt 185,55 E
+e greenReturn/parts/71 transport-belt 186,55 E
+e greenReturn/parts/72 transport-belt 187,55 E
+e greenReturn/parts/73 transport-belt 188,55 E
+e greenReturn/parts/74 transport-belt 189,55 E
+e greenReturn/parts/75 splitter 190,55 E
+e greenReturn/parts/76 transport-belt 191,55 E
+e greenReturn/parts/77 transport-belt 192,55 E
+e greenReturn/parts/78 transport-belt 193,55 E
+e greenReturn/parts/79 transport-belt 194,55 E
+e greenReturn/parts/80 transport-belt 195,55 E
+e greenReturn/parts/81 transport-belt 196,55 E
+e greenReturn/parts/82 transport-belt 197,55 E
+e greenReturn/parts/83 transport-belt 198,55 E
+e greenReturn/parts/84 transport-belt 199,55 E
+e greenReturn/parts/85 transport-belt 200,55 E
+e greenReturn/parts/86 transport-belt 201,55 E
+e greenReturn/parts/87 transport-belt 202,55 E
+e greenReturn/parts/88 transport-belt 203,55 E
+e greenReturn/parts/89 transport-belt 204,55 E
+e greenReturn/parts/90 transport-belt 205,55 E
+e greenReturn/parts/91 transport-belt 206,55 E
+e moreBoards/joins/1 underground-belt 144,79 S ug=in
+e moreBoards/joins/2 underground-belt 144,81 S ug=out
+e moreBoards/joins/3 transport-belt 154,79 S
+e moreBoards/joins/4 transport-belt 154,80 S
+e moreBoards/joins/5 transport-belt 154,81 S
+e moreBoards/joins/6 transport-belt 142,81
+e moreBoards/joins/7 transport-belt 142,82
+e moreBoards/joins/8 transport-belt 142,83
+e moreBoards/joins/9 transport-belt 142,84
+e moreBoards/joins/10 transport-belt 142,85
+e moreBoards/joins/11 transport-belt 142,86
+e moreBoards/joins/12 transport-belt 142,87
+e moreBoards/joins/13 transport-belt 142,88
+e moreBoards/joins/14 transport-belt 142,89
+e moreBoards/joins/15 transport-belt 142,90
+e moreBoards/joins/16 transport-belt 142,91
+e moreBoards/joins/17 transport-belt 142,92
+e moreBoards/joins/18 transport-belt 142,93
+e moreBoards/joins/19 transport-belt 142,94
+e moreBoards/joins/20 inserter 146,88 E
+e moreBoards/joins/21 inserter 146,94 E
+e moreBoards/joins/22 underground-belt 145,88 W ug=in
+e moreBoards/joins/23 underground-belt 143,88 W ug=out
+e moreBoards/joins/24 transport-belt 143,94 W
+e moreBoards/joins/25 transport-belt 144,94 W
+e moreBoards/joins/26 transport-belt 145,94 W
+e moreBoards/second/a/m/m assembling-machine-2 151,85 recipe=copper-cable
+e moreBoards/second/b/m/m assembling-machine-2 151,91 recipe=copper-cable
+e moreBoards/second/binA/m/m transport-belt 147,88 W
+e moreBoards/second/binB/m/m transport-belt 147,94 W
+e moreBoards/second/greenA/m/m assembling-machine-2 147,85 recipe=electronic-circuit
+e moreBoards/second/greenB/m/m assembling-machine-2 147,91 recipe=electronic-circuit
+e moreBoards/second/lanes/1 transport-belt 144,82 S
+e moreBoards/second/lanes/2 transport-belt 154,82 S
+e moreBoards/second/lanes/3 transport-belt 144,83 S
+e moreBoards/second/lanes/4 transport-belt 154,83 S
+e moreBoards/second/lanes/5 transport-belt 144,84 S
+e moreBoards/second/lanes/6 transport-belt 154,84 S
+e moreBoards/second/lanes/7 transport-belt 144,85 S
+e moreBoards/second/lanes/8 transport-belt 154,85 S
+e moreBoards/second/lanes/9 transport-belt 144,86 S
+e moreBoards/second/lanes/10 transport-belt 154,86 S
+e moreBoards/second/lanes/11 transport-belt 144,87 S
+e moreBoards/second/lanes/12 transport-belt 154,87 S
+e moreBoards/second/lanes/13 transport-belt 144,88 S
+e moreBoards/second/lanes/14 transport-belt 154,88 S
+e moreBoards/second/lanes/15 transport-belt 144,89 S
+e moreBoards/second/lanes/16 transport-belt 154,89 S
+e moreBoards/second/lanes/17 transport-belt 144,90 S
+e moreBoards/second/lanes/18 transport-belt 154,90 S
+e moreBoards/second/lanes/19 transport-belt 144,91 S
+e moreBoards/second/lanes/20 transport-belt 154,91 S
+e moreBoards/second/lanes/21 transport-belt 144,92 S
+e moreBoards/second/lanes/22 transport-belt 154,92 S
+e moreBoards/second/lanes/23 inserter 145,85 W
+e moreBoards/second/lanes/24 inserter 153,85 E
+e moreBoards/second/lanes/25 inserter 153,84 E
+e moreBoards/second/lanes/26 inserter 149,84 E
+e moreBoards/second/lanes/27 inserter 149,85 E
+e moreBoards/second/lanes/28 inserter 149,86 E
+e moreBoards/second/lanes/29 small-electric-pole 145,86
+e moreBoards/second/lanes/30 small-electric-pole 153,86
+e moreBoards/second/lanes/31 small-electric-pole 149,87
+e moreBoards/second/lanes/32 inserter 147,87 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e moreBoards/second/lanes/33 inserter 145,91 W
+e moreBoards/second/lanes/34 inserter 153,91 E
+e moreBoards/second/lanes/35 inserter 153,90 E
+e moreBoards/second/lanes/36 inserter 149,90 E
+e moreBoards/second/lanes/37 inserter 149,91 E
+e moreBoards/second/lanes/38 inserter 149,92 E
+e moreBoards/second/lanes/39 small-electric-pole 145,92
+e moreBoards/second/lanes/40 small-electric-pole 153,92
+e moreBoards/second/lanes/41 small-electric-pole 149,93
+e moreBoards/second/lanes/42 inserter 147,93 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e moreBoards/second/lanes/43 small-electric-pole 149,83
+e moreBoards/second/lanes/44 small-electric-pole 149,89
+e oilBay/parts/1 transport-belt 174,60 E
+e oilBay/parts/2 transport-belt 175,60 E
+e oilBay/parts/3 transport-belt 176,60 E
+e oilBay/parts/4 transport-belt 177,60 E
+e oilBay/parts/5 splitter 178,61 E
+e oilBay/parts/6 transport-belt 179,60 E
+e oilBay/parts/7 transport-belt 180,60 E
+e oilBay/parts/8 transport-belt 181,60 E
+e oilBay/parts/9 transport-belt 182,60 E
+e oilBay/parts/10 transport-belt 183,60 E
+e oilBay/parts/11 transport-belt 184,60 E
+e oilBay/parts/12 transport-belt 185,60 E
+e oilBay/parts/13 transport-belt 186,60 E
+e oilBay/parts/14 transport-belt 187,60 E
+e oilBay/parts/15 transport-belt 188,60 E
+e oilBay/parts/16 transport-belt 189,60 E
+e oilBay/parts/17 transport-belt 190,60 E
+e oilBay/parts/18 transport-belt 191,60 E
+e oilBay/parts/19 splitter 192,61 E
+e oilBay/parts/20 transport-belt 193,60 E
+e oilBay/parts/21 transport-belt 194,60 E
+e oilBay/parts/22 transport-belt 195,60 E
+e oilBay/parts/23 transport-belt 196,60 E
+e oilBay/parts/24 transport-belt 197,60 E
+e oilBay/parts/25 transport-belt 198,60 E
+e oilBay/parts/26 transport-belt 179,61 S
+e oilBay/parts/27 underground-belt 179,62 S ug=in
+e oilBay/parts/28 underground-belt 179,67 S ug=out
+e oilBay/parts/29 transport-belt 193,61 S
+e oilBay/parts/30 underground-belt 193,62 S ug=in
+e oilBay/parts/31 underground-belt 193,67 S ug=out
+e oilBay/parts/32 transport-belt 174,63 E
+e oilBay/parts/33 splitter 175,64 E
+e oilBay/parts/34 transport-belt 176,63 E
+e oilBay/parts/35 transport-belt 177,63 E
+e oilBay/parts/36 transport-belt 178,63 E
+e oilBay/parts/37 transport-belt 179,63 E
+e oilBay/parts/38 transport-belt 180,63 E
+e oilBay/parts/39 transport-belt 181,63 E
+e oilBay/parts/40 transport-belt 182,63 E
+e oilBay/parts/41 transport-belt 183,63 E
+e oilBay/parts/42 transport-belt 184,63 E
+e oilBay/parts/43 transport-belt 185,63 E
+e oilBay/parts/44 transport-belt 186,63 E
+e oilBay/parts/45 transport-belt 187,63 E
+e oilBay/parts/46 transport-belt 188,63 E
+e oilBay/parts/47 transport-belt 189,63 E
+e oilBay/parts/48 transport-belt 190,63 E
+e oilBay/parts/49 transport-belt 191,63 E
+e oilBay/parts/50 transport-belt 192,63 E
+e oilBay/parts/51 transport-belt 193,63 E
+e oilBay/parts/52 transport-belt 194,63 E
+e oilBay/parts/53 transport-belt 195,63 E
+e oilBay/parts/54 transport-belt 196,63 E
+e oilBay/parts/55 transport-belt 197,63 E
+e oilBay/parts/56 transport-belt 198,63 E
+e oilBay/parts/57 transport-belt 176,64 S
+e oilBay/parts/58 underground-belt 176,65 S ug=in
+e oilBay/parts/59 underground-belt 176,67 S ug=out
+e oilBay/parts/60 transport-belt 174,66 E
+e oilBay/parts/61 transport-belt 175,66 E
+e oilBay/parts/62 transport-belt 176,66 E
+e oilBay/parts/63 transport-belt 177,66 E
+e oilBay/parts/64 transport-belt 178,66 E
+e oilBay/parts/65 transport-belt 179,66 E
+e oilBay/parts/66 transport-belt 180,66 E
+e oilBay/parts/67 transport-belt 181,66 E
+e oilBay/parts/68 transport-belt 182,66 E
+e oilBay/parts/69 transport-belt 183,66 E
+e oilBay/parts/70 transport-belt 184,66 E
+e oilBay/parts/71 transport-belt 185,66 E
+e oilBay/parts/72 transport-belt 186,66 E
+e oilBay/parts/73 transport-belt 187,66 E
+e oilBay/parts/74 transport-belt 188,66 E
+e oilBay/parts/75 transport-belt 189,66 E
+e oilBay/parts/76 transport-belt 190,66 E
+e oilBay/parts/77 transport-belt 191,66 E
+e oilBay/parts/78 transport-belt 192,66 E
+e oilBay/parts/79 transport-belt 193,66 E
+e oilBay/parts/80 transport-belt 194,66 E
+e oilBay/parts/81 splitter 195,67 E
+e oilBay/parts/82 transport-belt 196,66 E
+e oilBay/parts/83 transport-belt 197,66 E
+e oilBay/parts/84 transport-belt 198,66 E
+e oilBay/parts/85 transport-belt 196,67 S
+e oilBay/parts/86 transport-belt 176,68 E
+e oilBay/parts/87 transport-belt 177,68 E
+e oilBay/parts/88 transport-belt 178,68 S
+e oilBay/parts/89 transport-belt 179,68 S
+e oilBay/parts/90 transport-belt 193,68 S
+e oilBay/parts/91 transport-belt 196,68 S
+e oilBay/parts/92 transport-belt 196,69 S
+e oilBay/parts/93 transport-belt 196,70 S
+e oilBay/parts/94 transport-belt 196,71 S
+e oilBay/parts/95 transport-belt 196,72 S
+e oilBay/parts/96 transport-belt 196,73 S
+e oilBay/parts/97 transport-belt 196,74 S
+e oilBay/parts/98 transport-belt 196,75 S
+e oilBay/parts/99 transport-belt 196,76 S
+e oilBay/parts/100 transport-belt 196,77 S
+e oilBay/parts/101 transport-belt 196,78 S
+e oilBay/parts/102 transport-belt 196,79 S
+e oilBay/parts/103 transport-belt 196,80 S
+e oilBay/parts/104 transport-belt 196,81 S
+e oilBay/parts/105 transport-belt 196,82 S
+e oilBay/parts/106 transport-belt 196,83 S
+e oilBay/parts/107 transport-belt 196,84 S
+e oilBay/parts/108 transport-belt 196,85 S
+e oilBay/parts/109 transport-belt 196,86 S
+e oilBay/parts/110 transport-belt 196,87 S
+e oilBay/parts/111 transport-belt 196,88 S
+e oilBay/parts/112 transport-belt 196,89 S
+e oilBay/parts/113 transport-belt 196,90 S
+e oilBay/parts/114 transport-belt 196,91 S
+e oilBay/parts/115 transport-belt 196,92 S
+e oilBay/parts/116 transport-belt 196,93 S
+e oilBay/parts/117 transport-belt 196,94 S
+e oilBay/parts/118 transport-belt 196,95 S
+e oilBay/parts/119 transport-belt 196,96 S
+e oilBay/parts/120 transport-belt 196,97 S
+e oilBay/parts/121 transport-belt 196,98 S
+e oilBay/parts/122 transport-belt 196,99 S
+e oilBay/parts/123 transport-belt 193,100 W
+e oilBay/parts/124 transport-belt 194,100 W
+e oilBay/parts/125 transport-belt 195,100 W
+e oilBay/parts/126 transport-belt 196,100 W
+e oilBay/parts/127 transport-belt 192,99
+e oilBay/parts/128 transport-belt 192,100

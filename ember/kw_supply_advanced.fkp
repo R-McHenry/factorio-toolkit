@@ -1,0 +1,324 @@
+fkp 3 kw_supply_advanced
+inst chipAcid module origin 0,0 rot 0
+inst chipAcid/parts literal origin 0,0 rot 0
+inst chips module origin 0,0 rot 0
+inst chips/parts literal origin 0,0 rot 0
+inst extraBlue module origin 0,0 rot 0
+inst extraBlue/processors module origin 270,14 rot 0 box -9,-1,4,57
+inst extraBlue/processors/line literal origin 270,14 rot 0
+w 0 copper extraBlue/processors/line/132 extraBlue/processors/line/139
+w 0 copper extraBlue/processors/line/132 extraBlue/processors/line/140
+w 0 copper extraBlue/processors/line/133 extraBlue/processors/line/140
+w 0 copper extraBlue/processors/line/139 extraBlue/processors/line/146
+w 0 copper extraBlue/processors/line/140 extraBlue/processors/line/147
+w 0 copper extraBlue/processors/line/146 extraBlue/processors/line/153
+w 0 copper extraBlue/processors/line/147 extraBlue/processors/line/154
+w 0 copper extraBlue/processors/line/153 extraBlue/processors/line/160
+w 0 copper extraBlue/processors/line/154 extraBlue/processors/line/161
+w 0 copper extraBlue/processors/line/160 extraBlue/processors/line/167
+w 0 copper extraBlue/processors/line/161 extraBlue/processors/line/168
+w 0 copper extraBlue/processors/line/167 extraBlue/processors/line/174
+w 0 copper extraBlue/processors/line/168 extraBlue/processors/line/175
+w 0 copper extraBlue/processors/line/174 extraBlue/processors/line/181
+w 0 copper extraBlue/processors/line/175 extraBlue/processors/line/182
+w 0 copper extraBlue/processors/line/181 extraBlue/processors/line/188
+w 0 copper extraBlue/processors/line/182 extraBlue/processors/line/189
+w 0 copper extraBlue/processors/line/188 extraBlue/processors/line/195
+w 0 copper extraBlue/processors/line/189 extraBlue/processors/line/196
+w 0 copper extraBlue/processors/line/195 extraBlue/processors/line/218
+w 0 copper extraBlue/processors/line/202 extraBlue/processors/line/209
+w 0 copper extraBlue/processors/line/202 extraBlue/processors/line/210
+w 0 copper extraBlue/processors/line/203 extraBlue/processors/line/210
+w 0 copper extraBlue/processors/line/203 extraBlue/processors/line/219
+w 0 copper extraBlue/processors/line/209 extraBlue/processors/line/216
+w 0 copper extraBlue/processors/line/210 extraBlue/processors/line/217
+w 0 copper extraBlue/processors/line/217 extraBlue/processors/line/220
+w 0 copper extraBlue/processors/line/218 extraBlue/processors/line/219
+e chipAcid/parts/1 pipe-to-ground 215,42 W
+e chipAcid/parts/2 pipe-to-ground 221,42 E
+e chipAcid/parts/3 pipe-to-ground 223,44 W
+e chipAcid/parts/4 pipe-to-ground 232,44 E
+e chipAcid/parts/5 pipe-to-ground 233,44 W
+e chipAcid/parts/6 pipe-to-ground 242,44 E
+e chipAcid/parts/7 pipe-to-ground 243,44 W
+e chipAcid/parts/8 pipe-to-ground 252,44 E
+e chipAcid/parts/9 pipe-to-ground 253,44 W
+e chipAcid/parts/10 pipe-to-ground 263,44 E
+e chipAcid/parts/11 pipe-to-ground 264,44 W
+e chipAcid/parts/12 pipe-to-ground 272,44 E
+e chipAcid/parts/13 pipe 222,42
+e chipAcid/parts/14 pipe 222,43
+e chipAcid/parts/15 pipe 222,44
+e chipAcid/parts/16 pipe 273,44
+e chipAcid/parts/17 pipe-to-ground 273,45
+e chipAcid/parts/18 pipe-to-ground 273,53 S
+e chipAcid/parts/19 pipe 273,54
+e chipAcid/parts/20 pipe 273,55
+e chipAcid/parts/21 pipe 273,56
+e chipAcid/parts/22 pipe 273,57
+e chipAcid/parts/23 pipe 273,58
+e chipAcid/parts/24 pipe 273,59
+e chipAcid/parts/25 pipe 273,60
+e chipAcid/parts/26 pipe 273,61
+e chipAcid/parts/27 pipe 273,62
+e chipAcid/parts/28 pipe 273,63
+e chipAcid/parts/29 pipe 273,64
+e chipAcid/parts/30 pipe 273,65
+e chipAcid/parts/31 pipe 273,66
+e chipAcid/parts/32 pipe 273,67
+e chipAcid/parts/33 pipe 273,68
+e chips/parts/1 transport-belt 264,50 E
+e chips/parts/2 transport-belt 265,50 E
+e chips/parts/3 transport-belt 266,50 S
+e chips/parts/4 transport-belt 266,51 S
+e chips/parts/5 transport-belt 266,52 S
+e chips/parts/6 transport-belt 266,53 S
+e chips/parts/7 underground-belt 266,54 S ug=in
+e chips/parts/8 underground-belt 266,56 S ug=out
+e chips/parts/9 transport-belt 266,57 S
+e chips/parts/10 transport-belt 266,58 S
+e chips/parts/11 transport-belt 266,59 S
+e chips/parts/12 transport-belt 266,60 S
+e chips/parts/13 transport-belt 266,61 S
+e chips/parts/14 transport-belt 266,62 S
+e chips/parts/15 transport-belt 266,63 S
+e chips/parts/16 transport-belt 266,64 S
+e chips/parts/17 transport-belt 264,55 E
+e chips/parts/18 transport-belt 265,55 E
+e chips/parts/19 transport-belt 266,55 E
+e chips/parts/20 transport-belt 267,55 S
+e chips/parts/21 transport-belt 267,56 S
+e chips/parts/22 transport-belt 267,57 S
+e chips/parts/23 transport-belt 267,58 S
+e chips/parts/24 transport-belt 267,59 S
+e chips/parts/25 transport-belt 267,60 S
+e chips/parts/26 transport-belt 267,61 S
+e chips/parts/27 transport-belt 267,62 S
+e chips/parts/28 transport-belt 267,63 S
+e chips/parts/29 transport-belt 267,64 S
+e chips/parts/30 underground-belt 266,65 S ug=in
+e chips/parts/31 underground-belt 266,67 S ug=out
+e chips/parts/32 transport-belt 266,68 S
+e chips/parts/33 underground-belt 267,65 S ug=in
+e chips/parts/34 underground-belt 267,67 S ug=out
+e chips/parts/35 transport-belt 267,68 S
+e extraBlue/processors/line/1 transport-belt 261,51 E
+e extraBlue/processors/line/2 underground-belt 262,51 E ug=in
+e extraBlue/processors/line/3 underground-belt 267,51 E ug=out
+e extraBlue/processors/line/4 transport-belt 268,51
+e extraBlue/processors/line/5 transport-belt 268,50 W
+e extraBlue/processors/line/6 transport-belt 267,14
+e extraBlue/processors/line/7 transport-belt 267,15
+e extraBlue/processors/line/8 transport-belt 267,16
+e extraBlue/processors/line/9 transport-belt 267,17
+e extraBlue/processors/line/10 transport-belt 267,18
+e extraBlue/processors/line/11 transport-belt 267,19
+e extraBlue/processors/line/12 transport-belt 267,20
+e extraBlue/processors/line/13 transport-belt 267,21
+e extraBlue/processors/line/14 transport-belt 267,22
+e extraBlue/processors/line/15 transport-belt 267,23
+e extraBlue/processors/line/16 transport-belt 267,24
+e extraBlue/processors/line/17 transport-belt 267,25
+e extraBlue/processors/line/18 transport-belt 267,26
+e extraBlue/processors/line/19 transport-belt 267,27
+e extraBlue/processors/line/20 transport-belt 267,28
+e extraBlue/processors/line/21 transport-belt 267,29
+e extraBlue/processors/line/22 transport-belt 267,30
+e extraBlue/processors/line/23 transport-belt 267,31
+e extraBlue/processors/line/24 transport-belt 267,32
+e extraBlue/processors/line/25 transport-belt 267,33
+e extraBlue/processors/line/26 transport-belt 267,34
+e extraBlue/processors/line/27 transport-belt 267,35
+e extraBlue/processors/line/28 transport-belt 267,36
+e extraBlue/processors/line/29 transport-belt 267,37
+e extraBlue/processors/line/30 transport-belt 267,38
+e extraBlue/processors/line/31 transport-belt 267,39
+e extraBlue/processors/line/32 transport-belt 267,40
+e extraBlue/processors/line/33 transport-belt 267,41
+e extraBlue/processors/line/34 transport-belt 267,42
+e extraBlue/processors/line/35 transport-belt 267,43
+e extraBlue/processors/line/36 transport-belt 267,44
+e extraBlue/processors/line/37 transport-belt 267,45
+e extraBlue/processors/line/38 transport-belt 267,46
+e extraBlue/processors/line/39 transport-belt 267,47
+e extraBlue/processors/line/40 transport-belt 267,48
+e extraBlue/processors/line/41 transport-belt 267,49
+e extraBlue/processors/line/42 transport-belt 267,50
+e extraBlue/processors/line/43 transport-belt 274,15 S
+e extraBlue/processors/line/44 transport-belt 274,16 S
+e extraBlue/processors/line/45 transport-belt 274,17 S
+e extraBlue/processors/line/46 transport-belt 274,18 S
+e extraBlue/processors/line/47 transport-belt 274,19 S
+e extraBlue/processors/line/48 transport-belt 274,20 S
+e extraBlue/processors/line/49 transport-belt 274,21 S
+e extraBlue/processors/line/50 transport-belt 274,22 S
+e extraBlue/processors/line/51 transport-belt 274,23 S
+e extraBlue/processors/line/52 transport-belt 274,24 S
+e extraBlue/processors/line/53 transport-belt 274,25 S
+e extraBlue/processors/line/54 transport-belt 274,26 S
+e extraBlue/processors/line/55 transport-belt 274,27 S
+e extraBlue/processors/line/56 transport-belt 274,28 S
+e extraBlue/processors/line/57 transport-belt 274,29 S
+e extraBlue/processors/line/58 transport-belt 274,30 S
+e extraBlue/processors/line/59 transport-belt 274,31 S
+e extraBlue/processors/line/60 transport-belt 274,32 S
+e extraBlue/processors/line/61 transport-belt 274,33 S
+e extraBlue/processors/line/62 transport-belt 274,34 S
+e extraBlue/processors/line/63 transport-belt 274,35 S
+e extraBlue/processors/line/64 transport-belt 274,36 S
+e extraBlue/processors/line/65 transport-belt 274,37 S
+e extraBlue/processors/line/66 transport-belt 274,38 S
+e extraBlue/processors/line/67 transport-belt 274,39 S
+e extraBlue/processors/line/68 transport-belt 274,40 S
+e extraBlue/processors/line/69 transport-belt 274,41 S
+e extraBlue/processors/line/70 transport-belt 274,42 S
+e extraBlue/processors/line/71 transport-belt 274,43 S
+e extraBlue/processors/line/72 transport-belt 274,44 S
+e extraBlue/processors/line/73 transport-belt 274,45 S
+e extraBlue/processors/line/74 transport-belt 274,46 S
+e extraBlue/processors/line/75 transport-belt 274,47 S
+e extraBlue/processors/line/76 transport-belt 274,48 S
+e extraBlue/processors/line/77 transport-belt 274,49 S
+e extraBlue/processors/line/78 transport-belt 274,50 S
+e extraBlue/processors/line/79 transport-belt 274,51 S
+e extraBlue/processors/line/80 transport-belt 274,52 S
+e extraBlue/processors/line/81 transport-belt 274,53 S
+e extraBlue/processors/line/82 transport-belt 274,54 S
+e extraBlue/processors/line/83 transport-belt 274,55 S
+e extraBlue/processors/line/84 transport-belt 274,56 S
+e extraBlue/processors/line/85 transport-belt 274,57 S
+e extraBlue/processors/line/86 transport-belt 274,58 S
+e extraBlue/processors/line/87 transport-belt 274,59 S
+e extraBlue/processors/line/88 transport-belt 274,60 S
+e extraBlue/processors/line/89 transport-belt 274,61 S
+e extraBlue/processors/line/90 transport-belt 274,62 S
+e extraBlue/processors/line/91 transport-belt 274,63 S
+e extraBlue/processors/line/92 transport-belt 274,64 S
+e extraBlue/processors/line/93 transport-belt 274,65 S
+e extraBlue/processors/line/94 transport-belt 274,66 S
+e extraBlue/processors/line/95 underground-belt 274,67 S ug=in
+e extraBlue/processors/line/96 underground-belt 274,71 S ug=out
+e extraBlue/processors/line/97 pipe 273,14
+e extraBlue/processors/line/98 pipe 273,15
+e extraBlue/processors/line/99 pipe 273,16
+e extraBlue/processors/line/100 pipe 273,17
+e extraBlue/processors/line/101 pipe 273,18
+e extraBlue/processors/line/102 pipe 273,19
+e extraBlue/processors/line/103 pipe 273,20
+e extraBlue/processors/line/104 pipe 273,21
+e extraBlue/processors/line/105 pipe 273,22
+e extraBlue/processors/line/106 pipe 273,23
+e extraBlue/processors/line/107 pipe 273,24
+e extraBlue/processors/line/108 pipe 273,25
+e extraBlue/processors/line/109 pipe 273,26
+e extraBlue/processors/line/110 pipe 273,27
+e extraBlue/processors/line/111 pipe 273,28
+e extraBlue/processors/line/112 pipe 273,29
+e extraBlue/processors/line/113 pipe 273,30
+e extraBlue/processors/line/114 pipe 273,31
+e extraBlue/processors/line/115 pipe 273,32
+e extraBlue/processors/line/116 pipe 273,33
+e extraBlue/processors/line/117 pipe 273,34
+e extraBlue/processors/line/118 pipe 273,35
+e extraBlue/processors/line/119 pipe 273,36
+e extraBlue/processors/line/120 pipe 273,37
+e extraBlue/processors/line/121 pipe 273,38
+e extraBlue/processors/line/122 pipe 273,39
+e extraBlue/processors/line/123 pipe 273,40
+e extraBlue/processors/line/124 pipe 273,41
+e extraBlue/processors/line/125 pipe 273,42
+e extraBlue/processors/line/126 pipe 273,43
+e extraBlue/processors/line/127 assembling-machine-2 270,14 E recipe=processing-unit
+e extraBlue/processors/line/128 pipe 272,14
+e extraBlue/processors/line/129 fast-inserter 268,14 W
+e extraBlue/processors/line/130 long-handed-inserter 268,13 W
+e extraBlue/processors/line/131 long-handed-inserter 272,15 W
+e extraBlue/processors/line/132 small-electric-pole 268,15
+e extraBlue/processors/line/133 small-electric-pole 272,13
+e extraBlue/processors/line/134 assembling-machine-2 270,17 E recipe=processing-unit
+e extraBlue/processors/line/135 pipe 272,17
+e extraBlue/processors/line/136 fast-inserter 268,17 W
+e extraBlue/processors/line/137 long-handed-inserter 268,16 W
+e extraBlue/processors/line/138 long-handed-inserter 272,18 W
+e extraBlue/processors/line/139 small-electric-pole 268,18
+e extraBlue/processors/line/140 small-electric-pole 272,16
+e extraBlue/processors/line/141 assembling-machine-2 270,20 E recipe=processing-unit
+e extraBlue/processors/line/142 pipe 272,20
+e extraBlue/processors/line/143 fast-inserter 268,20 W
+e extraBlue/processors/line/144 long-handed-inserter 268,19 W
+e extraBlue/processors/line/145 long-handed-inserter 272,21 W
+e extraBlue/processors/line/146 small-electric-pole 268,21
+e extraBlue/processors/line/147 small-electric-pole 272,19
+e extraBlue/processors/line/148 assembling-machine-2 270,23 E recipe=processing-unit
+e extraBlue/processors/line/149 pipe 272,23
+e extraBlue/processors/line/150 fast-inserter 268,23 W
+e extraBlue/processors/line/151 long-handed-inserter 268,22 W
+e extraBlue/processors/line/152 long-handed-inserter 272,24 W
+e extraBlue/processors/line/153 small-electric-pole 268,24
+e extraBlue/processors/line/154 small-electric-pole 272,22
+e extraBlue/processors/line/155 assembling-machine-2 270,26 E recipe=processing-unit
+e extraBlue/processors/line/156 pipe 272,26
+e extraBlue/processors/line/157 fast-inserter 268,26 W
+e extraBlue/processors/line/158 long-handed-inserter 268,25 W
+e extraBlue/processors/line/159 long-handed-inserter 272,27 W
+e extraBlue/processors/line/160 small-electric-pole 268,27
+e extraBlue/processors/line/161 small-electric-pole 272,25
+e extraBlue/processors/line/162 assembling-machine-2 270,29 E recipe=processing-unit
+e extraBlue/processors/line/163 pipe 272,29
+e extraBlue/processors/line/164 fast-inserter 268,29 W
+e extraBlue/processors/line/165 long-handed-inserter 268,28 W
+e extraBlue/processors/line/166 long-handed-inserter 272,30 W
+e extraBlue/processors/line/167 small-electric-pole 268,30
+e extraBlue/processors/line/168 small-electric-pole 272,28
+e extraBlue/processors/line/169 assembling-machine-2 270,32 E recipe=processing-unit
+e extraBlue/processors/line/170 pipe 272,32
+e extraBlue/processors/line/171 fast-inserter 268,32 W
+e extraBlue/processors/line/172 long-handed-inserter 268,31 W
+e extraBlue/processors/line/173 long-handed-inserter 272,33 W
+e extraBlue/processors/line/174 small-electric-pole 268,33
+e extraBlue/processors/line/175 small-electric-pole 272,31
+e extraBlue/processors/line/176 assembling-machine-2 270,35 E recipe=processing-unit
+e extraBlue/processors/line/177 pipe 272,35
+e extraBlue/processors/line/178 fast-inserter 268,35 W
+e extraBlue/processors/line/179 long-handed-inserter 268,34 W
+e extraBlue/processors/line/180 long-handed-inserter 272,36 W
+e extraBlue/processors/line/181 small-electric-pole 268,36
+e extraBlue/processors/line/182 small-electric-pole 272,34
+e extraBlue/processors/line/183 assembling-machine-2 270,38 E recipe=processing-unit
+e extraBlue/processors/line/184 pipe 272,38
+e extraBlue/processors/line/185 fast-inserter 268,38 W
+e extraBlue/processors/line/186 long-handed-inserter 268,37 W
+e extraBlue/processors/line/187 long-handed-inserter 272,39 W
+e extraBlue/processors/line/188 small-electric-pole 268,39
+e extraBlue/processors/line/189 small-electric-pole 272,37
+e extraBlue/processors/line/190 assembling-machine-2 270,41 E recipe=processing-unit
+e extraBlue/processors/line/191 pipe 272,41
+e extraBlue/processors/line/192 fast-inserter 268,41 W
+e extraBlue/processors/line/193 long-handed-inserter 268,40 W
+e extraBlue/processors/line/194 long-handed-inserter 272,42 W
+e extraBlue/processors/line/195 small-electric-pole 268,42
+e extraBlue/processors/line/196 small-electric-pole 272,40
+e extraBlue/processors/line/197 assembling-machine-2 270,57 E recipe=processing-unit
+e extraBlue/processors/line/198 pipe 272,57
+e extraBlue/processors/line/199 fast-inserter 268,57 W
+e extraBlue/processors/line/200 long-handed-inserter 268,56 W
+e extraBlue/processors/line/201 long-handed-inserter 272,58 W
+e extraBlue/processors/line/202 small-electric-pole 268,58
+e extraBlue/processors/line/203 small-electric-pole 272,56
+e extraBlue/processors/line/204 assembling-machine-2 270,60 E recipe=processing-unit
+e extraBlue/processors/line/205 pipe 272,60
+e extraBlue/processors/line/206 fast-inserter 268,60 W
+e extraBlue/processors/line/207 long-handed-inserter 268,59 W
+e extraBlue/processors/line/208 long-handed-inserter 272,61 W
+e extraBlue/processors/line/209 small-electric-pole 268,61
+e extraBlue/processors/line/210 small-electric-pole 272,59
+e extraBlue/processors/line/211 assembling-machine-2 270,63 E recipe=processing-unit
+e extraBlue/processors/line/212 pipe 272,63
+e extraBlue/processors/line/213 fast-inserter 268,63 W
+e extraBlue/processors/line/214 long-handed-inserter 268,62 W
+e extraBlue/processors/line/215 long-handed-inserter 272,64 W
+e extraBlue/processors/line/216 small-electric-pole 268,64
+e extraBlue/processors/line/217 small-electric-pole 272,62
+e extraBlue/processors/line/218 small-electric-pole 272,46
+e extraBlue/processors/line/219 small-electric-pole 272,51
+e extraBlue/processors/line/220 small-electric-pole 272,66

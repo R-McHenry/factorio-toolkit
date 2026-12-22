@@ -1,0 +1,326 @@
+fkp 3 kw_supply_shop
+inst shop module origin 132,69 rot 0 box -18,-2,9,28
+inst shop/line literal origin 132,69 rot 0
+w 0 copper shop/line/81 shop/line/82
+w 0 copper shop/line/81 shop/line/84
+w 0 copper shop/line/82 shop/line/83
+w 0 copper shop/line/82 shop/line/85
+w 0 copper shop/line/83 shop/line/270
+w 0 copper shop/line/84 shop/line/129
+w 0 copper shop/line/85 shop/line/86
+w 0 copper shop/line/87 shop/line/88
+w 0 copper shop/line/87 shop/line/89
+w 0 copper shop/line/88 shop/line/95
+w 0 copper shop/line/88 shop/line/129
+w 0 copper shop/line/89 shop/line/90
+w 0 copper shop/line/90 shop/line/91
+w 0 copper shop/line/90 shop/line/97
+w 0 copper shop/line/91 shop/line/92
+w 0 copper shop/line/92 shop/line/93
+w 0 copper shop/line/93 shop/line/94
+w 0 copper shop/line/94 shop/line/157
+w 0 copper shop/line/95 shop/line/96
+w 0 copper shop/line/97 shop/line/98
+w 0 copper shop/line/98 shop/line/99
+w 0 copper shop/line/99 shop/line/100
+w 0 copper shop/line/100 shop/line/101
+w 0 copper shop/line/101 shop/line/158
+w 0 copper shop/line/269 shop/line/270
+w 0 copper shop/line/269 shop/line/277
+w 0 copper shop/line/270 shop/line/278
+w 0 copper shop/line/277 shop/line/284
+w 0 copper shop/line/278 shop/line/285
+e shop/line/1 transport-belt 132,69 S
+e shop/line/2 splitter 131,70 S
+e shop/line/3 transport-belt 131,71 W
+e shop/line/4 transport-belt 130,71 W
+e shop/line/5 transport-belt 129,71 W
+e shop/line/6 transport-belt 128,71 W
+e shop/line/7 transport-belt 127,71 W
+e shop/line/8 transport-belt 126,71 W
+e shop/line/9 transport-belt 125,71 W
+e shop/line/10 transport-belt 124,71 W
+e shop/line/11 transport-belt 123,71 W
+e shop/line/12 transport-belt 122,71 W
+e shop/line/13 transport-belt 121,71 S
+e shop/line/14 transport-belt 121,72 S
+e shop/line/15 transport-belt 121,73 S
+e shop/line/16 transport-belt 121,74 S
+e shop/line/17 transport-belt 121,75 S
+e shop/line/18 transport-belt 121,76 S
+e shop/line/19 transport-belt 121,77 S
+e shop/line/20 transport-belt 132,71 S
+e shop/line/21 transport-belt 132,72 S
+e shop/line/22 transport-belt 132,73 S
+e shop/line/23 transport-belt 132,74 S
+e shop/line/24 transport-belt 132,75 S
+e shop/line/25 underground-belt 132,76 S ug=in
+e shop/line/26 underground-belt 132,78 S ug=out
+e shop/line/27 transport-belt 132,79 S
+e shop/line/28 transport-belt 132,80 S
+e shop/line/29 transport-belt 132,81 S
+e shop/line/30 transport-belt 132,82 S
+e shop/line/31 transport-belt 132,83 S
+e shop/line/32 transport-belt 132,84 S
+e shop/line/33 transport-belt 132,85 S
+e shop/line/34 transport-belt 132,86 S
+e shop/line/35 transport-belt 132,87 S
+e shop/line/36 transport-belt 132,88 S
+e shop/line/37 transport-belt 132,89 S
+e shop/line/38 transport-belt 119,73 E
+e shop/line/39 transport-belt 120,73
+e shop/line/40 long-handed-inserter 122,73 W
+e shop/line/41 inserter 122,77 W
+e shop/line/42 inserter 124,75
+e shop/line/43 inserter 125,75
+e shop/line/44 inserter 126,77 W
+e shop/line/45 transport-belt 127,77 E
+e shop/line/46 transport-belt 128,77 E
+e shop/line/47 transport-belt 129,77 E
+e shop/line/48 transport-belt 130,77 E
+e shop/line/49 transport-belt 131,77 E
+e shop/line/50 transport-belt 132,77 E
+e shop/line/51 long-handed-inserter 134,72 W
+e shop/line/52 inserter 138,72 W
+e shop/line/53 long-handed-inserter 134,75 W
+e shop/line/54 inserter 138,75 W
+e shop/line/55 transport-belt 139,72 S
+e shop/line/56 transport-belt 139,73 S
+e shop/line/57 transport-belt 139,74 S
+e shop/line/58 transport-belt 139,75 S
+e shop/line/59 transport-belt 139,76 S
+e shop/line/60 transport-belt 139,77 W
+e shop/line/61 transport-belt 138,77 W
+e shop/line/62 transport-belt 137,77 W
+e shop/line/63 transport-belt 136,77 W
+e shop/line/64 transport-belt 135,77 W
+e shop/line/65 transport-belt 134,77 W
+e shop/line/66 transport-belt 133,77 S
+e shop/line/67 transport-belt 133,78 S
+e shop/line/68 transport-belt 133,79 S
+e shop/line/69 transport-belt 133,80 S
+e shop/line/70 transport-belt 133,81 S
+e shop/line/71 transport-belt 133,82 S
+e shop/line/72 transport-belt 133,83 S
+e shop/line/73 transport-belt 133,84 S
+e shop/line/74 transport-belt 133,85 S
+e shop/line/75 transport-belt 133,86 S
+e shop/line/76 transport-belt 133,87 S
+e shop/line/77 transport-belt 133,88 S
+e shop/line/78 transport-belt 133,89 S
+e shop/line/79 transport-belt 133,90 S
+e shop/line/80 transport-belt 133,91 S
+e shop/line/81 small-electric-pole 122,72
+e shop/line/82 small-electric-pole 122,76
+e shop/line/83 small-electric-pole 122,79
+e shop/line/84 small-electric-pole 126,72
+e shop/line/85 small-electric-pole 126,76
+e shop/line/86 small-electric-pole 126,79
+e shop/line/87 small-electric-pole 133,73
+e shop/line/88 small-electric-pole 134,71
+e shop/line/89 small-electric-pole 134,74
+e shop/line/90 small-electric-pole 134,78
+e shop/line/91 small-electric-pole 134,81
+e shop/line/92 small-electric-pole 134,84
+e shop/line/93 small-electric-pole 134,87
+e shop/line/94 small-electric-pole 134,90
+e shop/line/95 small-electric-pole 138,71
+e shop/line/96 small-electric-pole 138,74
+e shop/line/97 small-electric-pole 138,78
+e shop/line/98 small-electric-pole 138,81
+e shop/line/99 small-electric-pole 138,84
+e shop/line/100 small-electric-pole 138,87
+e shop/line/101 small-electric-pole 138,90
+e shop/line/102 inserter 134,79 W
+e shop/line/103 long-handed-inserter 134,80 W
+e shop/line/104 inserter 138,79 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":160,"first_signal":{"name":"transport-belt","type":"item"}}'
+e shop/line/105 inserter 134,82 W
+e shop/line/106 long-handed-inserter 134,83 W
+e shop/line/107 inserter 138,82 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e shop/line/108 inserter 134,85 W
+e shop/line/109 long-handed-inserter 134,86 W
+e shop/line/110 inserter 138,85 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"inserter","type":"item"}}'
+e shop/line/111 inserter 134,88 W
+e shop/line/112 long-handed-inserter 134,89 W
+e shop/line/113 inserter 138,88 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e shop/line/114 assembling-machine-1 124,73 recipe=copper-cable
+e shop/line/115 assembling-machine-1 124,77 recipe=electronic-circuit
+e shop/line/116 assembling-machine-1 136,72 recipe=iron-gear-wheel
+e shop/line/117 assembling-machine-1 136,75 recipe=iron-gear-wheel
+e shop/line/118 assembling-machine-1 136,79 recipe=transport-belt
+e shop/line/119 storage-chest 139,79
+e shop/line/120 assembling-machine-1 136,82 recipe=electric-mining-drill
+e shop/line/121 transport-belt 139,82 S
+e shop/line/122 assembling-machine-1 136,85 recipe=inserter
+e shop/line/123 storage-chest 139,85
+e shop/line/124 assembling-machine-1 136,88 recipe=assembling-machine-1
+e shop/line/125 transport-belt 139,88
+e shop/line/126 assembling-machine-1 136,92 recipe=assembling-machine-2
+e shop/line/127 transport-belt 139,92
+e shop/line/128 inserter 131,67
+e shop/line/129 small-electric-pole 130,68
+e shop/line/130 transport-belt 131,68 S
+e shop/line/131 underground-belt 131,69 S ug=in
+e shop/line/132 underground-belt 131,72 S ug=out
+e shop/line/133 transport-belt 131,73 S
+e shop/line/134 transport-belt 131,74 S
+e shop/line/135 transport-belt 131,75 S
+e shop/line/136 underground-belt 131,76 S ug=in
+e shop/line/137 underground-belt 131,78 S ug=out
+e shop/line/138 transport-belt 131,79 S
+e shop/line/139 transport-belt 131,80 S
+e shop/line/140 transport-belt 131,81 S
+e shop/line/141 transport-belt 131,82 S
+e shop/line/142 transport-belt 131,83 S
+e shop/line/143 underground-belt 131,84 S ug=in
+e shop/line/144 underground-belt 131,86 S ug=out
+e shop/line/145 transport-belt 131,87 S
+e shop/line/146 transport-belt 131,88 S
+e shop/line/147 transport-belt 131,89 S
+e shop/line/148 transport-belt 131,90 S
+e shop/line/149 transport-belt 131,91 E
+e shop/line/150 transport-belt 132,91 S
+e shop/line/151 transport-belt 132,92 S
+e shop/line/152 transport-belt 132,93 S
+e shop/line/153 inserter 136,90 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+e shop/line/154 inserter 134,92 W
+e shop/line/155 long-handed-inserter 134,93 W
+e shop/line/156 inserter 138,92 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
+e shop/line/157 small-electric-pole 134,94
+e shop/line/158 small-electric-pole 138,94
+e shop/line/159 inserter 138,80 W
+e shop/line/160 transport-belt 139,80 E
+e shop/line/161 transport-belt 140,80 E
+e shop/line/162 transport-belt 141,80 S
+e shop/line/163 transport-belt 141,81 S
+e shop/line/164 transport-belt 141,82 S
+e shop/line/165 transport-belt 141,83 S
+e shop/line/166 transport-belt 141,84 S
+e shop/line/167 transport-belt 141,85 S
+e shop/line/168 transport-belt 141,86 S
+e shop/line/169 transport-belt 141,87 S
+e shop/line/170 transport-belt 141,88 S
+e shop/line/171 transport-belt 141,89 S
+e shop/line/172 transport-belt 141,90 S
+e shop/line/173 transport-belt 141,91 S
+e shop/line/174 transport-belt 141,92 S
+e shop/line/175 transport-belt 141,93 S
+e shop/line/176 transport-belt 141,94 S
+e shop/line/177 transport-belt 141,95 S
+e shop/line/178 transport-belt 141,96 S
+e shop/line/179 transport-belt 116,97 W
+e shop/line/180 transport-belt 117,97 W
+e shop/line/181 transport-belt 118,97 W
+e shop/line/182 transport-belt 119,97 W
+e shop/line/183 transport-belt 120,97 W
+e shop/line/184 transport-belt 121,97 W
+e shop/line/185 transport-belt 122,97 W
+e shop/line/186 transport-belt 123,97 W
+e shop/line/187 transport-belt 124,97 W
+e shop/line/188 transport-belt 125,97 W
+e shop/line/189 transport-belt 126,97 W
+e shop/line/190 transport-belt 127,97 W
+e shop/line/191 transport-belt 128,97 W
+e shop/line/192 transport-belt 129,97 W
+e shop/line/193 transport-belt 130,97 W
+e shop/line/194 transport-belt 131,97 W
+e shop/line/195 transport-belt 132,97 W
+e shop/line/196 transport-belt 133,97 W
+e shop/line/197 transport-belt 134,97 W
+e shop/line/198 transport-belt 135,97 W
+e shop/line/199 transport-belt 136,97 W
+e shop/line/200 transport-belt 137,97 W
+e shop/line/201 transport-belt 138,97 W
+e shop/line/202 transport-belt 139,97 W
+e shop/line/203 transport-belt 140,97 W
+e shop/line/204 transport-belt 141,97 W
+e shop/line/205 transport-belt 115,83
+e shop/line/206 transport-belt 115,84
+e shop/line/207 transport-belt 115,85
+e shop/line/208 transport-belt 115,86
+e shop/line/209 transport-belt 115,87
+e shop/line/210 transport-belt 115,88
+e shop/line/211 transport-belt 115,89
+e shop/line/212 transport-belt 115,90
+e shop/line/213 transport-belt 115,91
+e shop/line/214 transport-belt 115,92
+e shop/line/215 transport-belt 115,93
+e shop/line/216 transport-belt 115,94
+e shop/line/217 transport-belt 115,95
+e shop/line/218 transport-belt 115,96
+e shop/line/219 transport-belt 115,97
+e shop/line/220 transport-belt 133,92 S
+e shop/line/221 transport-belt 133,93 S
+e shop/line/222 transport-belt 133,94 S
+e shop/line/223 transport-belt 133,95 S
+e shop/line/224 transport-belt 123,96 W
+e shop/line/225 transport-belt 124,96 W
+e shop/line/226 transport-belt 125,96 W
+e shop/line/227 transport-belt 126,96 W
+e shop/line/228 transport-belt 127,96 W
+e shop/line/229 transport-belt 128,96 W
+e shop/line/230 transport-belt 129,96 W
+e shop/line/231 transport-belt 130,96 W
+e shop/line/232 transport-belt 131,96 W
+e shop/line/233 transport-belt 132,96 W
+e shop/line/234 transport-belt 133,96 W
+e shop/line/235 transport-belt 122,82
+e shop/line/236 transport-belt 122,83
+e shop/line/237 transport-belt 122,84
+e shop/line/238 transport-belt 122,85
+e shop/line/239 transport-belt 122,86
+e shop/line/240 transport-belt 122,87
+e shop/line/241 transport-belt 122,88
+e shop/line/242 transport-belt 122,89
+e shop/line/243 transport-belt 122,90
+e shop/line/244 transport-belt 122,91
+e shop/line/245 transport-belt 122,92
+e shop/line/246 transport-belt 122,93
+e shop/line/247 transport-belt 122,94
+e shop/line/248 transport-belt 122,95
+e shop/line/249 transport-belt 122,96
+e shop/line/250 transport-belt 121,78 S
+e shop/line/251 transport-belt 121,79 S
+e shop/line/252 transport-belt 121,80 S
+e shop/line/253 transport-belt 121,81 S
+e shop/line/254 transport-belt 121,82 S
+e shop/line/255 transport-belt 121,83 S
+e shop/line/256 transport-belt 121,84 S
+e shop/line/257 transport-belt 121,85 S
+e shop/line/258 transport-belt 121,86 S
+e shop/line/259 transport-belt 121,87 S
+e shop/line/260 transport-belt 121,88 S
+e shop/line/261 transport-belt 121,89 S
+e shop/line/262 transport-belt 121,90 S
+e shop/line/263 transport-belt 121,91 S
+e shop/line/268 transport-belt 114,84 S
+e shop/line/269 small-electric-pole 116,82
+e shop/line/270 small-electric-pole 120,84
+e shop/line/271 assembling-machine-1 118,87 recipe=splitter
+e shop/line/272 inserter 120,87 E
+e shop/line/273 long-handed-inserter 120,86 E
+e shop/line/274 inserter 116,87 W
+e shop/line/275 long-handed-inserter 116,88 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"splitter","type":"item"}}'
+e shop/line/276 storage-chest 114,88
+e shop/line/277 small-electric-pole 116,86
+e shop/line/278 small-electric-pole 120,88
+e shop/line/279 assembling-machine-1 118,91 recipe=underground-belt
+e shop/line/280 inserter 120,91 E
+e shop/line/281 inserter 116,91 W
+e shop/line/282 long-handed-inserter 116,92 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"underground-belt","type":"item"}}'
+e shop/line/283 transport-belt 114,92
+e shop/line/284 small-electric-pole 116,90
+e shop/line/285 small-electric-pole 120,92
+e shop/line/collector_1 transport-belt 114,85 S
+e shop/line/collector_2 transport-belt 114,86 S
+e shop/line/collector_3 inserter 114,87
+e shop/line/collector_4 inserter 114,89 S
+e shop/line/collector_5 transport-belt 114,90
+e shop/line/collector_6 transport-belt 114,91
+e shop/line/collector_9 transport-belt 139,83 S
+e shop/line/collector_10 inserter 139,84
+e shop/line/collector_11 inserter 139,86 S
+e shop/line/collector_12 transport-belt 139,87
+e shop/line/collector_14 transport-belt 139,89
+e shop/line/collector_15 transport-belt 139,90
+e shop/line/collector_16 transport-belt 139,91

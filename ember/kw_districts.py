@@ -2,7 +2,8 @@
 
 kilnway.plan is the reference list of tested component files and cross-links.
 Only the component placements and power links come from it. The new campaign's
-orders live in kilnway-open.plan and the robots can work on all districts.
+orders live in kilnway-open.plan. Product availability and construction
+backlogs open the next branches independently.
 """
 from kw_shopreach import REACH
 from pathlib import Path
@@ -51,7 +52,7 @@ def furnace_readings():
     cat=Catalog.load()
     result={}
     used=set()
-    plan=Path('kilnway.plan').read_text()
+    plan=Path('kilnway.plan').read_text(encoding='utf8')
     for stem,i,j,tail in re.findall(r'^  \w+: paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)(.*)$',plan,re.M):
         if 'on platform' in tail:continue
         l=layout(stem)
@@ -90,7 +91,7 @@ def directives(src):
     return stamps,ties,keep
 
 def compile_zones(save=False):
-    src=Path('kilnway.plan').read_text()
+    src=Path('kilnway.plan').read_text(encoding='utf8')
     stamps,ties,blocks=directives(src)
     cat=Catalog.load()
     which={}
@@ -100,7 +101,9 @@ def compile_zones(save=False):
     count=Counter()
     for zone,part in ZONES.items():
         group='plant'+zone[0].upper()+zone[1:]
-        name='kw_district_'+zone.lower()
+        # Keep the older compiled districts usable while an earlier field runs.
+        changed=EXTRACT.intersection(part.split())
+        name=('kw_supply_' if changed else 'kw_district_')+zone.lower()
         insts={t:InstRec(t,'module',stamps[t][1],stamps[t][2],0) for t in part.split() if t not in INDIVIDUAL}
         out=Layout(name,Node(name),insts=insts)
         for t in part.split():
@@ -153,44 +156,112 @@ def compile_zones(save=False):
     for group,out in packs.items():
         out=replace(out,wires=out.wires+tuple(links[group]))
         path=out.name+'.fkp'
-        if save or (group=='plantEastIron' and '--outpost' in sys.argv):write_layout(out,path)
+        if (save and (out.name.startswith('kw_supply_') or not Path(path).exists())) or (group=='plantEastIron' and '--outpost' in sys.argv):
+            write_layout(out,path)
         from fk.layout.text import dumps
         # FK also connects adjacent power networks across module boundaries.
         placed=read_layout(path)
         wanted,actual=map(lambda s:Counter(s.splitlines()),(dumps(out),dumps(placed)))
         assert not wanted-actual and all(l.startswith('w 0 copper ')for l in actual-wanted),path
         packs[group]=placed
+    # Split the lab press from the general construction workshop. Its three
+    # arms and machine follow the laboratory line. The bus and poles stay.
+    from fk.layout.text import dumps
+    early=layout(stamps['shop'][0])
+    late=layout(stamps['labLine'][0])
+    ids={k for k,e in early.entities.items() if early.xy(e) in {(118,83),(116,83),(116,84),(120,82)}}
+    assert len(ids)==4 and not any(w.a in ids or w.b in ids for w in early.wires)
+    assert all(stamps[tag][1:]==(0,0) for tag in ('shop','labLine'))
+    assert early.insts.keys().isdisjoint(late.insts)
+    late=replace(late,insts={**late.insts,**early.insts})
+    lab=[late.entity(k,e.name,*early.xy(e),early.dir(e),e.attrs)
+         for k,e in early.entities.items() if k in ids]
+    for tag,body in [('shop',early.with_entities(remove=ids)),('labLine',late.with_entities(add=lab))]:
+        name='kw_supply_'+tag.lower()
+        out=replace(body,name=name)
+        path=name+'.fkp'
+        if save:write_layout(out,path)
+        wanted,actual=map(lambda s:Counter(s.splitlines()),(dumps(out),dumps(read_layout(path))))
+        assert not wanted-actual and all(row.startswith('w 0 copper ') for row in actual-wanted),path
+        stamps[tag]=(name,0,0)
+    count['works']-=4
+    count['utilities']+=4
     print(sum(count.values()),'placements in',len(stamps),'modules,',len(packs),'districts,',len(external),'external links')
     print(dict(count))
     return stamps,packs,which,external,blocks
 
-# Compile one list per supply group. A cross-district copper wire belongs with
-# the later of its two endpoints, including when a module moves between groups.
-# "made" covers the force's entire history. The starting factory has made
-# 3,574 belts, so the two new runs of 1,650 and 3,000 end at 5,224 and 6,574.
-SCOUT = ('Spider construction on the eastern ore line', 'at 95m50s\n  when arrived kit-spider or time >= 96m30s', 'plantEastIron east2')
+# Each order contains only machines that can work together at this point.
+# The full bill stays in the plan. There is no catch-all or time override for
+# the campus, heavy works, research, late mall, isotope works or flight.
+SCOUT = ('Spider crew and eastern iron', 'at 95m50s\n  when arrived kit-spider or time >= 96m30s', 'plantEastIron east2')
 FACTORY = [
     ('Construction supplies', 'at 96m\n  when done scoutHome and (built westQuarry or made roboport >= 2 or time >= 112m)', 'plantWorks'),
     ('Eastern iron and bus relay', 'at 99m\n  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or built westBooster or time >= 114m)',
      'busPort coal steelrow mill cuMill oreline'),
-    ('Power, lab feed and main workshop', 'when done mill and ((built westMix and built armSpan and made transport-belt >= 5224) or time >= 121m)',
-     'shop plantUtilities labLine'),
-    ('Circuits, engines and the second mill', 'when done plantUtilities and ((made roboport >= 5 and made transport-belt >= 6074) or time >= 126m)',
-     'plantIndustry refineryshop motorsLine motorReturn blueBay secondMill'),
-    # Six original ports and seven new ones. Reserve the only reachable links
-    # to the shop and eastern iron before asking for outlying port construction.
-    ('Northern copper and service ports', 'when done secondMill and (stands roboport >= 13 or time >= 132m)',
-     'plantCopper northClaim plantService bluePort'),
-    ('Full bus and outlying districts', 'when done secondMill and done bluePort and ((made roboport >= 10 and made transport-belt >= 6574) or time >= 135m)', '*'),
+    ('Belts, inserters, drills and assemblers', 'when done mill and stands roboport >= 9 and made transport-belt >= 5224',
+     'shop plantUtilities'),
+    ('Second iron line and construction yard', 'when done shop and stands roboport >= 11 and made transport-belt >= 6074 and ghosts transport-belt <= 1050',
+     'secondMill plantBulk steelPort minePort'),
+    ('Northern copper and smelting', 'when done secondMill and stands roboport >= 13 and research advanced-material-processing and ghosts transport-belt <= 950',
+     'plantCopper northClaim extraCu extraCopperMill'),
+    ('Green circuits, engines and oil equipment', 'when done plantCopper and made assembling-machine-2 >= 50 and ghosts assembling-machine-1 <= 18 and ghosts transport-belt <= 850',
+     'plantIndustry refineryshop motorsLine motorReturn shopPort'),
 ]
-WAVES = [SCOUT, *FACTORY]
+# A short independent wave for each usable product, with its own trigger.
+# Waiting for a particular technology never stalls another branch.
+LATER = [
+    ('Oil, plastic and sulfur', 'done plantIndustry and stands roboport >= 16 and ghosts transport-belt <= 800',
+     'plantService wellPorts plantOil chemLane gasBridge plastic bluePort'),
+    ('Boiler field', 'done plantIndustry and stands roboport >= 18 and ghosts pipe <= 160', 'steamWater boilerFuel steamOne steamTwo'),
+    ('Chemical science and labs', 'done plantOil and done westResearch and ghosts assembling-machine-2 <= 26',
+     'blueBay labLine'),
+    ('Brick and stone works', 'done plantIndustry and research advanced-material-processing and stands roboport >= 18 and ghosts transport-belt <= 700',
+     'plantBrick plantStone masonPost5'),
+    ('Eastern smelting and mines', 'done plantIndustry and research land-mine and made land-mine >= 76 and stands roboport >= 20 and ghosts transport-belt <= 850',
+     'northTip plantHeavy frontGap frontTip highIronReach'),
+    ('Circuit banks', 'done plantOil and stands roboport >= 20 and ghosts transport-belt <= 700 and ghosts assembling-machine-2 <= 30',
+     'westBoards eastBoards resinEast redWorks launchSpine'),
+    ('Robots and batteries', 'done bluePort and research logistic-robotics and ghosts assembling-machine-2 <= 35', 'plantCampus'),
+    ('Extended laboratory', 'done blueBay and done plantCampus and flow chemical-science-pack >= 12/min and ghosts transport-belt <= 600',
+     'facultyFeed facultyPort pairedPacks faculty'),
+    ('Uranium supply', 'done plantOil and research uranium-mining', 'plantNuclear'),
+    ('Processing units', 'done launchSpine and research processing-unit and ghosts assembling-machine-2 <= 40', 'plantAdvanced processors extraRed'),
+    ('Mall feeders', 'done launchSpine and research railway and research advanced-material-processing and ghosts transport-belt <= 600 and ghosts underground-belt <= 120',
+     'plateFeeds plantMall midFluidHandling'),
+    ('Modules', 'done plantAdvanced and research productivity-module', 'productivityBank violetSupply'),
+    ('Light structures', 'done plantAdvanced and research low-density-structure', 'structures alloyCopper alloyRoutes alloy'),
+    ('Rocket fuel', 'done plantOil and research rocket-fuel', 'propellant'),
+    ('Production science', 'done violetSupply and research production-science-pack and research advanced-material-processing-2 and research railway', 'violet'),
+    ('Utility science', 'done structures and done plantCampus and research utility-science-pack', 'goldSupply gold'),
+    ('Silo and launch supplies', 'done plantMall and done plantAdvanced and research rocket-silo and research concrete',
+     'midRocketSilo midStarter midLandingPad midFoundations dockBins plantFlight'),
+    ('Orbital construction', 'done plantFlight and research space-platform', 'midSpacePlatform'),
+    ('Interplanetary engines', 'done midSpacePlatform and research space-platform-thruster', 'midSpacePlatformThruster'),
+]
+# These small recipe cells share the mall's feeders but need different unlocks.
+MALL_TECH = {
+    'midAdvancedMaterialProcessing2':'advanced-material-processing-2',
+    'midEffectTransmission':'effect-transmission',
+    'midElectricEnergyAccumulators':'electric-energy-accumulators',
+    'midElectricEnergyDistribution1':'electric-energy-distribution-1',
+    'midElectricEnergyDistribution2':'electric-energy-distribution-2',
+    'midGunTurret':'gun-turret','midLamp':'lamp','midLogisticRobotics':'logistic-robotics',
+    'midLogisticSystem':'logistic-system','midNuclearPower':'nuclear-power',
+    'midRadar':'radar','midRepairPack':'repair-pack','midSolarEnergy':'solar-energy',
+    'midUraniumProcessing':'uranium-processing',
+}
+WAVES = [SCOUT, *FACTORY] + [(name,'when '+gate,tags) for name,gate,tags in LATER]
+WAVES += [('Mall · '+tech,'when done plantMall and research '+tech,tag) for tag,tech in MALL_TECH.items()]
+# Reuse original modules where a district spans multiple releases.
+EXTRACT={tag for _,_,tags in WAVES for tag in tags.split() if not tag.startswith('plant')}-INDIVIDUAL
+INDIVIDUAL.update(EXTRACT)
 BEGIN='# Begin district orders'
 END='# End district orders'
 
 @lru_cache(None)
 def ordered_sites():
     """Actual order by site, including partial transfers between districts."""
-    section=Path('kilnway-open.plan').read_text().split(BEGIN)[1].split(END)[0]
+    section=Path('kilnway-open.plan').read_text(encoding='utf8').split(BEGIN)[1].split(END)[0]
     orders={}
     for label,stem,i,j in re.findall(r'^  (\w+): paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)',section,re.M):
         stamp=layout(stem)
@@ -209,7 +280,7 @@ def release(compiled):
     poles={}
     for ix,(caption,gate,labels) in enumerate(WAVES):
         lines=['# '+caption, '[', '  '+gate]
-        for t in (remaining[:] if labels=='*' else labels.split()):
+        for t in labels.split():
             remaining.remove(t)
             if t in packs:
                 l=packs[t]
@@ -221,18 +292,26 @@ def release(compiled):
             for e in l.entities.values():
                 if e.name.endswith('electric-pole') or e.name=='substation':
                     a,b=l.xy(e)
-                    poles[a+x,b+y]=ix
+                    poles[a+x,b+y]=(ix,t)
         parts.append(lines)
     assert not remaining
+    joins=defaultdict(list)
     for line in external:
         ends=re.findall(r'@(-?\d+),(-?\d+)',line)
         # The arm shop and module shop have independent research requirements.
         # Their three ties stay next to the named completion checks in the plan.
         if any((int(x),int(y)) in {(103,64),(255,80),(258,75)} for x,y in ends):
             continue
-        ix=max(poles.get((int(x),int(y)),0) for x,y in ends)
-        parts[ix].append('  '+line)
-    # Readiness events are independent, so a jump in output can release both.
+        endpoints=sorted({poles[int(x),int(y)] for x,y in ends if (int(x),int(y)) in poles})
+        if len({ix for ix,t in endpoints})>1:
+            # Independent gates need the actual endpoints, even when a side
+            # branch unlocks before an earlier group in the source file.
+            joins[tuple(t for ix,t in endpoints)].append('  '+line)
+        else:
+            ix=endpoints[0][0] if endpoints else 0
+            parts[ix].append('  '+line)
+    for tags,links in joins.items():
+        parts.append(['[','  when '+' and '.join('done '+t for t in tags),*links])
     return '\n'.join([BEGIN]+[line for lines in parts for line in lines+[']']]+[END])
 
 def check_early_power(plan):
@@ -306,52 +385,74 @@ def check_priority():
         gate,n=parse_cond(tokens)
         assert n==len(tokens)
         gates.append(gate)
-    start=3574
-    def ready(group,minute,belts=0,ports=0,built=(),previous=True,furnaces=0,standing=6):
-        required=('scoutHome', 'plantWorks', 'mill', 'plantUtilities', 'secondMill', 'secondMill bluePort')
+    def ready(group,minute=300,belts=0,ports=0,built=(),previous=True,furnaces=0,standing=6,ghosts=0,am2=22,amGhosts=0,tech=()):
+        required=('scoutHome','plantWorks','mill','shop','secondMill','plantCopper')
         look=Look(tick=minute*3600,
-                  made={'transport-belt':start+belts,'roboport':ports,'stone-furnace':47+furnaces},
-                  stands={'roboport':standing},built=frozenset(built),
-                  done=frozenset(required[group].split() if previous else []))
+                  made={'transport-belt':3574+belts,'roboport':ports,'stone-furnace':47+furnaces,'assembling-machine-2':am2},
+                  ghosts={'transport-belt':ghosts,'assembling-machine-1':amGhosts},
+                  stands={'roboport':standing},built=frozenset(built),researched=frozenset(tech),
+                  done=frozenset([required[group]] if previous else []))
         return holds(gates[group],look)[0]
-    assert FACTORY[0][1].startswith('at 96m') and FACTORY[0][2]=='plantWorks'
-    # (88,97) is useful to the belt upgrade lines. The first east port and bus
-    # relay already cover all of the early workshop and lab feed between them.
-    assert not any("shopPort" in row[2].split() for row in WAVES[:-1])
-    # Keep the first new port on the western pit even when steel arrives after 102m.
-    assert not ready(0,107,ports=1)
-    assert not ready(0,99,ports=2,previous=False) and not ready(0,112,previous=False)
     assert ready(0,96,ports=2) and ready(0,96,built=['westQuarry']) and not ready(0,110,ports=1) and ready(0,112)
-    # The 90-minute factory has made 47 furnaces. Deliver enough for the
-    # western rows and a third relay before competing for ore infrastructure.
-    assert not ready(1,108,ports=3,furnaces=78)
-    assert not ready(1,108,ports=2,furnaces=78,built=['westQuarry'])
-    assert not ready(1,108,ports=3,furnaces=77,built=['westQuarry'])
-    assert ready(1,108,ports=3,furnaces=78,built=['westQuarry'])
-    assert not ready(1,109,ports=2) and ready(1,109,built=['westBooster'])
+    assert ready(1,108,ports=3,furnaces=78,built=['westQuarry']) and not ready(1,108,ports=3,furnaces=77,built=['westQuarry'])
     assert ready(1,114) and not ready(1,114,previous=False)
-    shops=['westMix','armSpan']
-    assert not ready(2,120,1649,built=shops) and ready(2,120,1650,built=shops)
-    assert not any(ready(2,120,3000,built=[s]) for s in shops)
-    assert ready(2,121) and not ready(2,121,previous=False)
-    assert not ready(4,131,ports=7,standing=12)
-    assert ready(4,132,ports=6,standing=12) and not ready(4,132,previous=False)
-    assert ready(4,120,ports=7,standing=13)
-    assert not ready(4,150,standing=13,previous=False)
-    for wave,limit,belt,ports in ((3,126,2500,5),(5,135,3000,10)):
-        assert not ready(wave,limit-1,belt-1,ports)
-        assert not ready(wave,limit-1,belt,ports-1)
-        assert ready(wave,limit-1,belt,ports)
-        assert not ready(wave,limit,belt,ports,previous=False)
-        assert ready(wave,limit)
-    print('District releases checked at the 90-minute baseline, production thresholds and time limits.')
+    assert ready(2,belts=1650,standing=9) and not ready(2,belts=1649,standing=9)
+    assert ready(3,belts=2500,standing=11,ghosts=1050) and not ready(3,belts=2500,standing=11,ghosts=1051)
+    assert ready(4,standing=13,tech=['advanced-material-processing']) and not ready(4,standing=13)
+    assert ready(5,standing=13,am2=50,amGhosts=18) and not ready(5,standing=13,am2=50,amGhosts=19)
+    assert all(not ready(i) for i in range(2,len(gates)))
+    assert all('*' not in tags and 'time ' not in gate for _,gate,tags in WAVES[3:])
+    assert all('plantAdvanced' not in tags and 'plantMall' not in tags and 'blueBay' not in tags for _,_,tags in WAVES[:7])
+    print('Construction backlog gates checked. Late branches have no clock fallback.')
+
+
+def check_releases(compiled):
+    """Check every assigned district recipe against the actual opening and FK gates."""
+    from kw_window import read
+    from fk.planner.conditions import parse_cond
+    import json
+    stamps,packs,_,_,_=compiled
+    starting=set(read('kw_foundry155')[90*3600]['research'][2])
+    tech=json.loads(Path('../fk/facts/data/research.json').read_bytes())['technologies']
+    unlocks=defaultdict(set)
+    for name,data in tech.items():
+        for item in data.get('unlocks',[]):unlocks[item].add(name)
+    ready={}
+    first=0
+    for i,(name,spec,labels) in enumerate(WAVES):
+        tests=spec.split('when ')[1].replace('(',' ( ').replace(')',' ) ').split()
+        _,n=parse_cond(tests)
+        assert n==len(tests),(name,tests[n:])
+        # Each later district has a conjunction of positive tests. The only
+        # alternatives belong to the initial placement of ore infrastructure.
+        if i>=3:assert 'or' not in tests and 'time' not in tests
+        known=starting.copy()
+        if 'or' not in tests:
+            for tag in re.findall(r'done (\w+)',spec):
+                if tag=='westResearch':continue
+                assert tag in ready,(name,tag)
+                known.update(ready[tag])
+            known.update(re.findall(r'research ([\w-]+)',spec))
+        for label in labels.split():
+            assert label not in ready
+            ready[label]=known
+            site=packs[label] if label in packs else layout(stamps[label][0])
+            if i<7:first+=len(site.entities)
+            for e in site.entities.values():
+                recipe=dict(e.attrs).get('recipe')
+                if not recipe:continue
+                assert not unlocks[recipe] or known & unlocks[recipe],(name,label,recipe,unlocks[recipe])
+                if i<7:
+                    assert recipe!='lab' and not recipe.endswith('-science-pack'),(label,recipe)
+                    assert not unlocks[recipe] or starting & unlocks[recipe],(label,recipe)
+    print(first,'construction placements across the first seven orders. All district recipe unlocks checked.')
 
 
 def check_backbone(compiled):
     """Check what the robots can actually reach before the northern branch."""
     stamps,packs,_,_,_=compiled
     sites=defaultdict(set)
-    for _,_,wave in WAVES[:5]:
+    for _,_,wave in WAVES[:4]:
         for tag in wave.split():
             l,x,y=(packs[tag],0,0) if tag in packs else (layout(stamps[tag][0]),*stamps[tag][1:])
             for k,e in l.entities.items():
@@ -362,7 +463,7 @@ def check_backbone(compiled):
     assert ports==set(chain[1:]),ports
     def gap(a,b):return max(abs(a[0]-b[0]),abs(a[1]-b[1]))
     assert all(gap(a,b)<=50 for a,b in zip(chain,chain[1:]))
-    assert len(sites['shop'])==298
+    assert len(sites['shop'])==294
     for target in sites['shop']:
         assert min(gap(target,q) for q in chain[1:3]) <= (25 if 'chest' in target[2] else 55),target
     extension=layout(stamps['bus'][0])
@@ -371,7 +472,7 @@ def check_backbone(compiled):
         x,y=extension.xy(e)
         target=(x+stamps['bus'][1],y+stamps['bus'][2],e.name)
         assert target in sites['plantUtilities'] and min(gap(target,q) for q in chain[1:3])<=55,target
-    print('The arm and bus relays cover all 298 shop positions and 94 bus connections.')
+    print('The arm and bus relays cover all 294 shop positions and 94 bus connections.')
 
 
 def check_supply(plan):
@@ -456,13 +557,14 @@ def verify():
     """Expand campaign orders against the reference and verify field ties."""
     compiled=compile_zones('--build' in sys.argv)
     stamps,packs,which,external,blocks=compiled
-    source=Path('kilnway.plan').read_text()
-    current=Path('kilnway-open.plan').read_text()
+    source=Path('kilnway.plan').read_text(encoding='utf8')
+    current=Path('kilnway-open.plan').read_text(encoding='utf8')
     block=release(compiled)
     if '--orders' in sys.argv:
         print(block)
         return
     check_priority()
+    check_releases(compiled)
     check_backbone(compiled)
     from kw_outrider import west_stops
     west_stops(current)

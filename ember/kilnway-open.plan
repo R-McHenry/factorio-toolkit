@@ -1,5 +1,5 @@
 from steady50_ninety
-# Kilnway. Deploy the works, then let the network build wherever it can.
+# Kilnway. Grow the construction shops first. Open the next consumers on output and unlocks.
 # Each district contains named FK modules. Independent stamps provide precise
 # completion signals for the few steps that touch standing machinery.
 # Load a mobile construction crew at the original parking spot.
@@ -149,7 +149,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 # Release extra steel, machine assembly and frame feeders together once
 # iron is connected or the starter has made 1200 belts and 260 inserters.
 # Begin district orders
-# Spider construction on the eastern ore line
+# Spider crew and eastern iron
 [
   at 95m50s
   when arrived kit-spider or time >= 96m30s
@@ -174,8 +174,6 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   plantWorks: paste kw_district_works.fkp @0,0 ghosts strict
   wire @42,44 medium-electric-pole @48,44 small-electric-pole copper
   wire @77,7 small-electric-pole @77,13 small-electric-pole copper
-  wire @127,21 small-electric-pole @130,27 small-electric-pole copper
-  wire @127,21 small-electric-pole @133,21 small-electric-pole copper
   wire @45,51 medium-electric-pole @43,56 small-electric-pole copper
 ]
 # Eastern iron and bus relay
@@ -188,139 +186,482 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   mill: paste kw_firstmill_front.fkp @0,0 ghosts strict
   cuMill: paste kw_headwater_mill.fkp @0,0 ghosts strict
   oreline: paste kilnway_intake.fkp @0,0 ghosts strict
-  wire @48,44 small-electric-pole @48,39 small-electric-pole copper
   wire @48,39 small-electric-pole @48,33 small-electric-pole copper
   wire @48,33 small-electric-pole @52,28 small-electric-pole copper
-  wire @121,21 small-electric-pole @123,27 small-electric-pole copper
-  wire @94,42 small-electric-pole @98,42 small-electric-pole copper
   wire @98,42 small-electric-pole @101,42 small-electric-pole copper
-  wire @123,57 small-electric-pole @122,62 small-electric-pole copper
 ]
-# Power, lab feed and main workshop
+# Belts, inserters, drills and assemblers
 [
-  when done mill and ((built westMix and built armSpan and made transport-belt >= 5224) or time >= 121m)
-  shop: paste kw_stores_shop.fkp @0,0 ghosts strict
-  plantUtilities: paste kw_district_utilities.fkp @0,0 ghosts strict
-  labLine: paste kw_techfeed_return.fkp @0,0 ghosts strict
-  wire @122,67 small-electric-pole @122,72 small-electric-pole copper
-  wire @134,67 small-electric-pole @134,71 small-electric-pole copper
-  wire @126,79 small-electric-pole @127,85 small-electric-pole copper
-  wire @3,64 medium-electric-pole @3,60 small-electric-pole copper
-  wire @12,38 medium-electric-pole @12,41 small-electric-pole copper
-  wire @87,62 small-electric-pole @89,61 small-electric-pole copper
-  wire @45,51 medium-electric-pole @40,56 small-electric-pole copper
-  wire @42,44 medium-electric-pole @40,47 small-electric-pole copper
-  wire @42,44 medium-electric-pole @45,39 small-electric-pole copper
-  wire @60,44 small-electric-pole @62,48 small-electric-pole copper
+  when done mill and stands roboport >= 9 and made transport-belt >= 5224
+  shop: paste kw_supply_shop.fkp @0,0 ghosts strict
+  plantUtilities: paste kw_supply_utilities.fkp @0,0 ghosts strict
 ]
-# Circuits, engines and the second mill
+# Second iron line and construction yard
 [
-  when done plantUtilities and ((made roboport >= 5 and made transport-belt >= 6074) or time >= 126m)
-  plantIndustry: paste kw_district_industry.fkp @0,0 ghosts strict
+  when done shop and stands roboport >= 11 and made transport-belt >= 6074 and ghosts transport-belt <= 1050
+  secondMill: paste kw_yard_mill.fkp @0,0 ghosts strict
+  plantBulk: paste kw_supply_bulk.fkp @0,0 ghosts strict
+  steelPort: paste kw_port.fkp @175,88 ghosts strict
+  minePort: paste kw_port.fkp @270,-22 ghosts strict
+]
+# Northern copper and smelting
+[
+  when done secondMill and stands roboport >= 13 and research advanced-material-processing and ghosts transport-belt <= 950
+  plantCopper: paste kw_district_copper.fkp @0,0 ghosts strict
+  northClaim: paste kw_sortie_point.fkp @0,0 ghosts strict
+  extraCu: paste kw_ridge_north.fkp @0,0 ghosts strict
+  extraCopperMill: paste kw_ridge_mill.fkp @0,0 ghosts strict
+  wire @25,-29 small-electric-pole @25,-35 small-electric-pole copper
+  wire @19,-213 small-electric-pole @15,-217 small-electric-pole copper
+  wire @15,-217 small-electric-pole @19,-221 small-electric-pole copper
+  wire @19,-221 small-electric-pole @25,-221 small-electric-pole copper
+  wire @25,-221 small-electric-pole @31,-221 small-electric-pole copper
+  wire @101,46 small-electric-pole @104,46 small-electric-pole copper
+  wire @104,46 small-electric-pole @106,46 small-electric-pole copper
+  wire @106,46 small-electric-pole @109,46 small-electric-pole copper
+  wire @101,46 small-electric-pole @101,52 small-electric-pole copper
+  wire @101,52 small-electric-pole @104,52 small-electric-pole copper
+  wire @104,52 small-electric-pole @106,52 small-electric-pole copper
+  wire @106,52 small-electric-pole @109,52 small-electric-pole copper
+  wire @101,52 small-electric-pole @101,56 small-electric-pole copper
+  wire @101,56 small-electric-pole @104,56 small-electric-pole copper
+  wire @104,56 small-electric-pole @106,56 small-electric-pole copper
+  wire @106,56 small-electric-pole @109,56 small-electric-pole copper
+  wire @25,-201 small-electric-pole @31,-198 small-electric-pole copper
+]
+# Green circuits, engines and oil equipment
+[
+  when done plantCopper and made assembling-machine-2 >= 50 and ghosts assembling-machine-1 <= 18 and ghosts transport-belt <= 850
+  plantIndustry: paste kw_supply_industry.fkp @0,0 ghosts strict
   refineryshop: paste kw_stores_oil.fkp @0,0 ghosts strict
   motorsLine: paste sb_engines.fkp @0,0 ghosts strict
   motorReturn: paste sb_motor_return.fkp @0,0 ghosts strict
-  blueBay: paste sb_science.fkp @0,0 ghosts strict
-  secondMill: paste kw_yard_mill.fkp @0,0 ghosts strict
-  wire @146,67 small-electric-pole @145,72 small-electric-pole copper
-  wire @187,67 small-electric-pole @187,70 small-electric-pole copper
-  wire @162,67 small-electric-pole @161,70 small-electric-pole copper
-  wire @191,67 small-electric-pole @197,67 small-electric-pole copper
-  wire @212,67 small-electric-pole @216,69 small-electric-pole copper
-  wire @94,98 small-electric-pole @96,97 small-electric-pole copper
-  wire @123,39 small-electric-pole @129,38 small-electric-pole copper
-]
-# Northern copper and service ports
-[
-  when done secondMill and (stands roboport >= 13 or time >= 132m)
-  plantCopper: paste kw_district_copper.fkp @0,0 ghosts strict
-  northClaim: paste kw_sortie_point.fkp @0,0 ghosts strict
-  plantService: paste kw_district_service.fkp @0,0 ghosts strict
-  bluePort: paste sb_blueport.fkp @0,0 ghosts strict
-  wire @25,-29 small-electric-pole @25,-35 small-electric-pole copper
-  wire @208,67 small-electric-pole @208,71 small-electric-pole copper
-  wire @25,-201 small-electric-pole @31,-198 small-electric-pole copper
-]
-# Full bus and outlying districts
-[
-  when done secondMill and done bluePort and ((made roboport >= 10 and made transport-belt >= 6574) or time >= 135m)
   shopPort: paste kw_port.fkp @88,97 ghosts strict
-  minePort: paste kw_port.fkp @270,-22 ghosts strict
+]
+# Oil, plastic and sulfur
+[
+  when done plantIndustry and stands roboport >= 16 and ghosts transport-belt <= 800
+  plantService: paste kw_supply_service.fkp @0,0 ghosts strict
   wellPorts: paste kw_port.fkp @174,229 ghosts strict
   plantOil: paste kw_district_oil.fkp @0,0 ghosts strict
-  plantBulk: paste kw_district_bulk.fkp @0,0 ghosts strict
-  plantMall: paste kw_district_mall.fkp @0,0 ghosts strict
-  midFluidHandling: paste sb_mid_fluid_handling.fkp @0,0 ghosts strict
-  midRocketSilo: paste kw_flightready_silo.fkp @0,0 ghosts strict
-  midStarter: paste kw_flightready_starter.fkp @0,0 ghosts strict
-  midLandingPad: paste kw_flightready_pad.fkp @0,0 ghosts strict
-  midFoundations: paste kw_flightready_foundations.fkp @0,0 ghosts strict
-  midSpacePlatformThruster: paste sb_mid_space_platform_thruster.fkp @0,0 ghosts strict
-  midSpacePlatform: paste sb_mid_space_platform.fkp @0,0 ghosts strict
-  plantCampus: paste kw_district_campus.fkp @0,0 ghosts strict
+  chemLane: paste kw_petrol_lane.fkp @0,0 ghosts strict
+  gasBridge: paste kw_petrol_link.fkp @0,0 ghosts strict
+  plastic: paste kw_poly.fkp @0,0 ghosts strict
+  bluePort: paste sb_blueport.fkp @0,0 ghosts strict
+]
+# Boiler field
+[
+  when done plantIndustry and stands roboport >= 18 and ghosts pipe <= 160
+  steamWater: paste kw_generation_line.fkp @0,0 ghosts strict
+  boilerFuel: paste kw_generation_fuel.fkp @0,0 ghosts strict
+  steamOne: paste kw_generation_first.fkp @0,0 ghosts strict
+  steamTwo: paste kw_generation_second.fkp @0,0 ghosts strict
+  wire @45,51 medium-electric-pole @40,56 small-electric-pole copper
+  wire @42,44 medium-electric-pole @40,47 small-electric-pole copper
+  wire @42,44 medium-electric-pole @45,39 small-electric-pole copper
+  wire @46,69 small-electric-pole @45,75 small-electric-pole copper
+  wire @46,81 small-electric-pole @46,87 small-electric-pole copper
+]
+# Chemical science and labs
+[
+  when done plantOil and done westResearch and ghosts assembling-machine-2 <= 26
+  blueBay: paste sb_science.fkp @0,0 ghosts strict
+  labLine: paste kw_supply_labline.fkp @0,0 ghosts strict
+  wire @3,64 medium-electric-pole @3,60 small-electric-pole copper
+  wire @12,38 medium-electric-pole @12,41 small-electric-pole copper
+]
+# Brick and stone works
+[
+  when done plantIndustry and research advanced-material-processing and stands roboport >= 18 and ghosts transport-belt <= 700
   plantBrick: paste kw_district_brick.fkp @0,0 ghosts strict
-  plantAdvanced: paste kw_district_advanced.fkp @0,0 ghosts strict
-  goldSupply: paste kw_goldfeed.fkp @0,0 ghosts strict
-  processors: paste kw_processors.fkp @0,0 ghosts strict
-  plantNuclear: paste kw_district_nuclear.fkp @0,0 ghosts strict
+  plantStone: paste kw_district_stone.fkp @0,0 ghosts strict
+  masonPost5: paste kw_masonry_post5.fkp @0,0 ghosts strict
+  wire @-177,-177 small-electric-pole @-184,-177 small-electric-pole copper
+  wire @-226,-191 small-electric-pole @-226,-197 small-electric-pole copper
+  wire @73,-13 small-electric-pole @75,-15 small-electric-pole copper
+]
+# Eastern smelting and mines
+[
+  when done plantIndustry and research land-mine and made land-mine >= 76 and stands roboport >= 20 and ghosts transport-belt <= 850
+  northTip: paste kw_sortie_tip.fkp @0,0 ghosts strict
   plantHeavy: paste kw_district_heavy.fkp @0,0 ghosts strict
   frontGap: paste kw_frontier_gap.fkp @0,0 ghosts strict
   frontTip: paste kw_frontier_tip.fkp @0,0 ghosts strict
   highIronReach: paste kw_highiron_reach.fkp @0,0 ghosts strict
-  dockBins: paste kw_flightpath_docks.fkp @0,0 ghosts strict
-  plantFlight: paste kw_district_flight.fkp @0,0 ghosts strict
-  plantStone: paste kw_district_stone.fkp @0,0 ghosts strict
-  masonPost5: paste kw_masonry_post5.fkp @0,0 ghosts strict
-  northTip: paste kw_sortie_tip.fkp @0,0 ghosts strict
-  wire @19,-213 small-electric-pole @15,-217 small-electric-pole copper
-  wire @101,44 small-electric-pole @101,46 small-electric-pole copper
-  wire @171,229 small-electric-pole @170,236 small-electric-pole copper
-  wire @143,99 small-electric-pole @143,104 small-electric-pole copper
-  wire @273,-43 small-electric-pole @279,-43 small-electric-pole copper
-  wire @300,-49 small-electric-pole @305,-49 small-electric-pole copper
-  wire @145,21 small-electric-pole @144,25 small-electric-pole copper
-  wire @175,21 small-electric-pole @179,25 small-electric-pole copper
-  wire @228,71 small-electric-pole @232,71 small-electric-pole copper
-  wire @238,67 small-electric-pole @237,72 small-electric-pole copper
-  wire @244,67 small-electric-pole @241,70 small-electric-pole copper
-  wire @251,86 small-electric-pole @255,91 small-electric-pole copper
-  wire @260,132 small-electric-pole @255,136 small-electric-pole copper
-  wire @275,159 small-electric-pole @273,165 small-electric-pole copper
-  wire @228,100 small-electric-pole @228,105 small-electric-pole copper
-  wire @87,72 small-electric-pole @83,72 small-electric-pole copper
-  wire @232,110 small-electric-pole @236,113 small-electric-pole copper
-  wire @255,109 small-electric-pole @251,109 small-electric-pole copper
-  wire @203,67 small-electric-pole @205,69 small-electric-pole copper
-  wire @232,118 small-electric-pole @237,123 small-electric-pole copper
-  wire @273,102 small-electric-pole @279,100 small-electric-pole copper
-  wire @348,125 small-electric-pole @354,125 small-electric-pole copper
-  wire @49,-198 small-electric-pole @49,-204 small-electric-pole copper
-  wire @273,102 small-electric-pole @276,96 small-electric-pole copper
-  wire @276,96 small-electric-pole @281,95 small-electric-pole copper
-  wire @308,-54 small-electric-pole @312,-60 small-electric-pole copper
   wire @405,-94 small-electric-pole @411,-94 small-electric-pole copper
   wire @465,-94 small-electric-pole @471,-94 small-electric-pole copper
   wire @514,-122 small-electric-pole @517,-128 small-electric-pole copper
-  wire @243,29 small-electric-pole @248,28 small-electric-pole copper
-  wire @272,66 small-electric-pole @272,70 small-electric-pole copper
-  wire @162,67 small-electric-pole @162,61 small-electric-pole copper
-  wire @273,-19 small-electric-pole @277,-18 small-electric-pole copper
-  wire @251,86 small-electric-pole @251,93 small-electric-pole copper
   wire @517,-152 small-electric-pole @512,-157 small-electric-pole copper
   wire @467,-82 small-electric-pole @469,-78 small-electric-pole copper
-  wire @360,125 small-electric-pole @360,119 small-electric-pole copper
-  wire @295,191 small-electric-pole @298,193 small-electric-pole copper
-  wire @249,0 small-electric-pole @246,0 small-electric-pole copper
-  wire @228,105 small-electric-pole @226,108 small-electric-pole copper
-  wire @273,108 small-electric-pole @276,108 small-electric-pole copper
+]
+# Circuit banks
+[
+  when done plantOil and stands roboport >= 20 and ghosts transport-belt <= 700 and ghosts assembling-machine-2 <= 30
+  westBoards: paste sb_bank.fkp @0,0 ghosts strict
+  eastBoards: paste sb_bank2.fkp @0,0 ghosts strict
+  resinEast: paste kw_alloy_resin.fkp @0,0 ghosts strict
+  redWorks: paste sb_redworks.fkp @0,0 ghosts strict
+  launchSpine: paste sb_launch.fkp @0,0 ghosts strict
+  wire @246,71 small-electric-pole @246,65 small-electric-pole copper
+  wire @232,71 small-electric-pole @238,67 small-electric-pole copper
+  wire @238,67 small-electric-pole @244,67 small-electric-pole copper
+  wire @244,67 small-electric-pole @246,71 small-electric-pole copper
+  wire @246,71 small-electric-pole @247,76 small-electric-pole copper
+  wire @247,76 small-electric-pole @251,82 small-electric-pole copper
+  wire @251,82 small-electric-pole @251,86 small-electric-pole copper
+]
+# Robots and batteries
+[
+  when done bluePort and research logistic-robotics and ghosts assembling-machine-2 <= 35
+  plantCampus: paste kw_supply_campus.fkp @0,0 ghosts strict
+]
+# Extended laboratory
+[
+  when done blueBay and done plantCampus and flow chemical-science-pack >= 12/min and ghosts transport-belt <= 600
+  facultyFeed: paste kw_supplement_feed.fkp @0,0 ghosts strict
+  facultyPort: paste kw_supplement_port.fkp @0,0 ghosts strict
+  pairedPacks: paste kw_supplement_pair.fkp @0,0 ghosts strict
+  faculty: paste kw_supplement_faculty.fkp @0,0 ghosts strict
+  wire @125,132 small-electric-pole @123,132 small-electric-pole copper
+  wire @125,128 small-electric-pole @131,125 small-electric-pole copper
+  wire @123,147 small-electric-pole @126,153 small-electric-pole copper
+]
+# Uranium supply
+[
+  when done plantOil and research uranium-mining
+  plantNuclear: paste kw_district_nuclear.fkp @0,0 ghosts strict
+]
+# Processing units
+[
+  when done launchSpine and research processing-unit and ghosts assembling-machine-2 <= 40
+  plantAdvanced: paste kw_supply_advanced.fkp @0,0 ghosts strict
+  processors: paste kw_processors.fkp @0,0 ghosts strict
+  extraRed: paste kw_chip12_red.fkp @0,0 ghosts strict
+  wire @264,15 small-electric-pole @268,15 small-electric-pole copper
+  wire @272,66 small-electric-pole @272,70 small-electric-pole copper
+]
+# Mall feeders
+[
+  when done launchSpine and research railway and research advanced-material-processing and ghosts transport-belt <= 600 and ghosts underground-belt <= 120
+  plateFeeds: paste sb_finish.fkp @0,0 ghosts strict
+  plantMall: paste kw_supply_mall.fkp @0,0 ghosts strict
+  midFluidHandling: paste sb_mid_fluid_handling.fkp @0,0 ghosts strict
+  wire @260,132 small-electric-pole @255,136 small-electric-pole copper
+  wire @275,159 small-electric-pole @273,165 small-electric-pole copper
+]
+# Modules
+[
+  when done plantAdvanced and research productivity-module
+  productivityBank: paste kw_productivity.fkp @0,0 ghosts strict
+  violetSupply: paste kw_violet12_feed.fkp @0,0 ghosts strict
+]
+# Light structures
+[
+  when done plantAdvanced and research low-density-structure
+  structures: paste sb_structures.fkp @0,0 ghosts strict
+  alloyCopper: paste kw_boulevard.fkp @0,0 ghosts strict
+  alloyRoutes: paste kw_alloy_feed.fkp @0,0 ghosts strict
+  alloy: paste kw_alloy_row.fkp @0,0 ghosts strict
+]
+# Rocket fuel
+[
+  when done plantOil and research rocket-fuel
+  propellant: paste kw_propellant.fkp @0,0 ghosts strict
+]
+# Production science
+[
+  when done violetSupply and research production-science-pack and research advanced-material-processing-2 and research railway
+  violet: paste kw_violet12.fkp @0,0 ghosts strict
+]
+# Utility science
+[
+  when done structures and done plantCampus and research utility-science-pack
+  goldSupply: paste kw_goldfeed.fkp @0,0 ghosts strict
+  gold: paste kw_gold12.fkp @0,0 ghosts strict
+]
+# Silo and launch supplies
+[
+  when done plantMall and done plantAdvanced and research rocket-silo and research concrete
+  midRocketSilo: paste kw_flightready_silo.fkp @0,0 ghosts strict
+  midStarter: paste kw_flightready_starter.fkp @0,0 ghosts strict
+  midLandingPad: paste kw_flightready_pad.fkp @0,0 ghosts strict
+  midFoundations: paste kw_flightready_foundations.fkp @0,0 ghosts strict
+  dockBins: paste kw_flightpath_docks.fkp @0,0 ghosts strict
+  plantFlight: paste kw_district_flight.fkp @0,0 ghosts strict
+]
+# Orbital construction
+[
+  when done plantFlight and research space-platform
+  midSpacePlatform: paste sb_mid_space_platform.fkp @0,0 ghosts strict
+]
+# Interplanetary engines
+[
+  when done midSpacePlatform and research space-platform-thruster
+  midSpacePlatformThruster: paste sb_mid_space_platform_thruster.fkp @0,0 ghosts strict
+]
+# Mall · advanced-material-processing-2
+[
+  when done plantMall and research advanced-material-processing-2
+  midAdvancedMaterialProcessing2: paste sb_mid_advanced_material_processing_2.fkp @0,0 ghosts strict
+]
+# Mall · effect-transmission
+[
+  when done plantMall and research effect-transmission
+  midEffectTransmission: paste sb_mid_effect_transmission.fkp @0,0 ghosts strict
+]
+# Mall · electric-energy-accumulators
+[
+  when done plantMall and research electric-energy-accumulators
+  midElectricEnergyAccumulators: paste sb_mid_electric_energy_accumulators.fkp @0,0 ghosts strict
+]
+# Mall · electric-energy-distribution-1
+[
+  when done plantMall and research electric-energy-distribution-1
+  midElectricEnergyDistribution1: paste sb_mid_electric_energy_distribution_1.fkp @0,0 ghosts strict
+]
+# Mall · electric-energy-distribution-2
+[
+  when done plantMall and research electric-energy-distribution-2
+  midElectricEnergyDistribution2: paste sb_mid_electric_energy_distribution_2.fkp @0,0 ghosts strict
+]
+# Mall · gun-turret
+[
+  when done plantMall and research gun-turret
+  midGunTurret: paste sb_mid_gun_turret.fkp @0,0 ghosts strict
+]
+# Mall · lamp
+[
+  when done plantMall and research lamp
+  midLamp: paste sb_mid_lamp.fkp @0,0 ghosts strict
+]
+# Mall · logistic-robotics
+[
+  when done plantMall and research logistic-robotics
+  midLogisticRobotics: paste sb_mid_logistic_robotics.fkp @0,0 ghosts strict
+]
+# Mall · logistic-system
+[
+  when done plantMall and research logistic-system
+  midLogisticSystem: paste sb_mid_logistic_system.fkp @0,0 ghosts strict
+]
+# Mall · nuclear-power
+[
+  when done plantMall and research nuclear-power
+  midNuclearPower: paste sb_mid_nuclear_power.fkp @0,0 ghosts strict
+]
+# Mall · radar
+[
+  when done plantMall and research radar
+  midRadar: paste sb_mid_radar.fkp @0,0 ghosts strict
+]
+# Mall · repair-pack
+[
+  when done plantMall and research repair-pack
+  midRepairPack: paste sb_mid_repair_pack.fkp @0,0 ghosts strict
+]
+# Mall · solar-energy
+[
+  when done plantMall and research solar-energy
+  midSolarEnergy: paste sb_mid_solar_energy.fkp @0,0 ghosts strict
+]
+# Mall · uranium-processing
+[
+  when done plantMall and research uranium-processing
+  midUraniumProcessing: paste sb_mid_uranium_processing.fkp @0,0 ghosts strict
+]
+[
+  when done plantWorks and done coal
+  wire @48,44 small-electric-pole @48,39 small-electric-pole copper
+]
+[
+  when done plantEastIron and done plantWorks
+  wire @127,21 small-electric-pole @130,27 small-electric-pole copper
+  wire @127,21 small-electric-pole @133,21 small-electric-pole copper
+]
+[
+  when done plantWorks and done steelrow
+  wire @121,21 small-electric-pole @123,27 small-electric-pole copper
+  wire @123,57 small-electric-pole @122,62 small-electric-pole copper
+]
+[
+  when done cuMill and done extraCopperMill
+  wire @101,44 small-electric-pole @101,46 small-electric-pole copper
+]
+[
+  when done plantWorks and done cuMill
+  wire @94,42 small-electric-pole @98,42 small-electric-pole copper
+]
+[
+  when done plantWorks and done shop
+  wire @122,67 small-electric-pole @122,72 small-electric-pole copper
+  wire @134,67 small-electric-pole @134,71 small-electric-pole copper
+  wire @126,79 small-electric-pole @127,85 small-electric-pole copper
+]
+[
+  when done plantWorks and done plantIndustry
+  wire @146,67 small-electric-pole @145,72 small-electric-pole copper
+  wire @191,67 small-electric-pole @197,67 small-electric-pole copper
+]
+[
+  when done plantWorks and done refineryshop
+  wire @187,67 small-electric-pole @187,70 small-electric-pole copper
+]
+[
+  when done plantWorks and done plantOil
+  wire @171,229 small-electric-pole @170,236 small-electric-pole copper
+  wire @143,99 small-electric-pole @143,104 small-electric-pole copper
   wire @171,146 small-electric-pole @169,145 small-electric-pole copper
   wire @171,152 small-electric-pole @174,151 small-electric-pole copper
+]
+[
+  when done plantWorks and done motorsLine
+  wire @162,67 small-electric-pole @161,70 small-electric-pole copper
+]
+[
+  when done plantIndustry and done blueBay
+  wire @212,67 small-electric-pole @216,69 small-electric-pole copper
+]
+[
+  when done plantIndustry and done bluePort
+  wire @208,67 small-electric-pole @208,71 small-electric-pole copper
+]
+[
+  when done plantWorks and done plastic
+  wire @94,98 small-electric-pole @96,97 small-electric-pole copper
+]
+[
+  when done steelrow and done secondMill
+  wire @123,39 small-electric-pole @129,38 small-electric-pole copper
+]
+[
+  when done plantEastIron and done plantBulk
+  wire @273,-43 small-electric-pole @279,-43 small-electric-pole copper
+  wire @300,-49 small-electric-pole @305,-49 small-electric-pole copper
+]
+[
+  when done plantEastIron and done westBoards
+  wire @145,21 small-electric-pole @144,25 small-electric-pole copper
+]
+[
+  when done plantEastIron and done eastBoards
+  wire @175,21 small-electric-pole @179,25 small-electric-pole copper
+]
+[
+  when done blueBay and done launchSpine
+  wire @228,71 small-electric-pole @232,71 small-electric-pole copper
+]
+[
+  when done launchSpine and done structures
+  wire @238,67 small-electric-pole @237,72 small-electric-pole copper
+  wire @244,67 small-electric-pole @241,70 small-electric-pole copper
+]
+[
+  when done launchSpine and done plantMall
+  wire @251,86 small-electric-pole @255,91 small-electric-pole copper
+]
+[
+  when done blueBay and done plantCampus
+  wire @228,100 small-electric-pole @228,105 small-electric-pole copper
+]
+[
+  when done plantWorks and done plantBrick
+  wire @87,72 small-electric-pole @83,72 small-electric-pole copper
+]
+[
+  when done plantCampus and done violetSupply
+  wire @232,110 small-electric-pole @236,113 small-electric-pole copper
+]
+[
+  when done plantMall and done violet
+  wire @255,109 small-electric-pole @251,109 small-electric-pole copper
+]
+[
+  when done plantIndustry and done plantCampus
+  wire @203,67 small-electric-pole @205,69 small-electric-pole copper
+]
+[
+  when done plantCampus and done gold
+  wire @232,118 small-electric-pole @237,123 small-electric-pole copper
+]
+[
+  when done plantMall and done plantFlight
+  wire @273,102 small-electric-pole @279,100 small-electric-pole copper
+  wire @273,108 small-electric-pole @276,108 small-electric-pole copper
+]
+[
+  when done plantNuclear and done plantMall
+  wire @348,125 small-electric-pole @354,125 small-electric-pole copper
+]
+[
+  when done northClaim and done northTip
+  wire @49,-198 small-electric-pole @49,-204 small-electric-pole copper
+]
+[
+  when done processors and done plantMall
+  wire @273,102 small-electric-pole @276,96 small-electric-pole copper
+]
+[
+  when done processors and done propellant
+  wire @276,96 small-electric-pole @281,95 small-electric-pole copper
+]
+[
+  when done plantBulk and done plantHeavy
+  wire @308,-54 small-electric-pole @312,-60 small-electric-pole copper
+]
+[
+  when done redWorks and done extraRed
+  wire @243,29 small-electric-pole @248,28 small-electric-pole copper
+]
+[
+  when done plantWorks and done labLine
+  wire @87,62 small-electric-pole @89,61 small-electric-pole copper
+]
+[
+  when done plantWorks and done plantBulk
+  wire @162,67 small-electric-pole @162,61 small-electric-pole copper
+]
+[
+  when done plantEastIron and done alloy
+  wire @273,-19 small-electric-pole @277,-18 small-electric-pole copper
+]
+[
+  when done plantWorks and done boilerFuel
+  wire @60,44 small-electric-pole @62,48 small-electric-pole copper
+]
+[
+  when done launchSpine and done productivityBank
+  wire @251,86 small-electric-pole @251,93 small-electric-pole copper
+]
+[
+  when done plantNuclear and done dockBins
+  wire @360,125 small-electric-pole @360,119 small-electric-pole copper
+]
+[
+  when done plateFeeds and done plantFlight
+  wire @295,191 small-electric-pole @298,193 small-electric-pole copper
+]
+[
+  when done extraRed and done plantFlight
+  wire @249,0 small-electric-pole @246,0 small-electric-pole copper
+]
+[
+  when done plantCampus and done plantFlight
+  wire @228,105 small-electric-pole @226,108 small-electric-pole copper
+]
+[
+  when done alloy and done plantFlight
   wire @297,-34 small-electric-pole @300,-35 small-electric-pole copper
+]
+[
+  when done plantCopper and done plantStone
   wire @25,-173 small-electric-pole @19,-177 small-electric-pole copper
-  wire @-177,-177 small-electric-pole @-184,-177 small-electric-pole copper
-  wire @-226,-191 small-electric-pole @-226,-197 small-electric-pole copper
-  wire @73,-13 small-electric-pole @75,-15 small-electric-pole copper
+]
+[
+  when done plantWorks and done plantStone
   wire @85,21 small-electric-pole @85,24 small-electric-pole copper
+]
+[
+  when done plantOil and done facultyPort
   wire @125,104 small-electric-pole @125,110 small-electric-pole copper
 ]
 # End district orders
@@ -352,12 +693,12 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 ]
 
 [
-  when done plantMall and done armWing
+  when done plantBrick and done armWing
   wire @103,64 small-electric-pole @106,67 small-electric-pole copper
 ]
 
 [
-  when done plantMall and done moduleShop
+  when done violetSupply and done productivityBank and done moduleShop
   wire @255,76 small-electric-pole @255,80 small-electric-pole copper
   wire @255,76 small-electric-pole @258,75 small-electric-pole copper
 ]
@@ -1350,13 +1691,13 @@ on pitIron repeat 90s when time >= 96m and (time < 118m or free iron-plate >= 80
 
 # Direct transfers for the first land-mine research and a separate wall press.
 [
-  at 91m15s
+  when research military-2 and done plantWorks and stands roboport >= 9
   grayHandling: paste kw_mineunlock_arms.fkp @0,0 ghosts strict
   grayTransfers: paste kw_mineunlock_direct.fkp @0,0 ghosts strict
   wire @43,4 small-electric-pole @41,11 small-electric-pole copper
 ]
 [
-  at 92m20s
+  when done grayHandling and research military-2
   gray: paste kw_mineunlock_start.fkp @0,0 ghosts strict
   when research military-2 and built gray
   recipe @35,16 assembling-machine-1 firearm-magazine
@@ -1369,7 +1710,7 @@ on pitIron repeat 90s when time >= 96m and (time < 118m or free iron-plate >= 80
   carry coal 40 in @47,16
 ]
 [
-  at 90m55s
+  when done grayHandling and research stone-wall
   grayWall: paste kw_mineunlock_wall.fkp @0,0 ghosts strict
   when research stone-wall and built grayWall
   wallRecipe: recipe @43,12 assembling-machine-1 stone-wall
@@ -1431,8 +1772,8 @@ on minePickup repeat 20s when research land-mine and finished @0,-45 >= 1 and ma
   pitFuel: paste kw_steelstart.fkp @0,0 ghosts strict
 ]
 [
-  # Reserve four AM2s before the large eastern mill orders.
-  at 95m
+  # The first explosives research releases the four mine presses.
+  when done gray and research explosives
   charges: paste kw_ordnance_west.fkp @0,0 ghosts strict
   chargeEast: paste kw_ordnance_east.fkp @0,0 ghosts strict
 ]
@@ -1761,6 +2102,7 @@ on portIron repeat 120s when time >= 104m and made roboport < 10 and (time < 115
 # Independent arm supply for the science rows and their feeders.
 [
   at 98m30s
+  when research fast-inserter
   quickArms: paste sb_fast.fkp @0,0 ghosts strict
   when built quickArms
   carry inserter 20 in @4,5
@@ -2020,6 +2362,12 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
 ]
 # Send one starter kit when the main workshop has a place to receive it.
 [
+  when done labLine
+  carry iron-gear-wheel 24 in @118,83 --slot 0
+  carry electronic-circuit 12 in @118,83 --slot 1
+  carry transport-belt 8 in @118,83 --slot 2
+]
+[
   when done shop
   carry copper-plate 65 in @124,73 --slot 0
   carry iron-plate 42 in @124,77 --slot 0
@@ -2039,9 +2387,6 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
   carry steel-plate 6 in @136,92 --slot 0
   carry iron-gear-wheel 10 in @136,92 --slot 1
   carry electronic-circuit 6 in @136,92 --slot 2
-  carry iron-gear-wheel 24 in @118,83 --slot 0
-  carry electronic-circuit 12 in @118,83 --slot 1
-  carry transport-belt 8 in @118,83 --slot 2
   carry iron-plate 10 in @118,87 --slot 0
   carry electronic-circuit 10 in @118,87 --slot 1
   carry transport-belt 8 in @118,87 --slot 2
@@ -2129,9 +2474,10 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
   carry pipe 1 in @364,176
 ]
 [
-  when done plantNuclear
+  when done plantNuclear and research uranium-processing
   isotopes: paste kw_isotopes.fkp @0,0 ghosts strict
   wire @420,65 small-electric-pole @422,64 small-electric-pole copper
+  when research nuclear-power
   cellshop: paste kw_leach_cells.fkp @0,0 ghosts strict
   wire @442,60 small-electric-pole @445,58 small-electric-pole copper
   when built cellshop
@@ -2140,7 +2486,7 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
 
 # Ship reserves share the production row and the adjacent copper belt.
 [
-  when done plantMall
+  when done plantMall and research rocket-silo
   flightStores: paste kw_flightstores.fkp @0,0 ghosts strict
   wire @336,165 small-electric-pole @338,166 small-electric-pole copper
 ]
@@ -2314,7 +2660,7 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
   upgrade @-10,14 inserter fast-inserter
 ]
 [
-  at 98m
+  when research nuclear-power
   turbines: paste kw_turbinepair.fkp @0,0 ghosts strict
   wire @-24,-7 small-electric-pole @-30,-7 small-electric-pole copper
 ]
@@ -4204,8 +4550,8 @@ on shelfCopper repeat 300s when done northCopperRow and finished @-63,0 >= 60 an
 # West research takes ore from the north pit line, before the workshop tunnels.
 # The robots only have to carry finished science packs to the starter labs.
 [
-  at 100m
-  when done westRoad and done westMix and done westDig
+  when done shop and done westRoad and done westMix and done westDig
+  when stands roboport >= 11 and ghosts transport-belt <= 900 and ghosts assembling-machine-1 <= 16
   westResearch: paste kw_westresearch.fkp @0,0 ghosts strict
   wire @-126,49 small-electric-pole @-127,47 small-electric-pole copper
   wire @-120,49 small-electric-pole @-121,44 small-electric-pole copper
