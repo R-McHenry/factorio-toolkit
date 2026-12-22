@@ -162,6 +162,16 @@ def compile_zones(save=False):
         # FK also connects adjacent power networks across module boundaries.
         placed=read_layout(path)
         wanted,actual=map(lambda s:Counter(s.splitlines()),(dumps(out),dumps(placed)))
+        # A new net in a wrapper also belongs in the assembled district.
+        # Only refresh existing archives here when the hardware is unchanged.
+        if '--nets' in sys.argv and wanted != actual:
+            diff=(wanted-actual)+(actual-wanted)
+            if any(row.startswith('net ') for row in diff):
+                assert all(row.startswith('net ') or
+                           (row.startswith('w 0 copper ') and actual[row]>wanted[row]) for row in diff),path
+                write_layout(out,path)
+                placed=read_layout(path)
+                actual=Counter(dumps(placed).splitlines())
         assert not wanted-actual and all(l.startswith('w 0 copper ')for l in actual-wanted),path
         packs[group]=placed
     # Split the lab press from the general construction workshop. Its three

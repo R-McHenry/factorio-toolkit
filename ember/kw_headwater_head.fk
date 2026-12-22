@@ -1,7 +1,11 @@
 module OreHead<ore> box (-8,-8) (6,-1) {
   line = Literal<file="kw_headwater_head.ent"> @(0,0)
+  # The upstream splitter drops onto these two belts. Its order differs by mill.
+  port oreIn: in $ore @cells box (0,-2) (1,-2)
   port fuel: in coal @(-8,-8,w)
   port further: out coal @(6,-8,e)
   port oreL, coalL: out $ore | coal @(-5,-1,s)
   port coalR, oreR: out coal | $ore @(5,-1,s)
+  net ore: oreIn -> oreL, oreR
+  net coal: fuel -> further, coalL, coalR
 }

@@ -94,6 +94,12 @@ net copper/mate4.1
 net copper/mate4.2
 net copper/mate4.3
 net copper/mate4.4
+net head/coal
+net head/ore
+net leftCoal
+net leftOre
+net rightCoal
+net rightOre
 w 0 copper head/line/40 poles/2
 w 0 copper head/line/41 poles/5
 w 0 copper poles/2 poles/3

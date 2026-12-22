@@ -1,6 +1,18 @@
 module CopperPit box (-15,-4) (5,68) {
   south = Literal<file="kw_headwater_copper.ent"> @(0,0)
-  port north: in copper-ore @(5,6,n)
+  port drill0: out copper-ore @cells (-14,-2)
+  port drill1: out copper-ore @cells (-13,2)
+  port drill2: out copper-ore @cells (-11,-2)
+  port drill3: out copper-ore @cells (-10,2)
+  port drill4: out copper-ore @cells (-8,-2)
+  port drill5: out copper-ore @cells (-7,2)
+  port drill6: out copper-ore @cells (-5,-2)
+  port drill7: out copper-ore @cells (-4,2)
+  port drill8: out copper-ore @cells (-2,-2)
+  port drill9: out copper-ore @cells (-1,2)
+  port drill10: out copper-ore @cells (1,-2)
+  port drill11: out copper-ore @cells (2,2)
   port trunk: out copper-ore @(0,68,s)
+  net ore: drill0, drill1, drill2, drill3, drill4, drill5, drill6, drill7, drill8, drill9, drill10, drill11 -> trunk
 }
 pit = CopperPit @(30,-209)
