@@ -54,6 +54,33 @@ def suffix(minute):
     return '.final.json' if minute is None else f'.at-{minute}.json'
 
 
+def verify_orders(stem,tick,result,prior):
+    """The minute sample can precede pastes assigned to that very tick.
+
+    Accept a difference only if the extra ghosts exactly match a recorded
+    set of placements, including their prototypes and their map coordinates.
+    A done action may be repeated later in the log with a completion time.
+    """
+    live={(*result.layout.xy(result.layout.entities[k]),result.layout.entities[k].name)
+          for k,v in result.seen.items() if v.state=='ghost'}
+    before=Counter(prior)
+    after=Counter(n for x,y,n in live)
+    assert len(live)==sum(s.state=='ghost' for s in result.seen.values())
+    if after==before:return
+    added=set()
+    with record(stem,'.jsonl').open('rb') as f:
+        for line in f:
+            if b'paste ' not in line or not line.endswith(b'\n'):continue
+            a=json.loads(line)
+            if a.get('row')!='action' or a.get('done')!=tick:continue
+            delta=a.get('changed') or {}
+            if delta.get('call')!='paste' or 'on platform' in a.get('words',''):continue
+            added.update((x,y,n) for (x,y),n,_ in delta['pasted'])
+    assert added<=live,(stem,tick,sorted(added-live)[:4])
+    assert after==before+Counter(n for x,y,n in added),(stem,tick,after-before,before-after,len(added))
+    print('Verified',len(added),'new ghosts after the minute reading and before the paused survey.')
+
+
 def capture(stem,name=None,minute=None):
     from fk.game.server import Server
     from fk.game.game import Game
@@ -92,7 +119,7 @@ def capture(stem,name=None,minute=None):
     assert totals['ghost']==ghosts,(totals,ghosts)
     last=read(stem).get(tick)
     if last is not None:
-        assert totals['ghost']==sum(last['ghosts'].values()),(totals,last['ghosts'])
+        verify_orders(stem,tick,result,last['ghosts'])
     print('Nauvis',totals,'box',result.area)
     tmp=dest.with_suffix('.partial')
     dump(result,str(tmp))

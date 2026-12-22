@@ -53,15 +53,17 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 """+circuit()
 
 
-WEST = ((-143,75,82),(-116,59,40))
+WEST = ((-57,17,48),(-143,75,82),(-116,59,40))
 
 
 def west_stops(plan):
-    """Open the western pit with the first load. Survey east after the two stops."""
+    """Finish western copper on the way to the two iron stops."""
     lines=[]
     for i,(x,y,t) in enumerate(WEST):
         lines.extend([f'  game --file spider.lua go {x},{y}', '  when arrived kit-spider'])
         if i==0:
+            lines.append('  copperCrew: game --file spider.lua state')
+        if i==1:
             lines.extend(['  when done westDig','  westCrew: game --file spider.lua state'])
         lines.append(f'  at +{t}s')
     lines.extend(['  game --file spider.lua state','  read -162,46,-73,92',
@@ -77,7 +79,13 @@ def west_stops(plan):
         return min(max(abs(x-u),abs(y-v)) for u,v in path)
     gap=max(nearest(*pit.xy(e)) for e in pit.entities.values())
     assert gap<=18, gap
-    print(f'Both stops cover all 157 western sites, including 20 drills. Furthest site {gap} tiles per axis.')
+    # These are the missing feed belts and copper drill pads on the two
+    # hour survey. Keep a three-tile tolerance for where the spider stops.
+    x0,y0=path[0]
+    copper=[(-72,2),(-71,2),(-69,2),(-68,2),(-49,21),(-43,23),
+            (-48,25),(-48,35),(-52,22),(-51,28),(-51,33)]
+    assert max(max(abs(x-x0),abs(y-y0)) for x,y in copper)<=18
+    print(f'Copper stop covers the missing belts and drills. Both iron stops cover all 157 sites, including 20 drills. Furthest iron site {gap} tiles per axis.')
     return path
 
 
