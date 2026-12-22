@@ -109,8 +109,9 @@ YELLOW = Effort(inserters=("inserter", "long-handed-inserter", "fast-inserter"),
 
 
 def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=(), research="all", edit=None,
-             quiet=False, options=None, targets=None, gone=(), before=None, planet=None):
-    """Compile NAME.fk (or `src`) into out/NAME.fkp and say what came of it. `edit(design, layout)` may return a
+             quiet=False, options=None, targets=None, gone=(), before=None, planet=None, joins=None):
+    """Compile NAME.fk (or `src`) into out/NAME.fkp and say what came of it. `joins`: the box whose standing poles it
+    carries and joins, when that is less than its own. `edit(design, layout)` may return a
     changed (design, layout) between the route and the wires. `gone`: earlier districts (scaffolding) that no
     longer stand when this one is pasted. `planet`: its ground is ground-PLANET.txt and only `before` stands there."""
     force(research=research)
@@ -144,7 +145,7 @@ def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=()
     say += [f for f in wired.findings if not f.warning]
     lay = wired.layout
     if pole:
-        lay, keys = stands.near(lay, box)
+        lay, keys = stands.near(lay, joins or box)
         own = [k for k, e in lay.entities.items() if is_pole(e) and k not in keys]
         c = place_poles(lay, targets, pole=pole, standing=keys + own, keep_off=off)
         say += [f for f in c.findings if not f.warning]

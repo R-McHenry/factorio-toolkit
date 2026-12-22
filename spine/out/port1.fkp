@@ -1,22 +1,28 @@
 fkp 3 ports
-inst east1 module origin 0,0 rot 0 box 41,148,190,283
+inst east1 module origin 0,0 rot 0 box 41,20,190,283
 inst east1/p literal origin 0,0 rot 0
 inst east2/p literal origin 0,0 rot 0
 cover power
 cover stands
-w 0 copper +stands/p139_147 +stands/p139_154
+w 0 copper +stands/p139_140 +stands/p139_147
+w 0 copper +stands/p139_140 +stands/p140_139
 w 0 copper +stands/p139_147 +stands/p140_145
-w 0 copper +stands/p139_154 +stands/p140_151
+w 0 copper +stands/p139_147 +stands/p140_151
 w 0 copper +stands/p140_151 +stands/p145_152
+w 0 copper +stands/p145_134 +stands/p145_138
+w 0 copper +stands/p145_138 +stands/p145_142
 w 0 copper +stands/p145_142 +stands/p145_146
 w 0 copper +stands/p145_146 +stands/p145_150
 w 0 copper +stands/p145_150 +stands/p145_152
+e +stands/p139_140 small-electric-pole 139,140
 e +stands/p139_147 small-electric-pole 139,147
-e +stands/p139_154 small-electric-pole 139,154
+e +stands/p140_139 small-electric-pole 140,139
 e +stands/p140_145 small-electric-pole 140,145
 e +stands/p140_151 small-electric-pole 140,151
+e +stands/p145_134 small-electric-pole 145,134
+e +stands/p145_138 small-electric-pole 145,138
 e +stands/p145_142 small-electric-pole 145,142
 e +stands/p145_146 small-electric-pole 145,146
 e +stands/p145_150 small-electric-pole 145,150
 e +stands/p145_152 small-electric-pole 145,152
-e east1/p/1 roboport 137,150
+e east1/p/1 roboport 137,143

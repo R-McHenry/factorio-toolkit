@@ -109,7 +109,7 @@ paste out/plant.fkp @0,0 ghosts
       view: paste out/radar.fkp @0,0 ghosts     # ground nobody has seen takes no ghosts
       when built view
       at +1m
-      labs: paste out/labs.fkp @0,0 ghosts
+      labs: paste out/labs1.fkp @0,0 ghosts     # the loop closed short, as far as robots reach
     ]
   )
   when built steel and built whole and built labs and built science
@@ -140,9 +140,11 @@ paste out/plant.fkp @0,0 ghosts
   paste out/depot.fkp @0,0 ghosts
   at +4m                                 # the last loads out of its chests, then its roboport goes east
   decon 6,6,9,9
-  south: paste out/port2.fkp @0,0 ghosts
-  when built south and research oil-gathering
+  corner: paste out/port0.fkp @0,0 ghosts   # by way of the corner the long pipes turn
   wells: paste out/pipes.fkp @0,0 ghosts
+  when built corner and built wells
+  decon 142,27,148,33
+  south: paste out/port2.fkp @0,0 ghosts
   oil: paste out/oil.fkp @0,0 ghosts
   paste out/oil_basic.fkp @0,0 ghosts
   paste out/concrete.fkp @0,0 ghosts
@@ -159,6 +161,7 @@ paste out/plant.fkp @0,0 ghosts
   decon 45,26,48,29
   below: paste out/port3.fkp @0,0 ghosts
   when built below
+  loop: paste out/labs.fkp @0,0 ghosts   # the labs' loop its whole length, past the blue packs and the military ones
   paste out/spine_a4.fkp @0,0 ghosts
   guard: paste out/military.fkp @0,0 ghosts
   when have roboport >= 1               # the mall makes them, a red circuit at a time

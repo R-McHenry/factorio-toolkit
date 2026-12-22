@@ -346,7 +346,6 @@ w 0 copper +power/p35 +stands/p187_179
 w 0 copper +power/p36 +stands/p171_179
 w 0 copper +power/p37 +stands/p139_189
 w 0 copper +power/p37 +stands/p148_182
-w 0 copper +stands/p132_205 +stands/p139_203
 w 0 copper +stands/p139_182 +stands/p139_189
 w 0 copper +stands/p139_189 +stands/p139_196
 w 0 copper +stands/p139_196 +stands/p139_203
@@ -394,7 +393,6 @@ e +power/p35 small-electric-pole 181,175 power=0
 e +power/p36 small-electric-pole 174,173 power=0
 e +power/p37 small-electric-pole 144,188 power=0
 e +power/p38 small-electric-pole 184,195 power=0
-e +stands/p132_205 medium-electric-pole 132,205
 e +stands/p139_182 small-electric-pole 139,182
 e +stands/p139_189 small-electric-pole 139,189
 e +stands/p139_196 small-electric-pole 139,196

@@ -1,8 +1,9 @@
 # The roboports of the ribs further out, each within 50 of the last. The first three have served elsewhere;
-# the rest come from the mall.
-module Port<n> box (41, 148) (190, 283) {
+# the rest come from the mall. The starter's stands at the corner of the long pipes (0) before it goes to the oil (2).
+module Port<n> box (41, 20) (190, 283) {
   p = Literal<file="ents/port$n.ent"> @(0, 0)
 }
+corner = Port<n=0> @(0, 0)
 east1 = Port<n=1> @(0, 0)
 east2 = Port<n=2> @(0, 0)
 south1 = Port<n=3> @(0, 0)

@@ -17,8 +17,8 @@ inst f4 module origin 248,263 rot 0 box -1,-1,1,1
 inst f4/m literal origin 248,263 rot 0
 inst pole module origin 0,0 rot 0 box 221,266,221,266
 inst pole/p literal origin 0,0 rot 0
-inst port_ module origin 222,284 rot 0 box -2,-2,1,1
-inst port_/p literal origin 222,284 rot 0
+inst port_ module origin 221,284 rot 0 box -2,-2,1,1
+inst port_/p literal origin 221,284 rot 0
 inst silo module origin 230,276 rot 0 box -4,-4,4,4
 inst silo/m literal origin 230,276 rot 0
 net lds
@@ -57,7 +57,7 @@ e f2/m/m assembling-machine-2 236,263 recipe=rocket-fuel
 e f3/m/m assembling-machine-2 242,263 recipe=rocket-fuel
 e f4/m/m assembling-machine-2 248,263 recipe=rocket-fuel
 e pole/p/1 medium-electric-pole 221,266
-e port_/p/m roboport 222,284
+e port_/p/m roboport 221,284
 e silo/m/m rocket-silo 230,276 recipe=rocket-part use_transitional_requests=true
 e ~lds/b0 transport-belt 215,262 E net=lds
 e ~lds/b1 transport-belt 216,262 E net=lds

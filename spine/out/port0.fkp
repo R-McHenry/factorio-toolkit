@@ -1,0 +1,12 @@
+fkp 3 ports
+inst corner module origin 0,0 rot 0 box 41,20,190,283
+inst corner/p literal origin 0,0 rot 0
+inst east2/p literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p2 +stands/p136_34
+w 0 copper +stands/p136_34 +stands/p136_40
+e +power/p2 medium-electric-pole 142,33 power=0
+e +stands/p136_34 small-electric-pole 136,34
+e +stands/p136_40 medium-electric-pole 136,40
+e corner/p/1 roboport 147,29

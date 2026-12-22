@@ -12,7 +12,7 @@ module Pole box (221, 266) (221, 266) {
 }
 pole = Pole @(0, 0)
 silo = Silo @(230, 276)
-port_ = Port @(222, 284)
+port_ = Port @(221, 284)
 c1 = ChemPlant<recipe=solid-fuel-from-light-oil> @(230, 256)
 c2 = ChemPlant<recipe=solid-fuel-from-light-oil> @(236, 256)
 c3 = ChemPlant<recipe=solid-fuel-from-light-oil> @(242, 256)

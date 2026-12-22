@@ -17,8 +17,8 @@ inst p4 module origin 485,71 rot 1 box 0,0,0,0
 inst p4/m literal origin 485,71 rot 1
 inst p5 module origin 484,73 rot 1 box 0,0,0,0
 inst p5/m literal origin 484,73 rot 1
-inst port_ module origin 462,95 rot 0 box -2,-2,1,1
-inst port_/p literal origin 462,95 rot 0
+inst port_ module origin 461,93 rot 0 box -2,-2,1,1
+inst port_/p literal origin 461,93 rot 0
 inst r1 module origin 443,63 rot 0 box -2,-2,2,2
 inst r1/m literal origin 443,63 rot 0
 inst r2 module origin 448,63 rot 0 box -2,-2,2,2
@@ -39,24 +39,24 @@ net water
 cover power
 cover stands
 w 0 copper +power/p0 +power/p1
-w 0 copper +power/p0 +power/p4
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p0 +power/p5
 w 0 copper +power/p1 +power/p11
-w 0 copper +power/p2 +power/p4
-w 0 copper +power/p2 +power/p8
-w 0 copper +power/p3 +power/p9
-w 0 copper +power/p3 south/a/84
-w 0 copper +power/p4 +power/p6
-w 0 copper +power/p5 +power/p6
-w 0 copper +power/p5 east/a/94
-w 0 copper +power/p5 north/a/83
-w 0 copper +power/p7 +power/p8
-w 0 copper +power/p7 north/a/84
-w 0 copper +power/p7 west/a/93
-w 0 copper +power/p9 +power/p10
-w 0 copper +power/p10 +stands/p442_102
-w 0 copper +power/p11 +power/p12
-w 0 copper +power/p12 south/a/83
-w 0 copper +stands/p413_84 +stands/p416_89
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p2 +power/p9
+w 0 copper +power/p3 +power/p7
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p4 east/a/93
+w 0 copper +power/p4 south/a/84
+w 0 copper +power/p6 +power/p7
+w 0 copper +power/p6 east/a/94
+w 0 copper +power/p6 north/a/83
+w 0 copper +power/p8 +power/p9
+w 0 copper +power/p8 north/a/84
+w 0 copper +power/p8 west/a/93
+w 0 copper +power/p10 +power/p11
+w 0 copper +power/p10 south/a/83
+w 0 copper +stands/p414_84 +stands/p416_89
 w 0 copper +stands/p416_89 +stands/p416_95
 w 0 copper +stands/p416_89 +stands/p420_86
 w 0 copper +stands/p420_86 +stands/p424_86
@@ -69,7 +69,6 @@ w 0 copper +stands/p427_94 +stands/p428_88
 w 0 copper +stands/p428_88 south/a/83
 w 0 copper +stands/p428_103 +stands/p435_103
 w 0 copper +stands/p435_103 +stands/p442_102
-w 0 copper east/a/93 south/a/84
 w temp red north/a/f1 north/a/f2
 w temp red north/a/f1 r1/m/m
 w temp red r1/m/m south/a/f2
@@ -77,17 +76,16 @@ w temp red south/a/f1 south/a/f2
 e +power/p0 medium-electric-pole 447,71 power=0
 e +power/p1 medium-electric-pole 444,71 power=0
 e +power/p2 medium-electric-pole 444,60 power=0
-e +power/p3 medium-electric-pole 459,90 power=0
-e +power/p4 medium-electric-pole 451,63 power=0
-e +power/p5 medium-electric-pole 459,52 power=0
-e +power/p6 medium-electric-pole 453,58 power=0
-e +power/p7 medium-electric-pole 432,52 power=0
-e +power/p8 medium-electric-pole 436,58 power=0
-e +power/p9 medium-electric-pole 451,92 power=0
-e +power/p10 medium-electric-pole 443,94 power=0
-e +power/p11 medium-electric-pole 438,73 power=0
-e +power/p12 medium-electric-pole 432,79 power=0
-e +stands/p413_84 big-electric-pole 413,84
+e +power/p3 medium-electric-pole 451,63 power=0
+e +power/p4 medium-electric-pole 459,79 power=0
+e +power/p5 medium-electric-pole 455,71 power=0
+e +power/p6 medium-electric-pole 459,52 power=0
+e +power/p7 medium-electric-pole 453,58 power=0
+e +power/p8 medium-electric-pole 432,52 power=0
+e +power/p9 medium-electric-pole 436,58 power=0
+e +power/p10 medium-electric-pole 432,79 power=0
+e +power/p11 medium-electric-pole 435,71 power=0
+e +stands/p414_84 big-electric-pole 414,84
 e +stands/p416_89 medium-electric-pole 416,89
 e +stands/p416_95 medium-electric-pole 416,95
 e +stands/p420_86 medium-electric-pole 420,86
@@ -290,7 +288,7 @@ e p2/m/m offshore-pump 485,67 E
 e p3/m/m offshore-pump 485,69 E
 e p4/m/m offshore-pump 485,71 E
 e p5/m/m offshore-pump 484,73 E
-e port_/p/m roboport 462,95
+e port_/p/m roboport 461,93
 e r1/m/m nuclear-reactor 443,63 fuel=uranium-fuel-cell read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
 e r2/m/m nuclear-reactor 448,63 fuel=uranium-fuel-cell read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
 e r3/m/m nuclear-reactor 443,68 fuel=uranium-fuel-cell read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'

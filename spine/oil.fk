@@ -56,7 +56,7 @@ module Mines box (-1, -1) (3, 1) {
 mines = Mines @(194, 152)
 
 port crude: in crude-oil @(155, 100, n)      # the wells by the starter
-port crude2: in crude-oil @(200, 107, e)     # the southern field
+port crude2: in crude-oil @(191, 107, e)     # the southern field
 port water: in water @(158, 100, n)
 port coal: in coal @(153, 157, w) rate=4/s
 port iron: in iron-plate @(153, 158, w) rate=1/s

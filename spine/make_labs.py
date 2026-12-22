@@ -20,3 +20,9 @@ with open(os.path.join(HERE, "ents", "labpoles.ent"), "w") as f:
     for y in range(158, END, 7):
         f.write(f"small-electric-pole 94,{y}\n")
 d, lay = district("labs", pole=WOOD, box=(45, 157, 98, END), params={"n": N})
+# labs1: the loop closed at row 203, as far south as the robots reach at first; pasting the whole file later opens it
+NEAR = 203
+far = [k for k, e in lay.entities.items() if lay.xy(e)[1] >= NEAR and lay.xy(e) != (97, NEAR)]
+near = lay.with_entities(remove=far, add=[lay.entity("loop/turn", "transport-belt", 96, NEAR, 4)])
+near = dataclasses.replace(near, wires=tuple(w for w in near.wires if w.a in near.entities and w.b in near.entities))
+write_layout(near, os.path.join(OUT, "labs1.fkp"))
