@@ -70,7 +70,7 @@ def assets():
     force(research='none')
     cat = Catalog.load()
     direct, belt = 'kw_mineunlock_direct','kw_mineunlock_supply'
-    files = {p:Path(p).read_text() for p in (direct+'.fk',belt+'.fk',belt+'.ent')}
+    files = {p:Path(p).read_text(encoding='utf8') for p in (direct+'.fk',belt+'.fk',belt+'.ent')}
     if 'import MineIron' not in files[direct+'.fk']:
         files[direct+'.fk'] = ('import MineIron from "kw_minepush_tap.fk"\n' +
             swap(files[direct+'.fk'], 'box (-6,-2) (2,0) {',
@@ -87,7 +87,7 @@ def assets():
 
 def districts(text):
     """Give the three copper relays one forward extension in the same order."""
-    if "plantCopper northClaim'" in text:
+    if re.search(r"\bplantCopper northClaim\b",text):
         return text
     return swap(text, " east2 plantCopper'", " east2 plantCopper northClaim'")
 
@@ -179,7 +179,9 @@ def check(plan,cat):
     # The forward port is reachable from n3 and covers all 50 sites in the first volley.
     assert plan.count(CLAIM)==plan.count(TIE)==1
     if COPPER in plan:
-        assert plan.index('plantWorks:') < plan.index(COPPER) < plan.index(CLAIM) < plan.index(TIE) < plan.index('plantUtilities:')
+        first=plan.index(COPPER)
+        assert plan.index('plantWorks:') < first < plan.index(CLAIM) < plan.index(TIE) < plan.index('\n]',first)
+        assert plan.index(TIE) < plan.index('plantIndustry:')
     post,near=(read_layout('kw_sortie_'+n+'.fkp') for n in ('point','near'))
     port = next(post.xy(e) for e in post.entities.values() if e.name=='roboport')
     r = cat.entity('roboport')
@@ -201,11 +203,11 @@ if __name__ == '__main__':
     with preview(files):
         assert before == geometry() and files==assets()
         for p in ('kilnway.plan','kilnway-open.plan'):
-            check(Path(p).read_text(),cat)
-    source = districts(Path('kw_districts.py').read_text())
+            check(Path(p).read_text(encoding='utf8'),cat)
+    source = districts(Path('kw_districts.py').read_text(encoding='utf8'))
     assert districts(source)==source
     waves = [(caption,gate,tags+' northClaim' if tags.endswith(' plantCopper') else tags)
              for caption,gate,tags in kd.WAVES]
     with patch.object(kd,'WAVES',waves):
-        assert kd.release(kd.compile_zones()) in integrated(Path('kilnway-open.plan').read_text())
+        assert kd.release(kd.compile_zones()) in integrated(Path('kilnway-open.plan').read_text(encoding='utf8'))
         kd.check_priority()
