@@ -5,7 +5,7 @@ from dock
       game --file ../out/cargo_vulcanus.lua hub=swallow trip=1
       game --file spider.lua requests clear
       game --file spider.lua go 222,268 222,287
-      at +75m
+      at +3h                             # some 28 rockets, one silo
       game --file ../out/cargo_vulcanus.lua hub=swallow trip=0
       game --file spider.lua trash unrequested=yes
       at +3m
@@ -13,8 +13,8 @@ from dock
       game --file spider.lua board x=230 y=276
       game --file spider.lua launch x=230 y=276 platform=swallow
       at +3m
-      game --file ../lua/route.lua name=swallow nauvis:firearm-magazine>1900,ice>100 vulcanus:quiet>7200
-      at +30m
+      game --file ../lua/route.lua name=swallow nauvis:firearm-magazine>1900,ice>100 vulcanus:quiet>36000
+      at +1h
       game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=60 uranium-rounds-magazine=300
       game --file spider.lua drop platform=swallow x=-2 y=-20 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=14 storage-chest=3 medium-electric-pole=18 requester-chest=3 inserter=3
       at +1m
@@ -79,20 +79,18 @@ from dock
       game --file ../out/cargo_vulcanus.lua hub=swallow trip=keep as=vulcanus
       game --file ../out/cargo_nauvis.lua hub=swallow trip=vulcanus as=home
       # its yard comes aboard over Nauvis; the spider rides up from Vulcanus
-      game --file platform.lua go name=swallow to=nauvis
       game --file ../out/cargo_fulgora.lua hub=swallow trip=1
+      game --file ../lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1900,ice>100 vulcanus:quiet>36000
       game --file spider.lua go -2,-32
       game --file spider.lua trash unrequested=yes
-      at +2h
+      at +4h                             # the ship leaves when it is full, the margin is for the silo
       game --file spider.lua trash unrequested=no
-      game --file platform.lua go name=swallow to=vulcanus
       game --file ../out/cargo_fulgora.lua hub=swallow trip=0
-      at +40m
       game --file spider.lua board x=0 y=-42
       game --file spider.lua launch x=0 y=-42 platform=swallow surface=vulcanus
       at +3m
-      game --file ../lua/route.lua name=swallow nauvis:firearm-magazine>1900,ice>100 fulgora:quiet>7200
-      at +90m
+      game --file ../lua/route.lua name=swallow nauvis:firearm-magazine>1900,ice>100 fulgora:quiet>36000
+      at +2h
       game --file spider.lua drop platform=swallow x=-12 y=-10 construction-robot=50 logistic-robot=10 cargo-landing-pad=1 roboport=2 lightning-rod=7
       game --file spider.lua drop platform=swallow x=-12 y=2 spiders=0 accumulator=54 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2
       at +1m
@@ -127,15 +125,13 @@ from dock
       wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-2
       game --file ../out/cargo_gleba.lua hub=martin trip=own as=own
       # the same once more; the nests north of the works fall to mines before the works' spores reach them
-      game --file platform.lua go name=swallow to=nauvis
       game --file ../out/cargo_gleba.lua hub=swallow trip=1
+      game --file ../lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1900,ice>100 fulgora:quiet>36000
       game --file spider.lua go -5,-3
       game --file spider.lua trash unrequested=yes
-      at +2h
+      at +4h
       game --file spider.lua trash unrequested=no
-      game --file platform.lua go name=swallow to=fulgora
       game --file ../out/cargo_gleba.lua hub=swallow trip=0
-      at +40m
       game --file spider.lua board x=6 y=-10
       game --file spider.lua launch x=6 y=-10 platform=swallow surface=fulgora
       at +3m
@@ -277,4 +273,4 @@ from dock
       game --file ../out/cargo_aquilo.lua pad=-28,10 trip=keep
       game --file ../out/cargo_aquilo.lua hub=albatross trip=keep
 ]
-end +80h
+end +90h
