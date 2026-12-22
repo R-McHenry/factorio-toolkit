@@ -58,7 +58,7 @@ e f3/m/m assembling-machine-2 242,263 recipe=rocket-fuel
 e f4/m/m assembling-machine-2 248,263 recipe=rocket-fuel
 e pole/p/1 medium-electric-pole 221,266
 e port_/p/m roboport 222,284
-e silo/m/m rocket-silo 230,276 recipe=rocket-part
+e silo/m/m rocket-silo 230,276 recipe=rocket-part use_transitional_requests=true
 e ~lds/b0 transport-belt 215,262 E net=lds
 e ~lds/b1 transport-belt 216,262 E net=lds
 e ~lds/b2 transport-belt 217,262 E net=lds

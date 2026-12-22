@@ -17,38 +17,40 @@ def hand(key, x, y, d, item, limit="", kind="inserter"):
              f"\"comparator\":\"=\"}}]'{limit}")
 
 
-# the bow: collectors with long hands over the magazines' row on to the chunks' row
-KIND = {"m": "metallic", "c": "carbonic", "o": "oxide"}
-for i, (cx, kinds) in enumerate(((-6, "o"), (-1, "mc"), (4, "o"))):
-    L.append(f"asteroid-collector {cx},-13 N chunk-filter='[" + ",".join(f'"{KIND[k]}-asteroid-chunk"' for k in kinds) + "]'")
-    for j, k in enumerate(kinds):
-        item = KIND[k] + "-asteroid-chunk"
-        hand(f"k{i}{j}", cx - j, -11, "N", item, when(item, "<", 5 if k == "o" else 3), "long-handed-inserter")
-L += [f"transport-belt {x},-9 W" for x in range(4, -10, -1)] + [f"transport-belt -10,{y} S" for y in range(-9, -1)]
-L += ["transport-belt -10,-1 E", "underground-belt -9,-1 E ug=in", "underground-belt -6,-1 E ug=out", "inserter -5,-1 W"]
+# the bow: collectors, long hands over the magazines' row (-11) on to the chunks' row (-10); what no crusher takes goes
+# overboard at that belt's end, so no kind can stop the others
+for x in (-6, -1, 4):
+    L += [f"asteroid-collector {x},-14 N", f"long-handed-inserter {x},-12 N"]
+L += [f"transport-belt {x},-10 W" for x in range(4, -10, -1)] + [f"transport-belt -10,{y} S" for y in range(-10, -2)] + ["inserter -11,-3 E"]
+for key, x, chunk, product, n in (("cm", -3, "metallic", "iron-ore", 400), ("cc", 0, "carbonic", "carbon", 100), ("co", 3, "oxide", "ice", 200)):
+    hand(key, x, -9, "N", chunk + "-asteroid-chunk", when(product, "<", n))
 # magazines: one hand to the bow and the sides, one to the stern
-for x in (-8, -3, 2, 7):
-    L += [f"gun-turret {x},-12", f"inserter {x},-11 S"]
+for x in (-10, -8, -3, 2, 7, 10):
+    L += [f"gun-turret {x},-13", f"inserter {x},-12 S"]
+for x in (-8, -6, 6, 8):
+    L += [f"gun-turret {x},-6", f"long-handed-inserter {x},-9 N"]
 hand("gun1", 4, -1, "W", "firearm-magazine")
 hand("gun2", 4, 0, "W", "firearm-magazine")
 for y in (-1, 0):
     L += [f"transport-belt 5,{y} E", f"underground-belt 6,{y} E ug=in", f"underground-belt 8,{y} E ug=out", f"transport-belt 9,{y} E"]
-L += [f"transport-belt 10,{y} N" for y in range(-1, -10, -1)] + [f"transport-belt {x},-10 W" for x in range(10, -12, -1)]
-L += [f"transport-belt -12,{y} S" for y in range(-10, -3)]
+L += [f"transport-belt 10,{y} N" for y in range(-1, -11, -1)] + [f"transport-belt {x},-11 W" for x in range(10, -12, -1)]
+L += [f"transport-belt -12,{y} S" for y in range(-11, -3)]
 L += [f"transport-belt 10,{y} S" for y in range(0, 19)] + [f"transport-belt {x},19 W" for x in range(10, -12, -1)]
-for x, y, hx, hy, d in ((13, -5, 11, -5, "W"), (-14, -5, -13, -5, "E"), (10, 22, 10, 20, "N"), (-10, 22, -10, 20, "N")):
+for x, y, hx, hy, d in ((13, -5, 11, -5, "W"), (-14, -5, -13, -5, "E"), (13, -8, 11, -8, "W"), (-14, -8, -13, -8, "E"), (10, 22, 10, 20, "N"), (-10, 22, -10, 20, "N")):
     L += [f"gun-turret {x},{y}", f"inserter {hx},{hy} {d}"]
 # south of the hub: magazines and plates
-L += ["mag: assembling-machine-2 -3,6 recipe=firearm-magazine", "inserter -3,4 S", "kiln: electric-furnace 3,6"]
-hand("plates", -4, 4, "N", "iron-plate", when("firearm-magazine", "<", 200))
+L += ["mag: assembling-machine-2 -3,6 recipe=firearm-magazine", "inserter -3,4 S", "kiln: electric-furnace 3,6", "kiln2: electric-furnace 0,6"]
+hand("plates", -4, 4, "N", "iron-plate", when("firearm-magazine", "<", 400))
 hand("ore", 3, 4, "N", "iron-ore", when("iron-ore", ">", 60))      # the oxidizer's ore first
-L.append("plate: inserter 2,4 S" + when("iron-plate", "<", 200))
+hand("ore2", 0, 4, "N", "iron-ore", when("iron-ore", ">", 60))
+L += [f"{k}: inserter {x},4 S" + when("iron-plate", "<", 200) for k, x in (("plate", 2), ("plate2", -1))]
 # power
 for y in (10, 13, 16):
     L += [f"solar-panel {x},{y}" for x in (-9, -6, -3, 2, 5, 8)]
 L += ["substation 0,13", "post: medium-electric-pole -2,-5", "medium-electric-pole 1,-5"]
-L += [f"medium-electric-pole {x},{y}" for x, y in ((4, 1), (-5, 0), (1, 4), (1, 8), (-7, -11), (0, -11), (6, -11), (9, -4), (-9, -4), (11, -4), (-13, -4), (8, 20), (-8, 20), (9, -11), (-11, -8))]
+L += [f"medium-electric-pole {x},{y}" for x, y in ((4, 1), (-5, 0), (1, 4), (1, 8), (-7, -12), (0, -12), (6, -12), (-5, -9), (1, -9), (5, -9),
+                                                  (9, -4), (-9, -4), (11, -7), (-11, -8), (8, 20), (-8, 20))]
 ent("swallow", L)
 
 if __name__ == "__main__":
-    ship("swallow", box=(-17, -14, 15, 26), keep=rect(12, -14, 15, 26) | rect(-17, -14, -12, 26))
+    ship("swallow", box=(-17, -16, 15, 26), keep=rect(12, -16, 15, 26) | rect(-17, -16, -12, 26))

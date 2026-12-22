@@ -64,7 +64,7 @@ def floor(name, layout):
         if e.name in ("asteroid-collector", "thruster"):
             ex, ey = layout.xy(e)
             left -= {(ex + x, ey + y) for x, y in edge_rule(e.name, layout.dir(e) or 0)[1]}
-    n, found = len(left), []
+    c, found = frozenset(left), []
     while left:
         x, y = min(left, key=lambda p: (p[1], p[0]))
         x1 = x
@@ -77,7 +77,7 @@ def floor(name, layout):
         left -= set(rect(x, y, x1, y1))
     with open(os.path.join(OUT, name + "_floor.lua"), "w", newline="\n") as f:
         f.write(FLOOR % (name, ", ".join("{%d, %d, %d, %d}" % r for r in found)))
-    return n
+    return c
 
 
 def ship(name, box, keep=()):
@@ -97,10 +97,11 @@ def ship(name, box, keep=()):
         base = r.layout
     w = place_wires(d, base, pole=IRON, keep_off=frozenset(hub))
     say += [f for f in w.findings if not f.warning]
-    ground = platform_ground([], box=(box[0] - 5, box[1] - 5, box[2] + 5, box[3] + 110), hub=(0, 0))
+    laid = floor(name, w.layout)
+    ground = platform_ground(laid, box=(box[0] - 5, box[1] - 5, box[2] + 5, box[3] + 110), hub=(0, 0))
     say += [f for f in check_ground(w.layout, ground, paste=True) if "asteroid-collector" not in f.msg]
     write_layout(w.layout, os.path.join(OUT, name + ".fkp"))
-    print(f"{name}: {len(w.layout.entities)} entities, {floor(name, w.layout)} floor, {bill(w.layout)}")
+    print(f"{name}: {len(w.layout.entities)} entities, {len(laid)} floor, {bill(w.layout)}")
     for f in say:
         print("  ", f.code, f.where, f.msg[:240])
 

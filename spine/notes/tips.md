@@ -53,3 +53,13 @@
   ten. Changing the design and replaying beats mending the game every time.
 - In orbit a chunk takes a whole slot of the hub, and a collector fills with the common kinds: filter collectors for
   the rare one, and hold a handful of each.
+- A platform is laid like a hull: floor first and without holes, then everything on it (rings round empty space are
+  never floored, collectors jam in unfinished floor, undergrounds need floor over their whole span).
+- What a ship gathers goes past its takers on a belt and overboard at the end: with limits on each kind instead, the
+  kind that is full stops the one that is short.
+- A ship leaves on its own stock (magazines, and ice as the sign that the tanks are full), set in its timetable. The
+  first one left empty-handed and lost its bow.
+- One silo on automatic requests builds a platform by itself: starter pack, floor, mixed loads of machines. The plan
+  only asks for the platform and pastes it. Packs come down on the pad's own request.
+- Count the kit's scarce parts over the whole plan up to where they can be made. 116 medium poles before steel, with 93
+  in the kit, was a stall two hours in.

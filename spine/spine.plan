@@ -178,7 +178,26 @@ paste out/plant.fkp @0,0 ghosts
   paste out/spine_a6.fkp @0,0 ghosts
   heavy: paste out/mall2.fkp @0,0 ghosts
   when built heavy
-  ( [ yard: paste out/silo.fkp @0,0 ghosts
+  ( [ # the silo sends up whatever a platform's ghosts lack, starter packs too, and brings packs down to the pad
+      yard: paste out/silo.fkp @0,0 ghosts
+      when built yard
+      game --file platform.lua create name=lantern
+      when made space-platform-starter-pack >= 1 and finished @230,276 >= 50
+      at +10m
+      game --file out/lantern_floor.lua surface=platform-1
+      orbit: paste out/lantern.fkp @0,0 ghosts on platform-1
+      when built orbit
+      wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-1
+      request @91,291 cargo-landing-pad space-science-pack=400
+      when research space-platform-thruster
+      game --file platform.lua create name=swallow
+      when made space-platform-starter-pack >= 2
+      at +30m
+      game --file out/swallow_floor.lua surface=platform-2
+      at +60m                            # its floor stands before its collectors
+      ship: paste out/swallow.fkp @0,0 ghosts on platform-2
+      when built ship
+      wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-2
     ]
     [ # lasting power: the road east, then the reactors and their uranium by the lake
       road: paste out/road.fkp @0,0 ghosts

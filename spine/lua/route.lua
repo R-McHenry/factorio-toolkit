@@ -1,0 +1,23 @@
+-- A platform's timetable, as its schedule screen sets it: ARGS name=P then a stop each, PLANET or
+-- PLANET:ITEM>N,ITEM<N,...,quiet>SECONDS (no = in them; all of them hold before it leaves). It repeats for ever.
+local kv, p = ARGS.kv, nil
+for _, q in pairs(game.forces.player.platforms) do if q.name == kv.name then p = q end end
+local records = {}
+for _, w in ipairs(ARGS.words) do
+  local planet, rest = w:match("^([%w-]+):?(.*)$")
+  local conds = {}
+  for c in rest:gmatch("[^,]+") do
+    local item, op, n = c:match("^([%w-]+)([<>])(%d+)$")
+    if item ~= "quiet" then
+      local kind = prototypes.fluid[item] and "fluid" or "item"
+      conds[#conds + 1] = {type = kind == "fluid" and "fluid_count" or "item_count", compare_type = "and",
+        condition = {first_signal = {type = kind, name = item}, comparator = op, constant = tonumber(n)}}
+    else
+      conds[#conds + 1] = {type = "inactivity", compare_type = "and", ticks = 60 * tonumber(n)}
+    end
+  end
+  records[#records + 1] = {station = planet, wait_conditions = conds}
+end
+p.schedule = {current = tonumber(kv.at or 1), records = records}
+p.paused = false
+rcon.print(p.name .. ": " .. #records .. " stops")

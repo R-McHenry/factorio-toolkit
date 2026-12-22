@@ -1,25 +1,25 @@
 # written by make_lantern.py
-asteroid-collector -6,-13 N chunk-filter='["oxide-asteroid-chunk"]'
-k00: long-handed-inserter -6,-11 N use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"oxide-asteroid-chunk"},"comparator":"<","constant":5}'
-asteroid-collector -1,-13 N chunk-filter='["metallic-asteroid-chunk","carbonic-asteroid-chunk"]'
-k10: long-handed-inserter -1,-11 N use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"metallic-asteroid-chunk"},"comparator":"<","constant":3}'
-k11: long-handed-inserter -2,-11 N use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"carbonic-asteroid-chunk"},"comparator":"<","constant":3}'
-asteroid-collector 4,-13 N chunk-filter='["oxide-asteroid-chunk"]'
-k20: long-handed-inserter 4,-11 N use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"oxide-asteroid-chunk"},"comparator":"<","constant":5}'
-transport-belt 4,-9 W
-transport-belt 3,-9 W
-transport-belt 2,-9 W
-transport-belt 1,-9 W
-transport-belt 0,-9 W
-transport-belt -1,-9 W
-transport-belt -2,-9 W
-transport-belt -3,-9 W
-transport-belt -4,-9 W
-transport-belt -5,-9 W
-transport-belt -6,-9 W
-transport-belt -7,-9 W
-transport-belt -8,-9 W
-transport-belt -9,-9 W
+asteroid-collector -6,-14 N
+long-handed-inserter -6,-12 N
+asteroid-collector -1,-14 N
+long-handed-inserter -1,-12 N
+asteroid-collector 4,-14 N
+long-handed-inserter 4,-12 N
+transport-belt 4,-10 W
+transport-belt 3,-10 W
+transport-belt 2,-10 W
+transport-belt 1,-10 W
+transport-belt 0,-10 W
+transport-belt -1,-10 W
+transport-belt -2,-10 W
+transport-belt -3,-10 W
+transport-belt -4,-10 W
+transport-belt -5,-10 W
+transport-belt -6,-10 W
+transport-belt -7,-10 W
+transport-belt -8,-10 W
+transport-belt -9,-10 W
+transport-belt -10,-10 S
 transport-belt -10,-9 S
 transport-belt -10,-8 S
 transport-belt -10,-7 S
@@ -27,19 +27,30 @@ transport-belt -10,-6 S
 transport-belt -10,-5 S
 transport-belt -10,-4 S
 transport-belt -10,-3 S
-transport-belt -10,-2 S
-transport-belt -10,-1 E
-underground-belt -9,-1 E ug=in
-underground-belt -6,-1 E ug=out
-inserter -5,-1 W
-gun-turret -8,-12
-inserter -8,-11 S
-gun-turret -3,-12
-inserter -3,-11 S
-gun-turret 2,-12
-inserter 2,-11 S
-gun-turret 7,-12
-inserter 7,-11 S
+inserter -11,-3 E
+cm: inserter -3,-9 N use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":400}'
+cc: inserter 0,-9 N use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":100}'
+co: inserter 3,-9 N use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":200}'
+gun-turret -10,-13
+inserter -10,-12 S
+gun-turret -8,-13
+inserter -8,-12 S
+gun-turret -3,-13
+inserter -3,-12 S
+gun-turret 2,-13
+inserter 2,-12 S
+gun-turret 7,-13
+inserter 7,-12 S
+gun-turret 10,-13
+inserter 10,-12 S
+gun-turret -8,-6
+long-handed-inserter -8,-9 N
+gun-turret -6,-6
+long-handed-inserter -6,-9 N
+gun-turret 6,-6
+long-handed-inserter 6,-9 N
+gun-turret 8,-6
+long-handed-inserter 8,-9 N
 gun1: inserter 4,-1 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
 gun2: inserter 4,0 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
 transport-belt 5,-1 E
@@ -59,28 +70,30 @@ transport-belt 10,-6 N
 transport-belt 10,-7 N
 transport-belt 10,-8 N
 transport-belt 10,-9 N
-transport-belt 10,-10 W
-transport-belt 9,-10 W
-transport-belt 8,-10 W
-transport-belt 7,-10 W
-transport-belt 6,-10 W
-transport-belt 5,-10 W
-transport-belt 4,-10 W
-transport-belt 3,-10 W
-transport-belt 2,-10 W
-transport-belt 1,-10 W
-transport-belt 0,-10 W
-transport-belt -1,-10 W
-transport-belt -2,-10 W
-transport-belt -3,-10 W
-transport-belt -4,-10 W
-transport-belt -5,-10 W
-transport-belt -6,-10 W
-transport-belt -7,-10 W
-transport-belt -8,-10 W
-transport-belt -9,-10 W
-transport-belt -10,-10 W
-transport-belt -11,-10 W
+transport-belt 10,-10 N
+transport-belt 10,-11 W
+transport-belt 9,-11 W
+transport-belt 8,-11 W
+transport-belt 7,-11 W
+transport-belt 6,-11 W
+transport-belt 5,-11 W
+transport-belt 4,-11 W
+transport-belt 3,-11 W
+transport-belt 2,-11 W
+transport-belt 1,-11 W
+transport-belt 0,-11 W
+transport-belt -1,-11 W
+transport-belt -2,-11 W
+transport-belt -3,-11 W
+transport-belt -4,-11 W
+transport-belt -5,-11 W
+transport-belt -6,-11 W
+transport-belt -7,-11 W
+transport-belt -8,-11 W
+transport-belt -9,-11 W
+transport-belt -10,-11 W
+transport-belt -11,-11 W
+transport-belt -12,-11 S
 transport-belt -12,-10 S
 transport-belt -12,-9 S
 transport-belt -12,-8 S
@@ -133,6 +146,10 @@ gun-turret 13,-5
 inserter 11,-5 W
 gun-turret -14,-5
 inserter -13,-5 E
+gun-turret 13,-8
+inserter 11,-8 W
+gun-turret -14,-8
+inserter -13,-8 E
 gun-turret 10,22
 inserter 10,20 N
 gun-turret -10,22
@@ -140,9 +157,12 @@ inserter -10,20 N
 mag: assembling-machine-2 -3,6 recipe=firearm-magazine
 inserter -3,4 S
 kiln: electric-furnace 3,6
-plates: inserter -4,4 N use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":200}'
+kiln2: electric-furnace 0,6
+plates: inserter -4,4 N use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":400}'
 ore: inserter 3,4 N use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":60}'
+ore2: inserter 0,4 N use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":60}'
 plate: inserter 2,4 S circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":200}'
+plate2: inserter -1,4 S circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":200}'
 solar-panel -9,10
 solar-panel -6,10
 solar-panel -3,10
@@ -168,14 +188,15 @@ medium-electric-pole 4,1
 medium-electric-pole -5,0
 medium-electric-pole 1,4
 medium-electric-pole 1,8
-medium-electric-pole -7,-11
-medium-electric-pole 0,-11
-medium-electric-pole 6,-11
+medium-electric-pole -7,-12
+medium-electric-pole 0,-12
+medium-electric-pole 6,-12
+medium-electric-pole -5,-9
+medium-electric-pole 1,-9
+medium-electric-pole 5,-9
 medium-electric-pole 9,-4
 medium-electric-pole -9,-4
-medium-electric-pole 11,-4
-medium-electric-pole -13,-4
+medium-electric-pole 11,-7
+medium-electric-pole -11,-8
 medium-electric-pole 8,20
 medium-electric-pole -8,20
-medium-electric-pole 9,-11
-medium-electric-pole -11,-8

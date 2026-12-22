@@ -1,20 +1,21 @@
 # The ship to the inner planets. The hub (0,0; x -4..3, y -4..3) is its store: crushers north of it, a furnace and the
 # maker of magazines south, water and the two thruster fluids east and west, all handed in and out of it. The bow is a
-# row of turrets and collectors over two belts: magazines (row -10, round to the stern) and chunks (row -9, to the
-# hub's west side). Panels behind, thrusters last. The hub's count is the stock wire.
+# row of turrets and collectors over two belts: magazines (row -11, down both sides and round to the stern) and chunks
+# (row -10, past the crushers and overboard). Panels behind, thrusters last. The hub's count is the stock wire.
 import Crush from "lantern.fk"
 import ChemPlant, Assembler from "machines.fk"
 
-module Bow box (-17, -14) (15, 26) {
+module Bow box (-17, -16) (15, 26) {
   l = Literal<file="ents/swallow.ent"> @(0, 0)
   port stock: wire post.circuit
-  port k00_: wire k00.circuit
-  port k10_: wire k10.circuit
-  port k11_: wire k11.circuit
-  port k20_: wire k20.circuit
+  port cm_: wire cm.circuit
+  port cc_: wire cc.circuit
+  port co_: wire co.circuit
   port plates_: wire plates.circuit
   port ore_: wire ore.circuit
   port plate_: wire plate.circuit
+  port ore2_: wire ore2.circuit
+  port plate2_: wire plate2.circuit
 }
 # One hand from the hub into a machine beside it, while the hub holds more than `keep` of the item.
 module Feed<item, keep> box (0, 0) (0, 0) {
@@ -31,9 +32,9 @@ module Thrust box (-2, -2) (1, 2) {
   port ox: in thruster-oxidizer @(-2, 0, w)
 }
 bow = Bow @(0, 0)
-metal = Crush<chunk=metallic-asteroid-chunk, recipe=metallic-asteroid-crushing, product=iron-ore, short=200> @(-3, 0)
+metal = Crush<chunk=metallic-asteroid-chunk, recipe=metallic-asteroid-crushing, product=iron-ore, short=400> @(-3, 0)
 coal = Crush<chunk=carbonic-asteroid-chunk, recipe=carbonic-asteroid-crushing, product=carbon, short=100> @(0, 0)
-ice = Crush<chunk=oxide-asteroid-chunk, recipe=oxide-asteroid-crushing, product=ice, short=100> @(3, 0)
+ice = Crush<chunk=oxide-asteroid-chunk, recipe=oxide-asteroid-crushing, product=ice, short=200> @(3, 0)
 w1 = ChemPlant<recipe=ice-melting> @(-7, -3)
 w2 = ChemPlant<recipe=ice-melting> @(6, -3)
 oxid = ChemPlant<recipe=thruster-oxidizer> @(-7, 2)
@@ -48,4 +49,4 @@ net wa: w1.out1 -> oxid.in1
 net wb: w2.out2 -> fuel.in2
 net ox: oxid.out1, oxid.out2 -> t1.ox, t2.ox
 net fu: fuel.out1, fuel.out2 -> t1.fuel, t2.fuel
-wire stock red: bow.stock -> bow.k00_, bow.k10_, bow.k11_, bow.k20_, bow.plates_, bow.ore_, bow.plate_, metal.stock, coal.stock, ice.stock, fw1.stock, fw2.stock, fo.stock, ff.stock
+wire stock red: bow.stock -> bow.cm_, bow.cc_, bow.co_, bow.plates_, bow.ore_, bow.plate_, bow.ore2_, bow.plate2_, metal.stock, coal.stock, ice.stock, fw1.stock, fw2.stock, fo.stock, ff.stock
