@@ -1,9 +1,11 @@
-"""The fence of mines round the standing base, and the west's roboports."""
+"""The fence of mines round the standing base, and the west's roboports. The west and the north, where the nests come from first, are a file
+of their own (out/guard_west.fkp), pasted as soon as the mall has made ports; the rest follows when the base has its far places."""
 from base import *
 from make_lantern import ent
-PORTS = [(40, 108), (5, 95), (-40, 95), (-36, 52)]
+PORTS = [(40, 108), (5, 95), (-40, 95), (-36, 52), (-60, 5), (47, 28)]
 # rows: from, to; a second one two cells further in stands between its mines (a mine wakes at 2.5 cells)
-ROWS = [((-90, 10), (-90, 142)),                                  # west
+ROWS = [((-90, -26), (-90, 142)),                                 # west
+        ((-88, -29), (92, -29)),                                  # north, under the lake
         ((94, -33), (198, -33)),                                  # north
         ((214, -104), (318, -104)), ((318, -100), (318, 0)),      # the far iron
         ((412, 32), (496, 32)), ((412, 136), (500, 136)),         # the uranium and the reactors, the lake on their east
@@ -22,4 +24,4 @@ for (x0, y0), (x1, y1) in ROWS:
 ent("guard", [f"roboport {x},{y}" for x, y in PORTS] + [f"land-mine {x},{y}" for x, y in mines])
 print(len(mines), "mines")
 if __name__ == "__main__":
-    d, lay = district("guard", box=(-100, -110, 520, 340), joins=(-60, 30, 60, 130))
+    d, lay = district("guard", box=(-100, -110, 520, 340), joins=(-60, -10, 105, 130), later={"guard_west": (-100, -31, 93, 150)})
