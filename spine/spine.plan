@@ -192,6 +192,13 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua go 118,226      # it still throws out what it does not ask for, so its requests stay until the mines
       at +7m
       game --file spider.lua go 120,200
+      at +7m                                # the mall may not have had all it asked for: home for the rest, and round once more
+      game --file spider.lua go 62,160
+      when arrived kit-spider
+      at +7m
+      game --file spider.lua go 118,226
+      at +4m
+      game --file spider.lua go 120,200
     ]
   )
   when built blue and built guard
@@ -654,7 +661,8 @@ paste out/plant.fkp @0,0 ghosts
   game --file spider.lua go 30,110      # parked where nothing is built and no decon sweeps it up
 ]
 [ # the spider clears the nests before the cloud finds them. A port's robots load its launchers, and it shoots by itself what comes within
-  # 36 cells: it only has to go and stand there. Home for more after every side
+  # 36 cells: it only has to go and stand there. What lives in a nest comes after it, so it stays till they are all dead, and waits once
+  # more well outside the base for the last of them: led home, thirty small biters ate a thousand pieces in twenty minutes
   when have rocket >= 200
   game --file spider.lua go 85,104
   at +5s
@@ -665,65 +673,91 @@ paste out/plant.fkp @0,0 ghosts
   game --file spider.lua trash unrequested=no
   game --file lua/launchers.lua rocket 50
   at +2m
-  game --file spider.lua go 0,20 -90,-20 -122,-50         # the nest that spreads nearest, west of the lake
+  game --file spider.lua go 0,20 -90,-20 -122,-50      # the nest that spreads nearest, west of the lake
   at +5s
   when arrived kit-spider
-  at +40s
-  game --file spider.lua go -90,-20 0,20 85,104 113,217 185,325      # south of the silo's ground
+  at +2m
+  game --file spider.lua go -90,-20
   at +5s
   when arrived kit-spider
-  at +40s
+  at +1m
+  game --file spider.lua go 0,20 85,104
+  at +5s
+  when arrived kit-spider
+  when have rocket >= 150
+  game --file lua/launchers.lua rocket 50
+  at +2m
+  game --file spider.lua go 113,217 185,325            # south of the silo's ground
+  at +5s
+  when arrived kit-spider
+  at +2m
+  game --file spider.lua go 150,270
+  at +5s
+  when arrived kit-spider
+  at +1m
   game --file spider.lua go 113,217 85,104
   at +5s
   when arrived kit-spider
   when have rocket >= 150
   game --file lua/launchers.lua rocket 50
   at +2m
-  game --file spider.lua go 87,-200 87,-224               # north
+  game --file spider.lua go 87,-200 87,-224            # north
   at +5s
   when arrived kit-spider
-  at +40s
+  at +2m
   game --file spider.lua go 70,-255 91,-268
   at +5s
   when arrived kit-spider
-  at +40s
+  at +2m
   game --file spider.lua go 150,-240 224,-235
   at +5s
   when arrived kit-spider
-  at +40s
+  at +2m
+  game --file spider.lua go 150,-150
+  at +5s
+  when arrived kit-spider
+  at +1m
   game --file spider.lua go 85,104
   at +5s
   when arrived kit-spider
   when have rocket >= 150
   game --file lua/launchers.lua rocket 50
   at +2m
-  game --file spider.lua go -130,-20 -218,-132            # west
+  game --file spider.lua go -130,-20 -218,-132         # west
   at +5s
   when arrived kit-spider
-  at +40s
+  at +2m
   game --file spider.lua go -300,-60 -331,-14
   at +5s
   when arrived kit-spider
-  at +40s
+  at +2m
+  game --file spider.lua go -200,-40
+  at +5s
+  when arrived kit-spider
+  at +1m
   game --file spider.lua go 85,104
   at +5s
   when arrived kit-spider
   when have rocket >= 150
   game --file lua/launchers.lua rocket 50
   at +2m
-  game --file spider.lua go 200,60 330,20 440,-80 462,-68   # east, round the far copper
+  game --file spider.lua go 200,60 330,20 440,-80 462,-68 # east, round the far copper
   at +5s
   when arrived kit-spider
-  at +1m
+  at +2m
   game --file spider.lua go 480,-140 497,-163
   at +5s
   when arrived kit-spider
-  at +1m
+  at +2m
   game --file spider.lua go 465,-190 468,-228
   at +5s
   when arrived kit-spider
+  at +2m
+  game --file spider.lua go 440,-150 330,-40
+  at +5s
+  when arrived kit-spider
   at +1m
-  game --file spider.lua go 440,-150 330,-40 200,60 85,104
+  game --file spider.lua go 200,60 85,104
   at +5s
   when arrived kit-spider
   game --file lua/launchers.lua rocket 50
