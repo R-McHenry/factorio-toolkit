@@ -67,8 +67,8 @@ fast-inserter -22,-22 W
 fast-inserter -22,-20 W
 inserter -26,-21 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":"<","constant":200}'
 passive-provider-chest -27,-21
-requester-chest -23,-24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-requester-chest -23,-18 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+requester-chest -23,-24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+requester-chest -23,-18 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
 heat-pipe -20,-25 N
 heat-pipe -20,-21 N
 heat-pipe -18,-23 N
@@ -115,12 +115,16 @@ inserter -4,-20 W
 requester-chest -5,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"tungsten-plate","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"superconductor","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"carbon-fiber","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"quantum-processor","quality":"normal"}],"index":1}]}'
 inserter -1,-17 N
 passive-provider-chest -1,-16
-cargo-landing-pad 20,12
-roboport -14,12
+pad: cargo-landing-pad -28,10
+port: roboport -20,-7
+port_s-9: storage-chest -23,-9
+port_s-8: storage-chest -23,-8
+port_s-7: storage-chest -23,-7
+port_s-6: storage-chest -23,-6
+robots0: requester-chest -17,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"construction-robot","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"logistic-robot","quality":"normal"}],"index":1}]}'
+robots1: inserter -18,-7 E
 roboport -3,-27
 roboport 10,15
-requester-chest -11,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"construction-robot","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"logistic-robot","quality":"normal"}],"index":1}]}'
-inserter -12,12 E
 storage-chest 13,10
 storage-chest 13,11
 storage-chest 13,12
@@ -135,10 +139,6 @@ silo_out: passive-provider-chest 20,-27
 silo_parts: requester-chest 19,-21 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1000,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":200,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":1000,"index":5,"name":"concrete","quality":"normal"}],"index":1}]}'
 solar-panel -29,-7
 solar-panel -26,-7
-solar-panel -23,-7
-solar-panel -20,-7
-solar-panel -17,-7
-solar-panel -14,-7
 solar-panel -29,-4
 solar-panel -26,-4
 solar-panel -23,-4

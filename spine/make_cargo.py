@@ -9,7 +9,7 @@ from make_landfall import MAKER, ROCKET
 
 ITEMS = json.load(open(os.path.join(HERE, "items.json")))        # item: [stack, how many one rocket lifts], from the game
 AS = {"curved-rail-a": "rail"}
-SLOTS = {"aquilo": 120}           # of the hub's 59, what the ship's own ammunition, ore and fuel leave free
+SLOTS = {"aquilo": 90}           # of the hub's 59, what the ship's own ammunition, ore and fuel leave free
 # the first trip goes down with the spider: the yard's pieces, its robots, ten carriers for the port, a few hands and poles over
 LAND = {"construction-robot": 50, "logistic-robot": 10, "medium-electric-pole": 10, "inserter": 2, "requester-chest": 2}
 GUNS = {"gun-turret": 30, "uranium-rounds-magazine": 150}
@@ -19,7 +19,7 @@ PARTS = {k: 100 for k in ROCKET}
 FROM = {"foundry": "vulcanus", "big-mining-drill": "vulcanus", "tungsten-carbide": "vulcanus", "tungsten-plate": "vulcanus", "metallurgic-science-pack": "vulcanus",
         "holmium-plate": "fulgora", "superconductor": "fulgora", "electromagnetic-plant": "fulgora", "recycler": "fulgora", "electromagnetic-science-pack": "fulgora",
         "biochamber": "gleba", "carbon-fiber": "gleba", "agricultural-science-pack": "gleba",
-        "lithium-plate": "aquilo", "quantum-processor": "aquilo", "cryogenic-science-pack": "aquilo", "carbon": "aboard"}
+        "lithium-plate": "aquilo", "quantum-processor": "aquilo", "railgun-turret": "aquilo", "cryogenic-science-pack": "aquilo", "carbon": "aboard"}
 # what a planet goes on needing (trip=keep)
 KEEP = {
     "vulcanus": {**PARTS, "advanced-circuit": 200, "electric-engine-unit": 200, "electric-mining-drill": 10, "steel-plate": 200, "electronic-circuit": 200, "refined-concrete": 100, "lubricant-barrel": 5},
@@ -28,6 +28,9 @@ KEEP = {
     "aquilo": {**PARTS, "holmium-plate": 200, "superconductor": 200, "tungsten-carbide": 50, "tungsten-plate": 100, "carbon-fiber": 100, "processing-unit": 200, "refined-concrete": 200},
 }
 OWN = {"firearm-magazine": 500, "repair-pack": 20}      # what the ship itself wants aboard over Nauvis (trip=own)
+FAR = {"explosives": 500, "iron-plate": 1000, "steel-plate": 100, "copper-cable": 200, "uranium-fuel-cell": 20, "speed-module": 8, "repair-pack": 50}
+# the far ship makes its own rounds: what they are made of (trip=far of Aquilo's), and more of it when it arms for the edge
+WAYS = {"aquilo": {"far": FAR, "edge": {**FAR, "explosives": 1500, "iron-plate": 4000, "steel-plate": 500, "copper-cable": 1000, "speed-module": 12, "inserter": 10, "assembling-machine-3": 2, "railgun-turret": 7}}}
 PACKS = {"vulcanus": "metallurgic", "fulgora": "electromagnetic", "gleba": "agricultural", "aquilo": "cryogenic"}
 # what flies home, in the ship's hold (trip=PLANET) and down to the pad by the labs (trip=all)
 HOME = {k: {f"{v}-science-pack": 800} for k, v in PACKS.items()} | {"all": {f"{v}-science-pack": 1000 for v in ("space", *PACKS.values())} | {"carbon-fiber": 100}}
@@ -39,7 +42,7 @@ TRIPS = {
                  ["foundry", "big-mining-drill", "tungsten-carbide", "tungsten-ore"]),
     "fulgora": ([(["fulgora_base"], LAND), (["scrap"], ROBOTS), (["fulgora"], {}), (["fulgora_silo"], SILO)], ["electromagnetic-plant", "recycler", "holmium-plate"]),
     "gleba": ([(["gleba_yard"], {**LAND, **GUNS, "land-mine": 150}), (["gleba_line"], ROBOTS), (["gleba"], {}), (["gleba_silo"], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage", "agricultural-tower", "yumako", "jellynut"]),
-    "aquilo": ([(["aquilo"], {**LAND, **ROBOTS, "rocket-fuel": 50}), (["aquilo_lines"], {}), (["aquilo_cells"], {}), (["aquilo_silo"], SILO)], ["cryogenic-plant", "ice-platform", "lithium-plate", "solid-fuel", "quantum-processor"]),
+    "aquilo": ([(["aquilo_west"], {**LAND, "rocket-fuel": 100}), (["aquilo", "-aquilo_west"], ROBOTS), (["aquilo_lines"], {}), (["aquilo_silo"], SILO)], ["cryogenic-plant", "ice-platform", "lithium-plate", "solid-fuel", "quantum-processor"]),
 }
 
 
@@ -55,6 +58,9 @@ def floor(name):
 def load(files, more, made):
     c = Counter()
     for f in files:
+        if f[0] == "-":                              # what an earlier trip brought
+            c.subtract(load([f[1:]], {}, []))
+            continue
         for e in read_layout(os.path.join(OUT, f + ".fkp")).entities.values():
             c[AS.get(e.name, e.name)] += 1
             v = dict(e.attrs).get("request_filters")
@@ -88,7 +94,7 @@ if __name__ == "__main__":
         trips, made = TRIPS.get(planet, ((), ()))
         room = SLOTS.get(planet, 40)
         for i, (files, more) in [(k, ([], v)) for k, v in HOME.items()] if planet == "nauvis" else \
-                list(enumerate(trips, 1)) + [("keep", ([], KEEP[planet])), ("own", ([], OWN))]:
+                list(enumerate(trips, 1)) + [("keep", ([], KEEP[planet])), ("own", ([], OWN))] + [(k, ([], v)) for k, v in WAYS.get(planet, {}).items()]:
             c = load(files, more, made if type(i) is int else [])
             slots = sum(-(-n // ITEMS[k][0]) for k, n in c.items())
             lifts = sum(n / ITEMS[k][1] for k, n in c.items())

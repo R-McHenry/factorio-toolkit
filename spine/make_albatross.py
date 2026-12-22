@@ -67,7 +67,7 @@ for key, hx, x, a, b in (("me", 12, 14, "W", "E"), ("mw", -13, -15, "E", "W")):
               f"{key}{n}: inserter {hx},{c} {b}" + when("firearm-magazine", "<", 120)]
 L += [f"gun-turret -8,{32 + D}" + GUN, f"inserter -9,{30 + D} N", f"gun-turret 9,{32 + D}" + GUN, f"inserter 9,{30 + D} N"]
 # the hub's sides: rockets and railgun rounds west, magazines and plates east
-for key, x, y, recipe, product, n in (("rocket", -7, -3, "rocket", "rocket", 8000), ("rail", -7, 2, "railgun-ammo", "railgun-ammo", 500), ("mag", 6, -3, "firearm-magazine", "firearm-magazine", 4000)):
+for key, x, y, recipe, product, n in (("rocket", -7, -3, "rocket", "rocket", 2000), ("rail", -7, 2, "railgun-ammo", "railgun-ammo", 500), ("mag", 6, -3, "firearm-magazine", "firearm-magazine", 2000)):
     hx, a, b = (-5, "E", "W") if x < 0 else (4, "W", "E")
     L += [f"{key}m: assembling-machine-{2 if key == 'mag' else 3} {x},{y} recipe={recipe}", f"{key}: inserter {hx},{y - 1} {a}" + when(product, "<", n), f"inserter {hx},{y + 1} {b}"]
 L += ["electric-furnace 6,2"]
@@ -92,3 +92,11 @@ ent("albatross", L + RAIL)
 
 if __name__ == "__main__":
     ship("albatross", box=(-18, -18, 17, 35 + D), keep=rect(12, -18, 17, 35 + D) | rect(-18, -18, -13, 35 + D) | rect(-18, -18, 17, -5) | rect(-18, 35 + D, 17, 35 + D), later={"albatross_rail": [f"hull/l/rail{c}" for c in "mhwe-6"]})
+    # for the edge its hands fill the hold: the same two under other limits, pasted over them
+    lay = read_layout(os.path.join(OUT, "albatross.fkp"))
+    new = []
+    for k, n in (("hull/l/rocket", 8000), ("hull/l/mag", 4000)):
+        a = dict(lay.entities[k].attrs)
+        a["circuit_condition"] = a["circuit_condition"].replace('"constant":2000', f'"constant":{n}')
+        new.append(dataclasses.replace(lay.entities[k], attrs=tuple(sorted(a.items()))))
+    write_layout(dataclasses.replace(lay.with_entities(remove=list(lay.entities), add=new), wires=()), os.path.join(OUT, "albatross_full.fkp"))

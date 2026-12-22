@@ -88,17 +88,18 @@ w 0 copper hands/fluor_pole8 hands/fluor_pole9
 w 0 copper hands/fluor_pole9 hands/fluor_pole10
 e +power/p2 medium-electric-pole 1,7 power=0
 e hands/brine_jack pumpjack 79,2 S
-e hands/brine_pole0 medium-electric-pole 4,15
-e hands/brine_pole1 medium-electric-pole 12,17
-e hands/brine_pole2 medium-electric-pole 21,17
-e hands/brine_pole3 medium-electric-pole 27,11
-e hands/brine_pole4 medium-electric-pole 35,7
-e hands/brine_pole5 medium-electric-pole 44,7
-e hands/brine_pole6 medium-electric-pole 51,11
-e hands/brine_pole7 medium-electric-pole 59,10
-e hands/brine_pole8 medium-electric-pole 67,9
-e hands/brine_pole9 medium-electric-pole 73,5
+e hands/brine_pole0 medium-electric-pole 5,15
+e hands/brine_pole1 medium-electric-pole 12,10
+e hands/brine_pole2 medium-electric-pole 20,11
+e hands/brine_pole3 medium-electric-pole 28,7
+e hands/brine_pole4 medium-electric-pole 37,7
+e hands/brine_pole5 medium-electric-pole 46,7
+e hands/brine_pole6 medium-electric-pole 54,7
+e hands/brine_pole7 medium-electric-pole 62,10
+e hands/brine_pole8 medium-electric-pole 70,13
+e hands/brine_pole9 medium-electric-pole 77,8
 e hands/brine_pole10 medium-electric-pole 80,4
+e hands/brine_port roboport 58,8
 e hands/fluor_jack pumpjack -50,63
 e hands/fluor_pole0 medium-electric-pole -1,15
 e hands/fluor_pole1 medium-electric-pole -7,21
@@ -111,6 +112,7 @@ e hands/fluor_pole7 medium-electric-pole -31,55
 e hands/fluor_pole8 medium-electric-pole -40,55
 e hands/fluor_pole9 medium-electric-pole -46,61
 e hands/fluor_pole10 medium-electric-pole -51,61
+e hands/fluor_port roboport -14,57
 e hands/line_warm0_15 heat-pipe 0,15
 e hands/line_warm0_16 heat-pipe 0,16
 e hands/line_warm0_17 heat-pipe 0,17
@@ -118,48 +120,38 @@ e hands/line_warm0_18 heat-pipe 0,18
 e hands/line_warm0_19 heat-pipe 0,19
 e hands/line_warm1_19 heat-pipe 1,19
 e hands/line_warm2_14 heat-pipe 2,14
-e hands/line_warm3_14 heat-pipe 3,14
-e hands/line_warm3_15 heat-pipe 3,15
-e hands/line_warm3_16 heat-pipe 3,16
-e hands/line_warm3_17 heat-pipe 3,17
 e hands/line_warm4_17 heat-pipe 4,17
 e hands/line_warm5_17 heat-pipe 5,17
-e hands/line_warm5_18 heat-pipe 5,18
-e hands/line_warm6_18 heat-pipe 6,18
-e hands/line_warm7_18 heat-pipe 7,18
-e hands/line_warm8_18 heat-pipe 8,18
-e hands/line_warm9_18 heat-pipe 9,18
-e hands/line_warm10_18 heat-pipe 10,18
-e hands/line_warm11_18 heat-pipe 11,18
-e hands/line_warm12_18 heat-pipe 12,18
-e hands/line_warm13_18 heat-pipe 13,18
-e hands/line_warm14_18 heat-pipe 14,18
-e hands/line_warm15_18 heat-pipe 15,18
-e hands/line_warm16_18 heat-pipe 16,18
-e hands/line_warm17_18 heat-pipe 17,18
-e hands/line_warm18_18 heat-pipe 18,18
-e hands/line_warm19_18 heat-pipe 19,18
-e hands/line_warm20_18 heat-pipe 20,18
-e hands/line_warm21_18 heat-pipe 21,18
-e hands/line_warm22_16 heat-pipe 22,16
-e hands/line_warm22_17 heat-pipe 22,17
-e hands/line_warm22_18 heat-pipe 22,18
-e hands/line_warm23_16 heat-pipe 23,16
-e hands/line_warm23_18 heat-pipe 23,18
+e hands/line_warm6_17 heat-pipe 6,17
+e hands/line_warm7_17 heat-pipe 7,17
+e hands/line_warm8_17 heat-pipe 8,17
+e hands/line_warm9_17 heat-pipe 9,17
+e hands/line_warm10_17 heat-pipe 10,17
+e hands/line_warm11_17 heat-pipe 11,17
+e hands/line_warm12_14 heat-pipe 12,14
+e hands/line_warm12_15 heat-pipe 12,15
+e hands/line_warm12_16 heat-pipe 12,16
+e hands/line_warm12_17 heat-pipe 12,17
+e hands/line_warm13_14 heat-pipe 13,14
+e hands/line_warm14_9 heat-pipe 14,9
+e hands/line_warm14_10 heat-pipe 14,10
+e hands/line_warm14_11 heat-pipe 14,11
+e hands/line_warm14_12 heat-pipe 14,12
+e hands/line_warm14_13 heat-pipe 14,13
+e hands/line_warm14_14 heat-pipe 14,14
+e hands/line_warm16_8 heat-pipe 16,8
+e hands/line_warm17_8 heat-pipe 17,8
+e hands/line_warm18_8 heat-pipe 18,8
+e hands/line_warm19_8 heat-pipe 19,8
+e hands/line_warm20_7 heat-pipe 20,7
+e hands/line_warm20_8 heat-pipe 20,8
+e hands/line_warm21_7 heat-pipe 21,7
+e hands/line_warm22_4 heat-pipe 22,4
+e hands/line_warm22_5 heat-pipe 22,5
+e hands/line_warm22_6 heat-pipe 22,6
+e hands/line_warm22_7 heat-pipe 22,7
+e hands/line_warm23_4 heat-pipe 23,4
 e hands/line_warm24_4 heat-pipe 24,4
-e hands/line_warm24_5 heat-pipe 24,5
-e hands/line_warm24_6 heat-pipe 24,6
-e hands/line_warm24_7 heat-pipe 24,7
-e hands/line_warm24_8 heat-pipe 24,8
-e hands/line_warm24_9 heat-pipe 24,9
-e hands/line_warm24_10 heat-pipe 24,10
-e hands/line_warm24_11 heat-pipe 24,11
-e hands/line_warm24_12 heat-pipe 24,12
-e hands/line_warm24_13 heat-pipe 24,13
-e hands/line_warm24_14 heat-pipe 24,14
-e hands/line_warm24_15 heat-pipe 24,15
-e hands/line_warm24_16 heat-pipe 24,16
-e hands/line_warm24_18 heat-pipe 24,18
 e hands/line_warm25_4 heat-pipe 25,4
 e hands/line_warm26_4 heat-pipe 26,4
 e hands/line_warm27_4 heat-pipe 27,4
@@ -195,6 +187,7 @@ e hands/line_warm53_7 heat-pipe 53,7
 e hands/line_warm53_8 heat-pipe 53,8
 e hands/line_warm54_8 heat-pipe 54,8
 e hands/line_warm54_9 heat-pipe 54,9
+e hands/line_warm55_8 heat-pipe 55,8
 e hands/line_warm55_9 heat-pipe 55,9
 e hands/line_warm55_10 heat-pipe 55,10
 e hands/line_warm56_10 heat-pipe 56,10
@@ -395,48 +388,46 @@ e ~brine/line65 pipe 28,5 net=brine
 e ~brine/line66 pipe 27,5 net=brine
 e ~brine/line67 pipe 26,5 net=brine
 e ~brine/line68 pipe 25,5 net=brine
-e ~brine/line69 pipe 25,6 net=brine
-e ~brine/line70 pipe 25,7 net=brine
-e ~brine/line71 pipe 25,8 net=brine
-e ~brine/line72 pipe 25,9 net=brine
-e ~brine/line73 pipe 25,10 net=brine
-e ~brine/line74 pipe 25,11 net=brine
-e ~brine/line75 pipe 25,12 net=brine
-e ~brine/line76 pipe 25,13 net=brine
-e ~brine/line77 pipe 25,14 net=brine
-e ~brine/line78 pipe 25,15 net=brine
-e ~brine/line79 pipe 25,16 net=brine
-e ~brine/line80 pipe 25,17 net=brine
-e ~brine/line81 pipe 25,18 net=brine
-e ~brine/line82 pipe 25,19 net=brine
-e ~brine/line83 pipe 24,19 net=brine
-e ~brine/line84 pipe 23,19 net=brine
-e ~brine/line85 pipe 22,19 net=brine
-e ~brine/line86 pipe 21,19 net=brine
-e ~brine/line87 pipe 20,19 net=brine
-e ~brine/line88 pipe 19,19 net=brine
-e ~brine/line89 pipe 18,19 net=brine
-e ~brine/line90 pipe 17,19 net=brine
-e ~brine/line91 pipe 16,19 net=brine
-e ~brine/line92 pipe 15,19 net=brine
-e ~brine/line93 pipe 14,19 net=brine
-e ~brine/line94 pipe 13,19 net=brine
-e ~brine/line95 pipe 12,19 net=brine
-e ~brine/line96 pipe 11,19 net=brine
-e ~brine/line97 pipe 10,19 net=brine
-e ~brine/line98 pipe 9,19 net=brine
-e ~brine/line99 pipe 8,19 net=brine
-e ~brine/line100 pipe 7,19 net=brine
-e ~brine/line101 pipe 6,19 net=brine
-e ~brine/line102 pipe 5,19 net=brine
-e ~brine/line103 pipe 4,19 net=brine
-e ~brine/line104 pipe 4,18 net=brine
-e ~brine/line105 pipe 3,18 net=brine
-e ~brine/line106 pipe 2,18 net=brine
-e ~brine/line107 pipe 1,18 net=brine
-e ~brine/line108 pipe 1,17 net=brine
-e ~brine/line109 pipe 1,16 net=brine
-e ~brine/line110 pipe 1,15 net=brine
+e ~brine/line69 pipe 24,5 net=brine
+e ~brine/line70 pipe 23,5 net=brine
+e ~brine/line71 pipe 23,6 net=brine
+e ~brine/line72 pipe 23,7 net=brine
+e ~brine/line73 pipe 23,8 net=brine
+e ~brine/line74 pipe 22,8 net=brine
+e ~brine/line75 pipe 21,8 net=brine
+e ~brine/line76 pipe 21,9 net=brine
+e ~brine/line77 pipe 20,9 net=brine
+e ~brine/line78 pipe 19,9 net=brine
+e ~brine/line79 pipe 18,9 net=brine
+e ~brine/line80 pipe 17,9 net=brine
+e ~brine/line81 pipe 16,9 net=brine
+e ~brine/line82 pipe 15,9 net=brine
+e ~brine/line83 pipe 15,10 net=brine
+e ~brine/line84 pipe 15,11 net=brine
+e ~brine/line85 pipe 15,12 net=brine
+e ~brine/line86 pipe 15,13 net=brine
+e ~brine/line87 pipe 15,14 net=brine
+e ~brine/line88 pipe 15,15 net=brine
+e ~brine/line89 pipe 14,15 net=brine
+e ~brine/line90 pipe 13,15 net=brine
+e ~brine/line91 pipe 13,16 net=brine
+e ~brine/line92 pipe 13,17 net=brine
+e ~brine/line93 pipe 13,18 net=brine
+e ~brine/line94 pipe 12,18 net=brine
+e ~brine/line95 pipe 11,18 net=brine
+e ~brine/line96 pipe 10,18 net=brine
+e ~brine/line97 pipe 9,18 net=brine
+e ~brine/line98 pipe 8,18 net=brine
+e ~brine/line99 pipe 7,18 net=brine
+e ~brine/line100 pipe 6,18 net=brine
+e ~brine/line101 pipe 5,18 net=brine
+e ~brine/line102 pipe 4,18 net=brine
+e ~brine/line103 pipe 3,18 net=brine
+e ~brine/line104 pipe 2,18 net=brine
+e ~brine/line105 pipe 1,18 net=brine
+e ~brine/line106 pipe 1,17 net=brine
+e ~brine/line107 pipe 1,16 net=brine
+e ~brine/line108 pipe 1,15 net=brine
 e ~fluor/line0 pipe -49,61 net=fluor
 e ~fluor/line1 pipe -48,61 net=fluor
 e ~fluor/line2 pipe -48,60 net=fluor

@@ -1,6 +1,6 @@
 """A stretch of spine.plan on the bench: python lab/block.py NAME[,NAME] writes lab/.NAME.plan from the lines between `# NAME {` and `# NAME }`.
 Lines that end in `# not on the bench` are left out."""
-import sys, os
+import sys, os, re
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 names, out, on = sys.argv[1].split(","), [], False
 for l in open(os.path.join(here, "spine.plan"), encoding="utf8"):
@@ -10,6 +10,7 @@ for l in open(os.path.join(here, "spine.plan"), encoding="utf8"):
         on = False
     elif on and "# not on the bench" not in l:
         l = l.replace(" out/", " ../out/").replace(" lua/", " ../lua/")
+        l = re.sub(r"platform-(\d)", lambda m: f"platform-{int(m[1]) - 1}", l)       # the bench has no lantern
         out.append(l)
 open(os.path.join(here, "lab", f".{names[0]}.plan"), "w", newline="\n").write("from dock\n[\n" + "".join(out) + "]\nend +" + (sys.argv[2] if len(sys.argv) > 2 else "4h") + "\n")
 print(len(out), "lines")

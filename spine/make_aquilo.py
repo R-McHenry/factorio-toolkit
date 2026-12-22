@@ -14,7 +14,7 @@ works = [f"transport-belt {x},{y} {d}" for x, y, d in belt]
 works += [  # ice onto the belt and off it, fuel to the towers and into stock
     "fast-inserter -29,-12 N", "fast-inserter -24,-12 S", "fast-inserter -22,-22 W", "fast-inserter -22,-20 W",
     "inserter -26,-21 E" + under("solid-fuel", 200), "passive-provider-chest -27,-21",
-    "requester-chest -23,-24 " + ask({"rocket-fuel": 100}), "requester-chest -23,-18 " + ask({"rocket-fuel": 100}),
+    "requester-chest -23,-24 " + ask({"rocket-fuel": 20}), "requester-chest -23,-18 " + ask({"rocket-fuel": 20}),
     "heat-pipe -20,-25 N", "heat-pipe -20,-21 N", "heat-pipe -18,-23 N", "heat-pipe -18,-19 N",
     # lithium by way of two furnaces onto the north lane, and into the fluoroketone
     "electric-furnace -9,3", "electric-furnace -2,3", "inserter -9,5 S", "inserter -2,5 S", "inserter -9,1 S", "inserter -2,1 S",
@@ -35,14 +35,14 @@ works += [  # ice onto the belt and off it, fuel to the towers and into stock
     "inserter -3,-14 W", "passive-provider-chest -2,-14",
     "inserter -4,-20 W", "requester-chest -5,-20 " + ask({"tungsten-plate": 60, "superconductor": 100, "carbon-fiber": 40, "quantum-processor": 100}),
     "inserter -1,-17 N", "passive-provider-chest -1,-16",
-    # the yard: pad, roboport, the maker of the silo and the silo
-    "cargo-landing-pad 20,12", "roboport -14,12", "roboport -3,-27", "roboport 10,15", *robots(-11, 12, -12, "E"), "storage-chest 13,10", "storage-chest 13,11", "storage-chest 13,12", "storage-chest 13,13",
+    # the yard: pad and first port stand with the west corner, warm from the start; then the other ports, the maker of the silo and the silo
+    "pad: cargo-landing-pad -28,10", "port: roboport -20,-7", *[f"port_s{y}: storage-chest -23,{y}" for y in range(-9, -5)], *[f"robots{i}: {r}" for i, r in enumerate(robots(-17, -7, -18, "E"))], "roboport -3,-27", "roboport 10,15", "storage-chest 13,10", "storage-chest 13,11", "storage-chest 13,12", "storage-chest 13,13",
     "silo: rocket-silo 13,-23 recipe=rocket-part use_transitional_requests=true",
     "silo_hand1: fast-inserter 8,-23 W", "silo_load: requester-chest 7,-23 " + ask(ROCKET),
     "silo_maker: assembling-machine-2 20,-24 recipe=rocket-silo", "silo_hand2: fast-inserter 19,-22 S", "silo_hand3: fast-inserter 20,-26 S", "silo_out: passive-provider-chest 20,-27",
     "silo_parts: requester-chest 19,-21 " + ask(MAKER)]
 works += [f"solar-panel {x},{y}" for x, y in     # a few kilowatts, enough to melt the first ice
-          [(x, -7) for x in range(-29, -13, 3)] + [(x, -4) for x in (-29, -26, -23, -17, -14)] + [(x, 4) for x in range(-29, -19, 3)]]
+          [(x, y) for y in (-7, -4) for x in (-29, -26)] + [(x, -4) for x in (-23, -17, -14)] + [(x, 4) for x in range(-29, -19, 3)]]
 
 
 BOXES = json.load(open(os.path.join(os.path.dirname(fk.__file__), "facts", "data", "fluidboxes.json")))["entities"]
@@ -302,6 +302,14 @@ def line(lay, base, net, start, wells, box, sea):
         i, at = max(best[0], i + 1), best[2]
         posts.append(at)
         taken.add(at)
+    # a port as far out as the works' own still link to, by one of the poles: its robots lay the rest
+    ports = [base.xy(e) for e in base.entities.values() if e.name == "roboport"]
+    spots = [(math.dist((x, y), way[0]) + 3 * len(body & sea), x, y) for px, py in posts for x in range(px - 5, px + 6) for y in range(py - 5, py + 6)
+             for body in [rect(x - 2, y - 2, x + 1, y + 1)] if not body & taken and body & rect(px - 3, py - 3, px + 3, py + 3)
+             and any(max(abs(x - a), abs(y - b)) <= 48 for a, b in ports)]
+    _, x, y = min(spots)
+    print(f"  {name}: well {way[0]}, port {(x, y)}")
+    lay = lay.with_entities(add=[lay.entity(f"hands/{name}_port", "roboport", x, y, 0)])
     lay = lay.with_entities(add=[lay.entity(f"hands/{name}_pole{i}", "medium-electric-pole", x, y, 0) for i, (x, y) in enumerate(posts)])
     ks = [first] + [f"hands/{name}_pole{i}" for i in range(len(posts))]
     lay = dataclasses.replace(lay, wires=tuple(lay.wires) + tuple(WireRec("0", "copper", *sorted(p)) for p in zip(ks, ks[1:])))
@@ -332,7 +340,7 @@ if __name__ == "__main__":
     SITES["aquilo"] = sea - {(18, 0), (1, -22), (20, -21), (20, -20)}    # cells of sea filled for a corner of a machine
     d, lay = district("aquilo", box=BOX, planet="aquilo", before=[], edit=heated("hands", BOX, hard("aquilo") | rect(-35, 15, 12, 17), [(-20, -17), (-20, -21), (-20, -25)], LANES))
     # the west corner by itself: what makes the heat and the power, warm before the rest is built
-    keep = {k for k, e in lay.entities.items() if e.name == "solar-panel" or is_pole(e) or lay.xy(e)[0] <= -11 and lay.xy(e)[1] <= -9}
+    keep = {k for k, e in lay.entities.items() if e.name == "solar-panel" or is_pole(e) and lay.xy(e)[0] <= 0 or k.startswith(("hands/pad", "hands/port", "hands/robots")) or lay.xy(e)[0] <= -11 and lay.xy(e)[1] <= -6}
     west = lay.with_entities(remove=[k for k in lay.entities if k not in keep])
     west = dataclasses.replace(west, wires=tuple(w for w in west.wires if w.a in keep and w.b in keep))
     warmed, todo = set(), [(-20, -17), (-20, -21), (-20, -25)]                # what the towers warm with only this standing
@@ -347,6 +355,8 @@ if __name__ == "__main__":
     print("  west:", len(pipes - warmed), "heat pipes cut off,", "cold until the rest stands:", chill[:9], write_layout(west, os.path.join(OUT, "aquilo_west.fkp")).entities, "entities", islands(west)[:4])
     con, plat = floor("aquilo", lay, SITES["aquilo", "ice"], sea)
     print(len(con), "concrete", len(plat), "ice platform")
+    con, plat = floor("aquilo_west", west, SITES["aquilo", "ice"], sea)
+    print("  under the west corner:", len(con), "concrete", len(plat), "ice platform")
     lines(lay, [("brine", (1, 15), [(79, 2), (90, 10), (92, 17)]), ("fluor", (-3, 15), [(-50, 63)])], (-60, -20, 98, 80), hard("aquilo"))
     # what the works make for themselves, and the silo, are pasted when the rest stands
     rest = lay

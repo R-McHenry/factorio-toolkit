@@ -1,0 +1,58 @@
+fkp 3 albatross
+inst coal module origin 0,0 rot 0 box -1,-8,0,-5
+inst coal/l literal origin 0,0 rot 0
+inst enough module origin 1,38 rot 3 box 0,-1,0,0
+inst enough/p literal origin 1,38 rot 3
+inst fuel module origin 8,23 rot 0 box -1,-1,1,1
+inst fuel2 module origin 8,13 rot 0 box -1,-1,1,1
+inst fuel2/m literal origin 8,13 rot 0
+inst fuel/m literal origin 8,23 rot 0
+inst hull module origin 0,0 rot 0 box -18,-18,17,47
+inst hull/l literal origin 0,0 rot 0
+inst ice module origin 3,0 rot 0 box -1,-8,0,-5
+inst ice/l literal origin 3,0 rot 0
+inst metal module origin -3,0 rot 0 box -1,-8,0,-5
+inst metal/l literal origin -3,0 rot 0
+inst oxid module origin -9,23 rot 0 box -1,-1,1,1
+inst oxid2 module origin -9,13 rot 0 box -1,-1,1,1
+inst oxid2/m literal origin -9,13 rot 0
+inst oxid/m literal origin -9,23 rot 0
+inst r module origin 0,23 rot 0 box -2,-2,2,2
+inst r/m literal origin 0,23 rot 0
+inst se1 module origin 5,28 rot 0 box -1,-2,1,2
+inst se1/m literal origin 5,28 rot 0
+inst se2 module origin 5,33 rot 0 box -1,-2,1,2
+inst se2/m literal origin 5,33 rot 0
+inst slow module origin -2,38 rot 3 box 0,-1,0,0
+inst slow/p literal origin -2,38 rot 3
+inst sw1 module origin -5,28 rot 0 box -1,-2,1,2
+inst sw1/m literal origin -5,28 rot 0
+inst sw2 module origin -5,33 rot 0 box -1,-2,1,2
+inst sw2/m literal origin -5,33 rot 0
+inst t1 module origin -4,44 rot 0 box -2,-2,1,2
+inst t1/l literal origin -4,44 rot 0
+inst t2 module origin 4,44 rot 0 box -2,-2,1,2
+inst t2/l literal origin 4,44 rot 0
+inst tfu module origin 5,38 rot 0 box -1,-1,1,1
+inst tfu/m literal origin 5,38 rot 0
+inst tox module origin -6,38 rot 0 box -1,-1,1,1
+inst tox/m literal origin -6,38 rot 0
+inst w1 module origin -9,6 rot 0 box -1,-1,1,1
+inst w1/m literal origin -9,6 rot 0
+inst w2 module origin 8,6 rot 0 box -1,-1,1,1
+inst w2/m literal origin 8,6 rot 0
+inst want module origin 9,2 rot 0 box 0,-1,1,0
+inst want/l literal origin 9,2 rot 0
+inst xe module origin 3,23 rot 1 box -1,-1,1,0
+inst xe/m literal origin 3,23 rot 1
+inst xw module origin -3,23 rot 3 box -1,-1,1,0
+inst xw/m literal origin -3,23 rot 3
+net fu
+net fu2
+net fu3
+net ox
+net ste
+net stw
+net water
+e hull/l/mag inserter 4,-4 W circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":4000}' circuit_enabled=true
+e hull/l/rocket inserter -5,-4 E circuit_condition='{"first_signal":{"type":"item","name":"rocket"},"comparator":"<","constant":8000}' circuit_enabled=true
