@@ -81,7 +81,7 @@ def data():
     assert sum(group['count'] for group in terrain['waves'])==sum(
         names[k][0] in owners and names[k][0]!='uranium' for *_,k in rows)
     priority=set(ZONES['works'].split()) - {'coal','steelrow','mill','cuMill','shop','shopPort','busPort'}
-    priority.update(('speedway pressOre pressCross steelLift driveRelay driveCell driveMotor driveFrames plateBuffer hatchery hatchJoin hatchTip oilKit copperPass boardBridge pipeShop westRelay westQuarry westRoad westPort westBooster hiveFuel upperCopper pitCrew turbines grid wireAssist westDig westMix westRow westBins westLink westFuel coalHopper bankFuel linePress labPush drillCircuits westCoal westTunnels coalReserve primeCore techGears cratePress machineFeed machineStore pitFuel spentBin portChips '
+    priority.update(('speedway pressOre pressCross steelLift driveRelay driveCell driveMotor driveFrames plateBuffer hatchery hatchJoin hatchTip oilKit copperPass boardBridge pipeShop westRelay westQuarry westRoad westPort westBooster hiveFuel upperCopper pitCrew turbines grid wireAssist westDig westMix westRow westBins westLink westFuel coalHopper bankFuel rowFuel northCopperRow eastPower motorIron blueTail pitGuard linePress labPush drillCircuits westCoal westTunnels coalReserve primeCore techGears cratePress machineFeed machineStore pitFuel spentBin portChips '
                      'relaySteel bank portWorks westBuffer primeMetals armWing armSpan robotBoards '
                      'frameLift poleWire lineStore westGearHands wirePlate amFeed westDraw copperInfill prime pressArms study foundryArms foundryFast pressFeed starterReach beltMill westBelts redOre redOverflow redSpur studyBoost steamIron caseShop poleFeed caseFeed').split())
     terrain['priority']=[i for i,key in enumerate(names) if (key[0] in priority and key[5]!="plantUtilities") or key[5]=="plantWorks"]
@@ -108,6 +108,7 @@ def data():
             sites.append((u,v,n))
     terrain['surveys']=survey_layers(sites)
     terrain['supply']=supply_rows()
+    terrain['progress']=district_progress(names,rows,sites,terrain)
     terrain['origins']={idx:(u,v) for idx,((x,y,*_),(u,v,n)) in enumerate(zip(rows,sites)) if (x,y)!=(u,v)}
     return names,rows,terrain
 
@@ -120,7 +121,11 @@ def scope():
 
 # New openings share the same views, production table and map labels.
 OPENINGS={
-    'kw_bank124':'Shared steel and fuel',
+    'kw_directarms118':'Direct inserter supply',
+    'kw_forge124':'Three coal bins',
+    'kw_priority132':'Construction priority',
+    'kw_beyond140':'Shared steel and fuel',
+    'kw_bank124':'Shared steel at 2h04',
     'kw_millwing124':'Mine and wing',
     'kw_wing110':'Early inserter wing',
     'kw_lift118':'Direct circuit feed',
@@ -136,6 +141,53 @@ OPENINGS={
 }
 
 
+def district_progress(names,rows,sites,world):
+    """Count the latest evidence for each district, once per distinct site."""
+    from collections import defaultdict
+    index={q:i for i,q in enumerate(sites[:world['planned']])}
+    target=scope()
+    groups=defaultdict(set)
+    first=set(world['priority'])
+    for q,zone in target.items():
+        i=index[q]
+        k=rows[i][-1]
+        label=names[k][0]
+        if label in ('westDig','westMix','westRow','westRoad','westFuel','coalHopper'):
+            title='West iron'
+        elif label in ('bank','relaySteel','rowFuel','bankFuel','westDraw'):
+            title='Steel for construction'
+        elif label in ('westPort','portWorks','portChips','northCopperRow','redSpur','portGears','westGearHands','redOre','redOverflow','blueTail'):
+            title='Roboports and red circuits'
+        elif label in ('armWing','armSpan','eastPower'):
+            title='Inserter wing and power'
+        elif zone=='defence' or q[2]=='land-mine':
+            title='Defence and perimeter'
+        elif k in first:
+            title='Other early supplies'
+        else:
+            title={'industry':'Circuit and engine lines','eastIron':'Eastern iron','works':'Bus head',
+                   'campus':'Science campus','bulk':'Bus and materials','advanced':'Purple and yellow',
+                   'utilities':'Power and labs','service':'Service network','flight':'Rockets and flight',
+                   'ridge':'Northern extension','mall':'Midgame mall','other':'Other construction'}.get(zone,zone.capitalize())
+        groups[title].add(i)
+    totals=set().union(*groups.values())
+    assert len(totals)==len(target)==sum(map(len,groups.values()))
+    order=['West iron','Steel for construction','Roboports and red circuits',
+           'Inserter wing and power','Other early supplies']
+    assert all(g in groups for g in order)
+    order+=sorted(set(groups)-set(order))
+    display={'All Nauvis sites':totals,**{title:groups[title] for title in order}}
+    table=[]
+    for layer in world['surveys']:
+        if not layer.get('history'):continue
+        state=layer['state']
+        summary=[[title,len(group),sum(i in state for i in group),sum(state.get(i)==1 for i in group)]
+                 for title,group in display.items()]
+        assert summary[0][2:]==[layer['count'],layer['built']]
+        table.append(dict(label=layer['label'].replace(' · Orders and builds',''),run=layer['run'],rows=summary))
+    return table
+
+
 def supply_rows():
     """Compare identical elapsed minutes. Blank cells are never forecast."""
     from kw_window import read,record
@@ -148,7 +200,7 @@ def supply_rows():
         if first is None:continue
         data={}; flow={}; construction={}
         for t,b in series.items():
-            if t%3600 or t<=90*3600 or t>136*3600:continue
+            if t%3600 or t<=90*3600 or t>160*3600:continue
             data[t//3600]=[sum(b['robots'])]+[b['made'].get(k,0)-first['made'].get(k,0)
               for k in ('inserter','electric-mining-drill','assembling-machine-2','transport-belt',
                         'underground-belt','steel-plate','advanced-circuit','roboport','logistic-science-pack','military-science-pack')]
@@ -197,7 +249,7 @@ def survey_layers(sites):
     recent=[]
     for run in OPENINGS:
         recent.extend(history_layer(sites,run))
-        recent.extend(read_layers(sites,run,(5755,5985,6295,6350,6595,6710,6715,7075,7430,7795,7910,8390)))
+        recent.extend(read_layers(sites,run,(5755,5985,6295,6350,6595,6710,6715,7075,7430,7795,7910,8390,8990,9590)))
     return (recent + history_layer(sites, 'kw_supplyfirst105b') +
             read_layers(sites, 'kw_supplyfirst105b', (5985,6295)) +
             history_layer(sites, 'kw_direct110') +
@@ -304,7 +356,7 @@ def read_layers(sites, run, times):
             if run == 'kw_share121':zone='Military science'
             if run == 'kw_cleanhand100' or seconds == 5880:zone='Starter mall'
             if run in OPENINGS or run in ('kw_supplyfirst105b','kw_direct110','kw_fullpower140','kw_openworks110','kw_drillarm110','kw_firstmill118','kw_speedway132','kw_throughput131','kw_supplyline110','kw_fuelmain110','kw_crossing112','kw_forgefirst118','kw_expansion132','kw_headwater118','kw_drillfirst105','kw_foundries124','kw_span124','kw_supply110','kw_iron96','kw_works110','kw_port106','kw_surge110','kw_supplyfirst110','kw_link110','kw_encore118','kw_harvest118','kw_fuel112'):
-                zone={5755:'Science feed',5800:'Districts',5985:'Copper feed',6295:'Starter',6350:'Main bus',6595:'Perimeter',6710:'West iron',6715:'Military science',7075:'First builds',7430:'First builds',7795:'First builds',7910:'Districts',8390:'Districts'}.get(seconds,'Starter mall')
+                zone={5755:'Science feed',5800:'Districts',5985:'Copper feed',6295:'Starter',6350:'Main bus',6595:'Perimeter',6710:'West iron',6715:'Military science',7075:'First builds',7430:'First builds',7795:'First builds',7910:'Districts',8390:'Districts',8990:'Districts',9590:'Districts'}.get(seconds,'Starter mall')
             if run in ('kw_drive115','kw_reach110'):
                 zone={5755:'Inserters',5800:'Districts',6295:'Starter',6350:'Main bus',
                       6595:'Perimeter',6715:'Military science'}.get(seconds,'Starter mall')
@@ -356,12 +408,19 @@ PAGE="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewpor
 *{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;background:#0b141e;color:#e1edf6;font:15px system-ui,sans-serif}header,footer{padding:16px 22px;background:#101e2b}h1{font-size:22px;margin:0 0 10px;letter-spacing:.2px}small{font-size:13px;color:#a4beda;font-weight:400}nav,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:9px}button{background:#203345;color:#ccdeec;cursor:pointer;border:0;padding:8px 13px;border-radius:5px;font:inherit;font-size:14px}button[aria-pressed=true]{background:#69d9c0;color:#0b242e;font-weight:700}.legend{gap:14px;font-size:12px;margin-top:10px;color:#cdd8e5}.legend i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:2px}main{flex:auto;position:relative;overflow:hidden}canvas{cursor:grab;touch-action:none;position:absolute;height:100%;width:100%}canvas:active{cursor:grabbing}footer{font-size:14px;padding:11px 21px;color:#b8cfe4;display:flex;gap:6px 20px;flex-wrap:wrap}strong{color:#73e4ce}#hint{margin-left:auto}#focus{font-variant-numeric:tabular-nums}
 select{font:inherit;background:#142a39;color:#cce9f4;border:1px solid #315468;padding:4px 7px;border-radius:5px}section{font-size:13px;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-top:12px;color:#c3d9e8}input{accent-color:#69d9c0;vertical-align:middle}#rimStats{margin-left:auto;color:#75ddce;letter-spacing:.1px}label{cursor:pointer}header{padding:12px 19px}button{font-size:13px;padding:7px 12px}@media(max-width:790px){.legend,#hint{display:none}nav{gap:4px}button{padding:4px 7px}#rimStats{margin:0}section{font-size:11px;gap:5px}footer{font-size:11px}}
 dialog{width:min(1230px,94vw);border:1px solid #345572;border-radius:12px;color:#dcf0ff;background:#101e2b;padding:24px}dialog::backdrop{background:#02070eb8}dialog h2{font-size:20px;margin:0}dialog button{float:right}dialog p{font-size:13px;color:#b9cfe2}dialog table{font-size:14px;font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse}dialog th,dialog td{text-align:right;padding:10px 9px;border-bottom:1px solid #2b4455}dialog th:first-child{text-align:left;white-space:nowrap}dialog td.best{background:#19413e;color:#97f7de;font-weight:700}dialog thead{color:#9dbacc}dialog input{width:60%;vertical-align:middle}dialog output{font-weight:bold;margin-left:12px;color:#94f4dc}.comparison{overflow:auto;max-height:60vh;margin-top:12px}dialog thead th{position:sticky;top:0;background:#16283b}dialog select{font:inherit;padding:.34em .6em}dialog .metrics{display:flex;align-items:center;gap:18px;flex-wrap:wrap}dialog .metrics label{flex:1;min-width:260px}
+.kBar{display:inline-block;width:.85em;height:.85em;border-radius:2px}.seenBuild{background:#54dac0}.sentOrder{background:#dbab54}.laterOrder{background:#374d61}.barTrack{display:inline-flex;min-width:110px;width:66%;height:.85em;border-radius:3px;overflow:hidden;vertical-align:middle;margin-right:12px}.percent{display:inline-block;width:48px}#progressRows tr:first-child{font-weight:700;background:#142f45}#progressRows td:last-child{white-space:nowrap}#progressPanel .metrics{font-size:13px}#progressPanel th:last-child{min-width:200px}#progressRows tr:hover{background:#193751}
 </style>
-<header><h1>Kilnway <small> &nbsp; / &nbsp; Planned construction on Nauvis &nbsp; · &nbsp; steady50_ninety</small></h1><nav></nav><div class="legend"></div><section><label>View <select id="survey"><option value="">Construction plan</option></select></label><label><input id="reach" type="checkbox"> Construction range</label><label><input id="inland" type="checkbox" checked> Interior branches</label><label><input id="priority" type="checkbox"> Early supply only</label><label>District order <select id="wave"><option value="">All orders</option></select></label><label><input id="targets" type="checkbox" checked> Surveyed nests and worms</label><label><input id="builds" type="checkbox" checked> Factory</label><button id="compare">Compare openings</button><b id="rimStats"></b></section></header>
+<header><h1>Kilnway <small> &nbsp; / &nbsp; Planned construction on Nauvis &nbsp; · &nbsp; steady50_ninety</small></h1><nav></nav><div class="legend"></div><section><label>View <select id="survey"><option value="">Construction plan</option></select></label><label><input id="reach" type="checkbox"> Construction range</label><label><input id="inland" type="checkbox" checked> Interior branches</label><label><input id="priority" type="checkbox"> Early supply only</label><label>District order <select id="wave"><option value="">All orders</option></select></label><label><input id="targets" type="checkbox" checked> Surveyed nests and worms</label><label><input id="builds" type="checkbox" checked> Factory</label><button id="progress">Build progress</button><button id="compare">Compare openings</button><b id="rimStats"></b></section></header>
+<dialog id="progressPanel"><button id="hideProgress">Close</button><h2>Build progress</h2>
+<p>Each site is one building type at one location in the current plan. A survey or a completed order confirms construction at least once. Counts exclude inherited buildings and orbit.</p>
+<div class="metrics"><select aria-label="Recorded run" id="progressRun"></select>
+<button id="mapRun">View on map</button>
+<span><i class="kBar seenBuild"></i> Confirmed &nbsp; <i class="kBar sentOrder"></i> Accepted, unconfirmed &nbsp; <i class="kBar laterOrder"></i> Unissued</span></div>
+<div class="comparison"><table><thead><tr><th>District</th><th>Planned</th><th>Accepted</th><th>Confirmed</th><th>Unissued</th><th>Confirmed share</th></tr></thead><tbody id="progressRows"></tbody></table></div></dialog>
 <dialog id="comparison"><button id="dismiss">Close</button><h2>Compare openings</h2>
 <p id="measure">Each run begins at 1h30.</p>
 <div class="metrics"><select aria-label="Compare by" id="compareMode"><option value="data">Production since 1h30</option><option value="flow">Items per minute</option><option value="construction">Construction and reach</option></select>
-<label>Game time &nbsp; <input id="compareAt" type="range" min="91" max="136" value="124"><output id="moment" for="compareAt"></output></label></div>
+<label>Game time &nbsp; <input id="compareAt" type="range" min="91" max="140" value="132"><output id="moment" for="compareAt"></output></label></div>
 <div class="comparison"><table><thead><tr id="quantity"></tr></thead><tbody id="outcomes"></tbody></table></div></dialog>
 <main><canvas aria-label="Interactive construction plan"></canvas></main>
 <footer><div id="focus"></div><div id="hint">Drag to pan · Scroll to zoom · Choose a district to reset</div></footer>
@@ -386,6 +445,31 @@ function select(j){ix=j;let [title,a,b,d,e]=tabs[j];z=Math.min((w-32)/(d-a),(h-3
 tabs.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v[0];b.onclick=()=>select(i);nav.append(b)});
 const toggle=id=>document.getElementById(id);
 let layer=null;
+const progressRun=toggle('progressRun');
+field.progress.forEach(({label},i)=>{
+ const option=document.createElement('option');option.textContent=label;option.value=String(i);progressRun.append(option);
+});
+function districtTable(){
+ const report=field.progress[Number(progressRun.value)];
+ if(!report)return;
+ toggle('progressRows').innerHTML=report.rows.map(([name,n,ordered,seen])=>{
+   const cells=[n,ordered,seen,n-ordered].map(v=>'<td>'+v.toLocaleString()+'</td>').join('');
+   const bar='<span class="barTrack laterOrder"><i class="seenBuild" style="width:'+100*seen/n+'%"></i><i class="sentOrder" style="width:'+100*(ordered-seen)/n+'%"></i></span>';
+   return '<tr><th scope="row">'+name+'</th>'+cells+'<td>'+bar+'<span class="percent">'+(100*seen/n).toFixed(1)+'%</span></td></tr>'
+ }).join('')
+}
+progressRun.onchange=districtTable;
+toggle('progress').onclick=()=>{
+ const pos=field.progress.findIndex(r=>r.run===layer?.run);
+ if(pos>=0)progressRun.value=String(pos);
+ districtTable();toggle('progressPanel').showModal()
+};
+toggle('hideProgress').onclick=()=>toggle('progressPanel').close();
+toggle('mapRun').onclick=()=>{
+ const rec=field.progress[Number(progressRun.value)];
+ toggle('progressPanel').close();waveBox.value='';waveKeys=null;toggle('priority').checked=false;
+ survey.value=String(field.surveys.findIndex(s=>s.history&&s.run===rec.run));survey.onchange()
+};
 const measures={
  data:[['Builders','Inserters','Drills','AM2s','Belts','Undergrounds','Steel','Red circuits','Ports','Green packs','Military packs'],
        'Each run begins at 1h30. Builders are deployed robots. The other columns count production since then. Shading marks the highest value.'],

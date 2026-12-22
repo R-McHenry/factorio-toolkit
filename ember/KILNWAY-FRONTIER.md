@@ -6,7 +6,58 @@
 
 The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin in that order.
 
-### Construction supply and the large order
+### Direct inserter supply at 1h58
+
+The current plan is `a6140e2`. Select **Direct inserter supply** in the [atlas](Kilnway-atlas.html). The 28-minute replay from 1h30 is `kw_directarms118`. The map covers **30,049 distinct new Nauvis sites**. Of those, 5,307 were submitted, all were accepted and 3,752 were confirmed built. There were no paste or wire findings.
+
+| From 1h30 to 1h58 | Shared steel and fuel | Three coal bins | Direct inserter supply |
+|---|---:|---:|---:|
+| Net additional buildings | 3,598 | 3,628 | 3,900 |
+| Inserters produced | 616 | 400 | 714 |
+| Drills | 44 | 34 | 47 |
+| AM2s | 25 | 22 | 39 |
+| Red circuits | 410 | 466 | 495 |
+| Blue science | 40 | 72 | 56 |
+| Steel | 742 | 554 | 645 |
+| Roboports | 6 | 4 | 4 |
+| Construction robots deployed at 1h58 | 174 | 133 | 145 |
+
+At 1h39m45s the second arm maker held two circuits and four finished arms while its shared output chest was still a ghost. A long arm at (−9,43) now connects the machines directly. The coal drill wire waited for the eastern bridge, succeeded at 1h44m45s and powered the previously stranded drill. The first two military science packs were made by 1h58.
+
+**Supply check at 1h57m55s.** The western bridge had all 103 pieces, the iron bank had 222 of 228 and the inserter wing had 74 of 96. All 13 installed western drills were working. All 32 western iron furnaces were present and 23 were working. Six of nine new copper furnaces were working. All ten installed roboports were working, including (77,58).
+
+**Fuel and steel.** All three hopper chests and pickup arms were installed. Only the row hopper had coal left. The western steel line had 12 furnaces installed, one working and 11 waiting for fuel. The port press at (−16,53) held 90 gears, 90 red circuits and only 40 of the 45 steel plates required. At (54,51) the storage chest for coal was still a ghost. At (−23,53) three finished steel chests filled the output. Clear the steel-chest route into the storage chest assembler and use the pit’s output for the western hopper. The supplier report shows the coal in each bin and working machines at each survey.
+
+### What the large order delivered by 2h20
+
+The [atlas](Kilnway-atlas.html) opens a **Build progress** table for every recorded run. Select **Shared steel and fuel** at 2h20 to see the farthest complete field survey in this comparison. Use **View on map** to check the individual sites.
+
+In `kw_beyond140` the west pit was ordered at 1h34m15s, the iron and steel rows at 1h35 and the arm wing at 1h41m15s. The five district orders followed at 1h42m25s, 1h46m55s, 2h01, 2h01 and 2h15. The pit completed at 2h00m05s. Western steel completed at 2h04. All 96 sites in the inserter wing stood by 2h08m40s. At 2h11m50s **all 20 western drills, 32 iron furnaces and 12 steel furnaces were working**. At 2h19m50s all 13 installed ports and ten steam engines were working.
+
+| At 2h20 in `kw_beyond140` | Measured result |
+|---|---:|
+| New sites submitted and accepted | 22,702 |
+| New sites confirmed built at least once | 6,313 |
+| Net additional buildings, including other build operations | 6,585 |
+| Builders deployed | 262 |
+| Iron plates produced since 1h30 | 48,006 |
+| Steel plates | 2,347 |
+| Inserters | 1,768 |
+| AM2s | 142 |
+| Red circuits | 469 |
+| Blue science | 44 |
+| Remaining ghosts | 16,360 |
+| Orders outside construction range | 14,732 |
+
+No pastes or wires were rejected in that run. The accepted count follows the stamp files used for that replay. The progress table matches those records to positions and prototypes in the latest plan. Changed buildings can drop out of the comparison. Blue science ran out and logistic robotics stopped at 31.2%. The 24 advanced science assemblers were ghosts. The field had lost five drills, three belts and one pole. One western pit drill had a replacement ghost. The new three-row screen protects the three exposed sides of that pit once mine supply is available.
+
+### Why the opening changed
+
+**Construction priority** (`kw_priority132`, `393af3d`) made 503 red circuits, 46 AM2s and 678 poles by 2h04. A fifth plain chest request competed with an opening supply of four. The row hopper won the chest and the western hopper waited. At 1h57m55s all 32 western iron furnaces reported no fuel. The coal drill wire was also sent before the bridge pole existed. The plan now waits for the bridge order before connecting the drills.
+
+**Three coal bins** (`kw_forge124`, `3310057`) made eight chests by 1h31. All three hoppers were present at 1h44m55s. At 1h49m55s two were still waiting for pickup arms. The green circuit press had boards, but the shared storage chest was missing between it and the inserter assembler. The four standard arms for military science were installed, and a missing copper supply kept the piercing magazine machine idle.
+
+### Earlier comparisons at 2h04
 
 Use **Compare openings** in the [atlas](Kilnway-atlas.html). The first table compares the same 34 minutes after `steady50_ninety`. Totals for production start at zero. Builders include the 104 already deployed at 1h30.
 
@@ -28,13 +79,13 @@ Use **Compare openings** in the [atlas](Kilnway-atlas.html). The first table com
 
 The last five minutes show what is feeding the next wave. During 1h59 to 2h04, **Shared steel and fuel** made 6,497 iron plates, 1,498 copper plates, 718 green circuits, 22 drills and 26 construction robots. **District release** made 2,934, 346, 119, zero and eight respectively. Only 14 red circuits came off the newer line in that interval. Inspect supply at the northern circuit makers and the red circuit pickups for the next port batch.
 
-**Shared steel and fuel** is `kw_bank124`, revision `7f85fc8`. The first district went out at 1h42m25s, the ore districts at 1h46m55s and both the main shop and industrial orders at 2h01. At 2h03m50s all 20 western drills, 31 of 32 iron furnaces and nine of 12 western steel furnaces were working. The belt junction was complete. The western steel bin had coverage and held both steel and undergrounds. The second hopper had 56 coal, with another piece in the arm. The main power grid met demand throughout the measured intervals.
+**Shared steel at 2h04** is `kw_bank124`, revision `7f85fc8`. The first district went out at 1h42m25s, the ore districts at 1h46m55s and both the main shop and industrial orders at 2h01. At 2h03m50s all 20 western drills, 31 of 32 iron furnaces and nine of 12 western steel furnaces were working. The belt junction was complete. The western steel bin had coverage and held both steel and undergrounds. The second hopper had 56 coal, with another piece in the arm. The main power grid met demand throughout the measured intervals.
 
 The run accepted 7,146 of 7,146 distinct new sites. Surveys and completed stamps confirmed 4,153. The 96-piece inserter wing had 86 pieces standing, including just two of six AM2s. The four power poles in its separate span were still ghosts. The starter steel bank had four furnaces waiting for fuel. Explosives research reached 88%. The open orders included 391 small poles and 60 AM2s.
 
 **District release** is `kw_district136`. Letting the full order go at 2h15 raised the total accepted to 22,467 by 2h16. The last confirmed count was 4,690. Of 17,679 outstanding ghosts, 15,009 were beyond reach. Oil, both advanced science lines and flight orders reached the queue. No survey in this trial confirmed construction of those four groups. The extra ports are most useful when they connect working suppliers first.
 
-The [acceptance report](kw_acceptance.py) counts each distinct new position and prototype with `--as-issued`. Short tests use the same plan with an earlier observation time. FK reports incomplete future orders at those endpoints. Both 2h04 runs completed their requested observations with no rejected actions. The earlier `kw_lift118` trial had seven refused magazine deliveries. It supplied the comparison for the cable and steel routes.
+The [acceptance report](kw_acceptance.py) counts each distinct new position and prototype with `--as-issued`. Short tests use the same plan with an earlier observation time. FK reports incomplete future orders at those endpoints. The two earlier runs in the table completed their 2h04 observations with no rejected actions. The earlier `kw_lift118` trial had seven refused magazine deliveries. It supplied the comparison for the cable and steel routes.
 
 ### Testing an earlier inserter wing
 
