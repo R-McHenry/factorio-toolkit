@@ -1,4 +1,4 @@
-"""Prioritize copper and both handoffs at the starter's second inserter press.
+"""Prioritize copper, direct iron and both handoffs at the starter's second inserter press.
 
 Use the native FK stamp hierarchy so each edit to either source follows its
 pieces into the campaign. Run with --build to regenerate the three stamps.
@@ -13,11 +13,11 @@ from fk.geom.transform import Node
 from fk.layout.record import Layout, InstRec
 from fk.layout.text import dumps
 
-FIRST = 'kw_firstshift'
+FIRST = 'kw_firstshift_iron'
 CUTS = (
     ('sideLanes', 'kw_sprint_bypass', 'kw_sprint_north', lambda q: q[0] < -30),
-    ('foundryArms', 'kw_foundryarms_link', 'kw_foundryarms_bench',
-     lambda q: q in {(-9,43), (-10,43)}),
+    ('foundryArms', 'kw_foundryarms_link', 'kw_foundryarms_iron',
+     lambda q: q in {(-9,43), (-10,43), (-5,46), (-5,49), (-5,50)}),
 )
 
 
@@ -47,7 +47,12 @@ def partition(build=False):
     for site in (group,press):
         assert not old_cells.intersection(q for e in site.entities.values() for q in site.cells(cat,e))
     assert Counter(e.name for e in group.entities.values()) == {
-        'transport-belt':16, 'long-handed-inserter':2, 'underground-belt':2}
+        'transport-belt':16, 'long-handed-inserter':5, 'underground-belt':2}
+    # Moving only the handoffs left the inserter press without iron while
+    # gears and circuits waited in the machine. Reserve both iron inputs
+    # of the gear press and the inserter press's own pickup with them.
+    assert {group.xy(e) for e in group.entities.values() if e.name=='long-handed-inserter'}=={
+        (-9,43),(-10,43),(-5,46),(-5,49),(-5,50)}
     actual = Counter()
     for name,draft in pieces.items():
         path = name+'.fkp'
@@ -57,14 +62,14 @@ def partition(build=False):
         assert Counter(dumps(site).splitlines())==Counter(dumps(draft).splitlines()),path
         actual.update(signatures(site))
     assert actual == before, (before-actual,actual-before)
-    print('First shift verified. 20 priority placements, 30 remaining. All orientations, filters and wiring preserved.')
+    print('First shift verified. 23 priority placements, 27 remaining. All orientations, filters and wiring preserved.')
 
 
 def orders(expect,plan):
     """Substitute the exact split into the district verifier's reference list."""
     partition()
-    assert '[\n  firstShift: paste kw_firstshift.fkp @0,0 ghosts strict\n]' in plan
-    expect['firstShift: paste kw_firstshift.fkp @0,0 ghosts strict'] += 1
+    assert '[\n  firstShift: paste kw_firstshift_iron.fkp @0,0 ghosts strict\n]' in plan
+    expect['firstShift: paste kw_firstshift_iron.fkp @0,0 ghosts strict'] += 1
     for tag,old,new,_ in CUTS:
         original = f'{tag}: paste {old}.fkp @0,0 ghosts strict'
         assert expect.pop(original)==1

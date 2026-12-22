@@ -143,7 +143,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 # The first two long arms transfer boards and finished arms. The first
 # tunnel takes western copper under the northbound belt to both cable shops.
 [
-  firstShift: paste kw_firstshift.fkp @0,0 ghosts strict
+  firstShift: paste kw_firstshift_iron.fkp @0,0 ghosts strict
 ]
 # Western ore, smelting, arms and starter steel have first claim on parts.
 # Release extra steel, machine assembly and frame feeders together once
@@ -809,7 +809,7 @@ on starterBoards repeat 30s when time >= 91m and time < 107m and made inserter <
 # Keep the west output bin on the electric engines. Reuse the rail-side bin.
 [
   at 90m20s
-  foundryArms: paste kw_foundryarms_bench.fkp @0,0 ghosts strict
+  foundryArms: paste kw_foundryarms_iron.fkp @0,0 ghosts strict
   at 91m20s
   decon -7,38,-7,38
   decon 2,8,2,8
@@ -1814,16 +1814,22 @@ on pitIron repeat 90s when time >= 96m and (time < 118m or free iron-plate >= 80
   carry pipe 65 in @31,32 --slot 3
 ]
 
-# Direct transfers for the first land-mine research and a separate wall press.
+# Place the five bare machines in the first AM1 surplus. Each recipe
+# waits for both its research and the installed machine. The wall press
+# gets the first machine so it can fill the brick buffer independently.
 [
-  when research military-2 and done plantWorks and stands roboport >= 9
+  at 93m15s
+  grayWall: paste kw_mineunlock_wall.fkp @0,0 ghosts strict
+  at 93m40s
+  gray: paste kw_mineunlock_start.fkp @0,0 ghosts strict
+]
+[
+  when done plantWorks and made inserter >= 1923
   grayHandling: paste kw_mineunlock_arms.fkp @0,0 ghosts strict
   grayTransfers: paste kw_mineunlock_direct.fkp @0,0 ghosts strict
   wire @43,4 small-electric-pole @41,11 small-electric-pole copper
 ]
 [
-  when done grayHandling and research military-2
-  gray: paste kw_mineunlock_start.fkp @0,0 ghosts strict
   when research military-2 and built gray
   recipe @35,16 assembling-machine-1 firearm-magazine
   recipe @39,16 assembling-machine-1 piercing-rounds-magazine
@@ -1835,8 +1841,6 @@ on pitIron repeat 90s when time >= 96m and (time < 118m or free iron-plate >= 80
   carry coal 40 in @47,16
 ]
 [
-  when done grayHandling and research stone-wall
-  grayWall: paste kw_mineunlock_wall.fkp @0,0 ghosts strict
   when research stone-wall and built grayWall
   wallRecipe: recipe @43,12 assembling-machine-1 stone-wall
   carry stone-brick 100 in @43,12
@@ -2334,7 +2338,7 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
   carry iron-plate 12 in @0,6
   carry iron-gear-wheel 12 in @0,6
 ]
-# East expansion. Feed bulk copper at (236,22). The circuit row taps plastic and greens.
+# The north copper header feeds (236,22). The red circuit row taps plastic and greens.
 
 [
   when done plantBulk and research speed-module and research productivity-module
@@ -3954,7 +3958,7 @@ on westRecovery repeat 150s when done relaySteel and finished @-81,69 >= 8 and h
 # of the pack press, leaving an uninterrupted iron belt below the machines.
 [
   at 96m05s
-  when done primeCore and done grayHandling
+  when done primeCore and done grayHandling and research military-2
   studyBoost: paste kw_mineunlock_supply.fkp @0,0 ghosts strict
   wire @37,15 small-electric-pole @37,18 small-electric-pole copper
   wire @49,15 small-electric-pole @47,18 small-electric-pole copper
