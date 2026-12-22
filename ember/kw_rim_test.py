@@ -43,7 +43,27 @@ local m=chest.insert{name="land-mine",count=240}
 rcon.print(helpers.table_to_json{bots=n,mines=m,target=nest.valid,tech=game.forces.oracle.technologies["land-mine"].researched})""")
         game.advance(120)
         print('Lab challenge',setup,flush=True)
+        # Unbuilt mines at the other end of the factory must not block the
+        # western attack. Keep the clock paused until the repeat test.
+        remote=int(game._send("""local s=game.get_surface('oracle')
+local n=0
+for i=1,24 do
+  local g=s.create_entity{name='entity-ghost',inner_name='land-mine',force='oracle',position={80.5+i,20.5},expires=false}
+  if g then n=n+1 end
+end
+rcon.print(n)"""))
+        assert remote==24
         reading=json.loads(game._send(patrol))
+        repeated=json.loads(game._send(patrol))
+        assert repeated['volley']==0,repeated
+        print('Distant mine jobs',remote,'same-target repeat',repeated['volley'],flush=True)
+        removed=int(game._send("""local s=game.get_surface('oracle')
+local n=0
+for _,g in pairs(s.find_entities_filtered{ghost_name='land-mine',area={{80,20},{106,21}},force='oracle'}) do
+  if g.destroy() then n=n+1 end
+end
+rcon.print(n)"""))
+        assert removed==remote
         print('First contact',reading,flush=True)
         assert reading['volley']==50 and not reading['closed']
         for k in range(3):

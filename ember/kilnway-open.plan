@@ -240,7 +240,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 ]
 # Oil, plastic and sulfur
 [
-  when done plantIndustry and stands roboport >= 16 and ghosts transport-belt <= 800
+  when done plantIndustry and stands roboport >= 13 and ghosts transport-belt <= 980
   plantService: paste kw_supply_service.fkp @0,0 ghosts strict
   wellPorts: paste kw_port.fkp @174,229 ghosts strict
   plantOil: paste kw_district_oil.fkp @0,0 ghosts strict
@@ -248,6 +248,33 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   gasBridge: paste kw_petrol_link.fkp @0,0 ghosts strict
   plastic: paste kw_poly.fkp @0,0 ghosts strict
   bluePort: paste sb_blueport.fkp @0,0 ghosts strict
+]
+# Robots and batteries
+[
+  when done bluePort and stands roboport >= 14 and ghosts assembling-machine-2 <= 38
+  plantCampus: paste kw_supply_campus.fkp @0,0 ghosts strict
+  goldSupply: paste kw_goldfeed.fkp @0,0 ghosts strict
+]
+# Circuit banks
+[
+  when done plantOil and stands roboport >= 15 and ghosts transport-belt <= 1100
+  westBoards: paste sb_bank.fkp @0,0 ghosts strict
+  eastBoards: paste sb_bank2.fkp @0,0 ghosts strict
+  resinEast: paste kw_alloy_resin.fkp @0,0 ghosts strict
+  redWorks: paste sb_redworks.fkp @0,0 ghosts strict
+  launchSpine: paste sb_launch.fkp @0,0 ghosts strict
+  wire @246,71 small-electric-pole @246,65 small-electric-pole copper
+  wire @232,71 small-electric-pole @238,67 small-electric-pole copper
+  wire @238,67 small-electric-pole @244,67 small-electric-pole copper
+  wire @244,67 small-electric-pole @246,71 small-electric-pole copper
+  wire @246,71 small-electric-pole @247,76 small-electric-pole copper
+  wire @247,76 small-electric-pole @251,82 small-electric-pole copper
+  wire @251,82 small-electric-pole @251,86 small-electric-pole copper
+]
+# Red circuit expansion
+[
+  when done redWorks and stands roboport >= 18 and ghosts assembling-machine-1 <= 36
+  extraRed: paste kw_chip12_red.fkp @0,0 ghosts strict
 ]
 # Boiler field
 [
@@ -264,7 +291,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 ]
 # Chemical science and labs
 [
-  when done plantOil and done westResearch and ghosts assembling-machine-2 <= 26
+  when done plantOil and done westResearch and done plantCampus and done redWorks and ghosts assembling-machine-2 <= 32
   blueBay: paste sb_science.fkp @0,0 ghosts strict
   labLine: paste kw_supply_labline.fkp @0,0 ghosts strict
   wire @3,64 medium-electric-pole @3,60 small-electric-pole copper
@@ -328,27 +355,6 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   castWest: paste kw_cast_west.fkp @0,0 ghosts strict
   wire @464,-72 small-electric-pole @459,-69 small-electric-pole copper
 ]
-# Circuit banks
-[
-  when done plantOil and stands roboport >= 20 and ghosts transport-belt <= 700 and ghosts assembling-machine-2 <= 30
-  westBoards: paste sb_bank.fkp @0,0 ghosts strict
-  eastBoards: paste sb_bank2.fkp @0,0 ghosts strict
-  resinEast: paste kw_alloy_resin.fkp @0,0 ghosts strict
-  redWorks: paste sb_redworks.fkp @0,0 ghosts strict
-  launchSpine: paste sb_launch.fkp @0,0 ghosts strict
-  wire @246,71 small-electric-pole @246,65 small-electric-pole copper
-  wire @232,71 small-electric-pole @238,67 small-electric-pole copper
-  wire @238,67 small-electric-pole @244,67 small-electric-pole copper
-  wire @244,67 small-electric-pole @246,71 small-electric-pole copper
-  wire @246,71 small-electric-pole @247,76 small-electric-pole copper
-  wire @247,76 small-electric-pole @251,82 small-electric-pole copper
-  wire @251,82 small-electric-pole @251,86 small-electric-pole copper
-]
-# Robots and batteries
-[
-  when done bluePort and research logistic-robotics and ghosts assembling-machine-2 <= 35
-  plantCampus: paste kw_supply_campus.fkp @0,0 ghosts strict
-]
 # Extended laboratory
 [
   when done blueBay and done plantCampus and flow chemical-science-pack >= 12/min and ghosts transport-belt <= 600
@@ -370,8 +376,6 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   when done launchSpine and research processing-unit and ghosts assembling-machine-2 <= 40
   plantAdvanced: paste kw_supply_advanced.fkp @0,0 ghosts strict
   processors: paste kw_processors.fkp @0,0 ghosts strict
-  extraRed: paste kw_chip12_red.fkp @0,0 ghosts strict
-  wire @264,15 small-electric-pole @268,15 small-electric-pole copper
   wire @272,66 small-electric-pole @272,70 small-electric-pole copper
 ]
 # Mall feeders
@@ -410,7 +414,6 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 # Utility science
 [
   when done structures and done plantCampus and research utility-science-pack
-  goldSupply: paste kw_goldfeed.fkp @0,0 ghosts strict
   gold: paste kw_gold12.fkp @0,0 ghosts strict
 ]
 # Silo and launch supplies
@@ -581,7 +584,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   wire @175,21 small-electric-pole @179,25 small-electric-pole copper
 ]
 [
-  when done blueBay and done launchSpine
+  when done launchSpine and done blueBay
   wire @228,71 small-electric-pole @232,71 small-electric-pole copper
 ]
 [
@@ -594,7 +597,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   wire @251,86 small-electric-pole @255,91 small-electric-pole copper
 ]
 [
-  when done blueBay and done plantCampus
+  when done plantCampus and done blueBay
   wire @228,100 small-electric-pole @228,105 small-electric-pole copper
 ]
 [
@@ -661,6 +664,10 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 [
   when done redWorks and done extraRed
   wire @243,29 small-electric-pole @248,28 small-electric-pole copper
+]
+[
+  when done extraRed and done plantAdvanced
+  wire @264,15 small-electric-pole @268,15 small-electric-pole copper
 ]
 [
   when done plantWorks and done labLine
@@ -735,10 +742,12 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   carry iron-plate 12 in @95,81
 ]
 [
+  when done plantCampus
+  acidReach: paste kw_port.fkp @127,18 ghosts strict
+]
+[
   when done plantNuclear and research uranium-mining
   uranium: paste kw_leach_mine.fkp @0,0 ghosts strict
-  # Close the acid line's construction gap at the northern smelter.
-  acidReach: paste kw_port.fkp @127,18 ghosts strict
   when done plantAdvanced
   oreBridge: paste kw_orebridge.fkp @0,0 ghosts strict
   wire @272,59 small-electric-pole @279,59 small-electric-pole copper
@@ -990,9 +999,12 @@ on pressMachines repeat 15s when time < 155m and finished @24,32 >= 1 and ghosts
 [
   when research processing-unit
   research modules speed-module productivity-module low-density-structure logistics-2
-  # The eastern copper furnaces can feed the original circuit banks
-  # through the logistics network while the full processor line fills.
-  on exportCopper repeat 120s when done plantAdvanced and have copper-plate < 480 do (
+]
+[
+  # Copper, cable and port steel start with the workshops. Refill from the
+  # copper smelters when the belt backs up, independently of chip research.
+  when done portChips
+  on exportCopper repeat 120s when done cuMill and finished @103,35 >= 32 and have copper-plate < 480 do (
     carry copper-plate 36 out @103,35
     carry copper-plate 36 out @103,37
     carry copper-plate 36 out @103,39
@@ -2563,6 +2575,17 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
 ]
 
 [
+  # Reuse the early plant press after it has supplied the battery and
+  # explosives lines. The uranium pump can ship before the mall.
+  when done uranium and built chargeTools and research fluid-handling and made pump < 1
+  recipe @-4,-42 assembling-machine-1 pump
+  carry steel-plate 1 in @-4,-42 --slot 0
+  carry engine-unit 1 in @-4,-42 --slot 1
+  carry pipe 1 in @-4,-42 --slot 2
+  when made pump >= 1
+  carry pump 1 out @-4,-42
+]
+[
   # The pump press has an open engine inlet on the far side of the mall.
   when built midFluidHandling
   carry engine-unit 1 in @364,176
@@ -2850,8 +2873,8 @@ on wetHeader repeat 25s when done turbines and finished @-10,16 >= 1 and ghosts 
 [
   # The first two rows keep their old red feed. This second bank
   # supplies network stock and lets the blue packs draw more freely.
-  at 103m
-  when done machineFeed and ((built machineFeed and built gray) or time >= 105m)
+  at 94m
+  when done starterReach and done redOre
   portChips: paste kw_redpower_bank.fkp @0,0 ghosts strict
   wire @37,-29 small-electric-pole @40,-29 small-electric-pole copper
   wire @36,-19 small-electric-pole @40,-21 small-electric-pole copper
@@ -3294,7 +3317,6 @@ on coalDispatch repeat 60s when done quarrySeven and (ghosts iron-chest < 1 or b
 ]
 on spareStone repeat 100s when built spareOvens and have stone >= 50 and (ghosts stone-furnace >= 4 or ghosts boiler >= 1) do carry stone 50 in @-38,-17
 [
-  when (built westMix and made stone-furnace >= 85) or (made transport-belt >= 4774 and made inserter >= 2003) or time >= 105m
   when done westRow and done westBins
   relaySteel: paste kw_relayworks_steel.fkp @0,0 ghosts strict
   wire @-78,64 small-electric-pole @-80,67 small-electric-pole copper
@@ -3842,7 +3864,7 @@ on portFuel repeat 1200s when time >= 90m30s and have coal >= 90 and have robopo
 ]
 # Give the western press its own gear maker and seven furnace outlets.
 [
-  when done relaySteel and done westLink and done machineFeed and (made roboport >= 2 or time >= 104m)
+  when done relaySteel and done westLink
   westPort: paste kw_westport.fkp @0,0 ghosts strict
   wire @-60,59 small-electric-pole @-63,59 small-electric-pole copper
   wire @-85,70 small-electric-pole @-87,73 small-electric-pole copper
@@ -4183,11 +4205,12 @@ on keepBuilders repeat 90s when time >= 97m and robots construction < 800 and fl
 # Clear the blocked eastern electric motor before the permanent bin arrives.
 on drivePickup repeat 45s when time >= 92m and time < 123m and finished @-17,-18 >= 3 and have electric-engine-unit < 8 do carry electric-engine-unit 4 out @-17,-18
 [
-  when done chargeTools and ((made chemical-plant >= 8 and made roboport >= 3) or time >= 116m)
+  when done chargeTools
   driveCell: paste kw_swarmdrive_cell.fkp @0,0 ghosts strict
 ]
 [
-  when (made roboport >= 3 and made assembling-machine-2 >= 31) or time >= 114m
+  at 96m
+  when done hatchJoin
   driveMotor: paste kw_swarmdrive_motor.fkp @0,0 ghosts strict
   driveFrames: paste kw_swarmdrive_frames.fkp @0,0 ghosts strict
 ]
@@ -4208,6 +4231,12 @@ on driveLower repeat 180s when built driveFrames and have electric-engine-unit >
   carry electronic-circuit 21 in @-28,4 --slot 2
   carry electric-engine-unit 7 in @-28,4 --slot 3
 )
+# Each battery plant uses fifteen plates of each metal per minute.
+# Refill from network stock while the starter belt is feeding the mall.
+on starterCellIron repeat 120s when time >= 97m and free iron-plate >= 60 and have battery < 96 and flow battery < 0.50/s do carry iron-plate 30 in @-1,-24 --slot 0
+on starterCellCopper repeat 120s when time >= 97m and free copper-plate >= 42 and have battery < 96 and flow battery < 0.50/s do carry copper-plate 30 in @-1,-24 --slot 1
+on secondCellIron repeat 120s when done driveCell and free iron-plate >= 60 and have battery < 96 and flow battery < 0.50/s do carry iron-plate 30 in @0,-34 --slot 0
+on secondCellCopper repeat 120s when done driveCell and free copper-plate >= 42 and have battery < 96 and flow battery < 0.50/s do carry copper-plate 30 in @0,-34 --slot 1
 # The starter tank takes the first 25,000 light oil. Turn the excess into fuel.
 [
   when made chemical-plant >= 8 or time >= 112m
@@ -4300,17 +4329,17 @@ on hiveLatePickup repeat 30s when time >= 123m and finished @-17,-18 >= 2 and ha
 ]
 
 # Deliver the academy's workers straight to the port above the yellow science belt.
-# Circuit batches limit the frame draw to six of each type per minute. Start
-# each batch only while total frame output exceeds 24 per minute.
+# Send the airframe output to construction robots immediately.
+# Reserve one port worth of red circuits before feeding the hauler press.
 [
-  when done goldSupply and (finished @207,151 >= 1 or finished @207,166 >= 1 or finished @207,184 >= 1)
+  when done plantCampus and done goldSupply
   campusWorkers: paste kw_hivefeed_workers.fkp @0,0 ghosts strict
   when research logistic-robotics
   campusHaulers: paste kw_hivefeed_haulers.fkp @0,0 ghosts strict
   wire @222,115 small-electric-pole @222,119 small-electric-pole copper
 ]
-on campusGreen repeat 120s when built campusWorkers and robots construction < 800 and flow flying-robot-frame > 0.4/s and free electronic-circuit >= 24 do carry electronic-circuit 24 in @217,119 --slot 0
-on campusRed repeat 120s when built campusHaulers and robots logistic < 500 and flow flying-robot-frame > 0.4/s and free advanced-circuit >= 24 do carry advanced-circuit 24 in @220,119 --slot 0
+on campusGreen repeat 120s when built campusWorkers and robots construction < 800 and free electronic-circuit >= 48 do carry electronic-circuit 24 in @217,119 --slot 0
+on campusRed repeat 120s when built campusHaulers and robots logistic < 500 and free advanced-circuit >= 69 do carry advanced-circuit 24 in @220,119 --slot 0
 # Prime the existing west circuit shop from the first iron surplus. Its cable
 # and output belt can run before the feeder arm and north iron belt arrive.
 [

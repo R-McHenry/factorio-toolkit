@@ -2603,6 +2603,17 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
   uraniumAcid: paste kw_leach_line.fkp @0,0 ghosts strict
 ]
 [
+  # Reuse the early plant press after it has supplied the battery and
+  # explosives lines. The uranium pump can ship before the mall.
+  when done uranium and built chargeTools and research fluid-handling and made pump < 1
+  recipe @-4,-42 assembling-machine-1 pump
+  carry steel-plate 1 in @-4,-42 --slot 0
+  carry engine-unit 1 in @-4,-42 --slot 1
+  carry pipe 1 in @-4,-42 --slot 2
+  when made pump >= 1
+  carry pump 1 out @-4,-42
+]
+[
   # The pump press has an open engine inlet on the far side of the mall.
   when built midFluidHandling
   carry engine-unit 1 in @364,176
@@ -4553,11 +4564,12 @@ on keepBuilders repeat 90s when time >= 97m and robots construction < 800 and fl
 # Clear the blocked eastern electric motor before the permanent bin arrives.
 on drivePickup repeat 45s when time >= 92m and time < 123m and finished @-17,-18 >= 3 and have electric-engine-unit < 8 do carry electric-engine-unit 4 out @-17,-18
 [
-  when done chargeTools and ((made chemical-plant >= 8 and made roboport >= 3) or time >= 116m)
+  when done chargeTools
   driveCell: paste kw_swarmdrive_cell.fkp @0,0 ghosts strict
 ]
 [
-  when (made roboport >= 3 and made assembling-machine-2 >= 31) or time >= 114m
+  at 96m
+  when done hatchJoin
   driveMotor: paste kw_swarmdrive_motor.fkp @0,0 ghosts strict
   driveFrames: paste kw_swarmdrive_frames.fkp @0,0 ghosts strict
 ]
@@ -4578,6 +4590,12 @@ on driveLower repeat 180s when built driveFrames and have electric-engine-unit >
   carry electronic-circuit 21 in @-28,4 --slot 2
   carry electric-engine-unit 7 in @-28,4 --slot 3
 )
+# Each battery plant uses fifteen plates of each metal per minute.
+# Refill from network stock while the starter belt is feeding the mall.
+on starterCellIron repeat 120s when time >= 97m and free iron-plate >= 60 and have battery < 96 and flow battery < 0.50/s do carry iron-plate 30 in @-1,-24 --slot 0
+on starterCellCopper repeat 120s when time >= 97m and free copper-plate >= 42 and have battery < 96 and flow battery < 0.50/s do carry copper-plate 30 in @-1,-24 --slot 1
+on secondCellIron repeat 120s when done driveCell and free iron-plate >= 60 and have battery < 96 and flow battery < 0.50/s do carry iron-plate 30 in @0,-34 --slot 0
+on secondCellCopper repeat 120s when done driveCell and free copper-plate >= 42 and have battery < 96 and flow battery < 0.50/s do carry copper-plate 30 in @0,-34 --slot 1
 # The starter tank takes the first 25,000 light oil. Turn the excess into fuel.
 [
   when made chemical-plant >= 8 or time >= 112m
