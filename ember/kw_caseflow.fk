@@ -1,0 +1,10 @@
+import Assembler from "machines.fk"
+
+module CaseFlow box (-6,-2) (1,4) {
+  press = Assembler<entity=assembling-machine-1,recipe=steel-chest> @(0,0)
+  hands = Literal<file="kw_caseflow.ent"> @(0,0)
+  port steel: in steel-plate @(-1,-2,n)
+  port blanks: out steel-chest @(-6,4,w)
+}
+
+cases = CaseFlow @(-65,46)

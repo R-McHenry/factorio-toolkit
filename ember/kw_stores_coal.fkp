@@ -20,7 +20,7 @@ e pit/poles/collector_3 inserter 54,50
 e pit/poles/collector_5 transport-belt 54,55 S
 e pit/poles/collector_6 long-handed-inserter 54,53 S
 e pit/second/seam/1 electric-mining-drill 52,51 E resource=coal
-e pit/second/seam/2 storage-chest 54,51 bar=42
+e pit/second/seam/2 iron-chest 54,51 bar=24
 e pit/second/seam/3 electric-mining-drill 56,51 W resource=coal
 e pit/third/seam/1 electric-mining-drill 52,54 E resource=coal
 e pit/third/seam/2 transport-belt 54,54 S

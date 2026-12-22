@@ -71,9 +71,9 @@ def check(path, build=False):
     bins.append((-21,64))
     # The shared chest press changes recipe after 65 seconds. Check the
     # entire bill, even the two bins that the flight shop will need later.
-    assert {(-21,64),(-60,53),(-78,50)}<=set(bins)
+    assert {(-21,64),(-60,53),(-78,50),(54,51)}<=set(bins)
     cost=cat.recipe('iron-chest')['ingredients'][0]['amount']
-    assert len(bins)==len(set(bins))==8,bins
+    assert len(bins)==len(set(bins))==9,bins
     assert f"recipe @-4,2 assembling-machine-1 iron-chest\n  carry iron-plate {len(bins)*cost} in @-4,2" in plan
     assert f"when made iron-chest >= {len(bins)} or time >= 91m30s" in plan
     assert parts[-20,64][0]=='medium-electric-pole'

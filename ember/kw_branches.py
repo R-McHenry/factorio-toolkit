@@ -100,7 +100,7 @@ def check(path='kilnway.plan'):
         at((52,y),'electric-mining-drill',4)
         at((56,y),'electric-mining-drill',12)
         if merged and y!=51:at((54,y),'transport-belt',8)
-        else:at((54,y),'storage-chest')
+        else:at((54,y),'iron-chest' if merged else 'storage-chest')
     if merged:
         for y in (49,55):at((54,y),'transport-belt',8)
         at((54,50),'inserter',0)

@@ -1,7 +1,7 @@
-# Eight iron chests. Three for reactor and copper, three for coal, two for flight.
+# Nine iron chests. Three for reactor and copper, four for coal, two for flight.
 [
   recipe @-4,2 assembling-machine-1 iron-chest
-  carry iron-plate 64 in @-4,2
+  carry iron-plate 72 in @-4,2
   at 92m
   when have iron-chest >= 1 and built motors
   # Prime one burn before replacing the box. Keep the thermostat and loader.
@@ -17,6 +17,9 @@
 [
   at 92m30s
   hatchery: paste kw_hatchery_boards.fkp @0,0 ghosts strict
+  # Lift boards over copper until both underground ends arrive.
+  wingBridge: paste kw_wingdrive.fkp @0,0 ghosts strict
+  wire @-53,8 small-electric-pole @-49,5 small-electric-pole copper
   wire @-58,11 small-electric-pole @-53,8 small-electric-pole copper
   wire @-21,6 small-electric-pole @-19,10 small-electric-pole copper
 ]

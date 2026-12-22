@@ -11,6 +11,6 @@
 ]
 # The copper export serves both the new wire press and the eastern bus.
 [
-  when built drillCircuits and done primeCore and research fast-inserter and free fast-inserter >= 1
+  when time >= 106m and done primeCore and research fast-inserter and have fast-inserter >= 1
   upgrade @30,28 inserter fast-inserter
 ]

@@ -1,0 +1,12 @@
+fkp 3 kw_wingdrive
+inst lift module origin -49,5 rot 0 box -2,-2,5,0
+inst lift/span literal origin -49,5 rot 0
+e lift/span/1 small-electric-pole -49,5
+e lift/span/2 inserter -51,4 S
+e lift/span/3 transport-belt -51,3 E
+e lift/span/4 transport-belt -50,3 S
+e lift/span/5 transport-belt -50,4 E
+e lift/span/6 transport-belt -49,4 E
+e lift/span/7 long-handed-inserter -47,4 W
+e lift/span/8 transport-belt -45,4 E
+e lift/span/9 transport-belt -44,4 S

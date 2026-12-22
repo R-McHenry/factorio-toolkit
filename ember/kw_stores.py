@@ -97,7 +97,7 @@ def variant(source):
     elif source=='kw_reserve':
         # Two pairs load from above and below the central drill pair.
         # The long hand reaches past the power pole at 54,52.
-        put(C,54,51,0,{'bar':'42'})
+        put('iron-chest',54,51,0,{'bar':'24'})
         column(54,48,49)
         put(I,54,50,0)
         column(54,54,55)
@@ -282,7 +282,7 @@ def check(plan=None):
                 q=x-w*i,y-w*j
             else:
                 raise ValueError((start,goal,q,n))
-        assert new[goal][0]==C,(goal,new[goal])
+        assert new[goal][0]==('iron-chest' if goal==(54,51) else C),(goal,new[goal])
     for x,rows,mid in ((114,(84,92),88),(139,(82,88,92),85),(92,(73,81),77),(54,(48,54),51),(-13,(15,),12)):
         for y in rows:
             follow((x,y),(x,mid))

@@ -1,0 +1,4 @@
+module BoardLift box (-2,-2) (5,0) {
+  span = Literal<file="kw_wingdrive.ent"> @(0,0)
+}
+lift = BoardLift @(-49,5)

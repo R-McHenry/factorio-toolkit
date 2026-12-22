@@ -1,0 +1,16 @@
+fkp 3 kw_caseflow
+inst cases module origin -65,46 rot 0 box -6,-2,1,4
+inst cases/hands literal origin -65,46 rot 0
+inst cases/press module origin -65,46 rot 0 box -1,-1,1,1
+inst cases/press/m literal origin -65,46 rot 0
+e cases/hands/1 small-electric-pole -65,44
+e cases/hands/2 inserter -66,44 connect_to_logistic_network=true filters='[{"index":1,"name":"steel-plate"}]' logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"steel-chest","type":"item"}}' use_filters=true
+e cases/hands/3 inserter -66,48
+e cases/hands/4 transport-belt -66,49 S
+e cases/hands/5 transport-belt -66,50 W
+e cases/hands/6 transport-belt -67,50 W
+e cases/hands/7 transport-belt -68,50 W
+e cases/hands/8 transport-belt -69,50 W
+e cases/hands/9 transport-belt -70,50 W
+e cases/hands/10 transport-belt -71,50 W
+e cases/press/m/m assembling-machine-1 -65,46 recipe=steel-chest

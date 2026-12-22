@@ -428,7 +428,7 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
 [
   # Make the bridge arms in the starter before the belt mill and remote shops compete.
   at 91m05s
-  when made iron-chest >= 8 or time >= 91m30s
+  when made iron-chest >= 9 or time >= 91m30s
   recipe @-4,2 assembling-machine-1 long-handed-inserter
   carry inserter 10 in @-4,2
   carry iron-plate 10 in @-4,2
@@ -543,10 +543,10 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
 ]
 on fastStock repeat 90s when built foundryFast and have fast-inserter < 12 and free electronic-circuit >= 12 and have iron-plate >= 12 do carry iron-plate 12 in @-14,46 --slot 0
 on fastGreen repeat 90s when built foundryFast and have fast-inserter < 12 and free electronic-circuit >= 12 do carry electronic-circuit 12 in @-14,46 --slot 1
-# Eight iron chests. Three for reactor and copper, three for coal, two for flight.
+# Nine iron chests. Three for reactor and copper, four for coal, two for flight.
 [
   recipe @-4,2 assembling-machine-1 iron-chest
-  carry iron-plate 64 in @-4,2
+  carry iron-plate 72 in @-4,2
   at 92m
   when have iron-chest >= 1 and built motors
   # Prime one burn before replacing the box. Keep the thermostat and loader.
@@ -562,6 +562,9 @@ on fastGreen repeat 90s when built foundryFast and have fast-inserter < 12 and f
 [
   at 92m30s
   hatchery: paste kw_hatchery_boards.fkp @0,0 ghosts strict
+  # Lift boards over copper until both underground ends arrive.
+  wingBridge: paste kw_wingdrive.fkp @0,0 ghosts strict
+  wire @-53,8 small-electric-pole @-49,5 small-electric-pole copper
   wire @-58,11 small-electric-pole @-53,8 small-electric-pole copper
   wire @-21,6 small-electric-pole @-19,10 small-electric-pole copper
 ]
@@ -1682,7 +1685,6 @@ on grayPickup repeat 25s when time < 158m and made military-science-pack < 116 a
   reserveIron: paste kw_stocktap.fkp @0,0 ghosts strict
   wire @9,70 small-electric-pole @9,65 small-electric-pole copper
   at 107m
-  primeCore: paste kw_techfeed_core.fkp @0,0 ghosts strict
   request @7,-1 requester-chest iron-plate=18 copper-plate=15 copper-cable=24 electronic-circuit=0 inserter=0
   carry electronic-circuit 24 in @-4,2
   carry copper-plate 70 out @-62,10
@@ -3480,7 +3482,15 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   when done westMix
   coalHopper: paste kw_westhopper.fkp @0,0 ghosts strict
 ]
-on millCoal repeat 100s when built coalHopper and have coal >= 185 do carry coal 100 in @-78,50
+# Put four stacks on the job before the arm arrives. This order also works on a ghost.
+[
+  at 98m
+  when done coalHopper and have coal >= 210
+  carry coal 200 in @-78,50
+]
+on millCoal repeat 90s when time >= 107m and built coalHopper and have coal >= 105 do carry coal 90 in @-78,50
+# Empty the coal store even while the long pickup arm or drill crew is still arriving.
+on coalDispatch repeat 60s when done quarrySeven and (ghosts iron-chest < 1 or built quarrySeven) and have coal < 560 do carry coal 130 out @54,51
 [
   when done westRelay
   westRow: paste kw_westmill_bank.fkp @0,0 ghosts strict
@@ -4230,7 +4240,7 @@ on westSteel78 repeat 120s when finished @-78,69 >= 6 and have steel-plate < 40 
 # Reserve the first batch of drills for west iron.
 [
   at 102m
-  # Six drills serve robot orders. A seventh feeds the northbound coal belt.
+  # Start six drills into the iron chest. Two later join the seventh on the north belt.
   quarrySeven: paste kw_stores_coal.fkp @0,0 ghosts strict
   when done bridge
   wire @54,44 small-electric-pole @54,47 small-electric-pole copper
@@ -4621,7 +4631,7 @@ on dispatchPort repeat 45s when time < 125m and made roboport >= 1 and made robo
 ]
 # The copper export serves both the new wire press and the eastern bus.
 [
-  when built drillCircuits and done primeCore and research fast-inserter and free fast-inserter >= 1
+  when time >= 106m and done primeCore and research fast-inserter and have fast-inserter >= 1
   upgrade @30,28 inserter fast-inserter
 ]
 
@@ -4685,6 +4695,61 @@ on siegeCoal repeat 120s when time >= 118m and done grayTransfers and made milit
 [
   when built westQuarry and done westDig and research land-mine and free land-mine >= 115 and ghosts land-mine <= 10
   pitGuard: paste kw_pitguard.fkp @0,0 ghosts
+]
+
+# Give the filter arms and the iron tunnel an early place in the build.
+[
+  at 92m05s
+  primeCore: paste kw_techfeed_core.fkp @0,0 ghosts strict
+]
+# Split the live drill feed before the gear and board shop. Jump across
+# the board lane to the existing military iron belt. Release the full
+# drill feed again after the first military research batch.
+[
+  at 96m35s
+  when built pressFeed and built pitCrew and done studyBoost and free splitter >= 1 and have transport-belt >= 7
+  siegeGap: decon 28,45,28,45
+  when built siegeGap
+  siegeFeed: paste kw_siegefeed.fkp @0,0 ghosts strict
+  when built siegeFeed and made military-science-pack >= 108
+  turn @29,44 long-handed-inserter N
+]
+# Cover the magazine press's initial copper order while the same export
+# is filling the drill wire press.
+[
+  at 109m
+  when finished @-44,28 >= 50 and made military-science-pack < 100
+  carry copper-plate 50 out @-44,28
+]
+
+# Drain stalled output into the motor and frame request network at startup.
+on wingEarly repeat 12s when time >= 97m and time < 123m and done hatchery and finished @-51,10 >= 4 and free electronic-circuit < 24 and flow construction-robot < 0.07/s do carry electronic-circuit 4 out @-51,10
+# Run the auxiliary press through storage while its own bin and crossings are pending.
+on wingStash repeat 10s when time >= 96m and time < 145m and done hatchJoin and finished @-57,14 >= 3 and free electronic-circuit < 36 and robots construction < 800 do carry electronic-circuit 4 out @-57,14
+
+# Free the first full stack of blanks if the starter press lacks its output arm.
+[
+  when time >= 106m15s and done cratePress and made roboport >= 3 and finished @-23,53 >= 3 and ghosts storage-chest >= 3
+  carry steel-chest 3 out @-23,53
+  carry steel-chest 3 in @-4,2 --slot 2
+]
+# The machine shop shares its steel belt and return bin with a second blank press.
+# Leave the early port orders alone and shut off at three network blanks.
+[
+  when time >= 106m and done machineFeed and made roboport >= 3
+  westBlanks: paste kw_caseflow.fkp @0,0 ghosts strict
+  wire @-68,48 small-electric-pole @-65,44 small-electric-pole copper
+]
+
+# Supply the six original engines in parallel once the western steel bin fills.
+# Their existing output belt serves the robot workshop and twelve blue science assemblers.
+on motorSteel repeat 90s when time >= 116m and made roboport >= 3 and have steel-plate >= 42 and flow engine-unit < 0.35/s and (robots construction < 850 or flow chemical-science-pack < 0.32/s) do [
+  carry steel-plate 6 in @-16,15
+  carry steel-plate 6 in @-19,15
+  carry steel-plate 6 in @-22,15
+  carry steel-plate 6 in @-25,15
+  carry steel-plate 6 in @-28,15
+  carry steel-plate 6 in @-31,15
 ]
 
 )
