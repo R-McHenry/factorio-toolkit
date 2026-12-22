@@ -7,9 +7,10 @@ import Thrust from "swallow.fk"
 import ChemPlant from "machines.fk"
 import Reactor, HeatExchanger, SteamTurbine, Tank, Pump from "power.fk"
 
-module Hull box (-17, -18) (16, 43) {
+module Hull box (-17, -18) (16, 47) {
   l = Literal<file="ents/albatross.ent"> @(0, 0)
-  set rocketm: modules = [speed-module * 4]        # a rocket in two seconds: a leg to Aquilo takes a thousand
+  set rocketm: modules = [speed-module * 4]        # a rocket a second: a leg to Aquilo takes a thousand
+  set railm: modules = [speed-module * 4]
   port stock: wire post.circuit
   port cm_: wire cm.circuit
   port cc_: wire cc.circuit
@@ -49,14 +50,14 @@ ice = Crush<chunk=oxide-asteroid-chunk, recipe=oxide-asteroid-crushing, product=
 # fluids: each side melts its own ice
 w1 = ChemPlant<recipe=ice-melting> @(-9, 6)
 w2 = ChemPlant<recipe=ice-melting> @(8, 6)
-oxid = ChemPlant<recipe=thruster-oxidizer> @(-9, 19)
-fuel = ChemPlant<recipe=thruster-fuel> @(8, 19)
+oxid = ChemPlant<recipe=thruster-oxidizer> @(-9, 23)
+fuel = ChemPlant<recipe=thruster-fuel> @(8, 23)
 oxid2 = ChemPlant<recipe=thruster-oxidizer> @(-9, 13)
 fuel2 = ChemPlant<recipe=thruster-fuel> @(8, 13)
-tox = Tank<fluid=thruster-oxidizer> @(-6, 34)
-tfu = Tank<fluid=thruster-fuel> @(5, 34)
-t1 = Thrust @(-4, 40)
-t2 = Thrust @(4, 40)
+tox = Tank<fluid=thruster-oxidizer> @(-6, 38)
+tfu = Tank<fluid=thruster-fuel> @(5, 38)
+t1 = Thrust @(-4, 44)
+t2 = Thrust @(4, 44)
 # The ship flies as fast as its magazines are made: the engines' fuel passes two pumps, one that runs while the hub has
 # magazines to spare, one that runs below the cruising speed (signal S, which route.lua has the hub send).
 module Valve<reads, cmp, limit, sort = item> box (0, -1) (0, 0) {
@@ -67,16 +68,16 @@ module Valve<reads, cmp, limit, sort = item> box (0, -1) (0, 0) {
   port front: out thruster-fuel @cells box (0, -1) (0, 0)
   port stock: wire m.circuit
 }
-enough = Valve<reads=firearm-magazine, cmp=">", limit=150> @(1, 34, rot 3)
-slow = Valve<reads=signal-S, sort=virtual, cmp="<", limit=30> @(-2, 34, rot 3)
+enough = Valve<reads=firearm-magazine, cmp=">", limit=150> @(1, 38, rot 3)
+slow = Valve<reads=signal-S, sort=virtual, cmp="<", limit=30> @(-2, 38, rot 3)
 # power: an exchanger touching each side of the reactor, two turbines end to end below each
-r = Reactor @(0, 19)
-xw = HeatExchanger @(-3, 19, rot 3)
-xe = HeatExchanger @(3, 19, rot 1)
-sw1 = SteamTurbine @(-5, 24)
-sw2 = SteamTurbine @(-5, 29)
-se1 = SteamTurbine @(5, 24)
-se2 = SteamTurbine @(5, 29)
+r = Reactor @(0, 23)
+xw = HeatExchanger @(-3, 23, rot 3)
+xe = HeatExchanger @(3, 23, rot 1)
+sw1 = SteamTurbine @(-5, 28)
+sw2 = SteamTurbine @(-5, 33)
+se1 = SteamTurbine @(5, 28)
+se2 = SteamTurbine @(5, 33)
 net water: w1.out1, w1.out2, w2.out1, w2.out2 -> oxid.in1, fuel.in2, oxid2.in1, fuel2.in2, xw.water, xe.water
 net stw: xw.steam -> sw1.steam, sw2.steam
 net ste: xe.steam -> se1.steam, se2.steam

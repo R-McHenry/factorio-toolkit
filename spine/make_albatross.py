@@ -7,7 +7,7 @@ L, RAIL = [], []
 # a rocket (two plates and an explosive) kills a medium asteroid that eats ten plates' worth of bullets, and a launch lifts 500
 # explosives: rockets take the big and the medium, far out, and bullets what comes through
 GUN, BIG = aim("medium", "small"), aim("big", "medium")
-BAYS = 3                                   # rows of two cargo bays, 40 slots each, between the hub and the reactor
+BAYS = 4                                   # rows of two cargo bays, 40 slots each, between the hub and the reactor
 D = 4 * (BAYS - 1)                         # so far everything behind them stands further aft (albatross.fk has it in its numbers)
 TOP, FOOT, W, E = -11, 29 + D, -12, 11     # the ring's rows and columns
 
@@ -39,8 +39,8 @@ for x in (-10, -2, 6):
     RAIL += [f"railgun-turret {x},-15 N" + aim("huge", "big"), f"inserter {x},-12 S"]
 L += [f"transport-belt {x},-10 W" for x in range(9, -11, -1)]
 L += ["underground-belt -11,-10 W ug=in", "underground-belt -13,-10 W ug=out", "fast-inserter -14,-10 E"]
-# the hub has 59 slots, a bay 20 more, and a full hub stops everything. In slots: ore 10, carbon 6, ice 6, rockets 25,
-# magazines 6, railgun rounds 6 (ten a slot), and from the ground explosives 50, plates 40, steel 3, cable 2, cells 2, floor 2: 158 of 179
+# the hub has 59 slots, a bay 20 more, and a full hub stops everything. In slots as it leaves: ore 10, carbon 6, ice 6, rockets 25,
+# magazines 6, railgun rounds 26 (ten a slot), and from the ground explosives 80, plates 20, steel 3, cable 2, cells 2, floor 2: 188 of 219
 for key, x, chunk, product, n in (("cm", -3, "metallic", "iron-ore", 500), ("cc", 0, "carbonic", "carbon", 300), ("co", 3, "oxide", "ice", 300)):
     hand(key, x, -9, "N", chunk + "-asteroid-chunk", when(product, "<", n))
 # behind it, over the chunks' row
@@ -59,9 +59,9 @@ for key, hx, x, a, b in (("me", 12, 14, "W", "E"), ("mw", -13, -15, "E", "W")):
               f"{key}{n}: inserter {hx},{c} {b}" + when("firearm-magazine", "<", 120)]
 L += [f"gun-turret -8,{32 + D}" + GUN, f"inserter -9,{30 + D} N", f"gun-turret 9,{32 + D}" + GUN, f"inserter 9,{30 + D} N"]
 # the hub's sides: rockets and railgun rounds west, magazines and plates east
-for key, x, y, recipe, product, n in (("rocket", -7, -3, "rocket", "rocket", 2500), ("rail", -7, 2, "railgun-ammo", "railgun-ammo", 60), ("mag", 6, -3, "firearm-magazine", "firearm-magazine", 600)):
+for key, x, y, recipe, product, n in (("rocket", -7, -3, "rocket", "rocket", 2500), ("rail", -7, 2, "railgun-ammo", "railgun-ammo", 260), ("mag", 6, -3, "firearm-magazine", "firearm-magazine", 600)):
     hx, a, b = (-5, "E", "W") if x < 0 else (4, "W", "E")
-    L += [f"{key}m: assembling-machine-{3 if key == 'rocket' else 2} {x},{y} recipe={recipe}", f"{key}: inserter {hx},{y - 1} {a}" + when(product, "<", n), f"inserter {hx},{y + 1} {b}"]
+    L += [f"{key}m: assembling-machine-{2 if key == 'mag' else 3} {x},{y} recipe={recipe}", f"{key}: inserter {hx},{y - 1} {a}" + when(product, "<", n), f"inserter {hx},{y + 1} {b}"]
 L += ["electric-furnace 6,2"]
 hand("ore", 4, 1, "W", "iron-ore", when("iron-ore", ">", 200))       # the oxidizer's ore first
 L += ["plate: inserter 4,3 E" + when("iron-plate", "<", 200)]

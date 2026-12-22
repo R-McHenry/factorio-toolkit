@@ -274,15 +274,15 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
       at +5s
       game --file spider.lua empty x=0 y=-10 radius=6
-      at +30s                            # the worm of this ground sleeps at (-24,-183): turrets beside it, loaded as they are set
-      game --file spider.lua go 0,-60 -24,-146
+      at +40s                            # the worm of this ground wakes as the spider comes, and goes its round: the turrets stand loaded on its way
+      game --file spider.lua go -12,-100 -50,-122
       when arrived kit-spider
-      paste out/guns.fkp @-24,-166 ghosts on vulcanus
-      game --file lua/arm.lua surface=vulcanus -33,-174,-15,-158 uranium-rounds-magazine=5
+      paste out/guns.fkp @-62,-138 ghosts on vulcanus
+      game --file lua/arm.lua surface=vulcanus -70,-146,-54,-130 uranium-rounds-magazine=5
+      at +90s
+      decon -70,-146,-54,-130 on vulcanus
       at +1m
-      decon -33,-174,-15,-158 on vulcanus
-      at +1m
-      game --file spider.lua go 0,-60 -2,-32
+      game --file spider.lua go -12,-100 -2,-32
       when arrived kit-spider
       game --file spider.lua empty x=-2 y=-20 radius=6
       at +20s
@@ -313,7 +313,48 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua go -33,-133 -10,-70
       when arrived kit-spider
       game --file spider.lua trash tungsten-ore stone iron-ore copper-ore
+      when built ore1v and built coal1v and built acid1v and built lime1v
+      game --file out/cargo_vulcanus.lua pad=-10,-42 trip=4
+      game --file out/cargo_vulcanus.lua hub=swallow trip=4
+      silo1v: paste out/vulcanus_silo.fkp @0,0 ghosts on vulcanus
+      when built silo1v
+      # and what the works go on needing; what they make for the other planets waits in their chests
+      game --file out/cargo_vulcanus.lua pad=-10,-42 trip=keep
+      game --file out/cargo_vulcanus.lua hub=swallow trip=0
+      game --file out/cargo_vulcanus.lua hub=swallow trip=keep as=vulcanus
       # vulcanus }
+      # fulgora {
+      # its yard comes aboard over Nauvis; the spider rides up from Vulcanus
+      game --file platform.lua go name=swallow to=nauvis
+      game --file out/cargo_fulgora.lua hub=swallow trip=1
+      game --file spider.lua go -2,-32
+      game --file spider.lua trash unrequested=yes
+      at +2h
+      game --file spider.lua trash unrequested=no
+      game --file platform.lua go name=swallow to=vulcanus
+      game --file out/cargo_fulgora.lua hub=swallow trip=0
+      at +40m
+      game --file spider.lua board x=0 y=-42
+      game --file spider.lua launch x=0 y=-42 platform=swallow
+      at +3m
+      game --file platform.lua go name=swallow to=nauvis
+      at +40m
+      game --file platform.lua go name=swallow to=fulgora
+      at +40m
+      game --file spider.lua drop platform=swallow x=-12 y=-2 construction-robot=50 logistic-robot=10 cargo-landing-pad=1 roboport=2 lightning-rod=7
+      game --file spider.lua drop platform=swallow x=-12 y=4 spiders=0 accumulator=54 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2
+      at +1m
+      game --file spider.lua deploy surface=fulgora x=-12 y=-2 radius=8 label=kit-spider
+      at +5s
+      game --file spider.lua empty x=-12 y=1 radius=8
+      at +40s
+      yard1f: paste out/fulgora_base.fkp @0,0 ghosts on fulgora
+      when built yard1f
+      carry logistic-robot 10 in @14,-6 --name roboport on fulgora
+      game --file out/cargo_fulgora.lua pad=-4,-10 trip=2
+      game --file out/cargo_fulgora.lua hub=swallow trip=2
+      game --file lua/route.lua name=swallow "nauvis:loaded,firearm-magazine>300,ice>100" "vulcanus:loaded,firearm-magazine>200" "fulgora:quiet>60,firearm-magazine>200"
+      # fulgora }
     ]
   )
 ]

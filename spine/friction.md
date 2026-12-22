@@ -87,3 +87,10 @@ do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the m
 - `compare out/X.fkp @0,0 | head` ends in an OSError traceback on Windows when head closes the pipe.
 - `game --file X.lua` inside a play: a Lua error stands only in the `.jsonl`; the log's line looks like any other.
 - A word with `=` in it always becomes a key: `route.lua "nauvis:ice>60"` works, `ice>=60` does not. The comment of `game` does not say so.
+- `spider.lua trash unrequested=yes` stays on after the launch; on the next planet the robots carry the landed goods to trash. Expected:
+  the comment to say it is a state, or `board` to warn of it.
+- `fk look` takes no surface, so a planet can only be read by Lua. Expected: `look ... on vulcanus`, as `paste` and `decon` have it.
+- `fk request` has no way to say where from (`import_from`), so a platform hub's requests need a script.
+- `sim play` keeps no checkpoint a shorter plan can resume at: with the `end` line set earlier than the game's clock it stops with "the end
+  line's tick is past" before it looks for one.
+- `game: every piece ... short: foundation 22` on Vulcanus: a paste over lava says how many tiles are short, not where.

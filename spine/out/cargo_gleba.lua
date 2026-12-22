@@ -1,16 +1,20 @@
 local PLANET = "gleba"
 local TRIPS = {
-  {["cargo-landing-pad"] = 1, ["construction-robot"] = 100, ["gun-turret"] = 30, ["inserter"] = 3, ["logistic-robot"] = 60, ["medium-electric-pole"] = 21, ["requester-chest"] = 3, ["roboport"] = 1, ["solar-panel"] = 11, ["storage-chest"] = 4, ["uranium-rounds-magazine"] = 150},
-  {["agricultural-tower"] = 1, ["assembling-machine-2"] = 3, ["big-electric-pole"] = 2, ["bulk-inserter"] = 5, ["carbon"] = 50, ["construction-robot"] = 50, ["electronic-circuit"] = 10, ["fast-inserter"] = 15, ["fast-transport-belt"] = 113, ["heat-exchanger"] = 2, ["heat-pipe"] = 3, ["heating-tower"] = 2, ["inserter"] = 28, ["iron-plate"] = 40, ["landfill"] = 10, ["logistic-robot"] = 50, ["long-handed-inserter"] = 1, ["medium-electric-pole"] = 21, ["offshore-pump"] = 2, ["passive-provider-chest"] = 6, ["pipe"] = 19, ["pipe-to-ground"] = 12, ["repair-pack"] = 50, ["requester-chest"] = 6, ["rocket-fuel"] = 10, ["steam-turbine"] = 4},
-  {["agricultural-tower"] = 1, ["big-electric-pole"] = 5, ["fast-inserter"] = 1, ["fast-transport-belt"] = 105, ["fast-underground-belt"] = 10, ["inserter"] = 1, ["medium-electric-pole"] = 16, ["requester-chest"] = 1, ["roboport"] = 1},
-  {["assembling-machine-2"] = 1, ["concrete"] = 1000, ["electric-engine-unit"] = 200, ["fast-inserter"] = 3, ["low-density-structure"] = 100, ["passive-provider-chest"] = 1, ["pipe"] = 100, ["processing-unit"] = 300, ["requester-chest"] = 2, ["rocket-fuel"] = 100, ["steel-plate"] = 1000}}
--- One trip's list, as the hub's and the landing pad's own request screens set it (out/cargo_PLANET.lua has TRIPS above this).
---   hub=PLATFORM trip=N      the platform asks its silo below for the trip, import from Nauvis
---   hub=PLATFORM trip=0      and for nothing
+  ["1"] = {["cargo-landing-pad"] = 1, ["construction-robot"] = 100, ["gun-turret"] = 30, ["inserter"] = 3, ["logistic-robot"] = 60, ["medium-electric-pole"] = 21, ["requester-chest"] = 3, ["roboport"] = 1, ["solar-panel"] = 11, ["storage-chest"] = 4, ["uranium-rounds-magazine"] = 150},
+  ["2"] = {["agricultural-tower"] = 1, ["assembling-machine-2"] = 3, ["big-electric-pole"] = 3, ["bulk-inserter"] = 5, ["carbon"] = 50, ["construction-robot"] = 50, ["electronic-circuit"] = 10, ["fast-inserter"] = 15, ["fast-transport-belt"] = 113, ["heat-exchanger"] = 2, ["heat-pipe"] = 3, ["heating-tower"] = 2, ["inserter"] = 28, ["iron-plate"] = 40, ["landfill"] = 10, ["logistic-robot"] = 50, ["long-handed-inserter"] = 1, ["medium-electric-pole"] = 21, ["offshore-pump"] = 2, ["passive-provider-chest"] = 6, ["pipe"] = 19, ["pipe-to-ground"] = 12, ["repair-pack"] = 50, ["requester-chest"] = 6, ["rocket-fuel"] = 10, ["steam-turbine"] = 4},
+  ["3"] = {["agricultural-tower"] = 1, ["big-electric-pole"] = 4, ["fast-inserter"] = 1, ["fast-transport-belt"] = 105, ["fast-underground-belt"] = 10, ["inserter"] = 1, ["medium-electric-pole"] = 15, ["requester-chest"] = 1, ["roboport"] = 1},
+  ["4"] = {["assembling-machine-2"] = 1, ["concrete"] = 1000, ["electric-engine-unit"] = 200, ["fast-inserter"] = 3, ["low-density-structure"] = 100, ["passive-provider-chest"] = 1, ["pipe"] = 100, ["processing-unit"] = 300, ["requester-chest"] = 2, ["rocket-fuel"] = 100, ["steel-plate"] = 1000},
+  ["keep"] = {["carbon"] = 50, ["landfill"] = 20, ["low-density-structure"] = 100, ["processing-unit"] = 100, ["rocket-fuel"] = 100}}
+local FROM = {["foundry"] = "vulcanus", ["big-mining-drill"] = "vulcanus", ["tungsten-carbide"] = "vulcanus", ["tungsten-plate"] = "vulcanus", ["metallurgic-science-pack"] = "vulcanus", ["holmium-plate"] = "fulgora", ["superconductor"] = "fulgora", ["electromagnetic-plant"] = "fulgora", ["recycler"] = "fulgora", ["electromagnetic-science-pack"] = "fulgora", ["biochamber"] = "gleba", ["carbon-fiber"] = "gleba", ["agricultural-science-pack"] = "gleba", ["lithium-plate"] = "aquilo", ["quantum-processor"] = "aquilo", ["cryogenic-science-pack"] = "aquilo", ["carbon"] = "aboard"}
+-- One list, as the hub's and the landing pad's own request screens set it (out/cargo_PLANET.lua has PLANET, TRIPS and FROM above this).
+--   hub=PLATFORM trip=N      the platform asks the planets that make them for the trip's items: Nauvis, or what FROM names
 --   pad=X,Y trip=N           the planet's landing pad asks what flies over for it
--- Each writes a section of its own, named cargo, and leaves the others as they are.
-local kv, n = ARGS.kv, tonumber(ARGS.kv.trip)
-local list = n > 0 and TRIPS[n] or {}
+--   trip=0                   and for nothing
+--   as=NAME                  in a section of this name (the trips share one, "trip"), so a standing list lives beside the trips
+-- N may be a word: trip=keep is what the planet goes on needing.
+local kv = ARGS.kv
+local list = kv.trip ~= "0" and TRIPS[kv.trip] or {}
+if kv.trip ~= "0" and not TRIPS[kv.trip] then rcon.print("no trip " .. kv.trip) return end
 local e
 if kv.hub then
   for _, p in pairs(game.forces.player.platforms) do if p.name == kv.hub then e = p.hub end end
@@ -19,16 +23,18 @@ else
   e = game.surfaces[PLANET].find_entities_filtered{name = "cargo-landing-pad", position = {tonumber(x), tonumber(y)}, radius = 3}[1]
 end
 if not e then rcon.print("no " .. (kv.hub or "pad " .. kv.pad)) return end
-local point = e.get_logistic_sections()
+local point, name = e.get_logistic_sections(), "cargo-" .. (kv.hub or PLANET) .. "-" .. (kv.as or "trip")
 local sec
-for _, s in pairs(point.sections) do if s.is_manual and s.group == "cargo-" .. (kv.hub or PLANET) then sec = s end end
-sec = sec or point.add_section("cargo-" .. (kv.hub or PLANET))
+for _, s in pairs(point.sections) do if s.is_manual and s.group == name then sec = s end end
+sec = sec or point.add_section(name)
 for i = sec.filters_count, 1, -1 do sec.clear_slot(i) end
 local i = 0
 for item, count in pairs(list) do
-  i = i + 1
-  local f = {value = {type = "item", name = item, quality = "normal", comparator = "="}, min = count}
-  if kv.hub then f.import_from = "nauvis" end
-  sec.set_slot(i, f)
+  if not (kv.hub and FROM[item] == "aboard") then
+    i = i + 1
+    local f = {value = {type = "item", name = item, quality = "normal", comparator = "="}, min = count}
+    if kv.hub then f.import_from = FROM[item] or "nauvis" end
+    sec.set_slot(i, f)
+  end
 end
-rcon.print((kv.hub or "pad") .. " asks for trip " .. n .. " to " .. PLANET .. ": " .. i .. " items")
+rcon.print((kv.hub or "pad") .. " asks for " .. (kv.trip == "0" and "nothing" or kv.trip .. " to " .. PLANET) .. ": " .. i .. " items")

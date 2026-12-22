@@ -14,10 +14,23 @@ SLOTS = 40           # of the hub's 59, what the ship's own ammunition, ore and 
 LAND = {"construction-robot": 50, "logistic-robot": 10, "medium-electric-pole": 10, "inserter": 2, "requester-chest": 2}
 GUNS = {"gun-turret": 30, "uranium-rounds-magazine": 150}
 ROBOTS = {"construction-robot": 50, "logistic-robot": 50, "repair-pack": 50}       # the port's own: its chest's, aboard since the first trip
+PARTS = {k: 100 for k in ROCKET}
+# what another planet than Nauvis makes, and the carbon every ship crushes for itself
+FROM = {"foundry": "vulcanus", "big-mining-drill": "vulcanus", "tungsten-carbide": "vulcanus", "tungsten-plate": "vulcanus", "metallurgic-science-pack": "vulcanus",
+        "holmium-plate": "fulgora", "superconductor": "fulgora", "electromagnetic-plant": "fulgora", "recycler": "fulgora", "electromagnetic-science-pack": "fulgora",
+        "biochamber": "gleba", "carbon-fiber": "gleba", "agricultural-science-pack": "gleba",
+        "lithium-plate": "aquilo", "quantum-processor": "aquilo", "cryogenic-science-pack": "aquilo", "carbon": "aboard"}
+# what a planet goes on needing (trip=keep)
+KEEP = {
+    "vulcanus": {**PARTS, "advanced-circuit": 200, "electric-engine-unit": 200, "electric-mining-drill": 10, "steel-plate": 200, "electronic-circuit": 200, "refined-concrete": 100, "lubricant-barrel": 5},
+    "fulgora": {"processing-unit": 50, "low-density-structure": 50},
+    "gleba": {**PARTS, "carbon": 50, "landfill": 20},
+    "aquilo": {**PARTS, "holmium-plate": 200, "superconductor": 200, "tungsten-carbide": 50, "tungsten-plate": 100, "carbon-fiber": 100, "processing-unit": 200, "refined-concrete": 200},
+}
 SILO = Counter(MAKER) + Counter({k: 2 * n for k, n in ROCKET.items()})       # the last trip: a silo and two rockets
 # planet: its trips, each (layouts, what else goes along), and what of the count is made on the planet
 TRIPS = {
-    "vulcanus": ([(["vulcanus_yard"], {**LAND, **GUNS}), (["vulcanus"], ROBOTS), (["vulcan_acid", "vulcan_calcite", "vulcan_coal", "vulcan_ore"], {}), (["vulcanus_silo"], SILO)],
+    "vulcanus": ([(["vulcanus_yard"], {**LAND, **GUNS}), (["vulcanus"], ROBOTS), (["vulcan_acid", "vulcan_calcite", "vulcan_coal", "vulcan_ore"], GUNS), (["vulcanus_silo"], SILO)],
                  ["foundry", "big-mining-drill", "tungsten-carbide", "tungsten-ore"]),
     "fulgora": ([(["fulgora_base"], LAND), (["fulgora"], ROBOTS), (["scrap"], {}), (["fulgora_silo"], SILO)], ["electromagnetic-plant", "recycler", "holmium-plate"]),
     "gleba": ([(["gleba_yard"], {**LAND, **GUNS}), (["gleba"], ROBOTS), (["gleba_line"], {}), (["gleba_silo"], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage"]),
@@ -68,12 +81,12 @@ if __name__ == "__main__":
     for planet in sys.argv[1:] or TRIPS:
         rows = []
         trips, made = TRIPS[planet]
-        for i, (files, more) in enumerate(trips, 1):
-            c = load(files, more, made)
+        for i, (files, more) in list(enumerate(trips, 1)) + [("keep", ([], KEEP[planet]))]:
+            c = load(files, more, made if i != "keep" else [])
             slots = sum(-(-n // ITEMS[k][0]) for k, n in c.items())
             lifts = sum(n / ITEMS[k][1] for k, n in c.items())
             print(f"{planet} {i}: {len(c)} items, {lifts:.1f} launches, {slots} slots" + (f" OVER {SLOTS}" if slots > SLOTS else ""))
-            print("   nobody makes:", *sorted(f"{k} {n}" for k, n in c.items() if k not in known))
-            rows.append("{" + ", ".join(f'["{k}"] = {n}' for k, n in sorted(c.items())) + "}")
+            print("   nobody makes:", *sorted(f"{k} {n}" for k, n in c.items() if k not in known and k not in FROM))
+            rows.append(f'["{i}"] = {{' + ", ".join(f'["{k}"] = {n}' for k, n in sorted(c.items())) + "}")
         with open(os.path.join(OUT, f"cargo_{planet}.lua"), "w", newline="\n") as f:
-            f.write(f'local PLANET = "{planet}"\nlocal TRIPS = {{\n  ' + ",\n  ".join(rows) + "}\n" + open(os.path.join(HERE, "lua", "cargo.lua")).read())
+            f.write(f'local PLANET = "{planet}"\nlocal TRIPS = {{\n  ' + ",\n  ".join(rows) + "}\nlocal FROM = {" + ", ".join(f'["{k}"] = "{v}"' for k, v in FROM.items()) + "}\n" + open(os.path.join(HERE, "lua", "cargo.lua")).read())

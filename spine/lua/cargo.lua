@@ -1,10 +1,12 @@
--- One trip's list, as the hub's and the landing pad's own request screens set it (out/cargo_PLANET.lua has TRIPS above this).
---   hub=PLATFORM trip=N      the platform asks its silo below for the trip, import from Nauvis
---   hub=PLATFORM trip=0      and for nothing
+-- One list, as the hub's and the landing pad's own request screens set it (out/cargo_PLANET.lua has PLANET, TRIPS and FROM above this).
+--   hub=PLATFORM trip=N      the platform asks the planets that make them for the trip's items: Nauvis, or what FROM names
 --   pad=X,Y trip=N           the planet's landing pad asks what flies over for it
--- Each writes a section of its own, named cargo, and leaves the others as they are.
-local kv, n = ARGS.kv, tonumber(ARGS.kv.trip)
-local list = n > 0 and TRIPS[n] or {}
+--   trip=0                   and for nothing
+--   as=NAME                  in a section of this name (the trips share one, "trip"), so a standing list lives beside the trips
+-- N may be a word: trip=keep is what the planet goes on needing.
+local kv = ARGS.kv
+local list = kv.trip ~= "0" and TRIPS[kv.trip] or {}
+if kv.trip ~= "0" and not TRIPS[kv.trip] then rcon.print("no trip " .. kv.trip) return end
 local e
 if kv.hub then
   for _, p in pairs(game.forces.player.platforms) do if p.name == kv.hub then e = p.hub end end
@@ -13,16 +15,18 @@ else
   e = game.surfaces[PLANET].find_entities_filtered{name = "cargo-landing-pad", position = {tonumber(x), tonumber(y)}, radius = 3}[1]
 end
 if not e then rcon.print("no " .. (kv.hub or "pad " .. kv.pad)) return end
-local point = e.get_logistic_sections()
+local point, name = e.get_logistic_sections(), "cargo-" .. (kv.hub or PLANET) .. "-" .. (kv.as or "trip")
 local sec
-for _, s in pairs(point.sections) do if s.is_manual and s.group == "cargo-" .. (kv.hub or PLANET) then sec = s end end
-sec = sec or point.add_section("cargo-" .. (kv.hub or PLANET))
+for _, s in pairs(point.sections) do if s.is_manual and s.group == name then sec = s end end
+sec = sec or point.add_section(name)
 for i = sec.filters_count, 1, -1 do sec.clear_slot(i) end
 local i = 0
 for item, count in pairs(list) do
-  i = i + 1
-  local f = {value = {type = "item", name = item, quality = "normal", comparator = "="}, min = count}
-  if kv.hub then f.import_from = "nauvis" end
-  sec.set_slot(i, f)
+  if not (kv.hub and FROM[item] == "aboard") then
+    i = i + 1
+    local f = {value = {type = "item", name = item, quality = "normal", comparator = "="}, min = count}
+    if kv.hub then f.import_from = FROM[item] or "nauvis" end
+    sec.set_slot(i, f)
+  end
 end
-rcon.print((kv.hub or "pad") .. " asks for trip " .. n .. " to " .. PLANET .. ": " .. i .. " items")
+rcon.print((kv.hub or "pad") .. " asks for " .. (kv.trip == "0" and "nothing" or kv.trip .. " to " .. PLANET) .. ": " .. i .. " items")

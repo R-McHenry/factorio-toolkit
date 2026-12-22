@@ -11,7 +11,7 @@
       game --file spider.lua board x=230 y=276
       game --file spider.lua launch x=230 y=276 platform=swallow
       at +3m
-      game --file ../lab/jump.lua name=swallow to=vulcanus
+      game --file platform.lua go name=swallow to=vulcanus
       at +20m
       game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=30 uranium-rounds-magazine=150
       game --file spider.lua drop platform=swallow x=-2 y=-20 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=14 storage-chest=3 medium-electric-pole=18 requester-chest=3 inserter=3
@@ -19,15 +19,15 @@
       game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
       at +5s
       game --file spider.lua empty x=0 y=-10 radius=6
-      at +30s                            # the worm of this ground sleeps at (-24,-183): turrets beside it, loaded as they are set
-      game --file spider.lua go 0,-60 -24,-146
+      at +40s                            # the worm of this ground wakes as the spider comes, and goes its round: the turrets stand loaded on its way
+      game --file spider.lua go -12,-100 -50,-122
       when arrived kit-spider
-      paste ../out/guns.fkp @-24,-166 ghosts on vulcanus
-      game --file ../lua/arm.lua surface=vulcanus -33,-174,-15,-158 uranium-rounds-magazine=5
+      paste ../out/guns.fkp @-62,-138 ghosts on vulcanus
+      game --file ../lua/arm.lua surface=vulcanus -70,-146,-54,-130 uranium-rounds-magazine=5
+      at +90s
+      decon -70,-146,-54,-130 on vulcanus
       at +1m
-      decon -33,-174,-15,-158 on vulcanus
-      at +1m
-      game --file spider.lua go 0,-60 -2,-32
+      game --file spider.lua go -12,-100 -2,-32
       when arrived kit-spider
       game --file spider.lua empty x=-2 y=-20 radius=6
       at +20s
@@ -59,4 +59,4 @@
       when arrived kit-spider
       game --file spider.lua trash tungsten-ore stone iron-ore copper-ore
 ]
-end +5h
+end +9h

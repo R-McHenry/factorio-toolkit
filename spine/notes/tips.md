@@ -78,3 +78,17 @@
   that frees the item come later in the plan. A chest that only came free after the refinery, and that the refinery needed, stopped everything.
 - Cold sites, sushi loops and reactors boot in stages: what makes the heat or the fuel first, and it alone. The rest is let in when
   the first stands on its own.
+- Landing on a planet is a chain where each link feeds the next: pods, the spider, its robots empty the pods, the first port, its ten carriers,
+  the pad, the port's own robots, and from there on it is a building site like any other. Three files a planet (yard, works, silo), a trip
+  each. Rehearse it with the real ship over a bench silo: every fault I found was in the chain, none in the works.
+- Trash orders stick to a spider. It sheds what it carries before it boards, and the order goes off again, or its robots shed the landing.
+- Fight a patrol on its way, not in its den. The worm goes the same round each time it wakes, so the block of turrets stands loaded forty
+  seconds ahead of it; built beside it, the worm was through the block before the rounds were in.
+- A line of roboports is built from its live end. Every port needs its pole within the reach of the port before it, or it stands dark with
+  the pole that would light it in its own ground (`lab/whole.py` walks that on paper).
+- What a ship shoots is a choice of freight. An asteroid that eats ten plates of bullets falls to one rocket of two plates and an explosive,
+  and a launch lifts five hundred explosives. The far ship's trouble ended the day rockets took the mediums.
+- A ship is lost where it waits, not where it flies. It leaves full, and the stops far out are short.
+- Research runs dry quietly, with every lab standing. Let the game's own tree write the order (`lua/techs.lua`), and keep one line per
+  colour of pack that always has something left.
+- One ship serves many planets when each planet's wants are lists of their own on its screen: the trip being carried, and what stands.

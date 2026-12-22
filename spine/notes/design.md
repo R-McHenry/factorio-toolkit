@@ -84,10 +84,19 @@ farm tower with a belt (`trail.py`) and big poles beside it; the works take the 
   railgun turrets. Two lines bring brine from (79..92, 2..17) and fluorine from (-50,63), each with its heat pipe and its own floor
   (`out/aquilo_lines_floor.lua`: concrete on ice, ice platform on the sea). Both are compiled together, or they cross.
 
+**Landing.** A planet has three files beside its lines: `PLANET_yard` (what the spider's robots build out of the pods), the works, and `PLANET_silo`
+(the silo and the chests that ask for its parts, last, for they take the yard's steel). What goes along is counted off the files into trips
+(`make_cargo.py`, `out/cargo_PLANET.lua`): 1 the yard, 2 the works, 3 the lines, 4 the silo, `keep` what the planet goes on needing. The same list
+is written on the ship's hub (each item from the planet that makes it) and on the landing pad. The blocks `# vulcanus {` ... `# vulcanus }` of
+`spine.plan` play on the bench as they stand: `bash lab/landing.sh vulcanus 9h`.
+
+**Stores.** What robots carry a few of comes from chests: the kiosk's plates, each rib's hand into a chest (`stores.fk`, bounded by what the network
+holds), the row of small makers by the lubricant main (`wares.fk`). Freight and repairs live off these.
+
 ## Ships
 A hub has 59 slots and 32 cells of edge; both are budgets, written in the ship's make script. A full hub stops every maker on it.
 - **Lantern** (`lantern.fk`): stands over Nauvis and makes space science out of the hub, no belts.
 - **Swallow** (`swallow.fk`): Nauvis to the three inner planets, guns only, sun power, one collector row.
-- **Albatross** (`albatross.fk`): Aquilo and the edge. One ring belt round the whole ship carries three kinds of ammunition and the
+- **Albatross** (`albatross.fk`): Aquilo and the edge; four rows of cargo bays, 219 slots, their budget in its make script. One ring belt round the whole ship carries three kinds of ammunition and the
   fluids' ice, ore and carbon; two hands fill it with whatever a constant combinator's bill says it is short of. Guns shoot at small and
-  medium, rockets at big, railguns at huge and big, by target list. Power is one reactor, its water ahead of the engines' in the ice.
+  medium, rockets at medium and big, railguns at huge and big, by target list. Power is one reactor, its water ahead of the engines' in the ice.
