@@ -23,7 +23,7 @@ ORDER = """# Feed both belt-press rows from eleven drills on the starter patch.
 ]
 # Keep pit coal at the west arm's pickup. Only clean ore reaches the upper row.
 [
-  when built beltMill and free underground-belt >= 2
+  when built beltMill and have underground-belt >= 2
   pressNorth: decon -1,68,-1,68
   pressSouth: decon -1,70,-1,70
   when built pressNorth and built pressSouth
@@ -43,6 +43,10 @@ def integrated(plan):
 def check(plan):
     plan = integrated(plan)
     assert ORDER in plan
+    for y in (52,55):
+        assert f'turn @24,{y} long-handed-inserter' not in plan
+    assert 'recipe @22,53 assembling-machine-1 splitter' in plan
+    assert 'recipe @22,56 assembling-machine-1 underground-belt' in plan
     assert 'when built millClear\n  beltMill:' in plan
     assert 'when built relaySteel and research fast-inserter' in plan
     parsed = parser.parse(plan)

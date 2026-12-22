@@ -1305,9 +1305,10 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
 
 # The eight-pair steel mill and its pickup can build independently of the starter.
 [
-  at 94m15s
+  # Reserve the splitter and the furnace arms while the starter has splitters.
+  at 91m40s
   bank: paste kw_scholar_steel.fkp @0,0 ghosts
-  at +10s
+  at 94m25s
   wire @-31,54 small-electric-pole @-35,54 small-electric-pole copper
   wire @-35,54 small-electric-pole @-35,56 medium-electric-pole copper
   wire @-35,51 small-electric-pole @-35,54 small-electric-pole copper
@@ -2504,11 +2505,8 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
   carry copper-plate 60 out @-64,10
   carry steel-plate 15 out @-22,72
   game --file kw_mall_watch.lua
-  # Pass a share of the belt press iron to both bus workshops.
-  turn @24,55 long-handed-inserter N
-  turn @24,52 long-handed-inserter N
+  # Keep both east-facing iron pickups active. The drill and AM1 branch takes overflow.
   at 118m05s
-  # Keep the gear press working through the crossing-shop diversion.
   game --file sb_flow.lua
   at 118m50s
   game --file kw_mall_watch.lua
@@ -2559,13 +2557,10 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
   when built study
   game --file deltastats.lua
   at 120m45s
-  turn @24,52 long-handed-inserter E
   carry steel-plate 15 out @-22,72
   game --file kw_mall_watch.lua
   at 122m
   game --file kw_mall_watch.lua
-  at 123m20s
-  turn @24,55 long-handed-inserter E
   at 130m
   surplus: paste kw_surplus.fkp @0,0 ghosts strict
   wire @15,65 medium-electric-pole @20,65 small-electric-pole copper
@@ -3884,7 +3879,7 @@ on frameEngines repeat 60s when time < 108m and made roboport < 2 and have engin
 ]
 # Keep pit coal at the west arm's pickup. Only clean ore reaches the upper row.
 [
-  when built beltMill and free underground-belt >= 2
+  when built beltMill and have underground-belt >= 2
   pressNorth: decon -1,68,-1,68
   pressSouth: decon -1,70,-1,70
   when built pressNorth and built pressSouth

@@ -1,5 +1,6 @@
 fkp 3 kw_pressore_cross
 inst bridge module origin -1,68 rot 0 box 0,0,0,2
 inst bridge/crossing literal origin -1,68 rot 0
+net bridge/ore
 e bridge/crossing/1 underground-belt -1,70 ug=in
 e bridge/crossing/2 underground-belt -1,68 ug=out

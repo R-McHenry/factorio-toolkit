@@ -65,6 +65,29 @@ def test():
     interrupt(*compiled('headwater_mill'),[(104,26),(105,32),(106,32)])
     interrupt(*compiled('headwater_copper'),[(30,-161)])
     print('Both head variants, the copper mine, fuel line and stacked mill reject broken connections.')
+    # Remove every kind of transfer. Replacing a net with a port-only
+    # wrapper must fail even if the issued layout still looks identical.
+    for stem, cuts in (
+        ('westtunnel',[(-64,69),(-71,73),(-73,73)]),
+        ('redpower_coal',[(-63,39),(-64,53),(-64,55)]),
+        ('amspur',[(28,46),(29,35),(25,36),(23,34)]),
+        ('pitcrew',[(28,54),(28,51),(27,35),(27,34)]),
+        ('pit_south',[(-117,60),(-137,60)]),
+        ('pit_north',[(-117,58)]),
+        ('pressore',[(-16,82),(-11,90),(-1,86)]),
+        ('pressore_cross',[(-1,70),(-1,68)]),
+        ('rivet',[(18,36),(24,38),(27,39)]),
+        ('siegefeed',[(27,44),(29,44),(33,44)]),
+        ('armfeed',[(9,47),(11,36),(17,36),(18,31)]),
+        ('blueboost',[(-42,13),(-33,11),(-18,13)]),
+        ('bluerun',[(-6,19)]),
+        ('haulrun',[(21,-13)]),
+        ('motorsupply',[(-51,54),(-45,44),(-46,44)]),
+        ('researchdrive',[(-29,36),(-44,21),(-41,19)]),
+        ('scholar_steel',[(-42,54),(-30,55),(-31,45),(-26,50)]),
+    ):
+        interrupt(*compiled(stem),cuts)
+    print('All 17 construction and science feeds reject interrupted routes.')
 
 
 if __name__=='__main__':

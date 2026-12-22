@@ -2406,11 +2406,8 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
   carry iron-plate 8 in @95,73
   carry iron-plate 12 in @95,81
   game --file kw_mall_watch.lua
-  # Pass a share of the belt press iron to both bus workshops.
-  turn @24,55 long-handed-inserter N
-  turn @24,52 long-handed-inserter N
+  # Keep both east-facing iron pickups active. The drill and AM1 branch takes overflow.
   at 118m05s
-  # Keep the gear press working through the crossing-shop diversion.
   game --file sb_flow.lua
   at 118m50s
   game --file kw_mall_watch.lua
@@ -2458,13 +2455,10 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
   when built study
   game --file deltastats.lua
   at 120m45s
-  turn @24,52 long-handed-inserter E
   carry steel-plate 15 out @-22,72
   game --file kw_mall_watch.lua
   at 122m
   game --file kw_mall_watch.lua
-  at 123m20s
-  turn @24,55 long-handed-inserter E
   at 130m
   surplus: paste kw_surplus.fkp @0,0 ghosts strict
   wire @15,65 medium-electric-pole @20,65 small-electric-pole copper
@@ -4218,7 +4212,7 @@ on frameEngines repeat 60s when time < 112m and made roboport < 5 and have engin
 ]
 # Keep pit coal at the west arm's pickup. Only clean ore reaches the upper row.
 [
-  when built beltMill and free underground-belt >= 2
+  when built beltMill and have underground-belt >= 2
   pressNorth: decon -1,68,-1,68
   pressSouth: decon -1,70,-1,70
   when built pressNorth and built pressSouth

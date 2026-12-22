@@ -2,6 +2,7 @@ module DrillIron box (0,-3) (1,0) {
   feed = Literal<file="kw_pitcrew.ent"> @(0,0)
   port plate: in iron-plate @(0,0,w)
   port iron: out iron-plate @(1,-3,n)
+  net ironTap: plate -> iron
 }
 tap = DrillIron @(27,54)
 
@@ -9,5 +10,6 @@ module DrillPickup box (0,0) (0,1) {
   hands = Literal<file="kw_pitcrew_pickup.ent"> @(0,0)
   port iron: in iron-plate @(0,1,s)
   port press: out iron-plate @(0,0,n)
+  net delivery: iron -> press
 }
 pickup = DrillPickup @(27,34)

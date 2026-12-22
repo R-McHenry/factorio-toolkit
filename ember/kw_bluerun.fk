@@ -1,7 +1,8 @@
 module MotorIron box (-1,-2) (0,1) {
   branch = Literal<file="kw_bluerun.ent"> @(0,0)
   port plates: in iron-plate @(0,1,e)
-  port gears: out iron-plate @(0,1,w)
+  port gears: out iron-plate @cells (0,1)
   port pipes: out iron-plate @(-1,-2,n)
+  net iron: plates -> gears, pipes
 }
 transfer = MotorIron @(-5,20)

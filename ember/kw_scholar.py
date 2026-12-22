@@ -32,7 +32,7 @@ def build():
             if line=='transport-belt -30,45 E':
                 line='splitter -30,45 E'
             p.lines.append(line)
-    p.save('kw_scholar_steel')
+    p.save('kw_scholar_steel',Path('kw_scholar_steel.fk').read_text(encoding='utf8'))
 
     p=Parts()
     p.col(-29,39,44,'N')
