@@ -1,6 +1,9 @@
 fkp 3 kw_westmill_bridge
 inst crossing module origin -117,60 rot 0 box -1,-10,53,6
 inst crossing/trunk literal origin -117,60 rot 0
+net crossing/fuel
+net crossing/north
+net crossing/south
 w 0 copper crossing/trunk/72 crossing/trunk/106
 w 0 copper crossing/trunk/105 crossing/trunk/106
 e crossing/trunk/1 transport-belt -116,58 E

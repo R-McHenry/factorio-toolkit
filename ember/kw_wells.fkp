@@ -1,5 +1,6 @@
 fkp 3 kw_wells
 inst block literal origin 159,232 rot 0
+net field
 w 0 copper block/1 block/2
 w 0 copper block/1 block/3
 w 0 copper block/3 block/4

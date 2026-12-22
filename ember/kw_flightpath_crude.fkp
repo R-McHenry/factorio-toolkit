@@ -1,5 +1,6 @@
 fkp 3 kw_flightpath_crude
 inst parts literal origin 0,0 rot 0
+net crude
 e parts/1 pipe-to-ground 159,100
 e parts/2 pipe-to-ground 159,110 S
 e parts/3 pipe-to-ground 159,111

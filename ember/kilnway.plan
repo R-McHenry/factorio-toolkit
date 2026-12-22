@@ -1491,12 +1491,12 @@ on pitIron repeat 90s when time >= 96m and (time < 118m or free iron-plate >= 80
   carry stone-brick 30 in @31,32 --slot 4
   when made oil-refinery >= 11
   at +5s
-  # Finish the 22-plant surface bill alongside the capped oil mall.
+  # Include two more plants for local sulfur and acid alongside the capped oil mall.
   recipe @31,32 assembling-machine-1 chemical-plant
-  carry steel-plate 65 in @31,32 --slot 0
-  carry iron-gear-wheel 65 in @31,32 --slot 1
-  carry electronic-circuit 65 in @31,32 --slot 2
-  carry pipe 65 in @31,32 --slot 3
+  carry steel-plate 75 in @31,32 --slot 0
+  carry iron-gear-wheel 75 in @31,32 --slot 1
+  carry electronic-circuit 75 in @31,32 --slot 2
+  carry pipe 75 in @31,32 --slot 3
 ]
 [
   when done header and done changeover
@@ -2641,6 +2641,12 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
   carry engine-unit 1 in @364,176
   carry steel-plate 1 in @364,176
   carry pipe 1 in @364,176
+]
+# Send the unused iron from the green circuit bank to the east acid branch.
+[
+  when done eastBoards and done sulfurDrop and done dockHoses and done chipAcid and done batteryLine
+  eastAcid: paste kw_eastacid.fkp @190,25 ghosts strict
+  wire @199,37 small-electric-pole @205,38 small-electric-pole copper
 ]
 [
   when done eastClaim and research uranium-processing
@@ -4809,6 +4815,16 @@ on rowCoal repeat 180s when built rowFuel and have coal >= 245 do carry coal 80 
 on hotIron repeat 120s when done steamShop and finished @-52,53 >= 75 and have iron-plate < 100 do carry iron-plate 70 out @-52,53
 on pipeIron repeat 90s when done steamShop and have iron-plate >= 175 and (ghosts pipe >= 15 or ghosts boiler >= 1 or ghosts steam-engine >= 1) do carry iron-plate 60 in @-34,-23
 on steamEnds repeat 120s when done steamShop and ghosts pipe-to-ground >= 2 and have iron-plate >= 140 do carry iron-plate 40 in @-10,12
+# Burn through the ordinary pipe surplus before the oil and water mains.
+# Refill the starter press while the western row makes the first reserve.
+on spareTubes repeat 45s when time >= 112m and done pipeShop and free pipe >= 64 and (have pipe-to-ground < 50 or ghosts pipe-to-ground >= 4) do carry pipe 50 in @-10,12
+on sparePlates repeat 90s when time >= 112m and done pipeShop and have pipe-to-ground < 50 and free iron-plate >= 90 and ghosts pipe-to-ground < 2 do carry iron-plate 25 in @-10,12
+# Four dedicated smelters share the ore and coal belts at the pit.
+[
+  when done westDig and done westMix and done westRow and made transport-belt >= 4774
+  wellPipe: paste kw_wellpipe.fkp @0,0 ghosts strict
+  wire @-128,61 small-electric-pole @-123,62 small-electric-pole copper
+]
 
 # Two western drills join the north belt. Four remain at the coal store.
 [

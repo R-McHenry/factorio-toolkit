@@ -1,0 +1,18 @@
+import ChemPlant from "machines.fk"
+
+# Between the eastern circuit bank and red circuit works.
+# Fresh water and petroleum have their own underground crossings.
+module EastAcidWorks box (0,0) (33,23) {
+  plant = Literal<file="kw_eastacid.ent"> @(0,0)
+  yellow = ChemPlant<recipe=sulfur> @(27,7)
+  acid = ChemPlant<recipe=sulfuric-acid> @(31,7)
+  port gas: in petroleum-gas @(25,22,w)
+  port fresh: in water @(24,12,w)
+  port metal: in iron-plate @(0,14,n)
+  port header: out sulfuric-acid @(32,16,s)
+  net petroleum: gas rate=30/s -> yellow.in2
+  net water: fresh rate=70/s -> yellow.in1, acid.in1 duty=0.4
+  net sulfur: yellow.take -> acid.feed duty=0.4
+  net iron: metal rate=0.4/s -> acid.feed duty=0.4
+  net acidLine: acid.out1 duty=0.4 -> header
+}
