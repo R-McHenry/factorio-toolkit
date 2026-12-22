@@ -4,6 +4,8 @@ Edit [kilnway-open.plan](kilnway-open.plan) from **steady50_ninety**. The plan o
 
 [Interactive factory atlas](Kilnway-atlas.html) · [Mine loop and patrol](KILNWAY-PERIMETER.md) · [Campaign and field evidence](KILNWAY-FRONTIER.md) · [Sizing arithmetic](FOUNDRY-SIZING.md) · [Supplied factory tests](KILNWAY-LAB.md) · [Midgame equipment](KILNWAY-MALL.md)
 
+The 4h [robot workshops run](KILNWAY-FRONTIER.md) reached 17,526 standing structures, 530 builders and 42 roboports. The prior split reached 16,684 structures, 483 builders and 40 ports. The new run made 414 chemical packs against 826 and finished on concrete research. At 4h, 335 builders were idle, 44 AM2s were missing and both eastern battery and electric engine production needed fluid. The revised plan sends power with the circuit banks and feeds a second iron supply into the underground-pipe press. Check the pipe shop, steam field and acid supply together in the next field observation.
+
 ## Deploying the factory
 
 The [mobile crew](kw_outrider.py) starts with the parked spider at (14,4). Clear its inherited trash settings, withdraw 16 builders from (−14,−23), then order five drills, 140 belts, a splitter and 38 poles. Ask for the crew last. The port supplies robots through the game's normal inventory orders. Check what actually boarded at 92m40s. The 90-minute spider has a reactor, two personal roboports, a 21.21-tile construction radius and no crew. Vehicle logistics arrives later.
@@ -32,13 +34,13 @@ The [western gear feed](kw_portbend.py) lifts iron from a second starter furnace
 
 Use **Build progress** in the atlas to see how much of each district was ordered and confirmed. Choose a recorded run, then **View on map** to inspect individual placements. The table counts the current site list once per position and building type. This lets the same design be checked against earlier replays.
 
-Choose **Construction first with three extra relays** in the [atlas](Kilnway-atlas.html) and compare it with **Full release with early mine supply**. Both start at 1h30. Select **Campaign** and check **Compare with full release** to put the same-minute control readings below each value in amber. On complete map surveys the timeline counts how many of the first seven orders’ 3,888 sites are still standing. The site count uses the survey second. The fleet and queue use the last complete minute. In **Campaign**, use **Materials** for plate and circuit production, **Construction output** for workshop totals and **Growth in 10 minutes** for changes in the fleet, buildings, queue and workshop output. Use **Western research to 5h00** to see the earlier western breach in **West approach** from 4h16 to 4h26. Net buildings measures the change in standing structures from 1h30, excluding robots, the spider and outstanding item requests. Each view pairs the current site list with observations from the selected run. See the [field results](KILNWAY-FRONTIER.md).
+Choose **Robot workshops first** in the [atlas](Kilnway-atlas.html) and compare it with **Construction first with three extra relays**. Both start at 1h30. Select **Campaign** and check **Compare with full release** to put the same-minute control readings below each value in amber. On complete map surveys the timeline counts how many of the first seven orders’ 3,913 sites are still standing. The site count uses the survey second. The fleet and queue use the last complete minute. In **Campaign**, use **Materials** for plate and circuit production, **Construction output** for workshop totals and **Growth in 10 minutes** for changes in the fleet, buildings, queue and workshop output. Use **Western research to 5h00** to see the earlier western breach in **West approach** from 4h16 to 4h26. Net buildings measures the change in standing structures from 1h30, excluding robots, the spider and outstanding item requests. Each view pairs the current site list with observations from the selected run. See the [field results](KILNWAY-FRONTIER.md).
 
 Release the 503 sites of [West research](kw_westresearch.fk) after the workshop, western pit, junction and road orders. Wait for 11 standing roboports, at most 900 pending belts and at most 16 pending AM1s. Pick up iron ore on the upper pit belt at y = 58, before the workshop tunnels. Coal comes from y = 52. Filter copper ore and coal from the mixed belt at y = 12. Fourteen iron and six copper furnaces feed the gear, belt, cable, circuit and inserter machines. Six red and seven green assemblers send finished packs to storage at (−93,24) and (−104,32). Keep 40 of each on the requester at (11,−1) as its other orders change. This block uses ordinary belts and inserters throughout. Select **West research** on the map to follow the entire route from the mine to the two storage chests.
 
 Use **Compare openings** in the atlas to scrub through matched game minutes. The selector switches between production since 1h30, recent rates and construction coverage. Rates use the last five minutes or the available opening interval. Builders count deployed robots.
 
-The [district compiler](kw_districts.py) handles 19,003 placements across 174 FK modules. Sixteen district files combine 78 modules. The other 96 can be ordered individually. The first seven orders supply construction and cover 3,888 sites. The remaining 15,115 wait for their own prerequisites, including 130 uranium mining sites. The [atlas](Kilnway-atlas.html) isolates each of the 44 district orders. Select one on the construction plan to see its exact release conditions. **Early supply only** also shows the independent starter and western supply lines.
+The [district compiler](kw_districts.py) handles 19,028 placements across 176 FK modules. Sixteen district files combine 78 modules. The other 98 can be ordered individually. The first seven orders supply construction and cover 3,913 sites. The remaining 15,115 wait for their own prerequisites, including 130 uranium mining sites. The [atlas](Kilnway-atlas.html) isolates each of the 44 district orders. Select one on the construction plan to see its exact release conditions. **Early supply only** also shows the independent starter and western supply lines.
 
 | Parallel order | Release in the continuous plan |
 |---|---|
@@ -107,6 +109,16 @@ Run `python -B kw_cablefeed_test.py` to exercise the header, `python -B kw_plast
 * Run research, reactor supply, flight hardware, territorial expansion and bot production concurrently. Concentrate the first mines at each nest. Build the perimeter across cleared land. Use the spider to extend the resource survey in the same run.
 * Judge work by what gets installed, what the machines produce and what reaches the next consumer. Deal with a systemic constraint across all consumers. Spend simulation time on answering a concrete question while the next designs compile.
 
+## Item logistics in FK
+
+Declare each material path with a net, including those inside a wrapper around a hand-built junction. Give each machine its inputs and outputs. Use a named boundary port for a belt crossing a module edge, or `@cells` for a pickup, machine or handoff on occupied tiles. State the rates when sizing a line. An unrated connection proves reachability. Check the rate separately before using it in a production budget.
+
+* [OreHead](kw_headwater_head.fk) names one ore net from the two receiving belts to the two ore lanes. The coal net supplies both outside lanes and continues east. The [copper mill](kw_headwater_mill.fk) connects four outputs to the first pair of furnaces. [The mine](kw_headwater_copper.fk) joins all twelve drill outputs. [The combined test](kw_headwater.py) follows each mine through its upstream splitter to the correct furnace bank and checks the opposite lane carries coal.
+* [The pipe shop](kw_pipe_iron.fk) shows how to add a route to a working plant. Its [build script](kw_pipe_iron.py) reads the neighbouring layouts, keeps the product belt clear, asks FK to route the iron, checks the requested 0.6 plates per second and issues only the new pieces. Change the ports, rates or reserved space and run `python -B kw_pipe_iron.py --build --lab` to regenerate and exercise it.
+* [The circuit header](kw_bankfeed.fk) declares both metal feeds and all five destinations. Change its [generator](kw_bankfeed.py) alongside the wrapper. [The western workshop](kw_westbelts.fk) declares the iron, gear and belt rates. Its [builder](kw_westbelts.py) verifies the fast design, stamps ordinary arms at 95 minutes and checks all eleven upgrade orders. The two presses need six iron plates per second to make four belts per second. The supply belt also serves steel and ports.
+
+Keep tested junction shapes in local coordinates. For a new link, try the router first. Examine where the new route meets the existing belts, especially at side loads, exposed ends and underground exits. [The crossing test](kw_nets_test.py) varies a reserved tile and checks the outputs again. It also removes individual pieces to confirm the nets actually detect a broken handoff. After adding nets to a component, rebuild it and run `python -B kw_districts.py --nets` to propagate net records into existing districts. Run the physical and in-game checks for the affected line.
+
 ## Edit and check
 
 Work from C:/fk/ember with PYTHONPATH=C:/fk. The Python builders create FK source, literal geometry and compiled layouts. Change the generator and regenerate its outputs together. Reuse the local coordinates and named connections in [the smelter](kw_eastmill_cell.fk), [the frame line](kw_air12.fk) and [the paired purple line](kw_violet12.fk).
@@ -163,6 +175,7 @@ python -B kw_redpower.py
 python -B kw_turbinepair.py
 python -B kw_flightready.py
 python -B kw_westbelts.py
+python -B kw_westbelts_test.py
 python -B kw_polefeed.py
 python -B kw_casefeed.py
 python -B kw_redstock.py
@@ -174,6 +187,10 @@ python -B kw_stores_checks.py
 python -B kw_amspur.py
 python -B kw_relayworks.py --check
 python -B kw_headwater.py
+python -B kw_nets_test.py
+python -B kw_pipe_iron.py
+python -B kw_bankfeed.py --check
+python -B kw_baypower.py --field
 python -B kw_outrider.py kw_dockcheck94 kw_pitworks124
 python -B kw_window.py kw_pitworks124 kw_mainworks150 kw_shift120 --start 90 --end 120 --fronts
 python -B kw_acceptance.py --as-issued kw_pitworks124 kw_westcrew136 kw_mainworks150

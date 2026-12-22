@@ -4,7 +4,7 @@
 
 ## District deployment from 1h30
 
-The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin. The fourth opens the workshop at (127,88). The next three extend the network along the ore line at (148,40), (198,3) and (248,−23).
+The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 176 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin. The fourth opens the workshop at (127,88). The next three extend the network along the ore line at (148,40), (198,3) and (248,−23).
 
 ### Two-hour opening tests
 
@@ -27,7 +27,7 @@ The paused surveys include orders made on the sample tick after the minute count
 
 ### Robot supply and contact cleanup
 
-[The current plan](kilnway-open.plan) has 31,065 surface placements. The first seven construction orders account for 3,888 of the 19,003 district sites. The next orders build oil, a battery and frame factory and red circuit banks. Construction robots can use the frames before logistic robotics. The lab order waits for the new frame and circuit orders.
+[The current plan](kilnway-open.plan) has 31,090 surface placements. The first seven construction orders account for 3,913 of the 19,028 district sites. The next orders build oil, a battery and frame factory and red circuit banks. Construction robots can use the frames before logistic robotics. The lab order waits for the new frame and circuit orders.
 
 The five-hour split showed why those factories need physical supply tests. Three plastic plants had full outputs, yet 30 eastern red assemblers lacked plastic. The second iron stack dropped coal and ore onto the plastic lane at (128,58) and (138,58). In the [crossing test](kw_plastic_crossing_test.py), the original lane delivered two plastic, two coal and two ore. The two new tunnels passed both plastic bars and neither contaminant. The [stock test](kw_resin_stock.py) held 181 bars with a 180 target and refilled after withdrawing 100.
 
@@ -44,6 +44,49 @@ At 3h in `kw_swarmworks240`, 404 builders and 30 ports supported 11,869 building
 The copper header, industry and second iron orders were all out by 2h38m15s. The 934-site robot and battery district, frame output and builder press followed the oil order at 2h47m20s. The two board banks, red circuits and 20 extra machines were ordered by 2h53m15s. At the three-hour survey two of four campus battery plants and seven of twelve frame machines stood. All 24 red circuit machines on the upper line were still ghosts.
 
 At 3h both starter battery plants held acid and copper but no iron. Network stock held 322 iron while outstanding orders claimed 1,239. The newer plan releases 30 plates to each plant under those conditions. The western AM2 press had every ingredient except steel while 77 AM2 jobs were open. The new transfer sends 20 steel from a reserve of at least 40 unclaimed plates. Both [delivery conditions](kw_workshop_test.py) have passed the three-hour snapshot checks.
+
+### Four hours with the robot workshops first
+
+Choose **Robot workshops first** in the [atlas](Kilnway-atlas.html) for `kw_swarmworks240`. The control is **Construction first with three extra relays** at the same minute in `kw_orebridge300`. Both start from the same 1h30 base. Production is cumulative from 1h30. Building and fleet counts are the totals standing at 4h.
+
+| At 4h | Robot workshops first | Prior split |
+|---|---:|---:|
+| Standing structures | 17,526 | 16,684 |
+| Builders / logistic robots | 530 / 97 | 483 / 122 |
+| Roboports / drills | 42 / 222 | 40 / 199 |
+| Labs / AM2s standing | 44 / 200 | 22 / 221 |
+| Pending construction / outside coverage | 250 / 93 | 531 / 374 |
+| Construction robots lost, all causes | 5 | 11 |
+| Iron / copper plates | 149,178 / 57,912 | 158,261 / 54,832 |
+| Advanced circuits / batteries | 3,322 / 1,031 | 3,328 / 841 |
+| AM2s / inserters made | 178 / 3,878 | 228 / 5,193 |
+| Belts / underground pipes made | 15,054 / 318 | 16,050 / 432 |
+| Green / chemical packs | 1,714 / 414 | 2,834 / 826 |
+| Research | Concrete 47.7% | Processing unit 73.7% |
+
+The first 150 minutes of expansion put 842 more structures and 47 more builders on the map than the control. The two research supplies fell behind. In the last ten minutes production reached 22,131 iron plates, 603 green packs and 184 chemical packs. The control produced 20,180, 721 and 204. At 4h the network had 335 idle builders. It reported 163 jobs short of materials and 93 beyond reach. These alerts overlap. The electrical grid met only 58.6% of demand at 3h55.
+
+FK reached tick 864000 with unfinished orders. The survey found **14,760 sites confirmed** at least once out of 15,012 distinct new sites accepted. The edited plan contains 31,059 distinct new sites. The refinery, industry and robot campus orders had 683, 1,541 and 1,514 confirmed placements. The advanced district had 642, the midgame mall and flight district had zero. The power link was up by 4h and the eastern ports were working. Copper occupied the new cable input at (236,22). The four campus battery plants and six electric engine machines were short of fluid. Research had not reached production, utility or space science. Uranium mining, nuclear fuel production and launches remained ahead.
+
+Six offensive mine positions were occupied by worms during two attacks. Both sites were clear at the final survey. A separate 47 copper withdrawals tried to collect from ghost furnaces. The eight steel furnaces stood by 3h30. The plan now checks their own completion before collecting from them, independently of the twelve early furnaces.
+
+This run used the earlier 90-second patrol, the revised plastic lane and cable feed and the workshop-first order. The shorter patrol, earlier western pickups, revised spider stops, stock rules, power split, new underground-pipe supply and expanded arm upgrades were developed after their respective decisions in this run. Use their separate checks below when comparing changes.
+
+### What the new FK nets exposed
+
+In the 3h30 survey, one iron belt ended at (179,81) with spare plates. The underground-pipe machine at (189,93) held 30 pipes and two plates. Production had stayed at 84 underground pipes from 3h00 to 3h36, with 288 missing from the build. The [new feed](kw_pipe_iron.fk) takes the surplus south and east. FK places 24 belts and one inserter alongside the original machine. With only the western iron input supplied, the [eight-minute Oracle test](kw_pipe_iron.py) delivered 109 plain pipes and zero underground pipes from the old shop. The new shop delivered 110 plain pipes and 32 underground pipes, hitting the stock target. Six more underground pipes were in the machine or on the way to storage.
+
+The [western belt presses](kw_westbelts.fk) need two gear transfers at one gear per second each and two output transfers at two belts per second each. An ordinary inserter can move 0.857 per second on those routes. The old upgrades covered both outputs and missed both gears. The plan keeps the first 11 ordinary inserters and upgrades all 11 in three independent orders. The [supplied comparison](kw_westbelts_test.py) used three copies on separate logistic networks, identical iron input and a 30-second warmup. No chest reached its 600-belt production limit during measurement.
+
+| Western belt shop | North in 90 s | South in 90 s | Belts per minute |
+|---|---:|---:|---:|
+| Ordinary arms | 77 | 76 | 102 |
+| Previous five shop upgrades | 159 | 120 | 186 |
+| All eleven shop upgrades | 180 | 180 | 240 |
+
+At 3h both presses had been waiting for iron. Keep the six plates per second in the budget before assigning the remaining western iron to other uses.
+
+At 3h30 the eastern ports at (251,42) and (251,89) had no power. The two poles at (212,67) and (232,71) belonged to different grids. Their connection was part of the delayed chemical science order, which went out at 3h41m50s. The [power split](kw_baypower.py) sends all 34 poles with the red circuit banks and leaves 249 other pieces with the science order. Every pole in this link was within 21 tiles per axis of a working port at the survey. The map and internal wires are unchanged.
 
 ### Construction first
 
