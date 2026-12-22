@@ -15,7 +15,7 @@ GROUPS = {                       # name: (first column, belts, first row of each
     "fe1": (103, 1, [])}         # the iron belt right under the first column, for the steel column
 STRIP = {94, 95, 96, 97}         # the service strip
 SPARE = {131, 134, 137}          # kept free for lanes that start further down, from row 108 on
-ENDS = {"sulfur": 208}           # lanes that end before the spine does
+ENDS = {"sulfur": 208, "blue": 304, "frame": 304}           # lanes that end before the spine does
 FAR = {157, 158, 159, 160, 164}                 # rows that run on to x 152, past the steel column
 WEST, EAST = 93, 140             # where a rib's line starts or ends
 SLOTS = [(97, 139), (140, 163), (164, 187), (188, 211), (212, 235), (236, 259), (260, 283), (284, 319)]   # the first section holds the manifold under the smelters

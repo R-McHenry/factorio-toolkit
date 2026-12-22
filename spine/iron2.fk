@@ -1,0 +1,16 @@
+# The far iron patch in the east: four rows of drills, each row its own line to the ore trunk (make_iron2.py lays them), where
+# it joins a smelter column's own ore at a splitter, or feeds the fourth column.
+import OreCell from "field.fk"
+r1 = Stack<cell=OreCell, item=iron-ore, n=5> @(308, -43, rot 2)
+r2 = Stack<cell=OreCell, item=iron-ore, n=5> @(308, -50, rot 2)
+r3 = Stack<cell=OreCell, item=iron-ore, n=5> @(308, -57, rot 2)
+r4 = Stack<cell=OreCell, item=iron-ore, n=5> @(308, -64, rot 2)
+port o1: out iron-ore @(274, -43, w)
+port o2: out iron-ore @(274, -50, w)
+port o3: out iron-ore @(274, -57, w)
+port o4: out iron-ore @(274, -64, w)
+net a1: r1[-1].o -> o1
+net a2: r2[-1].o -> o2
+net a3: r3[-1].o -> o3
+net a4: r4[-1].o -> o4
+lines = Literal<file="ents/iron2.ent"> @(0, 0)

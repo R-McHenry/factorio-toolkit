@@ -1,0 +1,1144 @@
+fkp 3 fe4
+inst col module origin 58,41 rot 0 box 0,-1,10,54
+inst col/h module origin 58,41 rot 0 box 0,-1,10,6
+inst col/h/b literal origin 58,41 rot 0
+inst col/s stack origin 58,48 rot 0
+inst col/s/0 module origin 58,48 rot 0 box 0,0,10,1
+inst col/s/0/b literal origin 58,48 rot 0
+inst col/s/0/l module origin 61,49 rot 0 box -1,-1,0,0
+inst col/s/0/l/m literal origin 61,49 rot 0
+inst col/s/0/r module origin 66,49 rot 0 box -1,-1,0,0
+inst col/s/0/r/m literal origin 66,49 rot 0
+inst col/s/1 module origin 58,50 rot 0 box 0,0,10,1
+inst col/s/1/b literal origin 58,50 rot 0
+inst col/s/1/l module origin 61,51 rot 0 box -1,-1,0,0
+inst col/s/1/l/m literal origin 61,51 rot 0
+inst col/s/1/r module origin 66,51 rot 0 box -1,-1,0,0
+inst col/s/1/r/m literal origin 66,51 rot 0
+inst col/s/2 module origin 58,52 rot 0 box 0,0,10,1
+inst col/s/2/b literal origin 58,52 rot 0
+inst col/s/2/l module origin 61,53 rot 0 box -1,-1,0,0
+inst col/s/2/l/m literal origin 61,53 rot 0
+inst col/s/2/r module origin 66,53 rot 0 box -1,-1,0,0
+inst col/s/2/r/m literal origin 66,53 rot 0
+inst col/s/3 module origin 58,54 rot 0 box 0,0,10,1
+inst col/s/3/b literal origin 58,54 rot 0
+inst col/s/3/l module origin 61,55 rot 0 box -1,-1,0,0
+inst col/s/3/l/m literal origin 61,55 rot 0
+inst col/s/3/r module origin 66,55 rot 0 box -1,-1,0,0
+inst col/s/3/r/m literal origin 66,55 rot 0
+inst col/s/4 module origin 58,56 rot 0 box 0,0,10,1
+inst col/s/4/b literal origin 58,56 rot 0
+inst col/s/4/l module origin 61,57 rot 0 box -1,-1,0,0
+inst col/s/4/l/m literal origin 61,57 rot 0
+inst col/s/4/r module origin 66,57 rot 0 box -1,-1,0,0
+inst col/s/4/r/m literal origin 66,57 rot 0
+inst col/s/5 module origin 58,58 rot 0 box 0,0,10,1
+inst col/s/5/b literal origin 58,58 rot 0
+inst col/s/5/l module origin 61,59 rot 0 box -1,-1,0,0
+inst col/s/5/l/m literal origin 61,59 rot 0
+inst col/s/5/r module origin 66,59 rot 0 box -1,-1,0,0
+inst col/s/5/r/m literal origin 66,59 rot 0
+inst col/s/6 module origin 58,60 rot 0 box 0,0,10,1
+inst col/s/6/b literal origin 58,60 rot 0
+inst col/s/6/l module origin 61,61 rot 0 box -1,-1,0,0
+inst col/s/6/l/m literal origin 61,61 rot 0
+inst col/s/6/r module origin 66,61 rot 0 box -1,-1,0,0
+inst col/s/6/r/m literal origin 66,61 rot 0
+inst col/s/7 module origin 58,62 rot 0 box 0,0,10,1
+inst col/s/7/b literal origin 58,62 rot 0
+inst col/s/7/l module origin 61,63 rot 0 box -1,-1,0,0
+inst col/s/7/l/m literal origin 61,63 rot 0
+inst col/s/7/r module origin 66,63 rot 0 box -1,-1,0,0
+inst col/s/7/r/m literal origin 66,63 rot 0
+inst col/s/8 module origin 58,64 rot 0 box 0,0,10,1
+inst col/s/8/b literal origin 58,64 rot 0
+inst col/s/8/l module origin 61,65 rot 0 box -1,-1,0,0
+inst col/s/8/l/m literal origin 61,65 rot 0
+inst col/s/8/r module origin 66,65 rot 0 box -1,-1,0,0
+inst col/s/8/r/m literal origin 66,65 rot 0
+inst col/s/9 module origin 58,66 rot 0 box 0,0,10,1
+inst col/s/9/b literal origin 58,66 rot 0
+inst col/s/9/l module origin 61,67 rot 0 box -1,-1,0,0
+inst col/s/9/l/m literal origin 61,67 rot 0
+inst col/s/9/r module origin 66,67 rot 0 box -1,-1,0,0
+inst col/s/9/r/m literal origin 66,67 rot 0
+inst col/s/10 module origin 58,68 rot 0 box 0,0,10,1
+inst col/s/10/b literal origin 58,68 rot 0
+inst col/s/10/l module origin 61,69 rot 0 box -1,-1,0,0
+inst col/s/10/l/m literal origin 61,69 rot 0
+inst col/s/10/r module origin 66,69 rot 0 box -1,-1,0,0
+inst col/s/10/r/m literal origin 66,69 rot 0
+inst col/s/11 module origin 58,70 rot 0 box 0,0,10,1
+inst col/s/11/b literal origin 58,70 rot 0
+inst col/s/11/l module origin 61,71 rot 0 box -1,-1,0,0
+inst col/s/11/l/m literal origin 61,71 rot 0
+inst col/s/11/r module origin 66,71 rot 0 box -1,-1,0,0
+inst col/s/11/r/m literal origin 66,71 rot 0
+inst col/s/12 module origin 58,72 rot 0 box 0,0,10,1
+inst col/s/12/b literal origin 58,72 rot 0
+inst col/s/12/l module origin 61,73 rot 0 box -1,-1,0,0
+inst col/s/12/l/m literal origin 61,73 rot 0
+inst col/s/12/r module origin 66,73 rot 0 box -1,-1,0,0
+inst col/s/12/r/m literal origin 66,73 rot 0
+inst col/s/13 module origin 58,74 rot 0 box 0,0,10,1
+inst col/s/13/b literal origin 58,74 rot 0
+inst col/s/13/l module origin 61,75 rot 0 box -1,-1,0,0
+inst col/s/13/l/m literal origin 61,75 rot 0
+inst col/s/13/r module origin 66,75 rot 0 box -1,-1,0,0
+inst col/s/13/r/m literal origin 66,75 rot 0
+inst col/s/14 module origin 58,76 rot 0 box 0,0,10,1
+inst col/s/14/b literal origin 58,76 rot 0
+inst col/s/14/l module origin 61,77 rot 0 box -1,-1,0,0
+inst col/s/14/l/m literal origin 61,77 rot 0
+inst col/s/14/r module origin 66,77 rot 0 box -1,-1,0,0
+inst col/s/14/r/m literal origin 66,77 rot 0
+inst col/s/15 module origin 58,78 rot 0 box 0,0,10,1
+inst col/s/15/b literal origin 58,78 rot 0
+inst col/s/15/l module origin 61,79 rot 0 box -1,-1,0,0
+inst col/s/15/l/m literal origin 61,79 rot 0
+inst col/s/15/r module origin 66,79 rot 0 box -1,-1,0,0
+inst col/s/15/r/m literal origin 66,79 rot 0
+inst col/s/16 module origin 58,80 rot 0 box 0,0,10,1
+inst col/s/16/b literal origin 58,80 rot 0
+inst col/s/16/l module origin 61,81 rot 0 box -1,-1,0,0
+inst col/s/16/l/m literal origin 61,81 rot 0
+inst col/s/16/r module origin 66,81 rot 0 box -1,-1,0,0
+inst col/s/16/r/m literal origin 66,81 rot 0
+inst col/s/17 module origin 58,82 rot 0 box 0,0,10,1
+inst col/s/17/b literal origin 58,82 rot 0
+inst col/s/17/l module origin 61,83 rot 0 box -1,-1,0,0
+inst col/s/17/l/m literal origin 61,83 rot 0
+inst col/s/17/r module origin 66,83 rot 0 box -1,-1,0,0
+inst col/s/17/r/m literal origin 66,83 rot 0
+inst col/s/18 module origin 58,84 rot 0 box 0,0,10,1
+inst col/s/18/b literal origin 58,84 rot 0
+inst col/s/18/l module origin 61,85 rot 0 box -1,-1,0,0
+inst col/s/18/l/m literal origin 61,85 rot 0
+inst col/s/18/r module origin 66,85 rot 0 box -1,-1,0,0
+inst col/s/18/r/m literal origin 66,85 rot 0
+inst col/s/19 module origin 58,86 rot 0 box 0,0,10,1
+inst col/s/19/b literal origin 58,86 rot 0
+inst col/s/19/l module origin 61,87 rot 0 box -1,-1,0,0
+inst col/s/19/l/m literal origin 61,87 rot 0
+inst col/s/19/r module origin 66,87 rot 0 box -1,-1,0,0
+inst col/s/19/r/m literal origin 66,87 rot 0
+inst col/s/20 module origin 58,88 rot 0 box 0,0,10,1
+inst col/s/20/b literal origin 58,88 rot 0
+inst col/s/20/l module origin 61,89 rot 0 box -1,-1,0,0
+inst col/s/20/l/m literal origin 61,89 rot 0
+inst col/s/20/r module origin 66,89 rot 0 box -1,-1,0,0
+inst col/s/20/r/m literal origin 66,89 rot 0
+inst col/s/21 module origin 58,90 rot 0 box 0,0,10,1
+inst col/s/21/b literal origin 58,90 rot 0
+inst col/s/21/l module origin 61,91 rot 0 box -1,-1,0,0
+inst col/s/21/l/m literal origin 61,91 rot 0
+inst col/s/21/r module origin 66,91 rot 0 box -1,-1,0,0
+inst col/s/21/r/m literal origin 66,91 rot 0
+inst col/s/22 module origin 58,92 rot 0 box 0,0,10,1
+inst col/s/22/b literal origin 58,92 rot 0
+inst col/s/22/l module origin 61,93 rot 0 box -1,-1,0,0
+inst col/s/22/l/m literal origin 61,93 rot 0
+inst col/s/22/r module origin 66,93 rot 0 box -1,-1,0,0
+inst col/s/22/r/m literal origin 66,93 rot 0
+inst col/s/23 module origin 58,94 rot 0 box 0,0,10,1
+inst col/s/23/b literal origin 58,94 rot 0
+inst col/s/23/l module origin 61,95 rot 0 box -1,-1,0,0
+inst col/s/23/l/m literal origin 61,95 rot 0
+inst col/s/23/r module origin 66,95 rot 0 box -1,-1,0,0
+inst col/s/23/r/m literal origin 66,95 rot 0
+inst dive literal origin 0,0 rot 0
+net c
+net col/c
+net col/h/c
+net col/h/o
+net col/k
+net col/lc
+net col/lo
+net col/o
+net col/p
+net col/rc
+net col/ro
+net col/s/0/lc
+net col/s/0/lo
+net col/s/0/p
+net col/s/0/rc
+net col/s/0/ro
+net col/s/1/lc
+net col/s/1/lo
+net col/s/1/p
+net col/s/1/rc
+net col/s/1/ro
+net col/s/2/lc
+net col/s/2/lo
+net col/s/2/p
+net col/s/2/rc
+net col/s/2/ro
+net col/s/3/lc
+net col/s/3/lo
+net col/s/3/p
+net col/s/3/rc
+net col/s/3/ro
+net col/s/4/lc
+net col/s/4/lo
+net col/s/4/p
+net col/s/4/rc
+net col/s/4/ro
+net col/s/5/lc
+net col/s/5/lo
+net col/s/5/p
+net col/s/5/rc
+net col/s/5/ro
+net col/s/6/lc
+net col/s/6/lo
+net col/s/6/p
+net col/s/6/rc
+net col/s/6/ro
+net col/s/7/lc
+net col/s/7/lo
+net col/s/7/p
+net col/s/7/rc
+net col/s/7/ro
+net col/s/8/lc
+net col/s/8/lo
+net col/s/8/p
+net col/s/8/rc
+net col/s/8/ro
+net col/s/9/lc
+net col/s/9/lo
+net col/s/9/p
+net col/s/9/rc
+net col/s/9/ro
+net col/s/10/lc
+net col/s/10/lo
+net col/s/10/p
+net col/s/10/rc
+net col/s/10/ro
+net col/s/11/lc
+net col/s/11/lo
+net col/s/11/p
+net col/s/11/rc
+net col/s/11/ro
+net col/s/12/lc
+net col/s/12/lo
+net col/s/12/p
+net col/s/12/rc
+net col/s/12/ro
+net col/s/13/lc
+net col/s/13/lo
+net col/s/13/p
+net col/s/13/rc
+net col/s/13/ro
+net col/s/14/lc
+net col/s/14/lo
+net col/s/14/p
+net col/s/14/rc
+net col/s/14/ro
+net col/s/15/lc
+net col/s/15/lo
+net col/s/15/p
+net col/s/15/rc
+net col/s/15/ro
+net col/s/16/lc
+net col/s/16/lo
+net col/s/16/p
+net col/s/16/rc
+net col/s/16/ro
+net col/s/17/lc
+net col/s/17/lo
+net col/s/17/p
+net col/s/17/rc
+net col/s/17/ro
+net col/s/18/lc
+net col/s/18/lo
+net col/s/18/p
+net col/s/18/rc
+net col/s/18/ro
+net col/s/19/lc
+net col/s/19/lo
+net col/s/19/p
+net col/s/19/rc
+net col/s/19/ro
+net col/s/20/lc
+net col/s/20/lo
+net col/s/20/p
+net col/s/20/rc
+net col/s/20/ro
+net col/s/21/lc
+net col/s/21/lo
+net col/s/21/p
+net col/s/21/rc
+net col/s/21/ro
+net col/s/22/lc
+net col/s/22/lo
+net col/s/22/p
+net col/s/22/rc
+net col/s/22/ro
+net col/s/23/lc
+net col/s/23/lo
+net col/s/23/p
+net col/s/23/rc
+net col/s/23/ro
+net col/s/mate0.0
+net col/s/mate0.1
+net col/s/mate0.2
+net col/s/mate0.3
+net col/s/mate0.4
+net col/s/mate0.5
+net col/s/mate0.6
+net col/s/mate0.7
+net col/s/mate0.8
+net col/s/mate0.9
+net col/s/mate0.10
+net col/s/mate0.11
+net col/s/mate0.12
+net col/s/mate0.13
+net col/s/mate0.14
+net col/s/mate0.15
+net col/s/mate0.16
+net col/s/mate0.17
+net col/s/mate0.18
+net col/s/mate0.19
+net col/s/mate0.20
+net col/s/mate0.21
+net col/s/mate0.22
+net col/s/mate1.0
+net col/s/mate1.1
+net col/s/mate1.2
+net col/s/mate1.3
+net col/s/mate1.4
+net col/s/mate1.5
+net col/s/mate1.6
+net col/s/mate1.7
+net col/s/mate1.8
+net col/s/mate1.9
+net col/s/mate1.10
+net col/s/mate1.11
+net col/s/mate1.12
+net col/s/mate1.13
+net col/s/mate1.14
+net col/s/mate1.15
+net col/s/mate1.16
+net col/s/mate1.17
+net col/s/mate1.18
+net col/s/mate1.19
+net col/s/mate1.20
+net col/s/mate1.21
+net col/s/mate1.22
+net col/s/mate2.0
+net col/s/mate2.1
+net col/s/mate2.2
+net col/s/mate2.3
+net col/s/mate2.4
+net col/s/mate2.5
+net col/s/mate2.6
+net col/s/mate2.7
+net col/s/mate2.8
+net col/s/mate2.9
+net col/s/mate2.10
+net col/s/mate2.11
+net col/s/mate2.12
+net col/s/mate2.13
+net col/s/mate2.14
+net col/s/mate2.15
+net col/s/mate2.16
+net col/s/mate2.17
+net col/s/mate2.18
+net col/s/mate2.19
+net col/s/mate2.20
+net col/s/mate2.21
+net col/s/mate2.22
+net col/s/mate3.0
+net col/s/mate3.1
+net col/s/mate3.2
+net col/s/mate3.3
+net col/s/mate3.4
+net col/s/mate3.5
+net col/s/mate3.6
+net col/s/mate3.7
+net col/s/mate3.8
+net col/s/mate3.9
+net col/s/mate3.10
+net col/s/mate3.11
+net col/s/mate3.12
+net col/s/mate3.13
+net col/s/mate3.14
+net col/s/mate3.15
+net col/s/mate3.16
+net col/s/mate3.17
+net col/s/mate3.18
+net col/s/mate3.19
+net col/s/mate3.20
+net col/s/mate3.21
+net col/s/mate3.22
+net col/s/mate4.0
+net col/s/mate4.1
+net col/s/mate4.2
+net col/s/mate4.3
+net col/s/mate4.4
+net col/s/mate4.5
+net col/s/mate4.6
+net col/s/mate4.7
+net col/s/mate4.8
+net col/s/mate4.9
+net col/s/mate4.10
+net col/s/mate4.11
+net col/s/mate4.12
+net col/s/mate4.13
+net col/s/mate4.14
+net col/s/mate4.15
+net col/s/mate4.16
+net col/s/mate4.17
+net col/s/mate4.18
+net col/s/mate4.19
+net col/s/mate4.20
+net col/s/mate4.21
+net col/s/mate4.22
+net k
+net o
+net p
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p0 +power/p18
+w 0 copper +power/p1 +power/p3
+w 0 copper +power/p1 +power/p19
+w 0 copper +power/p2 +power/p4
+w 0 copper +power/p2 +power/p20
+w 0 copper +power/p3 +power/p5
+w 0 copper +power/p3 +power/p21
+w 0 copper +power/p4 +power/p6
+w 0 copper +power/p4 +power/p22
+w 0 copper +power/p5 +power/p7
+w 0 copper +power/p5 +power/p23
+w 0 copper +power/p6 +power/p8
+w 0 copper +power/p6 +power/p24
+w 0 copper +power/p7 +power/p9
+w 0 copper +power/p7 +power/p25
+w 0 copper +power/p8 +power/p10
+w 0 copper +power/p8 +power/p26
+w 0 copper +power/p9 +power/p27
+w 0 copper +power/p9 +power/p30
+w 0 copper +power/p10 +power/p28
+w 0 copper +power/p10 +power/p31
+w 0 copper +power/p11 +stands/p71_71
+w 0 copper +power/p12 +stands/p71_75
+w 0 copper +power/p13 +stands/p71_63
+w 0 copper +power/p14 +stands/p71_83
+w 0 copper +power/p15 +stands/p71_59
+w 0 copper +power/p16 +stands/p71_87
+w 0 copper +power/p17 +power/p32
+w 0 copper +power/p27 +power/p33
+w 0 copper +power/p27 +stands/p54_51
+w 0 copper +power/p28 +power/p34
+w 0 copper +power/p29 +stands/p71_91
+w 0 copper +power/p32 +stands/p71_49
+w 0 copper +stands/p47_48 +stands/p47_53
+w 0 copper +stands/p47_48 +stands/p50_43
+w 0 copper +stands/p47_53 +stands/p49_58
+w 0 copper +stands/p47_53 +stands/p54_51
+w 0 copper +stands/p48_40 +stands/p50_43
+w 0 copper +stands/p48_40 +stands/p54_40
+w 0 copper +stands/p50_43 +stands/p54_40
+w 0 copper +stands/p53_28 +stands/p62_28
+w 0 copper +stands/p54_40 +stands/p62_40
+w 0 copper +stands/p62_28 +stands/p68_28
+w 0 copper +stands/p62_40 +stands/p70_40
+w 0 copper +stands/p68_28 +stands/p96_27
+w 0 copper +stands/p70_40 +stands/p70_42
+w 0 copper +stands/p70_40 +stands/p78_40
+w 0 copper +stands/p70_42 +stands/p71_49
+w 0 copper +stands/p71_49 +stands/p71_51
+w 0 copper +stands/p71_49 +stands/p74_49
+w 0 copper +stands/p71_51 +stands/p74_51
+w 0 copper +stands/p71_55 +stands/p74_55
+w 0 copper +stands/p71_59 +stands/p74_59
+w 0 copper +stands/p71_63 +stands/p74_63
+w 0 copper +stands/p71_67 +stands/p74_67
+w 0 copper +stands/p71_71 +stands/p74_71
+w 0 copper +stands/p71_75 +stands/p74_75
+w 0 copper +stands/p71_79 +stands/p74_79
+w 0 copper +stands/p71_83 +stands/p74_83
+w 0 copper +stands/p71_87 +stands/p74_87
+w 0 copper +stands/p71_91 +stands/p71_93
+w 0 copper +stands/p71_91 +stands/p74_91
+w 0 copper +stands/p74_22 +stands/p81_24
+w 0 copper +stands/p74_49 +stands/p74_51
+w 0 copper +stands/p74_49 +stands/p81_50
+w 0 copper +stands/p74_51 +stands/p74_55
+w 0 copper +stands/p74_55 +stands/p74_59
+w 0 copper +stands/p74_59 +stands/p74_63
+w 0 copper +stands/p74_63 +stands/p74_67
+w 0 copper +stands/p74_67 +stands/p74_71
+w 0 copper +stands/p74_71 +stands/p74_75
+w 0 copper +stands/p74_71 +stands/p81_70
+w 0 copper +stands/p74_75 +stands/p74_79
+w 0 copper +stands/p74_79 +stands/p74_83
+w 0 copper +stands/p74_83 +stands/p74_87
+w 0 copper +stands/p74_87 +stands/p74_91
+w 0 copper +stands/p74_91 +stands/p74_93
+w 0 copper +stands/p78_40 +stands/p86_40
+w 0 copper +stands/p78_117 +stands/p81_117
+w 0 copper +stands/p81_24 +stands/p88_26
+w 0 copper +stands/p81_50 +stands/p81_52
+w 0 copper +stands/p81_50 +stands/p83_49
+w 0 copper +stands/p81_58 +stands/p83_59
+w 0 copper +stands/p81_64 +stands/p83_63
+w 0 copper +stands/p81_70 +stands/p83_71
+w 0 copper +stands/p81_76 +stands/p83_75
+w 0 copper +stands/p81_82 +stands/p83_83
+w 0 copper +stands/p81_88 +stands/p83_87
+w 0 copper +stands/p81_92 +stands/p83_91
+w 0 copper +stands/p81_117 +stands/p86_117
+w 0 copper +stands/p83_49 +stands/p83_51
+w 0 copper +stands/p83_49 +stands/p86_49
+w 0 copper +stands/p83_51 +stands/p86_51
+w 0 copper +stands/p83_55 +stands/p86_55
+w 0 copper +stands/p83_59 +stands/p86_59
+w 0 copper +stands/p83_63 +stands/p86_63
+w 0 copper +stands/p83_67 +stands/p86_67
+w 0 copper +stands/p83_71 +stands/p86_71
+w 0 copper +stands/p83_75 +stands/p86_75
+w 0 copper +stands/p83_79 +stands/p86_79
+w 0 copper +stands/p83_83 +stands/p86_83
+w 0 copper +stands/p83_87 +stands/p86_87
+w 0 copper +stands/p83_91 +stands/p83_93
+w 0 copper +stands/p83_91 +stands/p86_91
+w 0 copper +stands/p86_40 +stands/p94_40
+w 0 copper +stands/p86_49 +stands/p86_51
+w 0 copper +stands/p86_51 +stands/p86_55
+w 0 copper +stands/p86_55 +stands/p86_59
+w 0 copper +stands/p86_59 +stands/p86_63
+w 0 copper +stands/p86_63 +stands/p86_67
+w 0 copper +stands/p86_67 +stands/p86_71
+w 0 copper +stands/p86_71 +stands/p86_75
+w 0 copper +stands/p86_71 +stands/p93_70
+w 0 copper +stands/p86_75 +stands/p86_79
+w 0 copper +stands/p86_79 +stands/p86_83
+w 0 copper +stands/p86_83 +stands/p86_87
+w 0 copper +stands/p86_87 +stands/p86_91
+w 0 copper +stands/p86_91 +stands/p86_93
+w 0 copper +stands/p86_117 +stands/p89_117
+w 0 copper +stands/p88_26 +stands/p95_28
+w 0 copper +stands/p89_117 +stands/p94_116
+w 0 copper +stands/p93_50 +stands/p93_52
+w 0 copper +stands/p93_50 +stands/p97_47
+w 0 copper +stands/p93_52 +stands/p97_54
+w 0 copper +stands/p93_58 +stands/p97_61
+w 0 copper +stands/p93_64 +stands/p97_61
+w 0 copper +stands/p93_70 +stands/p97_68
+w 0 copper +stands/p93_76 +stands/p97_75
+w 0 copper +stands/p93_82 +stands/p97_82
+w 0 copper +stands/p93_88 +stands/p93_92
+w 0 copper +stands/p93_88 +stands/p97_89
+w 0 copper +stands/p94_40 +stands/p97_40
+w 0 copper +stands/p94_40 +stands/p97_47
+w 0 copper +stands/p94_102 +stands/p94_109
+w 0 copper +stands/p94_102 +stands/p97_96
+w 0 copper +stands/p94_109 +stands/p94_116
+w 0 copper +stands/p95_28 +stands/p96_27
+w 0 copper +stands/p95_28 +stands/p102_30
+w 0 copper +stands/p97_40 +stands/p104_40
+w 0 copper +stands/p97_47 +stands/p97_54
+w 0 copper +stands/p97_54 +stands/p97_61
+w 0 copper +stands/p97_61 +stands/p97_68
+w 0 copper +stands/p97_68 +stands/p97_75
+w 0 copper +stands/p97_75 +stands/p97_82
+w 0 copper +stands/p97_75 +stands/p101_75
+w 0 copper +stands/p97_82 +stands/p97_89
+w 0 copper +stands/p97_89 +stands/p97_96
+w 0 copper +stands/p101_49 +stands/p101_51
+w 0 copper +stands/p101_49 +stands/p104_49
+w 0 copper +stands/p101_49 +stands/p106_44
+w 0 copper +stands/p101_51 +stands/p101_55
+w 0 copper +stands/p101_51 +stands/p104_51
+w 0 copper +stands/p101_55 +stands/p101_59
+w 0 copper +stands/p101_55 +stands/p104_55
+w 0 copper +stands/p101_59 +stands/p101_63
+w 0 copper +stands/p101_59 +stands/p104_59
+w 0 copper +stands/p101_63 +stands/p101_67
+w 0 copper +stands/p101_63 +stands/p104_63
+w 0 copper +stands/p101_67 +stands/p101_71
+w 0 copper +stands/p101_67 +stands/p104_67
+w 0 copper +stands/p101_71 +stands/p101_75
+w 0 copper +stands/p101_71 +stands/p104_71
+w 0 copper +stands/p101_75 +stands/p101_79
+w 0 copper +stands/p101_75 +stands/p104_75
+w 0 copper +stands/p101_79 +stands/p101_83
+w 0 copper +stands/p101_79 +stands/p104_79
+w 0 copper +stands/p101_83 +stands/p101_87
+w 0 copper +stands/p101_83 +stands/p104_83
+w 0 copper +stands/p101_87 +stands/p101_91
+w 0 copper +stands/p101_87 +stands/p104_87
+w 0 copper +stands/p101_91 +stands/p101_93
+w 0 copper +stands/p101_91 +stands/p104_91
+w 0 copper +stands/p102_30 +stands/p106_36
+w 0 copper +stands/p102_30 +stands/p109_32
+w 0 copper +stands/p104_49 +stands/p104_51
+w 0 copper +stands/p104_51 +stands/p104_55
+w 0 copper +stands/p104_55 +stands/p104_59
+w 0 copper +stands/p104_59 +stands/p104_63
+w 0 copper +stands/p104_63 +stands/p104_67
+w 0 copper +stands/p104_67 +stands/p104_71
+w 0 copper +stands/p104_71 +stands/p104_75
+w 0 copper +stands/p104_75 +stands/p104_79
+w 0 copper +stands/p104_79 +stands/p104_83
+w 0 copper +stands/p104_83 +stands/p104_87
+w 0 copper +stands/p104_87 +stands/p104_91
+w 0 copper +stands/p104_91 +stands/p104_93
+w 0 copper +stands/p106_36 +stands/p106_43
+w 0 copper +stands/p106_43 +stands/p106_44
+e +power/p0 small-electric-pole 62,71 power=0
+e +power/p1 small-electric-pole 62,67 power=0
+e +power/p2 small-electric-pole 62,75 power=0
+e +power/p3 small-electric-pole 62,63 power=0
+e +power/p4 small-electric-pole 62,79 power=0
+e +power/p5 small-electric-pole 62,59 power=0
+e +power/p6 small-electric-pole 62,83 power=0
+e +power/p7 small-electric-pole 62,55 power=0
+e +power/p8 small-electric-pole 62,87 power=0
+e +power/p9 small-electric-pole 62,51 power=0
+e +power/p10 small-electric-pole 62,91 power=0
+e +power/p11 small-electric-pole 69,70 power=0
+e +power/p12 small-electric-pole 69,76 power=0
+e +power/p13 small-electric-pole 69,64 power=0
+e +power/p14 small-electric-pole 69,82 power=0
+e +power/p15 small-electric-pole 69,58 power=0
+e +power/p16 small-electric-pole 69,88 power=0
+e +power/p17 small-electric-pole 69,52 power=0
+e +power/p18 small-electric-pole 59,71 power=0
+e +power/p19 small-electric-pole 59,67 power=0
+e +power/p20 small-electric-pole 59,75 power=0
+e +power/p21 small-electric-pole 59,63 power=0
+e +power/p22 small-electric-pole 59,79 power=0
+e +power/p23 small-electric-pole 59,59 power=0
+e +power/p24 small-electric-pole 59,83 power=0
+e +power/p25 small-electric-pole 59,55 power=0
+e +power/p26 small-electric-pole 59,87 power=0
+e +power/p27 small-electric-pole 59,51 power=0
+e +power/p28 small-electric-pole 59,91 power=0
+e +power/p29 small-electric-pole 69,92 power=0
+e +power/p30 small-electric-pole 62,49 power=0
+e +power/p31 small-electric-pole 62,93 power=0
+e +power/p32 small-electric-pole 69,50 power=0
+e +power/p33 small-electric-pole 59,49 power=0
+e +power/p34 small-electric-pole 59,93 power=0
+e +stands/p47_48 small-electric-pole 47,48
+e +stands/p47_53 small-electric-pole 47,53
+e +stands/p48_40 medium-electric-pole 48,40
+e +stands/p49_58 small-electric-pole 49,58
+e +stands/p50_43 small-electric-pole 50,43
+e +stands/p53_28 medium-electric-pole 53,28
+e +stands/p54_40 medium-electric-pole 54,40
+e +stands/p54_51 small-electric-pole 54,51
+e +stands/p62_28 big-electric-pole 62,28
+e +stands/p62_40 medium-electric-pole 62,40
+e +stands/p68_28 big-electric-pole 68,28
+e +stands/p70_40 medium-electric-pole 70,40
+e +stands/p70_42 small-electric-pole 70,42
+e +stands/p71_49 small-electric-pole 71,49
+e +stands/p71_51 small-electric-pole 71,51
+e +stands/p71_55 small-electric-pole 71,55
+e +stands/p71_59 small-electric-pole 71,59
+e +stands/p71_63 small-electric-pole 71,63
+e +stands/p71_67 small-electric-pole 71,67
+e +stands/p71_71 small-electric-pole 71,71
+e +stands/p71_75 small-electric-pole 71,75
+e +stands/p71_79 small-electric-pole 71,79
+e +stands/p71_83 small-electric-pole 71,83
+e +stands/p71_87 small-electric-pole 71,87
+e +stands/p71_91 small-electric-pole 71,91
+e +stands/p71_93 small-electric-pole 71,93
+e +stands/p74_22 small-electric-pole 74,22
+e +stands/p74_49 small-electric-pole 74,49
+e +stands/p74_51 small-electric-pole 74,51
+e +stands/p74_55 small-electric-pole 74,55
+e +stands/p74_59 small-electric-pole 74,59
+e +stands/p74_63 small-electric-pole 74,63
+e +stands/p74_67 small-electric-pole 74,67
+e +stands/p74_71 small-electric-pole 74,71
+e +stands/p74_75 small-electric-pole 74,75
+e +stands/p74_79 small-electric-pole 74,79
+e +stands/p74_83 small-electric-pole 74,83
+e +stands/p74_87 small-electric-pole 74,87
+e +stands/p74_91 small-electric-pole 74,91
+e +stands/p74_93 small-electric-pole 74,93
+e +stands/p78_40 medium-electric-pole 78,40
+e +stands/p78_117 small-electric-pole 78,117
+e +stands/p81_24 small-electric-pole 81,24
+e +stands/p81_50 small-electric-pole 81,50
+e +stands/p81_52 small-electric-pole 81,52
+e +stands/p81_58 small-electric-pole 81,58
+e +stands/p81_64 small-electric-pole 81,64
+e +stands/p81_70 small-electric-pole 81,70
+e +stands/p81_76 small-electric-pole 81,76
+e +stands/p81_82 small-electric-pole 81,82
+e +stands/p81_88 small-electric-pole 81,88
+e +stands/p81_92 small-electric-pole 81,92
+e +stands/p81_117 small-electric-pole 81,117
+e +stands/p83_49 small-electric-pole 83,49
+e +stands/p83_51 small-electric-pole 83,51
+e +stands/p83_55 small-electric-pole 83,55
+e +stands/p83_59 small-electric-pole 83,59
+e +stands/p83_63 small-electric-pole 83,63
+e +stands/p83_67 small-electric-pole 83,67
+e +stands/p83_71 small-electric-pole 83,71
+e +stands/p83_75 small-electric-pole 83,75
+e +stands/p83_79 small-electric-pole 83,79
+e +stands/p83_83 small-electric-pole 83,83
+e +stands/p83_87 small-electric-pole 83,87
+e +stands/p83_91 small-electric-pole 83,91
+e +stands/p83_93 small-electric-pole 83,93
+e +stands/p86_40 medium-electric-pole 86,40
+e +stands/p86_49 small-electric-pole 86,49
+e +stands/p86_51 small-electric-pole 86,51
+e +stands/p86_55 small-electric-pole 86,55
+e +stands/p86_59 small-electric-pole 86,59
+e +stands/p86_63 small-electric-pole 86,63
+e +stands/p86_67 small-electric-pole 86,67
+e +stands/p86_71 small-electric-pole 86,71
+e +stands/p86_75 small-electric-pole 86,75
+e +stands/p86_79 small-electric-pole 86,79
+e +stands/p86_83 small-electric-pole 86,83
+e +stands/p86_87 small-electric-pole 86,87
+e +stands/p86_91 small-electric-pole 86,91
+e +stands/p86_93 small-electric-pole 86,93
+e +stands/p86_117 small-electric-pole 86,117
+e +stands/p88_26 small-electric-pole 88,26
+e +stands/p89_117 small-electric-pole 89,117
+e +stands/p93_50 small-electric-pole 93,50
+e +stands/p93_52 small-electric-pole 93,52
+e +stands/p93_58 small-electric-pole 93,58
+e +stands/p93_64 small-electric-pole 93,64
+e +stands/p93_70 small-electric-pole 93,70
+e +stands/p93_76 small-electric-pole 93,76
+e +stands/p93_82 small-electric-pole 93,82
+e +stands/p93_88 small-electric-pole 93,88
+e +stands/p93_92 small-electric-pole 93,92
+e +stands/p94_40 medium-electric-pole 94,40
+e +stands/p94_102 small-electric-pole 94,102
+e +stands/p94_109 small-electric-pole 94,109
+e +stands/p94_116 small-electric-pole 94,116
+e +stands/p95_28 small-electric-pole 95,28
+e +stands/p96_27 big-electric-pole 96,27
+e +stands/p97_40 small-electric-pole 97,40
+e +stands/p97_47 medium-electric-pole 97,47
+e +stands/p97_54 small-electric-pole 97,54
+e +stands/p97_61 small-electric-pole 97,61
+e +stands/p97_68 small-electric-pole 97,68
+e +stands/p97_75 small-electric-pole 97,75
+e +stands/p97_82 small-electric-pole 97,82
+e +stands/p97_89 small-electric-pole 97,89
+e +stands/p97_96 small-electric-pole 97,96
+e +stands/p101_49 small-electric-pole 101,49
+e +stands/p101_51 small-electric-pole 101,51
+e +stands/p101_55 small-electric-pole 101,55
+e +stands/p101_59 small-electric-pole 101,59
+e +stands/p101_63 small-electric-pole 101,63
+e +stands/p101_67 small-electric-pole 101,67
+e +stands/p101_71 small-electric-pole 101,71
+e +stands/p101_75 small-electric-pole 101,75
+e +stands/p101_79 small-electric-pole 101,79
+e +stands/p101_83 small-electric-pole 101,83
+e +stands/p101_87 small-electric-pole 101,87
+e +stands/p101_91 small-electric-pole 101,91
+e +stands/p101_93 small-electric-pole 101,93
+e +stands/p102_30 small-electric-pole 102,30
+e +stands/p104_40 medium-electric-pole 104,40
+e +stands/p104_49 small-electric-pole 104,49
+e +stands/p104_51 small-electric-pole 104,51
+e +stands/p104_55 small-electric-pole 104,55
+e +stands/p104_59 small-electric-pole 104,59
+e +stands/p104_63 small-electric-pole 104,63
+e +stands/p104_67 small-electric-pole 104,67
+e +stands/p104_71 small-electric-pole 104,71
+e +stands/p104_75 small-electric-pole 104,75
+e +stands/p104_79 small-electric-pole 104,79
+e +stands/p104_83 small-electric-pole 104,83
+e +stands/p104_87 small-electric-pole 104,87
+e +stands/p104_91 small-electric-pole 104,91
+e +stands/p104_93 small-electric-pole 104,93
+e +stands/p106_36 small-electric-pole 106,36
+e +stands/p106_43 small-electric-pole 106,43
+e +stands/p106_44 small-electric-pole 106,44
+e +stands/p109_32 small-electric-pole 109,32
+e col/h/b/1 underground-belt 63,40 S ug=in
+e col/h/b/2 underground-belt 63,42 S ug=out
+e col/h/b/3 transport-belt 63,43 S
+e col/h/b/4 splitter 62,44 S
+e col/h/b/5 transport-belt 62,45 W
+e col/h/b/6 transport-belt 61,45 W
+e col/h/b/7 transport-belt 60,45
+e col/h/b/8 transport-belt 63,45 E
+e col/h/b/9 transport-belt 64,45 E
+e col/h/b/10 transport-belt 65,45 E
+e col/h/b/11 transport-belt 66,45
+e col/h/b/12 transport-belt 58,41 E
+e col/h/b/13 splitter 59,42 E
+e col/h/b/14 transport-belt 60,41 E
+e col/h/b/15 transport-belt 61,41 E
+e col/h/b/16 transport-belt 62,41 E
+e col/h/b/17 transport-belt 63,41 E
+e col/h/b/18 transport-belt 64,41 E
+e col/h/b/19 splitter 65,42 E
+e col/h/b/20 transport-belt 66,41 E
+e col/h/b/21 transport-belt 67,41 E
+e col/h/b/22 transport-belt 68,41 E
+e col/h/b/23 transport-belt 60,42 S
+e col/h/b/24 transport-belt 60,43 S
+e col/h/b/25 transport-belt 66,42 S
+e col/h/b/26 transport-belt 66,43 S
+e col/h/b/27 transport-belt 60,44 W
+e col/h/b/28 transport-belt 59,44 W
+e col/h/b/29 transport-belt 58,44 S
+e col/h/b/30 transport-belt 58,45 S
+e col/h/b/31 transport-belt 58,46 S
+e col/h/b/32 transport-belt 58,47 S
+e col/h/b/33 transport-belt 66,44 E
+e col/h/b/34 transport-belt 67,44 E
+e col/h/b/35 transport-belt 68,44 S
+e col/h/b/36 transport-belt 68,45 S
+e col/h/b/37 transport-belt 68,46 S
+e col/h/b/38 transport-belt 68,47 S
+e col/s/0/b/1 transport-belt 58,48 S
+e col/s/0/b/2 transport-belt 58,49 S
+e col/s/0/b/3 transport-belt 63,48 S
+e col/s/0/b/4 transport-belt 63,49 S
+e col/s/0/b/5 transport-belt 68,48 S
+e col/s/0/b/6 transport-belt 68,49 S
+e col/s/0/b/7 inserter 59,48 W
+e col/s/0/b/8 inserter 62,48 W
+e col/s/0/b/9 inserter 64,48 E
+e col/s/0/b/10 inserter 67,48 E
+e col/s/0/l/m/m stone-furnace 61,49 recipe=iron-plate fuel=coal
+e col/s/0/r/m/m stone-furnace 66,49 recipe=iron-plate fuel=coal
+e col/s/1/b/1 transport-belt 58,50 S
+e col/s/1/b/2 transport-belt 58,51 S
+e col/s/1/b/3 transport-belt 63,50 S
+e col/s/1/b/4 transport-belt 63,51 S
+e col/s/1/b/5 transport-belt 68,50 S
+e col/s/1/b/6 transport-belt 68,51 S
+e col/s/1/b/7 inserter 59,50 W
+e col/s/1/b/8 inserter 62,50 W
+e col/s/1/b/9 inserter 64,50 E
+e col/s/1/b/10 inserter 67,50 E
+e col/s/1/l/m/m stone-furnace 61,51 recipe=iron-plate fuel=coal
+e col/s/1/r/m/m stone-furnace 66,51 recipe=iron-plate fuel=coal
+e col/s/2/b/1 transport-belt 58,52 S
+e col/s/2/b/2 transport-belt 58,53 S
+e col/s/2/b/3 transport-belt 63,52 S
+e col/s/2/b/4 transport-belt 63,53 S
+e col/s/2/b/5 transport-belt 68,52 S
+e col/s/2/b/6 transport-belt 68,53 S
+e col/s/2/b/7 inserter 59,52 W
+e col/s/2/b/8 inserter 62,52 W
+e col/s/2/b/9 inserter 64,52 E
+e col/s/2/b/10 inserter 67,52 E
+e col/s/2/l/m/m stone-furnace 61,53 recipe=iron-plate fuel=coal
+e col/s/2/r/m/m stone-furnace 66,53 recipe=iron-plate fuel=coal
+e col/s/3/b/1 transport-belt 58,54 S
+e col/s/3/b/2 transport-belt 58,55 S
+e col/s/3/b/3 transport-belt 63,54 S
+e col/s/3/b/4 transport-belt 63,55 S
+e col/s/3/b/5 transport-belt 68,54 S
+e col/s/3/b/6 transport-belt 68,55 S
+e col/s/3/b/7 inserter 59,54 W
+e col/s/3/b/8 inserter 62,54 W
+e col/s/3/b/9 inserter 64,54 E
+e col/s/3/b/10 inserter 67,54 E
+e col/s/3/l/m/m stone-furnace 61,55 recipe=iron-plate fuel=coal
+e col/s/3/r/m/m stone-furnace 66,55 recipe=iron-plate fuel=coal
+e col/s/4/b/1 transport-belt 58,56 S
+e col/s/4/b/2 transport-belt 58,57 S
+e col/s/4/b/3 transport-belt 63,56 S
+e col/s/4/b/4 transport-belt 63,57 S
+e col/s/4/b/5 transport-belt 68,56 S
+e col/s/4/b/6 transport-belt 68,57 S
+e col/s/4/b/7 inserter 59,56 W
+e col/s/4/b/8 inserter 62,56 W
+e col/s/4/b/9 inserter 64,56 E
+e col/s/4/b/10 inserter 67,56 E
+e col/s/4/l/m/m stone-furnace 61,57 recipe=iron-plate fuel=coal
+e col/s/4/r/m/m stone-furnace 66,57 recipe=iron-plate fuel=coal
+e col/s/5/b/1 transport-belt 58,58 S
+e col/s/5/b/2 transport-belt 58,59 S
+e col/s/5/b/3 transport-belt 63,58 S
+e col/s/5/b/4 transport-belt 63,59 S
+e col/s/5/b/5 transport-belt 68,58 S
+e col/s/5/b/6 transport-belt 68,59 S
+e col/s/5/b/7 inserter 59,58 W
+e col/s/5/b/8 inserter 62,58 W
+e col/s/5/b/9 inserter 64,58 E
+e col/s/5/b/10 inserter 67,58 E
+e col/s/5/l/m/m stone-furnace 61,59 recipe=iron-plate fuel=coal
+e col/s/5/r/m/m stone-furnace 66,59 recipe=iron-plate fuel=coal
+e col/s/6/b/1 transport-belt 58,60 S
+e col/s/6/b/2 transport-belt 58,61 S
+e col/s/6/b/3 transport-belt 63,60 S
+e col/s/6/b/4 transport-belt 63,61 S
+e col/s/6/b/5 transport-belt 68,60 S
+e col/s/6/b/6 transport-belt 68,61 S
+e col/s/6/b/7 inserter 59,60 W
+e col/s/6/b/8 inserter 62,60 W
+e col/s/6/b/9 inserter 64,60 E
+e col/s/6/b/10 inserter 67,60 E
+e col/s/6/l/m/m stone-furnace 61,61 recipe=iron-plate fuel=coal
+e col/s/6/r/m/m stone-furnace 66,61 recipe=iron-plate fuel=coal
+e col/s/7/b/1 transport-belt 58,62 S
+e col/s/7/b/2 transport-belt 58,63 S
+e col/s/7/b/3 transport-belt 63,62 S
+e col/s/7/b/4 transport-belt 63,63 S
+e col/s/7/b/5 transport-belt 68,62 S
+e col/s/7/b/6 transport-belt 68,63 S
+e col/s/7/b/7 inserter 59,62 W
+e col/s/7/b/8 inserter 62,62 W
+e col/s/7/b/9 inserter 64,62 E
+e col/s/7/b/10 inserter 67,62 E
+e col/s/7/l/m/m stone-furnace 61,63 recipe=iron-plate fuel=coal
+e col/s/7/r/m/m stone-furnace 66,63 recipe=iron-plate fuel=coal
+e col/s/8/b/1 transport-belt 58,64 S
+e col/s/8/b/2 transport-belt 58,65 S
+e col/s/8/b/3 transport-belt 63,64 S
+e col/s/8/b/4 transport-belt 63,65 S
+e col/s/8/b/5 transport-belt 68,64 S
+e col/s/8/b/6 transport-belt 68,65 S
+e col/s/8/b/7 inserter 59,64 W
+e col/s/8/b/8 inserter 62,64 W
+e col/s/8/b/9 inserter 64,64 E
+e col/s/8/b/10 inserter 67,64 E
+e col/s/8/l/m/m stone-furnace 61,65 recipe=iron-plate fuel=coal
+e col/s/8/r/m/m stone-furnace 66,65 recipe=iron-plate fuel=coal
+e col/s/9/b/1 transport-belt 58,66 S
+e col/s/9/b/2 transport-belt 58,67 S
+e col/s/9/b/3 transport-belt 63,66 S
+e col/s/9/b/4 transport-belt 63,67 S
+e col/s/9/b/5 transport-belt 68,66 S
+e col/s/9/b/6 transport-belt 68,67 S
+e col/s/9/b/7 inserter 59,66 W
+e col/s/9/b/8 inserter 62,66 W
+e col/s/9/b/9 inserter 64,66 E
+e col/s/9/b/10 inserter 67,66 E
+e col/s/9/l/m/m stone-furnace 61,67 recipe=iron-plate fuel=coal
+e col/s/9/r/m/m stone-furnace 66,67 recipe=iron-plate fuel=coal
+e col/s/10/b/1 transport-belt 58,68 S
+e col/s/10/b/2 transport-belt 58,69 S
+e col/s/10/b/3 transport-belt 63,68 S
+e col/s/10/b/4 transport-belt 63,69 S
+e col/s/10/b/5 transport-belt 68,68 S
+e col/s/10/b/6 transport-belt 68,69 S
+e col/s/10/b/7 inserter 59,68 W
+e col/s/10/b/8 inserter 62,68 W
+e col/s/10/b/9 inserter 64,68 E
+e col/s/10/b/10 inserter 67,68 E
+e col/s/10/l/m/m stone-furnace 61,69 recipe=iron-plate fuel=coal
+e col/s/10/r/m/m stone-furnace 66,69 recipe=iron-plate fuel=coal
+e col/s/11/b/1 transport-belt 58,70 S
+e col/s/11/b/2 transport-belt 58,71 S
+e col/s/11/b/3 transport-belt 63,70 S
+e col/s/11/b/4 transport-belt 63,71 S
+e col/s/11/b/5 transport-belt 68,70 S
+e col/s/11/b/6 transport-belt 68,71 S
+e col/s/11/b/7 inserter 59,70 W
+e col/s/11/b/8 inserter 62,70 W
+e col/s/11/b/9 inserter 64,70 E
+e col/s/11/b/10 inserter 67,70 E
+e col/s/11/l/m/m stone-furnace 61,71 recipe=iron-plate fuel=coal
+e col/s/11/r/m/m stone-furnace 66,71 recipe=iron-plate fuel=coal
+e col/s/12/b/1 transport-belt 58,72 S
+e col/s/12/b/2 transport-belt 58,73 S
+e col/s/12/b/3 transport-belt 63,72 S
+e col/s/12/b/4 transport-belt 63,73 S
+e col/s/12/b/5 transport-belt 68,72 S
+e col/s/12/b/6 transport-belt 68,73 S
+e col/s/12/b/7 inserter 59,72 W
+e col/s/12/b/8 inserter 62,72 W
+e col/s/12/b/9 inserter 64,72 E
+e col/s/12/b/10 inserter 67,72 E
+e col/s/12/l/m/m stone-furnace 61,73 recipe=iron-plate fuel=coal
+e col/s/12/r/m/m stone-furnace 66,73 recipe=iron-plate fuel=coal
+e col/s/13/b/1 transport-belt 58,74 S
+e col/s/13/b/2 transport-belt 58,75 S
+e col/s/13/b/3 transport-belt 63,74 S
+e col/s/13/b/4 transport-belt 63,75 S
+e col/s/13/b/5 transport-belt 68,74 S
+e col/s/13/b/6 transport-belt 68,75 S
+e col/s/13/b/7 inserter 59,74 W
+e col/s/13/b/8 inserter 62,74 W
+e col/s/13/b/9 inserter 64,74 E
+e col/s/13/b/10 inserter 67,74 E
+e col/s/13/l/m/m stone-furnace 61,75 recipe=iron-plate fuel=coal
+e col/s/13/r/m/m stone-furnace 66,75 recipe=iron-plate fuel=coal
+e col/s/14/b/1 transport-belt 58,76 S
+e col/s/14/b/2 transport-belt 58,77 S
+e col/s/14/b/3 transport-belt 63,76 S
+e col/s/14/b/4 transport-belt 63,77 S
+e col/s/14/b/5 transport-belt 68,76 S
+e col/s/14/b/6 transport-belt 68,77 S
+e col/s/14/b/7 inserter 59,76 W
+e col/s/14/b/8 inserter 62,76 W
+e col/s/14/b/9 inserter 64,76 E
+e col/s/14/b/10 inserter 67,76 E
+e col/s/14/l/m/m stone-furnace 61,77 recipe=iron-plate fuel=coal
+e col/s/14/r/m/m stone-furnace 66,77 recipe=iron-plate fuel=coal
+e col/s/15/b/1 transport-belt 58,78 S
+e col/s/15/b/2 transport-belt 58,79 S
+e col/s/15/b/3 transport-belt 63,78 S
+e col/s/15/b/4 transport-belt 63,79 S
+e col/s/15/b/5 transport-belt 68,78 S
+e col/s/15/b/6 transport-belt 68,79 S
+e col/s/15/b/7 inserter 59,78 W
+e col/s/15/b/8 inserter 62,78 W
+e col/s/15/b/9 inserter 64,78 E
+e col/s/15/b/10 inserter 67,78 E
+e col/s/15/l/m/m stone-furnace 61,79 recipe=iron-plate fuel=coal
+e col/s/15/r/m/m stone-furnace 66,79 recipe=iron-plate fuel=coal
+e col/s/16/b/1 transport-belt 58,80 S
+e col/s/16/b/2 transport-belt 58,81 S
+e col/s/16/b/3 transport-belt 63,80 S
+e col/s/16/b/4 transport-belt 63,81 S
+e col/s/16/b/5 transport-belt 68,80 S
+e col/s/16/b/6 transport-belt 68,81 S
+e col/s/16/b/7 inserter 59,80 W
+e col/s/16/b/8 inserter 62,80 W
+e col/s/16/b/9 inserter 64,80 E
+e col/s/16/b/10 inserter 67,80 E
+e col/s/16/l/m/m stone-furnace 61,81 recipe=iron-plate fuel=coal
+e col/s/16/r/m/m stone-furnace 66,81 recipe=iron-plate fuel=coal
+e col/s/17/b/1 transport-belt 58,82 S
+e col/s/17/b/2 transport-belt 58,83 S
+e col/s/17/b/3 transport-belt 63,82 S
+e col/s/17/b/4 transport-belt 63,83 S
+e col/s/17/b/5 transport-belt 68,82 S
+e col/s/17/b/6 transport-belt 68,83 S
+e col/s/17/b/7 inserter 59,82 W
+e col/s/17/b/8 inserter 62,82 W
+e col/s/17/b/9 inserter 64,82 E
+e col/s/17/b/10 inserter 67,82 E
+e col/s/17/l/m/m stone-furnace 61,83 recipe=iron-plate fuel=coal
+e col/s/17/r/m/m stone-furnace 66,83 recipe=iron-plate fuel=coal
+e col/s/18/b/1 transport-belt 58,84 S
+e col/s/18/b/2 transport-belt 58,85 S
+e col/s/18/b/3 transport-belt 63,84 S
+e col/s/18/b/4 transport-belt 63,85 S
+e col/s/18/b/5 transport-belt 68,84 S
+e col/s/18/b/6 transport-belt 68,85 S
+e col/s/18/b/7 inserter 59,84 W
+e col/s/18/b/8 inserter 62,84 W
+e col/s/18/b/9 inserter 64,84 E
+e col/s/18/b/10 inserter 67,84 E
+e col/s/18/l/m/m stone-furnace 61,85 recipe=iron-plate fuel=coal
+e col/s/18/r/m/m stone-furnace 66,85 recipe=iron-plate fuel=coal
+e col/s/19/b/1 transport-belt 58,86 S
+e col/s/19/b/2 transport-belt 58,87 S
+e col/s/19/b/3 transport-belt 63,86 S
+e col/s/19/b/4 transport-belt 63,87 S
+e col/s/19/b/5 transport-belt 68,86 S
+e col/s/19/b/6 transport-belt 68,87 S
+e col/s/19/b/7 inserter 59,86 W
+e col/s/19/b/8 inserter 62,86 W
+e col/s/19/b/9 inserter 64,86 E
+e col/s/19/b/10 inserter 67,86 E
+e col/s/19/l/m/m stone-furnace 61,87 recipe=iron-plate fuel=coal
+e col/s/19/r/m/m stone-furnace 66,87 recipe=iron-plate fuel=coal
+e col/s/20/b/1 transport-belt 58,88 S
+e col/s/20/b/2 transport-belt 58,89 S
+e col/s/20/b/3 transport-belt 63,88 S
+e col/s/20/b/4 transport-belt 63,89 S
+e col/s/20/b/5 transport-belt 68,88 S
+e col/s/20/b/6 transport-belt 68,89 S
+e col/s/20/b/7 inserter 59,88 W
+e col/s/20/b/8 inserter 62,88 W
+e col/s/20/b/9 inserter 64,88 E
+e col/s/20/b/10 inserter 67,88 E
+e col/s/20/l/m/m stone-furnace 61,89 recipe=iron-plate fuel=coal
+e col/s/20/r/m/m stone-furnace 66,89 recipe=iron-plate fuel=coal
+e col/s/21/b/1 transport-belt 58,90 S
+e col/s/21/b/2 transport-belt 58,91 S
+e col/s/21/b/3 transport-belt 63,90 S
+e col/s/21/b/4 transport-belt 63,91 S
+e col/s/21/b/5 transport-belt 68,90 S
+e col/s/21/b/6 transport-belt 68,91 S
+e col/s/21/b/7 inserter 59,90 W
+e col/s/21/b/8 inserter 62,90 W
+e col/s/21/b/9 inserter 64,90 E
+e col/s/21/b/10 inserter 67,90 E
+e col/s/21/l/m/m stone-furnace 61,91 recipe=iron-plate fuel=coal
+e col/s/21/r/m/m stone-furnace 66,91 recipe=iron-plate fuel=coal
+e col/s/22/b/1 transport-belt 58,92 S
+e col/s/22/b/2 transport-belt 58,93 S
+e col/s/22/b/3 transport-belt 63,92 S
+e col/s/22/b/4 transport-belt 63,93 S
+e col/s/22/b/5 transport-belt 68,92 S
+e col/s/22/b/6 transport-belt 68,93 S
+e col/s/22/b/7 inserter 59,92 W
+e col/s/22/b/8 inserter 62,92 W
+e col/s/22/b/9 inserter 64,92 E
+e col/s/22/b/10 inserter 67,92 E
+e col/s/22/l/m/m stone-furnace 61,93 recipe=iron-plate fuel=coal
+e col/s/22/r/m/m stone-furnace 66,93 recipe=iron-plate fuel=coal
+e col/s/23/b/1 transport-belt 58,94 S
+e col/s/23/b/2 transport-belt 58,95 S
+e col/s/23/b/3 transport-belt 63,94 S
+e col/s/23/b/4 transport-belt 63,95 S
+e col/s/23/b/5 transport-belt 68,94 S
+e col/s/23/b/6 transport-belt 68,95 S
+e col/s/23/b/7 inserter 59,94 W
+e col/s/23/b/8 inserter 62,94 W
+e col/s/23/b/9 inserter 64,94 E
+e col/s/23/b/10 inserter 67,94 E
+e col/s/23/l/m/m stone-furnace 61,95 recipe=iron-plate fuel=coal
+e col/s/23/r/m/m stone-furnace 66,95 recipe=iron-plate fuel=coal
+e dive/1 fast-underground-belt 63,33 S ug=in
+e dive/2 fast-underground-belt 63,39 S ug=out
+e dive/3 fast-underground-belt 76,32 S ug=in
+e dive/4 fast-underground-belt 76,38 S ug=out
+e ~c/b0 transport-belt 57,41 E net=c
+e ~p/b0 transport-belt 63,96 S net=p
+e ~p/b1 transport-belt 63,97 S net=p
+e ~p/b2 transport-belt 63,98 S net=p
+e ~p/b3 transport-belt 63,99 S net=p
+e ~p/b4 transport-belt 63,100 S net=p
+e ~p/b5 transport-belt 63,101 S net=p
+e ~p/b6 transport-belt 63,102 S net=p
+e ~p/b7 transport-belt 63,103 S net=p
+e ~p/b8 transport-belt 63,104 S net=p
+e ~p/b9 transport-belt 63,105 S net=p
+e ~p/b10 transport-belt 63,106 S net=p
+e ~p/b11 transport-belt 63,107 E net=p
+e ~p/b12 transport-belt 64,107 E net=p
+e ~p/b13 transport-belt 65,107 E net=p
+e ~p/b14 transport-belt 66,107 E net=p
+e ~p/b15 transport-belt 67,107 E net=p
+e ~p/b16 transport-belt 68,107 E net=p
+e ~p/b17 transport-belt 69,107 E net=p
+e ~p/b18 transport-belt 70,107 E net=p
+e ~p/b19 transport-belt 71,107 E net=p
+e ~p/b20 transport-belt 72,107 E net=p
+e ~p/b21 transport-belt 73,107 E net=p
+e ~p/b22 transport-belt 74,107 E net=p
+e ~p/b23 transport-belt 75,107 E net=p
+e ~p/b24 transport-belt 76,107 E net=p
+e ~p/b25 transport-belt 77,107 E net=p
+e ~p/b26 transport-belt 78,107 E net=p
+e ~p/b27 transport-belt 79,107 E net=p
+e ~p/b28 transport-belt 80,107 E net=p
+e ~p/b29 transport-belt 81,107 E net=p
+e ~p/b30 transport-belt 82,107 E net=p
+e ~p/b31 transport-belt 83,107 E net=p
+e ~p/b32 transport-belt 84,107 E net=p
+e ~p/b33 transport-belt 85,107 E net=p
+e ~p/b34 transport-belt 86,107 E net=p
+e ~p/b35 transport-belt 87,107 E net=p
+e ~p/b36 transport-belt 88,107 E net=p
+e ~p/b37 transport-belt 89,107 E net=p
+e ~p/b38 transport-belt 90,107 E net=p
+e ~p/b39 transport-belt 91,107 E net=p
+e ~p/b40 transport-belt 92,107 E net=p
+e ~p/b41 transport-belt 93,107 E net=p
+e ~p/b42 transport-belt 94,107 E net=p
+e ~p/b43 transport-belt 95,107 E net=p
+e ~p/b44 transport-belt 96,107 E net=p
+e ~p/b45 transport-belt 97,107 E net=p
+e ~p/b46 transport-belt 98,107 E net=p
+e ~p/b47 transport-belt 99,107 E net=p

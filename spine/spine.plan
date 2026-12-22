@@ -135,6 +135,7 @@ paste out/plant.fkp @0,0 ghosts
   west4: decon 2,8,4,9
   research research-speed-1 concrete landfill research-speed-2 railway
   when built west1 and built west2 and built west3 and built west4
+  decon 24,-12,24,-12                    # the store of wooden poles, which no port's logistic area holds from here on
   decon 6,6,9,9
   corner: paste out/port0.fkp @0,0 ghosts   # the starter's roboport goes to the corner the long pipes turn
   wells: paste out/pipes.fkp @0,0 ghosts
@@ -205,11 +206,27 @@ paste out/plant.fkp @0,0 ghosts
       paste out/spine_a6.fkp @0,0 ghosts
       heavy: paste out/mall2.fkp @0,0 ghosts
       when built heavy
+      paste out/spine_a7.fkp @0,0 ghosts
+      paste out/spine_b7.fkp @0,0 ghosts
+      export: paste out/mall3.fkp @0,0 ghosts
       road: paste out/road.fkp @0,0 ghosts
       when built road and research uranium-mining
       works: paste out/uranium.fkp @0,0 ghosts
       when built works and research nuclear-power
       lake: paste out/nuclear.fkp @0,0 ghosts
+    ]
+    [ # iron from the far east: its roboports show the ground, the lines join the columns' own ore, then the drills
+      decon 87,38,87,38
+      decon 105,38,105,38
+      decon 75,39,75,39
+      reach: paste out/iron2_lines.fkp @0,0 ghosts
+      when built reach
+      at +3m
+      dig: paste out/iron2.fkp @0,0 ghosts
+      when built dig and have fast-underground-belt >= 4      # the third mall's
+      decon 59,41,59,41
+      decon 65,41,65,41
+      fe4: paste out/fe4.fkp @0,0 ghosts
     ]
     [ # the silo sends up whatever a platform's ghosts lack, starter packs too, and brings packs down to the pad
       when built heavy and built purple and built yellow

@@ -1,0 +1,13 @@
+# The fourth iron column, west of the third: fed from the north by the far field's last line (iron2.fk), coal off the same row as
+# the others, its plate to the spine's fourth iron lane.
+import SmeltCol from "smelt.fk"
+dive = Literal<file="ents/fe4.ent"> @(0, 0)
+col = SmeltCol<plate=iron-plate, ore=iron-ore, on=8.2> @(58, 41)
+port ore: in iron-ore @(63, 40, n) rate=15/s
+port coal: in coal @(57, 41, w) rate=9.4/s
+port coal_on: out coal @(68, 41, e) rate=8.2/s
+port plate: out iron-plate @(99, 107, e)
+net o: ore -> col.ore
+net c: coal -> col.coal
+net k: col.coal_on -> coal_on
+net p: col.plate -> plate
