@@ -5,6 +5,8 @@ inst acid module origin 197,145 rot 0 box -1,-1,1,1
 inst acid/m literal origin 197,145 rot 0
 inst ex1 module origin 187,152 rot 0 box -1,-1,1,1
 inst ex1/m literal origin 187,152 rot 0
+inst ex2 module origin 190,146 rot 0 box -1,-1,1,1
+inst ex2/m literal origin 190,146 rot 0
 inst gas module origin 160,125 rot 0 box -1,-1,1,1
 inst gas/m literal origin 160,125 rot 0
 inst hc module origin 188,137 rot 0 box -1,-1,1,1
@@ -51,6 +53,10 @@ inst r3 module origin 180,112 rot 2 box -2,-2,2,2
 inst r3/m literal origin 180,112 rot 2
 inst r4 module origin 188,112 rot 2 box -2,-2,2,2
 inst r4/m literal origin 188,112 rot 2
+inst rockets module origin 198,158 rot 0 box -1,-1,3,1
+inst rockets/a module origin 198,158 rot 0 box -1,-1,1,1
+inst rockets/a/m literal origin 198,158 rot 0
+inst rockets/h literal origin 198,158 rot 0
 inst su1 module origin 176,152 rot 0 box -1,-1,1,1
 inst su1/m literal origin 176,152 rot 0
 net acid
@@ -71,3 +77,4 @@ net water
 cover power
 cover stands
 e ex1/m/m chemical-plant 187,152 recipe=explosives items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e ex2/m/m chemical-plant 190,146 recipe=explosives items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'

@@ -48,16 +48,11 @@ e parts/69 underground-belt 134,58 E ug=out
 e parts/70 underground-belt 116,58 E ug=in
 e parts/75 underground-belt 121,58 E ug=out
 e parts/76 underground-belt 122,58 E ug=in
-e parts/81 underground-belt 127,58 E ug=out
-e parts/82 transport-belt 128,58 E
-e parts/83 transport-belt 129,58 E
-e parts/84 transport-belt 130,58 E
-e parts/85 transport-belt 131,58 E
-e parts/86 transport-belt 135,58 E
-e parts/87 transport-belt 136,58 E
-e parts/88 transport-belt 137,58 E
-e parts/89 transport-belt 138,58 E
-e parts/90 transport-belt 139,58 E
+e parts/80 underground-belt 126,58 E ug=out
+e parts/81 underground-belt 127,58 E ug=in
+e parts/85 underground-belt 131,58 E ug=out
+e parts/86 underground-belt 135,58 E ug=in
+e parts/90 underground-belt 139,58 E ug=out
 e parts/91 transport-belt 140,47
 e parts/92 transport-belt 140,48
 e parts/93 transport-belt 140,49

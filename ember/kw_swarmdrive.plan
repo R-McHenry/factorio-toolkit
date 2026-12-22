@@ -2,11 +2,12 @@
 # Clear the blocked eastern electric motor before the permanent bin arrives.
 on drivePickup repeat 45s when time >= 92m and time < 123m and finished @-17,-18 >= 3 and have electric-engine-unit < 8 do carry electric-engine-unit 4 out @-17,-18
 [
-  when done chargeTools and ((made chemical-plant >= 8 and made roboport >= 3) or time >= 116m)
+  when done chargeTools
   driveCell: paste kw_swarmdrive_cell.fkp @0,0 ghosts strict
 ]
 [
-  when (made roboport >= 3 and made assembling-machine-2 >= 31) or time >= 114m
+  at 96m
+  when done hatchJoin
   driveMotor: paste kw_swarmdrive_motor.fkp @0,0 ghosts strict
   driveFrames: paste kw_swarmdrive_frames.fkp @0,0 ghosts strict
 ]
@@ -27,3 +28,9 @@ on driveLower repeat 180s when built driveFrames and have electric-engine-unit >
   carry electronic-circuit 21 in @-28,4 --slot 2
   carry electric-engine-unit 7 in @-28,4 --slot 3
 )
+# Each battery plant uses fifteen plates of each metal per minute.
+# Refill from network stock while the starter belt is feeding the mall.
+on starterCellIron repeat 120s when time >= 97m and free iron-plate >= 60 and have battery < 96 and flow battery < 0.50/s do carry iron-plate 30 in @-1,-24 --slot 0
+on starterCellCopper repeat 120s when time >= 97m and free copper-plate >= 42 and have battery < 96 and flow battery < 0.50/s do carry copper-plate 30 in @-1,-24 --slot 1
+on secondCellIron repeat 120s when done driveCell and free iron-plate >= 60 and have battery < 96 and flow battery < 0.50/s do carry iron-plate 30 in @0,-34 --slot 0
+on secondCellCopper repeat 120s when done driveCell and free copper-plate >= 42 and have battery < 96 and flow battery < 0.50/s do carry copper-plate 30 in @0,-34 --slot 1

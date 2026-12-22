@@ -40,42 +40,69 @@ end
 out.closed=out.missing==0 and #out.nests+#out.worms+out.units==0
 local function finish() rcon.print(helpers.table_to_json(out)) end
 if #targets==0 or not f.technologies["land-mine"].researched then return finish() end
-if s.count_entities_filtered{ghost_name="land-mine",force=f,limit=11}>10 then return finish() end
--- Dispatch one 50-bot strike on an expansion or a surviving nest. Require
--- observed construction reach, the physical mine stock and an idle bot per mine.
--- Mop up stragglers only after higher priority reachable targets.
-local priority={["unit-spawner"]=1,turret=2,unit=3}
+-- A survivor in a flight path has first claim on the next squad. A nest
+-- cluster stays active while any enemy building is near a previous strike.
+-- Recompute from the actual surface so the patrol needs no saved target.
+local function box(t,r)
+  local x,y=math.floor(t.x),math.floor(t.y)
+  return {{x-r,y-r},{x+r+1,y+r+1}}
+end
+local rank={}
+for _,e in ipairs(targets) do
+  local t=e.position
+  if e.type=="unit" then
+    rank[e]=6
+  else
+    local worm=e.type=="turret"
+    local traffic=worm and s.count_entities_filtered{force=f,area=box(t,28),
+      type={"construction-robot","logistic-robot","roboport"},limit=1}>0
+    local contact=s.count_entities_filtered{force=f,area=box(t,22),name="land-mine",limit=1}>0
+    if traffic then rank[e]=1
+    elseif contact then rank[e]=worm and 2 or 3
+    else rank[e]=worm and 5 or 4 end
+  end
+end
 table.sort(targets,function(a,b)
-  if a.type~=b.type then return priority[a.type]<priority[b.type] end
+  if rank[a]~=rank[b] then return rank[a]<rank[b] end
   return key(a.position)<key(b.position)
 end)
 local ports=s.find_entities_filtered{force=f,type="roboport"}
 for _,target in ipairs(targets) do
   local t=target.position
   local count=target.type=="unit" and 12 or 50
-  for _,port in pairs(ports) do
-    local c=port.logistic_cell
-    local net=c and c.transmitting and c.logistic_network
-    if net and net.available_construction_robots>=count and net.get_item_count("land-mine")>=count and
-       math.abs(port.position.x-t.x)<c.construction_radius+2 and math.abs(port.position.y-t.y)<c.construction_radius+2 then
-      local spots={}
-      for dx=-10,10 do for dy=-10,10 do
-        local pos={x=math.floor(t.x)+dx+0.5,y=math.floor(t.y)+dy+0.5}
-        if math.abs(port.position.x-pos.x)<c.construction_radius and math.abs(port.position.y-pos.y)<c.construction_radius
-          and not active[key(pos)] and not s.find_entities_filtered{type="entity-ghost",position=pos,limit=1}[1]
-          and s.can_place_entity{name="land-mine",position=pos,force=f} then
-          spots[#spots+1]={p=pos,r=dx*dx+dy*dy}
+  -- A distant perimeter segment can have hundreds of pending mines.
+  -- Avoid doubling a strike only in the square this volley will use.
+  local incoming=s.count_entities_filtered{area=box(t,7),ghost_name="land-mine",force=f,limit=11}
+  if incoming>10 and rank[target]<=3 then
+    out.engaged={t.x,t.y}
+    return finish()
+  end
+  if incoming<=10 then
+    for _,port in pairs(ports) do
+      local c=port.logistic_cell
+      local net=c and c.transmitting and c.logistic_network
+      if net and net.available_construction_robots>=count and net.get_item_count("land-mine")>=count and
+         math.abs(port.position.x-t.x)<c.construction_radius+2 and math.abs(port.position.y-t.y)<c.construction_radius+2 then
+        local spots={}
+        for dx=-10,10 do for dy=-10,10 do
+          local pos={x=math.floor(t.x)+dx+0.5,y=math.floor(t.y)+dy+0.5}
+          if math.abs(port.position.x-pos.x)<c.construction_radius and math.abs(port.position.y-pos.y)<c.construction_radius
+            and not active[key(pos)] and not s.find_entities_filtered{type="entity-ghost",position=pos,limit=1}[1]
+            and s.can_place_entity{name="land-mine",position=pos,force=f} then
+            spots[#spots+1]={p=pos,r=(pos.x-t.x)^2+(pos.y-t.y)^2}
+          end
+        end end
+        if #spots>=count then
+          table.sort(spots,function(a,b) if a.r==b.r then return key(a.p)<key(b.p) end return a.r<b.r end)
+          for i=1,count do
+            local g=s.create_entity{name="entity-ghost",inner_name="land-mine",position=spots[i].p,force=f,expires=false}
+            if g then out.volley=out.volley+1 end
+          end
+          out.kind=target.type
+          out.priority=rank[target]
+          out.target={t.x,t.y}
+          return finish()
         end
-      end end
-      if #spots>=count then
-        table.sort(spots,function(a,b) if a.r==b.r then return key(a.p)<key(b.p) end return a.r<b.r end)
-        for i=1,count do
-          local g=s.create_entity{name="entity-ghost",inner_name="land-mine",position=spots[i].p,force=f,expires=false}
-          if g then out.volley=out.volley+1 end
-        end
-        out.kind=target.type
-        out.target={t.x,t.y}
-        return finish()
       end
     end
   end

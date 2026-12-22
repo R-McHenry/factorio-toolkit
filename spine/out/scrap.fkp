@@ -46,65 +46,71 @@ net water
 cover power
 cover stands
 w 0 copper +power/p0 +power/p2
-w 0 copper +power/p0 +power/p12
-w 0 copper +power/p0 +power/p28
-w 0 copper +power/p1 +power/p12
-w 0 copper +power/p1 +power/p21
+w 0 copper +power/p0 +power/p22
+w 0 copper +power/p0 +power/p31
+w 0 copper +power/p1 +power/p10
+w 0 copper +power/p1 +power/p22
 w 0 copper +power/p1 +power/p24
-w 0 copper +power/p2 +power/p3
-w 0 copper +power/p2 +power/p19
-w 0 copper +power/p3 +power/p4
-w 0 copper +power/p4 +power/p13
-w 0 copper +power/p4 +power/p25
-w 0 copper +power/p5 +power/p6
-w 0 copper +power/p5 +power/p15
-w 0 copper +power/p6 +power/p17
+w 0 copper +power/p2 +power/p4
+w 0 copper +power/p3 +power/p15
+w 0 copper +power/p3 +power/p16
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p5 +power/p18
+w 0 copper +power/p5 +power/p28
+w 0 copper +power/p6 +power/p7
 w 0 copper +power/p6 +power/p20
-w 0 copper +power/p7 +power/p29
-w 0 copper +power/p8 +power/p26
-w 0 copper +power/p8 +power/p28
-w 0 copper +power/p9 +power/p17
-w 0 copper +power/p9 +power/p27
-w 0 copper +power/p9 +power/p29
-w 0 copper +power/p10 +power/p24
-w 0 copper +power/p11 +power/p14
-w 0 copper +power/p11 +power/p23
-w 0 copper +power/p11 +power/p27
-w 0 copper +power/p13 +power/p22
-w 0 copper +power/p16 +power/p25
-w 0 copper +power/p18 +power/p19
-w 0 copper +power/p26 +power/p29
-w 0 copper +power/p26 loop/336
+w 0 copper +power/p7 +power/p23
+w 0 copper +power/p7 +power/p25
+w 0 copper +power/p8 +power/p17
+w 0 copper +power/p8 +power/p24
+w 0 copper +power/p9 +power/p31
+w 0 copper +power/p9 +power/p32
+w 0 copper +power/p10 +power/p16
+w 0 copper +power/p11 +power/p31
+w 0 copper +power/p12 +power/p17
+w 0 copper +power/p13 +power/p23
+w 0 copper +power/p13 +power/p30
+w 0 copper +power/p13 +power/p32
+w 0 copper +power/p14 +power/p19
+w 0 copper +power/p14 +power/p27
+w 0 copper +power/p14 +power/p30
+w 0 copper +power/p18 +power/p26
+w 0 copper +power/p21 +power/p28
+w 0 copper +power/p29 +power/p32
+w 0 copper +power/p29 loop/336
 e +power/p0 medium-electric-pole -34,-112 power=0
 e +power/p1 medium-electric-pole -34,-122 power=0
 e +power/p2 medium-electric-pole -34,-104 power=0
-e +power/p3 medium-electric-pole -34,-96 power=0
-e +power/p4 medium-electric-pole -34,-88 power=0
-e +power/p5 medium-electric-pole -68,-91 power=0
-e +power/p6 medium-electric-pole -66,-99 power=0
-e +power/p7 medium-electric-pole -46,-105 power=0
-e +power/p8 medium-electric-pole -46,-114 power=0
-e +power/p9 medium-electric-pole -57,-99 power=0
-e +power/p10 medium-electric-pole -46,-124 power=0
-e +power/p11 medium-electric-pole -51,-85 power=0
-e +power/p12 medium-electric-pole -34,-114 power=0
-e +power/p13 medium-electric-pole -32,-86 power=0
-e +power/p14 medium-electric-pole -59,-82 power=0
-e +power/p15 medium-electric-pole -69,-86 power=0
-e +power/p16 medium-electric-pole -35,-76 power=0
-e +power/p17 medium-electric-pole -60,-99 power=0
-e +power/p18 medium-electric-pole -26,-109 power=0
-e +power/p19 medium-electric-pole -26,-103 power=0
-e +power/p20 medium-electric-pole -69,-101 power=0
-e +power/p21 medium-electric-pole -26,-121 power=0
-e +power/p22 medium-electric-pole -26,-91 power=0
-e +power/p23 medium-electric-pole -51,-76 power=0
-e +power/p24 medium-electric-pole -40,-128 power=0
-e +power/p25 medium-electric-pole -39,-84 power=0
-e +power/p26 medium-electric-pole -54,-111 power=0
-e +power/p27 medium-electric-pole -55,-93 power=0
-e +power/p28 medium-electric-pole -42,-113 power=0
-e +power/p29 medium-electric-pole -54,-107 power=0
+e +power/p3 medium-electric-pole -24,-110 power=0
+e +power/p4 medium-electric-pole -34,-96 power=0
+e +power/p5 medium-electric-pole -34,-88 power=0
+e +power/p6 medium-electric-pole -68,-91 power=0
+e +power/p7 medium-electric-pole -66,-99 power=0
+e +power/p8 medium-electric-pole -40,-132 power=0
+e +power/p9 medium-electric-pole -46,-105 power=0
+e +power/p10 medium-electric-pole -26,-121 power=0
+e +power/p11 medium-electric-pole -45,-114 power=0
+e +power/p12 medium-electric-pole -45,-124 power=0
+e +power/p13 medium-electric-pole -57,-99 power=0
+e +power/p14 medium-electric-pole -51,-85 power=0
+e +power/p15 medium-electric-pole -26,-103 power=0
+e +power/p16 medium-electric-pole -24,-114 power=0
+e +power/p17 medium-electric-pole -45,-129 power=0
+e +power/p18 medium-electric-pole -32,-86 power=0
+e +power/p19 medium-electric-pole -59,-82 power=0
+e +power/p20 medium-electric-pole -69,-86 power=0
+e +power/p21 medium-electric-pole -35,-76 power=0
+e +power/p22 medium-electric-pole -34,-114 power=0
+e +power/p23 medium-electric-pole -60,-99 power=0
+e +power/p24 medium-electric-pole -34,-129 power=0
+e +power/p25 medium-electric-pole -69,-101 power=0
+e +power/p26 medium-electric-pole -26,-91 power=0
+e +power/p27 medium-electric-pole -51,-76 power=0
+e +power/p28 medium-electric-pole -39,-84 power=0
+e +power/p29 medium-electric-pole -54,-111 power=0
+e +power/p30 medium-electric-pole -55,-93 power=0
+e +power/p31 medium-electric-pole -42,-113 power=0
+e +power/p32 medium-electric-pole -54,-107 power=0
 e ice/m/m chemical-plant -62,-78 S recipe=ice-melting
 e loop/1 big-mining-drill -51,-127 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
 e loop/2 recycler -47,-127 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
@@ -477,16 +483,41 @@ e loop/368 accumulator -54,-118
 e loop/369 accumulator -54,-116
 e loop/370 accumulator -54,-114
 e loop/371 accumulator -54,-112
-e loop/372 lightning-rod -54,-125
-e loop/373 lightning-rod -54,-110
-e loop/374 lightning-rod -24,-124
-e loop/375 lightning-rod -24,-112
-e loop/376 lightning-rod -24,-100
-e loop/377 lightning-rod -24,-88
-e loop/378 lightning-rod -72,-99
-e loop/379 lightning-rod -54,-73
-e loop/380 lightning-rod -32,-73
-e loop/381 lightning-rod -66,-114
+e loop/372 accumulator -22,-124
+e loop/373 accumulator -22,-122
+e loop/374 accumulator -22,-117
+e loop/375 accumulator -22,-115
+e loop/376 accumulator -22,-113
+e loop/377 accumulator -22,-111
+e loop/378 accumulator -22,-109
+e loop/379 accumulator -22,-107
+e loop/380 accumulator -22,-105
+e loop/381 accumulator -22,-103
+e loop/382 accumulator -20,-117
+e loop/383 accumulator -20,-115
+e loop/384 accumulator -20,-113
+e loop/385 accumulator -20,-111
+e loop/386 accumulator -20,-109
+e loop/387 accumulator -20,-107
+e loop/388 accumulator -46,-131
+e loop/389 accumulator -44,-132
+e loop/390 accumulator -42,-132
+e loop/391 accumulator -40,-133
+e loop/392 accumulator -38,-133
+e loop/393 accumulator -38,-131
+e loop/394 accumulator -36,-133
+e loop/395 accumulator -36,-131
+e loop/396 accumulator -34,-132
+e loop/397 lightning-rod -54,-125
+e loop/398 lightning-rod -54,-110
+e loop/399 lightning-rod -24,-124
+e loop/400 lightning-rod -24,-112
+e loop/401 lightning-rod -24,-100
+e loop/402 lightning-rod -24,-88
+e loop/403 lightning-rod -72,-99
+e loop/404 lightning-rod -54,-73
+e loop/405 lightning-rod -32,-73
+e loop/406 lightning-rod -66,-114
 e refined/m/m assembling-machine-2 -70,-92 W recipe=refined-concrete
 e s1/b/m/m boiler -65,-100 fuel=solid-fuel
 e s1/e1/m/m steam-engine -65,-104
@@ -513,20 +544,20 @@ e ~water/g4 pipe-to-ground -54,-99 net=water
 e ~water/g5 pipe-to-ground -54,-91 S net=water
 e ~water/g6 pipe-to-ground -67,-106 net=water
 e ~water/g7 pipe-to-ground -67,-101 S net=water
-e ~water/p0 pipe -72,-92 S net=water
-e ~water/p1 pipe -72,-91 S net=water
-e ~water/p2 pipe -72,-90 S net=water
-e ~water/p3 pipe -60,-90 S net=water
-e ~water/p4 pipe -59,-90 S net=water
-e ~water/p5 pipe -59,-79 S net=water
-e ~water/p6 pipe -60,-79 S net=water
-e ~water/p7 pipe -60,-80 S net=water
-e ~water/p8 pipe -61,-80 S net=water
-e ~water/p9 pipe -54,-100 S net=water
-e ~water/p10 pipe -54,-90 S net=water
-e ~water/p11 pipe -55,-90 S net=water
-e ~water/p12 pipe -56,-90 S net=water
-e ~water/p13 pipe -57,-90 S net=water
-e ~water/p14 pipe -58,-90 S net=water
-e ~water/p15 pipe -67,-107 S net=water
-e ~water/p16 pipe -67,-100 S net=water
+e ~water/p0 pipe -72,-92 E net=water
+e ~water/p1 pipe -72,-91 E net=water
+e ~water/p2 pipe -72,-90 E net=water
+e ~water/p3 pipe -60,-90 E net=water
+e ~water/p4 pipe -59,-90 E net=water
+e ~water/p5 pipe -59,-79 E net=water
+e ~water/p6 pipe -60,-79 E net=water
+e ~water/p7 pipe -60,-80 E net=water
+e ~water/p8 pipe -61,-80 E net=water
+e ~water/p9 pipe -54,-100 E net=water
+e ~water/p10 pipe -54,-90 E net=water
+e ~water/p11 pipe -55,-90 E net=water
+e ~water/p12 pipe -56,-90 E net=water
+e ~water/p13 pipe -57,-90 E net=water
+e ~water/p14 pipe -58,-90 E net=water
+e ~water/p15 pipe -67,-107 E net=water
+e ~water/p16 pipe -67,-100 E net=water

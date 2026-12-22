@@ -2,7 +2,7 @@ local PLANET = "gleba"
 local TRIPS = {
   ["1"] = {["assembling-machine-2"] = 1, ["cargo-landing-pad"] = 1, ["construction-robot"] = 100, ["electronic-circuit"] = 6, ["inserter"] = 5, ["landfill"] = 2, ["logistic-robot"] = 60, ["medium-electric-pole"] = 22, ["passive-provider-chest"] = 1, ["requester-chest"] = 4, ["roboport"] = 1, ["rocket"] = 100, ["solar-panel"] = 11, ["steel-plate"] = 20, ["storage-chest"] = 4},
   ["2"] = {["big-electric-pole"] = 4, ["construction-robot"] = 50, ["electronic-circuit"] = 3, ["fast-inserter"] = 1, ["fast-transport-belt"] = 105, ["fast-underground-belt"] = 10, ["inserter"] = 2, ["landfill"] = 1, ["logistic-robot"] = 50, ["medium-electric-pole"] = 15, ["repair-pack"] = 50, ["requester-chest"] = 2, ["roboport"] = 1, ["steel-plate"] = 10},
-  ["3"] = {["assembling-machine-2"] = 3, ["big-electric-pole"] = 3, ["bulk-inserter"] = 5, ["carbon"] = 50, ["electronic-circuit"] = 58, ["fast-inserter"] = 15, ["fast-transport-belt"] = 113, ["heat-exchanger"] = 2, ["heat-pipe"] = 3, ["heating-tower"] = 2, ["inserter"] = 29, ["iron-plate"] = 220, ["landfill"] = 20, ["long-handed-inserter"] = 1, ["medium-electric-pole"] = 22, ["offshore-pump"] = 2, ["passive-provider-chest"] = 6, ["pipe"] = 19, ["pipe-to-ground"] = 12, ["requester-chest"] = 7, ["rocket"] = 200, ["rocket-fuel"] = 10, ["steam-turbine"] = 4, ["steel-plate"] = 10},
+  ["3"] = {["assembling-machine-2"] = 3, ["assembling-machine-3"] = 2, ["big-electric-pole"] = 3, ["bulk-inserter"] = 5, ["burner-inserter"] = 1, ["carbon"] = 50, ["electronic-circuit"] = 48, ["fast-inserter"] = 16, ["fast-transport-belt"] = 113, ["heat-exchanger"] = 2, ["heat-pipe"] = 3, ["heating-tower"] = 2, ["inserter"] = 28, ["iron-plate"] = 180, ["landfill"] = 48, ["long-handed-inserter"] = 1, ["medium-electric-pole"] = 23, ["offshore-pump"] = 2, ["passive-provider-chest"] = 7, ["pipe"] = 19, ["pipe-to-ground"] = 12, ["requester-chest"] = 7, ["rocket"] = 200, ["rocket-fuel"] = 50, ["steam-turbine"] = 4, ["steel-plate"] = 10},
   ["4"] = {["assembling-machine-2"] = 1, ["concrete"] = 1000, ["electric-engine-unit"] = 200, ["fast-inserter"] = 3, ["low-density-structure"] = 100, ["passive-provider-chest"] = 1, ["pipe"] = 100, ["processing-unit"] = 300, ["requester-chest"] = 2, ["rocket-fuel"] = 100, ["steel-plate"] = 1000},
   ["keep"] = {["carbon"] = 50, ["landfill"] = 20, ["low-density-structure"] = 100, ["processing-unit"] = 100, ["rocket"] = 100, ["rocket-fuel"] = 100},
   ["own"] = {["firearm-magazine"] = 700, ["iron-plate"] = 1000, ["repair-pack"] = 20}}
@@ -40,7 +40,10 @@ for item, count in pairs(list) do
   if not (kv.hub and FROM[item] == "aboard") then
     i = i + 1
     local f = {value = {type = "item", name = item, quality = "normal", comparator = "="}, min = count}
-    if kv.hub then f.import_from = FROM[item] or "nauvis" end
+    if kv.hub then      -- left alone, a silo sends an item only when its stock holds a whole rocket of it: the last few of a count never come
+      local whole = math.floor(1e6 / prototypes.item[item].weight)
+      f.import_from, f.minimum_delivery_count = FROM[item] or "nauvis", math.min(count % whole > 0 and count % whole or whole, math.ceil(whole / 2))
+    end
     sec.set_slot(i, f)
   end
 end

@@ -210,10 +210,18 @@ FACTORY = [
 # A short independent wave for each usable product, with its own trigger.
 # Waiting for a particular technology never stalls another branch.
 LATER = [
-    ('Oil, plastic and sulfur', 'done plantIndustry and stands roboport >= 16 and ghosts transport-belt <= 800',
+    ('Oil, plastic and sulfur', 'done plantIndustry and stands roboport >= 13 and ghosts transport-belt <= 980',
      'plantService wellPorts plantOil chemLane gasBridge plastic bluePort'),
+    # The larger lines use opening recipes. Send their support and outputs
+    # together. Only the second robot finisher consumes a later technology.
+    ('Robots and batteries', 'done bluePort and stands roboport >= 14 and ghosts assembling-machine-2 <= 38',
+     'plantCampus goldSupply'),
+    ('Circuit banks', 'done plantOil and stands roboport >= 15 and ghosts transport-belt <= 1100',
+     'westBoards eastBoards resinEast redWorks launchSpine'),
+    ('Red circuit expansion', 'done redWorks and stands roboport >= 18 and ghosts assembling-machine-1 <= 36',
+     'extraRed'),
     ('Boiler field', 'done plantIndustry and stands roboport >= 18 and ghosts pipe <= 160', 'steamWater boilerFuel steamOne steamTwo'),
-    ('Chemical science and labs', 'done plantOil and done westResearch and ghosts assembling-machine-2 <= 26',
+    ('Chemical science and labs', 'done plantOil and done westResearch and done plantCampus and done redWorks and ghosts assembling-machine-2 <= 32',
      'blueBay labLine'),
     ('Brick and stone works', 'done plantIndustry and research advanced-material-processing and stands roboport >= 18 and ghosts transport-belt <= 700',
      'plantBrick plantStone masonPost5'),
@@ -225,20 +233,17 @@ LATER = [
      'basinNorth basinSouth ferrousNorth ferrousCentre ferrousSouth'),
     ('Outer iron and casting', 'done plantHeavy and built highIronReach and built ferrousPort and built frontGap and ghosts transport-belt <= 650',
      'highIronTrunks castHead castWest'),
-    ('Circuit banks', 'done plantOil and stands roboport >= 20 and ghosts transport-belt <= 700 and ghosts assembling-machine-2 <= 30',
-     'westBoards eastBoards resinEast redWorks launchSpine'),
-    ('Robots and batteries', 'done bluePort and research logistic-robotics and ghosts assembling-machine-2 <= 35', 'plantCampus'),
     ('Extended laboratory', 'done blueBay and done plantCampus and flow chemical-science-pack >= 12/min and ghosts transport-belt <= 600',
      'facultyFeed facultyPort pairedPacks faculty'),
     ('Uranium supply', 'done plantOil and research uranium-mining', 'plantNuclear'),
-    ('Processing units', 'done launchSpine and research processing-unit and ghosts assembling-machine-2 <= 40', 'plantAdvanced processors extraRed'),
+    ('Processing units', 'done launchSpine and research processing-unit and ghosts assembling-machine-2 <= 40', 'plantAdvanced processors'),
     ('Mall feeders', 'done launchSpine and research railway and research advanced-material-processing and ghosts transport-belt <= 600 and ghosts underground-belt <= 120',
      'plateFeeds plantMall midFluidHandling'),
     ('Modules', 'done plantAdvanced and research productivity-module', 'productivityBank violetSupply'),
     ('Light structures', 'done plantAdvanced and research low-density-structure', 'structures alloyCopper alloyRoutes alloy'),
     ('Rocket fuel', 'done plantOil and research rocket-fuel', 'propellant'),
     ('Production science', 'done violetSupply and research production-science-pack and research advanced-material-processing-2 and research railway', 'violet'),
-    ('Utility science', 'done structures and done plantCampus and research utility-science-pack', 'goldSupply gold'),
+    ('Utility science', 'done structures and done plantCampus and research utility-science-pack', 'gold'),
     ('Silo and launch supplies', 'done plantMall and done plantAdvanced and research rocket-silo and research concrete',
      'midRocketSilo midStarter midLandingPad midFoundations dockBins plantFlight'),
     ('Orbital construction', 'done plantFlight and research space-platform', 'midSpacePlatform'),
@@ -454,6 +459,12 @@ def check_releases(compiled):
     # Keep distant belt demand off the active queue until the relay chain
     # reaches that section. Building a remote relay still needs a local crew.
     late={k:g for _,g,labels in WAVES for k in labels.split()}
+    for tag in ('plantCampus','goldSupply','redWorks','extraRed'):
+        assert not re.search(r'\bresearch |\b(?:blueBay|plantAdvanced|gold|structures|plantMall)\b',late[tag]),tag
+        assert ready[tag] <= starting | {'advanced-material-processing'},tag
+    assert late['goldSupply']==late['plantCampus']
+    assert all('done '+tag in late['blueBay'] for tag in ('plantCampus','redWorks'))
+    assert 'research processing-unit' in late['processors'] and 'research utility-science-pack' in late['gold']
     assert len(packs['plantHeavy'].entities)==22
     for job,relay in (('eastMillOne','frontFuel'),('metalway','frontFuel'),
                       ('basinNorth','frontPit'),('ferrousCentre','ferrousPort'),
@@ -558,7 +569,10 @@ def check_supply(plan):
     shop = track('machineFeed: paste')
     tie = 'wire @-50,41 small-electric-pole @-52,44 small-electric-pole copper'
     release = 'when (built westMix and made stone-furnace >= 85) or (made transport-belt >= 4774 and made inserter >= 2003) or time >= 105m'
-    for label in ('machineFeed', 'frameIron', 'frameSteel', 'relaySteel'):
+    assert track('relaySteel: paste')[0]=='when done westRow and done westBins'
+    assert track('westPort: paste')[0]=='when done relaySteel and done westLink'
+    assert track('portChips: paste')[:2]==['at 94m','when done starterReach and done redOre']
+    for label in ('machineFeed', 'frameIron', 'frameSteel'):
         order = track(label+': paste')
         assert release in order[:next(i for i,s in enumerate(order) if s.startswith(label+':'))]
     assert [s for s in shop[:shop.index(tie)] if s.startswith('when ')]==[release,'when done copper']

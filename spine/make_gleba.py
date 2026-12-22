@@ -58,11 +58,13 @@ works += [  # the north row: what goes from machine to machine, the loop's side,
     "assembling-machine-2 -66,-285 recipe=biochamber", "inserter -64,-285 E", "inserter -64,-286 W",
     "requester-chest -63,-285 " + ask({"iron-plate": 40, "electronic-circuit": 10, "landfill": 10, "yumako-seed": 4}), "passive-provider-chest -63,-286",
     "assembling-machine-2 -60,-285 recipe=artificial-yumako-soil", "inserter -62,-285 W", "inserter -62,-286 E",
-    "assembling-machine-2 -57,-285 recipe=nutrients-from-spoilage", "inserter -55,-285 E", "requester-chest -54,-285 " + ask({"spoilage": 100}),
+    "assembling-machine-2 -57,-285 recipe=nutrients-from-spoilage", "inserter -55,-285 E", "spoil: requester-chest -54,-285 " + ask({"spoilage": 100}),
     # the yumako tower
     f"agricultural-tower {TOWER[0]},{TOWER[1]}", "fast-inserter -81,-297 W", "inserter -83,-295 S", "requester-chest -83,-294 " + ask({"yumako-seed": 10}),
     # wild fruit the spider picks, for the first seeds: robots bring it to the belt (the jellynut's hand is on its line)
     "inserter -77,-301 N", "requester-chest -77,-302 " + ask({"yumako": 200}),
+    # what rots on the fruit belt goes back into stock, whether the tower is hungry or not: a lane of it lets no fruit through
+    "fast-inserter -59,-305 E" + pick("spoilage"), "passive-provider-chest -60,-305",
     # heat: fruit to the one tower, waste to the other
     "fast-inserter -56,-314 W", "requester-chest -54,-307 " + ask({"rocket-fuel": 10}),
     "heat-pipe -54,-312 N", "heat-pipe -52,-310 N", "heat-pipe -52,-314 N"]
@@ -89,6 +91,7 @@ if __name__ == "__main__":
     ent("gleba_line", line)
     print(f"jellynut: {len(way)} belts, roboport {port}")
     district("gleba_line", src="gleba_line.fk", box=(-70, -305, 0, -238), planet="gleba", before=["gleba_yard"], keep=mine | shore)
-    # the chambers want eggs: they are pasted when the rest stands and the nests are raided
+    # the chambers want eggs: they are pasted when the rest stands and the nests are raided. The first three feed and breed the others, and
+    # the spoilage goes to nutrients only from then on: ten of it make one, which rots in five minutes if nobody eats it
     district("gleba", box=(-86, -316, -35, -283), planet="gleba", before=["gleba_yard", "gleba_line"],
-             later={"gleba_cells": [f"{k}/" for k in ("fiber", "mash", "flux", "jelly", "fuel", "egg1", "food", "egg2", "pack")]})
+             later={"gleba_first": ["flux/", "food/", "egg1/", "hands/spoil"], "gleba_cells": [f"{k}/" for k in ("fiber", "fuel", "egg2", "pack")]})

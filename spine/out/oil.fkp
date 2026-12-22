@@ -5,6 +5,8 @@ inst acid module origin 197,145 rot 0 box -1,-1,1,1
 inst acid/m literal origin 197,145 rot 0
 inst ex1 module origin 187,152 rot 0 box -1,-1,1,1
 inst ex1/m literal origin 187,152 rot 0
+inst ex2 module origin 190,146 rot 0 box -1,-1,1,1
+inst ex2/m literal origin 190,146 rot 0
 inst gas module origin 160,125 rot 0 box -1,-1,1,1
 inst gas/m literal origin 160,125 rot 0
 inst hc module origin 188,137 rot 0 box -1,-1,1,1
@@ -51,6 +53,10 @@ inst r3 module origin 180,112 rot 2 box -2,-2,2,2
 inst r3/m literal origin 180,112 rot 2
 inst r4 module origin 188,112 rot 2 box -2,-2,2,2
 inst r4/m literal origin 188,112 rot 2
+inst rockets module origin 198,158 rot 0 box -1,-1,3,1
+inst rockets/a module origin 198,158 rot 0 box -1,-1,1,1
+inst rockets/a/m literal origin 198,158 rot 0
+inst rockets/h literal origin 198,158 rot 0
 inst su1 module origin 176,152 rot 0 box -1,-1,1,1
 inst su1/m literal origin 176,152 rot 0
 net acid
@@ -70,33 +76,28 @@ net sulfur
 net water
 cover power
 cover stands
-w 0 copper +power/p0 +power/p14
-w 0 copper +power/p1 +power/p6
-w 0 copper +power/p1 +power/p9
-w 0 copper +power/p1 +power/p25
-w 0 copper +power/p2 +power/p13
-w 0 copper +power/p3 +power/p26
-w 0 copper +power/p3 +stands/p152_151
-w 0 copper +power/p4 +power/p10
-w 0 copper +power/p4 +power/p22
-w 0 copper +power/p4 +power/p25
-w 0 copper +power/p5 +power/p17
-w 0 copper +power/p5 +power/p21
+w 0 copper +power/p0 +power/p4
+w 0 copper +power/p0 +power/p7
+w 0 copper +power/p0 +power/p20
+w 0 copper +power/p1 +power/p11
+w 0 copper +power/p1 +power/p21
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p2 +power/p21
+w 0 copper +power/p3 +power/p8
+w 0 copper +power/p4 +power/p11
+w 0 copper +power/p5 +power/p13
+w 0 copper +power/p5 +power/p18
 w 0 copper +power/p6 +power/p20
-w 0 copper +power/p7 +power/p22
-w 0 copper +power/p8 +power/p18
-w 0 copper +power/p8 +power/p19
+w 0 copper +power/p7 +power/p14
+w 0 copper +power/p8 +stands/p152_151
+w 0 copper +power/p9 +power/p16
 w 0 copper +power/p10 +power/p17
-w 0 copper +power/p11 +power/p13
-w 0 copper +power/p11 +power/p21
-w 0 copper +power/p11 +power/p26
-w 0 copper +power/p12 +power/p22
-w 0 copper +power/p14 +power/p20
-w 0 copper +power/p15 +power/p19
-w 0 copper +power/p16 +power/p18
-w 0 copper +power/p16 +power/p23
-w 0 copper +power/p23 +power/p24
-w 0 copper +power/p24 +stands/p152_121
+w 0 copper +power/p12 +power/p18
+w 0 copper +power/p12 +power/p19
+w 0 copper +power/p13 +power/p15
+w 0 copper +power/p16 +power/p17
+w 0 copper +power/p16 +power/p19
+w 0 copper +power/p18 +power/p20
 w 0 copper +stands/p145_116 +stands/p145_118
 w 0 copper +stands/p145_118 +stands/p145_122
 w 0 copper +stands/p145_122 +stands/p145_126
@@ -116,33 +117,28 @@ w 0 copper +stands/p152_139 +stands/p152_145
 w 0 copper +stands/p152_145 +stands/p152_151
 w hw red heavy/m/m hs/p/m
 w lw red light/m/m ls/p/m
-e +power/p0 small-electric-pole 191,155 power=0
-e +power/p1 small-electric-pole 179,151 power=0
-e +power/p2 small-electric-pole 168,154 power=0
-e +power/p3 small-electric-pole 158,152 power=0
-e +power/p4 small-electric-pole 177,140 power=0
-e +power/p5 small-electric-pole 168,140 power=0
-e +power/p6 small-electric-pole 184,152 power=0
-e +power/p7 small-electric-pole 191,140 power=0
-e +power/p8 small-electric-pole 176,116 power=0
-e +power/p9 small-electric-pole 177,154 power=0
-e +power/p10 small-electric-pole 175,133 power=0
-e +power/p11 small-electric-pole 165,149 power=0
+e +power/p0 small-electric-pole 190,149 power=0
+e +power/p1 small-electric-pole 178,151 power=0
+e +power/p2 small-electric-pole 168,152 power=0
+e +power/p3 small-electric-pole 163,154 power=0
+e +power/p4 small-electric-pole 185,149 power=0
+e +power/p5 small-electric-pole 177,140 power=0
+e +power/p6 small-electric-pole 191,140 power=0
+e +power/p7 small-electric-pole 194,154 power=0
+e +power/p8 small-electric-pole 158,152 power=0
+e +power/p9 small-electric-pole 184,116 power=0
+e +power/p10 small-electric-pole 168,116 power=0
+e +power/p11 small-electric-pole 184,152 power=0
 e +power/p12 small-electric-pole 186,133 power=0
-e +power/p13 small-electric-pole 166,154 power=0
-e +power/p14 small-electric-pole 194,150 power=0
-e +power/p15 small-electric-pole 184,116 power=0
-e +power/p16 small-electric-pole 168,116 power=0
-e +power/p17 small-electric-pole 168,134 power=0
-e +power/p18 small-electric-pole 169,114 power=0
-e +power/p19 small-electric-pole 177,114 power=0
-e +power/p20 small-electric-pole 189,148 power=0
-e +power/p21 small-electric-pole 166,147 power=0
-e +power/p22 small-electric-pole 184,138 power=0
-e +power/p23 small-electric-pole 166,123 power=0
-e +power/p24 small-electric-pole 159,121 power=0
-e +power/p25 small-electric-pole 177,144 power=0
-e +power/p26 small-electric-pole 164,148 power=0
+e +power/p13 small-electric-pole 175,133 power=0
+e +power/p14 small-electric-pole 198,156 power=0
+e +power/p15 small-electric-pole 168,134 power=0
+e +power/p16 small-electric-pole 180,122 power=0
+e +power/p17 small-electric-pole 174,118 power=0
+e +power/p18 small-electric-pole 184,138 power=0
+e +power/p19 small-electric-pole 186,126 power=0
+e +power/p20 small-electric-pole 188,142 power=0
+e +power/p21 small-electric-pole 172,147 power=0
 e +stands/p145_116 small-electric-pole 145,116
 e +stands/p145_118 small-electric-pole 145,118
 e +stands/p145_122 small-electric-pole 145,122
@@ -164,12 +160,13 @@ e +stands/p152_151 small-electric-pole 152,151
 e ac1/m/m chemical-plant 182,152 recipe=sulfuric-acid
 e acid/m/m storage-tank 197,145
 e ex1/m/m chemical-plant 187,152 recipe=explosives
+e ex2/m/m chemical-plant 190,146 recipe=explosives
 e gas/m/m storage-tank 160,125
 e hc/m/m chemical-plant 188,137 recipe=heavy-oil-cracking
 e heavy/m/m storage-tank 188,125
 e hs/p/m pump 188,130 S circuit_condition='{"comparator":">","constant":5000,"first_signal":{"name":"heavy-oil","type":"fluid"}}' circuit_enabled=true
 e kept/b/b transport-belt 192,155 S
-e kept/l/h inserter 192,156 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1000,"first_signal":{"name":"explosives","type":"item"}}'
+e kept/l/h inserter 192,156 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2400,"first_signal":{"name":"explosives","type":"item"}}'
 e lc1/m/m chemical-plant 180,137 recipe=light-oil-cracking
 e lc2/m/m chemical-plant 175,137 recipe=light-oil-cracking
 e lc3/m/m chemical-plant 170,137 recipe=light-oil-cracking
@@ -188,6 +185,9 @@ e r1/m/m oil-refinery 164,112 S recipe=advanced-oil-processing
 e r2/m/m oil-refinery 172,112 S recipe=advanced-oil-processing
 e r3/m/m oil-refinery 180,112 S recipe=advanced-oil-processing
 e r4/m/m oil-refinery 188,112 S recipe=advanced-oil-processing
+e rockets/a/m/m assembling-machine-2 198,158 recipe=rocket
+e rockets/h/2 passive-provider-chest 201,158
+e rockets/h/out inserter 200,158 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"rocket","type":"item"}}'
 e su1/m/m chemical-plant 176,152 recipe=sulfur
 e ~acid/g0 pipe-to-ground 194,144 E net=acid
 e ~acid/g1 pipe-to-ground 184,144 W net=acid
@@ -203,39 +203,65 @@ e ~acid/p6 pipe 202,146 S net=acid
 e ~acid/p7 pipe 201,146 S net=acid
 e ~acid/p8 pipe 200,146 S net=acid
 e ~acid/p9 pipe 199,146 S net=acid
-e ~boom/b0 transport-belt 190,153 S net=boom
-e ~boom/b1 transport-belt 190,154 E net=boom
+e ~boom/b0 transport-belt 191,151 S net=boom
+e ~boom/b1 transport-belt 191,152 S net=boom
 e ~boom/b2 transport-belt 191,154 E net=boom
 e ~boom/b3 transport-belt 192,154 S net=boom
-e ~boom/i0 long-handed-inserter 192,153 W net=boom
-e ~boom/i1 fast-inserter 189,153 W net=boom
-e ~coal/b0 transport-belt 159,157 net=coal host=sulfur
-e ~coal/b1 transport-belt 159,156 E net=coal host=sulfur
-e ~coal/b2 transport-belt 160,156 E net=coal host=sulfur
-e ~coal/b3 transport-belt 161,156 E net=coal host=sulfur
-e ~coal/b4 transport-belt 162,156 E net=coal host=sulfur
-e ~coal/b5 transport-belt 163,156 E net=coal host=sulfur
-e ~coal/b6 transport-belt 164,156 E net=coal host=sulfur
-e ~coal/b7 transport-belt 165,156 E net=coal host=sulfur
-e ~coal/b8 transport-belt 166,156 E net=coal host=sulfur
-e ~coal/b9 transport-belt 167,156 E net=coal host=sulfur
-e ~coal/b10 transport-belt 168,156 E net=coal host=sulfur
-e ~coal/b11 transport-belt 169,156 E net=coal host=sulfur
-e ~coal/b12 transport-belt 170,156 E net=coal host=sulfur
-e ~coal/b13 transport-belt 171,156 E net=coal host=sulfur
-e ~coal/b14 transport-belt 172,156 E net=coal host=sulfur
-e ~coal/b15 transport-belt 173,156 E net=coal host=sulfur
-e ~coal/b16 transport-belt 174,156 E net=coal host=sulfur
-e ~coal/b17 transport-belt 175,156 E net=coal host=sulfur
-e ~coal/b18 transport-belt 176,156 E net=coal host=sulfur
-e ~coal/b19 transport-belt 177,156 S net=coal host=sulfur
-e ~coal/b20 transport-belt 177,157 S net=coal host=sulfur
-e ~coal/b21 transport-belt 177,158 S net=coal host=sulfur
-e ~coal/i0 long-handed-inserter 159,154 S net=coal host=sulfur
-e ~coal/i1 long-handed-inserter 164,154 S net=coal host=sulfur
-e ~coal/i2 long-handed-inserter 169,154 S net=coal host=sulfur
-e ~coal/u0 underground-belt 153,157 E net=coal ug=in host=sulfur
-e ~coal/u1 underground-belt 158,157 E net=coal ug=out host=sulfur
+e ~boom/b4 transport-belt 190,154 S net=boom
+e ~boom/b5 transport-belt 190,155 E net=boom
+e ~boom/b6 transport-belt 197,155 E net=boom
+e ~boom/i0 fast-inserter 192,151 W net=boom
+e ~boom/i1 fast-inserter 197,156 net=boom
+e ~boom/i2 long-handed-inserter 191,149 net=boom
+e ~boom/i3 long-handed-inserter 189,151 W net=boom
+e ~boom/s0 splitter 190,153 S net=boom
+e ~boom/u0 underground-belt 191,155 E net=boom ug=in
+e ~boom/u1 underground-belt 196,155 E net=boom ug=out
+e ~coal/b0 transport-belt 153,157 E net=coal
+e ~coal/b1 transport-belt 154,157 E net=coal
+e ~coal/b2 transport-belt 155,157 E net=coal
+e ~coal/b3 transport-belt 156,157 E net=coal
+e ~coal/b4 transport-belt 157,157 E net=coal
+e ~coal/b5 transport-belt 158,157 E net=coal
+e ~coal/b6 transport-belt 159,157 net=coal
+e ~coal/b7 transport-belt 159,156 E net=coal
+e ~coal/b8 transport-belt 160,156 E net=coal
+e ~coal/b9 transport-belt 161,156 E net=coal
+e ~coal/b10 transport-belt 162,156 E net=coal
+e ~coal/b11 transport-belt 163,156 E net=coal
+e ~coal/b12 transport-belt 164,156 E net=coal
+e ~coal/b13 transport-belt 165,156 E net=coal
+e ~coal/b14 transport-belt 166,156 E net=coal
+e ~coal/b15 transport-belt 167,156 E net=coal
+e ~coal/b16 transport-belt 168,156 E net=coal
+e ~coal/b17 transport-belt 169,156 E net=coal
+e ~coal/b18 transport-belt 170,156 E net=coal
+e ~coal/b19 transport-belt 171,156 E net=coal
+e ~coal/b20 transport-belt 172,156 E net=coal
+e ~coal/b21 transport-belt 173,156 E net=coal
+e ~coal/b22 transport-belt 174,156 E net=coal
+e ~coal/b23 transport-belt 175,156 E net=coal
+e ~coal/b24 transport-belt 176,156 E net=coal
+e ~coal/b25 transport-belt 177,156 E net=coal
+e ~coal/b26 transport-belt 178,156 E net=coal
+e ~coal/b27 transport-belt 179,156 E net=coal
+e ~coal/b28 transport-belt 180,156 E net=coal
+e ~coal/b29 transport-belt 181,156 E net=coal
+e ~coal/b30 transport-belt 182,156 E net=coal
+e ~coal/b31 transport-belt 183,156 E net=coal
+e ~coal/b32 transport-belt 184,156 E net=coal
+e ~coal/b33 transport-belt 185,156 E net=coal
+e ~coal/b34 transport-belt 186,156 E net=coal
+e ~coal/b35 transport-belt 187,156 E net=coal
+e ~coal/b36 transport-belt 188,156 E net=coal
+e ~coal/b37 transport-belt 189,156 net=coal
+e ~coal/i0 long-handed-inserter 159,154 S net=coal
+e ~coal/i1 long-handed-inserter 164,154 S net=coal
+e ~coal/i2 long-handed-inserter 169,154 S net=coal
+e ~coal/i3 long-handed-inserter 186,154 S net=coal
+e ~coal/i4 long-handed-inserter 189,148 S net=coal
+e ~coal/u0 underground-belt 189,155 net=coal ug=in
+e ~coal/u1 underground-belt 189,150 net=coal ug=out
 e ~crude/g0 pipe-to-ground 180,108 W net=crude
 e ~crude/g1 pipe-to-ground 186,108 E net=crude
 e ~crude/g2 pipe-to-ground 172,108 W net=crude
@@ -273,8 +299,8 @@ e ~gas/g8 pipe-to-ground 160,150 W net=gas
 e ~gas/g9 pipe-to-ground 163,150 E net=gas
 e ~gas/g10 pipe-to-ground 168,150 E net=gas
 e ~gas/g11 pipe-to-ground 165,150 W net=gas
-e ~gas/g12 pipe-to-ground 176,149 E net=gas
-e ~gas/g13 pipe-to-ground 170,149 W net=gas
+e ~gas/g12 pipe-to-ground 178,149 S net=gas
+e ~gas/g13 pipe-to-ground 178,141 net=gas
 e ~gas/g14 pipe-to-ground 163,127 net=gas
 e ~gas/g15 pipe-to-ground 163,137 S net=gas
 e ~gas/g16 pipe-to-ground 162,116 net=gas
@@ -293,22 +319,23 @@ e ~gas/p4 pipe 164,150 S net=gas
 e ~gas/p5 pipe 159,150 S net=gas
 e ~gas/p6 pipe 169,150 S net=gas
 e ~gas/p7 pipe 177,150 S net=gas
-e ~gas/p8 pipe 177,149 S net=gas
-e ~gas/p9 pipe 169,149 S net=gas
-e ~gas/p10 pipe 162,126 S net=gas
-e ~gas/p11 pipe 163,126 S net=gas
-e ~gas/p12 pipe 163,138 S net=gas
-e ~gas/p13 pipe 163,139 S net=gas
-e ~gas/p14 pipe 162,115 S net=gas
-e ~gas/p15 pipe 170,115 S net=gas
-e ~gas/p16 pipe 170,116 S net=gas
-e ~gas/p17 pipe 160,116 S net=gas
-e ~gas/p18 pipe 160,115 S net=gas
-e ~gas/p19 pipe 161,115 S net=gas
-e ~gas/p20 pipe 178,115 S net=gas
-e ~gas/p21 pipe 178,116 S net=gas
-e ~gas/p22 pipe 186,115 S net=gas
-e ~gas/p23 pipe 186,116 S net=gas
+e ~gas/p8 pipe 178,150 S net=gas
+e ~gas/p9 pipe 178,140 S net=gas
+e ~gas/p10 pipe 179,140 S net=gas
+e ~gas/p11 pipe 162,126 S net=gas
+e ~gas/p12 pipe 163,126 S net=gas
+e ~gas/p13 pipe 163,138 S net=gas
+e ~gas/p14 pipe 163,139 S net=gas
+e ~gas/p15 pipe 162,115 S net=gas
+e ~gas/p16 pipe 170,115 S net=gas
+e ~gas/p17 pipe 170,116 S net=gas
+e ~gas/p18 pipe 160,116 S net=gas
+e ~gas/p19 pipe 160,115 S net=gas
+e ~gas/p20 pipe 161,115 S net=gas
+e ~gas/p21 pipe 178,115 S net=gas
+e ~gas/p22 pipe 178,116 S net=gas
+e ~gas/p23 pipe 186,115 S net=gas
+e ~gas/p24 pipe 186,116 S net=gas
 e ~heavy2/p0 pipe 189,135 S net=heavy2
 e ~heavy2/p1 pipe 189,134 S net=heavy2
 e ~heavy2/p2 pipe 189,133 S net=heavy2
@@ -348,21 +375,39 @@ e ~heavy/p20 pipe 191,126 S net=heavy
 e ~iron/b0 transport-belt 153,158 E net=iron
 e ~iron/b1 transport-belt 154,158 E net=iron
 e ~iron/b2 transport-belt 155,158 E net=iron
-e ~iron/b3 transport-belt 156,158 net=iron
-e ~iron/b4 transport-belt 156,157 net=iron
-e ~iron/b5 transport-belt 156,156 net=iron
-e ~iron/b6 transport-belt 156,155 net=iron
-e ~iron/b7 transport-belt 156,154 net=iron
-e ~iron/b8 transport-belt 156,153 E net=iron
+e ~iron/b3 transport-belt 156,158 E net=iron
+e ~iron/b4 transport-belt 157,158 E net=iron
+e ~iron/b5 transport-belt 158,158 E net=iron
+e ~iron/b6 transport-belt 159,158 E net=iron
+e ~iron/b7 transport-belt 166,158 E net=iron
+e ~iron/b8 transport-belt 167,158 E net=iron
+e ~iron/b9 transport-belt 168,158 E net=iron
+e ~iron/b10 transport-belt 169,158 E net=iron
+e ~iron/b11 transport-belt 170,158 E net=iron
+e ~iron/b12 transport-belt 171,158 E net=iron
+e ~iron/b13 transport-belt 172,158 E net=iron
+e ~iron/b14 transport-belt 173,158 E net=iron
+e ~iron/b15 transport-belt 174,158 E net=iron
+e ~iron/b16 transport-belt 175,158 E net=iron
+e ~iron/b17 transport-belt 177,158 E net=iron
+e ~iron/b18 transport-belt 178,158 net=iron
+e ~iron/b19 transport-belt 183,157 E net=iron
+e ~iron/b20 transport-belt 184,157 E net=iron
+e ~iron/b21 transport-belt 185,157 E net=iron
+e ~iron/b22 transport-belt 186,157 E net=iron
+e ~iron/b23 transport-belt 187,157 E net=iron
+e ~iron/b24 transport-belt 188,157 E net=iron
 e ~iron/i0 long-handed-inserter 180,153 W net=iron
-e ~iron/u0 underground-belt 157,153 E net=iron ug=in
-e ~iron/u1 underground-belt 162,153 E net=iron ug=out
-e ~iron/u2 underground-belt 163,153 E net=iron ug=in
-e ~iron/u3 underground-belt 167,153 E net=iron ug=out
-e ~iron/u4 underground-belt 168,153 E net=iron ug=in
-e ~iron/u5 underground-belt 173,153 E net=iron ug=out
-e ~iron/u6 underground-belt 174,153 E net=iron ug=in
-e ~iron/u7 underground-belt 178,153 E net=iron ug=out
+e ~iron/i1 long-handed-inserter 196,157 W net=iron
+e ~iron/s0 splitter 176,158 E net=iron
+e ~iron/u0 underground-belt 160,158 E net=iron ug=in
+e ~iron/u1 underground-belt 165,158 E net=iron ug=out
+e ~iron/u2 underground-belt 178,157 net=iron ug=in
+e ~iron/u3 underground-belt 178,153 net=iron ug=out
+e ~iron/u4 underground-belt 177,157 E net=iron ug=in
+e ~iron/u5 underground-belt 182,157 E net=iron ug=out
+e ~iron/u6 underground-belt 189,157 E net=iron ug=in
+e ~iron/u7 underground-belt 194,157 E net=iron ug=out
 e ~light2/p0 pipe 176,135 S net=light2
 e ~light2/p1 pipe 176,134 S net=light2
 e ~light2/p2 pipe 176,133 S net=light2
@@ -444,23 +489,22 @@ e ~lube/p5 pipe 202,132 S net=lube
 e ~lube/p6 pipe 201,132 S net=lube
 e ~lube/p7 pipe 200,132 S net=lube
 e ~lube/p8 pipe 199,132 S net=lube
-e ~plastic/b0 transport-belt 162,152 net=plastic
-e ~plastic/b1 transport-belt 156,151 W net=plastic
-e ~plastic/b2 transport-belt 155,151 S net=plastic
-e ~plastic/b3 transport-belt 155,152 S net=plastic
-e ~plastic/b4 transport-belt 155,153 S net=plastic
-e ~plastic/b5 transport-belt 155,154 S net=plastic
-e ~plastic/b6 transport-belt 155,161 W net=plastic
-e ~plastic/b7 transport-belt 154,161 W net=plastic
-e ~plastic/b8 transport-belt 153,161 net=plastic
-e ~plastic/b9 transport-belt 153,160 W net=plastic
-e ~plastic/i0 long-handed-inserter 157,152 E net=plastic
-e ~plastic/i1 fast-inserter 163,151 E net=plastic
-e ~plastic/i2 fast-inserter 168,152 E net=plastic
-e ~plastic/u0 underground-belt 167,152 W net=plastic ug=in
-e ~plastic/u1 underground-belt 163,152 W net=plastic ug=out
-e ~plastic/u2 underground-belt 162,151 W net=plastic ug=in
-e ~plastic/u3 underground-belt 157,151 W net=plastic ug=out
+e ~plastic/b0 transport-belt 162,153 net=plastic
+e ~plastic/b1 transport-belt 156,152 W net=plastic
+e ~plastic/b2 transport-belt 155,152 S net=plastic
+e ~plastic/b3 transport-belt 155,153 S net=plastic
+e ~plastic/b4 transport-belt 155,154 S net=plastic
+e ~plastic/b5 transport-belt 155,161 W net=plastic
+e ~plastic/b6 transport-belt 154,161 W net=plastic
+e ~plastic/b7 transport-belt 153,161 net=plastic
+e ~plastic/b8 transport-belt 153,160 W net=plastic
+e ~plastic/i0 long-handed-inserter 157,153 E net=plastic
+e ~plastic/i1 fast-inserter 163,152 E net=plastic
+e ~plastic/i2 fast-inserter 168,153 E net=plastic
+e ~plastic/u0 underground-belt 167,153 W net=plastic ug=in
+e ~plastic/u1 underground-belt 163,153 W net=plastic ug=out
+e ~plastic/u2 underground-belt 162,152 W net=plastic ug=in
+e ~plastic/u3 underground-belt 157,152 W net=plastic ug=out
 e ~plastic/u4 underground-belt 155,155 S net=plastic ug=in
 e ~plastic/u5 underground-belt 155,160 S net=plastic ug=out
 e ~steel/b0 transport-belt 153,164 E net=steel
@@ -513,48 +557,54 @@ e ~steel/b46 transport-belt 193,158 net=steel
 e ~steel/b47 transport-belt 193,157 net=steel
 e ~steel/b48 transport-belt 193,156 net=steel
 e ~steel/i0 long-handed-inserter 193,154 S net=steel
-e ~sulfur/b0 transport-belt 175,157 S net=sulfur
-e ~sulfur/b1 transport-belt 175,159 W net=sulfur
-e ~sulfur/b2 transport-belt 174,159 W net=sulfur
-e ~sulfur/b3 transport-belt 173,159 W net=sulfur
-e ~sulfur/b4 transport-belt 172,159 W net=sulfur
-e ~sulfur/b5 transport-belt 171,159 W net=sulfur
-e ~sulfur/b6 transport-belt 170,159 W net=sulfur
-e ~sulfur/b7 transport-belt 169,159 W net=sulfur
-e ~sulfur/b8 transport-belt 168,159 W net=sulfur
-e ~sulfur/b9 transport-belt 167,159 W net=sulfur
-e ~sulfur/b10 transport-belt 166,159 W net=sulfur
-e ~sulfur/b11 transport-belt 165,159 W net=sulfur
-e ~sulfur/b12 transport-belt 164,159 W net=sulfur
-e ~sulfur/b13 transport-belt 163,159 W net=sulfur
-e ~sulfur/b14 transport-belt 162,159 W net=sulfur
-e ~sulfur/b15 transport-belt 161,159 W net=sulfur
-e ~sulfur/b16 transport-belt 160,159 W net=sulfur
-e ~sulfur/b17 transport-belt 159,159 W net=sulfur
-e ~sulfur/b18 transport-belt 158,159 W net=sulfur
-e ~sulfur/b19 transport-belt 157,159 W net=sulfur
-e ~sulfur/b20 transport-belt 156,159 W net=sulfur
-e ~sulfur/b21 transport-belt 155,159 W net=sulfur
-e ~sulfur/b22 transport-belt 154,159 W net=sulfur
-e ~sulfur/b23 transport-belt 153,159 W net=sulfur
-e ~sulfur/b24 transport-belt 176,159 E net=sulfur
-e ~sulfur/b25 transport-belt 177,159 E net=coal|sulfur
-e ~sulfur/b26 transport-belt 178,159 E net=coal|sulfur
-e ~sulfur/b27 transport-belt 179,159 E net=coal|sulfur
-e ~sulfur/b28 transport-belt 180,159 E net=coal|sulfur
-e ~sulfur/b29 transport-belt 181,159 E net=coal|sulfur
-e ~sulfur/b30 transport-belt 182,159 E net=coal|sulfur
-e ~sulfur/b31 transport-belt 183,159 E net=coal|sulfur
-e ~sulfur/b32 transport-belt 184,159 E net=coal|sulfur
-e ~sulfur/b33 transport-belt 185,159 E net=coal|sulfur
-e ~sulfur/b34 transport-belt 186,159 net=coal|sulfur
-e ~sulfur/b35 transport-belt 186,158 net=coal|sulfur
-e ~sulfur/b36 transport-belt 186,157 net=coal|sulfur
-e ~sulfur/b37 transport-belt 186,156 net=coal|sulfur
-e ~sulfur/i0 long-handed-inserter 186,154 S net=sulfur+coal
-e ~sulfur/i1 long-handed-inserter 175,155 net=sulfur
-e ~sulfur/i2 long-handed-inserter 179,152 W net=sulfur
-e ~sulfur/s0 splitter 175,158 S net=sulfur
+e ~sulfur/b0 transport-belt 177,147 E net=sulfur
+e ~sulfur/b1 transport-belt 179,147 E net=sulfur
+e ~sulfur/b2 transport-belt 180,147 E net=sulfur
+e ~sulfur/b3 transport-belt 181,147 E net=sulfur
+e ~sulfur/b4 transport-belt 182,147 E net=sulfur
+e ~sulfur/b5 transport-belt 183,147 E net=sulfur
+e ~sulfur/b6 transport-belt 184,147 E net=sulfur
+e ~sulfur/b7 transport-belt 185,147 E net=sulfur
+e ~sulfur/b8 transport-belt 186,147 E net=sulfur
+e ~sulfur/b9 transport-belt 179,148 S net=sulfur
+e ~sulfur/b10 transport-belt 179,149 S net=sulfur
+e ~sulfur/b11 transport-belt 179,150 S net=sulfur
+e ~sulfur/b12 transport-belt 179,151 S net=sulfur
+e ~sulfur/b13 transport-belt 179,158 S net=sulfur
+e ~sulfur/b14 transport-belt 179,159 W net=sulfur
+e ~sulfur/b15 transport-belt 178,159 W net=sulfur
+e ~sulfur/b16 transport-belt 177,159 W net=sulfur
+e ~sulfur/b17 transport-belt 176,159 W net=sulfur
+e ~sulfur/b18 transport-belt 175,159 W net=sulfur
+e ~sulfur/b19 transport-belt 174,159 W net=sulfur
+e ~sulfur/b20 transport-belt 173,159 W net=sulfur
+e ~sulfur/b21 transport-belt 172,159 W net=sulfur
+e ~sulfur/b22 transport-belt 171,159 W net=sulfur
+e ~sulfur/b23 transport-belt 170,159 W net=sulfur
+e ~sulfur/b24 transport-belt 169,159 W net=sulfur
+e ~sulfur/b25 transport-belt 168,159 W net=sulfur
+e ~sulfur/b26 transport-belt 167,159 W net=sulfur
+e ~sulfur/b27 transport-belt 166,159 W net=sulfur
+e ~sulfur/b28 transport-belt 165,159 W net=sulfur
+e ~sulfur/b29 transport-belt 164,159 W net=sulfur
+e ~sulfur/b30 transport-belt 163,159 W net=sulfur
+e ~sulfur/b31 transport-belt 162,159 W net=sulfur
+e ~sulfur/b32 transport-belt 161,159 W net=sulfur
+e ~sulfur/b33 transport-belt 160,159 W net=sulfur
+e ~sulfur/b34 transport-belt 159,159 W net=sulfur
+e ~sulfur/b35 transport-belt 158,159 W net=sulfur
+e ~sulfur/b36 transport-belt 157,159 W net=sulfur
+e ~sulfur/b37 transport-belt 156,159 W net=sulfur
+e ~sulfur/b38 transport-belt 155,159 W net=sulfur
+e ~sulfur/b39 transport-belt 154,159 W net=sulfur
+e ~sulfur/b40 transport-belt 153,159 W net=sulfur
+e ~sulfur/i0 long-handed-inserter 188,147 W net=sulfur
+e ~sulfur/i1 long-handed-inserter 186,149 net=sulfur
+e ~sulfur/i2 long-handed-inserter 177,149 S net=sulfur
+e ~sulfur/i3 long-handed-inserter 179,153 W net=sulfur
+e ~sulfur/s0 splitter 178,148 E net=sulfur
+e ~sulfur/u0 underground-belt 179,152 S net=sulfur ug=in
+e ~sulfur/u1 underground-belt 179,157 S net=sulfur ug=out
 e ~water/g0 pipe-to-ground 166,108 S net=water
 e ~water/g1 pipe-to-ground 166,101 net=water
 e ~water/g2 pipe-to-ground 165,100 E net=water
@@ -574,17 +624,19 @@ e ~water/g15 pipe-to-ground 183,124 net=water
 e ~water/g16 pipe-to-ground 178,137 W net=water
 e ~water/g17 pipe-to-ground 182,137 E net=water
 e ~water/g18 pipe-to-ground 173,136 net=water
-e ~water/g19 pipe-to-ground 173,141 S net=water
-e ~water/g20 pipe-to-ground 177,141 S net=water
+e ~water/g19 pipe-to-ground 173,142 S net=water
+e ~water/g20 pipe-to-ground 177,142 S net=water
 e ~water/g21 pipe-to-ground 177,138 net=water
 e ~water/g22 pipe-to-ground 168,136 net=water
-e ~water/g23 pipe-to-ground 168,141 S net=water
+e ~water/g23 pipe-to-ground 168,142 S net=water
 e ~water/g24 pipe-to-ground 162,136 net=water
-e ~water/g25 pipe-to-ground 162,141 S net=water
-e ~water/g26 pipe-to-ground 174,149 S net=water
-e ~water/g27 pipe-to-ground 174,143 net=water
+e ~water/g25 pipe-to-ground 162,142 S net=water
+e ~water/g26 pipe-to-ground 175,149 S net=water
+e ~water/g27 pipe-to-ground 175,144 net=water
 e ~water/g28 pipe-to-ground 183,148 S net=water
 e ~water/g29 pipe-to-ground 183,138 net=water
+e ~water/g30 pipe-to-ground 188,143 E net=water
+e ~water/g31 pipe-to-ground 178,143 W net=water
 e ~water/p0 pipe 165,109 S net=water
 e ~water/p1 pipe 166,109 S net=water
 e ~water/p2 pipe 166,100 S net=water
@@ -623,34 +675,35 @@ e ~water/p34 pipe 183,137 S net=water
 e ~water/p35 pipe 183,136 S net=water
 e ~water/p36 pipe 174,135 S net=water
 e ~water/p37 pipe 173,135 S net=water
-e ~water/p38 pipe 173,142 S net=water
-e ~water/p39 pipe 174,142 S net=water
-e ~water/p40 pipe 175,142 S net=water
-e ~water/p41 pipe 176,142 S net=water
-e ~water/p42 pipe 177,142 S net=water
+e ~water/p38 pipe 173,143 S net=water
+e ~water/p39 pipe 174,143 S net=water
+e ~water/p40 pipe 175,143 S net=water
+e ~water/p41 pipe 176,143 S net=water
+e ~water/p42 pipe 177,143 S net=water
 e ~water/p43 pipe 169,135 S net=water
 e ~water/p44 pipe 168,135 S net=water
-e ~water/p45 pipe 168,142 S net=water
-e ~water/p46 pipe 169,142 S net=water
-e ~water/p47 pipe 170,142 S net=water
-e ~water/p48 pipe 171,142 S net=water
-e ~water/p49 pipe 172,142 S net=water
+e ~water/p45 pipe 168,143 S net=water
+e ~water/p46 pipe 169,143 S net=water
+e ~water/p47 pipe 170,143 S net=water
+e ~water/p48 pipe 171,143 S net=water
+e ~water/p49 pipe 172,143 S net=water
 e ~water/p50 pipe 164,135 S net=water
 e ~water/p51 pipe 163,135 S net=water
 e ~water/p52 pipe 162,135 S net=water
-e ~water/p53 pipe 162,142 S net=water
-e ~water/p54 pipe 163,142 S net=water
-e ~water/p55 pipe 164,142 S net=water
-e ~water/p56 pipe 165,142 S net=water
-e ~water/p57 pipe 166,142 S net=water
-e ~water/p58 pipe 167,142 S net=water
+e ~water/p53 pipe 162,143 S net=water
+e ~water/p54 pipe 163,143 S net=water
+e ~water/p55 pipe 164,143 S net=water
+e ~water/p56 pipe 165,143 S net=water
+e ~water/p57 pipe 166,143 S net=water
+e ~water/p58 pipe 167,143 S net=water
 e ~water/p59 pipe 175,150 S net=water
-e ~water/p60 pipe 174,150 S net=water
-e ~water/p61 pipe 181,150 S net=water
-e ~water/p62 pipe 181,149 S net=water
-e ~water/p63 pipe 182,149 S net=water
-e ~water/p64 pipe 183,149 S net=water
-e ~water/p65 pipe 186,150 S net=water
-e ~water/p66 pipe 186,149 S net=water
-e ~water/p67 pipe 185,149 S net=water
-e ~water/p68 pipe 184,149 S net=water
+e ~water/p60 pipe 181,150 S net=water
+e ~water/p61 pipe 181,149 S net=water
+e ~water/p62 pipe 182,149 S net=water
+e ~water/p63 pipe 183,149 S net=water
+e ~water/p64 pipe 186,150 S net=water
+e ~water/p65 pipe 185,150 S net=water
+e ~water/p66 pipe 184,150 S net=water
+e ~water/p67 pipe 184,149 S net=water
+e ~water/p68 pipe 189,144 S net=water
+e ~water/p69 pipe 189,143 S net=water

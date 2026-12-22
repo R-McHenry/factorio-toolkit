@@ -155,13 +155,15 @@ inserter -62,-285 W
 inserter -62,-286 E
 assembling-machine-2 -57,-285 recipe=nutrients-from-spoilage
 inserter -55,-285 E
-requester-chest -54,-285 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"spoilage","quality":"normal"}],"index":1}]}'
+spoil: requester-chest -54,-285 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"spoilage","quality":"normal"}],"index":1}]}'
 agricultural-tower -83,-297
 fast-inserter -81,-297 W
 inserter -83,-295 S
 requester-chest -83,-294 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"yumako-seed","quality":"normal"}],"index":1}]}'
 inserter -77,-301 N
 requester-chest -77,-302 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"yumako","quality":"normal"}],"index":1}]}'
+fast-inserter -59,-305 E use_filters=true filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]'
+passive-provider-chest -60,-305
 fast-inserter -56,-314 W
 requester-chest -54,-307 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
 heat-pipe -54,-312 N

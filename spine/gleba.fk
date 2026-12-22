@@ -4,6 +4,7 @@
 # stops at its item's limit, and spoilage and spare seeds leave the loop for a second heating tower.
 import Biochamber, FluidPump, Spark, Tower from "cast.fk"
 import OffshorePump, HeatExchanger, SteamTurbine from "power.fk"
+import Assembler from "machines.fk"
 import Reader, Onto from "sushi.fk"
 
 hands = Literal<file="ents/gleba.ent"> @(0, 0)
@@ -32,11 +33,12 @@ module Spare<makes, stock, over, hand = inserter> box (0, 0) (0, 0) {
   set h: logistic_condition = {first_signal: {type: item, name: $makes}, comparator: "<", constant: $stock}
   port gate: wire h.circuit
 }
-# the north row, west to east: carbon fiber, mash, bioflux, jelly, rocket fuel
+# the north row, west to east: carbon fiber, mash, bioflux, jelly, rocket fuel. The choppers are assemblers, which burn no nutrients: they
+# give seeds and chopped fruit before anything lives here, and the first nutrients of all go to bioflux and to the maker of more
 fiber = Biochamber<recipe=carbon-fiber> @(-78, -297)
-mash = Biochamber<recipe=yumako-processing> @(-74, -297)
+mash = Assembler<entity=assembling-machine-3, recipe=yumako-processing> @(-74, -297)
 flux = Biochamber<recipe=bioflux> @(-70, -297)
-jelly = Biochamber<recipe=jellynut-processing> @(-66, -297)
+jelly = Assembler<entity=assembling-machine-3, recipe=jellynut-processing> @(-66, -297)
 fuel = Biochamber<recipe=rocket-fuel-from-jelly> @(-62, -297)
 
 # inside the loop: eggs, nutrients, eggs, packs
@@ -64,11 +66,12 @@ wire loop red: count.count -> flux_out.gate, food_out.gate, egg1_in.gate, egg2_i
 shore = FluidPump<fluid=water> @(-55, -303, rot 1)
 net water: shore.out -> egg1.in2, egg2.in2, fuel.in2
 
-# 23 MW: two heating towers, an exchanger and two turbines each; rocket fuel starts them
+# 23 MW: two heating towers, an exchanger and two turbines each; rocket fuel starts them, by a hand
+# that needs no power: from cold it takes thirty (a tower and its exchangers hold some 13 MJ a degree)
 hot1 = Tower @(-54, -310)
 hot0 = Tower @(-54, -314)
-spark = Spark<below=530, fuel=[{index: 1, name: rocket-fuel, quality: normal, comparator: "="}]> @(-54, -308, rot 2)
-nuts = Spark<below=650, fuel=[{index: 1, name: jellynut, quality: normal, comparator: "="}, {index: 2, name: spoilage, quality: normal, comparator: "="}], hand=long-handed-inserter> @(-56, -310, rot 3)
+spark = Spark<below=530, fuel=[{index: 1, name: rocket-fuel, quality: normal, comparator: "="}], hand=burner-inserter> @(-54, -308, rot 2)
+nuts = Spark<below=650, fuel=[{index: 1, name: jellynut, quality: normal, comparator: "="}, {index: 2, name: spoilage, quality: normal, comparator: "="}, {index: 3, name: wood, quality: normal, comparator: "="}], hand=long-handed-inserter> @(-56, -310, rot 3)      # the jellynut's tower cuts wild trees too
 wire temp red: hot1.temp -> spark.gate, nuts.gate
 x1 = HeatExchanger @(-51, -310, rot 1)
 x0 = HeatExchanger @(-51, -314, rot 1)

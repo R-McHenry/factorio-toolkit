@@ -1,5 +1,5 @@
 fkp 3 kw_bankfeed
-inst lines module origin 0,0 rot 0 box 106,8,189,58
+inst lines module origin 0,0 rot 0 box 106,7,236,58
 inst lines/belts literal origin 0,0 rot 0
 e lines/belts/1 transport-belt 106,50 E
 e lines/belts/2 transport-belt 107,50 E
@@ -92,78 +92,105 @@ e lines/belts/88 transport-belt 183,8 E
 e lines/belts/89 transport-belt 184,8 E
 e lines/belts/90 transport-belt 185,8 E
 e lines/belts/91 transport-belt 186,8 E
-e lines/belts/92 transport-belt 187,8 E
+e lines/belts/92 splitter 187,8 E
 e lines/belts/93 transport-belt 188,8 E
 e lines/belts/94 transport-belt 189,8 S
-e lines/belts/95 transport-belt 144,58
-e lines/belts/96 underground-belt 144,57 ug=in
-e lines/belts/97 underground-belt 144,52 ug=out
-e lines/belts/98 transport-belt 142,51 W
-e lines/belts/99 transport-belt 143,51 W
-e lines/belts/100 transport-belt 144,51 W
-e lines/belts/101 transport-belt 141,49
-e lines/belts/102 transport-belt 141,50
-e lines/belts/103 transport-belt 141,51
-e lines/belts/104 underground-belt 141,48 ug=in
-e lines/belts/105 underground-belt 141,43 ug=out
-e lines/belts/106 underground-belt 141,42 ug=in
-e lines/belts/107 underground-belt 141,37 ug=out
-e lines/belts/108 underground-belt 141,36 ug=in
-e lines/belts/109 underground-belt 141,31 ug=out
-e lines/belts/110 underground-belt 141,30 ug=in
-e lines/belts/111 underground-belt 141,25 ug=out
-e lines/belts/112 underground-belt 141,24 ug=in
-e lines/belts/113 underground-belt 141,19 ug=out
-e lines/belts/114 underground-belt 141,18 ug=in
-e lines/belts/115 underground-belt 141,13 ug=out
-e lines/belts/116 transport-belt 141,12
-e lines/belts/117 transport-belt 141,11 E
-e lines/belts/118 transport-belt 142,11 E
-e lines/belts/119 transport-belt 143,11 E
-e lines/belts/120 transport-belt 144,11 E
-e lines/belts/121 transport-belt 145,11 E
-e lines/belts/122 transport-belt 146,11 E
-e lines/belts/123 transport-belt 147,11 E
-e lines/belts/124 transport-belt 148,11 E
-e lines/belts/125 transport-belt 149,11 E
-e lines/belts/126 transport-belt 150,11 E
-e lines/belts/127 transport-belt 151,11 E
-e lines/belts/128 splitter 152,12 E
-e lines/belts/129 transport-belt 153,12 S
-e lines/belts/130 transport-belt 153,11 E
-e lines/belts/131 transport-belt 154,11 E
-e lines/belts/132 transport-belt 155,11 E
-e lines/belts/133 transport-belt 156,11 E
-e lines/belts/134 transport-belt 157,11 E
-e lines/belts/135 transport-belt 158,11 E
-e lines/belts/136 transport-belt 159,11 E
-e lines/belts/137 transport-belt 160,11 E
-e lines/belts/138 transport-belt 161,11 E
-e lines/belts/139 transport-belt 162,11 E
-e lines/belts/140 transport-belt 163,11 E
-e lines/belts/141 transport-belt 164,11 E
-e lines/belts/142 transport-belt 165,11 E
-e lines/belts/143 transport-belt 166,11 E
-e lines/belts/144 transport-belt 167,11 E
-e lines/belts/145 transport-belt 168,11 E
-e lines/belts/146 transport-belt 169,11 E
-e lines/belts/147 transport-belt 170,11 E
-e lines/belts/148 transport-belt 171,11 E
-e lines/belts/149 transport-belt 172,11 E
-e lines/belts/150 transport-belt 173,11 E
-e lines/belts/151 transport-belt 174,11 E
-e lines/belts/152 transport-belt 175,11 E
-e lines/belts/153 transport-belt 176,11 E
-e lines/belts/154 transport-belt 177,11 E
-e lines/belts/155 transport-belt 178,11 E
-e lines/belts/156 transport-belt 179,11 E
-e lines/belts/157 transport-belt 180,11 E
-e lines/belts/158 transport-belt 181,11 E
-e lines/belts/159 transport-belt 182,11 E
-e lines/belts/160 transport-belt 183,11 E
-e lines/belts/161 transport-belt 184,11 E
-e lines/belts/162 transport-belt 185,11 E
-e lines/belts/163 transport-belt 186,11 E
-e lines/belts/164 transport-belt 187,11 E
-e lines/belts/165 transport-belt 188,11 S
-e lines/belts/166 transport-belt 188,12 S
+e lines/belts/95 transport-belt 188,7 E
+e lines/belts/96 transport-belt 189,7 E
+e lines/belts/97 underground-belt 190,7 E ug=in
+e lines/belts/98 underground-belt 195,7 E ug=out
+e lines/belts/99 underground-belt 196,7 E ug=in
+e lines/belts/100 underground-belt 201,7 E ug=out
+e lines/belts/101 underground-belt 202,7 E ug=in
+e lines/belts/102 underground-belt 207,7 E ug=out
+e lines/belts/103 underground-belt 208,7 E ug=in
+e lines/belts/104 underground-belt 213,7 E ug=out
+e lines/belts/105 underground-belt 214,7 E ug=in
+e lines/belts/106 underground-belt 219,7 E ug=out
+e lines/belts/107 underground-belt 220,7 E ug=in
+e lines/belts/108 underground-belt 225,7 E ug=out
+e lines/belts/109 underground-belt 226,7 E ug=in
+e lines/belts/110 underground-belt 231,7 E ug=out
+e lines/belts/111 transport-belt 232,7 E
+e lines/belts/112 transport-belt 233,7 E
+e lines/belts/113 transport-belt 234,7 E
+e lines/belts/114 transport-belt 235,7 E
+e lines/belts/115 transport-belt 236,7 S
+e lines/belts/116 underground-belt 236,8 S ug=in
+e lines/belts/117 underground-belt 236,13 S ug=out
+e lines/belts/118 underground-belt 236,14 S ug=in
+e lines/belts/119 underground-belt 236,19 S ug=out
+e lines/belts/120 transport-belt 236,20 S
+e lines/belts/121 transport-belt 236,21 S
+e lines/belts/122 transport-belt 144,58
+e lines/belts/123 underground-belt 144,57 ug=in
+e lines/belts/124 underground-belt 144,52 ug=out
+e lines/belts/125 transport-belt 142,51 W
+e lines/belts/126 transport-belt 143,51 W
+e lines/belts/127 transport-belt 144,51 W
+e lines/belts/128 transport-belt 141,49
+e lines/belts/129 transport-belt 141,50
+e lines/belts/130 transport-belt 141,51
+e lines/belts/131 underground-belt 141,48 ug=in
+e lines/belts/132 underground-belt 141,43 ug=out
+e lines/belts/133 underground-belt 141,42 ug=in
+e lines/belts/134 underground-belt 141,37 ug=out
+e lines/belts/135 underground-belt 141,36 ug=in
+e lines/belts/136 underground-belt 141,31 ug=out
+e lines/belts/137 underground-belt 141,30 ug=in
+e lines/belts/138 underground-belt 141,25 ug=out
+e lines/belts/139 underground-belt 141,24 ug=in
+e lines/belts/140 underground-belt 141,19 ug=out
+e lines/belts/141 underground-belt 141,18 ug=in
+e lines/belts/142 underground-belt 141,13 ug=out
+e lines/belts/143 transport-belt 141,12
+e lines/belts/144 transport-belt 141,11 E
+e lines/belts/145 transport-belt 142,11 E
+e lines/belts/146 transport-belt 143,11 E
+e lines/belts/147 transport-belt 144,11 E
+e lines/belts/148 transport-belt 145,11 E
+e lines/belts/149 transport-belt 146,11 E
+e lines/belts/150 transport-belt 147,11 E
+e lines/belts/151 transport-belt 148,11 E
+e lines/belts/152 transport-belt 149,11 E
+e lines/belts/153 transport-belt 150,11 E
+e lines/belts/154 transport-belt 151,11 E
+e lines/belts/155 splitter 152,12 E
+e lines/belts/156 transport-belt 153,12 S
+e lines/belts/157 transport-belt 153,11 E
+e lines/belts/158 transport-belt 154,11 E
+e lines/belts/159 transport-belt 155,11 E
+e lines/belts/160 transport-belt 156,11 E
+e lines/belts/161 transport-belt 157,11 E
+e lines/belts/162 transport-belt 158,11 E
+e lines/belts/163 transport-belt 159,11 E
+e lines/belts/164 transport-belt 160,11 E
+e lines/belts/165 transport-belt 161,11 E
+e lines/belts/166 transport-belt 162,11 E
+e lines/belts/167 transport-belt 163,11 E
+e lines/belts/168 transport-belt 164,11 E
+e lines/belts/169 transport-belt 165,11 E
+e lines/belts/170 transport-belt 166,11 E
+e lines/belts/171 transport-belt 167,11 E
+e lines/belts/172 transport-belt 168,11 E
+e lines/belts/173 transport-belt 169,11 E
+e lines/belts/174 transport-belt 170,11 E
+e lines/belts/175 transport-belt 171,11 E
+e lines/belts/176 transport-belt 172,11 E
+e lines/belts/177 transport-belt 173,11 E
+e lines/belts/178 transport-belt 174,11 E
+e lines/belts/179 transport-belt 175,11 E
+e lines/belts/180 transport-belt 176,11 E
+e lines/belts/181 transport-belt 177,11 E
+e lines/belts/182 transport-belt 178,11 E
+e lines/belts/183 transport-belt 179,11 E
+e lines/belts/184 transport-belt 180,11 E
+e lines/belts/185 transport-belt 181,11 E
+e lines/belts/186 transport-belt 182,11 E
+e lines/belts/187 transport-belt 183,11 E
+e lines/belts/188 transport-belt 184,11 E
+e lines/belts/189 transport-belt 185,11 E
+e lines/belts/190 transport-belt 186,11 E
+e lines/belts/191 transport-belt 187,11 E
+e lines/belts/192 transport-belt 188,11 S
+e lines/belts/193 transport-belt 188,12 S

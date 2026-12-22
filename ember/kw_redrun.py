@@ -96,7 +96,7 @@ def verify(path):
         points=re.findall(r'carry electronic-circuit 30 in @(\d+),-23 --slot 2',orders)
         assert sorted(map(int,points))==[16,24,28,36,39,47,50,58]
         assert CAT.recipe('advanced-circuit')['ingredients'][2]['name']=='electronic-circuit'
-    gate='  when done machineFeed and ((built machineFeed and built gray) or time >= 105m)\n  portChips:' if orders==SUPPLY else GATE
+    gate='  when done starterReach and done redOre\n  portChips:' if orders==SUPPLY else GATE
     assert text.count(gate)==text.count(NEW_COPPER)==1
     assert text.count('  when done portChips\n  carry iron-plate 72 in @39,-27')==1
     plan=parser.parse(text)

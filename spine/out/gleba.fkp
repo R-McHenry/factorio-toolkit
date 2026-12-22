@@ -74,15 +74,16 @@ net steam1
 net water
 cover power
 cover stands
+w 0 copper +power/p0 +power/p2
 w 0 copper +power/p0 +power/p8
-w 0 copper +power/p0 +power/p10
-w 0 copper +power/p1 +power/p2
 w 0 copper +power/p1 +power/p8
+w 0 copper +power/p1 +power/p10
 w 0 copper +power/p2 +power/p7
 w 0 copper +power/p2 +stands/p-60_-297
 w 0 copper +power/p3 +power/p10
 w 0 copper +power/p4 +stands/p-48_-303
 w 0 copper +power/p5 +power/p7
+w 0 copper +power/p6 +power/p11
 w 0 copper +power/p6 +stands/p-55_-304
 w 0 copper +power/p9 +stands/p-57_-289
 w 0 copper +stands/p-26_-289 +stands/p-48_-303
@@ -112,17 +113,18 @@ w loop red pack_in/l/h seeds1/l/h
 w loop red seeds1/l/h seeds2/l/h
 w temp red hot1/m/m nuts/l/h
 w temp red hot1/m/m spark/l/h
-e +power/p0 medium-electric-pole -77,-293 power=0
-e +power/p1 medium-electric-pole -70,-295 power=0
+e +power/p0 medium-electric-pole -70,-295 power=0
+e +power/p1 medium-electric-pole -77,-293 power=0
 e +power/p2 medium-electric-pole -64,-296 power=0
 e +power/p3 medium-electric-pole -79,-299 power=0
 e +power/p4 medium-electric-pole -47,-312 power=0
 e +power/p5 medium-electric-pole -68,-289 power=0
-e +power/p6 medium-electric-pole -56,-311 power=0
+e +power/p6 medium-electric-pole -59,-307 power=0
 e +power/p7 medium-electric-pole -64,-293 power=0
 e +power/p8 medium-electric-pole -72,-296 power=0
 e +power/p9 medium-electric-pole -57,-288 power=0
-e +power/p10 medium-electric-pole -80,-294 power=0
+e +power/p10 medium-electric-pole -80,-295 power=0
+e +power/p11 medium-electric-pole -58,-312 power=0
 e +stands/p-26_-289 big-electric-pole -26,-289
 e +stands/p-48_-303 big-electric-pole -48,-303
 e +stands/p-55_-304 big-electric-pole -55,-304
@@ -302,28 +304,31 @@ e hands/153 inserter -62,-285 W
 e hands/154 inserter -62,-286 E
 e hands/155 assembling-machine-2 -57,-285 recipe=nutrients-from-spoilage
 e hands/156 inserter -55,-285 E
-e hands/157 requester-chest -54,-285 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"spoilage","quality":"normal"}],"index":1}]}'
 e hands/158 agricultural-tower -83,-297
 e hands/159 fast-inserter -81,-297 W
 e hands/160 inserter -83,-295 S
 e hands/161 requester-chest -83,-294 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"yumako-seed","quality":"normal"}],"index":1}]}'
 e hands/162 inserter -77,-301
 e hands/163 requester-chest -77,-302 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"yumako","quality":"normal"}],"index":1}]}'
-e hands/164 fast-inserter -56,-314 W
-e hands/165 requester-chest -54,-307 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-e hands/166 heat-pipe -54,-312
-e hands/167 heat-pipe -52,-310
-e hands/168 heat-pipe -52,-314
+e hands/164 fast-inserter -59,-305 E filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
+e hands/165 passive-provider-chest -60,-305
+e hands/166 fast-inserter -56,-314 W
+e hands/167 requester-chest -54,-307 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e hands/168 heat-pipe -54,-312
+e hands/169 heat-pipe -52,-310
+e hands/170 heat-pipe -52,-314
 e hot0/m/m heating-tower -54,-314 read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
 e hot1/m/m heating-tower -54,-310 read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
+e jelly/m/m assembling-machine-3 -66,-297 recipe=jellynut-processing
 e lake/m/m offshore-pump -36,-312
-e nuts/l/h long-handed-inserter -56,-310 W circuit_condition='{"comparator":"<","constant":650,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"jellynut","quality":"normal"},{"comparator":"=","index":2,"name":"spoilage","quality":"normal"}]' use_filters=true
+e mash/m/m assembling-machine-3 -74,-297 recipe=yumako-processing
+e nuts/l/h long-handed-inserter -56,-310 W circuit_condition='{"comparator":"<","constant":650,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"jellynut","quality":"normal"},{"comparator":"=","index":2,"name":"spoilage","quality":"normal"},{"comparator":"=","index":3,"name":"wood","quality":"normal"}]' use_filters=true
 e pack_in/l/h fast-inserter -63,-293 circuit_condition='{"comparator":">","constant":3,"first_signal":{"name":"pentapod-egg","type":"item"}}' circuit_enabled=true
 e seeds1/l/h inserter -59,-295 S circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"yumako-seed","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"yumako-seed","quality":"normal"}]' use_filters=true
 e seeds2/l/h inserter -58,-295 S circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"jellynut-seed","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"jellynut-seed","quality":"normal"}]' use_filters=true
 e shore/m/m offshore-pump -55,-303 E
 e soil_in/l/h fast-inserter -60,-287 circuit_condition='{"comparator":">","constant":40,"first_signal":{"name":"nutrients","type":"item"}}' circuit_enabled=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"artificial-yumako-soil","type":"item"}}'
-e spark/l/h inserter -54,-308 S circuit_condition='{"comparator":"<","constant":530,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"rocket-fuel","quality":"normal"}]' use_filters=true
+e spark/l/h burner-inserter -54,-308 S circuit_condition='{"comparator":"<","constant":530,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"rocket-fuel","quality":"normal"}]' use_filters=true
 e t1/m/m steam-turbine -47,-310 E
 e t2/m/m steam-turbine -42,-310 E
 e t3/m/m steam-turbine -47,-314 E

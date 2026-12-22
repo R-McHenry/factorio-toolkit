@@ -1,4 +1,4 @@
-"""`fk sim play PLAN ...` with a lighter look: python lab/run.py PLAN [the words of fk sim play]
+"""`fk sim play PLAN ...` with a lighter look: python lab/run.py PLAN [the words of fk sim play] [--every SECONDS between looks, 10]
 
 A play asks at every look (10 s of the game) whether what it pasted still has ghosts, and reads all that stands in the box round every
 paste not yet known to be built: with ten thousand pieces 3 s to 7 s a read, two or three a look, and the play goes slower than the clock.
@@ -53,4 +53,8 @@ def _look_of(game, play_, row):
 pplay._look_of = _look_of
 if __name__ == "__main__":
     from fk import cli
+    if "--every" in sys.argv:
+        i = sys.argv.index("--every")
+        pplay.play.__kwdefaults__["look"] = 60 * int(sys.argv[i + 1])
+        del sys.argv[i:i + 2]
     sys.exit(cli.main(["sim", "play", *sys.argv[1:]]))

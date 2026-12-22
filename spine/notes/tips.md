@@ -122,3 +122,17 @@
   each line answered (`lab/said.py`) before believing how far it is.
 - A line that everything queues behind must be able to move by itself. Military research at the head of the queue waited for packs, the packs for a
   bus piece, the piece for a port, the port for research further back in the same queue. Each was sensible; together they were a ring.
+- Cut the old belt last. The far mines were to replace the ore line I took out first; with 2,800 other ghosts in front of them the base ran an hour on
+  a tenth of its iron. The new line stands, then the join goes in, then the old one comes out.
+- The swarm wants to grow like everything else: a roboport takes a standing order for robots (`request @X,Y roboport construction-robot=50`), the rib makes
+  them, logistic robots bring them. Forty had built the first five hours, and the backlog was all of the sixth.
+- What a spider can reach from where it waits is a circle of 21 cells. A yard wider than that needs a second stand, or it is never finished and
+  everything behind `when built` waits for good.
+- Look at the ground before giving a building a place that needs it dry, or free of cliffs: an offshore pump beside a cliff nobody can blast yet held up all of
+  Fulgora (`lab/footing.py`, and a look at the tiles).
+- An armed spider is a nest's end: 56 rockets and 12 seconds, where mines take three rounds, thirty robots and luck. It rides empty; the port's
+  robots fill its launchers where it lands.
+- Arm before you wander. The rockets were to be made on Gleba out of plates the ship had not brought; the tour started on the clock anyway.
+- A belt is a store. Twenty cells of belt to the reactor swallowed the twenty fuel cells it was to burn over fifty hours.
+- When a play is slow, measure it: nine tenths of the time went into reading ten thousand pieces that nobody waited for (`lab/run.py`).
+- A bench's yard is stocked for the plan it was made from. Change a trip, and the yard has to be stocked again (`lab/landing.sh` from its dock).

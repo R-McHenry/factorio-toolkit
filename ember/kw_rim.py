@@ -311,7 +311,7 @@ def compile_rim(build=False,plan=None):
             if border:
                 # The reserve buys a full 100-mine offensive even during deployment.
                 stamp('line'+labels[0],guard+' and free land-mine >= '+str(100+len(border))+' and ghosts land-mine <= 30',[(M,q) for q in sorted(border)])
-    lines.append('on perimeter repeat 90s when research land-mine do game --file kw_patrol.lua')
+    lines.append('on perimeter repeat 15s when research land-mine do game --file kw_patrol.lua')
     inside=[(x,y) for x,y,n in nests if contains(x,y)]
     missed=[q for q in inside if not any(dist(q,p)<=7 for p in waves)]
     assert not missed,missed

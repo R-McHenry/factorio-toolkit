@@ -42,7 +42,7 @@ def plan():
         lines.append(']')
     for i,s in enumerate(POSTS):
         track('masonPost'+str(i+1),s,'done masonPost'+str(i) if i else 'done n3')
-    lines.extend(['[','  when built masonPost5 and free land-mine >= 50 and (robots construction idle >= 50 or free land-mine >= 110)',
+    lines.extend(['[','  when built masonPost5 and free land-mine >= 50 and robots construction idle >= 50',
                   '  masonWave: paste kw_masonry_wave.fkp @0,0 ghosts',']'])
     track('masonPit',PIT,'done masonPost5')
     track('masonWest',WEST,'done masonPost5')

@@ -116,3 +116,9 @@ do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the m
   a look interval that a play can name (`play(look=)` has one, the command does not).
 - `game --file X.lua` without a word after it runs with `ARGS` nil, so a script's `ARGS.words[1] or "default"` fails; a word that means nothing cures it.
 - A spidertron cannot ride armed: `board` refuses while its launchers hold anything. (True to its item, only not said in `help`.)
+- A checkpoint's key takes a pasted file's text as it is when the checkpoint is saved, not as it was when it was pasted. Change a `.fkp` while the play still
+  runs, stop, play again: it resumes after the old paste as if it had been the new one (`iron2_lines.fkp`, an hour of game before it showed). Expected: the text it pasted.
+- A roboport or pole that no standing port reaches with power is not told by `--check` nor by the paste ("631 ghosts out of reach" in `alerts` is the first word of
+  it): the pole that was to feed the second far port stood six cells beyond the first one's robots. `lab/reach.py` works it out from the plan.
+- A silo loads what a ship asks only when a whole rocket load of the item is in stock (one foundry of five never comes, and the ship waits for ever); the request slot's custom minimum payload (minimum_delivery_count) sends what there is. fk's platform words and docs say nothing of it.
+- Two layouts compiled one round the other can cut each other's underground pipes: a pipe that goes down in the column under which a standing pair runs takes its partner, and both lines are dead. Neither compile, judge nor paste says so (Fulgora's boilers had no water for six hours). `lab/cut.py` looks for it in all the plan pastes.

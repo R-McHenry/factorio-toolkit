@@ -277,7 +277,7 @@ def supplies(stem,rows,end=None):
            (-8,42):'circuit out',(-8,44):'circuit in',(-8,48):'gears',(-10,46):'arm out'}
     planfile=record(stem,'.plan')
     source=planfile.read_text(encoding='utf8') if planfile.exists() else ''
-    direct=any(stem+'.fkp' in source for stem in ('kw_foundryarms_link','kw_firstshift'))
+    direct=any(stem+'.fkp' in source for stem in ('kw_foundryarms_link','kw_firstshift','kw_firstshift_iron'))
     if direct:
         hands.update({(-9,43):'direct boards',(-10,43):'arm return'})
     start=rows[min(rows)]

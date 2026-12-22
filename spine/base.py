@@ -291,14 +291,14 @@ def part(name, d, lay, paths, near=None, nets=None):
     print(f"  {name}: {w.entities} entities, bill {bill(s)}")
 
 
-def worked_out(least=1500, reach=2):
+def worked_out(least=1500, reach=2, ground=GROUND):
     """An `edit` that leaves out the drills with less than `least` ore under them (5x5 cells)."""
     def edit(d, lay):
         gone = []
         for k, e in lay.entities.items():
             if e.name == "electric-mining-drill":
                 x, y = lay.xy(e)
-                ore = GROUND.resources[dict(e.attrs)["resource"]]
+                ore = ground.resources[dict(e.attrs)["resource"]]
                 if sum(ore.get(c, 0) for c in rect(x - reach, y - reach, x + reach, y + reach)) < least:
                     gone.append(k)
         print(f"  {len(gone)} drills left out: too little ore")

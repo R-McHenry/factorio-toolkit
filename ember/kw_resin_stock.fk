@@ -1,0 +1,7 @@
+module PlasticStock box (0,0) (2,1) {
+  pair = Literal<file="kw_resin_stock.ent"> @(0,0)
+  port west: in plastic-bar @(0,0,n)
+  port east: in plastic-bar @(2,0,n)
+}
+
+stock = PlasticStock @(95,101)

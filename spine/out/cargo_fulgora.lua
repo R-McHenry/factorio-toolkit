@@ -1,8 +1,8 @@
 local PLANET = "fulgora"
 local TRIPS = {
   ["1"] = {["accumulator"] = 54, ["cargo-landing-pad"] = 1, ["construction-robot"] = 100, ["inserter"] = 3, ["lightning-rod"] = 7, ["logistic-robot"] = 60, ["medium-electric-pole"] = 24, ["requester-chest"] = 3, ["roboport"] = 2, ["storage-chest"] = 3, ["substation"] = 2},
-  ["2"] = {["accumulator"] = 40, ["assembling-machine-2"] = 4, ["big-mining-drill"] = 12, ["boiler"] = 4, ["bulk-inserter"] = 22, ["chemical-plant"] = 1, ["concrete"] = 240, ["construction-robot"] = 50, ["fast-inserter"] = 5, ["fast-splitter"] = 1, ["fast-transport-belt"] = 242, ["inserter"] = 12, ["iron-gear-wheel"] = 480, ["lightning-rod"] = 10, ["logistic-robot"] = 50, ["medium-electric-pole"] = 30, ["passive-provider-chest"] = 4, ["pipe"] = 17, ["pipe-to-ground"] = 8, ["processing-unit"] = 72, ["repair-pack"] = 50, ["requester-chest"] = 2, ["roboport"] = 2, ["steam-engine"] = 8, ["steel-plate"] = 240, ["storage-tank"] = 1, ["substation"] = 1},
-  ["3"] = {["assembling-machine-2"] = 1, ["chemical-plant"] = 4, ["fast-inserter"] = 16, ["foundry"] = 1, ["inserter"] = 6, ["long-handed-inserter"] = 7, ["medium-electric-pole"] = 39, ["offshore-pump"] = 1, ["passive-provider-chest"] = 4, ["pipe"] = 120, ["pipe-to-ground"] = 88, ["splitter"] = 1, ["substation"] = 1, ["transport-belt"] = 36, ["underground-belt"] = 10},
+  ["2"] = {["accumulator"] = 65, ["assembling-machine-2"] = 4, ["big-mining-drill"] = 12, ["boiler"] = 4, ["bulk-inserter"] = 22, ["chemical-plant"] = 1, ["concrete"] = 240, ["construction-robot"] = 50, ["fast-inserter"] = 5, ["fast-splitter"] = 1, ["fast-transport-belt"] = 242, ["inserter"] = 12, ["iron-gear-wheel"] = 480, ["lightning-rod"] = 10, ["logistic-robot"] = 50, ["medium-electric-pole"] = 33, ["passive-provider-chest"] = 4, ["pipe"] = 17, ["pipe-to-ground"] = 8, ["processing-unit"] = 72, ["repair-pack"] = 50, ["requester-chest"] = 2, ["roboport"] = 2, ["steam-engine"] = 8, ["steel-plate"] = 240, ["storage-tank"] = 1, ["substation"] = 1},
+  ["3"] = {["assembling-machine-2"] = 1, ["chemical-plant"] = 4, ["fast-inserter"] = 16, ["foundry"] = 1, ["inserter"] = 6, ["long-handed-inserter"] = 7, ["medium-electric-pole"] = 42, ["offshore-pump"] = 1, ["passive-provider-chest"] = 4, ["pipe"] = 98, ["pipe-to-ground"] = 72, ["splitter"] = 1, ["substation"] = 1, ["transport-belt"] = 36, ["underground-belt"] = 10},
   ["4"] = {["assembling-machine-2"] = 1, ["concrete"] = 1000, ["electric-engine-unit"] = 200, ["fast-inserter"] = 3, ["low-density-structure"] = 100, ["passive-provider-chest"] = 1, ["pipe"] = 100, ["processing-unit"] = 300, ["requester-chest"] = 2, ["rocket-fuel"] = 100, ["steel-plate"] = 1000},
   ["keep"] = {["low-density-structure"] = 50, ["processing-unit"] = 50},
   ["own"] = {["firearm-magazine"] = 700, ["iron-plate"] = 1000, ["repair-pack"] = 20}}
@@ -40,7 +40,10 @@ for item, count in pairs(list) do
   if not (kv.hub and FROM[item] == "aboard") then
     i = i + 1
     local f = {value = {type = "item", name = item, quality = "normal", comparator = "="}, min = count}
-    if kv.hub then f.import_from = FROM[item] or "nauvis" end
+    if kv.hub then      -- left alone, a silo sends an item only when its stock holds a whole rocket of it: the last few of a count never come
+      local whole = math.floor(1e6 / prototypes.item[item].weight)
+      f.import_from, f.minimum_delivery_count = FROM[item] or "nauvis", math.min(count % whole > 0 and count % whole or whole, math.ceil(whole / 2))
+    end
     sec.set_slot(i, f)
   end
 end

@@ -98,11 +98,13 @@ net n1/mate0.4
 net n1/mate0.5
 cover power
 cover stands
-w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +stands/p190_149
 w 0 copper +power/p0 +stands/p191_140
-w 0 copper +power/p1 +stands/p191_152
+w 0 copper +stands/p190_149 +stands/p191_152
+w 0 copper +stands/p190_149 +stands/p194_154
 w 0 copper +stands/p191_152 +stands/p194_150
 w 0 copper +stands/p194_150 posts/p/7
+w 0 copper +stands/p194_154 +stands/p198_156
 w 0 copper posts/p/7 posts/p/8
 w 0 copper posts/p/8 posts/p/9
 w 0 copper posts/p/9 posts/p/10
@@ -114,11 +116,13 @@ w 0 copper posts/p/14 posts/p/15
 w 0 copper posts/p/15 posts/p/16
 w 0 copper posts/p/16 posts/p/17
 w 0 copper posts/p/17 posts/p/18
-e +power/p0 medium-electric-pole 186,140 power=0
-e +power/p1 medium-electric-pole 186,147 power=0
+e +power/p0 medium-electric-pole 186,143 power=0
+e +stands/p190_149 small-electric-pole 190,149
 e +stands/p191_140 small-electric-pole 191,140
 e +stands/p191_152 small-electric-pole 191,152
 e +stands/p194_150 small-electric-pole 194,150
+e +stands/p194_154 small-electric-pole 194,154
+e +stands/p198_156 small-electric-pole 198,156
 e e1/0/p/a pipe-to-ground 229,66 W
 e e1/0/p/b pipe-to-ground 239,66 E
 e e1/1/p/a pipe-to-ground 240,66 W

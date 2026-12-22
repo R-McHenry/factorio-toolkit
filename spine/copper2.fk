@@ -1,0 +1,17 @@
+# The far copper patch in the east: four rows of drills, two and two on a belt of their own to the ore trunk (make_copper2.py lays
+# the lines), where each joins a copper column's own ore at a splitter.
+import OreCell from "field.fk"
+r1 = Stack<cell=OreCell, item=copper-ore, n=6> @(559, -135, rot 2)
+r2 = Stack<cell=OreCell, item=copper-ore, n=6> @(559, -142, rot 2)
+r3 = Stack<cell=OreCell, item=copper-ore, n=6> @(559, -149, rot 2)
+r4 = Stack<cell=OreCell, item=copper-ore, n=6> @(559, -156, rot 2)
+port o1: out copper-ore @(516, -135, w)
+port o2: out copper-ore @(516, -142, w)
+port o3: out copper-ore @(516, -149, w)
+port o4: out copper-ore @(516, -156, w)
+net a1: r1[-1].o -> o1
+net a2: r2[-1].o -> o2
+net a3: r3[-1].o -> o3
+net a4: r4[-1].o -> o4
+lines = Literal<file="ents/copper2.ent"> @(0, 0)
+mines = Literal<file="ents/copper2_mines.ent"> @(0, 0)

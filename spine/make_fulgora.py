@@ -3,7 +3,7 @@ from base import *
 from make_lantern import ent
 from make_landfall import ask
 
-BOX = (-73, -131, -24, -72)
+BOX = (-73, -134, -19, -72)
 X, OUT_X, BACK_X = -44, -33, -27                       # the field's belt, the bank's, the way back
 ROWS = range(-127, -101, 5)                             # the drills' rows
 A, B = -98, -81                                        # the belt's rows, out and back
@@ -51,7 +51,12 @@ for y, item, n in ((-91, "processing-unit", 300), (-89, "low-density-structure",
 L.append(f"fast-inserter -62,{B + 1} N")
 L += ["roboport -36,-73", "roboport -70,-103", "substation -60,-116"]
 L += [f"accumulator {x},{y}" for x in range(-64, -53, 2) for y in range(-122, -111, 2) if (x, y) != (-60, -116)]
-L += [f"lightning-rod {x},{y}" for x, y in ((-54, -125), (-54, -110), (-24, -124), (-24, -112), (-24, -100), (-24, -88), (-72, -99), (-54, -73), (-32, -73), (-66, -114))]
+# a battery takes 300 kW, so their number is also how much of a stroke is kept: what room the east and the north shore have
+RODS = [(-24, y) for y in (-124, -112, -100, -88)]
+SHORE = [(-22, -124), (-22, -122), *((-22, y) for y in range(-117, -102, 2)), *((-20, y) for y in range(-117, -106, 2)),
+         (-46, -131), (-44, -132), (-42, -132), (-40, -133), (-38, -133), (-38, -131), (-36, -133), (-36, -131), (-34, -132)]
+L += [f"accumulator {x},{y}" for x, y in SHORE]
+L += [f"lightning-rod {x},{y}" for x, y in ((-54, -125), (-54, -110), *RODS, (-72, -99), (-54, -73), (-32, -73), (-66, -114))]
 ent("scrap", L)
 
 # the works: a machine's own hand takes only what its recipe wants
@@ -72,4 +77,4 @@ if __name__ == "__main__":
     force(research="all")
     works = cells(standing_layout(elaborate(os.path.join(HERE, "fulgora.fk"))))
     district("scrap", box=BOX, planet="fulgora", before=[], keep=works)
-    district("fulgora", box=(-77,) + BOX[1:], planet="fulgora", before=["scrap"])
+    district("fulgora", box=(-77,) + BOX[1:], planet="fulgora", before=["scrap"], keep={(-59, y) for y in (-86, -85, -79, -78)})      # the scrap's water lies under that column: a pipe going down in it cuts the line (lab/cut.py)

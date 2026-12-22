@@ -86,7 +86,7 @@ def plan():
     for post,(_,wait,root,poles) in POSTS.items():
         rows.extend(['[','  when '+wait,f'  front{post}: paste {stamp(post)}.fkp @0,0 ghosts strict',
                      '  wire @%d,%d small-electric-pole @%d,%d small-electric-pole copper'%(*root,*poles[0]),']'])
-    rows.extend(['[','  when built frontTip and free land-mine >= 60 and (robots construction idle >= 50 or free land-mine >= 120)',
+    rows.extend(['[','  when built frontTip and free land-mine >= 60 and robots construction idle >= 50',
                  f'  basinWave: paste {WAVE}.fkp @0,0 ghosts',']'])
     return '\n'.join(rows)
 

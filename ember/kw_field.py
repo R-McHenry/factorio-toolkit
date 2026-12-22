@@ -33,6 +33,29 @@ def compatible(leaves,snapshot,tick,plan=None):
             return False
     return True
 
+def _snapshot(path):
+    """Read the FK metadata first. Leave large event logs on disk for rejected prefixes."""
+    data=bytearray()
+    boundary=b', "record": ['
+    with path.open('rb') as stream:
+        while True:
+            start=max(0,len(data)-len(boundary)+1)
+            part=stream.read(262144)
+            if not part:
+                return json.loads(data)
+            data.extend(part)
+            off=data.find(boundary,start)
+            if off!=-1:
+                # FK writes record as the last top-level member. A quoted
+                # occurrence inside a string is escaped by the JSON encoder.
+                try:
+                    meta=json.loads(data[:off]+b'}')
+                except ValueError:
+                    continue
+                if 'snapshot' in meta and 'key' in meta:
+                    return meta
+
+
 def recent(plan,folder,*,base_dir='.'):
     leaves=[s.place for s in driver.Play(plan,0)._leaves()]
     # Most historical saves in this workspace belong to other starts. Read
@@ -52,15 +75,23 @@ def recent(plan,folder,*,base_dir='.'):
             options.append((tick,start,path))
     for tick,start,path in sorted(options,reverse=True):
         try:
-            with path.open(encoding='utf8') as f:data=json.load(f)
+            data=_snapshot(path)
         except (OSError,ValueError):
             continue
         if not compatible(leaves,data['snapshot'],tick,plan):continue
         entries=[(tuple(e['place']),e['started'] is not None,e['done'] is not None)
                  for e in data['snapshot']]
         if cp._key(plan,entries,base_dir)!=data['key']:continue
-        return cp.Checkpoint(data['save'],data['key'],tick,start,data['snapshot'],
-                             record.from_rows(data['record']))
+        # A matching checkpoint can be replaced by an extending play.
+        # Revalidate all metadata against the exact file supplying its history.
+        try:
+            with path.open(encoding='utf8') as f:full=json.load(f)
+        except (OSError,ValueError):
+            continue
+        if any(full[k]!=data[k] for k in ('key','start','tick','save','snapshot')):continue
+        if (tick,start)!=(full['tick'],full['start']):continue
+        return cp.Checkpoint(full['save'],full['key'],tick,start,full['snapshot'],
+                             record.from_rows(full['record']))
     return None
 
 # 'when built' uses only cell, direction and ghost/deconstruction state.

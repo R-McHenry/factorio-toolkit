@@ -89,9 +89,36 @@ transport-belt 183,8 E
 transport-belt 184,8 E
 transport-belt 185,8 E
 transport-belt 186,8 E
-transport-belt 187,8 E
+splitter 187,8 E
 transport-belt 188,8 E
 transport-belt 189,8 S
+transport-belt 188,7 E
+transport-belt 189,7 E
+underground-belt 190,7 E ug=in
+underground-belt 195,7 E ug=out
+underground-belt 196,7 E ug=in
+underground-belt 201,7 E ug=out
+underground-belt 202,7 E ug=in
+underground-belt 207,7 E ug=out
+underground-belt 208,7 E ug=in
+underground-belt 213,7 E ug=out
+underground-belt 214,7 E ug=in
+underground-belt 219,7 E ug=out
+underground-belt 220,7 E ug=in
+underground-belt 225,7 E ug=out
+underground-belt 226,7 E ug=in
+underground-belt 231,7 E ug=out
+transport-belt 232,7 E
+transport-belt 233,7 E
+transport-belt 234,7 E
+transport-belt 235,7 E
+transport-belt 236,7 S
+underground-belt 236,8 S ug=in
+underground-belt 236,13 S ug=out
+underground-belt 236,14 S ug=in
+underground-belt 236,19 S ug=out
+transport-belt 236,20 S
+transport-belt 236,21 S
 transport-belt 144,58 N
 underground-belt 144,57 N ug=in
 underground-belt 144,52 N ug=out

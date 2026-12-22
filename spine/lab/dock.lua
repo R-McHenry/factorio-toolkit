@@ -29,7 +29,7 @@ local function yard(s, X, Y, mine)          -- mine(name): how many of an item o
   local i = 0
   local function chest() local x, y = -23.5 + i % 8, -5.5 + math.floor(i / 8) return s.find_entity("passive-provider-chest", {X + x, Y + y}) or put("passive-provider-chest", x, y) end
   for name, trip in pairs(TRIPS) do
-    if name:find("%-own$") then trip = name == FIRST .. "-own" and {["firearm-magazine"] = 6000, ["iron-plate"] = 9000, ["repair-pack"] = 100} or {} end
+    if name:find("%-own$") then trip = name == FIRST .. "-own" and {["firearm-magazine"] = 6000, ["iron-plate"] = 30000, ["repair-pack"] = 100} or {} end
     local any = false
     for item, n in pairs(trip) do if FROM[item] == mine then
       n, any = (mine and 4 or 2) * n, true     -- the ship fetches a trip once more while the last of it is being built; a planet goes on making its own
@@ -56,6 +56,10 @@ end
 if #before > 0 then
   local e = game.surfaces.nauvis.find_entities_filtered{type = "spider-vehicle"}[1]
   local p = before[#before]
+  if p == "gleba" then       -- armed there, as the run's is
+    e.get_logistic_point(defines.logistic_member_index.spidertron_requester).trash_not_requested = false
+    local a = e.get_inventory(defines.inventory.spider_ammo) for i = 1, #a do a[i].set_stack{name = "rocket", count = 75} end
+  end
   rcon.print("spider to " .. p .. " " .. tostring(e.teleport({SILO[p][1], SILO[p][2] + 12}, game.planets[p].surface)))
 end
 for _, name in ipairs{"swallow", "martin"} do
