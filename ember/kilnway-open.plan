@@ -19,7 +19,18 @@ from steady50_ninety
   carry construction-robot 16 in @14,4 --name spidertron --inventory spider_trunk
   at 92m40s
   game --file spider.lua state
+  game --file spider.lua go -143,75
+  when arrived kit-spider
+  when done westDig
+  westCrew: game --file spider.lua state
+  at +82s
+  game --file spider.lua go -116,59
+  when arrived kit-spider
+  at +40s
+  game --file spider.lua state
+  read -162,46,-73,92
   game --file spider.lua go 165,-3 282,-53
+  when arrived kit-spider
   when done east2
   at +32s
   game --file spider.lua state
@@ -31,22 +42,14 @@ from steady50_ninety
   game --file spider.lua state
   game --file spider.lua go 260,-43 365,-100 395,-141 536,-140 555,-146 537,-61 486,-46 440,-82 383,-128 359,-93 260,-43 14,4
   at +95s
-  game --file spider.lua go -105,-80 -240,-51 -197,-205 -238,-238 -90,-225 90,-238 260,-235 420,-227 552,-200 560,-20 552,38 446,18 407,97 302,91 235,104 405,229 292,218 112,210 -78,224 -178,218 -160,60 14,4
+  game --file spider.lua go -105,-80 -240,-51 -197,-205 -238,-238 -90,-225 90,-238 260,-235 420,-227 552,-200 560,-20 552,38 446,18 407,97 302,91 235,104 405,229 292,218 112,210 -78,224 -178,218 -160,60 -32,4 14,4
   at +210s
   when arrived kit-spider
   scoutHome: game --file spider.lua state
-  # Return the starter's recovered reactor supplies before loading the ore line.
-  carry storage-chest 1 out @15,3 --name spidertron --inventory spider_trunk
-  carry offshore-pump 1 out @15,3 --name spidertron --inventory spider_trunk
-  carry heat-pipe 6 out @15,3 --name spidertron --inventory spider_trunk
-  carry uranium-fuel-cell 28 out @15,3 --name spidertron --inventory spider_trunk
-  # Approach the loading spot from the west. Collect the ore line in bulk.
-  carry transport-belt 225 in @15,3 --name spidertron --inventory spider_trunk
-  at +45s
-  carry small-electric-pole 45 in @15,3 --name spidertron --inventory spider_trunk
-  at +20s
-  carry splitter 2 in @15,3 --name spidertron --inventory spider_trunk
-  at +105s
+  # Submit distinct trunk slots at the parked vehicle. Robots fill them in parallel.
+  at +4s
+  game --file kw_dock.lua reload
+  at +166s
   game --file spider.lua state
   game --file spider.lua go 165,-3 283,-53
   when arrived kit-spider
@@ -83,12 +86,8 @@ from steady50_ninety
 ]
 # A loaded spider can close the gaps before the fixed eastern chain reaches the mine.
 on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands roboport < 13 and ghosts transport-belt >= 80 and have transport-belt >= 120 do [
-  carry transport-belt 170 in @15,4 --name spidertron --inventory spider_trunk
-  at +90s
-  carry splitter 1 in @15,4 --name spidertron --inventory spider_trunk
-  at +30s
-  carry electric-mining-drill 3 in @15,4 --name spidertron --inventory spider_trunk
-  at +60s
+  game --file kw_dock.lua shuttle
+  at +180s
   game --file spider.lua state
   game --file spider.lua go 165,-3 283,-53
   when arrived kit-spider
@@ -152,8 +151,8 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 # Begin district orders
 # Spider construction on the eastern ore line
 [
-  at 92m55s
-  when arrived kit-spider or time >= 93m30s
+  at 95m50s
+  when arrived kit-spider or time >= 96m30s
   plantEastIron: paste kw_district_eastiron.fkp @0,0 ghosts strict
   east2: paste kw_firstmill_east2.fkp @0,0 ghosts strict
   wire @175,21 small-electric-pole @180,17 small-electric-pole copper
@@ -714,6 +713,9 @@ on earlyRounds repeat 15s when time < 105m and finished @-10,7 >= 1 do carry fir
   stonePress: paste kw_stonepress.fkp @0,0 ghosts strict
   wire @69,4 small-electric-pole @71,2 small-electric-pole copper
 ]
+# The quarry bin is four tiles from the press. Keep feeding the press
+# whenever stone backs up there before the southern belt closes.
+on quarryStock repeat 45s when built stonePress and time < 123m and have stone >= 40 and ghosts stone-furnace >= 8 do carry stone 40 in @70,0
 on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts stone-furnace >= 1 and free stone-furnace < 8 do carry stone-furnace 4 out @70,0
 
 # Separate starter projects
@@ -2738,9 +2740,9 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   wire @-127,54 small-electric-pole @-130,48 small-electric-pole copper
 ]
 [
-  at 94m
-  when done westRoad
+  at 93m05s
   westDig: paste kw_westmill_pit.fkp @0,0 ghosts strict
+  when done westRoad
   wire @-127,54 small-electric-pole @-128,61 small-electric-pole copper
 ]
 [
@@ -3340,8 +3342,9 @@ on frameEngines repeat 60s when time < 108m and made roboport < 2 and have engin
 ]
 # Feed both belt-press rows from eleven drills on the starter patch.
 [
-  at 91m50s
+  at 90m40s
   pressOre: paste kw_pressore.fkp @0,0 ghosts strict
+  when done ridge
   wire @-15,87 small-electric-pole @-16,81 small-electric-pole copper
 ]
 # Keep pit coal at the west arm's pickup. Only clean ore reaches the upper row.
@@ -3352,12 +3355,15 @@ on frameEngines repeat 60s when time < 108m and made roboport < 2 and have engin
   when built pressNorth and built pressSouth
   pressCross: paste kw_pressore_cross.fkp @0,0 ghosts strict
 ]
+# The coal return runs beside both rows. Supply the four original furnaces
+# over the plate belt and three lower furnaces directly from this return.
+[
+  when done beltMill
+  returnFuel: paste kw_firelane.fkp @0,0 ghosts strict
+]
 # Second local ore feed for the starter construction presses.
 [
-  # The six additional belt furnaces draw six long arms.
-  # Let the starter's first circuit and gear transfers stand before that draw.
-  at 92m
-  when built millClear and (built firstShift or time >= 93m)
+  when built millClear
   beltMill: paste kw_beltmill.fkp @0,0 ghosts strict
   wire @3,64 medium-electric-pole @1,70 small-electric-pole copper
   when built beltMill and research fast-inserter
@@ -3868,7 +3874,7 @@ on dispatchArms repeat 10s when time < 130m and finished @-8,46 >= 3 and ghosts 
 # and feed new circuits to its middle input. The existing filtered arm
 # at (30,29) exports all surplus into the shared storage chest.
 [
-  at 100m
+  at 90m18s
   turn @27,29 transport-belt S
   gearTail: decon 28,29,29,29
   when built gearTail
@@ -3980,10 +3986,8 @@ on wingStash repeat 10s when time >= 96m and time < 145m and done hatchJoin and 
   when done caseShop and ghosts storage-chest >= 1
   carry steel-plate 24 in @-4,6
 ]
-on boxShuttle repeat 75s when time >= 106m15s and done caseFeed and done cratePress and ghosts storage-chest >= 1 and have storage-chest < 6 and have steel-chest < 2 and (finished @-23,53 >= 1 or finished @-28,70 >= 1) do [
-  carry steel-chest 3 out @-23,53
-  carry steel-chest 3 out @-28,70
-]
+on boxShuttle repeat 75s when time >= 106m15s and done caseFeed and ghosts storage-chest >= 1 and have storage-chest < 6 and have steel-chest < 2 and finished @-23,53 >= 1 do carry steel-chest 3 out @-23,53
+on crateShuttle repeat 75s when time >= 106m15s and done cratePress and ghosts storage-chest >= 1 and have storage-chest < 6 and have steel-chest < 2 and finished @-28,70 >= 1 do carry steel-chest 3 out @-28,70
 # The machine shop shares its steel belt and return bin with a second blank press.
 # Leave the early port orders alone and shut off at three network blanks.
 [

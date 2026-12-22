@@ -2,7 +2,7 @@
 # and feed new circuits to its middle input. The existing filtered arm
 # at (30,29) exports all surplus into the shared storage chest.
 [
-  at 100m
+  at 90m18s
   turn @27,29 transport-belt S
   gearTail: decon 28,29,29,29
   when built gearTail

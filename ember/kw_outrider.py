@@ -1,4 +1,4 @@
-"""Check the eastern construction route or count what the spider actually built.
+"""Check both mining routes and the starter dock in real construction surveys.
 
     python -B kw_outrider.py [kw_trestle111 ...]
 """
@@ -47,14 +47,38 @@ def orders():
 ]
 # A loaded spider can close the gaps before the fixed eastern chain reaches the mine.
 on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands roboport < 13 and ghosts transport-belt >= 80 and have transport-belt >= 120 do [
-  carry transport-belt 170 in @15,4 --name spidertron --inventory spider_trunk
-  at +90s
-  carry splitter 1 in @15,4 --name spidertron --inventory spider_trunk
-  at +30s
-  carry electric-mining-drill 3 in @15,4 --name spidertron --inventory spider_trunk
-  at +60s
+  game --file kw_dock.lua shuttle
+  at +180s
   game --file spider.lua state
 """+circuit()
+
+
+WEST = ((-143,75,82),(-116,59,40))
+
+
+def west_stops(plan):
+    """Open the western pit with the first load. Survey east after the two stops."""
+    lines=[]
+    for i,(x,y,t) in enumerate(WEST):
+        lines.extend([f'  game --file spider.lua go {x},{y}', '  when arrived kit-spider'])
+        if i==0:
+            lines.extend(['  when done westDig','  westCrew: game --file spider.lua state'])
+        lines.append(f'  at +{t}s')
+    lines.extend(['  game --file spider.lua state','  read -162,46,-73,92',
+                  '  game --file spider.lua go 165,-3 282,-53','  when arrived kit-spider',
+                  '  when done east2'])
+    assert '\n'.join(lines) in plan
+    assert 'at 93m05s\n  westDig: paste kw_westmill_pit.fkp @0,0 ghosts strict\n  when done westRoad\n  wire @-127,54' in plan
+    assert '  at +4s\n  game --file kw_dock.lua reload\n  at +166s' in plan
+    path=[(x,y) for x,y,t in WEST]
+    pit=read_layout('kw_westmill_pit.fkp')
+    assert len(pit.entities)==157
+    def nearest(x,y):
+        return min(max(abs(x-u),abs(y-v)) for u,v in path)
+    gap=max(nearest(*pit.xy(e)) for e in pit.entities.values())
+    assert gap<=18, gap
+    print(f'Both stops cover all 157 western sites, including 20 drills. Furthest site {gap} tiles per axis.')
+    return path
 
 
 def stops(plan):
@@ -64,6 +88,7 @@ def stops(plan):
 
 def audit():
     plan=Path('kilnway-open.plan').read_text()
+    west_stops(plan)
     goals=manifest()
     path=stops(plan)
     def gap(x,y):
@@ -84,7 +109,9 @@ def audit():
 
 
 def inspect(name):
-    jobs=manifest()
+    east=manifest()
+    pit=read_layout('kw_westmill_pit.fkp')
+    west={pit.xy(e):e.name for e in pit.entities.values()}
     print(name,'| drills, belts, splitters, poles | builders in crew, idle')
     with record(name,'.jsonl').open('rb') as stream:
         for line in stream:
@@ -99,10 +126,15 @@ def inspect(name):
                 hold=[state['cargo'].get(k,0) for k in CARGO]
                 fleet=state['robots']
                 print(f"{r['started']/3600:6.2f}",xy,hold,fleet['all'],fleet['available'])
+            elif 'kw_dock.lua' in w:
+                for raw in r['changed'].get('lines',[]):
+                    print('Dock order',raw)
             elif 'spider_trunk' in w:
                 for f in r['changed']['findings']:
                     if not f['warning']: print('Dock:',f['msg'])
             elif r['row']=='view' and 'seen' in r['result']:
+                in_pit=w.startswith('read -162,46,-73,92')
+                jobs=west if in_pit else east
                 live=Counter()
                 total=0
                 for k,v in r['result']['seen'].items():
@@ -111,7 +143,7 @@ def inspect(name):
                     total+=1
                     if v['state']=='standing':live[n.split('#')[0]]+=1
                 if total>=40:
-                    print(f"{r['tick']/3600:6.2f}",'survey',live.total(),'standing of',total,
+                    print(f"{r['tick']/3600:6.2f}",'west' if in_pit else 'east',live.total(),'standing of',total,
                           'visible jobs',dict(live))
 
 

@@ -35,7 +35,7 @@ def check(file, cat, stamp, base):
     text = integrated(orig)
     assert integrated(text) == text
     assert text.count('drillCircuits: paste kw_pitboards.fkp @0,0 ghosts strict') == 1
-    assert 'at 100m\n  turn @27,29 transport-belt S\n  gearTail: decon 28,29,29,29\n  when built gearTail' in text
+    assert 'at 90m18s\n  turn @27,29 transport-belt S\n  gearTail: decon 28,29,29,29\n  when built gearTail' in text
     p = parser.parse(text)
     parser.check(p)
     parser.check_names(p)

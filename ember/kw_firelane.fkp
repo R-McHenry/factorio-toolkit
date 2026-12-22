@@ -1,0 +1,10 @@
+fkp 3 kw_firelane
+inst site module origin 1,67 rot 0 box 0,0,10,3
+inst site/arms literal origin 1,67 rot 0
+e site/arms/1 long-handed-inserter 1,67 S
+e site/arms/2 long-handed-inserter 3,67 S
+e site/arms/3 long-handed-inserter 5,67 S
+e site/arms/4 long-handed-inserter 7,67 S
+e site/arms/5 inserter 3,70
+e site/arms/6 inserter 7,70
+e site/arms/7 inserter 11,70

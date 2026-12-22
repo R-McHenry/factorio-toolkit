@@ -1,0 +1,4 @@
+module ReturnFuel box (0,0) (10,3) {
+  arms = Literal<file="kw_firelane.ent"> @(0,0)
+}
+site = ReturnFuel @(1,67)

@@ -16,8 +16,9 @@ MINE = 'kw_pressore'
 CROSS = 'kw_pressore_cross'
 ORDER = """# Feed both belt-press rows from eleven drills on the starter patch.
 [
-  at 93m30s
+  at 90m40s
   pressOre: paste kw_pressore.fkp @0,0 ghosts strict
+  when done ridge
   wire @-15,87 small-electric-pole @-16,81 small-electric-pole copper
 ]
 # Keep pit coal at the west arm's pickup. Only clean ore reaches the upper row.

@@ -1,0 +1,20 @@
+from steady50_ninety
+[
+  game --file spider.lua requests clear
+  game --file spider.lua go -32,4 14,4
+  when arrived kit-spider
+  at +4s
+  game --file spider.lua state
+  game --file kw_dock.lua reload
+  game --file kw_dock.lua reload
+  at +68s
+  game --file spider.lua state
+  game --file spider.lua go -43,10 14,4
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua state
+  game --file kw_dock.lua shuttle
+  at +45s
+  game --file spider.lua state
+]
+end 94m

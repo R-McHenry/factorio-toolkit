@@ -11,6 +11,9 @@ ORDERS="""[
   stonePress: paste kw_stonepress.fkp @0,0 ghosts strict
   wire @69,4 small-electric-pole @71,2 small-electric-pole copper
 ]
+# The quarry bin is four tiles from the press. Keep feeding the press
+# whenever stone backs up there before the southern belt closes.
+on quarryStock repeat 45s when built stonePress and time < 123m and have stone >= 40 and ghosts stone-furnace >= 8 do carry stone 40 in @70,0
 on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts stone-furnace >= 1 and free stone-furnace < 8 do carry stone-furnace 4 out @70,0"""
 
 def build():

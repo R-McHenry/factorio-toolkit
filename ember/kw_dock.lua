@@ -1,0 +1,99 @@
+-- At the starter dock, put ordinary construction requests on a parked spider.
+-- Like FK carry, only the item request proxy changes. All stacks travel by robot.
+local surface, force = game.surfaces.nauvis, game.forces.player
+local function reply(t) rcon.print(helpers.table_to_json(t)) end
+local spider
+for _,e in pairs(surface.find_entities_filtered{
+  name="spidertron", force=force, position={14,4}, radius=6
+}) do
+  if e.entity_label=="kit-spider" then spider=e break end
+end
+if not spider or spider.autopilot_destination then
+  return reply{waiting="kit-spider at starter dock"}
+end
+local trunk=defines.inventory.spider_trunk
+local inv=spider.get_inventory(trunk)
+local proxy
+for _,p in pairs(surface.find_entities_filtered{
+  type="item-request-proxy",position=spider.position,force=force
+}) do
+  if p.proxy_target==spider then proxy=p break end
+end
+local put=(proxy and proxy.insert_plan) or {}
+local take=(proxy and proxy.removal_plan) or {}
+local busy,pending={},{}
+for _,plans in ipairs{put,take} do
+  for _,plan in pairs(plans) do
+    for _,spot in pairs(plan.items.in_inventory or {}) do
+      if spot.inventory==trunk then
+        busy[spot.stack+1]=true
+        pending[plan.id.name]=true
+      end
+    end
+  end
+end
+local asked, balance={},{}
+local function order(name,goal)
+  local have=inv.get_item_count(name)
+  balance[name]=have
+  if pending[name] then return end
+  -- Positive quantities are loading targets. Negative quantities give back
+  -- up to this many of the recovered supplies to the starter network.
+  local load=goal>0
+  local need=load and math.max(0,goal-have) or math.min(have,-goal)
+  if name=="uranium-fuel-cell" then need=math.min(need,math.max(0,have-2)) end
+  local left=need
+  local spots={}
+  for i=1,#inv do
+    if left<=0 then break end
+    if not busy[i] then
+      local slot=inv[i]
+      local room=0
+      if load then
+        if not slot.valid_for_read and slot.can_set_stack{name=name,count=1} then
+          room=prototypes.item[name].stack_size
+        end
+      elseif slot.valid_for_read and slot.name==name and slot.quality.name=="normal" then
+        room=slot.count
+      end
+      if room>0 then
+        local n=math.min(left,room)
+        spots[#spots+1]={inventory=trunk,stack=i-1,count=n}
+        left=left-n
+        busy[i]=true
+      end
+    end
+  end
+  if #spots==0 then return end
+  local list=load and put or take
+  list[#list+1]={id={name=name,quality="normal"},items={in_inventory=spots}}
+  asked[name]=(need-left)*(load and 1 or -1)
+  pending[name]=true
+end
+if ARGS.words[1]=="reload" then
+  order("storage-chest",-1)
+  order("offshore-pump",-1)
+  order("heat-pipe",-6)
+  order("uranium-fuel-cell",-28)
+  order("transport-belt",225)
+  order("small-electric-pole",45)
+  order("splitter",2)
+  order("electric-mining-drill",5)
+elseif ARGS.words[1]=="shuttle" then
+  order("transport-belt",170)
+  order("splitter",1)
+  order("electric-mining-drill",3)
+else
+  return reply{error="expected reload or shuttle"}
+end
+if next(asked) then
+  if proxy then
+    proxy.insert_plan=put
+    if #take>0 then proxy.removal_plan=take end
+  else
+    proxy=surface.create_entity{name="item-request-proxy",position=spider.position,
+      force=force,target=spider,modules=put,removal_plan=take}
+    if not proxy then return reply{error="no request proxy"} end
+  end
+end
+reply{dock=ARGS.words[1],at=spider.position,asked=asked,aboard=balance}

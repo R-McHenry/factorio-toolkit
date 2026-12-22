@@ -168,7 +168,7 @@ def compile_zones(save=False):
 # the later of its two endpoints, including when a module moves between groups.
 # "made" covers the force's entire history. The starting factory has made
 # 3,574 belts, so the two new runs of 1,650 and 3,000 end at 5,224 and 6,574.
-SCOUT = ('Spider construction on the eastern ore line', 'at 92m55s\n  when arrived kit-spider or time >= 93m30s', 'plantEastIron east2')
+SCOUT = ('Spider construction on the eastern ore line', 'at 95m50s\n  when arrived kit-spider or time >= 96m30s', 'plantEastIron east2')
 FACTORY = [
     ('Construction supplies', 'at 96m\n  when done scoutHome and (built westQuarry or made roboport >= 2 or time >= 112m)', 'plantWorks'),
     ('Eastern iron and bus relay', 'at 99m\n  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or built westBooster or time >= 114m)',
@@ -299,7 +299,7 @@ def check_priority():
     tokens=SCOUT[1].split('when ')[1].split()
     gate,n=parse_cond(tokens)
     assert n==len(tokens)
-    for m,home,ok in [(93,False,False),(93,True,True),(94,False,True)]:
+    for m,home,ok in [(96,False,False),(96,True,True),(97,False,True)]:
         assert holds(gate,Look(tick=m*3600,arrived={'kit-spider':home}))[0]==ok
     for _,spec,_ in FACTORY:
         tokens=spec.split('when ')[1].replace('(', ' ( ').replace(')', ' ) ').split()
@@ -454,7 +454,8 @@ def verify():
         return
     check_priority()
     check_backbone(compiled)
-    assert 'at +210s\n  when arrived kit-spider\n  scoutHome: game --file spider.lua state' in current
+    from kw_outrider import west_stops
+    west_stops(current)
     assert 'when built motors\n  request @-20,-18 requester-chest engine-unit=10 electronic-circuit=18' in current
     check_supply(current)
     check_early_power(current)

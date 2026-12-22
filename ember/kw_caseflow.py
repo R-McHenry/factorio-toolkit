@@ -18,10 +18,8 @@ ORDERS = """# The two belted blank presses can finish before their outlet arms.
   when done caseShop and ghosts storage-chest >= 1
   carry steel-plate 24 in @-4,6
 ]
-on boxShuttle repeat 75s when time >= 106m15s and done caseFeed and done cratePress and ghosts storage-chest >= 1 and have storage-chest < 6 and have steel-chest < 2 and (finished @-23,53 >= 1 or finished @-28,70 >= 1) do [
-  carry steel-chest 3 out @-23,53
-  carry steel-chest 3 out @-28,70
-]
+on boxShuttle repeat 75s when time >= 106m15s and done caseFeed and ghosts storage-chest >= 1 and have storage-chest < 6 and have steel-chest < 2 and finished @-23,53 >= 1 do carry steel-chest 3 out @-23,53
+on crateShuttle repeat 75s when time >= 106m15s and done cratePress and ghosts storage-chest >= 1 and have storage-chest < 6 and have steel-chest < 2 and finished @-28,70 >= 1 do carry steel-chest 3 out @-28,70
 # The machine shop shares its steel belt and return bin with a second blank press.
 # Leave the early port orders alone and shut off at three network blanks.
 [
@@ -96,8 +94,10 @@ def check(file, cat, base, tap):
     assert cells[-4,2][0] == 'assembling-machine-1'
     assert cells[-28,70][2]['recipe']=='steel-chest'
     assert 'steel-chest=2' in text
-    assert 'on boxShuttle' in text
-    assert 'made roboport' not in next(line for line in text.splitlines() if line.startswith('on boxShuttle '))
+    for name,pt in [('boxShuttle','-23,53'),('crateShuttle','-28,70')]:
+        order=next(line for line in text.splitlines() if line.startswith('on '+name+' '))
+        assert 'made roboport' not in order
+        assert order.endswith(f'and finished @{pt} >= 1 do carry steel-chest 3 out @{pt}')
     assert cat.recipe('storage-chest')['ingredients'][2]['name'] == 'steel-chest'
     assert 'recipe @-4,2 assembling-machine-1 storage-chest' in text
     print(file, 'checked western supply, cap and bin, starter press and final chest slot.')

@@ -326,6 +326,9 @@ on earlyRounds repeat 15s when time < 105m and finished @-10,7 >= 1 do carry fir
   stonePress: paste kw_stonepress.fkp @0,0 ghosts strict
   wire @69,4 small-electric-pole @71,2 small-electric-pole copper
 ]
+# The quarry bin is four tiles from the press. Keep feeding the press
+# whenever stone backs up there before the southern belt closes.
+on quarryStock repeat 45s when built stonePress and time < 123m and have stone >= 40 and ghosts stone-furnace >= 8 do carry stone 40 in @70,0
 on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts stone-furnace >= 1 and free stone-furnace < 8 do carry stone-furnace 4 out @70,0
 
 # Separate starter projects
@@ -4157,8 +4160,9 @@ on frameEngines repeat 60s when time < 112m and made roboport < 5 and have engin
 ]
 # Feed both belt-press rows from eleven drills on the starter patch.
 [
-  at 93m30s
+  at 90m40s
   pressOre: paste kw_pressore.fkp @0,0 ghosts strict
+  when done ridge
   wire @-15,87 small-electric-pole @-16,81 small-electric-pole copper
 ]
 # Keep pit coal at the west arm's pickup. Only clean ore reaches the upper row.
@@ -4168,6 +4172,12 @@ on frameEngines repeat 60s when time < 112m and made roboport < 5 and have engin
   pressSouth: decon -1,70,-1,70
   when built pressNorth and built pressSouth
   pressCross: paste kw_pressore_cross.fkp @0,0 ghosts strict
+]
+# The coal return runs beside both rows. Supply the four original furnaces
+# over the plate belt and three lower furnaces directly from this return.
+[
+  when done beltMill
+  returnFuel: paste kw_firelane.fkp @0,0 ghosts strict
 ]
 # Second local ore feed for the starter construction presses.
 [
@@ -4682,7 +4692,7 @@ on dispatchPort repeat 45s when time < 125m and made roboport >= 1 and made robo
 # and feed new circuits to its middle input. The existing filtered arm
 # at (30,29) exports all surplus into the shared storage chest.
 [
-  at 100m
+  at 90m18s
   turn @27,29 transport-belt S
   gearTail: decon 28,29,29,29
   when built gearTail
@@ -4794,10 +4804,8 @@ on wingStash repeat 10s when time >= 96m and time < 145m and done hatchJoin and 
   when done caseShop and ghosts storage-chest >= 1
   carry steel-plate 24 in @-4,6
 ]
-on boxShuttle repeat 75s when time >= 106m15s and done caseFeed and done cratePress and ghosts storage-chest >= 1 and have storage-chest < 6 and have steel-chest < 2 and (finished @-23,53 >= 1 or finished @-28,70 >= 1) do [
-  carry steel-chest 3 out @-23,53
-  carry steel-chest 3 out @-28,70
-]
+on boxShuttle repeat 75s when time >= 106m15s and done caseFeed and ghosts storage-chest >= 1 and have storage-chest < 6 and have steel-chest < 2 and finished @-23,53 >= 1 do carry steel-chest 3 out @-23,53
+on crateShuttle repeat 75s when time >= 106m15s and done cratePress and ghosts storage-chest >= 1 and have storage-chest < 6 and have steel-chest < 2 and finished @-28,70 >= 1 do carry steel-chest 3 out @-28,70
 # The machine shop shares its steel belt and return bin with a second blank press.
 # Leave the early port orders alone and shut off at three network blanks.
 [
