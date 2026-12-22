@@ -20,7 +20,7 @@ ZONES={
     'eastIron': 'entry spur east1 east2 east3 oreReach eastOre oreline balanced',
     'service': 'minePort steelPort shore halfway wellPorts bluePort',
     'copper': 'n1 n2 n3 northpit',
-    'industry': 'circuitBay circuits engineBay oilBay extension refineryshop motorsLine greenReturn motorReturn moreBoards eastBus bayPower blueBay chemLane gasBridge plastic',
+    'industry': 'circuitBay circuits engineBay oilBay extension refineryshop tubePlates motorsLine greenReturn motorReturn moreBoards eastBus bayPower blueBay chemLane gasBridge plastic',
     'oil': 'header wells distill dockRefining',
     'bulk': 'backhaul localSteel extraCu extraCopperMill moreOre secondMill secondOre westBoards eastBoards resinEast launchSpine redWorks plateFeeds yard',
     'mall': 'midHall midAdvancedMaterialProcessing2 midAdvancedMaterialProcessing midAutomation2 midBase midConstructionRobotics midEffectTransmission midElectricEnergyAccumulators midElectricEnergyDistribution1 midElectricEnergyDistribution2 midFluidHandling midGunTurret midLamp midLogisticRobotics midLogisticSystem midNuclearPower midRadar midRepairPack midRocketSilo midStarter midLandingPad midFoundations midSolarEnergy midSpacePlatformThruster midSpacePlatform midSteamPower midSteelProcessing midUraniumProcessing',
@@ -215,7 +215,7 @@ FACTORY = [
     ('Northern copper and smelting', 'when done secondMill and stands roboport >= 13 and research advanced-material-processing and ghosts transport-belt <= 950',
      'plantCopper northClaim extraCu extraCopperMill'),
     ('Green circuits, engines and oil equipment', 'when done plantCopper and made assembling-machine-2 >= 50 and ghosts assembling-machine-1 <= 18 and ghosts transport-belt <= 850',
-     'plantIndustry refineryshop motorsLine motorReturn shopPort'),
+     'plantIndustry refineryshop tubePlates motorsLine motorReturn shopPort'),
 ]
 # A short independent wave for each usable product, with its own trigger.
 # Waiting for a particular technology never stalls another branch.

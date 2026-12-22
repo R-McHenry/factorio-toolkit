@@ -240,6 +240,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   when done plantCopper and made assembling-machine-2 >= 50 and ghosts assembling-machine-1 <= 18 and ghosts transport-belt <= 850
   plantIndustry: paste kw_supply_industry.fkp @0,0 ghosts strict
   refineryshop: paste kw_stores_oil.fkp @0,0 ghosts strict
+  tubePlates: paste kw_pipe_iron.fkp @179,82 ghosts strict
   motorsLine: paste sb_engines.fkp @0,0 ghosts strict
   motorReturn: paste sb_motor_return.fkp @0,0 ghosts strict
   shopPort: paste kw_port.fkp @88,97 ghosts strict

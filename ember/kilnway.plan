@@ -1366,6 +1366,7 @@ on southIron7 repeat 240s when time >= 118m and time < 145m and finished @7,72 >
 [
   when done oilBay and done south
   refineryshop: paste kw_stores_oil.fkp @0,0 ghosts strict
+  tubePlates: paste kw_pipe_iron.fkp @179,82 ghosts strict
   wire @187,67 small-electric-pole @187,70 small-electric-pole copper
 ]
 [
