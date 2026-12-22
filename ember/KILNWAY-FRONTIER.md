@@ -6,6 +6,39 @@
 
 The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 178 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin. The fourth opens the workshop at (127,88). The next three extend the network along the ore line at (148,40), (198,3) and (248,−23).
 
+### Opening orders and the first industrial build
+
+In `kw_orefront145`, 44 missing AM1s held back all 28 AM2s for circuits, oil equipment and engines. Eight AM2s were available and none were waiting to be installed. [The district compiler](kw_districts.py) now checks that this order uses 28 AM2s and zero AM1s. It admits the order with ten AM2s pending, leaving the 38-machine limit for the robot workshop intact. The 24-machine red expansion and uranium service use the actual belt backlog and the 18-port reach requirement.
+
+The same survey had two of six arms in [the military transfers](kw_mineunlock_direct.fk). The iron tap for magazines and the piercing-round transfer stood. FK found gaps in the grenade iron supply and the magazine, wall and grenade transfers. The output chest and one iron pickup on the supply run were missing too. The live orders put these transfers at 1h30m50s after the western press. If pack flow slows below three per minute the swarm can carry finished ingredients from shop outputs into the matching recipe slots. The [recipe check](kw_mineunlock.py) verifies the slots and the 25 steel, 50 copper, 450 iron, 500 coal and 500 brick needed for 100 packs.
+
+The [western shop](kw_armshop.fk) combines five separately issued orders using nine FK nets. In a four-minute supplied game test, copper and iron plates were the only ingredients loaded. The press made 204 inserters. The chest received 200, including 155 during the last three minutes. The campaign also has to build, power and supply each pickup.
+
+The `kw_armrush110` campaign installed the shared chest and both long arms at (−10,43) and (−9,43) by 1h35m55s. Iron filled both lanes at x = −3, but the three long pickups were still ghosts ten minutes later. At 1h50 the game had accepted all 3,884 new sites, confirmed 2,251 and recorded no placement or wiring findings. Relative to `kw_orefront145` at the same tick, belt production rose from 1,558 to 1,686, drills from 21 to 42 and AM2s from 20 to 27. Inserters fell from 223 to 150, with only eight new green packs. The older plan had 5,077 structures to this run’s 4,923.
+
+The [current split](kw_firstshift.py) places the three iron pickups and copper crossing at 1h30 alongside the exchange. Six individual deconstruction orders free the eastern half of the starter sulfur pickups. The remaining six can supply blue science during the opening. The [return order](kw_borrow.fk) uses six instances of a one-cell module and checks for both clear sites and 30 newly manufactured long arms. The belt mill and its coal line draw ten more long arms once the first order is installed or the first 70 seconds have passed.
+
+#### Reclaimed arms in the field
+
+Both records start at 1h30. Counts below cover the first six game minutes. Buildings and open arm orders are the totals at 1h36.
+
+| Measure | First exchange · `kw_armrush110` | Reclaimed sulfur taps · `kw_tapshift96` |
+|---|---:|---:|
+| Buildings | 3,331 | 3,356 |
+| Ordinary inserters made | 111 | 205 |
+| Long inserters made | 24 | 39 |
+| Open ordinary inserter orders | 216 | 204 |
+| Belts made | 314 | 358 |
+| Drills made | 10 | 15 |
+| AM2s made | 6 | 7 |
+| Iron plates made | 2,233 | 2,340 |
+| Red circuits made | 76 | 82 |
+| Red / green / blue science made | 42 / 0 / 40 | 41 / 1 / 24 |
+
+The west press finished at least three crafts by 1h32m38s and 24 by 1h33m08s. This triggered the fast arm order. The backup plate request at 1h33m10s never fired. All 2,388 new sites were accepted. The last area survey at 1h35m55s showed all three iron pickups installed and 16 ordinary arms in the shared bin. Both military transfer stamps stood in full, with all eight FK nets connected. The five machines were waiting on recipe research.
+
+Run `python -B kw_netwatch.py kw_tapshift96 armshop mineunlock_direct mineunlock_arms foundryarms_boost` to reproduce the survey. The western shop had 50 of 54 pieces, with the copper exit at (−43,23), two iron reserve belts and the reserve long arm still open. The fast line had two of six pieces. The six sulfur taps were reordered at 1h35m30s and still ghosts 25 seconds later. Verify their return and the copper exit on the next longer view. The campaign now also sends a circuit batch to the starter press when both inserter and green science production slow. That extension was added after this replay.
+
 ### Two-hour opening tests
 
 These are observations of different plans starting from **steady50_ninety**. Production covers minutes 90 to 120. Structure, port and fleet counts are the totals at 120 minutes.
@@ -59,7 +92,7 @@ All 6,866 submitted sites were accepted without a placement or wiring finding. T
 
 At 1h38, the `kw_earlysteel98` replay had 3,626 standing structures, up from 3,602 in `kw_southlead98`. Both had 127 builders, six ports and 69% of advanced material processing. Both completed all 64 southern belts, all 14 poles and five drills. Moving steel earlier raised its standing count from 39 to 53 of 127. The splitter and five furnaces stood, compared with no splitter and one furnace in the earlier run. Both had seven of 33 inserters. The later run accepted all 2,805 submitted sites and confirmed 956 new builds without a placement or wiring finding. The paused survey included 90 additional ghosts submitted on the final tick.
 
-[FK cut tests](kw_nets_test.py) check 17 feeds including both pit rows, both drill and machine feeds, the coal split, the underground workshop, the starter ore mine and its crossing, and the steel, engine and red circuit branches. The test removes critical pieces from each layout and requires FK to reject each cut. Their combined 607 entities and 31 wire links match the geometry and settings in `9146162`.
+The original 17 feeds in the [FK cut tests](kw_nets_test.py) cover both pit rows, both drill and machine feeds, the coal split, the underground workshop, the starter ore mine and its crossing, and the steel, engine and red circuit branches. The test removes critical pieces from each layout and requires FK to reject each cut. Their combined 607 entities and 31 wire links match the geometry and settings in `9146162`.
 
 [Survey checks](kw_netwatch.py) at 2h19m50s found the 47-piece engine lift complete and the 30-piece robot branch complete. Four missing undergrounds broke the auxiliary steel supply. In the main bank, 23 inserters and the splitter were missing, affecting 15 of its 19 nets. A single missing inserter interrupted the iron feed in the western underground-belt shop. Reproduce the comparison with `python -B kw_netwatch.py kw_orefront145 --minute 140`.
 
@@ -78,7 +111,7 @@ These are separate supplied lab tests. The campaign has yet to demonstrate fuel 
 
 ### Robot supply and contact cleanup
 
-[The current plan](kilnway-open.plan) has 31,216 surface placements. The first seven construction orders account for 3,913 of the 19,028 district sites. The next orders build oil, a battery and frame factory and red circuit banks. Construction robots can use the frames before logistic robotics. The lab order waits for the new frame and circuit orders.
+[The current plan](kilnway-open.plan) has 31,222 surface placements. This counts the six sulfur arms returned to the starter. The first seven construction orders account for 3,913 of the 19,028 district sites. The next orders build oil, a battery and frame factory and red circuit banks. Construction robots can use the frames before logistic robotics. The lab order waits for the new frame and circuit orders.
 
 The five-hour split showed why those factories need physical supply tests. Three plastic plants had full outputs, yet 30 eastern red assemblers lacked plastic. The second iron stack dropped coal and ore onto the plastic lane at (128,58) and (138,58). In the [crossing test](kw_plastic_crossing_test.py), the original lane delivered two plastic, two coal and two ore. The two new tunnels passed both plastic bars and neither contaminant. The [stock test](kw_resin_stock.py) held 181 bars with a 180 target and refilled after withdrawing 100.
 

@@ -827,7 +827,9 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 # The spider surveys the northern and eastern fields after the ore run.
 
 # Use whole packs of boards to supply the starter while its belt arm is in flight.
-on starterBoards repeat 30s when time >= 91m and time < 107m and made inserter < 1823 and have electronic-circuit >= 20 and ghosts inserter >= 5 do carry electronic-circuit 20 in @20,32
+# The same circuit lane feeds both the press and the drill bench.
+# Reserve a batch for the press if both inserters and green packs slow.
+on starterBoards repeat 30s when time >= 91m and (made inserter < 1823 or (flow inserter < 20/min and flow logistic-science-pack < 6/min)) and have electronic-circuit >= 20 and ghosts inserter >= 5 do carry electronic-circuit 20 in @20,32 --slot 2
 # Give one inherited long arm to the iron feed before the remote jobs compete.
 [
   openIron: decon 8,57,8,57

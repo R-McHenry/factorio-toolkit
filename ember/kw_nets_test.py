@@ -68,11 +68,18 @@ def test():
     # Remove every kind of transfer. Replacing a net with a port-only
     # wrapper must fail even if the issued layout still looks identical.
     for stem, cuts in (
+        ('crate_wire',[(-11,38),(-10,41)]),
+        ('crate_bin',[(24,58),(23,59),(22,59)]),
+        ('foundryarms_boost',[(-12,46),(-14,44),(-14,43)]),
+        ('borrow',[(x,-12) for x in range(42,58,3)]),
         ('doublehand',[(-9,43),(-10,43)]),
         ('firstshift_iron',[(-49,17),(-48,23),(-5,46),(-5,49),(-5,50)]),
         ('foundryarms_iron',[(-8,48),(-8,44),(-10,46),(-11,45)]),
         ('sprint_north',[(-6,7),(-6,13)]),
         ('twintap_run',[(-12,38),(-6,42),(-8,42),(-10,40)]),
+        ('mineunlock_direct',[(37,16),(41,16),(45,16),(43,14),(36,18),(46,18)]),
+        ('mineunlock_arms',[(49,16),(43,18)]),
+        ('mineunlock_supply',[(39,45),(37,29),(36,19),(46,19),(38,27),(38,18)]),
         ('westtunnel',[(-64,69),(-71,73),(-73,73)]),
         ('redpower_coal',[(-63,39),(-64,53),(-64,55)]),
         ('amspur',[(28,46),(29,35),(25,36),(23,34)]),
@@ -92,7 +99,7 @@ def test():
         ('scholar_steel',[(-42,54),(-30,55),(-31,45),(-26,50)]),
     ):
         interrupt(*compiled(stem),cuts)
-    print('All 22 construction and science feeds reject interrupted routes.')
+    print('All 29 construction and science feeds reject interrupted routes.')
 
 
 if __name__=='__main__':

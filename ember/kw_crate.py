@@ -30,14 +30,14 @@ def build():
     p.row(23,23,59,'W')
     p.put(I,22,59,'E')
     p.pole(24,59)
-    p.save(BIN)
+    p.save(BIN, Path(BIN+'.fk').read_text())
     # Three direct wire arms and a second copper pickup keep the local
     # electronic circuit AM2 supplied. A spare fast arm opens the route
     # while the two regular arms compete with the smelter order.
     p=Parts()
     p.put(I,-11,38,'N')
     p.put('fast-inserter',-10,41,'W')
-    p.save(BOOST)
+    p.save(BOOST, Path(BOOST+'.fk').read_text())
 
 
 def orders():
