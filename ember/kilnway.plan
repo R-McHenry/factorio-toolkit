@@ -4101,7 +4101,7 @@ on releaseBuilders repeat 30s when robots construction < 800 and free constructi
   rimHollow3: paste kw_rim_rimhollow3.fkp @0,0 ghosts strict
   wire @-153,-40 small-electric-pole @-153,-47 small-electric-pole copper
 ]
-on perimeter repeat 90s when research land-mine do game --file kw_patrol.lua
+on perimeter repeat 15s when research land-mine do game --file kw_patrol.lua
 
 [
   when done steelrow
