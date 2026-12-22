@@ -88,7 +88,7 @@ def data():
     releases=set().union(*(set(order.split()) for _,_,order in WAVES[:7]))
     assert sum(group['count'] for group in terrain['waves'][:7])==3913
     priority={'turbines','southTie','study'}
-    priority.update(('speedway pressOre pressCross steelLift driveRelay driveCell driveMotor driveFrames plateBuffer hatchery hatchJoin hatchTip oilKit copperPass boardBridge pipeShop westRelay westQuarry westRoad westPort westBooster portBend westBlanks wingBridge drillMetal motorQueue motorSteelLine quarrySeven hiveFuel upperCopper pitCrew grid wireAssist westDig westMix westRow westBins westLink westFuel coalHopper bankFuel rowFuel northCopperRow eastPower motorIron blueTail linePress drillCircuits westCoal westTunnels coalReserve primeCore techGears cratePress machineFeed machineStore pitFuel spentBin portChips '
+    priority.update(('speedway pressOre pressCross steelLift driveRelay driveCell driveMotor driveFrames plateBuffer hatchery hatchJoin hatchTip oilKit copperPass boardBridge pipeShop westRelay westQuarry westRoad westPort westBooster portBend westBlanks wingBridge drillMetal motorQueue motorSteelLine quarrySeven hiveFuel upperCopper pitCrew grid wireAssist westDig westNorth wellPipe westMix westRow westBins westLink westFuel coalHopper bankFuel rowFuel northCopperRow eastPower motorIron blueTail linePress drillCircuits westCoal westTunnels coalReserve primeCore techGears cratePress machineFeed machineStore pitFuel spentBin portChips '
                      'relaySteel bank portWorks westBuffer primeMetals armWing armSpan robotBoards '
                      'frameLift poleWire lineStore westGearHands wirePlate amFeed westDraw copperInfill prime pressArms foundryArms foundryFast pressFeed starterReach beltMill westBelts redOre redOverflow redSpur steamIron caseShop poleFeed caseFeed pitLift enginePipe copperExport').split())
     terrain['priority']=[i for i,key in enumerate(names) if key[5] in releases or (key[5] is None and key[0] in priority)]
@@ -144,6 +144,7 @@ EXTENDED='kw_westscience300'
 ARRIVE='kw_arrival100'
 CREW='kw_coppercrew120'
 HANDS='kw_ironhands120'
+SOUTH='kw_southlead98'
 SWARM='kw_swarmworks240'
 BRIDGE='kw_orebridge300'
 COPPER='kw_copperlink300'
@@ -151,9 +152,10 @@ SUPPLY='kw_reach300'
 GRID='kw_gridworks300'
 LIMITED='kw_supply300'
 SHIELD='kw_ironshield300'
-CAMPAIGNS=(SWARM,ARRIVE,CREW,HANDS,BRIDGE,COPPER,SUPPLY,SHIELD,GRID,LIMITED,EXTENDED,WEST,CAMPAIGN)
+CAMPAIGNS=(SOUTH,SWARM,ARRIVE,CREW,HANDS,BRIDGE,COPPER,SUPPLY,SHIELD,GRID,LIMITED,EXTENDED,WEST,CAMPAIGN)
 TRACKED=(*CAMPAIGNS,TIMELINE,REVISED,'kw_firelane128','kw_drillshop122','kw_westcrew136','kw_pitworks124','kw_portpair118','kw_fastarms132','kw_presscrew124')
 OPENINGS={
+    SOUTH:'South iron row before copper',
     SWARM:'Robot workshops first',
     ARRIVE:'Eastern mine after arrival',
     CREW:'Copper service by spider',
@@ -219,7 +221,7 @@ def district_progress(names,rows,sites,world):
         i=index[q]
         k=rows[i][-1]
         label=names[k][0]
-        if label in ('westDig','westMix','westRow','westRoad','westFuel','coalHopper'):
+        if label in ('westDig','westNorth','wellPipe','westMix','westRow','westRoad','westFuel','coalHopper'):
             title='West iron'
         elif label=='westResearch':
             title='Western research'
@@ -610,7 +612,7 @@ dialog{width:min(1230px,94vw);border:1px solid #345572;border-radius:12px;color:
 <footer><div id="focus"></div><div id="hint">Drag to pan · Scroll to zoom · Choose a district to reset</div></footer>
 <script>
 const [names,rows,field]=__FK__;
-const tabs=[['Perimeter',-340,-354,636,294],['First builds',-172,-12,148,110],['West iron',-167,35,-53,94],['Port press',-28,43,-8,65],['Arm wing',84,53,114,96],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Nuclear',407,45,493,104],['Districts',67,-98,452,208],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Copper feed',-57,0,32,55],['Science feed',-18,25,34,61],['Military science',31,9,53,24],['Quarry',57,-24,83,13],['Starter mall',-13,-10,15,12],['Robot shop',-61,-31,-11,21],['Coal line',-81,40,54,81],['Bus ore',0,-230,314,69],['Refineries',145,108,223,174],['West workshops',-95,29,-46,83],['Starter reactor',-46,-31,0,8],['Ore shuttle',64,-81,317,50],['West research',-134,-2,-65,63],['West approach',-267,-37,81,119]];
+const tabs=[['Perimeter',-340,-354,636,294],['First builds',-172,-12,148,110],['West iron',-167,35,-53,94],['Port press',-28,43,-8,65],['Arm wing',84,53,114,96],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Nuclear',407,45,493,104],['Districts',67,-98,452,208],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Copper feed',-57,0,32,55],['Science feed',-18,25,34,61],['Military science',31,9,53,24],['Quarry',57,-24,83,13],['Starter mall',-13,-10,15,12],['Robot shop',-61,-31,-11,21],['Coal line',-81,40,54,81],['Bus ore',0,-230,314,69],['Refineries',145,108,223,174],['West workshops',-95,29,-46,83],['Starter reactor',-46,-31,0,8],['Ore shuttle',64,-81,317,50],['West research',-134,-2,-65,63],['West approach',-267,-37,81,119],['Pipe shop',-132,52,-101,76],['Eastern acid',184,18,229,53],['Concrete',220,92,347,189],['Uranium route',198,21,483,111]];
 const key={'Purple':'#c89bff','Yellow':'#ffe179','Intermediates':'#69d9c0','Other machines':'#4595bf','Furnaces':'#ed9967','Mining':'#b78362','Belts':'#607589','Arms':'#98b9cd','Fluids':'#4a9ca3','Grid':'#b5a58d','Defence':'#fc7478'};
 const legend=document.querySelector('.legend');for(const [k,v]of Object.entries(key))legend.insertAdjacentHTML('beforeend','<span><i style="background:'+v+'"></i>'+k+'</span>');
 function shade([,s,n,r]){
