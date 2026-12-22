@@ -1,0 +1,2 @@
+# written by make_beacons.py
+all = Literal<file="ents/beacons.ent"> @(0, 0)

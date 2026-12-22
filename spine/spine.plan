@@ -557,7 +557,9 @@ paste out/plant.fkp @0,0 ghosts
       when built yard and have productivity-module >= 48
       paste out/mods_silo.fkp @0,0 ghosts
       paste out/mods_labs.fkp @0,0 ghosts
-      when built lake and have productivity-module >= 48      # they slow a machine and it draws more: when the lasting power stands
+      when built lake and have beacon >= 18 and have speed-module >= 36
+      paste out/beacons.fkp @0,0 ghosts
+      when have productivity-module >= 48      # they slow a machine and it draws more: when the lasting power stands
       paste out/mods_blues.fkp @0,0 ghosts
       paste out/mods_purple.fkp @0,0 ghosts
       at +30m
