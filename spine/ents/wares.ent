@@ -47,3 +47,21 @@ inserter 207,240 W
 inserter 207,242 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"uranium-rounds-magazine"},"comparator":"<","constant":300}'
 passive-provider-chest 206,242
 medium-electric-pole 207,241
+assembling-machine-2 209,244 recipe=rocket-turret
+requester-chest 206,243 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":8,"index":3,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":40,"index":4,"name":"carbon-fiber","quality":"normal"},{"comparator":"=","count":8,"index":5,"name":"rocket-launcher","quality":"normal"}],"index":1}]}'
+inserter 207,243 W
+inserter 207,245 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-turret"},"comparator":"<","constant":4}'
+passive-provider-chest 206,245
+medium-electric-pole 207,244
+assembling-machine-2 209,247 recipe=decider-combinator
+requester-chest 206,246 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+inserter 207,246 W
+inserter 207,248 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"decider-combinator"},"comparator":"<","constant":2}'
+passive-provider-chest 206,248
+medium-electric-pole 207,247
+assembling-machine-2 209,250 recipe=constant-combinator
+requester-chest 206,249 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":4,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+inserter 207,249 W
+inserter 207,251 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"constant-combinator"},"comparator":"<","constant":2}'
+passive-provider-chest 206,251
+medium-electric-pole 207,250

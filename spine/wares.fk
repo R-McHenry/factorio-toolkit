@@ -1,6 +1,6 @@
 # Wares: what is wanted a few dozen at a time and made nowhere else, one maker over another beside the lubricant main. Robots
 # bring the parts and take the goods, so a new one is a line in make_wares.py and touches no belt.
-module Wares box (205, 216) (212, 245) {
+module Wares box (205, 216) (212, 254) {
   l = Literal<file="ents/wares.ent"> @(0, 0)
   port lube: in lubricant @fill.fluid1
 }

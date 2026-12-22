@@ -92,3 +92,8 @@
 - Research runs dry quietly, with every lab standing. Let the game's own tree write the order (`lua/techs.lua`), and keep one line per
   colour of pack that always has something left.
 - One ship serves many planets when each planet's wants are lists of their own on its screen: the trip being carried, and what stands.
+- A replay resumes from the newest checkpoint whose started statements still read the same at the same place in the plan. Every `on` line
+  counts as started from the first tick: a new one goes below all the others, or the run begins again at the kit. What stands after
+  `do` may change until it has fired.
+- Three things a free-built bench never shows, so a checker looks for them (`lab/whole.py`, files in the order they are pasted): a pole whose
+  wires lead to poles not there yet, a port whose power comes after it, a chest outside every port's 25 cells.

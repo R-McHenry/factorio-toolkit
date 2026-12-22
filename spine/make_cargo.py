@@ -30,7 +30,8 @@ KEEP = {
 OWN = {"firearm-magazine": 500, "repair-pack": 20}      # what the ship itself wants aboard over Nauvis (trip=own)
 PACKS = {"vulcanus": "metallurgic", "fulgora": "electromagnetic", "gleba": "agricultural", "aquilo": "cryogenic"}
 # what flies home, in the ship's hold (trip=PLANET) and down to the pad by the labs (trip=all)
-HOME = {k: {f"{v}-science-pack": 800} for k, v in PACKS.items()} | {"all": {f"{v}-science-pack": 1000 for v in ("space", *PACKS.values())}}
+HOME = {k: {f"{v}-science-pack": 800} for k, v in PACKS.items()} | {"all": {f"{v}-science-pack": 1000 for v in ("space", *PACKS.values())} | {"carbon-fiber": 100}}
+HOME["gleba"]["carbon-fiber"] = 100              # the rocket turrets are made on Nauvis
 SILO = Counter(MAKER) + Counter({k: 2 * n for k, n in ROCKET.items()})       # the last trip: a silo and two rockets
 # planet: its trips, each (layouts, what else goes along), and what of the count is made on the planet
 TRIPS = {

@@ -11,7 +11,11 @@ WARES = [("lubricant-barrel", {"barrel": 5}, 10),
          ("assembling-machine-3", {"speed-module": 8, "assembling-machine-2": 4}, 5),
          ("firearm-magazine", {"iron-plate": 40}, 600),
          ("piercing-rounds-magazine", {"firearm-magazine": 10, "steel-plate": 5, "copper-plate": 10}, 100),
-         ("uranium-rounds-magazine", {"piercing-rounds-magazine": 5, "uranium-238": 5}, 300)]
+         ("uranium-rounds-magazine", {"piercing-rounds-magazine": 5, "uranium-238": 5}, 300),
+         # for the far ship
+         ("rocket-turret", {"steel-plate": 40, "iron-gear-wheel": 40, "processing-unit": 8, "carbon-fiber": 40, "rocket-launcher": 8}, 4),
+         ("decider-combinator", {"copper-cable": 10, "electronic-circuit": 10}, 2),
+         ("constant-combinator", {"copper-cable": 10, "electronic-circuit": 4}, 2)]
 X, Y = 209, 220
 if __name__ == "__main__":
     L = []
@@ -22,4 +26,4 @@ if __name__ == "__main__":
               f"inserter {X - 2},{y + 1} E" + keep(recipe, n), f"passive-provider-chest {X - 3},{y + 1}"]
         L += [f"medium-electric-pole {X - 2},{y}"]
     ent("wares", L)
-    district("wares", box=(204, 216, 213, 245))
+    district("wares", box=(204, 216, 213, 254))

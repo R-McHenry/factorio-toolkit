@@ -9,10 +9,11 @@ ORDER = ["plant", "starter", "chain", "iron1", "stone1", "bank", "beltry", "copp
          "mall", "stoneworks", "steel", "radar", "labs", "redgreen", "plant2", "spent", "fe2", "fe3", "cu2", "pipes", "oil", "concrete", "oretap", "strip", "red", "ports", "blue", "military",
          "robots", "blues", "wares", "mains", "purple", "yellow", "mall2", "stores", "packs", "silo", "mall3", "iron2", "fe4",
          "road", "uranium", "nuclear", "guard", "lantern", "swallow"]
+ELSEWHERE = ["mines", "vulcanus", "fulgora", "gleba", "aquilo", "albatross", "modules", "cargo"]       # not on Nauvis, or read off what the others wrote
 SCRIPT = dict.fromkeys(("fe1", "fe2", "fe3", "cu1", "cu2"), "columns")      # a script that makes several
 
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
-    for n in sys.argv[1:] or ORDER:
+    for n in sys.argv[1:] or ORDER + ELSEWHERE:
         args = [n] if n in SCRIPT else []
         subprocess.run([sys.executable, os.path.join(here, f"make_{SCRIPT.get(n, n)}.py"), *args], check=True)

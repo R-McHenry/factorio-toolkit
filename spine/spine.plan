@@ -135,8 +135,9 @@ paste out/plant.fkp @0,0 ghosts
   west4: decon 2,8,4,9
   when built west1 and built west2 and built west3 and built west4
   decon 24,-12,24,-12                    # the store of wooden poles, which no port's logistic area holds from here on
-  decon 30,6,30,6                        # two of the starter's provider chests: the oil works and the concrete want them
+  decon 30,6,30,6                        # three of the starter's provider chests: the ore tap, the concrete and the oil works want them
   decon 30,23,30,23
+  decon 24,17,24,17
   decon 6,6,9,9
   corner: paste out/port0.fkp @0,0 ghosts   # the starter's roboport goes to the corner the long pipes turn
   wells: paste out/pipes.fkp @0,0 ghosts
@@ -303,18 +304,26 @@ paste out/plant.fkp @0,0 ghosts
       lime1v: paste out/vulcan_calcite.fkp @0,0 ghosts on vulcanus
       acid1v: paste out/vulcan_acid.fkp @0,0 ghosts on vulcanus
       paste out/vulcanus_cast.fkp @0,0 ghosts on vulcanus
-      # the ore: turrets stand over the drills for good, for the worm whose ground it is comes round
+      ore1v: paste out/vulcan_ore.fkp @0,0 ghosts on vulcanus
       game --file spider.lua go -2,-32 -33,-133 -36,-215
       when arrived kit-spider
-      ore1v: paste out/vulcan_ore.fkp @0,0 ghosts on vulcanus
-      paste out/guns.fkp @-40,-222 ghosts on vulcanus
-      game --file lua/arm.lua surface=vulcanus -48,-228,-32,-216 uranium-rounds-magazine=4
-      at +1m
       game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them
       at +2m
       game --file spider.lua go -33,-133 -10,-70
       when arrived kit-spider
       game --file spider.lua trash tungsten-ore stone iron-ore copper-ore
+      when built coal1v and built acid1v and built lime1v
+      # turrets stand by the drills for good: the worm whose ground it is comes round
+      game --file spider.lua requests gun-turret=30 uranium-rounds-magazine=150
+      at +3m
+      game --file spider.lua go -33,-133 -42,-212
+      when arrived kit-spider
+      paste out/guns.fkp @-46,-222 ghosts on vulcanus
+      at +10s
+      game --file lua/arm.lua surface=vulcanus -54,-228,-38,-216 uranium-rounds-magazine=4
+      at +1m
+      game --file spider.lua requests gun-turret=drop uranium-rounds-magazine=drop
+      game --file spider.lua go -33,-133 -10,-70
       when built ore1v and built coal1v and built acid1v and built lime1v
       game --file out/cargo_vulcanus.lua pad=-10,-42 trip=4
       game --file out/cargo_vulcanus.lua hub=swallow trip=4
