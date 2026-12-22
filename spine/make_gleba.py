@@ -63,6 +63,8 @@ works += [  # the north row: what goes from machine to machine, the loop's side,
     f"agricultural-tower {TOWER[0]},{TOWER[1]}", "fast-inserter -81,-297 W", "inserter -83,-295 S", "requester-chest -83,-294 " + ask({"yumako-seed": 10}),
     # wild fruit the spider picks, for the first seeds: robots bring it to the belt (the jellynut's hand is on its line)
     "inserter -77,-301 N", "requester-chest -77,-302 " + ask({"yumako": 200}),
+    # what rots on the fruit belt goes back into stock, whether the tower is hungry or not: a lane of it lets no fruit through
+    "fast-inserter -59,-305 E" + pick("spoilage"), "passive-provider-chest -60,-305",
     # heat: fruit to the one tower, waste to the other
     "fast-inserter -56,-314 W", "requester-chest -54,-307 " + ask({"rocket-fuel": 10}),
     "heat-pipe -54,-312 N", "heat-pipe -52,-310 N", "heat-pipe -52,-314 N"]
