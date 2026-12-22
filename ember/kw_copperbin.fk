@@ -1,0 +1,6 @@
+module CopperExport box (0,0) (1,0) {
+  tap = Literal<file="kw_copperbin.ent"> @(0,0)
+  port supply: in copper-plate @(0,0,w)
+  port reserve: out copper-plate @cells (1,0)
+}
+bin = CopperExport @(-48,21)

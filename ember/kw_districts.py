@@ -21,7 +21,7 @@ ZONES={
     'copper': 'n1 n2 n3 northpit',
     'industry': 'circuitBay circuits engineBay oilBay extension refineryshop motorsLine greenReturn motorReturn moreBoards eastBus blueBay chemLane gasBridge plastic',
     'oil': 'header wells distill dockRefining',
-    'bulk': 'bus backhaul localSteel extraCu extraCopperMill moreOre secondMill secondOre westBoards eastBoards resinEast launchSpine redWorks plateFeeds yard',
+    'bulk': 'backhaul localSteel extraCu extraCopperMill moreOre secondMill secondOre westBoards eastBoards resinEast launchSpine redWorks plateFeeds yard',
     'mall': 'midHall midAdvancedMaterialProcessing2 midAdvancedMaterialProcessing midAutomation2 midBase midConstructionRobotics midEffectTransmission midElectricEnergyAccumulators midElectricEnergyDistribution1 midElectricEnergyDistribution2 midFluidHandling midGunTurret midLamp midLogisticRobotics midLogisticSystem midNuclearPower midRadar midRepairPack midRocketSilo midStarter midLandingPad midFoundations midSolarEnergy midSpacePlatformThruster midSpacePlatform midSteamPower midSteelProcessing midUraniumProcessing',
     'campus': 'school packSteel batteryLine airframes packRelay facultyFeed facultyPort pairedPacks faculty',
     'brick': 'fireBrick firePress stoneLine',
@@ -30,7 +30,7 @@ ZONES={
     'heavy': 'frontGate frontMill frontFuel frontGap frontPit frontTip eastMillOne eastMillTwo basinFuel basinNorth basinSouth highIronReach highIronTrunks cokePit ferrousPort ferrousGrid ferrousNorth ferrousCentre ferrousSouth castHead castWest metalway',
     'flight': 'dockBins dockWire dockOre dockPaving dockRamp dockHoses launchPads rocketFeed portBoards',
     'stone': 'masonPost1 masonPost2 masonPost3 masonPost4 masonPost5 masonPit masonWest masonEast masonSouth masonKiln',
-    'utilities': 'steamWater boilerFuel steamOne steamTwo ironToChips labLine',
+    'utilities': 'bus steamWater boilerFuel steamOne steamTwo ironToChips labLine',
     'ridge': 'northClaim northTip',
 }
 # Operations such as replacing two occupied belts have to address exactly
@@ -170,13 +170,17 @@ def compile_zones(save=False):
 # 3,574 belts, so the two new runs of 1,650 and 3,000 end at 5,224 and 6,574.
 WAVES = [
     ('Construction supplies', 'at 96m\n  when built westQuarry or made roboport >= 2 or time >= 112m', 'plantWorks'),
-    ('Bus ore feeds', 'at 99m\n  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or built westBooster or time >= 114m)',
-     'busPort coal steelrow mill cuMill plantEastIron east2 plantCopper northClaim'),
-    ('Power, lab feed and main workshop', 'when done plantCopper and ((built westMix and built armSpan and made transport-belt >= 5224) or time >= 121m)',
+    ('Eastern iron and bus relay', 'at 99m\n  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or built westBooster or time >= 114m)',
+     'busPort coal steelrow mill cuMill plantEastIron east2'),
+    ('Power, lab feed and main workshop', 'when done east2 and ((built westMix and built armSpan and made transport-belt >= 5224) or time >= 121m)',
      'shop plantUtilities labLine'),
     ('Circuits, engines and the second mill', 'when done plantUtilities and ((made roboport >= 5 and made transport-belt >= 6074) or time >= 126m)',
-     'plantService bluePort plantIndustry refineryshop motorsLine motorReturn blueBay secondMill'),
-    ('Full bus and outlying districts', 'when done secondMill and ((made roboport >= 10 and made transport-belt >= 6574) or time >= 135m)', '*'),
+     'plantIndustry refineryshop motorsLine motorReturn blueBay secondMill'),
+    # Six original ports and seven new ones. Reserve the only reachable links
+    # to the shop and eastern iron before asking for outlying port construction.
+    ('Northern copper and service ports', 'when done secondMill and stands roboport >= 13',
+     'plantCopper northClaim plantService bluePort'),
+    ('Full bus and outlying districts', 'when done secondMill and done bluePort and ((made roboport >= 10 and made transport-belt >= 6574) or time >= 135m)', '*'),
 ]
 BEGIN='# Begin district orders'
 END='# End district orders'
@@ -296,11 +300,12 @@ def check_priority():
         assert n==len(tokens)
         gates.append(gate)
     start=3574
-    def ready(group,minute,belts=0,ports=0,built=(),previous=True,furnaces=0):
-        required=('', 'plantWorks', 'plantCopper', 'plantUtilities', 'secondMill')
+    def ready(group,minute,belts=0,ports=0,built=(),previous=True,furnaces=0,standing=6):
+        required=('', 'plantWorks', 'east2', 'plantUtilities', 'secondMill', 'secondMill bluePort')
         look=Look(tick=minute*3600,
                   made={'transport-belt':start+belts,'roboport':ports,'stone-furnace':47+furnaces},
-                  built=frozenset(built),done=frozenset([required[group]] if previous else []))
+                  stands={'roboport':standing},built=frozenset(built),
+                  done=frozenset(required[group].split() if previous else []))
         return holds(gates[group],look)[0]
     assert WAVES[0][1].startswith('at 96m') and WAVES[0][2]=='plantWorks'
     # (88,97) is useful to the belt upgrade lines. The first east port and bus
@@ -321,13 +326,43 @@ def check_priority():
     assert not ready(2,120,1649,built=shops) and ready(2,120,1650,built=shops)
     assert not any(ready(2,120,3000,built=[s]) for s in shops)
     assert ready(2,121) and not ready(2,121,previous=False)
-    for wave,limit,belt,ports in ((3,126,2500,5),(4,135,3000,10)):
+    assert not ready(4,151,ports=7,standing=12)
+    assert ready(4,120,ports=7,standing=13)
+    assert not ready(4,150,standing=13,previous=False)
+    for wave,limit,belt,ports in ((3,126,2500,5),(5,135,3000,10)):
         assert not ready(wave,limit-1,belt-1,ports)
         assert not ready(wave,limit-1,belt,ports-1)
         assert ready(wave,limit-1,belt,ports)
         assert not ready(wave,limit,belt,ports,previous=False)
         assert ready(wave,limit)
     print('District releases checked at the 90-minute baseline, production thresholds and time limits.')
+
+
+def check_backbone(compiled):
+    """Check what the robots can actually reach before the northern branch."""
+    stamps,packs,_,_,_=compiled
+    sites=defaultdict(set)
+    for _,_,wave in WAVES[:4]:
+        for tag in wave.split():
+            l,x,y=(packs[tag],0,0) if tag in packs else (layout(stamps[tag][0]),*stamps[tag][1:])
+            for k,e in l.entities.items():
+                a,b=l.xy(e)
+                sites[tag].add((a+x,b+y,e.name))
+    ports={(x,y) for row in sites.values() for x,y,n in row if n=='roboport'}
+    chain=[(33,41),REACH,(127,88),(148,40),(198,3),(248,-23)]
+    assert ports==set(chain[1:]),ports
+    def gap(a,b):return max(abs(a[0]-b[0]),abs(a[1]-b[1]))
+    assert all(gap(a,b)<=50 for a,b in zip(chain,chain[1:]))
+    assert len(sites['shop'])==298
+    for target in sites['shop']:
+        assert min(gap(target,q) for q in chain[1:3]) <= (25 if 'chest' in target[2] else 55),target
+    extension=layout(stamps['bus'][0])
+    assert len(extension.entities)==94
+    for e in extension.entities.values():
+        x,y=extension.xy(e)
+        target=(x+stamps['bus'][1],y+stamps['bus'][2],e.name)
+        assert target in sites['plantUtilities'] and min(gap(target,q) for q in chain[1:3])<=55,target
+    print('The arm and bus relays cover all 298 shop positions and 94 bus connections.')
 
 
 def check_supply(plan):
@@ -396,6 +431,7 @@ def verify():
         print(block)
         return
     check_priority()
+    check_backbone(compiled)
     check_supply(current)
     check_early_power(current)
     # Do not let a missing long arm hold the iron or port workshops.

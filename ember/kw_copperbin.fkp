@@ -1,0 +1,5 @@
+fkp 3 kw_copperbin
+inst bin module origin -48,21 rot 0 box 0,0,1,0
+inst bin/tap literal origin -48,21 rot 0
+e bin/tap/1 inserter -48,21 W connect_to_logistic_network=true filters='[{"index":1,"name":"copper-plate"}]' logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"copper-plate","type":"item"}}' use_filters=true
+e bin/tap/2 storage-chest -47,21 bar=4

@@ -1,0 +1,44 @@
+inserter -27,20 W use_filters=true filters='[{"index":1,"name":"iron-plate"}]'
+transport-belt -26,20 E
+transport-belt -25,20 E
+transport-belt -24,20 E
+transport-belt -23,20 E
+transport-belt -22,20 E
+transport-belt -21,20 E
+transport-belt -20,20 E
+underground-belt -19,20 E ug=in
+underground-belt -17,20 E ug=out
+transport-belt -16,20 E
+transport-belt -15,20 E
+transport-belt -14,20 E
+underground-belt -13,20 E ug=in
+underground-belt -11,20 E ug=out
+transport-belt -10,20 E
+transport-belt -9,20 E
+transport-belt -8,20 E
+transport-belt -7,20 E
+transport-belt -6,20 E
+transport-belt -5,20 E
+underground-belt -4,20 E ug=in
+underground-belt -2,20 E ug=out
+transport-belt -1,20 E
+transport-belt 0,20 N
+transport-belt 0,19 N
+transport-belt 0,18 N
+transport-belt 0,17 N
+underground-belt 0,16 N ug=in
+underground-belt 0,14 N ug=out
+transport-belt 0,13 N
+transport-belt 0,12 N
+transport-belt 0,11 N
+transport-belt 0,10 N
+transport-belt 0,9 N
+transport-belt 0,8 N
+transport-belt 0,7 N
+transport-belt 0,6 N
+transport-belt 0,5 N
+transport-belt 0,4 N
+transport-belt 0,3 N
+inserter 0,2 S
+small-electric-pole -2,0
+long-handed-inserter 0,-2 S

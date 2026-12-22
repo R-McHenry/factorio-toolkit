@@ -1,19 +1,33 @@
 fkp 3 kw_blueboost
-inst branch module origin -30,11 rot 0 box 0,0,12,2
+inst branch module origin -30,11 rot 0 box -12,0,12,2
 inst branch/lifts literal origin -30,11 rot 0
-e branch/lifts/1 transport-belt -30,11 E
-e branch/lifts/2 transport-belt -29,11 E
-e branch/lifts/3 transport-belt -28,11 E
-e branch/lifts/4 transport-belt -27,11 E
-e branch/lifts/5 transport-belt -26,11 E
-e branch/lifts/6 transport-belt -25,11 E
-e branch/lifts/7 transport-belt -24,11 E
-e branch/lifts/8 transport-belt -23,11 E
-e branch/lifts/9 transport-belt -22,11 E
-e branch/lifts/10 transport-belt -21,11 E
-e branch/lifts/11 transport-belt -20,11
-e branch/lifts/12 transport-belt -19,11 W
-e branch/lifts/13 transport-belt -18,11 W
-e branch/lifts/14 long-handed-inserter -30,13 S circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"engine-unit","type":"item"}}' circuit_enabled=true
-e branch/lifts/15 long-handed-inserter -24,13 S circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"engine-unit","type":"item"}}' circuit_enabled=true
-e branch/lifts/16 long-handed-inserter -18,13 S circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"engine-unit","type":"item"}}' circuit_enabled=true
+e branch/lifts/1 transport-belt -42,11 E
+e branch/lifts/2 transport-belt -41,11 E
+e branch/lifts/3 transport-belt -40,11 E
+e branch/lifts/4 transport-belt -39,11 E
+e branch/lifts/5 transport-belt -38,11 E
+e branch/lifts/6 transport-belt -37,11 E
+e branch/lifts/7 transport-belt -36,11 E
+e branch/lifts/8 transport-belt -35,11 E
+e branch/lifts/9 transport-belt -34,11 E
+e branch/lifts/10 transport-belt -33,11 E
+e branch/lifts/11 transport-belt -32,11 E
+e branch/lifts/12 transport-belt -31,11 E
+e branch/lifts/13 transport-belt -30,11 E
+e branch/lifts/14 transport-belt -29,11 E
+e branch/lifts/15 transport-belt -28,11 E
+e branch/lifts/16 transport-belt -27,11 E
+e branch/lifts/17 transport-belt -26,11 E
+e branch/lifts/18 transport-belt -25,11 E
+e branch/lifts/19 transport-belt -24,11 E
+e branch/lifts/20 transport-belt -23,11 E
+e branch/lifts/21 transport-belt -22,11 E
+e branch/lifts/22 transport-belt -21,11 E
+e branch/lifts/23 transport-belt -20,11
+e branch/lifts/24 transport-belt -19,11 W
+e branch/lifts/25 transport-belt -18,11 W
+e branch/lifts/26 long-handed-inserter -30,13 S circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"engine-unit","type":"item"}}' circuit_enabled=true
+e branch/lifts/27 long-handed-inserter -24,13 S circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"engine-unit","type":"item"}}' circuit_enabled=true
+e branch/lifts/28 long-handed-inserter -18,13 S circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"engine-unit","type":"item"}}' circuit_enabled=true
+e branch/lifts/29 long-handed-inserter -42,13 S circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"engine-unit","type":"item"}}' circuit_enabled=true
+e branch/lifts/30 long-handed-inserter -36,13 S circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"engine-unit","type":"item"}}' circuit_enabled=true

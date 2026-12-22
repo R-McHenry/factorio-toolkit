@@ -16,8 +16,8 @@ OLD = """  # Use the original press to open the bus even while the belted press 
   carry steel-plate 90 in @0,2
   carry iron-gear-wheel 90 in @0,2
   carry advanced-circuit 90 in @0,2"""
-PAIR = """  # The belt press gets steel and gears locally. Send its first chips directly.
-  when made roboport >= 2 and done portWorks
+PAIR = """  # Let the belted press start as soon as it has gears and spare chips.
+  when done portWorks and (made roboport >= 2 or (finished @-14,58 >= 45 and have advanced-circuit >= 45))
   carry advanced-circuit 90 in @-16,53 --slot 2
   when made roboport >= 3
   carry steel-plate 45 in @0,2

@@ -1,0 +1,15 @@
+inserter 0,0 S use_filters=true filters='[{"index":1,"name":"iron-plate"}]'
+small-electric-pole -2,0
+transport-belt 0,-1 N
+transport-belt 0,-2 N
+transport-belt 0,-3 N
+transport-belt 0,-4 E
+transport-belt 1,-4 E
+transport-belt 2,-4 E
+transport-belt 3,-4 N
+long-handed-inserter 5,-4 W
+transport-belt 7,-4 E
+transport-belt 8,-4 E
+transport-belt 9,-4 E
+transport-belt 10,-4 E
+transport-belt 11,-4 E

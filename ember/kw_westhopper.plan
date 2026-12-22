@@ -10,6 +10,6 @@
   when done coalHopper and have coal >= 210
   carry coal 200 in @-78,50
 ]
-on millCoal repeat 90s when time >= 107m and built coalHopper and have coal >= 105 do carry coal 90 in @-78,50
+on millCoal repeat 120s when time >= 107m and built coalHopper and have coal >= 105 do carry coal 90 in @-78,50
 # Empty the coal store even while the long pickup arm or drill crew is still arriving.
 on coalDispatch repeat 60s when done quarrySeven and (ghosts iron-chest < 1 or built quarrySeven) and have coal < 560 do carry coal 130 out @54,51

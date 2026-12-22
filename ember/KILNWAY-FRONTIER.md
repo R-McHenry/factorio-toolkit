@@ -4,11 +4,46 @@
 
 ## District deployment from 1h30
 
-The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin in that order.
+The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 174 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin. The fourth opens the workshop at (127,88). The next three extend the network along the ore line at (148,40), (198,3) and (248,−23).
+
+### The bus workshop comes within reach at 2h08
+
+Select **Bus workshop and eastern iron first** in the [atlas](Kilnway-atlas.html). The `kw_mainline128` field replay started at 1h30. At 2h07m50s the (127,88) port was working. The survey counted **262 of 298 workshop positions**, **88 of 94 metal lane connections**, and **90 of 96 inserter wing positions**. This measures construction. Only the cable assembler stood in the 12-machine workshop. Three of the six arm machines were missing. No plates were on the surveyed bus section. The gaps there were three splitters and three underground ends. The progress table removes inherited sites and matches exact entity types. That gives 348 of 390 new sites across the bus, shop and port.
+
+The comparison uses the same elapsed time. Both replays use the 94-link metal extension in the utilities order. In `kw_ironflight141`, the main orders were from `3340c9b`, with the updated utilities and bulk stamps loaded during play. Its engine split still had 16 pieces. In `kw_mainline128` the upgraded split had 30 pieces and the 45-piece pipe supply was ordered.
+
+| Since 1h30, through 2h08 | Engine lift and science circuits | Bus workshop and eastern iron first |
+|---|---:|---:|
+| Net buildings added | 4,225 | 5,161 |
+| Construction robots | 225 | 180 |
+| First port seen in minute samples | 1h55 | 1h39 |
+| Ports manufactured | 3 | 4 |
+| Iron / steel | 21,325 / 946 | 22,270 / 1,214 |
+| Belts / undergrounds | 3,066 / 48 | 4,078 / 54 |
+| Ordinary / long inserters | 1,082 / 96 | 1,126 / 61 |
+| Drills / AM2s | 42 / 50 | 30 / 45 |
+| Red circuits | 724 | 280 |
+| Green / military / blue packs | 262 / 28 / 40 | 315 / 0 / 38 |
+
+At 2h08 the new run had accepted all 7,566 submitted sites and confirmed 4,976 of them. Of 2,576 ghosts, 1,251 lay outside reach. There were no paste or wire findings and no enemy losses. The power network met 86% of demand in the weakest minute sample and 100% at the cutoff. Two steel withdrawals found a ghost at (−24,59).
+
+The longer comparison reached 2h21 with 292 construction robots, six new ports and 5,781 net additions. Of 23,076 issued and accepted sites, 5,472 had been confirmed. 16,686 of the 17,542 ghosts were out of reach. Three distant ports had taken slots while (127,88) was absent at 2h19m50s. Both 12-machine science lines remained ghosts. One ammunition delivery preceded the northern gun. The current orders put that refill after its gun is ordered.
+
+**Resource shortages.** At 2h07m50s the drill machine held 47 gears, 19 circuits and six plates. The port press had 90 steel, 90 gears and 28 red circuits. All four red circuit suppliers were waiting for iron. The piercing magazine machine held 16 steel and four magazines while waiting for 50 copper plates. At least 12 western furnaces each held 100 copper plates. Land mine research was queued at 0%. Five underground ends on the engine pipe branch and three long arms on the engine split were missing.
+
+**Edits after the field run.** Removed the two timed steel withdrawals. Restored the independent western fuel reserve to 45 coal/min for 43.2 coal/min at full load. The two starter reserves can order another 52.4 coal/min combined. Added an iron branch for the drill and AM1 splitter, a filtered copper outlet and a direct pickup from the upper copper row. The two new branches and revised coal orders still need a field replay together.
+
+| Factorio test with supplied inputs | Result |
+|---|---|
+| [Engine pipes](kw_enginepipe.py) in six minutes | 300 pipes and 300 gears collected together. 312 plates continued north. |
+| [Drill priority](kw_pitlift.py) in three minutes | 151 plates reached the machine line with only the long arm, 149 with only the tunnel. Both trials delivered 155 to the belt side. |
+| [Copper outlet](kw_copperbin.py) | All 40 test iron plates continued through. With copper supplied for six minutes the network bin stopped at 200 and 312 went downstream. |
+
+Run each test with `python -B <script> --lab` from the Ember folder. For the next field view, inspect the plate feeds at (28,32) and (16,−27), compare drill and chip output, and follow the actual ports east through the ore field.
 
 ### Independent western ore lines at 2h04
 
-Select **Independent ore lines and steel exports** and **Mixed inserter workshop** in the [atlas](Kilnway-atlas.html). Both replays started at 1h30. These are production totals for the following 34 minutes, except for the building and robot counts. The [acceptance report](kw_acceptance.py) with `--as-issued` compares each run with the orders issued in that run. The atlas compares both with the current plan's 30,314 distinct surface sites.
+Select **Independent ore lines and steel exports** and **Mixed inserter workshop** in the [atlas](Kilnway-atlas.html). Both replays started at 1h30. These are production totals for the following 34 minutes, except for the building and robot counts. The [acceptance report](kw_acceptance.py) with `--as-issued` compares each run with the orders issued in that run. The atlas compares both with the current plan's distinct surface sites.
 
 | At 2h04 | Mixed workshop · `f2a7b4d` | Independent ore lines · `9eaa0c1` |
 |---|---:|---:|

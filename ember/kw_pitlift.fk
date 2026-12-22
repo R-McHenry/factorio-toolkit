@@ -1,0 +1,7 @@
+module DrillPriority box (-2,-4) (11,0) {
+  line = Literal<file="kw_pitlift.ent"> @(0,0)
+  port iron: in iron-plate @(0,0,s)
+  port toMine: out iron-plate @(11,-4,e)
+  port toTunnel: out iron-plate @(3,-4,n)
+}
+supply = DrillPriority @(11,67)

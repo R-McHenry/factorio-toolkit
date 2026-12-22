@@ -1,8 +1,6 @@
 fkp 3 kw_district_bulk
 inst backhaul module origin 0,0 rot 0
 inst backhaul/parts literal origin 0,0 rot 0
-inst bus module origin 0,0 rot 0
-inst bus/parts literal origin 0,0 rot 0
 inst eastBoards module origin 0,0 rot 0
 inst eastBoards/east module origin 178,13 rot 0 box 0,0,22,41
 inst eastBoards/east/belts literal origin 178,13 rot 0
@@ -367,100 +365,6 @@ e backhaul/parts/82 transport-belt 2,61 W
 e backhaul/parts/83 transport-belt 1,61 W
 e backhaul/parts/84 transport-belt 0,61 W
 e backhaul/parts/85 transport-belt -1,61 W
-e bus/parts/1 transport-belt 116,60 E
-e bus/parts/2 transport-belt 117,60 E
-e bus/parts/3 transport-belt 118,60 E
-e bus/parts/4 transport-belt 119,60 E
-e bus/parts/5 transport-belt 120,60 E
-e bus/parts/6 transport-belt 121,60 E
-e bus/parts/7 transport-belt 122,60 E
-e bus/parts/8 transport-belt 123,60 E
-e bus/parts/9 transport-belt 124,60 E
-e bus/parts/10 transport-belt 125,60 E
-e bus/parts/11 transport-belt 126,60 E
-e bus/parts/12 transport-belt 127,60 E
-e bus/parts/13 transport-belt 128,60 E
-e bus/parts/14 transport-belt 129,60 E
-e bus/parts/15 transport-belt 130,60 E
-e bus/parts/16 splitter 131,61 E
-e bus/parts/17 transport-belt 132,60 E
-e bus/parts/18 transport-belt 133,60 E
-e bus/parts/19 transport-belt 134,60 E
-e bus/parts/20 transport-belt 135,60 E
-e bus/parts/21 transport-belt 136,60 E
-e bus/parts/22 transport-belt 137,60 E
-e bus/parts/23 transport-belt 138,60 E
-e bus/parts/24 splitter 139,60 E
-e bus/parts/25 transport-belt 140,60 E
-e bus/parts/26 transport-belt 141,60 E
-e bus/parts/27 transport-belt 142,60 E
-e bus/parts/28 transport-belt 132,61 S
-e bus/parts/29 underground-belt 132,62 S ug=in
-e bus/parts/30 underground-belt 132,67 S ug=out
-e bus/parts/31 transport-belt 116,63 E
-e bus/parts/32 splitter 117,64 E
-e bus/parts/33 transport-belt 118,63 E
-e bus/parts/34 transport-belt 119,63 E
-e bus/parts/35 transport-belt 120,63 E
-e bus/parts/36 transport-belt 121,63 E
-e bus/parts/37 transport-belt 122,63 E
-e bus/parts/38 transport-belt 123,63 E
-e bus/parts/39 transport-belt 124,63 E
-e bus/parts/40 transport-belt 125,63 E
-e bus/parts/41 transport-belt 126,63 E
-e bus/parts/42 transport-belt 127,63 E
-e bus/parts/43 transport-belt 128,63 E
-e bus/parts/44 transport-belt 129,63 E
-e bus/parts/45 transport-belt 130,63 E
-e bus/parts/46 transport-belt 131,63 E
-e bus/parts/47 transport-belt 132,63 E
-e bus/parts/48 transport-belt 133,63 E
-e bus/parts/49 transport-belt 134,63 E
-e bus/parts/50 transport-belt 135,63 E
-e bus/parts/51 transport-belt 136,63 E
-e bus/parts/52 transport-belt 137,63 E
-e bus/parts/53 transport-belt 138,63 E
-e bus/parts/54 transport-belt 139,63 E
-e bus/parts/55 transport-belt 140,63 E
-e bus/parts/56 transport-belt 141,63 E
-e bus/parts/57 transport-belt 142,63 E
-e bus/parts/58 transport-belt 118,64 S
-e bus/parts/59 underground-belt 118,65 S ug=in
-e bus/parts/60 underground-belt 118,67 S ug=out
-e bus/parts/61 transport-belt 116,66 E
-e bus/parts/62 transport-belt 117,66 E
-e bus/parts/63 transport-belt 118,66 E
-e bus/parts/64 transport-belt 119,66 E
-e bus/parts/65 transport-belt 120,66 E
-e bus/parts/66 transport-belt 121,66 E
-e bus/parts/67 transport-belt 122,66 E
-e bus/parts/68 transport-belt 123,66 E
-e bus/parts/69 transport-belt 124,66 E
-e bus/parts/70 transport-belt 125,66 E
-e bus/parts/71 transport-belt 126,66 E
-e bus/parts/72 transport-belt 127,66 E
-e bus/parts/73 transport-belt 128,66 E
-e bus/parts/74 transport-belt 129,66 E
-e bus/parts/75 transport-belt 130,66 E
-e bus/parts/76 transport-belt 131,66 E
-e bus/parts/77 transport-belt 132,66 E
-e bus/parts/78 transport-belt 133,66 E
-e bus/parts/79 transport-belt 134,66 E
-e bus/parts/80 transport-belt 135,66 E
-e bus/parts/81 transport-belt 136,66 E
-e bus/parts/82 transport-belt 137,66 E
-e bus/parts/83 transport-belt 138,66 E
-e bus/parts/84 transport-belt 139,66 E
-e bus/parts/85 transport-belt 140,66 E
-e bus/parts/86 transport-belt 141,66 E
-e bus/parts/87 transport-belt 142,66 E
-e bus/parts/88 transport-belt 118,68 S
-e bus/parts/89 transport-belt 118,69 S
-e bus/parts/90 transport-belt 118,70 S
-e bus/parts/91 transport-belt 118,71 S
-e bus/parts/92 transport-belt 118,72 S
-e bus/parts/93 transport-belt 118,73 E
-e bus/parts/94 transport-belt 132,68 S
 e eastBoards/east/belts/1 transport-belt 189,13 S
 e eastBoards/east/belts/2 splitter 189,14 S
 e eastBoards/east/belts/3 transport-belt 179,15 W

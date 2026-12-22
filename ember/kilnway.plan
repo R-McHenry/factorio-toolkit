@@ -60,6 +60,9 @@ on drillPickup repeat 30s when time >= 94m and time < 130m and finished @28,32 >
   carry iron-gear-wheel 20 in @20,32
   carry electronic-circuit 12 in @20,32
   decon -1,-1,-1,-1
+  # Reserve the first 48 gears before the turret shop takes iron.
+  recipe @0,-4 assembling-machine-1 iron-gear-wheel
+  carry iron-plate 96 in @0,-4
   recipe @4,2 assembling-machine-1 storage-tank
   request @3,-1 requester-chest iron-plate=32 steel-plate=7 wood=20 copper-cable=32
   at +20s
@@ -225,15 +228,19 @@ on drillPickup repeat 30s when time >= 94m and time < 130m and finished @28,32 >
 ]
 [
   when done guardShop
-  # The western reserve furnace holds the first copper charge.
-  carry iron-gear-wheel 40 in @-14,6 --slot 2
-  carry copper-plate 40 in @-14,6 --slot 1
-  carry iron-plate 80 in @-14,6 --slot 0
+  # Start the two western guns. Send the other pair after a port.
+  carry iron-gear-wheel 20 in @-14,6 --slot 2
+  carry copper-plate 20 in @-14,6 --slot 1
+  carry iron-plate 40 in @-14,6 --slot 0
   at 94m
   carry copper-plate 72 out @-44,28
   carry copper-plate 40 out @-44,33
   at 98m
   read -16,-6,78,9
+  when made roboport >= 1 or time >= 101m
+  carry iron-gear-wheel 20 in @-14,6 --slot 2
+  carry copper-plate 20 in @-14,6 --slot 1
+  carry iron-plate 40 in @-14,6 --slot 0
   # Spread the second batch over the period with newly connected copper.
   at 100m30s
   carry iron-plate 60 in @-14,6
@@ -300,8 +307,6 @@ on earlyRounds repeat 15s when time < 105m and finished @-10,7 >= 1 do carry fir
   read -87,-64,12,20
   carry firearm-magazine 10 in @-76,-2
   carry firearm-magazine 10 in @-74,-2
-  carry firearm-magazine 10 in @-74,-4
-  carry firearm-magazine 10 in @-76,-4
   at 106m
   game --file sb_watch.lua
 ]
@@ -479,8 +484,8 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   carry advanced-circuit 8 in @-4,2
 ]
 [
-  # The belt press gets steel and gears locally. Send its first chips directly.
-  when made roboport >= 2 and done portWorks
+  # Let the belted press start as soon as it has gears and spare chips.
+  when done portWorks and (made roboport >= 2 or (finished @-14,58 >= 45 and have advanced-circuit >= 45))
   carry advanced-circuit 90 in @-16,53 --slot 2
   when made roboport >= 3
   carry steel-plate 45 in @0,2
@@ -509,9 +514,9 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
 ]
 [
   at 96m
-  recipe @0,-4 assembling-machine-1 iron-gear-wheel
   gearFeed: paste kw_gearfeed.fkp @0,0 ghosts strict
-  carry iron-plate 32 in @0,-4
+  carry iron-plate 84 out @-5,65
+  carry iron-plate 84 in @0,-4
   at 96m20s
   # A regular pickup leaves the remaining iron to the yellow belt press.
   crossFeed: paste kw_crossfeed.fkp @0,0 ghosts strict
@@ -1830,17 +1835,20 @@ on grayPickup repeat 25s when time < 158m and made military-science-pack < 116 a
   upgrade @-26,65 stone-furnace steel-furnace
   upgrade @-23,65 stone-furnace steel-furnace
 ]
-# The upstream furnace at -24,59 can reach both steel pickups. Keep that one
-# hot as the western mills come up and give the other plates to gears and arms.
+# Three furnaces discharge into the port pickups. Release only the
+# downstream furnace that cannot deliver to either of them.
 [
   at 112m
   turn @-18,60 inserter E
-  turn @-20,60 inserter E
-  at 116m
-  turn @-22,60 inserter E
 ]
 # The plant beside the western mills gets gears and steel locally.
 # The belted press takes red circuits by robot. The original press supplies the first two ports.
+# Recover the three loaded iron furnaces when the frame lane is full.
+on pressIron repeat 240s when done frameIron and finished @-58,47 >= 80 and free iron-plate < 140 and ghosts roboport >= 1 do [
+  carry iron-plate 65 out @-58,45
+  carry iron-plate 65 out @-58,47
+  carry iron-plate 65 out @-58,49
+]
 on portIron repeat 120s when time >= 104m and made roboport < 10 and (time < 115m or free iron-plate >= 100) and have iron-plate >= 150 do carry iron-plate 75 in @0,-4
 [
   at 94m30s
@@ -2321,7 +2329,6 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
   at 112m05s
   game --file kw_range.lua
   # Empty the blocked return furnaces while the permanent outlets go in.
-  carry steel-plate 72 out @-24,59
   carry iron-plate 100 out @7,66
   carry iron-plate 96 out @5,66
   carry iron-plate 40 out @3,66
@@ -2347,7 +2354,6 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
   upgrade @12,33 inserter fast-inserter
   game --file kw_mall_watch.lua
   at 116m45s
-  carry steel-plate 20 out @-24,59
   carry iron-plate 80 out @5,66
   carry iron-plate 80 out @7,66
   carry iron-plate 36 in @12,31
@@ -2858,7 +2864,7 @@ on lakeEast repeat 950s when built lakeside and made uranium-fuel-cell >= 10 and
   carry pipe 30 in @-10,12
 ]
 on wetEnds repeat 30s when done turbines and finished @-10,12 >= 1 and ghosts pipe-to-ground >= 1 and have pipe-to-ground < 10 do carry pipe-to-ground 20 out @-10,12
-on wetHeader repeat 25s when done turbines and finished @-10,16 >= 1 and ghosts pipe >= 1 and have pipe < 40 do carry pipe 50 out @-10,16
+on wetHeader repeat 25s when done turbines and finished @-10,16 >= 1 and ghosts pipe >= 1 and have pipe < 40 do carry pipe 8 out @-10,16
 [
   when built pipeShop and free fast-inserter >= 2
   # Keep the engine outlet fast and the pipe stock outlet ordinary.
@@ -3463,7 +3469,7 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   westBooster: paste kw_port.fkp @-81,47 ghosts strict
 ]
 [
-  when done westRoad and (made roboport >= 10 or research land-mine)
+  when done westRoad and stands roboport >= 13 and (made roboport >= 10 or research land-mine)
   westAnchor: paste kw_westmill_anchor.fkp @0,0 ghosts strict
   wire @-127,54 small-electric-pole @-130,48 small-electric-pole copper
 ]
@@ -3491,7 +3497,7 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   when done coalHopper and have coal >= 210
   carry coal 200 in @-78,50
 ]
-on millCoal repeat 90s when time >= 107m and built coalHopper and have coal >= 105 do carry coal 90 in @-78,50
+on millCoal repeat 120s when time >= 107m and built coalHopper and have coal >= 105 do carry coal 90 in @-78,50
 # Empty the coal store even while the long pickup arm or drill crew is still arriving.
 on coalDispatch repeat 60s when done quarrySeven and (ghosts iron-chest < 1 or built quarrySeven) and have coal < 560 do carry coal 130 out @54,51
 [
@@ -4703,7 +4709,7 @@ on dispatchPort repeat 45s when time < 125m and made roboport >= 1 and made robo
   at 92m10s
   rowFuel: paste kw_westhopper.fkp @18,3 ghosts strict
 ]
-on rowCoal repeat 150s when built rowFuel and have coal >= 245 do carry coal 80 in @-60,53
+on rowCoal repeat 180s when built rowFuel and have coal >= 245 do carry coal 80 in @-60,53
 # Divert a backed-up stack from the last furnace to the bottleneck in the steam shop.
 on hotIron repeat 120s when done steamShop and finished @-52,53 >= 75 and have iron-plate < 100 do carry iron-plate 70 out @-52,53
 on pipeIron repeat 90s when done steamShop and have iron-plate >= 175 and (ghosts pipe >= 15 or ghosts boiler >= 1 or ghosts steam-engine >= 1) do carry iron-plate 60 in @-34,-23
@@ -4834,8 +4840,8 @@ on pairedIron48 repeat 150s when time >= 99m45s and done bank and finished @-48,
   wire @-58,68 small-electric-pole @-55,68 small-electric-pole copper
   wire @-51,56 medium-electric-pole @-50,61 small-electric-pole copper
 ]
-# Three long arms send engines over the working blue belt. Their belt
-# joins the spare side of the board pickup into the robot provider.
+# Five pickups send engines over the science belt to the robot provider.
+# The first and third are upstream of the starter machines.
 [
   at 103m
   when done hatchery
@@ -4843,7 +4849,9 @@ on pairedIron48 repeat 150s when time >= 99m45s and done bank and finished @-48,
   wire @-16,10 passive-provider-chest @-18,13 long-handed-inserter red
   wire @-18,13 long-handed-inserter @-24,13 long-handed-inserter red
   wire @-24,13 long-handed-inserter @-30,13 long-handed-inserter red
-  # Let all six keep using the original output while the lifts build.
+  wire @-30,13 long-handed-inserter @-36,13 long-handed-inserter red
+  wire @-36,13 long-handed-inserter @-42,13 long-handed-inserter red
+  # Keep the original output while the lifts build.
   when built motorQueue and built steelLift and done restore
   decon -31,13,-31,13
   decon -25,13,-25,13
@@ -4851,6 +4859,11 @@ on pairedIron48 repeat 150s when time >= 99m45s and done bank and finished @-48,
   # Keep the old pickup until the hatchery is online or engines are in stock.
   when built hatchery or have engine-unit >= 3
   decon -16,11,-16,11
+]
+[
+  # Give the first engine to the robots. The third can also serve science.
+  when built westMotors and built motorQueue and built steelLift
+  decon -43,13,-43,13
 ]
 
 # Keep the new red assemblers producing while the network bin is a ghost.
@@ -4886,10 +4899,12 @@ on redPickup58 repeat 30s when time >= 108m and time < 145m and done portChips a
 # Two small furnaces tap the steam feed after the circuit shop.
 # Long arms carry steel across the frame returns to the original machines.
 [
-  at 106m
+  at 93m05s
   when done steamIron and done wingBridge
   frameSteel: paste kw_botboost.fkp @0,0 ghosts strict
   wire @-49,5 small-electric-pole @-52,1 small-electric-pole copper
+  carry coal 24 in @-51,-7 --inventory fuel
+  carry coal 24 in @-51,0 --inventory fuel
 ]
 on frameFuel repeat 3000s when done frameSteel and have solid-fuel >= 48 do (
   carry solid-fuel 24 in @-51,-7 --inventory fuel
@@ -4914,6 +4929,55 @@ on chargeBoards repeat 15s when time >= 100m and time < 135m and done robotBoard
   wire @39,25 small-electric-pole @42,23 small-electric-pole copper
 ]
 on boardReserve repeat 15s when done scienceBoards and finished @44,23 >= 2 and have electronic-circuit < 12 do carry electronic-circuit 4 out @44,23
+
+# Share the starter's circuit buffer and supply 50 grenade crafts for mine research.
+[
+  when done linePress and time >= 110m and ghosts assembling-machine-1 >= 5
+  carry electronic-circuit 24 out @24,32 --inventory crafter_input
+  carry electronic-circuit 24 in @-74,46
+  carry iron-plate 72 in @24,32
+]
+[
+  when finished @47,16 >= 6 and made military-science-pack < 100
+  carry iron-plate 90 in @47,16
+  when finished @47,16 >= 20 and made military-science-pack < 100
+  carry iron-plate 100 in @47,16
+  carry iron-plate 80 in @35,16
+]
+[
+  at 105m
+  when done ridgeGuard
+  carry firearm-magazine 10 in @-76,-4
+  when done highGuard
+  carry firearm-magazine 10 in @-74,-4
+]
+# Send the western plate surplus under the steel and copper lanes.
+# The engine bank keeps its own pipes while the other shop fills the mall.
+[
+  when done frameIron and done westRelay and done steamIron
+  enginePipe: paste kw_enginepipe.fkp @0,0 ghosts strict
+  wire @-31,20 small-electric-pole @-28,22 small-electric-pole copper
+]
+
+# Take one arm of iron before the belt gear press. Run to the drill and
+# machine splitter through either the tunnel or the long arm over the belt bin.
+[
+  at 92m
+  pitLift: paste kw_pitlift.fkp @0,0 ghosts strict
+  wire @15,65 medium-electric-pole @9,67 small-electric-pole copper
+]
+# Export from the full copper lane after both wire pickups. Keep collecting
+# the upper shelf until the chest can supply the ammunition and wire shops.
+[
+  when done westRelay and done sideLanes and done upperCopper
+  copperExport: paste kw_copperbin.fkp @0,0 ghosts strict
+]
+on shelfCopper repeat 300s when done northCopperRow and finished @-63,0 >= 60 and free copper-plate < 40 and made military-science-pack < 110 do [
+  carry copper-plate 75 out @-63,0
+  carry copper-plate 75 out @-61,0
+  carry copper-plate 75 out @-59,0
+  carry copper-plate 75 out @-57,0
+]
 
 )
 end 240m

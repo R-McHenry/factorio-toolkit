@@ -1,4 +1,4 @@
-"""Keep the first steel pickup active and release the rest of the plate lane to gears.
+"""Keep all three steel furnaces upstream of the port pickups supplied.
 
 Check from ember with PYTHONPATH=C:/fk python -B kw_portgears.py.
 """
@@ -28,14 +28,11 @@ ORDER="""# Both direct-mining furnaces drop iron onto the plate lane serving the
   carry coal 32 in @-23,65 --inventory fuel
   when research advanced-material-processing
 """+EARLY+"""]
-# The upstream furnace at -24,59 can reach both steel pickups. Keep that one
-# hot as the western mills come up and give the other plates to gears and arms.
+# Three furnaces discharge into the port pickups. Release only the
+# downstream furnace that cannot deliver to either of them.
 [
   at 112m
   turn @-18,60 inserter E
-  turn @-20,60 inserter E
-  at 116m
-  turn @-22,60 inserter E
 ]
 """
 
@@ -70,7 +67,8 @@ def campaign(path):
         assert rows[x,67][:2]==('electric-mining-drill',0)
     for x in (-24,-22,-20,-18):
         assert rows[x,60][:2]==('inserter',8)
-        if x!=-24:rows[x,60]=('inserter',4,rows[x,60][2])
+        assert ('turn @%d,60 inserter E'%x in text)==(x==-18)
+        if x==-18:rows[x,60]=('inserter',4,rows[x,60][2])
     # Recreate the two deliberate gaps in the starter mining row.
     for x in (-14,-11):
         for y in (65,67):rows.pop((x,y))
@@ -90,8 +88,10 @@ def check_routes(rows,missing):
     for p in [(-26,65),(-23,65),(-64,60)]:
         targets=reach(p,'iron-plate')
         assert at[-14,58] in targets and at[-24,59] in targets,p
-        assert all(at[x,59] not in targets for x in (-22,-20,-18))
-    assert at[-16,53] in reach((-24,59),'steel-plate')
+        assert all(at[x,59] in targets for x in (-22,-20))
+        assert at[-18,59] not in targets
+    for x in (-24,-22,-20):
+        assert at[-16,53] in reach((x,59),'steel-plate'),x
     assert at[-16,53] in reach((-14,58),'iron-gear-wheel')
     assert at[-16,53] not in reach((-18,59),'steel-plate')
     assert at[-8,46] in reach((-8,50),'iron-gear-wheel')

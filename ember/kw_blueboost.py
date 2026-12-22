@@ -1,8 +1,8 @@
 """Give engines two independent outlets while preserving the starter lab line.
 
-The first six machines alternate robot and chemical science work. The four
-additional western machines all feed science. No cut in the working belt,
-new splitter, chest, assembler or underground end is needed for the change.
+Steel arrives from the west. The first engine serves the robot provider,
+the second feeds science, and the third can send engines to either outlet.
+The six starter machines alternate robot and chemical science work.
 Run python -B kw_blueboost.py to check both plans, before or after integration.
 """
 from dataclasses import replace
@@ -18,12 +18,13 @@ from kw_masonry import terrain
 from kw_westbelts import compile_site
 
 NAME='kw_blueboost'
-ROBOT=(-31,-25,-19)
-SCIENCE=(-43,-40,-37,-34,-28,-22,-16)
+ROBOT=(-43,-31,-25,-19)
+SHARED=(-37,)
+SCIENCE=(-40,-34,-28,-22,-16)
 BIN=(-16,10)
 ARM=(-18,10)
-ORDER="""# Three long arms send engines over the working blue belt. Their belt
-# joins the spare side of the board pickup into the robot provider.
+ORDER="""# Five pickups send engines over the science belt to the robot provider.
+# The first and third are upstream of the starter machines.
 [
   at 103m
   when done hatchery
@@ -31,7 +32,9 @@ ORDER="""# Three long arms send engines over the working blue belt. Their belt
   wire @-16,10 passive-provider-chest @-18,13 long-handed-inserter red
   wire @-18,13 long-handed-inserter @-24,13 long-handed-inserter red
   wire @-24,13 long-handed-inserter @-30,13 long-handed-inserter red
-  # Let all six keep using the original output while the lifts build.
+  wire @-30,13 long-handed-inserter @-36,13 long-handed-inserter red
+  wire @-36,13 long-handed-inserter @-42,13 long-handed-inserter red
+  # Keep the original output while the lifts build.
   when built motorQueue and built steelLift and done restore
   decon -31,13,-31,13
   decon -25,13,-25,13
@@ -39,6 +42,11 @@ ORDER="""# Three long arms send engines over the working blue belt. Their belt
   # Keep the old pickup until the hatchery is online or engines are in stock.
   when built hatchery or have engine-unit >= 3
   decon -16,11,-16,11
+]
+[
+  # Give the first engine to the robots. The third can also serve science.
+  when built westMotors and built motorQueue and built steelLift
+  decon -43,13,-43,13
 ]
 """
 PRIME="""# One small batch to the two furthest science engines and two robot
@@ -74,8 +82,12 @@ def paired_steel():
 
 
 def integrated(text):
-    if f'motorQueue: paste {NAME}.fkp' in text:
+    if ORDER in text:
         return text
+    if f'motorQueue: paste {NAME}.fkp' in text:
+        i=text.index('# Three long arms send engines over the working blue belt.')
+        j=text.index('\n]\n',i)+3
+        return text[:i]+ORDER+text[j:]
     i=text.index('# Keep a direct engine route into the twelve blue machines.')
     j=text.index('\n]\n',i)+3
     assert 'motorQueue: paste kw_motorsupply_split.fkp' in text[i:j]
@@ -133,11 +145,14 @@ def paths(base,cat,rows):
     def targets(q,item):
         return {k for k,_ in lanes.reach(graph,[v for v in graph.nodes if v[0]==at[q]],items=(item,))}
     blue={at[x,-10] for x in range(25,59,3)}
-    for x in ROBOT+SCIENCE:
+    assert sorted(ROBOT+SHARED+SCIENCE)==list(range(-43,-15,3))
+    for x in ROBOT+SHARED+SCIENCE:
         assert rows[x,15][2]['recipe']=='engine-unit'
         goals=targets((x,15),'engine-unit')
         if x in ROBOT:
             assert at[BIN] in goals and goals.isdisjoint(blue),x
+        elif x in SHARED:
+            assert at[BIN] in goals and blue<=goals,x
         else:
             assert blue<=goals and at[BIN] not in goals,x
     assert at[BIN] in targets((-21,10),'electronic-circuit')
@@ -166,7 +181,7 @@ def verify(text,cat,site):
         assert f'carry coal 20 in @{x},48 --inventory fuel' in text
     pads={q for e in site.entities.values() for q in site.cells(cat,e)}
     _,blocked,_,chunks=terrain()
-    assert len(pads)==16 and not pads&blocked
+    assert len(pads)==30 and not pads&blocked
     assert all((x//32,y//32) in chunks for x,y in pads)
     rows={}
     def add(l,dx=0,dy=0):
@@ -191,15 +206,24 @@ def verify(text,cat,site):
     assert rows[-14,12][:2]==('transport-belt',0)
     rows[-14,11]=('transport-belt',0,{})
     prev=BIN
-    for x in reversed(ROBOT):
+    assert all(rows[x,11][:2]==('transport-belt',4) for x in range(-42,-20))
+    for x in sorted(ROBOT+SHARED,reverse=True):
         q=(x+1,13)
         n,d,a=rows[q]
         assert (n,d)==('long-handed-inserter',8) and a['circuit_enabled']=='true'
         assert json.loads(a['circuit_condition'])==dict(comparator='<',constant=10,first_signal=dict(name='engine-unit',type='item'))
         assert dist(prev,q)<=6
+        source=rows[prev][0]
+        assert f'wire @{prev[0]},{prev[1]} {source} @{q[0]},{q[1]} {n} red' in ORDER
         assert rows[x-1,13][0]=='small-electric-pole'
         prev=q
-        assert rows.pop((x,13))[:2]==('inserter',8)
+        assert rows[x,13][:2]==('inserter',8)
+        cut=f'decon {x},13,{x},13'
+        if x in ROBOT:
+            assert text.count(cut)==1
+            rows.pop((x,13))
+        else:
+            assert cut not in text
     assert rows.pop((-16,11))[:2]==('inserter',8)
     paths(site,cat,rows)
 
@@ -209,7 +233,7 @@ def check():
     site=compile_site(cat,False,NAME)
     for path in ('kilnway-open.plan','kilnway.plan'):
         verify(Path(path).read_text(),cat,site)
-        print(path,'Eight paired steel bridges, three robot and seven blue outlets, all twelve chemical assemblers, lab reach, provider and control checked.')
+        print(path,'Eight paired steel bridges, four robot, five blue and one shared outlet, all twelve chemical assemblers, lab reach, provider and control checked.')
 
 
 if __name__=='__main__':

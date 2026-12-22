@@ -25,7 +25,7 @@ ORDERS = f"""# Three pairs of underground ends connect the two exchangers and th
   carry pipe 30 in @-10,12
 ]
 on wetEnds repeat 30s when {ENDS} do carry pipe-to-ground 20 out @-10,12
-on wetHeader repeat 25s when {HEADER} do carry pipe 50 out @-10,16
+on wetHeader repeat 25s when {HEADER} do carry pipe 8 out @-10,16
 """
 
 

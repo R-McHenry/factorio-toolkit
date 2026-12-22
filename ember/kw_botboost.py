@@ -37,10 +37,12 @@ ORDERS = """# Redistribute 30 of the 100 boards in the finisher chest at 1h30.
 # Two small furnaces tap the steam feed after the circuit shop.
 # Long arms carry steel across the frame returns to the original machines.
 [
-  at 106m
+  at 93m05s
   when done steamIron and done wingBridge
   frameSteel: paste kw_botboost.fkp @0,0 ghosts strict
   wire @-49,5 small-electric-pole @-52,1 small-electric-pole copper
+  carry coal 24 in @-51,-7 --inventory fuel
+  carry coal 24 in @-51,0 --inventory fuel
 ]
 on frameFuel repeat 3000s when done frameSteel and have solid-fuel >= 48 do (
   carry solid-fuel 24 in @-51,-7 --inventory fuel
@@ -52,7 +54,14 @@ on frameFuel repeat 3000s when done frameSteel and have solid-fuel >= 48 do (
 def integrated(text):
     if ORDERS in text:
         return text
-    assert 'frameSteel:' not in text
+    if 'frameSteel:' in text:
+        old = '  at 106m\n  when done steamIron and done wingBridge'
+        text = text.replace(old, old.replace('106m','93m05s'))
+        wire = '  wire @-49,5 small-electric-pole @-52,1 small-electric-pole copper'
+        if wire+'\n]' in text:
+            text = text.replace(wire+'\n]', ORDERS[ORDERS.index(wire):ORDERS.index('\non frameFuel')])
+        assert text.count(ORDERS)==1
+        return text
     old = 'request @-28,-2 requester-chest electronic-circuit=20'
     assert text.count(old)==1
     text = text.replace(old, old[:-2]+'12')

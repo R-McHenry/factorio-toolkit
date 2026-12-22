@@ -1,0 +1,50 @@
+fkp 3 kw_enginepipe
+inst auxiliary module origin -26,22 rot 0 box -27,-2,1,20
+inst auxiliary/link literal origin -26,22 rot 0
+inst auxiliary/press module origin -26,22 rot 0 box -1,-1,1,1
+inst auxiliary/press/m literal origin -26,22 rot 0
+e auxiliary/link/1 inserter -53,42 W filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+e auxiliary/link/2 transport-belt -52,42 E
+e auxiliary/link/3 transport-belt -51,42 E
+e auxiliary/link/4 transport-belt -50,42 E
+e auxiliary/link/5 transport-belt -49,42 E
+e auxiliary/link/6 transport-belt -48,42 E
+e auxiliary/link/7 transport-belt -47,42 E
+e auxiliary/link/8 transport-belt -46,42 E
+e auxiliary/link/9 underground-belt -45,42 E ug=in
+e auxiliary/link/10 underground-belt -43,42 E ug=out
+e auxiliary/link/11 transport-belt -42,42 E
+e auxiliary/link/12 transport-belt -41,42 E
+e auxiliary/link/13 transport-belt -40,42 E
+e auxiliary/link/14 underground-belt -39,42 E ug=in
+e auxiliary/link/15 underground-belt -37,42 E ug=out
+e auxiliary/link/16 transport-belt -36,42 E
+e auxiliary/link/17 transport-belt -35,42 E
+e auxiliary/link/18 transport-belt -34,42 E
+e auxiliary/link/19 transport-belt -33,42 E
+e auxiliary/link/20 transport-belt -32,42 E
+e auxiliary/link/21 transport-belt -31,42 E
+e auxiliary/link/22 underground-belt -30,42 E ug=in
+e auxiliary/link/23 underground-belt -28,42 E ug=out
+e auxiliary/link/24 transport-belt -27,42 E
+e auxiliary/link/25 transport-belt -26,42
+e auxiliary/link/26 transport-belt -26,41
+e auxiliary/link/27 transport-belt -26,40
+e auxiliary/link/28 transport-belt -26,39
+e auxiliary/link/29 underground-belt -26,38 ug=in
+e auxiliary/link/30 underground-belt -26,36 ug=out
+e auxiliary/link/31 transport-belt -26,35
+e auxiliary/link/32 transport-belt -26,34
+e auxiliary/link/33 transport-belt -26,33
+e auxiliary/link/34 transport-belt -26,32
+e auxiliary/link/35 transport-belt -26,31
+e auxiliary/link/36 transport-belt -26,30
+e auxiliary/link/37 transport-belt -26,29
+e auxiliary/link/38 transport-belt -26,28
+e auxiliary/link/39 transport-belt -26,27
+e auxiliary/link/40 transport-belt -26,26
+e auxiliary/link/41 transport-belt -26,25
+e auxiliary/link/42 inserter -26,24 S
+e auxiliary/link/43 small-electric-pole -28,22
+e auxiliary/link/44 long-handed-inserter -26,20 S
+e auxiliary/press/m/m assembling-machine-2 -26,22 recipe=pipe

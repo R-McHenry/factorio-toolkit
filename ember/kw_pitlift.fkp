@@ -1,0 +1,18 @@
+fkp 3 kw_pitlift
+inst supply module origin 11,67 rot 0 box -2,-4,11,0
+inst supply/line literal origin 11,67 rot 0
+e supply/line/1 inserter 11,67 S filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+e supply/line/2 small-electric-pole 9,67
+e supply/line/3 transport-belt 11,66
+e supply/line/4 transport-belt 11,65
+e supply/line/5 transport-belt 11,64
+e supply/line/6 transport-belt 11,63 E
+e supply/line/7 transport-belt 12,63 E
+e supply/line/8 transport-belt 13,63 E
+e supply/line/9 transport-belt 14,63
+e supply/line/10 long-handed-inserter 16,63 W
+e supply/line/11 transport-belt 18,63 E
+e supply/line/12 transport-belt 19,63 E
+e supply/line/13 transport-belt 20,63 E
+e supply/line/14 transport-belt 21,63 E
+e supply/line/15 transport-belt 22,63 E

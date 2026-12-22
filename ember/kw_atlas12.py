@@ -64,7 +64,7 @@ def data():
             terrain['spans'].append([x,y,x+1])
     terrain['planned']=len(rows)
     # Use the same labels as the compiler. Keep independently ordered stamps
-    # (especially the western chain and uranium) separate from the five waves.
+    # (especially the western chain and uranium) separate from the six waves.
     owners={label:label if label in INDIVIDUAL else 'plant'+zone[0].upper()+zone[1:]
             for zone,labels in ZONES.items() for label in labels.split()}
     unopened=set(owners.values())-{'uranium'}
@@ -83,7 +83,7 @@ def data():
     priority=set(ZONES['works'].split()) - {'coal','steelrow','mill','cuMill','shop','shopPort','busPort'}
     priority.update(('speedway pressOre pressCross steelLift driveRelay driveCell driveMotor driveFrames plateBuffer hatchery hatchJoin hatchTip oilKit copperPass boardBridge pipeShop westRelay westQuarry westRoad westPort westBooster portBend westBlanks kilnPair wingBridge drillMetal motorQueue motorSteelLine siegeFeed quarrySeven hiveFuel upperCopper pitCrew turbines grid wireAssist westDig westMix westRow westBins westLink westFuel coalHopper bankFuel rowFuel northCopperRow eastPower motorIron blueTail pitGuard linePress labPush drillCircuits westCoal westTunnels coalReserve primeCore techGears cratePress machineFeed machineStore pitFuel spentBin portChips '
                      'relaySteel bank portWorks westBuffer primeMetals armWing armSpan robotBoards '
-                     'frameLift poleWire lineStore westGearHands wirePlate amFeed westDraw copperInfill prime pressArms study foundryArms foundryFast pressFeed starterReach beltMill westBelts redOre redOverflow redSpur studyBoost steamIron caseShop poleFeed caseFeed').split())
+                     'frameLift poleWire lineStore westGearHands wirePlate amFeed westDraw copperInfill prime pressArms study foundryArms foundryFast pressFeed starterReach beltMill westBelts redOre redOverflow redSpur studyBoost steamIron caseShop poleFeed caseFeed pitLift enginePipe copperExport').split())
     terrain['priority']=[i for i,key in enumerate(names) if (key[0] in priority and key[5]!="plantUtilities") or key[5]=="plantWorks"]
     # Keep the field layers useful around the inherited mall. Recipes in
     # the 90-minute save may have been reassigned, so use live inventory.
@@ -121,6 +121,8 @@ def scope():
 
 # New openings share the same views, production table and map labels.
 OPENINGS={
+    'kw_mainline128':'Bus workshop and eastern iron first',
+    'kw_ironflight141':'Engine lift and science circuits',
     'kw_twostream124':'Independent ore lines and steel exports',
     'kw_mixedworks124':'Mixed inserter workshop',
     'kw_prioritybridge112':'Early red pickup and iron lifts',
@@ -164,11 +166,13 @@ def district_progress(names,rows,sites,world):
             title='Roboports and red circuits'
         elif label in ('armWing','armSpan','eastPower'):
             title='Inserter wing and power'
-        elif label in ('scienceBoards','westBlanks','caseShop','caseFeed','cratePress','machineFeed','machineStore','lineStore','westBins'):
+        elif label in ('bus','shop','busPort'):
+            title='Bus and main workshop'
+        elif label in ('pitLift','scienceBoards','westBlanks','caseShop','caseFeed','cratePress','machineFeed','machineStore','lineStore','westBins'):
             title='Machine and chest production'
-        elif label in ('frameSteel','frameIron','motorQueue','motorSteelLine','steelLift','westMotors','wingBridge','hatchery','hatchJoin','hatchTip','frameLift','driveMotor','driveCell','driveFrames'):
+        elif label in ('frameSteel','frameIron','enginePipe','motorQueue','motorSteelLine','steelLift','westMotors','wingBridge','hatchery','hatchJoin','hatchTip','frameLift','driveMotor','driveCell','driveFrames'):
             title='Engines and robot supply'
-        elif label in ('siegeFeed','kilnPair','blast','blastStore','chargeTools','charges','chargeEast','gray','grayHandling','grayTransfers','pitGuard'):
+        elif label in ('copperExport','siegeFeed','kilnPair','blast','blastStore','chargeTools','charges','chargeEast','gray','grayHandling','grayTransfers','pitGuard'):
             title='Mine supply and pit defence'
         elif zone=='defence' or q[2]=='land-mine':
             title='Defence and perimeter'
@@ -184,7 +188,7 @@ def district_progress(names,rows,sites,world):
     assert len(totals)==len(target)==sum(map(len,groups.values()))
     order=['West iron','Steel for construction','Roboports and red circuits',
            'Inserter wing and power','Machine and chest production','Engines and robot supply',
-           'Mine supply and pit defence','Other early supplies']
+           'Mine supply and pit defence','Bus and main workshop','Other early supplies']
     assert all(g in groups for g in order)
     order+=sorted(set(groups)-set(order))
     display={'All Nauvis sites':totals,**{title:groups[title] for title in order}}
@@ -260,7 +264,7 @@ def survey_layers(sites):
     recent=[]
     for run in OPENINGS:
         recent.extend(history_layer(sites,run))
-        recent.extend(read_layers(sites,run,(5755,5985,6295,6350,6595,6710,6715,7075,7430,7795,7910,8390,8990,9590)))
+        recent.extend(read_layers(sites,run,(5755,5985,6295,6350,6595,6710,6715,7075,7430,7490,7670,7795,7905,7910,8390,8990,9590)))
     return (recent + history_layer(sites, 'kw_supplyfirst105b') +
             read_layers(sites, 'kw_supplyfirst105b', (5985,6295)) +
             history_layer(sites, 'kw_direct110') +
@@ -513,6 +517,7 @@ const posts=rows.filter(q=>names[q[4]][2]=='roboport');
 const interior=k=>names[k][1].startsWith('kw_rim_spur');
 const early=new Set(field.priority);
 const waveBox=toggle('wave');
+const waveView=tabs.length;
 let waveKeys=null;
 field.waves.forEach((group,i)=>{
  const option=document.createElement('option');
@@ -522,8 +527,16 @@ field.waves.forEach((group,i)=>{
 waveBox.onchange=()=>{
  waveKeys=waveBox.value===''?null:new Set(field.waves[Number(waveBox.value)].keys);
  if(waveKeys)toggle('priority').checked=false;
- const target=['First builds','Bus ore','Main bus','Main bus','Districts'][Number(waveBox.value)];
- if(waveKeys)select(tabs.findIndex(t=>t[0]===target));else{active=-1;draw()}
+ if(!waveKeys){active=-1;draw();return}
+ const group=field.waves[Number(waveBox.value)];
+ const box=[Infinity,Infinity,-Infinity,-Infinity];
+ for(const [x,y,width,height,k] of rows){
+   if(!waveKeys.has(k))continue;
+   box[0]=Math.min(box[0],x-4);box[1]=Math.min(box[1],y-4);
+   box[2]=Math.max(box[2],x+width+4);box[3]=Math.max(box[3],y+height+4)
+ }
+ tabs[waveView]=[group.label,...box];
+ select(waveView)
 };
 const show=k=>waveKeys?waveKeys.has(k):toggle('priority').checked?early.has(k):interior(k)?toggle('inland').checked:toggle('builds').checked||names[k][1].startsWith('kw_rim_')||['roboport','land-mine','gun-turret'].includes(names[k][2]);
 for(const id of ['reach','targets','builds','inland','priority'])toggle(id).onchange=()=>{if(id==='priority'&&toggle(id).checked){waveKeys=null;waveBox.value=''}active=-1;draw()};
