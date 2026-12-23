@@ -22,10 +22,13 @@ for stage, names in STAGES.items():
             if e.name == "roboport":
                 ports.setdefault(tuple(lay.xy(e)), stage)
 PLANT = [(-22, -26), (-22, -12), (-20, 6), (0, -14), (-2, -32)]
+PIPES = [(x, -19) for x in range(24, 150, 28)]        # over the long pipes from the west wells: no port stands along them, and a few biters a visit kept the oil off for good
 if __name__ == "__main__":
     turrets, by = [], {}
-    spots = [("pickets0", x, y, 10) for x, y in PLANT] + [(stage, px + sx * REACH, py + sy * REACH, APART) for stage in STAGES for px, py in sorted(p for p, s in ports.items() if s == stage)
-                                                          for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1))]
+    spots = [("pickets0", x, y, 10) for x, y in PLANT]
+    for stage in STAGES:
+        spots += [(stage, px + sx * REACH, py + sy * REACH, APART) for px, py in sorted(p for p, s in ports.items() if s == stage) for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1))]
+        spots += [("pickets1", x, y, 14) for x, y in PIPES if stage == "pickets0"]
     for stage, cx, cy, apart in spots:
         if any(max(abs(cx - x), abs(cy - y)) < apart for x, y in turrets):
             continue
@@ -37,6 +40,8 @@ if __name__ == "__main__":
             by[x, y] = stage
         else:
             print("  no ground for one at", (cx, cy))
+    early = [p for p, s in ports.items() if s in ("pickets0", "pickets1")]
+    print("  out of builders' reach:", *(t for t in turrets if by[t] == "pickets1" and not any(max(abs(t[0] - x), abs(t[1] - y)) < 53 for x, y in early)))
     ent("pickets", [f"{by[t]}_{i}: gun-turret {t[0]},{t[1]}" for i, t in enumerate(turrets)])
     print({s: sum(v == s for v in by.values()) for s in STAGES}, "turrets round", len(ports), "ports")
     d, lay = district("pickets", box=(-110, -200, 600, 350), pole=None)

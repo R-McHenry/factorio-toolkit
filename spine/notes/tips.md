@@ -258,3 +258,7 @@
   line, waited behind them. Ask small, and let the builders bring a one-off thousand (`carry`): there are a hundred and sixty of them, idle between two pastes.
 - Files that share cells have an order: a join's splitter stands where a column's belt was. Pasting the column again puts the belt back, and copper falls to nothing with every drill and furnace whole. After any
   repair by hand, ask the ground for all of it (`lab/missing.py`), and paste in the plan's order.
+- Turrets round the ports leave the long pipes bare: two lines from the west wells, 140 cells with no port along them, bitten through twenty-eight times in an hour, and plastic stood at nothing. A pipe with one
+  hole carries nothing at all, a belt with one hole loses a belt. Guns every twenty-eight cells over them, inside a port's reach.
+- Count a hold with everything that rides: the trip, what the planets before go on needing, their packs, the ship's own rounds. Each list alone fitted; together they filled 116 of 119 slots, and the ship
+  waited for six more slots of iron that no rocket could bring.
