@@ -183,6 +183,8 @@ the armoury on the starter's red packs' hub (`armoury.fk`). Later turrets and ma
 
 When the lasting power stands, the ring goes up seven cells inside the mines: 83 big poles, some three lasers against each, a stand every 26 cells (`make_lasers.py`, `lasers.fkp`), all one grid;
 along the far copper's north and east a second stand between each two (`make_thick.py`), where forty lasers an hour went; and the uranium's south and west, which the ring had missed.
+Beyond the ring stand three outposts (`outpost.fk`, `make_outpost.py`): a roboport of its own, eight lasers and mines, east of the wall, under the far field and at the coal's west end. From the first two
+the ground before them is sown with mines, on which nothing settles.
 Lasers eat no magazines, so nothing has to be carried to them, and the spider may leave. It goes its rounds while no burner inserter stands on Nauvis (a mast of a kind the plan uses nowhere else); the plan sets one beside the silo (`mark0`)
 when the ship is nearly loaded.
 

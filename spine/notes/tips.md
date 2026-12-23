@@ -334,3 +334,14 @@
 - A loop that is topped up to the brim cannot take anything back. Aquilo's coolant comes back hot, the maker of new coolant filled every hole the moment it opened, and the quantum processor stood with its work
   done and nowhere to put the rest. Whatever fills a loop stops short of full; here the count of packs in store tells it when, a condition on a machine that stood there already, where a tank had cost sixty
   heat pipes. Before a new piece: does something that stands already know what I need to know?
+- What is in short supply goes to whoever is first in line, and the last in line stops altogether. One tap filled its red circuits before a plate of plastic went on, so blue packs ran at two thousand an hour and
+  the structures at nothing, and with them every rocket and every yellow pack. While something is short, share it at the split; when there is enough, sharing costs nothing.
+- When all waits on one thing, look for what ends the wait and fetch that first. Coal gives plastic as soon as five hundred metal packs come home, and four thousand lay on Vulcanus for three hours while the
+  ship loaded for the next planet, slowly, for want of plastic.
+- A place that is attacked again and again costs what rebuilds it. Two gun posts before a new nest cost two hundred and fifty robots in a quarter of an hour. Count what dies while mending, not only what is mended.
+  The answer was the tip I was given at the start: a stand with its own port near by, and mines on the nest: sixteen dead in ten minutes. And mines sown before anybody comes keep the ground empty.
+- A worm that outranges my guns and sits just past the port's reach shoots every robot that comes. Reach first, then the mines.
+- What goes up before its recipe is known stands empty for ever after. Look for machines without a recipe after every study that brings one.
+- I had learned on the way to Aquilo that a pad takes what it once asked for out of a hold that comes by, and cured it there. The two trips before it still had the fault. A lesson is not learned till every place
+  that can have the same fault has been looked at.
+- A ship with a ghost aboard is never "loaded" anywhere but at home. What a ship is to be fitted with lands at home first; then its place is pasted.
