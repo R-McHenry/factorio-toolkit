@@ -4,6 +4,17 @@ from steady50_ninety
 # completion signals for the few steps that touch standing machinery.
 # Load a mobile construction crew at the original parking spot.
 # Robot and drill transfers begin before the first distribution of jobs.
+# Put the engine route in the first belt orders. Leave the ore belt
+# intact while the splitter and tunnel build on empty tiles.
+[
+  at 90m02s
+  steelLift: paste kw_researchdrive.fkp @0,0 ghosts strict
+  secondFeed: paste kw_steelcut.fkp @0,0 ghosts strict
+  when built secondFeed
+  turn @-42,55 transport-belt N
+  turn @-41,62 transport-belt N
+  turn @-39,62 transport-belt S
+]
 [
   game --file spider.lua requests clear
   carry construction-robot 16 out @-14,-23 --inventory roboport_robot
@@ -868,7 +879,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 # Use whole packs of boards to supply the starter while its belt arm is in flight.
 # The same circuit lane feeds both the press and the drill bench.
 # Reserve a batch for the press if both inserters and green packs slow.
-on starterBoards repeat 30s when time >= 91m and (made inserter < 1823 or (flow inserter < 20/min and flow logistic-science-pack < 6/min)) and have electronic-circuit >= 20 and ghosts inserter >= 5 do carry electronic-circuit 20 in @20,32 --slot 2
+on starterBoards repeat 30s when time >= 91m and (made inserter < 1823 or (time < 104m and flow inserter < 20/min and flow logistic-science-pack < 6/min)) and have electronic-circuit >= 20 and ghosts inserter >= 5 do carry electronic-circuit 20 in @20,32 --slot 2
 # Give one inherited long arm to the iron feed before the remote jobs compete.
 [
   openIron: decon 8,57,8,57
@@ -1367,7 +1378,7 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
 # The eight-pair steel mill and its pickup can build independently of the starter.
 [
   # Reserve the splitter and the furnace arms while the starter has splitters.
-  at 91m40s
+  at 90m42s
   bank: paste kw_scholar_steel.fkp @0,0 ghosts
   at 94m25s
   wire @-31,54 small-electric-pole @-35,54 small-electric-pole copper
@@ -2568,6 +2579,7 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
   at 114m30s
   game --file deltastats.lua
   carry copper-plate 75 out @-62,10
+  upgrade @18,31 inserter fast-inserter
   upgrade @20,30 inserter fast-inserter
   upgrade @12,33 inserter fast-inserter
   game --file kw_mall_watch.lua
@@ -3251,9 +3263,8 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   carry coal 20 in @-24,59 --inventory fuel
 ]
 [
-  # Build the engine belt with its steel bank, before the bus consumes belts.
-  when done bank
-  steelLift: paste kw_researchdrive.fkp @0,0 ghosts strict
+  # Tie the new crossing pole into the existing grid.
+  when done bank and done steelLift
   wire @-28,30 medium-electric-pole @-28,35 small-electric-pole copper
   when done steelLift and made assembling-machine-2 >= 26 and (made roboport >= 2 or time >= 108m)
   westMotors: paste kw_scholar_motors.fkp @0,0 ghosts strict
@@ -3509,7 +3520,7 @@ on plantWood repeat 420s when time >= 125m and free wood < 110 do game --file kw
 
 # The steel lift makes one of the ten starting requesters redundant.
 [
-  when built steelLift
+  when built steelLift and finished @-44,48 >= 1
   oldSteelDesk: decon -36,20,-36,21
   when built oldSteelDesk and done plantCampus and have requester-chest >= 1
   facultyDesk: paste kw_supplement_desk.fkp @0,0 ghosts strict
@@ -4700,7 +4711,7 @@ on pairedIron48 repeat 150s when time >= 99m45s and done bank and finished @-48,
 # Five pickups send engines over the science belt to the robot provider.
 # The first and third are upstream of the starter machines.
 [
-  at 103m
+  at 93m
   when done hatchery
   motorQueue: paste kw_blueboost.fkp @0,0 ghosts strict
   wire @-16,10 passive-provider-chest @-18,13 long-handed-inserter red

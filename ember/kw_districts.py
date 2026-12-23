@@ -598,7 +598,12 @@ def check_supply(plan):
     assert len([s for s in pickup if s.startswith('wire ')]) == 2
     assert 'at 93m10s' in track('topCopperBin: decon')
     bank = track('bank: paste kw_scholar_steel.')
-    assert bank[0]=='at 91m40s' and bank[1].startswith('bank: paste ') and bank[2]=='at 94m25s'
+    opening=track('secondFeed: paste')
+    assert opening[:3]==['at 90m02s','steelLift: paste kw_researchdrive.fkp @0,0 ghosts strict',
+                         'secondFeed: paste kw_steelcut.fkp @0,0 ghosts strict']
+    assert opening[3:]==['when built secondFeed','turn @-42,55 transport-belt N',
+                         'turn @-41,62 transport-belt N','turn @-39,62 transport-belt S']
+    assert bank[0]=='at 90m42s' and bank[1].startswith('bank: paste ') and bank[2]=='at 94m25s'
     assert track('moveWest: decon')[:2]==['at 94m15s','when done starterReach and done copper']
     # At 101m30s the second fresh port is made but its delivery is still open.
     tokens=track('westBooster: paste')[0].split()[1:]

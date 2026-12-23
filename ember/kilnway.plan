@@ -6,6 +6,17 @@ from steady50_ninety
 # Reuse the east six sulfur arms while the starter lab queue uses red and green.
 # The other six stay on chemical science. Restore these exact cells after the
 # two presses have supplied thirty replacement long arms (27 already made).
+# Put the engine route in the first belt orders. Leave the ore belt
+# intact while the splitter and tunnel build on empty tiles.
+[
+  at 90m02s
+  steelLift: paste kw_researchdrive.fkp @0,0 ghosts strict
+  secondFeed: paste kw_steelcut.fkp @0,0 ghosts strict
+  when built secondFeed
+  turn @-42,55 transport-belt N
+  turn @-41,62 transport-belt N
+  turn @-39,62 transport-belt S
+]
 [
   freeTap42: decon 42,-12,42,-12
   freeTap45: decon 45,-12,45,-12
@@ -2399,6 +2410,7 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
   at 114m30s
   game --file deltastats.lua
   carry copper-plate 75 out @-62,10
+  upgrade @18,31 inserter fast-inserter
   upgrade @20,30 inserter fast-inserter
   upgrade @12,33 inserter fast-inserter
   game --file kw_mall_watch.lua
@@ -3407,9 +3419,8 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   carry coal 20 in @-24,59 --inventory fuel
 ]
 [
-  # Build the engine belt with its steel bank, before the bus consumes belts.
-  when done bank
-  steelLift: paste kw_researchdrive.fkp @0,0 ghosts strict
+  # Tie the new crossing pole into the existing grid.
+  when done bank and done steelLift
   wire @-28,30 medium-electric-pole @-28,35 small-electric-pole copper
   when done steelLift and made assembling-machine-2 >= 26 and (made roboport >= 2 or time >= 108m)
   westMotors: paste kw_scholar_motors.fkp @0,0 ghosts strict
@@ -3779,7 +3790,7 @@ on coalDispatch repeat 60s when done quarrySeven and (ghosts iron-chest < 1 or b
 ]
 # The steel lift makes one of the ten starting requesters redundant.
 [
-  when built steelLift
+  when built steelLift and finished @-44,48 >= 1
   oldSteelDesk: decon -36,20,-36,21
   when built oldSteelDesk and done faculty and free requester-chest >= 1
   facultyDesk: paste kw_supplement_desk.fkp @0,0 ghosts strict
@@ -4967,7 +4978,7 @@ on pairedIron48 repeat 150s when time >= 99m45s and done bank and finished @-48,
 # Five pickups send engines over the science belt to the robot provider.
 # The first and third are upstream of the starter machines.
 [
-  at 103m
+  at 93m
   when done hatchery
   motorQueue: paste kw_blueboost.fkp @0,0 ghosts strict
   wire @-16,10 passive-provider-chest @-18,13 long-handed-inserter red
