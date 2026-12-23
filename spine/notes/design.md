@@ -70,7 +70,7 @@ power when they are pasted; `lab/reach.py` ground no port covers; `lab/nets.py` 
 
 The east lanes end above the cliff that runs from (130,298) to (139,318): a rib below row 296 stands in the west.
 
-South of row 212 the labs' loop goes on to row 296 (`packs.fk`): the landing pad and the hands for the packs that
+South of row 212 the labs' loop goes on to row 296 (`packs.fk`; what rots in the pad is burnt in a heating tower on its west, `pyre.fk`): the landing pad and the hands for the packs that
 come from space stand at its south end. East of the ribs, x 204-266: the silo yard (`silo.fk`), rows 252-300: six plants of solid fuel and six assemblers, eighteen rocket fuel a minute, which is a silo's own pace;
 with four it stood waiting for fuel half its time while structures and blue circuits lay full on their belts.
 
@@ -182,7 +182,7 @@ Inside the fence stand the pickets, gun turrets some twenty cells from every por
 the armoury on the starter's red packs' hub (`armoury.fk`). Later turrets and magazines come from two slots of the first mall that made labs and refineries before (`mall_arms`).
 
 When the lasting power stands, the ring goes up seven cells inside the mines: 83 big poles, some three lasers against each, a stand every 26 cells (`make_lasers.py`, `lasers.fkp`), all one grid;
-along the far copper's north and east a second stand between each two (`make_thick.py`), where forty lasers an hour went.
+along the far copper's north and east a second stand between each two (`make_thick.py`), where forty lasers an hour went; and the uranium's south and west, which the ring had missed.
 Lasers eat no magazines, so nothing has to be carried to them, and the spider may leave. It goes its rounds while no burner inserter stands on Nauvis (a mast of a kind the plan uses nowhere else); the plan sets one beside the silo (`mark0`)
 when the ship is nearly loaded.
 

@@ -326,3 +326,8 @@
 - Two orders for the same cell cancel each other (floor under floor: the robots build neither), and a hand on a mixed belt without a filter takes what jams its machine.
 - A word that takes no place takes the wrong one some day. "Drop" goes to whatever the ship hangs over; for two runs the ship had always been gone by then, and when its load was late the spider came down at home
   again, packed up in its pod. A timed word that is only safe because something else was quick needs that something as its condition.
+- A script that skips something must say so where I cannot miss it. The ring of lasers printed "no stand at" four times over the uranium's southern side and I read past it; two days later the biters read it too.
+  A wall is checked from the enemy's side: for each thing worth eating, what stands between it and the nearest nest, on all four sides.
+- Where the wall loses most, it is too thin, not unlucky. Forty lasers an hour went at one corner and were replaced without fail, and I took the replacing for health. A second stand between each two, and it was four.
+- What spoils needs an end too. Packs rotted in the pad until all its eighty slots were spoilage and the next ship's packs went into a storage chest at the far end of the base. A hand and a fire beside the pad.
+- A bench grows old: at 166 hours its first fields were empty and its bus dry, and for a while I took that for a fault of the design. The run will be done before; note the hour a field ends and compare.
