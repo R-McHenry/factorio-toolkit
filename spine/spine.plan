@@ -280,7 +280,7 @@ paste out/plant.fkp @0,0 ghosts
       paste out/coal2_join.fkp @0,0 ghosts
       when built heavy
       beyond: paste out/iron3_lines.fkp @0,0 ghosts     # the big iron field beside the copper, and the steelworks it feeds: floor for ships is steel
-      when built beyond and built yellow and built lake       # after the science it does not slow, and on the new plant's power: nine megawatts of drills
+      when built beyond and built lake       # first of all on the new plant's power, nine megawatts of drills: steel is what holds the rest up from here on
       field3: paste out/iron3.fkp @0,0 ghosts
       cols: paste out/steelworks.fkp @0,0 ghosts
       when built cols
@@ -297,11 +297,11 @@ paste out/plant.fkp @0,0 ghosts
       paste out/spine_a5.fkp @0,0 ghosts      # iron, copper and green circuits; b5 has the lanes east of them
       paste out/spine_b5.fkp @0,0 ghosts
       blues: paste out/blues.fkp @0,0 ghosts
-      when built blues and built heavy      # the far copper and its smelters, then the second mall, which makes the lasting power, then this
+      when built blues and built lake      # the lasting power first: structures for this science and floor for ships took three thousand steel an hour from under four centrifuges that wanted two hundred
       east7: paste out/yellow.fkp @0,0 ghosts
       when built east7
       yellow: paste out/yellow_in.fkp @0,0 ghosts
-      when built yellow and built lake      # a hundred red circuits a minute, which the reactors want first, and four megawatts, which they give
+      when built yellow      # a hundred red circuits a minute, and four megawatts
       west6: paste out/purple.fkp @0,0 ghosts
       paste out/packs.fkp @0,0 ghosts    # the labs' loop goes on south; its pad waits for the second mall, its poles hang on purple's
       turn @96,235 transport-belt S
