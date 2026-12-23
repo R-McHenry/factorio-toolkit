@@ -11,6 +11,21 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
 - **Two sushi intersections, one port:** with splitters (a small ring of its own), and without (four belts, one giant loop). Without
   splitters, a closed block of roads makes a second loop that never mixes; one splitter intersection on the block joins them.
 
+## Under way: bigger train intersections
+
+- Two tracks each way: a four-way in a few sizes, with a lane change on the approach and straights and bends that fit it.
+- First, a fairer test: earlier runs used 18 trains, so the roads may have set the pace instead of the junction.
+- Lock-up search on the four-ways, which has not been done yet.
+- **A raised-rail four-way with no crossings**, only splits and merges, with the same port as the flat ones. Two routes would then clash only
+  when they share a way in or a way out: 42 of 66 pairs could run at once, against 26 on flat track. Needs production science.
+
+## Investigated: rails in the toolkit (`RAILS.md`)
+
+- A generated junction works as a wrapped module after two small toolkit fixes: 125 of 125 pieces right in the game, built and as ghosts.
+- A rail port is a point with one of 16 angles, not a tile edge. A train net is a network, not a flow; nets join where ports kiss, and a kiss
+  between two networks is an error.
+- Next: rail interfaces, then the train net with its signals. After that a train network can be used in a run.
+
 ## Built: finely signalled train intersections (`junction/`)
 
 - An algorithm places the fewest chain signals that let the most routes run at once. Model and game agreed on every pair of routes.

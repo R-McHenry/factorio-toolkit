@@ -1,0 +1,90 @@
+diff --git a/fk/facts/catalog.py b/fk/facts/catalog.py
+index 82595902..b6d3b124 100644
+--- a/fk/facts/catalog.py
++++ b/fk/facts/catalog.py
+@@ -507,6 +507,9 @@ class Catalog:
+             if got is None:
+                 got = _cells.box_cells(_cells.footprint((0, 0), self.size(name),
+                                                         self._facing(name, d)))
++            else:
++                ox, oy = railtiles.corner(d)
++                got = [(dx + ox, dy + oy) for dx, dy in got]
+             shape = memo[key] = tuple(got)
+         x, y = cell
+         return {(x + dx, y + dy) for dx, dy in shape}
+@@ -529,7 +532,9 @@ class Catalog:
+         """The game position of an entity of ``name`` at origin ``cell`` facing ``d``: the game
+         boundary (G7), with the prototype's size."""
+         if self.is_rail(name):
+-            return float(cell[0]), float(cell[1])
++            from . import railtiles
++            ox, oy = railtiles.corner(d)
++            return float(cell[0] + ox), float(cell[1] + oy)
+         return _boundary.to_game(cell, self.size(name), self._facing(name, d))
+ 
+     def origin_of(self, name, gx, gy, d=None) -> tuple:
+@@ -539,7 +544,9 @@ class Catalog:
+             if gx != int(gx) or gy != int(gy):
+                 raise ValueError(f"position ({gx}, {gy}) is not a {name}'s: a rail stands on "
+                                  "whole positions")
+-            return int(gx), int(gy)
++            from . import railtiles
++            ox, oy = railtiles.corner(d)
++            return int(gx) - ox, int(gy) - oy
+         return _boundary.from_game(gx, gy, self.size(name), self._facing(name, d))
+ 
+     def drop_cell(self, name, cell, d=None):
+diff --git a/fk/facts/railtiles.py b/fk/facts/railtiles.py
+index 76808003..fc762506 100644
+--- a/fk/facts/railtiles.py
++++ b/fk/facts/railtiles.py
+@@ -43,6 +43,13 @@ RAIL_TILES = {
+ }
+ 
+ 
++def corner(direction):
++    """A rail's game position is a corner of its origin cell, and which corner turns with it: the cell's
++    north-west one facing north to east-north-east, then clockwise. So a rail turns with its module as
++    everything else does (G8, G11)."""
++    return ((0, 0), (1, 0), (1, 1), (0, 1))[int(direction or 0) % 16 // 4]
++
++
+ def shape(name, direction):
+     """The cells ``name`` facing ``direction`` takes, as steps from its record cell (the cell of
+     its game position), or None for a piece not measured."""
+diff --git a/fk/layout/blueprint.py b/fk/layout/blueprint.py
+index a4d1077a..005b541d 100644
+--- a/fk/layout/blueprint.py
++++ b/fk/layout/blueprint.py
+@@ -199,7 +199,7 @@ def _facing(catalog, name, d):
+ 
+ def _to_game(catalog, name, cell, d):
+     if catalog.is_rail(name):
+-        return float(cell[0]), float(cell[1])
++        return catalog.centre_of(name, cell, d)
+     return boundary.to_game(cell, catalog.size(name), _facing(catalog, name, d))
+ 
+ 
+@@ -208,7 +208,7 @@ def _from_game(catalog, name, x, y, d):
+         if x != int(x) or y != int(y):
+             raise ValueError(f"position ({x}, {y}) is not a {name}'s: a rail stands on whole "
+                              "positions")
+-        return int(x), int(y)
++        return catalog.origin_of(name, x, y, d)
+     return boundary.from_game(x, y, catalog.size(name), _facing(catalog, name, d))
+ 
+ 
+diff --git a/fk/layout/invariants.py b/fk/layout/invariants.py
+index cec78c33..c63d3ff6 100644
+--- a/fk/layout/invariants.py
++++ b/fk/layout/invariants.py
+@@ -192,7 +192,8 @@ def invariants(layout, catalog) -> tuple:
+         for c in sorted(cells):
+             other = taken.get(c)
+             if other is not None:
+-                if not (catalog.is_rail(e.name) and catalog.is_rail(layout.entities[other].name)):
++                pair = (e.name, layout.entities[other].name)
++                if not (any(catalog.is_rail(n) for n in pair) and all(catalog.is_rail(n) or n in ("rail-signal", "rail-chain-signal") for n in pair)):  # PROBE
+                     out.append(_bad(key, f"cell {c[0]},{c[1]} is already {other}"))
+             else:
+                 taken[c] = key
