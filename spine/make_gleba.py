@@ -56,6 +56,9 @@ works = [  # the north row: what goes from machine to machine, the loop's side, 
 heat = ["fast-inserter -56,-314 W", "requester-chest -54,-307 " + ask({"rocket-fuel": 10}), "heat-pipe -54,-312 N", "heat-pipe -52,-310 N", "heat-pipe -52,-314 N"]
 
 
+guard = [f"laser-turret {x},{y}" for x, y in [(-66, -291), (-66, -289), (-60, -289), (-84, -293), (-87, -290), (-85, -284), (-56, -282), (-56, -288)]]
+
+
 def chop():
     """out/gleba_chop.fkp: chambers where the choppers' assemblers stood, for half as many seeds again."""
     P = "productivity-module"
@@ -84,4 +87,6 @@ if __name__ == "__main__":
              later={"gleba_first": ["flux/", "food/", "egg1/", "hands/spoil"], "gleba_more": ["fuel/", "egg2/", "egg2_in/"], "gleba_cells": ["fiber/", "pack/", "pack_in/"]}, but=("sushi-end",))      # the ash belt gets only what burns
     part("gleba_heat", d, lay, ["heat"])
     fill("gleba", lay)
+    ent("guard_gleba", guard)
+    district("guard_gleba", box=(-92, -298, -50, -278), planet="gleba", before=["gleba_yard", "gleba", "gleba_jelly", "gleba_yumako"])
     chop()
