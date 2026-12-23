@@ -295,7 +295,6 @@ paste out/plant.fkp @0,0 ghosts
       # past the fence, so not before there are lasers to go with it: opened at sixteen hours with guns, it lost forty of them in one, and the builders with them
       when built deep and built nook
       when time >= 30h and have laser-turret >= 28
-      decon 259,636,260,637                 # a picket stands where its last port goes
       south4: paste out/copper4_ports.fkp @0,0 ghosts
       when built south4
       at +5m                                # its last port shows the ground the rest stands on
@@ -408,7 +407,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100,spidertron>0 vulcanus:quiet>36000
       when built ring                    # the lasers hold the base from here on; the ship leaves with all of its load, some 28 rockets, and the spider
       paste out/mark0.fkp @0,0 ghosts    # the mast calls it off its rounds
-      at +45m                            # the last of them
+      at +62m                            # the last of them: a round is an hour long
       game --file spider.lua requests clear
       game --file spider.lua go 190,172 222,268 222,287
       at +5m
@@ -760,7 +759,12 @@ paste out/plant.fkp @0,0 ghosts
       at +5m
       when built pad1a                       # the south end first, then a stand for the north one: forty-one cells, and the spider's robots reach twenty-one
       game --file spider.lua go -18,-16
+      at +6m
+      game --file spider.lua go 2,-16       # and one for the warm line to the east
       when built west1a
+      game --file spider.lua go -18,-16
+      at +10s
+      when arrived kit-spider
       # sixty warm the two power towers and their exchangers; the rest is the hearth's, whose hands feed it from its chests till solid fuel comes
       carry rocket-fuel 30 in @-20,-23 --name heating-tower on aquilo
       carry rocket-fuel 30 in @-20,-19 --name heating-tower on aquilo
@@ -831,7 +835,6 @@ paste out/plant.fkp @0,0 ghosts
       when have productivity-module >= 48
       paste out/mods_yellow.fkp @0,0 ghosts
       paste out/mods_blue.fkp @0,0 ghosts
-      paste out/yellow_first.fkp @0,0 ghosts      # (drawn so in yellow.fkp too: for a run that pasted the rib before)
       when have assembling-machine-3 >= 4         # structures are what rockets wait for, and all their makers work all the time
       paste out/fast_yellow.fkp @0,0 ghosts
     ]
@@ -855,6 +858,10 @@ paste out/plant.fkp @0,0 ghosts
       when built inner6 and built more4
       paste out/pickets7.fkp @0,0 ghosts
       game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
+    ]
+    [ # lasers off the ends of the robots rib's belts: the wares rib makes them out of chests that only the first space packs unlock, and the far fields could not wait that long
+      when built frames and research laser-turret
+      paste out/lasermaker.fkp @0,0 ghosts
     ]
   )
 ]
@@ -1021,10 +1028,10 @@ paste out/plant.fkp @0,0 ghosts
   when arrived kit-spider
   cleared: game --file spider.lua list
   # one biter that slips through eats two hundred pieces in half an hour: when anything in the base is hurt, a sweep through all of it
-  on sweep repeat 4m when done cleared and alert damaged >= 6 and stands lightning-rod < 1 do game --file spider.lua go 45,52 -5,-10 30,-30 90,10 200,-15 280,5 235,110 180,215 90,240 100,150 85,104 120,52
+  on sweep repeat 4m when done cleared and alert damaged >= 6 and stands burner-inserter < 1 do game --file spider.lua go 45,52 -5,-10 30,-30 90,10 200,-15 280,5 235,110 180,215 90,240 100,150 85,104 120,52
   # and again and again, till it goes to space, a shorter round where they settle anew. A beat starts the round over wherever the spider is, so nothing in it waits on anything but
   # the clock and the way: it was still standing at home for rockets when the next beat sent it on, and it walked from the far east into the south-east with an empty rack and died
-  on patrol repeat 80m when done cleared and stands lightning-rod < 1 and have rocket >= 200 and arrived kit-spider do [
+  on patrol repeat 80m when done cleared and stands burner-inserter < 1 and have rocket >= 200 and arrived kit-spider do [
     game --file spider.lua go 200,60 330,20 440,-150 585,-205      # beyond the far copper: they came at eleven hours, and ate its drills
     at +5s
     when arrived kit-spider

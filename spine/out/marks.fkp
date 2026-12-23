@@ -7,19 +7,19 @@ inst m4 literal origin 238,288 rot 0
 cover power
 cover stands
 w 0 copper +power/p0 +power/p1
-w 0 copper +power/p1 +power/p2
-w 0 copper +power/p2 +stands/p216_283
-w 0 copper +power/p3 +stands/p228_271
-w 0 copper +power/p3 +stands/p237_270
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p2 +stands/p228_271
+w 0 copper +power/p2 +stands/p237_270
+w 0 copper +power/p3 +stands/p216_283
 w 0 copper +power/p4 +power/p5
 w 0 copper +power/p4 +stands/p228_271
 w 0 copper +power/p5 +power/p6
 w 0 copper +power/p6 +power/p7
 w 0 copper +power/p7 +stands/p216_283
-e +power/p0 medium-electric-pole 234,286 power=0
-e +power/p1 medium-electric-pole 226,286 power=0
-e +power/p2 medium-electric-pole 222,280 power=0
-e +power/p3 medium-electric-pole 232,264 power=0
+e +power/p0 medium-electric-pole 230,286 power=0
+e +power/p1 medium-electric-pole 234,286 power=0
+e +power/p2 medium-electric-pole 232,263 power=0
+e +power/p3 medium-electric-pole 224,280 power=0
 e +power/p4 medium-electric-pole 222,267 power=0
 e +power/p5 medium-electric-pole 213,267 power=0
 e +power/p6 medium-electric-pole 209,275 power=0

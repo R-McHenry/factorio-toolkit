@@ -85,6 +85,13 @@ def files(name):
     return [f for p in (name, name + "_*") for f in sorted(glob.glob(os.path.join(OUT, p + ".fkp")))]
 
 
+def after(name):
+    """the cells of what was compiled after `name` and stands in out/: a rib that is touched up later keeps off them, or every rib after it is to be made again"""
+    names = order()[order().index(name) + 1:] + ["beacons"]
+    return frozenset(c for n in names if n not in ("lantern", "swallow") for f in files(n) + (sorted(glob.glob(os.path.join(OUT, "pickets[0-9].fkp"))) if n == "pickets" else [])
+                     for lay in [read_layout(f)] for k, e in lay.entities.items() if not k.startswith("+stands") for c in lay.cells(CAT, e))
+
+
 class Stands:
     """The layouts compiled before `name`: the cells they take, their poles and the copper between them.
     With `lasting`, the poles of the scaffolding are not among them (its cells still are); nor are those of `loose`, which another branch of the plan pastes."""

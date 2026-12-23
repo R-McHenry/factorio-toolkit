@@ -6,4 +6,4 @@ inst m3 literal origin 234,288 rot 0
 inst m4 literal origin 238,288 rot 0
 cover power
 cover stands
-e m0/m lightning-rod 223,288
+e m0/m burner-inserter 223,288
