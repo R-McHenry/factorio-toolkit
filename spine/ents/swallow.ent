@@ -41,7 +41,7 @@ long-handed-inserter -8,-9 N
 long-handed-inserter -6,-9 N
 long-handed-inserter 6,-9 N
 long-handed-inserter 8,-9 N
-gun1: bulk-inserter 4,-1 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
+gun1: fast-inserter 4,-1 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
 gun2: fast-inserter 4,0 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
 transport-belt 5,-1 E
 underground-belt 6,-1 E ug=in

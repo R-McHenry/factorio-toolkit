@@ -31,7 +31,7 @@ for x in (-10, -8, -6, -4, -2, 10):
     L.append(f"fast-inserter {x},-12 S")
 for x in (-8, -6, 6, 8):
     L.append(f"long-handed-inserter {x},-9 N")
-hand("gun1", 4, -1, "W", "firearm-magazine", kind="bulk-inserter")
+hand("gun1", 4, -1, "W", "firearm-magazine", kind="fast-inserter")       # no bulk hand: the mall makes none before the logistic system, and the ship lay an hour waiting for this one
 hand("gun2", 4, 0, "W", "firearm-magazine", kind="fast-inserter")
 for y in (-1, 0):
     L += [f"transport-belt 5,{y} E", f"underground-belt 6,{y} E ug=in", f"underground-belt 8,{y} E ug=out", f"transport-belt 9,{y} E"]

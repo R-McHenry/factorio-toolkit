@@ -396,7 +396,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/swallow_floor.lua surface=platform-2      # the floor goes up while the labs are at its thrusters
       at +45m                            # and stands before its collectors
       when research space-platform-thruster
-      game --file lua/first.lua uranium-ammo planet-discovery-vulcanus physical-projectile-damage-6      # what the first landing waits for
+      game --file lua/first.lua logistic-system uranium-ammo planet-discovery-vulcanus physical-projectile-damage-6      # what the third mall's asking chests and the first landing wait for
       ship: paste out/swallow.fkp @0,0 ghosts on platform-2
       game --file lua/meter.lua surface=platform-2
       (

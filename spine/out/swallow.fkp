@@ -284,7 +284,7 @@ e bow/l/192 medium-electric-pole -8,22
 e bow/l/cc inserter 0,-9 circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":100}' circuit_enabled=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/cm inserter -3,-9 circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":400}' circuit_enabled=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/co inserter 3,-9 circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":200}' circuit_enabled=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
-e bow/l/gun1 bulk-inserter 4,-1 W filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]' use_filters=true
+e bow/l/gun1 fast-inserter 4,-1 W filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/gun2 fast-inserter 4,0 W filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/kiln electric-furnace 3,6
 e bow/l/kiln2 electric-furnace 0,6
