@@ -10,7 +10,7 @@ from make_landfall import MAKER, ROCKET
 ITEMS = json.load(open(os.path.join(HERE, "items.json")))        # item: [stack, how many one rocket lifts], from the game
 AS = {"curved-rail-a": "rail"}
 SLOTS = {"aquilo": 90}           # of a ship's slots, what its own ammunition, ore and fuel leave free
-HOLD, STORES = 159, 47           # a freighter's slots (the hub and five bays); its own rounds, plates, ore, ice and carbon. What each planet before this one goes on needing rides
+HOLD, STORES = 159, 51           # a freighter's slots (the hub and five bays); its own rounds, plates, ore, ice and carbon. What each planet before this one goes on needing rides
 SPARE = 10                       # along on every trip, and its packs: that comes off too, and some slots for what a last trip left aboard
 # the first trip goes down with the spider: the yard's pieces, its robots, ten carriers for the port, a few hands and poles over
 LAND = {"construction-robot": 50, "logistic-robot": 10, "medium-electric-pole": 10, "inserter": 2, "requester-chest": 2}
@@ -31,7 +31,7 @@ KEEP = {
 }
 # what a freighter itself wants aboard over Nauvis (trip=own): a leg eats 400 to 550 magazines, a round 1500, and a rocket lifts a hundred of them or
 # the plates for 250, made up aboard (more plates took the slots the last trip's concrete needed)
-OWN = {"firearm-magazine": 700, "iron-plate": 1000, "repair-pack": 20, "transport-belt": 20, "gun-turret": 2}
+OWN = {"firearm-magazine": 50, "iron-plate": 2000, "repair-pack": 20, "transport-belt": 20, "gun-turret": 2}
 FAR = {"explosives": 500, "iron-plate": 1000, "steel-plate": 100, "copper-cable": 200, "uranium-fuel-cell": 20, "speed-module": 8, "repair-pack": 50,
        # spares: a ship rebuilds what is shot out of it from its own hold or not at all. One belt tile gone from the ring, none aboard, and every gun was empty two minutes later
        "fast-transport-belt": 30, "fast-inserter": 5, "inserter": 5, "medium-electric-pole": 5, "gun-turret": 4, "rocket-turret": 2, "space-platform-foundation": 100}

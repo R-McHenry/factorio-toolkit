@@ -1037,36 +1037,58 @@ paste out/plant.fkp @0,0 ghosts
     at +5s
     when arrived kit-spider
     at +30s
-    game --file spider.lua go 200,60 120,52          # home again, and once more after the far south: in one go it came to the south-west with eighteen rockets of three hundred, and fell there
+    game --file spider.lua go 200,60 120,52      # home before every colony of the south: each takes most of a rack, and in one go it came to the last with eighteen rockets and fell
     at +5s
     when arrived kit-spider
-    at +12m
-    when have rocket >= 20                           # what the net has over once the rack is full
-    game --file spider.lua go 190,172 240,330 240,430
+    at +5m
+    when have rocket >= 20
+    game --file spider.lua go 190,172 190,400      # a colony is fought in two steps: first from where its guard sees it and comes out
+    at +5s
+    when arrived kit-spider
+    at +10s
+    game --file spider.lua go 190,440      # and then from the middle of it: the rack shoots at what is nearest, and from the edge that is each biter as it hatches, never a nest
     at +5s
     when arrived kit-spider
     at +30s
-    game --file spider.lua go 240,525                # round the southern copper
+    game --file spider.lua go 190,172 120,52
     at +5s
     when arrived kit-spider
-    at +1m
+    at +5m
+    when have rocket >= 20
+    game --file spider.lua go 240,330 240,524      # round the southern copper
+    at +5s
+    when arrived kit-spider
+    at +20s
+    game --file spider.lua go 240,558
+    at +5s
+    when arrived kit-spider
+    at +30s
     game --file spider.lua go 240,330 190,172 120,52
     at +5s
     when arrived kit-spider
-    at +12m
+    at +5m
     when have rocket >= 20
-    game --file spider.lua go 60,300 120,440 45,440
+    game --file spider.lua go 60,300 -20,296      # the south-west's: they came over the ribs' south at eleven hours and a half
     at +5s
     when arrived kit-spider
-    at +1m
-    game --file spider.lua go 0,300 -95,315          # the south-west's: they came over the ribs' south at eleven hours and a half
+    at +10s
+    game --file spider.lua go -22,326
     at +5s
     when arrived kit-spider
-    at +1m
-    game --file spider.lua go 60,300 190,172
+    at +20s
+    game --file spider.lua go -66,424
     at +5s
     when arrived kit-spider
-    at +3m
+    at +10s
+    game --file spider.lua go -68,458
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go 60,300 120,52
+    at +5s
+    when arrived kit-spider
+    at +5m
+    when have rocket >= 20
     game --file spider.lua go 85,104 0,20 -90,-20 -122,-40
     at +5s
     when arrived kit-spider

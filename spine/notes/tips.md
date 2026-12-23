@@ -298,3 +298,6 @@
 - A ship mends itself from its own hold or not at all. At three quarters of the last leg one hit took a turret and one tile of the ring belt; there were rounds for hours aboard and not one spare belt, so the ring stood,
   every gun ran dry, and the ship was gone in ninety seconds. Spares of everything the guns hang on cost eight slots.
 - A test flight that is lost leaves nothing to look at. Saved every two minutes, the last minute can be flown again as often as it takes (`lab/voyage.sh`).
+- A spider shoots at what is nearest. From the edge of a colony that is every biter as it hatches, eighteen rockets each, and the nests stand; from the middle of it the nests go in fifteen seconds.
+  Two steps: outside until the guard has come and died, then in. One colony to a rack, and home between: twice a long round ended at the last one with an empty rack, and the far fields were eaten in the hour after.
+- Before you fly a fight in the run, take the checkpoint to a bench and try the stops there: five tries cost five minutes.
