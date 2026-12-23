@@ -828,6 +828,10 @@ paste out/plant.fkp @0,0 ghosts
       paste out/mods_yellow.fkp @0,0 ghosts
       paste out/mods_blue.fkp @0,0 ghosts
     ]
+    [ # mines round the far copper as soon as its ports reach
+      when built wide
+      paste out/guard_copper.fkp @0,0 ghosts
+    ]
     [ # plastic out of coal as soon as the first planet's packs have paid for it: the wells sink all the while, and at a fifth they held up the rockets
       when research coal-liquefaction and built cols
       synth: paste out/synth.fkp @0,0 ghosts
@@ -836,10 +840,6 @@ paste out/plant.fkp @0,0 ghosts
       paste out/synth_join.fkp @0,0 ghosts
       when have productivity-module >= 48
       paste out/mods_synth.fkp @0,0 ghosts
-    ]
-    [ # mines round the far copper as soon as its ports reach
-      when built wide
-      paste out/guard_copper.fkp @0,0 ghosts
     ]
   )
 ]
@@ -1217,4 +1217,6 @@ on upa repeat 10m when done folda and stands radar < 5 do game --file spider.lua
 on downa repeat 10m when done latea and stands radar < 5 do game --file spider.lua drop platform=albatross x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=253 rocket-fuel=40
 on landa repeat 1m when done latea and stands radar < 5 do game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=kit-spider
 # aquilo }
+# the ships over Nauvis: the last few of a kind are asked for by name, or they lie in the store for ever
+on odds repeat 20m when built yard do game --file lua/odds.lua
 end 200h
