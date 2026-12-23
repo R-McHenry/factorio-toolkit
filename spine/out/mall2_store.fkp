@@ -177,6 +177,9 @@ inst shelfn/l literal origin 47,261 rot 0
 inst shelfs module origin 47,279 rot 0 box 0,0,37,0
 inst shelfs/l literal origin 47,279 rot 0
 inst st module origin 85,269 rot 1 box 0,-1,0,0
+inst st2 module origin 84,266 rot 0 box 0,-1,0,0
+inst st2/b literal origin 84,265 rot 0
+inst st2/l literal origin 84,266 rot 0
 inst st/b literal origin 86,269 rot 1
 inst st/l literal origin 85,269 rot 1
 inst storen module origin 86,261 rot 0 box 0,0,0,0

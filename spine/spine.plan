@@ -1093,6 +1093,7 @@ on shield when done armoury and have gun-turret >= 10 and have firearm-magazine 
 ]
 # the east ribs' guns with the first of those ribs, their rounds ordered in the same breath: a raid out of the east at eight hours found the blue packs with no turret near and ate for half an hour,
 # and the next time seven turrets that stood there empty
+on steel when built lake do paste out/mall2_steel.fkp @0,0 ghosts      # the freight's store of steel: earlier it took fifteen hundred plates from under the first reactors
 on cistern when have storage-tank >= 2 do paste out/cistern.fkp @0,0 ghosts      # water for ten minutes apiece, inside the fence: the long pipe from the lake gets bitten
 on eastern when done frames and have gun-turret >= 11 and have firearm-magazine >= 150 do [
   paste out/pickets2.fkp @0,0 ghosts

@@ -1,9 +1,8 @@
 fkp 3 stores
 inst l literal origin 0,0 rot 0
 e l/1 passive-provider-chest 195,240
-e l/2 passive-provider-chest 67,269
-e l/3 passive-provider-chest 69,269
-e l/4 passive-provider-chest 66,271
-e l/5 passive-provider-chest 67,271
-e l/6 passive-provider-chest 192,157
-e l/7 passive-provider-chest 181,234
+e l/2 passive-provider-chest 69,269
+e l/3 passive-provider-chest 66,271
+e l/4 passive-provider-chest 67,271
+e l/5 passive-provider-chest 192,157
+e l/6 passive-provider-chest 181,234

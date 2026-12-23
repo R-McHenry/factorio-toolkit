@@ -27,6 +27,7 @@ port_ = Port @(73, 270)
 gc = OntoLine<item=electronic-circuit, limit=45, hand=$hand> @(85, 267, rot 1)
 fe = OntoLine<item=iron-plate, limit=38, hand=$hand> @(85, 268, rot 1)
 st = OntoLine<item=steel-plate, limit=60, hand=$hand> @(85, 269, rot 1)
+st2 = OntoLine<item=steel-plate, limit=60, hand=$hand> @(84, 266)      # the lasting power is three thousand steel: one hand took half of what the furnaces could give
 rc = OntoLine<item=advanced-circuit, limit=40, hand=$hand> @(85, 270, rot 1)
 pu = OntoLine<item=processing-unit, limit=10, hand=$hand> @(85, 271, rot 1)
 br = OntoLine<item=stone-brick, limit=10, hand=$hand> @(85, 272, rot 1)
@@ -82,7 +83,7 @@ s9 = After<recipe=nuclear-reactor, first=centrifuge, limit=1, m=$m, hand=$hand> 
 c1 = Aside<item=concrete, count=10> @(49, 278, rot 2)
 c9 = Aside<item=concrete, count=10> @(73, 278, rot 2)
 
-wire counts red: read.count -> gc.gate, fe.gate, st.gate, rc.gate, pu.gate, br.gate, cu.g1, cu.g2, cu.g3, cu.g4, co.gate, ee.gate, ld.gate, ra.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate, k1.gate, k2.gate, k3.gate, k4.gate
+wire counts red: read.count -> gc.gate, fe.gate, st.gate, st2.gate, rc.gate, pu.gate, br.gate, cu.g1, cu.g2, cu.g3, cu.g4, co.gate, ee.gate, ld.gate, ra.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate, k1.gate, k2.gate, k3.gate, k4.gate
 
 port gc_: in electronic-circuit @(92, 262, e) rate=2/s
 port fe_: in iron-plate @(92, 264, e) rate=3/s
@@ -93,7 +94,7 @@ port br_: in stone-brick @(92, 271, e) rate=0.5/s
 port cu_: in copper-plate @(92, 273, e) rate=8/s
 net gc: gc_ -> gc.feed
 net fe: fe_ -> fe.feed
-net st: st_ -> st.feed
+net st: st_ -> st.feed, st2.feed
 net rc: rc_ -> rc.feed
 net pu: pu_ -> pu.feed
 net br: br_ -> br.feed

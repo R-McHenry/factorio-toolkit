@@ -177,6 +177,9 @@ inst shelfn/l literal origin 47,261 rot 0
 inst shelfs module origin 47,279 rot 0 box 0,0,37,0
 inst shelfs/l literal origin 47,279 rot 0
 inst st module origin 85,269 rot 1 box 0,-1,0,0
+inst st2 module origin 84,266 rot 0 box 0,-1,0,0
+inst st2/b literal origin 84,265 rot 0
+inst st2/l literal origin 84,266 rot 0
 inst st/b literal origin 86,269 rot 1
 inst st/l literal origin 85,269 rot 1
 inst storen module origin 86,261 rot 0 box 0,0,0,0
@@ -197,12 +200,12 @@ cover power
 cover stands
 w 0 copper +power/p0 +power/p5
 w 0 copper +power/p0 +power/p13
-w 0 copper +power/p1 +power/p5
-w 0 copper +power/p1 +power/p17
-w 0 copper +power/p1 +power/p19
-w 0 copper +power/p2 +power/p6
-w 0 copper +power/p2 +power/p12
-w 0 copper +power/p2 +power/p22
+w 0 copper +power/p1 +power/p6
+w 0 copper +power/p1 +power/p12
+w 0 copper +power/p1 +power/p22
+w 0 copper +power/p2 +power/p5
+w 0 copper +power/p2 +power/p17
+w 0 copper +power/p2 +power/p19
 w 0 copper +power/p3 +power/p9
 w 0 copper +power/p3 +power/p13
 w 0 copper +power/p3 +power/p15
@@ -231,6 +234,7 @@ w counts red cu/b/h4 read/r/b
 w counts red ee/l/h ld/l/h
 w counts red fe/l/h gc/l/h
 w counts red fe/l/h st/l/h
+w counts red gc/l/h st2/l/h
 w counts red i1/l/out i2/l/out
 w counts red i2/l/out i3/l/out
 w counts red i3/l/out i4/l/out
@@ -246,8 +250,8 @@ w counts red pu/l/h rc/l/h
 w counts red rc/l/h st/l/h
 w counts red read/r/b st/l/h
 e +power/p0 medium-electric-pole 58,268 power=0
-e +power/p1 medium-electric-pole 51,266 power=0
-e +power/p2 medium-electric-pole 82,268 power=0
+e +power/p1 medium-electric-pole 82,268 power=0
+e +power/p2 medium-electric-pole 51,266 power=0
 e +power/p3 medium-electric-pole 64,272 power=0
 e +power/p4 medium-electric-pole 68,268 power=0
 e +power/p5 medium-electric-pole 53,272 power=0
@@ -581,6 +585,8 @@ e shelfs/l/35 transport-belt 81,279 E
 e shelfs/l/36 transport-belt 82,279 E
 e shelfs/l/37 transport-belt 83,279 E
 e shelfs/l/38 transport-belt 84,279 E
+e st2/b/b transport-belt 84,265 S
+e st2/l/h fast-inserter 84,266 circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"steel-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
 e st/b/b transport-belt 86,269 W
 e st/l/h fast-inserter 85,269 E circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"steel-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
 e stores/m/m passive-provider-chest 86,279
@@ -627,11 +633,9 @@ e ~gc/b2 transport-belt 90,262 W net=gc
 e ~gc/b3 transport-belt 89,262 W net=gc
 e ~gc/b4 transport-belt 88,262 W net=gc
 e ~gc/b5 transport-belt 87,262 S net=gc
-e ~gc/b6 transport-belt 87,263 S net=gc
-e ~gc/b7 transport-belt 87,264 S net=gc
-e ~gc/b8 transport-belt 87,265 S net=gc
-e ~gc/b9 transport-belt 87,266 S net=gc
-e ~gc/b10 transport-belt 87,267 W net=gc
+e ~gc/b6 transport-belt 87,267 W net=gc
+e ~gc/u0 underground-belt 87,263 S net=gc ug=in
+e ~gc/u1 underground-belt 87,266 S net=gc ug=out
 e ~pu/b0 transport-belt 92,267 S net=pu
 e ~pu/b1 transport-belt 92,268 S net=pu
 e ~pu/b2 transport-belt 92,269 S net=pu
@@ -644,8 +648,8 @@ e ~pu/b8 transport-belt 88,271 W net=pu
 e ~pu/b9 transport-belt 87,271 W net=pu
 e ~rc/b0 transport-belt 92,266 W net=rc
 e ~rc/b1 transport-belt 91,266 W net=rc
-e ~rc/b2 transport-belt 90,266 W net=rc
-e ~rc/b3 transport-belt 89,266 S net=rc
+e ~rc/b2 transport-belt 90,266 S net=rc
+e ~rc/b3 transport-belt 90,267 W net=rc
 e ~rc/b4 transport-belt 89,267 S net=rc
 e ~rc/b5 transport-belt 89,268 S net=rc
 e ~rc/b6 transport-belt 89,269 S net=rc
@@ -655,10 +659,15 @@ e ~rc/b9 transport-belt 87,270 W net=rc
 e ~st/b0 transport-belt 92,265 W net=st
 e ~st/b1 transport-belt 91,265 W net=st
 e ~st/b2 transport-belt 90,265 W net=st
-e ~st/b3 transport-belt 89,265 W net=st
-e ~st/b4 transport-belt 88,265 S net=st
-e ~st/b5 transport-belt 88,266 S net=st
-e ~st/b6 transport-belt 88,267 S net=st
-e ~st/b7 transport-belt 88,268 S net=st
-e ~st/b8 transport-belt 88,269 W net=st
-e ~st/b9 transport-belt 87,269 W net=st
+e ~st/b3 transport-belt 88,265 W net=st
+e ~st/b4 transport-belt 87,265 W net=st
+e ~st/b5 transport-belt 86,265 W net=st
+e ~st/b6 transport-belt 85,265 net=st
+e ~st/b7 transport-belt 85,264 W net=st
+e ~st/b8 transport-belt 84,264 S net=st
+e ~st/b9 transport-belt 88,266 S net=st
+e ~st/b10 transport-belt 88,267 S net=st
+e ~st/b11 transport-belt 88,268 S net=st
+e ~st/b12 transport-belt 88,269 W net=st
+e ~st/b13 transport-belt 87,269 W net=st
+e ~st/s0 splitter 89,265 W net=st
