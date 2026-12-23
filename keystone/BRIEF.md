@@ -97,6 +97,15 @@ different bases will not join up. Check any number that you lean on.
 - **A bus with an open end.** Load it at one end and let it grow at the other, with small factories lined up along it. More of a
   material goes in at the head and reaches everyone. Leave more room than you think you need.
 - **Modules with ports, joined by nets.** Then moving something means compiling again, not drawing belts again.
+- **Every factory module is a finished piece** (added during the run, relayed by the session that started this one; reworded here). The end of
+  the plan should be putting known pieces together, not designing again. So a module:
+  - can be placed anywhere, by someone who has not read its inside, and leans on nothing about the bench where it was drawn;
+  - says with the design what enters and leaves, on which side and at what rate;
+  - takes size, rate or recipe as parameters where that helps, in place of near copies;
+  - has a bench test of its own, with the measurements, at every size the plan uses;
+  - has its line in the one list of modules, `keystone/MODULES.md`, saying what it is for.
+
+  One that works in a single spot, or needs mending by hand around it, is not finished.
 - **Let the factory decide what repeats.** Stock limits, reactor fuel and oil cracking belong in circuits, not in the plan.
 - **Keep the plan short.** Paste a district, wait for something meaningful, paste the next. Many small orders looking after one
   machine mean a belt or a circuit is missing.
