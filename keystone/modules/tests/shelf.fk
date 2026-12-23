@@ -1,0 +1,8 @@
+import Shelf from "../shelf.fk"
+param n = 10
+s = Shelf<ore=iron-ore, plate=iron-plate, n=$n> @(0, 0)
+port coal, more: in coal | iron-plate @(-1, 6, w)
+port plate: out iron-plate @(3 * $n, 6, e)
+net c: coal -> s.coal
+net m: more -> s.more
+net p: s.plate -> plate

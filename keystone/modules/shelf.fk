@@ -1,0 +1,38 @@
+# Shelf: a field smelts where it lies. A row of n electric drills, each dropping into its own stone furnace, on one belt running east.
+#   coal   in,  west side, row 6, the belt's left (north) lane    0.0225 a second for each place
+#   more   in,  the same cell's right lane: plates of a shelf further west, if there is one
+#   plate  out, east side, row 6                                  0.3125 a second for each place (18.75 a minute)
+# Size: 3n + 2 wide, 7 high; the drills are rows 0..2 and mine one cell round themselves. Two shelves stand 7 rows apart.
+# Power 90 kW a drill and about 13 a hand. Column 1 of each place is free beside the furnace, for poles.
+import Drill, Furnace from "machines.fk"
+
+module ShelfPlace<ore, plate> box (-1, 0) (1, 6) {
+  d = Drill<item=$ore> @(0, 1, rot 2)
+  f = Furnace<recipe=$plate, fuel=coal> @(0, 4)
+  h = Literal<file="ents/shelf_hands.ent"> @(0, 0)
+  set in: use_filters = true
+  set in: filters = [{index: 1, name: coal, quality: normal, comparator: "="}]
+  port c_i, p_i: in coal | $plate @(-1, 6, w)
+  port c_o, p_o: out coal | $plate @(1, 6, e)
+  net c: c_i -> c_o, f.feed
+  net p: p_i, f.take -> p_o
+  net o: d.out -> f.feed
+}
+# The end of the row: two columns, the splitter that lets plates on and holds the coal.
+module ShelfEnd<plate> box (0, 0) (1, 6) {
+  e = Literal<file="ents/shelf_end.ent", plate=$plate> @(0, 0)
+  port c_i, p_i: in coal | $plate @(0, 6, w)
+  port plate: out $plate @(1, 6, e)
+  net p: p_i -> plate
+}
+module Shelf<ore, plate, n = 10> box (-1, 0) (3 * $n, 6) {
+  row = Stack<cell=ShelfPlace, ore=$ore, plate=$plate, n=$n, along=p_o> @(0, 0)
+  end = ShelfEnd<plate=$plate> @(3 * $n - 1, 0)
+  port coal, more: in coal | $plate @(-1, 6, w)
+  port plate: out $plate @(3 * $n, 6, e)
+  net c: coal -> row[0].c_i
+  net m: more -> row[0].p_i
+  net ce: row[-1].c_o -> end.c_i
+  net p: row[-1].p_o -> end.p_i
+  net out: end.plate -> plate
+}

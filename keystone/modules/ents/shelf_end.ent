@@ -1,0 +1,4 @@
+# plates go on to the east; the coal lane stops in the stub
+s: splitter 0,6 E filter='{"name":"$plate","quality":"normal","comparator":"="}' output_priority=right
+stub: transport-belt 1,5 E
+out: transport-belt 1,6 E

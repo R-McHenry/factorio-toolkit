@@ -1,0 +1,14 @@
+"""Compile a module's test at given sizes: python3.12 keystone/lab/modcheck.py NAME KEY=V,V,...   -> out in .game/mod/NAME-KEYV.fkp"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from base import *
+name, (key, vals) = sys.argv[1], sys.argv[2].split("=")
+force(research="logistics"); os.makedirs(os.path.join(ROOT, ".game", "mod"), exist_ok=True); bad = 0
+for v in vals.split(","):
+    d = elaborate(os.path.join(HERE, "modules", "tests", name + ".fk"), {key: int(v)}); t = asks(d)
+    r = route(d, standing_layout(d), t); j = judge(d, r.layout, t, routed=r)
+    f = [x for x in (*d.findings, *j.findings) if not x.warning]; bad += bool(f) or not j.verdict.complete
+    c = place_poles(r.layout, pole=POLE); lay = merge(r.layout, c.layout)
+    write_layout(lay, os.path.join(ROOT, ".game", "mod", f"{name}-{key}{v}.fkp"))
+    print(name, key, v, "complete" if j.verdict.complete else j.verdict, len(lay.entities), "pieces"); [print("   ", x.code, x.where, x.msg[:300]) for x in f[:6]]
+sys.exit(bool(bad))
