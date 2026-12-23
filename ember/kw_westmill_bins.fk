@@ -1,1 +1,11 @@
-parts = Literal<file="kw_westmill_bins.ent"> @(0,0)
+module PlateStores box (-76,58) (-65,62) {
+  line = Literal<file="kw_westmill_bins.ent"> @(0,0)
+  port feed: in iron-plate @(-76,60,w)
+  port steel: out iron-plate @(-65,60,e)
+  port nw: out iron-plate @cells (-72,58)
+  port sw: out iron-plate @cells (-72,62)
+  port ne: out iron-plate @cells (-69,58)
+  port se: out iron-plate @cells (-69,62)
+  net distribution: feed -> nw, sw, ne, se, steel
+}
+store = PlateStores @(0,0)

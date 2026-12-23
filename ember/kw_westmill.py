@@ -101,13 +101,7 @@ def build():
     for q in [(-128,61),(-130,68),(-136,72),(-160,76),(-160,84)]:p.pole(*q)
     for x in (-154,-148,-142):
         for y in (72,80,88):p.pole(x,y)
-    p.save(PIT,'''module IronPit box (-160,58) (-117,88) {
-  rows = Literal<file="kw_westmill_pit.ent"> @(0,0)
-  port upper: out iron-ore @(-117,58,e)
-  port lower: out iron-ore @(-117,60,e)
-}
-site = IronPit @(0,0)
-''')
+    p.save(PIT,Path(PIT+'.fk').read_text())
     # The two ore lanes stay on the surface. A long arm carries only the
     # lower row's coal over both ore lines. No shared splitter is required.
     from spine_build import build as compile_module
@@ -115,16 +109,7 @@ site = IronPit @(0,0)
     p=Parts()
     for x in (*range(0,29,4),30):
         for y in (-4,-1,1,4):p.pole(x,y)
-    p.save(BANK,'''import StonePair from "kw_westmill_cell.fk"
-module StoneBank box (0,-5) (31,5) {
-  poles = Literal<file="kw_westmill_bank.ent"> @(0,0)
-  bank = Stack<cell=StonePair,ore=iron-ore,recipe=iron-plate,product=iron-plate,n=16,along=plates> @(0,0,rot 3)
-  port upper, coalUpper: in coal | iron-ore @(0,-5,w)
-  port lower, coalLower: in iron-ore | coal @(0,5,w)
-  port output: out iron-plate @(31,0,e)
-}
-site = StoneBank @(-108,60)
-''')
+    p.save(BANK,Path(BANK+'.fk').read_text())
     p=Parts()
     p.row(-76,-65,60)
     p.pole(-71,61)
@@ -133,11 +118,11 @@ site = StoneBank @(-108,60)
         for sign in (-1,1):
             p.put('inserter',x,60+sign,('S' if sign<0 else 'N')+cap)
             p.put('storage-chest',x,60+2*sign,'bar=1')
-    p.save(BINS)
+    p.save(BINS,Path(BINS+'.fk').read_text())
     p=Parts()
     p.put('underground-belt',-64,60,'E ug=in')
     p.put('underground-belt',-60,60,'E ug=out')
-    p.save(END)
+    p.save(END,Path(END+'.fk').read_text())
 
 
 def check(p=None):

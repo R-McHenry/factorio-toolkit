@@ -1,4 +1,5 @@
-module WestMix box (-1,-10) (53,6) {
+# The coal feeder extends past both ore ports. Keep the footprint irregular.
+module WestMix {
   trunk = Literal<file="kw_westmill_bridge.ent"> @(0,0)
   port coal: in coal @(53,-8,e)
   port hopper: in coal @cells (35,-10)
