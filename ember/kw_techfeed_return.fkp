@@ -5,6 +5,12 @@ inst red module origin 2,35 rot 0 box 0,0,1,25
 inst red/feed literal origin 2,35 rot 0
 inst supply module origin 88,61 rot 0 box 0,0,3,1
 inst supply/taps literal origin 88,61 rot 0
+net green/drive
+net green/iron
+net green/packs
+net red/plates
+net supply/iron
+w 0 copper green/cell/15 green/cell/16
 e green/cell/1 fast-inserter 12,60 S filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
 e green/cell/2 transport-belt 12,59 W
 e green/cell/3 transport-belt 11,59

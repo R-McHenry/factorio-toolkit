@@ -25,7 +25,7 @@ ARM=(-18,10)
 ORDER="""# Five pickups send engines over the science belt to the robot provider.
 # The first and third are upstream of the starter machines.
 [
-  at 93m
+  at 95m
   when done hatchery
   motorQueue: paste kw_blueboost.fkp @0,0 ghosts strict
   wire @-16,10 passive-provider-chest @-18,13 long-handed-inserter red

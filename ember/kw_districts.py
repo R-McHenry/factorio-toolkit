@@ -193,6 +193,13 @@ def compile_zones(save=False):
         path=name+'.fkp'
         if save:write_layout(out,path)
         wanted,actual=map(lambda s:Counter(s.splitlines()),(dumps(out),dumps(read_layout(path))))
+        if '--nets' in sys.argv and tag=='labLine' and wanted!=actual:
+            # Refresh the standalone laboratory district under the same
+            # geometry constraint as the packed districts above.
+            delta=(wanted-actual)+(actual-wanted)
+            assert all(row.startswith('net ') for row in delta),path
+            write_layout(out,path)
+            actual=Counter(dumps(read_layout(path)).splitlines())
         assert not wanted-actual and all(row.startswith('w 0 copper ') for row in actual-wanted),path
         stamps[tag]=(name,0,0)
     count['works']-=4
@@ -599,11 +606,11 @@ def check_supply(plan):
     assert 'at 93m10s' in track('topCopperBin: decon')
     bank = track('bank: paste kw_scholar_steel.')
     opening=track('secondFeed: paste')
-    assert opening[:3]==['at 90m02s','steelLift: paste kw_researchdrive.fkp @0,0 ghosts strict',
-                         'secondFeed: paste kw_steelcut.fkp @0,0 ghosts strict']
-    assert opening[3:]==['when built secondFeed','turn @-42,55 transport-belt N',
-                         'turn @-41,62 transport-belt N','turn @-39,62 transport-belt S']
-    assert bank[0]=='at 90m42s' and bank[1].startswith('bank: paste ') and bank[2]=='at 94m25s'
+    assert opening==['when done millCrew','secondFeed: paste kw_steelcut.fkp @0,0 ghosts strict',
+                     'when built secondFeed','turn @-42,55 transport-belt N',
+                     'turn @-41,62 transport-belt N','turn @-39,62 transport-belt S']
+    assert track('steelLift: paste')[:2]==['when done bank','steelLift: paste kw_researchdrive.fkp @0,0 ghosts strict']
+    assert bank[0]=='at 91m40s' and bank[1].startswith('bank: paste ') and bank[2]=='at 94m25s'
     assert track('moveWest: decon')[:2]==['at 94m15s','when done starterReach and done copper']
     # At 101m30s the second fresh port is made but its delivery is still open.
     tokens=track('westBooster: paste')[0].split()[1:]

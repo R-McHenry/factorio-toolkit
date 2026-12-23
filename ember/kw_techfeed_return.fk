@@ -1,8 +1,9 @@
 import GreenBelts, ReturnLoad from "kw_labline.fk"
 module RedReturn box (0,0) (1,25) {
   feed = Literal<file="kw_techfeed_return.ent"> @(0,0)
-  port surplus: in iron-plate @(0,25,s)
+  port surplus: in iron-plate @cells (0,25)
   port red: out iron-plate @(0,0,n)
+  net plates: surplus -> red
 }
 green = GreenBelts @(11,39)
 supply = ReturnLoad @(88,61)
