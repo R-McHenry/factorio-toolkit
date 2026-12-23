@@ -1,6 +1,6 @@
 # The second mall (west slot 260-283): what takes red and blue circuits, steel by the hundred and concrete.
 # The same loop as mall.fk; robots bring only what comes a few at a time.
-import Reader, OntoLine, OntoFourE, OntoAsk, Inner, Make, Off from "sushi.fk"
+import Reader, OntoLine, OntoFourE, OntoAsk, Aside, Inner, Make, Off from "sushi.fk"
 import Out, Port from "mall.fk"
 import Buffer from "buffer.fk"
 param m = assembling-machine-2
@@ -32,7 +32,7 @@ pu = OntoLine<item=processing-unit, limit=10, hand=$hand> @(85, 271, rot 1)
 br = OntoLine<item=stone-brick, limit=10, hand=$hand> @(85, 272, rot 1)
 cu = OntoFourE<item=copper-plate, limit=130, hand=$hand, belt=$belt> @(83, 272, rot 3)      # from inside, onto the makers' lane: the other is full
 # parts robots bring
-co = OntoAsk<item=concrete, limit=40, count=100, hand=$hand> @(82, 274, rot 2)
+co = OntoAsk<item=concrete, limit=25, count=100, hand=$hand> @(82, 274, rot 2)
 ee = OntoAsk<item=electric-engine-unit, limit=8, count=20, hand=$hand> @(80, 274, rot 2)
 ld = OntoAsk<item=low-density-structure, limit=12, count=20, hand=$hand> @(78, 274, rot 2)
 
@@ -76,6 +76,9 @@ s6 = Make<recipe=asteroid-collector, limit=4, m=$m, hand=$hand> @(63, 273, rot 2
 s7 = Make<recipe=crusher, limit=4, m=$m, hand=$hand> @(66, 273, rot 2)
 s8 = Make<recipe=cargo-bay, limit=4, m=$m, hand=$hand> @(69, 273, rot 2)
 s9 = Make<recipe=nuclear-reactor, limit=1, m=$m, hand=$hand> @(72, 273, rot 2)
+# the two that eat concrete by the thousand
+c1 = Aside<item=concrete, count=1000> @(49, 278, rot 2)
+c9 = Aside<item=concrete, count=1000> @(73, 278, rot 2)
 
 wire counts red: read.count -> gc.gate, fe.gate, st.gate, rc.gate, pu.gate, br.gate, cu.g1, cu.g2, cu.g3, cu.g4, co.gate, ee.gate, ld.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate
 
