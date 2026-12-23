@@ -7,7 +7,7 @@ library is known to the core by name.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from ..lang import syntax
 
@@ -20,6 +20,7 @@ class Scope:
     file: str
     modules: object        # name -> (file path, syntax.Module)
     kinds: object          # name -> (file path, syntax.KindDef)
+    interfaces: object = field(default_factory=dict)   # name -> (file path, syntax.Interface): M45
 
 
 @dataclass(frozen=True)
@@ -80,20 +81,25 @@ def load(path: str) -> Source:
         f = files[p]
         modules = {m.name: (p, m) for m in f.modules}
         kinds = {k.name: (p, k) for k in f.kinds}
+        faces = {i.name: (p, i) for i in f.interfaces}
         for imp in f.imports:
             src = resolve(p, imp)
             sf = files[src]
             for name in imp.names:
                 mod = next((m for m in sf.modules if m.name == name), None)
                 kind = next((k for k in sf.kinds if k.name == name), None)
-                if mod is None and kind is None and sf.top is not None \
+                face = next((i for i in sf.interfaces if i.name == name), None)
+                if mod is None and kind is None and face is None and sf.top is not None \
                         and name == os.path.splitext(os.path.basename(src))[0].capitalize():
                     mod = sf.top                  # a file's body is a module (M1)
                 if mod is not None:
                     modules.setdefault(name, (src, mod))
                 elif kind is not None:
                     kinds.setdefault(name, (src, kind))
+                elif face is not None:
+                    faces.setdefault(name, (src, face))
                 else:
-                    raise FkSyntaxError(p, imp.line, f"{imp.file} has no module or kind {name}")
-        scopes[p] = Scope(p, modules, kinds)
+                    raise FkSyntaxError(p, imp.line, f"{imp.file} has no module, kind or "
+                                        f"interface {name}")
+        scopes[p] = Scope(p, modules, kinds, faces)
     return Source(top, files, scopes, tuple(sorted(shas.items())))

@@ -5504,3 +5504,45 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
 - A small area that a command reads first goes through Lua (`read.SMALL`): opening the memory
   takes 0.2 to 0.3 s, most of it the check of two entities of each kind.
 - `lua/read.lua` lists a lane splitter's lanes too; it had left them out.
+
+## Interfaces and mating (M45-M49), and belt-only modules (M14)
+
+Written on a copy of `15e7b46`, not committed. No game was needed but for the measurements.
+
+- **Belt-only modules.** `router/ground.py` took a module with no instance in it for ground, though a net was
+  written in it, so nothing could be laid there (or it was laid outside, and called complete). A module
+  that holds a net now counts as holding something (`_holders`). No corpus entry has such a module.
+- **Where it lives.** `design/faces.py`: faces, `stand` (M47), `_solve` (M48), `bundle` and `join` (M49). After
+  elaboration there are only ports and nets, so the router, the judge and the oracle are untouched.
+- **The first lane is the corner written**, for a plug and a socket alike, so a straight writes `@(0, 0, w)` and
+  `@($length - 1, 0, e)` and its lanes keep their rows.
+- **`fit` is solved, not searched.** The faces are formulas, so the place of the far one is read at one and at
+  two of each size, and the line through them is solved and then checked at the answer: a formula with `floor`
+  or `max` that is no straight line is refused. More than one answer is an error, by M11.
+- **What was measured in the game (2.1.28):** a four-belt route of five modules, one with a cell written and two
+  sizes fitted: 7/s asked and 7/s got on all eight ends.
+- **Not covered:** a Stack or a Literal cannot be placed by a face (put it in a module). An interface cannot be a
+  module's parameter, so each interface needs its own straight and bends. `fk oracle measure` cannot stand
+  its feeds at an edge port of two halves, before this change as after.
+- **Seen and left:** an error finding from elaboration (a wrong item, a face off its box) does not change the verdict
+  line, which reads the judge only (J5).
+
+## Two faults found by drawing the compiled examples (J1, S2, S3)
+
+- **An unlaid loop was called complete.** The judge read a joined net from its outermost ends. A loop has none, and
+  belts the player drew can join the ends without the stretch between, so the verdict was "complete" with belts missing,
+  and `standing._as_it_stands` took the same answer for "carried" and never asked the router. `judge/bare.py` asks about
+  the ports of such stretches as well, in the judge's three readings of a net (`judge`, `net_met`, `net_carried`), so the
+  router now lays them. It asks nothing of a stretch the ends do show: the stored bays of the corpus cross their modules'
+  edges beside the ports and serve every machine, and J7 says a boundary changes nothing. Left out: ports that kiss,
+  fluids, modules with no stated area, and nets the script lets through a box (`cross`).
+- **An open output was taken as carried** by the player's belts with nothing standing at it (`ends._carried`, an end that
+  states no rate). It now needs a belt there.
+- **The version is `0.4.0+mating`.** Saved results are keyed on the version alone (`content.code_key`), so without a new one
+  an old "complete" would be read back from a store. Take whatever number suits when this is merged.
+- **Measured in the game (2.1.28):** the compiled sushi road (`examples/mating/sushi.fk`), half and three-quarters full, two
+  minutes: no item lost, 95% and 97% of them moving in the last 9 s, every item type seen in every arm.
+- **A road intersection without splitters** (`Pass` in `examples/mating/road.fk`, four belts) has the port of the one with
+  splitters. Measured in the game, half full and full: `loop.fk` (branching roads) is one loop, and in 150 s every item got to
+  seven or all eight of its dead ends; `block.fk` (a closed ring) is two loops that never mix, and full, one lane of the inner one
+  stood still, with no gap left in it; `block-joined.fk`, with one splitter intersection on the ring, is one system again.

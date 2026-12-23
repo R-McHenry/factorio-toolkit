@@ -1,0 +1,12 @@
+# A closed sushi road: a four-way junction, an arm on each side, a dead end on each arm.
+import Junction, Arm, End from "road.fk"
+box (-20, -20) (30, 30)
+j = Junction @(0, 0)
+an = Arm<length=5> @j.n by a
+ae = Arm<length=6> @j.e by a
+as = Arm<length=7> @j.s by a
+aw = Arm<length=8> @j.w by a
+en = End @an.b
+ee = End @ae.b
+es = End @as.b
+ew = End @aw.b

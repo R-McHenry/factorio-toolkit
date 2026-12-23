@@ -294,7 +294,9 @@ Rails are left out.
 - **J1.** One judge grades every route, on three things: every driver reaches every consumer
   as the net's reach mode asks; nothing leaks (no item of one net reaches another net's
   connection, and no lane carries items the player did not put together); and the net's asks
-  are met.
+  are met. A stretch of a net that its own ends do not show (a loop's, or a side road's that
+  comes back to where it left) is owed as it is written: where it names a belt port and nothing
+  stands on its side of the edge, the net is not connected.
 - **J2.** A net that cannot be routed is reported with a reason. It is never raised as an
   error.
 - **J3.** A shortfall is reported in one of three classes.
@@ -1052,7 +1054,7 @@ poles, roboports and beacons.
 
 - **M1.** Source is `.fk` text. A file holds module definitions, kind definitions, parameters,
   and the statements of its top level, which is itself a design.
-- **M2.** `import NAME from "FILE"` brings in a module or a kind of another file.
+- **M2.** `import NAME from "FILE"` brings in a module, a kind or an interface of another file.
 - **M3.** Every instance, port and net has a path: its own name after the names of the instances
   it stands inside. A path is stable across compiles. A make script names things by path.
 - **M4.** A line the parser refuses says the line to write instead.
@@ -1060,7 +1062,7 @@ poles, roboports and beacons.
 **Instances and kinds**
 
 - **M5.** An instance is `name = Kind<params> @(x, y, rot r)`: a kind, its parameters, its
-  origin cell and its turn (G8).
+  origin cell and its turn (G8), or the face it stands by in place of the cell and the turn (M47).
 - **M6.** A kind is a module, a `Stack` or a `Literal`. The core has no machine kinds, no row
   kinds and no bus kind.
 - **M7.** `kind Name = Kind<params>` names a kind with some parameters filled.
@@ -1210,6 +1212,37 @@ poles, roboports and beacons.
   edge ports carries that port's net: the net's pipes outside the module join it across the
   port's edge with nothing else placed, and what that pipe reaches inside the module, through
   the module's own pipes and the boxes of the net's ends (M41), is carried as it stands.
+
+**Interfaces and mating**
+
+- **M45.** `interface NAME<params> { ... }` names a row of belts across an edge. Each line is a lane:
+  `iron: out iron-plate`, its name, the way its items cross where the row is a plug, and its items,
+  written as a port's are (M20): one list, or `left | right` for the two halves of the belt. A lane stands on
+  the tile after the lane before it, or `@N` tiles from the first. It may carry `rate=`, one for each
+  half where it has two, and `limited "TEXT"` (N8), which the nets made for it carry.
+- **M46.** `plug NAME: Interface<args> @(x, y, side)` and `socket NAME: ...` put an interface on an
+  edge of a module: a face. The first lane crosses the written edge. The others follow it clockwise
+  about the module for a plug and counter-clockwise for a socket, and a socket's lanes cross the other
+  way, so a plug and a socket of one interface meet lane for lane. A face is the edge ports
+  `NAME.LANE` (M16), and `NAME.LANE.l` and `NAME.LANE.r` where a lane has two halves (G14). An interface
+  that reads the same from both sides, a two-way road, is its own mate: any two of its faces meet. A
+  face off the edge of the module's stated area is an error.
+- **M47.** An instance may be placed by its faces in the place of a cell: `r = Right @s.o` stands
+  `r` so that one of its faces meets the face `o` of `s`, turned as that asks, with nothing between
+  them. `@o` is the module's own face `o`, which the instance's face then stands on, crossed the same way.
+  Where more than one face can meet, `by NAME` says which; the toolkit does not pick. Two faces meet
+  only when they are of one interface with the same parameters. The order the instances are written in does
+  not matter.
+- **M48.** `g = Straight<length=fit> @s.o to t.i` gives `length` the one value at which the far face
+  of `g` meets `t.i` (`to t.i by NAME` says which face). The value is found from the formulas of the faces
+  (M9), before anything is placed, and is reported like any other (M12). At most two sizes may be
+  `fit`. Where no whole size closes the gap, or more than one set does, it is an error that says
+  which, and by how much. With no size written `fit`, `to` holds the written sizes to the gap.
+- **M49.** Where two faces of a module's instances meet, however they were placed, their lanes are
+  joined, a net for each; the same holds where an instance's face stands on the module's own. A lane that
+  a written net names is left to that net. Faces that touch and do not meet are an error that names
+  both. A net whose ends are whole faces, `net run: i -> o`, is a net for each lane, by the lanes'
+  names. A face that meets nothing is open, and its ports are reported as any unused port is (M22).
 
 **The library and free data**
 

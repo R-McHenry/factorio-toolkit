@@ -40,6 +40,7 @@ from ..geom.frame import Frame
 from ..lang import syntax as S
 from ..lang import expr as X
 from ..report import Finding, Frozen
+from . import faces as facemod
 from . import model as M
 from . import stack as stackmod
 
@@ -106,6 +107,8 @@ class _Elab:
         self.ways = []                  # (port, role, net scope, line, file): G15, checked last
         self.idle_boxes = {}            # port path -> why: a fluid box its recipe leaves unused (M39)
         self.named_by = {}              # instance path -> (param, module): its kind by parameter (M37)
+        self.faces = {}                 # module instance path -> {face name: faces.Face} (M46)
+        self.face_ports = set()         # the ports a plug or a socket made (M46)
         self.pairs = {}                 # pair port path -> (its left lane's port, its right's) (G14)
 
     # -- findings and values -----------------------------------------------------------------
@@ -227,15 +230,19 @@ class _Elab:
             mine = self.data.get(path) or {}
             self.data[path] = {**dict(self.value(mod.data, env) or {}), **dict(mine)}
         body = list(mod.body)
-        for st in body:                                         # pass 2: instances
-            if isinstance(st, S.Inst):
-                self.instance(st, scope, file, path, node, env)
+        mine = facemod.of_module(self, mod, file, env)          # M46: where its own faces stand
+        if mine:
+            self.faces[path] = mine
+        self.stand(body, scope, file, path, node, env)          # pass 2: instances
         for st in body:                                         # pass 3: ports
             if isinstance(st, S.Port):
                 self.port(st, file, path, node, env)
+            elif isinstance(st, S.Face):
+                facemod.ports(self, st, file, path, node, env)  # M46
         for st in body:                                         # pass 4 and the rest
             if isinstance(st, S.Net):
-                self.net(st, file, path, env)
+                if not facemod.bundle(self, st, file, path, env):               # M49
+                    self.net(st, file, path, env)
             elif isinstance(st, S.PowerNet):
                 self.power_lines.append((path, st))
             elif isinstance(st, S.Signal):
@@ -248,6 +255,33 @@ class _Elab:
                 self.seeds.append((path, st))
             elif isinstance(st, S.Unroute):
                 self.unroute.append(self.net_path(path, st.net))
+        facemod.join(self, file, path, node, env)               # M49
+
+    def stand(self, body, scope, file, path, node, env):
+        """Every instance of a body, in the order written; one that stands by another's face
+        (M47) after that other, wherever in the file it is written."""
+        left = [st for st in body if isinstance(st, S.Inst)]
+        while left:
+            pending, later = {st.name for st in left}, []
+            for st in left:
+                pending.discard(st.name)
+                if isinstance(st.at, S.Mate):
+                    try:
+                        st = facemod.stand(self, st, scope, file, path, node, env,
+                                           pending | {st.name} | {x.name for x in later})
+                    except facemod._Wait:
+                        later.append(st)
+                        continue
+                    if st is None:
+                        continue
+                self.instance(st, scope, file, path, node, env)
+            if len(later) == len(left):
+                names = ", ".join(st.name for st in later)
+                self.find("mate", self.child_path(path, later[0].name), f"{names}: each stands by "
+                          "another of these, so none has a place (M47)", later[0].line, file,
+                          advice=f"give one a cell: {later[0].name} = {later[0].kind}<...> @(x, y)")
+                return
+            left = later
 
     @staticmethod
     def child_path(path, name):
@@ -730,10 +764,15 @@ class _Elab:
         """A written reference -> the port paths it names (M3, M22). A reference that reaches
         past a port into a module is reported (M14)."""
         parts = list(ref.parts)
-        if ref.port in ("l", "r") and len(parts) == 1 and parts[0][1] is None \
+        if ref.port is not None and len(parts) == 1 and parts[0][1] is None \
+                and f"{path}.{parts[0][0]}.{ref.port}" in self.pairs \
+                and self.child_path(path, parts[0][0]) not in self.instances:
+            self.pair_whole(f"{path}.{parts[0][0]}.{ref.port}", str(ref), line, file)
+            return []
+        if ref.port is not None and len(parts) == 1 and parts[0][1] is None \
                 and f"{path}.{parts[0][0]}.{ref.port}" in self.ports \
                 and self.child_path(path, parts[0][0]) not in self.instances:
-            return [f"{path}.{parts[0][0]}.{ref.port}"]        # a lane of its own pair port (G14)
+            return [f"{path}.{parts[0][0]}.{ref.port}"]        # a lane of its own (G14, M46)
         if ref.port is None and len(parts) == 1 and parts[0][1] is None \
                 and f"{path}.{parts[0][0]}" in self.ports:
             return [f"{path}.{parts[0][0]}"]                   # the module's own port, from inside
@@ -1069,7 +1108,7 @@ class _Elab:
                       f"the edge port {port.name} of {kind} is the {lside} edge of its cell "
                       f"{lx},{ly}, which is not on the boundary of the module's stated area: it "
                       "cannot be reached from outside the module (M14, M16)", port.line,
-                      warning=True,
+                      warning=pp not in self.face_ports,        # M46: then it is no such face
                       advice="put the port on the edge of the module's box")
 
 

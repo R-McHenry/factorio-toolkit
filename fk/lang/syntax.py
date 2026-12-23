@@ -304,6 +304,53 @@ class Unroute:
 
 
 @dataclass(frozen=True)
+class Mate:
+    """``@s.o [by i] [to p.i [by o]]`` (M47, M48): the place of an instance by its faces.
+
+    ``target`` is a face of another instance of the same module, or the module's own face; ``by``
+    is the face of this instance that meets it, None where only one can. ``to`` and ``to_by`` say
+    the same of the face at the other end, which sizes written ``fit`` are to reach."""
+    target: Ref
+    by: str | None = None
+    to: Ref | None = None
+    to_by: str | None = None
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class Lane:
+    """One belt of an interface (M45): its name, the way the plug's items cross, its items."""
+    name: str
+    way: str
+    items: tuple                   # as Port.items
+    at: int | None = None          # tiles from the first lane; None: the tile after the last one
+    rate: Rate | tuple | None = None    # a belt of two halves has a rate for each: (left, right)
+    limited: bool = False          # N8: a mixed lane says what limits it, as its net would
+    limit: str | None = None
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class Interface:
+    """``interface NAME<params> { LANE: out ITEMS ... }`` (M45)."""
+    name: str
+    params: tuple = ()
+    lanes: tuple = ()
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class Face:
+    """``plug NAME: Interface<args> @(x, y, side)`` or ``socket ...`` (M46)."""
+    name: str
+    role: str                      # "plug" | "socket"
+    kind: str
+    args: tuple
+    at: PortAt
+    line: int = 0
+
+
+@dataclass(frozen=True)
 class Module:
     """A module definition, or a file's top level (M1, M13)."""
     name: str
@@ -323,3 +370,4 @@ class File:
     modules: tuple = ()            # (Module, ...)
     top: Module | None = None      # the file's own statements and parameters (M1)
     data: Data | None = None
+    interfaces: tuple = ()         # (Interface, ...): M45

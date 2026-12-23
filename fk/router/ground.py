@@ -17,9 +17,15 @@ def _unit_cells(layout, cat, owners_in):
     return [layout.cells(cat, e) for e in layout.entities.values() if owners_in(e)]
 
 
+def _holders(design) -> set:
+    """The instances that hold something to place in: an instance, or a net written in them."""
+    return ({i.parent for i in design.instances.values() if i.parent}
+            | {n.scope for n in design.nets.values() if getattr(n, "scope", "")})
+
+
 def _leaf_area_cells(design, node) -> set:
-    """The cells of every instance that has no instance inside it and states an area (M14)."""
-    parents = {i.parent for i in design.instances.values() if i.parent}
+    """The cells of every instance that holds nothing (``_holders``) and states an area (M14)."""
+    parents = _holders(design)
     out = set()
     for p, inst in design.instances.items():
         if p in parents or inst.area is None:
@@ -147,7 +153,7 @@ def pose(design, options, node, cat, lay, flat, stand, out):
         # nothing outside, but where it names it in ``leave``. (A leaf's area is ground to every
         # net already, above.)
         # TEST: M14 tests/test_router_p46_shut_box.py the outer leg places nothing in the box
-        parents = {i.parent for i in design.instances.values() if i.parent}
+        parents = _holders(design)
         boxed = [(p, _area_cells(design, p, node)) for p, i in sorted(design.instances.items())
                  if i.area is not None and p in parents]
         regions, shut = {}, {}

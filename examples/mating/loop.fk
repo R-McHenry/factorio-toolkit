@@ -1,0 +1,23 @@
+# One giant loop: three intersections without splitters, on roads that never close a ring.
+import Pass, Arm, End from "road.fk"
+box (-20, -20) (40, 30)
+p = Pass @(0, 0)
+pn = Arm<length=6> @p.n by a
+pw = Arm<length=8> @p.w by a
+ps = Arm<length=5> @p.s by a
+pe = Arm<length=9> @p.e by a
+q = Pass @pe.b by w
+qn = Arm<length=5> @q.n by a
+qe = Arm<length=7> @q.e by a
+qs = Arm<length=6> @q.s by a
+r = Pass @qs.b by n
+re = Arm<length=6> @r.e by a
+rs = Arm<length=4> @r.s by a
+e1 = End @pn.b
+e2 = End @pw.b
+e3 = End @ps.b
+e4 = End @qn.b
+e5 = End @qe.b
+e6 = End @re.b
+e7 = End @rs.b
+e8 = End @r.w

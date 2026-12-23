@@ -1,0 +1,10 @@
+# A four-belt bus from the west edge to the south edge. Only q has a cell written; the rest stand by their faces.
+import Straight, Right, Left, Bus4 from "bus.fk"
+box (0, 0) (36, 36)
+socket i: Bus4 @(0, 0, w)
+plug o: Bus4 @(33, 36, s)
+s = Straight<length=5> @i
+r = Right<before=2, after=1> @s.o
+g = Straight<length=fit> @r.o to q.i
+q = Left<before=1, after=2> @(10, 20, rot 1)
+z = Right<before=fit, after=fit> @q.o to o

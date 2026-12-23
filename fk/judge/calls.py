@@ -20,6 +20,7 @@ from ..design.model import CONSUMER
 from ..facts import rates as ratesmod
 from ..layout.record import owner_kind
 from ..report import DESIGN_BOUND, UNRESOLVED, Finding
+from . import bare as baremod
 from . import carriers as carriersmod
 from . import flat as flatmod
 from . import flow as flowmod
@@ -100,6 +101,11 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
         else:
             net_rows, jn, fs = _grade(flat, lg, g, fn, leakmap.get(fn.net, ()), routed,
                                       options, long_runs)
+        # J1: a stretch the outermost ends do not show, a loop's above all, is owed as well
+        gaps = baremod.bare(design, layout, cat, fn, options) if jn.routed and jn.connected else ()
+        if gaps:
+            jn = baremod.graded(jn, gaps)
+            fs = list(fs) + [baremod.finding(fn, gaps)]
         rows += net_rows
         nets.append(jn)
         found += fs
@@ -217,7 +223,8 @@ def net_met(design, layout, table, net: str, *, catalog=None, _scope=True):
     long_runs = carriersmod.long_pipes(g, cat)
     _rows, jn, _fs = _grade(flat, lg, g, fns[0], leakmap.get(fns[0].net, ()), None, None,
                             long_runs, quick=True)
-    return bool(jn.routed and jn.connected and not jn.leaks and jn.met)
+    return bool(jn.routed and jn.connected and not jn.leaks and jn.met
+                and not baremod.bare(design, layout, cat, fns[0]))
 
 
 def net_carried(design, layout, table, net: str, *, catalog=None, _scope=True):
@@ -253,7 +260,8 @@ def net_carried(design, layout, table, net: str, *, catalog=None, _scope=True):
     long_runs = carriersmod.long_pipes(g, cat)
     _rows, jn, _fs = _grade(flat, lg, g, fn, leakmap.get(fn.net, ()), None, None,
                             long_runs, quick=True)
-    return True, bool(jn.routed and jn.connected and not jn.leaks and jn.met)
+    return True, bool(jn.routed and jn.connected and not jn.leaks and jn.met
+                      and not baremod.bare(design, layout, cat, fn))
 
 
 def part_carried(design, layout, table, unit: str, parts, *, catalog=None):

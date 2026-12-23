@@ -76,6 +76,10 @@ _FORMS = {
     "signal": "signal name   or   signal name = signal-T",
     "wire": "wire name red|green: a.out, b.out -> c.in",
     "set": "set ENTITY: field = value, field = value",
+    "interface": "interface Name<param, ...> { lane: out ITEMS [@TILES] [rate=RATE] "
+                 "[limited \"TEXT\"] ... }",
+    "plug": "plug name: Interface<param=value, ...> @(x, y, side)",
+    "socket": "socket name: Interface<param=value, ...> @(x, y, side)",
     "seed": "seed NET: transport-belt 3,4 e",
     "unroute": "unroute NET",
     "module": "module Name [buffer] <param, param=default> box (x0, y0) (x1, y1) { ... }",
@@ -341,8 +345,8 @@ class _Parser:
         self.expect("]")
         return idx
 
-    def ref(self) -> syntax.Ref:
-        """``a/b[3]/c.port`` (M3, M22)."""
+    def ref(self, lanes=False) -> syntax.Ref:
+        """``a/b[3]/c.port`` (M3, M22). ``lanes``: a face's lane may follow, ``c.face.lane`` (M46)."""
         first = self.peek()
         parts = []
         while True:
@@ -360,6 +364,9 @@ class _Parser:
             if self.at(".") and self.peek(1).kind == "word" and self.peek(1).text in ("l", "r"):
                 # G14: a lane of a pair port, `s[0].ab_in.l`
                 self.next()
+                port += "." + self.next().text
+            while lanes and self.at(".") and self.peek(1).kind == "word":
+                self.next()                     # M46: a lane of a face, `s.o.iron`, `s.o.ab.l`
                 port += "." + self.next().text
         return syntax.Ref(tuple(parts), port, first.line)
 
@@ -406,8 +413,117 @@ class _Parser:
             self.err(self.peek() if self.same_line() else name,
                      f"instance {name.text} has no place: every instance says where its origin "
                      "stands (G8, M5)", f"{name.text} = {kind.text}<...> @(x, y)")
-        at = self.place()
+        at = self.place() if self.at("(", 1) else self.mate()
         return syntax.Inst(name.text, kind.text, args, at, self.data_opt(), name.line)
+
+    def mate(self) -> syntax.Mate:
+        """``@s.o [by i] [to p.i [by o]]`` (M47, M48)."""
+        line = self.expect("@").line
+
+        def end():
+            r = self.ref()
+            by = None
+            if self.at("by") and self.same_line():
+                self.next()
+                by = self.word("the face of this instance that meets it").text
+            return r, by
+        target, by = end()
+        to = to_by = None
+        if self.at("to") and self.same_line():
+            self.next()
+            to, to_by = end()
+        return syntax.Mate(target, by, to, to_by, line)
+
+    def items(self, name, way, form):
+        """The items of an interface's lane: ``a, b`` or, a lane of the belt each, ``a | b``."""
+        lanes, cur = [], []
+        while True:
+            tk = self.peek()
+            if tk.kind == "word":
+                cur.append(syntax.Word(self.item(name, way)))
+            elif tk.kind == "param":
+                self.next()
+                cur.append(make(("param", tk.text[1:]), tk.line))
+            else:
+                self.err(tk, f"expected an item, got {self.got()}", form)
+            if self.accept(","):
+                continue
+            lanes.append(tuple(cur))
+            cur = []
+            if not self.accept("|"):
+                break
+        if len(lanes) > 2:
+            self.err(self.peek(), "a belt has at most two lanes, split by '|'", form)
+        return tuple(lanes)
+
+    def interface(self) -> syntax.Interface:
+        self.hint = _FORMS["interface"]
+        line = self.expect("interface").line
+        name = self.name("an interface")
+        params = self.params()
+        self.expect("{", f"'{{' to begin the interface {name.text}", _FORMS["interface"])
+        lanes = []
+        while not self.accept("}"):
+            n = self.name("a lane of the interface")
+            form = f"{n.text}: out ITEMS"
+            self.expect(":", "':' after the lane's name", form)
+            t = self.peek()
+            if t.kind != "word" or t.text not in ("in", "out"):
+                self.err(t, f"a lane is `in` or `out`, as the plug's items cross, got {self.got()}",
+                         form)
+            way = self.next().text
+            items = self.items(n.text, way, form)
+            at = rate = None
+            if self.accept("@"):
+                e = self.cell_expr("the lane's place, in tiles from the first lane")
+                if e.tree[0] != "num" or e.tree[1] < 0:
+                    self.err(t, "a lane's place is a whole number of tiles, 0 or more (M45)",
+                             form + " @2")
+                at = int(e.tree[1])
+            if self.at("rate") and self.at("=", 1) and self.same_line():
+                r = self.next()
+                self.next()
+                rate = self.rate()
+                if self.accept("|"):
+                    rate = (rate, self.rate())
+                if isinstance(rate, tuple) != (len(items) == 2):
+                    self.err(r, f"lane {n.text} has {len(items)} item list"
+                             + ("s, and so two rates" if len(items) == 2 else ", and so one rate")
+                             + " (M45)", form + (" | ITEMS rate=RATE | RATE" if len(items) == 2
+                                                 else " rate=RATE"))
+            limited, limit = False, None
+            if self.at("limited") and self.same_line():          # N8
+                self.next()
+                limited = True
+                if self.peek().kind == "str":
+                    limit = self.next().text[1:-1]
+            if any(ln.name == n.text for ln in lanes):
+                self.err(n, f"interface {name.text} has two lanes named {n.text} (M45)")
+            last = lanes[-1].at if lanes else -1
+            at = last + 1 if at is None else at
+            if at <= last:
+                self.err(n, f"lane {n.text} stands at tile {at}, not after the lane before it, at "
+                         f"tile {last} (M45)")
+            lanes.append(syntax.Lane(n.text, way, items, at, rate, limited, limit,
+                                     n.line))
+        if not lanes:
+            self.err(name, f"interface {name.text} has no lanes (M45)", _FORMS["interface"])
+        self.hint = ""
+        return syntax.Interface(name.text, params, tuple(lanes), line)
+
+    def face(self) -> syntax.Face:
+        """``plug NAME: Interface<...> @(x, y, side)`` (M46)."""
+        role = self.next()
+        name = self.name(f"a {role.text}")
+        self.expect(":", f"':' after the {role.text}'s name", _FORMS[role.text])
+        kind = self.word("an interface")
+        args = self.args()
+        tok = self.peek()
+        at = self.portat(name.text, "in")
+        if at.cell is None or at.lane is not None:
+            self.err(tok, f"a {role.text} is written as the edge its first lane crosses (M46)",
+                     f"{role.text} {name.text}: {kind.text} @(x, y, side)")
+        return syntax.Face(name.text, role.text, kind.text, args, at, role.line)
 
     def place(self) -> syntax.Place:
         self.expect("@")
@@ -605,7 +721,7 @@ class _Parser:
         return syntax.PortAt(fluid=(ent.text, int(m.group(1))))
 
     def conn(self) -> syntax.Conn:
-        ref = self.ref()
+        ref = self.ref(lanes=True)
         rate, inter, duty = None, False, None
         while self.peek().kind == "word" and self.same_line():
             t = self.peek()
@@ -777,6 +893,8 @@ class _Parser:
             node = self.inst()
         elif w == "port":
             node = self.port()
+        elif w in ("plug", "socket") and self.peek(1).kind == "word":
+            node = self.face()
         elif w == "net":
             node = self.net()
         elif w == "power":
@@ -904,7 +1022,7 @@ class _Parser:
         return syntax.Param(n.text, None, False, line)
 
     def file(self, path) -> syntax.File:
-        imports, kinds, mods, params, body = [], [], [], [], []
+        imports, kinds, mods, params, body, faces = [], [], [], [], [], []
         area, data = None, None
         while self.peek().kind != "eof":
             t = self.peek()
@@ -917,6 +1035,8 @@ class _Parser:
                 mods.append(self.module())
             elif w == "param":
                 params.append(self.param())
+            elif w == "interface" and self.peek(1).kind == "word":
+                faces.append(self.interface())
             elif w in ("box", "shape"):
                 self.hint = _FORMS[w]
                 if area is not None:
@@ -932,7 +1052,8 @@ class _Parser:
                 body.append(self.statement())
         stem = re.split(r"[\\/]", path)[-1].rsplit(".", 1)[0] or "top"
         top = syntax.Module(stem, tuple(params), area, tuple(body), data, 1)
-        return syntax.File(path, tuple(imports), tuple(kinds), tuple(mods), top, data)
+        return syntax.File(path, tuple(imports), tuple(kinds), tuple(mods), top, data,
+                           tuple(faces))
 
 
 def parse(text: str, path: str = "<text>") -> syntax.File:

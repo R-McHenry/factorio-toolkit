@@ -1,0 +1,27 @@
+# A block: four intersections on a ring of roads.
+import Pass, Arm, End from "road.fk"
+box (-20, -20) (40, 40)
+nw = Pass @(0, 0)
+top = Arm<length=9> @nw.e by a
+ne = Pass @top.b by w
+right = Arm<length=9> @ne.s by a
+se = Pass @right.b by n
+left = Arm<length=9> @nw.s by a
+sw = Pass @left.b by n
+bottom = Arm<length=fit> @sw.e by a to se.w
+a1 = Arm<length=4> @nw.n by a
+a1e = End @a1.b
+a2 = Arm<length=4> @nw.w by a
+a2e = End @a2.b
+a3 = Arm<length=4> @ne.n by a
+a3e = End @a3.b
+a4 = Arm<length=4> @ne.e by a
+a4e = End @a4.b
+a5 = Arm<length=4> @se.e by a
+a5e = End @a5.b
+a6 = Arm<length=4> @se.s by a
+a6e = End @a6.b
+a7 = Arm<length=4> @sw.s by a
+a7e = End @a7.b
+a8 = Arm<length=4> @sw.w by a
+a8e = End @a8.b

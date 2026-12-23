@@ -139,6 +139,26 @@ def text_of(node, indent: str = "") -> str:
     if isinstance(n, S.Place):
         r = f", rot {n.rot.text}" if n.rot is not None else ""
         return f"@({n.x.text}, {n.y.text}{r})"
+    if isinstance(n, S.Mate):
+        to = "" if n.to is None else f" to {n.to}" + (f" by {n.to_by}" if n.to_by else "")
+        return f"@{n.target}" + (f" by {n.by}" if n.by else "") + to
+    if isinstance(n, S.Face):
+        return f"{n.role} {n.name}: {n.kind}{_args(n.args)} {_portat(n.at)}"
+    if isinstance(n, S.Interface):
+        head = f"interface {n.name}" + ("<" + ", ".join(_param(p) for p in n.params) + ">"
+                                        if n.params else "")
+        out, last = [head + " {"], -1
+        for ln in n.lanes:
+            items = " | ".join(", ".join(_item(i) for i in lane) for lane in ln.items)
+            out.append("  " + _tail(f"{ln.name}: {ln.way}", items,
+                                    f"@{ln.at}" if ln.at != last + 1 else "",
+                                    "" if ln.rate is None else "rate=" + " | ".join(
+                                        rate_text(r) for r in (ln.rate if isinstance(ln.rate, tuple)
+                                                               else (ln.rate,))),
+                                    "" if not ln.limited else "limited" + (
+                                        f' "{ln.limit}"' if ln.limit is not None else "")))
+            last = ln.at
+        return "\n".join(out + ["}"])
     if isinstance(n, S.Data):
         return _data(n)
     if isinstance(n, S.Import):
@@ -205,6 +225,7 @@ def text_of(node, indent: str = "") -> str:
             out += [text_of(p) for p in n.top.params]
             if n.top.area is not None:
                 out.append(_area(n.top.area))
+        out += [text_of(i) for i in n.interfaces]
         out += [text_of(m) for m in n.modules]
         if n.top is not None:
             out += [text_of(s) for s in n.top.body]

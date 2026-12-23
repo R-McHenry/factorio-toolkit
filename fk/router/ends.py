@@ -480,6 +480,11 @@ def cellsets_of(layout, e, cellsets):
     return [c for c, x in cellsets.items() if x.key == e.key]
 
 
+def _across(edge):
+    from ..judge.flat import across
+    return across(edge)
+
+
 def _carried(graph, layout, cellsets, conns, belts):
     """Do the player's belts carry a part of a group whole: every consumer of it reached from a
     belt where items come in, every driver's belt reaching one where they leave? ``belts`` are
@@ -490,8 +495,10 @@ def _carried(graph, layout, cellsets, conns, belts):
     fed = set()
     for c in conns:
         if c.edge is not None:
-            if c.figure <= 0:
-                continue                        # an open end owed joining only
+            # an open end owed joining only: carried where a belt of the player's stands at it
+            # TEST: N1 S3 tests/test_judge_bare_ports.py an open end with nothing at it is routed
+            if c.figure <= 0 and (tuple(c.edge[0]) if c.inner else _across(c.edge)) in cellsets:
+                continue
             return False
         ent = layout.entities.get(c.machine) if c.machine else None
         if ent is None:
