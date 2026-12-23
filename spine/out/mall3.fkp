@@ -111,6 +111,10 @@ inst rc/b literal origin 86,306 rot 1
 inst rc/l literal origin 85,306 rot 1
 inst read module origin 84,305 rot 0 box 0,0,0,0
 inst read/r literal origin 84,305 rot 0
+inst rf module origin 68,310 rot 2 box 0,-1,0,0
+inst rf/c module origin 68,311 rot 2 box 0,0,0,0
+inst rf/c/m literal origin 68,311 rot 2
+inst rf/l literal origin 68,310 rot 2
 inst s1 module origin 48,309 rot 2 box -1,-5,1,-1
 inst s1/a module origin 48,312 rot 2 box -1,-1,1,1
 inst s1/a/m literal origin 48,312 rot 2
@@ -177,28 +181,28 @@ net south
 net st
 cover power
 cover stands
-w 0 copper +power/p0 +power/p6
+w 0 copper +power/p0 +power/p7
 w 0 copper +power/p0 +power/p9
-w 0 copper +power/p0 +power/p17
+w 0 copper +power/p0 +power/p18
 w 0 copper +power/p1 +power/p3
 w 0 copper +power/p1 +power/p9
 w 0 copper +power/p1 +power/p12
 w 0 copper +power/p1 +power/p14
-w 0 copper +power/p2 +power/p5
-w 0 copper +power/p2 +power/p18
+w 0 copper +power/p2 +power/p6
+w 0 copper +power/p2 +power/p19
 w 0 copper +power/p3 +power/p13
-w 0 copper +power/p4 +power/p8
-w 0 copper +power/p4 +power/p20
-w 0 copper +power/p5 +power/p17
-w 0 copper +power/p7 +power/p18
-w 0 copper +power/p7 +power/p19
+w 0 copper +power/p4 +power/p17
+w 0 copper +power/p4 +power/p21
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p5 +power/p18
+w 0 copper +power/p8 +power/p17
 w 0 copper +power/p8 +power/p19
-w 0 copper +power/p8 +power/p21
+w 0 copper +power/p8 +power/p20
 w 0 copper +power/p9 +power/p15
 w 0 copper +power/p10 +power/p15
 w 0 copper +power/p11 +power/p16
-w 0 copper +power/p16 +power/p20
-w 0 copper +power/p20 +power/p22
+w 0 copper +power/p16 +power/p21
+w 0 copper +power/p21 +power/p22
 w 0 copper +power/p22 +stands/p94_288
 w counts red br/l/h cu/l/h
 w counts red br/l/h sn/l/h
@@ -214,10 +218,11 @@ w counts red i2/l/out i3/l/out
 w counts red i3/l/out i4/l/out
 w counts red i4/l/out i5/l/out
 w counts red i5/l/out i6/l/out
-w counts red i6/l/out sf/l/h
+w counts red i6/l/out rf/l/h
 w counts red rc/l/h sn/l/h
 w counts red rc/l/h st/l/h
 w counts red read/r/b st/l/h
+w counts red rf/l/h sf/l/h
 w counts red sp/l/h ub/l/h
 w counts red tb/l/h ub/l/h
 e +power/p0 medium-electric-pole 61,304 power=0
@@ -226,9 +231,9 @@ e +power/p2 medium-electric-pole 73,304 power=0
 e +power/p3 medium-electric-pole 50,308 power=0
 e +power/p4 medium-electric-pole 82,304 power=0
 e +power/p5 medium-electric-pole 66,305 power=0
-e +power/p6 medium-electric-pole 63,296 power=0
-e +power/p7 medium-electric-pole 73,307 power=0
-e +power/p8 medium-electric-pole 82,307 power=0
+e +power/p6 medium-electric-pole 71,307 power=0
+e +power/p7 medium-electric-pole 63,296 power=0
+e +power/p8 medium-electric-pole 79,307 power=0
 e +power/p9 medium-electric-pole 58,304 power=0
 e +power/p10 medium-electric-pole 60,316 power=0
 e +power/p11 medium-electric-pole 72,296 power=0
@@ -237,11 +242,11 @@ e +power/p13 medium-electric-pole 51,316 power=0
 e +power/p14 medium-electric-pole 46,301 power=0
 e +power/p15 medium-electric-pole 57,308 power=0
 e +power/p16 medium-electric-pole 79,298 power=0
-e +power/p17 medium-electric-pole 63,308 power=0
-e +power/p18 medium-electric-pole 74,305 power=0
-e +power/p19 medium-electric-pole 75,308 power=0
-e +power/p20 medium-electric-pole 82,298 power=0
-e +power/p21 medium-electric-pole 82,312 power=0
+e +power/p17 medium-electric-pole 82,306 power=0
+e +power/p18 medium-electric-pole 63,308 power=0
+e +power/p19 medium-electric-pole 74,305 power=0
+e +power/p20 medium-electric-pole 82,312 power=0
+e +power/p21 medium-electric-pole 82,298 power=0
 e +power/p22 medium-electric-pole 88,294 power=0
 e +stands/p94_288 medium-electric-pole 94,288
 e br/b/b transport-belt 86,308 W
@@ -407,10 +412,10 @@ e n9/a/m/m assembling-machine-2 72,300 recipe=efficiency-module
 e n9/l/in1 fast-inserter 71,302 S
 e n9/l/in2 fast-inserter 73,302 S
 e n9/l/out fast-inserter 72,298 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"efficiency-module","type":"item"}}'
-e n10/a/m/m assembling-machine-2 75,300 recipe=gun-turret
+e n10/a/m/m assembling-machine-2 75,300 recipe=logistic-robot
 e n10/l/in1 fast-inserter 74,302 S
 e n10/l/in2 fast-inserter 76,302 S
-e n10/l/out fast-inserter 75,298 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"gun-turret","type":"item"}}'
+e n10/l/out fast-inserter 75,298 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-robot","type":"item"}}'
 e n11/a/m/m assembling-machine-2 78,300 recipe=landfill
 e n11/l/in1 fast-inserter 77,302 S
 e n11/l/in2 fast-inserter 79,302 S
@@ -425,6 +430,8 @@ e port_/p/m roboport 77,306
 e rc/b/b transport-belt 86,306 W
 e rc/l/h fast-inserter 85,306 E circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"advanced-circuit","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"advanced-circuit","quality":"normal"}]' use_filters=true
 e read/r/b transport-belt 84,305 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
+e rf/c/m/m requester-chest 68,311 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+e rf/l/h fast-inserter 68,310 S circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"flying-robot-frame","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"flying-robot-frame","quality":"normal"}]' use_filters=true
 e s1/a/m/m assembling-machine-2 48,312 S recipe=heating-tower
 e s1/l/in1 fast-inserter 49,310
 e s1/l/in2 fast-inserter 47,310

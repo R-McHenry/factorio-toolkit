@@ -68,10 +68,10 @@ module Tap1E<item> box (0, 0) (1, 1) {
   port tap: out $item @(1, 1, e)
   net pool any: i0 -> o0, tap
 }
-module Load1E<item> box (0, 0) (1, 0) {
+module Load1E<item> box (0, 0) (1, 1) {
   s = Literal<file="ents/load1e.ent"> @(0, 0)
-  port load: in $item @(1, 0, n)
+  port load: in $item @(1, 0, e)
   port i0: in $item @(0, 0, n)
-  port o0: out $item @(0, 0, s)
+  port o0: out $item @(0, 1, s)
   net pool any: load, i0 -> o0
 }

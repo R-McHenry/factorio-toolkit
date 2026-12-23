@@ -21,8 +21,9 @@ if __name__ == "__main__":
     part("mall1", d, lay, first, nets=["iron", "circuit", "copper"])
     # two makers whose work is done once the labs and the refineries stand change trade: turrets and magazines for the pickets
     # and drills and machines are kept in the numbers that a field or a rib takes at once: with twenty in the chest the far copper waited an hour for its other fifty
-    arms = select(lay, d, ["n10", "s7", "n8", "s1"])
-    new = {"n10": ("lab", "gun-turret", 60), "s7": ("oil-refinery", "firearm-magazine", 200), "n8": ("electric-mining-drill",) * 2 + (80,), "s1": ("assembling-machine-2",) * 2 + (50,)}
+    arms = select(lay, d, ["n10", "s7", "n8", "s1", "n13"])
+    new = {"n10": ("lab", "gun-turret", 60), "s7": ("oil-refinery", "firearm-magazine", 200), "n8": ("electric-mining-drill",) * 2 + (80,), "s1": ("assembling-machine-2",) * 2 + (50,),
+           "n13": ("stone-furnace",) * 2 + (150,)}
     for k, e in list(arms.entities.items()):
         old, item, n = new[k.split("/")[0]]
         attrs = tuple((a, item if a == "recipe" else re.sub('"constant":[0-9]+', f'"constant":{n}', v).replace(old, item) if a == "logistic_condition" else v) for a, v in e.attrs)

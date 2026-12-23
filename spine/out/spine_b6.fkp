@@ -967,28 +967,20 @@ e stone0_260/20/b/b transport-belt 125,280 S
 e stone0_260/21/b/b transport-belt 125,281 S
 e stone0_260/22/b/b transport-belt 125,282 S
 e stone0_260/23/b/b transport-belt 125,283 S
-e ~blue0_268/b0 transport-belt 126,267 S net=blue0_268
-e ~blue0_268/b1 transport-belt 126,268 E net=blue0_268
-e ~blue0_268/b2 transport-belt 127,268 S net=blue0_268
-e ~blue0_268/b3 transport-belt 127,269 W net=blue0_268
-e ~blue0_268/b4 transport-belt 98,269 net=blue0_268
-e ~blue0_268/b5 transport-belt 98,268 E net=blue0_268
-e ~blue0_268/b6 transport-belt 99,268 net=blue0_268
-e ~blue0_268/b7 transport-belt 99,267 W net=blue0_268
 e ~blue0_268/p1.u0 underground-belt 136,274 E net=blue0_268 ug=in
 e ~blue0_268/p1.u1 underground-belt 140,274 E net=blue0_268 ug=out
 e ~blue0_268/u0 underground-belt 132,267 W net=blue0_268 ug=in
 e ~blue0_268/u1 underground-belt 127,267 W net=blue0_268 ug=out
-e ~blue0_268/u2 underground-belt 126,269 W net=blue0_268 ug=in
-e ~blue0_268/u3 underground-belt 121,269 W net=blue0_268 ug=out
-e ~blue0_268/u4 underground-belt 120,269 W net=blue0_268 ug=in
-e ~blue0_268/u5 underground-belt 115,269 W net=blue0_268 ug=out
-e ~blue0_268/u6 underground-belt 114,269 W net=blue0_268 ug=in
-e ~blue0_268/u7 underground-belt 111,269 W net=blue0_268 ug=out
-e ~blue0_268/u8 underground-belt 110,269 W net=blue0_268 ug=in
-e ~blue0_268/u9 underground-belt 105,269 W net=blue0_268 ug=out
-e ~blue0_268/u10 underground-belt 104,269 W net=blue0_268 ug=in
-e ~blue0_268/u11 underground-belt 99,269 W net=blue0_268 ug=out
+e ~blue0_268/u2 underground-belt 126,267 W net=blue0_268 ug=in
+e ~blue0_268/u3 underground-belt 121,267 W net=blue0_268 ug=out
+e ~blue0_268/u4 underground-belt 120,267 W net=blue0_268 ug=in
+e ~blue0_268/u5 underground-belt 115,267 W net=blue0_268 ug=out
+e ~blue0_268/u6 underground-belt 114,267 W net=blue0_268 ug=in
+e ~blue0_268/u7 underground-belt 111,267 W net=blue0_268 ug=out
+e ~blue0_268/u8 underground-belt 110,267 W net=blue0_268 ug=in
+e ~blue0_268/u9 underground-belt 105,267 W net=blue0_268 ug=out
+e ~blue0_268/u10 underground-belt 104,267 W net=blue0_268 ug=in
+e ~blue0_268/u11 underground-belt 99,267 W net=blue0_268 ug=out
 e ~blue0_268/u12 underground-belt 98,267 W net=blue0_268 ug=in
 e ~blue0_268/u13 underground-belt 93,267 W net=blue0_268 ug=out
 e ~brick0_272/u0 underground-belt 126,271 W net=brick0_272 ug=in

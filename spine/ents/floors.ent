@@ -1,0 +1,31 @@
+# a belt of steel and copper running west; over and under it a maker of cable between two makers of floor, each with a hand off the belt, the cable
+# handed straight on, and the floor put in a chest
+transport-belt 0,0 W
+transport-belt 1,0 W
+transport-belt 2,0 W
+transport-belt 3,0 W
+transport-belt 4,0 W
+transport-belt 5,0 W
+transport-belt 6,0 W
+transport-belt 7,0 W
+transport-belt 8,0 W
+transport-belt 9,0 W
+transport-belt 10,0 W
+fast-inserter 1,-1 S
+fast-inserter 5,-1 S
+fast-inserter 9,-1 S
+fast-inserter 1,1 N
+fast-inserter 5,1 N
+fast-inserter 9,1 N
+fast-inserter 3,-3 E
+fast-inserter 7,-3 W
+fast-inserter 3,3 E
+fast-inserter 7,3 W
+o1: inserter 1,-5 S
+passive-provider-chest 1,-6
+o2: inserter 9,-5 S
+passive-provider-chest 9,-6
+o3: inserter 1,5 N
+passive-provider-chest 1,6
+o4: inserter 9,5 N
+passive-provider-chest 9,6

@@ -4,7 +4,7 @@ layout wants, and none within twenty of another. lua/arm.lua orders their magazi
 from base import *
 from make_lantern import ent
 from make_all import ORDER
-STAGES = {"pickets1": ["chain", "bank", "mall", "ports", "guard", "iron2", "military"], "pickets2": ["robots", "blues", "wells", "corner", "copper2"],
+STAGES = {"pickets1": ["chain", "bank", "mall", "ports", "guard", "iron2", "military"], "pickets2": ["robots", "blues", "wells", "corner", "copper2", "iron3"],
           "pickets3": ["purple", "yellow", "mall2", "stores", "silo", "mall3"], "pickets4": ["road", "uranium", "nuclear"]}
 REACH, APART, NEAR = 20, 20, 13
 

@@ -12,11 +12,10 @@ iron0_265 = Stack<cell=Lane, item=iron-plate, n=19> @(100, 265, rot 1)
 iron1_265 = Stack<cell=Lane, item=iron-plate, n=19> @(101, 265, rot 1)
 iron2_265 = Stack<cell=Lane, item=iron-plate, n=19> @(102, 265, rot 1)
 iron3_265 = Stack<cell=Lane, item=iron-plate, n=19> @(103, 265, rot 1)
-copper0_260 = Stack<cell=Lane, item=copper-plate, n=4> @(106, 260, rot 1)
-copper1_260 = Stack<cell=Lane, item=copper-plate, n=4> @(107, 260, rot 1)
-copper2_260 = Stack<cell=Lane, item=copper-plate, n=4> @(108, 260, rot 1)
-copper3_260 = Stack<cell=Lane, item=copper-plate, n=4> @(109, 260, rot 1)
-copper_268t = Tap4E<item=copper-plate> @(106, 264)
+copper0_260 = Stack<cell=Lane, item=copper-plate, n=9> @(106, 260, rot 1)
+copper1_260 = Stack<cell=Lane, item=copper-plate, n=9> @(107, 260, rot 1)
+copper2_260 = Stack<cell=Lane, item=copper-plate, n=9> @(108, 260, rot 1)
+copper3_260 = Stack<cell=Lane, item=copper-plate, n=9> @(109, 260, rot 1)
 copper_273t = Tap4W<item=copper-plate> @(106, 269)
 copper0_274 = Stack<cell=Lane, item=copper-plate, n=10> @(106, 274, rot 1)
 copper1_274 = Stack<cell=Lane, item=copper-plate, n=10> @(107, 274, rot 1)
@@ -60,16 +59,15 @@ port iron0_at259: in iron-plate @(100, 259, n) rate=2.0/s
 port iron1_at259: in iron-plate @(101, 259, n) rate=2.0/s
 port iron2_at259: in iron-plate @(102, 259, n) rate=2.0/s
 port iron3_at259: in iron-plate @(103, 259, n) rate=2.0/s
-port copper_268: out copper-plate @(140, 268, e) rate=3/s
 port copper_273: out copper-plate @(93, 273, w) rate=2.0/s
-port copper0_on283: out copper-plate @(106, 283, s) rate=0.1/s
-port copper1_on283: out copper-plate @(107, 283, s) rate=0.1/s
-port copper2_on283: out copper-plate @(108, 283, s) rate=0.1/s
-port copper3_on283: out copper-plate @(109, 283, s) rate=0.1/s
-port copper0_at260: in copper-plate @(106, 260, n) rate=1.09/s
-port copper1_at260: in copper-plate @(107, 260, n) rate=1.09/s
-port copper2_at260: in copper-plate @(108, 260, n) rate=1.09/s
-port copper3_at260: in copper-plate @(109, 260, n) rate=1.09/s
+port copper0_on283: out copper-plate @(106, 283, s) rate=0.5/s
+port copper1_on283: out copper-plate @(107, 283, s) rate=0.5/s
+port copper2_on283: out copper-plate @(108, 283, s) rate=0.5/s
+port copper3_on283: out copper-plate @(109, 283, s) rate=0.5/s
+port copper0_at260: in copper-plate @(106, 260, n) rate=1.0/s
+port copper1_at260: in copper-plate @(107, 260, n) rate=1.0/s
+port copper2_at260: in copper-plate @(108, 260, n) rate=1.0/s
+port copper3_at260: in copper-plate @(109, 260, n) rate=1.0/s
 port circuit_262: out electronic-circuit @(93, 262, w) rate=2.0/s
 port circuit0_on283: out electronic-circuit @(112, 283, s) rate=0.1/s
 port circuit1_on283: out electronic-circuit @(113, 283, s) rate=0.1/s
@@ -119,15 +117,10 @@ net iron0_at259: iron0_at259 -> iron0_259[0].i
 net iron1_at259: iron1_at259 -> iron1_259[0].i
 net iron2_at259: iron2_at259 -> iron2_259[0].i
 net iron3_at259: iron3_at259 -> iron3_259[0].i
-net copper_268_0: copper0_260[-1].o -> copper_268t.i0
-net copper_268_1: copper1_260[-1].o -> copper_268t.i1
-net copper_268_2: copper2_260[-1].o -> copper_268t.i2
-net copper_268_3: copper3_260[-1].o -> copper_268t.i3
-net copper_268: copper_268t.tap -> copper_268
-net copper_273_0: copper_268t.o0 -> copper_273t.i0
-net copper_273_1: copper_268t.o1 -> copper_273t.i1
-net copper_273_2: copper_268t.o2 -> copper_273t.i2
-net copper_273_3: copper_268t.o3 -> copper_273t.i3
+net copper_273_0: copper0_260[-1].o -> copper_273t.i0
+net copper_273_1: copper1_260[-1].o -> copper_273t.i1
+net copper_273_2: copper2_260[-1].o -> copper_273t.i2
+net copper_273_3: copper3_260[-1].o -> copper_273t.i3
 net copper_273: copper_273t.tap -> copper_273
 net copper0_274: copper_273t.o0 -> copper0_274[0].i
 net copper0_on283: copper0_274[-1].o -> copper0_on283

@@ -40,11 +40,11 @@ TAPS = [("copper", 116, "W"), ("iron", 126, "W"), ("copper", 137, "W"),         
         ("coal", 214, "W"), ("steel", 215, "W"), ("brick", 223, "W"), ("iron", 217, "W"), ("copper", 218, "W"),      # military
         ("steel", 218, "E"), ("circuit", 221, "E"), ("iron", 222, "E"),   # robot frames
         ("circuit", 241, "E"), ("red", 243, "E"), ("iron", 254, "E"), ("copper", 256, "E"),     # blue circuits, batteries
-        ("plastic", 262, "E"), ("steel", 263, "E"), ("copper", 268, "E"), ("frame", 271, "E"), ("blue", 274, "E"),   # structures, utility science
+        ("plastic", 262, "E"), ("steel", 263, "E"), ("frame", 271, "E"), ("blue", 274, "E"),   # structures, utility science
         ("stone", 237, "W"), ("steel", 239, "W"), ("brick", 245, "W"), ("iron", 249, "W"), ("red", 251, "W"), ("circuit", 258, "W"),  # production science
         ("steel", 265, "W"), ("circuit", 262, "W"), ("red", 266, "W"), ("iron", 264, "W"), ("blue", 267, "W"), ("copper", 273, "W"), ("brick", 271, "W"),  # second mall
         ("circuit", 297, "W"), ("iron", 299, "W"), ("steel", 300, "W"), ("red", 294, "W"), ("stone", 303, "W"), ("brick", 295, "W"), ("copper", 306, "W")]  # third mall
-LOADS = [("circuit", 127, "W"), ("steel", 155, "E"), ("sulfur", 159, "E"), ("plastic", 160, "E"), ("red", 186, "E"),
+LOADS = [("circuit", 127, "W"), ("steel", 155, "E"), ("steel", 190, "E"), ("sulfur", 159, "E"), ("plastic", 160, "E"), ("red", 186, "E"),
          ("frame", 229, "E"), ("blue", 247, "E")]
 PACKS = {208: "chemical-science-pack", 278: "utility-science-pack"}      # rows of packs from an east rib to column 99, where a hand puts them on the labs' loop
 LATER = {"plastic", "sulfur", "red", "blue", "frame", "packs", "steel", "coal", "stone", "brick", "fe1"}   # pasted with the east side, after the mall
@@ -53,10 +53,10 @@ LATER = {"plastic", "sulfur", "red", "blue", "frame", "packs", "steel", "coal", 
 ITEM = {"iron": "iron-plate", "copper": "copper-plate", "circuit": "electronic-circuit", "plastic": "plastic-bar", "sulfur": "sulfur",
         "red": "advanced-circuit", "blue": "processing-unit", "frame": "flying-robot-frame", "steel": "steel-plate", "coal": "coal",
         "stone": "stone", "brick": "stone-brick", "fe1": "iron-plate"}
-RIBS = ["circuits", "mall", "steel", "concrete", "oil", "red", "redgreen", "blue", "military", "robots", "blues", "purple", "yellow", "mall2", "mall3"]
+RIBS = ["circuits", "mall", "steel", "concrete", "oil", "red", "redgreen", "blue", "military", "robots", "blues", "purple", "yellow", "mall2", "mall3", "steelworks"]
 # ribs that make do with less than their machines could take: green and blue circuits, and structures. Copper is the next thing to widen, but a
 # third column wants a patch of its own: the far one gives thirty a second, two columns' worth
-LEAN = {("copper", 116, "W"): 10, ("copper", 137, "W"): 10, ("circuit", 241, "E"): 5, ("copper", 268, "E"): 3}
+LEAN = {("copper", 116, "W"): 10, ("copper", 137, "W"): 10, ("circuit", 241, "E"): 5}
 end = SLOTS[-1][1]
 BEFORE = ORDER[:ORDER.index("spine")]
 
@@ -76,7 +76,7 @@ def wants():
 
 def span(r, n, load):
     """the rows a tap's (or a load's) staircase takes"""
-    return (r + 1, r + n) if load else (r - n, r)
+    return (r, r + 1) if load and n == 1 else (r + 1, r + n) if load else (r - n, r)
 
 
 def cut(g, y):
@@ -171,9 +171,10 @@ def write(path, y0, y1, need):
 
 def fast(y0, y1):
     """cells no line of a section stands on (it may pass under): the service strip, columns kept for lanes that start further down, the ribs' own
-    ground, and the lanes and staircases of the sections above and below"""
+    ground, the poles of the east strip, and the lanes and staircases of the sections above and below"""
     out = {(x, y) for y in range(max(y0, 108), y1 + 1) for x in STRIP} | {(x, y) for y in range(max(y0, 108), y1 + 1) for x in SPARE}
     out |= {(x, y) for y in range(y0, y1 + 1) for x in range(141, 153) if y not in FAR}
+    out |= {(139, y) for y in range(98, y1 + 1, 7)}                                      # the east strip's poles
     out |= {(x0 + k, y) for g, (x0, n, tops) in GROUPS.items() for k, t in enumerate(tops) for y in range(t, ENDS.get(g, end) + 1)}
     for g, r, s in TAPS + LOADS:
         x0, n, _ = GROUPS[g]

@@ -102,6 +102,16 @@ inst copper0_260/2 module origin 106,262 rot 1 box 0,0,0,0
 inst copper0_260/2/b literal origin 106,262 rot 1
 inst copper0_260/3 module origin 106,263 rot 1 box 0,0,0,0
 inst copper0_260/3/b literal origin 106,263 rot 1
+inst copper0_260/4 module origin 106,264 rot 1 box 0,0,0,0
+inst copper0_260/4/b literal origin 106,264 rot 1
+inst copper0_260/5 module origin 106,265 rot 1 box 0,0,0,0
+inst copper0_260/5/b literal origin 106,265 rot 1
+inst copper0_260/6 module origin 106,266 rot 1 box 0,0,0,0
+inst copper0_260/6/b literal origin 106,266 rot 1
+inst copper0_260/7 module origin 106,267 rot 1 box 0,0,0,0
+inst copper0_260/7/b literal origin 106,267 rot 1
+inst copper0_260/8 module origin 106,268 rot 1 box 0,0,0,0
+inst copper0_260/8/b literal origin 106,268 rot 1
 inst copper0_274 stack origin 106,274 rot 1
 inst copper0_274/0 module origin 106,274 rot 1 box 0,0,0,0
 inst copper0_274/0/b literal origin 106,274 rot 1
@@ -132,6 +142,16 @@ inst copper1_260/2 module origin 107,262 rot 1 box 0,0,0,0
 inst copper1_260/2/b literal origin 107,262 rot 1
 inst copper1_260/3 module origin 107,263 rot 1 box 0,0,0,0
 inst copper1_260/3/b literal origin 107,263 rot 1
+inst copper1_260/4 module origin 107,264 rot 1 box 0,0,0,0
+inst copper1_260/4/b literal origin 107,264 rot 1
+inst copper1_260/5 module origin 107,265 rot 1 box 0,0,0,0
+inst copper1_260/5/b literal origin 107,265 rot 1
+inst copper1_260/6 module origin 107,266 rot 1 box 0,0,0,0
+inst copper1_260/6/b literal origin 107,266 rot 1
+inst copper1_260/7 module origin 107,267 rot 1 box 0,0,0,0
+inst copper1_260/7/b literal origin 107,267 rot 1
+inst copper1_260/8 module origin 107,268 rot 1 box 0,0,0,0
+inst copper1_260/8/b literal origin 107,268 rot 1
 inst copper1_274 stack origin 107,274 rot 1
 inst copper1_274/0 module origin 107,274 rot 1 box 0,0,0,0
 inst copper1_274/0/b literal origin 107,274 rot 1
@@ -162,6 +182,16 @@ inst copper2_260/2 module origin 108,262 rot 1 box 0,0,0,0
 inst copper2_260/2/b literal origin 108,262 rot 1
 inst copper2_260/3 module origin 108,263 rot 1 box 0,0,0,0
 inst copper2_260/3/b literal origin 108,263 rot 1
+inst copper2_260/4 module origin 108,264 rot 1 box 0,0,0,0
+inst copper2_260/4/b literal origin 108,264 rot 1
+inst copper2_260/5 module origin 108,265 rot 1 box 0,0,0,0
+inst copper2_260/5/b literal origin 108,265 rot 1
+inst copper2_260/6 module origin 108,266 rot 1 box 0,0,0,0
+inst copper2_260/6/b literal origin 108,266 rot 1
+inst copper2_260/7 module origin 108,267 rot 1 box 0,0,0,0
+inst copper2_260/7/b literal origin 108,267 rot 1
+inst copper2_260/8 module origin 108,268 rot 1 box 0,0,0,0
+inst copper2_260/8/b literal origin 108,268 rot 1
 inst copper2_274 stack origin 108,274 rot 1
 inst copper2_274/0 module origin 108,274 rot 1 box 0,0,0,0
 inst copper2_274/0/b literal origin 108,274 rot 1
@@ -192,6 +222,16 @@ inst copper3_260/2 module origin 109,262 rot 1 box 0,0,0,0
 inst copper3_260/2/b literal origin 109,262 rot 1
 inst copper3_260/3 module origin 109,263 rot 1 box 0,0,0,0
 inst copper3_260/3/b literal origin 109,263 rot 1
+inst copper3_260/4 module origin 109,264 rot 1 box 0,0,0,0
+inst copper3_260/4/b literal origin 109,264 rot 1
+inst copper3_260/5 module origin 109,265 rot 1 box 0,0,0,0
+inst copper3_260/5/b literal origin 109,265 rot 1
+inst copper3_260/6 module origin 109,266 rot 1 box 0,0,0,0
+inst copper3_260/6/b literal origin 109,266 rot 1
+inst copper3_260/7 module origin 109,267 rot 1 box 0,0,0,0
+inst copper3_260/7/b literal origin 109,267 rot 1
+inst copper3_260/8 module origin 109,268 rot 1 box 0,0,0,0
+inst copper3_260/8/b literal origin 109,268 rot 1
 inst copper3_274 stack origin 109,274 rot 1
 inst copper3_274/0 module origin 109,274 rot 1 box 0,0,0,0
 inst copper3_274/0/b literal origin 109,274 rot 1
@@ -213,8 +253,6 @@ inst copper3_274/8 module origin 109,282 rot 1 box 0,0,0,0
 inst copper3_274/8/b literal origin 109,282 rot 1
 inst copper3_274/9 module origin 109,283 rot 1 box 0,0,0,0
 inst copper3_274/9/b literal origin 109,283 rot 1
-inst copper_268t module origin 106,264 rot 0 box 0,0,4,4
-inst copper_268t/s literal origin 106,264 rot 0
 inst copper_273t module origin 106,269 rot 0 box -1,0,3,4
 inst copper_273t/s literal origin 106,269 rot 0
 inst iron0_259 stack origin 100,259 rot 1
@@ -485,9 +523,19 @@ net copper0_260/0/a
 net copper0_260/1/a
 net copper0_260/2/a
 net copper0_260/3/a
+net copper0_260/4/a
+net copper0_260/5/a
+net copper0_260/6/a
+net copper0_260/7/a
+net copper0_260/8/a
 net copper0_260/mate0.0
 net copper0_260/mate0.1
 net copper0_260/mate0.2
+net copper0_260/mate0.3
+net copper0_260/mate0.4
+net copper0_260/mate0.5
+net copper0_260/mate0.6
+net copper0_260/mate0.7
 net copper0_274
 net copper0_274/0/a
 net copper0_274/1/a
@@ -514,9 +562,19 @@ net copper1_260/0/a
 net copper1_260/1/a
 net copper1_260/2/a
 net copper1_260/3/a
+net copper1_260/4/a
+net copper1_260/5/a
+net copper1_260/6/a
+net copper1_260/7/a
+net copper1_260/8/a
 net copper1_260/mate0.0
 net copper1_260/mate0.1
 net copper1_260/mate0.2
+net copper1_260/mate0.3
+net copper1_260/mate0.4
+net copper1_260/mate0.5
+net copper1_260/mate0.6
+net copper1_260/mate0.7
 net copper1_274
 net copper1_274/0/a
 net copper1_274/1/a
@@ -543,9 +601,19 @@ net copper2_260/0/a
 net copper2_260/1/a
 net copper2_260/2/a
 net copper2_260/3/a
+net copper2_260/4/a
+net copper2_260/5/a
+net copper2_260/6/a
+net copper2_260/7/a
+net copper2_260/8/a
 net copper2_260/mate0.0
 net copper2_260/mate0.1
 net copper2_260/mate0.2
+net copper2_260/mate0.3
+net copper2_260/mate0.4
+net copper2_260/mate0.5
+net copper2_260/mate0.6
+net copper2_260/mate0.7
 net copper2_274
 net copper2_274/0/a
 net copper2_274/1/a
@@ -572,9 +640,19 @@ net copper3_260/0/a
 net copper3_260/1/a
 net copper3_260/2/a
 net copper3_260/3/a
+net copper3_260/4/a
+net copper3_260/5/a
+net copper3_260/6/a
+net copper3_260/7/a
+net copper3_260/8/a
 net copper3_260/mate0.0
 net copper3_260/mate0.1
 net copper3_260/mate0.2
+net copper3_260/mate0.3
+net copper3_260/mate0.4
+net copper3_260/mate0.5
+net copper3_260/mate0.6
+net copper3_260/mate0.7
 net copper3_274
 net copper3_274/0/a
 net copper3_274/1/a
@@ -597,12 +675,6 @@ net copper3_274/mate0.7
 net copper3_274/mate0.8
 net copper3_at260
 net copper3_on283
-net copper_268
-net copper_268_0
-net copper_268_1
-net copper_268_2
-net copper_268_3
-net copper_268t/pool
 net copper_273
 net copper_273_0
 net copper_273_1
@@ -833,6 +905,11 @@ e copper0_260/0/b/b transport-belt 106,260 S
 e copper0_260/1/b/b transport-belt 106,261 S
 e copper0_260/2/b/b transport-belt 106,262 S
 e copper0_260/3/b/b transport-belt 106,263 S
+e copper0_260/4/b/b transport-belt 106,264 S
+e copper0_260/5/b/b transport-belt 106,265 S
+e copper0_260/6/b/b transport-belt 106,266 S
+e copper0_260/7/b/b transport-belt 106,267 S
+e copper0_260/8/b/b transport-belt 106,268 S
 e copper0_274/0/b/b transport-belt 106,274 S
 e copper0_274/1/b/b transport-belt 106,275 S
 e copper0_274/2/b/b transport-belt 106,276 S
@@ -847,6 +924,11 @@ e copper1_260/0/b/b transport-belt 107,260 S
 e copper1_260/1/b/b transport-belt 107,261 S
 e copper1_260/2/b/b transport-belt 107,262 S
 e copper1_260/3/b/b transport-belt 107,263 S
+e copper1_260/4/b/b transport-belt 107,264 S
+e copper1_260/5/b/b transport-belt 107,265 S
+e copper1_260/6/b/b transport-belt 107,266 S
+e copper1_260/7/b/b transport-belt 107,267 S
+e copper1_260/8/b/b transport-belt 107,268 S
 e copper1_274/0/b/b transport-belt 107,274 S
 e copper1_274/1/b/b transport-belt 107,275 S
 e copper1_274/2/b/b transport-belt 107,276 S
@@ -861,6 +943,11 @@ e copper2_260/0/b/b transport-belt 108,260 S
 e copper2_260/1/b/b transport-belt 108,261 S
 e copper2_260/2/b/b transport-belt 108,262 S
 e copper2_260/3/b/b transport-belt 108,263 S
+e copper2_260/4/b/b transport-belt 108,264 S
+e copper2_260/5/b/b transport-belt 108,265 S
+e copper2_260/6/b/b transport-belt 108,266 S
+e copper2_260/7/b/b transport-belt 108,267 S
+e copper2_260/8/b/b transport-belt 108,268 S
 e copper2_274/0/b/b transport-belt 108,274 S
 e copper2_274/1/b/b transport-belt 108,275 S
 e copper2_274/2/b/b transport-belt 108,276 S
@@ -875,6 +962,11 @@ e copper3_260/0/b/b transport-belt 109,260 S
 e copper3_260/1/b/b transport-belt 109,261 S
 e copper3_260/2/b/b transport-belt 109,262 S
 e copper3_260/3/b/b transport-belt 109,263 S
+e copper3_260/4/b/b transport-belt 109,264 S
+e copper3_260/5/b/b transport-belt 109,265 S
+e copper3_260/6/b/b transport-belt 109,266 S
+e copper3_260/7/b/b transport-belt 109,267 S
+e copper3_260/8/b/b transport-belt 109,268 S
 e copper3_274/0/b/b transport-belt 109,274 S
 e copper3_274/1/b/b transport-belt 109,275 S
 e copper3_274/2/b/b transport-belt 109,276 S
@@ -885,24 +977,6 @@ e copper3_274/6/b/b transport-belt 109,280 S
 e copper3_274/7/b/b transport-belt 109,281 S
 e copper3_274/8/b/b transport-belt 109,282 S
 e copper3_274/9/b/b transport-belt 109,283 S
-e copper_268t/s/1 splitter 106,264 S input_priority=right output_priority=left
-e copper_268t/s/2 transport-belt 108,264 S
-e copper_268t/s/3 transport-belt 109,264 S
-e copper_268t/s/4 splitter 107,265 S input_priority=right output_priority=left
-e copper_268t/s/5 transport-belt 106,265 S
-e copper_268t/s/6 transport-belt 109,265 S
-e copper_268t/s/7 splitter 108,266 S input_priority=right output_priority=left
-e copper_268t/s/8 transport-belt 106,266 S
-e copper_268t/s/9 transport-belt 107,266 S
-e copper_268t/s/10 splitter 109,267 S input_priority=right output_priority=left
-e copper_268t/s/11 transport-belt 106,267 S
-e copper_268t/s/12 transport-belt 107,267 S
-e copper_268t/s/13 transport-belt 108,267 S
-e copper_268t/s/14 transport-belt 106,268 S
-e copper_268t/s/15 transport-belt 107,268 S
-e copper_268t/s/16 transport-belt 108,268 S
-e copper_268t/s/17 transport-belt 109,268 S
-e copper_268t/s/stub transport-belt 110,268 E
 e copper_273t/s/1 splitter 108,269 S input_priority=left output_priority=right
 e copper_273t/s/2 transport-belt 106,269 S
 e copper_273t/s/3 transport-belt 107,269 S
@@ -1025,21 +1099,9 @@ e ~circuit0_263/u2 underground-belt 104,262 W net=circuit0_263 ug=in
 e ~circuit0_263/u3 underground-belt 99,262 W net=circuit0_263 ug=out
 e ~circuit0_263/u4 underground-belt 98,262 W net=circuit0_263 ug=in
 e ~circuit0_263/u5 underground-belt 93,262 W net=circuit0_263 ug=out
-e ~copper0_274/p1.u0 underground-belt 104,273 W net=copper0_274 ug=in
-e ~copper0_274/p1.u1 underground-belt 99,273 W net=copper0_274 ug=out
-e ~copper0_274/p1.u2 underground-belt 98,273 W net=copper0_274 ug=in
-e ~copper0_274/p1.u3 underground-belt 93,273 W net=copper0_274 ug=out
-e ~copper0_274/u0 underground-belt 111,268 E net=copper0_274 ug=in
-e ~copper0_274/u1 underground-belt 114,268 E net=copper0_274 ug=out
-e ~copper0_274/u2 underground-belt 115,268 E net=copper0_274 ug=in
-e ~copper0_274/u3 underground-belt 120,268 E net=copper0_274 ug=out
-e ~copper0_274/u4 underground-belt 121,268 E net=copper0_274 ug=in
-e ~copper0_274/u5 underground-belt 123,268 E net=copper0_274 ug=out
-e ~copper0_274/u6 underground-belt 124,268 E net=copper0_274 ug=in
-e ~copper0_274/u7 underground-belt 129,268 E net=copper0_274 ug=out
-e ~copper0_274/u8 underground-belt 130,268 E net=copper0_274 ug=in
-e ~copper0_274/u9 underground-belt 135,268 E net=copper0_274 ug=out
-e ~copper0_274/u10 underground-belt 136,268 E net=copper0_274 ug=in
-e ~copper0_274/u11 underground-belt 140,268 E net=copper0_274 ug=out
+e ~copper0_274/u0 underground-belt 104,273 W net=copper0_274 ug=in
+e ~copper0_274/u1 underground-belt 99,273 W net=copper0_274 ug=out
+e ~copper0_274/u2 underground-belt 98,273 W net=copper0_274 ug=in
+e ~copper0_274/u3 underground-belt 93,273 W net=copper0_274 ug=out
 e ~iron0_265/u0 underground-belt 98,264 W net=iron0_265 ug=in
 e ~iron0_265/u1 underground-belt 93,264 W net=iron0_265 ug=out

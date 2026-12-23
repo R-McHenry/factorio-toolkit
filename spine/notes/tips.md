@@ -209,3 +209,9 @@
   on them stood still an hour before I looked. `lab/touch.py` looks for it over every file the plan pastes. When a machine lacks a fluid and its maker is full, ask first what is in the pipe between.
 - A nest that comes back comes back somewhere else. A patrol's stand is worth its reach: 36 cells for rockets, and the biggest nest sat at 38 from the path. The fence's last gap is where they all walk in, so the
   port that closes it comes when its neighbour stands, not with the yard it is named after.
+- Give every loan a due date and plan back from it. The kit's fuel cells were a loan of thirteen hours; the plan had lasting power, but at the end of a branch that waited for six provider chests nobody
+  made, and at 13h06 the base went dark, then was eaten: four thousand things lost to a missing chest. What keeps everything alive gets a branch of its own, with only what it truly needs in front of it.
+- A wait in a branch holds up all that stands below it. Before a run, read each `when` and ask who makes the thing it waits for, and what else is stuck behind it if nobody does.
+- Bulk wants a maker beside its own belts, not a slot in the mall. One slot gave four pieces of platform floor a minute and the ships want four thousand; four makers off a steel belt and a copper belt give
+  eighteen, and the mall's loop goes back to things that are wanted by the dozen.
+- When the near ore gives out, everything it fed must hang on the far field already. Home iron and home copper were gone at eleven hours; the third columns and the far iron exist because the count said so at nine.

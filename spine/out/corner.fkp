@@ -4,20 +4,13 @@ inst port_/p literal origin 219,284 rot 0
 cover power
 cover stands
 w 0 copper +power/b204_241 +power/b212_262
-w 0 copper +power/b204_241 +stands/p207_241
+w 0 copper +power/b204_241 +stands/p198_236
 w 0 copper +power/b212_262 +power/b216_283
 w 0 copper +stands/p186_244 +stands/p192_241
 w 0 copper +stands/p192_241 +stands/p198_236
 w 0 copper +stands/p194_224 +stands/p194_231
 w 0 copper +stands/p194_224 +stands/p200_225
 w 0 copper +stands/p194_231 +stands/p198_236
-w 0 copper +stands/p200_225 +stands/p203_228
-w 0 copper +stands/p203_228 +stands/p207_229
-w 0 copper +stands/p207_226 +stands/p207_229
-w 0 copper +stands/p207_229 +stands/p207_232
-w 0 copper +stands/p207_232 +stands/p207_235
-w 0 copper +stands/p207_235 +stands/p207_238
-w 0 copper +stands/p207_238 +stands/p207_241
 e +power/b204_241 big-electric-pole 204,241
 e +power/b212_262 big-electric-pole 212,262
 e +power/b216_283 big-electric-pole 216,283
@@ -27,11 +20,4 @@ e +stands/p194_224 medium-electric-pole 194,224
 e +stands/p194_231 medium-electric-pole 194,231
 e +stands/p198_236 medium-electric-pole 198,236
 e +stands/p200_225 medium-electric-pole 200,225
-e +stands/p203_228 medium-electric-pole 203,228
-e +stands/p207_226 medium-electric-pole 207,226
-e +stands/p207_229 medium-electric-pole 207,229
-e +stands/p207_232 medium-electric-pole 207,232
-e +stands/p207_235 medium-electric-pole 207,235
-e +stands/p207_238 medium-electric-pole 207,238
-e +stands/p207_241 medium-electric-pole 207,241
 e port_/p/m roboport 219,284

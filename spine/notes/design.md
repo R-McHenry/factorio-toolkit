@@ -14,11 +14,16 @@ pasted in, and every district is compiled around the ones before it. All cells a
   feeds one column and gives out at some twelve hours; this one holds three million.
 - The far coal (`coal2.fk`, 380..410, -156..-142) lies on the far copper's way, under its ports: two rows of drills, a belt along the copper's lines, into the
   bus's coal by a splitter at (137, 46). Four point eight million; the patch at home, a third of a million, is then the smelters' own.
+- The big iron (`iron3.fk`, 518..563, -82..-67, two of seven rows that fit; ten million) lies beside the far copper and hangs on its poles; its two belts follow the copper's
+  lines to the steelworks. When the nearer far iron is spent, further rows of it take over the bus's columns.
 - Pole trunk along y=40. Coal row y=41 passes over the head of every smelter column; stone runs along row 33.
 - Patches: iron W (-38..-2, 65..89) rows of drills up x 0, 1, 2; copper W down x -32; coal up x 56; stone down x 66.
 
 ## Smelter columns (11 wide, head y 41-47, furnaces y 48-95, plate out at (x0+5, 96))
 - iron x0 = 100, 82, 70, 58 (Fe1..Fe4); copper x0 = 112, 124 (Cu1, Cu2); brick x0 = 141 (half as long).
+- East of the east strip, for what takes a belt by itself, no lane between: x0 = 160 the third copper (`cu3.fk`: red circuits' second half, structures, platform floor), and the steelworks
+  (`steelworks.fk`): iron 173 and 186, steel 199 and 212. The far coal passes along their heads, column to column. Their steel joins the bus's lane at row 190 (`Load1E`) and goes down
+  x 212 to `floors.fk`, four makers of platform floor beside the silo.
 - Growth: a new column goes to the west (iron); a faster furnace is an upgrade in place.
 
 ## Spine (from y 97, open end south). `make_spine.py` holds the table and is the one place it is written.
@@ -28,7 +33,7 @@ pasted in, and every district is compiled around the ones before it. All cells a
 - A lane is a stack of tiles; a tap or a load is a staircase of splitters, one row a belt and one to run out on (`taps.fk`). Between them everything is a
   net, and the router lays the line under the lanes to the rib. A rib gives the row it wants; the line ends at x 93 (W) or x 140 (E; 139 for steel).
 - `make_spine.py` reads what a line must carry off the rib's own port. A rib without a tap says so, and the table it prints sets what the ribs ask against
-  what comes in: copper and green circuits are the short ones (copper: thirty a second, two columns; a third wants a patch of its own).
+  what comes in: copper, green circuits and steel are the short ones, so the largest takers have columns of their own in the east.
 - It is compiled in eight sections, one a slot (whole it takes the router seven minutes, a section ten seconds); `a` is what the first ribs need, `b` the east's.
 - One item a lane where a tap takes it: two items on one belt block a rib that uses only one of them.
 - Strips: W x 94-98 (poles 94, the science loop 96 south and 97 north, hands 95 and 98); E x 139 poles every 7
@@ -71,6 +76,7 @@ Rows of makers are `Twin` cells (twin.fk): two makers over and under one product
 its fluid at its own east end. Acid also leaves east at row 146 for the uranium.
 
 ## East: the lasting power
+The kit's reactor feeds the starter and the first ribs until its cells are gone, some thirteen hours in; this branch of the plan waits on nothing but the second mall.
 `road.fk`: six roboports 48 apart, big poles and one acid pipe, from (199,149) to (413,84). `uranium.fk`: drills on the
 patch (422..440, 101..107), centrifuges and the maker of fuel cells beside them; the hands stop at 200 cells held.
 `nuclear.fk`: four reactors, 480 MW, on the lake's west shore (410..490, 36..97). Each reactor takes a cell at a time

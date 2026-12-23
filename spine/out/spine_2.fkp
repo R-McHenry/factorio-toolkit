@@ -1908,12 +1908,22 @@ e ~plastic0_173/u4 underground-belt 130,172 E net=plastic0_173 ug=in
 e ~plastic0_173/u5 underground-belt 135,172 E net=plastic0_173 ug=out
 e ~plastic0_173/u6 underground-belt 136,172 E net=plastic0_173 ug=in
 e ~plastic0_173/u7 underground-belt 140,172 E net=plastic0_173 ug=out
-e ~red0_on187/b0 transport-belt 140,186 W net=red0_on187
-e ~red0_on187/b1 transport-belt 139,186 W net=red0_on187
-e ~red0_on187/b2 transport-belt 132,186 W net=red0_on187
-e ~red0_on187/b3 transport-belt 131,186 S net=red0_on187
-e ~red0_on187/u0 underground-belt 138,186 W net=red0_on187 ug=in
-e ~red0_on187/u1 underground-belt 133,186 W net=red0_on187 ug=out
+e ~red0_on187/b0 transport-belt 140,186 S net=red0_on187
+e ~red0_on187/b1 transport-belt 140,187 W net=red0_on187
+e ~red0_on187/b2 transport-belt 129,187 net=red0_on187
+e ~red0_on187/b3 transport-belt 129,186 E net=red0_on187
+e ~red0_on187/b4 transport-belt 130,186 E net=red0_on187
+e ~red0_on187/b5 transport-belt 131,186 S net=red0_on187
+e ~red0_on187/u0 underground-belt 139,187 W net=red0_on187 ug=in
+e ~red0_on187/u1 underground-belt 136,187 W net=red0_on187 ug=out
+e ~red0_on187/u2 underground-belt 135,187 W net=red0_on187 ug=in
+e ~red0_on187/u3 underground-belt 130,187 W net=red0_on187 ug=out
+e ~steel0_165/b0 transport-belt 117,162 net=steel0_165
+e ~steel0_165/b1 transport-belt 117,156 W net=steel0_165
+e ~steel0_165/b2 transport-belt 110,156 S net=steel0_165
+e ~steel0_165/b3 transport-belt 110,161 E net=steel0_165
+e ~steel0_165/b4 transport-belt 111,161 S net=steel0_165
+e ~steel0_165/b5 transport-belt 111,162 W net=steel0_165
 e ~steel0_165/p1.b0 transport-belt 139,164 E net=steel0_165
 e ~steel0_165/p1.b1 transport-belt 140,164 E net=steel0_165
 e ~steel0_165/p1.b2 transport-belt 141,164 E net=steel0_165
@@ -1934,13 +1944,15 @@ e ~steel0_165/p1.u2 underground-belt 127,164 E net=steel0_165 ug=in
 e ~steel0_165/p1.u3 underground-belt 132,164 E net=steel0_165 ug=out
 e ~steel0_165/p1.u4 underground-belt 133,164 E net=steel0_165 ug=in
 e ~steel0_165/p1.u5 underground-belt 138,164 E net=steel0_165 ug=out
-e ~steel0_165/u0 underground-belt 117,162 W net=steel0_165 ug=in
-e ~steel0_165/u1 underground-belt 115,162 W net=steel0_165 ug=out
-e ~steel0_165/u2 underground-belt 114,162 W net=steel0_165 ug=in
-e ~steel0_165/u3 underground-belt 111,162 W net=steel0_165 ug=out
-e ~steel0_165/u4 underground-belt 110,162 W net=steel0_165 ug=in
-e ~steel0_165/u5 underground-belt 105,162 W net=steel0_165 ug=out
-e ~steel0_165/u6 underground-belt 104,162 W net=steel0_165 ug=in
-e ~steel0_165/u7 underground-belt 99,162 W net=steel0_165 ug=out
-e ~steel0_165/u8 underground-belt 98,162 W net=steel0_165 ug=in
-e ~steel0_165/u9 underground-belt 93,162 W net=steel0_165 ug=out
+e ~steel0_165/u0 underground-belt 117,161 net=steel0_165 ug=in
+e ~steel0_165/u1 underground-belt 117,157 net=steel0_165 ug=out
+e ~steel0_165/u2 underground-belt 116,156 W net=steel0_165 ug=in
+e ~steel0_165/u3 underground-belt 111,156 W net=steel0_165 ug=out
+e ~steel0_165/u4 underground-belt 110,157 S net=steel0_165 ug=in
+e ~steel0_165/u5 underground-belt 110,160 S net=steel0_165 ug=out
+e ~steel0_165/u6 underground-belt 110,162 W net=steel0_165 ug=in
+e ~steel0_165/u7 underground-belt 105,162 W net=steel0_165 ug=out
+e ~steel0_165/u8 underground-belt 104,162 W net=steel0_165 ug=in
+e ~steel0_165/u9 underground-belt 99,162 W net=steel0_165 ug=out
+e ~steel0_165/u10 underground-belt 98,162 W net=steel0_165 ug=in
+e ~steel0_165/u11 underground-belt 93,162 W net=steel0_165 ug=out

@@ -1,10 +1,9 @@
 # Red circuits, the second half: the first half's rows go on east past the port, sixteen more makers. Plastic, green circuits and what cable is left
-# over come off the ends of its belts, the product runs back into its middle one; copper leaves the rib's line at a splitter. For when the southern
+# over come off the ends of its belts, the product runs back into its middle one; copper comes from the third column, on the east side. For when the southern
 # oil field gives the plastic.
 import Assembler from "machines.fk"
 import Twin from "twin.fk"
 param m = assembling-machine-2
-cut = Literal<file="ents/cut.ent"> @(143, 166)
 row = Stack<cell=Twin, recipe=advanced-circuit, a=plastic-bar, b=electronic-circuit, c=copper-cable, m=$m, n=8, along=na_o> @(189, 167)
 k1 = Assembler<entity=$m, recipe=copper-cable> @(176, 171)
 k2 = Assembler<entity=$m, recipe=copper-cable> @(180, 171)
@@ -14,7 +13,7 @@ port pn, gn: in plastic-bar | electronic-circuit @(173, 167, w)
 port cn: in copper-cable @(173, 168, w) rate=0.1/s
 port cs: in copper-cable @(173, 180, w) rate=0.1/s
 port ps, gs: in plastic-bar | electronic-circuit @(173, 181, w)
-port cu: in copper-plate @(144, 165, w) rate=5/s
+port cu: in copper-plate @(214, 165, e) rate=5/s
 port rc: out advanced-circuit @(173, 174, w) rate=2/s
 net pn: pn rate=2/s -> row[0].na_i
 net gn: gn rate=2/s -> row[0].nb_i

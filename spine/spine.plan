@@ -240,24 +240,9 @@ paste out/plant.fkp @0,0 ghosts
   frames: paste out/robots.fkp @0,0 ghosts
   when built frames
   wells2: paste out/wells.fkp @0,0 ghosts                # the southern oil field, four times the starter's: sulfur, so blue packs, hung on it
-  ( [ # more pickets as the ports come, and once an hour magazines for one that has shot itself empty
-      on rearm repeat 1h when done inner1 and have firearm-magazine >= 100 do game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=10
-      when built blues                    # the silo's port ahead of its yard: the fence stood open in the south-east, and that is where they came in
-      nook: paste out/corner.fkp @0,0 ghosts
-      when built nook and have land-mine >= 200
-      paste out/guard_south.fkp @0,0 ghosts
-      inner2: paste out/pickets2.fkp @0,0 ghosts
-      when built yard
-      inner3: paste out/pickets3.fkp @0,0 ghosts
-      when built lake
-      inner4: paste out/pickets4.fkp @0,0 ghosts
-    ]
-    [ # the second half of the red circuits, on the plastic of the southern oil; its copper leaves the rib's line at a splitter
-      when built wells2 and have assembling-machine-2 >= 20
-      reds: paste out/red2.fkp @0,0 ghosts
-      when built reds
-      decon 143,166,143,166
-      paste out/red2_join.fkp @0,0 ghosts
+  ( [ # the second half of the red circuits, on the plastic of the southern oil and the copper of the third column
+      when built wells2 and built third and have assembling-machine-2 >= 20
+      paste out/red2.fkp @0,0 ghosts
     ]
     [ # the fourth iron column on the far iron's last line, and the third line into the third column; then two more cells of green circuits
       decon 59,41,59,41
@@ -272,6 +257,7 @@ paste out/plant.fkp @0,0 ghosts
       wide: paste out/copper2_lines.fkp @0,0 ghosts
       when built wide
       pit: paste out/copper2.fkp @0,0 ghosts
+      third: paste out/cu3.fkp @0,0 ghosts     # the third column, for the red circuits' second half and the structures
       when built pit
       decon 117,37,117,37
       decon 129,37,129,37
@@ -280,6 +266,10 @@ paste out/plant.fkp @0,0 ghosts
       when built seam
       decon 137,46,137,46
       paste out/coal2_join.fkp @0,0 ghosts
+      beyond: paste out/iron3_lines.fkp @0,0 ghosts     # the big iron field beside the copper, and the steelworks it feeds: floor for ships is steel
+      when built beyond and built yellow                # after the science it does not slow
+      field3: paste out/iron3.fkp @0,0 ghosts
+      steel3: paste out/steelworks.fkp @0,0 ghosts
     ]
     [ # blue circuits first, for their slot makes the batteries of the robots above; then purple and yellow science, once copper is plenty
       paste out/strip4.fkp @0,0 ghosts
@@ -293,28 +283,46 @@ paste out/plant.fkp @0,0 ghosts
       paste out/packs.fkp @0,0 ghosts    # the labs' loop goes on south; its pad waits for the second mall
       turn @96,235 transport-belt S
     ]
-    [ # the second mall, and lasting power before the kit's fuel runs out: the road east, the uranium and the reactors by the lake
+    [ # more pickets as the ports come, and once an hour magazines for one that has shot itself empty
+      on rearm repeat 1h when done inner1 and have firearm-magazine >= 100 do game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=10
+      when built blues                    # the silo's port ahead of its yard: the fence stood open in the south-east, and that is where they came in
+      nook: paste out/corner.fkp @0,0 ghosts
+      when built nook and have land-mine >= 200
+      paste out/guard_south.fkp @0,0 ghosts
+      inner2: paste out/pickets2.fkp @0,0 ghosts
+      when built road
+      inner4: paste out/pickets4.fkp @0,0 ghosts
+      when built heavy
+      inner3: paste out/pickets3.fkp @0,0 ghosts
+    ]
+    [ # the second mall and the third
       when robots construction >= 60             # the batteries for more robots first: forty of them on 1400 ghosts take hours over all of it
       decon 30,14,30,15                     # the haul's two chests, the last of the starter: a port stands there again, the west's
       paste out/strip5.fkp @0,0 ghosts      # the poles down to it, or it stands dark till copper is in
       paste out/spine_a6.fkp @0,0 ghosts
       heavy: paste out/mall2.fkp @0,0 ghosts
       when built heavy
+      carry logistic-robot 30 in @73,270 --name roboport     # what a silo sends up comes by robot; eight carried a base's odds and ends
       when have passive-provider-chest >= 6      # the second mall makes them: the ribs' stores for robots
       paste out/stores.fkp @0,0 ghosts
       paste out/spine_a7.fkp @0,0 ghosts
       paste out/spine_b7.fkp @0,0 ghosts
       export: paste out/mall3.fkp @0,0 ghosts
-      road: paste out/road.fkp @0,0 ghosts
       paste out/wares.fkp @0,0 ghosts    # its chests come out of the third mall
-      when built road and research uranium-mining
+    ]
+    [ # lasting power ahead of all that: the kit's cells burn out at some thirteen hours, and a base in the dark was eaten whole. The road wants only ports,
+      # poles and pipes; the works' first cells go into the kit's chest too, for that asks still, so with them the time is no matter any more
+      when built nook and robots construction >= 60
+      road: paste out/road.fkp @0,0 ghosts
+      when built road and built heavy and research uranium-mining
       works: paste out/uranium.fkp @0,0 ghosts
-      when built works and research nuclear-power
+      when built works and built export and research nuclear-power       # the pumps come out of the third mall
       lake: paste out/nuclear.fkp @0,0 ghosts
     ]
     [ # the silo sends up whatever a platform's ghosts lack, starter packs too, and brings packs down to the pad
       when built heavy and built purple and built yellow
       yard: paste out/silo.fkp @0,0 ghosts
+      paste out/floors.fkp @0,0 ghosts            # platform floor by the thousand, off the steelworks and the third copper column
       when built yard
       game --file platform.lua create name=lantern
       when made space-platform-starter-pack >= 1 and finished @230,276 >= 50
@@ -939,6 +947,10 @@ paste out/plant.fkp @0,0 ghosts
     at +5s
     when arrived kit-spider
     at +1m
+    game --file spider.lua go 0,300 -95,315          # the south-west's: they came over the ribs' south at eleven hours and a half
+    at +5s
+    when arrived kit-spider
+    at +1m
     game --file spider.lua go 60,300 190,172
     at +5s
     when arrived kit-spider
@@ -979,7 +991,15 @@ paste out/plant.fkp @0,0 ghosts
     at +5s
     when arrived kit-spider
     at +30s
-    game --file spider.lua go 330,-40
+    game --file spider.lua go 440,-150 585,-205      # beyond the far copper: they came at eleven hours, and ate its drills
+    at +5s
+    when arrived kit-spider
+    at +1m
+    game --file spider.lua go 690,-150
+    at +5s
+    when arrived kit-spider
+    at +1m
+    game --file spider.lua go 540,-120 330,-40
     at +5s
     when arrived kit-spider
     at +30s
@@ -996,9 +1016,9 @@ on hands repeat 1m when alert no-research and research land-mine do research bul
 on flown repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics
 on wider repeat 1m when alert no-research and research inserter-capacity-bonus-2 do research landfill research-speed-2 solar-energy electric-energy-accumulators flammables physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 stronger-explosives-1 efficiency-module automobilism productivity-module speed-module mining-productivity-1
 on cracked when research advanced-oil-processing and built oil do paste out/oil.fkp @0,0 ghosts       # the recipes heavy oil needs
-on fence when built lake and built dig and have roboport >= 4 and have land-mine >= 300 do paste out/guard.fkp @0,0 ghosts      # the last side, round the lake
-on later repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1 worker-robots-storage-1 advanced-material-processing-2 processing-unit low-density-structure stronger-explosives-2 physical-projectile-damage-3 weapon-shooting-speed-3 rocketry physical-projectile-damage-4 weapon-shooting-speed-4 uranium-mining nuclear-power production-science-pack utility-science-pack logistic-robotics rocket-fuel rocket-silo worker-robots-speed-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank
-on rich repeat 1m when alert no-research and built purple and built yellow do research automation-3 effect-transmission worker-robots-storage-2 worker-robots-speed-3 military-4 uranium-ammo physical-projectile-damage-6 weapon-shooting-speed-6
+on fence when built road and built dig and have roboport >= 4 and have land-mine >= 300 do paste out/guard.fkp @0,0 ghosts      # the last side, round the lake
+on later repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1 worker-robots-storage-1 advanced-material-processing-2 uranium-mining processing-unit nuclear-power low-density-structure stronger-explosives-2 physical-projectile-damage-3 weapon-shooting-speed-3 rocketry physical-projectile-damage-4 weapon-shooting-speed-4 production-science-pack utility-science-pack logistic-robotics rocket-fuel rocket-silo worker-robots-speed-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank
+on rich repeat 1m when alert no-research and made production-science-pack >= 50 and made utility-science-pack >= 50 do research automation-3 effect-transmission worker-robots-storage-2 worker-robots-speed-3 military-4 uranium-ammo physical-projectile-damage-6 weapon-shooting-speed-6
 on above repeat 1m when alert no-research and built orbit do research space-platform-thruster logistic-system planet-discovery-vulcanus speed-module-2 productivity-module-2 planet-discovery-fulgora planet-discovery-gleba stronger-explosives-4 stronger-explosives-5 stronger-explosives-6
 on metal repeat 1m when alert no-research and research metallurgic-science-pack do research asteroid-reprocessing
 on farmed repeat 1m when alert no-research and research agricultural-science-pack do research carbon-fiber rocket-turret stronger-explosives-7 advanced-asteroid-processing

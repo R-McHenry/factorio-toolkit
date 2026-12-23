@@ -1,5 +1,5 @@
-# The far copper patch in the east: four rows of drills, two and two on a belt of their own to the ore trunk, where each joins a copper column's
-# own ore at a splitter. The roboports carry the network out to it, and mines stand round the field.
+# The far copper patch in the east: four rows of drills. Two rows fill the second column's belt; the other two have a belt each, one to the first
+# column and one to the third (cu3.fk), and room on it for what modules or research add. At the ore trunk the first two join the column's own ore at a splitter. The roboports carry the network out to it, and mines stand round the field.
 import OreCell from "field.fk"
 import Join from "joins.fk"
 import Port from "mall.fk"
@@ -18,8 +18,10 @@ p6 = Port @(398, -125)
 p7 = Port @(446, -125)
 p8 = Port @(494, -125)
 p9 = Port @(533, -125)
-port on1: out copper-ore @(130, 36, s) rate=15/s
+port on1: out copper-ore @(130, 36, s) rate=7.5/s
 port on2: out copper-ore @(118, 36, s) rate=15/s
+port on3: out copper-ore @(165, 37, s) rate=7.5/s
 net a: r1[-1].o rate=7.5/s, r2[-1].o rate=7.5/s -> on2        # two rows fill a belt, a lane each
-net b: r3[-1].o rate=7.5/s, r4[-1].o rate=7.5/s -> on1
+net b: r3[-1].o -> on1
+net c: r4[-1].o -> on3
 mines = Literal<file="ents/copper2_mines.ent"> @(0, 0)

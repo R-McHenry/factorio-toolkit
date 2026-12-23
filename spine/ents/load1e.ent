@@ -1,2 +1,4 @@
-# one belt running south: what comes in joins on the E side
-splitter 0,0 S input_priority=left output_priority=right
+# one belt running south: what comes in joins on the E side, on a tile where the rib's line ends
+transport-belt 0,0 S
+transport-belt 1,0 S
+splitter 0,1 S input_priority=left output_priority=right

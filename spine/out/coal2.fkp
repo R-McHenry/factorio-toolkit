@@ -52,57 +52,57 @@ inst r1/4/s1 module origin 381,-147 rot 2 box -1,-1,1,1
 inst r1/4/s1/m literal origin 381,-147 rot 2
 inst r1/4/s2 module origin 378,-147 rot 2 box -1,-1,1,1
 inst r1/4/s2/m literal origin 378,-147 rot 2
-inst r2 stack origin 410,-153 rot 2
-inst r2/0 module origin 410,-153 rot 2 box 0,-3,6,3
-inst r2/0/b literal origin 410,-153 rot 2
-inst r2/0/n1 module origin 409,-151 rot 0 box -1,-1,1,1
-inst r2/0/n1/m literal origin 409,-151 rot 0
-inst r2/0/n2 module origin 406,-151 rot 0 box -1,-1,1,1
-inst r2/0/n2/m literal origin 406,-151 rot 0
-inst r2/0/s1 module origin 409,-155 rot 2 box -1,-1,1,1
-inst r2/0/s1/m literal origin 409,-155 rot 2
-inst r2/0/s2 module origin 406,-155 rot 2 box -1,-1,1,1
-inst r2/0/s2/m literal origin 406,-155 rot 2
-inst r2/1 module origin 403,-153 rot 2 box 0,-3,6,3
-inst r2/1/b literal origin 403,-153 rot 2
-inst r2/1/n1 module origin 402,-151 rot 0 box -1,-1,1,1
-inst r2/1/n1/m literal origin 402,-151 rot 0
-inst r2/1/n2 module origin 399,-151 rot 0 box -1,-1,1,1
-inst r2/1/n2/m literal origin 399,-151 rot 0
-inst r2/1/s1 module origin 402,-155 rot 2 box -1,-1,1,1
-inst r2/1/s1/m literal origin 402,-155 rot 2
-inst r2/1/s2 module origin 399,-155 rot 2 box -1,-1,1,1
-inst r2/1/s2/m literal origin 399,-155 rot 2
-inst r2/2 module origin 396,-153 rot 2 box 0,-3,6,3
-inst r2/2/b literal origin 396,-153 rot 2
-inst r2/2/n1 module origin 395,-151 rot 0 box -1,-1,1,1
-inst r2/2/n1/m literal origin 395,-151 rot 0
-inst r2/2/n2 module origin 392,-151 rot 0 box -1,-1,1,1
-inst r2/2/n2/m literal origin 392,-151 rot 0
-inst r2/2/s1 module origin 395,-155 rot 2 box -1,-1,1,1
-inst r2/2/s1/m literal origin 395,-155 rot 2
-inst r2/2/s2 module origin 392,-155 rot 2 box -1,-1,1,1
-inst r2/2/s2/m literal origin 392,-155 rot 2
-inst r2/3 module origin 389,-153 rot 2 box 0,-3,6,3
-inst r2/3/b literal origin 389,-153 rot 2
-inst r2/3/n1 module origin 388,-151 rot 0 box -1,-1,1,1
-inst r2/3/n1/m literal origin 388,-151 rot 0
-inst r2/3/n2 module origin 385,-151 rot 0 box -1,-1,1,1
-inst r2/3/n2/m literal origin 385,-151 rot 0
-inst r2/3/s1 module origin 388,-155 rot 2 box -1,-1,1,1
-inst r2/3/s1/m literal origin 388,-155 rot 2
-inst r2/3/s2 module origin 385,-155 rot 2 box -1,-1,1,1
-inst r2/3/s2/m literal origin 385,-155 rot 2
-inst r2/4 module origin 382,-153 rot 2 box 0,-3,6,3
-inst r2/4/b literal origin 382,-153 rot 2
-inst r2/4/n1 module origin 381,-151 rot 0 box -1,-1,1,1
-inst r2/4/n1/m literal origin 381,-151 rot 0
-inst r2/4/n2 module origin 378,-151 rot 0 box -1,-1,1,1
-inst r2/4/n2/m literal origin 378,-151 rot 0
-inst r2/4/s1 module origin 381,-155 rot 2 box -1,-1,1,1
-inst r2/4/s1/m literal origin 381,-155 rot 2
-inst r2/4/s2 module origin 378,-155 rot 2 box -1,-1,1,1
-inst r2/4/s2/m literal origin 378,-155 rot 2
+inst r2 stack origin 410,-160 rot 2
+inst r2/0 module origin 410,-160 rot 2 box 0,-3,6,3
+inst r2/0/b literal origin 410,-160 rot 2
+inst r2/0/n1 module origin 409,-158 rot 0 box -1,-1,1,1
+inst r2/0/n1/m literal origin 409,-158 rot 0
+inst r2/0/n2 module origin 406,-158 rot 0 box -1,-1,1,1
+inst r2/0/n2/m literal origin 406,-158 rot 0
+inst r2/0/s1 module origin 409,-162 rot 2 box -1,-1,1,1
+inst r2/0/s1/m literal origin 409,-162 rot 2
+inst r2/0/s2 module origin 406,-162 rot 2 box -1,-1,1,1
+inst r2/0/s2/m literal origin 406,-162 rot 2
+inst r2/1 module origin 403,-160 rot 2 box 0,-3,6,3
+inst r2/1/b literal origin 403,-160 rot 2
+inst r2/1/n1 module origin 402,-158 rot 0 box -1,-1,1,1
+inst r2/1/n1/m literal origin 402,-158 rot 0
+inst r2/1/n2 module origin 399,-158 rot 0 box -1,-1,1,1
+inst r2/1/n2/m literal origin 399,-158 rot 0
+inst r2/1/s1 module origin 402,-162 rot 2 box -1,-1,1,1
+inst r2/1/s1/m literal origin 402,-162 rot 2
+inst r2/1/s2 module origin 399,-162 rot 2 box -1,-1,1,1
+inst r2/1/s2/m literal origin 399,-162 rot 2
+inst r2/2 module origin 396,-160 rot 2 box 0,-3,6,3
+inst r2/2/b literal origin 396,-160 rot 2
+inst r2/2/n1 module origin 395,-158 rot 0 box -1,-1,1,1
+inst r2/2/n1/m literal origin 395,-158 rot 0
+inst r2/2/n2 module origin 392,-158 rot 0 box -1,-1,1,1
+inst r2/2/n2/m literal origin 392,-158 rot 0
+inst r2/2/s1 module origin 395,-162 rot 2 box -1,-1,1,1
+inst r2/2/s1/m literal origin 395,-162 rot 2
+inst r2/2/s2 module origin 392,-162 rot 2 box -1,-1,1,1
+inst r2/2/s2/m literal origin 392,-162 rot 2
+inst r2/3 module origin 389,-160 rot 2 box 0,-3,6,3
+inst r2/3/b literal origin 389,-160 rot 2
+inst r2/3/n1 module origin 388,-158 rot 0 box -1,-1,1,1
+inst r2/3/n1/m literal origin 388,-158 rot 0
+inst r2/3/n2 module origin 385,-158 rot 0 box -1,-1,1,1
+inst r2/3/n2/m literal origin 385,-158 rot 0
+inst r2/3/s1 module origin 388,-162 rot 2 box -1,-1,1,1
+inst r2/3/s1/m literal origin 388,-162 rot 2
+inst r2/3/s2 module origin 385,-162 rot 2 box -1,-1,1,1
+inst r2/3/s2/m literal origin 385,-162 rot 2
+inst r2/4 module origin 382,-160 rot 2 box 0,-3,6,3
+inst r2/4/b literal origin 382,-160 rot 2
+inst r2/4/n1 module origin 381,-158 rot 0 box -1,-1,1,1
+inst r2/4/n1/m literal origin 381,-158 rot 0
+inst r2/4/n2 module origin 378,-158 rot 0 box -1,-1,1,1
+inst r2/4/n2/m literal origin 378,-158 rot 0
+inst r2/4/s1 module origin 381,-162 rot 2 box -1,-1,1,1
+inst r2/4/s1/m literal origin 381,-162 rot 2
+inst r2/4/s2 module origin 378,-162 rot 2 box -1,-1,1,1
+inst r2/4/s2/m literal origin 378,-162 rot 2
 net a
 net r1/0/a
 net r1/1/a
@@ -125,17 +125,16 @@ net r2/mate0.3
 cover power
 cover stands
 w 0 copper +power/p0 +power/p1
-w 0 copper +power/p0 +power/p2
-w 0 copper +power/p1 +power/p3
-w 0 copper +power/p1 +power/p9
+w 0 copper +power/p0 +power/p4
+w 0 copper +power/p1 +power/p5
+w 0 copper +power/p2 +power/p3
 w 0 copper +power/p2 +power/p6
-w 0 copper +power/p2 +power/p8
 w 0 copper +power/p3 +power/p7
 w 0 copper +power/p4 +power/p9
-w 0 copper +power/p5 +power/p9
-w 0 copper +power/p7 +stands/p418_-143
-w 0 copper +power/p10 +stands/p142_33
-w 0 copper +power/p10 +stands/p150_25
+w 0 copper +power/p5 +power/p8
+w 0 copper +power/p6 +power/p10
+w 0 copper +power/p8 +stands/p418_-143
+w 0 copper +power/p9 +power/p10
 w 0 copper +stands/p128_40 +stands/p136_40
 w 0 copper +stands/p128_49 +stands/p128_51
 w 0 copper +stands/p128_49 +stands/p135_50
@@ -149,37 +148,107 @@ w 0 copper +stands/p136_34 +stands/p142_33
 w 0 copper +stands/p136_40 +stands/p140_46
 w 0 copper +stands/p140_46 +stands/p145_49
 w 0 copper +stands/p140_52 +stands/p145_51
+w 0 copper +stands/p142_45 +stands/p143_38
+w 0 copper +stands/p142_45 +stands/p143_47
+w 0 copper +stands/p143_32 +stands/p143_38
+w 0 copper +stands/p143_32 +stands/p144_25
+w 0 copper +stands/p143_32 +stands/p145_25
+w 0 copper +stands/p143_47 +stands/p150_49
+w 0 copper +stands/p144_25 +stands/p151_25
+w 0 copper +stands/p145_25 +stands/p152_25
 w 0 copper +stands/p145_49 +stands/p145_51
 w 0 copper +stands/p145_49 +stands/p150_49
 w 0 copper +stands/p145_51 +stands/p145_55
 w 0 copper +stands/p147_16 +stands/p150_25
 w 0 copper +stands/p150_25 +stands/p178_19
 w 0 copper +stands/p150_49 +stands/p150_51
+w 0 copper +stands/p150_49 +stands/p156_45
 w 0 copper +stands/p150_51 +stands/p150_55
+w 0 copper +stands/p151_25 +stands/p158_25
+w 0 copper +stands/p152_25 +stands/p159_25
+w 0 copper +stands/p156_45 +stands/p159_50
+w 0 copper +stands/p158_25 +stands/p165_25
+w 0 copper +stands/p159_25 +stands/p166_25
+w 0 copper +stands/p159_50 +stands/p159_52
+w 0 copper +stands/p159_52 +stands/p164_51
+w 0 copper +stands/p164_49 +stands/p164_51
+w 0 copper +stands/p164_49 +stands/p171_50
+w 0 copper +stands/p164_51 +stands/p164_55
+w 0 copper +stands/p165_25 +stands/p172_25
+w 0 copper +stands/p166_25 +stands/p173_25
+w 0 copper +stands/p171_50 +stands/p171_52
+w 0 copper +stands/p171_50 +stands/p174_49
+w 0 copper +stands/p171_52 +stands/p172_52
+w 0 copper +stands/p172_25 +stands/p178_24
+w 0 copper +stands/p173_25 +stands/p178_25
+w 0 copper +stands/p174_49 +stands/p179_49
 w 0 copper +stands/p178_19 +stands/p193_13
+w 0 copper +stands/p178_24 +stands/p185_24
+w 0 copper +stands/p178_25 +stands/p185_25
 w 0 copper +stands/p178_-9 +stands/p178_-37
 w 0 copper +stands/p178_-9 +stands/p193_13
 w 0 copper +stands/p178_-37 +stands/p189_-65
+w 0 copper +stands/p179_49 +stands/p179_51
+w 0 copper +stands/p179_49 +stands/p184_50
+w 0 copper +stands/p179_51 +stands/p179_55
+w 0 copper +stands/p184_50 +stands/p184_52
+w 0 copper +stands/p184_52 +stands/p187_51
+w 0 copper +stands/p185_24 +stands/p192_25
+w 0 copper +stands/p185_25 +stands/p191_25
+w 0 copper +stands/p187_49 +stands/p187_51
+w 0 copper +stands/p187_49 +stands/p192_49
+w 0 copper +stands/p187_51 +stands/p187_55
 w 0 copper +stands/p189_-65 +stands/p217_-65
+w 0 copper +stands/p191_25 +stands/p198_25
+w 0 copper +stands/p192_25 +stands/p199_25
+w 0 copper +stands/p192_49 +stands/p192_51
+w 0 copper +stands/p192_51 +stands/p192_55
+w 0 copper +stands/p192_51 +stands/p197_52
 w 0 copper +stands/p193_13 +stands/p212_24
 w 0 copper +stands/p193_13 +stands/p213_-7
-w 0 copper +stands/p212_24 +stands/p231_34
+w 0 copper +stands/p197_50 +stands/p197_52
+w 0 copper +stands/p197_50 +stands/p198_50
+w 0 copper +stands/p197_52 +stands/p198_52
+w 0 copper +stands/p198_25 +stands/p205_25
+w 0 copper +stands/p198_50 +stands/p203_49
+w 0 copper +stands/p199_25 +stands/p206_25
+w 0 copper +stands/p203_49 +stands/p203_51
+w 0 copper +stands/p203_49 +stands/p208_49
+w 0 copper +stands/p203_51 +stands/p203_55
+w 0 copper +stands/p205_25 +stands/p212_25
+w 0 copper +stands/p206_25 +stands/p213_25
+w 0 copper +stands/p208_49 +stands/p210_52
+w 0 copper +stands/p210_52 +stands/p213_51
+w 0 copper +stands/p212_24 +stands/p231_31
+w 0 copper +stands/p212_25 +stands/p219_25
+w 0 copper +stands/p213_25 +stands/p220_25
+w 0 copper +stands/p213_49 +stands/p213_51
+w 0 copper +stands/p213_51 +stands/p216_51
+w 0 copper +stands/p213_55 +stands/p216_55
 w 0 copper +stands/p213_-7 +stands/p229_-20
+w 0 copper +stands/p216_49 +stands/p216_51
+w 0 copper +stands/p216_49 +stands/p221_49
+w 0 copper +stands/p216_51 +stands/p216_55
 w 0 copper +stands/p217_-65 +stands/p245_-65
-w 0 copper +stands/p231_34 +stands/p247_33
+w 0 copper +stands/p219_25 +stands/p226_25
+w 0 copper +stands/p220_25 +stands/p227_25
+w 0 copper +stands/p221_49 +stands/p223_52
+w 0 copper +stands/p226_25 +stands/p231_31
+w 0 copper +stands/p227_25 +stands/p231_31
+w 0 copper +stands/p231_31 +stands/p247_31
 w 0 copper +stands/p245_-65 +stands/p273_-65
-w 0 copper +stands/p247_33 +stands/p275_20
+w 0 copper +stands/p247_31 +stands/p275_20
 w 0 copper +stands/p270_-52 +stands/p274_-52
 w 0 copper +stands/p273_-65 +stands/p274_-58
 w 0 copper +stands/p274_-52 +stands/p274_-58
 w 0 copper +stands/p274_-52 +stands/p281_-52
-w 0 copper +stands/p275_20 +stands/p281_34
+w 0 copper +stands/p275_20 +stands/p286_31
 w 0 copper +stands/p280_-42 +stands/p281_-49
 w 0 copper +stands/p280_-42 +stands/p289_-42
-w 0 copper +stands/p281_34 +stands/p309_28
 w 0 copper +stands/p281_-49 +stands/p281_-52
 w 0 copper +stands/p281_-52 +stands/p288_-52
 w 0 copper +stands/p281_-62 +stands/p288_-62
+w 0 copper +stands/p286_31 +stands/p314_28
 w 0 copper +stands/p288_-52 +stands/p295_-52
 w 0 copper +stands/p288_-62 +stands/p295_-62
 w 0 copper +stands/p295_-52 +stands/p299_-46
@@ -187,28 +256,28 @@ w 0 copper +stands/p295_-52 +stands/p302_-55
 w 0 copper +stands/p295_-62 +stands/p302_-58
 w 0 copper +stands/p302_-55 +stands/p302_-58
 w 0 copper +stands/p302_-55 +stands/p309_-52
-w 0 copper +stands/p309_28 +stands/p319_0
-w 0 copper +stands/p309_-17 +stands/p319_0
-w 0 copper +stands/p309_-17 +stands/p322_-45
-w 0 copper +stands/p309_-65 +stands/p322_-45
-w 0 copper +stands/p309_-65 +stands/p322_-93
-w 0 copper +stands/p312_-116 +stands/p322_-93
-w 0 copper +stands/p312_-116 +stands/p326_-143
+w 0 copper +stands/p314_28 +stands/p319_0
+w 0 copper +stands/p314_-17 +stands/p319_0
+w 0 copper +stands/p314_-17 +stands/p322_-45
+w 0 copper +stands/p314_-65 +stands/p322_-45
+w 0 copper +stands/p314_-65 +stands/p322_-93
+w 0 copper +stands/p314_-115 +stands/p322_-93
+w 0 copper +stands/p314_-115 +stands/p326_-143
 w 0 copper +stands/p326_-143 +stands/p348_-122
 w 0 copper +stands/p348_-122 +stands/p370_-143
 w 0 copper +stands/p370_-143 +stands/p395_-125
 w 0 copper +stands/p395_-125 +stands/p418_-143
-e +power/p0 medium-electric-pole 390,-151 power=0
-e +power/p1 medium-electric-pole 397,-151 power=0
-e +power/p2 medium-electric-pole 383,-151 power=0
-e +power/p3 medium-electric-pole 404,-151 power=0
-e +power/p4 medium-electric-pole 392,-141 power=0
-e +power/p5 medium-electric-pole 402,-141 power=0
-e +power/p6 medium-electric-pole 376,-151 power=0
-e +power/p7 medium-electric-pole 411,-147 power=0
-e +power/p8 medium-electric-pole 383,-147 power=0
-e +power/p9 medium-electric-pole 397,-148 power=0
-e +power/p10 medium-electric-pole 142,24 power=0
+e +power/p0 medium-electric-pole 390,-147 power=0
+e +power/p1 medium-electric-pole 397,-147 power=0
+e +power/p2 medium-electric-pole 390,-158 power=0
+e +power/p3 medium-electric-pole 397,-158 power=0
+e +power/p4 medium-electric-pole 383,-147 power=0
+e +power/p5 medium-electric-pole 404,-147 power=0
+e +power/p6 medium-electric-pole 383,-158 power=0
+e +power/p7 medium-electric-pole 404,-158 power=0
+e +power/p8 medium-electric-pole 411,-147 power=0
+e +power/p9 medium-electric-pole 382,-151 power=0
+e +power/p10 medium-electric-pole 382,-154 power=0
 e +stands/p128_40 medium-electric-pole 128,40
 e +stands/p128_49 small-electric-pole 128,49
 e +stands/p128_51 small-electric-pole 128,51
@@ -221,6 +290,12 @@ e +stands/p136_40 medium-electric-pole 136,40
 e +stands/p140_46 small-electric-pole 140,46
 e +stands/p140_52 small-electric-pole 140,52
 e +stands/p142_33 medium-electric-pole 142,33
+e +stands/p142_45 small-electric-pole 142,45
+e +stands/p143_32 small-electric-pole 143,32
+e +stands/p143_38 small-electric-pole 143,38
+e +stands/p143_47 small-electric-pole 143,47
+e +stands/p144_25 small-electric-pole 144,25
+e +stands/p145_25 small-electric-pole 145,25
 e +stands/p145_49 small-electric-pole 145,49
 e +stands/p145_51 small-electric-pole 145,51
 e +stands/p145_55 small-electric-pole 145,55
@@ -229,28 +304,90 @@ e +stands/p150_25 big-electric-pole 150,25
 e +stands/p150_49 small-electric-pole 150,49
 e +stands/p150_51 small-electric-pole 150,51
 e +stands/p150_55 small-electric-pole 150,55
+e +stands/p151_25 small-electric-pole 151,25
+e +stands/p152_25 small-electric-pole 152,25
+e +stands/p156_45 small-electric-pole 156,45
+e +stands/p158_25 small-electric-pole 158,25
+e +stands/p159_25 small-electric-pole 159,25
+e +stands/p159_50 small-electric-pole 159,50
+e +stands/p159_52 small-electric-pole 159,52
+e +stands/p164_49 small-electric-pole 164,49
+e +stands/p164_51 small-electric-pole 164,51
+e +stands/p164_55 small-electric-pole 164,55
+e +stands/p165_25 small-electric-pole 165,25
+e +stands/p166_25 small-electric-pole 166,25
+e +stands/p171_50 small-electric-pole 171,50
+e +stands/p171_52 small-electric-pole 171,52
+e +stands/p172_25 small-electric-pole 172,25
+e +stands/p172_52 small-electric-pole 172,52
+e +stands/p173_25 small-electric-pole 173,25
+e +stands/p174_49 small-electric-pole 174,49
 e +stands/p178_19 big-electric-pole 178,19
+e +stands/p178_24 small-electric-pole 178,24
+e +stands/p178_25 small-electric-pole 178,25
 e +stands/p178_-9 big-electric-pole 178,-9
 e +stands/p178_-37 big-electric-pole 178,-37
+e +stands/p179_49 small-electric-pole 179,49
+e +stands/p179_51 small-electric-pole 179,51
+e +stands/p179_55 small-electric-pole 179,55
+e +stands/p184_50 small-electric-pole 184,50
+e +stands/p184_52 small-electric-pole 184,52
+e +stands/p185_24 small-electric-pole 185,24
+e +stands/p185_25 small-electric-pole 185,25
+e +stands/p187_49 small-electric-pole 187,49
+e +stands/p187_51 small-electric-pole 187,51
+e +stands/p187_55 small-electric-pole 187,55
 e +stands/p189_-65 big-electric-pole 189,-65
+e +stands/p191_25 small-electric-pole 191,25
+e +stands/p192_25 small-electric-pole 192,25
+e +stands/p192_49 small-electric-pole 192,49
+e +stands/p192_51 small-electric-pole 192,51
+e +stands/p192_55 small-electric-pole 192,55
 e +stands/p193_13 big-electric-pole 193,13
+e +stands/p197_50 small-electric-pole 197,50
+e +stands/p197_52 small-electric-pole 197,52
+e +stands/p198_25 small-electric-pole 198,25
+e +stands/p198_50 small-electric-pole 198,50
+e +stands/p198_52 small-electric-pole 198,52
+e +stands/p199_25 small-electric-pole 199,25
+e +stands/p203_49 small-electric-pole 203,49
+e +stands/p203_51 small-electric-pole 203,51
+e +stands/p203_55 small-electric-pole 203,55
+e +stands/p205_25 small-electric-pole 205,25
+e +stands/p206_25 small-electric-pole 206,25
+e +stands/p208_49 small-electric-pole 208,49
+e +stands/p210_52 small-electric-pole 210,52
 e +stands/p212_24 big-electric-pole 212,24
+e +stands/p212_25 small-electric-pole 212,25
+e +stands/p213_25 small-electric-pole 213,25
+e +stands/p213_49 small-electric-pole 213,49
+e +stands/p213_51 small-electric-pole 213,51
+e +stands/p213_55 small-electric-pole 213,55
 e +stands/p213_-7 big-electric-pole 213,-7
+e +stands/p216_49 small-electric-pole 216,49
+e +stands/p216_51 small-electric-pole 216,51
+e +stands/p216_55 small-electric-pole 216,55
 e +stands/p217_-65 big-electric-pole 217,-65
+e +stands/p219_25 small-electric-pole 219,25
+e +stands/p220_25 small-electric-pole 220,25
+e +stands/p221_49 small-electric-pole 221,49
+e +stands/p223_52 small-electric-pole 223,52
+e +stands/p226_25 small-electric-pole 226,25
+e +stands/p227_25 small-electric-pole 227,25
 e +stands/p229_-20 big-electric-pole 229,-20
-e +stands/p231_34 big-electric-pole 231,34
+e +stands/p231_31 big-electric-pole 231,31
 e +stands/p245_-65 big-electric-pole 245,-65
-e +stands/p247_33 big-electric-pole 247,33
+e +stands/p247_31 big-electric-pole 247,31
 e +stands/p270_-52 medium-electric-pole 270,-52
 e +stands/p273_-65 big-electric-pole 273,-65
 e +stands/p274_-52 medium-electric-pole 274,-52
 e +stands/p274_-58 medium-electric-pole 274,-58
 e +stands/p275_20 big-electric-pole 275,20
 e +stands/p280_-42 medium-electric-pole 280,-42
-e +stands/p281_34 big-electric-pole 281,34
 e +stands/p281_-49 medium-electric-pole 281,-49
 e +stands/p281_-52 medium-electric-pole 281,-52
 e +stands/p281_-62 medium-electric-pole 281,-62
+e +stands/p286_31 big-electric-pole 286,31
 e +stands/p288_-52 medium-electric-pole 288,-52
 e +stands/p288_-62 medium-electric-pole 288,-62
 e +stands/p289_-42 medium-electric-pole 289,-42
@@ -259,11 +396,11 @@ e +stands/p295_-62 medium-electric-pole 295,-62
 e +stands/p299_-46 medium-electric-pole 299,-46
 e +stands/p302_-55 medium-electric-pole 302,-55
 e +stands/p302_-58 medium-electric-pole 302,-58
-e +stands/p309_28 big-electric-pole 309,28
-e +stands/p309_-17 big-electric-pole 309,-17
 e +stands/p309_-52 medium-electric-pole 309,-52
-e +stands/p309_-65 big-electric-pole 309,-65
-e +stands/p312_-116 big-electric-pole 312,-116
+e +stands/p314_28 big-electric-pole 314,28
+e +stands/p314_-17 big-electric-pole 314,-17
+e +stands/p314_-65 big-electric-pole 314,-65
+e +stands/p314_-115 big-electric-pole 314,-115
 e +stands/p319_0 big-electric-pole 319,0
 e +stands/p322_-45 big-electric-pole 322,-45
 e +stands/p322_-93 big-electric-pole 322,-93
@@ -326,60 +463,57 @@ e r1/4/b/7 transport-belt 376,-145 W
 e r1/4/n1/m/m electric-mining-drill 381,-143 resource=coal
 e r1/4/s1/m/m electric-mining-drill 381,-147 S resource=coal
 e r1/4/s2/m/m electric-mining-drill 378,-147 S resource=coal
-e r2/0/b/1 transport-belt 410,-153 W
-e r2/0/b/2 transport-belt 409,-153 W
-e r2/0/b/3 transport-belt 408,-153 W
-e r2/0/b/4 transport-belt 407,-153 W
-e r2/0/b/5 transport-belt 406,-153 W
-e r2/0/b/6 transport-belt 405,-153 W
-e r2/0/b/7 transport-belt 404,-153 W
-e r2/0/n1/m/m electric-mining-drill 409,-151 resource=coal
-e r2/0/n2/m/m electric-mining-drill 406,-151 resource=coal
-e r2/0/s2/m/m electric-mining-drill 406,-155 S resource=coal
-e r2/1/b/1 transport-belt 403,-153 W
-e r2/1/b/2 transport-belt 402,-153 W
-e r2/1/b/3 transport-belt 401,-153 W
-e r2/1/b/4 transport-belt 400,-153 W
-e r2/1/b/5 transport-belt 399,-153 W
-e r2/1/b/6 transport-belt 398,-153 W
-e r2/1/b/7 transport-belt 397,-153 W
-e r2/1/n1/m/m electric-mining-drill 402,-151 resource=coal
-e r2/1/n2/m/m electric-mining-drill 399,-151 resource=coal
-e r2/1/s1/m/m electric-mining-drill 402,-155 S resource=coal
-e r2/1/s2/m/m electric-mining-drill 399,-155 S resource=coal
-e r2/2/b/1 transport-belt 396,-153 W
-e r2/2/b/2 transport-belt 395,-153 W
-e r2/2/b/3 transport-belt 394,-153 W
-e r2/2/b/4 transport-belt 393,-153 W
-e r2/2/b/5 transport-belt 392,-153 W
-e r2/2/b/6 transport-belt 391,-153 W
-e r2/2/b/7 transport-belt 390,-153 W
-e r2/2/n1/m/m electric-mining-drill 395,-151 resource=coal
-e r2/2/n2/m/m electric-mining-drill 392,-151 resource=coal
-e r2/2/s1/m/m electric-mining-drill 395,-155 S resource=coal
-e r2/2/s2/m/m electric-mining-drill 392,-155 S resource=coal
-e r2/3/b/1 transport-belt 389,-153 W
-e r2/3/b/2 transport-belt 388,-153 W
-e r2/3/b/3 transport-belt 387,-153 W
-e r2/3/b/4 transport-belt 386,-153 W
-e r2/3/b/5 transport-belt 385,-153 W
-e r2/3/b/6 transport-belt 384,-153 W
-e r2/3/b/7 transport-belt 383,-153 W
-e r2/3/n1/m/m electric-mining-drill 388,-151 resource=coal
-e r2/3/n2/m/m electric-mining-drill 385,-151 resource=coal
-e r2/3/s1/m/m electric-mining-drill 388,-155 S resource=coal
-e r2/3/s2/m/m electric-mining-drill 385,-155 S resource=coal
-e r2/4/b/1 transport-belt 382,-153 W
-e r2/4/b/2 transport-belt 381,-153 W
-e r2/4/b/3 transport-belt 380,-153 W
-e r2/4/b/4 transport-belt 379,-153 W
-e r2/4/b/5 transport-belt 378,-153 W
-e r2/4/b/6 transport-belt 377,-153 W
-e r2/4/b/7 transport-belt 376,-153 W
-e r2/4/n1/m/m electric-mining-drill 381,-151 resource=coal
-e r2/4/n2/m/m electric-mining-drill 378,-151 resource=coal
-e r2/4/s1/m/m electric-mining-drill 381,-155 S resource=coal
-e r2/4/s2/m/m electric-mining-drill 378,-155 S resource=coal
+e r2/0/b/1 transport-belt 410,-160 W
+e r2/0/b/2 transport-belt 409,-160 W
+e r2/0/b/3 transport-belt 408,-160 W
+e r2/0/b/4 transport-belt 407,-160 W
+e r2/0/b/5 transport-belt 406,-160 W
+e r2/0/b/6 transport-belt 405,-160 W
+e r2/0/b/7 transport-belt 404,-160 W
+e r2/0/n2/m/m electric-mining-drill 406,-158 resource=coal
+e r2/1/b/1 transport-belt 403,-160 W
+e r2/1/b/2 transport-belt 402,-160 W
+e r2/1/b/3 transport-belt 401,-160 W
+e r2/1/b/4 transport-belt 400,-160 W
+e r2/1/b/5 transport-belt 399,-160 W
+e r2/1/b/6 transport-belt 398,-160 W
+e r2/1/b/7 transport-belt 397,-160 W
+e r2/1/n1/m/m electric-mining-drill 402,-158 resource=coal
+e r2/1/n2/m/m electric-mining-drill 399,-158 resource=coal
+e r2/1/s1/m/m electric-mining-drill 402,-162 S resource=coal
+e r2/1/s2/m/m electric-mining-drill 399,-162 S resource=coal
+e r2/2/b/1 transport-belt 396,-160 W
+e r2/2/b/2 transport-belt 395,-160 W
+e r2/2/b/3 transport-belt 394,-160 W
+e r2/2/b/4 transport-belt 393,-160 W
+e r2/2/b/5 transport-belt 392,-160 W
+e r2/2/b/6 transport-belt 391,-160 W
+e r2/2/b/7 transport-belt 390,-160 W
+e r2/2/n1/m/m electric-mining-drill 395,-158 resource=coal
+e r2/2/n2/m/m electric-mining-drill 392,-158 resource=coal
+e r2/2/s1/m/m electric-mining-drill 395,-162 S resource=coal
+e r2/2/s2/m/m electric-mining-drill 392,-162 S resource=coal
+e r2/3/b/1 transport-belt 389,-160 W
+e r2/3/b/2 transport-belt 388,-160 W
+e r2/3/b/3 transport-belt 387,-160 W
+e r2/3/b/4 transport-belt 386,-160 W
+e r2/3/b/5 transport-belt 385,-160 W
+e r2/3/b/6 transport-belt 384,-160 W
+e r2/3/b/7 transport-belt 383,-160 W
+e r2/3/n1/m/m electric-mining-drill 388,-158 resource=coal
+e r2/3/n2/m/m electric-mining-drill 385,-158 resource=coal
+e r2/3/s1/m/m electric-mining-drill 388,-162 S resource=coal
+e r2/3/s2/m/m electric-mining-drill 385,-162 S resource=coal
+e r2/4/b/1 transport-belt 382,-160 W
+e r2/4/b/2 transport-belt 381,-160 W
+e r2/4/b/3 transport-belt 380,-160 W
+e r2/4/b/4 transport-belt 379,-160 W
+e r2/4/b/5 transport-belt 378,-160 W
+e r2/4/b/6 transport-belt 377,-160 W
+e r2/4/b/7 transport-belt 376,-160 W
+e r2/4/n1/m/m electric-mining-drill 381,-158 resource=coal
+e r2/4/n2/m/m electric-mining-drill 378,-158 resource=coal
+e r2/4/s1/m/m electric-mining-drill 381,-162 S resource=coal
 e ~a/b0 transport-belt 375,-145 W net=a|a
 e ~a/b1 transport-belt 374,-145 W net=a|a
 e ~a/b2 transport-belt 373,-145 W net=a|a
@@ -611,196 +745,160 @@ e ~a/b227 transport-belt 331,38 S net=a|a
 e ~a/b228 transport-belt 331,39 S net=a|a
 e ~a/b229 transport-belt 331,40 S net=a|a
 e ~a/b230 transport-belt 331,41 S net=a|a
-e ~a/b231 transport-belt 331,42 S net=a|a
-e ~a/b232 transport-belt 331,43 W net=a|a
-e ~a/b233 transport-belt 330,43 W net=a|a
-e ~a/b234 transport-belt 329,43 W net=a|a
-e ~a/b235 transport-belt 328,43 W net=a|a
-e ~a/b236 transport-belt 327,43 W net=a|a
-e ~a/b237 transport-belt 326,43 W net=a|a
-e ~a/b238 transport-belt 325,43 W net=a|a
-e ~a/b239 transport-belt 324,43 W net=a|a
-e ~a/b240 transport-belt 323,43 W net=a|a
-e ~a/b241 transport-belt 322,43 W net=a|a
-e ~a/b242 transport-belt 321,43 W net=a|a
-e ~a/b243 transport-belt 320,43 W net=a|a
-e ~a/b244 transport-belt 319,43 W net=a|a
-e ~a/b245 transport-belt 318,43 W net=a|a
-e ~a/b246 transport-belt 317,43 W net=a|a
-e ~a/b247 transport-belt 316,43 W net=a|a
-e ~a/b248 transport-belt 315,43 W net=a|a
-e ~a/b249 transport-belt 314,43 W net=a|a
-e ~a/b250 transport-belt 313,43 W net=a|a
-e ~a/b251 transport-belt 312,43 W net=a|a
-e ~a/b252 transport-belt 311,43 W net=a|a
-e ~a/b253 transport-belt 310,43 W net=a|a
-e ~a/b254 transport-belt 309,43 W net=a|a
-e ~a/b255 transport-belt 308,43 W net=a|a
-e ~a/b256 transport-belt 307,43 W net=a|a
-e ~a/b257 transport-belt 306,43 W net=a|a
-e ~a/b258 transport-belt 305,43 W net=a|a
-e ~a/b259 transport-belt 304,43 W net=a|a
-e ~a/b260 transport-belt 303,43 W net=a|a
-e ~a/b261 transport-belt 302,43 W net=a|a
-e ~a/b262 transport-belt 301,43 W net=a|a
-e ~a/b263 transport-belt 300,43 W net=a|a
-e ~a/b264 transport-belt 299,43 W net=a|a
-e ~a/b265 transport-belt 298,43 W net=a|a
-e ~a/b266 transport-belt 297,43 W net=a|a
-e ~a/b267 transport-belt 296,43 W net=a|a
-e ~a/b268 transport-belt 295,43 W net=a|a
-e ~a/b269 transport-belt 294,43 W net=a|a
-e ~a/b270 transport-belt 293,43 W net=a|a
-e ~a/b271 transport-belt 292,43 W net=a|a
-e ~a/b272 transport-belt 291,43 W net=a|a
-e ~a/b273 transport-belt 290,43 W net=a|a
-e ~a/b274 transport-belt 289,43 W net=a|a
-e ~a/b275 transport-belt 288,43 W net=a|a
-e ~a/b276 transport-belt 287,43 W net=a|a
-e ~a/b277 transport-belt 286,43 W net=a|a
-e ~a/b278 transport-belt 285,43 W net=a|a
-e ~a/b279 transport-belt 284,43 W net=a|a
-e ~a/b280 transport-belt 283,43 W net=a|a
-e ~a/b281 transport-belt 282,43 W net=a|a
-e ~a/b282 transport-belt 281,43 W net=a|a
-e ~a/b283 transport-belt 280,43 W net=a|a
-e ~a/b284 transport-belt 279,43 W net=a|a
-e ~a/b285 transport-belt 278,43 W net=a|a
-e ~a/b286 transport-belt 277,43 W net=a|a
-e ~a/b287 transport-belt 276,43 W net=a|a
-e ~a/b288 transport-belt 275,43 W net=a|a
-e ~a/b289 transport-belt 274,43 W net=a|a
-e ~a/b290 transport-belt 273,43 W net=a|a
-e ~a/b291 transport-belt 272,43 W net=a|a
-e ~a/b292 transport-belt 271,43 W net=a|a
-e ~a/b293 transport-belt 270,43 W net=a|a
-e ~a/b294 transport-belt 269,43 W net=a|a
-e ~a/b295 transport-belt 268,43 W net=a|a
-e ~a/b296 transport-belt 267,43 W net=a|a
-e ~a/b297 transport-belt 266,43 W net=a|a
-e ~a/b298 transport-belt 265,43 W net=a|a
-e ~a/b299 transport-belt 264,43 W net=a|a
-e ~a/b300 transport-belt 263,43 W net=a|a
-e ~a/b301 transport-belt 262,43 W net=a|a
-e ~a/b302 transport-belt 261,43 W net=a|a
-e ~a/b303 transport-belt 260,43 W net=a|a
-e ~a/b304 transport-belt 259,43 W net=a|a
-e ~a/b305 transport-belt 258,43 W net=a|a
-e ~a/b306 transport-belt 257,43 W net=a|a
-e ~a/b307 transport-belt 256,43 W net=a|a
-e ~a/b308 transport-belt 255,43 W net=a|a
-e ~a/b309 transport-belt 254,43 W net=a|a
-e ~a/b310 transport-belt 253,43 W net=a|a
-e ~a/b311 transport-belt 252,43 W net=a|a
-e ~a/b312 transport-belt 251,43 W net=a|a
-e ~a/b313 transport-belt 250,43 W net=a|a
-e ~a/b314 transport-belt 249,43 W net=a|a
-e ~a/b315 transport-belt 248,43 W net=a|a
-e ~a/b316 transport-belt 247,43 W net=a|a
-e ~a/b317 transport-belt 246,43 W net=a|a
-e ~a/b318 transport-belt 245,43 W net=a|a
-e ~a/b319 transport-belt 244,43 W net=a|a
-e ~a/b320 transport-belt 243,43 W net=a|a
-e ~a/b321 transport-belt 242,43 W net=a|a
-e ~a/b322 transport-belt 241,43 W net=a|a
-e ~a/b323 transport-belt 240,43 W net=a|a
-e ~a/b324 transport-belt 239,43 W net=a|a
-e ~a/b325 transport-belt 238,43 W net=a|a
-e ~a/b326 transport-belt 237,43 W net=a|a
-e ~a/b327 transport-belt 236,43 W net=a|a
-e ~a/b328 transport-belt 235,43 W net=a|a
-e ~a/b329 transport-belt 234,43 W net=a|a
-e ~a/b330 transport-belt 233,43 W net=a|a
-e ~a/b331 transport-belt 232,43 W net=a|a
-e ~a/b332 transport-belt 231,43 W net=a|a
-e ~a/b333 transport-belt 230,43 W net=a|a
-e ~a/b334 transport-belt 229,43 W net=a|a
-e ~a/b335 transport-belt 228,43 W net=a|a
-e ~a/b336 transport-belt 227,43 W net=a|a
-e ~a/b337 transport-belt 226,43 W net=a|a
-e ~a/b338 transport-belt 225,43 W net=a|a
-e ~a/b339 transport-belt 224,43 W net=a|a
-e ~a/b340 transport-belt 223,43 W net=a|a
-e ~a/b341 transport-belt 222,43 W net=a|a
-e ~a/b342 transport-belt 221,43 W net=a|a
-e ~a/b343 transport-belt 220,43 W net=a|a
-e ~a/b344 transport-belt 219,43 W net=a|a
-e ~a/b345 transport-belt 218,43 W net=a|a
-e ~a/b346 transport-belt 217,43 W net=a|a
-e ~a/b347 transport-belt 216,43 W net=a|a
-e ~a/b348 transport-belt 215,43 W net=a|a
-e ~a/b349 transport-belt 214,43 W net=a|a
-e ~a/b350 transport-belt 213,43 W net=a|a
-e ~a/b351 transport-belt 212,43 W net=a|a
-e ~a/b352 transport-belt 211,43 W net=a|a
-e ~a/b353 transport-belt 210,43 W net=a|a
-e ~a/b354 transport-belt 209,43 W net=a|a
-e ~a/b355 transport-belt 208,43 W net=a|a
-e ~a/b356 transport-belt 207,43 W net=a|a
-e ~a/b357 transport-belt 206,43 W net=a|a
-e ~a/b358 transport-belt 205,43 W net=a|a
-e ~a/b359 transport-belt 204,43 W net=a|a
-e ~a/b360 transport-belt 203,43 W net=a|a
-e ~a/b361 transport-belt 202,43 W net=a|a
-e ~a/b362 transport-belt 201,43 W net=a|a
-e ~a/b363 transport-belt 200,43 W net=a|a
-e ~a/b364 transport-belt 199,43 W net=a|a
-e ~a/b365 transport-belt 198,43 W net=a|a
-e ~a/b366 transport-belt 197,43 W net=a|a
-e ~a/b367 transport-belt 196,43 W net=a|a
-e ~a/b368 transport-belt 195,43 W net=a|a
-e ~a/b369 transport-belt 194,43 W net=a|a
-e ~a/b370 transport-belt 193,43 W net=a|a
-e ~a/b371 transport-belt 192,43 W net=a|a
-e ~a/b372 transport-belt 191,43 W net=a|a
-e ~a/b373 transport-belt 190,43 W net=a|a
-e ~a/b374 transport-belt 189,43 W net=a|a
-e ~a/b375 transport-belt 188,43 W net=a|a
-e ~a/b376 transport-belt 187,43 W net=a|a
-e ~a/b377 transport-belt 186,43 W net=a|a
-e ~a/b378 transport-belt 185,43 W net=a|a
-e ~a/b379 transport-belt 184,43 W net=a|a
-e ~a/b380 transport-belt 183,43 W net=a|a
-e ~a/b381 transport-belt 182,43 W net=a|a
-e ~a/b382 transport-belt 181,43 W net=a|a
-e ~a/b383 transport-belt 180,43 W net=a|a
-e ~a/b384 transport-belt 179,43 W net=a|a
-e ~a/b385 transport-belt 178,43 W net=a|a
-e ~a/b386 transport-belt 177,43 W net=a|a
-e ~a/b387 transport-belt 176,43 W net=a|a
-e ~a/b388 transport-belt 175,43 W net=a|a
-e ~a/b389 transport-belt 174,43 W net=a|a
-e ~a/b390 transport-belt 173,43 W net=a|a
-e ~a/b391 transport-belt 172,43 W net=a|a
-e ~a/b392 transport-belt 171,43 W net=a|a
-e ~a/b393 transport-belt 170,43 W net=a|a
-e ~a/b394 transport-belt 169,43 W net=a|a
-e ~a/b395 transport-belt 168,43 W net=a|a
-e ~a/b396 transport-belt 167,43 W net=a|a
-e ~a/b397 transport-belt 166,43 W net=a|a
-e ~a/b398 transport-belt 165,43 W net=a|a
-e ~a/b399 transport-belt 164,43 W net=a|a
-e ~a/b400 transport-belt 163,43 W net=a|a
-e ~a/b401 transport-belt 162,43 W net=a|a
-e ~a/b402 transport-belt 161,43 W net=a|a
-e ~a/b403 transport-belt 160,43 W net=a|a
-e ~a/b404 transport-belt 159,43 W net=a|a
-e ~a/b405 transport-belt 158,43 W net=a|a
-e ~a/b406 transport-belt 157,43 W net=a|a
-e ~a/b407 transport-belt 156,43 W net=a|a
-e ~a/b408 transport-belt 155,43 W net=a|a
-e ~a/b409 transport-belt 154,43 W net=a|a
-e ~a/b410 transport-belt 153,43 W net=a|a
-e ~a/b411 transport-belt 152,43 W net=a|a
-e ~a/b412 transport-belt 151,43 W net=a|a
-e ~a/b413 transport-belt 138,43 S net=a|a
-e ~a/b414 transport-belt 138,44 S net=a|a
-e ~a/b415 transport-belt 138,45 S net=a|a
-e ~a/b416 transport-belt 375,-153 S net=a|a
-e ~a/b417 transport-belt 375,-152 S net=a|a
-e ~a/u0 underground-belt 150,43 W net=a|a ug=in
-e ~a/u1 underground-belt 145,43 W net=a|a ug=out
-e ~a/u2 underground-belt 144,43 W net=a|a ug=in
-e ~a/u3 underground-belt 139,43 W net=a|a ug=out
-e ~a/u4 underground-belt 375,-151 S net=a|a ug=in
-e ~a/u5 underground-belt 375,-146 S net=a|a ug=out
+e ~a/b231 transport-belt 331,42 W net=a|a
+e ~a/b232 transport-belt 330,42 W net=a|a
+e ~a/b233 transport-belt 329,42 W net=a|a
+e ~a/b234 transport-belt 328,42 W net=a|a
+e ~a/b235 transport-belt 327,42 W net=a|a
+e ~a/b236 transport-belt 326,42 W net=a|a
+e ~a/b237 transport-belt 325,42 W net=a|a
+e ~a/b238 transport-belt 324,42 W net=a|a
+e ~a/b239 transport-belt 323,42 W net=a|a
+e ~a/b240 transport-belt 322,42 W net=a|a
+e ~a/b241 transport-belt 321,42 W net=a|a
+e ~a/b242 transport-belt 320,42 W net=a|a
+e ~a/b243 transport-belt 319,42 W net=a|a
+e ~a/b244 transport-belt 318,42 W net=a|a
+e ~a/b245 transport-belt 317,42 W net=a|a
+e ~a/b246 transport-belt 316,42 W net=a|a
+e ~a/b247 transport-belt 315,42 W net=a|a
+e ~a/b248 transport-belt 314,42 W net=a|a
+e ~a/b249 transport-belt 313,42 W net=a|a
+e ~a/b250 transport-belt 312,42 W net=a|a
+e ~a/b251 transport-belt 311,42 W net=a|a
+e ~a/b252 transport-belt 310,42 W net=a|a
+e ~a/b253 transport-belt 309,42 W net=a|a
+e ~a/b254 transport-belt 308,42 W net=a|a
+e ~a/b255 transport-belt 307,42 W net=a|a
+e ~a/b256 transport-belt 306,42 W net=a|a
+e ~a/b257 transport-belt 305,42 W net=a|a
+e ~a/b258 transport-belt 304,42 W net=a|a
+e ~a/b259 transport-belt 303,42 W net=a|a
+e ~a/b260 transport-belt 302,42 W net=a|a
+e ~a/b261 transport-belt 301,42 W net=a|a
+e ~a/b262 transport-belt 300,42 W net=a|a
+e ~a/b263 transport-belt 299,42 W net=a|a
+e ~a/b264 transport-belt 298,42 W net=a|a
+e ~a/b265 transport-belt 297,42 W net=a|a
+e ~a/b266 transport-belt 296,42 W net=a|a
+e ~a/b267 transport-belt 295,42 W net=a|a
+e ~a/b268 transport-belt 294,42 W net=a|a
+e ~a/b269 transport-belt 293,42 W net=a|a
+e ~a/b270 transport-belt 292,42 W net=a|a
+e ~a/b271 transport-belt 291,42 W net=a|a
+e ~a/b272 transport-belt 290,42 W net=a|a
+e ~a/b273 transport-belt 289,42 W net=a|a
+e ~a/b274 transport-belt 288,42 W net=a|a
+e ~a/b275 transport-belt 287,42 W net=a|a
+e ~a/b276 transport-belt 286,42 W net=a|a
+e ~a/b277 transport-belt 285,42 W net=a|a
+e ~a/b278 transport-belt 284,42 W net=a|a
+e ~a/b279 transport-belt 283,42 W net=a|a
+e ~a/b280 transport-belt 282,42 W net=a|a
+e ~a/b281 transport-belt 281,42 W net=a|a
+e ~a/b282 transport-belt 280,42 W net=a|a
+e ~a/b283 transport-belt 279,42 W net=a|a
+e ~a/b284 transport-belt 278,42 W net=a|a
+e ~a/b285 transport-belt 277,42 W net=a|a
+e ~a/b286 transport-belt 276,42 W net=a|a
+e ~a/b287 transport-belt 275,42 W net=a|a
+e ~a/b288 transport-belt 274,42 W net=a|a
+e ~a/b289 transport-belt 273,42 W net=a|a
+e ~a/b290 transport-belt 272,42 W net=a|a
+e ~a/b291 transport-belt 271,42 W net=a|a
+e ~a/b292 transport-belt 270,42 W net=a|a
+e ~a/b293 transport-belt 269,42 W net=a|a
+e ~a/b294 transport-belt 268,42 W net=a|a
+e ~a/b295 transport-belt 267,42 W net=a|a
+e ~a/b296 transport-belt 266,42 W net=a|a
+e ~a/b297 transport-belt 265,42 W net=a|a
+e ~a/b298 transport-belt 264,42 W net=a|a
+e ~a/b299 transport-belt 263,42 W net=a|a
+e ~a/b300 transport-belt 262,42 W net=a|a
+e ~a/b301 transport-belt 261,42 W net=a|a
+e ~a/b302 transport-belt 260,42 W net=a|a
+e ~a/b303 transport-belt 259,42 W net=a|a
+e ~a/b304 transport-belt 258,42 W net=a|a
+e ~a/b305 transport-belt 257,42 W net=a|a
+e ~a/b306 transport-belt 256,42 W net=a|a
+e ~a/b307 transport-belt 255,42 W net=a|a
+e ~a/b308 transport-belt 254,42 W net=a|a
+e ~a/b309 transport-belt 253,42 W net=a|a
+e ~a/b310 transport-belt 252,42 W net=a|a
+e ~a/b311 transport-belt 251,42 W net=a|a
+e ~a/b312 transport-belt 250,42 W net=a|a
+e ~a/b313 transport-belt 249,42 W net=a|a
+e ~a/b314 transport-belt 248,42 W net=a|a
+e ~a/b315 transport-belt 247,42 W net=a|a
+e ~a/b316 transport-belt 246,42 W net=a|a
+e ~a/b317 transport-belt 245,42 W net=a|a
+e ~a/b318 transport-belt 244,42 W net=a|a
+e ~a/b319 transport-belt 243,42 W net=a|a
+e ~a/b320 transport-belt 242,42 W net=a|a
+e ~a/b321 transport-belt 241,42 W net=a|a
+e ~a/b322 transport-belt 240,42 W net=a|a
+e ~a/b323 transport-belt 239,42 W net=a|a
+e ~a/b324 transport-belt 238,42 W net=a|a
+e ~a/b325 transport-belt 237,42 W net=a|a
+e ~a/b326 transport-belt 236,42 W net=a|a
+e ~a/b327 transport-belt 235,42 W net=a|a
+e ~a/b328 transport-belt 234,42 W net=a|a
+e ~a/b329 transport-belt 233,42 W net=a|a
+e ~a/b330 transport-belt 232,42 W net=a|a
+e ~a/b331 transport-belt 231,42 W net=a|a
+e ~a/b332 transport-belt 230,42 W net=a|a
+e ~a/b333 transport-belt 229,42 W net=a|a
+e ~a/b334 transport-belt 228,42 W net=a|a
+e ~a/b335 transport-belt 227,42 W net=a|a
+e ~a/b336 transport-belt 226,42 W net=a|a
+e ~a/b337 transport-belt 225,42 W net=a|a
+e ~a/b338 transport-belt 224,42 W net=a|a
+e ~a/b339 transport-belt 223,42 W net=a|a
+e ~a/b340 transport-belt 222,42 W net=a|a
+e ~a/b341 transport-belt 209,42 W net=a|a
+e ~a/b342 transport-belt 196,42 W net=a|a
+e ~a/b343 transport-belt 183,42 W net=a|a
+e ~a/b344 transport-belt 170,42 W net=a|a
+e ~a/b345 transport-belt 156,42 net=a|a
+e ~a/b346 transport-belt 156,41 E net=a|a
+e ~a/b347 transport-belt 156,43 W net=a|a
+e ~a/b348 transport-belt 155,43 W net=a|a
+e ~a/b349 transport-belt 154,43 W net=a|a
+e ~a/b350 transport-belt 153,43 W net=a|a
+e ~a/b351 transport-belt 152,43 W net=a|a
+e ~a/b352 transport-belt 151,43 W net=a|a
+e ~a/b353 transport-belt 138,43 S net=a|a
+e ~a/b354 transport-belt 138,44 S net=a|a
+e ~a/b355 transport-belt 138,45 S net=a|a
+e ~a/b356 transport-belt 375,-160 S net=a|a
+e ~a/b357 transport-belt 375,-159 S net=a|a
+e ~a/b358 transport-belt 375,-158 S net=a|a
+e ~a/s0 splitter 157,42 W net=a|a
+e ~a/u0 underground-belt 221,42 W net=a|a ug=in
+e ~a/u1 underground-belt 216,42 W net=a|a ug=out
+e ~a/u2 underground-belt 215,42 W net=a|a ug=in
+e ~a/u3 underground-belt 210,42 W net=a|a ug=out
+e ~a/u4 underground-belt 208,42 W net=a|a ug=in
+e ~a/u5 underground-belt 203,42 W net=a|a ug=out
+e ~a/u6 underground-belt 202,42 W net=a|a ug=in
+e ~a/u7 underground-belt 197,42 W net=a|a ug=out
+e ~a/u8 underground-belt 195,42 W net=a|a ug=in
+e ~a/u9 underground-belt 190,42 W net=a|a ug=out
+e ~a/u10 underground-belt 189,42 W net=a|a ug=in
+e ~a/u11 underground-belt 184,42 W net=a|a ug=out
+e ~a/u12 underground-belt 182,42 W net=a|a ug=in
+e ~a/u13 underground-belt 177,42 W net=a|a ug=out
+e ~a/u14 underground-belt 176,42 W net=a|a ug=in
+e ~a/u15 underground-belt 171,42 W net=a|a ug=out
+e ~a/u16 underground-belt 169,42 W net=a|a ug=in
+e ~a/u17 underground-belt 164,42 W net=a|a ug=out
+e ~a/u18 underground-belt 163,42 W net=a|a ug=in
+e ~a/u19 underground-belt 158,42 W net=a|a ug=out
+e ~a/u20 underground-belt 150,43 W net=a|a ug=in
+e ~a/u21 underground-belt 145,43 W net=a|a ug=out
+e ~a/u22 underground-belt 144,43 W net=a|a ug=in
+e ~a/u23 underground-belt 139,43 W net=a|a ug=out
+e ~a/u24 underground-belt 375,-157 S net=a|a ug=in
+e ~a/u25 underground-belt 375,-152 S net=a|a ug=out
+e ~a/u26 underground-belt 375,-151 S net=a|a ug=in
+e ~a/u27 underground-belt 375,-146 S net=a|a ug=out

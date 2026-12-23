@@ -138,6 +138,12 @@ e steel_162t/s/stub transport-belt 118,162 W
 e steel_164t/s/1 splitter 119,163 S input_priority=right output_priority=left
 e steel_164t/s/2 transport-belt 119,164 S
 e steel_164t/s/stub transport-belt 120,164 E
+e ~steel0_165/b0 transport-belt 117,162 net=steel0_165
+e ~steel0_165/b1 transport-belt 117,156 W net=steel0_165
+e ~steel0_165/b2 transport-belt 110,156 S net=steel0_165
+e ~steel0_165/b3 transport-belt 110,161 E net=steel0_165
+e ~steel0_165/b4 transport-belt 111,161 S net=steel0_165
+e ~steel0_165/b5 transport-belt 111,162 W net=steel0_165
 e ~steel0_165/p1.b0 transport-belt 139,164 E net=steel0_165
 e ~steel0_165/p1.b1 transport-belt 140,164 E net=steel0_165
 e ~steel0_165/p1.b2 transport-belt 141,164 E net=steel0_165
@@ -158,13 +164,15 @@ e ~steel0_165/p1.u2 underground-belt 127,164 E net=steel0_165 ug=in
 e ~steel0_165/p1.u3 underground-belt 132,164 E net=steel0_165 ug=out
 e ~steel0_165/p1.u4 underground-belt 133,164 E net=steel0_165 ug=in
 e ~steel0_165/p1.u5 underground-belt 138,164 E net=steel0_165 ug=out
-e ~steel0_165/u0 underground-belt 117,162 W net=steel0_165 ug=in
-e ~steel0_165/u1 underground-belt 115,162 W net=steel0_165 ug=out
-e ~steel0_165/u2 underground-belt 114,162 W net=steel0_165 ug=in
-e ~steel0_165/u3 underground-belt 111,162 W net=steel0_165 ug=out
-e ~steel0_165/u4 underground-belt 110,162 W net=steel0_165 ug=in
-e ~steel0_165/u5 underground-belt 105,162 W net=steel0_165 ug=out
-e ~steel0_165/u6 underground-belt 104,162 W net=steel0_165 ug=in
-e ~steel0_165/u7 underground-belt 99,162 W net=steel0_165 ug=out
-e ~steel0_165/u8 underground-belt 98,162 W net=steel0_165 ug=in
-e ~steel0_165/u9 underground-belt 93,162 W net=steel0_165 ug=out
+e ~steel0_165/u0 underground-belt 117,161 net=steel0_165 ug=in
+e ~steel0_165/u1 underground-belt 117,157 net=steel0_165 ug=out
+e ~steel0_165/u2 underground-belt 116,156 W net=steel0_165 ug=in
+e ~steel0_165/u3 underground-belt 111,156 W net=steel0_165 ug=out
+e ~steel0_165/u4 underground-belt 110,157 S net=steel0_165 ug=in
+e ~steel0_165/u5 underground-belt 110,160 S net=steel0_165 ug=out
+e ~steel0_165/u6 underground-belt 110,162 W net=steel0_165 ug=in
+e ~steel0_165/u7 underground-belt 105,162 W net=steel0_165 ug=out
+e ~steel0_165/u8 underground-belt 104,162 W net=steel0_165 ug=in
+e ~steel0_165/u9 underground-belt 99,162 W net=steel0_165 ug=out
+e ~steel0_165/u10 underground-belt 98,162 W net=steel0_165 ug=in
+e ~steel0_165/u11 underground-belt 93,162 W net=steel0_165 ug=out

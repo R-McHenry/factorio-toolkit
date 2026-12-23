@@ -915,9 +915,15 @@ e stone0_238/21/b/b transport-belt 125,259 S
 e stone_237t/s/1 splitter 124,236 S input_priority=left output_priority=right
 e stone_237t/s/2 transport-belt 125,237 S
 e stone_237t/s/stub transport-belt 124,237 W
-e ~blue0_on259/b0 transport-belt 134,247 S net=blue0_on259
-e ~blue0_on259/u0 underground-belt 140,247 W net=blue0_on259 ug=in
-e ~blue0_on259/u1 underground-belt 135,247 W net=blue0_on259 ug=out
+e ~blue0_on259/b0 transport-belt 140,247 W net=blue0_on259
+e ~blue0_on259/b1 transport-belt 139,247 net=blue0_on259
+e ~blue0_on259/b2 transport-belt 139,246 W net=blue0_on259
+e ~blue0_on259/b3 transport-belt 132,246 S net=blue0_on259
+e ~blue0_on259/b4 transport-belt 132,247 E net=blue0_on259
+e ~blue0_on259/b5 transport-belt 133,247 E net=blue0_on259
+e ~blue0_on259/b6 transport-belt 134,247 S net=blue0_on259
+e ~blue0_on259/u0 underground-belt 138,246 W net=blue0_on259 ug=in
+e ~blue0_on259/u1 underground-belt 133,246 W net=blue0_on259 ug=out
 e ~brick0_246/u0 underground-belt 126,245 W net=brick0_246 ug=in
 e ~brick0_246/u1 underground-belt 121,245 W net=brick0_246 ug=out
 e ~brick0_246/u2 underground-belt 120,245 W net=brick0_246 ug=in

@@ -7,7 +7,7 @@ import os, subprocess, sys
 
 ORDER = ["plant", "starter", "chain", "iron1", "stone1", "bank", "beltry", "copper1", "coal1", "fe1", "cu1", "spine", "kiosk", "circuits",
          "mall", "stoneworks", "steel", "radar", "labs", "redgreen", "plant2", "spent", "fe2", "fe3", "cu2", "pipes", "oil", "concrete", "oretap", "strip", "red", "ports", "blue", "military",
-         "robots", "blues", "wells", "red2", "wares", "mains", "purple", "yellow", "mall2", "stores", "packs", "corner", "silo", "marks", "mall3", "iron2", "fe4", "copper2", "coal2",
+         "robots", "blues", "wells", "corner", "red2", "wares", "mains", "purple", "yellow", "mall2", "stores", "packs", "silo", "floors", "marks", "mall3", "iron2", "fe4", "copper2", "cu3", "steelworks", "coal2", "iron3",
          "road", "uranium", "nuclear", "guard", "pickets", "lantern", "swallow"]
 ELSEWHERE = ["mines", "vulcanus", "fulgora", "gleba", "aquilo", "albatross", "modules", "beacons", "cargo"]       # not on Nauvis, or read off what the others wrote
 SCRIPT = dict.fromkeys(("fe1", "fe2", "fe3", "cu1", "cu2"), "columns")      # a script that makes several

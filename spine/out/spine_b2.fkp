@@ -623,9 +623,13 @@ e ~plastic0_173/u4 underground-belt 130,172 E net=plastic0_173 ug=in
 e ~plastic0_173/u5 underground-belt 135,172 E net=plastic0_173 ug=out
 e ~plastic0_173/u6 underground-belt 136,172 E net=plastic0_173 ug=in
 e ~plastic0_173/u7 underground-belt 140,172 E net=plastic0_173 ug=out
-e ~red0_on187/b0 transport-belt 140,186 W net=red0_on187
-e ~red0_on187/b1 transport-belt 139,186 W net=red0_on187
-e ~red0_on187/b2 transport-belt 132,186 W net=red0_on187
-e ~red0_on187/b3 transport-belt 131,186 S net=red0_on187
-e ~red0_on187/u0 underground-belt 138,186 W net=red0_on187 ug=in
-e ~red0_on187/u1 underground-belt 133,186 W net=red0_on187 ug=out
+e ~red0_on187/b0 transport-belt 140,186 S net=red0_on187
+e ~red0_on187/b1 transport-belt 140,187 W net=red0_on187
+e ~red0_on187/b2 transport-belt 129,187 net=red0_on187
+e ~red0_on187/b3 transport-belt 129,186 E net=red0_on187
+e ~red0_on187/b4 transport-belt 130,186 E net=red0_on187
+e ~red0_on187/b5 transport-belt 131,186 S net=red0_on187
+e ~red0_on187/u0 underground-belt 139,187 W net=red0_on187 ug=in
+e ~red0_on187/u1 underground-belt 136,187 W net=red0_on187 ug=out
+e ~red0_on187/u2 underground-belt 135,187 W net=red0_on187 ug=in
+e ~red0_on187/u3 underground-belt 130,187 W net=red0_on187 ug=out

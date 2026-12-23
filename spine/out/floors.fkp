@@ -1,0 +1,99 @@
+fkp 3 floors
+inst row module origin 199,273 rot 0 box 0,-6,10,6
+inst row/c1 module origin 204,270 rot 0 box -1,-1,1,1
+inst row/c1/m literal origin 204,270 rot 0
+inst row/c2 module origin 204,276 rot 0 box -1,-1,1,1
+inst row/c2/m literal origin 204,276 rot 0
+inst row/f1 module origin 200,270 rot 0 box -1,-1,1,1
+inst row/f1/m literal origin 200,270 rot 0
+inst row/f2 module origin 208,270 rot 0 box -1,-1,1,1
+inst row/f2/m literal origin 208,270 rot 0
+inst row/f3 module origin 200,276 rot 0 box -1,-1,1,1
+inst row/f3/m literal origin 200,276 rot 0
+inst row/f4 module origin 208,276 rot 0 box -1,-1,1,1
+inst row/f4/m literal origin 208,276 rot 0
+inst row/l literal origin 199,273 rot 0
+net cu
+net row/c1
+net row/c2
+net row/cu
+net row/st
+net st
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +stands/p205_266
+w 0 copper +power/p1 +power/p2
+w 0 copper +stands/p188_263 +stands/p188_270
+w 0 copper +stands/p188_270 +stands/p188_279
+w 0 copper +stands/p188_270 +stands/p194_269
+w 0 copper +stands/p188_279 +stands/p190_279
+w 0 copper +stands/p194_269 +stands/p197_266
+w 0 copper +stands/p197_266 +stands/p202_263
+w 0 copper +stands/p202_263 +stands/p205_266
+w 0 copper +stands/p205_266 +stands/p213_266
+w 0 copper +stands/p212_262 +stands/p213_266
+w 0 copper +stands/p212_262 +stands/p216_283
+w 0 copper +stands/p213_266 +stands/p221_266
+e +power/p0 medium-electric-pole 203,272 power=0
+e +power/p1 medium-electric-pole 202,275 power=0
+e +power/p2 medium-electric-pole 206,275 power=0
+e +stands/p188_263 medium-electric-pole 188,263
+e +stands/p188_270 medium-electric-pole 188,270
+e +stands/p188_279 medium-electric-pole 188,279
+e +stands/p190_279 medium-electric-pole 190,279
+e +stands/p194_269 medium-electric-pole 194,269
+e +stands/p197_266 medium-electric-pole 197,266
+e +stands/p202_263 medium-electric-pole 202,263
+e +stands/p205_266 medium-electric-pole 205,266
+e +stands/p212_262 big-electric-pole 212,262
+e +stands/p213_266 medium-electric-pole 213,266
+e +stands/p216_283 big-electric-pole 216,283
+e +stands/p221_266 medium-electric-pole 221,266
+e row/c1/m/m assembling-machine-2 204,270 recipe=copper-cable
+e row/c2/m/m assembling-machine-2 204,276 recipe=copper-cable
+e row/f1/m/m assembling-machine-2 200,270 recipe=space-platform-foundation
+e row/f2/m/m assembling-machine-2 208,270 recipe=space-platform-foundation
+e row/f3/m/m assembling-machine-2 200,276 recipe=space-platform-foundation
+e row/f4/m/m assembling-machine-2 208,276 recipe=space-platform-foundation
+e row/l/1 transport-belt 199,273 W
+e row/l/2 transport-belt 200,273 W
+e row/l/3 transport-belt 201,273 W
+e row/l/4 transport-belt 202,273 W
+e row/l/5 transport-belt 203,273 W
+e row/l/6 transport-belt 204,273 W
+e row/l/7 transport-belt 205,273 W
+e row/l/8 transport-belt 206,273 W
+e row/l/9 transport-belt 207,273 W
+e row/l/10 transport-belt 208,273 W
+e row/l/11 transport-belt 209,273 W
+e row/l/12 fast-inserter 200,272 S
+e row/l/13 fast-inserter 204,272 S
+e row/l/14 fast-inserter 208,272 S
+e row/l/15 fast-inserter 200,274
+e row/l/16 fast-inserter 204,274
+e row/l/17 fast-inserter 208,274
+e row/l/18 fast-inserter 202,270 E
+e row/l/19 fast-inserter 206,270 W
+e row/l/20 fast-inserter 202,276 E
+e row/l/21 fast-inserter 206,276 W
+e row/l/23 passive-provider-chest 200,267
+e row/l/25 passive-provider-chest 208,267
+e row/l/27 passive-provider-chest 200,279
+e row/l/29 passive-provider-chest 208,279
+e row/l/o1 inserter 200,268 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e row/l/o2 inserter 208,268 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e row/l/o3 inserter 200,278 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e row/l/o4 inserter 208,278 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e ~st|cu/b0 transport-belt 211,267 S net=st|cu
+e ~st|cu/b1 transport-belt 211,268 S net=st|cu
+e ~st|cu/b2 transport-belt 211,269 S net=st|cu
+e ~st|cu/b3 transport-belt 211,270 S net=st|cu
+e ~st|cu/b4 transport-belt 211,271 S net=st|cu
+e ~st|cu/b5 transport-belt 211,272 S net=st|cu
+e ~st|cu/b6 transport-belt 211,273 W net=st|cu
+e ~st|cu/b7 transport-belt 210,273 W net=st|cu
+e ~st|cu/lb0 transport-belt 212,266 S net=st
+e ~st|cu/lb1 transport-belt 212,267 W net=st
+e ~st|cu/rb0 transport-belt 210,266 S net=cu
+e ~st|cu/rb1 transport-belt 210,267 E net=cu

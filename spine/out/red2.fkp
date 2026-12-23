@@ -1,5 +1,4 @@
 fkp 3 red2
-inst cut literal origin 143,166 rot 0
 inst k1 module origin 176,171 rot 0 box -1,-1,1,1
 inst k1/m literal origin 176,171 rot 0
 inst k2 module origin 180,171 rot 0 box -1,-1,1,1
@@ -178,44 +177,23 @@ w 0 copper +power/p0 +power/p8
 w 0 copper +power/p1 +power/p2
 w 0 copper +power/p1 +power/p5
 w 0 copper +power/p4 +power/p6
-w 0 copper +power/p4 +power/p13
+w 0 copper +power/p4 +power/p12
 w 0 copper +power/p5 +power/p10
 w 0 copper +power/p6 +power/p11
-w 0 copper +power/p7 +power/p12
+w 0 copper +power/p7 +power/p13
+w 0 copper +power/p7 +stands/p181_175
 w 0 copper +power/p8 +stands/p187_172
 w 0 copper +power/p9 +stands/p187_172
-w 0 copper +power/p12 +stands/p181_175
-w 0 copper +power/p13 +stands/p187_179
-w 0 copper +power/p14 +stands/p187_172
+w 0 copper +power/p12 +stands/p187_179
+w 0 copper +power/p14 +stands/p181_175
 w 0 copper +power/p15 +power/p16
 w 0 copper +power/p15 +stands/p163_154
-w 0 copper +power/p16 +power/p17
-w 0 copper +power/p17 +stands/p139_154
-w 0 copper +power/p18 +power/p19
-w 0 copper +power/p18 +stands/p194_154
-w 0 copper +power/p19 +stands/p187_158
-w 0 copper +stands/p139_154 +stands/p139_161
-w 0 copper +stands/p139_161 +stands/p139_168
-w 0 copper +stands/p139_168 +stands/p139_175
-w 0 copper +stands/p139_168 +stands/p146_168
-w 0 copper +stands/p139_175 +stands/p139_182
-w 0 copper +stands/p139_182 +stands/p139_189
-w 0 copper +stands/p139_189 +stands/p139_196
-w 0 copper +stands/p139_189 +stands/p143_188
-w 0 copper +stands/p139_196 +stands/p143_197
-w 0 copper +stands/p143_188 +stands/p147_194
-w 0 copper +stands/p146_168 +stands/p152_171
-w 0 copper +stands/p150_174 +stands/p152_171
-w 0 copper +stands/p150_174 +stands/p152_177
-w 0 copper +stands/p152_171 +stands/p156_169
-w 0 copper +stands/p152_177 +stands/p156_179
-w 0 copper +stands/p156_169 +stands/p162_169
-w 0 copper +stands/p156_179 +stands/p158_175
-w 0 copper +stands/p156_179 +stands/p162_179
-w 0 copper +stands/p156_195 +stands/p158_188
-w 0 copper +stands/p156_195 +stands/p162_195
-w 0 copper +stands/p158_175 +stands/p163_175
-w 0 copper +stands/p158_188 +stands/p163_183
+w 0 copper +power/p16 +stands/p162_169
+w 0 copper +power/p17 +power/p18
+w 0 copper +power/p17 +stands/p194_154
+w 0 copper +power/p18 +stands/p187_158
+w 0 copper +power/p19 +stands/p162_195
+w 0 copper +power/p19 +stands/p163_183
 w 0 copper +stands/p162_169 +stands/p168_169
 w 0 copper +stands/p162_179 +stands/p163_175
 w 0 copper +stands/p162_179 +stands/p163_183
@@ -248,38 +226,19 @@ e +power/p3 medium-electric-pole 196,166 power=0
 e +power/p4 medium-electric-pole 196,182 power=0
 e +power/p5 medium-electric-pole 203,166 power=0
 e +power/p6 medium-electric-pole 203,182 power=0
-e +power/p7 medium-electric-pole 178,172 power=0
+e +power/p7 medium-electric-pole 180,173 power=0
 e +power/p8 medium-electric-pole 191,173 power=0
 e +power/p9 medium-electric-pole 189,169 power=0
 e +power/p10 medium-electric-pole 208,166 power=0
 e +power/p11 medium-electric-pole 208,182 power=0
-e +power/p12 medium-electric-pole 178,176 power=0
-e +power/p13 medium-electric-pole 192,179 power=0
-e +power/p14 medium-electric-pole 185,172 power=0
-e +power/p15 medium-electric-pole 158,151 power=0
-e +power/p16 medium-electric-pole 150,150 power=0
-e +power/p17 medium-electric-pole 142,148 power=0
-e +power/p18 medium-electric-pole 188,150 power=0
-e +power/p19 medium-electric-pole 185,151 power=0
-e +stands/p139_154 small-electric-pole 139,154
-e +stands/p139_161 small-electric-pole 139,161
-e +stands/p139_168 small-electric-pole 139,168
-e +stands/p139_175 small-electric-pole 139,175
-e +stands/p139_182 small-electric-pole 139,182
-e +stands/p139_189 small-electric-pole 139,189
-e +stands/p139_196 small-electric-pole 139,196
-e +stands/p143_188 small-electric-pole 143,188
-e +stands/p143_197 medium-electric-pole 143,197
-e +stands/p146_168 small-electric-pole 146,168
-e +stands/p147_194 small-electric-pole 147,194
-e +stands/p150_174 small-electric-pole 150,174
-e +stands/p152_171 small-electric-pole 152,171
-e +stands/p152_177 small-electric-pole 152,177
-e +stands/p156_169 small-electric-pole 156,169
-e +stands/p156_179 small-electric-pole 156,179
-e +stands/p156_195 small-electric-pole 156,195
-e +stands/p158_175 small-electric-pole 158,175
-e +stands/p158_188 small-electric-pole 158,188
+e +power/p12 medium-electric-pole 192,179 power=0
+e +power/p13 medium-electric-pole 180,169 power=0
+e +power/p14 medium-electric-pole 180,179 power=0
+e +power/p15 medium-electric-pole 159,160 power=0
+e +power/p16 medium-electric-pole 158,163 power=0
+e +power/p17 medium-electric-pole 190,151 power=0
+e +power/p18 medium-electric-pole 185,151 power=0
+e +power/p19 medium-electric-pole 159,189 power=0
 e +stands/p162_169 small-electric-pole 162,169
 e +stands/p162_179 small-electric-pole 162,179
 e +stands/p162_195 small-electric-pole 162,195
@@ -502,16 +461,18 @@ e ~cn/b1 transport-belt 174,168 E net=cn
 e ~cn/b2 transport-belt 175,168 E net=cn
 e ~cn/b3 transport-belt 176,168 E net=cn
 e ~cn/b4 transport-belt 177,168 E net=cn
-e ~cn/b5 transport-belt 184,168 E net=cn
-e ~cn/b6 transport-belt 185,168 E net=cn
-e ~cn/b7 transport-belt 186,168 E net=cn
-e ~cn/b8 transport-belt 187,168 E net=cn
-e ~cn/b9 transport-belt 183,170 net=cn
-e ~cn/b10 transport-belt 183,169 net=cn
-e ~cn/i0 fast-inserter 176,169 S net=cn
-e ~cn/i1 fast-inserter 182,170 W net=cn
-e ~cn/u0 underground-belt 178,168 E net=cn ug=in
-e ~cn/u1 underground-belt 183,168 E net=cn ug=out
+e ~cn/b5 transport-belt 178,168 E net=cn
+e ~cn/b6 transport-belt 179,168 E net=cn
+e ~cn/b7 transport-belt 180,168 E net=cn
+e ~cn/b8 transport-belt 181,168 E net=cn
+e ~cn/b9 transport-belt 182,168 E net=cn
+e ~cn/b10 transport-belt 183,168 E net=cn
+e ~cn/b11 transport-belt 184,168 E net=cn
+e ~cn/b12 transport-belt 185,168 E net=cn
+e ~cn/b13 transport-belt 186,168 E net=cn
+e ~cn/b14 transport-belt 187,168 E net=cn
+e ~cn/i0 fast-inserter 177,169 S net=cn
+e ~cn/i1 fast-inserter 181,169 S net=cn
 e ~cs/b0 transport-belt 173,180 E net=cs
 e ~cs/b1 transport-belt 174,180 E net=cs
 e ~cs/b2 transport-belt 175,180 E net=cs
@@ -527,68 +488,68 @@ e ~cs/b11 transport-belt 184,180 E net=cs
 e ~cs/b12 transport-belt 185,180 E net=cs
 e ~cs/b13 transport-belt 186,180 E net=cs
 e ~cs/b14 transport-belt 187,180 E net=cs
-e ~cs/i0 fast-inserter 175,179 net=cs
-e ~cs/i1 fast-inserter 179,179 net=cs
-e ~cu/b0 transport-belt 144,165 E net=cu
-e ~cu/b1 transport-belt 145,165 E net=cu
-e ~cu/b2 transport-belt 146,165 E net=cu
-e ~cu/b3 transport-belt 147,165 E net=cu
-e ~cu/b4 transport-belt 148,165 E net=cu
-e ~cu/b5 transport-belt 149,165 E net=cu
-e ~cu/b6 transport-belt 150,165 E net=cu
-e ~cu/b7 transport-belt 151,165 E net=cu
-e ~cu/b8 transport-belt 152,165 E net=cu
-e ~cu/b9 transport-belt 153,165 E net=cu
-e ~cu/b10 transport-belt 154,165 E net=cu
-e ~cu/b11 transport-belt 155,165 E net=cu
-e ~cu/b12 transport-belt 156,165 E net=cu
-e ~cu/b13 transport-belt 157,165 E net=cu
-e ~cu/b14 transport-belt 158,165 E net=cu
-e ~cu/b15 transport-belt 159,165 E net=cu
-e ~cu/b16 transport-belt 160,165 E net=cu
-e ~cu/b17 transport-belt 161,165 E net=cu
-e ~cu/b18 transport-belt 162,165 E net=cu
-e ~cu/b19 transport-belt 163,165 E net=cu
-e ~cu/b20 transport-belt 164,165 E net=cu
-e ~cu/b21 transport-belt 165,165 E net=cu
-e ~cu/b22 transport-belt 166,165 E net=cu
-e ~cu/b23 transport-belt 167,165 E net=cu
-e ~cu/b24 transport-belt 168,165 E net=cu
-e ~cu/b25 transport-belt 169,165 E net=cu
-e ~cu/b26 transport-belt 170,165 E net=cu
-e ~cu/b27 transport-belt 171,165 E net=cu
-e ~cu/b28 transport-belt 172,165 E net=cu
-e ~cu/b29 transport-belt 173,165 E net=cu
-e ~cu/b30 transport-belt 174,165 E net=cu
-e ~cu/b31 transport-belt 175,165 S net=cu
-e ~cu/b32 transport-belt 175,166 S net=cu
-e ~cu/b33 transport-belt 175,167 E net=cu
-e ~cu/b34 transport-belt 176,167 E net=cu
-e ~cu/b35 transport-belt 177,167 E net=cu
-e ~cu/b36 transport-belt 178,167 E net=cu
-e ~cu/b37 transport-belt 179,167 S net=cu
-e ~cu/b38 transport-belt 179,174 W net=cu
-e ~cu/b39 transport-belt 178,174 W net=cu
-e ~cu/b40 transport-belt 177,174 W net=cu
-e ~cu/i0 long-handed-inserter 175,169 net=cu
-e ~cu/i1 long-handed-inserter 179,169 net=cu
-e ~cu/i2 long-handed-inserter 179,175 net=cu
-e ~cu/i3 fast-inserter 177,175 net=cu
-e ~cu/u0 underground-belt 179,168 S net=cu ug=in
-e ~cu/u1 underground-belt 179,173 S net=cu ug=out
-e ~pn|gn/b0 transport-belt 173,167 net=pn|gn
-e ~pn|gn/b1 transport-belt 173,166 E net=pn|gn
-e ~pn|gn/b2 transport-belt 180,166 E net=pn|gn
-e ~pn|gn/b3 transport-belt 181,166 E net=pn|gn
-e ~pn|gn/b4 transport-belt 182,166 E net=pn|gn
-e ~pn|gn/b5 transport-belt 183,166 E net=pn|gn
-e ~pn|gn/b6 transport-belt 184,166 E net=pn|gn
-e ~pn|gn/b7 transport-belt 185,166 E net=pn|gn
-e ~pn|gn/b8 transport-belt 186,166 E net=pn|gn
-e ~pn|gn/b9 transport-belt 187,166 S net=pn|gn
+e ~cs/i0 fast-inserter 177,179 net=cs
+e ~cs/i1 fast-inserter 181,179 net=cs
+e ~cu/b0 transport-belt 214,165 W net=cu
+e ~cu/b1 transport-belt 213,165 W net=cu
+e ~cu/b2 transport-belt 212,165 W net=cu
+e ~cu/b3 transport-belt 211,165 W net=cu
+e ~cu/b4 transport-belt 210,165 W net=cu
+e ~cu/b5 transport-belt 209,165 W net=cu
+e ~cu/b6 transport-belt 208,165 W net=cu
+e ~cu/b7 transport-belt 207,165 W net=cu
+e ~cu/b8 transport-belt 206,165 W net=cu
+e ~cu/b9 transport-belt 205,165 W net=cu
+e ~cu/b10 transport-belt 204,165 W net=cu
+e ~cu/b11 transport-belt 203,165 W net=cu
+e ~cu/b12 transport-belt 202,165 W net=cu
+e ~cu/b13 transport-belt 201,165 W net=cu
+e ~cu/b14 transport-belt 200,165 W net=cu
+e ~cu/b15 transport-belt 199,165 W net=cu
+e ~cu/b16 transport-belt 198,165 W net=cu
+e ~cu/b17 transport-belt 197,165 W net=cu
+e ~cu/b18 transport-belt 196,165 W net=cu
+e ~cu/b19 transport-belt 195,165 W net=cu
+e ~cu/b20 transport-belt 194,165 W net=cu
+e ~cu/b21 transport-belt 193,165 W net=cu
+e ~cu/b22 transport-belt 192,165 W net=cu
+e ~cu/b23 transport-belt 191,165 W net=cu
+e ~cu/b24 transport-belt 184,165 S net=cu
+e ~cu/b25 transport-belt 184,178 S net=cu
+e ~cu/b26 transport-belt 184,179 W net=cu
+e ~cu/b27 transport-belt 178,179 net=cu
+e ~cu/b28 transport-belt 178,178 net=cu
+e ~cu/b29 transport-belt 178,177 net=cu
+e ~cu/b30 transport-belt 178,176 net=cu
+e ~cu/b31 transport-belt 178,175 W net=cu
+e ~cu/b32 transport-belt 177,175 net=cu
+e ~cu/b33 transport-belt 177,174 W net=cu
+e ~cu/b34 transport-belt 176,174 W net=cu
+e ~cu/i0 long-handed-inserter 182,171 E net=cu
+e ~cu/i1 long-handed-inserter 182,177 E net=cu
+e ~cu/i2 long-handed-inserter 177,173 S net=cu
+e ~cu/i3 fast-inserter 176,175 net=cu
+e ~cu/u0 underground-belt 190,165 W net=cu ug=in
+e ~cu/u1 underground-belt 185,165 W net=cu ug=out
+e ~cu/u2 underground-belt 184,166 S net=cu ug=in
+e ~cu/u3 underground-belt 184,171 S net=cu ug=out
+e ~cu/u4 underground-belt 184,172 S net=cu ug=in
+e ~cu/u5 underground-belt 184,177 S net=cu ug=out
+e ~cu/u6 underground-belt 183,179 W net=cu ug=in
+e ~cu/u7 underground-belt 179,179 W net=cu ug=out
+e ~pn|gn/b0 transport-belt 173,167 E net=pn|gn
+e ~pn|gn/b1 transport-belt 174,167 E net=pn|gn
+e ~pn|gn/b2 transport-belt 175,167 E net=pn|gn
+e ~pn|gn/b3 transport-belt 176,167 E net=pn|gn
+e ~pn|gn/b4 transport-belt 177,167 E net=pn|gn
+e ~pn|gn/b5 transport-belt 178,167 E net=pn|gn
+e ~pn|gn/b6 transport-belt 179,167 E net=pn|gn
+e ~pn|gn/b7 transport-belt 180,167 E net=pn|gn
+e ~pn|gn/b8 transport-belt 181,167 E net=pn|gn
+e ~pn|gn/b9 transport-belt 186,167 E net=pn|gn
 e ~pn|gn/b10 transport-belt 187,167 E net=pn|gn
-e ~pn|gn/u0 underground-belt 174,166 E net=pn|gn ug=in
-e ~pn|gn/u1 underground-belt 179,166 E net=pn|gn ug=out
+e ~pn|gn/u0 underground-belt 182,167 E net=pn|gn ug=in
+e ~pn|gn/u1 underground-belt 185,167 E net=pn|gn ug=out
 e ~ps|gs/b0 transport-belt 173,181 E net=ps|gs
 e ~ps|gs/b1 transport-belt 174,181 E net=ps|gs
 e ~ps|gs/b2 transport-belt 175,181 E net=ps|gs
@@ -605,9 +566,9 @@ e ~ps|gs/b12 transport-belt 185,181 E net=ps|gs
 e ~ps|gs/b13 transport-belt 186,181 E net=ps|gs
 e ~ps|gs/b14 transport-belt 187,181 E net=ps|gs
 e ~rc/b0 transport-belt 187,174 W net=rc
-e ~rc/b1 transport-belt 174,174 W net=rc
-e ~rc/b2 transport-belt 173,174 W net=rc
+e ~rc/b1 transport-belt 180,174 W net=rc
+e ~rc/b2 transport-belt 179,174 W net=rc
 e ~rc/u0 underground-belt 186,174 W net=rc ug=in
 e ~rc/u1 underground-belt 181,174 W net=rc ug=out
-e ~rc/u2 underground-belt 180,174 W net=rc ug=in
-e ~rc/u3 underground-belt 175,174 W net=rc ug=out
+e ~rc/u2 underground-belt 178,174 W net=rc ug=in
+e ~rc/u3 underground-belt 173,174 W net=rc ug=out

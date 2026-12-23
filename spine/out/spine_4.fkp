@@ -1780,10 +1780,14 @@ e ~copper0_219/u0 underground-belt 104,218 W net=copper0_219 ug=in
 e ~copper0_219/u1 underground-belt 99,218 W net=copper0_219 ug=out
 e ~copper0_219/u2 underground-belt 98,218 W net=copper0_219 ug=in
 e ~copper0_219/u3 underground-belt 93,218 W net=copper0_219 ug=out
-e ~frame0_on235/b0 transport-belt 140,229 W net=frame0_on235
-e ~frame0_on235/b1 transport-belt 139,229 W net=frame0_on235
-e ~frame0_on235/b2 transport-belt 138,229 W net=frame0_on235
-e ~frame0_on235/b3 transport-belt 137,229 S net=frame0_on235
+e ~frame0_on235/b0 transport-belt 140,229 net=frame0_on235
+e ~frame0_on235/b1 transport-belt 140,228 W net=frame0_on235
+e ~frame0_on235/b2 transport-belt 135,228 S net=frame0_on235
+e ~frame0_on235/b3 transport-belt 135,229 E net=frame0_on235
+e ~frame0_on235/b4 transport-belt 136,229 E net=frame0_on235
+e ~frame0_on235/b5 transport-belt 137,229 S net=frame0_on235
+e ~frame0_on235/u0 underground-belt 139,228 W net=frame0_on235 ug=in
+e ~frame0_on235/u1 underground-belt 136,228 W net=frame0_on235 ug=out
 e ~iron0_223/p1.u0 underground-belt 105,222 E net=iron0_223 ug=in
 e ~iron0_223/p1.u1 underground-belt 110,222 E net=iron0_223 ug=out
 e ~iron0_223/p1.u2 underground-belt 111,222 E net=iron0_223 ug=in

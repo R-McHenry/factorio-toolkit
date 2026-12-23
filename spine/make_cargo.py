@@ -89,8 +89,7 @@ def makers():
     from make_all import ORDER
     got = {"wood", "coal", "stone", "iron-ore", "copper-ore", "iron-plate", "copper-plate", "steel-plate", "stone-brick", "uranium-ore"}
     for f in ORDER:
-        p = os.path.join(OUT, f + ".fkp")
-        if os.path.exists(p):
+        for p in files(f):
             got |= {dict(e.attrs).get("recipe") for e in read_layout(p).entities.values()}
     return got
 

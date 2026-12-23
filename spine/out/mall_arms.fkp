@@ -7,6 +7,10 @@ inst n10 module origin 75,147 rot 0 box -1,-5,1,-1
 inst n10/a module origin 75,144 rot 0 box -1,-1,1,1
 inst n10/a/m literal origin 75,144 rot 0
 inst n10/l literal origin 75,147 rot 0
+inst n13 module origin 84,147 rot 0 box -1,-5,1,-1
+inst n13/a module origin 84,144 rot 0 box -1,-1,1,1
+inst n13/a/m literal origin 84,144 rot 0
+inst n13/l literal origin 84,147 rot 0
 inst s1 module origin 48,153 rot 2 box -1,-5,1,-1
 inst s1/a module origin 48,156 rot 2 box -1,-1,1,1
 inst s1/a/m literal origin 48,156 rot 2
@@ -23,6 +27,10 @@ e n10/a/m/m assembling-machine-1 75,144 recipe=gun-turret
 e n10/l/in1 inserter 74,146 S
 e n10/l/in2 inserter 76,146 S
 e n10/l/out inserter 75,142 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"gun-turret","type":"item"}}'
+e n13/a/m/m assembling-machine-1 84,144 recipe=stone-furnace
+e n13/l/in1 inserter 83,146 S
+e n13/l/in2 inserter 85,146 S
+e n13/l/out inserter 84,142 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"stone-furnace","type":"item"}}'
 e s1/a/m/m assembling-machine-1 48,156 S recipe=assembling-machine-2
 e s1/l/in1 inserter 49,154
 e s1/l/in2 inserter 47,154

@@ -35,5 +35,5 @@ e +stands/p109_32 small-electric-pole 109,32
 e +stands/p112_40 medium-electric-pole 112,40
 e +stands/p115_32 small-electric-pole 115,32
 e +stands/p116_49 small-electric-pole 116,49
-e l/1 inserter 106,37 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":100}'
-e l/2 passive-provider-chest 107,37
+e l/1 inserter 106,39 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":100}'
+e l/2 passive-provider-chest 107,39

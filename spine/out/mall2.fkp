@@ -423,10 +423,10 @@ e n10/a/m/m assembling-machine-2 75,264 recipe=heat-pipe
 e n10/l/in1 fast-inserter 74,266 S
 e n10/l/in2 fast-inserter 76,266 S
 e n10/l/out fast-inserter 75,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"heat-pipe","type":"item"}}'
-e n11/a/m/m assembling-machine-2 78,264 recipe=nuclear-reactor
+e n11/a/m/m assembling-machine-2 78,264 recipe=passive-provider-chest
 e n11/l/in1 fast-inserter 77,266 S
 e n11/l/in2 fast-inserter 79,266 S
-e n11/l/out fast-inserter 78,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"nuclear-reactor","type":"item"}}'
+e n11/l/out fast-inserter 78,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
 e n12/a/m/m assembling-machine-2 81,264 recipe=centrifuge
 e n12/l/in1 fast-inserter 80,266 S
 e n12/l/in2 fast-inserter 82,266 S
@@ -471,10 +471,10 @@ e s8/a/m/m assembling-machine-2 69,276 S recipe=cargo-bay
 e s8/l/in1 fast-inserter 70,274
 e s8/l/in2 fast-inserter 68,274
 e s8/l/out fast-inserter 69,278 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
-e s9/a/m/m assembling-machine-2 72,276 S recipe=passive-provider-chest
+e s9/a/m/m assembling-machine-2 72,276 S recipe=nuclear-reactor
 e s9/l/in1 fast-inserter 73,274
 e s9/l/in2 fast-inserter 71,274
-e s9/l/out fast-inserter 72,278 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+e s9/l/out fast-inserter 72,278 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"nuclear-reactor","type":"item"}}'
 e shelfn/l/1 transport-belt 47,261 E
 e shelfn/l/2 transport-belt 48,261 E
 e shelfn/l/3 transport-belt 49,261 E

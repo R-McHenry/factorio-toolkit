@@ -38,7 +38,9 @@ sulfur0_207 = Stack<cell=Lane, item=sulfur, n=2> @(137, 207, rot 1)
 red0_188 = Stack<cell=Lane, item=advanced-circuit, n=12> @(131, 188, rot 1)
 red_201t = Tap1E<item=advanced-circuit> @(131, 200)
 red0_202 = Stack<cell=Lane, item=advanced-circuit, n=10> @(131, 202, rot 1)
-steel0_188 = Stack<cell=Lane, item=steel-plate, n=10> @(119, 188, rot 1)
+steel0_188 = Stack<cell=Lane, item=steel-plate, n=2> @(119, 188, rot 1)
+steel_190t = Load1E<item=steel-plate> @(119, 190)
+steel0_192 = Stack<cell=Lane, item=steel-plate, n=6> @(119, 192, rot 1)
 steel_199t = Tap1E<item=steel-plate> @(119, 198)
 steel0_200 = Stack<cell=Lane, item=steel-plate, n=12> @(119, 200, rot 1)
 coal0_188 = Stack<cell=Lane, item=coal, n=24> @(122, 188, rot 1)
@@ -56,14 +58,14 @@ port iron1_at188: in iron-plate @(101, 188, n) rate=6.75/s
 port iron2_at188: in iron-plate @(102, 188, n) rate=6.75/s
 port iron3_at188: in iron-plate @(103, 188, n) rate=6.75/s
 port copper_188: out copper-plate @(93, 188, w) rate=0.9/s
-port copper0_on211: out copper-plate @(106, 211, s) rate=1.33/s
-port copper1_on211: out copper-plate @(107, 211, s) rate=1.33/s
-port copper2_on211: out copper-plate @(108, 211, s) rate=1.33/s
-port copper3_on211: out copper-plate @(109, 211, s) rate=1.33/s
-port copper0_at183: in copper-plate @(106, 183, n) rate=1.55/s
-port copper1_at183: in copper-plate @(107, 183, n) rate=1.55/s
-port copper2_at183: in copper-plate @(108, 183, n) rate=1.55/s
-port copper3_at183: in copper-plate @(109, 183, n) rate=1.55/s
+port copper0_on211: out copper-plate @(106, 211, s) rate=1.24/s
+port copper1_on211: out copper-plate @(107, 211, s) rate=1.24/s
+port copper2_on211: out copper-plate @(108, 211, s) rate=1.24/s
+port copper3_on211: out copper-plate @(109, 211, s) rate=1.24/s
+port copper0_at183: in copper-plate @(106, 183, n) rate=1.46/s
+port copper1_at183: in copper-plate @(107, 183, n) rate=1.46/s
+port copper2_at183: in copper-plate @(108, 183, n) rate=1.46/s
+port copper3_at183: in copper-plate @(109, 183, n) rate=1.46/s
 port circuit_204: out electronic-circuit @(93, 204, w) rate=1.0/s
 port circuit0_on211: out electronic-circuit @(112, 211, s) rate=4.59/s
 port circuit1_on211: out electronic-circuit @(113, 211, s) rate=4.59/s
@@ -77,8 +79,9 @@ port sulfur0_at188: in sulfur @(137, 188, n) rate=0.5/s
 port red_201: out advanced-circuit @(140, 201, e) rate=1.5/s
 port red0_on211: out advanced-circuit @(131, 211, s) rate=0.1/s
 port red0_at188: in advanced-circuit @(131, 188, n) rate=1.5/s
+port steel_190: in steel-plate @(140, 190, e) rate=4.0/s
 port steel_199: out steel-plate @(140, 199, e) rate=1.0/s
-port steel0_on211: out steel-plate @(119, 211, s) rate=0.55/s
+port steel0_on211: out steel-plate @(119, 211, s) rate=4.55/s
 port steel0_at188: in steel-plate @(119, 188, n) rate=1.55/s
 port coal0_on211: out coal @(122, 211, s) rate=1.88/s
 port coal0_at188: in coal @(122, 188, n) rate=1.88/s
@@ -153,7 +156,10 @@ net red_201: red_201t.tap -> red_201
 net red0_202: red_201t.o0 -> red0_202[0].i
 net red0_on211: red0_202[-1].o -> red0_on211
 net red0_at188: red0_at188 -> red0_188[0].i
-net steel_199_0: steel0_188[-1].o -> steel_199t.i0
+net steel_190_0: steel0_188[-1].o -> steel_190t.i0
+net steel_190: steel_190 -> steel_190t.load
+net steel0_192: steel_190t.o0 -> steel0_192[0].i
+net steel_199_0: steel0_192[-1].o -> steel_199t.i0
 net steel_199: steel_199t.tap -> steel_199
 net steel0_200: steel_199t.o0 -> steel0_200[0].i
 net steel0_on211: steel0_200[-1].o -> steel0_on211

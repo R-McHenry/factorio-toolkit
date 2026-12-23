@@ -10,6 +10,7 @@ ROWS = [((-90, -26), (-90, 142)),                                 # west
         ((94, -33), (198, -33)), ((212, -100), (212, -36)),       # north, and up to the far iron's: three came in by that gap
         ((214, -104), (318, -104)), ((318, -100), (318, 0)),      # the far iron
         ((400, -179), (576, -179)), ((578, -177), (578, -74)),    # the far copper
+        ((568, -72), (568, -30)), ((468, -28), (566, -28)),       # the big iron south of it
         ((-88, 146), (-12, 146)), ((-10, 148), (-10, 248)), ((-8, 250), (34, 250)), ((37, 252), (37, 290)),      # the ribs' west and south, from the
         ((36, 294), (222, 294)), ((236, 232), (236, 268)),        # ports that stand with them; the silo's port reaches further
         ((412, 32), (496, 32)), ((412, 136), (500, 136)),         # the uranium and the reactors, the lake on their east

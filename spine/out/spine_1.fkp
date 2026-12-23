@@ -1346,23 +1346,22 @@ e ~circuit0_152/u2 underground-belt 104,151 W net=circuit0_152 ug=in
 e ~circuit0_152/u3 underground-belt 99,151 W net=circuit0_152 ug=out
 e ~circuit0_152/u4 underground-belt 98,151 W net=circuit0_152 ug=in
 e ~circuit0_152/u5 underground-belt 93,151 W net=circuit0_152 ug=out
-e ~coal0_158/b0 transport-belt 142,157 E net=coal0_158
-e ~coal0_158/b1 transport-belt 143,157 E net=coal0_158
-e ~coal0_158/b2 transport-belt 144,157 E net=coal0_158
-e ~coal0_158/b3 transport-belt 145,157 E net=coal0_158
-e ~coal0_158/b4 transport-belt 146,157 E net=coal0_158
-e ~coal0_158/b5 transport-belt 147,157 E net=coal0_158
-e ~coal0_158/b6 transport-belt 148,157 E net=coal0_158
-e ~coal0_158/b7 transport-belt 149,157 E net=coal0_158
-e ~coal0_158/b8 transport-belt 150,157 E net=coal0_158
-e ~coal0_158/b9 transport-belt 151,157 E net=coal0_158
-e ~coal0_158/b10 transport-belt 152,157 E net=coal0_158
+e ~coal0_158/b0 transport-belt 145,157 E net=coal0_158
+e ~coal0_158/b1 transport-belt 146,157 E net=coal0_158
+e ~coal0_158/b2 transport-belt 147,157 E net=coal0_158
+e ~coal0_158/b3 transport-belt 148,157 E net=coal0_158
+e ~coal0_158/b4 transport-belt 149,157 E net=coal0_158
+e ~coal0_158/b5 transport-belt 150,157 E net=coal0_158
+e ~coal0_158/b6 transport-belt 151,157 E net=coal0_158
+e ~coal0_158/b7 transport-belt 152,157 E net=coal0_158
 e ~coal0_158/u0 underground-belt 124,157 E net=coal0_158 ug=in
 e ~coal0_158/u1 underground-belt 129,157 E net=coal0_158 ug=out
 e ~coal0_158/u2 underground-belt 130,157 E net=coal0_158 ug=in
 e ~coal0_158/u3 underground-belt 135,157 E net=coal0_158 ug=out
 e ~coal0_158/u4 underground-belt 136,157 E net=coal0_158 ug=in
-e ~coal0_158/u5 underground-belt 141,157 E net=coal0_158 ug=out
+e ~coal0_158/u5 underground-belt 138,157 E net=coal0_158 ug=out
+e ~coal0_158/u6 underground-belt 139,157 E net=coal0_158 ug=in
+e ~coal0_158/u7 underground-belt 144,157 E net=coal0_158 ug=out
 e ~iron0_151/p1.b0 transport-belt 117,158 E net=iron0_151
 e ~iron0_151/p1.b1 transport-belt 142,158 E net=iron0_151
 e ~iron0_151/p1.b2 transport-belt 143,158 E net=iron0_151
@@ -1400,25 +1399,41 @@ e ~plastic0_on163/b7 transport-belt 145,160 W net=plastic0_on163
 e ~plastic0_on163/b8 transport-belt 144,160 W net=plastic0_on163
 e ~plastic0_on163/b9 transport-belt 143,160 W net=plastic0_on163
 e ~plastic0_on163/b10 transport-belt 142,160 W net=plastic0_on163
-e ~plastic0_on163/b11 transport-belt 117,160 W net=plastic0_on163
-e ~plastic0_on163/b12 transport-belt 116,160 S net=plastic0_on163
-e ~plastic0_on163/u0 underground-belt 141,160 W net=plastic0_on163 ug=in
-e ~plastic0_on163/u1 underground-belt 136,160 W net=plastic0_on163 ug=out
-e ~plastic0_on163/u2 underground-belt 135,160 W net=plastic0_on163 ug=in
-e ~plastic0_on163/u3 underground-belt 130,160 W net=plastic0_on163 ug=out
-e ~plastic0_on163/u4 underground-belt 129,160 W net=plastic0_on163 ug=in
-e ~plastic0_on163/u5 underground-belt 124,160 W net=plastic0_on163 ug=out
-e ~plastic0_on163/u6 underground-belt 123,160 W net=plastic0_on163 ug=in
-e ~plastic0_on163/u7 underground-belt 118,160 W net=plastic0_on163 ug=out
+e ~plastic0_on163/b11 transport-belt 141,160 W net=plastic0_on163
+e ~plastic0_on163/b12 transport-belt 140,160 S net=plastic0_on163
+e ~plastic0_on163/b13 transport-belt 140,161 S net=plastic0_on163
+e ~plastic0_on163/b14 transport-belt 140,162 W net=plastic0_on163
+e ~plastic0_on163/b15 transport-belt 139,162 W net=plastic0_on163
+e ~plastic0_on163/b16 transport-belt 114,162 net=plastic0_on163
+e ~plastic0_on163/b17 transport-belt 114,161 net=plastic0_on163
+e ~plastic0_on163/b18 transport-belt 114,160 E net=plastic0_on163
+e ~plastic0_on163/b19 transport-belt 115,160 E net=plastic0_on163
+e ~plastic0_on163/b20 transport-belt 116,160 S net=plastic0_on163
+e ~plastic0_on163/u0 underground-belt 138,162 W net=plastic0_on163 ug=in
+e ~plastic0_on163/u1 underground-belt 133,162 W net=plastic0_on163 ug=out
+e ~plastic0_on163/u2 underground-belt 132,162 W net=plastic0_on163 ug=in
+e ~plastic0_on163/u3 underground-belt 127,162 W net=plastic0_on163 ug=out
+e ~plastic0_on163/u4 underground-belt 126,162 W net=plastic0_on163 ug=in
+e ~plastic0_on163/u5 underground-belt 121,162 W net=plastic0_on163 ug=out
+e ~plastic0_on163/u6 underground-belt 120,162 W net=plastic0_on163 ug=in
+e ~plastic0_on163/u7 underground-belt 115,162 W net=plastic0_on163 ug=out
 e ~steel0_on159/b0 transport-belt 139,155 W net=steel0_on159
-e ~steel0_on159/b1 transport-belt 120,155 W net=steel0_on159
-e ~steel0_on159/b2 transport-belt 119,155 S net=steel0_on159
+e ~steel0_on159/b1 transport-belt 132,155 net=steel0_on159
+e ~steel0_on159/b2 transport-belt 132,154 net=steel0_on159
+e ~steel0_on159/b3 transport-belt 132,153 net=steel0_on159
+e ~steel0_on159/b4 transport-belt 132,152 E net=steel0_on159
+e ~steel0_on159/b5 transport-belt 133,152 net=steel0_on159
+e ~steel0_on159/b6 transport-belt 133,151 W net=steel0_on159
+e ~steel0_on159/b7 transport-belt 120,151 W net=steel0_on159
+e ~steel0_on159/b8 transport-belt 119,151 S net=steel0_on159
 e ~steel0_on159/u0 underground-belt 138,155 W net=steel0_on159 ug=in
 e ~steel0_on159/u1 underground-belt 133,155 W net=steel0_on159 ug=out
-e ~steel0_on159/u2 underground-belt 132,155 W net=steel0_on159 ug=in
-e ~steel0_on159/u3 underground-belt 127,155 W net=steel0_on159 ug=out
-e ~steel0_on159/u4 underground-belt 126,155 W net=steel0_on159 ug=in
-e ~steel0_on159/u5 underground-belt 121,155 W net=steel0_on159 ug=out
+e ~steel0_on159/u2 underground-belt 132,151 W net=steel0_on159 ug=in
+e ~steel0_on159/u3 underground-belt 127,151 W net=steel0_on159 ug=out
+e ~steel0_on159/u4 underground-belt 126,151 W net=steel0_on159 ug=in
+e ~steel0_on159/u5 underground-belt 121,151 W net=steel0_on159 ug=out
+e ~steel0_on159/u6 underground-belt 119,152 S net=steel0_on159 ug=in
+e ~steel0_on159/u7 underground-belt 119,155 S net=steel0_on159 ug=out
 e ~stone0_at140/u0 underground-belt 123,163 W net=stone0_at140 ug=in
 e ~stone0_at140/u1 underground-belt 118,163 W net=stone0_at140 ug=out
 e ~stone0_at140/u2 underground-belt 117,163 W net=stone0_at140 ug=in
@@ -1444,6 +1459,11 @@ e ~sulfur0_on163/b9 transport-belt 143,159 W net=sulfur0_on163
 e ~sulfur0_on163/b10 transport-belt 142,159 W net=sulfur0_on163
 e ~sulfur0_on163/b11 transport-belt 141,159 W net=sulfur0_on163
 e ~sulfur0_on163/b12 transport-belt 140,159 W net=sulfur0_on163
-e ~sulfur0_on163/b13 transport-belt 139,159 W net=sulfur0_on163
-e ~sulfur0_on163/b14 transport-belt 138,159 W net=sulfur0_on163
-e ~sulfur0_on163/b15 transport-belt 137,159 S net=sulfur0_on163
+e ~sulfur0_on163/b13 transport-belt 139,159 S net=sulfur0_on163
+e ~sulfur0_on163/b14 transport-belt 139,160 W net=sulfur0_on163
+e ~sulfur0_on163/b15 transport-belt 135,160 net=sulfur0_on163
+e ~sulfur0_on163/b16 transport-belt 135,159 E net=sulfur0_on163
+e ~sulfur0_on163/b17 transport-belt 136,159 E net=sulfur0_on163
+e ~sulfur0_on163/b18 transport-belt 137,159 S net=sulfur0_on163
+e ~sulfur0_on163/u0 underground-belt 138,160 W net=sulfur0_on163 ug=in
+e ~sulfur0_on163/u1 underground-belt 136,160 W net=sulfur0_on163 ug=out

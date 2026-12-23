@@ -8,7 +8,7 @@ def keep(item, n):
             f"\"comparator\":\"<\",\"constant\":{n}}}'")
 
 
-ent("oretap", ["inserter 106,37 W" + keep("iron-ore", 100), "passive-provider-chest 107,37"])
+ent("oretap", ["inserter 106,39 W" + keep("iron-ore", 100), "passive-provider-chest 107,39"])
 ent("refined", ["r: assembling-machine-2 150,104 W recipe=refined-concrete",
                 "inserter 150,102 N", "requester-chest 151,101 " + ask({"steel-plate": 20}), "inserter 151,102 N",
                 "assembling-machine-2 154,104 recipe=iron-stick", "inserter 152,104 E",
