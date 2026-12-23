@@ -271,3 +271,7 @@
   three ribs; the far copper, ready to go at seven, came at half past nine and made six times that. The scarce thing is builders' trips; spend them on the bottleneck first.
 - Some techs open by doing, not by packs: uranium processing wants one ore mined. A queue that holds it says nothing and goes round it. What opens by doing goes into the plan as early as its first deed can be done.
 - The power for the next step is part of the step. A field that brings six times the copper brings the machines that eat it, twenty megawatts within the hour.
+- One long pipe can be the life of the whole base. Walk the line from the pump to the turbine and ask of each piece what happens in the ten minutes after it is bitten; a tank inside the fence is the cheapest answer.
+- The machine that makes the thing must not need the thing. A mall whose store is a provider chest cannot make the first provider chest; keep one back for it, by name, from the first hour.
+- On a shared loop the biggest eater wins. A maker that wants five hundred of a part holds it from ten that want one each; let it take only while what is scarcer lies spare in the store.
+- Reordering a plan moves every shortage. After each reorder, count again who takes the last of the kit's ten.

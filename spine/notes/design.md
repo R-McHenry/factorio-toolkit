@@ -77,12 +77,24 @@ Rows of makers are `Twin` cells (twin.fk): two makers over and under one product
 its fluid at its own east end. Acid also leaves east at row 146 for the uranium.
 
 ## East: the lasting power
-The kit's reactor feeds the starter and the first ribs until its cells are gone, some thirteen hours in; this branch of the plan waits on nothing but the second mall.
+The kit's reactor feeds the starter and the first ribs until its cells are gone, some thirteen hours in, and never more than 40 MW: the far copper's machines ask for that within the hour.
+So this branch starts early. The road hangs on the wells' port alone, the drills follow it, and the first ore opens `uranium-processing` (a deed, not packs); nuclear power is researched before the silo.
+Its centrifuges and reactors wait for the second mall, and the lake's pumps for the third.
+`cistern.fk`: two tanks on the plant's water main at (-8, -21), ten minutes of steam apiece. The pump and its pipe (-32..-8, -33..-31) lie at the lake's tip; the fence goes round them.
 `road.fk`: six roboports 48 apart, big poles and one acid pipe, from (199,149) to (413,84). `uranium.fk`: drills on the
 patch (422..440, 101..107), centrifuges and the maker of fuel cells beside them; the hands stop at 200 cells held.
 `nuclear.fk`: four reactors, 480 MW, on the lake's west shore (410..490, 36..97). Each reactor takes a cell at a time
 below its set temperature. The cells come by belt from their maker's chest, in through a corridor two tiles wide between the arms.
 The steelworks and the third iron field wait for it: the kit's 40 MW carry the ribs up to yellow science and no more.
+
+## The middle game: the order, and what it is an order of
+Builders are the scarce thing from five to eight hours (47, a few pieces a minute each), and copper from five hours until the far field's joins. So, after the far iron:
+robots, their batteries (the blue circuits' slot) and the wells; at sixty builders the far copper's lines and the uranium road; when those lines stand, its drills, the third copper column, the fourth
+iron column, the second mall, purple and yellow. Anything pasted beside the far copper's lines makes them later by its own share of the trips.
+
+## Provider chests
+The kit has ten; nine are in ribs by seven hours. The tenth is the second mall's north store (`mall2_store`, pasted with the south port), for that mall makes all the others.
+Its makers of big things (`After` in `sushi.fk`) take parts only while the network has a provider chest to spare, the reactors' only while it has a centrifuge to spare.
 
 ## Asking chests
 The kit's ten, all in work until packs come from orbit: the plant 1, the first mall 1, concrete 1, the second mall 6, uranium 1 (`lab/early.py`). The third mall's own, the refined concrete and the wares
