@@ -227,3 +227,5 @@
 - One belt with a metal a lane is only as good as the order it was built in. Two lines that join from both sides fill a lane each, but the first to arrive finds a curve there and fills both, and nobody eats
   the wrong half: four makers of floor stood still for good. Where the lines are live before the rib is, give each its own belt, and let a long hand reach over the nearer one.
 - A silent thing is not a working thing. The silo had compiled complete for weeks without a hand for its fuel, because a net was written twice. What has never yet run gets run on a bench before it is counted on.
+- Open the taps last. Robots lay a rib in any order, and a belt that is live while they do can fill the wrong lane before the crossing that keeps two items apart is down. So a rib's inlets are a file of their
+  own (`gate=True` in the make script, `NAME_in.fkp`), pasted when the rest stands; it costs two minutes a rib.

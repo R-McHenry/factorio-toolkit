@@ -186,7 +186,9 @@ w 0 copper +stands/p139_259 +stands/p139_266
 w 0 copper +stands/p139_266 +stands/p139_273
 w 0 copper +stands/p139_273 +stands/p139_280
 w 0 copper +stands/p156_255 +stands/p161_255
-w 0 copper line/p/2 line/p/3
+w 0 copper +stands/p212_262 +stands/p216_283
+w 0 copper +stands/p212_262 line/p/2
+w 0 copper +stands/p212_262 line/p/3
 e +power/p0 medium-electric-pole 167,270 power=0
 e +power/p1 medium-electric-pole 188,270 power=0
 e +power/p2 medium-electric-pole 161,270 power=0
@@ -210,6 +212,8 @@ e +stands/p139_273 small-electric-pole 139,273
 e +stands/p139_280 small-electric-pole 139,280
 e +stands/p156_255 medium-electric-pole 156,255
 e +stands/p161_255 medium-electric-pole 161,255
+e +stands/p212_262 big-electric-pole 212,262
+e +stands/p216_283 big-electric-pole 216,283
 e kept/b/b transport-belt 205,261
 e kept/c/m passive-provider-chest 205,259 S
 e kept/l/h inserter 205,260 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"low-density-structure","type":"item"}}'
@@ -400,7 +404,6 @@ e row/2/l/20 transport-belt 192,278 E
 e row/2/l/21 transport-belt 193,278 E
 e row/2/n/m/m assembling-machine-2 192,268 recipe=utility-science-pack
 e row/2/s/m/m assembling-machine-2 192,274 recipe=utility-science-pack
-e ~cu/b0 transport-belt 214,260 W net=cu
 e ~cu/b1 transport-belt 213,260 W net=cu
 e ~cu/b2 transport-belt 212,260 W net=cu
 e ~cu/b3 transport-belt 211,260 W net=cu
@@ -647,7 +650,6 @@ e ~pu|fr/b31 transport-belt 183,270 net=pu|fr
 e ~pu|fr/b32 transport-belt 183,263 E net=pu|fr
 e ~pu|fr/b33 transport-belt 184,263 S net=pu|fr
 e ~pu|fr/b34 transport-belt 184,264 E net=pu|fr
-e ~pu|fr/lb0 transport-belt 141,274 E net=pu
 e ~pu|fr/lb1 transport-belt 142,274 E net=pu
 e ~pu|fr/lb2 transport-belt 143,274 E net=pu
 e ~pu|fr/lb3 transport-belt 144,274 E net=pu
@@ -733,7 +735,6 @@ e ~pu|fr/lu2 underground-belt 150,276 S net=pu ug=in
 e ~pu|fr/lu3 underground-belt 150,281 S net=pu ug=out
 e ~pu|fr/lu4 underground-belt 180,282 E net=pu ug=in
 e ~pu|fr/lu5 underground-belt 185,282 E net=pu ug=out
-e ~pu|fr/rb0 transport-belt 141,271 E net=fr
 e ~pu|fr/rb1 transport-belt 142,271 E net=fr
 e ~pu|fr/rb2 transport-belt 143,271 E net=fr
 e ~pu|fr/rb3 transport-belt 144,271 E net=fr
@@ -776,9 +777,7 @@ e ~st|pl/b15 transport-belt 153,278 E net=st|pl
 e ~st|pl/b16 transport-belt 154,278 E net=st|pl
 e ~st|pl/b17 transport-belt 155,278 E net=st|pl
 e ~st|pl/lb0 transport-belt 146,263 S net=st
-e ~st|pl/lu0 underground-belt 141,263 E net=st ug=in
 e ~st|pl/lu1 underground-belt 145,263 E net=st ug=out
-e ~st|pl/rb0 transport-belt 141,262 E net=pl
 e ~st|pl/rb1 transport-belt 142,262 E net=pl
 e ~st|pl/rb2 transport-belt 143,262 E net=pl
 e ~st|pl/rb3 transport-belt 144,262 S net=pl

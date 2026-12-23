@@ -244,13 +244,17 @@ paste out/plant.fkp @0,0 ghosts
   wells2: paste out/wells.fkp @0,0 ghosts                # the southern oil field, four times the starter's: sulfur, so blue packs, hung on it
   ( [ # the second half of the red circuits, on the plastic of the southern oil and the copper of the third column
       when built wells2 and built third and have assembling-machine-2 >= 20
-      paste out/red2.fkp @0,0 ghosts
+      reds: paste out/red2.fkp @0,0 ghosts
+      when built reds                       # a rib's inlets are the last to be laid (`gate` in base.py): two items that share a belt must find it whole
+      paste out/red2_in.fkp @0,0 ghosts
     ]
     [ # the fourth iron column on the far iron's last line, and the third line into the third column; then two more cells of green circuits
       decon 59,41,59,41
       decon 65,41,65,41
       decon 75,39,75,39
-      fe4: paste out/fe4.fkp @0,0 ghosts
+      fourth: paste out/fe4.fkp @0,0 ghosts
+      when built fourth
+      fe4: paste out/fe4_in.fkp @0,0 ghosts
       when built fe4 and built wide
       paste out/circuits_more.fkp @0,0 ghosts
     ]
@@ -259,7 +263,9 @@ paste out/plant.fkp @0,0 ghosts
       wide: paste out/copper2_lines.fkp @0,0 ghosts
       when built wide
       pit: paste out/copper2.fkp @0,0 ghosts
-      third: paste out/cu3.fkp @0,0 ghosts     # the third column, for the red circuits' second half and the structures
+      col3: paste out/cu3.fkp @0,0 ghosts
+      when built col3
+      third: paste out/cu3_in.fkp @0,0 ghosts     # the third column, for the red circuits' second half and the structures
       when built pit
       decon 117,37,117,37
       decon 129,37,129,37
@@ -271,7 +277,9 @@ paste out/plant.fkp @0,0 ghosts
       beyond: paste out/iron3_lines.fkp @0,0 ghosts     # the big iron field beside the copper, and the steelworks it feeds: floor for ships is steel
       when built beyond and built yellow                # after the science it does not slow
       field3: paste out/iron3.fkp @0,0 ghosts
-      steel3: paste out/steelworks.fkp @0,0 ghosts
+      cols: paste out/steelworks.fkp @0,0 ghosts
+      when built cols
+      paste out/steelworks_in.fkp @0,0 ghosts
     ]
     [ # blue circuits first, for their slot makes the batteries of the robots above; then purple and yellow science, once copper is plenty
       paste out/strip4.fkp @0,0 ghosts
@@ -280,10 +288,14 @@ paste out/plant.fkp @0,0 ghosts
       blues: paste out/blues.fkp @0,0 ghosts
       when built blues and built wide
       paste out/spine_b6.fkp @0,0 ghosts
-      purple: paste out/purple.fkp @0,0 ghosts
-      yellow: paste out/yellow.fkp @0,0 ghosts
+      west6: paste out/purple.fkp @0,0 ghosts
+      east7: paste out/yellow.fkp @0,0 ghosts
       paste out/packs.fkp @0,0 ghosts    # the labs' loop goes on south; its pad waits for the second mall
       turn @96,235 transport-belt S
+      when built west6
+      purple: paste out/purple_in.fkp @0,0 ghosts
+      when built east7
+      yellow: paste out/yellow_in.fkp @0,0 ghosts
     ]
     [ # more pickets as the ports come, and three times an hour magazines for one that runs low
       on rearm repeat 20m when done inner1 and have firearm-magazine >= 100 do game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20

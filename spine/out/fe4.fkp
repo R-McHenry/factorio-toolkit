@@ -1115,8 +1115,6 @@ e col/s/23/b/10 inserter 67,94 E
 e col/s/23/l/m/m stone-furnace 61,95 recipe=iron-plate fuel=coal
 e col/s/23/r/m/m stone-furnace 66,95 recipe=iron-plate fuel=coal
 e j3/s/1 splitter 75,39 S
-e ~c/b0 transport-belt 57,41 E net=c
-e ~o/b0 transport-belt 63,32 S net=o
 e ~o/b1 transport-belt 63,33 W net=o
 e ~o/b2 transport-belt 62,33 W net=o
 e ~o/b3 transport-belt 61,33 W net=o
@@ -1196,7 +1194,6 @@ e ~p/b44 transport-belt 96,107 E net=p
 e ~p/b45 transport-belt 97,107 E net=p
 e ~p/b46 transport-belt 98,107 E net=p
 e ~p/b47 transport-belt 99,107 E net=p
-e ~t/b0 transport-belt 76,31 E net=t
 e ~t/b1 transport-belt 77,31 E net=t
 e ~t/b2 transport-belt 78,31 E net=t
 e ~t/b3 transport-belt 79,31 E net=t

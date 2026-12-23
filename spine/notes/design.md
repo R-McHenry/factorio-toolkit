@@ -148,6 +148,8 @@ much through their own main at x 225. `make_blues.py` keeps their ground free.
 **Modules and beacons.** `mods_RIB.fkp` is the rib's own machines again, with their modules as requests: pasted over the standing rib, it changes nothing
 but the slots (`make_modules.py`). `beacons.fkp` stands in ground the labs and the silo have kept free. Both wait on what the mall has in stock.
 
+**Inlets.** A rib with two items on a belt is pasted in two goes: `NAME.fkp`, and when that is built `NAME_in.fkp`, the first tile of every belt that comes in.
+
 **Stores.** What robots carry a few of comes from chests: the kiosk's plates, steel, green and blue circuits and gears off the second mall's loop (`Off`), each rib's hand into a chest (`stores.fk`, bounded by what the network
 holds), the row of small makers by the lubricant main (`wares.fk`: magazines, lasers, accumulators, combinators). Freight and repairs live off these.
 

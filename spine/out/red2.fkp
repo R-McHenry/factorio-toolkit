@@ -456,7 +456,6 @@ e row/7/l/20 transport-belt 210,181 E
 e row/7/l/21 transport-belt 211,181 E
 e row/7/n/m/m assembling-machine-2 210,171 recipe=advanced-circuit
 e row/7/s/m/m assembling-machine-2 210,177 recipe=advanced-circuit
-e ~cn/b0 transport-belt 173,168 E net=cn
 e ~cn/b1 transport-belt 174,168 E net=cn
 e ~cn/b2 transport-belt 175,168 E net=cn
 e ~cn/b3 transport-belt 176,168 E net=cn
@@ -473,7 +472,6 @@ e ~cn/b13 transport-belt 186,168 E net=cn
 e ~cn/b14 transport-belt 187,168 E net=cn
 e ~cn/i0 fast-inserter 177,169 S net=cn
 e ~cn/i1 fast-inserter 181,169 S net=cn
-e ~cs/b0 transport-belt 173,180 E net=cs
 e ~cs/b1 transport-belt 174,180 E net=cs
 e ~cs/b2 transport-belt 175,180 E net=cs
 e ~cs/b3 transport-belt 176,180 E net=cs
@@ -490,7 +488,6 @@ e ~cs/b13 transport-belt 186,180 E net=cs
 e ~cs/b14 transport-belt 187,180 E net=cs
 e ~cs/i0 fast-inserter 177,179 net=cs
 e ~cs/i1 fast-inserter 181,179 net=cs
-e ~cu/b0 transport-belt 214,165 W net=cu
 e ~cu/b1 transport-belt 213,165 W net=cu
 e ~cu/b2 transport-belt 212,165 W net=cu
 e ~cu/b3 transport-belt 211,165 W net=cu
@@ -537,7 +534,6 @@ e ~cu/u4 underground-belt 184,172 S net=cu ug=in
 e ~cu/u5 underground-belt 184,177 S net=cu ug=out
 e ~cu/u6 underground-belt 183,179 W net=cu ug=in
 e ~cu/u7 underground-belt 179,179 W net=cu ug=out
-e ~pn|gn/b0 transport-belt 173,167 E net=pn|gn
 e ~pn|gn/b1 transport-belt 174,167 E net=pn|gn
 e ~pn|gn/b2 transport-belt 175,167 E net=pn|gn
 e ~pn|gn/b3 transport-belt 176,167 E net=pn|gn
@@ -550,7 +546,6 @@ e ~pn|gn/b9 transport-belt 186,167 E net=pn|gn
 e ~pn|gn/b10 transport-belt 187,167 E net=pn|gn
 e ~pn|gn/u0 underground-belt 182,167 E net=pn|gn ug=in
 e ~pn|gn/u1 underground-belt 185,167 E net=pn|gn ug=out
-e ~ps|gs/b0 transport-belt 173,181 E net=ps|gs
 e ~ps|gs/b1 transport-belt 174,181 E net=ps|gs
 e ~ps|gs/b2 transport-belt 175,181 E net=ps|gs
 e ~ps|gs/b3 transport-belt 176,181 E net=ps|gs

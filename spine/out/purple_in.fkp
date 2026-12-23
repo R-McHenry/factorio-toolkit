@@ -1,0 +1,92 @@
+fkp 3 purple
+inst f1 module origin 74,240 rot 0 box -1,-1,1,1
+inst f1/m literal origin 74,240 rot 0
+inst f2 module origin 74,248 rot 0 box -1,-1,1,1
+inst f2/m literal origin 74,248 rot 0
+inst p1 module origin 67,240 rot 0 box -1,-1,1,1
+inst p1/m literal origin 67,240 rot 0
+inst p2 module origin 67,248 rot 0 box -1,-1,1,1
+inst p2/m literal origin 67,248 rot 0
+inst p3 module origin 61,240 rot 0 box -1,-1,1,1
+inst p3/m literal origin 61,240 rot 0
+inst p4 module origin 61,248 rot 0 box -1,-1,1,1
+inst p4/m literal origin 61,248 rot 0
+inst r1 module origin 81,240 rot 0 box -1,-1,1,1
+inst r1/m literal origin 81,240 rot 0
+inst r2 module origin 81,248 rot 0 box -1,-1,1,1
+inst r2/m literal origin 81,248 rot 0
+inst row stack origin 48,254 rot 2
+inst row/0 module origin 48,254 rot 2 box -1,0,1,14
+inst row/0/l literal origin 48,254 rot 2
+inst row/0/n module origin 48,250 rot 2 box -1,-1,1,1
+inst row/0/n/m literal origin 48,250 rot 2
+inst row/0/s module origin 48,244 rot 2 box -1,-1,1,1
+inst row/0/s/m literal origin 48,244 rot 2
+inst row/1 module origin 45,254 rot 2 box -1,0,1,14
+inst row/1/l literal origin 45,254 rot 2
+inst row/1/n module origin 45,250 rot 2 box -1,-1,1,1
+inst row/1/n/m literal origin 45,250 rot 2
+inst row/1/s module origin 45,244 rot 2 box -1,-1,1,1
+inst row/1/s/m literal origin 45,244 rot 2
+inst row/2 module origin 42,254 rot 2 box -1,0,1,14
+inst row/2/l literal origin 42,254 rot 2
+inst row/2/n module origin 42,250 rot 2 box -1,-1,1,1
+inst row/2/n/m literal origin 42,250 rot 2
+inst row/2/s module origin 42,244 rot 2 box -1,-1,1,1
+inst row/2/s/m literal origin 42,244 rot 2
+inst sk module origin 87,253 rot 0 box -1,-1,1,1
+inst sk/m literal origin 87,253 rot 0
+net br
+net fe
+net fu
+net gc
+net packs_
+net pm
+net ra
+net rc
+net row/0/na
+net row/0/nb
+net row/0/nc
+net row/0/p
+net row/0/sa
+net row/0/sb
+net row/0/sc
+net row/1/na
+net row/1/nb
+net row/1/nc
+net row/1/p
+net row/1/sa
+net row/1/sb
+net row/1/sc
+net row/2/na
+net row/2/nb
+net row/2/nc
+net row/2/p
+net row/2/sa
+net row/2/sb
+net row/2/sc
+net row/mate0.0
+net row/mate0.1
+net row/mate1.0
+net row/mate1.1
+net row/mate2.0
+net row/mate2.1
+net row/mate3.0
+net row/mate3.1
+net row/mate4.0
+net row/mate4.1
+net row/mate5.0
+net row/mate5.1
+net row/mate6.0
+net row/mate6.1
+net sk
+net so
+net st
+cover power
+cover stands
+e ~br/b0 transport-belt 92,245 W net=br
+e ~fe/b0 transport-belt 92,249 S net=fe
+e ~gc/b0 transport-belt 92,258 W net=gc
+e ~rc/b0 transport-belt 92,251 W net=rc
+e ~so/b0 transport-belt 92,237 W net=so
+e ~st/b0 transport-belt 92,239 W net=st

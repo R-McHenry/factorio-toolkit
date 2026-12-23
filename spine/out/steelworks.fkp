@@ -2046,6 +2046,7 @@ w 0 copper +stands/p203_275 +stands/p205_272
 w 0 copper +stands/p204_141 +stands/p208_133
 w 0 copper +stands/p204_241 +stands/p212_262
 w 0 copper +stands/p205_266 +stands/p205_272
+w 0 copper +stands/p205_266 +stands/p212_262
 w 0 copper +stands/p205_266 +stands/p213_266
 w 0 copper +stands/p206_195 +stands/p207_199
 w 0 copper +stands/p206_195 +stands/p209_195
@@ -3827,16 +3828,13 @@ e s2/s/23/b/9 inserter 218,94 E
 e s2/s/23/b/10 inserter 221,94 E
 e s2/s/23/l/m/m stone-furnace 215,95 recipe=steel-plate fuel=coal
 e s2/s/23/r/m/m stone-furnace 220,95 recipe=steel-plate fuel=coal
-e ~c/b0 transport-belt 172,41 E net=c
 e ~c/p1.b0 transport-belt 184,41 E net=c
 e ~c/p1.b1 transport-belt 185,41 E net=c
 e ~c/p2.b0 transport-belt 197,41 E net=c
 e ~c/p2.b1 transport-belt 198,41 E net=c
 e ~c/p3.b0 transport-belt 210,41 E net=c
 e ~c/p3.b1 transport-belt 211,41 E net=c
-e ~o1/b0 transport-belt 178,38 S net=o1
 e ~o1/b1 transport-belt 178,39 S net=o1
-e ~o2/b0 transport-belt 191,38 S net=o2
 e ~o2/b1 transport-belt 191,39 S net=o2
 e ~p1/b0 transport-belt 178,96 E net=p1
 e ~p1/b1 transport-belt 185,96 net=p1

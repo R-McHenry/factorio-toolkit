@@ -151,12 +151,14 @@ def ports_of(fk):
 
 
 def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=(), research=None, edit=None,
-             quiet=False, options=None, targets=None, gone=(), before=None, planet=None, joins=None, hold=(), later=None, over=(), but=(), loose=()):
+             quiet=False, options=None, targets=None, gone=(), before=None, planet=None, joins=None, hold=(), later=None, over=(), but=(), loose=(), gate=False):
     """Compile NAME.fk (or `src`) into out/NAME.fkp and say what came of it. `joins`: the box whose standing poles it
     carries and joins, when that is less than its own. `edit(design, layout)` may return a
     changed (design, layout) between the route and the wires. `loose`: districts whose poles may not stand yet when this one is pasted, so it does not hang on them (`lab/hang.py`
     tells). `hold`: pieces (by the start of their key) left out of the
     file because the base has no more of them yet; `make_stores.py` gathers them into out/stores.fkp.
+    `gate`: the first tile of every belt that comes in goes into out/NAME_in.fkp, to be pasted when the rest stands. Two items that share a belt, a lane each, join at
+    a crossing robots may lay last, and until it lies the first to come fills both lanes; what no maker takes from the wrong one stays, and the rib stands still.
     `over`: cells the plan clears before it pastes this. `but`: findings (by code) that the make script answers for, saying why. `later`: {file: pieces} that go into out/FILE.fkp instead, by the start of their keys or by the box they lie in. `gone`: earlier districts (scaffolding) that no
     longer stand when this one is pasted. `planet`: its ground is ground-PLANET.txt and only `before` stands there."""
     force(research=research or HANDS)
@@ -206,6 +208,10 @@ def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=()
         lay = tie(merge(lay, c.layout))
     # a port's own belt on the cell where a standing line comes up would take the underground's place
     lay = lay.with_entities(remove=[k for k, e in lay.entities.items() if e.name.endswith("transport-belt") and tuple(lay.xy(e)) in stands.under])
+    if gate:
+        doors = {tuple(p.edge.at(p.edge.node)[0]) for k, p in d.ports.items() if k.startswith(".") and p.edge and not p.fluid and p.way == "in"}
+        belts = {k for k, e in lay.entities.items() if e.name.endswith(("belt", "splitter")) and doors & {tuple(c) for c in lay.cells(CAT, e)}}
+        lay = split(lay, lambda k, at: k in belts, os.path.join(OUT, name + "_in.fkp"))
     for file, which in (later or {}).items():
         lay = split(lay, which, os.path.join(OUT, file + ".fkp"))
     if hold:
