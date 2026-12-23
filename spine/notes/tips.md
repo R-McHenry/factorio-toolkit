@@ -301,3 +301,6 @@
 - A spider shoots at what is nearest. From the edge of a colony that is every biter as it hatches, eighteen rockets each, and the nests stand; from the middle of it the nests go in fifteen seconds.
   Two steps: outside until the guard has come and died, then in. One colony to a rack, and home between: twice a long round ended at the last one with an empty rack, and the far fields were eaten in the hour after.
 - Before you fly a fight in the run, take the checkpoint to a bench and try the stops there: five tries cost five minutes.
+- A rocket leaves full or when it is asked by name. The first platform stood finished but for four collectors, four lay in the store, a rocket stood ready, and nothing moved for four hours: the silo flies the odd
+  pieces of a ship only from a store with a whole rocket of them. What is left over at the end of a count has to be asked for as such (`lua/odds.lua`; `lab/whole_rocket.py` says which kinds).
+- A base that falls asleep looks like a base that is dying: plates, circuits and power all sank together. Look at a furnace first. If it says its output is full, nothing is broken, something further on is not asked for.

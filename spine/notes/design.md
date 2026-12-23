@@ -92,6 +92,10 @@ patch (422..440, 101..107), centrifuges and the maker of fuel cells beside them;
 below its set temperature. The cells come by belt from their maker's chest, in through a corridor two tiles wide between the arms.
 The steelworks and the third iron field wait for it: the kit's 40 MW carry the ribs up to blue circuits and no more.
 
+`synth.fk`: plastic out of coal, east of the steelworks (x 224..268, y 86..135) at the end of their coal line: four refineries on liquefaction, seven crackers, three plastic plants, some 250 plastic a minute
+for 600 coal. The wells sink to a fifth of what they gave, and with them went plastic, structures and rockets. Its heavy and light oil are one with the oil rib's (`oil.fk`), whose heavy oil starts it; its plastic
+joins that rib's own belt at (154,153). It wants Vulcanus's packs for its research, so it comes after the first planet.
+
 ## The middle game: the order, and what it is an order of
 Builders are the scarce thing from five to seven hours (47, a few pieces a minute each), copper from five hours until the far field's joins, and from then on steel, red circuits and power, in turn. So, after
 the far iron:
