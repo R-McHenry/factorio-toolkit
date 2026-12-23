@@ -560,6 +560,7 @@ paste out/plant.fkp @0,0 ghosts
         ]
         [ # the lightning rods' maker went up before its recipe was known, and stood without one
           paste out/rods.fkp @0,0 ghosts
+          game --file lua/recipe.lua 51,312 lightning-rod
         ]
       )
       carry logistic-robot 10 in @14,-6 --name roboport on fulgora
