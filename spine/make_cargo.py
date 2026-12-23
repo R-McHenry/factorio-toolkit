@@ -106,7 +106,7 @@ def slots_of(c):
 if __name__ == "__main__":
     known = makers()
     for planet in sys.argv[1:] or [*TRIPS, "nauvis"]:
-        rows = []
+        rows, carried = [], set()
         trips, made = TRIPS.get(planet, ((), ()))
         before = list(TRIPS)[:list(TRIPS).index(planet)] if planet in TRIPS else []
         room = SLOTS.get(planet, HOLD - STORES - SPARE - sum(5 + slots_of(KEEP[p]) for p in before))
@@ -117,6 +117,10 @@ if __name__ == "__main__":
             lifts = sum(n / ITEMS[k][1] for k, n in c.items())
             print(f"{planet} {i}: {len(c)} items, {lifts:.1f} launches, {slots} slots" + (f" OVER {room}" if slots > room else f" of {room}"))
             print("   nobody makes:", *sorted(f"{k} {n}" for k, n in c.items() if k not in known and k not in FROM))
+            carried |= set(c)
             rows.append(f'["{i}"] = {{' + ", ".join(f'["{k}"] = {n}' for k, n in sorted(c.items())) + "}")
+        if planet == "aquilo":           # what no longer has a use aboard when it arms for the edge: the home pad asks for it (trip=left). Forty slots of it stood in four thousand rockets' place
+            left = sorted((carried | {"cryogenic-science-pack"}) - set(WAYS[planet]["edge"]) - {"firearm-magazine", "ice", "carbon", "rocket", "iron-ore", "railgun-ammo"})
+            rows.append('["left"] = {' + ", ".join(f'["{k}"] = 2000' for k in left) + "}")
         with open(os.path.join(OUT, f"cargo_{planet}.lua"), "w", newline="\n") as f:
             f.write(f'local PLANET = "{planet}"\nlocal TRIPS = {{\n  ' + ",\n  ".join(rows) + "}\nlocal FROM = {" + ", ".join(f'["{k}"] = "{v}"' for k, v in FROM.items()) + "}\n" + open(os.path.join(HERE, "lua", "cargo.lua")).read())
