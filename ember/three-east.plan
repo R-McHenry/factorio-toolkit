@@ -1,0 +1,53 @@
+from kilnway_clearing230a
+[
+  game --file kw_threat.lua
+  game --file kw_ridge_contact.lua south
+  carry coal 220 out @54,51
+]
+on chipIron repeat 80s when have iron-plate >= 75 do game --file kw_restock.lua electronic-circuit iron-plate 16 16,-27 24,-27 28,-27 36,-27 39,-27 47,-27 50,-27
+on chipFeed repeat 70s when have electronic-circuit >= 50 do game --file kw_restock.lua advanced-circuit electronic-circuit 16 16,-23 24,-23 28,-23 36,-23 39,-23 47,-23 50,-23 58,-23
+on portFeed repeat 120s when have roboport < 6 do game --file kw_restock.lua roboport advanced-circuit 45 -16,53
+on ports repeat 110s when have roboport < 6 do carry roboport 2 out @-16,53
+on attacks repeat 62s when have land-mine >= 55 and robots construction idle >= 50 do game --file kw_assault.lua sweep
+on coalBombs repeat 75s when have land-mine < 600 do game --file kw_restock.lua explosives coal 40 4,-39 4,-45
+on acidBombs repeat 75s when have land-mine < 600 do game --file kw_restock.lua explosives sulfur 40 4,-39 4,-45
+on mineSteel repeat 70s when have land-mine < 750 do game --file kw_restock.lua land-mine steel-plate 20 0,-39 0,-45 8,-39 8,-45
+on rigBoards repeat 90s when ghosts electric-mining-drill >= 1 do game --file kw_restock.lua electric-mining-drill electronic-circuit 48 -81,43
+on researchChips repeat 75s when have advanced-circuit >= 36 and flow chemical-science-pack < 25/min do game --file kw_restock.lua chemical-science-pack advanced-circuit 9 28,-10 31,-10 34,-10 37,-10
+on gearIron repeat 75s when ghosts long-handed-inserter >= 1 or have iron-gear-wheel < 100 do game --file kw_restock.lua iron-gear-wheel iron-plate 80 4,5 0,-4
+on steamFeed repeat 60s when ghosts steam-engine >= 1 or ghosts pipe >= 10 do game --file kw_restock.lua pipe iron-plate 70 -34,-23
+on strays repeat 52s when have land-mine >= 25 do game --file kw_ridge_contact.lua south
+on coalStore repeat 75s when have coal < 200 do carry coal 140 out @54,51
+on defense repeat 70s when have land-mine >= 65 do game --file kw_ridge_contact.lua
+on steam repeat 90s when ghosts steam-engine >= 1 do (
+  game --file kw_restock.lua steam-engine iron-plate 60 -38,-23
+  game --file kw_restock.lua steam-engine iron-gear-wheel 40 -38,-23
+)
+on eastAcid repeat 120s when have iron-plate >= 60 do game --file kw_restock.lua sulfuric-acid iron-plate 25 221,32
+on tools repeat 90s when have iron-plate >= 80 do game --file kw_restock.lua iron-gear-wheel iron-plate 60 -21,-40
+on rigSupply repeat 90s when ghosts electric-mining-drill >= 1 do (
+  game --file kw_restock.lua electric-mining-drill iron-gear-wheel 50 28,32 136,82
+  game --file kw_restock.lua electric-mining-drill iron-plate 60 28,32 136,82
+)
+[
+  when research processing-unit
+  research modules speed-module productivity-module circuit-network advanced-material-processing-2
+  plantAdvanced: paste kw_supply_processing.fkp @0,0 ghosts strict
+  processors: paste kw_chip_assembly.fkp @0,0 ghosts strict
+]
+
+[
+  when have land-mine >= 175
+  eastSeal: paste kw_eastseal.fkp @0,0 ghosts
+]
+[
+  at 232m
+  game --file kw_threat.lua
+  at 235m
+  game --file kw_threat.lua
+  at 237m55s
+  game --file kw_threat.lua
+  read -380,-311,467,245
+  save kilnway_seal238a
+]
+end 238m

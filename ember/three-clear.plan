@@ -1,0 +1,91 @@
+from kilnway_bridge215c
+[
+  game --file kw_threat.lua
+  paste small-electric-pole @-309,54
+  wire @-308,52 small-electric-pole @-309,54 small-electric-pole copper
+  paste small-electric-pole @-309,104
+  wire @-308,101 small-electric-pole @-309,104 small-electric-pole copper
+  game --file kw_ridge_contact.lua
+]
+on chipIron repeat 80s when have iron-plate >= 75 do game --file kw_restock.lua electronic-circuit iron-plate 16 16,-27 24,-27 28,-27 36,-27 39,-27 47,-27 50,-27
+on chipFeed repeat 70s when have electronic-circuit >= 50 do game --file kw_restock.lua advanced-circuit electronic-circuit 16 16,-23 24,-23 28,-23 36,-23 39,-23 47,-23 50,-23 58,-23
+on portFeed repeat 120s when have roboport < 6 do game --file kw_restock.lua roboport advanced-circuit 45 -16,53
+on ports repeat 110s when have roboport < 6 do carry roboport 2 out @-16,53
+on attacks repeat 62s when have land-mine >= 55 and robots construction idle >= 50 do game --file kw_assault.lua sweep
+on coalBombs repeat 75s when have land-mine < 600 do game --file kw_restock.lua explosives coal 20 4,-39 4,-45
+on acidBombs repeat 75s when have land-mine < 600 do game --file kw_restock.lua explosives sulfur 24 4,-39 4,-45
+on mineSteel repeat 150s when have land-mine < 600 do game --file kw_restock.lua land-mine steel-plate 8 0,-39 0,-45 8,-39 8,-45
+on rigBoards repeat 90s when ghosts electric-mining-drill >= 1 do game --file kw_restock.lua electric-mining-drill electronic-circuit 48 -81,43
+on researchChips repeat 75s when have advanced-circuit >= 36 and flow chemical-science-pack < 25/min do game --file kw_restock.lua chemical-science-pack advanced-circuit 9 28,-10 31,-10 34,-10 37,-10
+on gearIron repeat 75s when ghosts long-handed-inserter >= 1 or have iron-gear-wheel < 100 do game --file kw_restock.lua iron-gear-wheel iron-plate 80 4,5 0,-4
+on steamFeed repeat 60s when ghosts steam-engine >= 1 or ghosts pipe >= 10 do game --file kw_restock.lua pipe iron-plate 70 -34,-23
+on strays repeat 60s when have land-mine >= 55 do game --file kw_ridge_contact.lua
+on steam repeat 90s when ghosts steam-engine >= 1 do (
+  game --file kw_restock.lua steam-engine iron-plate 60 -38,-23
+  game --file kw_restock.lua steam-engine iron-gear-wheel 40 -38,-23
+)
+on eastAcid repeat 120s when have iron-plate >= 60 do game --file kw_restock.lua sulfuric-acid iron-plate 25 221,32
+on tools repeat 90s when have iron-plate >= 80 do game --file kw_restock.lua iron-gear-wheel iron-plate 60 -21,-40
+on rigSupply repeat 90s when ghosts electric-mining-drill >= 1 do (
+  game --file kw_restock.lua electric-mining-drill iron-gear-wheel 50 28,32 136,82
+  game --file kw_restock.lua electric-mining-drill iron-plate 60 28,32 136,82
+)
+[
+  when research processing-unit
+  research modules speed-module productivity-module circuit-network advanced-material-processing-2
+  plantAdvanced: paste kw_supply_processing.fkp @0,0 ghosts strict
+  processors: paste kw_chip_assembly.fkp @0,0 ghosts strict
+]
+# Precast 600 concrete. The gear press draws from the belt, so the swarm
+# brings only stacks of ore, brick, steel and red circuits.
+[
+  when research concrete
+  castShop: paste kw_die.fkp @0,0 ghosts strict
+  wire @-19,-35 small-electric-pole @-20,-38 small-electric-pole copper
+  when built castShop
+  carry iron-ore 50 in @-11,-40 --slot 0
+  carry stone-brick 100 in @-11,-40 --slot 1
+  when finished @-11,-40 >= 20
+  carry iron-ore 10 in @-11,-40 --slot 0
+  carry stone-brick 100 in @-11,-40 --slot 1
+  when finished @-11,-40 >= 40
+  carry stone-brick 100 in @-11,-40 --slot 1
+]
+[
+  when built castShop and research uranium-processing and made centrifuge < 6
+  separatorTools: recipe @-17,-40 assembling-machine-2 centrifuge
+  carry steel-plate 50 in @-17,-40 --slot 0
+  carry advanced-circuit 100 in @-17,-40 --slot 2
+  when finished @-17,-40 >= 1 and made centrifuge < 6
+  carry steel-plate 50 in @-17,-40 --slot 0
+  carry advanced-circuit 100 in @-17,-40 --slot 2
+  when finished @-17,-40 >= 2 and made centrifuge < 6
+  carry steel-plate 50 in @-17,-40 --slot 0
+  carry advanced-circuit 100 in @-17,-40 --slot 2
+  when finished @-17,-40 >= 3 and made centrifuge < 6
+  carry steel-plate 50 in @-17,-40 --slot 0
+  carry advanced-circuit 100 in @-17,-40 --slot 2
+  when finished @-17,-40 >= 4 and made centrifuge < 6
+  carry steel-plate 50 in @-17,-40 --slot 0
+  carry advanced-circuit 100 in @-17,-40 --slot 2
+  when finished @-17,-40 >= 5 and made centrifuge < 6
+  carry steel-plate 50 in @-17,-40 --slot 0
+  carry advanced-circuit 100 in @-17,-40 --slot 2
+]
+
+[
+  at 217m
+  game --file kw_threat.lua
+  at 220m
+  game --file kw_threat.lua
+  read -40,-50,83,7
+  at 223m
+  game --file kw_threat.lua
+  at 226m
+  game --file kw_threat.lua
+  at 229m55s
+  game --file kw_threat.lua
+  read -380,-311,467,245
+  save kilnway_clearing230a
+]
+end 230m

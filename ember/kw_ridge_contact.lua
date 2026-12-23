@@ -1,0 +1,29 @@
+-- Emergency infill at a breach. Normal construction ghosts only.
+-- Stop issuing orders as soon as the eastern ridge clears.
+local s,f=game.surfaces.nauvis,game.forces.player
+local south=ARGS.words[1]=="south"
+local y0,y1=south and -26 or -77,south and 45 or -9
+local a=s.find_entities_filtered{force="enemy",type="unit",area={{237,y0},{315,y1}}}
+if #a==0 then return end
+local n=0
+local candidate={}
+for x=237,315 do for y=y0,y1 do
+  local p={x=x+0.5,y=y+0.5}
+  local best=81
+  for _,e in ipairs(a) do
+    best=math.min(best,(e.position.x-p.x)^2+(e.position.y-p.y)^2)
+  end
+  if best<26 and not s.find_entities_filtered{position=p,type="entity-ghost",limit=1}[1]
+    and s.can_place_entity{name="land-mine",position=p,force=f} then
+    candidate[#candidate+1]={p=p,r=best}
+  end
+end end
+table.sort(candidate,function(a,b)
+  if a.r~=b.r then return a.r<b.r end
+  if a.p.x~=b.p.x then return a.p.x<b.p.x end
+  return a.p.y<b.p.y
+end)
+for i=1,math.min(#candidate,24) do
+  if s.create_entity{name="entity-ghost",inner_name="land-mine",force=f,position=candidate[i].p,expires=false} then n=n+1 end
+end
+rcon.print(helpers.table_to_json({ridge=#a,infill=n}))
