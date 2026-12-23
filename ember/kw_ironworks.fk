@@ -1,4 +1,5 @@
-# Assemble the exact six orders issued to the western iron line.
+# Assemble the exact seven orders issued to the western iron line.
+import WestCoalHopper from "kw_westhopper.fk"
 import IronPit from "kw_westmill_pit.fk"
 import WestMix from "kw_westmill_bridge.fk"
 import StoneBank from "kw_westmill_bank.fk"
@@ -9,6 +10,8 @@ mix = WestMix @(-117,60)
 kilns = StoneBank @(-108,60)
 store = IronStore @(0,0)
 link = PlateTunnel @(0,0)
+hopper = WestCoalHopper @(-78,50)
+net reserve: hopper.toMill -> mix.hopper, kilns.coalUpper, kilns.coalLower
 net north: pit.upper -> mix.upperOre
 net south: pit.lower -> mix.lowerOre
 net topOre: mix.topOre -> kilns.upper

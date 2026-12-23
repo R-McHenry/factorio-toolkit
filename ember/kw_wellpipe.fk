@@ -1,8 +1,10 @@
+import CoalBore from "kw_coal_bore.fk"
+
 import Assembler, Furnace, Chest from "machines.fk"
 
 # The top two inputs are existing tiles of westDig and westMix. They
 # participate in FK lane checks, and stay out of the construction order.
-module WellPipe box (0,0) (16,11) {
+module WellPipe {
   taps = Literal<file="kw_wellpipe_taps.ent"> @(0,0)
   line = Literal<file="kw_wellpipe.ent"> @(0,0)
   furnace0 = Furnace<entity=stone-furnace,recipe=iron-plate,fuel=coal> @(1,4)
@@ -13,11 +15,11 @@ module WellPipe box (0,0) (16,11) {
   ends = Assembler<entity=assembling-machine-1,recipe=pipe-to-ground> @(13,10)
   bin = Chest<entity=storage-chest> @(16,10)
   port raw: in iron-ore @(0,0,w)
-  port fuel: in coal @cells (10,1)
+  bore = CoalBore @(10,-3)
   port oreMill: out iron-ore @(10,0,e)
   port coalMill: out coal @(10,1,s)
   net ore: raw -> furnace0.feed, furnace1.feed, furnace2.feed, furnace3.feed, oreMill
-  net coal: fuel -> furnace0.feed, furnace1.feed, furnace2.feed, furnace3.feed, coalMill
+  net coal: bore.through -> furnace0.feed, furnace1.feed, furnace2.feed, furnace3.feed, coalMill
   net iron: furnace0.take, furnace1.take, furnace2.take, furnace3.take -> tube.feed duty=0.83, ends.feed duty=0.083
   net direct: tube.take duty=0.83 -> ends.feed duty=0.083
   net collect: ends.take duty=0.083 -> bin.fill

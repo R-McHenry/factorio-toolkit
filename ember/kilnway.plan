@@ -3570,6 +3570,10 @@ on millCoal repeat 80s when time >= 107m and built coalHopper and free coal >= 9
 # Empty the coal store even while the long pickup arm or drill crew is still arriving.
 on coalDispatch repeat 60s when done quarrySeven and (ghosts iron-chest < 1 or built quarrySeven) and have coal < 560 do carry coal 130 out @54,51
 [
+  when built coalHopper and done westResearch and have fast-inserter >= 1
+  upgrade @-78,51 inserter fast-inserter
+]
+[
   when done westRelay
   westRow: paste kw_westmill_bank.fkp @0,0 ghosts strict
   wire @-76,56 small-electric-pole @-78,56 small-electric-pole copper

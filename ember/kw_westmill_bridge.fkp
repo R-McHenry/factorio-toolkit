@@ -1,11 +1,17 @@
 fkp 3 kw_westmill_bridge
 inst crossing module origin -117,60 rot 0
+inst crossing/bore module origin -117,57 rot 0 box 0,0,0,4
+inst crossing/bore/path literal origin -117,57 rot 0
 inst crossing/trunk literal origin -117,60 rot 0
+net crossing/bore/fuel
 net crossing/fuel
+net crossing/lowerFuel
 net crossing/north
 net crossing/south
-w 0 copper crossing/trunk/72 crossing/trunk/106
-w 0 copper crossing/trunk/105 crossing/trunk/106
+w 0 copper crossing/trunk/74 crossing/trunk/102
+w 0 copper crossing/trunk/101 crossing/trunk/102
+e crossing/bore/path/1 underground-belt -117,57 S ug=in
+e crossing/bore/path/2 underground-belt -117,61 S ug=out
 e crossing/trunk/1 transport-belt -116,58 E
 e crossing/trunk/2 transport-belt -116,60 E
 e crossing/trunk/3 transport-belt -115,57
@@ -27,92 +33,88 @@ e crossing/trunk/18 transport-belt -111,64 E
 e crossing/trunk/19 transport-belt -110,64 E
 e crossing/trunk/20 transport-belt -109,64 S
 e crossing/trunk/21 transport-belt -111,52 W
-e crossing/trunk/22 transport-belt -110,52 W
-e crossing/trunk/23 transport-belt -109,52 W
-e crossing/trunk/24 transport-belt -108,52 W
-e crossing/trunk/25 transport-belt -107,52 W
-e crossing/trunk/26 transport-belt -106,52 W
-e crossing/trunk/27 transport-belt -105,52 W
-e crossing/trunk/28 transport-belt -104,52 W
-e crossing/trunk/29 transport-belt -103,52 W
-e crossing/trunk/30 transport-belt -102,52 W
-e crossing/trunk/31 transport-belt -101,52 W
-e crossing/trunk/32 transport-belt -100,52 W
-e crossing/trunk/33 transport-belt -99,52 W
-e crossing/trunk/34 transport-belt -98,52 W
-e crossing/trunk/35 transport-belt -97,52 W
-e crossing/trunk/36 transport-belt -96,52 W
-e crossing/trunk/37 transport-belt -95,52 W
-e crossing/trunk/38 transport-belt -94,52 W
-e crossing/trunk/39 transport-belt -93,52 W
-e crossing/trunk/40 transport-belt -92,52 W
-e crossing/trunk/41 transport-belt -91,52 W
-e crossing/trunk/42 transport-belt -90,52 W
-e crossing/trunk/43 transport-belt -89,52 W
-e crossing/trunk/44 transport-belt -88,52 W
-e crossing/trunk/45 transport-belt -87,52 W
-e crossing/trunk/46 transport-belt -86,52 W
-e crossing/trunk/47 transport-belt -85,52 W
-e crossing/trunk/48 transport-belt -84,52 W
-e crossing/trunk/49 transport-belt -83,52 W
-e crossing/trunk/50 transport-belt -82,52 W
-e crossing/trunk/51 transport-belt -81,52 W
-e crossing/trunk/52 transport-belt -80,52 W
-e crossing/trunk/53 transport-belt -79,52 W
-e crossing/trunk/54 transport-belt -78,52 W
-e crossing/trunk/55 transport-belt -77,52 W
-e crossing/trunk/56 transport-belt -76,52 W
-e crossing/trunk/57 transport-belt -75,52 W
-e crossing/trunk/58 transport-belt -74,52 W
-e crossing/trunk/59 transport-belt -73,52 W
-e crossing/trunk/60 transport-belt -72,52 W
-e crossing/trunk/61 transport-belt -71,52 W
-e crossing/trunk/62 transport-belt -70,52 W
-e crossing/trunk/63 transport-belt -69,52 W
-e crossing/trunk/64 transport-belt -68,52 W
-e crossing/trunk/65 transport-belt -67,52 W
-e crossing/trunk/66 transport-belt -66,52 W
-e crossing/trunk/67 transport-belt -65,52 W
-e crossing/trunk/68 transport-belt -64,52 W
-e crossing/trunk/69 transport-belt -112,52 S
-e crossing/trunk/70 transport-belt -112,53 S
-e crossing/trunk/71 long-handed-inserter -113,52 E
-e crossing/trunk/72 small-electric-pole -114,53
-e crossing/trunk/73 transport-belt -115,52 S
-e crossing/trunk/74 transport-belt -115,53 S
-e crossing/trunk/75 long-handed-inserter -80,50 E
-e crossing/trunk/76 transport-belt -82,50 S
-e crossing/trunk/77 transport-belt -82,51 S
-e crossing/trunk/78 transport-belt -112,54 E
-e crossing/trunk/79 transport-belt -111,54 E
-e crossing/trunk/80 transport-belt -110,54 E
-e crossing/trunk/81 transport-belt -109,54 S
-e crossing/trunk/82 transport-belt -113,66 E
-e crossing/trunk/83 transport-belt -112,66 E
-e crossing/trunk/84 transport-belt -111,66 E
-e crossing/trunk/85 transport-belt -110,66 E
-e crossing/trunk/86 transport-belt -109,66
-e crossing/trunk/87 transport-belt -109,55 E
-e crossing/trunk/88 transport-belt -109,65 E
-e crossing/trunk/89 transport-belt -115,54 W
-e crossing/trunk/90 transport-belt -116,54 W
-e crossing/trunk/91 transport-belt -117,54 S
-e crossing/trunk/92 transport-belt -117,55 S
-e crossing/trunk/93 transport-belt -117,56 S
-e crossing/trunk/94 transport-belt -117,57 W
-e crossing/trunk/95 transport-belt -117,61 S
-e crossing/trunk/96 transport-belt -117,62 S
-e crossing/trunk/97 transport-belt -117,63 S
-e crossing/trunk/98 transport-belt -117,64 S
-e crossing/trunk/99 transport-belt -117,65 S
-e crossing/trunk/100 transport-belt -117,66 E
-e crossing/trunk/101 transport-belt -116,66 E
-e crossing/trunk/102 transport-belt -115,66 E
-e crossing/trunk/103 transport-belt -114,66 E
-e crossing/trunk/104 long-handed-inserter -117,59
-e crossing/trunk/105 small-electric-pole -118,59
-e crossing/trunk/106 small-electric-pole -118,55
-e crossing/trunk/107 transport-belt -113,56 E
-e crossing/trunk/108 transport-belt -113,64 E
-e crossing/trunk/109 transport-belt -110,55 E
-e crossing/trunk/110 transport-belt -110,65 E
+e crossing/trunk/22 splitter -110,52 W
+e crossing/trunk/23 transport-belt -111,53 W
+e crossing/trunk/24 transport-belt -109,52 W
+e crossing/trunk/25 transport-belt -108,52 W
+e crossing/trunk/26 transport-belt -107,52 W
+e crossing/trunk/27 transport-belt -106,52 W
+e crossing/trunk/28 transport-belt -105,52 W
+e crossing/trunk/29 transport-belt -104,52 W
+e crossing/trunk/30 transport-belt -103,52 W
+e crossing/trunk/31 transport-belt -102,52 W
+e crossing/trunk/32 transport-belt -101,52 W
+e crossing/trunk/33 transport-belt -100,52 W
+e crossing/trunk/34 transport-belt -99,52 W
+e crossing/trunk/35 transport-belt -98,52 W
+e crossing/trunk/36 transport-belt -97,52 W
+e crossing/trunk/37 transport-belt -96,52 W
+e crossing/trunk/38 transport-belt -95,52 W
+e crossing/trunk/39 transport-belt -94,52 W
+e crossing/trunk/40 transport-belt -93,52 W
+e crossing/trunk/41 transport-belt -92,52 W
+e crossing/trunk/42 transport-belt -91,52 W
+e crossing/trunk/43 transport-belt -90,52 W
+e crossing/trunk/44 transport-belt -89,52 W
+e crossing/trunk/45 transport-belt -88,52 W
+e crossing/trunk/46 transport-belt -87,52 W
+e crossing/trunk/47 transport-belt -86,52 W
+e crossing/trunk/48 transport-belt -85,52 W
+e crossing/trunk/49 transport-belt -84,52 W
+e crossing/trunk/50 transport-belt -83,52 W
+e crossing/trunk/51 transport-belt -82,52 W
+e crossing/trunk/52 transport-belt -81,52 W
+e crossing/trunk/53 transport-belt -80,52 W
+e crossing/trunk/54 transport-belt -79,52 W
+e crossing/trunk/55 transport-belt -78,52 W
+e crossing/trunk/56 transport-belt -77,52 W
+e crossing/trunk/57 transport-belt -76,52 W
+e crossing/trunk/58 transport-belt -75,52 W
+e crossing/trunk/59 transport-belt -74,52 W
+e crossing/trunk/60 transport-belt -73,52 W
+e crossing/trunk/61 transport-belt -72,52 W
+e crossing/trunk/62 transport-belt -71,52 W
+e crossing/trunk/63 transport-belt -70,52 W
+e crossing/trunk/64 transport-belt -69,52 W
+e crossing/trunk/65 transport-belt -68,52 W
+e crossing/trunk/66 transport-belt -67,52 W
+e crossing/trunk/67 transport-belt -66,52 W
+e crossing/trunk/68 transport-belt -65,52 W
+e crossing/trunk/69 transport-belt -64,52 W
+e crossing/trunk/70 transport-belt -112,52 W
+e crossing/trunk/71 transport-belt -112,53 S
+e crossing/trunk/72 transport-belt -113,52 W
+e crossing/trunk/73 transport-belt -114,52 W
+e crossing/trunk/74 small-electric-pole -114,53
+e crossing/trunk/75 transport-belt -115,52 S
+e crossing/trunk/76 transport-belt -115,53 S
+e crossing/trunk/77 transport-belt -112,54 E
+e crossing/trunk/78 transport-belt -111,54 E
+e crossing/trunk/79 transport-belt -110,54 E
+e crossing/trunk/80 transport-belt -109,54 S
+e crossing/trunk/81 transport-belt -113,66 E
+e crossing/trunk/82 transport-belt -112,66 E
+e crossing/trunk/83 transport-belt -111,66 E
+e crossing/trunk/84 transport-belt -110,66 E
+e crossing/trunk/85 transport-belt -109,66
+e crossing/trunk/86 transport-belt -109,55 E
+e crossing/trunk/87 transport-belt -109,65 E
+e crossing/trunk/88 transport-belt -115,54 W
+e crossing/trunk/89 transport-belt -116,54 W
+e crossing/trunk/90 transport-belt -117,54 S
+e crossing/trunk/91 transport-belt -117,55 S
+e crossing/trunk/92 transport-belt -117,56 S
+e crossing/trunk/93 transport-belt -117,62 S
+e crossing/trunk/94 transport-belt -117,63 S
+e crossing/trunk/95 transport-belt -117,64 S
+e crossing/trunk/96 transport-belt -117,65 S
+e crossing/trunk/97 transport-belt -117,66 E
+e crossing/trunk/98 transport-belt -116,66 E
+e crossing/trunk/99 transport-belt -115,66 E
+e crossing/trunk/100 transport-belt -114,66 E
+e crossing/trunk/101 small-electric-pole -118,59
+e crossing/trunk/102 small-electric-pole -118,55
+e crossing/trunk/103 transport-belt -113,56 E
+e crossing/trunk/104 transport-belt -113,64 E
+e crossing/trunk/105 transport-belt -110,55 E
+e crossing/trunk/106 transport-belt -110,65 E

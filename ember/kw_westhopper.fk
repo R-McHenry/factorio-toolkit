@@ -1,5 +1,7 @@
 module WestCoalHopper box (0,0) (0,1) {
   parts = Literal<file="kw_westhopper.ent"> @(0,0)
+  port reserve: in coal @cells (0,0)
   port toMill: out coal @(0,1,s)
+  net coal: reserve -> toMill
 }
 hopper = WestCoalHopper @(-78,50)

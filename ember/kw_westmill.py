@@ -102,8 +102,8 @@ def build():
     for x in (-154,-148,-142):
         for y in (72,80,88):p.pole(x,y)
     p.save(PIT,Path(PIT+'.fk').read_text())
-    # The two ore lanes stay on the surface. A long arm carries only the
-    # lower row's coal over both ore lines. No shared splitter is required.
+    # The two ore lanes stay on the surface. The pipe shop and the
+    # lower row share the coal tunnel exit south of both ore belts.
     from spine_build import build as compile_module
     compile_module(BLEND)
     p=Parts()
@@ -246,24 +246,21 @@ def check(p=None):
                 q=peer
             else:q=q[0]+dx,q[1]+dy
         return visited|{goal}
-    assert total['splitter']==0
+    assert total['splitter']==1
     for (x,y),d in drills.items():
         walk((x,y+2*STEP[d][1]),(-109,55 if y<80 else 65))
-    walk((-64,52),(-109,55))
-    assert occupied[-113,52]==(BLEND,'long-handed-inserter',4)
-    assert (-111,52) in walk((-64,52),(-112,53))
-    walk((-115,52),(-117,57))
-    # Direct the pickup away from the ore running immediately below it.
-    assert belts[-117,57][1]==12 and (-118,57) not in belts
+    walk((-64,52),(-110,52))
+    assert all(occupied[-110,y]==(BLEND,'splitter',12) for y in (52,53))
+    walk((-111,53),(-109,55))
+    assert belts[-117,57]==('underground-belt',8,'in')
+    assert belts[-117,61]==('underground-belt',8,'out')
     assert belts[-110,55]==belts[-110,65]==('transport-belt',4,None)
-    assert occupied[-117,59] == (BLEND,'long-handed-inserter',0)
     for y in (58,60):
         assert occupied[-117,y] == (PIT,'transport-belt',4)
-    walk((-117,61),(-109,65))
-    assert occupied[-80,50]==(BLEND,'long-handed-inserter',4)
-    assert occupied[-78,50][1]=='iron-chest'
-    walk((-82,50),(-109,55))
-    assert not any(n == 'underground-belt' for m,n,_ in occupied.values() if m == BLEND)
+    assert (-117,61) in walk((-111,52),(-109,65))
+    assert occupied[-78,50][1]=='iron-chest' and occupied[-78,51][1:]==('inserter',0)
+    walk((-78,52),(-110,52))
+    assert not any(n == 'long-handed-inserter' for m,n,_ in occupied.values() if m == BLEND)
     path=walk((-108,60),(-59,60))
     for sign in (-1,1):
         y=60+5*sign

@@ -1,7 +1,9 @@
 fkp 3 kw_wellpipe
-inst site module origin -127,60 rot 0 box 0,0,16,11
+inst site module origin -127,60 rot 0
 inst site/bin module origin -111,70 rot 0 box 0,0,0,0
 inst site/bin/m literal origin -111,70 rot 0
+inst site/bore module origin -117,57 rot 0 box 0,0,0,4
+inst site/bore/path literal origin -117,57 rot 0
 inst site/ends module origin -114,70 rot 0 box -1,-1,1,1
 inst site/ends/m literal origin -114,70 rot 0
 inst site/furnace0 module origin -126,64 rot 0 box -1,-1,0,0
@@ -16,6 +18,7 @@ inst site/line literal origin -127,60 rot 0
 inst site/taps literal origin -127,60 rot 0
 inst site/tube module origin -118,70 rot 0 box -1,-1,1,1
 inst site/tube/m literal origin -118,70 rot 0
+net site/bore/fuel
 net site/coal
 net site/collect
 net site/direct

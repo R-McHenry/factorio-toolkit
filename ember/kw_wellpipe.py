@@ -29,9 +29,9 @@ def check(save=False):
     j=judge(d,whole,table)
     errors=[e for e in (*d.findings,*table.findings,*j.findings) if not e.warning]
     assert j.verdict.complete and not errors,errors[:3]
-    old={k:whole.xy(e) for k,e in whole.entities.items() if k.startswith('site/taps/')}
-    assert len(old)==12
-    def spec(l,e):return e.name,l.dir(e) or 0
+    old={k:whole.xy(e) for k,e in whole.entities.items() if k.startswith(('site/taps/','site/bore/'))}
+    assert len(old)==13
+    def spec(l,e):return e.name,l.dir(e) or 0,dict(e.attrs).get('ug')
     used={}
     for f in ('kw_westmill_pit','kw_westmill_bridge'):
         part=read_layout(f+'.fkp')
