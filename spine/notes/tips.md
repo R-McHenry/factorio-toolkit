@@ -308,3 +308,12 @@
   that will not have it. The second egg chamber made three eggs in sixty hours, the labs got half the packs, and nothing showed: the first one worked. A pair of machines is two machines; look at what each has made.
 - A landing pad that asks for its planet's parts takes them out of any hold that comes by. A ship bound elsewhere keeps its load by its timetable (`keeps`).
 - Look at what is under a drill before it is pasted: the coal of Vulcanus was dug at the field's thin edge, five hundred ore to a drill, and with it went carbon, carbide and the packs. A field's heart costs twenty belts more.
+- Whatever only one thing does, stops with that thing. The spider was the only gun at a works whose eggs hatch: fifty-four hatched, fifty-four rockets went, the fifty-fifth
+  killed it, and with it went the next planet, seventeen hours later and unnoticed. A place that makes its own trouble gets its own standing defence.
+- A signal must be something the place allows. The mast that calls the spider home was a lightning rod, and the game puts those up on Fulgora only; the paste said "1 pieces the game
+  refuses" in a log nobody read. Read the first paste of everything that others wait on.
+- Two orders to one hand need the longer one's length written beside the shorter one's wait. I made the patrol longer and did not look at who counts on its end.
+- A button that must hit a moment is pressed often. Ten minutes between presses and ten minutes of the ship's stay miss each other sooner or later.
+- A file that is the sum of others takes their settings along: pasted over a landing pad it wiped what the pad asked for. The sum leaves out whatever has a list of its own.
+- What guards a place goes there with it, or before it. The far copper stood five hours before its lasers did, and was built three times over in that time.
+- Before a changed plan goes to a run that stands, ask what it costs (`lab/back.py`): the same change written two ways cost nothing or sixteen hours.
