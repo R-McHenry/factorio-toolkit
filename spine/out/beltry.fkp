@@ -10,11 +10,9 @@ cover stands
 w 0 copper +power/p0 +power/p1
 w 0 copper +power/p0 +stands/p28_17
 w 0 copper +power/p1 +stands/p46_32
-w 0 copper +stands/p26_9 +stands/p28_17
 w 0 copper +stands/p26_20 +stands/p28_17
 e +power/p0 medium-electric-pole 34,22 power=0
 e +power/p1 medium-electric-pole 40,26 power=0
-e +stands/p26_9 medium-electric-pole 26,9
 e +stands/p26_20 medium-electric-pole 26,20
 e +stands/p28_17 medium-electric-pole 28,17
 e +stands/p46_32 medium-electric-pole 46,32

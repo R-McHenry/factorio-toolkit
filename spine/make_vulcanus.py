@@ -11,6 +11,9 @@ FEW = (" connect_to_logistic_network=true logistic_condition='{\"first_signal\":
        "\"comparator\":\"<\",\"constant\":300}'")
 
 
+INLETS = set(rect(30, -60, 34, -55)) | set(rect(-26, -92, -22, -88)) | set(rect(-23, -21, -21, -17))        # where the works' own lines begin: no pole of a field's line goes there
+
+
 def line(name, start):
     """A field and its line to the works, NAME.fk: the net lays the belt from the row's end at `start`, big poles go up along it, one at every port."""
     src = open(os.path.join(HERE, name + ".fk"), encoding="utf8").read()
@@ -19,7 +22,7 @@ def line(name, start):
     xs, ys = [x for x, _ in ends], [y for _, y in ends]
 
     def edit(d, lay):
-        return d, stood(lay, poles(way(lay, start), BAD | cells(lay), ports=ports))
+        return d, stood(lay, poles(way(lay, start), BAD | cells(lay) | INLETS, ports=ports))
     district(name, box=(min(xs) - 25, min(ys) - 25, max(xs) + 25, max(ys) + 25), planet="vulcanus", edit=edit, keep=rect(*BOX),
              options=dict(work=3_000_000, obstacles=Obstacles(no_underground=SITES["vulcanus", "wet"])))
 

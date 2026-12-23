@@ -528,19 +528,6 @@ w 0 copper +power/p29 +stands/p83_91
 w 0 copper +power/p32 +stands/p83_49
 w 0 copper +power/p33 +power/p35
 w 0 copper +power/p35 +stands/p70_40
-w 0 copper +stands/p41_40 +stands/p48_40
-w 0 copper +stands/p46_32 +stands/p48_40
-w 0 copper +stands/p46_32 +stands/p53_28
-w 0 copper +stands/p47_48 +stands/p47_53
-w 0 copper +stands/p47_48 +stands/p50_43
-w 0 copper +stands/p47_53 +stands/p49_58
-w 0 copper +stands/p47_53 +stands/p54_51
-w 0 copper +stands/p48_40 +stands/p50_43
-w 0 copper +stands/p48_40 +stands/p54_40
-w 0 copper +stands/p54_40 +stands/p62_40
-w 0 copper +stands/p62_40 +stands/p70_40
-w 0 copper +stands/p70_40 +stands/p78_40
-w 0 copper +stands/p78_40 +stands/p86_40
 w 0 copper +stands/p83_49 +stands/p83_51
 w 0 copper +stands/p83_51 +stands/p86_51
 w 0 copper +stands/p83_55 +stands/p86_55
@@ -602,19 +589,7 @@ e +power/p32 small-electric-pole 81,50 power=0
 e +power/p33 small-electric-pole 71,49 power=0
 e +power/p34 small-electric-pole 71,93 power=0
 e +power/p35 small-electric-pole 70,42 power=0
-e +stands/p41_40 medium-electric-pole 41,40
-e +stands/p46_32 medium-electric-pole 46,32
-e +stands/p47_48 small-electric-pole 47,48
-e +stands/p47_53 small-electric-pole 47,53
-e +stands/p48_40 medium-electric-pole 48,40
-e +stands/p49_58 small-electric-pole 49,58
-e +stands/p50_43 small-electric-pole 50,43
-e +stands/p53_28 medium-electric-pole 53,28
-e +stands/p54_40 medium-electric-pole 54,40
-e +stands/p54_51 small-electric-pole 54,51
-e +stands/p62_40 medium-electric-pole 62,40
 e +stands/p70_40 medium-electric-pole 70,40
-e +stands/p78_40 medium-electric-pole 78,40
 e +stands/p83_49 small-electric-pole 83,49
 e +stands/p83_51 small-electric-pole 83,51
 e +stands/p83_55 small-electric-pole 83,55
@@ -628,7 +603,6 @@ e +stands/p83_83 small-electric-pole 83,83
 e +stands/p83_87 small-electric-pole 83,87
 e +stands/p83_91 small-electric-pole 83,91
 e +stands/p83_93 small-electric-pole 83,93
-e +stands/p86_40 medium-electric-pole 86,40
 e +stands/p86_49 small-electric-pole 86,49
 e +stands/p86_51 small-electric-pole 86,51
 e +stands/p86_55 small-electric-pole 86,55

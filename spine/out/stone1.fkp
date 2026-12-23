@@ -51,28 +51,14 @@ cover power
 cover stands
 w 0 copper +power/p0 +power/p1
 w 0 copper +power/p1 link/l/5
-w 0 copper +stands/p41_40 +stands/p48_40
-w 0 copper +stands/p46_32 +stands/p48_40
 w 0 copper +stands/p46_32 link/l/1
-w 0 copper +stands/p48_40 +stands/p54_40
-w 0 copper +stands/p54_40 +stands/p62_40
-w 0 copper +stands/p62_40 +stands/p70_40
-w 0 copper +stands/p70_40 +stands/p78_40
-w 0 copper +stands/p78_40 +stands/p86_40
 w 0 copper link/l/1 link/l/2
 w 0 copper link/l/2 link/l/3
 w 0 copper link/l/3 link/l/4
 w 0 copper link/l/4 link/l/5
 e +power/p0 medium-electric-pole 66,-13 power=0
 e +power/p1 medium-electric-pole 65,-6 power=0
-e +stands/p41_40 medium-electric-pole 41,40
 e +stands/p46_32 medium-electric-pole 46,32
-e +stands/p48_40 medium-electric-pole 48,40
-e +stands/p54_40 medium-electric-pole 54,40
-e +stands/p62_40 medium-electric-pole 62,40
-e +stands/p70_40 medium-electric-pole 70,40
-e +stands/p78_40 medium-electric-pole 78,40
-e +stands/p86_40 medium-electric-pole 86,40
 e link/l/1 medium-electric-pole 53,28
 e link/l/2 medium-electric-pole 58,21
 e link/l/3 medium-electric-pole 62,14

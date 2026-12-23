@@ -25,6 +25,16 @@ w 0 copper +power/p15 +stands/p530_-125
 w 0 copper +power/p16 +power/p17
 w 0 copper +power/p17 +power/p18
 w 0 copper +power/p18 +power/p19
+w 0 copper +stands/p491_-125 +stands/p505_-143
+w 0 copper +stands/p505_-143 +stands/p530_-125
+w 0 copper +stands/p523_-137 +stands/p532_-137
+w 0 copper +stands/p530_-125 +stands/p532_-134
+w 0 copper +stands/p532_-134 +stands/p532_-137
+w 0 copper +stands/p532_-137 +stands/p539_-137
+w 0 copper +stands/p539_-137 +stands/p546_-137
+w 0 copper +stands/p546_-137 +stands/p553_-140
+w 0 copper +stands/p553_-140 +stands/p554_-134
+w 0 copper +stands/p553_-140 +stands/p557_-143
 e +power/p0 medium-electric-pole 543,-76 power=0
 e +power/p1 medium-electric-pole 536,-76 power=0
 e +power/p2 medium-electric-pole 550,-76 power=0
@@ -45,7 +55,17 @@ e +power/p16 medium-electric-pole 535,-109 power=0
 e +power/p17 medium-electric-pole 537,-101 power=0
 e +power/p18 medium-electric-pole 536,-94 power=0
 e +power/p19 medium-electric-pole 536,-85 power=0
+e +stands/p491_-125 big-electric-pole 491,-125
+e +stands/p505_-143 big-electric-pole 505,-143
+e +stands/p523_-137 medium-electric-pole 523,-137
 e +stands/p530_-125 big-electric-pole 530,-125
+e +stands/p532_-134 medium-electric-pole 532,-134
+e +stands/p532_-137 medium-electric-pole 532,-137
+e +stands/p539_-137 medium-electric-pole 539,-137
+e +stands/p546_-137 medium-electric-pole 546,-137
+e +stands/p553_-140 medium-electric-pole 553,-140
+e +stands/p554_-134 medium-electric-pole 554,-134
+e +stands/p557_-143 medium-electric-pole 557,-143
 e p1/p/m roboport 515,-77
 e ~a/b0 transport-belt 521,-78 W net=a
 e ~a/b1 transport-belt 520,-78 W net=a

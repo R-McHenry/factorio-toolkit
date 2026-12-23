@@ -48,12 +48,6 @@ w 0 copper +power/p7 +power/p8
 w 0 copper +power/p8 +power/p11
 w 0 copper +power/p9 +power/p12
 w 0 copper +power/p12 +stands/p94_214
-w 0 copper +stands/p94_207 +stands/p94_214
-w 0 copper +stands/p94_207 +stands/p98_206
-w 0 copper +stands/p94_214 +stands/p94_221
-w 0 copper +stands/p94_221 +stands/p94_228
-w 0 copper +stands/p94_228 +stands/p95_228
-w 0 copper +stands/p95_228 +stands/p95_237
 e +power/p0 small-electric-pole 81,222 power=0
 e +power/p1 small-electric-pole 81,218 power=0
 e +power/p2 small-electric-pole 61,222 power=0
@@ -67,13 +61,7 @@ e +power/p9 small-electric-pole 84,219 power=0
 e +power/p10 small-electric-pole 84,227 power=0
 e +power/p11 small-electric-pole 69,216 power=0
 e +power/p12 small-electric-pole 87,213 power=0
-e +stands/p94_207 small-electric-pole 94,207
 e +stands/p94_214 small-electric-pole 94,214
-e +stands/p94_221 small-electric-pole 94,221
-e +stands/p94_228 small-electric-pole 94,228
-e +stands/p95_228 medium-electric-pole 95,228
-e +stands/p95_237 medium-electric-pole 95,237
-e +stands/p98_206 small-electric-pole 98,206
 e gr1/m/m assembling-machine-2 84,224 recipe=grenade
 e gr2/m/m assembling-machine-2 78,224 recipe=grenade
 e mag/m/m assembling-machine-2 84,217 recipe=firearm-magazine

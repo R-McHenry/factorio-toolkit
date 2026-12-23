@@ -323,7 +323,10 @@ paste out/plant.fkp @0,0 ghosts
       paste out/spine_a7.fkp @0,0 ghosts
       paste out/spine_b7.fkp @0,0 ghosts
       export: paste out/mall3.fkp @0,0 ghosts
-      paste out/wares.fkp @0,0 ghosts    # its chests come out of the third mall
+      when built export and research logistic-system      # the kit's ten asking chests all have work: more of them take packs from orbit, and the third mall makes them
+      paste out/mall3_ask.fkp @0,0 ghosts
+      paste out/refined.fkp @0,0 ghosts
+      paste out/wares.fkp @0,0 ghosts
     ]
     [ # lasting power ahead of all that: the kit's cells burn out at some thirteen hours, and a base in the dark was eaten whole. The road wants only ports,
       # poles and pipes; the works' first cells go into the kit's chest too, for that asks still, so with them the time is no matter any more

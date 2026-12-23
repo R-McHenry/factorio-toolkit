@@ -100,3 +100,9 @@ net cu: cu_ -> cu.feed
 net loop limited "a hand onto the loop stops while the reader counts its limit": i1.take, i2.take, i3.take, i4.take, i5.take, i6.take -> i1.feed, i2.feed, i3.feed, i4.feed, i5.feed, i6.feed, n1.feed, n2.feed, n3.feed, n4.feed, n5.feed, n6.feed, n7.feed, n8.feed, n9.feed, n10.feed, n11.feed, n12.feed, s1.feed, s2.feed, s3.feed, s4.feed, s5.feed, s6.feed, s7.feed, s8.feed, s9.feed
 net north limited "a maker stops while the network holds its limit": n1.take, n2.take, n3.take, n4.take, n5.take, n6.take, n7.take, n8.take, n9.take, n10.take, n11.take, n12.take -> storen.fill
 net south limited "a maker stops while the network holds its limit": s1.take, s2.take, s3.take, s4.take, s5.take, s6.take, s7.take, s8.take, s9.take -> stores.fill
+
+# its light, from the port north of it: the ribs that stand between them are pasted later and take longer
+module Light box (89, 246) (95, 260) {
+  p = Literal<file="ents/mall2light.ent"> @(0, 0)
+}
+light = Light @(0, 0)

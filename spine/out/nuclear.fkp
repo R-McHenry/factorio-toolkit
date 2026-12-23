@@ -1,12 +1,10 @@
 fkp 3 nuclear
-inst east module origin 445,66 rot 1 box -15,-32,14,-6
+inst east module origin 445,66 rot 1 box -15,-34,14,-6
 inst east/a literal origin 445,66 rot 1
 inst north module origin 446,66 rot 0 box -15,-27,14,-6
 inst north/a literal origin 446,66 rot 0
-inst north/c1 module origin 443,59 rot 0 box 0,0,0,0
-inst north/c1/m literal origin 443,59 rot 0
-inst north/c2 module origin 448,59 rot 0 box 0,0,0,0
-inst north/c2/m literal origin 448,59 rot 0
+inst north/b1 literal origin 443,59 rot 0
+inst north/b2 literal origin 448,59 rot 0
 inst p1 module origin 485,65 rot 1 box 0,0,0,0
 inst p1/m literal origin 485,65 rot 1
 inst p2 module origin 485,67 rot 1 box 0,0,0,0
@@ -29,22 +27,23 @@ inst r4 module origin 448,68 rot 0 box -2,-2,2,2
 inst r4/m literal origin 448,68 rot 0
 inst south module origin 445,65 rot 2 box -15,-27,14,-6
 inst south/a literal origin 445,65 rot 2
-inst south/c1 module origin 448,72 rot 2 box 0,0,0,0
-inst south/c1/m literal origin 448,72 rot 2
-inst south/c2 module origin 443,72 rot 2 box 0,0,0,0
-inst south/c2/m literal origin 443,72 rot 2
-inst west module origin 446,65 rot 3 box -15,-32,14,-6
+inst south/b1 literal origin 448,72 rot 2
+inst south/b2 literal origin 443,72 rot 2
+inst tap module origin 424,84 rot 0 box 0,0,1,0
+inst tap/l literal origin 424,84 rot 0
+inst west module origin 446,65 rot 3 box -15,-34,14,-6
 inst west/a literal origin 446,65 rot 3
+net cells
 net water
 cover power
 cover stands
 w 0 copper +power/p0 +power/p1
 w 0 copper +power/p0 +power/p3
-w 0 copper +power/p0 +power/p5
-w 0 copper +power/p1 +power/p11
+w 0 copper +power/p1 +power/p5
 w 0 copper +power/p2 +power/p3
-w 0 copper +power/p2 +power/p9
-w 0 copper +power/p3 +power/p7
+w 0 copper +power/p2 +power/p7
+w 0 copper +power/p3 +power/p9
+w 0 copper +power/p3 +power/p11
 w 0 copper +power/p4 +power/p5
 w 0 copper +power/p4 south/a/84
 w 0 copper +power/p6 +power/p7
@@ -60,18 +59,18 @@ w temp red north/a/f1 north/a/f2
 w temp red north/a/f1 r1/m/m
 w temp red r1/m/m south/a/f2
 w temp red south/a/f1 south/a/f2
-e +power/p0 medium-electric-pole 447,71 power=0
-e +power/p1 medium-electric-pole 444,71 power=0
-e +power/p2 medium-electric-pole 444,60 power=0
-e +power/p3 medium-electric-pole 451,63 power=0
-e +power/p4 medium-electric-pole 459,79 power=0
-e +power/p5 medium-electric-pole 455,71 power=0
-e +power/p6 medium-electric-pole 459,52 power=0
-e +power/p7 medium-electric-pole 453,58 power=0
-e +power/p8 medium-electric-pole 432,52 power=0
-e +power/p9 medium-electric-pole 436,58 power=0
-e +power/p10 medium-electric-pole 432,79 power=0
-e +power/p11 medium-electric-pole 435,71 power=0
+e +power/p0 medium-electric-pole 444,71 power=0
+e +power/p1 medium-electric-pole 447,71 power=0
+e +power/p2 medium-electric-pole 447,60 power=0
+e +power/p3 medium-electric-pole 440,63 power=0
+e +power/p4 medium-electric-pole 459,80 power=0
+e +power/p5 medium-electric-pole 455,72 power=0
+e +power/p6 medium-electric-pole 459,57 power=0
+e +power/p7 medium-electric-pole 452,58 power=0
+e +power/p8 medium-electric-pole 432,57 power=0
+e +power/p9 medium-electric-pole 433,58 power=0
+e +power/p10 medium-electric-pole 431,76 power=0
+e +power/p11 medium-electric-pole 433,68 power=0
 e +stands/p416_84 big-electric-pole 416,84
 e +stands/p424_86 medium-electric-pole 424,86
 e +stands/p428_88 medium-electric-pole 428,88
@@ -165,8 +164,8 @@ e north/a/89 steel-chest 441,59
 e north/a/90 steel-chest 450,59
 e north/a/f1 fast-inserter 443,60 circuit_condition='{"comparator":"<","constant":620,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true
 e north/a/f2 fast-inserter 448,60 circuit_condition='{"comparator":"<","constant":620,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true
-e north/c1/m/m requester-chest 443,59 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"uranium-fuel-cell","quality":"normal"}],"index":1}]}'
-e north/c2/m/m requester-chest 448,59 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"uranium-fuel-cell","quality":"normal"}],"index":1}]}'
+e north/b1/b transport-belt 443,59 S
+e north/b2/b transport-belt 448,59 S
 e p1/m/m offshore-pump 485,65 E
 e p2/m/m offshore-pump 485,67 E
 e p3/m/m offshore-pump 485,69 E
@@ -267,40 +266,160 @@ e south/a/89 steel-chest 450,72 S
 e south/a/90 steel-chest 441,72 S
 e south/a/f1 fast-inserter 448,71 S circuit_condition='{"comparator":"<","constant":620,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true
 e south/a/f2 fast-inserter 443,71 S circuit_condition='{"comparator":"<","constant":620,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true
-e south/c1/m/m requester-chest 448,72 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"uranium-fuel-cell","quality":"normal"}],"index":1}]}'
-e south/c2/m/m requester-chest 443,72 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"uranium-fuel-cell","quality":"normal"}],"index":1}]}'
+e south/b1/b transport-belt 448,72
+e south/b2/b transport-belt 443,72
+e tap/l/1 inserter 424,84 W
+e tap/l/2 transport-belt 425,84 E
+e ~cells/b0 transport-belt 426,84 E net=cells
+e ~cells/b1 transport-belt 427,84 E net=cells
+e ~cells/b2 transport-belt 428,84 E net=cells
+e ~cells/b3 transport-belt 430,84 net=cells
+e ~cells/b4 transport-belt 430,83 net=cells
+e ~cells/b5 transport-belt 430,82 net=cells
+e ~cells/b6 transport-belt 430,81 net=cells
+e ~cells/b7 transport-belt 430,80 net=cells
+e ~cells/b8 transport-belt 430,79 E net=cells
+e ~cells/b9 transport-belt 431,79 E net=cells
+e ~cells/b10 transport-belt 432,79 net=cells
+e ~cells/b11 transport-belt 432,78 net=cells
+e ~cells/b12 transport-belt 432,77 net=cells
+e ~cells/b13 transport-belt 432,76 net=cells
+e ~cells/b14 transport-belt 432,75 net=cells
+e ~cells/b15 transport-belt 432,74 net=cells
+e ~cells/b16 transport-belt 432,73 E net=cells
+e ~cells/b17 transport-belt 433,73 E net=cells
+e ~cells/b18 transport-belt 434,73 E net=cells
+e ~cells/b19 transport-belt 435,73 E net=cells
+e ~cells/b20 transport-belt 436,73 E net=cells
+e ~cells/b21 transport-belt 437,73 E net=cells
+e ~cells/b22 transport-belt 438,73 E net=cells
+e ~cells/b23 transport-belt 440,73 E net=cells
+e ~cells/b24 transport-belt 441,73 E net=cells
+e ~cells/b25 transport-belt 442,73 E net=cells
+e ~cells/b26 transport-belt 443,73 net=cells
+e ~cells/b27 transport-belt 440,72 net=cells
+e ~cells/b28 transport-belt 440,71 net=cells
+e ~cells/b29 transport-belt 440,70 net=cells
+e ~cells/b30 transport-belt 440,69 net=cells
+e ~cells/b31 transport-belt 440,68 net=cells
+e ~cells/b32 transport-belt 440,61 net=cells
+e ~cells/b33 transport-belt 440,60 net=cells
+e ~cells/b34 transport-belt 440,59 net=cells
+e ~cells/b35 transport-belt 440,58 E net=cells
+e ~cells/b36 transport-belt 441,58 E net=cells
+e ~cells/b37 transport-belt 442,58 E net=cells
+e ~cells/b38 transport-belt 443,58 S net=cells
+e ~cells/b39 transport-belt 430,85 E net=cells
+e ~cells/b40 transport-belt 431,85 E net=cells
+e ~cells/b41 transport-belt 432,85 S net=cells
+e ~cells/b42 transport-belt 432,86 S net=cells
+e ~cells/b43 transport-belt 432,87 S net=cells
+e ~cells/b44 transport-belt 432,88 S net=cells
+e ~cells/b45 transport-belt 432,89 S net=cells
+e ~cells/b46 transport-belt 432,90 S net=cells
+e ~cells/b47 transport-belt 432,91 S net=cells
+e ~cells/b48 transport-belt 432,92 E net=cells
+e ~cells/b49 transport-belt 433,92 E net=cells
+e ~cells/b50 transport-belt 434,92 E net=cells
+e ~cells/b51 transport-belt 435,92 E net=cells
+e ~cells/b52 transport-belt 436,92 E net=cells
+e ~cells/b53 transport-belt 437,92 E net=cells
+e ~cells/b54 transport-belt 438,92 E net=cells
+e ~cells/b55 transport-belt 439,92 E net=cells
+e ~cells/b56 transport-belt 440,92 E net=cells
+e ~cells/b57 transport-belt 441,92 E net=cells
+e ~cells/b58 transport-belt 442,92 E net=cells
+e ~cells/b59 transport-belt 449,92 E net=cells
+e ~cells/b60 transport-belt 450,92 E net=cells
+e ~cells/b61 transport-belt 451,92 E net=cells
+e ~cells/b62 transport-belt 452,92 E net=cells
+e ~cells/b63 transport-belt 453,92 E net=cells
+e ~cells/b64 transport-belt 454,92 E net=cells
+e ~cells/b65 transport-belt 455,92 E net=cells
+e ~cells/b66 transport-belt 456,92 E net=cells
+e ~cells/b67 transport-belt 457,92 E net=cells
+e ~cells/b68 transport-belt 458,92 E net=cells
+e ~cells/b69 transport-belt 459,92 net=cells
+e ~cells/b70 transport-belt 459,91 net=cells
+e ~cells/b71 transport-belt 459,90 net=cells
+e ~cells/b72 transport-belt 459,89 net=cells
+e ~cells/b73 transport-belt 459,88 net=cells
+e ~cells/b74 transport-belt 459,87 net=cells
+e ~cells/b75 transport-belt 459,86 net=cells
+e ~cells/b76 transport-belt 459,85 net=cells
+e ~cells/b77 transport-belt 459,78 net=cells
+e ~cells/b78 transport-belt 459,77 net=cells
+e ~cells/b79 transport-belt 459,76 net=cells
+e ~cells/b80 transport-belt 459,75 net=cells
+e ~cells/b81 transport-belt 459,74 net=cells
+e ~cells/b82 transport-belt 459,73 W net=cells
+e ~cells/b83 transport-belt 458,73 W net=cells
+e ~cells/b84 transport-belt 457,73 W net=cells
+e ~cells/b85 transport-belt 456,73 W net=cells
+e ~cells/b86 transport-belt 455,73 W net=cells
+e ~cells/b87 transport-belt 454,73 W net=cells
+e ~cells/b88 transport-belt 453,73 W net=cells
+e ~cells/b89 transport-belt 451,73 W net=cells
+e ~cells/b90 transport-belt 450,73 W net=cells
+e ~cells/b91 transport-belt 449,73 W net=cells
+e ~cells/b92 transport-belt 448,73 net=cells
+e ~cells/b93 transport-belt 451,72 net=cells
+e ~cells/b94 transport-belt 451,71 net=cells
+e ~cells/b95 transport-belt 451,70 net=cells
+e ~cells/b96 transport-belt 451,69 net=cells
+e ~cells/b97 transport-belt 451,68 net=cells
+e ~cells/b98 transport-belt 451,61 net=cells
+e ~cells/b99 transport-belt 451,60 net=cells
+e ~cells/b100 transport-belt 451,59 net=cells
+e ~cells/b101 transport-belt 451,58 W net=cells
+e ~cells/b102 transport-belt 450,58 W net=cells
+e ~cells/b103 transport-belt 449,58 W net=cells
+e ~cells/b104 transport-belt 448,58 S net=cells
+e ~cells/s0 splitter 429,85 E net=cells
+e ~cells/s1 splitter 439,73 E net=cells
+e ~cells/s2 splitter 452,72 W net=cells
+e ~cells/u0 underground-belt 440,67 net=cells ug=in
+e ~cells/u1 underground-belt 440,62 net=cells ug=out
+e ~cells/u2 underground-belt 443,92 E net=cells ug=in
+e ~cells/u3 underground-belt 448,92 E net=cells ug=out
+e ~cells/u4 underground-belt 459,84 net=cells ug=in
+e ~cells/u5 underground-belt 459,79 net=cells ug=out
+e ~cells/u6 underground-belt 451,67 net=cells ug=in
+e ~cells/u7 underground-belt 451,62 net=cells ug=out
 e ~water/g0 pipe-to-ground 445,94 W net=water
 e ~water/g1 pipe-to-ground 455,94 E net=water
 e ~water/g2 pipe-to-ground 456,94 W net=water
 e ~water/g3 pipe-to-ground 466,94 E net=water
 e ~water/g4 pipe-to-ground 467,94 W net=water
 e ~water/g5 pipe-to-ground 477,94 E net=water
-e ~water/g6 pipe-to-ground 478,93 S net=water
-e ~water/g7 pipe-to-ground 478,83 net=water
-e ~water/g8 pipe-to-ground 478,82 S net=water
-e ~water/g9 pipe-to-ground 478,72 net=water
+e ~water/g6 pipe-to-ground 482,93 S net=water
+e ~water/g7 pipe-to-ground 482,85 net=water
+e ~water/g8 pipe-to-ground 482,84 S net=water
+e ~water/g9 pipe-to-ground 482,74 net=water
 e ~water/g10 pipe-to-ground 448,38 W net=water
 e ~water/g11 pipe-to-ground 458,38 E net=water
 e ~water/g12 pipe-to-ground 459,38 W net=water
-e ~water/g13 pipe-to-ground 468,38 E net=water
-e ~water/g14 pipe-to-ground 469,38 W net=water
-e ~water/g15 pipe-to-ground 478,38 E net=water
-e ~water/g16 pipe-to-ground 479,39 net=water
-e ~water/g17 pipe-to-ground 479,48 S net=water
-e ~water/g18 pipe-to-ground 479,49 net=water
-e ~water/g19 pipe-to-ground 479,56 S net=water
-e ~water/g20 pipe-to-ground 479,57 net=water
-e ~water/g21 pipe-to-ground 479,66 S net=water
-e ~water/g22 pipe-to-ground 413,63 S net=water
-e ~water/g23 pipe-to-ground 413,53 net=water
-e ~water/g24 pipe-to-ground 413,52 S net=water
-e ~water/g25 pipe-to-ground 413,42 net=water
-e ~water/g26 pipe-to-ground 414,37 W net=water
-e ~water/g27 pipe-to-ground 424,37 E net=water
-e ~water/g28 pipe-to-ground 425,37 W net=water
-e ~water/g29 pipe-to-ground 435,37 E net=water
-e ~water/g30 pipe-to-ground 436,37 W net=water
-e ~water/g31 pipe-to-ground 446,37 E net=water
+e ~water/g13 pipe-to-ground 469,38 E net=water
+e ~water/g14 pipe-to-ground 470,38 W net=water
+e ~water/g15 pipe-to-ground 480,38 E net=water
+e ~water/g16 pipe-to-ground 481,39 net=water
+e ~water/g17 pipe-to-ground 481,48 S net=water
+e ~water/g18 pipe-to-ground 481,49 net=water
+e ~water/g19 pipe-to-ground 481,56 S net=water
+e ~water/g20 pipe-to-ground 481,57 net=water
+e ~water/g21 pipe-to-ground 481,66 S net=water
+e ~water/g22 pipe-to-ground 410,65 net=water
+e ~water/g23 pipe-to-ground 410,75 S net=water
+e ~water/g24 pipe-to-ground 410,76 net=water
+e ~water/g25 pipe-to-ground 410,85 S net=water
+e ~water/g26 pipe-to-ground 410,86 net=water
+e ~water/g27 pipe-to-ground 410,93 S net=water
+e ~water/g28 pipe-to-ground 411,94 W net=water
+e ~water/g29 pipe-to-ground 421,94 E net=water
+e ~water/g30 pipe-to-ground 422,94 W net=water
+e ~water/g31 pipe-to-ground 432,94 E net=water
+e ~water/g32 pipe-to-ground 433,94 W net=water
+e ~water/g33 pipe-to-ground 443,94 E net=water
 e ~water/p0 pipe 484,67 S net=water
 e ~water/p1 pipe 484,66 S net=water
 e ~water/p2 pipe 484,65 S net=water
@@ -311,25 +430,20 @@ e ~water/p6 pipe 484,70 S net=water
 e ~water/p7 pipe 483,73 S net=water
 e ~water/p8 pipe 483,72 S net=water
 e ~water/p9 pipe 483,71 S net=water
-e ~water/p10 pipe 478,67 S net=water
-e ~water/p11 pipe 479,67 S net=water
-e ~water/p12 pipe 480,67 S net=water
-e ~water/p13 pipe 481,67 S net=water
-e ~water/p14 pipe 482,67 S net=water
-e ~water/p15 pipe 483,67 S net=water
-e ~water/p16 pipe 444,93 S net=water
-e ~water/p17 pipe 444,94 S net=water
-e ~water/p18 pipe 478,94 S net=water
-e ~water/p19 pipe 478,71 S net=water
-e ~water/p20 pipe 478,70 S net=water
-e ~water/p21 pipe 478,69 S net=water
-e ~water/p22 pipe 478,68 S net=water
-e ~water/p23 pipe 447,38 S net=water
-e ~water/p24 pipe 479,38 S net=water
-e ~water/p25 pipe 413,64 S net=water
-e ~water/p26 pipe 413,41 S net=water
-e ~water/p27 pipe 413,40 S net=water
-e ~water/p28 pipe 413,39 S net=water
-e ~water/p29 pipe 413,38 S net=water
-e ~water/p30 pipe 413,37 S net=water
-e ~water/p31 pipe 447,37 S net=water
+e ~water/p10 pipe 480,67 S net=water
+e ~water/p11 pipe 481,67 S net=water
+e ~water/p12 pipe 482,67 S net=water
+e ~water/p13 pipe 483,67 S net=water
+e ~water/p14 pipe 444,93 S net=water
+e ~water/p15 pipe 444,94 S net=water
+e ~water/p16 pipe 478,94 S net=water
+e ~water/p17 pipe 479,94 S net=water
+e ~water/p18 pipe 480,94 S net=water
+e ~water/p19 pipe 481,94 S net=water
+e ~water/p20 pipe 482,94 S net=water
+e ~water/p21 pipe 482,73 S net=water
+e ~water/p22 pipe 447,38 S net=water
+e ~water/p23 pipe 481,38 S net=water
+e ~water/p24 pipe 411,64 S net=water
+e ~water/p25 pipe 410,64 S net=water
+e ~water/p26 pipe 410,94 S net=water

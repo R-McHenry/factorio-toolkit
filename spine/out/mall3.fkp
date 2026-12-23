@@ -261,17 +261,14 @@ e +power/p23 medium-electric-pole 54,287 power=0
 e +stands/p51_280 medium-electric-pole 51,280
 e br/b/b transport-belt 86,308 W
 e br/l/h fast-inserter 85,308 E circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"stone-brick","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"stone-brick","quality":"normal"}]' use_filters=true
-e co/c/m/m requester-chest 74,311 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"concrete","quality":"normal"}],"index":1}]}'
 e co/l/h fast-inserter 74,310 S circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"concrete","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"concrete","quality":"normal"}]' use_filters=true
 e cu/b/b transport-belt 86,309 W
 e cu/l/h fast-inserter 85,309 E circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"copper-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
 e fe/b/b transport-belt 86,304 W
 e fe/l/h fast-inserter 85,304 E circuit_condition='{"comparator":"<","constant":45,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e fi/c/m/m requester-chest 76,311 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"fast-inserter","quality":"normal"}],"index":1}]}'
 e fi/l/h fast-inserter 76,310 S circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"fast-inserter","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"fast-inserter","quality":"normal"}]' use_filters=true
 e gc/b/b transport-belt 86,303 W
 e gc/l/h fast-inserter 85,303 E circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"electronic-circuit","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
-e hp/c/m/m requester-chest 72,311 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"heat-pipe","quality":"normal"}],"index":1}]}'
 e hp/l/h fast-inserter 72,310 S circuit_condition='{"comparator":"<","constant":6,"first_signal":{"name":"heat-pipe","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"heat-pipe","quality":"normal"}]' use_filters=true
 e i1/a/m/m assembling-machine-2 49,306 recipe=iron-gear-wheel
 e i1/l/in1 fast-inserter 48,304
@@ -445,7 +442,6 @@ e porw_/p/m roboport 69,306
 e rc/b/b transport-belt 86,306 W
 e rc/l/h fast-inserter 85,306 E circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"advanced-circuit","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"advanced-circuit","quality":"normal"}]' use_filters=true
 e read/r/b transport-belt 84,305 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
-e rf/c/m/m requester-chest 68,311 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
 e rf/l/h fast-inserter 68,310 S circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"flying-robot-frame","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"flying-robot-frame","quality":"normal"}]' use_filters=true
 e s1/a/m/m assembling-machine-2 48,312 S recipe=heating-tower
 e s1/l/in1 fast-inserter 49,310
@@ -471,7 +467,6 @@ e s6/a/m/m assembling-machine-2 63,312 S recipe=rocket-launcher
 e s6/l/in1 fast-inserter 64,310
 e s6/l/in2 fast-inserter 62,310
 e s6/l/out fast-inserter 63,314 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"rocket-launcher","type":"item"}}'
-e sf/c/m/m requester-chest 70,311 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":4,"index":1,"name":"stone-furnace","quality":"normal"}],"index":1}]}'
 e sf/l/h fast-inserter 70,310 S circuit_condition='{"comparator":"<","constant":2,"first_signal":{"name":"stone-furnace","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"stone-furnace","quality":"normal"}]' use_filters=true
 e shelfn/l/1 transport-belt 47,297 E
 e shelfn/l/2 transport-belt 48,297 E
@@ -551,15 +546,12 @@ e shelfs/l/37 transport-belt 83,315 E
 e shelfs/l/38 transport-belt 84,315 E
 e sn/b/b transport-belt 86,307 W
 e sn/l/h fast-inserter 85,307 E circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"stone","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"}]' use_filters=true
-e sp/c/m/m requester-chest 78,311 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":4,"index":1,"name":"splitter","quality":"normal"}],"index":1}]}'
 e sp/l/h fast-inserter 78,310 S circuit_condition='{"comparator":"<","constant":2,"first_signal":{"name":"splitter","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"splitter","quality":"normal"}]' use_filters=true
 e st/b/b transport-belt 86,305 W
 e st/l/h fast-inserter 85,305 E circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"steel-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
 e storen/m/m passive-provider-chest 86,297
 e stores/m/m passive-provider-chest 86,315
-e tb/c/m/m requester-chest 82,311 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"transport-belt","quality":"normal"}],"index":1}]}'
 e tb/l/h fast-inserter 82,310 S circuit_condition='{"comparator":"<","constant":9,"first_signal":{"name":"transport-belt","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"transport-belt","quality":"normal"}]' use_filters=true
-e ub/c/m/m requester-chest 80,311 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"underground-belt","quality":"normal"}],"index":1}]}'
 e ub/l/h fast-inserter 80,310 S circuit_condition='{"comparator":"<","constant":4,"first_signal":{"name":"underground-belt","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"underground-belt","quality":"normal"}]' use_filters=true
 e ~br/b0 transport-belt 92,295 S net=br
 e ~br/b1 transport-belt 92,308 W net=br

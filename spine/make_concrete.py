@@ -15,5 +15,5 @@ ent("refined", ["r: assembling-machine-2 150,104 W recipe=refined-concrete",
                 "requester-chest 157,104 " + ask({"iron-plate": 50}), "inserter 156,104 E",
                 "inserter 150,106 N" + keep("refined-concrete", 500), "store: passive-provider-chest 150,107"])
 if __name__ == "__main__":
-    d, lay = district("concrete", pole=WOOD, box=(141, 98, 157, 107), hold=["fine/l/store"])
+    d, lay = district("concrete", pole=WOOD, box=(141, 98, 157, 107), later={"refined": ["fine/"]})      # its two asking chests are more than the kit has: it waits for the research that makes them
     district("oretap", pole=WOOD, box=(104, 35, 109, 39))

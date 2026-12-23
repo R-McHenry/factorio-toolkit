@@ -108,6 +108,7 @@ w 0 copper +stands/p190_151 +stands/p194_154
 w 0 copper +stands/p194_154 +stands/p198_156
 w 0 copper +stands/p194_154 posts/p/19
 w 0 copper +stands/p204_141 posts/p/7
+w 0 copper +stands/p223_70 +stands/p223_76
 w 0 copper posts/p/7 posts/p/8
 w 0 copper posts/p/7 posts/p/19
 w 0 copper posts/p/8 posts/p/9
@@ -130,6 +131,7 @@ e +stands/p190_151 medium-electric-pole 190,151
 e +stands/p194_154 small-electric-pole 194,154
 e +stands/p198_156 small-electric-pole 198,156
 e +stands/p204_141 medium-electric-pole 204,141
+e +stands/p223_70 medium-electric-pole 223,70
 e +stands/p223_76 small-electric-pole 223,76
 e e1/0/p/a pipe-to-ground 229,66 W
 e e1/0/p/b pipe-to-ground 239,66 E

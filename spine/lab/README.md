@@ -8,6 +8,7 @@ goes into the run but what it taught. The first line of each file says what it d
 - ships: `ship.lua`, `sched.lua`, `hold.lua`, `crush.lua`, `flight.lua`, `toll.lua`, `watch_ship.sh`
 - `wanting.lua SURFACE` (a game's word): what chests ask for that no chest in reach of a robot holds.
 - `dry.lua SURFACE`: pipes that hold nothing, run by run: on a base that has run for hours, one that joins nothing.
+- `early.py`: what stands before a rocket flies of things that only packs from orbit unlock, against what the kit brought.
 - `lifts.py`: does the store of each thing a ship asks for hold the least a rocket goes with?
 - `refused.py [RECORD]`: the lines of a play that failed or were refused; its log shows them like any other.
 - benches only: `ahead.py` (a save of the run, all that is still to come up to the silo built free, then the plan played on from there; `ahead.py go PLANET END` goes on with a planet's block), `landing.sh` (a planet's block from nothing), `block.py`, `splice.py`, `freight.py`, `dock.lua`, `stock.lua`, `restock.lua`, `levels.lua`, `albatross.sh`,

@@ -217,26 +217,10 @@ w 0 copper +power/p17 +power/p21
 w 0 copper +power/p17 +power/p30
 w 0 copper +power/p18 +power/p20
 w 0 copper +power/p20 +stands/p63_136
+w 0 copper +power/p25 +stands/p80_136
 w 0 copper +power/p30 =counts/p1
-w 0 copper +stands/p57_130 +stands/p61_131
-w 0 copper +stands/p60_136 +stands/p61_131
-w 0 copper +stands/p60_136 +stands/p63_136
-w 0 copper +stands/p61_131 +stands/p66_130
-w 0 copper +stands/p66_130 +stands/p70_131
-w 0 copper +stands/p69_136 +stands/p70_131
-w 0 copper +stands/p69_136 +stands/p74_136
-w 0 copper +stands/p70_131 +stands/p74_130
-w 0 copper +stands/p74_130 +stands/p79_131
-w 0 copper +stands/p79_131 +stands/p80_136
-w 0 copper +stands/p79_131 +stands/p83_130
-w 0 copper +stands/p83_130 +stands/p88_130
+w 0 copper +stands/p80_136 +stands/p86_136
 w 0 copper +stands/p86_136 +stands/p89_136
-w 0 copper +stands/p88_130 +stands/p92_130
-w 0 copper +stands/p89_136 +stands/p94_137
-w 0 copper +stands/p92_130 +stands/p94_130
-w 0 copper +stands/p94_130 +stands/p94_137
-w 0 copper +stands/p94_137 +stands/p94_144
-w 0 copper +stands/p94_144 +stands/p94_151
 w counts red =counts/p1 i7/l/out
 w counts red =counts/p1 i8/l/out
 w counts red cu1/l/h gc2/l/h
@@ -290,26 +274,10 @@ e +power/p28 small-electric-pole 85,142 power=0
 e +power/p29 small-electric-pole 46,156 power=0
 e +power/p30 small-electric-pole 72,152 power=0
 e +power/p31 small-electric-pole 85,158 power=0
-e +stands/p57_130 small-electric-pole 57,130
-e +stands/p60_136 small-electric-pole 60,136
-e +stands/p61_131 small-electric-pole 61,131
 e +stands/p63_136 small-electric-pole 63,136
-e +stands/p66_130 small-electric-pole 66,130
-e +stands/p69_136 small-electric-pole 69,136
-e +stands/p70_131 small-electric-pole 70,131
-e +stands/p74_130 small-electric-pole 74,130
-e +stands/p74_136 small-electric-pole 74,136
-e +stands/p79_131 small-electric-pole 79,131
 e +stands/p80_136 small-electric-pole 80,136
-e +stands/p83_130 small-electric-pole 83,130
 e +stands/p86_136 small-electric-pole 86,136
-e +stands/p88_130 small-electric-pole 88,130
 e +stands/p89_136 small-electric-pole 89,136
-e +stands/p92_130 small-electric-pole 92,130
-e +stands/p94_130 small-electric-pole 94,130
-e +stands/p94_137 small-electric-pole 94,137
-e +stands/p94_144 small-electric-pole 94,144
-e +stands/p94_151 small-electric-pole 94,151
 e =counts/p1 small-electric-pole 71,152
 e br/b/b transport-belt 86,155
 e br/l/h inserter 86,154 S circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"stone-brick","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"stone-brick","quality":"normal"}]' use_filters=true

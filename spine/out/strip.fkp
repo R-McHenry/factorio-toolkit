@@ -11,9 +11,7 @@ inst s5 module origin 0,0 rot 0 box 139,161,139,470
 inst s5/p literal origin 0,0 rot 0
 cover power
 cover stands
-w 0 copper +stands/p139_154 +stands/p140_151
 w 0 copper +stands/p139_154 s1/p/1
-w 0 copper +stands/p140_151 +stands/p145_152
 w 0 copper s1/p/1 s1/p/2
 w 0 copper s1/p/2 s1/p/3
 w 0 copper s1/p/3 s1/p/4
@@ -32,8 +30,6 @@ w 0 copper s4/p/4 s5/p/1
 w 0 copper s5/p/1 s5/p/2
 w 0 copper s5/p/2 s5/p/3
 e +stands/p139_154 small-electric-pole 139,154
-e +stands/p140_151 small-electric-pole 140,151
-e +stands/p145_152 small-electric-pole 145,152
 e s1/p/1 small-electric-pole 139,161
 e s1/p/2 small-electric-pole 139,168
 e s1/p/3 small-electric-pole 139,175

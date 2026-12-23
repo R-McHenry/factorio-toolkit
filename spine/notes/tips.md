@@ -244,3 +244,8 @@
 - Count a fight in rounds as well as guns. Thirty turrets with five uranium rounds each took the first worm from 30,000 to 8,321 at damage five, then stood empty; the same block at damage six killed it with
   rounds over, and so did eight a gun at damage five. The plan now waits for damage six and loads eight: a fight won by a hair on one replay is lost on the next.
 - `on NAME repeat` in a `[ ]` block holds the block until it has acted once. A "say it again if it didn't work" that is never needed stops everything after it: write a timed second try, or put the trigger outside.
+- Some things of the kit cannot be made again until a rocket has flown: ten asking chests. A free bench gives a design as many as it draws, so four districts asked for thirty-seven, and the lasting power
+  stood behind the one that would have waited for ever. `lab/early.py` counts them. What asks by the hundred is better served by a belt anyway: the reactors' cells now come down one.
+- One missing piece holds a whole `built`. Look at what a stage waits for as a list of single things (a provider chest, a pole line that another branch lays) and bring those first; the second mall stood
+  three hours for a chest and one more in the dark for a pole.
+- Two files that share a tile must write it the same: the later paste turns it. The calcite line ended on the works' first tile and pointed it at a wall.

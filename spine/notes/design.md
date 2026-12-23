@@ -80,7 +80,12 @@ The kit's reactor feeds the starter and the first ribs until its cells are gone,
 `road.fk`: six roboports 48 apart, big poles and one acid pipe, from (199,149) to (413,84). `uranium.fk`: drills on the
 patch (422..440, 101..107), centrifuges and the maker of fuel cells beside them; the hands stop at 200 cells held.
 `nuclear.fk`: four reactors, 480 MW, on the lake's west shore (410..490, 36..97). Each reactor takes a cell at a time
-below its set temperature.
+below its set temperature. The cells come by belt from their maker's chest, in through a corridor two tiles wide between the arms.
+The steelworks and the third iron field wait for it: the kit's 40 MW carry the ribs up to yellow science and no more.
+
+## Asking chests
+The kit's ten, all in work until packs come from orbit: the plant 1, the first mall 1, concrete 1, the second mall 6, uranium 1 (`lab/early.py`). The third mall's own, the refined concrete and the wares
+come after `logistic-system`, the first research that space science pays for.
 
 ## Roboports
 A store belongs to the network only while it lies within 25 cells of a port: a port that moves drops the chests it covered.

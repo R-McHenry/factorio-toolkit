@@ -187,23 +187,6 @@ w 0 copper +power/p18 +stands/p176_203
 w 0 copper +power/p18 +stands/p185_203
 w 0 copper +power/p20 +stands/p139_203
 w 0 copper +power/p20 +stands/p147_202
-w 0 copper +stands/p139_203 +stands/p139_210
-w 0 copper +stands/p139_210 +stands/p139_217
-w 0 copper +stands/p139_217 +stands/p139_224
-w 0 copper +stands/p139_224 +stands/p139_231
-w 0 copper +stands/p139_231 +stands/p139_238
-w 0 copper +stands/p139_238 +stands/p139_245
-w 0 copper +stands/p147_202 +stands/p152_203
-w 0 copper +stands/p152_203 +stands/p156_205
-w 0 copper +stands/p156_205 +stands/p162_205
-w 0 copper +stands/p162_205 +stands/p168_205
-w 0 copper +stands/p168_205 +stands/p171_205
-w 0 copper +stands/p171_205 +stands/p176_203
-w 0 copper +stands/p185_203 +stands/p191_205
-w 0 copper +stands/p191_205 +stands/p194_205
-w 0 copper +stands/p194_205 +stands/p200_205
-w 0 copper +stands/p200_205 +stands/p206_205
-w 0 copper +stands/p206_205 +stands/p209_205
 w nest/count red nest/l/h nest/p/m
 e +power/p0 medium-electric-pole 194,224 power=0
 e +power/p1 medium-electric-pole 173,224 power=0
@@ -227,25 +210,10 @@ e +power/p18 medium-electric-pole 180,198 power=0
 e +power/p19 medium-electric-pole 168,217 power=0
 e +power/p20 medium-electric-pole 143,197 power=0
 e +stands/p139_203 small-electric-pole 139,203
-e +stands/p139_210 small-electric-pole 139,210
-e +stands/p139_217 small-electric-pole 139,217
-e +stands/p139_224 small-electric-pole 139,224
 e +stands/p139_231 small-electric-pole 139,231
-e +stands/p139_238 small-electric-pole 139,238
-e +stands/p139_245 small-electric-pole 139,245
 e +stands/p147_202 small-electric-pole 147,202
-e +stands/p152_203 small-electric-pole 152,203
-e +stands/p156_205 small-electric-pole 156,205
-e +stands/p162_205 small-electric-pole 162,205
-e +stands/p168_205 small-electric-pole 168,205
-e +stands/p171_205 small-electric-pole 171,205
 e +stands/p176_203 small-electric-pole 176,203
 e +stands/p185_203 small-electric-pole 185,203
-e +stands/p191_205 small-electric-pole 191,205
-e +stands/p194_205 small-electric-pole 194,205
-e +stands/p200_205 small-electric-pole 200,205
-e +stands/p206_205 small-electric-pole 206,205
-e +stands/p209_205 small-electric-pole 209,205
 e ele/0/l/1 pipe 170,214
 e ele/0/l/2 pipe 170,232
 e ele/0/l/3 transport-belt 170,216 E

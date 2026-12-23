@@ -28,8 +28,9 @@ net r/1/a
 net r/mate0.0
 cover power
 cover stands
-w 0 copper +power/b33_-56 +power/b47_-30
-w 0 copper +power/b33_-56 +stands/p26_-53
+w 0 copper +power/b28_-53 +power/b36_-57
+w 0 copper +power/b28_-53 +stands/p26_-53
+w 0 copper +power/b36_-57 +power/b47_-30
 w 0 copper +power/b47_-30 +power/b67_-12
 w 0 copper +power/b53_60 +power/b71_64
 w 0 copper +power/b54_16 +power/b67_-12
@@ -40,7 +41,8 @@ w 0 copper +power/b92_77 +power/b109_67
 w 0 copper +power/b109_67 +power/b137_78
 w 0 copper +power/b137_78 +power/p0
 w 0 copper +power/p0 +power/p1
-e +power/b33_-56 big-electric-pole 33,-56
+e +power/b28_-53 medium-electric-pole 28,-53
+e +power/b36_-57 big-electric-pole 36,-57
 e +power/b47_-30 big-electric-pole 47,-30
 e +power/b53_60 big-electric-pole 53,60
 e +power/b54_16 big-electric-pole 54,16
@@ -319,4 +321,3 @@ e ~a/b247 transport-belt 38,-56 W net=a
 e ~a/b248 transport-belt 37,-56 W net=a
 e ~a/b249 transport-belt 36,-56 W net=a
 e ~a/b250 transport-belt 35,-56 W net=a
-e ~a/b251 transport-belt 34,-56 W net=a
