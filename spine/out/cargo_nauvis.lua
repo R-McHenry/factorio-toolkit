@@ -3,8 +3,8 @@ local TRIPS = {
   ["vulcanus"] = {["metallurgic-science-pack"] = 800},
   ["fulgora"] = {["electromagnetic-science-pack"] = 800},
   ["gleba"] = {["agricultural-science-pack"] = 800, ["carbon-fiber"] = 100},
-  ["aquilo"] = {["cryogenic-science-pack"] = 800},
-  ["all"] = {["agricultural-science-pack"] = 1000, ["carbon-fiber"] = 100, ["cryogenic-science-pack"] = 1000, ["electromagnetic-science-pack"] = 1000, ["metallurgic-science-pack"] = 1000, ["space-science-pack"] = 1000, ["spoilage"] = 1000}}
+  ["aquilo"] = {["cryogenic-science-pack"] = 2000},
+  ["all"] = {["agricultural-science-pack"] = 1000, ["carbon-fiber"] = 100, ["cryogenic-science-pack"] = 2000, ["electromagnetic-science-pack"] = 1000, ["metallurgic-science-pack"] = 1000, ["space-science-pack"] = 1000, ["spoilage"] = 1000}}
 local FROM = {["foundry"] = "vulcanus", ["big-mining-drill"] = "vulcanus", ["tungsten-carbide"] = "vulcanus", ["tungsten-plate"] = "vulcanus", ["metallurgic-science-pack"] = "vulcanus", ["holmium-plate"] = "fulgora", ["superconductor"] = "fulgora", ["electromagnetic-plant"] = "fulgora", ["recycler"] = "fulgora", ["electromagnetic-science-pack"] = "fulgora", ["biochamber"] = "gleba", ["carbon-fiber"] = "gleba", ["agricultural-science-pack"] = "gleba", ["lithium-plate"] = "aquilo", ["quantum-processor"] = "aquilo", ["railgun-turret"] = "aquilo", ["cryogenic-science-pack"] = "aquilo", ["carbon"] = "aboard"}
 -- One list, as the hub's and the landing pad's own request screens set it (out/cargo_PLANET.lua has PLANET, TRIPS and FROM above this).
 --   hub=PLATFORM trip=N      the platform asks the planets that make them for the trip's items: Nauvis, or what FROM names
