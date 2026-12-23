@@ -1,6 +1,6 @@
 fkp 3 pyre
 inst pyre module origin 82,289 rot 0 box 0,0,3,2
-inst pyre/h literal origin 85,290 rot 3
+inst pyre/h literal origin 85,290 rot 1
 inst pyre/t literal origin 83,290 rot 0
 cover power
 cover stands
@@ -23,5 +23,5 @@ e +stands/p72_296 medium-electric-pole 72,296
 e +stands/p75_275 medium-electric-pole 75,275
 e +stands/p75_285 big-electric-pole 75,285
 e +stands/p82_276 medium-electric-pole 82,276
-e pyre/h/h fast-inserter 85,290 W filters='[{"comparator":"=","index":1,"name":"spoilage","quality":"normal"}]' use_filters=true
+e pyre/h/h fast-inserter 85,290 E filters='[{"comparator":"=","index":1,"name":"spoilage","quality":"normal"}]' use_filters=true
 e pyre/t/m heating-tower 83,290
