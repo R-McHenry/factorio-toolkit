@@ -17,7 +17,9 @@ WANT = {  # rib: {recipe or machine: modules}
     "gleba": {"yumako-processing": [P] * 4, "jellynut-processing": [P] * 4},      # fifty fruit give one seed back on the average: without them a field never grows
     "silo": {"rocket-silo": [P] * 4, "rocket-fuel": [P] * 2},
 }
-for rib, want in WANT.items():
+# a rib whose machines all work and still hold up the rest: the same machines, a grade faster. out/fast_RIB.fkp
+FAST = {"yellow": {"low-density-structure": [P] * 4}}
+for head, rib, want in [("mods_", *t) for t in WANT.items()] + [("fast_", *t) for t in FAST.items()]:
     lay, n = read_layout(os.path.join(OUT, rib + ".fkp")), 0
     keep = {}
     for k, e in lay.entities.items():
@@ -28,9 +30,11 @@ for rib, want in WANT.items():
     lay = lay.with_entities(remove=[k for k in lay.entities if k not in keep])
     out = []
     for k, e in lay.entities.items():
+        if head == "fast_":
+            e = dataclasses.replace(e, name="assembling-machine-3")
         a = dict(e.attrs) | {"items": json.dumps(CAT.module_requests(e.name, keep[k]), separators=(",", ":"))}
         out.append(dataclasses.replace(e, attrs=a if isinstance(e.attrs, dict) else type(e.attrs)(a.items())))
         n += len(keep[k])
     lay = dataclasses.replace(lay.with_entities(remove=list(keep), add=out), wires=())
-    write_layout(lay, os.path.join(OUT, f"mods_{rib}.fkp"))
-    print(rib, len(keep), "machines", n, "modules")
+    write_layout(lay, os.path.join(OUT, head + rib + ".fkp"))
+    print(head + rib, len(keep), "machines", n, "modules")

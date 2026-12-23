@@ -1,0 +1,164 @@
+fkp 3 yellow
+inst kept module origin 205,261 rot 2 box 0,0,0,2
+inst kept/b literal origin 205,261 rot 2
+inst kept/c literal origin 205,259 rot 2
+inst kept/l literal origin 205,260 rot 2
+inst lds stack origin 157,264 rot 0
+inst lds/0 module origin 157,264 rot 0 box -1,0,1,14
+inst lds/0/l literal origin 157,264 rot 0
+inst lds/0/n module origin 157,268 rot 0 box -1,-1,1,1
+inst lds/0/n/m literal origin 157,268 rot 0
+inst lds/0/s module origin 157,274 rot 0 box -1,-1,1,1
+inst lds/0/s/m literal origin 157,274 rot 0
+inst lds/1 module origin 160,264 rot 0 box -1,0,1,14
+inst lds/1/l literal origin 160,264 rot 0
+inst lds/1/n module origin 160,268 rot 0 box -1,-1,1,1
+inst lds/1/n/m literal origin 160,268 rot 0
+inst lds/1/s module origin 160,274 rot 0 box -1,-1,1,1
+inst lds/1/s/m literal origin 160,274 rot 0
+inst lds/2 module origin 163,264 rot 0 box -1,0,1,14
+inst lds/2/l literal origin 163,264 rot 0
+inst lds/2/n module origin 163,268 rot 0 box -1,-1,1,1
+inst lds/2/n/m literal origin 163,268 rot 0
+inst lds/2/s module origin 163,274 rot 0 box -1,-1,1,1
+inst lds/2/s/m literal origin 163,274 rot 0
+inst lds/3 module origin 166,264 rot 0 box -1,0,1,14
+inst lds/3/l literal origin 166,264 rot 0
+inst lds/3/n module origin 166,268 rot 0 box -1,-1,1,1
+inst lds/3/n/m literal origin 166,268 rot 0
+inst lds/3/s module origin 166,274 rot 0 box -1,-1,1,1
+inst lds/3/s/m literal origin 166,274 rot 0
+inst lds/4 module origin 169,264 rot 0 box -1,0,1,14
+inst lds/4/l literal origin 169,264 rot 0
+inst lds/4/n module origin 169,268 rot 0 box -1,-1,1,1
+inst lds/4/n/m literal origin 169,268 rot 0
+inst lds/4/s module origin 169,274 rot 0 box -1,-1,1,1
+inst lds/4/s/m literal origin 169,274 rot 0
+inst line module origin 0,0 rot 0 box 197,266,213,266
+inst line/p literal origin 0,0 rot 0
+inst row stack origin 186,264 rot 0
+inst row/0 module origin 186,264 rot 0 box -1,0,1,14
+inst row/0/l literal origin 186,264 rot 0
+inst row/0/n module origin 186,268 rot 0 box -1,-1,1,1
+inst row/0/n/m literal origin 186,268 rot 0
+inst row/0/s module origin 186,274 rot 0 box -1,-1,1,1
+inst row/0/s/m literal origin 186,274 rot 0
+inst row/1 module origin 189,264 rot 0 box -1,0,1,14
+inst row/1/l literal origin 189,264 rot 0
+inst row/1/n module origin 189,268 rot 0 box -1,-1,1,1
+inst row/1/n/m literal origin 189,268 rot 0
+inst row/1/s module origin 189,274 rot 0 box -1,-1,1,1
+inst row/1/s/m literal origin 189,274 rot 0
+inst row/2 module origin 192,264 rot 0 box -1,0,1,14
+inst row/2/l literal origin 192,264 rot 0
+inst row/2/n module origin 192,268 rot 0 box -1,-1,1,1
+inst row/2/n/m literal origin 192,268 rot 0
+inst row/2/s module origin 192,274 rot 0 box -1,-1,1,1
+inst row/2/s/m literal origin 192,274 rot 0
+net cu
+net fr
+net l
+net lds/0/na
+net lds/0/nb
+net lds/0/nc
+net lds/0/p
+net lds/0/sa
+net lds/0/sb
+net lds/0/sc
+net lds/1/na
+net lds/1/nb
+net lds/1/nc
+net lds/1/p
+net lds/1/sa
+net lds/1/sb
+net lds/1/sc
+net lds/2/na
+net lds/2/nb
+net lds/2/nc
+net lds/2/p
+net lds/2/sa
+net lds/2/sb
+net lds/2/sc
+net lds/3/na
+net lds/3/nb
+net lds/3/nc
+net lds/3/p
+net lds/3/sa
+net lds/3/sb
+net lds/3/sc
+net lds/4/na
+net lds/4/nb
+net lds/4/nc
+net lds/4/p
+net lds/4/sa
+net lds/4/sb
+net lds/4/sc
+net lds/mate0.0
+net lds/mate0.1
+net lds/mate0.2
+net lds/mate0.3
+net lds/mate1.0
+net lds/mate1.1
+net lds/mate1.2
+net lds/mate1.3
+net lds/mate2.0
+net lds/mate2.1
+net lds/mate2.2
+net lds/mate2.3
+net lds/mate3.0
+net lds/mate3.1
+net lds/mate3.2
+net lds/mate3.3
+net lds/mate4.0
+net lds/mate4.1
+net lds/mate4.2
+net lds/mate4.3
+net lds/mate5.0
+net lds/mate5.1
+net lds/mate5.2
+net lds/mate5.3
+net lds/mate6.0
+net lds/mate6.1
+net lds/mate6.2
+net lds/mate6.3
+net packs_
+net pl
+net pu
+net row/0/na
+net row/0/nb
+net row/0/nc
+net row/0/p
+net row/0/sa
+net row/0/sb
+net row/0/sc
+net row/1/na
+net row/1/nb
+net row/1/nc
+net row/1/p
+net row/1/sa
+net row/1/sb
+net row/1/sc
+net row/2/na
+net row/2/nb
+net row/2/nc
+net row/2/p
+net row/2/sa
+net row/2/sb
+net row/2/sc
+net row/mate0.0
+net row/mate0.1
+net row/mate1.0
+net row/mate1.1
+net row/mate2.0
+net row/mate2.1
+net row/mate3.0
+net row/mate3.1
+net row/mate4.0
+net row/mate4.1
+net row/mate5.0
+net row/mate5.1
+net row/mate6.0
+net row/mate6.1
+net st
+e ~l/s0 splitter 178,266 E net=l output_priority=left
+e ~l/s1 splitter 181,265 E net=l output_priority=left

@@ -827,6 +827,9 @@ paste out/plant.fkp @0,0 ghosts
       when have productivity-module >= 48
       paste out/mods_yellow.fkp @0,0 ghosts
       paste out/mods_blue.fkp @0,0 ghosts
+      paste out/yellow_first.fkp @0,0 ghosts      # (drawn so in yellow.fkp too: for a run that pasted the rib before)
+      when have assembling-machine-3 >= 4         # structures are what rockets wait for, and all their makers work all the time
+      paste out/fast_yellow.fkp @0,0 ghosts
     ]
     [ # mines round the far copper as soon as its ports reach
       when built wide

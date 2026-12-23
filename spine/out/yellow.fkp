@@ -547,8 +547,8 @@ e ~l/b72 transport-belt 179,268 S net=l
 e ~l/b73 transport-belt 179,275 S net=l
 e ~l/b74 transport-belt 179,276 S net=l
 e ~l/b75 transport-belt 179,277 E net=l
-e ~l/s0 splitter 178,266 E net=l
-e ~l/s1 splitter 181,265 E net=l
+e ~l/s0 splitter 178,266 E net=l output_priority=left
+e ~l/s1 splitter 181,265 E net=l output_priority=left
 e ~l/s2 splitter 204,263 E net=l
 e ~l/u0 underground-belt 155,268 net=l ug=in
 e ~l/u1 underground-belt 155,263 net=l ug=out
