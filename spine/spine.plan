@@ -367,6 +367,7 @@ paste out/plant.fkp @0,0 ghosts
       paste out/floors.fkp @0,0 ghosts            # platform floor by the thousand, off the steelworks and the third copper column
       paste out/more.fkp @0,0 ghosts       # the ships are sent things by the half rocket: more of them into store (make_more.py)
       when built yard
+      decon 47,275,49,277            # the silo's maker: it had laid by a thousand steel for a second one while the reactors waited for heat pipes
       game --file platform.lua create name=lantern
       when used space-platform-starter-pack >= 1      # used: the rocket with it is up, and only then is there a surface to lay floor on
       at +2m
