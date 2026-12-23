@@ -90,9 +90,19 @@ below its set temperature. The cells come by belt from their maker's chest, in t
 The steelworks and the third iron field wait for it: the kit's 40 MW carry the ribs up to yellow science and no more.
 
 ## The middle game: the order, and what it is an order of
-Builders are the scarce thing from five to eight hours (47, a few pieces a minute each), and copper from five hours until the far field's joins. So, after the far iron:
-robots, their batteries (the blue circuits' slot) and the wells; at sixty builders the far copper's lines and the uranium road; when those lines stand, its drills, the third copper column, the fourth
-iron column, the second mall, purple and yellow. Anything pasted beside the far copper's lines makes them later by its own share of the trips.
+Builders are the scarce thing from five to seven hours (47, a few pieces a minute each), copper from five hours until the far field's joins, and from then on steel, red circuits and power, in turn. So, after
+the far iron:
+
+1. Robots, their batteries (the blue circuits' slot) and the wells.
+2. At sixty builders the far copper's lines and the uranium road, then its drills, the third copper column and the far coal: the patch at home gives its last at 8.3 hours.
+3. The far copper's join, two splitters and nothing else in the paste, then the far coal's.
+4. The second mall with the spine it eats from (`spine_a6`, `spine_b6`), then the fourth iron column.
+5. The third mall, the centrifuges, the reactors on the lake: some 3,300 steel and 2,000 red circuits. Whatever else eats these waits: speed modules (`After` in the second mall), the silo's maker, the
+   freight's steel store (`mall2_steel`), purple science and the packs' loop.
+6. Yellow, the silo's yard, the lasers; with the lake warm, purple, the steelworks and the reactors' other half; with a ring of lasers standing, two more rows of iron.
+
+Anything pasted beside a stage makes it later by its own share of the trips. After a change of the order `lab/checks.py` runs all of `hang`, `fed`, `clash`, `holes`, `cut` and `touch`: what a paste hangs on, eats from,
+stands on or closes may now come after it.
 
 ## Provider chests
 The kit has ten; nine are in ribs by seven hours. The tenth is the second mall's north store (`mall2_store`, pasted with the south port), for that mall makes all the others.
