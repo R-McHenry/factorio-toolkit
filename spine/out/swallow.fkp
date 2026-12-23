@@ -133,12 +133,12 @@ e bow/l/26 transport-belt -10,-5 S
 e bow/l/27 transport-belt -10,-4 S
 e bow/l/28 transport-belt -10,-3 S
 e bow/l/29 inserter -11,-3 E
-e bow/l/33 inserter -10,-12 S
-e bow/l/34 inserter -8,-12 S
-e bow/l/35 inserter -6,-12 S
-e bow/l/36 inserter -4,-12 S
-e bow/l/37 inserter -2,-12 S
-e bow/l/38 inserter 10,-12 S
+e bow/l/33 fast-inserter -10,-12 S
+e bow/l/34 fast-inserter -8,-12 S
+e bow/l/35 fast-inserter -6,-12 S
+e bow/l/36 fast-inserter -4,-12 S
+e bow/l/37 fast-inserter -2,-12 S
+e bow/l/38 fast-inserter 10,-12 S
 e bow/l/39 long-handed-inserter -8,-9
 e bow/l/40 long-handed-inserter -6,-9
 e bow/l/41 long-handed-inserter 6,-9
@@ -234,12 +234,12 @@ e bow/l/132 transport-belt -8,21 W
 e bow/l/133 transport-belt -9,21 W
 e bow/l/134 transport-belt -10,21 W
 e bow/l/135 transport-belt -11,21 W
-e bow/l/136 inserter 11,-5 W
-e bow/l/137 inserter -13,-5 E
-e bow/l/138 inserter 11,-8 W
-e bow/l/139 inserter -13,-8 E
-e bow/l/140 inserter 10,22
-e bow/l/141 inserter -10,22
+e bow/l/136 fast-inserter 11,-5 W
+e bow/l/137 fast-inserter -13,-5 E
+e bow/l/138 fast-inserter 11,-8 W
+e bow/l/139 fast-inserter -13,-8 E
+e bow/l/140 fast-inserter 10,22
+e bow/l/141 fast-inserter -10,22
 e bow/l/151 cargo-bay -6,4
 e bow/l/152 cargo-bay -6,8
 e bow/l/153 cargo-bay -10,8
@@ -284,8 +284,8 @@ e bow/l/192 medium-electric-pole -8,22
 e bow/l/cc inserter 0,-9 circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":100}' circuit_enabled=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/cm inserter -3,-9 circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":400}' circuit_enabled=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/co inserter 3,-9 circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":200}' circuit_enabled=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
-e bow/l/gun1 inserter 4,-1 W filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]' use_filters=true
-e bow/l/gun2 inserter 4,0 W filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]' use_filters=true
+e bow/l/gun1 bulk-inserter 4,-1 W filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]' use_filters=true
+e bow/l/gun2 fast-inserter 4,0 W filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/kiln electric-furnace 3,6
 e bow/l/kiln2 electric-furnace 0,6
 e bow/l/made inserter -3,4 S circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":1700}' circuit_enabled=true

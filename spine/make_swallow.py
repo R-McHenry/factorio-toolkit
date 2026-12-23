@@ -24,19 +24,20 @@ for x in (1, 4, 7):                  # upstream of the crushers: what falls on t
 L += [f"transport-belt {x},-10 W" for x in range(7, -10, -1)] + [f"transport-belt -10,{y} S" for y in range(-10, -2)] + ["inserter -11,-3 E"]
 for key, x, chunk, product, n in (("cm", -3, "metallic", "iron-ore", 400), ("cc", 0, "carbonic", "carbon", 100), ("co", 3, "oxide", "ice", 200)):
     hand(key, x, -9, "N", chunk + "-asteroid-chunk", when(product, "<", n))
-# magazines: one hand to the bow and the sides, one to the stern
+# magazines: one hand to the bow and the sides, one to the stern. A gun with its bonuses empties two and a half a second, a slow hand gives less than one, and the belt
+# more than a round and a half a second in flight: with slow hands nine guns of sixteen flew into Gleba empty, a thousand rounds in the hold
 for x in (-10, -8, -6, -4, -2, 10):
-    L.append(f"inserter {x},-12 S")
+    L.append(f"fast-inserter {x},-12 S")
 for x in (-8, -6, 6, 8):
     L.append(f"long-handed-inserter {x},-9 N")
-hand("gun1", 4, -1, "W", "firearm-magazine")
-hand("gun2", 4, 0, "W", "firearm-magazine")
+hand("gun1", 4, -1, "W", "firearm-magazine", kind="bulk-inserter")
+hand("gun2", 4, 0, "W", "firearm-magazine", kind="fast-inserter")
 for y in (-1, 0):
     L += [f"transport-belt 5,{y} E", f"underground-belt 6,{y} E ug=in", f"underground-belt 8,{y} E ug=out", f"transport-belt 9,{y} E"]
 L += [f"transport-belt 10,{y} N" for y in range(-1, -11, -1)] + [f"transport-belt {x},-11 W" for x in range(10, -12, -1)]
 L += [f"transport-belt -12,{y} S" for y in range(-11, -3)]
 L += [f"transport-belt 10,{y} S" for y in range(0, 21)] + [f"transport-belt {x},21 W" for x in range(10, -12, -1)]
-L += [f"inserter {x},{y} {d}" for x, y, d in ((11, -5, "W"), (-13, -5, "E"), (11, -8, "W"), (-13, -8, "E"), (10, 22, "N"), (-10, 22, "N"))]
+L += [f"fast-inserter {x},{y} {d}" for x, y, d in ((11, -5, "W"), (-13, -5, "E"), (11, -8, "W"), (-13, -8, "E"), (10, 22, "N"), (-10, 22, "N"))]
 # south of the hub: magazines and plates
 L += ["mag: assembling-machine-2 -3,6 recipe=firearm-magazine", "kiln: electric-furnace 3,6", "kiln2: electric-furnace 0,6"]
 L += ["made: inserter -3,4 S" + when("firearm-magazine", "<", 1700)]       # enough aboard, and the press fills up and stops

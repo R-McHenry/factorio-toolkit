@@ -31,18 +31,18 @@ inserter -11,-3 E
 cm: inserter -3,-9 N use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":400}'
 cc: inserter 0,-9 N use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":100}'
 co: inserter 3,-9 N use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":200}'
-inserter -10,-12 S
-inserter -8,-12 S
-inserter -6,-12 S
-inserter -4,-12 S
-inserter -2,-12 S
-inserter 10,-12 S
+fast-inserter -10,-12 S
+fast-inserter -8,-12 S
+fast-inserter -6,-12 S
+fast-inserter -4,-12 S
+fast-inserter -2,-12 S
+fast-inserter 10,-12 S
 long-handed-inserter -8,-9 N
 long-handed-inserter -6,-9 N
 long-handed-inserter 6,-9 N
 long-handed-inserter 8,-9 N
-gun1: inserter 4,-1 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
-gun2: inserter 4,0 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
+gun1: bulk-inserter 4,-1 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
+gun2: fast-inserter 4,0 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
 transport-belt 5,-1 E
 underground-belt 6,-1 E ug=in
 underground-belt 8,-1 E ug=out
@@ -134,12 +134,12 @@ transport-belt -8,21 W
 transport-belt -9,21 W
 transport-belt -10,21 W
 transport-belt -11,21 W
-inserter 11,-5 W
-inserter -13,-5 E
-inserter 11,-8 W
-inserter -13,-8 E
-inserter 10,22 N
-inserter -10,22 N
+fast-inserter 11,-5 W
+fast-inserter -13,-5 E
+fast-inserter 11,-8 W
+fast-inserter -13,-8 E
+fast-inserter 10,22 N
+fast-inserter -10,22 N
 mag: assembling-machine-2 -3,6 recipe=firearm-magazine
 kiln: electric-furnace 3,6
 kiln2: electric-furnace 0,6

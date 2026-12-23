@@ -33,7 +33,7 @@ L += [f"fast-transport-belt {x},-1 E" for x in range(5, E)] + [f"fast-transport-
 L += [f"src{i}: bulk-inserter 4,{y} W use_filters=true circuit_set_filters=true" for i, y in ((1, -1), (2, 0))]
 # the bow, from the west: guns, railguns' places, collectors; the chunks' row runs under it and overboard
 L += [f"long-handed-inserter {x},-12 N" for x in (1, 4, 9)]       # the collectors', upstream of the crushers: what falls on the row behind them is lost
-L += [f"inserter {x},-12 S" for x in (-12, -7, -6, E)]            # the guns'
+L += [f"fast-inserter {x},-12 S" for x in (-12, -7, -6, E)]            # the guns'
 for x in (-10, -3, 6):
     RAIL.append(f"railhand{x}: inserter {x},-12 S")
 # a railgun turns 36 degrees either way: what drifts in from the side is the flanks' to stop. One huge asteroid takes the hub at a blow
@@ -52,9 +52,9 @@ for key, x, chunk, product, n in (("cm", -3, "metallic", "iron-ore", 500), ("cc"
 # behind it, over the chunks' row
 L += [f"long-handed-inserter {x},-9 N" for x in (-9, -7, 7, 9)]
 # the sides and the stern
-L += ["inserter -13,-6 E", "inserter 12,-6 W"]        # none astern: they only shoot at what has passed
+L += ["fast-inserter -13,-6 E", "fast-inserter 12,-6 W"]        # none astern: they only shoot at what has passed
 for y in (1, 16, 31, 31 + D // 2, FOOT - 1):
-    L += [f"inserter -13,{y} E", f"inserter 12,{y} W"]
+    L += [f"fast-inserter -13,{y} E", f"fast-inserter 12,{y} W"]
 # a magazine works on each flank: the ring's ore through two furnaces straight into the maker, magazines back on the ring.
 # A medium asteroid takes 27 plain bullets, so a leg burns half a magazine a second: two plates, more than the hub's furnace makes
 for key, hx, x, a, b in (("me", 12, 14, "W", "E"), ("mw", -13, -15, "E", "W")):

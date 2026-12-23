@@ -453,10 +453,10 @@ e hull/l/178 bulk-inserter 10,0 W
 e hull/l/181 long-handed-inserter 1,-12
 e hull/l/182 long-handed-inserter 4,-12
 e hull/l/183 long-handed-inserter 9,-12
-e hull/l/184 inserter -12,-12 S
-e hull/l/185 inserter -7,-12 S
-e hull/l/186 inserter -6,-12 S
-e hull/l/187 inserter 11,-12 S
+e hull/l/184 fast-inserter -12,-12 S
+e hull/l/185 fast-inserter -7,-12 S
+e hull/l/186 fast-inserter -6,-12 S
+e hull/l/187 fast-inserter 11,-12 S
 e hull/l/188 transport-belt 9,-10 W
 e hull/l/189 transport-belt 8,-10 W
 e hull/l/190 transport-belt 7,-10 W
@@ -484,18 +484,18 @@ e hull/l/214 long-handed-inserter -9,-9
 e hull/l/215 long-handed-inserter -7,-9
 e hull/l/216 long-handed-inserter 7,-9
 e hull/l/217 long-handed-inserter 9,-9
-e hull/l/218 inserter -13,-6 E
-e hull/l/219 inserter 12,-6 W
-e hull/l/220 inserter -13,1 E
-e hull/l/221 inserter 12,1 W
-e hull/l/222 inserter -13,16 E
-e hull/l/223 inserter 12,16 W
-e hull/l/224 inserter -13,31 E
-e hull/l/225 inserter 12,31 W
-e hull/l/226 inserter -13,41 E
-e hull/l/227 inserter 12,41 W
-e hull/l/228 inserter -13,48 E
-e hull/l/229 inserter 12,48 W
+e hull/l/218 fast-inserter -13,-6 E
+e hull/l/219 fast-inserter 12,-6 W
+e hull/l/220 fast-inserter -13,1 E
+e hull/l/221 fast-inserter 12,1 W
+e hull/l/222 fast-inserter -13,16 E
+e hull/l/223 fast-inserter 12,16 W
+e hull/l/224 fast-inserter -13,31 E
+e hull/l/225 fast-inserter 12,31 W
+e hull/l/226 fast-inserter -13,41 E
+e hull/l/227 fast-inserter 12,41 W
+e hull/l/228 fast-inserter -13,48 E
+e hull/l/229 fast-inserter 12,48 W
 e hull/l/230 inserter 12,4 W
 e hull/l/231 inserter 12,12 W
 e hull/l/232 inserter 14,6
