@@ -41,6 +41,21 @@ module Make<recipe, limit, m = assembling-machine-1, hand = inserter> box (-1, -
   set out: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
 }
 
+# A maker that waits its turn: it takes parts only while the network holds one of `first` to spare. What builders are short of is then made before what
+# swallows a thousand parts: a reactor's maker had laid by six hundred red circuits while four chests, one circuit each, held up everything after them.
+module After<recipe, limit, first, m = assembling-machine-1, hand = inserter> box (-1, -5) (1, -1) {
+  l = Literal<file="ents/make.ent", hand=$hand> @(0, 0)
+  a = Assembler<entity=$m, recipe=$recipe> @(0, -3)
+  port feed: in @cells box (-1, -4) (1, -2)
+  port take: out @cells box (-1, -4) (1, -2)
+  set in1: connect_to_logistic_network = true
+  set in1: logistic_condition = {first_signal: {type: item, name: $first}, comparator: ">", constant: 0}
+  set in2: connect_to_logistic_network = true
+  set in2: logistic_condition = {first_signal: {type: item, name: $first}, comparator: ">", constant: 0}
+  set out: connect_to_logistic_network = true
+  set out: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
+}
+
 # An Onto with the last tile of its own belt line.
 module OntoLine<item, limit, hand = inserter, belt = transport-belt> box (0, -1) (0, 0) {
   b = Literal<file="ents/tile.ent", belt=$belt> @(0, -1)

@@ -411,28 +411,28 @@ e loop/l/85 transport-belt 46,270
 e loop/l/86 transport-belt 46,269
 e loop/l/87 transport-belt 46,268
 e n1/a/m/m assembling-machine-2 48,264 recipe=roboport
-e n1/l/in1 fast-inserter 47,266 S
-e n1/l/in2 fast-inserter 49,266 S
+e n1/l/in1 fast-inserter 47,266 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+e n1/l/in2 fast-inserter 49,266 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
 e n1/l/out fast-inserter 48,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"roboport","type":"item"}}'
 e n2/a/m/m assembling-machine-2 51,264 recipe=substation
-e n2/l/in1 fast-inserter 50,266 S
-e n2/l/in2 fast-inserter 52,266 S
+e n2/l/in1 fast-inserter 50,266 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+e n2/l/in2 fast-inserter 52,266 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
 e n2/l/out fast-inserter 51,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"substation","type":"item"}}'
 e n3/a/m/m assembling-machine-2 54,264 recipe=electric-furnace
-e n3/l/in1 fast-inserter 53,266 S
-e n3/l/in2 fast-inserter 55,266 S
+e n3/l/in1 fast-inserter 53,266 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+e n3/l/in2 fast-inserter 55,266 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
 e n3/l/out fast-inserter 54,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"electric-furnace","type":"item"}}'
 e n4/a/m/m assembling-machine-2 57,264 recipe=speed-module
-e n4/l/in1 fast-inserter 56,266 S
-e n4/l/in2 fast-inserter 58,266 S
+e n4/l/in1 fast-inserter 56,266 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+e n4/l/in2 fast-inserter 58,266 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
 e n4/l/out fast-inserter 57,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"speed-module","type":"item"}}'
 e n5/a/m/m assembling-machine-2 60,264 recipe=productivity-module
-e n5/l/in1 fast-inserter 59,266 S
-e n5/l/in2 fast-inserter 61,266 S
+e n5/l/in1 fast-inserter 59,266 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+e n5/l/in2 fast-inserter 61,266 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
 e n5/l/out fast-inserter 60,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"productivity-module","type":"item"}}'
 e n6/a/m/m assembling-machine-2 63,264 recipe=beacon
-e n6/l/in1 fast-inserter 62,266 S
-e n6/l/in2 fast-inserter 64,266 S
+e n6/l/in1 fast-inserter 62,266 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+e n6/l/in2 fast-inserter 64,266 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
 e n6/l/out fast-inserter 63,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"beacon","type":"item"}}'
 e n7/a/m/m assembling-machine-2 66,264 recipe=solar-panel
 e n7/l/in1 fast-inserter 65,266 S
@@ -455,8 +455,8 @@ e n11/l/in1 fast-inserter 77,266 S
 e n11/l/in2 fast-inserter 79,266 S
 e n11/l/out fast-inserter 78,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
 e n12/a/m/m assembling-machine-2 81,264 recipe=centrifuge
-e n12/l/in1 fast-inserter 80,266 S
-e n12/l/in2 fast-inserter 82,266 S
+e n12/l/in1 fast-inserter 80,266 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+e n12/l/in2 fast-inserter 82,266 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
 e n12/l/out fast-inserter 81,262 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"centrifuge","type":"item"}}'
 e outn/h/h fast-inserter 85,261 W
 e outs/h/h fast-inserter 85,279 W
@@ -469,8 +469,8 @@ e rc/b/b transport-belt 86,270 W
 e rc/l/h fast-inserter 85,270 E circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"advanced-circuit","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"advanced-circuit","quality":"normal"}]' use_filters=true
 e read/r/b transport-belt 84,269 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
 e s1/a/m/m assembling-machine-2 48,276 S recipe=rocket-silo
-e s1/l/in1 fast-inserter 49,274
-e s1/l/in2 fast-inserter 47,274
+e s1/l/in1 fast-inserter 49,274 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+e s1/l/in2 fast-inserter 47,274 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
 e s1/l/out fast-inserter 48,278 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"rocket-silo","type":"item"}}'
 e s2/a/m/m assembling-machine-2 51,276 S recipe=cargo-landing-pad
 e s2/l/in1 fast-inserter 52,274
@@ -501,8 +501,8 @@ e s8/l/in1 fast-inserter 70,274
 e s8/l/in2 fast-inserter 68,274
 e s8/l/out fast-inserter 69,278 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"cargo-bay","type":"item"}}'
 e s9/a/m/m assembling-machine-2 72,276 S recipe=nuclear-reactor
-e s9/l/in1 fast-inserter 73,274
-e s9/l/in2 fast-inserter 71,274
+e s9/l/in1 fast-inserter 73,274 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"centrifuge","type":"item"}}'
+e s9/l/in2 fast-inserter 71,274 connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":0,"first_signal":{"name":"centrifuge","type":"item"}}'
 e s9/l/out fast-inserter 72,278 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"nuclear-reactor","type":"item"}}'
 e shelfn/l/1 transport-belt 47,261 E
 e shelfn/l/2 transport-belt 48,261 E
@@ -582,7 +582,6 @@ e shelfs/l/37 transport-belt 83,279 E
 e shelfs/l/38 transport-belt 84,279 E
 e st/b/b transport-belt 86,269 W
 e st/l/h fast-inserter 85,269 E circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"steel-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
-e storen/m/m passive-provider-chest 86,261
 e stores/m/m passive-provider-chest 86,279
 e ~br/b0 transport-belt 92,271 W net=br
 e ~br/b1 transport-belt 91,271 S net=br

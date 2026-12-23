@@ -220,6 +220,7 @@ paste out/plant.fkp @0,0 ghosts
   when built blue and built guard
   when have roboport >= 1               # the mall makes them, a red circuit at a time
   far: paste out/port4.fkp @0,0 ghosts
+  paste out/mall2_store.fkp @0,0 ghosts                # the last of the kit's ten provider chests, kept for the mall that makes more: other ribs took it, and the mall had nowhere to put its first
   when built far
   when stands land-mine >= 125          # the west's (guard_west, below): with more ghosts about, half of them still lay unbuilt when the raid came
   mains: paste out/mains.fkp @0,0 ghosts
