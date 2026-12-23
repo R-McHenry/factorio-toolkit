@@ -1,0 +1,121 @@
+from kilnway_exchange380a
+[
+  game --file kw_threat.lua
+  millGuard: paste kw_millshield.fkp @0,0 ghosts
+  game --file kw_restock.lua advanced-circuit electronic-circuit 36 218,78 218,81 218,84 218,87 218,90 218,93
+  request @11,-1 requester-chest military-science-pack=12 chemical-science-pack=100 production-science-pack=12 utility-science-pack=12 automation-science-pack=40 logistic-science-pack=40
+]
+[
+  wire @297,-34 small-electric-pole @300,-35 small-electric-pole copper
+  ferrousPort: paste kw_ferrous_port.fkp @0,0 ghosts strict
+  ferrousGrid: paste kw_ferrous_grid.fkp @0,0 ghosts strict
+  wire @507,-94 small-electric-pole @511,-88 small-electric-pole copper
+  wire @511,-81 small-electric-pole @518,-81 small-electric-pole copper
+  cokePit: paste kw_coke_pit.fkp @0,0 ghosts strict
+  wire @397,-151 small-electric-pole @391,-151 small-electric-pole copper
+  ferrousNorth: paste kw_ferrous_north.fkp @0,0 ghosts strict
+  ferrousCentre: paste kw_ferrous_centre.fkp @0,0 ghosts strict
+  ferrousSouth: paste kw_ferrous_south.fkp @0,0 ghosts strict
+  tie: paste kw_cast_tie.fkp @0,0 ghosts strict
+  wire @436,-53 small-electric-pole @436,-49 small-electric-pole copper
+  wire @436,-43 small-electric-pole @436,-39 small-electric-pole copper
+  game --file kw_clear_mines.lua 454,-95 454,-94 454,-93 454,-92 454,-91 454,-90 454,-89 454,-88 455,-95 455,-94 455,-93 455,-92 455,-91 455,-90 455,-89 455,-88 465,-80 465,-71 465,-68 465,-65 465,-62 465,-59 465,-56 465,-53 465,-50 467,-76 467,-73 467,-70 467,-67 467,-64 467,-61 467,-58 467,-55 467,-52 467,-49 467,-46 469,-78 469,-72 469,-69 469,-66 469,-63 469,-60 469,-57 469,-54 469,-51 469,-48
+  when built tie
+  decon 436,-46,436,-46
+  at +100s
+  castHead: paste kw_cast_header.fkp @0,0 ghosts strict
+  wire @467,-82 small-electric-pole @469,-78 small-electric-pole copper
+  castEast: paste kw_cast_east.fkp @0,0 ghosts strict
+  wire @469,-72 small-electric-pole @471,-69 small-electric-pole copper
+  castSteel: paste kw_cast_join.fkp @0,0 ghosts strict
+]
+[
+  decon 296,103,296,103
+  at +95s
+  branch: paste kw_flightpath_metal.fkp @0,0 ghosts strict
+]
+[
+  when built ferrousPort
+  quarryGuard: paste kw_quarryguard.fkp @0,0 ghosts
+]
+[
+  when research rocket-silo
+  midRocketSilo: paste kw_flightready_silo.fkp @0,0 ghosts strict
+  midStarter: paste kw_flightready_starter.fkp @0,0 ghosts strict
+  midLandingPad: paste kw_flightready_pad.fkp @0,0 ghosts strict
+  midFoundations: paste kw_flightready_foundations.fkp @0,0 ghosts strict
+]
+on westLabs repeat 90s when have inserter >= 40 do game --file kw_restock.lua logistic-science-pack inserter 12 -81,29 -84,29 -87,29 -90,29 -93,29 -96,29 -99,29
+on greenSteel repeat 90s when have iron-plate >= 60 do game --file kw_restock.lua inserter iron-plate 24 -108,22 95,77
+on greenBoards repeat 90s when have electronic-circuit >= 60 do game --file kw_restock.lua inserter electronic-circuit 24 -108,22 95,77
+on eastStudy repeat 92s when have advanced-circuit >= 80 do game --file kw_restock.lua chemical-science-pack advanced-circuit 15 226,78 226,81 226,84 226,87 226,90 226,93 226,96 226,99
+on compute repeat 120s when have electronic-circuit >= 230 do game --file kw_restock.lua processing-unit electronic-circuit 48 270,71 270,75 270,79 270,83 270,87 270,91
+on core repeat 32s when have land-mine >= 50 do game --file kw_ridge_contact.lua core
+# The shops consume the four feeds in parallel. Release full furnaces while
+# the copper belt is backed up. Leave a plate reserve in each stack.
+on copperMain repeat 131s when have copper-plate < 240 do (
+  carry copper-plate 76 out @103,47
+  carry copper-plate 76 out @103,53
+  carry copper-plate 76 out @103,55
+  carry copper-plate 76 out @103,57
+  carry copper-plate 76 out @108,47
+  carry copper-plate 76 out @108,53
+  carry copper-plate 76 out @108,55
+  carry copper-plate 76 out @108,57
+)
+on cables repeat 103s when have copper-plate >= 160 do game --file kw_restock.lua copper-cable copper-plate 62 20,-25 32,-25 43,-25 54,-25
+on instruments repeat 78s when have copper-plate >= 130 do game --file kw_restock.lua copper-cable copper-plate 64 251,-11 251,-14 258,-11 258,-14
+on chipFeed repeat 104s when have electronic-circuit >= 85 do game --file kw_restock.lua advanced-circuit electronic-circuit 16 16,-23 24,-23 28,-23 36,-23 39,-23 47,-23 50,-23 58,-23
+on attacks repeat 46s when have land-mine >= 55 and robots construction idle >= 50 do game --file kw_assault.lua sweep
+on coalBombs repeat 75s when have land-mine < 600 do game --file kw_restock.lua explosives coal 40 4,-39 4,-45
+on acidBombs repeat 75s when have land-mine < 600 do game --file kw_restock.lua explosives sulfur 40 4,-39 4,-45
+on mineSteel repeat 70s when have land-mine < 750 do game --file kw_restock.lua land-mine steel-plate 20 0,-39 0,-45 8,-39 8,-45
+on researchChips repeat 75s when have advanced-circuit >= 36 and flow chemical-science-pack < 25/min do game --file kw_restock.lua chemical-science-pack advanced-circuit 9 28,-10 31,-10 34,-10 37,-10
+on strays repeat 52s when have land-mine >= 25 do game --file kw_ridge_contact.lua south
+on coalStore repeat 75s when have coal < 200 do carry coal 140 out @54,51
+on defense repeat 70s when have land-mine >= 65 do game --file kw_ridge_contact.lua
+on eastAcid repeat 120s when have iron-plate >= 60 do game --file kw_restock.lua sulfuric-acid iron-plate 25 221,32
+on firstPacks repeat 55s when have copper-plate >= 160 do game --file kw_restock.lua automation-science-pack copper-plate 24 -95,9 -98,9 -101,9 -104,9 -107,9 -110,9 5,25 13,25 16,25 24,25
+on greenLabs repeat 135s when have logistic-science-pack >= 120 do game --file kw_restock.lua @lab logistic-science-pack 12 12,-4 12,2 16,-4 16,2 20,-4 20,2 24,-4 24,2 28,-4 28,2 32,-4 32,2 36,-4 36,2 40,-4 40,2 44,-4 44,2
+on longArms repeat 100s when have long-handed-inserter < 49 do (
+  game --file kw_restock.lua long-handed-inserter inserter 24 0,6 95,73
+  game --file kw_restock.lua long-handed-inserter iron-plate 44 0,6 95,73
+  game --file kw_restock.lua long-handed-inserter iron-gear-wheel 26 0,6 95,73
+)
+on quickArms repeat 90s when have fast-inserter < 65 do (
+  game --file kw_restock.lua fast-inserter inserter 24 -14,46 5,12 95,81
+  game --file kw_restock.lua fast-inserter electronic-circuit 36 -14,46 5,12 95,81
+  game --file kw_restock.lua fast-inserter iron-plate 36 -14,46 5,12 95,81
+)
+on diggers repeat 96s when have electric-mining-drill < 17 do (
+  game --file kw_restock.lua electric-mining-drill iron-gear-wheel 45 -81,43 28,32 136,82
+  game --file kw_restock.lua electric-mining-drill iron-plate 80 -81,43 28,32 136,82
+  game --file kw_restock.lua electric-mining-drill electronic-circuit 24 -81,43 28,32 136,82
+)
+on frames repeat 110s when have electronic-circuit >= 98 do game --file kw_restock.lua flying-robot-frame electronic-circuit 18 207,151 207,154 207,157 207,160 207,163 207,166
+on sampleShell repeat 120s when have steel-plate >= 120 do game --file kw_restock.lua low-density-structure steel-plate 18 279,-10 279,-13 279,-16 279,-19 279,-22 279,-25 279,-28 279,-31
+on violetChips repeat 113s when have advanced-circuit >= 32 do game --file kw_restock.lua productivity-module advanced-circuit 10 253,79 253,84 260,76
+on violetGreen repeat 112s when have electronic-circuit >= 80 do game --file kw_restock.lua productivity-module electronic-circuit 15 253,79 253,84 260,76
+on quarry repeat 24s when have land-mine >= 36 do game --file kw_ridge_contact.lua pit
+on purpleOvens repeat 84s when have advanced-circuit >= 10 do game --file kw_restock.lua electric-furnace advanced-circuit 10 253,107 253,110
+on goldShells repeat 220s when have low-density-structure >= 110 do game --file kw_restock.lua utility-science-pack low-density-structure 10 239,141 239,145 239,149 239,153 239,157 239,161 239,165 239,169 239,173 239,177 239,181 239,185
+on blueLabs repeat 158s when have chemical-science-pack >= 72 do game --file kw_restock.lua @lab chemical-science-pack 10 12,-4 12,2 16,-4 16,2 20,-4 20,2 24,-4 24,2 28,-4 28,2 32,-4 32,2 36,-4 36,2 40,-4 40,2 44,-4 44,2
+on redLabs repeat 196s when have automation-science-pack >= 150 do game --file kw_restock.lua @lab automation-science-pack 9 12,-4 12,2 16,-4 16,2 20,-4 20,2 24,-4 24,2 28,-4 28,2 32,-4 32,2 36,-4 36,2 40,-4 40,2 44,-4 44,2
+on carriers repeat 130s when robots logistic < 220 do game --file kw_restock.lua logistic-robot advanced-circuit 14 220,119
+on bayGreen repeat 61s when have electronic-circuit >= 24 do game --file kw_restock.lua advanced-circuit electronic-circuit 20 218,78 218,81 218,84 218,87 218,90 218,93
+on redCord repeat 118s when have copper-plate >= 45 do game --file kw_restock.lua copper-cable copper-plate 72 241,28
+[
+  at 383m
+  game --file kw_threat.lua
+  at 387m
+  game --file kw_threat.lua
+  at 391m
+  game --file kw_threat.lua
+  at 395m
+  game --file kw_threat.lua
+  at 399m55s
+  game --file kw_threat.lua
+  read -380,-311,590,275
+  save kilnway_casting400a
+]
+end 400m

@@ -1,0 +1,4 @@
+fkp 3 kw_ridgepost
+inst reach literal origin 340,-117 rot 0
+e reach/1 roboport 340,-117
+e reach/2 small-electric-pole 340,-114

@@ -1,0 +1,5 @@
+fkp 3 kw_coppertee
+inst share module origin 311,-88 rot 0 box 0,-1,0,0
+inst share/junction literal origin 311,-88 rot 0
+net share/copper
+e share/junction/1 splitter 311,-89 W
