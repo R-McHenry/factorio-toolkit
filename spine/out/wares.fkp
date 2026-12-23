@@ -111,3 +111,5 @@ e ~l/p2 pipe 209,216 net=l
 e ~l/p3 pipe 210,216 net=l
 e ~l/p4 pipe 211,216 net=l
 e ~l/p5 pipe 212,216 net=l
+e ~l/p6 pipe 213,216 net=l
+e ~l/p7 pipe 214,216 net=l
