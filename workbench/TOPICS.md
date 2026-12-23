@@ -34,8 +34,8 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
 ## Drafted, waiting for Rory
 
 - **Keystone, a planning run from both ends** (`KICKOFF.md`): forward from the kit and backward from the winning ship, with stand-ins
-  on test benches until the halves meet, then one fair play from the start. To settle: where it runs, whether it asks before
-  the real run, how freely it borrows from the other three, and which toolkit it uses.
+  on test benches until the halves meet, then one fair play from the start. It will run in a
+  cloud session; the setup is tested. To settle: whether it asks before the real run, how freely it borrows, and which toolkit it uses.
 
 ## Open
 

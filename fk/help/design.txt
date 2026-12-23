@@ -75,5 +75,21 @@ Your own pieces
 A Literal stands entities from an .ent file (one per line: `[key:] entity x,y [DIR] [k=v]`).
 Every entity must stay inside the module's box.
 
+Modules that meet face to face (no gap, no net to write)
+    interface Pair { iron: out iron-plate
+                     fuel: in coal }                                  # a row of belts across an edge
+    module Straight<length=4> box (0, 0) ($length - 1, 1) {
+      socket a: Pair @(0, 0, w)                                       # a plug meets a socket
+      plug b: Pair @($length - 1, 0, e)
+      net run: a -> b                                                 # the whole row, lane for lane
+    }
+    one = Straight<length=5> @(0, 0)
+    two = Straight @one.b                                             # stands where the faces meet
+    gap = Straight<length=fit> @two.b to far.a                        # the length that closes the gap
+- `by NAME` says which face meets where more than one could: `@one.b by a`, `to far.a by b`.
+- An interface that reads the same from both sides (a two-way road) meets itself: plug to plug.
+- examples/mating has a four-belt bus, a science road, and a sushi road with two
+  intersections; SPEC.md M45-M49 says the rest.
+
 Many of one: `row = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal,
 out=iron-plate, n=7, along=p_out> @(-30, 12)`; row[0] is the first cell, row[-1] the last.

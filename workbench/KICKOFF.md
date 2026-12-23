@@ -134,15 +134,25 @@ almost 16 hours for twenty plain labs. Check it, then let it size your science.
 
 ## Where you work
 
-- The toolkit is the repository you start in. Use it as it is. Its `CLAUDE.md` is for the people building the toolkit, not for you.
-- Everything of yours goes in `keystone/`, on a branch named `keystone`. Leave everyone else's folders alone.
+- You are in a cloud session. The toolkit is the repository you start in, on the branch `claude/mating-and-keystone`: version 0.4.0, plus
+  modules that join face to face (`fk help design`, and `examples/mating`). Use it as it is. Its `CLAUDE.md` is for the people building the toolkit, not for you.
+- Everything of yours goes in `keystone/`, on a branch of your own named `claude/keystone`. Do not push to `main`. Leave everyone else's folders alone.
 - **This machine is temporary.** Commit and push after every finished step. Saves stay behind when the machine goes, so anything
   you need again must be rebuildable from your files. Write down how long that takes.
-- To set up: Python 3.12; Factorio 2.1.28 headless for Linux from factorio.com, with `FK_FACTORIO` set to its executable; then
-  `python tools/native_build.py` for the fast router.
+- Setting up takes about a minute, and these steps have been tried on a clean copy. Run them from the repository, and keep them as a script
+  in your folder for the next machine:
+
+  ```
+  export FK_FACTORIO=$HOME/factorio-2.1.28/factorio/bin/x64/factorio
+  mkdir -p ~/factorio-2.1.28
+  curl -sSL https://factorio.com/get-download/2.1.28/headless/linux64 | tar -xJ -C ~/factorio-2.1.28
+  python3.12 tools/native_build.py                                     # the fast router
+  python3.12 -m fk sim start --kickoff --folder .game/keystone         # the map and the kit, as the save `start`
+  ```
+
 - The game folder goes under `.game/`, which git ignores. Use a separate one for each bench. Two or three games at once
   is plenty for a four-core machine.
-- `python -m fk help` is the guide, with pages on designs, make scripts and plans. `fk sim play` plays a plan, `fk sim table` shows
+- `python3.12 -m fk help` is the guide, with pages on designs, make scripts and plans. `fk sim play` plays a plan, `fk sim table` shows
   what happened, and `fk look` shows the ground.
 - When the toolkit gets in your way, write the command, what it said and what you expected in `keystone/friction.md`, and carry on.
 
@@ -165,8 +175,9 @@ now, and what comes next. Add a picture when there is something to see. Say plai
 
 ## To settle before this is sent
 
-1. **Where it runs.** The GitHub runner is set up for an older game (2.0.77), an older toolkit (3.1.2) and a different goal (first
-   rocket), and its jobs stop after 5 hours 40 minutes. A cloud session like the one that wrote this already runs the current game.
-2. **Does it ask before the real run?** As drafted, it writes its half page and goes ahead.
-3. **How freely may it borrow?** As drafted, it learns from the other three but designs everything itself, the last ship included.
-4. **Which toolkit?** The copy on GitHub is from December 22. A newer one, and Tern's folder, are only on Rory's own computer.
+Settled: it runs in a cloud session, not on the GitHub runner.
+
+1. **Does it ask before the real run?** As drafted, it writes its half page and goes ahead.
+2. **How freely may it borrow?** As drafted, it learns from the other three but designs everything itself, the last ship included.
+3. **Which toolkit?** As drafted, 0.4.0 with the mating work. The newer toolkit and Tern's folder are not on GitHub yet; its own
+   folder is separate, so a newer toolkit can be merged in later.
