@@ -1,5 +1,5 @@
 fkp 3 kw_westmill_bridge
-inst crossing module origin -117,60 rot 0 box -1,-10,53,6
+inst crossing module origin -117,60 rot 0
 inst crossing/trunk literal origin -117,60 rot 0
 net crossing/fuel
 net crossing/north
