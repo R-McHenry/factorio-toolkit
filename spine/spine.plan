@@ -182,6 +182,19 @@ paste out/plant.fkp @0,0 ghosts
       paste out/spine_b4.fkp @0,0 ghosts     # its coal, steel and bricks
       paste out/strip3.fkp @0,0 ghosts
       guard: paste out/military.fkp @0,0 ghosts
+      # two makers of the mall have done their work, labs and refineries: they make turrets and magazines from now on, for the pickets
+      when built loop and research gun-turret          # before the spider goes out: what it wakes in the west came home behind it, on fifty mines and no turret
+      swap1: decon 74,142,76,146
+      swap2: decon 65,154,65,156
+      swap3: decon 67,154,67,154
+      swap4: decon 66,158,66,158
+      when built swap1 and built swap2 and built swap3 and built swap4
+      arms: paste out/mall_arms.fkp @0,0 ghosts
+      # turrets inside the fence, round every port: mines hold a line, and three that found the gap ate four hundred pieces
+      on inside when done arms and have gun-turret >= 10 and have firearm-magazine >= 60 do [
+        inner1: paste out/pickets1.fkp @0,0 ghosts
+        game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=10
+      ]
     ]
     [ # the bus from x 98 to 128 lies where no port reaches, and the mall makes none before blue science: the spider builds that stretch,
       # for the military rib and for the blue packs on their way to the labs
@@ -210,18 +223,6 @@ paste out/plant.fkp @0,0 ghosts
   when built far
   when stands land-mine >= 125          # the west's (guard_west, below): with more ghosts about, half of them still lay unbuilt when the raid came
   mains: paste out/mains.fkp @0,0 ghosts
-  # two makers of the mall have done their work, labs and refineries: they make turrets and magazines from now on, for the pickets
-  swap1: decon 74,142,76,146
-  swap2: decon 65,154,65,156
-  swap3: decon 67,154,67,154
-  swap4: decon 66,158,66,158
-  when built swap1 and built swap2 and built swap3 and built swap4
-  arms: paste out/mall_arms.fkp @0,0 ghosts
-  # turrets inside the fence, round every port: mines hold a line, and three that found the gap ate four hundred pieces
-  on inside when done arms and have gun-turret >= 40 and have firearm-magazine >= 150 do [
-    inner1: paste out/pickets1.fkp @0,0 ghosts
-    game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=10
-  ]
   paste out/guard_east.fkp @0,0 ghosts                 # the oil's own port reaches it
   # iron from the far east before any more ribs: the near field runs dry from its south end, and steel, so robots, hang on the third column.
   # Its roboports show the ground, then the drills; last the lines join the columns' own ore, a cut of a minute

@@ -37,7 +37,7 @@ e +stands/p145_116 small-electric-pole 145,116
 e +stands/p152_117 small-electric-pole 152,117
 e c/a/3 passive-provider-chest 150,101
 e c/a/a assembling-machine-2 147,101 recipe=concrete
-e c/a/out inserter 149,101 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"concrete","type":"item"}}'
+e c/a/out inserter 149,101 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"concrete","type":"item"}}'
 e fine/l/2 inserter 150,102
 e fine/l/3 requester-chest 151,101 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'
 e fine/l/4 inserter 151,102
