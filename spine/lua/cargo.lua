@@ -3,6 +3,7 @@
 --   pad=X,Y trip=N           the planet's landing pad asks what flies over for it, and still for what trips 1 to N-1 brought: what is
 --                            left of them aboard comes down and leaves its slots to the next
 --   trip=0                   and for nothing
+--   on=PLANET                another planet's pad than this list's own
 --   as=NAME                  in a section of this name (the trips share one, "trip"), so a standing list lives beside the trips
 -- N may be a word: trip=keep is what the planet goes on needing; a pad with it asks for all the trips' things too, for a hold full of what nobody asks for
 -- any more has no slot for carbon, and a ship without carbon drifts till it is eaten.
@@ -23,7 +24,7 @@ if kv.hub then
   for _, p in pairs(game.forces.player.platforms) do if p.name == kv.hub then e = p.hub end end
 else
   local x, y = kv.pad:match("^(-?%d+),(-?%d+)$")
-  e = game.surfaces[PLANET].find_entities_filtered{name = "cargo-landing-pad", position = {tonumber(x), tonumber(y)}, radius = 3}[1]
+  e = game.surfaces[kv.on or PLANET].find_entities_filtered{name = "cargo-landing-pad", position = {tonumber(x), tonumber(y)}, radius = 3}[1]
 end
 if not e then rcon.print("no " .. (kv.hub or "pad " .. kv.pad)) return end
 local point, name = e.get_logistic_sections(), "cargo-" .. (kv.hub or PLANET) .. "-" .. (kv.as or "trip")

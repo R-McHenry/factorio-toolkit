@@ -36,7 +36,7 @@ FAR = {"explosives": 500, "iron-plate": 1000, "steel-plate": 100, "copper-cable"
        # spares: a ship rebuilds what is shot out of it from its own hold or not at all. One belt tile gone from the ring, none aboard, and every gun was empty two minutes later
        "fast-transport-belt": 30, "fast-inserter": 5, "inserter": 5, "medium-electric-pole": 5, "gun-turret": 4, "rocket-turret": 2, "space-platform-foundation": 100}
 # the far ship makes its own rounds: what they are made of (trip=far of Aquilo's), and more of it when it arms for the edge
-WAYS = {"aquilo": {"far": FAR, "edge": {**FAR, "explosives": 800, "iron-plate": 1500, "steel-plate": 300, "copper-cable": 600, "speed-module": 12, "inserter": 10, "assembling-machine-3": 2, "railgun-turret": 7}}}
+WAYS = {"aquilo": {"far": FAR, "edge": {**FAR, "explosives": 800, "iron-plate": 1500, "steel-plate": 300, "copper-cable": 600, "speed-module": 12, "inserter": 10, "assembling-machine-3": 2, "railgun-turret": 7}, "guns": {"railgun-turret": 7}}}
 PACKS = {"vulcanus": "metallurgic", "fulgora": "electromagnetic", "gleba": "agricultural", "aquilo": "cryogenic"}
 # what flies home, in the ship's hold (trip=PLANET) and down to the pad by the labs (trip=all)
 LOAD = {"cryogenic": 2000}          # packs a round, where it is not 800: the last studies eat 5500 of these, and a round to Aquilo is two hours

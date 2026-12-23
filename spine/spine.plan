@@ -836,13 +836,19 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua hub=albatross trip=keep
       # aquilo }
       # edge {
-      # railguns from Aquilo, rounds for the whole way made aboard over Nauvis, and out
+      # railguns from Aquilo, down to the pad with the packs: the ship gets their places when all seven are here, for with a ghost aboard that nobody else can fill it is never "loaded" over
+      # another planet, and stands there. Rounds for the whole way made aboard over Nauvis, and out
       when research cryogenic-science-pack
       game --file lua/first.lua quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge      # before whatever endless study fills the queue
-      when research railgun and research stellar-discovery-solar-system-edge
-      game --file out/cargo_aquilo.lua hub=albatross trip=edge as=own
+      when research railgun
+      game --file out/cargo_aquilo.lua pad=90,290 on=nauvis trip=guns as=guns
+      game --file out/cargo_aquilo.lua hub=albatross trip=guns as=guns
+      when have railgun-turret >= 7
+      game --file out/cargo_aquilo.lua pad=90,290 on=nauvis trip=0 as=guns
+      game --file out/cargo_aquilo.lua hub=albatross trip=0 as=guns
       rail: paste out/albatross_rail.fkp @0,0 ghosts on platform-4
-      when built rail
+      when built rail and research stellar-discovery-solar-system-edge
+      game --file out/cargo_aquilo.lua hub=albatross trip=edge as=own
       paste out/albatross_full.fkp @0,0 ghosts on platform-4
       game --file out/cargo_aquilo.lua hub=albatross trip=0
       game --file out/cargo_nauvis.lua hub=albatross trip=0 as=home

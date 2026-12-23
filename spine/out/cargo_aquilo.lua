@@ -7,13 +7,15 @@ local TRIPS = {
   ["keep"] = {["carbon-fiber"] = 300, ["holmium-plate"] = 500, ["low-density-structure"] = 100, ["processing-unit"] = 350, ["refined-concrete"] = 100, ["rocket-fuel"] = 100, ["superconductor"] = 400, ["tungsten-carbide"] = 250, ["tungsten-plate"] = 100},
   ["own"] = {["firearm-magazine"] = 50, ["gun-turret"] = 2, ["iron-plate"] = 2000, ["repair-pack"] = 20, ["transport-belt"] = 20},
   ["far"] = {["copper-cable"] = 200, ["explosives"] = 500, ["fast-inserter"] = 5, ["fast-transport-belt"] = 30, ["gun-turret"] = 4, ["inserter"] = 5, ["iron-plate"] = 1000, ["medium-electric-pole"] = 5, ["repair-pack"] = 50, ["rocket-turret"] = 2, ["space-platform-foundation"] = 100, ["speed-module"] = 8, ["steel-plate"] = 100, ["uranium-fuel-cell"] = 20},
-  ["edge"] = {["assembling-machine-3"] = 2, ["copper-cable"] = 600, ["explosives"] = 800, ["fast-inserter"] = 5, ["fast-transport-belt"] = 30, ["gun-turret"] = 4, ["inserter"] = 10, ["iron-plate"] = 1500, ["medium-electric-pole"] = 5, ["railgun-turret"] = 7, ["repair-pack"] = 50, ["rocket-turret"] = 2, ["space-platform-foundation"] = 100, ["speed-module"] = 12, ["steel-plate"] = 300, ["uranium-fuel-cell"] = 20}}
+  ["edge"] = {["assembling-machine-3"] = 2, ["copper-cable"] = 600, ["explosives"] = 800, ["fast-inserter"] = 5, ["fast-transport-belt"] = 30, ["gun-turret"] = 4, ["inserter"] = 10, ["iron-plate"] = 1500, ["medium-electric-pole"] = 5, ["railgun-turret"] = 7, ["repair-pack"] = 50, ["rocket-turret"] = 2, ["space-platform-foundation"] = 100, ["speed-module"] = 12, ["steel-plate"] = 300, ["uranium-fuel-cell"] = 20},
+  ["guns"] = {["railgun-turret"] = 7}}
 local FROM = {["foundry"] = "vulcanus", ["big-mining-drill"] = "vulcanus", ["tungsten-carbide"] = "vulcanus", ["tungsten-plate"] = "vulcanus", ["metallurgic-science-pack"] = "vulcanus", ["holmium-plate"] = "fulgora", ["superconductor"] = "fulgora", ["electromagnetic-plant"] = "fulgora", ["recycler"] = "fulgora", ["electromagnetic-science-pack"] = "fulgora", ["biochamber"] = "gleba", ["carbon-fiber"] = "gleba", ["agricultural-science-pack"] = "gleba", ["lithium-plate"] = "aquilo", ["quantum-processor"] = "aquilo", ["railgun-turret"] = "aquilo", ["cryogenic-science-pack"] = "aquilo", ["carbon"] = "aboard"}
 -- One list, as the hub's and the landing pad's own request screens set it (out/cargo_PLANET.lua has PLANET, TRIPS and FROM above this).
 --   hub=PLATFORM trip=N      the platform asks the planets that make them for the trip's items: Nauvis, or what FROM names
 --   pad=X,Y trip=N           the planet's landing pad asks what flies over for it, and still for what trips 1 to N-1 brought: what is
 --                            left of them aboard comes down and leaves its slots to the next
 --   trip=0                   and for nothing
+--   on=PLANET                another planet's pad than this list's own
 --   as=NAME                  in a section of this name (the trips share one, "trip"), so a standing list lives beside the trips
 -- N may be a word: trip=keep is what the planet goes on needing; a pad with it asks for all the trips' things too, for a hold full of what nobody asks for
 -- any more has no slot for carbon, and a ship without carbon drifts till it is eaten.
@@ -34,7 +36,7 @@ if kv.hub then
   for _, p in pairs(game.forces.player.platforms) do if p.name == kv.hub then e = p.hub end end
 else
   local x, y = kv.pad:match("^(-?%d+),(-?%d+)$")
-  e = game.surfaces[PLANET].find_entities_filtered{name = "cargo-landing-pad", position = {tonumber(x), tonumber(y)}, radius = 3}[1]
+  e = game.surfaces[kv.on or PLANET].find_entities_filtered{name = "cargo-landing-pad", position = {tonumber(x), tonumber(y)}, radius = 3}[1]
 end
 if not e then rcon.print("no " .. (kv.hub or "pad " .. kv.pad)) return end
 local point, name = e.get_logistic_sections(), "cargo-" .. (kv.hub or PLANET) .. "-" .. (kv.as or "trip")
