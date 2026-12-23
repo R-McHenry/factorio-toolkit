@@ -333,14 +333,6 @@
   },
   {
    "attrs": [],
-   "d": 0,
-   "key": "?/-15,73,medium-electric-pole",
-   "name": "medium-electric-pole",
-   "x": -15,
-   "y": 73
-  },
-  {
-   "attrs": [],
    "d": 12,
    "key": "?/-15,74,inserter",
    "name": "inserter",
@@ -436,6 +428,14 @@
    "name": "inserter",
    "x": -17,
    "y": 72
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-17,73,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -17,
+   "y": 73
   },
   {
    "attrs": [],
@@ -1037,14 +1037,6 @@
   },
   {
    "attrs": [],
-   "d": 0,
-   "key": "?/-6,73,medium-electric-pole",
-   "name": "medium-electric-pole",
-   "x": -6,
-   "y": 73
-  },
-  {
-   "attrs": [],
    "d": 12,
    "key": "?/-6,74,inserter",
    "name": "inserter",
@@ -1311,6 +1303,14 @@
    "name": "inserter",
    "x": -8,
    "y": 72
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,73,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -8,
+   "y": 73
   },
   {
    "attrs": [],
@@ -2456,14 +2456,19 @@
   },
   "?/-12,-14,nuclear-reactor": {
    "awaits": [],
-   "doing": "no_fuel",
+   "doing": "working",
    "drop": [],
    "grid": null,
    "holds": [
     [
+     "fuel",
+     "uranium-fuel-cell",
+     2
+    ],
+    [
      "burnt_result",
      "depleted-uranium-fuel-cell",
-     7
+     4
     ]
    ],
    "key": null,
@@ -2659,7 +2664,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.9899305555555535,
+   "progress": 0.3649305555555558,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -2870,7 +2875,7 @@
     [
      "chest",
      "iron-plate",
-     111
+     7
     ]
    ],
    "key": null,
@@ -2951,23 +2956,6 @@
     -15.5,
     72.5
    ],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/-15,73,medium-electric-pole": {
-   "awaits": [],
-   "doing": "",
-   "drop": [],
-   "grid": 1,
-   "holds": [],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
    "progress": null,
    "recorded": false,
    "requests": [],
@@ -3208,20 +3196,14 @@
   },
   "?/-17,72,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "waiting_for_space_in_destination",
    "drop": [
     "burner-mining-drill",
     -18,
     72
    ],
    "grid": null,
-   "holds": [
-    [
-     "hand",
-     "coal",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -3231,6 +3213,23 @@
     -15.5,
     72.5
    ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-17,73,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
    "progress": null,
    "recorded": false,
    "requests": [],
@@ -3302,7 +3301,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.48472222222222205,
+   "progress": 0.6513888888888881,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -3342,7 +3341,7 @@
     [
      "chest",
      "iron-plate",
-     113
+     17
     ]
    ],
    "key": null,
@@ -3388,7 +3387,7 @@
     [
      "fuel",
      "coal",
-     4
+     5
     ]
    ],
    "key": null,
@@ -3499,7 +3498,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.48472222222222205,
+   "progress": 0.6513888888888881,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -3537,7 +3536,7 @@
     [
      "fuel",
      "coal",
-     4
+     5
     ]
    ],
    "key": null,
@@ -3585,7 +3584,7 @@
     [
      "chest",
      "iron-plate",
-     226
+     117
     ]
    ],
    "key": null,
@@ -3624,20 +3623,14 @@
   },
   "?/-23,72,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "waiting_for_space_in_destination",
    "drop": [
     "burner-mining-drill",
     -21,
     72
    ],
    "grid": null,
-   "holds": [
-    [
-     "hand",
-     "coal",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -3743,13 +3736,8 @@
    "holds": [
     [
      "roboport_robot",
-     "logistic-robot",
-     39
-    ],
-    [
-     "roboport_robot",
      "construction-robot",
-     13
+     16
     ]
    ],
    "key": null,
@@ -3772,7 +3760,7 @@
     [
      "chest",
      "coal",
-     5
+     6
     ]
    ],
    "key": null,
@@ -3958,7 +3946,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.05243055555555554,
+   "progress": 0.6774305555555546,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -3966,7 +3954,7 @@
   },
   "?/-26,75,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "waiting_for_source_items",
    "drop": [
     "storage-chest",
     -25.5,
@@ -3998,7 +3986,7 @@
     [
      "chest",
      "iron-plate",
-     261
+     123
     ]
    ],
    "key": null,
@@ -4293,7 +4281,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.48472222222222205,
+   "progress": 0.7086805555555545,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -4316,7 +4304,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.318055555555556,
+   "progress": 0.9430555555555538,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -4379,7 +4367,7 @@
     [
      "chest",
      "copper-plate",
-     130
+     36
     ]
    ],
    "key": null,
@@ -4469,7 +4457,7 @@
     [
      "chest",
      "coal",
-     6
+     5
     ]
    ],
    "key": null,
@@ -4609,7 +4597,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.7972222222222209,
+   "progress": 0.17222222222222225,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -4649,7 +4637,7 @@
     [
      "chest",
      "copper-plate",
-     278
+     141
     ]
    ],
    "key": null,
@@ -4716,7 +4704,7 @@
     [
      "fuel",
      "coal",
-     4
+     5
     ]
    ],
    "key": null,
@@ -4764,7 +4752,7 @@
     [
      "chest",
      "iron-plate",
-     109
+     4
     ]
    ],
    "key": null,
@@ -4797,20 +4785,14 @@
   },
   "?/-6,72,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "waiting_for_space_in_destination",
    "drop": [
     "burner-mining-drill",
     -4,
     72
    ],
    "grid": null,
-   "holds": [
-    [
-     "hand",
-     "coal",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -4820,23 +4802,6 @@
     -6.5,
     72.5
    ],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/-6,73,medium-electric-pole": {
-   "awaits": [],
-   "doing": "",
-   "drop": [],
-   "grid": 1,
-   "holds": [],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
    "progress": null,
    "recorded": false,
    "requests": [],
@@ -4877,7 +4842,7 @@
     [
      "chest",
      "coal",
-     7
+     8
     ]
    ],
    "key": null,
@@ -5595,6 +5560,23 @@
    "state": "standing",
    "upgrade": null
   },
+  "?/-8,73,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
   "?/-8,74,inserter": {
    "awaits": [],
    "doing": "waiting_for_source_items",
@@ -5668,7 +5650,7 @@
   },
   "?/-9,74,stone-furnace": {
    "awaits": [],
-   "doing": "working",
+   "doing": "no_ingredients",
    "drop": [],
    "grid": null,
    "holds": [
@@ -5683,7 +5665,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.5888888888888884,
+   "progress": 0,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -5691,7 +5673,7 @@
   },
   "?/-9,75,inserter": {
    "awaits": [],
-   "doing": "waiting_for_source_items",
+   "doing": "working",
    "drop": [
     "storage-chest",
     -8.5,
@@ -5723,7 +5705,7 @@
     [
      "chest",
      "iron-plate",
-     109
+     4
     ]
    ],
    "key": null,
@@ -5787,14 +5769,14 @@
   },
   "?/0,18,assembling-machine-1": {
    "awaits": [],
-   "doing": "full_output",
+   "doing": "item_ingredient_shortage",
    "drop": [],
    "grid": null,
    "holds": [
     [
      "crafter_input",
      "iron-plate",
-     2
+     5
     ],
     [
      "crafter_input",
@@ -5805,11 +5787,6 @@
      "crafter_input",
      "electronic-circuit",
      6
-    ],
-    [
-     "crafter_output",
-     "electric-mining-drill",
-     2
     ]
    ],
    "key": null,
@@ -5825,7 +5802,7 @@
   },
   "?/0,20,fast-inserter": {
    "awaits": [],
-   "doing": "waiting_for_space_in_destination",
+   "doing": "waiting_for_source_items",
    "drop": [
     "assembling-machine-1",
     0.5,
@@ -5861,23 +5838,18 @@
     ],
     [
      "chest",
-     "iron-plate",
-     30
-    ],
-    [
-     "chest",
      "copper-plate",
-     11
+     6
     ],
     [
      "chest",
      "iron-gear-wheel",
-     20
+     18
     ],
     [
      "chest",
      "electronic-circuit",
-     20
+     19
     ]
    ],
    "key": null,
@@ -6174,7 +6146,7 @@
     [
      "spider_trunk",
      "iron-gear-wheel",
-     10
+     8
     ],
     [
      "spider_trunk",
@@ -6184,7 +6156,7 @@
     [
      "spider_trunk",
      "electronic-circuit",
-     10
+     12
     ]
    ],
    "key": null,
@@ -6241,7 +6213,7 @@
     [
      "chest",
      "iron-gear-wheel",
-     30
+     6
     ]
    ],
    "key": null,
@@ -6281,7 +6253,7 @@
     [
      "chest",
      "transport-belt",
-     182
+     183
     ],
     [
      "chest",
@@ -6346,7 +6318,7 @@
     [
      "chest",
      "stone",
-     95
+     97
     ],
     [
      "chest",
@@ -6394,7 +6366,7 @@
   },
   "?/20,0,inserter": {
    "awaits": [],
-   "doing": "disabled_by_control_behavior",
+   "doing": "waiting_for_source_items",
    "drop": [
     "passive-provider-chest",
     19.5,
@@ -6504,21 +6476,10 @@
   },
   "?/22,0,assembling-machine-1": {
    "awaits": [],
-   "doing": "full_output",
+   "doing": "item_ingredient_shortage",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "crafter_input",
-     "iron-plate",
-     1
-    ],
-    [
-     "crafter_output",
-     "iron-gear-wheel",
-     4
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -6549,7 +6510,7 @@
   },
   "?/24,0,fast-inserter": {
    "awaits": [],
-   "doing": "waiting_for_space_in_destination",
+   "doing": "waiting_for_source_items",
    "drop": [
     "assembling-machine-1",
     22.5,
@@ -6603,11 +6564,6 @@
    "drop": [],
    "grid": null,
    "holds": [
-    [
-     "crafter_input",
-     "stone",
-     2
-    ],
     [
      "crafter_output",
      "stone-furnace",
@@ -6686,18 +6642,13 @@
     ],
     [
      "chest",
-     "iron-plate",
-     41
-    ],
-    [
-     "chest",
      "copper-plate",
-     20
+     3
     ],
     [
      "chest",
      "copper-cable",
-     30
+     9
     ]
    ],
    "key": null,
@@ -6762,12 +6713,12 @@
     [
      "crafter_input",
      "copper-cable",
-     3
+     8
     ],
     [
      "crafter_output",
      "electronic-circuit",
-     4
+     3
     ]
    ],
    "key": null,
@@ -6831,7 +6782,7 @@
   },
   "?/26,0,fast-inserter": {
    "awaits": [],
-   "doing": "waiting_for_space_in_destination",
+   "doing": "working",
    "drop": [
     "assembling-machine-1",
     28.5,
@@ -6873,14 +6824,19 @@
   },
   "?/28,0,assembling-machine-1": {
    "awaits": [],
-   "doing": "full_output",
+   "doing": "working",
    "drop": [],
    "grid": null,
    "holds": [
     [
+     "crafter_input",
+     "copper-plate",
+     1
+    ],
+    [
      "crafter_output",
      "copper-cable",
-     10
+     3
     ]
    ],
    "key": null,
@@ -6888,7 +6844,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0,
+   "progress": 0.6500000000000018,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -6913,14 +6869,19 @@
   },
   "?/3,21,assembling-machine-1": {
    "awaits": [],
-   "doing": "full_output",
+   "doing": "working",
    "drop": [],
    "grid": null,
    "holds": [
     [
-     "crafter_output",
-     "automation-science-pack",
-     4
+     "crafter_input",
+     "copper-plate",
+     2
+    ],
+    [
+     "crafter_input",
+     "iron-gear-wheel",
+     2
     ]
    ],
    "key": null,
@@ -6928,7 +6889,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0,
+   "progress": 0.6750000000003876,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -6991,7 +6952,7 @@
   },
   "?/30,0,inserter": {
    "awaits": [],
-   "doing": "disabled_by_control_behavior",
+   "doing": "working",
    "drop": [
     "passive-provider-chest",
     31.5,
@@ -7023,7 +6984,7 @@
     [
      "chest",
      "copper-cable",
-     40
+     3
     ]
    ],
    "key": null,
@@ -7120,7 +7081,7 @@
     [
      "roboport_robot",
      "construction-robot",
-     17
+     16
     ]
    ],
    "key": null,
@@ -7200,7 +7161,7 @@
     [
      "chest",
      "coal",
-     4
+     2
     ]
    ],
    "key": null,
@@ -7216,7 +7177,7 @@
   },
   "?/5,21,inserter": {
    "awaits": [],
-   "doing": "disabled_by_control_behavior",
+   "doing": "waiting_for_source_items",
    "drop": [
     "passive-provider-chest",
     6.5,
@@ -7298,7 +7259,7 @@
     [
      "chest",
      "coal",
-     60
+     71
     ]
    ],
    "key": null,
@@ -7344,7 +7305,7 @@
     [
      "chest",
      "automation-science-pack",
-     10
+     8
     ]
    ],
    "key": null,
@@ -7418,7 +7379,7 @@
     [
      "roboport_robot",
      "construction-robot",
-     10
+     8
     ]
    ],
    "key": null,
@@ -7484,7 +7445,7 @@
   ]
  ],
  "surface": "nauvis",
- "tick": 90000,
+ "tick": 57000,
  "wires": [
   [
    "1",
@@ -7603,12 +7564,6 @@
   [
    "1",
    "copper",
-   "?/-6,73,medium-electric-pole",
-   "?/-15,73,medium-electric-pole"
-  ],
-  [
-   "1",
-   "copper",
    "?/-8,7,medium-electric-pole",
    "?/-8,16,medium-electric-pole"
   ],
@@ -7639,14 +7594,20 @@
   [
    "1",
    "copper",
-   "?/-12,1,medium-electric-pole",
-   "?/-16,-7,medium-electric-pole"
+   "?/-8,73,medium-electric-pole",
+   "?/-12,65,medium-electric-pole"
   ],
   [
    "1",
    "copper",
-   "?/-12,65,medium-electric-pole",
-   "?/-15,73,medium-electric-pole"
+   "?/-8,73,medium-electric-pole",
+   "?/-17,73,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-12,1,medium-electric-pole",
+   "?/-16,-7,medium-electric-pole"
   ],
   [
    "1",
@@ -7663,12 +7624,6 @@
   [
    "1",
    "copper",
-   "?/-15,73,medium-electric-pole",
-   "?/-23,73,medium-electric-pole"
-  ],
-  [
-   "1",
-   "copper",
    "?/-16,37,medium-electric-pole",
    "?/-24,41,medium-electric-pole"
   ],
@@ -7677,6 +7632,12 @@
    "copper",
    "?/-16,57,medium-electric-pole",
    "?/-20,49,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-17,73,medium-electric-pole",
+   "?/-23,73,medium-electric-pole"
   ],
   [
    "1",

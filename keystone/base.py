@@ -99,3 +99,16 @@ def takeout(part):
 def reserved(*files):
     """The cells later layers stand on, for an earlier one's poles and routes to keep off (`keep=`)."""
     return set().union(*(cells(read_layout(p)) for p in (os.path.join(OUT, f + ".fkp") for f in files) if os.path.exists(p)))
+
+LOGIC = ("connect_to_logistic_network",)
+def uncovered(files, ports):
+    """Hands with a stock limit and logistic chests outside every port's 25 cells: the limit reads nothing there and the hand never moves."""
+    bad = []
+    for f in files:
+        l = read_layout(os.path.join(OUT, f + ".fkp"))
+        for e in l.entities.values():
+            x, y = l.xy(e); a = dict(e.attrs)
+            if (a.get("connect_to_logistic_network") in (True, "true") or e.name in ("requester-chest", "passive-provider-chest", "storage-chest")) \
+                    and not any(px - 25 <= x < px + 25 and py - 25 <= y < py + 25 for px, py in ports):
+                bad.append((f, e.name, x, y))
+    return bad

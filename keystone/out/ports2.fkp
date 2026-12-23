@@ -114,5 +114,5 @@ inst trunkfe literal origin 0,0 rot 0
 cover power
 cover stands
 e ports/a roboport 22,90
-e ports/b roboport 64,90
+e ports/b roboport 70,100
 e ports/c roboport 98,110

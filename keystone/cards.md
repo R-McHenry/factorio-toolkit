@@ -62,7 +62,8 @@ Needs *a silo, about 2,000 floor and the ship's bill; for the hold, 10,000 rocke
 |---|---|
 | **Gives** | the win |
 | **Needs, once** | *about 1,900 floor, 18 gun turrets, 7 railguns, 12 cargo bays, a reactor, and more rocket launchers than the reference ship's four* |
-| **Needs, known** | the 86, and damage research: see the flights |
+| **Needs, known** | the 86, and damage research: *4, 4 and explosives 6 if our hull is good enough* |
+| **Drawn to** | `notes/ship.md`: twelve launchers instead of four, short feeds, ore for oxidizer alone |
 | **Shown by** | reference flights with Spine's Albatross. Our own ship is not drawn yet |
 | **Still standing in** | S1 the hold, S2 the ship, S3 the research |
 

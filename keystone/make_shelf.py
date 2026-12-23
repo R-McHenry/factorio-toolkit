@@ -1,5 +1,5 @@
 from base import *
-ent("shelf_ports", ["a: roboport 22,90", "b: roboport 64,90", "c: roboport 98,110"])
+ent("shelf_ports", ["a: roboport 22,90", "b: roboport 70,100", "c: roboport 98,110"])
 ent("shelf_fe", ["inserter -35,77 W"] + line((-34, 77), (-34, 85), (-2, 85)))
 END = lambda x, y, plate: [f"splitter {x},{y} E filter='{{\"name\":\"{plate}\",\"quality\":\"normal\",\"comparator\":\"=\"}}' output_priority=right", f"transport-belt {x + 1},{y - 1} E"]   # plates go on, coal stops in the stub
 ent("trunk_fe", END(-1, 85, "iron-plate") + line((0, 85), (1, 85), (1, 96), (100, 96), (100, 97)))
