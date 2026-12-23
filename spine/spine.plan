@@ -574,7 +574,10 @@ paste out/plant.fkp @0,0 ghosts
       game --file lua/limit.lua 69,298 30      # the steel chests' store stopped at twenty, and the second trip wants twenty-two of them in one rocket
       paste out/outpost_coal.fkp @0,0 ghosts      # and a stand at the coal's west end, where every raid out of the north took a dozen drills
       scrap1: paste out/scrap.fkp @0,0 ghosts on fulgora
+      decon 538,-10,538,-10
+      paste out/outpost_under.fkp @0,0 ghosts      # one port further on, toward the colony whose worms shoot the robots over the sown ground
       when built scrap1
+      paste out/sown_under.fkp @0,0 ghosts
       game --file out/cargo_fulgora.lua pad=-4,-10 trip=3
       game --file out/cargo_fulgora.lua hub=swallow trip=3
       works1f: paste out/fulgora.fkp @0,0 ghosts on fulgora
