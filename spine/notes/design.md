@@ -136,9 +136,10 @@ farm tower with a net for its belt and big poles beside it; the works take the l
   rides one loop past a bank of recyclers that eats what nobody takes; about 15 electromagnetic packs a minute. Loop and works are one design
   (`fulgora.fk`: one net round the loop with every taker on it) and two pastes, `scrap` first. A 25k tank
   keeps the night's ice water for the day's boilers.
-- **Gleba** (`make_gleba.py`, `make_gleba_lines.py`): works at (-68,-291), 30 agricultural packs a minute. Both fruits grow on the soil that is there: yumako
+- **Gleba** (`make_gleba.py`, `make_gleba_lines.py`): works at (-68,-291), 18 agricultural packs a minute, four fifths fresh. Both fruits grow on the soil that is there: yumako
   round a tower at (-166,-432), jellynut round one at (-10,-240), a line and its ports to each (`gleba_yumako.fk`, `gleba_jelly.fk`, the `Farm` in `field.fk`).
-  Each line ends at its chopper; what has rotted on it goes into stock. One loop carries nutrients, bioflux, eggs, seeds; spoilage and spare seeds
+  Each line ends at its chopper; what has rotted on it goes into stock. The first tile at the tower counts all fruit on the line, and the tower's hand waits at 250 yumako or 80 jellynut: the works take 50 and 20 a
+  minute, so fruit is five minutes old at the chopper and not nineteen, and all that is made of it keeps that much longer. One loop carries nutrients, bioflux, eggs, seeds; spoilage and spare seeds
   leave it for the heating towers. No fruit is burnt, for only chopped fruit gives seeds. Every hand onto the loop is told what it carries and how many.
   The order is the point: fields, lines and choppers first, on assemblers that eat nothing, so seeds come back for an hour while no clock runs.
   Wild fruit left to lie gives the spoilage for the towers and the first ten nutrients, which unlock the chamber. Only then one nest is emptied
@@ -189,7 +190,8 @@ A hub has 59 slots and 32 cells of edge; both are budgets, written in the ship's
 - **Swallow** (`swallow.fk`): Nauvis to the three inner planets, guns only, sun power, one collector row, all three upstream of the crushers. The hub and three cargo bays hold 119 slots; its own
   stores take some 56 of them (20 magazines, 20 plates, ore, ice, carbon, floor), so a trip and what stands of other planets' `keep` stay under 63
   (`make_cargo.py` counts). A leg eats 400 to 550 magazines; 700 come up as they are and the rest are pressed aboard from plates, a rocket of which is
-  250 rounds. Its timetable is the guard: no stop is left with less than the next leg eats.
+  250 rounds. Its timetable is the guard: no stop is left with less than the next leg eats. The press has two speed modules and fast hands, a round a second: a trip is as long as its rounds take.
+  The second of the kind, Martin, ends as the packs' shuttle, Nauvis to Gleba and straight home with 450 packs or more.
 - **Albatross** (`albatross.fk`): Aquilo and the edge; six rows of cargo bays, 299 slots, their budget in its make script. One ring belt round the whole ship carries three kinds of ammunition and the
   fluids' ice, ore and carbon; two hands fill it with whatever a constant combinator's bill says it is short of. Guns shoot at small and
   medium, rockets at medium and big, railguns at huge and big, by target list. Ammunition rides the ring's inner lane, the fluids' stuff the outer one.
