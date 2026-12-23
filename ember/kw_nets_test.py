@@ -137,6 +137,8 @@ def test():
     rigshop()
     from kw_clockwork import build as arm_gears
     arm_gears()
+    from kw_armworks import build as wing
+    wing()
 
 
 if __name__=='__main__':

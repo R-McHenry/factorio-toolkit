@@ -59,7 +59,7 @@ for stem in science+flight+'kw_masonry_kiln kw_cargo_ground kw_alloy_row kw_ore_
     for w in l.wires:
         if w.colour=='copper':join(l.xy(l.entities[w.a]),l.xy(l.entities[w.b]))
 # The belt-fed brick press also taps the independently verified arm workshop.
-armstamp=next(n for n in ('kw_stores_arms','kw_crate_arm','kw_armwing') if f'paste {n}.fkp ' in Path('kilnway.plan').read_text())
+armstamp=next(n for n in ('kw_armworks','kw_stores_arms','kw_crate_arm','kw_armwing') if f'paste {n}.fkp ' in Path('kilnway.plan').read_text())
 arms=read_layout(armstamp+'.fkp')
 assert any(e.name=='small-electric-pole' and arms.xy(e)==(103,64) for e in arms.entities.values())
 live=spine_poles|{(103,64),(85,21)}|{(64,-14),(69,7),(25,-167),(19,-213),(25,-201),(225,-19)}

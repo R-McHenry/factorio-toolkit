@@ -711,7 +711,7 @@ def verify():
                      ('at 90m05s','portWorks')]:
         assert f'  {gate}\n  {tag}: paste ' in current,tag
     assert 'when done westBins\n  westPlug: decon -60,60,-60,60\n  when built westPlug\n  westLink: paste ' in current
-    assert 'when research fast-inserter\n  armWing: paste kw_stores_arms.fkp ' in current
+    assert 'when research fast-inserter\n  armWing: paste kw_armworks.fkp ' in current
     assert 'when done westQuarry and stands roboport >= 8\n  westBooster: paste ' in current
     assert 'when built westBooster and done westDraw\n  releaseWestSteel: decon ' in current
     assert '  when built steel\n  upgrade @-24,59 ' in current

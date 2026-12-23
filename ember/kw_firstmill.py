@@ -159,7 +159,7 @@ def check(plan=None):
     # any of its own prerequisite poles. Use only ordered copper wires.
     links=defaultdict(set)
     # The fuel tap poles are tied inside the FK head instead of by plan wires.
-    for stem in (feed,'kw_stores_arms','kw_armspan','kw_poles','sb_grid',PREFIX+'east1',PREFIX+'reach'):
+    for stem in (feed,'kw_armworks','kw_armspan','kw_poles','sb_grid',PREFIX+'east1',PREFIX+'reach'):
         l=allstamps[stem]
         for w in l.wires:
             if w.colour=='copper':

@@ -881,7 +881,7 @@ on oreShuttle repeat 20m when done shuttleDock and arrived kit-spider and stands
 [
   at 96m
   when research fast-inserter
-  armWing: paste kw_stores_arms.fkp @0,0 ghosts strict
+  armWing: paste kw_armworks.fkp @0,0 ghosts strict
   when done plantWorks
   wire @87,68 small-electric-pole @93,68 small-electric-pole copper
   at 102m
@@ -2542,8 +2542,11 @@ on longBatch repeat 120s when time >= 112m and done longBin and finished @0,6 >=
 # These eight recipes now live together at the western end of the mall.
 # The bulk cell gets a second red circuit delivery when it feeds the stack cell.
 [
-  # Start on three presses of each tier. Replace the first tier from surplus.
+  # Start all six presses on the first tier, then upgrade from surplus.
   when built armWing and have assembling-machine-2 >= 6
+  upgrade @102,70 assembling-machine-1 assembling-machine-2
+  upgrade @95,73 assembling-machine-1 assembling-machine-2
+  upgrade @95,81 assembling-machine-1 assembling-machine-2
   upgrade @102,66 assembling-machine-1 assembling-machine-2
   upgrade @95,77 assembling-machine-1 assembling-machine-2
   upgrade @95,65 assembling-machine-1 assembling-machine-2

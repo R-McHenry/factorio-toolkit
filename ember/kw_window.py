@@ -329,7 +329,9 @@ def furnace_supply(stem,endtick):
     monitored=set.union(*districts.values(),*(set(pair) for pair in bins.values()))
     tools={(-56,66):'west',(-16,53):'row',(0,2):'starter'}
     ports={(-106,47):'mine',(77,58):'arms',(-81,47):'steel',(127,88):'bus'}
-    wing=read_layout('kw_stores_arms.fkp')
+    snapshot=record(stem,'.plan')
+    plan=snapshot.read_text() if snapshot.exists() else ''
+    wing=read_layout('kw_armworks.fkp' if 'paste kw_armworks.fkp' in plan else 'kw_stores_arms.fkp')
     wing_sites={wing.xy(e):e.name for e in wing.entities.values()}
     reserve=(54,51)
     input_belts={(x,y) for x in range(-108,-76) for y in (55,65)}

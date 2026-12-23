@@ -1764,7 +1764,7 @@ on grayPickup repeat 25s when time < 158m and made military-science-pack < 116 a
   carry steel-plate 10 out @-22,72
   # Six machines share the feeds west of the workshop.
   when done steelrow and done shopGrid and research fast-inserter
-  armWing: paste kw_stores_arms.fkp @0,0 ghosts strict
+  armWing: paste kw_armworks.fkp @0,0 ghosts strict
   wire @87,68 small-electric-pole @93,68 small-electric-pole copper
   game --file kw_mall_watch.lua
   at 112m
@@ -2181,8 +2181,11 @@ on longBatch repeat 120s when time >= 112m and done longBin and finished @0,6 >=
 # These eight recipes now live together at the western end of the mall.
 # The bulk cell gets a second red circuit delivery when it feeds the stack cell.
 [
-  # Start on three presses of each tier. Replace the first tier from surplus.
+  # Start all six presses on the first tier, then upgrade from surplus.
   when built armWing and have assembling-machine-2 >= 6
+  upgrade @102,70 assembling-machine-1 assembling-machine-2
+  upgrade @95,73 assembling-machine-1 assembling-machine-2
+  upgrade @95,81 assembling-machine-1 assembling-machine-2
   upgrade @102,66 assembling-machine-1 assembling-machine-2
   upgrade @95,77 assembling-machine-1 assembling-machine-2
   upgrade @95,65 assembling-machine-1 assembling-machine-2

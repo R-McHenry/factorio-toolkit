@@ -20,13 +20,18 @@ SOURCES = {
     'kw_stocktap':'post',
 }
 NEW={k:'kw_stores_'+v for k,v in SOURCES.items()}
-# Preserve AM2 throughput on the circuit and upgrade benches. Start the
-# other three positions with the machines the western presses can deliver.
-ARM_FIRST = {(95,65): 'iron-gear-wheel', (102,66): 'copper-cable', (95,77): 'inserter'}
+NEW['kw_crate_arm']='kw_armworks'
+# All six recipes run on AM1s. The campaign upgrades them together.
+ARM_FIRST = {(95,65): 'iron-gear-wheel', (102,66): 'copper-cable',
+             (102,70): 'electronic-circuit', (95,73): 'long-handed-inserter',
+             (95,77): 'inserter', (95,81): 'fast-inserter'}
 STEP={0:(0,-1),4:(1,0),8:(0,1),12:(-1,0)}
 
 
 def variant(source):
+    if source=='kw_crate_arm':
+        from kw_armworks import build as armworks
+        return armworks()
     l=read_layout(source+'.fkp')
     if source=='sb_oil':
         l=replace(l,insts={**l.insts,'shop':replace(l.insts['shop'],area=(-1,0,16,29))})
@@ -61,12 +66,6 @@ def variant(source):
         share(114,84,88,92)
         share(139,82,85,92)
         # The high-volume belt output at (139,79) retains its own bin.
-    elif source=='kw_crate_arm':
-        share(92,73,77,81)
-        for q,recipe in ARM_FIRST.items():
-            attrs = dict(at[q].attrs)
-            assert attrs['recipe'] == recipe and at[q].name == 'assembling-machine-2'
-            put('assembling-machine-1',*q,a=attrs)
     elif source=='kw_yard':
         # The two specialist machines share the left box. Two fast arms
         # deliver 276 yellow belts/min, over both belt AM2s' 180/min.
@@ -150,7 +149,11 @@ def variant(source):
 
 def build():
     for k,n in NEW.items():
-        write_layout(variant(k),n+'.fkp')
+        if k=='kw_crate_arm':
+            from kw_armworks import build as armworks
+            armworks(save=True)
+        else:
+            write_layout(variant(k),n+'.fkp')
 
 
 def integrate(text):
