@@ -7,15 +7,50 @@ paste out/hands.fkp @0,0 ghosts
   paste out/belts.fkp @0,0 ghosts
 ]
 [ paste out/shelf_frame.fkp @0,0 ghosts
+  k: paste out/coalpit.fkp @0,0 ghosts     # two of the six drills go to coal: the shelves and the pits burn more than the kit's two dig
+  when built k
   fe: paste out/shelf_fe.fkp @0,0 ghosts
-  when made electric-mining-drill >= 9
+  when made electric-mining-drill >= 11
   cu: paste out/shelf_cu.fkp @0,0 ghosts
-  when built fe and built cu
+  when built fe and built cu               # the pits come out, round their poles; their chests and hands go on to the next layer
+  decon -27,71,-26,74
+  decon -22,71,-21,74
+  decon -25,72,-23,72
+  decon -24,73,-24,74
+  decon -25,74,-25,74
+  decon -23,74,-23,74
+  decon -26,75,-26,76
+  decon -22,75,-22,76
+  decon -49,32,-48,35
+  decon -44,32,-43,35
+  decon -47,33,-45,33
+  decon -46,34,-46,35
+  decon -47,35,-47,35
+  decon -45,35,-45,35
+  decon -48,36,-48,37
+  decon -44,36,-44,37
+  decon -19,71,-18,74
+  decon -14,71,-13,74
+  decon -17,72,-15,72
+  decon -16,73,-16,74
+  decon -17,74,-17,74
+  decon -15,74,-15,74
+  decon -18,75,-18,76
+  decon -14,75,-14,76
+  decon -10,71,-9,74
+  decon -5,71,-4,74
+  decon -8,72,-6,72
+  decon -7,73,-7,74
+  decon -8,74,-8,74
+  decon -6,74,-6,74
+  decon -9,75,-9,76
+  decon -5,75,-5,76
   save shelves
   ports: paste out/ports2.fkp @0,0 ghosts
+  taps: paste out/taps.fkp @0,0 ghosts     # plates for the yard, whose own pits are gone
   tf: paste out/trunk_fe.fkp @0,0 ghosts
   tc: paste out/trunk_cu.fkp @0,0 ghosts
-  when built tf and built tc and built ports
+  when built tf and built tc and built ports and built taps
   save f2
 ]
 end 60m

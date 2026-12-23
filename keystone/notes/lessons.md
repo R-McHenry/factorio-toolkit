@@ -8,3 +8,9 @@
 - That ship's oxidizer and its magazines are made of the same ore, and the magazines win. It stood at Aquilo, and again at 7 % of the last leg, with fuel, ice and
   8,000 rockets but no oxidizer. A ship's timetable must ask for oxidizer as well as fuel, and its ore needs a floor the ammunition cannot go under.
 - Ice decides when a ship leaves Nauvis: its reactor drinks what little comes in. 48 game minutes were not enough to fill the oxidizer tank.
+- Armour is not the point, health is: a medium asteroid (400) takes 89 plain bullets or 56 piercing, a big one (2,000) ignores bullets and takes 11 rockets with no
+  explosives research. The second lost ship had 7,400 rockets aboard and 21 big asteroids round it: **four launchers were too few, not the rockets**. So launchers
+  and rounds are a cheaper answer than research, as far as they go (`lua/asteroids.lua`).
+- A departure rule has to be one the ship can meet: "ore > 1500" on a hull that stops gathering at 500 waits for ever.
+- "Built" is not "running". The shelves all stood while half their furnaces had no fuel: two burner drills dig 0.5 coal a second, pits and shelves burn 0.8. Read
+  the rates of the layer after its last line, and `fk alerts`, before calling it done.

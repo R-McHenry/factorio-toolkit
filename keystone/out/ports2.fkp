@@ -1,4 +1,9 @@
 fkp 3 shelf
+inst coal1 module origin 45,47 rot 0 box -1,-1,1,1
+inst coal1/m literal origin 45,47 rot 0
+inst coal2 module origin 45,51 rot 0 box -1,-1,1,1
+inst coal2/m literal origin 45,51 rot 0
+inst coalbox literal origin 0,0 rot 0
 inst cu1 module origin -43,28 rot 2 box -1,0,1,5
 inst cu1/d module origin -43,27 rot 0 box -1,-1,1,1
 inst cu1/d/m literal origin -43,27 rot 0
@@ -96,6 +101,14 @@ inst febelt literal origin 0,0 rot 0
 inst fecoal module origin -36,77 rot 0 box 0,0,0,0
 inst fecoal/h literal origin -36,77 rot 0
 inst ports literal origin 0,0 rot 0
+inst tcu1 module origin 28,72 rot 0 box 0,0,1,0
+inst tcu1/h literal origin 28,72 rot 0
+inst tfe1 module origin 2,88 rot 0 box 0,0,1,0
+inst tfe1/h literal origin 2,88 rot 0
+inst tfe2 module origin 2,90 rot 0 box 0,0,1,0
+inst tfe2/h literal origin 2,90 rot 0
+inst tfe3 module origin 2,92 rot 0 box 0,0,1,0
+inst tfe3/h literal origin 2,92 rot 0
 inst trunkcu literal origin 0,0 rot 0
 inst trunkfe literal origin 0,0 rot 0
 cover power

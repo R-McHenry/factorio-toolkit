@@ -35,3 +35,17 @@ cucoal = Ask<asks=[{index: 1, name: coal, quality: normal, comparator: "=", coun
 trunkfe = Literal<file="ents/trunk_fe.ent"> @(0, 0)
 trunkcu = Literal<file="ents/trunk_cu.ent"> @(0, 0)
 ports = Literal<file="ents/shelf_ports.ent"> @(0, 0)
+# coal for the shelves: each drill drops into a chest the robots take from
+coal1 = Drill<item=coal> @(45, 47)
+coal2 = Drill<item=coal> @(45, 51)
+coalbox = Literal<file="ents/coalbox.ent"> @(0, 0)
+# Off a trunk into the robots' stock while they hold fewer than `limit`: the yard lives on these once the pits are gone.
+module Tap<item, limit> box (0, 0) (1, 0) {
+  h = Literal<file="ents/tap.ent"> @(0, 0)
+  set t: connect_to_logistic_network = true
+  set t: logistic_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+}
+tfe1 = Tap<item=iron-plate, limit=400> @(2, 88)
+tfe2 = Tap<item=iron-plate, limit=400> @(2, 90)
+tfe3 = Tap<item=iron-plate, limit=400> @(2, 92)
+tcu1 = Tap<item=copper-plate, limit=200> @(28, 72)

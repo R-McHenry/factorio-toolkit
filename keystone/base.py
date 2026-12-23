@@ -85,3 +85,13 @@ def line(*pts, belt="transport-belt"):
 
 def ent(name, lines):
     with open(os.path.join(HERE, "ents", name + ".ent"), "w") as f: f.write("# written by a make script\n" + "\n".join(lines) + "\n")
+
+def takeout(part):
+    """The decon lines that order out what out/PART.fkp holds and nothing beside it, as few rectangles as a greedy sweep finds."""
+    c, out = cells(read_layout(os.path.join(OUT, part + ".fkp"))), []
+    while c:
+        x0, y0 = min(c, key=lambda p: (p[1], p[0])); x1, y1 = x0, y0
+        while (x1 + 1, y0) in c: x1 += 1
+        while all((x, y1 + 1) in c for x in range(x0, x1 + 1)): y1 += 1
+        out.append((x0, y0, x1, y1)); c -= rect(x0, y0, x1, y1)
+    return [f"decon {a},{b},{x},{y}" for a, b, x, y in out]
