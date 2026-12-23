@@ -16,6 +16,8 @@ for l in open(path, encoding="utf8", errors="replace"):
     bad += [f["code"] + ": " + f["msg"] for f in c.get("findings") or [] if f.get("code") in ("paste-failed", "platform-island")]
     if " board " in r.get("words", ""):              # said three times over, in case no rocket stood ready: the later ones find no spider
         bad = [b for b in bad if "no spider" not in b]
+    if " launch " in r.get("words", ""):             # so does the beat that sends it up: the ship is gone with it
+        bad = [b for b in bad if "is not over" not in b]
     for b in bad:
         k = (r.get("line"), r.get("words", "")[:90], b[:200])
         said[k] += 1
