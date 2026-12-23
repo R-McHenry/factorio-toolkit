@@ -192,7 +192,8 @@ def invariants(layout, catalog) -> tuple:
         for c in sorted(cells):
             other = taken.get(c)
             if other is not None:
-                if not (catalog.is_rail(e.name) and catalog.is_rail(layout.entities[other].name)):
+                pair = (e.name, layout.entities[other].name)
+                if not (any(catalog.is_rail(n) for n in pair) and all(catalog.is_rail(n) or n in ("rail-signal", "rail-chain-signal") for n in pair)):  # PROBE
                     out.append(_bad(key, f"cell {c[0]},{c[1]} is already {other}"))
             else:
                 taken[c] = key

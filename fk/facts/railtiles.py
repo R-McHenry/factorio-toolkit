@@ -43,6 +43,13 @@ RAIL_TILES = {
 }
 
 
+def corner(direction):
+    """A rail's game position is a corner of its origin cell, and which corner turns with it: the cell's
+    north-west one facing north to east-north-east, then clockwise. So a rail turns with its module as
+    everything else does (G8, G11)."""
+    return ((0, 0), (1, 0), (1, 1), (0, 1))[int(direction or 0) % 16 // 4]
+
+
 def shape(name, direction):
     """The cells ``name`` facing ``direction`` takes, as steps from its record cell (the cell of
     its game position), or None for a piece not measured."""

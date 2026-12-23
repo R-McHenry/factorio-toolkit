@@ -199,7 +199,7 @@ def _facing(catalog, name, d):
 
 def _to_game(catalog, name, cell, d):
     if catalog.is_rail(name):
-        return float(cell[0]), float(cell[1])
+        return catalog.centre_of(name, cell, d)
     return boundary.to_game(cell, catalog.size(name), _facing(catalog, name, d))
 
 
@@ -208,7 +208,7 @@ def _from_game(catalog, name, x, y, d):
         if x != int(x) or y != int(y):
             raise ValueError(f"position ({x}, {y}) is not a {name}'s: a rail stands on whole "
                              "positions")
-        return int(x), int(y)
+        return catalog.origin_of(name, x, y, d)
     return boundary.from_game(x, y, catalog.size(name), _facing(catalog, name, d))
 
 

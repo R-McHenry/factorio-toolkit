@@ -507,6 +507,9 @@ class Catalog:
             if got is None:
                 got = _cells.box_cells(_cells.footprint((0, 0), self.size(name),
                                                         self._facing(name, d)))
+            else:
+                ox, oy = railtiles.corner(d)
+                got = [(dx + ox, dy + oy) for dx, dy in got]
             shape = memo[key] = tuple(got)
         x, y = cell
         return {(x + dx, y + dy) for dx, dy in shape}
@@ -529,7 +532,9 @@ class Catalog:
         """The game position of an entity of ``name`` at origin ``cell`` facing ``d``: the game
         boundary (G7), with the prototype's size."""
         if self.is_rail(name):
-            return float(cell[0]), float(cell[1])
+            from . import railtiles
+            ox, oy = railtiles.corner(d)
+            return float(cell[0] + ox), float(cell[1] + oy)
         return _boundary.to_game(cell, self.size(name), self._facing(name, d))
 
     def origin_of(self, name, gx, gy, d=None) -> tuple:
@@ -539,7 +544,9 @@ class Catalog:
             if gx != int(gx) or gy != int(gy):
                 raise ValueError(f"position ({gx}, {gy}) is not a {name}'s: a rail stands on "
                                  "whole positions")
-            return int(gx), int(gy)
+            from . import railtiles
+            ox, oy = railtiles.corner(d)
+            return int(gx) - ox, int(gy) - oy
         return _boundary.from_game(gx, gy, self.size(name), self._facing(name, d))
 
     def drop_cell(self, name, cell, d=None):
