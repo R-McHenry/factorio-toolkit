@@ -290,3 +290,6 @@
 - A pack that spoils is worth what is left of it, so count minutes from tree to lab, not packs. The ship that carries them goes straight there and back, and asks for the rounds of two legs, not of three.
 - A ship that stands is not pasted over. The paste lays floor under the edge of what it holds, floor laid round a collector jams its arms for good, and a ship with no chunks has no carbon, no oxidizer, and two hours
   later no rounds: it hangs in orbit and is eaten. A change to a flying ship is a part swapped, or the next ship.
+- An order that is only in the notes is not an order. "The lake first" stood in the design for days while the plan pasted yellow science and platform floor before it, and the two took three and a half thousand steel
+  an hour from under four centrifuges that wanted two hundred. Ask of a thing in short supply where the last hour of it went (`lab/eats.lua`), then put the gate where the answer is.
+- What multiplies the scarce thing goes in the moment it can run. The steelworks waited for a science that itself waited for steel.

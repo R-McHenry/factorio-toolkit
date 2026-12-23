@@ -11,7 +11,17 @@ module Belts box (94, 236) (99, 296) {
 module Pad box (-4, -4) (3, 3) {
   m = Literal<file="ents/single.ent", entity=cargo-landing-pad> @(0, 0)
 }
+# Packs from Gleba rot on the loop and in the pad, and nothing here wants what is left: a hand and a chest of ten thousand
+module Spoilt box (0, 0) (0, 1) {
+  h = Literal<file="ents/hand.ent", hand=inserter> @(0, 0)
+  c = Literal<file="ents/single.ent", entity=steel-chest> @(0, 1)
+  set h: use_filters = true
+  set h: filters = [{index: 1, name: spoilage, quality: normal, comparator: "="}]
+}
 loop = Belts @(0, 0)
+rot1 = Spoilt @(98, 283, rot 3)
+rot2 = Spoilt @(98, 285, rot 3)
+rot3 = Spoilt @(94, 293, rot 3)
 r1 = Reader @(96, 254)
 purple = OntoLine<item=production-science-pack, limit=$some, hand=$hand> @(95, 254, rot 3)
 wire c1 red: r1.count -> purple.gate

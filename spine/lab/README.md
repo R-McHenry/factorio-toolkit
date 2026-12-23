@@ -8,6 +8,7 @@ goes into the run but what it taught. The first line of each file says what it d
 - ships: `ship.lua`, `sched.lua`, `hold.lua`, `crush.lua`, `flight.lua`, `toll.lua`, `watch_ship.sh`
 - `missing.py FOLDER [SURFACE]`: what the plan wants there and does not stand as drawn (gone, a ghost, turned, another trade); `strays.py` asks the other way round. The first thing to
   run when a rate falls and nothing says why: one belt tile gone looks like a shortage three ribs away.
+- `eats.lua ITEM`: what an item went into, the last hour and the last ten. When everything waits for steel it says who had it; `silo.lua` the same for a silo's time; `plot.py` where the ground is free.
 - `wanting.lua SURFACE` (a game's word): what chests ask for that no chest in reach of a robot holds.
 - `dry.lua SURFACE`: pipes that hold nothing, run by run: on a base that has run for hours, one that joins nothing.
 - `early.py`: what stands before a rocket flies of things that only packs from orbit unlock, against what the kit brought.

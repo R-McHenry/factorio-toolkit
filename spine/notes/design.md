@@ -88,7 +88,7 @@ Its centrifuges and reactors wait for the second mall, and the lake's pumps for 
 patch (422..440, 101..107), centrifuges and the maker of fuel cells beside them; the hands stop at 200 cells held.
 `nuclear.fk`: four reactors, 480 MW, on the lake's west shore (410..490, 36..97). Each reactor takes a cell at a time
 below its set temperature. The cells come by belt from their maker's chest, in through a corridor two tiles wide between the arms.
-The steelworks and the third iron field wait for it: the kit's 40 MW carry the ribs up to yellow science and no more.
+The steelworks and the third iron field wait for it: the kit's 40 MW carry the ribs up to blue circuits and no more.
 
 ## The middle game: the order, and what it is an order of
 Builders are the scarce thing from five to seven hours (47, a few pieces a minute each), copper from five hours until the far field's joins, and from then on steel, red circuits and power, in turn. So, after
@@ -99,8 +99,9 @@ the far iron:
 3. The far copper's join, two splitters and nothing else in the paste, then the far coal's.
 4. The second mall with the spine it eats from (`spine_a6`, `spine_b6`), then the fourth iron column.
 5. The third mall, the centrifuges, the reactors on the lake: some 3,300 steel and 2,000 red circuits. Whatever else eats these waits: speed modules (`After` in the second mall), the silo's maker, the
-   freight's steel store (`mall2_steel`), purple science and the packs' loop.
-6. Yellow, the silo's yard, the lasers; with the lake warm, purple, the steelworks and the reactors' other half; with a ring of lasers standing, two more rows of iron.
+   freight's steel store (`mall2_steel`), both late sciences, platform floor.
+6. With the lake warm, the third iron field and the steelworks before anything else; the lasers and the reactors' other half; yellow, and on it the silo's yard and purple; with a ring of lasers standing,
+   two more rows of iron.
 
 Anything pasted beside a stage makes it later by its own share of the trips. After a change of the order `lab/checks.py` runs all of `hang`, `fed`, `clash`, `holes`, `cut` and `touch`: what a paste hangs on, eats from,
 stands on or closes may now come after it.
