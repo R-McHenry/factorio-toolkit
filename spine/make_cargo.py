@@ -39,7 +39,7 @@ FAR = {"explosives": 500, "iron-plate": 1000, "steel-plate": 100, "copper-cable"
 WAYS = {"aquilo": {"far": FAR, "edge": {**FAR, "explosives": 800, "iron-plate": 1500, "steel-plate": 300, "copper-cable": 600, "speed-module": 12, "inserter": 10, "assembling-machine-3": 2, "railgun-turret": 7}}}
 PACKS = {"vulcanus": "metallurgic", "fulgora": "electromagnetic", "gleba": "agricultural", "aquilo": "cryogenic"}
 # what flies home, in the ship's hold (trip=PLANET) and down to the pad by the labs (trip=all)
-HOME = {k: {f"{v}-science-pack": 800} for k, v in PACKS.items()} | {"all": {f"{v}-science-pack": 1000 for v in ("space", *PACKS.values())} | {"carbon-fiber": 100}}
+HOME = {k: {f"{v}-science-pack": 800} for k, v in PACKS.items()} | {"all": {f"{v}-science-pack": 1000 for v in ("space", *PACKS.values())} | {"carbon-fiber": 100, "spoilage": 1000}}      # what rots on the way comes down too: a hand by the pad puts it by
 HOME["gleba"]["carbon-fiber"] = 100              # the rocket turrets are made on Nauvis
 SILO = Counter(MAKER) + Counter({k: 2 * n for k, n in ROCKET.items()})       # the last trip: a silo and two rockets
 # what a machine made on its planet still takes from Nauvis: it comes along for each of them that is pasted
