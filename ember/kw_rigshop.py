@@ -1,10 +1,10 @@
 """Route the local gear transfer, then run on the actual machine shop's plate bend."""
 from collections import Counter
 import json
-from pathlib import Path
+from unittest.mock import patch
 import sys
 
-from fk.api import Catalog, Effort, Options, Oracle, Scoped, force, judge, read_layout, route, write_layout
+from fk.api import Catalog, Effort, Options, Oracle, Scoped, force, read_layout, route, write_layout
 from kw_firstshift import signatures
 from kw_nets_test import compiled, interrupt
 
@@ -49,7 +49,9 @@ def fixture(l):
 
 def lab(l):
     with Oracle(name='kw-rigshop',research='none') as o:
-        p=o.paste(fixture(l))
+        # Keep the actual yellow chests so the output conditions see stock.
+        with patch('fk.oracle.oracle.LOGISTIC_CHESTS',frozenset()):
+            p=o.paste(fixture(l))
         print('Revived',p.revived,'dark',p.dark,flush=True)
         def send(code):return o._send("local s=game.get_surface('oracle')\n"+code)
         send("""
@@ -70,7 +72,8 @@ def lab(l):
             end
             rcon.print(helpers.table_to_json(a))"""))
             print(minute,totals,flush=True)
-        assert totals['drills']>=16 and totals['spares']>=60
+        assert totals['-83.5']==totals['-74.5']=='storage-chest'
+        assert 24<=totals['drills']<=25 and 120<=totals['spares']<=121
 
 if __name__=='__main__':
     built=build('--build' in sys.argv)
