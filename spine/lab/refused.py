@@ -18,6 +18,8 @@ for l in open(path, encoding="utf8", errors="replace"):
         bad = [b for b in bad if "no spider" not in b]
     if " launch " in r.get("words", ""):             # so does the beat that sends it up: the ship is gone with it
         bad = [b for b in bad if "is not over" not in b]
+    if " drop " in r.get("words", "") or " deploy " in r.get("words", ""):      # and those that set it down, till it is there
+        bad = [b for b in bad if not any(w in b for w in ("between planets", "no spidertron", "no surface"))]
     for b in bad:
         k = (r.get("line"), r.get("words", "")[:90], b[:200])
         said[k] += 1
