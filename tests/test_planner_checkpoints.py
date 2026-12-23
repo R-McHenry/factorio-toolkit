@@ -5,11 +5,13 @@ import json
 import os
 import shutil
 import tempfile
+import time
 import unittest
 from unittest import mock
 
 from fk import cli
 from fk.planner import checkpoints as CP, game as PG, record as R
+from fk.planner.plan import parse
 from fk.planner.play import play
 from tests._fake_planner import FakePlanner, rising
 
@@ -185,7 +187,7 @@ class LifetimeTest(Case):
         self.saved(old, 30)
         self.saved("mine", 900)                     # a save under a name of the player's own
         self.saved("play-again", 900)
-        n, size = CP.clear(self.g.folder, self.now - 24 * HOUR)
+        n, size = CP.clear(self.g.folder, self.now, 24 * HOUR)
         self.assertEqual(n, 1)
         self.assertGreater(size, 200)
         self.assertNotIn(old, self.names())
@@ -200,7 +202,7 @@ class LifetimeTest(Case):
         for name in [*self.names(), *first]:
             self.age(name, 40)
         self.play(b="three")                        # resumed from one of them
-        CP.clear(self.g.folder, self.now)
+        CP.clear(self.g.folder, self.now, 0)
         self.assertEqual(len(self.files("rows-")), 2)
         self.assertLess(len(self.files("play-")), len({n for n, _t in self.g.saved}))
         self.play(b="three")
@@ -210,17 +212,17 @@ class LifetimeTest(Case):
         self.play()
         for name in [*self.names(), *self.files("rows-")]:
             self.age(name, 40)
-        CP.clear(self.g.folder, self.now - 24 * HOUR)
+        CP.clear(self.g.folder, self.now, 24 * HOUR)
         self.assertEqual(os.listdir(self.dir), [])
 
-    def test_K38_a_play_clears_what_is_a_day_older_than_the_newest(self):
+    def test_K38_a_play_clears_what_is_an_hour_older_than_the_newest(self):
         self.play()
         for name in self.names():
             self.saved(name, 100)
         old = os.path.basename(self.at(2 * M))[:-5]
         for f in self.files("rows-"):
             self.age(f, 100)
-        self.age(old, 100 + 23)
+        self.age(old, 100.9)
         lines = []
         self.play(echo=lines.append)                # days with no play cost none
         self.assertIn(old, self.names())
@@ -230,7 +232,8 @@ class LifetimeTest(Case):
         self.assertTrue(os.path.exists(self.at(4 * M)))
         said = [x for x in lines if "cleared" in x]
         self.assertEqual(len(said), 1)
-        self.assertIn("cleared 1 checkpoints not used for 24 hours", said[0])
+        self.assertIn("cleared 1 checkpoints not used for 1 hour (", said[0])
+        self.assertIn("--keep TIME", said[0])
 
     def test_K38_a_play_clears_those_that_hold_their_rows_themselves_too(self):
         self.play()
@@ -245,7 +248,7 @@ class LifetimeTest(Case):
         self.assertTrue(os.path.exists(self.at(10 * M)))
 
     def test_K38_the_lifetime_is_a_setting(self):
-        for said, life in (("", 24 * HOUR), ("2", 2 * HOUR), ("0", 0), ("what", 24 * HOUR)):
+        for said, life in (("", HOUR), ("2", 2 * HOUR), ("0", 0), ("what", HOUR)):
             with mock.patch.dict(os.environ, FK_CHECKPOINT_HOURS=said):
                 self.assertEqual(CP.lifetime(), life)
         self.play()
@@ -266,17 +269,104 @@ class LifetimeTest(Case):
         with mock.patch.multiple(g, stop=mock.DEFAULT, _boot=mock.DEFAULT, _note_save=mock.DEFAULT):
             g.load(name)
             g.load("mine")
-        CP.clear(self.g.folder, self.now)
+        CP.clear(self.g.folder, self.now, 0)
         self.assertTrue(os.path.exists(path))
         self.assertTrue(self.files("rows-"))
         self.assertLess(os.path.getmtime(g.save_path("mine")), self.now - 800 * HOUR)
 
+    def test_K38_one_asked_for_stays_up_to_a_day_with_its_rows(self):
+        self.play()
+        first, = self.files("rows-")
+        self.play(b="three")                        # resumed from the one at 4 minutes
+        second, = set(self.files("rows-")) - {first}
+        kept = self.g.saved[-1][0]
+        CP.keep(self.g.folder, kept)
+        for name in [*self.names(), first, second]:
+            self.age(name, 23)
+        CP.clear(self.g.folder, self.now, HOUR)
+        self.assertEqual(self.names(), {kept})
+        self.assertEqual(self.files("rows-"), sorted([first, second]))
+        self.play(b="three")                        # it is whole: nothing is played again
+        self.assertEqual(self.g.loads, [kept])
+        for name in [*self.names(), *self.files("rows-")]:
+            self.age(name, 25)
+        CP.clear(self.g.folder, self.now, HOUR)
+        self.assertEqual(os.listdir(self.dir), [])
+
+    def test_K38_to_ask_for_one_is_no_use_of_it_nor_of_the_folder(self):
+        self.play()
+        for name in [*self.names(), *self.files("rows-")]:
+            self.age(name, 100)                     # days away
+        CP.keep(self.g.folder, os.path.basename(self.at(2 * M))[:-5], 5 * HOUR)
+        self.assertEqual({c.used for c in CP.kept(self.g.folder)}, {self.now - 100 * HOUR})
+        self.assertEqual(sorted({c.life for c in CP.kept(self.g.folder)}), [0, 5 * HOUR])
+        n = len(self.names())
+        self.assertEqual(CP.clear_old(self.g.folder, "start"), (0, 0))
+        self.assertEqual(len(self.names()), n)
+
+    def test_K38_one_is_kept_a_day_at_most_and_only_a_checkpoint_is(self):
+        self.play()
+        name = os.path.basename(self.at(2 * M))[:-5]
+        for which, life in ((name, 25 * HOUR), (name, 0), ("start", HOUR),
+                            ("play-" + "0" * 12, HOUR), ("play-../../x", HOUR)):
+            with self.assertRaises(ValueError):
+                CP.keep(self.g.folder, which, life)
+        self.assertFalse([f for f in self.files("play-") if ".keep" in f])
+        with open(os.path.join(self.dir, name + ".keep"), "w") as f:
+            f.write("900")                          # by another hand
+        self.assertEqual(max(c.life for c in CP.kept(self.g.folder)), 24 * HOUR)
+
+    def test_K38_a_game_time_names_the_one_the_plan_resumes_from(self):
+        self.play()
+        left = os.path.basename(self.at(10 * M))[:-5]
+        one = os.path.basename(self.at(4 * M))[:-5]
+        self.play(b="three")                        # from the one at 4 minutes to its own at 10
+        mine = self.g.saved[-1][0]
+        self.assertNotEqual(mine, left)
+        two, three = (parse(TEXT.format(b=b)) for b in ("two", "three"))
+        self.assertEqual(CP.at(two, self.g.folder, 11 * M), left)
+        self.assertEqual(CP.at(three, self.g.folder, 11 * M), mine)
+        self.assertEqual({CP.at(p, self.g.folder, 5 * M) for p in (two, three)}, {one})
+        os.remove(os.path.join(self.dir, one + ".json"))
+        self.assertEqual(CP.tick_of(self.g.folder, CP.at(two, self.g.folder, 5 * M)), 2 * M)
+        self.assertIsNone(CP.at(two, self.g.folder, 60))
+        self.assertIsNone(CP.at(two, os.path.join(self.g.folder, "none"), 5 * M))
+
+    def run_checkpoints(self, *words):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            code = cli.main(["sim", "checkpoints", "--folder", self.g.folder, *words])
+        return code, out.getvalue()
+
+    def test_K38_sim_checkpoints_keeps_the_ones_named(self):
+        run = self.run_checkpoints
+        self.play()
+        plan = os.path.join(self.g.folder, "a.plan")
+        with open(plan, "w", encoding="utf-8") as f:
+            f.write(TEXT.format(b="two"))
+        two, four = (os.path.basename(self.at(t))[:-5] for t in (2 * M, 4 * M))
+        code, out = run(plan, "--keep", "3m", "--keep", four, "--for", "12h")
+        self.assertEqual(code, 0)
+        self.assertEqual(out.splitlines(), [
+            f"{two}, at 0h02m00s: kept for 12 hours after its last use",
+            f"{four}, at 0h04m00s: kept for 12 hours after its last use"])
+        self.assertIn(f"asked to be kept for 12 hours: {two}, at 0h02m00s", run()[1])
+        then = (self.now - time.time()) / HOUR + 5
+        for name in [*self.names(), *self.files("rows-")]:
+            self.age(name, then)
+        self.assertIn(f"--clear removes {len(self.names()) - 2} not used for 1 hour:", run()[1])
+        run("--clear")
+        self.assertEqual(self.names(), {two, four})
+        self.assertEqual(len(self.files("rows-")), 1)
+        self.assertEqual(run(plan, "--keep", "4m")[0], 0)   # a day, as --for says nothing
+        self.assertIn(f"asked to be kept for 24 hours: {four}", run()[1])
+        for words in ((plan, "--keep", "1s"), (plan, "--keep", "soon"), ("--keep", "play-none"),
+                      ("--keep", "4m"), (plan + "x", "--keep", "4m"), ("--for", "3h"), (plan,),
+                      (plan, "--keep", "4m", "--for", "25h")):
+            self.assertEqual(run(*words)[0], 2, words)
+
     def test_K38_sim_checkpoints_says_what_there_is_and_clears_when_told(self):
-        def run(*words):
-            out = io.StringIO()
-            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
-                code = cli.main(["sim", "checkpoints", "--folder", self.g.folder, *words])
-            return code, out.getvalue()
+        run = self.run_checkpoints
         self.play()
         n = len(self.names())
         self.age(os.path.basename(self.at(2 * M))[:-5], 0)      # decades ago
@@ -284,7 +374,7 @@ class LifetimeTest(Case):
         self.assertEqual(code, 0)
         self.assertIn(f"{n} checkpoints", out)
         self.assertIn(f"used 0 to 1 hours ago: {n - 1}", out)
-        self.assertIn("--clear removes 1 not used for 24 hours", out)
+        self.assertIn("--clear removes 1 not used for 1 hour:", out)
         self.assertEqual(len(self.names()), n)
         self.assertIn("removed 1 not used for 12 hours", run("--clear", "--older", "12h")[1])
         self.assertEqual(len(self.names()), n - 1)

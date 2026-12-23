@@ -9,7 +9,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | | |
 |---|---|
 | Test files | 198 |
-| Tests | 2207 |
+| Tests | 2212 |
 | Of them xfail | 1 |
 | Tests naming no id | 36 |
 | Promises in SPEC.md | 294 |
@@ -34,7 +34,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 11 | 10 | 1 | 205 |
 | 14. Pictures | 9 | 9 | 0 | 24 |
-| 15. The planner and its plans | 38 | 38 | 0 | 367 |
+| 15. The planner and its plans | 38 | 38 | 0 | 372 |
 | 16. Covers | 14 | 14 | 0 | 109 |
 | 17. The language | 42 | 41 | 1 | 297 |
 | 18. Working with a game | 23 | 23 | 0 | 273 |
@@ -303,7 +303,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | K35 | 1 | test_planner_report_live.py (1) |
 | K36 | 1 | test_planner_report_live.py (1) |
 | K37 | 2 | test_astra_rates.py (1), test_planner_report_live.py (1) |
-| K38 | 8 | test_planner_checkpoints.py (8) |
+| K38 | 13 | test_planner_checkpoints.py (13) |
 | K24 | 29 | test_astra.py (1), test_astra_rates.py (2), test_planner_p34_rate_plan.py (8), test_ratio.py (18) |
 
 ### 16. Covers
@@ -569,7 +569,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_paste_bill_live.py | 3 | 0 | X20 X21 | K10 K16 X20 X21 |
 | test_picture_p26.py | 19 | 0 | B2 B16 G1 G5 G19 G23 V1 V2 V3 V4 V5 V6 V7 V8 V9 | V1 V2 V3 V4 V5 V6 V7 V8 V9 |
 | test_picture_p28_viewer.py | 5 | 0 | V1 V8 | V1 V8 |
-| test_planner_checkpoints.py | 16 | 0 | K8 K38 | K8 K38 |
+| test_planner_checkpoints.py | 21 | 0 | K8 K38 | K8 K38 |
 | test_planner_conditions.py | 18 | 0 | K3 K9 K16 K20 K25 | K3 K9 K16 K20 |
 | test_planner_kickoff.py | 23 | 0 | K8 K10 K12 X14 X15 X22 | K10 X14 X15 X22 |
 | test_planner_p34_rate_plan.py | 8 | 0 | J7 K24 O2 O7 | A2 K24 O7 |

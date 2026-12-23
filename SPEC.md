@@ -985,14 +985,18 @@ commands on the live game (K17).
   reader takes the whole lines, so it gets every row so far and no part of one. When the play
   ends the file is replaced, whole, by the finished record. `fk sim table RECORD` (K28) prints
   the table of a play that has not ended from its rows so far, and says that it has not ended.
-- **K38.** A checkpoint (K8) is kept for 24 hours after its last use: being saved, loaded or
+- **K38.** A checkpoint (K8) is kept for 1 hour after its last use: being saved, loaded or
   resumed from. A play from a `from` line clears the older ones as it starts, each with its save
-  state and the rows no other checkpoint shares, and says how many and how much. The hours count
+  state and the rows no other checkpoint shares, and says how many and how much. The time counts
   back from the folder's last use before that play, so the first play after days away still has
-  them all. `FK_CHECKPOINT_HOURS` names another number of hours; 0 keeps them for good. A save
-  state under a name the player gave is never cleared. `fk sim checkpoints` says how many there
-  are by age, their size and what `--clear` would remove; `--clear` removes it; `--older TIME`
-  names the age for either.
+  what the last one left. `FK_CHECKPOINT_HOURS` names another number of hours; 0 keeps them for
+  good. The player may have chosen checkpoints kept longer, 24 hours after their last use at
+  most: `fk sim checkpoints [PLAN] --keep WHICH [--for TIME]`, for 24 hours unless `--for` says
+  less. WHICH is a checkpoint's name, or a game time: the one PLAN would resume from if it ended
+  then. Its rows stay with it. To ask is no use of it, and changes no other's time. A save state
+  under a name the player gave is never cleared. `fk sim checkpoints` says how many there are by
+  age, their size, which were asked for and what `--clear` would remove; `--clear` removes it;
+  `--older TIME` names the age for either, and one asked for longer stays.
 
 **Sizing**
 

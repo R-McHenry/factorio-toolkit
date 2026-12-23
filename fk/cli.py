@@ -600,8 +600,8 @@ def cmd_sim(args) -> int:
     planner. ``run TIME`` plays a plan of one line, ``end +TIME``.
     ``table`` prints a record's table from its file alone, with no game (K28), also of a play
     that has not ended (K37).
-    ``checkpoints`` lists the folder's checkpoints by age, and with ``--clear`` removes the old
-    ones (K38); it needs no game either."""
+    ``checkpoints`` lists the folder's checkpoints by age; ``--keep`` has one kept longer than the
+    others and ``--clear`` removes the old ones (K38). It needs no game either."""
     from .planner import (background as pback, game as pgame, plan as pplan, play as pplay,
                           record as prec)
     try:                                    # a line as it is made, also into a pipe
@@ -617,7 +617,8 @@ def cmd_sim(args) -> int:
                 "time: `stop` ends it, and with no play running stops the planner.")
     p.add_argument("word", choices=("start", "stop", "play", "save", "load", "saves", "compare",
                                     "table", "status", "read", "run", "checkpoints"))
-    p.add_argument("names", nargs="*", help="PLAN, NAME, the two records to compare, the "
+    p.add_argument("names", nargs="*", help="PLAN (play; checkpoints --keep), NAME, the two "
+                   "records to compare, the "
                    "record to print, or run's game time (10m)")
     p.add_argument("--robot-ticks", type=int, default=0, help="play, run: sample robots every N ticks into a new .robots.jsonl file")
     p.add_argument("--new-record", action="store_true",
@@ -657,7 +658,12 @@ def cmd_sim(args) -> int:
     p.add_argument("--clear", action="store_true", help="checkpoints: remove the ones not used "
                    "for as long as --older says, with their save states")
     p.add_argument("--older", metavar="TIME", help="checkpoints: how long without use is old "
-                   "(12h; default: 24h, or the hours env FK_CHECKPOINT_HOURS says)")
+                   "(12h; default: 1h, or the hours env FK_CHECKPOINT_HOURS says)")
+    p.add_argument("--keep", action="append", default=[], metavar="WHICH", help="checkpoints: "
+                   "keep this one longer than the others: its name, or with a PLAN a game time "
+                   "(3h15m), for the last one by then that it resumes from. May be given again")
+    p.add_argument("--for", dest="for_", metavar="TIME", help="checkpoints --keep: how long "
+                   "after its last use, 24h at most (default: 24h)")
     p.add_argument("--folder", default=".", help=argparse.SUPPRESS if served() is not None
                    else "the game folder (default: here)")
     o = p.parse_args(args)
@@ -698,7 +704,7 @@ def cmd_sim(args) -> int:
             print("  the play has not ended: these are its rows so far")
         return OK
     if o.word == "checkpoints":
-        return _checkpoints(folder, o.older, o.clear)
+        return _checkpoints(folder, o.older, o.clear, o.keep, o.for_, *o.names[:1])
     if o.word == "status":
         s = pback.status(folder)
         for line in s["lines"]:
@@ -848,14 +854,42 @@ def cmd_sim(args) -> int:
     return OK
 
 
-def _checkpoints(folder, older, clear) -> int:
-    """fk sim checkpoints [--older TIME] [--clear] (K38)."""
+def _checkpoints(folder, older, clear, keep=(), for_=None, plan=None) -> int:
+    """fk sim checkpoints [--older TIME] [--clear] [[PLAN] --keep WHICH [--for TIME]] (K38)."""
     import time
-    from .planner import checkpoints as cps, plan as pplan
+    from .planner import checkpoints as cps, plan as pplan, record as prec
     try:
         life = pplan.ticks_of(older) / 60 if older else cps.lifetime()
     except ValueError as exc:
         raise _misuse(f"--older: {exc}") from None
+
+    def when(name):
+        tick = cps.tick_of(folder, name)
+        return f"{name}" if tick is None else f"{name}, at {prec._hms(tick)}"
+
+    def named(which):
+        if which.startswith(cps.PREFIX):
+            return which
+        tick = pplan.ticks_of(which)
+        if plan is None:
+            raise ValueError(f"{which} asks for the plan: fk sim checkpoints PLAN --keep {which}")
+        with open(plan, encoding="utf-8") as f:
+            name = cps.at(pplan.parse(f.read()), folder, tick,
+                          base_dir=os.path.dirname(os.path.abspath(plan)))
+        if name is None:
+            raise ValueError(f"{plan} resumes from no checkpoint by {which}")
+        return name
+    if (for_ or plan) and not keep:
+        raise _misuse(f"{'--for' if for_ else 'PLAN'} goes with --keep WHICH")
+    try:
+        long = pplan.ticks_of(for_) / 60 if for_ else cps.LONGEST
+        for name in [named(w) for w in keep]:
+            cps.keep(folder, name, long)
+            print(f"{when(name)}: kept for {cps.hours(long)} after its last use")
+    except (OSError, ValueError, pplan.PlanError) as exc:
+        raise _misuse(f"--keep: {exc}") from None
+    if keep and not clear:
+        return OK
     now, have, rows = time.time(), cps.kept(folder), cps.shared(folder)
 
     def gb(of):
@@ -869,16 +903,18 @@ def _checkpoints(folder, older, clear) -> int:
             print(f"  used {f'{since} to {h} hours' if h in edges else f'over {since} hours'} ago: "
                   f"{len(of)}, {gb(of)}")
         since = h
+    for c in have:
+        if c.life:
+            print(f"  asked to be kept for {cps.hours(c.life)}: {when(c.name)}")
     if not older and not life:
         print("they are kept for good (FK_CHECKPOINT_HOURS=0)")
         return OK
     if clear:
-        n, size = cps.clear(folder, now - life)
-        print(f"removed {n} not used for {life / 3600:g} hours: {size / 1e9:.2f} GB")
+        n, size = cps.clear(folder, now, life)
+        print(f"removed {n} not used for {cps.hours(life)}: {size / 1e9:.2f} GB")
     else:
-        old = [c for c in have if c.used < now - life]
-        print(f"--clear removes {len(old)} not used for {life / 3600:g} hours: "
-              + gb(old + [c for c in rows if c.used < now - life]))
+        old, old_rows = cps.unused(folder, now, life)
+        print(f"--clear removes {len(old)} not used for {cps.hours(life)}: {gb(old + old_rows)}")
     return OK
 
 

@@ -332,8 +332,12 @@ Decisions:
   `checkpoints/rows-<12 hex>.jsonl`, whose own first row may be such a row for the play it resumed.
   Before, each held every row again: up to 170 MB each on Ember, 125 GB in all; now 1 to 2 MB.
 - A checkpoint's age is the newest time of its files; loading and resuming touch them, and its rows
-  files after it, so rows are never older than a checkpoint that names them (K38). 24 hours: of 94
-  resumed plays, 77 were from a checkpoint under an hour old and none from one over 12.
+  files after it, so rows are never older than a checkpoint that names them (K38). One hour, by
+  the player's word: of 94 resumed plays 77 were from a checkpoint under an hour old, 13 from one a
+  later play had written again, 4 from one of 1 to 12 hours. One kept longer (`play-<12 hex>.keep`,
+  its hours) may outlive the time of its rows: `unused` keeps what it names. A game time is looked
+  up by the plan's keys, as resuming does (`at`). The rows files the last play's checkpoints name do
+  not tell: a play that comes to the same checkpoint writes it again with rows of its own.
 - The game writes a save beside its place and moves it there whole, so `save` ends as the file
   there is another (55 to 100 ms); it slept a second before. Waits ask again after a twentieth of
   the time waited (`link.pause`): a fixed 50 ms was 7% of a play with short runs.

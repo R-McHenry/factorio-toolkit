@@ -844,7 +844,9 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
         gone, size = checkpoints.clear_old(folder, resumed.save if resumed else plan.start)  # K38
         if gone:
             say(f"play: cleared {gone} checkpoints not used for "
-                f"{checkpoints.lifetime() / 3600:g} hours ({size / 1e9:.2f} GB)")
+                f"{checkpoints.hours(checkpoints.lifetime())} ({size / 1e9:.2f} GB); one that "
+                "`fk sim checkpoints PLAN --keep TIME` names stays for "
+                f"{checkpoints.hours(checkpoints.LONGEST)}")
     if resumed is not None:
         game.load(resumed.save)
         say(f"play: resumed from checkpoint {resumed.save} at tick {resumed.tick}")

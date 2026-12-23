@@ -13,7 +13,8 @@ much of that file it holds, and the file of a play that was resumed begins with 
 from.
 
 A checkpoint not used for ``LIFETIME`` is cleared as a later play of the folder starts. Used is
-written, loaded or resumed from. No rows file is ever older than a checkpoint that names it.
+written, loaded or resumed from. No rows file is ever older than a checkpoint that names it. A
+player may ``keep`` one longer, up to ``LONGEST``: ``<name>.keep`` beside it says how many hours.
 """
 from __future__ import annotations
 
@@ -27,12 +28,15 @@ from ..compile import content
 from .plan import pastes_entity
 
 __all__ = ["Checkpoint", "Rows", "Kept", "key_at", "save", "resume_point", "used", "kept",
-           "shared", "clear", "clear_old", "lifetime", "PREFIX", "LIFETIME"]
+           "shared", "keep", "at", "tick_of", "unused", "clear", "clear_old", "lifetime", "hours",
+           "PREFIX", "LIFETIME", "LONGEST"]
 
 PREFIX = "play-"
-#: how long a checkpoint is kept with no use, in seconds: of 94 plays that were resumed, none was
-#: from a checkpoint over 12 hours old
-LIFETIME = 24 * 3600
+#: how long a checkpoint is kept with no use, in seconds: of 94 plays that were resumed, 77 were
+#: from one under an hour old, and 13 from one that a later play had written again
+LIFETIME = 3600
+#: how long a player may have one kept: none of the 94 was from one over 12 hours old
+LONGEST = 24 * 3600
 _NAME = re.compile(re.escape(PREFIX) + r"[0-9a-f]{12}")
 _ROWS = re.compile(r"rows-[0-9a-f]{12}\.jsonl")
 #: a checkpoint's file: its first members, a statement of its snapshot, and where its record
@@ -251,24 +255,41 @@ def _newest_first(d) -> list:
     return sorted(out, key=lambda c: -c[0])
 
 
-def resume_point(plan, folder: str, *, base_dir: str = "."):
-    """The newest checkpoint whose key the plan still gives, at a tick not past its end, or
-    None."""
-    from . import record as rec
-    d, known = _dir(folder), {}
-    for tick, start, key, path in _newest_first(d):
-        if plan.end is not None and \
+def _of_plan(plan, folder, base_dir, by=None):
+    """(tick, start tick, key, path) of each checkpoint whose key the plan still gives, at a tick
+    not past its end nor past ``by``, the newest first."""
+    known: dict = {}
+    for tick, start, key, path in _newest_first(_dir(folder)):
+        if by is not None and tick > by or plan.end is not None and \
                 tick > (start + plan.end[1] if plan.end[0] == "at+" else plan.end[1]):
             continue
         try:
             if _key(plan, _entries(path), base_dir, known) != key:
                 continue
+        except (OSError, ValueError, KeyError):     # half gone, or no checkpoint
+            continue
+        yield tick, start, key, path
+
+
+def resume_point(plan, folder: str, *, base_dir: str = "."):
+    """The newest checkpoint whose key the plan still gives, at a tick not past its end, or
+    None."""
+    from . import record as rec
+    for tick, start, key, path in _of_plan(plan, folder, base_dir):
+        try:
             with open(path, encoding="utf-8") as f:
                 data = json.load(f)
             return Checkpoint(data["save"], key, tick, start, data["snapshot"],
-                              rec.from_rows(data["record"], d))
-        except (OSError, ValueError, KeyError):     # half gone, or no checkpoint
+                              rec.from_rows(data["record"], _dir(folder)))
+        except (OSError, ValueError, KeyError):     # half gone
             continue
+    return None
+
+
+def at(plan, folder: str, tick: int, *, base_dir: str = ".") -> str | None:
+    """The name of the checkpoint the plan would resume from if it ended at ``tick``."""
+    for *_, path in _of_plan(plan, folder, base_dir, tick):
+        return os.path.basename(path)[:-len(".json")]
     return None
 
 
@@ -282,6 +303,11 @@ def lifetime() -> float:
         return max(0.0, float(said) * 3600) if said else LIFETIME
     except ValueError:
         return LIFETIME
+
+
+def hours(life: float) -> str:
+    """``1 hour``, ``24 hours``."""
+    return f"{life / 3600:g} hour" + ("" if life == 3600 else "s")
 
 
 def _touch(path):
@@ -315,6 +341,7 @@ class Kept:
     used: float                     # when it was last used, seconds since 1970
     size: int                       # bytes; a checkpoint's without the rows it shares
     files: tuple                    # its paths, the one that says what it is first
+    life: float = 0                 # how long it was asked to be kept, in seconds (``keep``)
 
 
 def _dirs(folder):
@@ -330,17 +357,54 @@ def kept(folder: str) -> tuple:
     """The folder's checkpoints, the one used last first (``Kept``). A save state under a name of
     the player's own is none."""
     found: dict = {}
+    life = {}
     for e in _dirs(folder):
-        name = e.name.partition(".")[0]
+        name, _, kind = e.name.partition(".")
         if _NAME.fullmatch(name):
             try:
-                at = e.stat()
+                st = e.stat()
             except OSError:
                 continue
-            found.setdefault(name, []).append((at.st_mtime, at.st_size, e.path))
+            if kind == "keep":
+                life[name] = _asked(e.path)
+            # to ask for a longer life is no use of it: the others' hours count from the last use
+            found.setdefault(name, []).append((0 if kind == "keep" else st.st_mtime, st.st_size,
+                                               e.path))
     return tuple(sorted((Kept(name, max(f[0] for f in files), sum(f[1] for f in files),
-                              tuple(f[2] for f in files)) for name, files in found.items()),
-                        key=lambda c: -c.used))
+                              tuple(f[2] for f in files), life.get(name, 0))
+                         for name, files in found.items()), key=lambda c: -c.used))
+
+
+def _asked(path) -> float:
+    """The seconds a ``.keep`` file asks for."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            return min(max(0.0, float(f.read()) * 3600), LONGEST)
+    except (OSError, ValueError):
+        return 0.0
+
+
+def keep(folder: str, name: str, life: float = LONGEST):
+    """Keep checkpoint ``name`` for ``life`` seconds after its last use, ``LONGEST`` at most,
+    where the others are kept for less. ``ValueError`` where that cannot be."""
+    path = os.path.join(_dir(folder), name)
+    if not _NAME.fullmatch(name) or not os.path.isfile(path + ".json"):
+        raise ValueError(f"{name} is no checkpoint of {folder}")
+    if not 0 < life <= LONGEST:
+        raise ValueError(f"a checkpoint is kept for {hours(LONGEST)} at most, got {hours(life)}")
+    with open(path + ".keep.tmp", "w", encoding="utf-8") as f:
+        f.write(f"{life / 3600:g}\n")
+    os.replace(path + ".keep.tmp", path + ".keep")
+
+
+def tick_of(folder: str, name: str) -> int | None:
+    """The game tick a checkpoint was saved at."""
+    try:
+        with open(os.path.join(_dir(folder), name + ".json"), "rb") as f:
+            m = _HEAD.match(f.read(256))
+    except OSError:
+        return None
+    return int(m[2]) if m else None
 
 
 def shared(folder: str) -> tuple:
@@ -370,16 +434,30 @@ def _remove(paths) -> int:
     return gone
 
 
-def clear(folder: str, before: float) -> tuple:
-    """Remove the checkpoints last used before ``before`` (seconds since 1970), each with its
-    save state, and the rows only they shared. Returns (how many, the bytes freed)."""
-    n = gone = 0
+def unused(folder: str, now: float, life: float) -> tuple:
+    """(the checkpoints, the files of rows) that at ``now`` (seconds since 1970) were not used
+    for ``life`` seconds, or for as long as the player asked for that one if it is longer."""
+    old, held = [], set()
     for c in kept(folder):
-        if c.used < before:
-            size = _remove(c.files)
-            n, gone = n + bool(size), gone + size
-    # each is as young as the youngest checkpoint that names it
-    return n, gone + sum(_remove(c.files) for c in shared(folder) if c.used < before)
+        if c.used < now - max(life, c.life):
+            old.append(c)
+        elif c.used < now - life:
+            try:
+                held |= {os.path.basename(p) for p, _n in
+                         _rows_files(os.path.join(_dir(folder), c.name + ".json"))}
+            except (OSError, ValueError):       # half gone
+                pass
+    # any other is as young as the youngest checkpoint that names it
+    return tuple(old), tuple(c for c in shared(folder)
+                             if c.used < now - life and c.name not in held)
+
+
+def clear(folder: str, now: float, life: float) -> tuple:
+    """Remove what is ``unused``: checkpoints, each with its save state, and the rows only they
+    shared. Returns (how many checkpoints, the bytes freed)."""
+    old, rows = unused(folder, now, life)
+    gone = [_remove(c.files) for c in old]
+    return sum(map(bool, gone)), sum(gone) + sum(_remove(c.files) for c in rows)
 
 
 def clear_old(folder: str, start: str) -> tuple:
@@ -390,7 +468,7 @@ def clear_old(folder: str, start: str) -> tuple:
     used(folder, start)
     if not life or not have:
         return 0, 0
-    return clear(folder, have[0].used - life)
+    return clear(folder, have[0].used, life)
 
 
 # TEST: K8 an edit to a statement that had not started keeps the checkpoint; one that had drops it
@@ -398,3 +476,4 @@ def clear_old(folder: str, start: str) -> tuple:
 #       resumed play names the rows it went on from, and one in the form before is still read
 # TEST: K38 a checkpoint not used for the lifetime goes with its save state and its rows; one that
 #       was loaded, one a living checkpoint's rows go on from, and a save under another name stay
+# TEST: K38 one the player asked for stays up to 24 hours, with its rows, and ages no other
