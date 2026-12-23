@@ -293,12 +293,12 @@ paste out/plant.fkp @0,0 ghosts
       blues: paste out/blues.fkp @0,0 ghosts
       when built blues and built heavy      # the far copper and its smelters, then the second mall, which makes the lasting power, then this
       east7: paste out/yellow.fkp @0,0 ghosts
-      paste out/packs.fkp @0,0 ghosts    # the labs' loop goes on south; its pad waits for the second mall
-      turn @96,235 transport-belt S
       when built east7
       yellow: paste out/yellow_in.fkp @0,0 ghosts
       when built yellow and built lake      # a hundred red circuits a minute, which the reactors want first, and four megawatts, which they give
       west6: paste out/purple.fkp @0,0 ghosts
+      paste out/packs.fkp @0,0 ghosts    # the labs' loop goes on south; its pad waits for the second mall, its poles hang on purple's
+      turn @96,235 transport-belt S
       paste out/stone2.fkp @0,0 ghosts    # rails eat stone: the rest of the patch before the first drills stand on bare ground
       when built west6
       purple: paste out/purple_in.fkp @0,0 ghosts
