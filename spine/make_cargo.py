@@ -27,7 +27,7 @@ KEEP = {
     "vulcanus": {**PARTS, "advanced-circuit": 200, "electric-engine-unit": 200, "electric-mining-drill": 10, "steel-plate": 200, "electronic-circuit": 200, "refined-concrete": 100, "lubricant-barrel": 5},
     "fulgora": {"processing-unit": 50, "low-density-structure": 50},
     "gleba": {**PARTS, "carbon": 50, "landfill": 20, "rocket": 100},
-    "aquilo": {**PARTS, "holmium-plate": 500, "superconductor": 400, "tungsten-carbide": 200, "tungsten-plate": 100, "carbon-fiber": 250, "processing-unit": 350, "refined-concrete": 100}      # 2000 packs a round, and in three rounds seven railguns: a hundred quantum processors each,
+    "aquilo": {**PARTS, "holmium-plate": 500, "superconductor": 400, "tungsten-carbide": 250, "tungsten-plate": 100, "carbon-fiber": 300, "processing-unit": 350, "refined-concrete": 100}      # 2000 packs a round, and in three rounds seven railguns: a hundred quantum processors each,
 }
 # what a freighter itself wants aboard over Nauvis (trip=own): a leg eats 400 to 550 magazines, a round 1500, and a rocket lifts a hundred of them or
 # the plates for 250, made up aboard (more plates took the slots the last trip's concrete needed)
