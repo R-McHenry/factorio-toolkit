@@ -1232,22 +1232,22 @@ on west when built far and have roboport >= 2 and have land-mine >= 100 do paste
 # (marks.fk) ends all three: `stands` counts what stands on Nauvis, where one radar stands from the beginning.
 # vulcanus {
 on upv repeat 10m when done foldv and stands radar < 2 do game --file spider.lua launch x=230 y=276 platform=swallow
-on downv repeat 10m when done latev and stands radar < 2 do game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=60 uranium-rounds-magazine=400
+on downv repeat 1m when done latev and stands radar < 2 do game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=60 uranium-rounds-magazine=400
 on landv repeat 1m when done latev and stands radar < 2 do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
 # vulcanus }
 # fulgora {
 on upf repeat 10m when done foldf and stands radar < 3 do game --file spider.lua launch x=0 y=-42 platform=swallow surface=vulcanus
-on downf repeat 10m when done latef and stands radar < 3 do game --file spider.lua drop platform=swallow x=-12 y=-10 construction-robot=50 logistic-robot=10 cargo-landing-pad=1 roboport=2 lightning-rod=7
+on downf repeat 1m when done latef and stands radar < 3 do game --file spider.lua drop platform=swallow x=-12 y=-10 construction-robot=50 logistic-robot=10 cargo-landing-pad=1 roboport=2 lightning-rod=7
 on landf repeat 1m when done latef and stands radar < 3 do game --file spider.lua deploy surface=fulgora x=-12 y=-10 radius=6 label=kit-spider
 # fulgora }
 # gleba {
 on upg repeat 10m when done foldg and stands radar < 4 do game --file spider.lua launch x=6 y=-10 platform=swallow surface=fulgora
-on downg repeat 10m when done lateg and stands radar < 4 do game --file spider.lua drop platform=swallow x=-102 y=-292 construction-robot=50 logistic-robot=10
+on downg repeat 1m when done lateg and stands radar < 4 do game --file spider.lua drop platform=swallow x=-102 y=-292 construction-robot=50 logistic-robot=10
 on landg repeat 1m when done lateg and stands radar < 4 do game --file spider.lua deploy surface=gleba x=-102 y=-292 radius=6 label=kit-spider
 # gleba }
 # aquilo {
 on upa repeat 10m when done folda and stands radar < 5 do game --file spider.lua launch x=-65 y=-279 platform=albatross surface=gleba
-on downa repeat 10m when done latea and stands radar < 5 do game --file spider.lua drop platform=albatross x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=253 rocket-fuel=40
+on downa repeat 1m when done latea and stands radar < 5 do game --file spider.lua drop platform=albatross x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=253 rocket-fuel=40
 on landa repeat 1m when done latea and stands radar < 5 do game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=kit-spider
 # aquilo }
 # the ships over Nauvis: the last few of a kind are asked for by name, or they lie in the store for ever
