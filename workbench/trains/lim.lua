@@ -1,0 +1,1 @@
+local o={} for _,n in pairs{"tree-chain-nolimit#1","tree-chain#1"} do for _,e in pairs(game.surfaces[n].find_entities_filtered{type="train-stop"}) do o[#o+1]=n.." "..e.backer_name.." limit "..e.trains_limit.." count "..e.trains_count end end rcon.print(table.concat(o,"\n"))

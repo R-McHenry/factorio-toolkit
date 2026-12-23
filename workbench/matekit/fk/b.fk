@@ -1,0 +1,8 @@
+import Strip from "strip.fk"
+import Bend from "bend.fk"
+box (0, 0) (30, 20)
+port i: in iron-plate @(0, 0, w) rate=7/s
+port o: out iron-plate @(12, 9, s) rate=7/s
+b = Bend<before=12, after=9> @(0, 0)
+net p: i -> b.a
+net q: b.b -> o

@@ -1,0 +1,15 @@
+# Workbench
+
+Test beds and documents made beside the toolkit. Nothing in the toolkit imports from here. Paths inside the scripts are
+those of the machine they were written on.
+
+| Here | What it is | State |
+|---|---|---|
+| `KICKOFF.md` | the draft kickoff for a run planned from both ends | draft, not started |
+| `TOPICS.md` | what is built, open and next | |
+| `matekit/` | belt modules that mate, and the game tests of the bus and sushi roads | done |
+| `railkit/` | rail modules that mate, a graph model of them, the same network in the game | done |
+| `junction/` | finely signalled train intersections | a snapshot, still being worked on |
+| `guard/` | a circuit guard against train deadlock | a snapshot, still being worked on |
+| `kiss/` | small designs that ask what the router does with butted ports | done |
+| `mating.png`, `loops.png` | pictures of `examples/mating`, drawn by `draw_ex.py` and `draw_loop.py` | |

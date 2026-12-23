@@ -1,0 +1,8 @@
+import Assembler, Provider, Requester from "machines.fk"
+
+plates = Requester<item=iron-plate, count=40> @(0, 0)
+pipes = Assembler<entity=assembling-machine-1, recipe=pipe> @(4, 0)
+store = Provider @(8, 0)
+
+net iron: plates.take rate=1/s -> pipes.feed
+net out: pipes.take -> store.fill

@@ -1,0 +1,9 @@
+# A two-belt strip whose box and far ports are formulas of its length.
+module Strip<length=6, item=iron-plate> box (0, 0) ($length - 1, 1) {
+  port a0: in $item @(0, 0, w) rate=7/s
+  port a1: in $item @(0, 1, w) rate=7/s
+  port b0: out $item @($length - 1, 0, e) rate=7/s
+  port b1: out $item @($length - 1, 1, e) rate=7/s
+  net n0: a0 -> b0
+  net n1: a1 -> b1
+}

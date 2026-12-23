@@ -1,0 +1,11 @@
+import Provider, Requester from "machines.fk"
+module Straight<item> box (0, 0) (3, 0) {
+  port i: in $item @(0, 0, w)
+  port o: out $item @(3, 0, e)
+  net n: i -> o
+}
+src = Requester<item=pipe, count=100> @(0, 0)
+s = Straight<item=pipe> @(5, 0)
+dst = Provider @(13, 0)
+net a: src.take rate=1/s -> s.i
+net b: s.o -> dst.fill

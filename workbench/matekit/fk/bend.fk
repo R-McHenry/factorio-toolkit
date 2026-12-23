@@ -1,0 +1,6 @@
+# A one-belt quarter turn: a leg before it and a leg after it, both parameters.
+module Bend<before=4, after=4, item=iron-plate> box (0, 0) ($before, $after) {
+  port a: in $item @(0, 0, w) rate=7/s
+  port b: out $item @($before, $after, s) rate=7/s
+  net n: a -> b
+}

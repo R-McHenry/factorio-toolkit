@@ -1,0 +1,2 @@
+local o={}; for _,n in ipairs{"loop-50#","loop-100#","block-50#","block-100#","block2-50#","block2-100#"} do local s=game.surfaces[n]; for _,e in pairs(s.find_entities_filtered{type={"transport-belt","splitter"}}) do
+ for l=1,e.get_max_transport_line_index() do for _,q in pairs(e.get_transport_line(l).get_detailed_contents()) do o[#o+1]=n.."|"..q.unique_id.."|"..(l%2).."|"..math.floor(e.position.x).."|"..math.floor(e.position.y).."|"..string.format("%.2f",q.position) end end end end rcon.print("I\n"..table.concat(o,"\n"))

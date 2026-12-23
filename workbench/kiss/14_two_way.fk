@@ -1,0 +1,20 @@
+import Assembler, Provider, Requester from "machines.fk"
+module Maker box (0, 0) (7, 6) {
+  m = Assembler<entity=assembling-machine-1, recipe=pipe> @(2, 3)
+  port need: in iron-plate @(7, 1, e)
+  port give: out pipe @(7, 5, e)
+  net iron: need -> m.feed
+  net made: m.take -> give
+}
+module Depot box (0, 0) (6, 6) {
+  plates = Requester<item=iron-plate, count=100> @(5, 1)
+  store = Provider @(5, 5)
+  port give: out iron-plate @(0, 1, w)
+  port need: in pipe @(0, 5, w)
+  net p: plates.take -> give
+  net s: need -> store.fill
+}
+a = Maker @(0, 0)
+b = Depot @(8, 0)
+net plates: b.give rate=0.9/s -> a.need
+net pipes: a.give rate=0.9/s -> b.need

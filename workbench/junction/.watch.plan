@@ -1,0 +1,2 @@
+on s repeat 6s when time >= 0s do game --file /home/user/work/junction/.sample.lua
+end +360s

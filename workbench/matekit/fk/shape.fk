@@ -1,0 +1,11 @@
+module Ell<leg=5> shape (0, 0) ($leg, 0) ($leg, $leg) ($leg - 1, $leg) ($leg - 1, 1) (0, 1) {
+  port a: in iron-plate @(0, 0, w) rate=7/s
+  port b: out iron-plate @($leg, $leg, s) rate=7/s
+  net n: a -> b
+}
+box (0, 0) (20, 20)
+port i: in iron-plate @(0, 0, w) rate=7/s
+port o: out iron-plate @(7, 7, s) rate=7/s
+e = Ell<leg=7> @(0, 0)
+net p: i -> e.a
+net q: e.b -> o

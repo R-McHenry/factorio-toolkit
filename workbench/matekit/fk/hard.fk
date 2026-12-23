@@ -1,0 +1,15 @@
+# Four lanes turning, an L-shaped area, and a strip kissing a bend: every box, shape and port from parameters.
+module Turn4<leg=3, item=iron-plate> box (0, 0) ($leg + 3, $leg + 3) {
+  port a0: in $item @(0, 0, w) rate=7/s
+  port a1: in $item @(0, 1, w) rate=7/s
+  port a2: in $item @(0, 2, w) rate=7/s
+  port a3: in $item @(0, 3, w) rate=7/s
+  port b0: out $item @($leg + 3, $leg + 3, s) rate=7/s
+  port b1: out $item @($leg + 2, $leg + 3, s) rate=7/s
+  port b2: out $item @($leg + 1, $leg + 3, s) rate=7/s
+  port b3: out $item @($leg, $leg + 3, s) rate=7/s
+  net n0: a0 -> b0
+  net n1: a1 -> b1
+  net n2: a2 -> b2
+  net n3: a3 -> b3
+}

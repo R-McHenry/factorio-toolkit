@@ -1,0 +1,5 @@
+module Strip1<length=6, item=iron-plate> box (0, 0) ($length - 1, 0) {
+  port a: in $item @(0, 0, w) rate=7/s
+  port b: out $item @(5, 0, e) rate=7/s
+  net n: a -> b
+}

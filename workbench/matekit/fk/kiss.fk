@@ -1,0 +1,11 @@
+import Strip1 from "strip1.fk"
+import Bend from "bend.fk"
+param len
+box (0, 0) (40, 12)
+port i: in iron-plate @(0, 0, w) rate=7/s
+port o: out iron-plate @($len + 3, 5, s) rate=7/s
+s = Strip1<length=$len> @(0, 0)
+b = Bend<before=3, after=5> @($len, 0)
+net p: i -> s.a
+net k: s.b -> b.a
+net q: b.b -> o
