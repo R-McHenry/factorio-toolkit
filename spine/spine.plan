@@ -217,6 +217,12 @@ paste out/plant.fkp @0,0 ghosts
   swap4: decon 66,158,66,158
   when built swap1 and built swap2 and built swap3 and built swap4
   arms: paste out/mall_arms.fkp @0,0 ghosts
+  # turrets inside the fence, round every port: mines hold a line, and three that found the gap ate four hundred pieces
+  on inside when done arms and have gun-turret >= 40 and have firearm-magazine >= 150 do [
+    inner1: paste out/pickets1.fkp @0,0 ghosts
+    game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=10
+  ]
+  paste out/guard_east.fkp @0,0 ghosts                 # the oil's own port reaches it
   # iron from the far east before any more ribs: the near field runs dry from its south end, and steel, so robots, hang on the third column.
   # Its roboports show the ground, then the drills; last the lines join the columns' own ore, a cut of a minute
   reach: paste out/iron2_lines.fkp @0,0 ghosts
@@ -226,19 +232,15 @@ paste out/plant.fkp @0,0 ghosts
   decon 87,38,87,38
   decon 105,38,105,38
   join: paste out/iron2_join.fkp @0,0 ghosts
-  # the mines of the north and east before any more ribs: a raid of three that got in ate four hundred pieces in half an hour
+  # the mines of the north before any more ribs, from the far iron's ports
   paste out/guard_north.fkp @0,0 ghosts
-  paste out/guard_east.fkp @0,0 ghosts
   at +2m
   when ghosts land-mine <= 10 and built join and research robotics
   paste out/guard_inner.fkp @0,0 ghosts                # the ribs' west and south, from their own ports
   frames: paste out/robots.fkp @0,0 ghosts
   when built frames
   wells2: paste out/wells.fkp @0,0 ghosts                # the southern oil field, four times the starter's: sulfur, so blue packs, hung on it
-  ( [ # turrets inside the fence, round every port: mines hold a line, and three that found the gap ate four hundred pieces
-      when have gun-turret >= 40 and have firearm-magazine >= 150
-      inner1: paste out/pickets1.fkp @0,0 ghosts
-      game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=10
+  ( [ # more pickets as the ports come, and once an hour magazines for one that has shot itself empty
       on rearm repeat 1h when done inner1 and have firearm-magazine >= 100 do game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=10
       when built blues and built wide
       inner2: paste out/pickets2.fkp @0,0 ghosts
@@ -899,8 +901,8 @@ paste out/plant.fkp @0,0 ghosts
   cleared: game --file spider.lua list
   # one biter that slips through eats two hundred pieces in half an hour: when anything in the base is hurt, a sweep through all of it
   on sweep repeat 4m when done cleared and alert damaged >= 2 and made space-platform-starter-pack < 1 do game --file spider.lua go 45,52 -5,-10 30,-30 90,10 200,-15 280,5 235,110 180,215 90,240 100,150 85,104 120,52
-  # and once an hour, till it goes to space, a shorter round where they settle anew
-  on patrol repeat 1h when done cleared and made space-platform-starter-pack < 1 do [
+  # and again and again, till it goes to space, a shorter round where they settle anew
+  on patrol repeat 40m when done cleared and made space-platform-starter-pack < 1 do [
     game --file spider.lua go 240,195 265,212
     at +5s
     when arrived kit-spider
@@ -967,7 +969,7 @@ paste out/plant.fkp @0,0 ghosts
 on keep repeat 5m when alert no-research and built copper do research logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe
 # research: a line a stage, seven at a time, and when the queue runs dry the uppermost line that has something left fills it first. Mines before anything that
 # only makes the base faster: with the inserter bonus ahead of them they came at five hours and ten minutes, and the raid had come at five
-on armed repeat 1m when alert no-research and built guard do research military-science-pack explosives land-mine rocketry
+on armed repeat 1m when alert no-research and built guard do research gun-turret military-science-pack explosives land-mine rocketry
 on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives
 on green repeat 1m when alert no-research and built science do research repair-pack automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2 research-speed-1
 on hands repeat 1m when alert no-research and research land-mine do research bulk-inserter inserter-capacity-bonus-1 inserter-capacity-bonus-2 battery concrete modules railway      # two items a swing: every rib is compiled for that
