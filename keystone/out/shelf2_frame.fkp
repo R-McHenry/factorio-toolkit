@@ -1,0 +1,135 @@
+fkp 3 shelf2
+inst cu0 module origin -55,31 rot 0 box -1,0,1,5
+inst cu0/d module origin -55,32 rot 2 box -1,-1,1,1
+inst cu0/d/m literal origin -55,32 rot 2
+inst cu0/f module origin -55,35 rot 0 box -1,-1,0,0
+inst cu0/f/m literal origin -55,35 rot 0
+inst cu0/h literal origin -55,31 rot 0
+inst cu1 module origin -52,31 rot 0 box -1,0,1,5
+inst cu1/d module origin -52,32 rot 2 box -1,-1,1,1
+inst cu1/d/m literal origin -52,32 rot 2
+inst cu1/f module origin -52,35 rot 0 box -1,-1,0,0
+inst cu1/f/m literal origin -52,35 rot 0
+inst cu1/h literal origin -52,31 rot 0
+inst cu2 module origin -49,31 rot 0 box -1,0,1,5
+inst cu2/d module origin -49,32 rot 2 box -1,-1,1,1
+inst cu2/d/m literal origin -49,32 rot 2
+inst cu2/f module origin -49,35 rot 0 box -1,-1,0,0
+inst cu2/f/m literal origin -49,35 rot 0
+inst cu2/h literal origin -49,31 rot 0
+inst cu3 module origin -46,31 rot 0 box -1,0,1,5
+inst cu3/d module origin -46,32 rot 2 box -1,-1,1,1
+inst cu3/d/m literal origin -46,32 rot 2
+inst cu3/f module origin -46,35 rot 0 box -1,-1,0,0
+inst cu3/f/m literal origin -46,35 rot 0
+inst cu3/h literal origin -46,31 rot 0
+inst cu4 module origin -43,31 rot 0 box -1,0,1,5
+inst cu4/d module origin -43,32 rot 2 box -1,-1,1,1
+inst cu4/d/m literal origin -43,32 rot 2
+inst cu4/f module origin -43,35 rot 0 box -1,-1,0,0
+inst cu4/f/m literal origin -43,35 rot 0
+inst cu4/h literal origin -43,31 rot 0
+inst cu5 module origin -40,31 rot 0 box -1,0,1,5
+inst cu5/d module origin -40,32 rot 2 box -1,-1,1,1
+inst cu5/d/m literal origin -40,32 rot 2
+inst cu5/f module origin -40,35 rot 0 box -1,-1,0,0
+inst cu5/f/m literal origin -40,35 rot 0
+inst cu5/h literal origin -40,31 rot 0
+inst cubelt literal origin 0,0 rot 0
+inst fe0 module origin -31,78 rot 2 box -1,0,1,5
+inst fe0/d module origin -31,77 rot 0 box -1,-1,1,1
+inst fe0/d/m literal origin -31,77 rot 0
+inst fe0/f module origin -31,74 rot 2 box -1,-1,0,0
+inst fe0/f/m literal origin -31,74 rot 2
+inst fe0/h literal origin -31,78 rot 2
+inst fe1 module origin -28,78 rot 2 box -1,0,1,5
+inst fe1/d module origin -28,77 rot 0 box -1,-1,1,1
+inst fe1/d/m literal origin -28,77 rot 0
+inst fe1/f module origin -28,74 rot 2 box -1,-1,0,0
+inst fe1/f/m literal origin -28,74 rot 2
+inst fe1/h literal origin -28,78 rot 2
+inst fe2 module origin -25,78 rot 2 box -1,0,1,5
+inst fe2/d module origin -25,77 rot 0 box -1,-1,1,1
+inst fe2/d/m literal origin -25,77 rot 0
+inst fe2/f module origin -25,74 rot 2 box -1,-1,0,0
+inst fe2/f/m literal origin -25,74 rot 2
+inst fe2/h literal origin -25,78 rot 2
+inst fe3 module origin -22,78 rot 2 box -1,0,1,5
+inst fe3/d module origin -22,77 rot 0 box -1,-1,1,1
+inst fe3/d/m literal origin -22,77 rot 0
+inst fe3/f module origin -22,74 rot 2 box -1,-1,0,0
+inst fe3/f/m literal origin -22,74 rot 2
+inst fe3/h literal origin -22,78 rot 2
+inst fe4 module origin -19,78 rot 2 box -1,0,1,5
+inst fe4/d module origin -19,77 rot 0 box -1,-1,1,1
+inst fe4/d/m literal origin -19,77 rot 0
+inst fe4/f module origin -19,74 rot 2 box -1,-1,0,0
+inst fe4/f/m literal origin -19,74 rot 2
+inst fe4/h literal origin -19,78 rot 2
+inst fe5 module origin -16,78 rot 2 box -1,0,1,5
+inst fe5/d module origin -16,77 rot 0 box -1,-1,1,1
+inst fe5/d/m literal origin -16,77 rot 0
+inst fe5/f module origin -16,74 rot 2 box -1,-1,0,0
+inst fe5/f/m literal origin -16,74 rot 2
+inst fe5/h literal origin -16,78 rot 2
+inst fe6 module origin -13,78 rot 2 box -1,0,1,5
+inst fe6/d module origin -13,77 rot 0 box -1,-1,1,1
+inst fe6/d/m literal origin -13,77 rot 0
+inst fe6/f module origin -13,74 rot 2 box -1,-1,0,0
+inst fe6/f/m literal origin -13,74 rot 2
+inst fe6/h literal origin -13,78 rot 2
+inst fe7 module origin -10,78 rot 2 box -1,0,1,5
+inst fe7/d module origin -10,77 rot 0 box -1,-1,1,1
+inst fe7/d/m literal origin -10,77 rot 0
+inst fe7/f module origin -10,74 rot 2 box -1,-1,0,0
+inst fe7/f/m literal origin -10,74 rot 2
+inst fe7/h literal origin -10,78 rot 2
+inst fe8 module origin -7,78 rot 2 box -1,0,1,5
+inst fe8/d module origin -7,77 rot 0 box -1,-1,1,1
+inst fe8/d/m literal origin -7,77 rot 0
+inst fe8/f module origin -7,74 rot 2 box -1,-1,0,0
+inst fe8/f/m literal origin -7,74 rot 2
+inst fe8/h literal origin -7,78 rot 2
+inst fe9 module origin -4,78 rot 2 box -1,0,1,5
+inst fe9/d module origin -4,77 rot 0 box -1,-1,1,1
+inst fe9/d/m literal origin -4,77 rot 0
+inst fe9/f module origin -4,74 rot 2 box -1,-1,0,0
+inst fe9/f/m literal origin -4,74 rot 2
+inst fe9/h literal origin -4,78 rot 2
+inst febelt literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p1 +stands/p43
+w 0 copper +power/p1 +stands/p46
+w 0 copper +power/p2 +stands/p27
+w 0 copper +power/p3 +stands/p26
+w 0 copper +power/p4 +stands/p44
+w 0 copper +power/p5 +stands/p44
+w 0 copper +power/p6 +stands/p46
+w 0 copper +stands/p21 +stands/p27
+w 0 copper +stands/p24 +stands/p27
+w 0 copper +stands/p26 +stands/p27
+w 0 copper +stands/p27 +stands/p28
+w 0 copper +stands/p40 +stands/p44
+w 0 copper +stands/p43 +stands/p44
+w 0 copper +stands/p44 +stands/p45
+w 0 copper +stands/p46 +stands/p49
+e +power/p0 small-electric-pole -54,35 power=0
+e +power/p1 small-electric-pole -26,71 power=0
+e +power/p2 small-electric-pole -39,38 power=0
+e +power/p3 small-electric-pole -48,38 power=0
+e +power/p4 small-electric-pole -18,71 power=0
+e +power/p5 small-electric-pole -12,71 power=0
+e +power/p6 small-electric-pole -34,74 power=0
+e +stands/p21 medium-electric-pole -40,26
+e +stands/p24 medium-electric-pole -34,33
+e +stands/p26 medium-electric-pole -45,34
+e +stands/p27 medium-electric-pole -36,34
+e +stands/p28 medium-electric-pole -27,34
+e +stands/p40 medium-electric-pole -12,65
+e +stands/p43 medium-electric-pole -23,73
+e +stands/p44 medium-electric-pole -15,73
+e +stands/p45 medium-electric-pole -6,73
+e +stands/p46 medium-electric-pole -32,74
+e +stands/p49 medium-electric-pole -30,82

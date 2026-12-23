@@ -1,0 +1,181 @@
+fkp 3 shelf2
+inst cu0 module origin -55,31 rot 0 box -1,0,1,5
+inst cu0/d module origin -55,32 rot 2 box -1,-1,1,1
+inst cu0/d/m literal origin -55,32 rot 2
+inst cu0/f module origin -55,35 rot 0 box -1,-1,0,0
+inst cu0/f/m literal origin -55,35 rot 0
+inst cu0/h literal origin -55,31 rot 0
+inst cu1 module origin -52,31 rot 0 box -1,0,1,5
+inst cu1/d module origin -52,32 rot 2 box -1,-1,1,1
+inst cu1/d/m literal origin -52,32 rot 2
+inst cu1/f module origin -52,35 rot 0 box -1,-1,0,0
+inst cu1/f/m literal origin -52,35 rot 0
+inst cu1/h literal origin -52,31 rot 0
+inst cu2 module origin -49,31 rot 0 box -1,0,1,5
+inst cu2/d module origin -49,32 rot 2 box -1,-1,1,1
+inst cu2/d/m literal origin -49,32 rot 2
+inst cu2/f module origin -49,35 rot 0 box -1,-1,0,0
+inst cu2/f/m literal origin -49,35 rot 0
+inst cu2/h literal origin -49,31 rot 0
+inst cu3 module origin -46,31 rot 0 box -1,0,1,5
+inst cu3/d module origin -46,32 rot 2 box -1,-1,1,1
+inst cu3/d/m literal origin -46,32 rot 2
+inst cu3/f module origin -46,35 rot 0 box -1,-1,0,0
+inst cu3/f/m literal origin -46,35 rot 0
+inst cu3/h literal origin -46,31 rot 0
+inst cu4 module origin -43,31 rot 0 box -1,0,1,5
+inst cu4/d module origin -43,32 rot 2 box -1,-1,1,1
+inst cu4/d/m literal origin -43,32 rot 2
+inst cu4/f module origin -43,35 rot 0 box -1,-1,0,0
+inst cu4/f/m literal origin -43,35 rot 0
+inst cu4/h literal origin -43,31 rot 0
+inst cu5 module origin -40,31 rot 0 box -1,0,1,5
+inst cu5/d module origin -40,32 rot 2 box -1,-1,1,1
+inst cu5/d/m literal origin -40,32 rot 2
+inst cu5/f module origin -40,35 rot 0 box -1,-1,0,0
+inst cu5/f/m literal origin -40,35 rot 0
+inst cu5/h literal origin -40,31 rot 0
+inst cubelt literal origin 0,0 rot 0
+inst fe0 module origin -31,78 rot 2 box -1,0,1,5
+inst fe0/d module origin -31,77 rot 0 box -1,-1,1,1
+inst fe0/d/m literal origin -31,77 rot 0
+inst fe0/f module origin -31,74 rot 2 box -1,-1,0,0
+inst fe0/f/m literal origin -31,74 rot 2
+inst fe0/h literal origin -31,78 rot 2
+inst fe1 module origin -28,78 rot 2 box -1,0,1,5
+inst fe1/d module origin -28,77 rot 0 box -1,-1,1,1
+inst fe1/d/m literal origin -28,77 rot 0
+inst fe1/f module origin -28,74 rot 2 box -1,-1,0,0
+inst fe1/f/m literal origin -28,74 rot 2
+inst fe1/h literal origin -28,78 rot 2
+inst fe2 module origin -25,78 rot 2 box -1,0,1,5
+inst fe2/d module origin -25,77 rot 0 box -1,-1,1,1
+inst fe2/d/m literal origin -25,77 rot 0
+inst fe2/f module origin -25,74 rot 2 box -1,-1,0,0
+inst fe2/f/m literal origin -25,74 rot 2
+inst fe2/h literal origin -25,78 rot 2
+inst fe3 module origin -22,78 rot 2 box -1,0,1,5
+inst fe3/d module origin -22,77 rot 0 box -1,-1,1,1
+inst fe3/d/m literal origin -22,77 rot 0
+inst fe3/f module origin -22,74 rot 2 box -1,-1,0,0
+inst fe3/f/m literal origin -22,74 rot 2
+inst fe3/h literal origin -22,78 rot 2
+inst fe4 module origin -19,78 rot 2 box -1,0,1,5
+inst fe4/d module origin -19,77 rot 0 box -1,-1,1,1
+inst fe4/d/m literal origin -19,77 rot 0
+inst fe4/f module origin -19,74 rot 2 box -1,-1,0,0
+inst fe4/f/m literal origin -19,74 rot 2
+inst fe4/h literal origin -19,78 rot 2
+inst fe5 module origin -16,78 rot 2 box -1,0,1,5
+inst fe5/d module origin -16,77 rot 0 box -1,-1,1,1
+inst fe5/d/m literal origin -16,77 rot 0
+inst fe5/f module origin -16,74 rot 2 box -1,-1,0,0
+inst fe5/f/m literal origin -16,74 rot 2
+inst fe5/h literal origin -16,78 rot 2
+inst fe6 module origin -13,78 rot 2 box -1,0,1,5
+inst fe6/d module origin -13,77 rot 0 box -1,-1,1,1
+inst fe6/d/m literal origin -13,77 rot 0
+inst fe6/f module origin -13,74 rot 2 box -1,-1,0,0
+inst fe6/f/m literal origin -13,74 rot 2
+inst fe6/h literal origin -13,78 rot 2
+inst fe7 module origin -10,78 rot 2 box -1,0,1,5
+inst fe7/d module origin -10,77 rot 0 box -1,-1,1,1
+inst fe7/d/m literal origin -10,77 rot 0
+inst fe7/f module origin -10,74 rot 2 box -1,-1,0,0
+inst fe7/f/m literal origin -10,74 rot 2
+inst fe7/h literal origin -10,78 rot 2
+inst fe8 module origin -7,78 rot 2 box -1,0,1,5
+inst fe8/d module origin -7,77 rot 0 box -1,-1,1,1
+inst fe8/d/m literal origin -7,77 rot 0
+inst fe8/f module origin -7,74 rot 2 box -1,-1,0,0
+inst fe8/f/m literal origin -7,74 rot 2
+inst fe8/h literal origin -7,78 rot 2
+inst fe9 module origin -4,78 rot 2 box -1,0,1,5
+inst fe9/d module origin -4,77 rot 0 box -1,-1,1,1
+inst fe9/d/m literal origin -4,77 rot 0
+inst fe9/f module origin -4,74 rot 2 box -1,-1,0,0
+inst fe9/f/m literal origin -4,74 rot 2
+inst fe9/h literal origin -4,78 rot 2
+inst febelt literal origin 0,0 rot 0
+cover power
+cover stands
+e cu0/d/m/m electric-mining-drill -55,32 S resource=copper-ore
+e cu0/f/m/m stone-furnace -55,35 recipe=copper-plate fuel=coal
+e cu0/h/in inserter -56,36 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e cu0/h/out inserter -55,36
+e cu1/d/m/m electric-mining-drill -52,32 S resource=copper-ore
+e cu1/f/m/m stone-furnace -52,35 recipe=copper-plate fuel=coal
+e cu1/h/in inserter -53,36 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e cu1/h/out inserter -52,36
+e cu2/d/m/m electric-mining-drill -49,32 S resource=copper-ore
+e cu2/f/m/m stone-furnace -49,35 recipe=copper-plate fuel=coal
+e cu2/h/in inserter -50,36 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e cu2/h/out inserter -49,36
+e cu3/d/m/m electric-mining-drill -46,32 S resource=copper-ore
+e cu3/f/m/m stone-furnace -46,35 recipe=copper-plate fuel=coal
+e cu3/h/in inserter -47,36 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e cu3/h/out inserter -46,36
+e cu4/d/m/m electric-mining-drill -43,32 S resource=copper-ore
+e cu4/f/m/m stone-furnace -43,35 recipe=copper-plate fuel=coal
+e cu4/h/in inserter -44,36 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e cu4/h/out inserter -43,36
+e cu5/d/m/m electric-mining-drill -40,32 S resource=copper-ore
+e cu5/f/m/m stone-furnace -40,35 recipe=copper-plate fuel=coal
+e cu5/h/in inserter -41,36 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e cu5/h/out inserter -40,36
+e cubelt/1 inserter -36,31
+e cubelt/2 transport-belt -36,32 W
+e cubelt/3 transport-belt -37,32 S
+e cubelt/4 transport-belt -37,33 S
+e cubelt/5 transport-belt -37,34 S
+e cubelt/6 underground-belt -37,35 S ug=in
+e cubelt/7 underground-belt -37,39 S ug=out
+e cubelt/8 transport-belt -37,40 W
+e cubelt/9 transport-belt -38,40 W
+e cubelt/10 transport-belt -39,40 W
+e cubelt/11 transport-belt -40,40 W
+e cubelt/12 transport-belt -41,40 W
+e cubelt/13 transport-belt -42,40 W
+e cubelt/14 transport-belt -43,40 W
+e cubelt/15 transport-belt -44,40 W
+e cubelt/16 transport-belt -45,40 W
+e cubelt/17 transport-belt -46,40 W
+e cubelt/18 transport-belt -47,40 W
+e cubelt/19 transport-belt -48,40 W
+e cubelt/20 transport-belt -49,40 W
+e cubelt/21 transport-belt -50,40 W
+e cubelt/22 transport-belt -51,40 W
+e cubelt/23 transport-belt -52,40 W
+e cubelt/24 transport-belt -53,40 W
+e cubelt/25 transport-belt -54,40 W
+e cubelt/26 transport-belt -55,40 W
+e cubelt/27 transport-belt -56,40 W
+e cubelt/28 transport-belt -57,40
+e cubelt/29 transport-belt -57,39
+e cubelt/30 transport-belt -57,38
+e cubelt/31 transport-belt -57,37 E
+e cubelt/32 transport-belt -56,37 E
+e cubelt/33 transport-belt -55,37 E
+e cubelt/34 transport-belt -54,37 E
+e cubelt/35 transport-belt -53,37 E
+e cubelt/36 transport-belt -52,37 E
+e cubelt/37 transport-belt -51,37 E
+e cubelt/38 transport-belt -50,37 E
+e cubelt/39 transport-belt -49,37 E
+e cubelt/40 transport-belt -48,37 E
+e cubelt/41 transport-belt -47,37 E
+e cubelt/42 transport-belt -46,37 E
+e cubelt/43 transport-belt -45,37 E
+e cubelt/44 transport-belt -44,37 E
+e cubelt/45 transport-belt -43,37 E
+e cubelt/46 transport-belt -42,37 E
+e cubelt/47 transport-belt -41,37 E
+e cubelt/48 transport-belt -40,37 E
+e cubelt/49 transport-belt -39,37 E
+e cubelt/50 transport-belt -38,37 E
+e cubelt/51 transport-belt -37,37 E
+e cubelt/52 transport-belt -36,37 E
+e cubelt/53 splitter -35,37 E filter='{"name":"copper-plate","quality":"normal","comparator":"="}' output_priority=right
+e cubelt/54 transport-belt -34,36 E
+e cubelt/55 transport-belt -34,37 E
+e cubelt/56 transport-belt -33,37 E

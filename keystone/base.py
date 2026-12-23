@@ -25,7 +25,7 @@ class Stands:
         self.readings = [read_reading(os.path.join(HERE, r)) for r in readings]
         self.cells = set().union(*(cells(r.layout) for r in self.readings))
 
-def district(name, box, stands, parts, src=None, params=None, research="none", tier=None, keep=(), hands=("inserter", "long-handed-inserter"), ground=True):
+def district(name, box, stands, parts, src=None, params=None, research="none", tier=None, pole=POLE, keep=(), hands=("inserter", "long-handed-inserter"), ground=True):
     force(research=research)
     d = elaborate(os.path.join(HERE, src or name + ".fk"), params)
     say = [f for f in d.findings if not f.warning]
@@ -42,12 +42,12 @@ def district(name, box, stands, parts, src=None, params=None, research="none", t
         lay = routed.layout
         j = judge(d, lay, t, routed=routed)
         say += [f for f in j.findings if not f.warning]
-    w = place_wires(d, lay, keep_off=off, pole=POLE); say += [f for f in w.findings if not f.warning]; lay = w.layout
+    w = place_wires(d, lay, keep_off=off, pole=pole); say += [f for f in w.findings if not f.warning]; lay = w.layout
     own = [k for k, e in lay.entities.items() if is_pole(e)]
     keys = []
     for r in stands.readings:
         lay, ps, _ = join_standing(lay, r); keys += ps
-    c = place_poles(lay, pole=POLE, standing=keys + own, keep_off=off); say += [f for f in c.findings if not f.warning]
+    c = place_poles(lay, pole=pole, standing=keys + own, keep_off=off); say += [f for f in c.findings if not f.warning]
     lay = merge(lay, c.layout)
     old = {k for k in lay.entities if k in set(keys)}
     other = {k for r in stands.readings for k in lay.entities if k.startswith("stands") or k.startswith("+stands")}
@@ -95,3 +95,7 @@ def takeout(part):
         while all((x, y1 + 1) in c for x in range(x0, x1 + 1)): y1 += 1
         out.append((x0, y0, x1, y1)); c -= rect(x0, y0, x1, y1)
     return [f"decon {a},{b},{x},{y}" for a, b, x, y in out]
+
+def reserved(*files):
+    """The cells later layers stand on, for an earlier one's poles and routes to keep off (`keep=`)."""
+    return set().union(*(cells(read_layout(p)) for p in (os.path.join(OUT, f + ".fkp") for f in files) if os.path.exists(p)))

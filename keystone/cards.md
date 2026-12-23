@@ -34,9 +34,13 @@ The slow part is the trunks: 330 belts take 12 minutes from one bench. Kit poles
 | **Shown by** | `mall.plan` from F2's save: playing |
 | **Still standing in** | nothing |
 
+## F4. More shelves, then red and green science (next, not drawn)
+*30 red and 30 green packs a minute take 225 iron and 75 copper plates a minute, more iron than F2 gives.* So first the second and third iron shelves
+(drill rows at y 73 and 87) and a second copper shelf, made by F3's mall; then the packs; then steel, because the kit's medium poles are nearly gone.
+
 ## The gap
-Between F3 and B2: all science, steel, oil, the far ore, the silo and four planets. After F3 comes red and green science, then steel,
-since medium poles run out with F3.
+Between F3 and B2: all science, steel, oil, the far ore, the silo and four planets. In layers, about eight are missing. In numbers, B3 wants
+53 iron ore and 40 copper ore a second at full flow, and F2 gives 3.1 and 1.6.
 
 ## B4. Aquilo's flight and works (open)
 Needs *9,000 metallurgic, 8,500 electromagnetic, 12,000 agricultural and 5,500 cryogenic packs* brought to Nauvis's labs or made on the spot.

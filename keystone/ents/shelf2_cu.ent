@@ -1,0 +1,57 @@
+# written by a make script
+inserter -36,31 N
+transport-belt -36,32 W
+transport-belt -37,32 S
+transport-belt -37,33 S
+transport-belt -37,34 S
+underground-belt -37,35 S ug=in
+underground-belt -37,39 S ug=out
+transport-belt -37,40 W
+transport-belt -38,40 W
+transport-belt -39,40 W
+transport-belt -40,40 W
+transport-belt -41,40 W
+transport-belt -42,40 W
+transport-belt -43,40 W
+transport-belt -44,40 W
+transport-belt -45,40 W
+transport-belt -46,40 W
+transport-belt -47,40 W
+transport-belt -48,40 W
+transport-belt -49,40 W
+transport-belt -50,40 W
+transport-belt -51,40 W
+transport-belt -52,40 W
+transport-belt -53,40 W
+transport-belt -54,40 W
+transport-belt -55,40 W
+transport-belt -56,40 W
+transport-belt -57,40 N
+transport-belt -57,39 N
+transport-belt -57,38 N
+transport-belt -57,37 E
+transport-belt -56,37 E
+transport-belt -55,37 E
+transport-belt -54,37 E
+transport-belt -53,37 E
+transport-belt -52,37 E
+transport-belt -51,37 E
+transport-belt -50,37 E
+transport-belt -49,37 E
+transport-belt -48,37 E
+transport-belt -47,37 E
+transport-belt -46,37 E
+transport-belt -45,37 E
+transport-belt -44,37 E
+transport-belt -43,37 E
+transport-belt -42,37 E
+transport-belt -41,37 E
+transport-belt -40,37 E
+transport-belt -39,37 E
+transport-belt -38,37 E
+transport-belt -37,37 E
+transport-belt -36,37 E
+splitter -35,37 E filter='{"name":"copper-plate","quality":"normal","comparator":"="}' output_priority=right
+transport-belt -34,36 E
+transport-belt -34,37 E
+transport-belt -33,37 E
