@@ -22,7 +22,7 @@ def verify(expansion=False,plan=None):
     elif 'kw_eastcap_trunk.fkp' in plan:
         names[names.index('kw_east')] = 'kw_eastcap_trunk'
         names.extend(['kw_eastcap_lead','kw_eastcap_rest','kw_orepair'])
-    names+=re.findall(r'paste (sb_\w+|kw_flightready_\w+|kw_shopline|kw_sour(?:_six)?|kw_flightpath_sour|kw_localsteel|kw_yard_mill|kw_petrol_lane|kw_chip12_spare|kw_alloy_resin|kw_generation_coal)\.fkp',plan)
+    names+=re.findall(r'paste (sb_\w+|kw_bay_(?:power|science)|kw_flightready_\w+|kw_shopline|kw_sour(?:_six)?|kw_flightpath_sour|kw_localsteel|kw_yard_mill|kw_petrol_lane|kw_chip12_spare|kw_alloy_resin|kw_generation_coal)\.fkp',plan)
     for old,new in [('kw_firsthead','kw_headwater_iron'),('kilnway_copper','kw_headwater_mill'),
                     ('kw_refine','kw_ignition_basic')]:
         if new+'.fkp' in plan:names[names.index(old)]=new
@@ -193,7 +193,7 @@ def verify(expansion=False,plan=None):
     for x,y in [(214,55),(218,63),(222,53),(228,57)]:
         assert cells[x-1,y+1][1]=='splitter'
         trace((x,y+1),(x,67),8)
-        assert cells[x,68][0]=='sb_science'
+        assert cells[x,68][0]==('kw_bay_science' if 'kw_bay_science' in names else 'sb_science')
     trace((95,100),(93,100),12)
     trace((92,100),(92,101),8)
     trace((92,102),(109,102),4)

@@ -10,14 +10,14 @@
 ]
 [
   # First clear the fixed nests above the copper patch. The scout nests move.
-  # Wait for a free squad or 30 extra mines where construction never empties.
-  when built northClaim and free land-mine >= 50 and (robots construction idle >= 45 or free land-mine >= 80)
+  # Wait for the full squad. Keep the volley together even when mines are abundant.
+  when built northClaim and free land-mine >= 50 and robots construction idle >= 50
   nearWave: paste kw_sortie_near.fkp @0,0 ghosts
   at +130s
-  when free land-mine >= 50 and (robots construction idle >= 45 or ghosts land-mine <= 8)
+  when free land-mine >= 50 and robots construction idle >= 50
   scoutWave: paste kw_sortie_scout.fkp @0,0 ghosts
   at +100s
-  when built northTip and free land-mine >= 50 and (robots construction idle >= 45 or ghosts land-mine <= 8)
+  when built northTip and free land-mine >= 50 and robots construction idle >= 50
   farWave: paste kw_wave_far.fkp @0,0 ghosts
 ]
 [
@@ -30,7 +30,7 @@
   wire @225,-67 small-electric-pole @225,-73 small-electric-pole copper
   when built eastTip and done farWave
   at +130s
-  when free land-mine >= 60 and (robots construction idle >= 50 or ghosts land-mine <= 8)
+  when free land-mine >= 60 and robots construction idle >= 50
   eastWave: paste kw_sortie_east.fkp @0,0 ghosts
 ]
 [

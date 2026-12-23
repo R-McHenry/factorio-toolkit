@@ -160,6 +160,13 @@ def check(p=None):
     placements=set(re.findall(r'paste ([-\w]+)\.fkp @(-?\d+),(-?\d+)',p))
     from kw_stores import alias
     bins=alias(BINS,p)
+    # Count the checked two-row ore order once, in the PIT pass below.
+    from kw_pitrows import LOW,HIGH,verify as verify_rows
+    rows={(LOW,'0','0'),(HIGH,'0','0')}
+    if placements & rows:
+        assert rows<=placements and (PIT,'0','0') not in placements
+        verify_rows()
+        placements-=rows
     placements.add((FUEL,'0','0'))
     for s,a,b in placements:
         if s!=bins and not s.startswith('kw_westmill_'):collect(read_layout(s+'.fkp'),s,int(a),int(b))
