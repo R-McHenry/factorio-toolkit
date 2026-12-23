@@ -292,7 +292,6 @@ paste out/plant.fkp @0,0 ghosts
       paste out/spine_b5.fkp @0,0 ghosts
       blues: paste out/blues.fkp @0,0 ghosts
       when built blues and built heavy      # the far copper and its smelters, then the second mall, which makes the lasting power, then this
-      paste out/spine_b6.fkp @0,0 ghosts
       east7: paste out/yellow.fkp @0,0 ghosts
       paste out/packs.fkp @0,0 ghosts    # the labs' loop goes on south; its pad waits for the second mall
       turn @96,235 transport-belt S
@@ -323,6 +322,7 @@ paste out/plant.fkp @0,0 ghosts
       decon 30,14,30,15                     # the haul's two chests, the last of the starter: a port stands there again, the west's
       paste out/strip5.fkp @0,0 ghosts      # the poles down to it, or it stands dark till copper is in
       paste out/spine_a6.fkp @0,0 ghosts
+      paste out/spine_b6.fkp @0,0 ghosts      # steel, red and blue circuits, brick
       heavy: paste out/mall2.fkp @0,0 ghosts
       when built heavy
       carry logistic-robot 30 in @73,270 --name roboport     # what a silo sends up comes by robot; eight carried a base's odds and ends
