@@ -27,6 +27,9 @@ Capacities, in items/s: a belt or underground lane carries ``belt_lane_rate``; a
 node stands for both halves (twice that); an inserter moves one hand per swing
 (``rates.inserter_rate``). A machine has no capacity of its own.
 
+Where a net's items come to an ``in`` port of a Literal behind ports there is no edge on into the
+module (``LaneGraph.stops``, J10).
+
 Each node also records the nets its carrier names for it (``LaneNode.nets``, the H1 convention:
 ``a|b`` puts a on the left lane and b on the right; ``a+b`` puts both on one lane), and ``None``
 where the carrier names none: such a piece is the player's own belt and any net may use it.
@@ -91,6 +94,8 @@ class LaneGraph:
     catalog: object = None
     flat: object = None
     canon: dict = field(default_factory=dict)     # a net path -> its joined net's path
+    stops: dict = field(default_factory=dict)     # {(key, key): lanes}: what comes to a port of
+                                                  # a Literal behind ports goes no further (J10)
     _ends: dict = field(default_factory=dict)     # FlatConn -> node ids
 
     def edges(self):
@@ -99,6 +104,8 @@ class LaneGraph:
 
     def add(self, src, dst, via, rank=0, first=False, items=None):
         if src not in self.nodes or dst not in self.nodes or src == dst:
+            return
+        if self.stops and src[1] in self.stops.get((src[0], dst[0]), ()):
             return
         for e in self.out.get(src, ()):
             if e.dst == dst:
@@ -190,6 +197,23 @@ def drops_onto(g, key, cat):
     return min(names, key=lambda n: float(cat.entity(n).get("belt_speed") or 1.0))
 
 
+def _stops(g, flat) -> dict:
+    """``flat.stops`` by the entities that stand there: {(key, key into the module): lanes}. Only
+    belts and pipes hand on what comes to them: a machine at a port is the end itself."""
+    out = {}
+    for cells, into, lane in flat.stops:
+        for a in dict.fromkeys(g.at[c] for c in cells if c in g.at):
+            if into is not None:
+                bs = [b for b in dict.fromkeys(g.at[c] for c in into if c in g.at)
+                      if g.nodes[b].carrier and g.nodes[b].owner in flat.shut]
+            else:
+                bs = [b for b, _via in g.succ.get(a, ())
+                      if g.nodes[a].kind in _BELTS and flat.inside(a, b)]
+            for b in bs:
+                out.setdefault((a, b), set()).update({lane} if lane else {"L", "R", ""})
+    return out
+
+
 def _turn_of(n):
     """The share of a full turn inserter node ``n`` swings: 0.5 but for its own vectors."""
     if not n.arms:
@@ -213,6 +237,7 @@ def build(carrier_graph, catalog, flat=None, hand=None, bulk_hand=None) -> LaneG
     lg = LaneGraph(graph=g, problems=list(g.problems), catalog=catalog, flat=flat)
     if flat is not None:
         lg.canon = flat.canon()
+        lg.stops = _stops(g, flat)
     belts = {}
     for key, n in g.nodes.items():
         if n.kind in _BELTS:

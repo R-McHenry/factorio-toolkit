@@ -295,7 +295,8 @@ Rails are left out.
 - **J1.** One judge grades every route, on three things: every driver reaches every consumer
   as the net's reach mode asks; nothing leaks (no item of one net reaches another net's
   connection, and no lane carries items the player did not put together); and the net's asks
-  are met.
+  are met. What arrives at a consumer's port is held against the nets that end there, on a belt
+  that carries two nets as on any other.
 - **J2.** A net that cannot be routed is reported with a reason. It is never raised as an
   error.
 - **J3.** A shortfall is reported in one of three classes.
@@ -306,11 +307,11 @@ Rails are left out.
   - **Unresolved**, in every other case. It blames neither side.
 - **J4.** A setting never turns a shortfall into design-bound.
 - **J5.** Every compile ends with one verdict line. It says **complete** (every net connected,
-  nothing leaking, every ask met, every belt of the design's own on a net), **short**, with
-  counts of nets not routed, leaking, design-bound, limited by setting, and unresolved, or
-  **unchecked**, where the nets are complete and belts of the design's own are on none (J9). A
-  short verdict counts those belts too. A script that does not call the judge is judged at the
-  end.
+  nothing leaking, every ask met, every belt of the design's own on a net or behind ports, J10),
+  **short**, with counts of nets not routed, leaking, design-bound, limited by setting, and
+  unresolved, or **unchecked**, where the nets are complete and belts of the design's own are on
+  none (J9). A short verdict counts those belts too. A script that does not call the judge is
+  judged at the end.
 - **J6.** The toolkit never stops a compile on a finding. Only source that cannot be read or a
   broken invariant stops a compile. A make script may choose to stop on anything.
 - **J7.** The judge is handed the flat design: every entity and every route piece, with each
@@ -320,9 +321,10 @@ Rails are left out.
   and nets that end at one cell port never meet there (M17). A driver and a consumer of one net
   on one edge, the driver's items crossing it the way the consumer takes them, kiss: the
   crossing joins them with nothing standing, and they are a place on a belt, not two ends.
-  Module boundaries change nothing it finds. A reading of one net takes in that net's own
-  pieces and the pieces they meet (what its items or its flow can come to, and what stands next
-  to that), never the rest of the layout, and gives what the whole layout gives.
+  Module boundaries change nothing it finds, but for a Literal behind ports (J10). A reading of
+  one net takes in that net's own pieces and the pieces they meet (what its items or its flow
+  can come to, and what stands next to that), never the rest of the layout, and gives what the
+  whole layout gives.
 - **J8.** The judge reads no circuit. A limit, a condition or a signal never changes a verdict.
 - **J9.** The judge reads belts through nets, so a belt no net reaches is not checked, and the
   judge says so. A belt of the design's own (transport belt, underground or splitter, M27) is on
@@ -335,7 +337,15 @@ Rails are left out.
   nothing in the design feeds or takes from, every belt of which comes onto a net's belt. A net written between ports at those edges takes the stretch in, and where the
   belts already carry that net nothing is placed for it (S2). A unit judged alone takes its own
   `in` ports as places items come from (A8). Belts in a layout that are no part of the design
-  are not counted, nor are hands and pipes on no net.
+  are not counted, nor are hands and pipes on no net, nor the belts of a Literal behind ports
+  (J10).
+- **J10.** A Literal behind ports is read at the ports alone (M14). It is one whose module has
+  ports and writes no net of its own. What a net brings to an `in` port of it is judged there, as
+  at any port, and followed no further; what an `out` port says it gives is taken as given. The
+  belts between are neither counted (J9) nor reported: that the inside does what the ports say is
+  the author's word, and a run of the game shows it (O2). Items that come into the module where
+  no net names a port are followed as anywhere, for no port speaks for them. A net written in the
+  module, from port to port, has the inside read.
 
 ## 7. What stands
 

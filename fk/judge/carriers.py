@@ -189,15 +189,16 @@ class Graph:
                     todo.append(k)
         return seen
 
-    def fluid_reach(self, starts, ok=None):
+    def fluid_reach(self, starts, ok=None, stops=()):
         """Every fluid box reached from ``starts`` along the fluid moves, passing through
         carriers (and, with ``ok(nid)`` true, machine boxes); any other box is reached, never
-        passed through."""
+        passed through. No move is made from a key to another where ``stops`` has the two."""
         seen = set(starts)
         todo = deque(sorted(seen))
         while todo:
-            for nid, _via in self.fluid.get(todo.popleft(), ()):
-                if nid in seen:
+            at = todo.popleft()
+            for nid, _via in self.fluid.get(at, ()):
+                if nid in seen or (at[0], nid[0]) in stops:
                     continue
                 n = self.nodes[nid[0]]
                 if n.carrier:

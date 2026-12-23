@@ -124,12 +124,12 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
         # still a finding, and the verdict counts it as unresolved
         named = {k for fn in flat.nets for pr in _turned(g, fn) for k in pr}
         for a, b in g.facing:
-            if a not in named and b not in named:
+            if a not in named and b not in named and not flat.inside(a, b):
                 f = _turned_finding(g, a, b, f"{a}, {b}", UNRESOLVED)
                 stray.append(f)
                 found.append(f)
     unchecked = 0
-    if only is None and offnetmod.owned(design, g):
+    if only is None and offnetmod.owned(design, flat, g):
         # J9: the design's own belts no net's items come to: nothing above read them
         if lg is None:
             lg = lanesmod.build(g, cat, flat)

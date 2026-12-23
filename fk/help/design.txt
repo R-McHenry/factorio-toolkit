@@ -84,6 +84,9 @@ between them, and the judge follows it belt by belt; a net they already carry ha
     net fuel: coal -> b
 Belts no net reaches make the verdict `unchecked`, with a finding that gives the ends of each
 stretch as a port writes them.
+A module of a Literal and ports, with no net of its own, is taken at its ports: the judge checks
+what comes to an `in` port, believes what an `out` port says, and reads nothing between them. A
+net written in the module, from port to port, has its belts followed.
 
 Many of one: `row = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal,
 out=iron-plate, n=7, along=p_out> @(-30, 12)`; row[0] is the first cell, row[-1] the last.

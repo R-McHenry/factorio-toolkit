@@ -431,7 +431,7 @@ def _fluid_reach(lg, flat_net, drivers, consumers):
         return not n.nets or flat_net.net in {canon.get(x, x) for x in n.nets}
     out = {}
     for d in drivers:
-        got = g.fluid_reach(_fluid_ends(lg, d), ok)
+        got = g.fluid_reach(_fluid_ends(lg, d), ok, lg.stops)
         for c in consumers:
             ends = _fluid_ends(lg, c)
             out[(d.port, c.port)] = bool(ends) and any(e in got for e in ends)

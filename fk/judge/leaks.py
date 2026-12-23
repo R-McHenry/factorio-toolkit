@@ -134,17 +134,27 @@ def leaks(lg, flat) -> dict:
             for x in sorted(got - cons - drv):
                 owner = ", ".join(sorted(cons | drv))
                 say(x, f"{x} is dropped into {n.key}, which is a connection of {owner} only")
-    # a connection of another net ending on a lane its belt names no net for
+    # what arrives at a belt connection against the nets that end there. At a consumer whatever
+    # names the belt carries: a route's belt may name both nets of a lane pair up to where only
+    # one of them ends. At a driver only where it names none: another net's items may pass there
+    # on the other lane (H1), and the belt's names say so
+    # TEST: J1 tests/test_judge_ports.py
+    here = {}
     for fn in flat.nets:
         if fn.fluid:
             continue
         for c in fn.connections:
             for nid in lanesmod.nodes_of(lg, c):
                 n = lg.nodes[nid]
-                if n.kind in ("lane", "splitter") and n.nets is None:
-                    for x in sorted(have.get(nid, frozenset()) - {fn.net}):
-                        who = "owed" if c.role == CONSUMER else "put"
-                        say(x, f"{x} reaches {n.key}, where {fn.net} is {who} ({c.port})")
+                if n.kind in ("lane", "splitter") and (c.role == CONSUMER or n.nets is None):
+                    here.setdefault(nid, []).append((fn.net, c))
+    for nid, ends in here.items():
+        n = lg.nodes[nid]
+        for x in sorted(have.get(nid, frozenset()) - {net for net, _c in ends}):
+            for net, c in ends:
+                who = "owed" if c.role == CONSUMER else "put"
+                lane = {"L": "left lane", "R": "right lane"}.get(n.lane, "")
+                say(x, f"{x} reaches the {lane} of {n.key}, where {net} is {who} ({c.port})")
     _fluid_leaks(lg, flat, graph, out)
     return {k: tuple(dict.fromkeys(v)) for k, v in sorted(out.items())}
 
@@ -168,6 +178,8 @@ def _fluid_leaks(lg, flat, graph, out):
         o = owners.get(nid)
         return {o} if o else set()
     for a, b, via in graph.joins:
+        if flat.inside(a[0], b[0]):
+            continue                            # J10: inside a Literal behind ports
         na, nb = net_of(a), net_of(b)
         if not na or not nb or na & nb:
             continue

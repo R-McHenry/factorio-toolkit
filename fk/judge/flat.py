@@ -2,7 +2,8 @@
 
 Every entity and every route piece of a layout, with each connection's port resolved to the
 cells or the edge it stands on, in the layout's own system. Module boundaries change nothing the
-judge finds: nets that meet at a port are one net here (``Net.joined``), and a port in the
+judge finds but at a Literal behind ports (``shut``): nets that meet at a port are one net here
+(``Net.joined``), and a port in the
 middle of a joined net is a place on a belt, not an end. So are two ports that kiss: a driver
 and a consumer of one net on one edge, the driver's items crossing it the way the consumer
 takes them (``kissing``; a merge's ports, a module's out port on another's in port).
@@ -22,11 +23,11 @@ from __future__ import annotations
 import dataclasses
 from dataclasses import dataclass
 
-from ..design.model import CELL, CONSUMER, DRIVER, EDGE
+from ..design.model import CELL, CONSUMER, DRIVER, EDGE, LITERAL
 from ..geom import cells as _cells
 
-__all__ = ["FlatConn", "FlatNet", "Flat", "flatten", "givers", "across", "lane_of", "meeting_ports",
-           "crossing", "kissing"]
+__all__ = ["FlatConn", "FlatNet", "Flat", "flatten", "givers", "across", "lane_of",
+           "meeting_ports", "shut", "stops", "crossing", "kissing"]
 
 
 @dataclass(frozen=True)
@@ -71,6 +72,8 @@ class Flat:
     layout: object                  # fk.layout.Layout
     nets: tuple                     # (FlatNet, ...)
     unit: str = ""                  # when judging one unit alone: its path (A8)
+    shut: dict = dataclasses.field(default_factory=dict, compare=False)     # ``shut(design)``
+    stops: tuple = dataclasses.field(default=(), compare=False)     # ``stops(design, ...)``
 
     def net(self, name):
         for n in self.nets:
@@ -81,6 +84,43 @@ class Flat:
     def canon(self) -> dict:
         """{every part's path: the joined net's path}."""
         return {p: n.net for n in self.nets for p in n.parts}
+
+    def inside(self, a, b) -> bool:
+        """Are entities ``a`` and ``b`` (keys) both of one module's Literals behind ports (J10)?"""
+        es = self.layout.entities
+        m = self.shut.get(es[a].owner) if self.shut and a in es and b in es else None
+        return m is not None and m == self.shut.get(es[b].owner)
+
+
+def shut(design) -> dict:
+    """{path of a Literal: path of the module it stands in}, for each Literal behind ports (J10):
+    its module has a port and no net of its own, so the ports say what the module takes and gives.
+    A net written in the module asks for its inside to be read."""
+    # TEST: J10 tests/test_judge_ports.py
+    ported = {p.instance for p in design.ports.values() if p.kind in (EDGE, CELL)}
+    netted = {n.scope for n in design.nets.values()}
+    return {path: i.parent or "" for path, i in design.instances.items()
+            if i.kind == LITERAL and (i.parent or "") in ported - netted}
+
+
+def stops(design, node, closed, edges=None) -> tuple:
+    """((cells, inside cells or None, lane or None), ...): where a net's items come to an ``in``
+    port of a Literal behind ports (``closed``: ``shut``) and are followed no further (J10). An
+    edge port: from the cell outside onto the one inside. A cell port: from its cells on into the
+    module (None)."""
+    mods = set(closed.values())
+    out = []
+    for n in design.nets.values():
+        for c in n.connections:
+            port = design.ports.get(c.port)
+            if c.role != CONSUMER or port is None or port.instance not in mods:
+                continue
+            fc = _conn(design, node, n.path, n, c, None, edges)
+            if fc.edge is not None:
+                out.append(((across(fc.edge),), (tuple(fc.edge[0]),), fc.lane))
+            elif fc.cells:
+                out.append((fc.cells, None, fc.lane))
+    return tuple(dict.fromkeys(out))
 
 
 def across(edge):
@@ -270,7 +310,8 @@ def _flatten(design, layout, table, unit: str | None = None, edges=None, nets=No
             limit=next((m.limit for m in members if getattr(m, "limit", None) is not None), None),
             scope=min((m.scope for m in members), key=lambda s: (s.count("/"), s)),
             kissed=kissed))
-    return Flat(layout, tuple(nets), unit or "")
+    closed = shut(design)
+    return Flat(layout, tuple(nets), unit or "", closed, stops(design, node, closed, edges))
 
 
 def _conn(design, node, name, m, c, table=None, edges=None) -> FlatConn:

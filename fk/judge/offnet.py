@@ -12,7 +12,7 @@ A net's items are followed from each of its drivers, by the lane physics (``leak
 from the drivers of every net it is joined from: a module's own net takes in the module's belts
 whether or not what feeds the module is joined yet. Belts are transport belts, undergrounds and
 splitters. A belt of the layout that is no part of the design (what stands beside it) is not
-counted.
+counted, nor one of a Literal that its module's ports speak for (``flat.shut``, J10).
 """
 from __future__ import annotations
 
@@ -32,17 +32,19 @@ STRETCHES = 8
 ENDS = 6
 
 
-def owned(design, graph) -> list:
-    """The keys of the design's own belts in a layout's carrier graph."""
+def owned(design, flat, graph) -> list:
+    """The keys of the design's own belts in a layout's carrier graph, but those of a Literal its
+    module's ports speak for (``flat.shut``, J10)."""
     return [k for k, n in graph.nodes.items() if n.kind in BELTS
-            and owner_kind(n.owner) == "instance" and n.owner in design.instances]
+            and owner_kind(n.owner) == "instance" and n.owner in design.instances
+            and n.owner not in flat.shut]
 
 
 def off_net(design, flat, lg, edges=None) -> list:
     """The keys of the design's own belts that no net's items can come to, in key order.
     ``edges``: those the router chose for unpinned ports, as ``flatten`` takes them."""
     # TEST: J9 tests/test_judge_offnet.py
-    mine = owned(design, lg.graph)
+    mine = owned(design, flat, lg.graph)
     if not mine:
         return []
     seeds = []

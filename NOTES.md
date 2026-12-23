@@ -5567,3 +5567,28 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
 - In the game's engine, a 24 furnace head makes 15.0 plates/s of the 15 asked with the lanes
   mirrored and with them in one order, and 14.97 to 15.0 with its ports in four
   other places; sixteen furnaces make the 10 asked.
+
+## The judge at the ports (J1, J10)
+
+- What arrives at a consumer's port was held against the port's net only where the belt there
+  names no net, and the router names every belt it places. A lane pair's belt that ran on to a
+  port of one of the two was `complete` (`spine/yellow.fk`: robot frames out of the exit for
+  processing units). It is a leak now. In the players' designs it finds two more, both the same
+  router fault: `ember/lab_sb_double.fk` and `lab_sb_metals.fk` place the steel belt over the
+  cell of the iron plate exit. Both were short already.
+- A Literal behind ports is read at the ports: its module has ports and writes no net. A net in
+  to it and another out of it, over belts that join them inside, were eight leaks for a line of
+  five belts, and with one belt turned round the verdict was `unchecked`. Both are `complete`.
+- The items stop at the port and not at everything inside. Cutting every move inside such a module
+  broke designs that are right: in `spine/fulgora.fk` the recyclers' own hands bring the loop's
+  items to the port's cells, and in `spine/labs.fk` the pack loop runs through cells whose ports
+  are there to set the Stack's step. No net names a port where those items come in, so nothing
+  speaks for them and they are followed.
+- 674 `.fk` files of the players and the library, the judge before and after: of 166 that have
+  nets and were routed, every verdict and every piece is the same but for the two leaks. Judged
+  as they stand, 58 go from `unchecked` to `complete`, each a module of a Literal and ports with
+  no net anywhere, and 16 more have fewer belts counted. A file like that is complete with nothing
+  read: a belt turned round behind its ports shows only in a run of the game.
+- The version is 0.4.1. `fk compile` finds saved steps by the version (`content.code_key`), so
+  at 0.4.0 a design that has not changed kept the verdict and the routes it was given before J9,
+  the lane pairs across several belts and this.
