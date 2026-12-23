@@ -352,7 +352,7 @@ paste out/plant.fkp @0,0 ghosts
       road: paste out/road.fkp @0,0 ghosts
       when built road and research uranium-mining      # the drills before the centrifuges, which the second mall makes: it is the first ore that opens the way to nuclear power
       works: paste out/uranium.fkp @0,0 ghosts
-      when built works and built export and research nuclear-power       # the pumps come out of the third mall
+      when built export and research nuclear-power       # the pumps come out of the third mall; what wants no centrifuge goes down while those are made
       lake: paste out/nuclear.fkp @0,0 ghosts
       when built lake and built wide and built beyond and research laser-turret      # it hangs on the far fields' lines
       ringf: paste out/lasers_far.fkp @0,0 ghosts
@@ -1111,6 +1111,7 @@ on eastern when done frames and have gun-turret >= 11 and have firearm-magazine 
 ]
 on rearm repeat 20m when done shield and have firearm-magazine >= 100 do game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20      # for one that runs low
 # concrete for four reactors and the silo, by the builders: ten carriers with two apiece would take all of two shifts, and the red circuits of the mall wait behind them
+on grout when built heavy and have concrete >= 500 do carry concrete 400 in @82,275 --name requester-chest      # and for the centrifuges before them
 on pour when built heavy and research nuclear-power and have concrete >= 1000 do [
   carry concrete 1000 in @73,280 --name requester-chest
   when made nuclear-reactor >= 2 and have concrete >= 1000
