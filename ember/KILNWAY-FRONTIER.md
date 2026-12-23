@@ -6,6 +6,64 @@
 
 The [campaign](kilnway-open.plan) starts at `steady50_ninety`. Each run below replays its own plan. Counts of plates, buildings made, and science packs start at minute 90. Standing structures include the original factory.
 
+### Building out to 2h12
+
+The `kw_springline132` field run began at `steady50_ninety`. FK accepted 6,655 new sites, confirmed 4,691 and reported zero paste or wire findings. At 2h12 there were 7,373 standing structures, 12 roboports and 1,936 outstanding ghosts. The construction fleet had 181 busy and 16 idle. The field recorded no losses.
+
+| Since 1h30 | Made |
+|---|---:|
+| Iron / copper plates | 21,837 / 8,876 |
+| Steel / stone bricks | 933 / 1,434 |
+| Advanced circuits / batteries | 536 / 170 |
+| Construction robots / roboports | 95 / 8 |
+| Belts / inserters | 3,720 / 901 |
+| AM1 / AM2 | 51 / 34 |
+| Engines / electric engines | 116 / 102 |
+| Red / green / blue / military packs | 274 / 87 / 44 / 0 |
+
+At 131m50s all ten copper yard nets, all 19 steel bank nets and both brick transfers passed. The engine line still needed the belt at (−39,19), the robot output needed (−39,11), and the west steel connection lacked four underground pieces. Explosives reached 14%. Research and metal supply determine when the later districts can run.
+
+### Protecting the first delivery
+
+The `kw_twinstream107` trial issued the steel lift and the second ore feed at 90m02s. Its engine route reached 47/47 at 99m45s. The spider left the depot with two builders and 55 belts, compared with 14 builders and 98 belts on the first reading in `kw_springline132`. Two more builders joined the earlier crew at the quarry. By 104m55s the new feed still lacked its two underground pieces. All three turns stayed off and the old ore path continued working.
+
+| At 107m | `kw_springline132` | `kw_twinstream107` |
+|---|---:|---:|
+| Standing structures | 4,607 | 4,862 |
+| Steel | 320 | 357 |
+| Engines | 44 | 76 |
+| Green packs | 18 | 45 |
+| Blue packs | 42 | 34 |
+| Advanced circuits | 208 | 52 |
+| New roboports | 2 | 0 |
+| Bricks | 656 | 0 |
+
+The current order lets the mobile crew finish the quarry and mill stops before releasing the eight new sites. The engine lift issues with the steel bank at 91m40s and the five robot pickups at 95m. The original steel requester stays in service until a furnace in the bank has made steel and the lift stands.
+
+In `kw_firstload98`, all 105 quarry sites matched at 95m55s, including all three nets. The spider used five drills and 57 belts at the quarry and 41 belts at the mill. The second ore feed issued at 94m43s. Both underground ends were installed at 95m55s. Five ordinary belts and the splitter remained ghosts. The three old belts continued in their original directions through 98m.
+
+| At 98m | `kw_springline132` | `kw_firstload98` |
+|---|---:|---:|
+| Standing structures | 3,673 | 3,598 |
+| Bricks / advanced circuits | 324 / 102 | 324 / 102 |
+| Roboports made | 0 | 1 |
+| Iron plates / belts / inserters | 3,641 / 838 / 242 | 3,629 / 834 / 200 |
+| Green / blue packs | 7 / 42 | 4 / 24 |
+
+FK accepted all 2,546 sites issued through minute 98. It confirmed 682 in survey coverage, with zero paste or wire findings. The first new port was made by 97m. Six were standing at 98m. Later science, military, fuel and flight progress still require field evidence.
+
+### Independent supply tests
+
+* [Steel branch](kw_steelcut.fk) splits ore and coal upstream of the original furnaces. One underground pair crosses under the plate belt. Three turns switch the feed after all eight new sites stand. [The lab](kw_steelcut.py) included the eight paired furnaces and four competing iron furnaces. It made 200 steel in ten minutes. During minutes seven through ten it sustained 30 per minute. The two output bins held 98 and 96 plates.
+* [West research](kw_westresearch.fk) uses 14 nets for the ore, coal, plates, local intermediates and two science outputs. All 503 sites match the issued layout. Seven deliberate cuts were detected. With the four external supply lines fed, the [lab](kw_westresearch.py) collected 442 red and 333 green in 14 minutes. From minutes five to ten it delivered 36 red and 31.4 green per minute.
+* [Fuel works](kw_fuelworks.fk) joins four independent orders across 244 sites. Storage for both isotopes ships with the centrifuges. The [lab](kw_fuelworks.py) used surveyed uranium, sulfuric acid at the inlet and a stack of iron at the press. After six minutes with the fuel recipe held back, all 20 drills and all six centrifuges ran. The box held one U-235 and 149 U-238. The press produced 20 fuel cells by minute ten and 30 by minute fourteen. Isotope yield varies by run.
+
+### Reusing the FK sources
+
+Use [OreHead](kw_headwater_head.fk) for an ore and coal split. Its two nets include both strips of the mill and the continuing coal line. [MotorRow](kw_scholar_motors.fk) has separate ports where existing belts feed arms directly. [PurpleFeed](kw_productivity.fk) checks the six new productivity presses with 13 existing belts in place. [The builder](kw_productivity.py) matches those belts against the purple feed stamp and issues just the 65 additional sites. FK estimates 18 modules per minute from the six under supplied inputs. The complete plan connects all nine productivity presses to the 12 purple benches.
+
+Run `python -B kw_netwatch.py kw_twinstream107 steelcut researchdrive` to compare two routes with their field readings. For the new branch the checker reports two missing underground ends and three belts awaiting turns. The engine lift has 47 matches. A missing or misaligned belt is removed for the FK check. Check the interval production counts separately.
+
 ### The first ten minutes
 
 | At 1h40 | `kw_copperhead112` | `kw_toolrush100` | `kw_liftworks100` |
