@@ -13,7 +13,7 @@ HOPPER = """# Coal for the original 15 furnaces, the 8 steel pairs and the therm
   at 92m10s
   rowFuel: paste kw_westhopper.fkp @18,3 ghosts strict
 ]
-on rowCoal repeat 180s when built rowFuel and have coal >= 245 do carry coal 80 in @-60,53
+on rowCoal repeat 240s when built rowFuel and free coal >= 160 and (time < 113m or flow iron-plate < 7/s) do carry coal 45 in @-60,53
 # Divert a backed-up stack from the last furnace to the bottleneck in the steam shop.
 on hotIron repeat 120s when done steamShop and finished @-52,53 >= 75 and have iron-plate < 100 do carry iron-plate 70 out @-52,53
 on pipeIron repeat 90s when done steamShop and have iron-plate >= 175 and (ghosts pipe >= 15 or ghosts boiler >= 1 or ghosts steam-engine >= 1) do carry iron-plate 60 in @-34,-23

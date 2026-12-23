@@ -133,10 +133,35 @@ from steady50_ninety
   when arrived kit-spider
   shuttleDock: game --file spider.lua state
 ]
-# A loaded spider can close the gaps before the fixed eastern chain reaches the mine.
-on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands roboport < 13 and ghosts transport-belt >= 80 and have transport-belt >= 120 do [
-  game --file kw_dock.lua shuttle
-  at +180s
+# One crew visits the western shops and pit, reloads, then closes the eastern line.
+on oreShuttle repeat 20m when done shuttleDock and arrived kit-spider and stands roboport < 21 and (ghosts transport-belt >= 80 or ghosts electric-mining-drill >= 6) and (have transport-belt >= 100 or have electric-mining-drill >= 2) do [
+  game --file kw_dock.lua west
+  at +138s
+  game --file spider.lua state
+  game --file spider.lua go -72,46
+  when arrived kit-spider
+  at +40s
+  game --file spider.lua go -76,67
+  when arrived kit-spider
+  at +40s
+  game --file spider.lua go -106,62
+  when arrived kit-spider
+  at +40s
+  game --file spider.lua go -129,67
+  when arrived kit-spider
+  at +30s
+  game --file spider.lua go -143,75
+  when arrived kit-spider
+  at +42s
+  game --file spider.lua go -60,26
+  when arrived kit-spider
+  at +22s
+  game --file spider.lua state
+  read -163,6,-39,95
+  game --file spider.lua go -32,4 14,4
+  when arrived kit-spider
+  game --file kw_dock.lua east
+  at +138s
   game --file spider.lua state
   # Close the red circuit feed while the two eastern arms are still nearby.
   game --file spider.lua go 12,-24
@@ -3402,7 +3427,7 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   when done coalHopper and have coal >= 210
   carry coal 200 in @-78,50
 ]
-on millCoal repeat 180s when time >= 107m and built coalHopper and free coal >= 90 and (time < 136m or flow steel-plate < 0.65/s) do carry coal 60 in @-78,50
+on millCoal repeat 80s when time >= 107m and built coalHopper and free coal >= 90 do carry coal 60 in @-78,50
 # Empty the coal store even while the long pickup arm or drill crew is still arriving.
 on coalDispatch repeat 60s when done quarrySeven and (ghosts iron-chest < 1 or built quarrySeven) and have coal < 560 do carry coal 130 out @54,51
 [

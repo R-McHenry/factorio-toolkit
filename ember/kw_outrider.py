@@ -59,16 +59,43 @@ def circuit(dock=False):
     return '\n'.join(lines)
 
 
+WORKSHOPS = ((-72,46,40),(-76,67,40),(-106,62,40),(-129,67,30),(-143,75,42),(-60,26,22))
+SHOP_STAMPS = ('machinefeed','linepress','linepress_out','westbelts','westtunnel',
+               'relayworks_steel','westmill_bank','wellpipe','westmill_pit')
+
+
 def orders():
-    """Second pass after scouting, then load again while the pit lacks fixed ports."""
-    return circuit(True)+"""
-]
-# A loaded spider can close the gaps before the fixed eastern chain reaches the mine.
-on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands roboport < 13 and ghosts transport-belt >= 80 and have transport-belt >= 120 do [
-  game --file kw_dock.lua shuttle
-  at +180s
-  game --file spider.lua state
-"""+circuit()
+    """The spider always returns before the second loading order."""
+    lines=[circuit(True),"""]
+# One crew visits the western shops and pit, reloads, then closes the eastern line.
+on oreShuttle repeat 20m when done shuttleDock and arrived kit-spider and stands roboport < 21 and (ghosts transport-belt >= 80 or ghosts electric-mining-drill >= 6) and (have transport-belt >= 100 or have electric-mining-drill >= 2) do [
+  game --file kw_dock.lua west
+  at +138s
+  game --file spider.lua state"""]
+    for x,y,t in WORKSHOPS:
+        lines.extend([f'  game --file spider.lua go {x},{y}',
+                      '  when arrived kit-spider', f'  at +{t}s'])
+    lines.append("""  game --file spider.lua state
+  read -163,6,-39,95
+  game --file spider.lua go -32,4 14,4
+  when arrived kit-spider
+  game --file kw_dock.lua east
+  at +138s
+  game --file spider.lua state""")
+    lines.append(circuit())
+    return '\n'.join(lines)
+
+
+def workshop_stops(plan):
+    targets={}
+    for stamp in SHOP_STAMPS:
+        l=read_layout('kw_'+stamp+'.fkp')
+        targets.update({l.xy(e):e.name for e in l.entities.values()})
+    distances={p:min(max(abs(x-p[0]),abs(y-p[1])) for x,y,t in WORKSHOPS) for p in targets}
+    assert max(distances.values())<=18, {p:n for p,n in distances.items() if n>18}
+    assert plan.count('on oreShuttle ')==1 and orders() in plan
+    assert plan.index('shuttleDock:')<plan.index('kw_dock.lua west')<plan.index('kw_dock.lua east')
+    print(len(targets),'western sites within reach. Maximum distance',max(distances.values()),'tiles per axis.')
 
 
 WEST = ((-143,75,35),(-116,59,18),(-57,17,12))
@@ -220,6 +247,7 @@ def audit():
     quarry_stop(plan)
     goals=manifest()
     path=stops(plan)
+    workshop_stops(plan)
     assert plan.count(BOARDS)==2 and plan.index(BOARDS)>plan.index('scoutHome:')
     board=read_layout('kw_redpower_bank.fkp')
     assert all(min(max(abs(x-i),abs(y+24)) for i in (12,48))<=18
