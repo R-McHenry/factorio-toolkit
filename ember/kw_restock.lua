@@ -4,14 +4,17 @@
 local s,f=game.surfaces.nauvis,game.forces.player
 local args=ARGS.words
 local recipe,item,limit=args[1],args[2],tonumber(args[3])
-local id=defines.inventory.crafter_input or defines.inventory.assembling_machine_input
-assert(#args>=4 and prototypes.recipe[recipe] and prototypes.item[item])
+-- @lab uses the lab input inventory, retaining its per-pack slot filters.
+local lab=recipe=="@lab"
+local id=lab and defines.inventory.lab_input or defines.inventory.crafter_input or defines.inventory.assembling_machine_input
+assert(#args>=4 and (lab or prototypes.recipe[recipe]) and prototypes.item[item])
 assert(limit>=1 and limit<=prototypes.item[item].stack_size and limit%1==0)
 local function fill(key)
   local x,y=key:match("^(-?%d+),(-?%d+)$")
   assert(x and y,key)
   local e
-  for _,a in pairs(s.find_entities_filtered{force=f,position={tonumber(x)+0.5,tonumber(y)+0.5},type="assembling-machine"}) do
+  for _,a in pairs(s.find_entities_filtered{force=f,position={tonumber(x)+0.5,tonumber(y)+0.5},type=lab and "lab" or "assembling-machine"}) do
+    if lab then e=a break end
     local r=a.get_recipe()
     if r and r.name==recipe then e=a break end
   end
@@ -37,7 +40,9 @@ local function fill(key)
   if e.status==defines.entity_status.full_output then return {held=have,skip="output"} end
   for i=1,#inv do
     local st=inv[i]
-    if not occupied[i-1] and ((st.valid_for_read and st.name==item and st.quality.name=="normal")
+    local filter=lab and inv.supports_filters() and inv.get_filter(i)
+    local allowed=not filter or (type(filter)=='string' and filter or filter.name)==item
+    if allowed and not occupied[i-1] and ((st.valid_for_read and st.name==item and st.quality.name=="normal")
         or (not st.valid_for_read and st.can_set_stack{name=item,count=1})) then
       local n=limit-have
       local spot={inventory=id,stack=i-1,count=n}

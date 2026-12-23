@@ -1,6 +1,7 @@
 -- Stay on one cluster through its final worm. Fighters must all be
 -- available on the transmitting network and fly with real supplies.
 local s,f=game.surfaces.nauvis,game.forces.player
+local mode=ARGS and ARGS.words and ARGS.words[1]
 local zones={
   {"gap",{{164,-157},{213,-119}}},
   {"west",{{-384,-42},{-325,32}}},
@@ -9,6 +10,7 @@ local zones={
   {"north",{{62,-319},{117,-225}}},
   {"uranium",{{410,52},{472,112}}},
   {"headwaters",{{176,-284},{244,-239}}},
+  {"inlet",{{302,155},{357,213}}},
   {"oil",{{270,177},{327,270}}},
   {"cliff",{{444,-115},{470,-80}}},
   {"shore",{{465,-63},{502,-21}}},
@@ -22,7 +24,7 @@ local targets
 for _,z in ipairs(zones) do
   -- During cleanup a worm can keep replacement ghosts pending indefinitely.
   -- The slower sweep cadence reserves a new wave for the next live target.
-  if ARGS.words[1]~="sweep" and s.count_entities_filtered{area=z[2],ghost_name="land-mine",force=f,limit=11}>10 then
+  if mode~="sweep" and s.count_entities_filtered{area=z[2],ghost_name="land-mine",force=f,limit=11}>10 then
     out.engaged=z[1]
     return finish()
   end
