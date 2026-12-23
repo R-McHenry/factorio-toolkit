@@ -373,11 +373,11 @@ e loop/l/91 transport-belt 46,148
 e n1/a/m/m assembling-machine-1 48,144 recipe=transport-belt
 e n1/l/in1 inserter 47,146 S
 e n1/l/in2 inserter 49,146 S
-e n1/l/out inserter 48,142 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"transport-belt","type":"item"}}'
+e n1/l/out inserter 48,142 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"transport-belt","type":"item"}}'
 e n2/a/m/m assembling-machine-1 51,144 recipe=underground-belt
 e n2/l/in1 inserter 50,146 S
 e n2/l/in2 inserter 52,146 S
-e n2/l/out inserter 51,142 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"underground-belt","type":"item"}}'
+e n2/l/out inserter 51,142 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"underground-belt","type":"item"}}'
 e n3/a/m/m assembling-machine-1 54,144 recipe=splitter
 e n3/l/in1 inserter 53,146 S
 e n3/l/in2 inserter 55,146 S
@@ -393,7 +393,7 @@ e n5/l/out inserter 60,142 S connect_to_logistic_network=true logistic_condition
 e n6/a/m/m assembling-machine-1 63,144 recipe=fast-inserter
 e n6/l/in1 inserter 62,146 S
 e n6/l/in2 inserter 64,146 S
-e n6/l/out inserter 63,142 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"fast-inserter","type":"item"}}'
+e n6/l/out inserter 63,142 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"fast-inserter","type":"item"}}'
 e n7/a/m/m assembling-machine-1 66,144 recipe=assembling-machine-1
 e n7/l/in1 inserter 65,146 S
 e n7/l/in2 inserter 67,146 S
@@ -405,7 +405,7 @@ e n8/l/out inserter 69,142 S connect_to_logistic_network=true logistic_condition
 e n9/a/m/m assembling-machine-1 72,144 recipe=medium-electric-pole
 e n9/l/in1 inserter 71,146 S
 e n9/l/in2 inserter 73,146 S
-e n9/l/out inserter 72,142 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
+e n9/l/out inserter 72,142 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"medium-electric-pole","type":"item"}}'
 e n10/a/m/m assembling-machine-1 75,144 recipe=lab
 e n10/l/in1 inserter 74,146 S
 e n10/l/in2 inserter 76,146 S
