@@ -1,0 +1,9 @@
+# Optional fragment for the next expansion, outside the launch perimeter.
+# Use with the recurring kw_assault.lua sweep in four-freight.plan.
+# Attach only when ready to cover the icefield and lagoon until both are empty.
+[
+  when have roboport >= 5 and have land-mine >= 1150 and robots construction idle >= 180
+  reach: paste kw_outreach.fkp @0,0 ghosts strict
+  wire @441,26 small-electric-pole @447,25 small-electric-pole copper
+  wire @517,-152 small-electric-pole @517,-158 small-electric-pole copper
+]
