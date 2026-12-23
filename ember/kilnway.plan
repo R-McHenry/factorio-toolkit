@@ -569,8 +569,8 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   carry iron-plate 32 in @-14,46 --slot 0
   carry electronic-circuit 32 in @-14,46 --slot 1
 ]
-on fastStock repeat 90s when built foundryFast and have fast-inserter < 12 and free electronic-circuit >= 12 and have iron-plate >= 12 do carry iron-plate 12 in @-14,46 --slot 0
-on fastGreen repeat 90s when built foundryFast and have fast-inserter < 12 and free electronic-circuit >= 12 do carry electronic-circuit 12 in @-14,46 --slot 1
+on fastStock repeat 90s when built foundryFast and have fast-inserter < 12 and free electronic-circuit >= 12 and have iron-plate >= 12 do game --file kw_restock.lua fast-inserter iron-plate 16 -14,46
+on fastGreen repeat 90s when built foundryFast and have fast-inserter < 12 and free electronic-circuit >= 12 do game --file kw_restock.lua fast-inserter electronic-circuit 16 -14,46
 # Nine iron chests. Three for reactor and copper, four for coal, two for flight.
 [
   recipe @-4,2 assembling-machine-1 iron-chest
@@ -1718,38 +1718,22 @@ on grayPickup repeat 25s when time < 158m and made military-science-pack < 116 a
   carry iron-plate 80 in @-14,6
 ]
 [
-  # The gear bin fills while the gear machines on red science lack iron.
-  # Supply both AM2s directly while the belted gear feed serves construction.
-  at 105m
-  carry iron-gear-wheel 36 in @5,25
-  carry iron-gear-wheel 36 in @13,25
   at 107m
   carry transport-belt 22 in @22,41
   carry inserter 22 in @22,41
-  at 110m
-  carry iron-gear-wheel 40 in @5,25
-  carry iron-gear-wheel 40 in @13,25
   at 115m
-  carry iron-gear-wheel 40 in @5,25
-  carry iron-gear-wheel 40 in @13,25
   carry copper-plate 35 in @13,25
-  at 120m
-  carry iron-gear-wheel 40 in @5,25
-  carry iron-gear-wheel 40 in @13,25
   at 123m
   carry iron-plate 82 out @3,66
   carry iron-plate 84 out @1,66
-  at 125m
-  carry iron-gear-wheel 40 in @5,25
-  carry iron-gear-wheel 40 in @13,25
-  at 130m
-  carry iron-gear-wheel 40 in @5,25
-  carry iron-gear-wheel 40 in @13,25
   at 135m
-  carry iron-gear-wheel 40 in @5,25
-  carry iron-gear-wheel 40 in @13,25
   game --file kw_range.lua
 ]
+# Resupply the machines that feed the red and green science belts.
+# Let stocks fall below half a batch before dispatching another one.
+on redGears repeat 120s when time >= 105m and flow automation-science-pack < 16/min do game --file kw_restock.lua automation-science-pack iron-gear-wheel 20 5,25 13,25
+on redGearPlate repeat 90s when time >= 113m and have iron-plate >= 80 and flow automation-science-pack < 16/min do game --file kw_restock.lua iron-gear-wheel iron-plate 28 9,25 20,25
+on armPlate repeat 60s when time >= 103m and flow inserter < 32/min and (ghosts inserter >= 8 or flow logistic-science-pack < 16/min) do game --file kw_restock.lua inserter iron-plate 18 -8,46 20,32
 [
   at 105m
   # Install the local plate feeds and the first arm cells in parallel.
@@ -1976,7 +1960,7 @@ on portIron repeat 120s when time >= 104m and made roboport < 10 and (time < 115
   armGears: paste kw_clockwork.fkp @0,0 ghosts strict
   carry iron-plate 60 in @4,5
 ]
-on armBlanks repeat 120s when time >= 101m and done armGears and (ghosts long-handed-inserter >= 4 or have iron-gear-wheel < 24) and have iron-plate >= 36 do carry iron-plate 36 in @4,5
+on armBlanks repeat 120s when time >= 101m and done armGears and (ghosts long-handed-inserter >= 4 or have iron-gear-wheel < 24) and have iron-plate >= 36 do game --file kw_restock.lua iron-gear-wheel iron-plate 36 4,5
 # The fast inserter bench sits across the science belt under the same grid.
 [
   at 98m30s
@@ -2141,8 +2125,8 @@ on caseStock repeat 60s when time >= 98m and built caseShop and ghosts storage-c
 ]
 # Keep supplying long arms whenever the builds have used the starter batches.
 on longBatch repeat 120s when time >= 112m and done longBin and finished @0,6 >= 32 and ghosts long-handed-inserter >= 6 and have long-handed-inserter < 10 do [
-  carry inserter 10 in @0,6
-  carry iron-plate 10 in @0,6
+  game --file kw_restock.lua long-handed-inserter inserter 18 0,6
+  game --file kw_restock.lua long-handed-inserter iron-plate 18 0,6
 ]
 # East expansion. Feed bulk copper at (236,22). The circuit row taps plastic and greens.
 [
@@ -4674,10 +4658,10 @@ on driveLower repeat 180s when built driveFrames and have electric-engine-unit >
 # Before the bus arrives, use only unclaimed plates. Once 16 ports stand,
 # the construction queue can claim the iron reserve for half an hour.
 # Let both plants share 60 plates when the battery buffer runs low.
-on starterCellIron repeat 120s when time >= 97m and (free iron-plate >= 60 or (stands roboport >= 16 and have iron-plate >= 150 and have battery < 60)) and have battery < 96 and flow battery < 0.50/s do carry iron-plate 30 in @-1,-24 --slot 0
-on starterCellCopper repeat 120s when time >= 97m and free copper-plate >= 42 and have battery < 96 and flow battery < 0.50/s do carry copper-plate 30 in @-1,-24 --slot 1
-on secondCellIron repeat 120s when done driveCell and (free iron-plate >= 60 or (stands roboport >= 16 and have iron-plate >= 150 and have battery < 60)) and have battery < 96 and flow battery < 0.50/s do carry iron-plate 30 in @0,-34 --slot 0
-on secondCellCopper repeat 120s when done driveCell and free copper-plate >= 42 and have battery < 96 and flow battery < 0.50/s do carry copper-plate 30 in @0,-34 --slot 1
+on starterCellIron repeat 120s when time >= 97m and (free iron-plate >= 60 or (stands roboport >= 16 and have iron-plate >= 150 and have battery < 60)) and have battery < 96 and flow battery < 0.50/s do game --file kw_restock.lua battery iron-plate 30 -1,-24
+on starterCellCopper repeat 120s when time >= 97m and free copper-plate >= 42 and have battery < 96 and flow battery < 0.50/s do game --file kw_restock.lua battery copper-plate 30 -1,-24
+on secondCellIron repeat 120s when done driveCell and (free iron-plate >= 60 or (stands roboport >= 16 and have iron-plate >= 150 and have battery < 60)) and have battery < 96 and flow battery < 0.50/s do game --file kw_restock.lua battery iron-plate 30 0,-34
+on secondCellCopper repeat 120s when done driveCell and free copper-plate >= 42 and have battery < 96 and flow battery < 0.50/s do game --file kw_restock.lua battery copper-plate 30 0,-34
 # The starter tank takes the first 25,000 light oil. Turn the excess into fuel.
 [
   when made chemical-plant >= 8 or time >= 112m
@@ -4847,8 +4831,8 @@ on dispatchPort repeat 45s when time < 125m and made roboport >= 1 and made robo
 on rowCoal repeat 240s when built rowFuel and free coal >= 160 and (time < 113m or flow iron-plate < 7/s) do carry coal 45 in @-60,53
 # Divert a backed-up stack from the last furnace to the bottleneck in the steam shop.
 on hotIron repeat 120s when done steamShop and finished @-52,53 >= 75 and have iron-plate < 100 do carry iron-plate 70 out @-52,53
-on pipeIron repeat 90s when done steamShop and have iron-plate >= 175 and (ghosts pipe >= 15 or ghosts boiler >= 1 or ghosts steam-engine >= 1) do carry iron-plate 60 in @-34,-23
-on steamEnds repeat 120s when done steamShop and ghosts pipe-to-ground >= 2 and have iron-plate >= 140 do carry iron-plate 40 in @-10,12
+on pipeIron repeat 90s when done steamShop and have iron-plate >= 175 and (ghosts pipe >= 15 or ghosts boiler >= 1 or ghosts steam-engine >= 1) do game --file kw_restock.lua pipe iron-plate 60 -34,-23
+on steamEnds repeat 120s when done steamShop and ghosts pipe-to-ground >= 2 and have iron-plate >= 140 do game --file kw_restock.lua pipe-to-ground iron-plate 40 -10,12
 # Burn through the ordinary pipe surplus before the oil and water mains.
 # Refill the starter press while the western row makes the first reserve.
 on spareTubes repeat 45s when time >= 112m and done pipeShop and free pipe >= 64 and (have pipe-to-ground < 50 or ghosts pipe-to-ground >= 4) do carry pipe 50 in @-10,12
@@ -4931,15 +4915,13 @@ on crateShuttle repeat 75s when time >= 106m15s and done cratePress and ghosts s
 
 # Supply the six original engines in parallel once the western steel bin fills.
 # Their existing output belt serves the robot workshop and twelve blue science assemblers.
-# The six upstream engines fill with gears and pipes first. Give the
-# reserve steel to those presses and keep 45 plates for the next port.
-on motorSteel repeat 60s when time >= 110m and done westMotors and made roboport >= 2 and free steel-plate >= 63 and flow engine-unit < 0.35/s and (robots construction < 850 or flow chemical-science-pack < 0.32/s) do [
-  carry steel-plate 3 in @-43,15
-  carry steel-plate 3 in @-40,15
-  carry steel-plate 3 in @-37,15
-  carry steel-plate 3 in @-34,15
-  carry steel-plate 3 in @-31,15
-  carry steel-plate 3 in @-28,15
+# Keep 45 plates for the next port and request up to three per press.
+on motorSteel repeat 60s when time >= 110m and done westMotors and made roboport >= 2 and free steel-plate >= 63 and flow engine-unit < 0.35/s and (robots construction < 850 or flow chemical-science-pack < 0.32/s) do game --file kw_restock.lua engine-unit steel-plate 3 -43,15 -40,15 -37,15 -34,15 -31,15 -28,15
+# Both presses feed the same mixed belt. Each engine needs two plates
+# for its gear and two more for pipes. Maintain up to 24 sets a minute.
+on motorParts repeat 60s when time >= 102m and flow engine-unit < 24/min and (robots construction < 850 or flow chemical-science-pack < 20/min) do [
+  game --file kw_restock.lua iron-gear-wheel iron-plate 48 -10,20
+  game --file kw_restock.lua pipe iron-plate 48 -10,16
 ]
 # When the transfer arms lag, lift full iron output into its own steel oven.
 on pairedIron34 repeat 360s when time < 128m and time >= 98m00s and done bank and finished @-34,53 >= 60 and finished @-34,48 < 10 do [
