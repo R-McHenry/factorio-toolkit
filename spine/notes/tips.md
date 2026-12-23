@@ -215,3 +215,6 @@
 - Bulk wants a maker beside its own belts, not a slot in the mall. One slot gave four pieces of platform floor a minute and the ships want four thousand; four makers off a steel belt and a copper belt give
   eighteen, and the mall's loop goes back to things that are wanted by the dozen.
 - When the near ore gives out, everything it fed must hang on the far field already. Home iron and home copper were gone at eleven hours; the third columns and the far iron exist because the count said so at nine.
+- Ask of each thing robots fetch: which chest is that from, and who fills it? The makers of combinators, and now of lasers, asked for green circuits, and the only ones in store lay there since the starter came down. That works for hours, and then it does not.
+- A trigger can listen to anything that stands. A rod nobody else uses is a flag: it says "come home" to the rounds of the spider, and the map shows that it was said.
+- A defence that wants carrying, magazines or a spider's rockets, is a job for ever. As soon as there is power to spare, buy the kind that only wants a wire.

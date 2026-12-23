@@ -3,3 +3,5 @@ m1 = Literal<file="ents/single.ent", entity=radar> @(226, 288)
 m2 = Literal<file="ents/single.ent", entity=radar> @(230, 288)
 m3 = Literal<file="ents/single.ent", entity=radar> @(234, 288)
 m4 = Literal<file="ents/single.ent", entity=radar> @(238, 288)
+# the mast: while no rod stands on Nauvis the spider goes its rounds there; it is set when the spider is wanted at the silo
+m0 = Literal<file="ents/single.ent", entity=lightning-rod> @(223, 288)

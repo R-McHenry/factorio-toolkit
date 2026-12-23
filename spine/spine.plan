@@ -303,7 +303,7 @@ paste out/plant.fkp @0,0 ghosts
       heavy: paste out/mall2.fkp @0,0 ghosts
       when built heavy
       carry logistic-robot 30 in @73,270 --name roboport     # what a silo sends up comes by robot; eight carried a base's odds and ends
-      when have passive-provider-chest >= 6      # the second mall makes them: the ribs' stores for robots
+      when have passive-provider-chest >= 8      # the second mall makes them: the ribs' stores for robots
       paste out/stores.fkp @0,0 ghosts
       paste out/spine_a7.fkp @0,0 ghosts
       paste out/spine_b7.fkp @0,0 ghosts
@@ -318,6 +318,8 @@ paste out/plant.fkp @0,0 ghosts
       works: paste out/uranium.fkp @0,0 ghosts
       when built works and built export and research nuclear-power       # the pumps come out of the third mall
       lake: paste out/nuclear.fkp @0,0 ghosts
+      when built lake and research laser-turret
+      paste out/lasers.fkp @0,0 ghosts     # a ring inside the mines, on the new power: it holds the base when the spider is gone
     ]
     [ # the silo sends up whatever a platform's ghosts lack, starter packs too, and brings packs down to the pad
       when built heavy and built purple and built yellow
@@ -347,10 +349,13 @@ paste out/plant.fkp @0,0 ghosts
       # first the spider: its yard goes up in one trip, then the spider empties its trunk and takes a rocket by itself
       game --file out/cargo_vulcanus.lua hub=swallow trip=own as=own
       game --file out/cargo_vulcanus.lua hub=swallow trip=1
+      game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100,spidertron>0 vulcanus:quiet>36000
+      at +130m                           # some 28 rockets, one silo; the ship leaves with all of its load and the spider
+      paste out/mark0.fkp @0,0 ghosts    # the mast calls it off its rounds
+      at +45m                            # the last of them
       game --file spider.lua requests clear
       game --file spider.lua go 190,172 222,268 222,287
-      game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100,spidertron>0 vulcanus:quiet>36000
-      at +3h                             # some 28 rockets, one silo; the ship leaves with all of its load and the spider
+      at +5m
       game --file lua/launchers.lua off
       at +2m
       game --file spider.lua trash unrequested=yes
@@ -916,9 +921,9 @@ paste out/plant.fkp @0,0 ghosts
   when arrived kit-spider
   cleared: game --file spider.lua list
   # one biter that slips through eats two hundred pieces in half an hour: when anything in the base is hurt, a sweep through all of it
-  on sweep repeat 4m when done cleared and alert damaged >= 2 and made space-platform-starter-pack < 1 do game --file spider.lua go 45,52 -5,-10 30,-30 90,10 200,-15 280,5 235,110 180,215 90,240 100,150 85,104 120,52
+  on sweep repeat 4m when done cleared and alert damaged >= 2 and stands lightning-rod < 1 do game --file spider.lua go 45,52 -5,-10 30,-30 90,10 200,-15 280,5 235,110 180,215 90,240 100,150 85,104 120,52
   # and again and again, till it goes to space, a shorter round where they settle anew
-  on patrol repeat 40m when done cleared and made space-platform-starter-pack < 1 do [
+  on patrol repeat 40m when done cleared and stands lightning-rod < 1 do [
     game --file spider.lua go 240,195 265,212
     at +5s
     when arrived kit-spider
@@ -1017,8 +1022,8 @@ on flown repeat 1m when alert no-research and built blue and research inserter-c
 on wider repeat 1m when alert no-research and research inserter-capacity-bonus-2 do research landfill research-speed-2 solar-energy electric-energy-accumulators flammables physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 stronger-explosives-1 efficiency-module automobilism productivity-module speed-module mining-productivity-1
 on cracked when research advanced-oil-processing and built oil do paste out/oil.fkp @0,0 ghosts       # the recipes heavy oil needs
 on fence when built road and built dig and have roboport >= 4 and have land-mine >= 300 do paste out/guard.fkp @0,0 ghosts      # the last side, round the lake
-on later repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1 worker-robots-storage-1 advanced-material-processing-2 uranium-mining processing-unit nuclear-power low-density-structure stronger-explosives-2 physical-projectile-damage-3 weapon-shooting-speed-3 rocketry physical-projectile-damage-4 weapon-shooting-speed-4 production-science-pack utility-science-pack logistic-robotics rocket-fuel rocket-silo worker-robots-speed-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank
-on rich repeat 1m when alert no-research and made production-science-pack >= 50 and made utility-science-pack >= 50 do research automation-3 effect-transmission worker-robots-storage-2 worker-robots-speed-3 military-4 uranium-ammo physical-projectile-damage-6 weapon-shooting-speed-6
+on later repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1 worker-robots-storage-1 advanced-material-processing-2 uranium-mining processing-unit nuclear-power laser-turret low-density-structure laser-weapons-damage-1 laser-weapons-damage-2 stronger-explosives-2 physical-projectile-damage-3 weapon-shooting-speed-3 rocketry physical-projectile-damage-4 weapon-shooting-speed-4 production-science-pack utility-science-pack logistic-robotics rocket-fuel rocket-silo worker-robots-speed-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank
+on rich repeat 1m when alert no-research and made production-science-pack >= 50 and made utility-science-pack >= 50 do research automation-3 effect-transmission worker-robots-storage-2 worker-robots-speed-3 military-4 uranium-ammo laser-weapons-damage-3 laser-shooting-speed-1 laser-shooting-speed-2 laser-weapons-damage-4 laser-shooting-speed-3 physical-projectile-damage-6 weapon-shooting-speed-6
 on above repeat 1m when alert no-research and built orbit do research space-platform-thruster logistic-system planet-discovery-vulcanus speed-module-2 productivity-module-2 planet-discovery-fulgora planet-discovery-gleba stronger-explosives-4 stronger-explosives-5 stronger-explosives-6
 on metal repeat 1m when alert no-research and research metallurgic-science-pack do research asteroid-reprocessing
 on farmed repeat 1m when alert no-research and research agricultural-science-pack do research carbon-fiber rocket-turret stronger-explosives-7 advanced-asteroid-processing

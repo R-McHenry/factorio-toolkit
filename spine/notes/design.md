@@ -132,11 +132,15 @@ rocket of the item) and on the landing pad. The blocks `# vulcanus {` ... `# vul
 each said again till it takes), which stop when a planet's radar (`marks.fk`) stands beside Nauvis's silo. A silo's maker comes out once the silo stands.
 
 **Defence.** The spider clears every nest near enough to matter, trunk full, home between two sides, then goes round once an hour while it is on
-Nauvis. The mines go up a side at a time, as ports reach it: `guard_west`, `guard_north`, `guard_east`, `guard_copper`, `guard_south`, `guard` (the lake).
+Nauvis, or till the ship to Vulcanus is loaded. The mines go up a side at a time, as ports reach it: `guard_west`, `guard_north`, `guard_east`, `guard_copper`, `guard_south`, `guard` (the lake).
 
 Inside the fence stand the pickets, gun turrets some twenty cells from every port (`make_pickets.py`, `pickets1`..`4` as the ports come), armed by
 `lua/arm.lua` and armed again once an hour if one has shot itself empty. Turrets and magazines come from two slots of the first mall that made labs and
 refineries before (`mall_arms`).
+
+When the lasting power stands, the ring goes up seven cells inside the mines: 83 big poles, some three lasers against each, a stand every 26 cells (`make_lasers.py`, `lasers.fkp`), all one grid.
+Lasers eat no magazines, so nothing has to be carried to them, and the spider may leave. It goes its rounds while no lightning rod stands on Nauvis; the plan sets one beside the silo (`mark0`)
+when the ship is nearly loaded.
 
 **Oil.** Three wells by the starter (`pipes.fk`) start the refineries; six of the southern field (`wells.fk`), under the slots of the robots and the blue circuits, give four times as
 much through their own main at x 225. `make_blues.py` keeps their ground free.
@@ -144,8 +148,8 @@ much through their own main at x 225. `make_blues.py` keeps their ground free.
 **Modules and beacons.** `mods_RIB.fkp` is the rib's own machines again, with their modules as requests: pasted over the standing rib, it changes nothing
 but the slots (`make_modules.py`). `beacons.fkp` stands in ground the labs and the silo have kept free. Both wait on what the mall has in stock.
 
-**Stores.** What robots carry a few of comes from chests: the kiosk's plates, each rib's hand into a chest (`stores.fk`, bounded by what the network
-holds), the row of small makers by the lubricant main (`wares.fk`). Freight and repairs live off these.
+**Stores.** What robots carry a few of comes from chests: the kiosk's plates, steel, green and blue circuits and gears off the second mall's loop (`Off`), each rib's hand into a chest (`stores.fk`, bounded by what the network
+holds), the row of small makers by the lubricant main (`wares.fk`: magazines, lasers, accumulators, combinators). Freight and repairs live off these.
 
 ## Ships
 A hub has 59 slots and 32 cells of edge; both are budgets, written in the ship's make script. A full hub stops every maker on it.

@@ -49,6 +49,12 @@ inst k1/l literal origin 67,268 rot 0
 inst k2 module origin 69,268 rot 0 box 0,0,0,1
 inst k2/c literal origin 69,269 rot 0
 inst k2/l literal origin 69,268 rot 0
+inst k3 module origin 66,272 rot 2 box 0,0,0,1
+inst k3/c literal origin 66,271 rot 2
+inst k3/l literal origin 66,272 rot 2
+inst k4 module origin 67,272 rot 2 box 0,0,0,1
+inst k4/c literal origin 67,271 rot 2
+inst k4/l literal origin 67,272 rot 2
 inst ld module origin 78,274 rot 2 box 0,-1,0,0
 inst ld/c module origin 78,275 rot 2 box 0,0,0,0
 inst ld/c/m literal origin 78,275 rot 2
@@ -294,6 +300,8 @@ e i6/l/in2 fast-inserter 78,268
 e i6/l/out fast-inserter 77,272 circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"steel-chest","type":"item"}}' circuit_enabled=true
 e k1/l/h fast-inserter 67,268 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"steel-plate","type":"item"}}' use_filters=true
 e k2/l/h fast-inserter 69,268 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"processing-unit","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"processing-unit","type":"item"}}' use_filters=true
+e k3/l/h fast-inserter 66,272 S connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"electronic-circuit","type":"item"}}' use_filters=true
+e k4/l/h fast-inserter 67,272 S connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"iron-gear-wheel","type":"item"}}' use_filters=true
 e ld/c/m/m requester-chest 78,275 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"low-density-structure","quality":"normal"}],"index":1}]}'
 e ld/l/h fast-inserter 78,274 S circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"low-density-structure","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"low-density-structure","quality":"normal"}]' use_filters=true
 e loop/l/1 transport-belt 46,267 E

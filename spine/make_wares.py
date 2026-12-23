@@ -12,6 +12,9 @@ WARES = [("lubricant-barrel", {"barrel": 5}, 10),
          ("firearm-magazine", {"iron-plate": 40}, 600),
          ("piercing-rounds-magazine", {"firearm-magazine": 10, "steel-plate": 5, "copper-plate": 10}, 100),
          ("uranium-rounds-magazine", {"piercing-rounds-magazine": 5, "uranium-238": 5}, 300),
+         # the ring round the base (make_lasers.py), two makers of them
+         ("laser-turret", {"steel-plate": 40, "electronic-circuit": 44, "battery": 24}, 30),
+         ("laser-turret", {"steel-plate": 40, "electronic-circuit": 44, "battery": 24}, 60),
          # for the far ship
          ("rocket-turret", {"steel-plate": 40, "iron-gear-wheel": 40, "processing-unit": 8, "carbon-fiber": 40, "rocket-launcher": 8}, 4),
          ("decider-combinator", {"copper-cable": 10, "electronic-circuit": 10}, 2),

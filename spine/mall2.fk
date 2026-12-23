@@ -46,6 +46,9 @@ i5 = Inner<recipe=space-platform-foundation, limit=10, m=$m, hand=$hand> @(61, 2
 # stores for robots: freight for the planets, the ships' steel
 k1 = Off<item=steel-plate, limit=1500> @(67, 268)
 k2 = Off<item=processing-unit, limit=250> @(69, 268)
+# and what the makers that robots feed (wares.fk) ask for besides plates, which the kiosk on the spine keeps
+k3 = Off<item=electronic-circuit, limit=600> @(66, 272, rot 2)
+k4 = Off<item=iron-gear-wheel, limit=100> @(67, 272, rot 2)
 
 i6 = Inner<recipe=steel-chest, limit=3, m=$m, hand=$hand> @(77, 270)
 
