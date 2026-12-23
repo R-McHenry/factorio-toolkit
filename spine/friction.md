@@ -172,3 +172,7 @@ compile is still complete. Expected: a port that may list its cells, or one that
 `mall2.fk` at f644d65: `OntoFour` (four hands along a line that ends at the last hand), placed so that the line's end faces the ring of the loop two cells on. The compile is `complete`; in the game
 the copper side-loads onto the ring past every limit. The net `cu` ends at `cu.feed` for the judge, and `loop` is another net, `limited`. Expected: `leak cu reaches ...`, as for a routed belt.
 What I do: the same line running the other way (`OntoFourE`), its end facing nothing.
+
+## A wire whose far pole is not there is dropped without a word
+A paste joins its poles to `+stands` poles. If one of those is not standing, nor a ghost, the wire is left out, and nothing says so when the other file brings the pole an hour later: `out/packs.fkp` before
+`out/mall2.fkp`, three poles dark. Expected: the paste's line names the wires it could not make, and `compare` counts them as lacking. What I do: `lab/hang.py`, from the plan's branches.

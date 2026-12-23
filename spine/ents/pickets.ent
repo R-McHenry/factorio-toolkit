@@ -11,7 +11,7 @@ pickets1_8: gun-turret -16,32
 pickets1_9: gun-turret -3,64
 pickets1_10: gun-turret 21,71
 pickets1_11: gun-turret 29,119
-pickets1_12: gun-turret 56,88
+pickets1_12: gun-turret 56,90
 pickets1_13: gun-turret 55,123
 pickets1_14: gun-turret 22,177
 pickets1_15: gun-turret 64,177
@@ -44,7 +44,7 @@ pickets1_41: gun-turret 249,1
 pickets1_42: gun-turret 246,-72
 pickets1_43: gun-turret 286,-72
 pickets1_44: gun-turret 286,-32
-pickets2_45: gun-turret 134,211
+pickets2_45: gun-turret 134,204
 pickets2_46: gun-turret 164,220
 pickets2_47: gun-turret 168,254
 pickets2_48: gun-turret 189,233

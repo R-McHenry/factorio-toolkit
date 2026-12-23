@@ -30,4 +30,4 @@ if __name__ == "__main__":
               f"inserter {a},{y + 1} {d[s < 0]}" + keep(recipe, n), f"passive-provider-chest {b},{y + 1}"]
         L += [f"medium-electric-pole {a},{y}"]
     ent("wares", L)
-    district("wares", box=(200, 216, 213, 245))
+    district("wares", box=(200, 216, 213, 245), loose=["corner"])

@@ -31,24 +31,18 @@ cover stands
 w 0 copper +power/p0 +power/p1
 w 0 copper +power/p1 +power/p4
 w 0 copper +power/p2 +power/p3
+w 0 copper +power/p2 +power/p5
 w 0 copper +power/p3 +stands/p86_250
-w 0 copper +power/p4 +stands/p82_276
-w 0 copper +power/p5 +power/p6
-w 0 copper +power/p5 +stands/p81_227
-w 0 copper +power/p6 +stands/p95_228
-w 0 copper +power/p7 +stands/p76_248
-w 0 copper +power/p7 +stands/p76_262
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p6 +power/p7
+w 0 copper +power/p6 +stands/p81_227
+w 0 copper +power/p7 +stands/p95_228
 w 0 copper +stands/p76_248 +stands/p77_244
 w 0 copper +stands/p76_248 +stands/p83_249
-w 0 copper +stands/p76_262 +stands/p77_268
 w 0 copper +stands/p77_244 +stands/p79_242
-w 0 copper +stands/p77_268 +stands/p82_271
 w 0 copper +stands/p79_242 +stands/p80_238
-w 0 copper +stands/p79_246 +stands/p86_250
 w 0 copper +stands/p80_238 +stands/p87_236
 w 0 copper +stands/p81_227 +stands/p84_227
-w 0 copper +stands/p82_271 +stands/p82_276
-w 0 copper +stands/p82_271 +stands/p83_264
 w 0 copper +stands/p83_249 +stands/p86_250
 w 0 copper +stands/p87_236 +stands/p95_237
 w 0 copper +stands/p94_228 +stands/p95_228
@@ -64,22 +58,16 @@ e +power/p0 medium-electric-pole 94,288 power=0
 e +power/p1 medium-electric-pole 95,281 power=0
 e +power/p2 medium-electric-pole 95,257 power=0
 e +power/p3 medium-electric-pole 91,249 power=0
-e +power/p4 medium-electric-pole 90,280 power=0
-e +power/p5 medium-electric-pole 82,223 power=0
-e +power/p6 medium-electric-pole 90,221 power=0
-e +power/p7 medium-electric-pole 71,255 power=0
+e +power/p4 medium-electric-pole 95,272 power=0
+e +power/p5 medium-electric-pole 95,263 power=0
+e +power/p6 medium-electric-pole 82,223 power=0
+e +power/p7 medium-electric-pole 90,221 power=0
 e +stands/p76_248 medium-electric-pole 76,248
-e +stands/p76_262 medium-electric-pole 76,262
 e +stands/p77_244 medium-electric-pole 77,244
-e +stands/p77_268 medium-electric-pole 77,268
 e +stands/p79_242 medium-electric-pole 79,242
-e +stands/p79_246 medium-electric-pole 79,246
 e +stands/p80_238 medium-electric-pole 80,238
 e +stands/p81_227 small-electric-pole 81,227
-e +stands/p82_271 medium-electric-pole 82,271
-e +stands/p82_276 medium-electric-pole 82,276
 e +stands/p83_249 medium-electric-pole 83,249
-e +stands/p83_264 medium-electric-pole 83,264
 e +stands/p84_227 small-electric-pole 84,227
 e +stands/p86_250 medium-electric-pole 86,250
 e +stands/p87_236 medium-electric-pole 87,236

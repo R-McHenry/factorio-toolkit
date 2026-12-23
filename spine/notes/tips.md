@@ -222,3 +222,5 @@
   plate of copper while the bus lay full. Hands outside the ring fill the inner lane, hands inside it the outer one; keep each at three quarters or less, and an item's limit is also all of it that a lap brings.
 - Play what comes next before the run gets there: the run's own save on a bench, the next hours built free, the clock let go. The second mall's silo, its floors and its reactors were all starving, and that
   cost an evening on the bench instead of a day of the run.
+- Hang each rib's poles on what its own branch has built. A wire to a pole that is not there yet is not made later, it is simply not made: a port of the west fence stood dark for four hours, and the third
+  mall would have stood dark for good, each because another branch came second that time. `lab/hang.py` counts only the wires that no race can lose.

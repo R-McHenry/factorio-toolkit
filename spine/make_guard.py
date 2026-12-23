@@ -30,6 +30,6 @@ for (x0, y0), (x1, y1) in ROWS:
 ent("guard", [f"roboport {x},{y}" for x, y in PORTS] + [f"land-mine {x},{y}" for x, y in mines])
 print(len(mines), "mines")
 if __name__ == "__main__":
-    d, lay = district("guard", box=(-100, -190, 590, 340), joins=(-60, -10, 105, 130), later={
+    d, lay = district("guard", box=(-100, -190, 590, 340), joins=(-60, -10, 105, 130), loose=["fe4", "circuits_more"], later={
         "guard_west": (-100, -31, 93, 143), "guard_copper": (380, -190, 590, 0), "guard_north": (94, -110, 330, 10),
         "guard_east": (230, 140, 240, 231), "guard_inner": (-100, 144, 240, 297), "guard_south": (0, 233, 280, 340)})

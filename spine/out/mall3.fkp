@@ -201,9 +201,19 @@ w 0 copper +power/p8 +power/p20
 w 0 copper +power/p9 +power/p15
 w 0 copper +power/p10 +power/p15
 w 0 copper +power/p11 +power/p16
+w 0 copper +power/p12 +power/p22
 w 0 copper +power/p16 +power/p21
-w 0 copper +power/p21 +power/p22
-w 0 copper +power/p22 +stands/p94_288
+w 0 copper +power/p22 +stands/p51_280
+w 0 copper +stands/p50_272 +stands/p51_280
+w 0 copper +stands/p50_272 +stands/p57_272
+w 0 copper +stands/p57_272 +stands/p59_278
+w 0 copper +stands/p59_278 +stands/p63_280
+w 0 copper +stands/p63_280 +stands/p67_278
+w 0 copper +stands/p64_271 +stands/p68_272
+w 0 copper +stands/p67_278 +stands/p68_272
+w 0 copper +stands/p68_272 +stands/p75_275
+w 0 copper +stands/p75_275 +stands/p82_276
+w 0 copper +stands/p82_276 +stands/p83_274
 w counts red br/l/h cu/l/h
 w counts red br/l/h sn/l/h
 w counts red co/l/h fi/l/h
@@ -247,8 +257,18 @@ e +power/p18 medium-electric-pole 63,308 power=0
 e +power/p19 medium-electric-pole 74,305 power=0
 e +power/p20 medium-electric-pole 82,312 power=0
 e +power/p21 medium-electric-pole 82,298 power=0
-e +power/p22 medium-electric-pole 88,294 power=0
-e +stands/p94_288 medium-electric-pole 94,288
+e +power/p22 medium-electric-pole 54,287 power=0
+e +stands/p50_272 medium-electric-pole 50,272
+e +stands/p51_280 medium-electric-pole 51,280
+e +stands/p57_272 medium-electric-pole 57,272
+e +stands/p59_278 medium-electric-pole 59,278
+e +stands/p63_280 medium-electric-pole 63,280
+e +stands/p64_271 medium-electric-pole 64,271
+e +stands/p67_278 medium-electric-pole 67,278
+e +stands/p68_272 medium-electric-pole 68,272
+e +stands/p75_275 medium-electric-pole 75,275
+e +stands/p82_276 medium-electric-pole 82,276
+e +stands/p83_274 medium-electric-pole 83,274
 e br/b/b transport-belt 86,308 W
 e br/l/h fast-inserter 85,308 E circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"stone-brick","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"stone-brick","quality":"normal"}]' use_filters=true
 e co/c/m/m requester-chest 74,311 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"concrete","quality":"normal"}],"index":1}]}'

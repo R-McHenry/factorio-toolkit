@@ -87,8 +87,8 @@ def files(name):
 
 class Stands:
     """The layouts compiled before `name`: the cells they take, their poles and the copper between them.
-    With `lasting`, the poles of the scaffolding are not among them (its cells still are)."""
-    def __init__(self, before, lasting=False):
+    With `lasting`, the poles of the scaffolding are not among them (its cells still are); nor are those of `loose`, which another branch of the plan pastes."""
+    def __init__(self, before, lasting=False, loose=()):
         self.cells, self.poles, self.wires, self.ports, self.under = set(), {}, set(), {}, set()
         brief = set()
         for n, f in ((n, f) for n in before for f in files(n)):
@@ -111,6 +111,11 @@ class Stands:
                     self.wires.add(frozenset((at[w.a], at[w.b])))
         if lasting:
             self.poles = {p: n for p, n in self.poles.items() if p not in brief}
+        for n, f in ((n, f) for n in loose for f in files(n)):
+            l = read_layout(f)
+            for k, e in l.entities.items():
+                if is_pole(e) and not k.startswith("+stands"):
+                    self.poles.pop(tuple(l.xy(e)), None)
 
     def near(self, lay, box, reach=REACH + 1):
         x0, y0, x1, y1 = box
@@ -146,17 +151,18 @@ def ports_of(fk):
 
 
 def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=(), research=None, edit=None,
-             quiet=False, options=None, targets=None, gone=(), before=None, planet=None, joins=None, hold=(), later=None, over=(), but=()):
+             quiet=False, options=None, targets=None, gone=(), before=None, planet=None, joins=None, hold=(), later=None, over=(), but=(), loose=()):
     """Compile NAME.fk (or `src`) into out/NAME.fkp and say what came of it. `joins`: the box whose standing poles it
     carries and joins, when that is less than its own. `edit(design, layout)` may return a
-    changed (design, layout) between the route and the wires. `hold`: pieces (by the start of their key) left out of the
+    changed (design, layout) between the route and the wires. `loose`: districts whose poles may not stand yet when this one is pasted, so it does not hang on them (`lab/hang.py`
+    tells). `hold`: pieces (by the start of their key) left out of the
     file because the base has no more of them yet; `make_stores.py` gathers them into out/stores.fkp.
     `over`: cells the plan clears before it pastes this. `but`: findings (by code) that the make script answers for, saying why. `later`: {file: pieces} that go into out/FILE.fkp instead, by the start of their keys or by the box they lie in. `gone`: earlier districts (scaffolding) that no
     longer stand when this one is pasted. `planet`: its ground is ground-PLANET.txt and only `before` stands there."""
     force(research=research or HANDS)
     HARD = hard(planet) if planet else globals()["HARD"]
     before = list(before or ()) if planet else ["kit"] + list(before) if before is not None else ["kit"] + (order()[:order().index(name)] if name in order() else order())
-    stands = Stands([b for b in before if b not in gone], lasting=name not in SCAFFOLD)
+    stands = Stands([b for b in before if b not in gone], lasting=name not in SCAFFOLD, loose=loose)
     d = elaborate(os.path.join(HERE, src or name + ".fk"), params)
     say = [f for f in d.findings if not f.warning and not (f.code == "sushi-end" and "no end of" in f.msg)]       # a ring that is counted has no end
     t = asks(d)
@@ -205,6 +211,8 @@ def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=()
     lone = islands(read_layout(os.path.join(OUT, name + ".fkp")))
     if lone:
         print(f"  ISLAND: poles joined to nothing that stands: {lone[:6]}")
+    if loose and not any(k.startswith("+stands") for k in lay.entities):
+        print("  ISLAND: no pole that is sure to stand is in reach: give `joins` a wider box")
     v = j.verdict
     say = [f for f in say if f.code not in but]
     print(f"{name}: {'complete' if v.complete and not say else 'SHORT ' + str(v)} {w.entities} entities in {box}")

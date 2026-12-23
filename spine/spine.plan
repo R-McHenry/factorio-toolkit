@@ -319,13 +319,13 @@ paste out/plant.fkp @0,0 ghosts
       works: paste out/uranium.fkp @0,0 ghosts
       when built works and built export and research nuclear-power       # the pumps come out of the third mall
       lake: paste out/nuclear.fkp @0,0 ghosts
-      when built lake and research laser-turret
+      when built lake and built wide and built beyond and research laser-turret      # it hangs on the far fields' lines
       ring: paste out/lasers.fkp @0,0 ghosts     # a ring inside the mines, on the new power: it holds the base when the spider is gone
       when built ring
-      paste out/nuclear2.fkp @0,0 ghosts   # the other half of it
+      paste out/nuclear_b.fkp @0,0 ghosts   # the other half of it
     ]
     [ # the silo sends up whatever a platform's ghosts lack, starter packs too, and brings packs down to the pad
-      when built heavy and built purple and built yellow
+      when built heavy and built purple and built yellow and built nook
       yard: paste out/silo.fkp @0,0 ghosts
       paste out/floors.fkp @0,0 ghosts            # platform floor by the thousand, off the steelworks and the third copper column
       when built yard
