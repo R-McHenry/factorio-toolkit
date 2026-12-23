@@ -288,3 +288,5 @@
 - On Gleba a belt that stands full makes everything old. A thousand fruits lay on the way, nineteen minutes of them, and what was made of them was born a third as fresh as it could be: nutrients that lived a minute,
   packs worth a third. The tower's own first tile counts the whole line and stops its hand at two hundred and fifty; a tree keeps its fruit fresh as long as one likes.
 - A pack that spoils is worth what is left of it, so count minutes from tree to lab, not packs. The ship that carries them goes straight there and back, and asks for the rounds of two legs, not of three.
+- A ship that stands is not pasted over. The paste lays floor under the edge of what it holds, floor laid round a collector jams its arms for good, and a ship with no chunks has no carbon, no oxidizer, and two hours
+  later no rounds: it hangs in orbit and is eaten. A change to a flying ship is a part swapped, or the next ship.

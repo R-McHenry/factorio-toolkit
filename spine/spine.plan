@@ -392,7 +392,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_vulcanus.lua hub=swallow trip=own as=own
       game --file out/cargo_vulcanus.lua hub=swallow trip=1
       game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100,spidertron>0 vulcanus:quiet>36000
-      at +130m                           # some 28 rockets, one silo; the ship leaves with all of its load and the spider
+      when built ring                    # the lasers hold the base from here on; the ship leaves with all of its load, some 28 rockets, and the spider
       paste out/mark0.fkp @0,0 ghosts    # the mast calls it off its rounds
       at +45m                            # the last of them
       game --file spider.lua requests clear
@@ -492,7 +492,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:spidertron>0 fulgora:quiet>36000
       game --file spider.lua go -2,-32
       game --file spider.lua trash unrequested=yes
-      at +2h                             # the silo's margin
+      at +1h                             # for the silo's first rocket
       game --file spider.lua trash unrequested=no
       foldf: game --file spider.lua board x=0 y=-42
       at +5m
@@ -542,7 +542,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 fulgora:spidertron>0 gleba:quiet>36000
       game --file spider.lua go -5,-3
       game --file spider.lua trash unrequested=yes
-      at +2h
+      at +1h
       game --file spider.lua trash unrequested=no
       foldg: game --file spider.lua board x=6 y=-10
       at +5m
@@ -1160,4 +1160,4 @@ on upa repeat 10m when done folda and stands radar < 5 do game --file spider.lua
 on downa repeat 10m when done latea and stands radar < 5 do game --file spider.lua drop platform=albatross x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=253 rocket-fuel=40
 on landa repeat 1m when done latea and stands radar < 5 do game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=kit-spider
 # aquilo }
-end 90h
+end 200h
