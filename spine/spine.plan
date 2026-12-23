@@ -732,6 +732,9 @@ paste out/plant.fkp @0,0 ghosts
   carry construction-robot 14 in @97,100 --name roboport      # its own builders, thrown out to ride light, work for the base from now on
   game --file spider.lua requests rocket=300:300
   at +3m                                                # nineteen carriers
+  game --file spider.lua go 150,205 70,225 60,190 62,160 100,215 190,172      # through its own ribs first: whoever got in before the mines is still eating
+  at +5s
+  when arrived kit-spider
   game --file spider.lua go 240,195 265,212             # beside the oil rib, where they settle first
   at +5s
   when arrived kit-spider
@@ -912,10 +915,15 @@ paste out/plant.fkp @0,0 ghosts
   ]
 ]
 on keep repeat 5m when alert no-research and built copper do research logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe
-on green repeat 1m when alert no-research and built science do research repair-pack automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2 research-speed-1 concrete landfill research-speed-2 railway solar-energy electric-energy-accumulators flammables bulk-inserter physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 stronger-explosives-1 efficiency-module automobilism
-on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit bulk-inserter inserter-capacity-bonus-1 inserter-capacity-bonus-2 chemical-science-pack military-2 military-science-pack explosives battery concrete modules productivity-module speed-module railway mining-productivity-1
+# research: a line a stage, seven at a time, and when the queue runs dry the uppermost line that has something left fills it first. Mines before anything that
+# only makes the base faster: with the inserter bonus ahead of them they came at five hours and ten minutes, and the raid had come at five
+on armed repeat 1m when alert no-research and built guard do research military-science-pack explosives land-mine rocketry
+on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives
+on green repeat 1m when alert no-research and built science do research repair-pack automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2 research-speed-1
+on hands repeat 1m when alert no-research and research land-mine do research bulk-inserter inserter-capacity-bonus-1 inserter-capacity-bonus-2 battery concrete modules railway      # two items a swing: every rib is compiled for that
+on flown repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics
+on wider repeat 1m when alert no-research and research inserter-capacity-bonus-2 do research landfill research-speed-2 solar-energy electric-energy-accumulators flammables physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 stronger-explosives-1 efficiency-module automobilism productivity-module speed-module mining-productivity-1
 on cracked when research advanced-oil-processing and built oil do paste out/oil.fkp @0,0 ghosts       # the recipes heavy oil needs
-on armed repeat 1m when alert no-research and built guard do research military-science-pack rocketry advanced-oil-processing lubricant land-mine electric-engine robotics
 on fence when built lake and built dig and have roboport >= 4 and have land-mine >= 300 do paste out/guard.fkp @0,0 ghosts      # the last side, round the lake
 on later repeat 1m when alert no-research and built blue do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1 worker-robots-storage-1 advanced-material-processing-2 processing-unit low-density-structure stronger-explosives-2 physical-projectile-damage-3 weapon-shooting-speed-3 rocketry physical-projectile-damage-4 weapon-shooting-speed-4 uranium-mining nuclear-power production-science-pack utility-science-pack logistic-robotics rocket-fuel rocket-silo worker-robots-speed-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank
 on rich repeat 1m when alert no-research and built purple and built yellow do research automation-3 effect-transmission worker-robots-storage-2 worker-robots-speed-3 military-4 uranium-ammo physical-projectile-damage-6 weapon-shooting-speed-6
