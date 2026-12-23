@@ -4,8 +4,9 @@ layout wants, and none within twenty of another. lua/arm.lua orders their magazi
 from base import *
 from make_lantern import ent
 from make_all import ORDER
+# A stage is one part of the country: a paste is refused whole when any chunk in its box has never been seen, and one from the ribs to the far copper took in twenty-one such.
 # the first go up with the starter, out of its own armoury: round the plant, whose reactor takes everything near with it, and round the first patches
-STAGES = {"pickets0": ["chain"], "pickets1": ["bank", "mall", "ports", "guard", "iron2", "military"], "pickets2": ["robots", "blues", "wells", "corner", "copper2", "iron3"],
+STAGES = {"pickets0": ["chain"], "pickets1": ["bank", "mall", "ports", "guard", "iron2", "military"], "pickets2": ["robots", "blues", "wells", "corner"], "pickets5": ["copper2", "iron3"],
           "pickets3": ["purple", "yellow", "mall2", "stores", "silo", "mall3"], "pickets4": ["road", "uranium", "nuclear"]}
 REACH, APART, NEAR = 20, 20, 13
 

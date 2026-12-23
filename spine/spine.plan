@@ -304,6 +304,7 @@ paste out/plant.fkp @0,0 ghosts
       when built nook and have land-mine >= 200
       paste out/guard_south.fkp @0,0 ghosts
       inner2: paste out/pickets2.fkp @0,0 ghosts
+      inner5: paste out/pickets5.fkp @0,0 ghosts
       when built road
       inner4: paste out/pickets4.fkp @0,0 ghosts
       when built heavy
