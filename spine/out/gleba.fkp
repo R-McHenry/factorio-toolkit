@@ -298,7 +298,7 @@ e ring/l/50 fast-transport-belt -79,-290
 e ring/l/51 fast-transport-belt -79,-291
 e ring/l/52 fast-transport-belt -79,-292
 e ring/l/53 fast-transport-belt -79,-293
-e rot/m/m requester-chest -59,-306 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"spoilage","quality":"normal"}],"index":1}]}'
+e rot/m/m requester-chest -59,-306 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"spoilage","quality":"normal"}],"index":1}]}'
 e seeds1/l/h inserter -59,-295 S circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"yumako-seed","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"yumako-seed","quality":"normal"}]' use_filters=true
 e seeds2/l/h inserter -58,-295 S circuit_condition='{"comparator":">","constant":8,"first_signal":{"name":"jellynut-seed","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"jellynut-seed","quality":"normal"}]' use_filters=true
 e seeds/m/m passive-provider-chest -81,-291

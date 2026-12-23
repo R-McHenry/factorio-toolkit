@@ -125,7 +125,7 @@ fibre = Buffer<entity=passive-provider-chest> @(-81, -293)
 tins = Buffer<entity=passive-provider-chest> @(-68, -286)
 
 # rubbish in stock beyond what the works may want to start again on goes into the fire too
-rot = Requester<item=spoilage, count=200> @(-59, -306)
+rot = Requester<item=spoilage, count=50> @(-59, -306)
 
 port yumako: in yumako @(-81, -300, w)
 port jellynut: in jellynut @(-55, -300, e)

@@ -43,7 +43,7 @@ def line(name, keep):
 
     def edit(d, lay):
         return d, stood(lay, poles(way(lay, (X - 3, Y)), SITE | plots | keep | cells(lay), ports=ports))
-    d, lay = district(name, box=(min(xs) - 25, min(ys) - 25, max(xs) + 25, max(ys) + 25), planet="gleba", before=["gleba_yard"], edit=edit, keep=keep | plots,
+    d, lay = district(name, box=(min(xs) - 25, min(ys) - 25, max(xs) + 25, max(ys) + 25), planet="gleba", before=["gleba_yard"], edit=edit, keep=keep | plots, later={name + "_tower": ["f/l/t"]},      # what picks goes in last: it takes the wild trees at once, for seeds, and fruit rots in an hour
                       options=dict(work=3_000_000, obstacles=Obstacles(no_underground=frozenset(SITES["gleba", "wet"]))))
     part(name + "_ports", d, lay, [f"p{i + 1}" for i in range(len(ports))], nets=[])       # first the ports and the poles: their robots lay the ground
     SITES["gleba"] = SITE

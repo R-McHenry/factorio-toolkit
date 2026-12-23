@@ -1,0 +1,18 @@
+fkp 3 gleba_yumako
+inst f module origin -166,-432 rot 0 box -3,-1,1,1
+inst f/l literal origin -166,-432 rot 0
+inst f/s module origin -169,-431 rot 0 box 0,0,0,0
+inst f/s/m literal origin -169,-431 rot 0
+inst p1 module origin -182,-425 rot 0 box -2,-2,1,1
+inst p1/p literal origin -182,-425 rot 0
+inst p2 module origin -169,-390 rot 0 box -2,-2,1,1
+inst p2/p literal origin -169,-390 rot 0
+inst p3 module origin -151,-342 rot 0 box -2,-2,1,1
+inst p3/p literal origin -151,-342 rot 0
+inst p4 module origin -111,-294 rot 0 box -2,-2,1,1
+inst p4/p literal origin -111,-294 rot 0
+net a
+cover power
+cover stands
+e f/l/t agricultural-tower -166,-432
+e f/l/take fast-inserter -168,-432 E

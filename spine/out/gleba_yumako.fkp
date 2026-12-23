@@ -63,8 +63,6 @@ e +stands/p-102_-278 medium-electric-pole -102,-278
 e +stands/p-107_-276 medium-electric-pole -107,-276
 e f/l/b fast-transport-belt -169,-432 W
 e f/l/give inserter -168,-431 W
-e f/l/t agricultural-tower -166,-432
-e f/l/take fast-inserter -168,-432 E
 e f/s/m/m requester-chest -169,-431 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"yumako-seed","quality":"normal"}],"index":1}]}'
 e p1/p/m roboport -182,-425
 e p2/p/m roboport -169,-390
