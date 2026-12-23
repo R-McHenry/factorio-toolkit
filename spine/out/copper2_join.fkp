@@ -1,4 +1,6 @@
 fkp 3 copper2
+inst bal module origin 499,-146 rot 3 box 0,0,3,14
+inst bal/c literal origin 499,-146 rot 3
 inst j1 module origin 129,37 rot 0 box 0,0,1,0
 inst j1/s literal origin 129,37 rot 0
 inst j2 module origin 117,37 rot 0 box 0,0,1,0
@@ -266,9 +268,11 @@ inst r4/5/s1 module origin 523,-158 rot 2 box -1,-1,1,1
 inst r4/5/s1/m literal origin 523,-158 rot 2
 inst r4/5/s2 module origin 520,-158 rot 2 box -1,-1,1,1
 inst r4/5/s2/m literal origin 520,-158 rot 2
-net a
-net b
-net c
+net a1
+net a2
+net a3
+net a4
+net bal/bal
 net r1/0/a
 net r1/1/a
 net r1/2/a
@@ -313,6 +317,9 @@ net r4/mate0.1
 net r4/mate0.2
 net r4/mate0.3
 net r4/mate0.4
+net z1
+net z2
+net z3
 cover power
 cover stands
 e j1/s/1 splitter 129,37 S

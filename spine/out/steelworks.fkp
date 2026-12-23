@@ -1718,7 +1718,7 @@ w 0 copper +power/p131 +power/p132
 w 0 copper +power/p132 +power/p133
 w 0 copper +power/p133 +power/p134
 w 0 copper +power/p134 +power/p135
-w 0 copper +power/p135 +stands/p143_32
+w 0 copper +power/p135 +stands/p142_32
 w 0 copper +power/p136 +stands/p171_64
 e +power/p0 medium-electric-pole 192,71 power=0
 e +power/p1 medium-electric-pole 203,71 power=0
@@ -1851,13 +1851,13 @@ e +power/p127 medium-electric-pole 199,25 power=0
 e +power/p128 medium-electric-pole 192,25 power=0
 e +power/p129 medium-electric-pole 185,24 power=0
 e +power/p130 medium-electric-pole 178,24 power=0
-e +power/p131 medium-electric-pole 172,25 power=0
-e +power/p132 medium-electric-pole 165,25 power=0
-e +power/p133 medium-electric-pole 158,25 power=0
-e +power/p134 medium-electric-pole 151,25 power=0
-e +power/p135 medium-electric-pole 144,25 power=0
+e +power/p131 medium-electric-pole 171,25 power=0
+e +power/p132 medium-electric-pole 164,25 power=0
+e +power/p133 medium-electric-pole 157,25 power=0
+e +power/p134 medium-electric-pole 150,23 power=0
+e +power/p135 medium-electric-pole 143,25 power=0
 e +power/p136 medium-electric-pole 177,65 power=0
-e +stands/p143_32 medium-electric-pole 143,32
+e +stands/p142_32 medium-electric-pole 142,32
 e +stands/p171_64 medium-electric-pole 171,64
 e +stands/p231_31 big-electric-pole 231,31
 e f1/h/b/1 underground-belt 178,40 S ug=in

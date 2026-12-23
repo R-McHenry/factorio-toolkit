@@ -1,7 +1,7 @@
-# The far copper patch in the east: four rows of drills. Two rows fill the second column's belt; the other two have a belt each, one to the first
-# column and one to the third (cu3.fk), and room on it for what modules or research add. At the ore trunk the first two join the column's own ore at a splitter. The roboports carry the network out to it, and mines stand round the field.
+# The far copper patch in the east: four rows of drills through one balancer to three belts, one for each copper column. At the ore trunk the first two join
+# the column's own ore at a splitter. The roboports carry the network out to it, and mines stand round the field.
 import OreCell from "field.fk"
-import Join from "joins.fk"
+import Rory4, Join from "joins.fk"
 import Port from "mall.fk"
 r1 = Stack<cell=OreCell, item=copper-ore, n=6> @(559, -135, rot 2)
 r2 = Stack<cell=OreCell, item=copper-ore, n=6> @(559, -142, rot 2)
@@ -18,10 +18,15 @@ p6 = Port @(398, -125)
 p7 = Port @(446, -125)
 p8 = Port @(494, -125)
 p9 = Port @(533, -125)
-port on1: out copper-ore @(130, 36, s) rate=7.5/s
-port on2: out copper-ore @(118, 36, s) rate=15/s
-port on3: out copper-ore @(165, 37, s) rate=7.5/s
-net a: r1[-1].o rate=7.5/s, r2[-1].o rate=7.5/s -> on2        # two rows fill a belt, a lane each
-net b: r3[-1].o -> on1
-net c: r4[-1].o -> on3
+port on1: out copper-ore @(130, 36, s) rate=8/s
+port on2: out copper-ore @(118, 36, s) rate=8/s
+port on3: out copper-ore @(165, 37, s) rate=8/s
+bal = Rory4<item=copper-ore> @(499, -146, rot 3)       # the rows are not worth the same: the northern one gives out at thirty hours, and the third column stood on it alone
+net a1: r1[-1].o -> bal.i0
+net a2: r2[-1].o -> bal.i1
+net a3: r3[-1].o -> bal.i2
+net a4: r4[-1].o -> bal.i3
+net z1: bal.o0 -> on2
+net z2: bal.o1 -> on1
+net z3: bal.o2, bal.o3 -> on3        # structures, floors and the second half of the red circuits; what it leaves goes to the others
 mines = Literal<file="ents/copper2_mines.ent"> @(0, 0)

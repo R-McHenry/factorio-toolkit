@@ -130,7 +130,7 @@ paste out/plant.fkp @0,0 ghosts
   used: paste out/spent.fkp @0,0 ghosts
   at +4m                                 # the plant's fuel goes into its chest before the store it lies in is taken out
   when built used
-  west1: decon -5,-2,2,-1
+  west1: decon -7,-5,6,-1               # the red packs' hub, and the armoury on it
   west2: decon -9,8,-4,12
   west3: decon -10,17,-2,26
   west4: decon 2,8,4,9
@@ -298,8 +298,7 @@ paste out/plant.fkp @0,0 ghosts
       yellow: paste out/yellow_in.fkp @0,0 ghosts
       paste out/stone2.fkp @0,0 ghosts    # rails eat stone: the rest of the patch before the first drills stand on bare ground
     ]
-    [ # more pickets as the ports come, and three times an hour magazines for one that runs low
-      on rearm repeat 20m when done inner1 and have firearm-magazine >= 100 do game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
+    [ # more pickets as the ports come
       when built blues                    # the silo's port ahead of its yard: the fence stood open in the south-east, and that is where they came in
       nook: paste out/corner.fkp @0,0 ghosts
       when built nook and have land-mine >= 200
@@ -1051,16 +1050,26 @@ paste out/plant.fkp @0,0 ghosts
     game --file spider.lua go 200,60 120,52
   ]
 ]
-on keep repeat 5m when alert no-research and built copper do research logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe
+on keep repeat 5m when alert no-research and built copper do research gun-turret logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe
 # research: a line a stage, seven at a time, and when the queue runs dry the uppermost line that has something left fills it first. Mines before anything that
 # only makes the base faster: with the inserter bonus ahead of them they came at five hours and ten minutes, and the raid had come at five
-on armed repeat 1m when alert no-research and built guard do research gun-turret military-science-pack explosives land-mine rocketry
+on armed repeat 1m when alert no-research and built guard do research military-science-pack explosives land-mine rocketry
 on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives
 on green repeat 1m when alert no-research and built science do research repair-pack automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2 research-speed-1
 on hands repeat 1m when alert no-research and research land-mine do research bulk-inserter inserter-capacity-bonus-1 inserter-capacity-bonus-2 battery concrete modules railway      # two items a swing: every rib is compiled for that
 on flown repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics
 on wider repeat 1m when alert no-research and research inserter-capacity-bonus-2 do research landfill research-speed-2 solar-energy electric-energy-accumulators flammables physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 stronger-explosives-1 efficiency-module automobilism productivity-module speed-module mining-productivity-1
 on cracked when research advanced-oil-processing and built oil do paste out/oil.fkp @0,0 ghosts       # the recipes heavy oil needs
+# the first guns, out of the starter's own armoury (ten red packs of research): round the plant and the first patches, before the cloud has found a nest.
+# Without them the first raid went straight to the reactor, at five and a half hours, and everything within thirty cells went up with it
+on armoury when built fe1 and research gun-turret do guns0: paste out/armoury.fkp @0,0 ghosts
+on shield when done armoury and have gun-turret >= 10 and have firearm-magazine >= 200 do [
+  shield0: paste out/pickets0.fkp @0,0 ghosts
+  game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
+  when built shield0
+  game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
+]
+on rearm repeat 20m when done shield and have firearm-magazine >= 100 do game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20      # for one that runs low
 on fence when built road and built dig and have roboport >= 4 and have land-mine >= 300 do paste out/guard.fkp @0,0 ghosts      # the last side, round the lake
 on later repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1 worker-robots-storage-1 advanced-material-processing-2 uranium-mining processing-unit nuclear-power laser-turret low-density-structure laser-weapons-damage-1 laser-weapons-damage-2 stronger-explosives-2 physical-projectile-damage-3 weapon-shooting-speed-3 rocketry physical-projectile-damage-4 weapon-shooting-speed-4 production-science-pack utility-science-pack logistic-robotics rocket-fuel rocket-silo worker-robots-speed-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank
 on rich repeat 1m when alert no-research and made production-science-pack >= 50 and made utility-science-pack >= 50 do research military-4 uranium-ammo effect-transmission automation-3 worker-robots-storage-2 worker-robots-speed-3

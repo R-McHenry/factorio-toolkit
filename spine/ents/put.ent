@@ -1,0 +1,3 @@
+# off a belt's last tile into what stands beyond
+b: transport-belt 0,0 S
+h: inserter 0,1 N

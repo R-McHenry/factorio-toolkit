@@ -4,7 +4,8 @@ layout wants, and none within twenty of another. lua/arm.lua orders their magazi
 from base import *
 from make_lantern import ent
 from make_all import ORDER
-STAGES = {"pickets1": ["chain", "bank", "mall", "ports", "guard", "iron2", "military"], "pickets2": ["robots", "blues", "wells", "corner", "copper2", "iron3"],
+# the first go up with the starter, out of its own armoury: round the plant, whose reactor takes everything near with it, and round the first patches
+STAGES = {"pickets0": ["chain"], "pickets1": ["bank", "mall", "ports", "guard", "iron2", "military"], "pickets2": ["robots", "blues", "wells", "corner", "copper2", "iron3"],
           "pickets3": ["purple", "yellow", "mall2", "stores", "silo", "mall3"], "pickets4": ["road", "uranium", "nuclear"]}
 REACH, APART, NEAR = 20, 20, 13
 
@@ -20,22 +21,22 @@ for stage, names in STAGES.items():
         for e in lay.entities.values():
             if e.name == "roboport":
                 ports.setdefault(tuple(lay.xy(e)), stage)
+PLANT = [(-22, -26), (-22, -12), (-20, 6), (0, -14), (-2, -32)]
 if __name__ == "__main__":
     turrets, by = [], {}
-    for stage in STAGES:
-        for px, py in sorted(p for p, s in ports.items() if s == stage):
-            for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
-                cx, cy = px + sx * REACH, py + sy * REACH
-                if any(max(abs(cx - x), abs(cy - y)) < APART for x, y in turrets):
-                    continue
-                free = [(max(abs(x - cx), abs(y - cy)), x, y) for x in range(cx - NEAR, cx + NEAR + 1) for y in range(cy - NEAR, cy + NEAR + 1)
-                        if not rect(x - 2, y - 2, x + 1, y + 1) & bad]                # its four cells and one round them, so that nothing is walled in
-                if free:
-                    _, x, y = min(free)
-                    turrets.append((x, y))
-                    by[x, y] = stage
-                else:
-                    print("  no ground for one at", (cx, cy))
+    spots = [("pickets0", x, y, 10) for x, y in PLANT] + [(stage, px + sx * REACH, py + sy * REACH, APART) for stage in STAGES for px, py in sorted(p for p, s in ports.items() if s == stage)
+                                                          for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1))]
+    for stage, cx, cy, apart in spots:
+        if any(max(abs(cx - x), abs(cy - y)) < apart for x, y in turrets):
+            continue
+        free = [(max(abs(x - cx), abs(y - cy)), x, y) for x in range(cx - NEAR, cx + NEAR + 1) for y in range(cy - NEAR, cy + NEAR + 1)
+                if not rect(x - 2, y - 2, x + 1, y + 1) & bad]                # its four cells and one round them, so that nothing is walled in
+        if free:
+            _, x, y = min(free)
+            turrets.append((x, y))
+            by[x, y] = stage
+        else:
+            print("  no ground for one at", (cx, cy))
     ent("pickets", [f"{by[t]}_{i}: gun-turret {t[0]},{t[1]}" for i, t in enumerate(turrets)])
     print({s: sum(v == s for v in by.values()) for s in STAGES}, "turrets round", len(ports), "ports")
     d, lay = district("pickets", box=(-110, -200, 600, 350), pole=None)

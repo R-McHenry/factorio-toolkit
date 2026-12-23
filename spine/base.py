@@ -77,7 +77,7 @@ def joins_to(n, p, m, q):
     return apart(n, p, m, q) <= min(REACHES[n], REACHES[m])
 
 
-SCAFFOLD = {"starter", "ovens", "bank", "beltry"}       # comes out again
+SCAFFOLD = {"starter", "ovens", "bank", "beltry", "armoury"}       # comes out again
 
 
 def files(name):
