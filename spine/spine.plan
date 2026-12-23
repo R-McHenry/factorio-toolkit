@@ -343,8 +343,8 @@ paste out/plant.fkp @0,0 ghosts
       paste out/floors.fkp @0,0 ghosts            # platform floor by the thousand, off the steelworks and the third copper column
       when built yard
       game --file platform.lua create name=lantern
-      when made space-platform-starter-pack >= 1 and made rocket-part >= 50
-      at +10m
+      when used space-platform-starter-pack >= 1      # used: the rocket with it is up, and only then is there a surface to lay floor on
+      at +2m
       game --file out/lantern_floor.lua surface=platform-1
       orbit: paste out/lantern.fkp @0,0 ghosts on platform-1
       when built orbit
@@ -352,10 +352,10 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_nauvis.lua pad=90,290 trip=all      # every pack that comes down, for the labs' loop
       when research space-platform-thruster
       game --file platform.lua create name=swallow
-      when made space-platform-starter-pack >= 2
-      at +30m
+      when used space-platform-starter-pack >= 2
+      at +2m
       game --file out/swallow_floor.lua surface=platform-2
-      at +75m                            # its floor stands before its collectors
+      at +90m                            # its floor stands before its collectors
       ship: paste out/swallow.fkp @0,0 ghosts on platform-2
       when built ship
       wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-2
@@ -661,8 +661,8 @@ paste out/plant.fkp @0,0 ghosts
       # the far ship: rockets for the big asteroids, made aboard. It takes the spider up from Gleba and calls everywhere on the way
       when research rocket-turret
       game --file platform.lua create name=albatross
-      when made space-platform-starter-pack >= 4      # not on the bench
-      at +30m
+      when used space-platform-starter-pack >= 4      # not on the bench
+      at +2m
       game --file out/albatross_floor.lua surface=platform-4
       at +3h
       hull: paste out/albatross.fkp @0,0 ghosts on platform-4

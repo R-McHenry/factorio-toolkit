@@ -229,3 +229,5 @@
 - A silent thing is not a working thing. The silo had compiled complete for weeks without a hand for its fuel, because a net was written twice. What has never yet run gets run on a bench before it is counted on.
 - Open the taps last. Robots lay a rib in any order, and a belt that is live while they do can fill the wrong lane before the crossing that keeps two items apart is down. So a rib's inlets are a file of their
   own (`gate=True` in the make script, `NAME_in.fkp`), pasted when the rest stands; it costs two minutes a rib.
+- Wait for the thing, not for the clock. "Half an hour after the ship was ordered" was true until a silo ran short, and then its floor was laid on a platform that was not there, without a word. The starter pack
+  counted as *used* is the moment the ship exists. After a play, `lab/refused.py` reads what it was refused.
