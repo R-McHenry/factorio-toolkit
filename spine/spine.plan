@@ -517,6 +517,10 @@ paste out/plant.fkp @0,0 ghosts
       jports1g: paste out/gleba_jelly_ports.fkp @0,0 ghosts on gleba
       yports1g: paste out/gleba_yumako_ports.fkp @0,0 ghosts on gleba
       when built jports1g and built yports1g
+      game --file out/gleba_jelly_fill.lua clear
+      game --file out/gleba_yumako_fill.lua clear
+      game --file out/gleba_fill.lua clear
+      at +4m
       game --file out/gleba_jelly_fill.lua
       game --file out/gleba_yumako_fill.lua
       at +6m
