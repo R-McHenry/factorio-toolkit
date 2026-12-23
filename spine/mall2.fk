@@ -35,6 +35,7 @@ cu = OntoFourE<item=copper-plate, limit=130, hand=$hand, belt=$belt> @(83, 272, 
 co = OntoAsk<item=concrete, limit=25, count=100, hand=$hand> @(82, 274, rot 2)
 ee = OntoAsk<item=electric-engine-unit, limit=8, count=20, hand=$hand> @(80, 274, rot 2)
 ld = OntoAsk<item=low-density-structure, limit=12, count=20, hand=$hand> @(78, 274, rot 2)
+ra = OntoAsk<item=advanced-circuit, limit=40, count=50, hand=$hand> @(76, 274, rot 2)      # from the store at the red rib's mouth: the bus's own come last to this slot
 
 # parts made inside the loop
 i1 = Inner<recipe=iron-gear-wheel, limit=50, m=$m, hand=$hand> @(49, 270)
@@ -80,7 +81,7 @@ s9 = Make<recipe=nuclear-reactor, limit=1, m=$m, hand=$hand> @(72, 273, rot 2)
 c1 = Aside<item=concrete, count=1000> @(49, 278, rot 2)
 c9 = Aside<item=concrete, count=1000> @(73, 278, rot 2)
 
-wire counts red: read.count -> gc.gate, fe.gate, st.gate, rc.gate, pu.gate, br.gate, cu.g1, cu.g2, cu.g3, cu.g4, co.gate, ee.gate, ld.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate
+wire counts red: read.count -> gc.gate, fe.gate, st.gate, rc.gate, pu.gate, br.gate, cu.g1, cu.g2, cu.g3, cu.g4, co.gate, ee.gate, ld.gate, ra.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate
 
 port gc_: in electronic-circuit @(92, 262, e) rate=2/s
 port fe_: in iron-plate @(92, 264, e) rate=3/s

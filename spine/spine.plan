@@ -275,7 +275,7 @@ paste out/plant.fkp @0,0 ghosts
       decon 137,46,137,46
       paste out/coal2_join.fkp @0,0 ghosts
       beyond: paste out/iron3_lines.fkp @0,0 ghosts     # the big iron field beside the copper, and the steelworks it feeds: floor for ships is steel
-      when built beyond and built yellow                # after the science it does not slow
+      when built beyond and built yellow and built lake       # after the science it does not slow, and on the new plant's power: nine megawatts of drills
       field3: paste out/iron3.fkp @0,0 ghosts
       cols: paste out/steelworks.fkp @0,0 ghosts
       when built cols
@@ -1037,7 +1037,7 @@ paste out/plant.fkp @0,0 ghosts
     at +5s
     when arrived kit-spider
     at +1m
-    game --file spider.lua go 690,-150
+    game --file spider.lua go 640,-150               # in reach of what comes from the great colony at 740, fifty tiles short of waking all of it: at 690 it died twice
     at +5s
     when arrived kit-spider
     at +1m
