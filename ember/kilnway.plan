@@ -4625,7 +4625,7 @@ on polePickup repeat 20s when (time < 104m or ghosts small-electric-pole >= 6) a
 on keepBuilders repeat 90s when time >= 97m and robots construction < 800 and flow flying-robot-frame >= 0.05/s and have electronic-circuit >= 12 and flow construction-robot < 0.05/s do carry electronic-circuit 12 in @-28,-5 --slot 0
 # Add three frame-line presses and a second cell plant on the original headers.
 # Clear the blocked eastern electric motor before the permanent bin arrives.
-on drivePickup repeat 45s when time >= 92m and time < 123m and finished @-17,-18 >= 3 and have electric-engine-unit < 8 do carry electric-engine-unit 4 out @-17,-18
+on drivePickup repeat 45s when time >= 92m and time < 123m and finished @-17,-18 >= 3 and have electric-engine-unit < 8 do carry electric-engine-unit 4 out @-17,-18 --name assembling-machine-2
 [
   when done chargeTools
   driveCell: paste kw_swarmdrive_cell.fkp @0,0 ghosts strict
@@ -4684,7 +4684,7 @@ on hiveDispatch repeat 30s when time >= 90m40s and time < 95m and made storage-t
 # feed one press directly from the electric motor bins.
 on hiveFrame repeat 60s when time >= 97m and have electric-engine-unit >= 4 and flow flying-robot-frame < 0.05/s and (robots construction < 800 or robots logistic < 500) do carry electric-engine-unit 4 in @-19,-2 --slot 3
 # Keep the eastern motor running even if its output chest is still a ghost.
-on hiveLatePickup repeat 30s when time >= 123m and finished @-17,-18 >= 2 and have electric-engine-unit < 12 do carry electric-engine-unit 4 out @-17,-18
+on hiveLatePickup repeat 30s when time >= 123m and finished @-17,-18 >= 2 and have electric-engine-unit < 12 do carry electric-engine-unit 4 out @-17,-18 --name assembling-machine-2
 # The first splitter outlet serves gears and red science on x9.
 # Bring its second outlet to the inserter circuit maker on x10.
 # The long arm feeds the plate return over ore while the tunnel is pending.

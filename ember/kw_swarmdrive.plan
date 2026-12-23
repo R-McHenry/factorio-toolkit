@@ -1,6 +1,6 @@
 # Add three frame-line presses and a second cell plant on the original headers.
 # Clear the blocked eastern electric motor before the permanent bin arrives.
-on drivePickup repeat 45s when time >= 92m and time < 123m and finished @-17,-18 >= 3 and have electric-engine-unit < 8 do carry electric-engine-unit 4 out @-17,-18
+on drivePickup repeat 45s when time >= 92m and time < 123m and finished @-17,-18 >= 3 and have electric-engine-unit < 8 do carry electric-engine-unit 4 out @-17,-18 --name assembling-machine-2
 [
   when done chargeTools
   driveCell: paste kw_swarmdrive_cell.fkp @0,0 ghosts strict

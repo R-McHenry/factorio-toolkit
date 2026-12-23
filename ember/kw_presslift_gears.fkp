@@ -1,6 +1,9 @@
 fkp 3 kw_presslift_gears
 inst shop module origin -75,40 rot 0 box -2,-3,1,2
 inst shop/hands literal origin -75,40 rot 0
+net shop/gearsOut
+net shop/highArm
+net shop/lowArm
 e shop/hands/1 small-electric-pole -77,37
 e shop/hands/2 inserter -77,39 W
 e shop/hands/3 inserter -77,41 W

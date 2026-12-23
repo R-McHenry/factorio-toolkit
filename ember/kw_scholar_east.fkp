@@ -1,97 +1,104 @@
 fkp 3 kw_scholar_east
-inst parts literal origin 0,0 rot 0
-w 0 copper parts/61 parts/62
-w 0 copper parts/61 parts/67
-w 0 copper parts/62 parts/68
-w 0 copper parts/67 parts/73
-w 0 copper parts/68 parts/74
-w 0 copper parts/73 parts/79
-w 0 copper parts/74 parts/80
-w 0 copper parts/79 parts/85
-w 0 copper parts/80 parts/86
-e parts/1 fast-inserter 160,69
-e parts/2 transport-belt 160,70 S
-e parts/3 underground-belt 160,71 S ug=in
-e parts/4 underground-belt 160,76 S ug=out
-e parts/5 transport-belt 160,77 E
-e parts/6 transport-belt 161,77 E
-e parts/7 transport-belt 162,77 E
-e parts/8 fast-inserter 162,78
-e parts/9 assembling-machine-2 162,80 recipe=pipe
-e parts/10 long-handed-inserter 164,80 W
-e parts/11 small-electric-pole 164,78
-e parts/12 transport-belt 165,103 S
-e parts/13 underground-belt 165,104 S ug=in
-e parts/14 underground-belt 165,108 S ug=out
-e parts/15 transport-belt 165,109 S
-e parts/16 transport-belt 165,110 S
-e parts/17 transport-belt 165,111 S
-e parts/18 transport-belt 165,112 S
-e parts/19 transport-belt 165,113 S
-e parts/20 transport-belt 165,114 S
-e parts/21 transport-belt 165,115 S
-e parts/22 transport-belt 165,116 S
-e parts/23 transport-belt 165,117 S
-e parts/24 transport-belt 165,118 S
-e parts/25 transport-belt 165,119 S
-e parts/26 transport-belt 165,120 S
-e parts/27 underground-belt 166,104 S ug=in
-e parts/28 underground-belt 166,108 S ug=out
-e parts/29 transport-belt 166,109 S
-e parts/30 transport-belt 166,110 S
-e parts/31 transport-belt 166,111 S
-e parts/32 transport-belt 166,112 S
-e parts/33 transport-belt 166,113 S
-e parts/34 transport-belt 166,114 S
-e parts/35 transport-belt 166,115 S
-e parts/36 transport-belt 166,116 S
-e parts/37 transport-belt 166,117 S
-e parts/38 transport-belt 166,118 S
-e parts/39 transport-belt 166,119 S
-e parts/40 transport-belt 166,120 S
-e parts/41 transport-belt 166,121 S
-e parts/42 underground-belt 172,108 ug=in
-e parts/43 underground-belt 172,104 ug=out
-e parts/44 transport-belt 172,109
-e parts/45 transport-belt 172,110
-e parts/46 transport-belt 172,111
-e parts/47 transport-belt 172,112
-e parts/48 transport-belt 172,113
-e parts/49 transport-belt 172,114
-e parts/50 transport-belt 172,115
-e parts/51 transport-belt 172,116
-e parts/52 transport-belt 172,117
-e parts/53 transport-belt 172,118
-e parts/54 transport-belt 172,119
-e parts/55 transport-belt 172,120
-e parts/56 transport-belt 172,121
-e parts/57 assembling-machine-2 169,109 recipe=engine-unit
-e parts/58 inserter 167,109 W
-e parts/59 long-handed-inserter 167,108 W
-e parts/60 inserter 171,109 W
-e parts/61 small-electric-pole 167,110
-e parts/62 small-electric-pole 171,110
-e parts/63 assembling-machine-2 169,112 recipe=engine-unit
-e parts/64 inserter 167,112 W
-e parts/65 long-handed-inserter 167,111 W
-e parts/66 inserter 171,112 W
-e parts/67 small-electric-pole 167,113
-e parts/68 small-electric-pole 171,113
-e parts/69 assembling-machine-2 169,115 recipe=engine-unit
-e parts/70 inserter 167,115 W
-e parts/71 long-handed-inserter 167,114 W
-e parts/72 inserter 171,115 W
-e parts/73 small-electric-pole 167,116
-e parts/74 small-electric-pole 171,116
-e parts/75 assembling-machine-2 169,118 recipe=engine-unit
-e parts/76 inserter 167,118 W
-e parts/77 long-handed-inserter 167,117 W
-e parts/78 inserter 171,118 W
-e parts/79 small-electric-pole 167,119
-e parts/80 small-electric-pole 171,119
-e parts/81 assembling-machine-2 169,121 recipe=engine-unit
-e parts/82 inserter 167,121 W
-e parts/83 long-handed-inserter 167,120 W
-e parts/84 inserter 171,121 W
-e parts/85 small-electric-pole 167,122
-e parts/86 small-electric-pole 171,122
+inst tail module origin 160,69 rot 0 box 0,0,12,53
+inst tail/branch literal origin 0,0 rot 0
+net tail/charge
+net tail/gearing
+net tail/input
+net tail/motors
+net tail/pipeFeed
+net tail/tubing
+w 0 copper tail/branch/61 tail/branch/62
+w 0 copper tail/branch/61 tail/branch/67
+w 0 copper tail/branch/62 tail/branch/68
+w 0 copper tail/branch/67 tail/branch/73
+w 0 copper tail/branch/68 tail/branch/74
+w 0 copper tail/branch/73 tail/branch/79
+w 0 copper tail/branch/74 tail/branch/80
+w 0 copper tail/branch/79 tail/branch/85
+w 0 copper tail/branch/80 tail/branch/86
+e tail/branch/1 fast-inserter 160,69
+e tail/branch/2 transport-belt 160,70 S
+e tail/branch/3 underground-belt 160,71 S ug=in
+e tail/branch/4 underground-belt 160,76 S ug=out
+e tail/branch/5 transport-belt 160,77 E
+e tail/branch/6 transport-belt 161,77 E
+e tail/branch/7 transport-belt 162,77 E
+e tail/branch/8 fast-inserter 162,78
+e tail/branch/9 assembling-machine-2 162,80 recipe=pipe
+e tail/branch/10 long-handed-inserter 164,80 W
+e tail/branch/11 small-electric-pole 164,78
+e tail/branch/12 transport-belt 165,103 S
+e tail/branch/13 underground-belt 165,104 S ug=in
+e tail/branch/14 underground-belt 165,108 S ug=out
+e tail/branch/15 transport-belt 165,109 S
+e tail/branch/16 transport-belt 165,110 S
+e tail/branch/17 transport-belt 165,111 S
+e tail/branch/18 transport-belt 165,112 S
+e tail/branch/19 transport-belt 165,113 S
+e tail/branch/20 transport-belt 165,114 S
+e tail/branch/21 transport-belt 165,115 S
+e tail/branch/22 transport-belt 165,116 S
+e tail/branch/23 transport-belt 165,117 S
+e tail/branch/24 transport-belt 165,118 S
+e tail/branch/25 transport-belt 165,119 S
+e tail/branch/26 transport-belt 165,120 S
+e tail/branch/27 underground-belt 166,104 S ug=in
+e tail/branch/28 underground-belt 166,108 S ug=out
+e tail/branch/29 transport-belt 166,109 S
+e tail/branch/30 transport-belt 166,110 S
+e tail/branch/31 transport-belt 166,111 S
+e tail/branch/32 transport-belt 166,112 S
+e tail/branch/33 transport-belt 166,113 S
+e tail/branch/34 transport-belt 166,114 S
+e tail/branch/35 transport-belt 166,115 S
+e tail/branch/36 transport-belt 166,116 S
+e tail/branch/37 transport-belt 166,117 S
+e tail/branch/38 transport-belt 166,118 S
+e tail/branch/39 transport-belt 166,119 S
+e tail/branch/40 transport-belt 166,120 S
+e tail/branch/41 transport-belt 166,121 S
+e tail/branch/42 underground-belt 172,108 ug=in
+e tail/branch/43 underground-belt 172,104 ug=out
+e tail/branch/44 transport-belt 172,109
+e tail/branch/45 transport-belt 172,110
+e tail/branch/46 transport-belt 172,111
+e tail/branch/47 transport-belt 172,112
+e tail/branch/48 transport-belt 172,113
+e tail/branch/49 transport-belt 172,114
+e tail/branch/50 transport-belt 172,115
+e tail/branch/51 transport-belt 172,116
+e tail/branch/52 transport-belt 172,117
+e tail/branch/53 transport-belt 172,118
+e tail/branch/54 transport-belt 172,119
+e tail/branch/55 transport-belt 172,120
+e tail/branch/56 transport-belt 172,121
+e tail/branch/57 assembling-machine-2 169,109 recipe=engine-unit
+e tail/branch/58 inserter 167,109 W
+e tail/branch/59 long-handed-inserter 167,108 W
+e tail/branch/60 inserter 171,109 W
+e tail/branch/61 small-electric-pole 167,110
+e tail/branch/62 small-electric-pole 171,110
+e tail/branch/63 assembling-machine-2 169,112 recipe=engine-unit
+e tail/branch/64 inserter 167,112 W
+e tail/branch/65 long-handed-inserter 167,111 W
+e tail/branch/66 inserter 171,112 W
+e tail/branch/67 small-electric-pole 167,113
+e tail/branch/68 small-electric-pole 171,113
+e tail/branch/69 assembling-machine-2 169,115 recipe=engine-unit
+e tail/branch/70 inserter 167,115 W
+e tail/branch/71 long-handed-inserter 167,114 W
+e tail/branch/72 inserter 171,115 W
+e tail/branch/73 small-electric-pole 167,116
+e tail/branch/74 small-electric-pole 171,116
+e tail/branch/75 assembling-machine-2 169,118 recipe=engine-unit
+e tail/branch/76 inserter 167,118 W
+e tail/branch/77 long-handed-inserter 167,117 W
+e tail/branch/78 inserter 171,118 W
+e tail/branch/79 small-electric-pole 167,119
+e tail/branch/80 small-electric-pole 171,119
+e tail/branch/81 assembling-machine-2 169,121 recipe=engine-unit
+e tail/branch/82 inserter 167,121 W
+e tail/branch/83 long-handed-inserter 167,120 W
+e tail/branch/84 inserter 171,121 W
+e tail/branch/85 small-electric-pole 167,122
+e tail/branch/86 small-electric-pole 171,122

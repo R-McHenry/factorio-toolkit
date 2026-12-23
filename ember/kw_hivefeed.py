@@ -20,7 +20,11 @@ STEM = 'kw_hivefeed'
 
 def integrated(text):
     if 'hiveFuel: paste' in text:
-        assert DRAINED in text and ORIGINAL not in text
+        assert ORIGINAL not in text
+        if 'recipe @8,2 assembling-machine-1 storage-tank' in text:
+            assert 'when made storage-tank >= 3\n  at +5s\n  recipe @8,2 assembling-machine-1 copper-cable' in text
+        else:
+            assert DRAINED in text
         return text
     assert text.count(ORIGINAL)==1 and text.count(CHANGE)==1
     # The existing S arm and the one in kw_relayworks_prime are identical.
@@ -44,7 +48,15 @@ def check_orders(cat,pads):
         parser.check(parser.parse(text))
         parser.check_names(parser.parse(text))
         assert 'tank: paste sprouttank.fkp @0,0 ghosts' in text
-        assert text.index(DRAINED)<text.index(CHANGE)<text.index('pressArms: paste')
+        assert text.index(CHANGE)<text.index('pressArms: paste')
+        if 'recipe @8,2 assembling-machine-1 storage-tank' in text:
+            start=text.index('recipe @8,2 assembling-machine-1 storage-tank')
+            finish=text.index('recipe @8,2 assembling-machine-1 copper-cable')
+            assert start<finish and 'recipe @4,2 assembling-machine-1 storage-tank' not in text
+            assert 'carry storage-tank 1 out @8,2' in text
+        else:
+            assert text.index(DRAINED)<text.index(CHANGE)
+        assert text.count('carry electric-engine-unit 4 out @-17,-18 --name assembling-machine-2')==2
         assert 'wire @-20,-17 small-electric-pole @-22,-21 small-electric-pole copper' in text
         assert 'on drivePickup repeat' in text and 'on hiveLatePickup repeat' in text
         assert 'recipe @-28,1 assembling-machine-2 logistic-robot' in text

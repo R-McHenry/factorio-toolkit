@@ -47,6 +47,21 @@ def check(plan, build=False):
     placements = re.findall(r'paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)', '\n'.join(lines))
     old = {}
     for name, dx, dy in [('base', 0, 0)] + placements:
+        if name == 'kw_linepress_out':
+            # These two arms are removed until the bin and the belt are safe.
+            # Check their exact placement, conditions and the rebuild order.
+            text='\n'.join(lines)
+            assert text.index('machineFeed: paste')<text.index('lineBasicOff: decon -73,48,-73,48')
+            assert text.index('machineFeed: paste')<text.index('lineFastOff: decon -71,48,-71,48')
+            gate=text.index('when built lineBasicOff and built lineFastOff and built westBins')
+            assert gate>max(text.index('lineBasicOff: decon'),text.index('lineFastOff: decon'))
+            assert gate<text.index('lineStore: paste kw_linepress_out.fkp @0,0')
+            restore=read_layout(name+'.fkp')
+            from kw_firstshift import signatures
+            assert int(dx)==int(dy)==0 and len(restore.entities)==2
+            assert {restore.xy(e) for e in restore.entities.values()}=={(-73,48),(-71,48)}
+            assert not signatures(restore)-signatures(site)
+            continue
         if name == NAME:
             assert (int(dx), int(dy)) == (0, 0)
             continue

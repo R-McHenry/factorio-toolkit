@@ -80,6 +80,7 @@ if ARGS.words[1]=="reload" then
   order("splitter",2)
   order("electric-mining-drill",5)
 elseif ARGS.words[1]=="shuttle" then
+  order("assembling-machine-1",5)
   order("transport-belt",170)
   order("splitter",1)
   order("electric-mining-drill",3)

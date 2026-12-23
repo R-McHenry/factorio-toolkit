@@ -637,10 +637,11 @@ def check_supply(plan):
     assert track('relaySteel: paste')[0]=='when done westRow and done westBins'
     assert track('westPort: paste')[0]=='when done relaySteel and done westLink'
     assert track('portChips: paste')[:2]==['at 94m','when done starterReach and done redOre']
-    for label in ('machineFeed', 'frameIron', 'frameSteel'):
+    for label in ('frameIron', 'frameSteel'):
         order = track(label+': paste')
         assert release in order[:next(i for i,s in enumerate(order) if s.startswith(label+':'))]
-    assert [s for s in shop[:shop.index(tie)] if s.startswith('when ')]==[release,'when done copper']
+    assert shop[shop.index('machineFeed: paste kw_machinefeed.fkp @0,0 ghosts strict')-1]=='at 94m'
+    assert [s for s in shop[:shop.index(tie)] if s.startswith('when ')]==['when done copper']
     machines = layout('kw_machinefeed')
     poles={machines.xy(e) for e in machines.entities.values() if e.name.endswith('electric-pole')}
     # The remote copper tap is a separate pair of poles with its own tie.

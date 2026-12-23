@@ -59,6 +59,8 @@ def test():
         """))
         assert rows=={'transport-belt':1,'assembling-machine-1':1,'electric-mining-drill':9,
                       'small-electric-pole':1,'inserter':1},rows
+        # Existing requests survive another visit. Only new item types get slots.
+        assert request('shuttle')=={'splitter':1}
         print('One proxy with distinct slots. Overlaps, unreachable ghosts, drill cap and repeat loads checked.')
 
 
