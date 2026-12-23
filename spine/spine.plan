@@ -296,6 +296,7 @@ paste out/plant.fkp @0,0 ghosts
       purple: paste out/purple_in.fkp @0,0 ghosts
       when built east7
       yellow: paste out/yellow_in.fkp @0,0 ghosts
+      paste out/stone2.fkp @0,0 ghosts    # rails eat stone: the rest of the patch before the first drills stand on bare ground
     ]
     [ # more pickets as the ports come, and three times an hour magazines for one that runs low
       on rearm repeat 20m when done inner1 and have firearm-magazine >= 100 do game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
@@ -378,8 +379,12 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua trash unrequested=yes
       at +3m
       game --file spider.lua trash unrequested=no
+      when research physical-projectile-damage-6      # the worm heals 2400 a second: at five it took all the rounds of thirty turrets with a quarter of it left
       foldv: game --file spider.lua board x=230 y=276
-      on seatv repeat 10m when stands spidertron >= 1 and stands radar < 2 do game --file spider.lua board x=230 y=276      # until a rocket stood ready for it
+      at +5m
+      game --file spider.lua board x=230 y=276      # said again, in case no rocket stood ready for it
+      at +10m
+      game --file spider.lua board x=230 y=276
       when stands spidertron < 1           # a spider still at home has "arrived" too
       latev: game --file spider.lua list
       when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
@@ -393,8 +398,8 @@ paste out/plant.fkp @0,0 ghosts
       at +5s
       when arrived kit-spider
       at +275s
-      paste out/guns.fkp @-51,-138 ghosts on vulcanus
-      game --file lua/arm.lua surface=vulcanus -60,-146,-42,-130 uranium-rounds-magazine=5
+      guns1v: paste out/guns.fkp @-51,-138 ghosts on vulcanus
+      game --file lua/arm.lua surface=vulcanus -60,-146,-42,-130 uranium-rounds-magazine=8
       at +8m                             # a lap and more: it comes by while the spider stays for bait
       decon -60,-146,-42,-130 on vulcanus
       at +1m                             # the next ground's worm comes through the ore field: the same turrets meet it there, and stay
@@ -402,7 +407,7 @@ paste out/plant.fkp @0,0 ghosts
       at +5s
       when arrived kit-spider
       paste out/guns.fkp @-46,-222 ghosts on vulcanus
-      game --file lua/arm.lua surface=vulcanus -54,-228,-38,-216 uranium-rounds-magazine=5      # a stand costs a dozen turrets and 100 rounds
+      game --file lua/arm.lua surface=vulcanus -54,-228,-38,-216 uranium-rounds-magazine=8      # a stand costs a dozen turrets and 150 rounds
       game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them
       at +3m
       game --file spider.lua go -33,-133 -12,-100 -2,-32
@@ -1059,7 +1064,7 @@ on west when built far and have roboport >= 2 and have land-mine >= 100 do paste
 # (marks.fk) ends all three: `stands` counts what stands on Nauvis, where one radar stands from the beginning.
 # vulcanus {
 on upv repeat 10m when done foldv and stands radar < 2 do game --file spider.lua launch x=230 y=276 platform=swallow
-on downv repeat 10m when done latev and stands radar < 2 do game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=60 uranium-rounds-magazine=300
+on downv repeat 10m when done latev and stands radar < 2 do game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=60 uranium-rounds-magazine=400
 on landv repeat 1m when done latev and stands radar < 2 do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
 # vulcanus }
 # fulgora {

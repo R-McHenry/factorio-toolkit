@@ -241,3 +241,6 @@
   last wooden poles on them. `heed()` in base.py leaves a file only the neighbours it is wired to, or that stand in reach by then. (A paste's bill in the play's record shows such things at once.)
 - A base that builds itself and a base that sends ships want different stores. A rocket goes with half a load or not at all: twenty robots in store under a limit of twenty never leave. And what the starter base
   put in store last (cable) nobody did afterwards. `lab/lifts.py` compares every trip with every limit.
+- Count a fight in rounds as well as guns. Thirty turrets with five uranium rounds each took the first worm from 30,000 to 8,321 at damage five, then stood empty; the same block at damage six killed it with
+  rounds over, and so did eight a gun at damage five. The plan now waits for damage six and loads eight: a fight won by a hair on one replay is lost on the next.
+- `on NAME repeat` in a `[ ]` block holds the block until it has acted once. A "say it again if it didn't work" that is never needed stops everything after it: write a timed second try, or put the trigger outside.

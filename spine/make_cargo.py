@@ -12,7 +12,7 @@ AS = {"curved-rail-a": "rail"}
 SLOTS = {"aquilo": 90}           # of a ship's slots (the freighters' 119), what its own ammunition, ore and fuel leave free
 # the first trip goes down with the spider: the yard's pieces, its robots, ten carriers for the port, a few hands and poles over
 LAND = {"construction-robot": 50, "logistic-robot": 10, "medium-electric-pole": 10, "inserter": 2, "requester-chest": 2}
-GUNS = {"gun-turret": 30, "uranium-rounds-magazine": 150}
+GUNS = {"gun-turret": 30, "uranium-rounds-magazine": 200}
 ROBOTS = {"construction-robot": 50, "logistic-robot": 50, "repair-pack": 50}       # the port's own: its chest's, aboard since the first trip
 PARTS = {k: 100 for k in ROCKET}
 # what another planet than Nauvis makes, and the carbon every ship crushes for itself
