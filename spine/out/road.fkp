@@ -105,9 +105,12 @@ w 0 copper +stands/p184_138 +stands/p188_142
 w 0 copper +stands/p184_152 +stands/p185_149
 w 0 copper +stands/p184_152 +stands/p187_158
 w 0 copper +stands/p185_149 +stands/p190_149
+w 0 copper +stands/p185_151 +stands/p187_158
+w 0 copper +stands/p185_151 +stands/p188_150
 w 0 copper +stands/p186_126 +stands/p186_133
 w 0 copper +stands/p188_142 +stands/p190_149
 w 0 copper +stands/p188_142 +stands/p191_140
+w 0 copper +stands/p188_150 +stands/p194_154
 w 0 copper +stands/p190_149 +stands/p194_154
 w 0 copper +stands/p191_140 +stands/p195_134
 w 0 copper +stands/p194_154 +stands/p198_156
@@ -130,10 +133,12 @@ e +stands/p184_116 small-electric-pole 184,116
 e +stands/p184_138 small-electric-pole 184,138
 e +stands/p184_152 small-electric-pole 184,152
 e +stands/p185_149 small-electric-pole 185,149
+e +stands/p185_151 medium-electric-pole 185,151
 e +stands/p186_126 small-electric-pole 186,126
 e +stands/p186_133 small-electric-pole 186,133
 e +stands/p187_158 small-electric-pole 187,158
 e +stands/p188_142 small-electric-pole 188,142
+e +stands/p188_150 medium-electric-pole 188,150
 e +stands/p190_149 small-electric-pole 190,149
 e +stands/p191_140 small-electric-pole 191,140
 e +stands/p194_154 small-electric-pole 194,154

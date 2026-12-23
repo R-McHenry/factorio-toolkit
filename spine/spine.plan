@@ -249,6 +249,13 @@ paste out/plant.fkp @0,0 ghosts
       when built lake
       inner4: paste out/pickets4.fkp @0,0 ghosts
     ]
+    [ # the second half of the red circuits, on the plastic of the southern oil; its copper leaves the rib's line at a splitter
+      when built wells2 and have assembling-machine-2 >= 20
+      reds: paste out/red2.fkp @0,0 ghosts
+      when built reds
+      decon 143,166,143,166
+      paste out/red2_join.fkp @0,0 ghosts
+    ]
     [ # the fourth iron column on the far iron's last line, and the third line into the third column; then two more cells of green circuits
       decon 59,41,59,41
       decon 65,41,65,41
