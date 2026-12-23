@@ -43,6 +43,10 @@ for i, line in enumerate(open(os.path.join(HERE, "spine.plan"), encoding="utf8")
             stack.append([stack[-1][0], []])
         elif c in ")]" and len(stack) > 1:
             stack.pop()
+for d in re.findall(r"decon (-?\d+),(-?\d+),(-?\d+),(-?\d+)", open(os.path.join(HERE, "spine.plan"), encoding="utf8").read()):
+    x0, y0, x1, y1 = map(int, d)                # scaffold a trigger pastes, further down in the plan than the line that takes it out
+    for k in [k for k in at if at[k][0] in SCAFFOLD and min(x0, x1) <= k[1][0] <= max(x0, x1) and min(y0, y1) <= k[1][1] <= max(y0, y1)]:
+        del at[k]
 want = Counter(k[0] for k in at)
 bad = 0
 for n, c in want.items():

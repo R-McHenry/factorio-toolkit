@@ -1616,14 +1616,14 @@ w 0 copper +power/p18 +power/p56
 w 0 copper +power/p19 +power/p21
 w 0 copper +power/p19 +power/p23
 w 0 copper +power/p19 +power/p84
-w 0 copper +power/p20 +power/p136
+w 0 copper +power/p20 +power/p123
 w 0 copper +power/p21 +power/p25
 w 0 copper +power/p21 +power/p87
 w 0 copper +power/p22 +power/p26
 w 0 copper +power/p23 +power/p27
 w 0 copper +power/p23 +power/p88
 w 0 copper +power/p24 +power/p32
-w 0 copper +power/p24 +power/p136
+w 0 copper +power/p24 +power/p123
 w 0 copper +power/p25 +power/p33
 w 0 copper +power/p25 +power/p89
 w 0 copper +power/p26 +power/p34
@@ -1705,21 +1705,7 @@ w 0 copper +power/p108 +power/p121
 w 0 copper +power/p110 +power/p122
 w 0 copper +power/p112 +power/p113
 w 0 copper +power/p114 +power/p115
-w 0 copper +power/p123 +power/p124
-w 0 copper +power/p123 +stands/p231_31
-w 0 copper +power/p124 +power/p125
-w 0 copper +power/p125 +power/p126
-w 0 copper +power/p126 +power/p127
-w 0 copper +power/p127 +power/p128
-w 0 copper +power/p128 +power/p129
-w 0 copper +power/p129 +power/p130
-w 0 copper +power/p130 +power/p131
-w 0 copper +power/p131 +power/p132
-w 0 copper +power/p132 +power/p133
-w 0 copper +power/p133 +power/p134
-w 0 copper +power/p134 +power/p135
-w 0 copper +power/p135 +stands/p142_32
-w 0 copper +power/p136 +stands/p171_64
+w 0 copper +power/p123 +stands/p171_64
 e +power/p0 medium-electric-pole 192,71 power=0
 e +power/p1 medium-electric-pole 203,71 power=0
 e +power/p2 medium-electric-pole 192,67 power=0
@@ -1843,23 +1829,8 @@ e +power/p119 medium-electric-pole 184,50 power=0
 e +power/p120 medium-electric-pole 213,49 power=0
 e +power/p121 medium-electric-pole 213,93 power=0
 e +power/p122 medium-electric-pole 221,49 power=0
-e +power/p123 medium-electric-pole 227,25 power=0
-e +power/p124 medium-electric-pole 220,25 power=0
-e +power/p125 medium-electric-pole 213,25 power=0
-e +power/p126 medium-electric-pole 206,25 power=0
-e +power/p127 medium-electric-pole 199,25 power=0
-e +power/p128 medium-electric-pole 192,25 power=0
-e +power/p129 medium-electric-pole 185,24 power=0
-e +power/p130 medium-electric-pole 178,24 power=0
-e +power/p131 medium-electric-pole 171,25 power=0
-e +power/p132 medium-electric-pole 164,25 power=0
-e +power/p133 medium-electric-pole 157,25 power=0
-e +power/p134 medium-electric-pole 150,23 power=0
-e +power/p135 medium-electric-pole 143,25 power=0
-e +power/p136 medium-electric-pole 177,65 power=0
-e +stands/p142_32 medium-electric-pole 142,32
+e +power/p123 medium-electric-pole 177,65 power=0
 e +stands/p171_64 medium-electric-pole 171,64
-e +stands/p231_31 big-electric-pole 231,31
 e f1/h/b/1 underground-belt 178,40 S ug=in
 e f1/h/b/2 underground-belt 178,42 S ug=out
 e f1/h/b/3 transport-belt 178,43 S

@@ -428,30 +428,12 @@ w 0 copper +power/p21 +power/p25
 w 0 copper +power/p22 +power/p26
 w 0 copper +power/p23 +power/p29
 w 0 copper +power/p24 +power/p30
-w 0 copper +power/p25 +power/p50
-w 0 copper +power/p29 +power/p49
-w 0 copper +power/p31 +power/p32
-w 0 copper +power/p31 +stands/p231_31
-w 0 copper +power/p32 +power/p33
-w 0 copper +power/p33 +power/p34
-w 0 copper +power/p34 +power/p35
-w 0 copper +power/p35 +power/p36
-w 0 copper +power/p36 +power/p37
-w 0 copper +power/p37 +power/p38
-w 0 copper +power/p38 +power/p39
-w 0 copper +power/p39 +power/p40
-w 0 copper +power/p40 +power/p41
-w 0 copper +power/p41 +power/p42
-w 0 copper +power/p42 +power/p43
-w 0 copper +power/p43 +power/p44
-w 0 copper +power/p44 +power/p45
-w 0 copper +power/p45 +power/p46
-w 0 copper +power/p46 +power/p47
-w 0 copper +power/p47 +stands/p150_49
-w 0 copper +power/p48 +stands/p152_105
-w 0 copper +power/p48 +stands/p152_117
-w 0 copper +power/p49 +stands/p150_49
-w 0 copper +power/p50 +stands/p154_102
+w 0 copper +power/p25 +power/p33
+w 0 copper +power/p29 +power/p32
+w 0 copper +power/p31 +stands/p152_105
+w 0 copper +power/p31 +stands/p152_117
+w 0 copper +power/p32 +stands/p150_49
+w 0 copper +power/p33 +stands/p154_102
 w 0 copper +stands/p152_105 +stands/p154_102
 e +power/p0 medium-electric-pole 164,71 power=0
 e +power/p1 medium-electric-pole 164,67 power=0
@@ -484,31 +466,13 @@ e +power/p27 medium-electric-pole 164,49 power=0
 e +power/p28 medium-electric-pole 164,93 power=0
 e +power/p29 medium-electric-pole 159,50 power=0
 e +power/p30 medium-electric-pole 171,50 power=0
-e +power/p31 medium-electric-pole 226,25 power=0
-e +power/p32 medium-electric-pole 219,25 power=0
-e +power/p33 medium-electric-pole 212,25 power=0
-e +power/p34 medium-electric-pole 205,25 power=0
-e +power/p35 medium-electric-pole 198,25 power=0
-e +power/p36 medium-electric-pole 191,25 power=0
-e +power/p37 medium-electric-pole 185,25 power=0
-e +power/p38 medium-electric-pole 178,25 power=0
-e +power/p39 medium-electric-pole 172,25 power=0
-e +power/p40 medium-electric-pole 165,25 power=0
-e +power/p41 medium-electric-pole 158,25 power=0
-e +power/p42 medium-electric-pole 151,25 power=0
-e +power/p43 medium-electric-pole 144,25 power=0
-e +power/p44 medium-electric-pole 142,32 power=0
-e +power/p45 medium-electric-pole 143,38 power=0
-e +power/p46 medium-electric-pole 142,45 power=0
-e +power/p47 medium-electric-pole 143,47 power=0
-e +power/p48 medium-electric-pole 156,111 power=0
-e +power/p49 medium-electric-pole 156,45 power=0
-e +power/p50 medium-electric-pole 156,95 power=0
+e +power/p31 medium-electric-pole 156,111 power=0
+e +power/p32 medium-electric-pole 156,45 power=0
+e +power/p33 medium-electric-pole 156,95 power=0
 e +stands/p150_49 small-electric-pole 150,49
 e +stands/p152_105 small-electric-pole 152,105
 e +stands/p152_117 small-electric-pole 152,117
 e +stands/p154_102 small-electric-pole 154,102
-e +stands/p231_31 big-electric-pole 231,31
 e col/h/b/1 underground-belt 165,40 S ug=in
 e col/h/b/2 underground-belt 165,42 S ug=out
 e col/h/b/3 transport-belt 165,43 S
