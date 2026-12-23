@@ -14,6 +14,10 @@ import subprocess, os, collections, itertools
 import model
 HERE = os.path.dirname(os.path.abspath(__file__)); EXE = os.path.join(HERE, '.flight')
 back = model.back
+def make():
+    """Build the search if its source is newer; put in place in one step, as several may run at once."""
+    if not os.path.exists(EXE) or os.path.getmtime(EXE) < os.path.getmtime(HERE + '/flight.cpp'):
+        new = f'{EXE}.{os.getpid()}'; subprocess.run(['g++', '-O2', '-std=c++17', '-w', '-o', new, HERE + '/flight.cpp'], check=True); os.replace(new, EXE)
 class Table:
     def __init__(self, G, ways=False, reserve=True, pick=None):
         self.G, self.L, self.reserve, self.pick = G, G.T.net.train, reserve, pick; self.id, self.states, self.names = {}, [], sorted({s.name for s in G.stops})
@@ -79,7 +83,7 @@ class Table:
         o = [f'{len(start)} {W} {len(self.rows)}', ' '.join(str(self.id["s", a]) for a in start)]
         for mv, g, held, tr in self.rows: o.append(f'{int(mv)} {g} {mask(held)} {len(tr)} ' + ' '.join(f'{n} {t} {mask(q)}' for n, t, q in tr))
         o.append(f'{len(self.G.stops)} ' + ' '.join(str(s.limit) for s in self.G.stops)); o.append(str(cap))
-        if not os.path.exists(EXE) or os.path.getmtime(EXE) < os.path.getmtime(HERE + '/flight.cpp'): subprocess.run(['g++', '-O2', '-std=c++17', '-w', '-o', EXE, HERE + '/flight.cpp'], check=True)
+        make()
         r = subprocess.run([EXE], input='\n'.join(o), capture_output=True, text=True, check=True).stdout.split('\n')
         if r[0] == 'TOOBIG': return dict(states=0, full=False)
         f = r[0].split(); out = dict(states=int(f[1]), full=f[3] == '1', moving=int(f[5]), used=[self.states[int(x)] for x in r[1].split()[1:]])

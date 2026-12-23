@@ -42,11 +42,11 @@ def run(names, copies, minutes, trains, k=6, warm=2):
         nm, c = tag[s]; ls = lists([p for p in 'NESW' if nm[0] != 'T' or p != 'W'], trains, c); n = 0
         for a, b in zip(l, l[1:]): n += sum((y - x) % len(q[1]) for x, y, q in zip(a[1], b[1], ls))
         got[nm].append((n / span, st.mean(x[0][0] for x in l), max(x[0][0] for x in l), sum(x[0][1] for x in l), sum(x[0][3] for x in l), sum(x[0][4] == 0 for x in l), st.mean(1 - x[0][4] / x[0][5] for x in l)))
-    base = [x[0] for x in got[names[0]]]
     print(f'{copies} copies of each, {trains} trains a copy, {span:.1f} min measured after {warm} min; build {"ok" if not bad else bad[:3]}')
     for nm in names:
-        v = got[nm]; r = [x[0] for x in v]; q = [x / y for x, y in zip(r, base)]
-        print(f'  {nm:22} trains/min mean {st.mean(r):5.1f}  sd {st.stdev(r):4.2f}  range {min(r):.1f}-{max(r):.1f}  against the first {st.mean(q):.2f} ({min(q):.2f}-{max(q):.2f})'
+        v = got[nm]; r = [x[0] for x in v]; own = nm.split(' ')[0] + (' wide' if 'wide' in nm else '') + ' one block'; ref = []
+        for b in dict.fromkeys(b for b in (own, names[0]) if b in got and b != nm): q = [x / y[0] for x, y in zip(r, got[b])]; ref.append(f'{st.mean(q):.2f} times {b} ({min(q):.2f}-{max(q):.2f})')
+        print(f'  {nm:22} trains/min mean {st.mean(r):5.1f}  sd {st.stdev(r):4.2f}  range {min(r):.1f}-{max(r):.1f}  {", ".join(ref) or "-"}'
               f'  inside: mean {st.mean(x[1] for x in v):.2f} most {max(x[2] for x in v)}; stood inside {sum(x[3] for x in v)}, hurt {sum(x[4] for x in v)}, copies ever all still {sum(x[5] > 0 for x in v)}; share of trains standing {st.mean(x[6] for x in v):.2f}')
     return got
 SETS = {'T': ['T one block', 'T signalled', 'T all that fit'], '4': ['4-way one block', '4-way all that fit', '38 wide one block', '38 wide signalled'],

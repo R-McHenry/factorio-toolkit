@@ -1,25 +1,5 @@
 # Factorio Toolkit: topics
 
-## Under way: auto-routed, finely signalled intersections
-
-**Goal:** given the sides an intersection joins and the turns it must allow, lay the track and place the signals so
-that as many trains as possible can cross at once.
-
-**What makes one good:** chain signals inside it cut the track into small blocks, so routes that do not cross or merge
-share no block and can be driven at the same time. Trains still never wait inside: chain in, rail out.
-
-**Where to start:** the four-way and T junctions in `railkit` are one block each, so one train at a time. Keep their
-track and add only the inside signals, then let the router move the track too.
-
-**How to score it:** for each pair of routes, can both run at once? Compare that with the most the track allows (pairs
-that do not physically cross or merge). Then size, and trains per minute measured in the game.
-
-**What limits it:** signals fit only at the joints between rail pieces, and rails that overlap always share a block, so
-smaller intersections allow fewer routes at once.
-
-**To check:** more blocks inside must not add a deadlock. The graph model can test that, since no inside block may be
-waited in.
-
 ## Built, waiting to be merged
 
 All of it is on the branch `claude/mating-and-keystone`; the test benches and documents are in its `workbench/` folder.
@@ -30,6 +10,16 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
   router now lays them; an open output is no longer assumed to be connected.
 - **Two sushi intersections, one port:** with splitters (a small ring of its own), and without (four belts, one giant loop). Without
   splitters, a closed block of roads makes a second loop that never mixes; one splitter intersection on the block joins them.
+
+## Built: finely signalled train intersections (`junction/`)
+
+- An algorithm places the fewest chain signals that let the most routes run at once. Model and game agreed on every pair of routes.
+- **T, 30 tiles:** 6 signals reach the most its track allows; 24.7 trains a minute became 37.8.
+- **Four-way, 30 tiles:** signals cannot help it, because its left turns leave no room for any. It needs longer legs.
+- **Four-way, 38 tiles:** 8 signals, 22 of the 26 pairs its track allows, 34.6 trains a minute against 23.0.
+- **Four-way, 54 tiles:** 24 signals, all 26 pairs, 39.4 against 20.8.
+- The signals add no lock-ups on a ring of four Ts, in the model. The four-ways have not been searched for lock-ups.
+- **Next:** routing the track automatically (today it comes from one family of shapes set by numbers), two-way track inside.
 
 ## Running
 
