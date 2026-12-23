@@ -2041,9 +2041,12 @@ w 0 copper +stands/p203_173 +stands/p208_173
 w 0 copper +stands/p203_182 +stands/p208_182
 w 0 copper +stands/p203_220 +stands/p203_223
 w 0 copper +stands/p203_220 +stands/p207_223
+w 0 copper +stands/p203_228 +stands/p203_231
 w 0 copper +stands/p203_228 +stands/p207_229
+w 0 copper +stands/p203_231 +stands/p203_234
 w 0 copper +stands/p203_272 +stands/p205_266
 w 0 copper +stands/p204_141 +stands/p208_133
+w 0 copper +stands/p204_241 +stands/p207_241
 w 0 copper +stands/p204_241 +stands/p212_262
 w 0 copper +stands/p205_266 +stands/p213_266
 w 0 copper +stands/p206_195 +stands/p207_199
@@ -2488,6 +2491,8 @@ e +stands/p203_182 medium-electric-pole 203,182
 e +stands/p203_220 medium-electric-pole 203,220
 e +stands/p203_223 medium-electric-pole 203,223
 e +stands/p203_228 medium-electric-pole 203,228
+e +stands/p203_231 medium-electric-pole 203,231
+e +stands/p203_234 medium-electric-pole 203,234
 e +stands/p203_272 medium-electric-pole 203,272
 e +stands/p204_141 medium-electric-pole 204,141
 e +stands/p204_241 big-electric-pole 204,241
@@ -4065,159 +4070,155 @@ e ~st/b75 transport-belt 212,175 S net=st
 e ~st/b76 transport-belt 212,176 S net=st
 e ~st/b77 transport-belt 212,177 S net=st
 e ~st/b78 transport-belt 212,178 S net=st
-e ~st/b79 transport-belt 212,179 S net=st
-e ~st/b80 transport-belt 212,180 S net=st
-e ~st/b81 transport-belt 212,181 S net=st
-e ~st/b82 transport-belt 212,182 S net=st
-e ~st/b83 transport-belt 212,183 S net=st
-e ~st/b84 transport-belt 212,184 S net=st
-e ~st/b85 transport-belt 212,185 S net=st
-e ~st/b86 transport-belt 212,186 S net=st
-e ~st/b87 transport-belt 212,187 S net=st
-e ~st/b88 transport-belt 212,188 S net=st
-e ~st/b89 transport-belt 212,190 W net=st
-e ~st/b90 transport-belt 211,190 W net=st
-e ~st/b91 transport-belt 210,190 W net=st
-e ~st/b92 transport-belt 209,190 W net=st
-e ~st/b93 transport-belt 208,190 W net=st
-e ~st/b94 transport-belt 207,190 W net=st
-e ~st/b95 transport-belt 206,190 W net=st
-e ~st/b96 transport-belt 205,190 W net=st
-e ~st/b97 transport-belt 204,190 W net=st
-e ~st/b98 transport-belt 203,190 W net=st
-e ~st/b99 transport-belt 202,190 W net=st
-e ~st/b100 transport-belt 201,190 W net=st
-e ~st/b101 transport-belt 200,190 W net=st
-e ~st/b102 transport-belt 199,190 W net=st
-e ~st/b103 transport-belt 198,190 W net=st
-e ~st/b104 transport-belt 197,190 W net=st
-e ~st/b105 transport-belt 196,190 W net=st
-e ~st/b106 transport-belt 195,190 W net=st
-e ~st/b107 transport-belt 194,190 W net=st
-e ~st/b108 transport-belt 193,190 W net=st
-e ~st/b109 transport-belt 192,190 W net=st
-e ~st/b110 transport-belt 191,190 W net=st
-e ~st/b111 transport-belt 190,190 W net=st
-e ~st/b112 transport-belt 189,190 W net=st
-e ~st/b113 transport-belt 188,190 W net=st
-e ~st/b114 transport-belt 187,190 W net=st
-e ~st/b115 transport-belt 186,190 W net=st
-e ~st/b116 transport-belt 185,190 W net=st
-e ~st/b117 transport-belt 184,190 W net=st
-e ~st/b118 transport-belt 183,190 W net=st
-e ~st/b119 transport-belt 182,190 W net=st
-e ~st/b120 transport-belt 181,190 W net=st
-e ~st/b121 transport-belt 180,190 W net=st
-e ~st/b122 transport-belt 179,190 W net=st
-e ~st/b123 transport-belt 178,190 W net=st
-e ~st/b124 transport-belt 177,190 W net=st
-e ~st/b125 transport-belt 176,190 W net=st
-e ~st/b126 transport-belt 175,190 W net=st
-e ~st/b127 transport-belt 174,190 W net=st
-e ~st/b128 transport-belt 173,190 W net=st
-e ~st/b129 transport-belt 172,190 W net=st
-e ~st/b130 transport-belt 171,190 W net=st
-e ~st/b131 transport-belt 170,190 W net=st
-e ~st/b132 transport-belt 169,190 W net=st
-e ~st/b133 transport-belt 168,190 W net=st
-e ~st/b134 transport-belt 167,190 W net=st
-e ~st/b135 transport-belt 166,190 W net=st
-e ~st/b136 transport-belt 165,190 W net=st
-e ~st/b137 transport-belt 164,190 W net=st
-e ~st/b138 transport-belt 163,190 W net=st
-e ~st/b139 transport-belt 162,190 W net=st
-e ~st/b140 transport-belt 161,190 W net=st
-e ~st/b141 transport-belt 160,190 W net=st
-e ~st/b142 transport-belt 159,190 W net=st
-e ~st/b143 transport-belt 158,190 W net=st
-e ~st/b144 transport-belt 157,190 W net=st
-e ~st/b145 transport-belt 156,190 W net=st
-e ~st/b146 transport-belt 155,190 W net=st
-e ~st/b147 transport-belt 154,190 W net=st
-e ~st/b148 transport-belt 153,190 W net=st
-e ~st/b149 transport-belt 152,190 W net=st
-e ~st/b150 transport-belt 151,190 W net=st
-e ~st/b151 transport-belt 150,190 W net=st
-e ~st/b152 transport-belt 149,190 W net=st
-e ~st/b153 transport-belt 148,190 W net=st
-e ~st/b154 transport-belt 147,190 W net=st
-e ~st/b155 transport-belt 146,190 W net=st
-e ~st/b156 transport-belt 145,190 W net=st
-e ~st/b157 transport-belt 144,190 W net=st
-e ~st/b158 transport-belt 143,190 W net=st
-e ~st/b159 transport-belt 142,190 W net=st
-e ~st/b160 transport-belt 141,190 W net=st
-e ~st/b161 transport-belt 213,190 S net=st
-e ~st/b162 transport-belt 213,191 S net=st
-e ~st/b163 transport-belt 213,192 S net=st
-e ~st/b164 transport-belt 213,193 S net=st
-e ~st/b165 transport-belt 213,194 S net=st
-e ~st/b166 transport-belt 213,195 S net=st
-e ~st/b167 transport-belt 213,196 S net=st
-e ~st/b168 transport-belt 213,197 S net=st
-e ~st/b169 transport-belt 213,198 S net=st
-e ~st/b170 transport-belt 213,199 S net=st
-e ~st/b171 transport-belt 213,200 S net=st
-e ~st/b172 transport-belt 213,201 S net=st
-e ~st/b173 transport-belt 213,202 S net=st
-e ~st/b174 transport-belt 213,203 S net=st
-e ~st/b175 transport-belt 213,204 S net=st
-e ~st/b176 transport-belt 213,205 S net=st
-e ~st/b177 transport-belt 213,206 S net=st
-e ~st/b178 transport-belt 213,207 S net=st
-e ~st/b179 transport-belt 213,208 S net=st
-e ~st/b180 transport-belt 213,209 S net=st
-e ~st/b181 transport-belt 213,210 S net=st
-e ~st/b182 transport-belt 213,211 S net=st
-e ~st/b183 transport-belt 213,212 S net=st
-e ~st/b184 transport-belt 213,213 S net=st
-e ~st/b185 transport-belt 213,220 S net=st
-e ~st/b186 transport-belt 213,221 S net=st
-e ~st/b187 transport-belt 213,222 S net=st
-e ~st/b188 transport-belt 213,223 S net=st
-e ~st/b189 transport-belt 213,224 S net=st
-e ~st/b190 transport-belt 213,225 S net=st
-e ~st/b191 transport-belt 213,226 S net=st
-e ~st/b192 transport-belt 213,227 S net=st
-e ~st/b193 transport-belt 213,228 S net=st
-e ~st/b194 transport-belt 213,229 S net=st
-e ~st/b195 transport-belt 213,230 S net=st
-e ~st/b196 transport-belt 213,231 S net=st
-e ~st/b197 transport-belt 213,232 S net=st
-e ~st/b198 transport-belt 213,233 S net=st
-e ~st/b199 transport-belt 213,234 S net=st
-e ~st/b200 transport-belt 213,235 S net=st
-e ~st/b201 transport-belt 213,236 S net=st
-e ~st/b202 transport-belt 213,243 S net=st
-e ~st/b203 transport-belt 213,250 S net=st
-e ~st/b204 transport-belt 213,251 S net=st
-e ~st/b205 transport-belt 213,252 S net=st
-e ~st/b206 transport-belt 213,253 S net=st
-e ~st/b207 transport-belt 213,254 S net=st
-e ~st/b208 transport-belt 213,255 S net=st
-e ~st/b209 transport-belt 213,265 W net=st
-e ~st/b210 transport-belt 212,265 S net=st
-e ~st/b211 transport-belt 217,96 W net=st
-e ~st/b212 transport-belt 216,96 W net=st
-e ~st/b213 transport-belt 215,96 W net=st
-e ~st/b214 transport-belt 214,96 W net=st
-e ~st/b215 transport-belt 207,96 W net=st
-e ~st/b216 transport-belt 206,96 W net=st
-e ~st/b217 transport-belt 205,96 W net=st
+e ~st/b79 transport-belt 212,185 S net=st
+e ~st/b80 transport-belt 212,186 S net=st
+e ~st/b81 transport-belt 212,187 S net=st
+e ~st/b82 transport-belt 212,188 S net=st
+e ~st/b83 transport-belt 212,190 W net=st
+e ~st/b84 transport-belt 211,190 W net=st
+e ~st/b85 transport-belt 210,190 W net=st
+e ~st/b86 transport-belt 209,190 W net=st
+e ~st/b87 transport-belt 208,190 W net=st
+e ~st/b88 transport-belt 207,190 W net=st
+e ~st/b89 transport-belt 206,190 W net=st
+e ~st/b90 transport-belt 205,190 W net=st
+e ~st/b91 transport-belt 204,190 W net=st
+e ~st/b92 transport-belt 203,190 W net=st
+e ~st/b93 transport-belt 202,190 W net=st
+e ~st/b94 transport-belt 201,190 W net=st
+e ~st/b95 transport-belt 200,190 W net=st
+e ~st/b96 transport-belt 199,190 W net=st
+e ~st/b97 transport-belt 198,190 W net=st
+e ~st/b98 transport-belt 197,190 W net=st
+e ~st/b99 transport-belt 196,190 W net=st
+e ~st/b100 transport-belt 195,190 W net=st
+e ~st/b101 transport-belt 194,190 W net=st
+e ~st/b102 transport-belt 193,190 W net=st
+e ~st/b103 transport-belt 192,190 W net=st
+e ~st/b104 transport-belt 191,190 W net=st
+e ~st/b105 transport-belt 190,190 W net=st
+e ~st/b106 transport-belt 189,190 W net=st
+e ~st/b107 transport-belt 188,190 W net=st
+e ~st/b108 transport-belt 187,190 W net=st
+e ~st/b109 transport-belt 186,190 W net=st
+e ~st/b110 transport-belt 185,190 W net=st
+e ~st/b111 transport-belt 184,190 W net=st
+e ~st/b112 transport-belt 183,190 W net=st
+e ~st/b113 transport-belt 182,190 W net=st
+e ~st/b114 transport-belt 181,190 W net=st
+e ~st/b115 transport-belt 180,190 W net=st
+e ~st/b116 transport-belt 179,190 W net=st
+e ~st/b117 transport-belt 178,190 W net=st
+e ~st/b118 transport-belt 177,190 W net=st
+e ~st/b119 transport-belt 176,190 W net=st
+e ~st/b120 transport-belt 175,190 W net=st
+e ~st/b121 transport-belt 174,190 W net=st
+e ~st/b122 transport-belt 173,190 W net=st
+e ~st/b123 transport-belt 172,190 W net=st
+e ~st/b124 transport-belt 171,190 W net=st
+e ~st/b125 transport-belt 170,190 W net=st
+e ~st/b126 transport-belt 169,190 W net=st
+e ~st/b127 transport-belt 168,190 W net=st
+e ~st/b128 transport-belt 167,190 W net=st
+e ~st/b129 transport-belt 166,190 W net=st
+e ~st/b130 transport-belt 165,190 W net=st
+e ~st/b131 transport-belt 164,190 W net=st
+e ~st/b132 transport-belt 163,190 W net=st
+e ~st/b133 transport-belt 162,190 W net=st
+e ~st/b134 transport-belt 161,190 W net=st
+e ~st/b135 transport-belt 160,190 W net=st
+e ~st/b136 transport-belt 159,190 W net=st
+e ~st/b137 transport-belt 158,190 W net=st
+e ~st/b138 transport-belt 157,190 W net=st
+e ~st/b139 transport-belt 156,190 W net=st
+e ~st/b140 transport-belt 155,190 W net=st
+e ~st/b141 transport-belt 154,190 W net=st
+e ~st/b142 transport-belt 153,190 W net=st
+e ~st/b143 transport-belt 152,190 W net=st
+e ~st/b144 transport-belt 151,190 W net=st
+e ~st/b145 transport-belt 150,190 W net=st
+e ~st/b146 transport-belt 149,190 W net=st
+e ~st/b147 transport-belt 148,190 W net=st
+e ~st/b148 transport-belt 147,190 W net=st
+e ~st/b149 transport-belt 146,190 W net=st
+e ~st/b150 transport-belt 145,190 W net=st
+e ~st/b151 transport-belt 144,190 W net=st
+e ~st/b152 transport-belt 143,190 W net=st
+e ~st/b153 transport-belt 142,190 W net=st
+e ~st/b154 transport-belt 141,190 W net=st
+e ~st/b155 transport-belt 213,190 S net=st
+e ~st/b156 transport-belt 213,191 S net=st
+e ~st/b157 transport-belt 213,192 S net=st
+e ~st/b158 transport-belt 213,193 S net=st
+e ~st/b159 transport-belt 213,194 S net=st
+e ~st/b160 transport-belt 213,195 S net=st
+e ~st/b161 transport-belt 213,196 S net=st
+e ~st/b162 transport-belt 213,197 S net=st
+e ~st/b163 transport-belt 213,198 S net=st
+e ~st/b164 transport-belt 213,199 S net=st
+e ~st/b165 transport-belt 213,200 S net=st
+e ~st/b166 transport-belt 213,201 S net=st
+e ~st/b167 transport-belt 213,202 S net=st
+e ~st/b168 transport-belt 213,203 S net=st
+e ~st/b169 transport-belt 213,204 S net=st
+e ~st/b170 transport-belt 213,205 S net=st
+e ~st/b171 transport-belt 213,206 S net=st
+e ~st/b172 transport-belt 213,207 S net=st
+e ~st/b173 transport-belt 213,208 S net=st
+e ~st/b174 transport-belt 213,209 S net=st
+e ~st/b175 transport-belt 213,210 S net=st
+e ~st/b176 transport-belt 213,211 S net=st
+e ~st/b177 transport-belt 213,212 S net=st
+e ~st/b178 transport-belt 213,213 S net=st
+e ~st/b179 transport-belt 213,220 S net=st
+e ~st/b180 transport-belt 213,221 S net=st
+e ~st/b181 transport-belt 213,222 S net=st
+e ~st/b182 transport-belt 213,223 S net=st
+e ~st/b183 transport-belt 213,224 S net=st
+e ~st/b184 transport-belt 213,225 S net=st
+e ~st/b185 transport-belt 213,226 S net=st
+e ~st/b186 transport-belt 213,227 S net=st
+e ~st/b187 transport-belt 213,228 S net=st
+e ~st/b188 transport-belt 213,229 S net=st
+e ~st/b189 transport-belt 213,230 S net=st
+e ~st/b190 transport-belt 213,231 S net=st
+e ~st/b191 transport-belt 213,232 S net=st
+e ~st/b192 transport-belt 213,233 S net=st
+e ~st/b193 transport-belt 213,234 S net=st
+e ~st/b194 transport-belt 213,235 S net=st
+e ~st/b195 transport-belt 213,236 S net=st
+e ~st/b196 transport-belt 213,243 S net=st
+e ~st/b197 transport-belt 213,250 S net=st
+e ~st/b198 transport-belt 213,251 S net=st
+e ~st/b199 transport-belt 213,252 S net=st
+e ~st/b200 transport-belt 213,253 S net=st
+e ~st/b201 transport-belt 213,254 S net=st
+e ~st/b202 transport-belt 213,255 S net=st
+e ~st/b203 transport-belt 213,265 W net=st
+e ~st/b204 transport-belt 212,265 S net=st
+e ~st/b205 transport-belt 217,96 W net=st
+e ~st/b206 transport-belt 216,96 W net=st
+e ~st/b207 transport-belt 215,96 W net=st
+e ~st/b208 transport-belt 214,96 W net=st
+e ~st/b209 transport-belt 207,96 W net=st
+e ~st/b210 transport-belt 206,96 W net=st
+e ~st/b211 transport-belt 205,96 W net=st
 e ~st/s0 splitter 212,189 S net=st
 e ~st/u0 underground-belt 204,98 S net=st ug=in
 e ~st/u1 underground-belt 204,103 S net=st ug=out
 e ~st/u2 underground-belt 212,164 S net=st ug=in
 e ~st/u3 underground-belt 212,169 S net=st ug=out
-e ~st/u4 underground-belt 213,214 S net=st ug=in
-e ~st/u5 underground-belt 213,219 S net=st ug=out
-e ~st/u6 underground-belt 213,237 S net=st ug=in
-e ~st/u7 underground-belt 213,242 S net=st ug=out
-e ~st/u8 underground-belt 213,244 S net=st ug=in
-e ~st/u9 underground-belt 213,249 S net=st ug=out
-e ~st/u10 underground-belt 213,256 S net=st ug=in
-e ~st/u11 underground-belt 213,261 S net=st ug=out
-e ~st/u12 underground-belt 213,262 S net=st ug=in
-e ~st/u13 underground-belt 213,264 S net=st ug=out
-e ~st/u14 underground-belt 213,96 W net=st ug=in
-e ~st/u15 underground-belt 208,96 W net=st ug=out
+e ~st/u4 underground-belt 212,179 S net=st ug=in
+e ~st/u5 underground-belt 212,184 S net=st ug=out
+e ~st/u6 underground-belt 213,214 S net=st ug=in
+e ~st/u7 underground-belt 213,219 S net=st ug=out
+e ~st/u8 underground-belt 213,237 S net=st ug=in
+e ~st/u9 underground-belt 213,242 S net=st ug=out
+e ~st/u10 underground-belt 213,244 S net=st ug=in
+e ~st/u11 underground-belt 213,249 S net=st ug=out
+e ~st/u12 underground-belt 213,256 S net=st ug=in
+e ~st/u13 underground-belt 213,261 S net=st ug=out
+e ~st/u14 underground-belt 213,262 S net=st ug=in
+e ~st/u15 underground-belt 213,264 S net=st ug=out
+e ~st/u16 underground-belt 213,96 W net=st ug=in
+e ~st/u17 underground-belt 208,96 W net=st ug=out
