@@ -6,6 +6,20 @@
 
 The [campaign](kilnway-open.plan) starts at `steady50_ninety`. Each run below replays its own plan. Counts of plates, buildings made, and science packs start at minute 90. Standing structures include the original factory.
 
+### Delivering the western workshops at 1h38
+
+In `kw_tenshop100`, the revised [first reload](kw_dock.lua) targeted ten AM1s. The spider had one, so the dock requested nine. It left the dock with five at 1h36m26s and had nine on board at the end of the tool stop. At 1h38m07s it still had nine. The first western stop moved north to (−72,37), outside the construction radius of the belt and roboport shops.
+
+| Game reading | AM1s aboard | Standing in five-machine workshop | Standing in northern belt and roboport shops |
+|---|---:|---:|---:|
+| 1h35m55s, before the visit | — | 0/5 | 0/4 |
+| 1h38m37s, after 22 seconds at the first stop | 4 | 5/5 | 1/4 |
+| 1h38m56s, after 16 seconds at (−72,65) | 0 | 5/5 | 4/4 |
+
+The last survey also showed the southern belt press at (−70,71). Its gear maker and the underground assembler were still ghosts. These are construction readings. Power, metal supply and production are separate checks.
+
+The [western roboport shop](kw_westport.fk) has four physical nets. Iron feeds the gear maker, which hands gears straight to the press. The steel return draws from seven furnace outlets. A long arm loads the finished ports into the bin. Robots deliver red circuits directly to the press. With iron, steel and 180 red circuits supplied, the [isolated test](kw_westport.py) stored four roboports in nine minutes. The extra pickups and steel routing were checked against both campaigns.
+
 ### Construction at 2h17 and 2h40
 
 These two runs start at 1h30. `kw_crosswind160` used 9dc236e. `kw_seam137` used c11d5b0. Counts of products start at the opening tick. The last column is a later reading from the first run.
@@ -33,7 +47,9 @@ At 2h17 Seam had 819 more standing structures and 61 more builders. It issued th
 
 ### Closing the construction gaps
 
-In Crosswind the five basic assemblers were the only five unbuilt sites in the 146-site [western machine shop](kw_machinefeed.fk) at 2h39m50s. The [underground shop](kw_westtunnel.fk) also lacked its assembler. In Seam the first 31 AM1s were made by 1h38 and that count held through 1h44. The old western shop order went out at 1h42m30s. The plan now issues it at 1h34, requests five machines at the first reload and gives the spider 38 seconds at (−72,46) before heading to the pit.
+In Crosswind the five basic assemblers were the only five unbuilt sites in the 146-site [western machine shop](kw_machinefeed.fk) at 2h39m50s. The [underground shop](kw_westtunnel.fk) also lacked its assembler. In Seam the first 31 AM1s were made by 1h38 and that count held through 1h44. The old western shop order went out at 1h42m30s. The plan now issues it at 1h34. In `kw_shopflight180` the spider left the dock at 1h36m26s with all five requested AM1s aboard. One left at the tool shop. At 1h38m53s all four machines in the belt and roboport shops stood, but all five workshop machines were ghosts. The stop at (−72,46) covered both sets.
+
+The same run issued the six-drill mine at 1h46m15s and the coal crossing three seconds later. At 1h50 it had made 507 steel, 52 underground ends, 81 engines, 49 electric engines and 39 robots. The corresponding Seam counts were 396, 24, 58, 36 and 32. Standing structures were close at 4,892 and 4,911. The new run was behind on AM1s at 31 against 35.
 
 In Seam the ore tunnel order went out at 1h43m38s. The [coal crossing](kw_pitcross.fk) waited until 2h08m12s. At 2h11m50s the ore connection passed and the two coal belts were ghosts. The [six-drill mine](kw_deepcut.fk) never issued. The campaign now opens the mine work at 1h45 with two new ports and the starter orders in place. The coal and ore crossings can build concurrently. In the [supplied test](kw_deepcut.py), 1,497 ore and 514 coal crossed without mixing. The steel bank made 202 steel and delivered 99 to each destination. The separate western hopper can order 45 coal per minute against the 32 furnaces' 43.2 at full load.
 

@@ -12,7 +12,7 @@ At 2h17 the six-drill revision had 8,383 structures and 230 builders. It had iss
 
 The [mobile crew](kw_outrider.py) starts with the parked spider at (14,4). Clear its inherited trash settings, withdraw 16 builders from (−14,−23), then order five drills, 200 belts, a splitter and 38 poles. Ask for the crew last. The port supplies robots through the game's normal inventory orders. Check what actually boarded at 92m40s. The 90-minute spider has a reactor, two personal roboports, a 21.21-tile construction radius and no crew. Vehicle logistics arrives later.
 
-The first stop is the quarry at (68,−6), then the mill at (−3,68). Return to (14,4) to request five AM1s with the mining supplies. Visit the tool shop at (13,32), copper shelf at (−69,4), then the [western workshop](kw_machinefeed.fk) at (−72,46) for 38 seconds. Its five assemblers are all within reach. The workshop issues at 1h34. Continue to the west pit at (−143,75). Release [the southern row](kw_pit_south.fk) at 93m05s with the pole grid for both rows. Stay 35 seconds after arrival, then spend 18 seconds at (−116,59). Release [the northern row](kw_pit_north.fk) after reaching (−57,17). The [two rows](kw_pitrows.py) contain 157 sites and 13 pole connections. Survey the eastern mine at (282,−53) before ordering its 349 sites. After the outer survey, return to the dock via (−32,4).
+The first stop is the quarry at (68,−6), then the mill at (−3,68). Return to (14,4) to request ten AM1s with the mining supplies. Visit the tool shop at (13,32), copper shelf at (−69,4), then the [western workshop](kw_machinefeed.fk) at (−72,37) for 22 seconds. The five workshop machines issue at 1h34. The four competing machines are outside this stop's reach. Spend 16 seconds at (−72,65) for the northern belt press, its gear maker and the [roboport shop](kw_westport.fk). Continue to the west pit at (−143,75). Release [the southern row](kw_pit_south.fk) at 93m05s with the pole grid for both rows. Stay 35 seconds after arrival, then spend 18 seconds at (−116,59). Release [the northern row](kw_pit_north.fk) after reaching (−57,17). The [two rows](kw_pitrows.py) contain 157 sites and 13 pole connections. Survey the eastern mine at (282,−53) before ordering its 349 sites. After the outer survey, return to the dock via (−32,4).
 
 The [starter dock](kw_dock.lua) finds the parked kit-spider within six tiles of (14,4). The first reload returns recovered supplies and targets 225 belts, 45 poles, two splitters and five drills. It assigns distinct inventory slots, preserves pending requests and leaves at least two fuel cells aboard when returning recovered fuel. Construction robots make every transfer. Check the actual cargo before counting it toward an outpost. On each loaded eastbound trip visit (12,−24) and (48,−24) first. The two stops cover the entire 163-site circuit bank. Survey after the second stop, then visit the quarry and the nine eastern mine stops. After that circuit, check for work every 20 minutes while fewer than 21 ports stand. Dispatch when 80 belt jobs or six drill jobs remain and the network has 100 belts or two drills.
 
@@ -150,7 +150,7 @@ python -B kw_shoploads.py
 python -B kw_shopreach.py
 python -B kw_waterfirst.py
 python -B kw_pitcrew.py
-python -B kw_westport.py
+python -B kw_westport.py --lab
 python -B kw_hivefeed.py
 python -B kw_hivefeed_dispatch.py
 python -B kw_hivefeed_campus.py

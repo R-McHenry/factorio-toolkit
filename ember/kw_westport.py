@@ -1,13 +1,13 @@
 """Service the western steel furnaces with their own gear and roboport shop.
 Run from ember with PYTHONPATH=C:/fk. To regenerate, serialize compiled()
-with FK dumps. No simulation or save is needed for these checks.
+with FK dumps. Add --lab for the production test with supplied metals and red circuits.
 """
 from collections import Counter, defaultdict
 from dataclasses import replace
 from functools import lru_cache
 from math import dist
 from pathlib import Path
-import json, re
+import json, re, sys
 
 from fk.api import (Catalog, asks, elaborate, force, judge, read_layout,
                     read_reading, standing_layout)
@@ -160,5 +160,36 @@ def check():
     print(Counter(e.name for e in l.entities.values()))
 
 
+def lab():
+    """Only the robot-delivered circuits go directly into a machine."""
+    from fk.api import Oracle
+    l=compiled()
+    supply=[l.entity('lab/metals'+str(i),'steel-chest',x,y,0,{})
+            for i,(x,y) in enumerate(((-64,60),(-88,71)))]
+    with Oracle(name='kw-west-port',research='none') as o:
+        p=o.paste(l.with_entities(add=supply))
+        assert p.revived==len(l.entities)+2 and not p.dark,p
+        def send(body):return o._send("local s=game.get_surface('oracle')\n"+body)
+        send("""
+        s.find_entity('steel-chest',{-63.5,60.5}).insert{name='iron-plate',count=700}
+        s.find_entity('steel-chest',{-87.5,71.5}).insert{name='steel-plate',count=350}
+        local press=s.find_entity('assembling-machine-1',{-55.5,66.5})
+        local n=press.get_inventory(defines.inventory.crafter_input).insert{name='advanced-circuit',count=180}
+        assert(n==180)
+        """)
+        for m in (3,6,9):
+            o.advance(10800)
+            count=json.loads(send("""
+            local bin=s.find_entity('steel-chest',{-56.5,61.5})
+            local gears=s.find_entity('assembling-machine-1',{-59.5,66.5})
+            local bench=s.find_entity('assembling-machine-1',{-55.5,66.5})
+            rcon.print(helpers.table_to_json({gears=gears.products_finished,
+              ports=bench.products_finished,stored=bin.get_item_count('roboport')}))
+            """))
+            print(m,count,flush=True)
+        assert count['stored']==4 and count['gears']>=180,count
+
+
 if __name__=='__main__':
     check()
+    if '--lab' in sys.argv:lab()

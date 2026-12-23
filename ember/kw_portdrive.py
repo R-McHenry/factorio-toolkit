@@ -105,11 +105,17 @@ on westRecovery repeat 150s when done relaySteel and finished @-81,69 >= 8 and h
 
 
 def expected(text):
+    orders=ORDERS
+    if 'plantWorks: paste ' in text:
+        # Both power ties are ready with the mill. The machine shop
+        # and the next port can be under construction at the same time.
+        orders=orders.replace('when done relaySteel and done westLink and done machineFeed and (made roboport >= 2 or time >= 104m)',
+                              'when done relaySteel and done westLink')
     if 'labPush: paste ' in text:
         from kw_labpush import BOOST,NEW
         assert text.count(BOOST)==1 and NEW in text
-        return ORDERS.replace(BOOST,'')
-    return ORDERS
+        return orders.replace(BOOST,'')
+    return orders
 
 
 def integrated(text):

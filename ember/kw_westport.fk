@@ -1,12 +1,20 @@
 import Assembler from "machines.fk"
 
-module RelayPress box (-7,-7) (1,2) {
+# The construction crew delivers red circuits into the press in batches of 45.
+# A pair of AM1s can export one port every two minutes on these feeds.
+module RelayPress box (-32,-7) (1,11) {
   gears = Assembler<entity=assembling-machine-1,recipe=iron-gear-wheel> @(-4,0)
   press = Assembler<entity=assembling-machine-1,recipe=roboport> @(0,0)
   works = Literal<file="kw_westport.ent"> @(0,0)
-  port plates: in iron-plate @(-7,-6,w)
-  port metal: in steel-plate @(0,2,s)
+  returnLine = Literal<file="kw_westport_steel.ent"> @(-32,6)
+  port plates: in iron-plate @cells (-7,-6) rate=0.75/s
+  port metal: in steel-plate @cells (-32,6) rate=0.375/s
+  port delivery: in advanced-circuit @cells (0,0) rate=0.375/s
+  port bin: out roboport @cells (-1,-5) rate=0.008333333333333333/s
+  net iron: plates -> gears.feed duty=0.375
+  net drive: gears.take duty=0.375 -> press.feed duty=0.08333333333333333
+  net steel: metal -> press.feed duty=0.08333333333333333
+  net ports: press.take duty=0.08333333333333333 -> bin
 }
 
 west = RelayPress @(-56,66)
-returnLine = Literal<file="kw_westport_steel.ent"> @(-88,72)
