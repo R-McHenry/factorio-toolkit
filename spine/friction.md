@@ -167,3 +167,8 @@ nets is that net's, or a finding that says the hands are the matter. What I do: 
 ## A cells port over a hole counts the hole
 A cells port is a filled rectangle (M17), so the port of a ring covers its middle too. A machine in there counts as touching the ring: with its hand onto the ring left out the
 compile is still complete. Expected: a port that may list its cells, or one that counts only cells where the module has something. What I do: makers outside the ring, or a look at the hands inside.
+
+## A module's belt that runs on into another net's belt goes unsaid
+`mall2.fk` at f644d65: `OntoFour` (four hands along a line that ends at the last hand), placed so that the line's end faces the ring of the loop two cells on. The compile is `complete`; in the game
+the copper side-loads onto the ring past every limit. The net `cu` ends at `cu.feed` for the judge, and `loop` is another net, `limited`. Expected: `leak cu reaches ...`, as for a routed belt.
+What I do: the same line running the other way (`OntoFourE`), its end facing nothing.

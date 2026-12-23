@@ -1,6 +1,6 @@
 # The second mall (west slot 260-283): what takes red and blue circuits, steel by the hundred and concrete.
 # The same loop as mall.fk; robots bring only what comes a few at a time.
-import Reader, OntoLine, OntoFour, OntoAsk, Inner, Make, Off from "sushi.fk"
+import Reader, OntoLine, OntoFourE, OntoAsk, Inner, Make, Off from "sushi.fk"
 import Out, Port from "mall.fk"
 import Buffer from "buffer.fk"
 param m = assembling-machine-2
@@ -30,7 +30,7 @@ st = OntoLine<item=steel-plate, limit=60, hand=$hand> @(85, 269, rot 1)
 rc = OntoLine<item=advanced-circuit, limit=40, hand=$hand> @(85, 270, rot 1)
 pu = OntoLine<item=processing-unit, limit=10, hand=$hand> @(85, 271, rot 1)
 br = OntoLine<item=stone-brick, limit=10, hand=$hand> @(85, 272, rot 1)
-cu = OntoFour<item=copper-plate, limit=130, hand=$hand, belt=$belt> @(83, 272, rot 3)      # from inside, onto the makers' lane: the other is full
+cu = OntoFourE<item=copper-plate, limit=130, hand=$hand, belt=$belt> @(83, 272, rot 3)      # from inside, onto the makers' lane: the other is full
 # parts robots bring
 co = OntoAsk<item=concrete, limit=40, count=100, hand=$hand> @(82, 274, rot 2)
 ee = OntoAsk<item=electric-engine-unit, limit=8, count=20, hand=$hand> @(80, 274, rot 2)

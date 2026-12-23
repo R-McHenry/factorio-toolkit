@@ -79,6 +79,32 @@ module OntoFour<item, limit, hand = inserter, belt = transport-belt> box (0, -1)
   port g4: wire h4.circuit
 }
 
+# The same with the line coming in at the west end from the north and running east: where a line running west would end facing another belt, and run onto it.
+module OntoFourE<item, limit, hand = inserter, belt = transport-belt> box (0, -1) (3, 0) {
+  b = Literal<file="ents/ontofour_e.ent", belt=$belt, hand=$hand> @(0, 0)
+  set h1: use_filters = true
+  set h1: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h1: circuit_enabled = true
+  set h1: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  set h2: use_filters = true
+  set h2: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h2: circuit_enabled = true
+  set h2: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  set h3: use_filters = true
+  set h3: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h3: circuit_enabled = true
+  set h3: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  set h4: use_filters = true
+  set h4: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h4: circuit_enabled = true
+  set h4: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  port feed: in $item @(0, -1, n)
+  port g1: wire h1.circuit
+  port g2: wire h2.circuit
+  port g3: wire h3.circuit
+  port g4: wire h4.circuit
+}
+
 # Off the loop into the network's stock while the network holds fewer than `limit`: a mall's loop carries what the bus
 # does, so a hand and a chest inside it are a store for robots, a planet's freight or a ship's.
 module Off<item, limit, hand = fast-inserter> box (0, 0) (0, 1) {

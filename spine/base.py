@@ -246,7 +246,7 @@ def joined(lay, rest, mine):
     return out
 
 
-def split(lay, which, path):
+def split(lay, which, path, settled=False):
     """`lay` without the pieces `which` (a list of how their keys start, a test of key and cell, or a box) picks: those are written to `path`.
     A box is what is pasted first, a list or a test what is pasted later; the later of the two carries what its wires lead to in the other: a pole, or a hand
     as it is set."""
@@ -269,6 +269,9 @@ def split(lay, which, path):
         rest = dataclasses.replace(rest, wires=tuple(rest.wires) + tuple(joined(lay, rest, mine)))
     write_layout(piece, path)
     lone = islands(read_layout(path))
+    if lone and not settled:               # writing a layout joins the poles its wires left out: write it whole, then split what came of it
+        write_layout(lay, path)
+        return split(read_layout(path), which, path, settled=True)
     print(f"  {os.path.basename(path)}: {len(piece.entities)} entities" + (f", poles joined to nothing: {lone[:4]}" if lone else ""))
     return rest
 

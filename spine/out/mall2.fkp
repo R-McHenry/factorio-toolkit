@@ -184,36 +184,33 @@ cover stands
 w 0 copper +power/p0 +power/p4
 w 0 copper +power/p1 +power/p16
 w 0 copper +power/p1 +power/p20
-w 0 copper +power/p2 +power/p7
+w 0 copper +power/p2 +power/p6
 w 0 copper +power/p2 +power/p8
-w 0 copper +power/p3 +power/p7
+w 0 copper +power/p2 +power/p18
 w 0 copper +power/p3 +power/p9
+w 0 copper +power/p3 +power/p10
 w 0 copper +power/p3 +power/p19
-w 0 copper +power/p4 +power/p14
+w 0 copper +power/p4 +power/p15
 w 0 copper +power/p4 +power/p19
-w 0 copper +power/p5 +power/p14
+w 0 copper +power/p5 +power/p15
 w 0 copper +power/p5 +power/p17
 w 0 copper +power/p5 +power/p20
-w 0 copper +power/p6 +power/p8
-w 0 copper +power/p6 +power/p18
-w 0 copper +power/p7 =counts/p1
-w 0 copper +power/p8 +power/p15
+w 0 copper +power/p6 +power/p7
+w 0 copper +power/p6 +power/p9
 w 0 copper +power/p8 +power/p21
-w 0 copper +power/p10 +power/p12
-w 0 copper +power/p10 =counts/p1
-w 0 copper +power/p11 +power/p16
-w 0 copper +power/p12 +power/p17
-w 0 copper +power/p13 +power/p18
-w 0 copper +power/p15 =counts/p1
+w 0 copper +power/p9 =counts/p1
+w 0 copper +power/p11 +power/p13
+w 0 copper +power/p11 =counts/p1
+w 0 copper +power/p12 +power/p16
+w 0 copper +power/p13 +power/p17
+w 0 copper +power/p14 +power/p18
 w 0 copper +power/p16 +stands/p46_255
-w 0 copper +power/p19 =counts/p1
-w 0 copper +power/p21 +power/p22
+w 0 copper +power/p22 +power/p23
+w 0 copper +power/p22 +stands/p86_250
 w 0 copper +power/p23 +power/p24
-w 0 copper +power/p23 +stands/p86_250
 w 0 copper +power/p24 +power/p25
 w 0 copper +power/p25 +power/p26
-w 0 copper +power/p26 +power/p27
-w 0 copper +power/p27 +stands/p44_255
+w 0 copper +power/p26 +stands/p44_255
 w 0 copper +stands/p44_255 +stands/p46_255
 w counts red =counts/p1 i5/l/out
 w counts red =counts/p1 i6/l/out
@@ -237,32 +234,31 @@ w counts red rc/l/h st/l/h
 w counts red read/r/b st/l/h
 e +power/p0 medium-electric-pole 58,268 power=0
 e +power/p1 medium-electric-pole 51,266 power=0
-e +power/p2 medium-electric-pole 77,268 power=0
+e +power/p2 medium-electric-pole 82,268 power=0
 e +power/p3 medium-electric-pole 65,268 power=0
 e +power/p4 medium-electric-pole 59,272 power=0
 e +power/p5 medium-electric-pole 50,272 power=0
-e +power/p6 medium-electric-pole 83,268 power=0
-e +power/p7 medium-electric-pole 70,268 power=0
-e +power/p8 medium-electric-pole 80,271 power=0
-e +power/p9 medium-electric-pole 66,260 power=0
-e +power/p10 medium-electric-pole 66,280 power=0
-e +power/p11 medium-electric-pole 57,260 power=0
-e +power/p12 medium-electric-pole 57,280 power=0
-e +power/p13 medium-electric-pole 75,260 power=0
-e +power/p14 medium-electric-pole 57,272 power=0
-e +power/p15 medium-electric-pole 74,275 power=0
+e +power/p6 medium-electric-pole 75,268 power=0
+e +power/p7 medium-electric-pole 75,275 power=0
+e +power/p8 medium-electric-pole 83,274 power=0
+e +power/p9 medium-electric-pole 68,269 power=0
+e +power/p10 medium-electric-pole 66,260 power=0
+e +power/p11 medium-electric-pole 66,280 power=0
+e +power/p12 medium-electric-pole 57,260 power=0
+e +power/p13 medium-electric-pole 57,280 power=0
+e +power/p14 medium-electric-pole 75,260 power=0
+e +power/p15 medium-electric-pole 57,272 power=0
 e +power/p16 medium-electric-pole 50,262 power=0
 e +power/p17 medium-electric-pole 50,278 power=0
 e +power/p18 medium-electric-pole 82,262 power=0
 e +power/p19 medium-electric-pole 65,271 power=0
 e +power/p20 medium-electric-pole 49,268 power=0
-e +power/p21 medium-electric-pole 83,274 power=0
-e +power/p22 medium-electric-pole 82,277 power=0
-e +power/p23 medium-electric-pole 79,246 power=0
-e +power/p24 medium-electric-pole 70,246 power=0
-e +power/p25 medium-electric-pole 61,246 power=0
-e +power/p26 medium-electric-pole 53,246 power=0
-e +power/p27 medium-electric-pole 44,246 power=0
+e +power/p21 medium-electric-pole 82,276 power=0
+e +power/p22 medium-electric-pole 79,246 power=0
+e +power/p23 medium-electric-pole 70,246 power=0
+e +power/p24 medium-electric-pole 61,246 power=0
+e +power/p25 medium-electric-pole 53,246 power=0
+e +power/p26 medium-electric-pole 44,246 power=0
 e +stands/p44_255 medium-electric-pole 44,255
 e +stands/p46_255 medium-electric-pole 46,255
 e +stands/p86_250 medium-electric-pole 86,250
@@ -271,10 +267,10 @@ e br/b/b transport-belt 86,272 W
 e br/l/h fast-inserter 85,272 E circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"stone-brick","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"stone-brick","quality":"normal"}]' use_filters=true
 e co/c/m/m requester-chest 82,275 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"concrete","quality":"normal"}],"index":1}]}'
 e co/l/h fast-inserter 82,274 S circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"concrete","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"concrete","quality":"normal"}]' use_filters=true
-e cu/b/1 transport-belt 82,272 S
-e cu/b/3 transport-belt 82,271 S
-e cu/b/5 transport-belt 82,270 S
-e cu/b/7 transport-belt 82,269 S
+e cu/b/1 transport-belt 82,272
+e cu/b/3 transport-belt 82,271
+e cu/b/5 transport-belt 82,270
+e cu/b/7 transport-belt 82,269
 e cu/b/h1 fast-inserter 83,272 W circuit_condition='{"comparator":"<","constant":130,"first_signal":{"name":"copper-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
 e cu/b/h2 fast-inserter 83,271 W circuit_condition='{"comparator":"<","constant":130,"first_signal":{"name":"copper-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
 e cu/b/h3 fast-inserter 83,270 W circuit_condition='{"comparator":"<","constant":130,"first_signal":{"name":"copper-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
@@ -574,10 +570,13 @@ e st/b/b transport-belt 86,269 W
 e st/l/h fast-inserter 85,269 E circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"steel-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
 e storen/m/m passive-provider-chest 86,261
 e stores/m/m passive-provider-chest 86,279
-e ~br/b0 transport-belt 92,271 S net=br
-e ~br/b1 transport-belt 92,272 W net=br
-e ~br/u0 underground-belt 91,272 W net=br ug=in
-e ~br/u1 underground-belt 87,272 W net=br ug=out
+e ~br/b0 transport-belt 92,271 W net=br
+e ~br/b1 transport-belt 91,271 S net=br
+e ~br/b2 transport-belt 91,272 W net=br
+e ~br/b3 transport-belt 90,272 W net=br
+e ~br/b4 transport-belt 89,272 W net=br
+e ~br/b5 transport-belt 88,272 W net=br
+e ~br/b6 transport-belt 87,272 W net=br
 e ~cu/b0 transport-belt 92,273 W net=cu
 e ~cu/b1 transport-belt 91,273 W net=cu
 e ~cu/b2 transport-belt 90,273 W net=cu
@@ -588,16 +587,18 @@ e ~cu/b6 transport-belt 86,273 W net=cu
 e ~cu/b7 transport-belt 85,273 S net=cu
 e ~cu/b8 transport-belt 85,274 S net=cu
 e ~cu/b9 transport-belt 85,275 S net=cu
-e ~cu/b10 transport-belt 85,276 W net=cu
-e ~cu/b11 transport-belt 84,276 W net=cu
-e ~cu/b12 transport-belt 83,276 W net=cu
-e ~cu/b13 transport-belt 82,276 W net=cu
-e ~cu/b14 transport-belt 81,276 net=cu
-e ~cu/b15 transport-belt 81,275 net=cu
-e ~cu/b16 transport-belt 81,268 E net=cu
-e ~cu/b17 transport-belt 82,268 S net=cu
-e ~cu/u0 underground-belt 81,274 net=cu ug=in
-e ~cu/u1 underground-belt 81,269 net=cu ug=out
+e ~cu/b10 transport-belt 85,276 S net=cu
+e ~cu/b11 transport-belt 85,277 W net=cu
+e ~cu/b12 transport-belt 84,277 W net=cu
+e ~cu/b13 transport-belt 83,277 W net=cu
+e ~cu/b14 transport-belt 82,277 W net=cu
+e ~cu/b15 transport-belt 81,277 W net=cu
+e ~cu/b16 transport-belt 80,277 net=cu
+e ~cu/b17 transport-belt 80,271 E net=cu
+e ~cu/b18 transport-belt 81,271 S net=cu
+e ~cu/b19 transport-belt 81,272 E net=cu
+e ~cu/u0 underground-belt 80,276 net=cu ug=in
+e ~cu/u1 underground-belt 80,272 net=cu ug=out
 e ~fe/b0 transport-belt 92,264 net=fe
 e ~fe/b1 transport-belt 92,263 W net=fe
 e ~fe/b2 transport-belt 91,263 S net=fe

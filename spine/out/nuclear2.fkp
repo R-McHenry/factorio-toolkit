@@ -39,7 +39,13 @@ net water
 cover power
 cover stands
 w 0 copper +stands/p424_86 west/a/94
+w 0 copper +stands/p432_52 west/a/93
+w 0 copper +stands/p459_52 east/a/94
+w 0 copper +stands/p459_79 east/a/93
 e +stands/p424_86 medium-electric-pole 424,86
+e +stands/p432_52 medium-electric-pole 432,52 power=0
+e +stands/p459_52 medium-electric-pole 459,52 power=0
+e +stands/p459_79 medium-electric-pole 459,79 power=0
 e east/a/1 heat-pipe 476,65 E
 e east/a/2 heat-pipe 476,66 E
 e east/a/3 heat-pipe 475,65 E

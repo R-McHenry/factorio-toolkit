@@ -218,3 +218,7 @@
 - Ask of each thing robots fetch: which chest is that from, and who fills it? The makers of combinators, and now of lasers, asked for green circuits, and the only ones in store lay there since the starter came down. That works for hours, and then it does not.
 - A trigger can listen to anything that stands. A rod nobody else uses is a flag: it says "come home" to the rounds of the spider, and the map shows that it was said.
 - A defence that wants carrying, magazines or a spider's rockets, is a job for ever. As soon as there is power to spare, buy the kind that only wants a wire.
+- A loop has to have room for what it is told to hold. Each limit looked modest, but they added up to a lane and a half, the belt closed up, and what was short was always the item that found no gap: one
+  plate of copper while the bus lay full. Hands outside the ring fill the inner lane, hands inside it the outer one; keep each at three quarters or less, and an item's limit is also all of it that a lap brings.
+- Play what comes next before the run gets there: the run's own save on a bench, the next hours built free, the clock let go. The second mall's silo, its floors and its reactors were all starving, and that
+  cost an evening on the bench instead of a day of the run.
