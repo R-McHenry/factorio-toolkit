@@ -762,7 +762,7 @@ paste out/plant.fkp @0,0 ghosts
       at +6m
       game --file spider.lua go 2,-16       # and one for the warm line to the east
       when built west1a
-      game --file spider.lua go -18,-16
+      game --file spider.lua go -18,-5      # from here its robots reach the towers in the north and the hearth in the south
       at +10s
       when arrived kit-spider
       # sixty warm the two power towers and their exchangers; the rest is the hearth's, whose hands feed it from its chests till solid fuel comes

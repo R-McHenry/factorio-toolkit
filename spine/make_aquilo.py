@@ -376,7 +376,7 @@ if __name__ == "__main__":
     write_layout(split(west, ["hands/pad"], os.path.join(OUT, "aquilo_pad.fkp")), os.path.join(OUT, "aquilo_west.fkp"))       # the pad lies south, the corner's end north: two stands for the spider
     lines(lay, [("brine", (1, 15), [(79, 2), (90, 10), (92, 17)]), ("fluor", (-3, 15), [(-50, 63)])], (-60, -20, 98, 80), hard("aquilo"))
     # what the works make for themselves, and the silo, are pasted when the rest stands
-    rest = lay
+    rest = lay.with_entities(remove=["hands/pad"])            # the pad is out/aquilo_pad.fkp's alone: pasted over again it forgets what it asks for, and a ship lay over it with four hundred heat pipes for nobody
     for file, keys in (("aquilo_silo", ["hands/silo"]), ("aquilo_cells", [f"{k}/" for k in ("ket", "pk1", "pk2", "pk3", "pk4", "cool1", "cool2", "gun")])):
         rest = split(rest, keys, os.path.join(OUT, file + ".fkp"))
     print("  aquilo without them:", write_layout(rest, os.path.join(OUT, "aquilo.fkp")).entities, "entities")
