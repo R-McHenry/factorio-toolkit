@@ -19,7 +19,7 @@ DEFAULT=('returnlift','toolfeed','copperyard','portworks','stoneworks','presslin
          'mineunlock_direct','mineunlock_arms','mineunlock_supply',
          'clockwork','armworks','rigshop','ironworks','relayworks_steel','steelexport',
          'pit_south','pit_north','steelcut','scholar_steel','scholar_motors','researchdrive','motorsupply',
-         'blueboost','crank','pitcross','deepcut','armfeed','amspur','westtunnel','westport',
+         'blueboost','underdrive','pitcross','deepcut','armfeed','amspur','westtunnel','westport',
          'machinefeed','linepress','linepress_out','presslift_gears','scholar_east')
 
 
@@ -28,11 +28,12 @@ def source(stem):
     if stem in ('returnlift','walllift'):
         from kw_pitstart import routed
         design,table,layout=routed(stem)
-    elif stem in ('crank','rigshop','clockwork'):
+    elif stem in ('crank','underdrive','rigshop','clockwork'):
         # Judge the actual routes. The starter long arm machine and bin
         # are already built by the time the four new gear sites are issued.
         from fk.api import read_layout
-        design=elaborate('kw_'+stem+'.fk')
+        contract='crank' if stem=='underdrive' else stem
+        design=elaborate('kw_'+contract+'.fk')
         layout=read_layout('kw_'+stem+'.fkp')
         if stem=='clockwork':
             parent=standing_layout(design)

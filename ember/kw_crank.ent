@@ -1,32 +1,5 @@
 inserter -27,20 W use_filters=true filters='[{"index":1,"name":"iron-plate"}]'
-transport-belt -26,20 E
-transport-belt -25,20 E
-transport-belt -24,20 E
-transport-belt -23,20 E
-transport-belt -22,20 E
-transport-belt -21,20 E
-long-handed-inserter -19,20 W
-transport-belt -17,20 E
-transport-belt -16,20 E
-transport-belt -15,20 E
-long-handed-inserter -13,20 W
-transport-belt -11,20 E
-transport-belt -10,20 E
-transport-belt -9,20 E
-transport-belt -8,20 E
-transport-belt -7,20 E
-transport-belt -6,20 E
-long-handed-inserter -4,20 W
-transport-belt -2,20 E
-transport-belt -1,20 E
 transport-belt 0,20 N
-transport-belt 0,19 N
-transport-belt 0,18 N
-transport-belt 0,17 N
-transport-belt 0,16 N
-long-handed-inserter 0,14 S
-transport-belt 0,12 N
-transport-belt 0,11 N
 small-electric-pole -4,19
 inserter 11,2 S
 long-handed-inserter 11,-2 S

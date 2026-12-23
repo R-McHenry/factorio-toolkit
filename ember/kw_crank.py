@@ -1,4 +1,4 @@
-"""FK-routed western iron feed. Four long arms cross the busy lanes.
+"""FK-routed western iron feed. FK tunnels below two poles, steel and copper.
 The supplied test makes gears, pipes and engines from iron and steel.
 """
 from collections import Counter
@@ -14,23 +14,31 @@ def extension(save=False):
     force(research='none')
     d,t,l=compiled('crank')
     add=[]
-    for module,x,y in [('ToPipe',-26,25),('ToGears',-14,23)]:
+    blocked={(-44,42),(-38,42),(-29,42),(-26,37),
+             (-17,27),(-20,30),(-12,30),(-14,24),(-15,23),(-16,23)}
+    spans=[('AcrossSteel',-52,42),('AcrossCopper',-26,33),
+           ('ToPipe',-26,25),('ToGears',-14,23)]
+    for module,x,y in spans:
         design,tasks,base=compiled('crankrun',module=module)
-        avoid={(a-x,b-y) for a,b in [(-17,27),(-20,30),(-12,30),(-14,24),(-15,23),(-16,23)]}
-        options=Options(keep_off=frozenset(avoid),work=7000,effort=Scoped(Effort(inserters=('inserter',),ground=True)))
-        r=route(design,base,tasks,options=options)
-        check(design,tasks,r.layout)
-        for k,e in r.layout.entities.items():
-            a,b=r.layout.xy(e)
-            assert e.name=='transport-belt' and dict(e.attrs)=={'net':'iron'}
-            # The two runs belong to the same plate net in the parent.
-            add.append(l.entity('mill/lifts/'+module+str(len(add)),e.name,a+x,b+y,r.layout.dir(e) or 0,{'net':'mill/plates'}))
+        avoid=frozenset((a-x,b-y) for a,b in blocked)
+        options=Options(keep_off=avoid,work=15000,effort=Scoped(Effort(inserters=('inserter',),ground=True)))
+        segment=route(design,base,tasks,options=options).layout
+        check(design,tasks,segment)
+        for k,e in segment.entities.items():
+            a,b=segment.xy(e)
+            assert e.name in ('transport-belt','underground-belt')
+            assert (a+x,b+y) not in blocked and dict(e.attrs)['net']=='iron'
+            # Preserve the router's underground end and direction on the parent net.
+            attrs=dict(e.attrs,net='mill/plates')
+            add.append(l.entity('mill/lifts/'+module+str(len(add)),e.name,a+x,b+y,segment.dir(e) or 0,attrs))
     new=l.with_entities(add=add)
-    print(len(add),'routed',flush=True)
-    interrupt(d,t,new,[(-45,42),(-39,42),(-30,42),(-26,36),(-26,32),(-15,25),(-10,23),(-15,20)])
-    assert not any(e.name=='underground-belt' for e in new.entities.values())
-    if save:write_layout(new,'kw_crank.fkp',catalog=Catalog.load())
-    built=read_layout('kw_crank.fkp')
+    ends=sorted(new.xy(e) for e in add if e.name=='underground-belt')
+    assert len(ends)==8 and len({new.xy(e) for e in new.entities.values()})==len(new.entities)
+    assert [new.xy(e) for e in new.entities.values() if e.name=='long-handed-inserter']==[(-15,20)]
+    print(len(add),'routed, four tunnels',ends,flush=True)
+    interrupt(d,t,new,ends+[(-26,32),(-15,25),(-10,23),(-15,20)])
+    if save:write_layout(new,'kw_underdrive.fkp',catalog=Catalog.load())
+    built=read_layout('kw_underdrive.fkp')
     assert signatures(built)==signatures(new)
     return built
 
@@ -99,5 +107,5 @@ def lab(l):
 
 if __name__=='__main__':
     l=extension('--build' in sys.argv)
-    print(len(l.entities),'placements, eight deliberate breaks detected')
+    print(len(l.entities),'placements, twelve deliberate breaks detected')
     if '--lab' in sys.argv:lab(l)

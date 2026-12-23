@@ -10,3 +10,18 @@ module ToGears box (0,0) (4,2) {
   port take: out iron-plate @(4,0,n) rate=0.4/s
   net iron: feed -> take
 }
+
+# Cross both power poles and the northbound steel belt. Only the eastbound
+# row is available. Its reserved tiles come from the assembled factory.
+module AcrossSteel box (0,0) (25,0) {
+  port feed: in iron-plate @(0,0,w) rate=0.8/s
+  port take: out iron-plate @(25,0,e) rate=0.8/s
+  net iron: feed -> take
+}
+
+# Tunnel under copper on the approach to the engine parts presses.
+module AcrossCopper box (0,0) (0,8) {
+  port feed: in iron-plate @(0,8,s) rate=0.8/s
+  port take: out iron-plate @(0,0,n) rate=0.8/s
+  net iron: feed -> take
+}

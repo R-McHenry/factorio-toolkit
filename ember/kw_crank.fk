@@ -1,5 +1,6 @@
 import Assembler from "machines.fk"
 
+# The four routed spans in kw_crankrun.fk join the plate pickup and both presses.
 # The pipe arm crosses steel and drops on the far lane beside gears.
 module EngineFeed box (-27,-2) (16,20) {
   press = Assembler<entity=assembling-machine-2,recipe=pipe> @(11,0)
