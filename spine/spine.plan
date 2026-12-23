@@ -577,7 +577,6 @@ paste out/plant.fkp @0,0 ghosts
       decon 538,-10,538,-10
       paste out/outpost_under.fkp @0,0 ghosts      # one port further on, toward the colony whose worms shoot the robots over the sown ground
       when built scrap1
-      paste out/sown_under.fkp @0,0 ghosts
       game --file out/cargo_fulgora.lua pad=-4,-10 trip=3
       game --file out/cargo_fulgora.lua hub=swallow trip=3
       works1f: paste out/fulgora.fkp @0,0 ghosts on fulgora
@@ -945,6 +944,11 @@ paste out/plant.fkp @0,0 ghosts
       reach2: paste out/outpost_east.fkp @0,0 ghosts
       when built reach2 and have land-mine >= 200
       paste out/sown_east.fkp @0,0 ghosts
+    ]
+    [ # builders before plastic: their batteries want acid, acid sulfur, and sulfur the petroleum that three plastic plants drank up; forty-four robots were left of two hundred
+      when done reach2 and have land-mine >= 100
+      paste out/yield_oil.fkp @0,0 ghosts
+      paste out/sown_under.fkp @0,0 ghosts      # and the far colony, whose worms shoot most of them
     ]
   )
 ]
