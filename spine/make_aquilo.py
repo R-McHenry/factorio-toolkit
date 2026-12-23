@@ -34,8 +34,8 @@ works += [  # ice onto the belt and off it, fuel into stock, and what stock has 
     # ice nobody took: the belt's far end grinds it, and till that stands and is warm a chest at the near end holds 2400, or the ice stops the
     # ammonia, that the fuel, and that the heat
     "fast-inserter -23,-10 N" + pick("ice"), "passive-provider-chest -23,-9",
-    "fast-inserter 17,2 E" + pick("ice"), "fast-inserter 17,4 E" + pick("ice"),
-    *[f"transport-belt {x},{y} {d}" for x, y, d in ((16, 5, "E"), (17, 5, "E"), (18, 5, "N"), (18, 4, "N"))],
+    "fast-inserter 17,4 E" + pick("ice"),
+    *[f"transport-belt {x},{y} {d}" for x, y, d in ((16, 5, "E"), (17, 5, "E"), (18, 5, "N"))],
     # lithium plates into stock, and the cryogenic plants made of them
     "inserter 4,1 N" + under("lithium-plate", 300), "passive-provider-chest 4,2",
     "assembling-machine-2 -14,2 recipe=cryogenic-plant", "inserter -14,4 S", "inserter -16,2 E" + under("cryogenic-plant", 4), "passive-provider-chest -17,2",

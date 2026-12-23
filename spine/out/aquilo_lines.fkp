@@ -3,10 +3,14 @@ inst cool1 module origin 10,-14 rot 1 box -2,-2,2,2
 inst cool1/m literal origin 10,-14 rot 1
 inst cool2 module origin 18,-11 rot 3 box -2,-2,2,2
 inst cool2/m literal origin 18,-11 rot 3
+inst fresh module origin 17,2 rot 1 box 0,0,0,0
+inst fresh/l literal origin 17,2 rot 1
 inst fuel module origin -24,-21 rot 0 box -1,-1,1,1
 inst fuel/m literal origin -24,-21 rot 0
 inst grind module origin 15,2 rot 2 box -1,-2,0,1
 inst grind/m literal origin 15,2 rot 2
+inst ground module origin 18,4 rot 2 box 0,0,0,0
+inst ground/r literal origin 18,4 rot 2
 inst gun module origin -1,-20 rot 1 box -2,-2,2,2
 inst gun/m literal origin -1,-20 rot 1
 inst hands literal origin 0,0 rot 0

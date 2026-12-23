@@ -3,10 +3,14 @@ inst cool1 module origin 10,-14 rot 1 box -2,-2,2,2
 inst cool1/m literal origin 10,-14 rot 1
 inst cool2 module origin 18,-11 rot 3 box -2,-2,2,2
 inst cool2/m literal origin 18,-11 rot 3
+inst fresh module origin 17,2 rot 1 box 0,0,0,0
+inst fresh/l literal origin 17,2 rot 1
 inst fuel module origin -24,-21 rot 0 box -1,-1,1,1
 inst fuel/m literal origin -24,-21 rot 0
 inst grind module origin 15,2 rot 2 box -1,-2,0,1
 inst grind/m literal origin 15,2 rot 2
+inst ground module origin 18,4 rot 2 box 0,0,0,0
+inst ground/r literal origin 18,4 rot 2
 inst gun module origin -1,-20 rot 1 box -2,-2,2,2
 inst gun/m literal origin -1,-20 rot 1
 inst hands literal origin 0,0 rot 0
@@ -157,17 +161,17 @@ e hands/79 inserter -26,-26 W connect_to_logistic_network=true logistic_conditio
 e hands/80 passive-provider-chest -25,-26
 e hands/104 fast-inserter -23,-10 filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
 e hands/105 passive-provider-chest -23,-9
-e hands/148 solar-panel -29,-7
-e hands/149 solar-panel -26,-7
-e hands/150 solar-panel -29,-4
-e hands/151 solar-panel -26,-4
-e hands/152 solar-panel -23,-4
-e hands/153 solar-panel -17,-4
-e hands/154 solar-panel -14,-4
-e hands/155 solar-panel -29,4
-e hands/156 solar-panel -26,4
-e hands/157 solar-panel -23,4
-e hands/158 solar-panel -20,4
+e hands/146 solar-panel -29,-7
+e hands/147 solar-panel -26,-7
+e hands/148 solar-panel -29,-4
+e hands/149 solar-panel -26,-4
+e hands/150 solar-panel -23,-4
+e hands/151 solar-panel -17,-4
+e hands/152 solar-panel -14,-4
+e hands/153 solar-panel -29,4
+e hands/154 solar-panel -26,4
+e hands/155 solar-panel -23,4
+e hands/156 solar-panel -20,4
 e hands/port roboport -20,-7
 e hands/port_s-6 storage-chest -23,-6
 e hands/port_s-7 storage-chest -23,-7

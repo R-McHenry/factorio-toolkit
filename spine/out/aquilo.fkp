@@ -3,10 +3,14 @@ inst cool1 module origin 10,-14 rot 1 box -2,-2,2,2
 inst cool1/m literal origin 10,-14 rot 1
 inst cool2 module origin 18,-11 rot 3 box -2,-2,2,2
 inst cool2/m literal origin 18,-11 rot 3
+inst fresh module origin 17,2 rot 1 box 0,0,0,0
+inst fresh/l literal origin 17,2 rot 1
 inst fuel module origin -24,-21 rot 0 box -1,-1,1,1
 inst fuel/m literal origin -24,-21 rot 0
 inst grind module origin 15,2 rot 2 box -1,-2,0,1
 inst grind/m literal origin 15,2 rot 2
+inst ground module origin 18,4 rot 2 box 0,0,0,0
+inst ground/r literal origin 18,4 rot 2
 inst gun module origin -1,-20 rot 1 box -2,-2,2,2
 inst gun/m literal origin -1,-20 rot 1
 inst hands literal origin 0,0 rot 0
@@ -110,6 +114,7 @@ w 0 copper +power/p19 +power/p20
 w 0 copper +power/p21 +power/p28
 w 0 copper +power/p22 +power/p26
 w 0 copper +power/p23 +power/p30
+w ground red fresh/l/h ground/r/b
 w heat0 red hot0/m/m spark0/l/h
 w heat1 red hot1/m/m spark1/l/h
 w heat2 red hearth/m/m spark2/l/h
@@ -145,8 +150,10 @@ e +power/p27 medium-electric-pole 9,2 power=0
 e +power/p28 medium-electric-pole 11,-17 power=0
 e +power/p29 medium-electric-pole 4,-10 power=0
 e +power/p30 medium-electric-pole -20,-29 power=0
+e fresh/l/h fast-inserter 17,2 E circuit_condition='{"comparator":"<","constant":6,"first_signal":{"name":"ice","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"ice","quality":"normal"}]' use_filters=true
 e fuel/m/m chemical-plant -24,-21 recipe=solid-fuel-from-ammonia
 e grind/m/m recycler 15,2 S
+e ground/r/b transport-belt 18,4 circuit_contents_read_mode=2 circuit_read_hand_contents=true
 e hands/1 transport-belt -29,-11 E
 e hands/2 underground-belt -28,-11 E type=input
 e hands/5 underground-belt -25,-11 E type=output
@@ -240,44 +247,42 @@ e hands/102 passive-provider-chest 11,-8
 e hands/103 passive-provider-chest 12,8
 e hands/104 fast-inserter -23,-10 filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
 e hands/105 passive-provider-chest -23,-9
-e hands/106 fast-inserter 17,2 E filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
-e hands/107 fast-inserter 17,4 E filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
-e hands/108 transport-belt 16,5 E
-e hands/109 transport-belt 17,5 E
-e hands/110 transport-belt 18,5
-e hands/111 transport-belt 18,4
-e hands/112 inserter 4,1 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lithium-plate"},"comparator":"<","constant":300}'
-e hands/113 passive-provider-chest 4,2
-e hands/114 assembling-machine-2 -14,2 recipe=cryogenic-plant
-e hands/115 inserter -14,4 S
-e hands/116 inserter -16,2 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"cryogenic-plant"},"comparator":"<","constant":4}'
-e hands/117 passive-provider-chest -17,2
-e hands/118 requester-chest -14,5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"superconductor","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"lithium-plate","quality":"normal"},{"comparator":"=","count":80,"index":4,"name":"refined-concrete","quality":"normal"}],"index":1}]}'
-e hands/119 inserter -8,-16 W
-e hands/120 requester-chest -9,-16 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"superconductor","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"carbon-fiber","quality":"normal"},{"comparator":"=","count":40,"index":5,"name":"lithium-plate","quality":"normal"}],"index":1}]}'
-e hands/121 inserter -3,-14 W
-e hands/122 passive-provider-chest -2,-14
-e hands/123 inserter -4,-20 W
-e hands/124 requester-chest -5,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"tungsten-plate","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"superconductor","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"carbon-fiber","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"quantum-processor","quality":"normal"}],"index":1}]}'
-e hands/125 inserter -1,-17
-e hands/126 passive-provider-chest -1,-16
-e hands/134 roboport -3,-27
-e hands/135 roboport 10,15
-e hands/136 storage-chest 13,10
-e hands/137 storage-chest 13,11
-e hands/138 storage-chest 13,12
-e hands/139 storage-chest 13,13
-e hands/148 solar-panel -29,-7
-e hands/149 solar-panel -26,-7
-e hands/150 solar-panel -29,-4
-e hands/151 solar-panel -26,-4
-e hands/152 solar-panel -23,-4
-e hands/153 solar-panel -17,-4
-e hands/154 solar-panel -14,-4
-e hands/155 solar-panel -29,4
-e hands/156 solar-panel -26,4
-e hands/157 solar-panel -23,4
-e hands/158 solar-panel -20,4
+e hands/106 fast-inserter 17,4 E filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
+e hands/107 transport-belt 16,5 E
+e hands/108 transport-belt 17,5 E
+e hands/109 transport-belt 18,5
+e hands/110 inserter 4,1 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lithium-plate"},"comparator":"<","constant":300}'
+e hands/111 passive-provider-chest 4,2
+e hands/112 assembling-machine-2 -14,2 recipe=cryogenic-plant
+e hands/113 inserter -14,4 S
+e hands/114 inserter -16,2 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"cryogenic-plant"},"comparator":"<","constant":4}'
+e hands/115 passive-provider-chest -17,2
+e hands/116 requester-chest -14,5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"superconductor","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"lithium-plate","quality":"normal"},{"comparator":"=","count":80,"index":4,"name":"refined-concrete","quality":"normal"}],"index":1}]}'
+e hands/117 inserter -8,-16 W
+e hands/118 requester-chest -9,-16 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"superconductor","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"carbon-fiber","quality":"normal"},{"comparator":"=","count":40,"index":5,"name":"lithium-plate","quality":"normal"}],"index":1}]}'
+e hands/119 inserter -3,-14 W
+e hands/120 passive-provider-chest -2,-14
+e hands/121 inserter -4,-20 W
+e hands/122 requester-chest -5,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"tungsten-plate","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"superconductor","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"carbon-fiber","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"quantum-processor","quality":"normal"}],"index":1}]}'
+e hands/123 inserter -1,-17
+e hands/124 passive-provider-chest -1,-16
+e hands/132 roboport -3,-27
+e hands/133 roboport 10,15
+e hands/134 storage-chest 13,10
+e hands/135 storage-chest 13,11
+e hands/136 storage-chest 13,12
+e hands/137 storage-chest 13,13
+e hands/146 solar-panel -29,-7
+e hands/147 solar-panel -26,-7
+e hands/148 solar-panel -29,-4
+e hands/149 solar-panel -26,-4
+e hands/150 solar-panel -23,-4
+e hands/151 solar-panel -17,-4
+e hands/152 solar-panel -14,-4
+e hands/153 solar-panel -29,4
+e hands/154 solar-panel -26,4
+e hands/155 solar-panel -23,4
+e hands/156 solar-panel -20,4
 e hands/port roboport -20,-7
 e hands/port_s-6 storage-chest -23,-6
 e hands/port_s-7 storage-chest -23,-7

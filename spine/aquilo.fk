@@ -6,6 +6,7 @@ import Cryo, EMPlant, FluidPump, Spark, Tower from "cast.fk"
 import ChemPlant, Pumpjack from "machines.fk"
 import HeatExchanger, SteamTurbine from "power.fk"
 import Wet from "twin.fk"
+import Reader, Onto from "sushi.fk"
 
 hands = Literal<file="ents/aquilo.ent"> @(0, 0)
 module Parter box (-1, -1) (1, 1) {              # a plant with two products: one leaves by pipe, one by hand
@@ -72,6 +73,9 @@ module Grind box (-1, -2) (0, 1) {
 k1 = Smelt @(-9, 3)
 k2 = Smelt @(-2, 3)
 grind = Grind @(15, 2, rot 2)             # what it gives back comes round on a belt of its own: dropped on the full one it stood still, the ice with it, and then the ammonia, the fuel and the heat
+ground = Reader @(18, 4, rot 2)          # new ice waits while that belt holds six: full, it stops the recycler for good, and one hand built late had filled it
+fresh = Onto<item=ice, limit=6, hand=fast-inserter> @(17, 2, rot 1)
+wire ground red: ground.count -> fresh.gate
 
 # the packs, and the coolers their fluoroketone comes back to
 pk1 = Cryo<recipe=cryogenic-science-pack> @(-5, -4, rot 1)
