@@ -18,3 +18,9 @@ module Rory4<item> box (0, 0) (3, 14) {
 module Join box (0, 0) (1, 0) {
   s = Literal<file="ents/join.ent"> @(0, 0)
 }
+# A red pair that passes under six cells of what stands: a trunk of lines too wide for the yellow ones a net uses.
+# It comes up on the first tile of a belt that stands (the plan has that tile taken out first).
+module Hop<item> box (0, 0) (7, 0) {
+  s = Literal<file="ents/hop.ent"> @(0, 0)
+  port i: in $item @(7, 0, e)
+}

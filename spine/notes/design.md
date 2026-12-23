@@ -16,7 +16,9 @@ pasted in, and every district is compiled around the ones before it. All cells a
 - The far coal (`coal2.fk`, 380..410, -156..-142) lies on the far copper's way, under its ports: two rows of drills, a belt along the copper's lines, into the
   bus's coal by a splitter at (137, 46). Four point eight million; the patch at home, a third of a million, is then the smelters' own.
 - The big iron (`iron3.fk`, 518..563, -82..-67, two of seven rows that fit; ten million) lies beside the far copper and hangs on its poles; its two belts follow the copper's
-  lines to the steelworks. When the nearer far iron is spent, further rows of it take over the bus's columns.
+  lines to the steelworks. Two more rows (`iron4.fk`) come up, by red pairs
+  under the trunk of lines, on the first tile of two rows of the nearer field: their ore runs through those rows, takes over drill by drill as they run dry, and
+  needs no line, balancer or column of its own. Three rows as wide are left.
 - Pole trunk along y=40. Coal row y=41 passes over the head of every smelter column; stone runs along row 33.
 - Patches: iron W (-38..-2, 65..89) rows of drills up x 0, 1, 2; copper W down x -32; coal up x 56; stone down x 66.
 

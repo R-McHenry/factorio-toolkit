@@ -21,9 +21,10 @@ w 0 copper +power/b517_-174 +power/b543_-169
 w 0 copper +power/b543_-169 +power/b569_-174
 w 0 copper +power/b544_-128 +power/b571_-112
 w 0 copper +power/b544_-128 +stands/p546_-137
-w 0 copper +power/b561_-59 +power/b562_-33
-w 0 copper +power/b561_-59 +power/b571_-86
-w 0 copper +power/b561_-59 +stands/p558_-67
+w 0 copper +power/b562_-33 +power/b567_-60
+w 0 copper +power/b565_-63 +power/b567_-60
+w 0 copper +power/b565_-63 +power/b571_-86
+w 0 copper +power/b565_-63 +stands/p564_-58
 w 0 copper +power/b569_-174 +power/b571_-164
 w 0 copper +power/b571_-86 +power/b571_-112
 w 0 copper +power/b571_-112 +power/b571_-138
@@ -46,8 +47,9 @@ e +power/b491_-172 big-electric-pole 491,-172
 e +power/b517_-174 big-electric-pole 517,-174
 e +power/b543_-169 big-electric-pole 543,-169
 e +power/b544_-128 big-electric-pole 544,-128
-e +power/b561_-59 big-electric-pole 561,-59
 e +power/b562_-33 big-electric-pole 562,-33
+e +power/b565_-63 big-electric-pole 565,-63
+e +power/b567_-60 big-electric-pole 567,-60
 e +power/b569_-174 big-electric-pole 569,-174
 e +power/b571_-86 big-electric-pole 571,-86
 e +power/b571_-112 big-electric-pole 571,-112
@@ -59,64 +61,64 @@ e +stands/p321_-65 big-electric-pole 321,-65
 e +stands/p321_-93 big-electric-pole 321,-93
 e +stands/p399_73 big-electric-pole 399,73
 e +stands/p546_-137 medium-electric-pole 546,-137
-e +stands/p558_-67 medium-electric-pole 558,-67
-e ring/l/64 laser-turret 305,-99
-e ring/l/65 laser-turret 305,-95
-e ring/l/66 laser-turret 303,-97
-e ring/l/67 laser-turret 308,-89
-e ring/l/68 laser-turret 308,-85
-e ring/l/69 laser-turret 306,-87
-e ring/l/70 laser-turret 308,-70
-e ring/l/71 laser-turret 308,-66
-e ring/l/72 laser-turret 306,-68
-e ring/l/73 laser-turret 308,-37
-e ring/l/74 laser-turret 308,-33
-e ring/l/75 laser-turret 306,-35
-e ring/l/76 laser-turret 308,-11
-e ring/l/77 laser-turret 308,-7
-e ring/l/78 laser-turret 306,-9
-e ring/l/79 laser-turret 413,-174
-e ring/l/80 laser-turret 413,-170
-e ring/l/81 laser-turret 411,-172
-e ring/l/82 laser-turret 439,-174
-e ring/l/83 laser-turret 439,-170
-e ring/l/84 laser-turret 437,-172
-e ring/l/85 laser-turret 465,-174
-e ring/l/86 laser-turret 465,-170
-e ring/l/87 laser-turret 463,-172
-e ring/l/88 laser-turret 491,-174
-e ring/l/89 laser-turret 491,-170
-e ring/l/90 laser-turret 489,-172
-e ring/l/91 laser-turret 517,-176
-e ring/l/92 laser-turret 517,-172
-e ring/l/93 laser-turret 515,-174
-e ring/l/94 laser-turret 543,-171
-e ring/l/95 laser-turret 543,-167
-e ring/l/96 laser-turret 541,-169
-e ring/l/97 laser-turret 569,-176
-e ring/l/98 laser-turret 569,-172
-e ring/l/99 laser-turret 567,-174
-e ring/l/100 laser-turret 571,-166
-e ring/l/101 laser-turret 571,-162
-e ring/l/102 laser-turret 569,-164
-e ring/l/103 laser-turret 571,-140
-e ring/l/104 laser-turret 571,-136
-e ring/l/105 laser-turret 569,-138
-e ring/l/106 laser-turret 571,-110
-e ring/l/107 laser-turret 569,-112
-e ring/l/108 laser-turret 573,-112
-e ring/l/109 laser-turret 571,-88
-e ring/l/110 laser-turret 571,-84
-e ring/l/111 laser-turret 569,-86
-e ring/l/112 laser-turret 561,-61
-e ring/l/113 laser-turret 561,-57
-e ring/l/114 laser-turret 559,-59
-e ring/l/115 laser-turret 562,-35
-e ring/l/116 laser-turret 562,-31
-e ring/l/117 laser-turret 564,-33
-e ring/l/160 laser-turret 425,40
-e ring/l/161 laser-turret 423,38
-e ring/l/162 laser-turret 427,38
-e ring/l/163 laser-turret 477,37
-e ring/l/164 laser-turret 477,41
-e ring/l/165 laser-turret 475,39
+e +stands/p564_-58 medium-electric-pole 564,-58
+e ring/l/67 laser-turret 305,-99
+e ring/l/68 laser-turret 305,-95
+e ring/l/69 laser-turret 303,-97
+e ring/l/70 laser-turret 308,-89
+e ring/l/71 laser-turret 308,-85
+e ring/l/72 laser-turret 306,-87
+e ring/l/73 laser-turret 308,-70
+e ring/l/74 laser-turret 308,-66
+e ring/l/75 laser-turret 306,-68
+e ring/l/76 laser-turret 308,-37
+e ring/l/77 laser-turret 308,-33
+e ring/l/78 laser-turret 306,-35
+e ring/l/79 laser-turret 308,-11
+e ring/l/80 laser-turret 308,-7
+e ring/l/81 laser-turret 306,-9
+e ring/l/82 laser-turret 413,-174
+e ring/l/83 laser-turret 413,-170
+e ring/l/84 laser-turret 411,-172
+e ring/l/85 laser-turret 439,-174
+e ring/l/86 laser-turret 439,-170
+e ring/l/87 laser-turret 437,-172
+e ring/l/88 laser-turret 465,-174
+e ring/l/89 laser-turret 465,-170
+e ring/l/90 laser-turret 463,-172
+e ring/l/91 laser-turret 491,-174
+e ring/l/92 laser-turret 491,-170
+e ring/l/93 laser-turret 489,-172
+e ring/l/94 laser-turret 517,-176
+e ring/l/95 laser-turret 517,-172
+e ring/l/96 laser-turret 515,-174
+e ring/l/97 laser-turret 543,-171
+e ring/l/98 laser-turret 543,-167
+e ring/l/99 laser-turret 541,-169
+e ring/l/100 laser-turret 569,-176
+e ring/l/101 laser-turret 569,-172
+e ring/l/102 laser-turret 567,-174
+e ring/l/103 laser-turret 571,-166
+e ring/l/104 laser-turret 571,-162
+e ring/l/105 laser-turret 569,-164
+e ring/l/106 laser-turret 571,-140
+e ring/l/107 laser-turret 571,-136
+e ring/l/108 laser-turret 569,-138
+e ring/l/109 laser-turret 571,-110
+e ring/l/110 laser-turret 569,-112
+e ring/l/111 laser-turret 573,-112
+e ring/l/112 laser-turret 571,-88
+e ring/l/113 laser-turret 571,-84
+e ring/l/114 laser-turret 569,-86
+e ring/l/115 laser-turret 565,-65
+e ring/l/116 laser-turret 565,-61
+e ring/l/117 laser-turret 567,-63
+e ring/l/118 laser-turret 562,-35
+e ring/l/119 laser-turret 562,-31
+e ring/l/120 laser-turret 564,-33
+e ring/l/163 laser-turret 425,40
+e ring/l/164 laser-turret 423,38
+e ring/l/165 laser-turret 427,38
+e ring/l/166 laser-turret 477,37
+e ring/l/167 laser-turret 477,41
+e ring/l/168 laser-turret 475,39

@@ -38,6 +38,9 @@ laser-turret 58,-21
 laser-turret 81,-20
 laser-turret 79,-22
 laser-turret 83,-22
+laser-turret -18,-37
+laser-turret -18,-33
+laser-turret -20,-35
 laser-turret 107,-28
 laser-turret 107,-24
 laser-turret 105,-26
@@ -110,9 +113,9 @@ laser-turret 573,-112
 laser-turret 571,-88
 laser-turret 571,-84
 laser-turret 569,-86
-laser-turret 561,-61
-laser-turret 561,-57
-laser-turret 559,-59
+laser-turret 565,-65
+laser-turret 565,-61
+laser-turret 567,-63
 laser-turret 562,-35
 laser-turret 562,-31
 laser-turret 564,-33
@@ -138,9 +141,9 @@ laser-turret 44,259
 laser-turret 46,261
 laser-turret 52,282
 laser-turret 54,284
-laser-turret 75,287
-laser-turret 73,285
 laser-turret 77,285
+laser-turret 77,289
+laser-turret 75,287
 laser-turret 94,281
 laser-turret 94,285
 laser-turret 92,283
