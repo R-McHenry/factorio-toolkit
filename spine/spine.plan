@@ -264,6 +264,10 @@ paste out/plant.fkp @0,0 ghosts
       decon 117,37,117,37
       decon 129,37,129,37
       paste out/copper2_join.fkp @0,0 ghosts
+      seam: paste out/coal2.fkp @0,0 ghosts      # the coal on that way, for the bus: the patch at home holds ten hours for everything together
+      when built seam
+      decon 137,46,137,46
+      paste out/coal2_join.fkp @0,0 ghosts
     ]
     [ # blue circuits first, for their slot makes the batteries of the robots above; then purple and yellow science, once copper is plenty
       paste out/strip4.fkp @0,0 ghosts

@@ -149,3 +149,21 @@ do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the m
 - A checkpoint's key holds the condition of every top-level `on` line from tick 0, but not its action: a word added to one condition at the end of the plan threw a five-hour replay back to the
   start, while a changed list after `do` cost nothing. Expected: a trigger counts from its first firing, or `sim play` says which line cost the checkpoint.
 - Old checkpoints are never thrown away, and each start reads them all: 398 files, 2.2 GB, three minutes before the first look.
+
+## A buffer made of belts is not cut like one made of a chest
+`lab/loop/loop.fk`: a sushi ring as a `module Loop buffer`, with `put` and `take` over its box and `count` as its wire port, so that producers and consumers
+join it as they join a chest. `python lab/loop/try.py NAME` compiles the three examples here.
+- `split_chest`: a chest, one net on and a net off for each of two consumers, the router's hands. Complete.
+- `split_ring`: the same with the ring for the chest. `leak o1 o1 reaches the right lane of ~o2/b0`: the first net off is followed along the ring's own
+  belts to where the second leaves it. Expected: M32 and M34, the flow cut at a buffer's port whatever stands on it; the ring's belts judged as the buffer's inside.
+- One net off that names every consumer compiles, with `sushi-end` for each hand that takes off the ring for a maker (three findings; a chest in a like use gives
+  one). I take these to have the same cause; not traced in the code. What I do: any number of nets on, one net off.
+
+## A net for each taker fails where the hands are placed in the design
+`python lab/loop/try.py split_hands`: `split_chest` with its hands in a Literal. `leak o1 o1 is dropped into pipe/m/m, which is a connection of o2 only`, and the other
+way round: each net takes both hands at the chest for its own. An assembler's product to two chests does the same. Expected: a hand that drops into a port of only one of the
+nets is that net's, or a finding that says the hands are the matter. What I do: one net naming both takers.
+
+## A cells port over a hole counts the hole
+A cells port is a filled rectangle (M17), so the port of a ring covers its middle too. A machine in there counts as touching the ring: with its hand onto the ring left out the
+compile is still complete. Expected: a port that may list its cells, or one that counts only cells where the module has something. What I do: makers outside the ring, or a look at the hands inside.
