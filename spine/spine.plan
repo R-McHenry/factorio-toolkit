@@ -291,12 +291,14 @@ paste out/plant.fkp @0,0 ghosts
       decon 308,-57,308,-57
       decon 308,-50,308,-50
       deep: paste out/iron4.fkp @0,0 ghosts
-      when built deep and built nook        # the copper after the far field's, on the same three lines; no hurry, that one lasts to a hundred hours and more
+      # the copper after the far field's, on the same three lines: that one has two and a half million left at sixteen hours. It goes out six hundred cells
+      # past the fence, so not before there are lasers to go with it: opened at sixteen hours with guns, it lost forty of them in one, and the builders with them
+      when built deep and built nook and time >= 30h and have laser-turret >= 28
+      decon 259,636,260,637                 # a picket stands where its last port goes
       south4: paste out/copper4_ports.fkp @0,0 ghosts
       when built south4
       at +5m                                # its last port shows the ground the rest stands on
       field4: paste out/copper4_south.fkp @0,0 ghosts
-      game --file lua/arm.lua surface=nauvis 180,280,330,700 firearm-magazine=20
       when built field4
       paste out/copper4.fkp @0,0 ghosts
       decon 280,35,280,35
@@ -1226,8 +1228,8 @@ on farmed repeat 1m when alert no-research and research agricultural-science-pac
 on worlds repeat 1m when alert no-research and research metallurgic-science-pack and research electromagnetic-science-pack and research agricultural-science-pack do research planet-discovery-aquilo
 on cold repeat 1m when alert no-research and research cryogenic-science-pack do research railgun quantum-processor fusion-reactor stellar-discovery-solar-system-edge
 on west when built far and have roboport >= 2 and have land-mine >= 100 do paste out/guard_west.fkp @0,0 ghosts      # the sides the nests come from first
-# The spider's rides. No condition sees where a ship is, so the word is said again until it takes: the launch every ten minutes (a word said to a ship
-# that is not overhead does nothing), the drop on the other fives (the ship leaves as soon as the spider is aboard, and then only stops where it is wanted),
+# The spider's rides. No condition sees where a ship is, so the word is said again until it takes: the launch every ten minutes (the ship
+# waits for it, and a word said to a ship that is not overhead does nothing), the drop every minute (the ship lies over a planet ten minutes and goes),
 # and the spider unfolded where its pod lies. A radar beside the silo for every planet it stands on
 # (marks.fk) ends all three: `stands` counts what stands on Nauvis, where one radar stands from the beginning.
 # vulcanus {

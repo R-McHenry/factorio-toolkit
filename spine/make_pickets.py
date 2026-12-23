@@ -45,8 +45,8 @@ if __name__ == "__main__":
             print("  no ground for one at", (cx, cy))
     from collections import Counter
     left, takes = set(), Counter()
-    for n in ORDER:
-        if n not in ("lantern", "swallow", "pickets", "guns") and not n.startswith(("vulc", "fulg", "gleba", "aquilo", "albatross", "starter")):
+    for n in ORDER:                                    # the southern copper has lasers of its own
+        if n not in ("lantern", "swallow", "pickets", "guns", "copper4") and not n.startswith(("vulc", "fulg", "gleba", "aquilo", "albatross", "starter")):
             for f in files(n):
                 lay = read_layout(f)
                 left |= {tuple(lay.xy(e)) for e in lay.entities.values() if e.name not in ("land-mine", "laser-turret", "gun-turret") and "electric-pole" not in e.name}
