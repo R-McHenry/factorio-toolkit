@@ -1,0 +1,126 @@
+fkp 3 thick
+inst ring module origin 0,0 rot 0 box 395,-185,585,140
+inst ring/l literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/b407_33 +stands/p425_38
+w 0 copper +power/b409_86 +power/b411_102
+w 0 copper +power/b409_86 +stands/p416_84
+w 0 copper +power/b411_51 +stands/p409_62
+w 0 copper +power/b411_69 +stands/p409_62
+w 0 copper +power/b411_69 +stands/p416_84
+w 0 copper +power/b411_102 +power/b411_121
+w 0 copper +power/b411_102 +stands/p416_95
+w 0 copper +power/b411_121 +power/b412_129
+w 0 copper +power/b412_129 +power/b425_129
+w 0 copper +power/b425_129 +power/b438_129
+w 0 copper +power/b438_129 +power/b450_129
+w 0 copper +power/b450_129 +power/b464_127
+w 0 copper +power/b464_127 +power/b475_123
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p2 +stands/p477_39
+w 0 copper +power/p3 +power/p4
+w 0 copper +power/p4 +power/p5
+w 0 copper +stands/p409_62 +stands/p425_38
+e +power/b407_33 big-electric-pole 407,33
+e +power/b409_86 big-electric-pole 409,86
+e +power/b411_51 big-electric-pole 411,51
+e +power/b411_69 big-electric-pole 411,69
+e +power/b411_102 big-electric-pole 411,102
+e +power/b411_121 big-electric-pole 411,121
+e +power/b412_129 big-electric-pole 412,129
+e +power/b425_129 big-electric-pole 425,129
+e +power/b438_129 big-electric-pole 438,129
+e +power/b450_129 big-electric-pole 450,129
+e +power/b464_127 big-electric-pole 464,127
+e +power/b475_123 big-electric-pole 475,123
+e +power/p2 medium-electric-pole 479,30 power=0
+e +power/p3 medium-electric-pole 483,22 power=0
+e +power/p4 medium-electric-pole 487,14 power=0
+e +power/p5 medium-electric-pole 491,6 power=0
+e +stands/p409_62 big-electric-pole 409,62
+e +stands/p416_84 big-electric-pole 416,84
+e +stands/p416_95 medium-electric-pole 416,95
+e +stands/p425_38 big-electric-pole 425,38
+e +stands/p477_39 big-electric-pole 477,39
+e ring/l/40 laser-turret 412,127
+e ring/l/41 laser-turret 412,131
+e ring/l/42 laser-turret 410,129
+e ring/l/43 laser-turret 425,127
+e ring/l/44 laser-turret 425,131
+e ring/l/45 laser-turret 423,129
+e ring/l/46 laser-turret 438,131
+e ring/l/47 laser-turret 436,129
+e ring/l/48 laser-turret 440,129
+e ring/l/49 laser-turret 450,127
+e ring/l/50 laser-turret 448,129
+e ring/l/51 laser-turret 452,129
+e ring/l/52 laser-turret 464,125
+e ring/l/53 laser-turret 462,127
+e ring/l/54 laser-turret 466,127
+e ring/l/55 laser-turret 475,121
+e ring/l/56 laser-turret 473,123
+e ring/l/57 laser-turret 477,123
+e ring/l/58 laser-turret 407,31
+e ring/l/59 laser-turret 407,35
+e ring/l/60 laser-turret 405,33
+e ring/l/61 laser-turret 411,49
+e ring/l/62 laser-turret 411,53
+e ring/l/63 laser-turret 409,51
+e ring/l/64 laser-turret 411,67
+e ring/l/65 laser-turret 411,71
+e ring/l/66 laser-turret 409,69
+e ring/l/67 laser-turret 409,84
+e ring/l/68 laser-turret 409,88
+e ring/l/69 laser-turret 407,86
+e ring/l/70 laser-turret 411,104
+e ring/l/71 laser-turret 409,102
+e ring/l/72 laser-turret 413,102
+e ring/l/73 laser-turret 411,123
+e ring/l/74 laser-turret 409,121
+e ring/l/75 laser-turret 413,121
+e ring/l/76 land-mine 404,34
+e ring/l/77 land-mine 406,36
+e ring/l/78 land-mine 404,38
+e ring/l/79 land-mine 406,40
+e ring/l/80 land-mine 404,46
+e ring/l/81 land-mine 406,48
+e ring/l/82 land-mine 404,50
+e ring/l/83 land-mine 406,52
+e ring/l/84 land-mine 404,54
+e ring/l/85 land-mine 406,56
+e ring/l/86 land-mine 404,58
+e ring/l/87 land-mine 406,60
+e ring/l/88 land-mine 404,62
+e ring/l/89 land-mine 406,64
+e ring/l/90 land-mine 406,68
+e ring/l/91 land-mine 404,70
+e ring/l/92 land-mine 406,72
+e ring/l/93 land-mine 404,74
+e ring/l/94 land-mine 406,76
+e ring/l/95 land-mine 404,78
+e ring/l/96 land-mine 406,80
+e ring/l/97 land-mine 404,82
+e ring/l/98 land-mine 406,84
+e ring/l/99 land-mine 404,86
+e ring/l/100 land-mine 406,88
+e ring/l/101 land-mine 404,90
+e ring/l/102 land-mine 406,92
+e ring/l/103 land-mine 404,94
+e ring/l/104 land-mine 404,98
+e ring/l/105 land-mine 404,102
+e ring/l/106 land-mine 406,104
+e ring/l/107 land-mine 404,106
+e ring/l/108 land-mine 406,108
+e ring/l/109 land-mine 404,110
+e ring/l/110 land-mine 404,114
+e ring/l/111 land-mine 406,116
+e ring/l/112 land-mine 404,118
+e ring/l/113 land-mine 406,120
+e ring/l/114 land-mine 404,122
+e ring/l/115 land-mine 406,124
+e ring/l/116 land-mine 404,126
+e ring/l/117 land-mine 406,128
+e ring/l/118 land-mine 404,130
+e ring/l/119 land-mine 406,132
+e ring/l/120 land-mine 404,134

@@ -1,0 +1,27 @@
+fkp 3 pyre
+inst pyre module origin 82,289 rot 0 box 0,0,3,2
+inst pyre/h literal origin 85,290 rot 3
+inst pyre/t literal origin 83,290 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 +stands/p75_285
+w 0 copper +power/p1 +stands/p82_276
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p2 +stands/p66_280
+w 0 copper +power/p3 +stands/p75_275
+w 0 copper +power/p4 +stands/p72_296
+w 0 copper +power/p4 +stands/p75_285
+w 0 copper +stands/p75_275 +stands/p82_276
+e +power/p0 medium-electric-pole 85,289 power=0
+e +power/p1 medium-electric-pole 78,284 power=0
+e +power/p2 medium-electric-pole 63,274 power=0
+e +power/p3 medium-electric-pole 70,269 power=0
+e +power/p4 medium-electric-pole 76,288 power=0
+e +stands/p66_280 medium-electric-pole 66,280
+e +stands/p72_296 medium-electric-pole 72,296
+e +stands/p75_275 medium-electric-pole 75,275
+e +stands/p75_285 big-electric-pole 75,285
+e +stands/p82_276 medium-electric-pole 82,276
+e pyre/h/h fast-inserter 85,290 W filters='[{"comparator":"=","index":1,"name":"spoilage","quality":"normal"}]' use_filters=true
+e pyre/t/m heating-tower 83,290

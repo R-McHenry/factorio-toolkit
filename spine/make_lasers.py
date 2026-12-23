@@ -9,7 +9,7 @@ from make_lantern import ent
 from make_all import ORDER
 IN, EACH, WIRE = 7, 26, 29
 SIDES = ((0, -1), (0, 2), (-1, 0), (2, 0))              # a turret's origin beside a pole's: 2x2 both, so its cells touch the pole's and lie in its reach
-stand = Stands([n for n in ORDER if n not in ("lasers", "lantern", "swallow")])
+stand = Stands([n for n in ORDER if n not in ("lasers", "thick", "lantern", "swallow")])
 bad = stand.cells | HARD | SOFT | frozenset(FAR.blocking()) | frozenset(FAR.cliffs)
 for f in ("beacons",):
     bad |= cells(read_layout(os.path.join(OUT, f + ".fkp")))
@@ -44,7 +44,7 @@ def on(a, b, taken):
 
 
 if __name__ == "__main__":
-    standing = [tuple(lay.xy(e)) for n in ORDER if n not in ("lasers", "lantern", "swallow") for f in files(n) for lay in [read_layout(f)]
+    standing = [tuple(lay.xy(e)) for n in ORDER if n not in ("lasers", "thick", "lantern", "swallow") for f in files(n) for lay in [read_layout(f)]
                 for e in lay.entities.values() if e.name == "big-electric-pole"]
     taken, turrets, spots, lines = set(), [], [], []
     for (x0, y0), (x1, y1) in ROWS:
