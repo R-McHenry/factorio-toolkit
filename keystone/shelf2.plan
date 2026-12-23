@@ -1,9 +1,0 @@
-# F4, first half: the mall builds a second row on each near field.
-from f3
-paste out/shelf2_frame.fkp @0,0 ghosts
-fe: paste out/shelf2_fe.fkp @0,0 ghosts
-cu: paste out/shelf2_cu.fkp @0,0 ghosts
-[ when built fe and built cu and flow iron-plate >= 5/s
-  save f4a
-]
-end 110m

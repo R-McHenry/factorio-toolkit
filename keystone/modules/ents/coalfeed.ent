@@ -1,0 +1,3 @@
+req: requester-chest 0,0
+h: inserter 1,0 W
+b: transport-belt 2,0 S

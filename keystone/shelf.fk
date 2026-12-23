@@ -1,51 +1,23 @@
-# F2, the shelves: the near fields smelt where they lie. A row of electric drills drops into furnaces; one belt runs past them with coal
-# on the lane next to the furnaces' hands' reach and takes the plates on the other. The plates go straight to the bus head.
-import Drill, Furnace from "machines.fk"
-module Ask<asks> box (0, 0) (0, 0) {
-  h = Literal<file="ents/ask.ent"> @(0, 0)
-  set req: request_filters = {sections: [{index: 1, filters: $asks}]}
-}
-# One place on a shelf: x -1..1, rows 0..6 from the drill to the belt's row (the belt is the shelf's own file).
-module Place<ore, plate> box (-1, 0) (1, 5) {
-  d = Drill<item=$ore> @(0, 1, rot 2)
-  f = Furnace<recipe=$plate, fuel=coal> @(0, 4)
-  h = Literal<file="ents/place.ent"> @(0, 0)
-  set in: use_filters = true
-  set in: filters = [{index: 1, name: coal, quality: normal, comparator: "="}]
-}
-fe1 = Place<ore=iron-ore, plate=iron-plate> @(-31, 79)
-fe2 = Place<ore=iron-ore, plate=iron-plate> @(-28, 79)
-fe3 = Place<ore=iron-ore, plate=iron-plate> @(-25, 79)
-fe4 = Place<ore=iron-ore, plate=iron-plate> @(-22, 79)
-fe5 = Place<ore=iron-ore, plate=iron-plate> @(-19, 79)
-fe6 = Place<ore=iron-ore, plate=iron-plate> @(-16, 79)
-fe7 = Place<ore=iron-ore, plate=iron-plate> @(-13, 79)
-fe8 = Place<ore=iron-ore, plate=iron-plate> @(-10, 79)
-fe9 = Place<ore=iron-ore, plate=iron-plate> @(-7, 79)
-fe10 = Place<ore=iron-ore, plate=iron-plate> @(-4, 79)
-cu1 = Place<ore=copper-ore, plate=copper-plate> @(-43, 28, rot 2)
-cu2 = Place<ore=copper-ore, plate=copper-plate> @(-46, 28, rot 2)
-cu3 = Place<ore=copper-ore, plate=copper-plate> @(-49, 28, rot 2)
-cu4 = Place<ore=copper-ore, plate=copper-plate> @(-52, 28, rot 2)
-cu5 = Place<ore=copper-ore, plate=copper-plate> @(-55, 28, rot 2)
-febelt = Literal<file="ents/shelf_fe.ent"> @(0, 0)
-cubelt = Literal<file="ents/shelf_cu.ent"> @(0, 0)
-fecoal = Ask<asks=[{index: 1, name: coal, quality: normal, comparator: "=", count: 50}]> @(-36, 77)
-cucoal = Ask<asks=[{index: 1, name: coal, quality: normal, comparator: "=", count: 50}]> @(-36, 30)
-trunkfe = Literal<file="ents/trunk_fe.ent"> @(0, 0)
-trunkcu = Literal<file="ents/trunk_cu.ent"> @(0, 0)
+# F2: a Shelf on each near field, their plates by net to the head of the bus, and a little of both for the yard on the way.
+import Shelf from "modules/shelf.fk"
+import FromStock, Tap from "modules/store.fk"
+import Drill from "machines.fk"
+box (-60, 18) (108, 114)
+fe = Shelf<ore=iron-ore, plate=iron-plate, n=10> @(-31, 79)
+cu = Shelf<ore=copper-ore, plate=copper-plate, n=5> @(-55, 24)
+fecoal = FromStock<item=coal, per_s=0.225> @(-37, 77)
+cucoal = FromStock<item=coal, per_s=0.1125> @(-37, 33)
+fetap = Stack<cell=Tap, item=iron-plate, limit=400, n=3, along=o> @(4, 88)
+cutap = Tap<item=copper-plate, limit=200> @(28, 72)
+port iron: out iron-plate @(100, 97, s) rate=3.125/s
+port copper: out copper-plate @(106, 95, s) rate=1.5625/s
+net fc: fecoal.out -> fe.coal
+net cc: cucoal.out -> cu.coal
+net fe1: fe.plate -> fetap[0].i
+net fe2: fetap[-1].o -> iron
+net cu1: cu.plate -> cutap.i
+net cu2: cutap.o -> copper
 ports = Literal<file="ents/shelf_ports.ent"> @(0, 0)
-# coal for the shelves: each drill drops into a chest the robots take from
 coal1 = Drill<item=coal> @(45, 47)
 coal2 = Drill<item=coal> @(45, 51)
 coalbox = Literal<file="ents/coalbox.ent"> @(0, 0)
-# Off a trunk into the robots' stock while they hold fewer than `limit`: the yard lives on these once the pits are gone.
-module Tap<item, limit> box (0, 0) (1, 0) {
-  h = Literal<file="ents/tap.ent"> @(0, 0)
-  set t: connect_to_logistic_network = true
-  set t: logistic_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
-}
-tfe1 = Tap<item=iron-plate, limit=400> @(2, 88)
-tfe2 = Tap<item=iron-plate, limit=400> @(2, 90)
-tfe3 = Tap<item=iron-plate, limit=400> @(2, 92)
-tcu1 = Tap<item=copper-plate, limit=200> @(28, 72)

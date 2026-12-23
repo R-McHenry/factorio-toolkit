@@ -1,28 +1,5 @@
-# written by make_shelf2.py
-import Drill, Furnace from "machines.fk"
-# One place on a shelf: x -1..1, rows 0..6 from the drill to the belt's row (the belt is the shelf's own file).
-module Place<ore, plate> box (-1, 0) (1, 5) {
-  d = Drill<item=$ore> @(0, 1, rot 2)
-  f = Furnace<recipe=$plate, fuel=coal> @(0, 4)
-  h = Literal<file="ents/place.ent"> @(0, 0)
-  set in: use_filters = true
-  set in: filters = [{index: 1, name: coal, quality: normal, comparator: "="}]
-}
-fe0 = Place<ore=iron-ore, plate=iron-plate> @(-31, 78, rot 2)
-fe1 = Place<ore=iron-ore, plate=iron-plate> @(-28, 78, rot 2)
-fe2 = Place<ore=iron-ore, plate=iron-plate> @(-25, 78, rot 2)
-fe3 = Place<ore=iron-ore, plate=iron-plate> @(-22, 78, rot 2)
-fe4 = Place<ore=iron-ore, plate=iron-plate> @(-19, 78, rot 2)
-fe5 = Place<ore=iron-ore, plate=iron-plate> @(-16, 78, rot 2)
-fe6 = Place<ore=iron-ore, plate=iron-plate> @(-13, 78, rot 2)
-fe7 = Place<ore=iron-ore, plate=iron-plate> @(-10, 78, rot 2)
-fe8 = Place<ore=iron-ore, plate=iron-plate> @(-7, 78, rot 2)
-fe9 = Place<ore=iron-ore, plate=iron-plate> @(-4, 78, rot 2)
-cu0 = Place<ore=copper-ore, plate=copper-plate> @(-55, 31)
-cu1 = Place<ore=copper-ore, plate=copper-plate> @(-52, 31)
-cu2 = Place<ore=copper-ore, plate=copper-plate> @(-49, 31)
-cu3 = Place<ore=copper-ore, plate=copper-plate> @(-46, 31)
-cu4 = Place<ore=copper-ore, plate=copper-plate> @(-43, 31)
-cu5 = Place<ore=copper-ore, plate=copper-plate> @(-40, 31)
-febelt = Literal<file="ents/shelf2_fe.ent"> @(0, 0)
-cubelt = Literal<file="ents/shelf2_cu.ent"> @(0, 0)
+# F4, first half: a second Shelf on each near field. Their plates join the first ones' trunks.
+import Shelf from "modules/shelf.fk"
+box (-60, 18) (4, 90)
+fe = Shelf<ore=iron-ore, plate=iron-plate, n=10> @(-31, 72)
+cu = Shelf<ore=copper-ore, plate=copper-plate, n=6> @(-55, 31)

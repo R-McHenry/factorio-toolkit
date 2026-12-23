@@ -1,123 +1,228 @@
 fkp 3 shelf
+area box -60,18,108,114
 inst coal1 module origin 45,47 rot 0 box -1,-1,1,1
 inst coal1/m literal origin 45,47 rot 0
 inst coal2 module origin 45,51 rot 0 box -1,-1,1,1
 inst coal2/m literal origin 45,51 rot 0
 inst coalbox literal origin 0,0 rot 0
-inst cu1 module origin -43,28 rot 2 box -1,0,1,5
-inst cu1/d module origin -43,27 rot 0 box -1,-1,1,1
-inst cu1/d/m literal origin -43,27 rot 0
-inst cu1/f module origin -43,24 rot 2 box -1,-1,0,0
-inst cu1/f/m literal origin -43,24 rot 2
-inst cu1/h literal origin -43,28 rot 2
-inst cu2 module origin -46,28 rot 2 box -1,0,1,5
-inst cu2/d module origin -46,27 rot 0 box -1,-1,1,1
-inst cu2/d/m literal origin -46,27 rot 0
-inst cu2/f module origin -46,24 rot 2 box -1,-1,0,0
-inst cu2/f/m literal origin -46,24 rot 2
-inst cu2/h literal origin -46,28 rot 2
-inst cu3 module origin -49,28 rot 2 box -1,0,1,5
-inst cu3/d module origin -49,27 rot 0 box -1,-1,1,1
-inst cu3/d/m literal origin -49,27 rot 0
-inst cu3/f module origin -49,24 rot 2 box -1,-1,0,0
-inst cu3/f/m literal origin -49,24 rot 2
-inst cu3/h literal origin -49,28 rot 2
-inst cu4 module origin -52,28 rot 2 box -1,0,1,5
-inst cu4/d module origin -52,27 rot 0 box -1,-1,1,1
-inst cu4/d/m literal origin -52,27 rot 0
-inst cu4/f module origin -52,24 rot 2 box -1,-1,0,0
-inst cu4/f/m literal origin -52,24 rot 2
-inst cu4/h literal origin -52,28 rot 2
-inst cu5 module origin -55,28 rot 2 box -1,0,1,5
-inst cu5/d module origin -55,27 rot 0 box -1,-1,1,1
-inst cu5/d/m literal origin -55,27 rot 0
-inst cu5/f module origin -55,24 rot 2 box -1,-1,0,0
-inst cu5/f/m literal origin -55,24 rot 2
-inst cu5/h literal origin -55,28 rot 2
-inst cubelt literal origin 0,0 rot 0
-inst cucoal module origin -36,30 rot 0 box 0,0,0,0
-inst cucoal/h literal origin -36,30 rot 0
-inst fe1 module origin -31,79 rot 0 box -1,0,1,5
-inst fe1/d module origin -31,80 rot 2 box -1,-1,1,1
-inst fe1/d/m literal origin -31,80 rot 2
-inst fe1/f module origin -31,83 rot 0 box -1,-1,0,0
-inst fe1/f/m literal origin -31,83 rot 0
-inst fe1/h literal origin -31,79 rot 0
-inst fe2 module origin -28,79 rot 0 box -1,0,1,5
-inst fe2/d module origin -28,80 rot 2 box -1,-1,1,1
-inst fe2/d/m literal origin -28,80 rot 2
-inst fe2/f module origin -28,83 rot 0 box -1,-1,0,0
-inst fe2/f/m literal origin -28,83 rot 0
-inst fe2/h literal origin -28,79 rot 0
-inst fe3 module origin -25,79 rot 0 box -1,0,1,5
-inst fe3/d module origin -25,80 rot 2 box -1,-1,1,1
-inst fe3/d/m literal origin -25,80 rot 2
-inst fe3/f module origin -25,83 rot 0 box -1,-1,0,0
-inst fe3/f/m literal origin -25,83 rot 0
-inst fe3/h literal origin -25,79 rot 0
-inst fe4 module origin -22,79 rot 0 box -1,0,1,5
-inst fe4/d module origin -22,80 rot 2 box -1,-1,1,1
-inst fe4/d/m literal origin -22,80 rot 2
-inst fe4/f module origin -22,83 rot 0 box -1,-1,0,0
-inst fe4/f/m literal origin -22,83 rot 0
-inst fe4/h literal origin -22,79 rot 0
-inst fe5 module origin -19,79 rot 0 box -1,0,1,5
-inst fe5/d module origin -19,80 rot 2 box -1,-1,1,1
-inst fe5/d/m literal origin -19,80 rot 2
-inst fe5/f module origin -19,83 rot 0 box -1,-1,0,0
-inst fe5/f/m literal origin -19,83 rot 0
-inst fe5/h literal origin -19,79 rot 0
-inst fe6 module origin -16,79 rot 0 box -1,0,1,5
-inst fe6/d module origin -16,80 rot 2 box -1,-1,1,1
-inst fe6/d/m literal origin -16,80 rot 2
-inst fe6/f module origin -16,83 rot 0 box -1,-1,0,0
-inst fe6/f/m literal origin -16,83 rot 0
-inst fe6/h literal origin -16,79 rot 0
-inst fe7 module origin -13,79 rot 0 box -1,0,1,5
-inst fe7/d module origin -13,80 rot 2 box -1,-1,1,1
-inst fe7/d/m literal origin -13,80 rot 2
-inst fe7/f module origin -13,83 rot 0 box -1,-1,0,0
-inst fe7/f/m literal origin -13,83 rot 0
-inst fe7/h literal origin -13,79 rot 0
-inst fe8 module origin -10,79 rot 0 box -1,0,1,5
-inst fe8/d module origin -10,80 rot 2 box -1,-1,1,1
-inst fe8/d/m literal origin -10,80 rot 2
-inst fe8/f module origin -10,83 rot 0 box -1,-1,0,0
-inst fe8/f/m literal origin -10,83 rot 0
-inst fe8/h literal origin -10,79 rot 0
-inst fe9 module origin -7,79 rot 0 box -1,0,1,5
-inst fe9/d module origin -7,80 rot 2 box -1,-1,1,1
-inst fe9/d/m literal origin -7,80 rot 2
-inst fe9/f module origin -7,83 rot 0 box -1,-1,0,0
-inst fe9/f/m literal origin -7,83 rot 0
-inst fe9/h literal origin -7,79 rot 0
-inst fe10 module origin -4,79 rot 0 box -1,0,1,5
-inst fe10/d module origin -4,80 rot 2 box -1,-1,1,1
-inst fe10/d/m literal origin -4,80 rot 2
-inst fe10/f module origin -4,83 rot 0 box -1,-1,0,0
-inst fe10/f/m literal origin -4,83 rot 0
-inst fe10/h literal origin -4,79 rot 0
-inst febelt literal origin 0,0 rot 0
-inst fecoal module origin -36,77 rot 0 box 0,0,0,0
-inst fecoal/h literal origin -36,77 rot 0
+inst cu module origin -55,24 rot 0 box -1,0,15,6
+inst cu/end module origin -41,24 rot 0 box 0,0,1,6
+inst cu/end/e literal origin -41,24 rot 0
+inst cu/row stack origin -55,24 rot 0
+inst cu/row/0 module origin -55,24 rot 0 box -1,0,1,6
+inst cu/row/0/d module origin -55,25 rot 2 box -1,-1,1,1
+inst cu/row/0/d/m literal origin -55,25 rot 2
+inst cu/row/0/f module origin -55,28 rot 0 box -1,-1,0,0
+inst cu/row/0/f/m literal origin -55,28 rot 0
+inst cu/row/0/h literal origin -55,24 rot 0
+inst cu/row/1 module origin -52,24 rot 0 box -1,0,1,6
+inst cu/row/1/d module origin -52,25 rot 2 box -1,-1,1,1
+inst cu/row/1/d/m literal origin -52,25 rot 2
+inst cu/row/1/f module origin -52,28 rot 0 box -1,-1,0,0
+inst cu/row/1/f/m literal origin -52,28 rot 0
+inst cu/row/1/h literal origin -52,24 rot 0
+inst cu/row/2 module origin -49,24 rot 0 box -1,0,1,6
+inst cu/row/2/d module origin -49,25 rot 2 box -1,-1,1,1
+inst cu/row/2/d/m literal origin -49,25 rot 2
+inst cu/row/2/f module origin -49,28 rot 0 box -1,-1,0,0
+inst cu/row/2/f/m literal origin -49,28 rot 0
+inst cu/row/2/h literal origin -49,24 rot 0
+inst cu/row/3 module origin -46,24 rot 0 box -1,0,1,6
+inst cu/row/3/d module origin -46,25 rot 2 box -1,-1,1,1
+inst cu/row/3/d/m literal origin -46,25 rot 2
+inst cu/row/3/f module origin -46,28 rot 0 box -1,-1,0,0
+inst cu/row/3/f/m literal origin -46,28 rot 0
+inst cu/row/3/h literal origin -46,24 rot 0
+inst cu/row/4 module origin -43,24 rot 0 box -1,0,1,6
+inst cu/row/4/d module origin -43,25 rot 2 box -1,-1,1,1
+inst cu/row/4/d/m literal origin -43,25 rot 2
+inst cu/row/4/f module origin -43,28 rot 0 box -1,-1,0,0
+inst cu/row/4/f/m literal origin -43,28 rot 0
+inst cu/row/4/h literal origin -43,24 rot 0
+inst cucoal module origin -37,33 rot 0 box 0,0,2,0
+inst cucoal/l literal origin -37,33 rot 0
+inst cutap module origin 28,72 rot 0 box 0,0,2,0
+inst cutap/l literal origin 28,72 rot 0
+inst fe module origin -31,79 rot 0 box -1,0,30,6
+inst fe/end module origin -2,79 rot 0 box 0,0,1,6
+inst fe/end/e literal origin -2,79 rot 0
+inst fe/row stack origin -31,79 rot 0
+inst fe/row/0 module origin -31,79 rot 0 box -1,0,1,6
+inst fe/row/0/d module origin -31,80 rot 2 box -1,-1,1,1
+inst fe/row/0/d/m literal origin -31,80 rot 2
+inst fe/row/0/f module origin -31,83 rot 0 box -1,-1,0,0
+inst fe/row/0/f/m literal origin -31,83 rot 0
+inst fe/row/0/h literal origin -31,79 rot 0
+inst fe/row/1 module origin -28,79 rot 0 box -1,0,1,6
+inst fe/row/1/d module origin -28,80 rot 2 box -1,-1,1,1
+inst fe/row/1/d/m literal origin -28,80 rot 2
+inst fe/row/1/f module origin -28,83 rot 0 box -1,-1,0,0
+inst fe/row/1/f/m literal origin -28,83 rot 0
+inst fe/row/1/h literal origin -28,79 rot 0
+inst fe/row/2 module origin -25,79 rot 0 box -1,0,1,6
+inst fe/row/2/d module origin -25,80 rot 2 box -1,-1,1,1
+inst fe/row/2/d/m literal origin -25,80 rot 2
+inst fe/row/2/f module origin -25,83 rot 0 box -1,-1,0,0
+inst fe/row/2/f/m literal origin -25,83 rot 0
+inst fe/row/2/h literal origin -25,79 rot 0
+inst fe/row/3 module origin -22,79 rot 0 box -1,0,1,6
+inst fe/row/3/d module origin -22,80 rot 2 box -1,-1,1,1
+inst fe/row/3/d/m literal origin -22,80 rot 2
+inst fe/row/3/f module origin -22,83 rot 0 box -1,-1,0,0
+inst fe/row/3/f/m literal origin -22,83 rot 0
+inst fe/row/3/h literal origin -22,79 rot 0
+inst fe/row/4 module origin -19,79 rot 0 box -1,0,1,6
+inst fe/row/4/d module origin -19,80 rot 2 box -1,-1,1,1
+inst fe/row/4/d/m literal origin -19,80 rot 2
+inst fe/row/4/f module origin -19,83 rot 0 box -1,-1,0,0
+inst fe/row/4/f/m literal origin -19,83 rot 0
+inst fe/row/4/h literal origin -19,79 rot 0
+inst fe/row/5 module origin -16,79 rot 0 box -1,0,1,6
+inst fe/row/5/d module origin -16,80 rot 2 box -1,-1,1,1
+inst fe/row/5/d/m literal origin -16,80 rot 2
+inst fe/row/5/f module origin -16,83 rot 0 box -1,-1,0,0
+inst fe/row/5/f/m literal origin -16,83 rot 0
+inst fe/row/5/h literal origin -16,79 rot 0
+inst fe/row/6 module origin -13,79 rot 0 box -1,0,1,6
+inst fe/row/6/d module origin -13,80 rot 2 box -1,-1,1,1
+inst fe/row/6/d/m literal origin -13,80 rot 2
+inst fe/row/6/f module origin -13,83 rot 0 box -1,-1,0,0
+inst fe/row/6/f/m literal origin -13,83 rot 0
+inst fe/row/6/h literal origin -13,79 rot 0
+inst fe/row/7 module origin -10,79 rot 0 box -1,0,1,6
+inst fe/row/7/d module origin -10,80 rot 2 box -1,-1,1,1
+inst fe/row/7/d/m literal origin -10,80 rot 2
+inst fe/row/7/f module origin -10,83 rot 0 box -1,-1,0,0
+inst fe/row/7/f/m literal origin -10,83 rot 0
+inst fe/row/7/h literal origin -10,79 rot 0
+inst fe/row/8 module origin -7,79 rot 0 box -1,0,1,6
+inst fe/row/8/d module origin -7,80 rot 2 box -1,-1,1,1
+inst fe/row/8/d/m literal origin -7,80 rot 2
+inst fe/row/8/f module origin -7,83 rot 0 box -1,-1,0,0
+inst fe/row/8/f/m literal origin -7,83 rot 0
+inst fe/row/8/h literal origin -7,79 rot 0
+inst fe/row/9 module origin -4,79 rot 0 box -1,0,1,6
+inst fe/row/9/d module origin -4,80 rot 2 box -1,-1,1,1
+inst fe/row/9/d/m literal origin -4,80 rot 2
+inst fe/row/9/f module origin -4,83 rot 0 box -1,-1,0,0
+inst fe/row/9/f/m literal origin -4,83 rot 0
+inst fe/row/9/h literal origin -4,79 rot 0
+inst fecoal module origin -37,77 rot 0 box 0,0,2,0
+inst fecoal/l literal origin -37,77 rot 0
+inst fetap stack origin 4,88 rot 0
+inst fetap/0 module origin 4,88 rot 0 box 0,0,2,0
+inst fetap/0/l literal origin 4,88 rot 0
+inst fetap/1 module origin 4,89 rot 0 box 0,0,2,0
+inst fetap/1/l literal origin 4,89 rot 0
+inst fetap/2 module origin 4,90 rot 0 box 0,0,2,0
+inst fetap/2/l literal origin 4,90 rot 0
 inst ports literal origin 0,0 rot 0
-inst tcu1 module origin 28,72 rot 0 box 0,0,1,0
-inst tcu1/h literal origin 28,72 rot 0
-inst tfe1 module origin 2,88 rot 0 box 0,0,1,0
-inst tfe1/h literal origin 2,88 rot 0
-inst tfe2 module origin 2,90 rot 0 box 0,0,1,0
-inst tfe2/h literal origin 2,90 rot 0
-inst tfe3 module origin 2,92 rot 0 box 0,0,1,0
-inst tfe3/h literal origin 2,92 rot 0
-inst trunkcu literal origin 0,0 rot 0
-inst trunkfe literal origin 0,0 rot 0
+net cc
+net cu1
+net cu2
+net cu/c
+net cu/ce
+net cu/end/p
+net cu/m
+net cu/out
+net cu/p
+net cu/row/0/c
+net cu/row/0/o
+net cu/row/0/p
+net cu/row/1/c
+net cu/row/1/o
+net cu/row/1/p
+net cu/row/2/c
+net cu/row/2/o
+net cu/row/2/p
+net cu/row/3/c
+net cu/row/3/o
+net cu/row/3/p
+net cu/row/4/c
+net cu/row/4/o
+net cu/row/4/p
+net cu/row/mate0.0
+net cu/row/mate0.1
+net cu/row/mate0.2
+net cu/row/mate0.3
+net cu/row/mate1.0
+net cu/row/mate1.1
+net cu/row/mate1.2
+net cu/row/mate1.3
+net cutap/a
+net fc
+net fe1
+net fe2
+net fe/c
+net fe/ce
+net fe/end/p
+net fe/m
+net fe/out
+net fe/p
+net fe/row/0/c
+net fe/row/0/o
+net fe/row/0/p
+net fe/row/1/c
+net fe/row/1/o
+net fe/row/1/p
+net fe/row/2/c
+net fe/row/2/o
+net fe/row/2/p
+net fe/row/3/c
+net fe/row/3/o
+net fe/row/3/p
+net fe/row/4/c
+net fe/row/4/o
+net fe/row/4/p
+net fe/row/5/c
+net fe/row/5/o
+net fe/row/5/p
+net fe/row/6/c
+net fe/row/6/o
+net fe/row/6/p
+net fe/row/7/c
+net fe/row/7/o
+net fe/row/7/p
+net fe/row/8/c
+net fe/row/8/o
+net fe/row/8/p
+net fe/row/9/c
+net fe/row/9/o
+net fe/row/9/p
+net fe/row/mate0.0
+net fe/row/mate0.1
+net fe/row/mate0.2
+net fe/row/mate0.3
+net fe/row/mate0.4
+net fe/row/mate0.5
+net fe/row/mate0.6
+net fe/row/mate0.7
+net fe/row/mate0.8
+net fe/row/mate1.0
+net fe/row/mate1.1
+net fe/row/mate1.2
+net fe/row/mate1.3
+net fe/row/mate1.4
+net fe/row/mate1.5
+net fe/row/mate1.6
+net fe/row/mate1.7
+net fe/row/mate1.8
+net fetap/0/a
+net fetap/1/a
+net fetap/2/a
+net fetap/mate0.0
+net fetap/mate0.1
 cover power
 cover stands
-e tcu1/h/c storage-chest 29,72
-e tcu1/h/t inserter 28,72 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"copper-plate","type":"item"}}'
-e tfe1/h/c storage-chest 3,88
-e tfe1/h/t inserter 2,88 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}'
-e tfe2/h/c storage-chest 3,90
-e tfe2/h/t inserter 2,90 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}'
-e tfe3/h/c storage-chest 3,92
-e tfe3/h/t inserter 2,92 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}'
+e cutap/l/b transport-belt 28,72 S
+e cutap/l/c storage-chest 30,72
+e cutap/l/t inserter 29,72 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"copper-plate","type":"item"}}'
+e fetap/0/l/b transport-belt 4,88 S
+e fetap/0/l/c storage-chest 6,88
+e fetap/0/l/t inserter 5,88 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fetap/1/l/b transport-belt 4,89 S
+e fetap/1/l/c storage-chest 6,89
+e fetap/1/l/t inserter 5,89 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fetap/2/l/b transport-belt 4,90 S
+e fetap/2/l/c storage-chest 6,90
+e fetap/2/l/t inserter 5,90 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}'

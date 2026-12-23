@@ -1,0 +1,20 @@
+# Between belts and the robots' stock.
+
+# FromStock: a chest the robots fill, onto a belt: one item, `per_s` a second (one hand: 0.83 at most), out south at column 2.
+module FromStock<item, per_s, count = 50> box (0, 0) (2, 0) {
+  l = Literal<file="ents/coalfeed.ent"> @(0, 0)
+  set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $item, quality: normal, comparator: "=", count: $count}]}]}
+  set h: use_filters = true
+  set h: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  port out: out $item @(2, 0, s) rate=($per_s)/s
+}
+# Tap: a belt passes north to south; a hand takes from it into a chest while the robots hold fewer than `limit`. Up to 0.83 a second each;
+# Stack<cell=Tap, along=o> for more. Its chest has to lie within a roboport's 25 cells, or the limit reads nothing and the hand rests.
+module Tap<item, limit> box (0, 0) (2, 0) {
+  l = Literal<file="ents/tap.ent"> @(0, 0)
+  set t: connect_to_logistic_network = true
+  set t: logistic_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  port i: in $item @(0, 0, n)
+  port o: out $item @(0, 0, s)
+  net a: i -> o
+}

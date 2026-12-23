@@ -1,332 +1,426 @@
 fkp 3 shelf
+area box -60,18,108,114
 inst coal1 module origin 45,47 rot 0 box -1,-1,1,1
 inst coal1/m literal origin 45,47 rot 0
 inst coal2 module origin 45,51 rot 0 box -1,-1,1,1
 inst coal2/m literal origin 45,51 rot 0
 inst coalbox literal origin 0,0 rot 0
-inst cu1 module origin -43,28 rot 2 box -1,0,1,5
-inst cu1/d module origin -43,27 rot 0 box -1,-1,1,1
-inst cu1/d/m literal origin -43,27 rot 0
-inst cu1/f module origin -43,24 rot 2 box -1,-1,0,0
-inst cu1/f/m literal origin -43,24 rot 2
-inst cu1/h literal origin -43,28 rot 2
-inst cu2 module origin -46,28 rot 2 box -1,0,1,5
-inst cu2/d module origin -46,27 rot 0 box -1,-1,1,1
-inst cu2/d/m literal origin -46,27 rot 0
-inst cu2/f module origin -46,24 rot 2 box -1,-1,0,0
-inst cu2/f/m literal origin -46,24 rot 2
-inst cu2/h literal origin -46,28 rot 2
-inst cu3 module origin -49,28 rot 2 box -1,0,1,5
-inst cu3/d module origin -49,27 rot 0 box -1,-1,1,1
-inst cu3/d/m literal origin -49,27 rot 0
-inst cu3/f module origin -49,24 rot 2 box -1,-1,0,0
-inst cu3/f/m literal origin -49,24 rot 2
-inst cu3/h literal origin -49,28 rot 2
-inst cu4 module origin -52,28 rot 2 box -1,0,1,5
-inst cu4/d module origin -52,27 rot 0 box -1,-1,1,1
-inst cu4/d/m literal origin -52,27 rot 0
-inst cu4/f module origin -52,24 rot 2 box -1,-1,0,0
-inst cu4/f/m literal origin -52,24 rot 2
-inst cu4/h literal origin -52,28 rot 2
-inst cu5 module origin -55,28 rot 2 box -1,0,1,5
-inst cu5/d module origin -55,27 rot 0 box -1,-1,1,1
-inst cu5/d/m literal origin -55,27 rot 0
-inst cu5/f module origin -55,24 rot 2 box -1,-1,0,0
-inst cu5/f/m literal origin -55,24 rot 2
-inst cu5/h literal origin -55,28 rot 2
-inst cubelt literal origin 0,0 rot 0
-inst cucoal module origin -36,30 rot 0 box 0,0,0,0
-inst cucoal/h literal origin -36,30 rot 0
-inst fe1 module origin -31,79 rot 0 box -1,0,1,5
-inst fe1/d module origin -31,80 rot 2 box -1,-1,1,1
-inst fe1/d/m literal origin -31,80 rot 2
-inst fe1/f module origin -31,83 rot 0 box -1,-1,0,0
-inst fe1/f/m literal origin -31,83 rot 0
-inst fe1/h literal origin -31,79 rot 0
-inst fe2 module origin -28,79 rot 0 box -1,0,1,5
-inst fe2/d module origin -28,80 rot 2 box -1,-1,1,1
-inst fe2/d/m literal origin -28,80 rot 2
-inst fe2/f module origin -28,83 rot 0 box -1,-1,0,0
-inst fe2/f/m literal origin -28,83 rot 0
-inst fe2/h literal origin -28,79 rot 0
-inst fe3 module origin -25,79 rot 0 box -1,0,1,5
-inst fe3/d module origin -25,80 rot 2 box -1,-1,1,1
-inst fe3/d/m literal origin -25,80 rot 2
-inst fe3/f module origin -25,83 rot 0 box -1,-1,0,0
-inst fe3/f/m literal origin -25,83 rot 0
-inst fe3/h literal origin -25,79 rot 0
-inst fe4 module origin -22,79 rot 0 box -1,0,1,5
-inst fe4/d module origin -22,80 rot 2 box -1,-1,1,1
-inst fe4/d/m literal origin -22,80 rot 2
-inst fe4/f module origin -22,83 rot 0 box -1,-1,0,0
-inst fe4/f/m literal origin -22,83 rot 0
-inst fe4/h literal origin -22,79 rot 0
-inst fe5 module origin -19,79 rot 0 box -1,0,1,5
-inst fe5/d module origin -19,80 rot 2 box -1,-1,1,1
-inst fe5/d/m literal origin -19,80 rot 2
-inst fe5/f module origin -19,83 rot 0 box -1,-1,0,0
-inst fe5/f/m literal origin -19,83 rot 0
-inst fe5/h literal origin -19,79 rot 0
-inst fe6 module origin -16,79 rot 0 box -1,0,1,5
-inst fe6/d module origin -16,80 rot 2 box -1,-1,1,1
-inst fe6/d/m literal origin -16,80 rot 2
-inst fe6/f module origin -16,83 rot 0 box -1,-1,0,0
-inst fe6/f/m literal origin -16,83 rot 0
-inst fe6/h literal origin -16,79 rot 0
-inst fe7 module origin -13,79 rot 0 box -1,0,1,5
-inst fe7/d module origin -13,80 rot 2 box -1,-1,1,1
-inst fe7/d/m literal origin -13,80 rot 2
-inst fe7/f module origin -13,83 rot 0 box -1,-1,0,0
-inst fe7/f/m literal origin -13,83 rot 0
-inst fe7/h literal origin -13,79 rot 0
-inst fe8 module origin -10,79 rot 0 box -1,0,1,5
-inst fe8/d module origin -10,80 rot 2 box -1,-1,1,1
-inst fe8/d/m literal origin -10,80 rot 2
-inst fe8/f module origin -10,83 rot 0 box -1,-1,0,0
-inst fe8/f/m literal origin -10,83 rot 0
-inst fe8/h literal origin -10,79 rot 0
-inst fe9 module origin -7,79 rot 0 box -1,0,1,5
-inst fe9/d module origin -7,80 rot 2 box -1,-1,1,1
-inst fe9/d/m literal origin -7,80 rot 2
-inst fe9/f module origin -7,83 rot 0 box -1,-1,0,0
-inst fe9/f/m literal origin -7,83 rot 0
-inst fe9/h literal origin -7,79 rot 0
-inst fe10 module origin -4,79 rot 0 box -1,0,1,5
-inst fe10/d module origin -4,80 rot 2 box -1,-1,1,1
-inst fe10/d/m literal origin -4,80 rot 2
-inst fe10/f module origin -4,83 rot 0 box -1,-1,0,0
-inst fe10/f/m literal origin -4,83 rot 0
-inst fe10/h literal origin -4,79 rot 0
-inst febelt literal origin 0,0 rot 0
-inst fecoal module origin -36,77 rot 0 box 0,0,0,0
-inst fecoal/h literal origin -36,77 rot 0
+inst cu module origin -55,24 rot 0 box -1,0,15,6
+inst cu/end module origin -41,24 rot 0 box 0,0,1,6
+inst cu/end/e literal origin -41,24 rot 0
+inst cu/row stack origin -55,24 rot 0
+inst cu/row/0 module origin -55,24 rot 0 box -1,0,1,6
+inst cu/row/0/d module origin -55,25 rot 2 box -1,-1,1,1
+inst cu/row/0/d/m literal origin -55,25 rot 2
+inst cu/row/0/f module origin -55,28 rot 0 box -1,-1,0,0
+inst cu/row/0/f/m literal origin -55,28 rot 0
+inst cu/row/0/h literal origin -55,24 rot 0
+inst cu/row/1 module origin -52,24 rot 0 box -1,0,1,6
+inst cu/row/1/d module origin -52,25 rot 2 box -1,-1,1,1
+inst cu/row/1/d/m literal origin -52,25 rot 2
+inst cu/row/1/f module origin -52,28 rot 0 box -1,-1,0,0
+inst cu/row/1/f/m literal origin -52,28 rot 0
+inst cu/row/1/h literal origin -52,24 rot 0
+inst cu/row/2 module origin -49,24 rot 0 box -1,0,1,6
+inst cu/row/2/d module origin -49,25 rot 2 box -1,-1,1,1
+inst cu/row/2/d/m literal origin -49,25 rot 2
+inst cu/row/2/f module origin -49,28 rot 0 box -1,-1,0,0
+inst cu/row/2/f/m literal origin -49,28 rot 0
+inst cu/row/2/h literal origin -49,24 rot 0
+inst cu/row/3 module origin -46,24 rot 0 box -1,0,1,6
+inst cu/row/3/d module origin -46,25 rot 2 box -1,-1,1,1
+inst cu/row/3/d/m literal origin -46,25 rot 2
+inst cu/row/3/f module origin -46,28 rot 0 box -1,-1,0,0
+inst cu/row/3/f/m literal origin -46,28 rot 0
+inst cu/row/3/h literal origin -46,24 rot 0
+inst cu/row/4 module origin -43,24 rot 0 box -1,0,1,6
+inst cu/row/4/d module origin -43,25 rot 2 box -1,-1,1,1
+inst cu/row/4/d/m literal origin -43,25 rot 2
+inst cu/row/4/f module origin -43,28 rot 0 box -1,-1,0,0
+inst cu/row/4/f/m literal origin -43,28 rot 0
+inst cu/row/4/h literal origin -43,24 rot 0
+inst cucoal module origin -37,33 rot 0 box 0,0,2,0
+inst cucoal/l literal origin -37,33 rot 0
+inst cutap module origin 28,72 rot 0 box 0,0,2,0
+inst cutap/l literal origin 28,72 rot 0
+inst fe module origin -31,79 rot 0 box -1,0,30,6
+inst fe/end module origin -2,79 rot 0 box 0,0,1,6
+inst fe/end/e literal origin -2,79 rot 0
+inst fe/row stack origin -31,79 rot 0
+inst fe/row/0 module origin -31,79 rot 0 box -1,0,1,6
+inst fe/row/0/d module origin -31,80 rot 2 box -1,-1,1,1
+inst fe/row/0/d/m literal origin -31,80 rot 2
+inst fe/row/0/f module origin -31,83 rot 0 box -1,-1,0,0
+inst fe/row/0/f/m literal origin -31,83 rot 0
+inst fe/row/0/h literal origin -31,79 rot 0
+inst fe/row/1 module origin -28,79 rot 0 box -1,0,1,6
+inst fe/row/1/d module origin -28,80 rot 2 box -1,-1,1,1
+inst fe/row/1/d/m literal origin -28,80 rot 2
+inst fe/row/1/f module origin -28,83 rot 0 box -1,-1,0,0
+inst fe/row/1/f/m literal origin -28,83 rot 0
+inst fe/row/1/h literal origin -28,79 rot 0
+inst fe/row/2 module origin -25,79 rot 0 box -1,0,1,6
+inst fe/row/2/d module origin -25,80 rot 2 box -1,-1,1,1
+inst fe/row/2/d/m literal origin -25,80 rot 2
+inst fe/row/2/f module origin -25,83 rot 0 box -1,-1,0,0
+inst fe/row/2/f/m literal origin -25,83 rot 0
+inst fe/row/2/h literal origin -25,79 rot 0
+inst fe/row/3 module origin -22,79 rot 0 box -1,0,1,6
+inst fe/row/3/d module origin -22,80 rot 2 box -1,-1,1,1
+inst fe/row/3/d/m literal origin -22,80 rot 2
+inst fe/row/3/f module origin -22,83 rot 0 box -1,-1,0,0
+inst fe/row/3/f/m literal origin -22,83 rot 0
+inst fe/row/3/h literal origin -22,79 rot 0
+inst fe/row/4 module origin -19,79 rot 0 box -1,0,1,6
+inst fe/row/4/d module origin -19,80 rot 2 box -1,-1,1,1
+inst fe/row/4/d/m literal origin -19,80 rot 2
+inst fe/row/4/f module origin -19,83 rot 0 box -1,-1,0,0
+inst fe/row/4/f/m literal origin -19,83 rot 0
+inst fe/row/4/h literal origin -19,79 rot 0
+inst fe/row/5 module origin -16,79 rot 0 box -1,0,1,6
+inst fe/row/5/d module origin -16,80 rot 2 box -1,-1,1,1
+inst fe/row/5/d/m literal origin -16,80 rot 2
+inst fe/row/5/f module origin -16,83 rot 0 box -1,-1,0,0
+inst fe/row/5/f/m literal origin -16,83 rot 0
+inst fe/row/5/h literal origin -16,79 rot 0
+inst fe/row/6 module origin -13,79 rot 0 box -1,0,1,6
+inst fe/row/6/d module origin -13,80 rot 2 box -1,-1,1,1
+inst fe/row/6/d/m literal origin -13,80 rot 2
+inst fe/row/6/f module origin -13,83 rot 0 box -1,-1,0,0
+inst fe/row/6/f/m literal origin -13,83 rot 0
+inst fe/row/6/h literal origin -13,79 rot 0
+inst fe/row/7 module origin -10,79 rot 0 box -1,0,1,6
+inst fe/row/7/d module origin -10,80 rot 2 box -1,-1,1,1
+inst fe/row/7/d/m literal origin -10,80 rot 2
+inst fe/row/7/f module origin -10,83 rot 0 box -1,-1,0,0
+inst fe/row/7/f/m literal origin -10,83 rot 0
+inst fe/row/7/h literal origin -10,79 rot 0
+inst fe/row/8 module origin -7,79 rot 0 box -1,0,1,6
+inst fe/row/8/d module origin -7,80 rot 2 box -1,-1,1,1
+inst fe/row/8/d/m literal origin -7,80 rot 2
+inst fe/row/8/f module origin -7,83 rot 0 box -1,-1,0,0
+inst fe/row/8/f/m literal origin -7,83 rot 0
+inst fe/row/8/h literal origin -7,79 rot 0
+inst fe/row/9 module origin -4,79 rot 0 box -1,0,1,6
+inst fe/row/9/d module origin -4,80 rot 2 box -1,-1,1,1
+inst fe/row/9/d/m literal origin -4,80 rot 2
+inst fe/row/9/f module origin -4,83 rot 0 box -1,-1,0,0
+inst fe/row/9/f/m literal origin -4,83 rot 0
+inst fe/row/9/h literal origin -4,79 rot 0
+inst fecoal module origin -37,77 rot 0 box 0,0,2,0
+inst fecoal/l literal origin -37,77 rot 0
+inst fetap stack origin 4,88 rot 0
+inst fetap/0 module origin 4,88 rot 0 box 0,0,2,0
+inst fetap/0/l literal origin 4,88 rot 0
+inst fetap/1 module origin 4,89 rot 0 box 0,0,2,0
+inst fetap/1/l literal origin 4,89 rot 0
+inst fetap/2 module origin 4,90 rot 0 box 0,0,2,0
+inst fetap/2/l literal origin 4,90 rot 0
 inst ports literal origin 0,0 rot 0
-inst tcu1 module origin 28,72 rot 0 box 0,0,1,0
-inst tcu1/h literal origin 28,72 rot 0
-inst tfe1 module origin 2,88 rot 0 box 0,0,1,0
-inst tfe1/h literal origin 2,88 rot 0
-inst tfe2 module origin 2,90 rot 0 box 0,0,1,0
-inst tfe2/h literal origin 2,90 rot 0
-inst tfe3 module origin 2,92 rot 0 box 0,0,1,0
-inst tfe3/h literal origin 2,92 rot 0
-inst trunkcu literal origin 0,0 rot 0
-inst trunkfe literal origin 0,0 rot 0
+net cc
+net cu1
+net cu2
+net cu/c
+net cu/ce
+net cu/end/p
+net cu/m
+net cu/out
+net cu/p
+net cu/row/0/c
+net cu/row/0/o
+net cu/row/0/p
+net cu/row/1/c
+net cu/row/1/o
+net cu/row/1/p
+net cu/row/2/c
+net cu/row/2/o
+net cu/row/2/p
+net cu/row/3/c
+net cu/row/3/o
+net cu/row/3/p
+net cu/row/4/c
+net cu/row/4/o
+net cu/row/4/p
+net cu/row/mate0.0
+net cu/row/mate0.1
+net cu/row/mate0.2
+net cu/row/mate0.3
+net cu/row/mate1.0
+net cu/row/mate1.1
+net cu/row/mate1.2
+net cu/row/mate1.3
+net cutap/a
+net fc
+net fe1
+net fe2
+net fe/c
+net fe/ce
+net fe/end/p
+net fe/m
+net fe/out
+net fe/p
+net fe/row/0/c
+net fe/row/0/o
+net fe/row/0/p
+net fe/row/1/c
+net fe/row/1/o
+net fe/row/1/p
+net fe/row/2/c
+net fe/row/2/o
+net fe/row/2/p
+net fe/row/3/c
+net fe/row/3/o
+net fe/row/3/p
+net fe/row/4/c
+net fe/row/4/o
+net fe/row/4/p
+net fe/row/5/c
+net fe/row/5/o
+net fe/row/5/p
+net fe/row/6/c
+net fe/row/6/o
+net fe/row/6/p
+net fe/row/7/c
+net fe/row/7/o
+net fe/row/7/p
+net fe/row/8/c
+net fe/row/8/o
+net fe/row/8/p
+net fe/row/9/c
+net fe/row/9/o
+net fe/row/9/p
+net fe/row/mate0.0
+net fe/row/mate0.1
+net fe/row/mate0.2
+net fe/row/mate0.3
+net fe/row/mate0.4
+net fe/row/mate0.5
+net fe/row/mate0.6
+net fe/row/mate0.7
+net fe/row/mate0.8
+net fe/row/mate1.0
+net fe/row/mate1.1
+net fe/row/mate1.2
+net fe/row/mate1.3
+net fe/row/mate1.4
+net fe/row/mate1.5
+net fe/row/mate1.6
+net fe/row/mate1.7
+net fe/row/mate1.8
+net fetap/0/a
+net fetap/1/a
+net fetap/2/a
+net fetap/mate0.0
+net fetap/mate0.1
 cover power
 cover stands
-e trunkcu/1 splitter -35,21 E filter='{"name":"copper-plate","quality":"normal","comparator":"="}' output_priority=right
-e trunkcu/2 transport-belt -34,20 E
-e trunkcu/3 transport-belt -34,21 E
-e trunkcu/4 transport-belt -33,21 E
-e trunkcu/5 transport-belt -32,21 S
-e trunkcu/6 transport-belt -32,22 S
-e trunkcu/7 transport-belt -32,23 S
-e trunkcu/8 transport-belt -32,24 S
-e trunkcu/9 transport-belt -32,25 S
-e trunkcu/10 transport-belt -32,26 S
-e trunkcu/11 transport-belt -32,27 S
-e trunkcu/12 transport-belt -32,28 S
-e trunkcu/13 transport-belt -32,29 S
-e trunkcu/14 transport-belt -32,30 S
-e trunkcu/15 transport-belt -32,31 S
-e trunkcu/16 transport-belt -32,32 S
-e trunkcu/17 transport-belt -32,33 S
-e trunkcu/18 transport-belt -32,34 S
-e trunkcu/19 transport-belt -32,35 S
-e trunkcu/20 transport-belt -32,36 S
-e trunkcu/21 transport-belt -32,37 S
-e trunkcu/22 transport-belt -32,38 S
-e trunkcu/23 transport-belt -32,39 S
-e trunkcu/24 transport-belt -32,40 S
-e trunkcu/25 transport-belt -32,41 S
-e trunkcu/26 transport-belt -32,42 S
-e trunkcu/27 transport-belt -32,43 S
-e trunkcu/28 transport-belt -32,44 S
-e trunkcu/29 transport-belt -32,45 S
-e trunkcu/30 transport-belt -32,46 S
-e trunkcu/31 transport-belt -32,47 S
-e trunkcu/32 transport-belt -32,48 E
-e trunkcu/33 transport-belt -31,48 E
-e trunkcu/34 transport-belt -30,48 E
-e trunkcu/35 transport-belt -29,48 E
-e trunkcu/36 transport-belt -28,48 E
-e trunkcu/37 transport-belt -27,48 E
-e trunkcu/38 transport-belt -26,48 E
-e trunkcu/39 transport-belt -25,48 E
-e trunkcu/40 transport-belt -24,48 E
-e trunkcu/41 transport-belt -23,48 E
-e trunkcu/42 transport-belt -22,48 E
-e trunkcu/43 transport-belt -21,48 E
-e trunkcu/44 transport-belt -20,48 E
-e trunkcu/45 transport-belt -19,48 E
-e trunkcu/46 transport-belt -18,48 E
-e trunkcu/47 transport-belt -17,48 E
-e trunkcu/48 transport-belt -16,48 E
-e trunkcu/49 transport-belt -15,48 E
-e trunkcu/50 transport-belt -14,48 E
-e trunkcu/51 transport-belt -13,48 E
-e trunkcu/52 transport-belt -12,48 E
-e trunkcu/53 transport-belt -11,48 E
-e trunkcu/54 transport-belt -10,48 E
-e trunkcu/55 transport-belt -9,48 E
-e trunkcu/56 transport-belt -8,48 E
-e trunkcu/57 transport-belt -7,48 E
-e trunkcu/58 transport-belt -6,48 E
-e trunkcu/59 transport-belt -5,48 E
-e trunkcu/60 transport-belt -4,48 E
-e trunkcu/61 transport-belt -3,48 E
-e trunkcu/62 transport-belt -2,48 E
-e trunkcu/63 transport-belt -1,48 E
-e trunkcu/64 transport-belt 0,48 E
-e trunkcu/65 transport-belt 1,48 E
-e trunkcu/66 transport-belt 2,48 E
-e trunkcu/67 transport-belt 3,48 E
-e trunkcu/68 transport-belt 4,48 E
-e trunkcu/69 transport-belt 5,48 E
-e trunkcu/70 transport-belt 6,48 E
-e trunkcu/71 transport-belt 7,48 E
-e trunkcu/72 transport-belt 8,48 E
-e trunkcu/73 transport-belt 9,48 E
-e trunkcu/74 transport-belt 10,48 E
-e trunkcu/75 transport-belt 11,48 E
-e trunkcu/76 transport-belt 12,48 E
-e trunkcu/77 transport-belt 13,48 E
-e trunkcu/78 transport-belt 14,48 E
-e trunkcu/79 transport-belt 15,48 E
-e trunkcu/80 transport-belt 16,48 E
-e trunkcu/81 transport-belt 17,48 E
-e trunkcu/82 transport-belt 18,48 E
-e trunkcu/83 transport-belt 19,48 E
-e trunkcu/84 transport-belt 20,48 E
-e trunkcu/85 transport-belt 21,48 E
-e trunkcu/86 transport-belt 22,48 E
-e trunkcu/87 transport-belt 23,48 E
-e trunkcu/88 transport-belt 24,48 E
-e trunkcu/89 transport-belt 25,48 E
-e trunkcu/90 transport-belt 26,48 E
-e trunkcu/91 transport-belt 27,48 S
-e trunkcu/92 transport-belt 27,49 S
-e trunkcu/93 transport-belt 27,50 S
-e trunkcu/94 transport-belt 27,51 S
-e trunkcu/95 transport-belt 27,52 S
-e trunkcu/96 transport-belt 27,53 S
-e trunkcu/97 transport-belt 27,54 S
-e trunkcu/98 transport-belt 27,55 S
-e trunkcu/99 transport-belt 27,56 S
-e trunkcu/100 transport-belt 27,57 S
-e trunkcu/101 transport-belt 27,58 S
-e trunkcu/102 transport-belt 27,59 S
-e trunkcu/103 transport-belt 27,60 S
-e trunkcu/104 transport-belt 27,61 S
-e trunkcu/105 transport-belt 27,62 S
-e trunkcu/106 transport-belt 27,63 S
-e trunkcu/107 transport-belt 27,64 S
-e trunkcu/108 transport-belt 27,65 S
-e trunkcu/109 transport-belt 27,66 S
-e trunkcu/110 transport-belt 27,67 S
-e trunkcu/111 transport-belt 27,68 S
-e trunkcu/112 transport-belt 27,69 S
-e trunkcu/113 transport-belt 27,70 S
-e trunkcu/114 transport-belt 27,71 S
-e trunkcu/115 transport-belt 27,72 S
-e trunkcu/116 transport-belt 27,73 S
-e trunkcu/117 transport-belt 27,74 S
-e trunkcu/118 transport-belt 27,75 S
-e trunkcu/119 transport-belt 27,76 S
-e trunkcu/120 transport-belt 27,77 S
-e trunkcu/121 transport-belt 27,78 S
-e trunkcu/122 transport-belt 27,79 S
-e trunkcu/123 transport-belt 27,80 S
-e trunkcu/124 transport-belt 27,81 S
-e trunkcu/125 transport-belt 27,82 S
-e trunkcu/126 transport-belt 27,83 S
-e trunkcu/127 transport-belt 27,84 S
-e trunkcu/128 transport-belt 27,85 S
-e trunkcu/129 transport-belt 27,86 S
-e trunkcu/130 transport-belt 27,87 S
-e trunkcu/131 transport-belt 27,88 S
-e trunkcu/132 transport-belt 27,89 S
-e trunkcu/133 transport-belt 27,90 S
-e trunkcu/134 transport-belt 27,91 S
-e trunkcu/135 transport-belt 27,92 S
-e trunkcu/136 transport-belt 27,93 S
-e trunkcu/137 transport-belt 27,94 E
-e trunkcu/138 transport-belt 28,94 E
-e trunkcu/139 transport-belt 29,94 E
-e trunkcu/140 transport-belt 30,94 E
-e trunkcu/141 transport-belt 31,94 E
-e trunkcu/142 transport-belt 32,94 E
-e trunkcu/143 transport-belt 33,94 E
-e trunkcu/144 transport-belt 34,94 E
-e trunkcu/145 transport-belt 35,94 E
-e trunkcu/146 transport-belt 36,94 E
-e trunkcu/147 transport-belt 37,94 E
-e trunkcu/148 transport-belt 38,94 E
-e trunkcu/149 transport-belt 39,94 E
-e trunkcu/150 transport-belt 40,94 E
-e trunkcu/151 transport-belt 41,94 E
-e trunkcu/152 transport-belt 42,94 E
-e trunkcu/153 transport-belt 43,94 E
-e trunkcu/154 transport-belt 44,94 E
-e trunkcu/155 transport-belt 45,94 E
-e trunkcu/156 transport-belt 46,94 E
-e trunkcu/157 transport-belt 47,94 E
-e trunkcu/158 transport-belt 48,94 E
-e trunkcu/159 transport-belt 49,94 E
-e trunkcu/160 transport-belt 50,94 E
-e trunkcu/161 transport-belt 51,94 E
-e trunkcu/162 transport-belt 52,94 E
-e trunkcu/163 transport-belt 53,94 E
-e trunkcu/164 transport-belt 54,94 E
-e trunkcu/165 transport-belt 55,94 E
-e trunkcu/166 transport-belt 56,94 E
-e trunkcu/167 transport-belt 57,94 E
-e trunkcu/168 transport-belt 58,94 E
-e trunkcu/169 transport-belt 59,94 E
-e trunkcu/170 transport-belt 60,94 E
-e trunkcu/171 transport-belt 61,94 E
-e trunkcu/172 transport-belt 62,94 E
-e trunkcu/173 transport-belt 63,94 E
-e trunkcu/174 transport-belt 64,94 E
-e trunkcu/175 transport-belt 65,94 E
-e trunkcu/176 transport-belt 66,94 E
-e trunkcu/177 transport-belt 67,94 E
-e trunkcu/178 transport-belt 68,94 E
-e trunkcu/179 transport-belt 69,94 E
-e trunkcu/180 transport-belt 70,94 E
-e trunkcu/181 transport-belt 71,94 E
-e trunkcu/182 transport-belt 72,94 E
-e trunkcu/183 transport-belt 73,94 E
-e trunkcu/184 transport-belt 74,94 E
-e trunkcu/185 transport-belt 75,94 E
-e trunkcu/186 transport-belt 76,94 E
-e trunkcu/187 transport-belt 77,94 E
-e trunkcu/188 transport-belt 78,94 E
-e trunkcu/189 transport-belt 79,94 E
-e trunkcu/190 transport-belt 80,94 E
-e trunkcu/191 transport-belt 81,94 E
-e trunkcu/192 transport-belt 82,94 E
-e trunkcu/193 transport-belt 83,94 E
-e trunkcu/194 transport-belt 84,94 E
-e trunkcu/195 transport-belt 85,94 E
-e trunkcu/196 transport-belt 86,94 E
-e trunkcu/197 transport-belt 87,94 E
-e trunkcu/198 transport-belt 88,94 E
-e trunkcu/199 transport-belt 89,94 E
-e trunkcu/200 transport-belt 90,94 E
-e trunkcu/201 transport-belt 91,94 E
-e trunkcu/202 transport-belt 92,94 E
-e trunkcu/203 transport-belt 93,94 E
-e trunkcu/204 transport-belt 94,94 E
-e trunkcu/205 transport-belt 95,94 E
-e trunkcu/206 transport-belt 96,94 E
-e trunkcu/207 transport-belt 97,94 E
-e trunkcu/208 transport-belt 98,94 E
-e trunkcu/209 transport-belt 99,94 E
-e trunkcu/210 transport-belt 100,94 E
-e trunkcu/211 transport-belt 101,94 E
-e trunkcu/212 transport-belt 102,94 E
-e trunkcu/213 transport-belt 103,94 E
-e trunkcu/214 transport-belt 104,94 E
-e trunkcu/215 transport-belt 105,94 E
-e trunkcu/216 transport-belt 106,94 S
-e trunkcu/217 transport-belt 106,95 S
+e ~cu1/b0 transport-belt -39,30 E net=cu1
+e ~cu1/b1 transport-belt -38,30 E net=cu1
+e ~cu1/b2 transport-belt -37,30 E net=cu1
+e ~cu1/b3 transport-belt -36,30 E net=cu1
+e ~cu1/b4 transport-belt -35,30 E net=cu1
+e ~cu1/b5 transport-belt -34,30 E net=cu1
+e ~cu1/b6 transport-belt -33,30 E net=cu1
+e ~cu1/b7 transport-belt -32,30 E net=cu1
+e ~cu1/b8 transport-belt -31,30 E net=cu1
+e ~cu1/b9 transport-belt -30,30 E net=cu1
+e ~cu1/b10 transport-belt -29,30 E net=cu1
+e ~cu1/b11 transport-belt -28,30 E net=cu1
+e ~cu1/b12 transport-belt -27,30 E net=cu1
+e ~cu1/b13 transport-belt -26,30 E net=cu1
+e ~cu1/b14 transport-belt -25,30 E net=cu1
+e ~cu1/b15 transport-belt -24,30 E net=cu1
+e ~cu1/b16 transport-belt -23,30 E net=cu1
+e ~cu1/b17 transport-belt -22,30 E net=cu1
+e ~cu1/b18 transport-belt -21,30 E net=cu1
+e ~cu1/b19 transport-belt -20,30 E net=cu1
+e ~cu1/b20 transport-belt -19,30 E net=cu1
+e ~cu1/b21 transport-belt -18,30 E net=cu1
+e ~cu1/b22 transport-belt -17,30 E net=cu1
+e ~cu1/b23 transport-belt -16,30 E net=cu1
+e ~cu1/b24 transport-belt -15,30 E net=cu1
+e ~cu1/b25 transport-belt -14,30 E net=cu1
+e ~cu1/b26 transport-belt -13,30 E net=cu1
+e ~cu1/b27 transport-belt -12,30 E net=cu1
+e ~cu1/b28 transport-belt -11,30 E net=cu1
+e ~cu1/b29 transport-belt -10,30 E net=cu1
+e ~cu1/b30 transport-belt -9,30 E net=cu1
+e ~cu1/b31 transport-belt -8,30 E net=cu1
+e ~cu1/b32 transport-belt -7,30 E net=cu1
+e ~cu1/b33 transport-belt -6,30 E net=cu1
+e ~cu1/b34 transport-belt -5,30 E net=cu1
+e ~cu1/b35 transport-belt -4,30 E net=cu1
+e ~cu1/b36 transport-belt -3,30 E net=cu1
+e ~cu1/b37 transport-belt -2,30 E net=cu1
+e ~cu1/b38 transport-belt -1,30 E net=cu1
+e ~cu1/b39 transport-belt 0,30 E net=cu1
+e ~cu1/b40 transport-belt 1,30 E net=cu1
+e ~cu1/b41 transport-belt 2,30 E net=cu1
+e ~cu1/b42 transport-belt 3,30 E net=cu1
+e ~cu1/b43 transport-belt 4,30 E net=cu1
+e ~cu1/b44 transport-belt 5,30 E net=cu1
+e ~cu1/b45 transport-belt 6,30 E net=cu1
+e ~cu1/b46 transport-belt 7,30 E net=cu1
+e ~cu1/b47 transport-belt 8,30 E net=cu1
+e ~cu1/b48 transport-belt 9,30 E net=cu1
+e ~cu1/b49 transport-belt 10,30 E net=cu1
+e ~cu1/b50 transport-belt 11,30 E net=cu1
+e ~cu1/b51 transport-belt 12,30 E net=cu1
+e ~cu1/b52 transport-belt 13,30 E net=cu1
+e ~cu1/b53 transport-belt 14,30 E net=cu1
+e ~cu1/b54 transport-belt 15,30 E net=cu1
+e ~cu1/b55 transport-belt 16,30 E net=cu1
+e ~cu1/b56 transport-belt 17,30 E net=cu1
+e ~cu1/b57 transport-belt 18,30 E net=cu1
+e ~cu1/b58 transport-belt 19,30 E net=cu1
+e ~cu1/b59 transport-belt 20,30 E net=cu1
+e ~cu1/b60 transport-belt 21,30 E net=cu1
+e ~cu1/b61 transport-belt 22,30 E net=cu1
+e ~cu1/b62 transport-belt 23,30 E net=cu1
+e ~cu1/b63 transport-belt 24,30 E net=cu1
+e ~cu1/b64 transport-belt 25,30 E net=cu1
+e ~cu1/b65 transport-belt 26,30 E net=cu1
+e ~cu1/b66 transport-belt 27,30 E net=cu1
+e ~cu1/b67 transport-belt 28,30 S net=cu1
+e ~cu1/b68 transport-belt 28,31 S net=cu1
+e ~cu1/b69 transport-belt 28,32 S net=cu1
+e ~cu1/b70 transport-belt 28,33 S net=cu1
+e ~cu1/b71 transport-belt 28,34 S net=cu1
+e ~cu1/b72 transport-belt 28,35 S net=cu1
+e ~cu1/b73 transport-belt 28,36 S net=cu1
+e ~cu1/b74 transport-belt 28,37 S net=cu1
+e ~cu1/b75 transport-belt 28,38 S net=cu1
+e ~cu1/b76 transport-belt 28,39 S net=cu1
+e ~cu1/b77 transport-belt 28,40 S net=cu1
+e ~cu1/b78 transport-belt 28,41 S net=cu1
+e ~cu1/b79 transport-belt 28,42 S net=cu1
+e ~cu1/b80 transport-belt 28,43 S net=cu1
+e ~cu1/b81 transport-belt 28,44 S net=cu1
+e ~cu1/b82 transport-belt 28,45 S net=cu1
+e ~cu1/b83 transport-belt 28,46 S net=cu1
+e ~cu1/b84 transport-belt 28,47 S net=cu1
+e ~cu1/b85 transport-belt 28,48 S net=cu1
+e ~cu1/b86 transport-belt 28,49 S net=cu1
+e ~cu1/b87 transport-belt 28,50 S net=cu1
+e ~cu1/b88 transport-belt 28,51 S net=cu1
+e ~cu1/b89 transport-belt 28,52 S net=cu1
+e ~cu1/b90 transport-belt 28,53 S net=cu1
+e ~cu1/b91 transport-belt 28,54 S net=cu1
+e ~cu1/b92 transport-belt 28,55 S net=cu1
+e ~cu1/b93 transport-belt 28,56 S net=cu1
+e ~cu1/b94 transport-belt 28,57 S net=cu1
+e ~cu1/b95 transport-belt 28,58 S net=cu1
+e ~cu1/b96 transport-belt 28,59 S net=cu1
+e ~cu1/b97 transport-belt 28,60 S net=cu1
+e ~cu1/b98 transport-belt 28,61 S net=cu1
+e ~cu1/b99 transport-belt 28,62 S net=cu1
+e ~cu1/b100 transport-belt 28,63 S net=cu1
+e ~cu1/b101 transport-belt 28,64 S net=cu1
+e ~cu1/b102 transport-belt 28,65 S net=cu1
+e ~cu1/b103 transport-belt 28,66 S net=cu1
+e ~cu1/b104 transport-belt 28,67 S net=cu1
+e ~cu1/b105 transport-belt 28,68 S net=cu1
+e ~cu1/b106 transport-belt 28,69 S net=cu1
+e ~cu1/b107 transport-belt 28,70 S net=cu1
+e ~cu1/b108 transport-belt 28,71 S net=cu1
+e ~cu1/p1.b0 transport-belt 28,73 S net=cu1
+e ~cu1/p1.b1 transport-belt 28,74 S net=cu1
+e ~cu1/p1.b2 transport-belt 28,75 S net=cu1
+e ~cu1/p1.b3 transport-belt 28,76 S net=cu1
+e ~cu1/p1.b4 transport-belt 28,77 S net=cu1
+e ~cu1/p1.b5 transport-belt 28,78 S net=cu1
+e ~cu1/p1.b6 transport-belt 28,79 S net=cu1
+e ~cu1/p1.b7 transport-belt 28,80 S net=cu1
+e ~cu1/p1.b8 transport-belt 28,81 S net=cu1
+e ~cu1/p1.b9 transport-belt 28,82 S net=cu1
+e ~cu1/p1.b10 transport-belt 28,83 S net=cu1
+e ~cu1/p1.b11 transport-belt 28,84 S net=cu1
+e ~cu1/p1.b12 transport-belt 28,85 S net=cu1
+e ~cu1/p1.b13 transport-belt 28,86 S net=cu1
+e ~cu1/p1.b14 transport-belt 28,87 S net=cu1
+e ~cu1/p1.b15 transport-belt 28,88 S net=cu1
+e ~cu1/p1.b16 transport-belt 28,89 S net=cu1
+e ~cu1/p1.b17 transport-belt 28,90 S net=cu1
+e ~cu1/p1.b18 transport-belt 28,91 S net=cu1
+e ~cu1/p1.b19 transport-belt 28,92 S net=cu1
+e ~cu1/p1.b20 transport-belt 28,93 S net=cu1
+e ~cu1/p1.b21 transport-belt 28,94 S net=cu1
+e ~cu1/p1.b22 transport-belt 28,95 E net=cu1
+e ~cu1/p1.b23 transport-belt 29,95 E net=cu1
+e ~cu1/p1.b24 transport-belt 30,95 E net=cu1
+e ~cu1/p1.b25 transport-belt 31,95 E net=cu1
+e ~cu1/p1.b26 transport-belt 32,95 E net=cu1
+e ~cu1/p1.b27 transport-belt 33,95 E net=cu1
+e ~cu1/p1.b28 transport-belt 34,95 E net=cu1
+e ~cu1/p1.b29 transport-belt 35,95 E net=cu1
+e ~cu1/p1.b30 transport-belt 36,95 E net=cu1
+e ~cu1/p1.b31 transport-belt 37,95 E net=cu1
+e ~cu1/p1.b32 transport-belt 38,95 E net=cu1
+e ~cu1/p1.b33 transport-belt 39,95 E net=cu1
+e ~cu1/p1.b34 transport-belt 40,95 E net=cu1
+e ~cu1/p1.b35 transport-belt 41,95 E net=cu1
+e ~cu1/p1.b36 transport-belt 42,95 E net=cu1
+e ~cu1/p1.b37 transport-belt 43,95 E net=cu1
+e ~cu1/p1.b38 transport-belt 44,95 E net=cu1
+e ~cu1/p1.b39 transport-belt 45,95 E net=cu1
+e ~cu1/p1.b40 transport-belt 46,95 E net=cu1
+e ~cu1/p1.b41 transport-belt 47,95 E net=cu1
+e ~cu1/p1.b42 transport-belt 48,95 E net=cu1
+e ~cu1/p1.b43 transport-belt 49,95 E net=cu1
+e ~cu1/p1.b44 transport-belt 50,95 E net=cu1
+e ~cu1/p1.b45 transport-belt 51,95 E net=cu1
+e ~cu1/p1.b46 transport-belt 52,95 E net=cu1
+e ~cu1/p1.b47 transport-belt 53,95 E net=cu1
+e ~cu1/p1.b48 transport-belt 54,95 E net=cu1
+e ~cu1/p1.b49 transport-belt 55,95 E net=cu1
+e ~cu1/p1.b50 transport-belt 56,95 E net=cu1
+e ~cu1/p1.b51 transport-belt 57,95 E net=cu1
+e ~cu1/p1.b52 transport-belt 58,95 E net=cu1
+e ~cu1/p1.b53 transport-belt 59,95 E net=cu1
+e ~cu1/p1.b54 transport-belt 60,95 E net=cu1
+e ~cu1/p1.b55 transport-belt 61,95 E net=cu1
+e ~cu1/p1.b56 transport-belt 62,95 E net=cu1
+e ~cu1/p1.b57 transport-belt 63,95 E net=cu1
+e ~cu1/p1.b58 transport-belt 64,95 E net=cu1
+e ~cu1/p1.b59 transport-belt 65,95 E net=cu1
+e ~cu1/p1.b60 transport-belt 66,95 E net=cu1
+e ~cu1/p1.b61 transport-belt 67,95 E net=cu1
+e ~cu1/p1.b62 transport-belt 68,95 E net=cu1
+e ~cu1/p1.b63 transport-belt 69,95 E net=cu1
+e ~cu1/p1.b64 transport-belt 70,95 E net=cu1
+e ~cu1/p1.b65 transport-belt 71,95 E net=cu1
+e ~cu1/p1.b66 transport-belt 72,95 E net=cu1
+e ~cu1/p1.b67 transport-belt 73,95 E net=cu1
+e ~cu1/p1.b68 transport-belt 74,95 E net=cu1
+e ~cu1/p1.b69 transport-belt 75,95 E net=cu1
+e ~cu1/p1.b70 transport-belt 76,95 E net=cu1
+e ~cu1/p1.b71 transport-belt 77,95 E net=cu1
+e ~cu1/p1.b72 transport-belt 78,95 E net=cu1
+e ~cu1/p1.b73 transport-belt 79,95 E net=cu1
+e ~cu1/p1.b74 transport-belt 80,95 E net=cu1
+e ~cu1/p1.b75 transport-belt 81,95 E net=cu1
+e ~cu1/p1.b76 transport-belt 82,95 E net=cu1
+e ~cu1/p1.b77 transport-belt 83,95 E net=cu1
+e ~cu1/p1.b78 transport-belt 84,95 E net=cu1
+e ~cu1/p1.b79 transport-belt 85,95 E net=cu1
+e ~cu1/p1.b80 transport-belt 86,95 E net=cu1
+e ~cu1/p1.b81 transport-belt 87,95 E net=cu1
+e ~cu1/p1.b82 transport-belt 88,95 E net=cu1
+e ~cu1/p1.b83 transport-belt 89,95 E net=cu1
+e ~cu1/p1.b84 transport-belt 90,95 E net=cu1
+e ~cu1/p1.b85 transport-belt 91,95 E net=cu1
+e ~cu1/p1.b86 transport-belt 92,95 E net=cu1
+e ~cu1/p1.b87 transport-belt 93,95 E net=cu1
+e ~cu1/p1.b88 transport-belt 94,95 E net=cu1
+e ~cu1/p1.b89 transport-belt 95,95 E net=cu1
+e ~cu1/p1.b90 transport-belt 96,95 E net=cu1
+e ~cu1/p1.b91 transport-belt 97,95 E net=cu1
+e ~cu1/p1.b92 transport-belt 98,95 E net=cu1
+e ~cu1/p1.b93 transport-belt 99,95 E net=cu1
+e ~cu1/p1.b94 transport-belt 100,95 E net=cu1
+e ~cu1/p1.b95 transport-belt 101,95 E net=cu1
+e ~cu1/p1.b96 transport-belt 102,95 E net=cu1
+e ~cu1/p1.b97 transport-belt 103,95 E net=cu1
+e ~cu1/p1.b98 transport-belt 104,95 E net=cu1
+e ~cu1/p1.b99 transport-belt 105,95 E net=cu1
+e ~cu1/p1.b100 transport-belt 106,95 S net=cu1

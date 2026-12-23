@@ -1,0 +1,312 @@
+fkp 3 shelf2
+area box -60,18,4,90
+inst cu module origin -55,31 rot 0 box -1,0,18,6
+inst cu/end module origin -38,31 rot 0 box 0,0,1,6
+inst cu/end/e literal origin -38,31 rot 0
+inst cu/row stack origin -55,31 rot 0
+inst cu/row/0 module origin -55,31 rot 0 box -1,0,1,6
+inst cu/row/0/d module origin -55,32 rot 2 box -1,-1,1,1
+inst cu/row/0/d/m literal origin -55,32 rot 2
+inst cu/row/0/f module origin -55,35 rot 0 box -1,-1,0,0
+inst cu/row/0/f/m literal origin -55,35 rot 0
+inst cu/row/0/h literal origin -55,31 rot 0
+inst cu/row/1 module origin -52,31 rot 0 box -1,0,1,6
+inst cu/row/1/d module origin -52,32 rot 2 box -1,-1,1,1
+inst cu/row/1/d/m literal origin -52,32 rot 2
+inst cu/row/1/f module origin -52,35 rot 0 box -1,-1,0,0
+inst cu/row/1/f/m literal origin -52,35 rot 0
+inst cu/row/1/h literal origin -52,31 rot 0
+inst cu/row/2 module origin -49,31 rot 0 box -1,0,1,6
+inst cu/row/2/d module origin -49,32 rot 2 box -1,-1,1,1
+inst cu/row/2/d/m literal origin -49,32 rot 2
+inst cu/row/2/f module origin -49,35 rot 0 box -1,-1,0,0
+inst cu/row/2/f/m literal origin -49,35 rot 0
+inst cu/row/2/h literal origin -49,31 rot 0
+inst cu/row/3 module origin -46,31 rot 0 box -1,0,1,6
+inst cu/row/3/d module origin -46,32 rot 2 box -1,-1,1,1
+inst cu/row/3/d/m literal origin -46,32 rot 2
+inst cu/row/3/f module origin -46,35 rot 0 box -1,-1,0,0
+inst cu/row/3/f/m literal origin -46,35 rot 0
+inst cu/row/3/h literal origin -46,31 rot 0
+inst cu/row/4 module origin -43,31 rot 0 box -1,0,1,6
+inst cu/row/4/d module origin -43,32 rot 2 box -1,-1,1,1
+inst cu/row/4/d/m literal origin -43,32 rot 2
+inst cu/row/4/f module origin -43,35 rot 0 box -1,-1,0,0
+inst cu/row/4/f/m literal origin -43,35 rot 0
+inst cu/row/4/h literal origin -43,31 rot 0
+inst cu/row/5 module origin -40,31 rot 0 box -1,0,1,6
+inst cu/row/5/d module origin -40,32 rot 2 box -1,-1,1,1
+inst cu/row/5/d/m literal origin -40,32 rot 2
+inst cu/row/5/f module origin -40,35 rot 0 box -1,-1,0,0
+inst cu/row/5/f/m literal origin -40,35 rot 0
+inst cu/row/5/h literal origin -40,31 rot 0
+inst fe module origin -31,72 rot 0 box -1,0,30,6
+inst fe/end module origin -2,72 rot 0 box 0,0,1,6
+inst fe/end/e literal origin -2,72 rot 0
+inst fe/row stack origin -31,72 rot 0
+inst fe/row/0 module origin -31,72 rot 0 box -1,0,1,6
+inst fe/row/0/d module origin -31,73 rot 2 box -1,-1,1,1
+inst fe/row/0/d/m literal origin -31,73 rot 2
+inst fe/row/0/f module origin -31,76 rot 0 box -1,-1,0,0
+inst fe/row/0/f/m literal origin -31,76 rot 0
+inst fe/row/0/h literal origin -31,72 rot 0
+inst fe/row/1 module origin -28,72 rot 0 box -1,0,1,6
+inst fe/row/1/d module origin -28,73 rot 2 box -1,-1,1,1
+inst fe/row/1/d/m literal origin -28,73 rot 2
+inst fe/row/1/f module origin -28,76 rot 0 box -1,-1,0,0
+inst fe/row/1/f/m literal origin -28,76 rot 0
+inst fe/row/1/h literal origin -28,72 rot 0
+inst fe/row/2 module origin -25,72 rot 0 box -1,0,1,6
+inst fe/row/2/d module origin -25,73 rot 2 box -1,-1,1,1
+inst fe/row/2/d/m literal origin -25,73 rot 2
+inst fe/row/2/f module origin -25,76 rot 0 box -1,-1,0,0
+inst fe/row/2/f/m literal origin -25,76 rot 0
+inst fe/row/2/h literal origin -25,72 rot 0
+inst fe/row/3 module origin -22,72 rot 0 box -1,0,1,6
+inst fe/row/3/d module origin -22,73 rot 2 box -1,-1,1,1
+inst fe/row/3/d/m literal origin -22,73 rot 2
+inst fe/row/3/f module origin -22,76 rot 0 box -1,-1,0,0
+inst fe/row/3/f/m literal origin -22,76 rot 0
+inst fe/row/3/h literal origin -22,72 rot 0
+inst fe/row/4 module origin -19,72 rot 0 box -1,0,1,6
+inst fe/row/4/d module origin -19,73 rot 2 box -1,-1,1,1
+inst fe/row/4/d/m literal origin -19,73 rot 2
+inst fe/row/4/f module origin -19,76 rot 0 box -1,-1,0,0
+inst fe/row/4/f/m literal origin -19,76 rot 0
+inst fe/row/4/h literal origin -19,72 rot 0
+inst fe/row/5 module origin -16,72 rot 0 box -1,0,1,6
+inst fe/row/5/d module origin -16,73 rot 2 box -1,-1,1,1
+inst fe/row/5/d/m literal origin -16,73 rot 2
+inst fe/row/5/f module origin -16,76 rot 0 box -1,-1,0,0
+inst fe/row/5/f/m literal origin -16,76 rot 0
+inst fe/row/5/h literal origin -16,72 rot 0
+inst fe/row/6 module origin -13,72 rot 0 box -1,0,1,6
+inst fe/row/6/d module origin -13,73 rot 2 box -1,-1,1,1
+inst fe/row/6/d/m literal origin -13,73 rot 2
+inst fe/row/6/f module origin -13,76 rot 0 box -1,-1,0,0
+inst fe/row/6/f/m literal origin -13,76 rot 0
+inst fe/row/6/h literal origin -13,72 rot 0
+inst fe/row/7 module origin -10,72 rot 0 box -1,0,1,6
+inst fe/row/7/d module origin -10,73 rot 2 box -1,-1,1,1
+inst fe/row/7/d/m literal origin -10,73 rot 2
+inst fe/row/7/f module origin -10,76 rot 0 box -1,-1,0,0
+inst fe/row/7/f/m literal origin -10,76 rot 0
+inst fe/row/7/h literal origin -10,72 rot 0
+inst fe/row/8 module origin -7,72 rot 0 box -1,0,1,6
+inst fe/row/8/d module origin -7,73 rot 2 box -1,-1,1,1
+inst fe/row/8/d/m literal origin -7,73 rot 2
+inst fe/row/8/f module origin -7,76 rot 0 box -1,-1,0,0
+inst fe/row/8/f/m literal origin -7,76 rot 0
+inst fe/row/8/h literal origin -7,72 rot 0
+inst fe/row/9 module origin -4,72 rot 0 box -1,0,1,6
+inst fe/row/9/d module origin -4,73 rot 2 box -1,-1,1,1
+inst fe/row/9/d/m literal origin -4,73 rot 2
+inst fe/row/9/f module origin -4,76 rot 0 box -1,-1,0,0
+inst fe/row/9/f/m literal origin -4,76 rot 0
+inst fe/row/9/h literal origin -4,72 rot 0
+net cu/c
+net cu/ce
+net cu/end/p
+net cu/m
+net cu/out
+net cu/p
+net cu/row/0/c
+net cu/row/0/o
+net cu/row/0/p
+net cu/row/1/c
+net cu/row/1/o
+net cu/row/1/p
+net cu/row/2/c
+net cu/row/2/o
+net cu/row/2/p
+net cu/row/3/c
+net cu/row/3/o
+net cu/row/3/p
+net cu/row/4/c
+net cu/row/4/o
+net cu/row/4/p
+net cu/row/5/c
+net cu/row/5/o
+net cu/row/5/p
+net cu/row/mate0.0
+net cu/row/mate0.1
+net cu/row/mate0.2
+net cu/row/mate0.3
+net cu/row/mate0.4
+net cu/row/mate1.0
+net cu/row/mate1.1
+net cu/row/mate1.2
+net cu/row/mate1.3
+net cu/row/mate1.4
+net fe/c
+net fe/ce
+net fe/end/p
+net fe/m
+net fe/out
+net fe/p
+net fe/row/0/c
+net fe/row/0/o
+net fe/row/0/p
+net fe/row/1/c
+net fe/row/1/o
+net fe/row/1/p
+net fe/row/2/c
+net fe/row/2/o
+net fe/row/2/p
+net fe/row/3/c
+net fe/row/3/o
+net fe/row/3/p
+net fe/row/4/c
+net fe/row/4/o
+net fe/row/4/p
+net fe/row/5/c
+net fe/row/5/o
+net fe/row/5/p
+net fe/row/6/c
+net fe/row/6/o
+net fe/row/6/p
+net fe/row/7/c
+net fe/row/7/o
+net fe/row/7/p
+net fe/row/8/c
+net fe/row/8/o
+net fe/row/8/p
+net fe/row/9/c
+net fe/row/9/o
+net fe/row/9/p
+net fe/row/mate0.0
+net fe/row/mate0.1
+net fe/row/mate0.2
+net fe/row/mate0.3
+net fe/row/mate0.4
+net fe/row/mate0.5
+net fe/row/mate0.6
+net fe/row/mate0.7
+net fe/row/mate0.8
+net fe/row/mate1.0
+net fe/row/mate1.1
+net fe/row/mate1.2
+net fe/row/mate1.3
+net fe/row/mate1.4
+net fe/row/mate1.5
+net fe/row/mate1.6
+net fe/row/mate1.7
+net fe/row/mate1.8
+e cu/end/e/out transport-belt -37,37 E
+e cu/end/e/s splitter -38,37 E filter='{"name":"copper-plate","quality":"normal","comparator":"="}' output_priority=right
+e cu/end/e/stub transport-belt -37,36 E
+e cu/row/0/d/m/m electric-mining-drill -55,32 S resource=copper-ore
+e cu/row/0/f/m/m stone-furnace -55,35 recipe=copper-plate fuel=coal
+e cu/row/0/h/3 transport-belt -56,37 E
+e cu/row/0/h/4 transport-belt -55,37 E
+e cu/row/0/h/5 transport-belt -54,37 E
+e cu/row/0/h/in inserter -56,36 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e cu/row/0/h/out inserter -55,36
+e cu/row/1/d/m/m electric-mining-drill -52,32 S resource=copper-ore
+e cu/row/1/f/m/m stone-furnace -52,35 recipe=copper-plate fuel=coal
+e cu/row/1/h/3 transport-belt -53,37 E
+e cu/row/1/h/4 transport-belt -52,37 E
+e cu/row/1/h/5 transport-belt -51,37 E
+e cu/row/1/h/in inserter -53,36 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e cu/row/1/h/out inserter -52,36
+e cu/row/2/d/m/m electric-mining-drill -49,32 S resource=copper-ore
+e cu/row/2/f/m/m stone-furnace -49,35 recipe=copper-plate fuel=coal
+e cu/row/2/h/3 transport-belt -50,37 E
+e cu/row/2/h/4 transport-belt -49,37 E
+e cu/row/2/h/5 transport-belt -48,37 E
+e cu/row/2/h/in inserter -50,36 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e cu/row/2/h/out inserter -49,36
+e cu/row/3/d/m/m electric-mining-drill -46,32 S resource=copper-ore
+e cu/row/3/f/m/m stone-furnace -46,35 recipe=copper-plate fuel=coal
+e cu/row/3/h/3 transport-belt -47,37 E
+e cu/row/3/h/4 transport-belt -46,37 E
+e cu/row/3/h/5 transport-belt -45,37 E
+e cu/row/3/h/in inserter -47,36 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e cu/row/3/h/out inserter -46,36
+e cu/row/4/d/m/m electric-mining-drill -43,32 S resource=copper-ore
+e cu/row/4/f/m/m stone-furnace -43,35 recipe=copper-plate fuel=coal
+e cu/row/4/h/3 transport-belt -44,37 E
+e cu/row/4/h/4 transport-belt -43,37 E
+e cu/row/4/h/5 transport-belt -42,37 E
+e cu/row/4/h/in inserter -44,36 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e cu/row/4/h/out inserter -43,36
+e cu/row/5/d/m/m electric-mining-drill -40,32 S resource=copper-ore
+e cu/row/5/f/m/m stone-furnace -40,35 recipe=copper-plate fuel=coal
+e cu/row/5/h/3 transport-belt -41,37 E
+e cu/row/5/h/4 transport-belt -40,37 E
+e cu/row/5/h/5 transport-belt -39,37 E
+e cu/row/5/h/in inserter -41,36 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e cu/row/5/h/out inserter -40,36
+e fe/end/e/out transport-belt -1,78 E
+e fe/end/e/s splitter -2,78 E filter='{"name":"iron-plate","quality":"normal","comparator":"="}' output_priority=right
+e fe/end/e/stub transport-belt -1,77 E
+e fe/row/0/d/m/m electric-mining-drill -31,73 S resource=iron-ore
+e fe/row/0/f/m/m stone-furnace -31,76 recipe=iron-plate fuel=coal
+e fe/row/0/h/3 transport-belt -32,78 E
+e fe/row/0/h/4 transport-belt -31,78 E
+e fe/row/0/h/5 transport-belt -30,78 E
+e fe/row/0/h/in inserter -32,77 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e fe/row/0/h/out inserter -31,77
+e fe/row/1/d/m/m electric-mining-drill -28,73 S resource=iron-ore
+e fe/row/1/f/m/m stone-furnace -28,76 recipe=iron-plate fuel=coal
+e fe/row/1/h/3 transport-belt -29,78 E
+e fe/row/1/h/4 transport-belt -28,78 E
+e fe/row/1/h/5 transport-belt -27,78 E
+e fe/row/1/h/in inserter -29,77 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e fe/row/1/h/out inserter -28,77
+e fe/row/2/d/m/m electric-mining-drill -25,73 S resource=iron-ore
+e fe/row/2/f/m/m stone-furnace -25,76 recipe=iron-plate fuel=coal
+e fe/row/2/h/3 transport-belt -26,78 E
+e fe/row/2/h/4 transport-belt -25,78 E
+e fe/row/2/h/5 transport-belt -24,78 E
+e fe/row/2/h/in inserter -26,77 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e fe/row/2/h/out inserter -25,77
+e fe/row/3/d/m/m electric-mining-drill -22,73 S resource=iron-ore
+e fe/row/3/f/m/m stone-furnace -22,76 recipe=iron-plate fuel=coal
+e fe/row/3/h/3 transport-belt -23,78 E
+e fe/row/3/h/4 transport-belt -22,78 E
+e fe/row/3/h/5 transport-belt -21,78 E
+e fe/row/3/h/in inserter -23,77 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e fe/row/3/h/out inserter -22,77
+e fe/row/4/d/m/m electric-mining-drill -19,73 S resource=iron-ore
+e fe/row/4/f/m/m stone-furnace -19,76 recipe=iron-plate fuel=coal
+e fe/row/4/h/3 transport-belt -20,78 E
+e fe/row/4/h/4 transport-belt -19,78 E
+e fe/row/4/h/5 transport-belt -18,78 E
+e fe/row/4/h/in inserter -20,77 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e fe/row/4/h/out inserter -19,77
+e fe/row/5/d/m/m electric-mining-drill -16,73 S resource=iron-ore
+e fe/row/5/f/m/m stone-furnace -16,76 recipe=iron-plate fuel=coal
+e fe/row/5/h/3 transport-belt -17,78 E
+e fe/row/5/h/4 transport-belt -16,78 E
+e fe/row/5/h/5 transport-belt -15,78 E
+e fe/row/5/h/in inserter -17,77 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e fe/row/5/h/out inserter -16,77
+e fe/row/6/d/m/m electric-mining-drill -13,73 S resource=iron-ore
+e fe/row/6/f/m/m stone-furnace -13,76 recipe=iron-plate fuel=coal
+e fe/row/6/h/3 transport-belt -14,78 E
+e fe/row/6/h/4 transport-belt -13,78 E
+e fe/row/6/h/5 transport-belt -12,78 E
+e fe/row/6/h/in inserter -14,77 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e fe/row/6/h/out inserter -13,77
+e fe/row/7/d/m/m electric-mining-drill -10,73 S resource=iron-ore
+e fe/row/7/f/m/m stone-furnace -10,76 recipe=iron-plate fuel=coal
+e fe/row/7/h/3 transport-belt -11,78 E
+e fe/row/7/h/4 transport-belt -10,78 E
+e fe/row/7/h/5 transport-belt -9,78 E
+e fe/row/7/h/in inserter -11,77 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e fe/row/7/h/out inserter -10,77
+e fe/row/8/d/m/m electric-mining-drill -7,73 S resource=iron-ore
+e fe/row/8/f/m/m stone-furnace -7,76 recipe=iron-plate fuel=coal
+e fe/row/8/h/3 transport-belt -8,78 E
+e fe/row/8/h/4 transport-belt -7,78 E
+e fe/row/8/h/5 transport-belt -6,78 E
+e fe/row/8/h/in inserter -8,77 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e fe/row/8/h/out inserter -7,77
+e fe/row/9/d/m/m electric-mining-drill -4,73 S resource=iron-ore
+e fe/row/9/f/m/m stone-furnace -4,76 recipe=iron-plate fuel=coal
+e fe/row/9/h/3 transport-belt -5,78 E
+e fe/row/9/h/4 transport-belt -4,78 E
+e fe/row/9/h/5 transport-belt -3,78 E
+e fe/row/9/h/in inserter -5,77 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e fe/row/9/h/out inserter -4,77

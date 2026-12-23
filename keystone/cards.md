@@ -20,7 +20,7 @@ F counts up from the kit, B counts back from the win. One layer's needs are its 
 | **Needs, once** | 17 electric drills, 15 stone furnaces, 36 inserters, 419 belts, 34 medium poles, 3 roboports (the kit's last) |
 | **Needs, running** | coal **90 a minute dug, about 20 burnt**; **1.6 MW** |
 | **Needs, known** | electric mining drills |
-| **Shown by** | `shelf.plan` from F1's save: shelves at 24:50, all of it at 37:20. Rates on the bench `drain-f2`, 11 minutes with drains at both ends |
+| **Shown by** | `shelf.plan` from F1's save: all of it at 35:30. Rates on the bench `drain-f2`, 11 minutes with drains at both ends, **for the first drawing**. Since redrawn from the Shelf module; being measured again |
 | **Still standing in** | nothing in the layer; the drains were the bench's only |
 
 The slow part is the trunks: 330 belts take 12 minutes from one bench. Kit poles left after F2: about 25, and none can be made before steel.
@@ -28,10 +28,10 @@ The slow part is the trunks: 330 belts take 12 minutes from one bench. Kit poles
 ## F3. The mall on the bus head
 | | |
 |---|---|
-| **Gives** | *belts, undergrounds, splitters, inserters, assemblers, drills, furnaces, pipes, poles of wood, labs, each to a limit* |
+| **Gives** | **stock held at its limits: 515 belts, 52 undergrounds, 33 splitters, 188 inserters, 21 assemblers, 21 drills, furnaces, pipes, wooden poles, 6 labs** |
 | **Needs, once** | *24 assemblers, 81 inserters, 232 belts, 24 medium poles* |
 | **Needs, running** | *F2's plates, stone and wood by robot* |
-| **Shown by** | `mall.plan` from F2's save: playing |
+| **Shown by** | `lab/chain.sh`: the three plans in one chain from the kit, each exit 0; the mall's own end condition met at 1:05:50 |
 | **Still standing in** | nothing |
 
 ## F4. More shelves, then red and green science (next, not drawn)
