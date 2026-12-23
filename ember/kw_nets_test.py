@@ -131,6 +131,10 @@ def test():
     machines()
     sections()
     extension()
+    from kw_ironworks import verify as ironworks
+    from kw_rigshop import build as rigshop
+    ironworks()
+    rigshop()
 
 
 if __name__=='__main__':

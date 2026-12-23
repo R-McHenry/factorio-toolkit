@@ -107,7 +107,7 @@ def workshop_stops(plan):
     print(len(targets),'western sites within reach. Maximum distance',max(distances.values()),'tiles per axis.')
 
 
-WEST = ((-143,75,48),(-116,59,18),(-57,17,12))
+WEST = ((-143,75,48),(-116,59,18),(-81,39,24),(-57,17,12))
 
 
 def mill_stop(plan):
@@ -206,13 +206,15 @@ def west_stops(plan):
     lines=[]
     for i,(x,y,t) in enumerate(WEST):
         lines.extend([f'  game --file spider.lua go {x},{y}', '  when arrived kit-spider'])
-        if i==2:
+        if i==3:
             lines.append('  copperCrew: game --file spider.lua state')
         if i==0:
             lines.extend(['  when done westDig','  westCrew: game --file spider.lua state'])
         lines.append(f'  at +{t}s')
         if i==0:
             lines.extend(['  game --file spider.lua state','  read -162,46,-73,92'])
+        if i==2:
+            lines.extend(['  rigCrew: game --file spider.lua state','  read -92,6,-40,68'])
     lines.extend(['  game --file spider.lua state','  read -162,46,-73,92',
                   '  game --file spider.lua go 165,-3 282,-53','  when arrived kit-spider',
                   '  eastSurvey: game --file spider.lua state','  when done east2'])
@@ -231,7 +233,10 @@ def west_stops(plan):
     assert gap<=18, gap
     # These are the missing feed belts and copper drill pads on the two
     # hour survey. Keep a three-tile tolerance for where the spider stops.
-    x0,y0=path[2]
+    x0,y0=path[3]
+    shop=read_layout('kw_rigshop.fkp')
+    assert len(shop.entities)==18
+    assert all(max(abs(x+81),abs(y-39))<=18 for x,y in (shop.xy(e) for e in shop.entities.values()))
     copper=[(-72,2),(-71,2),(-69,2),(-68,2),(-49,21),(-43,23),
             (-48,25),(-48,35),(-52,22),(-51,28),(-51,33)]
     assert max(max(abs(x-x0),abs(y-y0)) for x,y in copper)<=18

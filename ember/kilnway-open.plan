@@ -76,6 +76,11 @@ from steady50_ninety
   game --file spider.lua go -116,59
   when arrived kit-spider
   at +18s
+  game --file spider.lua go -81,39
+  when arrived kit-spider
+  at +24s
+  rigCrew: game --file spider.lua state
+  read -92,6,-40,68
   game --file spider.lua go -57,17
   when arrived kit-spider
   copperCrew: game --file spider.lua state
@@ -4212,6 +4217,15 @@ on bankCoal repeat 180s when built bankFuel and free coal >= 180 and (time < 110
   when built gearCapOff
   amFeed: paste kw_amfeed.fkp @0,0 ghosts strict
 ]
+# Dedicated western drill, direct gear transfer and an independent spare gear bin.
+[
+  at 99m05s
+  when done machineFeed
+  rigShop: paste kw_rigshop.fkp @0,0 ghosts strict
+  wire @-76,42 small-electric-pole @-79,41 small-electric-pole copper
+  carry electronic-circuit 48 in @-81,43
+]
+on rigBoards repeat 120s when time >= 108m and ghosts electric-mining-drill >= 4 and have electronic-circuit >= 32 and have electric-mining-drill < 12 do carry electronic-circuit 24 in @-81,43
 # Three plate inputs and two outputs serve the western machine shop at full AM1 speed.
 [
   when done machineFeed and finished @-75,40 >= 1

@@ -87,6 +87,7 @@ elseif ARGS.words[1]=="foundry" or ARGS.words[1]=="pit" then
   order("transport-belt",170)
   order("splitter",1)
   if ARGS.words[1]=="pit" then
+    order("assembling-machine-1",3)
     order("small-electric-pole",19)
     order("inserter",24)
   end

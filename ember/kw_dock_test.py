@@ -81,6 +81,14 @@ def test():
                                     'electric-mining-drill':12,'splitter':1}
         assert request('pit')=={'small-electric-pole':19,'inserter':24}
         assert not request('pit')
+        oracle._send("""
+        local s=game.get_surface('oracle')
+        s.find_entities_filtered{type='item-request-proxy'}[1].destroy()
+        rcon.print('ready')
+        """)
+        assert request('pit')=={'assembling-machine-1':2,'transport-belt':169,
+                                'electric-mining-drill':12,'splitter':1,
+                                'small-electric-pole':19,'inserter':24}
         print('One proxy with distinct slots. Overlaps, unreachable ghosts, drill cap and repeat loads checked.')
 
 
