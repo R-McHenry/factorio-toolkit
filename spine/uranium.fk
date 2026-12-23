@@ -1,6 +1,6 @@
 # The uranium works, between the plant's south-west corner and the patch: twelve drills on one belt, four
 # centrifuges, a maker of fuel cells. The ore stops when the network holds enough cells; what uranium-238 is
-# over goes into chests.
+# over goes into chests, the first of them open to the robots: rounds are made of it.
 import Assembler, Requester from "machines.fk"
 import Buffer from "buffer.fk"
 module UDrill box (-1, -1) (1, 1) {
@@ -42,7 +42,7 @@ c2 = Assembler<entity=centrifuge, recipe=uranium-processing> @(424, 90)
 c3 = Assembler<entity=centrifuge, recipe=uranium-processing> @(427, 90)
 c4 = Assembler<entity=centrifuge, recipe=uranium-processing> @(430, 90)
 maker = Assembler<entity=assembling-machine-2, recipe=uranium-fuel-cell> @(420, 84)
-o1 = Buffer<entity=steel-chest> @(412, 89)
+o1 = Buffer<entity=passive-provider-chest> @(412, 89)      # the first to fill: the magazine maker's robots fetch it here
 o2 = Buffer<entity=steel-chest> @(412, 90)
 o3 = Buffer<entity=steel-chest> @(412, 91)
 o4 = Buffer<entity=steel-chest> @(412, 92)

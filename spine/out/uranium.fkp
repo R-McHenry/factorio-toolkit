@@ -108,7 +108,7 @@ e c3/m/m centrifuge 427,90 recipe=uranium-processing
 e c4/m/m centrifuge 430,90 recipe=uranium-processing
 e iron/m/m requester-chest 417,84 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
 e maker/m/m assembling-machine-2 420,84 recipe=uranium-fuel-cell
-e o1/m/m steel-chest 412,89
+e o1/m/m passive-provider-chest 412,89
 e o2/m/m steel-chest 412,90
 e o3/m/m steel-chest 412,91
 e o4/m/m steel-chest 412,92
