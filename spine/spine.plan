@@ -620,10 +620,10 @@ paste out/plant.fkp @0,0 ghosts
       when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
       paste out/mark4.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua hub=albatross trip=0 as=west
-      game --file spider.lua drop platform=albatross x=-20 y=2 spiders=0 concrete=145 medium-electric-pole=29 chemical-plant=3 transport-belt=7 underground-belt=6 fast-inserter=4 inserter=4 storage-chest=4 requester-chest=5
-      game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 passive-provider-chest=1 solar-panel=11 cargo-landing-pad=1 roboport=1 heating-tower=2 pumpjack=1 offshore-pump=1 burner-inserter=2 steam-turbine=2
+      game --file spider.lua drop platform=albatross x=-20 y=2 spiders=0 concrete=145 medium-electric-pole=29 chemical-plant=3 transport-belt=12 underground-belt=6 fast-inserter=6 inserter=4 storage-chest=4 requester-chest=5
+      game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 passive-provider-chest=2 solar-panel=11 cargo-landing-pad=1 roboport=1 heating-tower=2 pumpjack=1 offshore-pump=1 burner-inserter=2 steam-turbine=2
       game --file spider.lua drop platform=albatross x=-14 y=10 spiders=0 heat-exchanger=2 pipe-to-ground=18 pipe=41
-      game --file spider.lua drop platform=albatross x=-20 y=5 spiders=0 rocket-fuel=200      # two towers, the exchangers and 117 heat pipes: 130 MJ a degree,
+      game --file spider.lua drop platform=albatross x=-20 y=5 spiders=0 rocket-fuel=200      # two towers, the exchangers and 122 heat pipes: 130 MJ a degree,
       game --file spider.lua drop platform=albatross x=-14 y=7 spiders=0 rocket-fuel=200 ice=50      # 250 fuel till the turbines run
       at +30s
       game --file spider.lua empty x=-17 y=6 radius=10
@@ -956,7 +956,7 @@ on landg repeat 1m when done lateg and stands radar < 4 do game --file spider.lu
 # gleba }
 # aquilo {
 on upa repeat 10m when done folda and stands radar < 5 do game --file spider.lua launch x=-65 y=-279 platform=albatross surface=gleba
-on downa repeat 10m when done latea and stands radar < 5 do game --file spider.lua drop platform=albatross x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=117 rocket-fuel=40
+on downa repeat 10m when done latea and stands radar < 5 do game --file spider.lua drop platform=albatross x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=124 rocket-fuel=40
 on landa repeat 1m when done latea and stands radar < 5 do game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=kit-spider
 # aquilo }
 end 90h
