@@ -112,6 +112,6 @@ net water
 cover power
 cover stands
 e drill/h/box passive-provider-chest 0,15 W
-e drill/h/in fast-inserter 0,20 S
+e drill/h/in fast-inserter 0,20 S filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":3,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e drill/h/out inserter 0,16 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
 e drill/m/m/m assembling-machine-1 0,18 W recipe=electric-mining-drill

@@ -1,8 +1,12 @@
 # F1: from the kit. Three assemblers move from bench to bench; ten burner drills give the first income.
 from start
 paste out/opening_frame.fkp @0,0 ghosts
-paste out/plant.fkp @0,0 ghosts
-[ pits: paste out/coal.fkp @0,0 ghosts
+[ heat: paste out/plant.fkp @0,0 ghosts
+  when built heat
+  at +5m                                 # the reactor is warm: six solar panels do not carry two more roboports
+  legs: paste out/ports.fkp @0,0 ghosts
+  when built legs
+  pits: paste out/coal.fkp @0,0 ghosts
   when built pits
   carry coal 5 in @48,47 --name burner-mining-drill
   carry coal 5 in @51,49 --name burner-mining-drill
@@ -41,4 +45,4 @@ paste out/plant.fkp @0,0 ghosts
   when built c4 and made electric-mining-drill >= 6
   save f1
 ]
-end 45m
+end 25m

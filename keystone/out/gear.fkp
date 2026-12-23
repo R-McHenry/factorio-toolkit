@@ -112,6 +112,6 @@ net water
 cover power
 cover stands
 e gear/h/box passive-provider-chest 19,0 S
-e gear/h/in fast-inserter 24,0 E
+e gear/h/in fast-inserter 24,0 E filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e gear/h/out inserter 20,0 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
 e gear/m/m/m assembling-machine-1 22,0 S recipe=iron-gear-wheel

@@ -6,6 +6,7 @@ import argparse, json, os, subprocess, sys, time
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from techs import closure, T
+from fk.planner.game import running
 a = argparse.ArgumentParser()
 for w in ("bench", "run", "dir", "ship"): a.add_argument(w)
 a.add_argument("--tech", default="path"); a.add_argument("--know", nargs="*", default=[]); a.add_argument("--hold", nargs="*", default=[])
@@ -22,7 +23,7 @@ def fk(*w, quiet=False):
 lua = lambda f, *w, **k: fk("game", "--file", f if os.path.isabs(f) else os.path.join(LUA, f), *w, *S, **k)
 go = lambda t: fk("sim", "run", t, "--folder", G, quiet=True)
 if not os.path.exists(os.path.join(G, "planner")): fk("sim", "start", "--kickoff", "--folder", G)
-elif "stopped" in fk("sim", "status", "--folder", G, quiet=True) : fk("sim", "start", "--folder", G)
+elif not running(G): sys.exit(f"the game of bench {a.bench} is not running: name a new bench, or start it")
 d = os.path.join(ROOT, a.dir)
 SPINE = ["physical-projectile-damage-%d" % i for i in range(1, 7)] + ["weapon-shooting-speed-%d" % i for i in range(1, 7)] + ["stronger-explosives-%d" % i for i in range(1, 7)] + ["stronger-explosives-7=9"]
 path = closure([n for n in T if n.endswith("solar-system-edge")])

@@ -112,6 +112,6 @@ net water
 cover power
 cover stands
 e cable/h/box passive-provider-chest 31,0
-e cable/h/in fast-inserter 26,0 W
+e cable/h/in fast-inserter 26,0 W filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
 e cable/h/out inserter 30,0 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"copper-cable","type":"item"}}'
 e cable/m/m/m assembling-machine-1 28,0 recipe=copper-cable

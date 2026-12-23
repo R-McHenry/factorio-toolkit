@@ -112,6 +112,6 @@ net water
 cover power
 cover stands
 e circuit/h/box passive-provider-chest 25,6 E
-e circuit/h/in fast-inserter 25,1
+e circuit/h/in fast-inserter 25,1 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","index":2,"name":"copper-cable","quality":"normal"}]' use_filters=true
 e circuit/h/out inserter 25,5 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"electronic-circuit","type":"item"}}'
 e circuit/m/m/m assembling-machine-1 25,3 E recipe=electronic-circuit

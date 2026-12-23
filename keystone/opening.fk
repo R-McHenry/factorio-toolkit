@@ -12,10 +12,13 @@ module Ask<asks> box (0, 0) (0, 0) {
   h = Literal<file="ents/ask.ent"> @(0, 0)
   set req: request_filters = {sections: [{index: 1, filters: $asks}]}
 }
-# One bench on a side of a hub's chest at 0,0: a hand, the machine, a hand that stops at a stock, a chest.
-module Bench<recipe, limit> box (1, -1) (6, 1) {
+# One bench on a side of a hub's chest at 0,0: a hand, the machine, a hand that stops at a stock, a chest. The hand takes only what
+# the bench `eats`: machines come and go here, and a hand that faces an empty place picks up anything and holds it for good.
+module Bench<recipe, limit, eats> box (1, -1) (6, 1) {
   h = Literal<file="ents/bench_hands.ent"> @(0, 0)
   m = Assembler<entity=assembling-machine-1, recipe=$recipe> @(3, 0)
+  set in: use_filters = true
+  set in: filters = $eats
   set out: connect_to_logistic_network = true
   set out: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
 }
@@ -35,16 +38,16 @@ fe3 = PitPair<ore=iron-ore, plate=iron-plate> @(-7, 71)
 fuel = Literal<file="ents/coalpair.ent"> @(48, 47)
 
 hub = Ask<asks=[{index: 1, name: iron-plate, quality: normal, comparator: "=", count: 40}, {index: 2, name: copper-plate, quality: normal, comparator: "=", count: 20}, {index: 3, name: copper-cable, quality: normal, comparator: "=", count: 30}, {index: 4, name: stone, quality: normal, comparator: "=", count: 20}]> @(25, 0)
-kiln = Bench<recipe=stone-furnace, limit=10> @(25, 0, rot 3)
-cable = Bench<recipe=copper-cable, limit=40> @(25, 0)
-circuit = Bench<recipe=electronic-circuit, limit=30> @(25, 0, rot 1)
-gear = Bench<recipe=iron-gear-wheel, limit=30> @(25, 0, rot 2)
+kiln = Bench<recipe=stone-furnace, limit=10, eats=[{index: 1, name: stone, quality: normal, comparator: "="}]> @(25, 0, rot 3)
+cable = Bench<recipe=copper-cable, limit=40, eats=[{index: 1, name: copper-plate, quality: normal, comparator: "="}]> @(25, 0)
+circuit = Bench<recipe=electronic-circuit, limit=30, eats=[{index: 1, name: iron-plate, quality: normal, comparator: "="}, {index: 2, name: copper-cable, quality: normal, comparator: "="}]> @(25, 0, rot 1)
+gear = Bench<recipe=iron-gear-wheel, limit=30, eats=[{index: 1, name: iron-plate, quality: normal, comparator: "="}]> @(25, 0, rot 2)
 
 hub2 = Ask<asks=[{index: 1, name: iron-plate, quality: normal, comparator: "=", count: 30}, {index: 2, name: copper-plate, quality: normal, comparator: "=", count: 10}, {index: 3, name: iron-gear-wheel, quality: normal, comparator: "=", count: 20}, {index: 4, name: electronic-circuit, quality: normal, comparator: "=", count: 20}, {index: 5, name: transport-belt, quality: normal, comparator: "=", count: 8}]> @(0, 21)
-bench = Bench<recipe=lab, limit=1> @(0, 21, rot 2)
-red = Bench<recipe=automation-science-pack, limit=10> @(0, 21)
-maker = Bench<recipe=assembling-machine-1, limit=4> @(0, 21, rot 1)
-drill = Bench<recipe=electric-mining-drill, limit=6> @(0, 21, rot 3)
+bench = Bench<recipe=lab, limit=1, eats=[{index: 1, name: electronic-circuit, quality: normal, comparator: "="}, {index: 2, name: iron-gear-wheel, quality: normal, comparator: "="}, {index: 3, name: transport-belt, quality: normal, comparator: "="}]> @(0, 21, rot 2)
+red = Bench<recipe=automation-science-pack, limit=10, eats=[{index: 1, name: copper-plate, quality: normal, comparator: "="}, {index: 2, name: iron-gear-wheel, quality: normal, comparator: "="}]> @(0, 21)
+maker = Bench<recipe=assembling-machine-1, limit=4, eats=[{index: 1, name: electronic-circuit, quality: normal, comparator: "="}, {index: 2, name: iron-gear-wheel, quality: normal, comparator: "="}, {index: 3, name: iron-plate, quality: normal, comparator: "="}]> @(0, 21, rot 1)
+drill = Bench<recipe=electric-mining-drill, limit=6, eats=[{index: 1, name: electronic-circuit, quality: normal, comparator: "="}, {index: 2, name: iron-gear-wheel, quality: normal, comparator: "="}, {index: 3, name: iron-plate, quality: normal, comparator: "="}]> @(0, 21, rot 3)
 
 packs = Ask<asks=[{index: 1, name: automation-science-pack, quality: normal, comparator: "=", count: 6}]> @(-12, 13)
 lab = Literal<file="ents/labhand.ent"> @(-12, 13)

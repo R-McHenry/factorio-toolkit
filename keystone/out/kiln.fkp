@@ -112,6 +112,6 @@ net water
 cover power
 cover stands
 e kiln/h/box passive-provider-chest 25,-6 W
-e kiln/h/in fast-inserter 25,-1 S
+e kiln/h/in fast-inserter 25,-1 S filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"}]' use_filters=true
 e kiln/h/out inserter 25,-5 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"stone-furnace","type":"item"}}'
 e kiln/m/m/m assembling-machine-1 25,-3 W recipe=stone-furnace

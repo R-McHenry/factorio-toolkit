@@ -25,7 +25,7 @@ class Stands:
         self.readings = [read_reading(os.path.join(HERE, r)) for r in readings]
         self.cells = set().union(*(cells(r.layout) for r in self.readings))
 
-def district(name, box, stands, parts, src=None, params=None, research="none", tier=None, keep=(), hands=("inserter", "long-handed-inserter")):
+def district(name, box, stands, parts, src=None, params=None, research="none", tier=None, keep=(), hands=("inserter", "long-handed-inserter"), ground=True):
     force(research=research)
     d = elaborate(os.path.join(HERE, src or name + ".fk"), params)
     say = [f for f in d.findings if not f.warning]
@@ -38,7 +38,7 @@ def district(name, box, stands, parts, src=None, params=None, research="none", t
     lay, routed = base, None
     if d.nets:
         t = asks(d)
-        routed = route(d, base, t, options=Options(keep_off=off, effort=Scoped(Effort(lanes=True, ground=True, inserters=hands, tier=tier or "transport-belt"))))
+        routed = route(d, base, t, options=Options(keep_off=off, effort=Scoped(Effort(lanes=True, ground=ground, inserters=hands, tier=tier or "transport-belt"))))
         lay = routed.layout
         j = judge(d, lay, t, routed=routed)
         say += [f for f in j.findings if not f.warning]
@@ -61,6 +61,8 @@ def district(name, box, stands, parts, src=None, params=None, research="none", t
     tied = {k for w in lay.wires if w.colour == "copper" for a, b in ((w.a, w.b), (w.b, w.a)) if b in poles - old for k in (a,) if k in old}
     # a standing pole that is carried keeps every wire it has, so its neighbours come along
     tied |= {k for w in lay.wires if w.colour == "copper" for a, b in ((w.a, w.b), (w.b, w.a)) if b in tied and a in old for k in (a,)}
+    named = {n for ns in parts.values() for n in ns}      # ports a part names go with it: each draws power while it charges
+    ports = {k for k in ports if not any(k == n or k.startswith(n + "/") for n in named)}
     save(name + "_frame", (poles - old) | tied | ports)
     left = set(lay.entities) - poles - ports - other
     for file, names in parts.items():

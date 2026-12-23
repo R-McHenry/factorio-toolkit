@@ -112,6 +112,6 @@ net water
 cover power
 cover stands
 e red/h/box passive-provider-chest 6,21
-e red/h/in fast-inserter 1,21 W
+e red/h/in fast-inserter 1,21 W filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true
 e red/h/out inserter 5,21 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"automation-science-pack","type":"item"}}'
 e red/m/m/m assembling-machine-1 3,21 recipe=automation-science-pack
