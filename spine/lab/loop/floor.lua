@@ -4,6 +4,7 @@ s.request_to_generate_chunks({0, 0}, 2); s.force_generate_chunk_requests()
 local t = {} for x = -40, 40 do for y = -40, 40 do t[#t + 1] = {name = "refined-concrete", position = {x, y}} end end
 s.set_tiles(t)
 for _, e in pairs(s.find_entities_filtered{force = "neutral"}) do e.destroy() end
-s.create_global_electric_network()
+if not s.has_global_electric_network then s.create_global_electric_network() end
+if s.count_entities_filtered{name = "electric-energy-interface"} == 0 then s.create_entity{name = "electric-energy-interface", position = {-20, -20}, force = "player"} end
 game.forces.player.chart(s, {{-40, -40}, {40, 40}})
 rcon.print("floor " .. s.name)

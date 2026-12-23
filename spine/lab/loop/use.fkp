@@ -133,6 +133,10 @@ net loop/west/mate0.3
 net loop/west/mate0.4
 net made
 net parts
+w count red =count/p1 gear_on/l/h
+w count red =count/p1 loop/r/b
+w count red gear_on/l/h iron_on/l/h
+e =count/p1 medium-electric-pole 12,1
 e belts/m/m assembling-machine-1 4,-3 recipe=transport-belt
 e gear/m/m assembling-machine-1 4,3 recipe=iron-gear-wheel
 e gear_on/l/h inserter 4,5 circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"iron-gear-wheel","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' use_filters=true

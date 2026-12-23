@@ -17,4 +17,7 @@ j = judge(d, r.layout, t, routed=r); show(j.findings)
 print(name, j.verdict, f"{time.time() - t0:.1f}s")
 for k, e in r.layout.entities.items():
     if k not in base.entities: print("   laid:", e.name, r.layout.xy(e), "NESW"[(r.layout.dir(e) or 0) // 4])
-write_layout(r.layout, os.path.join(here, name + ".fkp"))
+w = place_wires(d, r.layout, keep_off=off, pole="medium-electric-pole"); show(w.findings)
+for k, e in w.layout.entities.items():
+    if k not in r.layout.entities: print("   pole:", e.name, w.layout.xy(e))
+write_layout(w.layout, os.path.join(here, name + ".fkp"))
