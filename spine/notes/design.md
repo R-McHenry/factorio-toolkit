@@ -41,7 +41,8 @@ a rib moves its lines. What is placed by hand is a tile in a module with ports: 
 A hand between a belt and a machine stands with the belt's last tile and the machine in one module (`Chopper`, `Ash` in `gleba.fk`), or the net has nowhere
 to end. A rib's `in` ports lie one cell short of the spine's last one (x 92 for 93; 141 in the east), or its first tile lies over the spine's way up.
 
-What no single compile sees, over all that the plan pastes, in seconds: `lab/clash.py` cells two files want; `lab/cut.py` undergrounds that cut each other;
+What no single compile sees, over all that the plan pastes, in seconds: `lab/clash.py` cells two files want; `lab/cut.py` undergrounds that cut each other; `lab/touch.py` pipes of two files
+side by side;
 `lab/fed.py` ribs pasted before the belt that feeds them; `lab/idle.py` hands with nothing before or behind them; `lab/whole.py` poles and ports with no
 power when they are pasted; `lab/reach.py` ground no port covers; `lab/nets.py` net belts against placed ones.
 

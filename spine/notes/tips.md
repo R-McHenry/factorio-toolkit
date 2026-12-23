@@ -205,3 +205,7 @@
 - Mines hold a line; they do not hold a base. Three biters that found a gap ate four hundred pieces, and the spider's sweep comes after the meal. A gun turret with ten magazines beside every port costs
   forty iron and asks for nothing (`make_pickets.py`).
 - A maker in the mall whose work is done (labs, refineries) is a free slot: take it out, paste it again with another trade.
+- Two pipes that stand side by side are one pipe, whoever drew them. Crude from the new wells ran into the blue circuits' acid at three cells, both designs "complete", and robots, blue circuits and all that hangs
+  on them stood still an hour before I looked. `lab/touch.py` looks for it over every file the plan pastes. When a machine lacks a fluid and its maker is full, ask first what is in the pipe between.
+- A nest that comes back comes back somewhere else. A patrol's stand is worth its reach: 36 cells for rockets, and the biggest nest sat at 38 from the path. The fence's last gap is where they all walk in, so the
+  port that closes it comes when its neighbour stands, not with the yard it is named after.

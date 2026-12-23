@@ -35,10 +35,10 @@ inst w1 module origin 168,239 rot 1 box -1,-1,1,1
 inst w1/m literal origin 168,239 rot 1
 inst w2 module origin 173,244 rot 1 box -1,-1,1,1
 inst w2/m literal origin 173,244 rot 1
-inst w3 module origin 176,236 rot 1 box -1,-1,1,1
-inst w3/m literal origin 176,236 rot 1
-inst w4 module origin 176,241 rot 0 box -1,-1,1,1
-inst w4/m literal origin 176,241 rot 0
+inst w3 module origin 176,236 rot 2 box -1,-1,1,1
+inst w3/m literal origin 176,236 rot 2
+inst w4 module origin 176,241 rot 3 box -1,-1,1,1
+inst w4/m literal origin 176,241 rot 3
 inst w5 module origin 186,240 rot 1 box -1,-1,1,1
 inst w5/m literal origin 186,240 rot 1
 inst w6 module origin 192,238 rot 1 box -1,-1,1,1
@@ -76,9 +76,10 @@ cover power
 cover stands
 w 0 copper +power/p0 +stands/p178_231
 w 0 copper +power/p1 +power/p2
-w 0 copper +power/p2 +stands/p191_140
-w 0 copper +power/p3 +stands/p168_205
-w 0 copper +power/p3 +stands/p168_217
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p3 +stands/p191_140
+w 0 copper +power/p4 +stands/p168_205
+w 0 copper +power/p4 +stands/p168_217
 w 0 copper +stands/p156_169 +stands/p162_169
 w 0 copper +stands/p156_179 +stands/p158_175
 w 0 copper +stands/p156_179 +stands/p162_179
@@ -186,9 +187,10 @@ w 0 copper +stands/p206_195 +stands/p207_199
 w 0 copper +stands/p206_195 +stands/p209_195
 w 0 copper +stands/p206_205 +stands/p209_205
 e +power/p0 medium-electric-pole 180,232 power=0
-e +power/p1 medium-electric-pole 203,133 power=0
-e +power/p2 medium-electric-pole 195,134 power=0
-e +power/p3 medium-electric-pole 166,212 power=0
+e +power/p1 medium-electric-pole 208,133 power=0
+e +power/p2 medium-electric-pole 204,141 power=0
+e +power/p3 medium-electric-pole 197,136 power=0
+e +power/p4 medium-electric-pole 166,212 power=0
 e +stands/p156_169 small-electric-pole 156,169
 e +stands/p156_179 small-electric-pole 156,179
 e +stands/p156_195 small-electric-pole 156,195
@@ -323,55 +325,50 @@ e up/10/p/a pipe-to-ground 225,126 S
 e up/10/p/b pipe-to-ground 225,116
 e w1/m/m pumpjack 168,239 E
 e w2/m/m pumpjack 173,244 E
-e w3/m/m pumpjack 176,236 E
-e w4/m/m pumpjack 176,241
+e w3/m/m pumpjack 176,236 S
+e w4/m/m pumpjack 176,241 W
 e w5/m/m pumpjack 186,240 E
 e w6/m/m pumpjack 192,238 E
-e ~ca/g0 pipe-to-ground 176,239 E net=ca
-e ~ca/g1 pipe-to-ground 171,239 W net=ca
-e ~ca/g2 pipe-to-ground 178,236 E net=ca
-e ~ca/g3 pipe-to-ground 171,236 W net=ca
-e ~ca/g4 pipe-to-ground 175,244 S net=ca
-e ~ca/g5 pipe-to-ground 175,239 net=ca
-e ~ca/g6 pipe-to-ground 188,239 E net=ca
-e ~ca/g7 pipe-to-ground 178,239 W net=ca
-e ~ca/g8 pipe-to-ground 224,238 E net=ca
-e ~ca/g9 pipe-to-ground 214,238 W net=ca
-e ~ca/g10 pipe-to-ground 213,238 E net=ca
-e ~ca/g11 pipe-to-ground 203,238 W net=ca
-e ~ca/g12 pipe-to-ground 200,238 E net=ca
-e ~ca/g13 pipe-to-ground 190,238 W net=ca
-e ~ca/p0 pipe 177,239 E net=ca
-e ~ca/p1 pipe 170,239 E net=ca
+e ~ca/g0 pipe-to-ground 174,246 S net=ca
+e ~ca/g1 pipe-to-ground 174,241 net=ca
+e ~ca/g2 pipe-to-ground 188,239 E net=ca
+e ~ca/g3 pipe-to-ground 184,239 W net=ca
+e ~ca/g4 pipe-to-ground 183,239 E net=ca
+e ~ca/g5 pipe-to-ground 176,239 W net=ca
+e ~ca/g6 pipe-to-ground 224,238 E net=ca
+e ~ca/g7 pipe-to-ground 214,238 W net=ca
+e ~ca/g8 pipe-to-ground 213,238 E net=ca
+e ~ca/g9 pipe-to-ground 203,238 W net=ca
+e ~ca/g10 pipe-to-ground 200,238 E net=ca
+e ~ca/g11 pipe-to-ground 190,238 W net=ca
+e ~ca/p0 pipe 174,240 E net=ca
+e ~ca/p1 pipe 173,240 E net=ca
 e ~ca/p1.g0 pipe-to-ground 225,108 net=ca
 e ~ca/p1.g1 pipe-to-ground 225,114 S net=ca
 e ~ca/p1.p0 pipe 225,107 E net=ca
 e ~ca/p1.p1 pipe 225,115 E net=ca
-e ~ca/p2 pipe 170,240 E net=ca
-e ~ca/p3 pipe 178,237 E net=ca
-e ~ca/p4 pipe 179,237 E net=ca
-e ~ca/p5 pipe 179,236 E net=ca
-e ~ca/p6 pipe 170,236 E net=ca
-e ~ca/p7 pipe 170,237 E net=ca
-e ~ca/p8 pipe 170,238 E net=ca
-e ~ca/p9 pipe 175,245 E net=ca
-e ~ca/p10 pipe 175,238 E net=ca
-e ~ca/p11 pipe 174,238 E net=ca
-e ~ca/p12 pipe 173,238 E net=ca
-e ~ca/p13 pipe 172,238 E net=ca
-e ~ca/p14 pipe 171,238 E net=ca
-e ~ca/p15 pipe 188,241 E net=ca
-e ~ca/p16 pipe 189,241 E net=ca
-e ~ca/p17 pipe 189,240 E net=ca
-e ~ca/p18 pipe 189,239 E net=ca
-e ~ca/p19 pipe 194,239 E net=ca
-e ~ca/p20 pipe 194,240 E net=ca
-e ~ca/p21 pipe 193,240 E net=ca
-e ~ca/p22 pipe 192,240 E net=ca
-e ~ca/p23 pipe 191,240 E net=ca
-e ~ca/p24 pipe 190,240 E net=ca
-e ~ca/p25 pipe 225,237 E net=ca
-e ~ca/p26 pipe 225,238 E net=ca
-e ~ca/p27 pipe 202,238 E net=ca
-e ~ca/p28 pipe 201,238 E net=ca
-e ~ca/p29 pipe 189,238 E net=ca
+e ~ca/p2 pipe 172,240 E net=ca
+e ~ca/p3 pipe 171,240 E net=ca
+e ~ca/p4 pipe 170,240 E net=ca
+e ~ca/p5 pipe 175,238 E net=ca
+e ~ca/p6 pipe 175,239 E net=ca
+e ~ca/p7 pipe 174,239 E net=ca
+e ~ca/p8 pipe 175,245 E net=ca
+e ~ca/p9 pipe 175,246 E net=ca
+e ~ca/p10 pipe 175,247 E net=ca
+e ~ca/p11 pipe 174,247 E net=ca
+e ~ca/p12 pipe 188,241 E net=ca
+e ~ca/p13 pipe 189,241 E net=ca
+e ~ca/p14 pipe 189,240 E net=ca
+e ~ca/p15 pipe 189,239 E net=ca
+e ~ca/p16 pipe 194,239 E net=ca
+e ~ca/p17 pipe 194,240 E net=ca
+e ~ca/p18 pipe 193,240 E net=ca
+e ~ca/p19 pipe 192,240 E net=ca
+e ~ca/p20 pipe 191,240 E net=ca
+e ~ca/p21 pipe 190,240 E net=ca
+e ~ca/p22 pipe 225,237 E net=ca
+e ~ca/p23 pipe 225,238 E net=ca
+e ~ca/p24 pipe 202,238 E net=ca
+e ~ca/p25 pipe 201,238 E net=ca
+e ~ca/p26 pipe 189,238 E net=ca
