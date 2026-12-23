@@ -337,7 +337,9 @@ paste out/plant.fkp @0,0 ghosts
       paste out/spine_a7.fkp @0,0 ghosts
       paste out/spine_b7.fkp @0,0 ghosts
       export: paste out/mall3.fkp @0,0 ghosts
-      when built export and research logistic-system      # the kit's ten asking chests all have work: more of them take packs from orbit, and the third mall makes them
+      when built export
+      paste out/freight.fkp @0,0 ghosts      # iron for the ships by belt to chests beside the silo: by robot from the kiosk each thousand took as long as the rocket
+      when research logistic-system      # the kit's ten asking chests all have work: more of them take packs from orbit, and the third mall makes them
       paste out/mall3_ask.fkp @0,0 ghosts
       paste out/refined.fkp @0,0 ghosts
       paste out/wares.fkp @0,0 ghosts

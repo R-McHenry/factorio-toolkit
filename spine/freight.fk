@@ -1,0 +1,9 @@
+# Iron for the ships beside the silo: a rocket is a thousand plates, and from the kiosk it was two hundred and fifty robots' trips of two hundred cells,
+# with the finished rocket waiting on them. The hands stop at what the network holds, so the kiosk's rest once these run.
+import Keep from "sushi.fk"
+k1 = Keep<item=iron-plate, limit=6000, hand=fast-inserter> @(211, 286)
+k2 = Keep<item=iron-plate, limit=6000, hand=fast-inserter> @(212, 286)
+k3 = Keep<item=iron-plate, limit=6000, hand=fast-inserter> @(213, 286)
+k4 = Keep<item=iron-plate, limit=6000, hand=fast-inserter> @(214, 286)
+port fe: in iron-plate @(141, 290, w) rate=8/s
+net fe: fe -> k1.feed, k2.feed, k3.feed, k4.feed

@@ -3,10 +3,15 @@
 import Lane from "../lanes.fk"
 import Tap4W, Tap4E, Tap2W, Tap2E, Tap1W, Tap1E, Load2W, Load1E from "../taps.fk"
 
-iron0_284 = Stack<cell=Lane, item=iron-plate, n=11> @(100, 284, rot 1)
-iron1_284 = Stack<cell=Lane, item=iron-plate, n=11> @(101, 284, rot 1)
-iron2_284 = Stack<cell=Lane, item=iron-plate, n=11> @(102, 284, rot 1)
-iron3_284 = Stack<cell=Lane, item=iron-plate, n=11> @(103, 284, rot 1)
+iron0_284 = Stack<cell=Lane, item=iron-plate, n=2> @(100, 284, rot 1)
+iron1_284 = Stack<cell=Lane, item=iron-plate, n=2> @(101, 284, rot 1)
+iron2_284 = Stack<cell=Lane, item=iron-plate, n=2> @(102, 284, rot 1)
+iron3_284 = Stack<cell=Lane, item=iron-plate, n=2> @(103, 284, rot 1)
+iron_290t = Tap4E<item=iron-plate> @(100, 286)
+iron0_291 = Stack<cell=Lane, item=iron-plate, n=4> @(100, 291, rot 1)
+iron1_291 = Stack<cell=Lane, item=iron-plate, n=4> @(101, 291, rot 1)
+iron2_291 = Stack<cell=Lane, item=iron-plate, n=4> @(102, 291, rot 1)
+iron3_291 = Stack<cell=Lane, item=iron-plate, n=4> @(103, 291, rot 1)
 iron_299t = Tap4W<item=iron-plate> @(100, 295)
 iron0_300 = Stack<cell=Lane, item=iron-plate, n=20> @(100, 300, rot 1)
 iron1_300 = Stack<cell=Lane, item=iron-plate, n=20> @(101, 300, rot 1)
@@ -43,15 +48,16 @@ brick0_284 = Stack<cell=Lane, item=stone-brick, n=10> @(128, 284, rot 1)
 brick_295t = Tap1W<item=stone-brick> @(128, 294)
 brick0_296 = Stack<cell=Lane, item=stone-brick, n=4> @(128, 296, rot 1)
 
+port iron_290: out iron-plate @(140, 290, e) rate=8/s
 port iron_299: out iron-plate @(93, 299, w) rate=5.0/s
 port iron0_on319: out iron-plate @(100, 319, s) rate=0.1/s
 port iron1_on319: out iron-plate @(101, 319, s) rate=0.1/s
 port iron2_on319: out iron-plate @(102, 319, s) rate=0.1/s
 port iron3_on319: out iron-plate @(103, 319, s) rate=0.1/s
-port iron0_at284: in iron-plate @(100, 284, n) rate=1.25/s
-port iron1_at284: in iron-plate @(101, 284, n) rate=1.25/s
-port iron2_at284: in iron-plate @(102, 284, n) rate=1.25/s
-port iron3_at284: in iron-plate @(103, 284, n) rate=1.25/s
+port iron0_at284: in iron-plate @(100, 284, n) rate=1.58/s
+port iron1_at284: in iron-plate @(101, 284, n) rate=1.58/s
+port iron2_at284: in iron-plate @(102, 284, n) rate=1.58/s
+port iron3_at284: in iron-plate @(103, 284, n) rate=1.58/s
 port copper_306: out copper-plate @(93, 306, w) rate=2.0/s
 port copper0_on319: out copper-plate @(106, 319, s) rate=0.1/s
 port copper1_on319: out copper-plate @(107, 319, s) rate=0.1/s
@@ -87,10 +93,19 @@ port brick_295: out stone-brick @(93, 295, w) rate=0.5/s
 port brick0_on299: out stone-brick @(128, 299, s) rate=0.1/s
 port brick0_at284: in stone-brick @(128, 284, n) rate=0.5/s
 
-net iron_299_0: iron0_284[-1].o -> iron_299t.i0
-net iron_299_1: iron1_284[-1].o -> iron_299t.i1
-net iron_299_2: iron2_284[-1].o -> iron_299t.i2
-net iron_299_3: iron3_284[-1].o -> iron_299t.i3
+net iron_290_0: iron0_284[-1].o -> iron_290t.i0
+net iron_290_1: iron1_284[-1].o -> iron_290t.i1
+net iron_290_2: iron2_284[-1].o -> iron_290t.i2
+net iron_290_3: iron3_284[-1].o -> iron_290t.i3
+net iron_290: iron_290t.tap -> iron_290
+net iron0_291: iron_290t.o0 -> iron0_291[0].i
+net iron1_291: iron_290t.o1 -> iron1_291[0].i
+net iron2_291: iron_290t.o2 -> iron2_291[0].i
+net iron3_291: iron_290t.o3 -> iron3_291[0].i
+net iron_299_0: iron0_291[-1].o -> iron_299t.i0
+net iron_299_1: iron1_291[-1].o -> iron_299t.i1
+net iron_299_2: iron2_291[-1].o -> iron_299t.i2
+net iron_299_3: iron3_291[-1].o -> iron_299t.i3
 net iron_299: iron_299t.tap -> iron_299
 net iron0_300: iron_299t.o0 -> iron0_300[0].i
 net iron0_on319: iron0_300[-1].o -> iron0_on319

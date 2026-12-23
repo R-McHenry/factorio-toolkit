@@ -559,24 +559,15 @@ inst iron0_284/0 module origin 100,284 rot 1 box 0,0,0,0
 inst iron0_284/0/b literal origin 100,284 rot 1
 inst iron0_284/1 module origin 100,285 rot 1 box 0,0,0,0
 inst iron0_284/1/b literal origin 100,285 rot 1
-inst iron0_284/2 module origin 100,286 rot 1 box 0,0,0,0
-inst iron0_284/2/b literal origin 100,286 rot 1
-inst iron0_284/3 module origin 100,287 rot 1 box 0,0,0,0
-inst iron0_284/3/b literal origin 100,287 rot 1
-inst iron0_284/4 module origin 100,288 rot 1 box 0,0,0,0
-inst iron0_284/4/b literal origin 100,288 rot 1
-inst iron0_284/5 module origin 100,289 rot 1 box 0,0,0,0
-inst iron0_284/5/b literal origin 100,289 rot 1
-inst iron0_284/6 module origin 100,290 rot 1 box 0,0,0,0
-inst iron0_284/6/b literal origin 100,290 rot 1
-inst iron0_284/7 module origin 100,291 rot 1 box 0,0,0,0
-inst iron0_284/7/b literal origin 100,291 rot 1
-inst iron0_284/8 module origin 100,292 rot 1 box 0,0,0,0
-inst iron0_284/8/b literal origin 100,292 rot 1
-inst iron0_284/9 module origin 100,293 rot 1 box 0,0,0,0
-inst iron0_284/9/b literal origin 100,293 rot 1
-inst iron0_284/10 module origin 100,294 rot 1 box 0,0,0,0
-inst iron0_284/10/b literal origin 100,294 rot 1
+inst iron0_291 stack origin 100,291 rot 1
+inst iron0_291/0 module origin 100,291 rot 1 box 0,0,0,0
+inst iron0_291/0/b literal origin 100,291 rot 1
+inst iron0_291/1 module origin 100,292 rot 1 box 0,0,0,0
+inst iron0_291/1/b literal origin 100,292 rot 1
+inst iron0_291/2 module origin 100,293 rot 1 box 0,0,0,0
+inst iron0_291/2/b literal origin 100,293 rot 1
+inst iron0_291/3 module origin 100,294 rot 1 box 0,0,0,0
+inst iron0_291/3/b literal origin 100,294 rot 1
 inst iron0_300 stack origin 100,300 rot 1
 inst iron0_300/0 module origin 100,300 rot 1 box 0,0,0,0
 inst iron0_300/0/b literal origin 100,300 rot 1
@@ -623,24 +614,15 @@ inst iron1_284/0 module origin 101,284 rot 1 box 0,0,0,0
 inst iron1_284/0/b literal origin 101,284 rot 1
 inst iron1_284/1 module origin 101,285 rot 1 box 0,0,0,0
 inst iron1_284/1/b literal origin 101,285 rot 1
-inst iron1_284/2 module origin 101,286 rot 1 box 0,0,0,0
-inst iron1_284/2/b literal origin 101,286 rot 1
-inst iron1_284/3 module origin 101,287 rot 1 box 0,0,0,0
-inst iron1_284/3/b literal origin 101,287 rot 1
-inst iron1_284/4 module origin 101,288 rot 1 box 0,0,0,0
-inst iron1_284/4/b literal origin 101,288 rot 1
-inst iron1_284/5 module origin 101,289 rot 1 box 0,0,0,0
-inst iron1_284/5/b literal origin 101,289 rot 1
-inst iron1_284/6 module origin 101,290 rot 1 box 0,0,0,0
-inst iron1_284/6/b literal origin 101,290 rot 1
-inst iron1_284/7 module origin 101,291 rot 1 box 0,0,0,0
-inst iron1_284/7/b literal origin 101,291 rot 1
-inst iron1_284/8 module origin 101,292 rot 1 box 0,0,0,0
-inst iron1_284/8/b literal origin 101,292 rot 1
-inst iron1_284/9 module origin 101,293 rot 1 box 0,0,0,0
-inst iron1_284/9/b literal origin 101,293 rot 1
-inst iron1_284/10 module origin 101,294 rot 1 box 0,0,0,0
-inst iron1_284/10/b literal origin 101,294 rot 1
+inst iron1_291 stack origin 101,291 rot 1
+inst iron1_291/0 module origin 101,291 rot 1 box 0,0,0,0
+inst iron1_291/0/b literal origin 101,291 rot 1
+inst iron1_291/1 module origin 101,292 rot 1 box 0,0,0,0
+inst iron1_291/1/b literal origin 101,292 rot 1
+inst iron1_291/2 module origin 101,293 rot 1 box 0,0,0,0
+inst iron1_291/2/b literal origin 101,293 rot 1
+inst iron1_291/3 module origin 101,294 rot 1 box 0,0,0,0
+inst iron1_291/3/b literal origin 101,294 rot 1
 inst iron1_300 stack origin 101,300 rot 1
 inst iron1_300/0 module origin 101,300 rot 1 box 0,0,0,0
 inst iron1_300/0/b literal origin 101,300 rot 1
@@ -687,24 +669,15 @@ inst iron2_284/0 module origin 102,284 rot 1 box 0,0,0,0
 inst iron2_284/0/b literal origin 102,284 rot 1
 inst iron2_284/1 module origin 102,285 rot 1 box 0,0,0,0
 inst iron2_284/1/b literal origin 102,285 rot 1
-inst iron2_284/2 module origin 102,286 rot 1 box 0,0,0,0
-inst iron2_284/2/b literal origin 102,286 rot 1
-inst iron2_284/3 module origin 102,287 rot 1 box 0,0,0,0
-inst iron2_284/3/b literal origin 102,287 rot 1
-inst iron2_284/4 module origin 102,288 rot 1 box 0,0,0,0
-inst iron2_284/4/b literal origin 102,288 rot 1
-inst iron2_284/5 module origin 102,289 rot 1 box 0,0,0,0
-inst iron2_284/5/b literal origin 102,289 rot 1
-inst iron2_284/6 module origin 102,290 rot 1 box 0,0,0,0
-inst iron2_284/6/b literal origin 102,290 rot 1
-inst iron2_284/7 module origin 102,291 rot 1 box 0,0,0,0
-inst iron2_284/7/b literal origin 102,291 rot 1
-inst iron2_284/8 module origin 102,292 rot 1 box 0,0,0,0
-inst iron2_284/8/b literal origin 102,292 rot 1
-inst iron2_284/9 module origin 102,293 rot 1 box 0,0,0,0
-inst iron2_284/9/b literal origin 102,293 rot 1
-inst iron2_284/10 module origin 102,294 rot 1 box 0,0,0,0
-inst iron2_284/10/b literal origin 102,294 rot 1
+inst iron2_291 stack origin 102,291 rot 1
+inst iron2_291/0 module origin 102,291 rot 1 box 0,0,0,0
+inst iron2_291/0/b literal origin 102,291 rot 1
+inst iron2_291/1 module origin 102,292 rot 1 box 0,0,0,0
+inst iron2_291/1/b literal origin 102,292 rot 1
+inst iron2_291/2 module origin 102,293 rot 1 box 0,0,0,0
+inst iron2_291/2/b literal origin 102,293 rot 1
+inst iron2_291/3 module origin 102,294 rot 1 box 0,0,0,0
+inst iron2_291/3/b literal origin 102,294 rot 1
 inst iron2_300 stack origin 102,300 rot 1
 inst iron2_300/0 module origin 102,300 rot 1 box 0,0,0,0
 inst iron2_300/0/b literal origin 102,300 rot 1
@@ -751,24 +724,15 @@ inst iron3_284/0 module origin 103,284 rot 1 box 0,0,0,0
 inst iron3_284/0/b literal origin 103,284 rot 1
 inst iron3_284/1 module origin 103,285 rot 1 box 0,0,0,0
 inst iron3_284/1/b literal origin 103,285 rot 1
-inst iron3_284/2 module origin 103,286 rot 1 box 0,0,0,0
-inst iron3_284/2/b literal origin 103,286 rot 1
-inst iron3_284/3 module origin 103,287 rot 1 box 0,0,0,0
-inst iron3_284/3/b literal origin 103,287 rot 1
-inst iron3_284/4 module origin 103,288 rot 1 box 0,0,0,0
-inst iron3_284/4/b literal origin 103,288 rot 1
-inst iron3_284/5 module origin 103,289 rot 1 box 0,0,0,0
-inst iron3_284/5/b literal origin 103,289 rot 1
-inst iron3_284/6 module origin 103,290 rot 1 box 0,0,0,0
-inst iron3_284/6/b literal origin 103,290 rot 1
-inst iron3_284/7 module origin 103,291 rot 1 box 0,0,0,0
-inst iron3_284/7/b literal origin 103,291 rot 1
-inst iron3_284/8 module origin 103,292 rot 1 box 0,0,0,0
-inst iron3_284/8/b literal origin 103,292 rot 1
-inst iron3_284/9 module origin 103,293 rot 1 box 0,0,0,0
-inst iron3_284/9/b literal origin 103,293 rot 1
-inst iron3_284/10 module origin 103,294 rot 1 box 0,0,0,0
-inst iron3_284/10/b literal origin 103,294 rot 1
+inst iron3_291 stack origin 103,291 rot 1
+inst iron3_291/0 module origin 103,291 rot 1 box 0,0,0,0
+inst iron3_291/0/b literal origin 103,291 rot 1
+inst iron3_291/1 module origin 103,292 rot 1 box 0,0,0,0
+inst iron3_291/1/b literal origin 103,292 rot 1
+inst iron3_291/2 module origin 103,293 rot 1 box 0,0,0,0
+inst iron3_291/2/b literal origin 103,293 rot 1
+inst iron3_291/3 module origin 103,294 rot 1 box 0,0,0,0
+inst iron3_291/3/b literal origin 103,294 rot 1
 inst iron3_300 stack origin 103,300 rot 1
 inst iron3_300/0 module origin 103,300 rot 1 box 0,0,0,0
 inst iron3_300/0/b literal origin 103,300 rot 1
@@ -810,6 +774,8 @@ inst iron3_300/18 module origin 103,318 rot 1 box 0,0,0,0
 inst iron3_300/18/b literal origin 103,318 rot 1
 inst iron3_300/19 module origin 103,319 rot 1 box 0,0,0,0
 inst iron3_300/19/b literal origin 103,319 rot 1
+inst iron_290t module origin 100,286 rot 0 box 0,0,4,4
+inst iron_290t/s literal origin 100,286 rot 0
 inst iron_299t module origin 100,295 rot 0 box -1,0,3,4
 inst iron_299t/s literal origin 100,295 rot 0
 inst plastic0_284 stack origin 116,284 rot 1
@@ -1612,25 +1578,15 @@ net frame0_at284
 net frame0_on296
 net iron0_284/0/a
 net iron0_284/1/a
-net iron0_284/2/a
-net iron0_284/3/a
-net iron0_284/4/a
-net iron0_284/5/a
-net iron0_284/6/a
-net iron0_284/7/a
-net iron0_284/8/a
-net iron0_284/9/a
-net iron0_284/10/a
 net iron0_284/mate0.0
-net iron0_284/mate0.1
-net iron0_284/mate0.2
-net iron0_284/mate0.3
-net iron0_284/mate0.4
-net iron0_284/mate0.5
-net iron0_284/mate0.6
-net iron0_284/mate0.7
-net iron0_284/mate0.8
-net iron0_284/mate0.9
+net iron0_291
+net iron0_291/0/a
+net iron0_291/1/a
+net iron0_291/2/a
+net iron0_291/3/a
+net iron0_291/mate0.0
+net iron0_291/mate0.1
+net iron0_291/mate0.2
 net iron0_300
 net iron0_300/0/a
 net iron0_300/1/a
@@ -1675,25 +1631,15 @@ net iron0_at284
 net iron0_on319
 net iron1_284/0/a
 net iron1_284/1/a
-net iron1_284/2/a
-net iron1_284/3/a
-net iron1_284/4/a
-net iron1_284/5/a
-net iron1_284/6/a
-net iron1_284/7/a
-net iron1_284/8/a
-net iron1_284/9/a
-net iron1_284/10/a
 net iron1_284/mate0.0
-net iron1_284/mate0.1
-net iron1_284/mate0.2
-net iron1_284/mate0.3
-net iron1_284/mate0.4
-net iron1_284/mate0.5
-net iron1_284/mate0.6
-net iron1_284/mate0.7
-net iron1_284/mate0.8
-net iron1_284/mate0.9
+net iron1_291
+net iron1_291/0/a
+net iron1_291/1/a
+net iron1_291/2/a
+net iron1_291/3/a
+net iron1_291/mate0.0
+net iron1_291/mate0.1
+net iron1_291/mate0.2
 net iron1_300
 net iron1_300/0/a
 net iron1_300/1/a
@@ -1738,25 +1684,15 @@ net iron1_at284
 net iron1_on319
 net iron2_284/0/a
 net iron2_284/1/a
-net iron2_284/2/a
-net iron2_284/3/a
-net iron2_284/4/a
-net iron2_284/5/a
-net iron2_284/6/a
-net iron2_284/7/a
-net iron2_284/8/a
-net iron2_284/9/a
-net iron2_284/10/a
 net iron2_284/mate0.0
-net iron2_284/mate0.1
-net iron2_284/mate0.2
-net iron2_284/mate0.3
-net iron2_284/mate0.4
-net iron2_284/mate0.5
-net iron2_284/mate0.6
-net iron2_284/mate0.7
-net iron2_284/mate0.8
-net iron2_284/mate0.9
+net iron2_291
+net iron2_291/0/a
+net iron2_291/1/a
+net iron2_291/2/a
+net iron2_291/3/a
+net iron2_291/mate0.0
+net iron2_291/mate0.1
+net iron2_291/mate0.2
 net iron2_300
 net iron2_300/0/a
 net iron2_300/1/a
@@ -1801,25 +1737,15 @@ net iron2_at284
 net iron2_on319
 net iron3_284/0/a
 net iron3_284/1/a
-net iron3_284/2/a
-net iron3_284/3/a
-net iron3_284/4/a
-net iron3_284/5/a
-net iron3_284/6/a
-net iron3_284/7/a
-net iron3_284/8/a
-net iron3_284/9/a
-net iron3_284/10/a
 net iron3_284/mate0.0
-net iron3_284/mate0.1
-net iron3_284/mate0.2
-net iron3_284/mate0.3
-net iron3_284/mate0.4
-net iron3_284/mate0.5
-net iron3_284/mate0.6
-net iron3_284/mate0.7
-net iron3_284/mate0.8
-net iron3_284/mate0.9
+net iron3_291
+net iron3_291/0/a
+net iron3_291/1/a
+net iron3_291/2/a
+net iron3_291/3/a
+net iron3_291/mate0.0
+net iron3_291/mate0.1
+net iron3_291/mate0.2
 net iron3_300
 net iron3_300/0/a
 net iron3_300/1/a
@@ -1862,6 +1788,12 @@ net iron3_300/mate0.17
 net iron3_300/mate0.18
 net iron3_at284
 net iron3_on319
+net iron_290
+net iron_290_0
+net iron_290_1
+net iron_290_2
+net iron_290_3
+net iron_290t/pool
 net iron_299
 net iron_299_0
 net iron_299_1
@@ -2406,15 +2338,10 @@ e frame0_284/11/b/b transport-belt 137,295 S
 e frame0_284/12/b/b transport-belt 137,296 S
 e iron0_284/0/b/b transport-belt 100,284 S
 e iron0_284/1/b/b transport-belt 100,285 S
-e iron0_284/2/b/b transport-belt 100,286 S
-e iron0_284/3/b/b transport-belt 100,287 S
-e iron0_284/4/b/b transport-belt 100,288 S
-e iron0_284/5/b/b transport-belt 100,289 S
-e iron0_284/6/b/b transport-belt 100,290 S
-e iron0_284/7/b/b transport-belt 100,291 S
-e iron0_284/8/b/b transport-belt 100,292 S
-e iron0_284/9/b/b transport-belt 100,293 S
-e iron0_284/10/b/b transport-belt 100,294 S
+e iron0_291/0/b/b transport-belt 100,291 S
+e iron0_291/1/b/b transport-belt 100,292 S
+e iron0_291/2/b/b transport-belt 100,293 S
+e iron0_291/3/b/b transport-belt 100,294 S
 e iron0_300/0/b/b transport-belt 100,300 S
 e iron0_300/1/b/b transport-belt 100,301 S
 e iron0_300/2/b/b transport-belt 100,302 S
@@ -2437,15 +2364,10 @@ e iron0_300/18/b/b transport-belt 100,318 S
 e iron0_300/19/b/b transport-belt 100,319 S
 e iron1_284/0/b/b transport-belt 101,284 S
 e iron1_284/1/b/b transport-belt 101,285 S
-e iron1_284/2/b/b transport-belt 101,286 S
-e iron1_284/3/b/b transport-belt 101,287 S
-e iron1_284/4/b/b transport-belt 101,288 S
-e iron1_284/5/b/b transport-belt 101,289 S
-e iron1_284/6/b/b transport-belt 101,290 S
-e iron1_284/7/b/b transport-belt 101,291 S
-e iron1_284/8/b/b transport-belt 101,292 S
-e iron1_284/9/b/b transport-belt 101,293 S
-e iron1_284/10/b/b transport-belt 101,294 S
+e iron1_291/0/b/b transport-belt 101,291 S
+e iron1_291/1/b/b transport-belt 101,292 S
+e iron1_291/2/b/b transport-belt 101,293 S
+e iron1_291/3/b/b transport-belt 101,294 S
 e iron1_300/0/b/b transport-belt 101,300 S
 e iron1_300/1/b/b transport-belt 101,301 S
 e iron1_300/2/b/b transport-belt 101,302 S
@@ -2468,15 +2390,10 @@ e iron1_300/18/b/b transport-belt 101,318 S
 e iron1_300/19/b/b transport-belt 101,319 S
 e iron2_284/0/b/b transport-belt 102,284 S
 e iron2_284/1/b/b transport-belt 102,285 S
-e iron2_284/2/b/b transport-belt 102,286 S
-e iron2_284/3/b/b transport-belt 102,287 S
-e iron2_284/4/b/b transport-belt 102,288 S
-e iron2_284/5/b/b transport-belt 102,289 S
-e iron2_284/6/b/b transport-belt 102,290 S
-e iron2_284/7/b/b transport-belt 102,291 S
-e iron2_284/8/b/b transport-belt 102,292 S
-e iron2_284/9/b/b transport-belt 102,293 S
-e iron2_284/10/b/b transport-belt 102,294 S
+e iron2_291/0/b/b transport-belt 102,291 S
+e iron2_291/1/b/b transport-belt 102,292 S
+e iron2_291/2/b/b transport-belt 102,293 S
+e iron2_291/3/b/b transport-belt 102,294 S
 e iron2_300/0/b/b transport-belt 102,300 S
 e iron2_300/1/b/b transport-belt 102,301 S
 e iron2_300/2/b/b transport-belt 102,302 S
@@ -2499,15 +2416,10 @@ e iron2_300/18/b/b transport-belt 102,318 S
 e iron2_300/19/b/b transport-belt 102,319 S
 e iron3_284/0/b/b transport-belt 103,284 S
 e iron3_284/1/b/b transport-belt 103,285 S
-e iron3_284/2/b/b transport-belt 103,286 S
-e iron3_284/3/b/b transport-belt 103,287 S
-e iron3_284/4/b/b transport-belt 103,288 S
-e iron3_284/5/b/b transport-belt 103,289 S
-e iron3_284/6/b/b transport-belt 103,290 S
-e iron3_284/7/b/b transport-belt 103,291 S
-e iron3_284/8/b/b transport-belt 103,292 S
-e iron3_284/9/b/b transport-belt 103,293 S
-e iron3_284/10/b/b transport-belt 103,294 S
+e iron3_291/0/b/b transport-belt 103,291 S
+e iron3_291/1/b/b transport-belt 103,292 S
+e iron3_291/2/b/b transport-belt 103,293 S
+e iron3_291/3/b/b transport-belt 103,294 S
 e iron3_300/0/b/b transport-belt 103,300 S
 e iron3_300/1/b/b transport-belt 103,301 S
 e iron3_300/2/b/b transport-belt 103,302 S
@@ -2528,6 +2440,24 @@ e iron3_300/16/b/b transport-belt 103,316 S
 e iron3_300/17/b/b transport-belt 103,317 S
 e iron3_300/18/b/b transport-belt 103,318 S
 e iron3_300/19/b/b transport-belt 103,319 S
+e iron_290t/s/1 splitter 100,286 S input_priority=right output_priority=left
+e iron_290t/s/2 transport-belt 102,286 S
+e iron_290t/s/3 transport-belt 103,286 S
+e iron_290t/s/4 splitter 101,287 S input_priority=right output_priority=left
+e iron_290t/s/5 transport-belt 100,287 S
+e iron_290t/s/6 transport-belt 103,287 S
+e iron_290t/s/7 splitter 102,288 S input_priority=right output_priority=left
+e iron_290t/s/8 transport-belt 100,288 S
+e iron_290t/s/9 transport-belt 101,288 S
+e iron_290t/s/10 splitter 103,289 S input_priority=right output_priority=left
+e iron_290t/s/11 transport-belt 100,289 S
+e iron_290t/s/12 transport-belt 101,289 S
+e iron_290t/s/13 transport-belt 102,289 S
+e iron_290t/s/14 transport-belt 100,290 S
+e iron_290t/s/15 transport-belt 101,290 S
+e iron_290t/s/16 transport-belt 102,290 S
+e iron_290t/s/17 transport-belt 103,290 S
+e iron_290t/s/stub transport-belt 104,290 E
 e iron_299t/s/1 splitter 102,295 S input_priority=left output_priority=right
 e iron_299t/s/2 transport-belt 100,295 S
 e iron_299t/s/3 transport-belt 101,295 S
@@ -2692,8 +2622,22 @@ e ~copper0_307/u0 underground-belt 104,306 W net=copper0_307 ug=in
 e ~copper0_307/u1 underground-belt 99,306 W net=copper0_307 ug=out
 e ~copper0_307/u2 underground-belt 98,306 W net=copper0_307 ug=in
 e ~copper0_307/u3 underground-belt 93,306 W net=copper0_307 ug=out
-e ~iron0_300/u0 underground-belt 98,299 W net=iron0_300 ug=in
-e ~iron0_300/u1 underground-belt 93,299 W net=iron0_300 ug=out
+e ~iron0_291/b0 transport-belt 139,290 E net=iron0_291
+e ~iron0_291/b1 transport-belt 140,290 E net=iron0_291
+e ~iron0_291/p1.u0 underground-belt 98,299 W net=iron0_291 ug=in
+e ~iron0_291/p1.u1 underground-belt 93,299 W net=iron0_291 ug=out
+e ~iron0_291/u0 underground-belt 105,290 E net=iron0_291 ug=in
+e ~iron0_291/u1 underground-belt 110,290 E net=iron0_291 ug=out
+e ~iron0_291/u2 underground-belt 111,290 E net=iron0_291 ug=in
+e ~iron0_291/u3 underground-belt 114,290 E net=iron0_291 ug=out
+e ~iron0_291/u4 underground-belt 115,290 E net=iron0_291 ug=in
+e ~iron0_291/u5 underground-belt 120,290 E net=iron0_291 ug=out
+e ~iron0_291/u6 underground-belt 121,290 E net=iron0_291 ug=in
+e ~iron0_291/u7 underground-belt 126,290 E net=iron0_291 ug=out
+e ~iron0_291/u8 underground-belt 127,290 E net=iron0_291 ug=in
+e ~iron0_291/u9 underground-belt 132,290 E net=iron0_291 ug=out
+e ~iron0_291/u10 underground-belt 133,290 E net=iron0_291 ug=in
+e ~iron0_291/u11 underground-belt 138,290 E net=iron0_291 ug=out
 e ~red0_295/u0 underground-belt 129,294 W net=red0_295 ug=in
 e ~red0_295/u1 underground-belt 124,294 W net=red0_295 ug=out
 e ~red0_295/u2 underground-belt 123,294 W net=red0_295 ug=in
