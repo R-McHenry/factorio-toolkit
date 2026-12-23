@@ -37,9 +37,17 @@ module DrillPair<item, belt = transport-belt> box (0, -3) (2, 3) {
   net a: i, n.out, s.out -> o
 }
 
-# A farm tower with its hands on one side (west, where the ground bears nothing): the fruit goes off along a belt, robots bring seeds.
-module Farm<item, sows, belt = fast-transport-belt> box (-3, -1) (1, 1) {
+# A farm tower with its hands on one side (west, where the ground bears nothing): the fruit goes off along a belt, robots bring seeds. The belt's first
+# tile counts all that is on the line, and the hand waits while it is `most`: a line that stands full brings fruit a third spoilt already, and what is made
+# of it is born as old. A tree keeps its fruit fresh as long as one likes.
+module Farm<item, sows, most, belt = fast-transport-belt> box (-3, -1) (1, 1) {
   l = Literal<file="ents/farm.ent", belt=$belt> @(0, 0)
+  set b: circuit_read_hand_contents = true
+  set b: circuit_contents_read_mode = 2
+  set hand: circuit_enabled = true
+  set hand: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $most}
+  port count: wire b.circuit      # to be wired to each other
+  port gate: wire hand.circuit
   s = Requester<item=$sows, count=10> @(-3, 1)
   port out: out $item @(-3, 0, w)
 }

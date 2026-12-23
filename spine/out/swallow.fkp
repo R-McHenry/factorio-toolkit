@@ -288,13 +288,13 @@ e bow/l/gun1 bulk-inserter 4,-1 W filters='[{"index":1,"name":"firearm-magazine"
 e bow/l/gun2 fast-inserter 4,0 W filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/kiln electric-furnace 3,6
 e bow/l/kiln2 electric-furnace 0,6
-e bow/l/made inserter -3,4 S circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":1700}' circuit_enabled=true
-e bow/l/mag assembling-machine-2 -3,6 recipe=firearm-magazine
+e bow/l/made fast-inserter -3,4 S circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":1700}' circuit_enabled=true
+e bow/l/mag assembling-machine-2 -3,6 recipe=firearm-magazine items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
 e bow/l/ore inserter 3,4 circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":60}' circuit_enabled=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/ore2 inserter 0,4 circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":60}' circuit_enabled=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/plate inserter 2,4 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":400}' circuit_enabled=true
 e bow/l/plate2 inserter -1,4 S circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":400}' circuit_enabled=true
-e bow/l/plates inserter -4,4 circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":">","constant":250}' circuit_enabled=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
+e bow/l/plates fast-inserter -4,4 circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":">","constant":250}' circuit_enabled=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/post medium-electric-pole -2,-5
 e c1/m/m asteroid-collector 1,-14
 e c2/m/m asteroid-collector 4,-14

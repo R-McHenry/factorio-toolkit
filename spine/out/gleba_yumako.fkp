@@ -37,6 +37,7 @@ w 0 copper +stands/p-89_-276 +stands/p-94_-278
 w 0 copper +stands/p-94_-278 +stands/p-102_-278
 w 0 copper +stands/p-98_-270 +stands/p-102_-278
 w 0 copper +stands/p-102_-278 +stands/p-107_-276
+w line red f/l/b f/l/hand
 e +power/b-81_-295 big-electric-pole -81,-295
 e +power/b-108_-294 big-electric-pole -108,-294
 e +power/b-109_-298 big-electric-pole -109,-298
@@ -61,8 +62,9 @@ e +stands/p-94_-278 medium-electric-pole -94,-278
 e +stands/p-98_-270 medium-electric-pole -98,-270
 e +stands/p-102_-278 medium-electric-pole -102,-278
 e +stands/p-107_-276 medium-electric-pole -107,-276
-e f/l/b fast-transport-belt -169,-432 W
+e f/l/b fast-transport-belt -169,-432 W circuit_contents_read_mode=2 circuit_read_hand_contents=true
 e f/l/give inserter -168,-431 W
+e f/l/hand fast-inserter -168,-432 E circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"yumako","type":"item"}}' circuit_enabled=true
 e f/s/m/m requester-chest -169,-431 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"yumako-seed","quality":"normal"}],"index":1}]}'
 e p1/p/m roboport -182,-425
 e p2/p/m roboport -169,-390

@@ -284,3 +284,6 @@
 - What picks goes in after what carries away and what sows. Towers that stood before their belts were whole stripped the wild trees, and the seeds that should have replanted them rotted in the arms.
 - A slow hand can disarm a ship with a thousand rounds in its hold. A gun with its damage and speed researched empties two and a half magazines a second; a plain hand brings less than one.
 - A hold full of freight nobody asked for has no room for what the ship lives on. What a pad needs over all its trips it goes on asking for.
+- On Gleba a belt that stands full makes everything old. A thousand fruits lay on the way, nineteen minutes of them, and what was made of them was born a third as fresh as it could be: nutrients that lived a minute,
+  packs worth a third. The tower's own first tile counts the whole line and stops its hand at two hundred and fifty; a tree keeps its fruit fresh as long as one likes.
+- A pack that spoils is worth what is left of it, so count minutes from tree to lab, not packs. The ship that carries them goes straight there and back, and asks for the rounds of two legs, not of three.

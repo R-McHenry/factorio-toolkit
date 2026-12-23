@@ -140,11 +140,11 @@ fast-inserter 11,-8 W
 fast-inserter -13,-8 E
 fast-inserter 10,22 N
 fast-inserter -10,22 N
-mag: assembling-machine-2 -3,6 recipe=firearm-magazine
+mag: assembling-machine-2 -3,6 recipe=firearm-magazine items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
 kiln: electric-furnace 3,6
 kiln2: electric-furnace 0,6
-made: inserter -3,4 S circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":1700}'
-plates: inserter -4,4 N use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":">","constant":250}'
+made: fast-inserter -3,4 S circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":1700}'
+plates: fast-inserter -4,4 N use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":">","constant":250}'
 ore: inserter 3,4 N use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":60}'
 ore2: inserter 0,4 N use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":60}'
 plate: inserter 2,4 S circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":400}'

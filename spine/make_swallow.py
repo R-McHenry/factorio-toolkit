@@ -2,6 +2,7 @@
 from base import *
 from make_lantern import ent, ship
 
+SPEED = '[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
 ent("thruster", ["t: thruster 0,0 N"])
 L = []
 
@@ -38,10 +39,10 @@ L += [f"transport-belt 10,{y} N" for y in range(-1, -11, -1)] + [f"transport-bel
 L += [f"transport-belt -12,{y} S" for y in range(-11, -3)]
 L += [f"transport-belt 10,{y} S" for y in range(0, 21)] + [f"transport-belt {x},21 W" for x in range(10, -12, -1)]
 L += [f"fast-inserter {x},{y} {d}" for x, y, d in ((11, -5, "W"), (-13, -5, "E"), (11, -8, "W"), (-13, -8, "E"), (10, 22, "N"), (-10, 22, "N"))]
-# south of the hub: magazines and plates
-L += ["mag: assembling-machine-2 -3,6 recipe=firearm-magazine", "kiln: electric-furnace 3,6", "kiln2: electric-furnace 0,6"]
-L += ["made: inserter -3,4 S" + when("firearm-magazine", "<", 1700)]       # enough aboard, and the press fills up and stops
-hand("plates", -4, 4, "N", "iron-plate", when("iron-plate", ">", 250))     # the last plates are freight, Gleba's chambers are made of them; the furnaces stop above that, or no ore ever turns to rounds
+# south of the hub: magazines and plates. A trip takes nine hundred rounds, and with a plain hand and no modules the ship stood half an hour at home for them
+L += ["mag: assembling-machine-2 -3,6 recipe=firearm-magazine items='" + SPEED + "'", "kiln: electric-furnace 3,6", "kiln2: electric-furnace 0,6"]
+L += ["made: fast-inserter -3,4 S" + when("firearm-magazine", "<", 1700)]       # enough aboard, and the press fills up and stops
+hand("plates", -4, 4, "N", "iron-plate", when("iron-plate", ">", 250), "fast-inserter")      # the last plates are freight, Gleba's chambers are made of them; the furnaces stop above that, or no ore ever turns to rounds
 hand("ore", 3, 4, "N", "iron-ore", when("iron-ore", ">", 60))      # the oxidizer's ore first
 hand("ore2", 0, 4, "N", "iron-ore", when("iron-ore", ">", 60))
 L += [f"{k}: inserter {x},4 S" + when("iron-plate", "<", 400) for k, x in (("plate", 2), ("plate2", -1))]
