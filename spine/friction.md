@@ -146,3 +146,6 @@ do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the m
 - `when built NAME` that waits for long says nothing on the play's log or in `sim status`; what holds it (one ghost, its cell) is known to the play. Expected: a line after ten minutes.
 - A paste over a chunk that is not generated yet is refused whole, for a corner of its box that nothing of it stands on, and then `built NAME` is true at once: the plan went on, cut the near
   copper's belts for a join to a line that was not there, and starved for an hour. Expected: a refused paste is not built (or stops the play), and the chunks asked for are those under its pieces.
+- A checkpoint's key holds the condition of every top-level `on` line from tick 0, but not its action: a word added to one condition at the end of the plan threw a five-hour replay back to the
+  start, while a changed list after `do` cost nothing. Expected: a trigger counts from its first firing, or `sim play` says which line cost the checkpoint.
+- Old checkpoints are never thrown away, and each start reads them all: 398 files, 2.2 GB, three minutes before the first look.

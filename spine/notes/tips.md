@@ -190,3 +190,9 @@
   in the plan as well. Two cheap technologies that double every hand in the base are the best 450 packs there are. `lab/hands.py` counts hands against machines at a given swing.
 - "Starved" and "backed up" can stand three cells apart. Copper was short in the red rib and jammed at the mine: look at the machine between a full belt and an empty one, not at the mine.
 - A fighter stands off at its own reach, not at the enemy's door, and goes only when its ammunition has landed. Order the rounds with the trip before the fight.
+- On a planet where things rot, build backwards: the end that eats before the end that bears. With the works standing first, Gleba went from the first fruit to agricultural packs in an hour and
+  ran five more untouched: ten thousand packs, more seeds made than sown.
+- What brings a thing says when it can be used. Rockets that ride with the heat are there when the heat is built: wait for the thing you can see that came on the same trip.
+- A landing list typed by hand drifts from the layout it feeds: eleven pieces missing froze a planet. Whatever is counted twice gets a check that counts it (`lab/drops.py`).
+- Research is a queue seven deep, and whoever fills it first decides an hour. Safety goes into a short line of its own on top; everything that is merely better waits behind it.
+- The spider leaves when its trunk is full, not after five minutes: stock left lying in the mall's chests means that nobody is still waiting for any.
