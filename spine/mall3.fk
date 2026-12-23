@@ -47,6 +47,8 @@ i6 = Inner<recipe=boiler, limit=4, m=$m, hand=$hand> @(64, 306)
 
 # stores for robots
 k1 = Off<item=stone-brick, limit=200> @(72, 304)
+k2 = Off<item=copper-cable, limit=600> @(79, 304)          # the far ship makes rounds of it
+k3 = Off<item=iron-gear-wheel, limit=500> @(80, 304)       # and Fulgora belts
 
 # products, north side
 n1 = Make<recipe=fast-transport-belt, limit=400, m=$m, hand=$hand> @(48, 303)

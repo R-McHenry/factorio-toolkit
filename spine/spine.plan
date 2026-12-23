@@ -341,6 +341,7 @@ paste out/plant.fkp @0,0 ghosts
       when built heavy and built purple and built yellow and built nook
       yard: paste out/silo.fkp @0,0 ghosts
       paste out/floors.fkp @0,0 ghosts            # platform floor by the thousand, off the steelworks and the third copper column
+      paste out/more.fkp @0,0 ghosts       # the ships are sent things by the half rocket: more of them into store (make_more.py)
       when built yard
       game --file platform.lua create name=lantern
       when used space-platform-starter-pack >= 1      # used: the rocket with it is up, and only then is there a surface to lay floor on
@@ -1045,8 +1046,8 @@ on wider repeat 1m when alert no-research and research inserter-capacity-bonus-2
 on cracked when research advanced-oil-processing and built oil do paste out/oil.fkp @0,0 ghosts       # the recipes heavy oil needs
 on fence when built road and built dig and have roboport >= 4 and have land-mine >= 300 do paste out/guard.fkp @0,0 ghosts      # the last side, round the lake
 on later repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1 worker-robots-storage-1 advanced-material-processing-2 uranium-mining processing-unit nuclear-power laser-turret low-density-structure laser-weapons-damage-1 laser-weapons-damage-2 stronger-explosives-2 physical-projectile-damage-3 weapon-shooting-speed-3 rocketry physical-projectile-damage-4 weapon-shooting-speed-4 production-science-pack utility-science-pack logistic-robotics rocket-fuel rocket-silo worker-robots-speed-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank
-on rich repeat 1m when alert no-research and made production-science-pack >= 50 and made utility-science-pack >= 50 do research automation-3 effect-transmission worker-robots-storage-2 worker-robots-speed-3 military-4 uranium-ammo laser-weapons-damage-3 laser-shooting-speed-1 laser-shooting-speed-2 laser-weapons-damage-4 laser-shooting-speed-3 physical-projectile-damage-6 weapon-shooting-speed-6
-on above repeat 1m when alert no-research and built orbit do research space-platform-thruster logistic-system planet-discovery-vulcanus speed-module-2 productivity-module-2 planet-discovery-fulgora planet-discovery-gleba stronger-explosives-4 stronger-explosives-5 stronger-explosives-6
+on rich repeat 1m when alert no-research and made production-science-pack >= 50 and made utility-science-pack >= 50 do research military-4 uranium-ammo effect-transmission automation-3 worker-robots-storage-2 worker-robots-speed-3
+on above repeat 1m when alert no-research and built orbit do research space-platform-thruster logistic-system planet-discovery-vulcanus physical-projectile-damage-6 weapon-shooting-speed-6 laser-weapons-damage-3 laser-shooting-speed-1 laser-shooting-speed-2 laser-weapons-damage-4 laser-shooting-speed-3 planet-discovery-fulgora planet-discovery-gleba speed-module-2 productivity-module-2 stronger-explosives-4 stronger-explosives-5 stronger-explosives-6
 on metal repeat 1m when alert no-research and research metallurgic-science-pack do research asteroid-reprocessing
 on farmed repeat 1m when alert no-research and research agricultural-science-pack do research carbon-fiber rocket-turret stronger-explosives-7 advanced-asteroid-processing
 on worlds repeat 1m when alert no-research and research metallurgic-science-pack and research electromagnetic-science-pack and research agricultural-science-pack do research planet-discovery-aquilo

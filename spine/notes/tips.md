@@ -239,3 +239,5 @@
   goes before the far leg, not after it.
 - A layout that lists its neighbours' poles lays the ones that are not there yet. The road named a hundred and three of the steelworks' poles "standing", and seven hours before the steelworks the robots spent the
   last wooden poles on them. `heed()` in base.py leaves a file only the neighbours it is wired to, or that stand in reach by then. (A paste's bill in the play's record shows such things at once.)
+- A base that builds itself and a base that sends ships want different stores. A rocket goes with half a load or not at all: twenty robots in store under a limit of twenty never leave. And what the starter base
+  put in store last (cable) nobody did afterwards. `lab/lifts.py` compares every trip with every limit.
