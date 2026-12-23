@@ -4,10 +4,11 @@ A look needs little of what a sample holds (``record.sample``: every entity, its
 owed): only what the plan's conditions ask at that look. ``of(game)`` gives a ``Glance``, which has
 a sample's fields and reads each when it is asked for:
 
-- the tick, what was made and used, the stock, robots, research and, of the alerts, ``kills``,
-  ``lost`` and that research is under way, straight from the game's memory (``fk.game.memory``);
-- ghosts and ``stands NAME`` by one count the game makes;
-- the rest (the other alerts, what is owed, power) from one whole sample.
+- the tick, what was made and used, the stock, robots, research, the ghosts, what is owed and the
+  alerts of ``MEMORY_ALERTS``, straight from the game's memory (``fk.game.memory`` and
+  ``fk.game.memory_orders``; where there are item requests, what they ask is one short call);
+- ``stands NAME`` by one count the game makes;
+- the rest (the other alerts, power, pollution, evolution) from one whole sample.
 
 Time stands still between two runs of the planner, so what is read late in a look is of the same
 tick as what was read first; it is checked. Where the memory can't be read, ``of`` is a whole
@@ -18,10 +19,14 @@ from __future__ import annotations
 import json
 from collections.abc import Mapping
 
-from ..game import link, memory
+from ..game import link, memory, memory_orders
 from . import record as rec
 
-__all__ = ["Later", "Glance", "of", "pieces", "differs"]
+__all__ = ["Later", "Glance", "of", "pieces", "differs", "MEMORY_ALERTS"]
+
+#: the alerts that memory gives; the others take the status of everything that stands
+MEMORY_ALERTS = ("lost", "kills", "no-material", "no-robots", "out-of-reach", "no-ammo",
+                 "no-research")
 
 
 class Later(Mapping):
@@ -87,12 +92,6 @@ def _ask(game, code):
                                f"game.forces[{link.q(game.force)}] {code}").strip() or "0")
 
 
-#: ghosts by name. The game's own lists of them leave out those a robot is on its way to
-_GHOSTS = """local n = {} for _, e in pairs(s.find_entities_filtered{force = f,
-type = {'entity-ghost', 'tile-ghost'}}) do n[e.ghost_name] = (n[e.ghost_name] or 0) + 1 end
-rcon.print(helpers.table_to_json(n))"""
-
-
 class Glance:
     """The game at one tick, read a part at a time: the fields of ``record.IntervalRow``."""
 
@@ -141,11 +140,21 @@ class Glance:
 
     @property
     def ghosts(self):
-        if self._row is not None:
-            return self._row.ghosts
-        if "ghosts" not in self._parts:
-            self._parts["ghosts"] = _ask(self._game, _GHOSTS) or {}
-        return self._parts["ghosts"]
+        got = self._part("ghosts", lambda m: memory_orders.counted(m, self._game))
+        return self._whole().ghosts if got is None else got
+
+    def _waiting(self, m) -> tuple:
+        """What the force waits for, and what places each thing."""
+        if "waiting" not in self._parts:
+            self._parts["waiting"] = (memory_orders.waiting(m, self._game),
+                                      memory_orders.places(m, self._game))
+        return self._parts["waiting"]
+
+    @property
+    def owed(self):
+        got = self._part("owed", lambda m: memory_orders.owed(
+            *self._waiting(m), memory_orders.requests(m, self._game)))
+        return self._whole().owed if got is None else got
 
     @property
     def research(self):
@@ -158,11 +167,15 @@ class Glance:
             got = self._part("fights", lambda m: m.kills_lost(self._game.surface,
                                                               self._game.force))
             return None if got is None else got[kind == "lost"]
-        if kind == "no-research" and self.research[0]:
-            return {}
+        if kind in ("no-ammo", "no-research"):
+            read = memory_orders.unarmed if kind == "no-ammo" else memory_orders.labs
+            return self._part(kind, lambda m: read(m, self._game))
+        if kind in ("no-material", "no-robots", "out-of-reach"):
+            stock = self.stock
+            got = self._part("waits", lambda m: memory_orders.alerts(*self._waiting(m), stock))
+            return None if got is None else got[kind]
         return None
 
-    owed = property(lambda self: self._whole().owed)
     power = property(lambda self: self._whole().power)
     pollution = property(lambda self: self._whole().pollution)
     evolution = property(lambda self: self._whole().evolution)
@@ -218,9 +231,9 @@ def differs(game, row) -> str:
         return ""
     try:
         got = Glance(game, mem)
-        for name in ("tick", "made", "used", "stock", "robots", "logistic", "research", "kills",
-                     "lost"):
-            a, b = ((x.alerts or {}).get(name) or {} if name in rec.ALERT_TOTALS
+        for name in ("tick", "made", "used", "stock", "robots", "logistic", "research", "ghosts",
+                     "owed") + MEMORY_ALERTS:
+            a, b = ((x.alerts or {}).get(name) or {} if name in MEMORY_ALERTS
                     else getattr(x, name) for x in (got, row))
             if name == "research":              # its progress crossed as text
                 a, b = ((r[0], round(r[1], 6), tuple(r[2])) for r in (a, b))

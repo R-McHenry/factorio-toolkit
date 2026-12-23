@@ -1342,11 +1342,13 @@ poles, roboports and beacons.
   words a view command takes for its game.
 - **X23.** What a play's look asks (K7) of a game that runs on this machine, under Windows or
   Linux, is read where the game keeps it, in its own memory, and not through Lua: the tick, what
-  was made and used, the logistic networks' stock and robots, research, what the force has
-  destroyed and lost, and, for a wait on a paste being built (K16), what stands, is a ghost or is
-  ordered out on the cells waited for and which way it faces. A count of ghosts or of what stands
-  is one short call; the other alerts and what is owed are a whole sample (K19). So a look costs
-  what it asks, not what the factory holds. A reading (X1) and the ground of an area (Z2) come
+  was made and used, the logistic networks' stock and robots, research, the ghosts by name, what
+  is owed (K34), the alerts of what waits (`no-material`, `no-robots`, `out-of-reach`), `no-ammo`,
+  `no-research`, what the force has destroyed and lost, and, for a wait on a paste being built
+  (K16), what stands, is a ghost or is ordered out on the cells waited for and which way it faces.
+  A count of what stands is one short call, and so is what item requests ask for, where there are
+  any; the other alerts, which take the status of everything that stands, are a whole sample (K19).
+  So a look costs what it asks, not what the factory holds. A reading (X1) and the ground of an area (Z2) come
   from there too: what stands, where, which way and in what state, the items on belts, in chests
   and machines and in inserters' hands, what an inserter reaches, the tiles, ores, cliffs, trees,
   rocks and nests. What the game works out only when asked (a blueprint's settings, wires, a

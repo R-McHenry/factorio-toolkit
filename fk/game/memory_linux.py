@@ -9,9 +9,11 @@ are on Windows. What they have in common is in ``fk.game.memory``.
 """
 from __future__ import annotations
 
+import ctypes
 import os
 import re
 import struct
+from array import array
 
 from . import elf
 from .memory import _MOST, Unreadable, _Process
@@ -24,9 +26,19 @@ _TURN = re.compile(rb"(?:\x55\x48\x89\xe5)?(?:\x31\xc0|\x0f\xb6\x87(.{4})|\x0f\x
                    rb"\x5d?\xc3", re.S)
 
 
+#: the places one ``process_vm_readv`` takes (the kernel's ``UIO_MAXIOV``)
+_AT_ONCE = 1024
+
+
 class Process(_Process):
     def __init__(self, pid: int):
         self.handle = None
+        self._pid = int(pid)
+        self._readv = getattr(ctypes.CDLL(None), "process_vm_readv", None)
+        if self._readv is not None:
+            self._readv.restype = ctypes.c_ssize_t
+            self._readv.argtypes = [ctypes.c_int] + [ctypes.c_void_p, ctypes.c_ulong] * 2 \
+                + [ctypes.c_ulong]
         self._pages: dict = {}
         try:
             exe = os.readlink(f"/proc/{int(pid)}/exe")
@@ -55,6 +67,22 @@ class Process(_Process):
         if len(b) != n:
             raise Unreadable(f"nothing to read at {at:#x}")
         return b
+
+    def gather(self, places, n: int) -> bytes:
+        """The kernel copies just these bytes, a thousand places at a call. A few places, and what
+        it does not give, are read by the page."""
+        if self._readv is None or len(places) < 8:
+            return super().gather(places, n)
+        out = ctypes.create_string_buffer(n * len(places))
+        for i in range(0, len(places), _AT_ONCE):
+            part = places[i:i + _AT_ONCE]
+            far = array("Q", [n]) * (2 * len(part))
+            far[::2] = array("Q", part)
+            near = array("Q", (ctypes.addressof(out) + i * n, n * len(part)))
+            if self._readv(self._pid, near.buffer_info()[0], 1, far.buffer_info()[0], len(part),
+                           0) != n * len(part):
+                return super().gather(places, n)
+        return out.raw
 
     def build(self) -> str:
         try:
@@ -93,6 +121,23 @@ class Process(_Process):
         if len(out) != size:
             raise Unreadable(f"no map at {at:#x}")
         return out
+
+    def deque(self, at, size: int) -> list:
+        """Where the members of a ``std::deque`` are, ``size`` bytes each, in order."""
+        node, _first, _last, block, end, _f, _l, last = struct.unpack(
+            "<QQQQQQQQ", self.read(at + 16, 64))
+        room = max(1, 512 // size) * size       # what a block holds
+        out: list = []
+        while block < last:
+            start = self.u64(block)
+            out += range(node, start + room, size)
+            block += 8
+            if len(out) > _MOST:
+                raise Unreadable(f"no queue at {at:#x}")
+            node = self.u64(block)
+        if not node <= end <= node + room or (end - node) % size:
+            raise Unreadable(f"no queue at {at:#x}")
+        return out + list(range(node, end, size))
 
     # -- what the compiler writes of a class ---------------------------------------------------
 

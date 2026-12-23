@@ -9,7 +9,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | | |
 |---|---|
 | Test files | 197 |
-| Tests | 2175 |
+| Tests | 2186 |
 | Of them xfail | 1 |
 | Tests naming no id | 36 |
 | Promises in SPEC.md | 293 |
@@ -34,10 +34,10 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 11 | 10 | 1 | 205 |
 | 14. Pictures | 9 | 9 | 0 | 24 |
-| 15. The planner and its plans | 37 | 37 | 0 | 345 |
+| 15. The planner and its plans | 37 | 37 | 0 | 347 |
 | 16. Covers | 14 | 14 | 0 | 109 |
 | 17. The language | 42 | 41 | 1 | 297 |
-| 18. Working with a game | 23 | 23 | 0 | 261 |
+| 18. Working with a game | 23 | 23 | 0 | 272 |
 | 19. Circuits | 20 | 18 | 2 | 98 |
 | 20. Terrain | 9 | 7 | 2 | 59 |
 
@@ -295,11 +295,11 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | K23 | 10 | test_planner_record.py (10) |
 | K27 | 12 | test_runner_pass_table.py (12) |
 | K28 | 4 | test_runner_pass_table.py (4) |
-| K25 | 5 | test_game_memory.py (1), test_planner_conditions.py (1), test_planner_play_items.py (2), test_planner_record.py (1) |
+| K25 | 6 | test_game_memory.py (2), test_planner_conditions.py (1), test_planner_play_items.py (2), test_planner_record.py (1) |
 | K26 | 17 | test_api_p63_platform.py (2), test_facts_p62_platform.py (2), test_game_record.py (5), test_planner_play_items.py (8) |
 | K32 | 1 | test_planner_report_live.py (1) |
 | K33 | 1 | test_planner_report_live.py (1) |
-| K34 | 1 | test_planner_report_live.py (1) |
+| K34 | 3 | test_game_memory.py (2), test_planner_report_live.py (1) |
 | K35 | 1 | test_planner_report_live.py (1) |
 | K36 | 1 | test_planner_report_live.py (1) |
 | K37 | 2 | test_astra_rates.py (1), test_planner_report_live.py (1) |
@@ -379,7 +379,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | X2 | 17 | test_astra.py (1), test_game_read.py (2), test_game_views.py (5), test_runner_pass_help.py (1), test_runner_pass_plan.py (1), test_runner_pass_views.py (7) |
 | X19 | 2 | test_look.py (2) |
 | X22 | 4 | test_planner_kickoff.py (4) |
-| X23 | 11 | test_game_memory.py (11) |
+| X23 | 22 | test_game_memory.py (22) |
 | X3 | 6 | test_astra_rates.py (1), test_game_read.py (1), test_game_views.py (4) |
 | X4 | 4 | test_game_views.py (4) |
 | X5 | 3 | test_game_views.py (3) |
@@ -505,7 +505,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_game_live_p49.py | 1 | 0 | Y5 Y8 | Y5 Y8 |
 | test_game_live_p58_alone.py | 2 | 0 | A4 A5 B9 O2 | A4 A5 |
 | test_game_live_p58_stock.py | 3 | 0 | Y5 | - |
-| test_game_memory.py | 11 | 0 | K25 X7 X23 Z2 | X23 |
+| test_game_memory.py | 22 | 0 | K25 K34 X7 X23 Z2 | X23 |
 | test_game_p35_force.py | 11 | 0 | K15 K17 R2 X10 X12 X17 | K15 R2 X10 X12 |
 | test_game_read.py | 14 | 0 | G7 X1 X2 X3 X15 | G7 X1 X2 |
 | test_game_read_ghost.py | 9 | 0 | X1 X15 | X1 X2 X4 |

@@ -5463,15 +5463,33 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
   viewer's symbol reader, moved there: V9), 2 to 4 s once a build, kept in `.game/memory/`.
   `fk.game.memory` opens the process with read rights only. Time is paused at a look; a look
   during which the tick moved is no answer (`Moved`) and is read again through Lua.
-- Ghost counts stay with Lua: a ghost a robot is on its way to leaves the game's own list of
-  ghosts to build, so that list counts short while robots work. `built` is not affected, as it
-  reads the entities on the cells.
+- Ghosts, what is owed and the alerts of what waits (`fk.game.memory_orders`): the game keeps what
+  is to be built, taken down and upgraded in lists, one lot for each force and surface. What a
+  robot is on its way to is in none of them; it is in that robot's orders. Both are read, and
+  nothing that only stands is.
+- Two things the lists hide, both found by holding them against Lua while robots worked: a robot
+  takes several tiles in one order, and the mark on a tile to be taken up keeps its force in a
+  place of its own.
+- The game's list of item requests leaves out those that sleep until the item is there, so what
+  they ask for is one short call, made only where the force has any.
+- Linux, what a look at a factory of 27,030 pieces and 3,130 ghosts takes, through Lua and from
+  memory, in ms: ghosts 6.7 and 2.3 (7.1 and 4.5 while robots work), `free ITEM` 108 and 13,
+  `alert no-robots` 108 and 11, `alert no-ammo` 108 and 0.1. With 15,269 pieces and 4 ghosts: 3.2
+  and 0.2, 83 and 0.6, 83 and 0.6, 83 and 0.1. Five game minutes of the first factory under a plan
+  that asks all of these: 26 looks, 3.1 s and 0.6 s, with the same record. Tern's plan to 0h16m
+  asks none of them: 38.4 s, from 39.6 s.
+- On a busy laptop with Windows the same ghosts take 24 ms through Lua and 17 ms from memory:
+  Windows gives one place at a call, Linux a thousand.
+- Compared equal at 720 moments of three running factories on seven surfaces, two of them
+  platforms, with upgrades, removals, tiles, quality, item requests, a vehicle with a roboport, a
+  second force and things destroyed; on Windows at 220 of two of them.
 - Robots: Lua's `available_*` figures are the stationed counts, and a stock can be -1.
 - Compared equal besides: every placeable entity but rails, in the ways it can face, standing,
   as a ghost and ordered out (5,847 entities, 126 names); a save with six surfaces, two of them
   platforms; items of quality; infinite research.
-- Still through Lua: interval rows, capital rows, most alerts and what is owed, and any game on
-  another machine.
+- Still through Lua: interval rows, capital rows, what stands by name, the alerts `damaged`,
+  `no-power`, `no-fuel` and `no-storage`, power, pollution and evolution, and any game on another
+  machine.
 - `Look`, `_look_of(game, play, row)` and the row's field names keep their shape, as overlays in
   `ember/`, `spine/` and `tern/` build on them. All three ran on this with the same outcome. A
   look names the cells waited for and no others, so `ember/kw_looks.py`, which compares its whole
@@ -5522,7 +5540,7 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
   3. on Windows, `python -m fk.game.itanium --build ID`. It writes the table, or names what is not
      certain and writes nothing;
   4. on Linux, `FK_LIVE=1 FK_FACTORIO=~/factorio/bin/x64/factorio python3 -m unittest
-     tests.test_game_memory` (34 s). Only a build that passes is left in the file: a play checks
+     tests.test_game_memory` (45 s). Only a build that passes is left in the file: a play checks
      positions, states and figures as it goes, and not what inventories hold.
   Until then that version is read through Lua, and a play says so.
 - Tried on Linux with a table spoiled on purpose: an unknown build and a wrong position go to Lua as

@@ -34,13 +34,21 @@ class Unmapped(RuntimeError):
 
 
 _FLOW = "FlowStatistics<IDWithQuality<ID<%s,unsigned short> >,unsigned __int64,void>"
+_HUNG = "IntrusiveListImplementation<%s,%sTag,1,1>::%s"
 #: a long type name -> the short one its members are kept under
 _SHORT = {
     _FLOW % "ItemPrototype": "ItemFlow",
     _FLOW % "EntityPrototype": "EntityFlow",
     "InfiniteVector<Chunk *>": "ChunkRow",
+    _HUNG % ("Ghost", "GhostConstructionManager", "List"): "OrderList",
+    _HUNG % ("Ghost", "GhostConstructionManager", "Hook"): "OrderHook",
+    "SmallVector<WorkerRobotOrder,2,0>": "RobotOrders",
+    "NotifiableTargeter<TileGhost,10,0>": "TileTarget",
+    "Pair<IDWithQuality<ID<ItemPrototype,unsigned short> >,ItemInventoryPositions>": "InsertItem",
 }
 _LONG = {v: k for k, v in _SHORT.items()}
+#: the base of each class that hangs in a list, all of one form: its long name
+_HOOKS = {"Ghost": "GhostConstructionManager", "DeconstructionOrder": "DeconstructionOrder"}
 
 #: class -> the members read (``@Base``: where that base class begins)
 _MEMBERS = {
@@ -52,12 +60,36 @@ _MEMBERS = {
     "ChunkRow": ("data", "lowIndex", "highIndex"),
     "Chunk": ("tiles", "advancedTiles", "generatedStatus"),
     "EntityConnector": ("nextOnTile", "entity"),
-    "Entity": ("prototype", "position", "boundingBox", "usageBitMask"),
-    "EntityWithOwner": ("forceID", "unitNumber"),
+    "Entity": ("prototype", "position", "boundingBox", "usageBitMask", "surface"),
+    "EntityWithOwner": ("forceID", "unitNumber", "qualityID"),
+    "EntityWithHealth": ("upgradeTargetID",),
     "ResourceEntity": ("resourceAmount",),
     "Cliff": ("cliffOrientation",),
-    "Ghost": ("unitNumber",),
-    "EntityGhost": ("innerEntity",),
+    "Ghost": ("unitNumber", "@OrderHook"),
+    "EntityGhost": ("innerEntity", "insertPlan"),
+    "TileGhost": ("innerTile",),
+    "InsertPlan": ("data",),
+    "InsertItem": ("second",),
+    "ItemInventoryPositions": ("gridCount", "inventoryPositions"),
+    "ItemStackLocationWithCount": ("count",),
+    "OrderList": ("listSize", "data"),
+    "OrderHook": ("next",),
+    "ConstructionManager": (
+        "surfaceIndex", "toRebuild", "toRebuildOutOfNetwork", "tilesToRebuild",
+        "tilesToRebuildOutOfNetwork", "toDeconstruct", "toDeconstructOutOfNetwork", "toUpgrade",
+        "toUpgradeOutOfNetwork"),
+    "DeconstructionOrder": ("@OrderHook",),
+    "DeconstructibleTileProxy": ("forceID",),
+    "UpgradeOrder": ("entity",),
+    "RobotWithLogisticInterface": ("orderQueue",),
+    "RobotOrders": ("begin_",),
+    "WorkerRobotOrder": ("type", "data"),
+    "ConstructionJob": ("constructionTarget", "tileGhostJobData"),
+    "TileGhostJobData": ("ghosts",),
+    "DeconstructionJob": ("deconstructionTarget",),
+    "UpgradeJob": ("upgradeTarget1", "upgradeTarget2"),
+    "LogisticCell": ("owner", "logisticParameters", "logisticCellFlags"),
+    "LogisticCellParameters": ("constructionRadius", "allowDispatchingRobots"),
     "TransportBeltConnectable": ("leftLine", "rightLine"),
     "UndergroundBelt": ("leftUndergroundLine", "rightUndergroundLine"),
     "Splitter": ("secondaryLeftLine", "secondaryRightLine", "leftSplitLine", "rightSplitLine",
@@ -88,21 +120,26 @@ _MEMBERS = {
     "EntityPrototype": ("flags",),
     "PrototypeBase": ("name",),
     "ForceData": ("id", "name", "technologies", "researchManager", "logisticManagers",
-                  "statistics"),
+                  "constructionManagers", "statistics", "turrets", "entityCounts"),
     "ForceStatistics": ("itemProductionStatistics", "killCountStatistics"),
     "ItemFlow": ("inputRunningCounts", "outputRunningCounts"),
     "EntityFlow": ("inputRunningCounts", "outputRunningCounts"),
-    "LogisticManager": ("surfaceIndex", "networks"),
+    "LogisticManager": ("surfaceIndex", "networks", "noNetworkRobots"),
     "LogisticNetwork": ("supply", "stationedLogisticRobots", "stationedConstructionRobots",
-                        "allLogisticRobotCount", "allConstructionRobotCount"),
+                        "allLogisticRobotCount", "allConstructionRobotCount", "allRobots", "cells",
+                        "minimizedConstructionAreas"),
     "LogisticSupply": ("itemStates",),
     "LogisticSupplyItemState": ("availableInStorages", "availableInProviders"),
     "Technologies": ("indexToInstance",),
     "Technology": ("prototype", "researchCount"),
     "TechnologyPrototype": ("level", "maxLevel"),
-    "ResearchManager": ("researchProgress", "numResearchUnits", "technologyInResearch"),
+    "ResearchManager": ("researchProgress", "numResearchUnits", "technologyInResearch",
+                        "researchQueue", "labs"),
+    "ResearchQueue": ("queue",),
 }
-_SIZES = ("ItemOnTransportLine", "ItemStack", "Technology", "ForceStatistics", "ChunkRow")
+_SIZES = ("ItemOnTransportLine", "ItemStack", "Technology", "ForceStatistics", "ChunkRow",
+          "WorkerRobotOrder", "UpgradeOrder", "InsertItem", "ItemStackLocationWithCount",
+          "TileTarget")
 _SYMBOLS = ("global", "PrototypeList<ItemPrototype>::indexToPrototype",
             "PrototypeList<EntityPrototype>::indexToPrototype",
             "PrototypeList<QualityPrototype>::indexToPrototype",
@@ -110,7 +147,9 @@ _SYMBOLS = ("global", "PrototypeList<ItemPrototype>::indexToPrototype",
             "EntityGhost::`vftable'", "TileGhost::`vftable'",
             "EntityGhost::getDirection", "Turret::getDirection", "CargoBay::getDirection")
 _CONSTANTS = {
-    "EntityUsageBitMask": ("TO_BE_DECONSTRUCTED",),
+    "EntityUsageBitMask": ("TO_BE_DECONSTRUCTED", "TO_BE_UPGRADED"),
+    "RobotOrderType": ("Construct", "Deconstruct", "Upgrade"),
+    "LogisticCellOptions::Type": ("IsMobile",),
     "EntityPrototypeFlags": ("BUILDING_DIRECTION_8_WAY", "BUILDING_DIRECTION_16_WAY"),
 }
 #: enumerations read whole: ``"Name.VALUE"`` for each value
@@ -119,7 +158,8 @@ _ENUMS = ("CliffOrientation", "ChunkGeneratedStatus::Enum")
 _ELF_SYMBOLS = ("__cxxabiv1::__si_class_type_info::`vftable'",
                 "__cxxabiv1::__vmi_class_type_info::`vftable'")
 #: what is listed above, as a number: a table made from another list is not this one's
-_LIST = zlib.crc32(repr((_SHORT, _MEMBERS, _SIZES, _SYMBOLS, _CONSTANTS, _ENUMS)).encode())
+_LIST = zlib.crc32(repr((_SHORT, _HOOKS, _MEMBERS, _SIZES, _SYMBOLS, _CONSTANTS,
+                         _ENUMS)).encode())
 
 
 def build_of(header: bytes) -> str:
@@ -162,7 +202,9 @@ def laid_out(offset, size, pdb) -> dict:
     out = {}
     for short, names in _MEMBERS.items():
         for name in names:
-            out[f"{short}.{name}"] = offset(_LONG.get(short, short), name)
+            out[f"{short}.{name}"] = offset(
+                _LONG.get(short, short), name if name != "@OrderHook"
+                else "@" + _HUNG % (short, _HOOKS[short], "Hook"))
     for short in _SIZES:
         out[f"sizeof {short}"] = size(_LONG.get(short, short))
     for cls, names in _CONSTANTS.items():

@@ -34,6 +34,8 @@ from .reading import GHOST, ORDERED_OUT, STANDING
 __all__ = ["Memory", "Unreadable", "Moved", "of", "why_not", "drop", "failed"]
 
 _PAGE = 4096
+#: the most neighbouring pages one copy takes
+_RUN = 256
 _VM_READ, _QUERY = 0x0010, 0x0400
 _U64 = struct.Struct("<Q")
 _I64 = struct.Struct("<q")
@@ -83,7 +85,7 @@ class _Process:
             raise Unreadable(f"process {pid} does not say where its program is")
         self.base = first.value
         self._pages: dict = {}
-        self._buf = ctypes.create_string_buffer(_PAGE)
+        self._buf = ctypes.create_string_buffer(_RUN * _PAGE)
 
     def close(self):
         if self.handle:
@@ -99,7 +101,7 @@ class _Process:
 
     def copy(self, at: int, n: int) -> bytes:
         """``n`` bytes as they are now."""
-        buf = self._buf if n <= _PAGE else self._ct.create_string_buffer(n)
+        buf = self._buf if n <= _RUN * _PAGE else self._ct.create_string_buffer(n)
         got = self._ct.c_size_t()
         if not self._k.ReadProcessMemory(self.handle, at, buf, n, self._ct.byref(got)) \
                 or got.value != n:
@@ -123,7 +125,7 @@ class _Process:
         i = 0
         while i < len(need):
             j = i + 1
-            while j < len(need) and need[j] == need[j - 1] + 1 and j - i < 256:
+            while j < len(need) and need[j] == need[j - 1] + 1 and j - i < _RUN:
                 j += 1
             try:
                 b = self.copy(need[i] << 12, (j - i) << 12)
@@ -202,6 +204,15 @@ class _Process:
             node = self.u64(node + 0x10)
         return out
 
+    def deque(self, at, size: int) -> list:
+        """Where the members of a ``std::deque`` are, ``size`` bytes each, in order."""
+        blocks, room, first, n = struct.unpack("<QQQQ", self.read(at + 8, 32))
+        if n > _MOST or n and (not room or room & room - 1):
+            raise Unreadable(f"no queue at {at:#x}")
+        each = max(1, 16 // size)               # members in a block; the blocks go round
+        return [self.u64(blocks + 8 * (i // each & room - 1)) + i % each * size
+                for i in range(first, first + n)]
+
     # -- what the compiler writes of a class ---------------------------------------------------
 
     def classes(self, table: int, at) -> tuple:
@@ -265,6 +276,8 @@ class Memory:
         self._classes: dict = {}
         #: what is so of the game for as long as it runs: its prototypes' kinds
         self.fixed: dict = {}
+        #: where things were at the last look: a guess that the next one starts from, and checks
+        self.last: dict = {}
         #: what a reading of one moment keeps for the next one of the same moment
         self.kept: dict = {}
         self._inside = 0
