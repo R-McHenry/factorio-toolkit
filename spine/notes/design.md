@@ -180,7 +180,7 @@ but the slots (`make_modules.py`). `beacons.fkp` stands in ground the labs and t
 
 **Inlets.** A rib with two items on a belt is pasted in two goes: `NAME.fkp`, and when that is built `NAME_in.fkp`, the first tile of every belt that comes in.
 
-**Stores.** What robots carry a few of comes from chests: the kiosk's plates (iron off lane 100, the last of the four to run dry: the ships live off it), steel, green and blue circuits and gears off the second mall's loop (`Off`), each rib's hand into a chest (`stores.fk`, bounded by what the network
+**Stores.** What robots carry a few of comes from chests: the kiosk's plates (iron off lane 103, the first to come and, at some ninety hours, the first to run dry), and beside the silo four chests at the end of a belt (`freight.fk`), which the ships live off, steel, green and blue circuits and gears off the second mall's loop (`Off`), each rib's hand into a chest (`stores.fk`, bounded by what the network
 holds), the row of small makers by the lubricant main (`wares.fk`: magazines, lasers, accumulators, combinators). Freight and repairs live off these.
 
 ## Ships

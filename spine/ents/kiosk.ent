@@ -1,13 +1,13 @@
-# iron off lane 100 (rows 118-120), copper off lane 106 (rows 113-114). The lanes' cascades hand iron on from east to west, so lane 100 is full whichever column has run dry
+# iron off lane 103 (rows 109-111), copper off lane 106 (rows 113-114)
 small-electric-pole 99,110
-small-electric-pole 99,117
 small-electric-pole 104,112
-fe: fast-inserter 99,118 E
-fe2: fast-inserter 99,119 E
-fe3: fast-inserter 99,120 E
-storage-chest 98,118
-storage-chest 98,119
-storage-chest 98,120
+small-electric-pole 104,108
+fe: fast-inserter 104,109 W
+fe2: fast-inserter 104,110 W
+fe3: fast-inserter 104,111 W
+storage-chest 105,109
+storage-chest 105,110
+storage-chest 105,111
 cu: inserter 105,113 E
 cu2: inserter 105,114 E
 storage-chest 104,113

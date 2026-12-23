@@ -1,2 +1,2 @@
 from base import *
-d, lay = district("kiosk", pole=WOOD, box=(98, 108, 105, 121))
+d, lay = district("kiosk", pole=WOOD, box=(99, 108, 105, 114))

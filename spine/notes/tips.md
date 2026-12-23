@@ -276,9 +276,10 @@
 - On a shared loop the biggest eater wins. A maker that wants five hundred of a part holds it from ten that want one each; let it take only while what is scarcer lies spare in the store.
 - Reordering a plan moves every shortage. After each reorder, count again who takes the last of the kit's ten.
 - When something late is slow, walk back from the machine that waits before building more of anything. Twenty-four labs waited for Gleba's packs, the packs rotted in their chest, the ship for them stood in orbit, its
-  rocket stood loaded with nothing, the robots had fifty plates to bring, and the hands that store plates stood at the one lane of four that had run dry. Every maker in the base was full. Three hands moved four tiles
-  west, and a trip that took hours took twenty-five minutes.
-- A row of splitters down the lanes hands on one way only. The lane at its far end is the last to run dry: what must never starve (stores, freight, repairs) is fed from that one.
+  rocket stood loaded with nothing, the robots had fifty plates to bring from two hundred cells away, and the hands that store plates stood at the one lane of four that had run dry. Every maker in the base was
+  full. A line of belt from the bus to four chests beside the silo, and a trip that took hours took twenty-five minutes.
+- A thing that works for the end may be wrong for the beginning. Those hands moved to the lane that runs dry last, which is also the one that gets its iron last: a base of one hour had no plates for its robots till
+  the eighth. What serves early stays where it is; the late game gets its own.
 - A new field needs no new line if it comes up at the head of an old one: its ore runs through the old row and takes over drill by drill.
 - Cut a living line last, and alone: the paste that closes it must hold nothing else. Two splitters in the copper line once queued behind two thousand belts.
 - What picks goes in after what carries away and what sows. Towers that stood before their belts were whole stripped the wild trees, and the seeds that should have replanted them rotted in the arms.
