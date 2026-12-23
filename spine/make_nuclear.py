@@ -24,4 +24,5 @@ for name, gap, fuel in (("arma", 3, True), ("armb", 8, False)):
     rows = arm(gap, fuel)
     with open(os.path.join(E_, f"nuclear_{name}.ent"), "w") as f:
         f.write("# written by make_nuclear.py\n" + "\n".join(rows).replace("fast-inserter -3", "f1: fast-inserter -3").replace("fast-inserter 2", "f2: fast-inserter 2") + "\n")
-d, lay = district("nuclear", box=(410, 36, 490, 97), options=None)
+# two arms first, 240 MW, and the other two when the ring of lasers is up: the mall makes the parts of all four in some four hours
+d, lay = district("nuclear", box=(410, 36, 490, 97), options=None, later={"nuclear2": ["east/", "west/"]})

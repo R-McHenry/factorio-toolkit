@@ -30,14 +30,14 @@ stores = Buffer<entity=passive-provider-chest> @(88, 159)
 port_ = Port @(73, 150)
 
 # parts off the bus
-fe = OntoFour<item=iron-plate, limit=100, hand=$hand, belt=$belt> @(87, 147, rot 1)
-gc1 = OntoLine<item=electronic-circuit, limit=60, hand=$hand> @(87, 152, rot 1)
-gc2 = OntoLine<item=electronic-circuit, limit=60, hand=$hand> @(87, 153, rot 1)
-cu1 = OntoLine<item=copper-plate, limit=40, hand=$hand> @(84, 154, rot 2)
-br = OntoLine<item=stone-brick, limit=40, hand=$hand> @(86, 154, rot 2)
-st = OntoLine<item=steel-plate, limit=60, hand=$hand> @(82, 154, rot 2)
-so = OntoLine<item=stone, limit=30, hand=$hand> @(80, 154, rot 2)
-rc = OntoAsk<item=advanced-circuit, limit=45, count=50, hand=$hand> @(85, 150, rot 3)      # robots bring it: a few roboports
+fe = OntoFour<item=iron-plate, limit=80, hand=$hand, belt=$belt> @(87, 147, rot 1)
+gc1 = OntoLine<item=electronic-circuit, limit=50, hand=$hand> @(87, 152, rot 1)
+gc2 = OntoLine<item=electronic-circuit, limit=50, hand=$hand> @(87, 153, rot 1)
+cu1 = OntoLine<item=copper-plate, limit=35, hand=$hand> @(84, 154, rot 2)
+br = OntoLine<item=stone-brick, limit=25, hand=$hand> @(86, 154, rot 2)
+st = OntoLine<item=steel-plate, limit=45, hand=$hand> @(82, 154, rot 2)
+so = OntoLine<item=stone, limit=15, hand=$hand> @(80, 154, rot 2)
+rc = OntoAsk<item=advanced-circuit, limit=25, count=50, hand=$hand> @(85, 150, rot 3)      # robots bring it: a few roboports
 
 # parts made inside the loop
 i1 = Inner<recipe=iron-gear-wheel, limit=60, m=$m, hand=$hand> @(49, 150)

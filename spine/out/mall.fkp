@@ -312,21 +312,21 @@ e +stands/p94_144 small-electric-pole 94,144
 e +stands/p94_151 small-electric-pole 94,151
 e =counts/p1 small-electric-pole 71,152
 e br/b/b transport-belt 86,155
-e br/l/h inserter 86,154 S circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"stone-brick","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"stone-brick","quality":"normal"}]' use_filters=true
+e br/l/h inserter 86,154 S circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"stone-brick","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"stone-brick","quality":"normal"}]' use_filters=true
 e cu1/b/b transport-belt 84,155
-e cu1/l/h inserter 84,154 S circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"copper-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
+e cu1/l/h inserter 84,154 S circuit_condition='{"comparator":"<","constant":35,"first_signal":{"name":"copper-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
 e fe/b/1 transport-belt 88,147
 e fe/b/3 transport-belt 88,148
 e fe/b/5 transport-belt 88,149
 e fe/b/7 transport-belt 88,150
-e fe/b/h1 inserter 87,147 E circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e fe/b/h2 inserter 87,148 E circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e fe/b/h3 inserter 87,149 E circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e fe/b/h4 inserter 87,150 E circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e fe/b/h1 inserter 87,147 E circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e fe/b/h2 inserter 87,148 E circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e fe/b/h3 inserter 87,149 E circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e fe/b/h4 inserter 87,150 E circuit_condition='{"comparator":"<","constant":80,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e gc1/b/b transport-belt 88,152 W
-e gc1/l/h inserter 87,152 E circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"electronic-circuit","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e gc1/l/h inserter 87,152 E circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"electronic-circuit","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
 e gc2/b/b transport-belt 88,153 W
-e gc2/l/h inserter 87,153 E circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"electronic-circuit","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
+e gc2/l/h inserter 87,153 E circuit_condition='{"comparator":"<","constant":50,"first_signal":{"name":"electronic-circuit","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"}]' use_filters=true
 e i1/a/m/m assembling-machine-1 49,150 recipe=iron-gear-wheel
 e i1/l/in1 inserter 48,148
 e i1/l/in2 inserter 50,148
@@ -510,7 +510,7 @@ e outn/h/h fast-inserter 87,141 W
 e outs/h/h fast-inserter 87,159 W
 e port_/p/m roboport 73,150
 e rc/c/m/m requester-chest 84,150 W request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
-e rc/l/h inserter 85,150 W circuit_condition='{"comparator":"<","constant":45,"first_signal":{"name":"advanced-circuit","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"advanced-circuit","quality":"normal"}]' use_filters=true
+e rc/l/h inserter 85,150 W circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"advanced-circuit","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"advanced-circuit","quality":"normal"}]' use_filters=true
 e read/r/b transport-belt 86,149 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
 e s1/a/m/m assembling-machine-1 48,156 S recipe=assembling-machine-2
 e s1/l/in1 inserter 49,154
@@ -637,9 +637,9 @@ e shelfs/l/38 transport-belt 84,159 E
 e shelfs/l/39 transport-belt 85,159 E
 e shelfs/l/40 transport-belt 86,159 E
 e so/b/b transport-belt 80,155
-e so/l/h inserter 80,154 S circuit_condition='{"comparator":"<","constant":30,"first_signal":{"name":"stone","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"}]' use_filters=true
+e so/l/h inserter 80,154 S circuit_condition='{"comparator":"<","constant":15,"first_signal":{"name":"stone","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"}]' use_filters=true
 e st/b/b transport-belt 82,155
-e st/l/h inserter 82,154 S circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"steel-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
+e st/l/h inserter 82,154 S circuit_condition='{"comparator":"<","constant":45,"first_signal":{"name":"steel-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' use_filters=true
 e storen/m/m passive-provider-chest 88,141
 e stores/m/m passive-provider-chest 88,159
 e ~brick/b0 transport-belt 92,153 W net=brick
