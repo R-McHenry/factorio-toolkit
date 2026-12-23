@@ -1,6 +1,7 @@
 fkp 3 kw_pitlift
 inst supply module origin 11,67 rot 0 box -2,-4,11,0
 inst supply/line literal origin 11,67 rot 0
+net supply/split
 e supply/line/1 inserter 11,67 S filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
 e supply/line/2 small-electric-pole 9,67
 e supply/line/3 transport-belt 11,66

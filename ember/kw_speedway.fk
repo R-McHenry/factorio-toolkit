@@ -1,8 +1,10 @@
-# Second set of hands around the original paired presses.
+# The two loose hands connect to the starter machines in kw_beltshop.fk.
 module Speedway box (0,0) (7,3) {
   hands = Literal<file="kw_speedway.ent"> @(0,0)
   port plate: in iron-plate @(0,3,s)
-  port gears: in iron-gear-wheel @(2,2,w)
-  port belts: out transport-belt @cells (7,0)
+  port gears: in iron-gear-wheel @cells (2,2)
+  port output: in transport-belt @cells (6,0)
+  port stock: out transport-belt @cells (7,0)
+  net belts: output rate=0.6/s -> stock rate=0.6/s
 }
 starter = Speedway @(13,64)

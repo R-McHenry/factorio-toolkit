@@ -89,6 +89,26 @@ def check(file, cat, stamp, base):
     print(file, 'native plan, two belt replacements, complete footprint, power and both outputs checked.')
 
 
+def toolfeed(stamp):
+    from fk.api import judge
+    from kw_firstshift import signatures
+    from kw_nets_test import compiled, interrupt
+
+    d,t,l=compiled('toolfeed')
+    assert signatures(l)==signatures(stamp)+signatures(read_layout('kw_techfeed_core.fkp'))
+    interrupt(d,t,l,[(31,28),(30,28),(29,27),(28,27),(28,29),(29,29),
+                     (28,30),(29,52),(36,50),(38,28)])
+    # Two of three cable arms suffice. A single working arm falls short.
+    arms={l.xy(e):k for k,e in l.entities.items()}
+    for y in (24,25,26):
+        keep=[arms[30,i] for i in (24,25,26) if i!=y]
+        assert judge(d,l.with_entities(remove=[arms[30,y]]),t).verdict.complete
+        assert not judge(d,l.with_entities(remove=keep),t).verdict.complete
+    for plan in ('kilnway-open.plan','kilnway.plan'):
+        assert 'at 90m\n  primeCore: paste kw_techfeed_core.fkp' in Path(plan).read_text()
+    print('FK verified both orders, ten cuts, and the spare cable arm.')
+
+
 def readings(name):
     file = Path('../.game/ember/plays') / ('kw_'+name+'.jsonl')
     if not file.exists():
@@ -111,6 +131,7 @@ def readings(name):
 if __name__ == '__main__':
     cat = Catalog.load()
     stamp = compile_site(cat,False,NAME)
+    toolfeed(stamp)
     base = read_reading('history90_layout.json').layout
     print('New stamp',dict(Counter(e.name for e in stamp.entities.values())))
     for file in ('kilnway-open.plan','kilnway.plan'):

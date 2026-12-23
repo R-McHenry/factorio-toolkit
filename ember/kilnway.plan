@@ -4859,9 +4859,9 @@ on siegeCoal repeat 120s when time >= 118m and built gray and research military-
   pitGuard: paste kw_pitguard.fkp @0,0 ghosts
 ]
 
-# Give the filter arms and the iron tunnel an early place in the build.
+# Send the copper filter and its receiving belt with the first orders.
 [
-  at 92m05s
+  at 90m
   primeCore: paste kw_techfeed_core.fkp @0,0 ghosts strict
 ]
 # Split the live drill feed before the gear and board shop. Jump across

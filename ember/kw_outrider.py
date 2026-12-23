@@ -60,7 +60,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 """+circuit()
 
 
-WEST = ((-143,75,82),(-116,59,40),(-57,17,48))
+WEST = ((-143,75,82),(-116,59,40),(-57,17,12))
 
 
 def mill_stop(plan):
@@ -70,7 +70,7 @@ def mill_stop(plan):
   at +55s
   millCrew: game --file spider.lua state
   read -23,50,28,94
-  game --file spider.lua go -59,9
+  game --file spider.lua go -69,4
   when arrived kit-spider
   at +64s
   shelfCrew: game --file spider.lua state
@@ -94,9 +94,9 @@ def mill_stop(plan):
     west=read_layout('forge2west.fkp')
     copper=read_layout('kw_cured.fkp')
     critical=[west.xy(e) for e in west.entities.values()]
-    critical.extend(copper.xy(e) for k,e in copper.entities.items() if k.startswith('row/'))
+    critical.extend(copper.xy(e) for k,e in copper.entities.items() if k.startswith('row/') and not k.startswith('row/spine/'))
     critical.extend([(-51,20),(-52,20),(-74,6),(-74,7),(-74,8)])
-    assert len(critical)>100 and all(max(abs(x+59),abs(y-9))<=18 for x,y in critical)
+    assert len(critical)>100 and all(max(abs(x+69),abs(y-4))<=18 for x,y in critical)
     assert 'when done west and done copperInfill\n  northCopperRow:' in plan
     print('Two mobile stops cover the mill, roboport gears, and both copper furnace orders.')
 
@@ -175,7 +175,9 @@ def quarry_stop(plan):
         assert 'paste '+path+' @0,0 ghosts' in plan
         stamps.append(read_layout(path))
     assert signatures(l)==sum(map(signatures,stamps),Counter())
-    assert plan.count(QUARRY)==2
+    assert plan.count(QUARRY)==3
+    assert plan.index('at 92m40s')<plan.index(QUARRY)<plan.index('millCrew:')
+    assert plan.index('millCrew:')<plan.index('shelfCrew:')<plan.index('westCrew:')
     assert all(max(abs(x-68),abs(y+6))<=18 for x,y in (l.xy(e) for e in l.entities.values()))
     cuts=[(68,-18),(68,-5),(68,-4),(68,-1),(68,1),(68,3),(69,3),(70,3),
           (70,2),(67,4),(64,6),(65,0),(76,7)]

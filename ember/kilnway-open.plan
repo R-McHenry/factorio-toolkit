@@ -19,15 +19,20 @@ from steady50_ninety
   carry construction-robot 16 in @14,4 --name spidertron --inventory spider_trunk
   at 92m40s
   game --file spider.lua state
-  # Keep the same cargo aboard from the mill through the mine stops.
-  # The ore pickups and both furnace rows fit under one mobile network.
-  # Visit the port gears and both copper stacks before the western pit.
+  # The first load already contains five drills. Cover the stone face
+  # and its common line before spending the remaining belts at the mill.
+  game --file spider.lua go 68,-6
+  when arrived kit-spider
+  at +52s
+  game --file spider.lua state
+  read 58,-24,82,12
+  # The next two stops serve the port press and the western furnace belt.
   game --file spider.lua go -3,68
   when arrived kit-spider
   at +55s
   millCrew: game --file spider.lua state
   read -23,50,28,94
-  game --file spider.lua go -59,9
+  game --file spider.lua go -69,4
   when arrived kit-spider
   at +64s
   shelfCrew: game --file spider.lua state
@@ -43,7 +48,7 @@ from steady50_ninety
   game --file spider.lua go -57,17
   when arrived kit-spider
   copperCrew: game --file spider.lua state
-  at +48s
+  at +12s
   game --file spider.lua state
   read -162,46,-73,92
   game --file spider.lua go 165,-3 282,-53
@@ -4575,9 +4580,9 @@ on siegeCoal repeat 90s when made grenade >= 1 and built gray and research milit
   pitGuard: paste kw_pitguard.fkp @0,0 ghosts
 ]
 
-# Give the filter arms and the iron tunnel an early place in the build.
+# Send the copper filter and its receiving belt with the first orders.
 [
-  at 92m05s
+  at 90m
   primeCore: paste kw_techfeed_core.fkp @0,0 ghosts strict
 ]
 # Split the live drill feed before the gear and board shop. Jump across

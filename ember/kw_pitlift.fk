@@ -1,7 +1,9 @@
+# The drill tap has both an outlet to the tunnel and a bridge over the bin.
 module DrillPriority box (-2,-4) (11,0) {
   line = Literal<file="kw_pitlift.ent"> @(0,0)
   port iron: in iron-plate @(0,0,s)
   port toMine: out iron-plate @(11,-4,e)
   port toTunnel: out iron-plate @(3,-4,n)
+  net split: iron rate=0.6/s -> toMine rate=0.3/s, toTunnel rate=0.3/s
 }
 supply = DrillPriority @(11,67)

@@ -15,7 +15,7 @@ import re
 from fk.api import asks, elaborate, force, judge, standing_layout
 from kw_census import events
 
-DEFAULT=('copperyard','portworks','stoneworks','pressline','armshop','doublehand','firstshift_iron','foundryarms_iron','sprint_north','twintap_run',
+DEFAULT=('toolfeed','copperyard','portworks','stoneworks','pressline','armshop','doublehand','firstshift_iron','foundryarms_iron','sprint_north','twintap_run',
          'mineunlock_direct','mineunlock_arms','mineunlock_supply',
          'pit_south','pit_north','scholar_steel','researchdrive','motorsupply',
          'blueboost','armfeed','amspur','westtunnel')
