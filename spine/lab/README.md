@@ -26,5 +26,7 @@ goes into the run but what it taught. The first line of each file says what it d
 - `walls.lua SURFACE`: every stand of lasers and guns in squares of forty, their ghosts, the empty and the dark ones, and the enemies beside them.
 - `unmade.py`: what the layouts want that no machine on Nauvis makes.
 
-`live/`: what watches a game while it plays, copied from the temporary folder it grew in (they still name it as `$TMP`): `go.sh`/`again.sh` start and restart the run from a copy of this folder,
+`live/`: what watches a game while it plays, copied from the temporary folder it grew in (they still name it as `$TMP`): `again.sh` restarts the run with this folder as it is,
 `ci.sh` commits, `watch.py HOUR` ends on trouble, `line.py HOUR` prints rates, the `.lua` files print one part of a planet each. `equip.lua`, `fill.lua` and `gone.py` build free: benches only.
+Since 13.3 h of the run and 159 h of the bench both games play on another machine: `python zfk.py` (in `C:\Users\Admin\zybo\factorio-design\elitedesk`, with a note beside it) is `python -m fk` for them, and
+`zfk.py py lab/live/watch.py 17 0.5` runs one of these there.
