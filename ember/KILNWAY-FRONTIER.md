@@ -2,6 +2,42 @@
 
 [Interactive factory atlas](Kilnway-atlas.html) · [Continuous plan](kilnway-open.plan) · [Working method](KILNWAY.md) · [Eastern survey](kw_prospect.json) · [Production tests](KILNWAY-LAB.md) · [Flight arithmetic](FOUNDRY-SCOUT.md)
 
+## Field tests of the mill, quarry and uranium tools
+
+Each preview starts from `steady50_ninety`. [The plan](kilnway-open.plan) continues to 240 minutes. The shorter records below capture different revisions.
+
+### Construction and research at 2h05
+
+In `kw_pressure125`, FK accepted 5,854 of 5,854 new sites and confirmed 3,654 by 125 minutes. The record had no paste or wire findings. At 124m50s, all 54 sites in the western inserter shop and all 15 in the two military transfer orders stood. Their nine and eight nets passed FK’s route check. At 125 minutes the lab was 49% through explosives. The factory had produced no bricks or military science packs since 90m.
+
+| Measure | Earlier `kw_orefront145` at 125m | `kw_pressure125` at 125m |
+|---|---:|---:|
+| Standing structures | 6,610 | 6,353 |
+| Roboports | 12 | 10 |
+| Ordinary inserters made since 90m | 426 | 878 |
+| Underground belts made | 6 | 60 |
+| Copper plates made | 7,072 | 4,817 |
+| Advanced circuits made | 512 | 363 |
+| Red / green / blue packs made | 432 / 138 / 46 | 200 / 124 / 84 |
+
+### What the spider can finish
+
+The [mill wrapper](kw_pressline.fk) checks ten nets across the existing mixed ore belt and the lower smelters. At 124m50s in `kw_pressure125`, belts at (1,76), (4,63), (5,63) and (7,63) were still ghosts. All six lower furnaces had coal and lacked ore at 111m55s. The plan now retains the five original belts at y = 63. The spider stops at (9,76) for 55 seconds on its way to the western mine.
+
+In `kw_fullfeed96`, all four problem sites stood by 93m43s. At 95m55s the upper ore and coal nets passed and the mill had 45 of 54 pieces. The lower row still needed four belts, three furnaces and two long arms. The six-minute preview reached 3,370 structures and accepted all 2,318 new sites. The factory made 2,424 iron plates, 384 belts, 200 ordinary inserters, 31 long arms and 90 advanced circuits during those minutes. The plan ends rapid arm pickups at minute 96. Only 16 of 287 attempts found anything to collect in the first 28 minutes of the longer record.
+
+The [quarry wrapper](kw_stoneworks.fk) checks the stone, coal and brick paths across six build orders. At 124m50s in the longer record, 88 of 105 sites stood. Eleven belts, two underground belts, three drills and a chest were missing. Four kilns had fuel and no stone. Both loaded eastbound trips now stop at (68,−6) before heading to the distant iron mine. [The route check](kw_outrider.py) verifies that all 105 sites are in range with three tiles of parking tolerance. This stop was added after the previews. Check the stone delivery at (68,3), first fired bricks and the return to (66,0) on the next field survey.
+
+### Six centrifuges before the large mall
+
+[The local shop](kw_die.fk) has six FK nets. The router chooses all five hands. The shop borrows three existing belt tiles and connects to the starter water pipe. Fifteen new sites provide the gear maker, mixer, concrete buffer, output chest and press. Concrete research opens the shop. Mining uranium unlocks the press recipe. The plan orders up to six batches and leaves the main mall available for later production.
+
+In the supplied game test the mixer ran for three minutes before the press received its recipe. The inputs were water, iron plates at the branch entrance, 60 iron ore, 300 stone bricks, 300 steel and 600 red circuits. The shop made 600 concrete and 626 gears. Six centrifuges reached the chest by minute 21 and 1,435 plates reached the downstream circuit outlet. The test supplies the branch directly. Field production depends on the upstream furnaces, research and deliveries.
+
+The [crossing module](kw_hotline.fk) replaces four long arms and their eight belt endpoints once the line stands, 20 steel furnaces have been made and eight underground belts are spare. FK judges [the entire supply](kw_hotline_path.fk) at 1.297 plates/s before replacement and 2.5 plates/s afterward. This is transport capacity. The quarry, copper drills and red circuit iron feed retain their own named nets across separate construction orders.
+
+Run `python -B kw_outrider.py`, `python -B kw_redstock.py`, `python -B kw_hotline.py` and `python -B kw_die.py --lab`. Compare `python -B kw_netwatch.py kw_pressure125 stoneworks pressline armshop mineunlock_direct mineunlock_arms` with `python -B kw_netwatch.py kw_fullfeed96 pressline`. A passing route means that the matching sites stand and FK can connect them. Inspect machine contents and actual production to check utilization.
+
 ## District deployment from 1h30
 
 The [operating plan](kilnway-open.plan) gives the construction supply chain the first orders. The [district compiler](kw_districts.py) groups 178 FK modules by what they supply. A western iron and steel works runs alongside the starter and its own eight-pair steel mill. Two recovery paths keep work going. The starter keeps making inserters until the western press and circuit supply are complete. The first recovered port connects the red-circuit bin at (35,−19) to supply the three port presses. The first three new ports cover western iron, the inserter workshop and the common steel and belt bin. The fourth opens the workshop at (127,88). The next three extend the network along the ore line at (148,40), (198,3) and (248,−23).

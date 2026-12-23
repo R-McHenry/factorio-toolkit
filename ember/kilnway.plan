@@ -386,15 +386,13 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   # Use the bottom two green assemblers as soon as the first belt stock exists.
   # Reclaim idle stores for outputs before the expansion starts consuming bins.
   at 92m35s
-  # A 5-tile plug of coal was choking the last two iron furnaces.
-  decon 3,63,7,63
+  # Keep the original ore and coal lanes intact through the four upper furnaces.
   decon 2,8,2,8
   decon -14,-18,-14,-18
   disconnectSplitters: decon 24,53,26,53
   disconnectLabs: decon 24,56,24,56
   decon 25,56,26,56
   at 93m
-  sortOre: paste kw_sortore.fkp @0,0 ghosts strict
   when built disconnectSplitters and built disconnectLabs
   splitRecipe: recipe @22,53 assembling-machine-1 splitter
   tunnelRecipe: recipe @22,56 assembling-machine-1 underground-belt

@@ -20,6 +20,13 @@ from steady50_ninety
   at 92m40s
   game --file spider.lua state
   # Complete one ore path before using spare parts on the copper pads.
+  # The ore pickups and both furnace rows fit under one mobile network.
+  # Close the lower plate line on the first trip west.
+  game --file spider.lua go 9,76
+  when arrived kit-spider
+  at +55s
+  millCrew: game --file spider.lua state
+  read -19,59,28,94
   game --file spider.lua go -143,75
   when arrived kit-spider
   when done westDig
@@ -57,6 +64,11 @@ from steady50_ninety
   game --file kw_dock.lua reload
   at +166s
   game --file spider.lua state
+  game --file spider.lua go 68,-6
+  when arrived kit-spider
+  at +52s
+  game --file spider.lua state
+  read 58,-24,82,12
   game --file spider.lua go 165,-3 283,-53
   when arrived kit-spider
   at +38s
@@ -95,6 +107,11 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   game --file kw_dock.lua shuttle
   at +180s
   game --file spider.lua state
+  game --file spider.lua go 68,-6
+  when arrived kit-spider
+  at +52s
+  game --file spider.lua state
+  read 58,-24,82,12
   game --file spider.lua go 165,-3 283,-53
   when arrived kit-spider
   at +38s
@@ -806,7 +823,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 ]
 [
   at 95m55s
-  read -50,-26,58,66
+  read -50,-26,58,94
   at 96m40s
   game --file spider.lua state
   read 75,-90,446,200
@@ -1272,14 +1289,12 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   tunnelRecipe: recipe @22,56 assembling-machine-1 underground-belt
   carry iron-plate 100 in @22,56
   carry transport-belt 35 in @22,56
-  # Clear the splitter output and restore iron to the bottom furnaces.
+  # Clear the splitter output.
   at 92m35s
-  # A 5-tile plug of coal was choking the last two iron furnaces.
-  decon 3,63,7,63
+  # Keep the original ore and coal lanes intact through the four upper furnaces.
   disconnectSplitters: decon 24,53,26,53
   decon 25,56,26,56
   at 93m
-  sortOre: paste kw_sortore.fkp @0,0 ghosts strict
   when built disconnectSplitters
   splitRecipe: recipe @22,53 assembling-machine-1 splitter
   carry iron-plate 40 in @22,53
@@ -4465,7 +4480,7 @@ on campusRed repeat 120s when built campusHaulers and robots logistic < 500 and 
 on hivePressIron repeat 120s when time >= 104m and time < 115m and done hatchery and finished @-51,10 < 48 and free iron-plate >= 40 do carry iron-plate 32 in @-51,10 --slot 0
 # The belt can fill before its final pickup is built. Collect the
 # output directly while the smelters and workshops need arms.
-on dispatchArms repeat 5s when done foundryArms and finished @-8,46 >= 3 and ghosts inserter >= 20 and have inserter < 6 do carry inserter 4 out @-8,46
+on dispatchArms repeat 5s when time < 96m and done foundryArms and finished @-8,46 >= 3 and ghosts inserter >= 20 and have inserter < 6 do carry inserter 4 out @-8,46
 # Keep gears at the drill's west input. Cross the plate belt by long arm
 # and feed new circuits to its middle input. The existing filtered arm
 # at (30,29) exports all surplus into the shared storage chest.

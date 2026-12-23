@@ -1,6 +1,12 @@
 module RedStockOre box (-6,-6) (5,12) {
   mine = Literal<file="kw_redstock_ore.ent"> @(0,0)
+  port drillA: out copper-ore @cells (0,0)
+  port drillB: out copper-ore @cells (4,0)
+  port drillC: out copper-ore @cells (0,-3)
+  port drillD: out copper-ore @cells (4,10)
   port west: out copper-ore @(-6,-5,w)
   port south: out copper-ore @(2,12,s)
+  net top: drillA, drillB, drillC -> west
+  net lower: drillD -> south
 }
 ore = RedStockOre @(-52,25)

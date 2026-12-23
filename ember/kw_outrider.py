@@ -29,8 +29,15 @@ ROUTE = ((283,-53,38),(269,-25,21),(249,-41,48),(246,-10,48),(213,-9,46),
          (180,8,46),(147,9,46),(114,9,46),(92,14,46))
 
 
+QUARRY="""  game --file spider.lua go 68,-6
+  when arrived kit-spider
+  at +52s
+  game --file spider.lua state
+  read 58,-24,82,12"""
+
+
 def circuit(dock=False):
-    lines=[]
+    lines=QUARRY.splitlines()
     for i,(x,y,seconds) in enumerate(ROUTE):
         via='' if i else '165,-3 '
         lines.extend([f'  game --file spider.lua go {via}{x},{y}',
@@ -56,8 +63,49 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 WEST = ((-143,75,82),(-116,59,40),(-57,17,48))
 
 
+def mill_stop(plan):
+    """Bring the starter rows up on the way to the western dig."""
+    assert """  game --file spider.lua go 9,76
+  when arrived kit-spider
+  at +55s
+  millCrew: game --file spider.lua state
+  read -19,59,28,94
+  game --file spider.lua go -143,75""" in plan
+    for stem in ('kw_beltmill','kw_sortore'):
+        if stem=='kw_beltmill':
+            assert f'paste {stem}.fkp @0,0 ghosts strict' in plan
+        else:
+            assert 'decon 3,63,7,63' not in plan and 'paste kw_sortore.fkp' not in plan
+        stamp=read_layout(stem+'.fkp')
+        # Each personal port has 21.213 tiles of reach. Keep three
+        # tiles in reserve for the difference between target and stop.
+        assert all(max(abs(x-9),abs(y-76))<=18 for x,y in
+                   (stamp.xy(e) for e in stamp.entities.values()))
+    print('The opening spider stop reaches both ore feeds and all six lower furnaces.')
+
+
+def pressline():
+    from fk.api import force, judge
+    from kw_firstshift import signatures
+    from kw_nets_test import compiled, interrupt
+    force(research='none')
+    d,t,l=compiled('pressline')
+    stamps=[read_layout('kw_'+n+'.fkp') for n in ('beltmill','sortore')]
+    from fk.api import read_reading
+    original=read_reading('history90_layout.json').layout
+    assert not signatures(stamps[1])-signatures(original)
+    assert signatures(l)==sum(map(signatures,stamps),Counter())
+    assert len(d.nets)==10
+    # The 111m55s survey had four outstanding belts. Each gap in
+    # isolation must be detected, as must a missing furnace output.
+    interrupt(d,t,l,[(1,76),(4,63),(5,63),(7,63),(0,70)]+[(x,70) for x in range(2,13,2)])
+    assert judge(d,l,t).of('press/lowerOre').got>=1.5
+    print('Starter belts and mill agree with the ten-net FK design. All eleven cuts detected.')
+
+
 def west_stops(plan):
     """Finish the lower ore line before stopping for western copper."""
+    mill_stop(plan)
     lines=[]
     for i,(x,y,t) in enumerate(WEST):
         lines.extend([f'  game --file spider.lua go {x},{y}', '  when arrived kit-spider'])
@@ -97,9 +145,33 @@ def stops(plan):
     return [(x,y) for x,y,t in ROUTE]
 
 
+def quarry_stop(plan):
+    from fk.api import force
+    from kw_firstshift import signatures
+    from kw_nets_test import compiled, interrupt
+    force(research='none')
+    d,t,l=compiled('stoneworks')
+    stems=('nearstone','firebox_brick','pitstart','quarry_line','quarry_fire','stonepress')
+    stamps=[]
+    for stem in stems:
+        path='kw_'+stem+'.fkp'
+        assert 'paste '+path+' @0,0 ghosts' in plan
+        stamps.append(read_layout(path))
+    assert signatures(l)==sum(map(signatures,stamps),Counter())
+    assert plan.count(QUARRY)==2
+    assert all(max(abs(x-68),abs(y+6))<=18 for x,y in (l.xy(e) for e in l.entities.values()))
+    cuts=[(68,-18),(68,-5),(68,-4),(68,-1),(68,1),(68,3),(69,3),(70,3),
+          (70,2),(67,4),(64,6),(65,0),(76,7)]
+    interrupt(d,t,l,cuts)
+    assert len(d.nets)==3
+    print(len(l.entities),'quarry sites in reach. Stone, coal, and brick nets checked.')
+
+
 def audit():
     plan=Path('kilnway-open.plan').read_text()
     west_stops(plan)
+    pressline()
+    quarry_stop(plan)
     goals=manifest()
     path=stops(plan)
     def gap(x,y):
