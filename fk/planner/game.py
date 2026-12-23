@@ -38,12 +38,14 @@ from ..game import server as srv
 from ..game.game import Game
 from ..game.server import Server, alive as _alive, default_factorio
 from ..report import Misuse
+from . import rest
 
 __all__ = ["PlannerGame", "start", "attach", "running", "default_factorio", "MAX_SPEED",
            "read_world", "kickoff_map_gen", "run_kit", "remake", "KIT_LUA", "KIT_MAP_GEN",
            "KIT_PLAYER_MAP", "NO_PLAYER"]
 
-#: the planner's speed when it starts: as fast as the machine allows
+#: the speed the planner's ticks run at unless ``speed`` sets another: as fast as the machine
+#: allows. With nothing moving its time the game is at ``rest.REST_SPEED``
 MAX_SPEED = 1000
 BOOT_S = 90
 #: how long a save may take
@@ -92,6 +94,8 @@ class PlannerGame(Game):
         self.server = Server(self.root, name="fk planner", description="the run's own map, planned",
                              exe=exe, own_mods=os.path.join(folder, "mods"))
         self.save_name = "start"
+        self._pace = None           # the speed ticks run at, once it is read or set (``pace``)
+        self._awake = False         # whether this handle has moved the planner's time (``wake``)
 
     @property
     def proc(self):
@@ -141,22 +145,45 @@ class PlannerGame(Game):
 
     def _boot(self, name: str, scenario: str | None = None, boot_s: float = BOOT_S):
         """The server from save state ``name`` (or, with ``scenario``, from that scenario of
-        ``write/scenarios``), paused, at full speed."""
+        ``write/scenarios``), paused: at rest, or fast where this process moves its time
+        already (``wake``)."""
         if not self.exe or not os.path.exists(self.exe):
             raise Misuse(f"no Factorio at {self.exe!r}: give factorio= or set FK_FACTORIO")
         if not scenario and not os.path.exists(self.save_path(name)):
             raise Misuse(f"no save state {name} in {self.saves_dir}")
         self.server.exe = self.exe
+        speed = (f"game.speed = {self.pace:g} {rest.MOVER} = {os.getpid()}" if self._awake
+                 else f"game.speed = {rest.REST_SPEED}")
         try:
             self.rcon = self.server.start(
                 save=None if scenario else self.save_path(name), scenario=scenario,
-                boot_s=boot_s, probe="game.tick_paused = true game.speed = "
-                f"{MAX_SPEED} rcon.print(game.tick)")
+                boot_s=boot_s, probe=f"game.tick_paused = true {speed} rcon.print(game.tick)")
         except srv.ServerError as exc:
             raise link.LinkError(str(exc)) from None
         self.save_name = name
 
     # -- time control (K11) ------------------------------------------------------------------
+
+    @property
+    def pace(self) -> float:
+        """The speed this planner's ticks run at: ``MAX_SPEED``, or what ``speed`` set
+        (``state.json`` keeps it for the processes after this one)."""
+        if self._pace is None:
+            self._pace = float((self._state() or {}).get("pace") or MAX_SPEED)
+        return self._pace
+
+    def wake(self) -> float:
+        """Have the planner fast from now until this process is gone (``fk.planner.rest``);
+        returns the speed its ticks run at. ``run_to`` does it; a play does it before its first
+        reads, which come before any run of time."""
+        if not self._awake:
+            if self._state() is not None:
+                rest.mind(self.root)
+            self._awake = True
+        me = os.getpid()
+        return float(self.lua(f"if {rest.MOVER} ~= {me} then {rest.MOVER} = {me} "
+                              f"game.speed = {self.pace:g} end rcon.print(game.speed)").strip()
+                     or 1)
 
     def run_to(self, tick: int, wait_s: float | None = None):
         """Move time on to ``tick`` and stop."""
@@ -166,7 +193,7 @@ class PlannerGame(Game):
             raise Misuse(f"tick {tick} is past: the game is at {now}")
         if n == 0:
             return now
-        speed = float(self.lua("rcon.print(game.speed)").strip() or 1)
+        speed = self.wake()
         budget = wait_s if wait_s is not None else max(30.0, n / 60.0 / max(speed, 0.01) * 3 + 30)
         self.lua(f"game.tick_paused = true game.ticks_to_run = {n} rcon.print('ok')")
         began = time.monotonic()
@@ -186,11 +213,15 @@ class PlannerGame(Game):
                             "rcon.print(game.tick)").strip())
 
     def speed(self, factor: float):
-        """Ticks run ``factor`` times as fast (1 is real time)."""
+        """Ticks run ``factor`` times as fast (1 is real time), from now on: in this process, in
+        one that is moving the planner's time, and in those after it."""
         factor = float(factor)
         if not 0.01 <= factor <= MAX_SPEED:
             raise Misuse(f"speed {factor}: from 0.01 to {MAX_SPEED} (1 is real time)")
-        return self.lua(f"game.speed = {factor} rcon.print(game.speed)").strip()
+        self._pace = factor
+        self._note(pace=factor)
+        return self.lua(f"if {rest.MOVER} then game.speed = {factor} end "
+                        f"rcon.print({factor})").strip()
 
     # -- save states (K12) ---------------------------------------------------------------------
 
@@ -239,25 +270,21 @@ class PlannerGame(Game):
         return int(tick)
 
     def load(self, name: str):
-        """Load save state ``name``: the server is restarted from it, paused, at the speed it
-        had. Refused while a play of another process runs on this planner (K36)."""
+        """Load save state ``name``: the server is restarted from it, paused, its ticks to run
+        at the speed they had. Refused while a play of another process runs on this planner
+        (K36)."""
         from . import background, checkpoints
         background.refuse_load(self.folder, name)
         if not os.path.exists(self.save_path(name)):
             raise Misuse(f"no save state {name} (saves: {', '.join(self.saves()) or 'none'})")
-        speed = None
-        if self._state() is not None:
-            try:
-                speed = float(self.lua("rcon.print(game.speed)").strip())
-            except (OSError, ValueError, link.LinkError):
-                speed = None
+        pace = self.pace                            # read before the server's new state is written
         self.stop()
         self._boot(name)
         self._note_save(name)
+        if pace != MAX_SPEED:
+            self._note(pace=pace)
         self._restore_record(name)
         checkpoints.used(self.folder, name)         # K38
-        if speed and speed != 1:
-            self.speed(speed)
 
     def _restore_record(self, name: str):
         """The game folder's record (X17) as it was when save state ``name`` was saved."""
@@ -269,9 +296,13 @@ class PlannerGame(Game):
 
     def _note_save(self, name: str):
         """``state.json`` says which save state the running game came from."""
+        self._note(save=name)
+
+    def _note(self, **fields):
+        """Fields of ``state.json`` while the planner runs."""
         st = self.server.state or self._state() or {}
         if st:
-            st = dict(st, save=name)
+            st = dict(st, **fields)
             self.server.state = st
             with open(self.server.state_path, "w", encoding="utf-8") as f:
                 json.dump(st, f)

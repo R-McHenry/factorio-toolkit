@@ -5678,3 +5678,28 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
   and 203 give the same verdict with the same pieces. The other two are the lab designs, short
   before and complete now, with 27 more pieces each.
 - The version is 0.4.2, so that `fk compile` judges and routes saved steps again.
+
+## The planner at rest (K11)
+
+- A paused headless game turns its loop at `game.speed`. The planner was left at 1000 from its
+  start to its stop, so one that nothing played on took 84-88% of a core; one abandoned at tick 25
+  took 28 hours of processor time in 35 hours. Measured on a fresh kickoff map, paused, with the
+  time of one answer over the link: 1000: 88%, 0.3 ms; 30: 78%, 0.6 ms; 8: 20%, 2 ms; 4: 7%, 4 ms;
+  1: 2-3%, 17 ms.
+- An answer waits for the loop, so a play between its runs of time needs the loop fast too, and
+  slowing at every pause would cost it. A single command (`fk look`, `read`, `chart`, `sim status`)
+  makes one call and takes as long at 1 as at 1000.
+- The first 30 minutes of `spine/spine.plan`, 6,500 to 7,000 calls, before and after in turn:
+  63.5, 69.0, 61.8 s and 75.6, 61.9, 61.0 s, the laptop busy with other games.
+- So the planner is at speed 1 from its start, fast from when a process first moves time
+  (`PlannerGame.wake`: a play's start, `run_to`), and at 1 again once that process is gone. The
+  process that sees it go is `fk.planner.rest.watch`, started apart like the planner itself: a
+  killed play cannot do it. It is a Python process of 20 MB for as long as the play's process
+  lives; `planner/rest.json` has its pid.
+- `fk_mover` in the game's Lua is the id of the process that moves time. The watch asks and sets in
+  one command, so a play that began since is not slowed. It is a plain global: in no save, gone
+  when the game restarts.
+- What `speed` set is `pace` in `state.json`, kept over loads and for later processes, as the
+  game's own speed kept it before. A `speed 1` is kept over a load now; it was lost.
+- A process that attached with an older fk and moves time after a newer one has finished on the
+  same planner would run at speed 1: it reads the game's speed and sets none.

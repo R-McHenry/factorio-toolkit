@@ -821,7 +821,9 @@ commands on the live game (K17).
   gives a new map. A start may be asked for with no player, and then says that it charts
   nothing.
 - **K11.** Time stands still in it except while a play moves it on. The same save with the same
-  actions gives the same game.
+  actions gives the same game. While nothing moves its time it takes next to nothing of the
+  machine; it is as fast as the machine allows, or as `speed` says, from a play's start until the
+  play's process is gone, a kill included.
 - **K12.** A save state is named, and can be saved, loaded and listed.
 - **K13.** Every write and read of part 18 works on the planner by the same calls. The planner
   adds only time control, save states and building that is free.

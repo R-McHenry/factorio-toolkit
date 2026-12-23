@@ -847,6 +847,7 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
                 f"{checkpoints.hours(checkpoints.lifetime())} ({size / 1e9:.2f} GB); one that "
                 "`fk sim checkpoints PLAN --keep TIME` names stays for "
                 f"{checkpoints.hours(checkpoints.LONGEST)}")
+    game.wake()                                 # K11: fast from its first reads
     if resumed is not None:
         game.load(resumed.save)
         say(f"play: resumed from checkpoint {resumed.save} at tick {resumed.tick}")
