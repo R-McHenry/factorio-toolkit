@@ -3,12 +3,16 @@ game's memory, and is what Lua gives.
 
 The offline tests hold ``fk.planner.glance`` with a stand-in for the memory. ``Live`` reads a real
 headless game both ways: skipped unless env ``FK_FACTORIO`` names the game's executable and
-``FK_LIVE=1`` (Windows, with the symbols shipped beside it); one server for the class, about 20 s.
+``FK_LIVE=1`` (on Windows with the symbols shipped beside it, on Linux a build that has a table);
+one server for the class, about 20 s. For a new Linux build this is the comparison to make.
 """
 import contextlib
 import dataclasses
+import json
 import os
 import shutil
+import struct
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -20,8 +24,8 @@ from fk.planner.plan import parse
 from tests._fake_planner import FakePlanner
 
 EXE = os.environ.get("FK_FACTORIO")
-LIVE = os.name == "nt" and os.environ.get("FK_LIVE") == "1" and bool(EXE) \
-    and os.path.exists(EXE or "")
+READS = os.name == "nt" or sys.platform.startswith("linux")
+LIVE = READS and os.environ.get("FK_LIVE") == "1" and bool(EXE) and os.path.exists(EXE or "")
 
 
 def flat(r) -> tuple:
@@ -76,7 +80,7 @@ class GlanceTest(unittest.TestCase):
         cond = C.parse_cond(text.split())[0]
         return C.holds(cond, pplay._look_of(g, p, glance.of(g)))[0]
 
-    @unittest.skipUnless(os.name == "nt", "a game's memory is read on Windows")
+    @unittest.skipUnless(READS, "a game's memory is read on Windows and Linux")
     def test_X23_a_look_reads_what_its_conditions_ask_and_makes_no_call_to_the_game(self):
         g, mem = self.game()
         self.assertTrue(self.holds(g, "made iron-plate >= 70 and used iron-ore >= 71"))
@@ -87,13 +91,13 @@ class GlanceTest(unittest.TestCase):
         self.assertFalse(self.holds(g, "alert no-research or alert lost >= 2"))
         self.assertEqual(g.sent, [])
 
-    @unittest.skipUnless(os.name == "nt", "a game's memory is read on Windows")
+    @unittest.skipUnless(READS, "a game's memory is read on Windows and Linux")
     def test_X23_K25_what_memory_does_not_hold_is_one_sample(self):
         g, _mem = self.game(alerts=lambda t: {"damaged": {"land-mine": 2}})
         self.assertTrue(self.holds(g, "alert damaged >= 2 and alert damaged land-mine >= 1"))
         self.assertEqual(len(g.samples), 1)
 
-    @unittest.skipUnless(os.name == "nt", "a game's memory is read on Windows")
+    @unittest.skipUnless(READS, "a game's memory is read on Windows and Linux")
     def test_X23_a_read_that_fails_is_a_sample_and_the_play_says_why(self):
         g, _mem = self.game(memory.Unreadable("no list at 0x10"), made=lambda t: {"iron-plate": 9})
         self.assertTrue(self.holds(g, "made iron-plate == 9"))
@@ -104,7 +108,7 @@ class GlanceTest(unittest.TestCase):
                    echo=said.append)
         self.assertEqual(len([x for x in said if "through Lua" in x and "no list at 0x10" in x]), 1)
 
-    @unittest.skipUnless(os.name == "nt", "a game's memory is read on Windows")
+    @unittest.skipUnless(READS, "a game's memory is read on Windows and Linux")
     def test_X23_figures_that_are_not_the_games_own_send_the_play_to_lua(self):
         g, _mem = self.game(made=lambda t: {"iron-plate": 9})
         said = []
@@ -130,6 +134,62 @@ class PartsTest(unittest.TestCase):
             "a": lay.entity("a", "lab", 0, 0, 0, (("items", "speed-module:2"),)),
             "b": lay.entity("b", "iron-chest", 5, 0, 0, ())})
         self.assertEqual(gread.for_compare(lay), {"live": {"lab"}})
+
+
+class LinuxTableTest(unittest.TestCase):
+    """What Linux adds: which build an executable is, and a table made elsewhere."""
+
+    @staticmethod
+    def elf(build: bytes) -> bytes:
+        note = struct.pack("<III", 4, len(build), 3) + b"GNU\0" + build
+        head = b"\x7fELF\2\1\1" + bytes(9) + struct.pack(
+            "<HHIQQQIHHHHHH", 3, 0x3E, 1, 0, 64, 0, 0, 64, 56, 1, 64, 0, 0)
+        return head + struct.pack("<IIQQQQQQ", 4, 4, 120, 120, 120, len(note), len(note), 4) + note
+
+    def unmapped(self, data: bytes) -> str:
+        with tempfile.TemporaryDirectory() as tmp:
+            exe = os.path.join(tmp, "factorio")
+            with open(exe, "wb") as f:
+                f.write(data)
+            with self.assertRaises(memory_map.Unmapped) as got:
+                memory_map.of(exe)
+        return str(got.exception)
+
+    def test_X23_a_linux_build_with_no_table_says_which_there_are(self):
+        why = self.unmapped(self.elf(bytes(range(20))))
+        self.assertIn("no table for the Linux build 000102030405", why)
+        self.assertIn("2.1.28", why)
+        self.assertIn("no build id", self.unmapped(self.elf(b"")[:120] + bytes(200)))
+
+    def test_X23_a_linux_table_short_of_a_name_is_none(self):
+        with open(memory_map.LINUX, encoding="utf-8") as f:
+            known = json.load(f)
+        build = known["2.1.28"]["builds"][0]
+        self.assertIn("Chunk.tiles", memory_map._linux_layout(build))
+        del known["2.1.28"]["table"]["Chunk.tiles"]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "t.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(known, f)
+            with mock.patch.object(memory_map, "LINUX", path), \
+                    self.assertRaisesRegex(memory_map.Unmapped, "has no Chunk.tiles"):
+                memory_map._linux_layout(build)
+
+    def test_X23_members_are_placed_by_the_linux_compilers_rules(self):
+        if os.name != "nt":
+            self.skipTest("the symbols are read on Windows")
+        from fk.game.itanium import _groups, _own, _put
+        sizes = {"u8": 1, "u32": 4, "ptr": 8, "str": 32}
+        rows = [(0, None, False, "ptr", "a"), (8, None, False, "u8", "b"),
+                (12, None, False, "u32", "c"), (12, None, False, "u8", "or_c"),
+                (16, None, False, "str", "d")]
+        lots = _groups(rows, sizes.get)
+        self.assertEqual([len(g) for g in lots], [1, 1, 2, 1])
+        # after a base that ends at 17, its last bytes used again
+        got = _put(lots, 17, sizes.get, lambda t: min(sizes[t], 8))
+        self.assertEqual(got, ({"a": 24, "b": 32, "c": 36, "or_c": 36, "d": 40}, 72, 8))
+        self.assertEqual(_own("Set<A::B,C>::Node"), "Node")
+        self.assertEqual(_own("Deque<A::B>"), "Deque<A::B>")
 
 
 @unittest.skipUnless(LIVE, "a real game: set FK_FACTORIO to factorio.exe and FK_LIVE=1")
@@ -238,6 +298,8 @@ rcon.print(n)""").strip())
         g.lua("""
 local s = game.surfaces.nauvis
 s.request_to_generate_chunks({0, 0}, 3) s.force_generate_chunk_requests()
+-- the map has a seed of its own each time: ore may stand where the test puts some
+for _, e in pairs(s.find_entities_filtered{type = 'resource', area = {{-31, 52}, {-30, 53}}}) do e.destroy() end
 s.create_entity{name = 'cliff', position = {33, 40}, cliff_orientation = 'west-to-south', force = 'neutral'}
 s.create_entity{name = 'biter-spawner', position = {50, 50}, force = 'enemy'}
 s.create_entity{name = 'big-rock', position = {-20, 50}}
@@ -290,6 +352,7 @@ s.create_entity{name = 'wooden-chest', position = {220.5, 230.5}, force = 'enemy
             with m.look():
                 self.game.run_to(self.game.tick() + 5)
 
+    @unittest.skipUnless(os.name == "nt", "on Linux the table comes with fk")
     def test_X23_a_build_with_no_symbols_has_no_table(self):
         with tempfile.TemporaryDirectory() as tmp:
             exe = os.path.join(tmp, "factorio.exe")

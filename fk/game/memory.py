@@ -24,6 +24,7 @@ from __future__ import annotations
 import contextlib
 import os
 import struct
+import sys
 
 from ..geom import boundary
 from . import link, memory_map
@@ -56,7 +57,8 @@ class Moved(Unreadable):
 
 
 class _Process:
-    """Another process's memory, read a page at a time and kept until ``clear``."""
+    """Another process's memory, read a page at a time and kept until ``clear``: on Windows; what
+    is otherwise on Linux is in ``fk.game.memory_linux``."""
 
     def __init__(self, pid: int):
         import ctypes
@@ -87,6 +89,10 @@ class _Process:
         if self.handle:
             self._k.CloseHandle(self.handle)
             self.handle = None
+
+    def build(self) -> str:
+        """The build of the game that runs."""
+        return memory_map.build_of(self.copy(self.base, _PAGE))
 
     def clear(self):
         self._pages.clear()
@@ -196,6 +202,40 @@ class _Process:
             node = self.u64(node + 0x10)
         return out
 
+    # -- what the compiler writes of a class ---------------------------------------------------
+
+    def classes(self, table: int, at) -> tuple:
+        """The names of the class whose virtual table is at ``table`` and of its bases, nearest
+        first."""
+        base = self.base
+
+        def name(rva):
+            b = self.read(base + rva + 16, 256)
+            return b[4:b.index(b"@@")].decode("ascii")          # .?AV<name>@@
+        _sig, _off, _cd, _type, chain = struct.unpack("<IIIii", self.read(self.u64(table - 8), 20))
+        count, bases = struct.unpack("<Ii", self.read(base + chain + 8, 8))
+        if not 0 < count < 200:
+            raise Unreadable(f"no class at {table:#x}")
+        return tuple(name(self.i32(base + self.i32(base + bases + 4 * i))) for i in range(count))
+
+    def turn(self, code: bytes):
+        """Where the object keeps the byte that a method returns, from the method's code: -1 where
+        it returns 0, None where it does something else."""
+        if code.startswith(b"\xc6\x02\x00\x48\x8b\xc2\xc3"):
+            return -1
+        if code[:3] == b"\x0f\xb6\x81" and code[7:13] == b"\x88\x02\x48\x8b\xc2\xc3":
+            return _U32.unpack_from(code, 3)[0]
+        if code[:3] == b"\x0f\xb6\x41" and code[4:10] == b"\x88\x02\x48\x8b\xc2\xc3":
+            return code[3]
+        return None
+
+
+def _open(pid: int) -> _Process:
+    if os.name == "nt":
+        return _Process(pid)
+    from .memory_linux import Process
+    return Process(pid)
+
 
 #: what comes of data that is not what it was taken for
 _MISREAD = (struct.error, UnicodeDecodeError, IndexError, KeyError, ZeroDivisionError)
@@ -207,9 +247,9 @@ class Memory:
     def __init__(self, pid: int, exe: str):
         self.pid = int(pid)
         self.at = memory_map.of(exe)
-        self.p = _Process(pid)
+        self.p = _open(pid)
         try:
-            build = memory_map.build_of(self.p.copy(self.p.base, _PAGE))
+            build = self.p.build()
             if build != self.at["build"]:
                 raise Unreadable(f"the game that runs is build {build}, its file is build "
                                  f"{self.at['build']}")
@@ -304,17 +344,7 @@ class Memory:
         what the compiler wrote beside the table for the game's own casts."""
         got = self._classes.get(table)
         if got is None:
-            p, base = self.p, self.p.base
-
-            def name(rva):
-                b = p.read(base + rva + 16, 256)
-                return b[4:b.index(b"@@")].decode("ascii")          # .?AV<name>@@
-            _sig, _off, _cd, _type, chain = struct.unpack("<IIIii", p.read(p.u64(table - 8), 20))
-            count, bases = struct.unpack("<Ii", p.read(base + chain + 8, 8))
-            if not 0 < count < 200:
-                raise Unreadable(f"no class at {table:#x}")
-            got = self._classes[table] = tuple(
-                name(p.i32(base + p.i32(base + bases + 4 * i))) for i in range(count))
+            got = self._classes[table] = self.p.classes(table, self.at)
         return got
 
     def form(self, *fields) -> tuple:
@@ -458,19 +488,16 @@ class Memory:
         turn = self._turns.get(table)
         if turn is None:
             code_at = p.u64(table + at["slot Entity::getDirection"])
-            code, rva = p.read(code_at, 16), code_at - p.base
+            rva = code_at - p.base
             if rva == at["Turret::getDirection"]:
                 turn = "turret"
             elif rva == at["CargoBay::getDirection"]:
                 turn = "bay"
-            elif code.startswith(b"\xc6\x02\x00\x48\x8b\xc2\xc3"):          # it keeps none
-                turn = -1
-            elif code[:3] == b"\x0f\xb6\x81" and code[7:13] == b"\x88\x02\x48\x8b\xc2\xc3":
-                turn = _U32.unpack_from(code, 3)[0]
-            elif code[:3] == b"\x0f\xb6\x41" and code[4:10] == b"\x88\x02\x48\x8b\xc2\xc3":
-                turn = code[3]
             else:
-                raise Unreadable(f"{self._name(prototype)} keeps its direction in a way not known")
+                turn = p.turn(p.read(code_at, 16))
+                if turn is None:
+                    raise Unreadable(f"{self._name(prototype)} keeps its direction in a way not "
+                                     "known")
             self._turns[table] = turn
         return turn
 
@@ -622,10 +649,11 @@ def _differs(m: Memory, game) -> str:
 
 def of(game):
     """The memory of the game ``game`` is a handle on, or None where it is read through Lua: it
-    runs on another machine or another system, its build has no symbols, ``FK_MEMORY=0`` is set,
+    runs on another machine or another system, its build has no table, ``FK_MEMORY=0`` is set,
     or it did not agree with Lua about a few entities when it was opened."""
     pid = getattr(game, "pid", None)
-    if not pid or os.name != "nt" or os.environ.get("FK_MEMORY") == "0":
+    if not pid or not (os.name == "nt" or sys.platform.startswith("linux")) \
+            or os.environ.get("FK_MEMORY") == "0":
         return None
     got = _OPEN.get(pid)
     if got is None:

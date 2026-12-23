@@ -1340,26 +1340,28 @@ poles, roboports and beacons.
   map of the chunks drawn a character a chunk. It says when the force has no player: on a
   headless game such a force charts nothing, whatever stands. `fk chart` prints it and takes the
   words a view command takes for its game.
-- **X23.** What a play's look asks (K7) of a game that runs on this machine under Windows is
-  read where the game keeps it, in its own memory, and not through Lua: the tick, what was made
-  and used, the logistic networks' stock and robots, research, what the force has destroyed and
-  lost, and, for a wait on a paste being built (K16), what stands, is a ghost or is ordered out
-  on the cells waited for and which way it faces. A count of ghosts or of what stands is one
-  short call; the other alerts and what is owed are a whole sample (K19). So a look costs what
-  it asks, not what the factory holds. A reading (X1) and the ground of an area (Z2) come from
-  there too: what stands, where, which way and in what state, the items on belts, in chests and
-  machines and in inserters' hands, what an inserter reaches, the tiles, ores, cliffs, trees,
+- **X23.** What a play's look asks (K7) of a game that runs on this machine, under Windows or
+  Linux, is read where the game keeps it, in its own memory, and not through Lua: the tick, what
+  was made and used, the logistic networks' stock and robots, research, what the force has
+  destroyed and lost, and, for a wait on a paste being built (K16), what stands, is a ghost or is
+  ordered out on the cells waited for and which way it faces. A count of ghosts or of what stands
+  is one short call; the other alerts and what is owed are a whole sample (K19). So a look costs
+  what it asks, not what the factory holds. A reading (X1) and the ground of an area (Z2) come
+  from there too: what stands, where, which way and in what state, the items on belts, in chests
+  and machines and in inserters' hands, what an inserter reaches, the tiles, ores, cliffs, trees,
   rocks and nests. What the game works out only when asked (a blueprint's settings, wires, a
-  status, a pipe's share of its fluid, a network's number) comes in one call for the whole area.
-  A view takes the parts it uses: a look no settings, wires or live state; a comparison the
-  contents only of what the layout asks items of. The memory is only read. Where each thing is
-  comes from the symbols shipped with the game, worked out once for each build of it. The
-  answers are the ones Lua gives, and are held against them: two of each kind of entity when a
-  game is first read, and the figures at every interval row. A game with no symbols, on another
-  system or another machine, or whose memory does not agree, is read through Lua, with the same
-  answers; where it could have been read, the play or the view command says so, with the reason.
-  So is a small area that is the first thing a command reads, as opening the memory takes longer.
-  `FK_MEMORY=0` reads every game through Lua.
+  status, a pipe's share of its fluid, a network's number) comes in one call for the whole area. A
+  view takes the parts it uses: a look no settings, wires or live state; a comparison the contents
+  only of what the layout asks items of. The memory is only read. Where each thing is comes from
+  the symbols shipped with the game, worked out once for each build of it. A Linux build's symbols
+  do not say where a class keeps its members: that comes with fk, for the builds it was held
+  against. The answers are the ones Lua gives, and are held against them: two of each kind of
+  entity when a game is first read, and the figures at every interval row. A game with no symbols,
+  a Linux build fk has no table for, a game on another system or another machine, or one whose
+  memory does not agree, is read through Lua, with the same answers; where it could have been
+  read, the play or the view command says so, with the reason. So is a small area that is the
+  first thing a command reads, as opening the memory takes longer. `FK_MEMORY=0` reads every game
+  through Lua.
 - **X3.** From a reading alone the toolkit works out the nets that stand: which entities carry
   which items between which machines. A found net has the same form as a declared one, with a
   generated name.

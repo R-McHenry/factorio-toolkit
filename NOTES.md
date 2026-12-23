@@ -5471,7 +5471,7 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
   as a ghost and ordered out (5,847 entities, 126 names); a save with six surfaces, two of them
   platforms; items of quality; infinite research.
 - Still through Lua: interval rows, capital rows, most alerts and what is owed, and any game on
-  Linux or another machine.
+  another machine.
 - `Look`, `_look_of(game, play, row)` and the row's field names keep their shape, as overlays in
   `ember/`, `spine/` and `tern/` build on them. All three ran on this with the same outcome. A
   look names the cells waited for and no others, so `ember/kw_looks.py`, which compares its whole
@@ -5501,6 +5501,36 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
 - A small area that a command reads first goes through Lua (`read.SMALL`): opening the memory
   takes 0.2 to 0.3 s, most of it the check of two entities of each kind.
 - `lua/read.lua` lists a lane splitter's lanes too; it had left them out.
+- The rocket standing in a silo (`rocket-silo-rocket`) is not in a reading from memory; Lua lists it
+  among what is skipped, as it is in no catalog. The same on Windows and Linux.
+- Linux, the 2.1.28 headless server (build `8e96f86fca72`) on a six-core desktop with nothing else
+  running. Tern's plan from its start to 0h16m: 39.6 s from memory (three runs) and 66.8 s through
+  Lua (two runs). All 1,653 lines of the record were equal.
+- The same, memory and Lua in seconds, on factories of 27,030, 15,269 and 945 pieces: the whole
+  factory as a `built` test 0.31 and 2.55, 0.17 and 1.45, 0.02 and 0.10; a whole reading 1.47 and
+  2.58, 0.90 and 1.43, 0.11 and 0.10; the ground 0.08 and 1.05, 0.05 and 0.73, 0.02 and 0.37.
+  Everything compared was equal, before and after the two large ones ran on, and on a save with
+  five surfaces, two of them platforms, but for the rocket above.
+- The Linux executable has its symbol table and no types. Its members' places are worked out on
+  Windows from `factorio.pdb` of the same version, by the Linux compiler's rules
+  (`fk.game.itanium`), and kept in `fk/game/memory_linux.json` by build id. The rules are checked
+  first: with Windows' sizes they must give Windows' own places, or the table is not written.
+- A new version of the game on Linux needs four steps:
+  1. on Windows, the same version of the game with its `factorio.pdb`;
+  2. the Linux build's id: `readelf -n ~/factorio/bin/x64/factorio`. The headless server and the
+     full game are two builds with an id each;
+  3. on Windows, `python -m fk.game.itanium --build ID`. It writes the table, or names what is not
+     certain and writes nothing;
+  4. on Linux, `FK_LIVE=1 FK_FACTORIO=~/factorio/bin/x64/factorio python3 -m unittest
+     tests.test_game_memory` (34 s). Only a build that passes is left in the file: a play checks
+     positions, states and figures as it goes, and not what inventories hold.
+  Until then that version is read through Lua, and a play says so.
+- Tried on Linux with a table spoiled on purpose: an unknown build and a wrong position go to Lua as
+  the play starts, a wrong robot count at the first interval row, each with the reason and with the
+  same record. A wrong place for a roboport's inventory was not noticed and gave a reading without
+  its robots, which is why step 4 comes before a build is listed.
+- Reading another process needs `kernel.yama.ptrace_scope` 0 on Linux (Debian's default; Ubuntu's
+  is 1). With 1, the play says the process does not open for reading and goes through Lua.
 
 ## Belts no net reaches (J9)
 
