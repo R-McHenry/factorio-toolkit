@@ -1,0 +1,92 @@
+fkp 3 copper4
+inst guard literal origin 0,0 rot 0
+inst p1 module origin 254,326 rot 0 box -2,-2,1,1
+inst p1/p literal origin 254,326 rot 0
+inst p2 module origin 250,372 rot 0 box -2,-2,1,1
+inst p2/p literal origin 250,372 rot 0
+inst p3 module origin 248,418 rot 0 box -2,-2,1,1
+inst p3/p literal origin 248,418 rot 0
+inst p4 module origin 241,462 rot 0 box -2,-2,1,1
+inst p4/p literal origin 241,462 rot 0
+inst p5 module origin 241,508 rot 0 box -2,-2,1,1
+inst p5/p literal origin 241,508 rot 0
+inst p6 module origin 246,554 rot 0 box -2,-2,1,1
+inst p6/p literal origin 246,554 rot 0
+inst p7 module origin 250,600 rot 0 box -2,-2,1,1
+inst p7/p literal origin 250,600 rot 0
+inst p8 module origin 252,645 rot 0 box -2,-2,1,1
+inst p8/p literal origin 252,645 rot 0
+cover power
+cover stands
+w 0 copper +power/b223_285 +power/b233_301
+w 0 copper +power/b223_285 +stands/p226_286
+w 0 copper +power/b233_301 +power/b254_323
+w 0 copper +power/b240_459 +power/b240_477
+w 0 copper +power/b240_459 +power/b245_431
+w 0 copper +power/b240_477 +power/b240_505
+w 0 copper +power/b240_505 +power/b242_523
+w 0 copper +power/b242_523 +power/b245_551
+w 0 copper +power/b245_431 +power/b250_415
+w 0 copper +power/b245_551 +power/b245_569
+w 0 copper +power/b245_569 +power/b248_597
+w 0 copper +power/b248_387 +power/b249_369
+w 0 copper +power/b248_387 +power/b250_415
+w 0 copper +power/b249_369 +power/b251_341
+w 0 copper +power/b251_341 +power/b254_323
+w 0 copper +stands/p204_285 +stands/p205_284
+w 0 copper +stands/p204_285 +stands/p205_287
+w 0 copper +stands/p205_284 +stands/p212_289
+w 0 copper +stands/p212_289 +stands/p216_283
+w 0 copper +stands/p216_283 +stands/p222_280
+w 0 copper +stands/p222_280 +stands/p226_286
+w 0 copper +stands/p226_286 +stands/p234_286
+e +power/b223_285 big-electric-pole 223,285
+e +power/b233_301 big-electric-pole 233,301
+e +power/b240_459 big-electric-pole 240,459
+e +power/b240_477 big-electric-pole 240,477
+e +power/b240_505 big-electric-pole 240,505
+e +power/b242_523 big-electric-pole 242,523
+e +power/b245_431 big-electric-pole 245,431
+e +power/b245_551 big-electric-pole 245,551
+e +power/b245_569 big-electric-pole 245,569
+e +power/b248_387 big-electric-pole 248,387
+e +power/b248_597 big-electric-pole 248,597
+e +power/b249_369 big-electric-pole 249,369
+e +power/b250_415 big-electric-pole 250,415
+e +power/b251_341 big-electric-pole 251,341
+e +power/b254_323 big-electric-pole 254,323
+e +stands/p204_285 big-electric-pole 204,285
+e +stands/p205_284 medium-electric-pole 205,284
+e +stands/p205_287 big-electric-pole 205,287
+e +stands/p212_289 medium-electric-pole 212,289
+e +stands/p216_283 big-electric-pole 216,283
+e +stands/p222_280 medium-electric-pole 222,280
+e +stands/p226_286 medium-electric-pole 226,286
+e +stands/p234_286 medium-electric-pole 234,286
+e guard/71 gun-turret 242,314
+e guard/72 gun-turret 242,338
+e guard/73 gun-turret 238,360
+e guard/74 gun-turret 238,384
+e guard/75 gun-turret 236,406
+e guard/76 gun-turret 236,430
+e guard/77 gun-turret 229,450
+e guard/78 gun-turret 253,450
+e guard/79 gun-turret 232,470
+e guard/80 gun-turret 253,474
+e guard/81 gun-turret 229,496
+e guard/82 gun-turret 253,496
+e guard/83 gun-turret 229,520
+e guard/84 gun-turret 253,520
+e guard/85 gun-turret 234,542
+e guard/86 gun-turret 253,537
+e guard/87 gun-turret 234,566
+e guard/88 gun-turret 253,561
+e guard/89 gun-turret 238,588
+e guard/90 gun-turret 238,612
+e p1/p/m roboport 254,326
+e p2/p/m roboport 250,372
+e p3/p/m roboport 248,418
+e p4/p/m roboport 241,462
+e p5/p/m roboport 241,508
+e p6/p/m roboport 246,554
+e p7/p/m roboport 250,600

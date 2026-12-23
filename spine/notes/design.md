@@ -13,6 +13,8 @@ pasted in, and every district is compiled around the ones before it. All cells a
 - The far copper field (`copper2.fk`, 520..560, -168..-121, sixty-eight drills) comes from the north over the iron's four rows. Its four rows of drills pass a balancer at x 500 and go on as
   three belts, one to each copper column, for the northern row gives out at thirty hours. Its big poles follow the ports, not the belts. The near field
   feeds one column and gives out at some twelve hours; this one holds three million.
+- The southern copper (`copper4.fk`, 256..300, 629..656, seventy-two drills on some six million) takes over from the far one, which gives out at some hundred and twenty hours: two belts north
+  through the gap in the cliffs at x 255 and up x 271, into the first and the third column's lines at a splitter each. The second column's line has only the far field; the bus balances what the two make.
 - The far coal (`coal2.fk`, 380..410, -156..-142) lies on the far copper's way, under its ports: two rows of drills, a belt along the copper's lines, into the
   bus's coal by a splitter at (137, 46). Four point eight million; the patch at home, a third of a million, is then the smelters' own.
 - The big iron (`iron3.fk`, 518..563, -82..-67, two of seven rows that fit; ten million) lies beside the far copper and hangs on its poles; its two belts follow the copper's
@@ -193,8 +195,9 @@ A hub has 59 slots and 32 cells of edge; both are budgets, written in the ship's
   stores take some 56 of them (20 magazines, 20 plates, ore, ice, carbon, floor), so a trip and what stands of other planets' `keep` stay under 63
   (`make_cargo.py` counts). A leg eats 400 to 550 magazines; 700 come up as they are and the rest are pressed aboard from plates, a rocket of which is
   250 rounds. Its timetable is the guard: no stop is left with less than the next leg eats. The press has two speed modules and fast hands, a round a second: a trip is as long as its rounds take.
-  The second of the kind, Martin, ends as the packs' shuttle, Nauvis to Gleba and straight home with 450 packs or more.
+  The second of the kind, Martin, ends as the packs' shuttle, Nauvis to Gleba and straight home with 450 packs or more; it leaves with its rounds and sixty each of structures and processors, the rocket that sends the packs up. What rots aboard comes down to the pad, and a hand puts it by.
+- Each hub is wired to its pole the moment the ship is pasted (`lua/meter.lua`): the wire is how the hands know what the hold has. Unwired, the crushers filled the hold with ore, and the ship's own last parts had no slot.
 - **Albatross** (`albatross.fk`): Aquilo and the edge; six rows of cargo bays, 299 slots, their budget in its make script. One ring belt round the whole ship carries three kinds of ammunition and the
   fluids' ice, ore and carbon; two hands fill it with whatever a constant combinator's bill says it is short of. Guns shoot at small and
-  medium, rockets at medium and big, railguns at huge and big, by target list. Ammunition rides the ring's inner lane, the fluids' stuff the outer one.
-  Railguns turn 36 degrees either way, so four stand on the flanks beside the three at the bow. What the ship starts to the edge with is the route's own condition (12,000 rockets, 5000 magazines, 700 rounds), and it goes there at half its speed: flown so, it arrived with nothing lost. Power is one reactor, its water ahead of the engines' in the ice.
+  medium, rockets at medium and big, railguns at huge and big, by target list. Two rocket turrets to a bow corner, and some 280 rockets on the ring: with one and half that they stood empty by turns, and the first big rock that came through took a tile of the ring. Ammunition rides the ring's inner lane, the fluids' stuff the outer one.
+  Railguns turn 36 degrees either way, so four stand on the flanks beside the three at the bow. What the ship starts to the edge with is the route's own condition (12,000 rockets, 5000 magazines, 700 rounds), and it goes there at half its speed: flown so on the bench from 10,000 rockets it arrived with nothing damaged and 330 left, an hour and a half after leaving Aquilo's sky. Power is one reactor, its water ahead of the engines' in the ice.

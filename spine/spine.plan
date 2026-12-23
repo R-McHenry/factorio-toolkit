@@ -290,7 +290,18 @@ paste out/plant.fkp @0,0 ghosts
       when built more4
       decon 308,-57,308,-57
       decon 308,-50,308,-50
-      paste out/iron4.fkp @0,0 ghosts
+      deep: paste out/iron4.fkp @0,0 ghosts
+      when built deep and built nook        # the copper after the far field's, on the same three lines; no hurry, that one lasts to a hundred hours and more
+      south4: paste out/copper4_ports.fkp @0,0 ghosts
+      when built south4
+      at +5m                                # its last port shows the ground the rest stands on
+      field4: paste out/copper4_south.fkp @0,0 ghosts
+      game --file lua/arm.lua surface=nauvis 180,280,330,700 firearm-magazine=20
+      when built field4
+      paste out/copper4.fkp @0,0 ghosts
+      decon 280,35,280,35
+      decon 309,28,309,28
+      paste out/copper4_join.fkp @0,0 ghosts
     ]
     [ # blue circuits first, for their slot makes the batteries of the robots above; then purple and yellow science, once copper is plenty
       paste out/strip4.fkp @0,0 ghosts
@@ -1026,11 +1037,25 @@ paste out/plant.fkp @0,0 ghosts
     at +5s
     when arrived kit-spider
     at +30s
-    game --file spider.lua go 240,430
+    game --file spider.lua go 200,60 120,52          # home again, and once more after the far south: in one go it came to the south-west with eighteen rockets of three hundred, and fell there
+    at +5s
+    when arrived kit-spider
+    at +12m
+    when have rocket >= 20                           # what the net has over once the rack is full
+    game --file spider.lua go 190,172 240,330 240,430
     at +5s
     when arrived kit-spider
     at +30s
-    game --file spider.lua go 120,440 45,440
+    game --file spider.lua go 240,525                # round the southern copper
+    at +5s
+    when arrived kit-spider
+    at +1m
+    game --file spider.lua go 240,330 190,172 120,52
+    at +5s
+    when arrived kit-spider
+    at +12m
+    when have rocket >= 20
+    game --file spider.lua go 60,300 120,440 45,440
     at +5s
     when arrived kit-spider
     at +1m

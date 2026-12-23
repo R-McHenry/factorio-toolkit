@@ -1,0 +1,180 @@
+fkp 3 copper4
+inst guard literal origin 0,0 rot 0
+inst p1 module origin 254,326 rot 0 box -2,-2,1,1
+inst p1/p literal origin 254,326 rot 0
+inst p2 module origin 250,372 rot 0 box -2,-2,1,1
+inst p2/p literal origin 250,372 rot 0
+inst p3 module origin 248,418 rot 0 box -2,-2,1,1
+inst p3/p literal origin 248,418 rot 0
+inst p4 module origin 241,462 rot 0 box -2,-2,1,1
+inst p4/p literal origin 241,462 rot 0
+inst p5 module origin 241,508 rot 0 box -2,-2,1,1
+inst p5/p literal origin 241,508 rot 0
+inst p6 module origin 246,554 rot 0 box -2,-2,1,1
+inst p6/p literal origin 246,554 rot 0
+inst p7 module origin 250,600 rot 0 box -2,-2,1,1
+inst p7/p literal origin 250,600 rot 0
+inst p8 module origin 252,645 rot 0 box -2,-2,1,1
+inst p8/p literal origin 252,645 rot 0
+cover power
+cover stands
+w 0 copper +power/b248_614 +power/b251_642
+w 0 copper +power/b248_614 +stands/p248_597
+w 0 copper +power/b251_642 +power/p16
+w 0 copper +power/p0 +power/p11
+w 0 copper +power/p1 +power/p7
+w 0 copper +power/p1 +power/p12
+w 0 copper +power/p2 +power/p6
+w 0 copper +power/p2 +power/p13
+w 0 copper +power/p3 +power/p8
+w 0 copper +power/p3 +power/p9
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p4 +power/p8
+w 0 copper +power/p4 +power/p11
+w 0 copper +power/p5 +power/p10
+w 0 copper +power/p6 +power/p7
+w 0 copper +power/p9 +power/p12
+w 0 copper +power/p9 +power/p16
+w 0 copper +power/p11 +power/p14
+w 0 copper +power/p15 +stands/p234_263
+w 0 copper +power/p15 +stands/p244_263
+w 0 copper +stands/p196_284 +stands/p205_284
+w 0 copper +stands/p197_266 +stands/p202_263
+w 0 copper +stands/p202_263 +stands/p205_266
+w 0 copper +stands/p202_276 +stands/p203_275
+w 0 copper +stands/p202_276 +stands/p206_276
+w 0 copper +stands/p203_275 +stands/p205_272
+w 0 copper +stands/p203_275 +stands/p206_276
+w 0 copper +stands/p205_266 +stands/p205_272
+w 0 copper +stands/p205_266 +stands/p212_262
+w 0 copper +stands/p205_284 +stands/p206_276
+w 0 copper +stands/p209_275 +stands/p209_279
+w 0 copper +stands/p209_275 +stands/p213_267
+w 0 copper +stands/p209_279 +stands/p216_283
+w 0 copper +stands/p212_262 +stands/p213_266
+w 0 copper +stands/p212_262 +stands/p216_283
+w 0 copper +stands/p213_266 +stands/p221_266
+w 0 copper +stands/p213_267 +stands/p222_267
+w 0 copper +stands/p221_266 +stands/p228_262
+w 0 copper +stands/p221_266 +stands/p228_271
+w 0 copper +stands/p222_267 +stands/p228_271
+w 0 copper +stands/p228_262 +stands/p234_263
+w 0 copper +stands/p228_271 +stands/p232_264
+w 0 copper +stands/p232_264 +stands/p237_270
+w 0 copper +stands/p234_263 +stands/p237_270
+e +power/b248_614 big-electric-pole 248,614
+e +power/b251_642 big-electric-pole 251,642
+e +power/p0 medium-electric-pole 279,640 power=0
+e +power/p1 medium-electric-pole 271,644 power=0
+e +power/p2 medium-electric-pole 283,651 power=0
+e +power/p3 medium-electric-pole 272,633 power=0
+e +power/p4 medium-electric-pole 286,633 power=0
+e +power/p5 medium-electric-pole 293,633 power=0
+e +power/p6 medium-electric-pole 276,651 power=0
+e +power/p7 medium-electric-pole 269,651 power=0
+e +power/p8 medium-electric-pole 279,630 power=0
+e +power/p9 medium-electric-pole 265,633 power=0
+e +power/p10 medium-electric-pole 300,633 power=0
+e +power/p11 medium-electric-pole 286,640 power=0
+e +power/p12 medium-electric-pole 265,640 power=0
+e +power/p13 medium-electric-pole 290,651 power=0
+e +power/p14 medium-electric-pole 294,643 power=0
+e +power/p15 medium-electric-pole 239,256 power=0
+e +power/p16 medium-electric-pole 257,636 power=0
+e +stands/p196_284 medium-electric-pole 196,284
+e +stands/p197_266 medium-electric-pole 197,266
+e +stands/p202_263 medium-electric-pole 202,263
+e +stands/p202_276 medium-electric-pole 202,276
+e +stands/p203_275 medium-electric-pole 203,275
+e +stands/p205_266 medium-electric-pole 205,266
+e +stands/p205_272 medium-electric-pole 205,272
+e +stands/p205_284 medium-electric-pole 205,284
+e +stands/p206_276 medium-electric-pole 206,276
+e +stands/p209_275 medium-electric-pole 209,275
+e +stands/p209_279 medium-electric-pole 209,279
+e +stands/p212_262 big-electric-pole 212,262
+e +stands/p213_266 medium-electric-pole 213,266
+e +stands/p213_267 medium-electric-pole 213,267
+e +stands/p216_283 big-electric-pole 216,283
+e +stands/p221_266 medium-electric-pole 221,266
+e +stands/p222_267 medium-electric-pole 222,267
+e +stands/p228_262 medium-electric-pole 228,262
+e +stands/p228_271 medium-electric-pole 228,271
+e +stands/p232_264 medium-electric-pole 232,264
+e +stands/p234_263 medium-electric-pole 234,263
+e +stands/p237_270 medium-electric-pole 237,270
+e +stands/p244_263 medium-electric-pole 244,263
+e +stands/p248_597 big-electric-pole 248,597
+e guard/1 land-mine 268,620
+e guard/2 land-mine 270,622
+e guard/3 land-mine 272,620
+e guard/4 land-mine 274,622
+e guard/5 land-mine 276,620
+e guard/6 land-mine 278,622
+e guard/7 land-mine 280,620
+e guard/8 land-mine 282,622
+e guard/9 land-mine 284,620
+e guard/10 land-mine 286,622
+e guard/11 land-mine 288,620
+e guard/12 land-mine 290,622
+e guard/13 land-mine 292,620
+e guard/14 land-mine 294,622
+e guard/15 land-mine 296,620
+e guard/16 land-mine 298,622
+e guard/17 land-mine 300,620
+e guard/18 land-mine 302,622
+e guard/19 land-mine 304,620
+e guard/20 land-mine 248,666
+e guard/21 land-mine 250,664
+e guard/22 land-mine 252,666
+e guard/23 land-mine 254,664
+e guard/24 land-mine 256,666
+e guard/25 land-mine 258,664
+e guard/26 land-mine 260,666
+e guard/27 land-mine 262,664
+e guard/28 land-mine 264,666
+e guard/29 land-mine 266,664
+e guard/30 land-mine 268,666
+e guard/31 land-mine 270,664
+e guard/32 land-mine 272,666
+e guard/33 land-mine 274,664
+e guard/34 land-mine 276,666
+e guard/35 land-mine 278,664
+e guard/36 land-mine 280,666
+e guard/37 land-mine 282,664
+e guard/38 land-mine 284,666
+e guard/39 land-mine 286,664
+e guard/40 land-mine 304,622
+e guard/41 land-mine 302,624
+e guard/42 land-mine 304,626
+e guard/43 land-mine 302,628
+e guard/44 land-mine 304,630
+e guard/45 land-mine 302,632
+e guard/46 land-mine 304,634
+e guard/47 land-mine 302,636
+e guard/48 land-mine 244,620
+e guard/49 land-mine 246,622
+e guard/50 land-mine 244,624
+e guard/51 land-mine 246,626
+e guard/52 land-mine 244,628
+e guard/53 land-mine 246,630
+e guard/54 land-mine 244,632
+e guard/55 land-mine 246,634
+e guard/56 land-mine 244,636
+e guard/57 land-mine 246,638
+e guard/58 land-mine 244,640
+e guard/59 land-mine 246,642
+e guard/60 land-mine 244,644
+e guard/61 land-mine 246,646
+e guard/62 land-mine 244,648
+e guard/63 land-mine 246,650
+e guard/64 land-mine 244,652
+e guard/65 land-mine 246,654
+e guard/66 land-mine 244,656
+e guard/67 land-mine 246,658
+e guard/68 land-mine 244,660
+e guard/69 land-mine 246,662
+e guard/70 land-mine 244,664
+e guard/91 gun-turret 240,633
+e guard/92 gun-turret 240,657
+e p8/p/m roboport 252,645
