@@ -4,7 +4,8 @@ import sys, collections
 sys.path.insert(0, "C:/fk/spine")
 from base import *
 bonus = int(sys.argv[sys.argv.index("--bonus") + 1]) if "--bonus" in sys.argv else 0
-names = [a for a in sys.argv[1:] if not a.startswith("-") and not a.isdigit()] or [n for n in order()]
+BATCH = ("starter", "beltry", "mall", "mall2", "mall3", "wares", "lantern", "swallow")      # they make a few of each and stand full
+names = [a for a in sys.argv[1:] if not a.startswith("-") and not a.isdigit()] or [n for n in order() if n not in BATCH]
 D = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}
 RATE = {"burner-inserter": 0.6, "inserter": 0.83, "long-handed-inserter": 1.2, "fast-inserter": 2.31, "bulk-inserter": 2.31, "stack-inserter": 2.31}
 bad = 0
