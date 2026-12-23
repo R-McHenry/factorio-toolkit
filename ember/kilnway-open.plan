@@ -1576,7 +1576,7 @@ on highPickup repeat 15s when time >= 100m and done westBelts and ghosts transpo
 on lowPickup repeat 20s when time >= 100m and done westBelts and ghosts transport-belt >= 8 and finished @-70,71 >= 6 and have transport-belt < 240 do carry transport-belt 4 out @-70,71
 on starterPickup repeat 15s when time >= 100m and ghosts transport-belt >= 8 and finished @17,65 >= 6 and have transport-belt < 240 do carry transport-belt 8 out @17,65
 # Supply the red circuit bank at the far end of the iron line during construction.
-on boardDrop repeat 120s when time >= 101m and (time < 115m or free iron-plate >= 100) and made roboport < 18 and flow advanced-circuit < 0.30/s do carry iron-plate 48 in @10,-32
+on boardDrop repeat 120s when time >= 101m and (time < 105m or free iron-plate >= 100) and made roboport < 18 and flow advanced-circuit < 0.30/s do carry iron-plate 48 in @10,-32
 # Two spare gears per full western press. Leave the next local craft supplied.
 on machinesGearStock repeat 30s when time >= 101m and time < 114m and have iron-gear-wheel < 45 and ghosts electric-mining-drill >= 4 and finished @-75,40 >= 3 do carry iron-gear-wheel 2 out @-75,40
 on upperGearStock repeat 15s when time >= 101m and have iron-gear-wheel < 45 and ghosts electric-mining-drill >= 4 and finished @-67,65 >= 3 do carry iron-gear-wheel 2 out @-67,65
@@ -1775,7 +1775,7 @@ on relayGears repeat 30s when time >= 93m and made roboport < 4 do [
 ]
 
 # Draw from the network when the belts need help.
-on plasticCoal repeat 160s when time >= 105m and time < 190m and have coal >= 45 do carry coal 40 in @12,-17
+on plasticCoal repeat 160s when time >= 105m and time < 190m and free coal >= 45 do carry coal 30 in @12,-17
 on tunnelPlate repeat 120s when time >= 130m and have iron-plate >= 90 and ghosts underground-belt >= 12 do carry iron-plate 80 in @22,56
 on crossBoards repeat 120s when time >= 130m and have electronic-circuit >= 40 and ghosts splitter >= 4 do carry electronic-circuit 30 in @22,53
 
@@ -1837,7 +1837,7 @@ on crossBoards repeat 120s when time >= 130m and have electronic-circuit >= 40 a
 ]
 # Top up the drill press from spare stock while ore fields still have orders.
 on pitBoards repeat 75s when time >= 96m and ghosts electric-mining-drill >= 8 and have electric-mining-drill < 6 and have electronic-circuit >= 48 do carry electronic-circuit 24 in @28,32
-on pitIron repeat 90s when time >= 96m and (time < 118m or free iron-plate >= 80) and ghosts electric-mining-drill >= 8 and have electric-mining-drill < 6 and have iron-plate >= 180 do carry iron-plate 60 in @28,32
+on pitIron repeat 90s when time >= 96m and (time < 104m or free iron-plate >= 80) and ghosts electric-mining-drill >= 8 and have electric-mining-drill < 6 and have iron-plate >= 180 do carry iron-plate 60 in @28,32
 # Leave the working drill pickup in place while the west mine builds.
 [
   at 91m30s
@@ -3373,7 +3373,7 @@ on departure repeat 20s when built propulsion and built hull and built solarWing
   when done coalHopper and have coal >= 210
   carry coal 200 in @-78,50
 ]
-on millCoal repeat 120s when time >= 107m and built coalHopper and have coal >= 105 do carry coal 90 in @-78,50
+on millCoal repeat 180s when time >= 107m and built coalHopper and free coal >= 90 and (time < 136m or flow steel-plate < 0.65/s) do carry coal 60 in @-78,50
 # Empty the coal store even while the long pickup arm or drill crew is still arriving.
 on coalDispatch repeat 60s when done quarrySeven and (ghosts iron-chest < 1 or built quarrySeven) and have coal < 560 do carry coal 130 out @54,51
 [
@@ -3955,13 +3955,17 @@ on frameEngines repeat 60s when time < 108m and made roboport < 2 and have engin
   when done ridge
   wire @-15,87 small-electric-pole @-16,81 small-electric-pole copper
 ]
-# Keep pit coal at the west arm's pickup. Only clean ore reaches the upper row.
+# Put the ore underground before clearing the old northbound mixing tile.
 [
   when built beltMill and have underground-belt >= 2
   pressNorth: decon -1,68,-1,68
   pressSouth: decon -1,70,-1,70
   when built pressNorth and built pressSouth
   pressCross: paste kw_pressore_cross.fkp @0,0 ghosts strict
+  when built pressCross
+  clearCoal: decon -2,69,-1,69
+  when built clearCoal
+  coalMain: paste kw_pitcross.fkp @0,0 ghosts strict
 ]
 # The coal return runs beside both rows. Supply the four original furnaces
 # over the plate belt and three lower furnaces directly from this return.
@@ -4106,7 +4110,6 @@ on westRecovery repeat 150s when done relaySteel and finished @-81,69 >= 8 and h
   at 93m
   coalReserve: paste kw_coalspur.fkp @0,0 ghosts strict
   when research fast-inserter
-  upgrade @-2,69 inserter fast-inserter
   when built coalReserve and have fast-inserter >= 2
   upgrade @44,50 inserter fast-inserter
 ]
@@ -4117,7 +4120,7 @@ on westRecovery repeat 150s when done relaySteel and finished @-81,69 >= 8 and h
   when done pitFuel
   bankFuel: paste kw_ironfork.fkp @0,0 ghosts strict
 ]
-on bankCoal repeat 140s when built bankFuel and have coal >= 300 do carry coal 60 in @-21,64
+on bankCoal repeat 180s when built bankFuel and free coal >= 180 and (time < 110m or flow steel-plate < 0.25/s) do carry coal 40 in @-21,64
 # Stamp the short science inputs before the long bus continuation.
 [
   at 107m
@@ -4556,7 +4559,7 @@ on dispatchArms repeat 5s when time < 96m and done foundryArms and finished @-8,
   at 92m10s
   rowFuel: paste kw_westhopper.fkp @18,3 ghosts strict
 ]
-on rowCoal repeat 180s when built rowFuel and have coal >= 245 do carry coal 80 in @-60,53
+on rowCoal repeat 240s when built rowFuel and free coal >= 160 and (time < 113m or flow iron-plate < 7/s) do carry coal 45 in @-60,53
 # Divert a backed-up stack from the last furnace to the bottleneck in the steam shop.
 on hotIron repeat 120s when done steamShop and finished @-52,53 >= 75 and have iron-plate < 100 do carry iron-plate 70 out @-52,53
 on pipeIron repeat 90s when done steamShop and have iron-plate >= 175 and (ghosts pipe >= 15 or ghosts boiler >= 1 or ghosts steam-engine >= 1) do carry iron-plate 60 in @-34,-23
@@ -4655,37 +4658,37 @@ on motorSteel repeat 60s when time >= 110m and done westMotors and made roboport
   carry steel-plate 3 in @-28,15
 ]
 # When the transfer arms lag, lift full iron output into its own steel oven.
-on pairedIron34 repeat 150s when time >= 98m00s and done bank and finished @-34,53 >= 60 and finished @-34,48 < 10 do [
+on pairedIron34 repeat 360s when time < 128m and time >= 98m00s and done bank and finished @-34,53 >= 60 and finished @-34,48 < 10 do [
   carry iron-plate 50 out @-34,53
-  carry iron-plate 40 in @-34,48 --inventory crafter_input
+  carry iron-plate 20 in @-34,48 --inventory crafter_input
 ]
-on pairedIron36 repeat 150s when time >= 98m15s and done bank and finished @-36,53 >= 60 and finished @-36,48 < 10 do [
+on pairedIron36 repeat 360s when time < 128m and time >= 98m15s and done bank and finished @-36,53 >= 60 and finished @-36,48 < 10 do [
   carry iron-plate 50 out @-36,53
-  carry iron-plate 40 in @-36,48 --inventory crafter_input
+  carry iron-plate 20 in @-36,48 --inventory crafter_input
 ]
-on pairedIron38 repeat 150s when time >= 98m30s and done bank and finished @-38,53 >= 60 and finished @-38,48 < 10 do [
+on pairedIron38 repeat 360s when time < 128m and time >= 98m30s and done bank and finished @-38,53 >= 60 and finished @-38,48 < 10 do [
   carry iron-plate 50 out @-38,53
-  carry iron-plate 40 in @-38,48 --inventory crafter_input
+  carry iron-plate 20 in @-38,48 --inventory crafter_input
 ]
-on pairedIron40 repeat 150s when time >= 98m45s and done bank and finished @-40,53 >= 60 and finished @-40,48 < 10 do [
+on pairedIron40 repeat 360s when time < 128m and time >= 98m45s and done bank and finished @-40,53 >= 60 and finished @-40,48 < 10 do [
   carry iron-plate 50 out @-40,53
-  carry iron-plate 40 in @-40,48 --inventory crafter_input
+  carry iron-plate 20 in @-40,48 --inventory crafter_input
 ]
-on pairedIron42 repeat 150s when time >= 99m00s and done bank and finished @-42,53 >= 60 and finished @-42,48 < 10 do [
+on pairedIron42 repeat 360s when time < 128m and time >= 99m00s and done bank and finished @-42,53 >= 60 and finished @-42,48 < 10 do [
   carry iron-plate 50 out @-42,53
-  carry iron-plate 40 in @-42,48 --inventory crafter_input
+  carry iron-plate 20 in @-42,48 --inventory crafter_input
 ]
-on pairedIron44 repeat 150s when time >= 99m15s and done bank and finished @-44,53 >= 60 and finished @-44,48 < 10 do [
+on pairedIron44 repeat 360s when time < 128m and time >= 99m15s and done bank and finished @-44,53 >= 60 and finished @-44,48 < 10 do [
   carry iron-plate 50 out @-44,53
-  carry iron-plate 40 in @-44,48 --inventory crafter_input
+  carry iron-plate 20 in @-44,48 --inventory crafter_input
 ]
-on pairedIron46 repeat 150s when time >= 99m30s and done bank and finished @-46,53 >= 60 and finished @-46,48 < 10 do [
+on pairedIron46 repeat 360s when time < 128m and time >= 99m30s and done bank and finished @-46,53 >= 60 and finished @-46,48 < 10 do [
   carry iron-plate 50 out @-46,53
-  carry iron-plate 40 in @-46,48 --inventory crafter_input
+  carry iron-plate 20 in @-46,48 --inventory crafter_input
 ]
-on pairedIron48 repeat 150s when time >= 99m45s and done bank and finished @-48,53 >= 60 and finished @-48,48 < 10 do [
+on pairedIron48 repeat 360s when time < 128m and time >= 99m45s and done bank and finished @-48,53 >= 60 and finished @-48,48 < 10 do [
   carry iron-plate 50 out @-48,53
-  carry iron-plate 40 in @-48,48 --inventory crafter_input
+  carry iron-plate 20 in @-48,48 --inventory crafter_input
 ]
 
 # The mobile crew and the steel bank have claimed their first sets of
@@ -4931,7 +4934,7 @@ on shelfCopper repeat 300s when done northCopperRow and finished @-63,0 >= 60 an
 # and their coal chest. The new side pickup feeds the eastern furnaces.
 [
   at 108m
-  when done prime and done pitFuel and research fast-inserter and made roboport >= 3
+  when done prime and done pitFuel and built coalMain and made roboport >= 3
   wire @-16,73 medium-electric-pole @-9,70 medium-electric-pole copper
   wire @-9,70 medium-electric-pole @-11,78 medium-electric-pole copper
   burnerRow: decon -13,71,-3,77

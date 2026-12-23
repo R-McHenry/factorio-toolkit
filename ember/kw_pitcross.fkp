@@ -1,0 +1,9 @@
+fkp 3 kw_pitcross
+inst crossing module origin 0,0 rot 0 box -14,68,0,70
+inst crossing/approach literal origin 0,0 rot 0
+inst crossing/coal literal origin 0,0 rot 0
+inst crossing/tunnel literal origin -1,68 rot 0
+net crossing/fuel
+net crossing/ore
+e crossing/coal/1 transport-belt -1,69 W
+e crossing/coal/2 transport-belt -2,69 W

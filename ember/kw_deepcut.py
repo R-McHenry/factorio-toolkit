@@ -52,9 +52,20 @@ def fixture(l):
     for x in range(-19,-32,-1):put('transport-belt',x,62,12)
     for a,b in [(-9,70),(-4,70),(-11,78),(-5,80),(-16,73),(-13,64)]:
         put('medium-electric-pole',a,b)
-    put('transport-belt',-13,70,12)
-    put('fast-inserter',-12,70,4)
-    put('steel-chest',-11,70)
+    from kw_pitcross import crossing
+    coal=crossing()
+    for e in coal.entities.values():
+        if coal.xy(e)!=(-14,70):put(e.name,*coal.xy(e),coal.dir(e) or 0,e.attrs)
+    put('fast-inserter',1,69,4)
+    put('steel-chest',2,69)
+    put('small-electric-pole',1,68)
+    # Keep ore moving in the northward tunnel for the entire coal test.
+    put('fast-inserter',-1,71,8)
+    put('steel-chest',-1,72)
+    put('small-electric-pole',0,71)
+    put('fast-inserter',-1,67,8)
+    put('steel-chest',-1,66)
+    put('small-electric-pole',0,67)
     put('inserter',-14,62,12)
     put('steel-chest',-13,62)
     out=l.with_entities(add=extra)
@@ -68,19 +79,20 @@ def fixture(l):
 def lab(l):
     ore={(x,y):n for x,y,k,n in json.loads(Path('kw_masonry_survey.json').read_text())['ore']
          if k=='iron-ore' and -19<=x<=-1 and 69<=y<=79}
-    ground=Terrain('nauvis',(-55,39,0,85),{}, {'iron-ore':ore})
+    ground=Terrain('nauvis',(-55,39,4,85),{}, {'iron-ore':ore})
     with Oracle(name='kw-deepcut',research='none') as o:
         p=o.paste(fixture(l),terrain=ground)
         print('Revived',p.revived,'dark',p.dark,flush=True)
         def send(body):return o._send("local s=game.get_surface('oracle')\n"+body)
         send("""
         for _,e in pairs(s.find_entities_filtered{name='steel-chest'}) do
-            if e.position.y>=68 then assert(e.insert{name='coal',count=1400}==1400) end
+            if e.position.y>=71 then assert(e.insert{name='iron-ore',count=2000}==2000)
+            elseif e.position.y>=68 then assert(e.insert{name='coal',count=1400}==1400) end
         end""")
         for m in (2,4,6,8,10):
             o.advance(7200)
             row=json.loads(send("""
-            local r={west=0,east=0,engines=0,shops=0,coal=0,leak=0}
+            local r={west=0,east=0,engines=0,shops=0,coal=0,leak=0,tunnel=0}
             for _,e in pairs(s.find_entities_filtered{name='stone-furnace'}) do
                 if e.position.y<50 then
                     local k=e.position.x< -41 and 'west' or 'east'
@@ -90,15 +102,18 @@ def lab(l):
             for _,e in pairs(s.find_entities_filtered{name='steel-chest'}) do
                 if e.position.y<60 then
                     r[e.position.y<50 and 'engines' or 'shops']=e.get_item_count('steel-plate')
-                elseif e.position.y<68 then
+                elseif e.position.y<65 then
                     r.coal=e.get_item_count('coal')
-                    r.leak=e.get_item_count('iron-ore')
+                    r.leak=r.leak+e.get_item_count('iron-ore')
+                elseif e.position.y<68 then
+                    r.tunnel=e.get_item_count('iron-ore')
+                    r.leak=r.leak+e.get_item_count('coal')
                 end
             end
             rcon.print(helpers.table_to_json(r))"""))
             print('Minute',m,row,flush=True)
             if m==6:base=row
-        assert row['leak']==0 and min(row[k] for k in ('engines','shops','coal','west','east'))>0,row
+        assert row['tunnel']>1000 and row['leak']==0 and min(row[k] for k in ('engines','shops','coal','west','east'))>0,row
         rate=(row['west']+row['east']-base['west']-base['east'])/4
         print('Steel per minute in minutes 7 to 10',rate)
         assert rate>=17
