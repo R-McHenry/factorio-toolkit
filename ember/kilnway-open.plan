@@ -19,14 +19,19 @@ from steady50_ninety
   carry construction-robot 16 in @14,4 --name spidertron --inventory spider_trunk
   at 92m40s
   game --file spider.lua state
-  # Complete one ore path before using spare parts on the copper pads.
+  # Keep the same cargo aboard from the mill through the mine stops.
   # The ore pickups and both furnace rows fit under one mobile network.
-  # Close the lower plate line on the first trip west.
-  game --file spider.lua go 9,76
+  # Visit the port gears and both copper stacks before the western pit.
+  game --file spider.lua go -3,68
   when arrived kit-spider
   at +55s
   millCrew: game --file spider.lua state
-  read -19,59,28,94
+  read -23,50,28,94
+  game --file spider.lua go -59,9
+  when arrived kit-spider
+  at +64s
+  shelfCrew: game --file spider.lua state
+  read -78,-30,-34,43
   game --file spider.lua go -143,75
   when arrived kit-spider
   when done westDig
@@ -221,7 +226,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 # Eastern iron and bus relay
 [
   at 99m
-  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or built westBooster or time >= 114m)
+  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or built westBooster or time >= 114m) and ghosts transport-belt <= 1000
   busPort: paste kw_port.fkp @127,88 ghosts strict
   coal: paste kw_headwater_coal.fkp @0,0 ghosts strict
   steelrow: paste sb_head.fkp @0,0 ghosts strict
@@ -234,7 +239,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 ]
 # Belts, inserters, drills and assemblers
 [
-  when done mill and stands roboport >= 9 and made transport-belt >= 5224
+  when done mill and stands roboport >= 9 and made transport-belt >= 5224 and ghosts transport-belt <= 1050
   shop: paste kw_supply_shop.fkp @0,0 ghosts strict
   plantUtilities: paste kw_supply_utilities.fkp @0,0 ghosts strict
 ]
@@ -823,7 +828,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 ]
 [
   at 95m55s
-  read -50,-26,58,94
+  read -78,-30,80,94
   at 96m40s
   game --file spider.lua state
   read 75,-90,446,200
@@ -4416,8 +4421,7 @@ on hiveLatePickup repeat 30s when time >= 123m and finished @-17,-18 >= 2 and ha
 # Extend the end of the mixed belt by eight tiles. The nine new furnaces
 # feed the left lane at the northern bend. The original feed keeps the right.
 [
-  at 104m
-  when done westRelay and done copperInfill and (finished @-8,46 >= 50 or time >= 114m)
+  when done west and done copperInfill
   northCopperRow: paste kw_cured.fkp @0,0 ghosts strict
   wire @-71,3 small-electric-pole @-71,-2 small-electric-pole copper
   wire @-63,3 small-electric-pole @-63,-2 small-electric-pole copper

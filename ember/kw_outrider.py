@@ -65,11 +65,16 @@ WEST = ((-143,75,82),(-116,59,40),(-57,17,48))
 
 def mill_stop(plan):
     """Bring the starter rows up on the way to the western dig."""
-    assert """  game --file spider.lua go 9,76
+    assert """  game --file spider.lua go -3,68
   when arrived kit-spider
   at +55s
   millCrew: game --file spider.lua state
-  read -19,59,28,94
+  read -23,50,28,94
+  game --file spider.lua go -59,9
+  when arrived kit-spider
+  at +64s
+  shelfCrew: game --file spider.lua state
+  read -78,-30,-34,43
   game --file spider.lua go -143,75""" in plan
     for stem in ('kw_beltmill','kw_sortore'):
         if stem=='kw_beltmill':
@@ -79,9 +84,21 @@ def mill_stop(plan):
         stamp=read_layout(stem+'.fkp')
         # Each personal port has 21.213 tiles of reach. Keep three
         # tiles in reserve for the difference between target and stop.
-        assert all(max(abs(x-9),abs(y-76))<=18 for x,y in
+        assert all(max(abs(x+3),abs(y-68))<=18 for x,y in
                    (stamp.xy(e) for e in stamp.entities.values()))
-    print('The opening spider stop reaches both ore feeds and all six lower furnaces.')
+    # The same visit covers the roboport gear feed. The following stop
+    # covers both sides of the mixed copper line, including the return.
+    ports=read_layout('kw_portworks.fkp')
+    assert all(max(abs(x+3),abs(y-68))<=18 for x,y in
+               (ports.xy(e) for e in ports.entities.values()))
+    west=read_layout('forge2west.fkp')
+    copper=read_layout('kw_cured.fkp')
+    critical=[west.xy(e) for e in west.entities.values()]
+    critical.extend(copper.xy(e) for k,e in copper.entities.items() if k.startswith('row/'))
+    critical.extend([(-51,20),(-52,20),(-74,6),(-74,7),(-74,8)])
+    assert len(critical)>100 and all(max(abs(x+59),abs(y-9))<=18 for x,y in critical)
+    assert 'when done west and done copperInfill\n  northCopperRow:' in plan
+    print('Two mobile stops cover the mill, roboport gears, and both copper furnace orders.')
 
 
 def pressline():

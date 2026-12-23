@@ -1,7 +1,22 @@
+# Aim for 0.9 ports/min on ordinary arms. Leave a small gear and steel margin.
 module PortWorks box (-5,-1) (4,7) {
   cell = Literal<file="kw_portworks.ent"> @(0,0)
-  port steel: in steel-plate @(-5,2,s)
-  port iron: in iron-plate @(2,7,s)
-  port relays: out roboport @(1,2,s)
+  port steelL: in steel-plate @cells (-5,2)
+  port steelR: in steel-plate @cells (-3,2)
+  port ironL: in iron-plate @cells (1,7)
+  port ironR: in iron-plate @cells (2,7)
+  port order: in advanced-circuit @cells (-3,0)
+  port blanks: in iron-plate @cells (2,5)
+  port gear: out iron-gear-wheel @cells (2,5)
+  port frames: in steel-plate @cells (0,0)
+  port drive: in iron-gear-wheel @cells (0,0)
+  port chips: in advanced-circuit @cells (0,0)
+  port built: out roboport @cells (0,0)
+  port relays: out roboport @cells (1,2)
+  net iron: ironL rate=0.7/s, ironR rate=0.7/s -> blanks rate=1.4/s
+  net gears: gear rate=0.7/s -> drive rate=0.7/s
+  net steel: steelL rate=0.35/s, steelR rate=0.35/s -> frames rate=0.7/s
+  net circuits: order rate=0.7/s -> chips rate=0.7/s
+  net supply: built rate=0.015/s -> relays rate=0.015/s
 }
 press = PortWorks @(-16,53)

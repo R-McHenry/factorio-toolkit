@@ -1,6 +1,11 @@
 fkp 3 kw_portworks
 inst press module origin -16,53 rot 0 box -5,-1,4,7
 inst press/cell literal origin -16,53 rot 0
+net press/circuits
+net press/gears
+net press/iron
+net press/steel
+net press/supply
 w 0 copper press/cell/17 press/cell/18
 e press/cell/1 assembling-machine-1 -16,53 recipe=roboport
 e press/cell/2 inserter -15,55 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"roboport","type":"item"}}'

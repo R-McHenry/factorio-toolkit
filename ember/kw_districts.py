@@ -207,9 +207,9 @@ def compile_zones(save=False):
 SCOUT = ('Spider crew and eastern iron', 'when done eastSurvey', 'plantEastIron east2')
 FACTORY = [
     ('Construction supplies', 'at 96m\n  when done scoutHome and (built westQuarry or made roboport >= 2 or time >= 112m)', 'plantWorks'),
-    ('Eastern iron and bus relay', 'at 99m\n  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or built westBooster or time >= 114m)',
+    ('Eastern iron and bus relay', 'at 99m\n  when done plantWorks and ((built westQuarry and made roboport >= 3 and made stone-furnace >= 125) or built westBooster or time >= 114m) and ghosts transport-belt <= 1000',
      'busPort coal steelrow mill cuMill oreline'),
-    ('Belts, inserters, drills and assemblers', 'when done mill and stands roboport >= 9 and made transport-belt >= 5224',
+    ('Belts, inserters, drills and assemblers', 'when done mill and stands roboport >= 9 and made transport-belt >= 5224 and ghosts transport-belt <= 1050',
      'shop plantUtilities'),
     ('Second iron line and construction yard', 'when done shop and stands roboport >= 11 and made transport-belt >= 6074 and ghosts transport-belt <= 1050',
      'secondMill plantBulk steelPort minePort'),
@@ -424,7 +424,9 @@ def check_priority():
     assert ready(0,96,ports=2) and ready(0,96,built=['westQuarry']) and not ready(0,110,ports=1) and ready(0,112)
     assert ready(1,108,ports=3,furnaces=78,built=['westQuarry']) and not ready(1,108,ports=3,furnaces=77,built=['westQuarry'])
     assert ready(1,114) and not ready(1,114,previous=False)
-    assert ready(2,belts=1650,standing=9) and not ready(2,belts=1649,standing=9)
+    assert ready(1,114,ghosts=1000) and not ready(1,114,ghosts=1001)
+    assert not ready(2,belts=1650,standing=9,ghosts=1051)
+    assert ready(2,belts=1650,standing=9,ghosts=1050) and not ready(2,belts=1649,standing=9)
     assert ready(3,belts=2500,standing=11,ghosts=1050) and not ready(3,belts=2500,standing=11,ghosts=1051)
     assert ready(4,standing=13,tech=['advanced-material-processing']) and not ready(4,standing=13)
     # At 145m the old condition rejected a free AM2 line because 44 AM1s
