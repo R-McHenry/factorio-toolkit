@@ -10,6 +10,8 @@ if mode=="pit" then x0,x1,y0,y1=481,568,-171,-114 end
 if mode=="mill" then x0,x1,y0,y1=267,457,-121,-37 end
 if mode=="works" then x0,x1,y0,y1=174,375,-36,150 end
 if mode=="skirt" then x0,x1,y0,y1=230,366,160,254 end
+if mode=="oil" then x0,x1,y0,y1=120,222,112,272 end
+if mode=="steam" then x0,x1,y0,y1=-10,126,58,138 end
 local a=s.find_entities_filtered{force="enemy",type="unit",area={{x0,y0},{x1,y1}}}
 if #a==0 then return end
 local n=0

@@ -1,0 +1,151 @@
+from kilnway_deck485a
+# The orbital construction orders already exist. Rebind the intake to the carried ghosts.
+[
+  game --file kw_threat.lua
+  game --file platform.lua state name=Kilnway
+  game --file kw_cargo.lua supply
+  read -15,-13,15,25 on platform-1
+  intake: paste kw_cargo_intake.fkp @0,0 ghosts on platform-1
+  when built intake
+  rimClear: decon -4,-11,4,-10 on platform-1
+  when built rimClear
+  game --file kw_rimfill.lua order
+]
+[
+  game --file kw_assault.lua sweep
+  game --file kw_restock.lua productivity-module advanced-circuit 20 253,75 253,79 253,84 260,76
+  carry steel-plate 100 in @346,176
+  carry steel-plate 100 in @352,176
+  carry steel-plate 100 in @304,108
+]
+on modules repeat 65s when have advanced-circuit >= 15 do game --file kw_restock.lua productivity-module advanced-circuit 15 260,76 260,79 260,82 260,85
+on purpleSteel repeat 174s when have steel-plate >= 180 do game --file kw_restock.lua electric-furnace steel-plate 40 253,107 253,110 253,113
+[
+  at 485m
+  when have steel-plate < 1150
+  carry steel-plate 90 out @468,-70
+  carry steel-plate 90 out @475,-70
+  carry steel-plate 90 out @487,-70
+]
+[
+  at 486m
+  when have steel-plate < 1150
+  carry steel-plate 90 out @468,-68
+  carry steel-plate 90 out @475,-68
+  carry steel-plate 90 out @487,-68
+]
+[
+  at 487m
+  when have steel-plate < 1150
+  carry steel-plate 90 out @468,-66
+  carry steel-plate 90 out @475,-66
+  carry steel-plate 90 out @487,-66
+]
+[
+  at 488m
+  when have steel-plate < 1150
+  carry steel-plate 90 out @468,-64
+  carry steel-plate 90 out @475,-64
+  carry steel-plate 90 out @487,-64
+]
+[
+  at 489m
+  when have steel-plate < 1150
+  carry steel-plate 90 out @468,-62
+  carry steel-plate 90 out @475,-62
+  carry steel-plate 90 out @487,-62
+]
+[
+  at 490m
+  when have steel-plate < 1150
+  carry steel-plate 90 out @468,-60
+  carry steel-plate 90 out @475,-60
+  carry steel-plate 90 out @487,-60
+]
+on fuelReserve repeat 380s when have uranium-fuel-cell >= 25 do carry uranium-fuel-cell 5 in @-12,-11 --inventory fuel
+[
+  when research space-science-pack
+  orbitScience: paste kw_cargo_orbit.fkp @0,0 ghosts on platform-1
+  request @311,91 cargo-landing-pad space-science-pack=600
+  request @11,-1 requester-chest military-science-pack=12 chemical-science-pack=100 production-science-pack=24 utility-science-pack=24 space-science-pack=60 automation-science-pack=40 logistic-science-pack=40
+]
+on intakeFilters repeat 40s when research space-science-pack do game --file kw_cargo.lua filters
+on spaceMetal repeat 59s when have steel-plate >= 80 and have space-platform-foundation < 230 do game --file kw_restock.lua space-platform-foundation steel-plate 100 346,176 352,176 304,108
+on plasticCoal repeat 57s when have coal >= 100 do game --file kw_restock.lua plastic-bar coal 50 98,96 102,96 106,96
+on moreNuclear repeat 170s when have iron-plate >= 85 and have uranium-fuel-cell < 250 do game --file kw_restock.lua uranium-fuel-cell iron-plate 75 443,56
+on blueBoards repeat 72s when have advanced-circuit >= 9 do game --file kw_restock.lua processing-unit advanced-circuit 10 270,14 270,17 270,20
+on boiler repeat 130s when alert no-fuel boiler >= 2 and have rocket-fuel >= 120 do (
+  carry rocket-fuel 14 in @17,82 --inventory fuel
+  carry rocket-fuel 14 in @17,86 --inventory fuel
+  carry rocket-fuel 14 in @20,82 --inventory fuel
+  carry rocket-fuel 14 in @20,86 --inventory fuel
+  carry rocket-fuel 14 in @23,82 --inventory fuel
+  carry rocket-fuel 14 in @23,86 --inventory fuel
+  carry rocket-fuel 14 in @26,82 --inventory fuel
+  carry rocket-fuel 14 in @26,86 --inventory fuel
+  carry rocket-fuel 14 in @29,82 --inventory fuel
+  carry rocket-fuel 14 in @29,86 --inventory fuel
+  carry rocket-fuel 14 in @32,82 --inventory fuel
+  carry rocket-fuel 14 in @32,86 --inventory fuel
+  carry rocket-fuel 14 in @35,82 --inventory fuel
+  carry rocket-fuel 14 in @35,86 --inventory fuel
+  carry rocket-fuel 14 in @38,82 --inventory fuel
+  carry rocket-fuel 14 in @38,86 --inventory fuel
+)
+on core repeat 32s when have land-mine >= 50 do game --file kw_ridge_contact.lua core
+# The shops consume the four feeds in parallel. Release full furnaces while
+# the copper belt is backed up. Leave a plate reserve in each stack.
+on cables repeat 103s when have copper-plate >= 160 do game --file kw_restock.lua copper-cable copper-plate 62 20,-25 32,-25 43,-25 54,-25
+on instruments repeat 78s when have copper-plate >= 130 do game --file kw_restock.lua copper-cable copper-plate 64 251,-11 251,-14 258,-11 258,-14
+on chipFeed repeat 104s when have electronic-circuit >= 190 do game --file kw_restock.lua advanced-circuit electronic-circuit 16 16,-23 24,-23 28,-23 36,-23 39,-23 47,-23 50,-23 58,-23
+on attacks repeat 43s when have land-mine >= 60 and robots construction idle >= 50 do game --file kw_assault.lua sweep
+on coalBombs repeat 75s when have land-mine < 1550 do game --file kw_restock.lua explosives coal 40 4,-39 4,-45
+on acidBombs repeat 72s when have land-mine < 1650 do game --file kw_restock.lua explosives sulfur 40 4,-39 4,-45
+on mineSteel repeat 70s when have land-mine < 1550 do game --file kw_restock.lua land-mine steel-plate 20 0,-39 0,-45 8,-39 8,-45
+on strays repeat 52s when have land-mine >= 25 do game --file kw_ridge_contact.lua south
+on coalStore repeat 75s when have coal < 350 do carry coal 140 out @54,51
+on defense repeat 70s when have land-mine >= 65 do game --file kw_ridge_contact.lua
+on eastAcid repeat 120s when have iron-plate >= 60 do game --file kw_restock.lua sulfuric-acid iron-plate 25 221,32
+on longArms repeat 100s when have long-handed-inserter < 49 do (
+  game --file kw_restock.lua long-handed-inserter inserter 24 0,6 95,73
+  game --file kw_restock.lua long-handed-inserter iron-plate 44 0,6 95,73
+  game --file kw_restock.lua long-handed-inserter iron-gear-wheel 26 0,6 95,73
+)
+on quickArms repeat 90s when have fast-inserter < 65 do (
+  game --file kw_restock.lua fast-inserter inserter 24 -14,46 5,12 95,81
+  game --file kw_restock.lua fast-inserter electronic-circuit 36 -14,46 5,12 95,81
+  game --file kw_restock.lua fast-inserter iron-plate 36 -14,46 5,12 95,81
+)
+on diggers repeat 96s when have electric-mining-drill < 17 do (
+  game --file kw_restock.lua electric-mining-drill iron-gear-wheel 45 -81,43 28,32 136,82
+  game --file kw_restock.lua electric-mining-drill iron-plate 80 -81,43 28,32 136,82
+  game --file kw_restock.lua electric-mining-drill electronic-circuit 24 -81,43 28,32 136,82
+)
+on frames repeat 180s when have electronic-circuit >= 390 do game --file kw_restock.lua flying-robot-frame electronic-circuit 18 207,151 207,154 207,157 207,160 207,163 207,166
+on quarry repeat 24s when have land-mine >= 36 do game --file kw_ridge_contact.lua pit
+on carriers repeat 168s when robots logistic < 160 and have advanced-circuit >= 10 do game --file kw_restock.lua logistic-robot advanced-circuit 14 220,119
+on redCord repeat 118s when have copper-plate >= 45 do game --file kw_restock.lua copper-cable copper-plate 72 241,28
+on copperRed repeat 105s when have copper-plate >= 120 do game --file kw_restock.lua copper-cable copper-plate 64 241,28 218,71 251,-11 258,-11
+on northRed repeat 80s when have electronic-circuit >= 25 do game --file kw_restock.lua advanced-circuit electronic-circuit 18 251,-7 251,-4 251,-1 258,-7 258,-4 258,-1
+on flank repeat 34s when have land-mine >= 35 do game --file kw_ridge_contact.lua mill
+on inner repeat 51s when have land-mine >= 35 do game --file kw_ridge_contact.lua works
+on sulfurEast repeat 71s when have sulfur < 120 and have land-mine < 1250 do (
+  carry sulfur 46 out @213,50
+  carry sulfur 30 out @217,32
+)
+on skirt repeat 65s when have land-mine >= 100 do game --file kw_ridge_contact.lua skirt
+[
+  at 490m
+  game --file platform.lua state name=Kilnway
+  game --file kw_threat.lua
+  at 494m
+  game --file platform.lua state name=Kilnway
+  game --file kw_threat.lua
+  at 496m55s
+  game --file kw_threat.lua
+  game --file platform.lua state name=Kilnway
+  read -15,-13,15,25 on platform-1
+  read -380,-311,590,275
+  save kilnway_rim497a
+]
+end 497m
