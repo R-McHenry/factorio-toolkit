@@ -1,5 +1,6 @@
 """Compare common game ticks or run an observation from Kilnway.
 
+  python -B kw_window.py --brief kw_gearfront136 kw_directarms108 --end 108
   python -B kw_window.py kw_spring136 kw_watch132 --start 115 --end 132
   python -B kw_window.py --play kw_next --end 127
   python -B kw_window.py --parallel --final-only --play kw_next98 --end 98
@@ -65,7 +66,7 @@ def read(stem):
     return rows
 
 
-def report(series,start=None,end=None):
+def report(series,start=None,end=None,brief=False):
     common=set.intersection(*(set(d) for d in series.values()))
     times=sorted(t for t in common if (start is None or t>=3600*start) and
                  (end is None or t<=3600*end))
@@ -73,6 +74,21 @@ def report(series,start=None,end=None):
     a,b=times[0],times[-1]
     last=next(t for t in times if t>=b-5*3600)
     print(f'Shared game minutes {a/3600:g} to {b/3600:g}. Recent window {(b-last)/3600:g} min.')
+    if brief:
+        # One row per run, always at identical ticks. Counts on the left
+        # are standing. The rest are items made during the common window.
+        products=('electric-mining-drill','inserter','long-handed-inserter','assembling-machine-1',
+                  'assembling-machine-2','engine-unit','advanced-circuit','chemical-science-pack')
+        width=max(6,max(map(len,series)))
+        print(f'{"record":<{width}}  sites ports  bots  open | drill  arms  long   AM1   AM2 motor  reds  blue | research')
+        for name,d in series.items():
+            r=d[b]
+            station=(structures(r),r['stands'].get('roboport',0),sum(r['robots']),sum(r['ghosts'].values()))
+            made=[r['made'].get(k,0)-d[a]['made'].get(k,0) for k in products]
+            tech,progress=r['research'][:2]
+            print(f'{name:<{width}} '+''.join(f'{n:6d}' for n in station)+' |'+''.join(
+                  f'{n:6d}' for n in made)+f' | {tech} {progress:.1%}')
+        return
     totals=[]
     for name,d in series.items():
         prev,now=d[a],d[b]
@@ -471,6 +487,7 @@ def main():
     ap.add_argument('names',nargs='*')
     ap.add_argument('--start',type=int)
     ap.add_argument('--end',type=int,help='Absolute game minute. A preview may continue beyond the source end.')
+    ap.add_argument('--brief',action='store_true',help='Compare installed capacity and production at the same game ticks in one row per run.')
     ap.add_argument('--fronts',action='store_true',help='Check installed pieces against issued stamp orders in recorded site reads.')
     ap.add_argument('--supply',action='store_true',help='Compare construction output and both sets of starter inserters.')
     ap.add_argument('--starter',action='store_true',help='Check early build milestones and the original lab belt for misplaced items.')
@@ -521,7 +538,7 @@ def main():
     if args.play and len(rows[args.play])<2:
         print('Stopped before a second interval. Check',record(args.play,'.log'))
         return code or 1
-    report(rows,args.start,args.end)
+    report(rows,args.start,args.end,brief=args.brief)
     if args.supply:
         for name in args.names:supplies(name,rows[name],args.end)
     if args.fronts:
