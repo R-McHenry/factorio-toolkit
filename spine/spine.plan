@@ -525,30 +525,31 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua board x=0 y=-42
       latef: game --file spider.lua list
       game --file lua/first.lua research-speed-3 research-speed-4 research-speed-5 laser-shooting-speed-4 mining-productivity-3      # what needs no yellow pack: the rockets take every structure until coal gives plastic
-      when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
-      [ # a nest settled east of the wall, and its raids ate the pickets before it, with a thousand robots an hour that put them back: a stand with its own port, and mines over the nest
-        east1: paste out/outpost.fkp @0,0 ghosts
-        when built east1
-        paste out/sown.fkp @0,0 ghosts
-      ]
-      [ # the first metal packs that land pay for plastic out of coal
-        when have metallurgic-science-pack >= 300
-        game --file lua/first.lua coal-liquefaction
-      ]
-      paste out/mark2.fkp @0,0 ghosts
-      game --file out/cargo_fulgora.lua hub=swallow trip=0
-      game --file spider.lua drop platform=swallow x=-12 y=2 spiders=0 accumulator=54 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2
-      at +30s
-      game --file spider.lua empty x=-12 y=-4 radius=12
-      at +40s
-      yard1f: paste out/fulgora_base.fkp @0,0 ghosts on fulgora
-      at +1m
-      game --file spider.lua go 2,-14       # its robots reach 21 cells: the west side first, then the east
-      when built yard1f
+      (
+        [ # a nest settled east of the wall, and its raids ate the pickets before it, with a thousand robots an hour that put them back: a stand with its own port, and mines over the nest
+          east1: paste out/outpost.fkp @0,0 ghosts
+          when built east1
+          paste out/sown.fkp @0,0 ghosts
+        ]
+        [
+          when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
+          paste out/mark2.fkp @0,0 ghosts
+          game --file out/cargo_fulgora.lua hub=swallow trip=0
+          game --file spider.lua drop platform=swallow x=-12 y=2 spiders=0 accumulator=54 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2
+          at +30s
+          game --file spider.lua empty x=-12 y=-4 radius=12
+          at +40s
+          yard1f: paste out/fulgora_base.fkp @0,0 ghosts on fulgora
+          at +1m
+          game --file spider.lua go 2,-14       # its robots reach 21 cells: the west side first, then the east
+          when built yard1f
+        ]
+      )
       carry logistic-robot 10 in @14,-6 --name roboport on fulgora
       game --file out/cargo_fulgora.lua pad=-4,-10 trip=2
       game --file out/cargo_fulgora.lua hub=swallow trip=2
       game --file lua/route.lua name=swallow home=firearm-magazine<1000 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:loaded fulgora:quiet>60
+      game --file lua/first.lua coal-liquefaction      # the first metal packs that land pay for plastic out of coal, before anything else asks for them
       scrap1: paste out/scrap.fkp @0,0 ghosts on fulgora
       when built scrap1
       game --file out/cargo_fulgora.lua pad=-4,-10 trip=3
