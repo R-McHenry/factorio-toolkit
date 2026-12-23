@@ -38,7 +38,7 @@ works = [  # the north row: what goes from machine to machine, the loop's side, 
     "inserter -63,-295 S" + pick("bioflux", "nutrients"), "inserter -61,-295 N" + under("rocket-fuel", 200),
     "fast-inserter -60,-295 S" + pick("spoilage"),
     # the inner row
-    "inserter -77,-289 N", "bulk-inserter -75,-291 E", "fast-inserter -73,-293 N" + pick("bioflux", "nutrients"), "bulk-inserter -71,-291 W", "inserter -69,-289 N",
+    "inserter -77,-289 N", "bulk-inserter -75,-291 E" + pick("nutrients"), "fast-inserter -73,-293 N" + pick("bioflux", "nutrients"), "bulk-inserter -71,-291 W" + pick("nutrients"), "inserter -69,-289 N",
     "fast-inserter -61,-291 W", "passive-provider-chest -60,-291", "inserter -59,-291 W" + pick("spoilage"),
     # off the loop into stock, and robots' things onto it
     "inserter -80,-293 E" + pick("carbon-fiber"), 

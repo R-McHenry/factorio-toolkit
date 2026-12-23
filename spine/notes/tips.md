@@ -304,3 +304,7 @@
 - A rocket leaves full or when it is asked by name. The first platform stood finished but for four collectors, four lay in the store, a rocket stood ready, and nothing moved for four hours: the silo flies the odd
   pieces of a ship only from a store with a whole rocket of them. What is left over at the end of a count has to be asked for as such (`lua/odds.lua`; `lab/whole_rocket.py` says which kinds).
 - A base that falls asleep looks like a base that is dying: plates, circuits and power all sank together. Look at a furnace first. If it says its output is full, nothing is broken, something further on is not asked for.
+- Every hand on Gleba is told what it may take, also between two machines that make and eat one thing: what the first one makes rots in its tray, and a hand with a rotted nutrient in it waits for ever before a chamber
+  that will not have it. The second egg chamber made three eggs in sixty hours, the labs got half the packs, and nothing showed: the first one worked. A pair of machines is two machines; look at what each has made.
+- A landing pad that asks for its planet's parts takes them out of any hold that comes by. A ship bound elsewhere keeps its load by its timetable (`keeps`).
+- Look at what is under a drill before it is pasted: the coal of Vulcanus was dug at the field's thin edge, five hundred ore to a drill, and with it went carbon, carbide and the packs. A field's heart costs twenty belts more.

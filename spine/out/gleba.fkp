@@ -197,9 +197,9 @@ e hands/12 inserter -63,-295 S filters='[{"index":1,"name":"bioflux","quality":"
 e hands/13 inserter -61,-295 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":200}'
 e hands/14 fast-inserter -60,-295 S filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
 e hands/15 inserter -77,-289
-e hands/16 bulk-inserter -75,-291 E
+e hands/16 bulk-inserter -75,-291 E filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]' use_filters=true
 e hands/17 fast-inserter -73,-293 filters='[{"index":1,"name":"bioflux","quality":"normal","comparator":"="},{"index":2,"name":"nutrients","quality":"normal","comparator":"="}]' use_filters=true
-e hands/18 bulk-inserter -71,-291 W
+e hands/18 bulk-inserter -71,-291 W filters='[{"index":1,"name":"nutrients","quality":"normal","comparator":"="}]' use_filters=true
 e hands/19 inserter -69,-289
 e hands/20 fast-inserter -61,-291 W
 e hands/21 passive-provider-chest -60,-291
