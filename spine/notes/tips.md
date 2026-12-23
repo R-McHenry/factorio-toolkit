@@ -14,7 +14,7 @@
   the belt and limit each item by circuit. Bulk on ordinary belts. Measure its rates in the sim.
 - A short plan: paste a district, wait on something meaningful, paste the next; triggers and parallel
   tracks. Many carry/turn/at lines for one machine means a belt or circuit is missing (first minutes excepted).
-- The ground matches the design: change the design, compile, paste over; `decon --dropped`; `fk compare`.
+- The ground matches the design: change the design, compile, paste over; `decon --dropped FILE --of NAME` (without the name it takes every paste that shares one pole with the file); `fk compare`.
   The starter is scaffolding, out of the way, taken out when replaced.
 - Rework is cheap; awkward to add to = look at the structure first. If it would not draw as a pretty SVG, it
   has debt. Look at the whole base this way at each milestone.

@@ -180,3 +180,8 @@ A paste joins its poles to `+stands` poles. If one of those is not standing, nor
 ## A net written twice is the last one
 `silo.fk` had `net rf: ... -> silo.feed rate=0.2/s` and, two lines below, `net rf: ... -> kept.feed rate=0.1/s`. The compile is `complete` and the first is gone: a silo without a hand for its rocket fuel.
 Expected: a finding, or the two read as one net. What I do: `district` counts the names.
+
+## `--dropped` takes the neighbours too
+`python -m fk remove --dropped copper2.fkp` (the old design's file, on a bench) took 3,682 pieces, the design's own 1,700 among them, with the steelworks, the far iron and the far coal: "a paste standing where the
+layout stands" is any paste with one row on one of the layout's cells, and districts that hang on each other's poles share those. Expected: the rows of pastes of that name, or a line that says which other pastes it
+is about to take from. What I do: always `--of NAME`.
