@@ -1,0 +1,5 @@
+# The ring's second stands, written by make_thick.py: see there.
+module Ring box (395, -185) (585, -25) {
+  l = Literal<file="ents/thick.ent"> @(0, 0)
+}
+ring = Ring @(0, 0)

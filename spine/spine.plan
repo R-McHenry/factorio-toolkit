@@ -373,6 +373,7 @@ paste out/plant.fkp @0,0 ghosts
       ring: paste out/lasers.fkp @0,0 ghosts     # a ring inside the mines, on the new power: it holds the base when the spider is gone
       when built ring
       paste out/nuclear_b.fkp @0,0 ghosts   # the other half of it
+      paste out/thick.fkp @0,0 ghosts       # and a second stand between each two at the corner where most comes
     ]
     [ # the silo sends up whatever a platform's ghosts lack, starter packs too, and brings packs down to the pad
       when built heavy and built yellow and built nook

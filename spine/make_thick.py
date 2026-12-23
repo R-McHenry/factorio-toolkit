@@ -1,0 +1,36 @@
+"""The ring's second stands where most comes: along the far copper's north and east, between the stands of make_lasers.py, for thirteen nests lie a hundred cells north of that corner
+and four lasers to every 26 cells went by the forty an hour there."""
+from base import *
+from make_guard import ROWS
+from make_lantern import ent
+from make_all import ORDER
+from lines import stood
+import make_lasers as L
+SIDES = [r for r in ROWS if r[0][0] >= 400 and r[1][1] <= -28 and r[0][1] <= -72]
+L.bad |= Stands([n for n in ORDER if n not in ("thick", "lantern", "swallow")]).cells
+
+if __name__ == "__main__":
+    taken, turrets, poles = set(), [], []
+    for (x0, y0), (x1, y1) in SIDES:
+        along = x1 > x0
+        inward = L.IN if along else -L.IN
+        n = max(x1 - x0, y1 - y0)
+        for i in range(0, n + 1, L.EACH):                # the first ones stand at 13, 39, ...
+            x, y = (x0 + i, y0 + inward) if along else (x0 + inward, y0 + i)
+            got = L.room(x, y, 3, taken) or L.room(x, y, 2, taken)
+            if not got:
+                print("  no stand at", (x, y))
+                continue
+            p, ts = got
+            poles.append(p); turrets += ts
+            for q in (p, *ts):
+                taken |= L.box2(*q)
+    ent("thick", [f"laser-turret {x},{y}" for x, y in turrets])
+    print(len(turrets), "lasers,", len(poles), "poles")
+    d, lay = district("thick", box=(395, -185, 585, -25), edit=lambda d, lay: (d, stood(lay, poles)))
+    ring = {k for k in lay.entities if not k.startswith("+stands")}
+    tied = {k for w in lay.wires if w.a in ring or w.b in ring for k in (w.a, w.b) if lay.entities[k].name != "substation"}
+    out = os.path.join(OUT, "thick.fkp")
+    write_layout(lay.with_entities(remove=[k for k in lay.entities if k not in ring | tied]), out)
+    q = read_layout(out)
+    print(f"  thick: {len(q.entities)} pieces, joined to no standing pole:", islands(q))
