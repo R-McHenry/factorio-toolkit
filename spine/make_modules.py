@@ -20,8 +20,8 @@ WANT = {  # rib: {recipe or machine: modules}
 # a rib whose machines all work and still hold up the rest: the same machines, a grade faster. out/fast_RIB.fkp
 FAST = {"yellow": {"low-density-structure": [P] * 4},
         "oil": {"land-mine": ["speed-module"] * 4, "sulfur": ["speed-module"] * 3}}      # one maker for every mine there is: the sown grounds take four thousand an hour; and the one plant their sulfur comes from
-# and one plant that gives way: petroleum went into plastic, sulfur had none, and the mines stood at nothing. Mines take a sixteenth of what a plastic plant does
-YIELD = {"oil": {"pl1/m/m": {"connect_to_logistic_network": "true", "logistic_condition": json.dumps({"comparator": ">", "constant": 100, "first_signal": {"name": "land-mine", "type": "item"}}, separators=(",", ":"))}}}
+# and two plants that give way (one alone leaves its share to the others): petroleum went into plastic, sulfur had none, and the mines stood at nothing. Mines take a sixteenth of what a plastic plant does
+YIELD = {"oil": {p + "/m/m": {"connect_to_logistic_network": "true", "logistic_condition": json.dumps({"comparator": ">", "constant": 100, "first_signal": {"name": "land-mine", "type": "item"}}, separators=(",", ":"))} for p in ("pl1", "pl2")}}
 for head, rib, want in [("mods_", *t) for t in WANT.items()] + [("fast_", *t) for t in FAST.items()]:
     lay, n = read_layout(os.path.join(OUT, rib + ".fkp")), 0
     keep = {}

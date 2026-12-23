@@ -78,4 +78,5 @@ cover power
 cover stands
 e mines/a/m/m assembling-machine-3 194,152 recipe=land-mine items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e pl1/m/m chemical-plant 160,152 recipe=plastic-bar connect_to_logistic_network=true items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]' logistic_condition='{"comparator":">","constant":100,"first_signal":{"name":"land-mine","type":"item"}}'
+e pl2/m/m chemical-plant 165,152 recipe=plastic-bar connect_to_logistic_network=true items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]' logistic_condition='{"comparator":">","constant":100,"first_signal":{"name":"land-mine","type":"item"}}'
 e su1/m/m chemical-plant 176,152 recipe=sulfur items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
