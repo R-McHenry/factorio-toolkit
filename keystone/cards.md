@@ -16,15 +16,27 @@ F counts up from the kit, B counts back from the win. One layer's needs are its 
 ## F2. The shelves: near fields smelt where they lie
 | | |
 |---|---|
-| **Gives** | *188 iron and 94 copper plates a minute on two belts at the head of the bus (100,96 and 106,94)* |
-| **Needs, once** | *15 electric drills, 15 stone furnaces, 32 inserters, 420 belts, 33 poles, 3 roboports* |
-| **Needs, running** | *coal 0.4 a second, 1.4 MW* |
+| **Gives** | **187 iron and 94 copper plates a minute, steady, on two belts at the head of the bus (100,96 and 106,94)**; benches for inserters and belts; reach as far as the head |
+| **Needs, once** | 17 electric drills, 15 stone furnaces, 36 inserters, 419 belts, 34 medium poles, 3 roboports (the kit's last) |
+| **Needs, running** | coal **90 a minute dug, about 20 burnt**; **1.6 MW** |
 | **Needs, known** | electric mining drills |
-| **Shown by** | `shelf.plan` from F1's save: playing now |
+| **Shown by** | `shelf.plan` from F1's save: shelves at 24:50, all of it at 37:20. Rates on the bench `drain-f2`, 11 minutes with drains at both ends |
+| **Still standing in** | nothing in the layer; the drains were the bench's only |
+
+The slow part is the trunks: 330 belts take 12 minutes from one bench. Kit poles left after F2: about 25, and none can be made before steel.
+
+## F3. The mall on the bus head
+| | |
+|---|---|
+| **Gives** | *belts, undergrounds, splitters, inserters, assemblers, drills, furnaces, pipes, poles of wood, labs, each to a limit* |
+| **Needs, once** | *24 assemblers, 81 inserters, 232 belts, 24 medium poles* |
+| **Needs, running** | *F2's plates, stone and wood by robot* |
+| **Shown by** | `mall.plan` from F2's save: playing |
 | **Still standing in** | nothing |
 
 ## The gap
-Between F2 and B2: red to utility science, the mall, oil, the silo, four planets. F3 is next: the bus head, circuits and a mall on it.
+Between F3 and B2: all science, steel, oil, the far ore, the silo and four planets. After F3 comes red and green science, then steel,
+since medium poles run out with F3.
 
 ## B4. Aquilo's flight and works (open)
 Needs *9,000 metallurgic, 8,500 electromagnetic, 12,000 agricultural and 5,500 cryogenic packs* brought to Nauvis's labs or made on the spot.
@@ -57,5 +69,8 @@ Flights of the reference ship, same hull each time:
 | path | none | plain | **lost** at 25 % of Fulgora-Aquilo |
 | mid | damage 4, speed 4, explosives 3 | plain | **lost** at 79 % of Fulgora-Aquilo, 21 big asteroids round it, 7,400 rockets aboard |
 | spine | damage 6, speed 6, explosives 8 | plain | Aquilo unhurt; stalled at 7 % to 25 % of the last leg for want of ore, stopped by me |
-| a | damage 4, speed 4, explosives 6 | piercing | flying |
-| b | damage 6, speed 6, explosives 8 | piercing | flying |
+| a | damage 4, speed 4, explosives 6 | piercing | Aquilo unhurt; **lost** at 18 % of the last leg with 5,660 rockets aboard and 12 turrets empty |
+| b | damage 6, speed 6, explosives 8 | piercing | half way along the last leg unhurt, 5,170 rockets left; still flying |
+
+What our ship must do better: more launchers, and a short way from the hold to each. In every loss the hold was more than half full.
+With piercing rounds brought from home, the ammunition stops eating the oxidizer's ore, and the tanks stay full all the way.

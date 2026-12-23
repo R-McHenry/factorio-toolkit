@@ -1,0 +1,3 @@
+in1: inserter -1,0 S
+in2: inserter 1,0 S
+out: inserter 0,-4 S

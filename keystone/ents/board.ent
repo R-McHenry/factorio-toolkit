@@ -1,0 +1,2 @@
+# a hand facing the side it picks from (north), turned with rot
+h: $hand 0,0 N

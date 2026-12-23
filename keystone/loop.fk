@@ -1,0 +1,37 @@
+# Pieces round a mixed belt that runs in a ring. Whatever boards the ring does so through a hand that reads the whole ring
+# and stops at that item's limit, so no item can crowd out another. (The idea is Spine's, sushi.fk; the pieces are ours.)
+import Assembler from "machines.fk"
+module Reader box (0, 0) (0, 0) {
+  t = Literal<file="ents/ringtile.ent"> @(0, 0)
+  set b: circuit_read_hand_contents = true
+  set b: circuit_contents_read_mode = 2
+  port count: wire b.circuit
+}
+# A hand that boards one item, picking from its north.
+module Board<item, limit> box (0, 0) (0, 0) {
+  l = Literal<file="ents/board.ent", hand=inserter> @(0, 0)
+  set h: use_filters = true
+  set h: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h: circuit_enabled = true
+  set h: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  port gate: wire h.circuit
+}
+# A maker inside the ring: parts from the top run (row 0), its product to the bottom run (row 6).
+module Inside<recipe, limit> box (-1, 1) (1, 5) {
+  l = Literal<file="ents/inside.ent"> @(0, 0)
+  a = Assembler<entity=assembling-machine-1, recipe=$recipe> @(0, 3)
+  set out: circuit_enabled = true
+  set out: circuit_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
+  port gate: wire out.circuit
+}
+# A maker outside it (the ring at row 1, the product belt at row -5) while the robots' stock is under `limit`.
+module Outside<recipe, limit> box (-1, -4) (1, 0) {
+  l = Literal<file="ents/outside.ent"> @(0, 0)
+  a = Assembler<entity=assembling-machine-1, recipe=$recipe> @(0, -2)
+  set out: connect_to_logistic_network = true
+  set out: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
+}
+module Ask<item, count> box (0, 0) (0, 0) {
+  h = Literal<file="ents/ask.ent"> @(0, 0)
+  set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: $item, quality: normal, comparator: "=", count: $count}]}]}
+}
