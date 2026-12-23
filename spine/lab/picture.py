@@ -1,5 +1,9 @@
-"""python lab/picture.py OUT.png [SURFACE] [SCALE] [X0,Y0,X1,Y1]: all that spine.plan pastes on a surface, as it stands at the end, a colour a kind."""
-import re, sys
+"""python lab/picture.py OUT.png [SURFACE] [SCALE] [X0,Y0,X1,Y1]: all that spine.plan pastes on a surface, as it stands at the end, a colour a kind.
+With --game FOLDER what stands in that game now, ghosts darker."""
+import re, subprocess, sys
+FOLDER = sys.argv.pop(sys.argv.index("--game") + 1) if "--game" in sys.argv else None
+if FOLDER:
+    sys.argv.remove("--game")
 sys.path.insert(0, "C:/fk/spine")
 from base import *
 from PIL import Image, ImageDraw
@@ -11,7 +15,12 @@ KIND = [("transport-belt", (232, 190, 60)), ("underground", (190, 140, 30)), ("s
         ("chest", (200, 200, 90)), ("roboport", (240, 150, 190)), ("silo", (245, 245, 245)), ("land-mine", (150, 50, 50)), ("turbine", (140, 140, 150)), ("engine", (140, 140, 150)), ("reactor", (90, 230, 90)),
         ("exchanger", (160, 120, 120)), ("wall", (120, 120, 120)), ("turret", (200, 60, 60)), ("solar", (40, 60, 120)), ("accumulator", (90, 110, 140))]
 gone, seen = set(), {}
-for l in open(os.path.join(HERE, "spine.plan"), encoding="utf8"):
+if FOLDER:
+    for l in subprocess.run([sys.executable, "-m", "fk", "game", "--file", os.path.join(HERE, "lab", "standing.lua"), surface, "--sim", "--folder", FOLDER], capture_output=True, text=True).stdout.splitlines():
+        n, *b = l.split(" ")
+        if len(b) == 4:
+            seen.update({c: n for c in rect(*map(int, b))})
+for l in () if FOLDER else open(os.path.join(HERE, "spine.plan"), encoding="utf8"):
     l = l.split("#")[0]
     m = re.search(r"paste out/([\w.]+)\.fkp @0,0(?: ghosts)?(?: on ([\w-]+))?", l)
     if m and (m.group(2) or "nauvis") == surface:
@@ -29,6 +38,7 @@ d = ImageDraw.Draw(im)
 for (x, y), n in seen.items():
     if box[0] <= x <= box[2] and box[1] <= y <= box[3]:
         col = next((c for k, c in KIND if k in n), (200, 0, 200))
+        col = tuple(v // 3 for v in col) if n[0] == "?" else col
         X, Y = (x - box[0]) * sc, (y - box[1]) * sc
         d.rectangle((X, Y, X + sc - 1 - (sc > 3), Y + sc - 1 - (sc > 3)), fill=col)
 im.save(out)
