@@ -79,8 +79,9 @@ if ARGS.words[1]=="reload" then
   order("small-electric-pole",45)
   order("splitter",2)
   order("electric-mining-drill",5)
-elseif ARGS.words[1]=="shuttle" then
-  order("assembling-machine-1",5)
+elseif ARGS.words[1]=="shuttle" or ARGS.words[1]=="shops" then
+  -- One tool shop, five machine presses and four belt and roboport presses.
+  order("assembling-machine-1",ARGS.words[1]=="shops" and 10 or 5)
   order("transport-belt",170)
   order("splitter",1)
   order("electric-mining-drill",3)
@@ -114,7 +115,7 @@ elseif ARGS.words[1]=="west" or ARGS.words[1]=="east" then
   load("splitter",2)
   load("transport-belt",west and 110 or 170)
 else
-  return reply{error="expected reload, shuttle, west or east"}
+  return reply{error="expected reload, shuttle, shops, west or east"}
 end
 if next(asked) then
   if proxy then

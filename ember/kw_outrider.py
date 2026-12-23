@@ -93,7 +93,12 @@ def workshop_stops(plan):
         targets.update({l.xy(e):e.name for e in l.entities.values()})
     presses=read_layout('kw_machinefeed.fkp')
     machines=[presses.xy(e) for e in presses.entities.values() if e.name=='assembling-machine-1']
-    assert len(machines)==5 and all(max(abs(x+72),abs(y-46))<=18 for x,y in machines)
+    assert len(machines)==5 and all(max(abs(x+72),abs(y-37))<=18 for x,y in machines)
+    # With three tiles of parking tolerance and a 3x3 footprint, none of
+    # the four competing machines seen at 98m53s can take the first five.
+    early={(-56,66),(-60,66),(-67,65),(-71,65)}
+    assert all(y-37-3-1.5>21.213 and max(abs(x+72),abs(y-65))<=18 for x,y in early)
+    assert len(machines)+len(early)+1==10
     assert 'at 94m\n  machineFeed: paste kw_machinefeed.fkp' in plan
     distances={p:min(max(abs(x-p[0]),abs(y-p[1])) for x,y,t in WORKSHOPS) for p in targets}
     assert max(distances.values())<=18, {p:n for p,n in distances.items() if n>18}
@@ -116,7 +121,7 @@ def mill_stop(plan):
   game --file spider.lua go 14,4
   when arrived kit-spider
   at +4s
-  game --file kw_dock.lua shuttle
+  game --file kw_dock.lua shops
   at +92s
   toolCargo: game --file spider.lua state
   game --file spider.lua go 13,32
@@ -129,11 +134,16 @@ def mill_stop(plan):
   at +64s
   shelfCrew: game --file spider.lua state
   read -78,-30,-34,43
-  game --file spider.lua go -72,46
+  game --file spider.lua go -72,37
   when arrived kit-spider
-  at +38s
+  at +22s
   pressCrew: game --file spider.lua state
-  read -92,25,-50,68
+  read -92,6,-40,68
+  game --file spider.lua go -72,65
+  when arrived kit-spider
+  at +16s
+  beltCrew: game --file spider.lua state
+  read -92,6,-40,77
   game --file spider.lua go -143,75""" in plan
     for stem in ('kw_beltmill','kw_sortore'):
         if stem=='kw_beltmill':

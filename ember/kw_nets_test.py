@@ -123,6 +123,13 @@ def test():
     interrupt(*compiled('wallfeed'),[(65,9),(66,9),(63,12),(61,12),(45,12)])
     interrupt(*compiled('quarry_line'),[(64,5),(64,4),(68,1),(65,0),(76,7)])
     print('FK routed the same crossing north to storage and west to the wall press.')
+    # Include the secondary pickups as well as their parent workshops.
+    from kw_bench import check as machines
+    from kw_blueworks import sections
+    from kw_crank import extension
+    machines()
+    sections()
+    extension()
 
 
 if __name__=='__main__':

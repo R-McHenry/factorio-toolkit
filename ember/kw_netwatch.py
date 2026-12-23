@@ -18,7 +18,8 @@ from kw_census import events
 DEFAULT=('returnlift','toolfeed','copperyard','portworks','stoneworks','pressline','armshop','doublehand','firstshift_iron','foundryarms_iron','sprint_north','twintap_run',
          'mineunlock_direct','mineunlock_arms','mineunlock_supply',
          'pit_south','pit_north','steelcut','scholar_steel','scholar_motors','researchdrive','motorsupply',
-         'blueboost','crank','pitcross','deepcut','armfeed','amspur','westtunnel')
+         'blueboost','crank','pitcross','deepcut','armfeed','amspur','westtunnel',
+         'machinefeed','linepress','linepress_out','presslift_gears','scholar_east')
 
 
 @lru_cache(None)

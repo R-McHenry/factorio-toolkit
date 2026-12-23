@@ -61,6 +61,17 @@ def test():
                       'small-electric-pole':1,'inserter':1},rows
         # Existing requests survive another visit. Only new item types get slots.
         assert request('shuttle')=={'splitter':1}
+        # Recreate the first reload with one recovered machine already aboard.
+        oracle._send("""
+        local s=game.get_surface('oracle')
+        s.find_entities_filtered{type='item-request-proxy'}[1].destroy()
+        local spider=s.find_entities_filtered{name='spidertron'}[1]
+        spider.get_inventory(defines.inventory.spider_trunk).insert{name='assembling-machine-1',count=1}
+        rcon.print('ready')
+        """)
+        assert request('shops')=={'assembling-machine-1':9,'transport-belt':169,
+                                  'electric-mining-drill':3,'splitter':1}
+        assert not request('shops')
         print('One proxy with distinct slots. Overlaps, unreachable ghosts, drill cap and repeat loads checked.')
 
 

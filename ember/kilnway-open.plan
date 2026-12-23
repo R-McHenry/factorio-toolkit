@@ -36,7 +36,7 @@ from steady50_ninety
   game --file spider.lua go 14,4
   when arrived kit-spider
   at +4s
-  game --file kw_dock.lua shuttle
+  game --file kw_dock.lua shops
   at +92s
   toolCargo: game --file spider.lua state
   game --file spider.lua go 13,32
@@ -49,11 +49,16 @@ from steady50_ninety
   at +64s
   shelfCrew: game --file spider.lua state
   read -78,-30,-34,43
-  game --file spider.lua go -72,46
+  game --file spider.lua go -72,37
   when arrived kit-spider
-  at +38s
+  at +22s
   pressCrew: game --file spider.lua state
-  read -92,25,-50,68
+  read -92,6,-40,68
+  game --file spider.lua go -72,65
+  when arrived kit-spider
+  at +16s
+  beltCrew: game --file spider.lua state
+  read -92,6,-40,77
   game --file spider.lua go -143,75
   when arrived kit-spider
   when done westDig
