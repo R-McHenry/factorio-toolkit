@@ -1034,18 +1034,39 @@ paste out/plant.fkp @0,0 ghosts
     at +5s
     when arrived kit-spider
     at +30s
-    game --file spider.lua go 300,180 385,195
+    game --file spider.lua go 300,180 337,206      # the south-east's: from where the nests are in reach of the rack and their worms are not. In the middle of them it lived for thirty seconds
     at +5s
     when arrived kit-spider
-    at +1m
-    game --file spider.lua go 412,266
+    at +50s
+    game --file spider.lua go 200,60 120,52      # home before the next: each takes half a rack
+    at +5s
+    when arrived kit-spider
+    at +5m
+    when have rocket >= 20
+    game --file spider.lua go 300,180 334,188      # the same one from the north-west
+    at +5s
+    when arrived kit-spider
+    at +40s
+    game --file spider.lua go 300,180 259,237 412,266
     at +5s
     when arrived kit-spider
     at +30s
-    game --file spider.lua go 330,240 290,320 312,343
+    game --file spider.lua go 200,60 120,52
     at +5s
     when arrived kit-spider
-    at +30s
+    at +5m
+    when have rocket >= 20
+    game --file spider.lua go 190,172 259,237 285,300      # and the great one south of it: a stop outside till its guard has come and died, then its western edge
+    at +5s
+    when arrived kit-spider
+    at +20s
+    game --file spider.lua go 297,318
+    at +5s
+    when arrived kit-spider
+    at +40s
+    game --file spider.lua go 259,237 190,172
+    at +5s
+    when arrived kit-spider
     game --file spider.lua go 200,60 120,52      # home before every colony of the south: each takes most of a rack, and in one go it came to the last with eighteen rockets and fell
     at +5s
     when arrived kit-spider
