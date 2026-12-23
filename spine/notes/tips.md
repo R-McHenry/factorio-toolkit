@@ -197,3 +197,5 @@
 - Research is a queue seven deep, and whoever fills it first decides an hour. Safety goes into a short line of its own on top; everything that is merely better waits behind it.
 - The spider leaves when the carriers stand idle (`when robots logistic idle >= 7`), not after minutes and not when the mall's chests look full: eight carriers with one piece each need a quarter of an
   hour for seven hundred, and it twice left with four undergrounds while fifty lay in the chest. Ask for the thing itself; a sign that usually goes with it is a guess.
+- After a raid ask which nests are left, not where the mines were thin: two groups of nine nests stood within 420 cells of the base, and every raid came from them. A tour is drawn from the list of nests
+  (`lab/nests_all.lua`), nearest to the smoke first, and a nest it does not name is one it does not visit.

@@ -791,6 +791,20 @@ paste out/plant.fkp @0,0 ghosts
   at +2m
   when have rocket >= 100
   at +3m
+  game --file spider.lua go 85,104 0,20 -90,-20 -130,-60 -114,-148      # the two nests nearest the first power plant: the first big raid is theirs
+  at +5s
+  when arrived kit-spider
+  at +90s
+  game --file spider.lua go -11,-141
+  at +5s
+  when arrived kit-spider
+  at +90s
+  game --file spider.lua go 0,-60 0,20 85,104 190,172
+  at +5s
+  when arrived kit-spider
+  at +2m
+  when have rocket >= 100
+  at +3m
   game --file spider.lua go 185,325 240,455             # south of the silo's ground
   at +5s
   when arrived kit-spider
@@ -903,7 +917,15 @@ paste out/plant.fkp @0,0 ghosts
     at +5s
     when arrived kit-spider
     at +1m
-    game --file spider.lua go -60,-150 87,-200
+    game --file spider.lua go -130,-60 -114,-148
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go -11,-141
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go 87,-200
     at +5s
     when arrived kit-spider
     at +30s
