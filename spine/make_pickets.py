@@ -8,6 +8,8 @@ from make_all import ORDER
 # the first go up with the starter, out of its own armoury: round the plant, whose reactor takes everything near with it, and round the first patches
 STAGES = {"pickets0": ["chain"], "pickets1": ["bank", "mall", "ports", "guard", "iron2", "military"], "pickets2": ["robots", "blues", "wells", "corner"], "pickets5": ["copper2", "iron3"],
           "pickets3": ["purple", "yellow", "mall2", "stores", "silo", "mall3"], "pickets4": ["road", "uranium", "nuclear"]}
+# and what stands out of reach of all of these, the spine and the furnaces first: one gun more wherever it covers the most of that, at home (6) and in the far fields (7)
+LAST = ("pickets6", "pickets7")
 REACH, APART, NEAR = 20, 20, 13
 
 stand = Stands([n for n in ORDER if n not in ("lantern", "swallow", "pickets")])
@@ -41,10 +43,37 @@ if __name__ == "__main__":
             by[x, y] = stage
         else:
             print("  no ground for one at", (cx, cy))
+    from collections import Counter
+    left, takes = set(), Counter()
+    for n in ORDER:
+        if n not in ("lantern", "swallow", "pickets", "guns") and not n.startswith(("vulc", "fulg", "gleba", "aquilo", "albatross", "starter")):
+            for f in files(n):
+                lay = read_layout(f)
+                left |= {tuple(lay.xy(e)) for e in lay.entities.values() if e.name not in ("land-mine", "laser-turret", "gun-turret") and "electric-pole" not in e.name}
+    disc = [(x, y) for x in range(-18, 19) for y in range(-18, 19) if x * x + y * y <= 324]
+    spots = {(px + x, py + y) for px, py in left for x, y in ((-6, 0), (6, 0), (0, -6), (0, 6), (0, 0), (-3, -3), (3, 3), (-3, 3), (3, -3))}
+    left -= {(tx + x, ty + y) for tx, ty in turrets for x, y in disc}
+    for px, py in left:
+        for x, y in disc:
+            if (px + x, py + y) in spots:
+                takes[px + x, py + y] += 1
+    takes = Counter({c: n for c, n in takes.items() if n >= 40 and not rect(c[0] - 2, c[1] - 2, c[0] + 1, c[1] + 1) & bad})
+    while takes:
+        (x, y), n = max(takes.items(), key=lambda t: (t[1], t[0]))
+        if n < 40:
+            break
+        turrets.append((x, y))
+        by[x, y] = LAST[x > 290 or y < -70]
+        gone = {(x + i, y + j) for i, j in disc} & left
+        left -= gone
+        for px, py in gone:
+            for i, j in disc:
+                if (px + i, py + j) in takes:
+                    takes[px + i, py + j] -= 1
     early = [p for p, s in ports.items() if s in ("pickets0", "pickets1")]
     print("  out of builders' reach:", *(t for t in turrets if by[t] == "pickets1" and not any(max(abs(t[0] - x), abs(t[1] - y)) < 53 for x, y in early)))
     ent("pickets", [f"{by[t]}_{i}: gun-turret {t[0]},{t[1]}" for i, t in enumerate(turrets)])
-    print({s: sum(v == s for v in by.values()) for s in STAGES}, "turrets round", len(ports), "ports")
+    print({s: sum(v == s for v in by.values()) for s in (*STAGES, *LAST)}, "turrets round", len(ports), "ports")
     d, lay = district("pickets", box=(-110, -200, 600, 350), pole=None)
-    for stage in STAGES:
+    for stage in (*STAGES, *LAST):
         lay = split(lay, [f"turrets/{stage}_"], os.path.join(OUT, stage + ".fkp"))

@@ -1,5 +1,6 @@
 -- A platform's timetable, as its schedule screen sets it: ARGS name=P then a stop each, PLANET or
 -- PLANET:ITEM>N,ITEM<N,...,quiet>SECONDS,loaded (the hub holds all it asks for; no = in them; all of them hold before it leaves). It repeats for ever.
+-- keeps: nothing is unloaded at this stop. A landing pad asks for its own planet's parts for ever, and takes them out of a hold on its way to another.
 -- home=ITEM<N: with fewer than that aboard it waits three minutes at most wherever it is, to unload, and goes straight to the first stop. N is two legs' worth: a
 -- far stop never waits for rounds, since nothing there makes any.
 local kv, p = ARGS.kv, nil
@@ -11,10 +12,11 @@ if kv.home then
 end
 for _, w in ipairs(ARGS.words) do
   local planet, rest = w:gsub('"', ""):match("^([%w-]+):?(.*)$")     -- a plan line keeps its quotes, a shell drops them
-  local conds = {}
+  local conds, keeps = {}, false
   for c in rest:gmatch("[^,]+") do
     local item, op, n = c:match("^([%w-]+)([<>])(%d+)$")
-    if c == "loaded" then
+    if c == "keeps" then keeps = true
+    elseif c == "loaded" then
       conds[#conds + 1] = {type = "all_requests_satisfied", compare_type = "and"}
     elseif item ~= "quiet" then
       local kind = prototypes.fluid[item] and "fluid" or "item"
@@ -25,7 +27,7 @@ for _, w in ipairs(ARGS.words) do
     end
   end
   if low and #records > 0 then conds[#conds + 1] = low("or") conds[#conds + 1] = {type = "time", compare_type = "and", ticks = 10800} end
-  records[#records + 1] = {station = planet, wait_conditions = conds}
+  records[#records + 1] = {station = planet, wait_conditions = conds, allows_unloading = not keeps}
 end
 p.schedule = {current = tonumber(kv.at or 1), records = records}
 local s = p.get_schedule()

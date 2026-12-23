@@ -29,7 +29,7 @@ def line(name, start):
 
 if __name__ == "__main__":
     line("vulcan_ore", (-38, -236))
-    line("vulcan_coal", (-12, 73))
+    line("vulcan_coal", (-28, 74))
     line("vulcan_calcite", (146, 82))
     before = ["vulcan_ore", "vulcan_coal", "vulcan_calcite"]
     district("vulcan_acid", box=(35, -72, 112, -40), planet="vulcanus", before=before)

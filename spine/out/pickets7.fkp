@@ -1,0 +1,21 @@
+fkp 3 pickets
+inst turrets literal origin 0,0 rot 0
+cover stands
+e turrets/pickets7_115 gun-turret 307,-47
+e turrets/pickets7_133 gun-turret 458,-68
+e turrets/pickets7_134 gun-turret 386,-68
+e turrets/pickets7_136 gun-turret 307,-82
+e turrets/pickets7_139 gun-turret 393,-129
+e turrets/pickets7_140 gun-turret 454,70
+e turrets/pickets7_141 gun-turret 420,-71
+e turrets/pickets7_143 gun-turret 294,646
+e turrets/pickets7_147 gun-turret 545,-83
+e turrets/pickets7_150 gun-turret 358,-60
+e turrets/pickets7_156 gun-turret 516,-68
+e turrets/pickets7_158 gun-turret 325,-21
+e turrets/pickets7_160 gun-turret 524,-144
+e turrets/pickets7_176 gun-turret 554,-50
+e turrets/pickets7_178 gun-turret 397,-154
+e turrets/pickets7_179 gun-turret 275,-106
+e turrets/pickets7_182 gun-turret 460,95
+e turrets/pickets7_184 gun-turret 498,-140
