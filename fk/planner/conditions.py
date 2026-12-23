@@ -54,6 +54,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from functools import cached_property
 
 from .record import ALERTS as ALERT_KINDS       # the alerts a test may read (K25, K32)
 
@@ -98,6 +99,11 @@ class Look:
     finished: dict = field(default_factory=dict)    # {(x, y): crafts finished by the machine on
                                                     # that cell}, for the cells the plan names
     arrived: dict = field(default_factory=dict)     # {spidertron name: no destination left}
+
+    @cached_property
+    def facing(self) -> dict:
+        """``standing_facing`` by piece: ``{(cell, name): direction}``."""
+        return {(c, n): d for c, n, d in self.standing_facing}
 
 
 @dataclass(frozen=True)

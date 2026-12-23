@@ -46,6 +46,8 @@ __all__ = ["PlannerGame", "start", "attach", "running", "default_factorio", "MAX
 #: the planner's speed when it starts: as fast as the machine allows
 MAX_SPEED = 1000
 BOOT_S = 90
+#: how long a save may take
+SAVE_S = 60
 STEAM_EXE = srv.STEAM_EXE
 #: the planner's own scenario, in ``fk/planner/scenario``
 SCENARIO = "fk-planner"
@@ -122,22 +124,9 @@ class PlannerGame(Game):
         return os.path.join(self.saves_dir, f"{name}.record.jsonl")
 
     def read_script_output(self, tag: str, wait_s: float = 10.0) -> str:
-        """A file the game wrote with ``helpers.write_file`` (it lands on the game's own thread,
-        just after the reply), read and removed."""
-        path = os.path.join(self.script_output, tag)
-        t0 = time.time()
-        while time.time() - t0 < wait_s:
-            if os.path.exists(path):
-                time.sleep(0.05)
-                with open(path, encoding="utf-8") as f:
-                    text = f.read()
-                try:
-                    os.remove(path)
-                except OSError:
-                    pass
-                return text
-            time.sleep(0.05)
-        raise link.LinkError(f"the game wrote no {tag} in {wait_s:.0f} s")
+        """A JSON file the game wrote with ``helpers.write_file`` (it lands on the game's own
+        thread, just after the reply), read once it is whole, and removed."""
+        return json.dumps(link.read_file(self.script_output, tag, keep=False, wait=wait_s))
 
     # -- the process -----------------------------------------------------------------------------
 
@@ -180,12 +169,14 @@ class PlannerGame(Game):
         speed = float(self.lua("rcon.print(game.speed)").strip() or 1)
         budget = wait_s if wait_s is not None else max(30.0, n / 60.0 / max(speed, 0.01) * 3 + 30)
         self.lua(f"game.tick_paused = true game.ticks_to_run = {n} rcon.print('ok')")
-        t0 = time.time()
-        while time.time() - t0 < budget:
+        began = time.monotonic()
+        while time.monotonic() - began < budget:
             left = int((self.lua("rcon.print(game.ticks_to_run)").strip() or "0"))
             if left == 0:
                 return self.tick()
-            time.sleep(min(1.0, max(0.05, left / (60.0 * max(speed, 0.01)) / 2)))
+            # not before it can be there at its speed; most games are slower than MAX_SPEED
+            time.sleep(link.pause(began, min(1.0, max(0.002, left / 60.0 / max(speed, 0.01))),
+                                  1.0))
         raise link.LinkError(f"the game did not run {n} ticks within {budget:.0f} s")
 
     def hold(self) -> int:
@@ -208,24 +199,49 @@ class PlannerGame(Game):
         if not name or any(c in name for c in "\\/:*?\"<>| "):
             raise Misuse(f"a save state's name is one word, got {name!r}")
         path = self.save_path(name)
-        before = os.path.getmtime(path) if os.path.exists(path) else 0
-        tick = self.lua(f"game.server_save('{name}') rcon.print(game.tick)").strip()
-        for _ in range(120):
-            if os.path.exists(path) and os.path.getmtime(path) > before:
-                time.sleep(0.5)
-                rec = os.path.join(self.folder, "record.jsonl")
-                if os.path.exists(rec):
-                    shutil.copyfile(rec, self.record_path(name))
-                elif os.path.exists(self.record_path(name)):
-                    os.remove(self.record_path(name))
-                return int(tick)
-            time.sleep(0.5)
-        raise link.LinkError(f"the game did not write {path}")
+
+        def there():
+            """What tells one file of that name from the next, None where there is none."""
+            try:
+                s = os.stat(path)
+            except OSError:
+                return None
+            return s.st_mtime_ns, s.st_ino, s.st_size
+
+        def whole():
+            """Whether a new file is there and the game has let go of it."""
+            if there() in (None, before):
+                return False
+            try:
+                open(path, "rb").close()
+            except OSError:
+                return False
+            return True
+        before = there()
+        ask = f"game.server_save('{name}') rcon.print(game.tick)"
+        tick = self.lua(ask).strip()
+        # the game writes NAME.tmp.zip and moves it here whole
+        began = asked = time.monotonic()
+        while not whole():
+            now = time.monotonic()
+            if now - began > SAVE_S:
+                raise link.LinkError(f"the game did not write {path}")
+            # it passes over a save asked for while it ends the one before
+            if now - asked > 1 and not os.path.exists(path[:-4] + ".tmp.zip"):
+                self.lua(ask)
+                asked = now
+            time.sleep(link.pause(began, 0.005))
+        rec = os.path.join(self.folder, "record.jsonl")
+        if os.path.exists(rec):
+            shutil.copyfile(rec, self.record_path(name))
+        elif os.path.exists(self.record_path(name)):
+            os.remove(self.record_path(name))
+        return int(tick)
 
     def load(self, name: str):
         """Load save state ``name``: the server is restarted from it, paused, at the speed it
         had. Refused while a play of another process runs on this planner (K36)."""
-        from . import background
+        from . import background, checkpoints
         background.refuse_load(self.folder, name)
         if not os.path.exists(self.save_path(name)):
             raise Misuse(f"no save state {name} (saves: {', '.join(self.saves()) or 'none'})")
@@ -239,6 +255,7 @@ class PlannerGame(Game):
         self._boot(name)
         self._note_save(name)
         self._restore_record(name)
+        checkpoints.used(self.folder, name)         # K38
         if speed and speed != 1:
             self.speed(speed)
 

@@ -328,6 +328,15 @@ Decisions:
 - "Built" is checked at each look, on `(cell, name)` against a read of the laid area (K18).
 - A checkpoint is the save `play-<12 hex>` plus `<folder>/checkpoints/<name>.json`, at most one
   a game minute after a look that acted, and at the end; the record is copied beside it (K8, X17).
+  Its `record` is one row, `{"row": "kept", "file", "bytes"}`: that much of the play's
+  `checkpoints/rows-<12 hex>.jsonl`, whose own first row may be such a row for the play it resumed.
+  Before, each held every row again: up to 170 MB each on Ember, 125 GB in all; now 1 to 2 MB.
+- A checkpoint's age is the newest time of its files; loading and resuming touch them, and its rows
+  files after it, so rows are never older than a checkpoint that names them (K38). 24 hours: of 94
+  resumed plays, 77 were from a checkpoint under an hour old and none from one over 12.
+- The game writes a save beside its place and moves it there whole, so `save` ends as the file
+  there is another (55 to 100 ms); it slept a second before. Waits ask again after a twentieth of
+  the time waited (`link.pause`): a fixed 50 ms was 7% of a play with short runs.
 - The planner's game: mods from `<folder>/mods`, map `<folder>/map.zip`, Factorio from
   `factorio=` or `FK_FACTORIO` (K10).
 - `ratio` reports `no-rate` where the data has none (pumpjack, offshore pump) (F2, K24).

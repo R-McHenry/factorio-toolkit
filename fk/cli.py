@@ -599,7 +599,9 @@ def cmd_sim(args) -> int:
     the last read (K36). ``stop`` ends a play that runs (K6); with none running it stops the
     planner. ``run TIME`` plays a plan of one line, ``end +TIME``.
     ``table`` prints a record's table from its file alone, with no game (K28), also of a play
-    that has not ended (K37)."""
+    that has not ended (K37).
+    ``checkpoints`` lists the folder's checkpoints by age, and with ``--clear`` removes the old
+    ones (K38); it needs no game either."""
     from .planner import (background as pback, game as pgame, plan as pplan, play as pplay,
                           record as prec)
     try:                                    # a line as it is made, also into a pipe
@@ -611,10 +613,10 @@ def cmd_sim(args) -> int:
         print(line, flush=True)
     p = _parser("sim", "The planner: a private copy of the run's game (K10). "
                 "start | stop | play PLAN | save NAME | load NAME | saves | compare A B | "
-                "table RECORD | status | read | run TIME. One play runs at a time: `stop` ends "
-                "it, and with no play running stops the planner.")
+                "table RECORD | status | read | run TIME | checkpoints. One play runs at a "
+                "time: `stop` ends it, and with no play running stops the planner.")
     p.add_argument("word", choices=("start", "stop", "play", "save", "load", "saves", "compare",
-                                    "table", "status", "read", "run"))
+                                    "table", "status", "read", "run", "checkpoints"))
     p.add_argument("names", nargs="*", help="PLAN, NAME, the two records to compare, the "
                    "record to print, or run's game time (10m)")
     p.add_argument("--robot-ticks", type=int, default=0, help="play, run: sample robots every N ticks into a new .robots.jsonl file")
@@ -652,6 +654,10 @@ def cmd_sim(args) -> int:
                    "FOLDER/plays (default: the plan's file name)")
     p.add_argument("--fresh", action="store_true", help="play: do not resume from a checkpoint")
     p.add_argument("--check", action="store_true", help="play: only parse and check the plan")
+    p.add_argument("--clear", action="store_true", help="checkpoints: remove the ones not used "
+                   "for as long as --older says, with their save states")
+    p.add_argument("--older", metavar="TIME", help="checkpoints: how long without use is old "
+                   "(12h; default: 24h, or the hours env FK_CHECKPOINT_HOURS says)")
     p.add_argument("--folder", default=".", help=argparse.SUPPRESS if served() is not None
                    else "the game folder (default: here)")
     o = p.parse_args(args)
@@ -691,6 +697,8 @@ def cmd_sim(args) -> int:
         if rec.ended is None:               # K37: the file has no end row yet
             print("  the play has not ended: these are its rows so far")
         return OK
+    if o.word == "checkpoints":
+        return _checkpoints(folder, o.older, o.clear)
     if o.word == "status":
         s = pback.status(folder)
         for line in s["lines"]:
@@ -837,6 +845,40 @@ def cmd_sim(args) -> int:
     else:
         for name in game.saves():
             print(name)
+    return OK
+
+
+def _checkpoints(folder, older, clear) -> int:
+    """fk sim checkpoints [--older TIME] [--clear] (K38)."""
+    import time
+    from .planner import checkpoints as cps, plan as pplan
+    try:
+        life = pplan.ticks_of(older) / 60 if older else cps.lifetime()
+    except ValueError as exc:
+        raise _misuse(f"--older: {exc}") from None
+    now, have, rows = time.time(), cps.kept(folder), cps.shared(folder)
+
+    def gb(of):
+        return f"{sum(c.size for c in of) / 1e9:.2f} GB"
+    print(f"{len(have)} checkpoints, {gb(have)}"
+          + (f"; the rows they share, {gb(rows)}" if rows else ""))
+    edges, since = (1, 6, 12, 24, 48, 96), 0
+    for h in (*edges, float("inf")):
+        of = [c for c in have if since * 3600 <= max(0, now - c.used) < h * 3600]
+        if of:
+            print(f"  used {f'{since} to {h} hours' if h in edges else f'over {since} hours'} ago: "
+                  f"{len(of)}, {gb(of)}")
+        since = h
+    if not older and not life:
+        print("they are kept for good (FK_CHECKPOINT_HOURS=0)")
+        return OK
+    if clear:
+        n, size = cps.clear(folder, now - life)
+        print(f"removed {n} not used for {life / 3600:g} hours: {size / 1e9:.2f} GB")
+    else:
+        old = [c for c in have if c.used < now - life]
+        print(f"--clear removes {len(old)} not used for {life / 3600:g} hours: "
+              + gb(old + [c for c in rows if c.used < now - life]))
     return OK
 
 

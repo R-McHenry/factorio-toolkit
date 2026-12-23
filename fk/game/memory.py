@@ -484,15 +484,26 @@ class Memory:
         return _CHUNK.unpack(self.p.read(chunk + self.at["Chunk.advancedTiles"], 2048)) \
             if chunk else ()
 
-    def _chain(self, node: int):
-        """The entities on one block of 2 by 2 tiles."""
-        p, after, entity = self.p, self.at["EntityConnector.nextOnTile"], \
-            self.at["EntityConnector.entity"]
+    def _on_blocks(self, surface: int, blocks) -> list:
+        """The entities on blocks of 2 by 2 tiles: their chains are followed side by side, a link
+        of each at a time."""
+        at, chunks, nodes = self.at, {}, []
+        for bx, by in blocks:
+            key = (bx >> 4, by >> 4)
+            if key not in chunks:
+                chunks[key] = self._heads(surface, *key)
+            if chunks[key] and (node := chunks[key][(bx & 15) * 16 + (by & 15)]):
+                nodes.append(node)
+        after, entity = at["EntityConnector.nextOnTile"], at["EntityConnector.entity"]
+        low, n = min(after, entity), abs(after - entity) + 8
+        u64, found = struct.Struct("<Q").unpack_from, {}
         for _ in range(_MOST):
-            if not node:
-                return
-            yield p.u64(node + entity)
-            node = p.u64(node + after)
+            if not nodes:
+                break
+            b = self.p.gather([node + low for node in nodes], n)
+            found.update((u64(b, i + entity - low)[0], None) for i in range(0, len(b), n))
+            nodes = [node for i in range(0, len(b), n) if (node := u64(b, i + after - low)[0])]
+        return list(found)
 
     def _turn(self, table: int, prototype: int):
         """How the class of a virtual table keeps its direction, from its own ``getDirection``:
@@ -554,27 +565,6 @@ class Memory:
             self._cells[k] = cell
         return self._cells[k]
 
-    def _seen(self, e: int, force_id: int):
-        """``(cell, name, direction, state)`` of an entity as a reading has it (X1); None for
-        what is not the force's or what a reading passes over."""
-        p, at = self.p, self.at
-        kind = p.u64(e) - p.base
-        if kind == at["TileGhost::`vftable'"]:
-            return None
-        ghost = kind == at["EntityGhost::`vftable'"]
-        body = p.u64(e + at["EntityGhost.innerEntity"]) if ghost else e
-        proto = p.u64(body + at["Entity.prototype"])
-        name = self._name(proto)
-        if not self._catalog.has_entity(name):
-            return None                 # ore, trees, robots: they need have no force at all
-        x, y = struct.unpack("<ii", p.read(e + at["Entity.position"], 8))
-        d = self._direction(body, proto)
-        cell = self._cell(name, x, y, d)
-        if cell is None or p.read(body + at["EntityWithOwner.forceID"], 1)[0] != force_id:
-            return None
-        out = p.u16(e + at["Entity.usageBitMask"]) & at["EntityUsageBitMask.TO_BE_DECONSTRUCTED"]
-        return cell, name, d, GHOST if ghost else ORDERED_OUT if out else STANDING
-
     def _force_id(self, force: str) -> int:
         return self.p.read(self.force(force) + self.at["ForceData.id"], 1)[0]
 
@@ -583,27 +573,57 @@ class Memory:
         ones that stand there, {(cell, name, direction)} of the ones that stand and are not
         ordered out)``. Only the ground under those cells is read: an entity covers its origin
         cell."""
+        p, at = self.p, self.at
         s, fid = self.surface(surface), self._force_id(force)
         want = {(tuple(c[:2]), n) for c, n in pieces}
+        names = {n for _c, n in want}
         ghosts, standing, facing = set(), set(), set()
-        chunks: dict = {}
-        for bx, by in {(c[0] >> 1, c[1] >> 1) for c, _n in want}:
-            key = (bx >> 4, by >> 4)
-            if key not in chunks:
-                chunks[key] = self._heads(s, *key)
-            heads = chunks[key]
-            for e in self._chain(heads[(bx & 15) * 16 + (by & 15)] if heads else 0):
-                got = self._seen(e, fid)
-                if got is None or got[:2] not in want:
-                    continue
-                cell, name, d, state = got
-                if state == GHOST:
-                    ghosts.add((cell, name))
-                else:
-                    standing.add((cell, name))
-                    if state == STANDING:
-                        facing.add((cell, name, d))
+        found = self._on_blocks(s, {(c[0] >> 1, c[1] >> 1) for c, _n in want})
+        # what every entity has, in one copy: ore and trees need have no force at all
+        proto, place, marks = at["Entity.prototype"], at["Entity.position"], at["Entity.usageBitMask"]
+        n = max(proto, place, marks) + 8
+        heads = p.gather(found, n) if found else b""
+        u64 = struct.Struct("<Q").unpack_from
+        ghost, tile = (at[k] + p.base for k in ("EntityGhost::`vftable'", "TileGhost::`vftable'"))
+        kinds = [u64(heads, i)[0] for i in range(0, len(heads), n)]
+        waits = [e for e, kind in zip(found, kinds) if kind == ghost]
+        # a ghost holds the entity it is to be
+        inner = _u64s(p, waits, at["EntityGhost.innerEntity"])
+        body = dict(zip(waits, inner))
+        body_is = dict(zip(inner, _u64s(p, inner, proto)))
+        named, mine = {}, []
+        for k, (e, kind) in enumerate(zip(found, kinds)):
+            if kind == tile:
+                continue
+            is_ = body_is[body[e]] if kind == ghost else u64(heads, k * n + proto)[0]
+            if is_ not in named:
+                named[is_] = self._name(is_)
+            if named[is_] in names:
+                mine.append((k * n, body.get(e), body.get(e) or e, is_))
+        owners = p.gather([b + at["EntityWithOwner.forceID"] for _i, _g, b, _is in mine], 1) \
+            if mine else b""
+        for (i, waiting, b, is_), owner in zip(mine, owners):
+            if owner != fid:
+                continue
+            x, y = struct.unpack_from("<ii", heads, i + place)
+            name, d = named[is_], self._direction(b, is_)
+            cell = self._cell(name, x, y, d)
+            if (cell, name) not in want:
+                continue
+            if waiting:
+                ghosts.add((cell, name))
+                continue
+            standing.add((cell, name))
+            if not struct.unpack_from("<H", heads, i + marks)[0] \
+                    & at["EntityUsageBitMask.TO_BE_DECONSTRUCTED"]:
+                facing.add((cell, name, d))
         return frozenset(ghosts), frozenset(standing), frozenset(facing)
+
+
+def _u64s(p, places, more: int) -> tuple:
+    """The number ``more`` bytes into each of ``places``."""
+    return struct.unpack(f"<{len(places)}Q", p.gather([a + more for a in places], 8)) \
+        if places else ()
 
 
 # -- a game's memory -------------------------------------------------------------------------------
