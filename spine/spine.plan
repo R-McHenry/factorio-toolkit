@@ -823,6 +823,8 @@ paste out/plant.fkp @0,0 ghosts
       # aquilo }
       # edge {
       # railguns from Aquilo, rounds for the whole way made aboard over Nauvis, and out
+      when research cryogenic-science-pack
+      game --file lua/first.lua quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge      # before whatever endless study fills the queue
       when research railgun and research stellar-discovery-solar-system-edge
       game --file out/cargo_aquilo.lua hub=albatross trip=edge as=own
       rail: paste out/albatross_rail.fkp @0,0 ghosts on platform-4
