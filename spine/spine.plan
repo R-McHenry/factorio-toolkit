@@ -193,7 +193,7 @@ paste out/plant.fkp @0,0 ghosts
       # turrets inside the fence, round every port: mines hold a line, and three that found the gap ate four hundred pieces
       on inside when done arms and have gun-turret >= 10 and have firearm-magazine >= 60 do [
         inner1: paste out/pickets1.fkp @0,0 ghosts
-        game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=10
+        game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
       ]
     ]
     [ # the bus from x 98 to 128 lies where no port reaches, and the mall makes none before blue science: the spider builds that stretch,
@@ -228,15 +228,16 @@ paste out/plant.fkp @0,0 ghosts
   # Its roboports show the ground, then the drills; last the lines join the columns' own ore, a cut of a minute
   reach: paste out/iron2_lines.fkp @0,0 ghosts
   when built reach
+  # the mines of the north from the far iron's ports, and only then its drills: they came for the drills within minutes and ate fifty
+  paste out/guard_north.fkp @0,0 ghosts
+  at +2m
+  when ghosts land-mine <= 10
   dig: paste out/iron2.fkp @0,0 ghosts
   when built dig
   decon 87,38,87,38
   decon 105,38,105,38
   join: paste out/iron2_join.fkp @0,0 ghosts
-  # the mines of the north before any more ribs, from the far iron's ports
-  paste out/guard_north.fkp @0,0 ghosts
-  at +2m
-  when ghosts land-mine <= 10 and built join and research robotics
+  when built join and research robotics
   paste out/guard_inner.fkp @0,0 ghosts                # the ribs' west and south, from their own ports
   frames: paste out/robots.fkp @0,0 ghosts
   when built frames
@@ -284,8 +285,8 @@ paste out/plant.fkp @0,0 ghosts
       paste out/packs.fkp @0,0 ghosts    # the labs' loop goes on south; its pad waits for the second mall
       turn @96,235 transport-belt S
     ]
-    [ # more pickets as the ports come, and once an hour magazines for one that has shot itself empty
-      on rearm repeat 1h when done inner1 and have firearm-magazine >= 100 do game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=10
+    [ # more pickets as the ports come, and three times an hour magazines for one that runs low
+      on rearm repeat 20m when done inner1 and have firearm-magazine >= 100 do game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
       when built blues                    # the silo's port ahead of its yard: the fence stood open in the south-east, and that is where they came in
       nook: paste out/corner.fkp @0,0 ghosts
       when built nook and have land-mine >= 200
@@ -330,7 +331,7 @@ paste out/plant.fkp @0,0 ghosts
       paste out/floors.fkp @0,0 ghosts            # platform floor by the thousand, off the steelworks and the third copper column
       when built yard
       game --file platform.lua create name=lantern
-      when made space-platform-starter-pack >= 1 and finished @230,276 >= 50
+      when made space-platform-starter-pack >= 1 and made rocket-part >= 50
       at +10m
       game --file out/lantern_floor.lua surface=platform-1
       orbit: paste out/lantern.fkp @0,0 ghosts on platform-1

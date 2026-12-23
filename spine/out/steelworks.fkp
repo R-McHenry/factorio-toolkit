@@ -2033,8 +2033,6 @@ w 0 copper +stands/p200_205 +stands/p201_199
 w 0 copper +stands/p200_205 +stands/p206_205
 w 0 copper +stands/p200_225 +stands/p207_223
 w 0 copper +stands/p202_263 +stands/p205_266
-w 0 copper +stands/p202_275 +stands/p203_272
-w 0 copper +stands/p202_275 +stands/p206_275
 w 0 copper +stands/p203_166 +stands/p203_173
 w 0 copper +stands/p203_166 +stands/p208_166
 w 0 copper +stands/p203_173 +stands/p208_173
@@ -2044,10 +2042,10 @@ w 0 copper +stands/p203_220 +stands/p207_223
 w 0 copper +stands/p203_228 +stands/p203_231
 w 0 copper +stands/p203_228 +stands/p207_229
 w 0 copper +stands/p203_231 +stands/p203_234
-w 0 copper +stands/p203_272 +stands/p205_266
+w 0 copper +stands/p203_275 +stands/p205_272
 w 0 copper +stands/p204_141 +stands/p208_133
-w 0 copper +stands/p204_241 +stands/p207_241
 w 0 copper +stands/p204_241 +stands/p212_262
+w 0 copper +stands/p205_266 +stands/p205_272
 w 0 copper +stands/p205_266 +stands/p213_266
 w 0 copper +stands/p206_195 +stands/p207_199
 w 0 copper +stands/p206_195 +stands/p209_195
@@ -2059,15 +2057,15 @@ w 0 copper +stands/p207_229 +stands/p207_232
 w 0 copper +stands/p207_232 +stands/p207_235
 w 0 copper +stands/p207_235 +stands/p207_238
 w 0 copper +stands/p207_238 +stands/p207_241
-w 0 copper +stands/p209_274 +stands/p214_267
+w 0 copper +stands/p209_275 +stands/p213_267
 w 0 copper +stands/p212_262 +stands/p213_266
 w 0 copper +stands/p213_266 +stands/p221_266
-w 0 copper +stands/p214_267 +stands/p223_267
-w 0 copper +stands/p221_266 +stands/p229_269
-w 0 copper +stands/p223_267 +stands/p228_271
-w 0 copper +stands/p228_271 +stands/p229_269
-w 0 copper +stands/p229_269 +stands/p234_263
-w 0 copper +stands/p234_258 +stands/p234_263
+w 0 copper +stands/p213_267 +stands/p222_267
+w 0 copper +stands/p221_266 +stands/p228_271
+w 0 copper +stands/p222_267 +stands/p228_271
+w 0 copper +stands/p228_271 +stands/p232_263
+w 0 copper +stands/p228_271 +stands/p232_264
+w 0 copper +stands/p232_263 +stands/p234_258
 e +power/p0 small-electric-pole 192,71 power=0
 e +power/p1 small-electric-pole 203,71 power=0
 e +power/p2 small-electric-pole 192,67 power=0
@@ -2484,7 +2482,6 @@ e +stands/p200_205 small-electric-pole 200,205
 e +stands/p200_225 medium-electric-pole 200,225
 e +stands/p201_199 small-electric-pole 201,199
 e +stands/p202_263 medium-electric-pole 202,263
-e +stands/p202_275 medium-electric-pole 202,275
 e +stands/p203_166 medium-electric-pole 203,166
 e +stands/p203_173 medium-electric-pole 203,173
 e +stands/p203_182 medium-electric-pole 203,182
@@ -2493,13 +2490,13 @@ e +stands/p203_223 medium-electric-pole 203,223
 e +stands/p203_228 medium-electric-pole 203,228
 e +stands/p203_231 medium-electric-pole 203,231
 e +stands/p203_234 medium-electric-pole 203,234
-e +stands/p203_272 medium-electric-pole 203,272
+e +stands/p203_275 medium-electric-pole 203,275
 e +stands/p204_141 medium-electric-pole 204,141
 e +stands/p204_241 big-electric-pole 204,241
 e +stands/p205_266 medium-electric-pole 205,266
+e +stands/p205_272 medium-electric-pole 205,272
 e +stands/p206_195 small-electric-pole 206,195
 e +stands/p206_205 small-electric-pole 206,205
-e +stands/p206_275 medium-electric-pole 206,275
 e +stands/p207_199 small-electric-pole 207,199
 e +stands/p207_220 medium-electric-pole 207,220
 e +stands/p207_223 medium-electric-pole 207,223
@@ -2515,17 +2512,17 @@ e +stands/p208_173 medium-electric-pole 208,173
 e +stands/p208_182 medium-electric-pole 208,182
 e +stands/p209_195 small-electric-pole 209,195
 e +stands/p209_205 small-electric-pole 209,205
-e +stands/p209_274 medium-electric-pole 209,274
+e +stands/p209_275 medium-electric-pole 209,275
 e +stands/p212_262 big-electric-pole 212,262
 e +stands/p213_266 medium-electric-pole 213,266
-e +stands/p214_267 medium-electric-pole 214,267
+e +stands/p213_267 medium-electric-pole 213,267
 e +stands/p221_266 medium-electric-pole 221,266
-e +stands/p223_267 medium-electric-pole 223,267
+e +stands/p222_267 medium-electric-pole 222,267
 e +stands/p228_271 medium-electric-pole 228,271
-e +stands/p229_269 medium-electric-pole 229,269
 e +stands/p231_31 big-electric-pole 231,31
+e +stands/p232_263 medium-electric-pole 232,263
+e +stands/p232_264 medium-electric-pole 232,264
 e +stands/p234_258 medium-electric-pole 234,258
-e +stands/p234_263 medium-electric-pole 234,263
 e f1/h/b/1 underground-belt 178,40 S ug=in
 e f1/h/b/2 underground-belt 178,42 S ug=out
 e f1/h/b/3 transport-belt 178,43 S

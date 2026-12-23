@@ -30,14 +30,13 @@ net rf
 net solid
 cover power
 cover stands
+w 0 copper +power/p0 +power/p3
 w 0 copper +power/p0 +power/p4
-w 0 copper +power/p0 +power/p5
 w 0 copper +power/p0 +power/p6
-w 0 copper +power/p1 +power/p5
+w 0 copper +power/p1 +power/p6
 w 0 copper +power/p2 +power/p4
-w 0 copper +power/p3 +power/p5
-w 0 copper +power/p3 +power/p7
-w 0 copper +power/p3 pole/p/1
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p5 pole/p/1
 w 0 copper +stands/p205_266 +stands/p213_266
 w 0 copper +stands/p212_262 +stands/p213_266
 w 0 copper +stands/p212_262 +stands/p216_283
@@ -45,11 +44,10 @@ w 0 copper +stands/p213_266 pole/p/1
 e +power/p0 medium-electric-pole 238,263 power=0
 e +power/p1 medium-electric-pole 234,258 power=0
 e +power/p2 medium-electric-pole 244,258 power=0
-e +power/p3 medium-electric-pole 229,269 power=0
+e +power/p3 medium-electric-pole 237,270 power=0
 e +power/p4 medium-electric-pole 244,263 power=0
-e +power/p5 medium-electric-pole 234,263 power=0
-e +power/p6 medium-electric-pole 237,269 power=0
-e +power/p7 medium-electric-pole 228,271 power=0
+e +power/p5 medium-electric-pole 228,271 power=0
+e +power/p6 medium-electric-pole 232,263 power=0
 e +stands/p205_266 medium-electric-pole 205,266
 e +stands/p212_262 big-electric-pole 212,262
 e +stands/p213_266 medium-electric-pole 213,266
@@ -146,21 +144,28 @@ e ~rf/b3 transport-belt 244,268 W net=rf
 e ~rf/b4 transport-belt 243,268 W net=rf
 e ~rf/b5 transport-belt 242,268 W net=rf
 e ~rf/b6 transport-belt 241,268 W net=rf
-e ~rf/b7 transport-belt 240,268 S net=rf
-e ~rf/b8 transport-belt 240,269 S net=rf
-e ~rf/b9 transport-belt 231,268 E net=rf
-e ~rf/b10 transport-belt 232,268 E net=rf
-e ~rf/b11 transport-belt 233,268 E net=rf
-e ~rf/b12 transport-belt 234,268 E net=rf
-e ~rf/b13 transport-belt 235,268 E net=rf
-e ~rf/b14 transport-belt 236,268 E net=rf
-e ~rf/b15 transport-belt 237,268 E net=rf
-e ~rf/b16 transport-belt 238,268 E net=rf
-e ~rf/b17 transport-belt 239,268 E net=rf
-e ~rf/i0 long-handed-inserter 231,266 net=rf
-e ~rf/i1 long-handed-inserter 237,266 net=rf
-e ~rf/i2 long-handed-inserter 241,266 net=rf
-e ~rf/i3 long-handed-inserter 247,266 net=rf
+e ~rf/b7 transport-belt 240,268 W net=rf
+e ~rf/b8 transport-belt 239,268 W net=rf
+e ~rf/b9 transport-belt 238,268 W net=rf
+e ~rf/b10 transport-belt 237,268 W net=rf
+e ~rf/b11 transport-belt 236,268 W net=rf
+e ~rf/b12 transport-belt 235,268 W net=rf
+e ~rf/b13 transport-belt 234,268 S net=rf
+e ~rf/b14 transport-belt 234,269 E net=rf
+e ~rf/b15 transport-belt 235,269 E net=rf
+e ~rf/b16 transport-belt 236,269 E net=rf
+e ~rf/b17 transport-belt 237,269 E net=rf
+e ~rf/b18 transport-belt 238,269 E net=rf
+e ~rf/b19 transport-belt 239,269 E net=rf
+e ~rf/b20 transport-belt 240,269 S net=rf
+e ~rf/b21 transport-belt 231,268 E net=rf
+e ~rf/b22 transport-belt 232,268 E net=rf
+e ~rf/b23 transport-belt 233,268 E net=rf
+e ~rf/i0 long-handed-inserter 234,271 net=rf
+e ~rf/i1 long-handed-inserter 241,266 net=rf
+e ~rf/i2 long-handed-inserter 231,266 net=rf
+e ~rf/i3 long-handed-inserter 237,266 net=rf
+e ~rf/i4 long-handed-inserter 247,266 net=rf
 e ~solid/b0 transport-belt 231,259 E net=solid
 e ~solid/b1 transport-belt 232,259 E net=solid
 e ~solid/b2 transport-belt 233,259 E net=solid

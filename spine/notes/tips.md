@@ -224,3 +224,6 @@
   cost an evening on the bench instead of a day of the run.
 - Hang each rib's poles on what its own branch has built. A wire to a pole that is not there yet is not made later, it is simply not made: a port of the west fence stood dark for four hours, and the third
   mall would have stood dark for good, each because another branch came second that time. `lab/hang.py` counts only the wires that no race can lose.
+- One belt with a metal a lane is only as good as the order it was built in. Two lines that join from both sides fill a lane each, but the first to arrive finds a curve there and fills both, and nobody eats
+  the wrong half: four makers of floor stood still for good. Where the lines are live before the rib is, give each its own belt, and let a long hand reach over the nearer one.
+- A silent thing is not a working thing. The silo had compiled complete for weeks without a hand for its fuel, because a net was written twice. What has never yet run gets run on a bench before it is counted on.

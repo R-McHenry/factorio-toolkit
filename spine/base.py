@@ -9,7 +9,7 @@ A district routes and puts its poles inside its own box and keeps off the ground
 every layout compiled before it (ORDER in make_all.py). Its poles join the poles of those layouts: the
 file carries the near ones with their wires, since a pasted pole gets only the wires its file lists.
 """
-import dataclasses, glob, json, math, os, sys
+import dataclasses, glob, json, math, os, re, sys
 from fk.api import *
 from fk.layout.record import WireRec
 from scripts.bill import bill_of
@@ -164,6 +164,10 @@ def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=()
     before = list(before or ()) if planet else ["kit"] + list(before) if before is not None else ["kit"] + (order()[:order().index(name)] if name in order() else order())
     stands = Stands([b for b in before if b not in gone], lasting=name not in SCAFFOLD, loose=loose)
     d = elaborate(os.path.join(HERE, src or name + ".fk"), params)
+    for m in re.split(r"^module |^\}", open(os.path.join(HERE, src or name + ".fk"), encoding="utf8").read(), flags=re.M):
+        nets = re.findall(r"^\s*net (\w+)", m, re.M)
+        if len(nets) > len(set(nets)):         # the language takes the last one, and says nothing
+            print("  NET WRITTEN TWICE:", sorted({n for n in nets if nets.count(n) > 1}))
     say = [f for f in d.findings if not f.warning and not (f.code == "sushi-end" and "no end of" in f.msg)]       # a ring that is counted has no end
     t = asks(d)
     base = standing_layout(d)

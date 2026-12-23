@@ -176,3 +176,7 @@ What I do: the same line running the other way (`OntoFourE`), its end facing not
 ## A wire whose far pole is not there is dropped without a word
 A paste joins its poles to `+stands` poles. If one of those is not standing, nor a ghost, the wire is left out, and nothing says so when the other file brings the pole an hour later: `out/packs.fkp` before
 `out/mall2.fkp`, three poles dark. Expected: the paste's line names the wires it could not make, and `compare` counts them as lacking. What I do: `lab/hang.py`, from the plan's branches.
+
+## A net written twice is the last one
+`silo.fk` had `net rf: ... -> silo.feed rate=0.2/s` and, two lines below, `net rf: ... -> kept.feed rate=0.1/s`. The compile is `complete` and the first is gone: a silo without a hand for its rocket fuel.
+Expected: a finding, or the two read as one net. What I do: `district` counts the names.
