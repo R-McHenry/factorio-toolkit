@@ -266,6 +266,7 @@ paste out/plant.fkp @0,0 ghosts
       when done cleared and robots construction >= 60
       wide: paste out/copper2_lines.fkp @0,0 ghosts
       when built wide
+      seam: paste out/coal2.fkp @0,0 ghosts      # the coal on that way, for the smelters and the bus: the patch at home gives its last at 8.3 hours
       pit: paste out/copper2.fkp @0,0 ghosts
       col3: paste out/cu3.fkp @0,0 ghosts
       when built col3
@@ -274,11 +275,10 @@ paste out/plant.fkp @0,0 ghosts
       decon 117,37,117,37
       decon 129,37,129,37
       joint: paste out/copper2_join.fkp @0,0 ghosts      # two splitters in the lines the base lives on: nothing else is pasted till they stand. They once queued behind two thousand belts, half an hour without copper
-      when built joint and built heavy
-      seam: paste out/coal2.fkp @0,0 ghosts      # the coal on that way, for the bus: the patch at home holds ten hours for everything together
-      when built seam
+      when built joint and built seam
       decon 137,46,137,46
       paste out/coal2_join.fkp @0,0 ghosts
+      when built heavy
       beyond: paste out/iron3_lines.fkp @0,0 ghosts     # the big iron field beside the copper, and the steelworks it feeds: floor for ships is steel
       when built beyond and built yellow and built lake       # after the science it does not slow, and on the new plant's power: nine megawatts of drills
       field3: paste out/iron3.fkp @0,0 ghosts
