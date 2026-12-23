@@ -181,12 +181,7 @@ w 0 copper +power/p11 +power/p15
 w 0 copper +power/p13 line/p/1
 w 0 copper +power/p13 line/p/2
 w 0 copper +power/p14 +stands/p139_273
-w 0 copper +stands/p139_252 +stands/p139_259
-w 0 copper +stands/p139_259 +stands/p139_266
-w 0 copper +stands/p139_266 +stands/p139_273
-w 0 copper +stands/p139_273 +stands/p139_280
 w 0 copper +stands/p156_255 +stands/p161_255
-w 0 copper +stands/p212_262 +stands/p216_283
 w 0 copper +stands/p212_262 line/p/2
 w 0 copper +stands/p212_262 line/p/3
 e +power/p0 medium-electric-pole 167,270 power=0
@@ -205,15 +200,10 @@ e +power/p12 medium-electric-pole 190,279 power=0
 e +power/p13 medium-electric-pole 202,263 power=0
 e +power/p14 medium-electric-pole 146,273 power=0
 e +power/p15 medium-electric-pole 180,268 power=0
-e +stands/p139_252 small-electric-pole 139,252
-e +stands/p139_259 small-electric-pole 139,259
-e +stands/p139_266 small-electric-pole 139,266
 e +stands/p139_273 small-electric-pole 139,273
-e +stands/p139_280 small-electric-pole 139,280
 e +stands/p156_255 medium-electric-pole 156,255
 e +stands/p161_255 medium-electric-pole 161,255
 e +stands/p212_262 big-electric-pole 212,262
-e +stands/p216_283 big-electric-pole 216,283
 e kept/b/b transport-belt 205,261
 e kept/c/m passive-provider-chest 205,259 S
 e kept/l/h inserter 205,260 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"low-density-structure","type":"item"}}'

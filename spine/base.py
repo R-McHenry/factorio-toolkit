@@ -218,6 +218,8 @@ def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=()
         held(name, [(e.name, *lay.xy(e)) for k, e in lay.entities.items() if k.startswith(tuple(hold))])
         lay = lay.with_entities(remove=[k for k in lay.entities if k.startswith(tuple(hold))])
     w = write_layout(lay, os.path.join(OUT, name + ".fkp"))
+    if not planet:
+        heed(name, *(later or {}), *([name + "_in"] if gate else []))
     lone = islands(read_layout(os.path.join(OUT, name + ".fkp")))
     if lone:
         print(f"  ISLAND: poles joined to nothing that stands: {lone[:6]}")
@@ -264,12 +266,52 @@ def joined(lay, rest, mine):
     return out
 
 
-def steel_poles(*names):
-    """The wooden poles of files that go up when nobody makes them any more (their maker left with the starter base), in steel: the same cells and wires, and all reach further."""
+def _pasted():
+    """{file: its first line in spine.plan}, and {cell: the first file that brings a pole there}."""
+    text = open(os.path.join(HERE, "spine.plan"), encoding="utf8").read()
+    line = {}
+    for n, l in enumerate(text.splitlines()):
+        for f in re.findall(r"paste out/([\w.]+)\.fkp @0,0 ghosts\s*$", l.split("#")[0]):
+            line.setdefault(f, n)
+    owner = {}
+    for f in sorted(line, key=line.get):
+        p = os.path.join(OUT, f + ".fkp")
+        if not os.path.exists(p):
+            continue
+        lay = read_layout(p)
+        for k, e in lay.entities.items():
+            if is_pole(e) and not k.startswith("+stands"):
+                owner.setdefault(tuple(lay.xy(e)), f)
+    return line, owner
+
+
+def heed(*names):
+    """Of the standing poles these files list, only those they need: what their own are wired to, and what a new pole would else join by itself, being in reach and there
+    by then. The rest would go down with the paste as ghosts, a later district's poles years before it (the road brought a hundred of the steelworks')."""
+    line, owner = _pasted()
     for name in names:
         path = os.path.join(OUT, name + ".fkp")
         lay = read_layout(path)
-        old = {k: e for k, e in lay.entities.items() if e.name == WOOD and not k.startswith("+stands")}
+        there = {k for k, e in lay.entities.items() if k.startswith("+stands")}
+        own = [(e.name, tuple(lay.xy(e))) for k, e in lay.entities.items() if is_pole(e) and k not in there]
+        tied = {a for w in lay.wires for a, b in ((w.a, w.b), (w.b, w.a)) if a in there and b not in there}
+        by_then = lambda p: p not in owner or line[owner[p]] < line.get(name, 10 ** 9)
+        drop = [k for k in there - tied for e, p in ((lay.entities[k], tuple(lay.xy(lay.entities[k]))),) if not (by_then(p) and any(joins_to(e.name, p, *o) for o in own))]
+        if drop:
+            lay = dataclasses.replace(lay.with_entities(remove=drop), wires=tuple(w for w in lay.wires if w.a not in drop and w.b not in drop))
+            write_layout(lay, path)
+            print(f"  {name}: {len(drop)} poles of others left to them")
+
+
+def steel_poles(*names):
+    """The wooden poles of files that go up when nobody makes them any more (their maker left with the starter base), in steel: the same cells and wires, and all reach further.
+    One that another file names in wood stays so: it stands by then, and no pole is built over a pole."""
+    for name in names:
+        path = os.path.join(OUT, name + ".fkp")
+        lay = read_layout(path)
+        others = [read_layout(p) for p in glob.glob(os.path.join(OUT, "*.fkp")) if os.path.basename(p) != name + ".fkp" and (WOOD in open(p, encoding="utf8").read())]
+        taken = {tuple(o.xy(e)) for o in others for e in o.entities.values() if e.name == WOOD}
+        old = {k: e for k, e in lay.entities.items() if e.name == WOOD and not k.startswith("+stands") and tuple(lay.xy(e)) not in taken}
         lay = dataclasses.replace(lay.with_entities(remove=list(old), add=[dataclasses.replace(e, name=IRON) for e in old.values()]), wires=lay.wires)
         write_layout(lay, path)
         print(f"  {name}: {len(old)} poles of steel")

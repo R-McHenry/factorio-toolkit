@@ -237,3 +237,5 @@
   second mall. A gate (`when built`) turns one missing piece into a halted branch, so what a gate waits on should be plain and plenty.
 - A round that fights is as long as its rockets. The spider spent two hundred of three in the west, walked to the largest nest with ninety-six and died there with four hundred in store at home: a stop for more
   goes before the far leg, not after it.
+- A layout that lists its neighbours' poles lays the ones that are not there yet. The road named a hundred and three of the steelworks' poles "standing", and seven hours before the steelworks the robots spent the
+  last wooden poles on them. `heed()` in base.py leaves a file only the neighbours it is wired to, or that stand in reach by then. (A paste's bill in the play's record shows such things at once.)

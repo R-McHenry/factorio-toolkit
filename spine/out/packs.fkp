@@ -37,16 +37,8 @@ w 0 copper +power/p4 +power/p5
 w 0 copper +power/p6 +power/p7
 w 0 copper +power/p6 +stands/p81_227
 w 0 copper +power/p7 +stands/p95_228
-w 0 copper +stands/p76_248 +stands/p77_244
-w 0 copper +stands/p76_248 +stands/p83_249
-w 0 copper +stands/p77_244 +stands/p79_242
-w 0 copper +stands/p79_242 +stands/p80_238
-w 0 copper +stands/p80_238 +stands/p87_236
 w 0 copper +stands/p81_227 +stands/p84_227
 w 0 copper +stands/p83_249 +stands/p86_250
-w 0 copper +stands/p87_236 +stands/p95_237
-w 0 copper +stands/p94_228 +stands/p95_228
-w 0 copper +stands/p95_228 +stands/p95_237
 w c1 red purple/l/h r1/r/b
 w c2 red r2/r/b yellow/l/h
 w c3 red charge/l/h farm/l/h
@@ -62,18 +54,11 @@ e +power/p4 medium-electric-pole 95,272 power=0
 e +power/p5 medium-electric-pole 95,263 power=0
 e +power/p6 medium-electric-pole 82,223 power=0
 e +power/p7 medium-electric-pole 90,221 power=0
-e +stands/p76_248 medium-electric-pole 76,248
-e +stands/p77_244 medium-electric-pole 77,244
-e +stands/p79_242 medium-electric-pole 79,242
-e +stands/p80_238 medium-electric-pole 80,238
 e +stands/p81_227 small-electric-pole 81,227
 e +stands/p83_249 medium-electric-pole 83,249
 e +stands/p84_227 small-electric-pole 84,227
 e +stands/p86_250 medium-electric-pole 86,250
-e +stands/p87_236 medium-electric-pole 87,236
-e +stands/p94_228 small-electric-pole 94,228
 e +stands/p95_228 medium-electric-pole 95,228
-e +stands/p95_237 medium-electric-pole 95,237
 e charge/l/h long-handed-inserter 95,289 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"electromagnetic-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"electromagnetic-science-pack","quality":"normal"}]' use_filters=true
 e cryo/l/h long-handed-inserter 95,291 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"cryogenic-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"cryogenic-science-pack","quality":"normal"}]' use_filters=true
 e farm/l/h long-handed-inserter 95,290 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"agricultural-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"agricultural-science-pack","quality":"normal"}]' use_filters=true

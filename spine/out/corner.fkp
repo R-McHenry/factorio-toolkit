@@ -6,18 +6,8 @@ cover stands
 w 0 copper +power/b204_241 +power/b212_262
 w 0 copper +power/b204_241 +stands/p198_236
 w 0 copper +power/b212_262 +power/b216_283
-w 0 copper +stands/p186_244 +stands/p192_241
-w 0 copper +stands/p192_241 +stands/p198_236
-w 0 copper +stands/p194_224 +stands/p194_231
-w 0 copper +stands/p194_224 +stands/p200_225
-w 0 copper +stands/p194_231 +stands/p198_236
 e +power/b204_241 big-electric-pole 204,241
 e +power/b212_262 big-electric-pole 212,262
 e +power/b216_283 big-electric-pole 216,283
-e +stands/p186_244 medium-electric-pole 186,244
-e +stands/p192_241 medium-electric-pole 192,241
-e +stands/p194_224 medium-electric-pole 194,224
-e +stands/p194_231 medium-electric-pole 194,231
 e +stands/p198_236 medium-electric-pole 198,236
-e +stands/p200_225 medium-electric-pole 200,225
 e port_/p/m roboport 219,284

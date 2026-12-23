@@ -37,9 +37,6 @@ w 0 copper +power/p1 +power/p6
 w 0 copper +power/p2 +power/p4
 w 0 copper +power/p5 +power/p6
 w 0 copper +power/p5 pole/p/1
-w 0 copper +stands/p205_266 +stands/p213_266
-w 0 copper +stands/p212_262 +stands/p213_266
-w 0 copper +stands/p212_262 +stands/p216_283
 w 0 copper +stands/p213_266 pole/p/1
 e +power/p0 medium-electric-pole 238,263 power=0
 e +power/p1 medium-electric-pole 234,258 power=0
@@ -48,10 +45,7 @@ e +power/p3 medium-electric-pole 237,270 power=0
 e +power/p4 medium-electric-pole 244,263 power=0
 e +power/p5 medium-electric-pole 228,271 power=0
 e +power/p6 medium-electric-pole 232,263 power=0
-e +stands/p205_266 medium-electric-pole 205,266
-e +stands/p212_262 big-electric-pole 212,262
 e +stands/p213_266 medium-electric-pole 213,266
-e +stands/p216_283 big-electric-pole 216,283
 e c1/m/m chemical-plant 230,256 recipe=solid-fuel-from-light-oil
 e c2/m/m chemical-plant 236,256 recipe=solid-fuel-from-light-oil
 e c3/m/m chemical-plant 242,256 recipe=solid-fuel-from-light-oil

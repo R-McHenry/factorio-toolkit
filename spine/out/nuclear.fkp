@@ -53,18 +53,9 @@ w 0 copper +power/p8 +power/p9
 w 0 copper +power/p8 north/a/84
 w 0 copper +power/p10 +power/p11
 w 0 copper +power/p10 south/a/83
-w 0 copper +stands/p416_84 +stands/p420_86
-w 0 copper +stands/p416_89 +stands/p416_95
-w 0 copper +stands/p416_89 +stands/p420_86
-w 0 copper +stands/p420_86 +stands/p424_86
-w 0 copper +stands/p421_103 +stands/p423_95
-w 0 copper +stands/p421_103 +stands/p428_103
-w 0 copper +stands/p423_95 +stands/p427_94
+w 0 copper +stands/p416_84 +stands/p424_86
 w 0 copper +stands/p424_86 +stands/p428_88
-w 0 copper +stands/p427_94 +stands/p428_88
 w 0 copper +stands/p428_88 south/a/83
-w 0 copper +stands/p428_103 +stands/p435_103
-w 0 copper +stands/p435_103 +stands/p442_102
 w temp red north/a/f1 north/a/f2
 w temp red north/a/f1 r1/m/m
 w temp red r1/m/m south/a/f2
@@ -82,17 +73,8 @@ e +power/p9 medium-electric-pole 436,58 power=0
 e +power/p10 medium-electric-pole 432,79 power=0
 e +power/p11 medium-electric-pole 435,71 power=0
 e +stands/p416_84 big-electric-pole 416,84
-e +stands/p416_89 medium-electric-pole 416,89
-e +stands/p416_95 medium-electric-pole 416,95
-e +stands/p420_86 medium-electric-pole 420,86
-e +stands/p421_103 medium-electric-pole 421,103
-e +stands/p423_95 medium-electric-pole 423,95
 e +stands/p424_86 medium-electric-pole 424,86
-e +stands/p427_94 medium-electric-pole 427,94
 e +stands/p428_88 medium-electric-pole 428,88
-e +stands/p428_103 medium-electric-pole 428,103
-e +stands/p435_103 medium-electric-pole 435,103
-e +stands/p442_102 medium-electric-pole 442,102
 e north/a/1 heat-pipe 445,40
 e north/a/2 heat-pipe 446,40
 e north/a/3 heat-pipe 445,41

@@ -4,12 +4,9 @@ inst w/l literal origin 0,0 rot 0
 net l
 cover power
 cover stands
-w 0 copper +stands/p192_241 +stands/p198_236
-w 0 copper +stands/p194_215 +stands/p194_224
-w 0 copper +stands/p194_215 +stands/p196_215
-w 0 copper +stands/p194_224 +stands/p194_231
-w 0 copper +stands/p194_224 +stands/p200_225
 w 0 copper +stands/p194_231 +stands/p198_236
+w 0 copper +stands/p196_215 w/l/54
+w 0 copper +stands/p198_236 w/l/78
 w 0 copper +stands/p200_225 w/l/12
 w 0 copper w/l/6 w/l/12
 w 0 copper w/l/12 w/l/18
@@ -24,9 +21,6 @@ w 0 copper w/l/42 w/l/48
 w 0 copper w/l/54 w/l/60
 w 0 copper w/l/66 w/l/72
 w 0 copper w/l/72 w/l/78
-e +stands/p192_241 medium-electric-pole 192,241
-e +stands/p194_215 medium-electric-pole 194,215
-e +stands/p194_224 medium-electric-pole 194,224
 e +stands/p194_231 medium-electric-pole 194,231
 e +stands/p196_215 medium-electric-pole 196,215
 e +stands/p198_236 medium-electric-pole 198,236

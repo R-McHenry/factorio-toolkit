@@ -88,7 +88,6 @@ w 0 copper +power/p4 +power/p6
 w 0 copper +power/p5 +power/p7
 w 0 copper +power/p6 +power/p8
 w 0 copper +power/p10 +stands/p416_84
-w 0 copper +stands/p399_73 +stands/p416_84
 e +power/p0 medium-electric-pole 424,86 power=0
 e +power/p1 medium-electric-pole 416,95 power=0
 e +power/p2 medium-electric-pole 427,94 power=0
@@ -100,7 +99,6 @@ e +power/p7 medium-electric-pole 442,102 power=0
 e +power/p8 medium-electric-pole 423,95 power=0
 e +power/p9 medium-electric-pole 428,88 power=0
 e +power/p10 medium-electric-pole 420,86 power=0
-e +stands/p399_73 big-electric-pole 399,73
 e +stands/p416_84 big-electric-pole 416,84
 e c1/m/m centrifuge 421,90 recipe=uranium-processing
 e c2/m/m centrifuge 424,90 recipe=uranium-processing

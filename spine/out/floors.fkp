@@ -25,33 +25,11 @@ w 0 copper +power/p0 +power/p1
 w 0 copper +power/p0 +power/p2
 w 0 copper +power/p0 +power/p3
 w 0 copper +power/p1 +stands/p205_266
-w 0 copper +stands/p188_263 +stands/p188_270
-w 0 copper +stands/p188_270 +stands/p188_279
-w 0 copper +stands/p188_270 +stands/p194_269
-w 0 copper +stands/p188_279 +stands/p190_279
-w 0 copper +stands/p194_269 +stands/p197_266
-w 0 copper +stands/p197_266 +stands/p202_263
-w 0 copper +stands/p202_263 +stands/p205_266
-w 0 copper +stands/p205_266 +stands/p213_266
-w 0 copper +stands/p212_262 +stands/p213_266
-w 0 copper +stands/p212_262 +stands/p216_283
-w 0 copper +stands/p213_266 +stands/p221_266
 e +power/p0 medium-electric-pole 203,275 power=0
 e +power/p1 medium-electric-pole 205,272 power=0
 e +power/p2 medium-electric-pole 206,276 power=0
 e +power/p3 medium-electric-pole 202,276 power=0
-e +stands/p188_263 medium-electric-pole 188,263
-e +stands/p188_270 medium-electric-pole 188,270
-e +stands/p188_279 medium-electric-pole 188,279
-e +stands/p190_279 medium-electric-pole 190,279
-e +stands/p194_269 medium-electric-pole 194,269
-e +stands/p197_266 medium-electric-pole 197,266
-e +stands/p202_263 medium-electric-pole 202,263
 e +stands/p205_266 medium-electric-pole 205,266
-e +stands/p212_262 big-electric-pole 212,262
-e +stands/p213_266 medium-electric-pole 213,266
-e +stands/p216_283 big-electric-pole 216,283
-e +stands/p221_266 medium-electric-pole 221,266
 e row/c1/m/m assembling-machine-2 204,270 recipe=copper-cable
 e row/c2/m/m assembling-machine-2 204,277 recipe=copper-cable
 e row/f1/m/m assembling-machine-2 200,270 recipe=space-platform-foundation
