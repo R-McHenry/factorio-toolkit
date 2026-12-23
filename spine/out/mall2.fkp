@@ -195,36 +195,32 @@ net south
 net st
 cover power
 cover stands
-w 0 copper +power/p0 +power/p4
-w 0 copper +power/p1 +power/p18
-w 0 copper +power/p1 +power/p20
+w 0 copper +power/p0 +power/p5
+w 0 copper +power/p0 +power/p13
+w 0 copper +power/p1 +power/p5
+w 0 copper +power/p1 +power/p17
+w 0 copper +power/p1 +power/p19
 w 0 copper +power/p2 +power/p6
-w 0 copper +power/p2 +power/p10
-w 0 copper +power/p2 +power/p19
-w 0 copper +power/p3 +power/p8
-w 0 copper +power/p3 +power/p11
+w 0 copper +power/p2 +power/p12
+w 0 copper +power/p2 +power/p22
+w 0 copper +power/p3 +power/p9
+w 0 copper +power/p3 +power/p13
 w 0 copper +power/p3 +power/p15
-w 0 copper +power/p4 +power/p15
-w 0 copper +power/p4 +power/p16
-w 0 copper +power/p4 +power/p17
-w 0 copper +power/p5 +power/p9
-w 0 copper +power/p5 +power/p16
+w 0 copper +power/p4 +power/p7
+w 0 copper +power/p4 +power/p9
+w 0 copper +power/p5 +power/p8
 w 0 copper +power/p5 +power/p20
 w 0 copper +power/p6 +power/p7
-w 0 copper +power/p6 +power/p8
-w 0 copper +power/p6 =counts/p1
-w 0 copper +power/p7 =counts/p1
-w 0 copper +power/p8 =counts/p1
-w 0 copper +power/p10 +power/p21
-w 0 copper +power/p12 +power/p17
-w 0 copper +power/p13 +power/p18
-w 0 copper +power/p14 +power/p19
-w 0 copper +power/p19 light/p/3
+w 0 copper +power/p7 +power/p10
+w 0 copper +power/p9 +power/p14
+w 0 copper +power/p11 +power/p18
+w 0 copper +power/p12 +power/p21
+w 0 copper +power/p16 +power/p20
+w 0 copper +power/p18 +power/p22
+w 0 copper +power/p22 light/p/3
 w 0 copper +stands/p95_237 light/p/1
 w 0 copper light/p/1 light/p/2
 w 0 copper light/p/2 light/p/3
-w counts red =counts/p1 i5/l/out
-w counts red =counts/p1 ra/l/h
 w counts red br/l/h pu/l/h
 w counts red co/l/h cu/b/h1
 w counts red co/l/h ee/l/h
@@ -239,7 +235,12 @@ w counts red i1/l/out i2/l/out
 w counts red i2/l/out i3/l/out
 w counts red i3/l/out i4/l/out
 w counts red i4/l/out i5/l/out
+w counts red i5/l/out k3/l/h
+w counts red i6/l/out k2/l/h
 w counts red i6/l/out ld/l/h
+w counts red k1/l/h k2/l/h
+w counts red k1/l/h k4/l/h
+w counts red k3/l/h k4/l/h
 w counts red ld/l/h ra/l/h
 w counts red pu/l/h rc/l/h
 w counts red rc/l/h st/l/h
@@ -247,27 +248,27 @@ w counts red read/r/b st/l/h
 e +power/p0 medium-electric-pole 58,268 power=0
 e +power/p1 medium-electric-pole 51,266 power=0
 e +power/p2 medium-electric-pole 82,268 power=0
-e +power/p3 medium-electric-pole 65,268 power=0
-e +power/p4 medium-electric-pole 59,272 power=0
-e +power/p5 medium-electric-pole 50,272 power=0
-e +power/p6 medium-electric-pole 75,268 power=0
-e +power/p7 medium-electric-pole 75,275 power=0
-e +power/p8 medium-electric-pole 68,269 power=0
-e +power/p9 medium-electric-pole 51,280 power=0
-e +power/p10 medium-electric-pole 83,274 power=0
-e +power/p11 medium-electric-pole 66,260 power=0
-e +power/p12 medium-electric-pole 66,280 power=0
-e +power/p13 medium-electric-pole 57,260 power=0
-e +power/p14 medium-electric-pole 75,260 power=0
-e +power/p15 medium-electric-pole 65,271 power=0
-e +power/p16 medium-electric-pole 57,272 power=0
-e +power/p17 medium-electric-pole 59,278 power=0
-e +power/p18 medium-electric-pole 50,262 power=0
-e +power/p19 medium-electric-pole 82,262 power=0
-e +power/p20 medium-electric-pole 49,268 power=0
+e +power/p3 medium-electric-pole 64,272 power=0
+e +power/p4 medium-electric-pole 68,268 power=0
+e +power/p5 medium-electric-pole 53,272 power=0
+e +power/p6 medium-electric-pole 75,269 power=0
+e +power/p7 medium-electric-pole 70,272 power=0
+e +power/p8 medium-electric-pole 46,275 power=0
+e +power/p9 medium-electric-pole 65,268 power=0
+e +power/p10 medium-electric-pole 75,275 power=0
+e +power/p11 medium-electric-pole 72,260 power=0
+e +power/p12 medium-electric-pole 83,274 power=0
+e +power/p13 medium-electric-pole 60,272 power=0
+e +power/p14 medium-electric-pole 63,260 power=0
+e +power/p15 medium-electric-pole 66,280 power=0
+e +power/p16 medium-electric-pole 57,280 power=0
+e +power/p17 medium-electric-pole 54,260 power=0
+e +power/p18 medium-electric-pole 79,262 power=0
+e +power/p19 medium-electric-pole 46,265 power=0
+e +power/p20 medium-electric-pole 53,278 power=0
 e +power/p21 medium-electric-pole 82,276 power=0
+e +power/p22 medium-electric-pole 82,262 power=0
 e +stands/p95_237 medium-electric-pole 95,237
-e =counts/p1 medium-electric-pole 70,272
 e br/b/b transport-belt 86,272 W
 e br/l/h fast-inserter 85,272 E circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"stone-brick","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"stone-brick","quality":"normal"}]' use_filters=true
 e c1/c/m/m requester-chest 49,280 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"concrete","quality":"normal"}],"index":1}]}'
@@ -314,10 +315,10 @@ e i6/a/m/m assembling-machine-2 77,270 recipe=steel-chest
 e i6/l/in1 fast-inserter 76,268
 e i6/l/in2 fast-inserter 78,268
 e i6/l/out fast-inserter 77,272 circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"steel-chest","type":"item"}}' circuit_enabled=true
-e k1/l/h fast-inserter 67,268 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"steel-plate","type":"item"}}' use_filters=true
-e k2/l/h fast-inserter 69,268 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"processing-unit","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"processing-unit","type":"item"}}' use_filters=true
-e k3/l/h fast-inserter 66,272 S connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"electronic-circuit","type":"item"}}' use_filters=true
-e k4/l/h fast-inserter 67,272 S connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"iron-gear-wheel","type":"item"}}' use_filters=true
+e k1/l/h fast-inserter 67,268 circuit_condition='{"comparator":">","constant":45,"first_signal":{"name":"steel-plate","type":"item"}}' circuit_enabled=true connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"steel-plate","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"steel-plate","type":"item"}}' use_filters=true
+e k2/l/h fast-inserter 69,268 circuit_condition='{"comparator":">","constant":7,"first_signal":{"name":"processing-unit","type":"item"}}' circuit_enabled=true connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"processing-unit","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":250,"first_signal":{"name":"processing-unit","type":"item"}}' use_filters=true
+e k3/l/h fast-inserter 66,272 S circuit_condition='{"comparator":">","constant":30,"first_signal":{"name":"electronic-circuit","type":"item"}}' circuit_enabled=true connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"electronic-circuit","type":"item"}}' use_filters=true
+e k4/l/h fast-inserter 67,272 S circuit_condition='{"comparator":">","constant":35,"first_signal":{"name":"iron-gear-wheel","type":"item"}}' circuit_enabled=true connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"iron-gear-wheel","type":"item"}}' use_filters=true
 e ld/c/m/m requester-chest 78,275 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"low-density-structure","quality":"normal"}],"index":1}]}'
 e ld/l/h fast-inserter 78,274 S circuit_condition='{"comparator":"<","constant":12,"first_signal":{"name":"low-density-structure","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"low-density-structure","quality":"normal"}]' use_filters=true
 e light/p/1 medium-electric-pole 95,246

@@ -45,11 +45,11 @@ i4 = Inner<recipe=speed-module, limit=4, m=$m, hand=$hand> @(58, 270)
 i5 = Inner<recipe=space-platform-foundation, limit=10, m=$m, hand=$hand> @(61, 270)
 
 # stores for robots: freight for the planets, the ships' steel
-k1 = Off<item=steel-plate, limit=1500> @(67, 268)
-k2 = Off<item=processing-unit, limit=250> @(69, 268)
+k1 = Off<item=steel-plate, limit=1500, over=45> @(67, 268)
+k2 = Off<item=processing-unit, limit=250, over=7> @(69, 268)
 # and what the makers that robots feed (wares.fk) ask for besides plates, which the kiosk on the spine keeps
-k3 = Off<item=electronic-circuit, limit=600> @(66, 272, rot 2)
-k4 = Off<item=iron-gear-wheel, limit=100> @(67, 272, rot 2)
+k3 = Off<item=electronic-circuit, limit=600, over=30> @(66, 272, rot 2)
+k4 = Off<item=iron-gear-wheel, limit=100, over=35> @(67, 272, rot 2)
 
 i6 = Inner<recipe=steel-chest, limit=3, m=$m, hand=$hand> @(77, 270)
 
@@ -82,7 +82,7 @@ s9 = After<recipe=nuclear-reactor, first=centrifuge, limit=1, m=$m, hand=$hand> 
 c1 = Aside<item=concrete, count=10> @(49, 278, rot 2)
 c9 = Aside<item=concrete, count=10> @(73, 278, rot 2)
 
-wire counts red: read.count -> gc.gate, fe.gate, st.gate, rc.gate, pu.gate, br.gate, cu.g1, cu.g2, cu.g3, cu.g4, co.gate, ee.gate, ld.gate, ra.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate
+wire counts red: read.count -> gc.gate, fe.gate, st.gate, rc.gate, pu.gate, br.gate, cu.g1, cu.g2, cu.g3, cu.g4, co.gate, ee.gate, ld.gate, ra.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate, k1.gate, k2.gate, k3.gate, k4.gate
 
 port gc_: in electronic-circuit @(92, 262, e) rate=2/s
 port fe_: in iron-plate @(92, 264, e) rate=3/s

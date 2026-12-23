@@ -251,7 +251,7 @@ paste out/plant.fkp @0,0 ghosts
       paste out/red2_in.fkp @0,0 ghosts
     ]
     [ # the fourth iron column on the far iron's last line, and the third line into the third column; then two more cells of green circuits
-      when built joint and built heavy
+      when built joint                      # beside the second mall: the steel that makes the mall's first chests comes of it
       fourth: paste out/fe4.fkp @0,0 ghosts
       when built fourth
       fe4: paste out/fe4_in.fkp @0,0 ghosts

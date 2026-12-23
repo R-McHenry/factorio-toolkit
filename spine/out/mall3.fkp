@@ -212,7 +212,7 @@ w 0 copper +power/p9 +power/p22
 w 0 copper +power/p12 +power/p17
 w 0 copper +power/p13 +power/p23
 w 0 copper +power/p17 +power/p21
-w 0 copper +power/p23 +stands/p51_280
+w 0 copper +power/p23 +stands/p57_280
 w counts red br/l/h cu/l/h
 w counts red br/l/h sn/l/h
 w counts red co/l/h fi/l/h
@@ -221,6 +221,7 @@ w counts red cu/l/h tb/l/h
 w counts red fe/l/h gc/l/h
 w counts red fe/l/h st/l/h
 w counts red fi/l/h sp/l/h
+w counts red hp/l/h k1/l/h
 w counts red hp/l/h sf/l/h
 w counts red i1/l/out i2/l/out
 w counts red i2/l/out i3/l/out
@@ -228,6 +229,8 @@ w counts red i3/l/out i4/l/out
 w counts red i4/l/out i5/l/out
 w counts red i5/l/out i6/l/out
 w counts red i6/l/out rf/l/h
+w counts red k2/l/h k3/l/h
+w counts red k3/l/h read/r/b
 w counts red rc/l/h sn/l/h
 w counts red rc/l/h st/l/h
 w counts red read/r/b st/l/h
@@ -258,7 +261,7 @@ e +power/p20 medium-electric-pole 74,305 power=0
 e +power/p21 medium-electric-pole 82,298 power=0
 e +power/p22 medium-electric-pole 82,312 power=0
 e +power/p23 medium-electric-pole 54,287 power=0
-e +stands/p51_280 medium-electric-pole 51,280
+e +stands/p57_280 medium-electric-pole 57,280
 e br/b/b transport-belt 86,308 W
 e br/l/h fast-inserter 85,308 E circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"stone-brick","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"stone-brick","quality":"normal"}]' use_filters=true
 e co/l/h fast-inserter 74,310 S circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"concrete","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"concrete","quality":"normal"}]' use_filters=true
@@ -295,11 +298,11 @@ e i6/l/in1 fast-inserter 63,304
 e i6/l/in2 fast-inserter 65,304
 e i6/l/out fast-inserter 64,308 circuit_condition='{"comparator":"<","constant":4,"first_signal":{"name":"boiler","type":"item"}}' circuit_enabled=true
 e k1/c/m passive-provider-chest 72,305
-e k1/l/h fast-inserter 72,304 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"stone-brick","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"stone-brick","type":"item"}}' use_filters=true
+e k1/l/h fast-inserter 72,304 circuit_condition='{"comparator":">","constant":6,"first_signal":{"name":"stone-brick","type":"item"}}' circuit_enabled=true connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"stone-brick","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"stone-brick","type":"item"}}' use_filters=true
 e k2/c/m passive-provider-chest 79,305
-e k2/l/h fast-inserter 79,304 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"copper-cable","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"copper-cable","type":"item"}}' use_filters=true
+e k2/l/h fast-inserter 79,304 circuit_condition='{"comparator":">","constant":12,"first_signal":{"name":"copper-cable","type":"item"}}' circuit_enabled=true connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"copper-cable","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"copper-cable","type":"item"}}' use_filters=true
 e k3/c/m passive-provider-chest 80,305
-e k3/l/h fast-inserter 80,304 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"iron-gear-wheel","type":"item"}}' use_filters=true
+e k3/l/h fast-inserter 80,304 circuit_condition='{"comparator":">","constant":40,"first_signal":{"name":"iron-gear-wheel","type":"item"}}' circuit_enabled=true connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"iron-gear-wheel","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"iron-gear-wheel","type":"item"}}' use_filters=true
 e loop/l/1 transport-belt 46,303 E
 e loop/l/2 transport-belt 47,303 E
 e loop/l/3 transport-belt 48,303 E
