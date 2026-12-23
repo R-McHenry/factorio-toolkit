@@ -1,17 +1,17 @@
 # Keystone: plan the whole game from both ends, then play it once
 
-You are planning a complete Factorio run with the fk toolkit: from the starting kit to winning the game, which happens when
-one of your platforms reaches the solar system edge. You will design it, test it in pieces, and join the pieces into one plan.
-Only at the very end do you play that plan for real, once, from the start.
+## The goal
 
-## What is different about this run
+A whole Factorio run, planned from both ends before it is played. One half of the plan grows forward from the starting kit. The other grows
+backward from the win, which is a platform of yours reaching the solar system edge. They meet in the middle of the game and become
+one plan, in which every factory rests on the one before it. Then that plan is played once, from the start, and wins.
 
-**You are not playing yet.** No live game is waiting for you, and nobody is watching a clock. Ten hours of planning before
-the real run starts is fine, and so is more. An early start earns nothing. If you feel pulled to begin the run so that there is
-something to show, show a tested layer instead.
+The planning is the work. The run at the end is its proof. So the thing to judge yourself by is the plan: how much of the game it covers,
+how much of it has been tested, and how small the gap in the middle has become. No single factory, ship or opening is the goal.
 
-**You plan from both ends.** Most runs think about the opening, then about whatever comes next, and meet the endgame as a
-surprise. You also start at the win and work backwards, until the two halves meet somewhere in the middle of the game.
+You have the fk toolkit to design with and as many private games as you need to test in. **You are not playing yet.** No live game is
+waiting for you, and nobody is watching a clock. Ten hours of planning before the real run is fine, and so is more. An early start
+earns nothing.
 
 ## The two halves
 
@@ -24,7 +24,7 @@ planets fall inside this half, because the ship and its research need them.
 
 In both halves, every layer rests on its neighbour. Do not design a factory that no layer asked for, however good it looks.
 
-**One world, one set of conventions.** Both halves stand on the same map. Survey it first, then choose sites for the late
+**One world, one set of conventions.** Both halves stand on the same map. Know the ground, choose sites for the late
 factories as well as the early ones, and write down the bus, its lanes, the spacing and the directions before either half
 grows. Two halves that fit on paper but not on the ground have not met.
 
@@ -63,7 +63,7 @@ Only designs, plans and measurements leave the bench. No item, save or research 
 
 ## When the two halves have met
 
-Start the real run when all of this is true:
+You decide when the plan is ready. It is when all of this is true:
 
 1. The list of stand-ins is empty.
 2. Every layer's needs are met by what its neighbour was *measured* to give, in the order the technologies allow.
@@ -72,15 +72,14 @@ Start the real run when all of this is true:
 4. The risky moments have each worked several times, with room to spare: clearing nests, each landing, each ship's trip,
    and above all the last one.
 
-Write half a page saying why you believe it is ready, send it to Rory, and wait for their yes. That is the one place where you stop
-and ask. Then play from the start. If it fails, you have learned something about the
-plan: fix the plan and play from the start again. Do not nurse a failing run along by hand.
+Write half a page saying why you believe it is ready, then play it from the start. If it fails, you have learned something about the plan:
+fix the plan and play from the start again. Do not nurse a failing run along by hand.
 
 ## Learn from the other three
 
 Three other players use this toolkit. Read their work, and leave it as it is.
 
-- **Spine** (`spine/`) has gone furthest into the late game, so begin your backward half here. `notes/design.md` has the
+- **Spine** (`spine/`) has gone furthest into the late game, so it has the most to teach your backward half. `notes/design.md` has the
   planets, the landings and the ships; `notes/tips.md` is a long list of hard-won lessons; `friction.md` says where the toolkit
   trips you up. Its far ship, Albatross, has reached the edge on a test bench with its hold filled for it.
 - **Ember** (`ember/`) is the one to study for a fast build-up: what it orders first, what it waits for before each
@@ -133,7 +132,7 @@ almost 16 hours for twenty plain labs. Check it, then let it size your science.
 - You are in a cloud session, in the toolkit's repository, already on the right branch. Use the toolkit as it is. Its `CLAUDE.md` is for
   the people building it, not for you, and `workbench/` is other work that you can ignore.
 - Save this brief as `keystone/BRIEF.md` first, and read it again whenever you have lost the thread.
-- Everything of yours goes in `keystone/`, on a branch of your own named `claude/keystone`. Do not push to `main`. Leave everyone else's folders alone.
+- Everything of yours goes in `keystone/`, on a branch of your own named `claude/keystone-run`. Do not push to `main`. Leave everyone else's folders alone.
 - **This machine is temporary.** Commit and push after every finished step. Saves stay behind when the machine goes, so anything
   you need again must be rebuildable from your files. Write down how long that takes.
 - Setting up takes about a minute, and these steps have been tried on a clean copy. Run them from the repository, and keep them as a script
@@ -152,16 +151,6 @@ almost 16 hours for twenty plain labs. Check it, then let it size your science.
 - `python3.12 -m fk help` is the guide, with pages on designs, make scripts and plans. `fk sim play` plays a plan, `fk sim table` shows
   what happened, and `fk look` shows the ground.
 - When the toolkit gets in your way, write the command, what it said and what you expected in `keystone/friction.md`, and carry on.
-
-## The first stretch
-
-1. Read `fk help`, then Spine's three notes, then the top of Ember's `KILNWAY.md`.
-2. Start the map and survey it: ore, water, oil, nests, and room for a long bus. Write the conventions.
-3. Backward, first layer: what must the last ship carry, and what does it meet on the way? Test a ship to the edge on a bench,
-   several times. Write its card.
-4. Forward, first layer: power, first plates, and the first makers, played fairly from the kit. Write its card.
-5. Sketch every layer between the two as a card with rough numbers, even where the design is a blank. That sketch is the first
-   whole plan, and the rest of the work is making it true.
 
 ## Telling Rory how it goes
 
