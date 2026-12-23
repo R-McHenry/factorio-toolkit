@@ -1,4 +1,4 @@
-# Plates off the first two lanes into the network, until the mall's belts carry everything. It stays: what robots carry a few of (wares, freight) comes from here.
+# Plates off the nearest lanes of iron and copper into the network, until the mall's belts carry everything. It stays: what robots carry a few of (wares, freight) comes from here.
 module Shop box (99, 108) (105, 114) {
   h = Literal<file="ents/kiosk.ent"> @(0, 0)
   set fe: connect_to_logistic_network = true
@@ -12,4 +12,4 @@ module Shop box (99, 108) (105, 114) {
   set cu2: connect_to_logistic_network = true
   set cu2: logistic_condition = {first_signal: {type: item, name: copper-plate}, comparator: "<", constant: 800}
 }
-shop = Shop @(0, 0)
+shop = Shop @(0, 20)      # south of the lanes' first balancer: the lane it takes from may be the one whose column has run dry
