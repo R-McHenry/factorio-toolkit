@@ -37,9 +37,8 @@ w 0 copper rest/l/16 rest/l/20
 w 0 copper rest/l/20 rest/l/post
 w stock red coal/l/in ice/l/in
 w stock red coal/l/in rest/l/post
-w stock red e1/l/k e1/l/m
-w stock red e1/l/k e2/l/o
-w stock red e1/l/m ice/l/in
+w stock red e1/l/o e2/l/o
+w stock red e1/l/o ice/l/in
 w stock red e2/l/o kiln/l/in
 w stock red kiln/l/in p2/l/in
 w stock red metal/l/in rest/l/post
@@ -49,11 +48,10 @@ w stock red p1/l/in w2/l/o
 e coal/l/3 inserter 0,-5
 e coal/l/in inserter -1,-5 S circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"carbon","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
 e coal/l/m crusher 0,-7 recipe=carbonic-asteroid-crushing
-e e1/l/c asteroid-collector 6,-3 E chunk-filter='["metallic-asteroid-chunk","carbonic-asteroid-chunk"]'
-e e1/l/k inserter 4,-2 E circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e e1/l/m inserter 4,-4 E circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"metallic-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
-e e2/l/c asteroid-collector 6,2 E chunk-filter='["oxide-asteroid-chunk"]'
-e e2/l/o inserter 4,2 E circuit_condition='{"comparator":"<","constant":8,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
+e e1/l/c asteroid-collector 6,-3 E chunk-filter='["metallic-asteroid-chunk"]'
+e e1/l/o inserter 4,-3 E circuit_condition='{"comparator":"<","constant":3,"first_signal":{"name":"metallic-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e e2/l/c asteroid-collector 6,2 E chunk-filter='["carbonic-asteroid-chunk"]'
+e e2/l/o inserter 4,2 E circuit_condition='{"comparator":"<","constant":6,"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
 e ice/l/3 inserter 3,-5
 e ice/l/in inserter 2,-5 S circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"ice","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
 e ice/l/m crusher 3,-7 recipe=oxide-asteroid-crushing

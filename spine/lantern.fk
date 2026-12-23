@@ -20,31 +20,16 @@ module Bench<recipe, product, short, m = assembling-machine-2> box (-1, 4) (1, 7
   set in: circuit_condition = {first_signal: {type: item, name: $product}, comparator: "<", constant: $short}
   port stock: wire in.circuit
 }
-# A collector on the hub's east side (turned: its west side), a hand between it and the hub for each kind it may
-# hold. A chunk takes a whole slot of the hub, so the hub holds only a few; and a collector of every kind fills with
-# the common ones, so one collector takes metal and carbon and the others only oxide, the rare one that limits.
-module Catch<short = 8> box (0, -1) (3, 1) {
+# A collector on the hub's east side (turned: its west side), and a hand between it and the hub. A chunk takes a whole slot of the hub, so the hub holds only a few; and
+# a collector holds one kind only: two that share one jam it, for the commoner fills every slot (metal and carbon together ran a day and nearly six thousand packs, then no carbon came in any more).
+module Catch<chunk, short> box (0, -1) (3, 1) {
   l = Literal<file="ents/catch.ent"> @(0, 0)
-  set c: chunk-filter = [oxide-asteroid-chunk]
+  set c: chunk-filter = [$chunk]
   set o: use_filters = true
-  set o: filters = [{index: 1, name: oxide-asteroid-chunk, quality: normal, comparator: "="}]
+  set o: filters = [{index: 1, name: $chunk, quality: normal, comparator: "="}]
   set o: circuit_enabled = true
-  set o: circuit_condition = {first_signal: {type: item, name: oxide-asteroid-chunk}, comparator: "<", constant: $short}
+  set o: circuit_condition = {first_signal: {type: item, name: $chunk}, comparator: "<", constant: $short}
   port stock: wire o.circuit
-}
-module Common<short = 3> box (0, -1) (3, 1) {
-  l = Literal<file="ents/common.ent"> @(0, 0)
-  set c: chunk-filter = [metallic-asteroid-chunk, carbonic-asteroid-chunk]
-  set m: use_filters = true
-  set m: filters = [{index: 1, name: metallic-asteroid-chunk, quality: normal, comparator: "="}]
-  set m: circuit_enabled = true
-  set m: circuit_condition = {first_signal: {type: item, name: metallic-asteroid-chunk}, comparator: "<", constant: $short}
-  set k: use_filters = true
-  set k: filters = [{index: 1, name: carbonic-asteroid-chunk, quality: normal, comparator: "="}]
-  set k: circuit_enabled = true
-  set k: circuit_condition = {first_signal: {type: item, name: carbonic-asteroid-chunk}, comparator: "<", constant: $short}
-  port stock: wire m.circuit
-  port stock2: wire k.circuit
 }
 # Panels and poles; a wire from the hub to `post` (a line of the plan) joins the hub to the stock wire.
 module Rest box (-11, -8) (10, 10) {
@@ -66,9 +51,9 @@ ice = Crush<chunk=oxide-asteroid-chunk, recipe=oxide-asteroid-crushing, product=
 p1 = Bench<recipe=space-science-pack, product=space-science-pack, short=1000> @(-3, 0)
 p2 = Bench<recipe=space-science-pack, product=space-science-pack, short=1000> @(0, 0)
 kiln = Kiln<short=100> @(3, 0)
-e1 = Common @(4, -3)
-e2 = Catch @(4, 2)
-w1 = Catch @(-5, -3, rot 2)
-w2 = Catch @(-5, 2, rot 2)
+e1 = Catch<chunk=metallic-asteroid-chunk, short=3> @(4, -3)
+e2 = Catch<chunk=carbonic-asteroid-chunk, short=6> @(4, 2)
+w1 = Catch<chunk=oxide-asteroid-chunk, short=8> @(-5, -3, rot 2)
+w2 = Catch<chunk=oxide-asteroid-chunk, short=8> @(-5, 2, rot 2)
 rest = Rest @(0, 0)
-wire stock red: rest.hub -> metal.stock, coal.stock, ice.stock, p1.stock, p2.stock, kiln.stock, e1.stock, e1.stock2, e2.stock, w1.stock, w2.stock
+wire stock red: rest.hub -> metal.stock, coal.stock, ice.stock, p1.stock, p2.stock, kiln.stock, e1.stock, e2.stock, w1.stock, w2.stock

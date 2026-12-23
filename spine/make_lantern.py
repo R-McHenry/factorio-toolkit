@@ -15,7 +15,6 @@ def aim(*sizes):
 ent("crush", ["m: crusher 0,-7 N recipe=$recipe", "in: inserter -1,-5 S", "inserter 0,-5 N"])
 ent("bench", ["in: inserter -1,4 N", "inserter 0,4 S"])
 ent("catch", ["c: asteroid-collector 2,0 E", "o: inserter 0,0 E"])
-ent("common", ["c: asteroid-collector 2,0 E", "m: inserter 0,-1 E", "k: inserter 0,1 E"])
 ent("kiln", ["electric-furnace 0,6", "in: inserter -1,4 N", "inserter 0,4 S"])
 panels = [(-6, -7), (5, -7), (-9, -7), (8, -7), (-6, 6), (-9, 6), (6, 6), (9, 6), (-2, 9), (2, 9)]
 poles = ["post: medium-electric-pole -2,-5", "medium-electric-pole 1,-5", "medium-electric-pole -2,4", "medium-electric-pole 1,4",
