@@ -753,28 +753,60 @@ e ~a/b493 transport-belt 157,43 W net=a|a
 e ~a/b494 transport-belt 156,43 W net=a|a
 e ~a/b495 transport-belt 155,43 W net=a|a
 e ~a/b496 transport-belt 154,43 W net=a|a
-e ~a/b497 transport-belt 153,43 W net=a|a
-e ~a/b498 transport-belt 152,43 W net=a|a
-e ~a/b499 transport-belt 151,43 W net=a|a
-e ~a/b500 transport-belt 138,43 S net=a|a
-e ~a/b501 transport-belt 138,44 S net=a|a
-e ~a/b502 transport-belt 138,45 S net=a|a
-e ~a/b503 transport-belt 375,-160 S net=a|a
-e ~a/b504 transport-belt 375,-159 S net=a|a
-e ~a/b505 transport-belt 375,-158 S net=a|a
-e ~a/b506 transport-belt 375,-157 S net=a|a
-e ~a/b507 transport-belt 375,-156 S net=a|a
-e ~a/b508 transport-belt 375,-155 S net=a|a
-e ~a/b509 transport-belt 375,-154 S net=a|a
-e ~a/b510 transport-belt 375,-153 S net=a|a
-e ~a/b511 transport-belt 375,-152 S net=a|a
-e ~a/b512 transport-belt 375,-151 S net=a|a
-e ~a/b513 transport-belt 375,-150 S net=a|a
-e ~a/b514 transport-belt 375,-149 S net=a|a
-e ~a/b515 transport-belt 375,-148 S net=a|a
-e ~a/b516 transport-belt 375,-147 S net=a|a
-e ~a/b517 transport-belt 375,-146 S net=a|a
+e ~a/b497 transport-belt 152,43 W net=a|a
+e ~a/b498 transport-belt 151,43 W net=a|a
+e ~a/b499 transport-belt 138,43 S net=a|a
+e ~a/b500 transport-belt 138,44 S net=a|a
+e ~a/b501 transport-belt 138,45 S net=a|a
+e ~a/b502 transport-belt 152,42 net=a|a
+e ~a/b503 transport-belt 152,41 net=a|a
+e ~a/b504 transport-belt 152,40 W net=a|a
+e ~a/b505 transport-belt 151,40 W net=a|a
+e ~a/b506 transport-belt 150,40 W net=a|a
+e ~a/b507 transport-belt 149,40 W net=a|a
+e ~a/b508 transport-belt 148,40 W net=a|a
+e ~a/b509 transport-belt 141,40 W net=a|a
+e ~a/b510 transport-belt 134,40 W net=a|a
+e ~a/b511 transport-belt 133,40 W net=a|a
+e ~a/b512 transport-belt 132,40 W net=a|a
+e ~a/b513 transport-belt 131,40 W net=a|a
+e ~a/b514 transport-belt 124,40 W net=a|a
+e ~a/b515 transport-belt 123,40 W net=a|a
+e ~a/b516 transport-belt 122,40 W net=a|a
+e ~a/b517 transport-belt 115,40 W net=a|a
+e ~a/b518 transport-belt 114,40 W net=a|a
+e ~a/b519 transport-belt 107,40 W net=a|a
+e ~a/b520 transport-belt 100,40 W net=a|a
+e ~a/b521 transport-belt 99,40 W net=a|a
+e ~a/b522 transport-belt 92,40 W net=a|a
+e ~a/b523 transport-belt 91,40 W net=a|a
+e ~a/b524 transport-belt 90,40 W net=a|a
+e ~a/b525 transport-belt 89,40 W net=a|a
+e ~a/b526 transport-belt 82,40 W net=a|a
+e ~a/b527 transport-belt 81,40 W net=a|a
+e ~a/b528 transport-belt 80,40 W net=a|a
+e ~a/b529 transport-belt 73,40 W net=a|a
+e ~a/b530 transport-belt 72,40 W net=a|a
+e ~a/b531 transport-belt 65,40 W net=a|a
+e ~a/b532 transport-belt 58,40 W net=a|a
+e ~a/b533 transport-belt 57,40 S net=a|a
+e ~a/b534 transport-belt 375,-160 S net=a|a
+e ~a/b535 transport-belt 375,-159 S net=a|a
+e ~a/b536 transport-belt 375,-158 S net=a|a
+e ~a/b537 transport-belt 375,-157 S net=a|a
+e ~a/b538 transport-belt 375,-156 S net=a|a
+e ~a/b539 transport-belt 375,-155 S net=a|a
+e ~a/b540 transport-belt 375,-154 S net=a|a
+e ~a/b541 transport-belt 375,-153 S net=a|a
+e ~a/b542 transport-belt 375,-152 S net=a|a
+e ~a/b543 transport-belt 375,-151 S net=a|a
+e ~a/b544 transport-belt 375,-150 S net=a|a
+e ~a/b545 transport-belt 375,-149 S net=a|a
+e ~a/b546 transport-belt 375,-148 S net=a|a
+e ~a/b547 transport-belt 375,-147 S net=a|a
+e ~a/b548 transport-belt 375,-146 S net=a|a
 e ~a/s0 splitter 312,32 S net=a|a
+e ~a/s1 splitter 153,42 W net=a|a
 e ~a/u0 underground-belt 312,-124 S net=a|a ug=in
 e ~a/u1 underground-belt 312,-119 S net=a|a ug=out
 e ~a/u2 underground-belt 311,33 W net=a|a ug=in
@@ -805,3 +837,25 @@ e ~a/u26 underground-belt 150,43 W net=a|a ug=in
 e ~a/u27 underground-belt 145,43 W net=a|a ug=out
 e ~a/u28 underground-belt 144,43 W net=a|a ug=in
 e ~a/u29 underground-belt 139,43 W net=a|a ug=out
+e ~a/u30 underground-belt 147,40 W net=a|a ug=in
+e ~a/u31 underground-belt 142,40 W net=a|a ug=out
+e ~a/u32 underground-belt 140,40 W net=a|a ug=in
+e ~a/u33 underground-belt 135,40 W net=a|a ug=out
+e ~a/u34 underground-belt 130,40 W net=a|a ug=in
+e ~a/u35 underground-belt 125,40 W net=a|a ug=out
+e ~a/u36 underground-belt 121,40 W net=a|a ug=in
+e ~a/u37 underground-belt 116,40 W net=a|a ug=out
+e ~a/u38 underground-belt 113,40 W net=a|a ug=in
+e ~a/u39 underground-belt 108,40 W net=a|a ug=out
+e ~a/u40 underground-belt 106,40 W net=a|a ug=in
+e ~a/u41 underground-belt 101,40 W net=a|a ug=out
+e ~a/u42 underground-belt 98,40 W net=a|a ug=in
+e ~a/u43 underground-belt 93,40 W net=a|a ug=out
+e ~a/u44 underground-belt 88,40 W net=a|a ug=in
+e ~a/u45 underground-belt 83,40 W net=a|a ug=out
+e ~a/u46 underground-belt 79,40 W net=a|a ug=in
+e ~a/u47 underground-belt 74,40 W net=a|a ug=out
+e ~a/u48 underground-belt 71,40 W net=a|a ug=in
+e ~a/u49 underground-belt 66,40 W net=a|a ug=out
+e ~a/u50 underground-belt 64,40 W net=a|a ug=in
+e ~a/u51 underground-belt 59,40 W net=a|a ug=out

@@ -188,5 +188,5 @@ is about to take from. What I do: always `--of NAME`.
 
 ## A free paste over a standing ship floors the space before its collectors
 `paste out/swallow.fkp @0,0 on platform-2` (a bench, no `ghosts`) over the ship as it flew: "foundation under 9 cells pasted", the open cells an asteroid collector needs at its front. The three collectors said
-"no path" from then on, the ship ran out of carbon a leg later and hung over Vulcanus; pasted again, they were refused. What worked: the nine tiles back to empty space by hand, collectors last. As ghosts, with the
-floor laid first by its own script, it has never happened.
+"no path" from then on, the ship ran out of carbon a leg later and hung over Vulcanus; pasted again, they were refused. What worked: the nine tiles back to empty space by hand, collectors last. The same with `ghosts` ("foundation under 12 cells as ghosts, for the hub to build") over the standing lantern: "no path" at once, before a tile was laid. On a new platform, with the
+floor laid first by its own script, it has not happened.
