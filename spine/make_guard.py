@@ -15,7 +15,8 @@ ROWS = [((-90, -26), (-90, 142)),                                 # west
         ((412, 32), (496, 32)), ((412, 136), (500, 136)),         # the uranium and the reactors, the lake on their east
         ((26, 298), (26, 334)), ((28, 336), (270, 336)), ((270, 236), (270, 332)), ((236, 150), (236, 230))]
 stand = Stands([n for n in order() if n not in ("guard", "lantern", "swallow")])
-bad = stand.cells | HARD | SOFT
+FAR = read_terrain(os.path.join(HERE, "ground-copper.txt"))        # x 150..580, y -180..45
+bad = stand.cells | HARD | SOFT | frozenset(FAR.blocking()) | frozenset(FAR.cliffs)
 near = lambda x, y: any(px - 55 <= x < px + 55 and py - 55 <= y < py + 55 for px, py in list(stand.ports) + PORTS)
 mines = []
 for (x0, y0), (x1, y1) in ROWS:
