@@ -14,3 +14,7 @@
 - A departure rule has to be one the ship can meet: "ore > 1500" on a hull that stops gathering at 500 waits for ever.
 - "Built" is not "running". The shelves all stood while half their furnaces had no fuel: two burner drills dig 0.5 coal a second, pits and shelves burn 0.8. Read
   the rates of the layer after its last line, and `fk alerts`, before calling it done.
+- The far ship's ring belt is its throat. Flight a died with 5,660 rockets in the hold while 7, then 9, then 12 turrets stood empty. Launchers need rounds from
+  near by, not a place at the end of a lap.
+- `when built` said the mall was done and it had never seen a plate: both trunks' last tiles faced east, the lanes began one cell south. Each layer's test
+  has to be something it *made* (`when made`), not that it stands.

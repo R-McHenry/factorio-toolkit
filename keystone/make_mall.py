@@ -12,7 +12,7 @@ ring = line((X0, T), (X1, T), (X1, B), (X0, B), (X0, T))[:-1]
 ent("mall_belts", [l for l in ring if not l.startswith(f"transport-belt {READ[0]},{READ[1]} ")]
     + line((X0 + 1, T - 6), (X1, T - 6)) + line((X0 + 1, B + 6), (X1, B + 6))
     + [f"inserter {X1 + 1},{T - 6} W", f"storage-chest {X1 + 2},{T - 6}", f"inserter {X1 + 1},{B + 6} W", f"storage-chest {X1 + 2},{B + 6}"])
-ent("mall_feeds", line((100, 97), (100, 107), (92, 107), (92, 112)) + line((106, 95), (106, 118), (105, 118))
+ent("mall_feeds", line((100, 98), (100, 107), (92, 107), (92, 112)) + line((106, 96), (106, 118), (105, 118))
     + ["underground-belt 104,118 W ug=in", "underground-belt 99,118 W ug=out"] + line((98, 118), (92, 118), (92, 114)))
 src, gates = ['import Reader, Board, Inside, Outside, Ask from "loop.fk"', 'belts = Literal<file="ents/mall_belts.ent"> @(0, 0)', 'feeds = Literal<file="ents/mall_feeds.ent"> @(0, 0)',
               f"read = Reader @({READ[0]}, {READ[1]})"], []

@@ -30,6 +30,7 @@ not an extension but part of the plan, and the bus must be loaded from the east 
 - **Ribs** stand west (x 45..92) and east (x 142..204) in slots 24 rows high from y 100. A rib takes its inputs at the end that meets the bus.
 - **Bulk rides belts of its own.** Science, the mall and ammunition ride mixed belts with a limit on each item where it gets on.
 - **Science is sized to 30 of each pack a minute.** See the sizing below.
+- **A belt that ends a layer ends facing the way the next layer runs.** The bus lanes run south, so both trunks end facing south.
 - **Power:** the kit's reactor at the lake, then its other half, then the lasting plant by the uranium.
 
 ## Science sized

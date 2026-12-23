@@ -2,7 +2,9 @@
 from f1
 decon -4,20,-2,22                        # nothing is left there but the hands
 paste out/hands.fkp @0,0 ghosts
-[ decon 1,20,4,22                        # red packs: 35 are made
+[ research logistics                     # undergrounds and splitters, for the mall
+  when made automation-science-pack >= 56
+  decon 1,20,4,22                        # the last of the bench's red packs are made
   at +20s
   paste out/belts.fkp @0,0 ghosts
 ]
@@ -53,4 +55,4 @@ paste out/hands.fkp @0,0 ghosts
   when built tf and built tc and built ports and built taps
   save f2
 ]
-end 60m
+end 45m

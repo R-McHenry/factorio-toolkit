@@ -312,68 +312,66 @@ e belts/172 inserter 91,104 W
 e belts/173 storage-chest 92,104
 e belts/174 inserter 91,122 W
 e belts/175 storage-chest 92,122
-e feeds/1 transport-belt 100,97 S
-e feeds/2 transport-belt 100,98 S
-e feeds/3 transport-belt 100,99 S
-e feeds/4 transport-belt 100,100 S
-e feeds/5 transport-belt 100,101 S
-e feeds/6 transport-belt 100,102 S
-e feeds/7 transport-belt 100,103 S
-e feeds/8 transport-belt 100,104 S
-e feeds/9 transport-belt 100,105 S
-e feeds/10 transport-belt 100,106 S
-e feeds/11 transport-belt 100,107 W
-e feeds/12 transport-belt 99,107 W
-e feeds/13 transport-belt 98,107 W
-e feeds/14 transport-belt 97,107 W
-e feeds/15 transport-belt 96,107 W
-e feeds/16 transport-belt 95,107 W
-e feeds/17 transport-belt 94,107 W
-e feeds/18 transport-belt 93,107 W
-e feeds/19 transport-belt 92,107 S
-e feeds/20 transport-belt 92,108 S
-e feeds/21 transport-belt 92,109 S
-e feeds/22 transport-belt 92,110 S
-e feeds/23 transport-belt 92,111 S
-e feeds/24 transport-belt 92,112 S
-e feeds/25 transport-belt 106,95 S
-e feeds/26 transport-belt 106,96 S
-e feeds/27 transport-belt 106,97 S
-e feeds/28 transport-belt 106,98 S
-e feeds/29 transport-belt 106,99 S
-e feeds/30 transport-belt 106,100 S
-e feeds/31 transport-belt 106,101 S
-e feeds/32 transport-belt 106,102 S
-e feeds/33 transport-belt 106,103 S
-e feeds/34 transport-belt 106,104 S
-e feeds/35 transport-belt 106,105 S
-e feeds/36 transport-belt 106,106 S
-e feeds/37 transport-belt 106,107 S
-e feeds/38 transport-belt 106,108 S
-e feeds/39 transport-belt 106,109 S
-e feeds/40 transport-belt 106,110 S
-e feeds/41 transport-belt 106,111 S
-e feeds/42 transport-belt 106,112 S
-e feeds/43 transport-belt 106,113 S
-e feeds/44 transport-belt 106,114 S
-e feeds/45 transport-belt 106,115 S
-e feeds/46 transport-belt 106,116 S
-e feeds/47 transport-belt 106,117 S
-e feeds/48 transport-belt 106,118 W
-e feeds/49 transport-belt 105,118 W
-e feeds/50 underground-belt 104,118 W ug=in
-e feeds/51 underground-belt 99,118 W ug=out
-e feeds/52 transport-belt 98,118 W
-e feeds/53 transport-belt 97,118 W
-e feeds/54 transport-belt 96,118 W
-e feeds/55 transport-belt 95,118 W
-e feeds/56 transport-belt 94,118 W
-e feeds/57 transport-belt 93,118 W
-e feeds/58 transport-belt 92,118
-e feeds/59 transport-belt 92,117
-e feeds/60 transport-belt 92,116
-e feeds/61 transport-belt 92,115
-e feeds/62 transport-belt 92,114
+e feeds/1 transport-belt 100,98 S
+e feeds/2 transport-belt 100,99 S
+e feeds/3 transport-belt 100,100 S
+e feeds/4 transport-belt 100,101 S
+e feeds/5 transport-belt 100,102 S
+e feeds/6 transport-belt 100,103 S
+e feeds/7 transport-belt 100,104 S
+e feeds/8 transport-belt 100,105 S
+e feeds/9 transport-belt 100,106 S
+e feeds/10 transport-belt 100,107 W
+e feeds/11 transport-belt 99,107 W
+e feeds/12 transport-belt 98,107 W
+e feeds/13 transport-belt 97,107 W
+e feeds/14 transport-belt 96,107 W
+e feeds/15 transport-belt 95,107 W
+e feeds/16 transport-belt 94,107 W
+e feeds/17 transport-belt 93,107 W
+e feeds/18 transport-belt 92,107 S
+e feeds/19 transport-belt 92,108 S
+e feeds/20 transport-belt 92,109 S
+e feeds/21 transport-belt 92,110 S
+e feeds/22 transport-belt 92,111 S
+e feeds/23 transport-belt 92,112 S
+e feeds/24 transport-belt 106,96 S
+e feeds/25 transport-belt 106,97 S
+e feeds/26 transport-belt 106,98 S
+e feeds/27 transport-belt 106,99 S
+e feeds/28 transport-belt 106,100 S
+e feeds/29 transport-belt 106,101 S
+e feeds/30 transport-belt 106,102 S
+e feeds/31 transport-belt 106,103 S
+e feeds/32 transport-belt 106,104 S
+e feeds/33 transport-belt 106,105 S
+e feeds/34 transport-belt 106,106 S
+e feeds/35 transport-belt 106,107 S
+e feeds/36 transport-belt 106,108 S
+e feeds/37 transport-belt 106,109 S
+e feeds/38 transport-belt 106,110 S
+e feeds/39 transport-belt 106,111 S
+e feeds/40 transport-belt 106,112 S
+e feeds/41 transport-belt 106,113 S
+e feeds/42 transport-belt 106,114 S
+e feeds/43 transport-belt 106,115 S
+e feeds/44 transport-belt 106,116 S
+e feeds/45 transport-belt 106,117 S
+e feeds/46 transport-belt 106,118 W
+e feeds/47 transport-belt 105,118 W
+e feeds/48 underground-belt 104,118 W ug=in
+e feeds/49 underground-belt 99,118 W ug=out
+e feeds/50 transport-belt 98,118 W
+e feeds/51 transport-belt 97,118 W
+e feeds/52 transport-belt 96,118 W
+e feeds/53 transport-belt 95,118 W
+e feeds/54 transport-belt 94,118 W
+e feeds/55 transport-belt 93,118 W
+e feeds/56 transport-belt 92,118
+e feeds/57 transport-belt 92,117
+e feeds/58 transport-belt 92,116
+e feeds/59 transport-belt 92,115
+e feeds/60 transport-belt 92,114
 e in0/a/m/m assembling-machine-1 52,113 recipe=iron-gear-wheel
 e in0/l/in1 inserter 51,111
 e in0/l/in2 inserter 53,111

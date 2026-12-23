@@ -112,4 +112,5 @@ transport-belt 96,96 E
 transport-belt 97,96 E
 transport-belt 98,96 E
 transport-belt 99,96 E
-transport-belt 100,96 E
+transport-belt 100,96 S
+transport-belt 100,97 S

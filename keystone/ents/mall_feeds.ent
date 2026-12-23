@@ -1,5 +1,4 @@
 # written by a make script
-transport-belt 100,97 S
 transport-belt 100,98 S
 transport-belt 100,99 S
 transport-belt 100,100 S
@@ -23,7 +22,6 @@ transport-belt 92,109 S
 transport-belt 92,110 S
 transport-belt 92,111 S
 transport-belt 92,112 S
-transport-belt 106,95 S
 transport-belt 106,96 S
 transport-belt 106,97 S
 transport-belt 106,98 S

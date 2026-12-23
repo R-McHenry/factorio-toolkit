@@ -1,9 +1,8 @@
 # F3: a mall in the first slot west of the bus, fed by the two trunks.
 from f2
-research logistics                      # undergrounds and splitters
 paste out/mall_frame.fkp @0,0 ghosts
 [ m: paste out/mall.fkp @0,0 ghosts
-  when built m
+  when built m and made underground-belt >= 20 and made splitter >= 10 and made lab >= 3      # what it made, not that it stands
   save f3
 ]
 end 80m

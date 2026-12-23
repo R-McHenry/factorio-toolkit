@@ -70,7 +70,10 @@ Flights of the reference ship, same hull each time:
 | mid | damage 4, speed 4, explosives 3 | plain | **lost** at 79 % of Fulgora-Aquilo, 21 big asteroids round it, 7,400 rockets aboard |
 | spine | damage 6, speed 6, explosives 8 | plain | Aquilo unhurt; stalled at 7 % to 25 % of the last leg for want of ore, stopped by me |
 | a | damage 4, speed 4, explosives 6 | piercing | Aquilo unhurt; **lost** at 18 % of the last leg with 5,660 rockets aboard and 12 turrets empty |
-| b | damage 6, speed 6, explosives 8 | piercing | half way along the last leg unhurt, 5,170 rockets left; still flying |
+| b | damage 6, speed 6, explosives 8 | piercing | **lost** at 76 % of the last leg; bow gone from 71 %, 2,770 rockets and 1,844 magazines aboard, 150 small asteroids round it |
 
-What our ship must do better: more launchers, and a short way from the hold to each. In every loss the hold was more than half full.
+What our ship must do better: more launchers, and a short way from the hold to each. In every loss there were thousands of rounds left in the hold.
+What b spent on each tenth of the last leg: 450 to 900 rockets, 200 to 350 magazines, 25 to 60 railgun rounds, 180 iron ore, rising outward. **So the whole last leg wants
+about 9,000 rockets, 3,500 piercing magazines, 500 railgun rounds and 1,900 ore at that research, and about twice the fire at the bow.**
+Spine's own flight of this hull did reach the edge, with 356 rockets left and other loads; ours at the same research did not. One arrival is not a margin.
 With piercing rounds brought from home, the ammunition stops eating the oxidizer's ore, and the tanks stay full all the way.
