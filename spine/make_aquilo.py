@@ -37,7 +37,7 @@ works += [  # ice onto the belt and off it, fuel into stock, and what stock has 
     "fast-inserter 17,4 E" + pick("ice"),
     *[f"transport-belt {x},{y} {d}" for x, y, d in ((16, 5, "E"), (17, 5, "E"), (18, 5, "N"))],
     # lithium plates into stock, and the cryogenic plants made of them
-    "inserter 4,1 N" + under("lithium-plate", 300), "passive-provider-chest 4,2",
+    "inserter 4,1 N" + pick("lithium-plate") + under("lithium-plate", 300), "passive-provider-chest 4,2",
     "assembling-machine-2 -14,2 recipe=cryogenic-plant", "inserter -14,4 S", "inserter -16,2 E" + under("cryogenic-plant", 4), "passive-provider-chest -17,2",
     "requester-chest -14,5 " + ask({"processing-unit": 40, "superconductor": 40, "lithium-plate": 40, "refined-concrete": 80}),
     # quantum processors and railguns

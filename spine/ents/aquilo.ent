@@ -108,7 +108,7 @@ fast-inserter 17,4 E use_filters=true filters='[{"index":1,"name":"ice","quality
 transport-belt 16,5 E
 transport-belt 17,5 E
 transport-belt 18,5 N
-inserter 4,1 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lithium-plate"},"comparator":"<","constant":300}'
+inserter 4,1 N use_filters=true filters='[{"index":1,"name":"lithium-plate","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lithium-plate"},"comparator":"<","constant":300}'
 passive-provider-chest 4,2
 assembling-machine-2 -14,2 recipe=cryogenic-plant
 inserter -14,4 S
