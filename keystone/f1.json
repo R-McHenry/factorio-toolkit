@@ -1,0 +1,7712 @@
+{
+ "area": [
+  -49,
+  -34,
+  52,
+  76
+ ],
+ "entities": [
+  {
+   "attrs": [
+    [
+     "filters",
+     "[{\"comparator\":\"=\",\"index\":1,\"name\":\"electronic-circuit\",\"quality\":\"normal\"},{\"comparator\":\"=\",\"index\":2,\"name\":\"iron-gear-wheel\",\"quality\":\"normal\"},{\"comparator\":\"=\",\"index\":3,\"name\":\"transport-belt\",\"quality\":\"normal\"}]"
+    ],
+    [
+     "use_filters",
+     "true"
+    ]
+   ],
+   "d": 4,
+   "key": "?/-1,21,fast-inserter",
+   "name": "fast-inserter",
+   "x": -1,
+   "y": 21
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-10,-10,heat-pipe",
+   "name": "heat-pipe",
+   "x": -10,
+   "y": -10
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-10,-11,heat-pipe",
+   "name": "heat-pipe",
+   "x": -10,
+   "y": -11
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-10,-31,pipe",
+   "name": "pipe",
+   "x": -10,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-10,-4,steam-turbine",
+   "name": "steam-turbine",
+   "x": -10,
+   "y": -4
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/-10,-8,heat-exchanger",
+   "name": "heat-exchanger",
+   "x": -10,
+   "y": -8
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-10,-9,heat-pipe",
+   "name": "heat-pipe",
+   "x": -10,
+   "y": -9
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-10,1,steam-turbine",
+   "name": "steam-turbine",
+   "x": -10,
+   "y": 1
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/-10,71,burner-mining-drill",
+   "name": "burner-mining-drill",
+   "x": -10,
+   "y": 71
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-11,-31,pipe",
+   "name": "pipe",
+   "x": -11,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-11,-9,heat-pipe",
+   "name": "heat-pipe",
+   "x": -11,
+   "y": -9
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/-11,13,inserter",
+   "name": "inserter",
+   "x": -11,
+   "y": 13
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-12,-11,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -12,
+   "y": -11
+  },
+  {
+   "attrs": [
+    [
+     "read_temperature",
+     "true"
+    ],
+    [
+     "temperature_signal",
+     "{\"name\":\"signal-T\",\"type\":\"virtual\"}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/-12,-14,nuclear-reactor",
+   "name": "nuclear-reactor",
+   "x": -12,
+   "y": -14
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-12,-31,pipe",
+   "name": "pipe",
+   "x": -12,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-12,-8,pipe",
+   "name": "pipe",
+   "x": -12,
+   "y": -8
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-12,-9,heat-pipe",
+   "name": "heat-pipe",
+   "x": -12,
+   "y": -9
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-12,1,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -12,
+   "y": 1
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"filters\":[{\"comparator\":\"=\",\"count\":6,\"index\":1,\"name\":\"automation-science-pack\",\"quality\":\"normal\"}],\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/-12,13,requester-chest",
+   "name": "requester-chest",
+   "x": -12,
+   "y": 13
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-12,65,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -12,
+   "y": 65
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-13,-31,pipe",
+   "name": "pipe",
+   "x": -13,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-13,-9,heat-pipe",
+   "name": "heat-pipe",
+   "x": -13,
+   "y": -9
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-13,74,stone-furnace",
+   "name": "stone-furnace",
+   "x": -13,
+   "y": 74
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-14,-10,heat-pipe",
+   "name": "heat-pipe",
+   "x": -14,
+   "y": -10
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-14,-11,heat-pipe",
+   "name": "heat-pipe",
+   "x": -14,
+   "y": -11
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-14,-31,pipe",
+   "name": "pipe",
+   "x": -14,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-14,-4,steam-turbine",
+   "name": "steam-turbine",
+   "x": -14,
+   "y": -4
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/-14,-8,heat-exchanger",
+   "name": "heat-exchanger",
+   "x": -14,
+   "y": -8
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-14,-9,heat-pipe",
+   "name": "heat-pipe",
+   "x": -14,
+   "y": -9
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-14,1,steam-turbine",
+   "name": "steam-turbine",
+   "x": -14,
+   "y": 1
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/-14,71,burner-mining-drill",
+   "name": "burner-mining-drill",
+   "x": -14,
+   "y": 71
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-14,75,inserter",
+   "name": "inserter",
+   "x": -14,
+   "y": 75
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/-14,76,storage-chest",
+   "name": "storage-chest",
+   "x": -14,
+   "y": 76
+  },
+  {
+   "attrs": [
+    [
+     "circuit_condition",
+     "{\"comparator\":\"<\",\"constant\":650,\"first_signal\":{\"name\":\"signal-T\",\"type\":\"virtual\"}}"
+    ],
+    [
+     "circuit_enabled",
+     "true"
+    ]
+   ],
+   "d": 12,
+   "key": "?/-15,-14,inserter",
+   "name": "inserter",
+   "x": -15,
+   "y": -14
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-15,-31,pipe",
+   "name": "pipe",
+   "x": -15,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/-15,72,inserter",
+   "name": "inserter",
+   "x": -15,
+   "y": 72
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-15,73,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -15,
+   "y": 73
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/-15,74,inserter",
+   "name": "inserter",
+   "x": -15,
+   "y": 74
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"filters\":[{\"comparator\":\"=\",\"count\":1,\"index\":1,\"name\":\"uranium-fuel-cell\",\"quality\":\"normal\"}],\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/-16,-14,requester-chest",
+   "name": "requester-chest",
+   "x": -16,
+   "y": -14
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-16,-31,pipe",
+   "name": "pipe",
+   "x": -16,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-16,-7,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -16,
+   "y": -7
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-16,37,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -16,
+   "y": 37
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-16,57,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -16,
+   "y": 57
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"filters\":[{\"comparator\":\"=\",\"count\":10,\"index\":1,\"name\":\"coal\",\"quality\":\"normal\"}],\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/-16,72,requester-chest",
+   "name": "requester-chest",
+   "x": -16,
+   "y": 72
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-16,73,inserter",
+   "name": "inserter",
+   "x": -16,
+   "y": 73
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/-16,74,transport-belt",
+   "name": "transport-belt",
+   "x": -16,
+   "y": 74
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-17,-31,pipe",
+   "name": "pipe",
+   "x": -17,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/-17,72,inserter",
+   "name": "inserter",
+   "x": -17,
+   "y": 72
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/-17,74,inserter",
+   "name": "inserter",
+   "x": -17,
+   "y": 74
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-18,-31,pipe",
+   "name": "pipe",
+   "x": -18,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-18,74,stone-furnace",
+   "name": "stone-furnace",
+   "x": -18,
+   "y": 74
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-18,75,inserter",
+   "name": "inserter",
+   "x": -18,
+   "y": 75
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/-18,76,storage-chest",
+   "name": "storage-chest",
+   "x": -18,
+   "y": 76
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-19,-31,pipe",
+   "name": "pipe",
+   "x": -19,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/-19,71,burner-mining-drill",
+   "name": "burner-mining-drill",
+   "x": -19,
+   "y": 71
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-2,23,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -2,
+   "y": 23
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-20,-31,pipe",
+   "name": "pipe",
+   "x": -20,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-20,49,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -20,
+   "y": 49
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-21,-31,pipe",
+   "name": "pipe",
+   "x": -21,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-21,74,stone-furnace",
+   "name": "stone-furnace",
+   "x": -21,
+   "y": 74
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-22,-31,pipe",
+   "name": "pipe",
+   "x": -22,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/-22,71,burner-mining-drill",
+   "name": "burner-mining-drill",
+   "x": -22,
+   "y": 71
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-22,75,inserter",
+   "name": "inserter",
+   "x": -22,
+   "y": 75
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/-22,76,storage-chest",
+   "name": "storage-chest",
+   "x": -22,
+   "y": 76
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-23,-31,pipe",
+   "name": "pipe",
+   "x": -23,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/-23,72,inserter",
+   "name": "inserter",
+   "x": -23,
+   "y": 72
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-23,73,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -23,
+   "y": 73
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/-23,74,inserter",
+   "name": "inserter",
+   "x": -23,
+   "y": 74
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-24,-31,pipe",
+   "name": "pipe",
+   "x": -24,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-24,41,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -24,
+   "y": 41
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/-24,54,roboport",
+   "name": "roboport",
+   "x": -24,
+   "y": 54
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"filters\":[{\"comparator\":\"=\",\"count\":10,\"index\":1,\"name\":\"coal\",\"quality\":\"normal\"}],\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/-24,72,requester-chest",
+   "name": "requester-chest",
+   "x": -24,
+   "y": 72
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-24,73,inserter",
+   "name": "inserter",
+   "x": -24,
+   "y": 73
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/-24,74,transport-belt",
+   "name": "transport-belt",
+   "x": -24,
+   "y": 74
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-25,-31,pipe",
+   "name": "pipe",
+   "x": -25,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/-25,72,inserter",
+   "name": "inserter",
+   "x": -25,
+   "y": 72
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/-25,74,inserter",
+   "name": "inserter",
+   "x": -25,
+   "y": 74
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-26,-31,pipe",
+   "name": "pipe",
+   "x": -26,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-26,74,stone-furnace",
+   "name": "stone-furnace",
+   "x": -26,
+   "y": 74
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-26,75,inserter",
+   "name": "inserter",
+   "x": -26,
+   "y": 75
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/-26,76,storage-chest",
+   "name": "storage-chest",
+   "x": -26,
+   "y": 76
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-27,-31,pipe",
+   "name": "pipe",
+   "x": -27,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-27,34,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -27,
+   "y": 34
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/-27,71,burner-mining-drill",
+   "name": "burner-mining-drill",
+   "x": -27,
+   "y": 71
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-28,-31,pipe",
+   "name": "pipe",
+   "x": -28,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-29,-31,pipe",
+   "name": "pipe",
+   "x": -29,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-30,-31,pipe",
+   "name": "pipe",
+   "x": -30,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-31,-31,pipe",
+   "name": "pipe",
+   "x": -31,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-32,-31,pipe",
+   "name": "pipe",
+   "x": -32,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-33,-31,pipe",
+   "name": "pipe",
+   "x": -33,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-33,-32,pipe",
+   "name": "pipe",
+   "x": -33,
+   "y": -32
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-33,-33,offshore-pump",
+   "name": "offshore-pump",
+   "x": -33,
+   "y": -33
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-36,34,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -36,
+   "y": 34
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-4,74,stone-furnace",
+   "name": "stone-furnace",
+   "x": -4,
+   "y": 74
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-43,35,stone-furnace",
+   "name": "stone-furnace",
+   "x": -43,
+   "y": 35
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/-44,32,burner-mining-drill",
+   "name": "burner-mining-drill",
+   "x": -44,
+   "y": 32
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-44,36,inserter",
+   "name": "inserter",
+   "x": -44,
+   "y": 36
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/-44,37,storage-chest",
+   "name": "storage-chest",
+   "x": -44,
+   "y": 37
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/-45,33,inserter",
+   "name": "inserter",
+   "x": -45,
+   "y": 33
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-45,34,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -45,
+   "y": 34
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/-45,35,inserter",
+   "name": "inserter",
+   "x": -45,
+   "y": 35
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"filters\":[{\"comparator\":\"=\",\"count\":10,\"index\":1,\"name\":\"coal\",\"quality\":\"normal\"}],\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/-46,33,requester-chest",
+   "name": "requester-chest",
+   "x": -46,
+   "y": 33
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-46,34,inserter",
+   "name": "inserter",
+   "x": -46,
+   "y": 34
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/-46,35,transport-belt",
+   "name": "transport-belt",
+   "x": -46,
+   "y": 35
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/-47,33,inserter",
+   "name": "inserter",
+   "x": -47,
+   "y": 33
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/-47,35,inserter",
+   "name": "inserter",
+   "x": -47,
+   "y": 35
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-48,35,stone-furnace",
+   "name": "stone-furnace",
+   "x": -48,
+   "y": 35
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-48,36,inserter",
+   "name": "inserter",
+   "x": -48,
+   "y": 36
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/-48,37,storage-chest",
+   "name": "storage-chest",
+   "x": -48,
+   "y": 37
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/-49,32,burner-mining-drill",
+   "name": "burner-mining-drill",
+   "x": -49,
+   "y": 32
+  },
+  {
+   "attrs": [
+    [
+     "connect_to_logistic_network",
+     "true"
+    ],
+    [
+     "logistic_condition",
+     "{\"comparator\":\"<\",\"constant\":1,\"first_signal\":{\"name\":\"lab\"}}"
+    ]
+   ],
+   "d": 4,
+   "key": "?/-5,21,inserter",
+   "name": "inserter",
+   "x": -5,
+   "y": 21
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/-5,71,burner-mining-drill",
+   "name": "burner-mining-drill",
+   "x": -5,
+   "y": 71
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-5,75,inserter",
+   "name": "inserter",
+   "x": -5,
+   "y": 75
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/-5,76,storage-chest",
+   "name": "storage-chest",
+   "x": -5,
+   "y": 76
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-6,21,passive-provider-chest",
+   "name": "passive-provider-chest",
+   "x": -6,
+   "y": 21
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/-6,72,inserter",
+   "name": "inserter",
+   "x": -6,
+   "y": 72
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-6,73,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -6,
+   "y": 73
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/-6,74,inserter",
+   "name": "inserter",
+   "x": -6,
+   "y": 74
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"filters\":[{\"comparator\":\"=\",\"count\":10,\"index\":1,\"name\":\"coal\",\"quality\":\"normal\"}],\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/-7,72,requester-chest",
+   "name": "requester-chest",
+   "x": -7,
+   "y": 72
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-7,73,inserter",
+   "name": "inserter",
+   "x": -7,
+   "y": 73
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/-7,74,transport-belt",
+   "name": "transport-belt",
+   "x": -7,
+   "y": 74
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-10,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -10
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-11,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -11
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-12,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -12
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-13,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -13
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-14,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -14
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-15,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -15
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-16,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -16
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-17,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -17
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-18,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -18
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-19,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -19
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-20,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -20
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-21,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -21
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-22,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -22
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-23,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -23
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-24,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -24
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-25,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -25
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-26,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -26
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-27,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -27
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-28,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -28
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-29,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -29
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-30,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -30
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-31,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-8,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -8
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,-9,pipe",
+   "name": "pipe",
+   "x": -8,
+   "y": -9
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,16,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -8,
+   "y": 16
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,24,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -8,
+   "y": 24
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,33,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -8,
+   "y": 33
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-8,7,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": -8,
+   "y": 7
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/-8,72,inserter",
+   "name": "inserter",
+   "x": -8,
+   "y": 72
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/-8,74,inserter",
+   "name": "inserter",
+   "x": -8,
+   "y": 74
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-9,-31,pipe",
+   "name": "pipe",
+   "x": -9,
+   "y": -31
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-9,13,lab",
+   "name": "lab",
+   "x": -9,
+   "y": 13
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-9,74,stone-furnace",
+   "name": "stone-furnace",
+   "x": -9,
+   "y": 74
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/-9,75,inserter",
+   "name": "inserter",
+   "x": -9,
+   "y": 75
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/-9,76,storage-chest",
+   "name": "storage-chest",
+   "x": -9,
+   "y": 76
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/0,15,passive-provider-chest",
+   "name": "passive-provider-chest",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "attrs": [
+    [
+     "connect_to_logistic_network",
+     "true"
+    ],
+    [
+     "logistic_condition",
+     "{\"comparator\":\"<\",\"constant\":6,\"first_signal\":{\"name\":\"electric-mining-drill\"}}"
+    ]
+   ],
+   "d": 8,
+   "key": "?/0,16,inserter",
+   "name": "inserter",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "attrs": [
+    [
+     "recipe",
+     "electric-mining-drill"
+    ]
+   ],
+   "d": 0,
+   "key": "?/0,18,assembling-machine-1",
+   "name": "assembling-machine-1",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "attrs": [
+    [
+     "filters",
+     "[{\"comparator\":\"=\",\"index\":1,\"name\":\"electronic-circuit\",\"quality\":\"normal\"},{\"comparator\":\"=\",\"index\":2,\"name\":\"iron-gear-wheel\",\"quality\":\"normal\"},{\"comparator\":\"=\",\"index\":3,\"name\":\"iron-plate\",\"quality\":\"normal\"}]"
+    ],
+    [
+     "use_filters",
+     "true"
+    ]
+   ],
+   "d": 8,
+   "key": "?/0,20,fast-inserter",
+   "name": "fast-inserter",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"filters\":[{\"comparator\":\"=\",\"count\":30,\"index\":1,\"name\":\"iron-plate\",\"quality\":\"normal\"},{\"comparator\":\"=\",\"count\":10,\"index\":2,\"name\":\"copper-plate\",\"quality\":\"normal\"},{\"comparator\":\"=\",\"count\":20,\"index\":3,\"name\":\"iron-gear-wheel\",\"quality\":\"normal\"},{\"comparator\":\"=\",\"count\":20,\"index\":4,\"name\":\"electronic-circuit\",\"quality\":\"normal\"},{\"comparator\":\"=\",\"count\":8,\"index\":5,\"name\":\"transport-belt\",\"quality\":\"normal\"}],\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/0,21,requester-chest",
+   "name": "requester-chest",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "attrs": [
+    [
+     "filters",
+     "[{\"comparator\":\"=\",\"index\":1,\"name\":\"electronic-circuit\",\"quality\":\"normal\"},{\"comparator\":\"=\",\"index\":2,\"name\":\"iron-gear-wheel\",\"quality\":\"normal\"},{\"comparator\":\"=\",\"index\":3,\"name\":\"iron-plate\",\"quality\":\"normal\"}]"
+    ],
+    [
+     "use_filters",
+     "true"
+    ]
+   ],
+   "d": 0,
+   "key": "?/0,22,fast-inserter",
+   "name": "fast-inserter",
+   "x": 0,
+   "y": 22
+  },
+  {
+   "attrs": [
+    [
+     "recipe",
+     "assembling-machine-1"
+    ]
+   ],
+   "d": 0,
+   "key": "?/0,24,assembling-machine-1",
+   "name": "assembling-machine-1",
+   "x": 0,
+   "y": 24
+  },
+  {
+   "attrs": [
+    [
+     "connect_to_logistic_network",
+     "true"
+    ],
+    [
+     "logistic_condition",
+     "{\"comparator\":\"<\",\"constant\":4,\"first_signal\":{\"name\":\"assembling-machine-1\"}}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/0,26,inserter",
+   "name": "inserter",
+   "x": 0,
+   "y": 26
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/0,27,passive-provider-chest",
+   "name": "passive-provider-chest",
+   "x": 0,
+   "y": 27
+  },
+  {
+   "attrs": [
+    [
+     "filters",
+     "[{\"comparator\":\"=\",\"index\":1,\"name\":\"copper-plate\",\"quality\":\"normal\"},{\"comparator\":\"=\",\"index\":2,\"name\":\"iron-gear-wheel\",\"quality\":\"normal\"}]"
+    ],
+    [
+     "use_filters",
+     "true"
+    ]
+   ],
+   "d": 12,
+   "key": "?/1,21,fast-inserter",
+   "name": "fast-inserter",
+   "x": 1,
+   "y": 21
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/10,14,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/10,18,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/12,15,solar-panel",
+   "name": "solar-panel",
+   "x": 12,
+   "y": 15
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/12,19,solar-panel",
+   "name": "solar-panel",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/14,14,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 14,
+   "y": 14
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/14,18,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 14,
+   "y": 18
+  },
+  {
+   "attrs": [
+    [
+     "automatic_targeting_parameters",
+     "{\"auto_target_with_gunner\":false,\"auto_target_without_gunner\":true}"
+    ],
+    [
+     "driver_is_main_gunner",
+     "false"
+    ],
+    [
+     "enable_logistics_while_moving",
+     "true"
+    ],
+    [
+     "grid",
+     "[{\"equipment\":{\"name\":\"fission-reactor-equipment\"},\"position\":{\"x\":0,\"y\":0}},{\"equipment\":{\"name\":\"personal-roboport-equipment\"},\"position\":{\"x\":4,\"y\":0}},{\"equipment\":{\"name\":\"personal-roboport-equipment\"},\"position\":{\"x\":6,\"y\":0}}]"
+    ],
+    [
+     "items",
+     "[{\"id\":{\"name\":\"fission-reactor-equipment\"},\"items\":{\"grid_count\":1}},{\"id\":{\"name\":\"personal-roboport-equipment\"},\"items\":{\"grid_count\":2}}]"
+    ],
+    [
+     "label",
+     "kit-spider"
+    ],
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ],
+    [
+     "selected_gun_index",
+     "1"
+    ]
+   ],
+   "d": 0,
+   "key": "?/14,4,spidertron",
+   "name": "spidertron",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/16,15,solar-panel",
+   "name": "solar-panel",
+   "x": 16,
+   "y": 15
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/16,19,solar-panel",
+   "name": "solar-panel",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/19,0,passive-provider-chest",
+   "name": "passive-provider-chest",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/2,19,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/2,8,storage-chest",
+   "name": "storage-chest",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/2,9,storage-chest",
+   "name": "storage-chest",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "attrs": [
+    [
+     "connect_to_logistic_network",
+     "true"
+    ],
+    [
+     "logistic_condition",
+     "{\"comparator\":\"<\",\"constant\":30,\"first_signal\":{\"name\":\"iron-gear-wheel\"}}"
+    ]
+   ],
+   "d": 4,
+   "key": "?/20,0,inserter",
+   "name": "inserter",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/21,13,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/21,15,accumulator",
+   "name": "accumulator",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/21,17,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/21,19,accumulator",
+   "name": "accumulator",
+   "x": 21,
+   "y": 19
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/21,4,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "attrs": [
+    [
+     "recipe",
+     "iron-gear-wheel"
+    ]
+   ],
+   "d": 0,
+   "key": "?/22,0,assembling-machine-1",
+   "name": "assembling-machine-1",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/23,2,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 23,
+   "y": 2
+  },
+  {
+   "attrs": [
+    [
+     "filters",
+     "[{\"comparator\":\"=\",\"index\":1,\"name\":\"iron-plate\",\"quality\":\"normal\"}]"
+    ],
+    [
+     "use_filters",
+     "true"
+    ]
+   ],
+   "d": 4,
+   "key": "?/24,0,fast-inserter",
+   "name": "fast-inserter",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "attrs": [
+    [
+     "filters",
+     "[{\"comparator\":\"=\",\"index\":1,\"name\":\"stone\",\"quality\":\"normal\"}]"
+    ],
+    [
+     "use_filters",
+     "true"
+    ]
+   ],
+   "d": 8,
+   "key": "?/25,-1,fast-inserter",
+   "name": "fast-inserter",
+   "x": 25,
+   "y": -1
+  },
+  {
+   "attrs": [
+    [
+     "recipe",
+     "stone-furnace"
+    ]
+   ],
+   "d": 0,
+   "key": "?/25,-3,assembling-machine-1",
+   "name": "assembling-machine-1",
+   "x": 25,
+   "y": -3
+  },
+  {
+   "attrs": [
+    [
+     "connect_to_logistic_network",
+     "true"
+    ],
+    [
+     "logistic_condition",
+     "{\"comparator\":\"<\",\"constant\":10,\"first_signal\":{\"name\":\"stone-furnace\"}}"
+    ]
+   ],
+   "d": 8,
+   "key": "?/25,-5,inserter",
+   "name": "inserter",
+   "x": 25,
+   "y": -5
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/25,-6,passive-provider-chest",
+   "name": "passive-provider-chest",
+   "x": 25,
+   "y": -6
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"filters\":[{\"comparator\":\"=\",\"count\":40,\"index\":1,\"name\":\"iron-plate\",\"quality\":\"normal\"},{\"comparator\":\"=\",\"count\":20,\"index\":2,\"name\":\"copper-plate\",\"quality\":\"normal\"},{\"comparator\":\"=\",\"count\":30,\"index\":3,\"name\":\"copper-cable\",\"quality\":\"normal\"},{\"comparator\":\"=\",\"count\":20,\"index\":4,\"name\":\"stone\",\"quality\":\"normal\"}],\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/25,0,requester-chest",
+   "name": "requester-chest",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "attrs": [
+    [
+     "filters",
+     "[{\"comparator\":\"=\",\"index\":1,\"name\":\"iron-plate\",\"quality\":\"normal\"},{\"comparator\":\"=\",\"index\":2,\"name\":\"copper-cable\",\"quality\":\"normal\"}]"
+    ],
+    [
+     "use_filters",
+     "true"
+    ]
+   ],
+   "d": 0,
+   "key": "?/25,1,fast-inserter",
+   "name": "fast-inserter",
+   "x": 25,
+   "y": 1
+  },
+  {
+   "attrs": [
+    [
+     "recipe",
+     "electronic-circuit"
+    ]
+   ],
+   "d": 0,
+   "key": "?/25,3,assembling-machine-1",
+   "name": "assembling-machine-1",
+   "x": 25,
+   "y": 3
+  },
+  {
+   "attrs": [
+    [
+     "connect_to_logistic_network",
+     "true"
+    ],
+    [
+     "logistic_condition",
+     "{\"comparator\":\"<\",\"constant\":30,\"first_signal\":{\"name\":\"electronic-circuit\"}}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/25,5,inserter",
+   "name": "inserter",
+   "x": 25,
+   "y": 5
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/25,6,passive-provider-chest",
+   "name": "passive-provider-chest",
+   "x": 25,
+   "y": 6
+  },
+  {
+   "attrs": [
+    [
+     "filters",
+     "[{\"comparator\":\"=\",\"index\":1,\"name\":\"copper-plate\",\"quality\":\"normal\"}]"
+    ],
+    [
+     "use_filters",
+     "true"
+    ]
+   ],
+   "d": 12,
+   "key": "?/26,0,fast-inserter",
+   "name": "fast-inserter",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/27,-2,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 27,
+   "y": -2
+  },
+  {
+   "attrs": [
+    [
+     "recipe",
+     "copper-cable"
+    ]
+   ],
+   "d": 0,
+   "key": "?/28,0,assembling-machine-1",
+   "name": "assembling-machine-1",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/29,21,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 29,
+   "y": 21
+  },
+  {
+   "attrs": [
+    [
+     "recipe",
+     "automation-science-pack"
+    ]
+   ],
+   "d": 0,
+   "key": "?/3,21,assembling-machine-1",
+   "name": "assembling-machine-1",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/3,8,storage-chest",
+   "name": "storage-chest",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/3,9,storage-chest",
+   "name": "storage-chest",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "attrs": [
+    [
+     "connect_to_logistic_network",
+     "true"
+    ],
+    [
+     "logistic_condition",
+     "{\"comparator\":\"<\",\"constant\":40,\"first_signal\":{\"name\":\"copper-cable\"}}"
+    ]
+   ],
+   "d": 12,
+   "key": "?/30,0,inserter",
+   "name": "inserter",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/31,0,passive-provider-chest",
+   "name": "passive-provider-chest",
+   "x": 31,
+   "y": 0
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/34,28,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 34,
+   "y": 28
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/4,8,storage-chest",
+   "name": "storage-chest",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/4,9,storage-chest",
+   "name": "storage-chest",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/42,32,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 42,
+   "y": 32
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/47,28,roboport",
+   "name": "roboport",
+   "x": 47,
+   "y": 28
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/47,37,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 47,
+   "y": 37
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/47,46,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 47,
+   "y": 46
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/48,47,burner-mining-drill",
+   "name": "burner-mining-drill",
+   "x": 48,
+   "y": 47
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/49,49,storage-chest",
+   "name": "storage-chest",
+   "x": 49,
+   "y": 49
+  },
+  {
+   "attrs": [
+    [
+     "connect_to_logistic_network",
+     "true"
+    ],
+    [
+     "logistic_condition",
+     "{\"comparator\":\"<\",\"constant\":10,\"first_signal\":{\"name\":\"automation-science-pack\"}}"
+    ]
+   ],
+   "d": 12,
+   "key": "?/5,21,inserter",
+   "name": "inserter",
+   "x": 5,
+   "y": 21
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/50,48,inserter",
+   "name": "inserter",
+   "x": 50,
+   "y": 48
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/50,49,inserter",
+   "name": "inserter",
+   "x": 50,
+   "y": 49
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/51,48,storage-chest",
+   "name": "storage-chest",
+   "x": 51,
+   "y": 48
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/52,50,burner-mining-drill",
+   "name": "burner-mining-drill",
+   "x": 52,
+   "y": 50
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/6,21,passive-provider-chest",
+   "name": "passive-provider-chest",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/8,11,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/8,15,solar-panel",
+   "name": "solar-panel",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/8,19,solar-panel",
+   "name": "solar-panel",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/8,8,roboport",
+   "name": "roboport",
+   "x": 8,
+   "y": 8
+  }
+ ],
+ "nets": [],
+ "seen": {
+  "?/-1,21,fast-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "hand",
+     "iron-gear-wheel",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    0.5,
+    21.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-10,-10,heat-pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-10,-11,heat-pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-10,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-10,-4,steam-turbine": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "steam",
+     200
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-10,-8,heat-exchanger": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     200
+    ],
+    [
+     "fluid",
+     "steam",
+     199.9
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-10,-9,heat-pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-10,1,steam-turbine": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "steam",
+     200
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-10,71,burner-mining-drill": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fuel",
+     "coal",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-11,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-11,-9,heat-pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-11,13,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "lab",
+    -8.5,
+    13.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    -11.5,
+    13.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-12,-11,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-12,-14,nuclear-reactor": {
+   "awaits": [],
+   "doing": "no_fuel",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "burnt_result",
+     "depleted-uranium-fuel-cell",
+     7
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-12,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-12,-8,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-12,-9,heat-pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-12,1,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-12,13,requester-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "automation-science-pack",
+     6
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [
+    [
+     "automation-science-pack",
+     6
+    ]
+   ],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-12,65,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-13,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-13,-9,heat-pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-13,74,stone-furnace": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fuel",
+     "coal",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0.9899305555555535,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-14,-10,heat-pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-14,-11,heat-pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-14,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-14,-4,steam-turbine": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "steam",
+     200
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-14,-8,heat-exchanger": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     200
+    ],
+    [
+     "fluid",
+     "steam",
+     199.9
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-14,-9,heat-pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-14,1,steam-turbine": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "steam",
+     200
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-14,71,burner-mining-drill": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fuel",
+     "coal",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-14,75,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "storage-chest",
+    -13.5,
+    76.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "stone-furnace",
+    -13,
+    74
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-14,76,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "iron-plate",
+     111
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-15,-14,inserter": {
+   "awaits": [],
+   "doing": "disabled_by_control_behavior",
+   "drop": [
+    "nuclear-reactor",
+    -11.5,
+    -13.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    -15.5,
+    -13.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-15,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-15,72,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "burner-mining-drill",
+    -13,
+    72
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    -15.5,
+    72.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-15,73,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-15,74,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "stone-furnace",
+    -13,
+    74
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    -15.5,
+    74.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-16,-14,requester-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "uranium-fuel-cell",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [
+    [
+     "uranium-fuel-cell",
+     1
+    ]
+   ],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-16,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-16,-7,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-16,37,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-16,57,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-16,72,requester-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "coal",
+     6
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [
+    [
+     "coal",
+     10
+    ]
+   ],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-16,73,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "transport-belt",
+    -15.5,
+    74.5
+   ],
+   "grid": null,
+   "holds": [
+    [
+     "hand",
+     "coal",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    -15.5,
+    72.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-16,74,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "coal",
+     3
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-17,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-17,72,inserter": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [
+    "burner-mining-drill",
+    -18,
+    72
+   ],
+   "grid": null,
+   "holds": [
+    [
+     "hand",
+     "coal",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    -15.5,
+    72.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-17,74,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "stone-furnace",
+    -18,
+    74
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    -15.5,
+    74.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-18,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-18,74,stone-furnace": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fuel",
+     "coal",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0.48472222222222205,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-18,75,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "storage-chest",
+    -17.5,
+    76.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "stone-furnace",
+    -18,
+    74
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-18,76,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "iron-plate",
+     113
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-19,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-19,71,burner-mining-drill": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fuel",
+     "coal",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-2,23,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-20,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-20,49,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-21,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-21,74,stone-furnace": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fuel",
+     "coal",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0.48472222222222205,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-22,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-22,71,burner-mining-drill": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fuel",
+     "coal",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-22,75,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "storage-chest",
+    -21.5,
+    76.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "stone-furnace",
+    -21,
+    74
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-22,76,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "iron-plate",
+     226
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-23,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-23,72,inserter": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [
+    "burner-mining-drill",
+    -21,
+    72
+   ],
+   "grid": null,
+   "holds": [
+    [
+     "hand",
+     "coal",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    -23.5,
+    72.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-23,73,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-23,74,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "stone-furnace",
+    -21,
+    74
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    -23.5,
+    74.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-24,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-24,41,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-24,54,roboport": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "roboport_robot",
+     "logistic-robot",
+     39
+    ],
+    [
+     "roboport_robot",
+     "construction-robot",
+     13
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-24,72,requester-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "coal",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [
+    [
+     "coal",
+     10
+    ]
+   ],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-24,73,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "transport-belt",
+    -23.5,
+    74.5
+   ],
+   "grid": null,
+   "holds": [
+    [
+     "hand",
+     "coal",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    -23.5,
+    72.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-24,74,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "coal",
+     3
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-25,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-25,72,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "burner-mining-drill",
+    -26,
+    72
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    -23.5,
+    72.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-25,74,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "stone-furnace",
+    -26,
+    74
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    -23.5,
+    74.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-26,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-26,74,stone-furnace": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fuel",
+     "coal",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0.05243055555555554,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-26,75,inserter": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [
+    "storage-chest",
+    -25.5,
+    76.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "stone-furnace",
+    -26,
+    74
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-26,76,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "iron-plate",
+     261
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-27,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-27,34,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-27,71,burner-mining-drill": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fuel",
+     "coal",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-28,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-29,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-30,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-31,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-32,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-33,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-33,-32,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-33,-33,offshore-pump": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-36,34,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-4,74,stone-furnace": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fuel",
+     "coal",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0.48472222222222205,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-43,35,stone-furnace": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fuel",
+     "coal",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0.318055555555556,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-44,32,burner-mining-drill": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fuel",
+     "coal",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-44,36,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "storage-chest",
+    -43.5,
+    37.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "stone-furnace",
+    -43,
+    35
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-44,37,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "copper-plate",
+     130
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-45,33,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "burner-mining-drill",
+    -43,
+    33
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    -45.5,
+    33.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-45,34,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-45,35,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "stone-furnace",
+    -43,
+    35
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    -45.5,
+    35.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-46,33,requester-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "coal",
+     6
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [
+    [
+     "coal",
+     10
+    ]
+   ],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-46,34,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "transport-belt",
+    -45.5,
+    35.5
+   ],
+   "grid": null,
+   "holds": [
+    [
+     "hand",
+     "coal",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    -45.5,
+    33.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-46,35,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "coal",
+     3
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-47,33,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "burner-mining-drill",
+    -48,
+    33
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    -45.5,
+    33.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-47,35,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "stone-furnace",
+    -48,
+    35
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    -45.5,
+    35.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-48,35,stone-furnace": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fuel",
+     "coal",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0.7972222222222209,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-48,36,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "storage-chest",
+    -47.5,
+    37.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "stone-furnace",
+    -48,
+    35
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-48,37,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "copper-plate",
+     278
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-49,32,burner-mining-drill": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fuel",
+     "coal",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-5,21,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "passive-provider-chest",
+    -5.5,
+    21.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-5,71,burner-mining-drill": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fuel",
+     "coal",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-5,75,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "storage-chest",
+    -4.5,
+    76.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "stone-furnace",
+    -4,
+    74
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-5,76,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "iron-plate",
+     109
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-6,21,passive-provider-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-6,72,inserter": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [
+    "burner-mining-drill",
+    -4,
+    72
+   ],
+   "grid": null,
+   "holds": [
+    [
+     "hand",
+     "coal",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    -6.5,
+    72.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-6,73,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-6,74,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "stone-furnace",
+    -4,
+    74
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    -6.5,
+    74.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-7,72,requester-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "coal",
+     7
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [
+    [
+     "coal",
+     10
+    ]
+   ],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-7,73,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "transport-belt",
+    -6.5,
+    74.5
+   ],
+   "grid": null,
+   "holds": [
+    [
+     "hand",
+     "coal",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    -6.5,
+    72.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-7,74,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "coal",
+     3
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-10,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-11,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-12,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-13,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-14,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-15,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-16,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-17,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-18,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-19,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-20,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-21,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-22,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-23,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-24,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-25,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-26,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-27,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-28,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-29,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-30,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-8,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,-9,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,16,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,24,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,33,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,7,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,72,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "burner-mining-drill",
+    -9,
+    72
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    -6.5,
+    72.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-8,74,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "stone-furnace",
+    -9,
+    74
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    -6.5,
+    74.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-9,-31,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "water",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-9,13,lab": {
+   "awaits": [],
+   "doing": "no_research_in_progress",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lab_input",
+     "automation-science-pack",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-9,74,stone-furnace": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fuel",
+     "coal",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0.5888888888888884,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-9,75,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "storage-chest",
+    -8.5,
+    76.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "stone-furnace",
+    -9,
+    74
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/-9,76,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "iron-plate",
+     109
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/0,15,passive-provider-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "electric-mining-drill",
+     6
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/0,16,inserter": {
+   "awaits": [],
+   "doing": "disabled_by_control_behavior",
+   "drop": [
+    "passive-provider-chest",
+    0.5,
+    15.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "assembling-machine-1",
+    0.5,
+    18.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/0,18,assembling-machine-1": {
+   "awaits": [],
+   "doing": "full_output",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "crafter_input",
+     "iron-plate",
+     2
+    ],
+    [
+     "crafter_input",
+     "iron-gear-wheel",
+     10
+    ],
+    [
+     "crafter_input",
+     "electronic-circuit",
+     6
+    ],
+    [
+     "crafter_output",
+     "electric-mining-drill",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/0,20,fast-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-1",
+    0.5,
+    18.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    0.5,
+    21.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/0,21,requester-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "transport-belt",
+     9
+    ],
+    [
+     "chest",
+     "iron-plate",
+     30
+    ],
+    [
+     "chest",
+     "copper-plate",
+     11
+    ],
+    [
+     "chest",
+     "iron-gear-wheel",
+     20
+    ],
+    [
+     "chest",
+     "electronic-circuit",
+     20
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [
+    [
+     "iron-plate",
+     30
+    ],
+    [
+     "electronic-circuit",
+     20
+    ],
+    [
+     "iron-gear-wheel",
+     20
+    ],
+    [
+     "copper-plate",
+     10
+    ],
+    [
+     "transport-belt",
+     8
+    ]
+   ],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/0,22,fast-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-1",
+    0.5,
+    24.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    0.5,
+    21.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/0,24,assembling-machine-1": {
+   "awaits": [],
+   "doing": "full_output",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "crafter_input",
+     "iron-gear-wheel",
+     12
+    ],
+    [
+     "crafter_input",
+     "electronic-circuit",
+     6
+    ],
+    [
+     "crafter_output",
+     "assembling-machine-1",
+     3
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/0,26,inserter": {
+   "awaits": [],
+   "doing": "disabled_by_control_behavior",
+   "drop": [
+    "passive-provider-chest",
+    0.5,
+    27.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "assembling-machine-1",
+    0.5,
+    24.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/0,27,passive-provider-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "assembling-machine-1",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/1,21,fast-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-1",
+    3.5,
+    21.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    0.5,
+    21.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/10,14,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/10,18,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/12,15,solar-panel": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/12,19,solar-panel": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/14,14,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/14,18,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/14,4,spidertron": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "spider_trunk",
+     "construction-robot",
+     10
+    ],
+    [
+     "spider_trunk",
+     "stone-furnace",
+     4
+    ],
+    [
+     "spider_trunk",
+     "stone",
+     6
+    ],
+    [
+     "spider_trunk",
+     "iron-plate",
+     4
+    ],
+    [
+     "spider_trunk",
+     "iron-gear-wheel",
+     10
+    ],
+    [
+     "spider_trunk",
+     "copper-cable",
+     10
+    ],
+    [
+     "spider_trunk",
+     "electronic-circuit",
+     10
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/16,15,solar-panel": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/16,19,solar-panel": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/19,0,passive-provider-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "iron-gear-wheel",
+     30
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/2,19,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/2,8,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "transport-belt",
+     182
+    ],
+    [
+     "chest",
+     "inserter",
+     10
+    ],
+    [
+     "chest",
+     "long-handed-inserter",
+     20
+    ],
+    [
+     "chest",
+     "fast-inserter",
+     12
+    ],
+    [
+     "chest",
+     "medium-electric-pole",
+     65
+    ],
+    [
+     "chest",
+     "active-provider-chest",
+     1
+    ],
+    [
+     "chest",
+     "passive-provider-chest",
+     2
+    ],
+    [
+     "chest",
+     "requester-chest",
+     2
+    ],
+    [
+     "chest",
+     "roboport",
+     3
+    ],
+    [
+     "chest",
+     "heat-pipe",
+     21
+    ],
+    [
+     "chest",
+     "heat-exchanger",
+     6
+    ],
+    [
+     "chest",
+     "steam-turbine",
+     6
+    ],
+    [
+     "chest",
+     "offshore-pump",
+     3
+    ],
+    [
+     "chest",
+     "stone",
+     95
+    ],
+    [
+     "chest",
+     "iron-ore",
+     400
+    ],
+    [
+     "chest",
+     "copper-ore",
+     400
+    ],
+    [
+     "chest",
+     "uranium-fuel-cell",
+     92
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/2,9,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/20,0,inserter": {
+   "awaits": [],
+   "doing": "disabled_by_control_behavior",
+   "drop": [
+    "passive-provider-chest",
+    19.5,
+    0.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "assembling-machine-1",
+    22.5,
+    0.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/21,13,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/21,15,accumulator": {
+   "awaits": [],
+   "doing": "fully_charged",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/21,17,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/21,19,accumulator": {
+   "awaits": [],
+   "doing": "fully_charged",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/21,4,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/22,0,assembling-machine-1": {
+   "awaits": [],
+   "doing": "full_output",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "crafter_input",
+     "iron-plate",
+     1
+    ],
+    [
+     "crafter_output",
+     "iron-gear-wheel",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/23,2,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/24,0,fast-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-1",
+    22.5,
+    0.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    25.5,
+    0.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/25,-1,fast-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-1",
+    25.5,
+    -2.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    25.5,
+    0.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/25,-3,assembling-machine-1": {
+   "awaits": [],
+   "doing": "full_output",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "crafter_input",
+     "stone",
+     2
+    ],
+    [
+     "crafter_output",
+     "stone-furnace",
+     3
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/25,-5,inserter": {
+   "awaits": [],
+   "doing": "disabled_by_control_behavior",
+   "drop": [
+    "passive-provider-chest",
+    25.5,
+    -5.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "assembling-machine-1",
+    25.5,
+    -2.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/25,-6,passive-provider-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "stone-furnace",
+     10
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/25,0,requester-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "stone",
+     20
+    ],
+    [
+     "chest",
+     "iron-plate",
+     41
+    ],
+    [
+     "chest",
+     "copper-plate",
+     20
+    ],
+    [
+     "chest",
+     "copper-cable",
+     30
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [
+    [
+     "iron-plate",
+     40
+    ],
+    [
+     "copper-cable",
+     30
+    ],
+    [
+     "copper-plate",
+     20
+    ],
+    [
+     "stone",
+     20
+    ]
+   ],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/25,1,fast-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-1",
+    25.5,
+    3.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    25.5,
+    0.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/25,3,assembling-machine-1": {
+   "awaits": [],
+   "doing": "full_output",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "crafter_input",
+     "copper-cable",
+     3
+    ],
+    [
+     "crafter_output",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/25,5,inserter": {
+   "awaits": [],
+   "doing": "disabled_by_control_behavior",
+   "drop": [
+    "passive-provider-chest",
+    25.5,
+    6.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "assembling-machine-1",
+    25.5,
+    3.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/25,6,passive-provider-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "electronic-circuit",
+     30
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/26,0,fast-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-1",
+    28.5,
+    0.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "requester-chest",
+    25.5,
+    0.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/27,-2,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/28,0,assembling-machine-1": {
+   "awaits": [],
+   "doing": "full_output",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "crafter_output",
+     "copper-cable",
+     10
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/29,21,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/3,21,assembling-machine-1": {
+   "awaits": [],
+   "doing": "full_output",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "crafter_output",
+     "automation-science-pack",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/3,8,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "iron-chest",
+     1
+    ],
+    [
+     "chest",
+     "underground-belt",
+     20
+    ],
+    [
+     "chest",
+     "splitter",
+     10
+    ],
+    [
+     "chest",
+     "pipe",
+     149
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/3,9,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/30,0,inserter": {
+   "awaits": [],
+   "doing": "disabled_by_control_behavior",
+   "drop": [
+    "passive-provider-chest",
+    31.5,
+    0.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "assembling-machine-1",
+    28.5,
+    0.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/31,0,passive-provider-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "copper-cable",
+     40
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/34,28,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/4,8,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "wood",
+     12
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/4,9,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/42,32,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/47,28,roboport": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "roboport_robot",
+     "construction-robot",
+     17
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/47,37,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/47,46,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/48,47,burner-mining-drill": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fuel",
+     "coal",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/49,49,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "coal",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/5,21,inserter": {
+   "awaits": [],
+   "doing": "disabled_by_control_behavior",
+   "drop": [
+    "passive-provider-chest",
+    6.5,
+    21.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "assembling-machine-1",
+    3.5,
+    21.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/50,48,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "burner-mining-drill",
+    49,
+    48
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "storage-chest",
+    51.5,
+    48.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/50,49,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "burner-mining-drill",
+    52,
+    50
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "storage-chest",
+    49.5,
+    49.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/51,48,storage-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "coal",
+     60
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/52,50,burner-mining-drill": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fuel",
+     "coal",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/6,21,passive-provider-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "automation-science-pack",
+     10
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/8,11,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/8,15,solar-panel": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/8,19,solar-panel": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/8,8,roboport": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "roboport_robot",
+     "construction-robot",
+     10
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  }
+ },
+ "skipped": [
+  [
+   "spidertron-leg-5",
+   11.75,
+   1.5,
+   "not in the catalog"
+  ],
+  [
+   "spidertron-leg-1",
+   16.25,
+   1.5,
+   "not in the catalog"
+  ],
+  [
+   "spidertron-leg-6",
+   11,
+   3,
+   "not in the catalog"
+  ],
+  [
+   "spidertron-leg-2",
+   17,
+   3,
+   "not in the catalog"
+  ],
+  [
+   "spidertron-leg-7",
+   11,
+   5,
+   "not in the catalog"
+  ],
+  [
+   "spidertron-leg-3",
+   17,
+   5,
+   "not in the catalog"
+  ],
+  [
+   "spidertron-leg-8",
+   11.75,
+   6.5,
+   "not in the catalog"
+  ],
+  [
+   "spidertron-leg-4",
+   16.25,
+   6.5,
+   "not in the catalog"
+  ]
+ ],
+ "surface": "nauvis",
+ "tick": 90000,
+ "wires": [
+  [
+   "1",
+   "copper",
+   "?/2,19,medium-electric-pole",
+   "?/10,18,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/2,19,medium-electric-pole",
+   "?/-2,23,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/8,11,medium-electric-pole",
+   "?/10,14,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/10,14,medium-electric-pole",
+   "?/10,18,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/10,14,medium-electric-pole",
+   "?/14,14,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/10,18,medium-electric-pole",
+   "?/14,18,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/14,14,medium-electric-pole",
+   "?/14,18,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/14,14,medium-electric-pole",
+   "?/21,13,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/14,18,medium-electric-pole",
+   "?/21,17,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/21,4,medium-electric-pole",
+   "?/21,13,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/21,4,medium-electric-pole",
+   "?/23,2,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/21,13,medium-electric-pole",
+   "?/21,17,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/21,17,medium-electric-pole",
+   "?/29,21,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/23,2,medium-electric-pole",
+   "?/27,-2,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/29,21,medium-electric-pole",
+   "?/34,28,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/34,28,medium-electric-pole",
+   "?/42,32,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/42,32,medium-electric-pole",
+   "?/47,37,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/47,37,medium-electric-pole",
+   "?/47,46,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-2,23,medium-electric-pole",
+   "?/-8,24,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-6,73,medium-electric-pole",
+   "?/-15,73,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-8,7,medium-electric-pole",
+   "?/-8,16,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-8,7,medium-electric-pole",
+   "?/-12,1,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-8,16,medium-electric-pole",
+   "?/-8,24,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-8,24,medium-electric-pole",
+   "?/-8,33,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-8,33,medium-electric-pole",
+   "?/-16,37,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-12,1,medium-electric-pole",
+   "?/-16,-7,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-12,65,medium-electric-pole",
+   "?/-15,73,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-12,65,medium-electric-pole",
+   "?/-16,57,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-12,-11,medium-electric-pole",
+   "?/-16,-7,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-15,73,medium-electric-pole",
+   "?/-23,73,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-16,37,medium-electric-pole",
+   "?/-24,41,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-16,57,medium-electric-pole",
+   "?/-20,49,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-20,49,medium-electric-pole",
+   "?/-24,41,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-24,41,medium-electric-pole",
+   "?/-27,34,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-27,34,medium-electric-pole",
+   "?/-36,34,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/-36,34,medium-electric-pole",
+   "?/-45,34,medium-electric-pole"
+  ],
+  [
+   "",
+   "red",
+   "?/-12,-14,nuclear-reactor.in",
+   "?/-15,-14,inserter.in"
+  ]
+ ]
+}

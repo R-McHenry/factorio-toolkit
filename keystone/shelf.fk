@@ -1,0 +1,37 @@
+# F2, the shelves: the near fields smelt where they lie. A row of electric drills drops into furnaces; one belt runs past them with coal
+# on the lane next to the furnaces' hands' reach and takes the plates on the other. The plates go straight to the bus head.
+import Drill, Furnace from "machines.fk"
+module Ask<asks> box (0, 0) (0, 0) {
+  h = Literal<file="ents/ask.ent"> @(0, 0)
+  set req: request_filters = {sections: [{index: 1, filters: $asks}]}
+}
+# One place on a shelf: x -1..1, rows 0..6 from the drill to the belt's row (the belt is the shelf's own file).
+module Place<ore, plate> box (-1, 0) (1, 5) {
+  d = Drill<item=$ore> @(0, 1, rot 2)
+  f = Furnace<recipe=$plate, fuel=coal> @(0, 4)
+  h = Literal<file="ents/place.ent"> @(0, 0)
+  set in: use_filters = true
+  set in: filters = [{index: 1, name: coal, quality: normal, comparator: "="}]
+}
+fe1 = Place<ore=iron-ore, plate=iron-plate> @(-31, 79)
+fe2 = Place<ore=iron-ore, plate=iron-plate> @(-28, 79)
+fe3 = Place<ore=iron-ore, plate=iron-plate> @(-25, 79)
+fe4 = Place<ore=iron-ore, plate=iron-plate> @(-22, 79)
+fe5 = Place<ore=iron-ore, plate=iron-plate> @(-19, 79)
+fe6 = Place<ore=iron-ore, plate=iron-plate> @(-16, 79)
+fe7 = Place<ore=iron-ore, plate=iron-plate> @(-13, 79)
+fe8 = Place<ore=iron-ore, plate=iron-plate> @(-10, 79)
+fe9 = Place<ore=iron-ore, plate=iron-plate> @(-7, 79)
+fe10 = Place<ore=iron-ore, plate=iron-plate> @(-4, 79)
+cu1 = Place<ore=copper-ore, plate=copper-plate> @(-43, 28, rot 2)
+cu2 = Place<ore=copper-ore, plate=copper-plate> @(-46, 28, rot 2)
+cu3 = Place<ore=copper-ore, plate=copper-plate> @(-49, 28, rot 2)
+cu4 = Place<ore=copper-ore, plate=copper-plate> @(-52, 28, rot 2)
+cu5 = Place<ore=copper-ore, plate=copper-plate> @(-55, 28, rot 2)
+febelt = Literal<file="ents/shelf_fe.ent"> @(0, 0)
+cubelt = Literal<file="ents/shelf_cu.ent"> @(0, 0)
+fecoal = Ask<asks=[{index: 1, name: coal, quality: normal, comparator: "=", count: 50}]> @(-36, 77)
+cucoal = Ask<asks=[{index: 1, name: coal, quality: normal, comparator: "=", count: 50}]> @(-36, 30)
+trunkfe = Literal<file="ents/trunk_fe.ent"> @(0, 0)
+trunkcu = Literal<file="ents/trunk_cu.ent"> @(0, 0)
+ports = Literal<file="ents/shelf_ports.ent"> @(0, 0)

@@ -73,3 +73,15 @@ def district(name, box, stands, parts, src=None, params=None, research="none", t
     print(f"{name}: {len(lay.entities)} pieces;", "clean" if not say else f"{len(say)} findings")
     for f in say[:15]: print("   ", f.code, f.where, f.msg[:220])
     return d, lay
+
+SIDE = {(1, 0): "E", (-1, 0): "W", (0, 1): "S", (0, -1): "N"}
+def line(*pts, belt="transport-belt"):
+    """.ent lines of a belt through the corners `pts`, the last cell included."""
+    out = []
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        s = ((x1 > x0) - (x1 < x0), (y1 > y0) - (y1 < y0)); assert 0 in s, (x0, y0, x1, y1)
+        while (x0, y0) != (x1, y1): out.append(f"{belt} {x0},{y0} {SIDE[s]}"); x0 += s[0]; y0 += s[1]
+    return out + [f"{belt} {x0},{y0} {SIDE[s]}"]
+
+def ent(name, lines):
+    with open(os.path.join(HERE, "ents", name + ".ent"), "w") as f: f.write("# written by a make script\n" + "\n".join(lines) + "\n")

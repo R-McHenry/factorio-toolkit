@@ -49,5 +49,9 @@ red = Bench<recipe=automation-science-pack, limit=10, eats=[{index: 1, name: cop
 maker = Bench<recipe=assembling-machine-1, limit=4, eats=[{index: 1, name: electronic-circuit, quality: normal, comparator: "="}, {index: 2, name: iron-gear-wheel, quality: normal, comparator: "="}, {index: 3, name: iron-plate, quality: normal, comparator: "="}]> @(0, 21, rot 1)
 drill = Bench<recipe=electric-mining-drill, limit=6, eats=[{index: 1, name: electronic-circuit, quality: normal, comparator: "="}, {index: 2, name: iron-gear-wheel, quality: normal, comparator: "="}, {index: 3, name: iron-plate, quality: normal, comparator: "="}]> @(0, 21, rot 3)
 
+# F2's two benches take the places of the lab's and the red packs'
+hands = Bench<recipe=inserter, limit=60, eats=[{index: 1, name: electronic-circuit, quality: normal, comparator: "="}, {index: 2, name: iron-gear-wheel, quality: normal, comparator: "="}, {index: 3, name: iron-plate, quality: normal, comparator: "="}]> @(0, 21, rot 2)
+belts = Bench<recipe=transport-belt, limit=400, eats=[{index: 1, name: iron-gear-wheel, quality: normal, comparator: "="}, {index: 2, name: iron-plate, quality: normal, comparator: "="}]> @(0, 21)
+
 packs = Ask<asks=[{index: 1, name: automation-science-pack, quality: normal, comparator: "=", count: 6}]> @(-12, 13)
 lab = Literal<file="ents/labhand.ent"> @(-12, 13)

@@ -1,0 +1,165 @@
+fkp 3 shelf
+inst cu1 module origin -43,28 rot 2 box -1,0,1,5
+inst cu1/d module origin -43,27 rot 0 box -1,-1,1,1
+inst cu1/d/m literal origin -43,27 rot 0
+inst cu1/f module origin -43,24 rot 2 box -1,-1,0,0
+inst cu1/f/m literal origin -43,24 rot 2
+inst cu1/h literal origin -43,28 rot 2
+inst cu2 module origin -46,28 rot 2 box -1,0,1,5
+inst cu2/d module origin -46,27 rot 0 box -1,-1,1,1
+inst cu2/d/m literal origin -46,27 rot 0
+inst cu2/f module origin -46,24 rot 2 box -1,-1,0,0
+inst cu2/f/m literal origin -46,24 rot 2
+inst cu2/h literal origin -46,28 rot 2
+inst cu3 module origin -49,28 rot 2 box -1,0,1,5
+inst cu3/d module origin -49,27 rot 0 box -1,-1,1,1
+inst cu3/d/m literal origin -49,27 rot 0
+inst cu3/f module origin -49,24 rot 2 box -1,-1,0,0
+inst cu3/f/m literal origin -49,24 rot 2
+inst cu3/h literal origin -49,28 rot 2
+inst cu4 module origin -52,28 rot 2 box -1,0,1,5
+inst cu4/d module origin -52,27 rot 0 box -1,-1,1,1
+inst cu4/d/m literal origin -52,27 rot 0
+inst cu4/f module origin -52,24 rot 2 box -1,-1,0,0
+inst cu4/f/m literal origin -52,24 rot 2
+inst cu4/h literal origin -52,28 rot 2
+inst cu5 module origin -55,28 rot 2 box -1,0,1,5
+inst cu5/d module origin -55,27 rot 0 box -1,-1,1,1
+inst cu5/d/m literal origin -55,27 rot 0
+inst cu5/f module origin -55,24 rot 2 box -1,-1,0,0
+inst cu5/f/m literal origin -55,24 rot 2
+inst cu5/h literal origin -55,28 rot 2
+inst cubelt literal origin 0,0 rot 0
+inst cucoal module origin -36,30 rot 0 box 0,0,0,0
+inst cucoal/h literal origin -36,30 rot 0
+inst fe1 module origin -31,79 rot 0 box -1,0,1,5
+inst fe1/d module origin -31,80 rot 2 box -1,-1,1,1
+inst fe1/d/m literal origin -31,80 rot 2
+inst fe1/f module origin -31,83 rot 0 box -1,-1,0,0
+inst fe1/f/m literal origin -31,83 rot 0
+inst fe1/h literal origin -31,79 rot 0
+inst fe2 module origin -28,79 rot 0 box -1,0,1,5
+inst fe2/d module origin -28,80 rot 2 box -1,-1,1,1
+inst fe2/d/m literal origin -28,80 rot 2
+inst fe2/f module origin -28,83 rot 0 box -1,-1,0,0
+inst fe2/f/m literal origin -28,83 rot 0
+inst fe2/h literal origin -28,79 rot 0
+inst fe3 module origin -25,79 rot 0 box -1,0,1,5
+inst fe3/d module origin -25,80 rot 2 box -1,-1,1,1
+inst fe3/d/m literal origin -25,80 rot 2
+inst fe3/f module origin -25,83 rot 0 box -1,-1,0,0
+inst fe3/f/m literal origin -25,83 rot 0
+inst fe3/h literal origin -25,79 rot 0
+inst fe4 module origin -22,79 rot 0 box -1,0,1,5
+inst fe4/d module origin -22,80 rot 2 box -1,-1,1,1
+inst fe4/d/m literal origin -22,80 rot 2
+inst fe4/f module origin -22,83 rot 0 box -1,-1,0,0
+inst fe4/f/m literal origin -22,83 rot 0
+inst fe4/h literal origin -22,79 rot 0
+inst fe5 module origin -19,79 rot 0 box -1,0,1,5
+inst fe5/d module origin -19,80 rot 2 box -1,-1,1,1
+inst fe5/d/m literal origin -19,80 rot 2
+inst fe5/f module origin -19,83 rot 0 box -1,-1,0,0
+inst fe5/f/m literal origin -19,83 rot 0
+inst fe5/h literal origin -19,79 rot 0
+inst fe6 module origin -16,79 rot 0 box -1,0,1,5
+inst fe6/d module origin -16,80 rot 2 box -1,-1,1,1
+inst fe6/d/m literal origin -16,80 rot 2
+inst fe6/f module origin -16,83 rot 0 box -1,-1,0,0
+inst fe6/f/m literal origin -16,83 rot 0
+inst fe6/h literal origin -16,79 rot 0
+inst fe7 module origin -13,79 rot 0 box -1,0,1,5
+inst fe7/d module origin -13,80 rot 2 box -1,-1,1,1
+inst fe7/d/m literal origin -13,80 rot 2
+inst fe7/f module origin -13,83 rot 0 box -1,-1,0,0
+inst fe7/f/m literal origin -13,83 rot 0
+inst fe7/h literal origin -13,79 rot 0
+inst fe8 module origin -10,79 rot 0 box -1,0,1,5
+inst fe8/d module origin -10,80 rot 2 box -1,-1,1,1
+inst fe8/d/m literal origin -10,80 rot 2
+inst fe8/f module origin -10,83 rot 0 box -1,-1,0,0
+inst fe8/f/m literal origin -10,83 rot 0
+inst fe8/h literal origin -10,79 rot 0
+inst fe9 module origin -7,79 rot 0 box -1,0,1,5
+inst fe9/d module origin -7,80 rot 2 box -1,-1,1,1
+inst fe9/d/m literal origin -7,80 rot 2
+inst fe9/f module origin -7,83 rot 0 box -1,-1,0,0
+inst fe9/f/m literal origin -7,83 rot 0
+inst fe9/h literal origin -7,79 rot 0
+inst fe10 module origin -4,79 rot 0 box -1,0,1,5
+inst fe10/d module origin -4,80 rot 2 box -1,-1,1,1
+inst fe10/d/m literal origin -4,80 rot 2
+inst fe10/f module origin -4,83 rot 0 box -1,-1,0,0
+inst fe10/f/m literal origin -4,83 rot 0
+inst fe10/h literal origin -4,79 rot 0
+inst febelt literal origin 0,0 rot 0
+inst fecoal module origin -36,77 rot 0 box 0,0,0,0
+inst fecoal/h literal origin -36,77 rot 0
+inst ports literal origin 0,0 rot 0
+inst trunkcu literal origin 0,0 rot 0
+inst trunkfe literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p4
+w 0 copper +power/p0 +power/p5
+w 0 copper +power/p1 +power/p6
+w 0 copper +power/p1 +power/p7
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p2 +power/p8
+w 0 copper +power/p4 +power/p15
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p5 +stands/p33
+w 0 copper +power/p7 +power/p9
+w 0 copper +power/p8 +stands/p23
+w 0 copper +power/p10 +stands/p23
+w 0 copper +power/p11 +power/p14
+w 0 copper +power/p12 +power/p16
+w 0 copper +power/p12 +power/p23
+w 0 copper +power/p13 +power/p20
+w 0 copper +power/p14 +power/p15
+w 0 copper +power/p16 +power/p17
+w 0 copper +power/p17 +power/p18
+w 0 copper +power/p18 +power/p19
+w 0 copper +power/p19 +stands/p28
+w 0 copper +power/p20 +power/p21
+w 0 copper +power/p21 +power/p22
+w 0 copper +power/p22 +power/p23
+w 0 copper +stands/p22 +stands/p23
+w 0 copper +stands/p23 +stands/p24
+w 0 copper +stands/p26 +stands/p28
+w 0 copper +stands/p31 +stands/p33
+w 0 copper +stands/p32 +stands/p33
+w 0 copper +stands/p33 +stands/p34
+e +power/p0 medium-electric-pole -9,82 power=0
+e +power/p1 medium-electric-pole -27,82 power=0
+e +power/p2 medium-electric-pole -47,25 power=0
+e +power/p3 medium-electric-pole -53,25 power=0
+e +power/p4 medium-electric-pole -6,82 power=0
+e +power/p5 medium-electric-pole -15,82 power=0
+e +power/p6 medium-electric-pole -21,82 power=0
+e +power/p7 medium-electric-pole -30,82 power=0
+e +power/p8 medium-electric-pole -40,26 power=0
+e +power/p9 medium-electric-pole -32,74 power=0
+e +power/p10 medium-electric-pole -34,33 power=0
+e +power/p11 medium-electric-pole 17,85 power=0
+e +power/p12 medium-electric-pole 59,85 power=0
+e +power/p13 medium-electric-pole 93,105 power=0
+e +power/p14 medium-electric-pole 11,79 power=0
+e +power/p15 medium-electric-pole 2,79 power=0
+e +power/p16 medium-electric-pole 53,79 power=0
+e +power/p17 medium-electric-pole 49,71 power=0
+e +power/p18 medium-electric-pole 45,63 power=0
+e +power/p19 medium-electric-pole 45,54 power=0
+e +power/p20 medium-electric-pole 85,101 power=0
+e +power/p21 medium-electric-pole 77,97 power=0
+e +power/p22 medium-electric-pole 69,93 power=0
+e +power/p23 medium-electric-pole 65,85 power=0
+e +stands/p22 medium-electric-pole -45,34
+e +stands/p23 medium-electric-pole -36,34
+e +stands/p24 medium-electric-pole -27,34
+e +stands/p26 medium-electric-pole 47,37
+e +stands/p28 medium-electric-pole 47,46
+e +stands/p31 medium-electric-pole -12,65
+e +stands/p32 medium-electric-pole -23,73
+e +stands/p33 medium-electric-pole -15,73
+e +stands/p34 medium-electric-pole -6,73

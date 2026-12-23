@@ -1,0 +1,279 @@
+fkp 3 opening2
+inst belts module origin 0,21 rot 0 box 1,-1,6,1
+inst belts/h literal origin 0,21 rot 0
+inst belts/m module origin 3,21 rot 0 box -1,-1,1,1
+inst belts/m/m literal origin 3,21 rot 0
+inst cable module origin 25,0 rot 0 box 1,-1,6,1
+inst cable/h literal origin 25,0 rot 0
+inst cable/m module origin 28,0 rot 0 box -1,-1,1,1
+inst cable/m/m literal origin 28,0 rot 0
+inst circuit module origin 25,0 rot 1 box 1,-1,6,1
+inst circuit/h literal origin 25,0 rot 1
+inst circuit/m module origin 25,3 rot 1 box -1,-1,1,1
+inst circuit/m/m literal origin 25,3 rot 1
+inst cu1 module origin -46,32 rot 0 box -3,0,3,5
+inst cu1/coal module origin -46,33 rot 0 box 0,0,0,0
+inst cu1/coal/h literal origin -46,33 rot 0
+inst cu1/da module origin -49,32 rot 2 box -1,-1,0,0
+inst cu1/da/m literal origin -49,32 rot 2
+inst cu1/db module origin -44,32 rot 2 box -1,-1,0,0
+inst cu1/db/m literal origin -44,32 rot 2
+inst cu1/fa module origin -48,35 rot 0 box -1,-1,0,0
+inst cu1/fa/m literal origin -48,35 rot 0
+inst cu1/fb module origin -43,35 rot 0 box -1,-1,0,0
+inst cu1/fb/m literal origin -43,35 rot 0
+inst cu1/h literal origin -46,32 rot 0
+inst drill module origin 0,21 rot 3 box 1,-1,6,1
+inst drill/h literal origin 0,21 rot 3
+inst drill/m module origin 0,18 rot 3 box -1,-1,1,1
+inst drill/m/m literal origin 0,18 rot 3
+inst fe1 module origin -24,71 rot 0 box -3,0,3,5
+inst fe1/coal module origin -24,72 rot 0 box 0,0,0,0
+inst fe1/coal/h literal origin -24,72 rot 0
+inst fe1/da module origin -27,71 rot 2 box -1,-1,0,0
+inst fe1/da/m literal origin -27,71 rot 2
+inst fe1/db module origin -22,71 rot 2 box -1,-1,0,0
+inst fe1/db/m literal origin -22,71 rot 2
+inst fe1/fa module origin -26,74 rot 0 box -1,-1,0,0
+inst fe1/fa/m literal origin -26,74 rot 0
+inst fe1/fb module origin -21,74 rot 0 box -1,-1,0,0
+inst fe1/fb/m literal origin -21,74 rot 0
+inst fe1/h literal origin -24,71 rot 0
+inst fe2 module origin -16,71 rot 0 box -3,0,3,5
+inst fe2/coal module origin -16,72 rot 0 box 0,0,0,0
+inst fe2/coal/h literal origin -16,72 rot 0
+inst fe2/da module origin -19,71 rot 2 box -1,-1,0,0
+inst fe2/da/m literal origin -19,71 rot 2
+inst fe2/db module origin -14,71 rot 2 box -1,-1,0,0
+inst fe2/db/m literal origin -14,71 rot 2
+inst fe2/fa module origin -18,74 rot 0 box -1,-1,0,0
+inst fe2/fa/m literal origin -18,74 rot 0
+inst fe2/fb module origin -13,74 rot 0 box -1,-1,0,0
+inst fe2/fb/m literal origin -13,74 rot 0
+inst fe2/h literal origin -16,71 rot 0
+inst fe3 module origin -7,71 rot 0 box -3,0,3,5
+inst fe3/coal module origin -7,72 rot 0 box 0,0,0,0
+inst fe3/coal/h literal origin -7,72 rot 0
+inst fe3/da module origin -10,71 rot 2 box -1,-1,0,0
+inst fe3/da/m literal origin -10,71 rot 2
+inst fe3/db module origin -5,71 rot 2 box -1,-1,0,0
+inst fe3/db/m literal origin -5,71 rot 2
+inst fe3/fa module origin -9,74 rot 0 box -1,-1,0,0
+inst fe3/fa/m literal origin -9,74 rot 0
+inst fe3/fb module origin -4,74 rot 0 box -1,-1,0,0
+inst fe3/fb/m literal origin -4,74 rot 0
+inst fe3/h literal origin -7,71 rot 0
+inst fuel literal origin 48,47 rot 0
+inst gear module origin 25,0 rot 2 box 1,-1,6,1
+inst gear/h literal origin 25,0 rot 2
+inst gear/m module origin 22,0 rot 2 box -1,-1,1,1
+inst gear/m/m literal origin 22,0 rot 2
+inst hands module origin 0,21 rot 2 box 1,-1,6,1
+inst hands/h literal origin 0,21 rot 2
+inst hands/m module origin -3,21 rot 2 box -1,-1,1,1
+inst hands/m/m literal origin -3,21 rot 2
+inst hub module origin 25,0 rot 0 box 0,0,0,0
+inst hub2 module origin 0,21 rot 0 box 0,0,0,0
+inst hub2/h literal origin 0,21 rot 0
+inst hub/h literal origin 25,0 rot 0
+inst kiln module origin 25,0 rot 3 box 1,-1,6,1
+inst kiln/h literal origin 25,0 rot 3
+inst kiln/m module origin 25,-3 rot 3 box -1,-1,1,1
+inst kiln/m/m literal origin 25,-3 rot 3
+inst lab literal origin -12,13 rot 0
+inst maker module origin 0,21 rot 1 box 1,-1,6,1
+inst maker/h literal origin 0,21 rot 1
+inst maker/m module origin 0,24 rot 1 box -1,-1,1,1
+inst maker/m/m literal origin 0,24 rot 1
+inst packs module origin -12,13 rot 0 box 0,0,0,0
+inst packs/h literal origin -12,13 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst ports literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+w plant/temp red plant/c/feed plant/reactor/m/m
+e cable/h/box passive-provider-chest 31,0
+e cable/h/in fast-inserter 26,0 W filters='[{"comparator":"=","index":1,"name":"copper-plate","quality":"normal"}]' use_filters=true
+e cable/h/out inserter 30,0 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"copper-cable","type":"item"}}'
+e cable/m/m/m assembling-machine-1 28,0 recipe=copper-cable
+e circuit/h/box passive-provider-chest 25,6 E
+e circuit/h/in fast-inserter 25,1 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","index":2,"name":"copper-cable","quality":"normal"}]' use_filters=true
+e circuit/h/out inserter 25,5 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e circuit/m/m/m assembling-machine-1 25,3 E recipe=electronic-circuit
+e cu1/coal/h/req requester-chest -46,33 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e cu1/da/m/m burner-mining-drill -49,32 S fuel=coal resource=copper-ore
+e cu1/db/m/m burner-mining-drill -44,32 S fuel=coal resource=copper-ore
+e cu1/fa/m/m stone-furnace -48,35 recipe=copper-plate fuel=coal
+e cu1/fb/m/m stone-furnace -43,35 recipe=copper-plate fuel=coal
+e cu1/h/a inserter -47,33 E
+e cu1/h/b inserter -45,33 W
+e cu1/h/c inserter -46,34
+e cu1/h/ca storage-chest -48,37
+e cu1/h/cb storage-chest -44,37
+e cu1/h/d inserter -47,35 E
+e cu1/h/e inserter -45,35 W
+e cu1/h/oa inserter -48,36
+e cu1/h/ob inserter -44,36
+e cu1/h/t transport-belt -46,35 S
+e drill/h/box passive-provider-chest 0,15 W
+e drill/h/in fast-inserter 0,20 S filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":3,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e drill/h/out inserter 0,16 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e drill/m/m/m assembling-machine-1 0,18 W recipe=electric-mining-drill
+e fe1/coal/h/req requester-chest -24,72 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e fe1/da/m/m burner-mining-drill -27,71 S fuel=coal resource=iron-ore
+e fe1/db/m/m burner-mining-drill -22,71 S fuel=coal resource=iron-ore
+e fe1/fa/m/m stone-furnace -26,74 recipe=iron-plate fuel=coal
+e fe1/fb/m/m stone-furnace -21,74 recipe=iron-plate fuel=coal
+e fe1/h/a inserter -25,72 E
+e fe1/h/b inserter -23,72 W
+e fe1/h/c inserter -24,73
+e fe1/h/ca storage-chest -26,76
+e fe1/h/cb storage-chest -22,76
+e fe1/h/d inserter -25,74 E
+e fe1/h/e inserter -23,74 W
+e fe1/h/oa inserter -26,75
+e fe1/h/ob inserter -22,75
+e fe1/h/t transport-belt -24,74 S
+e fe2/coal/h/req requester-chest -16,72 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e fe2/da/m/m burner-mining-drill -19,71 S fuel=coal resource=iron-ore
+e fe2/db/m/m burner-mining-drill -14,71 S fuel=coal resource=iron-ore
+e fe2/fa/m/m stone-furnace -18,74 recipe=iron-plate fuel=coal
+e fe2/fb/m/m stone-furnace -13,74 recipe=iron-plate fuel=coal
+e fe2/h/a inserter -17,72 E
+e fe2/h/b inserter -15,72 W
+e fe2/h/c inserter -16,73
+e fe2/h/ca storage-chest -18,76
+e fe2/h/cb storage-chest -14,76
+e fe2/h/d inserter -17,74 E
+e fe2/h/e inserter -15,74 W
+e fe2/h/oa inserter -18,75
+e fe2/h/ob inserter -14,75
+e fe2/h/t transport-belt -16,74 S
+e fe3/coal/h/req requester-chest -7,72 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e fe3/da/m/m burner-mining-drill -10,71 S fuel=coal resource=iron-ore
+e fe3/db/m/m burner-mining-drill -5,71 S fuel=coal resource=iron-ore
+e fe3/fa/m/m stone-furnace -9,74 recipe=iron-plate fuel=coal
+e fe3/fb/m/m stone-furnace -4,74 recipe=iron-plate fuel=coal
+e fe3/h/a inserter -8,72 E
+e fe3/h/b inserter -6,72 W
+e fe3/h/c inserter -7,73
+e fe3/h/ca storage-chest -9,76
+e fe3/h/cb storage-chest -5,76
+e fe3/h/d inserter -8,74 E
+e fe3/h/e inserter -6,74 W
+e fe3/h/oa inserter -9,75
+e fe3/h/ob inserter -5,75
+e fe3/h/t transport-belt -7,74 S
+e fuel/c1 storage-chest 49,49
+e fuel/c2 storage-chest 51,48
+e fuel/d1 burner-mining-drill 48,47 S fuel=coal resource=coal
+e fuel/d2 burner-mining-drill 52,50 fuel=coal resource=coal
+e fuel/h1 inserter 50,49 W
+e fuel/h2 inserter 50,48 E
+e gear/h/box passive-provider-chest 19,0 S
+e gear/h/in fast-inserter 24,0 E filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e gear/h/out inserter 20,0 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e gear/m/m/m assembling-machine-1 22,0 S recipe=iron-gear-wheel
+e hub2/h/req requester-chest 0,21 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":8,"index":5,"name":"transport-belt","quality":"normal"}],"index":1}]}'
+e hub/h/req requester-chest 25,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":30,"index":3,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"stone","quality":"normal"}],"index":1}]}'
+e kiln/h/box passive-provider-chest 25,-6 W
+e kiln/h/in fast-inserter 25,-1 S filters='[{"comparator":"=","index":1,"name":"stone","quality":"normal"}]' use_filters=true
+e kiln/h/out inserter 25,-5 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"stone-furnace","type":"item"}}'
+e kiln/m/m/m assembling-machine-1 25,-3 W recipe=stone-furnace
+e lab/hand inserter -11,13 W
+e lab/m lab -9,13
+e maker/h/box passive-provider-chest 0,27 E
+e maker/h/in fast-inserter 0,22 filters='[{"comparator":"=","index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","index":3,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e maker/h/out inserter 0,26 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e maker/m/m/m assembling-machine-1 0,24 E recipe=assembling-machine-1
+e packs/h/req requester-chest -12,13 request_filters='{"sections":[{"filters":[{"comparator":"=","count":6,"index":1,"name":"automation-science-pack","quality":"normal"}],"index":1}]}'
+e plant/c/3 heat-pipe -14,-11
+e plant/c/4 heat-pipe -14,-10
+e plant/c/5 heat-pipe -14,-9
+e plant/c/6 heat-pipe -13,-9
+e plant/c/7 heat-pipe -12,-9
+e plant/c/8 heat-pipe -11,-9
+e plant/c/9 heat-pipe -10,-11
+e plant/c/10 heat-pipe -10,-10
+e plant/c/11 heat-pipe -10,-9
+e plant/c/12 pipe -12,-8
+e plant/c/feed inserter -15,-14 W circuit_condition='{"comparator":"<","constant":650,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true
+e plant/c/req requester-chest -16,-14 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"uranium-fuel-cell","quality":"normal"}],"index":1}]}'
+e plant/e1/m/m steam-turbine -10,-4 S
+e plant/e2/m/m steam-turbine -10,1 S
+e plant/east/m/m heat-exchanger -10,-8 S
+e plant/reactor/m/m nuclear-reactor -12,-14 fuel=uranium-fuel-cell read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
+e plant/w1/m/m steam-turbine -14,-4 S
+e plant/w2/m/m steam-turbine -14,1 S
+e plant/west/m/m heat-exchanger -14,-8 S
+e pump/m/m offshore-pump -33,-33
+e ~water/p0 pipe -8,-8 W net=water
+e ~water/p1 pipe -8,-9 W net=water
+e ~water/p2 pipe -8,-10 W net=water
+e ~water/p3 pipe -8,-11 W net=water
+e ~water/p4 pipe -8,-12 W net=water
+e ~water/p5 pipe -8,-13 W net=water
+e ~water/p6 pipe -8,-14 W net=water
+e ~water/p7 pipe -8,-15 W net=water
+e ~water/p8 pipe -8,-16 W net=water
+e ~water/p9 pipe -8,-17 W net=water
+e ~water/p10 pipe -8,-18 W net=water
+e ~water/p11 pipe -8,-19 W net=water
+e ~water/p12 pipe -8,-20 W net=water
+e ~water/p13 pipe -8,-21 W net=water
+e ~water/p14 pipe -8,-22 W net=water
+e ~water/p15 pipe -8,-23 W net=water
+e ~water/p16 pipe -8,-24 W net=water
+e ~water/p17 pipe -8,-25 W net=water
+e ~water/p18 pipe -8,-26 W net=water
+e ~water/p19 pipe -8,-27 W net=water
+e ~water/p20 pipe -8,-28 W net=water
+e ~water/p21 pipe -8,-29 W net=water
+e ~water/p22 pipe -8,-30 W net=water
+e ~water/p23 pipe -8,-31 W net=water
+e ~water/p24 pipe -9,-31 W net=water
+e ~water/p25 pipe -10,-31 W net=water
+e ~water/p26 pipe -11,-31 W net=water
+e ~water/p27 pipe -12,-31 W net=water
+e ~water/p28 pipe -13,-31 W net=water
+e ~water/p29 pipe -14,-31 W net=water
+e ~water/p30 pipe -15,-31 W net=water
+e ~water/p31 pipe -16,-31 W net=water
+e ~water/p32 pipe -17,-31 W net=water
+e ~water/p33 pipe -18,-31 W net=water
+e ~water/p34 pipe -19,-31 W net=water
+e ~water/p35 pipe -20,-31 W net=water
+e ~water/p36 pipe -21,-31 W net=water
+e ~water/p37 pipe -22,-31 W net=water
+e ~water/p38 pipe -23,-31 W net=water
+e ~water/p39 pipe -24,-31 W net=water
+e ~water/p40 pipe -25,-31 W net=water
+e ~water/p41 pipe -26,-31 W net=water
+e ~water/p42 pipe -27,-31 W net=water
+e ~water/p43 pipe -28,-31 W net=water
+e ~water/p44 pipe -29,-31 W net=water
+e ~water/p45 pipe -30,-31 W net=water
+e ~water/p46 pipe -31,-31 W net=water
+e ~water/p47 pipe -32,-31 W net=water
+e ~water/p48 pipe -33,-31 W net=water
+e ~water/p49 pipe -33,-32 W net=water
