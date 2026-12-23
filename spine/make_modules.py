@@ -8,7 +8,11 @@ WANT = {  # rib: {recipe or machine: modules}
     "blues": {"processing-unit": [P] * 2},
     "purple": {"production-science-pack": [P] * 2},
     "yellow": {"low-density-structure": [P] * 2, "utility-science-pack": [P] * 2},
-    "oil": {"explosives": ["speed-module"] * 3},              # one plant for all the far ship's rockets
+    "oil": {"explosives": ["speed-module"] * 3, "plastic-bar": [P] * 3},      # one plant for all the far ship's rockets
+    "pipes": {"pumpjack": ["speed-module"] * 2},
+    "wells": {"pumpjack": ["speed-module"] * 2},              # a well sinks to a fifth of what it gave and stays there: at seventy hours crude was what held the rockets up
+    "red": {"advanced-circuit": [P] * 2},
+    "red2": {"advanced-circuit": [P] * 2},
     "gleba": {"yumako-processing": [P] * 4, "jellynut-processing": [P] * 4},      # fifty fruit give one seed back on the average: without them a field never grows
     "silo": {"rocket-silo": [P] * 4, "rocket-fuel": [P] * 2},
 }

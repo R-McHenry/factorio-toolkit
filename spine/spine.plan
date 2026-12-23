@@ -785,8 +785,13 @@ paste out/plant.fkp @0,0 ghosts
       paste out/mods_labs.fkp @0,0 ghosts
       when built lake and have beacon >= 18 and have speed-module >= 36
       paste out/beacons.fkp @0,0 ghosts
-      when have speed-module >= 6
+      when have speed-module >= 18
+      paste out/mods_wells.fkp @0,0 ghosts
+      paste out/mods_pipes.fkp @0,0 ghosts
+      when have speed-module >= 12 and have productivity-module >= 48
       paste out/mods_oil.fkp @0,0 ghosts
+      paste out/mods_red.fkp @0,0 ghosts
+      paste out/mods_red2.fkp @0,0 ghosts
       when have productivity-module >= 48      # they slow a machine and it draws more: when the lasting power stands
       paste out/mods_blues.fkp @0,0 ghosts
       paste out/mods_purple.fkp @0,0 ghosts
