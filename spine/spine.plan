@@ -251,7 +251,7 @@ paste out/plant.fkp @0,0 ghosts
       paste out/red2_in.fkp @0,0 ghosts
     ]
     [ # the fourth iron column on the far iron's last line, and the third line into the third column; then two more cells of green circuits
-      when built wide
+      when built pit and built col3
       decon 59,41,59,41
       decon 65,41,65,41
       decon 75,39,75,39
@@ -289,7 +289,7 @@ paste out/plant.fkp @0,0 ghosts
       paste out/spine_a5.fkp @0,0 ghosts      # iron, copper and green circuits; b5 has the lanes east of them
       paste out/spine_b5.fkp @0,0 ghosts
       blues: paste out/blues.fkp @0,0 ghosts
-      when built blues and built wide
+      when built blues and built pit and built col3      # the drills and their smelters first: seven hundred pieces that everything after them eats from
       paste out/spine_b6.fkp @0,0 ghosts
       west6: paste out/purple.fkp @0,0 ghosts
       east7: paste out/yellow.fkp @0,0 ghosts
@@ -315,7 +315,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
     ]
     [ # the second mall and the third
-      when built wide and robots construction >= 60             # the batteries for more robots first: forty of them on 1400 ghosts take hours over all of it
+      when built pit and built col3 and robots construction >= 60             # the batteries for more robots first: forty of them on 1400 ghosts take hours over all of it
       decon 30,14,30,15                     # the haul's two chests, the last of the starter: a port stands there again, the west's
       paste out/strip5.fkp @0,0 ghosts      # the poles down to it, or it stands dark till copper is in
       paste out/spine_a6.fkp @0,0 ghosts
@@ -1102,7 +1102,10 @@ on pad when built heavy and research rocket-silo and have concrete >= 1000 and h
   carry concrete 1000 in @49,280 --name requester-chest
   carry electric-engine-unit 200 in @80,275 --name requester-chest
 ]
-on fence when built road and built dig and have roboport >= 4 and have land-mine >= 300 do paste out/guard.fkp @0,0 ghosts      # the last side, round the lake
+on fence when built road and built dig and have roboport >= 4 and have land-mine >= 300 do [
+  at +15m                               # the ports have just seen the country: two of its chunks were not there yet, and a paste is refused whole
+  paste out/guard.fkp @0,0 ghosts      # the last side, round the lake
+]
 on later repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics advanced-material-processing-2 uranium-mining processing-unit nuclear-power low-density-structure physical-projectile-damage-3 weapon-shooting-speed-3 rocketry production-science-pack utility-science-pack logistic-robotics rocket-fuel physical-projectile-damage-4 weapon-shooting-speed-4
 # the silo after nuclear power, which waits for its first ore: a queue holds seven, and with the silo's thousand packs among them the reactors came an hour late. Meanwhile the lasers
 on skyward repeat 1m when alert no-research and research nuclear-power do research rocket-silo worker-robots-storage-1 laser-weapons-damage-2 stronger-explosives-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank
