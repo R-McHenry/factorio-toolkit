@@ -60,7 +60,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 """+circuit()
 
 
-WEST = ((-143,75,82),(-116,59,40),(-57,17,12))
+WEST = ((-143,75,35),(-116,59,18),(-57,17,12))
 
 
 def mill_stop(plan):
@@ -70,6 +70,18 @@ def mill_stop(plan):
   at +55s
   millCrew: game --file spider.lua state
   read -23,50,28,94
+  # Reload while the starter belt bench still has hundreds of spare belts.
+  game --file spider.lua go 14,4
+  when arrived kit-spider
+  at +4s
+  game --file kw_dock.lua shuttle
+  at +92s
+  toolCargo: game --file spider.lua state
+  game --file spider.lua go 13,32
+  when arrived kit-spider
+  at +24s
+  toolCrew: game --file spider.lua state
+  read -10,23,39,45
   game --file spider.lua go -69,4
   when arrived kit-spider
   at +64s
@@ -98,7 +110,11 @@ def mill_stop(plan):
     critical.extend([(-51,20),(-52,20),(-74,6),(-74,7),(-74,8)])
     assert len(critical)>100 and all(max(abs(x+69),abs(y-4))<=18 for x,y in critical)
     assert 'when done west and done copperInfill\n  northCopperRow:' in plan
-    print('Two mobile stops cover the mill, roboport gears, and both copper furnace orders.')
+    # Include both ends of the copper filter and the drill's entire local shop.
+    board=read_layout('kw_pitboards.fkp')
+    jobs=[(30,28),(31,28)]+[board.xy(e) for e in board.entities.values()]
+    assert all(max(abs(x-13),abs(y-32))<=20 for x,y in jobs)
+    print('Mobile stops cover the mill, port gears, drill circuits and both copper rows.')
 
 
 def pressline():
@@ -180,7 +196,7 @@ def quarry_stop(plan):
     assert plan.index('millCrew:')<plan.index('shelfCrew:')<plan.index('westCrew:')
     assert all(max(abs(x-68),abs(y+6))<=18 for x,y in (l.xy(e) for e in l.entities.values()))
     cuts=[(68,-18),(68,-5),(68,-4),(68,-1),(68,1),(68,3),(69,3),(70,3),
-          (70,2),(67,4),(64,6),(65,0),(76,7)]
+          (70,2),(67,4),(64,5),(65,0),(76,7)]
     interrupt(d,t,l,cuts)
     assert len(d.nets)==3
     print(len(l.entities),'quarry sites in reach. Stone, coal, and brick nets checked.')

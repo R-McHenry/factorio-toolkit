@@ -366,7 +366,7 @@ on ovenPickup repeat 15s when done stonePress and finished @70,0 >= 1 and ghosts
   wire @64,-8 small-electric-pole @61,-3 small-electric-pole copper
   wire @64,-14 small-electric-pole @64,-8 small-electric-pole copper
   wire @65,1 small-electric-pole @61,-3 small-electric-pole copper
-  wire @64,5 small-electric-pole @65,1 small-electric-pole copper
+  wire @64,6 small-electric-pole @65,1 small-electric-pole copper
   wire @69,4 small-electric-pole @65,1 small-electric-pole copper
   wire @73,4 small-electric-pole @69,4 small-electric-pole copper
   wire @77,4 small-electric-pole @73,4 small-electric-pole copper
@@ -697,10 +697,10 @@ on longPickup repeat 30s when time > 105m and time < 130m and done longBin and f
 on shareEast repeat 15s when time > 105m and time < 134m and finished @36,-27 >= 1 and have electronic-circuit < 30 do carry electronic-circuit 3 out @36,-27
 on shareWest repeat 15s when time > 105m and time < 134m and finished @28,-27 >= 1 and have electronic-circuit < 30 do carry electronic-circuit 3 out @28,-27
 # Collect the kiln outputs directly when there is no stock in the quarry bin.
-on bricksOne repeat 60s when time > 105m and time < 140m and finished @70,6 >= 1 and have stone-brick < 20 do carry stone-brick 18 out @70,6
-on bricksTwo repeat 60s when time > 105m and time < 140m and finished @72,6 >= 1 and have stone-brick < 20 do carry stone-brick 18 out @72,6
-on bricksThree repeat 60s when time > 105m and time < 140m and finished @74,6 >= 1 and have stone-brick < 20 do carry stone-brick 18 out @74,6
-on bricksFour repeat 60s when time > 105m and time < 140m and finished @76,6 >= 1 and have stone-brick < 20 do carry stone-brick 18 out @76,6
+on bricksOne repeat 60s when time >= 96m and time < 140m and finished @70,6 >= 1 and have stone-brick < 20 do carry stone-brick 18 out @70,6
+on bricksTwo repeat 60s when time >= 96m and time < 140m and finished @72,6 >= 1 and have stone-brick < 20 do carry stone-brick 18 out @72,6
+on bricksThree repeat 60s when time >= 96m and time < 140m and finished @74,6 >= 1 and have stone-brick < 20 do carry stone-brick 18 out @74,6
+on bricksFour repeat 60s when time >= 96m and time < 140m and finished @76,6 >= 1 and have stone-brick < 20 do carry stone-brick 18 out @76,6
 [
   at 105m05s
   carry iron-plate 90 out @3,72

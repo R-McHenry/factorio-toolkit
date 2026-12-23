@@ -2,7 +2,54 @@
 
 [Interactive factory atlas](Kilnway-atlas.html) · [Continuous plan](kilnway-open.plan) · [Working method](KILNWAY.md) · [Eastern survey](kw_prospect.json) · [Production tests](KILNWAY-LAB.md) · [Flight arithmetic](FOUNDRY-SCOUT.md)
 
-## Field tests of the mill, quarry and uranium tools
+## Bringing the construction shops online
+
+The [campaign](kilnway-open.plan) starts at `steady50_ninety`. Each run below replays its own plan. Counts of plates, buildings made, and science packs start at minute 90. Standing structures include the original factory.
+
+### The first ten minutes
+
+| At 1h40 | `kw_copperhead112` | `kw_toolrush100` | `kw_liftworks100` |
+|---|---:|---:|---:|
+| Standing structures | 3,926 | 3,888 | 3,904 |
+| Stone bricks made | 0 | 453 | 474 |
+| Iron plate | 3,976 | 4,565 | 4,671 |
+| Copper plate | 1,871 | 1,864 | 1,875 |
+| Belts | 810 | 946 | 1,088 |
+| Drills | 14 | 19 | 23 |
+| Ordinary inserters | 310 | 282 | 285 |
+| Advanced circuits | 169 | 114 | 124 |
+
+At 99m45s in `kw_liftworks100`, the entire quarry (105/105), iron mill (54/54), roboport workshop (20/20) and drill circuit shop (13/13) stood. All 22 nets across those four modules passed. The brick bin reached its 160 target by 98m. FK accepted 2,656 new sites and confirmed 1,201 by 100m. The field record has no paste or wire findings.
+
+The mobile crew reached 16 builders. On the refill trip at 94m54s it requested 170 belts and left with two. Vehicle logistics was still locked. At 99m45s the chests at (17,62) and (20,64) held 410 and 145 belts respectively. The network reported 550 belts at 100m. The western copper yard had 88 of 142 sites in place and needed 41 belts, ten hands and three poles. The drill press was running with 11 green circuits in its input. The roboport press held 87 steel, 90 gears and 39 of the first 45 advanced circuits. The missing belt at (36,47) interrupted the iron export to the magazine press.
+
+In `kw_toolrush100`, the spider spent five drills and 57 belts at the quarry. Its remaining 41 belts went to the southern mill. By 99m45s both mixed iron feeds, all five roboport press nets and all four nets in the drill circuit shop passed FK. The copper delivery outside the drill shop still had a gap at (31,28). The iron mill needed two long output arms. The quarry had 103 of 105 sites, with both undergrounds missing at (64,3) and (64,6). Brick production reached 453 and network stock stayed at zero.
+
+### Copper and roboports at 1h52
+
+| At 112m | `kw_pressure125` | `kw_copperhead112` |
+|---|---:|---:|
+| Standing structures | 5,075 | 5,238 |
+| Roboports standing / made | 9 / 3 | 9 / 5 |
+| Iron plate | 8,803 | 9,297 |
+| Copper plate | 3,286 | 3,984 |
+| Belts made / awaiting placement | 1,644 / 1,775 | 1,392 / 1,086 |
+| Drills | 16 | 26 |
+| Advanced circuits | 287 | 383 |
+| Red / green / blue packs | 137 / 89 / 72 | 195 / 77 / 46 |
+
+The [copper yard](kw_copperyard.fk) joins the first five furnaces, nine more along the north side, a plate line to the circuit shops, and two drill connections. The supplied [lab](kw_copperyard.py) collected 169 northbound and 95 southbound plates in minute four. All fourteen furnaces produced. The field survey at 111m55s had 120 of the yard’s 142 sites standing. The [roboport shop](kw_portworks.fk) had all 20 sites and its steel, gears, iron, advanced circuit and output nets passed.
+
+### Editing the branches
+
+Use `python -B kw_netwatch.py RUN toolfeed pitboards portworks copperyard stoneworks returnlift pressline armshop walllift wallfeed` to check the latest survey that covers each module. A complete result checks connections with missing pieces removed. Use the interval records for actual production and deliveries.
+
+* [Drill shop](kw_toolfeed.fk) imports the [circuit pair](kw_pitboards.fk). FK checks both the filtered copper export and the iron crossing. [The test](kw_pitboards.py) cuts ten connections and tests all three pairs of wire inserters.
+* [Belt shop](kw_beltshop.fk) checks the original paired machines, a second set of hands and the drill takeoff as one factory. The [design test](kw_beltshop.py) asks for 90 belts/min and two outlets of 18 iron plates/min.
+* [Brick return](kw_returnlift.fk) gives FK a pole, the crossing coal belt, and two belt cells for pickup and delivery. [The build](kw_pitstart.py) routes the transfer, incorporates it in the 84-site quarry order, then checks the changed cells against the starter layout. The [combined quarry](kw_stoneworks.fk) covers 105 sites across six orders.
+* The [wall line](kw_wallfeed.fk) uses [the same module turned west](kw_walllift.fk). The northbound coal belt stays in place. With supplied inputs, the basic military shop had 98 packs at minute 18 and 100 at minute 21. With the upgraded pair it had 98 at minute 14 and 100 at minute 18. The field replay ended before the wall order. Run `python -B kw_pitstart.py --build` and `python -B kw_wallfeed.py --build --lab` after changing the crossing. Run `python -B kw_nets_test.py` for the shared route checks.
+
+## Earlier field tests of the mill, quarry and uranium tools
 
 Each preview starts from `steady50_ninety`. [The plan](kilnway-open.plan) continues to 240 minutes. The shorter records below capture different revisions.
 
@@ -22,11 +69,11 @@ In `kw_pressure125`, FK accepted 5,854 of 5,854 new sites and confirmed 3,654 by
 
 ### What the spider can finish
 
-The [mill wrapper](kw_pressline.fk) checks ten nets across the existing mixed ore belt and the lower smelters. At 124m50s in `kw_pressure125`, belts at (1,76), (4,63), (5,63) and (7,63) were still ghosts. All six lower furnaces had coal and lacked ore at 111m55s. The plan now retains the five original belts at y = 63. The spider stops at (9,76) for 55 seconds on its way to the western mine.
+The [mill wrapper](kw_pressline.fk) checks ten nets across the existing mixed ore belt and the lower smelters. At 124m50s in `kw_pressure125`, belts at (1,76), (4,63), (5,63) and (7,63) were still ghosts. All six lower furnaces had coal and lacked ore at 111m55s. The plan retained the five original belts at y = 63. The first mill test stopped at (9,76). The current route serves the mill and roboport press from (−3,68).
 
 In `kw_fullfeed96`, all four problem sites stood by 93m43s. At 95m55s the upper ore and coal nets passed and the mill had 45 of 54 pieces. The lower row still needed four belts, three furnaces and two long arms. The six-minute preview reached 3,370 structures and accepted all 2,318 new sites. The factory made 2,424 iron plates, 384 belts, 200 ordinary inserters, 31 long arms and 90 advanced circuits during those minutes. The plan ends rapid arm pickups at minute 96. Only 16 of 287 attempts found anything to collect in the first 28 minutes of the longer record.
 
-The [quarry wrapper](kw_stoneworks.fk) checks the stone, coal and brick paths across six build orders. At 124m50s in the longer record, 88 of 105 sites stood. Eleven belts, two underground belts, three drills and a chest were missing. Four kilns had fuel and no stone. Both loaded eastbound trips now stop at (68,−6) before heading to the distant iron mine. [The route check](kw_outrider.py) verifies that all 105 sites are in range with three tiles of parking tolerance. This stop was added after the previews. Check the stone delivery at (68,3), first fired bricks and the return to (66,0) on the next field survey.
+The [quarry wrapper](kw_stoneworks.fk) checks the stone, coal and brick paths across six build orders. At 124m50s in the longer record, 88 of 105 sites stood. Eleven belts, two underground belts, three drills and a chest were missing. Four kilns had fuel and no stone. The first trip serves (68,−6) with the starter stock of five drills. Later trips revisit the quarry before heading to eastern iron. [The route check](kw_outrider.py) verifies that all 105 sites are in range with three tiles of parking tolerance. The 1h40 survey above confirms the return to (66,0).
 
 ### Six centrifuges before the large mall
 

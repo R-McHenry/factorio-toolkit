@@ -15,7 +15,7 @@ import re
 from fk.api import asks, elaborate, force, judge, standing_layout
 from kw_census import events
 
-DEFAULT=('toolfeed','copperyard','portworks','stoneworks','pressline','armshop','doublehand','firstshift_iron','foundryarms_iron','sprint_north','twintap_run',
+DEFAULT=('returnlift','toolfeed','copperyard','portworks','stoneworks','pressline','armshop','doublehand','firstshift_iron','foundryarms_iron','sprint_north','twintap_run',
          'mineunlock_direct','mineunlock_arms','mineunlock_supply',
          'pit_south','pit_north','scholar_steel','researchdrive','motorsupply',
          'blueboost','armfeed','amspur','westtunnel')
@@ -23,7 +23,10 @@ DEFAULT=('toolfeed','copperyard','portworks','stoneworks','pressline','armshop',
 
 @lru_cache(None)
 def source(stem):
-    if stem=='die':
+    if stem in ('returnlift','walllift'):
+        from kw_pitstart import routed
+        design,table,layout=routed(stem)
+    elif stem=='die':
         # The temporary blank press and its later recipe occupy the same site.
         # Judge the routed design including the borrowed iron belt.
         from kw_die import routed

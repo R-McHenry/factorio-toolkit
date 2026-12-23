@@ -100,6 +100,25 @@ def test():
     ):
         interrupt(*compiled(stem),cuts)
     print('All 29 construction and science feeds reject interrupted routes.')
+    # Cross-order shops also verify their physical match to the stamps that
+    # the plan issues independently. The return lift uses the router.
+    from kw_beltshop import test as beltshop
+    from kw_copperyard import verify as copperyard
+    from kw_pitboards import toolfeed
+    from kw_pitstart import routed
+    from fk.api import read_layout
+    beltshop()
+    copperyard()
+    toolfeed(read_layout('kw_pitboards.fkp'))
+    for stem in ('returnlift','walllift'):
+        d,t,l=routed(stem)
+        assert judge(d,l,t).of('lift/bricks').got>=0.6
+    from kw_wallfeed import lift_source
+    from pathlib import Path
+    assert Path('kw_wallfeed_lift.ent').read_text()==lift_source()
+    interrupt(*compiled('wallfeed'),[(65,9),(66,9),(63,12),(61,12),(45,12)])
+    interrupt(*compiled('quarry_line'),[(64,5),(64,4),(68,1),(65,0),(76,7)])
+    print('FK routed the same crossing north to storage and west to the wall press.')
 
 
 if __name__=='__main__':
