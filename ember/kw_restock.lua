@@ -6,15 +6,17 @@ local args=ARGS.words
 local recipe,item,limit=args[1],args[2],tonumber(args[3])
 -- @lab uses the lab input inventory, retaining its per-pack slot filters.
 local lab=recipe=="@lab"
-local id=lab and defines.inventory.lab_input or defines.inventory.crafter_input or defines.inventory.assembling_machine_input
-assert(#args>=4 and (lab or prototypes.recipe[recipe]) and prototypes.item[item])
+-- @boiler requests fuel in the installed burner, with no recipe change.
+local boiler=recipe=="@boiler"
+local id=boiler and defines.inventory.fuel or lab and defines.inventory.lab_input or defines.inventory.crafter_input or defines.inventory.assembling_machine_input
+assert(#args>=4 and (boiler or lab or prototypes.recipe[recipe]) and prototypes.item[item])
 assert(limit>=1 and limit<=prototypes.item[item].stack_size and limit%1==0)
 local function fill(key)
   local x,y=key:match("^(-?%d+),(-?%d+)$")
   assert(x and y,key)
   local e
-  for _,a in pairs(s.find_entities_filtered{force=f,position={tonumber(x)+0.5,tonumber(y)+0.5},type=lab and "lab" or "assembling-machine"}) do
-    if lab then e=a break end
+  for _,a in pairs(s.find_entities_filtered{force=f,position={tonumber(x)+0.5,tonumber(y)+0.5},type=boiler and "boiler" or lab and "lab" or "assembling-machine"}) do
+    if lab or boiler then e=a break end
     local r=a.get_recipe()
     if r and r.name==recipe then e=a break end
   end

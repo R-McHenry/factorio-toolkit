@@ -5,6 +5,8 @@ local mode=ARGS and ARGS.words and ARGS.words[1]
 local south=mode=="south"
 local y0,y1=south and -26 or -77,south and 45 or -9
 local x0,x1=237,315
+if mode=="coalend" then x0,x1,y0,y1=-187,-141,46,125 end
+if mode=="westcoal" then x0,x1,y0,y1=-150,22,68,140 end
 if mode=="core" then x0,x1,y0,y1=-83,82,-53,70 end
 if mode=="pit" then x0,x1,y0,y1=481,568,-171,-114 end
 if mode=="mill" then x0,x1,y0,y1=267,457,-121,-37 end

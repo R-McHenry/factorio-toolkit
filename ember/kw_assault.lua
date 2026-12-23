@@ -20,6 +20,14 @@ local zones={
   {"cliff",{{444,-115},{470,-80}}},
   {"shore",{{465,-63},{502,-21}}},
 }
+-- Dedicated follow-through after the western relay transmits. The first
+-- wave left a spawning structure and a worm outside the previous cell.
+if mode=='finishwest' then
+  zones={{"western-tip",{{-397,114},{-341,175}}}}
+end
+if mode=='line' then
+  zones={{"west-line",{{-395,-11},{-326,161}}}}
+end
 local out={at=game.tick,volley=0}
 local function finish() rcon.print(helpers.table_to_json(out)) end
 local function key(p) return math.floor(p.x)*4096+math.floor(p.y) end
@@ -29,7 +37,7 @@ local targets
 for _,z in ipairs(zones) do
   -- During cleanup a worm can keep replacement ghosts pending indefinitely.
   -- The slower sweep cadence reserves a new wave for the next live target.
-  if mode~="sweep" and s.count_entities_filtered{area=z[2],ghost_name="land-mine",force=f,limit=11}>10 then
+  if mode~="sweep" and mode~="finishwest" and mode~="line" and s.count_entities_filtered{area=z[2],ghost_name="land-mine",force=f,limit=11}>10 then
     out.engaged=z[1]
     return finish()
   end

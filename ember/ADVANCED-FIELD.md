@@ -1,6 +1,8 @@
 # Kilnway in Nauvis orbit
 
-Continue from `kilnway_triplet525a` at 8h44m55s. Open [the ground and orbital surveys](Kilnway-deck.html) or [the first launch survey](Kilnway-launch.html) to inspect the factory and its minefields. Select a district, show construction reach and move the pointer over a tile for coordinates. The survey covers x −380 to 590 and y −311 to 275. The launch map shows 5,029 mines. The later map shows 5,702. The game counts the whole surface, including the outermost placements.
+For the latest save and the armed platform, see [the space science field report](ORBITAL-FIELD.md).
+
+The first collector run ends at `kilnway_triplet525a` at 8h44m55s. Open [the ground and orbital surveys](Kilnway-deck.html) or [the first launch survey](Kilnway-launch.html) to inspect the factory and its minefields. Select a district, show construction reach and move the pointer over a tile for coordinates. The survey covers x −380 to 590 and y −311 to 275. The launch map shows 5,029 mines. The later map shows 5,702. The game counts the whole surface, including the outermost placements.
 
 Continue in the private `ember-parallel` game. Each row names the field record. Replace the leading `kw_` with `kilnway_` for its save. The save is written five seconds before the end of each recorded interval. Counts use the last sample in each record. Fixed structures exclude live mines, mobile robots and unbuilt requests.
 
@@ -20,7 +22,7 @@ Continue in the private `ember-parallel` game. Each row names the field record. 
 | kw_oilguard522c | [Oil defenses and collector orders](four-oilguard.plan) | 26,338 | 5,859 | No losses except mines. Three collector orders in orbit, with a rocket ready on Nauvis. |
 | kw_triplet525a | [Collector delivery](four-triplet.plan) | 26,336 | 5,853 | The rocket delivered all three collectors. Space science unlocked and the orbital science line was ordered. |
 
-## Latest field report
+## Collector delivery
 
 Between the lake save and the final sample, the factory killed 1,985 biters and spitters. It lost 402 mines and one small power pole. The pole was replaced within a minute. The network has 1,201 spare mines. Worker robot cargo size 2 reached 63%.
 
@@ -28,7 +30,7 @@ The final sample at 8h45 shows 583 construction robots, 162 logistics robots and
 
 The [three-collector request](kw_triplet.lua) dispatched the ready rocket after the automatic construction queue had stalled. At 8h43m15s the hub reported three installed collectors, zero pending and the manual order cleared. All three collectors left ground stock. This triggered space science. The hub finished with ten ice and 40 carbon. The 111.6-tonne platform remains in Nauvis orbit.
 
-**Next flight.** Complete the pending science line with 82 belts, 12 inserters, eight long inserters and four tier 2 assemblers. Its initial order required 152 foundation tiles with 47 in the hub. The ground network had 64 more in stock at the end of the play. Keep supplying steel to the foundation presses. The landing pad already requests 600 white packs. Check actual carbon, ice and iron on each trip. The filter helper reported zero configured collectors despite all three machines operating. There are no white packs yet. Propulsion and armed transit to Vulcanus still need to be built and tested.
+[The next leg](ORBITAL-FIELD.md) filled the gaps in the orbital deck, reset the blocked oxide collector, sent white packs to the labs and armed Kilnway.
 
 ## What changed at the oil field
 

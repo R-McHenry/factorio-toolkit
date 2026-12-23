@@ -80,17 +80,27 @@ elseif cmd == "stores" then
   end
   if not section then return report{error="no spare request section"} end
   local function request(k,n,amount)
+    -- A 100-magazine minimum blocked every shipment on a 50-magazine rocket.
+    local capacity=math.floor(1000000/prototypes.item[n].weight)
     section.set_slot(k,{value={type="item",name=n,quality="normal",comparator="="},
-                       min=amount,minimum_delivery_count=math.min(100,amount),import_from="nauvis"})
+                       min=amount,minimum_delivery_count=math.min(100,capacity,amount),import_from="nauvis"})
   end
   request(1,"piercing-rounds-magazine",700)
   request(2,"repair-pack",10)
   return report{slots=section.filters_count,rounds=count("piercing-rounds-magazine"),repairs=count("repair-pack")}
-elseif cmd == "depart" then
+elseif cmd == "depart" or cmd == "roundtrip" or cmd == "loaded" then
+  -- A single return journey. A home station in the schedule latches
+  -- the command off, even if further polls find a fully loaded ship.
+  local round=cmd~="depart"
   local at=ship.space_location and ship.space_location.name
   local schedule=ship.schedule
-  if at~="nauvis" or schedule and schedule.records and schedule.records[1]
-      and schedule.records[1].station=="vulcanus" then
+  local target=schedule and schedule.records and schedule.records[1] and schedule.records[1].station
+  if round and at=="vulcanus" and target=="vulcanus" then
+    ship.schedule={current=1,records={{station="nauvis"}}}
+    ship.paused=false
+    return report{homebound=true,at=at,ammo=count("piercing-rounds-magazine")}
+  end
+  if at~="nauvis" or target=="vulcanus" or (round and target=="nauvis") then
     return report{at=at,speed=ship.speed,underway=true}
   end
   local thruster=entities("thruster")[1]
@@ -110,7 +120,7 @@ elseif cmd == "depart" then
     oxygen=oxygen+tank.get_fluid_count("thruster-oxidizer")
   end
   local ready=f.technologies["planet-discovery-vulcanus"].researched
-      and armed>=12 and count("piercing-rounds-magazine")>=500 and count("repair-pack")>=5
+      and armed>=12 and count("piercing-rounds-magazine")>=(cmd=="loaded" and 1220 or round and 1170 or 500) and count("repair-pack")>=5
       and reserve>=16000 and oxygen>=16000 and fuel>=100 and oxidizer>=100 and #entities("asteroid-collector")>=3
       and #entities("solar-panel")>=31
   if ready then

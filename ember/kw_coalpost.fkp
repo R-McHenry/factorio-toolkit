@@ -1,0 +1,6 @@
+fkp 3 kw_coalpost
+inst coal literal origin 0,0 rot 0
+w 0 copper coal/1 coal/2
+e coal/1 small-electric-pole -142,95
+e coal/2 small-electric-pole -142,98
+e coal/3 roboport -145,98

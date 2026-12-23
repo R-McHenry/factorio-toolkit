@@ -1,0 +1,79 @@
+from kilnway_chests641a
+# Maintain the guard while the main deck is converted from science to propulsion.
+[
+  game --file kw_whitefloor.lua scan
+  game --file kw_threat.lua
+  game --file kw_armament.lua
+  # Clear pad space and return accumulated smelting surplus before recovery.
+  carry metallic-asteroid-chunk 14 out @312,92
+  carry carbonic-asteroid-chunk 8 out @312,92
+  carry oxide-asteroid-chunk 6 out @312,92
+  carry carbon 170 out @312,92
+  game --file kw_ballast.lua order
+  at 642m
+  game --file kw_ballast.lua scan
+  when research planet-discovery-vulcanus and research logistic-system
+  game --file kw_whitefloor.lua scan
+  # The two ore pickups fed smelters for white science. The engines now
+  # take the raw ore for oxidizer and the gun belts carry piercing rounds.
+  oreLeftOff: decon -5,-2,-5,-2 on platform-1
+  oreRightOff: decon 4,-2,4,-2 on platform-1
+  stripDeck: decon -6,4,4,23 on platform-1
+  stripReturn: decon -6,2,-5,3 on platform-1
+  when built stripDeck and built stripReturn and built oreLeftOff and built oreRightOff
+  propulsion: paste kw_cargo_drive.fkp @0,0 ghosts strict on platform-1
+  when built propulsion
+  game --file kw_engines.lua finish
+  game --file kw_cargo.lua depart
+  game --file kw_armament.lua
+]
+[
+  when research logistic-system
+  chests: paste sb_mid_logistic_system.fkp @0,0 ghosts
+  when built chests
+  game --file kw_restock.lua requester-chest steel-chest 15 322,152
+  game --file kw_restock.lua requester-chest advanced-circuit 15 322,152
+  game --file kw_restock.lua requester-chest electronic-circuit 45 322,152
+  game --file kw_restock.lua buffer-chest steel-chest 4 334,152
+  game --file kw_restock.lua buffer-chest advanced-circuit 4 334,152
+  game --file kw_restock.lua active-provider-chest advanced-circuit 4 328,152
+]
+on manifest repeat 65s when done propulsion and time < 656m40s do game --file kw_engines.lua order
+on stores repeat 88s when built propulsion and time < 656m40s do game --file kw_loadout.lua
+on watch repeat 105s when have land-mine >= 75 do (
+  game --file kw_ridge_contact.lua oil
+  game --file kw_ridge_contact.lua skirt
+  game --file kw_ridge_contact.lua steam
+  game --file kw_ridge_contact.lua pit
+  game --file kw_assault.lua sweep
+)
+on launchChip repeat 118s when have processing-unit >= 22 do carry processing-unit 20 in @297,76
+on launchComposite repeat 127s when have low-density-structure >= 40 do carry low-density-structure 40 in @297,76
+on plant repeat 125s when time < 656m50s do (
+  game --file kw_foundry.lua
+  game --file kw_restock.lua steel-chest steel-plate 95 304,152
+  game --file kw_restock.lua processing-unit advanced-circuit 12 270,14 270,17 270,20 270,23 270,26 270,29
+  game --file kw_restock.lua processing-unit electronic-circuit 75 270,57 270,60 270,63 270,71 270,75 270,79
+  game --file kw_restock.lua copper-cable copper-plate 70 241,28 251,-11 251,-14 258,-11 258,-14
+)
+# The schedule is issued only after the live ammo, solar, fuel and oxidizer checks.
+on ready repeat 90s when built propulsion do game --file kw_cargo.lua depart
+[
+  at 646m
+  game --file kw_ballast.lua scan
+  game --file kw_armament.lua
+  game --file kw_flightboard.lua scan
+  at 651m
+  game --file kw_threat.lua
+  game --file kw_armament.lua
+  at 656m55s
+  game --file kw_armament.lua
+  game --file kw_flightboard.lua scan
+  game --file kw_ballast.lua scan
+  game --file kw_threat.lua
+  game --file platform.lua state name=Kilnway
+  read -18,-14,18,28 on platform-1
+  read -380,-311,590,275
+  save kilnway_refit657a
+]
+end 657m
