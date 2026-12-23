@@ -185,3 +185,8 @@
   Give the second product an end of its own that works from the first minute, not one that comes with the next stage.
 - A cold start is a chain with one missing link, and the link is often a handful of something that travels easily: fifty pieces of ice are a gigajoule of steam.
 - A scratch copy swapped into the folder for a test is a trap when anything else reads the folder meanwhile. Test on a copy elsewhere.
+- Tell the compiler what the hands can really do. Every rib was compiled for a force that had researched everything, whose hand swings with four; mine swung with one, so a red
+  circuit row that read "complete" got 40 % of its cable, and everything dear waited on it for hours: chests, modules, blue circuits. The research a design is judged by is a line
+  in the plan as well. Two cheap technologies that double every hand in the base are the best 450 packs there are. `lab/hands.py` counts hands against machines at a given swing.
+- "Starved" and "backed up" can stand three cells apart. Copper was short in the red rib and jammed at the mine: look at the machine between a full belt and an empty one, not at the mine.
+- A fighter stands off at its own reach, not at the enemy's door, and goes only when its ammunition has landed. Order the rounds with the trip before the fight.

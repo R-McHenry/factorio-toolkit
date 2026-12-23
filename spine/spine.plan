@@ -498,6 +498,8 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua trash yumako jellynut spoilage iron-ore copper-ore stone
       game --file spider.lua go -76,-284
       at +2m
+      when built heat1g                      # the rockets come on the same trip as the heat
+      at +10m                                # and it is warm by then
       # the nests between the works and the yumako field, before anything is built there. A rocket flies 36 cells and what comes out reaches 25 at most:
       # it stands 33 off each and lets them come. With thirty rockets, 17 cells from one, it died
       game --file lua/launchers.lua rocket 75
@@ -513,14 +515,11 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua go -130,-380 -100,-338 -100,-300 -76,-284
       # the works first, down to the choppers, and only then what bears: fruit rots in an hour, and the towers pick the wild trees on their plots, some
       # eight hundred fruit, the moment they have power. Those give the first seeds
-      when built heat1g
-      at +10m                                # warm
       game --file out/gleba_fill.lua clear
       at +4m
       game --file out/gleba_fill.lua
       at +2m
       works1g: paste out/gleba.fkp @0,0 ghosts on gleba
-      mods1g: paste out/mods_gleba.fkp @0,0 ghosts on gleba
       game --file out/cargo_gleba.lua pad=-84,-278 trip=3
       game --file out/cargo_gleba.lua hub=martin trip=3
       # both fields on their own soil: ports and poles, then ground under the belts, then the belts
@@ -533,6 +532,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/gleba_jelly_fill.lua
       game --file out/gleba_yumako_fill.lua
       when built works1g
+      mods1g: paste out/mods_gleba.fkp @0,0 ghosts on gleba
       carry spoilage 100 in @-57,-285 --name assembling-machine-2 on gleba      # by hand once: the chest that feeds it comes with the chambers
       at +6m
       jelly1g: paste out/gleba_jelly.fkp @0,0 ghosts on gleba
