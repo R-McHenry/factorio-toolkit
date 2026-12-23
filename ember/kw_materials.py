@@ -200,7 +200,7 @@ def bill(ridge=False):
             'Supply branches': 'kw_reserve kw_coalspur kw_stocktap kw_stocktap kw_pitfuel kw_localsteel kw_greenpair kw_redtap kw_reclaim',
             'Explosives and land mines': 'kw_blast kw_blastfinish',
             'North and east relays': 'kw_sortie_point kw_sortie_tip kw_sortie_watch kw_sortie_height',
-            'Uranium and cells': 'kw_ridgeway kw_leach_mine kw_leach_line kw_isotopes kw_leach_cells',
+            'Uranium and cells': 'kw_ridgeway kw_leach_mine kw_leach_line kw_fuelbank kw_fuelout',
             'Four attacks': 'kw_sortie_near kw_sortie_scout kw_wave_far kw_sortie_east',
         })
     for title,stems in groups.items():

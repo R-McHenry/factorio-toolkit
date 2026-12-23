@@ -2656,10 +2656,12 @@ on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and
 ]
 [
   when done eastClaim and research uranium-processing
-  isotopes: paste kw_isotopes.fkp @0,0 ghosts strict
+  # Both products go into the bank's steel chest. The bank can run
+  # throughout nuclear research and the later outlet draws from the chest.
+  isotopes: paste kw_fuelbank.fkp @0,0 ghosts strict
   wire @420,65 small-electric-pole @422,64 small-electric-pole copper
   when research nuclear-power
-  cellshop: paste kw_leach_cells.fkp @0,0 ghosts strict
+  cellshop: paste kw_fuelout.fkp @0,0 ghosts strict
   wire @442,60 small-electric-pole @445,58 small-electric-pole copper
   when built cellshop
   carry iron-plate 100 in @443,56

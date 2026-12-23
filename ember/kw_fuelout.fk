@@ -1,0 +1,13 @@
+module FuelOutlet box (-1,0) (2,5) {
+  finish = Literal<file="kw_fuelout.ent"> @(0,0)
+  port takeRare: in uranium-235 @cells (0,5)
+  port takeCommon: in uranium-238 @cells (0,5)
+  port blendRare: in uranium-235 @cells (0,3)
+  port blendCommon: in uranium-238 @cells (0,3)
+  port fuel: out uranium-fuel-cell @cells (0,3)
+  port pickup: out uranium-fuel-cell @cells (0,0)
+  net rare: takeRare rate=0.03/s -> blendRare rate=0.03/s
+  net common: takeCommon rate=0.57/s -> blendCommon rate=0.57/s
+  net cells: fuel rate=0.3/s -> pickup rate=0.3/s
+}
+cells = FuelOutlet @(443,53)
