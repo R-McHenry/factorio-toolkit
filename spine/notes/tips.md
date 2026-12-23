@@ -324,3 +324,5 @@
 - Moving one study to the front moves another back, and something stands behind that one too. A ship lay ready but for one inserter that only a machine makes that is fed by chests that wait for a study I had put off.
   The better answer was a plain inserter: ask first whether the rare part is needed.
 - Two orders for the same cell cancel each other (floor under floor: the robots build neither), and a hand on a mixed belt without a filter takes what jams its machine.
+- A word that takes no place takes the wrong one some day. "Drop" goes to whatever the ship hangs over; for two runs the ship had always been gone by then, and when its load was late the spider came down at home
+  again, packed up in its pod. A timed word that is only safe because something else was quick needs that something as its condition.
