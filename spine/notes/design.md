@@ -10,7 +10,8 @@ pasted in, and every district is compiled around the ones before it. All cells a
   near ore through a splitter at the column's head (`joins.fk`), the last feeds Fe4 (`fe4.fk`) alone. Rows 31 and 32 stay free: what crosses to the columns
   comes up there and goes down again. The four rows of drills are not worth the same, so the
   four belts pass a balancer at x 160.
-- The far copper field (`copper2.fk`, 520..560, -168..-121, sixty-eight drills) comes from the north over the iron's four rows, a belt to each copper column. The near field
+- The far copper field (`copper2.fk`, 520..560, -168..-121, sixty-eight drills) comes from the north over the iron's four rows. Its four rows of drills pass a balancer at x 500 and go on as
+  three belts, one to each copper column, for the northern row gives out at thirty hours. Its big poles follow the ports, not the belts. The near field
   feeds one column and gives out at some twelve hours; this one holds three million.
 - The far coal (`coal2.fk`, 380..410, -156..-142) lies on the far copper's way, under its ports: two rows of drills, a belt along the copper's lines, into the
   bus's coal by a splitter at (137, 46). Four point eight million; the patch at home, a third of a million, is then the smelters' own.
@@ -139,9 +140,9 @@ each said again till it takes), which stop when a planet's radar (`marks.fk`) st
 **Defence.** The spider clears every nest near enough to matter, trunk full, home between two sides, then goes round once an hour while it is on
 Nauvis, or till the ship to Vulcanus is loaded. The mines go up a side at a time, as ports reach it: `guard_west`, `guard_north`, `guard_east`, `guard_copper`, `guard_south`, `guard` (the lake).
 
-Inside the fence stand the pickets, gun turrets some twenty cells from every port (`make_pickets.py`, `pickets1`..`4` as the ports come), armed by
-`lua/arm.lua` and armed again once an hour if one has shot itself empty. Turrets and magazines come from two slots of the first mall that made labs and
-refineries before (`mall_arms`).
+Inside the fence stand the pickets, gun turrets some twenty cells from every port (`make_pickets.py`, `pickets0`..`4` as the ports come), armed by
+`lua/arm.lua` and armed again three times an hour if one has shot itself empty. The first seventeen, round the plant and the first patches, stand at an hour and a quarter, made by
+the armoury on the starter's red packs' hub (`armoury.fk`). Later turrets and magazines come from two slots of the first mall that made labs and refineries before (`mall_arms`).
 
 When the lasting power stands, the ring goes up seven cells inside the mines: 83 big poles, some three lasers against each, a stand every 26 cells (`make_lasers.py`, `lasers.fkp`), all one grid.
 Lasers eat no magazines, so nothing has to be carried to them, and the spider may leave. It goes its rounds while no lightning rod stands on Nauvis; the plan sets one beside the silo (`mark0`)

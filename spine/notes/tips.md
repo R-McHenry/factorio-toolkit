@@ -249,3 +249,8 @@
 - One missing piece holds a whole `built`. Look at what a stage waits for as a list of single things (a provider chest, a pole line that another branch lays) and bring those first; the second mall stood
   three hours for a chest and one more in the dark for a pole.
 - Two files that share a tile must write it the same: the later paste turns it. The calcite line ended on the works' first tile and pointed it at a wall.
+- A run that came through a raid once has only shown that it can. The same plan with a few poles elsewhere met the first raid with no gun near the reactor, and the reactor took the plant with it.
+  The first guns cost ten red packs and four hundred iron: they belong to the starter, not to the mall that follows it.
+- Rows of drills on one patch are worth different amounts of ore, so a column that hangs on one row dies while the others stand full, and with it all that waits for both (no copper, no
+  structures, no rocket: the whole base stood still behind it). Rows go through a balancer before they part.
+- Big poles follow the ports, not the belts: the robots of the last port must reach the next pole.
