@@ -401,4 +401,6 @@ net p
 net t
 cover power
 cover stands
+e col/h/b/13 splitter 59,42 E
+e col/h/b/19 splitter 65,42 E
 e j3/s/1 splitter 75,39 S
