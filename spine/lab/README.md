@@ -21,3 +21,6 @@ goes into the run but what it taught. The first line of each file says what it d
 - `refused.py [RECORD]`: the lines of a play that failed or were refused; its log shows them like any other.
 - benches only: `ahead.py` (a save of the run, all that is still to come up to the silo built free, then the plan played on from there; `ahead.py go PLANET END` goes on with a planet's block), `landing.sh` (a planet's block from nothing), `block.py`, `splice.py`, `freight.py`, `dock.lua`, `stock.lua`, `restock.lua`, `levels.lua`, `albatross.sh`,
   `far.sh`, `edge.sh`
+- `back.py OLD NEW HOUR`: where a changed plan would go on from, and which words send it back. Before every change that goes to a standing run.
+- `walls.lua SURFACE`: every stand of lasers and guns in squares of forty, their ghosts, the empty and the dark ones, and the enemies beside them.
+- `unmade.py`: what the layouts want that no machine on Nauvis makes.
