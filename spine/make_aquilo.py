@@ -16,8 +16,8 @@ POWER = [(-22, -21), (-21, -21), (-20, -21), (-18, -23), (-18, -19)]
 APART = frozenset({(x + a, y + b) for x, y in POWER for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))} | {(-20, -25), (-20, -17), (-22, -23), (-22, -19)})
 ROOTS = [(-15, 7), (-13, 9)]
 works = [f"transport-belt {x},{y} {d}" for x, y, d in belt]
-works += [  # ice onto the belt and off it, fuel to the towers and into stock
-    "fast-inserter -29,-12 N", "fast-inserter -24,-12 S", "fast-inserter -22,-22 W", "fast-inserter -22,-20 W",
+works += [  # ice onto the belt and off it, fuel into stock, and what stock has over to the towers
+    "fast-inserter -29,-12 N", "fast-inserter -24,-12 S", "fast-inserter -22,-22 W" + under("solid-fuel", 60, ">"), "fast-inserter -22,-20 W" + under("solid-fuel", 60, ">"),      # the hearth first: a tower burns all it gets, however hot
     "inserter -26,-21 E" + under("solid-fuel", 200), "passive-provider-chest -27,-21",
     "requester-chest -23,-24 " + ask({"rocket-fuel": 20}), "requester-chest -23,-18 " + ask({"rocket-fuel": 20}),
     *[f"heat-pipe {x},{y} N" for x, y in POWER], *[f"requester-chest {x},{y} " + ask({"solid-fuel": 60, "rocket-fuel": 20}) for x, y in ((-18, 10), (-16, 12))],
@@ -252,7 +252,7 @@ def floor(name, lay, ice, sea):
 local s, n = game.surfaces.aquilo, 0
 for _, t in ipairs{{{", ".join(tiles)}}} do
   local at = s.get_tile(t[2], t[3])
-  if at.name ~= t[1] and not (t[1] == "ice-platform" and not at.collides_with("water_tile")) and not (t[1] == "concrete" and at.collides_with("water_tile")) then
+  if at.name ~= t[1] and at.name ~= "frozen-" .. t[1] and not (t[1] == "ice-platform" and not at.collides_with("water_tile")) and not (t[1] == "concrete" and at.collides_with("water_tile")) then
     if s.create_entity{{name = "tile-ghost", inner_name = t[1], position = {{t[2] + 0.5, t[3] + 0.5}}, force = "player"}} then n = n + 1 end
   end
 end

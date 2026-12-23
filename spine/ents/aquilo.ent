@@ -63,8 +63,8 @@ transport-belt 18,2 S
 transport-belt 18,3 S
 fast-inserter -29,-12 N
 fast-inserter -24,-12 S
-fast-inserter -22,-22 W
-fast-inserter -22,-20 W
+fast-inserter -22,-22 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":">","constant":60}'
+fast-inserter -22,-20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":">","constant":60}'
 inserter -26,-21 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":"<","constant":200}'
 passive-provider-chest -27,-21
 requester-chest -23,-24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'

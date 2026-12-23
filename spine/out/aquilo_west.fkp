@@ -131,8 +131,8 @@ e hands/15 underground-belt -15,-11 E type=input
 e hands/19 underground-belt -11,-11 E type=output
 e hands/63 fast-inserter -29,-12
 e hands/64 fast-inserter -24,-12 S
-e hands/65 fast-inserter -22,-22 W
-e hands/66 fast-inserter -22,-20 W
+e hands/65 fast-inserter -22,-22 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":">","constant":60}'
+e hands/66 fast-inserter -22,-20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":">","constant":60}'
 e hands/67 inserter -26,-21 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":"<","constant":200}'
 e hands/68 passive-provider-chest -27,-21
 e hands/69 requester-chest -23,-24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
