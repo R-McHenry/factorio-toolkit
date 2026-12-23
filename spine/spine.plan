@@ -869,9 +869,13 @@ paste out/plant.fkp @0,0 ghosts
       when research railgun
       game --file out/cargo_aquilo.lua pad=90,290 on=nauvis trip=guns as=guns
       game --file out/cargo_aquilo.lua hub=albatross trip=guns as=guns
+      game --file out/cargo_aquilo.lua hub=albatross trip=gunlift as=gunlift      # each of them fills a rocket: seven more than the works send up otherwise
+      game --file out/cargo_aquilo.lua pad=-28,10 trip=gunlift as=gunlift
       when have railgun-turret >= 7
       game --file out/cargo_aquilo.lua pad=90,290 on=nauvis trip=0 as=guns
       game --file out/cargo_aquilo.lua hub=albatross trip=0 as=guns
+      game --file out/cargo_aquilo.lua hub=albatross trip=0 as=gunlift
+      game --file out/cargo_aquilo.lua pad=-28,10 trip=0 as=gunlift
       rail: paste out/albatross_rail.fkp @0,0 ghosts on platform-4
       when built rail and research stellar-discovery-solar-system-edge
       game --file out/cargo_aquilo.lua hub=albatross trip=edge as=own
