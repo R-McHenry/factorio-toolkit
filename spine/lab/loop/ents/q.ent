@@ -1,0 +1,4 @@
+# iron on (from the west), gear's two hands, the belt maker's hand
+on: inserter -1,3 W
+in: inserter 4,1 N
+belt: inserter 4,-1 S

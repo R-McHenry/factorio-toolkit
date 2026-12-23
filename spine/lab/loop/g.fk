@@ -1,0 +1,23 @@
+# variant g
+import Assembler, Requester from "machines.fk"
+module Loop<belt = transport-belt> box (0, 0) (14, 6) {
+  l = Literal<file="ents/ring.ent", belt=$belt> @(0, 0)
+  r = Literal<file="ents/reader.ent", belt=$belt> @(14, 3)
+  set b: circuit_read_hand_contents = true
+  set b: circuit_contents_read_mode = 2
+  port put_n: in all @cells box (0, 0) (14, 0)
+  port take_n: out all @cells box (0, 0) (14, 0)
+  port put_s: in all @cells box (0, 6) (14, 6)
+  port take_s: out all @cells box (0, 6) (14, 6)
+  port put_w: in all @cells box (0, 1) (0, 5)
+  port take_w: out all @cells box (0, 1) (0, 5)
+  port put_e: in all @cells box (14, 1) (14, 5)
+  port take_e: out all @cells box (14, 1) (14, 5)
+  port count: wire b.circuit
+}
+loop = Loop @(0, 0)
+iron = Requester<item=iron-plate, count=100> @(-2, 3)
+gear = Assembler<recipe=iron-gear-wheel> @(4, 3)
+belts = Assembler<recipe=transport-belt> @(4, -3)
+hands = Literal<file="ents/hands.ent"> @(0, 0)
+net parts limited "a hand onto the loop stops while the reader counts its limit": iron.take rate=2/s, gear.take -> gear.feed, belts.feed

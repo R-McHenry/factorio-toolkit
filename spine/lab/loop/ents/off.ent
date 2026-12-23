@@ -1,0 +1,4 @@
+# the gears' hand and the belt maker's, off the ring's top run; the belts into their chest
+in: inserter 4,1 N
+belt: inserter 4,-1 S
+out: inserter 4,-5 S

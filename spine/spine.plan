@@ -249,7 +249,6 @@ paste out/plant.fkp @0,0 ghosts
       paste out/spine_b5.fkp @0,0 ghosts
       blues: paste out/blues.fkp @0,0 ghosts
       when built blues and built wide
-      paste out/strip5.fkp @0,0 ghosts
       paste out/spine_b6.fkp @0,0 ghosts
       purple: paste out/purple.fkp @0,0 ghosts
       yellow: paste out/yellow.fkp @0,0 ghosts
@@ -259,6 +258,7 @@ paste out/plant.fkp @0,0 ghosts
     [ # the second mall, and lasting power before the kit's fuel runs out: the road east, the uranium and the reactors by the lake
       when robots construction >= 60             # the batteries for more robots first: forty of them on 1400 ghosts take hours over all of it
       decon 30,14,30,15                     # the haul's two chests, the last of the starter: a port stands there again, the west's
+      paste out/strip5.fkp @0,0 ghosts      # the poles down to it, or it stands dark till copper is in
       paste out/spine_a6.fkp @0,0 ghosts
       heavy: paste out/mall2.fkp @0,0 ghosts
       when built heavy
