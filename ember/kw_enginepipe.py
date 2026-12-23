@@ -15,9 +15,9 @@ NAME='kw_crank'
 ORDERS="""# The four arms cross both copper poles, the steel lift and the copper belt.
 # FK routes the shared return to pipe production and the standing gear press.
 [
-  # Reserve all five long arms from the first production batches.
+  # The dock takes the drill load before the 61 engine sites claim parts.
   # Plate pickup also works from the existing belt before the extra furnaces.
-  at 93m10s
+  at 101m30s
   when done bank and done steelLift
   enginePipe: paste kw_crank.fkp @0,0 ghosts strict
   when done westRelay and done steamIron
