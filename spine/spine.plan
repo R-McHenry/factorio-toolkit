@@ -934,7 +934,7 @@ paste out/plant.fkp @0,0 ghosts
       paste out/lasermaker.fkp @0,0 ghosts
     ]
     [ # one maker makes every mine there is, and the sown grounds take four thousand an hour: the same one, a grade faster
-      when built yard and have assembling-machine-3 >= 1 and have speed-module >= 4
+      when built yard and have assembling-machine-3 >= 1 and have speed-module >= 7
       paste out/fast_oil.fkp @0,0 ghosts
     ]
     [ # a nest sat down past the sown ground, just out of its port's reach: mines at the edge for the nearest of its worms, then a port further on, and mines under the rest

@@ -77,3 +77,4 @@ net water
 cover power
 cover stands
 e mines/a/m/m assembling-machine-3 194,152 recipe=land-mine items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
+e su1/m/m chemical-plant 176,152 recipe=sulfur items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'

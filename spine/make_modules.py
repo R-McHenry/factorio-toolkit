@@ -19,7 +19,7 @@ WANT = {  # rib: {recipe or machine: modules}
 }
 # a rib whose machines all work and still hold up the rest: the same machines, a grade faster. out/fast_RIB.fkp
 FAST = {"yellow": {"low-density-structure": [P] * 4},
-        "oil": {"land-mine": ["speed-module"] * 4}}      # one maker for every mine there is: the sown grounds take four thousand an hour
+        "oil": {"land-mine": ["speed-module"] * 4, "sulfur": ["speed-module"] * 3}}      # one maker for every mine there is: the sown grounds take four thousand an hour; and the one plant their sulfur comes from
 for head, rib, want in [("mods_", *t) for t in WANT.items()] + [("fast_", *t) for t in FAST.items()]:
     lay, n = read_layout(os.path.join(OUT, rib + ".fkp")), 0
     keep = {}
@@ -31,7 +31,7 @@ for head, rib, want in [("mods_", *t) for t in WANT.items()] + [("fast_", *t) fo
     lay = lay.with_entities(remove=[k for k in lay.entities if k not in keep])
     out = []
     for k, e in lay.entities.items():
-        if head == "fast_":
+        if head == "fast_" and e.name.startswith("assembling"):
             e = dataclasses.replace(e, name="assembling-machine-3")
         a = dict(e.attrs) | {"items": json.dumps(CAT.module_requests(e.name, keep[k]), separators=(",", ":"))}
         out.append(dataclasses.replace(e, attrs=a if isinstance(e.attrs, dict) else type(e.attrs)(a.items())))
