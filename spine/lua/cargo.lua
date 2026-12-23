@@ -6,11 +6,12 @@
 --   on=PLANET                another planet's pad than this list's own
 --   as=NAME                  in a section of this name (the trips share one, "trip"), so a standing list lives beside the trips
 -- N may be a word: trip=keep is what the planet goes on needing; a pad with it asks for all the trips' things too, for a hold full of what nobody asks for
--- any more has no slot for carbon, and a ship without carbon drifts till it is eaten.
+-- any more has no slot for carbon, and a ship without carbon drifts till it is eaten. With only=yes the pad of a planet that is done asks for its standing list alone:
+-- with the rest it took the robots, the chests and the landing pad out of a hold on its way to the next planet.
 local kv = ARGS.kv
 local list = kv.trip ~= "0" and TRIPS[kv.trip] or {}
 if kv.trip ~= "0" and not TRIPS[kv.trip] then rcon.print("no trip " .. kv.trip) return end
-if kv.pad and (tonumber(kv.trip) or kv.trip == "keep") then
+if kv.pad and not kv.only and (tonumber(kv.trip) or kv.trip == "keep") then
   local all, n = {}, 1
   for item, count in pairs(list) do all[item] = count end
   while TRIPS[tostring(n)] and n <= (tonumber(kv.trip) or n) do
