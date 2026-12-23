@@ -1,16 +1,32 @@
 fkp 3 mall
+inst n8 module origin 69,147 rot 0 box -1,-5,1,-1
+inst n8/a module origin 69,144 rot 0 box -1,-1,1,1
+inst n8/a/m literal origin 69,144 rot 0
+inst n8/l literal origin 69,147 rot 0
 inst n10 module origin 75,147 rot 0 box -1,-5,1,-1
 inst n10/a module origin 75,144 rot 0 box -1,-1,1,1
 inst n10/a/m literal origin 75,144 rot 0
 inst n10/l literal origin 75,147 rot 0
+inst s1 module origin 48,153 rot 2 box -1,-5,1,-1
+inst s1/a module origin 48,156 rot 2 box -1,-1,1,1
+inst s1/a/m literal origin 48,156 rot 2
+inst s1/l literal origin 48,153 rot 2
 inst s7 module origin 66,153 rot 2 box -1,-5,1,-1
 inst s7/a module origin 66,156 rot 2 box -1,-1,1,1
 inst s7/a/m literal origin 66,156 rot 2
 inst s7/l literal origin 66,153 rot 2
+e n8/a/m/m assembling-machine-1 69,144 recipe=electric-mining-drill
+e n8/l/in1 inserter 68,146 S
+e n8/l/in2 inserter 70,146 S
+e n8/l/out inserter 69,142 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":80,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
 e n10/a/m/m assembling-machine-1 75,144 recipe=gun-turret
 e n10/l/in1 inserter 74,146 S
 e n10/l/in2 inserter 76,146 S
 e n10/l/out inserter 75,142 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"gun-turret","type":"item"}}'
+e s1/a/m/m assembling-machine-1 48,156 S recipe=assembling-machine-2
+e s1/l/in1 inserter 49,154
+e s1/l/in2 inserter 47,154
+e s1/l/out inserter 48,158 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"assembling-machine-2","type":"item"}}'
 e s7/a/m/m assembling-machine-1 66,156 S recipe=firearm-magazine
 e s7/l/in1 inserter 67,154
 e s7/l/in2 inserter 65,154
