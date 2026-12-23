@@ -4925,6 +4925,24 @@ on shelfCopper repeat 300s when done northCopperRow and finished @-63,0 >= 60 an
   carry steel-plate 50 in @-17,-40 --slot 0
   carry advanced-circuit 100 in @-17,-40 --slot 2
 ]
+
+# Mine the seam between the two old electric rows. Bypass both poles
+# before removing the burner shop. Keep the two western steel pairs
+# and their coal chest. The new side pickup feeds the eastern furnaces.
+[
+  at 108m
+  when done prime and done pitFuel and research fast-inserter and made roboport >= 3
+  wire @-16,73 medium-electric-pole @-9,70 medium-electric-pole copper
+  wire @-9,70 medium-electric-pole @-11,78 medium-electric-pole copper
+  burnerRow: decon -13,71,-3,77
+  coalHand: decon -16,62,-16,62
+  when built burnerRow and built coalHand
+  coreMine: paste kw_deepcut.fkp @0,0 ghosts strict
+  wire @-16,73 medium-electric-pole @-15,69 small-electric-pole copper
+  wire @-13,64 medium-electric-pole @-15,69 small-electric-pole copper
+  when built coreMine
+  turn @-16,70 transport-belt S
+]
 )
 ]
 end 240m
