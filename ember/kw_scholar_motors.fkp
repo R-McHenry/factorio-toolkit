@@ -1,38 +1,51 @@
 fkp 3 kw_scholar_motors
-inst parts literal origin 0,0 rot 0
-w 0 copper parts/14 parts/15
-w 0 copper parts/14 parts/16
-w 0 copper parts/16 parts/17
-e parts/1 transport-belt -43,12 E
-e parts/2 transport-belt -42,12 E
-e parts/3 transport-belt -41,12 E
-e parts/4 transport-belt -40,12 E
-e parts/5 transport-belt -39,12 E
-e parts/6 transport-belt -38,12 E
-e parts/7 transport-belt -37,12 E
-e parts/8 transport-belt -43,18 W
-e parts/9 transport-belt -42,18 W
-e parts/10 transport-belt -41,18 W
-e parts/11 transport-belt -40,18 W
-e parts/12 transport-belt -39,18 W
-e parts/13 transport-belt -38,18 W
-e parts/14 small-electric-pole -44,13
-e parts/15 small-electric-pole -44,17
-e parts/16 small-electric-pole -38,13
-e parts/17 small-electric-pole -38,17
-e parts/18 assembling-machine-2 -43,15 recipe=engine-unit
-e parts/19 inserter -43,13 S
-e parts/20 inserter -43,17 S
-e parts/21 long-handed-inserter -42,17 S
-e parts/22 assembling-machine-2 -40,15 recipe=engine-unit
-e parts/23 inserter -40,13 S
-e parts/24 inserter -40,17 S
-e parts/25 long-handed-inserter -39,17 S
-e parts/26 assembling-machine-2 -37,15 recipe=engine-unit
-e parts/27 inserter -37,13 S
-e parts/28 inserter -37,17 S
-e parts/29 long-handed-inserter -36,17 S
-e parts/30 assembling-machine-2 -34,15 recipe=engine-unit
-e parts/31 inserter -34,13 S
-e parts/32 inserter -34,17 S
-e parts/33 long-handed-inserter -33,17 S
+inst row module origin 0,0 rot 0 box -44,12,-33,18
+inst row/parts literal origin 0,0 rot 0
+net row/direct
+net row/enginesOut
+net row/farGears
+net row/farPipes
+net row/gearsIn
+net row/nearGears
+net row/nearPipes
+net row/pipesIn
+net row/steelLine0
+net row/steelLine1
+net row/steelLine2
+net row/steelLine3
+w 0 copper row/parts/14 row/parts/15
+w 0 copper row/parts/14 row/parts/16
+w 0 copper row/parts/16 row/parts/17
+e row/parts/1 transport-belt -43,12 E
+e row/parts/2 transport-belt -42,12 E
+e row/parts/3 transport-belt -41,12 E
+e row/parts/4 transport-belt -40,12 E
+e row/parts/5 transport-belt -39,12 E
+e row/parts/6 transport-belt -38,12 E
+e row/parts/7 transport-belt -37,12 E
+e row/parts/8 transport-belt -43,18 W
+e row/parts/9 transport-belt -42,18 W
+e row/parts/10 transport-belt -41,18 W
+e row/parts/11 transport-belt -40,18 W
+e row/parts/12 transport-belt -39,18 W
+e row/parts/13 transport-belt -38,18 W
+e row/parts/14 small-electric-pole -44,13
+e row/parts/15 small-electric-pole -44,17
+e row/parts/16 small-electric-pole -38,13
+e row/parts/17 small-electric-pole -38,17
+e row/parts/18 assembling-machine-2 -43,15 recipe=engine-unit
+e row/parts/19 inserter -43,13 S
+e row/parts/20 inserter -43,17 S
+e row/parts/21 long-handed-inserter -42,17 S
+e row/parts/22 assembling-machine-2 -40,15 recipe=engine-unit
+e row/parts/23 inserter -40,13 S
+e row/parts/24 inserter -40,17 S
+e row/parts/25 long-handed-inserter -39,17 S
+e row/parts/26 assembling-machine-2 -37,15 recipe=engine-unit
+e row/parts/27 inserter -37,13 S
+e row/parts/28 inserter -37,17 S
+e row/parts/29 long-handed-inserter -36,17 S
+e row/parts/30 assembling-machine-2 -34,15 recipe=engine-unit
+e row/parts/31 inserter -34,13 S
+e row/parts/32 inserter -34,17 S
+e row/parts/33 long-handed-inserter -33,17 S

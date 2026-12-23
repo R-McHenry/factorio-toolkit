@@ -55,7 +55,7 @@ def build():
         p.put('inserter',x,13,'S')
         p.put('inserter',x,17,'S')
         p.put('long-handed-inserter',x+1,17,'S')
-    p.save('kw_scholar_motors')
+    p.save('kw_scholar_motors',Path('kw_scholar_motors.fk').read_text(encoding='utf8'))
 
     pickup()
 

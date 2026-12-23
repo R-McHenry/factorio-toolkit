@@ -96,10 +96,14 @@ def test():
         ('haulrun',[(21,-13)]),
         ('motorsupply',[(-51,54),(-45,44),(-46,44)]),
         ('researchdrive',[(-29,36),(-44,21),(-41,19)]),
+        ('techfeed_gears',[(8,39),(5,36),(3,33),(2,29)]),
+        ('techfeed_return',[(11,49),(14,46),(16,44),(90,62),(2,59)]),
+        ('scholar_motors',[(-42,17),(-39,17),(-36,17),(-33,17),(-37,17),
+                           (-34,17),(-42,18),(-40,13),(-34,13),(-41,12)]),
         ('scholar_steel',[(-42,54),(-30,55),(-31,45),(-26,50)]),
     ):
         interrupt(*compiled(stem),cuts)
-    print('All 29 construction and science feeds reject interrupted routes.')
+    print('Construction and science feeds reject interrupted routes.')
     # Cross-order shops also verify their physical match to the stamps that
     # the plan issues independently. The return lift uses the router.
     from kw_beltshop import test as beltshop
