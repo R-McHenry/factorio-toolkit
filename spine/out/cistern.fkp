@@ -1,0 +1,7 @@
+fkp 3 cistern
+inst t1 module origin -6,-20 rot 0 box -1,-1,1,1
+inst t1/m literal origin -6,-20 rot 0
+inst t2 module origin -3,-18 rot 0 box -1,-1,1,1
+inst t2/m literal origin -3,-18 rot 0
+e t1/m/m storage-tank -6,-20
+e t2/m/m storage-tank -3,-18

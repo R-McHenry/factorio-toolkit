@@ -22,7 +22,7 @@ for stage, names in STAGES.items():
         for e in lay.entities.values():
             if e.name == "roboport":
                 ports.setdefault(tuple(lay.xy(e)), stage)
-PLANT = [(-22, -26), (-22, -12), (-20, 6), (0, -14), (-2, -32)]
+PLANT = [(-22, -26), (-22, -12), (-20, 6), (0, -14), (-2, -32), (-22, -37), (-12, -37)]      # the last two over its pump and pipe
 PIPES = [(x, -19) for x in range(24, 150, 28)]        # over the long pipes from the west wells: no port stands along them, and a few biters a visit kept the oil off for good
 if __name__ == "__main__":
     turrets, by = [], {}

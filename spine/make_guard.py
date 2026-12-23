@@ -7,6 +7,7 @@ PORTS = [(40, 108), (5, 95), (-40, 95), (-36, 52), (-60, 5), (47, 28)]
 # rows: from, to; a second one two cells further in stands between its mines (a mine wakes at 2.5 cells)
 ROWS = [((-90, -26), (-90, 142)),                                 # west
         ((-88, -29), (92, -29)),                                  # north, under the lake
+        ((-28, -42), (-8, -42)), ((-6, -42), (-6, -31)),          # round the plant's pump and its pipe: thirteen bites in it and the base stood dark for six minutes
         ((94, -33), (198, -33)), ((212, -100), (212, -36)),       # north, and up to the far iron's: three came in by that gap
         ((214, -104), (318, -104)), ((318, -100), (318, 0)),      # the far iron
         ((400, -179), (576, -179)), ((578, -177), (578, -74)),    # the far copper
@@ -31,5 +32,5 @@ ent("guard", [f"roboport {x},{y}" for x, y in PORTS] + [f"land-mine {x},{y}" for
 print(len(mines), "mines")
 if __name__ == "__main__":
     d, lay = district("guard", box=(-100, -190, 590, 340), joins=(-60, -10, 105, 130), loose=["fe4", "circuits_more"], later={
-        "guard_west": (-100, -31, 93, 143), "guard_copper": (380, -190, 590, 0), "guard_north": (94, -110, 330, 10),
+        "guard_west": (-100, -45, 93, 143), "guard_copper": (380, -190, 590, 0), "guard_north": (94, -110, 330, 10),
         "guard_east": (230, 140, 240, 231), "guard_inner": (-100, 144, 240, 297), "guard_south": (0, 233, 280, 340)})

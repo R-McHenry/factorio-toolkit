@@ -1,16 +1,16 @@
 fkp 3 pickets
 inst turrets literal origin 0,0 rot 0
 cover stands
-e turrets/pickets4_91 gun-turret 225,61
-e turrets/pickets4_92 gun-turret 259,65
-e turrets/pickets4_93 gun-turret 260,106
-e turrets/pickets4_94 gun-turret 305,82
-e turrets/pickets4_95 gun-turret 346,49
-e turrets/pickets4_96 gun-turret 352,83
-e turrets/pickets4_97 gun-turret 401,42
-e turrets/pickets4_98 gun-turret 401,82
-e turrets/pickets4_99 gun-turret 433,63
-e turrets/pickets4_100 gun-turret 393,104
-e turrets/pickets4_101 gun-turret 428,99
-e turrets/pickets4_102 gun-turret 482,63
-e turrets/pickets4_103 gun-turret 483,104
+e turrets/pickets4_93 gun-turret 225,61
+e turrets/pickets4_94 gun-turret 259,65
+e turrets/pickets4_95 gun-turret 260,106
+e turrets/pickets4_96 gun-turret 305,82
+e turrets/pickets4_97 gun-turret 346,49
+e turrets/pickets4_98 gun-turret 352,83
+e turrets/pickets4_99 gun-turret 401,42
+e turrets/pickets4_100 gun-turret 401,82
+e turrets/pickets4_101 gun-turret 433,63
+e turrets/pickets4_102 gun-turret 393,104
+e turrets/pickets4_103 gun-turret 428,99
+e turrets/pickets4_104 gun-turret 482,63
+e turrets/pickets4_105 gun-turret 483,104
