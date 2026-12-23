@@ -1,0 +1,31 @@
+fkp 3 kw_southport
+inst south literal origin 0,0 rot 0
+w 0 copper south/3 south/4
+w 0 copper south/4 south/5
+w 0 copper south/5 south/6
+w 0 copper south/6 south/7
+w 0 copper south/7 south/8
+w 0 copper south/8 south/9
+w 0 copper south/9 south/10
+w 0 copper south/10 south/11
+w 0 copper south/11 south/12
+w 0 copper south/12 south/13
+w 0 copper south/13 south/14
+w 0 copper south/14 south/15
+w 0 copper south/15 south/16
+e south/1 roboport 219,221
+e south/2 roboport 266,221
+e south/3 small-electric-pole 178,218
+e south/4 small-electric-pole 185,218
+e south/5 small-electric-pole 192,218
+e south/6 small-electric-pole 199,218
+e south/7 small-electric-pole 206,218
+e south/8 small-electric-pole 213,218
+e south/9 small-electric-pole 220,218
+e south/10 small-electric-pole 227,218
+e south/11 small-electric-pole 234,218
+e south/12 small-electric-pole 241,218
+e south/13 small-electric-pole 248,218
+e south/14 small-electric-pole 255,218
+e south/15 small-electric-pole 262,218
+e south/16 small-electric-pole 269,218

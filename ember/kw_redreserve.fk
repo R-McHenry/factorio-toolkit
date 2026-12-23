@@ -1,0 +1,8 @@
+# Connect at the pickup immediately west of a processor belt.
+module RedReserve box (-1,-1) (0,0) {
+  tap = Literal<file="kw_redreserve.ent"> @(0,0)
+  port tail: in advanced-circuit @(0,0,e)
+  port reserve: out advanced-circuit @cells (-1,0)
+  net overflow: tail -> reserve
+}
+exporter = RedReserve @(265,90)

@@ -8,6 +8,10 @@ local zones={
   {"northwest",{{-271,-187},{-209,-111}}},
   {"north",{{62,-319},{117,-225}}},
   {"uranium",{{410,52},{472,112}}},
+  {"headwaters",{{176,-284},{244,-239}}},
+  {"oil",{{270,177},{327,270}}},
+  {"cliff",{{444,-115},{470,-80}}},
+  {"shore",{{465,-63},{502,-21}}},
 }
 local out={at=game.tick,volley=0}
 local function finish() rcon.print(helpers.table_to_json(out)) end

@@ -3,11 +3,13 @@
 local s,f=game.surfaces.nauvis,game.forces.player
 local south=ARGS.words[1]=="south"
 local y0,y1=south and -26 or -77,south and 45 or -9
-local a=s.find_entities_filtered{force="enemy",type="unit",area={{237,y0},{315,y1}}}
+local x0,x1=237,315
+if ARGS.words[1]=="core" then x0,x1,y0,y1=-83,82,-53,70 end
+local a=s.find_entities_filtered{force="enemy",type="unit",area={{x0,y0},{x1,y1}}}
 if #a==0 then return end
 local n=0
 local candidate={}
-for x=237,315 do for y=y0,y1 do
+for x=x0,x1 do for y=y0,y1 do
   local p={x=x+0.5,y=y+0.5}
   local best=81
   for _,e in ipairs(a) do
