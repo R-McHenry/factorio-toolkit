@@ -238,12 +238,12 @@ e heat/x1/m/m heat-exchanger -51,-310 E
 e jelly/l/b transport-belt -66,-300 S
 e jelly/l/c passive-provider-chest -64,-300
 e jelly/l/f fast-inserter -66,-299
-e jelly/l/h inserter -65,-300 W filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
+e jelly/l/h inserter -65,-300 W filter_mode=blacklist filters='[{"index":1,"name":"yumako","quality":"normal","comparator":"="},{"index":2,"name":"jellynut","quality":"normal","comparator":"="}]' use_filters=true
 e jelly/m/m/m assembling-machine-3 -66,-297 recipe=jellynut-processing
 e mash/l/b transport-belt -74,-300 S
 e mash/l/c passive-provider-chest -72,-300
 e mash/l/f fast-inserter -74,-299
-e mash/l/h inserter -73,-300 W filters='[{"index":1,"name":"spoilage","quality":"normal","comparator":"="}]' use_filters=true
+e mash/l/h inserter -73,-300 W filter_mode=blacklist filters='[{"index":1,"name":"yumako","quality":"normal","comparator":"="},{"index":2,"name":"jellynut","quality":"normal","comparator":"="}]' use_filters=true
 e mash/m/m/m assembling-machine-3 -74,-297 recipe=yumako-processing
 e ring/l/1 fast-transport-belt -79,-294 E
 e ring/l/2 fast-transport-belt -78,-294 E
