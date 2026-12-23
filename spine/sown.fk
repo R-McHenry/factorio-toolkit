@@ -1,0 +1,2 @@
+# Mines over the ground a nest took, written by make_outpost.py.
+sown = Literal<file="ents/sown.ent"> @(0, 0)

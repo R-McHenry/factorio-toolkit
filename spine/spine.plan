@@ -526,6 +526,11 @@ paste out/plant.fkp @0,0 ghosts
       latef: game --file spider.lua list
       game --file lua/first.lua research-speed-3 research-speed-4 research-speed-5 laser-shooting-speed-4 mining-productivity-3      # what needs no yellow pack: the rockets take every structure until coal gives plastic
       when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
+      [ # a nest settled east of the wall, and its raids ate the pickets before it, with a thousand robots an hour that put them back: a stand with its own port, and mines over the nest
+        east1: paste out/outpost.fkp @0,0 ghosts
+        when built east1
+        paste out/sown.fkp @0,0 ghosts
+      ]
       [ # the first metal packs that land pay for plastic out of coal
         when have metallurgic-science-pack >= 300
         game --file lua/first.lua coal-liquefaction
