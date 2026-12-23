@@ -35,4 +35,24 @@ for lane=0,3 do
   for x=3+shift,124,3 do post(x,100+lane*2) end
   for x=43+shift,126,3 do post(x,128+lane*3) end
 end
+-- A group staging near 229,277 skirts the east end of the old curtain.
+-- Bend the outer line north and stagger a second catch line at the oil road.
+if ARGS and ARGS.words[1]=='hook' then
+  for i=0,3 do
+    for x=228+i%2,270,3 do post(x,254+3*i) end
+    for j=1,12 do post(268-3*i,254-3*j+i%2) end
+    for x=195+i%2,260,3 do post(x,228+3*i) end
+    for x=215+i%2,263,3 do post(x,193+3*i) end
+  end
+end
+-- A western approach can turn the outside corner toward the steam works.
+-- Close the gap between the last pumpjack line and the northbound curtain.
+if ARGS and ARGS.words[1]=='bend' then
+  for lane=0,3 do
+    for y=208+lane%2,255,3 do post(141+lane*3,y) end
+    for x=140+lane%2,196,3 do post(x,238+3*lane) end
+    for y=135+lane%2,191,3 do post(142+3*lane,y) end
+    for x=85+lane%2,142,3 do post(x,112+3*lane) end
+  end
+end
 rcon.print(helpers.table_to_json(out))

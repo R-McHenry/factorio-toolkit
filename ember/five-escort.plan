@@ -1,0 +1,79 @@
+from kilnway_guns593a
+[
+  game --file kw_ballast.lua relief
+  game --file kw_whitefloor.lua scan
+  game --file kw_threat.lua
+  game --file kw_armament.lua
+  carry metallic-asteroid-chunk 30 out @312,92
+  carry carbonic-asteroid-chunk 20 out @312,92
+  carry oxide-asteroid-chunk 15 out @312,92
+  at 596m
+  game --file kw_ballast.lua scan
+  game --file kw_armament.lua
+  game --file kw_whitefloor.lua scan
+  at 600m
+  game --file kw_armament.lua
+  game --file kw_threat.lua
+  game --file kw_ballast.lua scan
+  game --file kw_whitefloor.lua scan
+]
+on launchComposite repeat 137s when have low-density-structure >= 65 do carry low-density-structure 48 in @297,76
+on launchChip repeat 92s when have processing-unit >= 25 do carry processing-unit 24 in @297,76
+on launchFuel repeat 150s when have rocket-fuel >= 100 do carry rocket-fuel 48 in @297,76
+on kilns repeat 103s when have advanced-circuit >= 24 do game --file kw_restock.lua electric-furnace advanced-circuit 15 253,107 253,110 253,113 253,116
+on yellowChips repeat 110s when have processing-unit >= 46 do game --file kw_restock.lua utility-science-pack processing-unit 6 239,141 239,145 239,149 239,153 239,157 239,161 239,165 239,169
+on ammoBlanks repeat 29s when have iron-plate >= 90 do game --file kw_restock.lua firearm-magazine iron-plate 100 360,132 360,142
+on ammoSteel repeat 107s when have steel-plate >= 130 do game --file kw_restock.lua piercing-rounds-magazine steel-plate 40 356,132 364,132 360,136 356,142 364,142 360,146
+on ammoCopper repeat 82s when have copper-plate >= 100 do game --file kw_restock.lua piercing-rounds-magazine copper-plate 64 356,132 364,132 360,136 356,142 364,142 360,146
+on furnaces repeat 68s when robots construction idle >= 145 do game --file kw_foundry.lua
+on redCable repeat 74s when have copper-plate >= 245 do game --file kw_restock.lua copper-cable copper-plate 76 241,28 251,-11 251,-14 258,-11 258,-14
+on modules repeat 70s when have advanced-circuit >= 18 do game --file kw_restock.lua productivity-module advanced-circuit 18 253,75 253,79 253,84 260,76 260,79
+on northBoards repeat 100s when have electronic-circuit >= 640 do game --file kw_restock.lua advanced-circuit electronic-circuit 50 251,-7 251,-4 251,-1 251,2 251,5 251,8 251,11 251,14 251,17 251,20 258,-7 258,-4 258,-1 258,2 258,5 258,8 258,11 258,14 258,17 258,20
+on southBoards repeat 94s when have electronic-circuit >= 150 do game --file kw_restock.lua advanced-circuit electronic-circuit 50 241,32 241,35 241,38 241,41
+on fastBoards repeat 144s when have electronic-circuit >= 510 do game --file kw_restock.lua processing-unit electronic-circuit 100 270,57 270,60 270,63 270,14 270,17 270,20
+on plasticCoal repeat 55s when have coal >= 100 do game --file kw_restock.lua plastic-bar coal 50 98,96 102,96 106,96
+on coalStore repeat 61s when have coal < 340 do carry coal 180 out @54,51
+on steelDeck repeat 57s when have steel-plate >= 95 and have space-platform-foundation < 260 do game --file kw_restock.lua space-platform-foundation steel-plate 100 346,176 352,176 304,108
+on greenAcid repeat 120s when have iron-plate >= 60 do game --file kw_restock.lua sulfuric-acid iron-plate 35 221,32
+on skirt repeat 52s when have land-mine >= 60 do game --file kw_ridge_contact.lua skirt
+on oil repeat 49s when have land-mine >= 60 do game --file kw_ridge_contact.lua oil
+on steam repeat 100s when have land-mine >= 60 do game --file kw_ridge_contact.lua steam
+on pit repeat 70s when have land-mine >= 60 do game --file kw_ridge_contact.lua pit
+on attacks repeat 90s when have land-mine >= 75 and robots construction idle >= 50 do game --file kw_assault.lua sweep
+on mineSteel repeat 85s when have land-mine < 1150 do game --file kw_restock.lua land-mine steel-plate 20 0,-39 0,-45 8,-39 8,-45
+on bombs repeat 112s when have land-mine < 1150 do (
+  game --file kw_restock.lua explosives coal 40 4,-39 4,-45
+  game --file kw_restock.lua explosives sulfur 40 4,-39 4,-45
+)
+on boiler repeat 130s when alert no-fuel boiler >= 2 and have rocket-fuel >= 120 do (
+  carry rocket-fuel 14 in @17,82 --inventory fuel
+  carry rocket-fuel 14 in @17,86 --inventory fuel
+  carry rocket-fuel 14 in @20,82 --inventory fuel
+  carry rocket-fuel 14 in @20,86 --inventory fuel
+  carry rocket-fuel 14 in @23,82 --inventory fuel
+  carry rocket-fuel 14 in @23,86 --inventory fuel
+  carry rocket-fuel 14 in @26,82 --inventory fuel
+  carry rocket-fuel 14 in @26,86 --inventory fuel
+  carry rocket-fuel 14 in @29,82 --inventory fuel
+  carry rocket-fuel 14 in @29,86 --inventory fuel
+  carry rocket-fuel 14 in @32,82 --inventory fuel
+  carry rocket-fuel 14 in @32,86 --inventory fuel
+  carry rocket-fuel 14 in @35,82 --inventory fuel
+  carry rocket-fuel 14 in @35,86 --inventory fuel
+  carry rocket-fuel 14 in @38,82 --inventory fuel
+  carry rocket-fuel 14 in @38,86 --inventory fuel
+)
+
+[
+  at 604m55s
+  game --file kw_whitefloor.lua scan
+  game --file kw_ballast.lua scan
+  game --file kw_armament.lua
+  game --file kw_flightboard.lua close
+  game --file kw_threat.lua
+  game --file platform.lua state name=Kilnway
+  read -18,-14,18,28 on platform-1
+  read -380,-311,590,275
+  save kilnway_escort605a
+]
+end 605m

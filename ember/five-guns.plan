@@ -1,0 +1,180 @@
+from kilnway_return578a
+[
+  game --file kw_threat.lua
+  game --file kw_armament.lua
+  game --file kw_whitefloor.lua scan
+  game --file kw_westdeck.lua
+  game --file kw_flightboard.lua load
+  game --file kw_ballast.lua scan
+  at 581m
+  game --file kw_westdeck.lua
+  game --file kw_armament.lua
+  game --file kw_whitefloor.lua scan
+  at 583m
+  game --file kw_cargo.lua stores
+  at 585m
+  game --file kw_threat.lua
+  game --file kw_whitefloor.lua scan
+  game --file kw_armament.lua
+  game --file kw_ballast.lua scan
+  at 589m
+  game --file kw_armament.lua
+  game --file kw_whitefloor.lua scan
+  game --file kw_threat.lua
+]
+[
+  at 578m
+  carry copper-plate 95 out @361,-114
+  carry copper-plate 95 out @361,-89
+  carry iron-plate 95 out @-122,20
+  carry iron-plate 95 out @-122,42
+  carry steel-plate 95 out @487,-52
+]
+[
+  at 579m
+  carry copper-plate 95 out @363,-114
+  carry copper-plate 95 out @363,-89
+  carry iron-plate 95 out @-122,22
+  carry iron-plate 95 out @-122,44
+  carry steel-plate 95 out @487,-54
+]
+[
+  at 580m
+  carry copper-plate 95 out @365,-114
+  carry copper-plate 95 out @365,-89
+  carry iron-plate 95 out @-122,24
+  carry iron-plate 95 out @-122,46
+  carry steel-plate 95 out @487,-56
+]
+[
+  at 581m
+  carry copper-plate 95 out @367,-114
+  carry copper-plate 95 out @367,-89
+  carry iron-plate 95 out @-122,26
+  carry iron-plate 95 out @-122,48
+  carry steel-plate 95 out @487,-58
+]
+[
+  at 582m
+  carry copper-plate 95 out @369,-114
+  carry copper-plate 95 out @369,-89
+  carry iron-plate 95 out @-122,28
+  carry iron-plate 95 out @-122,50
+  carry steel-plate 95 out @487,-60
+]
+[
+  at 583m
+  carry copper-plate 95 out @371,-114
+  carry copper-plate 95 out @371,-89
+  carry iron-plate 95 out @-122,30
+  carry iron-plate 95 out @-122,52
+  carry steel-plate 95 out @487,-62
+]
+[
+  at 584m
+  carry copper-plate 95 out @373,-114
+  carry copper-plate 95 out @373,-89
+  carry iron-plate 95 out @-122,32
+  carry iron-plate 95 out @-122,42
+  carry steel-plate 95 out @487,-64
+]
+[
+  at 585m
+  carry copper-plate 95 out @375,-114
+  carry copper-plate 95 out @375,-89
+  carry iron-plate 95 out @-122,34
+  carry iron-plate 95 out @-122,44
+  carry steel-plate 95 out @487,-66
+]
+[
+  at 586m
+  carry copper-plate 95 out @377,-114
+  carry copper-plate 95 out @377,-89
+  carry iron-plate 95 out @-122,36
+  carry iron-plate 95 out @-122,46
+  carry steel-plate 95 out @487,-68
+]
+[
+  at 587m
+  carry copper-plate 95 out @379,-114
+  carry copper-plate 95 out @379,-89
+  carry iron-plate 95 out @-122,38
+  carry iron-plate 95 out @-122,48
+  carry steel-plate 95 out @487,-70
+]
+[
+  at 588m
+  carry copper-plate 95 out @381,-114
+  carry copper-plate 95 out @381,-89
+  carry iron-plate 95 out @-122,40
+  carry iron-plate 95 out @-122,50
+  carry steel-plate 95 out @487,-52
+]
+[
+  at 589m
+  carry copper-plate 95 out @383,-114
+  carry copper-plate 95 out @383,-89
+  carry iron-plate 95 out @-122,42
+  carry iron-plate 95 out @-122,52
+  carry steel-plate 95 out @487,-54
+]
+on launchComposite repeat 137s when have low-density-structure >= 65 do carry low-density-structure 60 in @297,76
+on launchChip repeat 92s when have processing-unit >= 25 do carry processing-unit 24 in @297,76
+on launchFuel repeat 150s when have rocket-fuel >= 100 do carry rocket-fuel 60 in @297,76
+on kilns repeat 103s when have advanced-circuit >= 24 do game --file kw_restock.lua electric-furnace advanced-circuit 15 253,107 253,110 253,113 253,116
+on yellowChips repeat 110s when have processing-unit >= 56 do game --file kw_restock.lua utility-science-pack processing-unit 6 239,141 239,145 239,149 239,153 239,157 239,161 239,165 239,169
+on ammoBlanks repeat 25s when have iron-plate >= 90 do game --file kw_restock.lua firearm-magazine iron-plate 100 360,132 360,142
+on ammoSteel repeat 107s when have steel-plate >= 130 do game --file kw_restock.lua piercing-rounds-magazine steel-plate 40 356,132 364,132 360,136 356,142 364,142 360,146
+on ammoCopper repeat 82s when have copper-plate >= 100 do game --file kw_restock.lua piercing-rounds-magazine copper-plate 64 356,132 364,132 360,136 356,142 364,142 360,146
+on flight repeat 38s when time < 592m50s do game --file kw_flightboard.lua load
+on redCable repeat 67s when have copper-plate >= 210 do game --file kw_restock.lua copper-cable copper-plate 76 241,28 251,-11 251,-14 258,-11 258,-14
+on modules repeat 70s when have advanced-circuit >= 18 do game --file kw_restock.lua productivity-module advanced-circuit 18 253,75 253,79 253,84 260,76 260,79
+on northBoards repeat 122s when have electronic-circuit >= 700 do game --file kw_restock.lua advanced-circuit electronic-circuit 50 251,-7 251,-4 251,-1 251,2 251,5 251,8 251,11 251,14 251,17 251,20 258,-7 258,-4 258,-1 258,2 258,5 258,8 258,11 258,14 258,17 258,20
+on southBoards repeat 94s when have electronic-circuit >= 150 do game --file kw_restock.lua advanced-circuit electronic-circuit 50 241,32 241,35 241,38 241,41
+on fastBoards repeat 152s when have electronic-circuit >= 550 do game --file kw_restock.lua processing-unit electronic-circuit 100 270,57 270,60 270,63 270,14 270,17 270,20
+on plasticCoal repeat 55s when have coal >= 100 do game --file kw_restock.lua plastic-bar coal 50 98,96 102,96 106,96
+on coalStore repeat 61s when have coal < 340 do carry coal 180 out @54,51
+on steelDeck repeat 57s when have steel-plate >= 95 and have space-platform-foundation < 260 do game --file kw_restock.lua space-platform-foundation steel-plate 100 346,176 352,176 304,108
+on greenAcid repeat 120s when have iron-plate >= 60 do game --file kw_restock.lua sulfuric-acid iron-plate 35 221,32
+on skirt repeat 52s when have land-mine >= 60 do game --file kw_ridge_contact.lua skirt
+on oil repeat 49s when have land-mine >= 60 do game --file kw_ridge_contact.lua oil
+on steam repeat 100s when have land-mine >= 60 do game --file kw_ridge_contact.lua steam
+on pit repeat 70s when have land-mine >= 60 do game --file kw_ridge_contact.lua pit
+on attacks repeat 90s when have land-mine >= 75 and robots construction idle >= 50 do game --file kw_assault.lua sweep
+on mineSteel repeat 85s when have land-mine < 1150 do game --file kw_restock.lua land-mine steel-plate 20 0,-39 0,-45 8,-39 8,-45
+on bombs repeat 112s when have land-mine < 1150 do (
+  game --file kw_restock.lua explosives coal 40 4,-39 4,-45
+  game --file kw_restock.lua explosives sulfur 40 4,-39 4,-45
+)
+on boiler repeat 130s when alert no-fuel boiler >= 2 and have rocket-fuel >= 120 do (
+  carry rocket-fuel 14 in @17,82 --inventory fuel
+  carry rocket-fuel 14 in @17,86 --inventory fuel
+  carry rocket-fuel 14 in @20,82 --inventory fuel
+  carry rocket-fuel 14 in @20,86 --inventory fuel
+  carry rocket-fuel 14 in @23,82 --inventory fuel
+  carry rocket-fuel 14 in @23,86 --inventory fuel
+  carry rocket-fuel 14 in @26,82 --inventory fuel
+  carry rocket-fuel 14 in @26,86 --inventory fuel
+  carry rocket-fuel 14 in @29,82 --inventory fuel
+  carry rocket-fuel 14 in @29,86 --inventory fuel
+  carry rocket-fuel 14 in @32,82 --inventory fuel
+  carry rocket-fuel 14 in @32,86 --inventory fuel
+  carry rocket-fuel 14 in @35,82 --inventory fuel
+  carry rocket-fuel 14 in @35,86 --inventory fuel
+  carry rocket-fuel 14 in @38,82 --inventory fuel
+  carry rocket-fuel 14 in @38,86 --inventory fuel
+)
+
+[
+  at 592m55s
+  game --file kw_whitefloor.lua scan
+  game --file kw_ballast.lua scan
+  game --file kw_armament.lua
+  game --file kw_flightboard.lua close
+  game --file kw_threat.lua
+  game --file platform.lua state name=Kilnway
+  read -18,-14,18,28 on platform-1
+  read -380,-311,590,275
+  save kilnway_guns593a
+]
+end 593m
