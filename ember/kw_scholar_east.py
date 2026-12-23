@@ -1,4 +1,5 @@
 """Add a second pipe source and five motors to the east engine workshop."""
+from pathlib import Path
 from spine_build import Parts
 
 
@@ -30,7 +31,7 @@ def build_east():
         p.put('inserter',171,y,'W')
         for x in (167,171):
             p.pole(x,y+1)
-    p.save('kw_scholar_east')
+    p.save('kw_scholar_east', Path('kw_scholar_east.fk').read_text(encoding='utf8'))
 
 
 if __name__=='__main__':

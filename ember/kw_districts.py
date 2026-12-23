@@ -228,6 +228,10 @@ FACTORY = [
 # A short independent wave for each usable product, with its own trigger.
 # Waiting for a particular technology never stalls another branch.
 LATER = [
+    # Reuse the eastern mill in the starter research rows as soon as the
+    # new construction shop has a separate belt and inserter line.
+    ('Starter science belts and lab press', 'done shop and done westResearch', 'labLine'),
+    ('Power across the blue bay', 'done plantIndustry', 'bayPower'),
     ('Oil, plastic and sulfur', 'done plantIndustry and stands roboport >= 13 and ghosts transport-belt <= 980',
      'plantService wellPorts plantOil dockHoses chemLane gasBridge plastic bluePort'),
     # The larger lines use opening recipes. Send their support and outputs
@@ -235,12 +239,13 @@ LATER = [
     ('Robots and batteries', 'done bluePort and stands roboport >= 14 and ghosts assembling-machine-2 <= 38',
      'plantCampus goldSupply'),
     ('Circuit banks', 'done plantOil and stands roboport >= 15 and ghosts transport-belt <= 1100',
-     'bayPower westBoards eastBoards resinEast redWorks launchSpine'),
+     'westBoards eastBoards resinEast redWorks launchSpine'),
     ('Red circuit expansion', 'done redWorks and stands roboport >= 18 and ghosts transport-belt <= 1100',
      'extraRed oreService chipAcid'),
     ('Boiler field', 'done plantIndustry and stands roboport >= 18 and ghosts pipe <= 160', 'steamWater boilerFuel steamOne steamTwo'),
-    ('Chemical science and labs', 'done plantOil and done westResearch and done plantCampus and done redWorks',
-     'blueBay labLine'),
+    # Six local red circuit assemblers use the construction circuit line.
+    ('Chemical science', 'done plantOil and done motorsLine and done bayPower and stands roboport >= 14',
+     'blueBay'),
     ('Brick and stone works', 'done plantIndustry and research advanced-material-processing and stands roboport >= 18 and ghosts transport-belt <= 700',
      'plantBrick plantStone masonPost5 aggregate'),
     ('Eastern construction relays', 'done plantIndustry and research land-mine and made land-mine >= 76 and stands roboport >= 20 and ghosts transport-belt <= 850',
@@ -499,7 +504,8 @@ def check_releases(compiled):
     for tag in ('plantCampus','goldSupply','redWorks','extraRed'):
         assert not re.search(r'\bresearch |\b(?:blueBay|plantAdvanced|gold|structures|plantMall)\b',late[tag]),tag
         assert ready[tag] <= starting | {'advanced-material-processing'},tag
-    assert late['bayPower']==late['redWorks'] and 'blueBay' not in late['bayPower']
+    assert late['bayPower']=='when done plantIndustry'
+    assert late['labLine']=='when done shop and done westResearch'
     assert late['goldSupply']==late['plantCampus']
     assert late['oreService']==late['chipAcid']==late['extraRed']
     for group,count in [('plantIndustry',28),('extraRed',24)]:
@@ -509,7 +515,8 @@ def check_releases(compiled):
         assert machines['assembling-machine-2']==count and not machines['assembling-machine-1']
         assert 'ghosts assembling-machine-1' not in late[group]
     assert 'done oreService' in late['plantNuclear'] and 'processing-unit' not in late['plantNuclear']
-    assert all('done '+tag in late['blueBay'] for tag in ('plantCampus','redWorks'))
+    assert all('done '+tag in late['blueBay'] for tag in ('plantOil','motorsLine','bayPower'))
+    assert all(tag not in late['blueBay'] for tag in ('plantCampus','redWorks'))
     assert late['dockHoses']==late['plantOil'] and late['aggregate']==late['plantBrick']
     assert late['dockOre']==late['dockPaving']==late['dockRamp']
     assert 'rocket-silo' not in late['dockPaving'] and 'research concrete' in late['dockPaving']

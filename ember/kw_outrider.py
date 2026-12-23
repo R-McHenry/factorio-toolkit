@@ -36,8 +36,19 @@ QUARRY="""  game --file spider.lua go 68,-6
   read 58,-24,82,12"""
 
 
+BOARDS="""  # Close the red circuit feed while the two eastern arms are still nearby.
+  game --file spider.lua go 12,-24
+  when arrived kit-spider
+  at +26s
+  game --file spider.lua go 48,-24
+  when arrived kit-spider
+  at +36s
+  game --file spider.lua state
+  read -7,-40,65,-15"""
+
+
 def circuit(dock=False):
-    lines=QUARRY.splitlines()
+    lines=BOARDS.splitlines()+QUARRY.splitlines()
     for i,(x,y,seconds) in enumerate(ROUTE):
         via='' if i else '165,-3 '
         lines.extend([f'  game --file spider.lua go {via}{x},{y}',
@@ -209,6 +220,11 @@ def audit():
     quarry_stop(plan)
     goals=manifest()
     path=stops(plan)
+    assert plan.count(BOARDS)==2 and plan.index(BOARDS)>plan.index('scoutHome:')
+    board=read_layout('kw_redpower_bank.fkp')
+    assert all(min(max(abs(x-i),abs(y+24)) for i in (12,48))<=18
+               for x,y in (board.xy(e) for e in board.entities.values()))
+    print('Both loaded passes cover all',len(board.entities),'eastern circuit sites.')
     def gap(x,y):
         return min(max(abs(x-i),abs(y-j)) for i,j in path)
     # The spider reported 21.213 tiles of construction reach on both personal

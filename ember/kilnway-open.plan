@@ -86,6 +86,15 @@ from steady50_ninety
   game --file kw_dock.lua reload
   at +166s
   game --file spider.lua state
+  # Close the red circuit feed while the two eastern arms are still nearby.
+  game --file spider.lua go 12,-24
+  when arrived kit-spider
+  at +26s
+  game --file spider.lua go 48,-24
+  when arrived kit-spider
+  at +36s
+  game --file spider.lua state
+  read -7,-40,65,-15
   game --file spider.lua go 68,-6
   when arrived kit-spider
   at +52s
@@ -129,6 +138,15 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   game --file kw_dock.lua shuttle
   at +180s
   game --file spider.lua state
+  # Close the red circuit feed while the two eastern arms are still nearby.
+  game --file spider.lua go 12,-24
+  when arrived kit-spider
+  at +26s
+  game --file spider.lua go 48,-24
+  when arrived kit-spider
+  at +36s
+  game --file spider.lua state
+  read -7,-40,65,-15
   game --file spider.lua go 68,-6
   when arrived kit-spider
   at +52s
@@ -303,6 +321,18 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   motorReturn: paste sb_motor_return.fkp @0,0 ghosts strict
   shopPort: paste kw_port.fkp @88,97 ghosts strict
 ]
+# Starter science belts and lab press
+[
+  when done shop and done westResearch
+  labLine: paste kw_supply_labline.fkp @0,0 ghosts strict
+  wire @3,64 medium-electric-pole @3,60 small-electric-pole copper
+  wire @12,38 medium-electric-pole @12,41 small-electric-pole copper
+]
+# Power across the blue bay
+[
+  when done plantIndustry
+  bayPower: paste kw_bay_power.fkp @0,0 ghosts strict
+]
 # Oil, plastic and sulfur
 [
   when done plantIndustry and stands roboport >= 13 and ghosts transport-belt <= 980
@@ -324,14 +354,12 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
 # Circuit banks
 [
   when done plantOil and stands roboport >= 15 and ghosts transport-belt <= 1100
-  bayPower: paste kw_bay_power.fkp @0,0 ghosts strict
   westBoards: paste sb_bank.fkp @0,0 ghosts strict
   eastBoards: paste sb_bank2.fkp @0,0 ghosts strict
   resinEast: paste kw_alloy_resin.fkp @0,0 ghosts strict
   redWorks: paste sb_redworks.fkp @0,0 ghosts strict
   launchSpine: paste sb_launch.fkp @0,0 ghosts strict
   wire @246,71 small-electric-pole @246,65 small-electric-pole copper
-  wire @228,71 small-electric-pole @232,71 small-electric-pole copper
   wire @232,71 small-electric-pole @238,67 small-electric-pole copper
   wire @238,67 small-electric-pole @244,67 small-electric-pole copper
   wire @244,67 small-electric-pole @246,71 small-electric-pole copper
@@ -360,13 +388,10 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   wire @46,69 small-electric-pole @45,75 small-electric-pole copper
   wire @46,81 small-electric-pole @46,87 small-electric-pole copper
 ]
-# Chemical science and labs
+# Chemical science
 [
-  when done plantOil and done westResearch and done plantCampus and done redWorks
+  when done plantOil and done motorsLine and done bayPower and stands roboport >= 14
   blueBay: paste kw_bay_science.fkp @0,0 ghosts strict
-  labLine: paste kw_supply_labline.fkp @0,0 ghosts strict
-  wire @3,64 medium-electric-pole @3,60 small-electric-pole copper
-  wire @12,38 medium-electric-pole @12,41 small-electric-pole copper
 ]
 # Brick and stone works
 [
@@ -662,6 +687,10 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   wire @175,21 small-electric-pole @179,25 small-electric-pole copper
 ]
 [
+  when done bayPower and done launchSpine
+  wire @228,71 small-electric-pole @232,71 small-electric-pole copper
+]
+[
   when done launchSpine and done structures
   wire @238,67 small-electric-pole @237,72 small-electric-pole copper
   wire @244,67 small-electric-pole @241,70 small-electric-pole copper
@@ -671,7 +700,7 @@ on oreShuttle repeat 15m when done shuttleDock and arrived kit-spider and stands
   wire @251,86 small-electric-pole @255,91 small-electric-pole copper
 ]
 [
-  when done plantCampus and done bayPower
+  when done bayPower and done plantCampus
   wire @228,100 small-electric-pole @228,105 small-electric-pole copper
 ]
 [
@@ -3404,7 +3433,7 @@ on coalDispatch repeat 60s when done quarrySeven and (ghosts iron-chest < 1 or b
 ]
 # East engine line. Extend it before electric engines and yellow begin drawing.
 [
-  when done motorReturn and done blueBay
+  when done motorReturn and done motorsLine and stands roboport >= 13
   engineReserve: paste kw_scholar_east.fkp @0,0 ghosts strict
   wire @167,77 small-electric-pole @164,78 small-electric-pole copper
   wire @167,104 small-electric-pole @167,110 small-electric-pole copper
