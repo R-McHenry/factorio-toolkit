@@ -44,11 +44,13 @@ hand("plates", -4, 4, "N", "iron-plate", when("iron-plate", ">", 250))     # the
 hand("ore", 3, 4, "N", "iron-ore", when("iron-ore", ">", 60))      # the oxidizer's ore first
 hand("ore2", 0, 4, "N", "iron-ore", when("iron-ore", ">", 60))
 L += [f"{k}: inserter {x},4 S" + when("iron-plate", "<", 400) for k, x in (("plate", 2), ("plate2", -1))]
-# three bays, one behind the other off the hub's south-west corner (they stand on even cells only, and count only where they touch): with its own ice, ore and rounds aboard the hub alone has 31 slots free
-L += ["cargo-bay -6,4", "cargo-bay -6,8", "cargo-bay -10,8"]
+# five bays, one behind the other off the hub's south-west corner (they stand on even cells only, and count only where they touch): with its own ice, ore and rounds aboard the hub alone has 31 slots free; three
+# filled up on the second trip to the second planet, with what the first goes on needing and its packs aboard, and the ship waited over Nauvis for good
+L += ["cargo-bay -6,4", "cargo-bay -6,8", "cargo-bay -10,8", "cargo-bay -6,12", "cargo-bay -10,12"]
 # power
 for y in (12, 15, 18):
-    L += [f"solar-panel {x},{y}" for x in (-9, -6, -3, 2, 5, 8)]
+    L += [f"solar-panel {x},{y}" for x in (-9, -6, -3, 2, 5, 8) if y > 12 or x > -6]
+L += ["solar-panel 8,6", "solar-panel 8,9"]
 L += ["substation 0,15", "post: medium-electric-pole -2,-5", "medium-electric-pole 1,-5"]
 L += [f"medium-electric-pole {x},{y}" for x, y in ((4, 1), (-5, 1), (1, 4), (1, 8), (-7, -12), (0, -12), (6, -12), (-5, -9), (1, -9), (5, -9),
                                                   (9, -4), (-9, -4), (11, -7), (-11, -8), (8, 22), (-8, 22))]

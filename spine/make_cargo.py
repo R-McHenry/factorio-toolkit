@@ -9,7 +9,9 @@ from make_landfall import MAKER, ROCKET
 
 ITEMS = json.load(open(os.path.join(HERE, "items.json")))        # item: [stack, how many one rocket lifts], from the game
 AS = {"curved-rail-a": "rail"}
-SLOTS = {"aquilo": 90}           # of a ship's slots (the freighters' 119), what its own ammunition, ore and fuel leave free
+SLOTS = {"aquilo": 90}           # of a ship's slots, what its own ammunition, ore and fuel leave free
+HOLD, STORES = 159, 47           # a freighter's slots (the hub and five bays); its own rounds, plates, ore, ice and carbon. What each planet before this one goes on needing rides
+SPARE = 10                       # along on every trip, and its packs: that comes off too, and some slots for what a last trip left aboard
 # the first trip goes down with the spider: the yard's pieces, its robots, ten carriers for the port, a few hands and poles over
 LAND = {"construction-robot": 50, "logistic-robot": 10, "medium-electric-pole": 10, "inserter": 2, "requester-chest": 2}
 GUNS = {"gun-turret": 30, "uranium-rounds-magazine": 200}
@@ -94,18 +96,23 @@ def makers():
     return got
 
 
+def slots_of(c):
+    return sum(-(-n // ITEMS[k][0]) for k, n in c.items())
+
+
 if __name__ == "__main__":
     known = makers()
     for planet in sys.argv[1:] or [*TRIPS, "nauvis"]:
         rows = []
         trips, made = TRIPS.get(planet, ((), ()))
-        room = SLOTS.get(planet, 63)
+        before = list(TRIPS)[:list(TRIPS).index(planet)] if planet in TRIPS else []
+        room = SLOTS.get(planet, HOLD - STORES - SPARE - sum(5 + slots_of(KEEP[p]) for p in before))
         for i, (files, more) in [(k, ([], v)) for k, v in HOME.items()] if planet == "nauvis" else \
                 list(enumerate(trips, 1)) + [("keep", ([], KEEP[planet])), ("own", ([], OWN))] + [(k, ([], v)) for k, v in WAYS.get(planet, {}).items()]:
             c = load(files, more, made if type(i) is int else [])
-            slots = sum(-(-n // ITEMS[k][0]) for k, n in c.items())
+            slots = slots_of(c)
             lifts = sum(n / ITEMS[k][1] for k, n in c.items())
-            print(f"{planet} {i}: {len(c)} items, {lifts:.1f} launches, {slots} slots" + (f" OVER {room}" if slots > room else ""))
+            print(f"{planet} {i}: {len(c)} items, {lifts:.1f} launches, {slots} slots" + (f" OVER {room}" if slots > room else f" of {room}"))
             print("   nobody makes:", *sorted(f"{k} {n}" for k, n in c.items() if k not in known and k not in FROM))
             rows.append(f'["{i}"] = {{' + ", ".join(f'["{k}"] = {n}' for k, n in sorted(c.items())) + "}")
         with open(os.path.join(OUT, f"cargo_{planet}.lua"), "w", newline="\n") as f:

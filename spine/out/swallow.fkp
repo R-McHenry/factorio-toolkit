@@ -72,22 +72,22 @@ net ox
 net stern
 net wa
 net wb
-w 0 copper bow/l/172 bow/l/178
-w 0 copper bow/l/174 bow/l/175
-w 0 copper bow/l/174 bow/l/183
-w 0 copper bow/l/174 bow/l/post
-w 0 copper bow/l/175 bow/l/177
-w 0 copper bow/l/176 bow/l/186
-w 0 copper bow/l/177 bow/l/178
-w 0 copper bow/l/179 bow/l/182
-w 0 copper bow/l/179 bow/l/188
-w 0 copper bow/l/180 bow/l/183
+w 0 copper bow/l/174 bow/l/180
+w 0 copper bow/l/176 bow/l/177
+w 0 copper bow/l/176 bow/l/185
+w 0 copper bow/l/176 bow/l/post
+w 0 copper bow/l/177 bow/l/179
+w 0 copper bow/l/178 bow/l/188
+w 0 copper bow/l/179 bow/l/180
 w 0 copper bow/l/181 bow/l/184
-w 0 copper bow/l/182 bow/l/post
-w 0 copper bow/l/183 bow/l/184
-w 0 copper bow/l/184 bow/l/187
-w 0 copper bow/l/185 bow/l/187
-w 0 copper bow/l/186 bow/l/188
+w 0 copper bow/l/181 bow/l/190
+w 0 copper bow/l/182 bow/l/185
+w 0 copper bow/l/183 bow/l/186
+w 0 copper bow/l/184 bow/l/post
+w 0 copper bow/l/185 bow/l/186
+w 0 copper bow/l/186 bow/l/189
+w 0 copper bow/l/187 bow/l/189
+w 0 copper bow/l/188 bow/l/190
 w stock red bow/l/cc bow/l/cm
 w stock red bow/l/cc bow/l/co
 w stock red bow/l/cc coal/l/in
@@ -243,8 +243,8 @@ e bow/l/141 inserter -10,22
 e bow/l/151 cargo-bay -6,4
 e bow/l/152 cargo-bay -6,8
 e bow/l/153 cargo-bay -10,8
-e bow/l/154 solar-panel -9,12
-e bow/l/155 solar-panel -6,12
+e bow/l/154 cargo-bay -6,12
+e bow/l/155 cargo-bay -10,12
 e bow/l/156 solar-panel -3,12
 e bow/l/157 solar-panel 2,12
 e bow/l/158 solar-panel 5,12
@@ -261,24 +261,26 @@ e bow/l/168 solar-panel -3,18
 e bow/l/169 solar-panel 2,18
 e bow/l/170 solar-panel 5,18
 e bow/l/171 solar-panel 8,18
-e bow/l/172 substation 0,15
-e bow/l/174 medium-electric-pole 1,-5
-e bow/l/175 medium-electric-pole 4,1
-e bow/l/176 medium-electric-pole -5,1
-e bow/l/177 medium-electric-pole 1,4
-e bow/l/178 medium-electric-pole 1,8
-e bow/l/179 medium-electric-pole -7,-12
-e bow/l/180 medium-electric-pole 0,-12
-e bow/l/181 medium-electric-pole 6,-12
-e bow/l/182 medium-electric-pole -5,-9
-e bow/l/183 medium-electric-pole 1,-9
-e bow/l/184 medium-electric-pole 5,-9
-e bow/l/185 medium-electric-pole 9,-4
-e bow/l/186 medium-electric-pole -9,-4
-e bow/l/187 medium-electric-pole 11,-7
-e bow/l/188 medium-electric-pole -11,-8
-e bow/l/189 medium-electric-pole 8,22
-e bow/l/190 medium-electric-pole -8,22
+e bow/l/172 solar-panel 8,6
+e bow/l/173 solar-panel 8,9
+e bow/l/174 substation 0,15
+e bow/l/176 medium-electric-pole 1,-5
+e bow/l/177 medium-electric-pole 4,1
+e bow/l/178 medium-electric-pole -5,1
+e bow/l/179 medium-electric-pole 1,4
+e bow/l/180 medium-electric-pole 1,8
+e bow/l/181 medium-electric-pole -7,-12
+e bow/l/182 medium-electric-pole 0,-12
+e bow/l/183 medium-electric-pole 6,-12
+e bow/l/184 medium-electric-pole -5,-9
+e bow/l/185 medium-electric-pole 1,-9
+e bow/l/186 medium-electric-pole 5,-9
+e bow/l/187 medium-electric-pole 9,-4
+e bow/l/188 medium-electric-pole -9,-4
+e bow/l/189 medium-electric-pole 11,-7
+e bow/l/190 medium-electric-pole -11,-8
+e bow/l/191 medium-electric-pole 8,22
+e bow/l/192 medium-electric-pole -8,22
 e bow/l/cc inserter 0,-9 circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":100}' circuit_enabled=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/cm inserter -3,-9 circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":400}' circuit_enabled=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
 e bow/l/co inserter 3,-9 circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":200}' circuit_enabled=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' use_filters=true
