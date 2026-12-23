@@ -1,0 +1,7 @@
+fkp 3 kw_loopwire
+inst tie literal origin 268,181 rot 0
+w 0 copper tie/1 tie/2
+w 0 copper tie/2 tie/3
+e tie/1 small-electric-pole 268,182
+e tie/2 small-electric-pole 268,187
+e tie/3 small-electric-pole 268,193

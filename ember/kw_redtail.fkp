@@ -1,0 +1,6 @@
+fkp 3 kw_redtail
+inst exporter module origin 266,92 rot 3 box -1,0,0,0
+inst exporter/tap literal origin 266,92 rot 3
+net exporter/overflow
+e exporter/tap/1 fast-inserter 266,92 connect_to_logistic_network=true filters='[{"index":1,"name":"advanced-circuit"}]' logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"advanced-circuit","type":"item"}}' use_filters=true
+e exporter/tap/2 storage-chest 266,93 W bar=1

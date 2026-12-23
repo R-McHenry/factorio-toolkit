@@ -6,6 +6,7 @@ local south=mode=="south"
 local y0,y1=south and -26 or -77,south and 45 or -9
 local x0,x1=237,315
 if mode=="core" then x0,x1,y0,y1=-83,82,-53,70 end
+if mode=="pit" then x0,x1,y0,y1=481,568,-171,-114 end
 local a=s.find_entities_filtered{force="enemy",type="unit",area={{x0,y0},{x1,y1}}}
 if #a==0 then return end
 local n=0

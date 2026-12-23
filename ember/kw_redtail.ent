@@ -1,0 +1,2 @@
+fast-inserter 0,0 E use_filters=true filters='[{"index":1,"name":"advanced-circuit"}]' connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"advanced-circuit","type":"item"}}'
+storage-chest -1,0 bar=1
