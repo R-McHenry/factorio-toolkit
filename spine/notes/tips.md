@@ -317,3 +317,10 @@
 - A file that is the sum of others takes their settings along: pasted over a landing pad it wiped what the pad asked for. The sum leaves out whatever has a list of its own.
 - What guards a place goes there with it, or before it. The far copper stood five hours before its lasers did, and was built three times over in that time.
 - Before a changed plan goes to a run that stands, ask what it costs (`lab/back.py`): the same change written two ways cost nothing or sixteen hours.
+- What everything hangs on must be able to drain, also when nobody eats. Fulgora's loop ran a hundred hours and locked the day the stock of packs was full: no hand feeds a recycler that still holds pieces, every
+  recycler held some, and the way back was full. A chest behind each, and a hand after it, and the pieces always have somewhere to go. Aquilo's ammonia hung the same way on its ice, and its heat on both.
+- A list of wants needs somebody at the other end who puts it by. Two of Aquilo's materials were asked of planets that made them and handed all of it on to the next machine; on the bench I had filled the hold by
+  hand and seen nothing. A bench that is helped along proves only what comes after the help (`lab/stocked.py` reads both ends).
+- Moving one study to the front moves another back, and something stands behind that one too. A ship lay ready but for one inserter that only a machine makes that is fed by chests that wait for a study I had put off.
+  The better answer was a plain inserter: ask first whether the rare part is needed.
+- Two orders for the same cell cancel each other (floor under floor: the robots build neither), and a hand on a mixed belt without a filter takes what jams its machine.
