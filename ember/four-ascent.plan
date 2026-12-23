@@ -67,9 +67,7 @@ on solarSteel repeat 137s when have steel-plate >= 80 and have solar-panel < 40 
   when built intake
   rimClear: decon -4,-11,4,-10 on platform-1
   when built rimClear
-  metalCollector: paste asteroid-collector @0,-11 N on platform-1
-  iceCollector: paste asteroid-collector @-3,-11 N on platform-1
-  carbonCollector: paste asteroid-collector @3,-11 N on platform-1
+  game --file kw_rimfill.lua order
 ]
 [
   when built midSpace

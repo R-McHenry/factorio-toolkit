@@ -1,9 +1,9 @@
 from kilnway_bridge215c
 [
   game --file kw_threat.lua
-  paste small-electric-pole @-309,54
+  paste kw_patchpole.fkp @-309,54 ghosts strict
   wire @-308,52 small-electric-pole @-309,54 small-electric-pole copper
-  paste small-electric-pole @-309,104
+  paste kw_patchpole.fkp @-309,104 ghosts strict
   wire @-308,101 small-electric-pole @-309,104 small-electric-pole copper
   game --file kw_ridge_contact.lua
 ]

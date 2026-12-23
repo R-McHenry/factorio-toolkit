@@ -61,7 +61,7 @@ from kilnway_copper420a
 [
   when done allot and made rocket-silo >= 1
   feedBack: paste kw_supply_flight.fkp @0,0 ghosts
-  paste transport-belt @350,104 W
+  paste kw_patchbelt.fkp @350,104 ghosts strict
 ]
 [
   when made rocket-silo >= 1 and have processing-unit >= 20

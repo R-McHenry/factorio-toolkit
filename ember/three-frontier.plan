@@ -74,7 +74,7 @@ on steamFeed repeat 60s when ghosts steam-engine >= 1 or ghosts pipe >= 10 do ga
 [
   oldMine0: decon 0,-45,0,-45
   when built oldMine0
-  mines0: paste assembling-machine-1 @0,-45
+  mines0: paste kw_patchshop.fkp @0,-45 ghosts strict
   when built mines0 and research land-mine
   recipe @0,-45 assembling-machine-1 land-mine
   carry steel-plate 8 in @0,-45
@@ -82,7 +82,7 @@ on steamFeed repeat 60s when ghosts steam-engine >= 1 or ghosts pipe >= 10 do ga
 [
   oldMine1: decon 0,-39,0,-39
   when built oldMine1
-  mines1: paste assembling-machine-1 @0,-39
+  mines1: paste kw_patchshop.fkp @0,-39 ghosts strict
   when built mines1 and research land-mine
   recipe @0,-39 assembling-machine-1 land-mine
   carry steel-plate 8 in @0,-39
@@ -90,7 +90,7 @@ on steamFeed repeat 60s when ghosts steam-engine >= 1 or ghosts pipe >= 10 do ga
 [
   oldMine2: decon 8,-45,8,-45
   when built oldMine2
-  mines2: paste assembling-machine-1 @8,-45
+  mines2: paste kw_patchshop.fkp @8,-45 ghosts strict
   when built mines2 and research land-mine
   recipe @8,-45 assembling-machine-1 land-mine
   carry steel-plate 8 in @8,-45
@@ -98,7 +98,7 @@ on steamFeed repeat 60s when ghosts steam-engine >= 1 or ghosts pipe >= 10 do ga
 [
   oldMine3: decon 8,-39,8,-39
   when built oldMine3
-  mines3: paste assembling-machine-1 @8,-39
+  mines3: paste kw_patchshop.fkp @8,-39 ghosts strict
   when built mines3 and research land-mine
   recipe @8,-39 assembling-machine-1 land-mine
   carry steel-plate 8 in @8,-39
