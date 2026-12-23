@@ -1,4 +1,0 @@
-   sushi-end parts no end of sushi net parts is a port of a buffer taking every item: iron-gear-wheel, iron-plate have nowhere to go
-   unrouted parts no route: parts: nowhere to start from; it is shut out of the area of loop (M14): a net written outside a module reaches it only at its edge ports, unless the script names it in Options.cross
-   partly-connected parts not connected: gear.take -> belts.feed: no carrier joins them (iron-gear-wheel); gear.take -> loop.put_w: no carrier joins them (iron-gear-wheel); gear.take -> loop.put_s: no carrier joins them (iron-gear-wheel)
-q Verdict(complete=False, unrouted=1, leaking=0, design_bound=0, limited=0, unresolved=1, unchecked=0) 2.9s

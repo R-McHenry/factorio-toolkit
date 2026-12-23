@@ -1,2 +1,0 @@
-   sushi-end parts no end of sushi net parts is a port of a buffer taking every item: iron-gear-wheel, iron-plate have nowhere to go
-h Verdict(complete=True, unrouted=0, leaking=0, design_bound=0, limited=0, unresolved=0, unchecked=0) 0.7s

@@ -1,3 +1,0 @@
-   unrouted parts no route: parts: nowhere to start from; it is shut out of the area of loop (M14): a net written outside a module reaches it only at its edge ports, unless the script names it in Options.cross
-   partly-connected parts not connected: iron.take -> gear.feed: no carrier joins them (iron-plate); iron.take -> belts.feed: no carrier joins them (iron-plate); iron.take -> loop.put_w: no carrier joins them (iron-plate); iron.take -> loop.put_s: no carrier joins them (iron-plate) ... 5 more
-f Verdict(complete=False, unrouted=1, leaking=0, design_bound=0, limited=0, unresolved=1, unchecked=0) 3.0s
