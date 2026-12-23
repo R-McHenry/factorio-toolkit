@@ -110,14 +110,14 @@ w 0 copper +power/p6 +power/p13
 w 0 copper +power/p6 +stands/p159_231
 w 0 copper +power/p11 +stands/p194_231
 w 0 copper +power/p12 +stands/p173_231
-w 0 copper +power/p13 +stands/p146_231
+w 0 copper +power/p13 +stands/p146_230
 w 0 copper +stands/p139_231 +stands/p139_238
-w 0 copper +stands/p139_231 +stands/p146_231
+w 0 copper +stands/p139_231 +stands/p146_230
 w 0 copper +stands/p139_238 +stands/p139_245
 w 0 copper +stands/p139_245 +stands/p139_252
 w 0 copper +stands/p139_252 +stands/p139_259
 w 0 copper +stands/p139_259 +stands/p139_266
-w 0 copper +stands/p173_231 +stands/p178_230
+w 0 copper +stands/p173_231 +stands/p178_231
 e +power/p0 medium-electric-pole 163,246 power=0
 e +power/p1 medium-electric-pole 186,243 power=0
 e +power/p2 medium-electric-pole 158,246 power=0
@@ -138,10 +138,10 @@ e +stands/p139_245 small-electric-pole 139,245
 e +stands/p139_252 small-electric-pole 139,252
 e +stands/p139_259 small-electric-pole 139,259
 e +stands/p139_266 small-electric-pole 139,266
-e +stands/p146_231 medium-electric-pole 146,231
+e +stands/p146_230 medium-electric-pole 146,230
 e +stands/p159_231 medium-electric-pole 159,231
 e +stands/p173_231 medium-electric-pole 173,231
-e +stands/p178_230 medium-electric-pole 178,230
+e +stands/p178_231 medium-electric-pole 178,231
 e +stands/p194_231 medium-electric-pole 194,231
 e b1/m/m chemical-plant 178,243 S recipe=battery
 e b2/m/m chemical-plant 184,243 S recipe=battery

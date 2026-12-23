@@ -122,6 +122,11 @@ class Stands:
                                    wires=tuple(lay.wires) + tuple(WireRec("0", "copper", *w) for w in sorted(ws))), list(key.values())
 
 
+# The research a compile is for: what the plan has done when the ribs stand, which gives a hand two items a swing and a bulk hand four. It costs 450 red and
+# green packs. Stated as "all", a hand is taken for four and a row whose cable came by one long hand passed as complete at 40 % of its speed.
+HANDS = ["inserter-capacity-bonus-2"]
+
+
 def order():
     from make_all import ORDER
     return ORDER
@@ -140,7 +145,7 @@ def ports_of(fk):
     return [tuple(map(int, l.split("@(")[1].split(")")[0].split(","))) for l in open(os.path.join(HERE, fk + ".fk"), encoding="utf8") if "= Port" in l]
 
 
-def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=(), research="all", edit=None,
+def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=(), research=None, edit=None,
              quiet=False, options=None, targets=None, gone=(), before=None, planet=None, joins=None, hold=(), later=None, over=(), but=()):
     """Compile NAME.fk (or `src`) into out/NAME.fkp and say what came of it. `joins`: the box whose standing poles it
     carries and joins, when that is less than its own. `edit(design, layout)` may return a
@@ -148,7 +153,7 @@ def district(name, box, src=None, params=None, effort=YELLOW, pole=IRON, keep=()
     file because the base has no more of them yet; `make_stores.py` gathers them into out/stores.fkp.
     `over`: cells the plan clears before it pastes this. `but`: findings (by code) that the make script answers for, saying why. `later`: {file: pieces} that go into out/FILE.fkp instead, by the start of their keys or by the box they lie in. `gone`: earlier districts (scaffolding) that no
     longer stand when this one is pasted. `planet`: its ground is ground-PLANET.txt and only `before` stands there."""
-    force(research=research)
+    force(research=research or HANDS)
     HARD = hard(planet) if planet else globals()["HARD"]
     before = list(before or ()) if planet else ["kit"] + list(before) if before is not None else ["kit"] + (order()[:order().index(name)] if name in order() else order())
     stands = Stands([b for b in before if b not in gone], lasting=name not in SCAFFOLD)

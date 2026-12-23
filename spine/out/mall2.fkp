@@ -196,11 +196,17 @@ w 0 copper +power/p7 +power/p20
 w 0 copper +power/p10 +power/p17
 w 0 copper +power/p11 +power/p18
 w 0 copper +power/p13 +power/p19
-w 0 copper +power/p15 +power/p21
+w 0 copper +power/p15 +power/p26
 w 0 copper +power/p16 +power/p17
 w 0 copper +power/p16 =counts/p1
 w 0 copper +power/p17 =counts/p1
-w 0 copper +power/p21 +stands/p44_255
+w 0 copper +power/p21 +power/p22
+w 0 copper +power/p21 +stands/p86_250
+w 0 copper +power/p22 +power/p23
+w 0 copper +power/p23 +power/p24
+w 0 copper +power/p24 +power/p25
+w 0 copper +power/p25 +stands/p44_255
+w 0 copper +power/p26 +stands/p44_255
 w 0 copper +stands/p44_255 +stands/p46_255
 w counts red =counts/p1 i5/l/out
 w counts red =counts/p1 i6/l/out
@@ -240,9 +246,15 @@ e +power/p17 medium-electric-pole 67,278 power=0
 e +power/p18 medium-electric-pole 76,262 power=0
 e +power/p19 medium-electric-pole 50,278 power=0
 e +power/p20 medium-electric-pole 82,276 power=0
-e +power/p21 medium-electric-pole 45,260 power=0
+e +power/p21 medium-electric-pole 79,246 power=0
+e +power/p22 medium-electric-pole 70,246 power=0
+e +power/p23 medium-electric-pole 61,246 power=0
+e +power/p24 medium-electric-pole 53,246 power=0
+e +power/p25 medium-electric-pole 44,246 power=0
+e +power/p26 medium-electric-pole 45,260 power=0
 e +stands/p44_255 medium-electric-pole 44,255
 e +stands/p46_255 medium-electric-pole 46,255
+e +stands/p86_250 medium-electric-pole 86,250
 e =counts/p1 medium-electric-pole 68,272
 e br/b/b transport-belt 86,272 W
 e br/l/h fast-inserter 85,272 E circuit_condition='{"comparator":"<","constant":20,"first_signal":{"name":"stone-brick","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"stone-brick","quality":"normal"}]' use_filters=true

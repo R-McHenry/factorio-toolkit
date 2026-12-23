@@ -70,7 +70,7 @@ if __name__ == "__main__":
     ent("gleba", works)
     ent("gleba_heat", heat)
     ring("ringgleba", 0, 21, 0, 6, (0, 5))
-    force(research="all")
+    force(research=HANDS)
     works_at = cells(standing_layout(elaborate(os.path.join(HERE, "gleba.fk")))) | rect(-80, -302, -56, -299) | rect(-58, -309, -57, -299)     # and where its own belts go
     district("gleba_yard", box=(-113, -288, -55, -270), planet="gleba", before=[], later={"gleba_silo": ["all/silo"]}, keep=works_at)
     line("gleba_jelly", works_at)

@@ -336,7 +336,7 @@ def lines(lay, wanted, box, sea):
 
 if __name__ == "__main__":
     ent("aquilo", works)
-    force(research="all")
+    force(research=HANDS)
     BOX = (-35, -33, 25, 17)
     sea = hard("aquilo")
     SITES["aquilo"] = sea - {(18, 0), (1, -22), (20, -21), (20, -20)}    # cells of sea filled for a corner of a machine

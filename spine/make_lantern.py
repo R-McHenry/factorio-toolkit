@@ -90,7 +90,7 @@ def floor(name, layout):
 def ship(name, box, keep=(), later=None):
     """Compile a platform: its fluids by the router, its wires, and the ground its paste lays under it. `keep`: cells its
     pipes stay off. `later`: {file: how the keys of its pieces start}, pasted by itself when they are made."""
-    force(research="all")
+    force(research=HANDS)
     d = elaborate(os.path.join(HERE, name + ".fk"))
     say, base = [f for f in d.findings if not f.warning], standing_layout(d)
     hub = rect(-4, -4, 3, 3)

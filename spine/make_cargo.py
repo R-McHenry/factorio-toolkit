@@ -48,7 +48,7 @@ TRIPS = {
     "vulcanus": ([(["vulcanus_yard"], {**LAND, **{k: 2 * n for k, n in GUNS.items()}}), (["vulcanus"], ROBOTS), (["vulcan_acid", "vulcan_calcite", "vulcan_coal", "vulcan_ore", "vulcanus_first", "vulcanus_cast"], {}), (["vulcanus_silo"], SILO)],
                  ["foundry", "big-mining-drill", "tungsten-carbide", "tungsten-ore"]),
     "fulgora": ([(["fulgora_base"], LAND), (["scrap"], {**ROBOTS, "accumulator": 5}), (["fulgora"], {}), (["fulgora_silo"], SILO)], ["electromagnetic-plant", "recycler", "holmium-plate"]),
-    "gleba": ([(["gleba_yard"], {**LAND, "rocket": 100}), (["gleba"], {**ROBOTS, "landfill": 40, "rocket-fuel": 90, "productivity-module": 8}), (["gleba_jelly", "gleba_yumako", "gleba_first", "gleba_more", "gleba_cells"], {"rocket": 200, "landfill": 100}), (["gleba_silo"], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage", "agricultural-tower", "yumako", "jellynut"]),
+    "gleba": ([(["gleba_yard"], {**LAND, "rocket": 100}), (["gleba"], {**ROBOTS, "rocket": 300, "landfill": 40, "rocket-fuel": 90, "productivity-module": 8}), (["gleba_jelly", "gleba_yumako", "gleba_first", "gleba_more", "gleba_cells"], {"rocket": 100, "landfill": 100}), (["gleba_silo"], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage", "agricultural-tower", "yumako", "jellynut"]),
     "aquilo": ([(["aquilo_west", "aquilo_pad"], {**LAND, "rocket-fuel": 600}), (["aquilo", "-aquilo_west", "-aquilo_pad"], ROBOTS), (["aquilo_lines", "aquilo_cells"], {}), (["aquilo_silo"], SILO)], ["cryogenic-plant", "ice-platform", "lithium-plate", "solid-fuel", "quantum-processor"]),
 }
 

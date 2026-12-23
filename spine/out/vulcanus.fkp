@@ -57,30 +57,30 @@ net stone
 cover power
 cover stands
 w 0 copper +power/p0 +power/p5
-w 0 copper +power/p0 +power/p6
-w 0 copper +power/p1 +power/p6
-w 0 copper +power/p3 +power/p21
+w 0 copper +power/p0 +power/p7
+w 0 copper +power/p1 +power/p7
+w 0 copper +power/p3 +power/p22
 w 0 copper +power/p4 +power/p15
-w 0 copper +power/p4 +power/p19
+w 0 copper +power/p4 +power/p20
 w 0 copper +power/p4 +power/p25
-w 0 copper +power/p5 +power/p22
-w 0 copper +power/p5 +power/p32
-w 0 copper +power/p7 +power/p21
-w 0 copper +power/p7 +power/p30
-w 0 copper +power/p10 +power/p26
-w 0 copper +power/p10 +power/p31
-w 0 copper +power/p13 +power/p24
-w 0 copper +power/p13 +power/p26
-w 0 copper +power/p14 +power/p28
-w 0 copper +power/p17 +power/p28
+w 0 copper +power/p5 +power/p23
+w 0 copper +power/p6 +power/p17
+w 0 copper +power/p6 +power/p26
+w 0 copper +power/p8 +power/p22
+w 0 copper +power/p8 +power/p30
+w 0 copper +power/p13 +power/p28
+w 0 copper +power/p14 +power/p31
+w 0 copper +power/p14 +power/p32
 w 0 copper +power/p18 +power/p28
-w 0 copper +power/p18 +power/p32
-w 0 copper +power/p18 +power/p34
-w 0 copper +power/p19 +power/p30
-w 0 copper +power/p20 +power/p29
-w 0 copper +power/p22 +power/p23
-w 0 copper +power/p22 +power/p31
+w 0 copper +power/p19 +power/p28
+w 0 copper +power/p19 +power/p32
+w 0 copper +power/p19 +power/p34
+w 0 copper +power/p20 +power/p30
+w 0 copper +power/p21 +power/p29
+w 0 copper +power/p23 +power/p24
+w 0 copper +power/p23 +power/p31
 w 0 copper +power/p25 +stands/p7_-43
+w 0 copper +power/p26 +power/p31
 w 0 copper +power/p29 +stands/p5_-43
 w 0 copper +power/p30 +power/p34
 w 0 copper +stands/p5_-43 +stands/p7_-43
@@ -89,27 +89,27 @@ e +power/p1 medium-electric-pole -12,-66 power=0
 e +power/p3 medium-electric-pole 21,-69 power=0
 e +power/p4 medium-electric-pole 18,-53 power=0
 e +power/p5 medium-electric-pole -9,-81 power=0
-e +power/p6 medium-electric-pole -13,-73 power=0
-e +power/p7 medium-electric-pole 17,-73 power=0
-e +power/p10 medium-electric-pole 7,-93 power=0
-e +power/p13 medium-electric-pole 7,-103 power=0
-e +power/p14 medium-electric-pole 1,-71 power=0
+e +power/p6 medium-electric-pole 4,-99 power=0
+e +power/p7 medium-electric-pole -13,-73 power=0
+e +power/p8 medium-electric-pole 17,-73 power=0
+e +power/p13 medium-electric-pole 1,-71 power=0
+e +power/p14 medium-electric-pole 4,-88 power=0
 e +power/p15 medium-electric-pole 26,-53 power=0
-e +power/p17 medium-electric-pole 2,-62 power=0
-e +power/p18 medium-electric-pole 2,-72 power=0
-e +power/p19 medium-electric-pole 14,-60 power=0
-e +power/p20 medium-electric-pole -5,-45 power=0
-e +power/p21 medium-electric-pole 21,-70 power=0
-e +power/p22 medium-electric-pole -8,-86 power=0
-e +power/p23 medium-electric-pole -17,-86 power=0
-e +power/p24 medium-electric-pole 11,-102 power=0
+e +power/p17 medium-electric-pole 11,-102 power=0
+e +power/p18 medium-electric-pole 2,-62 power=0
+e +power/p19 medium-electric-pole 2,-72 power=0
+e +power/p20 medium-electric-pole 14,-60 power=0
+e +power/p21 medium-electric-pole -5,-45 power=0
+e +power/p22 medium-electric-pole 21,-70 power=0
+e +power/p23 medium-electric-pole -8,-86 power=0
+e +power/p24 medium-electric-pole -17,-86 power=0
 e +power/p25 medium-electric-pole 10,-51 power=0
-e +power/p26 medium-electric-pole 5,-101 power=0
+e +power/p26 medium-electric-pole 4,-97 power=0
 e +power/p28 medium-electric-pole 2,-71 power=0
 e +power/p29 medium-electric-pole 1,-51 power=0
 e +power/p30 medium-electric-pole 14,-69 power=0
-e +power/p31 medium-electric-pole -1,-91 power=0
-e +power/p32 medium-electric-pole -3,-79 power=0
+e +power/p31 medium-electric-pole -3,-93 power=0
+e +power/p32 medium-electric-pole 1,-80 power=0
 e +power/p34 medium-electric-pole 8,-75 power=0
 e +stands/p5_-43 medium-electric-pole 5,-43 power=0
 e +stands/p7_-43 medium-electric-pole 7,-43 power=0
@@ -248,21 +248,17 @@ e ~calcite/b57 transport-belt 9,-89 net=calcite
 e ~calcite/b58 transport-belt 9,-90 net=calcite
 e ~calcite/b59 transport-belt 9,-91 net=calcite
 e ~calcite/b60 transport-belt 9,-92 net=calcite
-e ~calcite/b61 transport-belt 9,-93 net=calcite
-e ~calcite/b62 transport-belt 9,-94 net=calcite
-e ~calcite/b63 transport-belt 9,-95 net=calcite
-e ~calcite/b64 transport-belt 9,-96 net=calcite
-e ~calcite/b65 transport-belt 9,-97 net=calcite
-e ~calcite/b66 transport-belt 9,-98 net=calcite
-e ~calcite/b67 transport-belt 9,-99 net=calcite
-e ~calcite/b68 transport-belt 9,-100 net=calcite
-e ~calcite/b69 transport-belt 9,-101 net=calcite
-e ~calcite/b70 transport-belt 9,-102 net=calcite
-e ~calcite/b71 transport-belt 16,-60 W net=calcite
+e ~calcite/b61 transport-belt 9,-99 W net=calcite
+e ~calcite/b62 transport-belt 8,-99 W net=calcite
+e ~calcite/b63 transport-belt 7,-99 W net=calcite
+e ~calcite/b64 transport-belt 6,-99 W net=calcite
+e ~calcite/b65 transport-belt 16,-60 W net=calcite
 e ~calcite/i0 long-handed-inserter 7,-91 E net=calcite
-e ~calcite/i1 long-handed-inserter 7,-102 E net=calcite
+e ~calcite/i1 long-handed-inserter 6,-101 S net=calcite
 e ~calcite/i2 long-handed-inserter 16,-58 net=calcite
 e ~calcite/s0 splitter 17,-60 W net=calcite
+e ~calcite/u0 underground-belt 9,-93 net=calcite ug=in
+e ~calcite/u1 underground-belt 9,-98 net=calcite ug=out
 e ~carbide/b0 transport-belt -5,-74 E net=plate|carbide
 e ~carbide/b1 transport-belt -4,-74 E net=plate|carbide
 e ~carbide/i0 long-handed-inserter -2,-74 W net=carbide+plate
@@ -352,13 +348,13 @@ e ~copper/g2 pipe-to-ground 7,-73 S net=copper
 e ~copper/g3 pipe-to-ground 7,-83 net=copper
 e ~copper/g4 pipe-to-ground 7,-84 S net=copper
 e ~copper/g5 pipe-to-ground 7,-94 net=copper
-e ~copper/g6 pipe-to-ground 7,-96 S net=copper
-e ~copper/g7 pipe-to-ground 7,-106 net=copper
+e ~copper/g6 pipe-to-ground 7,-95 S net=copper
+e ~copper/g7 pipe-to-ground 7,-105 net=copper
 e ~copper/g8 pipe-to-ground 6,-107 E net=copper
 e ~copper/g9 pipe-to-ground 4,-107 W net=copper
 e ~copper/p0 pipe 0,-72 W net=copper
 e ~copper/p1 pipe 7,-72 W net=copper
-e ~copper/p2 pipe 7,-95 W net=copper
+e ~copper/p2 pipe 7,-106 W net=copper
 e ~copper/p3 pipe 7,-107 W net=copper
 e ~copper/p4 pipe 3,-107 W net=copper
 e ~iron/g0 pipe-to-ground -5,-83 W net=iron
@@ -465,17 +461,20 @@ e ~steam/p20 pipe 28,-45 W net=steam
 e ~steam/p21 pipe 27,-45 W net=steam
 e ~stone/b0 transport-belt 6,-97 E net=stone
 e ~stone/b1 transport-belt 7,-97 E net=stone
-e ~stone/b2 transport-belt 8,-97 net=stone
-e ~stone/b3 transport-belt 8,-98 net=stone
-e ~stone/b4 transport-belt 8,-99 net=stone
-e ~stone/b5 transport-belt 8,-100 net=stone
-e ~stone/b6 transport-belt 8,-101 net=stone
-e ~stone/b7 transport-belt 8,-102 net=stone
-e ~stone/b8 transport-belt 8,-103 net=stone
-e ~stone/b9 transport-belt 8,-104 net=stone
-e ~stone/b10 transport-belt 8,-105 E net=stone|stone
-e ~stone/b11 transport-belt 9,-105 E net=stone|stone
+e ~stone/b2 transport-belt 8,-97 E net=stone
+e ~stone/b3 transport-belt 9,-97 E net=stone
+e ~stone/b4 transport-belt 10,-97 net=stone
+e ~stone/b5 transport-belt 10,-98 net=stone
+e ~stone/b6 transport-belt 10,-99 net=stone
+e ~stone/b7 transport-belt 10,-100 net=stone
+e ~stone/b8 transport-belt 10,-101 net=stone
+e ~stone/b9 transport-belt 10,-102 net=stone
+e ~stone/b10 transport-belt 10,-103 net=stone
+e ~stone/b11 transport-belt 10,-104 net=stone
 e ~stone/b12 transport-belt 10,-105 E net=stone|stone
 e ~stone/b13 transport-belt 11,-105 E net=stone|stone
-e ~stone/li0 fast-inserter 7,-105 W net=stone
+e ~stone/b14 transport-belt 8,-102 E net=stone
+e ~stone/b15 transport-belt 9,-102 E net=stone
+e ~stone/li0 long-handed-inserter 8,-105 W net=stone
 e ~stone/li1 fast-inserter 6,-96 S net=stone
+e ~stone/li2 fast-inserter 7,-102 W net=stone

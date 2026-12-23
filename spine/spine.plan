@@ -498,17 +498,18 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua trash yumako jellynut spoilage iron-ore copper-ore stone
       game --file spider.lua go -76,-284
       at +2m
-      # the nests between the works and the yumako field, before anything is built there
+      # the nests between the works and the yumako field, before anything is built there. A rocket flies 36 cells and what comes out reaches 25 at most:
+      # it stands 33 off each and lets them come. With thirty rockets, 17 cells from one, it died
       game --file lua/launchers.lua rocket 75
       at +4m
-      game --file spider.lua go -100,-300 -100,-338
+      game --file spider.lua go -100,-300 -98,-328
       at +5s
       when arrived kit-spider
-      at +1m
-      game --file spider.lua go -130,-380 -142,-404
+      at +90s
+      game --file spider.lua go -100,-338 -118,-376 -125,-397
       at +5s
       when arrived kit-spider
-      at +1m
+      at +90s
       game --file spider.lua go -130,-380 -100,-338 -100,-300 -76,-284
       # the works first, down to the choppers, and only then what bears: fruit rots in an hour, and the towers pick the wild trees on their plots, some
       # eight hundred fruit, the moment they have power. Those give the first seeds
@@ -912,7 +913,7 @@ paste out/plant.fkp @0,0 ghosts
 ]
 on keep repeat 5m when alert no-research and built copper do research logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe
 on green repeat 1m when alert no-research and built science do research repair-pack automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2 research-speed-1 concrete landfill research-speed-2 railway solar-energy electric-energy-accumulators flammables bulk-inserter physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 stronger-explosives-1 efficiency-module automobilism
-on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives battery concrete modules productivity-module speed-module railway mining-productivity-1
+on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit bulk-inserter inserter-capacity-bonus-1 inserter-capacity-bonus-2 chemical-science-pack military-2 military-science-pack explosives battery concrete modules productivity-module speed-module railway mining-productivity-1
 on cracked when research advanced-oil-processing and built oil do paste out/oil.fkp @0,0 ghosts       # the recipes heavy oil needs
 on armed repeat 1m when alert no-research and built guard do research military-science-pack rocketry advanced-oil-processing lubricant land-mine electric-engine robotics
 on fence when built lake and built dig and have roboport >= 4 and have land-mine >= 300 do paste out/guard.fkp @0,0 ghosts      # the last side, round the lake

@@ -183,7 +183,7 @@ def fast(y0, y1):
 
 
 if __name__ == "__main__":
-    force(research="all")
+    force(research=HANDS)
     need = wants() | {(ITEM[g], r, s): q for (g, r, s), q in LEAN.items()}
     known = {(ITEM[g], r, s) for g, r, s in TAPS + LOADS} | {(it, r, "E") for r, it in PACKS.items()}
     for k in sorted(set(need) - known, key=str):

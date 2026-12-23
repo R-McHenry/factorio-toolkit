@@ -57,15 +57,15 @@ net stone
 cover power
 cover stands
 w 0 copper +power/p2 +power/p33
-w 0 copper +power/p8 +power/p9
-w 0 copper +power/p8 +power/p11
-w 0 copper +power/p8 +power/p33
-w 0 copper +power/p9 +power/p27
+w 0 copper +power/p9 +power/p10
+w 0 copper +power/p9 +power/p11
+w 0 copper +power/p9 +power/p33
+w 0 copper +power/p10 +power/p27
 w 0 copper +power/p11 +power/p12
 w 0 copper +power/p16 +power/p27
 e +power/p2 medium-electric-pole 7,-43 power=0
-e +power/p8 medium-electric-pole 2,-35 power=0
-e +power/p9 medium-electric-pole -6,-35 power=0
+e +power/p9 medium-electric-pole 2,-35 power=0
+e +power/p10 medium-electric-pole -6,-35 power=0
 e +power/p11 medium-electric-pole 2,-26 power=0
 e +power/p12 medium-electric-pole -6,-26 power=0
 e +power/p16 medium-electric-pole -15,-32 power=0
