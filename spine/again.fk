@@ -1,0 +1,3 @@
+# A piece that stands, set anew, written by make_again.py: see there.
+piece = Literal<file="ents/$which.ent"> @(0, 0)
+param which = share
