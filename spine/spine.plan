@@ -389,6 +389,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file lua/meter.lua surface=platform-1
       when built orbit
       game --file out/cargo_nauvis.lua pad=90,290 trip=all      # every pack that comes down, for the labs' loop
+      game --file lua/first.lua space-platform-thruster      # six studies stand before it, two hours of them
       game --file platform.lua create name=swallow
       when used space-platform-starter-pack >= 2
       at +2m
