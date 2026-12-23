@@ -396,19 +396,26 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/swallow_floor.lua surface=platform-2      # the floor goes up while the labs are at its thrusters
       at +45m                            # and stands before its collectors
       when research space-platform-thruster
+      game --file lua/first.lua uranium-ammo planet-discovery-vulcanus physical-projectile-damage-6      # what the first landing waits for
       ship: paste out/swallow.fkp @0,0 ghosts on platform-2
       game --file lua/meter.lua surface=platform-2
-      when built ship
-      game --file platform.lua create name=martin        # a second one like it goes up meanwhile, for Gleba and Aquilo
-      paste out/marks.fkp @0,0 ghosts
+      (
+        [
+          when built ship
+          game --file platform.lua create name=martin        # a second one like it goes up meanwhile, for Gleba and Aquilo
+          paste out/marks.fkp @0,0 ghosts
+          # first the spider: its yard goes up in one trip, then the spider empties its trunk and takes a rocket by itself
+          game --file out/cargo_vulcanus.lua hub=swallow trip=own as=own
+          game --file out/cargo_vulcanus.lua hub=swallow trip=1
+          game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100,spidertron>0 vulcanus:quiet>36000
+        ]
+        [
+          when built ring                    # the lasers hold the base from here on; the ship leaves with all of its load, some 28 rockets, and the spider
+          paste out/mark0.fkp @0,0 ghosts    # the mast calls it off its rounds
+          at +62m                            # the last of them: a round is an hour long
+        ]
+      )
       # vulcanus {
-      # first the spider: its yard goes up in one trip, then the spider empties its trunk and takes a rocket by itself
-      game --file out/cargo_vulcanus.lua hub=swallow trip=own as=own
-      game --file out/cargo_vulcanus.lua hub=swallow trip=1
-      game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100,spidertron>0 vulcanus:quiet>36000
-      when built ring                    # the lasers hold the base from here on; the ship leaves with all of its load, some 28 rockets, and the spider
-      paste out/mark0.fkp @0,0 ghosts    # the mast calls it off its rounds
-      at +62m                            # the last of them: a round is an hour long
       game --file spider.lua requests clear
       game --file spider.lua go 190,172 222,268 222,287
       at +5m
