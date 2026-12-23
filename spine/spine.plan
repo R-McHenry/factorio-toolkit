@@ -933,6 +933,18 @@ paste out/plant.fkp @0,0 ghosts
       when built frames and research laser-turret
       paste out/lasermaker.fkp @0,0 ghosts
     ]
+    [ # one maker makes every mine there is, and the sown grounds take four thousand an hour: the same one, a grade faster
+      when built yard and have assembling-machine-3 >= 1 and have speed-module >= 4
+      paste out/fast_oil.fkp @0,0 ghosts
+    ]
+    [ # a nest sat down past the sown ground, just out of its port's reach: mines at the edge for the nearest of its worms, then a port further on, and mines under the rest
+      when research coal-liquefaction and have land-mine >= 60
+      paste out/sown_edge.fkp @0,0 ghosts
+      at +15m
+      reach2: paste out/outpost_east.fkp @0,0 ghosts
+      when built reach2 and have land-mine >= 200
+      paste out/sown_east.fkp @0,0 ghosts
+    ]
   )
 ]
 [ game --file spider.lua go 38,62       # wood for poles: a stand of trees beside the coal patch

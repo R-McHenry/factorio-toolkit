@@ -1,0 +1,5 @@
+# written by make_lantern.py
+roboport 0,0
+substation -3,-1
+substation -14,-1
+substation -27,-1

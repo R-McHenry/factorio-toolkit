@@ -1,0 +1,12 @@
+fkp 3 outpost_east
+inst east literal origin 326,106 rot 0
+cover power
+cover stands
+w 0 copper +stands/p285_106 east/4
+w 0 copper east/2 east/3
+w 0 copper east/3 east/4
+e +stands/p285_106 substation 285,106
+e east/1 roboport 326,106
+e east/2 substation 323,105
+e east/3 substation 312,105
+e east/4 substation 299,105

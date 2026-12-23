@@ -18,7 +18,8 @@ WANT = {  # rib: {recipe or machine: modules}
     "silo": {"rocket-silo": [P] * 4, "rocket-fuel": [P] * 2},
 }
 # a rib whose machines all work and still hold up the rest: the same machines, a grade faster. out/fast_RIB.fkp
-FAST = {"yellow": {"low-density-structure": [P] * 4}}
+FAST = {"yellow": {"low-density-structure": [P] * 4},
+        "oil": {"land-mine": ["speed-module"] * 4}}      # one maker for every mine there is: the sown grounds take four thousand an hour
 for head, rib, want in [("mods_", *t) for t in WANT.items()] + [("fast_", *t) for t in FAST.items()]:
     lay, n = read_layout(os.path.join(OUT, rib + ".fkp")), 0
     keep = {}
