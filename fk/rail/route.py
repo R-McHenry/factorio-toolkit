@@ -8,7 +8,7 @@ import itertools
 import math
 from typing import NamedTuple
 
-from .track import Joint, Piece, cells, hits, on_grid, overlap, run, signal, turn
+from .track import Joint, cells, ends_of, hits, on_grid, overlap, run, signal, turn
 
 BEND = 3.0        # what a sixteenth of a turn costs beyond its length, in tiles
 #: where the left track of a pair stands from the right one, by heading (north, north-east); the rest by turning
@@ -104,7 +104,8 @@ def route(a, b, blocked, *, rails=(), cross=None, limit=400_000):
         under |= cells(p)
     if cross is not None:
         theirs = {(j[0], j[1], j[2] % 8) for p in rails for j in ends_of(p)}
-    if _shut(tuple(j.back for j in reversed(B)), blocked if cross is not None else blocked | under, pair):
+    shut = blocked if cross is not None else blocked | under
+    if _shut(tuple(j.back for j in reversed(B)), shut, pair) and not _shut(A, shut, pair):
         raise NoRoute(f"the way into the port at {B[0].x},{B[0].y} is closed")
     gx, gy, gh, _ = goal
 
@@ -160,7 +161,8 @@ def route(a, b, blocked, *, rails=(), cross=None, limit=400_000):
 
 
 def _shut(ends, blocked, pair, enough=1500):
-    """Whether only a few places can be reached from these ends: a port that is walled in is told at once."""
+    """Whether only a few places can be reached from these ends. Where that is so of one port and not of the other, the
+    one is walled in, which is told at once; where it is so of both, they may share a small box."""
     o = _offsets(ends[0].h).index((ends[1].x - ends[0].x, ends[1].y - ends[0].y)) if pair else 0
     seen = {(*ends[0], o)}
     todo = list(seen)
@@ -174,15 +176,6 @@ def _shut(ends, blocked, pair, enough=1500):
                 if len(seen) > enough:
                     return False
     return True
-
-
-def ends_of(p):
-    """The two joints of a piece, each heading out of it."""
-    from fk.facts import raildata as D
-    for (h, s), (n, px, py, d, gx, gy, gh) in D.STEP.items():
-        if n == p.name and d == p.d:
-            return Joint(p.x - px, p.y - py, (h + 8) % 16), Joint(p.x - px + gx, p.y - py + gy, gh)
-    raise ValueError(p)
 
 
 def block_signals(joints, pieces, free, others=(), every=24.0):

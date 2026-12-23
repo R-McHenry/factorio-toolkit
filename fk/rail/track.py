@@ -40,6 +40,22 @@ def on_grid(j) -> bool:
     return (j[0] % 2, j[1] % 2) == SPOT[j[2] % 8]
 
 
+def off_joint(j):
+    """How far a joint is from its spot of the grid: (0 or 1, 0 or 1)."""
+    return tuple((s - v) % 2 for s, v in zip(SPOT[j[2] % 8], j))
+
+
+#: (rail, direction) -> its one spot of the grid
+PLACE = {(n, d): ((SPOT[h % 8][0] + px) % 2, (SPOT[h % 8][1] + py) % 2)
+         for (h, _s), (n, px, py, d, *_to) in D.STEP.items()}
+
+
+def off_grid(p):
+    """How far a piece is from its spot of the grid: (0 or 1, 0 or 1)."""
+    want = PLACE.get((p.name, p.d % 8 if p.name in SYMMETRIC else p.d), (p.x, p.y))
+    return (want[0] - p.x) % 2, (want[1] - p.y) % 2
+
+
 def turn(x, y, k):
     """A point ``k`` quarter turns clockwise about (0, 0)."""
     for _ in range(k % 4):
@@ -85,3 +101,15 @@ def signal(j, facing=False):
     signal of a track used both ways."""
     x, y, d = D.OPPOSITE[(j[2] + 8) % 16] if facing else D.SIGNAL[j[2]]
     return j[0] + x, j[1] + y, d
+
+
+_ENDS = {(n, d): (Joint(-px, -py, (h + 8) % 16), Joint(gx - px, gy - py, gh))
+         for (h, _s), (n, px, py, d, gx, gy, gh) in D.STEP.items()}
+
+
+def ends_of(p):
+    """The two joints of a piece, each heading out of it."""
+    got = _ENDS.get((p.name, p.d % 8 if p.name in SYMMETRIC else p.d))
+    if got is None:
+        raise ValueError(f"a {p.name} has no direction {p.d}")
+    return tuple(Joint(p.x + j.x, p.y + j.y, j.h) for j in got)

@@ -41,6 +41,7 @@ from ..lang import syntax as S
 from ..lang import expr as X
 from ..report import Finding, Frozen
 from . import faces as facemod
+from . import rails as railmod
 from . import model as M
 from . import stack as stackmod
 
@@ -109,6 +110,8 @@ class _Elab:
         self.named_by = {}              # instance path -> (param, module): its kind by parameter (M37)
         self.faces = {}                 # module instance path -> {face name: faces.Face} (M46)
         self.face_ports = set()         # the ports a plug or a socket made (M46)
+        self.rail_ports = {}            # path -> model.RailPort (RL5)
+        self.tracks = []                # model.Track, a line each (RL6)
         self.pairs = {}                 # pair port path -> (its left lane's port, its right's) (G14)
 
     # -- findings and values -----------------------------------------------------------------
@@ -243,6 +246,8 @@ class _Elab:
             if isinstance(st, S.Net):
                 if not facemod.bundle(self, st, file, path, env):               # M49
                     self.net(st, file, path, env)
+            elif isinstance(st, S.Track):
+                railmod.track(self, st, file, path)             # RL6
             elif isinstance(st, S.PowerNet):
                 self.power_lines.append((path, st))
             elif isinstance(st, S.Signal):
@@ -814,6 +819,9 @@ class _Elab:
                 out.append(pp)
             elif pp in self.pairs:
                 self.pair_whole(pp, str(ref), line, file)
+            elif pp in self.rail_ports:
+                self.find("rail-net", pp, "a rail port is on a train net, not on a net of items "
+                          "(RL6)", line, file, advice=f"track NAME: {ref}")
             elif b in self.named_by:                            # M37: say which module it is
                 pname, mname = self.named_by[b]
                 have = sorted(p.name for p in self.ports.values()
@@ -1238,6 +1246,7 @@ def elaborate(source, params: dict | None = None, *, catalog=None,
     el.buffers()
     el.unmated()
     el.off_edge(area)
+    railmod.finish(el, area)                                    # RL2, RL5, RL7, RL8
 
     # power (M19, M26)
     power_nets, power, found = powermod.assign(el.instances, el.ports, el.power_lines)
@@ -1322,4 +1331,5 @@ def elaborate(source, params: dict | None = None, *, catalog=None,
         settings=tuple(settings), seeds=tuple(seeds), unroute=tuple(el.unroute), layout=layout,
         values=tuple(el.values), files=src.shas, area=area,
         data=Frozen({k: Frozen(v) for k, v in el.data.items()}),
+        rail_ports=Frozen(el.rail_ports), tracks=tuple(el.tracks),
         findings=tuple(el.findings), lines=tuple(lines))

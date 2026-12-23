@@ -150,15 +150,19 @@ def text_of(node, indent: str = "") -> str:
         out, last = [head + " {"], -1
         for ln in n.lanes:
             items = " | ".join(", ".join(_item(i) for i in lane) for lane in ln.items)
-            out.append("  " + _tail(f"{ln.name}: {ln.way}", items,
+            if ln.track:
+                items = "track"
+            out.append("  " + _tail(f"{ln.name}:" + (f" {ln.way}" if ln.way != "both" else ""), items,
                                     f"@{ln.at}" if ln.at != last + 1 else "",
                                     "" if ln.rate is None else "rate=" + " | ".join(
                                         rate_text(r) for r in (ln.rate if isinstance(ln.rate, tuple)
                                                                else (ln.rate,))),
                                     "" if not ln.limited else "limited" + (
                                         f' "{ln.limit}"' if ln.limit is not None else "")))
-            last = ln.at
+            last = ln.at + ln.track
         return "\n".join(out + ["}"])
+    if isinstance(n, S.Track):
+        return f"track {n.name}{' wait' * n.wait}: " + ", ".join(str(p) for p in n.ports)
     if isinstance(n, S.Data):
         return _data(n)
     if isinstance(n, S.Import):

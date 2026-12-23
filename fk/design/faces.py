@@ -25,7 +25,9 @@ FIT = "fit"
 
 @dataclass(frozen=True)
 class Face:
-    """A face where it stands: ``lanes`` is ((name, tile, (x, y)), ...) in the module's cells."""
+    """A face where it stands: ``lanes`` is ((name, tile, (x, y), (x, y)), ...) in the module's
+    cells: the first cell a lane crosses the edge of and the last, one cell for a belt, two for a
+    track (RL5)."""
     name: str
     role: str
     interface: str                 # as written, for messages
@@ -34,6 +36,7 @@ class Face:
     lanes: tuple
     even: bool                     # the interface is its own mate (M46)
     limits: tuple = ()             # ((lane, text or None), ...): the lanes written `limited` (N8)
+    wide: int = 1                  # the tiles of a lane: 2 where they are tracks, a rail port (RL5)
 
     def limited(self, lane):
         """The words `limited "TEXT"` a net on this lane carries."""
@@ -42,7 +45,7 @@ class Face:
 
     @property
     def width(self):
-        return self.lanes[-1][1]
+        return self.lanes[-1][1] + self.wide - 1
 
     def meets(self, other, inside=False) -> bool:
         """Whether this face can meet ``other``: of a module beside it, or, ``inside``, of the
@@ -54,8 +57,8 @@ class Face:
         one role run opposite ways round, so the first lane of one meets the last of the other."""
         if (self.role == other.role) == inside:
             return other.lanes
-        at = {t: ln for ln in other.lanes for t in (ln[1],)}
-        return tuple(at[self.width - t] for _n, t, _c in self.lanes)
+        at = {ln[1] + self.wide - 1: (*ln[:2], ln[3], ln[2]) for ln in other.lanes}
+        return tuple(at[self.width - ln[1]] for ln in self.lanes)
 
     def words(self):
         return f"a {self.interface} {self.role}"
@@ -68,7 +71,7 @@ def _turn(k, x, y):
 
 
 def _way(way, role):
-    return way if role == "plug" else {"in": "out", "out": "in"}[way]
+    return way if role == "plug" else {"in": "out", "out": "in", "both": "both"}[way]
 
 
 def _quiet(el, fn):
@@ -131,10 +134,12 @@ def face_of(el, st: S.Face, file, env):
         dx, dy = C.side_step(SIDES[(SIDES.index(st.at.side) + 1) % 4])
         if st.role == "socket":
             dx, dy = -dx, -dy
+        wide = 1 + idef.tracks
         return Face(st.name, st.role, st.kind, fid, st.at.side,
-                    tuple((ln.name, ln.at, (x + ln.at * dx, y + ln.at * dy)) for ln in idef.lanes),
+                    tuple((ln.name, ln.at, *((x + t * dx, y + t * dy) for t in
+                                             (ln.at, ln.at + wide - 1))) for ln in idef.lanes),
                     _even(idef, ienv, el),
-                    tuple((ln.name, ln.limit) for ln in idef.lanes if ln.limited))
+                    tuple((ln.name, ln.limit) for ln in idef.lanes if ln.limited), wide)
     return _quiet(el, look)
 
 
@@ -172,7 +177,11 @@ def ports(el, st: S.Face, file, path, node, env):
     face = el.faces.get(path, {}).get(st.name)
     if x is None or y is None or face is None:
         return
-    for ln, (_n, _t, (cx, cy)) in zip(idef.lanes, face.lanes):
+    if idef.tracks:
+        from . import rails
+        rails.port(el, st, idef, face, file, path, node)                        # RL5
+        return
+    for ln, (_n, _t, (cx, cy), _last) in zip(idef.lanes, face.lanes):
         name, way, cell = f"{st.name}.{ln.name}", _way(ln.way, st.role), (int(cx), int(cy))
         if isinstance(ln.rate, tuple):                          # two halves, a rate each
             el.pairs[f"{path}.{name}"] = (f"{path}.{name}.l", f"{path}.{name}.r")
@@ -229,9 +238,10 @@ def _target(el, ref, path, node, pending):
         raise _No(f"{name} has no plug or socket {ref.port} (it has: {have})")
     own = el.root.find(f"{el.root.name}/{cpath}")
     lanes, side = [], f.side
-    for n, t, (x, y) in f.lanes:
-        (cx, cy), side = own.edge(int(x), int(y), f.side).in_(node).at(node)
-        lanes.append((n, t, (cx, cy)))
+    for n, t, *ends in f.lanes:
+        got = [own.edge(int(x), int(y), f.side).in_(node).at(node) for x, y in ends]
+        side = got[0][1]
+        lanes.append((n, t, *(c for c, _s in got)))
     return replace(f, side=side, lanes=tuple(lanes)), False
 
 
@@ -449,12 +459,16 @@ def bundle(el, st: S.Net, file, path, env) -> bool:
                 "(M49)", st.line, file, advice="name the lanes: FACE.LANE")
         return True
     faces = [el.faces[p][n] for p, n in got]
+    if any(f.wide > 1 for f in faces):
+        el.find("face-net", where, "a rail port is on a train net, not on a net of items (RL6)", st.line,
+                file, advice=f"track {st.name}: " + ", ".join(str(c.ref) for c in ends))
+        return True
     if len({f.id for f in faces}) != 1:
         el.find("face-net", where, "the faces of this net are of different interfaces: "
                 + ", ".join(f"{c.ref} is {f.words()}" for c, f in zip(ends, faces)) + " (M49)",
                 st.line, file)
         return True
-    for ln, _t, _c in faces[0].lanes:
+    for ln, *_at in faces[0].lanes:
         for half in ("", ".l", ".r"):
             drv, con = [], []
             for c, (p, n) in zip(ends, got):
@@ -494,9 +508,10 @@ def join(el, file, path, node, env, line=0):
         own = node if inst is None else el.root.find(f"{el.root.name}/{p}")
         for n, f in el.faces.get(p, {}).items():
             faces[p, n] = f
-            for ln, _t, (x, y) in f.lanes:
-                (cell, side) = own.edge(int(x), int(y), f.side).in_(node).at(node)
-                at.setdefault(_canon(cell, side), []).append((p, n, ln))
+            for ln, _t, *ends in f.lanes:
+                for x, y in dict.fromkeys(ends):
+                    (cell, side) = own.edge(int(x), int(y), f.side).in_(node).at(node)
+                    at.setdefault(_canon(cell, side), []).append((p, n, ln))
     pairs = {}
     for on in at.values():
         for i, a in enumerate(on):
@@ -512,14 +527,19 @@ def join(el, file, path, node, env, line=0):
             continue                                    # the Stack has joined its own cells (M21)
         say = [_short(p, path) + n for p, n in (a, b)]
         ln = (ib or ia).line if ib or ia else line
-        meets = fa.meets(fb, inside) and len(lanes) == len(fa.lanes) and \
+        meets = fa.meets(fb, inside) and len(lanes) == len(fa.lanes) * fa.wide and \
             {x: y for x, y in lanes} == {x[0]: y[0] for x, y in zip(fa.lanes, fa.partner(fb, inside))}
         if not meets:
             if not {pp for p, n in (a, b) for pp in taken if pp.startswith(f"{p}.{n}.")}:
                 why = (f"{len(lanes)} of {max(len(fa.lanes), len(fb.lanes))} lanes touch"
+                       if fa.meets(fb, inside) and fa.wide == 1 else "they stand out of line"
                        if fa.meets(fb, inside) else f"{say[0]} is {fa.words()}, {say[1]} {fb.words()}")
                 el.find("face-touch", el.net_path(path, say[1]), f"{say[0]} and {say[1]} touch and do "
                         f"not meet: {why} (M49)", ln, file)
+            continue
+        if fa.wide > 1:
+            from . import rails
+            rails.meet(el, path, a, b, _plain(say[0]), ln, file)                # RL7
             continue
         for x, y in lanes:
             for half in ("", ".l", ".r"):

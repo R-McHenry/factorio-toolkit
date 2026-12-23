@@ -23,7 +23,7 @@ from .compile.write import write_layout as _write_layout, Written
 from .report import Finding, Misuse, Broken, DESIGN_BOUND, LIMITED, UNRESOLVED
 from .geom import Cell, Step, Dir, Edge, Box, Cells, Piece, Transform, Node
 from .design.model import (Design, Instance, Port, Net, Connection, PowerNet, Signal, WireNet,
-                           WireEnd, Setting, Seed)
+                           WireEnd, Setting, Seed, RailPort, Track)
 from .design.elaborate import elaborate as _elaborate
 from .design import search as _search, edit as _edit, power as _power
 from .layout import Layout, Entity, InstRec, WireRec, loads as layout_loads, dumps as layout_dumps
@@ -33,6 +33,8 @@ from .asks import step as _asks, policy as _policy
 from .router import Options, Effort, Obstacles, Routed, RouteRec, UnitRec, Plan
 from .router.options import Scoped
 from .router import calls as _router, standing as _standing, seeds as _seeds
+from .rail import lay as _rlay
+from .rail.lay import Tracked, TrackRec
 from .judge import Judged, JudgeRow, JudgeNet, Verdict
 from .judge import calls as _judge
 from .judge.ends import Ends, EndRow
@@ -133,6 +135,7 @@ def _asking(fn):
 
 
 plan_routes = _step("plan_routes")(_router.plan_routes)     # -> Plan (standing/seed planning)
+lay_tracks = _step("lay_tracks")(_rlay.lay_tracks)          # -> Tracked (RL9-RL12)
 route = _step("route")(_asking(_router.route))              # -> Routed (B9: a whole compile)
 route_unit = _step("route_unit")(_asking(_router.route_unit))   # B9: one unit
 route_net = _step("route_net")(_asking(_router.route_net))  # B9: one net

@@ -31,7 +31,7 @@ from ..report import Result, Frozen
 
 __all__ = ["NOKEY", "Instance", "Port", "Connection", "Net", "PowerNet", "Signal", "WireEnd",
            "WireNet", "Setting", "Seed", "Design", "DRIVER", "CONSUMER", "EDGE", "CELL", "WIRE",
-           "POWER", "MODULE", "STACK", "LITERAL"]
+           "POWER", "MODULE", "STACK", "LITERAL", "RailPort", "Track"]
 
 #: field metadata: left out of content keys (M30, U2)
 NOKEY = {"key": False}
@@ -187,6 +187,34 @@ class Setting:
 
 
 @dataclass(frozen=True)
+class RailPort:
+    """Where the track crosses the edge of a module (RL5). ``tracks`` is ((lane, way, (Edge, Edge)),
+    ...): a track is two tiles wide, so it crosses the edges of two cells; ``way`` is ``in``,
+    ``out`` or ``both``. ``fk.rail.ports`` gives the points and headings."""
+    path: str
+    instance: str = ""
+    name: str = ""
+    tracks: tuple = ()
+    line: int = 0
+    file: str = field(default="", metadata=NOKEY)
+
+
+@dataclass(frozen=True)
+class Track:
+    """One line of a train net (RL6): a train can drive between any two of ``ports``. ``net`` is
+    the net's path, the same for every line of the name; ``joined`` is its network, named by
+    the outermost net (RL7). ``made``: joined where two rail ports meet, with no line written."""
+    net: str
+    scope: str = ""
+    ports: tuple = ()               # rail port paths
+    wait: bool = False              # RL11
+    made: bool = False
+    joined: str = ""
+    line: int = 0
+    file: str = field(default="", metadata=NOKEY)
+
+
+@dataclass(frozen=True)
 class Seed:
     """A route piece the player owns, from a ``seed`` line or a script call (S4)."""
     net: str
@@ -226,6 +254,8 @@ class Design(Result):
     area: object = None             # the top level's own area (M13), in the root; None: unstated
     #: path -> the free data written there ("" is the file's own; M30); in no content key
     data: object = field(default=_EMPTY, metadata=NOKEY, compare=False)
+    rail_ports: object = _EMPTY     # path -> RailPort (RL5)
+    tracks: tuple = ()              # (Track, ...): the lines of the train nets (RL6)
 
     # -- reading -----------------------------------------------------------------------------
 

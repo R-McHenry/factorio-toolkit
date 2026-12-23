@@ -22,6 +22,7 @@ The grammar (the parser's docstring has it in full)::
               | '@' 'cells' ('(' e ',' e ')')+ | '@' 'cells' 'box' '(' e ',' e ')' '(' e ',' e ')'   # M17
               | '@' entity '.' 'fluid' N                                                 # M39 a fluid box
     net      := 'net' name word* ':' conns '->' conns data?                               # M23, M24
+    track    := 'track' name 'wait'? ':' ref (',' ref)*                                  # RL6, RL11
     word     := reach | 'hold' | 'limited' STRING?                                        # N3, S5, N8
     conn     := ref ('rate' '=' rate)? 'intermittent'? ('duty' '=' e)?                    # A5, A6, M25, A2
     power    := 'power' name ':' ref '->' ref                                             # M26
@@ -45,7 +46,7 @@ from dataclasses import dataclass, field
 
 __all__ = ["Expr", "Rate", "Word", "Raw", "Repeat", "Ref", "Area", "Place", "Data", "Import", "KindDef", "Param", "Inst",
            "PortAt", "Port", "Conn", "Net", "PowerNet", "Signal", "WireEnd", "Wire", "Set",
-           "Seed", "Unroute", "Module", "File", "REACH_MODES", "NET_WORDS", "CORE_KINDS"]
+           "Seed", "Unroute", "Track", "Module", "File", "REACH_MODES", "NET_WORDS", "CORE_KINDS"]
 
 #: N3
 REACH_MODES = ("reach belt", "reach lane", "balance belt", "balance lane", "any")
@@ -319,7 +320,9 @@ class Mate:
 
 @dataclass(frozen=True)
 class Lane:
-    """One belt of an interface (M45): its name, the way the plug's items cross, its items."""
+    """One belt of an interface (M45): its name, the way the plug's items cross, its items. Or one
+    track of it (RL4), two tiles wide, with no items: ``way`` is ``both`` where trains use it both
+    ways."""
     name: str
     way: str
     items: tuple                   # as Port.items
@@ -328,15 +331,20 @@ class Lane:
     limited: bool = False          # N8: a mixed lane says what limits it, as its net would
     limit: str | None = None
     line: int = 0
+    track: bool = False
 
 
 @dataclass(frozen=True)
 class Interface:
-    """``interface NAME<params> { LANE: out ITEMS ... }`` (M45)."""
+    """``interface NAME<params> { LANE: out ITEMS ... }`` (M45), or of tracks (RL4)."""
     name: str
     params: tuple = ()
     lanes: tuple = ()
     line: int = 0
+
+    @property
+    def tracks(self) -> bool:
+        return self.lanes[0].track
 
 
 @dataclass(frozen=True)
@@ -347,6 +355,15 @@ class Face:
     kind: str
     args: tuple
     at: PortAt
+    line: int = 0
+
+
+@dataclass(frozen=True)
+class Track:
+    """``track NAME [wait]: PORT, PORT`` (RL6): the rail ports a train can drive between."""
+    name: str
+    ports: tuple                   # (Ref, ...)
+    wait: bool = False             # RL11: a train may stop on the track that joins them
     line: int = 0
 
 

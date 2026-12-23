@@ -77,7 +77,9 @@ _FORMS = {
     "wire": "wire name red|green: a.out, b.out -> c.in",
     "set": "set ENTITY: field = value, field = value",
     "interface": "interface Name<param, ...> { lane: out ITEMS [@TILES] [rate=RATE] "
-                 "[limited \"TEXT\"] ... }",
+                 "[limited \"TEXT\"] ... }   |   interface Name { line: track }   |   "
+                 "interface Name { come: in track   go: out track @4 }",
+    "track": "track name [wait]: a.e, b.w",
     "plug": "plug name: Interface<param=value, ...> @(x, y, side)",
     "socket": "socket name: Interface<param=value, ...> @(x, y, side)",
     "seed": "seed NET: transport-belt 3,4 e",
@@ -104,6 +106,7 @@ class _Parser:
         self.i = 0
         self.path = path
         self.hint = ""          # the form of the statement being read: the advice when none is better
+        self.slanted = ""       # the face being read, whose side may be written as an angle (RL5)
 
     # -- the cursor ------------------------------------------------------------------------
     def peek(self, k=0) -> Tok:
@@ -468,11 +471,17 @@ class _Parser:
             form = f"{n.text}: out ITEMS"
             self.expect(":", "':' after the lane's name", form)
             t = self.peek()
-            if t.kind != "word" or t.text not in ("in", "out"):
+            if t.kind != "word" or t.text not in ("in", "out", "track"):
                 self.err(t, f"a lane is `in` or `out`, as the plug's items cross, got {self.got()}",
                          form)
             way = self.next().text
-            items = self.items(n.text, way, form)
+            track = way == "track" or (self.at("track") and self.same_line())        # RL4
+            if track:
+                items, way = (), "both" if way == "track" else way
+                if way != "both":
+                    self.next()
+            else:
+                items = self.items(n.text, way, form)
             at = rate = None
             if self.accept("@"):
                 e = self.cell_expr("the lane's place, in tiles from the first lane")
@@ -480,6 +489,8 @@ class _Parser:
                     self.err(t, "a lane's place is a whole number of tiles, 0 or more (M45)",
                              form + " @2")
                 at = int(e.tree[1])
+            if track and self.same_line() and (self.at("rate") or self.at("limited")):
+                self.err(self.peek(), f"{n.text} is a track: it has no {self.peek().text} (RL4)")
             if self.at("rate") and self.at("=", 1) and self.same_line():
                 r = self.next()
                 self.next()
@@ -499,15 +510,22 @@ class _Parser:
                     limit = self.next().text[1:-1]
             if any(ln.name == n.text for ln in lanes):
                 self.err(n, f"interface {name.text} has two lanes named {n.text} (M45)")
-            last = lanes[-1].at if lanes else -1
+            last = lanes[-1].at + lanes[-1].track if lanes else -1
             at = last + 1 if at is None else at
             if at <= last:
                 self.err(n, f"lane {n.text} stands at tile {at}, not after the lane before it, at "
                          f"tile {last} (M45)")
             lanes.append(syntax.Lane(n.text, way, items, at, rate, limited, limit,
-                                     n.line))
+                                     n.line, track))
         if not lanes:
             self.err(name, f"interface {name.text} has no lanes (M45)", _FORMS["interface"])
+        if any(ln.track for ln in lanes) and [(ln.way, ln.at) for ln in lanes if ln.track] not in (
+                [("both", 0)], [("in", 0), ("out", 4)]) or len({ln.track for ln in lanes}) > 1:
+            self.err(name, f"interface {name.text}: a rail port is one track used both ways, or two "
+                     "that stand 4 tiles apart, `in` first, for trains keep to the right; it has no "
+                     "belts beside them (RL4)",
+                     f"interface {name.text} {{ line: track }}   or   interface {name.text} "
+                     "{ come: in track   go: out track @4 }")
         self.hint = ""
         return syntax.Interface(name.text, params, tuple(lanes), line)
 
@@ -519,7 +537,9 @@ class _Parser:
         kind = self.word("an interface")
         args = self.args()
         tok = self.peek()
+        self.slanted = f"{role.text} {name.text}: a port at an angle"
         at = self.portat(name.text, "in")
+        self.slanted = ""
         if at.cell is None or at.lane is not None:
             self.err(tok, f"a {role.text} is written as the edge its first lane crosses (M46)",
                      f"{role.text} {name.text}: {kind.text} @(x, y, side)")
@@ -564,6 +584,9 @@ class _Parser:
 
     def side(self, tok: Tok):
         m = _SIDE.match(tok.text) if tok.kind == "word" else None
+        if not m and self.slanted and re.fullmatch("[nesw]{2,3}", tok.text):
+            self.err(tok, f"{self.slanted} ({tok.text}) is not supported yet: a rail port stands "
+                     "straight across an edge, n, e, s or w (RL5)")
         if not m:
             self.err(tok, f"{tok.text!r} is not a side: n, e, s or w, with L or R for a lane (G14)",
                      "@w, @wL, @(x, y, w), @(x, y, wL)")
@@ -801,6 +824,21 @@ class _Parser:
         return syntax.Net(name.text, drivers, consumers, reach, hold, limited, self.data_opt(), line,
                           limit)
 
+    def track(self) -> syntax.Track:
+        """``track NAME [wait]: PORT, PORT`` (RL6)."""
+        line = self.expect("track").line
+        name = self.name("a train net")
+        form = f"track {name.text}: a.e, b.w"
+        wait = self.accept("wait") is not None if self.at("wait") else False
+        self.expect(":", "':' after the train net's name; the one word it takes is `wait` (RL6)", form)
+        ports = [self.ref()]
+        while self.accept(","):
+            ports.append(self.ref())
+        if self.at("->") or self.at("rate"):
+            self.err(self.peek(), f"train net {name.text} has rail ports only, with commas between "
+                     "them: no arrow, no items and no rate (RL6)", form)
+        return syntax.Track(name.text, tuple(ports), wait, line)
+
     def power(self) -> syntax.PowerNet:
         line = self.expect("power").line
         name = self.name("a power net")
@@ -897,6 +935,8 @@ class _Parser:
             node = self.face()
         elif w == "net":
             node = self.net()
+        elif w == "track" and self.peek(1).kind == "word":
+            node = self.track()
         elif w == "power":
             node = self.power()
         elif w == "signal":
@@ -923,8 +963,8 @@ class _Parser:
                      "module Name box (x0, y0) (x1, y1) {")
         else:
             self.err(t, f"{w!r} begins no statement",
-                     "name = Kind<...> @(x, y)   or one of: port, net, power, signal, wire, set, "
-                     "seed, unroute, data")
+                     "name = Kind<...> @(x, y)   or one of: port, net, track, power, signal, wire, "
+                     "set, seed, unroute, data")
         # the statement ends at the end of its line unless a list continues
         n = self.peek()
         if n.kind != "eof" and n.line == self.last_line() and n.text != "}":

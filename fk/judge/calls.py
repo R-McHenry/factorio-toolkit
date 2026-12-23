@@ -132,6 +132,13 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
                 f = _turned_finding(g, a, b, f"{a}, {b}", UNRESOLVED)
                 stray.append(f)
                 found.append(f)
+        # RL13: the train nets, each line of them driven on the rails as they stand
+        from ..rail.judge import judge_tracks
+        more, fs, off, said = judge_tracks(design, layout, cat) if not unit else ((), (), (), ())
+        nets += more
+        found += fs
+        stray += off
+        lines += said
     verdict = verdict_of(nets, stray)
     lines.append(verdict.line())
     return Judged(rows=tuple(rows), nets=tuple(nets), verdict=verdict, findings=tuple(found),
