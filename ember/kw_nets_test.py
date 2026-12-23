@@ -135,6 +135,8 @@ def test():
     from kw_rigshop import build as rigshop
     ironworks()
     rigshop()
+    from kw_clockwork import build as arm_gears
+    arm_gears()
 
 
 if __name__=='__main__':

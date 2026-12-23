@@ -2410,15 +2410,23 @@ on portIron repeat 120s when time >= 104m and made roboport < 10 and (time < 115
   when built bluePort and built blueBay
   request @11,-1 requester-chest chemical-science-pack=100 military-science-pack=12 production-science-pack=12 utility-science-pack=12 space-science-pack=30 automation-science-pack=40 logistic-science-pack=40
 ]
-# Independent arm supply for the science rows and their feeders.
+# Direct gears for long arms, plus a pickup for other workshops.
+[
+  at 96m55s
+  when done caseShop and done longBin
+  armGears: paste kw_clockwork.fkp @0,0 ghosts strict
+  carry iron-plate 60 in @4,5
+]
+on armBlanks repeat 120s when time >= 101m and done armGears and (ghosts long-handed-inserter >= 4 or have iron-gear-wheel < 24) and have iron-plate >= 36 do carry iron-plate 36 in @4,5
+# The fast inserter bench sits across the science belt under the same grid.
 [
   at 98m30s
   when research fast-inserter
-  quickArms: paste sb_fast.fkp @0,0 ghosts strict
+  quickArms: paste sb_fast.fkp @1,7 ghosts strict
   when built quickArms
-  carry inserter 20 in @4,5
-  carry iron-plate 40 in @4,5
-  carry electronic-circuit 40 in @4,5
+  carry inserter 20 in @5,12
+  carry iron-plate 40 in @5,12
+  carry electronic-circuit 40 in @5,12
 ]
 # Paired red circuits and chemical science. The return belts feed this bus slice.
 
@@ -2478,11 +2486,9 @@ on caseStock repeat 60s when time >= 98m and built caseShop and ghosts storage-c
   at 104m
   carry inserter 16 in @0,6
   carry iron-plate 16 in @0,6
-  carry iron-gear-wheel 16 in @0,6
   at 110m
   carry inserter 24 in @0,6
   carry iron-plate 24 in @0,6
-  carry iron-gear-wheel 24 in @0,6
 ]
 [
   at 100m
@@ -2506,19 +2512,18 @@ on caseStock repeat 60s when time >= 98m and built caseShop and ghosts storage-c
 [
   when done plantBulk and built quickArms
   when made fast-inserter >= 12
-  carry inserter 40 in @4,5
-  carry iron-plate 80 in @4,5
-  carry electronic-circuit 80 in @4,5
+  carry inserter 40 in @5,12
+  carry iron-plate 80 in @5,12
+  carry electronic-circuit 80 in @5,12
   when made fast-inserter >= 52
-  carry inserter 40 in @4,5
-  carry iron-plate 80 in @4,5
-  carry electronic-circuit 80 in @4,5
+  carry inserter 40 in @5,12
+  carry iron-plate 80 in @5,12
+  carry electronic-circuit 80 in @5,12
 ]
 # Keep supplying long arms whenever the builds have used the starter batches.
-on longBatch repeat 90s when time >= 112m and done longBin and done caseShop and ghosts long-handed-inserter >= 6 and have long-handed-inserter < 10 and have inserter >= 8 do [
-  carry inserter 12 in @0,6
-  carry iron-plate 12 in @0,6
-  carry iron-gear-wheel 12 in @0,6
+on longBatch repeat 120s when time >= 112m and done longBin and finished @0,6 >= 32 and ghosts long-handed-inserter >= 6 and have long-handed-inserter < 10 do [
+  carry inserter 10 in @0,6
+  carry iron-plate 10 in @0,6
 ]
 # The north copper header feeds (236,22). The red circuit row taps plastic and greens.
 
