@@ -1,7 +1,7 @@
 Tools for looking, and for benches: game folders of their own (`C:\fk\.game\spine-lab` and the like) where things may be made from nothing. Nothing of a bench
 goes into the run but what it taught. The first line of each file says what it does and how it is called.
 
-- the design, on paper: `checks.py` (runs `clash` `cut` `touch` `runon` `laps` `fed` `idle` `whole` `hang` `reach` `hands` `drops`), `nets.py`, `grid.py` and `ground.py` (letters), `cargo.py`, `dryway.py`,
+- the design, on paper: `checks.py` (runs `clash` `techs` `cut` `touch` `runon` `laps` `fed` `idle` `whole` `hang` `reach` `hands` `drops`), `nets.py`, `grid.py` and `ground.py` (letters), `cargo.py`, `dryway.py`,
   `farmsite.py`, `footing.py`
 - a game as it stands: `all.sh`, `last.py`, `said.py`, `lacks.lua`, `short.lua`, `find.lua`, `stores.lua`, `ports.lua`, `power.lua`, `columns.lua`, `ores.lua`, `nests.lua`,
   `units.lua`, `onbelt.lua`, `gleba_now.lua`

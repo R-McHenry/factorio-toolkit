@@ -373,8 +373,8 @@ paste out/plant.fkp @0,0 ghosts
       at +2m
       game --file out/lantern_floor.lua surface=platform-1
       orbit: paste out/lantern.fkp @0,0 ghosts on platform-1
+      game --file lua/meter.lua surface=platform-1
       when built orbit
-      wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-1
       game --file out/cargo_nauvis.lua pad=90,290 trip=all      # every pack that comes down, for the labs' loop
       when research space-platform-thruster
       game --file platform.lua create name=swallow
@@ -383,8 +383,8 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/swallow_floor.lua surface=platform-2
       at +90m                            # its floor stands before its collectors
       ship: paste out/swallow.fkp @0,0 ghosts on platform-2
+      game --file lua/meter.lua surface=platform-2
       when built ship
-      wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-2
       game --file platform.lua create name=martin        # a second one like it goes up meanwhile, for Gleba and Aquilo
       paste out/marks.fkp @0,0 ghosts
       # vulcanus {
@@ -532,8 +532,8 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_fulgora.lua hub=swallow trip=keep as=fulgora
       game --file out/cargo_nauvis.lua hub=swallow trip=fulgora as=home2
       twin: paste out/swallow.fkp @0,0 ghosts on platform-3
+      game --file lua/meter.lua surface=platform-3
       when built twin
-      wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-3
       game --file out/cargo_gleba.lua hub=martin trip=own as=own
       # fulgora }
       # gleba {
@@ -707,9 +707,9 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/albatross_floor.lua surface=platform-4
       at +3h
       hull: paste out/albatross.fkp @0,0 ghosts on platform-4
+      game --file lua/meter.lua surface=platform-4      # on the ghost: with nothing to tell them the crushers filled the hold with ore, and the last four parts had no slot
+      when built hull                                   # and its freight after its parts
       game --file out/cargo_aquilo.lua hub=albatross trip=far as=own
-      when built hull
-      wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-4
       when research planet-discovery-aquilo
       game --file out/cargo_aquilo.lua hub=albatross trip=1 as=west
       game --file out/cargo_aquilo.lua hub=albatross trip=2
@@ -1131,7 +1131,7 @@ on skyward repeat 1m when alert no-research and research nuclear-power do resear
 on meanwhile repeat 1m when alert no-research and research weapon-shooting-speed-4 do research laser-turret laser-weapons-damage-1
 on besides repeat 1m when alert no-research and research laser-weapons-damage-1 do research worker-robots-storage-1 laser-weapons-damage-2 stronger-explosives-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank rocket-silo
 on rich repeat 1m when alert no-research and made production-science-pack >= 50 and made utility-science-pack >= 50 do research military-4 uranium-ammo effect-transmission automation-3 worker-robots-storage-2 worker-robots-speed-3
-on above repeat 1m when alert no-research and built orbit do research space-platform-thruster logistic-system planet-discovery-vulcanus physical-projectile-damage-6 weapon-shooting-speed-6 laser-weapons-damage-3 laser-shooting-speed-1 laser-shooting-speed-2 laser-weapons-damage-4 laser-shooting-speed-3 planet-discovery-fulgora planet-discovery-gleba speed-module-2 productivity-module-2 stronger-explosives-4 stronger-explosives-5 stronger-explosives-6
+on above repeat 1m when alert no-research and built orbit do research space-platform-thruster circuit-network logistic-system planet-discovery-vulcanus physical-projectile-damage-6 weapon-shooting-speed-6 laser-weapons-damage-3 laser-shooting-speed-1 laser-shooting-speed-2 laser-weapons-damage-4 laser-shooting-speed-3 planet-discovery-fulgora planet-discovery-gleba speed-module-2 productivity-module-2 stronger-explosives-4 stronger-explosives-5 stronger-explosives-6
 on metal repeat 1m when alert no-research and research metallurgic-science-pack do research asteroid-reprocessing
 on farmed repeat 1m when alert no-research and research agricultural-science-pack do research carbon-fiber rocket-turret stronger-explosives-7 advanced-asteroid-processing
 on worlds repeat 1m when alert no-research and research metallurgic-science-pack and research electromagnetic-science-pack and research agricultural-science-pack do research planet-discovery-aquilo
