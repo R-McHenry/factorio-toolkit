@@ -262,3 +262,5 @@
   hole carries nothing at all, a belt with one hole loses a belt. Guns every twenty-eight cells over them, inside a port's reach.
 - Count a hold with everything that rides: the trip, what the planets before go on needing, their packs, the ship's own rounds. Each list alone fitted; together they filled 116 of 119 slots, and the ship
   waited for six more slots of iron that no rocket could bring.
+- A trigger that repeats starts its block over, wherever the last round has got to. So a round has no open wait in it (put the stock it needs in the trigger's own condition), begins and ends at home, and is
+  a good deal shorter than its beat. The spider died of the one `when have rocket >= 200` in the middle of its patrol.
