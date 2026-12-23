@@ -548,8 +548,8 @@ paste out/plant.fkp @0,0 ghosts
           paste out/share.fkp @0,0 ghosts
         ]
         [ # and the same for the nest right under the far field's south side
-          far1: paste out/outpost_far.fkp @0,0 ghosts
-          when built far1
+          under1: paste out/outpost_far.fkp @0,0 ghosts
+          when built under1
           paste out/sown_far.fkp @0,0 ghosts
         ]
         [ # two big worms sit past the first stand's reach and shoot its robots: a port further on, once what shot at that place is dead
