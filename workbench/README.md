@@ -5,7 +5,7 @@ those of the machine they were written on.
 
 | Here | What it is | State |
 |---|---|---|
-| `KICKOFF.md` | the draft kickoff for a run planned from both ends | draft, not started |
+| `KICKOFF.md` | the brief of Keystone, a run planned from both ends | running in a session of its own |
 | `TOPICS.md` | what is built, open and next | |
 | `matekit/` | belt modules that mate, and the game tests of the bus and sushi roads | done |
 | `railkit/` | rail modules that mate, a graph model of them, the same network in the game | done |

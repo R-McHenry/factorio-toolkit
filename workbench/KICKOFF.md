@@ -1,10 +1,5 @@
 # Keystone: plan the whole game from both ends, then play it once
 
-*Draft for Rory to go over. Nothing has been started. "Keystone" is a suggested name: the stone where two halves of an arch
-meet. The points still to settle are at the end, and come out before this is sent.*
-
----
-
 You are planning a complete Factorio run with the fk toolkit: from the starting kit to winning the game, which happens when
 one of your platforms reaches the solar system edge. You will design it, test it in pieces, and join the pieces into one plan.
 Only at the very end do you play that plan for real, once, from the start.
@@ -77,7 +72,8 @@ Start the real run when all of this is true:
 4. The risky moments have each worked several times, with room to spare: clearing nests, each landing, each ship's trip,
    and above all the last one.
 
-Write half a page saying why you believe it is ready, then play from the start. If it fails, you have learned something about the
+Write half a page saying why you believe it is ready, send it to Rory, and wait for their yes. That is the one place where you stop
+and ask. Then play from the start. If it fails, you have learned something about the
 plan: fix the plan and play from the start again. Do not nurse a failing run along by hand.
 
 ## Learn from the other three
@@ -134,8 +130,9 @@ almost 16 hours for twenty plain labs. Check it, then let it size your science.
 
 ## Where you work
 
-- You are in a cloud session. The toolkit is the repository you start in, on the branch `claude/mating-and-keystone`: version 0.4.0, plus
-  modules that join face to face (`fk help design`, and `examples/mating`). Use it as it is. Its `CLAUDE.md` is for the people building the toolkit, not for you.
+- You are in a cloud session, in the toolkit's repository, already on the right branch. Use the toolkit as it is. Its `CLAUDE.md` is for
+  the people building it, not for you, and `workbench/` is other work that you can ignore.
+- Save this brief as `keystone/BRIEF.md` first, and read it again whenever you have lost the thread.
 - Everything of yours goes in `keystone/`, on a branch of your own named `claude/keystone`. Do not push to `main`. Leave everyone else's folders alone.
 - **This machine is temporary.** Commit and push after every finished step. Saves stay behind when the machine goes, so anything
   you need again must be rebuildable from your files. Write down how long that takes.
@@ -170,14 +167,4 @@ almost 16 hours for twenty plain labs. Check it, then let it size your science.
 
 At each finished layer, a few plain sentences: the layers done on each side, the stand-ins left, what the gap in the middle is
 now, and what comes next. Add a picture when there is something to see. Say plainly what failed and what has not been tested.
-
----
-
-## To settle before this is sent
-
-Settled: it runs in a cloud session, not on the GitHub runner.
-
-1. **Does it ask before the real run?** As drafted, it writes its half page and goes ahead.
-2. **How freely may it borrow?** As drafted, it learns from the other three but designs everything itself, the last ship included.
-3. **Which toolkit?** As drafted, 0.4.0 with the mating work. The newer toolkit and Tern's folder are not on GitHub yet; its own
-   folder is separate, so a newer toolkit can be merged in later.
+Then carry on without waiting for an answer. If Rory writes, that comes first.

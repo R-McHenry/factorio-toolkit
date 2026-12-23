@@ -31,11 +31,11 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
 - **Two sushi intersections, one port:** with splitters (a small ring of its own), and without (four belts, one giant loop). Without
   splitters, a closed block of roads makes a second loop that never mixes; one splitter intersection on the block joins them.
 
-## Drafted, waiting for Rory
+## Running
 
-- **Keystone, a planning run from both ends** (`KICKOFF.md`): forward from the kit and backward from the winning ship, with stand-ins
-  on test benches until the halves meet, then one fair play from the start. It will run in a
-  cloud session; the setup is tested. To settle: whether it asks before the real run, how freely it borrows, and which toolkit it uses.
+- **Keystone, a planning run from both ends** (brief in `KICKOFF.md`): its own cloud session, with its work on the branch `claude/keystone`.
+  Forward from the kit and backward from the winning ship, with stand-ins on test benches until the halves meet. It asks before the one
+  real run, learns from the other players but designs everything itself, and uses toolkit 0.4.0 from this branch.
 
 ## Open
 
