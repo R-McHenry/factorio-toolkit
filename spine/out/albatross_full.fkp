@@ -121,6 +121,10 @@ inst tube3 module origin -15,-6 rot 0 box -1,-1,1,1
 inst tube3/l literal origin -15,-6 rot 0
 inst tube4 module origin 14,-6 rot 0 box -1,-1,1,1
 inst tube4/l literal origin 14,-6 rot 0
+inst tube5 module origin -15,-10 rot 0 box -1,-1,1,1
+inst tube5/l literal origin -15,-10 rot 0
+inst tube6 module origin 14,-10 rot 0 box -1,-1,1,1
+inst tube6/l literal origin 14,-10 rot 0
 inst w1 module origin -9,6 rot 0 box -1,-1,1,1
 inst w1/m literal origin -9,6 rot 0
 inst w2 module origin 8,6 rot 0 box -1,-1,1,1

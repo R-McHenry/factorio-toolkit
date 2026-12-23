@@ -190,3 +190,7 @@ is about to take from. What I do: always `--of NAME`.
 `paste out/swallow.fkp @0,0 on platform-2` (a bench, no `ghosts`) over the ship as it flew: "foundation under 9 cells pasted", the open cells an asteroid collector needs at its front. The three collectors said
 "no path" from then on, the ship ran out of carbon a leg later and hung over Vulcanus; pasted again, they were refused. What worked: the nine tiles back to empty space by hand, collectors last. The same with `ghosts` ("foundation under 12 cells as ghosts, for the hub to build") over the standing lantern: "no path" at once, before a tile was laid. On a new platform, with the
 floor laid first by its own script, it has not happened.
+
+## A collector with no direction written stops the ground check
+`asteroid-collector 0,0` in an entity file, no letter behind it: the compile is fine, and `check_ground` ends in `TypeError: int() argument must be ... not 'NoneType'` (`facts/platform.py`, `edge_rule`), for the one ship
+of three and not the others. Expected: no direction is north, as for every other entity. What I do: write `N` (`ents/north.ent`).

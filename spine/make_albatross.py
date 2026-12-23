@@ -40,7 +40,7 @@ for x in (-10, -3, 6):
 for y in (-3, 35 + D // 12 * 3):
     RAIL += [f"railhandw{y}: inserter -13,{y} E", f"railhande{y}: inserter 12,{y} W"]
 L += [f"transport-belt {x},-10 W" for x in range(9, -11, -1)]
-L += ["underground-belt -11,-10 W ug=in", "underground-belt -13,-10 W ug=out", "fast-inserter -14,-10 E"]
+L += ["fast-underground-belt -11,-10 W ug=in", "fast-underground-belt -17,-10 W ug=out", "fast-inserter -18,-10 E"]      # under the ring and the corner's rocket turret
 # the hub has 59 slots, a bay 20 more, and a full hub stops everything. It leaves for the edge with its ammunition made:
 # rockets 100, magazines 50, railgun rounds 60 (ten a slot), explosives 16 and plates 15 for what it shoots on the way, ore 10, carbon 6, ice 6,
 # and steel, cable, cells, floor 10: 273 of 299.
@@ -52,7 +52,7 @@ for key, x, chunk, product, n in (("cm", -3, "metallic", "iron-ore", 500), ("cc"
 # behind it, over the chunks' row
 L += [f"long-handed-inserter {x},-9 N" for x in (-9, -7, 7, 9)]
 # the sides and the stern
-L += ["fast-inserter -13,-6 E", "fast-inserter 12,-6 W"]        # none astern: they only shoot at what has passed
+L += [f"fast-inserter {x},{y} {d}" for y in (-6, -10) for x, d in ((-13, "E"), (12, "W"))]        # none astern: they only shoot at what has passed
 for y in (1, 16, 31, 31 + D // 2, FOOT - 1):
     L += [f"fast-inserter -13,{y} E", f"fast-inserter 12,{y} W"]
 # a magazine works on each flank: the ring's ore through two furnaces straight into the maker, magazines back on the ring.

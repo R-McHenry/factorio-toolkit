@@ -206,9 +206,9 @@ transport-belt -7,-10 W
 transport-belt -8,-10 W
 transport-belt -9,-10 W
 transport-belt -10,-10 W
-underground-belt -11,-10 W ug=in
-underground-belt -13,-10 W ug=out
-fast-inserter -14,-10 E
+fast-underground-belt -11,-10 W ug=in
+fast-underground-belt -17,-10 W ug=out
+fast-inserter -18,-10 E
 cm: inserter -3,-9 N use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":500}'
 cc: inserter 0,-9 N use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":300}'
 co: inserter 3,-9 N use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":300}'
@@ -218,6 +218,8 @@ long-handed-inserter 7,-9 N
 long-handed-inserter 9,-9 N
 fast-inserter -13,-6 E
 fast-inserter 12,-6 W
+fast-inserter -13,-10 E
+fast-inserter 12,-10 W
 fast-inserter -13,1 E
 fast-inserter 12,1 W
 fast-inserter -13,16 E

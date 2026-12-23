@@ -34,11 +34,11 @@ module Thrust box (-2, -2) (1, 2) {
   port ox: in thruster-oxidizer @(-2, 0, w)
 }
 module Collector box (-1, -1) (1, 1) {
-  m = Literal<file="ents/single.ent", entity=asteroid-collector> @(0, 0)
+  m = Literal<file="ents/north.ent", entity=asteroid-collector> @(0, 0)
   port out: out metallic-asteroid-chunk, carbonic-asteroid-chunk, oxide-asteroid-chunk @cells box (-1, -1) (1, 1)
 }
 module Low box (-1, -1) (1, 1) {        # downstream of the ice crusher: its ice goes overboard
-  m = Literal<file="ents/single.ent", entity=asteroid-collector> @(0, 0)
+  m = Literal<file="ents/north.ent", entity=asteroid-collector> @(0, 0)
   port out: out metallic-asteroid-chunk, carbonic-asteroid-chunk @cells box (-1, -1) (1, 1)
 }
 bow = Bow @(0, 0)

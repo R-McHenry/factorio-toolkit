@@ -293,3 +293,8 @@
 - An order that is only in the notes is not an order. "The lake first" stood in the design for days while the plan pasted yellow science and platform floor before it, and the two took three and a half thousand steel
   an hour from under four centrifuges that wanted two hundred. Ask of a thing in short supply where the last hour of it went (`lab/eats.lua`), then put the gate where the answer is.
 - What multiplies the scarce thing goes in the moment it can run. The steelworks waited for a science that itself waited for steel.
+- A paste over a landing pad that stands wipes what it asks for. The labs went two hours without a pack from orbit, and the ships stood overhead with full holds. What is set by hand on a thing is said again after
+  any paste that names it.
+- A ship mends itself from its own hold or not at all. At three quarters of the last leg one hit took a turret and one tile of the ring belt; there were rounds for hours aboard and not one spare belt, so the ring stood,
+  every gun ran dry, and the ship was gone in ninety seconds. Spares of everything the guns hang on cost eight slots.
+- A test flight that is lost leaves nothing to look at. Saved every two minutes, the last minute can be flown again as often as it takes (`lab/voyage.sh`).

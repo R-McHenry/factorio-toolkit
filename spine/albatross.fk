@@ -83,6 +83,8 @@ tube2 = Rocket @(7, -7)
 gun6 = Gun @(10, -7)
 tube3 = Rocket @(-15, -6)
 tube4 = Rocket @(14, -6)
+tube5 = Rocket @(-15, -10)      # two to a corner: with one the bow's four stood empty by turns in the thick of it
+tube6 = Rocket @(14, -10)
 gun7 = Gun @(-14, 1)
 gun8 = Gun @(14, 1)
 gun9 = Gun @(-14, 16)
@@ -103,7 +105,7 @@ kiln7 = Kiln @(-15, 19)
 kiln8 = Kiln @(-15, 27)
 gun17 = Gun @(-8, 52)
 gun18 = Gun @(9, 52)
-arms = Want<bill=[{index: 1, type: item, name: firearm-magazine, quality: normal, comparator: "=", count: 80}, {index: 2, type: item, name: rocket, quality: normal, comparator: "=", count: 140}, {index: 3, type: item, name: railgun-ammo, quality: normal, comparator: "=", count: 14}]> @(9, 2)
+arms = Want<bill=[{index: 1, type: item, name: firearm-magazine, quality: normal, comparator: "=", count: 120}, {index: 2, type: item, name: rocket, quality: normal, comparator: "=", count: 280}, {index: 3, type: item, name: railgun-ammo, quality: normal, comparator: "=", count: 40}]> @(9, 2)
 stuff = Want<bill=[{index: 1, type: item, name: ice, quality: normal, comparator: "=", count: 60}, {index: 2, type: item, name: iron-ore, quality: normal, comparator: "=", count: 80}, {index: 3, type: item, name: carbon, quality: normal, comparator: "=", count: 100}]> @(9, 4)
 metal = Crush<chunk=metallic-asteroid-chunk, recipe=metallic-asteroid-crushing, product=iron-ore, short=500> @(-3, 0)
 coal = Crush<chunk=carbonic-asteroid-chunk, recipe=carbonic-asteroid-crushing, product=carbon, short=300> @(0, 0)
@@ -141,7 +143,7 @@ se1 = SteamTurbine @(5, 36)
 se2 = SteamTurbine @(5, 41)
 port rounds: in firearm-magazine, rocket, railgun-ammo @(5, -1, w)         # two hands from the hub, each told by `arms` or `stuff` what is short
 port loose: in ice, iron-ore, carbon @(5, 0, w)
-net ring limited "the hands from the hub stop at what `arms` and `stuff` want on it": rounds, loose -> gun1.ammo, gun2.ammo, gun3.ammo, gun4.ammo, gun5.ammo, gun6.ammo, gun7.ammo, gun8.ammo, gun9.ammo, gun10.ammo, gun11.ammo, gun12.ammo, gun13.ammo, gun14.ammo, gun15.ammo, gun16.ammo, gun17.ammo, gun18.ammo, tube1.ammo, tube2.ammo, tube3.ammo, tube4.ammo, rail1.ammo, rail2.ammo, rail3.ammo, rail4.ammo, rail5.ammo, rail6.ammo, rail7.ammo, kiln1.ore, kiln2.ore, kiln3.ore, kiln4.ore, kiln5.ore, kiln6.ore, kiln7.ore, kiln8.ore, w1.feed, w2.feed, oxid.feed, oxid2.feed, fuel.feed, fuel2.feed
+net ring limited "the hands from the hub stop at what `arms` and `stuff` want on it": rounds, loose -> gun1.ammo, gun2.ammo, gun3.ammo, gun4.ammo, gun5.ammo, gun6.ammo, gun7.ammo, gun8.ammo, gun9.ammo, gun10.ammo, gun11.ammo, gun12.ammo, gun13.ammo, gun14.ammo, gun15.ammo, gun16.ammo, gun17.ammo, gun18.ammo, tube1.ammo, tube2.ammo, tube3.ammo, tube4.ammo, tube5.ammo, tube6.ammo, rail1.ammo, rail2.ammo, rail3.ammo, rail4.ammo, rail5.ammo, rail6.ammo, rail7.ammo, kiln1.ore, kiln2.ore, kiln3.ore, kiln4.ore, kiln5.ore, kiln6.ore, kiln7.ore, kiln8.ore, w1.feed, w2.feed, oxid.feed, oxid2.feed, fuel.feed, fuel2.feed
 port cell: in uranium-fuel-cell @(0, 7, n)          # one belt down between the bays for cells, one back up for the spent
 port spent: out depleted-uranium-fuel-cell @(1, 7, n)
 net cells: cell -> r.fuel
