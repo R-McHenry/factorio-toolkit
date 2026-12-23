@@ -185,3 +185,8 @@ Expected: a finding, or the two read as one net. What I do: `district` counts th
 `python -m fk remove --dropped copper2.fkp` (the old design's file, on a bench) took 3,682 pieces, the design's own 1,700 among them, with the steelworks, the far iron and the far coal: "a paste standing where the
 layout stands" is any paste with one row on one of the layout's cells, and districts that hang on each other's poles share those. Expected: the rows of pastes of that name, or a line that says which other pastes it
 is about to take from. What I do: always `--of NAME`.
+
+## A free paste over a standing ship floors the space before its collectors
+`paste out/swallow.fkp @0,0 on platform-2` (a bench, no `ghosts`) over the ship as it flew: "foundation under 9 cells pasted", the open cells an asteroid collector needs at its front. The three collectors said
+"no path" from then on, the ship ran out of carbon a leg later and hung over Vulcanus; pasted again, they were refused. What worked: the nine tiles back to empty space by hand, collectors last. As ghosts, with the
+floor laid first by its own script, it has never happened.
