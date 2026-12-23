@@ -72,6 +72,10 @@ Your own pieces
       m = Literal<file="ents/single.ent", entity=wooden-chest> @(0, 0)
       port take: out $item @cells (0, 0)
     }
+The cells of an @cells port may have any shape: list cells and boxes, `@cells (0, 0) box (2, 0) (4, 0)
+(1, 3)`. Hands reach whatever of the module stands on them, and the router picks where. A belt loop
+that stores items is a module `buffer` with an @cells port on the loop's belts: nets put onto it and
+take from it as from a chest, each its own item.
 A Literal stands entities from an .ent file (one per line: `[key:] entity x,y [DIR] [k=v]`).
 Every entity must stay inside the module's box.
 Belts of your own are checked through nets. Say what they carry with a port at each end and a net

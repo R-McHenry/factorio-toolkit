@@ -107,10 +107,9 @@ def _item(i) -> str:
 def _portat(a: S.PortAt) -> str:
     if a.fluid is not None:
         return f"@{a.fluid[0]}.fluid{a.fluid[1]}"           # M39
-    if a.box is not None:
-        return f"@cells box {_cell(a.box[0])} {_cell(a.box[1])}"
     if a.cells is not None:
-        return "@cells " + " ".join(_cell(c) for c in a.cells)
+        return "@cells " + " ".join(f"box {_cell(c[0])} {_cell(c[1])}" if S.is_box(c)
+                                    else _cell(c) for c in a.cells)
     side = (a.side or "") + (a.lane or "")
     if a.cell is not None:
         return f"@({a.cell[0].text}, {a.cell[1].text}, {side})"

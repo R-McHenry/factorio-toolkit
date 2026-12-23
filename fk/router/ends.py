@@ -20,7 +20,7 @@ from ..geom import cells as C
 from ..layout.record import key_owner, owner_kind
 from . import standing as st
 from .problem import Machine, Owner
-from .ground import _choose_edge, _leaf_area_cells, _scope_cells
+from .ground import _choose_edge, _leaf_area_cells, _scope_cells, shut_cells
 
 
 #: the stand-in carrier of an edge port nothing stands at
@@ -54,20 +54,25 @@ class _Carrier:
 _FEED = ("pickup", "drop", "mine")
 
 
-def _belts_of(g, key, drivers):
+def _belts_of(g, key, drivers, module=None):
     """The belts of the player's own that feed machine ``key`` through inserters (consumer) or
-    that its inserters drop on (driver)."""
+    that its inserters drop on (driver). ``module``: by no inserter of this module's."""
+    from ..judge.flat import within
     out = set()
     if key not in g.nodes:
         return out
     if drivers:
         for ins, via in g.succ.get(key, ()):
+            if module and within(g.nodes[ins].owner, module):
+                continue
             if via == "mine" and g.nodes[ins].carrier:          # a drill drops on a belt itself
                 out.add(ins)
             elif via == "pickup":
                 out |= {b for b, v in g.succ.get(ins, ()) if v == "drop" and g.nodes[b].carrier}
     else:
         for ins, via in g.pred.get(key, ()):
+            if module and within(g.nodes[ins].owner, module):
+                continue
             if via == "drop":
                 out |= {b for b, v in g.pred.get(ins, ()) if v == "pickup" and g.nodes[b].carrier}
     return out
@@ -111,7 +116,7 @@ def _port_cells(design, gs, node):
 _BELT_KINDS = ("transport-belt", "underground-belt", "splitter")
 
 
-def _split(design, table, layout, g, graph, cellsets, handed=None):
+def _split(design, table, layout, cat, g, graph, cellsets, handed=None):
     """A group cut where it passes through the player's own belts (N1, S3, J7): [(carried net
     name, sub-group)], or [(g.name, g)] when it is not cut.
 
@@ -215,7 +220,7 @@ def _split(design, table, layout, g, graph, cellsets, handed=None):
                 hands.append((fc, ent))
             belts.append((fc.role, ent.key))
         carried = _carried_fluid if g.fluid else _carried
-        if belts and carried(graph, layout, cellsets, own, belts):
+        if belts and carried(graph, layout, cat, cellsets, own, belts):
             if inside and handed is not None:
                 # M16 (pass 57): the inside part reads its own side (the module's belt at each
                 # port, and its own machines that load it) and hands it across the connector,
@@ -235,9 +240,10 @@ def _split(design, table, layout, g, graph, cellsets, handed=None):
             # TEST: S3 M16 tests/test_p59_hand_standing_line.py one hand from the module's own
             #       belt into the machine beside it, nothing else placed
             ends = []
-            missing = [c for c in own if not g.fluid and _hand_missing(graph, layout, cellsets, c)]
+            missing = [c for c in own
+                       if not g.fluid and _hand_missing(graph, layout, cat, cellsets, c)]
             rest = [c for c in own if c not in missing]
-            if missing and (not rest or carried(graph, layout, cellsets, rest, belts)):
+            if missing and (not rest or carried(graph, layout, cat, cellsets, rest, belts)):
                 ends = [_line_end(graph, layout, cellsets, fc, ent, missing) for fc, ent in hands]
             if not ends or any(e is None for e in ends):
                 if all(_boxed(design, fc.port) for fc, _ent in hands):
@@ -461,18 +467,97 @@ def _line_end(graph, layout, cellsets, fc, ent, own):
     return dataclasses.replace(fc, machine=e.key, edge=None, cells=(layout.xy(e),), inner=False)
 
 
-def _hand_missing(graph, layout, cellsets, c):
+def _stands(layout, cat, cellsets, c) -> list:
+    """The entities end ``c`` stands on: the machine it names, or everything on its port's cells a
+    hand can take from or drop into (M17). What the port's module has there comes before what
+    else stands there."""
+    from ..judge.carriers import HOLDER_TYPES
+    from ..judge.flat import within
+    ent = layout.entities.get(c.machine) if c.machine else None
+    if ent is not None:
+        return [ent]
+    ents = list({cellsets[x].key: cellsets[x] for x in c.cells if x in cellsets}.values())
+    if len(ents) > 1:
+        ents = [e for e in ents if within(e.owner, c.module)] or ents
+        ents = [e for e in ents if cat.kind(e.name) in HOLDER_TYPES
+                or cat.kind(e.name) in _BELT_KINDS] or ents
+    return ents
+
+
+def _hand_belts(graph, layout, cat, cellsets, c) -> set:
+    """``_belts_of`` over the entities end ``c`` stands on; on a port of several, by the hands
+    from outside its module alone."""
+    ents = _stands(layout, cat, cellsets, c)
+    out = set()
+    for e in ents:
+        out |= _belts_of(graph, e.key, c.role == DRIVER, c.module if len(ents) > 1 else None)
+    return out
+
+
+def _meet(design, layout, cat, flat, cellsets, c, g, options) -> list:
+    """End ``c`` as the ends the net is met at (M17): a port with several things on its cells (a
+    ring of belts, a row of chests) is met at the one nearest the net's other ends that a hand
+    has a free cell beside, and at more of them, the figure shared out, where the hands one has
+    room for do not carry it."""
+    # TEST: M17 tests/test_router_port_cells.py a net off a ring for each of two takers, each met
+    #       on its own side; a rate one hand does not carry is met at several belts
+    ents = _stands(layout, cat, cellsets, c)
+    if len(ents) < 2 or c.fluid or g.fluid:
+        return [c]
+    from ..facts import rates
+    from .search.route import SIZING_RUNGS
+    memo = flat.__dict__.setdefault("_shut_cells", {})
+    if g.scope not in memo:
+        memo[g.scope] = shut_cells(design, g.scope, layout.node) | set(options.keep_off) \
+            | set(options.obstacles.blocked)
+    shut = memo[g.scope]
+    used = flat.__dict__.setdefault("_port_hands", set())       # the cells other ends' hands get
+    others = [[tuple(x) for x in o.cells] or [tuple(o.edge[0])]
+              for o in g.conns if o.port != c.port and (o.cells or o.edge)]
+    rows = []
+    for e in ents:
+        beside = {(x + dx, y + dy) for x, y in layout.cells(cat, e) if (x, y) in set(c.cells)
+                  for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0))}
+        free = sorted(t for t in beside if t not in cellsets and t not in shut and t not in used)
+        if free:
+            far = [(sum(min(abs(t[0] - x) + abs(t[1] - y) for x, y in o) for o in others), t)
+                   for t in free]
+            rows.append((min(far), e, free))
+    if not rows:
+        return [dataclasses.replace(c, machine=ents[0].key)]
+    rows.sort(key=lambda r: r[0])
+    kinds = options.effort.of(g.name, g.scope).inserters or SIZING_RUNGS
+    best = {}
+
+    def hand(e):
+        onto = True if c.role == DRIVER else e.name if cat.kind(e.name) in _BELT_KINDS else False
+        if onto not in best:
+            best[onto] = max((rates.inserter_rate(n, onto_belt=onto, cat=cat) or 0.0
+                              for n in kinds if cat.has_entity(n)), default=0.0)
+        return best[onto]
+    out, left = [], float(c.figure)
+    for _far, e, free in rows:
+        used.update(free)
+        room = hand(e) * len(free)
+        out.append(dataclasses.replace(c, machine=e.key, figure=min(left, room) if room else left))
+        left -= out[-1].figure
+        if left <= 1e-6:
+            break
+    if left > 1e-6:
+        out[-1] = dataclasses.replace(out[-1], figure=out[-1].figure + left)
+    return out
+
+
+def _hand_missing(graph, layout, cat, cellsets, c):
     """Is ``c`` a machine end no inserter of the player's serves (``_split``)?"""
     if c.edge is not None:
         return False
-    ent = layout.entities.get(c.machine) if c.machine else None
-    if ent is None:
-        ent = next((cellsets[x] for x in c.cells if x in cellsets), None)
-    if ent is None or ent.key not in graph.nodes:
+    ents = [e for e in _stands(layout, cat, cellsets, c) if e.key in graph.nodes]
+    if not ents:
         return False
     adj = graph.succ if c.role == DRIVER else graph.pred
     via = "pickup" if c.role == DRIVER else "drop"
-    return not any(v == via for _k, v in adj.get(ent.key, ()))
+    return not any(v == via for e in ents for _k, v in adj.get(e.key, ()))
 
 
 def cellsets_of(layout, e, cellsets):
@@ -480,7 +565,7 @@ def cellsets_of(layout, e, cellsets):
     return [c for c, x in cellsets.items() if x.key == e.key]
 
 
-def _carried(graph, layout, cellsets, conns, belts):
+def _carried(graph, layout, cat, cellsets, conns, belts):
     """Do the player's belts carry a part of a group whole: every consumer of it reached from a
     belt where items come in, every driver's belt reaching one where they leave? ``belts`` are
     (role, key) of its cut ports (role as the part's own net reads the port)."""
@@ -493,12 +578,7 @@ def _carried(graph, layout, cellsets, conns, belts):
             if c.figure <= 0:
                 continue                        # an open end owed joining only
             return False
-        ent = layout.entities.get(c.machine) if c.machine else None
-        if ent is None:
-            ent = next((cellsets[x] for x in c.cells if x in cellsets), None)
-        if ent is None:
-            return False
-        mine = _belts_of(graph, ent.key, c.role == DRIVER)
+        mine = _hand_belts(graph, layout, cat, cellsets, c)
         if not mine:
             return False
         if c.role == DRIVER:
@@ -514,7 +594,7 @@ def _carried(graph, layout, cellsets, conns, belts):
     return True
 
 
-def _carried_fluid(graph, layout, cellsets, conns, belts):
+def _carried_fluid(graph, layout, cat, cellsets, conns, belts):
     """``_carried`` for a fluid group: do the player's pipes carry a part whole, every consumer's
     fluid box reached from a pipe where the fluid comes in, every driver's box reaching one where
     it leaves? (N1, S3: the player's pipes up to a machine's connection are the route there.)"""
@@ -524,10 +604,7 @@ def _carried_fluid(graph, layout, cellsets, conns, belts):
     leave = set().union(*(boxes(k) for r, k in belts if r != DRIVER))
 
     def machine(c):
-        ent = layout.entities.get(c.machine) if c.machine else None
-        if ent is None:
-            ent = next((cellsets[x] for x in c.cells if x in cellsets), None)
-        return ent
+        return next(iter(_stands(layout, cat, cellsets, c)), None)
 
     # M41: the box of a machine that is one of the part's own ends passes the part's fluid on to
     # what its other connections join (boilers side by side share their water)
@@ -560,20 +637,44 @@ def _carried_fluid(graph, layout, cellsets, conns, belts):
     return all(b in reach for b in leave) if come else True
 
 
-def _reduce(g, graph, layout, cat, cellsets, port_cells=None):
+def _unjoined(design, g, graph, layout, cat, cellsets) -> list:
+    """The ends of ``g`` less the open edge ports of its own modules that owe joining only and
+    stand on a belt line of the module's own with another end of the net on it already: a cell
+    line's leftovers at its last cell's edge. What feeds the line reaches the port, and nothing
+    is left to place there."""
+    def piece(c):
+        port = design.ports.get(c.port)
+        if c.edge is None or not c.inner or port is None:
+            return None
+        return _module_piece(layout, cat, cellsets.get(tuple(c.edge[0])), port.instance)
+
+    if g.fluid or not any(c.inner and c.figure <= 0 for c in g.conns):
+        return list(g.conns)
+    on = {}                                     # the module's belts each end is on already
+    for c in g.conns:
+        own = piece(c)
+        ent = layout.entities.get(c.machine) if c.machine else None
+        on[id(c)] = {own.key} if own is not None else \
+            _belts_of(graph, ent.key, c.role == DRIVER) if ent is not None else set()
+
+    def joined(c):
+        own = piece(c)
+        if own is None:
+            return False
+        line = _closure(graph, {own.key}, c.role == DRIVER)
+        return any(line & on[id(o)] for o in g.conns if o is not c and (o.figure > 0 or not o.inner))
+    return [c for c in g.conns if not (c.inner and c.figure <= 0 and joined(c))]
+
+
+def _reduce(design, g, graph, layout, cat, cellsets, port_cells=None):
     """The ends of a group the router has to serve (A3, S3). A cell-port end whose machine the
     player's own inserters already feed (or empty) is replaced by the head of the belts that
     feed it (or the tail of the belts it drops on): the router joins that carrier. A consumer
-    every driver already reaches through the player's belts needs nothing. An end of the
-    module's own boundary that is owed joining only is dropped."""
-    conns = [c for c in g.conns if not (c.inner and c.figure <= 0)]
-    for role in (DRIVER, None):
-        # an end owed joining only is still an end where the net has no other of its role: a
-        # sushi net's driver at the design's edge port asks 0 (N10) and is its only driver
-        if not any((c.role == DRIVER) == (role == DRIVER) for c in conns):
-            conns += [c for c in g.conns if c.inner and c.figure <= 0
-                      and (c.role == DRIVER) == (role == DRIVER)]
-    conns = [c for c in g.conns if c in conns]
+    every driver already reaches through the player's belts needs nothing. An end owed joining
+    only (A9, N10) is an end like any other: it goes the same way, or it is routed to."""
+    # TEST: A9 tests/test_router_open_exit.py an exit with no rate beside a rated consumer is
+    #       routed to, and no other net takes its cell
+    conns = _unjoined(design, g, graph, layout, cat, cellsets)
     info = {}
     for c in conns:
         if c.fluid or g.fluid:
@@ -581,22 +682,18 @@ def _reduce(g, graph, layout, cat, cellsets, port_cells=None):
             # that feed the same machine items are another net's, never this one's end (S3)
             continue
         if c.cells or c.machine:
-            ent = layout.entities.get(c.machine) if c.machine else None
-            if ent is None:
-                ent = next((cellsets[x] for x in c.cells if x in cellsets), None)
-            if ent is not None:
-                info[id(c)] = (ent, _belts_of(graph, ent.key, c.role == DRIVER))
+            info[id(c)] = _hand_belts(graph, layout, cat, cellsets, c)
     drv_reach = []
     for c in conns:
-        if c.role == DRIVER and info.get(id(c), (None, ()))[1]:
-            drv_reach.append(_closure(graph, info[id(c)][1], True))
+        if c.role == DRIVER and info.get(id(c)):
+            drv_reach.append(_closure(graph, info[id(c)], True))
         elif c.role == DRIVER:
             drv_reach.append(None)
     all_player = bool(drv_reach) and all(r is not None for r in drv_reach)
     out, dropped = [], 0
     seen_end = set()
     for c in conns:
-        ent, belts = info.get(id(c), (None, set()))
+        belts = info.get(id(c), set())
         if not belts:
             out.append(c)
             continue
@@ -699,9 +796,7 @@ def _end(design, layout, cat, flat, lay, c, g, anchors, cellsets, taken, stand, 
         problems.append(f"{c.port}: the connection names no item")
         return None
     if port.kind == CELL:
-        ent = layout.entities.get(c.machine) if c.machine else None
-        if ent is None:
-            ent = next((cellsets[x] for x in c.cells if x in cellsets), None)
+        ent = next(iter(_stands(layout, cat, cellsets, c)), None)
         if ent is None:
             problems.append(f"{c.port}: no entity stands on its cells")
             return None
@@ -1039,7 +1134,7 @@ def pose(design, layout, cat, flat, lay, gs, g, base_graph, cellsets, anchors, t
         every = {x.name: x for x in st.groups(design, None, None)}
         every.update({x.name: x for x in gs})
         flat.__dict__["_all_port_cells"] = _port_cells(design, every.values(), layout.node)
-    reduced, is_joined = _reduce(g, base_graph, layout, cat, cellsets,
+    reduced, is_joined = _reduce(design, g, base_graph, layout, cat, cellsets,
                                  flat.__dict__["_all_port_cells"])
     ends = []                   # (conn, machine key, items)
     belt_ends = set()           # ends that are a belt passing the items on (not a machine)
@@ -1053,10 +1148,12 @@ def pose(design, layout, cat, flat, lay, gs, g, base_graph, cellsets, anchors, t
         else:
             if c.edge is not None and not (c.fluid or g.fluid):
                 belt_ends.add(id(c))
-            got = _end(design, layout, cat, flat, lay, c, g, anchors, cellsets,
-                       taken_by_edges, stand, options, problems, chosen)
-            if got is None:
-                continue
-            key, items = got
+            for c in [c] if c.edge is not None else _meet(design, layout, cat, flat, cellsets, c,
+                                                          g, options):
+                got = _end(design, layout, cat, flat, lay, c, g, anchors, cellsets,
+                           taken_by_edges, stand, options, problems, chosen)
+                if got is not None:
+                    ends.append((c, *got))
+            continue
         ends.append((c, key, items))
     return problems, chosen, is_joined, ends, belt_ends, carrier_ends

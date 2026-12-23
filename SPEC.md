@@ -288,7 +288,8 @@ Rails are left out.
   compared.
 - **A8.** The judge uses the same basis whether a unit is judged alone or in place.
 - **A9.** A consumer with no figure that shares its net with other consumers is reported, with
-  the advice to write `rate=`, and is owed joining only.
+  the advice to write `rate=`, and is owed joining only. It is routed to as any end is, and its
+  cells are kept for its net.
 
 ## 6. Judging and the verdict
 
@@ -296,7 +297,8 @@ Rails are left out.
   as the net's reach mode asks; nothing leaks (no item of one net reaches another net's
   connection, and no lane carries items the player did not put together); and the net's asks
   are met. What arrives at a consumer's port is held against the nets that end there, on a belt
-  that carries two nets as on any other.
+  that carries two nets as on any other. A hand of the design's own that takes from a place several
+  nets take from is the hand of the net whose consumer it feeds.
 - **J2.** A net that cannot be routed is reported with a reason. It is never raised as an
   error.
 - **J3.** A shortfall is reported in one of three classes.
@@ -343,7 +345,9 @@ Rails are left out.
   ports and writes no net of its own. What a net brings to an `in` port of it is judged there, as
   at any port, and followed no further; what an `out` port says it gives is taken as given. The
   belts between are neither counted (J9) nor reported: that the inside does what the ports say is
-  the author's word, and a run of the game shows it (O2). Items that come into the module where
+  the author's word, and a run of the game shows it (O2). This is so at a cell port as at an edge
+  port, and where the Literal is in a module within the one whose ports are named, if that one
+  writes no net either. Items that come into the module where
   no net names a port are followed as anywhere, for no port speaks for them. A net written in the
   module, from port to port, has the inside read.
 
@@ -1153,9 +1157,14 @@ poles, roboports and beacons.
   When a module states an area, its edge ports are on the edge of that area to be reachable
   (M14): an edge port whose edge is not on the area's boundary is a finding naming the module,
   the port and its cell and side, saying it cannot be reached from outside the module.
-- **M17.** A cell port is the filled rectangle of a module's cells, a machine's own cells where
-  it stands on one; a single cell is one. An inserter outside the module takes from one of
-  those cells or drops into one. The router places that inserter as it places any route piece (N2).
+- **M17.** A cell port is one or more of a module's cells, in any shape: a machine's own cells
+  where it stands on one, a single cell, a row, a ring. It is written as cells and boxes together,
+  `@cells (0, 0) box (2, 0) (4, 0)`. An inserter outside the module takes from one of
+  those cells or drops into one: from whatever of the module's own stands on them, never from what
+  another module has there. The router places that inserter as it places any route piece (N2),
+  and where the port has several things on its cells it chooses which to meet, by the way the net
+  comes and which have a free cell beside them, and meets more of them where the hands at one do
+  not carry the ask.
   A cell port has no lanes and is never written with `|`. Each net that ends there is a net of
   its own, owed its own hands and asked only its own items, and nets that end there are never
   joined (N1).
@@ -1265,7 +1274,11 @@ poles, roboports and beacons.
 - **M33.** A buffer has a wire port that reads what it holds. A buffer without one is an error.
 - **M34.** Outside a buffer, what goes in at its ports is taken as a sink and what comes out as
   a supply; no ask passes through it. Inside, a buffer is judged as any module, with its in
-  ports as supply. A player typically writes `intermittent` on its ports.
+  ports as supply. A buffer made of belts is read from outside as a chest is: items brought to a
+  cell port are in it, and what a hand outside takes there is the item its net is owed, whichever
+  of the buffer's belts it reaches; at an edge port the belt that crosses is cut at the edge. So two
+  nets at a ring of belts never meet round it. A player typically writes `intermittent` on its
+  ports.
 - **M35.** An item at another quality is another item. `iron-plate` is the normal plate,
   `iron-plate@rare` the rare one.
 

@@ -508,7 +508,7 @@ class _Parser:
             self.err(t, "a port has at most two lanes, split by '|'")
         at_tok = self.peek()
         at = self.portat(name.text, way)
-        if len(lanes) == 2 and (at.cells is not None or at.box is not None):
+        if len(lanes) == 2 and at.cells is not None:
             # M17: a cells port is the machine's cells, with no lanes
             items = ", ".join(", ".join(getattr(i, "text", str(i)) for i in ln) for ln in lanes)
             self.err(at_tok, "a cells port has no lanes: list its items with commas (M17)",
@@ -525,7 +525,7 @@ class _Parser:
             self.next()
             self.next()
             rate = self.rate()
-        kind = "cell" if (at.cells is not None or at.box is not None) else "edge"
+        kind = "cell" if at.cells is not None else "edge"
         return syntax.Port(name.text, kind, way, tuple(lanes), at, rate, data=self.data_opt(),
                            line=line, names=names)
 
@@ -562,16 +562,17 @@ class _Parser:
         t = self.peek()
         if t.kind == "word" and t.text == "cells":
             self.next()
-            if self.at("box"):
-                self.next()
-                return syntax.PortAt(box=(self.cell("the box's first corner"),
-                                          self.cell("the box's second corner")))
             cells = []
-            while self.at("("):
-                cells.append(self.cell())
+            while self.at("(") or self.at("box"):
+                if self.at("box"):
+                    self.next()
+                    cells.append((self.cell("the box's first corner"),
+                                  self.cell("the box's second corner")))
+                else:
+                    cells.append(self.cell())
             if not cells:
-                self.err(self.peek(), "`@cells` is followed by cells",
-                         f"port {name}: {way} @cells (x, y) (x, y)")
+                self.err(self.peek(), "`@cells` is followed by cells, boxes of cells, or both",
+                         f"port {name}: {way} @cells (x, y) box (x0, y0) (x1, y1)")
             return syntax.PortAt(cells=tuple(cells))
         if t.kind == "op" and t.text == "(":
             self.next()

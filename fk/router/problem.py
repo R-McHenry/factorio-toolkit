@@ -450,7 +450,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     for g0 in sorted(gs, key=lambda g: g.name):
         # a group the player's own belts carry through (a module's hand-placed belts) is routed
         # as its parts outside them, each to the player's belt at the port (N1, S3)
-        parts = _split(design, table, layout, g0, base_graph, cellsets,
+        parts = _split(design, table, layout, cat, g0, base_graph, cellsets,
                        handed=flat.__dict__.setdefault("_handed", {}))
         word0 = plan.word(g0.name) if plan is not None else st.FRESH
         own = frozenset(e.key for e in layout.route_of(g0.name) if e.owned_by != "player") \

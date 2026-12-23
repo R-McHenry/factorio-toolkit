@@ -8,8 +8,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 195 |
-| Tests | 2167 |
+| Test files | 197 |
+| Tests | 2175 |
 | Of them xfail | 1 |
 | Tests naming no id | 36 |
 | Promises in SPEC.md | 293 |
@@ -24,8 +24,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 2. Geometry | 26 | 26 | 0 | 137 |
 | 3. Who decides what | 7 | 6 | 1 | 24 |
 | 4. Nets | 14 | 14 | 0 | 115 |
-| 5. Asks | 9 | 9 | 0 | 74 |
-| 6. Judging and the verdict | 10 | 10 | 0 | 122 |
+| 5. Asks | 9 | 9 | 0 | 75 |
+| 6. Judging and the verdict | 10 | 10 | 0 | 123 |
 | 7. What stands | 7 | 7 | 0 | 64 |
 | 8. Sharing a belt | 4 | 4 | 0 | 50 |
 | 9. Reuse | 6 | 6 | 0 | 43 |
@@ -36,7 +36,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 14. Pictures | 9 | 9 | 0 | 24 |
 | 15. The planner and its plans | 37 | 37 | 0 | 345 |
 | 16. Covers | 14 | 14 | 0 | 109 |
-| 17. The language | 42 | 41 | 1 | 291 |
+| 17. The language | 42 | 41 | 1 | 297 |
 | 18. Working with a game | 23 | 23 | 0 | 261 |
 | 19. Circuits | 20 | 18 | 2 | 98 |
 | 20. Terrain | 9 | 7 | 2 | 59 |
@@ -127,13 +127,13 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | A6 | 9 | test_asks.py (4), test_judge_core.py (4), test_lanes_graph.py (1) |
 | A7 | 2 | test_judge_core.py (2) |
 | A8 | 2 | test_judge_core.py (1), test_judge_offnet.py (1) |
-| A9 | 3 | test_asks.py (3) |
+| A9 | 4 | test_asks.py (3), test_router_open_exit.py (1) |
 
 ### 6. Judging and the verdict
 
 | Promise | Tests | Files |
 |---|---|---|
-| J1 | 33 | test_compile_p26_promises.py (1), test_corpus_p39_bus.py (1), test_filtered_pick.py (1), test_judge_core.py (7), test_judge_lanes.py (6), test_judge_pair_capacity.py (3), test_judge_pair_seed.py (2), test_judge_pass18_pair_feed_take.py (2), test_judge_ports.py (1), test_merge_p39_merge.py (2), test_router_calls.py (1), test_router_fluid_merged.py (2), test_router_p38_lane_stop.py (1), test_router_pass18_pair_feed_take.py (1), test_router_pass25_pair_two_feeds.py (2) |
+| J1 | 34 | test_compile_p26_promises.py (1), test_corpus_p39_bus.py (1), test_filtered_pick.py (1), test_judge_core.py (7), test_judge_lanes.py (6), test_judge_pair_capacity.py (3), test_judge_pair_seed.py (2), test_judge_pass18_pair_feed_take.py (2), test_judge_ports.py (2), test_merge_p39_merge.py (2), test_router_calls.py (1), test_router_fluid_merged.py (2), test_router_p38_lane_stop.py (1), test_router_pass18_pair_feed_take.py (1), test_router_pass25_pair_two_feeds.py (2) |
 | J2 | 8 | test_judge_core.py (1), test_judge_pass18_together_names.py (3), test_judge_pass24_driver_waits.py (1), test_router_calls.py (1), test_router_p44_named_tier.py (2) |
 | J3 | 13 | test_design_p29_seeds_add_net.py (1), test_judge_core.py (10), test_router_calls.py (1), test_router_p40_tier_floor.py (1) |
 | J4 | 3 | test_judge_core.py (1), test_router_calls.py (1), test_router_p44_named_tier.py (1) |
@@ -344,7 +344,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | M14 | 11 | test_design_elaborate.py (2), test_router_p43_module_area.py (2), test_router_p44_named_tier.py (1), test_router_p46_shut_box.py (3), test_router_p57_cut_every_port.py (3) |
 | M15 | 5 | test_compile_p26_promises.py (5) |
 | M16 | 18 | test_design_elaborate.py (2), test_design_p44_port_edge.py (2), test_lang_p19_fluid_box.py (1), test_lang_parser.py (2), test_p59_hand_standing_line.py (1), test_router_p55_connector.py (5), test_router_p56_corridor.py (1), test_router_p57_cut_every_port.py (4) |
-| M17 | 10 | test_design_elaborate.py (4), test_lang_parser.py (3), test_router_calls.py (2), test_router_hand_line.py (1) |
+| M17 | 13 | test_design_elaborate.py (4), test_judge_ports.py (1), test_lang_parser.py (3), test_router_calls.py (2), test_router_hand_line.py (1), test_router_port_cells.py (2) |
 | M18 | 6 | test_circuits.py (2), test_circuits_p29_connectors.py (2), test_lang_parser.py (2) |
 | M19 | 6 | test_design_elaborate.py (1), test_design_power_search_edit.py (3), test_lang_parser.py (2) |
 | M20 | 12 | test_asks.py (2), test_design_elaborate.py (3), test_design_power_search_edit.py (1), test_game_compare.py (1), test_lang_p19_fluid_box.py (1), test_lang_parser.py (4) |
@@ -368,7 +368,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | M40 | - | - |
 | M32 | 2 | test_sushi.py (2) |
 | M33 | 1 | test_sushi.py (1) |
-| M34 | 2 | test_filtered_pick.py (1), test_sushi.py (1) |
+| M34 | 5 | test_filtered_pick.py (1), test_judge_ports.py (3), test_sushi.py (1) |
 | M35 | 6 | test_lang_p18_modules.py (1), test_lang_tier_mate.py (1), test_runner_pass_plan.py (1), test_sushi.py (3) |
 
 ### 18. Working with a game
@@ -534,7 +534,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_judge_pass24_driver_waits.py | 5 | 0 | A4 F1 J2 | A4 F1 J2 |
 | test_judge_pass24_quick.py | 5 | 0 | A4 | A4 J1 |
 | test_judge_pass24_split_share.py | 3 | 0 | A2 A4 F1 P1 | A4 F1 J1 |
-| test_judge_ports.py | 5 | 0 | J1 J10 | J1 J10 |
+| test_judge_ports.py | 10 | 0 | J1 J10 M17 M34 | J1 J10 M34 |
 | test_lanes_graph.py | 25 | 0 | A4 A6 C5 F1 F2 | A4 C5 F1 |
 | test_lanes_physics.py | 36 | 0 | F1 F2 | F1 F2 |
 | test_lang_expr.py | 18 | 0 | G23 M4 M8 M9 M10 M11 | G23 M8 M9 M10 M11 |
@@ -592,6 +592,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_router_fluid_player.py | 4 | 0 | N5 S3 | M17 N5 S3 |
 | test_router_hand_line.py | 1 | 0 | M17 S3 | M17 N1 S3 |
 | test_router_obstacles.py | 3 | 0 | - | - |
+| test_router_open_exit.py | 1 | 0 | A9 | A9 |
 | test_router_p26_balance_lane.py | 5 | 0 | C2 G1 N3 | C2 N2 N3 N4 |
 | test_router_p26_h3_sharing.py | 9 | 0 | H1 H3 | H3 |
 | test_router_p28_fixes.py | 2 | 0 | H1 N3 N4 | H1 H3 N3 N4 |
@@ -627,6 +628,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_router_pass25_pair_two_feeds.py | 4 | 0 | F1 H1 J1 P2 | F1 H1 N3 |
 | test_router_pass25_rider_rides.py | 2 | 0 | H1 H4 | H2 H4 S2 S3 |
 | test_router_pass25_uneven.py | 2 | 0 | C5 F1 | C5 F1 P2 |
+| test_router_port_cells.py | 2 | 0 | M17 | M17 |
 | test_router_sushi_edge.py | 1 | 0 | J7 N10 | J7 N7 N10 |
 | test_router_time_balancer.py | 4 | 0 | N3 | N3 |
 | test_router_time_judge.py | 2 | 0 | S2 | F1 S2 |

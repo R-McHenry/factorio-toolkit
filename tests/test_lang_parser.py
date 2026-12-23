@@ -78,7 +78,7 @@ module Cell<a, b = iron-plate, c = 2, d = "s t", e = $x> box (0, 0) ($a - 1, 2) 
   port p, p3: in iron-plate@rare, copper-plate | $b @(0, 1, w) rate=2/min
   port p2: out $b @eR
   port q: out $b @cells (0, 0) (1, 0)
-  port r: in x, y @cells box (0, 0) (1, 1)
+  port r: in x, y @cells box (0, 0) (1, 1) (3, 0) box (4, 0) (4, 2)
   port w: wire cc.red_out
   port pw: power pole.copper
   net n reach lane hold limited: m[0].o rate=1/s, m[-1].o -> m[*].i rate=0 intermittent duty=0.5 data { k = 1 }
@@ -423,15 +423,16 @@ class Ports(unittest.TestCase):
         self.assertIn("not a side", e.msg)
 
     def test_M17_cell_port_is_a_set_of_cells_or_a_box(self):
-        """M17: a cell port is `@cells (x, y) ...` or `@cells box (x0, y0) (x1, y1)`."""
+        """M17: a cell port is `@cells` and any cells `(x, y)` and boxes `box (x0, y0) (x1, y1)`."""
         m = mod("module M {\n"
                 "  port a: in i @cells (0, 0) (1, 0)\n"
-                "  port b: out i @cells box (-1, -1) (1, 1)\n}\n")
+                "  port b: out i @cells box (-1, -1) (1, 1) (3, 0)\n}\n")
         a, b = m.body
         self.assertEqual((a.kind, b.kind), ("cell", "cell"))
         self.assertEqual([nums(*c) for c in a.at.cells], [(("num", 0), ("num", 0)), (("num", 1), ("num", 0))])
         self.assertIsNone(a.at.side)
-        self.assertEqual(nums(*b.at.box[1]), (("num", 1), ("num", 1)))
+        box, cell = b.at.cells
+        self.assertEqual((nums(*box[1]), nums(*cell)), ((("num", 1), ("num", 1)), (("num", 3), ("num", 0))))
 
     def test_M18_M19_wire_and_power_ports_name_an_entity_and_a_connector(self):
         """M18, M19: `port p: wire ENTITY.CONNECTOR`, `port p: power ENTITY.CONNECTOR`."""

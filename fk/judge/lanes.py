@@ -28,7 +28,10 @@ node stands for both halves (twice that); an inserter moves one hand per swing
 (``rates.inserter_rate``). A machine has no capacity of its own.
 
 Where a net's items come to an ``in`` port of a Literal behind ports there is no edge on into the
-module (``LaneGraph.stops``, J10).
+module (``LaneGraph.stops``, J10). A belt on a cell port of a module read at its ports (a buffer,
+M34; a Literal behind ports) has a node ``(key, "")`` of its own beside its lanes, as a chest has:
+the hands from outside the module drop into it and take from it, and nothing joins it to the lanes
+(``_ports``, ``LaneNode.port``).
 
 Each node also records the nets its carrier names for it (``LaneNode.nets``, the H1 convention:
 ``a|b`` puts a on the left lane and b on the right; ``a+b`` puts both on one lane), and ``None``
@@ -58,6 +61,8 @@ _STEP = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}
 PASS_THROUGH = frozenset({"container", "logistic-container", "cargo-bay", "cargo-landing-pad",
                           "space-platform-hub"})
 _SLOWEST_BELT = "transport-belt"
+#: how a belt hands on to a belt, in the carrier graph
+_ACROSS = frozenset({"belt", "curve", "ug", "sideload", "ug_sideload"})
 
 
 @dataclass
@@ -69,6 +74,8 @@ class LaneNode:
     cap: float                     # items/s (INF for a machine)
     name: str = ""
     nets: tuple | None = None      # the nets its carrier names for it; None: none named
+    port: str = ""                 # a belt as a cell port of a module read at its ports: "buffer"
+                                   # | "literal" (``flat.held``)
 
 
 @dataclass
@@ -201,16 +208,34 @@ def _stops(g, flat) -> dict:
     """``flat.stops`` by the entities that stand there: {(key, key into the module): lanes}. Only
     belts and pipes hand on what comes to them: a machine at a port is the end itself."""
     out = {}
-    for cells, into, lane in flat.stops:
+    for cells, into, lane, buf in flat.stops:
         for a in dict.fromkeys(g.at[c] for c in cells if c in g.at):
             if into is not None:
                 bs = [b for b in dict.fromkeys(g.at[c] for c in into if c in g.at)
-                      if g.nodes[b].carrier and g.nodes[b].owner in flat.shut]
+                      if g.nodes[b].carrier and (buf is not None or g.nodes[b].owner in flat.shut)]
             else:
                 bs = [b for b, _via in g.succ.get(a, ())
                       if g.nodes[a].kind in _BELTS and flat.inside(a, b)]
             for b in bs:
                 out.setdefault((a, b), set()).update({lane} if lane else {"L", "R", ""})
+    return out
+
+
+def _ports(g, flat) -> dict:
+    """{belt key: ("buffer" | "literal", module paths)}: the belts of modules read at their ports
+    that stand on cells of the cell ports (``flat.held``)."""
+    from .flat import within
+    out = {}
+    for cell, mods in flat.held.items():
+        key = g.at.get(cell)
+        n = g.nodes.get(key)
+        if n is None or n.kind not in _BELTS:
+            continue
+        mine = {m: how for m, how in mods.items() if within(n.owner, m)}
+        if mine:
+            was = out.get(key, ("", frozenset()))
+            how = "buffer" if "buffer" in (*mine.values(), was[0]) else "literal"
+            out[key] = (how, was[1] | frozenset(mine))
     return out
 
 
@@ -238,6 +263,15 @@ def build(carrier_graph, catalog, flat=None, hand=None, bulk_hand=None) -> LaneG
     if flat is not None:
         lg.canon = flat.canon()
         lg.stops = _stops(g, flat)
+    ports = _ports(g, flat) if flat is not None and flat.held else {}
+
+    def at_port(belt, other):
+        """Does ``other`` meet ``belt`` at the port (from outside the module)? How it is read."""
+        if belt not in ports:
+            return ""
+        from .flat import within
+        how, mods = ports[belt]
+        return "" if all(within(g.nodes[other].owner, m) for m in mods) else how
     belts = {}
     for key, n in g.nodes.items():
         if n.kind in _BELTS:
@@ -251,6 +285,9 @@ def build(carrier_graph, catalog, flat=None, hand=None, bulk_hand=None) -> LaneG
                                                  rate * (2 if kind == "splitter" else 1), n.name,
                                                  lane_nets(n.net, lane))
             belts[key] = n
+            if key in ports:
+                lg.nodes[(key, "")] = LaneNode((key, ""), "machine", key, "", INF, n.name,
+                                               port=ports[key][0])
         elif n.kind == "inserter":
             onto = drops_onto(g, key, catalog)
             off = any(via == "pickup" and g.nodes[b].kind in _BELTS
@@ -270,7 +307,12 @@ def build(carrier_graph, catalog, flat=None, hand=None, bulk_hand=None) -> LaneG
     drops = set()
     for a, b, via in g.edges():
         na, nb = g.nodes[a], g.nodes[b]
-        if via in ("belt", "curve"):
+        if ports and via in _ACROSS and "buffer" in (at_port(a, b), at_port(b, a)):
+            # M34: a belt of a buffer's port run onto one outside, or the other way: cut there
+            for la in ("",) if at_port(a, b) else ("L", "R"):
+                for lb in ("",) if at_port(b, a) else ("L", "R"):
+                    lg.add((a, la), (b, lb), "port")
+        elif via in ("belt", "curve"):
             if a in belts and b in belts:
                 rank, first = _priorities(g, a, b)
                 kind = "straight" if via == "belt" else "turn"
@@ -288,16 +330,21 @@ def build(carrier_graph, catalog, flat=None, hand=None, bulk_hand=None) -> LaneG
             if edges and blocked is not None and (a, blocked) in lg.nodes:
                 lg.closed.append(((a, blocked), b))
         elif via == "pickup":
-            if a in belts:
+            if at_port(a, b):
+                lg.add((a, ""), (b, ""), "pickup", 0)
+            elif a in belts:
                 for lane in ("L", "R"):
                     lg.add((a, lane), (b, ""), "pickup", 0)
             else:
                 lg.add((a, ""), (b, ""), "pickup", 0)
         elif via == "drop":
             drops.add((a, b))
-            _drop(lg, g, belts, a, b)
+            if at_port(b, a):
+                lg.add((a, ""), (b, ""), "drop", 0)
+            else:
+                _drop(lg, g, belts, a, b)
         elif via == "mine":
-            if b in belts:
+            if b in belts and not at_port(b, a):
                 lg.add((a, ""), (b, phys.mine_lane(na.dir, nb.dir)), "mine", phys.DROP_RANK)
             else:
                 lg.add((a, ""), (b, ""), "mine", 0)
@@ -311,7 +358,10 @@ def build(carrier_graph, catalog, flat=None, hand=None, bulk_hand=None) -> LaneG
         b = g.at.get(hand_tiles[1])
         if b is not None and (key, b) not in drops and b in belts \
                 and g.nodes[b].kind == "underground-belt" and g.nodes[b].ug == "out":
-            _drop(lg, g, belts, key, b)
+            if at_port(b, key):
+                lg.add((key, ""), (b, ""), "drop", 0)
+            else:
+                _drop(lg, g, belts, key, b)
     return lg
 
 
@@ -340,8 +390,10 @@ def _drop(lg, g, belts, a, b):
 # -- reading connections -------------------------------------------------------------------------
 def _entities_of(lg, conn) -> list:
     """The entities a connection stands on: the one on the cell its belt or pipe end is on (an
-    edge port), or the machine the port names, else whatever stands on its cells."""
-    from .flat import across
+    edge port), or the machine the port names, else what its module has on its cells (M17), or
+    whatever stands there where the module has nothing on them."""
+    # TEST: M17 tests/test_judge_ports.py a machine in the middle of a ring is not the ring's port
+    from .flat import across, within
     layout, cat = lg.flat.layout, lg.catalog
     ents = []
     if conn.edge is not None:
@@ -356,17 +408,26 @@ def _entities_of(lg, conn) -> list:
             e = layout.at(cat, c)
             if e is not None and e not in ents:
                 ents.append(e)
+        if conn.module and len(ents) > 1:
+            ents = [e for e in ents if within(e.owner, conn.module)] or ents
     return ents
 
 
 def nodes_of(lg, conn) -> tuple:
     """The lane-graph nodes a connection stands on: the lanes of the belt end (or the one lane a
-    port names) for a belt, the machine node for a machine; empty where nothing stands there."""
+    port names) for a belt, the machine node for a machine; empty where nothing stands there. At
+    a cell port of a module read at its ports, a belt's node as the port (``LaneNode.port``); a
+    Literal's lanes too, for what it gives is followed on from there (J10)."""
     got = lg._ends.get(conn)
     if got is not None:
         return got
     out = []
     for e in _entities_of(lg, conn):
+        as_port = lg.nodes.get((e.key, "")) if conn.at_port else None
+        if as_port is not None and as_port.port:
+            out.append((e.key, ""))
+            if as_port.port == "buffer":
+                continue
         lanes = [(e.key, ln) for ln in ("L", "R") if (e.key, ln) in lg.nodes
                  and (conn.lane is None or conn.lane == ln)]
         if lanes:
@@ -479,9 +540,10 @@ def stopped(lg) -> dict:
 
 
 def _takes_any(lg, nid) -> bool:
-    """Is node ``nid`` a holder that takes whatever item it is given (a chest, a route's hold)?"""
+    """Is node ``nid`` a holder that takes whatever item it is given (a chest, a route's hold, a
+    port a belt stands at)?"""
     n = lg.nodes[nid]
-    if n.kind == "hold":
+    if n.kind == "hold" or n.port:
         return True
     if n.kind != "machine" or lg.catalog is None:
         return False

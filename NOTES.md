@@ -231,8 +231,8 @@ Decisions:
 - **A port on a machine may leave out its items**; they are then the recipe's ingredients (an
   `in` port) or products (an `out` port) of the entity under it (M20 gives the ask this way; the
   items follow the same rule).
-- **Cell ports** are written `@cells (x,y) (x,y) ...` or `@cells box (x0,y0) (x1,y1)` (M17
-  gives no syntax).
+- **Cell ports** are written `@cells` and then any cells `(x,y)` and boxes `box (x0,y0) (x1,y1)`
+  (M17).
 - **`duty=`** is written on a connection (A2).
 - **`seed NET: <entity line>`** and **`unroute NET`** are the source forms of S4. `hold` is a
   net word (M24, S5).
@@ -3136,7 +3136,7 @@ poles standing are exactly the cover's 4). Scratch:
 ## Pair ports and joining lane by lane, pass 37 (2026-12-13)
 
 The owner's decisions (REMAINING.md section 2): sharing a belt is placement, never contract; an
-edge of two lanes is two ports; nets join lane by lane; a cells port is a filled rectangle with
+edge of two lanes is two ports; nets join lane by lane; a cells port has
 no lanes; sushi is a net of more than one item; leaks are judged by net.
 
 **Built.**
@@ -3145,8 +3145,7 @@ no lanes; sushi is a net of more than one item; leaks are judged by net.
   `NAME.l` / `NAME.r` (refs `s[0].ab.l`). Refused at parse: two names without two lanes, a lane
   on the side of a two-lane port, `|` on `@cells` (M17). Elaboration: a two-lane edge port becomes
   two `Port`s with `lane` L/R and one lane of items (`_Elab.port`); a net naming a pair port whole
-  is the error `pair-lane`; a `@cells` list that is not a filled rectangle is the error
-  `cells-port` and the port is left out; `rate=` on a two-lane port is the error `lane-rate`.
+  is the error `pair-lane`; `rate=` on a two-lane port is the error `lane-rate`.
   `join_nets` is unchanged: lane ports are distinct ports. Stack mating needs the same lane
   (`stack.mating`); `along=` takes a pair port's own name or a lane's. `narrow` also narrows a
   consumer's written items at a cells port to what its net carries (two one-lane nets into one
@@ -3220,8 +3219,6 @@ this pass removes).
 - Every pair port named whole is an error, of one item or two (the same-item ones are written
   `in x` instead, so none is left).
 - `rate=` on a two-lane port is an error (`lane-rate`): it says neither lane's ask.
-- A `@cells` list that is not a filled rectangle is refused at elaboration (values may be
-  parameters), the port left out.
 - Lane-port names in the rewrite come from the items (iron-plate fe, copper-plate cu,
   electronic-circuit green, advanced-circuit red, processing-unit pu, ...); split inner nets are
   `NET_TAG` (`a_fe`, `a_cu`).
@@ -5592,3 +5589,31 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
 - The version is 0.4.1. `fk compile` finds saved steps by the version (`content.code_key`), so
   at 0.4.0 a design that has not changed kept the verdict and the routes it was given before J9,
   the lane pairs across several belts and this.
+
+## Open exits, belt buffers and the cells of a port (A9, J1, M17, M34)
+
+- An exit that states no rate, on a net with a consumer that does, was left out of the router's
+  problem: nothing was placed to it, and its cell looked free. `ember/lab_sb_double.fk` and
+  `lab_sb_metals.fk` ran the steel belt over the iron plate exit for that reason. It is an end
+  like any other now. The one left out is an open edge port of a module whose belt already holds
+  another end of the net, such as a cell line's leftovers at its last edge: what feeds the line
+  is at the port.
+- A buffer's belts are read from outside at its ports. The judge gives a belt that a net outside
+  names at a cell port a place of its own, as a chest has: hands outside put onto it and take from
+  it, and nothing joins it to the lanes of the belt. A belt that crosses at an edge port is cut
+  there. Until now the flow was cut and the leaks were not, so a net on and two nets off a ring
+  of belts leaked into each other round it. A Literal behind cell ports is read the same way.
+- Two nets that take from one place, with the hands the design's own: each hand was read as both
+  nets', and what it dropped was a leak of one into the other. A hand belongs to the net whose
+  consumer it leads to. Its items are still held to that net's.
+- A cell port is any cells, written as cells and boxes together. A port of a ring lists the four
+  sides, and a machine in the middle is no part of it; nor is it where the port is a box over the
+  whole ring, since a port counts what its own module has on the cells.
+- The router met a port at the first thing on its cells, so every net at a ring went to one
+  corner. It meets the one nearest the net's other ends with a free cell beside it, and more of
+  them where the ask is over what the hands there carry. Two nets at one port are posed one
+  after the other and do not count on the same free cells.
+- 701 designs of the players and the library, before and after: 205 have nets and were routed,
+  and 203 give the same verdict with the same pieces. The other two are the lab designs, short
+  before and complete now, with 27 more pieces each.
+- The version is 0.4.2, so that `fk compile` judges and routes saved steps again.

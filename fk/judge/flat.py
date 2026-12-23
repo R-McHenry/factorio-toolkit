@@ -2,7 +2,8 @@
 
 Every entity and every route piece of a layout, with each connection's port resolved to the
 cells or the edge it stands on, in the layout's own system. Module boundaries change nothing the
-judge finds but at a Literal behind ports (``shut``): nets that meet at a port are one net here
+judge finds but where a module is read at its ports: a Literal behind ports (``shut``), and a
+buffer from outside (``Flat.held``). Nets that meet at a port are one net here
 (``Net.joined``), and a port in the
 middle of a joined net is a place on a belt, not an end. So are two ports that kiss: a driver
 and a consumer of one net on one edge, the driver's items crossing it the way the consumer
@@ -12,7 +13,8 @@ A connection stands on:
 
 - a **cell port** (``cells``): an inserter outside the module takes from one of those cells or
   drops into one; the machine is whatever entity of the layout stands on them (``machine`` is
-  the key the design names, when it names one);
+  the key the design names, when it names one). At a module read at its ports (``at_port``) the
+  connection stands on the port itself, as at a chest, whatever the module has there;
 - an **edge port** (``edge``, named from the module's inside cell): a belt or pipe crosses that
   edge. Seen from outside the module (``inner`` false) the route's end is on the cell across the
   edge; seen from inside (``inner`` true: the net is written inside the port's own module) it
@@ -23,11 +25,12 @@ from __future__ import annotations
 import dataclasses
 from dataclasses import dataclass
 
-from ..design.model import CELL, CONSUMER, DRIVER, EDGE, LITERAL
+from ..design.model import CELL, CONSUMER, DRIVER, EDGE, LITERAL, STACK
 from ..geom import cells as _cells
 
 __all__ = ["FlatConn", "FlatNet", "Flat", "flatten", "givers", "across", "lane_of",
-           "meeting_ports", "shut", "stops", "crossing", "kissing"]
+           "meeting_ports", "shut", "read_at_ports", "stops", "held", "within", "crossing",
+           "kissing"]
 
 
 @dataclass(frozen=True)
@@ -48,6 +51,9 @@ class FlatConn:
     inner: bool = False             # the net is written inside the port's own module
     part: str = ""                  # the path of the net (before joining) the connection is in
     source: str = ""                # where the figure came from (ask table row's source)
+    module: str = ""                # the path of the module whose port it is
+    at_port: str = ""               # a cell port of a module read at its ports: "buffer" where
+                                    # the flow is cut there (M34), else "literal" (J10)
 
 
 @dataclass(frozen=True)
@@ -74,6 +80,7 @@ class Flat:
     unit: str = ""                  # when judging one unit alone: its path (A8)
     shut: dict = dataclasses.field(default_factory=dict, compare=False)     # ``shut(design)``
     stops: tuple = dataclasses.field(default=(), compare=False)     # ``stops(design, ...)``
+    held: dict = dataclasses.field(default_factory=dict, compare=False)     # ``held(nets)``
 
     def net(self, name):
         for n in self.nets:
@@ -88,39 +95,93 @@ class Flat:
     def inside(self, a, b) -> bool:
         """Are entities ``a`` and ``b`` (keys) both of one module's Literals behind ports (J10)?"""
         es = self.layout.entities
-        m = self.shut.get(es[a].owner) if self.shut and a in es and b in es else None
-        return m is not None and m == self.shut.get(es[b].owner)
+        if not self.shut or a not in es or b not in es:
+            return False
+        none = frozenset()
+        return bool(self.shut.get(es[a].owner, none) & self.shut.get(es[b].owner, none))
 
 
 def shut(design) -> dict:
-    """{path of a Literal: path of the module it stands in}, for each Literal behind ports (J10):
-    its module has a port and no net of its own, so the ports say what the module takes and gives.
-    A net written in the module asks for its inside to be read."""
+    """{path of a Literal: the paths of the modules whose ports speak for it}, for each Literal
+    behind ports (J10): a module round it has a port, and neither that module nor one between
+    writes a net, so the ports say what the module takes and gives. A net written in a module
+    asks for its inside to be read. (The mates of a Stack's cells are not written.)"""
     # TEST: J10 tests/test_judge_ports.py
+    at = design.instances
     ported = {p.instance for p in design.ports.values() if p.kind in (EDGE, CELL)}
-    netted = {n.scope for n in design.nets.values()}
-    return {path: i.parent or "" for path, i in design.instances.items()
-            if i.kind == LITERAL and (i.parent or "") in ported - netted}
+    netted = {n.scope for n in design.nets.values()
+              if n.scope not in at or at[n.scope].kind != STACK}
+    out = {}
+    for path, i in at.items():
+        if i.kind != LITERAL:
+            continue
+        mods, up = set(), i.parent or ""
+        while up not in netted:
+            if up in ported:
+                mods.add(up)
+            if not up:
+                break
+            up = (at[up].parent or "") if up in at else ""
+        if mods:
+            out[path] = frozenset(mods)
+    return out
+
+
+def read_at_ports(design) -> dict:
+    """{path of a module: "buffer" | "literal"}: the modules a net outside them is judged at the
+    ports of alone. A buffer's flow is cut at its ports, whatever its inside is (M34); a Literal
+    behind ports is taken at its ports' word (``shut``, J10). Kept on the design."""
+    got = design.__dict__.get("_read_at_ports")
+    if got is None:
+        got = {m: "literal" for ms in shut(design).values() for m in ms if m}
+        got.update({p: "buffer" for p, i in design.instances.items() if i.buffer})
+        object.__setattr__(design, "_read_at_ports", got)       # a cache of this value
+    return got
+
+
+def within(owner, module) -> bool:
+    """Is an entity's ``owner`` the module at path ``module``, or an instance in it?"""
+    return owner == module or owner.startswith(module + "/")
 
 
 def stops(design, node, closed, edges=None) -> tuple:
-    """((cells, inside cells or None, lane or None), ...): where a net's items come to an ``in``
-    port of a Literal behind ports (``closed``: ``shut``) and are followed no further (J10). An
-    edge port: from the cell outside onto the one inside. A cell port: from its cells on into the
-    module (None)."""
-    mods = set(closed.values())
+    """((cells, inside cells or None, lane or None, buffer or None), ...): where items are
+    followed no further. Where a net's items come to an ``in`` port of a Literal behind ports
+    (``closed``: ``shut``, J10): at an edge port, from the cell outside onto the one inside; at a
+    cell port, from its cells on into the module (None). At an edge port of a buffer nothing is
+    followed either way (M34): from the cell outside onto the one inside and back."""
+    mods = {m for ms in closed.values() for m in ms}
     out = []
     for n in design.nets.values():
         for c in n.connections:
             port = design.ports.get(c.port)
-            if c.role != CONSUMER or port is None or port.instance not in mods:
+            if port is None:
+                continue
+            buf = design.buffer_of(c.port)
+            if buf is None and (c.role != CONSUMER or port.instance not in mods):
                 continue
             fc = _conn(design, node, n.path, n, c, None, edges)
             if fc.edge is not None:
-                out.append(((across(fc.edge),), (tuple(fc.edge[0]),), fc.lane))
-            elif fc.cells:
-                out.append((fc.cells, None, fc.lane))
+                a, b = (across(fc.edge),), (tuple(fc.edge[0]),)
+                out.append((a, b, fc.lane, buf))
+                if buf is not None:
+                    out.append((b, a, fc.lane, buf))
+            elif fc.cells and buf is None:
+                out.append((fc.cells, None, fc.lane, None))
     return tuple(dict.fromkeys(out))
+
+
+def held(nets) -> dict:
+    """{cell: {module path: "buffer" | "literal"}}: the cells of the cell ports that nets outside
+    end at, of the modules read at their ports. A belt of the module's there is what a chest is
+    to a hand from outside: it takes what is put in and gives what the port says (``lanes``)."""
+    out: dict = {}
+    for fn in nets:
+        for c in fn.connections:
+            if c.at_port and not c.fluid:
+                for x in c.cells:
+                    out.setdefault(x, {})[c.module] = c.at_port
+    return out
 
 
 def across(edge):
@@ -311,7 +372,8 @@ def _flatten(design, layout, table, unit: str | None = None, edges=None, nets=No
             scope=min((m.scope for m in members), key=lambda s: (s.count("/"), s)),
             kissed=kissed))
     closed = shut(design)
-    return Flat(layout, tuple(nets), unit or "", closed, stops(design, node, closed, edges))
+    return Flat(layout, tuple(nets), unit or "", closed, stops(design, node, closed, edges),
+                held(nets))
 
 
 def _conn(design, node, name, m, c, table=None, edges=None) -> FlatConn:
@@ -343,7 +405,10 @@ def _conn(design, node, name, m, c, table=None, edges=None) -> FlatConn:
         machine=port.machine if port else None,
         fluid=bool(m.fluid or (port.fluid if port else False)),
         inner=bool(port is not None and port.instance == m.scope),
-        part=m.path, source=row.source if row is not None else "")
+        part=m.path, source=row.source if row is not None else "",
+        module=port.instance if port is not None else "",
+        at_port=read_at_ports(design).get(port.instance, "") if port is not None
+        and port.kind == CELL and port.instance != m.scope else "")
 
 
 def givers(design, flat, edges=None) -> list:
