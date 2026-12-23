@@ -352,7 +352,7 @@ paste out/plant.fkp @0,0 ghosts
       road: paste out/road.fkp @0,0 ghosts
       when built road and research uranium-mining      # the drills before the centrifuges, which the second mall makes: it is the first ore that opens the way to nuclear power
       works: paste out/uranium.fkp @0,0 ghosts
-      when built export and research nuclear-power       # the pumps come out of the third mall; what wants no centrifuge goes down while those are made
+      when built heavy and research nuclear-power       # the pumps come out of the third mall, hours of pipe and turbines need neither them nor the centrifuges
       lake: paste out/nuclear.fkp @0,0 ghosts
       when built lake and built wide and built beyond and research laser-turret      # it hangs on the far fields' lines
       ringf: paste out/lasers_far.fkp @0,0 ghosts
