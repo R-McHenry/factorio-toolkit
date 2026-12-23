@@ -326,6 +326,8 @@ paste out/plant.fkp @0,0 ghosts
       paste out/mall3_ask.fkp @0,0 ghosts
       paste out/refined.fkp @0,0 ghosts
       paste out/wares.fkp @0,0 ghosts
+      request @49,280 requester-chest concrete=1000      # with the carriers the third mall makes
+      request @73,280 requester-chest concrete=1000
     ]
     [ # lasting power ahead of all that: the kit's cells burn out at some thirteen hours, and a base in the dark was eaten whole. The road wants only ports,
       # poles and pipes; the works' first cells go into the kit's chest too, for that asks still, so with them the time is no matter any more
@@ -1070,6 +1072,16 @@ on shield when done armoury and have gun-turret >= 10 and have firearm-magazine 
   game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
 ]
 on rearm repeat 20m when done shield and have firearm-magazine >= 100 do game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20      # for one that runs low
+# concrete for four reactors and the silo, by the builders: ten carriers with two apiece would take all of two shifts, and the red circuits of the mall wait behind them
+on pour when built heavy and research nuclear-power and have concrete >= 1000 do [
+  carry concrete 1000 in @73,280 --name requester-chest
+  when made nuclear-reactor >= 2 and have concrete >= 1000
+  carry concrete 1000 in @73,280 --name requester-chest
+]
+on pad when built heavy and research rocket-silo and have concrete >= 1000 and have electric-engine-unit >= 200 do [
+  carry concrete 1000 in @49,280 --name requester-chest
+  carry electric-engine-unit 200 in @80,275 --name requester-chest
+]
 on fence when built road and built dig and have roboport >= 4 and have land-mine >= 300 do paste out/guard.fkp @0,0 ghosts      # the last side, round the lake
 on later repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1 worker-robots-storage-1 advanced-material-processing-2 uranium-mining processing-unit nuclear-power laser-turret low-density-structure laser-weapons-damage-1 laser-weapons-damage-2 stronger-explosives-2 physical-projectile-damage-3 weapon-shooting-speed-3 rocketry physical-projectile-damage-4 weapon-shooting-speed-4 production-science-pack utility-science-pack logistic-robotics rocket-fuel rocket-silo worker-robots-speed-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank
 on rich repeat 1m when alert no-research and made production-science-pack >= 50 and made utility-science-pack >= 50 do research military-4 uranium-ammo effect-transmission automation-3 worker-robots-storage-2 worker-robots-speed-3

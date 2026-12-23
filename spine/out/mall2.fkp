@@ -270,9 +270,9 @@ e +stands/p95_237 medium-electric-pole 95,237
 e =counts/p1 medium-electric-pole 70,272
 e br/b/b transport-belt 86,272 W
 e br/l/h fast-inserter 85,272 E circuit_condition='{"comparator":"<","constant":10,"first_signal":{"name":"stone-brick","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"stone-brick","quality":"normal"}]' use_filters=true
-e c1/c/m/m requester-chest 49,280 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":1000,"index":1,"name":"concrete","quality":"normal"}],"index":1}]}'
+e c1/c/m/m requester-chest 49,280 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"concrete","quality":"normal"}],"index":1}]}'
 e c1/l/h long-handed-inserter 49,278 S
-e c9/c/m/m requester-chest 73,280 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":1000,"index":1,"name":"concrete","quality":"normal"}],"index":1}]}'
+e c9/c/m/m requester-chest 73,280 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"concrete","quality":"normal"}],"index":1}]}'
 e c9/l/h long-handed-inserter 73,278 S
 e co/c/m/m requester-chest 82,275 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"concrete","quality":"normal"}],"index":1}]}'
 e co/l/h fast-inserter 82,274 S circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"concrete","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"concrete","quality":"normal"}]' use_filters=true

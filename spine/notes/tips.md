@@ -254,3 +254,5 @@
 - Rows of drills on one patch are worth different amounts of ore, so a column that hangs on one row dies while the others stand full, and with it all that waits for both (no copper, no
   structures, no rocket: the whole base stood still behind it). Rows go through a balancer before they part.
 - Big poles follow the ports, not the belts: the robots of the last port must reach the next pole.
+- Carriers are few until a rocket has flown, and they serve every chest that asks in turn. Two chests asking a thousand concrete each took nine trips in ten; the mall's red circuits, so the ports, so the copper
+  line, waited behind them. Ask small, and let the builders bring a one-off thousand (`carry`): there are a hundred and sixty of them, idle between two pastes.

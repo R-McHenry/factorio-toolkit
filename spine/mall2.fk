@@ -77,9 +77,10 @@ s6 = Make<recipe=asteroid-collector, limit=4, m=$m, hand=$hand> @(63, 273, rot 2
 s7 = Make<recipe=crusher, limit=4, m=$m, hand=$hand> @(66, 273, rot 2)
 s8 = Make<recipe=cargo-bay, limit=4, m=$m, hand=$hand> @(69, 273, rot 2)
 s9 = Make<recipe=nuclear-reactor, limit=1, m=$m, hand=$hand> @(72, 273, rot 2)
-# the two that eat concrete by the thousand
-c1 = Aside<item=concrete, count=1000> @(49, 278, rot 2)
-c9 = Aside<item=concrete, count=1000> @(73, 278, rot 2)
+# the two that eat concrete by the thousand. The kit's ten carriers would do nothing else for hours, so these ask for a handful until there are more of them (`request` in the
+# plan); the first thousands come by builders, who stand idle by then
+c1 = Aside<item=concrete, count=10> @(49, 278, rot 2)
+c9 = Aside<item=concrete, count=10> @(73, 278, rot 2)
 
 wire counts red: read.count -> gc.gate, fe.gate, st.gate, rc.gate, pu.gate, br.gate, cu.g1, cu.g2, cu.g3, cu.g4, co.gate, ee.gate, ld.gate, ra.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate
 
