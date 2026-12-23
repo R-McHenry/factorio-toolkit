@@ -76,6 +76,10 @@ heat-pipe -18,-23 N
 heat-pipe -18,-19 N
 requester-chest -18,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
 requester-chest -16,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+inserter -30,-26 W
+requester-chest -31,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"ice","quality":"normal"}],"index":1}]}'
+inserter -26,-26 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"ice-platform"},"comparator":"<","constant":160}'
+passive-provider-chest -25,-26
 inserter -9,5 S
 inserter -2,5 S
 inserter -9,1 S

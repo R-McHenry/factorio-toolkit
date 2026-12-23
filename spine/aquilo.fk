@@ -5,6 +5,7 @@
 import Cryo, EMPlant, FluidPump, Spark, Tower from "cast.fk"
 import ChemPlant, Pumpjack from "machines.fk"
 import HeatExchanger, SteamTurbine from "power.fk"
+import Wet from "twin.fk"
 
 hands = Literal<file="ents/aquilo.ent"> @(0, 0)
 module Parter box (-1, -1) (1, 1) {              # a plant with two products: one leaves by pipe, one by hand
@@ -22,6 +23,7 @@ part = Parter @(-29, -14)
 melt = ChemPlant<recipe=ice-melting> @(-24, -14)
 fuel = ChemPlant<recipe=solid-fuel-from-ammonia> @(-24, -21)
 jack = Pumpjack @(-16, -30, rot 3)
+plat = Wet<recipe=ice-platform> @(-28, -26, rot 2)              # ground to build on: the two lines cross the sea, and no other planet makes it
 net sol: sea.out -> part.in1
 net crude: jack.out -> fuel.in2
 
@@ -56,7 +58,7 @@ port brine: in lithium-brine @(1, 14, s) rate=5/s
 port fluor: in fluorine @(-3, 14, s) rate=8/s
 net brine: brine -> li1.in1, li2.in1
 net fluor: fluor -> ket.in1
-net ammonia: part.out1 -> fuel.in1, li1.in2, li2.in2, ket.in3
+net ammonia: part.out1 -> plat.wet, fuel.in1, li1.in2, li2.in2, ket.in3
 
 module Smelt box (-1, -1) (1, 1) {
   m = Literal<file="ents/single.ent", entity=electric-furnace> @(0, 0)

@@ -82,7 +82,10 @@ if __name__ == "__main__":
     # the far fields' stands in a file of their own: one box round all of it takes in the south-east, which nobody has seen, and a paste is refused for one such chunk
     whole = os.path.join(OUT, "lasers.fkp")
     write_layout(ring_, whole)                       # writing joins the poles its wires left out
-    write_layout(split(read_layout(whole), (300, -200, 600, 100), os.path.join(OUT, "lasers_far.fkp")), whole)
+    rest = split(read_layout(whole), (300, -200, 600, 100), os.path.join(OUT, "lasers_far.fkp"))
+    # both files keep the standing poles they hang on; two at the far fields' far side, in the ring's, drew its box over that corner again
+    far = [k for k, e in rest.entities.items() if k.startswith("+stands") and rest.xy(e)[0] >= 480]
+    write_layout(rest.with_entities(remove=far), whole)
     for n in ("lasers_far", "lasers"):
         q = read_layout(os.path.join(OUT, n + ".fkp"))
         print(f"  {n}: {len(q.entities)} pieces, joined to no standing pole:", islands(q))

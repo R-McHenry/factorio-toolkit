@@ -40,6 +40,8 @@ inst pk3 module origin 11,-4 rot 1 box -2,-2,2,2
 inst pk3/m literal origin 11,-4 rot 1
 inst pk4 module origin 12,4 rot 3 box -2,-2,2,2
 inst pk4/m literal origin 12,4 rot 3
+inst plat module origin -28,-26 rot 2 box -1,-1,1,1
+inst plat/m literal origin -28,-26 rot 2
 inst quant module origin -5,-14 rot 0 box -2,-2,1,1
 inst quant/m literal origin -5,-14 rot 0
 inst sea module origin -34,-11 rot 3 box 0,0,0,0

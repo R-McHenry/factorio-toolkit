@@ -21,6 +21,8 @@ works += [  # ice onto the belt and off it, fuel into stock, and what stock has 
     "inserter -26,-21 E" + under("solid-fuel", 200), "passive-provider-chest -27,-21",
     "requester-chest -23,-24 " + ask({"rocket-fuel": 20}), "requester-chest -23,-18 " + ask({"rocket-fuel": 20}),
     *[f"heat-pipe {x},{y} N" for x, y in POWER], *[f"requester-chest {x},{y} " + ask({"solid-fuel": 60, "rocket-fuel": 20}) for x, y in ((-18, 10), (-16, 12))],
+    # ice platform for the lines over the sea, from the first ice on
+    "inserter -30,-26 W", "requester-chest -31,-26 " + ask({"ice": 200}), "inserter -26,-26 W" + under("ice-platform", 160), "passive-provider-chest -25,-26",
     # lithium by way of two furnaces onto the north lane, and into the fluoroketone
     "inserter -9,5 S", "inserter -2,5 S", "inserter -9,1 S", "inserter -2,1 S",
     "inserter -11,7 W", "requester-chest -12,7 " + ask({"holmium-plate": 50}), "inserter -4,7 W", "requester-chest -5,7 " + ask({"holmium-plate": 50}),
@@ -248,11 +250,18 @@ def floor(name, lay, ice, sea):
     tiles = [f'{{"{t}", {x}, {y}}}' for t, cs in (("ice-platform", plat), ("concrete", con)) for x, y in sorted(cs, key=lambda c: (c[1], c[0]))]
     with open(os.path.join(OUT, name + "_floor.lua"), "w", encoding="utf8", newline="\n") as f:
         f.write(f"""-- The floor of {name}, laid as tile ghosts before its paste: ice platform on the sea, concrete under what melts ice.
--- Written by its make script. Run again when the platforms stand: concrete goes on top of them.
+-- Written by its make script. Run again when the platforms stand: concrete goes on top of them. A cell that has its ghost is
+-- left alone: robots build neither of two alike.
 local s, n = game.surfaces.aquilo, 0
+local function waits(name, x, y)
+  for _, g in ipairs(s.find_entities_filtered{{type = "tile-ghost", area = {{{{x + 0.1, y + 0.1}}, {{x + 0.9, y + 0.9}}}}}}) do
+    if g.ghost_name == name then return true end
+  end
+end
 for _, t in ipairs{{{", ".join(tiles)}}} do
   local at = s.get_tile(t[2], t[3])
-  if at.name ~= t[1] and at.name ~= "frozen-" .. t[1] and not (t[1] == "ice-platform" and not at.collides_with("water_tile")) and not (t[1] == "concrete" and at.collides_with("water_tile")) then
+  if at.name ~= t[1] and at.name ~= "frozen-" .. t[1] and not (t[1] == "ice-platform" and not at.collides_with("water_tile")) and not (t[1] == "concrete" and at.collides_with("water_tile"))
+     and not waits(t[1], t[2], t[3]) then
     if s.create_entity{{name = "tile-ghost", inner_name = t[1], position = {{t[2] + 0.5, t[3] + 0.5}}, force = "player"}} then n = n + 1 end
   end
 end

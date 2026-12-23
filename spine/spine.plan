@@ -743,9 +743,9 @@ paste out/plant.fkp @0,0 ghosts
       when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
       paste out/mark4.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua hub=albatross trip=0 as=west
-      game --file spider.lua drop platform=albatross x=-20 y=2 spiders=0 concrete=187 medium-electric-pole=29 chemical-plant=3 transport-belt=12 underground-belt=6 fast-inserter=6 inserter=4 storage-chest=4 requester-chest=5
-      game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 passive-provider-chest=2 solar-panel=11 cargo-landing-pad=1 roboport=1 heating-tower=3 pumpjack=1 offshore-pump=1 burner-inserter=4 steam-turbine=2
-      game --file spider.lua drop platform=albatross x=-14 y=10 spiders=0 heat-exchanger=2 pipe-to-ground=18 pipe=41
+      game --file spider.lua drop platform=albatross x=-20 y=2 spiders=0 concrete=208 medium-electric-pole=31 chemical-plant=3 transport-belt=12 underground-belt=6 fast-inserter=6 inserter=6 storage-chest=4 requester-chest=6
+      game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 passive-provider-chest=3 solar-panel=11 cargo-landing-pad=1 roboport=1 heating-tower=3 pumpjack=1 offshore-pump=1 burner-inserter=4 steam-turbine=2
+      game --file spider.lua drop platform=albatross x=-14 y=10 spiders=0 heat-exchanger=2 pipe-to-ground=18 pipe=42 heat-pipe=10 assembling-machine-2=1
       game --file spider.lua drop platform=albatross x=-20 y=5 spiders=0 rocket-fuel=200
       game --file spider.lua drop platform=albatross x=-14 y=7 spiders=0 rocket-fuel=200 ice=50
       at +30s
@@ -787,6 +787,12 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/aquilo_floor.lua
       game --file out/aquilo_lines_floor.lua
       line1a: paste out/aquilo_lines.fkp @0,0 ghosts on aquilo
+      at +45m                            # the works make an ice platform every forty seconds, and the lines want 148: concrete on those that lie by now
+      game --file out/aquilo_floor.lua
+      game --file out/aquilo_lines_floor.lua
+      at +45m
+      game --file out/aquilo_floor.lua
+      game --file out/aquilo_lines_floor.lua
       when built works1a and built line1a
       cells1a: paste out/aquilo_cells.fkp @0,0 ghosts on aquilo
       game --file out/cargo_aquilo.lua hub=albatross trip=0 as=lines

@@ -16,12 +16,12 @@ w 0 copper +power/b41_329 +power/b67_329
 w 0 copper +power/b44_261 +power/b52_284
 w 0 copper +power/b44_261 +stands/p46_265
 w 0 copper +power/b49_289 +stands/p54_287
-w 0 copper +power/b52_284 +power/b77_287
+w 0 copper +power/b52_284 +power/b75_285
 w 0 copper +power/b52_284 +stands/p54_287
 w 0 copper +power/b56_-21 +power/b81_-22
 w 0 copper +power/b56_-21 +stands/p64_-21
 w 0 copper +power/b67_329 +power/b93_329
-w 0 copper +power/b77_287 +power/b94_283
+w 0 copper +power/b75_285 +power/b94_283
 w 0 copper +power/b81_-22 +power/b107_-26
 w 0 copper +power/b93_329 +power/b119_329
 w 0 copper +power/b94_283 +power/b121_280
@@ -35,13 +35,12 @@ w 0 copper +power/b148_284 +stands/p145_284
 w 0 copper +power/b157_-27 +power/b162_-22
 w 0 copper +power/b157_-27 +stands/p178_-37
 w 0 copper +power/b171_329 +power/b194_327
-w 0 copper +power/b176_286 +power/b204_285
+w 0 copper +power/b176_286 +power/b202_287
 w 0 copper +power/b176_286 +stands/p179_284
 w 0 copper +power/b187_-26 +stands/p178_-37
 w 0 copper +power/b194_327 +power/b218_329
+w 0 copper +power/b202_287 +stands/p205_284
 w 0 copper +power/b203_-67 +stands/p189_-65
-w 0 copper +power/b204_285 +power/b205_287
-w 0 copper +power/b204_285 +stands/p205_284
 w 0 copper +power/b218_329 +power/b246_324
 w 0 copper +power/b227_243 +power/b229_215
 w 0 copper +power/b227_243 +power/b229_245
@@ -50,12 +49,11 @@ w 0 copper +power/b227_-97 +power/b253_-97
 w 0 copper +power/b229_163 +power/b229_189
 w 0 copper +power/b229_163 +stands/p225_133
 w 0 copper +power/b229_189 +power/b229_215
-w 0 copper +power/b229_245 +power/b235_245
-w 0 copper +power/b235_245 +power/b263_249
 w 0 copper +power/b246_324 +power/b249_326
 w 0 copper +power/b249_326 +power/b263_327
 w 0 copper +power/b253_-97 +power/b279_-97
 w 0 copper +power/b263_249 +power/b263_275
+w 0 copper +power/b263_249 +power/p0
 w 0 copper +power/b263_275 +power/b263_301
 w 0 copper +power/b263_301 +power/b263_327
 w 0 copper +power/b279_-97 +stands/p305_-97
@@ -71,6 +69,7 @@ w 0 copper +power/b-83_13 +power/b-83_-13
 w 0 copper +power/b-83_39 +power/b-83_65
 w 0 copper +power/b-83_65 +power/b-83_91
 w 0 copper +power/b-83_91 +power/b-83_117
+w 0 copper +power/p0 +stands/p252_255
 w 0 copper +stands/p0_81 +stands/p0_90
 w 0 copper +stands/p0_81 +stands/p-4_78
 w 0 copper +stands/p4_3 +stands/p5_-4
@@ -469,7 +468,7 @@ w 0 copper +stands/p94_207 +stands/p98_206
 w 0 copper +stands/p94_214 +stands/p94_221
 w 0 copper +stands/p94_221 +stands/p94_228
 w 0 copper +stands/p94_228 +stands/p95_228
-w 0 copper +stands/p94_288 +stands/p95_281
+w 0 copper +stands/p94_290 +stands/p98_288
 w 0 copper +stands/p95_28 +stands/p102_30
 w 0 copper +stands/p95_228 +stands/p95_237
 w 0 copper +stands/p95_237 +stands/p95_246
@@ -477,6 +476,7 @@ w 0 copper +stands/p95_246 +stands/p95_255
 w 0 copper +stands/p95_257 +stands/p95_263
 w 0 copper +stands/p95_263 +stands/p95_272
 w 0 copper +stands/p95_272 +stands/p95_281
+w 0 copper +stands/p95_281 +stands/p98_288
 w 0 copper +stands/p97_40 +stands/p104_40
 w 0 copper +stands/p97_47 +stands/p97_54
 w 0 copper +stands/p97_47 +stands/p101_49
@@ -954,6 +954,7 @@ w 0 copper +stands/p195_150 +stands/p200_149
 w 0 copper +stands/p196_166 +stands/p196_173
 w 0 copper +stands/p196_173 +stands/p203_173
 w 0 copper +stands/p196_182 +stands/p203_182
+w 0 copper +stands/p196_215 +stands/p203_214
 w 0 copper +stands/p196_215 +stands/p203_220
 w 0 copper +stands/p196_284 +stands/p205_284
 w 0 copper +stands/p197_50 +stands/p197_52
@@ -976,8 +977,10 @@ w 0 copper +stands/p200_149 +stands/p204_141
 w 0 copper +stands/p200_149 +stands/p225_133
 w 0 copper +stands/p200_195 +stands/p201_199
 w 0 copper +stands/p200_195 +stands/p206_195
+w 0 copper +stands/p200_205 +stands/p200_208
 w 0 copper +stands/p200_205 +stands/p201_199
 w 0 copper +stands/p200_205 +stands/p206_205
+w 0 copper +stands/p200_208 +stands/p203_214
 w 0 copper +stands/p200_225 +stands/p207_223
 w 0 copper +stands/p202_263 +stands/p205_266
 w 0 copper +stands/p202_276 +stands/p203_275
@@ -1069,27 +1072,27 @@ w 0 copper +stands/p216_83 +stands/p216_87
 w 0 copper +stands/p216_87 +stands/p216_91
 w 0 copper +stands/p216_91 +stands/p216_93
 w 0 copper +stands/p216_93 +stands/p221_93
-w 0 copper +stands/p216_283 +stands/p222_280
+w 0 copper +stands/p216_283 +stands/p224_280
 w 0 copper +stands/p217_-65 +stands/p245_-65
 w 0 copper +stands/p221_49 +stands/p223_52
 w 0 copper +stands/p221_93 +stands/p223_88
 w 0 copper +stands/p221_266 +stands/p228_262
 w 0 copper +stands/p221_266 +stands/p228_271
 w 0 copper +stands/p222_267 +stands/p228_271
-w 0 copper +stands/p222_280 +stands/p226_286
 w 0 copper +stands/p223_58 +stands/p223_64
 w 0 copper +stands/p223_64 +stands/p223_70
 w 0 copper +stands/p223_70 +stands/p223_76
 w 0 copper +stands/p223_76 +stands/p223_82
 w 0 copper +stands/p223_76 +stands/p230_75
 w 0 copper +stands/p223_82 +stands/p223_88
+w 0 copper +stands/p224_280 +stands/p230_286
 w 0 copper +stands/p225_133 +stands/p234_110
-w 0 copper +stands/p226_286 +stands/p234_286
 w 0 copper +stands/p228_262 +stands/p234_263
-w 0 copper +stands/p228_271 +stands/p232_264
+w 0 copper +stands/p228_271 +stands/p232_263
 w 0 copper +stands/p230_75 +stands/p234_83
+w 0 copper +stands/p230_286 +stands/p234_286
 w 0 copper +stands/p232_24 +stands/p247_22
-w 0 copper +stands/p232_264 +stands/p237_270
+w 0 copper +stands/p232_263 +stands/p237_270
 w 0 copper +stands/p234_83 +stands/p243_86
 w 0 copper +stands/p234_110 +stands/p243_86
 w 0 copper +stands/p234_258 +stands/p234_263
@@ -1299,7 +1302,7 @@ e +power/b49_289 big-electric-pole 49,289
 e +power/b52_284 big-electric-pole 52,284
 e +power/b56_-21 big-electric-pole 56,-21
 e +power/b67_329 big-electric-pole 67,329
-e +power/b77_287 big-electric-pole 77,287
+e +power/b75_285 big-electric-pole 75,285
 e +power/b81_-22 big-electric-pole 81,-22
 e +power/b93_329 big-electric-pole 93,329
 e +power/b94_283 big-electric-pole 94,283
@@ -1315,9 +1318,8 @@ e +power/b171_329 big-electric-pole 171,329
 e +power/b176_286 big-electric-pole 176,286
 e +power/b187_-26 big-electric-pole 187,-26
 e +power/b194_327 big-electric-pole 194,327
+e +power/b202_287 big-electric-pole 202,287
 e +power/b203_-67 big-electric-pole 203,-67
-e +power/b204_285 big-electric-pole 204,285
-e +power/b205_287 big-electric-pole 205,287
 e +power/b218_329 big-electric-pole 218,329
 e +power/b227_243 big-electric-pole 227,243
 e +power/b227_-97 big-electric-pole 227,-97
@@ -1325,7 +1327,6 @@ e +power/b229_163 big-electric-pole 229,163
 e +power/b229_189 big-electric-pole 229,189
 e +power/b229_215 big-electric-pole 229,215
 e +power/b229_245 big-electric-pole 229,245
-e +power/b235_245 big-electric-pole 235,245
 e +power/b246_324 big-electric-pole 246,324
 e +power/b249_326 big-electric-pole 249,326
 e +power/b253_-97 big-electric-pole 253,-97
@@ -1348,6 +1349,7 @@ e +power/b-83_65 big-electric-pole -83,65
 e +power/b-83_91 big-electric-pole -83,91
 e +power/b-83_117 big-electric-pole -83,117
 e +power/b-83_-13 big-electric-pole -83,-13
+e +power/p0 medium-electric-pole 254,247 power=0
 e +stands/p40_245 medium-electric-pole 40,245
 e +stands/p46_265 medium-electric-pole 46,265
 e +stands/p54_287 medium-electric-pole 54,287
@@ -1360,6 +1362,7 @@ e +stands/p189_-65 big-electric-pole 189,-65
 e +stands/p204_241 big-electric-pole 204,241
 e +stands/p205_284 medium-electric-pole 205,284
 e +stands/p225_133 big-electric-pole 225,133
+e +stands/p252_255 medium-electric-pole 252,255
 e +stands/p305_-97 big-electric-pole 305,-97
 e +stands/p319_0 big-electric-pole 319,0
 e +stands/p321_-45 big-electric-pole 321,-45
@@ -1368,8 +1371,6 @@ e +stands/p399_73 big-electric-pole 399,73
 e +stands/p425_38 big-electric-pole 425,38
 e +stands/p450_39 big-electric-pole 450,39
 e +stands/p477_39 big-electric-pole 477,39
-e +stands/p546_-137 medium-electric-pole 546,-137
-e +stands/p564_-58 medium-electric-pole 564,-58
 e ring/l/1 laser-turret -83,-15
 e ring/l/2 laser-turret -83,-11
 e ring/l/3 laser-turret -85,-13
@@ -1458,9 +1459,9 @@ e ring/l/139 laser-turret 44,259
 e ring/l/140 laser-turret 46,261
 e ring/l/141 laser-turret 52,282
 e ring/l/142 laser-turret 54,284
-e ring/l/143 laser-turret 77,285
-e ring/l/144 laser-turret 77,289
-e ring/l/145 laser-turret 75,287
+e ring/l/143 laser-turret 75,287
+e ring/l/144 laser-turret 73,285
+e ring/l/145 laser-turret 77,285
 e ring/l/146 laser-turret 94,281
 e ring/l/147 laser-turret 94,285
 e ring/l/148 laser-turret 92,283
@@ -1472,9 +1473,9 @@ e ring/l/153 laser-turret 150,284
 e ring/l/154 laser-turret 176,284
 e ring/l/155 laser-turret 176,288
 e ring/l/156 laser-turret 174,286
-e ring/l/157 laser-turret 205,289
-e ring/l/158 laser-turret 203,287
-e ring/l/159 laser-turret 207,287
+e ring/l/157 laser-turret 202,285
+e ring/l/158 laser-turret 202,289
+e ring/l/159 laser-turret 200,287
 e ring/l/160 laser-turret 229,243
 e ring/l/161 laser-turret 229,247
 e ring/l/162 laser-turret 227,245
