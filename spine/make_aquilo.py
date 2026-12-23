@@ -10,12 +10,17 @@ import fk
 COLD = json.load(open(os.path.join(HERE, "cold.json")))     # entity -> [kW it takes to keep warm, whether ice melts under it]
 belt = [(x, -11, "E") for x in range(-29, -9)] + [(-9, y, "S") for y in range(-11, 0)] + [(x, 0, "E") for x in range(-9, 18)] \
     + [(18, y, "S") for y in range(0, 4)]
+# The power's heat and the hearth's are two nets. POWER: the pipes between the two towers and their exchangers; APART: the cells beside those pipes and before
+# the towers' other sides, where a pipe of the hearth's would join them. ROOTS: the hearth's sides that its pipes start from
+POWER = [(-22, -21), (-21, -21), (-20, -21), (-18, -23), (-18, -19)]
+APART = frozenset({(x + a, y + b) for x, y in POWER for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))} | {(-20, -25), (-20, -17), (-22, -23), (-22, -19)})
+ROOTS = [(-15, 7), (-13, 9)]
 works = [f"transport-belt {x},{y} {d}" for x, y, d in belt]
 works += [  # ice onto the belt and off it, fuel to the towers and into stock
     "fast-inserter -29,-12 N", "fast-inserter -24,-12 S", "fast-inserter -22,-22 W", "fast-inserter -22,-20 W",
     "inserter -26,-21 E" + under("solid-fuel", 200), "passive-provider-chest -27,-21",
     "requester-chest -23,-24 " + ask({"rocket-fuel": 20}), "requester-chest -23,-18 " + ask({"rocket-fuel": 20}),
-    "heat-pipe -20,-25 N", "heat-pipe -20,-21 N", "heat-pipe -18,-23 N", "heat-pipe -18,-19 N",
+    *[f"heat-pipe {x},{y} N" for x, y in POWER], *[f"requester-chest {x},{y} " + ask({"solid-fuel": 60, "rocket-fuel": 20}) for x, y in ((-18, 10), (-16, 12))],
     # lithium by way of two furnaces onto the north lane, and into the fluoroketone
     "inserter -9,5 S", "inserter -2,5 S", "inserter -9,1 S", "inserter -2,1 S",
     "inserter -11,7 W", "requester-chest -12,7 " + ask({"holmium-plate": 50}), "inserter -4,7 W", "requester-chest -5,7 " + ask({"holmium-plate": 50}),
@@ -323,8 +328,8 @@ def lines(lay, wanted, box, sea):
     base = lay
     for net, start, wells in wanted:
         lay = line(lay, base, net, start, wells, box, sea)
-    hot = [tuple(lay.xy(e)) for e in base.entities.values() if e.name == "heat-pipe"]
-    lay, laid, lost = warm(lay, box, set(), hot, dear=sea)
+    hot = [tuple(lay.xy(e)) for e in base.entities.values() if e.name == "heat-pipe" and tuple(lay.xy(e)) not in POWER]
+    lay, laid, lost = warm(lay, box, APART, hot, dear=sea)
     lay = lay.with_entities(add=[lay.entity(f"hands/line_warm{x}_{y}", "heat-pipe", x, y, 0) for x, y in laid])
     tied = {k for w in lay.wires if w.colour == "copper" for k in (w.a, w.b) if {w.a, w.b} - set(base.entities)}    # the works' poles they hang on
     new = lay.with_entities(remove=[k for k in base.entities if k not in tied])
@@ -340,18 +345,27 @@ if __name__ == "__main__":
     BOX = (-35, -33, 25, 17)
     sea = hard("aquilo")
     SITES["aquilo"] = sea - {(18, 0), (1, -22), (20, -21), (20, -20)}    # cells of sea filled for a corner of a machine
-    d, lay = district("aquilo", box=BOX, planet="aquilo", before=[], edit=heated("hands", BOX, hard("aquilo") | rect(-35, 15, 12, 17), [(-20, -17), (-20, -21), (-20, -25)], LANES), but=("sushi-end",))     # plates stand on their lane till a maker takes one: the end is the recycler, for ice
+    d, lay = district("aquilo", box=BOX, planet="aquilo", before=[], edit=heated("hands", BOX, hard("aquilo") | rect(-35, 15, 12, 17) | APART, ROOTS, LANES), but=("sushi-end",))     # plates stand on their lane till a maker takes one: the end is the recycler, for ice
     # the west corner by itself: what makes the heat and the power, warm before the rest is built
     keep = {k for k, e in lay.entities.items() if e.name == "solar-panel" or is_pole(e) and lay.xy(e)[0] <= 0 or k.startswith(("hands/pad", "hands/port", "hands/robots")) or lay.xy(e)[0] <= -11 and lay.xy(e)[1] <= -6}
+    keep |= {k for k, e in lay.entities.items() if tuple(lay.xy(e)) in rect(-18, 8, -14, 12)}        # the hearth, its hand and its chest
+    pipes = {tuple(lay.xy(e)): k for k, e in lay.entities.items() if e.name == "heat-pipe" and tuple(lay.xy(e)) not in POWER}
+    back, todo = {c: None for c in ROOTS}, list(ROOTS)            # every pipe's way back to the hearth
+    for c in todo:
+        for dx, dy in STEP.values():
+            n = (c[0] + dx, c[1] + dy)
+            if n in pipes and n not in back:
+                back[n] = c
+                todo.append(n)
+    for c in [c for c, k in pipes.items() if k in keep and c in back]:
+        while c is not None:
+            keep.add(pipes[c])
+            c = back[c]
     west = lay.with_entities(remove=[k for k in lay.entities if k not in keep])
     west = dataclasses.replace(west, wires=tuple(w for w in west.wires if w.a in keep and w.b in keep))
-    warmed, todo = set(), [(-20, -17), (-20, -21), (-20, -25)]                # what the towers warm with only this standing
     pipes = {tuple(west.xy(e)) for e in west.entities.values() if e.name == "heat-pipe"}
-    while todo:
-        c = todo.pop()
-        if c in pipes and c not in warmed:
-            warmed.add(c)
-            todo += [(c[0] + dx, c[1] + dy) for dx, dy in STEP.values()]
+    warmed = {c for c in back if c in pipes} | set(POWER)
+    print("  farthest from the hearth:", max(sum(1 for _ in iter(lambda p=[c]: p.__setitem__(0, back[p[0]]) or p[0], None)) for c in back), "pipes; the two heats touch at", sorted(set(back) & (APART | set(POWER))))
     chill = [(e.name, west.xy(e)) for e in west.entities.values() if COLD.get(e.name, [0])[0]
              and not {(x + a, y + b) for x, y in west.cells(CAT, e) for a in (-1, 0, 1) for b in (-1, 0, 1)} & warmed]
     print("  west:", len(pipes - warmed), "heat pipes cut off,", "cold until the rest stands:", chill[:9], write_layout(west, os.path.join(OUT, "aquilo_west.fkp")).entities, "entities", islands(west)[:4])

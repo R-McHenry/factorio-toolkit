@@ -190,7 +190,7 @@ paste out/plant.fkp @0,0 ghosts
       when arrived kit-spider
       game --file spider.lua requests transport-belt=600 underground-belt=80 splitter=25 small-electric-pole=10 inserter=4
       at +3m
-      when have underground-belt >= 10 and have transport-belt >= 50 and have splitter >= 5      # what carriers leave in the chests is what the spider has no more room for
+      when have underground-belt >= 40 and have transport-belt >= 200 and have splitter >= 10      # the mall's chests (fifty undergrounds) fill only once the trunk has its own
       game --file spider.lua go 118,226      # it still throws out what it does not ask for, so its requests stay until the mines
       at +7m
       game --file spider.lua go 120,200
@@ -198,7 +198,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua go 62,160
       when arrived kit-spider
       at +3m
-      when have underground-belt >= 10 and have transport-belt >= 50 and have splitter >= 5
+      when have underground-belt >= 40 and have transport-belt >= 200 and have splitter >= 10
       game --file spider.lua go 118,226
       at +4m
       game --file spider.lua go 120,200
@@ -621,10 +621,10 @@ paste out/plant.fkp @0,0 ghosts
       paste out/mark4.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua hub=albatross trip=0 as=west
       game --file spider.lua drop platform=albatross x=-20 y=2 spiders=0 concrete=145 medium-electric-pole=29 chemical-plant=3 transport-belt=12 underground-belt=6 fast-inserter=6 inserter=4 storage-chest=4 requester-chest=5
-      game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 passive-provider-chest=2 solar-panel=11 cargo-landing-pad=1 roboport=1 heating-tower=2 pumpjack=1 offshore-pump=1 burner-inserter=2 steam-turbine=2
+      game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 passive-provider-chest=2 solar-panel=11 cargo-landing-pad=1 roboport=1 heating-tower=3 pumpjack=1 offshore-pump=1 burner-inserter=4 steam-turbine=2
       game --file spider.lua drop platform=albatross x=-14 y=10 spiders=0 heat-exchanger=2 pipe-to-ground=18 pipe=41
-      game --file spider.lua drop platform=albatross x=-20 y=5 spiders=0 rocket-fuel=200      # two towers, the exchangers and 122 heat pipes: 130 MJ a degree,
-      game --file spider.lua drop platform=albatross x=-14 y=7 spiders=0 rocket-fuel=200 ice=50      # 250 fuel till the turbines run
+      game --file spider.lua drop platform=albatross x=-20 y=5 spiders=0 rocket-fuel=200
+      game --file spider.lua drop platform=albatross x=-14 y=7 spiders=0 rocket-fuel=200 ice=50
       at +30s
       game --file spider.lua empty x=-17 y=6 radius=10
       at +2m
@@ -637,10 +637,12 @@ paste out/plant.fkp @0,0 ghosts
       when built pad1a                       # the south end first, then a stand for the north one: forty-one cells, and the spider's robots reach twenty-one
       game --file spider.lua go -18,-16
       when built west1a
-      carry rocket-fuel 40 in @-20,-23 --name heating-tower on aquilo
-      carry rocket-fuel 40 in @-20,-19 --name heating-tower on aquilo
-      carry rocket-fuel 180 in @-23,-24 --name requester-chest on aquilo      # a hand feeds each tower from its chest
-      carry rocket-fuel 180 in @-23,-18 --name requester-chest on aquilo
+      # sixty warm the two power towers and their exchangers; the rest is the hearth's, whose hands feed it from its chests till solid fuel comes
+      carry rocket-fuel 30 in @-20,-23 --name heating-tower on aquilo
+      carry rocket-fuel 30 in @-20,-19 --name heating-tower on aquilo
+      carry rocket-fuel 20 in @-15,9 --name heating-tower on aquilo
+      carry rocket-fuel 120 in @-18,10 --name requester-chest on aquilo
+      carry rocket-fuel 120 in @-16,12 --name requester-chest on aquilo
       carry ice 50 in @-24,-14 --name chemical-plant on aquilo      # the first water: each piece is 19 MJ of steam, and its own first ice takes the panels, in this dark, two hours
       carry logistic-robot 10 in @-20,-7 --name roboport on aquilo
       game --file out/cargo_aquilo.lua pad=-28,10 trip=2
@@ -956,7 +958,7 @@ on landg repeat 1m when done lateg and stands radar < 4 do game --file spider.lu
 # gleba }
 # aquilo {
 on upa repeat 10m when done folda and stands radar < 5 do game --file spider.lua launch x=-65 y=-279 platform=albatross surface=gleba
-on downa repeat 10m when done latea and stands radar < 5 do game --file spider.lua drop platform=albatross x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=124 rocket-fuel=40
+on downa repeat 10m when done latea and stands radar < 5 do game --file spider.lua drop platform=albatross x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=253 rocket-fuel=40
 on landa repeat 1m when done latea and stands radar < 5 do game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=kit-spider
 # aquilo }
 end 90h

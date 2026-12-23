@@ -69,10 +69,13 @@ inserter -26,-21 E connect_to_logistic_network=true logistic_condition='{"first_
 passive-provider-chest -27,-21
 requester-chest -23,-24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
 requester-chest -23,-18 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-heat-pipe -20,-25 N
+heat-pipe -22,-21 N
+heat-pipe -21,-21 N
 heat-pipe -20,-21 N
 heat-pipe -18,-23 N
 heat-pipe -18,-19 N
+requester-chest -18,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+requester-chest -16,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
 inserter -9,5 S
 inserter -2,5 S
 inserter -9,1 S

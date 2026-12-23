@@ -25,14 +25,19 @@ jack = Pumpjack @(-16, -30, rot 3)
 net sol: sea.out -> part.in1
 net crude: jack.out -> fuel.in2
 
-# 23 MW: two towers, an exchanger and two turbines each. Rocket fuel from off the planet warms them the first time, and
-# again should they ever cool
+# 23 MW: two towers, an exchanger and two turbines each, and nothing else on their heat: rocket fuel from off the planet warms them the first
+# time, and again should they ever cool. What only must not freeze hangs on the hearth, a tower of its own held at a quarter of the heat:
+# on one net, six hundred cold pipes took the steam away the hour they were laid
 hot1 = Tower @(-20, -23)
 hot0 = Tower @(-20, -19)
 spark1 = Spark<below=530, fuel=[{index: 1, name: rocket-fuel, quality: normal, comparator: "="}], hand=burner-inserter> @(-22, -24, rot 3)
 spark0 = Spark<below=530, fuel=[{index: 1, name: rocket-fuel, quality: normal, comparator: "="}], hand=burner-inserter> @(-22, -18, rot 3)
 wire heat1 red: hot1.temp -> spark1.gate
 wire heat0 red: hot0.temp -> spark0.gate
+hearth = Tower @(-15, 9)
+spark2 = Spark<below=250, fuel=[{index: 1, name: solid-fuel, quality: normal, comparator: "="}, {index: 2, name: rocket-fuel, quality: normal, comparator: "="}], hand=burner-inserter> @(-17, 10, rot 3)
+spark3 = Spark<below=250, fuel=[{index: 1, name: solid-fuel, quality: normal, comparator: "="}, {index: 2, name: rocket-fuel, quality: normal, comparator: "="}], hand=burner-inserter> @(-16, 11, rot 2)
+wire heat2 red: hearth.temp -> spark2.gate, spark3.gate
 x1 = HeatExchanger @(-17, -23, rot 1)
 x0 = HeatExchanger @(-17, -19, rot 1)
 t1 = SteamTurbine @(-13, -23, rot 1)
