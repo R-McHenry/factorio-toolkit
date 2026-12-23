@@ -389,12 +389,12 @@ paste out/plant.fkp @0,0 ghosts
       game --file lua/meter.lua surface=platform-1
       when built orbit
       game --file out/cargo_nauvis.lua pad=90,290 trip=all      # every pack that comes down, for the labs' loop
-      when research space-platform-thruster
       game --file platform.lua create name=swallow
       when used space-platform-starter-pack >= 2
       at +2m
-      game --file out/swallow_floor.lua surface=platform-2
-      at +90m                            # its floor stands before its collectors
+      game --file out/swallow_floor.lua surface=platform-2      # the floor goes up while the labs are at its thrusters
+      at +45m                            # and stands before its collectors
+      when research space-platform-thruster
       ship: paste out/swallow.fkp @0,0 ghosts on platform-2
       game --file lua/meter.lua surface=platform-2
       when built ship
