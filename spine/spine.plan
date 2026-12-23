@@ -378,7 +378,8 @@ paste out/plant.fkp @0,0 ghosts
       at +3m
       game --file spider.lua trash unrequested=no
       foldv: game --file spider.lua board x=230 y=276
-      at +5m
+      on seatv repeat 10m when stands spidertron >= 1 and stands radar < 2 do game --file spider.lua board x=230 y=276      # until a rocket stood ready for it
+      when stands spidertron < 1           # a spider still at home has "arrived" too
       latev: game --file spider.lua list
       when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
       paste out/mark1.fkp @0,0 ghosts
@@ -939,7 +940,7 @@ paste out/plant.fkp @0,0 ghosts
   # one biter that slips through eats two hundred pieces in half an hour: when anything in the base is hurt, a sweep through all of it
   on sweep repeat 4m when done cleared and alert damaged >= 2 and stands lightning-rod < 1 do game --file spider.lua go 45,52 -5,-10 30,-30 90,10 200,-15 280,5 235,110 180,215 90,240 100,150 85,104 120,52
   # and again and again, till it goes to space, a shorter round where they settle anew
-  on patrol repeat 40m when done cleared and stands lightning-rod < 1 do [
+  on patrol repeat 50m when done cleared and stands lightning-rod < 1 do [
     game --file spider.lua go 240,195 265,212
     at +5s
     when arrived kit-spider
@@ -1012,7 +1013,12 @@ paste out/plant.fkp @0,0 ghosts
     at +5s
     when arrived kit-spider
     at +30s
-    game --file spider.lua go 440,-150 585,-205      # beyond the far copper: they came at eleven hours, and ate its drills
+    game --file spider.lua go 200,60 120,52          # home for more: the west takes two hundred rockets of three, and with an empty rack it died in the far east
+    at +5s
+    when arrived kit-spider
+    when have rocket >= 200
+    at +3m
+    game --file spider.lua go 200,60 330,20 440,-150 585,-205      # beyond the far copper: they came at eleven hours, and ate its drills
     at +5s
     when arrived kit-spider
     at +1m

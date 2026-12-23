@@ -649,6 +649,7 @@ w 0 copper +stands/p206_195 +stands/p209_195
 w 0 copper +stands/p206_205 +stands/p209_205
 w 0 copper +stands/p207_220 +stands/p207_223
 w 0 copper +stands/p207_223 +stands/p207_226
+w 0 copper +stands/p207_223 +stands/p216_223
 w 0 copper +stands/p207_226 +stands/p207_229
 w 0 copper +stands/p207_229 +stands/p207_232
 w 0 copper +stands/p207_232 +stands/p207_235
@@ -663,57 +664,57 @@ w 0 copper +stands/p222_267 +stands/p228_271
 w 0 copper +stands/p228_271 +stands/p232_263
 w 0 copper +stands/p228_271 +stands/p232_264
 w 0 copper +stands/p232_263 +stands/p234_258
-e +power/p0 small-electric-pole 164,71 power=0
-e +power/p1 small-electric-pole 164,67 power=0
-e +power/p2 small-electric-pole 164,75 power=0
-e +power/p3 small-electric-pole 164,63 power=0
-e +power/p4 small-electric-pole 164,79 power=0
-e +power/p5 small-electric-pole 164,59 power=0
-e +power/p6 small-electric-pole 164,83 power=0
-e +power/p7 small-electric-pole 164,55 power=0
-e +power/p8 small-electric-pole 164,87 power=0
-e +power/p9 small-electric-pole 164,51 power=0
-e +power/p10 small-electric-pole 164,91 power=0
-e +power/p11 small-electric-pole 159,70 power=0
-e +power/p12 small-electric-pole 171,70 power=0
-e +power/p13 small-electric-pole 159,76 power=0
-e +power/p14 small-electric-pole 171,76 power=0
-e +power/p15 small-electric-pole 159,64 power=0
-e +power/p16 small-electric-pole 171,64 power=0
-e +power/p17 small-electric-pole 159,82 power=0
-e +power/p18 small-electric-pole 171,82 power=0
-e +power/p19 small-electric-pole 159,58 power=0
-e +power/p20 small-electric-pole 171,58 power=0
-e +power/p21 small-electric-pole 159,88 power=0
-e +power/p22 small-electric-pole 171,88 power=0
-e +power/p23 small-electric-pole 159,52 power=0
-e +power/p24 small-electric-pole 171,52 power=0
-e +power/p25 small-electric-pole 159,92 power=0
-e +power/p26 small-electric-pole 171,92 power=0
-e +power/p27 small-electric-pole 164,49 power=0
-e +power/p28 small-electric-pole 164,93 power=0
-e +power/p29 small-electric-pole 159,50 power=0
-e +power/p30 small-electric-pole 171,50 power=0
-e +power/p31 small-electric-pole 226,25 power=0
-e +power/p32 small-electric-pole 219,25 power=0
-e +power/p33 small-electric-pole 212,25 power=0
-e +power/p34 small-electric-pole 205,25 power=0
-e +power/p35 small-electric-pole 198,25 power=0
-e +power/p36 small-electric-pole 191,25 power=0
-e +power/p37 small-electric-pole 185,25 power=0
-e +power/p38 small-electric-pole 178,25 power=0
-e +power/p39 small-electric-pole 173,25 power=0
-e +power/p40 small-electric-pole 166,25 power=0
-e +power/p41 small-electric-pole 159,25 power=0
-e +power/p42 small-electric-pole 152,25 power=0
-e +power/p43 small-electric-pole 145,25 power=0
-e +power/p44 small-electric-pole 143,32 power=0
-e +power/p45 small-electric-pole 143,38 power=0
-e +power/p46 small-electric-pole 142,45 power=0
-e +power/p47 small-electric-pole 143,47 power=0
-e +power/p48 small-electric-pole 156,111 power=0
-e +power/p49 small-electric-pole 156,45 power=0
-e +power/p50 small-electric-pole 156,95 power=0
+e +power/p0 medium-electric-pole 164,71 power=0
+e +power/p1 medium-electric-pole 164,67 power=0
+e +power/p2 medium-electric-pole 164,75 power=0
+e +power/p3 medium-electric-pole 164,63 power=0
+e +power/p4 medium-electric-pole 164,79 power=0
+e +power/p5 medium-electric-pole 164,59 power=0
+e +power/p6 medium-electric-pole 164,83 power=0
+e +power/p7 medium-electric-pole 164,55 power=0
+e +power/p8 medium-electric-pole 164,87 power=0
+e +power/p9 medium-electric-pole 164,51 power=0
+e +power/p10 medium-electric-pole 164,91 power=0
+e +power/p11 medium-electric-pole 159,70 power=0
+e +power/p12 medium-electric-pole 171,70 power=0
+e +power/p13 medium-electric-pole 159,76 power=0
+e +power/p14 medium-electric-pole 171,76 power=0
+e +power/p15 medium-electric-pole 159,64 power=0
+e +power/p16 medium-electric-pole 171,64 power=0
+e +power/p17 medium-electric-pole 159,82 power=0
+e +power/p18 medium-electric-pole 171,82 power=0
+e +power/p19 medium-electric-pole 159,58 power=0
+e +power/p20 medium-electric-pole 171,58 power=0
+e +power/p21 medium-electric-pole 159,88 power=0
+e +power/p22 medium-electric-pole 171,88 power=0
+e +power/p23 medium-electric-pole 159,52 power=0
+e +power/p24 medium-electric-pole 171,52 power=0
+e +power/p25 medium-electric-pole 159,92 power=0
+e +power/p26 medium-electric-pole 171,92 power=0
+e +power/p27 medium-electric-pole 164,49 power=0
+e +power/p28 medium-electric-pole 164,93 power=0
+e +power/p29 medium-electric-pole 159,50 power=0
+e +power/p30 medium-electric-pole 171,50 power=0
+e +power/p31 medium-electric-pole 226,25 power=0
+e +power/p32 medium-electric-pole 219,25 power=0
+e +power/p33 medium-electric-pole 212,25 power=0
+e +power/p34 medium-electric-pole 205,25 power=0
+e +power/p35 medium-electric-pole 198,25 power=0
+e +power/p36 medium-electric-pole 191,25 power=0
+e +power/p37 medium-electric-pole 185,25 power=0
+e +power/p38 medium-electric-pole 178,25 power=0
+e +power/p39 medium-electric-pole 173,25 power=0
+e +power/p40 medium-electric-pole 166,25 power=0
+e +power/p41 medium-electric-pole 159,25 power=0
+e +power/p42 medium-electric-pole 152,25 power=0
+e +power/p43 medium-electric-pole 145,25 power=0
+e +power/p44 medium-electric-pole 143,32 power=0
+e +power/p45 medium-electric-pole 143,38 power=0
+e +power/p46 medium-electric-pole 142,45 power=0
+e +power/p47 medium-electric-pole 143,47 power=0
+e +power/p48 medium-electric-pole 156,111 power=0
+e +power/p49 medium-electric-pole 156,45 power=0
+e +power/p50 medium-electric-pole 156,95 power=0
 e +stands/p146_168 small-electric-pole 146,168
 e +stands/p146_230 medium-electric-pole 146,230
 e +stands/p146_273 medium-electric-pole 146,273
@@ -906,6 +907,7 @@ e +stands/p209_275 medium-electric-pole 209,275
 e +stands/p212_262 big-electric-pole 212,262
 e +stands/p213_266 medium-electric-pole 213,266
 e +stands/p213_267 medium-electric-pole 213,267
+e +stands/p216_223 medium-electric-pole 216,223
 e +stands/p221_266 medium-electric-pole 221,266
 e +stands/p222_267 medium-electric-pole 222,267
 e +stands/p228_271 medium-electric-pole 228,271

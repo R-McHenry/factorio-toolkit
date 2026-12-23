@@ -233,3 +233,7 @@
   counted as *used* is the moment the ship exists. After a play, `lab/refused.py` reads what it was refused.
 - A hand with a stock condition must itself stand in the network's square, the chest beside it is not enough; half a tile outside it is simply off, and its maker says "full output" for ever. Eight makers of wares and
   four of the third mall stood like that. `lab/whole.py` names them.
+- Before a maker goes, count who still asks for what it made. Wooden poles were nobody's product any more, seventy were missing, and behind that one ghost list stood the third copper column, the far coal and the
+  second mall. A gate (`when built`) turns one missing piece into a halted branch, so what a gate waits on should be plain and plenty.
+- A round that fights is as long as its rockets. The spider spent two hundred of three in the west, walked to the largest nest with ninety-six and died there with four hundred in store at home: a stop for more
+  goes before the far leg, not after it.

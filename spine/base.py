@@ -264,6 +264,17 @@ def joined(lay, rest, mine):
     return out
 
 
+def steel_poles(*names):
+    """The wooden poles of files that go up when nobody makes them any more (their maker left with the starter base), in steel: the same cells and wires, and all reach further."""
+    for name in names:
+        path = os.path.join(OUT, name + ".fkp")
+        lay = read_layout(path)
+        old = {k: e for k, e in lay.entities.items() if e.name == WOOD and not k.startswith("+stands")}
+        lay = dataclasses.replace(lay.with_entities(remove=list(old), add=[dataclasses.replace(e, name=IRON) for e in old.values()]), wires=lay.wires)
+        write_layout(lay, path)
+        print(f"  {name}: {len(old)} poles of steel")
+
+
 def split(lay, which, path, settled=False):
     """`lay` without the pieces `which` (a list of how their keys start, a test of key and cell, or a box) picks: those are written to `path`.
     A box is what is pasted first, a list or a test what is pasted later; the later of the two carries what its wires lead to in the other: a pole, or a hand

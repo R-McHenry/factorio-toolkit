@@ -2,7 +2,7 @@
 lines from the silo on. It shows what the late districts lack while the run itself is still hours before them. Nothing of it goes back into the run but what was learnt.
 python lab/ahead.py SAVE END      SAVE: a zip in the run's saves; END: +4h; the bench is the game folder spine-survey
 python lab/ahead.py go PLANET END      the bench as it stands goes on with the plan's block for that planet, its rides and the research that is still open"""
-import os, re, shutil, subprocess, sys
+import os, re, shutil, subprocess, sys, time
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUN, BENCH = r"C:\fk\.game\spine", r"C:\fk\.game\spine-survey"
 FIRST, SILO, SHIPS = "( [ # the second half of the red circuits", "[ # the silo sends up", "# vulcanus {"
@@ -33,19 +33,20 @@ def build(end):
     return local(plan)
 
 
-def onward(planet, end):
+def onward(planet, end, save):
     """The plan of the planet's block, with the lines after the tracks that belong to it."""
     parts = re.findall(rf"^ *# {planet} {{\n(.*?)^ *# {planet} }}", text, re.M | re.S)
     lines = [l for l in text.splitlines() if re.match(r"on (above|metal|farmed|worlds|cold|rich) ", l)]
     lines = [re.sub(r" and built \w+(?= )", "", l) for l in lines]
-    return local("from onward\n[\n" + parts[0] + "]\n" + "\n".join(lines) + "\n" + "".join(parts[1:]) + "end +" + end.lstrip("+") + "\n")
+    return local(f"from {save}\n[\n" + parts[0] + "]\n" + "\n".join(lines) + "\n" + "".join(parts[1:]) + "end +" + end.lstrip("+") + "\n")
 
 
 if __name__ == "__main__":
     B = ("--sim", "--folder", BENCH)
     if sys.argv[1] == "go":
-        write(".ahead.plan", onward(*sys.argv[2:4]))
-        fk("sim", "save", "onward", "--folder", BENCH); fk("sim", "stop", "--folder", BENCH)
+        save = f"onward{int(time.time())}"      # a name of its own: a play goes on from the checkpoints of one that began with the same words
+        write(".ahead.plan", onward(*sys.argv[2:4], save))
+        fk("sim", "save", save, "--folder", BENCH); fk("sim", "stop", "--folder", BENCH)
         sys.exit(fk("sim", "play", ".ahead.plan", "--folder", BENCH).returncode)
     write(".ahead.plan", build(sys.argv[2]))
     fk("sim", "stop", "--folder", BENCH); fk("sim", "stop", "--folder", BENCH)
