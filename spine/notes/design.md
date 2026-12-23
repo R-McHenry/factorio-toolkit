@@ -105,11 +105,13 @@ farm tower with a net for its belt and big poles beside it; the works take the l
   Wild fruit left to lie gives the spoilage for the towers and the first ten nutrients, which unlock the chamber. Only then one nest is emptied
   for its eggs (a quarter of an hour), and `gleba_first` (bioflux, nutrients, a breeder), `gleba_more`, `gleba_chop`, `gleba_cells` follow each other.
   Where a line crosses wet ground its cells are listed for landfill (`out/NAME_fill.lua`); `lab/dryway.py` finds the way that wants least.
-- **Aquilo** (`make_aquilo.py`): works on the main island round one heating tower's heat, 5 cryogenic packs, quantum processors and
-  railgun turrets. Two lines bring brine from (79..92, 2..17) and fluorine from (-50,63), each with its heat pipe and its own floor
+- **Aquilo** (`make_aquilo.py`): works on the main island, 5 cryogenic packs, quantum processors and railgun turrets. Two heats that never touch: two towers heat the exchangers
+  and nothing else (1000 degrees, 23 MW), and the hearth, a third tower held at 250, keeps some 700 frost pipes warm. On one net, the cold pipes of each new stage took the steam away and the
+  planet never came back. The hearth's chests are filled first, the power's towers burn what stock has over sixty: a tower burns whatever it gets, however hot it is. `lab/heat.lua` shows both.
+  Two lines bring brine from (79..92, 2..17) and fluorine from (-50,63), each with its heat pipe and its own floor
   (`out/aquilo_lines_floor.lua`: concrete on ice, ice platform on the sea). Both are compiled together, or they cross.
-  Robots freeze slow there and nothing works cold, so it goes up from the west corner (`aquilo_west`: pad, port, a heating tower and the rocket
-  fuel for it, carried in pods), then the works, then the lines with a port each, then the cryogenic plants, then the silo.
+  Nothing works cold, so it goes up from the west corner (`aquilo_west`: port, both heats, the parting of the ocean; the pad beside it) on rocket fuel and fifty ice, twenty minutes to its own steam, then
+  the works, the lines with a port each, the cryogenic plants, the silo.
 
 **Landing.** A planet has three files beside its lines: `PLANET_yard` (what the spider's robots build out of the pods), the works, and `PLANET_silo`
 (the silo and the chests that ask for its parts, last, for they take the yard's steel). Machines the planet makes itself (foundries, chambers, cryogenic
