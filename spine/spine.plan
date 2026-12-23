@@ -814,7 +814,7 @@ paste out/plant.fkp @0,0 ghosts
   at +5s
   when arrived kit-spider
   at +1m
-  game --file spider.lua go 440,-150 330,-40
+  game --file spider.lua go 540,-215 590,-140 575,-30 545,20 480,20 330,-40      # round the field and home along its line: a paste whose box holds unseen ground is refused whole
   at +5s
   when arrived kit-spider
   at +30s

@@ -144,3 +144,5 @@ do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the m
 - `write_layout`, `complete` and `fk paste` take a copper wire longer than its poles allow (big to small, 7.9 of 7.5) without a word, and the game drops it. Expected: a finding at
   the compile, or a line in the paste's table.
 - `when built NAME` that waits for long says nothing on the play's log or in `sim status`; what holds it (one ghost, its cell) is known to the play. Expected: a line after ten minutes.
+- A paste over a chunk that is not generated yet is refused whole, for a corner of its box that nothing of it stands on, and then `built NAME` is true at once: the plan went on, cut the near
+  copper's belts for a join to a line that was not there, and starved for an hour. Expected: a refused paste is not built (or stops the play), and the chunks asked for are those under its pieces.
