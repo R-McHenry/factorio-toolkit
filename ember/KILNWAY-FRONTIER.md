@@ -6,6 +6,47 @@
 
 The [campaign](kilnway-open.plan) starts at `steady50_ninety`. Each run below replays its own plan. Counts of plates, buildings made, and science packs start at minute 90. Standing structures include the original factory.
 
+### Construction at 2h17 and 2h40
+
+These two runs start at 1h30. `kw_crosswind160` used 9dc236e. `kw_seam137` used c11d5b0. Counts of products start at the opening tick. The last column is a later reading from the first run.
+
+| Field measurement | Crosswind 2h17 | Seam 2h17 | Crosswind 2h40 |
+|---|---:|---:|---:|
+| Standing structures | 7,564 | 8,383 | 10,353 |
+| Roboports | 13 | 13 | 18 |
+| Construction robots in the network | 171 | 230 | 230 |
+| Remaining ghosts | 1,777 | 2,568 | 4,043 |
+| Iron / copper plates | 24,837 / 8,962 | 23,795 / 10,550 | 40,938 / 16,423 |
+| Steel / red circuits | 1,451 / 398 | 1,514 / 403 | 2,730 / 708 |
+| Belts / underground ends | 4,010 / 52 | 3,880 / 118 | 6,058 / 262 |
+| Inserters / electric drills | 1,095 / 40 | 852 / 58 | 1,315 / 57 |
+| AM1 / AM2 | 59 / 49 | 53 / 34 | 78 / 63 |
+| Engines / electric engines | 173 / 102 | 140 / 132 | 195 / 147 |
+| New construction robots | 67 | 128 | 127 |
+| Coal owed | 545 | 45 | 319 |
+| Red / green / blue / military packs | 482 / 284 / 56 / 32 | 437 / 100 / 44 / 8 | 519 / 328 / 60 / 60 |
+| Current research | Land mines 28% | Explosives 27% | Land mines 60% |
+
+At 2h17 Seam had 819 more standing structures and 61 more builders. It issued the second iron line at 2h08m08s and the engines and oil equipment at 2h13m44s, ahead of Crosswind by 5m13s and 8m09s respectively. It also left 791 more ghosts, produced 243 fewer inserters and lost ground on research. At 2h40 Crosswind had issued the refinery order at 2h30m43s and the chemical science bay and engine extension at 2h38m05s. All 86 sites of the extension were still ghosts at 2h39m50s. The four steel crossing nets were complete. Neither run reported losses. Neither had made mines, advanced science packs or nuclear fuel cells.
+
+[FK acceptance](kw_acceptance.py) counted 8,290 new sites submitted and accepted in Seam, with 5,204 confirmed. Crosswind had 11,747 accepted of 11,747 and 7,681 confirmed. Both had zero paste or wire findings. Confirmation requires a matching construction reading or a completed order. Counts of standing buildings also include the initial factory. Both previews ended at their intended tick with later orders pending. Both rejected the same electric engine pickup at 1h43m15s because it selected the passing spider. The plan now specifies the AM2 at (−17,−18).
+
+### Closing the construction gaps
+
+In Crosswind the five basic assemblers were the only five unbuilt sites in the 146-site [western machine shop](kw_machinefeed.fk) at 2h39m50s. The [underground shop](kw_westtunnel.fk) also lacked its assembler. In Seam the first 31 AM1s were made by 1h38 and that count held through 1h44. The old western shop order went out at 1h42m30s. The plan now issues it at 1h34, requests five machines at the first reload and gives the spider 38 seconds at (−72,46) before heading to the pit.
+
+In Seam the ore tunnel order went out at 1h43m38s. The [coal crossing](kw_pitcross.fk) waited until 2h08m12s. At 2h11m50s the ore connection passed and the two coal belts were ghosts. The [six-drill mine](kw_deepcut.fk) never issued. The campaign now opens the mine work at 1h45 with two new ports and the starter orders in place. The coal and ore crossings can build concurrently. In the [supplied test](kw_deepcut.py), 1,497 ore and 514 coal crossed without mixing. The steel bank made 202 steel and delivered 99 to each destination. The separate western hopper can order 45 coal per minute against the 32 furnaces' 43.2 at full load.
+
+### Western workshops and the eastern research feed
+
+[The western shop](kw_machinefeed.fk) turns 85.5 iron, 20.25 copper and 3 steel per minute into three basic assemblers at the design rate. It spends half of those on upgrades, leaving 1.5 AM1 and 1.5 AM2 per minute for construction. The [crossing and cable pickups](kw_linepress.fk), [two outputs](kw_linepress_out.fk) and [gear pickups](kw_presslift_gears.fk) give each construction order named FK nets. The [shop test](kw_bench.py) checked 17 nets and detected 21 broken connections. A supplied shop without logistics coverage stopped after making six AM1s and three AM2s. Its two output arms require the logistics network around (−81,47). With that roboport, the shop delivered 20 AM1s and 19 AM2s in 12 minutes. With five pieces removed, including both underground ends, the parallel feeds delivered 12 of each. The lab uses a steel chest at the exit and measures production before the campaign stock limits apply.
+
+The [mobile crew](kw_outrider.py) now docks between its western and eastern circuits. Six western stops cover 785 locations, including the five-machine workshop, both belt presses, the underground assembler, the steel and iron banks, the supply for the wells and the pit. The [dock test](kw_dock_test.py) counted each ghost once across overlapping stops, kept its existing belt, capped eleven missing drills at nine, and preserved the western orders when eastern orders arrived. These are inventory requests. The field records actual materials aboard at departure.
+
+[The western engine branch](kw_crank.fk) brings iron to the pipe assembler and gear press with four long arms. FK routed 26 belts through [two open spans](kw_crankrun.fk). The combined design needs zero underground belts. In 12 minutes with iron and steel supplied, the ten engine machines made 111 engines and delivered 110. The line also passed 625 iron plates north. All 228 test sites had power.
+
+The [eastern engine and science test](kw_blueworks.py) joins the original ten machines to the [five-machine extension](kw_scholar_east.fk) and the [actual splitter](kw_enginespan.fk). The workshop made its own gears, pipes and red circuits from supplied iron, copper, steel, green circuits, sulfur and plastic. In 15 minutes the eight chemical assemblers delivered 355 blue packs and the bus carried 453 spare engines east. After warmup the workshop made 67.5 engines/min and 45 red circuits/min. The output reached 30 blue packs/min and 33.75 engines/min east. All 659 test sites had power. In the campaign the engine extension can start at 13 ports and chemical assembly at 14 once the respective feeds have been ordered. The lab supply and power orders can proceed independently.
+
 ### Building out to 2h12
 
 The `kw_springline132` field run began at `steady50_ninety`. FK accepted 6,655 new sites, confirmed 4,691 and reported zero paste or wire findings. At 2h12 there were 7,373 standing structures, 12 roboports and 1,936 outstanding ghosts. The construction fleet had 181 busy and 16 idle. The field recorded no losses.
