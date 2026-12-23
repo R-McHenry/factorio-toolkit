@@ -1,0 +1,19 @@
+# The southern oil field, seven wells under the slots of the robots and the blue circuits: four times what the three by the starter give. A seventh,
+# (186, 234), lies under the frames' belts and stays shut. Their crude goes east under the ribs' end and north beside the other mains, x 225, to the
+# refineries' second mouth; the port stands where it reaches the refineries' corner and the main's head.
+import Pumpjack from "machines.fk"
+import Dive from "pipes.fk"
+import Port from "mall.fk"
+port_ = Port @(208, 129)
+w1 = Pumpjack @(168, 239, rot 1)
+w2 = Pumpjack @(173, 244, rot 1)
+w3 = Pumpjack @(176, 236, rot 1)
+w4 = Pumpjack @(176, 241)
+w5 = Pumpjack @(186, 240, rot 1)
+w6 = Pumpjack @(192, 238, rot 1)
+up = Stack<cell=Dive, fluid=crude-oil, n=11> @(225, 236, rot 3)
+over = Stack<cell=Dive, fluid=crude-oil, n=3> @(224, 107, rot 2)
+port crude: out crude-oil @(192, 107, w)
+net ca: w1.out, w2.out, w3.out, w4.out, w5.out, w6.out -> up[0].i
+net cb: up[-1].o -> over[0].i
+net cc: over[-1].o -> crude

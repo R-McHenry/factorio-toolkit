@@ -210,6 +210,13 @@ paste out/plant.fkp @0,0 ghosts
   when built far
   when stands land-mine >= 125          # the west's (guard_west, below): with more ghosts about, half of them still lay unbuilt when the raid came
   mains: paste out/mains.fkp @0,0 ghosts
+  # two makers of the mall have done their work, labs and refineries: they make turrets and magazines from now on, for the pickets
+  swap1: decon 74,142,76,146
+  swap2: decon 65,154,65,156
+  swap3: decon 67,154,67,154
+  swap4: decon 66,158,66,158
+  when built swap1 and built swap2 and built swap3 and built swap4
+  arms: paste out/mall_arms.fkp @0,0 ghosts
   # iron from the far east before any more ribs: the near field runs dry from its south end, and steel, so robots, hang on the third column.
   # Its roboports show the ground, then the drills; last the lines join the columns' own ore, a cut of a minute
   reach: paste out/iron2_lines.fkp @0,0 ghosts
@@ -227,7 +234,20 @@ paste out/plant.fkp @0,0 ghosts
   paste out/guard_inner.fkp @0,0 ghosts                # the ribs' west and south, from their own ports
   frames: paste out/robots.fkp @0,0 ghosts
   when built frames
-  ( [ # the fourth iron column on the far iron's last line, and the third line into the third column; then two more cells of green circuits
+  wells2: paste out/wells.fkp @0,0 ghosts                # the southern oil field, four times the starter's: sulfur, so blue packs, hung on it
+  ( [ # turrets inside the fence, round every port: mines hold a line, and three that found the gap ate four hundred pieces
+      when have gun-turret >= 40 and have firearm-magazine >= 150
+      inner1: paste out/pickets1.fkp @0,0 ghosts
+      game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=10
+      on rearm repeat 1h when done inner1 and have firearm-magazine >= 100 do game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=10
+      when built blues and built wide
+      inner2: paste out/pickets2.fkp @0,0 ghosts
+      when built yard
+      inner3: paste out/pickets3.fkp @0,0 ghosts
+      when built lake
+      inner4: paste out/pickets4.fkp @0,0 ghosts
+    ]
+    [ # the fourth iron column on the far iron's last line, and the third line into the third column; then two more cells of green circuits
       decon 59,41,59,41
       decon 65,41,65,41
       decon 75,39,75,39

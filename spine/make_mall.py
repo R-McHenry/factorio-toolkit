@@ -19,3 +19,11 @@ if __name__ == "__main__":
     d, lay = district("mall", pole=WOOD, box=(44, 140, 93, 163), options=dict(cross=under))
     first = [p for p in d.instances if "/" not in p and p not in late and not re.fullmatch("s[0-9]+", p)]
     part("mall1", d, lay, first, nets=["iron", "circuit", "copper"])
+    # two makers whose work is done once the labs and the refineries stand change trade: turrets and magazines for the pickets
+    arms = select(lay, d, ["n10", "s7"])
+    new = {"n10": ("lab", "gun-turret", 60), "s7": ("oil-refinery", "firearm-magazine", 200)}
+    for k, e in list(arms.entities.items()):
+        old, item, n = new[k.split("/")[0]]
+        attrs = tuple((a, item if a == "recipe" else re.sub('"constant":[0-9]+', f'"constant":{n}', v).replace(old, item) if a == "logistic_condition" else v) for a, v in e.attrs)
+        arms = arms.with_entities(remove=[k], add=[dataclasses.replace(e, attrs=attrs)])
+    write_layout(arms, os.path.join(OUT, "mall_arms.fkp"))

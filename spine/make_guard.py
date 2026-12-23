@@ -7,7 +7,7 @@ PORTS = [(40, 108), (5, 95), (-40, 95), (-36, 52), (-60, 5), (47, 28)]
 # rows: from, to; a second one two cells further in stands between its mines (a mine wakes at 2.5 cells)
 ROWS = [((-90, -26), (-90, 142)),                                 # west
         ((-88, -29), (92, -29)),                                  # north, under the lake
-        ((94, -33), (198, -33)),                                  # north
+        ((94, -33), (198, -33)), ((212, -100), (212, -36)),       # north, and up to the far iron's: three came in by that gap
         ((214, -104), (318, -104)), ((318, -100), (318, 0)),      # the far iron
         ((400, -179), (576, -179)), ((578, -177), (578, -74)),    # the far copper
         ((-88, 146), (-12, 146)), ((-10, 148), (-10, 248)), ((-8, 250), (34, 250)), ((37, 252), (37, 290)),      # the ribs' west and south, from the

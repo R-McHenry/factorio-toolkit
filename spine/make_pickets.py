@@ -1,0 +1,43 @@
+"""The pickets: gun turrets inside the fence, round every port that stands when their file is pasted. One biter that slips through eats two hundred pieces
+in half an hour, and mines only hold a line. A turret stands on the nearest free ground to a corner some twenty cells from its port, on no cell that any
+layout wants, and none within twenty of another. lua/arm.lua orders their magazines."""
+from base import *
+from make_lantern import ent
+from make_all import ORDER
+STAGES = {"pickets1": ["chain", "bank", "mall", "ports", "guard", "iron2", "military"], "pickets2": ["robots", "blues", "wells", "copper2"],
+          "pickets3": ["purple", "yellow", "mall2", "stores", "silo", "mall3"], "pickets4": ["road", "uranium", "nuclear"]}
+REACH, APART, NEAR = 20, 20, 13
+
+stand = Stands([n for n in ORDER if n not in ("lantern", "swallow", "pickets")])
+FAR = read_terrain(os.path.join(HERE, "ground-copper.txt"))
+bad = stand.cells | HARD | SOFT | frozenset(FAR.blocking()) | frozenset(FAR.cliffs)
+for f in ("beacons",):
+    bad |= cells(read_layout(os.path.join(OUT, f + ".fkp")))
+ports = {}
+for stage, names in STAGES.items():
+    for f in {f for n in names for f in files(n)}:
+        lay = read_layout(f)
+        for e in lay.entities.values():
+            if e.name == "roboport":
+                ports.setdefault(tuple(lay.xy(e)), stage)
+if __name__ == "__main__":
+    turrets, by = [], {}
+    for stage in STAGES:
+        for px, py in sorted(p for p, s in ports.items() if s == stage):
+            for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+                cx, cy = px + sx * REACH, py + sy * REACH
+                if any(max(abs(cx - x), abs(cy - y)) < APART for x, y in turrets):
+                    continue
+                free = [(max(abs(x - cx), abs(y - cy)), x, y) for x in range(cx - NEAR, cx + NEAR + 1) for y in range(cy - NEAR, cy + NEAR + 1)
+                        if not rect(x - 2, y - 2, x + 1, y + 1) & bad]                # its four cells and one round them, so that nothing is walled in
+                if free:
+                    _, x, y = min(free)
+                    turrets.append((x, y))
+                    by[x, y] = stage
+                else:
+                    print("  no ground for one at", (cx, cy))
+    ent("pickets", [f"{by[t]}_{i}: gun-turret {t[0]},{t[1]}" for i, t in enumerate(turrets)])
+    print({s: sum(v == s for v in by.values()) for s in STAGES}, "turrets round", len(ports), "ports")
+    d, lay = district("pickets", box=(-110, -200, 600, 350), pole=None)
+    for stage in STAGES:
+        lay = split(lay, [f"turrets/{stage}_"], os.path.join(OUT, stage + ".fkp"))

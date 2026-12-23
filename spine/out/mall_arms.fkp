@@ -1,0 +1,17 @@
+fkp 3 mall
+inst n10 module origin 75,147 rot 0 box -1,-5,1,-1
+inst n10/a module origin 75,144 rot 0 box -1,-1,1,1
+inst n10/a/m literal origin 75,144 rot 0
+inst n10/l literal origin 75,147 rot 0
+inst s7 module origin 66,153 rot 2 box -1,-5,1,-1
+inst s7/a module origin 66,156 rot 2 box -1,-1,1,1
+inst s7/a/m literal origin 66,156 rot 2
+inst s7/l literal origin 66,153 rot 2
+e n10/a/m/m assembling-machine-1 75,144 recipe=gun-turret
+e n10/l/in1 inserter 74,146 S
+e n10/l/in2 inserter 76,146 S
+e n10/l/out inserter 75,142 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"gun-turret","type":"item"}}'
+e s7/a/m/m assembling-machine-1 66,156 S recipe=firearm-magazine
+e s7/l/in1 inserter 67,154
+e s7/l/in2 inserter 65,154
+e s7/l/out inserter 66,158 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"firearm-magazine","type":"item"}}'
