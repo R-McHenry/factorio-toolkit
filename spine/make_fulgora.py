@@ -4,7 +4,7 @@ from make_lantern import ent
 from make_landfall import ask
 
 BOX = (-73, -134, -19, -72)
-X, OUT_X, BACK_X = -44, -33, -27                       # the field's belt, the bank's, the way back
+X, OUT_X, BACK_X = -44, -33, -25                       # the field's belt, the bank's, the way back
 ROWS = range(-127, -101, 5)                             # the drills' rows
 A, B = -98, -81                                        # the belt's rows, out and back
 S = "scrap"
@@ -29,11 +29,14 @@ top = min(ROWS) - 3
 belt = [(X, y, "S") for y in range(top, A - 1)] + [(x, A - 1, "E") for x in range(X, OUT_X - 1)] + [(OUT_X - 1, A - 1, "S")] \
     + [(x, A, "W") for x in range(OUT_X - 1, -67, -1)] + [(-67, y, "S") for y in range(A, B)] \
     + [(x, B, "E") for x in range(-67, OUT_X)] + [(OUT_X, y, "N") for y in range(B, min(ROWS), -1)] \
-    + [(BACK_X, y, "N") for y in range(B - 1, top, -1)] + [(x, top, "W") for x in range(BACK_X, -40, -1)] \
+    + [(BACK_X, y, "N") for y in range(B - 1, top + 2, -1)] + [(x, top + 2, "W") for x in range(BACK_X, -27, -1)] \
+    + [(-27, y, "N") for y in range(top + 2, top, -1)] + [(x, top, "W") for x in range(-27, -40, -1)] \
     + [(x, top, "W") for x in range(-41, X, -1)] + [(x, top - 1, "W") for x in range(-41, X - 1, -1)] + [(X - 1, top - 1, "S"), (X - 1, top, "E")]
 L += [f"$belt {x},{y} {d}" for x, y, d in belt] + [f"$split -40,{top - 1} W"]
-# the bank: a hand and a recycler every two cells
-ent("bank_scrap", [w for y in range(B - 2, min(ROWS) + 1, -2) for w in (f"$hand {OUT_X + 1},{y} W", f"recycler {OUT_X + 3},{y} E{RECYCLER}")])
+# the bank: a hand and a recycler every two cells, and a chest behind each. No hand feeds a recycler that still holds pieces, so with all of them
+# waiting for room on a full way back the loop stood for good
+ent("bank_scrap", [w for y in range(B - 2, min(ROWS) + 1, -2) for w in (f"$hand {OUT_X + 1},{y} W", f"recycler {OUT_X + 3},{y} E{RECYCLER}",
+                                                                        f"steel-chest {OUT_X + 6},{y - 1}", f"fast-inserter {OUT_X + 7},{y - 1} W")])
 # electromagnetic plants for the works, and recyclers for the bank
 L += ["assembling-machine-2 -70,-96 recipe=iron-stick", "inserter -68,-96 E", "inserter -70,-94 N",
       "inserter -68,-92 E", "inserter -70,-90 N",

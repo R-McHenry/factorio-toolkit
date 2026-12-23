@@ -1,7 +1,7 @@
 fkp 3 fulgora
 inst accu module origin -63,-84 rot 0 box -2,-2,1,1
 inst accu/m literal origin -63,-84 rot 0
-inst bank module origin 0,0 rot 0 box -32,-126,-28,-82
+inst bank module origin 0,0 rot 0 box -32,-126,-26,-82
 inst bank/l literal origin 0,0 rot 0
 inst cap1 module origin -62,-94 rot 0 box -2,-2,1,1
 inst cap1/m literal origin -62,-94 rot 0

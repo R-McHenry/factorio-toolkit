@@ -12,8 +12,8 @@ param belt = fast-transport-belt
 param split = fast-splitter
 param hand = bulk-inserter
 
-# the bank: a hand and a recycler every two cells, dropping on the way back
-module Bank<hand> box (-32, -126) (-28, -82) {
+# the bank: a hand and a recycler every two cells, with a chest and a hand behind each to set it on the way back
+module Bank<hand> box (-32, -126) (-26, -82) {
   l = Literal<file="ents/bank_scrap.ent", hand=$hand> @(0, 0)
   port take: in processing-unit, advanced-circuit, low-density-structure, solid-fuel, steel-plate, concrete, battery, ice, stone, holmium-ore, iron-gear-wheel, copper-cable, electronic-circuit, plastic-bar, copper-plate, iron-plate, iron-ore, stone-brick @cells box (-31, -126) (-28, -82)
 }
@@ -63,5 +63,5 @@ net caps: cap1.take, cap2.take -> pack1.feed, pack2.feed
 net accu: accu.take -> pack1.feed, pack2.feed
 
 port field: in processing-unit, advanced-circuit, low-density-structure, solid-fuel, steel-plate, concrete, battery, ice, stone, holmium-ore, iron-gear-wheel, copper-cable @(-44, -130, n)            # what the drills' recyclers drop
-port again: in processing-unit, advanced-circuit, low-density-structure, solid-fuel, steel-plate, concrete, battery, ice, stone, holmium-ore, iron-gear-wheel, copper-cable, electronic-circuit, plastic-bar, copper-plate, iron-plate, iron-ore, stone-brick @(-27, -82, s)      # and what the bank makes of the rest
+port again: in processing-unit, advanced-circuit, low-density-structure, solid-fuel, steel-plate, concrete, battery, ice, stone, holmium-ore, iron-gear-wheel, copper-cable, electronic-circuit, plastic-bar, copper-plate, iron-plate, iron-ore, stone-brick @(-25, -82, s)      # and what the bank makes of the rest
 net loop limited "the bank at its end takes whatever comes": field, again -> bank.take, s1.feed, s2.feed, s3.feed, s4.feed, ice.feed, refined.feed, cap1.feed, cap2.feed, super.feed, hol1.feed, hol2.feed, melt.feed, accu.feed, lyte1.feed, lyte2.feed, fuel.feed

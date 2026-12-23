@@ -16,6 +16,7 @@ goes into the run but what it taught. The first line of each file says what it d
   on one length of pipe, by the game's count.
 - `stuck.lua SURFACE...`: hands that hold what the machine before them will not take.
 - `covered.py`: what stands out of every gun's reach. `reached.py FILE X,Y …`: pieces of a file further than twenty cells from every one of the spider's stands, which its robots will not build. `unmet.lua PLATFORM`: what a ship's hub asks for and has not got, from where, and what that planet's ports hold of it.
+- `stocked.py`: what a ship is told to fetch from another planet, and which chest there puts it by; nobody, and the list waits for ever.
 - `ground.py X0,Y0,X1,Y1`: which file of the plan takes each cell. `whole_rocket.py`: the ship pieces a silo leaves lying, for the store never holds a rocket of them.
 - `lifts.py`: does the store of each thing a ship asks for hold the least a rocket goes with?
 - `refused.py [RECORD]`: the lines of a play that failed or were refused; its log shows them like any other.
