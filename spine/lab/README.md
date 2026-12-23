@@ -25,3 +25,6 @@ goes into the run but what it taught. The first line of each file says what it d
 - `back.py OLD NEW HOUR`: where a changed plan would go on from, and which words send it back. Before every change that goes to a standing run.
 - `walls.lua SURFACE`: every stand of lasers and guns in squares of forty, their ghosts, the empty and the dark ones, and the enemies beside them.
 - `unmade.py`: what the layouts want that no machine on Nauvis makes.
+
+`live/`: what watches a game while it plays, copied from the temporary folder it grew in (they still name it as `$TMP`): `go.sh`/`again.sh` start and restart the run from a copy of this folder,
+`ci.sh` commits, `watch.py HOUR` ends on trouble, `line.py HOUR` prints rates, the `.lua` files print one part of a planet each. `equip.lua`, `fill.lua` and `gone.py` build free: benches only.
