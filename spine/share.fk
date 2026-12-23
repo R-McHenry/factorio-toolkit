@@ -1,0 +1,2 @@
+# One splitter of the spine set anew, written by make_share.py: see there.
+even = Literal<file="ents/share.ent"> @(0, 0)

@@ -544,6 +544,20 @@ paste out/plant.fkp @0,0 ghosts
           game --file spider.lua go 2,-14       # its robots reach 21 cells: the west side first, then the east
           when built yard1f
         ]
+        [ # while the wells are all the plastic there is, the rockets' structures get half of it
+          paste out/share.fkp @0,0 ghosts
+        ]
+        [ # and the same for the nest right under the far field's south side
+          far1: paste out/outpost_far.fkp @0,0 ghosts
+          when built far1
+          paste out/sown_far.fkp @0,0 ghosts
+        ]
+        [ # two big worms sit past the first stand's reach and shoot its robots: a port further on, once what shot at that place is dead
+          at +20m
+          reach1: paste out/outpost_reach.fkp @0,0 ghosts
+          when built reach1
+          paste out/sown_reach.fkp @0,0 ghosts
+        ]
       )
       carry logistic-robot 10 in @14,-6 --name roboport on fulgora
       game --file out/cargo_fulgora.lua pad=-4,-10 trip=2

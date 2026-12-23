@@ -1,0 +1,49 @@
+fkp 3 outpost_far
+inst far module origin 524,-40 rot 0 box -13,-13,13,13
+inst far/all literal origin 524,-40 rot 0
+cover power
+cover stands
+w 0 copper +power/b527_-49 +stands/p529_-58
+w 0 copper +power/b527_-49 far/all/2
+e +power/b527_-49 big-electric-pole 527,-49
+e +stands/p529_-58 medium-electric-pole 529,-58
+e far/all/1 roboport 524,-40
+e far/all/2 substation 527,-40
+e far/all/3 laser-turret 519,-45
+e far/all/4 laser-turret 524,-46
+e far/all/5 laser-turret 529,-45
+e far/all/6 laser-turret 531,-40
+e far/all/7 laser-turret 527,-34
+e far/all/8 laser-turret 523,-34
+e far/all/9 laser-turret 519,-35
+e far/all/10 laser-turret 518,-40
+e far/all/11 land-mine 520,-50
+e far/all/12 land-mine 522,-50
+e far/all/13 land-mine 524,-50
+e far/all/14 land-mine 516,-48
+e far/all/15 land-mine 518,-48
+e far/all/16 land-mine 530,-48
+e far/all/17 land-mine 532,-48
+e far/all/18 land-mine 516,-46
+e far/all/19 land-mine 532,-46
+e far/all/20 land-mine 514,-44
+e far/all/21 land-mine 534,-44
+e far/all/22 land-mine 514,-42
+e far/all/23 land-mine 534,-42
+e far/all/24 land-mine 514,-40
+e far/all/25 land-mine 534,-40
+e far/all/26 land-mine 514,-38
+e far/all/27 land-mine 534,-38
+e far/all/28 land-mine 514,-36
+e far/all/29 land-mine 534,-36
+e far/all/30 land-mine 516,-34
+e far/all/31 land-mine 532,-34
+e far/all/32 land-mine 516,-32
+e far/all/33 land-mine 518,-32
+e far/all/34 land-mine 530,-32
+e far/all/35 land-mine 532,-32
+e far/all/36 land-mine 520,-30
+e far/all/37 land-mine 522,-30
+e far/all/38 land-mine 524,-30
+e far/all/39 land-mine 526,-30
+e far/all/40 land-mine 528,-30
