@@ -199,3 +199,9 @@
   hour for seven hundred, and it twice left with four undergrounds while fifty lay in the chest. Ask for the thing itself; a sign that usually goes with it is a guess.
 - After a raid ask which nests are left, not where the mines were thin: two groups of nine nests stood within 420 cells of the base, and every raid came from them. A tour is drawn from the list of nests
   (`lab/nests_all.lua`), nearest to the smoke first, and a nest it does not name is one it does not visit.
+- Follow a shortage to the ground before widening anything. Blue packs waited for sulfur and red circuits for plastic; both hung on three oil wells giving a quarter of what four refineries drink, while a
+  field four times as rich lay under my own ribs, with a port drawn for it and no pumpjack. After every survey, list each patch and say which design draws on it. `lab/rib.lua X0,Y0,X1,Y1` says what a
+  rib's machines are out of.
+- Mines hold a line; they do not hold a base. Three biters that found a gap ate four hundred pieces, and the spider's sweep comes after the meal. A gun turret with ten magazines beside every port costs
+  forty iron and asks for nothing (`make_pickets.py`).
+- A maker in the mall whose work is done (labs, refineries) is a free slot: take it out, paste it again with another trade.

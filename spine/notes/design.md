@@ -125,6 +125,13 @@ each said again till it takes), which stop when a planet's radar (`marks.fk`) st
 **Defence.** The spider clears every nest near enough to matter, trunk full, home between two sides, then goes round once an hour while it is on
 Nauvis. The mines go up a side at a time, as ports reach it: `guard_west`, `guard_north`, `guard_east`, `guard_copper`, `guard_south`, `guard` (the lake).
 
+Inside the fence stand the pickets, gun turrets some twenty cells from every port (`make_pickets.py`, `pickets1`..`4` as the ports come), armed by
+`lua/arm.lua` and armed again once an hour if one has shot itself empty. Turrets and magazines come from two slots of the first mall that made labs and
+refineries before (`mall_arms`).
+
+**Oil.** Three wells by the starter (`pipes.fk`) start the refineries; six of the southern field (`wells.fk`), under the slots of the robots and the blue circuits, give four times as
+much through their own main at x 225. `make_blues.py` keeps their ground free.
+
 **Modules and beacons.** `mods_RIB.fkp` is the rib's own machines again, with their modules as requests: pasted over the standing rib, it changes nothing
 but the slots (`make_modules.py`). `beacons.fkp` stands in ground the labs and the silo have kept free. Both wait on what the mall has in stock.
 
