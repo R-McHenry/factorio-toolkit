@@ -1,6 +1,8 @@
-# Kilnway | continuous factory plan
+# Kilnway | live factory plan
 
-Edit [kilnway-open.plan](kilnway-open.plan) from **steady50_ninety**. The plan owns the entire clock from 1h30. Change an earlier decision whenever that gives another factory more time to operate. Git preserves designs. The game renders the current design and FK can reuse a matching prefix automatically.
+**Active field.** [Continue the protected three-hour save](THREE-HOURS.md) · [Inspect the mine coverage](Kilnway-mines.html). The operating branch is in `ember-parallel`. It starts at the three-hour save from `kw_shopflight180` and reaches uranium processing with six working centrifuges. The table in the field report identifies each plan and the corresponding saved game.
+
+**Earlier campaign.** [kilnway-open.plan](kilnway-open.plan) starts from **steady50_ninety**. Edit the earlier campaign to change the bootstrap. Git preserves the design and FK can reuse a matching prefix automatically.
 
 [Interactive factory atlas](Kilnway-atlas.html) · [Mine loop and patrol](KILNWAY-PERIMETER.md) · [Campaign and field evidence](KILNWAY-FRONTIER.md) · [Sizing arithmetic](FOUNDRY-SIZING.md) · [Supplied factory tests](KILNWAY-LAB.md) · [Midgame equipment](KILNWAY-MALL.md)
 
