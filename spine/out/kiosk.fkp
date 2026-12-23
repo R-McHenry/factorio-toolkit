@@ -1,22 +1,28 @@
 fkp 3 kiosk
-inst shop module origin 0,20 rot 0 box 99,108,105,114
-inst shop/h literal origin 0,20 rot 0
+inst shop module origin 0,0 rot 0 box 98,108,105,121
+inst shop/h literal origin 0,0 rot 0
 cover power
 cover stands
-w 0 copper +stands/p94_130 shop/h/1
-w 0 copper shop/h/1 shop/h/2
-w 0 copper shop/h/2 shop/h/3
-e +stands/p94_130 small-electric-pole 94,130
-e shop/h/1 small-electric-pole 99,130
-e shop/h/2 small-electric-pole 104,132
-e shop/h/3 small-electric-pole 104,128
-e shop/h/7 storage-chest 105,129
-e shop/h/8 storage-chest 105,130
-e shop/h/9 storage-chest 105,131
-e shop/h/12 storage-chest 104,133
-e shop/h/13 storage-chest 104,134
-e shop/h/cu inserter 105,133 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"copper-plate","type":"item"}}'
-e shop/h/cu2 inserter 105,134 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"copper-plate","type":"item"}}'
-e shop/h/fe fast-inserter 104,129 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-plate","type":"item"}}'
-e shop/h/fe2 fast-inserter 104,130 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-plate","type":"item"}}'
-e shop/h/fe3 fast-inserter 104,131 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-plate","type":"item"}}'
+w 0 copper +power/p0 +stands/p94_123
+w 0 copper +power/p0 shop/h/2
+w 0 copper +stands/p94_109 +stands/p94_116
+w 0 copper +stands/p94_109 shop/h/1
+w 0 copper +stands/p94_116 +stands/p94_123
+w 0 copper shop/h/1 shop/h/3
+e +power/p0 small-electric-pole 99,121 power=0
+e +stands/p94_109 small-electric-pole 94,109
+e +stands/p94_116 small-electric-pole 94,116
+e +stands/p94_123 small-electric-pole 94,123
+e shop/h/1 small-electric-pole 99,110
+e shop/h/2 small-electric-pole 99,117
+e shop/h/3 small-electric-pole 104,112
+e shop/h/7 storage-chest 98,118
+e shop/h/8 storage-chest 98,119
+e shop/h/9 storage-chest 98,120
+e shop/h/12 storage-chest 104,113
+e shop/h/13 storage-chest 104,114
+e shop/h/cu inserter 105,113 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"copper-plate","type":"item"}}'
+e shop/h/cu2 inserter 105,114 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"copper-plate","type":"item"}}'
+e shop/h/fe fast-inserter 99,118 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-plate","type":"item"}}'
+e shop/h/fe2 fast-inserter 99,119 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-plate","type":"item"}}'
+e shop/h/fe3 fast-inserter 99,120 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-plate","type":"item"}}'
