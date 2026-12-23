@@ -9,6 +9,7 @@ WANT = {  # rib: {recipe or machine: modules}
     "purple": {"production-science-pack": [P] * 2},
     "yellow": {"low-density-structure": [P] * 2, "utility-science-pack": [P] * 2},
     "oil": {"explosives": ["speed-module"] * 3, "plastic-bar": [P] * 3},      # one plant for all the far ship's rockets
+    "synth": {"coal-liquefaction": [P] * 3, "plastic-bar": [P] * 3},
     "pipes": {"pumpjack": ["speed-module"] * 2},
     "wells": {"pumpjack": ["speed-module"] * 2},              # a well sinks to a fifth of what it gave and stays there: at seventy hours crude was what held the rockets up
     "red": {"advanced-circuit": [P] * 2},

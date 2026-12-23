@@ -194,3 +194,8 @@ floor laid first by its own script, it has not happened.
 ## A collector with no direction written stops the ground check
 `asteroid-collector 0,0` in an entity file, no letter behind it: the compile is fine, and `check_ground` ends in `TypeError: int() argument must be ... not 'NoneType'` (`facts/platform.py`, `edge_rule`), for the one ship
 of three and not the others. Expected: no direction is north, as for every other entity. What I do: write `N` (`ents/north.ent`).
+
+## A recipe that takes what it makes is one thing to the judge
+`coal-liquefaction` takes 25 heavy oil and gives 90. A module over the refinery with `port heavy: in @m.fluid1` and `port out1: out @m.fluid3`: the router ties each refinery's outlet to its own inlet and calls the net done but for "not connected:
+r1.out1 -> r2.heavy", and with the two sides in nets of their own (`synth.fk`, through a tank) it lays the right pipes and the judge says `leak heavy r1/m/m joins ~starts/p7`, `short r1.out1 ... can carry 0/s`. In the game all four run.
+Expected: the box a port names, not the fluid's name, tells an inlet from an outlet. What I do: two nets, and a look on the bench (`lab/makers.lua coal-liquefaction`).

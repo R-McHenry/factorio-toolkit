@@ -828,6 +828,15 @@ paste out/plant.fkp @0,0 ghosts
       paste out/mods_yellow.fkp @0,0 ghosts
       paste out/mods_blue.fkp @0,0 ghosts
     ]
+    [ # plastic out of coal as soon as the first planet's packs have paid for it: the wells sink all the while, and at a fifth they held up the rockets
+      when research coal-liquefaction and built cols
+      synth: paste out/synth.fkp @0,0 ghosts
+      when built synth
+      decon 155,153,155,153
+      paste out/synth_join.fkp @0,0 ghosts
+      when have productivity-module >= 48
+      paste out/mods_synth.fkp @0,0 ghosts
+    ]
     [ # mines round the far copper as soon as its ports reach
       when built wide
       paste out/guard_copper.fkp @0,0 ghosts
@@ -1179,7 +1188,7 @@ on meanwhile repeat 1m when alert no-research and research weapon-shooting-speed
 on besides repeat 1m when alert no-research and research laser-weapons-damage-1 do research worker-robots-storage-1 laser-weapons-damage-2 stronger-explosives-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank rocket-silo
 on rich repeat 1m when alert no-research and made production-science-pack >= 50 and made utility-science-pack >= 50 do research military-4 uranium-ammo effect-transmission automation-3 worker-robots-storage-2 worker-robots-speed-3
 on above repeat 1m when alert no-research and built orbit do research space-platform-thruster circuit-network logistic-system planet-discovery-vulcanus physical-projectile-damage-6 weapon-shooting-speed-6 laser-weapons-damage-3 laser-shooting-speed-1 laser-shooting-speed-2 laser-weapons-damage-4 laser-shooting-speed-3 planet-discovery-fulgora planet-discovery-gleba speed-module-2 productivity-module-2 stronger-explosives-4 stronger-explosives-5 stronger-explosives-6
-on metal repeat 1m when alert no-research and research metallurgic-science-pack do research asteroid-reprocessing
+on metal repeat 1m when alert no-research and research metallurgic-science-pack do research asteroid-reprocessing coal-liquefaction
 on farmed repeat 1m when alert no-research and research agricultural-science-pack do research carbon-fiber rocket-turret stronger-explosives-7 advanced-asteroid-processing
 on worlds repeat 1m when alert no-research and research metallurgic-science-pack and research electromagnetic-science-pack and research agricultural-science-pack do research planet-discovery-aquilo
 on cold repeat 1m when alert no-research and research cryogenic-science-pack do research railgun quantum-processor fusion-reactor stellar-discovery-solar-system-edge
