@@ -78,5 +78,11 @@ if __name__ == "__main__":
     # of all the poles that stand in so wide a box, only those the ring hangs on
     ring = {k for k in lay.entities if not k.startswith("+stands")}
     tied = {k for w in lay.wires if w.a in ring or w.b in ring for k in (w.a, w.b) if lay.entities[k].name != "substation"}      # that one stands turned
-    write_layout(lay.with_entities(remove=[k for k in lay.entities if k not in ring | tied]), os.path.join(OUT, "lasers.fkp"))
-    print("  hangs on", len(tied - ring), "standing poles; joined to none of them:", islands(read_layout(os.path.join(OUT, "lasers.fkp"))))
+    ring_ = lay.with_entities(remove=[k for k in lay.entities if k not in ring | tied])
+    # the far fields' stands in a file of their own: one box round all of it takes in the south-east, which nobody has seen, and a paste is refused for one such chunk
+    whole = os.path.join(OUT, "lasers.fkp")
+    write_layout(ring_, whole)                       # writing joins the poles its wires left out
+    write_layout(split(read_layout(whole), (300, -200, 600, 100), os.path.join(OUT, "lasers_far.fkp")), whole)
+    for n in ("lasers_far", "lasers"):
+        q = read_layout(os.path.join(OUT, n + ".fkp"))
+        print(f"  {n}: {len(q.entities)} pieces, joined to no standing pole:", islands(q))

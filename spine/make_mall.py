@@ -20,10 +20,11 @@ if __name__ == "__main__":
     first = [p for p in d.instances if "/" not in p and p not in late and not re.fullmatch("s[0-9]+", p)]
     part("mall1", d, lay, first, nets=["iron", "circuit", "copper"])
     # two makers whose work is done once the labs and the refineries stand change trade: turrets and magazines for the pickets
+    # ports by the dozen, made while the red circuits run: the far copper's lines want seven, and without copper there are no circuits to make them of;
     # and drills and machines are kept in the numbers that a field or a rib takes at once: with twenty in the chest the far copper waited an hour for its other fifty
-    arms = select(lay, d, ["n10", "s7", "n8", "s1", "n13"])
+    arms = select(lay, d, ["n10", "s7", "n8", "s1", "n13", "s10"])
     new = {"n10": ("lab", "gun-turret", 60), "s7": ("oil-refinery", "firearm-magazine", 200), "n8": ("electric-mining-drill",) * 2 + (80,), "s1": ("assembling-machine-2",) * 2 + (50,),
-           "n13": ("stone-furnace",) * 2 + (150,)}
+           "n13": ("stone-furnace",) * 2 + (150,), "s10": ("roboport",) * 2 + (12,)}
     for k, e in list(arms.entities.items()):
         old, item, n = new[k.split("/")[0]]
         attrs = tuple((a, item if a == "recipe" else re.sub('"constant":[0-9]+', f'"constant":{n}', v).replace(old, item) if a == "logistic_condition" else v) for a, v in e.attrs)

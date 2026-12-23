@@ -264,3 +264,6 @@
   waited for six more slots of iron that no rocket could bring.
 - A trigger that repeats starts its block over, wherever the last round has got to. So a round has no open wait in it (put the stock it needs in the trigger's own condition), begins and ends at home, and is
   a good deal shorter than its beat. The spider died of the one `when have rocket >= 200` in the middle of its patrol.
+- A paste is refused whole if one chunk of its box has never been seen, and the plan goes on as if it had been done. One file of turrets from the ribs to the far copper covered land no one had walked: thirty-three
+  guns that never stood. A file is one part of the country; `lab/refused.py` after every run, not only when something is odd.
+- A turret pasted without its rounds is a thing to be eaten. Paste and arm in the same breath, and before the rib it guards, not after the mines.
