@@ -64,9 +64,12 @@ for key, hx, x, a, b in (("me", 12, 14, "W", "E"), ("mw", -13, -15, "E", "W")):
               f"{key}{n}: inserter {hx},{c} {b}" + when("firearm-magazine", "<", 120)]
 L += [f"inserter -9,{30 + D} N", f"inserter 9,{30 + D} N"]
 # the hub's sides: rockets and railgun rounds west, magazines and plates east
+# each hand told what it may take: one that stands before its machine does takes whatever lies first in the hold, and holds it for ever
+FROM = {"rocket": ("iron-plate", "explosives"), "rail": ("steel-plate", "copper-cable", "explosives"), "mag": ("iron-plate",)}
 for key, x, y, recipe, product, n in (("rocket", -7, -3, "rocket", "rocket", 4500), ("rail", -7, 2, "railgun-ammo", "railgun-ammo", 600), ("mag", 6, -3, "firearm-magazine", "firearm-magazine", 2000)):
+    only = " use_filters=true filters='" + json.dumps([{"index": i + 1, "name": g, "quality": "normal", "comparator": "="} for i, g in enumerate(FROM[key])], separators=(",", ":")) + "'"
     hx, a, b = (-5, "E", "W") if x < 0 else (4, "W", "E")
-    L += [f"{key}m: assembling-machine-{2 if key == 'mag' else 3} {x},{y} recipe={recipe}", f"{key}: inserter {hx},{y - 1} {a}" + when(product, "<", n), f"inserter {hx},{y + 1} {b}"]
+    L += [f"{key}m: assembling-machine-{2 if key == 'mag' else 3} {x},{y} recipe={recipe}", f"{key}: inserter {hx},{y - 1} {a}" + only + when(product, "<", n), f"inserter {hx},{y + 1} {b}"]
 L += ["electric-furnace 6,2"]
 hand("ore", 4, 1, "W", "iron-ore", when("iron-ore", ">", 200))       # the oxidizer's ore first
 L += ["plate: inserter 4,3 E" + when("iron-plate", "<", 200)]
