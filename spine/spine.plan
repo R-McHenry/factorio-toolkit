@@ -354,7 +354,7 @@ paste out/plant.fkp @0,0 ghosts
       works: paste out/uranium.fkp @0,0 ghosts
       when built heavy and research nuclear-power       # the pumps come out of the third mall, hours of pipe and turbines need neither them nor the centrifuges
       lake: paste out/nuclear.fkp @0,0 ghosts
-      when built lake and built wide and built beyond and research laser-turret      # it hangs on the far fields' lines
+      when built lake and built export and built wide and built beyond and research laser-turret      # it hangs on the far fields' lines and the third mall's poles
       ringf: paste out/lasers_far.fkp @0,0 ghosts
       when built ringf
       ring: paste out/lasers.fkp @0,0 ghosts     # a ring inside the mines, on the new power: it holds the base when the spider is gone
