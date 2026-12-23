@@ -6,4 +6,8 @@ for n, k in pairs{["agricultural-science-pack"] = 1200, ["cryogenic-science-pack
   local have = p.get_item_count(n)
   if have < k then o[#o + 1] = n .. " +" .. i.insert{name = n, count = k - have} end
 end
+for _, l in pairs(game.surfaces.nauvis.find_entities_filtered{name = "lab"}) do
+  local k = l.get_item_count("utility-science-pack")
+  if k < 10 then l.insert{name = "utility-science-pack", count = 20} end
+end
 rcon.print(table.concat(o, " "))

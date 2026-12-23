@@ -524,7 +524,12 @@ paste out/plant.fkp @0,0 ghosts
       at +10m
       game --file spider.lua board x=0 y=-42
       latef: game --file spider.lua list
+      game --file lua/first.lua research-speed-3 research-speed-4 research-speed-5 laser-shooting-speed-4 mining-productivity-3      # what needs no yellow pack: the rockets take every structure until coal gives plastic
       when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
+      [ # the first metal packs that land pay for plastic out of coal
+        when have metallurgic-science-pack >= 300
+        game --file lua/first.lua coal-liquefaction
+      ]
       paste out/mark2.fkp @0,0 ghosts
       game --file out/cargo_fulgora.lua hub=swallow trip=0
       game --file spider.lua drop platform=swallow x=-12 y=2 spiders=0 accumulator=54 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2

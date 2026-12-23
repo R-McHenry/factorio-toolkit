@@ -39,4 +39,5 @@ while not why and time.time()-start<3300:
             if met<(float(sys.argv[2]) if len(sys.argv)>2 else 0.93) and h>1: why=f"main's power met {met:.2f} at {h:.2f} h"
 print(why or "an hour gone")
 for f in (M,B):
-    r=last(f); print(f[-14:], round(r[-1]["tick"]/216000,2), "h, lost", lost(r[-1]), "research", json.dumps(r[-1].get("research"))[:120])
+    r=last(f)
+    if r: print(f[-14:], round(r[-1]["tick"]/216000,2), "h, lost", lost(r[-1]), "research", json.dumps(r[-1].get("research"))[:120])
