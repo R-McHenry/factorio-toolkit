@@ -12,6 +12,12 @@ for _, d in pairs(s.find_entities_filtered{type = "mining-drill"}) do
         if s.count_entities_filtered{type = "resource", position = p, radius = 0.4} == 0 then s.create_entity{name = what, amount = N, position = p} end
       end end
       n[what] = (n[what] or 0) + 1
+      -- an exhausted drill sleeps for good: a new one in its place
+      local q = {name = d.name, position = d.position, direction = d.direction, force = d.force, create_build_effect_smoke = false}
+      local mods = d.get_module_inventory() and d.get_module_inventory().get_contents() or {}
+      d.destroy()
+      local new = s.create_entity(q)
+      if new then for _, m in pairs(mods) do new.insert(m) end end
     end
   end
 end
