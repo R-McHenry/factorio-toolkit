@@ -36,7 +36,7 @@ from steady50_ninety
   game --file spider.lua go 14,4
   when arrived kit-spider
   at +4s
-  game --file kw_dock.lua shops
+  game --file kw_dock.lua foundry
   at +92s
   toolCargo: game --file spider.lua state
   game --file spider.lua go 13,32
@@ -59,11 +59,20 @@ from steady50_ninety
   at +16s
   beltCrew: game --file spider.lua state
   read -92,6,-40,77
+  # Meet the drill output after the shop delivery. Head straight to the pit.
+  game --file spider.lua go 14,4
+  when arrived kit-spider
+  at +4s
+  game --file kw_dock.lua pit
+  at +118s
+  pitCargo: game --file spider.lua state
   game --file spider.lua go -143,75
   when arrived kit-spider
   when done westDig
   westCrew: game --file spider.lua state
-  at +35s
+  at +48s
+  game --file spider.lua state
+  read -162,46,-73,92
   game --file spider.lua go -116,59
   when arrived kit-spider
   at +18s

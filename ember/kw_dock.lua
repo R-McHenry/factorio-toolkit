@@ -79,6 +79,17 @@ if ARGS.words[1]=="reload" then
   order("small-electric-pole",45)
   order("splitter",2)
   order("electric-mining-drill",5)
+elseif ARGS.words[1]=="foundry" or ARGS.words[1]=="pit" then
+  -- Keep the same drill order alive across the two visits. The first
+  -- dispatch installs the presses while the next drills leave the mall.
+  if ARGS.words[1]=="foundry" then order("assembling-machine-1",10) end
+  order("electric-mining-drill",12)
+  order("transport-belt",170)
+  order("splitter",1)
+  if ARGS.words[1]=="pit" then
+    order("small-electric-pole",19)
+    order("inserter",24)
+  end
 elseif ARGS.words[1]=="shuttle" or ARGS.words[1]=="shops" then
   -- One tool shop, five machine presses and four belt and roboport presses.
   order("assembling-machine-1",ARGS.words[1]=="shops" and 10 or 5)
@@ -115,7 +126,7 @@ elseif ARGS.words[1]=="west" or ARGS.words[1]=="east" then
   load("splitter",2)
   load("transport-belt",west and 110 or 170)
 else
-  return reply{error="expected reload, shuttle, shops, west or east"}
+  return reply{error="expected reload, foundry, pit, shuttle, shops, west or east"}
 end
 if next(asked) then
   if proxy then

@@ -107,7 +107,7 @@ def workshop_stops(plan):
     print(len(targets),'western sites within reach. Maximum distance',max(distances.values()),'tiles per axis.')
 
 
-WEST = ((-143,75,35),(-116,59,18),(-57,17,12))
+WEST = ((-143,75,48),(-116,59,18),(-57,17,12))
 
 
 def mill_stop(plan):
@@ -121,7 +121,7 @@ def mill_stop(plan):
   game --file spider.lua go 14,4
   when arrived kit-spider
   at +4s
-  game --file kw_dock.lua shops
+  game --file kw_dock.lua foundry
   at +92s
   toolCargo: game --file spider.lua state
   game --file spider.lua go 13,32
@@ -144,6 +144,13 @@ def mill_stop(plan):
   at +16s
   beltCrew: game --file spider.lua state
   read -92,6,-40,77
+  # Meet the drill output after the shop delivery. Head straight to the pit.
+  game --file spider.lua go 14,4
+  when arrived kit-spider
+  at +4s
+  game --file kw_dock.lua pit
+  at +118s
+  pitCargo: game --file spider.lua state
   game --file spider.lua go -143,75""" in plan
     for stem in ('kw_beltmill','kw_sortore'):
         if stem=='kw_beltmill':
@@ -204,6 +211,8 @@ def west_stops(plan):
         if i==0:
             lines.extend(['  when done westDig','  westCrew: game --file spider.lua state'])
         lines.append(f'  at +{t}s')
+        if i==0:
+            lines.extend(['  game --file spider.lua state','  read -162,46,-73,92'])
     lines.extend(['  game --file spider.lua state','  read -162,46,-73,92',
                   '  game --file spider.lua go 165,-3 282,-53','  when arrived kit-spider',
                   '  eastSurvey: game --file spider.lua state','  when done east2'])
