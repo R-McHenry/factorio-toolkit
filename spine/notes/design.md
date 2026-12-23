@@ -69,7 +69,8 @@ power when they are pasted; `lab/reach.py` ground no port covers; `lab/nets.py` 
 The east lanes end above the cliff that runs from (130,298) to (139,318): a rib below row 296 stands in the west.
 
 South of row 212 the labs' loop goes on to row 296 (`packs.fk`): the landing pad and the hands for the packs that
-come from space stand at its south end. East of the ribs, x 204-255: the silo yard (`silo.fk`), rows 252-300.
+come from space stand at its south end. East of the ribs, x 204-266: the silo yard (`silo.fk`), rows 252-300: six plants of solid fuel and six assemblers, eighteen rocket fuel a minute, which is a silo's own pace;
+with four it stood waiting for fuel half its time while structures and blue circuits lay full on their belts.
 
 An east rib's packs run west along one row to column 99, where a hand puts them on the loop beside a counting tile.
 Rows of makers are `Twin` cells (twin.fk): two makers over and under one product belt, two feeds on each side.

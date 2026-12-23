@@ -16,16 +16,20 @@ c1 = ChemPlant<recipe=solid-fuel-from-light-oil> @(230, 256)
 c2 = ChemPlant<recipe=solid-fuel-from-light-oil> @(236, 256)
 c3 = ChemPlant<recipe=solid-fuel-from-light-oil> @(242, 256)
 c4 = ChemPlant<recipe=solid-fuel-from-light-oil> @(248, 256)
+c5 = ChemPlant<recipe=solid-fuel-from-light-oil> @(254, 256)
+c6 = ChemPlant<recipe=solid-fuel-from-light-oil> @(260, 256)
 f1 = Wet<recipe=rocket-fuel> @(230, 263)
 f2 = Wet<recipe=rocket-fuel> @(236, 263)
 f3 = Wet<recipe=rocket-fuel> @(242, 263)
 f4 = Wet<recipe=rocket-fuel> @(248, 263)
+f5 = Wet<recipe=rocket-fuel> @(254, 263)      # six: eighteen a minute, as fast as a silo builds with productivity in it
+f6 = Wet<recipe=rocket-fuel> @(260, 263)
 port light: in light-oil @(225, 252, w) rate=25/s
-port lds: in low-density-structure @(215, 262, w) rate=0.2/s
-port pu: in processing-unit @(215, 274, w) rate=0.2/s
-net light: light -> c1.in1, c2.in1, c3.in1, c4.in1, f1.wet, f2.wet, f3.wet, f4.wet
-net solid: c1.take, c2.take, c3.take, c4.take -> f1.feed, f2.feed, f3.feed, f4.feed
+port lds: in low-density-structure @(215, 262, w) rate=0.3/s
+port pu: in processing-unit @(215, 274, w) rate=0.3/s
+net light: light -> c1.in1, c2.in1, c3.in1, c4.in1, c5.in1, c6.in1, f1.wet, f2.wet, f3.wet, f4.wet, f5.wet, f6.wet
+net solid: c1.take, c2.take, c3.take, c4.take, c5.take, c6.take -> f1.feed, f2.feed, f3.feed, f4.feed, f5.feed, f6.feed
 kept = Keep<item=rocket-fuel, limit=200> @(240, 270)      # for robots: the planets' first rockets
-net rf: f1.take, f2.take, f3.take, f4.take -> silo.feed rate=0.2/s, kept.feed rate=0.1/s
-net lds: lds -> silo.feed rate=0.2/s
-net pu: pu -> silo.feed rate=0.2/s
+net rf: f1.take, f2.take, f3.take, f4.take, f5.take, f6.take -> silo.feed rate=0.3/s, kept.feed rate=0.1/s
+net lds: lds -> silo.feed rate=0.3/s
+net pu: pu -> silo.feed rate=0.3/s

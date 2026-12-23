@@ -7,6 +7,10 @@ inst c3 module origin 242,256 rot 0 box -1,-1,1,1
 inst c3/m literal origin 242,256 rot 0
 inst c4 module origin 248,256 rot 0 box -1,-1,1,1
 inst c4/m literal origin 248,256 rot 0
+inst c5 module origin 254,256 rot 0 box -1,-1,1,1
+inst c5/m literal origin 254,256 rot 0
+inst c6 module origin 260,256 rot 0 box -1,-1,1,1
+inst c6/m literal origin 260,256 rot 0
 inst f1 module origin 230,263 rot 0 box -1,-1,1,1
 inst f1/m literal origin 230,263 rot 0
 inst f2 module origin 236,263 rot 0 box -1,-1,1,1
@@ -15,6 +19,10 @@ inst f3 module origin 242,263 rot 0 box -1,-1,1,1
 inst f3/m literal origin 242,263 rot 0
 inst f4 module origin 248,263 rot 0 box -1,-1,1,1
 inst f4/m literal origin 248,263 rot 0
+inst f5 module origin 254,263 rot 0 box -1,-1,1,1
+inst f5/m literal origin 254,263 rot 0
+inst f6 module origin 260,263 rot 0 box -1,-1,1,1
+inst f6/m literal origin 260,263 rot 0
 inst kept module origin 240,270 rot 0 box 0,0,0,2
 inst kept/b literal origin 240,270 rot 0
 inst kept/c literal origin 240,272 rot 0
@@ -34,4 +42,6 @@ e f1/m/m assembling-machine-2 230,263 recipe=rocket-fuel items='[{"id":{"name":"
 e f2/m/m assembling-machine-2 236,263 recipe=rocket-fuel items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
 e f3/m/m assembling-machine-2 242,263 recipe=rocket-fuel items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
 e f4/m/m assembling-machine-2 248,263 recipe=rocket-fuel items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e f5/m/m assembling-machine-2 254,263 recipe=rocket-fuel items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e f6/m/m assembling-machine-2 260,263 recipe=rocket-fuel items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
 e silo/m/m rocket-silo 230,276 recipe=rocket-part items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]' use_transitional_requests=true

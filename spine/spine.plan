@@ -696,7 +696,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_gleba.lua hub=martin trip=0
       game --file out/cargo_gleba.lua hub=martin trip=keep as=gleba
       game --file out/cargo_nauvis.lua hub=martin trip=gleba as=home
-      game --file lua/route.lua name=martin home=firearm-magazine<500 nauvis:loaded,firearm-magazine>1200,ice>100 gleba:agricultural-science-pack>450      # straight there and back: the packs spoil in an hour
+      game --file lua/route.lua name=martin home=firearm-magazine<500 nauvis:firearm-magazine>1100,ice>100 gleba:agricultural-science-pack>450      # straight there and back: the packs spoil in an hour, and "loaded" would wait for a full press and a thousand plates
       # gleba }
       # aquilo {
       # the far ship: rockets for the big asteroids, made aboard. It takes the spider up from Gleba and calls everywhere on the way
