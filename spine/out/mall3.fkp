@@ -106,6 +106,8 @@ inst outs module origin 85,315 rot 0 box 0,0,0,0
 inst outs/h literal origin 85,315 rot 3
 inst port_ module origin 77,306 rot 0 box -2,-2,1,1
 inst port_/p literal origin 77,306 rot 0
+inst porw_ module origin 69,306 rot 0 box -2,-2,1,1
+inst porw_/p literal origin 69,306 rot 0
 inst rc module origin 85,306 rot 1 box 0,-1,0,0
 inst rc/b literal origin 86,306 rot 1
 inst rc/l literal origin 85,306 rot 1
@@ -447,6 +449,7 @@ e n12/l/out fast-inserter 81,298 S connect_to_logistic_network=true logistic_con
 e outn/h/h fast-inserter 85,297 W
 e outs/h/h fast-inserter 85,315 W
 e port_/p/m roboport 77,306
+e porw_/p/m roboport 69,306
 e rc/b/b transport-belt 86,306 W
 e rc/l/h fast-inserter 85,306 E circuit_condition='{"comparator":"<","constant":25,"first_signal":{"name":"advanced-circuit","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"advanced-circuit","quality":"normal"}]' use_filters=true
 e read/r/b transport-belt 84,305 S circuit_contents_read_mode=2 circuit_read_hand_contents=true

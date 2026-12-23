@@ -29,5 +29,6 @@ if __name__ == "__main__":
               f"requester-chest {b},{y - 1} " + ask(parts), f"inserter {a},{y - 1} {d[s > 0]}",
               f"inserter {a},{y + 1} {d[s < 0]}" + keep(recipe, n), f"passive-provider-chest {b},{y + 1}"]
         L += [f"medium-electric-pole {a},{y}"]
+    L += ["roboport 219,222", "medium-electric-pole 216,223"]        # the robots rib's port ends half a tile short of the hands: they stood still, told by no network
     ent("wares", L)
-    district("wares", box=(200, 216, 213, 245), loose=["corner"])
+    district("wares", box=(200, 216, 220, 245), loose=["corner"])

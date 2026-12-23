@@ -1,5 +1,5 @@
 fkp 3 wares
-inst w module origin 0,0 rot 0 box 200,216,212,245
+inst w module origin 0,0 rot 0 box 200,216,220,245
 inst w/l literal origin 0,0 rot 0
 net l
 cover power
@@ -14,6 +14,7 @@ w 0 copper +stands/p200_225 w/l/12
 w 0 copper w/l/6 w/l/12
 w 0 copper w/l/12 w/l/18
 w 0 copper w/l/12 w/l/54
+w 0 copper w/l/12 w/l/80
 w 0 copper w/l/18 w/l/24
 w 0 copper w/l/24 w/l/30
 w 0 copper w/l/24 w/l/66
@@ -107,10 +108,12 @@ e w/l/75 inserter 203,233 E
 e w/l/76 inserter 203,235 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"constant-combinator"},"comparator":"<","constant":2}'
 e w/l/77 passive-provider-chest 204,235
 e w/l/78 medium-electric-pole 203,234
+e w/l/79 roboport 219,222
+e w/l/80 medium-electric-pole 216,223
 e w/l/fill assembling-machine-2 209,220 recipe=lubricant-barrel
-e ~l/p0 pipe 209,218 S net=l
-e ~l/p1 pipe 209,217 S net=l
-e ~l/p2 pipe 210,217 S net=l
-e ~l/p3 pipe 211,217 S net=l
-e ~l/p4 pipe 212,217 S net=l
-e ~l/p5 pipe 212,216 S net=l
+e ~l/p0 pipe 209,218 net=l
+e ~l/p1 pipe 209,217 net=l
+e ~l/p2 pipe 209,216 net=l
+e ~l/p3 pipe 210,216 net=l
+e ~l/p4 pipe 211,216 net=l
+e ~l/p5 pipe 212,216 net=l

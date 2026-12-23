@@ -231,3 +231,5 @@
   own (`gate=True` in the make script, `NAME_in.fkp`), pasted when the rest stands; it costs two minutes a rib.
 - Wait for the thing, not for the clock. "Half an hour after the ship was ordered" was true until a silo ran short, and then its floor was laid on a platform that was not there, without a word. The starter pack
   counted as *used* is the moment the ship exists. After a play, `lab/refused.py` reads what it was refused.
+- A hand with a stock condition must itself stand in the network's square, the chest beside it is not enough; half a tile outside it is simply off, and its maker says "full output" for ever. Eight makers of wares and
+  four of the third mall stood like that. `lab/whole.py` names them.

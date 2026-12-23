@@ -19,7 +19,7 @@ if ALL:
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from base import *
 REACH = {"big-electric-pole": (2, 32), "medium-electric-pole": (3.5, 9), "small-electric-pole": (2.5, 7.5), "substation": (9, 18)}
-at, link, ports, things, born, tied = {}, {}, [], [], {}, {}       # the last two: the file that brings a port, a wire
+at, link, ports, things, born, tied, told = {}, {}, [], [], {}, {}, []       # the last two: the file that brings a port, a wire
 for f in sys.argv[1:]:
     l = read_layout(os.path.join(OUT, f + ".fkp"))
     key = {}
@@ -27,6 +27,8 @@ for f in sys.argv[1:]:
         p = tuple(l.xy(e))
         key[k] = (e.name, p)
         things.append((e.name, p, l.cells(CAT, e)))
+        if str(e.attr("connect_to_logistic_network")).lower() == "true":
+            told.append((e.name, p, f))
         if is_pole(e):
             at.setdefault((e.name, p), f)
             link.setdefault((e.name, p), set())
@@ -88,8 +90,9 @@ while go:
     if c not in one:
         one.add(c); go += [q for q in ports if max(abs(q[0] - c[0]), abs(q[1] - c[1])) <= 50]
 print("ports outside the first one's network:", sorted(set(ports) - one))
-if HOME:
-    sys.exit()
 print("out of every port's reach:", sorted({(n, p) for n, p, _ in things if not any(near(a, p) for a in live)})[:12])
+served = lambda p: any(q[0] - 25 <= p[0] < q[0] + 25 and q[1] - 25 <= p[1] < q[1] + 25 for q in live)
+kit = lambda p: bool(HOME) and p[0] < 40 and p[1] < 40        # the starter stands in the network of the kit's own port
 box = [(n, p) for n, p, _ in things if n.endswith(("requester-chest", "passive-provider-chest", "storage-chest")) or n in ("cargo-landing-pad", "rocket-silo")]
-print("chests no port's robots serve:", sorted({(n, p) for n, p in box if not any(q[0] - 25 <= p[0] < q[0] + 25 and q[1] - 25 <= p[1] < q[1] + 25 for q in live)}))
+print("chests no port's robots serve:", sorted({(n, p) for n, p in box if not served(p) and not kit(p)}))
+print("told by a network they are not in:", sorted({(f, n, p) for n, p, f in told if not served(p) and not kit(p)}))

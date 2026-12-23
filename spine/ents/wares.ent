@@ -77,3 +77,5 @@ inserter 203,233 E
 inserter 203,235 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"constant-combinator"},"comparator":"<","constant":2}'
 passive-provider-chest 204,235
 medium-electric-pole 203,234
+roboport 219,222
+medium-electric-pole 216,223

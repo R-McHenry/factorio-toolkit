@@ -16,7 +16,8 @@ outn = Out @(85, 297)
 outs = Out @(85, 315)
 storen = Buffer<entity=passive-provider-chest> @(86, 297)
 stores = Buffer<entity=passive-provider-chest> @(86, 315)
-port_ = Port @(77, 306)
+port_ = Port @(77, 306)          # the mines south of here are in its reach
+porw_ = Port @(69, 306)          # and the hands of the westmost makers in the network of this one
 
 # parts off the bus
 gc = OntoLine<item=electronic-circuit, limit=40, hand=$hand> @(85, 303, rot 1)
