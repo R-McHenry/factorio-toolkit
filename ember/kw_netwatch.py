@@ -18,7 +18,7 @@ from kw_census import events
 DEFAULT=('returnlift','toolfeed','copperyard','portworks','stoneworks','pressline','armshop','doublehand','firstshift_iron','foundryarms_iron','sprint_north','twintap_run',
          'mineunlock_direct','mineunlock_arms','mineunlock_supply',
          'pit_south','pit_north','steelcut','scholar_steel','scholar_motors','researchdrive','motorsupply',
-         'blueboost','armfeed','amspur','westtunnel')
+         'blueboost','crank','pitcross','deepcut','armfeed','amspur','westtunnel')
 
 
 @lru_cache(None)
@@ -26,6 +26,12 @@ def source(stem):
     if stem in ('returnlift','walllift'):
         from kw_pitstart import routed
         design,table,layout=routed(stem)
+    elif stem=='crank':
+        # Inspect the same two routed runs that the bots receive.
+        from fk.api import read_layout
+        design=elaborate('kw_crank.fk')
+        layout=read_layout('kw_crank.fkp')
+        table=asks(design)
     elif stem=='die':
         # The temporary blank press and its later recipe occupy the same site.
         # Judge the routed design including the borrowed iron belt.

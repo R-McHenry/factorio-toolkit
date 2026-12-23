@@ -1,0 +1,13 @@
+import Assembler from "machines.fk"
+
+# The pipe arm crosses steel and drops on the far lane beside gears.
+module EngineFeed box (-27,-2) (16,20) {
+  press = Assembler<entity=assembling-machine-2,recipe=pipe> @(11,0)
+  lifts = Literal<file="kw_crank.ent"> @(0,0)
+  port iron: in iron-plate @(-27,20,w)
+  port pipes: out pipe @(11,-2,n)
+  port gears: out iron-plate @cells (16,0)
+  net plates: iron rate=0.8/s -> press.feed duty=0.26666666666666666, gears rate=0.4/s
+  net pipeLane: press.take duty=0.26666666666666666 -> pipes rate=0.4/s
+}
+mill = EngineFeed @(-26,22)

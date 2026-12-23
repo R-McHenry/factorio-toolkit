@@ -4225,14 +4225,14 @@ on frameEngines repeat 60s when time < 112m and made roboport < 5 and have engin
   when done ridge
   wire @-15,87 small-electric-pole @-16,81 small-electric-pole copper
 ]
-# Put the ore underground before clearing the old northbound mixing tile.
+# Remove the approach to the old mixing tile. The tunnel and the coal
+# overpass can then be built at the same time without crossing inventories.
 [
   when built beltMill and have underground-belt >= 2
   pressNorth: decon -1,68,-1,68
   pressSouth: decon -1,70,-1,70
   when built pressNorth and built pressSouth
   pressCross: paste kw_pressore_cross.fkp @0,0 ghosts strict
-  when built pressCross
   clearCoal: decon -2,69,-1,69
   when built clearCoal
   coalMain: paste kw_pitcross.fkp @0,0 ghosts strict
@@ -5094,12 +5094,13 @@ on boardReserve repeat 15s when done scienceBoards and finished @44,23 >= 2 and 
   when done highGuard
   carry firearm-magazine 10 in @-74,-4
 ]
-# Send the western plate surplus under the steel and copper lanes.
-# The engine bank keeps its own pipes while the other shop fills the mall.
+# The four arms cross both copper poles, the steel lift and the copper belt.
+# FK routes the shared return to pipe production and the standing gear press.
 [
-  when done frameIron and done westRelay and done steamIron
-  enginePipe: paste kw_enginepipe.fkp @0,0 ghosts strict
-  wire @-31,20 small-electric-pole @-28,22 small-electric-pole copper
+  when done frameIron and done westRelay and done steamIron and done bank and done steelLift
+  enginePipe: paste kw_crank.fkp @0,0 ghosts strict
+  wire @-35,46 small-electric-pole @-30,41 small-electric-pole copper
+  wire @-14,20 small-electric-pole @-14,24 small-electric-pole copper
 ]
 
 # Take one arm of iron before the belt gear press. Run to the drill and
@@ -5198,8 +5199,8 @@ on shelfCopper repeat 300s when done northCopperRow and finished @-63,0 >= 60 an
 # before removing the burner shop. Keep the two western steel pairs
 # and their coal chest. The new side pickup feeds the eastern furnaces.
 [
-  at 108m
-  when done prime and done pitFuel and built coalMain and made roboport >= 3
+  at 105m
+  when done prime and done pitFuel and made roboport >= 2
   wire @-16,73 medium-electric-pole @-9,70 medium-electric-pole copper
   wire @-9,70 medium-electric-pole @-11,78 medium-electric-pole copper
   burnerRow: decon -13,71,-3,77

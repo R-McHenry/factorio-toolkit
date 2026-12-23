@@ -1,0 +1,12 @@
+# Two FK runs meet at the pipe intake. The remaining plates go to gears.
+module ToPipe box (0,0) (11,7) {
+  port feed: in iron-plate @(0,7,s) rate=0.8/s
+  port take: out iron-plate @(11,0,e) rate=0.8/s
+  net iron: feed -> take
+}
+
+module ToGears box (0,0) (4,2) {
+  port feed: in iron-plate @(0,2,w) rate=0.4/s
+  port take: out iron-plate @(4,0,n) rate=0.4/s
+  net iron: feed -> take
+}
