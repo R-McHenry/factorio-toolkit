@@ -308,6 +308,7 @@ paste out/plant.fkp @0,0 ghosts
       inner5: paste out/pickets5.fkp @0,0 ghosts
       game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
       when built road
+      at +10m                               # as the last fence: the ports have to have seen all the ground first
       inner4: paste out/pickets4.fkp @0,0 ghosts
       game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
       when built heavy

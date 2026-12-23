@@ -15,13 +15,18 @@ local FROM = {["foundry"] = "vulcanus", ["big-mining-drill"] = "vulcanus", ["tun
 --                            left of them aboard comes down and leaves its slots to the next
 --   trip=0                   and for nothing
 --   as=NAME                  in a section of this name (the trips share one, "trip"), so a standing list lives beside the trips
--- N may be a word: trip=keep is what the planet goes on needing.
+-- N may be a word: trip=keep is what the planet goes on needing; a pad with it asks for all the trips' things too, for a hold full of what nobody asks for
+-- any more has no slot for carbon, and a ship without carbon drifts till it is eaten.
 local kv = ARGS.kv
 local list = kv.trip ~= "0" and TRIPS[kv.trip] or {}
 if kv.trip ~= "0" and not TRIPS[kv.trip] then rcon.print("no trip " .. kv.trip) return end
-if kv.pad and tonumber(kv.trip) then
-  local all = {}
-  for n = 1, tonumber(kv.trip) do for item, count in pairs(TRIPS[tostring(n)]) do all[item] = math.max(all[item] or 0, count) end end
+if kv.pad and (tonumber(kv.trip) or kv.trip == "keep") then
+  local all, n = {}, 1
+  for item, count in pairs(list) do all[item] = count end
+  while TRIPS[tostring(n)] and n <= (tonumber(kv.trip) or n) do
+    for item, count in pairs(TRIPS[tostring(n)]) do all[item] = math.max(all[item] or 0, count) end
+    n = n + 1
+  end
   list = all
 end
 local e
