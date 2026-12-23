@@ -267,3 +267,7 @@
 - A paste is refused whole if one chunk of its box has never been seen, and the plan goes on as if it had been done. One file of turrets from the ribs to the far copper covered land no one had walked: thirty-three
   guns that never stood. A file is one part of the country; `lab/refused.py` after every run, not only when something is odd.
 - A turret pasted without its rounds is a thing to be eaten. Paste and arm in the same breath, and before the rib it guards, not after the mines.
+- Ask what the whole base waits for, and count it: plates a minute, half hour by half hour, beside what the builders were doing. Four hours ran on 330 copper a minute while forty-seven builders set wells, a mall and
+  three ribs; the far copper, ready to go at seven, came at half past nine and made six times that. The scarce thing is builders' trips; spend them on the bottleneck first.
+- Some techs open by doing, not by packs: uranium processing wants one ore mined. A queue that holds it says nothing and goes round it. What opens by doing goes into the plan as early as its first deed can be done.
+- The power for the next step is part of the step. A field that brings six times the copper brings the machines that eat it, twenty megawatts within the hour.

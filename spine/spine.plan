@@ -239,9 +239,10 @@ paste out/plant.fkp @0,0 ghosts
   join: paste out/iron2_join.fkp @0,0 ghosts
   when built join and research robotics
   paste out/guard_inner.fkp @0,0 ghosts                # the ribs' west and south, from their own ports
+  # robots first, then copper, then everything else. Forty-seven builders set all there is to set, and for four hours the base lives on 330 copper a minute: with wells, a
+  # second mall and three ribs pasted ahead of it, the far copper came at half past nine and every later thing with it. Its ports, belts and cleared ground lie ready by seven
   frames: paste out/robots.fkp @0,0 ghosts
-  when built frames
-  wells2: paste out/wells.fkp @0,0 ghosts                # the southern oil field, four times the starter's: sulfur, so blue packs, hung on it
+  wells2: paste out/wells.fkp @0,0 ghosts                # the southern oil field, four times the starter's: sulfur, so blue packs and batteries, hung on it
   ( [ # the second half of the red circuits, on the plastic of the southern oil and the copper of the third column
       when built wells2 and built third and have assembling-machine-2 >= 20
       reds: paste out/red2.fkp @0,0 ghosts
@@ -249,6 +250,7 @@ paste out/plant.fkp @0,0 ghosts
       paste out/red2_in.fkp @0,0 ghosts
     ]
     [ # the fourth iron column on the far iron's last line, and the third line into the third column; then two more cells of green circuits
+      when built wide
       decon 59,41,59,41
       decon 65,41,65,41
       decon 75,39,75,39
@@ -259,7 +261,7 @@ paste out/plant.fkp @0,0 ghosts
       paste out/circuits_more.fkp @0,0 ghosts
     ]
     [ # copper from the far east: the near field feeds one column of the two, and gives out at some twelve hours
-      when done cleared and robots construction >= 70
+      when done cleared and robots construction >= 60
       wide: paste out/copper2_lines.fkp @0,0 ghosts
       when built wide
       pit: paste out/copper2.fkp @0,0 ghosts
@@ -299,9 +301,8 @@ paste out/plant.fkp @0,0 ghosts
       paste out/stone2.fkp @0,0 ghosts    # rails eat stone: the rest of the patch before the first drills stand on bare ground
     ]
     [ # more pickets as the ports come
-      when built blues                    # the silo's port ahead of its yard: the fence stood open in the south-east, and that is where they came in
-      nook: paste out/corner.fkp @0,0 ghosts
-      when built nook and have land-mine >= 200
+      nook: paste out/corner.fkp @0,0 ghosts      # the silo's port ahead of its yard: the fence stood open in the south-east, and that is where they came in
+      when built nook and built blues and have land-mine >= 200
       paste out/guard_south.fkp @0,0 ghosts
       inner5: paste out/pickets5.fkp @0,0 ghosts
       game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
@@ -313,7 +314,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
     ]
     [ # the second mall and the third
-      when robots construction >= 60             # the batteries for more robots first: forty of them on 1400 ghosts take hours over all of it
+      when built wide and robots construction >= 60             # the batteries for more robots first: forty of them on 1400 ghosts take hours over all of it
       decon 30,14,30,15                     # the haul's two chests, the last of the starter: a port stands there again, the west's
       paste out/strip5.fkp @0,0 ghosts      # the poles down to it, or it stands dark till copper is in
       paste out/spine_a6.fkp @0,0 ghosts
@@ -334,9 +335,9 @@ paste out/plant.fkp @0,0 ghosts
     ]
     [ # lasting power ahead of all that: the kit's cells burn out at some thirteen hours, and a base in the dark was eaten whole. The road wants only ports,
       # poles and pipes; the works' first cells go into the kit's chest too, for that asks still, so with them the time is no matter any more
-      when built nook and robots construction >= 60
+      when built wells2                    # it starts at their port: eighty pieces, and six ports of the mall's
       road: paste out/road.fkp @0,0 ghosts
-      when built road and built heavy and research uranium-mining
+      when built road and research uranium-mining      # the drills before the centrifuges, which the second mall makes: it is the first ore that opens the way to nuclear power
       works: paste out/uranium.fkp @0,0 ghosts
       when built works and built export and research nuclear-power       # the pumps come out of the third mall
       lake: paste out/nuclear.fkp @0,0 ghosts
@@ -1063,9 +1064,10 @@ on keep repeat 5m when alert no-research and built copper do research gun-turret
 on armed repeat 1m when alert no-research and built guard do research military-science-pack explosives land-mine rocketry
 on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives
 on green repeat 1m when alert no-research and built science do research repair-pack automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2 research-speed-1
-on hands repeat 1m when alert no-research and research land-mine do research bulk-inserter inserter-capacity-bonus-1 inserter-capacity-bonus-2 battery concrete modules railway      # two items a swing: every rib is compiled for that
-on flown repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics
-on wider repeat 1m when alert no-research and research inserter-capacity-bonus-2 do research landfill research-speed-2 solar-energy electric-energy-accumulators flammables physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 stronger-explosives-1 efficiency-module automobilism productivity-module speed-module mining-productivity-1
+on hands repeat 1m when alert no-research and research land-mine do research bulk-inserter inserter-capacity-bonus-1 inserter-capacity-bonus-2 battery      # two items a swing: every rib is compiled for that
+on flown repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1
+on atom repeat 1m when alert no-research and research uranium-processing do research nuclear-power      # the first ore mined opens it; the kit's one reactor is at its forty megawatts an hour after the far copper is in
+on wider repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research concrete uranium-mining physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 stronger-explosives-1 processing-unit research-speed-2 worker-robots-speed-2 modules railway landfill flammables productivity-module speed-module solar-energy electric-energy-accumulators efficiency-module automobilism mining-productivity-1
 on cracked when research advanced-oil-processing and built oil do paste out/oil.fkp @0,0 ghosts       # the recipes heavy oil needs
 # the first guns, out of the starter's own armoury (ten red packs of research): round the plant and the first patches, before the cloud has found a nest.
 # Without them the first raid went straight to the reactor, at five and a half hours, and everything within thirty cells went up with it
@@ -1094,7 +1096,7 @@ on pad when built heavy and research rocket-silo and have concrete >= 1000 and h
   carry electric-engine-unit 200 in @80,275 --name requester-chest
 ]
 on fence when built road and built dig and have roboport >= 4 and have land-mine >= 300 do paste out/guard.fkp @0,0 ghosts      # the last side, round the lake
-on later repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1 worker-robots-storage-1 advanced-material-processing-2 uranium-mining processing-unit nuclear-power laser-turret low-density-structure laser-weapons-damage-1 laser-weapons-damage-2 stronger-explosives-2 physical-projectile-damage-3 weapon-shooting-speed-3 rocketry physical-projectile-damage-4 weapon-shooting-speed-4 production-science-pack utility-science-pack logistic-robotics rocket-fuel rocket-silo worker-robots-speed-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank
+on later repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics advanced-material-processing-2 uranium-mining processing-unit nuclear-power low-density-structure physical-projectile-damage-3 weapon-shooting-speed-3 rocketry production-science-pack utility-science-pack logistic-robotics rocket-fuel physical-projectile-damage-4 weapon-shooting-speed-4 rocket-silo worker-robots-storage-1 laser-turret laser-weapons-damage-1 laser-weapons-damage-2 stronger-explosives-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank
 on rich repeat 1m when alert no-research and made production-science-pack >= 50 and made utility-science-pack >= 50 do research military-4 uranium-ammo effect-transmission automation-3 worker-robots-storage-2 worker-robots-speed-3
 on above repeat 1m when alert no-research and built orbit do research space-platform-thruster logistic-system planet-discovery-vulcanus physical-projectile-damage-6 weapon-shooting-speed-6 laser-weapons-damage-3 laser-shooting-speed-1 laser-shooting-speed-2 laser-weapons-damage-4 laser-shooting-speed-3 planet-discovery-fulgora planet-discovery-gleba speed-module-2 productivity-module-2 stronger-explosives-4 stronger-explosives-5 stronger-explosives-6
 on metal repeat 1m when alert no-research and research metallurgic-science-pack do research asteroid-reprocessing
