@@ -12,6 +12,8 @@ pasted in, and every district is compiled around the ones before it. All cells a
   four belts pass a balancer at x 160.
 - The far copper field (`copper2.fk`, 520..560, -168..-121, sixty-eight drills) comes from the north over the iron's four rows, a belt to each copper column. The near field
   feeds one column and gives out at some twelve hours; this one holds three million.
+- The far coal (`coal2.fk`, 380..410, -156..-142) lies on the far copper's way, under its ports: two rows of drills, a belt along the copper's lines, into the
+  bus's coal by a splitter at (137, 46). Four point eight million; the patch at home, a third of a million, is then the smelters' own.
 - Pole trunk along y=40. Coal row y=41 passes over the head of every smelter column; stone runs along row 33.
 - Patches: iron W (-38..-2, 65..89) rows of drills up x 0, 1, 2; copper W down x -32; coal up x 56; stone down x 66.
 
@@ -48,7 +50,7 @@ power when they are pasted; `lab/reach.py` ground no port covers; `lab/nets.py` 
 |---|---|---|
 | 97-139 | circuits (116-137) | steel x 139-152, oil x 153-202 (rows 98-160) |
 | 140-163 | mall on a sushi loop | (oil, steel) |
-| 164-187 | labs, on the loop of all packs | red circuits |
+| 164-187 | labs, on the loop of all packs | red circuits; `red2.fk` goes on from the ends of its belts, x 173-212 |
 | 188-211 | red and green science | blue science |
 | 212-235 | military science, landmines | robot frames, construction and logistic robots |
 | 236-259 | production science (packs join the loop at 95,254) | blue circuits, batteries |

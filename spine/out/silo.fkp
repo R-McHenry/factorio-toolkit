@@ -21,8 +21,6 @@ inst kept/c literal origin 240,272 rot 0
 inst kept/l literal origin 240,271 rot 0
 inst pole module origin 0,0 rot 0 box 221,266,221,266
 inst pole/p literal origin 0,0 rot 0
-inst port_ module origin 219,284 rot 0 box -2,-2,1,1
-inst port_/p literal origin 219,284 rot 0
 inst silo module origin 230,276 rot 0 box -4,-4,4,4
 inst silo/m literal origin 230,276 rot 0
 net lds
@@ -33,27 +31,29 @@ net solid
 cover power
 cover stands
 w 0 copper +power/p0 +power/p4
-w 0 copper +power/p1 +power/p3
+w 0 copper +power/p0 +power/p5
+w 0 copper +power/p0 +power/p6
+w 0 copper +power/p1 +power/p5
 w 0 copper +power/p2 +power/p4
-w 0 copper +power/p2 +power/p6
 w 0 copper +power/p3 +power/p5
-w 0 copper +power/p4 +power/p5
-w 0 copper +power/p6 +power/p8
-w 0 copper +power/p7 +power/p8
-w 0 copper +power/p8 pole/p/1
+w 0 copper +power/p3 +power/p7
+w 0 copper +power/p3 pole/p/1
 w 0 copper +stands/p205_266 +stands/p213_266
+w 0 copper +stands/p212_262 +stands/p213_266
+w 0 copper +stands/p212_262 +stands/p216_283
 w 0 copper +stands/p213_266 pole/p/1
-e +power/p0 medium-electric-pole 234,258 power=0
-e +power/p1 medium-electric-pole 244,258 power=0
-e +power/p2 medium-electric-pole 229,269 power=0
-e +power/p3 medium-electric-pole 244,264 power=0
-e +power/p4 medium-electric-pole 234,264 power=0
-e +power/p5 medium-electric-pole 237,269 power=0
-e +power/p6 medium-electric-pole 228,271 power=0
-e +power/p7 medium-electric-pole 223,279 power=0
-e +power/p8 medium-electric-pole 223,270 power=0
+e +power/p0 medium-electric-pole 238,263 power=0
+e +power/p1 medium-electric-pole 234,258 power=0
+e +power/p2 medium-electric-pole 244,258 power=0
+e +power/p3 medium-electric-pole 229,269 power=0
+e +power/p4 medium-electric-pole 244,263 power=0
+e +power/p5 medium-electric-pole 234,263 power=0
+e +power/p6 medium-electric-pole 237,269 power=0
+e +power/p7 medium-electric-pole 228,271 power=0
 e +stands/p205_266 medium-electric-pole 205,266
+e +stands/p212_262 big-electric-pole 212,262
 e +stands/p213_266 medium-electric-pole 213,266
+e +stands/p216_283 big-electric-pole 216,283
 e c1/m/m chemical-plant 230,256 recipe=solid-fuel-from-light-oil
 e c2/m/m chemical-plant 236,256 recipe=solid-fuel-from-light-oil
 e c3/m/m chemical-plant 242,256 recipe=solid-fuel-from-light-oil
@@ -66,7 +66,6 @@ e kept/b/b transport-belt 240,270 S
 e kept/c/m passive-provider-chest 240,272
 e kept/l/h inserter 240,271 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"rocket-fuel","type":"item"}}'
 e pole/p/1 medium-electric-pole 221,266
-e port_/p/m roboport 219,284
 e silo/m/m rocket-silo 230,276 recipe=rocket-part use_transitional_requests=true
 e ~lds/b0 transport-belt 215,262 E net=lds
 e ~lds/b1 transport-belt 216,262 E net=lds

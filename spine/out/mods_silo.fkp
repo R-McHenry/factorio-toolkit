@@ -21,8 +21,6 @@ inst kept/c literal origin 240,272 rot 0
 inst kept/l literal origin 240,271 rot 0
 inst pole module origin 0,0 rot 0 box 221,266,221,266
 inst pole/p literal origin 0,0 rot 0
-inst port_ module origin 219,284 rot 0 box -2,-2,1,1
-inst port_/p literal origin 219,284 rot 0
 inst silo module origin 230,276 rot 0 box -4,-4,4,4
 inst silo/m literal origin 230,276 rot 0
 net lds

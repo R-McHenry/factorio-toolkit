@@ -3,7 +3,6 @@
 import Keep from "sushi.fk"
 import ChemPlant from "machines.fk"
 import Wet from "twin.fk"
-import Port from "mall.fk"
 module Silo box (-4, -4) (4, 4) {
   m = Literal<file="ents/silo.ent"> @(0, 0)
   port feed: in processing-unit, low-density-structure, rocket-fuel @cells box (-4, -4) (4, 4)
@@ -13,7 +12,6 @@ module Pole box (221, 266) (221, 266) {
 }
 pole = Pole @(0, 0)
 silo = Silo @(230, 276)
-port_ = Port @(219, 284)
 c1 = ChemPlant<recipe=solid-fuel-from-light-oil> @(230, 256)
 c2 = ChemPlant<recipe=solid-fuel-from-light-oil> @(236, 256)
 c3 = ChemPlant<recipe=solid-fuel-from-light-oil> @(242, 256)

@@ -242,7 +242,10 @@ paste out/plant.fkp @0,0 ghosts
   wells2: paste out/wells.fkp @0,0 ghosts                # the southern oil field, four times the starter's: sulfur, so blue packs, hung on it
   ( [ # more pickets as the ports come, and once an hour magazines for one that has shot itself empty
       on rearm repeat 1h when done inner1 and have firearm-magazine >= 100 do game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=10
-      when built blues and built wide
+      when built blues                    # the silo's port ahead of its yard: the fence stood open in the south-east, and that is where they came in
+      nook: paste out/corner.fkp @0,0 ghosts
+      when built nook and have land-mine >= 200
+      paste out/guard_south.fkp @0,0 ghosts
       inner2: paste out/pickets2.fkp @0,0 ghosts
       when built yard
       inner3: paste out/pickets3.fkp @0,0 ghosts
@@ -736,11 +739,9 @@ paste out/plant.fkp @0,0 ghosts
       paste out/mods_yellow.fkp @0,0 ghosts
       paste out/mods_blue.fkp @0,0 ghosts
     ]
-    [ # mines on the two last sides, each as soon as ports reach it
+    [ # mines round the far copper as soon as its ports reach
       when built wide
       paste out/guard_copper.fkp @0,0 ghosts
-      when built yard
-      paste out/guard_south.fkp @0,0 ghosts
     ]
   )
 ]
@@ -914,10 +915,18 @@ paste out/plant.fkp @0,0 ghosts
     at +5s
     when arrived kit-spider
     at +30s
+    game --file spider.lua go 259,237
+    at +5s
+    when arrived kit-spider
+    at +30s
     game --file spider.lua go 300,180 385,195
     at +5s
     when arrived kit-spider
     at +1m
+    game --file spider.lua go 412,266
+    at +5s
+    when arrived kit-spider
+    at +30s
     game --file spider.lua go 330,240 290,320 312,343
     at +5s
     when arrived kit-spider
@@ -950,11 +959,15 @@ paste out/plant.fkp @0,0 ghosts
     at +5s
     when arrived kit-spider
     at +1m
-    game --file spider.lua go -130,-60 -114,-148
+    game --file spider.lua go -130,-60 -114,-158
     at +5s
     when arrived kit-spider
     at +30s
     game --file spider.lua go -11,-141
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go 40,-185
     at +5s
     when arrived kit-spider
     at +30s

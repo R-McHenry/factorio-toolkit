@@ -1,6 +1,6 @@
 """The fence of mines round the standing base, and the west's roboports. A file a side, so that each goes up as soon as ports reach it:
 guard_west (the first ports of the mall), guard_north (the far iron's), guard_east (the oil's and the robots'), guard_inner (the ribs' west and south, from their own ports), guard_copper (the far
-copper's), guard_south (the silo's), and guard, what is left, round the uranium and the reactors."""
+copper's), guard_south (the south-east corner's, `corner.fk`), and guard, what is left, round the uranium and the reactors."""
 from base import *
 from make_lantern import ent
 PORTS = [(40, 108), (5, 95), (-40, 95), (-36, 52), (-60, 5), (47, 28)]
