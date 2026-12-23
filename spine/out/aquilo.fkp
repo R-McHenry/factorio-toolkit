@@ -5,8 +5,8 @@ inst cool2 module origin 18,-11 rot 3 box -2,-2,2,2
 inst cool2/m literal origin 18,-11 rot 3
 inst fuel module origin -24,-21 rot 0 box -1,-1,1,1
 inst fuel/m literal origin -24,-21 rot 0
-inst grind module origin 16,3 rot 0 box -1,-2,0,1
-inst grind/m literal origin 16,3 rot 0
+inst grind module origin 15,2 rot 2 box -1,-2,0,1
+inst grind/m literal origin 15,2 rot 2
 inst gun module origin -1,-20 rot 1 box -2,-2,2,2
 inst gun/m literal origin -1,-20 rot 1
 inst hands literal origin 0,0 rot 0
@@ -73,42 +73,43 @@ net cold
 net crude
 net fluor
 net hot
+net rest
 net sol
 net steam0
 net steam1
 net water
 cover power
 cover stands
-w 0 copper +power/p0 +power/p18
+w 0 copper +power/p0 +power/p20
 w 0 copper +power/p1 +power/p12
-w 0 copper +power/p1 +power/p13
-w 0 copper +power/p2 +power/p19
-w 0 copper +power/p3 +power/p14
-w 0 copper +power/p3 +power/p24
-w 0 copper +power/p3 +power/p30
-w 0 copper +power/p4 +power/p11
-w 0 copper +power/p5 +power/p14
-w 0 copper +power/p5 +power/p21
-w 0 copper +power/p6 +power/p17
-w 0 copper +power/p6 +power/p19
-w 0 copper +power/p6 +power/p29
-w 0 copper +power/p7 +power/p26
-w 0 copper +power/p8 +power/p28
-w 0 copper +power/p8 +power/p29
-w 0 copper +power/p9 +power/p25
+w 0 copper +power/p1 +power/p15
+w 0 copper +power/p2 +power/p20
+w 0 copper +power/p3 +power/p27
+w 0 copper +power/p4 +power/p16
+w 0 copper +power/p4 +power/p24
+w 0 copper +power/p4 +power/p30
+w 0 copper +power/p5 +power/p13
+w 0 copper +power/p6 +power/p16
+w 0 copper +power/p6 +power/p22
+w 0 copper +power/p7 +power/p14
+w 0 copper +power/p7 +power/p19
+w 0 copper +power/p7 +power/p29
+w 0 copper +power/p8 +power/p26
 w 0 copper +power/p9 +power/p28
-w 0 copper +power/p10 +power/p11
-w 0 copper +power/p10 +power/p16
-w 0 copper +power/p10 +power/p17
-w 0 copper +power/p12 +power/p16
-w 0 copper +power/p13 +power/p22
-w 0 copper +power/p15 +power/p27
-w 0 copper +power/p17 +power/p18
-w 0 copper +power/p19 +power/p27
-w 0 copper +power/p20 +power/p28
-w 0 copper +power/p21 +power/p26
-w 0 copper +power/p22 +power/p30
-w 0 copper +power/p23 +power/p27
+w 0 copper +power/p9 +power/p29
+w 0 copper +power/p10 +power/p25
+w 0 copper +power/p10 +power/p28
+w 0 copper +power/p11 +power/p13
+w 0 copper +power/p11 +power/p18
+w 0 copper +power/p11 +power/p19
+w 0 copper +power/p12 +power/p18
+w 0 copper +power/p14 +power/p27
+w 0 copper +power/p15 +power/p23
+w 0 copper +power/p17 +power/p27
+w 0 copper +power/p19 +power/p20
+w 0 copper +power/p21 +power/p28
+w 0 copper +power/p22 +power/p26
+w 0 copper +power/p23 +power/p30
 w heat0 red hot0/m/m spark0/l/h
 w heat1 red hot1/m/m spark1/l/h
 w heat2 red hearth/m/m spark2/l/h
@@ -116,27 +117,27 @@ w heat2 red spark2/l/h spark3/l/h
 e +power/p0 medium-electric-pole -11,4 power=0
 e +power/p1 medium-electric-pole -4,-19 power=0
 e +power/p2 medium-electric-pole 1,7 power=0
-e +power/p3 medium-electric-pole -24,-23 power=0
-e +power/p4 medium-electric-pole -19,0 power=0
-e +power/p5 medium-electric-pole -25,-9 power=0
-e +power/p6 medium-electric-pole 0,-4 power=0
-e +power/p7 medium-electric-pole -30,0 power=0
-e +power/p8 medium-electric-pole 13,-10 power=0
-e +power/p9 medium-electric-pole 19,-20 power=0
-e +power/p10 medium-electric-pole -8,-4 power=0
-e +power/p11 medium-electric-pole -15,-7 power=0
+e +power/p3 medium-electric-pole 14,1 power=0
+e +power/p4 medium-electric-pole -24,-23 power=0
+e +power/p5 medium-electric-pole -19,0 power=0
+e +power/p6 medium-electric-pole -25,-9 power=0
+e +power/p7 medium-electric-pole 0,-4 power=0
+e +power/p8 medium-electric-pole -30,0 power=0
+e +power/p9 medium-electric-pole 13,-10 power=0
+e +power/p10 medium-electric-pole 19,-20 power=0
+e +power/p11 medium-electric-pole -8,-4 power=0
 e +power/p12 medium-electric-pole -8,-15 power=0
-e +power/p13 medium-electric-pole -8,-26 power=0
-e +power/p14 medium-electric-pole -25,-18 power=0
-e +power/p15 medium-electric-pole 11,10 power=0
-e +power/p16 medium-electric-pole -5,-11 power=0
-e +power/p17 medium-electric-pole -2,-2 power=0
-e +power/p18 medium-electric-pole -7,4 power=0
-e +power/p19 medium-electric-pole 3,-1 power=0
-e +power/p20 medium-electric-pole 5,-20 power=0
-e +power/p21 medium-electric-pole -26,-9 power=0
-e +power/p22 medium-electric-pole -12,-26 power=0
-e +power/p23 medium-electric-pole 14,1 power=0
+e +power/p13 medium-electric-pole -15,-7 power=0
+e +power/p14 medium-electric-pole 7,0 power=0
+e +power/p15 medium-electric-pole -8,-26 power=0
+e +power/p16 medium-electric-pole -25,-18 power=0
+e +power/p17 medium-electric-pole 11,10 power=0
+e +power/p18 medium-electric-pole -5,-11 power=0
+e +power/p19 medium-electric-pole -2,-2 power=0
+e +power/p20 medium-electric-pole -7,4 power=0
+e +power/p21 medium-electric-pole 5,-20 power=0
+e +power/p22 medium-electric-pole -26,-9 power=0
+e +power/p23 medium-electric-pole -12,-26 power=0
 e +power/p24 medium-electric-pole -30,-23 power=0
 e +power/p25 medium-electric-pole 19,-26 power=0
 e +power/p26 medium-electric-pole -34,-8 power=0
@@ -145,7 +146,7 @@ e +power/p28 medium-electric-pole 11,-17 power=0
 e +power/p29 medium-electric-pole 4,-10 power=0
 e +power/p30 medium-electric-pole -20,-29 power=0
 e fuel/m/m chemical-plant -24,-21 recipe=solid-fuel-from-ammonia
-e grind/m/m recycler 16,3
+e grind/m/m recycler 15,2 S
 e hands/1 transport-belt -29,-11 E
 e hands/2 underground-belt -28,-11 E type=input
 e hands/5 underground-belt -25,-11 E type=output
@@ -182,10 +183,8 @@ e hands/43 transport-belt 2,0 E
 e hands/44 transport-belt 3,0 E
 e hands/45 transport-belt 4,0 E
 e hands/46 transport-belt 5,0 E
-e hands/47 transport-belt 6,0 E
-e hands/48 transport-belt 7,0 E
-e hands/49 transport-belt 8,0 E
-e hands/50 transport-belt 9,0 E
+e hands/47 underground-belt 6,0 E type=input
+e hands/50 underground-belt 9,0 E type=output
 e hands/51 transport-belt 10,0 E
 e hands/52 transport-belt 11,0 E
 e hands/53 transport-belt 12,0 E
@@ -197,84 +196,88 @@ e hands/58 transport-belt 17,0 E
 e hands/59 transport-belt 18,0 S
 e hands/60 transport-belt 18,1 S
 e hands/61 transport-belt 18,2 S
-e hands/62 transport-belt 18,3 S
-e hands/63 fast-inserter -29,-12
-e hands/64 fast-inserter -24,-12 S
-e hands/65 fast-inserter -22,-22 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":">","constant":60}'
-e hands/66 fast-inserter -22,-20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":">","constant":60}'
-e hands/67 inserter -26,-21 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":"<","constant":200}'
-e hands/68 passive-provider-chest -27,-21
-e hands/69 requester-chest -23,-24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-e hands/70 requester-chest -23,-18 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-e hands/71 heat-pipe -22,-21
-e hands/72 heat-pipe -21,-21
-e hands/73 heat-pipe -20,-21
-e hands/74 heat-pipe -18,-23
-e hands/75 heat-pipe -18,-19
-e hands/76 requester-chest -18,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-e hands/77 requester-chest -16,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-e hands/78 inserter -30,-26 W
-e hands/79 requester-chest -31,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"ice","quality":"normal"}],"index":1}]}'
-e hands/80 inserter -26,-26 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"ice-platform"},"comparator":"<","constant":160}'
-e hands/81 passive-provider-chest -25,-26
-e hands/82 inserter -9,5 S
-e hands/83 inserter -2,5 S
-e hands/84 inserter -9,1 S
-e hands/85 inserter -2,1 S
-e hands/86 inserter -11,7 W
-e hands/87 requester-chest -12,7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"holmium-plate","quality":"normal"}],"index":1}]}'
-e hands/88 inserter -4,7 W
-e hands/89 requester-chest -5,7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"holmium-plate","quality":"normal"}],"index":1}]}'
-e hands/90 long-handed-inserter 1,8 W
-e hands/91 inserter 4,10 S
-e hands/92 requester-chest 4,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
-e hands/93 inserter -6,-1 S
-e hands/94 inserter 2,-1 S
-e hands/95 inserter 10,-1 S
-e hands/96 inserter 11,1
-e hands/97 inserter -5,-7 S
-e hands/98 inserter 3,-7 S
-e hands/99 inserter 11,-7 S
-e hands/100 inserter 12,7
-e hands/101 passive-provider-chest -5,-8
-e hands/102 passive-provider-chest 3,-8
-e hands/103 passive-provider-chest 11,-8
-e hands/104 passive-provider-chest 12,8
-e hands/105 fast-inserter -23,-10 filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
-e hands/106 passive-provider-chest -23,-9
-e hands/107 fast-inserter 17,3 E filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
-e hands/108 inserter 4,1 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lithium-plate"},"comparator":"<","constant":300}'
-e hands/109 passive-provider-chest 4,2
-e hands/110 assembling-machine-2 -14,2 recipe=cryogenic-plant
-e hands/111 inserter -14,4 S
-e hands/112 inserter -16,2 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"cryogenic-plant"},"comparator":"<","constant":4}'
-e hands/113 passive-provider-chest -17,2
-e hands/114 requester-chest -14,5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"superconductor","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"lithium-plate","quality":"normal"},{"comparator":"=","count":80,"index":4,"name":"refined-concrete","quality":"normal"}],"index":1}]}'
-e hands/115 inserter -8,-16 W
-e hands/116 requester-chest -9,-16 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"superconductor","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"carbon-fiber","quality":"normal"},{"comparator":"=","count":40,"index":5,"name":"lithium-plate","quality":"normal"}],"index":1}]}'
-e hands/117 inserter -3,-14 W
-e hands/118 passive-provider-chest -2,-14
-e hands/119 inserter -4,-20 W
-e hands/120 requester-chest -5,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"tungsten-plate","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"superconductor","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"carbon-fiber","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"quantum-processor","quality":"normal"}],"index":1}]}'
-e hands/121 inserter -1,-17
-e hands/122 passive-provider-chest -1,-16
-e hands/130 roboport -3,-27
-e hands/131 roboport 10,15
-e hands/132 storage-chest 13,10
-e hands/133 storage-chest 13,11
-e hands/134 storage-chest 13,12
-e hands/135 storage-chest 13,13
-e hands/144 solar-panel -29,-7
-e hands/145 solar-panel -26,-7
-e hands/146 solar-panel -29,-4
-e hands/147 solar-panel -26,-4
-e hands/148 solar-panel -23,-4
-e hands/149 solar-panel -17,-4
-e hands/150 solar-panel -14,-4
-e hands/151 solar-panel -29,4
-e hands/152 solar-panel -26,4
-e hands/153 solar-panel -23,4
-e hands/154 solar-panel -20,4
+e hands/62 fast-inserter -29,-12
+e hands/63 fast-inserter -24,-12 S
+e hands/64 fast-inserter -22,-22 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":">","constant":60}'
+e hands/65 fast-inserter -22,-20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":">","constant":60}'
+e hands/66 inserter -26,-21 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":"<","constant":200}'
+e hands/67 passive-provider-chest -27,-21
+e hands/68 requester-chest -23,-24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e hands/69 requester-chest -23,-18 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e hands/70 heat-pipe -22,-21
+e hands/71 heat-pipe -21,-21
+e hands/72 heat-pipe -20,-21
+e hands/73 heat-pipe -18,-23
+e hands/74 heat-pipe -18,-19
+e hands/75 requester-chest -18,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e hands/76 requester-chest -16,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e hands/77 inserter -30,-26 W
+e hands/78 requester-chest -31,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"ice","quality":"normal"}],"index":1}]}'
+e hands/79 inserter -26,-26 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"ice-platform"},"comparator":"<","constant":160}'
+e hands/80 passive-provider-chest -25,-26
+e hands/81 inserter -9,5 S
+e hands/82 inserter -2,5 S
+e hands/83 inserter -9,1 S
+e hands/84 inserter -2,1 S
+e hands/85 inserter -11,7 W
+e hands/86 requester-chest -12,7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"holmium-plate","quality":"normal"}],"index":1}]}'
+e hands/87 inserter -4,7 W
+e hands/88 requester-chest -5,7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"holmium-plate","quality":"normal"}],"index":1}]}'
+e hands/89 long-handed-inserter 1,8 W
+e hands/90 inserter 4,10 S
+e hands/91 requester-chest 4,11 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"solid-fuel","quality":"normal"}],"index":1}]}'
+e hands/92 inserter -6,-1 S
+e hands/93 inserter 2,-1 S
+e hands/94 inserter 10,-1 S
+e hands/95 inserter 11,1
+e hands/96 inserter -5,-7 S
+e hands/97 inserter 3,-7 S
+e hands/98 inserter 11,-7 S
+e hands/99 inserter 12,7
+e hands/100 passive-provider-chest -5,-8
+e hands/101 passive-provider-chest 3,-8
+e hands/102 passive-provider-chest 11,-8
+e hands/103 passive-provider-chest 12,8
+e hands/104 fast-inserter -23,-10 filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
+e hands/105 passive-provider-chest -23,-9
+e hands/106 fast-inserter 17,2 E filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
+e hands/107 fast-inserter 17,4 E filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
+e hands/108 transport-belt 16,5 E
+e hands/109 transport-belt 17,5 E
+e hands/110 transport-belt 18,5
+e hands/111 transport-belt 18,4
+e hands/112 inserter 4,1 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lithium-plate"},"comparator":"<","constant":300}'
+e hands/113 passive-provider-chest 4,2
+e hands/114 assembling-machine-2 -14,2 recipe=cryogenic-plant
+e hands/115 inserter -14,4 S
+e hands/116 inserter -16,2 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"cryogenic-plant"},"comparator":"<","constant":4}'
+e hands/117 passive-provider-chest -17,2
+e hands/118 requester-chest -14,5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"superconductor","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"lithium-plate","quality":"normal"},{"comparator":"=","count":80,"index":4,"name":"refined-concrete","quality":"normal"}],"index":1}]}'
+e hands/119 inserter -8,-16 W
+e hands/120 requester-chest -9,-16 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"superconductor","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"carbon-fiber","quality":"normal"},{"comparator":"=","count":40,"index":5,"name":"lithium-plate","quality":"normal"}],"index":1}]}'
+e hands/121 inserter -3,-14 W
+e hands/122 passive-provider-chest -2,-14
+e hands/123 inserter -4,-20 W
+e hands/124 requester-chest -5,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"tungsten-plate","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"superconductor","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"carbon-fiber","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"quantum-processor","quality":"normal"}],"index":1}]}'
+e hands/125 inserter -1,-17
+e hands/126 passive-provider-chest -1,-16
+e hands/134 roboport -3,-27
+e hands/135 roboport 10,15
+e hands/136 storage-chest 13,10
+e hands/137 storage-chest 13,11
+e hands/138 storage-chest 13,12
+e hands/139 storage-chest 13,13
+e hands/148 solar-panel -29,-7
+e hands/149 solar-panel -26,-7
+e hands/150 solar-panel -29,-4
+e hands/151 solar-panel -26,-4
+e hands/152 solar-panel -23,-4
+e hands/153 solar-panel -17,-4
+e hands/154 solar-panel -14,-4
+e hands/155 solar-panel -29,4
+e hands/156 solar-panel -26,4
+e hands/157 solar-panel -23,4
+e hands/158 solar-panel -20,4
 e hands/port roboport -20,-7
 e hands/port_s-6 storage-chest -23,-6
 e hands/port_s-7 storage-chest -23,-7
@@ -363,18 +366,14 @@ e hands/warm7_-10 heat-pipe 7,-10
 e hands/warm7_-11 heat-pipe 7,-11
 e hands/warm7_-22 heat-pipe 7,-22
 e hands/warm7_-28 heat-pipe 7,-28
+e hands/warm8_0 heat-pipe 8,0
 e hands/warm8_1 heat-pipe 8,1
 e hands/warm8_2 heat-pipe 8,2
 e hands/warm8_3 heat-pipe 8,3
 e hands/warm8_4 heat-pipe 8,4
 e hands/warm8_5 heat-pipe 8,5
-e hands/warm8_6 heat-pipe 8,6
-e hands/warm8_7 heat-pipe 8,7
-e hands/warm8_8 heat-pipe 8,8
-e hands/warm8_9 heat-pipe 8,9
 e hands/warm8_12 heat-pipe 8,12
 e hands/warm8_-1 heat-pipe 8,-1
-e hands/warm8_-5 heat-pipe 8,-5
 e hands/warm8_-9 heat-pipe 8,-9
 e hands/warm8_-18 heat-pipe 8,-18
 e hands/warm8_-19 heat-pipe 8,-19
@@ -383,14 +382,12 @@ e hands/warm8_-21 heat-pipe 8,-21
 e hands/warm8_-22 heat-pipe 8,-22
 e hands/warm8_-28 heat-pipe 8,-28
 e hands/warm9_1 heat-pipe 9,1
-e hands/warm9_9 heat-pipe 9,9
 e hands/warm9_12 heat-pipe 9,12
-e hands/warm9_-1 heat-pipe 9,-1
 e hands/warm9_-9 heat-pipe 9,-9
 e hands/warm9_-18 heat-pipe 9,-18
 e hands/warm9_-28 heat-pipe 9,-28
 e hands/warm10_1 heat-pipe 10,1
-e hands/warm10_8 heat-pipe 10,8
+e hands/warm10_7 heat-pipe 10,7
 e hands/warm10_9 heat-pipe 10,9
 e hands/warm10_10 heat-pipe 10,10
 e hands/warm10_11 heat-pipe 10,11
@@ -402,10 +399,12 @@ e hands/warm10_-28 heat-pipe 10,-28
 e hands/warm11_7 heat-pipe 11,7
 e hands/warm11_8 heat-pipe 11,8
 e hands/warm11_9 heat-pipe 11,9
+e hands/warm11_-1 heat-pipe 11,-1
 e hands/warm11_-9 heat-pipe 11,-9
 e hands/warm11_-18 heat-pipe 11,-18
 e hands/warm11_-28 heat-pipe 11,-28
 e hands/warm12_9 heat-pipe 12,9
+e hands/warm12_-1 heat-pipe 12,-1
 e hands/warm12_-9 heat-pipe 12,-9
 e hands/warm12_-18 heat-pipe 12,-18
 e hands/warm12_-28 heat-pipe 12,-28
@@ -420,6 +419,10 @@ e hands/warm13_-18 heat-pipe 13,-18
 e hands/warm13_-28 heat-pipe 13,-28
 e hands/warm14_7 heat-pipe 14,7
 e hands/warm14_-1 heat-pipe 14,-1
+e hands/warm14_-2 heat-pipe 14,-2
+e hands/warm14_-3 heat-pipe 14,-3
+e hands/warm14_-4 heat-pipe 14,-4
+e hands/warm14_-5 heat-pipe 14,-5
 e hands/warm14_-7 heat-pipe 14,-7
 e hands/warm14_-9 heat-pipe 14,-9
 e hands/warm14_-10 heat-pipe 14,-10
@@ -433,20 +436,20 @@ e hands/warm14_-18 heat-pipe 14,-18
 e hands/warm14_-28 heat-pipe 14,-28
 e hands/warm15_7 heat-pipe 15,7
 e hands/warm15_-1 heat-pipe 15,-1
-e hands/warm15_-11 heat-pipe 15,-11
 e hands/warm15_-15 heat-pipe 15,-15
 e hands/warm15_-18 heat-pipe 15,-18
 e hands/warm15_-28 heat-pipe 15,-28
+e hands/warm16_6 heat-pipe 16,6
 e hands/warm16_7 heat-pipe 16,7
 e hands/warm16_-1 heat-pipe 16,-1
+e hands/warm16_-4 heat-pipe 16,-4
 e hands/warm16_-14 heat-pipe 16,-14
 e hands/warm16_-15 heat-pipe 16,-15
 e hands/warm16_-16 heat-pipe 16,-16
 e hands/warm16_-17 heat-pipe 16,-17
 e hands/warm16_-18 heat-pipe 16,-18
 e hands/warm16_-28 heat-pipe 16,-28
-e hands/warm17_4 heat-pipe 17,4
-e hands/warm17_5 heat-pipe 17,5
+e hands/warm17_3 heat-pipe 17,3
 e hands/warm17_6 heat-pipe 17,6
 e hands/warm17_7 heat-pipe 17,7
 e hands/warm17_-1 heat-pipe 17,-1
@@ -460,7 +463,7 @@ e hands/warm17_-8 heat-pipe 17,-8
 e hands/warm17_-14 heat-pipe 17,-14
 e hands/warm17_-18 heat-pipe 17,-18
 e hands/warm17_-28 heat-pipe 17,-28
-e hands/warm18_4 heat-pipe 18,4
+e hands/warm18_3 heat-pipe 18,3
 e hands/warm18_6 heat-pipe 18,6
 e hands/warm18_-8 heat-pipe 18,-8
 e hands/warm18_-14 heat-pipe 18,-14
@@ -478,14 +481,16 @@ e hands/warm19_1 heat-pipe 19,1
 e hands/warm19_2 heat-pipe 19,2
 e hands/warm19_3 heat-pipe 19,3
 e hands/warm19_4 heat-pipe 19,4
+e hands/warm19_5 heat-pipe 19,5
+e hands/warm19_6 heat-pipe 19,6
 e hands/warm19_-8 heat-pipe 19,-8
 e hands/warm19_-14 heat-pipe 19,-14
 e hands/warm19_-27 heat-pipe 19,-27
 e hands/warm20_0 heat-pipe 20,0
 e hands/warm20_1 heat-pipe 20,1
 e hands/warm20_3 heat-pipe 20,3
-e hands/warm20_4 heat-pipe 20,4
-e hands/warm20_5 heat-pipe 20,5
+e hands/warm20_6 heat-pipe 20,6
+e hands/warm20_7 heat-pipe 20,7
 e hands/warm20_-1 heat-pipe 20,-1
 e hands/warm20_-2 heat-pipe 20,-2
 e hands/warm20_-3 heat-pipe 20,-3
@@ -790,8 +795,8 @@ e quant/m/m electromagnetic-plant -5,-14 recipe=quantum-processor items=[]
 e sea/m/m offshore-pump -34,-11 W
 e spark0/l/h burner-inserter -22,-18 W circuit_condition='{"comparator":"<","constant":530,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"rocket-fuel","quality":"normal"}]' use_filters=true
 e spark1/l/h burner-inserter -22,-24 W circuit_condition='{"comparator":"<","constant":530,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"rocket-fuel","quality":"normal"}]' use_filters=true
-e spark2/l/h burner-inserter -17,10 W circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","index":2,"name":"rocket-fuel","quality":"normal"}]' use_filters=true
-e spark3/l/h burner-inserter -16,11 S circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","index":2,"name":"rocket-fuel","quality":"normal"}]' use_filters=true
+e spark2/l/h burner-inserter -17,10 W circuit_condition='{"comparator":"<","constant":450,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","index":2,"name":"rocket-fuel","quality":"normal"}]' use_filters=true
+e spark3/l/h burner-inserter -16,11 S circuit_condition='{"comparator":"<","constant":450,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","index":2,"name":"rocket-fuel","quality":"normal"}]' use_filters=true
 e t1/m/m steam-turbine -13,-23 E
 e t2/m/m steam-turbine -8,-23 E
 e t3/m/m steam-turbine -13,-19 E
@@ -866,8 +871,8 @@ e ~cold/g12 pipe-to-ground 0,-10 net=cold
 e ~cold/g13 pipe-to-ground 0,-8 S net=cold
 e ~cold/g14 pipe-to-ground 0,-23 net=cold
 e ~cold/g15 pipe-to-ground 0,-13 S net=cold
-e ~cold/g16 pipe-to-ground 16,5 S net=cold
-e ~cold/g17 pipe-to-ground 16,-5 net=cold
+e ~cold/g16 pipe-to-ground 15,5 S net=cold
+e ~cold/g17 pipe-to-ground 15,-4 net=cold
 e ~cold/p0 pipe 15,-9 S net=cold
 e ~cold/p1 pipe 15,-17 S net=cold
 e ~cold/p2 pipe 14,-17 S net=cold
@@ -896,8 +901,9 @@ e ~cold/p24 pipe -1,-24 S net=cold
 e ~cold/p25 pipe 0,-24 S net=cold
 e ~cold/p26 pipe 0,-12 S net=cold
 e ~cold/p27 pipe 15,6 S net=cold
-e ~cold/p28 pipe 16,6 S net=cold
-e ~cold/p29 pipe 16,-6 S net=cold
+e ~cold/p28 pipe 15,-5 S net=cold
+e ~cold/p29 pipe 16,-5 S net=cold
+e ~cold/p30 pipe 16,-6 S net=cold
 e ~crude/g0 pipe-to-ground -23,-23 S net=crude
 e ~crude/g1 pipe-to-ground -23,-30 net=crude
 e ~crude/p0 pipe -23,-31 S net=crude
@@ -939,10 +945,10 @@ e ~hot/g16 pipe-to-ground -6,-12 E net=hot
 e ~hot/g17 pipe-to-ground -12,-12 W net=hot
 e ~hot/g18 pipe-to-ground 14,-6 W net=hot
 e ~hot/g19 pipe-to-ground 18,-6 E net=hot
-e ~hot/g20 pipe-to-ground 19,-5 net=hot
-e ~hot/g21 pipe-to-ground 19,5 S net=hot
-e ~hot/g22 pipe-to-ground 18,7 E net=hot
-e ~hot/g23 pipe-to-ground 10,7 W net=hot
+e ~hot/g20 pipe-to-ground 19,-3 net=hot
+e ~hot/g21 pipe-to-ground 19,7 S net=hot
+e ~hot/g22 pipe-to-ground 18,8 E net=hot
+e ~hot/g23 pipe-to-ground 10,8 W net=hot
 e ~hot/g24 pipe-to-ground 21,-8 net=hot
 e ~hot/g25 pipe-to-ground 21,2 S net=hot
 e ~hot/g26 pipe-to-ground 8,-17 W net=hot
@@ -951,8 +957,9 @@ e ~hot/g28 pipe-to-ground 19,-17 net=hot
 e ~hot/g29 pipe-to-ground 19,-7 S net=hot
 e ~hot/p0 pipe 9,6 S net=hot
 e ~hot/p1 pipe 9,7 S net=hot
-e ~hot/p2 pipe-to-ground 9,8 net=hot
-e ~hot/p4 pipe-to-ground 9,10 S net=hot
+e ~hot/p2 pipe 9,8 S net=hot
+e ~hot/p3 pipe 9,9 S net=hot
+e ~hot/p4 pipe 9,10 S net=hot
 e ~hot/p5 pipe 9,11 S net=hot
 e ~hot/p6 pipe 8,11 S net=hot
 e ~hot/p7 pipe 7,11 S net=hot
@@ -974,19 +981,22 @@ e ~hot/p22 pipe -13,-14 S net=hot
 e ~hot/p23 pipe -13,-15 S net=hot
 e ~hot/p24 pipe -13,-16 S net=hot
 e ~hot/p25 pipe 19,-6 S net=hot
-e ~hot/p26 pipe 19,6 S net=hot
-e ~hot/p27 pipe 19,7 S net=hot
-e ~hot/p28 pipe 21,-9 S net=hot
-e ~hot/p29 pipe 21,3 S net=hot
-e ~hot/p30 pipe 21,4 S net=hot
-e ~hot/p31 pipe 21,5 S net=hot
-e ~hot/p32 pipe 21,6 S net=hot
-e ~hot/p33 pipe 20,6 S net=hot
-e ~hot/p34 pipe 7,-16 S net=hot
-e ~hot/p35 pipe 7,-17 S net=hot
-e ~hot/p36 pipe 18,-17 S net=hot
-e ~hot/p37 pipe 18,-18 S net=hot
-e ~hot/p38 pipe 19,-18 S net=hot
+e ~hot/p26 pipe 19,-5 S net=hot
+e ~hot/p27 pipe 19,-4 S net=hot
+e ~hot/p28 pipe 19,8 S net=hot
+e ~hot/p29 pipe 21,-9 S net=hot
+e ~hot/p30 pipe 21,3 S net=hot
+e ~hot/p31 pipe 21,4 S net=hot
+e ~hot/p32 pipe 21,5 S net=hot
+e ~hot/p33 pipe 21,6 S net=hot
+e ~hot/p34 pipe 21,7 S net=hot
+e ~hot/p35 pipe 21,8 S net=hot
+e ~hot/p36 pipe 20,8 S net=hot
+e ~hot/p37 pipe 7,-16 S net=hot
+e ~hot/p38 pipe 7,-17 S net=hot
+e ~hot/p39 pipe 18,-17 S net=hot
+e ~hot/p40 pipe 18,-18 S net=hot
+e ~hot/p41 pipe 19,-18 S net=hot
 e ~sol/g0 pipe-to-ground -33,-18 net=sol
 e ~sol/g1 pipe-to-ground -33,-12 S net=sol
 e ~sol/p0 pipe -30,-16 S net=sol

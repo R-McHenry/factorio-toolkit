@@ -786,13 +786,15 @@ paste out/plant.fkp @0,0 ghosts
       at +30m                            # concrete goes on the platforms when they lie
       game --file out/aquilo_floor.lua
       game --file out/aquilo_lines_floor.lua
-      line1a: paste out/aquilo_lines.fkp @0,0 ghosts on aquilo
-      at +45m                            # the works make an ice platform every forty seconds, and the lines want 148: concrete on those that lie by now
+      paste out/aquilo_lines.fkp @0,0 ghosts on aquilo
+      at +45m                            # the works make an ice platform every forty seconds, and the lines want 148: concrete on those that lie by now,
       game --file out/aquilo_floor.lua
       game --file out/aquilo_lines_floor.lua
+      paste out/aquilo_lines.fkp @0,0 ghosts on aquilo          # and the pieces the game would not have over open sea
       at +45m
       game --file out/aquilo_floor.lua
       game --file out/aquilo_lines_floor.lua
+      line1a: paste out/aquilo_lines.fkp @0,0 ghosts on aquilo
       when built works1a and built line1a
       cells1a: paste out/aquilo_cells.fkp @0,0 ghosts on aquilo
       game --file out/cargo_aquilo.lua hub=albatross trip=0 as=lines

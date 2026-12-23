@@ -28,7 +28,7 @@ net sol: sea.out -> part.in1
 net crude: jack.out -> fuel.in2
 
 # 23 MW: two towers, an exchanger and two turbines each, and nothing else on their heat: rocket fuel from off the planet warms them the first
-# time, and again should they ever cool. What only must not freeze hangs on the hearth, a tower of its own held at a quarter of the heat:
+# time, and again should they ever cool. What only must not freeze hangs on the hearth, a tower of its own, held as hot as it takes to reach the last of seven hundred pipes:
 # on one net, six hundred cold pipes took the steam away the hour they were laid
 hot1 = Tower @(-20, -23)
 hot0 = Tower @(-20, -19)
@@ -37,8 +37,8 @@ spark0 = Spark<below=530, fuel=[{index: 1, name: rocket-fuel, quality: normal, c
 wire heat1 red: hot1.temp -> spark1.gate
 wire heat0 red: hot0.temp -> spark0.gate
 hearth = Tower @(-15, 9)
-spark2 = Spark<below=250, fuel=[{index: 1, name: solid-fuel, quality: normal, comparator: "="}, {index: 2, name: rocket-fuel, quality: normal, comparator: "="}], hand=burner-inserter> @(-17, 10, rot 3)
-spark3 = Spark<below=250, fuel=[{index: 1, name: solid-fuel, quality: normal, comparator: "="}, {index: 2, name: rocket-fuel, quality: normal, comparator: "="}], hand=burner-inserter> @(-16, 11, rot 2)
+spark2 = Spark<below=450, fuel=[{index: 1, name: solid-fuel, quality: normal, comparator: "="}, {index: 2, name: rocket-fuel, quality: normal, comparator: "="}], hand=burner-inserter> @(-17, 10, rot 3)
+spark3 = Spark<below=450, fuel=[{index: 1, name: solid-fuel, quality: normal, comparator: "="}, {index: 2, name: rocket-fuel, quality: normal, comparator: "="}], hand=burner-inserter> @(-16, 11, rot 2)
 wire heat2 red: hearth.temp -> spark2.gate, spark3.gate
 x1 = HeatExchanger @(-17, -23, rot 1)
 x0 = HeatExchanger @(-17, -19, rot 1)
@@ -67,10 +67,11 @@ module Smelt box (-1, -1) (1, 1) {
 module Grind box (-1, -2) (0, 1) {
   m = Literal<file="ents/single.ent", entity=recycler> @(0, 0)
   port ice: in ice @cells box (-1, -2) (0, 1)
+  port rest: out ice @(-1, -3, s) rate=0.5/s       # it drops a cell past its end
 }
 k1 = Smelt @(-9, 3)
 k2 = Smelt @(-2, 3)
-grind = Grind @(16, 3)
+grind = Grind @(15, 2, rot 2)             # what it gives back comes round on a belt of its own: dropped on the full one it stood still, the ice with it, and then the ammonia, the fuel and the heat
 
 # the packs, and the coolers their fluoroketone comes back to
 pk1 = Cryo<recipe=cryogenic-science-pack> @(-5, -4, rot 1)
@@ -85,5 +86,6 @@ quant = EMPlant<recipe=quantum-processor> @(-5, -14)
 gun = Cryo<recipe=railgun-turret> @(-1, -20, rot 1)
 net hot: ket.out1, quant.out1, pk1.out1, pk2.out1, pk3.out1, pk4.out1 -> cool1.in1, cool2.in1
 net cold: cool1.out1, cool2.out1 -> pk1.in1, pk2.in1, pk3.in1, pk4.in1, quant.in1, gun.in1
+net rest: grind.rest -> grind.ice
 # the second furnace drops its plates past the first pack maker, which lives off the first one
 net belt limited "plates stand on their lane until a pack maker takes one, ice runs through to the recycler": part.ice, k1.plate -> melt.feed, pk1.feed, pk2.feed, pk3.feed, pk4.feed, grind.ice

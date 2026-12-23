@@ -199,3 +199,16 @@ of three and not the others. Expected: no direction is north, as for every other
 `coal-liquefaction` takes 25 heavy oil and gives 90. A module over the refinery with `port heavy: in @m.fluid1` and `port out1: out @m.fluid3`: the router ties each refinery's outlet to its own inlet and calls the net done but for "not connected:
 r1.out1 -> r2.heavy", and with the two sides in nets of their own (`synth.fk`, through a tank) it lays the right pipes and the judge says `leak heavy r1/m/m joins ~starts/p7`, `short r1.out1 ... can carry 0/s`. In the game all four run.
 Expected: the box a port names, not the fluid's name, tells an inlet from an outlet. What I do: two nets, and a look on the bench (`lab/makers.lua coal-liquefaction`).
+
+## Floor has no form in a layout, so it is laid by hand and can be laid twice
+Aquilo wants ice platform on the sea and concrete under whatever melts ice, Gleba wants landfill; a `.fk` has no tiles, so make scripts
+write `out/*_floor.lua` that puts tile ghosts. Run twice before the robots came, it left two equal tile ghosts on a cell, and robots then
+build neither: a hundred of them sat idle for an hour and a half over 700 ghosts with the concrete in store, and `alerts` had no kind for it
+("ghosts whose item is held, within reach, with robots idle"). Expected: a layout may say what floor it stands on, `paste` puts it with the
+rest, and a finding names ghosts that nobody comes for although nothing is missing.
+What I do: the script skips a cell that has its ghost.
+
+## A paste is refused for a corner of its box that nothing in it touches
+`paste out/lasers.fkp`: "not pasted, 9 chunks under it not generated", nine chunks in the south-east corner of the box round 238 pieces; no
+piece stood within three hundred tiles of them. Expected: only the chunks under pieces count.
+What I do: the ring is two files, and the first one's box ends short of that corner.

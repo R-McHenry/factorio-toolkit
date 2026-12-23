@@ -5,8 +5,8 @@ inst cool2 module origin 18,-11 rot 3 box -2,-2,2,2
 inst cool2/m literal origin 18,-11 rot 3
 inst fuel module origin -24,-21 rot 0 box -1,-1,1,1
 inst fuel/m literal origin -24,-21 rot 0
-inst grind module origin 16,3 rot 0 box -1,-2,0,1
-inst grind/m literal origin 16,3 rot 0
+inst grind module origin 15,2 rot 2 box -1,-2,0,1
+inst grind/m literal origin 15,2 rot 2
 inst gun module origin -1,-20 rot 1 box -2,-2,2,2
 inst gun/m literal origin -1,-20 rot 1
 inst hands literal origin 0,0 rot 0
@@ -73,52 +73,53 @@ net cold
 net crude
 net fluor
 net hot
+net rest
 net sol
 net steam0
 net steam1
 net water
 cover power
 cover stands
-w 0 copper +power/p0 +power/p18
+w 0 copper +power/p0 +power/p20
 w 0 copper +power/p1 +power/p12
-w 0 copper +power/p1 +power/p13
-w 0 copper +power/p3 +power/p14
-w 0 copper +power/p3 +power/p24
-w 0 copper +power/p3 +power/p30
-w 0 copper +power/p4 +power/p11
-w 0 copper +power/p5 +power/p14
-w 0 copper +power/p5 +power/p21
-w 0 copper +power/p6 +power/p17
-w 0 copper +power/p7 +power/p26
-w 0 copper +power/p10 +power/p11
-w 0 copper +power/p10 +power/p16
-w 0 copper +power/p10 +power/p17
-w 0 copper +power/p12 +power/p16
-w 0 copper +power/p13 +power/p22
-w 0 copper +power/p17 +power/p18
-w 0 copper +power/p21 +power/p26
-w 0 copper +power/p22 +power/p30
+w 0 copper +power/p1 +power/p15
+w 0 copper +power/p4 +power/p16
+w 0 copper +power/p4 +power/p24
+w 0 copper +power/p4 +power/p30
+w 0 copper +power/p5 +power/p13
+w 0 copper +power/p6 +power/p16
+w 0 copper +power/p6 +power/p22
+w 0 copper +power/p7 +power/p19
+w 0 copper +power/p8 +power/p26
+w 0 copper +power/p11 +power/p13
+w 0 copper +power/p11 +power/p18
+w 0 copper +power/p11 +power/p19
+w 0 copper +power/p12 +power/p18
+w 0 copper +power/p15 +power/p23
+w 0 copper +power/p19 +power/p20
+w 0 copper +power/p22 +power/p26
+w 0 copper +power/p23 +power/p30
 w heat0 red hot0/m/m spark0/l/h
 w heat1 red hot1/m/m spark1/l/h
 w heat2 red hearth/m/m spark2/l/h
 w heat2 red spark2/l/h spark3/l/h
 e +power/p0 medium-electric-pole -11,4 power=0
 e +power/p1 medium-electric-pole -4,-19 power=0
-e +power/p3 medium-electric-pole -24,-23 power=0
-e +power/p4 medium-electric-pole -19,0 power=0
-e +power/p5 medium-electric-pole -25,-9 power=0
-e +power/p6 medium-electric-pole 0,-4 power=0
-e +power/p7 medium-electric-pole -30,0 power=0
-e +power/p10 medium-electric-pole -8,-4 power=0
-e +power/p11 medium-electric-pole -15,-7 power=0
+e +power/p4 medium-electric-pole -24,-23 power=0
+e +power/p5 medium-electric-pole -19,0 power=0
+e +power/p6 medium-electric-pole -25,-9 power=0
+e +power/p7 medium-electric-pole 0,-4 power=0
+e +power/p8 medium-electric-pole -30,0 power=0
+e +power/p11 medium-electric-pole -8,-4 power=0
 e +power/p12 medium-electric-pole -8,-15 power=0
-e +power/p13 medium-electric-pole -8,-26 power=0
-e +power/p14 medium-electric-pole -25,-18 power=0
-e +power/p16 medium-electric-pole -5,-11 power=0
-e +power/p17 medium-electric-pole -2,-2 power=0
-e +power/p18 medium-electric-pole -7,4 power=0
-e +power/p21 medium-electric-pole -26,-9 power=0
-e +power/p22 medium-electric-pole -12,-26 power=0
+e +power/p13 medium-electric-pole -15,-7 power=0
+e +power/p15 medium-electric-pole -8,-26 power=0
+e +power/p16 medium-electric-pole -25,-18 power=0
+e +power/p18 medium-electric-pole -5,-11 power=0
+e +power/p19 medium-electric-pole -2,-2 power=0
+e +power/p20 medium-electric-pole -7,4 power=0
+e +power/p22 medium-electric-pole -26,-9 power=0
+e +power/p23 medium-electric-pole -12,-26 power=0
 e +power/p24 medium-electric-pole -30,-23 power=0
 e +power/p26 medium-electric-pole -34,-8 power=0
 e +power/p30 medium-electric-pole -20,-29 power=0
@@ -135,38 +136,38 @@ e hands/13 transport-belt -17,-11 E
 e hands/14 transport-belt -16,-11 E
 e hands/15 underground-belt -15,-11 E type=input
 e hands/19 underground-belt -11,-11 E type=output
-e hands/63 fast-inserter -29,-12
-e hands/64 fast-inserter -24,-12 S
-e hands/65 fast-inserter -22,-22 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":">","constant":60}'
-e hands/66 fast-inserter -22,-20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":">","constant":60}'
-e hands/67 inserter -26,-21 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":"<","constant":200}'
-e hands/68 passive-provider-chest -27,-21
-e hands/69 requester-chest -23,-24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-e hands/70 requester-chest -23,-18 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-e hands/71 heat-pipe -22,-21
-e hands/72 heat-pipe -21,-21
-e hands/73 heat-pipe -20,-21
-e hands/74 heat-pipe -18,-23
-e hands/75 heat-pipe -18,-19
-e hands/76 requester-chest -18,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-e hands/77 requester-chest -16,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-e hands/78 inserter -30,-26 W
-e hands/79 requester-chest -31,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"ice","quality":"normal"}],"index":1}]}'
-e hands/80 inserter -26,-26 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"ice-platform"},"comparator":"<","constant":160}'
-e hands/81 passive-provider-chest -25,-26
-e hands/105 fast-inserter -23,-10 filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
-e hands/106 passive-provider-chest -23,-9
-e hands/144 solar-panel -29,-7
-e hands/145 solar-panel -26,-7
-e hands/146 solar-panel -29,-4
-e hands/147 solar-panel -26,-4
-e hands/148 solar-panel -23,-4
-e hands/149 solar-panel -17,-4
-e hands/150 solar-panel -14,-4
-e hands/151 solar-panel -29,4
-e hands/152 solar-panel -26,4
-e hands/153 solar-panel -23,4
-e hands/154 solar-panel -20,4
+e hands/62 fast-inserter -29,-12
+e hands/63 fast-inserter -24,-12 S
+e hands/64 fast-inserter -22,-22 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":">","constant":60}'
+e hands/65 fast-inserter -22,-20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":">","constant":60}'
+e hands/66 inserter -26,-21 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":"<","constant":200}'
+e hands/67 passive-provider-chest -27,-21
+e hands/68 requester-chest -23,-24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e hands/69 requester-chest -23,-18 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e hands/70 heat-pipe -22,-21
+e hands/71 heat-pipe -21,-21
+e hands/72 heat-pipe -20,-21
+e hands/73 heat-pipe -18,-23
+e hands/74 heat-pipe -18,-19
+e hands/75 requester-chest -18,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e hands/76 requester-chest -16,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e hands/77 inserter -30,-26 W
+e hands/78 requester-chest -31,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"ice","quality":"normal"}],"index":1}]}'
+e hands/79 inserter -26,-26 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"ice-platform"},"comparator":"<","constant":160}'
+e hands/80 passive-provider-chest -25,-26
+e hands/104 fast-inserter -23,-10 filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]' use_filters=true
+e hands/105 passive-provider-chest -23,-9
+e hands/148 solar-panel -29,-7
+e hands/149 solar-panel -26,-7
+e hands/150 solar-panel -29,-4
+e hands/151 solar-panel -26,-4
+e hands/152 solar-panel -23,-4
+e hands/153 solar-panel -17,-4
+e hands/154 solar-panel -14,-4
+e hands/155 solar-panel -29,4
+e hands/156 solar-panel -26,4
+e hands/157 solar-panel -23,4
+e hands/158 solar-panel -20,4
 e hands/port roboport -20,-7
 e hands/port_s-6 storage-chest -23,-6
 e hands/port_s-7 storage-chest -23,-7
@@ -441,8 +442,8 @@ e plat/m/m assembling-machine-2 -28,-26 S recipe=ice-platform
 e sea/m/m offshore-pump -34,-11 W
 e spark0/l/h burner-inserter -22,-18 W circuit_condition='{"comparator":"<","constant":530,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"rocket-fuel","quality":"normal"}]' use_filters=true
 e spark1/l/h burner-inserter -22,-24 W circuit_condition='{"comparator":"<","constant":530,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"rocket-fuel","quality":"normal"}]' use_filters=true
-e spark2/l/h burner-inserter -17,10 W circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","index":2,"name":"rocket-fuel","quality":"normal"}]' use_filters=true
-e spark3/l/h burner-inserter -16,11 S circuit_condition='{"comparator":"<","constant":250,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","index":2,"name":"rocket-fuel","quality":"normal"}]' use_filters=true
+e spark2/l/h burner-inserter -17,10 W circuit_condition='{"comparator":"<","constant":450,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","index":2,"name":"rocket-fuel","quality":"normal"}]' use_filters=true
+e spark3/l/h burner-inserter -16,11 S circuit_condition='{"comparator":"<","constant":450,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","index":2,"name":"rocket-fuel","quality":"normal"}]' use_filters=true
 e t1/m/m steam-turbine -13,-23 E
 e t3/m/m steam-turbine -13,-19 E
 e x0/m/m heat-exchanger -17,-19 E

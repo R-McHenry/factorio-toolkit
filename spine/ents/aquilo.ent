@@ -60,7 +60,6 @@ transport-belt 17,0 E
 transport-belt 18,0 S
 transport-belt 18,1 S
 transport-belt 18,2 S
-transport-belt 18,3 S
 fast-inserter -29,-12 N
 fast-inserter -24,-12 S
 fast-inserter -22,-22 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":">","constant":60}'
@@ -105,7 +104,12 @@ passive-provider-chest 11,-8
 passive-provider-chest 12,8
 fast-inserter -23,-10 N use_filters=true filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]'
 passive-provider-chest -23,-9
-fast-inserter 17,3 E use_filters=true filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]'
+fast-inserter 17,2 E use_filters=true filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]'
+fast-inserter 17,4 E use_filters=true filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]'
+transport-belt 16,5 E
+transport-belt 17,5 E
+transport-belt 18,5 N
+transport-belt 18,4 N
 inserter 4,1 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lithium-plate"},"comparator":"<","constant":300}'
 passive-provider-chest 4,2
 assembling-machine-2 -14,2 recipe=cryogenic-plant
@@ -269,14 +273,16 @@ heat-pipe 17,-4 N
 heat-pipe 17,-3 N
 heat-pipe 17,-2 N
 heat-pipe 17,-1 N
-heat-pipe 17,4 N
-heat-pipe 17,5 N
+heat-pipe 17,3 N
 heat-pipe 17,6 N
-heat-pipe 18,4 N
+heat-pipe 18,3 N
+heat-pipe 18,6 N
 heat-pipe 19,1 N
 heat-pipe 19,2 N
 heat-pipe 19,3 N
 heat-pipe 19,4 N
+heat-pipe 19,5 N
+heat-pipe 19,6 N
 heat-pipe 20,-8 N
 heat-pipe 20,-7 N
 heat-pipe 20,-6 N

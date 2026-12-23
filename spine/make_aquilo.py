@@ -9,7 +9,7 @@ import fk
 
 COLD = json.load(open(os.path.join(HERE, "cold.json")))     # entity -> [kW it takes to keep warm, whether ice melts under it]
 belt = [(x, -11, "E") for x in range(-29, -9)] + [(-9, y, "S") for y in range(-11, 0)] + [(x, 0, "E") for x in range(-9, 18)] \
-    + [(18, y, "S") for y in range(0, 4)]
+    + [(18, y, "S") for y in range(0, 3)]
 # The power's heat and the hearth's are two nets. POWER: the pipes between the two towers and their exchangers; APART: the cells beside those pipes and before
 # the towers' other sides, where a pipe of the hearth's would join them. ROOTS: the hearth's sides that its pipes start from
 POWER = [(-22, -21), (-21, -21), (-20, -21), (-18, -23), (-18, -19)]
@@ -34,7 +34,8 @@ works += [  # ice onto the belt and off it, fuel into stock, and what stock has 
     # ice nobody took: the belt's far end grinds it, and till that stands and is warm a chest at the near end holds 2400, or the ice stops the
     # ammonia, that the fuel, and that the heat
     "fast-inserter -23,-10 N" + pick("ice"), "passive-provider-chest -23,-9",
-    "fast-inserter 17,3 E" + pick("ice"),
+    "fast-inserter 17,2 E" + pick("ice"), "fast-inserter 17,4 E" + pick("ice"),
+    *[f"transport-belt {x},{y} {d}" for x, y, d in ((16, 5, "E"), (17, 5, "E"), (18, 5, "N"), (18, 4, "N"))],
     # lithium plates into stock, and the cryogenic plants made of them
     "inserter 4,1 N" + under("lithium-plate", 300), "passive-provider-chest 4,2",
     "assembling-machine-2 -14,2 recipe=cryogenic-plant", "inserter -14,4 S", "inserter -16,2 E" + under("cryogenic-plant", 4), "passive-provider-chest -17,2",
@@ -137,7 +138,7 @@ def level(lay):
 
 # kept free of pipes for the heat to come in by: between the pack makers, by the coolers, between the lithium and the ketone
 LANES = rect(-1, -10, -1, -1) | rect(7, -10, 7, -1) | rect(14, -16, 14, -9) | rect(6, -16, 6, -10) | rect(-8, -9, 14, -9) | rect(0, 1, 0, 12) | {(-1, 1)} | rect(-6, 1, -6, 11) \
-    | rect(7, -18, 17, -18) | rect(0, -17, 3, -17) | rect(20, -8, 20, -1) | rect(17, 4, 17, 6) | rect(19, 1, 19, 3) | rect(8, 2, 8, 9) | rect(-3, -13, -3, -10) | rect(17, -8, 17, -1) | rect(17, 4, 19, 4) | rect(-3, -8, -3, -7)
+    | rect(7, -18, 17, -18) | rect(0, -17, 3, -17) | rect(20, -8, 20, -1) | rect(17, 6, 19, 6) | rect(19, 1, 19, 3) | rect(8, 2, 8, 9) | rect(-3, -13, -3, -10) | rect(17, -8, 17, -1) | rect(19, 4, 19, 6) | rect(17, 3, 18, 3) | rect(-3, -8, -3, -7)
 works += [f"heat-pipe {x},{y} N" for x, y in sorted(LANES)]
 
 
