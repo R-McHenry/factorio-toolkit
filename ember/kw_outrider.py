@@ -59,8 +59,8 @@ def circuit(dock=False):
     return '\n'.join(lines)
 
 
-WORKSHOPS = ((-72,46,40),(-76,67,40),(-106,62,40),(-129,67,30),(-143,75,42),(-60,26,22))
-SHOP_STAMPS = ('machinefeed','linepress','linepress_out','westbelts','westtunnel',
+WORKSHOPS = ((-81,39,40),(-73,63,40),(-106,62,40),(-129,67,30),(-143,75,42),(-60,26,22))
+SHOP_STAMPS = ('rigshop','westport','machinefeed','linepress','linepress_out','westbelts','westtunnel',
                'relayworks_steel','westmill_bank','wellpipe','westmill_pit')
 
 
@@ -69,7 +69,7 @@ def orders():
     lines=[circuit(True),"""]
 # One crew visits the western shops and pit, reloads, then closes the eastern line.
 on oreShuttle repeat 20m when done shuttleDock and arrived kit-spider and stands roboport < 21 and (ghosts transport-belt >= 80 or ghosts electric-mining-drill >= 6) and (have transport-belt >= 100 or have electric-mining-drill >= 2) do [
-  game --file kw_dock.lua west
+  game --file kw_dock.lua westWorks
   at +138s
   game --file spider.lua state"""]
     for x,y,t in WORKSHOPS:
@@ -102,8 +102,12 @@ def workshop_stops(plan):
     assert 'at 94m\n  machineFeed: paste kw_machinefeed.fkp' in plan
     distances={p:min(max(abs(x-p[0]),abs(y-p[1])) for x,y,t in WORKSHOPS) for p in targets}
     assert max(distances.values())<=18, {p:n for p,n in distances.items() if n>18}
+    # At the old stops the parked spider could hide the press or furnace
+    # under a carry command. Keep six tiles of clearance at every pickup.
+    pickups=machines+[(x,69) for x in (-76,-78,-81,-83,-86,-88,-91,-93,-96,-98,-101,-103)]
+    assert min(distances[p] for p in pickups)>=6
     assert plan.count('on oreShuttle ')==1 and orders() in plan
-    assert plan.index('shuttleDock:')<plan.index('kw_dock.lua west')<plan.index('kw_dock.lua east')
+    assert plan.index('shuttleDock:')<plan.index('kw_dock.lua westWorks')<plan.index('kw_dock.lua east')
     print(len(targets),'western sites within reach. Maximum distance',max(distances.values()),'tiles per axis.')
 
 

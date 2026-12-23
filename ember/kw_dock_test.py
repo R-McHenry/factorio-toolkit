@@ -32,15 +32,15 @@ def test():
         -- Both workshop squares see the first two belts and the machine.
         site('transport-belt',-70,56)
         site('transport-belt',-70,57)
-        site('assembling-machine-1',-75,58)
+        site('assembling-machine-1',-75,54)
         for i=1,11 do site('electric-mining-drill',-157+3*i,71) end
         site('inserter',-89,9)
         site('inserter',48,-24)
         site('small-electric-pole',71,-5)
         rcon.print('loaded')
         """)
-        assert request('west')=={'transport-belt':1,'assembling-machine-1':1,'electric-mining-drill':9}
-        assert not request('west')
+        assert request('westWorks')=={'transport-belt':1,'assembling-machine-1':1,'electric-mining-drill':9}
+        assert not request('westWorks')
         assert request('east')=={'inserter':1,'small-electric-pole':1}
         assert not request('east')
         rows=json.loads(oracle._send("""

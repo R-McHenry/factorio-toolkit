@@ -159,13 +159,13 @@ from steady50_ninety
 ]
 # One crew visits the western shops and pit, reloads, then closes the eastern line.
 on oreShuttle repeat 20m when done shuttleDock and arrived kit-spider and stands roboport < 21 and (ghosts transport-belt >= 80 or ghosts electric-mining-drill >= 6) and (have transport-belt >= 100 or have electric-mining-drill >= 2) do [
-  game --file kw_dock.lua west
+  game --file kw_dock.lua westWorks
   at +138s
   game --file spider.lua state
-  game --file spider.lua go -72,46
+  game --file spider.lua go -81,39
   when arrived kit-spider
   at +40s
-  game --file spider.lua go -76,67
+  game --file spider.lua go -73,63
   when arrived kit-spider
   at +40s
   game --file spider.lua go -106,62
@@ -4281,7 +4281,7 @@ on rigBoards repeat 120s when time >= 108m and ghosts electric-mining-drill >= 4
   lineStore: paste kw_linepress_out.fkp @0,0 ghosts strict
 ]
 on lineAM2 repeat 25s when done linePress and finished @-70,46 >= 1 and have assembling-machine-2 < 8 do carry assembling-machine-2 6 out @-70,46
-on lineAM1 repeat 35s when done linePress and finished @-74,46 >= 3 and have assembling-machine-1 < 4 do carry assembling-machine-1 4 out @-74,46
+on lineAM1 repeat 35s when done linePress and finished @-74,46 >= 3 and have assembling-machine-1 < 4 do carry assembling-machine-1 4 out @-74,46 --name assembling-machine-1
 # When the big banks are being built, the western upgrade press can
 # take its steel from the port reserve. Twenty steel makes ten AM2s.
 on lineSteel repeat 120s when done linePress and ghosts assembling-machine-2 >= 18 and have assembling-machine-1 >= 5 and free steel-plate >= 40 do carry steel-plate 20 in @-70,46
@@ -4525,7 +4525,7 @@ on hiveLatePickup repeat 30s when time >= 123m and finished @-17,-18 >= 2 and ha
 ]
 [
   at 108m
-  when done westPort and research fast-inserter and have fast-inserter >= 1
+  when built westPort and research fast-inserter and have fast-inserter >= 1
   upgrade @-63,60 inserter fast-inserter
 ]
 # Use the full furnace by the copper field while the two plate pickup arms
