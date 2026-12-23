@@ -1,0 +1,44 @@
+# F1: from the kit. Three assemblers move from bench to bench; ten burner drills give the first income.
+from start
+paste out/opening_frame.fkp @0,0 ghosts
+paste out/plant.fkp @0,0 ghosts
+[ pits: paste out/coal.fkp @0,0 ghosts
+  when built pits
+  carry coal 5 in @48,47 --name burner-mining-drill
+  carry coal 5 in @51,49 --name burner-mining-drill
+]
+[ paste out/hub.fkp @0,0 ghosts
+  paste out/kiln.fkp @0,0 ghosts
+  paste out/cable.fkp @0,0 ghosts
+  paste out/circuit.fkp @0,0 ghosts
+  paste out/pit1.fkp @0,0 ghosts
+  paste out/pit2.fkp @0,0 ghosts
+  paste out/pit3.fkp @0,0 ghosts
+  paste out/pit4.fkp @0,0 ghosts
+  when made stone-furnace >= 10
+  decon 24,-4,26,-2                      # the kiln's machine goes on to gears; its hands stay for later
+  paste out/gear.fkp @0,0 ghosts
+  paste out/hub2.fkp @0,0 ghosts
+  when made electronic-circuit >= 30 and made iron-gear-wheel >= 10
+  decon 24,2,26,4                        # circuits' machine makes the lab, then red packs
+  paste out/bench.fkp @0,0 ghosts
+  when made lab >= 1
+  decon -4,20,-2,22
+  paste out/lab.fkp @0,0 ghosts
+  paste out/red.fkp @0,0 ghosts
+  research automation electric-mining-drill
+  when research automation
+  decon 27,-1,29,1                       # the cable's machine makes the next machines
+  paste out/maker.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 1
+  c1: paste out/cable.fkp @0,0 ghosts
+  when built c1
+  c2: paste out/circuit.fkp @0,0 ghosts
+  when built c2 and research electric-mining-drill
+  c3: paste out/drill.fkp @0,0 ghosts
+  when built c3
+  c4: paste out/kiln.fkp @0,0 ghosts
+  when built c4 and made electric-mining-drill >= 6
+  save f1
+]
+end 45m

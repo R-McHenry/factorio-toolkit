@@ -1,0 +1,50 @@
+# F1, the opening: what the kit alone can build. The kit's reactor; a pit of burner drills that drop ore straight into
+# furnaces; and a yard of three assemblers that move from bench to bench. All of it is scaffolding but the plant and the ports.
+import StarterPlant, OffshorePump from "power.fk"
+import Assembler, BurnerDrill, Furnace, Lab from "machines.fk"
+
+plant = StarterPlant @(-12, -14)
+pump = OffshorePump @(-33, -33, rot 0)
+net water: pump.out -> plant.water
+ports = Literal<file="ents/opening_ports.ent"> @(0, 0)
+
+module Ask<asks> box (0, 0) (0, 0) {
+  h = Literal<file="ents/ask.ent"> @(0, 0)
+  set req: request_filters = {sections: [{index: 1, filters: $asks}]}
+}
+# One bench on a side of a hub's chest at 0,0: a hand, the machine, a hand that stops at a stock, a chest.
+module Bench<recipe, limit> box (1, -1) (6, 1) {
+  h = Literal<file="ents/bench_hands.ent"> @(0, 0)
+  m = Assembler<entity=assembling-machine-1, recipe=$recipe> @(3, 0)
+  set out: connect_to_logistic_network = true
+  set out: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
+}
+# Two burner drills over two furnaces, one coal chest between: x -3..3, rows 0..5. The ore drops into the furnace.
+module PitPair<ore, plate> box (-3, 0) (3, 5) {
+  coal = Ask<asks=[{index: 1, name: coal, quality: normal, comparator: "=", count: 10}]> @(0, 1)
+  h = Literal<file="ents/pitpair.ent"> @(0, 0)
+  da = BurnerDrill<item=$ore, fuel=coal> @(-3, 0, rot 2)
+  fa = Furnace<recipe=$plate, fuel=coal> @(-2, 3)
+  db = BurnerDrill<item=$ore, fuel=coal> @(2, 0, rot 2)
+  fb = Furnace<recipe=$plate, fuel=coal> @(3, 3)
+}
+fe1 = PitPair<ore=iron-ore, plate=iron-plate> @(-24, 71)
+fe2 = PitPair<ore=iron-ore, plate=iron-plate> @(-16, 71)
+cu1 = PitPair<ore=copper-ore, plate=copper-plate> @(-46, 32)
+fe3 = PitPair<ore=iron-ore, plate=iron-plate> @(-7, 71)
+fuel = Literal<file="ents/coalpair.ent"> @(48, 47)
+
+hub = Ask<asks=[{index: 1, name: iron-plate, quality: normal, comparator: "=", count: 40}, {index: 2, name: copper-plate, quality: normal, comparator: "=", count: 20}, {index: 3, name: copper-cable, quality: normal, comparator: "=", count: 30}, {index: 4, name: stone, quality: normal, comparator: "=", count: 20}]> @(25, 0)
+kiln = Bench<recipe=stone-furnace, limit=10> @(25, 0, rot 3)
+cable = Bench<recipe=copper-cable, limit=40> @(25, 0)
+circuit = Bench<recipe=electronic-circuit, limit=30> @(25, 0, rot 1)
+gear = Bench<recipe=iron-gear-wheel, limit=30> @(25, 0, rot 2)
+
+hub2 = Ask<asks=[{index: 1, name: iron-plate, quality: normal, comparator: "=", count: 30}, {index: 2, name: copper-plate, quality: normal, comparator: "=", count: 10}, {index: 3, name: iron-gear-wheel, quality: normal, comparator: "=", count: 20}, {index: 4, name: electronic-circuit, quality: normal, comparator: "=", count: 20}, {index: 5, name: transport-belt, quality: normal, comparator: "=", count: 8}]> @(0, 21)
+bench = Bench<recipe=lab, limit=1> @(0, 21, rot 2)
+red = Bench<recipe=automation-science-pack, limit=10> @(0, 21)
+maker = Bench<recipe=assembling-machine-1, limit=4> @(0, 21, rot 1)
+drill = Bench<recipe=electric-mining-drill, limit=6> @(0, 21, rot 3)
+
+packs = Ask<asks=[{index: 1, name: automation-science-pack, quality: normal, comparator: "=", count: 6}]> @(-12, 13)
+lab = Literal<file="ents/labhand.ent"> @(-12, 13)

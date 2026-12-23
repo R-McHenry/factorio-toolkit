@@ -1,0 +1,73 @@
+"""What every make script of keystone shares.
+
+A district is one NAME.fk compiled whole, then written as a FRAME (its poles and roboports, wired to what stands) and
+any number of PARTS (everything else, by the instance names in the source). Only a frame ever carries poles, so a part
+can be pasted, taken out and pasted again without touching a wire. Files land in out/."""
+import dataclasses, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+sys.path[:0] = [p for p in (HERE, ROOT) if p not in sys.path]
+from fk.api import *
+from scripts.bill import bill_of
+OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
+CAT = Catalog.load()
+GROUND = [read_terrain(os.path.join(HERE, f"ground-{n}.txt")) for n in ("home", "east")]
+HARD = frozenset().union(*(frozenset(g.blocking()) | {(x + a, y + b) for x, y in g.cliffs for a in (0, 1) for b in (0, 1)} for g in GROUND))   # a cliff reaches a cell past what the survey says (Spine's friction.md)
+POLE = "medium-electric-pole"
+
+def rect(x0, y0, x1, y1): return {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
+def is_pole(e): return e.name.endswith("electric-pole") or e.name == "substation"
+def cells(lay): return {tuple(c) for e in lay.entities.values() for c in lay.cells(CAT, e)}
+def bill(lay): return ", ".join(f"{l.item} {l.count:g}" for l in bill_of(lay).lines)
+
+class Stands:
+    """What is there before a district: the kit's reading, or a reading of a play."""
+    def __init__(self, *readings):
+        self.readings = [read_reading(os.path.join(HERE, r)) for r in readings]
+        self.cells = set().union(*(cells(r.layout) for r in self.readings))
+
+def district(name, box, stands, parts, src=None, params=None, research="none", tier=None, keep=(), hands=("inserter", "long-handed-inserter")):
+    force(research=research)
+    d = elaborate(os.path.join(HERE, src or name + ".fk"), params)
+    say = [f for f in d.findings if not f.warning]
+    base = standing_layout(d); mine = cells(base)
+    hit = mine & (stands.cells | HARD)
+    if hit: print("  OVERLAP", sorted(hit)[:12])
+    x0, y0, x1, y1 = box
+    if mine - rect(*box): print("  OUTSIDE", sorted(mine - rect(*box))[:8])
+    off = frozenset(((rect(x0 - 12, y0 - 12, x1 + 12, y1 + 12) - rect(*box)) | stands.cells | HARD | set(keep)) - mine)
+    lay, routed = base, None
+    if d.nets:
+        t = asks(d)
+        routed = route(d, base, t, options=Options(keep_off=off, effort=Scoped(Effort(lanes=True, ground=True, inserters=hands, tier=tier or "transport-belt"))))
+        lay = routed.layout
+        j = judge(d, lay, t, routed=routed)
+        say += [f for f in j.findings if not f.warning]
+    w = place_wires(d, lay, keep_off=off, pole=POLE); say += [f for f in w.findings if not f.warning]; lay = w.layout
+    own = [k for k, e in lay.entities.items() if is_pole(e)]
+    keys = []
+    for r in stands.readings:
+        lay, ps, _ = join_standing(lay, r); keys += ps
+    c = place_poles(lay, pole=POLE, standing=keys + own, keep_off=off); say += [f for f in c.findings if not f.warning]
+    lay = merge(lay, c.layout)
+    old = {k for k in lay.entities if k in set(keys)}
+    other = {k for r in stands.readings for k in lay.entities if k.startswith("stands") or k.startswith("+stands")}
+    poles = {k for k, e in lay.entities.items() if is_pole(e)}
+    ports = {k for k, e in lay.entities.items() if e.name == "roboport" and k not in other}
+    def save(file, ks):
+        s = lay.with_entities(remove=[k for k in lay.entities if k not in ks])
+        s = dataclasses.replace(s, wires=tuple(w for w in lay.wires if w.a in ks and w.b in ks))
+        n = write_layout(s, os.path.join(OUT, file + ".fkp")).entities
+        print(f"  {file}: {n} pieces | {bill(s)}")
+    tied = {k for w in lay.wires if w.colour == "copper" for a, b in ((w.a, w.b), (w.b, w.a)) if b in poles - old for k in (a,) if k in old}
+    # a standing pole that is carried keeps every wire it has, so its neighbours come along
+    tied |= {k for w in lay.wires if w.colour == "copper" for a, b in ((w.a, w.b), (w.b, w.a)) if b in tied and a in old for k in (a,)}
+    save(name + "_frame", (poles - old) | tied | ports)
+    left = set(lay.entities) - poles - ports - other
+    for file, names in parts.items():
+        ks = {k for k in left if any(k == n or k.startswith(n + "/") for n in names)}
+        if not names: ks = set(left)
+        left -= ks; save(file, ks)
+    if left: print("  IN NO PART:", sorted(left)[:8], len(left))
+    print(f"{name}: {len(lay.entities)} pieces;", "clean" if not say else f"{len(say)} findings")
+    for f in say[:15]: print("   ", f.code, f.where, f.msg[:220])
+    return d, lay

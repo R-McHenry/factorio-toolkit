@@ -1,0 +1,7 @@
+# two burner drills on coal, each filling a chest whose hand feeds the other; robots take the rest
+d1: burner-mining-drill 0,0 S resource=coal fuel=coal
+c1: storage-chest 1,2
+h1: inserter 2,2 W
+d2: burner-mining-drill 4,3 N resource=coal fuel=coal
+c2: storage-chest 3,1
+h2: inserter 2,1 E

@@ -1,0 +1,4 @@
+# a hand faces the side it picks from
+in: fast-inserter 1,0 W
+out: inserter 5,0 W
+box: passive-provider-chest 6,0

@@ -1,0 +1,184 @@
+fkp 3 opening
+inst bench module origin 0,21 rot 2 box 1,-1,6,1
+inst bench/h literal origin 0,21 rot 2
+inst bench/m module origin -3,21 rot 2 box -1,-1,1,1
+inst bench/m/m literal origin -3,21 rot 2
+inst cable module origin 25,0 rot 0 box 1,-1,6,1
+inst cable/h literal origin 25,0 rot 0
+inst cable/m module origin 28,0 rot 0 box -1,-1,1,1
+inst cable/m/m literal origin 28,0 rot 0
+inst circuit module origin 25,0 rot 1 box 1,-1,6,1
+inst circuit/h literal origin 25,0 rot 1
+inst circuit/m module origin 25,3 rot 1 box -1,-1,1,1
+inst circuit/m/m literal origin 25,3 rot 1
+inst cu1 module origin -46,32 rot 0 box -3,0,3,5
+inst cu1/coal module origin -46,33 rot 0 box 0,0,0,0
+inst cu1/coal/h literal origin -46,33 rot 0
+inst cu1/da module origin -49,32 rot 2 box -1,-1,0,0
+inst cu1/da/m literal origin -49,32 rot 2
+inst cu1/db module origin -44,32 rot 2 box -1,-1,0,0
+inst cu1/db/m literal origin -44,32 rot 2
+inst cu1/fa module origin -48,35 rot 0 box -1,-1,0,0
+inst cu1/fa/m literal origin -48,35 rot 0
+inst cu1/fb module origin -43,35 rot 0 box -1,-1,0,0
+inst cu1/fb/m literal origin -43,35 rot 0
+inst cu1/h literal origin -46,32 rot 0
+inst drill module origin 0,21 rot 3 box 1,-1,6,1
+inst drill/h literal origin 0,21 rot 3
+inst drill/m module origin 0,18 rot 3 box -1,-1,1,1
+inst drill/m/m literal origin 0,18 rot 3
+inst fe1 module origin -24,71 rot 0 box -3,0,3,5
+inst fe1/coal module origin -24,72 rot 0 box 0,0,0,0
+inst fe1/coal/h literal origin -24,72 rot 0
+inst fe1/da module origin -27,71 rot 2 box -1,-1,0,0
+inst fe1/da/m literal origin -27,71 rot 2
+inst fe1/db module origin -22,71 rot 2 box -1,-1,0,0
+inst fe1/db/m literal origin -22,71 rot 2
+inst fe1/fa module origin -26,74 rot 0 box -1,-1,0,0
+inst fe1/fa/m literal origin -26,74 rot 0
+inst fe1/fb module origin -21,74 rot 0 box -1,-1,0,0
+inst fe1/fb/m literal origin -21,74 rot 0
+inst fe1/h literal origin -24,71 rot 0
+inst fe2 module origin -16,71 rot 0 box -3,0,3,5
+inst fe2/coal module origin -16,72 rot 0 box 0,0,0,0
+inst fe2/coal/h literal origin -16,72 rot 0
+inst fe2/da module origin -19,71 rot 2 box -1,-1,0,0
+inst fe2/da/m literal origin -19,71 rot 2
+inst fe2/db module origin -14,71 rot 2 box -1,-1,0,0
+inst fe2/db/m literal origin -14,71 rot 2
+inst fe2/fa module origin -18,74 rot 0 box -1,-1,0,0
+inst fe2/fa/m literal origin -18,74 rot 0
+inst fe2/fb module origin -13,74 rot 0 box -1,-1,0,0
+inst fe2/fb/m literal origin -13,74 rot 0
+inst fe2/h literal origin -16,71 rot 0
+inst fe3 module origin -7,71 rot 0 box -3,0,3,5
+inst fe3/coal module origin -7,72 rot 0 box 0,0,0,0
+inst fe3/coal/h literal origin -7,72 rot 0
+inst fe3/da module origin -10,71 rot 2 box -1,-1,0,0
+inst fe3/da/m literal origin -10,71 rot 2
+inst fe3/db module origin -5,71 rot 2 box -1,-1,0,0
+inst fe3/db/m literal origin -5,71 rot 2
+inst fe3/fa module origin -9,74 rot 0 box -1,-1,0,0
+inst fe3/fa/m literal origin -9,74 rot 0
+inst fe3/fb module origin -4,74 rot 0 box -1,-1,0,0
+inst fe3/fb/m literal origin -4,74 rot 0
+inst fe3/h literal origin -7,71 rot 0
+inst fuel literal origin 48,47 rot 0
+inst gear module origin 25,0 rot 2 box 1,-1,6,1
+inst gear/h literal origin 25,0 rot 2
+inst gear/m module origin 22,0 rot 2 box -1,-1,1,1
+inst gear/m/m literal origin 22,0 rot 2
+inst hub module origin 25,0 rot 0 box 0,0,0,0
+inst hub2 module origin 0,21 rot 0 box 0,0,0,0
+inst hub2/h literal origin 0,21 rot 0
+inst hub/h literal origin 25,0 rot 0
+inst kiln module origin 25,0 rot 3 box 1,-1,6,1
+inst kiln/h literal origin 25,0 rot 3
+inst kiln/m module origin 25,-3 rot 3 box -1,-1,1,1
+inst kiln/m/m literal origin 25,-3 rot 3
+inst lab literal origin -12,13 rot 0
+inst maker module origin 0,21 rot 1 box 1,-1,6,1
+inst maker/h literal origin 0,21 rot 1
+inst maker/m module origin 0,24 rot 1 box -1,-1,1,1
+inst maker/m/m literal origin 0,24 rot 1
+inst packs module origin -12,13 rot 0 box 0,0,0,0
+inst packs/h literal origin -12,13 rot 0
+inst plant module origin -12,-14 rot 0 box -4,-2,3,17
+inst plant/c literal origin -12,-14 rot 0
+inst plant/e1 module origin -10,-4 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -10,-4 rot 2
+inst plant/e2 module origin -10,1 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -10,1 rot 2
+inst plant/east module origin -10,-8 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -10,-8 rot 2
+inst plant/reactor module origin -12,-14 rot 0 box -2,-2,2,2
+inst plant/reactor/m literal origin -12,-14 rot 0
+inst plant/w1 module origin -14,-4 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -14,-4 rot 2
+inst plant/w2 module origin -14,1 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -14,1 rot 2
+inst plant/west module origin -14,-8 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -14,-8 rot 2
+inst ports literal origin 0,0 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst red module origin 0,21 rot 0 box 1,-1,6,1
+inst red/h literal origin 0,21 rot 0
+inst red/m module origin 3,21 rot 0 box -1,-1,1,1
+inst red/m/m literal origin 3,21 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+w 0 copper +power/p0 +power/p6
+w 0 copper +power/p0 +power/p27
+w 0 copper +power/p1 +power/p8
+w 0 copper +power/p1 +power/p20
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p3 +power/p5
+w 0 copper +power/p3 +power/p21
+w 0 copper +power/p4 +power/p14
+w 0 copper +power/p6 +stands/p5
+w 0 copper +power/p7 +power/p17
+w 0 copper +power/p7 +power/p18
+w 0 copper +power/p9 +power/p18
+w 0 copper +power/p9 +power/p27
+w 0 copper +power/p10 +power/p19
+w 0 copper +power/p11 +power/p16
+w 0 copper +power/p11 +power/p22
+w 0 copper +power/p12 +power/p17
+w 0 copper +power/p13 +power/p19
+w 0 copper +power/p13 +power/p23
+w 0 copper +power/p14 +power/p15
+w 0 copper +power/p15 +power/p16
+w 0 copper +power/p16 +power/p25
+w 0 copper +power/p20 +stands/p1
+w 0 copper +power/p21 +power/p22
+w 0 copper +power/p23 +power/p24
+w 0 copper +power/p24 +stands/p4
+w 0 copper +power/p25 +power/p26
+w 0 copper +power/p26 +power/p27
+w 0 copper +stands/p1 +stands/p3
+w 0 copper +stands/p1 +stands/p4
+w 0 copper +stands/p2 +stands/p3
+w 0 copper +stands/p2 +stands/p5
+w 0 copper +stands/p3 +stands/p6
+w 0 copper +stands/p4 +stands/p6
+w 0 copper +stands/p5 +stands/p6
+e +power/p0 medium-electric-pole -2,23 power=0
+e +power/p1 medium-electric-pole 23,2 power=0
+e +power/p2 medium-electric-pole -6,73 power=0
+e +power/p3 medium-electric-pole -15,73 power=0
+e +power/p4 medium-electric-pole -45,34 power=0
+e +power/p5 medium-electric-pole -23,73 power=0
+e +power/p6 medium-electric-pole 2,19 power=0
+e +power/p7 medium-electric-pole -12,1 power=0
+e +power/p8 medium-electric-pole 27,-2 power=0
+e +power/p9 medium-electric-pole -8,16 power=0
+e +power/p10 medium-electric-pole 47,46 power=0
+e +power/p11 medium-electric-pole -20,49 power=0
+e +power/p12 medium-electric-pole -12,-11 power=0
+e +power/p13 medium-electric-pole 42,32 power=0
+e +power/p14 medium-electric-pole -36,34 power=0
+e +power/p15 medium-electric-pole -27,34 power=0
+e +power/p16 medium-electric-pole -24,41 power=0
+e +power/p17 medium-electric-pole -16,-7 power=0
+e +power/p18 medium-electric-pole -8,7 power=0
+e +power/p19 medium-electric-pole 47,37 power=0
+e +power/p20 medium-electric-pole 21,4 power=0
+e +power/p21 medium-electric-pole -12,65 power=0
+e +power/p22 medium-electric-pole -16,57 power=0
+e +power/p23 medium-electric-pole 34,28 power=0
+e +power/p24 medium-electric-pole 29,21 power=0
+e +power/p25 medium-electric-pole -16,37 power=0
+e +power/p26 medium-electric-pole -8,33 power=0
+e +power/p27 medium-electric-pole -8,24 power=0
+e +stands/p1 medium-electric-pole 21,13
+e +stands/p2 medium-electric-pole 10,14
+e +stands/p3 medium-electric-pole 14,14
+e +stands/p4 medium-electric-pole 21,17
+e +stands/p5 medium-electric-pole 10,18
+e +stands/p6 medium-electric-pole 14,18
+e ports/east roboport 47,28
+e ports/west roboport -24,54
