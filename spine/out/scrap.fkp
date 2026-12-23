@@ -88,202 +88,226 @@ net solution
 net water
 cover power
 cover stands
-w 0 copper +power/p0 +power/p12
-w 0 copper +power/p0 +power/p17
-w 0 copper +power/p0 +power/p31
-w 0 copper +power/p1 +power/p34
-w 0 copper +power/p1 +power/p35
-w 0 copper +power/p2 +power/p4
-w 0 copper +power/p2 +power/p25
-w 0 copper +power/p2 +power/p30
-w 0 copper +power/p3 +power/p25
-w 0 copper +power/p3 +power/p32
-w 0 copper +power/p4 +power/p19
-w 0 copper +power/p4 +power/p21
-w 0 copper +power/p5 +power/p20
-w 0 copper +power/p5 +power/p38
+w 0 copper +power/p0 +power/p7
+w 0 copper +power/p0 +power/p13
+w 0 copper +power/p1 +power/p31
+w 0 copper +power/p1 +power/p33
+w 0 copper +power/p2 +power/p12
+w 0 copper +power/p2 =piled/p1
+w 0 copper +power/p3 +power/p9
+w 0 copper +power/p3 +power/p30
+w 0 copper +power/p4 +power/p22
+w 0 copper +power/p4 +power/p36
+w 0 copper +power/p5 +power/p12
+w 0 copper +power/p5 +power/p19
+w 0 copper +power/p5 =piled/p1
+w 0 copper +power/p6 +power/p27
 w 0 copper +power/p6 +power/p33
-w 0 copper +power/p6 +power/p34
+w 0 copper +power/p6 +power/p35
 w 0 copper +power/p7 +power/p21
-w 0 copper +power/p8 +power/p35
-w 0 copper +power/p8 +power/p37
-w 0 copper +power/p9 +power/p19
-w 0 copper +power/p9 +power/p33
-w 0 copper +power/p10 +power/p26
-w 0 copper +power/p10 +power/p27
-w 0 copper +power/p10 +power/p29
-w 0 copper +power/p11 +power/p18
-w 0 copper +power/p11 +power/p37
-w 0 copper +power/p12 +power/p28
-w 0 copper +power/p13 +power/p21
-w 0 copper +power/p13 +power/p23
-w 0 copper +power/p14 +power/p27
-w 0 copper +power/p15 +power/p40
-w 0 copper +power/p16 +power/p40
-w 0 copper +power/p17 +power/p20
-w 0 copper +power/p20 +power/p36
-w 0 copper +power/p22 +power/p23
-w 0 copper +power/p22 +power/p29
-w 0 copper +power/p23 +power/p39
-w 0 copper +power/p24 +power/p30
-w 0 copper +power/p27 +power/p36
-w 0 copper +power/p31 +power/p41
-w 0 copper +power/p40 +power/p41
-w 0 copper +power/p41 loop/294
+w 0 copper +power/p8 +power/p20
+w 0 copper +power/p8 +power/p26
+w 0 copper +power/p8 +power/p32
+w 0 copper +power/p9 +power/p29
+w 0 copper +power/p10 +power/p24
+w 0 copper +power/p10 +power/p35
+w 0 copper +power/p11 +power/p27
+w 0 copper +power/p11 +power/p39
+w 0 copper +power/p12 +power/p29
+w 0 copper +power/p13 +power/p25
+w 0 copper +power/p14 +power/p32
+w 0 copper +power/p14 +power/p34
+w 0 copper +power/p15 +power/p23
+w 0 copper +power/p15 +power/p30
+w 0 copper +power/p15 +power/p37
+w 0 copper +power/p16 +power/p20
+w 0 copper +power/p16 =piled/p2
+w 0 copper +power/p17 +power/p27
+w 0 copper +power/p18 +power/p24
+w 0 copper +power/p19 +power/p31
+w 0 copper +power/p20 +power/p28
+w 0 copper +power/p22 +power/p34
+w 0 copper +power/p23 +power/p26
+w 0 copper +power/p25 +power/p36
+w 0 copper +power/p38 +power/p39
+w 0 copper +power/p38 loop/294
+w piled red =piled/p1 bank/l/c101
+w piled red =piled/p1 loop/de102
+w piled red =piled/p2 loop/de102
+w piled red =piled/p2 loop/dw102
+w piled red bank/l/c83 bank/l/c85
+w piled red bank/l/c85 bank/l/c87
+w piled red bank/l/c87 bank/l/c89
+w piled red bank/l/c89 bank/l/c91
+w piled red bank/l/c91 bank/l/c93
+w piled red bank/l/c93 bank/l/c95
+w piled red bank/l/c95 bank/l/c97
+w piled red bank/l/c97 bank/l/c99
+w piled red bank/l/c99 bank/l/c101
+w piled red bank/l/c101 bank/l/c103
+w piled red bank/l/c103 bank/l/c105
+w piled red bank/l/c105 bank/l/c107
+w piled red bank/l/c107 bank/l/c109
+w piled red bank/l/c109 bank/l/c111
+w piled red bank/l/c111 bank/l/c113
+w piled red bank/l/c113 bank/l/c115
+w piled red bank/l/c115 bank/l/c117
+w piled red bank/l/c117 bank/l/c119
+w piled red bank/l/c119 bank/l/c121
+w piled red bank/l/c121 bank/l/c123
+w piled red bank/l/c123 bank/l/c125
+w piled red loop/de102 loop/de107
+w piled red loop/de107 loop/de112
+w piled red loop/de112 loop/de117
+w piled red loop/de117 loop/de122
+w piled red loop/de122 loop/de127
+w piled red loop/dw102 loop/dw107
+w piled red loop/dw107 loop/dw112
+w piled red loop/dw112 loop/dw117
+w piled red loop/dw117 loop/dw122
+w piled red loop/dw122 loop/dw127
 e +power/p0 medium-electric-pole -60,-99 power=0
 e +power/p1 medium-electric-pole -26,-121 power=0
-e +power/p2 medium-electric-pole -34,-100 power=0
-e +power/p3 medium-electric-pole -34,-112 power=0
-e +power/p4 medium-electric-pole -34,-92 power=0
-e +power/p5 medium-electric-pole -68,-89 power=0
-e +power/p6 medium-electric-pole -24,-113 power=0
-e +power/p7 medium-electric-pole -27,-87 power=0
-e +power/p8 medium-electric-pole -34,-122 power=0
-e +power/p9 medium-electric-pole -26,-101 power=0
-e +power/p10 medium-electric-pole -52,-83 power=0
-e +power/p11 medium-electric-pole -40,-132 power=0
-e +power/p12 medium-electric-pole -66,-99 power=0
-e +power/p13 medium-electric-pole -37,-82 power=0
+e +power/p2 medium-electric-pole -34,-96 power=0
+e +power/p3 medium-electric-pole -32,-88 power=0
+e +power/p4 medium-electric-pole -68,-89 power=0
+e +power/p5 medium-electric-pole -24,-105 power=0
+e +power/p6 medium-electric-pole -34,-122 power=0
+e +power/p7 medium-electric-pole -53,-99 power=0
+e +power/p8 medium-electric-pole -52,-83 power=0
+e +power/p9 medium-electric-pole -27,-87 power=0
+e +power/p10 medium-electric-pole -40,-132 power=0
+e +power/p11 medium-electric-pole -42,-114 power=0
+e +power/p12 medium-electric-pole -27,-97 power=0
+e +power/p13 medium-electric-pole -66,-99 power=0
 e +power/p14 medium-electric-pole -60,-82 power=0
-e +power/p15 medium-electric-pole -45,-109 power=0
-e +power/p16 medium-electric-pole -45,-119 power=0
-e +power/p17 medium-electric-pole -55,-94 power=0
-e +power/p18 medium-electric-pole -45,-129 power=0
-e +power/p19 medium-electric-pole -27,-95 power=0
-e +power/p20 medium-electric-pole -61,-92 power=0
-e +power/p21 medium-electric-pole -32,-86 power=0
-e +power/p22 medium-electric-pole -44,-77 power=0
-e +power/p23 medium-electric-pole -36,-78 power=0
-e +power/p24 medium-electric-pole -43,-100 power=0
-e +power/p25 medium-electric-pole -34,-105 power=0
-e +power/p26 medium-electric-pole -47,-90 power=0
-e +power/p27 medium-electric-pole -59,-85 power=0
-e +power/p28 medium-electric-pole -72,-97 power=0
-e +power/p29 medium-electric-pole -51,-76 power=0
-e +power/p30 medium-electric-pole -42,-97 power=0
-e +power/p31 medium-electric-pole -54,-102 power=0
-e +power/p32 medium-electric-pole -34,-114 power=0
-e +power/p33 medium-electric-pole -24,-105 power=0
-e +power/p34 medium-electric-pole -24,-114 power=0
-e +power/p35 medium-electric-pole -27,-123 power=0
-e +power/p36 medium-electric-pole -61,-85 power=0
-e +power/p37 medium-electric-pole -34,-129 power=0
-e +power/p38 medium-electric-pole -69,-90 power=0
-e +power/p39 medium-electric-pole -34,-75 power=0
-e +power/p40 medium-electric-pole -48,-116 power=0
-e +power/p41 medium-electric-pole -54,-111 power=0
+e +power/p15 medium-electric-pole -36,-78 power=0
+e +power/p16 medium-electric-pole -43,-96 power=0
+e +power/p17 medium-electric-pole -34,-112 power=0
+e +power/p18 medium-electric-pole -45,-124 power=0
+e +power/p19 medium-electric-pole -24,-113 power=0
+e +power/p20 medium-electric-pole -47,-90 power=0
+e +power/p21 medium-electric-pole -56,-92 power=0
+e +power/p22 medium-electric-pole -64,-89 power=0
+e +power/p23 medium-electric-pole -44,-77 power=0
+e +power/p24 medium-electric-pole -45,-129 power=0
+e +power/p25 medium-electric-pole -72,-97 power=0
+e +power/p26 medium-electric-pole -51,-76 power=0
+e +power/p27 medium-electric-pole -34,-114 power=0
+e +power/p28 medium-electric-pole -42,-88 power=0
+e +power/p29 medium-electric-pole -27,-95 power=0
+e +power/p30 medium-electric-pole -32,-86 power=0
+e +power/p31 medium-electric-pole -24,-114 power=0
+e +power/p32 medium-electric-pole -54,-84 power=0
+e +power/p33 medium-electric-pole -27,-123 power=0
+e +power/p34 medium-electric-pole -61,-85 power=0
+e +power/p35 medium-electric-pole -34,-129 power=0
+e +power/p36 medium-electric-pole -69,-90 power=0
+e +power/p37 medium-electric-pole -34,-75 power=0
+e +power/p38 medium-electric-pole -54,-111 power=0
+e +power/p39 medium-electric-pole -48,-116 power=0
+e =piled/p1 medium-electric-pole -32,-104
+e =piled/p2 medium-electric-pole -45,-104
 e bank/l/1 bulk-inserter -32,-83 W
 e bank/l/2 recycler -30,-83 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/3 steel-chest -27,-84
 e bank/l/4 fast-inserter -26,-84 W
 e bank/l/5 bulk-inserter -32,-85 W
 e bank/l/6 recycler -30,-85 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/7 steel-chest -27,-86
 e bank/l/8 fast-inserter -26,-86 W
 e bank/l/9 bulk-inserter -32,-87 W
 e bank/l/10 recycler -30,-87 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/11 steel-chest -27,-88
 e bank/l/12 fast-inserter -26,-88 W
 e bank/l/13 bulk-inserter -32,-89 W
 e bank/l/14 recycler -30,-89 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/15 steel-chest -27,-90
 e bank/l/16 fast-inserter -26,-90 W
 e bank/l/17 bulk-inserter -32,-91 W
 e bank/l/18 recycler -30,-91 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/19 steel-chest -27,-92
 e bank/l/20 fast-inserter -26,-92 W
 e bank/l/21 bulk-inserter -32,-93 W
 e bank/l/22 recycler -30,-93 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/23 steel-chest -27,-94
 e bank/l/24 fast-inserter -26,-94 W
 e bank/l/25 bulk-inserter -32,-95 W
 e bank/l/26 recycler -30,-95 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/27 steel-chest -27,-96
 e bank/l/28 fast-inserter -26,-96 W
 e bank/l/29 bulk-inserter -32,-97 W
 e bank/l/30 recycler -30,-97 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/31 steel-chest -27,-98
 e bank/l/32 fast-inserter -26,-98 W
 e bank/l/33 bulk-inserter -32,-99 W
 e bank/l/34 recycler -30,-99 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/35 steel-chest -27,-100
 e bank/l/36 fast-inserter -26,-100 W
 e bank/l/37 bulk-inserter -32,-101 W
 e bank/l/38 recycler -30,-101 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/39 steel-chest -27,-102
 e bank/l/40 fast-inserter -26,-102 W
 e bank/l/41 bulk-inserter -32,-103 W
 e bank/l/42 recycler -30,-103 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/43 steel-chest -27,-104
 e bank/l/44 fast-inserter -26,-104 W
 e bank/l/45 bulk-inserter -32,-105 W
 e bank/l/46 recycler -30,-105 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/47 steel-chest -27,-106
 e bank/l/48 fast-inserter -26,-106 W
 e bank/l/49 bulk-inserter -32,-107 W
 e bank/l/50 recycler -30,-107 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/51 steel-chest -27,-108
 e bank/l/52 fast-inserter -26,-108 W
 e bank/l/53 bulk-inserter -32,-109 W
 e bank/l/54 recycler -30,-109 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/55 steel-chest -27,-110
 e bank/l/56 fast-inserter -26,-110 W
 e bank/l/57 bulk-inserter -32,-111 W
 e bank/l/58 recycler -30,-111 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/59 steel-chest -27,-112
 e bank/l/60 fast-inserter -26,-112 W
 e bank/l/61 bulk-inserter -32,-113 W
 e bank/l/62 recycler -30,-113 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/63 steel-chest -27,-114
 e bank/l/64 fast-inserter -26,-114 W
 e bank/l/65 bulk-inserter -32,-115 W
 e bank/l/66 recycler -30,-115 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/67 steel-chest -27,-116
 e bank/l/68 fast-inserter -26,-116 W
 e bank/l/69 bulk-inserter -32,-117 W
 e bank/l/70 recycler -30,-117 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/71 steel-chest -27,-118
 e bank/l/72 fast-inserter -26,-118 W
 e bank/l/73 bulk-inserter -32,-119 W
 e bank/l/74 recycler -30,-119 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/75 steel-chest -27,-120
 e bank/l/76 fast-inserter -26,-120 W
 e bank/l/77 bulk-inserter -32,-121 W
 e bank/l/78 recycler -30,-121 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/79 steel-chest -27,-122
 e bank/l/80 fast-inserter -26,-122 W
 e bank/l/81 bulk-inserter -32,-123 W
 e bank/l/82 recycler -30,-123 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/83 steel-chest -27,-124
 e bank/l/84 fast-inserter -26,-124 W
 e bank/l/85 bulk-inserter -32,-125 W
 e bank/l/86 recycler -30,-125 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e bank/l/87 steel-chest -27,-126
 e bank/l/88 fast-inserter -26,-126 W
+e bank/l/c83 steel-chest -27,-84
+e bank/l/c85 steel-chest -27,-86
+e bank/l/c87 steel-chest -27,-88
+e bank/l/c89 steel-chest -27,-90
+e bank/l/c91 steel-chest -27,-92
+e bank/l/c93 steel-chest -27,-94
+e bank/l/c95 steel-chest -27,-96
+e bank/l/c97 steel-chest -27,-98
+e bank/l/c99 steel-chest -27,-100
+e bank/l/c101 steel-chest -27,-102
+e bank/l/c103 steel-chest -27,-104
+e bank/l/c105 steel-chest -27,-106
+e bank/l/c107 steel-chest -27,-108
+e bank/l/c109 steel-chest -27,-110
+e bank/l/c111 steel-chest -27,-112
+e bank/l/c113 steel-chest -27,-114
+e bank/l/c115 steel-chest -27,-116
+e bank/l/c117 steel-chest -27,-118
+e bank/l/c119 steel-chest -27,-120
+e bank/l/c121 steel-chest -27,-122
+e bank/l/c123 steel-chest -27,-124
+e bank/l/c125 steel-chest -27,-126
 e ice/m/m chemical-plant -62,-78 S recipe=ice-melting
-e loop/1 big-mining-drill -51,-127 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
 e loop/2 recycler -47,-127 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e loop/3 big-mining-drill -37,-127 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
 e loop/4 recycler -41,-127 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e loop/5 big-mining-drill -51,-122 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
 e loop/6 recycler -47,-122 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e loop/7 big-mining-drill -37,-122 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
 e loop/8 recycler -41,-122 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e loop/9 big-mining-drill -51,-117 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
 e loop/10 recycler -47,-117 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e loop/11 big-mining-drill -37,-117 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
 e loop/12 recycler -41,-117 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e loop/13 big-mining-drill -51,-112 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
 e loop/14 recycler -47,-112 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e loop/15 big-mining-drill -37,-112 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
 e loop/16 recycler -41,-112 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e loop/17 big-mining-drill -51,-107 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
 e loop/18 recycler -47,-107 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e loop/19 big-mining-drill -37,-107 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
 e loop/20 recycler -41,-107 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e loop/21 big-mining-drill -51,-102 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
 e loop/22 recycler -47,-102 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
-e loop/23 big-mining-drill -37,-102 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
 e loop/24 recycler -41,-102 W items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
 e loop/25 fast-transport-belt -44,-130 S
 e loop/26 fast-transport-belt -44,-129 S
@@ -625,6 +649,18 @@ e loop/361 lightning-rod -72,-99
 e loop/362 lightning-rod -54,-73
 e loop/363 lightning-rod -32,-73
 e loop/364 lightning-rod -66,-114
+e loop/de102 big-mining-drill -37,-102 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-everything"},"comparator":"<","constant":2000}' circuit_enabled=true circuit_read_resources=false items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/de107 big-mining-drill -37,-107 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-everything"},"comparator":"<","constant":2000}' circuit_enabled=true circuit_read_resources=false items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/de112 big-mining-drill -37,-112 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-everything"},"comparator":"<","constant":2000}' circuit_enabled=true circuit_read_resources=false items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/de117 big-mining-drill -37,-117 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-everything"},"comparator":"<","constant":2000}' circuit_enabled=true circuit_read_resources=false items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/de122 big-mining-drill -37,-122 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-everything"},"comparator":"<","constant":2000}' circuit_enabled=true circuit_read_resources=false items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/de127 big-mining-drill -37,-127 W circuit_condition='{"first_signal":{"type":"virtual","name":"signal-everything"},"comparator":"<","constant":2000}' circuit_enabled=true circuit_read_resources=false items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/dw102 big-mining-drill -51,-102 E circuit_condition='{"first_signal":{"type":"virtual","name":"signal-everything"},"comparator":"<","constant":2000}' circuit_enabled=true circuit_read_resources=false items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/dw107 big-mining-drill -51,-107 E circuit_condition='{"first_signal":{"type":"virtual","name":"signal-everything"},"comparator":"<","constant":2000}' circuit_enabled=true circuit_read_resources=false items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/dw112 big-mining-drill -51,-112 E circuit_condition='{"first_signal":{"type":"virtual","name":"signal-everything"},"comparator":"<","constant":2000}' circuit_enabled=true circuit_read_resources=false items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/dw117 big-mining-drill -51,-117 E circuit_condition='{"first_signal":{"type":"virtual","name":"signal-everything"},"comparator":"<","constant":2000}' circuit_enabled=true circuit_read_resources=false items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/dw122 big-mining-drill -51,-122 E circuit_condition='{"first_signal":{"type":"virtual","name":"signal-everything"},"comparator":"<","constant":2000}' circuit_enabled=true circuit_read_resources=false items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
+e loop/dw127 big-mining-drill -51,-127 E circuit_condition='{"first_signal":{"type":"virtual","name":"signal-everything"},"comparator":"<","constant":2000}' circuit_enabled=true circuit_read_resources=false items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1},{"inventory":2,"stack":2}]}}]' resource=scrap
 e refined/m/m assembling-machine-2 -70,-92 W recipe=refined-concrete
 e s1/b/m/m boiler -65,-100 fuel=solid-fuel
 e s1/e1/m/m steam-engine -65,-104

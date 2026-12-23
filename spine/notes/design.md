@@ -141,7 +141,8 @@ farm tower with a net for its belt and big poles beside it; the works take the l
   The first tungsten is loose rock the spider's robots clear, 192 ore a field; two foundries come first (`vulcanus_first`: molten iron, and the maker
   of big drills), then the drills, and the other four when the ore runs by belt (`vulcanus_cast`).
 - **Fulgora** (`make_fulgora.py`): scrap island (-46,-104), yard on the spawn island. Drills drop into recyclers, everything
-  rides one loop past a bank of recyclers that eats what nobody takes; about 15 electromagnetic packs a minute. Loop and works are one design
+  rides one loop past a bank of recyclers that eats what nobody takes; about 15 electromagnetic packs a minute. A chest stands behind each recycler of the
+  bank, one wire adds the chests up, and the drills dig while no kind counts two thousand in them. Loop and works are one design
   (`fulgora.fk`: one net round the loop with every taker on it) and two pastes, `scrap` first. A 25k tank
   keeps the night's ice water for the day's boilers.
 - **Gleba** (`make_gleba.py`, `make_gleba_lines.py`): works at (-68,-291), 18 agricultural packs a minute, four fifths fresh. Both fruits grow on the soil that is there: yumako

@@ -15,10 +15,33 @@ param hand = bulk-inserter
 # the bank: a hand and a recycler every two cells, with a chest and a hand behind each to set it on the way back
 module Bank<hand> box (-32, -126) (-26, -82) {
   l = Literal<file="ents/bank_scrap.ent", hand=$hand> @(0, 0)
+  port c83_: wire c83.circuit
+  port c85_: wire c85.circuit
+  port c87_: wire c87.circuit
+  port c89_: wire c89.circuit
+  port c91_: wire c91.circuit
+  port c93_: wire c93.circuit
+  port c95_: wire c95.circuit
+  port c97_: wire c97.circuit
+  port c99_: wire c99.circuit
+  port c101_: wire c101.circuit
+  port c103_: wire c103.circuit
+  port c105_: wire c105.circuit
+  port c107_: wire c107.circuit
+  port c109_: wire c109.circuit
+  port c111_: wire c111.circuit
+  port c113_: wire c113.circuit
+  port c115_: wire c115.circuit
+  port c117_: wire c117.circuit
+  port c119_: wire c119.circuit
+  port c121_: wire c121.circuit
+  port c123_: wire c123.circuit
+  port c125_: wire c125.circuit
   port take: in processing-unit, advanced-circuit, low-density-structure, solid-fuel, steel-plate, concrete, battery, ice, stone, holmium-ore, iron-gear-wheel, copper-cable, electronic-circuit, plastic-bar, copper-plate, iron-plate, iron-ore, stone-brick @cells box (-31, -126) (-28, -82)
 }
 bank = Bank<hand=$hand> @(0, 0)
 loop = Literal<file="ents/scrap.ent", belt=$belt, split=$split, hand=$hand> @(0, 0)
+wire piled red: bank.c83_, bank.c85_, bank.c87_, bank.c89_, bank.c91_, bank.c93_, bank.c95_, bank.c97_, bank.c99_, bank.c101_, bank.c103_, bank.c105_, bank.c107_, bank.c109_, bank.c111_, bank.c113_, bank.c115_, bank.c117_, bank.c119_, bank.c121_, bank.c123_, bank.c125_ -> dw127.circuit, dw122.circuit, dw117.circuit, dw112.circuit, dw107.circuit, dw102.circuit, de127.circuit, de122.circuit, de117.circuit, de112.circuit, de107.circuit, de102.circuit      # what lies behind the bank stops the digging
 ice = ChemPlant<recipe=ice-melting> @(-62, -78, rot 2)
 refined = Wet<recipe=refined-concrete> @(-70, -92, rot 3)
 s1 = Burner<fuel=solid-fuel> @(-65, -100)

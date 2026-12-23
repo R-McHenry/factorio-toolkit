@@ -10,6 +10,9 @@ A, B = -98, -81                                        # the belt's rows, out an
 S = "scrap"
 CALM = ("efficiency-module",) * 3                      # a fifth of the power; the steam and the lightning carry that
 DRILL, RECYCLER = fit("big-mining-drill", *CALM), fit("recycler", *CALM)
+# they dig only while less than two thousand of any one kind lie behind the bank: the way back carries one lane, a piece of scrap comes to more than one
+# piece on it, and the chests would fill
+DIG = DRILL + (" circuit_read_resources=false circuit_enabled=true circuit_condition='{\"first_signal\":{\"type\":\"virtual\",\"name\":\"signal-everything\"},\"comparator\":\"<\",\"constant\":2000}'")
 
 
 def under(item, n):
@@ -23,8 +26,8 @@ def pick(item):
 
 L = []
 for y in ROWS:
-    L += [f"big-mining-drill {X - 7},{y} E resource={S}{DRILL}", f"recycler {X - 3},{y} E{RECYCLER}",
-          f"big-mining-drill {X + 7},{y} W resource={S}{DRILL}", f"recycler {X + 3},{y} W{RECYCLER}"]
+    L += [f"dw{-y}: big-mining-drill {X - 7},{y} E resource={S}{DIG}", f"recycler {X - 3},{y} E{RECYCLER}",
+          f"de{-y}: big-mining-drill {X + 7},{y} W resource={S}{DIG}", f"recycler {X + 3},{y} W{RECYCLER}"]
 top = min(ROWS) - 3
 belt = [(X, y, "S") for y in range(top, A - 1)] + [(x, A - 1, "E") for x in range(X, OUT_X - 1)] + [(OUT_X - 1, A - 1, "S")] \
     + [(x, A, "W") for x in range(OUT_X - 1, -67, -1)] + [(-67, y, "S") for y in range(A, B)] \
@@ -34,9 +37,9 @@ belt = [(X, y, "S") for y in range(top, A - 1)] + [(x, A - 1, "E") for x in rang
     + [(x, top, "W") for x in range(-41, X, -1)] + [(x, top - 1, "W") for x in range(-41, X - 1, -1)] + [(X - 1, top - 1, "S"), (X - 1, top, "E")]
 L += [f"$belt {x},{y} {d}" for x, y, d in belt] + [f"$split -40,{top - 1} W"]
 # the bank: a hand and a recycler every two cells, and a chest behind each. No hand feeds a recycler that still holds pieces, so with all of them
-# waiting for room on a full way back the loop stood for good
+# waiting for room on a full way back the loop stood for good. One wire adds the chests up and goes to the drills
 ent("bank_scrap", [w for y in range(B - 2, min(ROWS) + 1, -2) for w in (f"$hand {OUT_X + 1},{y} W", f"recycler {OUT_X + 3},{y} E{RECYCLER}",
-                                                                        f"steel-chest {OUT_X + 6},{y - 1}", f"fast-inserter {OUT_X + 7},{y - 1} W")])
+                                                                        f"c{-y}: steel-chest {OUT_X + 6},{y - 1}", f"fast-inserter {OUT_X + 7},{y - 1} W")])
 # electromagnetic plants for the works, and recyclers for the bank
 L += ["assembling-machine-2 -70,-96 recipe=iron-stick", "inserter -68,-96 E", "inserter -70,-94 N",
       "inserter -68,-92 E", "inserter -70,-90 N",
