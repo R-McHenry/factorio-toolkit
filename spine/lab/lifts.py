@@ -25,6 +25,8 @@ for p in sorted(glob.glob(os.path.join(OUT, "cargo_*.lua"))):
     text = open(p, encoding="utf8").read()
     away = set(re.findall(r'\["([\w-]+)"\] = "', text))
     for trip, body in re.findall(r'^ *\["?(\w+)"?\] = \{(.*?)\},?$', text, re.M):
+        if trip == "left":               # what comes down, not what goes up
+            continue
         for item, count in re.findall(r'\["([\w-]+)"\] = (\d+)', body):
             if item in away or item not in ITEMS:
                 continue

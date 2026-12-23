@@ -53,7 +53,7 @@ to end. A rib's `in` ports lie one cell short of the spine's last one (x 92 for 
 
 What no single compile sees, over all that the plan pastes, in seconds: `lab/clash.py` cells two files want; `lab/holes.py` cuts in standing lines that no paste right after them fills; `lab/cut.py` undergrounds that cut each other; `lab/touch.py` pipes of two files
 side by side;
-`lab/fed.py` ribs pasted before the belt that feeds them; `lab/idle.py` hands with nothing before or behind them; `lab/whole.py` poles and ports with no
+`lab/before.py` hands that stand before their machine and have no filter; `lab/fed.py` ribs pasted before the belt that feeds them; `lab/idle.py` hands with nothing before or behind them; `lab/whole.py` poles and ports with no
 power when they are pasted; `lab/reach.py` ground no port covers; `lab/nets.py` net belts against placed ones.
 
 ## Ribs: slots of 24 rows. W x 45..92, E from x 141.

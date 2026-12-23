@@ -29,7 +29,7 @@
 - Replay `from start` at each milestone. A save is a test aid, never the product.
 
 # My words
-(reconciled as the run teaches; newest last)
+(the diary, newest last; what holds is drawn together in `standards.md`)
 
 - Count robots' trips before anything else. A chest ordered out goes with all it holds: 4,000 plates in a scaffold
   chest cost more trips than the 700 machines round it. So full chests stay, as the
@@ -345,3 +345,8 @@
 - I had learned on the way to Aquilo that a pad takes what it once asked for out of a hold that comes by, and cured it there. The two trips before it still had the fault. A lesson is not learned till every place
   that can have the same fault has been looked at.
 - A ship with a ghost aboard is never "loaded" anywhere but at home. What a ship is to be fitted with lands at home first; then its place is pasted.
+- A pipe has no first and last: three plastic plants and one sulfur plant on it, and the plastic had it all. The conditions I hung on the plastic plants helped by halves, for one had none. The cure is in the pipe, a pump
+  behind the tank that opens above a level, the same as for heavy and light oil, which had stood there from the first day.
+- I sowed mines in front of a colony with three big worms and called the field held. It cost a thousand builders an hour to keep, and the nests were no fewer for it. Twenty-odd of anything that dies at the same spot every few
+  minutes is a price; ask what it buys.
+- The notes had grown to a hundred and fifty lines in the order I learned them, and I went on making mistakes that stood in them. What I need at a moment has to stand under that moment, and what can be looked for by a script is not a line but a check.
