@@ -154,8 +154,11 @@ farm tower with a net for its belt and big poles beside it; the works take the l
   for its eggs (a quarter of an hour), and `gleba_first` (bioflux, nutrients, a breeder), `gleba_more`, `gleba_chop`, `gleba_cells` follow each other.
   Where a line crosses wet ground its cells are listed for landfill (`out/NAME_fill.lua`); `lab/dryway.py` finds the way that wants least.
 - **Aquilo** (`make_aquilo.py`): works on the main island, 5 cryogenic packs, quantum processors and railgun turrets. Two heats that never touch: two towers heat the exchangers
-  and nothing else (1000 degrees, 23 MW), and the hearth, a third tower held at 250, keeps some 700 frost pipes warm. On one net, the cold pipes of each new stage took the steam away and the
+  and nothing else (1000 degrees, 23 MW), and the hearth, a third tower held at 450, keeps some 700 frost pipes warm (two hundred degrees are lost on the 128 pipes to the last of them, and that last one is the crude the fuel is made of). On one net, the cold pipes of each new stage took the steam away and the
   planet never came back. The hearth's chests are filled first, the power's towers burn what stock has over sixty: a tower burns whatever it gets, however hot it is. `lab/heat.lua` shows both.
+  Everything hangs on ice being got rid of, for the ammonia comes no faster: a recycler at the belt's end grinds what nobody took. It gives back a quarter on a belt of its own, and new ice waits
+  while that belt is full (`ground`, `fresh`); dropped on the full main belt it stood still, and an hour later so did the fuel, the heat and the ammonia itself. `plat` makes the ice platform
+  the two lines cross the sea on, one in forty seconds, so their floor and their pieces are said three times over an hour and a half.
   Two lines bring brine from (79..92, 2..17) and fluorine from (-50,63), each with its heat pipe and its own floor
   (`out/aquilo_lines_floor.lua`: concrete on ice, ice platform on the sea). Both are compiled together, or they cross.
   Nothing works cold, so it goes up from the west corner (`aquilo_west`: port, both heats, the parting of the ocean; the pad beside it) on rocket fuel and fifty ice, twenty minutes to its own steam, then
@@ -178,7 +181,7 @@ Inside the fence stand the pickets, gun turrets some twenty cells from every por
 the armoury on the starter's red packs' hub (`armoury.fk`). Later turrets and magazines come from two slots of the first mall that made labs and refineries before (`mall_arms`).
 
 When the lasting power stands, the ring goes up seven cells inside the mines: 83 big poles, some three lasers against each, a stand every 26 cells (`make_lasers.py`, `lasers.fkp`), all one grid.
-Lasers eat no magazines, so nothing has to be carried to them, and the spider may leave. It goes its rounds while no lightning rod stands on Nauvis; the plan sets one beside the silo (`mark0`)
+Lasers eat no magazines, so nothing has to be carried to them, and the spider may leave. It goes its rounds while no burner inserter stands on Nauvis (a mast of a kind the plan uses nowhere else); the plan sets one beside the silo (`mark0`)
 when the ship is nearly loaded.
 
 **Oil.** Three wells by the starter (`pipes.fk`) start the refineries; six of the southern field (`wells.fk`), under the slots of the robots and the blue circuits, give four times as
