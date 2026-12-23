@@ -65,7 +65,8 @@ L += [f"fast-inserter {x},{B + 1} N" for x in (-57, -33)]
 L += ["inserter -60,-96 E", "inserter -55,-96 W"]           # superconductor
 L += ["inserter -33,-76 N" + under("rocket-fuel", 100), "passive-provider-chest -33,-75",
       "inserter -49,-75 N", "passive-provider-chest -49,-74", "inserter -41,-75 N", "passive-provider-chest -41,-74",
-      "inserter -39,-85 W" + under("holmium-plate", 600), "passive-provider-chest -38,-85"]
+      "inserter -39,-85 W" + under("holmium-plate", 600), "passive-provider-chest -38,-85",
+      "long-handed-inserter -57,-92 N" + under("superconductor", 600), "passive-provider-chest -57,-90"]        # for Aquilo: its machines, its processors, its guns
 ent("fulgora", L)
 
 ent("fulgora_base", ["roboport -5,-28", "substation 5,-28", "substation 5,-20"]

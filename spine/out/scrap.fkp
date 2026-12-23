@@ -88,80 +88,84 @@ net solution
 net water
 cover power
 cover stands
+w 0 copper +power/p0 +power/p10
 w 0 copper +power/p0 +power/p16
-w 0 copper +power/p0 +power/p30
-w 0 copper +power/p0 +power/p36
-w 0 copper +power/p1 +power/p3
-w 0 copper +power/p1 +power/p16
-w 0 copper +power/p2 +power/p10
-w 0 copper +power/p2 +power/p30
-w 0 copper +power/p2 +power/p33
-w 0 copper +power/p3 +power/p7
-w 0 copper +power/p3 +power/p32
-w 0 copper +power/p4 +power/p21
-w 0 copper +power/p4 +power/p22
-w 0 copper +power/p5 +power/p25
-w 0 copper +power/p5 +power/p27
-w 0 copper +power/p6 +power/p19
-w 0 copper +power/p6 +power/p29
-w 0 copper +power/p7 +power/p12
-w 0 copper +power/p8 +power/p11
-w 0 copper +power/p8 +power/p20
-w 0 copper +power/p8 +power/p26
-w 0 copper +power/p9 +power/p24
-w 0 copper +power/p9 +power/p33
-w 0 copper +power/p10 +power/p22
-w 0 copper +power/p11 +power/p25
-w 0 copper +power/p12 +power/p23
-w 0 copper +power/p12 +power/p34
+w 0 copper +power/p0 +power/p28
+w 0 copper +power/p1 +power/p15
+w 0 copper +power/p1 +power/p30
+w 0 copper +power/p2 +power/p4
+w 0 copper +power/p2 +power/p15
+w 0 copper +power/p2 +power/p29
+w 0 copper +power/p3 +power/p11
+w 0 copper +power/p3 +power/p30
+w 0 copper +power/p3 +power/p35
+w 0 copper +power/p4 +power/p7
+w 0 copper +power/p5 +power/p21
+w 0 copper +power/p5 +power/p22
+w 0 copper +power/p6 +power/p20
+w 0 copper +power/p6 +power/p34
+w 0 copper +power/p7 +power/p32
+w 0 copper +power/p8 +power/p19
+w 0 copper +power/p8 +power/p25
+w 0 copper +power/p8 +power/p27
+w 0 copper +power/p9 +power/p18
+w 0 copper +power/p9 +power/p35
+w 0 copper +power/p10 +power/p26
+w 0 copper +power/p11 +power/p22
+w 0 copper +power/p12 +power/p25
+w 0 copper +power/p13 +power/p23
 w 0 copper +power/p13 +power/p36
-w 0 copper +power/p14 +power/p20
-w 0 copper +power/p15 +power/p35
-w 0 copper +power/p15 +power/p36
-w 0 copper +power/p17 +power/p25
-w 0 copper +power/p17 +power/p29
-w 0 copper +power/p18 +power/p24
-w 0 copper +power/p20 +power/p28
-w 0 copper +power/p20 +power/p31
-w 0 copper +power/p23 +power/p26
-w 0 copper +power/p35 loop/292
-e +power/p0 medium-electric-pole -34,-112 power=0
-e +power/p1 medium-electric-pole -34,-100 power=0
-e +power/p2 medium-electric-pole -34,-122 power=0
-e +power/p3 medium-electric-pole -32,-92 power=0
-e +power/p4 medium-electric-pole -24,-110 power=0
-e +power/p5 medium-electric-pole -68,-89 power=0
-e +power/p6 medium-electric-pole -63,-99 power=0
+w 0 copper +power/p14 +power/p37
+w 0 copper +power/p16 +power/p20
+w 0 copper +power/p17 +power/p37
+w 0 copper +power/p19 +power/p29
+w 0 copper +power/p19 +power/p31
+w 0 copper +power/p20 +power/p33
+w 0 copper +power/p23 +power/p27
+w 0 copper +power/p24 +power/p29
+w 0 copper +power/p25 +power/p33
+w 0 copper +power/p28 +power/p38
+w 0 copper +power/p37 +power/p38
+w 0 copper +power/p38 loop/292
+e +power/p0 medium-electric-pole -60,-99 power=0
+e +power/p1 medium-electric-pole -34,-112 power=0
+e +power/p2 medium-electric-pole -34,-100 power=0
+e +power/p3 medium-electric-pole -34,-122 power=0
+e +power/p4 medium-electric-pole -34,-92 power=0
+e +power/p5 medium-electric-pole -24,-110 power=0
+e +power/p6 medium-electric-pole -68,-89 power=0
 e +power/p7 medium-electric-pole -32,-86 power=0
 e +power/p8 medium-electric-pole -52,-83 power=0
 e +power/p9 medium-electric-pole -40,-132 power=0
-e +power/p10 medium-electric-pole -26,-121 power=0
-e +power/p11 medium-electric-pole -59,-82 power=0
-e +power/p12 medium-electric-pole -36,-78 power=0
-e +power/p13 medium-electric-pole -46,-105 power=0
-e +power/p14 medium-electric-pole -43,-96 power=0
-e +power/p15 medium-electric-pole -46,-114 power=0
-e +power/p16 medium-electric-pole -34,-105 power=0
-e +power/p17 medium-electric-pole -59,-91 power=0
-e +power/p18 medium-electric-pole -46,-124 power=0
-e +power/p19 medium-electric-pole -69,-99 power=0
-e +power/p20 medium-electric-pole -47,-90 power=0
+e +power/p10 medium-electric-pole -66,-99 power=0
+e +power/p11 medium-electric-pole -26,-121 power=0
+e +power/p12 medium-electric-pole -60,-82 power=0
+e +power/p13 medium-electric-pole -36,-78 power=0
+e +power/p14 medium-electric-pole -46,-109 power=0
+e +power/p15 medium-electric-pole -34,-104 power=0
+e +power/p16 medium-electric-pole -55,-94 power=0
+e +power/p17 medium-electric-pole -46,-119 power=0
+e +power/p18 medium-electric-pole -46,-129 power=0
+e +power/p19 medium-electric-pole -47,-90 power=0
+e +power/p20 medium-electric-pole -61,-92 power=0
 e +power/p21 medium-electric-pole -26,-103 power=0
 e +power/p22 medium-electric-pole -24,-114 power=0
 e +power/p23 medium-electric-pole -44,-77 power=0
-e +power/p24 medium-electric-pole -48,-129 power=0
-e +power/p25 medium-electric-pole -61,-85 power=0
-e +power/p26 medium-electric-pole -51,-76 power=0
-e +power/p27 medium-electric-pole -72,-91 power=0
-e +power/p28 medium-electric-pole -50,-94 power=0
-e +power/p29 medium-electric-pole -57,-99 power=0
+e +power/p24 medium-electric-pole -43,-100 power=0
+e +power/p25 medium-electric-pole -59,-85 power=0
+e +power/p26 medium-electric-pole -72,-97 power=0
+e +power/p27 medium-electric-pole -51,-76 power=0
+e +power/p28 medium-electric-pole -54,-102 power=0
+e +power/p29 medium-electric-pole -42,-97 power=0
 e +power/p30 medium-electric-pole -34,-114 power=0
 e +power/p31 medium-electric-pole -42,-88 power=0
 e +power/p32 medium-electric-pole -26,-91 power=0
-e +power/p33 medium-electric-pole -34,-129 power=0
-e +power/p34 medium-electric-pole -34,-75 power=0
-e +power/p35 medium-electric-pole -54,-111 power=0
-e +power/p36 medium-electric-pole -42,-113 power=0
+e +power/p33 medium-electric-pole -61,-85 power=0
+e +power/p34 medium-electric-pole -69,-90 power=0
+e +power/p35 medium-electric-pole -34,-129 power=0
+e +power/p36 medium-electric-pole -34,-75 power=0
+e +power/p37 medium-electric-pole -48,-116 power=0
+e +power/p38 medium-electric-pole -54,-111 power=0
 e bank/l/1 bulk-inserter -32,-83 W
 e bank/l/2 recycler -30,-83 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
 e bank/l/3 bulk-inserter -32,-85 W
@@ -649,10 +653,12 @@ e ~light/g0 pipe-to-ground -32,-76 E net=light
 e ~light/g1 pipe-to-ground -34,-76 W net=light
 e ~light/g2 pipe-to-ground -35,-77 S net=light
 e ~light/g3 pipe-to-ground -35,-87 net=light
-e ~light/g4 pipe-to-ground -59,-92 W net=light
-e ~light/g5 pipe-to-ground -50,-92 E net=light
-e ~light/g6 pipe-to-ground -49,-92 W net=light
-e ~light/g7 pipe-to-ground -39,-92 E net=light
+e ~light/g4 pipe-to-ground -59,-91 W net=light
+e ~light/g5 pipe-to-ground -55,-91 E net=light
+e ~light/g6 pipe-to-ground -54,-91 W net=light
+e ~light/g7 pipe-to-ground -44,-91 E net=light
+e ~light/g8 pipe-to-ground -43,-91 W net=light
+e ~light/g9 pipe-to-ground -36,-91 E net=light
 e ~light/p0 pipe -31,-78 E net=light
 e ~light/p1 pipe -31,-77 E net=light
 e ~light/p2 pipe -31,-76 E net=light
@@ -663,13 +669,10 @@ e ~light/p6 pipe -34,-87 E net=light
 e ~light/p7 pipe -60,-94 E net=light
 e ~light/p8 pipe -60,-93 E net=light
 e ~light/p9 pipe -60,-92 E net=light
-e ~light/p10 pipe -38,-92 E net=light
-e ~light/p11 pipe -38,-91 E net=light
-e ~light/p12 pipe -38,-90 E net=light
-e ~light/p13 pipe -37,-90 E net=light
-e ~light/p14 pipe -36,-90 E net=light
-e ~light/p15 pipe -35,-90 E net=light
-e ~light/p16 pipe -35,-89 E net=light
+e ~light/p10 pipe -60,-91 E net=light
+e ~light/p11 pipe -35,-91 E net=light
+e ~light/p12 pipe -35,-90 E net=light
+e ~light/p13 pipe -35,-89 E net=light
 e ~lyte/g0 pipe-to-ground -65,-93 net=lyte
 e ~lyte/g1 pipe-to-ground -65,-88 S net=lyte
 e ~lyte/g2 pipe-to-ground -64,-87 W net=lyte
@@ -699,41 +702,25 @@ e ~lyte_s/p6 pipe -55,-75 E net=lyte_s
 e ~lyte_s/p7 pipe -56,-75 E net=lyte_s
 e ~lyte_s/p8 pipe -43,-77 E net=lyte_s
 e ~lyte_s/p9 pipe -43,-76 E net=lyte_s
-e ~melt/g0 pipe-to-ground -37,-97 W net=melt
-e ~melt/g1 pipe-to-ground -35,-97 E net=melt
+e ~melt/g0 pipe-to-ground -38,-95 net=melt
+e ~melt/g1 pipe-to-ground -38,-93 S net=melt
 e ~melt/g2 pipe-to-ground -43,-97 W net=melt
 e ~melt/g3 pipe-to-ground -39,-97 E net=melt
 e ~melt/g4 pipe-to-ground -35,-82 E net=melt
 e ~melt/g5 pipe-to-ground -38,-82 W net=melt
-e ~melt/g6 pipe-to-ground -39,-82 E net=melt
-e ~melt/g7 pipe-to-ground -46,-82 W net=melt
-e ~melt/g8 pipe-to-ground -47,-83 S net=melt
-e ~melt/g9 pipe-to-ground -47,-92 net=melt
+e ~melt/g6 pipe-to-ground -39,-83 S net=melt
+e ~melt/g7 pipe-to-ground -39,-91 net=melt
 e ~melt/p0 pipe -38,-96 E net=melt
-e ~melt/p1 pipe -38,-97 E net=melt
-e ~melt/p2 pipe -34,-97 E net=melt
-e ~melt/p3 pipe -34,-96 E net=melt
-e ~melt/p4 pipe -34,-95 E net=melt
-e ~melt/p5 pipe -34,-94 E net=melt
-e ~melt/p6 pipe -34,-93 E net=melt
-e ~melt/p7 pipe -34,-92 E net=melt
-e ~melt/p8 pipe -35,-92 E net=melt
-e ~melt/p9 pipe -36,-92 E net=melt
-e ~melt/p10 pipe -36,-93 E net=melt
-e ~melt/p11 pipe -37,-93 E net=melt
-e ~melt/p12 pipe -44,-96 E net=melt
-e ~melt/p13 pipe -44,-97 E net=melt
-e ~melt/p14 pipe -34,-83 E net=melt
-e ~melt/p15 pipe -34,-82 E net=melt
-e ~melt/p16 pipe -47,-82 E net=melt
-e ~melt/p17 pipe -47,-93 E net=melt
-e ~melt/p18 pipe -46,-93 E net=melt
-e ~melt/p19 pipe -45,-93 E net=melt
-e ~melt/p20 pipe -44,-93 E net=melt
-e ~melt/p21 pipe -43,-93 E net=melt
-e ~melt/p22 pipe -43,-94 E net=melt
-e ~melt/p23 pipe -43,-95 E net=melt
-e ~melt/p24 pipe -44,-95 E net=melt
+e ~melt/p1 pipe -38,-92 E net=melt
+e ~melt/p2 pipe -37,-92 E net=melt
+e ~melt/p3 pipe -37,-93 E net=melt
+e ~melt/p4 pipe -44,-96 E net=melt
+e ~melt/p5 pipe -44,-97 E net=melt
+e ~melt/p6 pipe -38,-97 E net=melt
+e ~melt/p7 pipe -34,-83 E net=melt
+e ~melt/p8 pipe -34,-82 E net=melt
+e ~melt/p9 pipe -39,-82 E net=melt
+e ~melt/p10 pipe -39,-92 E net=melt
 e ~plate/b0 transport-belt -48,-87 net=plate
 e ~plate/b1 transport-belt -48,-88 net=plate
 e ~plate/b2 transport-belt -48,-89 net=plate
@@ -747,7 +734,7 @@ e ~plate/b9 transport-belt -64,-91 S net=plate
 e ~plate/b10 transport-belt -64,-90 E net=plate
 e ~plate/i0 long-handed-inserter -50,-93 E net=plate
 e ~plate/i1 fast-inserter -62,-92 S net=plate
-e ~plate/i2 long-handed-inserter -58,-92 S net=plate
+e ~plate/i2 long-handed-inserter -59,-92 S net=plate
 e ~plate/i3 long-handed-inserter -46,-87 E net=plate
 e ~plate/s0 splitter -48,-90 net=plate
 e ~plate/u0 underground-belt -51,-91 W net=plate ug=in
@@ -755,120 +742,95 @@ e ~plate/u1 underground-belt -56,-91 W net=plate ug=out
 e ~plate/u2 underground-belt -57,-91 W net=plate ug=in
 e ~plate/u3 underground-belt -62,-91 W net=plate ug=out
 e ~plate/u4 underground-belt -63,-90 E net=plate ug=in
-e ~plate/u5 underground-belt -58,-90 E net=plate ug=out
-e ~solution/g0 pipe-to-ground -42,-97 S net=solution
-e ~solution/g1 pipe-to-ground -42,-104 net=solution
-e ~solution/g2 pipe-to-ground -43,-105 E net=solution
-e ~solution/g3 pipe-to-ground -47,-105 W net=solution
-e ~solution/g4 pipe-to-ground -48,-104 net=solution
-e ~solution/g5 pipe-to-ground -48,-97 S net=solution
-e ~solution/g6 pipe-to-ground -41,-93 S net=solution
-e ~solution/g7 pipe-to-ground -41,-103 net=solution
-e ~solution/g8 pipe-to-ground -38,-79 E net=solution
-e ~solution/g9 pipe-to-ground -43,-79 W net=solution
-e ~solution/g10 pipe-to-ground -44,-80 S net=solution
-e ~solution/g11 pipe-to-ground -44,-90 net=solution
-e ~solution/g12 pipe-to-ground -53,-79 W net=solution
-e ~solution/g13 pipe-to-ground -45,-79 E net=solution
-e ~solution/g14 pipe-to-ground -60,-83 net=solution
-e ~solution/g15 pipe-to-ground -60,-76 S net=solution
-e ~solution/g16 pipe-to-ground -58,-75 W net=solution
-e ~solution/g17 pipe-to-ground -48,-75 E net=solution
+e ~plate/u5 underground-belt -59,-90 E net=plate ug=out
+e ~solution/g0 pipe-to-ground -47,-93 S net=solution
+e ~solution/g1 pipe-to-ground -47,-99 net=solution
+e ~solution/g2 pipe-to-ground -48,-99 net=solution
+e ~solution/g3 pipe-to-ground -48,-97 S net=solution
+e ~solution/g4 pipe-to-ground -38,-79 E net=solution
+e ~solution/g5 pipe-to-ground -45,-79 W net=solution
+e ~solution/g6 pipe-to-ground -46,-80 S net=solution
+e ~solution/g7 pipe-to-ground -46,-90 net=solution
+e ~solution/g8 pipe-to-ground -53,-80 W net=solution
+e ~solution/g9 pipe-to-ground -45,-80 E net=solution
+e ~solution/g10 pipe-to-ground -58,-82 W net=solution
+e ~solution/g11 pipe-to-ground -48,-82 E net=solution
+e ~solution/g12 pipe-to-ground -47,-83 S net=solution
+e ~solution/g13 pipe-to-ground -47,-91 net=solution
 e ~solution/p0 pipe -42,-96 E net=solution
-e ~solution/p1 pipe -42,-105 E net=solution
-e ~solution/p2 pipe -48,-105 E net=solution
-e ~solution/p3 pipe -48,-96 E net=solution
-e ~solution/p4 pipe -41,-88 E net=solution
-e ~solution/p5 pipe -41,-89 E net=solution
-e ~solution/p6 pipe -41,-90 E net=solution
-e ~solution/p7 pipe -41,-91 E net=solution
-e ~solution/p8 pipe -41,-92 E net=solution
-e ~solution/p9 pipe -41,-104 E net=solution
-e ~solution/p10 pipe -41,-105 E net=solution
-e ~solution/p11 pipe -38,-78 E net=solution
-e ~solution/p12 pipe -37,-78 E net=solution
-e ~solution/p13 pipe -37,-79 E net=solution
-e ~solution/p14 pipe -44,-79 E net=solution
-e ~solution/p15 pipe -44,-91 E net=solution
-e ~solution/p16 pipe -43,-91 E net=solution
-e ~solution/p17 pipe -42,-91 E net=solution
-e ~solution/p18 pipe -46,-78 E net=solution
-e ~solution/p19 pipe -45,-78 E net=solution
-e ~solution/p20 pipe -44,-78 E net=solution
-e ~solution/p21 pipe -54,-78 E net=solution
-e ~solution/p22 pipe -54,-79 E net=solution
-e ~solution/p23 pipe -59,-84 E net=solution
-e ~solution/p24 pipe -60,-84 E net=solution
-e ~solution/p25 pipe -60,-75 E net=solution
-e ~solution/p26 pipe -59,-75 E net=solution
-e ~solution/p27 pipe -47,-75 E net=solution
-e ~solution/p28 pipe -46,-75 E net=solution
-e ~solution/p29 pipe -46,-76 E net=solution
-e ~solution/p30 pipe -46,-77 E net=solution
-e ~water/g0 pipe-to-ground -70,-99 W net=water
-e ~water/g1 pipe-to-ground -61,-99 E net=water
-e ~water/g2 pipe-to-ground -60,-99 W net=water
-e ~water/g3 pipe-to-ground -50,-99 E net=water
-e ~water/g4 pipe-to-ground -47,-100 S net=water
-e ~water/g5 pipe-to-ground -47,-109 net=water
-e ~water/g6 pipe-to-ground -47,-110 S net=water
-e ~water/g7 pipe-to-ground -47,-119 net=water
-e ~water/g8 pipe-to-ground -47,-120 S net=water
-e ~water/g9 pipe-to-ground -47,-129 net=water
-e ~water/g10 pipe-to-ground -45,-129 W net=water
-e ~water/g11 pipe-to-ground -42,-129 E net=water
-e ~water/g12 pipe-to-ground -40,-128 W net=water
-e ~water/g13 pipe-to-ground -34,-128 E net=water
-e ~water/g14 pipe-to-ground -33,-128 W net=water
-e ~water/g15 pipe-to-ground -26,-128 E net=water
-e ~water/g16 pipe-to-ground -25,-127 net=water
-e ~water/g17 pipe-to-ground -25,-117 S net=water
-e ~water/g18 pipe-to-ground -25,-116 net=water
-e ~water/g19 pipe-to-ground -25,-106 S net=water
-e ~water/g20 pipe-to-ground -25,-105 net=water
-e ~water/g21 pipe-to-ground -25,-95 S net=water
-e ~water/g22 pipe-to-ground -25,-94 net=water
-e ~water/g23 pipe-to-ground -25,-84 S net=water
-e ~water/g24 pipe-to-ground -26,-80 E net=water
-e ~water/g25 pipe-to-ground -35,-80 W net=water
-e ~water/g26 pipe-to-ground -36,-80 E net=water
-e ~water/g27 pipe-to-ground -46,-80 W net=water
-e ~water/g28 pipe-to-ground -48,-80 E net=water
-e ~water/g29 pipe-to-ground -58,-80 W net=water
+e ~solution/p1 pipe -42,-95 E net=solution
+e ~solution/p2 pipe -43,-95 E net=solution
+e ~solution/p3 pipe -43,-94 E net=solution
+e ~solution/p4 pipe -43,-93 E net=solution
+e ~solution/p5 pipe -44,-93 E net=solution
+e ~solution/p6 pipe -45,-93 E net=solution
+e ~solution/p7 pipe -46,-93 E net=solution
+e ~solution/p8 pipe -46,-92 E net=solution
+e ~solution/p9 pipe -47,-92 E net=solution
+e ~solution/p10 pipe -47,-100 E net=solution
+e ~solution/p11 pipe -48,-100 E net=solution
+e ~solution/p12 pipe -48,-96 E net=solution
+e ~solution/p13 pipe -41,-88 E net=solution
+e ~solution/p14 pipe -41,-89 E net=solution
+e ~solution/p15 pipe -41,-90 E net=solution
+e ~solution/p16 pipe -41,-91 E net=solution
+e ~solution/p17 pipe -41,-92 E net=solution
+e ~solution/p18 pipe -41,-93 E net=solution
+e ~solution/p19 pipe -42,-93 E net=solution
+e ~solution/p20 pipe -38,-78 E net=solution
+e ~solution/p21 pipe -37,-78 E net=solution
+e ~solution/p22 pipe -37,-79 E net=solution
+e ~solution/p23 pipe -46,-79 E net=solution
+e ~solution/p24 pipe -46,-91 E net=solution
+e ~solution/p25 pipe -46,-78 E net=solution
+e ~solution/p26 pipe -54,-78 E net=solution
+e ~solution/p27 pipe -54,-79 E net=solution
+e ~solution/p28 pipe -54,-80 E net=solution
+e ~solution/p29 pipe -44,-80 E net=solution
+e ~solution/p30 pipe -44,-79 E net=solution
+e ~solution/p31 pipe -44,-78 E net=solution
+e ~solution/p32 pipe -45,-78 E net=solution
+e ~solution/p33 pipe -59,-84 E net=solution
+e ~solution/p34 pipe -59,-83 E net=solution
+e ~solution/p35 pipe -59,-82 E net=solution
+e ~solution/p36 pipe -47,-82 E net=solution
+e ~water/g0 pipe-to-ground -72,-89 W net=water
+e ~water/g1 pipe-to-ground -63,-89 E net=water
+e ~water/g2 pipe-to-ground -62,-89 W net=water
+e ~water/g3 pipe-to-ground -52,-89 E net=water
+e ~water/g4 pipe-to-ground -51,-85 net=water
+e ~water/g5 pipe-to-ground -51,-75 S net=water
+e ~water/g6 pipe-to-ground -52,-74 E net=water
+e ~water/g7 pipe-to-ground -58,-74 W net=water
+e ~water/g8 pipe-to-ground -60,-76 S net=water
+e ~water/g9 pipe-to-ground -60,-79 net=water
+e ~water/g10 pipe-to-ground -73,-99 net=water
+e ~water/g11 pipe-to-ground -73,-93 S net=water
 e ~water/p0 pipe -72,-92 E net=water
-e ~water/p1 pipe -72,-93 E net=water
-e ~water/p2 pipe -72,-94 E net=water
-e ~water/p3 pipe -72,-95 E net=water
-e ~water/p4 pipe -72,-96 E net=water
-e ~water/p5 pipe -72,-97 E net=water
-e ~water/p6 pipe -72,-98 E net=water
-e ~water/p7 pipe -71,-98 E net=water
-e ~water/p8 pipe -71,-99 E net=water
-e ~water/p9 pipe -49,-99 E net=water
-e ~water/p10 pipe -48,-99 E net=water
-e ~water/p11 pipe -47,-99 E net=water
-e ~water/p12 pipe -47,-130 E net=water
-e ~water/p13 pipe -46,-130 E net=water
-e ~water/p14 pipe -46,-129 E net=water
-e ~water/p15 pipe -41,-129 E net=water
-e ~water/p16 pipe -41,-128 E net=water
-e ~water/p17 pipe -25,-128 E net=water
-e ~water/p18 pipe -25,-83 E net=water
-e ~water/p19 pipe -25,-82 E net=water
-e ~water/p20 pipe -25,-81 E net=water
-e ~water/p21 pipe -25,-80 E net=water
-e ~water/p22 pipe -47,-80 E net=water
-e ~water/p23 pipe -59,-80 E net=water
-e ~water/p24 pipe -60,-80 E net=water
-e ~water/p25 pipe -61,-80 E net=water
-e ~water/p26 pipe -67,-100 E net=water
-e ~water/p27 pipe -68,-100 E net=water
-e ~water/p28 pipe -69,-100 E net=water
-e ~water/p29 pipe -70,-100 E net=water
-e ~water/p30 pipe -71,-100 E net=water
-e ~water/p31 pipe -68,-106 E net=water
-e ~water/p32 pipe -68,-105 E net=water
-e ~water/p33 pipe -68,-104 E net=water
-e ~water/p34 pipe -68,-103 E net=water
-e ~water/p35 pipe -68,-102 E net=water
-e ~water/p36 pipe -68,-101 E net=water
+e ~water/p1 pipe -73,-92 E net=water
+e ~water/p2 pipe -73,-91 E net=water
+e ~water/p3 pipe -73,-90 E net=water
+e ~water/p4 pipe -73,-89 E net=water
+e ~water/p5 pipe -51,-89 E net=water
+e ~water/p6 pipe -51,-88 E net=water
+e ~water/p7 pipe -51,-87 E net=water
+e ~water/p8 pipe -51,-86 E net=water
+e ~water/p9 pipe -51,-74 E net=water
+e ~water/p10 pipe -59,-74 E net=water
+e ~water/p11 pipe -59,-75 E net=water
+e ~water/p12 pipe -60,-75 E net=water
+e ~water/p13 pipe -60,-80 E net=water
+e ~water/p14 pipe -61,-80 E net=water
+e ~water/p15 pipe -67,-100 E net=water
+e ~water/p16 pipe -68,-100 E net=water
+e ~water/p17 pipe -69,-100 E net=water
+e ~water/p18 pipe -70,-100 E net=water
+e ~water/p19 pipe -71,-100 E net=water
+e ~water/p20 pipe -72,-100 E net=water
+e ~water/p21 pipe -73,-100 E net=water
+e ~water/p22 pipe -68,-106 E net=water
+e ~water/p23 pipe -68,-105 E net=water
+e ~water/p24 pipe -68,-104 E net=water
+e ~water/p25 pipe -68,-103 E net=water
+e ~water/p26 pipe -68,-102 E net=water
+e ~water/p27 pipe -68,-101 E net=water

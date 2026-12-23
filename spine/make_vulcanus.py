@@ -8,7 +8,7 @@ from make_landfall import ask
 BOX = (-26, -110, 34, -20)
 BAD = hard("vulcanus")
 FEW = (" connect_to_logistic_network=true logistic_condition='{\"first_signal\":{\"type\":\"item\",\"name\":\"tungsten-carbide\"},"
-       "\"comparator\":\"<\",\"constant\":300}'")
+       "\"comparator\":\"<\",\"constant\":600}'")
 
 
 INLETS = set(rect(30, -60, 34, -55)) | set(rect(-26, -92, -22, -88)) | set(rect(-23, -21, -21, -17))        # where the works' own lines begin: no pole of a field's line goes there
@@ -35,6 +35,7 @@ if __name__ == "__main__":
     district("vulcan_acid", box=(35, -72, 112, -40), planet="vulcanus", before=before)
     H = [  # carbide for the makers; the rocks' ore starts it
          "inserter -16,-75 E" + FEW, "passive-provider-chest -17,-75",
+         "inserter -2,-86 W" + FEW.replace("carbide", "plate"), "passive-provider-chest -1,-86",       # for Aquilo's railguns
          "requester-chest -17,-74 " + ask({"tungsten-ore": 200}), "inserter -16,-74 W",
          # big drills and foundries
          "requester-chest 18,-75 " + ask({"advanced-circuit": 20, "electric-engine-unit": 20, "tungsten-carbide": 20, "electric-mining-drill": 2}),

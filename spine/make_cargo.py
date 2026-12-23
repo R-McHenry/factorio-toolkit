@@ -27,7 +27,7 @@ KEEP = {
     "vulcanus": {**PARTS, "advanced-circuit": 200, "electric-engine-unit": 200, "electric-mining-drill": 10, "steel-plate": 200, "electronic-circuit": 200, "refined-concrete": 100, "lubricant-barrel": 5},
     "fulgora": {"processing-unit": 50, "low-density-structure": 50},
     "gleba": {**PARTS, "carbon": 50, "landfill": 20, "rocket": 100},
-    "aquilo": {**PARTS, "holmium-plate": 200, "superconductor": 200, "tungsten-carbide": 50, "tungsten-plate": 100, "carbon-fiber": 100, "processing-unit": 200, "refined-concrete": 200},
+    "aquilo": {**PARTS, "holmium-plate": 500, "superconductor": 400, "tungsten-carbide": 200, "tungsten-plate": 100, "carbon-fiber": 250, "processing-unit": 350, "refined-concrete": 100}      # 2000 packs a round, and in three rounds seven railguns: a hundred quantum processors each,
 }
 # what a freighter itself wants aboard over Nauvis (trip=own): a leg eats 400 to 550 magazines, a round 1500, and a rocket lifts a hundred of them or
 # the plates for 250, made up aboard (more plates took the slots the last trip's concrete needed)
@@ -54,7 +54,7 @@ TRIPS = {
                  ["foundry", "big-mining-drill", "tungsten-carbide", "tungsten-ore"]),
     "fulgora": ([(["fulgora_base"], LAND), (["scrap"], {**ROBOTS, "accumulator": 5}), (["fulgora"], {}), (["fulgora_silo"], SILO)], ["electromagnetic-plant", "recycler", "holmium-plate"]),
     "gleba": ([(["gleba_yard"], {**LAND, "rocket": 100}), (["gleba", "guard_gleba"], {**ROBOTS, "rocket": 300, "landfill": 40, "rocket-fuel": 90, "productivity-module": 8}), (["gleba_jelly", "gleba_yumako", "gleba_first", "gleba_more", "gleba_cells"], {"rocket": 100, "landfill": 100}), (["gleba_silo"], SILO)], ["biochamber", "pentapod-egg", "yumako-seed", "jellynut-seed", "spoilage", "agricultural-tower", "yumako", "jellynut"]),
-    "aquilo": ([(["aquilo_west", "aquilo_pad"], {**LAND, "rocket-fuel": 600}), (["aquilo", "-aquilo_west", "-aquilo_pad"], {**ROBOTS, "rocket-fuel": 300}), (["aquilo_lines", "aquilo_cells"], {}), (["aquilo_silo"], SILO)], ["cryogenic-plant", "ice-platform", "lithium-plate", "solid-fuel", "quantum-processor"]),
+    "aquilo": ([(["aquilo_west", "aquilo_pad"], {**LAND, "rocket-fuel": 600}), (["aquilo", "-aquilo_west", "-aquilo_pad"], {**ROBOTS, "rocket-fuel": 300}), (["aquilo_lines", "aquilo_cells"], {"processing-unit": 100, "superconductor": 100, "holmium-plate": 100}), (["aquilo_silo"], SILO)], ["cryogenic-plant", "ice-platform", "lithium-plate", "solid-fuel", "quantum-processor"]),
 }
 
 

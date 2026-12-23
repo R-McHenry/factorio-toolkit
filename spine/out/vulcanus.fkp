@@ -60,28 +60,29 @@ w 0 copper +power/p0 +power/p5
 w 0 copper +power/p0 +power/p7
 w 0 copper +power/p1 +power/p7
 w 0 copper +power/p3 +power/p15
-w 0 copper +power/p3 +power/p24
-w 0 copper +power/p3 +power/p29
+w 0 copper +power/p3 +power/p25
+w 0 copper +power/p3 +power/p30
 w 0 copper +power/p4 +power/p21
-w 0 copper +power/p4 +power/p29
-w 0 copper +power/p5 +power/p22
+w 0 copper +power/p4 +power/p30
+w 0 copper +power/p5 +power/p32
 w 0 copper +power/p6 +power/p17
-w 0 copper +power/p6 +power/p25
+w 0 copper +power/p6 +power/p29
 w 0 copper +power/p8 +power/p21
-w 0 copper +power/p8 +power/p33
+w 0 copper +power/p8 +power/p34
 w 0 copper +power/p13 +power/p27
-w 0 copper +power/p14 +power/p30
-w 0 copper +power/p14 +power/p31
+w 0 copper +power/p14 +power/p22
+w 0 copper +power/p14 +power/p29
 w 0 copper +power/p18 +power/p27
 w 0 copper +power/p19 +power/p27
 w 0 copper +power/p19 +power/p31
-w 0 copper +power/p19 +power/p33
+w 0 copper +power/p19 +power/p34
 w 0 copper +power/p20 +power/p28
-w 0 copper +power/p22 +power/p23
-w 0 copper +power/p22 +power/p30
-w 0 copper +power/p24 +stands/p7_-43
-w 0 copper +power/p25 +power/p30
+w 0 copper +power/p22 +power/p31
+w 0 copper +power/p23 +power/p24
+w 0 copper +power/p23 +power/p32
+w 0 copper +power/p25 +stands/p7_-43
 w 0 copper +power/p28 +stands/p5_-43
+w 0 copper +power/p31 +power/p32
 w 0 copper +stands/p5_-43 +stands/p7_-43
 e +power/p0 medium-electric-pole -10,-75 power=0
 e +power/p1 medium-electric-pole -12,-66 power=0
@@ -92,47 +93,50 @@ e +power/p6 medium-electric-pole 4,-99 power=0
 e +power/p7 medium-electric-pole -13,-73 power=0
 e +power/p8 medium-electric-pole 17,-73 power=0
 e +power/p13 medium-electric-pole 1,-71 power=0
-e +power/p14 medium-electric-pole 3,-88 power=0
+e +power/p14 medium-electric-pole 1,-88 power=0
 e +power/p15 medium-electric-pole 26,-53 power=0
 e +power/p17 medium-electric-pole 11,-102 power=0
 e +power/p18 medium-electric-pole 2,-62 power=0
 e +power/p19 medium-electric-pole 2,-72 power=0
 e +power/p20 medium-electric-pole -5,-45 power=0
 e +power/p21 medium-electric-pole 21,-70 power=0
-e +power/p22 medium-electric-pole -8,-86 power=0
-e +power/p23 medium-electric-pole -17,-86 power=0
-e +power/p24 medium-electric-pole 10,-51 power=0
-e +power/p25 medium-electric-pole 3,-97 power=0
+e +power/p22 medium-electric-pole 3,-87 power=0
+e +power/p23 medium-electric-pole -8,-86 power=0
+e +power/p24 medium-electric-pole -17,-86 power=0
+e +power/p25 medium-electric-pole 10,-51 power=0
 e +power/p27 medium-electric-pole 2,-71 power=0
 e +power/p28 medium-electric-pole 1,-51 power=0
-e +power/p29 medium-electric-pole 18,-62 power=0
-e +power/p30 medium-electric-pole -4,-93 power=0
+e +power/p29 medium-electric-pole 3,-96 power=0
+e +power/p30 medium-electric-pole 18,-62 power=0
 e +power/p31 medium-electric-pole 1,-80 power=0
-e +power/p33 medium-electric-pole 9,-75 power=0
+e +power/p32 medium-electric-pole -7,-82 power=0
+e +power/p34 medium-electric-pole 9,-75 power=0
 e +stands/p5_-43 medium-electric-pole 5,-43 power=0
 e +stands/p7_-43 medium-electric-pole 7,-43 power=0
-e by_hand/1 inserter -16,-75 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"tungsten-carbide"},"comparator":"<","constant":300}'
+e by_hand/1 inserter -16,-75 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"tungsten-carbide"},"comparator":"<","constant":600}'
 e by_hand/2 passive-provider-chest -17,-75
-e by_hand/3 requester-chest -17,-74 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"tungsten-ore","quality":"normal"}],"index":1}]}'
-e by_hand/4 inserter -16,-74 W
-e by_hand/5 requester-chest 18,-75 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":2,"index":4,"name":"electric-mining-drill","quality":"normal"}],"index":1}]}'
-e by_hand/6 inserter 17,-75 E
-e by_hand/7 inserter 17,-76 W
-e by_hand/8 passive-provider-chest 18,-76
-e by_hand/9 requester-chest 25,-66 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"refined-concrete","quality":"normal"}],"index":1}]}'
-e by_hand/10 inserter 24,-66 E
-e by_hand/11 inserter 24,-67 W
-e by_hand/12 passive-provider-chest 25,-67
-e by_hand/13 requester-chest 25,-72 request_filters='{"sections":[{"filters":[{"comparator":"=","count":2,"index":1,"name":"lubricant-barrel","quality":"normal"}],"index":1}]}'
-e by_hand/14 inserter 24,-72 E
-e by_hand/15 inserter 24,-73 W
-e by_hand/16 passive-provider-chest 25,-73
-e by_hand/17 pipe 22,-70
-e by_hand/18 pipe 22,-69
-e by_hand/19 pipe 22,-68
-e by_hand/20 inserter 4,-75 W
-e by_hand/21 passive-provider-chest 5,-75
-e by_hand/22 roboport 2,-64
+e by_hand/3 inserter -2,-86 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"tungsten-plate"},"comparator":"<","constant":600}'
+e by_hand/4 passive-provider-chest -1,-86
+e by_hand/5 requester-chest -17,-74 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"tungsten-ore","quality":"normal"}],"index":1}]}'
+e by_hand/6 inserter -16,-74 W
+e by_hand/7 requester-chest 18,-75 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":2,"index":4,"name":"electric-mining-drill","quality":"normal"}],"index":1}]}'
+e by_hand/8 inserter 17,-75 E
+e by_hand/9 inserter 17,-76 W
+e by_hand/10 passive-provider-chest 18,-76
+e by_hand/11 requester-chest 25,-66 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"refined-concrete","quality":"normal"}],"index":1}]}'
+e by_hand/12 inserter 24,-66 E
+e by_hand/13 inserter 24,-67 W
+e by_hand/14 passive-provider-chest 25,-67
+e by_hand/15 requester-chest 25,-72 request_filters='{"sections":[{"filters":[{"comparator":"=","count":2,"index":1,"name":"lubricant-barrel","quality":"normal"}],"index":1}]}'
+e by_hand/16 inserter 24,-72 E
+e by_hand/17 inserter 24,-73 W
+e by_hand/18 passive-provider-chest 25,-73
+e by_hand/19 pipe 22,-70
+e by_hand/20 pipe 22,-69
+e by_hand/21 pipe 22,-68
+e by_hand/22 inserter 4,-75 W
+e by_hand/23 passive-provider-chest 5,-75
+e by_hand/24 roboport 2,-64
 e carbide1/m/m assembling-machine-2 -14,-75 recipe=tungsten-carbide
 e carbide2/m/m assembling-machine-2 -8,-75 recipe=tungsten-carbide
 e carbon1/m/m chemical-plant -14,-66 recipe=carbon

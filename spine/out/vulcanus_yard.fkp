@@ -56,10 +56,10 @@ net steam
 net stone
 cover power
 cover stands
-w 0 copper +power/p2 +power/p32
+w 0 copper +power/p2 +power/p33
 w 0 copper +power/p9 +power/p10
 w 0 copper +power/p9 +power/p11
-w 0 copper +power/p9 +power/p32
+w 0 copper +power/p9 +power/p33
 w 0 copper +power/p10 +power/p26
 w 0 copper +power/p11 +power/p12
 w 0 copper +power/p16 +power/p26
@@ -70,21 +70,21 @@ e +power/p11 medium-electric-pole 2,-26 power=0
 e +power/p12 medium-electric-pole -6,-26 power=0
 e +power/p16 medium-electric-pole -15,-32 power=0
 e +power/p26 medium-electric-pole -14,-38 power=0
-e +power/p32 medium-electric-pole 5,-43 power=0
-e by_hand/23 solar-panel -13,-31
-e by_hand/24 solar-panel -10,-31
-e by_hand/25 solar-panel -7,-31
-e by_hand/26 solar-panel -4,-31
-e by_hand/27 solar-panel -1,-31
-e by_hand/28 solar-panel 2,-31
-e by_hand/29 solar-panel 5,-31
-e by_hand/30 solar-panel -13,-28
-e by_hand/31 solar-panel -10,-28
-e by_hand/32 solar-panel -7,-28
-e by_hand/33 solar-panel -4,-28
-e by_hand/34 solar-panel -1,-28
-e by_hand/35 solar-panel 2,-28
-e by_hand/36 solar-panel 5,-28
+e +power/p33 medium-electric-pole 5,-43 power=0
+e by_hand/25 solar-panel -13,-31
+e by_hand/26 solar-panel -10,-31
+e by_hand/27 solar-panel -7,-31
+e by_hand/28 solar-panel -4,-31
+e by_hand/29 solar-panel -1,-31
+e by_hand/30 solar-panel 2,-31
+e by_hand/31 solar-panel 5,-31
+e by_hand/32 solar-panel -13,-28
+e by_hand/33 solar-panel -10,-28
+e by_hand/34 solar-panel -7,-28
+e by_hand/35 solar-panel -4,-28
+e by_hand/36 solar-panel -1,-28
+e by_hand/37 solar-panel 2,-28
+e by_hand/38 solar-panel 5,-28
 e yard/l/3 requester-chest 11,-40 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"construction-robot","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"logistic-robot","quality":"normal"}],"index":1}]}'
 e yard/l/4 inserter 10,-40 E
 e yard/l/5 storage-chest 11,-39

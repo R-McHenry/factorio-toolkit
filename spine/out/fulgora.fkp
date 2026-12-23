@@ -117,6 +117,8 @@ e hands/21 inserter -41,-75
 e hands/22 passive-provider-chest -41,-74
 e hands/23 inserter -39,-85 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"holmium-plate"},"comparator":"<","constant":600}'
 e hands/24 passive-provider-chest -38,-85
+e hands/25 long-handed-inserter -57,-92 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"superconductor"},"comparator":"<","constant":600}'
+e hands/26 passive-provider-chest -57,-90
 e hol1/m/m chemical-plant -46,-95 E recipe=holmium-solution
 e hol2/m/m chemical-plant -40,-95 E recipe=holmium-solution
 e lyte1/m/m electromagnetic-plant -57,-85 S recipe=electrolyte items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
