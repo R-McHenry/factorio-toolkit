@@ -54,7 +54,17 @@ net steam0: x0.steam -> t3.steam, t4.steam
 # lithium, and the fluoroketone it goes into
 li1 = ChemPlant<recipe=lithium> @(-9, 7, rot 2)
 li2 = ChemPlant<recipe=lithium> @(-2, 7, rot 2)
-ket = Cryo<recipe=fluoroketone> @(4, 7, rot 1)
+# The coolant's maker filled every hole at once, and the quantum processor, half of whose coolant comes back, stood still with its way back full. The loop holds twelve thousand, a pack loses three:
+# it runs only while the store has few packs, and what the packs after those use up is the room the rest needs.
+module Seldom box (-2, -2) (2, 2) {
+  m = Literal<file="ents/crafter.ent", entity=cryogenic-plant, recipe=fluoroketone> @(0, 0)
+  set m: connect_to_logistic_network = true
+  set m: logistic_condition = {first_signal: {type: item, name: cryogenic-science-pack}, comparator: "<", constant: 400}
+  port in1: in @m.fluid1
+  port in3: in @m.fluid3
+  port out1: out @m.fluid4
+}
+ket = Seldom @(4, 7, rot 1)
 port brine: in lithium-brine @(1, 14, s) rate=5/s
 port fluor: in fluorine @(-3, 14, s) rate=8/s
 net brine: brine -> li1.in1, li2.in1

@@ -331,3 +331,6 @@
 - Where the wall loses most, it is too thin, not unlucky. Forty lasers an hour went at one corner and were replaced without fail, and I took the replacing for health. A second stand between each two, and it was four.
 - What spoils needs an end too. Packs rotted in the pad until all its eighty slots were spoilage and the next ship's packs went into a storage chest at the far end of the base. A hand and a fire beside the pad.
 - A bench grows old: at 166 hours its first fields were empty and its bus dry, and for a while I took that for a fault of the design. The run will be done before; note the hour a field ends and compare.
+- A loop that is topped up to the brim cannot take anything back. Aquilo's coolant comes back hot, the maker of new coolant filled every hole the moment it opened, and the quantum processor stood with its work
+  done and nowhere to put the rest. Whatever fills a loop stops short of full; here the count of packs in store tells it when, a condition on a machine that stood there already, where a tank had cost sixty
+  heat pipes. Before a new piece: does something that stands already know what I need to know?

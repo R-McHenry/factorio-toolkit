@@ -87,7 +87,7 @@ cover stands
 e cool1/m/m cryogenic-plant 10,-14 E recipe=fluoroketone-cooling items=[]
 e cool2/m/m cryogenic-plant 18,-11 W recipe=fluoroketone-cooling items=[]
 e gun/m/m cryogenic-plant -1,-20 E recipe=railgun-turret items=[]
-e ket/m/m cryogenic-plant 4,7 E recipe=fluoroketone items=[]
+e ket/m/m cryogenic-plant 4,7 E recipe=fluoroketone connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"cryogenic-science-pack","type":"item"}}'
 e pk1/m/m cryogenic-plant -5,-4 E recipe=cryogenic-science-pack items=[]
 e pk2/m/m cryogenic-plant 3,-4 E recipe=cryogenic-science-pack items=[]
 e pk3/m/m cryogenic-plant 11,-4 E recipe=cryogenic-science-pack items=[]
