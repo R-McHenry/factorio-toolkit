@@ -190,7 +190,7 @@ paste out/plant.fkp @0,0 ghosts
       when arrived kit-spider
       game --file spider.lua requests transport-belt=600 underground-belt=80 splitter=25 small-electric-pole=10 inserter=4
       at +3m
-      when have underground-belt >= 40 and have transport-belt >= 200 and have splitter >= 10      # the mall's chests (fifty undergrounds) fill only once the trunk has its own
+      when robots logistic idle >= 7         # the mall's eight carriers bring a piece each a trip: idle, they have filled the trunk
       game --file spider.lua go 118,226      # it still throws out what it does not ask for, so its requests stay until the mines
       at +7m
       game --file spider.lua go 120,200
@@ -198,7 +198,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua go 62,160
       when arrived kit-spider
       at +3m
-      when have underground-belt >= 40 and have transport-belt >= 200 and have splitter >= 10
+      when robots logistic idle >= 7
       game --file spider.lua go 118,226
       at +4m
       game --file spider.lua go 120,200

@@ -195,4 +195,5 @@
 - What brings a thing says when it can be used. Rockets that ride with the heat are there when the heat is built: wait for the thing you can see that came on the same trip.
 - A landing list typed by hand drifts from the layout it feeds: eleven pieces missing froze a planet. Whatever is counted twice gets a check that counts it (`lab/drops.py`).
 - Research is a queue seven deep, and whoever fills it first decides an hour. Safety goes into a short line of its own on top; everything that is merely better waits behind it.
-- The spider leaves when its trunk is full, not after five minutes: stock left lying in the mall's chests means that nobody is still waiting for any.
+- The spider leaves when the carriers stand idle (`when robots logistic idle >= 7`), not after minutes and not when the mall's chests look full: eight carriers with one piece each need a quarter of an
+  hour for seven hundred, and it twice left with four undergrounds while fifty lay in the chest. Ask for the thing itself; a sign that usually goes with it is a guess.
