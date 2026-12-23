@@ -370,13 +370,12 @@ def _remove(paths) -> int:
     return gone
 
 
-def clear(folder: str, before: float, spare=frozenset()) -> tuple:
+def clear(folder: str, before: float) -> tuple:
     """Remove the checkpoints last used before ``before`` (seconds since 1970), each with its
-    save state, and the rows only they shared; not the ones named in ``spare``. Returns (how
-    many, the bytes freed)."""
+    save state, and the rows only they shared. Returns (how many, the bytes freed)."""
     n = gone = 0
     for c in kept(folder):
-        if c.used < before and c.name not in spare:
+        if c.used < before:
             size = _remove(c.files)
             n, gone = n + bool(size), gone + size
     # each is as young as the youngest checkpoint that names it
@@ -391,18 +390,7 @@ def clear_old(folder: str, start: str) -> tuple:
     used(folder, start)
     if not life or not have:
         return 0, 0
-    before = have[0].used - life
-    have = kept(folder)
-    return clear(folder, before, {c.name for c in have if c.used < before and _alone(c)})
-
-
-def _alone(c: Kept) -> bool:
-    """Whether a checkpoint holds its rows itself, as they were written before K38: those go by
-    the player's word only (``fk sim checkpoints --clear``)."""
-    try:
-        return not _rows_files(c.files[0])
-    except (OSError, ValueError):
-        return True
+    return clear(folder, have[0].used - life)
 
 
 # TEST: K8 an edit to a statement that had not started keeps the checkpoint; one that had drops it

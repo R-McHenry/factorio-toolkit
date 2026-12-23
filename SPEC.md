@@ -990,10 +990,9 @@ commands on the live game (K17).
   state and the rows no other checkpoint shares, and says how many and how much. The hours count
   back from the folder's last use before that play, so the first play after days away still has
   them all. `FK_CHECKPOINT_HOURS` names another number of hours; 0 keeps them for good. A save
-  state under a name the player gave is never cleared. A checkpoint that holds its rows itself,
-  as they were first written, goes only when the player asks. `fk sim checkpoints` says how many
-  there are by age, their size and what `--clear` would remove; `--clear` removes it; `--older
-  TIME` names the age for either.
+  state under a name the player gave is never cleared. `fk sim checkpoints` says how many there
+  are by age, their size and what `--clear` would remove; `--clear` removes it; `--older TIME`
+  names the age for either.
 
 **Sizing**
 

@@ -232,7 +232,7 @@ class LifetimeTest(Case):
         self.assertEqual(len(said), 1)
         self.assertIn("cleared 1 checkpoints not used for 24 hours", said[0])
 
-    def test_K38_a_play_leaves_those_that_hold_their_rows_themselves(self):
+    def test_K38_a_play_clears_those_that_hold_their_rows_themselves_too(self):
         self.play()
         old = self.at(2 * M)
         d = self.data(old)
@@ -241,9 +241,8 @@ class LifetimeTest(Case):
             json.dump(d, f)
         self.age(os.path.basename(old)[:-5], 900)
         self.play(b="three")
-        self.assertTrue(os.path.exists(old))
-        CP.clear(self.g.folder, self.now)
         self.assertFalse(os.path.exists(old))
+        self.assertTrue(os.path.exists(self.at(10 * M)))
 
     def test_K38_the_lifetime_is_a_setting(self):
         for said, life in (("", 24 * HOUR), ("2", 2 * HOUR), ("0", 0), ("what", 24 * HOUR)):
