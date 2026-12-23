@@ -256,3 +256,5 @@
 - Big poles follow the ports, not the belts: the robots of the last port must reach the next pole.
 - Carriers are few until a rocket has flown, and they serve every chest that asks in turn. Two chests asking a thousand concrete each took nine trips in ten; the mall's red circuits, so the ports, so the copper
   line, waited behind them. Ask small, and let the builders bring a one-off thousand (`carry`): there are a hundred and sixty of them, idle between two pastes.
+- Files that share cells have an order: a join's splitter stands where a column's belt was. Pasting the column again puts the belt back, and copper falls to nothing with every drill and furnace whole. After any
+  repair by hand, ask the ground for all of it (`lab/missing.py`), and paste in the plan's order.

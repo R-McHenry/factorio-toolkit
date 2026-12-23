@@ -6,6 +6,8 @@ goes into the run but what it taught. The first line of each file says what it d
 - a game as it stands: `all.sh`, `last.py`, `said.py`, `lacks.lua`, `short.lua`, `find.lua`, `stores.lua`, `ports.lua`, `power.lua`, `columns.lua`, `ores.lua`, `nests.lua`,
   `units.lua`, `onbelt.lua`, `gleba_now.lua`
 - ships: `ship.lua`, `sched.lua`, `hold.lua`, `crush.lua`, `flight.lua`, `toll.lua`, `watch_ship.sh`
+- `missing.py FOLDER [SURFACE]`: what the plan wants there and does not stand as drawn (gone, a ghost, turned, another trade); `strays.py` asks the other way round. The first thing to
+  run when a rate falls and nothing says why: one belt tile gone looks like a shortage three ribs away.
 - `wanting.lua SURFACE` (a game's word): what chests ask for that no chest in reach of a robot holds.
 - `dry.lua SURFACE`: pipes that hold nothing, run by run: on a base that has run for hours, one that joins nothing.
 - `early.py`: what stands before a rocket flies of things that only packs from orbit unlock, against what the kit brought.
