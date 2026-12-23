@@ -34,7 +34,8 @@ if __name__ == "__main__":
     ent("thick", [f"laser-turret {x},{y}" for x, y in turrets] + [f"land-mine {x},{y}" for x, y in mines])
     print(len(turrets), "lasers,", len(poles), "poles")
     d, lay = district("thick", box=(395, -185, 585, 140), edit=lambda d, lay: (d, stood(lay, poles)))
-    ring = {k for k in lay.entities if not k.startswith("+stands")}
+    own = lambda k: not k.startswith("+stands") and lay.entities[k].name != "medium-electric-pole"      # those the wires added: they tied one corner to the other, over ground no port reaches
+    ring = {k for k in lay.entities if own(k)}
     tied = {k for w in lay.wires if w.a in ring or w.b in ring for k in (w.a, w.b) if lay.entities[k].name != "substation"}
     out = os.path.join(OUT, "thick.fkp")
     write_layout(lay.with_entities(remove=[k for k in lay.entities if k not in ring | tied]), out)
