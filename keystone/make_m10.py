@@ -16,7 +16,8 @@ v = open(os.path.join(OUT, "cargo_vulcanus.lua")).read(); put("cargo_lime.lua", 
 LIME = ["  game --file ../spine/lua/limit.lua 7,-76 2400 surface=vulcanus", "  game --file out/cargo_lime.lua pad=-10,-42 trip=parts as=lime", "  game --file out/cargo_lime.lua hub=swallow trip=parts as=lime", "  game --file out/cargo_yard.lua hub=swallow trip=lime as=yardv",
     "  " + PLATES, "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200)], "calcite>1900,")]
 fkp("calcite_tap", [f"h inserter 7,-76 W {m7.LIM('calcite', 1500)}", "c passive-provider-chest 8,-76"])
-fkp("heavybarrel", ["m assembling-machine-2 279,114 recipe=heavy-oil-barrel", "h inserter 278,116 S", "c steel-chest 278,117", "o inserter 280,116 N", "oc passive-provider-chest 280,117"])
+fkp("heavybarrel", ["m assembling-machine-2 279,114 recipe=heavy-oil-barrel", "h inserter 278,116 S", "c steel-chest 278,117", "o inserter 281,114 W", "oc passive-provider-chest 282,114"      # one cell further west no port reaches: ten full barrels lay there for ten hours
+    ])
 GUARD = [(300, -158), (262, -156), (214, -142), (198, -104), (316, -167), (360, -196), (370, -214)]
 def put_in(c, *goods): return [q for g, n in goods for q in (f"  when have {g} >= {min(n, 1000)}", f"  carry {g} {n} in @{c} --name steel-chest")]
 def goods(bench, item, total, *rows):

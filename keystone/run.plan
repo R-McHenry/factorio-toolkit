@@ -3990,6 +3990,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       m11_s0: paste out/shop_frame.fkp @0,0 ghosts
       m11_s1: paste out/shop.fkp @0,0 ghosts
       when built m11_s0 and built m11_s1
+      when finished @203,-126 >= 2      # the yard makes its fuel: the first barrels were its own
       decon 338,-121,338,-121      # the yard's own unbarrelling asks no more: the next heavy oil is the plastic works'
       when have barrel >= 10
       carry barrel 10 in @278,117 --name steel-chest --slot 1
