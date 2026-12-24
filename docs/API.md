@@ -1309,6 +1309,8 @@ One wave and what it took.
 | `ammo` | `tuple` | `()` |
 | `fluid` | `float` | `0.0` |
 | `energy` | `float` | `0.0` |
+| `robots` | `int` | `0` |
+| `missing` | `tuple` | `()` |
 
 ### `Measurement`
 
@@ -1589,7 +1591,7 @@ Put trains on a layout in the oracle and count what they do (O9).
 ### `run_waves`
 
 ```python
-run_waves(design, layout, *, waves=(100,), evolution=0.5, mix=None, side='n', closed=True, base_at=None, ammo=None, fluid='', table=None, seconds=75, warmup=0, distance=60, seed=1, research=None, factorio=None, catalog=None) -> WaveRun
+run_waves(design, layout, *, waves=(100,), evolution=0.5, mix=None, side='n', closed=True, base_at=None, ammo=None, fluid='', table=None, seconds=75, warmup=0, distance=60, seed=1, research=None, factorio=None, catalog=None, robots=0, stock=None, rest=0) -> WaveRun
 ```
 
 Send waves of biters against a layout in the oracle and say how it held (O10).

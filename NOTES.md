@@ -6002,3 +6002,9 @@ Found while modules were written for every recipe of the game (`scripts/author.p
 - **Oil fills the pipes first**: 3,200 units for eight turrets, where a wave burns 60 to 220.
 - **The walls bring no poles** (M31). The library's wall takes oil and rounds at one end, so a wall of lasers alone would have no face to join by, and is not there.
 - **Flamethrower turrets burn the robots that mend behind them.** `MinedWall` lost 60 robots in ten waves of 200 when they flew at once, none or a few when they waited 15 seconds (`combat/README.md`).
+- **15 tiles from the stone to the turrets** in the library's walls: beyond the longest spit (16, from a biter that stands at the stone's far side), and the fire (30) still reaches both sides. At 14 to 16 a wave
+  of 800 behemoth-stage attackers cost a tenth of what it did at 6.
+- **A fall in a tank says a fight is on,** not a level: a wall whose oil is short would else be in a fight for ever, and one that refills fast never. Any fall sets a clock back; what waits compares the clock.
+- **A provider chest with a false circuit condition is out of the network** (2.1.28; a storage chest too, a buffer chest not). That holds repairs back as well as new building, since robots take their packs from the network.
+- **The default compile counts the roboports a design has** before it places more (B5); it used to put a second one beside the Keeper's.
+- **What hangs on the right side of a power switch gets no free power in the waves**, or a switch could never be seen to work.

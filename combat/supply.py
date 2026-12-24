@@ -1,5 +1,6 @@
 """FireWall fed by its own pipe and belt from one end, through ten waves of 200: how much oil and how many rounds a second it needs, and
-whether the far end of a longer wall starves. Nothing is mended. supply.py -> results/supply.jsonl"""
+whether the far end of a longer wall starves. Nothing is mended. (The figures in README.md
+are of the module with one row of stone at 6 tiles; it has two now.) supply.py -> results/supply.jsonl"""
 import json, os, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
@@ -7,10 +8,10 @@ os.environ.setdefault("FK_FACTORIO", os.path.expanduser("~/factorio-2.1.28/facto
 from fk.api import asks, elaborate, force, plan_routes, route, run_waves, standing_layout
 ST = json.load(open(os.path.join(HERE, "stages.json")))
 SRC = """import FireWall from "defence.fk"
-box (0, 0) (%d, 13)
-wall = Stack<cell=FireWall, n=%d> @(0, 0)
-port oil: in crude-oil @(0, 9, w)%s
-port rounds: in piercing-rounds-magazine @(0, 13, w)%s
+box (0, 0) (%d, 15)
+wall = Stack<cell=FireWall, n=%d, gap=6> @(0, 0)
+port oil: in crude-oil @(0, 10, w)%s
+port rounds: in piercing-rounds-magazine @(0, 14, w)%s
 net oil: oil -> wall[0].i.fluid
 net rounds: rounds -> wall[0].i.ammo
 """

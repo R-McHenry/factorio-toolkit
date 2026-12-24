@@ -85,8 +85,8 @@ module FireWall<gap = 15, ammo = piercing-rounds-magazine, fluid = crude-oil, gu
   net ammo: i.ammo -> o.ammo, g1.ammo, g2.ammo
 }
 
-# The same behind four rows of mines. Robots have to put the mines back: 50 to 70 of them after 200 attackers, and not before the
-# fire on the ground is out, some 15 seconds after the last biter: the flames of these turrets burn robots.
+# The same behind four rows of mines, for behemoths; against less the fire alone is cheaper. Robots put back some 60 mines after 200 attackers,
+# and not before the fire on the ground is out, some 15 seconds after the last biter: the flames of these turrets burn robots (Keeper, below).
 module MinedWall<gap = 15, ammo = piercing-rounds-magazine, fluid = crude-oil, gun = gun-turret, belt = transport-belt, hand = inserter> box (0, 0) (7, $gap + 19) {
   m = Literal<file="ents/mine_rows.ent", entity=land-mine> @(0, 0)
   w = FireWall<gap=$gap, ammo=$ammo, fluid=$fluid, gun=$gun, belt=$belt, hand=$hand> @(0, 10)

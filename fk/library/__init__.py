@@ -25,7 +25,8 @@ folder names a library module (M6).
                    join a train to a belt. No rail is in it: the compile lays and signals every one
 - ``train.lua``    trains by plan lines: put, list, orders, go, stop, remove (X14)
 - ``defence.fk``   turrets and landmines: GunTurret, LaserTurret, FlameTurret, LandMine, MineStrip, MineBand; walls whose lengths join end
-                   to end: FireWall, MinedWall
+                   to end: FireWall, MinedWall; AttackClock and Keeper, robots and lasers that know when
+                   a fight is on
 - ``ents/``        the entity lists the modules' Literals bring in
 - ``spider.lua``   the spider driven by plan lines (``game --file spider.lua go X,Y``, X14)
 - ``platform.lua`` space platforms by plan lines: list, state, create, go, stop (X14, K26)

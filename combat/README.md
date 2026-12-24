@@ -1,11 +1,11 @@
 # Walls against waves
 
-**Put flamethrower turrets in front of the guns.** One flamethrower every 8 tiles, two gun turrets behind it and one row of stone six tiles out cost 56 raw units a tile of front and
-held 800 attackers at once at every stage from military science on. Guns alone at about the same price (60) held 566 once big biters came and 283 against behemoths. Four rows of
-mines before that wall add 3 a tile and take 70 to 80 percent off what a wave costs at the late stages, but only if robots put the mines back **after the fire on the ground is out**: sent
-at once, they burn, and then the saving is mostly gone.
+**Keep the stone 14 to 16 tiles in front of the turrets, two rows thick and unbroken, and put flamethrowers in front of the guns.** Biters stop at the stone; the longest spit reaches 16 tiles, the fire 30. Built so (`FireWall`, 68 raw units a tile
+of front, belt, pipes and poles included) a wall held 800 attackers at once at every stage from military science on, and 200 of them cost it 14, 34 and 164 raw units at the three stages. The same turrets with the stone at 6 tiles paid 110, 300 and 730.
 
-All of it is measured in the game (2.1.28, headless), in 4,650 fights with 1.1 million biters, three seeds for each number unless it says otherwise. The front is 64 tiles.
+**Or build no wall at all: bare mines.** Eight rows of them, one every second tile, cost 6 raw units a tile and hold 800 at chemical science; sixteen rows, 12 a tile, hold 800 at the behemoth stage. They need robots to put them back and a minute between waves.
+
+All of it is measured in the game (2.1.28, headless), in 7,300 fights with 2 million biters, three seeds for each number unless it says otherwise. The front is 64 tiles.
 The wave comes as the game's own groups do. A wall **holds** when every attacker is dead within 75 seconds and nothing behind the wall has fallen.
 Prices are in **raw units**: an ore, a coal or a stone is 1, a fluid is 0, 4 MJ is a coal. **Toll** is what one wave takes: rounds, mines, repair packs, energy, and what has to be put back.
 
@@ -15,24 +15,89 @@ Prices are in **raw units**: an ore, a coal or a stone is 1, a fluid is 0, 4 MJ 
 |---|---|---|---|---|
 | Green science: damage 2, speed 2, yellow rounds; evolution 0.2, small biters only | one row of stone, a gun turret every 4 tiles | 22 | 400 | 228 |
 | | the same, a gun every 2 tiles | 35 | 800+ | 194 |
-| Military science: damage 3, speed 3, flammables 1, red rounds; evolution 0.45, small and medium | `FireWall` | 56 | 800+ | 110 |
-| | `MinedWall` | 59 | 800+ | 84 |
-| Chemical science: damage 5, speed 5, flammables 3; evolution 0.7, medium and big | `FireWall` | 56 | 800+ | 303 |
-| | `MinedWall` | 59 | 800+ | 90 |
-| Utility science: damage 6, speed 6, flammables 5; evolution 0.95, big and behemoth | `FireWall` | 56 | 800+ | 732 |
-| | `MinedWall` | 59 | 800+ | 150 |
+| Military science: damage 3, speed 3, flammables 1, red rounds; evolution 0.45, small and medium | bare mines, 8 rows | 6 | 800+ | 38 |
+| | `FireWall` | 68 | 800+ | 14 |
+| Chemical science: damage 5, speed 5, flammables 3; evolution 0.7, medium and big | bare mines, 8 rows | 6 | 800+ | 62 |
+| | `FireWall` | 68 | 800+ | 34 |
+| Utility science: damage 6, speed 6, flammables 5; evolution 0.95, big and behemoth | bare mines, 16 rows | 12 | 800+ | 122 |
+| | `FireWall` | 68 | 800+ | 164 |
+| | `MinedWall`: the same behind 4 rows of mines | 71 | 800+ | 105 |
 
 800 was the largest wave tried. The game puts at most 200 in a group, so 800 is four groups at one moment. `FireWall` and `MinedWall` are library modules (`fk/library/defence.fk`),
 8 tiles each, joined end to end, with the oil pipe and the ammunition belt running through them; their figures come from the compiled layouts of `examples/defence/`, with belt, hands,
 pipes and poles in the price and the turrets filled by hand. The screens below price only turrets, stone and mines.
 
-![Half of the mined wall](mined_wall.svg)
+![The kept wall: mines, stone, 15 free tiles, turrets, the Keeper behind](kept_wall.svg)
+
+## Distance
+
+Stone in front of a flamethrower every 8 tiles and a gun every 4 behind it, evolution 0.95, toll of a wave (turrets lost), three seeds (`distance.py`):
+
+| Free tiles, stone to turrets | 0 | 2 | 6 | 10 | 12 | **14** | **16** | 18 | 21 | 25 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 200, two rows of stone | 1009 | 790 | 758 | 668 | 499 | **88** | **97** | 117 | 148 | 181 |
+| 800, two rows of stone | 3691 (8) | 2875 (5) | 2350 (4) | 1644 (1) | 1105 (0) | **169 (0)** | **210 (0)** | 322 (0) | 431 (0) | 493 (0) |
+| 800, one row | lost | 3396 (10) | 2979 (5) | 2164 (3) | 1852 (2) | 1483 (2) | 1074 (0) | 1404 (2) | 1105 (1) | 1767 (2) |
+| 800, one row, lasers for guns | lost | 2003 (8) | 1894 (8) | 1169 (4) | 909 (3) | 568 (1) | 333 (0) | 664 (2) | 604 (1) | 800 (2) |
+
+- **Two things happen at 14.** The spit no longer reaches the turrets, so nothing falls. And the guns, 3 tiles further back, no longer reach the stone: they fall silent, and rounds were most of the toll. They are a reserve for what breaks through.
+- **The second row of stone starts to pay there**, because now the stone is what gets bitten. One row lets some through at 800.
+- **Further out than 16 is worse again**: less of the fire falls on what stands at the stone.
+- **The stone has to be unbroken.** Pieces with gaps, staggered pieces and single teeth at 15 tiles cost 1,000 to 2,000 for 200 attackers: they walk through and meet the guns.
+- **Fewer turrets do at that distance.** A flamethrower every 16 tiles and a gun every 8, behind two rows at 15, are 41 raw a tile and paid 120 for 200 attackers and 227 for 400. With no guns at all two of three seeds held at 400.
+- **With guns only, stop at 10 to 14.** A gun reaches 18 tiles: at 16 it cannot help the stone, and those walls fell, two rows of stone and all. This is the green science case.
+- **Mines belong in front of the stone**, 0 to 10 tiles from it: four rows there took 200 attackers' toll from 724 to 126 to 295 with the stone at 6. Behind the stone they were wasted (747 to 791).
+- **Guns further behind the flamethrowers, or in front of them?** Behind: 10 tiles back they are silent too, and the wall paid 115 even with the stone at 6. In front of the flamethrowers they paid 890 to 1,430.
+
+## Bare mines
+
+Raw units a tile, the mines a wave of 200 used, and the largest wave three seeds held (`mines.py`; a row is 2 tiles deep, each shifted by half):
+
+| Rows, one mine every 2 tiles | Raw a tile | 0.45 | 0.7 | 0.95 |
+|---|---|---|---|---|
+| 2 | 1.5 | 100 | 50 | none of 20 |
+| 4 | 3 | 400 (26) | 200 (42) | 20 |
+| 8 | 6 | 800+ (25) | 800+ (41) | 100 |
+| 12 | 9 | 800+ (26) | 800+ (41) | 200 (84) |
+| 16 | 12 | 800+ (26) | 800+ (38) | 800+ (81) |
+| 24 | 18 | 800+ (26) | 800+ (41) | 800+ (74) |
+
+- **What counts is mines a tile of front**, not how they are spread: 4 rows with one on every tile and 8 with one on every second did much the same, and so did wider rows.
+- **Robots are safe there.** There is no fire. In ten waves of 200 a minute apart 8 rows lost none of 60 robots at 0.45 and at 0.7, and stood all ten. Send them at once: held back until the wave was dead, the 8 rows at 0.95 fell in the second or fourth wave of 100.
+- **Behemoths, 200 a minute:** 24 rows stood ten of ten waves in both sieges, 16 rows nine and eight.
+- **Waves on each other's heels break it.** With 5 seconds between them, 8 rows at 0.7 stood eight waves of ten, 16 rows at 0.95 two and three. Fire and stone do not care (below).
+
+## A wall that knows when it is attacked
+
+Fire burns the robots that mend, so they have to know when to come. Three detectors in the same 24 fights, from 5 to 200 attackers (`detect.py`):
+
+| Detector | Noticed | When |
+|---|---|---|
+| **a tank on the wall's own oil** | 24 of 24 | 0.5 to 2.1 s **before** the first kill, and until the last. It falls even with 20 units a second flowing in |
+| a laser turret on its own accumulator and solar panel, in front of the flamethrowers | 12 of 12 | 1.4 s before the first kill to the moment of it |
+| the same behind the guns | 5 of 12 | the fire kills before it can see |
+| a gun turret's magazines | 5 of 24 | mostly late, never when the stone stands far out |
+
+`Keeper` (`defence.fk`) is built on the tank: three combinators count the ticks since its level last fell. Under 900 ticks a power switch joins the lasers to the grid; over 900 a chest with mines, stone and repair packs joins the Keeper's own logistic
+network. In 2.1 a chest can take a circuit condition, and a provider chest whose condition is false is not in the network, so the robots have nothing to fly with. Six waves of 200, a minute apart, on `examples/defence/kept_wall.fk`, 25 robots, two seeds (`keeper.py`):
+
+| | Robots lost of 25 | Mines missing at the end |
+|---|---|---|
+| evolution 0.95, with the clock | **3, 10** | 1, 3 |
+| the same, clock off | 25, 25 | 88, 95 |
+| evolution 0.7, with the clock | **3, 2** | 0, 0 |
+| the same, clock off | 22, 25 | 57, 54 |
+
+- **Charging is what limits it.** Without robot speed research (the table has what a player has by then), 39 of 50 robots were still in the air a minute after a wave, waiting for one roboport's four chargers, and the next wave caught them.
+- **Switching the lasers cost nothing in the fight** in two seeds of three waves: they were on in time. It saves 24 kW a laser in peace.
 
 ## What surprised us
 
-- **Stone does little.** Spitters come in every wave from evolution 0.25 on. They shoot over the stone at the guns, and the stone often loses nothing. With guns every 4 tiles, one, two or
-  three rows, broken, staggered or as single teeth, all held 200 and lost 3 or 4 guns; with no stone at all it was 6. One more row costs as much as a gun every 5 tiles. Stone earns its price only against big and behemoth biters, and six
-  tiles out rather than two: at evolution 0.95 that alone moved a wall from holding 400 to holding 800.
+The figures from here to "Later turrets" are from walls with the stone 2 or 6 tiles out, before the distances were tried.
+
+
+- **Stone does little when it stands close.** Spitters come in every wave from evolution 0.25 on. They shoot over the stone at the guns, and the stone often loses nothing. With guns every 4 tiles, one, two or
+  three rows, broken, staggered or as single teeth, all held 200 and lost 3 or 4 guns; with no stone at all it was 6. One more row costs as much as a gun every 5 tiles. Six tiles out rather than two moved a wall at evolution 0.95 from holding 400 to holding 800; see Distance for the rest of that story.
 - **The order of the turrets matters more than their number.** Flamethrowers in front lost nothing to 200 behemoth-stage attackers; the same turrets with the guns in front lost 5. A flamethrower turret has 1,400 hit points, a gun 400.
 - **Lasers alone are poor value.** A double row of them, one every 2 tiles (189 a tile), held 566 at evolution 0.7 where flamethrowers and guns at 52 held 800. Behind flamethrowers they pay in running cost: no rounds, a toll of 26 to 52 where guns there make it 230 to 390 (200 attackers at 0.7).
 - **Oil is nearly free.** 200 attackers burn about 130 units of crude. A gun wall's toll is mostly rounds: about 450 raw units for 200 attackers at evolution 0.45, 1,400 to 1,600 at 0.7.
@@ -63,6 +128,8 @@ Ten waves, the next 45 or 5 seconds after the last one died, on 64 tiles of fron
 
 Robots left of 60 after ten waves of 200 (two seeds). A robot is 36 raw units. The mending was held back by taking the robots out of their ports until so many seconds after the last biter died.
 
+(`MinedWall` and `FireWall` here and in the next section stood with one row of stone at 6 tiles.)
+
 | Wall | They fly at once | When the wave is dead | 15 s later | 30 s later |
 |---|---|---|---|---|
 | `MinedWall`, evolution 0.95 | 0, 0 | 0, 0 | **59, 60** | 1, 19 |
@@ -73,7 +140,7 @@ Robots left of 60 after ten waves of 200 (two seeds). A robot is 36 raw units. T
 - **Sent at once at the last stage, the mined wall burns 60 robots or more in ten waves**, 220 raw units a wave at the least, beside its toll of 150. After 15 seconds of waiting the loss is nothing.
 - **30 seconds were too long** for the mined wall: the waves here come a minute apart (45 seconds in the first two columns), and the robots were still laying mines when the next one came.
 - **How few are enough** when they fly at once: at evolution 0.7, 12 robots for ten waves on `FireWall`, one lost. At 0.95, 24 ran out on both walls, and one siege of the four was lost; with 120, 54 to 68 were left on `FireWall` and 3 to 15 on `MinedWall`.
-- **How a player holds them back is open.** The test reached into the ports. A circuit that hands out mines and packs only when no alert is on is a guess at how to do it.
+- **How a player holds them back:** the `Keeper` above. This test reached into the ports.
 
 ## Behind on research, and the later turrets
 
@@ -93,7 +160,7 @@ So the wall is safe one stage behind, and behemoths are what research is for. At
 
 ## Fed by its own pipe and belt
 
-`FireWall` with oil and rounds coming in at one end only, ten waves of 200 straight after each other, nothing mended, two seeds (`supply.py`). At evolution 0.7 unless it says otherwise.
+`FireWall` as it was, with one row of stone at 6 tiles, oil and rounds coming in at one end only, ten waves of 200 straight after each other, nothing mended, two seeds (`supply.py`). At evolution 0.7 unless it says otherwise.
 
 | Supply | Time to fill | Front | Waves held of 10 |
 |---|---|---|---|
@@ -164,5 +231,8 @@ of its copies. Behind the flamethrower wall both cost almost nothing. A polluted
 | `places.py`, `siege.py`, `siege2.py` | corners, gaps and ends; wave after wave with robots |
 | `supply.py` | the wall on its own pipe and belt, well and badly fed |
 | `later.py` | behind on research, later turrets, how many robots and when |
+| `distance.py`, `distance_report.py` | how far apart things stand |
+| `mines.py`, `mines_fast.py` | bare mines, in one wave and in ten |
+| `detect.py`, `keeper.py` | what notices an attack; the robots that wait for it |
 | `library.py` | the library's walls through the toolkit's own waves |
 | `results/` | a line for each fight |

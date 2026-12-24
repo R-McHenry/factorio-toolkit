@@ -1,4 +1,6 @@
-# FIGURES
+# A mined wall that mends itself. The Keeper's tank feels the flamethrowers fire; until 15 seconds after they stop its robots find an empty network and stay
+# home, out of the flames. Measured at evolution 0.95 (combat/README.md): six waves of 200 a minute apart cost 3 and 10 of 25 robots, and all but 1 and 3 mines were back; without the
+# clock all 25 robots burned and some 90 mines were missing.
 import MinedWall, Keeper from "defence.fk"
 
 box (0, 0) (63, 44)

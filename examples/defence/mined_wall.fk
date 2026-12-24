@@ -1,4 +1,5 @@
-# FIGURES
+# The same 64 tiles behind four rows of mines: 71 raw units a tile. Measured as fire_wall.fk is: it holds 800 too, and 200 take 84, 94 and 105 raw units from it. The
+# mines pay against behemoths only; before that the fire alone is cheaper.
 import MinedWall from "defence.fk"
 
 box (0, 0) (63, 34)

@@ -9,12 +9,12 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | | |
 |---|---|
 | Test files | 218 |
-| Tests | 2444 |
+| Tests | 2447 |
 | Of them xfail | 1 |
 | Tests naming no id | 106 |
 | Promises in SPEC.md | 320 |
-| Promises a test names | 309 |
-| Promises no test names | 11 |
+| Promises a test names | 310 |
+| Promises no test names | 10 |
 
 ## By part
 
@@ -29,14 +29,14 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 7. What stands | 7 | 7 | 0 | 68 |
 | 8. Sharing a belt | 4 | 4 | 0 | 50 |
 | 9. Reuse | 6 | 6 | 0 | 43 |
-| 10. The make script | 35 | 32 | 3 | 269 |
+| 10. The make script | 35 | 32 | 3 | 272 |
 | 11. Default policies | 2 | 2 | 0 | 58 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 11 | 11 | 0 | 209 |
 | 14. Pictures | 10 | 10 | 0 | 29 |
 | 15. The planner and its plans | 38 | 38 | 0 | 380 |
 | 16. Covers | 14 | 14 | 0 | 109 |
-| 17. The language | 48 | 47 | 1 | 346 |
+| 17. The language | 48 | 48 | 0 | 348 |
 | 18. Working with a game | 23 | 23 | 0 | 274 |
 | 19. Circuits | 20 | 18 | 2 | 98 |
 | 20. Terrain | 9 | 7 | 2 | 59 |
@@ -215,7 +215,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | O7 | 9 | test_corpus_score.py (1), test_oracle_lua_moves.py (2), test_oracle_report.py (5), test_planner_p34_rate_plan.py (1) |
 | O8 | - | - |
 | O9 | 6 | test_oracle_trains.py (6) |
-| O10 | 8 | test_oracle_waves.py (8) |
+| O10 | 11 | test_oracle_waves.py (11) |
 
 ### 11. Default policies
 
@@ -376,7 +376,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | M29 | 8 | test_design_elaborate.py (2), test_lang_p19_fluid_box.py (1), test_lang_parser.py (1), test_library_belts.py (2), test_library_p49_stock.py (1), test_oracle_waves.py (1) |
 | M30 | 9 | test_compile_store.py (2), test_design_elaborate.py (4), test_lang_p18_modules.py (1), test_lang_parser.py (2) |
 | M31 | 4 | test_covers_power.py (3), test_design_power_search_edit.py (1) |
-| M40 | - | - |
+| M40 | 2 | test_oracle_waves.py (2) |
 | M32 | 2 | test_sushi.py (2) |
 | M33 | 1 | test_sushi.py (1) |
 | M34 | 5 | test_filtered_pick.py (1), test_judge_ports.py (3), test_sushi.py (1) |
@@ -476,7 +476,6 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 - Preamble: D1 D3
 - 3. Who decides what: R5
 - 10. The make script: B1 B22 O8
-- 17. The language: M40
 - 19. Circuits: Y19 Y20
 - 20. Terrain: Z6 Z8
 
@@ -598,7 +597,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_oracle_steady_fill.py | 10 | 0 | C5 O2 O4 | C5 O2 O4 |
 | test_oracle_sushi.py | 14 | 0 | N10 | N7 N10 |
 | test_oracle_trains.py | 7 | 0 | O9 RL15 X14 | O9 |
-| test_oracle_waves.py | 8 | 0 | B18 M29 M47 O10 | O10 |
+| test_oracle_waves.py | 11 | 0 | B18 M29 M40 M47 O10 | O10 |
 | test_p59_api_swap_rule.py | 1 | 0 | X11 | X11 |
 | test_p59_hand_standing_line.py | 1 | 0 | M16 S3 | M16 S3 |
 | test_p59_layout_with_entities.py | 3 | 0 | L1 | L1 |

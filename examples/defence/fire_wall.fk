@@ -1,4 +1,6 @@
-# FIGURES
+# 64 tiles of wall from the library: two rows of stone, 15 free tiles, flamethrowers, guns behind them. Oil and rounds come in at the west end; the enemy
+# comes from the north. 68 raw units a tile. Measured (game 2.1.28, 3 seeds a size, combat/README.md): it holds 800 attackers at once at evolution 0.45, 0.7 and 0.95, each
+# with the war research of its time; 200 of them take 14, 34 and 164 raw units from it.
 import FireWall from "defence.fk"
 
 box (0, 0) (63, 24)
