@@ -1,0 +1,30 @@
+# FusionPlant: one fusion reactor, two generators standing on its north side, one cryogenic plant that cools what comes back. 100 MW at most.
+#   cells   in, west side, row 24: fusion power cells
+# It is a closed loop: it wants a first filling of cold fluoroketone, and power to start (the reactor itself draws 10 MW).
+module FusionReactor box (-3, -3) (2, 2) {
+  m = Literal<file="ents/one.ent", entity=fusion-reactor> @(0, 0)
+  port cold: in fluoroketone-cold @cells box (-3, -3) (2, 2)
+  port plasma: out fusion-plasma @cells box (-3, -3) (2, 2)
+  port fuel: in fusion-power-cell @cells box (-3, -3) (2, 2) rate=0.02/s
+}
+module FusionGenerator box (-1, -2) (1, 2) {
+  m = Literal<file="ents/one.ent", entity=fusion-generator> @(0, 0)
+  port plasma: in fusion-plasma @cells box (-1, -2) (1, 2)
+  port hot: out fluoroketone-hot @cells box (-1, -2) (1, 2)
+}
+module Cooler box (-2, -2) (2, 2) {
+  m = Literal<file="ents/works.ent", entity=cryogenic-plant, recipe=fluoroketone-cooling> @(0, 0)
+  port hot: in fluoroketone-hot @m.fluid1
+  port cold: out fluoroketone-cold @m.fluid4
+}
+module FusionPlant box (0, 0) (22, 26) {
+  r = FusionReactor @(9, 18)
+  g1 = FusionGenerator @(6, 12)
+  g2 = FusionGenerator @(11, 12)
+  c = Cooler @(18, 12)
+  port cells: in fusion-power-cell @(0, 24, w)
+  # plasma passes where the generators touch the reactor: no pipe, and no net (the router finds no way for it)
+  net h: g1.hot, g2.hot -> c.hot
+  net k: c.cold -> r.cold
+  net f: cells -> r.fuel
+}

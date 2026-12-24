@@ -15,7 +15,8 @@ def put(line):
     taken[at] = line; L.append(line)
 def aim(*sizes): return " ignore-unprioritised=true priority-list='[" + ",".join(f'"{s}-{k}-asteroid"' for s in sizes for k in ("metallic", "carbonic", "oxide")) + "]'"
 def only(item): return f" use_filters=true filters='[{{\"index\":1,\"name\":\"{item}\",\"quality\":\"normal\",\"comparator\":\"=\"}}]'"
-RAIL, GUN, ROCKET = aim("huge", "big"), aim("small", "medium"), aim("medium")
+MED = "--rails-medium" in sys.argv; NAME = "ramb" if MED else "ram"
+RAIL, GUN, ROCKET = aim(*(("huge", "big", "medium") if MED else ("huge", "big"))), aim("small", "medium"), aim("medium")
 B = "fast-transport-belt"
 mx = lambda x: -1 - x                    # the other side of the ship
 A, C = F + 6, F + 14                     # the two belts' rows
@@ -32,13 +33,15 @@ for side in (SIDE_COL, mx(SIDE_COL)):
     for y in range(A + 1, C - 1): put(f"{B} {side},{y} S")
     put(f"fast-underground-belt {side},{C - 1} S ug=in"); put(f"fast-underground-belt {side},{C + 1} S ug=out")
     for y in range(C + 2, STERN - 6): put(f"{B} {side},{y} S")
-guns = [x for x in range(2, 29, 3) if abs(x - SIDE_COL) > 2 and x + 1 != SIDE_COL]
+guns = [x for x in range(2, 29, 2) if abs(x - SIDE_COL) > 2 or x == 24]      # two abreast of every hand; the side column keeps its lane
 for x in guns:
     for g, h in ((x + 1, x), (mx(x), mx(x))): put(f"gun-turret {g},{A + 3}{GUN}"); put(f"inserter {h},{A + 1} N")
-for x in (5, 9, 13, 17, 26):
+for x in (5, 8, 11, 14, 17, 26):                                   # launchers north of belt B ...
     for c in (x, mx(x)): put(f"rocket-turret {c},{F + 11}{ROCKET}"); put(f"inserter {c},{C - 1} S")
+for x in (7, 11, 15, 27):                                          # ... and south of it
+    for c in (x, mx(x)): put(f"rocket-turret {c},{C + 3}{ROCKET}"); put(f"inserter {c},{C + 1} N")
 # --- the flanks: railguns and guns by turns along the side column
-for i, y in enumerate(range(C + 5, STERN - 8, 5)):
+for i, y in enumerate(range(C + 8, STERN - 8, 5)):
     for east in (True, False):
         col, hx = (SIDE_COL, SIDE_COL + 1) if east else (mx(SIDE_COL), mx(SIDE_COL + 1))
         pick = "W" if east else "E"
@@ -46,12 +49,16 @@ for i, y in enumerate(range(C + 5, STERN - 8, 5)):
         else: put(f"gun-turret {SIDE_COL + 3 if east else mx(SIDE_COL + 2)},{y}{GUN}"); put(f"inserter {hx},{y} {pick}")
 # --- from the hub: railgun rounds onto the left lane, uranium onto the right, rockets on a belt of their own
 put("bulk-inserter -1,-5 S" + only("railgun-ammo")); put("bulk-inserter 1,-5 S" + only("uranium-rounds-magazine")); put("bulk-inserter 3,-5 S" + only("rocket"))
+for y in (-4, -3): put(f"bulk-inserter 4,{y} W" + only("rocket"))      # three hands for the rockets: one fell behind at 170 a minute
 put(f"{B} -1,-6 N"); put(f"{B} -1,-7 E"); put(f"{B} 1,-6 N"); put(f"{B} 1,-7 W")
 for y in range(-7, C + 1, -1): put(f"{B} 0,{y} N")
 put(f"fast-underground-belt 0,{C + 1} N ug=in"); put(f"fast-underground-belt 0,{C - 1} N ug=out")
 for y in range(C - 2, A + 2, -1): put(f"{B} 0,{y} N")
 put(f"fast-splitter 0,{A + 2} N"); put(f"{B} 0,{A + 1} N"); put(f"{B} -1,{A + 1} N")
-for y in range(-6, C + 2, -1): put(f"{B} 3,{y} N")
+for y in range(-7, C + 2, -1): put(f"{B} 3,{y} N")
+put(f"{B} 3,-6 N")
+for y in range(-3, -6, -1): put(f"{B} 5,{y} N")
+put(f"{B} 5,-6 W"); put(f"{B} 4,-6 W")
 put(f"fast-splitter 3,{C + 2} N"); put(f"{B} 3,{C + 1} N"); put(f"{B} 2,{C + 1} N")
 for x in range(3, X1 + 1):
     if x != SIDE_COL: pass
@@ -60,7 +67,9 @@ for x in range(2, X0 - 1, -1): put(f"{B} {x},{C} W")
 # --- the hold: two rows of six bays a side... each touches the hub or another bay
 for x in range(6, 21, 4):
     for y in (-2, 2, 6):
-        for c in (x, -x): put(f"cargo-bay {c},{y}")
+        for c in (x, -x):
+            if c > 0 and y == -2 and x == 6: continue      # the rockets' hands stand there
+            put(f"cargo-bay {c},{y}")
 # --- the stern
 for x in (-21, -7, 7, 21): put(f"thruster {x},{STERN - 1} N")
 with open(os.path.join(SHIP, "ents", "ram.ent") if os.path.isdir(os.path.join(SHIP, "ents")) else (os.makedirs(os.path.join(SHIP, "ents")) or os.path.join(SHIP, "ents", "ram.ent")), "w") as f: f.write("# written by ram.py\n" + "\n".join(L) + "\n")
@@ -76,7 +85,7 @@ if __name__ == "__main__":
             if q in seen: print("OVERLAP", e.name, q, seen[q])
             seen[tuple(q)] = e.name
     out = [q for q in c if not (X0 <= q[0] <= X1 and F <= q[1] <= STERN + 1)]; print("outside the hull:", sorted(out)[:6])
-    write_layout(lay, os.path.join(SHIP, "out", "ram.fkp")); open(os.path.join(SHIP, "out", "ram_floor.lua"), "w").write(FLOOR % ("{%d, %d, %d, %d}" % (X0, F, X1, STERN + 1)))
+    write_layout(lay, os.path.join(SHIP, "out", NAME + ".fkp")); open(os.path.join(SHIP, "out", NAME + "_floor.lua"), "w").write(FLOOR % ("{%d, %d, %d, %d}" % (X0, F, X1, STERN + 1)))
     # every belt gives to a belt, or ends where a hand takes from it
     at = {tuple(q): e for e in lay.entities.values() for q in lay.cells(CAT, e)}; V = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}; ends = []
     for e in lay.entities.values():

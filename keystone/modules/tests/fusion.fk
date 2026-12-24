@@ -1,0 +1,5 @@
+import FusionPlant from "../fusion.fk"
+param n = 1
+f = FusionPlant @(0, 0)
+port cells: in fusion-power-cell @(-1, 24, w) rate=0.02/s
+net a: cells -> f.cells
