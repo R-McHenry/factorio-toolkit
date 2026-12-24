@@ -7,5 +7,10 @@ def run(a, b, d):      # belts from a to b, both ends in
 WAY = run((325, -147), (331, -147), "E") + run((332, -147), (332, -147), "N") + run((332, -148), (336, -148), "E") + run((337, -148), (337, -147), "S") + run((337, -146), (259, -146), "W") + run((258, -146), (258, -122), "S") + run((258, -121), (222, -121), "W")
 E = [f"b{x}_{-y} transport-belt {x},{y} {d}" for x, y, d in WAY] + [f"h{x} long-handed-inserter {x},-123 S" for x in (246, 240, 234, 228, 222)]
 open(os.path.join(OUT, "gas_fuel.fkp"), "w").write("fkp 3 gas_fuel\n" + "".join(f"e {l}\n" for l in E))
-GAS = ["  recipe @324,-142 chemical-plant solid-fuel-from-petroleum-gas      # the yard's gas into its fuel, no longer into plastic (make_gasfuel.py)", "  decon 325,-148,337,-147", "  decon 258,-146,337,-146", "  decon 258,-145,258,-121", "  at +2m", "  paste out/gas_fuel.fkp @0,0 ghosts"]
+# The casters' plastic from M11a, whose trunk stands full till purple draws on it: without it the structures stopped with the gas, the freighter waited for the structures, and the plants for purple waited in Fulgora for the freighter (the way: lab/way.py, ents/casterway.json)
+import json, sys
+sys.path.insert(0, os.path.join(HERE, "lab"))
+from way import pieces
+open(os.path.join(OUT, "caster_way.fkp"), "w").write("fkp 3 caster_way\ne s fast-splitter 200,-210 W\n" + "".join(f"e {l}\n" for l in pieces("b", json.load(open(os.path.join(HERE, "ents", "casterway.json"))))))
+GAS = ["  recipe @324,-142 chemical-plant solid-fuel-from-petroleum-gas      # the yard's gas into its fuel, no longer into plastic (make_gasfuel.py)", "  decon 325,-148,337,-147", "  decon 258,-146,337,-146", "  decon 258,-145,258,-121", "  at +2m", "  paste out/gas_fuel.fkp @0,0 ghosts", "  paste out/caster_way.fkp @0,0 ghosts force      # and the casters on the new works' plastic"]
 if __name__ == "__main__": print(len(E), "pieces")

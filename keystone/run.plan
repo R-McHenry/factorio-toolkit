@@ -4095,6 +4095,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       decon 258,-145,258,-121
       at +2m
       paste out/gas_fuel.fkp @0,0 ghosts
+      paste out/caster_way.fkp @0,0 ghosts force      # and the casters on the new works' plastic
       sv_m11a: save m11a
     ]
     [ # yellow: robots feed it
