@@ -11,10 +11,11 @@ stage. A perfect opening with no idea of the middle is worth little, and so is a
 You have the fk toolkit to design with and as many private games as you need to test in. **You are not playing yet.** Ten hours of
 planning before the real run is fine, and so is more. An early start earns nothing.
 
-## First, the whole game in outline
+## First, a sketch of the whole game
 
-Before you draw anything in detail, write one page that covers the entire game. Estimates are what is wanted here, good to a factor of
-two and marked as estimates. Work from the end:
+Before you work on any factory, sketch the entire plan from the kit to the solar system edge. It is a rough sketch: a few minutes' work, with
+estimates good to a factor of two. What matters is that it is **connected**: every stage is there, and each one's needs are roughly met by what
+the stages before it give, with no hole in between. Work from the end:
 
 1. **The ship that reaches the edge.** Start from the best the game offers by then: a large hull, railguns as a main weapon, and room for
    the ammunition and the power they need. Do not start from the smallest ship that might survive.
@@ -28,31 +29,23 @@ two and marked as estimates. Work from the end:
 Then put it on the ground. Everything stands on the same map, so choose sites for the late factories as well as the early ones, and write
 down the bus, its lanes, the spacing and the directions.
 
-Expect the outline to be wrong in places. It is there to show the shape of the game, and you will correct it as you measure.
+Expect the sketch to be wrong in places. Redo it whenever you have learned something, since it costs only minutes, and keep it connected from
+start to finish at all times.
 
-## Then, finer and finer, everywhere at once
+**This is the only gate.** Without a connected sketch of the whole plan, do not work on factories. With one, everything is open.
 
-Every stage of the outline has a level:
+## Then, any factory, at any stage
 
-| level | the stage is |
-|---|---|
-| 0 | not thought about |
-| 1 | estimated: a card with numbers worked out |
-| 2 | drawn: its main factory, ship or landing exists as a design and compiles |
-| 3 | benched: it runs in a private game, with stand-ins for what its neighbours should give |
-| 4 | joined: played fairly from what the stage before it really left behind |
+Design whatever stage of the game you like, in any order: the last ship, a factory for low density structures and circuits, a landing, the opening.
+Nothing has to wait for the stages before it. In a private game you have free items, free research and free buildings, so a factory
+from hour twenty can be drawn and tested as easily as one from the first ten minutes. The sketch tells you what to feed it and what it should give.
 
-**No stage may be more than one level ahead of the least finished one.** So the whole game is estimated before the opening is benched, and the ship
-is drawn before the mall is joined to anything. Within that rule, take the stage where you know least.
-
-This matters because the two ends are not equally tempting. The early base answers within minutes whether something works, and there is
-always one more thing to improve in it. A flight or a landing takes far longer to test. Left to itself, the work slides to the start.
-
-- **When a stage sticks, leave it.** After three failed tries at the same thing, write down what is known, put a stand-in of a stated size in its
-  place, and go to another stage. Come back when its level is the lowest.
-- **When a measurement changes a stage, look at its neighbours straight away,** and correct the outline.
-- **Sketch examples.** If you do not know what the middle looks like, draw one typical factory from it, such as one for low density
-  structures and circuits, at the size the outline asks for. It will teach you more than another number.
+- **Choose from the whole sketch each time.** When you finish something, look at the sketch again and ask what in the entire game is
+  least known or matters most. The early base answers within minutes whether something works, and there is always one more thing to improve in it, so
+  the work slides there if you do not look up.
+- **When something sticks, leave it.** After three failed tries at the same thing, write down what is known, put a stand-in of a stated size in its
+  place, and work on something else for a while.
+- **When a measurement changes a stage, correct the sketch** and look at its neighbours.
 
 ## A card for every stage
 
@@ -60,7 +53,7 @@ Keep them together in one file, short enough to read in one sitting:
 
 | | |
 |---|---|
-| **Level** | 0 to 4 |
+| **State** | sketched, drawn, tested with free items, or joined to the stage before it |
 | **Gives** | items and rates, stock, research, reach |
 | **Needs, once** | what it takes to build and start it, as counts |
 | **Needs, running** | rates, power, fluids |
@@ -68,8 +61,8 @@ Keep them together in one file, short enough to read in one sitting:
 | **Shown by** | the arithmetic, the bench or the play behind the numbers |
 | **Still standing in** | its stand-ins (below) |
 
-One stage's *needs* are its neighbour's goal. Keep a table at the top of the file with every stage in order, its level, and whether the stage
-before it gives what it needs. That table is your measure of progress.
+One stage's *needs* are its neighbour's goal. Keep the sketch at the top of the file as a table: every stage in order, its
+state, and whether the stages before it give what it needs. That table is your measure of progress.
 
 ## Stand-ins
 
@@ -89,7 +82,7 @@ Only designs, plans and measurements leave the bench. No item, save or research 
 
 You decide. It is when all of this is true:
 
-1. Every stage is at level 4, and the list of stand-ins is empty.
+1. Every stage is joined to the one before it, and played fairly from what that one really left behind. The list of stand-ins is empty.
 2. Every stage's needs are met by what its neighbour was *measured* to give, in the order the technologies allow.
 3. The risky moments have each worked several times, with room to spare: clearing nests, each landing, each ship's trip,
    and above all the last one.
@@ -120,7 +113,7 @@ different bases will not join up. Check any number that you lean on.
 - **A bus with an open end.** Load it at one end and let it grow at the other, with small factories lined up along it. Leave more room
   than you think you need.
 - **Modules with ports, joined by nets.** Then moving something means compiling again, not drawing belts again.
-- **Finish a module when it is benched, not before.** At level 2 a rough drawing is right. At level 3 it becomes a piece that others can pick up: it
+- **Finish a module once it has proved itself.** A rough drawing is right at first. When a design works and the plan will use it, make it a piece to pick up: it
   stands anywhere, its ports say what goes in and out and at what rate, its size is a parameter where that helps, and one list says what
   each module is for.
 - **Let the factory decide what repeats.** Stock limits, reactor fuel and oil cracking belong in circuits, not in the plan.
@@ -175,6 +168,6 @@ yourself: scarce things like medium poles must last until you can make them.
 
 ## Telling Rory how it goes
 
-Every hour or so, and whenever a stage changes level: the table of all stages with their levels, what moved, what is stuck, and what comes
+Every hour or so, and whenever a stage changes state: the table of all stages, what moved, what is stuck, and what comes
 next, in a few plain sentences. Add a picture when there is something to see. Say plainly what failed and what has not been tested.
 Then carry on without waiting for an answer. If Rory writes, that comes first.

@@ -34,9 +34,12 @@ Planning before playing, cards with gives and needs, stand-ins with a size, one 
 
 ## What the new version does (`KICKOFF-2.md`)
 
-- **The whole game in outline comes first,** end first: ship, research bill, late factory, then the stages down to the kit.
-- **Every stage has a level from 0 to 4,** and no stage may be more than one level ahead of the least finished one. That is a rule one can check.
+- **A connected sketch of the whole game comes first,** end first: ship, research bill, late factory, then the stages down to the kit. It takes minutes, and is
+  redone whenever something is learned.
+- **That is the only gate.** With the sketch in place, any factory at any stage may be designed, in any order, with free items.
 - **The report is the table of all stages,** so a lopsided plan shows at a glance.
 - **A stage that sticks is left** after three tries, with a stand-in of a stated size.
 - **The ship starts from the best the game has,** and the research and the late factory are sized from it.
-- **Modules are polished at level 3,** not before.
+- **Modules are polished once they have proved themselves,** not before.
+
+An earlier draft let no stage get more than one level ahead of the least finished one. That was dropped: it would have held factories back for no good reason.
