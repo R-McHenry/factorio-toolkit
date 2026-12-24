@@ -4162,9 +4162,10 @@ paste out/opening_frame.fkp @0,0 ghosts
   )
 ]
 # ---- albatross
-[ when built sv_m11b
+[ when built sv_shop
   (
-    [ # its pack and its floor
+    [ # its pack and its floor, when purple works (its first bench at 56,-106): from the shop on her floor took every structure, the freighter waited for hers, and the plants for purple waited in Fulgora for the freighter
+      when finished @56,-106 >= 5
       when have space-platform-starter-pack >= 1
       game --file platform.lua create name=albatross
       when used space-platform-starter-pack >= 3
@@ -4363,7 +4364,7 @@ on gleba_downg repeat 10m when done gleba_lateg and stands radar < 3 and built s
 on gleba_landg repeat 1m when done gleba_lateg and stands radar < 3 and built sv_fulgora do game --file spider.lua deploy surface=gleba x=-102 y=-292 radius=6 label=spider-g
 on m10_keep repeat 1m when alert no-research and built sv_fulgora do research coal-liquefaction
 on m11_keep repeat 1m when alert no-research and built sv_m10 do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 mining-productivity-2
-on albatross_study repeat 1m when alert no-research and built sv_m11b do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 stronger-explosives-3 physical-projectile-damage-6 weapon-shooting-speed-6 stronger-explosives-4 carbon-fiber rocket-turret stronger-explosives-6 asteroid-reprocessing advanced-asteroid-processing planet-discovery-aquilo speed-module-2 circuit-network automation-3 speed-module
+on albatross_study repeat 1m when alert no-research and built sv_shop do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 stronger-explosives-3 physical-projectile-damage-6 weapon-shooting-speed-6 stronger-explosives-4 carbon-fiber rocket-turret stronger-explosives-6 asteroid-reprocessing advanced-asteroid-processing planet-discovery-aquilo speed-module-2 circuit-network automation-3 speed-module
 on aquilo_study2 repeat 1m when alert no-research and built sv_albatross do research quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge
 on aquilo_boarda repeat 5m when done aquilo_folda and stands radar < 4 and built sv_albatross do game --file lua/spider.lua board x=-65 y=-279 unit=spider-g surface=gleba ship=albatross aboard=cargo-landing-pad:1,roboport:1,concrete:200,heat-pipe:253,rocket-fuel:600,heating-tower:3,chemical-plant:3,medium-electric-pole:30,solar-panel:11,requester-chest:6,storage-chest:3,steam-turbine:2,heat-exchanger:2,offshore-pump:1,pumpjack:1,ice:50,construction-robot:50,logistic-robot:10
 on aquilo_upa repeat 10m when done aquilo_folda and stands radar < 4 and built sv_albatross do game --file lua/spider.lua launch x=-65 y=-279 platform=albatross surface=gleba with=spidertron

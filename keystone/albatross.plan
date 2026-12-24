@@ -1,6 +1,7 @@
 # M12a: the far freighter (written by make_aquilo.py)
-from m11b
-[ # its pack and its floor
+from shop
+[ # its pack and its floor, when purple works (its first bench at 56,-106): from the shop on her floor took every structure, the freighter waited for hers, and the plants for purple waited in Fulgora for the freighter
+  when finished @56,-106 >= 5
   when have space-platform-starter-pack >= 1
   game --file platform.lua create name=albatross
   when used space-platform-starter-pack >= 3
