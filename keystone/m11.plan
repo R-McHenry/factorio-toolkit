@@ -98,6 +98,9 @@ from m10
   l: paste out/m11a.fkp @0,0 ghosts
   m: paste out/m11a_mine.fkp @0,0 ghosts
   when built w and built g and built l and built m
+  decon 202,-108,202,-108
+  at +15s
+  paste out/plastic_lanes.fkp @0,0 ghosts force      # the yard's own plastic next to the casters' hands (make_lanes.py)
   save m11a
 ]
 [ # yellow: robots feed it

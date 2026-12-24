@@ -2334,12 +2334,13 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made barrel >= 10
       carry barrel 10 in @116,5 --name steel-chest --slot 0
       recipe @286,194 assembling-machine-2 iron-stick
-      when have iron-plate >= 60
-      carry iron-plate 60 in @289,193 --name steel-chest --slot 7
-      when have iron-stick >= 120
+      when have iron-plate >= 110
+      carry iron-plate 100 in @289,193 --name steel-chest --slot 7
+      carry iron-plate 10 in @289,193 --name steel-chest --slot 8
+      when have iron-stick >= 220
       recipe @286,194 assembling-machine-2 cargo-landing-pad
       when have steel-plate >= 25
-      carry steel-plate 25 in @289,193 --name steel-chest --slot 8
+      carry steel-plate 25 in @289,193 --name steel-chest --slot 9
       when have processing-unit >= 10
       carry processing-unit 10 in @289,194 --name steel-chest --slot 6
       when have concrete >= 200
@@ -2348,14 +2349,14 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made cargo-landing-pad >= 2
       recipe @286,194 assembling-machine-2 radar
       when have iron-plate >= 40
-      carry iron-plate 40 in @289,193 --name steel-chest --slot 9
+      carry iron-plate 40 in @289,193 --name steel-chest --slot 10
       when have iron-gear-wheel >= 20
       carry iron-gear-wheel 20 in @289,194 --name steel-chest --slot 7
       when have electronic-circuit >= 20
       carry electronic-circuit 20 in @289,195 --name steel-chest --slot 9
     ]
     [ when built m7_h
-      when have stone-brick >= 500 and have iron-ore >= 190
+      when have stone-brick >= 500 and have iron-ore >= 210
       carry stone-brick 100 in @59,37 --name steel-chest --slot 15
       carry stone-brick 100 in @59,37 --name steel-chest --slot 16
       carry stone-brick 100 in @59,37 --name steel-chest --slot 17
@@ -2364,24 +2365,30 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry iron-ore 50 in @59,37 --name steel-chest --slot 20
       carry iron-ore 50 in @59,37 --name steel-chest --slot 21
       carry iron-ore 50 in @59,37 --name steel-chest --slot 22
-      carry iron-ore 40 in @59,37 --name steel-chest --slot 23
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 23
+      carry iron-ore 10 in @59,37 --name steel-chest --slot 24
       at +5m
-      when have stone-brick >= 400
-      carry stone-brick 100 in @59,37 --name steel-chest --slot 24
+      when have stone-brick >= 500
       carry stone-brick 100 in @59,37 --name steel-chest --slot 25
       carry stone-brick 100 in @59,37 --name steel-chest --slot 26
       carry stone-brick 100 in @59,37 --name steel-chest --slot 27
-      when have concrete >= 1290 and have iron-stick >= 112
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 28
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 29
+      when have concrete >= 1530 and have iron-stick >= 208
       recipe @62,37 assembling-machine-2 refined-concrete
-      when have concrete >= 280
-      carry concrete 100 in @59,37 --name steel-chest --slot 28
-      carry concrete 100 in @59,37 --name steel-chest --slot 29
-      carry concrete 80 in @59,37 --name steel-chest --slot 30
-      when have iron-stick >= 112
-      carry iron-stick 100 in @59,37 --name steel-chest --slot 31
-      carry iron-stick 12 in @59,37 --name steel-chest --slot 32
-      when have steel-plate >= 14
-      carry steel-plate 14 in @59,37 --name steel-chest --slot 33
+      when have concrete >= 520
+      carry concrete 100 in @59,37 --name steel-chest --slot 30
+      carry concrete 100 in @59,37 --name steel-chest --slot 31
+      carry concrete 100 in @59,37 --name steel-chest --slot 32
+      carry concrete 100 in @59,37 --name steel-chest --slot 33
+      carry concrete 100 in @59,37 --name steel-chest --slot 34
+      carry concrete 20 in @59,37 --name steel-chest --slot 35
+      when have iron-stick >= 208
+      carry iron-stick 100 in @59,37 --name steel-chest --slot 36
+      carry iron-stick 100 in @59,37 --name steel-chest --slot 37
+      carry iron-stick 8 in @59,37 --name steel-chest --slot 38
+      when have steel-plate >= 26
+      carry steel-plate 26 in @59,37 --name steel-chest --slot 39
     ]
     [ when built m7_h and have advanced-circuit >= 120      # carriers for the planet: M4's robot works make them still
       carry advanced-circuit 120 in @217,185 --name steel-chest --slot 3
@@ -2533,19 +2540,19 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # concrete for the pad, trip 2 and the silo
       recipe @62,37 assembling-machine-2 concrete
       when have stone-brick >= 500 and have iron-ore >= 100
-      carry stone-brick 100 in @59,37 --name steel-chest --slot 34
-      carry stone-brick 100 in @59,37 --name steel-chest --slot 35
-      carry stone-brick 100 in @59,37 --name steel-chest --slot 36
-      carry stone-brick 100 in @59,37 --name steel-chest --slot 37
-      carry stone-brick 100 in @59,37 --name steel-chest --slot 38
-      carry iron-ore 50 in @59,37 --name steel-chest --slot 39
-      carry iron-ore 50 in @59,37 --name steel-chest --slot 40
-      at +5m
-      when have stone-brick >= 250 and have iron-ore >= 50
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 40
       carry stone-brick 100 in @59,37 --name steel-chest --slot 41
       carry stone-brick 100 in @59,37 --name steel-chest --slot 42
-      carry stone-brick 50 in @59,37 --name steel-chest --slot 43
-      carry iron-ore 50 in @59,37 --name steel-chest --slot 44
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 43
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 44
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 45
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 46
+      at +5m
+      when have stone-brick >= 250 and have iron-ore >= 50
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 47
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 0
+      carry stone-brick 50 in @59,37 --name steel-chest --slot 1
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 2
     ]
     [ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)
       recipe @286,190 assembling-machine-2 fast-transport-belt
@@ -2603,7 +2610,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # bench c
       recipe @286,194 assembling-machine-2 cargo-landing-pad
       when have steel-plate >= 25
-      carry steel-plate 25 in @289,193 --name steel-chest --slot 10
+      carry steel-plate 25 in @289,193 --name steel-chest --slot 11
       when have processing-unit >= 10
       carry processing-unit 10 in @289,194 --name steel-chest --slot 8
       when have concrete >= 200
@@ -2612,13 +2619,13 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made cargo-landing-pad >= 3
       recipe @286,194 assembling-machine-2 copper-cable
       when have copper-plate >= 120
-      carry copper-plate 100 in @289,193 --name steel-chest --slot 11
-      carry copper-plate 20 in @289,193 --name steel-chest --slot 12
+      carry copper-plate 100 in @289,193 --name steel-chest --slot 12
+      carry copper-plate 20 in @289,193 --name steel-chest --slot 13
       when have copper-cable >= 240
       recipe @286,194 assembling-machine-2 lightning-rod
       when have steel-plate >= 176
-      carry steel-plate 100 in @289,193 --name steel-chest --slot 13
-      carry steel-plate 76 in @289,193 --name steel-chest --slot 14
+      carry steel-plate 100 in @289,193 --name steel-chest --slot 14
+      carry steel-plate 76 in @289,193 --name steel-chest --slot 15
       when have copper-cable >= 264
       carry copper-cable 200 in @289,194 --name steel-chest --slot 9
       carry copper-cable 64 in @289,194 --name steel-chest --slot 10
@@ -2627,13 +2634,13 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made lightning-rod >= 22
       recipe @286,194 assembling-machine-2 boiler
       when have pipe >= 16
-      carry pipe 16 in @289,193 --name steel-chest --slot 15
+      carry pipe 16 in @289,193 --name steel-chest --slot 16
       when have stone-furnace >= 4
       carry stone-furnace 4 in @289,194 --name steel-chest --slot 11
       when made boiler >= 4
       recipe @286,194 assembling-machine-2 substation
       when have steel-plate >= 30
-      carry steel-plate 30 in @289,193 --name steel-chest --slot 16
+      carry steel-plate 30 in @289,193 --name steel-chest --slot 17
       when have copper-cable >= 18
       carry copper-cable 18 in @289,194 --name steel-chest --slot 12
       when have advanced-circuit >= 15
@@ -2641,7 +2648,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made substation >= 4
       recipe @286,194 assembling-machine-2 requester-chest
       when have steel-chest >= 6
-      carry steel-chest 6 in @289,193 --name steel-chest --slot 17
+      carry steel-chest 6 in @289,193 --name steel-chest --slot 18
       when have electronic-circuit >= 18
       carry electronic-circuit 18 in @289,194 --name steel-chest --slot 13
       when have advanced-circuit >= 6
@@ -2649,7 +2656,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made requester-chest >= 49
       recipe @286,194 assembling-machine-2 storage-chest
       when have steel-chest >= 4
-      carry steel-chest 4 in @289,193 --name steel-chest --slot 18
+      carry steel-chest 4 in @289,193 --name steel-chest --slot 19
       when have electronic-circuit >= 12
       carry electronic-circuit 12 in @289,194 --name steel-chest --slot 14
       when have advanced-circuit >= 4
@@ -2738,18 +2745,18 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # concrete for the pad, the towers and the silo
       recipe @62,37 assembling-machine-2 concrete
       when have stone-brick >= 500 and have iron-ore >= 100
-      carry stone-brick 100 in @59,37 --name steel-chest --slot 45
-      carry stone-brick 100 in @59,37 --name steel-chest --slot 46
-      carry stone-brick 100 in @59,37 --name steel-chest --slot 47
-      carry stone-brick 100 in @59,37 --name steel-chest --slot 0
-      carry stone-brick 100 in @59,37 --name steel-chest --slot 1
-      carry iron-ore 50 in @59,37 --name steel-chest --slot 2
-      carry iron-ore 50 in @59,37 --name steel-chest --slot 3
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 3
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 4
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 5
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 6
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 7
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 8
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 9
       at +5m
       when have stone-brick >= 150 and have iron-ore >= 30
-      carry stone-brick 100 in @59,37 --name steel-chest --slot 4
-      carry stone-brick 50 in @59,37 --name steel-chest --slot 5
-      carry iron-ore 30 in @59,37 --name steel-chest --slot 6
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 10
+      carry stone-brick 50 in @59,37 --name steel-chest --slot 11
+      carry iron-ore 30 in @59,37 --name steel-chest --slot 12
     ]
     [ # rockets for the spider: two to a sulfur and a coal, two plates each
       gleba_rk: paste out/rockets.fkp @0,0 ghosts
@@ -2983,7 +2990,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # bench c
       recipe @286,194 assembling-machine-2 cargo-landing-pad
       when have steel-plate >= 25
-      carry steel-plate 25 in @289,193 --name steel-chest --slot 19
+      carry steel-plate 25 in @289,193 --name steel-chest --slot 20
       when have processing-unit >= 10
       carry processing-unit 10 in @289,194 --name steel-chest --slot 15
       when have concrete >= 200
@@ -2992,30 +2999,30 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made cargo-landing-pad >= 4
       recipe @286,194 assembling-machine-2 boiler
       when have pipe >= 24
-      carry pipe 24 in @289,193 --name steel-chest --slot 20
+      carry pipe 24 in @289,193 --name steel-chest --slot 21
       when have stone-furnace >= 6
       carry stone-furnace 6 in @289,194 --name steel-chest --slot 16
       when made boiler >= 10
       recipe @286,194 assembling-machine-2 heat-pipe
       when have copper-plate >= 360
-      carry copper-plate 100 in @289,193 --name steel-chest --slot 21
       carry copper-plate 100 in @289,193 --name steel-chest --slot 22
       carry copper-plate 100 in @289,193 --name steel-chest --slot 23
-      carry copper-plate 60 in @289,193 --name steel-chest --slot 24
+      carry copper-plate 100 in @289,193 --name steel-chest --slot 24
+      carry copper-plate 60 in @289,193 --name steel-chest --slot 25
       when have steel-plate >= 180
       carry steel-plate 100 in @289,194 --name steel-chest --slot 17
       carry steel-plate 80 in @289,194 --name steel-chest --slot 18
       when made heat-pipe >= 24
       recipe @286,194 assembling-machine-2 burner-inserter
       when have iron-plate >= 1
-      carry iron-plate 1 in @289,193 --name steel-chest --slot 25
+      carry iron-plate 1 in @289,193 --name steel-chest --slot 26
       when have iron-gear-wheel >= 1
       carry iron-gear-wheel 1 in @289,194 --name steel-chest --slot 19
       when made burner-inserter >= 1
       when research heating-tower      # opened by the first copper stromatolite the spider picks: the ship waits over Nauvis for them
       recipe @286,194 assembling-machine-2 heating-tower
       when have boiler >= 6
-      carry boiler 6 in @289,193 --name steel-chest --slot 26
+      carry boiler 6 in @289,193 --name steel-chest --slot 27
       when have heat-pipe >= 15
       carry heat-pipe 15 in @289,194 --name steel-chest --slot 20
       when have concrete >= 60
@@ -3329,11 +3336,11 @@ paste out/opening_frame.fkp @0,0 ghosts
       recipe @66,37 assembling-machine-2 rocket-silo
       recipe @62,37 assembling-machine-2 concrete
       when have stone-brick >= 250
-      carry stone-brick 100 in @59,37 --name steel-chest --slot 7
-      carry stone-brick 100 in @59,37 --name steel-chest --slot 8
-      carry stone-brick 50 in @59,37 --name steel-chest --slot 9
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 13
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 14
+      carry stone-brick 50 in @59,37 --name steel-chest --slot 15
       when have iron-ore >= 50
-      carry iron-ore 50 in @59,37 --name steel-chest --slot 10
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 16
       when have stone-brick >= 250
       carry stone-brick 100 in @69,33 --name steel-chest --slot 6
       carry stone-brick 100 in @69,33 --name steel-chest --slot 7
@@ -3367,11 +3374,11 @@ paste out/opening_frame.fkp @0,0 ghosts
       recipe @66,37 assembling-machine-2 rocket-silo
       recipe @62,37 assembling-machine-2 concrete
       when have stone-brick >= 250
-      carry stone-brick 100 in @59,37 --name steel-chest --slot 11
-      carry stone-brick 100 in @59,37 --name steel-chest --slot 12
-      carry stone-brick 50 in @59,37 --name steel-chest --slot 13
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 17
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 18
+      carry stone-brick 50 in @59,37 --name steel-chest --slot 19
       when have iron-ore >= 50
-      carry iron-ore 50 in @59,37 --name steel-chest --slot 14
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 20
       when have stone-brick >= 250
       carry stone-brick 100 in @69,33 --name steel-chest --slot 10
       carry stone-brick 100 in @69,33 --name steel-chest --slot 11
@@ -3405,11 +3412,11 @@ paste out/opening_frame.fkp @0,0 ghosts
       recipe @66,37 assembling-machine-2 rocket-silo
       recipe @62,37 assembling-machine-2 concrete
       when have stone-brick >= 250
-      carry stone-brick 100 in @59,37 --name steel-chest --slot 15
-      carry stone-brick 100 in @59,37 --name steel-chest --slot 16
-      carry stone-brick 50 in @59,37 --name steel-chest --slot 17
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 21
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 22
+      carry stone-brick 50 in @59,37 --name steel-chest --slot 23
       when have iron-ore >= 50
-      carry iron-ore 50 in @59,37 --name steel-chest --slot 18
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 24
       when have stone-brick >= 250
       carry stone-brick 100 in @69,33 --name steel-chest --slot 14
       carry stone-brick 100 in @69,33 --name steel-chest --slot 15
@@ -3639,6 +3646,9 @@ paste out/opening_frame.fkp @0,0 ghosts
       m11_l: paste out/m11a.fkp @0,0 ghosts
       m11_m: paste out/m11a_mine.fkp @0,0 ghosts
       when built m11_w and built m11_g and built m11_l and built m11_m
+      decon 202,-108,202,-108
+      at +15s
+      paste out/plastic_lanes.fkp @0,0 ghosts force      # the yard's own plastic next to the casters' hands (make_lanes.py)
       sv_m11a: save m11a
     ]
     [ # yellow: robots feed it
@@ -3692,7 +3702,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when used space-platform-starter-pack >= 3
       at +2m
       game --file ../spine/out/albatross_floor.lua surface=platform-3
-      when research rocket-turret and research assembling-machine-3 and research circuit-network
+      when research rocket-turret and research automation-3 and research circuit-network
       at +90m      # two thousand tiles, fifty to a rocket
       albatross_hull: paste ../spine/out/albatross.fkp @0,0 ghosts on platform-3
       game --file ../spine/lua/meter.lua surface=platform-3      # on the ghost: with nothing to tell them the crushers filled the hold with ore, and the last four parts had no slot

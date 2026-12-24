@@ -6,7 +6,7 @@ from shop
   when used space-platform-starter-pack >= 3
   at +2m
   game --file ../spine/out/albatross_floor.lua surface=platform-3
-  when research rocket-turret and research assembling-machine-3 and research circuit-network
+  when research rocket-turret and research automation-3 and research circuit-network
   at +90m      # two thousand tiles, fifty to a rocket
   hull: paste ../spine/out/albatross.fkp @0,0 ghosts on platform-3
   game --file ../spine/lua/meter.lua surface=platform-3      # on the ghost: with nothing to tell them the crushers filled the hold with ore, and the last four parts had no slot

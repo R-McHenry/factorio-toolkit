@@ -42,7 +42,7 @@ STUDY = "production-science-pack utility-science-pack stronger-explosives-3 phys
 if __name__ == "__main__":
     ship = ["# M12a: the far freighter (written by make_aquilo.py)", "from shop",
       "[ # its pack and its floor", "  when have space-platform-starter-pack >= 1", "  game --file platform.lua create name=albatross", "  when used space-platform-starter-pack >= 3", "  at +2m", f"  game --file {S}/out/albatross_floor.lua surface={P3}",
-      "  when research rocket-turret and research assembling-machine-3 and research circuit-network", "  at +90m      # two thousand tiles, fifty to a rocket", f"  hull: paste {S}/out/albatross.fkp @0,0 ghosts on {P3}", f"  game --file {S}/lua/meter.lua surface={P3}      # on the ghost: with nothing to tell them the crushers filled the hold with ore, and the last four parts had no slot",
+      "  when research rocket-turret and research automation-3 and research circuit-network", "  at +90m      # two thousand tiles, fifty to a rocket", f"  hull: paste {S}/out/albatross.fkp @0,0 ghosts on {P3}", f"  game --file {S}/lua/meter.lua surface={P3}      # on the ghost: with nothing to tell them the crushers filled the hold with ore, and the last four parts had no slot",
       "  when built hull", "  game --file out/cargo_aquilo.lua hub=albatross trip=far as=own", "  save albatross", "]",
       f"on study repeat 1m when alert no-research do research {STUDY} circuit-network automation-3 speed-module", "end +1200m", ""]
     put("../albatross.plan", "\n".join(ship))

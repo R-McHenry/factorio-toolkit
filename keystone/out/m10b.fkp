@@ -39,7 +39,7 @@ e ld/l1/m/m foundry 215,-101 recipe=casting-low-density-structure
 e ld/l2/m/m foundry 225,-101 recipe=casting-low-density-structure
 e sl/l/b transport-belt 248,-106 S
 e sl/l/c passive-provider-chest 248,-104
-e sl/l/h fast-inserter 248,-105
+e sl/l/h fast-inserter 248,-105 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"low-density-structure","type":"item"}}'
 e ~a/b0 transport-belt 212,-74 W net=a
 e ~a/b1 transport-belt 211,-74 W net=a
 e ~a/b2 transport-belt 210,-74 W net=a
