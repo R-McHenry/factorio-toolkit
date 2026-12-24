@@ -1,13 +1,13 @@
 {
- "version": "2.1.27",
+ "version": "2.1.28",
  "mods": {
-  "base": "2.1.27",
-  "elevated-rails": "2.1.27",
-  "recycler": "2.1.27",
-  "quality": "2.1.27",
-  "space-age": "2.1.27"
+  "base": "2.1.28",
+  "elevated-rails": "2.1.28",
+  "recycler": "2.1.28",
+  "quality": "2.1.28",
+  "space-age": "2.1.28"
  },
- "source": "read from the game over RCON in a private planner game (tools/read_facts.py, Factorio 2.1.27, mods base, elevated-rails, quality, recycler, space-age): prototypes.entity, .item, .fluid, .recipe, .virtual_signal, .quality; wire connectors and signals from entities created on the lab surface",
+ "source": "read from the game over RCON in a private planner game (tools/read_facts.py, Factorio 2.1.28, mods base, elevated-rails, quality, recycler, space-age): prototypes.entity, .item, .fluid, .recipe, .virtual_signal, .quality; wire connectors and signals from entities created on the lab surface",
  "notes": {
   "energy_w": "W: energy_usage (or get_max_energy_usage) x 60 ticks",
   "steam_per_s": "a boiler: energy_w / ((target - water's default temperature) x steam's heat capacity); an engine or turbine: fluid_usage_per_tick x 60",
@@ -155,7 +155,111 @@
     "speed"
    ],
    "distribution_effectivity": 1.5,
-   "supply_area_distance": 3
+   "effectivity_per_quality_level": 0.2,
+   "supply_area_distance": 3,
+   "beacon_counter": "same_type",
+   "profile": [
+    1.0,
+    0.7071,
+    0.5773,
+    0.5,
+    0.4472,
+    0.4082,
+    0.3779,
+    0.3535,
+    0.3333,
+    0.3162,
+    0.3015,
+    0.2886,
+    0.2773,
+    0.2672,
+    0.2581,
+    0.25,
+    0.2425,
+    0.2357,
+    0.2294,
+    0.2236,
+    0.2182,
+    0.2132,
+    0.2085,
+    0.2041,
+    0.2,
+    0.1961,
+    0.1924,
+    0.1889,
+    0.1856,
+    0.1825,
+    0.1796,
+    0.1767,
+    0.174,
+    0.1714,
+    0.169,
+    0.1666,
+    0.1643,
+    0.1622,
+    0.1601,
+    0.1581,
+    0.1561,
+    0.1543,
+    0.1524,
+    0.1507,
+    0.149,
+    0.1474,
+    0.1458,
+    0.1443,
+    0.1428,
+    0.1414,
+    0.14,
+    0.1386,
+    0.1373,
+    0.136,
+    0.1348,
+    0.1336,
+    0.1324,
+    0.1313,
+    0.1301,
+    0.129,
+    0.128,
+    0.127,
+    0.1259,
+    0.125,
+    0.124,
+    0.123,
+    0.1221,
+    0.1212,
+    0.1203,
+    0.1195,
+    0.1186,
+    0.1178,
+    0.117,
+    0.1162,
+    0.1154,
+    0.1147,
+    0.1139,
+    0.1132,
+    0.1125,
+    0.1118,
+    0.1111,
+    0.1104,
+    0.1097,
+    0.1091,
+    0.1084,
+    0.1078,
+    0.1072,
+    0.1066,
+    0.1059,
+    0.1054,
+    0.1048,
+    0.1042,
+    0.1036,
+    0.1031,
+    0.1025,
+    0.102,
+    0.1015,
+    0.101,
+    0.1005,
+    0.1
+   ]
   },
   "big-electric-pole": {
    "type": "electric-pole"
@@ -226,13 +330,21 @@
    "energy_w": 300000,
    "drain_w": 0,
    "priority": "secondary-input",
+   "researching_speed": 2,
    "module_slots": 4,
    "allowed_effects": [
     "consumption",
     "pollution",
     "productivity",
     "speed"
-   ]
+   ],
+   "speed_by_quality": {
+    "normal": 2,
+    "uncommon": 2.6,
+    "rare": 3.2,
+    "epic": 3.8,
+    "legendary": 5
+   }
   },
   "boiler": {
    "type": "boiler",
@@ -747,13 +859,21 @@
    "energy_w": 60000,
    "drain_w": 0,
    "priority": "secondary-input",
+   "researching_speed": 1,
    "module_slots": 2,
    "allowed_effects": [
     "consumption",
     "pollution",
     "productivity",
     "speed"
-   ]
+   ],
+   "speed_by_quality": {
+    "normal": 1,
+    "uncommon": 1.3,
+    "rare": 1.6,
+    "epic": 1.9,
+    "legendary": 2.5
+   }
   },
   "land-mine": {
    "type": "land-mine",
@@ -1328,6 +1448,13 @@
    "fluid_results": true,
    "infinite": true
   }
+ },
+ "character": {
+  "crafting_categories": [
+   "crafting",
+   "hand-crafting"
+  ],
+  "mining_speed": 0.5
  },
  "fuels": {
   "bioflux": {
@@ -3174,6 +3301,7 @@
     "captive-spawner-process"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "biter-egg-recycling": {
@@ -4162,7 +4290,8 @@
    "categories": [
     "crafting-with-fluid"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "crude-oil-barrel-recycling": {
    "effects": [
@@ -4689,7 +4818,8 @@
    "categories": [
     "crafting-with-fluid"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "empty-fluoroketone-cold-barrel": {
    "effects": [
@@ -4700,7 +4830,8 @@
    "categories": [
     "crafting-with-fluid"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "empty-fluoroketone-hot-barrel": {
    "effects": [
@@ -4711,7 +4842,8 @@
    "categories": [
     "crafting-with-fluid"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "empty-heavy-oil-barrel": {
    "effects": [
@@ -4722,7 +4854,8 @@
    "categories": [
     "crafting-with-fluid"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "empty-light-oil-barrel": {
    "effects": [
@@ -4733,7 +4866,8 @@
    "categories": [
     "crafting-with-fluid"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "empty-lubricant-barrel": {
    "effects": [
@@ -4744,7 +4878,8 @@
    "categories": [
     "crafting-with-fluid"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "empty-module-slot-recycling": {
    "effects": [
@@ -4767,7 +4902,8 @@
    "categories": [
     "crafting-with-fluid"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "empty-sulfuric-acid-barrel": {
    "effects": [
@@ -4778,7 +4914,8 @@
    "categories": [
     "crafting-with-fluid"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "empty-water-barrel": {
    "effects": [
@@ -4789,7 +4926,8 @@
    "categories": [
     "crafting-with-fluid"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "energy-shield-equipment": {
    "effects": [
@@ -5386,7 +5524,8 @@
    "categories": [
     "crafting-with-fluid"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "fluoroketone-cold-barrel-recycling": {
    "effects": [
@@ -5422,7 +5561,8 @@
    "categories": [
     "crafting-with-fluid"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "fluoroketone-hot-barrel-recycling": {
    "effects": [
@@ -5832,7 +5972,8 @@
    "categories": [
     "crafting-with-fluid"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "heavy-oil-barrel-recycling": {
    "effects": [
@@ -6447,7 +6588,8 @@
    "categories": [
     "crafting-with-fluid"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "light-oil-barrel-recycling": {
    "effects": [
@@ -6767,7 +6909,8 @@
    "categories": [
     "crafting-with-fluid"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "lubricant-barrel-recycling": {
    "effects": [
@@ -7547,7 +7690,8 @@
    "categories": [
     "crafting-with-fluid"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "petroleum-gas-barrel-recycling": {
    "effects": [
@@ -8621,7 +8765,8 @@
    "categories": [
     "rocket-building"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "rocket-recycling": {
    "effects": [
@@ -9631,7 +9776,8 @@
    "categories": [
     "crafting-with-fluid"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "sulfuric-acid-barrel-recycling": {
    "effects": [
@@ -10303,7 +10449,8 @@
    "categories": [
     "crafting-with-fluid"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "water-barrel-recycling": {
    "effects": [

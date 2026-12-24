@@ -165,7 +165,7 @@ Draw a layout as a plan, an SVG file (V10). No game is needed.
 ### `ratio`
 
 ```python
-ratio(item: str, rate: float, *, machines=None, modules=None, recipes=None, raw=(), mining_productivity: int = 0, catalog=None) -> Ratio
+ratio(item: str, rate: float, *, machines=None, modules=None, beacons=None, recipes=None, raw=(), mining_productivity: int = 0, catalog=None) -> Ratio
 ```
 
 The machines and raw inputs ``rate`` items per second of ``item`` takes.
@@ -1432,6 +1432,22 @@ One entity's live state.
 | `network` | `int | None` | `None` |
 | `grid` | `int | None` | `None` |
 
+### `Work`
+
+One machine at full work (``machine_work``).
+
+| field | type | default |
+|---|---|---|
+| `machine` | `str` |  |
+| `recipe` | `str | None` |  |
+| `speed` | `float` |  |
+| `productivity` | `float` |  |
+| `consumption` | `float` |  |
+| `quality` | `float` |  |
+| `power_w` | `float` |  |
+| `fuel_w` | `float` |  |
+| `crafts` | `float | None` | `None` |
+
 ## Functions imported as they are
 
 ### `say`
@@ -1562,6 +1578,30 @@ check_power_budget(layout, *, ids=None, switches=(), catalog=None) -> tuple
 
 The power budget check, a call (Q14, B10): findings from a layout as it stands.
 
+### `machine_work`
+
+```python
+machine_work(machine, recipe=None, *, modules=(), beacons=(), research=0.0, reach=None, catalog=None) -> Work
+```
+
+What ``machine`` (a key: ``foundry``, ``assembling-machine-3@rare``) works at on ``recipe``.
+
+### `beacon_strength`
+
+```python
+beacon_strength(beacon='beacon') -> float
+```
+
+What a beacon multiplies its modules' effects by, at its quality (``beacon@rare``).
+
+### `beacon_share`
+
+```python
+beacon_share(n: int, beacon='beacon') -> float
+```
+
+What each of ``n`` beacons on one machine keeps of its strength: the game's own table, about 1/sqrt(n).
+
 ## Constants
 
 ### `CHECKS`
@@ -1665,6 +1705,14 @@ What foundation asked on ``cells`` does to a standing ``name`` (a thruster or an
 ### `functools`
 
 A value of type `module`: `<module 'functools' from '/usr/lib/python3.12/functools.py'>`.
+
+### `game_facts`
+
+```python
+game_facts()
+```
+
+The facts of the data set as read from the game (F2, F3), a copy: ``entities`` {name: its energy use, module slots, allowed effects, crafting categories, speeds...}, ``recipes`` {name: allowed effects, categories, greatest productivity, whether hands may craft it}, ``resources`` {name: mining time, category, results, the fluid it takes}, ``fuels`` {item: its value in J, category}, ``modules``, ``qualities``, ``fluids``, ``steam_per_s``, ``character`` (what the player's hands craft and how fast they mine) and ``spoils``. A recipe's ingredients and products are ``Catalog.load().recipe(NAME)``.
 
 ### `hand_cells`
 
@@ -1884,4 +1932,4 @@ Write a ``Terrain`` to its plain-text file (``fk.terrain.file``), the file ``rea
 
 ## Everything, in one list
 
-`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Drawing`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `JunctionRec`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Obstacles`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerBudget`, `PowerNet`, `RailPort`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `Reading`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Seen`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Track`, `TrackRec`, `Tracked`, `TrainRun`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `capital_reads`, `check_beacons`, `check_ground`, `check_power`, `check_power_budget`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `draw`, `edge_rule`, `elaborate`, `empty_space_of`, `ends`, `finding`, `force`, `force_stated`, `foundation_of`, `foundation_over_rule`, `functools`, `hand_cells`, `hold`, `join_standing`, `judge`, `judge_net`, `judge_unit`, `lay_tracks`, `layout_dumps`, `layout_loads`, `lua_mode`, `material_cost`, `measure`, `merge`, `module_effects`, `not_flowing`, `out_dir`, `parse_plan`, `patch`, `picture`, `place_beacons`, `place_into`, `place_poles`, `place_roboports`, `place_routes`, `place_wires`, `plan_routes`, `platform_ground`, `play`, `power_budget`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `qualities`, `quality_roll`, `rate_plan`, `ratio`, `read_alerts`, `read_layout`, `read_plan`, `read_reading`, `read_record`, `read_terrain`, `reading_nets`, `record_table`, `remove_instance`, `remove_net`, `route`, `route_module`, `route_net`, `route_unit`, `run_trains`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `standing_tier`, `start_planner`, `stop_on`, `stop_requested`, `surface_allows`, `table_columns`, `tech_cost`, `technologies`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `upgrades_in_place`, `with_foundation`, `write_layout`, `write_terrain`
+`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Drawing`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `JunctionRec`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Obstacles`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerBudget`, `PowerNet`, `RailPort`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `Reading`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Seen`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Track`, `TrackRec`, `Tracked`, `TrainRun`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Work`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `beacon_share`, `beacon_strength`, `capital_reads`, `check_beacons`, `check_ground`, `check_power`, `check_power_budget`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `draw`, `edge_rule`, `elaborate`, `empty_space_of`, `ends`, `finding`, `force`, `force_stated`, `foundation_of`, `foundation_over_rule`, `functools`, `game_facts`, `hand_cells`, `hold`, `join_standing`, `judge`, `judge_net`, `judge_unit`, `lay_tracks`, `layout_dumps`, `layout_loads`, `lua_mode`, `machine_work`, `material_cost`, `measure`, `merge`, `module_effects`, `not_flowing`, `out_dir`, `parse_plan`, `patch`, `picture`, `place_beacons`, `place_into`, `place_poles`, `place_roboports`, `place_routes`, `place_wires`, `plan_routes`, `platform_ground`, `play`, `power_budget`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `qualities`, `quality_roll`, `rate_plan`, `ratio`, `read_alerts`, `read_layout`, `read_plan`, `read_reading`, `read_record`, `read_terrain`, `reading_nets`, `record_table`, `remove_instance`, `remove_net`, `route`, `route_module`, `route_net`, `route_unit`, `run_trains`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `standing_tier`, `start_planner`, `stop_on`, `stop_requested`, `surface_allows`, `table_columns`, `tech_cost`, `technologies`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `upgrades_in_place`, `with_foundation`, `write_layout`, `write_terrain`

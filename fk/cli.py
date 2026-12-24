@@ -323,6 +323,14 @@ def cmd_draw(args) -> int:
     return OK
 
 
+def _near(text):
+    """``8:speed-module-3`` or ``beacon@rare:8:speed-module-3`` -> what ``ratio`` takes as beacons."""
+    *kind, count, mods = [""] * max(0, 2 - len(text.split(":"))) + text.split(":")
+    if not count.isdigit() or len(kind) > 1:
+        raise _misuse(f"--beacons is written KEY=N:MODULE (foundry=8:speed-module-3), got {text!r}")
+    return (int(count), tuple(mods.split(",")), *kind)
+
+
 def cmd_ratio(args) -> int:
     from . import api
     p = _parser("ratio", "The machines and raw inputs a rate of an item takes (K24).")
@@ -332,6 +340,10 @@ def cmd_ratio(args) -> int:
                    help="the machine for a recipe category or recipe")
     p.add_argument("--modules", action="append", default=[], metavar="KEY=MOD[,MOD]",
                    help="modules in a machine or recipe's machines")
+    p.add_argument("--beacons", action="append", default=[], metavar="KEY=N:MOD[,MOD]",
+                   help="N beacons reach each of a machine or recipe's machines, each with these "
+                   "modules (foundry=8:speed-module-3; beacon@rare:8:speed-module-3 names the "
+                   "beacon)")
     p.add_argument("--recipe", action="append", default=[], metavar="ITEM=RECIPE",
                    help="the recipe to make an item by, where it has several")
     p.add_argument("--raw", action="append", default=[], metavar="ITEM",
@@ -341,6 +353,7 @@ def cmd_ratio(args) -> int:
     mods = {k: tuple(v.split(",")) for k, v in _pairs(o.modules, "--modules").items()}
     r = api.ratio(o.item, o.rate, machines=_pairs(o.machine, "--machine") or None,
                   modules=mods or None, recipes=_pairs(o.recipe, "--recipe") or None,
+                  beacons={k: _near(v) for k, v in _pairs(o.beacons, "--beacons").items()} or None,
                   raw=tuple(o.raw), mining_productivity=o.mining_productivity)
     return _print(r)
 

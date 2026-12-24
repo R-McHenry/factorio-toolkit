@@ -26,7 +26,8 @@ What it reads:
   virtual signal, recipe, entity, quality, space location and asteroid chunk; what it takes is a
   signal, and what it takes but never puts on its wire (read a few ticks later) never transmits;
 - every recipe's products, for their ``probability`` (a product the game gives with a probability
-  below 1 gets it in its catalog row, and a recycler's ``extra_count_fraction``);
+  below 1 gets it in its catalog row, and a recycler's ``extra_count_fraction``, and what
+  productivity adds nothing to, ``ignored_by_productivity``);
 - ``prototype-types.json``: every entity prototype's type; placeable when ``items_to_place_this``
   is not empty, electric when it has an electric energy source; ``others`` counts the rest;
 - ``replace-groups.json``: every entity prototype's ``fast_replaceable_group`` and collision box.
@@ -118,8 +119,9 @@ def _list(v):
 
 def apply_probabilities(cat, products):
     """-> (the catalog dict, [changes]): each catalog recipe's products get the game's
-    ``probability`` where it is below 1 and its ``extra_count_fraction`` (a recycler's chance of
-    one more) where it has one (matched by name and type, in order); every other field is kept.
+    ``probability`` where it is below 1, its ``extra_count_fraction`` (a recycler's chance of
+    one more) and its ``ignored_by_productivity`` (kovarex's 40 of 41 U-235, which productivity
+    does not add to) where it has one (matched by name and type, in order); every other field is kept.
     A product the game gives as certain loses a ``probability`` it had."""
     changes, rows = [], []
     for rec in cat.get("recipes", []):
@@ -133,6 +135,10 @@ def apply_probabilities(cat, products):
             p = clean(g.get("probability")) if g else None
             old = prod.get("probability")
             x = clean(g.get("extra_count_fraction")) if g else None
+            z = clean(g.get("ignored_by_productivity")) if g else None
+            if z and prod.get("ignored_by_productivity") != z:
+                prod["ignored_by_productivity"] = z
+                changes.append(f"{rec['name']}: {prod['name']} ignored_by_productivity {z}")
             if x and prod.get("extra_count_fraction") != x:
                 prod["extra_count_fraction"] = x
                 changes.append(f"{rec['name']}: {prod['name']} extra_count_fraction {x}")
@@ -208,6 +214,8 @@ def build_facts(ents, things, conns, sset, sread, spoils=None):
         if e.get("module_slots"):
             row["module_slots"] = e["module_slots"]
             row["allowed_effects"] = _list(e.get("allowed_effects"))
+            if _list(e.get("allowed_module_categories")):
+                row["allowed_module_categories"] = sorted(_list(e["allowed_module_categories"]))
             if e.get("quality_affects_module_slots") and e.get("module_slots_quality_bonus"):
                 row["module_slots_quality_bonus"] = clean(e["module_slots_quality_bonus"])
         if e.get("base_effect"):
@@ -221,10 +229,14 @@ def build_facts(ents, things, conns, sset, sread, spoils=None):
                 row["speed_by_quality"] = dict(sorted(sq.items(),
                                                       key=lambda kv: _qlevel(things, kv[0])))
         if e.get("type") == "beacon":
-            # the beacon's reach and strength; its profile is 1/sqrt(n)
-            for k in ("distribution_effectivity", "supply_area_distance"):
+            # the beacon's reach and strength (its quality adds ``effectivity_per_quality_level``
+            # a level), and the share its modules keep where 1, 2, 3 ... beacons reach a machine
+            for k in ("distribution_effectivity", "effectivity_per_quality_level",
+                      "supply_area_distance", "beacon_counter"):
                 if e.get(k) is not None:
                     row[k] = clean(e[k])
+            if _list(e.get("profile")):
+                row["profile"] = [round(float(v), 6) for v in e["profile"]]   # scan: a share
         if e.get("fluid_usage_per_tick"):
             row["fluid_per_s"] = clean(e["fluid_usage_per_tick"] * 60)
         if e.get("drop_vector"):
@@ -288,6 +300,10 @@ def build_facts(ents, things, conns, sset, sread, spoils=None):
             recipes[name]["categories"] = _list(r["categories"])
         if r.get("max_productivity") is not None:
             recipes[name]["max_productivity"] = clean(r["max_productivity"])
+        if _list(r.get("allowed_module_categories")):
+            recipes[name]["allowed_module_categories"] = sorted(_list(r["allowed_module_categories"]))
+        if r.get("hidden_from_player_crafting"):
+            recipes[name]["hidden_from_player_crafting"] = True
         if r.get("can_set_quality") is False:
             recipes[name]["can_set_quality"] = False
         if _list(r.get("quality")):
@@ -360,6 +376,8 @@ def build_facts(ents, things, conns, sset, sread, spoils=None):
         },
         "entities": entities,
         "resources": resources,
+        "character": {k: (sorted(_list(v)) if isinstance(v, (list, dict)) else clean(v))
+                      for k, v in sorted((things.get("character") or {}).items())},
         "fuels": fuels,
         "modules": modules,
         "qualities": qualities,

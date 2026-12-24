@@ -499,6 +499,19 @@ class Catalog:
             makes[k] = makes.get(k, 0.0) + expected(prod) * crafts
         return needs, makes
 
+    def bonus_rates(self, recipe, speed) -> dict:
+        """What productivity multiplies of ``recipe_rates``'s ``makes``: each product's mean less
+        what the recipe marks ``ignored_by_productivity`` (kovarex gives 41 U-235 and takes 40:
+        productivity adds to 1 of them). Keyed as ``recipe_rates`` keys them."""
+        rec = self.recipe(recipe)
+        q = _quality.quality_of(recipe)
+        crafts = float(speed) / float(rec["energy"])
+        out = {}
+        for prod in rec.get("products", ()):
+            k = prod["name"] if prod.get("type") == "fluid" else _quality.key(prod["name"], q)
+            out[k] = out.get(k, 0.0) + expected(prod, bonus=True) * crafts
+        return out
+
     def smelting_recipe(self, ingredient) -> str:
         """The smelting recipe whose only ingredient is ``ingredient`` (iron-ore -> iron-plate)."""
         for rec in self._recipes.values():
@@ -759,15 +772,19 @@ MODULE_INVENTORY = dict(module_inventories()["types"])
 TIER_MATES = {"belt": "transport-belt", "underground": "underground-belt", "splitter": "splitter"}
 
 
-def expected(prod) -> float:
+def expected(prod, bonus=False) -> float:
     """What one craft gives of a recipe product on average: its amount (the middle of a range),
     plus a recycler's ``extra_count_fraction``, times its ``probability`` (2.1, read from the
-    game: ``uranium-processing`` gives U-235 at 0.007, so 0.007 a craft, not 1)."""
+    game: ``uranium-processing`` gives U-235 at 0.007, so 0.007 a craft, not 1). ``bonus``: the
+    part of it productivity multiplies, without what the product marks
+    ``ignored_by_productivity``."""
     if "amount" in prod:
         amount = float(prod["amount"])
     else:
         amount = (float(prod.get("amount_min", 0)) + float(prod.get("amount_max", 0))) / 2  # scan: an amount
     amount += float(prod.get("extra_count_fraction") or 0.0)
+    if bonus:
+        amount = max(0.0, amount - float(prod.get("ignored_by_productivity") or 0.0))
     return amount * float(prod.get("probability", 1.0))
 
 

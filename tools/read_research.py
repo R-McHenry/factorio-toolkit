@@ -11,6 +11,8 @@ one RCON call per batch of technologies, each well under five seconds, no handle
   which ``fk.force`` adds up for a stated force, and robot speed and storage, mining
   productivity, lab speed ..., which capital uses to tell research in use), summed per kind;
 - ``unlocks``: the recipes its ``unlock-recipe`` effects enable, sorted;
+- ``qualities``: the qualities it unlocks (``unlock-quality``); ``recipe_productivity``: the
+  productivity it adds to a recipe a level (``change-recipe-productivity``);
 - ``unit``: a technology researched in labs: ``count`` (null for a count given by formula),
   ``count_formula`` (the game's formula over level ``L``, for infinite levels), ``time`` (seconds
   per unit: the prototype's ``research_unit_energy`` in ticks / 60), ``ingredients``
@@ -70,7 +72,8 @@ for _, n in ipairs(names) do
   local row = {prerequisites = pre, level = p.level, max_level = p.max_level, upgrade = p.upgrade,
                essential = p.essential, effects = {}}
   for _, e in ipairs(p.effects or {}) do
-    row.effects[#row.effects + 1] = {type = e.type, recipe = e.recipe, modifier = e.modifier}
+    row.effects[#row.effects + 1] = {type = e.type, recipe = e.recipe, modifier = e.modifier,
+                                   quality = type(e.quality) == "table" and e.quality.name or e.quality, change = e.change}
   end
   local tr = p.research_trigger
   if tr then
@@ -100,11 +103,15 @@ def read(g) -> dict:
 def row_of(raw) -> dict:
     """One technology's row in the facts' form."""
     out = {"prerequisites": sorted(raw.get("prerequisites") or ())}
-    bonus, unlocks = {}, []
+    bonus, unlocks, quals, more = {}, [], [], {}
     for e in raw.get("effects") or ():
         if e.get("type") == "unlock-recipe":
             if e.get("recipe"):
                 unlocks.append(e["recipe"])
+        elif e.get("type") == "unlock-quality" and e.get("quality"):
+            quals.append(e["quality"])
+        elif e.get("type") == "change-recipe-productivity" and e.get("recipe"):
+            more[e["recipe"]] = round(more.get(e["recipe"], 0) + float(e.get("change") or 0), 6)
         elif e.get("modifier") is not None:
             m = e["modifier"]
             m = int(m) if float(m).is_integer() else round(float(m), 6)
@@ -113,6 +120,10 @@ def row_of(raw) -> dict:
         out["effects"] = bonus
     if unlocks:
         out["unlocks"] = sorted(unlocks)
+    if quals:
+        out["qualities"] = quals
+    if more:
+        out["recipe_productivity"] = dict(sorted(more.items()))
     if raw.get("trigger"):
         out["trigger"] = raw["trigger"]
     elif raw.get("unit") is not None:
@@ -145,7 +156,7 @@ def table(rows, mods) -> dict:
         "source": f"read from Factorio {ver} ({names}) over RCON in a private planner game "
                   "(tools/read_research.py): prototypes.technology, every technology's "
                   "prerequisites, its bonus effects (every effect with a modifier), the recipes "
-                  "it unlocks, its unit cost "
+                  "and qualities it unlocks, the productivity it adds to recipes, its unit cost "
                   "(research_unit_count or _count_formula, research_unit_ingredients, "
                   "research_unit_energy / 60 s) or its research_trigger. Measured check: research "
                   "none gives hands 1/1/1, research all 4/12/4.",

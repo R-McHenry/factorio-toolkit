@@ -259,9 +259,15 @@ Rails stand on a grid of their own, of two tiles: part 21.
   this connection. It is not a prediction of flow. Flow in a running game is measured, not
   promised.
 - **A2.** Asks are taken at nominal machine speed: the machine's full speed with its modules
-  and beacons, times `duty=` where the player wrote one. An item a recipe both takes and makes (the
-  uranium-235 of kovarex enrichment) has its whole figure on each side: a port that feeds it asks all
-  that is taken, one that empties it all that is made.
+  and beacons, times `duty=` where the player wrote one. Modules and beacons count as the game
+  counts them (measured on 240 random machines). A beacon gives its modules' effects times the
+  strength of its own quality, shared by the game's table for as many beacons as reach the
+  machine, an empty one among them. A machine's own productivity counts on every recipe, also
+  where no productivity module goes in. Productivity adds nothing to what a recipe gives back of
+  its own ingredients. A mining drill of a better quality mines no faster, and quality modules
+  roll what a drill digs. An item a recipe both takes and makes (the uranium-235 of kovarex
+  enrichment) has its whole figure on each side: a port that feeds it asks all that is taken, one
+  that empties it all that is made.
 - **A3.** There is one ask table. It holds a figure for each connection and a total for each
   net. It is computed once, before routing, and stored. The router routes to it and the judge
   grades against it. No other figure is used for either purpose.
@@ -713,7 +719,9 @@ Rails stand on a grid of their own, of two tiles: part 21.
   by the game as it builds them, which turns one of them round. The judge reports such a pair,
   and the nets it carries are not connected; the router places no end where one would form.
 
-- **F2.** Rates of belts, inserters and pumps come from the game's data, not from this file.
+- **F2.** Rates of belts, inserters and pumps come from the game's data, not from this file. A
+  script reads the same data (`game_facts`, `Catalog`), and what a machine works at with given
+  modules and beacons (`machine_work`, A2).
   The force a compile is for (its research: none, all, or named technologies with their
   prerequisites) is stated by the make script, once. The judge, the router and the oracle
   read that one statement; the hand sizes it gives come from the game's data. A step that
@@ -724,10 +732,10 @@ Rails stand on a grid of their own, of two tiles: part 21.
   supported game's (C3); another is read from another mod set into a data set of its own name
   and chosen for a compile by that name, once. A file a named data set lacks is the default's.
   A script reads it through the catalog: every entity and every recipe, and what a burner burns.
-- **F4.** A technology's prerequisites, the recipes it unlocks and its cost are data from the
-  game: units, time per unit and science packs per unit for one researched in labs, or the
-  trigger for one researched by doing something. A total over prerequisites is the script's own
-  sum.
+- **F4.** A technology's prerequisites, the recipes and qualities it unlocks, the bonuses it
+  gives and its cost are data from the game: units, time per unit and science packs per unit for
+  one researched in labs, or the trigger for one researched by doing something. A total over
+  prerequisites is the script's own sum.
 
 ## 14. Pictures
 
@@ -1024,11 +1032,12 @@ commands on the live game (K17).
 **Sizing**
 
 - **K24.** The ratio calculator answers, for an item and a rate, the machines and raw inputs it
-  takes, with every machine at full speed (A2). A make script may call it to fill a parameter
-  (M11). The rate planner answers, for a design as built and its ask table, what each machine
-  connection carries in steady state when the output ends take their asks and everything
-  upstream backs up to them, as Lua mode measures it (O7): its planned rate, its nominal rate
-  (A2 without `duty=`), and the `duty=` that asks it. A design that cannot make an ask is
+  takes, with every machine at full speed (A2), with the modules in them and the beacons round
+  them that the script names. A make script may call it to fill a parameter (M11). The rate
+  planner answers, for a design as built and its ask table, what each machine connection carries
+  in steady state when the output ends take their asks and everything upstream backs up to them,
+  as Lua mode measures it (O7): its planned rate, its nominal rate (A2 without `duty=`), and the
+  `duty=` that asks it. A design that cannot make an ask is
   reported short by design, by how much, with its bottleneck. A net's draw is shared over its
   drivers in proportion to what each can give. What it cannot plan is listed with the reason.
 

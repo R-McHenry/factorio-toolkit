@@ -15,7 +15,7 @@ SCRIPTS = (
     + sorted(glob.glob(os.path.join(ROOT, "fk", "library", "scripts", "*.py")))
     # pass 50: the make-script recipes beside the toolkit (scripts/, scripts/examples/)
     + sorted(glob.glob(os.path.join(ROOT, "scripts", "*.py")))
-    + sorted(glob.glob(os.path.join(ROOT, "scripts", "examples", "*.py")))
+    + sorted(glob.glob(os.path.join(ROOT, "scripts", "*", "*.py")))
 )
 SCRIPTS = [p for p in SCRIPTS if os.path.exists(p) and os.path.basename(p) != "__init__.py"]
 

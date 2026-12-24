@@ -28,6 +28,7 @@ from dataclasses import dataclass
 from ..facts import facts as _facts
 from ..facts import quality as _quality
 from ..facts import rates as _rates
+from ..facts import work as _work
 from ..facts.catalog import Catalog
 from ..geom import reach as R
 from ..layout.record import owner_kind
@@ -87,28 +88,16 @@ def _number(text):
 
 def _consumption(layout, cat, keys) -> dict:
     """{entity key: the factor on its energy use} for the entities of ``keys`` that take modules:
-    1 and the consumption of the modules they hold and of the beacons that reach them (each
-    beacon at its distribution effectivity, the sum shared as 1/sqrt(count)), never under the
-    game's floor. The same reading of modules and beacons as a machine's nominal speed (A2)."""
+    1 and the consumption of the modules they hold and of the beacons that reach them, never under
+    the game's floor: the same reading of modules and beacons as a machine's nominal speed (A2,
+    ``fk.facts.work``)."""
     from ..asks import nominal as N
     ents = layout.entities
-    slotted = {}
-    for k in keys:
-        e = ents[k]
-        name = _quality.base(e.name)
-        row = _facts.entity(name) or {}
-        if row.get("module_slots") and not A.is_beacon(cat, name):
-            slotted[k] = row
+    slotted = [k for k in keys if (_facts.entity(_quality.base(ents[k].name)) or {}).get("module_slots")
+               and not A.is_beacon(cat, _quality.base(ents[k].name))]
     if not slotted:
         return {}
-    recipes = _facts.load().get("recipes") or {}
-    own = {}
-    for k, row in slotted.items():
-        recipe = ents[k].attr("recipe")
-        allowed = (recipes.get(_quality.split(recipe)[0]) or {}).get("effects") if recipe else None
-        own[k] = sum(eff.get("consumption", 0.0)
-                     for eff in N._slotted(N._modules(ents[k]), row, allowed))
-    reach, count = {}, {}
+    reach = {k: [] for k in slotted}
     beacons = [e for e in ents.values() if A.is_beacon(cat, _quality.base(e.name))]
     if beacons:
         idx, box = BoxIndex(), {}
@@ -116,17 +105,14 @@ def _consumption(layout, cat, keys) -> dict:
             box[k] = A.entity_box(layout, ents[k], cat)
             idx.add(k, box[k])
         for b in beacons:
-            brow = _facts.entity(_quality.base(b.name)) or {}
-            share = float(brow.get("distribution_effectivity") or 1.0)
-            gives = share * sum(eff.get("consumption", 0.0)
-                                for eff in N._slotted(N._modules(b), brow))
+            name, q = _quality_of(b)
+            gives = (_quality.key(name, q), N._modules(b))
             area = A.effect_box(layout, b, cat)
             for k in idx.near(area):
                 if R.cells_in_area(box[k], area):
-                    count[k] = count.get(k, 0) + 1
-                    reach[k] = reach.get(k, 0.0) + gives
-    return {k: max(N._FLOOR, 1.0 + own[k] + reach.get(k, 0.0) * N._profile(count.get(k, 0)))
-            for k in slotted}
+                    reach[k].append(gives)
+    return {k: _work.machine_work(ents[k].name, ents[k].attr("recipe"), modules=N._modules(ents[k]),
+                                  beacons=reach[k], catalog=cat).consumption for k in slotted}
 
 
 def _net_ids(layout, cat, keys, idm) -> dict:

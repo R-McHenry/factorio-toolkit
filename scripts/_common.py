@@ -4,7 +4,7 @@ from __future__ import annotations
 import os
 from collections import Counter
 
-from fk.api import Options, Effort, Scoped
+from fk.api import Misuse, Options, Effort, Scoped
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -120,3 +120,71 @@ def only(layout, keys):
         return end in keep or end.rpartition(".")[0] in keep
     lay = layout.with_entities(remove=[k for k in layout.entities if k not in keep])
     return dataclasses.replace(lay, wires=tuple(w for w in lay.wires if kept(w.a) and kept(w.b)))
+
+
+# -- what a player has researched ------------------------------------------------------------------
+
+def needs_first(techs, names) -> frozenset:
+    """``names`` and every technology they need first (``techs``: the api's ``technologies()``)."""
+    out, todo = set(), list(names)
+    while todo:
+        n = todo.pop()
+        if n not in out:
+            out.add(n)
+            todo.extend(techs[n].prerequisites)
+    return frozenset(out)
+
+
+def tech_named(techs, name) -> tuple:
+    """(technology, level or None) of a name as a player writes it (``NAME`` or ``NAME=LEVEL``)."""
+    import difflib
+    n, eq, level = str(name).strip().partition("=")
+    if n not in techs:
+        near = difflib.get_close_matches(n, list(techs), 3)
+        raise Misuse(f"no technology {n}" + (f": did you mean {', '.join(near)}?" if near else ""))
+    if eq and not level.isdigit():
+        raise Misuse(f"a level is a whole number: {name}")
+    return n, int(level) if eq else None
+
+
+def packs_of(techs) -> tuple:
+    """Every science pack some technology costs."""
+    return tuple(sorted({p for t in techs.values() for p in (t.unit or {}).get("ingredients") or {}}))
+
+
+def researched(techs, names=(), science=None) -> tuple:
+    """(technologies, {technology: level}, in words) of what a player has: ``names`` with all they
+    need first, and with ``science`` (a pack, several, or ``"all"``; ``chemical`` stands for
+    ``chemical-science-pack``) everything those packs and the packs before them can research."""
+    levels, given = {}, []
+    for x in ([names] if isinstance(names, str) else names or ()):
+        n, lv = tech_named(techs, x)
+        given.append(n)
+        if lv:
+            levels[n] = lv
+    got = set(needs_first(techs, given))
+    said = [", ".join(given)] if given else []
+    if science:
+        every = packs_of(techs)
+        asked = [science] if isinstance(science, str) else list(science)
+        if "all" in asked:
+            return frozenset(techs), levels, "everything researched, what has no end once"
+        packs = set()
+        for s in asked:
+            p = s if s in every else f"{s}-science-pack"
+            if p not in every:
+                raise Misuse(f"no science pack {s}: one of "
+                             + ", ".join(x.replace("-science-pack", "") for x in every) + ", all")
+            packs.add(p)
+            openers = [n for n, t in techs.items() if p in t.unlocks]
+            for n in needs_first(techs, openers):
+                packs |= set((techs[n].unit or {}).get("ingredients") or {})
+        grown = True
+        while grown:                            # what those packs can research, step by step
+            grown = [n for n, t in techs.items() if n not in got
+                     and set((t.unit or {}).get("ingredients") or {}) <= packs
+                     and all(q in got for q in t.prerequisites)]
+            got |= set(grown)
+        said.append("all that " + ", ".join(sorted(p.replace("-science-pack", "") for p in packs))
+                    + " science researches")
+    return frozenset(got), levels, " and ".join(said) or "nothing researched"

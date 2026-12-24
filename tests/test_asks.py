@@ -374,7 +374,8 @@ class Nominal(unittest.TestCase):
         self.assertAlmostEqual(r["iron-gear-wheel"], 1.0)
 
     def test_Q4_A2_beacons_share_their_modules_over_the_square_root_of_their_count(self):
-        """Q4, A2: a machine in two beacons' areas gets the sum of their modules over sqrt(2)."""
+        """Q4, A2: a machine in two beacons' areas gets the sum of their modules times the game's
+        share for two (0.7071)."""
         e = self.lay.entity("m", "assembling-machine-2", 0, 0)
         b1 = self.lay.entity("b1", "beacon", 3, 0, None, {"modules": "speed-module|speed-module"})
         b2 = self.lay.entity("b2", "beacon", -3, 0, None, {"modules": "speed-module|speed-module"})
@@ -382,7 +383,7 @@ class Nominal(unittest.TestCase):
         one = nominal.beacon_effect(self.lay.with_entities(add=[e, b1]), e, cat())
         two = nominal.beacon_effect(self.lay.with_entities(add=[e, b1, b2]), e, cat())
         self.assertAlmostEqual(one["speed"], 0.6)                    # 2 x 0.2 x 1.5 effectivity
-        self.assertAlmostEqual(two["speed"], 1.2 / 2 ** 0.5)
+        self.assertAlmostEqual(two["speed"], 1.2 * 0.7071)
         self.assertEqual(nominal.beacon_effect(self.lay.with_entities(add=[e, far]), e, cat()), {})
         r = self.rates("assembling-machine-2", {"recipe": "iron-gear-wheel"}, extra=[b1])
         self.assertAlmostEqual(r["iron-gear-wheel"], 1.5 * 1.6)
