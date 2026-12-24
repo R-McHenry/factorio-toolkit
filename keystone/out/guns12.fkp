@@ -1,0 +1,15 @@
+fkp 3 guns
+area box -2,-2,8,6
+inst block literal origin 0,0 rot 0
+e block/1 gun-turret 0,0
+e block/2 gun-turret 2,0
+e block/3 gun-turret 4,0
+e block/4 gun-turret 6,0
+e block/5 gun-turret 0,2
+e block/6 gun-turret 2,2
+e block/7 gun-turret 4,2
+e block/8 gun-turret 6,2
+e block/9 gun-turret 0,4
+e block/10 gun-turret 2,4
+e block/11 gun-turret 4,4
+e block/12 gun-turret 6,4

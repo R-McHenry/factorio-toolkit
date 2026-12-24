@@ -13,7 +13,7 @@ def pipe_run(*pts, reach=10):
             if k < 2: out += [f"pipe {x0 + s[0] * j},{y0 + s[1] * j}" for j in range(i, n)]; break
             out += [f"pipe-to-ground {x0 + s[0] * i},{y0 + s[1] * i} {OPP[d]}", f"pipe-to-ground {x0 + s[0] * (i + k)},{y0 + s[1] * (i + k)} {d}"]; i += k + 1
     return out + [f"pipe {pts[-1][0]},{pts[-1][1]}"]
-WAY = [(435, 163), (340, 163), (340, 91), (260, 91), (260, 92)]
+WAY = [(435, 163), (321, 163)]
 if __name__ == "__main__":
     stands = Stands("m1.json"); stops = [(350, 168), (396, 168)]
     way = [((x, 163), "W", "belt") for x in range(430, 303, -1)]

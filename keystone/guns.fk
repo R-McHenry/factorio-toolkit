@@ -1,0 +1,3 @@
+# M2: a stand of twelve gun turrets, carried and built by the spider
+box (-2, -2) (8, 6)
+block = Literal<file="ents/guns12.ent"> @(0, 0)

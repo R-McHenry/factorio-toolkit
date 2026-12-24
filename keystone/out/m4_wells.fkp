@@ -1,5 +1,5 @@
 fkp 3 m4
-area box 140,88,345,252
+area box -60,-190,600,260
 inst bc module origin 176,98 rot 0 box 0,0,66,48
 inst bc/g stack origin 180,98 rot 0
 inst bc/g/0 module origin 180,98 rot 0 box 0,0,8,21
@@ -221,6 +221,7 @@ inst w6 module origin 176,241 rot 0 box -1,-1,1,1
 inst w6/m literal origin 176,241 rot 0
 inst w7 module origin 173,244 rot 0 box -1,-1,1,1
 inst w7/m literal origin 173,244 rot 0
+inst water_ literal origin 0,0 rot 0
 net a
 net ac
 net b
@@ -462,42 +463,42 @@ e w6/m/m pumpjack 176,241
 e w7/m/m pumpjack 173,244
 e ~cr/g0 pipe-to-ground 178,232 W net=cr
 e ~cr/g1 pipe-to-ground 186,232 E net=cr
-e ~cr/g2 pipe-to-ground 255,96 net=cr
-e ~cr/g3 pipe-to-ground 255,106 S net=cr
-e ~cr/g4 pipe-to-ground 255,107 net=cr
-e ~cr/g5 pipe-to-ground 255,117 S net=cr
-e ~cr/g6 pipe-to-ground 254,120 E net=cr
-e ~cr/g7 pipe-to-ground 244,120 W net=cr
-e ~cr/g8 pipe-to-ground 243,120 E net=cr
-e ~cr/g9 pipe-to-ground 233,120 W net=cr
-e ~cr/g10 pipe-to-ground 232,120 E net=cr
-e ~cr/g11 pipe-to-ground 222,120 W net=cr
-e ~cr/g12 pipe-to-ground 221,120 E net=cr
-e ~cr/g13 pipe-to-ground 211,120 W net=cr
-e ~cr/g14 pipe-to-ground 210,120 E net=cr
-e ~cr/g15 pipe-to-ground 200,120 W net=cr
-e ~cr/g16 pipe-to-ground 199,121 net=cr
-e ~cr/g17 pipe-to-ground 199,131 S net=cr
-e ~cr/g18 pipe-to-ground 199,132 net=cr
-e ~cr/g19 pipe-to-ground 199,142 S net=cr
-e ~cr/g20 pipe-to-ground 199,143 net=cr
-e ~cr/g21 pipe-to-ground 199,153 S net=cr
-e ~cr/g22 pipe-to-ground 199,154 net=cr
-e ~cr/g23 pipe-to-ground 199,164 S net=cr
-e ~cr/g24 pipe-to-ground 199,165 net=cr
-e ~cr/g25 pipe-to-ground 199,175 S net=cr
-e ~cr/g26 pipe-to-ground 199,176 net=cr
-e ~cr/g27 pipe-to-ground 199,186 S net=cr
-e ~cr/g28 pipe-to-ground 199,187 net=cr
-e ~cr/g29 pipe-to-ground 199,197 S net=cr
-e ~cr/g30 pipe-to-ground 199,198 net=cr
-e ~cr/g31 pipe-to-ground 199,208 S net=cr
-e ~cr/g32 pipe-to-ground 199,209 net=cr
-e ~cr/g33 pipe-to-ground 199,219 S net=cr
-e ~cr/g34 pipe-to-ground 199,220 net=cr
-e ~cr/g35 pipe-to-ground 199,230 S net=cr
-e ~cr/g36 pipe-to-ground 198,231 E net=cr
-e ~cr/g37 pipe-to-ground 189,231 W net=cr
+e ~cr/g2 pipe-to-ground 256,95 E net=cr
+e ~cr/g3 pipe-to-ground 246,95 W net=cr
+e ~cr/g4 pipe-to-ground 245,95 E net=cr
+e ~cr/g5 pipe-to-ground 235,95 W net=cr
+e ~cr/g6 pipe-to-ground 234,95 E net=cr
+e ~cr/g7 pipe-to-ground 224,95 W net=cr
+e ~cr/g8 pipe-to-ground 223,96 net=cr
+e ~cr/g9 pipe-to-ground 223,106 S net=cr
+e ~cr/g10 pipe-to-ground 223,107 net=cr
+e ~cr/g11 pipe-to-ground 223,117 S net=cr
+e ~cr/g12 pipe-to-ground 223,118 net=cr
+e ~cr/g13 pipe-to-ground 223,128 S net=cr
+e ~cr/g14 pipe-to-ground 223,129 net=cr
+e ~cr/g15 pipe-to-ground 223,139 S net=cr
+e ~cr/g16 pipe-to-ground 223,140 net=cr
+e ~cr/g17 pipe-to-ground 223,150 S net=cr
+e ~cr/g18 pipe-to-ground 223,151 net=cr
+e ~cr/g19 pipe-to-ground 223,161 S net=cr
+e ~cr/g20 pipe-to-ground 223,162 net=cr
+e ~cr/g21 pipe-to-ground 223,172 S net=cr
+e ~cr/g22 pipe-to-ground 223,173 net=cr
+e ~cr/g23 pipe-to-ground 223,183 S net=cr
+e ~cr/g24 pipe-to-ground 223,184 net=cr
+e ~cr/g25 pipe-to-ground 223,194 S net=cr
+e ~cr/g26 pipe-to-ground 223,195 net=cr
+e ~cr/g27 pipe-to-ground 223,205 S net=cr
+e ~cr/g28 pipe-to-ground 223,206 net=cr
+e ~cr/g29 pipe-to-ground 223,216 S net=cr
+e ~cr/g30 pipe-to-ground 223,217 net=cr
+e ~cr/g31 pipe-to-ground 223,227 S net=cr
+e ~cr/g32 pipe-to-ground 222,231 E net=cr
+e ~cr/g33 pipe-to-ground 212,231 W net=cr
+e ~cr/g34 pipe-to-ground 211,231 E net=cr
+e ~cr/g35 pipe-to-ground 201,231 W net=cr
+e ~cr/g36 pipe-to-ground 200,231 E net=cr
+e ~cr/g37 pipe-to-ground 190,231 W net=cr
 e ~cr/p0 pipe 187,238 net=cr
 e ~cr/p1 pipe 187,237 net=cr
 e ~cr/p1.g0 pipe-to-ground 265,104 S net=cr
@@ -554,11 +555,10 @@ e ~cr/p34 pipe 173,237 net=cr
 e ~cr/p35 pipe 173,238 net=cr
 e ~cr/p36 pipe 173,239 net=cr
 e ~cr/p37 pipe 257,95 net=cr
-e ~cr/p38 pipe 256,95 net=cr
-e ~cr/p39 pipe 255,95 net=cr
-e ~cr/p40 pipe 255,118 net=cr
-e ~cr/p41 pipe 255,119 net=cr
-e ~cr/p42 pipe 255,120 net=cr
-e ~cr/p43 pipe 199,120 net=cr
-e ~cr/p44 pipe 199,231 net=cr
-e ~cr/p45 pipe 188,231 net=cr
+e ~cr/p38 pipe 223,95 net=cr
+e ~cr/p39 pipe 223,228 net=cr
+e ~cr/p40 pipe 223,229 net=cr
+e ~cr/p41 pipe 223,230 net=cr
+e ~cr/p42 pipe 223,231 net=cr
+e ~cr/p43 pipe 189,231 net=cr
+e ~cr/p44 pipe 188,231 net=cr

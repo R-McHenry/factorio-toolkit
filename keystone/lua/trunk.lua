@@ -1,0 +1,3 @@
+-- the bench only: goods put into the kit spider's trunk for free. ARGS ITEM=N ...
+local v for _, e in pairs(game.surfaces.nauvis.find_entities_filtered{name = "spidertron"}) do v = e end
+local o = {} for n, c in pairs(ARGS.kv) do o[#o + 1] = n .. " " .. v.get_inventory(defines.inventory.spider_trunk).insert{name = n, count = tonumber(c)} end rcon.print(table.concat(o, ", ") .. " in the trunk, health " .. v.health)

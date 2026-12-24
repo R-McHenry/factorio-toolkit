@@ -19,41 +19,12 @@ pipe-to-ground 358,163 W
 pipe-to-ground 357,163 E
 pipe-to-ground 347,163 W
 pipe-to-ground 346,163 E
-pipe-to-ground 341,163 W
-pipe 340,163
-pipe-to-ground 340,162 S
-pipe-to-ground 340,152 N
-pipe-to-ground 340,151 S
-pipe-to-ground 340,141 N
-pipe-to-ground 340,140 S
-pipe-to-ground 340,130 N
-pipe-to-ground 340,129 S
-pipe-to-ground 340,119 N
-pipe-to-ground 340,118 S
-pipe-to-ground 340,108 N
-pipe-to-ground 340,107 S
-pipe-to-ground 340,97 N
-pipe-to-ground 340,96 S
-pipe-to-ground 340,92 N
-pipe 340,91
-pipe-to-ground 339,91 E
-pipe-to-ground 329,91 W
-pipe-to-ground 328,91 E
-pipe-to-ground 318,91 W
-pipe-to-ground 317,91 E
-pipe-to-ground 307,91 W
-pipe-to-ground 306,91 E
-pipe-to-ground 296,91 W
-pipe-to-ground 295,91 E
-pipe-to-ground 285,91 W
-pipe-to-ground 284,91 E
-pipe-to-ground 274,91 W
-pipe-to-ground 273,91 E
-pipe-to-ground 263,91 W
-pipe 262,91
-pipe 261,91
-pipe 260,91
-pipe 260,92
+pipe-to-ground 336,163 W
+pipe-to-ground 335,163 E
+pipe-to-ground 325,163 W
+pipe-to-ground 324,163 E
+pipe-to-ground 322,163 W
+pipe 321,163
 p0: roboport 350,168
 p1: roboport 396,168
 q0: big-electric-pole 353,168

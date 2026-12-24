@@ -1,0 +1,44 @@
+fkp 3 m4_coal
+area box 140,40,200,100
+inst tap literal origin 0,0 rot 0
+cover power
+cover stands
+e tap/1 splitter 163,58 E
+e tap/2 transport-belt 164,58 E
+e tap/3 transport-belt 165,58 S
+e tap/4 transport-belt 165,59 S
+e tap/5 transport-belt 165,60 S
+e tap/6 transport-belt 165,61 S
+e tap/7 transport-belt 165,62 S
+e tap/8 transport-belt 165,63 S
+e tap/9 transport-belt 165,64 S
+e tap/10 transport-belt 165,65 S
+e tap/11 transport-belt 165,66 S
+e tap/12 transport-belt 165,67 S
+e tap/13 transport-belt 165,68 S
+e tap/14 transport-belt 165,69 S
+e tap/15 transport-belt 165,70 S
+e tap/16 transport-belt 165,71 S
+e tap/17 transport-belt 165,72 S
+e tap/18 transport-belt 165,73 S
+e tap/19 transport-belt 165,74 S
+e tap/20 transport-belt 165,75 S
+e tap/21 transport-belt 165,76 S
+e tap/22 transport-belt 165,77 S
+e tap/23 transport-belt 165,78 S
+e tap/24 transport-belt 165,79 S
+e tap/25 transport-belt 165,80 S
+e tap/26 transport-belt 165,81 S
+e tap/27 transport-belt 165,82 S
+e tap/28 transport-belt 165,83 S
+e tap/29 transport-belt 165,84 S
+e tap/30 transport-belt 165,85 S
+e tap/31 transport-belt 165,86 S
+e tap/32 transport-belt 165,87 S
+e tap/33 transport-belt 165,88 S
+e tap/34 transport-belt 165,89 S
+e tap/35 splitter 165,90 S
+e tap/36 transport-belt 165,91 S
+e tap/37 transport-belt 165,92 S
+e tap/38 transport-belt 166,91 S
+e tap/39 transport-belt 166,92 S

@@ -1,0 +1,18 @@
+# M2, rehearsed on the save m3 (its nests stand): the spider carries gun turrets to the three nest clusters by the far copper, its ten robots build them, and take them down again.
+from m3
+[ game --file lua/trunk.lua gun-turret=26 firearm-magazine=400 repair-pack=30
+  game --file spider.lua go 300,0 420,10 482,-8
+  at +5s
+  when arrived kit-spider
+  paste out/guns12.fkp @483,-28 ghosts force
+  game --file lua/arm.lua 480,-32,494,-20 firearm-magazine=10
+  at +90s
+  game --file lua/foelist.lua 400,-300,560,0
+  game --file spider.lua go 482,-22
+  paste out/guns12.fkp @483,-41 ghosts force
+  game --file lua/arm.lua 480,-45,494,-34 firearm-magazine=10
+  at +90s
+  game --file lua/foelist.lua 400,-300,560,0
+  save raid1
+]
+end +12m

@@ -18,7 +18,7 @@ w4 = Pumpjack @(168, 239)
 w5 = Pumpjack @(186, 240)
 w6 = Pumpjack @(176, 241)
 w7 = Pumpjack @(173, 244)
-water_ = Literal<file="ents/m4w.ent"> @(0, 0)      # the pump, its pipes to 260,92, two ports and big poles: make_m4w.py
+water_ = Literal<file="ents/m4w.ent"> @(0, 0)      # the pump, its pipes to 321,163, two ports and big poles: make_m4w.py
 ports = Literal<file="ents/m4_ports.ent"> @(0, 0)
 port fe1: in iron-plate @(156, 93, n) rate=7/s
 port fe2: in iron-plate @(157, 93, n) rate=7/s
@@ -29,7 +29,7 @@ port cu3: in copper-plate @(155, 93, n) rate=7/s
 port cu4: in copper-plate @(160, 93, n) rate=7/s
 port coal: in coal @(165, 93, n) rate=3/s
 port coal2: in coal @(166, 93, n) rate=0.5/s
-port water: in water @(260, 93, n) rate=100/s
+port water: in water @(320, 163, e) rate=100/s
 net a: fe1 -> bc.iron
 net b: fe2 -> bc.iron2, rf.iron
 net b3: fe3 -> st.from

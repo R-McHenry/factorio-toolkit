@@ -24,7 +24,7 @@ def spread(lines):
         w = l.split(); kind = w[0]
         if kind in ("railgun-turret", "gun-turret"):
             i = n[kind] = n.get(kind, -1) + 1; sizes = ("huge", "big") if kind == "railgun-turret" else ("small", "medium"); kinds = ("metallic", "carbonic", "oxide")
-            if i // 2 % 2: sizes = sizes[::-1]
+            if i // 2 % 2 and "--kinds" not in sys.argv: sizes = sizes[::-1]      # --kinds: every railgun takes huge ones first, and only the kinds turn
             k = i // 2 % 3; l = l[:l.index(" ignore")] + " ignore-unprioritised=true priority-list='[" + ",".join(f'"{s}-{c}-asteroid"' for s in sizes for c in kinds[k:] + kinds[:k]) + "]'"
         out.append(l)
     return out
@@ -91,7 +91,7 @@ for x in range(6, 21, 4):
             put(f"cargo-bay {c},{y}")
 # --- --walls: a big asteroid that passes the bow meets nothing until the hub; it loses to each thing it breaks what that thing had in health (350 a wall)
 if "--walls" in sys.argv:
-    NAME += "w"
+    NAME += "w" + ("k" if "--kinds" in sys.argv else "" if "--spread" in sys.argv else "n")
     for y in range(C + 6, -7):
         for x in range(-20, 20):
             if x not in (0, 3) and f"{x},{y}" not in taken: put(f"stone-wall {x},{y}")

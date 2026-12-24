@@ -1,0 +1,24 @@
+# M3 and M4 put down whole, for free, on M1's base, with stand-ins for M2 (no nests), M0 and M5 (power) and the research: do rocket parts come out, and how fast?
+from m1
+[ game --file lua/standin.lua nests
+  game --file lua/standin.lua power 60 186,64
+  game --file lua/standin.lua know rocket-silo low-density-structure processing-unit advanced-oil-processing lubricant electric-energy-distribution-1
+  decon 191,16,191,17
+  decon 163,57,163,57
+  at +30s
+  paste out/m3_frame.fkp @0,0 force
+  paste out/m3_ports.fkp @0,0 force
+  paste out/m3_mine.fkp @0,0 force
+  paste out/m3_smelt.fkp @0,0 force
+  paste out/m3_long.fkp @0,0 force
+  wire @298,-69 medium-electric-pole @305,-71 big-electric-pole copper
+  paste out/m4_frame.fkp @0,0 force
+  paste out/m4_ports.fkp @0,0 force
+  paste out/m4_wells.fkp @0,0 force
+  paste out/m4_water.fkp @0,0 force
+  paste out/m4.fkp @0,0 force
+  paste out/m4_coal_tap.fkp @0,0 force
+  at +40m
+  save m4
+]
+end +42m

@@ -1,0 +1,5 @@
+fkp 3 m4_coal
+area box 140,40,200,100
+inst tap literal origin 0,0 rot 0
+cover power
+cover stands

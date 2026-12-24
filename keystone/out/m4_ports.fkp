@@ -1,5 +1,5 @@
 fkp 3 m4
-area box 140,88,345,252
+area box -60,-190,600,260
 inst bc module origin 176,98 rot 0 box 0,0,66,48
 inst bc/g stack origin 180,98 rot 0
 inst bc/g/0 module origin 180,98 rot 0 box 0,0,8,21
@@ -221,6 +221,7 @@ inst w6 module origin 176,241 rot 0 box -1,-1,1,1
 inst w6/m literal origin 176,241 rot 0
 inst w7 module origin 173,244 rot 0 box -1,-1,1,1
 inst w7/m literal origin 173,244 rot 0
+inst water_ literal origin 0,0 rot 0
 net a
 net ac
 net b
