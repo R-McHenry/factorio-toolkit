@@ -43,7 +43,7 @@ def first(w, chosen) -> dict:
     """The first order: {technology: the step it opens in}, one a step."""
     far, T, t = weights(w), {}, 0
     for k in sorted(chosen, key=lambda k: (far[k], k)):
-        t = max([t + 1] + [T[p] + gap(w, k) for p in w.before[k] if p in T])
+        t = max([t + 1, w.soonest] + [T[p] + gap(w, k) for p in w.before[k] if p in T])
         T[k] = t
     return T
 
@@ -61,7 +61,7 @@ def mend(w, T, n, moved=None):
                 if p in T and T[p] > T[k] - gap(w, k):
                     T[p] = T[k] - gap(w, k)
                     todo.append(p)
-        T = {k: max(1, t) for k, t in T.items()}
+    T = {k: max(w.soonest, t) for k, t in T.items()}
     changed = True
     while changed:
         changed = False
@@ -164,7 +164,7 @@ def moves(w, T, n, rng, options):
         if T[k] == end and not w.goal:
             continue                            # the last one, at which the plan ends
         for d in (-1, 1, -2, 2, 3, -4):
-            if 1 <= T[k] + d <= n - 1:
+            if w.soonest <= T[k] + d <= n - 1:
                 out.append((k, d))
     for k in options:
         out += [(k, None)] * 3

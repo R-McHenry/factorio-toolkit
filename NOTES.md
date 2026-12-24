@@ -5975,3 +5975,18 @@ Found while modules were written for every recipe of the game (`scripts/author.p
 - **What counts:** every finding of elaboration that is not a warning, but for what is said of a sushi net's limits and end (N8, N9) and of circuits (J8).
   None of the 46 designs of the corpus and the examples has one. A module judged by itself (`unit`) and one net (`only`) are read as before.
 
+## Who builds: robots in the plan over time (`scripts/timeplan/robots.py`)
+
+- **The fault.** Putting a thing down took a set time through the whole plan: half a second of a player, or a tenth from the kit, whatever robots there were.
+  How fast a base is built hangs on its robots, and nothing else in such a plan weighs as much: `scripts/README.md` has 20,000 processing units from
+  the kit with the plan free to make robots, and with its first 50 alone.
+- **The rule** is a flight there and back for each thing, measured with 10 to 200 robots (`workbench/robots`), and held against two sites of the big run.
+  Robots and roboports are kinds of thing that stand, cost what they cost and draw power; the plan makes more where that pays.
+- **The kit has no hands.** Its state had a player who crafted 1,400 seconds of things in a rocket plan. Now robots do all, and what is made in the first
+  step waits for the first machine (`World.soonest`). Better things in store stand in for plain ones: the kit has medium poles and no small ones.
+- **Assemblers in store hid `automation`.** Three lie in the kit, so the technology that makes more was never tried.
+- **Two beginnings.** With all cheap technologies in it from the start the search ended at 66 minutes where the goal's own gave 38. Both are tried now, the
+  better is kept, and what pays of the rest comes in one by one.
+- **Left out:** a player walks nowhere, though the half second is one of a player who stands there; robots of a parked spider; what robots carry
+  beside building; trees run out (a run without hands fells them for poles alone).
+

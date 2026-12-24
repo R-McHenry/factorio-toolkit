@@ -21,6 +21,10 @@ things are where they are wanted at once, ore and oil never run out, no enemies.
 by, not a promise. Belts have to be there for what is carried (``carry``): every item once, the mean way
 from the middle of a factory of the size that stands.
 
+**Who puts things down** (``robots.py``): the player's hands, a set time a thing, and construction robots, which
+the plan has to make and charge. How fast they build follows from how many there are, what is researched
+and how far they fly; so a base grows slowly at first and faster as the swarm does.
+
 Left out: quality, recycling, nuclear power built by the plan, and everything from other planets.
 """
 from __future__ import annotations
@@ -32,6 +36,7 @@ import time
 from fk.api import Misuse, technologies
 
 from .audit import audit
+from .robots import FLYER
 from .state import State, bare, kit, of_reading, parse, read, with_technologies
 from .table import lines as _lines
 from .world import ALLOW, PLACE, World, facts, needed, packs, trigger_item, units
@@ -113,6 +118,11 @@ def goal_of(text) -> tuple:
 
 # -- technologies the goal does not need ----------------------------------------------------------------
 
+def flies(f, t) -> bool:
+    """A technology that gives construction robots, or makes them faster."""
+    return FLYER in f.techs[t].unlocks or "worker-robot-speed" in f.techs[t].effects
+
+
 def helpers(need, state, allow, without, goal, learn) -> dict:
     """{technology: its raw cost with all it needs beside the goal's own, as a share of what the goal and
     its technologies cost}: those that could pay for themselves by a faster machine, a module, a beacon,
@@ -127,17 +137,19 @@ def helpers(need, state, allow, without, goal, learn) -> dict:
     w = World(goal, learn, state=state, allow=allow, without=without, need=need)
     cats = set().union(*(r.cats for r in w.recipes.values()))
     rows, out = f.kind_rows(), {}
+    makes = {x for r in w.recipes.values() for x in r.gives}
     for t, all_of in tech.items():
         if t in must or t in state.technologies or t in without:
             continue
         opens, e = f.techs[t].unlocks, f.techs[t].effects
         kinds = [k for k in rows.values() if k.item in opens]
-        runs = [x for x in w.kinds.values() if x.cats and not x.fed]
+        runs = [x for x in w.kinds.values() if x.cats and not x.fed and x.item in makes]    # not the few in store
         better = [k for k in kinds if k.cats & cats and not any(
             x.cats & k.cats and x.speed >= k.speed for x in runs)]      # faster than all for it, or the first
         useful = ("machines" in allow and (better or "fast-inserter" in opens)) \
             or ("research" in allow and any(k in e for k in (
                 "laboratory-speed", "mining-drill-productivity-bonus", "character-mining-speed"))) \
+            or ("robots" in allow and flies(f, t)) \
             or ("modules" in allow and any(m in f.f["modules"] and w._useful(m) for m in opens)) \
             or ("beacons" in allow and "modules" in allow and any(
                 f.f["entities"].get(n, {}).get("type") == "beacon" for n in opens))
@@ -148,14 +160,15 @@ def helpers(need, state, allow, without, goal, learn) -> dict:
 
 # -- the plan ------------------------------------------------------------------------------------------------
 
-def plan(goal, state: State | None = None, *, place=None, allow=ALLOW, without=(), extras=None,
+def plan(goal, state: State | None = None, *, place=None, trip=None, allow=ALLOW, without=(), extras=None,
          carry=True, well=200.0, seconds=100.0, search=0.0, seed=1, say=None) -> Timetable:
     """The timetable that meets ``goal`` (``"rocket-part=100"``, a technology's name, or {item: how
     many}) soonest from ``state`` (default a bare character).
 
-    ``place``: seconds of the player's time for each thing put down (default 0.5; 0 for a run where that
-    costs nothing). ``allow``: what the plan may use beyond what the goal needs: ``modules``, ``beacons``,
-    ``machines`` (better ones), ``research`` (faster labs, richer drills). ``without``: names of items,
+    ``place``: seconds of the player's time for each thing put down by hand (default 0.5; 0 for a run where
+    putting down costs nothing). ``trip``: tiles from the stock to where robots build (default: grows with the
+    base, from 30). ``allow``: what the plan may use beyond what the goal needs: ``modules``, ``beacons``,
+    ``machines`` (better ones), ``research`` (faster labs, richer drills), ``robots`` (that build). ``without``: names of items,
     recipes, machines or technologies to do without. ``extras``: technologies to learn on top, in the
     place of the cheap ones chosen by themselves. ``carry``:
     belts have to be there for what is carried across the factory. ``well``: the
@@ -170,6 +183,7 @@ def plan(goal, state: State | None = None, *, place=None, allow=ALLOW, without=(
     items, learn = (dict(goal), ()) if isinstance(goal, dict) else goal_of(goal)
     state = state or bare()
     place = (state.place if state.place is not None else PLACE) if place is None else float(place)
+    trip = float(trip) if trip else None
     allow = tuple(allow)
     for x in allow:
         if x not in ALLOW:
@@ -185,7 +199,7 @@ def plan(goal, state: State | None = None, *, place=None, allow=ALLOW, without=(
     World(items, learn, state=state, allow=allow, without=without, need=need)   # says what cannot be made
     share = helpers(need, state, allow, without, items, learn)
     data, asked, better = find.find(items, learn, state, need=need, share=share, extras=extras, allow=allow,
-                                    without=without, place=place, carry=carry, well=well, seconds=seconds,
+                                    without=without, place=place, carry=carry, trip=trip, well=well, seconds=seconds,
                                     search=search, seed=seed, say=say,
                                     sound=lambda x: not audit(_short(x)))
     data = _short(data)

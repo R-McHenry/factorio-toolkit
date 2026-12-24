@@ -7,7 +7,8 @@ plan breaks; a plan is shown only where there are none.
 The rules: a technology opens only after those before it, its science or its trigger done; no recipe,
 machine or module before its technology; no more machines, modules and beacons at work than stand; a
 module only where the machine and the recipe take it; no stock below nothing; power, fuel, and hands
-for what machines move beyond their own; the player's time and crafting time; belts for what is carried
+for what machines move beyond their own; the player's time and crafting time; hands and robots enough for what is
+put down, the way they fly no shorter than the base asks, roboports to charge them; belts for what is carried
 where the plan counts that; the goal in store at the end.
 """
 from __future__ import annotations
@@ -24,6 +25,9 @@ SLACK = 3e-4
 #: what the plan's assumptions are, in the audit's own words (``world.py`` has the program's)
 FED = {"hand-fed drill": "burner-mining-drill", "hand-fed furnace": "stone-furnace"}
 TEND, WOOD, SUN_SHARE, WALK = 0.05, 4.0, 0.7, 8.9 * 50
+#: a building robot: tiles a second, MJ a tile, MW in the air; MW a roboport gives; things times tiles of way that take a
+#: roboport more; a robot put in
+FLY, TILE_MJ, AIR_MW, PORT_GIVES, PORT_WAY, ROBOT_IN = 3.6, 0.005, 0.003, 1.0, 85_000, 0.02
 _DATA = {}
 
 
@@ -66,6 +70,7 @@ def audit(plan, *, slack=SLACK) -> dict:
     for k, n in here.items():
         rule(f"more {k} at the start than there are", n - given[k], given[k] + 1)
     place, beside, small = plan["place"], plan["beside"], plan["small"]
+    hands_on = 1.0 if plan.get("hands", True) else 0.0          # a run without a player: robots do it all
     belt, hand = small["belt"], small["inserter"]
     for n, kind in ((belt, "transport-belt"), (hand, "inserter"), (small["fast"], "inserter")):
         if n in ents and ents[n]["type"] != kind:
@@ -91,7 +96,7 @@ def audit(plan, *, slack=SLACK) -> dict:
     def tiles_of(kind):
         """The ground of a machine with a strip for inserters and belts on two sides, of a beacon."""
         name = machine_of(kind)
-        if name not in ents or ents[name]["type"] in ("inserter", "transport-belt"):
+        if name not in ents or ents[name]["type"] in ("inserter", "transport-belt", "construction-robot"):
             return 0.0
         w, h = cat.size(name)
         return w * (h + (0 if ents[name]["type"] == "beacon" else 2 * SIDES))
@@ -120,6 +125,7 @@ def audit(plan, *, slack=SLACK) -> dict:
         flow, gross, busy = Counter(), Counter(), Counter()
         power = start["power"] * dt                             # MJ
         heat = hands = player = 0.0
+        built = charged = 0.0                                   # things robots put down, MJ roboports gave them
         moved = more_belts = 0.0
         ground = sum(n * tiles_of(k) for k, n in stands.items())
         fast = [cat.inserter_throughput(n) for n in (hand, small["fast"]) if n == hand
@@ -151,9 +157,23 @@ def audit(plan, *, slack=SLACK) -> dict:
                 power -= ents[near["beacon"]]["energy_w"] / 1e6 * near["share"] * secs
             # power made, and things carried
             by = {"steam power": "steam-engine", "sun": "solar-panel", "belt": belt,
-                  "pump water": "offshore-pump"}.get(recipe, recipe[5:] if recipe.startswith("move ") else kind)
+                  "pump water": "offshore-pump", "fly": "construction-robot", "fell": "construction-robot", "charge": "roboport"}.get(recipe, recipe[5:] if recipe.startswith("move ") else kind)
             if kind != by:
                 bad[f"{kind} on {recipe}"] = 1.0
+            if recipe in ("fly", "fell"):
+                air = 2 * step["trip"] / (FLY * (1 + bonus("worker-robot-speed")))
+                mj = 2 * step["trip"] * TILE_MJ + air * AIR_MW
+                if recipe == "fly":
+                    built += secs / (air + 1 + 2 * mj)
+                else:                                           # a tree taken away gives four wood
+                    flow["wood"] += 4 * secs / (air + 1 + 2 * mj)
+                    gross["wood"] += 4 * secs / (air + 1 + 2 * mj)
+                charged -= mj * secs / (air + 1 + 2 * mj)
+                continue
+            if recipe == "charge":
+                charged += PORT_GIVES * secs
+                power -= (PORT_GIVES + ents["roboport"]["energy_w"] / 1e6) * secs
+                continue
             if recipe == "steam power":
                 power += ents["steam-engine"]["power_output_w"] / 1e6 * secs
                 heat -= (g.f["steam_per_s"]["steam-engine"] / g.f["steam_per_s"]["boiler"]
@@ -265,15 +285,31 @@ def audit(plan, *, slack=SLACK) -> dict:
         for x, n in step["burns"].items():
             flow[x] -= n
             heat += n * g.f["fuels"][x]["fuel_value_j"] / 1e6
+        plain = {ents[x]["type"]: x for x in small.values() if x in ents and x != small["fast"]}
+        for x, n in (step.get("uses") or {}).items():           # a better one in store, put down as the plain one
+            kind = ents.get(x, {}).get("type")
+            if kind not in plain or kind == "inserter" and ents[x].get("energy_source") != "electric":
+                bad[f"{x} stands in for nothing"] = 1.0
+                continue
+            flow[x] -= n
+            flow[plain[kind]] += n
         # what is at work against what stands, all through the step
         for k, secs in busy.items():
             rule(f"more {k} at work than stand", secs - stands[k] * dt, stands[k] * dt + 1)
+        laid = sum((step.get("lays") or {}).values())
+        player += place * laid
+        flow["roboport"] -= built * step.get("trip", 0.0) / PORT_WAY
         carried = sum(n * dict(beside.get(k, {})).get(belt, 0) for k, n in stands.items())
         for k, n in step["puts"].items():
             flow[item_of(k)] -= n
             for x, v in beside.get(k, {}).items():
                 flow[x] -= v * n
-            player += place * n * (1 + sum(beside.get(k, {}).values()))
+            laid -= ROBOT_IN * n if k == "construction-robot" else n * (1 + sum(beside.get(k, {}).values()))
+        rule("more is put down than hands and robots do", -laid - built, built + 1)
+        rule("robots fly on less than roboports give", -charged, built + 1)
+        if "trip" in step:                                      # the mean way from the middle of a square, 4 times the ground
+            rule("robots fly further than the plan says", (plan.get("trip") or max(30.0, 0.383 * (4 * ground) ** 0.5))
+                 - 1.03 * step["trip"], step["trip"])
         for x, v in flow.items():
             stock[x] += v
         for x in set(flow):
@@ -285,11 +321,11 @@ def audit(plan, *, slack=SLACK) -> dict:
         rule("power runs short", -power, used)
         rule("fuel runs short", -heat, used)
         rule("inserters move too little", -hands, 10 * dt)
-        rule("the player has no time left", player - dt, dt)
-        rule("the player crafts more than there is time for", crafting - dt, dt)
+        rule("the player has no time left", player - dt * hands_on, dt)
+        rule("the player crafts more than there is time for", crafting - dt * hands_on, dt)
         if step.get("way"):
             rule("belts carry too little", moved * step["way"] - more_belts
-                 - carried * cat.belt_throughput(belt) * dt - WALK * dt, WALK * dt * 10)
+                 - carried * cat.belt_throughput(belt) * dt - WALK * dt * hands_on, WALK * dt * 10)
             # the mean way from the middle of a factory of the size that stands, half at each end
             rule("things are carried further than the plan says",
                  0.5 * 2 / 3 * (max(1.0, ground) / 2) ** 0.5 - 1.03 * step["way"], step["way"])

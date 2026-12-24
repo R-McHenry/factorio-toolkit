@@ -2,6 +2,7 @@
 (that it finds what is wrong with a plan, not only that it passes a good one), the table; and, where the
 solver is installed, plans found from scratch and checked by the audit."""
 import copy
+import dataclasses
 import importlib.util
 import json
 import os
@@ -10,6 +11,7 @@ import unittest
 
 from fk.api import Misuse
 from scripts import timeplan as TP
+from scripts.timeplan import robots as R
 from scripts.timeplan import state as S
 from scripts.timeplan.audit import audit
 from scripts.timeplan.table import clock, lines, many, stretches
@@ -211,6 +213,64 @@ class Audit(unittest.TestCase):
             lambda p: p["start"]["machines"].update({"lab": 4})))
 
 
+class Robots(unittest.TestCase):
+    #: robots, roboports, tiles, speed from research, things a second: built in the game (workbench/robots)
+    BUILT = ((10, 1, 11.5, 0, 1.44), (10, 1, 41.5, 0, 0.42), (25, 1, 26.5, 0, 1.64), (50, 1, 11.5, 0, 6.68), (50, 1, 41.5, 0, 2.12),
+             (20, 1, 16.5, .35, 2.69), (20, 1, 41.5, .75, 1.19), (20, 1, 41.5, 2.4, 2.08), (50, 1, 27.5, .35, 3.18),
+             (100, 1, 27.5, .35, 3.74), (200, 1, 27.5, .35, 3.23), (100, 2, 27.5, .35, 5.34), (200, 4, 27.5, .35, 9.6),
+             (100, 1, 27.5, 1.2, 4.18), (200, 2, 27.5, 1.2, 7.95), (200, 4, 27.5, 1.2, 12.5))
+
+    def test_the_rule_against_what_robots_built(self):
+        for n, ports, way, faster, got in self.BUILT:
+            with self.subTest(robots=n, ports=ports, way=way, faster=faster):
+                self.assertTrue(0.65 < R.pace(n, ports, way, faster) / got < 1.36)
+        self.assertEqual(R.pace(400, 1, 30), R.pace(200, 1, 30))            # a roboport charges so many and no more
+
+    def test_the_way_grows_with_the_base(self):
+        self.assertEqual((R.trip(0), R.trip(0, 200)), (30, 200))
+        self.assertGreater(R.trip(40000), 2 * R.trip(5000))
+
+    def test_a_start_without_hands(self):
+        kit = S.kit()
+        self.assertFalse(kit.hands)
+        self.assertEqual(kit.machines, {"roboport": 1, "construction-robot": 50})
+        w = world({"logistic-science-pack": 50}, state=kit)
+        self.assertEqual(w.soonest, 2)                                      # a machine is put down before anything is made
+        self.assertEqual(w.instead["medium-electric-pole"], "small-electric-pole")
+        self.assertIn(("fly", "construction-robot"), w.pairs)
+        self.assertFalse(S.parse("hands: 0\nstock:\n roboport 1").hands)
+
+    def test_robot_research_waits_for_its_science(self):
+        """The kit knows robot speed 1 and not the science it takes: speed 2 opens after its packs all the same."""
+        kit = S.kit()
+        w = world({"rocket-part": 1}, state=kit, extras=("worker-robots-speed-2",))
+        self.assertIn("logistic-science-pack", w.before["worker-robots-speed-2"])
+
+    def test_the_audit_counts_who_builds(self):
+        def broken(change):
+            p = copy.deepcopy(PLAN)
+            change(p)
+            return " ".join(audit(p))
+        self.assertIn("more is put down than hands and robots do", broken(lambda p: [s.update(lays={}) for s in p["steps"]]))
+        self.assertIn("the player", broken(lambda p: p.update(hands=False)))
+
+        def swarm(p, robots, trip):                 # robots in the place of hands, all that fly charged
+            p["hands"] = True
+            p["start"]["machines"].update({"construction-robot": robots, "roboport": 1})
+            p["start"]["given"].update({"construction-robot": robots, "roboport": 1})
+            p["start"]["stock"]["roboport"] = 5
+            p["start"]["power"] = 100.0
+            for s in p["steps"]:
+                things, s["lays"], s["trip"] = sum(s["lays"].values()), {}, trip
+                s["way"] = 3 + s.get("way", 0.0)       # the roboport takes ground too
+                each, mj = R.flight(trip)
+                s["runs"] += [{"recipe": "fly", "machine": "construction-robot", "seconds": things * each},
+                              {"recipe": "charge", "machine": "roboport", "seconds": things * mj}]
+        self.assertEqual(broken(lambda p: swarm(p, 2000, 40.0)), "")
+        self.assertIn("more construction-robot at work than stand", broken(lambda p: swarm(p, 5, 40.0)))
+        self.assertIn("robots fly further than the plan says", broken(lambda p: swarm(p, 2000, 10.0)))
+
+
 class Table(unittest.TestCase):
     def test_the_words(self):
         text = "\n".join(lines(PLAN, seconds=12))
@@ -248,6 +308,15 @@ class Found(unittest.TestCase):
         self.assertLess(a.minutes, 0.4 * b.minutes)
         ores = {k: n for k, n in a.data["start"]["machines"].items() if " on " in k}
         self.assertAlmostEqual(sum(ores.values()), 20, places=3)    # the plan says on which ore
+
+    def test_from_the_kit_robots_build_and_more_of_them_sooner(self):
+        kit = S.kit()
+        few, many_ = (TP.plan("logistic-science-pack=1000", dataclasses.replace(kit, machines=dict(kit.machines, **{
+            "construction-robot": n})), seconds=8) for n in (10, 100))
+        self.assertEqual((audit(few.data), audit(many_.data)), ({}, {}))
+        self.assertTrue(all(not s["crafts"] and not s["digs"] and not s["lays"] for s in few.data["steps"]))
+        self.assertLess(many_.minutes, 0.75 * few.minutes)
+        self.assertIn("by robots", " ".join(few.lines))
 
     def test_a_goal_that_is_met_already(self):
         with self.assertRaisesRegex(Misuse, "met already"):

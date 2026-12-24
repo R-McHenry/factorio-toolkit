@@ -11,6 +11,7 @@ A state file is JSON, or text like this (any part may be left out; # starts a co
     technologies: automation-2, logistics
     science: logistic          # everything this pack and those before it can research
     power: 12                  # MW that needs nothing from the plan (beside steam engines, solar panels)
+    hands: 0                   # no player: nothing crafted, dug or put down by hand, robots build it all
 """
 from __future__ import annotations
 
@@ -35,7 +36,8 @@ class State:
     stock: dict = dataclasses.field(default_factory=dict)       # {item: how many lie in store}
     technologies: frozenset = frozenset()                       # what is researched
     power: float = 0.0                                          # MW from what the plan does not model
-    place: float | None = None                                  # seconds a thing placed, where the state says
+    place: float | None = None                                  # seconds a thing put down by hand, where the state says
+    hands: bool = True                                          # there is a player to craft, dig and put down
     said: str = "a bare character"
     notes: tuple = ()
 
@@ -58,8 +60,8 @@ def _near(name, known) -> str:
 def _of(doc, said) -> State:
     cat, techs = Catalog.load(), technologies()
     for k in doc:
-        if k not in ("machines", "stock", "technologies", "science", "power", "place", "exact", "about"):
-            raise Misuse(f"{said}: no part named {k} (machines, stock, technologies, science, power, place)")
+        if k not in ("machines", "stock", "technologies", "science", "power", "place", "hands", "exact", "about"):
+            raise Misuse(f"{said}: no part named {k} (machines, stock, technologies, science, power, place, hands)")
     for part, ok in (("machines", lambda n: cat.has_entity(n.partition(" on ")[0]) or cat.is_item(n)),
                      ("stock", lambda n: cat.is_item(n) or cat.is_fluid(n))):
         for n, v in (doc.get(part) or {}).items():
@@ -74,7 +76,7 @@ def _of(doc, said) -> State:
     else:
         got, _levels, _said = researched(techs, names, doc.get("science"))
     return State(dict(doc.get("machines") or {}), dict(doc.get("stock") or {}), got,
-                 float(doc.get("power") or 0.0), doc.get("place"), said)
+                 float(doc.get("power") or 0.0), doc.get("place"), bool(doc.get("hands", True)), said)
 
 
 def parse(text, said="the state") -> State:
@@ -151,7 +153,7 @@ def of_reading(reading, *, technologies=(), science=None, power=0.0) -> State:
                 stock[item] = stock.get(item, 0) + n
     got, _levels, said = researched(all_of(), technologies, science)
     note = (f"{ghosts} ghost{' is' if ghosts == 1 else 's are'} not counted",) if ghosts else ()
-    return State(machines, stock, got, power, None,
+    return State(machines, stock, got, power, None, True,
                  f"the reading at tick {reading.tick:,} (researched: {said})", note)
 
 
