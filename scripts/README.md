@@ -35,7 +35,7 @@ assembling-machine-1 in 10x7, 15 logistic-science-pack a minute, complete (2 sha
 Measured over the plain game with Space Age (three machines of each recipe, or as many as its belts carry): all 330 recipes that a
 technology gives and a machine makes compile complete, 95 in 100 by the second shape, half of them in under a second; the 8 others
 are never given in the game and are refused. Of the 313 recycling recipes 221 compile, 90 give back only what they take, scrap has 13
-things to sort and one has more than the hands carry. Run in the game (`measure`), modules of 27 kinds made what they say.
+things to sort and one has more than the hands carry. Run in the game (`measure`), modules of 25 kinds made what they say.
 
 **arrange** (a factory arranged from modules). `python3.12 -m scripts.arrange automation-science-pack=60/min
 logistic-science-pack=60/min --raw iron-plate --raw copper-plate --area 90x50 -o science.fk`, or `arrange(goals={item: rate},
@@ -64,7 +64,20 @@ and the file ends in the ports on its edges, a line for where each module stands
     make_transport_belt = TransportBelt @(16, 23)
     net road_iron_plate: iron_plate_in -> make_transport_belt.iron_plate, make_iron_gear_wheel.iron_plate, make_inserter.iron_plate, make_electronic_circuit.iron_plate
 
-@@GAME@@
+Counted in the game (2.1.28, `measure`, after ten minutes of filling, 25 at 90 a minute), each asked and made a minute, all on the first to the fifth arrangement and
+compiled in 9 to 80 s with four processes beside it:
+
+| a minute | from | modules, roads | made |
+|---|---|---|---|
+| red and green science, 30, 60, 90 and 120 of each | plates, one belt of each (from 90: two of iron) | 7, 9 or 10 | 30.0, 60.0, 90.0, 120.0 of each |
+| military science 30 | plates, coal, stone brick | 5, 11 | 30.0 |
+| blue science 15 | ores, coal, crude oil, water | 13, 18 | 15.3 |
+| red, green and blue science, 30 of each | plates, coal, petroleum gas, water | 14, 22 | 30.0, 30.0, 30.2 |
+| production science 15 | plates, stone, coal, petroleum gas, water | 10, 19 | 15.0 |
+| processing units 20, by three outlets | plates, coal, sulfur, petroleum gas, water | 14, 22 | 20.1 |
+| Bob's and Angel's red science 12 (`FK_PACK=bobang`) | two ores, wood, coal | 9, 13 | 12.0 |
+| Bob's and Angel's green science 12 | four ores, wood, coal, water | 32, 46 | 15.0 |
+
 What it does not do: raw things from any side but the west, two things on one road, recipes that take what they make (they are
 left out of the choice), a flow of one thing beyond what one module gives to one taker, the smallest or the cheapest factory.
 
