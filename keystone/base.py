@@ -5,7 +5,7 @@ any number of PARTS (everything else, by the instance names in the source). Only
 can be pasted, taken out and pasted again without touching a wire. Files land in out/."""
 import dataclasses
 import os, sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path[:0] = [p for p in (HERE, ROOT) if p not in sys.path]
 from fk.api import *
@@ -85,6 +85,36 @@ def FACING(n, c1, c2, w1, w2, lay, at, others):
     s = lambda v: (v > 0) - (v < 0); t = (s(c2[0] - c1[0]), s(c2[1] - c1[1]))
     return way(c1, w1) == t and way(c2, w2) == (-t[0], -t[1])
 
+def join_islands(lay, off, standing=()):
+    """Poles the compile leaves in a net of their own (it wires for coverage and says nothing of it): each such island is joined to the rest by its shortest gap, over poles set on free ground between."""
+    pole = {k: tuple(lay.xy(e)) for k, e in lay.entities.items() if is_pole(e)}; reach = lambda k: {"small-electric-pole": 7.5, "medium-electric-pole": 9, "big-electric-pole": 30, "substation": 18}[lay.entities[k].name]
+    top = {k: k for k in pole}
+    def root(k):
+        while top[k] != k: k = top[k]
+        return k
+    for w in lay.wires:
+        if w.colour == "copper" and w.a in pole and w.b in pole: top[root(w.a)] = root(w.b)
+    # what stands keeps its own wires in the game, whatever the layout says: one net
+    old = [k for k in pole if k in standing]; made = []
+    for a, b in zip(old, old[1:]): top[root(a)] = root(b)
+    taken = cells(lay) | off
+    while len({root(k) for k in pole}) > 1:
+        main = Counter(root(k) for k in pole).most_common(1)[0][0] if not old else root(old[0]); best = None
+        for a in pole:
+            if root(a) == main: continue
+            for b in pole:
+                if root(b) != main: continue
+                d = ((pole[a][0] - pole[b][0]) ** 2 + (pole[a][1] - pole[b][1]) ** 2) ** .5
+                if best is None or d - min(reach(a), reach(b)) < best[0]: best = (d - min(reach(a), reach(b)), a, b, d)
+        _, a, b, d = best; chain, n = [a], 0 if d <= min(reach(a), reach(b)) else int(d // 7.5)
+        for i in range(1, n + 1):
+            x, y = (round(pole[a][q] + (pole[b][q] - pole[a][q]) * i / (n + 1)) for q in (0, 1))
+            c = min(((x + u, y + v) for u in range(-2, 3) for v in range(-2, 3) if (x + u, y + v) not in taken), key=lambda c: (c[0] - x) ** 2 + (c[1] - y) ** 2, default=None)
+            if c is None: print("  NO ROOM for a pole near", (x, y)); return lay
+            k = f"join{len(made)}"; made.append(k); taken.add(c); chain.append(k); lay = merge(lay, layout_loads(f"fkp 3 j\ne {k} medium-electric-pole {c[0]},{c[1]}\n")); pole[k] = c; top[k] = k
+        for u, v in zip(chain, chain[1:] + [b]): lay = dataclasses.replace(lay, wires=tuple(lay.wires) + (dataclasses.replace(next(w for w in lay.wires if w.colour == "copper"), a=u, b=v),)); top[root(u)] = root(v)
+        print("  an island of poles joined:", pole[a], "to", pole[b], "over", n, "poles")
+    return lay
 def district(name, box, stands, parts, src=None, params=None, research="none", tier=None, pole=POLE, keep=(), hands=("inserter", "long-handed-inserter"), ground=True, joins=(), others=()):
     """`joins`: the cells where this district's own pipes are meant to meet standing ones. `others`: (layout, shift) of drawings pasted beside this one; a route whose undergrounds would pair with theirs is laid again without those cells."""
     force(research=research)
@@ -122,7 +152,7 @@ def district(name, box, stands, parts, src=None, params=None, research="none", t
     for r in stands.readings:
         lay, ps, _ = join_standing(lay, r); keys += ps
     c = place_poles(lay, pole=pole, standing=keys + own, keep_off=off); say += [f for f in c.findings if not f.warning]
-    lay = plain_names(merge(lay, c.layout))
+    lay = join_islands(plain_names(merge(lay, c.layout)), off, set(keys))
     old = {k for k in lay.entities if k in set(keys)}
     other = {k for r in stands.readings for k in lay.entities if k.startswith("stands") or k.startswith("+stands")}
     poles = {k for k, e in lay.entities.items() if is_pole(e) and not k.startswith("=")}      # a pole that only carries a signal wire (=NET/p1) goes with the machines, not into the frame

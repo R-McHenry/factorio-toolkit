@@ -162,6 +162,7 @@ net rf2/row/mate1.1
 net rf2/row/mate1.2
 cover power
 cover stands
+w 0 copper =lq/hw/p1 =lq/hw/p2
 w lq/hw red =lq/hw/p1 =lq/hw/p2
 w lq/hw red =lq/hw/p1 lq/heavy/m/m
 w lq/hw red =lq/hw/p2 lq/hc3/m/m

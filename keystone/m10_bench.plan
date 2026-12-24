@@ -4,8 +4,9 @@ game --file lua/cellslent.lua
 game --file lua/jolt.lua nauvis on 80
 game --file lua/know.lua coal-liquefaction foundry metallurgic-science-pack electromagnetic-plant
 paste out/coal_turn.fkp @0,0 ghosts force
+game --file lua/know.lua logistics-2 bulk-inserter inserter-capacity-bonus-1 inserter-capacity-bonus-2
 game --file lua/lend.lua 283,190 oil-refinery=6 storage-tank=2 foundry=5 rocket-silo=3 calcite=1000
-game --file lua/lend.lua 283,194 electromagnetic-plant=18 offshore-pump=1 boiler=2 heavy-oil-barrel=12 chemical-plant=14 assembling-machine-2=20 requester-chest=8 passive-provider-chest=4
+game --file lua/lend.lua 283,194 electromagnetic-plant=18 offshore-pump=1 boiler=2 heavy-oil-barrel=12 chemical-plant=14 assembling-machine-2=20 requester-chest=8 passive-provider-chest=4 gun-turret=300
 [ # the ground: two ports, a strike on the nests by the lake, the others and their guards
   p1: paste out/m10a_frame.fkp @0,0 ghosts
   p2: paste out/m10a_ports.fkp @0,0 ghosts

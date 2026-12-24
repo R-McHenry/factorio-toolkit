@@ -94,7 +94,7 @@ from m6p
   when have logistic-robot >= 50
   carry logistic-robot 50 in @302,172 --name roboport
 ]
-[ game --file ../spine/lua/first.lua electric-energy-distribution-2 modules speed-module
+[ game --file ../spine/lua/first.lua electric-energy-distribution-2 modules speed-module logistics-2 bulk-inserter inserter-capacity-bonus-1 inserter-capacity-bonus-2      # red, green and blue only, while the white packs are still to come: the second lets every hand carry two
   when have space-science-pack >= 20      # what asks for white packs waits till there are some, or the labs stand before it and the bullets' studies behind
   game --file ../spine/lua/first.lua space-platform-thruster logistic-system planet-discovery-vulcanus
 ]
