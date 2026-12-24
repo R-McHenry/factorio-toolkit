@@ -88,8 +88,11 @@ game --file ../spine/lua/first.lua stone-wall military-2 military-science-pack  
 [ when made stone-wall >= 1600
   decon 81,-9,81,-9
 ]
+[ when made military-science-pack >= 200      # these two want no blue pack, and the ring needs them
+  game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-4
+]
 [ when made military-science-pack >= 200 and research rocket-silo
-  game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-4 physical-projectile-damage-4 physical-projectile-damage-5
+  game --file ../spine/lua/first.lua physical-projectile-damage-4 physical-projectile-damage-5
 ]
 [ when made military-science-pack >= 1600
   save arms

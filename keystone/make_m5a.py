@@ -29,7 +29,7 @@ if __name__ == "__main__":
     open(os.path.join(OUT, "m5a_works.fkp"), "w").write("\n".join(l for l in L if not isfirst(l) and not (l.startswith("w ") and "copper" in l)))
     lim = lambda item, n: f"connect_to_logistic_network=true logistic_condition='{{\"comparator\":\"<\",\"constant\":{n},\"first_signal\":{{\"name\":\"{item}\",\"type\":\"item\"}}}}'"
     # iron and gears off M4's belts, and more red circuits off R1's tap: what four centrifuges take
-    open(os.path.join(OUT, "m5a_taps.fkp"), "w").write("fkp 3 m5a_taps\n" + f"e h0 inserter 169,155 W {lim('iron-plate', 1200)}\ne c0 passive-provider-chest 170,155\ne h1 inserter 182,193 W {lim('iron-gear-wheel', 450)}\ne c1 passive-provider-chest 183,193\ne h2 inserter 120,85 S {lim('advanced-circuit', 450)}\n")
+    open(os.path.join(OUT, "m5a_taps.fkp"), "w").write("fkp 3 m5a_taps\n" + f"e h0 inserter 169,155 W {lim('iron-plate', 1200)}\ne c0 passive-provider-chest 170,155\ne h1 inserter 182,193 W {lim('iron-gear-wheel', 450)}\ne c1 passive-provider-chest 183,193\ne h2 inserter 216,136 N {lim('advanced-circuit', 600)}\ne c2 passive-provider-chest 216,137\n")
     from make_m6 import job, block
     G = [(388, 96), (420, 112), (448, 100), (396, 71)]
     plan = ["# M5a, the fuel works (written by make_m5a.py): uranium, and cells for the kit's reactor, whose own hundred are gone by hour 12. Its first ore opens nuclear power.", "from m4b",

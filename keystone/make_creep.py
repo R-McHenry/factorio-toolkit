@@ -32,7 +32,8 @@ way += stand("o0", 352, -60, 20) + stand("o9", 286, -83, 25, "every raid out of 
 way += ["  r: paste out/m3_ports_far.fkp @0,0 ghosts force", "  save m3r", "  at +2m", "  wire @523,-136 medium-electric-pole @532,-136 medium-electric-pole copper      # the compile joins the far port by a pole only that port can build",
     "  when built r      # the cluster at 480,-45 before the stands and the mine: robots on their way there fly over it, eight a minute were lost; and with the mine's belts in hand they brought the turrets one by one", "  bp: paste out/creep_b.fkp @0,0 ghosts force", "  when built bp"] + depot("b") + strike("b", PB, 5) + home("b", PB)
 way += [l for k, (x, y) in FAR.items() for l in stand(k, x, y, 8)] + ["  at +1s", "  save m3g", "  l: paste out/m3_long.fkp @0,0 ghosts force", "  m: paste out/m3_mine.fkp @0,0 ghosts force", "  when built s and built l and built m and built r",
-    "  decon 191,16,191,17                       # M1's near coal hands this row of furnaces over to the far coal: last, or they stand cold", "  at +20s", "  paste out/m3_hop.fkp @0,0 ghosts force", "  at +20s", "  save m3b", "]"]
+    "  decon 191,16,191,17                       # M1's near coal hands this row of furnaces over to the far coal: last, or they stand cold", "  at +20s", "  paste out/m3_hop.fkp @0,0 ghosts force", "  at +20s", "  save m3b",
+    "  decon 153,61,153,61                       # home's red circuits stood for want of 1.5 copper a second, and blue packs came at 5 a minute instead of 30: a branch off the far copper", "  at +10s", "  paste out/home_copper.fkp @0,0 ghosts", "]"]
 # the cluster at 480,-45, beside M8b's ground, while the mine is built: at hour 6 it is four nests, at hour 8 it cost 110 turrets
 beside = ["[ when built m                             # (written by make_creep.py)"] + ["  at +1s", "  save m3n", "]"]
 # M8b's south: a port on the works' own poles, two strikes at the nests there, five stands that stay

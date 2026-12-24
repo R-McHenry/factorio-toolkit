@@ -140,6 +140,9 @@ s: paste out/m3_smelt.fkp @0,0 ghosts force
   paste out/m3_hop.fkp @0,0 ghosts force
   at +20s
   save m3b
+  decon 153,61,153,61                       # home's red circuits stood for want of 1.5 copper a second, and blue packs came at 5 a minute instead of 30: a branch off the far copper
+  at +10s
+  paste out/home_copper.fkp @0,0 ghosts
 ]
 [ when built m                             # (written by make_creep.py)
   at +1s
