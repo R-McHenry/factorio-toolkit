@@ -253,4 +253,11 @@ transport-belt 97,96 E
 transport-belt 98,96 E
 transport-belt 99,96 E
 transport-belt 100,96 S
-transport-belt 26,96 E
+splitter 162,26 W
+underground-belt 161,26 W ug=in
+underground-belt 159,26 W ug=out
+transport-belt 158,26 W
+underground-belt 157,26 W ug=in
+underground-belt 152,26 W ug=out
+transport-belt 151,26 W
+transport-belt 150,26 W

@@ -28,7 +28,7 @@ Changed on 24 December, second session:
 | M7, M8, M12: Vulcanus, Fulgora, Aquilo | Spine's works **measured free on our map's planets**; nothing of our own drawn |
 | L1: science at full work | **played from M1**: 6 minutes, saved at 4:22 |
 | R1: robot works, home's oil on advanced refining | **played from L1**: 116 robots at 5:00, 160 at 5:07; plastic tripled |
-| M5, M6, M9, M8b, M11, M13, B2, L2 | *estimated*, nothing sited |
+| M5, M6, M9, M8b, M11, M13, B2 | *estimated*, nothing sited |
 | B1: the voyage | the ship built and loaded free: **from Nauvis by Fulgora and Aquilo to the edge in 86.5 minutes, 2 of 2 with every railgun, gun and bay and the whole floor** |
 
 ## The ship

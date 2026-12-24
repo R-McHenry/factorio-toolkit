@@ -1,7 +1,15 @@
 # L1: science at full work, on M1's base. M1's iron onto the old bus, seven more labs, steel furnaces in the copper shelves (their drills dig 0.5, a stone furnace melts 0.31), lab speed.
 from m1
 research research-speed-1 research-speed-2 concrete flammables
-decon 158,18,158,18
+decon 158,18,158,18                       # two belts out for the two splitters into M1's plate rows
+decon 162,27,162,27
+paste out/ring.fkp @0,0 ghosts              # twice the iron on the mall's ring, and fast hands on the three benches that eat most (make_ahead.py)
+upgrade @87,109 inserter fast-inserter
+upgrade @89,109 inserter fast-inserter
+upgrade @53,117 inserter fast-inserter
+upgrade @51,117 inserter fast-inserter
+upgrade @84,109 inserter fast-inserter
+upgrade @86,109 inserter fast-inserter
 [ at +20s
   a: paste out/l1_iron.fkp @0,0 ghosts
   paste out/l1_labs_frame.fkp @0,0 ghosts

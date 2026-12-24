@@ -257,4 +257,11 @@ e line/251 transport-belt 97,96 E
 e line/252 transport-belt 98,96 E
 e line/253 transport-belt 99,96 E
 e line/254 transport-belt 100,96 S
-e line/255 transport-belt 26,96 E
+e line/255 splitter 162,26 W
+e line/256 underground-belt 161,26 W ug=in
+e line/257 underground-belt 159,26 W ug=out
+e line/258 transport-belt 158,26 W
+e line/259 underground-belt 157,26 W ug=in
+e line/260 underground-belt 152,26 W ug=out
+e line/261 transport-belt 151,26 W
+e line/262 transport-belt 150,26 W

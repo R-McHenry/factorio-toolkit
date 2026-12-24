@@ -1,0 +1,7 @@
+# six gun turrets, three by two
+gun-turret 0,0
+gun-turret 2,0
+gun-turret 4,0
+gun-turret 0,2
+gun-turret 2,2
+gun-turret 4,2

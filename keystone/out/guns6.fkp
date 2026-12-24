@@ -1,0 +1,7 @@
+fkp 3 guns6
+e t00 gun-turret 0,0
+e t20 gun-turret 2,0
+e t40 gun-turret 4,0
+e t02 gun-turret 0,2
+e t22 gun-turret 2,2
+e t42 gun-turret 4,2
