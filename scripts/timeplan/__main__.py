@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import sys
 
 from fk.api import Misuse, read_reading
@@ -27,6 +28,11 @@ def main(argv=None):
                                     "(all of them), or none")
     ap.add_argument("--without", help="recipes, machines, modules or technologies to do without")
     ap.add_argument("--no-carry", action="store_true", help="things cross the factory without belts")
+    ap.add_argument("--nests", help="how near the nests are that its pollution reaches: far (300 tiles, the kickoff's map), near "
+                                    "(200, as on most maps; the default elsewhere), none, or the pollution a minute "
+                                    "the ground before them takes up (far is 10000, near 1500)")
+    ap.add_argument("--evolution", type=float, help="the enemy's evolution at the start, 0 to 1 (/evolution in the game)")
+    ap.add_argument("--hours", type=float, help="hours played up to the start (a reading says it)")
     ap.add_argument("--well", type=float, default=200.0, help="the yield of an oil well, percent (200)")
     ap.add_argument("--seconds", type=float, default=100.0,
                     help="the most finding the first plan may take (100), a last check beside")
@@ -47,11 +53,13 @@ def main(argv=None):
                 kept = '"entities"' in f.read(4000)
             state = of_reading(read_reading(o.start), technologies=split(o.tech), science=split(o.science)) \
                 if kept else with_technologies(read(o.start), split(o.tech), split(o.science))
+        if o.evolution is not None or o.hours is not None:
+            state = dataclasses.replace(state, **{k: v for k, v in (("evolution", o.evolution), ("hours", o.hours)) if v is not None})
         for note in state.notes:
             print(f"note: {note}")
         place = None if o.place is None else 0.0 if o.place == "none" else float(o.place)
         t = plan(",".join(o.goal), state, place=place, trip=o.trip, allow=ALLOW if o.allow is None else split(o.allow),
-                 without=split(o.without), carry=not o.no_carry, well=o.well, seconds=o.seconds, search=o.search,
+                 without=split(o.without), carry=not o.no_carry, nests=o.nests, well=o.well, seconds=o.seconds, search=o.search,
                  seed=o.seed, say=None if o.quiet else lambda x: print(x, file=sys.stderr, flush=True))
     except (Misuse, OSError, ValueError) as e:
         raise SystemExit(f"timeplan: {e}") from None

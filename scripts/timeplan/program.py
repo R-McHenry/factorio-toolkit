@@ -20,6 +20,7 @@ import numpy as np
 from scipy import sparse as sp
 
 from . import robots as R
+from .attacks import MINES, attackers, evolution, party, reaching, toll
 from .world import FLOWS, TEND, WOOD_PER_S, real
 
 INF = highspy.kHighsInf
@@ -81,6 +82,9 @@ class Program:
         self.extra = [set() for _ in range(steps)]          # ways with modules, a set for each step
         self.far = np.zeros(steps)                          # tiles an item travels, where carrying counts
         self.trip = np.full(steps, R.trip(0, trip))         # tiles a robot flies to where a thing goes
+        self.evo = np.zeros(steps)                          # the enemy's evolution at a step's end
+        self.share = np.zeros(steps)                        # the share of its pollution that nests take up
+        self.group = np.full(steps, 10.0)                   # how many attackers come together
         #: minutes a whole technology not paid for, and a whole goal not met, cost. A little above
         #: what they would really take: much more, and no plan with a small debt would be a step on
         self.fine = 60.0, 300.0
@@ -122,6 +126,8 @@ class Program:
         for x, plain in w.instead.items():
             if x in self.row and plain in self.row:
                 add(("use", x), {x: -1.0, plain: 1.0})
+        for x in w.guards:                              # what a thousand units of pollution sends, stopped: ``guard``
+            add(("guard", x), {"smoke": 1000.0, x: -1.0, **({"laid": -1.0} if x == MINES else {})})
         add(("lay", "by hand"), {"laid": 1.0, "player": -self.place})
         self.P = self._matrix(cols)
         self.act = {x: i for i, x in enumerate(self.acts)}
@@ -137,6 +143,18 @@ class Program:
         each, mj = R.flight(self.trip[t], self.w.flying(known))
         return {self.row["laid"]: 1 / each, self.row["wood"]: 1 / each, self.row["charge"]: mj / each,
                 self.row[R.PORT]: self.trip[t] / R.PORT_WAY / each}
+
+    def enemy(self, p) -> tuple:
+        """What the plan ``p`` brings on itself, by step: the enemy's evolution, the share of its pollution that nests take
+        up, both at the step's end, and how many attackers come together."""
+        smoke = self.row["smoke"]
+        each = np.array([sum(-v for i, v in c if i == smoke) for c in self.columns])
+        made = np.array([each[p.ids[t]] @ p.x[p.start[t]:p.start[t + 1]] for t in range(self.n)])
+        ends, total = (b + np.cumsum(x) for b, x in zip(self.w.begun, (p.dt, made)))
+        evo = np.array([evolution(s, m) for s, m in zip(ends, total)])
+        share = np.array([reaching(s, m, self.w.nests) for s, m in zip(ends, total)])
+        come = made * share * np.array([attackers(e) for e in evo]) / np.maximum(1.0, p.dt) * 60
+        return evo, share, np.array([party(x) for x in come])
 
     def _matrix(self, cols):
         size = [len(c) for c in cols]
@@ -169,11 +187,12 @@ class Program:
         moved = crafts * items
         use, drain, burn = w.power(kind)
         eased = np.maximum(0.2, 1 + np.array([f.consumption for f in fills])) * part
+        smoke = w.smoke(kind) * eased * np.maximum(0.2, 1 + np.array([f.pollution for f in fills]))
         beacons = np.array([f.share * w.beacon_power(f.beacon) for f in fills])
         hands = np.maximum(0.0, moved - w.own_hands(kind)) if w.counts_hands(kind) else 0.0 * moved
         way = moved if not k.moves and not k.cats & {"steam power", "sun", "fly", "charge"} else 0 * moved
         got = self._tables[key] = dict(fills=fills, crafts=crafts, more=more, mw=use * eased + (
-            drain if use else 0.0) + beacons, burn=burn * eased, hands=hands, moved=way)
+            drain if use else 0.0) + beacons, burn=burn * eased, hands=hands, moved=way, smoke=smoke)
         return got
 
     def way(self, recipe, kind, fill=0, bonus=0.0, fast=True) -> int:
@@ -200,6 +219,7 @@ class Program:
         put("heat", -float(t["burn"][fill]))
         put("hand", -float(t["hands"][fill]))
         put("carry", -float(t["moved"][fill]))
+        put("smoke", -float(t["smoke"][fill]))
         put(("N", kind), -1.0)
         for m, v in t["fills"][fill].holds.items():
             put(("N", m), -float(v))
@@ -269,6 +289,8 @@ class Program:
         belts = np.array([dict(k.beside).get(w.small["belt"], 0) for k in w.kinds.values()]) \
             * w.f.cat.belt_throughput(w.small["belt"])
         i_, k_ = np.arange(ni), np.arange(nk)
+        smoke = self.row["smoke"]
+        guards = [(self.act["guard", x], x) for x in w.guards]
         flies = [a for a, way in enumerate(self.ways) if way[0] in ("fly", "fell")]
         hands = float(w.state.hands)                    # a run may have no player's hands at all
         for t in range(n):
@@ -277,6 +299,7 @@ class Program:
             v = A.data.copy()
             way = (A.row == carry) & (v < 0)
             v[way] *= self.far[t]
+            v[A.row == smoke] *= self.share[t]
             if (mine := np.isin(ids[t][A.col], flies)).any():
                 for row, share in self.flights(t, known[t]).items():
                     v[mine & (A.row == row)] *= share
@@ -287,6 +310,8 @@ class Program:
             wood = A.row == self.row["wood"]
             v[up & ~wood] *= w.digging(known[t])
             v[up & wood] *= WOOD_PER_S * w.digging(known[t]) / w.digging(())
+            for a, x in guards:
+                v[(A.col == a) & (A.row != smoke)] *= 1000 * toll(x, self.evo[t], known[t], self.group[t])
             add(A.row + r0, A.col + o["P"] + t * np_, v)
             add(i_ + r0, o["S"] + t * ni + i_, np.ones(ni))
             add(i_ + r0, o["S"] + (t + 1) * ni + i_, -np.ones(ni))
@@ -404,13 +429,29 @@ class Program:
         if self.carry:
             far = np.array([way_across(a) for a in ground])
             self.far = np.maximum(far, self.far) if more else far
+        if self.w.attacks:
+            evo, share, group = self.enemy(p)
+            if more:
+                self.evo, self.share = np.maximum(evo, self.evo), np.maximum(share, self.share)
+                self.group = np.minimum(group, self.group)
+            else:                                       # with room to grow, and half the way there: a plan that fears more
+                half = 1.0 if not self.share.any() else 0.5     # attacks makes less, is attacked less, and would swing for ever
+                self.evo = self.evo + half * (np.minimum(1.0, 1.05 * evo) - self.evo)
+                self.share = self.share + half * (1.08 * share - self.share)
+                self.group = self.group + half * (group - self.group)
         return near
 
     def far_enough(self, p) -> bool:
         """The ways the plan was solved with are no shorter than its factory asks."""
         ground = p.N @ np.array([k.tiles for k in self.w.kinds.values()])
         return (not self.carry or all(way_across(a) <= f * 1.02 for a, f in zip(ground, p.far))) and (
-            R.FLYER not in self.w.kinds or all(R.trip(a, self.fixed) <= f * 1.02 for a, f in zip(ground, p.trip)))
+            R.FLYER not in self.w.kinds or all(R.trip(a, self.fixed) <= f * 1.02 for a, f in zip(ground, p.trip))) and (
+            not self.w.attacks or self.foreseen(p))
+
+    def foreseen(self, p) -> bool:
+        """The attacks the plan was solved with are no weaker than those it brings."""
+        evo, share, group = self.enemy(p)
+        return bool(np.all(evo <= p.evo + 0.01) and np.all(share <= p.share * 1.03 + 0.002) and np.all(group >= p.group * 0.8))
 
     def solve(self, T, dt, near=None, reach=0.0, neat=None) -> Plan:
         """Solve; ``near`` (what stands in each step) and ``reach`` (the share a length may move) free
@@ -448,7 +489,7 @@ class Program:
                     S=v[o["S"]:o["N"]].reshape(n + 1, self.ni), N=v[o["N"]:o["D"]].reshape(n, self.nk),
                     late=dict(zip(self.tk, v[o["L"]:o["done"]])), done=float(v[o["done"]]) if self.w.goal
                     else 1.0, y=y, ids=self.ids, start=self.start, far=self.far.copy(),
-                    trip=self.trip.copy(), fine=self.fine)
+                    trip=self.trip.copy(), evo=self.evo.copy(), share=self.share.copy(), group=self.group.copy(), fine=self.fine)
 
     # -- ways with modules and beacons --
 
@@ -491,6 +532,7 @@ class Program:
                 gain = (np.outer(t["crafts"] * t["more"], gives) - np.outer(t["crafts"], takes)
                         - np.outer(t["mw"], y[:, row["elec"]]) - np.outer(t["burn"], y[:, row["heat"]])
                         - np.outer(t["hands"], y[:, row["hand"]])
+                        - np.outer(t["smoke"], y[:, row["smoke"]] * self.share[ts])
                         - np.outer(t["moved"], y[:, row["carry"]] * far) - y[:, row["N", k]][None, :])
                 held, late = self._holds(r, k)
                 gain -= held @ y[:, [row["N", x] for x in (*w.modules, *w.beacons)]].T
@@ -527,6 +569,9 @@ class Program:
         self.extra.insert(t, set(self.extra[t]))
         self.far = np.insert(self.far, t, self.far[t])
         self.trip = np.insert(self.trip, t, self.trip[t])
+        self.evo = np.insert(self.evo, t, self.evo[t])
+        self.share = np.insert(self.share, t, self.share[t])
+        self.group = np.insert(self.group, t, self.group[t])
 
     # -- reading a plan --
 
@@ -552,23 +597,25 @@ class Program:
                 runs.append(run)
             step = {"length": float(p.dt[t]), "opens": sorted(k for k, s in p.T.items() if s == t),
                     "runs": runs, "crafts": {}, "digs": {}, "burns": {}, "puts": {}, "lays": {},
-                    "uses": {}}
+                    "uses": {}, "guards": {}}
             for (what, x), v in zip(self.acts, p.P[t]):
                 if v > dust * (0.01 if what == "put" else 1):
                     step[{"craft": "crafts", "dig": "digs", "burn": "burns", "put": "puts",
-                          "lay": "lays", "use": "uses"}[what]][x] = float(v)
+                          "lay": "lays", "use": "uses", "guard": "guards"}[what]][x] = float(v)
             if p.far[t]:
                 step["way"] = float(p.far[t])
             if R.FLYER in w.kinds:
                 step["trip"] = float(p.trip[t])
+            if w.attacks:
+                step["evolution"], step["reaches"], step["group"] = map(float, (p.evo[t], p.share[t], p.group[t]))
             steps.append(step)
         return {"goal": dict(w.goal), "learn": sorted(w.learn), "place": self.place, "well": w.well,
-                "hands": bool(w.state.hands), "trip": self.fixed,
+                "hands": bool(w.state.hands), "trip": self.fixed, "nests": w.nests,
                 "start": {"machines": {k: float(v) for k, v in zip(self.kinds, p.N[0]) if v > 1e-9},
                           "given": {k: v for k, v in w.state.machines.items() if v},
                           "stock": {k: v for k, v in w.state.stock.items() if v},
                           "technologies": sorted(w.known), "power": w.state.power,
-                          "from": w.state.said},
+                          "seconds": w.begun[0], "polluted": w.begun[1], "from": w.state.said},
                 "opens_at_the_end": sorted(k for k, s in p.T.items() if s == self.n),
                 "minutes": p.minutes, "steps": steps,
                 "small": dict(w.small),

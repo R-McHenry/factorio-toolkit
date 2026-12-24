@@ -35,6 +35,7 @@ import time
 
 from fk.api import Misuse, technologies
 
+from . import attacks as _enemy
 from .audit import audit
 from .robots import FLYER
 from .state import State, bare, kit, of_reading, parse, read, with_technologies
@@ -123,10 +124,15 @@ def flies(f, t) -> bool:
     return FLYER in f.techs[t].unlocks or "worker-robot-speed" in f.techs[t].effects
 
 
-def helpers(need, state, allow, without, goal, learn) -> dict:
+def guards(f, t) -> bool:
+    """A technology that gives mines or better rounds."""
+    return any(x in f.techs[t].unlocks for x in _enemy.WEAPONS)
+
+
+def helpers(need, state, allow, without, goal, learn, nests="far") -> dict:
     """{technology: its raw cost with all it needs beside the goal's own, as a share of what the goal and
     its technologies cost}: those that could pay for themselves by a faster machine, a module, a beacon,
-    faster labs or richer drills. The cheap ones start in the plan; the search tries the rest."""
+    faster labs, richer drills, or cheaper defence. The cheap ones start in the plan; the search tries the rest."""
     from scripts.ways import Prices, have
     f, (item, tech) = facts(), need
     price = Prices(have())
@@ -134,7 +140,7 @@ def helpers(need, state, allow, without, goal, learn) -> dict:
         (lambda x: x[1] * price(x[0]) if x else 0.0)(trigger_item(f, t)))
     must = frozenset().union(*(item[x] for x in goal), *(tech[x] for x in learn)) - state.technologies
     whole = sum(n * price(x) for x, n in goal.items()) + sum(map(raw, must)) + 1.0
-    w = World(goal, learn, state=state, allow=allow, without=without, need=need)
+    w = World(goal, learn, state=state, allow=allow, without=without, need=need, nests=nests)
     cats = set().union(*(r.cats for r in w.recipes.values()))
     rows, out = f.kind_rows(), {}
     makes = {x for r in w.recipes.values() for x in r.gives}
@@ -150,6 +156,7 @@ def helpers(need, state, allow, without, goal, learn) -> dict:
             or ("research" in allow and any(k in e for k in (
                 "laboratory-speed", "mining-drill-productivity-bonus", "character-mining-speed"))) \
             or ("robots" in allow and flies(f, t)) \
+            or (w.attacks and (t in _enemy.enemies()["research"] or guards(f, t))) \
             or ("modules" in allow and any(m in f.f["modules"] and w._useful(m) for m in opens)) \
             or ("beacons" in allow and "modules" in allow and any(
                 f.f["entities"].get(n, {}).get("type") == "beacon" for n in opens))
@@ -161,7 +168,8 @@ def helpers(need, state, allow, without, goal, learn) -> dict:
 # -- the plan ------------------------------------------------------------------------------------------------
 
 def plan(goal, state: State | None = None, *, place=None, trip=None, allow=ALLOW, without=(), extras=None,
-         carry=True, well=200.0, seconds=100.0, search=0.0, seed=1, say=None) -> Timetable:
+         carry=True, nests=None, well=200.0, seconds=100.0, search=0.0, seed=1,
+         say=None) -> Timetable:
     """The timetable that meets ``goal`` (``"rocket-part=100"``, a technology's name, or {item: how
     many}) soonest from ``state`` (default a bare character).
 
@@ -171,7 +179,9 @@ def plan(goal, state: State | None = None, *, place=None, trip=None, allow=ALLOW
     ``machines`` (better ones), ``research`` (faster labs, richer drills), ``robots`` (that build). ``without``: names of items,
     recipes, machines or technologies to do without. ``extras``: technologies to learn on top, in the
     place of the cheap ones chosen by themselves. ``carry``:
-    belts have to be there for what is carried across the factory. ``well``: the
+    belts have to be there for what is carried across the factory. ``nests``: pollution brings biters, and the plan pays
+    for the mines and rounds that stop them: ``far`` (some 300 tiles, as on the kickoff's map), ``near`` (some 200, as on most),
+    ``none``, or the pollution a minute that the ground before them takes up when half of the rest reaches them; default what the state says, ``near`` where it says nothing. ``well``: the
     yield of an oil well in percent. ``seconds``: the most the first plan may take; ``search``: seconds
     more for a better order. ``say(line)`` hears how it goes."""
     try:
@@ -196,11 +206,12 @@ def plan(goal, state: State | None = None, *, place=None, trip=None, allow=ALLOW
         if x not in f.recipes and x not in f.techs and x not in f.f["entities"] and x not in f.f["modules"]:
             raise Misuse(f"without {x}: no recipe, machine, module or technology of that name")
     need = needed(f, state.technologies, frozenset(without), state.stock)
-    World(items, learn, state=state, allow=allow, without=without, need=need)   # says what cannot be made
-    share = helpers(need, state, allow, without, items, learn)
+    nests = _enemy.nests_of(state.nests if nests is None else nests)
+    World(items, learn, state=state, allow=allow, without=without, need=need, nests=nests)  # says what cannot be made
+    share = helpers(need, state, allow, without, items, learn, nests)
     data, asked, better = find.find(items, learn, state, need=need, share=share, extras=extras, allow=allow,
                                     without=without, place=place, carry=carry, trip=trip, well=well, seconds=seconds,
-                                    search=search, seed=seed, say=say,
+                                    search=search, seed=seed, say=say, nests=nests,
                                     sound=lambda x: not audit(_short(x)))
     data = _short(data)
     broken = audit(data)

@@ -11,6 +11,7 @@ import unittest
 
 from fk.api import Misuse
 from scripts import timeplan as TP
+from scripts.timeplan import attacks as A
 from scripts.timeplan import robots as R
 from scripts.timeplan import state as S
 from scripts.timeplan.audit import audit
@@ -22,6 +23,9 @@ SOLVER = all(importlib.util.find_spec(m) for m in ("highspy", "numpy", "scipy"))
 #: a plan found by the program: 200 logistic science from a bare character, with electric drills
 with open(os.path.join(HERE, "data", "timeplan.json"), encoding="utf-8") as f:
     PLAN = json.load(f)
+#: 1,000 logistic science from a bare character on ground that takes up nothing before the nests do
+with open(os.path.join(HERE, "data", "timeplan-attacks.json"), encoding="utf-8") as f:
+    WAR = json.load(f)
 
 
 def world(goal, learn=(), **kw):
@@ -122,6 +126,7 @@ class States(unittest.TestCase):
         self.assertEqual(k.technologies, {"electronics", "steam-power", "worker-robots-speed-1",
                                           "worker-robots-storage-1"})
         self.assertGreater(k.power, 20)
+        self.assertEqual((k.nests, S.bare().nests, S.parse("nests: 800").nests), ("far", "near", "800"))
         # three assembling machines lie in its chests: that is not to be able to make more
         self.assertIn("automation", needed(facts(), k.technologies, stock=k.stock)[0]["assembling-machine-1"])
 
@@ -271,6 +276,83 @@ class Robots(unittest.TestCase):
         self.assertIn("robots fly further than the plan says", broken(lambda p: swarm(p, 2000, 10.0)))
 
 
+class Attacks(unittest.TestCase):
+    #: evolution, stronger-explosives known, attackers, mines gone: fields of mines and nothing else (workbench/attacks/mines.py)
+    MINES = ((0.0, 0, 100, 14.3), (0.2, 0, 30, 5.7), (0.35, 0, 200, 23.3), (0.5, 0, 100, 15.3), (0.65, 0, 30, 7.3), (0.8, 0, 200, 38.0),
+             (0.95, 0, 30, 28.3), (0.95, 0, 200, 100.7), (0.95, 2, 100, 47.7), (0.95, 4, 100, 40.0), (0.8, 4, 100, 17.7))
+    #: evolution, physical-projectile-damage known, magazine, attackers, magazines shot (guns.jsonl)
+    ROUNDS = ((0.2, 0, "firearm-magazine", 30, 9.0), (0.5, 0, "firearm-magazine", 30, 106.8), (0.8, 4, "firearm-magazine", 100, 345.0),
+              (0.8, 0, "piercing-rounds-magazine", 30, 912.7), (0.65, 4, "piercing-rounds-magazine", 100, 97.8),
+              (0.95, 6, "piercing-rounds-magazine", 30, 101.9))
+    #: pollution a minute for so many minutes, the share of it nests took up in the half hour round then (cloud.jsonl): the
+    #: kickoff's map, then another with its nests nearer
+    CLOUD = {"far": ((3000, 75, 0.035), (3000, 135, 0.063), (10000, 45, 0.04), (10000, 75, 0.084), (10000, 135, 0.196), (30000, 45, 0.086),
+                     (30000, 75, 0.175), (30000, 135, 0.328)),
+             "near": ((1000, 75, 0.092), (1000, 135, 0.102), (10000, 45, 0.066), (10000, 75, 0.138), (10000, 135, 0.279))}
+
+    def test_what_mines_and_rounds_do_against_fights_in_the_game(self):
+        for evo, known, n, gone in self.MINES:
+            with self.subTest(evolution=evo, known=known, attackers=n):
+                techs = [f"stronger-explosives-{i}" for i in range(2, 2 + known)]
+                self.assertTrue(0.75 < n * A.mines(evo, techs, n) / gone < 1.3)
+        for evo, known, item, n, gone in self.ROUNDS:
+            with self.subTest(evolution=evo, known=known, item=item):
+                techs = [f"physical-projectile-damage-{i}" for i in range(1, 1 + known)]
+                self.assertTrue(0.9 < n * A.magazines(item, evo, techs) / gone < 1.1)
+
+    def test_where_pollution_goes_and_what_it_brings(self):
+        for where, rows in self.CLOUD.items():
+            for rate, minutes, share in rows:
+                with self.subTest(nests=where, rate=rate, minutes=minutes):
+                    got = A.reaching(minutes * 60, rate * minutes, A.NESTS[where])
+                    self.assertTrue(0.7 < got / share < 1.5, got)
+        self.assertEqual(A.reaching(600, 5e6), 0)                           # the cloud is still on its way
+        self.assertEqual((A.nests_of("near"), A.nests_of("none"), A.nests_of("800")), (1500, None, 800))
+        for wrong in ("close", "-1", "nan"):
+            with self.subTest(nests=wrong), self.assertRaisesRegex(Misuse, "nests are far, near, none"):
+                A.nests_of(wrong)
+        self.assertAlmostEqual(A.evolution(150.33 * 60, 1503333), 0.5813, 2)        # as the game had it
+        self.assertAlmostEqual(1 / A.attackers(0.1), 4.0, 6)                # a small biter
+        self.assertGreater(1 / A.attackers(0.95), 100)
+
+    def test_a_factory_that_stands_has_an_enemy_that_has_grown(self):
+        here = S.parse("hours: 5\nevolution: 0.5\nmachines:\n stone-furnace 9")
+        seconds, made = A.before(here.hours, here.evolution)
+        self.assertAlmostEqual(A.evolution(seconds, made), 0.5, 6)
+        self.assertEqual(world({"iron-plate": 5}, state=here).begun, (seconds, made))
+        with self.assertRaisesRegex(Misuse, "how many hours"):
+            world({"iron-plate": 5}, state=S.parse("evolution: 0.5"))
+
+    def test_the_plan_pays_for_its_attacks(self):
+        self.assertEqual(audit(WAR), {})
+
+        def broken(change):
+            p = copy.deepcopy(WAR)
+            change(p)
+            return " | ".join(audit(p))
+        each = lambda f: lambda p: [f(s) for s in p["steps"]]
+        self.assertIn("attackers are not stopped", broken(each(lambda s: s["guards"].clear())))
+        self.assertIn("the enemy evolves further", broken(each(lambda s: s.update(evolution=0.0))))
+        self.assertIn("more pollution reaches the nests", broken(each(lambda s: s.update(reaches=0.0))))
+        self.assertIn("fewer come together", broken(each(lambda s: s.update(group=200))))
+        self.assertIn("iron-plate stops nobody", broken(lambda p: p["steps"][-1]["guards"].update({"iron-plate": 1})))
+        self.assertIn("firearm-magazine runs short", broken(lambda p: p["steps"][-1]["guards"].update({"firearm-magazine": 9})))
+        self.assertIn("land-mine runs short", broken(lambda p: p["steps"][-1]["guards"].update({"land-mine": 1})))
+
+    def test_the_table_says_who_comes_and_what_it_costs(self):
+        text = " ".join(" ".join(lines(WAR)).split())
+        self.assertRegex(text, r"attacks [\d,]+ biters, evolution 0\.\d\d at the end; stopped by [\d,.]+ firearm-magazine")
+        self.assertNotIn("no enemies", text)
+        self.assertIn("no enemies", " ".join(" ".join(lines(PLAN)).split()))
+
+    def test_what_pollutes(self):
+        w = world({"logistic-science-pack": 100})
+        self.assertAlmostEqual(w.smoke("electric-mining-drill on coal"), 10 / 60)
+        self.assertEqual(w.guards, ("firearm-magazine",))
+        self.assertEqual(world({"logistic-science-pack": 100}, nests="none").guards, ())
+        self.assertIn("land-mine", world({"rocket-part": 1}, extras=("land-mine",)).guards)
+
+
 class Table(unittest.TestCase):
     def test_the_words(self):
         text = "\n".join(lines(PLAN, seconds=12))
@@ -317,6 +399,12 @@ class Found(unittest.TestCase):
         self.assertTrue(all(not s["crafts"] and not s["digs"] and not s["lays"] for s in few.data["steps"]))
         self.assertLess(many_.minutes, 0.75 * few.minutes)
         self.assertIn("by robots", " ".join(few.lines))
+
+    def test_nests_nearby_make_it_dearer(self):
+        far, near = (TP.plan("logistic-science-pack=1000", seconds=6, nests=n) for n in ("far", 0))
+        stopped = [sum(sum(s["guards"].values()) for s in t.data["steps"]) for t in (far, near)]
+        self.assertGreater(stopped[1], 5 * stopped[0])
+        self.assertEqual((audit(far.data), audit(near.data)), ({}, {}))
 
     def test_a_goal_that_is_met_already(self):
         with self.assertRaisesRegex(Misuse, "met already"):

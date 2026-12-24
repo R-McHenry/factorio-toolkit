@@ -1,0 +1,29 @@
+fk help mines: land mines are the defence to build first
+
+Lay land mines as soon as they are researched and make them the main defence. Measured in the
+game (docs/LANDMINES.md has the tables, the doubts and the limits):
+- Four rows of mines alone, no turret, no wall, no research, killed every wave of 200 biters up to
+  evolution 0.7, and ten in a row 45 seconds apart with robots to put them back. They cost 3 raw
+  units a tile of front. Stone with a gun turret every 4 tiles costs 22 and falls to one of them.
+- 200 attackers use up 22 to 42 mines, 33 to 63 raw units. The same wave takes 200 to 2,000 from
+  gun turrets, in rounds, repairs and turrets lost.
+- For 1,000 pollution at a nest: 67 raw in mines against 300 in yellow rounds at evolution 0.2,
+  23 against 1,269 at 0.5, 9 against 7,104 at 0.7. One blast hits 4 to 8 of a crowd.
+
+How
+- Research land-mine early. It needs military science and explosives, so oil. Before that: gun
+  turrets with yellow rounds.
+- Four rows across the way they come, 2 tiles apart, a mine on every other tile, each row shifted
+  by one (2 mines a tile). Eight rows from evolution 0.6. Sixteen before 0.95, and by then
+  stronger-explosives-2 to 5: without them behemoths break any field in two or three waves.
+- A roboport over the field and mines in stock: robots put back what goes off.
+      have land-mine >= 200          alert lost land-mine >= 1
+- Nests: lay them all at once, right against it. 2 mines for a spawner or a small worm, 6 for a
+  medium worm, 12 for a big one, 24 for a behemoth worm.
+
+What mines do not do alone
+- From evolution 0.7, waves a few seconds apart outrun the robots. Flamethrower turrets every 8
+  tiles and a few guns behind the mines hold those; they need crude oil piped along the front.
+  Next to nothing a wave, 39 raw a tile to build. Robots burn in their fire: let them wait 15
+  seconds after the last biter.
+- A field that no robots reach is gone after a few waves.

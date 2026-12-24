@@ -8,7 +8,8 @@ The rules: a technology opens only after those before it, its science or its tri
 machine or module before its technology; no more machines, modules and beacons at work than stand; a
 module only where the machine and the recipe take it; no stock below nothing; power, fuel, and hands
 for what machines move beyond their own; the player's time and crafting time; hands and robots enough for what is
-put down, the way they fly no shorter than the base asks, roboports to charge them; belts for what is carried
+put down, the way they fly no shorter than the base asks, roboports to charge them; mines and rounds for the biters its pollution
+sends (what they cost is ``attacks.py``'s rule, held against fights in the game); belts for what is carried
 where the plan counts that; the goal in store at the end.
 """
 from __future__ import annotations
@@ -19,6 +20,8 @@ from collections import Counter
 from fk.api import (Catalog, game_facts, machine_work, module_effects, tech_cost, technologies)
 
 from scripts.ways import SIDES, layouts, together
+
+from . import attacks
 
 #: how far a figure may be off, as a share: what the solver itself is exact to
 SLACK = 3e-4
@@ -61,6 +64,8 @@ def audit(plan, *, slack=SLACK) -> dict:
     stands = Counter(start["machines"])
     stock = Counter(start["stock"])
     known = set(start["technologies"])
+    at_war, smoked, gone_by = plan.get("nests") is not None, start.get("polluted", 0.0), start.get("seconds", 0.0)     # made so far
+    foul = attacks.enemies()["machines"] if at_war else {}
     made, learned = Counter(), Counter()
     given, here = Counter(), Counter()          # the plan starts with what there is, no more
     for k, n in start.get("given", start["machines"]).items():
@@ -126,7 +131,7 @@ def audit(plan, *, slack=SLACK) -> dict:
         power = start["power"] * dt                             # MJ
         heat = hands = player = 0.0
         built = charged = 0.0                                   # things robots put down, MJ roboports gave them
-        moved = more_belts = 0.0
+        moved = more_belts = smoke = 0.0
         ground = sum(n * tiles_of(k) for k, n in stands.items())
         fast = [cat.inserter_throughput(n) for n in (hand, small["fast"]) if n == hand
                 or n in ents and (start["machines"].get(n) or start["stock"].get(n) or opened(n))]
@@ -176,6 +181,7 @@ def audit(plan, *, slack=SLACK) -> dict:
                 continue
             if recipe == "steam power":
                 power += ents["steam-engine"]["power_output_w"] / 1e6 * secs
+                smoke += (g.f["steam_per_s"]["steam-engine"] / g.f["steam_per_s"]["boiler"] * foul.get("boiler", 0) / 60 * secs)
                 heat -= (g.f["steam_per_s"]["steam-engine"] / g.f["steam_per_s"]["boiler"]
                          * ents["boiler"]["energy_w"] / 1e6 / (ents["boiler"].get("effectivity") or 1) * secs)
                 continue
@@ -253,6 +259,9 @@ def audit(plan, *, slack=SLACK) -> dict:
                     flow[x] += v * crafts * part * secs
                     gross[x] += v * crafts * part * secs
             moved += crafts * part * things * secs
+            if name in foul:
+                dirt = sum(module_effects(m).get("pollution", 0.0) for m in mods) + reach.get("pollution", 0.0)
+                smoke += foul[name] / 60 * work.consumption * max(0.2, 1 + dirt) * part * secs
             drain = (ents[name].get("drain_w") or 0.0) if work.power_w else 0.0
             power -= ((work.power_w - drain) * part + drain) / 1e6 * secs
             heat -= work.fuel_w / 1e6 * part * secs
@@ -298,6 +307,21 @@ def audit(plan, *, slack=SLACK) -> dict:
             rule(f"more {k} at work than stand", secs - stands[k] * dt, stands[k] * dt + 1)
         laid = sum((step.get("lays") or {}).values())
         player += place * laid
+        if at_war:
+            smoked, gone_by = smoked + smoke, gone_by + dt
+            evo, share = attacks.evolution(gone_by, smoked), attacks.reaching(gone_by, smoked, plan["nests"])
+            rule("the enemy evolves further than the plan says", evo - step["evolution"] - 0.012, 1.0)
+            rule("more pollution reaches the nests than the plan says", share - 1.035 * step["reaches"] - 0.0025, 1.0)
+            come = smoke * share * attacks.attackers(evo) / max(1.0, dt) * 60
+            rule("fewer come together than the plan says", 0.78 * step["group"] - attacks.party(come), step["group"])
+            rule("attackers are not stopped", smoke * step["reaches"] - 1000 * sum(step["guards"].values()), smoke * step["reaches"] + 1)
+            for x, n in step["guards"].items():
+                if x not in attacks.WEAPONS:
+                    bad[f"{x} stops nobody"] = 1.0
+                    continue
+                used = 1000 * n * attacks.toll(x, step["evolution"], known, step["group"])
+                flow[x] -= used
+                laid -= used if x == attacks.MINES else 0.0
         flow["roboport"] -= built * step.get("trip", 0.0) / PORT_WAY
         carried = sum(n * dict(beside.get(k, {})).get(belt, 0) for k, n in stands.items())
         for k, n in step["puts"].items():

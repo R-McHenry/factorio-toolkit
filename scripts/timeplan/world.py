@@ -3,8 +3,8 @@ the toolkit's facts (``fk.api``) and grown from the goal until nothing is added.
 
 A *way* is one machine on one recipe with one fill of modules and one layout of beacons (``fills``).
 ``FLOWS`` cannot be stored: ``elec`` and ``heat`` (MJ), ``hand`` (items a second carried by inserters
-beyond a machine's own two), ``carry`` (items times tiles of way), ``laid`` (things put down) and
-``charge`` (MJ for robots).
+beyond a machine's own two), ``carry`` (items times tiles of way), ``laid`` (things put down),
+``charge`` (MJ for robots) and ``smoke`` (pollution that is answered for: ``attacks.py``).
 """
 from __future__ import annotations
 
@@ -16,9 +16,10 @@ from fk.api import (Catalog, Misuse, game_facts, machine_work, module_effects, q
 from scripts._common import needs_first
 from scripts.ways import SIDES, layouts, together
 
+from . import attacks as A
 from .robots import FLYER, PORT, PORT_MW, TREE
 
-FLOWS = ("elec", "heat", "hand", "carry", "laid", "charge")
+FLOWS = ("elec", "heat", "hand", "carry", "laid", "charge", "smoke")
 #: what the ground of nauvis gives; a data set without Space Age gives all its resources
 NAUVIS = ("iron-ore", "copper-ore", "coal", "stone", "uranium-ore", "crude-oil")
 SPACE_AGE = "space-age"
@@ -88,6 +89,7 @@ class Fill:
     speed: float = 0.0
     productivity: float = 0.0
     consumption: float = 0.0
+    pollution: float = 0.0
     own: tuple = ()                 # ((module, count), ...) in the machine
     layout: str = "none"
     reach: float = 0.0              # beacons that reach it
@@ -302,11 +304,14 @@ class World:
     (technologies to have at the end) may use."""
 
     def __init__(self, goal, learn=(), *, state, allow=ALLOW, without=(), extras=(), well=200.0,
-                 need=None):
+                 need=None, nests="far"):
         f = self.f = facts()
         self.goal, self.learn, self.state = dict(goal), tuple(learn), state
         self.allow, self.without, self.well = frozenset(allow), frozenset(without), float(well)
         self.known = frozenset(state.technologies)
+        self.nests = A.nests_of(nests) if A.known_here(f.f) else None
+        self.attacks = self.nests is not None
+        self.begun = A.before(state.hours, state.evolution)     # seconds played, pollution made before
         item, tech = need or needed(f, self.known, self.without, state.stock)
         for x in goal:
             if x not in item:
@@ -320,7 +325,7 @@ class World:
         # power and inserters are always wanted, whatever the goal says of them
         self.small = self._small(item)
         for x in ("steam-engine", "boiler", "offshore-pump", *self.small.values()) + (
-                ("lab",) if self.must | more else ()):
+                ("lab",) if self.must | more else ()) + ((A.ROUNDS[0],) if self.attacks else ()):
             if x == self.small["fast"]:
                 continue
             self.must |= item.get(x, frozenset()) - self.known
@@ -380,6 +385,8 @@ class World:
             want |= set(packs(f, t))
             trig = trigger_item(f, t)
             want |= {trig[0]} if trig else set()
+        self.guards = tuple(x for x in A.WEAPONS if x in makers and x not in self.without) if self.attacks else ()
+        want |= set(self.guards)
         recipes, kinds, cats = {}, {}, {"lab"} if any(packs(f, t) for t in self.techs) else set()
         self._power(kinds, recipes, makers)
         self._movers(kinds, recipes, makers)
@@ -495,8 +502,8 @@ class World:
                                          *f.cat.size("steam-engine"), beside=(
                                              ("boiler", boilers), ("offshore-pump", 0.05),
                                              (self.small["inserter"], 0.5), (self.small["belt"], 0.75)))
-            recipes["steam power"] = f._rec("steam power", {"heat": heat}, {"elec": mw}, {}, 1.0,
-                                            ("steam power",))
+            recipes["steam power"] = f._rec("steam power", {"heat": heat, "smoke": boilers * self.smoke("boiler")},
+                                            {"elec": mw}, {}, 1.0, ("steam power",))
         if "solar-panel" in makers and "accumulator" in makers and "solar-panel" not in self.without:
             mw = (f.cat.entity("solar-panel").get("energy") or {}).get("output_w") or 60000.0
             kinds["solar-panel"] = Kind("solar-panel", "solar-panel", frozenset(("sun",)), 1.0,
@@ -581,14 +588,14 @@ class World:
             out = []
             for o in own:
                 for lay, reach, share, b, inside in near:
-                    s = {"speed": 0.0, "productivity": 0.0, "consumption": 0.0}
+                    s = {"speed": 0.0, "productivity": 0.0, "consumption": 0.0, "pollution": 0.0}
                     for ms, f in ((o, 1.0), (inside, together(reach, b) if b else 0.0)):
                         for m, n in ms:
                             for e, v in module_effects(m).items():
                                 if e in s:
                                     s[e] += n * f * v
-                    out.append(Fill(s["speed"], s["productivity"], s["consumption"], o, lay, reach,
-                                    share, b, inside))
+                    out.append(Fill(s["speed"], s["productivity"], s["consumption"], s["pollution"], o, lay,
+                                    reach, share, b, inside))
             self._fills[key] = tuple(out)
         return self._fills[key]
 
@@ -603,6 +610,10 @@ class World:
         if row.get("energy_source") != "electric" or row.get("type") in ("generator", "solar-panel"):
             return 0.0, 0.0, 0.0
         return use, float(row.get("drain_w") or 0.0) / 1e6, 0.0
+
+    def smoke(self, kind) -> float:
+        """Pollution a second of one plain machine at work; 0 where the plan has no enemies."""
+        return A.enemies()["machines"].get(real(kind), 0.0) / 60 if self.attacks else 0.0
 
     def beacon_power(self, beacon) -> float:
         return float(self.f.f["entities"][beacon]["energy_w"]) / 1e6 if beacon else 0.0
