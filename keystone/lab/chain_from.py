@@ -7,6 +7,6 @@ first = sys.argv[1]; begin, L, O = make_run.run(first, make_run.STAGES[-1])
 whole = make_run.run("opening", make_run.STAGES[-1])[2]
 beats = [re.sub(r" and built sv_\w+", "", o).replace("done m7_sent", "time > 1m") for o in whole if o.startswith(("on m7_tails", "on m7_clean", "on r1_tour"))]
 front = ["[ # the front depots and the strikes, which this save's plan did not know yet", "  game --file lua/benchstore.lua 209,10 buffer-chest=2", "  at +1m", "  front_f: paste out/front.fkp @0,0 ghosts force", "  when built front_f"] + rounds(MID, NE1, NE3, SW) + 3 * (["  at +3h"] + rounds(MID, NE1, NE3, SW)) + ["]"]
-L = [l.replace("made buffer-chest >= 19", "made buffer-chest >= 6") for l in L]
+L = [l.replace("made buffer-chest >= 21", "made buffer-chest >= 6") for l in L]
 f = os.path.join(HERE, f"run_{first}.plan")
 open(f, "w").write("\n".join([f"# The run from {first} on (written by lab/chain_from.py)", f"from {begin}"] + front + make_run.slots(L) + beats + O + ["end +4800m", ""])); print(f, len(L), "lines", len(beats + O), "standing orders")

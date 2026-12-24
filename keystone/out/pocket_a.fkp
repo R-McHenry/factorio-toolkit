@@ -1,0 +1,9 @@
+fkp 3 pocket_a
+e wport roboport 440,-60 read_robot_stats=true
+e wi fast-inserter 440,-58 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e wb0 buffer-chest 440,-57 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"gun-turret","quality":"normal"},{"comparator":"=","count":800,"index":2,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"repair-pack","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"construction-robot","quality":"normal"}],"index":1}]}'
+e wb1 buffer-chest 441,-57 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"gun-turret","quality":"normal"},{"comparator":"=","count":800,"index":2,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"repair-pack","quality":"normal"}],"index":1}]}'
+e wq medium-electric-pole 439,-58
+e s0 medium-electric-pole 444,-65
+w 0 red wport wi
+w 0 copper s0 wq

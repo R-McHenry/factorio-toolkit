@@ -1,0 +1,7 @@
+fkp 3 pocket_b
+e s medium-electric-pole 439,-58
+e a big-electric-pole 445,-56
+e b big-electric-pole 445,-28
+e p roboport 448,-28
+w 0 copper s a
+w 0 copper a b
