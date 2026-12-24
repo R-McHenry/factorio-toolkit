@@ -15,7 +15,7 @@ h = t.replace('["railgun-turret"] = "aquilo"', '["railgun-turret"] = "nauvis"', 
 put("cargo_ram.lua", least(h))
 # what Aquilo sends home goes by Albatross and the pad: there railguns and ice come from Aquilo, here from the stock under the silos
 put("cargo_guns.lua", least(t.replace('["quantum-processor"] = "aquilo"', '["quantum-processor"] = "aquilo", ["ice"] = "aquilo"', 1)))
-PAD = "space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=400 calcite=3000"
+PAD = "space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=400 calcite=3000"
 W = f"{S}/lua/"
 P = ["# B2: Ram, her load and her voyage (written by make_ramplan.py)", "from aquilo",
   "[ # her pack and her floor: four thousand tiles, eighty rockets", "  when have space-platform-starter-pack >= 1", "  game --file platform.lua create name=ram", "  when used space-platform-starter-pack >= 4", "  at +2m", f"  game --file ship/out/ramx_floor.lua surface={P4}", "  at +2h",

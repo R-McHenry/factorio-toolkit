@@ -42,7 +42,13 @@ from m10
 ]
 [ # eighteen foundries more from Vulcanus
   game --file out/cargo_yard.lua hub=swallow trip=more as=yardv
-  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=3000 foundry=18 electromagnetic-plant=8
+  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1500 foundry=18 electromagnetic-plant=8
+]
+[ # eight cargo bays to the landing pad: its eighty slots hold six thousand white packs and little else, and calcite alone wants sixty, Ram's ice seventy
+  when done s1 and have cargo-bay >= 8
+  pb: paste out/pad_bays.fkp @0,0 ghosts force
+  when built pb
+  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=3000 foundry=18 electromagnetic-plant=8
 ]
 [ # the nests round the new ground, then its guards
   game --file lua/creep.lua go port=204,-134 reach=50 blocks=4 rounds=16

@@ -92,7 +92,7 @@ from albatross
   decon 20,-27,20,-26 on aquilo
   game --file out/cargo_aquilo.lua pad=-28,10 trip=keep
   game --file out/cargo_aquilo.lua hub=albatross trip=keep
-  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=200 calcite=3000
+  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=200 calcite=3000
   save aquilo
 ]
 [ when built brine and research quantum-processor and research speed-module-2

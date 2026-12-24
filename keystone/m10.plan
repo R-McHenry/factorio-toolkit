@@ -231,7 +231,7 @@ game --file ../spine/lua/limit.lua 304,185 6000
   game --file out/cargo_lime.lua hub=swallow trip=parts as=lime
   game --file out/cargo_yard.lua hub=swallow trip=lime as=yardv
   game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<500 nauvis:firearm-magazine>1100,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200 vulcanus:metallurgic-science-pack>600,calcite>1900,quiet>60,ice>100 fulgora:electromagnetic-science-pack>300,quiet>60 gleba:agricultural-science-pack>450
-  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=3000
+  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1500
   save m10
 ]
 on keep repeat 1m when alert no-research do research coal-liquefaction

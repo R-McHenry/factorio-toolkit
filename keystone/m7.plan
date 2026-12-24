@@ -297,7 +297,7 @@ paste out/fuel_tap.fkp @0,0 ghosts
   game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=vulcanus as=home
   paste out/calcite_tap.fkp @0,0 ghosts on vulcanus
   game --file out/cargo_yard.lua hub=swallow trip=foundries as=yardv      # what the launch yard is built of comes home with the packs
-  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 foundry=5 calcite=1000      # and robots take them to the labs (labs_more)
+  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 foundry=5 calcite=1000      # and robots take them to the labs (labs_more)
   save m7
 ]
 on tails repeat 15m when done sent do game --file lua/tails.lua      # the last few of a list

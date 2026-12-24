@@ -1,0 +1,9 @@
+fkp 3 pad_bays
+e b0 cargo-bay 32,155
+e b1 cargo-bay 32,159
+e b2 cargo-bay 28,155
+e b3 cargo-bay 28,159
+e b4 cargo-bay 36,151
+e b5 cargo-bay 40,151
+e b6 cargo-bay 36,163
+e b7 cargo-bay 40,163

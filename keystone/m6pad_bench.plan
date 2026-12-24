@@ -21,7 +21,7 @@ from m6
   decon 44,120,44,120
   paste out/lane_clear.fkp @0,0 ghosts
   at +4m
-  request @38,157 cargo-landing-pad space-science-pack=400
+  request @38,157 cargo-landing-pad space-science-pack=6000
 ]
 on keep repeat 1m when alert no-research do research space-platform-thruster planet-discovery-vulcanus logistic-system
 end +60m
