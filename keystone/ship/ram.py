@@ -66,7 +66,7 @@ for x in range(3, X1 + 1): put(f"{B} {x},{C} E")
 for x in range(2, X0 - 1, -1): put(f"{B} {x},{C} W")
 # --- the hold: two rows of six bays a side... each touches the hub or another bay
 for x in range(6, 21, 4):
-    for y in (-2, 2, 6):
+    for y in (-2, 2, 6, 10):
         for c in (x, -x):
             if c > 0 and y == -2 and x == 6: continue      # the rockets' hands stand there
             put(f"cargo-bay {c},{y}")
