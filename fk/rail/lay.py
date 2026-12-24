@@ -5,6 +5,7 @@ from __future__ import annotations
 # TEST: RL10 RL15 tests/test_rails.py Junctions, InnerSignals: a module of three ports or more, and what stands in it
 # TEST: RL11 RL12 tests/test_rails.py Laying: which signal stands where, and what stops one
 
+import functools
 import math
 import re
 from dataclasses import dataclass
@@ -113,28 +114,43 @@ class _Lay:
         return lambda k: stood(k) if k not in self.new else all(inside(c) for c in self.lay.cells(self.cat, self.new[k]))
 
     # -- the track ----------------------------------------------------------------------------------
+    @functools.cached_property
+    def boxes(self):
+        """{instance: (the cells of its stated box, their bounds)}, each looked up once."""
+        out = {}
+        for i in self.d.instances.values():
+            if i.area is not None:
+                cells = P.cells_of(i.area, self.node)
+                xs, ys = [c[0] for c in cells], [c[1] for c in cells]
+                out[i.path] = cells, (min(xs), min(ys), max(xs), max(ys))
+        return out
+
     def blocked(self, scope):
-        """What a track of a line in ``scope`` keeps clear of (RL9)."""
-        d, node = self.d, self.node
-        out = set(self.taken) | self.rails | self.off | self.kept
-        boxes = {i.path: i.area for i in d.instances.values() if i.area is not None}
-        for path, area in boxes.items():
-            if scope != path and not scope.startswith(path + "/"):
-                out |= P.cells_of(area, node)
+        """What a track of a line in ``scope`` keeps clear of (RL9). In a stated box that is looked up on the box and 3 cells
+        round it, which are shut: no track gets further."""
         own = scope
-        while own and own not in boxes:
+        while own and own not in self.boxes:
             own = own.rsplit("/", 1)[0] if "/" in own else ""
-        area = boxes[own] if own else self.lay.area
-        if area is not None:
-            held = P.cells_of(area, node)
-        else:
+        others = [v for path, v in self.boxes.items() if scope != path and not scope.startswith(path + "/")]
+        held = self.boxes[own][0] if own else P.cells_of(self.lay.area, self.node) if self.lay.area is not None else None
+        if held is None:
+            out = set(self.taken) | self.rails | self.off | self.kept
+            for cells, _bounds in others:
+                out |= cells
             xs, ys = [c[0] for c in out], [c[1] for c in out]
             x0, x1, y0, y1 = min(xs) - MARGIN, max(xs) + MARGIN, min(ys) - MARGIN, max(ys) + MARGIN
             return frozenset(out | {(x, y) for x in range(x0 - 3, x1 + 4) for y in range(y0 - 3, y1 + 4)
                                     if not (x0 <= x <= x1 and y0 <= y <= y1)})
         ring = {(x + i, y + k) for x, y in held if not {(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)} <= held
                 for i in range(-3, 4) for k in range(-3, 4)}
-        return frozenset(out | (ring - held))
+        near = held | ring
+        out = {c for c in near if c in self.taken or c in self.rails or c in self.off or c in self.kept} | (ring - held)
+        xs, ys = [c[0] for c in near], [c[1] for c in near]
+        x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+        for cells, (a0, b0, a1, b1) in others:
+            if a0 <= x1 and a1 >= x0 and b0 <= y1 and b1 >= y0:
+                out |= cells & near
+        return frozenset(out)
 
     def line(self, t):
         """RL9, RL10: one line."""
