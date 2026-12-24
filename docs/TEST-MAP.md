@@ -9,9 +9,9 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | | |
 |---|---|
 | Test files | 199 |
-| Tests | 2217 |
+| Tests | 2218 |
 | Of them xfail | 1 |
-| Tests naming no id | 36 |
+| Tests naming no id | 37 |
 | Promises in SPEC.md | 294 |
 | Promises a test names | 282 |
 | Promises no test names | 12 |
@@ -645,7 +645,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_s7_patch_seed.py | 9 | 0 | S7 | B12 S3 S4 S7 |
 | test_scripts_p50_imports.py | 2 | 0 | B18 | B18 |
 | test_scripts_p50_recipes.py | 19 | 0 | B9 B12 B13 G26 K19 | - |
-| test_server_state.py | 7 | 0 | K10 | - |
+| test_server_state.py | 8 | 0 | K10 | - |
 | test_sushi.py | 27 | 0 | G14 J8 M32 M33 M34 M35 N7 N8 N9 N10 N11 N12 N13 | J8 M32 M33 M34 M35 N7 N8 N9 N10 N11 N12 N13 |
 | test_terrain_p26.py | 16 | 0 | G1 Z1 Z2 Z3 Z4 Z5 | Z1 Z2 Z3 Z4 |
 | test_terrain_p29_cliffs.py | 7 | 0 | B18 G1 Z1 Z2 | B18 G1 Z1 Z2 |
@@ -662,5 +662,5 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 - test_planner_play_items.py: `Defence.test_the_defence_modules_lay_their_turrets_and_mines`
 - test_router_obstacles.py: `RouterObstacles.test_blocked_allows_underground_tunnel`, `RouterObstacles.test_no_underground_blocks_tunnel_through_tile`, `RouterObstacles.test_ug_ends_avoids_combining_with_existing_underground`
 - test_scripts_p50_recipes.py: `NetEdit.test_card0035_the_undos_and_rename_leave_nothing`, `Bill.test_capital_values_are_the_prototypes`, `Bill.test_bill_added_and_filters`, `Bill.test_card0036_the_default_rules_are_todays_figures_and_are_printed`, `Bill.test_card0036_a_passed_rule_changes_the_figure_and_the_line`, `Bill.test_tech_total_leaves_out_what_is_researched`, `Quality.test_the_loop_is_the_prototypes`, `Quality.test_card0035_the_loop_runs_on_the_apis_quality_facts`
-- test_server_state.py: `StateFile.test_a_pid_another_program_now_runs_is_no_server`, `StateFile.test_an_old_state_file_with_no_exe_counts_only_a_factorio`, `StateFile.test_the_pid_counts_while_its_own_executable_runs_it`, `StateFile.test_a_dead_pid_is_no_server`, `StateFile.test_the_image_of_this_process_is_its_executable`
+- test_server_state.py: `StateFile.test_a_pid_another_program_now_runs_is_no_server`, `StateFile.test_an_old_state_file_with_no_exe_counts_only_a_factorio`, `StateFile.test_the_pid_counts_while_its_own_executable_runs_it`, `StateFile.test_a_dead_pid_is_no_server`, `StateFile.test_a_child_that_ended_is_gone_before_it_is_waited_for`, `StateFile.test_the_image_of_this_process_is_its_executable`
 - test_tools_reword.py: `RewordTest.test_a_dry_run_reports_and_writes_nothing`, `RewordTest.test_each_scope_gets_its_word_and_the_variable_and_the_pin_keep_theirs`, `RewordTest.test_check_fails_until_the_rename_is_done_and_when_an_old_word_comes_back`, `RewordTest.test_an_undecided_word_stops_the_check_and_is_listed_with_its_line`

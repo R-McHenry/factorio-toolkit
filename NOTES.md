@@ -5703,3 +5703,10 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
   game's own speed kept it before. A `speed 1` is kept over a load now; it was lost.
 - A process that attached with an older fk and moves time after a newer one has finished on the
   same planner would run at speed 1: it reads the game's speed and sets none.
+
+## Linux: stopping a game, and names after options
+
+- A game that has ended stays listed as a zombie until what started it waits for it, and
+  `os.kill(pid, 0)` finds it. `alive` said it still ran, so fk waited 30 s at each stop of a game it
+  had started itself. It reads the process's state in `/proc` now. The last 19 game minutes of
+  Ember on the EliteDesk: 106 s before, 46 s after, the same record.
