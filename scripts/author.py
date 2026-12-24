@@ -96,8 +96,12 @@ class Kinds:
         return out
 
     def belts(self):
-        """Every belt there is to build, the slowest first."""
-        return sorted((e["name"] for e in self.cat.entities() if e["type"] == "transport-belt"), key=self.cat.belt_throughput)
+        """Every belt there is to build, the slowest first; not one whose underground is shorter than the router's tunnels, which are
+        the plain game's (Bob's first belt)."""
+        def tunnel(b):
+            return self.cat.entity(self.cat.tier_mate(b, "underground")).get("max_distance") or 0
+        return sorted((e["name"] for e in self.cat.entities() if e["type"] == "transport-belt" and tunnel(e["name"]) >= 5),
+                      key=self.cat.belt_throughput)
 
 
 def leaves(kinds, done):

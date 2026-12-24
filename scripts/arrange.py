@@ -40,6 +40,8 @@ class Making:
     needs: dict
     makes: dict
     rate: float = 0.0
+    each: float = 0.0           # what one module of it makes, and how many modules there are
+    copies: int = 1
 
 
 def best_machine(k, recipe, done, burn):
@@ -94,7 +96,7 @@ def cheapest(k, raw, done, avoid=()):
 
 def choose(goals, raw, *, kinds, research=None, belt=None, inserter=None, avoid=()):
     """The recipe of each thing the goals take, from the raw things down, and how much of each: (offer, {item: Making}, {raw
-    item: a second}, {by-product: a second})."""
+    item: a second}, {what a by-product of another covers: a second})."""
     k = kinds
     names = [g if k.cat.has_recipe(g) else (k.makes.get(g) or [None])[0] for g in goals]
     for g, n in zip(goals, names):
@@ -124,33 +126,87 @@ def choose(goals, raw, *, kinds, research=None, belt=None, inserter=None, avoid=
             lost = [g for g in goals if g not in got and g not in raw]
     if lost:
         raise CannotArrange(f"{lost[0]} cannot be made from {', '.join(raw)}: " + why_not(k, lost[0], got, o.done, raw))
-    how = chain(got)
-    out = {}
-    for p, r in how.items():
-        e, fuel = best_machine(k, r, o.done, [i for i in raw if not k.cat.is_fluid(i)])
-        needs, makes = figures(k, r, e["name"], fuel)
-        out[p] = Making(p, r, e["name"], fuel, needs, makes)
-    # each thing after all that take it
-    order, seen = [], set()
+    how, lean, made = chain(got), set(), {}
 
-    def visit(p):
-        if p not in seen and p in out:
-            seen.add(p)
-            for q in out[p].needs:
-                visit(q)
-            order.append(p)
-    for g in goals:
-        visit(g)
-    want, spare = collections.Counter(goals), collections.Counter()
-    for p in reversed(order):
-        m = out[p]
-        m.rate = want[p]
-        for q, v in m.needs.items():
-            want[q] += m.rate * v / m.makes[p]
-        for q, v in m.makes.items():
-            if q != p:
-                spare[q] += m.rate * v / m.makes[p]
-    return o, {p: out[p] for p in reversed(order)}, {q: want[q] for q in raw if want[q]}, dict(spare)
+    def plan():
+        """How much of each thing is wanted with ``lean`` taken from by-products: ({item: Making}, each after all that take it;
+        what is wanted of everything; what is made of each by-product)."""
+        order = []
+
+        def visit(p):
+            if p in how and p not in lean and p not in order_:
+                order_.add(p)
+                for q in made_of(p).needs:
+                    visit(q)
+                order.append(p)
+        order_ = set()
+        for g in goals:
+            visit(g)
+        want, spare = collections.Counter(goals), collections.Counter()
+        for p in reversed(order):
+            m = made[p]
+            m.rate = want[p]
+            for q, v in m.needs.items():
+                want[q] += m.rate * v / m.makes[p]
+            for q, v in m.makes.items():
+                if q != p:
+                    spare[q] += m.rate * v / m.makes[p]
+        return {p: made[p] for p in reversed(order)}, want, spare
+
+    def made_of(p):
+        if p not in made:
+            e, fuel = best_machine(k, how[p], o.done, [i for i in raw if not k.cat.is_fluid(i)])
+            made[p] = Making(p, how[p], e["name"], fuel, *figures(k, how[p], e["name"], fuel))
+        return made[p]
+
+    def under(p, seen):
+        for q in made[p].needs:
+            if q in how and q not in lean and q not in seen:
+                seen.add(q)
+                under(q, seen)
+        return seen
+    # what a by-product covers with half of it, as a splitter gives, needs no module of its own
+    kept = set(goals)
+    while True:
+        out, want, spare = plan()
+        over = [q for q in lean if want[q] > 0.5 * spare[q]]
+        if over:
+            lean -= set(over)
+            kept |= set(over)
+            continue
+        q = next((q for q in out if q not in kept and 0 < want[q] <= 0.5 * spare[q]
+                  and not any(q in m.makes and q in under(p, set()) for p, m in out.items() if p != q)), None)
+        if q is None:
+            break
+        lean.add(q)
+    return o, out, {q: want[q] for q in raw if want[q]}, {q: want[q] for q in lean}
+
+
+def share_out(makings, goals, raw, cap, fluids):
+    """How many modules each thing takes and what each makes. A road carries a belt, and a lane where hands load it, and it comes from one
+    module: so a module makes no more than that, nor more than its own inputs' roads bring; then the needs of a thing are dealt out to
+    as few modules as can meet them. -> the ways each goal leaves by, [(item, a second)]."""
+    most = {i: math.inf if i in fluids else cap for i in raw}
+    for p in reversed(makings):                     # a thing after all it is made of
+        m = makings[p]
+        most[p] = min([math.inf if p in fluids else cap / 2] + [most[q] * m.makes[p] / v for q, v in m.needs.items() if q in most])
+    outs = [(g, r / n) for g, r in goals.items() for n in [max(1, math.ceil(r / most.get(g, math.inf) - 1e-6))] for _ in range(n)]
+    asks = collections.defaultdict(list)
+    for g, r in outs:
+        asks[g].append(r)
+    for p, m in makings.items():
+        loads = []
+        for v in sorted(asks[p], reverse=True):
+            at = next((i for i, w in enumerate(loads) if w + v <= most[p] * 1.0001), None)
+            if at is None:
+                loads.append(v)
+            else:
+                loads[at] += v
+        m.copies, m.each = len(loads), max(loads, default=0)
+        for w in loads:
+            for q, v in m.needs.items():
+                asks[q].append(w * v / m.makes[p])
+    return outs
 
 
 def why_not(k, p, got, done, raw):
@@ -721,23 +777,16 @@ class Arranged:
 
 
 def write_parts(k, o, makings, W, show):
-    """A module for each thing at the rate it is wanted, in one or two shapes; a thing wanted at more than one module can give is
-    written smaller, to be placed more than once."""
+    """A module for each thing, in one or two shapes."""
     parts = {}
-    lane = k.cat.belt_throughput(o.belts[0]) / 2
     for m in makings.values():
-        most = max([m.rate / lane] * (not k.cat.is_fluid(m.item))
-                   + [m.rate * v / m.makes[m.item] / (lane if q in makings else 2 * lane) for q, v in m.needs.items() if not k.cat.is_fluid(q)] + [0])
-        copies = max(1, math.ceil(most - 1e-6))
         t, got = time.time(), []
         for rows in (1, 2):
             try:
-                a = author(m.recipe, m.rate / copies, machine=m.machine, fuel=m.fuel or None, pair=False, product=m.item, exact=True, belt=o.belts[0],
+                a = author(m.recipe, m.each, machine=m.machine, fuel=m.fuel or None, pair=False, product=m.item, exact=True, belt=o.belts[0],
                            inserter=o.hands, research=o.research, rows=rows if rows > 1 else None, width=max(16, W // 3), kinds=k, seconds=40)
             except CannotAuthor as e:
-                if not got and rows == 2:
-                    raise CannotArrange(f"no module for {m.item}: {e}") from None
-                if e.why in ("belt-full", "hands", "too-many-things"):
+                if not got and (rows == 2 or e.why in ("belt-full", "hands", "too-many-things")):
                     raise CannotArrange(f"no module for {m.item}: {e}") from None
                 continue
             if any(a.size == g.size for g in got):
@@ -749,8 +798,8 @@ def write_parts(k, o, makings, W, show):
             key = a.name + ("B" if i else "")
             a.text = re.sub(rf"\b{a.name}(Cell|Machine)?\b", lambda q: key + (q[1] or ""), a.text)
             parts[key] = part_of(a, key)
-            parts[key].copies = copies
-        show(f"{m.item}: {a_minute(m.rate)}/min, {copies * got[0].count} {m.machine}" + (f" in {copies} modules" if copies > 1 else "")
+            parts[key].copies = m.copies
+        show(f"{m.item}: {a_minute(m.rate)}/min, {m.copies * got[0].count} {m.machine}" + (f" in {m.copies} modules" if m.copies > 1 else "")
              + f", {' or '.join(f'{g.size[0]}x{g.size[1]}' for g in got)}, {time.time() - t:.1f} s")
     return parts
 
@@ -764,17 +813,20 @@ def arrange(goals, raw, area=None, *, research=None, belt=None, inserter=None, a
     t0 = time.time()
     goals = {g: rate_of(r) for g, r in goals.items()}
     fluids = {i for r in k.cat.recipes() for part in ("ingredients", "products") for i in (q["name"] for q in r[part]) if k.cat.is_fluid(i)}
-    o, makings, takes, spare = choose(goals, raw, kinds=k, research=research, belt=belt, inserter=inserter, avoid=avoid)
+    o, makings, takes, lean = choose(goals, raw, kinds=k, research=research, belt=belt, inserter=inserter, avoid=avoid)
     cap = k.cat.belt_throughput(o.belts[0])
     for i, v in takes.items():
         n = raw[i] if isinstance(raw[i], int) else len(raw[i])
         if i not in fluids and v > n * cap * 1.0001:
             raise CannotArrange(f"{a_minute(v)} {i} a minute are needed and {plural(n, o.belts[0])} of it "
                                 f"{'brings' if n == 1 else 'bring'} {a_minute(n * cap)}: bring {math.ceil(v / cap)}, or ask for less")
+    for i, v in lean.items():
+        show(f"{i}: {a_minute(v)}/min, from what {' and '.join(m.recipe for m in makings.values() if i in m.makes)} leaves")
     W, H = area or (0, 0)
+    outs = share_out(makings, goals, takes, cap, fluids)
     parts = write_parts(k, o, makings, W or 60, show)
     if not area:
-        A = 5.0 * sum(p.size[0] * p.size[1] for p in {p.recipe: p for p in parts.values()}.values()) + 300
+        A = 5.0 * sum(p.size[0] * p.size[1] * p.copies for p in {p.recipe: p for p in parts.values()}.values()) + 300
         W, H = max(30, round((A * 1.8) ** 0.5)), max(20, round((A / 1.8) ** 0.5))
     best, heat, last = None, {}, None
     for t in range(tries):
@@ -782,7 +834,7 @@ def arrange(goals, raw, area=None, *, research=None, belt=None, inserter=None, a
             break
         if not area and t and t % 4 == 0:
             W, H = round(W * 1.15), round(H * 1.15)
-        rows = goal_rows(goals, H, lane=cap / 2, fluids=fluids)
+        rows = [(round((i + 0.5) * H / len(outs)), g, r, f"{g}#{i}") for i, (g, r) in enumerate(outs)]
         s = Search(parts, {i: raw[i] for i in takes}, fluids, W, H, cap, keep_off=keep_off, heat=heat, gap=(1, 2, 1, 2, 3, 2)[t % 6], reserve=(2, 3, 4)[t % 3],
                    more=t // 4)
         try:
@@ -809,15 +861,6 @@ def arrange(goals, raw, area=None, *, research=None, belt=None, inserter=None, a
     if best is None:
         raise CannotArrange(f"no arrangement found on {W}x{H} in {plural(tries, 'try')}, the last: {last}. Give it a larger area, or more tries")
     return best
-
-
-def goal_rows(goals, H, lane, fluids):
-    """Where each goal leaves on the east edge; one that is more than a module puts on a belt leaves at several rows."""
-    out = []
-    for g, r in goals.items():
-        n = 1 if g in fluids else max(1, math.ceil(r / lane - 1e-6))
-        out += [[g, r / n, f"{g}#{i}"] for i in range(n)]
-    return [(round((i + 0.5) * H / len(out)), g, r, n) for i, (g, r, n) in enumerate(out)]
 
 
 def headline(goals, takes, left, s, o):
