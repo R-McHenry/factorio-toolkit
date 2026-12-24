@@ -12,7 +12,7 @@ src = src.replace('["2"] = {', '["2"] = {["gun-turret"] = 40, ', 1).replace('["c
 src = src.replace(', ["repair-pack"] = 20', '')      # twenty in one list and fifty in another: the rest falls below the least load, and `loaded` waits for ever
 i = src.index('["keep"]'); src = src[:i] + src[i:].replace('["advanced-circuit"] = 200', '["advanced-circuit"] = 100', 1)      # the stock keeps 130
 assert f'= {GUNS}' in src and "uranium" not in src
-open(os.path.join(OUT, "cargo_vulcanus.lua"), "w").write(src)
+open(os.path.join(OUT, "cargo_vulcanus.lua"), "w").write(least(src))
 stand = lambda name, w, h: open(os.path.join(OUT, name + ".fkp"), "w").write(f"fkp 3 {name}\n" + "".join(f"e g{i}_{j} gun-turret {2 * i + 1},{2 * j + 1}\n" for i in range(w) for j in range(h)))
 stand("worm_block", 14, 10); stand("worm_bait", 4, 1); stand("worm_guns", 16, 7)
 # The first worm's round runs along y -173 as far east as x 10, and the ground south of y -160 is nobody's (lua/edge.lua). The block stands there, twenty cells from the round, where no gun reaches the worm

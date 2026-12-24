@@ -16,7 +16,7 @@ t = src("cargo_gleba.lua").replace(', ["repair-pack"] = 20', "").replace('["asse
 assert '"] = 100, ["assembling-machine-2"] = 4' in t and "laser" not in t.split("local FROM")[0]; 
 # Rockets go up twenty-five to a launch. The bench's spider shot 84 on the first two nests and some fifty for the eggs: forty to a launcher, not seventy-five, and none for ever after
 for a, b in (('["rocket"] = 300', '["rocket"] = 150'), ('["rocket"] = 100, ["rocket-fuel"] = 100}', '["rocket-fuel"] = 100}')): assert a in t; t = t.replace(a, b)
-put("cargo_gleba.lua", t)
+put("cargo_gleba.lua", least(t))
 fkp("gleba_mark", ["r radar 300,204"])
 # rockets, beside the silo works' water: a plant for explosives, a hand from it into the assembler, three chests that robots fill; and a tap on the sulfur belt
 fkp("rockets", [f"w{x} pipe {x},30" for x in range(67, 73)] + ["x chemical-plant 73,32 recipe=explosives", "xa inserter 72,34 S", "xb inserter 74,34 S", "ca steel-chest 72,35", "cb steel-chest 74,35", "h inserter 75,32 W", "m assembling-machine-2 77,32 recipe=rocket",

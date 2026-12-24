@@ -204,3 +204,7 @@ def belt_ends(*files):
         elif n[1] == (d + 8) % 16: out.append((x, y, "HEAD ON"))
         elif "splitter" in n[0].name and n[1] != d: out.append((x, y, "SIDE OF A SPLITTER"))
     return sorted(out)
+
+# The least load a silo sends of an item: Spine asks for the count's odd part; ten left aboard from the trip before made ninety of a hundred, and the rocket never went. Half of it
+LEAST = ('math.min(count % whole > 0 and count % whole or whole, math.ceil(whole / 2))', 'math.ceil(math.min(count % whole > 0 and count % whole or whole, math.ceil(whole / 2)) / 2)')
+def least(text): assert LEAST[0] in text; return text.replace(*LEAST)

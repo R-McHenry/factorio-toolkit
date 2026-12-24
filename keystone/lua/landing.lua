@@ -11,7 +11,8 @@ if w[1] == "ready" then
   rcon.print("spider packed " .. tostring(n) .. ", chest " .. serpent.line(c.get_inventory(1).get_contents())) return end
 if w[1] == "trunk" then for _, e in pairs(s.find_entities_filtered{name = "spidertron"}) do local o = {} for k, v in pairs(ARGS.kv) do if prototypes.item[k] then o[#o + 1] = k .. "=" .. e.get_inventory(defines.inventory.spider_trunk).insert{name = k, count = tonumber(v)} end end rcon.print(table.concat(o, " ")) end return end
 if w[1] == "fill" then local o = {}
-  for _, e in pairs(s.find_entities_filtered{name = "cargo-landing-pad"}) do for _, p in pairs(e.get_logistic_point()) do for _, f in pairs(p.filters or {}) do
+  for _, e in pairs(s.find_entities_filtered{name = "cargo-landing-pad"}) do for _, p in pairs(e.get_logistic_point()) do local sig = "" for _, f in pairs(p.filters or {}) do sig = sig .. f.name .. f.count end if sig ~= "" and sig ~= storage.sig then storage.sig, storage.flown = sig, {} end      -- a new list: all it asks for flies again
+    for _, f in pairs(p.filters or {}) do
     local r = F.recipes[f.name] local miss = f.count - e.get_item_count(f.name) if (not r or r.enabled) and miss > 0 then storage.flown = storage.flown or {} local key = f.name .. "=" .. f.count local had = storage.flown[key] or 0
       if had < f.count then local k = e.insert{name = f.name, count = f.count - had} storage.flown[key] = had + k o[#o + 1] = f.name .. "=" .. k end end end end end
   rcon.print("landed " .. table.concat(o, " ")) return end
