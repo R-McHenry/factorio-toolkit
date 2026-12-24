@@ -1,6 +1,6 @@
 {
-"mods": "base, elevated-rails, quality, recycler, space-age (2.1.27)",
-"source": "read from Factorio 2.1.27 (base, elevated-rails, quality, recycler, space-age) over RCON in a private planner game (tools/read_research.py): prototypes.technology, every technology's prerequisites, its bonus effects (every effect with a modifier), the recipes it unlocks, its unit cost (research_unit_count or _count_formula, research_unit_ingredients, research_unit_energy / 60 s) or its research_trigger. Measured check: research none gives hands 1/1/1, research all 4/12/4.",
+"mods": "base, elevated-rails, quality, recycler, space-age (2.1.28)",
+"source": "read from Factorio 2.1.28 (base, elevated-rails, quality, recycler, space-age) over RCON in a private planner game (tools/read_research.py): prototypes.technology, every technology's prerequisites, its bonus effects (every effect with a modifier), the recipes and qualities it unlocks, the productivity it adds to recipes, its unit cost (research_unit_count or _count_formula, research_unit_ingredients, research_unit_energy / 60 s) or its research_trigger. Measured check: research none gives hands 1/1/1, research all 4/12/4.",
 "technologies": {
 "advanced-asteroid-processing": {
 "prerequisites": [
@@ -272,6 +272,14 @@
 "prerequisites": [
 "advanced-asteroid-processing"
 ],
+"recipe_productivity": {
+"advanced-carbonic-asteroid-crushing": 0.1,
+"advanced-metallic-asteroid-crushing": 0.1,
+"advanced-oxide-asteroid-crushing": 0.1,
+"carbonic-asteroid-crushing": 0.1,
+"metallic-asteroid-crushing": 0.1,
+"oxide-asteroid-crushing": 0.1
+},
 "unit": {
 "count": null,
 "count_formula": "1.5^L*1000",
@@ -1570,6 +1578,9 @@
 "quality-module",
 "utility-science-pack"
 ],
+"qualities": [
+"epic"
+],
 "unit": {
 "count": 5000,
 "count_formula": null,
@@ -2717,6 +2728,9 @@
 "cryogenic-science-pack",
 "epic-quality"
 ],
+"qualities": [
+"legendary"
+],
 "unit": {
 "count": 5000,
 "count_formula": null,
@@ -2924,6 +2938,10 @@
 "metallurgic-science-pack",
 "production-science-pack"
 ],
+"recipe_productivity": {
+"casting-low-density-structure": 0.1,
+"low-density-structure": 0.1
+},
 "unit": {
 "count": null,
 "count_formula": "1.5^L*1000",
@@ -3633,6 +3651,10 @@
 "agricultural-science-pack",
 "production-science-pack"
 ],
+"recipe_productivity": {
+"bioplastic": 0.1,
+"plastic-bar": 0.1
+},
 "unit": {
 "count": null,
 "count_formula": "1.5^L*1000",
@@ -3731,6 +3753,9 @@
 "electromagnetic-science-pack",
 "production-science-pack"
 ],
+"recipe_productivity": {
+"processing-unit": 0.1
+},
 "unit": {
 "count": null,
 "count_formula": "1.5^L*1000",
@@ -3859,6 +3884,10 @@
 "quality-module": {
 "prerequisites": [
 "modules"
+],
+"qualities": [
+"uncommon",
+"rare"
 ],
 "unit": {
 "count": 500,
@@ -4784,6 +4813,11 @@
 "agricultural-science-pack",
 "production-science-pack"
 ],
+"recipe_productivity": {
+"ammonia-rocket-fuel": 0.1,
+"rocket-fuel": 0.1,
+"rocket-fuel-from-jelly": 0.1
+},
 "unit": {
 "count": null,
 "count_formula": "1.5^L*1000",
@@ -4803,6 +4837,9 @@
 "prerequisites": [
 "cryogenic-science-pack"
 ],
+"recipe_productivity": {
+"rocket-part": 0.1
+},
 "unit": {
 "count": null,
 "count_formula": "1.5^L*2000",
@@ -4898,6 +4935,9 @@
 "electromagnetic-science-pack",
 "production-science-pack"
 ],
+"recipe_productivity": {
+"scrap-recycling": 0.1
+},
 "unit": {
 "count": null,
 "count_formula": "1.5^L*500",
@@ -5151,6 +5191,10 @@
 "prerequisites": [
 "production-science-pack"
 ],
+"recipe_productivity": {
+"casting-steel": 0.1,
+"steel-plate": 0.1
+},
 "unit": {
 "count": null,
 "count_formula": "1.5^L*1000",
@@ -6047,5 +6091,5 @@
 ]
 }
 },
-"version": "2.1.27"
+"version": "2.1.28"
 }

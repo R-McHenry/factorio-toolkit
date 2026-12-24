@@ -5798,3 +5798,26 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
 - **Not covered:** ports at an angle, raised rails, a junction designed by the toolkit, a track across a standing one, a Stack
   whose cells hold rail ports, `fk oracle` on trains.
 - The version is `0.4.2+rails`, since saved results are keyed on it.
+
+## Modules and beacons in one place (A2, K24, Q14)
+
+- **`fk/facts/work.py` adds up what modules and beacons make of a machine**; the asks, the ratio calculator, the power budget
+  and scripts take it from there. `tools/measure_work.py` builds random machines in a game and compares: 240 of them, largest
+  difference 0.0006 in speed, 0.0001 in the rest. The record is `tests/data/work.json`.
+- **What was wrong before.** A beacon's own quality was not counted (1.5 at any quality; it is 1.5 to 2.5): on that record the
+  speed was off in 147 set-ups of 240, by up to 28%. A machine's own productivity was dropped on a recipe that takes no
+  productivity module (an electromagnetic plant making modules: measured 28 a minute, the code said 20), and the ratio
+  calculator had none of it at all, so a foundry cast a third too little. Productivity was multiplied into the 40 U-235 that
+  kovarex gives back. A better mining drill was counted faster (it digs the same: measured), and quality modules in a drill did
+  nothing (they roll the ore: measured). Right already: an empty beacon counts among those that share, speed modules' quality
+  penalty passes through beacons, +300%, a fifth as the floor.
+- **The share table is the game's own** (`profile`, read into `facts.json`): 0.7071, 0.5773, ... It is 1/sqrt(n) cut to four places.
+- **A silo making parts draws 259 kW** (metered). The 3.99 MW the prototypes name is for the launch.
+- **Facts read again on 2.1.28**: nothing that was there changed; new are the beacon's strength by quality, its table and how it
+  counts others, `ignored_by_productivity`, the module sorts a machine takes, what hands may not craft, the character, the
+  qualities a technology unlocks and the productivity it adds to a recipe. Bob's and Angel's set got its own `research.json`;
+  until now it used the base game's.
+- **Worth having (`scripts/ways.py`)** is the cheapest at some price. No way beating another on every count gives hundreds of rows
+  for a late factory, most of them a hair apart; the cheapest over a grid of prices, thinned to 2%, gives one to six.
+- **Prices of better qualities** are the plain loop at the last step. A factory that rolls quality in its intermediates pays less.
+- The version is `0.5.0.dev0+work`: saved results are keyed on it, and asks round beacons of a quality are other figures now.

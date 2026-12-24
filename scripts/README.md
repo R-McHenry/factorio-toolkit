@@ -106,6 +106,41 @@ Example: four quality-module-3 give quality 0.1 and speed -0.2; one craft of gea
 0.9 normal, 0.09 uncommon, 0.009 rare, 0.0009 epic, 0.0001 legendary; gears to legendary at
 10%/10% take 1,211.72 crafts' worth of normal ingredients, the prototype's figure.
 
+**ways** (which way to make a thing). `ways(recipe, have(...))` lists the machines, qualities, module
+fills and beacon layouts worth having for a recipe: at any price of time, energy and ground tried
+(written off over 1 to 1,000 hours, energy from a tenth of coal's price to four times it, ground free
+to 300 raw units a tile) one of the rows is the cheapest of all, or within 2% of it (`near=`).
+`have(science="chemical")` says what the player has: everything that pack and those before it can
+research; or `technologies=["automation-3", "processing-unit-productivity=4"]`, each with what it needs
+first; or `machines=`, `modules=`, `beacons=` by name, and `quality=` for the best one to use. A `Way`
+has the machine, its modules, the beacons that reach it and the share of them it pays for, crafts and
+items a second, productivity, power, cost in raw units, tiles, and `stock` (what stands for one).
+`cheapest(w, hours=10, energy=0.25, ground=0)` is the one way that costs least an item, with where the
+cost goes. `rate=2` counts machines whole. The sums are the api's `machine_work` (A2). Prices are raw
+units as **bill** counts them; a better quality costs what the loop of crafting and recycling takes to
+get one with the quality modules the player has; `prices={"crude-oil": 0.1, "beacon@rare": 5000}` gives
+any of them. Not counted: belts and inserters, shipping, spoilage, where a recipe can run. It works on
+another data set (`FK_PACK`), where prices are rougher. From the command line `python -m scripts.ways
+RECIPE [--science PACK,PACK | --tech NAME,NAME=LEVEL] [--rate N] [--hours N] [--quality Q] [--price
+THING=RAW] [--json FILE]`. Example (`python -m scripts.ways processing-unit --science chemical`):
+
+    you have: all that automation, chemical, logistic science researches
+      machines for it: assembling-machine-2
+      modules: efficiency-module, productivity-module, speed-module; beacons: none; quality: up to rare
+    processing-unit: 126 ways weighed. Worth having: at any price of time, energy and ground, one of these 4 is the cheapest or within 2% of it
+      machine                        modules                  beacons (reach it)  makes/s  more   power    cost  tiles   each
+      assembling-machine-2           2 productivity           -                    0.0729   +8%  275 kW     159     21  62.11
+      assembling-machine-2@uncommon  2 speed                  -                     0.137     -  305 kW   1,792     21  66.92
+      assembling-machine-2@uncommon  2 productivity@uncommon  -                    0.0969  +10%  275 kW   4,969     21  61.92
+      assembling-machine-2@uncommon  2 productivity@rare      -                     0.099  +13%  275 kW  34,500     21  68.89
+      priced at 0: sulfuric-acid (--price sulfuric-acid=0.1 gives it one)
+    cheapest over 10 hours: assembling-machine-2@uncommon, 2 productivity@uncommon
+      61.92 raw units each: ingredients 59.78, energy 0.71, what stands there 1.42 over 10 hours
+      from 1 h: assembling-machine-2, 2 productivity
+      from 10 h: assembling-machine-2@uncommon, 2 productivity@uncommon
+      from 100 h: assembling-machine-2@uncommon, 2 productivity@rare
+      from 300 h: assembling-machine-2@rare, 2 productivity@rare
+
 **capital** (the prototype's `capital.score`). `score(reads)` prices each capital read a plan's
 record carries (`fk.api.capital_reads(record)`, pass 51: raw counts taken while the plan runs)
 with `bill.item_value` and sorts it into the prototype's buckets: working (production entities

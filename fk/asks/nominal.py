@@ -19,13 +19,13 @@ The attributes read off an entity (plain strings, as the layout text has them):
 from __future__ import annotations
 
 import json
-import math
 import re
 
 from ..facts import facts as _facts
 from ..facts import quality as _quality
 from ..facts import rates as _rates
 from ..facts import sets as _sets
+from ..facts import work as _work
 from ..facts.catalog import REACTOR_FUEL_S, STEAM_PER_S, HEAT_W
 
 __all__ = ["machine_rates", "beacon_effect", "port_rate", "is_machine", "fuel_entries",
@@ -34,7 +34,6 @@ __all__ = ["machine_rates", "beacon_effect", "port_rate", "is_machine", "fuel_en
 #: the entity types that have a rate of their own
 _MACHINE_KINDS = frozenset({"assembling-machine", "furnace", "lab", "boiler", "generator",
                             "offshore-pump", "mining-drill", "rocket-silo", "reactor"})
-_FLOOR = 0.2            # the game's lowest speed and consumption factor
 _EPS = 1e-9
 
 
@@ -82,58 +81,23 @@ def _modules(entity) -> list:
     return out
 
 
-def _fits(effects, allowed) -> bool:
-    """A module goes in where every effect it raises (above 0) is one the thing takes."""
-    if allowed is None:
-        return True
-    return all(v <= 0 or k in allowed for k, v in effects.items())
-
-
-def _slotted(mods, row, recipe_effects=None) -> list:
-    """The effects of the modules that go into a machine's slots, in order: as many as it has
-    slots, each one the machine (and its recipe) takes."""
-    slots = int(row.get("module_slots") or 0)
-    allowed = row.get("allowed_effects")
-    allowed = None if allowed is None else set(allowed)
-    if allowed is not None and recipe_effects is not None:
-        allowed &= set(recipe_effects)
-    out = []
-    for m in mods:
-        if len(out) >= slots:
-            break
-        eff = _quality.module_effects(m)
-        if eff and _fits(eff, allowed):
-            out.append(eff)
-    return out
-
-
 # -- beacons -------------------------------------------------------------------------------------
 
-def _profile(n: int) -> float:
-    """What n beacons on one machine share: the game's 1/sqrt(n)."""
-    return 1.0 / math.sqrt(n) if n > 0 else 0.0
+def beacons_on(layout, entity, catalog) -> list:
+    """``(beacon key, its modules)`` of every beacon of the layout whose effect area reaches one of
+    the entity's cells (Q4, Q9), as ``fk.facts.work`` takes them."""
+    from ..covers import areas as _areas
+    return [(_quality.key(_quality.base(b.name), b.attr("quality") or _quality.quality_of(b.name)),
+             _modules(b)) for b in layout.entities.values()
+            if b is not entity and _areas.is_beacon(catalog, _quality.base(b.name))
+            and _areas.in_effect(layout, entity, b, catalog)]
 
 
 def beacon_effect(layout, entity, catalog) -> dict:
     """The speed, productivity, consumption and quality the layout's beacons give an entity
-    (Q4, Q9): every beacon whose effect area reaches one of its cells, each at its distribution
-    effectivity times the effects of the modules it holds, the sum shared as 1/sqrt(count)."""
-    from ..covers import areas as _areas
-    total: dict = {}
-    n = 0
-    for b in layout.entities.values():
-        if b is entity or not _areas.is_beacon(catalog, _quality.base(b.name)):
-            continue
-        if not _areas.in_effect(layout, entity, b, catalog):
-            continue
-        n += 1
-        row = _facts.entity(_quality.base(b.name)) or {}
-        eff = float(row.get("distribution_effectivity") or 1.0)
-        for e in _slotted(_modules(b), row):
-            for k, v in e.items():
-                total[k] = total.get(k, 0.0) + eff * v
-    p = _profile(n)
-    return {k: v * p for k, v in total.items()}
+    (Q4, Q9): each beacon at its strength, the sum shared by the game's table for as many as
+    reach it (``fk.facts.work.beacon_sum``)."""
+    return _work.beacon_sum(beacons_on(layout, entity, catalog))
     # TEST: Q4 a machine in two beacons' areas gets the sum of their modules over sqrt(2)
 
 
@@ -271,17 +235,11 @@ def machine_rates(layout, entity, catalog, duty: float | None = None) -> dict:
         if speed is None:
             return {}
         takes, makes = catalog.recipe_rates(recipe, speed)
-        rrow = _facts.load()["recipes"].get(rname) or {}
-        recipe_effects = rrow.get("effects")
-        productive = recipe_effects is None or "productivity" in recipe_effects
-        cap = rrow.get("max_productivity")
-        wet = {}
-        mining = False
+        bonus = catalog.bonus_rates(recipe, speed)
     elif kind == "mining-drill":
         resource = entity.attr("resource")
         speed = _quality.machine_speed(key, cat_row.get("mining_speed"))
-        takes, makes, wet = {}, {}, {}
-        recipe_effects, productive, cap, mining = None, True, None, True
+        takes, makes, bonus = {}, {}, None
         if speed is None:
             return {}
         if resource:
@@ -311,7 +269,6 @@ def machine_rates(layout, entity, catalog, duty: float | None = None) -> dict:
             except NotImplementedError:
                 return {}
         takes, makes = {}, {"water": float(rate)}
-        recipe_effects, productive, cap, mining, speed, wet = None, False, None, False, 1.0, {}
     elif kind == "boiler":
         if cat_row.get("energy_source") == "heat" or name == "heat-exchanger":
             steam = STEAM_PER_S.get(name, 0.0)
@@ -319,11 +276,9 @@ def machine_rates(layout, entity, catalog, duty: float | None = None) -> dict:
         else:
             steam = STEAM_PER_S.get(name, STEAM_PER_S.get("boiler", 0.0))
             takes, makes = {"water": steam}, {"steam": steam}
-        recipe_effects, productive, cap, mining, speed, wet = None, False, None, False, 1.0, {}
     elif kind == "generator":
         steam = STEAM_PER_S.get(name) or float(row.get("fluid_per_s") or 0.0)
         takes, makes = {"steam": steam}, {}
-        recipe_effects, productive, cap, mining, speed, wet = None, False, None, False, 1.0, {}
     elif kind == "reactor":
         heat = float(HEAT_W.get(name) or _facts.energy_w(name)) / 1e6
         takes, makes = {}, {"heat": heat}
@@ -333,36 +288,21 @@ def machine_rates(layout, entity, catalog, duty: float | None = None) -> dict:
             if burnt:
                 makes[burnt] = 1.0 / REACTOR_FUEL_S[fuel]
             fuel = None                                 # counted
-        recipe_effects, productive, cap, mining, speed, wet = None, False, None, False, 1.0, {}
     else:                                               # a lab: its packs depend on the research
         return {}
 
     # modules and beacons (A2)
-    effects = _slotted(_modules(entity), row, recipe_effects)
-    beacons = beacon_effect(layout, entity, catalog) if row.get("module_slots") else {}
-    mod = {}
-    for e in effects:
-        for k, v in e.items():
-            mod[k] = mod.get(k, 0.0) + v
-    spd = max(_FLOOR, 1.0 + mod.get("speed", 0.0) + beacons.get("speed", 0.0))
-    prod = mod.get("productivity", 0.0) + beacons.get("productivity", 0.0)
-    prod += float((row.get("base_effect") or {}).get("productivity") or 0.0)
-    if not productive:
-        prod = 0.0
-    elif cap is not None:
-        prod = min(prod, float(cap))
-    prod = max(0.0, prod)
-    cons = max(_FLOOR, 1.0 + mod.get("consumption", 0.0) + beacons.get("consumption", 0.0))
-    qeff = mod.get("quality", 0.0) + beacons.get("quality", 0.0)
-    if "quality" not in (row.get("allowed_effects") or ("quality",)) or (
-            recipe_effects is not None and "quality" not in recipe_effects):
-        qeff = 0.0
-
-    scalable = kind in ("assembling-machine", "furnace", "rocket-silo", "mining-drill")
-    takes = _scaled(takes, spd) if scalable else takes
-    makes = _scaled(makes, spd * (1.0 + prod)) if scalable else makes
-    if qeff > 0 and scalable and not mining:
-        makes = _roll(makes, qeff, catalog)
+    cons = 1.0
+    if kind in ("assembling-machine", "furnace", "rocket-silo", "mining-drill"):
+        w = _work.machine_work(key, recipe if kind != "mining-drill" else None,
+                               modules=_modules(entity),
+                               reach=beacon_effect(layout, entity, catalog)
+                               if row.get("module_slots") else {}, catalog=catalog)
+        cons, spd = w.consumption, w.speed / speed
+        takes = _scaled(takes, spd)
+        bonus = makes if bonus is None else bonus       # a drill: all it digs
+        makes = {k: spd * (v + w.productivity * bonus.get(k, 0.0)) for k, v in makes.items()}
+        makes = _roll(makes, w.quality, catalog)
 
     for k, v in takes.items():
         _add(out, k, -v)

@@ -27,7 +27,9 @@ The game's rules, read from 2.1.25 (``tools/read_facts.py``, ``facts.json`` ``qu
   graph is a DAG in tier order: the only loops are within one tier (recycling).
 - **A roll stops at the force's highest unlocked quality** (measured: with none unlocked,
   ``get_roll_chances`` keeps everything at the input's quality). ``roll(top=)`` caps it.
-- **Machine quality** multiplies a crafter's speed (1.3, 1.6, 1.9, 2.5), and a module's
+- **Machine quality** multiplies a crafter's speed (1.3, 1.6, 1.9, 2.5); a mining drill of any
+  quality mines at one speed (measured on 2.1.28: a legendary electric drill dug as much in a
+  minute as a normal one) and uses up less ore. A module's
   quality multiplies its good effects only (``effects_by_quality``: a legendary quality module 3
   gives 6.25%, its speed penalty stays -5%).
 """
@@ -151,12 +153,13 @@ def roll(quality, effect, top=None) -> dict:
 def machine_speed(entity, speed=None) -> float | None:
     """The crafting speed of ``entity`` (a key: ``assembling-machine-3@legendary``) as the game
     gives it at its quality (``speed_by_quality``), else ``speed`` (its normal speed, the
-    catalog's for a machine the facts lack) x the quality's multiplier."""
+    catalog's for a machine the facts lack) x the quality's multiplier. A mining drill's speed is
+    the same at every quality."""
     name, q = split(entity)
     row = _facts.entity(name) or {}
     if speed is None:
         speed = row.get("crafting_speed")
-    if q == NORMAL:
+    if q == NORMAL or row.get("type") == "mining-drill":
         return None if speed is None else float(speed)
     by = row.get("speed_by_quality") or {}
     if q in by:

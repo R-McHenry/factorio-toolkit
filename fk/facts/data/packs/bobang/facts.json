@@ -76,6 +76,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-advanced-chemical-plant-2": {
@@ -93,6 +101,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -129,6 +145,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-air-filter-3": {
@@ -149,6 +173,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-algae-farm": {
@@ -166,6 +198,15 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "angels-bio-yield",
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -190,6 +231,15 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "angels-bio-yield",
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-algae-farm-3": {
@@ -209,6 +259,15 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "angels-bio-yield",
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -235,6 +294,15 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "angels-bio-yield",
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-barreling-pump": {
@@ -252,6 +320,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "enable_condition": true
@@ -274,6 +350,15 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "angels-bio-yield",
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-bio-butchery": {
@@ -290,6 +375,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "enable_condition": true
@@ -310,6 +403,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -334,6 +435,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-bio-generator-temperate-1": {
@@ -355,6 +464,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-bio-hatchery": {
@@ -371,6 +488,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "enable_condition": true
@@ -390,6 +515,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -413,6 +546,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-bio-refugium-biter": {
@@ -430,6 +571,15 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "angels-bio-yield",
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -453,6 +603,15 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "angels-bio-yield",
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-bio-refugium-puffer": {
@@ -470,6 +629,15 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "angels-bio-yield",
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -513,6 +681,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-blast-furnace-3": {
@@ -535,6 +711,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -561,6 +745,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -625,6 +817,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-casting-machine-3": {
@@ -644,6 +844,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -667,6 +875,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -704,6 +920,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-chemical-furnace-3": {
@@ -723,6 +947,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -749,6 +981,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-chemical-plant-2": {
@@ -767,6 +1007,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -791,6 +1039,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-chemical-plant-4": {
@@ -812,6 +1068,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-clarifier": {
@@ -828,6 +1092,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "enable_condition": true
@@ -848,6 +1120,14 @@
     "pollution",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-cooling-tower": {
@@ -865,6 +1145,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "enable_condition": true
@@ -968,6 +1256,15 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "angels-bio-yield",
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-crystallizer": {
@@ -1002,6 +1299,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-crystallizer-3": {
@@ -1024,6 +1329,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-desert-farm": {
@@ -1042,6 +1355,15 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "angels-bio-yield",
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1077,6 +1399,14 @@
     "pollution",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-electric-boiler-3": {
@@ -1096,6 +1426,14 @@
     "pollution",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-electro-whinning-cell": {
@@ -1113,6 +1451,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1136,6 +1482,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-electrolyser": {
@@ -1153,6 +1507,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1176,6 +1538,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-electrolyser-3": {
@@ -1196,6 +1566,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-electrolyser-4": {
@@ -1213,6 +1591,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1250,6 +1636,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-filtration-unit-3": {
@@ -1272,6 +1666,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-flare-stack": {
@@ -1288,6 +1690,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "enable_condition": true
@@ -1307,6 +1717,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1330,6 +1748,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-gas-refinery-3": {
@@ -1347,6 +1773,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1370,6 +1804,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-gas-refinery-small": {
@@ -1387,6 +1829,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1410,6 +1860,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-gas-refinery-small-3": {
@@ -1430,6 +1888,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-gas-refinery-small-4": {
@@ -1447,6 +1913,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1476,6 +1950,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-hydro-plant-2": {
@@ -1496,6 +1978,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-hydro-plant-3": {
@@ -1513,6 +2003,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1550,6 +2048,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-induction-furnace-3": {
@@ -1569,6 +2075,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1595,6 +2109,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-liquifier": {
@@ -1612,6 +2134,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1635,6 +2165,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-liquifier-3": {
@@ -1652,6 +2190,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1675,6 +2221,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-nutrient-extractor": {
@@ -1692,6 +2246,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1715,6 +2277,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-oil-refinery-3": {
@@ -1732,6 +2302,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1755,6 +2333,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-ore-crusher": {
@@ -1772,6 +2358,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1795,6 +2389,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-ore-crusher-3": {
@@ -1812,6 +2414,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1835,6 +2445,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-ore-floatation-cell-2": {
@@ -1852,6 +2470,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1875,6 +2501,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-ore-leaching-plant": {
@@ -1892,6 +2526,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1916,6 +2558,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-ore-leaching-plant-3": {
@@ -1934,6 +2584,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -1971,6 +2629,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-ore-processing-machine-3": {
@@ -1990,6 +2656,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -2016,6 +2690,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-ore-refinery": {
@@ -2033,6 +2715,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -2056,6 +2746,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-ore-sorting-facility": {
@@ -2073,6 +2771,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -2097,6 +2803,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-ore-sorting-facility-3": {
@@ -2116,6 +2830,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -2142,6 +2864,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-ore-sorting-facility-5": {
@@ -2163,6 +2893,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -2200,6 +2938,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-pellet-press-3": {
@@ -2219,6 +2965,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -2242,6 +2996,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -2327,6 +3089,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-powder-mixer-3": {
@@ -2346,6 +3116,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -2372,6 +3150,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-powderizer": {
@@ -2389,6 +3175,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -2413,6 +3207,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-powderizer-3": {
@@ -2432,6 +3234,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -2458,6 +3268,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-salination-plant-2": {
@@ -2478,6 +3296,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-sea-pump": {
@@ -2495,6 +3321,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "drop_vector": [
@@ -2533,6 +3367,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-separator": {
@@ -2550,6 +3392,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -2573,6 +3423,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-separator-3": {
@@ -2593,6 +3451,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-separator-4": {
@@ -2610,6 +3476,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -2701,6 +3575,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-sintering-oven-4": {
@@ -2721,6 +3603,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -2745,6 +3635,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -2837,6 +3735,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-steam-cracker-2": {
@@ -2854,6 +3760,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -2877,6 +3791,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-steam-cracker-4": {
@@ -2894,6 +3816,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -2940,6 +3870,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-strand-casting-machine-3": {
@@ -2959,6 +3897,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -2985,6 +3931,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-swamp-farm": {
@@ -3003,6 +3957,15 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "angels-bio-yield",
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -3027,6 +3990,15 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "angels-bio-yield",
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-thermal-bore": {
@@ -3044,6 +4016,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -3068,6 +4048,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -3125,6 +4113,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "angels-washing-plant-2": {
@@ -3142,6 +4138,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -3196,6 +4200,14 @@
     "quality",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "assembling-machine-3": {
@@ -3219,6 +4231,14 @@
     "quality",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "beacon": {
@@ -3233,8 +4253,120 @@
     "pollution",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "distribution_effectivity": 1.5,
-   "supply_area_distance": 3
+   "effectivity_per_quality_level": 0.2,
+   "supply_area_distance": 3,
+   "beacon_counter": "total",
+   "profile": [
+    1.0,
+    0.7071,
+    0.5773,
+    0.5,
+    0.4472,
+    0.4082,
+    0.3779,
+    0.3535,
+    0.3333,
+    0.3162,
+    0.3015,
+    0.2886,
+    0.2773,
+    0.2672,
+    0.2581,
+    0.25,
+    0.2425,
+    0.2357,
+    0.2294,
+    0.2236,
+    0.2182,
+    0.2132,
+    0.2085,
+    0.2041,
+    0.2,
+    0.1961,
+    0.1924,
+    0.1889,
+    0.1856,
+    0.1825,
+    0.1796,
+    0.1767,
+    0.174,
+    0.1714,
+    0.169,
+    0.1666,
+    0.1643,
+    0.1622,
+    0.1601,
+    0.1581,
+    0.1561,
+    0.1543,
+    0.1524,
+    0.1507,
+    0.149,
+    0.1474,
+    0.1458,
+    0.1443,
+    0.1428,
+    0.1414,
+    0.14,
+    0.1386,
+    0.1373,
+    0.136,
+    0.1348,
+    0.1336,
+    0.1324,
+    0.1313,
+    0.1301,
+    0.129,
+    0.128,
+    0.127,
+    0.1259,
+    0.125,
+    0.124,
+    0.123,
+    0.1221,
+    0.1212,
+    0.1203,
+    0.1195,
+    0.1186,
+    0.1178,
+    0.117,
+    0.1162,
+    0.1154,
+    0.1147,
+    0.1139,
+    0.1132,
+    0.1125,
+    0.1118,
+    0.1111,
+    0.1104,
+    0.1097,
+    0.1091,
+    0.1084,
+    0.1078,
+    0.1072,
+    0.1066,
+    0.1059,
+    0.1054,
+    0.1048,
+    0.1042,
+    0.1036,
+    0.1031,
+    0.1025,
+    0.102,
+    0.1015,
+    0.101,
+    0.1005,
+    0.1
+   ]
   },
   "big-electric-pole": {
    "type": "electric-pole"
@@ -3262,6 +4394,14 @@
     "pollution",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "bob-air-pump-2": {
@@ -3279,6 +4419,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "enable_condition": true
@@ -3300,6 +4448,14 @@
     "pollution",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "bob-air-pump-4": {
@@ -3317,6 +4473,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "enable_condition": true
@@ -3356,6 +4520,14 @@
     "quality",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "drop_vector": [
     0,
     -1.85
@@ -3379,6 +4551,14 @@
     "pollution",
     "productivity",
     "quality",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "drop_vector": [
@@ -3406,6 +4586,14 @@
     "quality",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "drop_vector": [
     0,
     -1.85
@@ -3429,6 +4617,14 @@
     "pollution",
     "productivity",
     "quality",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "drop_vector": [
@@ -3510,6 +4706,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "bob-assembling-machine-5": {
@@ -3532,6 +4736,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "bob-assembling-machine-6": {
@@ -3551,6 +4763,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -3578,8 +4798,120 @@
     "pollution",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "distribution_effectivity": 1.5,
-   "supply_area_distance": 3
+   "effectivity_per_quality_level": 0.2,
+   "supply_area_distance": 3,
+   "beacon_counter": "total",
+   "profile": [
+    1.0,
+    0.7071,
+    0.5773,
+    0.5,
+    0.4472,
+    0.4082,
+    0.3779,
+    0.3535,
+    0.3333,
+    0.3162,
+    0.3015,
+    0.2886,
+    0.2773,
+    0.2672,
+    0.2581,
+    0.25,
+    0.2425,
+    0.2357,
+    0.2294,
+    0.2236,
+    0.2182,
+    0.2132,
+    0.2085,
+    0.2041,
+    0.2,
+    0.1961,
+    0.1924,
+    0.1889,
+    0.1856,
+    0.1825,
+    0.1796,
+    0.1767,
+    0.174,
+    0.1714,
+    0.169,
+    0.1666,
+    0.1643,
+    0.1622,
+    0.1601,
+    0.1581,
+    0.1561,
+    0.1543,
+    0.1524,
+    0.1507,
+    0.149,
+    0.1474,
+    0.1458,
+    0.1443,
+    0.1428,
+    0.1414,
+    0.14,
+    0.1386,
+    0.1373,
+    0.136,
+    0.1348,
+    0.1336,
+    0.1324,
+    0.1313,
+    0.1301,
+    0.129,
+    0.128,
+    0.127,
+    0.1259,
+    0.125,
+    0.124,
+    0.123,
+    0.1221,
+    0.1212,
+    0.1203,
+    0.1195,
+    0.1186,
+    0.1178,
+    0.117,
+    0.1162,
+    0.1154,
+    0.1147,
+    0.1139,
+    0.1132,
+    0.1125,
+    0.1118,
+    0.1111,
+    0.1104,
+    0.1097,
+    0.1091,
+    0.1084,
+    0.1078,
+    0.1072,
+    0.1066,
+    0.1059,
+    0.1054,
+    0.1048,
+    0.1042,
+    0.1036,
+    0.1031,
+    0.1025,
+    0.102,
+    0.1015,
+    0.101,
+    0.1005,
+    0.1
+   ]
   },
   "bob-beacon-3": {
    "type": "beacon",
@@ -3593,8 +4925,120 @@
     "pollution",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "distribution_effectivity": 1.5,
-   "supply_area_distance": 3
+   "effectivity_per_quality_level": 0.2,
+   "supply_area_distance": 3,
+   "beacon_counter": "total",
+   "profile": [
+    1.0,
+    0.7071,
+    0.5773,
+    0.5,
+    0.4472,
+    0.4082,
+    0.3779,
+    0.3535,
+    0.3333,
+    0.3162,
+    0.3015,
+    0.2886,
+    0.2773,
+    0.2672,
+    0.2581,
+    0.25,
+    0.2425,
+    0.2357,
+    0.2294,
+    0.2236,
+    0.2182,
+    0.2132,
+    0.2085,
+    0.2041,
+    0.2,
+    0.1961,
+    0.1924,
+    0.1889,
+    0.1856,
+    0.1825,
+    0.1796,
+    0.1767,
+    0.174,
+    0.1714,
+    0.169,
+    0.1666,
+    0.1643,
+    0.1622,
+    0.1601,
+    0.1581,
+    0.1561,
+    0.1543,
+    0.1524,
+    0.1507,
+    0.149,
+    0.1474,
+    0.1458,
+    0.1443,
+    0.1428,
+    0.1414,
+    0.14,
+    0.1386,
+    0.1373,
+    0.136,
+    0.1348,
+    0.1336,
+    0.1324,
+    0.1313,
+    0.1301,
+    0.129,
+    0.128,
+    0.127,
+    0.1259,
+    0.125,
+    0.124,
+    0.123,
+    0.1221,
+    0.1212,
+    0.1203,
+    0.1195,
+    0.1186,
+    0.1178,
+    0.117,
+    0.1162,
+    0.1154,
+    0.1147,
+    0.1139,
+    0.1132,
+    0.1125,
+    0.1118,
+    0.1111,
+    0.1104,
+    0.1097,
+    0.1091,
+    0.1084,
+    0.1078,
+    0.1072,
+    0.1066,
+    0.1059,
+    0.1054,
+    0.1048,
+    0.1042,
+    0.1036,
+    0.1031,
+    0.1025,
+    0.102,
+    0.1015,
+    0.101,
+    0.1005,
+    0.1
+   ]
   },
   "bob-big-electric-pole-2": {
    "type": "electric-pole"
@@ -3733,6 +5177,14 @@
     "quality",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "bob-centrifuge-3": {
@@ -3754,6 +5206,14 @@
     "pollution",
     "productivity",
     "quality",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "enable_condition": true
@@ -3807,6 +5267,14 @@
     "pollution",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "bob-distractor-mine": {
@@ -3828,6 +5296,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -3853,6 +5329,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "bob-electric-chemical-mixing-furnace-2": {
@@ -3875,6 +5359,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "bob-electric-furnace-2": {
@@ -3894,6 +5386,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "bob-electric-furnace-3": {
@@ -3910,6 +5410,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -3934,6 +5442,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "bob-electrolyser": {
@@ -3951,6 +5467,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -3975,6 +5499,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "bob-electronics-machine-2": {
@@ -3996,6 +5528,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "bob-electronics-machine-3": {
@@ -4014,6 +5554,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -4154,6 +5702,14 @@
    "allowed_effects": [
     "pollution"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "bob-gun-turret-2": {
@@ -4228,6 +5784,14 @@
     "pollution",
     "productivity",
     "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
    ]
   },
   "bob-lab-alien": {
@@ -4240,6 +5804,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ]
@@ -4409,6 +5981,14 @@
     "quality",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "drop_vector": [
     0,
     -1.85
@@ -4432,6 +6012,14 @@
     "pollution",
     "productivity",
     "quality",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "drop_vector": [
@@ -4459,6 +6047,14 @@
     "quality",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "drop_vector": [
     0,
     -1.85
@@ -4482,6 +6078,14 @@
     "pollution",
     "productivity",
     "quality",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "drop_vector": [
@@ -4638,6 +6242,14 @@
     "quality",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "drop_vector": [
     0,
     0
@@ -4663,6 +6275,14 @@
     "quality",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "drop_vector": [
     0,
     0
@@ -4686,6 +6306,14 @@
     "pollution",
     "productivity",
     "quality",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "drop_vector": [
@@ -5272,6 +6900,14 @@
     "quality",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "drop_vector": [
     0,
     0
@@ -5295,6 +6931,14 @@
     "pollution",
     "productivity",
     "quality",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "drop_vector": [
@@ -5322,6 +6966,14 @@
     "quality",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "drop_vector": [
     0,
     0
@@ -5345,6 +6997,14 @@
     "pollution",
     "productivity",
     "quality",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "drop_vector": [
@@ -5371,6 +7031,14 @@
     "pollution",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "bob-water-pump-2": {
@@ -5389,6 +7057,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "enable_condition": true
@@ -5411,6 +7087,14 @@
     "pollution",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "bob-water-pump-4": {
@@ -5429,6 +7113,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "enable_condition": true
@@ -5538,6 +7230,14 @@
     "quality",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "chemical-plant": {
@@ -5556,6 +7256,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ],
@@ -5610,6 +7318,14 @@
     "quality",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "electric-mining-drill": {
@@ -5629,6 +7345,14 @@
     "pollution",
     "productivity",
     "quality",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
     "speed"
    ],
    "drop_vector": [
@@ -5739,6 +7463,14 @@
     "pollution",
     "productivity",
     "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
    ]
   },
   "land-mine": {
@@ -5835,6 +7567,14 @@
     "productivity",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "enable_condition": true
   },
   "one-way-valve": {
@@ -5893,6 +7633,14 @@
     "quality",
     "speed"
    ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
+    "productivity",
+    "speed"
+   ],
    "drop_vector": [
     0,
     0
@@ -5938,6 +7686,14 @@
    "allowed_effects": [
     "consumption",
     "pollution",
+    "productivity",
+    "speed"
+   ],
+   "allowed_module_categories": [
+    "efficiency",
+    "god",
+    "pollution-clean",
+    "pollution-create",
     "productivity",
     "speed"
    ]
@@ -6254,6 +8010,13 @@
    "fluid_results": true,
    "infinite": true
   }
+ },
+ "character": {
+  "crafting_categories": [
+   "crafting",
+   "hand-crafting"
+  ],
+  "mining_speed": 0.5
  },
  "fuels": {
   "angels-cellulose-fiber": {
@@ -8984,7 +10747,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-algae-brown": {
    "effects": [
@@ -8996,7 +10760,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-algae-green": {
    "effects": [
@@ -9008,7 +10773,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-algae-red": {
    "effects": [
@@ -9020,7 +10786,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-alien-bacteria": {
    "effects": [
@@ -9032,7 +10799,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-bio-puffer-egg-shell": {
    "effects": [
@@ -9044,7 +10812,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-cellulose-fiber": {
    "effects": [
@@ -9056,7 +10825,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-desert-1": {
    "effects": [
@@ -9068,7 +10838,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-desert-1-seed": {
    "effects": [
@@ -9080,7 +10851,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-desert-2": {
    "effects": [
@@ -9092,7 +10864,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-desert-2-seed": {
    "effects": [
@@ -9104,7 +10877,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-desert-3": {
    "effects": [
@@ -9116,7 +10890,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-desert-3-seed": {
    "effects": [
@@ -9128,7 +10903,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-desert-3-seed-dormant": {
    "effects": [
@@ -9140,7 +10916,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-desert-4": {
    "effects": [
@@ -9152,7 +10929,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-desert-4-seed": {
    "effects": [
@@ -9164,7 +10942,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-desert-4-seed-dormant": {
    "effects": [
@@ -9176,7 +10955,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-desert-5": {
    "effects": [
@@ -9188,7 +10968,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-desert-5-seed": {
    "effects": [
@@ -9200,7 +10981,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-desert-5-seed-dormant": {
    "effects": [
@@ -9212,7 +10994,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-desert-garden": {
    "effects": [
@@ -9224,7 +11007,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-swamp-1": {
    "effects": [
@@ -9236,7 +11020,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-swamp-1-seed": {
    "effects": [
@@ -9248,7 +11033,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-swamp-2": {
    "effects": [
@@ -9260,7 +11046,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-swamp-2-seed": {
    "effects": [
@@ -9272,7 +11059,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-swamp-3": {
    "effects": [
@@ -9284,7 +11072,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-swamp-3-seed": {
    "effects": [
@@ -9296,7 +11085,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-swamp-3-seed-dormant": {
    "effects": [
@@ -9308,7 +11098,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-swamp-4": {
    "effects": [
@@ -9320,7 +11111,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-swamp-4-seed": {
    "effects": [
@@ -9332,7 +11124,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-swamp-4-seed-dormant": {
    "effects": [
@@ -9344,7 +11137,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-swamp-5": {
    "effects": [
@@ -9356,7 +11150,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-swamp-5-seed": {
    "effects": [
@@ -9368,7 +11163,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-swamp-5-seed-dormant": {
    "effects": [
@@ -9380,7 +11176,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-swamp-garden": {
    "effects": [
@@ -9392,7 +11189,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-temperate-1": {
    "effects": [
@@ -9404,7 +11202,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-temperate-1-seed": {
    "effects": [
@@ -9416,7 +11215,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-temperate-2": {
    "effects": [
@@ -9428,7 +11228,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-temperate-2-seed": {
    "effects": [
@@ -9440,7 +11241,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-temperate-3": {
    "effects": [
@@ -9452,7 +11254,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-temperate-3-seed": {
    "effects": [
@@ -9464,7 +11267,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-temperate-3-seed-dormant": {
    "effects": [
@@ -9476,7 +11280,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-temperate-4": {
    "effects": [
@@ -9488,7 +11293,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-temperate-4-seed": {
    "effects": [
@@ -9500,7 +11306,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-temperate-4-seed-dormant": {
    "effects": [
@@ -9512,7 +11319,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-temperate-5": {
    "effects": [
@@ -9524,7 +11332,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-temperate-5-seed": {
    "effects": [
@@ -9536,7 +11345,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-temperate-5-seed-dormant": {
    "effects": [
@@ -9548,7 +11358,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-angels-temperate-garden": {
    "effects": [
@@ -9560,7 +11371,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-void-wood": {
    "effects": [
@@ -9572,7 +11384,8 @@
    "categories": [
     "angels-bio-void"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "angels-bio-yield-module": {
    "effects": [
@@ -10366,6 +12179,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-acetone": {
@@ -10379,6 +12193,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-acid": {
@@ -10392,6 +12207,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-allylchlorid": {
@@ -10405,6 +12221,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-ammonia": {
@@ -10418,6 +12235,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-ammonium-chloride": {
@@ -10431,6 +12249,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-benzene": {
@@ -10444,6 +12263,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-butadiene": {
@@ -10457,6 +12277,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-butane": {
@@ -10470,6 +12291,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-carbon-dioxide": {
@@ -10483,6 +12305,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-carbon-monoxide": {
@@ -10496,6 +12319,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-chlor-methane": {
@@ -10509,6 +12333,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-chlorine": {
@@ -10522,6 +12347,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-compressed-air": {
@@ -10535,6 +12361,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-dimethylamine": {
@@ -10548,6 +12375,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-dimethylhydrazine": {
@@ -10561,6 +12389,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-dinitrogen-tetroxide": {
@@ -10574,6 +12403,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-epichlorohydrin": {
@@ -10587,6 +12417,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-ethane": {
@@ -10600,6 +12431,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-ethanol": {
@@ -10613,6 +12445,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-ethylene": {
@@ -10626,6 +12459,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-formaldehyde": {
@@ -10639,6 +12473,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-hydrazine": {
@@ -10652,6 +12487,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-hydrogen": {
@@ -10665,6 +12501,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-hydrogen-chloride": {
@@ -10678,6 +12515,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-hydrogen-fluoride": {
@@ -10691,6 +12529,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-hydrogen-sulfide": {
@@ -10704,6 +12543,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-melamine": {
@@ -10717,6 +12557,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-methane": {
@@ -10730,6 +12571,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-methanol": {
@@ -10743,6 +12585,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-methylamine": {
@@ -10756,6 +12599,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-monochloramine": {
@@ -10769,6 +12613,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-natural-1": {
@@ -10782,6 +12627,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-nitrogen": {
@@ -10795,6 +12641,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-nitrogen-dioxide": {
@@ -10808,6 +12655,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-nitrogen-monoxide": {
@@ -10821,6 +12669,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-oxygen": {
@@ -10834,6 +12683,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-propene": {
@@ -10847,6 +12697,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-raw-1": {
@@ -10860,6 +12711,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-residual": {
@@ -10873,6 +12725,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-silane": {
@@ -10886,6 +12739,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-sulfur-dioxide": {
@@ -10899,6 +12753,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-synthesis": {
@@ -10912,6 +12767,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-tungsten-hexafluoride": {
@@ -10925,6 +12781,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-gas-urea": {
@@ -10938,6 +12795,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-bisphenol-a": {
@@ -10951,6 +12809,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-chlorauric-acid": {
@@ -10964,6 +12823,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-condensates": {
@@ -10977,6 +12837,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-cupric-chloride-solution": {
@@ -10990,6 +12851,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-ethylbenzene": {
@@ -11003,6 +12865,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-ferric-chloride-solution": {
@@ -11016,6 +12879,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-fuel-oil": {
@@ -11029,6 +12893,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-glycerol": {
@@ -11042,6 +12907,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-hexachloroplatinic-acid": {
@@ -11055,6 +12921,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-hexafluorosilicic-acid": {
@@ -11068,6 +12935,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-hydrochloric-acid": {
@@ -11081,6 +12949,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-hydrofluoric-acid": {
@@ -11094,6 +12963,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-mineral-oil": {
@@ -11107,6 +12977,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-multi-phase-oil": {
@@ -11120,6 +12991,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-naphtha": {
@@ -11133,6 +13005,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-ngl": {
@@ -11146,6 +13019,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-nitric-acid": {
@@ -11159,6 +13033,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-perchloric-acid": {
@@ -11172,6 +13047,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-phenol": {
@@ -11185,6 +13061,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-polyethylene": {
@@ -11198,6 +13075,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-styrene": {
@@ -11211,6 +13089,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-titanium-tetrachloride": {
@@ -11224,6 +13103,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-toluene": {
@@ -11237,6 +13117,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-trichlorosilane": {
@@ -11250,6 +13131,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-angels-liquid-tungstic-acid": {
@@ -11263,6 +13145,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-crude-oil": {
@@ -11276,6 +13159,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-lubricant": {
@@ -11289,6 +13173,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-chemical-void-sulfuric-acid": {
@@ -11302,6 +13187,7 @@
     "angels-chemical-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-clarifier": {
@@ -25037,6 +26923,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-angels-crystal-slurry": {
@@ -25050,6 +26937,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-angels-liquid-aqueous-sodium-hydroxide": {
@@ -25063,6 +26951,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-angels-liquid-coolant": {
@@ -25076,6 +26965,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-angels-mineral-sludge": {
@@ -25089,6 +26979,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-angels-slag-slurry": {
@@ -25102,6 +26993,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-angels-thermal-water": {
@@ -25115,6 +27007,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-angels-water-concentrated-mud": {
@@ -25128,6 +27021,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-angels-water-green-waste": {
@@ -25141,6 +27035,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-angels-water-greenyellow-waste": {
@@ -25154,6 +27049,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-angels-water-heavy-mud": {
@@ -25167,6 +27063,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-angels-water-light-mud": {
@@ -25180,6 +27077,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-angels-water-mineralized": {
@@ -25193,6 +27091,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-angels-water-purified": {
@@ -25206,6 +27105,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-angels-water-red-waste": {
@@ -25219,6 +27119,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-angels-water-saline": {
@@ -25232,6 +27133,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-angels-water-thin-mud": {
@@ -25245,6 +27147,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-angels-water-viscous-mud": {
@@ -25258,6 +27161,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-angels-water-yellow-waste": {
@@ -25271,6 +27175,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-void-water": {
@@ -25284,6 +27189,7 @@
     "angels-water-void"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "angels-water-yellow-waste-barrel": {
@@ -38570,7 +40476,8 @@
    "categories": [
     "rocket-building"
    ],
-   "max_productivity": 3
+   "max_productivity": 3,
+   "hidden_from_player_crafting": true
   },
   "rocket-silo": {
    "effects": [
@@ -39159,6 +41066,7 @@
     "bob-void-fluid"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "void-bob-carbon-dioxide": {
@@ -39172,6 +41080,7 @@
     "bob-void-fluid"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "void-bob-chlorine": {
@@ -39185,6 +41094,7 @@
     "bob-void-fluid"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "void-bob-deuterium": {
@@ -39198,6 +41108,7 @@
     "bob-void-fluid"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "void-bob-hydrogen": {
@@ -39211,6 +41122,7 @@
     "bob-void-fluid"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "void-bob-hydrogen-chloride": {
@@ -39224,6 +41136,7 @@
     "bob-void-fluid"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "void-bob-hydrogen-sulfide": {
@@ -39237,6 +41150,7 @@
     "bob-void-fluid"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "void-bob-nitrogen": {
@@ -39250,6 +41164,7 @@
     "bob-void-fluid"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "void-bob-oxygen": {
@@ -39263,6 +41178,7 @@
     "bob-void-fluid"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "void-bob-sulfur-dioxide": {
@@ -39276,6 +41192,7 @@
     "bob-void-fluid"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "void-petroleum-gas": {
@@ -39289,6 +41206,7 @@
     "bob-void-fluid"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "void-steam": {
@@ -39302,6 +41220,7 @@
     "bob-void-fluid"
    ],
    "max_productivity": 3,
+   "hidden_from_player_crafting": true,
    "can_set_quality": false
   },
   "water-barrel": {

@@ -556,6 +556,25 @@ def module_effects(module):                                 # -> {effect: value}
     return _q.module_effects(module)
 
 
+from .facts.work import (Work, machine_work, beacon_strength,     # noqa: E402  (A2): what a
+                         beacon_share)
+#                                       machine works at with its modules and beacons
+
+
+def game_facts():                                           # -> dict (F2)
+    """The facts of the data set as read from the game (F2, F3), a copy: ``entities`` {name: its
+    energy use, module slots, allowed effects, crafting categories, speeds...}, ``recipes``
+    {name: allowed effects, categories, greatest productivity, whether hands may craft it},
+    ``resources`` {name: mining time, category, results, the fluid it takes}, ``fuels`` {item:
+    its value in J, category}, ``modules``, ``qualities``, ``fluids``, ``steam_per_s``,
+    ``character`` (what the player's hands craft and how fast they mine) and ``spoils``. A
+    recipe's ingredients and products are ``Catalog.load().recipe(NAME)``."""
+    # TEST: F2 tests/test_work.py the facts a script gets are a copy
+    import copy
+    from .facts import facts as _facts
+    return copy.deepcopy(_facts.load())
+
+
 # -- technologies (F2; the facts a script reads research costs from) --------------------------
 
 def tech_cost(name, level=None):                            # -> facts.research.Cost

@@ -80,6 +80,8 @@ if MODE == 'entities' then
         r.stack_size_bonus = g(p, 'inserter_stack_size_bonus') r.filter_count = g(p, 'filter_count')
         local pk = g(p, 'inserter_pickup_position') if pk then r.pickup = {pk.x or pk[1], pk.y or pk[2]} end end
       if p.type == 'beacon' then r.distribution_effectivity = g(p, 'distribution_effectivity')
+        r.effectivity_per_quality_level = g(p, 'distribution_effectivity_bonus_per_quality_level')
+        r.profile = g(p, 'profile') r.beacon_counter = g(p, 'beacon_counter')
         r.supply_area_distance = m(p, 'get_supply_area_distance') end
       if p.type == 'roboport' then r.logistic_radius = g(p, 'logistic_radius')
         r.construction_radius = g(p, 'construction_radius') end
@@ -179,11 +181,18 @@ if MODE == 'things' then
     table.sort(cl)
     recipes[name] = {effects = keys(g(p, 'allowed_effects')), max_productivity = g(p, 'maximum_productivity'),
       category = cl[1], categories = cl, hidden = p.hidden,
-      can_set_quality = g(p, 'can_set_quality'), quality = qx}
+      can_set_quality = g(p, 'can_set_quality'), quality = qx,
+      allowed_module_categories = g(p, 'allowed_module_categories') and keys(p.allowed_module_categories),
+      hidden_from_player_crafting = g(p, 'hidden_from_player_crafting')}
   end
   local wire_ids = {}
   for k, v in pairs(defines.wire_connector_id) do wire_ids[k] = v end
-  save('things', {resources = res, fuels = fuels, modules = mods, fluids = fluids, recipes = recipes,
+  -- what the player's own hands do: the recipes they craft, how fast they mine
+  local ch, character = prototypes.entity['character'], nil
+  if ch then
+    character = {crafting_categories = keys(g(ch, 'crafting_categories')), mining_speed = g(ch, 'mining_speed')}
+  end
+  save('things', {character = character, resources = res, fuels = fuels, modules = mods, fluids = fluids, recipes = recipes,
     qualities = quals, mods = script.active_mods, wire_ids = wire_ids})
   rcon.print('ok')
   return
@@ -196,7 +205,7 @@ if MODE == 'products' then
     for _, pr in pairs(p.products or {}) do
       rows[#rows + 1] = {name = pr.name, type = pr.type, amount = pr.amount, amount_min = pr.amount_min,
         amount_max = pr.amount_max, probability = pr.probability or ((pr.independent_probability or pr.shared_probability) and (pr.independent_probability or 1) * (pr.shared_probability and (pr.shared_probability.max - pr.shared_probability.min) or 1)) or nil,
-        extra_count_fraction = pr.extra_count_fraction}
+        extra_count_fraction = pr.extra_count_fraction, ignored_by_productivity = pr.ignored_by_productivity}
     end
     out[name] = rows
   end

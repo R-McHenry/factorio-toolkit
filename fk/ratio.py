@@ -6,9 +6,10 @@ params={"columns": ratio(...).machines["iron-gear-wheel"]})``); the toolkit itse
 a value (M11).
 
 The model is the hand calc's: every machine at full speed (A2), mining productivity the drills'
-only bonus (+10% a level). ``modules`` puts modules in every crafter that has slots, as the game
-applies them: productivity only on a recipe and a machine that take it (capped at the recipe's
-maximum), speed never below 20%. Each item has one recipe, chosen by:
+only bonus (+10% a level). ``modules`` puts modules in every crafter that has slots and ``beacons``
+puts beacons round them, as the game applies them (``fk.facts.work``): productivity modules only
+where the recipe and the machine take them, a machine's own productivity (a foundry's +50%) always,
+the whole capped at the recipe's maximum, speed never below 20%. Each item has one recipe, chosen by:
 
 1. ``recipes`` ({item: recipe}),
 2. the recipe named after the item,
@@ -29,6 +30,7 @@ from dataclasses import dataclass, field
 from .facts import catalog as _catalog
 from .facts import facts as _facts
 from .facts import quality as _quality
+from .facts import work as _work
 from .report import Finding, Misuse, Result
 
 __all__ = ["RatioRow", "Ratio", "ratio", "material_cost"]
@@ -108,39 +110,50 @@ def _modules(mods):
     return out
 
 
-def _apply_modules(machine, recipe, speed, mods, findings):
-    """(speed factor, productivity) of ``machine`` on ``recipe`` with ``mods`` in its slots."""
-    if not mods:
-        return 1.0, 0.0
-    row = _facts.entity(machine)
+def _beacons(spec):
+    """``beacons`` for one machine as written -> the beacons as ``fk.facts.work`` takes them:
+    ``(count, modules)`` or ``(count, modules, beacon)``, one module name filling every slot."""
+    if not spec:
+        return ()
+    try:
+        count, mods, *kind = spec
+        count, kind = int(count), (kind or ["beacon"])[0]
+    except (TypeError, ValueError):
+        raise Misuse(f"beacons are (count, modules) or (count, modules, beacon), got {spec!r}") \
+            from None
+    row = _facts.entity(_quality.base(kind))
+    if row.get("type") != "beacon":
+        raise Misuse(f"{kind}: not a beacon")
+    mods = _modules(mods)
+    for m in mods:
+        if not _work.takes_module(m, row):
+            raise Misuse(f"{m} goes in no {_quality.base(kind)}")
     slots = int(row.get("module_slots") or 0)
-    if not slots:
+    mods = mods * slots if len(mods) == 1 else mods[:slots]
+    return ((kind, tuple(mods)),) * max(0, count)
+
+
+def _apply_modules(machine, recipe, mods, beacons, findings):
+    """(speed factor, productivity) of ``machine`` on ``recipe`` with ``mods`` in its slots and
+    ``beacons`` reaching it."""
+    row = _facts.entity(_quality.base(machine))
+    if not row.get("crafting_speed"):
+        return 1.0, 0.0
+    slots = int(row.get("module_slots") or 0)
+    if (mods or beacons) and not slots:
         findings.append(Finding("no-slots", machine, f"{machine} has no module slots: planned "
                                 f"without modules for {recipe}", warning=True))
-        return 1.0, 0.0
-    allowed = set(row.get("allowed_effects") or ())
+        mods = beacons = ()
     rrow = _facts.load()["recipes"].get(recipe) or {}
-    rallowed = set(rrow.get("effects") or ())
     want = mods * slots if len(mods) == 1 else mods[:slots]
-    put, refused = [], []
-    for m in want:
-        if _quality.module_effects(m).get("productivity", 0) > 0 and not (
-                "productivity" in allowed and "productivity" in rallowed):
-            if _quality.base(m) not in refused:
-                refused.append(_quality.base(m))
-            continue
-        put.append(m)
+    refused = [_quality.base(m) for m in want if not _work.takes_module(m, row, rrow)]
     if refused:                                     # once for the machine, not once a slot
         findings.append(Finding("no-productivity", recipe, f"{recipe} in a {machine} takes "
-                                f"no productivity, so it gets no {', '.join(refused)}",
+                                f"no productivity, so it gets no {', '.join(dict.fromkeys(refused))}",
                                 warning=True))
-    effects = [_quality.module_effects(m) for m in put]
-    sp = max(0.2, 1 + sum(e.get("speed", 0.0) for e in effects))
-    prod = sum(e.get("productivity", 0.0) for e in effects)
-    cap = rrow.get("max_productivity")
-    if cap is not None and prod > float(cap):
-        prod = float(cap)
-    return sp, prod
+    plain = _quality.machine_speed(machine, row["crafting_speed"])
+    w = _work.machine_work(machine, recipe, modules=want, beacons=beacons)
+    return w.speed / plain, w.productivity
 
 
 def material_cost(basket, **options):
@@ -148,21 +161,23 @@ def material_cost(basket, **options):
     return _expand(dict(sorted(basket.items())), "", 0, **options)
 
 
-def ratio(item: str, rate: float, *, machines=None, modules=None, recipes=None, raw=(),
-          mining_productivity: int = 0, catalog=None) -> Ratio:
+def ratio(item: str, rate: float, *, machines=None, modules=None, beacons=None, recipes=None,
+          raw=(), mining_productivity: int = 0, catalog=None) -> Ratio:
     """The machines and raw inputs ``rate`` items per second of ``item`` takes.
 
     ``machines``: {recipe category or recipe: machine name}; ``modules``: {machine or recipe:
-    (module names)}, or one module name or a tuple for every crafter; ``recipes``: {item:
-    recipe} where an item has several; ``raw``: items to treat as raw inputs;
+    (module names)}, or one module name or a tuple for every crafter; ``beacons``: {machine or
+    recipe: (count, modules)}, or one such pair for every crafter with slots: how many beacons
+    reach each machine and what each holds, ``(8, "speed-module-3")``, a third entry naming the
+    beacon (``"beacon@rare"``); ``recipes``: {item: recipe} where an item has several; ``raw``: items to treat as raw inputs;
     ``mining_productivity``: the research level (+10% a level) of drills.
     """
     return _expand({item: rate}, item, rate, machines=machines, modules=modules,
-                   recipes=recipes, raw=raw, mining_productivity=mining_productivity, catalog=catalog)
+                   beacons=beacons, recipes=recipes, raw=raw, mining_productivity=mining_productivity, catalog=catalog)
 
 
-def _expand(targets, item, rate, *, machines=None, modules=None, recipes=None, raw=(),
-            mining_productivity=0, catalog=None):
+def _expand(targets, item, rate, *, machines=None, modules=None, beacons=None, recipes=None,
+            raw=(), mining_productivity=0, catalog=None):
     for amount in targets.values():
         if not 0 < amount < math.inf:
             raise Misuse(f"a rate is above 0, got {amount!r}")
@@ -171,6 +186,10 @@ def _expand(targets, item, rate, *, machines=None, modules=None, recipes=None, r
                      f"{mining_productivity}")
     cat = catalog or _catalog.Catalog.load()
     machines, recipes, raw = dict(machines or {}), dict(recipes or {}), set(raw)
+    for key, spec in (beacons.items() if isinstance(beacons, dict) else ((None, beacons),)):
+        if key is not None and not cat.has_recipe(key) and not cat.has_entity(key):
+            raise Misuse(f"beacons for {key}: no machine or recipe of that name")
+        _beacons(spec)
     findings: list = []
     all_recipes = list(cat.recipes())
     known = {"crude-oil", "water", "steam", *_facts.solid_resources()}
@@ -252,11 +271,15 @@ def _expand(targets, item, rate, *, machines=None, modules=None, recipes=None, r
                 machine = fix
         spd = _quality.machine_speed(machine, cat.entity(machine).get("crafting_speed"))
         needs, makes = cat.recipe_rates(recipe, spd)
-        mods = modules.get(recipe) or modules.get(machine) if isinstance(modules, dict) \
-            else modules
-        sp, prod = _apply_modules(machine, recipe, spd, _modules(mods), findings)
+        mods, near = (x.get(recipe) or x.get(machine) if isinstance(x, dict) else x
+                      for x in (modules, beacons))
+        if near and not isinstance(beacons, dict) \
+                and not _facts.entity(_quality.base(machine)).get("module_slots"):
+            near = None                             # beacons for every machine that has slots
+        sp, prod = _apply_modules(machine, recipe, _modules(mods), _beacons(near), findings)
+        more = cat.bonus_rates(recipe, spd)
         needs = {k: v * sp for k, v in needs.items()}
-        makes = {k: v * sp * (1 + prod) for k, v in makes.items()}
+        makes = {k: sp * (v + prod * more.get(k, 0.0)) for k, v in makes.items()}
         needs, makes = _net(needs, makes)
         fuel = fuel_w[machine] / fuel_j[FUEL] if machine in fuel_w else 0.0
         return _Step(recipe, machine, makes, needs, fuel)

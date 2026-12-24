@@ -49,8 +49,10 @@ class Technology:
     """One technology as the game gives it."""
     name: str
     prerequisites: tuple = ()
-    effects: dict = field(default_factory=dict)     # the hand and belt-stack bonuses (F2)
+    effects: dict = field(default_factory=dict)     # every bonus it gives, by kind (F2)
     unlocks: tuple = ()                             # recipes it enables
+    qualities: tuple = ()                           # qualities it unlocks
+    recipe_productivity: dict = field(default_factory=dict)     # {recipe: productivity a level adds}
     unit: dict | None = None                        # count, count_formula, time, ingredients
     trigger: dict | None = None
     level: int = 1
@@ -71,9 +73,10 @@ def technologies() -> dict:
     out = {}
     for n, r in _doc()["technologies"].items():
         out[n] = Technology(n, tuple(r.get("prerequisites") or ()), dict(r.get("effects") or {}),
-                            tuple(r.get("unlocks") or ()), r.get("unit"), r.get("trigger"),
-                            r.get("level", 1), r.get("max_level", r.get("level", 1)),
-                            bool(r.get("upgrade")))
+                            tuple(r.get("unlocks") or ()), tuple(r.get("qualities") or ()),
+                            dict(r.get("recipe_productivity") or {}), r.get("unit"),
+                            r.get("trigger"), r.get("level", 1),
+                            r.get("max_level", r.get("level", 1)), bool(r.get("upgrade")))
     return out
 
 
