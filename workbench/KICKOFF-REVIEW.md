@@ -32,14 +32,35 @@ ship work, and polishing modules is what followed. And the first correction stil
 
 Planning before playing, cards with gives and needs, stand-ins with a size, one map and one set of conventions, fair play, modules with ports, short plans.
 
-## What the new version does (`KICKOFF-2.md`)
+## What rewording it piece by piece did
 
-- **A connected sketch of the whole game comes first,** end first: ship, research bill, late factory, then the stages down to the kit. It takes minutes, and is
-  redone whenever something is learned.
-- **That is the only gate.** With the sketch in place, any factory at any stage may be designed, in any order, with free items.
-- **The report is the table of all stages,** so a lopsided plan shows at a glance.
-- **A stage that sticks is left** after three tries, with a stand-in of a stated size.
-- **The ship starts from the best the game has,** and the research and the late factory are sized from it.
-- **Modules are polished once they have proved themselves,** not before.
+There were at least six versions in a little over two hours, each a patch on the last remark. That did real harm once:
 
-An earlier draft let no stage get more than one level ahead of the least finished one. That was dropped: it would have held factories back for no good reason.
+- **The first draft had the sketch.** Its opening steps told the run to put down every layer between the two ends as a card with rough numbers, and called
+  that the first whole plan. Those steps were taken out together, because a kickoff should not say how to start, and the sketch went with them.
+- The note on finished modules was added on its own, without a word on when it applies, and polishing began.
+- A balance rule with levels was invented to repair the drift, and had to come out again.
+
+## Everything it has to carry, taken together
+
+| what | in the goal |
+|---|---|
+| Planned nearly all the way; the real run comes at the end; no pressure, ten hours is fine | 1, 5 |
+| Both ends: from the opening, and backward from winning | 2 |
+| A much larger ship, late technology, railguns | 2 |
+| All the research that ship needs, and factories sized to deliver in a reasonable time, which the run chooses | 2 |
+| A sense of what lies between; the ends connected; the only gate | 3 |
+| Free to design a factory of any stage, with free items | 4 |
+| Finished modules as the pieces of the final plan | 4 |
+| Each thing resting on what comes before it | 5 |
+| No list of first steps, no waiting for approval | left out on purpose |
+| The other three runs, fair play, setup, how to report | `REFERENCE.md` |
+| Port mating | nowhere, on purpose |
+
+The goal is five sentences (`GOAL.md`). Everything else is reference and says so.
+
+**Why so short.** The agent can be expected to work out the details for itself, as its outline of the middle showed. What it cannot recover is the
+direction, once that is buried. Every added instruction competes with it: the first kickoff had about 2,000 words, and the run followed the parts that
+were most detailed. So the goal holds only what must not be lost, and a detail goes into the reference or is left to the agent.
+
+**When the goal changes again:** go back to the table above, add the new point to it, and write the goal afresh from the whole table.
