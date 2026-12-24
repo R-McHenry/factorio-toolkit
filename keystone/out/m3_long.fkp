@@ -157,7 +157,6 @@ e lines/151 transport-belt 191,11 S
 e lines/152 splitter 190,12 S
 e lines/153 transport-belt 190,13 S
 e lines/154 underground-belt 191,13 S ug=in
-e lines/155 underground-belt 191,17 S ug=out
 e lines/156 transport-belt 164,-18 W
 e lines/157 transport-belt 163,-18 W
 e lines/158 transport-belt 162,-18 W

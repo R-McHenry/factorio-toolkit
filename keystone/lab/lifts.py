@@ -3,7 +3,7 @@ import os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from base import *
 from collections import Counter
-tot, G = Counter(), os.path.join(ROOT, ".game", "planets"); 
+tot, G = Counter(), os.path.join(ROOT, ".game", os.environ.get("BENCH", "planets"))      # BENCH=run: any bench whose game runs
 for f in sys.argv[1:]:
     c = Counter()
     for l in bill_of(read_layout(f)).lines: c[l.item] += l.count

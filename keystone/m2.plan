@@ -26,7 +26,10 @@ p: paste out/m2_ports.fkp @0,0 ghosts
   at +4m
   when have copper-plate >= 260
   carry copper-plate 250 in @150,178 --name passive-provider-chest
-  when made gun-turret >= 128 and made firearm-magazine >= 1150 and research physical-projectile-damage-2
+  at +4m
+  when have copper-plate >= 260
+  carry copper-plate 250 in @150,178 --name passive-provider-chest
+  when made gun-turret >= 140 and made firearm-magazine >= 1150 and research physical-projectile-damage-2
   save m2w
   game --file spider.lua requests gun-turret=56 firearm-magazine=800 construction-robot=24
   at +3m
@@ -52,6 +55,8 @@ p: paste out/m2_ports.fkp @0,0 ghosts
   at +90s
   game --file lua/foelist.lua 200,-300,560,20
   game --file spider.lua state
+  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
   game --file spider.lua go 400,40 420,40 476,21
   at +5s
   when arrived kit-spider
@@ -80,6 +85,8 @@ p: paste out/m2_ports.fkp @0,0 ghosts
   at +90s
   game --file lua/foelist.lua 200,-300,560,20
   game --file spider.lua state
+  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
   game --file spider.lua go 440,-30 440,-100 492,-133
   at +5s
   when arrived kit-spider
@@ -108,6 +115,8 @@ p: paste out/m2_ports.fkp @0,0 ghosts
   at +90s
   game --file lua/foelist.lua 200,-300,560,20
   game --file spider.lua state
+  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
   game --file spider.lua go 480,-170 471,-198
   at +5s
   when arrived kit-spider
@@ -136,6 +145,8 @@ p: paste out/m2_ports.fkp @0,0 ghosts
   at +90s
   game --file lua/foelist.lua 200,-300,560,20
   game --file spider.lua state
+  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
   game --file spider.lua go 467,-190 440,-170 409,-181
   at +5s
   when arrived kit-spider
@@ -164,6 +175,8 @@ p: paste out/m2_ports.fkp @0,0 ghosts
   at +90s
   game --file lua/foelist.lua 200,-300,560,20
   game --file spider.lua state
+  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
   game --file spider.lua go 374,-93
   at +5s
   when arrived kit-spider
@@ -184,6 +197,8 @@ p: paste out/m2_ports.fkp @0,0 ghosts
   at +90s
   game --file lua/foelist.lua 200,-300,560,20
   game --file spider.lua state
+  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
   game --file spider.lua go 300,-100 246,-135
   at +5s
   when arrived kit-spider
@@ -212,13 +227,17 @@ p: paste out/m2_ports.fkp @0,0 ghosts
   at +90s
   game --file lua/foelist.lua 200,-300,560,20
   game --file spider.lua state
+  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
   game --file spider.lua requests gun-turret=16 firearm-magazine=200 construction-robot=24      # the rest is for the far copper's guard
   game --file spider.lua go 300,0 140,150
   save m2
 ]
-[ when built w and research gun-turret      # the standing guards take the works' first 72 turrets
+[ when built w and research gun-turret      # the standing guards take the works' first 84 turrets
   h0: paste out/guns12.fkp @312,-60 ghosts force
   game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=8
+  h1: paste out/guns12.fkp @266,-73 ghosts force
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=8
   e0: paste out/guns6.fkp @90,-44 ghosts force
   game --file lua/arm.lua 89,-45,95,-41 firearm-magazine=5
   e1: paste out/guns6.fkp @170,-62 ghosts force
@@ -255,7 +274,7 @@ p: paste out/m2_ports.fkp @0,0 ghosts
   paste out/copper_tap.fkp @0,0 ghosts        # plates for the turrets off R1's copper belt, idle now that its robots are made
   paste out/silotaps.fkp @0,0 ghosts          # brick and steel for the silo gather in the robots' stock from here on (make_siloworks.py)
 ]
-[ when made gun-turret >= 128             # copper for the far copper's own 72 turrets, made while the raid is on
+[ when made gun-turret >= 140             # copper for the far copper's own 72 turrets, made while the raid is on
   at +4m
   when have copper-plate >= 260
   carry copper-plate 250 in @150,178 --name passive-provider-chest
@@ -271,4 +290,5 @@ p: paste out/m2_ports.fkp @0,0 ghosts
 ]
 on more when research weapon-shooting-speed-1 do research physical-projectile-damage-2 mining-productivity-1
 on keep repeat 1m when alert no-research do research concrete flammables mining-productivity-1 low-density-structure processing-unit rocket-fuel rocket-silo
+on then repeat 1m when alert no-research and research rocket-silo do research uranium-mining research-speed-3 modules speed-module productivity-module research-speed-4 mining-productivity-2
 end +150m

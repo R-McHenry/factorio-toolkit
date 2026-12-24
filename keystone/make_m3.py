@@ -57,3 +57,6 @@ if __name__ == "__main__":
     district("m3", box=(140, -190, 600, 96), stands=stands, research=K, keep=keep | {c for x, y in stop for c in rect(x - 2, y - 2, x + 1, y + 1)} - {c for x, y in stop for c in rect(x - 2, y - 2, x + 1, y + 1)}, parts={"m3_mine": ["m1", "m2", "m3", "m4", "k"], "m3_ports": ["ports"], "m3_smelt": []})
     district("m3_trunks", box=(140, -190, 600, 96), stands=stands, research=K, parts={"m3_long": []})
     print("belts end at", belt_ends("m3_mine", "m3_smelt", "m3_long"))
+    # the last belt of the far coal's line stands where M1's near coal still comes down: a piece of its own, swapped in once the rest of the line stands (12 furnaces of M1 stood cold for half an hour before)
+    p = os.path.join(OUT, "m3_long.fkp"); L = open(p).read().split("\n"); hop = [l for l in L if " underground-belt 191,17 S ug=out" in l]; assert len(hop) == 1, hop
+    open(p, "w").write("\n".join(l for l in L if l not in hop)); open(os.path.join(OUT, "m3_hop.fkp"), "w").write("fkp 3 m3_hop\ne hop underground-belt 191,17 S ug=out\n")

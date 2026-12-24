@@ -22,6 +22,8 @@ from m3
   at +90s
   game --file lua/foelist.lua 200,-300,560,20
   game --file spider.lua state
+  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
   game --file spider.lua go 400,40 420,40 476,21
   at +5s
   when arrived kit-spider
@@ -50,6 +52,8 @@ from m3
   at +90s
   game --file lua/foelist.lua 200,-300,560,20
   game --file spider.lua state
+  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
   game --file spider.lua go 440,-30 440,-100 492,-133
   at +5s
   when arrived kit-spider
@@ -78,6 +82,8 @@ from m3
   at +90s
   game --file lua/foelist.lua 200,-300,560,20
   game --file spider.lua state
+  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
   game --file spider.lua go 480,-170 471,-198
   at +5s
   when arrived kit-spider
@@ -106,6 +112,8 @@ from m3
   at +90s
   game --file lua/foelist.lua 200,-300,560,20
   game --file spider.lua state
+  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
   game --file spider.lua go 467,-190 440,-170 409,-181
   at +5s
   when arrived kit-spider
@@ -134,6 +142,8 @@ from m3
   at +90s
   game --file lua/foelist.lua 200,-300,560,20
   game --file spider.lua state
+  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
   game --file spider.lua go 374,-93
   at +5s
   when arrived kit-spider
@@ -154,6 +164,8 @@ from m3
   at +90s
   game --file lua/foelist.lua 200,-300,560,20
   game --file spider.lua state
+  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
   game --file spider.lua go 300,-100 246,-135
   at +5s
   when arrived kit-spider
@@ -182,6 +194,8 @@ from m3
   at +90s
   game --file lua/foelist.lua 200,-300,560,20
   game --file spider.lua state
+  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
   save raid
 ]
 end +40m

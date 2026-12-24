@@ -1,0 +1,38 @@
+fkp 3 m5a_way
+e w0 pipe 296,150
+e w1 pipe 296,151
+e w2 pipe-to-ground 297,151 W
+e w3 pipe-to-ground 307,151 E
+e w4 pipe-to-ground 308,151 W
+e w5 pipe-to-ground 318,151 E
+e w6 pipe-to-ground 319,151 W
+e w7 pipe-to-ground 329,151 E
+e w8 pipe-to-ground 330,151 W
+e w9 pipe-to-ground 340,151 E
+e w10 pipe-to-ground 341,151 W
+e w11 pipe-to-ground 351,151 E
+e w12 pipe-to-ground 352,151 W
+e w13 pipe-to-ground 362,151 E
+e w14 pipe-to-ground 363,151 W
+e w15 pipe-to-ground 373,151 E
+e w16 pipe-to-ground 374,151 W
+e w17 pipe-to-ground 384,151 E
+e w18 pipe-to-ground 385,151 W
+e w19 pipe-to-ground 395,151 E
+e w20 pipe-to-ground 396,151 W
+e w21 pipe-to-ground 399,151 E
+e w22 pipe 400,151
+e w23 pipe-to-ground 400,150 S
+e w24 pipe-to-ground 400,140 N
+e w25 pipe-to-ground 400,139 S
+e w26 pipe-to-ground 400,129 N
+e w27 pipe-to-ground 400,128 S
+e w28 pipe-to-ground 400,118 N
+e w29 pipe-to-ground 400,117 S
+e w30 pipe-to-ground 400,107 N
+e w31 pipe-to-ground 400,106 S
+e w32 pipe-to-ground 400,100 N
+e w33 pipe 400,99
+e w34 pipe-to-ground 401,99 W
+e w35 pipe-to-ground 404,99 E
+e w36 pipe 405,99

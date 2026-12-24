@@ -1,0 +1,13 @@
+fkp 3 m5a_frame
+e p0 big-electric-pole 399,168
+e p1 big-electric-pole 404,140
+e p2 big-electric-pole 408,112
+e p3 big-electric-pole 416,84
+e port roboport 404,124
+e q medium-electric-pole 407,115
+e r medium-electric-pole 407,122
+w 0 copper p0 p1
+w 0 copper p1 p2
+w 0 copper p2 p3
+w 0 copper p2 q
+w 0 copper q r

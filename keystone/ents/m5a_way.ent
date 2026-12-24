@@ -1,0 +1,38 @@
+# written by a make script
+pipe 296,150
+pipe 296,151
+pipe-to-ground 297,151 W
+pipe-to-ground 307,151 E
+pipe-to-ground 308,151 W
+pipe-to-ground 318,151 E
+pipe-to-ground 319,151 W
+pipe-to-ground 329,151 E
+pipe-to-ground 330,151 W
+pipe-to-ground 340,151 E
+pipe-to-ground 341,151 W
+pipe-to-ground 351,151 E
+pipe-to-ground 352,151 W
+pipe-to-ground 362,151 E
+pipe-to-ground 363,151 W
+pipe-to-ground 373,151 E
+pipe-to-ground 374,151 W
+pipe-to-ground 384,151 E
+pipe-to-ground 385,151 W
+pipe-to-ground 395,151 E
+pipe-to-ground 396,151 W
+pipe-to-ground 399,151 E
+pipe 400,151
+pipe-to-ground 400,150 S
+pipe-to-ground 400,140 N
+pipe-to-ground 400,139 S
+pipe-to-ground 400,129 N
+pipe-to-ground 400,128 S
+pipe-to-ground 400,118 N
+pipe-to-ground 400,117 S
+pipe-to-ground 400,107 N
+pipe-to-ground 400,106 S
+pipe-to-ground 400,100 N
+pipe 400,99
+pipe-to-ground 401,99 W
+pipe-to-ground 404,99 E
+pipe 405,99
