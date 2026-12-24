@@ -1,133 +1,105 @@
 # M2's raid, rehearsed alone on the save m3 (its nests stand). Written by make_raid.py.
 from m3
-[ game --file lua/trunk.lua gun-turret=40 firearm-magazine=600 repair-pack=30
-  game --file spider.lua go 300,0 420,30 476,22
-  game --file spider.lua go 476,22
+[ game --file lua/trunk.lua gun-turret=44 firearm-magazine=800 repair-pack=30 construction-robot=14
+  game --file spider.lua go 300,0 420,40 476,21
+  game --file spider.lua go 476,21
   at +5s
   when arrived kit-spider
-  g0: paste out/guns12.fkp @483,12 ghosts force
-  game --file lua/arm.lua 482,11,490,17 firearm-magazine=10
+  g0: paste out/guns12.fkp @483,4 ghosts force
+  game --file lua/arm.lua 482,3,490,9 firearm-magazine=15
   when built g0
   at +60s
-  game --file spider.lua go 476,2
-  g1: paste out/guns12.fkp @483,-8 ghosts force
-  game --file lua/arm.lua 482,-9,490,-3 firearm-magazine=10
+  game --file spider.lua go 476,-9
+  g1: paste out/guns12.fkp @483,-26 ghosts force
+  game --file lua/arm.lua 482,-27,490,-21 firearm-magazine=15
   when built g1
   at +60s
-  decon 482,11,489,16
-  at +40s
-  game --file spider.lua go 476,-14
-  g2: paste out/guns12.fkp @483,-24 ghosts force
-  game --file lua/arm.lua 482,-25,490,-19 firearm-magazine=10
+  decon 482,3,489,8
+  at +90s
+  game --file spider.lua go 476,-23
+  g2: paste out/guns12.fkp @483,-40 ghosts force
+  game --file lua/arm.lua 482,-41,490,-35 firearm-magazine=15
   when built g2
   at +60s
-  decon 482,-9,489,-4
-  at +40s
-  game --file spider.lua go 476,-30
-  g3: paste out/guns12.fkp @483,-40 ghosts force
-  game --file lua/arm.lua 482,-41,490,-35 firearm-magazine=10
+  decon 482,-27,489,-22
+  at +90s
+  decon 482,-41,489,-36
+  at +90s
+  game --file lua/foelist.lua 400,-300,560,0
+  game --file spider.lua state
+  game --file spider.lua go 440,-30 440,-100 492,-133
+  at +5s
+  when arrived kit-spider
+  g3: paste out/guns12.fkp @499,-150 ghosts force
+  game --file lua/arm.lua 498,-151,506,-145 firearm-magazine=15
   when built g3
   at +60s
-  decon 482,-25,489,-20
-  at +40s
-  decon 482,-41,489,-36
-  at +45s
-  game --file lua/foelist.lua 400,-300,560,0
-  game --file spider.lua state
-  game --file spider.lua go 440,-30 440,-110 492,-124
-  at +5s
-  when arrived kit-spider
-  g4: paste out/guns12.fkp @499,-134 ghosts force
-  game --file lua/arm.lua 498,-135,506,-129 firearm-magazine=10
+  game --file spider.lua go 492,-159
+  g4: paste out/guns12.fkp @499,-176 ghosts force
+  game --file lua/arm.lua 498,-177,506,-171 firearm-magazine=15
   when built g4
   at +60s
-  game --file spider.lua go 492,-144
-  g5: paste out/guns12.fkp @499,-154 ghosts force
-  game --file lua/arm.lua 498,-155,506,-149 firearm-magazine=10
+  decon 498,-151,505,-146
+  at +90s
+  game --file spider.lua go 490,-174
+  g5: paste out/guns12.fkp @497,-191 ghosts force
+  game --file lua/arm.lua 496,-192,504,-186 firearm-magazine=15
   when built g5
   at +60s
-  decon 498,-135,505,-130
-  at +40s
-  game --file spider.lua go 492,-160
-  g6: paste out/guns12.fkp @499,-170 ghosts force
-  game --file lua/arm.lua 498,-171,506,-165 firearm-magazine=10
+  decon 498,-177,505,-172
+  at +90s
+  decon 496,-192,503,-187
+  at +90s
+  game --file lua/foelist.lua 400,-300,560,0
+  game --file spider.lua state
+  game --file spider.lua go 480,-170 471,-198
+  at +5s
+  when arrived kit-spider
+  g6: paste out/guns12.fkp @478,-215 ghosts force
+  game --file lua/arm.lua 477,-216,485,-210 firearm-magazine=15
   when built g6
   at +60s
-  decon 498,-155,505,-150
-  at +40s
-  game --file spider.lua go 492,-176
-  g7: paste out/guns12.fkp @499,-186 ghosts force
-  game --file lua/arm.lua 498,-187,506,-181 firearm-magazine=10
+  game --file spider.lua go 467,-226
+  g7: paste out/guns12.fkp @474,-243 ghosts force
+  game --file lua/arm.lua 473,-244,481,-238 firearm-magazine=15
   when built g7
   at +60s
-  decon 498,-171,505,-166
-  at +40s
-  game --file spider.lua go 490,-189
-  g8: paste out/guns12.fkp @497,-199 ghosts force
-  game --file lua/arm.lua 496,-200,504,-194 firearm-magazine=10
+  decon 477,-216,484,-211
+  at +90s
+  game --file spider.lua go 463,-239
+  g8: paste out/guns12.fkp @470,-256 ghosts force
+  game --file lua/arm.lua 469,-257,477,-251 firearm-magazine=15
   when built g8
   at +60s
-  decon 498,-187,505,-182
-  at +40s
-  decon 496,-200,503,-195
-  at +45s
+  decon 473,-244,480,-239
+  at +90s
+  decon 469,-257,476,-252
+  at +90s
   game --file lua/foelist.lua 400,-300,560,0
   game --file spider.lua state
-  game --file spider.lua go 480,-176 471,-205
+  game --file spider.lua go 467,-190 440,-170 409,-181
   at +5s
   when arrived kit-spider
-  g9: paste out/guns12.fkp @478,-215 ghosts force
-  game --file lua/arm.lua 477,-216,485,-210 firearm-magazine=10
+  g9: paste out/guns12.fkp @416,-198 ghosts force
+  game --file lua/arm.lua 415,-199,423,-193 firearm-magazine=15
   when built g9
   at +60s
-  game --file spider.lua go 469,-223
-  g10: paste out/guns12.fkp @476,-233 ghosts force
-  game --file lua/arm.lua 475,-234,483,-228 firearm-magazine=10
+  game --file spider.lua go 404,-201
+  g10: paste out/guns12.fkp @411,-218 ghosts force
+  game --file lua/arm.lua 410,-219,418,-213 firearm-magazine=15
   when built g10
   at +60s
-  decon 477,-216,484,-211
-  at +40s
-  game --file spider.lua go 467,-238
-  g11: paste out/guns12.fkp @474,-248 ghosts force
-  game --file lua/arm.lua 473,-249,481,-243 firearm-magazine=10
+  decon 415,-199,422,-194
+  at +90s
+  game --file spider.lua go 401,-215
+  g11: paste out/guns12.fkp @408,-232 ghosts force
+  game --file lua/arm.lua 407,-233,415,-227 firearm-magazine=15
   when built g11
   at +60s
-  decon 475,-234,482,-229
-  at +40s
-  decon 473,-249,480,-244
-  at +45s
-  game --file lua/foelist.lua 400,-300,560,0
-  game --file spider.lua state
-  game --file spider.lua go 467,-200 440,-180 411,-196
-  at +5s
-  when arrived kit-spider
-  g12: paste out/guns12.fkp @418,-206 ghosts force
-  game --file lua/arm.lua 417,-207,425,-201 firearm-magazine=10
-  when built g12
-  at +60s
-  game --file spider.lua go 403,-209
-  g13: paste out/guns12.fkp @410,-219 ghosts force
-  game --file lua/arm.lua 409,-220,417,-214 firearm-magazine=10
-  when built g13
-  at +60s
-  decon 417,-207,424,-202
-  at +40s
-  game --file spider.lua go 399,-222
-  g14: paste out/guns12.fkp @406,-232 ghosts force
-  game --file lua/arm.lua 405,-233,413,-227 firearm-magazine=10
-  when built g14
-  at +60s
-  decon 409,-220,416,-215
-  at +40s
-  game --file spider.lua go 402,-233
-  g15: paste out/guns12.fkp @409,-243 ghosts force
-  game --file lua/arm.lua 408,-244,416,-238 firearm-magazine=10
-  when built g15
-  at +60s
-  decon 405,-233,412,-228
-  at +40s
-  decon 408,-244,415,-239
-  at +45s
+  decon 410,-219,417,-214
+  at +90s
+  decon 407,-233,414,-228
+  at +90s
   game --file lua/foelist.lua 400,-300,560,0
   game --file spider.lua state
   save raid

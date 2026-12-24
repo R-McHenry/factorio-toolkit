@@ -17,3 +17,9 @@ Where the toolkit got in the way: the command, what it said, what I expected, wh
 - `fk help` and the library have no fusion machines; `fusion-reactor`'s boxes have four connections each, and `@m.fluid1` asks for an edge. `@cells box` works.
 
 - `fk sim table --items` counts nauvis alone: a platform's factory reads 0 a minute while it works (`lua/made_on.lua` asks the platform). Expected: every surface, or a word for which.
+
+- `place_poles(standing=...)` with big poles of my own as standing ones and the base's poles too: the compile is "clean", and the two groups were never joined (M3's mines had no power). Expected: `not-one-network`, as M4's compile said.
+  What I do: a `wire` line in the plan.
+- `poles()` from Spine's `trail.py` can put the last pole on the one before it (the end of a line within a cell of a port's pole). What I do: drop the second.
+- `fk game` refuses Lua that registers an event, so what kills a piece on a bench cannot be logged as it happens. What works: a look every 20 seconds.
+- `when built` never comes for a paste whose item nothing can make, and only `fk alerts` says which.

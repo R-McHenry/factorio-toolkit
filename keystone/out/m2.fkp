@@ -20,9 +20,9 @@ cover power
 cover stands
 e w/c/m/m passive-provider-chest 150,178
 e w/g/m/m assembling-machine-2 145,175 recipe=iron-gear-wheel
-e w/o/m inserter 152,182 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e w/o/m inserter 152,182 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":850,"first_signal":{"name":"firearm-magazine","type":"item"}}'
 e w/o/mc passive-provider-chest 153,182
-e w/o/t inserter 152,175 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":45,"first_signal":{"name":"gun-turret","type":"item"}}'
+e w/o/t inserter 152,175 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":48,"first_signal":{"name":"gun-turret","type":"item"}}'
 e w/o/tc passive-provider-chest 153,175
 e w/r/m/m assembling-machine-2 150,182 recipe=firearm-magazine
 e w/t/m/m assembling-machine-2 150,175 recipe=gun-turret

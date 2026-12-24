@@ -39,3 +39,12 @@
 - A splitter's anchor cell moves with its direction (N: x-1 and x; E: y-1 and y; S: x and x+1; W: y and y+1). Two of Ram's stood one cell off, and every gun was empty.
 - `fk paste ... ghosts` refuses a whole layout if one chunk under it is not generated; the play goes on and only the record and `fk paste` say so. `force` generates the ground. The first M1 trial
   spent an hour of game time with 4 of 6 pastes missing. The record marks a refused paste as built at once.
+- A ship that vanishes with its guns standing has lost its hub. Look every twenty seconds, not every two minutes, and at the hub's health first.
+- What a cargo bay holds goes when the bay goes, and bays that hang on it go too. "Thousands of rounds left in the hold" can mean no hold.
+- A railgun kills what of ours stands in its line. A drawing that puts anything before one shoots itself.
+- Two spares that found no room (splitters, undergrounds) cost a ship: the bench's own line said `ONLY` and I had not read it. A hold is a budget.
+- One ship flown once says nothing. The same drawing was lost at 36 % and at 93 % of the leg. Three of each, and the hard stretch alone (`lab/duel.sh`), is 40 seconds.
+- **Ask what the tree demands before sizing a stage.** Purple and yellow science had a stage before the planets; nothing before Vulcanus and Fulgora asks for them, and foundries make them for about half the ore. Both holes in the plan closed.
+- A whole base put down for free found in a quarter of an hour what no module could: with the far copper running, the nests beside it take the base apart.
+- A spider that stands among its own turrets cannot lift its legs and stays there, "moving" at speed 0. It stands beside a stand, not on it.
+- The robots' stock is thin (a tap stops at a hundred): ask for 400 plates and 120 come. Several small deliveries, or a belt.

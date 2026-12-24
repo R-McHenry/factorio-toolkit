@@ -1,14 +1,30 @@
-# M3 put down whole, for free, on M1's base: does it run? (The timed one, from ghosts, is another play.)
-from m1
+# M0 and M3 from ghosts, by M2's robots out of what the base makes: the reactor's other half, then the far copper and coal.
+from m2
+research concrete flammables low-density-structure processing-unit rocket-fuel rocket-silo
+[ decon -20,-28,-20,-28                    # the old joints of the oil works' water line, under the new turbines
+  decon -11,-28,-10,-28
+  at +20s
+  paste out/m0_frame.fkp @0,0 ghosts
+  hop: paste out/m0_hop.fkp @0,0 ghosts
+  heat: paste out/m0.fkp @0,0 ghosts
+  when built hop and built heat
+  save m0
+]
+paste out/m3_frame.fkp @0,0 ghosts force
+[ r: paste out/m3_ports.fkp @0,0 ghosts force
+  wire @298,-69 medium-electric-pole @305,-71 big-electric-pole copper      # M1's last pole to the first big one
+  when built r
+  save m3r
+]
 [ decon 191,16,191,17
   at +30s
-  paste out/m3_frame.fkp @0,0 force
-  paste out/m3_ports.fkp @0,0 force
-  paste out/m3_mine.fkp @0,0 force
-  paste out/m3_smelt.fkp @0,0 force
-  paste out/m3_long.fkp @0,0 force
-  wire @298,-69 medium-electric-pole @305,-71 big-electric-pole copper      # M1's last pole to the first big one: the compile takes both for standing
-  at +20m
+  s: paste out/m3_smelt.fkp @0,0 ghosts force
+  l: paste out/m3_long.fkp @0,0 ghosts force
+  m: paste out/m3_mine.fkp @0,0 ghosts force
+  when built s and built l and built m and built r
+  save m3b
+  at +15m
   save m3
 ]
-end +22m
+on keep repeat 1m when alert no-research and research rocket-silo do research nuclear-power
+end 720m

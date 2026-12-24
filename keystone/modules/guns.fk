@@ -5,7 +5,7 @@ module Copper box (0, 0) (0, 0) {
   m = Literal<file="ents/single.ent", entity=passive-provider-chest> @(0, 0)
   port take: out copper-plate @cells (0, 0)
 }
-module GunWorks<turrets = 45, rounds = 600, m = assembling-machine-2> box (0, 0) (14, 12) {
+module GunWorks<turrets = 48, rounds = 850, m = assembling-machine-2> box (0, 0) (14, 12) {
   g = Assembler<entity=$m, recipe=iron-gear-wheel> @(5, 3)
   t = Assembler<entity=$m, recipe=gun-turret> @(10, 3)
   r = Assembler<entity=$m, recipe=firearm-magazine> @(10, 10)

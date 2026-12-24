@@ -1,0 +1,14 @@
+# M3 put down whole, for free, on M1's base, with its nests standing: what found that the raid must come first.
+from m1
+[ decon 191,16,191,17
+  at +30s
+  paste out/m3_frame.fkp @0,0 force
+  paste out/m3_ports.fkp @0,0 force
+  paste out/m3_mine.fkp @0,0 force
+  paste out/m3_smelt.fkp @0,0 force
+  paste out/m3_long.fkp @0,0 force
+  wire @298,-69 medium-electric-pole @305,-71 big-electric-pole copper      # M1's last pole to the first big one: the compile takes both for standing
+  at +20m
+  save m3
+]
+end +22m
