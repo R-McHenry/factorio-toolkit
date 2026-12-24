@@ -814,6 +814,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       paste out/m4_tap.fkp @0,0 ghosts            # processing units, structures and green circuits into the robots' stock from the first one on
       m4_k: paste out/m4_coal_tap.fkp @0,0 ghosts force
       paste out/m4_coal_frame.fkp @0,0 ghosts
+      paste out/coal_turn.fkp @0,0 ghosts force      # the far coal, which comes down column 191 since M3, for the branch: the home pit is dug out at hour 13
       m4_z: paste out/m4_silo.fkp @0,0 ghosts
       m4_w: paste out/m4_water.fkp @0,0 ghosts force
       m4_o: paste out/m4_wells.fkp @0,0 ghosts force
@@ -2114,7 +2115,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +40s
       gleba_yard1g: paste ../spine/out/gleba_yard.fkp @0,0 ghosts on gleba
       game --file spider.lua go -90,-290 unit=spider-g
-      at +1m
+      at +3m
       game --file spider.lua go -76,-284 unit=spider-g      # the east side of the yard, out of reach from where it stood
       when built gleba_yard1g
       carry logistic-robot 10 in @-70,-285 --name roboport on gleba

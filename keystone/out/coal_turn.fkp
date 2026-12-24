@@ -1,0 +1,42 @@
+fkp 3 coal_turn
+e s splitter 191,47 S
+e a192 transport-belt 192,48 E
+e a193 transport-belt 193,48 E
+e a194 transport-belt 194,48 E
+e b transport-belt 195,48 S
+e u1 underground-belt 195,49 S ug=in
+e u2 underground-belt 195,53 S ug=out
+e c54 transport-belt 195,54 S
+e c55 transport-belt 195,55 S
+e c56 transport-belt 195,56 S
+e r195 transport-belt 195,57 W
+e r194 transport-belt 194,57 W
+e r193 transport-belt 193,57 W
+e r192 transport-belt 192,57 W
+e r191 transport-belt 191,57 W
+e r190 transport-belt 190,57 W
+e r189 transport-belt 189,57 W
+e r188 transport-belt 188,57 W
+e r187 transport-belt 187,57 W
+e r186 transport-belt 186,57 W
+e r185 transport-belt 185,57 W
+e r184 transport-belt 184,57 W
+e r183 transport-belt 183,57 W
+e r182 transport-belt 182,57 W
+e r181 transport-belt 181,57 W
+e r180 transport-belt 180,57 W
+e r179 transport-belt 179,57 W
+e r178 transport-belt 178,57 W
+e r177 transport-belt 177,57 W
+e r176 transport-belt 176,57 W
+e r175 transport-belt 175,57 W
+e r174 transport-belt 174,57 W
+e r173 transport-belt 173,57 W
+e r172 transport-belt 172,57 W
+e r171 transport-belt 171,57 W
+e r170 transport-belt 170,57 W
+e r169 transport-belt 169,57 W
+e r168 transport-belt 168,57 W
+e r167 transport-belt 167,57 W
+e r166 transport-belt 166,57 W
+e e transport-belt 165,57 S

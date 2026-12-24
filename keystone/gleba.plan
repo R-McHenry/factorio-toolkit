@@ -162,7 +162,7 @@ from fulgora
   at +40s
   yard1g: paste ../spine/out/gleba_yard.fkp @0,0 ghosts on gleba
   game --file spider.lua go -90,-290 unit=spider-g
-  at +1m
+  at +3m
   game --file spider.lua go -76,-284 unit=spider-g      # the east side of the yard, out of reach from where it stood
   when built yard1g
   carry logistic-robot 10 in @-70,-285 --name roboport on gleba

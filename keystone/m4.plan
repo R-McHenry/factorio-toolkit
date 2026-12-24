@@ -49,6 +49,7 @@ paste out/m4_frame.fkp @0,0 ghosts force
   paste out/m4_tap.fkp @0,0 ghosts            # processing units, structures and green circuits into the robots' stock from the first one on
   k: paste out/m4_coal_tap.fkp @0,0 ghosts force
   paste out/m4_coal_frame.fkp @0,0 ghosts
+  paste out/coal_turn.fkp @0,0 ghosts force      # the far coal, which comes down column 191 since M3, for the branch: the home pit is dug out at hour 13
   z: paste out/m4_silo.fkp @0,0 ghosts
   w: paste out/m4_water.fkp @0,0 ghosts force
   o: paste out/m4_wells.fkp @0,0 ghosts force

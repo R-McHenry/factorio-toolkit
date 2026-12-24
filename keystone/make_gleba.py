@@ -48,6 +48,7 @@ for l in ride + ["at +1h", "game --file spider.lua trash unrequested=no", "foldg
 k = next(i for i, l in enumerate(out) if "when arrived kit-spider" in l); out = [ful.named(l, "spider-f") for l in out[:k]] + [ful.named(l, "spider-g") for l in out[k:]]
 RAD = "stands radar < 3"
 ABOARD = "cargo-landing-pad:1,roboport:1,solar-panel:11,storage-chest:4,medium-electric-pole:22,requester-chest:4,inserter:5,assembling-machine-2:1,passive-provider-chest:1,rocket:100,construction-robot:50,logistic-robot:10"
+i = next(i for i, l in enumerate(out) if "yard1g: paste" in l); j = next(j for j in range(i, len(out)) if "at +1m" in out[j]); out[j] = "  at +3m"      # one minute left a panel on the far west side out
 beats = [f"on boardg repeat 5m when done foldg and {RAD} do game --file lua/spider.lua board x=6 y=-10 unit=spider-f surface=fulgora ship=swallow aboard={ABOARD}", f"on upg repeat 10m when done foldg and {RAD} do game --file lua/spider.lua launch x=6 y=-10 platform=swallow surface=fulgora with=spidertron",
          f"on downg repeat 10m when done lateg and {RAD} do game --file lua/spider.lua drop platform=swallow over=gleba x=-102 y=-292 construction-robot=50 logistic-robot=10", f"on landg repeat 1m when done lateg and {RAD} do game --file spider.lua deploy surface=gleba x=-102 y=-292 radius=6 label=spider-g"]
 if __name__ == "__main__":
