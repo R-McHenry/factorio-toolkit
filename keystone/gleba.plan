@@ -301,20 +301,23 @@ from fulgora
   save gleba
 ]
 [ when done heat1g      # landed (base.py, ahead)
-  at +1m
-  when ghosts heating-tower < 2
+  at +20s
+  l_heat1g: paste out/landed_heat1g.fkp @0,0 ghosts on gleba
+  when built l_heat1g
   game --file out/cargo_gleba.lua pad=-84,-278 trip=3
   game --file out/cargo_gleba.lua hub=swallow trip=3
 ]
 [ when done yports1g      # landed (base.py, ahead)
-  at +1m
-  when ghosts roboport < 5
+  at +20s
+  l_yports1g: paste out/landed_yports1g.fkp @0,0 ghosts on gleba
+  when built l_yports1g
   game --file out/cargo_gleba.lua pad=-84,-278 trip=4
   game --file out/cargo_gleba.lua hub=swallow trip=4
 ]
 [ when done silo1g      # landed (base.py, ahead)
-  at +1m
-  when ghosts assembling-machine-2 < 1 or built silo1g
+  at +20s
+  l_silo1g: paste out/landed_silo1g.fkp @0,0 ghosts on gleba
+  when built l_silo1g or built silo1g
   game --file out/cargo_gleba.lua hub=swallow trip=0
 ]
 on keep repeat 1m when alert no-research do research rocketry productivity-module planet-discovery-gleba

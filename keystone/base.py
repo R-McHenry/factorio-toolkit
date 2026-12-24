@@ -268,12 +268,15 @@ def threeround(parts, lime=""):
     return "lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100," + ",".join(f"{i}>{n}" for i, n in parts) + f" vulcanus:metallurgic-science-pack>600,{lime}quiet>60,ice>100 gleba:agricultural-science-pack>450 fulgora:electromagnetic-science-pack>300,quiet>60"
 PLATES = "game --file out/cargo_yard.lua hub=swallow trip=round as=round      # fifteen hundred plates over her own fifteen hundred: the round's rounds"
 
-def ahead(text, cargo, pad, marks):
-    """The pad's list too, or she would carry the next load to and fro till the works ask for it. The freighter's list goes on to the next trip as soon as this one has landed, told by the first piece standing of a kind only this trip brings: MARKS are (paste's label, piece, how many of it the paste has, the list then). She used to keep the list till the works stood, came home and loaded it all a second time: what the benches had made to the piece was gone, 264 fast belts lay twice on Fulgora and Gleba's fifty never came."""
+def ahead(text, cargo, planet, pad, marks):
+    """The freighter's list goes on to the next trip as soon as this one has landed, and the pad's too, or she would carry the next load to and fro till the works ask for it. She used to keep the list till the works stood, came home and loaded it all a second time: what the benches had made to the piece was gone, 264 fast belts lay twice on Fulgora and Gleba's fifty never came.
+    MARKS are (the works' paste, its layout, a piece only this trip brings, the list then): one such piece is pasted once more under a name of its own, and when it stands the load is down. (`ghosts` and `stands` count on Nauvis alone.)"""
     out = []
-    for label, piece, n, trip in marks:
+    for label, layout, piece, trip in marks:
         lines = [f"  game --file out/{cargo}.lua {to} trip={trip}" for to in (f"pad={pad}", "hub=swallow")][trip == "0":]
         for line in lines if trip != "0" else (): assert text.count(line + "\n") == 1, line; text = text.replace(line + "\n", "")
         assert f" {label}: paste" in text, label
-        out += [f"[ when done {label}      # landed (base.py, ahead)", "  at +1m", f"  when ghosts {piece} < {n}" + (f" or built {label}" if trip == "0" else ""), *lines, "]"]
+        e = next(l for l in open(os.path.join(HERE, layout)) if l.startswith("e ") and l.split()[2] == piece); name = "landed_" + label
+        open(os.path.join(OUT, name + ".fkp"), "w").write(f"fkp 3 {name}\ne x " + e.split(" ", 2)[2])
+        out += [f"[ when done {label}      # landed (base.py, ahead)", "  at +20s", f"  l_{label}: paste out/{name}.fkp @0,0 ghosts on {planet}", f"  when built l_{label}" + (f" or built {label}" if trip == "0" else ""), *lines, "]"]
     i = text.index("\non ") + 1; return text[:i] + "\n".join(out) + "\n" + text[i:]

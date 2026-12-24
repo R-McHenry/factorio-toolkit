@@ -170,20 +170,23 @@ from m7
   save fulgora
 ]
 [ when done scrap1      # landed (base.py, ahead)
-  at +1m
-  when ghosts boiler < 4
+  at +20s
+  l_scrap1: paste out/landed_scrap1.fkp @0,0 ghosts on fulgora
+  when built l_scrap1
   game --file out/cargo_fulgora.lua pad=-4,-10 trip=3
   game --file out/cargo_fulgora.lua hub=swallow trip=3
 ]
 [ when done works1f      # landed (base.py, ahead)
-  at +1m
-  when ghosts offshore-pump < 1
+  at +20s
+  l_works1f: paste out/landed_works1f.fkp @0,0 ghosts on fulgora
+  when built l_works1f
   game --file out/cargo_fulgora.lua pad=-4,-10 trip=4
   game --file out/cargo_fulgora.lua hub=swallow trip=4
 ]
 [ when done silo1f      # landed (base.py, ahead)
-  at +1m
-  when ghosts assembling-machine-2 < 1 or built silo1f
+  at +20s
+  l_silo1f: paste out/landed_silo1f.fkp @0,0 ghosts on fulgora
+  when built l_silo1f or built silo1f
   game --file out/cargo_fulgora.lua hub=swallow trip=0
 ]
 on keep repeat 1m when alert no-research do research planet-discovery-fulgora electric-energy-accumulators bulk-inserter logistics-2 planet-discovery-gleba

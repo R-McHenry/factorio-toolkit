@@ -1,0 +1,2 @@
+fkp 3 landed_heat1g
+e x heating-tower -54,-314 read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'

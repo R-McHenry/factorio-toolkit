@@ -2671,20 +2671,23 @@ paste out/opening_frame.fkp @0,0 ghosts
       sv_struck: save struck
     ]
     [ when done m7_works1      # landed (base.py, ahead)
-      at +1m
-      when ghosts steam-turbine < 5
+      at +20s
+      m7_l_works1: paste out/landed_works1.fkp @0,0 ghosts on vulcanus
+      when built m7_l_works1
       game --file out/cargo_vulcanus.lua pad=-10,-42 trip=3
       game --file out/cargo_vulcanus.lua hub=swallow trip=3
     ]
     [ when done m7_acid1v      # landed (base.py, ahead)
-      at +1m
-      when ghosts pumpjack < 4
+      at +20s
+      m7_l_acid1v: paste out/landed_acid1v.fkp @0,0 ghosts on vulcanus
+      when built m7_l_acid1v
       game --file out/cargo_vulcanus.lua pad=-10,-42 trip=4
       game --file out/cargo_vulcanus.lua hub=swallow trip=4
     ]
     [ when done m7_silo1v      # landed (base.py, ahead)
-      at +1m
-      when ghosts assembling-machine-2 < 1 or built m7_silo1v
+      at +20s
+      m7_l_silo1v: paste out/landed_silo1v.fkp @0,0 ghosts on vulcanus
+      when built m7_l_silo1v or built m7_silo1v
       game --file out/cargo_vulcanus.lua hub=swallow trip=0
     ]
   )
@@ -2903,20 +2906,23 @@ paste out/opening_frame.fkp @0,0 ghosts
       sv_fulgora: save fulgora
     ]
     [ when done fulgora_scrap1      # landed (base.py, ahead)
-      at +1m
-      when ghosts boiler < 4
+      at +20s
+      fulgora_l_scrap1: paste out/landed_scrap1.fkp @0,0 ghosts on fulgora
+      when built fulgora_l_scrap1
       game --file out/cargo_fulgora.lua pad=-4,-10 trip=3
       game --file out/cargo_fulgora.lua hub=swallow trip=3
     ]
     [ when done fulgora_works1f      # landed (base.py, ahead)
-      at +1m
-      when ghosts offshore-pump < 1
+      at +20s
+      fulgora_l_works1f: paste out/landed_works1f.fkp @0,0 ghosts on fulgora
+      when built fulgora_l_works1f
       game --file out/cargo_fulgora.lua pad=-4,-10 trip=4
       game --file out/cargo_fulgora.lua hub=swallow trip=4
     ]
     [ when done fulgora_silo1f      # landed (base.py, ahead)
-      at +1m
-      when ghosts assembling-machine-2 < 1 or built fulgora_silo1f
+      at +20s
+      fulgora_l_silo1f: paste out/landed_silo1f.fkp @0,0 ghosts on fulgora
+      when built fulgora_l_silo1f or built fulgora_silo1f
       game --file out/cargo_fulgora.lua hub=swallow trip=0
     ]
   )
@@ -3438,20 +3444,23 @@ paste out/opening_frame.fkp @0,0 ghosts
       sv_gleba: save gleba
     ]
     [ when done gleba_heat1g      # landed (base.py, ahead)
-      at +1m
-      when ghosts heating-tower < 2
+      at +20s
+      gleba_l_heat1g: paste out/landed_heat1g.fkp @0,0 ghosts on gleba
+      when built gleba_l_heat1g
       game --file out/cargo_gleba.lua pad=-84,-278 trip=3
       game --file out/cargo_gleba.lua hub=swallow trip=3
     ]
     [ when done gleba_yports1g      # landed (base.py, ahead)
-      at +1m
-      when ghosts roboport < 5
+      at +20s
+      gleba_l_yports1g: paste out/landed_yports1g.fkp @0,0 ghosts on gleba
+      when built gleba_l_yports1g
       game --file out/cargo_gleba.lua pad=-84,-278 trip=4
       game --file out/cargo_gleba.lua hub=swallow trip=4
     ]
     [ when done gleba_silo1g      # landed (base.py, ahead)
-      at +1m
-      when ghosts assembling-machine-2 < 1 or built gleba_silo1g
+      at +20s
+      gleba_l_silo1g: paste out/landed_silo1g.fkp @0,0 ghosts on gleba
+      when built gleba_l_silo1g or built gleba_silo1g
       game --file out/cargo_gleba.lua hub=swallow trip=0
     ]
   )

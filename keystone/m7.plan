@@ -433,20 +433,23 @@ paste out/stone_pit.fkp @0,0 ghosts
   save struck
 ]
 [ when done works1      # landed (base.py, ahead)
-  at +1m
-  when ghosts steam-turbine < 5
+  at +20s
+  l_works1: paste out/landed_works1.fkp @0,0 ghosts on vulcanus
+  when built l_works1
   game --file out/cargo_vulcanus.lua pad=-10,-42 trip=3
   game --file out/cargo_vulcanus.lua hub=swallow trip=3
 ]
 [ when done acid1v      # landed (base.py, ahead)
-  at +1m
-  when ghosts pumpjack < 4
+  at +20s
+  l_acid1v: paste out/landed_acid1v.fkp @0,0 ghosts on vulcanus
+  when built l_acid1v
   game --file out/cargo_vulcanus.lua pad=-10,-42 trip=4
   game --file out/cargo_vulcanus.lua hub=swallow trip=4
 ]
 [ when done silo1v      # landed (base.py, ahead)
-  at +1m
-  when ghosts assembling-machine-2 < 1 or built silo1v
+  at +20s
+  l_silo1v: paste out/landed_silo1v.fkp @0,0 ghosts on vulcanus
+  when built l_silo1v or built silo1v
   game --file out/cargo_vulcanus.lua hub=swallow trip=0
 ]
 on tails repeat 15m when done sent do game --file lua/tails.lua      # the last few of a list
