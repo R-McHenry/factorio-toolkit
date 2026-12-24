@@ -2330,10 +2330,12 @@ paste out/opening_frame.fkp @0,0 ghosts
     ]
     [ when built m7_h
       recipe @286,194 assembling-machine-2 barrel
-      when have steel-plate >= 10
-      carry steel-plate 10 in @289,193 --name steel-chest --slot 6
-      when made barrel >= 10
+      when have steel-plate >= 30
+      carry steel-plate 30 in @289,193 --name steel-chest --slot 6
+      when made barrel >= 30
       carry barrel 10 in @116,5 --name steel-chest --slot 0
+      carry barrel 10 in @116,5 --name steel-chest --slot 1
+      carry barrel 10 in @116,5 --name steel-chest --slot 2
       recipe @286,194 assembling-machine-2 iron-stick
       when have iron-plate >= 110
       carry iron-plate 100 in @289,193 --name steel-chest --slot 7
