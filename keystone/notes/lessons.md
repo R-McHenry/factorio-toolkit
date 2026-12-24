@@ -130,3 +130,10 @@
 - **A leg costs the freighter some 430 rounds**, and Vulcanus to Fulgora is two legs, by way of Nauvis. The round Vulcanus, Fulgora, Gleba (five legs) with 1,300 aboard: none left at Fulgora, a wreck before home. Vulcanus, Gleba, Fulgora is four; with 1,700 and 3,000 plates for the press she came to Fulgora with 800 (`base.py`, `threeround`).
 - **Two stages from one save share the benches.** Gleba and M10 both begin where Fulgora ends: the later order for a bench sets its recipe over the other's loads. M10 waits for Gleba's last marks; its lime round for Gleba's first packs.
 - A maker beside the silo's takes from the same stock: Fulgora's plant maker had 240 of the silo's thousand concrete.
+- **The northern ground is taken at hour 6.3, before anything is built on it** (`north.plan`): by hour 14 no nest stood inside it, for 171 turrets and 22 builders lost in all. A later round of strikes on nests outside it (hour 14.5) cost about a hundred turrets and a hundred builders and freed nothing the plan needs: strike only what lies on ground a stage uses.
+- **A chest no port reaches starves in silence**, a requester and a store alike: the rockets' store on Gleba, the heavy-oil barrels at the yard. `lua/unseen.lua` lists them; a look at each new stage.
+- **Barrels are a stock, not a flow**: what fills them has to stand and run a stage before the first machine that asks for them.
+- **Plastic is what the structure casters lack first**: with a way of its own from M11's coal (`out/caster_way.fkp`) they went to 42 a minute.
+- **The third iron field** (`make_farore.py`) and copper of their own for the robot works (`make_robotcopper.py`) come before home's fields end, not after.
+- **A far ship ordered too early holds every silo**: Albatross waits for purple's first bench.
+- **A stage put into the middle of the plan sends a resume to minute 0.** New content goes to the end of a stage not yet begun, on a condition, without a new `on` line.
