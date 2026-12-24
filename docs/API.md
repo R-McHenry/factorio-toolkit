@@ -1501,10 +1501,10 @@ Continuous batch equivalents, sharing coproducts. Raw inputs and machine-seconds
 ### `measure`
 
 ```python
-measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle: float | None = 0.02, max_windows: int = 120, terrain=None, research=None) -> Measurement
+measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None, settle: float | None = 0.02, max_windows: int = 120, terrain=None, research=None, trains=()) -> Measurement
 ```
 
-The standard test of a routed layout (O2): paste it, supply every driver, sink every consumer, run, measure; then each intermittent connection alone, at its rate, the net's other consumers not drawing. ``warmup`` ticks run first; counting starts only once the design's ends agree over three windows and the items the layout holds have stopped growing (``_windows``), so the warmup need not be set by hand; a measurement that is still not steady after ``max_windows`` says so (``Measurement.steady`` False, finding ``not-steady``). ``terrain`` is the ground (``paste``); ``research`` the force's (``Oracle``; None: the force the compile stated, F2). The first line names the force.
+The standard test of a routed layout (O2): paste it, supply every driver, sink every consumer, run, measure; then each intermittent connection alone, at its rate, the net's other consumers not drawing. ``warmup`` ticks run first; counting starts only once the design's ends agree over three windows and the items the layout holds have stopped growing (``_windows``), so the warmup need not be set by hand; a measurement that is still not steady after ``max_windows`` says so (``Measurement.steady`` False, finding ``not-steady``). ``terrain`` is the ground (``paste``); ``research`` the force's (``Oracle``; None: the force the compile stated, F2). The first line names the force. ``trains``: trains to run meanwhile, each the words of a `put` of the library's train.lua, ``"at=Mine to=Mine:full,Steel:empty"`` (O9): what they carry from one station to another is then in the figures.
 
 ### `force`
 

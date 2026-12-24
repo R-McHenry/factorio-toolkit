@@ -9,7 +9,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | | |
 |---|---|
 | Test files | 206 |
-| Tests | 2320 |
+| Tests | 2322 |
 | Of them xfail | 1 |
 | Tests naming no id | 38 |
 | Promises in SPEC.md | 317 |
@@ -29,7 +29,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 7. What stands | 7 | 7 | 0 | 66 |
 | 8. Sharing a belt | 4 | 4 | 0 | 50 |
 | 9. Reuse | 6 | 6 | 0 | 43 |
-| 10. The make script | 34 | 31 | 3 | 256 |
+| 10. The make script | 34 | 31 | 3 | 257 |
 | 11. Default policies | 2 | 2 | 0 | 56 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 11 | 10 | 1 | 206 |
@@ -37,7 +37,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 15. The planner and its plans | 38 | 38 | 0 | 377 |
 | 16. Covers | 14 | 14 | 0 | 109 |
 | 17. The language | 47 | 46 | 1 | 330 |
-| 18. Working with a game | 23 | 23 | 0 | 273 |
+| 18. Working with a game | 23 | 23 | 0 | 274 |
 | 19. Circuits | 20 | 18 | 2 | 98 |
 | 20. Terrain | 9 | 7 | 2 | 59 |
 | 21. Rails | 16 | 16 | 0 | 60 |
@@ -214,7 +214,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | O6 | 8 | test_oracle_lua_moves.py (8) |
 | O7 | 9 | test_corpus_score.py (1), test_oracle_lua_moves.py (2), test_oracle_report.py (5), test_planner_p34_rate_plan.py (1) |
 | O8 | - | - |
-| O9 | 5 | test_oracle_trains.py (5) |
+| O9 | 6 | test_oracle_trains.py (6) |
 
 ### 11. Default policies
 
@@ -400,7 +400,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | X11 | 29 | test_game_live.py (2), test_game_record.py (5), test_game_write.py (10), test_p59_api_swap_rule.py (1), test_planner_play.py (7), test_planner_upgrade.py (4) |
 | X12 | 14 | test_facts_p30_cliffs_pumps.py (1), test_game_live_p30.py (1), test_game_live_p35.py (1), test_game_p35_force.py (2), test_game_write.py (5), test_planner_plan.py (2), test_planner_play.py (1), test_runner_pass_plan.py (1) |
 | X13 | 13 | test_astra_delivery.py (1), test_game_live.py (1), test_game_live_p30.py (1), test_game_upgrade_record.py (2), test_game_write.py (7), test_runner_pass_plan.py (1) |
-| X14 | 8 | test_game_write.py (1), test_planner_kickoff.py (1), test_planner_play.py (2), test_planner_play_items.py (4) |
+| X14 | 9 | test_game_write.py (1), test_oracle_trains.py (1), test_planner_kickoff.py (1), test_planner_play.py (2), test_planner_play_items.py (4) |
 | X15 | 11 | test_circuits_p26.py (2), test_game_read.py (1), test_game_read_ghost.py (1), test_game_write.py (2), test_paste_bill.py (1), test_planner_kickoff.py (2), test_planner_play.py (1), test_planner_play_items.py (1) |
 | X16 | 6 | test_game_write.py (4), test_runner_pass_table.py (1), test_w1.py (1) |
 | X17 | 25 | test_game_live.py (2), test_game_p35_force.py (1), test_game_record.py (11), test_game_upgrade_record.py (3), test_game_views.py (1), test_game_write.py (2), test_planner_play.py (1), test_planner_record.py (2), test_planner_upgrade.py (2) |
@@ -592,7 +592,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_oracle_steady.py | 11 | 0 | C2 O4 | C2 O4 |
 | test_oracle_steady_fill.py | 10 | 0 | C5 O2 O4 | C5 O2 O4 |
 | test_oracle_sushi.py | 14 | 0 | N10 | N7 N10 |
-| test_oracle_trains.py | 5 | 0 | O9 RL15 | O9 |
+| test_oracle_trains.py | 7 | 0 | O9 RL15 X14 | O9 |
 | test_p59_api_swap_rule.py | 1 | 0 | X11 | X11 |
 | test_p59_hand_standing_line.py | 1 | 0 | M16 S3 | M16 S3 |
 | test_p59_layout_with_entities.py | 3 | 0 | L1 | L1 |

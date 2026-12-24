@@ -692,6 +692,30 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
         self._dirty = True
         return p
 
+    def trains(self) -> tuple:
+        """What each train does now, a line each."""
+        from ..planner.play import LIBRARY_DIR, lua_args
+        with open(os.path.join(LIBRARY_DIR, "train.lua"), encoding="utf-8") as f:
+            got = json.loads(self._send(lua_args(["list", f"force={FORCE}"]) + "\n" + f.read()))
+        return tuple(f"train {t['cars']}: {t['state']}" + (f" at {t['at']}" if t.get("at") else "")
+                     + (f", next {t['next']}" if t.get("next") else "") + ", holds "
+                     + (", ".join(f"{k} {v}" for k, v in sorted((t.get("cargo") or {}).items())) or "nothing")
+                     for t in got["trains"] or ())
+
+    def train(self, words: str) -> dict:
+        """A train on the last paste, whole and fuelled, as robots would have built it (O9): ``words`` are those of a `put`
+        of the library's train.lua. -> what it answers."""
+        from ..planner.play import LIBRARY_DIR, lua_args
+        with open(os.path.join(LIBRARY_DIR, "train.lua"), encoding="utf-8") as f:
+            put = lua_args(["put", *words.split(), f"force={FORCE}"]) + "\n" + f.read()
+        got = json.loads(self._send(put))
+        if not got.get("ok"):
+            raise Misuse(f"trains: {words}: {got.get('why')}", advice="at=STOP to=STOP:full,STOP:empty cars=LCL fuel=coal:40")
+        bad = self._send(S.lua_revive_trains())
+        if bad != "0":
+            raise OracleError(f"a train could not be built at {got['at']}: {bad} carriages left")
+        return got
+
     def force_line(self) -> str:
         """Which force a measurement ran with: its research and what that gives the hands."""
         r = self.research if isinstance(self.research, str) else ",".join(self.research)
@@ -1781,7 +1805,7 @@ def _windows(o, design, table, ticks, settle, max_windows, *, ends=None, stock=N
 
 def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
             factorio=None, settle: float | None = 0.02, max_windows: int = MAX_WINDOWS,
-            terrain=None, research=None) -> Measurement:
+            terrain=None, research=None, trains=()) -> Measurement:
     """The standard test of a routed layout (O2): paste it, supply every driver, sink every
     consumer, run, measure; then each intermittent connection alone, at its rate, the net's other
     consumers not drawing. ``warmup`` ticks run first; counting starts only once the design's
@@ -1789,7 +1813,9 @@ def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
     (``_windows``), so the warmup need not be set by hand; a measurement that is still not
     steady after ``max_windows`` says so (``Measurement.steady`` False, finding ``not-steady``).
     ``terrain`` is the ground (``paste``); ``research`` the force's (``Oracle``; None: the force
-    the compile stated, F2). The first line names the force."""
+    the compile stated, F2). The first line names the force. ``trains``: trains to run meanwhile, each
+    the words of a `put` of the library's train.lua, ``"at=Mine to=Mine:full,Steel:empty"`` (O9): what
+    they carry from one station to another is then in the figures."""
     # TEST: O1 nothing of the oracle exists after the call
     # TEST: O2 drivers at their written rates or free; sinks capped at the ask; intermittent alone
     # TEST: O3 Oracle has no call that takes Lua text
@@ -1833,6 +1859,8 @@ def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
         takes = {r.port: tuple(r.items) for r in table.rows if r.role == CONSUMER
                  and r.port in flows and r.items and r.net not in sushi_nets(design, table)}
         wait = getattr(o, "starved", None)
+        sent = [o.train(words) for words in trains]
+        idle += [Finding("trains-crowded", g["at"], g["warning"], warning=True) for g in sent if g.get("warning")]
         o.advance(warmup, warmup=True)
         m, n_windows = _windows(o, design, table, ticks, settle, max_windows, ends=ends,
                                 stock=(lambda: reads(p)) if reads and p.by_port else None,
@@ -1856,6 +1884,7 @@ def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
             one = o.measured(design, table)
             alone[(r.net, r.port)] = next(x for x in one.rows
                                           if x.net == r.net and x.port == r.port)
+        running = o.trains() if trains else ()
     rows = []
     for x, r in zip(m.rows, table.rows):
         a = alone.get((x.net, x.port))
@@ -1872,7 +1901,7 @@ def measure(design, layout, table, *, ticks: int = 3600, warmup: int = 1800,
         head += (sushi_line(sushi),)
     gen = tuple(m.generated) + research_rows(research, tech)
     return dataclasses.replace(m, rows=tuple(rows), generated=gen,
-                               lines=head + tuple(m.lines) + generated_lines(gen),
+                               lines=head + tuple(m.lines) + running + generated_lines(gen),
                                findings=tuple(m.findings) + tuple(idle))
 
 

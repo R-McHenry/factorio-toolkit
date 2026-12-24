@@ -51,6 +51,10 @@ fk help plan: the plan language
     save NAME                        a save a later plan can start `from`
     warn "TEXT"                      a line in the play's table
     stop                             end the play here
+- Trains, on rails that stand (fk/library/train.lua says every word). Robots build the train from storage:
+    game --file train.lua put at=Mine to=Mine:full+60s,Steel:empty cars=LCL fuel=coal:40
+    game --file train.lua list                    each train: where it is, its orders, fuel and cargo
+    game --file train.lua orders train=N to=...   | go train=N | stop train=N | remove train=N
 - Views, whose result goes into the play's table under the line:
     read [X0,Y0,X1,Y1]               what stands, a line for each entity (no area: everything)
     walk NET [X0,Y0,X1,Y1]           one net from its drivers to its consumers

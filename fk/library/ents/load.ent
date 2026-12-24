@@ -1,0 +1,82 @@
+# Load (rail.fk): a train stop at the end of a track that runs east on rows 0 and 1, a belt that comes in past the end of the
+# track and is split to both sides, twelve hands from the belts into chests and twelve from the chests into the wagon. The wagon
+# is the second carriage of a train that stands with its front at the stop.
+stop: train-stop 0,3 E
+ha0: $hand -12,-1 N
+a0: $chest -12,-2 bar=$stacks
+ia0: $hand -12,-3 N
+hb0: $hand -12,2 S
+b0: $chest -12,3 bar=$stacks
+ib0: $hand -12,4 S
+ha1: $hand -11,-1 N
+a1: $chest -11,-2 bar=$stacks
+ia1: $hand -11,-3 N
+hb1: $hand -11,2 S
+b1: $chest -11,3 bar=$stacks
+ib1: $hand -11,4 S
+ha2: $hand -10,-1 N
+a2: $chest -10,-2 bar=$stacks
+ia2: $hand -10,-3 N
+hb2: $hand -10,2 S
+b2: $chest -10,3 bar=$stacks
+ib2: $hand -10,4 S
+ha3: $hand -9,-1 N
+a3: $chest -9,-2 bar=$stacks
+ia3: $hand -9,-3 N
+hb3: $hand -9,2 S
+b3: $chest -9,3 bar=$stacks
+ib3: $hand -9,4 S
+ha4: $hand -8,-1 N
+a4: $chest -8,-2 bar=$stacks
+ia4: $hand -8,-3 N
+hb4: $hand -8,2 S
+b4: $chest -8,3 bar=$stacks
+ib4: $hand -8,4 S
+ha5: $hand -7,-1 N
+a5: $chest -7,-2 bar=$stacks
+ia5: $hand -7,-3 N
+hb5: $hand -7,2 S
+b5: $chest -7,3 bar=$stacks
+ib5: $hand -7,4 S
+$belt 5,1 W
+$splitter 4,0 W
+$belt 3,0 N
+$belt 3,-1 N
+$belt 3,-2 N
+$belt 3,-3 N
+$belt 3,-4 W
+$belt 2,-4 W
+$belt 1,-4 W
+$belt 0,-4 W
+$belt -1,-4 W
+$belt -2,-4 W
+$belt -3,-4 W
+$belt -4,-4 W
+$belt -5,-4 W
+$belt -6,-4 W
+$belt -7,-4 W
+$belt -8,-4 W
+$belt -9,-4 W
+$belt -10,-4 W
+$belt -11,-4 W
+$belt -12,-4 W
+$belt 3,1 S
+$belt 3,2 S
+$belt 3,3 S
+$belt 3,4 S
+$belt 3,5 W
+$belt 2,5 W
+$belt 1,5 W
+$belt 0,5 W
+$belt -1,5 W
+$belt -2,5 W
+$belt -3,5 W
+$belt -4,5 W
+$belt -5,5 W
+$belt -6,5 W
+$belt -7,5 W
+$belt -8,5 W
+$belt -9,5 W
+$belt -10,5 W
+$belt -11,5 W
+$belt -12,5 W

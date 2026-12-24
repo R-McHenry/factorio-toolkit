@@ -37,7 +37,7 @@ ALLOWED = {"game/write.py", "game/lua/paste.lua", "game/lua/remove.lua",
 READS = ("game/lua/read.lua", "game/lua/said.lua")
 #: Lua files of the library, run only by the generic Lua call (X14: `game --file`, the kickoff),
 #: which W1 names: the kit, the spider's calls, the platform's calls
-X14_FILES = ("library/kit/", "library/spider.lua", "library/platform.lua")
+X14_FILES = ("library/kit/", "library/spider.lua", "library/platform.lua", "library/train.lua")
 #: private games that are not a game of part 18 (the oracle's stand-in, the picture viewer),
 #: and the planner's own scenario (its map before the first tick)
 PRIVATE = ("oracle/", "picture/", "planner/scenario/")

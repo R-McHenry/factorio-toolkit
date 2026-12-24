@@ -80,6 +80,53 @@ class LiveTrains(unittest.TestCase):
             self.assertEqual(m.findings, (), m.lines)
             self.assertGreater(m.rate, least)
 
+    def test_O9_ore_by_train_at_the_rate_that_is_asked(self):
+        from fk.api import asks, force, judge, lay_tracks as lay_, measure, merge, place_poles, plan_routes, route, standing_layout
+        force("none")
+        d = elaborate(os.path.join(EXAMPLES, "ore.fk"))
+        t = asks(d)
+        p = plan_routes(d, lay_(d, standing_layout(d, None)).layout, t)
+        r = route(d, p.layout, t, plan=p)
+        self.assertTrue(judge(d, r.layout, t, routed=r).verdict.complete)
+        lay = merge(r.layout, place_poles(r.layout).layout)
+        orders = "to=Mine:full+20s,Steel:empty+20s fuel=coal:40"
+        m = measure(d, lay, t, trains=["at=Mine " + orders])
+        self.assertTrue(m.steady)
+        self.assertAlmostEqual({x.port: x.got for x in m.rows}[".use"], 8, delta=0.2)
+        self.assertIn("train LCL", "\n".join(m.lines))
+        with self.assertRaises(Misuse) as got:
+            measure(d, lay, t, trains=["at=Mine to=Nowhere:full"])
+        self.assertIn("no stop is named Nowhere", str(got.exception))
+
+    def test_X14_the_words_of_the_train_script(self):
+        """put, list, orders, stop, go and what each refuses; a crowded line is told."""
+        import json
+        from fk.oracle.oracle import Oracle, FORCE
+        from fk.planner.play import LIBRARY_DIR, lua_args
+        d, lay = network("network")
+        with open(os.path.join(LIBRARY_DIR, "train.lua"), encoding="utf-8") as f:
+            script = f.read()
+        with Oracle(name="trains", research="all", catalog=CAT) as o:
+            o.paste(lay, design=d)
+            call = lambda *w: json.loads(o._send(lua_args([*w, f"force={FORCE}"]) + "\n" + script))      # noqa: E731
+            self.assertEqual(call("list"), {"ok": True, "trains": {}})
+            for words, why in ((("put", "at=North", "to=North:5s,South:noon"), "noon is no WHEN"), (("put", "at=North", "to=North"), "is not STOP:WHEN"),
+                               (("put", "at=North", "to=North:5s", "cars=CC"), "cars=CC"), (("put", "at=X", "to=North:5s"), "no stop is named X"),
+                               (("put", "at=North", "to=North:5s", "fuel=stone:3"), "no ITEM:COUNT that burns"),
+                               (("put", "at=North", "to=North:5s", "cars=LCCCCCCCCL"), "does not fit"), (("go", "train=9"), "no train 9"), (("x",), "no command x")):
+                got = call(*words)
+                self.assertFalse(got["ok"])
+                self.assertIn(why, got["why"])
+            self.assertNotIn("warning", o.train("at=North to=North:2s,South:2s,East:2s"))
+            self.assertIn("a train at it", call("put", "at=North", "to=North:2s")["why"])
+            o.train("at=South to=North:2s,South:2s,East:2s")
+            self.assertIn("room for 3", o.train("at=East to=North:2s,South:2s,East:2s")["warning"])
+            one, *_ = rows = call("list")["trains"]
+            self.assertEqual(([t["cars"] for t in rows], one["orders"]), (["LCL"] * 3, ["North", "South", "East"]))
+            self.assertEqual(call("stop", f"train={one['train']}")["train"]["state"], "manual control")
+            self.assertEqual(call("orders", f"train={one['train']}", "to=East:full+10s")["train"]["orders"], ["East"])
+            self.assertTrue(call("remove", f"train={one['train']}")["ok"])
+
     def test_O9_a_train_that_cannot_turn_back(self):
         d, lay = network("network")
         m = X.run_trains(d, lay, trains=1, train="LC", minutes=1, warmup=0.1, catalog=CAT)

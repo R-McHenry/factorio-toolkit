@@ -580,7 +580,9 @@ Rails stand on a grid of their own, of two tiles: part 21.
   own. A train is sent to one of the stops that have room for it, stands there for the seconds asked, and is sent on; a stop
   is taken until its train is out of it. The result counts the arrivals at each stop and a minute, and says for what share of the
   time the trains drove, were held at a signal, stood at a stop or had no free stop to go to. A train that stands for good, a stop
-  no train came to and two stops with no way between them are findings. Cargo is not part of it.
+  no train came to and two stops with no way between them are findings. These trains carry nothing. A measurement (O2)
+  may run with trains as well, each in the words that ask a game for one: what they carry between stations is then in the
+  figures, and the result says what each train does.
 
 ## 11. Default policies
 

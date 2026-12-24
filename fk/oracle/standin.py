@@ -700,6 +700,23 @@ local bn = top{'turbo-transport-belt', 'express-transport-belt', 'fast-transport
 local ln = top{'turbo-loader', 'express-loader', 'fast-loader', 'loader'}"""
 
 
+def lua_revive_trains() -> str:
+    """Build the ghosts of trains with the fuel they ask for, and let them drive -> the ghosts left."""
+    return f"""local s, t = game.get_surface({lua_q(SURFACE)}), nil
+for _, g in pairs(s.find_entities_filtered{{type = 'entity-ghost', ghost_type = {{'locomotive', 'cargo-wagon', 'fluid-wagon'}}}}) do
+  local plan = g.insert_plan
+  local _, e, proxy = g.revive{{return_item_request_proxy = true}}
+  if e then
+    for _, p in pairs(plan or {{}}) do for _, at in pairs(p.items.in_inventory or {{}}) do
+      e.insert{{name = type(p.id.name) == 'string' and p.id.name or p.id.name.name, count = at.count or 1}} end end
+    if proxy and proxy.valid then proxy.destroy() end
+    t = e.train
+  end
+end
+if t then t.manual_mode = false end
+rcon.print(s.count_entities_filtered{{type = 'entity-ghost', ghost_type = {{'locomotive', 'cargo-wagon', 'fluid-wagon'}}}})"""
+
+
 def lua_stand_chest_loader(catalog, chest: Unit, loader: Unit, ltype: str) -> str:
     """A steel chest and a loader of ``ltype`` (``input`` or ``output``) on it, the fastest
     loader the game has; prints ``<chest unit> <loader name> <the loader's container unit or 0>``."""

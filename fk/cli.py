@@ -974,6 +974,8 @@ def cmd_oracle(args) -> int:
     p.add_argument("--minutes", type=float, default=5, help="trains: minutes of the game that are counted (5)")
     p.add_argument("--fuel", default="coal", help="trains: what the locomotives burn (coal)")
     p.add_argument("--seed", type=int, default=1, help="trains: another number, other orders")
+    p.add_argument("--put", action="append", default=[], metavar="\"at=STOP to=STOP:full,STOP:empty\"", help="measure: a train "
+                   "that runs meanwhile, in the words of train.lua; once for each")
     o = p.parse_args(args)
     if o.word == "trains":                  # O9: no hand moves an item, so no research is asked
         if not o.layout:
@@ -995,7 +997,7 @@ def cmd_oracle(args) -> int:
         raise _misuse("fk oracle measure SOURCE LAYOUT: name the layout")
     return _oracle_lines(api.measure(design, api.read_layout(o.layout), table, ticks=o.ticks,
                                      warmup=o.warmup, factorio=o.factorio, terrain=terrain,
-                                     research=o.research),
+                                     research=o.research, trains=o.put),
                          "oracle")
 
 

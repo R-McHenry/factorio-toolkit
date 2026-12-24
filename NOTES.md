@@ -5818,3 +5818,14 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
 - **Rail ports in a Stack** mate like belts (M21). A Stack may now stand by a face of its first cell (M47), belts too.
 - **One finding for one mistake:** what stands against a misplaced module is off by the same tile and is not named again.
 - `examples/rails` holds no rail any more; `parts.py` and its entity lists are gone, and the modules are the library's `rail.fk`.
+- **Trains are measured in the oracle** (O9, `oracle/trains.py`). A fixed order of stops locks two trains that want each other's place, which
+  says nothing about the track, so a dispatcher in the scenario sends each train to a stop with room and keeps a stop taken until its train
+  is out, as the game does. `network.fk`: 8.5 arrivals a minute with 2 trains; `sidings.fk`: 9.8 with 3.
+- **Cargo.** A train is not part of a layout: it drives off, and "built" and "compare" would never hold. It is a plan line (`library/train.lua`),
+  pasted as ghosts from a blueprint string with its fuel and its orders. In the game (2.1.28) robots built one of three carriages from
+  storage, joined, fuelled, and it left by its orders.
+- `Load` and `Unload` have a belt behind each row of chests. A first form gave the chests to the router as cell ports: it used one chest of
+  twelve for a small rate and the others held 1,460 ore for good. The chests take 4 stacks each, a little over a wagon.
+- **`measure(trains=...)`:** `examples/rails/ore.fk` at 8 ore a second gets 8.000 with one train; at 15 asked one train gives 11.7. Two trains between two
+  stops of one place each carry nothing: neither can leave first. `put` says so.
+- **`fk draw`** (V10) is a plan and not a picture: SVG, stdlib only, no game. `fk picture` stays the game's own graphics.

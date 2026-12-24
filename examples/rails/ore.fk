@@ -1,0 +1,21 @@
+# Ore goes by train: a mine's belt fills a station, a train carries the ore along a road, and another station gives it to a
+# belt again. The two ends are open: a mine feeds `dig`, a smelter takes from `use`.
+#   python3 -m fk compile examples/rails/ore.fk --research none
+#   python3 -m fk oracle measure examples/rails/ore.fk examples/rails/out/ore.fkp --research none \
+#       --put "at=Mine to=Mine:full+20s,Steel:empty+20s fuel=coal:40"
+# In a game: paste it, and ask for the train in the plan:
+#   game --file train.lua put at=Mine to=Mine:full+20s,Steel:empty+20s fuel=coal:40
+import Straight, Split, Load, Unload from "rail.fk"
+
+box (-60, -20) (100, 30)
+
+road = Straight<n=14> @(0, 0)
+a = Split @road.w by road
+b = Split @road.e by road
+mine = Load<name="Mine", item=iron-ore> @a.line by line
+steel = Unload<name="Steel", item=iron-ore> @b.line by line
+
+port dig: in iron-ore @(-60, 1, w) rate=8/s
+port use: out iron-ore @(100, 6, e) rate=8/s
+net dug: dig -> mine.in
+net used: steel.out -> use

@@ -11,6 +11,10 @@
 #   s = Split @road.e by road
 #   home = Station<name="Iron"> @s.line by line
 #
+# Load and Unload are stations with hands and chests, joined to belts by nets. The trains themselves are plan lines, built by
+# robots from storage and sent by their orders (train.lua says every word):
+#   game --file train.lua put at=Mine to=Mine:full,Steel:empty fuel=coal:40
+#
 # A track each way, trains keeping to the right: the road between places. Its tracks are four tiles apart.
 interface Road { come: in track   go: out track @4 }
 
@@ -108,4 +112,27 @@ module Station<name, n = 14> box (0, -1) (2 * $n - 1, 3) {
   set stop: station = $name, manual_trains_limit = 1
   plug line: Line @(0, 1, w)
   track main wait: line, stop
+}
+
+# A station whose train is emptied: twelve hands take from its wagon into chests, twelve more from the chests onto belts, and one
+# belt leaves it past the end of the track: `net iron: home.out -> smelter.ore`. It gives a full belt while its chests hold
+# anything. The train is LCL, its wagon the second carriage; for a longer train copy the module and stand a second
+# entity list 7 tiles further back. Its hands need power.
+module Unload<name, item, n = 14, hand = fast-inserter, chest = iron-chest, stacks = 4, belt = transport-belt> box (0, -4) (2 * $n, 5) {
+  s = Literal<file="ents/unload.ent", hand=$hand, chest=$chest, stacks=$stacks, belt=$belt> @(2 * $n - 2, 0)
+  set stop: station = $name, manual_trains_limit = 1
+  plug line: Line @(0, 1, w)
+  track main wait: line, stop
+  port out: out $item @(2 * $n, 1, e)
+}
+
+# A station whose train is filled: a belt comes in past the end of the track, `net ore: drills.out -> mine.in`, and is split to
+# both sides; hands fill twelve chests, and twelve more the wagon. The chests are what a train finds waiting. Each takes `stacks`
+# stacks: 4 in twelve chests are a little more than the 40 stacks a wagon holds.
+module Load<name, item, n = 14, hand = fast-inserter, chest = iron-chest, stacks = 4, belt = transport-belt, splitter = splitter> box (0, -4) (2 * $n + 3, 5) {
+  s = Literal<file="ents/load.ent", hand=$hand, chest=$chest, stacks=$stacks, belt=$belt, splitter=$splitter> @(2 * $n - 2, 0)
+  set stop: station = $name, manual_trains_limit = 1
+  plug line: Line @(0, 1, w)
+  track main wait: line, stop
+  port in: in $item @(2 * $n + 3, 1, e)
 }
