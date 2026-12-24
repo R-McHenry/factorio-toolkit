@@ -1,0 +1,40 @@
+# Processors: processing units from plates, plastic and acid in electromagnetic plants, 0.6 a second, no modules or beacons.
+# An electromagnetic plant (4x4, cells -2..1): a fluid in on the west side, items over its cells.
+module Plant<recipe> box (-2, -2) (1, 1) {
+  m = Literal<file="ents/works.ent", entity=electromagnetic-plant, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-2, -2) (1, 1)
+  port take: out @cells box (-2, -2) (1, 1)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+}
+# Processors
+#   copper    in, west side, row 3    6.8 a second (plates)      plastic   in, west side, row 19   1.1 a second
+#   iron      in, west side, row 9    6.1 a second (plates)      acid      in, west side, row 22   2 a second
+#   out       east side, row 9        0.6 a second
+# Nine plants, 18 MW at most. Cable passes straight from its makers to the circuits beside them.
+module Processors box (0, 0) (41, 23) {
+  k1 = Plant<recipe=copper-cable> @(7, 5)
+  g1 = Plant<recipe=electronic-circuit> @(12, 5)
+  k2 = Plant<recipe=copper-cable> @(7, 14)
+  g2 = Plant<recipe=electronic-circuit> @(12, 14)
+  r1 = Plant<recipe=advanced-circuit> @(23, 5)
+  k3 = Plant<recipe=copper-cable> @(23, 10)
+  r2 = Plant<recipe=advanced-circuit> @(23, 15)
+  p1 = Plant<recipe=processing-unit> @(34, 5)
+  p2 = Plant<recipe=processing-unit> @(34, 14)
+  port copper: in copper-plate @(0, 3, w)
+  port iron: in iron-plate @(0, 9, w)
+  port plastic: in plastic-bar @(0, 19, w)
+  port acid: in sulfuric-acid @(0, 22, w)
+  port out: out processing-unit @(41, 9, e)
+  net cu: copper -> k1.feed, k2.feed, k3.feed
+  net fe: iron -> g1.feed, g2.feed
+  net kb1: k1.take -> g1.feed
+  net kb2: k2.take -> g2.feed
+  net kb3: k3.take -> r1.feed, r2.feed
+  net gc: g1.take, g2.take -> r1.feed, r2.feed, p1.feed, p2.feed
+  net pl: plastic -> r1.feed, r2.feed
+  net rc: r1.take, r2.take -> p1.feed, p2.feed
+  net ac: acid -> p1.in1, p2.in1
+  net o: p1.take, p2.take -> out
+}

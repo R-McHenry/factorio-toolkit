@@ -16,6 +16,7 @@ One line each. **Finished** means: stands anywhere, ports and rates written, par
 | **OilWorks** | `modules/oil.fk` | plastic and sulfur from crude, water and coal: three refineries, two plants | **finished** at its one size: 120 plastic a minute with sulfur backed up; 64 and 66 when both run free, which is all the gas (27 a second). Blue science at 30 needs 90 and 15. At -120,-140 |
 | **RedCircuits**<m, n> | `modules/redcircuits.fk` | red circuits from plates and plastic, asked for 45 a minute | **finished** at n = 6: 44 to 46 a minute for 7 minutes, at -120,-140 |
 | **BluePacks**<m, engines, n> | `modules/blue.fk` | blue packs from red circuits, sulfur, iron and steel | **finished** at n = 8, engines = 7: 30 a minute for 7 minutes, at -120,-140 |
+| **LowDensity** | `modules/cast.fk` | low density structures cast in foundries from ore, calcite and plastic: the middle's hinge (M9) | **finished** at its one size: 51 a minute (0.85 a second) for 7 minutes against 0.8 drawn and 0.6 wanted, 10 to 11 MW, no modules or beacons, at -120,-140 |
 | Reader, Board, Inside, Outside | `modules/loop.fk` | the pieces a mall is written from | parts of FirstMall, not used alone |
 | Bench, PitPair | `opening.fk` | the opening's robot-fed makers and burner pits | scaffolding of F1; shown only there |
 

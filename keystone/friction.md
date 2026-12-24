@@ -8,3 +8,6 @@ Where the toolkit got in the way: the command, what it said, what I expected, wh
   `fk alerts --sim`, whose `no-material` line names the item and the cells.
 
 - `route` calls it a "search defect" when a machine of mine stands right on the cell outside a module's port. Expected: the finding to name what stands there.
+
+- A source with one consumer beside it and another by belt (`net k: a.take -> b.feed, c.feed`): `route` and `judge` pass, then `write_layout` raises
+  `InvariantError: shared inserter names undeclared net c:p1`. Expected: a routed net, or a finding from the router. What works: a source of its own for each.

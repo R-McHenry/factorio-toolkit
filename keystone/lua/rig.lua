@@ -20,9 +20,9 @@ local function armed(name, x, y, d, dx, dy, half, item, sizes)
     local c = make("infinity-chest", hx + dx, hy + dy) if c then c.set_infinity_container_filter(1, {name = item, count = 200, mode = "at-least"}) end end end
 local function row(count, f) for i = 1, count do f(x0 + W * (i - 0.5) / count) end end
 local R, G = kv.rocketammo or "rocket", kv.ammo or "piercing-rounds-magazine"
-row(n("rail", 8), function(x) armed("railgun-turret", math.floor(x) + 0.5, y0 + 2.5, 0, 0, 1, 2.5, "railgun-ammo", {"huge", "big"}) end)
+row(n("rail", 8), function(x) armed("railgun-turret", math.floor(x) + 0.5, y0 + 2.5, 0, 0, 1, 2.5, "railgun-ammo", kv.rails == "all" and {"huge", "big", "medium"} or {"huge", "big"}) end)
 row(n("gun", 10), function(x) armed("gun-turret", math.floor(x), y0 + 9, 0, 0, 1, 1, G, {"small", "medium"}) end)
-row(n("rocket", 6), function(x) armed("rocket-turret", math.floor(x) + 0.5, y0 + 13.5, 0, 0, 1, 1.5, R, {"medium", "big"}) end)
+row(n("rocket", 6), function(x) armed("rocket-turret", math.floor(x) + 0.5, y0 + 13.5, 0, 0, 1, 1.5, R, (kv.rockets == "medium" and {"medium"} or {"medium", "big"})) end)
 row(n("laser", 0), function(x) local e = make("laser-turret", math.floor(x), y0 + 18, 0) if e then aim(e, {"small"}) end end)
 for i = 1, n("flank", 2) do local y = math.floor(y0 + 20 + (L - 28) * (i - 0.5) / n("flank", 2)) + 0.5
   armed("railgun-turret", x0 + 2.5, y, 12, 1, 0, 2.5, "railgun-ammo", {"huge", "big"}) armed("railgun-turret", x1 + 1 - 2.5, y, 4, -1, 0, 2.5, "railgun-ammo", {"huge", "big"})
