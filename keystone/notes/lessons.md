@@ -90,3 +90,7 @@
 - **A box ordered out takes the spider in it along**: it is marked, stands still for ever and its robots with it. Order round it. And it does not cross lava: the way west from 14,-139 goes round by -12,-100.
 - **A start from a stage's save leaves out what that stage's plan still had to say.** R1's second load of circuits never came, and M3 waited half an hour for two chests. Rehearse with the stage before in the plan.
 - **Every far works needs a guard on every side with nests behind it** (`lua/threat.lua X,Y` lists nests, worms, stands and their rounds by distance): M8b was open to the south, where eleven nests lay 80 cells off, and lost half of itself at hour 8.6. One strike from a depot on that side took them all for three turrets.
+- **Home's copper ore is gone at hour 5.5** (`fur.lua`-style counts: 22 of 25 drills on empty ground), and red science, circuits and the mall lived on scraps: blue packs at 5 a minute instead of 30, the silo known an hour late. M3's far copper takes the line over (`make_homecopper.py`). Look at what the drills say, not only at what the belts carry.
+- **One reactor is 40 MW, and the base asks that much at hour 7.** `lua/plant.lua` shows cells, heat and load. `make_react.py` sets a second one beside it.
+- **Two kinds of packs on one lane stop each other** as soon as a study wants only one of them: white comes down only when the last military study is done.
+- **A drill on uranium is refused before uranium mining is known; a request to a pad in the second it is built is answered "gone".**

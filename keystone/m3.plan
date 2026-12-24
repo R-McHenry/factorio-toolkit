@@ -140,7 +140,7 @@ s: paste out/m3_smelt.fkp @0,0 ghosts force
   paste out/m3_hop.fkp @0,0 ghosts force
   at +20s
   save m3b
-  decon 153,61,153,61                       # home's red circuits stood for want of 1.5 copper a second, and blue packs came at 5 a minute instead of 30: a branch off the far copper
+  decon 153,87,153,87                       # home's copper ore is gone at hour 5.5: from here on the far copper feeds its line (make_homecopper.py)
   at +10s
   paste out/home_copper.fkp @0,0 ghosts
 ]
