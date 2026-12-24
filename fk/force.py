@@ -28,8 +28,8 @@ from functools import lru_cache
 
 from .report import Misuse
 
-__all__ = ["Force", "NoForce", "force", "stated", "hands", "research_of", "force_of", "OPTIONS",
-           "clear"]
+__all__ = ["Force", "NoForce", "force", "stated", "hands", "research_of", "force_of",
+           "that_count", "OPTIONS", "clear"]
 
 #: what a compile may state
 OPTIONS = ('research="none"', 'research="all"', 'research=["TECHNOLOGY", ...]')
@@ -113,6 +113,15 @@ def force_of(research) -> Force:
                  1 + bonus["bulk-inserter-capacity-bonus"], 1 + bonus["belt-stack-size-bonus"])
     # TEST: F2 research none gives hands (1, 1), all (4, 12) with belt stack 4, a named
     #       technology counts its prerequisites; an unknown name is refused
+
+
+def that_count(technologies) -> object:
+    """Of the technologies a force has, those that change what a force gives here (a hand, the belt
+    stack), as a research to state: a long list of researched technologies in its short form."""
+    techs = _techs()
+    gives = {"inserter-stack-size-bonus", "bulk-inserter-capacity-bonus", "belt-stack-size-bonus"}
+    got = {t for t in technologies if gives & set((techs.get(t) or {}).get("effects") or ())}
+    return research_of(got) if got else "none"
 
 
 def force(research=None) -> Force:

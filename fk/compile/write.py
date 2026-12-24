@@ -37,7 +37,16 @@ def write_layout(layout, path: str, *, catalog=None) -> Written:
         layout = dataclasses.replace(layout, wires=others + tuple(copper))
     out = text.dumps(layout, cat)
     import os
-    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    folder = os.path.dirname(os.path.abspath(path))
+    os.makedirs(folder, exist_ok=True)
+    from ..force import stated
+    from ..layout import made as mademod
+    made = mademod.of(layout.node)
+    if made is not None:                    # L6: the design it came from, as a comment
+        if made.research is None and stated() is not None:
+            made = dataclasses.replace(made, research=stated().research)
+        head, _, rest = out.partition("\n")
+        out = f"{head}\n{mademod.line(made, folder)}\n{rest}"
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(out)
     return Written(path=path, entities=len(layout.entities),

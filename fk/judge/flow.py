@@ -34,7 +34,7 @@ from ..facts import rates
 from . import lanes as lanesmod
 
 __all__ = ["CutEl", "Flow", "NetFlow", "solve", "alone", "together", "net_flow", "cut",
-           "reserved_for"]
+           "reserved_for", "loads"]
 
 INF = float("inf")
 _BIG = 1e9
@@ -471,6 +471,13 @@ def _first_come(lg, ok, ends, reserved) -> dict:
 def together(lg, flat_net, shared=()) -> dict:
     """{port: rate} with every connection capped at its figure (A4)."""
     return net_flow(lg, flat_net, shared).together
+
+
+def loads(lg, flat) -> dict:
+    """{net: Flow}: each net with all its connections drawing at once, as the judge grades it.
+    ``through`` is what each lane then carries for it and ``cut`` the pieces that hold it there."""
+    return {fn.net: _together(lg, lanesmod.usable(lg, fn.net), _ends(lg, fn),
+                              reserved_for(lg, flat, fn.net)) for fn in flat.nets}
 
 
 def _alone_of(lg, ok, ends, mine, reserved) -> Flow:

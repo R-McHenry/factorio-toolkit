@@ -20,6 +20,8 @@ def _with(design, **fields):
     for k, v in fields.items():
         if isinstance(v, dict):
             fields[k] = Frozen(v)
+    from ..layout import made
+    made.edited(design.root)            # L6
     return dataclasses.replace(design, **fields)
 
 

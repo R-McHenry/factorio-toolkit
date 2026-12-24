@@ -12,3 +12,6 @@ native/fkroute/target/
 
 # step stores of compiles (saved step results)
 **/out/store/
+
+# what `fk atlas` writes beside layouts
+**/out/atlas/

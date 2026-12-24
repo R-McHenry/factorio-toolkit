@@ -6,6 +6,7 @@ function, and prints what it returned. Nothing is computed here.
     fk compile [SCRIPT | SOURCE.fk] [--fresh] [--background] | fk compile status|stop|wait     B5, B6
     fk seeds LAYOUT NET                                                               S5
     fk picture LAYOUT [--box X0,Y0,X1,Y1] [--zoom N] [--terrain FILE] [--empty]       V1
+    fk atlas PATH ... [-o DIR] [--background] | fk atlas status | stop                AT1, AT7-AT10
     fk ratio ITEM RATE                                                                K24
     fk rates SOURCE [--output PORT=RATE]                                              K24
     fk terrain read AREA -o FILE                                                      Z2
@@ -303,6 +304,54 @@ def cmd_picture(args) -> int:
         return OK
     _print(r, f"picture: not drawn: {r.why}")
     return FOUND
+
+
+def cmd_atlas(args) -> int:
+    from .atlas import serve
+    if args[:1] == ["status"]:
+        have = serve.running()
+        for s in have:
+            print(f"{s['url']}  {s['name']}  (pid {s['pid']}, {s['bundle']})")
+        if not have:
+            print("no page is served")
+        return OK
+    if args[:1] == ["stop"]:
+        if len(args) > 2:
+            raise _misuse("atlas stop takes one name: fk atlas stop [NAME|PORT|all]")
+        ended = serve.stop(args[1] if len(args) > 1 else None)
+        print("\n".join(f"stopped {s['name']} ({s['url']})" for s in ended) or "no page is served")
+        return OK
+    p = _parser("atlas", "Write a factory as a folder of data and show it as a page to explore, "
+                "until stopped (AT1, AT9). `fk atlas status` lists the pages that are served, `fk "
+                "atlas stop [NAME|PORT|all]` ends them.")
+    p.add_argument("paths", nargs="*", metavar="PATH",
+                   help="a source or its layout, a folder of layouts, a game folder, a play's "
+                   "record or plan, a saved reading, a terrain file, measured rates; any of them "
+                   "together (default: the current folder)")
+    p.add_argument("-o", "--output", metavar="DIR", help="the bundle's folder (default: the game "
+                   "folder's atlas, or out/atlas/NAME beside what is named)")
+    p.add_argument("--title", help="the page's title (default: the bundle's name)")
+    p.add_argument("--research", metavar="none|all|NAME,NAME", help="the force's research for a "
+                   "layout that does not say its own (F2)")
+    p.add_argument("--write", action="store_true", help="write the bundle whole and serve nothing")
+    p.add_argument("--background", action="store_true", help="serve it from a process of its own")
+    p.add_argument("--no-open", action="store_true", help="do not open the page in the browser")
+    p.add_argument("--port", type=int, help=f"the port (default: the first free from {serve.PORT})")
+    p.add_argument("--page", metavar="DIR", help="another folder of the page's files")
+    p.add_argument("--workers", type=int, metavar="N", help="how many blocks are judged at once")
+    o = p.parse_args(args)
+    from .atlas import call
+    paths = o.paths or ["."]
+    if o.write:
+        return _print(call.atlas(*paths, out=o.output, title=o.title, research=o.research,
+                                 workers=o.workers))
+    page = serve.page_dir(o.page)
+    if o.background:
+        r = call.start(args, paths, o.output)
+    else:
+        r = call.serve(paths, o.output, page=page, port=o.port, title=o.title,
+                       research=o.research, workers=o.workers, show=not o.no_open)
+    return _print(r)
 
 
 def cmd_ratio(args) -> int:
@@ -1018,7 +1067,8 @@ _VIEWS = ("read", "inspect", "walk", "census", "stock", "look")
 _WRITES = ("paste", "remove", "decon", "turn", "recipe", "request", "wire", "cut",
            "upgrade", "research", "carry", "game", "speed", "warn")
 
-COMMANDS = {"compile": cmd_compile, "seeds": cmd_seeds, "picture": cmd_picture, "ratio": cmd_ratio,
+COMMANDS = {"compile": cmd_compile, "seeds": cmd_seeds, "picture": cmd_picture, "atlas": cmd_atlas,
+            "ratio": cmd_ratio,
             "rates": cmd_rates,
             "terrain": cmd_terrain, "compare": cmd_compare, "sim": cmd_sim, "oracle": cmd_oracle,
             "corpus": cmd_corpus, "check": cmd_check}
@@ -1039,6 +1089,8 @@ _WHAT = {
               "run a make script, or the default compile of a source"),
     "seeds": ("fk seeds LAYOUT NET", "a net's route as it stands, as seed lines"),
     "picture": ("fk picture LAYOUT", "draw a layout to an image"),
+    "atlas": ("fk atlas PATH ... | status | stop", "a factory as a page to explore: its map, nets, "
+              "rates and run"),
     "ratio": ("fk ratio ITEM RATE", "the machines and raw inputs a rate of an item takes"),
     "rates": ("fk rates SOURCE", "what each machine of a design carries at its asks"),
     "terrain": ("fk terrain read X0,Y0,X1,Y1 -o FILE", "keep the ground of an area in a file"),

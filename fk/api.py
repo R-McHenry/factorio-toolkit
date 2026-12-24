@@ -15,6 +15,7 @@ run bare, the same call returns the same value (B21).
 from __future__ import annotations
 
 import functools
+import os as _os
 from dataclasses import dataclass as _dataclass, field as _field
 from .compile.context import step as _step, say, finding, Stopped, out_dir, stop_requested
 from .compile.checks import checks as _checks, stop_on, CHECKS, Checked
@@ -27,7 +28,7 @@ from .design.model import (Design, Instance, Port, Net, Connection, PowerNet, Si
 from .design.elaborate import elaborate as _elaborate
 from .design import search as _search, edit as _edit, power as _power
 from .layout import Layout, Entity, InstRec, WireRec, loads as layout_loads, dumps as layout_dumps
-from .layout import text as _text, ops as _ops
+from .layout import text as _text, ops as _ops, made as _made
 from .asks import AskRow, AskNet, AskTable
 from .asks import step as _asks, policy as _policy
 from .router import Options, Effort, Obstacles, Routed, RouteRec, UnitRec, Plan
@@ -117,7 +118,14 @@ def elaborate(source, params=None, **kw):                  # source -> Design
     """``fk.design.elaborate.elaborate`` as a step. ``module=KIND`` (B9): the module kind alone,
     its body the top level in its own frame, ``params`` its parameters."""
     where = _Where(_file(source, "design")) if isinstance(source, str) else source
-    return _elaborate_keyed(where, params, read=_read_by(source), **kw)
+    got = _elaborate_keyed(where, params, read=_read_by(source), **kw)
+    if isinstance(source, str):                 # L6: a layout written from it says so
+        f = force_stated()
+        _made.note(got.root, _made.Made(_os.path.abspath(source), dict(params) if params else None,
+                                        kw.get("module"), f.research if f is not None else None))
+    return got
+
+
 asks = _step("asks")(_asks.asks)                            # Design -> AskTable (A3)
 
 

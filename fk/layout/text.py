@@ -42,6 +42,7 @@ layout's table is the key of its entity.)
 from __future__ import annotations
 
 import functools
+import os
 import re
 import shlex
 
@@ -246,7 +247,12 @@ def area_frame(area):
 
 # -- reading ---------------------------------------------------------------------------------------
 
+_QUOTED = re.compile(r"[\"'\\#]")
+
+
 def _shell(raw, where):
+    if raw.isascii() and not _QUOTED.search(raw):
+        return raw.split()                      # what ``shlex`` gives such a line, 20 times faster
     try:
         return shlex.split(raw, comments=True, posix=True)
     except ValueError as exc:
@@ -393,8 +399,13 @@ def dumps(layout: Layout, catalog=None) -> str:
 def load(path: str, design=None) -> Layout:
     """A ``.fkp`` file -> a ``Layout``. With ``design`` the layout stands in the design's root
     (its origin is the design's origin), so every step that takes (design, layout) reads it."""
+    from . import made
     with open(path, encoding="utf-8") as f:
-        got = loads(f.read(), path=path)
+        text = f.read()
+    got = loads(text, path=path)
+    came = made.parse(text, os.path.dirname(os.path.abspath(path)))
+    if came is not None:
+        made.note(got.node, came)               # L6: written again, it says so again
     if design is not None:
         from .ops import stand_in
         got = stand_in(design, got)
