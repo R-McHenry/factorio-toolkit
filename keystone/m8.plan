@@ -2,9 +2,23 @@
 from m4b
 decon 506,-142,506,-142                    # for the splitter into M3's copper ore
 paste out/m8_frame.fkp @0,0 ghosts force
-[ l: paste out/m8_trunk.fkp @0,0 ghosts force
-  r: paste out/m8_ports.fkp @0,0 ghosts force
+[ r: paste out/m8_ports.fkp @0,0 ghosts force
   when built r
+  # south (written by make_creep.py)
+  cp: paste out/creep_c.fkp @0,0 ghosts force
+  when built cp
+  when have passive-provider-chest >= 2
+  cd: paste out/depot_c.fkp @0,0 ghosts force
+  when built cd
+  when have gun-turret >= 60 and have firearm-magazine >= 1020
+  carry gun-turret 60 in @525,-45 --name passive-provider-chest
+  carry firearm-magazine 1020 in @526,-45 --name passive-provider-chest
+  at +2m
+  game --file lua/creep.lua go port=528,-48 blocks=5 rounds=16
+  at +3m
+  so: game --file lua/around.lua 528,-30 60
+  # end of south
+  l: paste out/m8_trunk.fkp @0,0 ghosts force
   paste out/m8_drillpoles.fkp @0,0 ghosts
   m: paste out/m8_mine.fkp @0,0 ghosts force
   paste out/yard_frame.fkp @0,0 ghosts     # light for the trunk's end, and for M6's benches
@@ -14,6 +28,26 @@ paste out/m8_frame.fkp @0,0 ghosts force
   save m8b
   when made space-platform-foundation >= 300
   save m8
+]
+[ when done so                             # (written by make_creep.py) the second strike and the stands, while the works go up
+  when have gun-turret >= 48 and have firearm-magazine >= 816
+  carry gun-turret 48 in @525,-45 --name passive-provider-chest
+  carry firearm-magazine 816 in @526,-45 --name passive-provider-chest
+  at +2m
+  game --file lua/creep.lua go port=528,-48 blocks=4 rounds=16
+  at +3m
+  game --file lua/creep.lua back port=528,-48 keep=483,-47,492,-40;509,-44,518,-37;537,-46,546,-39;563,-61,572,-54;543,-109,552,-102;501,-115,510,-108
+  decon 525,-45,526,-45
+  sg0: paste out/guns12.fkp @456,-50 ghosts force
+  game --file lua/arm.lua 455,-51,463,-45 firearm-magazine=12
+  sg1: paste out/guns12.fkp @484,-46 ghosts force
+  game --file lua/arm.lua 483,-47,491,-41 firearm-magazine=12
+  sg2: paste out/guns12.fkp @510,-43 ghosts force
+  game --file lua/arm.lua 509,-44,517,-38 firearm-magazine=12
+  sg3: paste out/guns12.fkp @538,-45 ghosts force
+  game --file lua/arm.lua 537,-46,545,-40 firearm-magazine=12
+  sg4: paste out/guns12.fkp @564,-60 ghosts force
+  game --file lua/arm.lua 563,-61,571,-55 firearm-magazine=12
 ]
 on keep repeat 1m when alert no-research do research stone-wall military-2 military-science-pack bulk-inserter inserter-capacity-bonus-1
 on tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)

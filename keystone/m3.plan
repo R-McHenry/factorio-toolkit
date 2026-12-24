@@ -102,7 +102,7 @@ s: paste out/m3_smelt.fkp @0,0 ghosts force
   at +2m
   game --file lua/creep.lua go port=488,-100 blocks=5 rounds=16
   at +3m
-  game --file lua/creep.lua back port=488,-100 keep=543,-109,552,-102;507,-161,516,-154;421,-151,430,-144;453,-126,462,-119;501,-115,510,-108
+  game --file lua/creep.lua back port=488,-100 keep=455,-51,464,-44;483,-47,492,-40;509,-44,518,-37;537,-46,546,-39;543,-109,552,-102;507,-161,516,-154;421,-151,430,-144;453,-126,462,-119;501,-115,510,-108
   decon 490,-105,491,-105
   k0: paste out/guns12.fkp @564,-158 ghosts force
   game --file lua/arm.lua 563,-159,571,-153 firearm-magazine=8

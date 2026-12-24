@@ -11,11 +11,12 @@ write("creep_a", ["m big-electric-pole 351,-70", "a big-electric-pole 344,-44", 
 write("creep_b", ["m big-electric-pole 496,-127", "a big-electric-pole 484,-117", "b big-electric-pole 484,-107", "c big-electric-pole 486,-103", "r roboport 488,-100"], ["m a", "a b", "b c"])
 stand = lambda k, x, y, n=15, note="": [f"  {k}: paste out/guns12.fkp @{x},{y} ghosts force" + (f"      # {note}" if note else ""), f"  game --file lua/arm.lua {x - 1},{y - 1},{x + 7},{y + 5} firearm-magazine={n}"]
 FAR = {"k0": (564, -158), "k1": (564, -140), "k2": (562, -122), "k3": (544, -108), "k4": (530, -172), "k5": (508, -160), "c0": (364, -155), "c1": (392, -170), "c2": (422, -150), "c3": (380, -128), "o1": (396, -60), "o2": (454, -125), "o3": (502, -114)}
-DEPOT = {"a": [(351, -34), (352, -34)], "b": [(490, -105), (491, -105)]}
+DEPOT = {"a": [(351, -34), (352, -34)], "b": [(490, -105), (491, -105)], "c": [(525, -45), (526, -45)]}
 for t_, c_ in DEPOT.items(): write("depot_" + t_, [f"{k} passive-provider-chest {x},{y}" for k, (x, y) in zip("tr", c_)])
 A_GUARD = (356, -27)
+SOUTH = [(456, -50), (484, -46), (510, -43), (538, -45), (564, -60)]      # M8b's south side: eleven nests 80 cells off came at hour 8.6 and took half of it
 # every stand the plan wants to keep: R1's (the iron mines' and the ring's), the way's own, the far ones. What comes back from an attack is not to take them along
-STANDS = [(int(x), int(y), *((8, 6) if n == "12" else (4, 4))) for n, x, y in re.findall(r"paste out/guns(12|4)\.fkp @(-?\d+),(-?\d+)", open(os.path.join(HERE, "r1.plan")).read())] + [(352, -60, 8, 6), (286, -83, 8, 6)] + [(x, y, 8, 6) for x, y in FAR.values()]
+STANDS = [(int(x), int(y), *((8, 6) if n == "12" else (4, 4))) for n, x, y in re.findall(r"paste out/guns(12|4)\.fkp @(-?\d+),(-?\d+)", open(os.path.join(HERE, "r1.plan")).read())] + [(352, -60, 8, 6), (286, -83, 8, 6)] + [(x, y, 8, 6) for x, y in SOUTH] + [(x, y, 8, 6) for x, y in FAR.values()]
 def depot(tag): return ["  when have passive-provider-chest >= 2", f"  {tag}d: paste out/depot_{tag}.fkp @0,0 ghosts force", f"  when built {tag}d"]
 def strike(tag, port, blocks=3):
     """From a port with a depot of turrets and rounds beside it (one by one from the base's store they are shot as they come): blocks of twelve at once where the nests are when the order is given (lua/creep.lua). The robots are to have nothing else to do in these minutes."""
@@ -34,7 +35,15 @@ way += [l for k, (x, y) in FAR.items() for l in stand(k, x, y, 8)] + ["  at +1s"
     "  decon 191,16,191,17                       # M1's near coal hands this row of furnaces over to the far coal: last, or they stand cold", "  at +20s", "  paste out/m3_hop.fkp @0,0 ghosts force", "  at +20s", "  save m3b", "]"]
 # the cluster at 480,-45, beside M8b's ground, while the mine is built: at hour 6 it is four nests, at hour 8 it cost 110 turrets
 beside = ["[ when built m                             # (written by make_creep.py)"] + ["  at +1s", "  save m3n", "]"]
+# M8b's south: a port on the works' own poles, two strikes at the nests there, five stands that stay
+write("creep_c", ["m medium-electric-pole 517,-65", "a medium-electric-pole 517,-57", "b medium-electric-pole 518,-49", "c medium-electric-pole 524,-49", "r roboport 528,-48"], ["m a", "a b", "b c"])
+PC = (528, -48)
+south = ["  # south (written by make_creep.py)", "  cp: paste out/creep_c.fkp @0,0 ghosts force", "  when built cp"] + depot("c") + strike("c", PC, 5) + ["  so: game --file lua/around.lua 528,-30 60", "  # end of south"]
+later = ["[ when done so                             # (written by make_creep.py) the second strike and the stands, while the works go up"] + strike("c", PC, 4) + home("c", PC) + [l for k, (x, y) in enumerate(SOUTH) for l in stand(f"sg{k}", x, y, 12)] + ["]"]
 if __name__ == "__main__":
+    q = os.path.join(HERE, "m8.plan"); t = open(q).read()
+    t = re.sub(r"\[ when done so  .*?\n\]\n", "", re.sub(r"  # south .*?  # end of south\n", "", t, flags=re.S), flags=re.S)
+    t = t.replace("  when built r\n", "  when built r\n" + "\n".join(south) + "\n", 1); i = t.index("on keep"); open(q, "w").write(t[:i] + "\n".join(later) + "\n" + t[i:])
     q = os.path.join(HERE, "m3.plan"); t = open(q).read()
     for cut in (r"\[ # the way there.*?\n\]\n", r"\[ when built (?:b[pq]|r|m)  .*?\n\]\n"): t = re.sub(cut, "", t, flags=re.S)
     t = t.replace("s: paste out/m3_smelt.fkp @0,0 ghosts force\n", ""); i = t.index("on keep")
