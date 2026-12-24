@@ -54,11 +54,11 @@ from fulgora
   carry concrete 200 in @289,195 --name steel-chest
   when made cargo-landing-pad >= 4
   recipe @286,194 assembling-machine-2 boiler
-  when have pipe >= 24
-  carry pipe 24 in @289,193 --name steel-chest
-  when have stone-furnace >= 6
-  carry stone-furnace 6 in @289,194 --name steel-chest
-  when made boiler >= 10
+  when have pipe >= 32
+  carry pipe 32 in @289,193 --name steel-chest
+  when have stone-furnace >= 8
+  carry stone-furnace 8 in @289,194 --name steel-chest
+  when made boiler >= 12
   recipe @286,194 assembling-machine-2 heat-pipe
   when have copper-plate >= 360
   carry copper-plate 360 in @289,193 --name steel-chest

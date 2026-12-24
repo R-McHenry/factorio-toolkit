@@ -70,7 +70,7 @@ game --file ../spine/lua/limit.lua 304,185 6000
   carry pipe 8 in @289,189 --name steel-chest
   when have stone-furnace >= 2
   carry stone-furnace 2 in @289,190 --name steel-chest
-  when made boiler >= 12
+  when made boiler >= 14
   recipe @286,190 assembling-machine-2 barrel
   when have steel-plate >= 14
   carry steel-plate 14 in @289,189 --name steel-chest

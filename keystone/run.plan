@@ -3341,11 +3341,11 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry concrete 100 in @289,195 --name steel-chest --slot 17
       when made cargo-landing-pad >= 4
       recipe @286,194 assembling-machine-2 boiler
-      when have pipe >= 24
-      carry pipe 24 in @289,193 --name steel-chest --slot 21
-      when have stone-furnace >= 6
-      carry stone-furnace 6 in @289,194 --name steel-chest --slot 16
-      when made boiler >= 10
+      when have pipe >= 32
+      carry pipe 32 in @289,193 --name steel-chest --slot 21
+      when have stone-furnace >= 8
+      carry stone-furnace 8 in @289,194 --name steel-chest --slot 16
+      when made boiler >= 12
       recipe @286,194 assembling-machine-2 heat-pipe
       when have copper-plate >= 360
       carry copper-plate 100 in @289,193 --name steel-chest --slot 22
@@ -3693,7 +3693,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry pipe 8 in @289,189 --name steel-chest --slot 11
       when have stone-furnace >= 2
       carry stone-furnace 2 in @289,190 --name steel-chest --slot 41
-      when made boiler >= 12
+      when made boiler >= 14
       recipe @286,190 assembling-machine-2 barrel
       when have steel-plate >= 14
       carry steel-plate 14 in @289,189 --name steel-chest --slot 12

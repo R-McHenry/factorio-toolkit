@@ -33,7 +33,7 @@ for k in range(2):
 arms += ["]"]
 fill = ["[ # ground for the wet places: fifty stone to a cell"]
 for k in range(1, 6): fill += job("a", "landfill", 38, 38 * k)
-two = ["[ # bench c"] + pad(4) + job("c", "boiler", 6, 10) + job("c", "heat-pipe", 18, 24) + job("c", "burner-inserter", 1, 1) + ["  when research heating-tower      # opened by the first copper stromatolite the spider picks: the ship waits over Nauvis for them"] + job("c", "heating-tower", 3, 3)[:-1] + [
+two = ["[ # bench c"] + pad(4) + job("c", "boiler", 8, 12) + job("c", "heat-pipe", 18, 24) + job("c", "burner-inserter", 1, 1) + ["  when research heating-tower      # opened by the first copper stromatolite the spider picks: the ship waits over Nauvis for them"] + job("c", "heating-tower", 3, 3)[:-1] + [
     "  when have concrete >= 60", "  carry concrete 60 in @289,195 --name steel-chest", "]"]
 one = ["[ # bench b"] + job("b", "requester-chest", 7, 62) + job("b", "requester-chest", 12, 74) + job("b", "storage-chest", 4, 14) + job("b", "solar-panel", 11, 68) + job("b", "heat-exchanger", 2, 5) + job("b", "steam-turbine", 4, 21) + ["  when research productivity-module"] + job("b", "productivity-module", 8, 8) + job("b", "repair-pack", 200, 450)
 t = open(os.path.join(HERE, S, "spine.plan")).read().split("\n")
