@@ -74,6 +74,7 @@ compiled in 9 to 80 s with four processes beside it:
 | blue science 15 | ores, coal, crude oil, water | 13, 18 | 15.3 |
 | red, green and blue science, 30 of each | plates, coal, petroleum gas, water | 14, 22 | 30.0, 30.0, 30.2 |
 | production science 15 | plates, stone, coal, petroleum gas, water | 10, 19 | 15.0 |
+| utility science 10 | plates, coal, sulfur, lubricant, petroleum gas, water | 16, 26 | 9.4 and 10.0, its belts still filling after 25 minutes |
 | processing units 20, by three outlets | plates, coal, sulfur, petroleum gas, water | 14, 22 | 20.1 |
 | Bob's and Angel's red science 12 (`FK_PACK=bobang`) | two ores, wood, coal | 9, 13 | 12.0 |
 | Bob's and Angel's green science 12 | four ores, wood, coal, water | 32, 46 | 15.0 |

@@ -9,9 +9,9 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | | |
 |---|---|
 | Test files | 210 |
-| Tests | 2323 |
+| Tests | 2324 |
 | Of them xfail | 1 |
-| Tests naming no id | 59 |
+| Tests naming no id | 60 |
 | Promises in SPEC.md | 313 |
 | Promises a test names | 301 |
 | Promises no test names | 12 |
@@ -677,7 +677,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_runner_pass_table.py | 18 | 0 | K7 K9 K19 K21 K22 K27 K28 X16 | K7 K27 K28 |
 | test_runner_pass_views.py | 11 | 0 | B18 K21 X1 X2 | X1 X2 |
 | test_s7_patch_seed.py | 9 | 0 | S7 | B12 S3 S4 S7 |
-| test_scripts_arrange.py | 7 | 0 | - | - |
+| test_scripts_arrange.py | 8 | 0 | - | - |
 | test_scripts_author.py | 14 | 0 | - | - |
 | test_scripts_p50_imports.py | 2 | 0 | B18 | B18 |
 | test_scripts_p50_recipes.py | 19 | 0 | B9 B12 B13 G26 K19 | - |
@@ -698,7 +698,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 - test_oracle_fluid_amount.py: `FluidAmount.test_carry_drops_residue`, `FluidAmount.test_fluid_amount_floor`, `FluidAmount.test_meter_sends_no_residue`, `FluidAmount.test_lua_refuses_small_amounts`
 - test_planner_play_items.py: `Defence.test_the_defence_modules_lay_their_turrets_and_mines`
 - test_router_obstacles.py: `RouterObstacles.test_blocked_allows_underground_tunnel`, `RouterObstacles.test_no_underground_blocks_tunnel_through_tile`, `RouterObstacles.test_ug_ends_avoids_combining_with_existing_underground`
-- test_scripts_arrange.py: `Choice.test_the_things_a_goal_takes_and_how_much_of_each`, `Choice.test_a_by_product_covers_a_later_need`, `Choice.test_a_recipe_can_be_left_out`, `Choice.test_no_module_makes_more_than_its_roads_carry`, `Factory.test_one_belt_is_split_between_the_modules_that_take_from_it`, `Factory.test_what_cannot_be_done_is_said`, `Factory.test_from_the_command_line`
+- test_scripts_arrange.py: `Choice.test_the_things_a_goal_takes_and_how_much_of_each`, `Choice.test_a_by_product_covers_a_later_need`, `Choice.test_a_recipe_can_be_left_out`, `Choice.test_no_module_makes_more_than_its_roads_carry`, `Factory.test_one_belt_is_split_between_the_modules_that_take_from_it`, `Factory.test_one_that_is_not_complete_says_what_is_short`, `Factory.test_what_cannot_be_done_is_said`, `Factory.test_from_the_command_line`
 - test_scripts_author.py: `Author.test_two_solids_share_a_belt_one_a_lane`, `Author.test_the_number_of_machines_is_a_parameter`, `Author.test_a_row_that_is_too_long_turns_back`, `Author.test_a_burner_has_fuel_beside_its_ore`, `Author.test_fluids_in_and_a_solid_out`, `Author.test_by_products_each_leave_by_a_port`, `Author.test_an_item_taken_and_made_has_two_ports_and_the_rate_is_the_gain`, `Author.test_where_hands_cannot_serve_a_machine_there_are_more_machines`, `Author.test_a_recycler_is_emptied_by_hands`, `Author.test_what_is_researched_chooses_the_kinds`, `Author.test_the_player_chooses_the_kinds`, `Author.test_what_cannot_be_done_is_said`, `Author.test_the_make_script_compiles_the_file`, `Author.test_another_data_set`
 - test_scripts_p50_recipes.py: `NetEdit.test_card0035_the_undos_and_rename_leave_nothing`, `Bill.test_capital_values_are_the_prototypes`, `Bill.test_bill_added_and_filters`, `Bill.test_card0036_the_default_rules_are_todays_figures_and_are_printed`, `Bill.test_card0036_a_passed_rule_changes_the_figure_and_the_line`, `Bill.test_tech_total_leaves_out_what_is_researched`, `Quality.test_the_loop_is_the_prototypes`, `Quality.test_card0035_the_loop_runs_on_the_apis_quality_facts`
 - test_server_state.py: `StateFile.test_a_pid_another_program_now_runs_is_no_server`, `StateFile.test_an_old_state_file_with_no_exe_counts_only_a_factorio`, `StateFile.test_the_pid_counts_while_its_own_executable_runs_it`, `StateFile.test_a_dead_pid_is_no_server`, `StateFile.test_a_child_that_ended_is_gone_before_it_is_waited_for`, `StateFile.test_the_image_of_this_process_is_its_executable`
