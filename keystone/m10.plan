@@ -79,7 +79,8 @@ game --file ../spine/lua/limit.lua 304,185 6000
   carry barrel 10 in @278,117 --name steel-chest
 ]
 [ # three silos, one after the other, where the first was made, when Gleba's ground and concrete have come out of there
-  when made landfill >= 185
+  when made landfill >= 185 and (have concrete >= 1000 or research agricultural-science-pack)
+  decon 62,39,62,39      # M7's hand, which gives the robots their concrete: it took a fifth of the silo's thousand
   at +5m
   recipe @66,37 assembling-machine-2 rocket-silo
   recipe @62,37 assembling-machine-2 concrete
