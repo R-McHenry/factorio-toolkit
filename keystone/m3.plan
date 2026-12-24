@@ -221,7 +221,6 @@ s: paste out/m3_smelt.fkp @0,0 ghosts force
   o3: paste out/guns12.fkp @502,-114 ghosts force
   game --file lua/arm.lua 501,-115,509,-109 firearm-magazine=8
   when built r and built k0 and built k1 and built k2 and built k3 and built k4 and built k5 and built c0 and built c1 and built c2 and built c3 and built o1 and built o2 and built o3
-  bp: paste out/creep_b.fkp @0,0 ghosts force
   save m3g
   l: paste out/m3_long.fkp @0,0 ghosts force
   m: paste out/m3_mine.fkp @0,0 ghosts force
@@ -232,7 +231,9 @@ s: paste out/m3_smelt.fkp @0,0 ghosts force
   at +20s
   save m3b
 ]
-[ when built bp                            # (written by make_creep.py)
+[ when built r                             # (written by make_creep.py) at once: robots on their way to the mine fly over it, eight a minute were lost
+  bp: paste out/creep_b.fkp @0,0 ghosts force
+  when built bp
   bd: paste out/depot_b.fkp @0,0 ghosts force
   when built bd
   when have gun-turret >= 36 and have firearm-magazine >= 600

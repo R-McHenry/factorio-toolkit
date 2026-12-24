@@ -25,12 +25,12 @@ def attack(tag, port, guard=None, rounds=3):
 way = ["[ # the way there is taken step by step (written by make_creep.py): near ports, the cluster at 390,3, far ports and their stands; then the mine", "  n: paste out/m3_ports_near.fkp @0,0 ghosts force", "  wire @298,-69 medium-electric-pole @305,-71 big-electric-pole copper      # M1's last pole to the first big one"]
 way += stand("o0", 352, -60, 20) + ["  when built n and built o0", "  ap: paste out/creep_a.fkp @0,0 ghosts force"] + stand("ag", *A_GUARD, 20, "stays") + ["  when built ap and built ag"] + attack("a", (352, -30), A_GUARD, 2)
 way += ["  r: paste out/m3_ports_far.fkp @0,0 ghosts force", "  save m3r", "  at +2m", "  wire @523,-136 medium-electric-pole @532,-136 medium-electric-pole copper      # the compile joins the far port by a pole only that port can build"]
-way += [l for k, (x, y) in FAR.items() for l in stand(k, x, y, 8)] + ["  when built r and " + " and ".join("built " + k for k in FAR), "  bp: paste out/creep_b.fkp @0,0 ghosts force", "  save m3g", "  l: paste out/m3_long.fkp @0,0 ghosts force", "  m: paste out/m3_mine.fkp @0,0 ghosts force", "  when built s and built l and built m and built r",
+way += [l for k, (x, y) in FAR.items() for l in stand(k, x, y, 8)] + ["  when built r and " + " and ".join("built " + k for k in FAR), "  save m3g", "  l: paste out/m3_long.fkp @0,0 ghosts force", "  m: paste out/m3_mine.fkp @0,0 ghosts force", "  when built s and built l and built m and built r",
     "  decon 191,16,191,17                       # M1's near coal hands this row of furnaces over to the far coal: last, or they stand cold", "  at +20s", "  paste out/m3_hop.fkp @0,0 ghosts force", "  at +20s", "  save m3b", "]"]
 # the cluster at 480,-45, beside M8b's ground, while the mine is built: at hour 6 it is four nests, at hour 8 it cost 110 turrets
-beside = ["[ when built bp                            # (written by make_creep.py)"] + attack("b", (488, -100), None, 3) + ["  save m3n", "]"]
+beside = ["[ when built r                             # (written by make_creep.py) at once: robots on their way to the mine fly over it, eight a minute were lost", "  bp: paste out/creep_b.fkp @0,0 ghosts force", "  when built bp"] + attack("b", (488, -100), None, 3) + ["  save m3n", "]"]
 if __name__ == "__main__":
     q = os.path.join(HERE, "m3.plan"); t = open(q).read()
-    for cut in (r"\[ # the way there.*?\n\]\n", r"\[ when built b[pq]  .*?\n\]\n"): t = re.sub(cut, "", t, flags=re.S)
+    for cut in (r"\[ # the way there.*?\n\]\n", r"\[ when built (?:b[pq]|r)  .*?\n\]\n"): t = re.sub(cut, "", t, flags=re.S)
     t = t.replace("s: paste out/m3_smelt.fkp @0,0 ghosts force\n", ""); i = t.index("on keep")
     open(q, "w").write(t[:i] + "s: paste out/m3_smelt.fkp @0,0 ghosts force\n" + "\n".join(way + beside) + "\n" + t[i:])

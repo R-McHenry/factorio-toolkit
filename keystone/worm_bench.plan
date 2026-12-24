@@ -1,0 +1,5 @@
+# bench: one fight with the first worm of Vulcanus (written by lab/worm.sh)
+from m6s
+game --file lua/worm.lua put -56,-143 cols=12 rows=10 ammo=firearm-magazine rounds=10 ppd=4 wss=4
+on look repeat 5s when time > 0 do game --file lua/worm.lua look
+end +90s
