@@ -138,20 +138,23 @@ def cut_long(P: Program, T, p, steps):
     return T, np.array(dt), np.array(N)
 
 
-def settle(P: Program, p):
+def settle(P: Program, p, sound=lambda q: True):
     """The plan with every debt paid: its lengths stretched as little as it takes, with nothing done that
-    need not be. None where 30% does not do."""
-    grow, q = 1.0005, None
+    need not be, and ``sound(plan)``: what the audit says of it. None where 30% does not do; one that
+    holds here and is not sound is given back all the same, for the audit to name what is wrong."""
+    grow, q, held = 1.0005, None, None
     while grow < 1.3:
         try:
-            P.spread(q or p)
+            P.spread(q or p, more=True)
             q = P.solve(p.T, p.dt * grow, neat=q or p)
             if q.holds and P.far_enough(q):
-                return q
+                held = q
+                if sound(q):
+                    return q
         except GaveUp:
             pass
         grow = 1 + (grow - 1) * 1.8
-    return None
+    return held
 
 
 def moves(w, T, n, rng, options):

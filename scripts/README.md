@@ -250,47 +250,50 @@ toolkit does not: `pip install highspy numpy scipy`.
   (`minutes`, `lines`, `data`, `write(path)`); `bare()`, `kit()`, `read(path)`, `of_reading(reading,
   science=)` give states.
 
-Found on a shared machine with one solver thread (`--seconds 90`): 100 rocket parts from a bare
-character after 52:40, in 121 s; the rocket silo researched from the kit after 25:19, in 108 s; 20,000
-processing units after 2:05:41, in 122 s; 500 logistic science with Bob's and Angel's mods
-(`FK_PACK=bobang`) after 26:27, in 99 s; the example below in 20 s.
+Found on a shared machine with one solver thread (`--seconds 100`): 100 rocket parts from a bare
+character after 52:32, in 112 s (56:34 with `--allow none`; 51:43 with `--search 300`, which asked 111
+other orders and kept one); the rocket silo researched from the kit after 24:39, in 105 s; 20,000
+processing units after 2:07:10, in 111 s; 500 logistic science with Bob's and Angel's mods
+(`FK_PACK=bobang`) after 26:21, in 55 s; the example below in 14 s.
 Example, the first lines of `python -m scripts.timeplan chemical-science-pack=1000 --from here.txt`, from
 48 stone furnaces, 24 assembling machines 1, 54 electric drills, 20 steam engines and 10 labs:
 
-    1,000 chemical-science-pack: done after 18:16 (1,720 things put down, 8 technologies)
-      from here.txt; each thing put down takes 0.5 s of the player's time; found in 20 s and checked step by step against
+    1,000 chemical-science-pack: done after 18:16 (1,727 things put down, 8 technologies)
+      from here.txt; each thing put down takes 0.5 s of the player's time; found in 14 s and checked step by step against
           the game's facts; more time finds better plans (--search SECONDS)
       assumes machines are real numbers, nothing has a place, things are where they are wanted at once but for the belts
              that carry them, ore and oil never run out, no enemies; beside a machine go its inserters, belts and poles;
              an oil well gives 20 crude oil a second
-      takes your 54 electric-mining-drill to stand on iron-ore (32), coal (12), copper-ore (8.6), stone (2.3)
+      takes your 54 electric-mining-drill to stand on iron-ore (32), coal (11), copper-ore (8.4), stone (2.3)
 
     build next
-         0:00 to    0:17 put down 16 inserter, 2.5 stone-furnace, 0.5 lab; by hand craft iron-gear-wheel, craft
+         0:00 to    0:20 put down 16 inserter, 3.7 stone-furnace, 0.7 lab; by hand craft iron-gear-wheel, craft
                         copper-cable, craft electronic-circuit, craft stone-furnace
-         0:17 to    1:05 learn steel-axe; put down 10 stone-furnace, 10 lab; by hand craft electronic-circuit, craft lab,
-                        craft stone-furnace
-         1:05 to    1:52 learn fast-inserter; put down 13 stone-furnace, 5.7 lab, 5 fast-inserter; by hand craft
-                        electronic-circuit, craft lab, craft stone-furnace, craft fast-inserter
-         1:52 to    3:00 put down 17 electric-mining-drill on iron-ore, 12 electric-mining-drill on copper-ore, 7.7
-                        electric-mining-drill on coal, 4.4 stone-furnace; by hand craft electronic-circuit
+         0:20 to    0:56 learn steel-axe; put down 7.9 stone-furnace, 7.7 lab; by hand craft electronic-circuit, craft
+                        lab, craft stone-furnace
+         0:56 to    1:32 put down 6.9 stone-furnace, 5.6 lab, 1.6 electric-mining-drill on iron-ore, 1.5
+                        electric-mining-drill on copper-ore, 1.2 electric-mining-drill on coal; by hand craft
+                        electronic-circuit, craft lab, craft stone-furnace
+         1:32 to    2:13 learn fast-inserter; put down 12 stone-furnace, 5.3 fast-inserter, 1.7 electric-mining-drill on
+                        iron-ore, 1.4 electric-mining-drill on copper-ore, 1.3 electric-mining-drill on coal; by hand
+                        craft electronic-circuit, craft stone-furnace, craft fast-inserter
 
     timetable: l learned (when), + put down, = at work at the end of the stretch: what is made and by how many machines
-         0:00 to    1:52 l steel-axe (0:17), fast-inserter (1:05)
-                         + 26 stone-furnace, 17 lab, 16 inserter, 5 fast-inserter
-                         = iron-plate: 45 stone-furnace; iron-ore: 32 electric-mining-drill; research: 21 lab;
-                          automation-science-pack: 16 assembling-machine-1; coal: 12 electric-mining-drill; copper-ore:
-                          8.6 electric-mining-drill; steel-plate: 8.1 stone-furnace; copper-plate: 7.5 stone-furnace;
-                          iron-gear-wheel: 3.4 assembling-machine-1; copper-cable: 3.1 assembling-machine-1; 3 more things
-         1:52 to    4:32 l oil-gathering (3:00), oil-processing (3:31)
-                         + 18 electric-mining-drill on iron-ore, 13 electric-mining-drill on copper-ore, 8.7
-                          electric-mining-drill on coal, 7 assembling-machine-2, 6.3 stone-furnace, 5.1 oil-refinery, 4.8
-                          pumpjack, 1.1 fast-inserter, 0.5 lab
-                         = iron-plate: 58 stone-furnace; iron-ore: 49 electric-mining-drill; research: 27 lab; copper-ore:
+         0:00 to    1:32 l steel-axe (0:20)
+                         + 19 stone-furnace, 16 inserter, 14 lab, 1.6 electric-mining-drill on iron-ore, 1.5
+                          electric-mining-drill on copper-ore, 1.2 electric-mining-drill on coal
+                         = iron-plate: 37 stone-furnace; iron-ore: 32 electric-mining-drill; research: 18 lab;
+                          automation-science-pack: 16 assembling-machine-1; steel-plate: 13 stone-furnace; coal: 11
+                          electric-mining-drill; copper-plate: 9.4 stone-furnace; copper-ore: 8.4 electric-mining-drill;
+                          iron-gear-wheel: 3.8 assembling-machine-1; copper-cable: 3 assembling-machine-1; 3 more things
+         1:32 to    5:01 l fast-inserter (1:32), oil-gathering (3:04), oil-processing (3:45)
+                         + 21 stone-furnace, 16 electric-mining-drill on iron-ore, 11 electric-mining-drill on copper-ore,
+                          8.7 assembling-machine-2, 7.7 fast-inserter, 7.5 electric-mining-drill on coal, 5.2
+                          oil-refinery, 4.7 pumpjack, 3.8 lab
+                         = iron-plate: 59 stone-furnace; iron-ore: 49 electric-mining-drill; research: 28 lab; copper-ore:
                           21 electric-mining-drill; coal: 20 electric-mining-drill; copper-plate: 13 stone-furnace;
-                          logistic-science-pack: 8.1 assembling-machine-1 + 1.3 assembling-machine-2; steel-plate: 5.5
-                          stone-furnace; copper-cable: 3.8 assembling-machine-1; iron-gear-wheel: 3.3
-                          assembling-machine-1; 11 more things
+                          logistic-science-pack: 8.6 assembling-machine-1 + 1 assembling-machine-2; steel-plate: 6.1
+                          stone-furnace; crude-oil: 4.7 pumpjack; copper-cable: 4.3 assembling-machine-1; 10 more things
           ...
 
 **capital** (the prototype's `capital.score`). `score(reads)` prices each capital read a plan's

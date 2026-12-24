@@ -25,8 +25,8 @@ def main(argv=None):
     ap.add_argument("--without", help="recipes, machines, modules or technologies to do without")
     ap.add_argument("--no-carry", action="store_true", help="things cross the factory without belts")
     ap.add_argument("--well", type=float, default=200.0, help="the yield of an oil well, percent (200)")
-    ap.add_argument("--seconds", type=float, default=90.0,
-                    help="the most finding the first plan may take (90), a last check beside")
+    ap.add_argument("--seconds", type=float, default=100.0,
+                    help="the most finding the first plan may take (100), a last check beside")
     ap.add_argument("--search", type=float, default=0.0, metavar="SECONDS",
                     help="look this much longer for a better order of technologies")
     ap.add_argument("--seed", type=int, default=1, help="another seed searches another way")

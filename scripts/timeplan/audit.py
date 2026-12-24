@@ -277,8 +277,9 @@ def audit(plan, *, slack=SLACK) -> dict:
         for x, v in flow.items():
             stock[x] += v
         for x in set(flow):
-            rule(f"{x} runs short", -stock[x], gross[x] + 1)
-        made.update(gross)
+            made[x] += gross[x]                     # numbers have eight places: a millionth of all made,
+            dust = max(1.0 if fluid(x) else 0.01, 1e-6 * made[x])   # a hundredth of an item, is no lack
+            rule(f"{x} runs short", -stock[x] - dust, gross[x] + 1)
         stands.update(step["puts"])
         used = sum(v for v in busy.values()) * 0.01 + 1
         rule("power runs short", -power, used)

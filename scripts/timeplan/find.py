@@ -13,12 +13,12 @@ from .world import World
 #: and is tried by the search under the second
 CHEAP, DEAR = 0.02, 0.5
 TAIL = 6                        # steps after the last technology
-FINER = (1.3, 1.6)              # the steps are cut to so many times their first number
+FINER = (1.35, 1.6)             # the steps are cut to so many times their first number
 
 
 def find(goal, learn, state, *, need, share, extras, allow, without, place, carry, well, seconds, search,
-         seed, say):
-    """(the timetable as plain data, orders asked, orders kept)."""
+         seed, say, sound):
+    """(the timetable as plain data, orders asked, orders kept). ``sound(data)``: the audit's word."""
     say = say or (lambda line: None)
     clock = Clock(seconds)
     f_techs = need[1]
@@ -43,14 +43,9 @@ def find(goal, learn, state, *, need, share, extras, allow, without, place, carr
     say(f"  {len(w.items)} items, {len(w.recipes)} recipes, {len(T)} technologies, {P.n} steps"
         + (f"; beside what the goal needs: {', '.join(sorted(start - w.must))}" if start - w.must else ""))
     p = _begin(P, T, clock, say)
-    p = shorten(P, T, p, clock, near=0.02 * min(p.minutes, 60 + p.minutes / 4), twice=False, say=say)
+    p = shorten(P, T, p, clock, near=0.04 * min(p.minutes, 60 + p.minutes / 4), twice=False, say=say)
     if start - w.must and p.owed < 0.5 and p.done > 0.9:
         p = prune(P, p, options, clock, say=say)
-        try:
-            p = shorten(P, p.T, P.solve(p.T, p.dt), clock, reach=0.2, near=0.01 * p.minutes, twice=False,
-                        say=say)
-        except GaveUp:
-            pass
     asked = better = 0
     for times in FINER:
         if search > 0 and times == FINER[-1]:       # a question costs less before the last cut
@@ -65,7 +60,7 @@ def find(goal, learn, state, *, need, share, extras, allow, without, place, carr
             p = shorten(P, T, P.solve(T, dt), clock, reach=0.3, near=0.003 * p.minutes, say=say)
         except GaveUp:
             break
-    q = settle(P, p)
+    q = settle(P, p, lambda x: sound(P.timetable(x)))
     if q is None:
         raise Misuse("no plan that holds was found in the time given: give it more (seconds=)")
     return P.timetable(q), asked, better
