@@ -1,4 +1,4 @@
-# The run, opening to aquilo, in one plan (written by make_run.py)
+# The run, opening to ram, in one plan (written by make_run.py)
 from start
 # ---- opening
 paste out/opening_frame.fkp @0,0 ghosts
@@ -3766,6 +3766,40 @@ paste out/opening_frame.fkp @0,0 ghosts
     ]
   )
 ]
+# ---- ram
+[ when built sv_aquilo
+  (
+    [ # her pack and her floor: four thousand tiles, eighty rockets
+      when have space-platform-starter-pack >= 1
+      game --file platform.lua create name=ram
+      when used space-platform-starter-pack >= 4
+      at +2m
+      game --file ship/out/ramx_floor.lua surface=platform-4
+      at +2h
+      ram_hull: paste ship/out/ramx.fkp @0,0 ghosts on platform-4
+      game --file ../spine/lua/meter.lua surface=platform-4
+      game --file out/cargo_ram.lua hub=ram trip=own as=own
+      at +20m
+      game --file out/cargo_ram.lua hub=ram trip=raw as=raw      # what her presses eat, kept at a level while they press
+      when built ram_hull
+      sv_ramhull: save ramhull
+      game --file out/cargo_ram.lua hub=ram trip=spares as=spares
+    ]
+    [ # Aquilo's railguns and ice, home with the packs
+      when research railgun
+      game --file out/cargo_guns.lua hub=albatross trip=guns as=guns
+      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=400 calcite=1000 railgun-turret=34 ice=3500 carbon=300
+    ]
+    [ # the presses have filled her hold: 2,600 railgun rounds, 12,500 rockets and 8,500 magazines beside what lies on the belts, and not a study missing
+      when built ram_hull and research stellar-discovery-solar-system-edge
+      at +4h
+      game --file out/cargo_ram.lua hub=ram trip=0 as=raw
+      sv_ramready: save ramready
+      ram_sail: game --file ../spine/lua/route.lua name=ram nauvis:loaded,railgun-ammo>2500,rocket>12300,piercing-rounds-magazine>8300,ice>2500 fulgora:quiet>120,keeps aquilo:quiet>120,keeps solar-system-edge:quiet>600
+      sv_sail: save sail
+    ]
+  )
+]
 on blue_keep repeat 1m when alert no-research and research lubricant and built sv_f5 do research electric-engine robotics construction-robotics logistic-robotics low-density-structure advanced-material-processing-2 worker-robots-speed-2
 on m1_keep repeat 1m when alert no-research and research worker-robots-speed-2 and built sv_f6 do research electric-engine robotics
 on l1_keep repeat 1m when alert no-research and built sv_m1 do research concrete flammables low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining
@@ -3815,4 +3849,5 @@ on aquilo_boarda repeat 5m when done aquilo_folda and stands radar < 4 and built
 on aquilo_upa repeat 10m when done aquilo_folda and stands radar < 4 and built sv_albatross do game --file lua/spider.lua launch x=-65 y=-279 platform=albatross surface=gleba with=spidertron
 on aquilo_downa repeat 2m when done aquilo_latea and stands radar < 4 and built sv_albatross do game --file lua/spider.lua drop platform=albatross over=aquilo x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=253 rocket-fuel=40
 on aquilo_landa repeat 1m when done aquilo_latea and stands radar < 4 and built sv_albatross do game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=spider-a
+on ram_edge repeat 1m when done ram_sail and built sv_aquilo do game --file lua/edge_tell.lua
 end +1800m

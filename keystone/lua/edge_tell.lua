@@ -1,0 +1,3 @@
+-- where Ram is, as a player sees it on the map: her place, her speed, what she still holds
+for _, p in pairs(game.forces.player.platforms) do if p.name == "ram" and p.hub then local h = {} for _, n in pairs{"railgun-ammo", "rocket", "piercing-rounds-magazine", "ice", "space-platform-foundation"} do h[#h + 1] = n .. "=" .. p.hub.get_item_count(n) end
+  rcon.print((p.space_location and p.space_location.name or (p.space_connection and p.space_connection.name or "?") .. " " .. string.format("%.2f", p.distance or 0)) .. " v " .. string.format("%.1f", p.speed * 60) .. " hub " .. math.floor(p.hub.health) .. " " .. table.concat(h, " ")) end end

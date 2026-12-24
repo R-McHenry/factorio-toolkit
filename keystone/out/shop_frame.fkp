@@ -46,6 +46,7 @@ w 0 copper w/q32 w/q33
 w 0 copper w/q33 w/q34
 w 0 copper w/q34 w/q35
 w 0 copper w/q36 w/q37
+w 0 copper w/q36 w/q48
 w 0 copper w/q37 w/q38
 w 0 copper w/q38 w/q39
 w 0 copper w/q39 w/q40
@@ -112,3 +113,4 @@ e w/q44 medium-electric-pole 231,-8
 e w/q45 medium-electric-pole 234,-8
 e w/q46 medium-electric-pole 237,-8
 e w/q47 medium-electric-pole 240,-8
+e w/q48 medium-electric-pole 207,-2

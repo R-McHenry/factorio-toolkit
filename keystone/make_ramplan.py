@@ -1,0 +1,28 @@
+"""B2: Ram built and loaded over Nauvis, and the voyage: ram.plan, from the save aquilo. Hull and floor out of the shop and the floor works; her ammunition pressed aboard; railguns and ice from Aquilo by Albatross."""
+import re
+from base import *
+from make_fulgora import S
+src = open(os.path.join(HERE, S, "out", "cargo_aquilo.lua")).read(); put = lambda name, text: open(os.path.join(OUT, name), "w").write(text)
+P4 = "platform-4"; T = lambda **q: "{" + ", ".join(f'["{k.replace("_", "-")}"] = {n}' for k, n in q.items()) + "}"
+TRIPS = {"raw": T(steel_plate=1600, copper_cable=4000, explosives=1500, iron_plate=2500, copper_plate=800), "own": T(uranium_fuel_cell=40, calcite=350, iron_ore=300, carbon=300, ice=3500),
+         "spares": T(repair_pack=400, space_platform_foundation=2500, gun_turret=50, rocket_turret=20, stone_wall=800, fast_transport_belt=300, inserter=50, bulk_inserter=20, cargo_bay=7, thruster=4, fast_underground_belt=20, fast_splitter=8, railgun_turret=14, medium_electric_pole=20),
+         "guns": T(railgun_turret=34, ice=3500), "left": T(steel_plate=9999, copper_cable=9999, explosives=9999, iron_plate=9999, copper_plate=9999)}
+i, j = src.index("local TRIPS = {"), src.index("local FROM = ")
+t = src[:i] + "local TRIPS = {" + ", ".join(f'["{k}"] = {v}' for k, v in TRIPS.items()) + "}\n" + src[j:]
+put("cargo_ram.lua", least(t))
+# what Aquilo sends home goes by Albatross and the pad: there railguns and ice come from Aquilo, here from the stock under the silos
+put("cargo_guns.lua", least(t.replace('["quantum-processor"] = "aquilo"', '["quantum-processor"] = "aquilo", ["ice"] = "aquilo"', 1)))
+PAD = "space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=400 calcite=1000"
+W = f"{S}/lua/"
+P = ["# B2: Ram, her load and her voyage (written by make_ramplan.py)", "from aquilo",
+  "[ # her pack and her floor: four thousand tiles, eighty rockets", "  when have space-platform-starter-pack >= 1", "  game --file platform.lua create name=ram", "  when used space-platform-starter-pack >= 4", "  at +2m", f"  game --file ship/out/ramx_floor.lua surface={P4}", "  at +2h",
+  f"  hull: paste ship/out/ramx.fkp @0,0 ghosts on {P4}", f"  game --file {W}meter.lua surface={P4}", "  game --file out/cargo_ram.lua hub=ram trip=own as=own", "  at +20m", "  game --file out/cargo_ram.lua hub=ram trip=raw as=raw      # what her presses eat, kept at a level while they press", "  when built hull", "  save ramhull", "  game --file out/cargo_ram.lua hub=ram trip=spares as=spares", "]",
+  "[ # Aquilo's railguns and ice, home with the packs", "  when research railgun", "  game --file out/cargo_guns.lua hub=albatross trip=guns as=guns", f"  request @38,157 cargo-landing-pad {PAD} railgun-turret=34 ice=3500 carbon=300", "]",
+  "[ # the presses have filled her hold: 2,600 railgun rounds, 12,500 rockets and 8,500 magazines beside what lies on the belts, and not a study missing", "  when built hull and research stellar-discovery-solar-system-edge", "  at +4h", "  game --file out/cargo_ram.lua hub=ram trip=0 as=raw", "  save ramready",
+  f"  sail: game --file {W}route.lua name=ram nauvis:loaded,railgun-ammo>2500,rocket>12300,piercing-rounds-magazine>8300,ice>2500 fulgora:quiet>120,keeps aquilo:quiet>120,keeps solar-system-edge:quiet>600", "  save sail", "]",
+  "on edge repeat 1m when done sail do game --file lua/edge_tell.lua", "end +2400m", ""]
+put("../ram.plan", "\n".join(P)); print(len(P), "lines")
+open(os.path.join(HERE, "lua", "edge_tell.lua"), "w").write("""-- where Ram is, as a player sees it on the map: her place, her speed, what she still holds
+for _, p in pairs(game.forces.player.platforms) do if p.name == "ram" and p.hub then local h = {} for _, n in pairs{"railgun-ammo", "rocket", "piercing-rounds-magazine", "ice", "space-platform-foundation"} do h[#h + 1] = n .. "=" .. p.hub.get_item_count(n) end
+  rcon.print((p.space_location and p.space_location.name or (p.space_connection and p.space_connection.name or "?") .. " " .. string.format("%.2f", p.distance or 0)) .. " v " .. string.format("%.1f", p.speed * 60) .. " hub " .. math.floor(p.hub.health) .. " " .. table.concat(h, " ")) end end
+""")

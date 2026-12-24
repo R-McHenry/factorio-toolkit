@@ -2,7 +2,7 @@
     python3.12 keystone/make_run.py [FIRST [LAST]]     e.g. l1 m6: from the save l1 starts from, for a rehearsal of that stretch"""
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-STAGES = ["opening", "shelf", "mall", "shelf2", "science", "steel", "blue", "m1", "l1", "r1", "arms", "m3", "m4", "m5a", "react", "m8", "guard", "m6", "ship", "m7", "fulgora", "gleba", "m10", "m11", "albatross", "aquilo"]
+STAGES = ["opening", "shelf", "mall", "shelf2", "science", "steel", "blue", "m1", "l1", "r1", "arms", "m3", "m4", "m5a", "react", "m8", "guard", "m6", "ship", "m7", "fulgora", "gleba", "m10", "m11", "albatross", "aquilo", "ram"]
 def stage(name):
     t = open(os.path.join(HERE, name + ".plan")).read(); start, out, ons = None, [], []
     labels = set(re.findall(r"(?m)^[ \t\[(]*([A-Za-z_]\w*): ", t))
