@@ -1,19 +1,30 @@
-# R1: the robot works, on the clear block east of the brick line. Iron off L1's line, copper off the near trunk at 30,34, crude and water off F6's pipes, its own small row of steel with coal off M1's line.
-import SwarmWorks from "modules/swarm.fk"
+# R1: the lines to the robot works. The works itself is the layout that ran on the bench, out/swarm_works.fkp, pasted at @110,-52; here is what leads to it:
+# iron off L1's line, copper off the near trunk at 28,34, crude and water off F6's pipes, its spare gas back into F6's, and a small row of steel with coal off M1's line.
 import SmeltRow from "modules/smelt.fk"
 box (-60, -190) (600, 260)
-sw = SwarmWorks<robots=100> @(106, -52)
 st = SmeltRow<makes=steel-plate, from=iron-plate, n=4, furnace=steel-furnace> @(108, 42)
 ports = Literal<file="ents/r1_ports.ent"> @(0, 0)
 taps = Literal<file="ents/r1_taps.ent"> @(0, 0)
-port fe: in iron-plate @(138, 26, n) rate=3.4/s
-port cu: in copper-plate @(32, 35, w) rate=2/s
-port k: in coal @(141, 55, s) rate=0.5/s
+port fe: in iron-plate @(138, 25, s) rate=3.4/s
+port fe2: in iron-plate @(119, 29, n) rate=2.5/s
+port cu: in copper-plate @(30, 35, w) rate=2/s
+port k: in coal @(143, 55, s) rate=0.5/s
 port crude: in crude-oil @(19, -12, w) rate=20/s
-port water: in water @(52, -29, w) rate=40/s
-net a: fe -> sw.iron, sw.iron2, st.from
-net b: cu -> sw.copper
+port water: in water @(49, -30, s) rate=20/s
+port w_cu: out copper-plate @(108, -49, e)
+port w_fe: out iron-plate @(108, -42, e)
+port w_st: out steel-plate @(108, -36, e)
+port w_s2: out steel-plate @(108, -22, e)
+port w_f2: out iron-plate @(108, -12, e)
+port w_cr: out crude-oil @(116, 22, s)
+port w_wa: out water @(120, 22, s)
+port w_gas: in petroleum-gas @(112, 22, s) rate=20/s
+port gas: out petroleum-gas @(52, -29, w) rate=20/s
+net a: fe -> w_fe, w_f2
+net a2: fe2 -> st.from
+net b: cu -> w_cu
 net c: k -> st.coal
-net d: st.out -> sw.steel, sw.steel2
-net e: crude -> sw.crude
-net f: water -> sw.water
+net d: st.out -> w_st, w_s2
+net e: crude -> w_cr
+net f: water -> w_wa
+net g: w_gas -> gas

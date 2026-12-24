@@ -15,3 +15,5 @@ net d: steel2 -> s.steel2
 net e: iron2 -> s.iron2
 net f: crude -> s.crude
 net g: water -> s.water
+port gas: out petroleum-gas @(2, 73, s) rate=8/s
+net h: s.gas -> gas

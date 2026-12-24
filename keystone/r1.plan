@@ -1,0 +1,32 @@
+# R1: the robot works, from ghosts on L1's base. A hand puts each robot into the roboport beside the works, and it is in the swarm.
+# Its advanced refinery takes over F6's oil: the three wells give 20 crude a second, which basic refining makes into gas for 14 blue packs a minute, and cracking into twice that. F6's three basic refineries come out.
+from l1b
+decon 139,27,139,27                       # one belt out for each tap's splitter
+decon 120,27,120,27
+decon 28,34,28,34
+decon 142,57,142,57
+decon 6,21,6,21                             # two provider chests of F1's yard (M2 takes three others)
+decon 25,-6,25,-6
+f: paste out/r1_frame.fkp @0,0 ghosts
+[ p: paste out/r1_ports.fkp @0,0 ghosts
+  when built p
+  t: paste out/r1_taps.fkp @0,0 ghosts
+  w: paste out/swarm_works.fkp @110,-52 ghosts
+  l: paste out/r1.fkp @0,0 ghosts
+  when built w and built f
+  wire @139,4 medium-electric-pole @138,6 medium-electric-pole copper      # the works' own poles to the grid
+  wire @160,-45 medium-electric-pole @164,-47 medium-electric-pole copper
+  when built w and built l and built t
+  save r1b
+  at +2m
+  decon 27,-41,31,-37                   # F6's three basic refineries; a belt runs between them
+  decon 35,-41,39,-37
+  decon 43,-41,47,-37
+  when made construction-robot >= 60
+  save r1
+  when made construction-robot >= 110
+  decon 164,-48,164,-48                 # enough: no more robots into the port; the chest fills with a hundred and the works rests
+]
+on keep repeat 1m when alert no-research and research rocket-silo do research nuclear-power
+on more when research research-speed-2 do research low-density-structure processing-unit rocket-fuel rocket-silo
+end +100m

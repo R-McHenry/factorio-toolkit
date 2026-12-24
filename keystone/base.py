@@ -37,7 +37,32 @@ class Stands:
         self.readings = [read_reading(os.path.join(HERE, r)) for r in readings]
         self.cells = set().union(*(cells(r.layout) for r in self.readings))
 
-def district(name, box, stands, parts, src=None, params=None, research="none", tier=None, pole=POLE, keep=(), hands=("inserter", "long-handed-inserter"), ground=True):
+OPEN = {"N": (0, -1), "E": (1, 0), "S": (0, 1), "W": (-1, 0)}
+def beside_pipes(layouts):
+    """The cells a pipe would join what stands from: the four beside each pipe, and the one a pipe-to-ground opens on. The router knows standing pipes only as cells that are taken."""
+    out = set()
+    for l in layouts:
+        for e in l.entities.values():
+            if e.name not in ("pipe", "pipe-to-ground"): continue
+            x, y = l.xy(e)
+            for a, b in openings(l, e): out.add((x + a, y + b))
+    return out
+
+def openings(l, e): return list(OPEN.values()) if e.name == "pipe" else [OPEN["NESW"[(l.dir(e) or 0) // 4]]]
+def strangers(lay, standing, joins=(), at=(0, 0)):
+    """Pipes of `lay` that meet a pipe of `standing` outside `joins`: the game joins any two that face each other, whatever they carry."""
+    P = ("pipe", "pipe-to-ground"); there = {tuple(l.xy(e)): (l, e) for l in standing for e in l.entities.values() if e.name in P}; out = set()
+    for e in lay.entities.values():
+        if e.name not in P: continue
+        x, y = lay.xy(e); x += at[0]; y += at[1]
+        if (x, y) in there or (x, y) in joins: continue
+        for a, b in openings(lay, e):
+            o = there.get((x + a, y + b))
+            if o is not None and (-a, -b) in openings(*o): out.add(((x, y), (x + a, y + b)))
+    return sorted(out)
+
+def district(name, box, stands, parts, src=None, params=None, research="none", tier=None, pole=POLE, keep=(), hands=("inserter", "long-handed-inserter"), ground=True, joins=()):
+    """`joins`: the cells where this district's own pipes are meant to meet standing ones."""
     force(research=research)
     d = elaborate(os.path.join(HERE, src or name + ".fk"), params)
     say = [f for f in d.findings if not f.warning]
@@ -52,6 +77,8 @@ def district(name, box, stands, parts, src=None, params=None, research="none", t
     far = {c for c in rect(*box) if not built_from(ports, c)}
     if mine & far: print("  OUTSIDE every port's reach:", sorted(mine & far)[:8])
     off = off | (far - mine)
+    near = beside_pipes([r.layout for r in stands.readings]) - set(joins) - stands.cells
+    if joins: off = off | (near - mine)
     lay, routed = base, None
     if d.nets:
         t = asks(d)
@@ -87,8 +114,10 @@ def district(name, box, stands, parts, src=None, params=None, research="none", t
         if not names: ks = set(left)
         left -= ks; save(file, ks)
     if left: print("  IN NO PART:", sorted(left)[:8], len(left))
+    odd = strangers(lay, [r.layout for r in stands.readings], joins)
+    if odd: print("  PIPES THAT MEET STANDING ONES (say which are meant with joins=):", odd[:10])
     print(f"{name}: {len(lay.entities)} pieces;", "clean" if not say else f"{len(say)} findings")
-    for f in say[:15]: print("   ", f.code, f.where, f.msg[:220])
+    for f in sorted(say, key=lambda f: ("unrouted", "no-route", "partly-connected", "short", "leak").index(f.code) if f.code in ("unrouted", "no-route", "partly-connected", "short", "leak") else -1)[:15]: print("   ", f.code, f.where, f.msg[:220])
     return d, lay
 
 SIDE = {(1, 0): "E", (-1, 0): "W", (0, 1): "S", (0, -1): "N"}

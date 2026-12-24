@@ -1,7 +1,10 @@
-"""R1: the robot works, compiled on M1's base with L1's line. Its three taps are splitters set into standing belts: 140,27 (L1's iron), 30,34 (copper), 142,57 (coal); the belts there come out first."""
+"""R1: the robot works, compiled on M1's base with L1's line. Its three taps are splitters set into standing belts: 139,27 and 120,27 (L1's iron), 28,34 (copper), 142,57 (coal); the belts there come out first."""
 from base import *
-ent("r1_ports", ["a: roboport 95,0", "b: roboport 136,30"])
-ent("r1_taps", ["splitter 139,27 W", "transport-belt 138,26 N", "splitter 30,34 S", "transport-belt 31,35 E", "splitter 142,57 E", "transport-belt 143,56 N"])
+ent("r1_ports", ["a: roboport 95,0", "b: roboport 144,0", "c: roboport 167,-47", "inserter 164,-48 W", "medium-electric-pole 164,-47"])   # c stands at the works' last chest: a hand puts each new robot straight into it
+ent("r1_taps", ["splitter 139,26 W", "transport-belt 138,26 N", "splitter 120,27 W", "transport-belt 119,28 S", "splitter 28,34 S", "transport-belt 29,35 E", "splitter 142,57 E", "transport-belt 143,56 N"])
+AT = (110, -52)                                     # where out/swarm_works.fkp is pasted
+works = {(x + AT[0], y + AT[1]) for x, y in cells(read_layout(os.path.join(OUT, "swarm_works.fkp")))}
+hit = works & (stands_cells := Stands("m1.json").cells | HARD | reserved("l1_iron", "m3_long", "m3_smelt")); print("the works on what stands:", sorted(hit)[:6])
 if __name__ == "__main__":
-    district("r1", box=(14, -60, 166, 60), stands=Stands("m1.json"), keep=reserved("l1_iron", "m3_long", "m0", "m0_hop"), research=["logistics", "fluid-handling", "automation-2", "fast-inserter", "sulfur-processing", "engine", "electric-engine", "battery", "robotics", "construction-robotics", "lubricant",
+    district("r1", box=(14, -60, 172, 60), stands=Stands("m1.json"), joins={(49, -30), (19, -12), (52, -29)}, keep=works | reserved("l1_iron", "m3_long", "m0", "m0_hop"), research=["logistics", "fluid-handling", "automation-2", "fast-inserter", "sulfur-processing", "engine", "electric-engine", "battery", "robotics", "construction-robotics", "lubricant",
         "advanced-oil-processing", "circuit-network", "advanced-material-processing"], hands=("inserter", "long-handed-inserter", "fast-inserter"), parts={"r1_ports": ["ports"], "r1_taps": ["taps"], "r1": []})

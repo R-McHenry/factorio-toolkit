@@ -13,5 +13,5 @@ for v in vals.split(","):
     w = place_wires(d, r.layout, pole=POLE); f += [x for x in w.findings if not x.warning]; bad += bool(w.findings and f)
     c = place_poles(w.layout, pole=POLE, standing=[k for k, e in w.layout.entities.items() if is_pole(e)]); lay = plain_names(merge(w.layout, c.layout))
     write_layout(lay, os.path.join(ROOT, ".game", "mod", f"{name}-{key}{v}.fkp"))
-    print(name, key, v, "complete" if j.verdict.complete else j.verdict, len(lay.entities), "pieces"); [print("   ", x.code, x.where, x.msg[:300]) for x in f[:6]]
+    print(name, key, v, "complete" if j.verdict.complete else j.verdict, len(lay.entities), "pieces"); [print("   ", x.code, x.where, x.msg[:300]) for x in f if not (x.code == 'leak' and os.environ.get('NOLEAK'))][:12]
 sys.exit(bool(bad))

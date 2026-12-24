@@ -19,56 +19,15 @@ inst st/row/3 module origin 114,42 rot 0 box -1,-3,0,2
 inst st/row/3/c literal origin 114,42 rot 0
 inst st/row/3/m module origin 114,42 rot 0 box -1,-1,0,0
 inst st/row/3/m/m literal origin 114,42 rot 0
-inst sw module origin 106,-52 rot 0 box 0,0,56,72
-inst sw/ac module origin 130,-11 rot 0 box -1,-1,1,1
-inst sw/ac/m literal origin 130,-11 rot 0
-inst sw/lc module origin 128,0 rot 0 box -1,-1,1,1
-inst sw/lc/m literal origin 128,0 rot 0
-inst sw/light module origin 134,8 rot 0 box -1,-1,1,1
-inst sw/light/m literal origin 134,8 rot 0
-inst sw/lu module origin 114,-2 rot 0 box -1,-1,1,1
-inst sw/lu/m literal origin 114,-2 rot 0
-inst sw/r module origin 118,10 rot 0 box -2,-2,2,2
-inst sw/r/m literal origin 118,10 rot 0
-inst sw/su module origin 122,-11 rot 0 box -1,-1,1,1
-inst sw/su/m literal origin 122,-11 rot 0
-inst sw/w module origin 110,-52 rot 0 box 0,0,50,30
-inst sw/w/b module origin 126,-27 rot 0 box -1,-1,1,1
-inst sw/w/b/m literal origin 126,-27 rot 0
-inst sw/w/e1 module origin 126,-41 rot 0 box -1,-1,1,1
-inst sw/w/e1/m literal origin 126,-41 rot 0
-inst sw/w/e2 module origin 126,-35 rot 0 box -1,-1,1,1
-inst sw/w/e2/m literal origin 126,-35 rot 0
-inst sw/w/f1 module origin 147,-48 rot 0 box -1,-1,1,1
-inst sw/w/f1/m literal origin 147,-48 rot 0
-inst sw/w/f2 module origin 147,-41 rot 0 box -1,-1,1,1
-inst sw/w/f2/m literal origin 147,-41 rot 0
-inst sw/w/f3 module origin 147,-34 rot 0 box -1,-1,1,1
-inst sw/w/f3/m literal origin 147,-34 rot 0
-inst sw/w/g module origin 120,-49 rot 0 box -1,-1,1,1
-inst sw/w/g/m literal origin 120,-49 rot 0
-inst sw/w/k module origin 116,-49 rot 0 box -1,-1,1,1
-inst sw/w/k/m literal origin 116,-49 rot 0
-inst sw/w/o literal origin 110,-52 rot 0
-inst sw/w/p1 module origin 122,-41 rot 0 box -1,-1,1,1
-inst sw/w/p1/m literal origin 122,-41 rot 0
-inst sw/w/p2 module origin 122,-35 rot 0 box -1,-1,1,1
-inst sw/w/p2/m literal origin 122,-35 rot 0
-inst sw/w/r module origin 156,-48 rot 0 box -1,-1,1,1
-inst sw/w/r/m literal origin 156,-48 rot 0
-inst sw/w/v1 module origin 137,-40 rot 0 box -1,-1,1,1
-inst sw/w/v1/m literal origin 137,-40 rot 0
-inst sw/w/v2 module origin 137,-33 rot 0 box -1,-1,1,1
-inst sw/w/v2/m literal origin 137,-33 rot 0
-inst sw/w/w module origin 116,-42 rot 0 box -1,-1,1,1
-inst sw/w/w/m literal origin 116,-42 rot 0
 inst taps literal origin 0,0 rot 0
 net a
+net a2
 net b
 net c
 net d
 net e
 net f
+net g
 net st/c
 net st/f
 net st/p
@@ -93,95 +52,48 @@ net st/row/mate1.2
 net st/row/mate2.0
 net st/row/mate2.1
 net st/row/mate2.2
-net sw/a
-net sw/b
-net sw/c
-net sw/d
-net sw/e
-net sw/f
-net sw/g
-net sw/h
-net sw/i
-net sw/j
-net sw/k
-net sw/l
-net sw/m
-net sw/w/ac
-net sw/w/ba
-net sw/w/cu
-net sw/w/ee
-net sw/w/en
-net sw/w/fe
-net sw/w/fr
-net sw/w/gc
-net sw/w/gw
-net sw/w/kb
-net sw/w/lu
-net sw/w/pi
-net sw/w/pj
-net sw/w/s2
-net sw/w/st
 cover power
 cover stands
-w 0 copper +power/p0 +power/p6
-w 0 copper +power/p0 +power/p9
-w 0 copper +power/p0 +power/p26
-w 0 copper +power/p1 +power/p9
-w 0 copper +power/p1 +power/p15
-w 0 copper +power/p2 +power/p18
-w 0 copper +power/p2 +power/p23
-w 0 copper +power/p3 +power/p8
-w 0 copper +power/p3 +power/p17
-w 0 copper +power/p4 +power/p17
-w 0 copper +power/p5 +power/p12
-w 0 copper +power/p5 +power/p25
-w 0 copper +power/p5 +power/p27
-w 0 copper +power/p6 +power/p14
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p1 +power/p5
+w 0 copper +power/p2 +power/p7
+w 0 copper +power/p2 +power/p15
+w 0 copper +power/p3 +power/p4
+w 0 copper +power/p4 +stands/p112
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p6 +stands/p48
 w 0 copper +power/p7 +power/p8
-w 0 copper +power/p8 +power/p26
-w 0 copper +power/p10 +power/p20
-w 0 copper +power/p10 +power/p21
-w 0 copper +power/p10 +power/p27
-w 0 copper +power/p11 +power/p20
-w 0 copper +power/p12 +power/p24
-w 0 copper +power/p13 +power/p21
-w 0 copper +power/p14 +power/p25
-w 0 copper +power/p16 +power/p22
-w 0 copper +power/p16 +power/p29
-w 0 copper +power/p18 +power/p19
-w 0 copper +power/p19 +stands/p112
-w 0 copper +power/p22 +power/p23
-w 0 copper +power/p28 +power/p29
+w 0 copper +power/p8 +power/p9
+w 0 copper +power/p9 +stands/p61
+w 0 copper +power/p10 +power/p11
+w 0 copper +power/p10 ports/5
+w 0 copper +power/p11 +power/p12
+w 0 copper +power/p12 +power/p13
+w 0 copper +power/p13 +power/p14
+w 0 copper +power/p14 +power/p15
+w 0 copper +stands/p43 +stands/p48
+w 0 copper +stands/p61 +stands/p62
 w 0 copper +stands/p112 +stands/p120
-e +power/p0 medium-electric-pole 126,-39 power=0
-e +power/p1 medium-electric-pole 116,-46 power=0
-e +power/p2 medium-electric-pole 110,40 power=0
-e +power/p3 medium-electric-pole 143,-34 power=0
-e +power/p4 medium-electric-pole 148,-44 power=0
-e +power/p5 medium-electric-pole 126,-11 power=0
-e +power/p6 medium-electric-pole 122,-31 power=0
-e +power/p7 medium-electric-pole 136,-31 power=0
-e +power/p8 medium-electric-pole 137,-38 power=0
-e +power/p9 medium-electric-pole 122,-43 power=0
-e +power/p10 medium-electric-pole 110,-6 power=0
-e +power/p11 medium-electric-pole 99,-5 power=0
-e +power/p12 medium-electric-pole 124,-4 power=0
-e +power/p13 medium-electric-pole 113,5 power=0
-e +power/p14 medium-electric-pole 126,-25 power=0
-e +power/p15 medium-electric-pole 115,-47 power=0
-e +power/p16 medium-electric-pole 131,25 power=0
-e +power/p17 medium-electric-pole 144,-36 power=0
-e +power/p18 medium-electric-pole 105,47 power=0
-e +power/p19 medium-electric-pole 107,55 power=0
-e +power/p20 medium-electric-pole 104,-12 power=0
-e +power/p21 medium-electric-pole 109,-3 power=0
-e +power/p22 medium-electric-pole 123,29 power=0
-e +power/p23 medium-electric-pole 116,34 power=0
-e +power/p24 medium-electric-pole 131,-2 power=0
-e +power/p25 medium-electric-pole 126,-20 power=0
-e +power/p26 medium-electric-pole 132,-39 power=0
-e +power/p27 medium-electric-pole 117,-11 power=0
-e +power/p28 medium-electric-pole 129,13 power=0
-e +power/p29 medium-electric-pole 131,16 power=0
+e +power/p0 medium-electric-pole 110,40 power=0
+e +power/p1 medium-electric-pole 90,4 power=0
+e +power/p2 medium-electric-pole 139,4 power=0
+e +power/p3 medium-electric-pole 105,47 power=0
+e +power/p4 medium-electric-pole 107,55 power=0
+e +power/p5 medium-electric-pole 85,11 power=0
+e +power/p6 medium-electric-pole 76,11 power=0
+e +power/p7 medium-electric-pole 144,11 power=0
+e +power/p8 medium-electric-pole 152,15 power=0
+e +power/p9 medium-electric-pole 161,15 power=0
+e +power/p10 medium-electric-pole 160,-39 power=0
+e +power/p11 medium-electric-pole 156,-31 power=0
+e +power/p12 medium-electric-pole 152,-23 power=0
+e +power/p13 medium-electric-pole 148,-15 power=0
+e +power/p14 medium-electric-pole 144,-7 power=0
+e +power/p15 medium-electric-pole 139,-5 power=0
+e +stands/p43 small-electric-pole 67,3
+e +stands/p48 small-electric-pole 69,10
+e +stands/p61 medium-electric-pole 169,19
+e +stands/p62 medium-electric-pole 177,19
 e +stands/p112 medium-electric-pole 111,63
 e +stands/p120 medium-electric-pole 113,68
+e ports/5 medium-electric-pole 164,-47

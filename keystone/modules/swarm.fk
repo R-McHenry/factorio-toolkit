@@ -1,5 +1,5 @@
 # SwarmWorks: construction robots from plates, steel, crude and water, before any big refinery: RobotWorks with one advanced refinery of its own.
-# 100 robots take 1,500 lubricant and 4,000 acid; the acid's sulfur takes more gas than that lubricant's crude gives, so gas never backs up while robots are being made.
+# 100 robots take 1,500 lubricant and 4,000 acid. Heavy oil above 5,000 is cracked and all light oil too, so the refinery never stands: what the robots leave goes out as petroleum gas, about 97 for 100 crude (basic refining gives 45).
 #   in, west side: copper row 3, iron row 10, steel rows 17 and 29 (RobotWorks'), iron for the acid row 40 (0.1 a second)     in, south side: crude column 6 (20 a second), water column 10 (25 a second)
 import RobotWorks from "robots.fk"
 import Cracker from "refinery.fk"
@@ -10,10 +10,13 @@ module SwarmWorks<robots = 100, engines = 0> box (0, 0) (56, 72) {
   r = Refinery<recipe=advanced-oil-processing> @(12, 62)
   lc = Cracker<recipe=light-oil-cracking, fluid=light-oil, level=100> @(22, 52)
   light = Tank<fluid=light-oil> @(28, 60)
+  heavy = Tank<fluid=heavy-oil> @(34, 60)
+  hc = Cracker<recipe=heavy-oil-cracking, fluid=heavy-oil, level=5000> @(34, 52)
   su = ChemPlant<recipe=sulfur> @(16, 41)
   ac = ChemPlant<recipe=sulfuric-acid> @(24, 41)
   lu = ChemPlant<recipe=lubricant> @(8, 50)
   wire lw red: light.read -> lc.gate
+  wire hw red: heavy.read -> hc.gate
   port copper: in copper-plate @(0, 3, w)
   port iron: in iron-plate @(0, 10, w)
   port steel: in steel-plate @(0, 17, w)
@@ -21,16 +24,17 @@ module SwarmWorks<robots = 100, engines = 0> box (0, 0) (56, 72) {
   port iron2: in iron-plate @(0, 40, w)
   port crude: in crude-oil @(6, 72, s) rate=20/s
   port water: in water @(10, 72, s) rate=40/s
+  port gas: out petroleum-gas @(2, 72, s) rate=8/s
   net a: copper -> w.copper
   net b: iron -> w.iron
   net c: steel -> w.steel
   net d: steel2 -> w.steel2
   net e: iron2 -> ac.feed
   net f: crude -> r.in2
-  net g: water -> r.in1, lc.in1, su.in1, ac.in1
-  net h: r.out1 -> lu.in1
-  net i: r.out2 -> light.fill, lc.in2
-  net j: r.out3, lc.out1 -> su.in2
+  net g: water -> r.in1, lc.in1, hc.in1, su.in1, ac.in1
+  net h: r.out1 -> lu.in1, heavy.fill, hc.in2
+  net i: r.out2, hc.out1 -> light.fill, lc.in2
+  net j: r.out3, lc.out1 -> su.in2, gas
   net k: su.take -> ac.feed
   net l: ac.out1 -> w.acid
   net m: lu.out1 -> w.lube

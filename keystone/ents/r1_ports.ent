@@ -1,3 +1,6 @@
 # written by a make script
 a: roboport 95,0
-b: roboport 136,30
+b: roboport 144,0
+c: roboport 167,-47
+inserter 164,-48 W
+medium-electric-pole 164,-47
