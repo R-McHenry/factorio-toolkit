@@ -1,0 +1,26 @@
+# RedGreens: red circuits 1.7 to 2 a second and green ones beside them, in eight electromagnetic plants: what Purple eats.
+#   in, west: copper row 3 (3.6 a second), iron row 9 (2.1), plastic row 24 (2.3)        out, east: red row 9, green row 20 (0.9 a second)
+import Plant from "processors.fk"
+module RedGreens box (0, 0) (44, 28) {
+  k = Plant<recipe=copper-cable> @(7, 5)
+  g = Plant<recipe=electronic-circuit> @(12, 5)
+  k2 = Plant<recipe=copper-cable> @(24, 10)
+  r1 = Plant<recipe=advanced-circuit> @(24, 5)
+  r2 = Plant<recipe=advanced-circuit> @(24, 15)
+  k3 = Plant<recipe=copper-cable> @(35, 10)
+  r3 = Plant<recipe=advanced-circuit> @(35, 5)
+  r4 = Plant<recipe=advanced-circuit> @(35, 15)
+  port copper: in copper-plate @(0, 3, w) rate=3.6/s
+  port iron: in iron-plate @(0, 9, w) rate=2.1/s
+  port plastic: in plastic-bar @(0, 24, w) rate=2.3/s
+  port red: out advanced-circuit @(44, 9, e) rate=1.7/s
+  port green: out electronic-circuit @(44, 20, e) rate=0.9/s
+  net cu: copper -> k.feed, k2.feed, k3.feed
+  net fe: iron -> g.feed
+  net kb: k.take -> g.feed
+  net k2_: k2.take -> r1.feed, r2.feed
+  net k3_: k3.take -> r3.feed, r4.feed
+  net gc: g.take -> r1.feed, r2.feed, r3.feed, r4.feed, green
+  net pl: plastic -> r1.feed, r2.feed, r3.feed, r4.feed
+  net rc: r1.take, r2.take, r3.take, r4.take -> red
+}

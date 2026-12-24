@@ -1,4 +1,4 @@
-# The run, r1 to fulgora, in one plan (written by make_run.py)
+# The run, r1 to m10, in one plan (written by make_run.py)
 from l1b
 # ---- r1
 [ # ring: the guns round home, before anything else (written by make_raid.py): the first raid comes at 4.9 hours, and turrets are made from 4.5 on
@@ -100,31 +100,48 @@ from l1b
   paste out/ring_ports.fkp @0,0 ghosts
   # end of the ring
 ]
-[ carry copper-plate 130 in @150,178 --name passive-provider-chest      # the gun works' copper: 10 a turret
+[ carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 0      # the gun works' copper: 10 a turret
+  carry copper-plate 30 in @150,178 --name passive-provider-chest --slot 1
   at +4m
   when have copper-plate >= 260
-  carry copper-plate 250 in @150,178 --name passive-provider-chest
+  carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 2
+  carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 3
+  carry copper-plate 50 in @150,178 --name passive-provider-chest --slot 4
   at +4m
   when have copper-plate >= 260
-  carry copper-plate 250 in @150,178 --name passive-provider-chest
+  carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 5
+  carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 6
+  carry copper-plate 50 in @150,178 --name passive-provider-chest --slot 7
   at +4m
   when have copper-plate >= 260
-  carry copper-plate 250 in @150,178 --name passive-provider-chest
+  carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 8
+  carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 9
+  carry copper-plate 50 in @150,178 --name passive-provider-chest --slot 10
   at +4m
   when have copper-plate >= 260
-  carry copper-plate 250 in @150,178 --name passive-provider-chest
+  carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 11
+  carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 12
+  carry copper-plate 50 in @150,178 --name passive-provider-chest --slot 13
   at +4m
   when have copper-plate >= 260
-  carry copper-plate 250 in @150,178 --name passive-provider-chest
+  carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 14
+  carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 15
+  carry copper-plate 50 in @150,178 --name passive-provider-chest --slot 16
   at +4m
   when have copper-plate >= 260
-  carry copper-plate 250 in @150,178 --name passive-provider-chest
+  carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 17
+  carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 18
+  carry copper-plate 50 in @150,178 --name passive-provider-chest --slot 19
   at +4m
   when have copper-plate >= 260
-  carry copper-plate 250 in @150,178 --name passive-provider-chest
+  carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 20
+  carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 21
+  carry copper-plate 50 in @150,178 --name passive-provider-chest --slot 22
   at +4m
   when have copper-plate >= 260
-  carry copper-plate 250 in @150,178 --name passive-provider-chest
+  carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 23
+  carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 24
+  carry copper-plate 50 in @150,178 --name passive-provider-chest --slot 25
 ]
 decon 139,27,139,27                       # one belt out for each tap's splitter
 decon 120,27,120,27
@@ -161,18 +178,18 @@ decon 25,-6,25,-6
   r1_b: paste out/chestbench.fkp @0,0 ghosts
   r1_c: paste out/chesttap.fkp @0,0 ghosts
   when built r1_b and built r1_c and have advanced-circuit >= 14
-  carry electronic-circuit 42 in @109,16 --name iron-chest
+  carry electronic-circuit 42 in @109,16 --name iron-chest --slot 0
   at +1m                                    # a second load for the same chest takes the first one's place while that is under way
-  carry advanced-circuit 14 in @109,16 --name iron-chest
+  carry advanced-circuit 14 in @109,16 --name iron-chest --slot 1
   when made passive-provider-chest >= 2
   carry passive-provider-chest 2 out @112,17 --name assembling-machine-2
   r1_u: paste out/chestouts.fkp @0,0 ghosts
   when built r1_u
   r1_gt: paste out/green_tap.fkp @0,0 ghosts   # green circuits off the works' belt into stock: the third chest ever made, for each one more wants three of them
   when built r1_gt and have electronic-circuit >= 120 and have advanced-circuit >= 40
-  carry electronic-circuit 120 in @109,16 --name iron-chest
+  carry electronic-circuit 120 in @109,16 --name iron-chest --slot 2
   at +2m
-  carry advanced-circuit 40 in @109,16 --name iron-chest
+  carry advanced-circuit 40 in @109,16 --name iron-chest --slot 3
 ]
 # ---- arms
 [ when built sv_r1
@@ -185,97 +202,860 @@ decon 25,-6,25,-6
       arms_k: paste out/arms_packs.fkp @0,0 ghosts
     ]
     [ when built arms_k      # the rounds: magazines, steel and copper in four lots
-      when have firearm-magazine >= 600 and have steel-plate >= 100
-      carry firearm-magazine 200 in @39,123 --name steel-chest
-      carry steel-plate 100 in @39,124 --name steel-chest
-      when have copper-plate >= 200
-      carry copper-plate 200 in @39,125 --name steel-chest
+      when have firearm-magazine >= 850 and have steel-plate >= 162
+      carry firearm-magazine 100 in @39,123 --name steel-chest --slot 0
+      carry firearm-magazine 100 in @39,123 --name steel-chest --slot 1
+      carry firearm-magazine 100 in @39,123 --name steel-chest --slot 2
+      carry firearm-magazine 25 in @39,123 --name steel-chest --slot 3
+      carry steel-plate 100 in @39,124 --name steel-chest --slot 0
+      carry steel-plate 62 in @39,124 --name steel-chest --slot 1
+      when have copper-plate >= 325
+      carry copper-plate 100 in @39,125 --name steel-chest --slot 0
+      carry copper-plate 100 in @39,125 --name steel-chest --slot 1
+      carry copper-plate 100 in @39,125 --name steel-chest --slot 2
+      carry copper-plate 25 in @39,125 --name steel-chest --slot 3
       at +15m
-      when have firearm-magazine >= 600 and have steel-plate >= 100
-      carry firearm-magazine 200 in @39,123 --name steel-chest
-      carry steel-plate 100 in @39,124 --name steel-chest
-      when have copper-plate >= 200
-      carry copper-plate 200 in @39,125 --name steel-chest
+      when have firearm-magazine >= 850 and have steel-plate >= 162
+      carry firearm-magazine 100 in @39,123 --name steel-chest --slot 4
+      carry firearm-magazine 100 in @39,123 --name steel-chest --slot 5
+      carry firearm-magazine 100 in @39,123 --name steel-chest --slot 6
+      carry firearm-magazine 25 in @39,123 --name steel-chest --slot 7
+      carry steel-plate 100 in @39,124 --name steel-chest --slot 2
+      carry steel-plate 62 in @39,124 --name steel-chest --slot 3
+      when have copper-plate >= 325
+      carry copper-plate 100 in @39,125 --name steel-chest --slot 4
+      carry copper-plate 100 in @39,125 --name steel-chest --slot 5
+      carry copper-plate 100 in @39,125 --name steel-chest --slot 6
+      carry copper-plate 25 in @39,125 --name steel-chest --slot 7
       at +15m
-      when have firearm-magazine >= 600 and have steel-plate >= 100
-      carry firearm-magazine 200 in @39,123 --name steel-chest
-      carry steel-plate 100 in @39,124 --name steel-chest
-      when have copper-plate >= 200
-      carry copper-plate 200 in @39,125 --name steel-chest
+      when have firearm-magazine >= 850 and have steel-plate >= 162
+      carry firearm-magazine 100 in @39,123 --name steel-chest --slot 8
+      carry firearm-magazine 100 in @39,123 --name steel-chest --slot 9
+      carry firearm-magazine 100 in @39,123 --name steel-chest --slot 10
+      carry firearm-magazine 25 in @39,123 --name steel-chest --slot 11
+      carry steel-plate 100 in @39,124 --name steel-chest --slot 4
+      carry steel-plate 62 in @39,124 --name steel-chest --slot 5
+      when have copper-plate >= 325
+      carry copper-plate 100 in @39,125 --name steel-chest --slot 8
+      carry copper-plate 100 in @39,125 --name steel-chest --slot 9
+      carry copper-plate 100 in @39,125 --name steel-chest --slot 10
+      carry copper-plate 25 in @39,125 --name steel-chest --slot 11
       at +15m
-      when have firearm-magazine >= 600 and have steel-plate >= 100
-      carry firearm-magazine 200 in @39,123 --name steel-chest
-      carry steel-plate 100 in @39,124 --name steel-chest
-      when have copper-plate >= 200
-      carry copper-plate 200 in @39,125 --name steel-chest
+      when have firearm-magazine >= 850 and have steel-plate >= 162
+      carry firearm-magazine 100 in @39,123 --name steel-chest --slot 12
+      carry firearm-magazine 100 in @39,123 --name steel-chest --slot 13
+      carry firearm-magazine 100 in @39,123 --name steel-chest --slot 14
+      carry firearm-magazine 25 in @39,123 --name steel-chest --slot 15
+      carry steel-plate 100 in @39,124 --name steel-chest --slot 6
+      carry steel-plate 62 in @39,124 --name steel-chest --slot 7
+      when have copper-plate >= 325
+      carry copper-plate 100 in @39,125 --name steel-chest --slot 12
+      carry copper-plate 100 in @39,125 --name steel-chest --slot 13
+      carry copper-plate 100 in @39,125 --name steel-chest --slot 14
+      carry copper-plate 25 in @39,125 --name steel-chest --slot 15
     ]
     [ when built arms_g and built arms_w and built arms_k
       when have grenade >= 100 and have stone-wall >= 200
-      carry grenade 50 in @39,127 --name steel-chest
-      carry stone-wall 100 in @39,128 --name steel-chest
-      carry grenade 50 in @39,120 --name steel-chest
-      carry stone-wall 100 in @39,121 --name steel-chest
+      carry grenade 50 in @39,127 --name steel-chest --slot 0
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 0
+      carry grenade 50 in @39,120 --name steel-chest --slot 0
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 0
       at +1m
       when have grenade >= 100 and have stone-wall >= 200
-      carry grenade 50 in @39,127 --name steel-chest
-      carry stone-wall 100 in @39,128 --name steel-chest
-      carry grenade 50 in @39,120 --name steel-chest
-      carry stone-wall 100 in @39,121 --name steel-chest
+      carry grenade 50 in @39,127 --name steel-chest --slot 1
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 1
+      carry grenade 50 in @39,120 --name steel-chest --slot 1
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 1
       at +1m
       when have grenade >= 100 and have stone-wall >= 200
-      carry grenade 50 in @39,127 --name steel-chest
-      carry stone-wall 100 in @39,128 --name steel-chest
-      carry grenade 50 in @39,120 --name steel-chest
-      carry stone-wall 100 in @39,121 --name steel-chest
+      carry grenade 50 in @39,127 --name steel-chest --slot 2
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 2
+      carry grenade 50 in @39,120 --name steel-chest --slot 2
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 2
       at +1m
       when have grenade >= 100 and have stone-wall >= 200
-      carry grenade 50 in @39,127 --name steel-chest
-      carry stone-wall 100 in @39,128 --name steel-chest
-      carry grenade 50 in @39,120 --name steel-chest
-      carry stone-wall 100 in @39,121 --name steel-chest
+      carry grenade 50 in @39,127 --name steel-chest --slot 3
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 3
+      carry grenade 50 in @39,120 --name steel-chest --slot 3
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 3
       at +1m
       when have grenade >= 100 and have stone-wall >= 200
-      carry grenade 50 in @39,127 --name steel-chest
-      carry stone-wall 100 in @39,128 --name steel-chest
-      carry grenade 50 in @39,120 --name steel-chest
-      carry stone-wall 100 in @39,121 --name steel-chest
+      carry grenade 50 in @39,127 --name steel-chest --slot 4
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 4
+      carry grenade 50 in @39,120 --name steel-chest --slot 4
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 4
       at +1m
       when have grenade >= 100 and have stone-wall >= 200
-      carry grenade 50 in @39,127 --name steel-chest
-      carry stone-wall 100 in @39,128 --name steel-chest
-      carry grenade 50 in @39,120 --name steel-chest
-      carry stone-wall 100 in @39,121 --name steel-chest
+      carry grenade 50 in @39,127 --name steel-chest --slot 5
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 5
+      carry grenade 50 in @39,120 --name steel-chest --slot 5
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 5
       at +1m
       when have grenade >= 100 and have stone-wall >= 200
-      carry grenade 50 in @39,127 --name steel-chest
-      carry stone-wall 100 in @39,128 --name steel-chest
-      carry grenade 50 in @39,120 --name steel-chest
-      carry stone-wall 100 in @39,121 --name steel-chest
+      carry grenade 50 in @39,127 --name steel-chest --slot 6
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 6
+      carry grenade 50 in @39,120 --name steel-chest --slot 6
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 6
       at +1m
       when have grenade >= 100 and have stone-wall >= 200
-      carry grenade 50 in @39,127 --name steel-chest
-      carry stone-wall 100 in @39,128 --name steel-chest
-      carry grenade 50 in @39,120 --name steel-chest
-      carry stone-wall 100 in @39,121 --name steel-chest
+      carry grenade 50 in @39,127 --name steel-chest --slot 7
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 7
+      carry grenade 50 in @39,120 --name steel-chest --slot 7
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 7
+      at +1m
+      when have grenade >= 100 and have stone-wall >= 200
+      carry grenade 50 in @39,127 --name steel-chest --slot 8
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 8
+      carry grenade 50 in @39,120 --name steel-chest --slot 8
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 8
+      at +1m
+      when have grenade >= 100 and have stone-wall >= 200
+      carry grenade 50 in @39,127 --name steel-chest --slot 9
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 9
+      carry grenade 50 in @39,120 --name steel-chest --slot 9
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 9
+      at +1m
+      when have grenade >= 100 and have stone-wall >= 200
+      carry grenade 50 in @39,127 --name steel-chest --slot 10
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 10
+      carry grenade 50 in @39,120 --name steel-chest --slot 10
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 10
+      at +1m
+      when have grenade >= 100 and have stone-wall >= 200
+      carry grenade 50 in @39,127 --name steel-chest --slot 11
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 11
+      carry grenade 50 in @39,120 --name steel-chest --slot 11
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 11
+      at +1m
+      when have grenade >= 100 and have stone-wall >= 200
+      carry grenade 50 in @39,127 --name steel-chest --slot 12
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 12
+      carry grenade 50 in @39,120 --name steel-chest --slot 12
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 12
     ]
-    [ when made grenade >= 800
+    [ when made grenade >= 1300
       decon -23,86,-23,86
       decon -17,86,-17,86
     ]
-    [ when made stone-wall >= 1600
+    [ when made stone-wall >= 2600
       decon 81,-9,81,-9
     ]
     [ when made military-science-pack >= 200      # these two want no blue pack, and the ring needs them
-      game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-4
+      game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-3 weapon-shooting-speed-4
     ]
     [ when made military-science-pack >= 200 and research rocket-silo
       game --file ../spine/lua/first.lua physical-projectile-damage-4 physical-projectile-damage-5
     ]
-    [ when made military-science-pack >= 1600
+    [ when made military-science-pack >= 2600
       sv_arms: save arms
     ]
     [ when research physical-projectile-damage-5 and research weapon-shooting-speed-4
       sv_arms5: save arms5
+    ]
+  )
+]
+# ---- guard
+[ when built sv_arms
+  (
+    [ # two makers of packs turn to piercing rounds; their hands onto the packs' belt go
+      at +5m
+      decon 44,128,44,128
+      decon 44,120,44,120
+      recipe @42,128 assembling-machine-2 piercing-rounds-magazine
+      recipe @42,120 assembling-machine-2 piercing-rounds-magazine
+      guard_p: paste out/arms_rounds.fkp @0,0 ghosts
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 13
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 14
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 15
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 16
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 17
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 13
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 14
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 15
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 16
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 17
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 18
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 19
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 20
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 13
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 14
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 15
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 16
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 17
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 13
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 14
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 15
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 16
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 17
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 18
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 19
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 20
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 18
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 19
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 20
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 21
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 22
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 21
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 22
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 23
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 24
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 25
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 26
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 27
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 28
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 18
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 19
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 20
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 21
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 22
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 21
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 22
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 23
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 24
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 25
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 26
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 27
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 28
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 23
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 24
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 25
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 26
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 27
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 29
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 30
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 31
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 32
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 33
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 34
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 35
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 36
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 23
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 24
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 25
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 26
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 27
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 29
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 30
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 31
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 32
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 33
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 34
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 35
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 36
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 28
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 29
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 30
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 31
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 32
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 37
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 38
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 39
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 40
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 41
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 42
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 43
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 44
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 28
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 29
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 30
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 31
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 32
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 37
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 38
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 39
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 40
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 41
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 42
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 43
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 44
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 33
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 34
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 35
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 36
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 37
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 45
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 46
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 47
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 0
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 1
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 2
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 3
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 4
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 33
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 34
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 35
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 36
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 37
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 45
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 46
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 47
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 0
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 1
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 2
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 3
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 4
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 38
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 39
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 40
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 41
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 42
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 5
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 6
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 7
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 8
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 9
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 10
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 11
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 12
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 38
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 39
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 40
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 41
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 42
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 5
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 6
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 7
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 8
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 9
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 10
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 11
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 12
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 43
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 44
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 45
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 46
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 47
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 13
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 14
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 15
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 16
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 17
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 18
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 19
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 20
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 43
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 44
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 45
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 46
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 47
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 13
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 14
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 15
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 16
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 17
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 18
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 19
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 20
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 0
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 1
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 2
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 3
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 4
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 21
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 22
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 23
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 24
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 25
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 26
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 27
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 28
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 0
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 1
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 2
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 3
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 4
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 21
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 22
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 23
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 24
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 25
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 26
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 27
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 28
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 5
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 6
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 7
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 8
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 9
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 29
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 30
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 31
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 32
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 33
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 34
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 35
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 36
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 5
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 6
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 7
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 8
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 9
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 29
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 30
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 31
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 32
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 33
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 34
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 35
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 36
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 10
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 11
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 12
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 13
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 14
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 37
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 38
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 39
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 40
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 41
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 42
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 43
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 44
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 10
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 11
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 12
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 13
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 14
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 37
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 38
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 39
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 40
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 41
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 42
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 43
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 44
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 15
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 16
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 17
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 18
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 19
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 45
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 46
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 47
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 0
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 1
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 2
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 3
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 4
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 15
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 16
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 17
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 18
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 19
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 45
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 46
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 47
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 0
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 1
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 2
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 3
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 4
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 20
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 21
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 22
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 23
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 24
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 5
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 6
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 7
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 8
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 9
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 10
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 11
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 12
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 20
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 21
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 22
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 23
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 24
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 5
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 6
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 7
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 8
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 9
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 10
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 11
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 12
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 25
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 26
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 27
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 28
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 29
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 13
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 14
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 15
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 16
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 17
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 18
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 19
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 20
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 25
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 26
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 27
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 28
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 29
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 13
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 14
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 15
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 16
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 17
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 18
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 19
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 20
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 30
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 31
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 32
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 33
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 34
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 21
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 22
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 23
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 24
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 25
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 26
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 27
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 28
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 30
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 31
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 32
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 33
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 34
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 21
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 22
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 23
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 24
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 25
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 26
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 27
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 28
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 35
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 36
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 37
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 38
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 39
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 29
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 30
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 31
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 32
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 33
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 34
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 35
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 36
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 35
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 36
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 37
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 38
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 39
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 29
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 30
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 31
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 32
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 33
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 34
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 35
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 36
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 40
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 41
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 42
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 43
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 44
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 37
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 38
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 39
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 40
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 41
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 42
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 43
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 44
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 40
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 41
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 42
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 43
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 44
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 37
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 38
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 39
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 40
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 41
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 42
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 43
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 44
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 45
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 46
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 47
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 0
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 1
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 45
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 46
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 47
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 0
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 1
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 2
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 3
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 4
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 45
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 46
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 47
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 0
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 1
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 45
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 46
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 47
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 0
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 1
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 2
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 3
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 4
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 2
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 3
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 4
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 5
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 6
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 5
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 6
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 7
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 8
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 9
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 10
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 11
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 12
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 2
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 3
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 4
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 5
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 6
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 5
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 6
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 7
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 8
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 9
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 10
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 11
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 12
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 7
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 8
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 9
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 10
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 11
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 13
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 14
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 15
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 16
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 17
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 18
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 19
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 20
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 7
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 8
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 9
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 10
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 11
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 13
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 14
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 15
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 16
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 17
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 18
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 19
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 20
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 12
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 13
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 14
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 15
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 16
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 21
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 22
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 23
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 24
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 25
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 26
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 27
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 28
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 12
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 13
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 14
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 15
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 16
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 21
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 22
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 23
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 24
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 25
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 26
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 27
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 28
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 17
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 18
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 19
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 20
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 21
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 29
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 30
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 31
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 32
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 33
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 34
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 35
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 36
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 17
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 18
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 19
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 20
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 21
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 29
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 30
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 31
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 32
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 33
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 34
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 35
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 36
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 22
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 23
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 24
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 25
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 26
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 37
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 38
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 39
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 40
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 41
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 42
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 43
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 44
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 22
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 23
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 24
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 25
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 26
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 37
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 38
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 39
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 40
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 41
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 42
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 43
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 44
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 27
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 28
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 29
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 30
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 31
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 45
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 46
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 47
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 0
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 1
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 2
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 3
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 4
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 27
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 28
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 29
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 30
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 31
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 45
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 46
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 47
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 0
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 1
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 2
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 3
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 4
+      at +50m
+      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 32
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 33
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 34
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 35
+      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 36
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 5
+      carry steel-plate 100 in @39,128 --name steel-chest --slot 6
+      carry steel-plate 50 in @39,128 --name steel-chest --slot 7
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 8
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 9
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 10
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 11
+      carry copper-plate 100 in @39,128 --name steel-chest --slot 12
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 32
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 33
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 34
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 35
+      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 36
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 5
+      carry steel-plate 100 in @39,121 --name steel-chest --slot 6
+      carry steel-plate 50 in @39,121 --name steel-chest --slot 7
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 8
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 9
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 10
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 11
+      carry copper-plate 100 in @39,121 --name steel-chest --slot 12
+    ]
+    [ # four turrets more to a stand, a quarter of the ring at a time, as the gun works bring them
+      when have gun-turret >= 60
+      guard_r0: paste out/ring_more0.fkp @0,0 ghosts
+      game --file lua/arm.lua -100,-100,360,280 firearm-magazine=12
+      at +25m
+      when have gun-turret >= 60
+      guard_r1: paste out/ring_more1.fkp @0,0 ghosts
+      game --file lua/arm.lua -100,-100,360,280 firearm-magazine=12
+      at +25m
+      when have gun-turret >= 56
+      guard_r2: paste out/ring_more2.fkp @0,0 ghosts
+      game --file lua/arm.lua -100,-100,360,280 firearm-magazine=12
+      at +25m
+      when have gun-turret >= 56
+      guard_r3: paste out/ring_more3.fkp @0,0 ghosts
+      game --file lua/arm.lua -100,-100,360,280 firearm-magazine=12
+      sv_guard: save guard
+    ]
+    [ when research physical-projectile-damage-5
+      game --file ../spine/lua/first.lua weapon-shooting-speed-5
     ]
   )
 ]
@@ -295,28 +1075,44 @@ decon 25,-6,25,-6
     [ at +1s                                   # the gun works' copper goes on
       at +4m
       when have copper-plate >= 260
-      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 26
+      carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 27
+      carry copper-plate 50 in @150,178 --name passive-provider-chest --slot 28
       at +4m
       when have copper-plate >= 260
-      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 29
+      carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 30
+      carry copper-plate 50 in @150,178 --name passive-provider-chest --slot 31
       at +4m
       when have copper-plate >= 260
-      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 32
+      carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 33
+      carry copper-plate 50 in @150,178 --name passive-provider-chest --slot 34
       at +4m
       when have copper-plate >= 260
-      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 35
+      carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 36
+      carry copper-plate 50 in @150,178 --name passive-provider-chest --slot 37
       at +4m
       when have copper-plate >= 260
-      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 38
+      carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 39
+      carry copper-plate 50 in @150,178 --name passive-provider-chest --slot 40
       at +4m
       when have copper-plate >= 260
-      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 41
+      carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 42
+      carry copper-plate 50 in @150,178 --name passive-provider-chest --slot 43
       at +4m
       when have copper-plate >= 260
-      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 44
+      carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 45
+      carry copper-plate 50 in @150,178 --name passive-provider-chest --slot 46
       at +4m
       when have copper-plate >= 260
-      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 47
+      carry copper-plate 100 in @150,178 --name passive-provider-chest --slot 0
+      carry copper-plate 50 in @150,178 --name passive-provider-chest --slot 1
     ]
     [ when made construction-robot >= 700      # R1's last line; `made` counts what the save had made too
       decon 164,-48,164,-48
@@ -354,14 +1150,31 @@ decon 25,-6,25,-6
       m3_ad: paste out/depot_a.fkp @0,0 ghosts force
       when built m3_ad
       when have gun-turret >= 60 and have firearm-magazine >= 1020
-      carry gun-turret 60 in @351,-34 --name passive-provider-chest
-      carry firearm-magazine 1020 in @352,-34 --name passive-provider-chest
+      carry gun-turret 50 in @351,-34 --name passive-provider-chest --slot 0
+      carry gun-turret 10 in @351,-34 --name passive-provider-chest --slot 1
+      carry firearm-magazine 100 in @352,-34 --name passive-provider-chest --slot 0
+      carry firearm-magazine 100 in @352,-34 --name passive-provider-chest --slot 1
+      carry firearm-magazine 100 in @352,-34 --name passive-provider-chest --slot 2
+      carry firearm-magazine 100 in @352,-34 --name passive-provider-chest --slot 3
+      carry firearm-magazine 100 in @352,-34 --name passive-provider-chest --slot 4
+      carry firearm-magazine 100 in @352,-34 --name passive-provider-chest --slot 5
+      carry firearm-magazine 100 in @352,-34 --name passive-provider-chest --slot 6
+      carry firearm-magazine 100 in @352,-34 --name passive-provider-chest --slot 7
+      carry firearm-magazine 100 in @352,-34 --name passive-provider-chest --slot 8
+      carry firearm-magazine 100 in @352,-34 --name passive-provider-chest --slot 9
+      carry firearm-magazine 20 in @352,-34 --name passive-provider-chest --slot 10
       at +2m
       game --file lua/creep.lua go port=352,-30 blocks=5 rounds=16
       at +3m
       when have gun-turret >= 36 and have firearm-magazine >= 612
-      carry gun-turret 36 in @351,-34 --name passive-provider-chest
-      carry firearm-magazine 612 in @352,-34 --name passive-provider-chest
+      carry gun-turret 36 in @351,-34 --name passive-provider-chest --slot 2
+      carry firearm-magazine 100 in @352,-34 --name passive-provider-chest --slot 11
+      carry firearm-magazine 100 in @352,-34 --name passive-provider-chest --slot 12
+      carry firearm-magazine 100 in @352,-34 --name passive-provider-chest --slot 13
+      carry firearm-magazine 100 in @352,-34 --name passive-provider-chest --slot 14
+      carry firearm-magazine 100 in @352,-34 --name passive-provider-chest --slot 15
+      carry firearm-magazine 100 in @352,-34 --name passive-provider-chest --slot 16
+      carry firearm-magazine 12 in @352,-34 --name passive-provider-chest --slot 17
       at +2m
       game --file lua/creep.lua go port=352,-30 blocks=3 rounds=16
       at +3m
@@ -378,8 +1191,19 @@ decon 25,-6,25,-6
       m3_bd: paste out/depot_b.fkp @0,0 ghosts force
       when built m3_bd
       when have gun-turret >= 60 and have firearm-magazine >= 1020
-      carry gun-turret 60 in @490,-105 --name passive-provider-chest
-      carry firearm-magazine 1020 in @491,-105 --name passive-provider-chest
+      carry gun-turret 50 in @490,-105 --name passive-provider-chest --slot 0
+      carry gun-turret 10 in @490,-105 --name passive-provider-chest --slot 1
+      carry firearm-magazine 100 in @491,-105 --name passive-provider-chest --slot 0
+      carry firearm-magazine 100 in @491,-105 --name passive-provider-chest --slot 1
+      carry firearm-magazine 100 in @491,-105 --name passive-provider-chest --slot 2
+      carry firearm-magazine 100 in @491,-105 --name passive-provider-chest --slot 3
+      carry firearm-magazine 100 in @491,-105 --name passive-provider-chest --slot 4
+      carry firearm-magazine 100 in @491,-105 --name passive-provider-chest --slot 5
+      carry firearm-magazine 100 in @491,-105 --name passive-provider-chest --slot 6
+      carry firearm-magazine 100 in @491,-105 --name passive-provider-chest --slot 7
+      carry firearm-magazine 100 in @491,-105 --name passive-provider-chest --slot 8
+      carry firearm-magazine 100 in @491,-105 --name passive-provider-chest --slot 9
+      carry firearm-magazine 20 in @491,-105 --name passive-provider-chest --slot 10
       at +2m
       game --file lua/creep.lua go port=488,-100 blocks=5 rounds=16
       at +3m
@@ -483,6 +1307,7 @@ decon 25,-6,25,-6
       paste out/m4_tap.fkp @0,0 ghosts            # processing units, structures and green circuits into the robots' stock from the first one on
       m4_k: paste out/m4_coal_tap.fkp @0,0 ghosts force
       paste out/m4_coal_frame.fkp @0,0 ghosts
+      paste out/coal_turn.fkp @0,0 ghosts force      # the far coal, which comes down column 191 since M3, for the branch: the home pit is dug out at hour 13
       m4_z: paste out/m4_silo.fkp @0,0 ghosts
       m4_w: paste out/m4_water.fkp @0,0 ghosts force
       m4_o: paste out/m4_wells.fkp @0,0 ghosts force
@@ -496,23 +1321,39 @@ decon 25,-6,25,-6
       paste out/siloworks_frame.fkp @0,0 ghosts
       m4_y: paste out/siloworks.fkp @0,0 ghosts
       when built m4_y and have stone-brick >= 500
-      carry stone-brick 250 in @59,37 --name steel-chest
-      carry stone-brick 250 in @69,33 --name steel-chest
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 0
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 1
+      carry stone-brick 50 in @59,37 --name steel-chest --slot 2
+      carry stone-brick 100 in @69,33 --name steel-chest --slot 0
+      carry stone-brick 100 in @69,33 --name steel-chest --slot 1
+      carry stone-brick 50 in @69,33 --name steel-chest --slot 2
       at +4m                                    # one load at a time into a chest
-      carry iron-ore 50 in @59,37 --name steel-chest
-      carry iron-ore 50 in @69,33 --name steel-chest
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 3
+      carry iron-ore 50 in @69,33 --name steel-chest --slot 3
       when have steel-plate >= 1000
-      carry steel-plate 500 in @69,36 --name steel-chest
-      carry steel-plate 500 in @69,37 --name steel-chest
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 0
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 1
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 2
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 3
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 4
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 0
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 1
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 2
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 3
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 4
       when have pipe >= 100
-      carry pipe 100 in @69,38 --name steel-chest
+      carry pipe 100 in @69,38 --name steel-chest --slot 0
     ]
     [ when built m4_m and built m4_y
       when have electric-engine-unit >= 200
-      carry electric-engine-unit 200 in @69,38 --name steel-chest
+      carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 1
+      carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 2
+      carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 3
+      carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 4
       at +2m
       when have processing-unit >= 200
-      carry processing-unit 200 in @69,37 --name steel-chest
+      carry processing-unit 100 in @69,37 --name steel-chest --slot 5
+      carry processing-unit 100 in @69,37 --name steel-chest --slot 6
       when made rocket-silo >= 1
       recipe @66,37 assembling-machine-2 asteroid-collector      # or it hoards the concrete of a second silo
       sv_m4s: save m4s
@@ -521,18 +1362,18 @@ decon 25,-6,25,-6
       m4_v: paste out/carriers.fkp @0,0 ghosts
       recipe @216,188 assembling-machine-2 logistic-robot
       when built m4_v and have advanced-circuit >= 50
-      carry advanced-circuit 50 in @217,185 --name steel-chest
+      carry advanced-circuit 50 in @217,185 --name steel-chest --slot 0
       when have advanced-circuit >= 30
       at +3m
-      carry advanced-circuit 30 in @217,185 --name steel-chest
+      carry advanced-circuit 30 in @217,185 --name steel-chest --slot 1
       when have logistic-robot >= 30
       carry logistic-robot 30 in @302,172 --name roboport
       sv_m4c: save m4c
     ]
     [ when have advanced-circuit >= 40 and have electronic-circuit >= 120      # forty provider chests more, for the taps, the yard and the works to come
-      carry advanced-circuit 40 in @109,16 --name iron-chest
+      carry advanced-circuit 40 in @109,16 --name iron-chest --slot 4
       at +3m
-      carry electronic-circuit 120 in @109,16 --name iron-chest
+      carry electronic-circuit 120 in @109,16 --name iron-chest --slot 5
     ]
   )
 ]
@@ -559,26 +1400,41 @@ decon 25,-6,25,-6
       m5a_u: paste out/m5a_works.fkp @0,0 ghosts force
       when built m5a_u
       sv_m5b: save m5b
-      carry iron-plate 200 in @417,84 --name steel-chest
+      carry iron-plate 100 in @417,84 --name steel-chest --slot 0
+      carry iron-plate 100 in @417,84 --name steel-chest --slot 1
+      carry iron-plate 100 in @417,84 --name steel-chest --slot 2
+      carry iron-plate 100 in @417,84 --name steel-chest --slot 3
+      carry iron-plate 100 in @417,84 --name steel-chest --slot 4
+      carry iron-plate 100 in @417,84 --name steel-chest --slot 5
       when research nuclear-power and have uranium-fuel-cell >= 40
       sv_m5a: save m5a
     ]
     [ paste out/yard_frame.fkp @0,0 ghosts
+      when made rocket-silo >= 1      # until then all concrete is the silo's, and the bench's hand at 62,39 would take it into stock
       paste out/cent_bench.fkp @0,0 ghosts
-      when made rocket-silo >= 1      # until then all concrete is the silo's
-      carry stone-brick 220 in @59,37 --name steel-chest
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 4
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 5
+      carry stone-brick 20 in @59,37 --name steel-chest --slot 6
       at +2m
-      carry iron-ore 44 in @59,37 --name steel-chest
+      carry iron-ore 44 in @59,37 --name steel-chest --slot 7
       when research uranium-processing
       recipe @286,186 assembling-machine-2 centrifuge
       when have steel-plate >= 200
-      carry steel-plate 200 in @289,185 --name steel-chest
+      carry steel-plate 100 in @289,185 --name steel-chest --slot 0
+      carry steel-plate 100 in @289,185 --name steel-chest --slot 1
       when have iron-gear-wheel >= 400
-      carry iron-gear-wheel 400 in @289,186 --name steel-chest
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 0
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 1
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 2
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 3
       when have advanced-circuit >= 400
-      carry advanced-circuit 400 in @289,187 --name steel-chest
+      carry advanced-circuit 200 in @289,187 --name steel-chest --slot 0
+      carry advanced-circuit 200 in @289,187 --name steel-chest --slot 1
       when have concrete >= 400
-      carry concrete 400 in @286,183 --name steel-chest
+      carry concrete 100 in @286,183 --name steel-chest --slot 0
+      carry concrete 100 in @286,183 --name steel-chest --slot 1
+      carry concrete 100 in @286,183 --name steel-chest --slot 2
+      carry concrete 100 in @286,183 --name steel-chest --slot 3
     ]
   )
 ]
@@ -588,63 +1444,100 @@ decon 25,-6,25,-6
     react_w: paste out/react_water.fkp @0,0 ghosts
     [ # concrete for the reactor: the silo works' first machine
       when made centrifuge >= 3
-      carry stone-brick 260 in @59,37 --name steel-chest
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 8
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 9
+      carry stone-brick 60 in @59,37 --name steel-chest --slot 10
       at +2m
-      carry iron-ore 52 in @59,37 --name steel-chest
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 11
+      carry iron-ore 2 in @59,37 --name steel-chest --slot 12
     ]
     [ # the centrifuges' bench goes on: turbines, exchangers, pipes for the heat, the reactor. The kit's store has 4 exchangers, 21 heat pipes and 2 turbines left
       when made centrifuge >= 4
       at +30s
       recipe @286,186 assembling-machine-2 steam-turbine
       when have copper-plate >= 300
-      carry copper-plate 300 in @289,185 --name steel-chest
+      carry copper-plate 100 in @289,185 --name steel-chest --slot 2
+      carry copper-plate 100 in @289,185 --name steel-chest --slot 3
+      carry copper-plate 100 in @289,185 --name steel-chest --slot 4
       at +2m
       when have copper-plate >= 300
-      carry copper-plate 300 in @289,185 --name steel-chest
+      carry copper-plate 100 in @289,185 --name steel-chest --slot 5
+      carry copper-plate 100 in @289,185 --name steel-chest --slot 6
+      carry copper-plate 100 in @289,185 --name steel-chest --slot 7
+      at +2m
+      when have copper-plate >= 100
+      carry copper-plate 100 in @289,185 --name steel-chest --slot 8
       when have iron-gear-wheel >= 600
-      carry iron-gear-wheel 600 in @289,186 --name steel-chest
-      when have pipe >= 240
-      carry pipe 240 in @289,187 --name steel-chest
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 4
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 5
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 6
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 7
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 8
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 9
+      when have pipe >= 260
+      carry pipe 100 in @289,187 --name steel-chest --slot 2
+      carry pipe 100 in @289,187 --name steel-chest --slot 3
+      carry pipe 60 in @289,187 --name steel-chest --slot 4
       when made steam-turbine >= 12
       recipe @286,186 assembling-machine-2 heat-exchanger
       when have copper-plate >= 300
-      carry copper-plate 300 in @289,185 --name steel-chest
+      carry copper-plate 100 in @289,185 --name steel-chest --slot 9
+      carry copper-plate 100 in @289,185 --name steel-chest --slot 10
+      carry copper-plate 100 in @289,185 --name steel-chest --slot 11
       when have steel-plate >= 30
-      carry steel-plate 30 in @289,186 --name steel-chest
+      carry steel-plate 30 in @289,186 --name steel-chest --slot 10
       when have pipe >= 30
-      carry pipe 30 in @289,187 --name steel-chest
+      carry pipe 30 in @289,187 --name steel-chest --slot 5
       when made heat-exchanger >= 3
       recipe @286,186 assembling-machine-2 heat-pipe
       when have copper-plate >= 120
-      carry copper-plate 120 in @289,185 --name steel-chest
+      carry copper-plate 100 in @289,185 --name steel-chest --slot 12
+      carry copper-plate 20 in @289,185 --name steel-chest --slot 13
       when have steel-plate >= 60
-      carry steel-plate 60 in @289,186 --name steel-chest
+      carry steel-plate 60 in @289,186 --name steel-chest --slot 11
       when made heat-pipe >= 6 and research nuclear-power
       recipe @286,186 assembling-machine-2 nuclear-reactor
       when have copper-plate >= 300
-      carry copper-plate 300 in @289,185 --name steel-chest
+      carry copper-plate 100 in @289,185 --name steel-chest --slot 14
+      carry copper-plate 100 in @289,185 --name steel-chest --slot 15
+      carry copper-plate 100 in @289,185 --name steel-chest --slot 16
       at +2m
       when have copper-plate >= 200
-      carry copper-plate 200 in @289,185 --name steel-chest
+      carry copper-plate 100 in @289,185 --name steel-chest --slot 17
+      carry copper-plate 100 in @289,185 --name steel-chest --slot 18
       when have steel-plate >= 500
-      carry steel-plate 500 in @289,186 --name steel-chest
+      carry steel-plate 100 in @289,186 --name steel-chest --slot 12
+      carry steel-plate 100 in @289,186 --name steel-chest --slot 13
+      carry steel-plate 100 in @289,186 --name steel-chest --slot 14
+      carry steel-plate 100 in @289,186 --name steel-chest --slot 15
+      carry steel-plate 100 in @289,186 --name steel-chest --slot 16
       when have advanced-circuit >= 200
-      carry advanced-circuit 200 in @289,187 --name steel-chest
+      carry advanced-circuit 200 in @289,187 --name steel-chest --slot 6
       at +2m
       when have advanced-circuit >= 200
-      carry advanced-circuit 200 in @289,187 --name steel-chest
+      carry advanced-circuit 200 in @289,187 --name steel-chest --slot 7
       at +2m
-      when have advanced-circuit >= 100
-      carry advanced-circuit 100 in @289,187 --name steel-chest
+      when have advanced-circuit >= 200
+      carry advanced-circuit 200 in @289,187 --name steel-chest --slot 8
       when have concrete >= 500
-      carry concrete 500 in @286,183 --name steel-chest
+      carry concrete 100 in @286,183 --name steel-chest --slot 4
+      carry concrete 100 in @286,183 --name steel-chest --slot 5
+      carry concrete 100 in @286,183 --name steel-chest --slot 6
+      carry concrete 100 in @286,183 --name steel-chest --slot 7
+      carry concrete 100 in @286,183 --name steel-chest --slot 8
       when made nuclear-reactor >= 1 and built react_w
       decon -8,-16,-8,-9                      # the water column where it goes
       at +20s
       react_n: paste out/react.fkp @0,0 ghosts
       when built react_n and have uranium-fuel-cell >= 60
-      carry uranium-fuel-cell 50 in @-3,-13 --name steel-chest
+      carry uranium-fuel-cell 50 in @-3,-13 --name steel-chest --slot 0
       sv_react: save react
+    ]
+    [ when done react_n and have uranium-fuel-cell >= 20      # the kit's chest asks for one cell at a time, and from the fuel works a robot flies longer than one lasts: at hour 15 both reactors went out and took the robots with them
+      request @-16,-14 requester-chest uranium-fuel-cell=10
+      when have uranium-fuel-cell >= 110
+      carry uranium-fuel-cell 50 in @-3,-13 --name steel-chest --slot 1
+      carry uranium-fuel-cell 50 in @-3,-13 --name steel-chest --slot 2
     ]
   )
 ]
@@ -662,8 +1555,19 @@ decon 25,-6,25,-6
       m8_cd: paste out/depot_c.fkp @0,0 ghosts force
       when built m8_cd
       when have gun-turret >= 60 and have firearm-magazine >= 1020
-      carry gun-turret 60 in @525,-45 --name passive-provider-chest
-      carry firearm-magazine 1020 in @526,-45 --name passive-provider-chest
+      carry gun-turret 50 in @525,-45 --name passive-provider-chest --slot 0
+      carry gun-turret 10 in @525,-45 --name passive-provider-chest --slot 1
+      carry firearm-magazine 100 in @526,-45 --name passive-provider-chest --slot 0
+      carry firearm-magazine 100 in @526,-45 --name passive-provider-chest --slot 1
+      carry firearm-magazine 100 in @526,-45 --name passive-provider-chest --slot 2
+      carry firearm-magazine 100 in @526,-45 --name passive-provider-chest --slot 3
+      carry firearm-magazine 100 in @526,-45 --name passive-provider-chest --slot 4
+      carry firearm-magazine 100 in @526,-45 --name passive-provider-chest --slot 5
+      carry firearm-magazine 100 in @526,-45 --name passive-provider-chest --slot 6
+      carry firearm-magazine 100 in @526,-45 --name passive-provider-chest --slot 7
+      carry firearm-magazine 100 in @526,-45 --name passive-provider-chest --slot 8
+      carry firearm-magazine 100 in @526,-45 --name passive-provider-chest --slot 9
+      carry firearm-magazine 20 in @526,-45 --name passive-provider-chest --slot 10
       at +2m
       game --file lua/creep.lua go port=528,-48 blocks=5 rounds=16
       at +3m
@@ -682,8 +1586,16 @@ decon 25,-6,25,-6
     ]
     [ when done m8_so                             # (written by make_creep.py) the second strike and the stands, while the works go up
       when have gun-turret >= 48 and have firearm-magazine >= 816
-      carry gun-turret 48 in @525,-45 --name passive-provider-chest
-      carry firearm-magazine 816 in @526,-45 --name passive-provider-chest
+      carry gun-turret 48 in @525,-45 --name passive-provider-chest --slot 2
+      carry firearm-magazine 100 in @526,-45 --name passive-provider-chest --slot 11
+      carry firearm-magazine 100 in @526,-45 --name passive-provider-chest --slot 12
+      carry firearm-magazine 100 in @526,-45 --name passive-provider-chest --slot 13
+      carry firearm-magazine 100 in @526,-45 --name passive-provider-chest --slot 14
+      carry firearm-magazine 100 in @526,-45 --name passive-provider-chest --slot 15
+      carry firearm-magazine 100 in @526,-45 --name passive-provider-chest --slot 16
+      carry firearm-magazine 100 in @526,-45 --name passive-provider-chest --slot 17
+      carry firearm-magazine 100 in @526,-45 --name passive-provider-chest --slot 18
+      carry firearm-magazine 16 in @526,-45 --name passive-provider-chest --slot 19
       at +2m
       game --file lua/creep.lua go port=528,-48 blocks=4 rounds=16
       at +3m
@@ -705,16 +1617,17 @@ decon 25,-6,25,-6
 # ---- m6
 [ when built sv_m8
   (
+    game --file ../spine/lua/first.lua solar-energy      # the station's panels: behind studies that want white packs it waits for ever
     paste out/yard_frame.fkp @0,0 ghosts
     [ # the starter pack, the first rocket
       game --file platform.lua create name=lantern
       recipe @66,37 assembling-machine-2 space-platform-starter-pack
       when have space-platform-foundation >= 60
-      carry space-platform-foundation 60 in @69,36 --name steel-chest
+      carry space-platform-foundation 60 in @69,36 --name steel-chest --slot 5
       when have steel-plate >= 20
-      carry steel-plate 20 in @69,37 --name steel-chest
+      carry steel-plate 20 in @69,37 --name steel-chest --slot 7
       when have processing-unit >= 20
-      carry processing-unit 20 in @69,38 --name steel-chest
+      carry processing-unit 20 in @69,38 --name steel-chest --slot 5
       when made space-platform-starter-pack >= 1
       when used space-platform-starter-pack >= 1
       at +2m
@@ -724,22 +1637,23 @@ decon 25,-6,25,-6
       game --file ../spine/lua/meter.lua surface=platform-1
       recipe @66,37 assembling-machine-2 asteroid-collector
       when have processing-unit >= 20
-      carry processing-unit 20 in @69,36 --name steel-chest
+      carry processing-unit 20 in @69,36 --name steel-chest --slot 6
       when have electric-engine-unit >= 32
-      carry electric-engine-unit 32 in @69,37 --name steel-chest
+      carry electric-engine-unit 32 in @69,37 --name steel-chest --slot 8
       when have low-density-structure >= 80
-      carry low-density-structure 80 in @69,38 --name steel-chest
+      carry low-density-structure 50 in @69,38 --name steel-chest --slot 6
+      carry low-density-structure 30 in @69,38 --name steel-chest --slot 7
       when made asteroid-collector >= 4
-      carry stone-brick 60 in @59,37 --name steel-chest
-      carry stone-brick 60 in @69,33 --name steel-chest
+      carry stone-brick 60 in @59,37 --name steel-chest --slot 13
+      carry stone-brick 60 in @69,33 --name steel-chest --slot 4
       at +2m
-      carry iron-ore 12 in @59,37 --name steel-chest
-      carry iron-ore 12 in @69,33 --name steel-chest
+      carry iron-ore 12 in @59,37 --name steel-chest --slot 14
+      carry iron-ore 12 in @69,33 --name steel-chest --slot 5
       recipe @66,37 assembling-machine-2 cargo-landing-pad
       when have steel-plate >= 25
-      carry steel-plate 25 in @69,36 --name steel-chest
+      carry steel-plate 25 in @69,36 --name steel-chest --slot 7
       when have processing-unit >= 10
-      carry processing-unit 10 in @69,37 --name steel-chest
+      carry processing-unit 10 in @69,37 --name steel-chest --slot 9
       when made cargo-landing-pad >= 1
       paste out/pad_frame.fkp @0,0 ghosts
       m6_l: paste out/pad.fkp @0,0 ghosts
@@ -753,28 +1667,33 @@ decon 25,-6,25,-6
     [ when built m6_y and research solar-energy and used space-platform-starter-pack >= 1
       recipe @286,190 assembling-machine-2 solar-panel
       when have copper-plate >= 50
-      carry copper-plate 50 in @289,189 --name steel-chest
+      carry copper-plate 50 in @289,189 --name steel-chest --slot 0
       when have steel-plate >= 50
-      carry steel-plate 50 in @289,190 --name steel-chest
+      carry steel-plate 50 in @289,190 --name steel-chest --slot 0
       when have electronic-circuit >= 150
-      carry electronic-circuit 150 in @289,191 --name steel-chest
+      carry electronic-circuit 150 in @289,191 --name steel-chest --slot 0
+      when made solar-panel >= 10
+      game --file lua/ask.lua hub=lantern least=5 solar-panel=10
+      at +15m
+      game --file lua/ask.lua hub=lantern
     ]
     [ when built m6_y and used space-platform-starter-pack >= 1
       recipe @286,194 assembling-machine-2 crusher
       when have steel-plate >= 30
-      carry steel-plate 30 in @289,193 --name steel-chest
+      carry steel-plate 30 in @289,193 --name steel-chest --slot 0
       when have electric-engine-unit >= 30
-      carry electric-engine-unit 30 in @289,194 --name steel-chest
+      carry electric-engine-unit 30 in @289,194 --name steel-chest --slot 0
       when have low-density-structure >= 60
-      carry low-density-structure 60 in @289,195 --name steel-chest
+      carry low-density-structure 50 in @289,195 --name steel-chest --slot 0
+      carry low-density-structure 10 in @289,195 --name steel-chest --slot 1
       when made crusher >= 3
       recipe @286,194 assembling-machine-2 electric-furnace
       when have steel-plate >= 10
-      carry steel-plate 10 in @289,193 --name steel-chest
+      carry steel-plate 10 in @289,193 --name steel-chest --slot 1
       when have advanced-circuit >= 5
-      carry advanced-circuit 5 in @289,194 --name steel-chest
+      carry advanced-circuit 5 in @289,194 --name steel-chest --slot 1
       when have stone-brick >= 10
-      carry stone-brick 10 in @289,195 --name steel-chest
+      carry stone-brick 10 in @289,195 --name steel-chest --slot 2
     ]
     [ when built m6_y and made asteroid-collector >= 4 and made crusher >= 3 and made solar-panel >= 10
       at +25m
@@ -789,172 +1708,362 @@ decon 25,-6,25,-6
       game --file platform.lua create name=swallow
       recipe @66,37 assembling-machine-2 space-platform-starter-pack
       when have space-platform-foundation >= 60
-      carry space-platform-foundation 60 in @69,36 --name steel-chest
+      carry space-platform-foundation 60 in @69,36 --name steel-chest --slot 8
       when have steel-plate >= 20
-      carry steel-plate 20 in @69,37 --name steel-chest
+      carry steel-plate 20 in @69,37 --name steel-chest --slot 10
       when have processing-unit >= 20
-      carry processing-unit 20 in @69,38 --name steel-chest
+      carry processing-unit 20 in @69,38 --name steel-chest --slot 8
       when made space-platform-starter-pack >= 2
       when used space-platform-starter-pack >= 2
       at +2m
       game --file ../spine/out/swallow_floor.lua surface=platform-2
       at +55m      # the floor goes up first: a collector standing while floor is laid round it can jam
+      when research space-platform-thruster      # until then the hull asks for thrusters nobody can make, and a silo that serves it first sends the station nothing, whose white packs that study needs
       ship_sw: paste ../spine/out/swallow.fkp @0,0 ghosts on platform-2
       game --file ../spine/lua/meter.lua surface=platform-2
       recipe @66,37 assembling-machine-2 cargo-bay
       when have steel-plate >= 100
-      carry steel-plate 100 in @69,36 --name steel-chest
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 9
       when have processing-unit >= 25
-      carry processing-unit 25 in @69,37 --name steel-chest
+      carry processing-unit 25 in @69,37 --name steel-chest --slot 11
       when have low-density-structure >= 100
-      carry low-density-structure 100 in @69,38 --name steel-chest
+      carry low-density-structure 50 in @69,38 --name steel-chest --slot 9
+      carry low-density-structure 50 in @69,38 --name steel-chest --slot 10
       when made cargo-bay >= 5
       recipe @66,37 assembling-machine-2 asteroid-collector
       when have processing-unit >= 15
-      carry processing-unit 15 in @69,36 --name steel-chest
+      carry processing-unit 15 in @69,36 --name steel-chest --slot 10
       when have electric-engine-unit >= 24
-      carry electric-engine-unit 24 in @69,37 --name steel-chest
+      carry electric-engine-unit 24 in @69,37 --name steel-chest --slot 12
       when have low-density-structure >= 60
-      carry low-density-structure 60 in @69,38 --name steel-chest
+      carry low-density-structure 50 in @69,38 --name steel-chest --slot 11
+      carry low-density-structure 10 in @69,38 --name steel-chest --slot 12
     ]
     [ when used space-platform-starter-pack >= 2
       recipe @286,190 assembling-machine-2 solar-panel
       when have copper-plate >= 90
-      carry copper-plate 90 in @289,189 --name steel-chest
+      carry copper-plate 90 in @289,189 --name steel-chest --slot 1
       when have steel-plate >= 90
-      carry steel-plate 90 in @289,190 --name steel-chest
+      carry steel-plate 90 in @289,190 --name steel-chest --slot 1
       when have electronic-circuit >= 270
-      carry electronic-circuit 270 in @289,191 --name steel-chest
+      carry electronic-circuit 200 in @289,191 --name steel-chest --slot 1
+      carry electronic-circuit 70 in @289,191 --name steel-chest --slot 2
       when made solar-panel >= 28
       recipe @286,190 assembling-machine-2 electric-furnace
       when have steel-plate >= 20
-      carry steel-plate 20 in @289,189 --name steel-chest
+      carry steel-plate 20 in @289,189 --name steel-chest --slot 2
       when have advanced-circuit >= 10
-      carry advanced-circuit 10 in @289,190 --name steel-chest
+      carry advanced-circuit 10 in @289,190 --name steel-chest --slot 2
       when have stone-brick >= 20
-      carry stone-brick 20 in @289,191 --name steel-chest
+      carry stone-brick 20 in @289,191 --name steel-chest --slot 3
     ]
     [ when used space-platform-starter-pack >= 2
       recipe @286,194 assembling-machine-2 crusher
       when have steel-plate >= 30
-      carry steel-plate 30 in @289,193 --name steel-chest
+      carry steel-plate 30 in @289,193 --name steel-chest --slot 2
       when have electric-engine-unit >= 30
-      carry electric-engine-unit 30 in @289,194 --name steel-chest
+      carry electric-engine-unit 30 in @289,194 --name steel-chest --slot 2
       when have low-density-structure >= 60
-      carry low-density-structure 60 in @289,195 --name steel-chest
+      carry low-density-structure 50 in @289,195 --name steel-chest --slot 3
+      carry low-density-structure 10 in @289,195 --name steel-chest --slot 4
       when made crusher >= 6
       recipe @286,194 assembling-machine-2 substation
       when have steel-plate >= 10
-      carry steel-plate 10 in @289,193 --name steel-chest
+      carry steel-plate 10 in @289,193 --name steel-chest --slot 3
       when have copper-cable >= 6
-      carry copper-cable 6 in @289,194 --name steel-chest
+      carry copper-cable 6 in @289,194 --name steel-chest --slot 3
       when have advanced-circuit >= 5
-      carry advanced-circuit 5 in @289,195 --name steel-chest
+      carry advanced-circuit 5 in @289,195 --name steel-chest --slot 5
       when made substation >= 1
       when research space-platform-thruster
       recipe @286,194 assembling-machine-2 thruster
       when have steel-plate >= 20
-      carry steel-plate 20 in @289,193 --name steel-chest
+      carry steel-plate 20 in @289,193 --name steel-chest --slot 4
       when have processing-unit >= 20
-      carry processing-unit 20 in @289,194 --name steel-chest
+      carry processing-unit 20 in @289,194 --name steel-chest --slot 4
       when have electric-engine-unit >= 10
-      carry electric-engine-unit 10 in @289,195 --name steel-chest
+      carry electric-engine-unit 10 in @289,195 --name steel-chest --slot 6
       when made thruster >= 2
       when research speed-module
       recipe @286,194 assembling-machine-2 speed-module
       when have advanced-circuit >= 10
-      carry advanced-circuit 10 in @289,193 --name steel-chest
+      carry advanced-circuit 10 in @289,193 --name steel-chest --slot 5
       when have electronic-circuit >= 10
-      carry electronic-circuit 10 in @289,194 --name steel-chest
+      carry electronic-circuit 10 in @289,194 --name steel-chest --slot 5
     ]
     [ when done ship_sw and made speed-module >= 2 and made thruster >= 2 and made asteroid-collector >= 7
       at +25m
       sv_m6s: save m6s
     ]
-    [ game --file ../spine/lua/first.lua electric-energy-distribution-2 modules speed-module space-platform-thruster logistic-system planet-discovery-vulcanus
+    [ at +10s      # sixty more carriers for the silo: with eighty they were what a rocket waited for
+      when have advanced-circuit >= 120
+      carry advanced-circuit 120 in @217,185 --name steel-chest --slot 2
+      at +15m
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @302,172 --name roboport
+    ]
+    [ game --file ../spine/lua/first.lua electric-energy-distribution-2 modules speed-module logistics-2 bulk-inserter inserter-capacity-bonus-1 inserter-capacity-bonus-2      # red, green and blue only, while the white packs are still to come: the second lets every hand carry two
+      when have space-science-pack >= 20      # what asks for white packs waits till there are some, or the labs stand before it and the bullets' studies behind
+      game --file ../spine/lua/first.lua space-platform-thruster logistic-system planet-discovery-vulcanus
     ]
   )
 ]
 # ---- m7
 [ when built sv_m6s
   (
+    game --file ../spine/lua/first.lua radar repair-pack      # small ones the benches wait for
+    paste out/mall_up.fkp @0,0 ghosts
+    paste out/fuel_tap.fkp @0,0 ghosts
+    [ when made requester-chest >= 1 and research logistic-system
+      decon -3,-13,-3,-13
+      at +40s
+      paste out/cells.fkp @0,0 ghosts
+    ]
+    [ when made requester-chest >= 43
+      paste out/labs_more.fkp @0,0 ghosts
+    ]
+    [ when made requester-chest >= 8
+      paste out/silostore.fkp @0,0 ghosts
+    ]
+    [ # Vulcanus's turrets on a bench of their own, or the ship takes the ring's whole reserve
+      recipe @286,186 assembling-machine-2 gun-turret
+      when have iron-plate >= 1000
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 19
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 20
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 21
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 22
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 23
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 24
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 25
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 26
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 27
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 28
+      at +2m
+      when have iron-plate >= 1000
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 29
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 30
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 31
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 32
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 33
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 34
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 35
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 36
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 37
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 38
+      at +2m
+      when have iron-gear-wheel >= 1000
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 17
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 18
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 19
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 20
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 21
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 22
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 23
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 24
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 25
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 26
+      at +2m
+      when have copper-plate >= 1000
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 9
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 10
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 11
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 12
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 13
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 14
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 15
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 16
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 17
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 18
+      at +2m
+      when have iron-plate >= 1000
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 39
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 40
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 41
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 42
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 43
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 44
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 45
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 46
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 47
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 0
+      at +2m
+      when have iron-plate >= 1000
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 1
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 2
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 3
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 4
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 5
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 6
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 7
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 8
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 9
+      carry iron-plate 100 in @289,185 --name steel-chest --slot 10
+      at +2m
+      when have iron-gear-wheel >= 1000
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 27
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 28
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 29
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 30
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 31
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 32
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 33
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 34
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 35
+      carry iron-gear-wheel 100 in @289,186 --name steel-chest --slot 36
+      at +2m
+      when have copper-plate >= 1000
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 19
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 20
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 21
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 22
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 23
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 24
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 25
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 26
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 27
+      carry copper-plate 100 in @289,187 --name steel-chest --slot 28
+    ]
     [ # what the trips carry and nothing here makes yet
       m7_h: paste out/m7_home.fkp @0,0 ghosts
       recipe @286,190 assembling-machine-2 solar-panel
       when have copper-plate >= 70
-      carry copper-plate 70 in @289,189 --name steel-chest
+      carry copper-plate 70 in @289,189 --name steel-chest --slot 3
       when have steel-plate >= 70
-      carry steel-plate 70 in @289,190 --name steel-chest
+      carry steel-plate 70 in @289,190 --name steel-chest --slot 3
       when have electronic-circuit >= 210
-      carry electronic-circuit 210 in @289,191 --name steel-chest
+      carry electronic-circuit 200 in @289,191 --name steel-chest --slot 4
+      carry electronic-circuit 10 in @289,191 --name steel-chest --slot 5
       when made solar-panel >= 42
       recipe @286,190 assembling-machine-2 requester-chest
-      when have steel-chest >= 16
-      carry steel-chest 16 in @289,189 --name steel-chest
-      when have electronic-circuit >= 48
-      carry electronic-circuit 48 in @289,190 --name steel-chest
-      when have advanced-circuit >= 16
-      carry advanced-circuit 16 in @289,191 --name steel-chest
+      when have steel-chest >= 8
+      carry steel-chest 8 in @289,189 --name steel-chest --slot 4
+      when have electronic-circuit >= 24
+      carry electronic-circuit 24 in @289,190 --name steel-chest --slot 4
+      when have advanced-circuit >= 8
+      carry advanced-circuit 8 in @289,191 --name steel-chest --slot 6
+      when made requester-chest >= 8
+      recipe @286,190 assembling-machine-2 requester-chest
+      when have steel-chest >= 8
+      carry steel-chest 8 in @289,189 --name steel-chest --slot 5
+      when have electronic-circuit >= 24
+      carry electronic-circuit 24 in @289,190 --name steel-chest --slot 5
+      when have advanced-circuit >= 8
+      carry advanced-circuit 8 in @289,191 --name steel-chest --slot 7
       when made requester-chest >= 16
+      recipe @286,190 assembling-machine-2 requester-chest
+      when have steel-chest >= 8
+      carry steel-chest 8 in @289,189 --name steel-chest --slot 6
+      when have electronic-circuit >= 24
+      carry electronic-circuit 24 in @289,190 --name steel-chest --slot 6
+      when have advanced-circuit >= 8
+      carry advanced-circuit 8 in @289,191 --name steel-chest --slot 8
+      when made requester-chest >= 24
+      recipe @286,190 assembling-machine-2 requester-chest
+      when have steel-chest >= 10
+      carry steel-chest 10 in @289,189 --name steel-chest --slot 7
+      when have electronic-circuit >= 30
+      carry electronic-circuit 30 in @289,190 --name steel-chest --slot 7
+      when have advanced-circuit >= 10
+      carry advanced-circuit 10 in @289,191 --name steel-chest --slot 9
+      when made requester-chest >= 34
+      recipe @286,190 assembling-machine-2 requester-chest
+      when have steel-chest >= 9
+      carry steel-chest 9 in @289,189 --name steel-chest --slot 8
+      when have electronic-circuit >= 27
+      carry electronic-circuit 27 in @289,190 --name steel-chest --slot 8
+      when have advanced-circuit >= 9
+      carry advanced-circuit 9 in @289,191 --name steel-chest --slot 10
+      when made requester-chest >= 43
       recipe @286,190 assembling-machine-2 storage-chest
       when have steel-chest >= 6
-      carry steel-chest 6 in @289,189 --name steel-chest
+      carry steel-chest 6 in @289,189 --name steel-chest --slot 9
       when have electronic-circuit >= 18
-      carry electronic-circuit 18 in @289,190 --name steel-chest
+      carry electronic-circuit 18 in @289,190 --name steel-chest --slot 9
       when have advanced-circuit >= 6
-      carry advanced-circuit 6 in @289,191 --name steel-chest
+      carry advanced-circuit 6 in @289,191 --name steel-chest --slot 11
       when made storage-chest >= 6
       recipe @286,190 assembling-machine-2 steam-turbine
       when have copper-plate >= 200
-      carry copper-plate 200 in @289,189 --name steel-chest
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 10
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 11
       when have iron-gear-wheel >= 200
-      carry iron-gear-wheel 200 in @289,190 --name steel-chest
+      carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 10
+      carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 11
       when have pipe >= 80
-      carry pipe 80 in @289,191 --name steel-chest
+      carry pipe 80 in @289,191 --name steel-chest --slot 12
       when made steam-turbine >= 4
       recipe @286,190 assembling-machine-2 repair-pack
-      when have iron-gear-wheel >= 140
-      carry iron-gear-wheel 140 in @289,189 --name steel-chest
-      when have electronic-circuit >= 140
-      carry electronic-circuit 140 in @289,190 --name steel-chest
+      when have iron-gear-wheel >= 500
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 12
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 13
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 14
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 15
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 16
+      when have electronic-circuit >= 500
+      carry electronic-circuit 200 in @289,190 --name steel-chest --slot 12
+      carry electronic-circuit 200 in @289,190 --name steel-chest --slot 13
+      carry electronic-circuit 100 in @289,190 --name steel-chest --slot 14
     ]
     [ when built m7_h
       recipe @286,194 assembling-machine-2 barrel
       when have steel-plate >= 10
-      carry steel-plate 10 in @289,193 --name steel-chest
+      carry steel-plate 10 in @289,193 --name steel-chest --slot 6
       when made barrel >= 10
-      carry barrel 10 in @116,5 --name steel-chest
+      carry barrel 10 in @116,5 --name steel-chest --slot 0
       recipe @286,194 assembling-machine-2 iron-stick
       when have iron-plate >= 60
-      carry iron-plate 60 in @289,193 --name steel-chest
+      carry iron-plate 60 in @289,193 --name steel-chest --slot 7
       when have iron-stick >= 120
       recipe @286,194 assembling-machine-2 cargo-landing-pad
       when have steel-plate >= 25
-      carry steel-plate 25 in @289,193 --name steel-chest
+      carry steel-plate 25 in @289,193 --name steel-chest --slot 8
       when have processing-unit >= 10
-      carry processing-unit 10 in @289,194 --name steel-chest
+      carry processing-unit 10 in @289,194 --name steel-chest --slot 6
+      when have concrete >= 200
+      carry concrete 100 in @289,195 --name steel-chest --slot 7
+      carry concrete 100 in @289,195 --name steel-chest --slot 8
+      when made cargo-landing-pad >= 2
+      recipe @286,194 assembling-machine-2 radar
+      when have iron-plate >= 40
+      carry iron-plate 40 in @289,193 --name steel-chest --slot 9
+      when have iron-gear-wheel >= 20
+      carry iron-gear-wheel 20 in @289,194 --name steel-chest --slot 7
+      when have electronic-circuit >= 20
+      carry electronic-circuit 20 in @289,195 --name steel-chest --slot 9
     ]
     [ when built m7_h
-      when have stone-brick >= 500 and have iron-ore >= 130
-      carry stone-brick 500 in @59,37 --name steel-chest
-      carry iron-ore 130 in @59,37 --name steel-chest
+      when have stone-brick >= 500 and have iron-ore >= 160
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 15
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 16
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 17
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 18
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 19
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 20
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 21
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 22
+      carry iron-ore 10 in @59,37 --name steel-chest --slot 23
       at +5m
-      when have stone-brick >= 160
-      carry stone-brick 160 in @59,37 --name steel-chest
+      when have stone-brick >= 270
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 24
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 25
+      carry stone-brick 70 in @59,37 --name steel-chest --slot 26
       when have concrete >= 1290 and have iron-stick >= 112
       recipe @62,37 assembling-machine-2 refined-concrete
       when have concrete >= 280
-      carry concrete 280 in @59,37 --name steel-chest
+      carry concrete 100 in @59,37 --name steel-chest --slot 27
+      carry concrete 100 in @59,37 --name steel-chest --slot 28
+      carry concrete 80 in @59,37 --name steel-chest --slot 29
       when have iron-stick >= 112
-      carry iron-stick 112 in @59,37 --name steel-chest
+      carry iron-stick 100 in @59,37 --name steel-chest --slot 30
+      carry iron-stick 12 in @59,37 --name steel-chest --slot 31
       when have steel-plate >= 14
-      carry steel-plate 14 in @59,37 --name steel-chest
+      carry steel-plate 14 in @59,37 --name steel-chest --slot 32
     ]
     [ when built m7_h and have advanced-circuit >= 120      # carriers for the planet: M4's robot works make them still
-      carry advanced-circuit 120 in @217,185 --name steel-chest
+      carry advanced-circuit 120 in @217,185 --name steel-chest --slot 3
       when have advanced-circuit >= 120
       at +12m
-      carry advanced-circuit 120 in @217,185 --name steel-chest
+      carry advanced-circuit 120 in @217,185 --name steel-chest --slot 4
     ]
     [ # the ship asks for its own needs and the first trip, and its magazine press goes past its 1,700
       paste out/m7_tap.fkp @0,0 ghosts
@@ -1045,7 +2154,8 @@ decon 25,-6,25,-6
       at +3m
       m7_wt: paste out/worm_guns.fkp @-34,-182 ghosts force on vulcanus
       game --file ../spine/lua/arm.lua surface=vulcanus -34,-182,-3,-169 firearm-magazine=10
-      at +12m
+      when built m7_wt
+      at +9m
       m7_wu: paste out/worm_bait.fkp @-26,-200 ghosts force on vulcanus
       game --file ../spine/lua/arm.lua surface=vulcanus -26,-200,-19,-199 firearm-magazine=10
       at +15m      # its round takes nine
@@ -1086,6 +2196,9 @@ decon 25,-6,25,-6
       game --file out/cargo_vulcanus.lua hub=swallow trip=0
       game --file out/cargo_vulcanus.lua hub=swallow trip=keep as=vulcanus
       game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=vulcanus as=home
+      paste out/calcite_tap.fkp @0,0 ghosts on vulcanus
+      game --file out/cargo_yard.lua hub=swallow trip=foundries as=yardv      # what the launch yard is built of comes home with the packs
+      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 foundry=5 calcite=1000      # and robots take them to the labs (labs_more)
       sv_m7: save m7
     ]
   )
@@ -1093,91 +2206,155 @@ decon 25,-6,25,-6
 # ---- fulgora
 [ when built sv_m7
   (
+    [ # concrete for the pad, trip 2 and the silo
+      recipe @62,37 assembling-machine-2 concrete
+      when have stone-brick >= 500 and have iron-ore >= 100
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 33
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 34
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 35
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 36
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 37
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 38
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 39
+      at +5m
+      when have stone-brick >= 250 and have iron-ore >= 50
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 40
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 41
+      carry stone-brick 50 in @59,37 --name steel-chest --slot 42
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 43
+    ]
     [ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)
       recipe @286,190 assembling-machine-2 fast-transport-belt
-      when have iron-gear-wheel >= 1250
-      carry iron-gear-wheel 1250 in @289,189 --name steel-chest
-      when have transport-belt >= 250
-      carry transport-belt 250 in @289,190 --name steel-chest
-      when made fast-transport-belt >= 250
+      when have iron-gear-wheel >= 1700
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 17
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 18
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 19
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 20
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 21
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 22
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 23
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 24
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 25
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 26
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 27
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 28
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 29
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 30
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 31
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 32
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 33
+      when have transport-belt >= 340
+      carry transport-belt 100 in @289,190 --name steel-chest --slot 15
+      carry transport-belt 100 in @289,190 --name steel-chest --slot 16
+      carry transport-belt 100 in @289,190 --name steel-chest --slot 17
+      carry transport-belt 40 in @289,190 --name steel-chest --slot 18
+      when made fast-transport-belt >= 340
+      recipe @286,190 assembling-machine-2 offshore-pump
+      when have iron-gear-wheel >= 8
+      carry iron-gear-wheel 8 in @289,189 --name steel-chest --slot 34
+      when have pipe >= 12
+      carry pipe 12 in @289,190 --name steel-chest --slot 19
+      when made offshore-pump >= 4
       recipe @286,190 assembling-machine-2 steam-engine
       when have iron-plate >= 80
-      carry iron-plate 80 in @289,189 --name steel-chest
+      carry iron-plate 80 in @289,189 --name steel-chest --slot 35
       when have iron-gear-wheel >= 64
-      carry iron-gear-wheel 64 in @289,190 --name steel-chest
+      carry iron-gear-wheel 64 in @289,190 --name steel-chest --slot 20
       when have pipe >= 40
-      carry pipe 40 in @289,191 --name steel-chest
+      carry pipe 40 in @289,191 --name steel-chest --slot 13
       when made steam-engine >= 8
       recipe @286,190 assembling-machine-2 fast-splitter
       when have iron-gear-wheel >= 10
-      carry iron-gear-wheel 10 in @289,189 --name steel-chest
+      carry iron-gear-wheel 10 in @289,189 --name steel-chest --slot 36
       when have electronic-circuit >= 10
-      carry electronic-circuit 10 in @289,190 --name steel-chest
+      carry electronic-circuit 10 in @289,190 --name steel-chest --slot 21
       when have splitter >= 1
-      carry splitter 1 in @289,191 --name steel-chest
+      carry splitter 1 in @289,191 --name steel-chest --slot 14
     ]
     [ # bench c
+      recipe @286,194 assembling-machine-2 cargo-landing-pad
+      when have steel-plate >= 25
+      carry steel-plate 25 in @289,193 --name steel-chest --slot 10
+      when have processing-unit >= 10
+      carry processing-unit 10 in @289,194 --name steel-chest --slot 8
+      when have concrete >= 200
+      carry concrete 100 in @289,195 --name steel-chest --slot 10
+      carry concrete 100 in @289,195 --name steel-chest --slot 11
+      when made cargo-landing-pad >= 3
       recipe @286,194 assembling-machine-2 copper-cable
       when have copper-plate >= 120
-      carry copper-plate 120 in @289,193 --name steel-chest
+      carry copper-plate 100 in @289,193 --name steel-chest --slot 11
+      carry copper-plate 20 in @289,193 --name steel-chest --slot 12
       when have copper-cable >= 240
       recipe @286,194 assembling-machine-2 lightning-rod
-      when have steel-plate >= 144
-      carry steel-plate 144 in @289,193 --name steel-chest
-      when have copper-cable >= 216
-      carry copper-cable 216 in @289,194 --name steel-chest
-      when have stone-brick >= 72
-      carry stone-brick 72 in @289,195 --name steel-chest
-      when made lightning-rod >= 18
+      when have steel-plate >= 176
+      carry steel-plate 100 in @289,193 --name steel-chest --slot 13
+      carry steel-plate 76 in @289,193 --name steel-chest --slot 14
+      when have copper-cable >= 264
+      carry copper-cable 200 in @289,194 --name steel-chest --slot 9
+      carry copper-cable 64 in @289,194 --name steel-chest --slot 10
+      when have stone-brick >= 88
+      carry stone-brick 88 in @289,195 --name steel-chest --slot 12
+      when made lightning-rod >= 22
       recipe @286,194 assembling-machine-2 boiler
       when have pipe >= 16
-      carry pipe 16 in @289,193 --name steel-chest
+      carry pipe 16 in @289,193 --name steel-chest --slot 15
       when have stone-furnace >= 4
-      carry stone-furnace 4 in @289,194 --name steel-chest
+      carry stone-furnace 4 in @289,194 --name steel-chest --slot 11
       when made boiler >= 4
       recipe @286,194 assembling-machine-2 substation
       when have steel-plate >= 30
-      carry steel-plate 30 in @289,193 --name steel-chest
+      carry steel-plate 30 in @289,193 --name steel-chest --slot 16
       when have copper-cable >= 18
-      carry copper-cable 18 in @289,194 --name steel-chest
+      carry copper-cable 18 in @289,194 --name steel-chest --slot 12
       when have advanced-circuit >= 15
-      carry advanced-circuit 15 in @289,195 --name steel-chest
+      carry advanced-circuit 15 in @289,195 --name steel-chest --slot 13
       when made substation >= 4
       recipe @286,194 assembling-machine-2 requester-chest
       when have steel-chest >= 6
-      carry steel-chest 6 in @289,193 --name steel-chest
+      carry steel-chest 6 in @289,193 --name steel-chest --slot 17
       when have electronic-circuit >= 18
-      carry electronic-circuit 18 in @289,194 --name steel-chest
+      carry electronic-circuit 18 in @289,194 --name steel-chest --slot 13
       when have advanced-circuit >= 6
-      carry advanced-circuit 6 in @289,195 --name steel-chest
-      when made requester-chest >= 22
+      carry advanced-circuit 6 in @289,195 --name steel-chest --slot 14
+      when made requester-chest >= 49
       recipe @286,194 assembling-machine-2 storage-chest
       when have steel-chest >= 4
-      carry steel-chest 4 in @289,193 --name steel-chest
+      carry steel-chest 4 in @289,193 --name steel-chest --slot 18
       when have electronic-circuit >= 12
-      carry electronic-circuit 12 in @289,194 --name steel-chest
+      carry electronic-circuit 12 in @289,194 --name steel-chest --slot 14
       when have advanced-circuit >= 4
-      carry advanced-circuit 4 in @289,195 --name steel-chest
+      carry advanced-circuit 4 in @289,195 --name steel-chest --slot 15
     ]
     [ # the silo's maker: accumulators
       recipe @66,37 assembling-machine-2 accumulator
       when have iron-plate >= 240
-      carry iron-plate 240 in @69,36 --name steel-chest
+      carry iron-plate 100 in @69,36 --name steel-chest --slot 11
+      carry iron-plate 100 in @69,36 --name steel-chest --slot 12
+      carry iron-plate 40 in @69,36 --name steel-chest --slot 13
       when have battery >= 600
-      carry battery 600 in @69,37 --name steel-chest
+      carry battery 200 in @69,37 --name steel-chest --slot 13
+      carry battery 200 in @69,37 --name steel-chest --slot 14
+      carry battery 200 in @69,37 --name steel-chest --slot 15
     ]
     [ # and the bulk hands, with the last of the gears
       when made accumulator >= 120
       recipe @66,37 assembling-machine-2 bulk-inserter
-      when have iron-gear-wheel >= 360
-      carry iron-gear-wheel 360 in @69,36 --name steel-chest
-      when have electronic-circuit >= 360
-      carry electronic-circuit 360 in @69,37 --name steel-chest
-      when have fast-inserter >= 24
-      carry fast-inserter 24 in @69,38 --name steel-chest
+      when have iron-gear-wheel >= 450
+      carry iron-gear-wheel 100 in @69,36 --name steel-chest --slot 14
+      carry iron-gear-wheel 100 in @69,36 --name steel-chest --slot 15
+      carry iron-gear-wheel 100 in @69,36 --name steel-chest --slot 16
+      carry iron-gear-wheel 100 in @69,36 --name steel-chest --slot 17
+      carry iron-gear-wheel 50 in @69,36 --name steel-chest --slot 18
+      when have electronic-circuit >= 450
+      carry electronic-circuit 200 in @69,37 --name steel-chest --slot 16
+      carry electronic-circuit 200 in @69,37 --name steel-chest --slot 17
+      carry electronic-circuit 50 in @69,37 --name steel-chest --slot 18
+      when have fast-inserter >= 30
+      carry fast-inserter 30 in @69,38 --name steel-chest --slot 13
       at +2m
-      when have advanced-circuit >= 24
-      carry advanced-circuit 24 in @69,38 --name steel-chest
+      when have advanced-circuit >= 30
+      carry advanced-circuit 30 in @69,38 --name steel-chest --slot 14
     ]
     [ when research planet-discovery-fulgora
       game --file out/cargo_fulgora.lua hub=swallow trip=1
@@ -1189,16 +2366,16 @@ decon 25,-6,25,-6
       fulgora_foldf: game --file spider.lua list
       at +25m
       fulgora_latef: game --file spider.lua list
-      when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
+      when arrived spider-f              # up, over and down again: the three beats at the plan's end see to it
       paste out/fulgora_mark.fkp @0,0 ghosts
       game --file out/cargo_fulgora.lua hub=swallow trip=0
-      game --file spider.lua drop platform=swallow x=-12 y=2 spiders=0 accumulator=54 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2
+      game --file spider.lua drop platform=swallow x=-12 y=2 spiders=0 accumulator=53 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2
       at +30s
-      game --file spider.lua empty x=-12 y=-4 radius=12
+      game --file spider.lua empty x=-12 y=-4 radius=12 unit=spider-f
       at +40s
       fulgora_yard1f: paste ../spine/out/fulgora_base.fkp @0,0 ghosts on fulgora
       at +1m
-      game --file spider.lua go 2,-14       # its robots reach 21 cells: the west side first, then the east
+      game --file spider.lua go 2,-14 unit=spider-f      # its robots reach 21 cells: the west side first, then the east
       when built fulgora_yard1f
       carry logistic-robot 10 in @14,-6 --name roboport on fulgora
       game --file out/cargo_fulgora.lua pad=-4,-10 trip=2
@@ -1220,15 +2397,791 @@ decon 25,-6,25,-6
       game --file out/cargo_fulgora.lua hub=swallow trip=0
       game --file out/cargo_fulgora.lua hub=swallow trip=keep as=fulgora
       game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=fulgora as=home2
+      game --file out/cargo_yard.lua hub=swallow trip=plants as=yardf
+      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=18
       sv_fulgora: save fulgora
+    ]
+  )
+]
+# ---- gleba
+[ when built sv_fulgora
+  (
+    [ # concrete for the pad, the towers and the silo
+      recipe @62,37 assembling-machine-2 concrete
+      when have stone-brick >= 500 and have iron-ore >= 100
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 44
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 45
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 46
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 47
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 0
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 1
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 2
+      at +5m
+      when have stone-brick >= 150 and have iron-ore >= 30
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 3
+      carry stone-brick 50 in @59,37 --name steel-chest --slot 4
+      carry iron-ore 30 in @59,37 --name steel-chest --slot 5
+    ]
+    [ # rockets for the spider: two to a sulfur and a coal, two plates each
+      gleba_rk: paste out/rockets.fkp @0,0 ghosts
+      when built gleba_rk and research rocketry
+      when have sulfur >= 90
+      carry sulfur 50 in @72,35 --name steel-chest --slot 0
+      carry sulfur 40 in @72,35 --name steel-chest --slot 1
+      carry coal 50 in @74,35 --name steel-chest --slot 0
+      carry coal 40 in @74,35 --name steel-chest --slot 1
+      carry iron-plate 100 in @77,35 --name steel-chest --slot 0
+      carry iron-plate 100 in @77,35 --name steel-chest --slot 1
+      carry iron-plate 100 in @77,35 --name steel-chest --slot 2
+      carry iron-plate 60 in @77,35 --name steel-chest --slot 3
+      at +10m
+      when have sulfur >= 90
+      carry sulfur 50 in @72,35 --name steel-chest --slot 2
+      carry sulfur 40 in @72,35 --name steel-chest --slot 3
+      carry coal 50 in @74,35 --name steel-chest --slot 2
+      carry coal 40 in @74,35 --name steel-chest --slot 3
+      carry iron-plate 100 in @77,35 --name steel-chest --slot 4
+      carry iron-plate 100 in @77,35 --name steel-chest --slot 5
+      carry iron-plate 100 in @77,35 --name steel-chest --slot 6
+      carry iron-plate 60 in @77,35 --name steel-chest --slot 7
+    ]
+    [ # ground for the wet places: fifty stone to a cell
+      recipe @66,37 assembling-machine-2 landfill
+      when have stone >= 1900
+      carry stone 50 in @69,36 --name steel-chest --slot 19
+      carry stone 50 in @69,36 --name steel-chest --slot 20
+      carry stone 50 in @69,36 --name steel-chest --slot 21
+      carry stone 50 in @69,36 --name steel-chest --slot 22
+      carry stone 50 in @69,36 --name steel-chest --slot 23
+      carry stone 50 in @69,36 --name steel-chest --slot 24
+      carry stone 50 in @69,36 --name steel-chest --slot 25
+      carry stone 50 in @69,36 --name steel-chest --slot 26
+      carry stone 50 in @69,36 --name steel-chest --slot 27
+      carry stone 50 in @69,36 --name steel-chest --slot 28
+      carry stone 50 in @69,36 --name steel-chest --slot 29
+      carry stone 50 in @69,36 --name steel-chest --slot 30
+      carry stone 50 in @69,36 --name steel-chest --slot 31
+      carry stone 50 in @69,36 --name steel-chest --slot 32
+      carry stone 50 in @69,36 --name steel-chest --slot 33
+      carry stone 50 in @69,36 --name steel-chest --slot 34
+      carry stone 50 in @69,36 --name steel-chest --slot 35
+      carry stone 50 in @69,36 --name steel-chest --slot 36
+      carry stone 50 in @69,36 --name steel-chest --slot 37
+      carry stone 50 in @69,36 --name steel-chest --slot 38
+      carry stone 50 in @69,36 --name steel-chest --slot 39
+      carry stone 50 in @69,36 --name steel-chest --slot 40
+      carry stone 50 in @69,36 --name steel-chest --slot 41
+      carry stone 50 in @69,36 --name steel-chest --slot 42
+      carry stone 50 in @69,36 --name steel-chest --slot 43
+      carry stone 50 in @69,36 --name steel-chest --slot 44
+      carry stone 50 in @69,36 --name steel-chest --slot 45
+      carry stone 50 in @69,36 --name steel-chest --slot 46
+      carry stone 50 in @69,36 --name steel-chest --slot 47
+      carry stone 50 in @69,36 --name steel-chest --slot 0
+      carry stone 50 in @69,36 --name steel-chest --slot 1
+      carry stone 50 in @69,36 --name steel-chest --slot 2
+      carry stone 50 in @69,36 --name steel-chest --slot 3
+      carry stone 50 in @69,36 --name steel-chest --slot 4
+      carry stone 50 in @69,36 --name steel-chest --slot 5
+      carry stone 50 in @69,36 --name steel-chest --slot 6
+      carry stone 50 in @69,36 --name steel-chest --slot 7
+      carry stone 50 in @69,36 --name steel-chest --slot 8
+      when made landfill >= 38
+      recipe @66,37 assembling-machine-2 landfill
+      when have stone >= 1900
+      carry stone 50 in @69,36 --name steel-chest --slot 9
+      carry stone 50 in @69,36 --name steel-chest --slot 10
+      carry stone 50 in @69,36 --name steel-chest --slot 11
+      carry stone 50 in @69,36 --name steel-chest --slot 12
+      carry stone 50 in @69,36 --name steel-chest --slot 13
+      carry stone 50 in @69,36 --name steel-chest --slot 14
+      carry stone 50 in @69,36 --name steel-chest --slot 15
+      carry stone 50 in @69,36 --name steel-chest --slot 16
+      carry stone 50 in @69,36 --name steel-chest --slot 17
+      carry stone 50 in @69,36 --name steel-chest --slot 18
+      carry stone 50 in @69,36 --name steel-chest --slot 19
+      carry stone 50 in @69,36 --name steel-chest --slot 20
+      carry stone 50 in @69,36 --name steel-chest --slot 21
+      carry stone 50 in @69,36 --name steel-chest --slot 22
+      carry stone 50 in @69,36 --name steel-chest --slot 23
+      carry stone 50 in @69,36 --name steel-chest --slot 24
+      carry stone 50 in @69,36 --name steel-chest --slot 25
+      carry stone 50 in @69,36 --name steel-chest --slot 26
+      carry stone 50 in @69,36 --name steel-chest --slot 27
+      carry stone 50 in @69,36 --name steel-chest --slot 28
+      carry stone 50 in @69,36 --name steel-chest --slot 29
+      carry stone 50 in @69,36 --name steel-chest --slot 30
+      carry stone 50 in @69,36 --name steel-chest --slot 31
+      carry stone 50 in @69,36 --name steel-chest --slot 32
+      carry stone 50 in @69,36 --name steel-chest --slot 33
+      carry stone 50 in @69,36 --name steel-chest --slot 34
+      carry stone 50 in @69,36 --name steel-chest --slot 35
+      carry stone 50 in @69,36 --name steel-chest --slot 36
+      carry stone 50 in @69,36 --name steel-chest --slot 37
+      carry stone 50 in @69,36 --name steel-chest --slot 38
+      carry stone 50 in @69,36 --name steel-chest --slot 39
+      carry stone 50 in @69,36 --name steel-chest --slot 40
+      carry stone 50 in @69,36 --name steel-chest --slot 41
+      carry stone 50 in @69,36 --name steel-chest --slot 42
+      carry stone 50 in @69,36 --name steel-chest --slot 43
+      carry stone 50 in @69,36 --name steel-chest --slot 44
+      carry stone 50 in @69,36 --name steel-chest --slot 45
+      carry stone 50 in @69,36 --name steel-chest --slot 46
+      when made landfill >= 76
+      recipe @66,37 assembling-machine-2 landfill
+      when have stone >= 1900
+      carry stone 50 in @69,36 --name steel-chest --slot 47
+      carry stone 50 in @69,36 --name steel-chest --slot 0
+      carry stone 50 in @69,36 --name steel-chest --slot 1
+      carry stone 50 in @69,36 --name steel-chest --slot 2
+      carry stone 50 in @69,36 --name steel-chest --slot 3
+      carry stone 50 in @69,36 --name steel-chest --slot 4
+      carry stone 50 in @69,36 --name steel-chest --slot 5
+      carry stone 50 in @69,36 --name steel-chest --slot 6
+      carry stone 50 in @69,36 --name steel-chest --slot 7
+      carry stone 50 in @69,36 --name steel-chest --slot 8
+      carry stone 50 in @69,36 --name steel-chest --slot 9
+      carry stone 50 in @69,36 --name steel-chest --slot 10
+      carry stone 50 in @69,36 --name steel-chest --slot 11
+      carry stone 50 in @69,36 --name steel-chest --slot 12
+      carry stone 50 in @69,36 --name steel-chest --slot 13
+      carry stone 50 in @69,36 --name steel-chest --slot 14
+      carry stone 50 in @69,36 --name steel-chest --slot 15
+      carry stone 50 in @69,36 --name steel-chest --slot 16
+      carry stone 50 in @69,36 --name steel-chest --slot 17
+      carry stone 50 in @69,36 --name steel-chest --slot 18
+      carry stone 50 in @69,36 --name steel-chest --slot 19
+      carry stone 50 in @69,36 --name steel-chest --slot 20
+      carry stone 50 in @69,36 --name steel-chest --slot 21
+      carry stone 50 in @69,36 --name steel-chest --slot 22
+      carry stone 50 in @69,36 --name steel-chest --slot 23
+      carry stone 50 in @69,36 --name steel-chest --slot 24
+      carry stone 50 in @69,36 --name steel-chest --slot 25
+      carry stone 50 in @69,36 --name steel-chest --slot 26
+      carry stone 50 in @69,36 --name steel-chest --slot 27
+      carry stone 50 in @69,36 --name steel-chest --slot 28
+      carry stone 50 in @69,36 --name steel-chest --slot 29
+      carry stone 50 in @69,36 --name steel-chest --slot 30
+      carry stone 50 in @69,36 --name steel-chest --slot 31
+      carry stone 50 in @69,36 --name steel-chest --slot 32
+      carry stone 50 in @69,36 --name steel-chest --slot 33
+      carry stone 50 in @69,36 --name steel-chest --slot 34
+      carry stone 50 in @69,36 --name steel-chest --slot 35
+      carry stone 50 in @69,36 --name steel-chest --slot 36
+      when made landfill >= 114
+      recipe @66,37 assembling-machine-2 landfill
+      when have stone >= 1900
+      carry stone 50 in @69,36 --name steel-chest --slot 37
+      carry stone 50 in @69,36 --name steel-chest --slot 38
+      carry stone 50 in @69,36 --name steel-chest --slot 39
+      carry stone 50 in @69,36 --name steel-chest --slot 40
+      carry stone 50 in @69,36 --name steel-chest --slot 41
+      carry stone 50 in @69,36 --name steel-chest --slot 42
+      carry stone 50 in @69,36 --name steel-chest --slot 43
+      carry stone 50 in @69,36 --name steel-chest --slot 44
+      carry stone 50 in @69,36 --name steel-chest --slot 45
+      carry stone 50 in @69,36 --name steel-chest --slot 46
+      carry stone 50 in @69,36 --name steel-chest --slot 47
+      carry stone 50 in @69,36 --name steel-chest --slot 0
+      carry stone 50 in @69,36 --name steel-chest --slot 1
+      carry stone 50 in @69,36 --name steel-chest --slot 2
+      carry stone 50 in @69,36 --name steel-chest --slot 3
+      carry stone 50 in @69,36 --name steel-chest --slot 4
+      carry stone 50 in @69,36 --name steel-chest --slot 5
+      carry stone 50 in @69,36 --name steel-chest --slot 6
+      carry stone 50 in @69,36 --name steel-chest --slot 7
+      carry stone 50 in @69,36 --name steel-chest --slot 8
+      carry stone 50 in @69,36 --name steel-chest --slot 9
+      carry stone 50 in @69,36 --name steel-chest --slot 10
+      carry stone 50 in @69,36 --name steel-chest --slot 11
+      carry stone 50 in @69,36 --name steel-chest --slot 12
+      carry stone 50 in @69,36 --name steel-chest --slot 13
+      carry stone 50 in @69,36 --name steel-chest --slot 14
+      carry stone 50 in @69,36 --name steel-chest --slot 15
+      carry stone 50 in @69,36 --name steel-chest --slot 16
+      carry stone 50 in @69,36 --name steel-chest --slot 17
+      carry stone 50 in @69,36 --name steel-chest --slot 18
+      carry stone 50 in @69,36 --name steel-chest --slot 19
+      carry stone 50 in @69,36 --name steel-chest --slot 20
+      carry stone 50 in @69,36 --name steel-chest --slot 21
+      carry stone 50 in @69,36 --name steel-chest --slot 22
+      carry stone 50 in @69,36 --name steel-chest --slot 23
+      carry stone 50 in @69,36 --name steel-chest --slot 24
+      carry stone 50 in @69,36 --name steel-chest --slot 25
+      carry stone 50 in @69,36 --name steel-chest --slot 26
+      when made landfill >= 152
+      recipe @66,37 assembling-machine-2 landfill
+      when have stone >= 1900
+      carry stone 50 in @69,36 --name steel-chest --slot 27
+      carry stone 50 in @69,36 --name steel-chest --slot 28
+      carry stone 50 in @69,36 --name steel-chest --slot 29
+      carry stone 50 in @69,36 --name steel-chest --slot 30
+      carry stone 50 in @69,36 --name steel-chest --slot 31
+      carry stone 50 in @69,36 --name steel-chest --slot 32
+      carry stone 50 in @69,36 --name steel-chest --slot 33
+      carry stone 50 in @69,36 --name steel-chest --slot 34
+      carry stone 50 in @69,36 --name steel-chest --slot 35
+      carry stone 50 in @69,36 --name steel-chest --slot 36
+      carry stone 50 in @69,36 --name steel-chest --slot 37
+      carry stone 50 in @69,36 --name steel-chest --slot 38
+      carry stone 50 in @69,36 --name steel-chest --slot 39
+      carry stone 50 in @69,36 --name steel-chest --slot 40
+      carry stone 50 in @69,36 --name steel-chest --slot 41
+      carry stone 50 in @69,36 --name steel-chest --slot 42
+      carry stone 50 in @69,36 --name steel-chest --slot 43
+      carry stone 50 in @69,36 --name steel-chest --slot 44
+      carry stone 50 in @69,36 --name steel-chest --slot 45
+      carry stone 50 in @69,36 --name steel-chest --slot 46
+      carry stone 50 in @69,36 --name steel-chest --slot 47
+      carry stone 50 in @69,36 --name steel-chest --slot 0
+      carry stone 50 in @69,36 --name steel-chest --slot 1
+      carry stone 50 in @69,36 --name steel-chest --slot 2
+      carry stone 50 in @69,36 --name steel-chest --slot 3
+      carry stone 50 in @69,36 --name steel-chest --slot 4
+      carry stone 50 in @69,36 --name steel-chest --slot 5
+      carry stone 50 in @69,36 --name steel-chest --slot 6
+      carry stone 50 in @69,36 --name steel-chest --slot 7
+      carry stone 50 in @69,36 --name steel-chest --slot 8
+      carry stone 50 in @69,36 --name steel-chest --slot 9
+      carry stone 50 in @69,36 --name steel-chest --slot 10
+      carry stone 50 in @69,36 --name steel-chest --slot 11
+      carry stone 50 in @69,36 --name steel-chest --slot 12
+      carry stone 50 in @69,36 --name steel-chest --slot 13
+      carry stone 50 in @69,36 --name steel-chest --slot 14
+      carry stone 50 in @69,36 --name steel-chest --slot 15
+      carry stone 50 in @69,36 --name steel-chest --slot 16
+    ]
+    [ # bench c
+      recipe @286,194 assembling-machine-2 cargo-landing-pad
+      when have steel-plate >= 25
+      carry steel-plate 25 in @289,193 --name steel-chest --slot 19
+      when have processing-unit >= 10
+      carry processing-unit 10 in @289,194 --name steel-chest --slot 15
+      when have concrete >= 200
+      carry concrete 100 in @289,195 --name steel-chest --slot 16
+      carry concrete 100 in @289,195 --name steel-chest --slot 17
+      when made cargo-landing-pad >= 4
+      recipe @286,194 assembling-machine-2 boiler
+      when have pipe >= 24
+      carry pipe 24 in @289,193 --name steel-chest --slot 20
+      when have stone-furnace >= 6
+      carry stone-furnace 6 in @289,194 --name steel-chest --slot 16
+      when made boiler >= 10
+      recipe @286,194 assembling-machine-2 heat-pipe
+      when have copper-plate >= 360
+      carry copper-plate 100 in @289,193 --name steel-chest --slot 21
+      carry copper-plate 100 in @289,193 --name steel-chest --slot 22
+      carry copper-plate 100 in @289,193 --name steel-chest --slot 23
+      carry copper-plate 60 in @289,193 --name steel-chest --slot 24
+      when have steel-plate >= 180
+      carry steel-plate 100 in @289,194 --name steel-chest --slot 17
+      carry steel-plate 80 in @289,194 --name steel-chest --slot 18
+      when made heat-pipe >= 24
+      recipe @286,194 assembling-machine-2 burner-inserter
+      when have iron-plate >= 1
+      carry iron-plate 1 in @289,193 --name steel-chest --slot 25
+      when have iron-gear-wheel >= 1
+      carry iron-gear-wheel 1 in @289,194 --name steel-chest --slot 19
+      when made burner-inserter >= 1
+      when research heating-tower      # opened by the first copper stromatolite the spider picks: the ship waits over Nauvis for them
+      recipe @286,194 assembling-machine-2 heating-tower
+      when have boiler >= 6
+      carry boiler 6 in @289,193 --name steel-chest --slot 26
+      when have heat-pipe >= 15
+      carry heat-pipe 15 in @289,194 --name steel-chest --slot 20
+      when have concrete >= 60
+      carry concrete 60 in @289,195 --name steel-chest --slot 18
+    ]
+    [ # bench b
+      recipe @286,190 assembling-machine-2 requester-chest
+      when have steel-chest >= 7
+      carry steel-chest 7 in @289,189 --name steel-chest --slot 37
+      when have electronic-circuit >= 21
+      carry electronic-circuit 21 in @289,190 --name steel-chest --slot 22
+      when have advanced-circuit >= 7
+      carry advanced-circuit 7 in @289,191 --name steel-chest --slot 15
+      when made requester-chest >= 56
+      recipe @286,190 assembling-machine-2 requester-chest
+      when have steel-chest >= 7
+      carry steel-chest 7 in @289,189 --name steel-chest --slot 38
+      when have electronic-circuit >= 21
+      carry electronic-circuit 21 in @289,190 --name steel-chest --slot 23
+      when have advanced-circuit >= 7
+      carry advanced-circuit 7 in @289,191 --name steel-chest --slot 16
+      when made requester-chest >= 63
+      recipe @286,190 assembling-machine-2 storage-chest
+      when have steel-chest >= 4
+      carry steel-chest 4 in @289,189 --name steel-chest --slot 39
+      when have electronic-circuit >= 12
+      carry electronic-circuit 12 in @289,190 --name steel-chest --slot 24
+      when have advanced-circuit >= 4
+      carry advanced-circuit 4 in @289,191 --name steel-chest --slot 17
+      when made storage-chest >= 14
+      recipe @286,190 assembling-machine-2 solar-panel
+      when have copper-plate >= 55
+      carry copper-plate 55 in @289,189 --name steel-chest --slot 40
+      when have steel-plate >= 55
+      carry steel-plate 55 in @289,190 --name steel-chest --slot 25
+      when have electronic-circuit >= 165
+      carry electronic-circuit 165 in @289,191 --name steel-chest --slot 18
+      when made solar-panel >= 53
+      recipe @286,190 assembling-machine-2 heat-exchanger
+      when have copper-plate >= 200
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 41
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 42
+      when have steel-plate >= 20
+      carry steel-plate 20 in @289,190 --name steel-chest --slot 26
+      when have pipe >= 20
+      carry pipe 20 in @289,191 --name steel-chest --slot 19
+      when made heat-exchanger >= 5
+      recipe @286,190 assembling-machine-2 steam-turbine
+      when have copper-plate >= 200
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 43
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 44
+      when have iron-gear-wheel >= 200
+      carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 27
+      carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 28
+      when have pipe >= 80
+      carry pipe 80 in @289,191 --name steel-chest --slot 20
+      when made steam-turbine >= 20
+      when research productivity-module
+      recipe @286,190 assembling-machine-2 productivity-module
+      when have advanced-circuit >= 40
+      carry advanced-circuit 40 in @289,189 --name steel-chest --slot 45
+      when have electronic-circuit >= 40
+      carry electronic-circuit 40 in @289,190 --name steel-chest --slot 29
+      when made productivity-module >= 8
+      recipe @286,190 assembling-machine-2 repair-pack
+      when have iron-gear-wheel >= 400
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 46
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 47
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 0
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 1
+      when have electronic-circuit >= 400
+      carry electronic-circuit 200 in @289,190 --name steel-chest --slot 30
+      carry electronic-circuit 200 in @289,190 --name steel-chest --slot 31
+    ]
+    [ when research planet-discovery-gleba
+      game --file out/cargo_gleba.lua hub=swallow trip=1
+      game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 fulgora:spidertron>0,keeps gleba:quiet>36000
+      game --file spider.lua go -5,-3 unit=spider-f
+      game --file spider.lua trash unrequested=yes unit=spider-f
+      at +1h
+      game --file spider.lua trash unrequested=no unit=spider-f
+      gleba_foldg: game --file spider.lua list
+      at +25m
+      gleba_lateg: game --file spider.lua list
+      when arrived spider-g              # up, over and down again: the three beats at the plan's end see to it
+      paste out/gleba_mark.fkp @0,0 ghosts
+      game --file out/cargo_gleba.lua hub=swallow trip=0
+      game --file spider.lua drop platform=swallow x=-104 y=-280 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=11 storage-chest=4 medium-electric-pole=22 requester-chest=4 inserter=5 assembling-machine-2=1 passive-provider-chest=1
+      game --file spider.lua drop platform=swallow x=-100 y=-286 spiders=0 rocket=100
+      at +30s
+      game --file spider.lua empty x=-102 y=-286 radius=12 unit=spider-g
+      at +40s
+      gleba_yard1g: paste ../spine/out/gleba_yard.fkp @0,0 ghosts on gleba
+      game --file spider.lua go -94,-286 unit=spider-g
+      at +2m
+      game --file spider.lua go -76,-284 unit=spider-g      # the east side of the yard, out of reach from where it stood
+      when built gleba_yard1g
+      carry logistic-robot 10 in @-70,-285 --name roboport on gleba
+      # it cannot ride armed, and only a port's robots fill its launchers: ten of its own go into the store, and the port sends for them
+      game --file spider.lua requests construction-robot=0:40 unit=spider-g
+      request @-70,-285 roboport construction-robot=10 on gleba
+      game --file spider.lua trash rocket unit=spider-g
+      at +2m
+      game --file spider.lua requests rocket=drop trash=no unit=spider-g      # or it throws out what they load
+      game --file ../spine/lua/launchers.lua rocket 25              # and it shoots by itself what comes within 36 cells, nests too
+      game --file out/cargo_gleba.lua pad=-84,-278 trip=2
+      game --file out/cargo_gleba.lua hub=swallow trip=2
+      game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<1000 nauvis:loaded,firearm-magazine>1600,ice>100 gleba:quiet>60
+      gleba_heat1g: paste ../spine/out/gleba_heat.fkp @0,0 ghosts on gleba          # before any more ports: the yard's panels feed one, and with six on them no robot flew
+      at +6m      # ten robots of the yard's load its launchers first: at two minutes it walked off empty and died
+      # a planet's first techs are the first of each wild thing picked, in this order; the fruit lies till it is spoilage, which the farm towers and the
+      # first nutrients are made of
+      game --file spider.lua go -70,-300 -60,-275 -20,-262 12,-250 unit=spider-g
+      at +5s
+      when arrived spider-g
+      game --file ../spine/lua/pick.lua gleba 16,-247 iron-stromatolite
+      at +2m
+      game --file spider.lua go 12,-212 unit=spider-g
+      at +5s
+      when arrived spider-g
+      game --file ../spine/lua/pick.lua gleba 12,-212 jellystem most=27
+      at +2m
+      game --file spider.lua go 12,-250 -20,-262 -60,-275 -100,-300 -105,-312 unit=spider-g
+      at +5s
+      when arrived spider-g
+      game --file ../spine/lua/pick.lua gleba -105,-314 copper-stromatolite cuttlepop
+      at +2m
+      game --file spider.lua go -90,-300 unit=spider-g
+      at +5s
+      when arrived spider-g
+      game --file ../spine/lua/pick.lua gleba -84,-316 yumako-tree
+      at +2m
+      game --file spider.lua trash yumako jellynut spoilage iron-ore copper-ore stone unit=spider-g
+      game --file spider.lua go -76,-284 unit=spider-g
+      at +2m
+      when built gleba_heat1g                      # the rockets come on the same trip as the heat
+      at +10m                                # and it is warm by then
+      # the nests between the works and the yumako field, before anything is built there. A rocket flies 36 cells and what comes out reaches 25 at most:
+      # it stands 33 off each and lets them come. With thirty rockets, 17 cells from one, it died
+      game --file ../spine/lua/launchers.lua rocket 40
+      at +4m
+      game --file spider.lua go -100,-300 -98,-328 unit=spider-g
+      at +5s
+      when arrived spider-g
+      at +90s
+      game --file spider.lua go -100,-338 -118,-376 -125,-397 unit=spider-g
+      at +5s
+      when arrived spider-g
+      at +90s
+      game --file spider.lua go -130,-380 -100,-338 -100,-300 -76,-284 unit=spider-g
+      # the works first, down to the choppers, and only then what bears: fruit rots in an hour, and the towers pick the wild trees on their plots, some
+      # eight hundred fruit, the moment they have power. Those give the first seeds
+      game --file ../spine/out/gleba_fill.lua clear
+      at +4m
+      game --file ../spine/out/gleba_fill.lua
+      at +2m
+      gleba_works1g: paste out/gleba.fkp @0,0 ghosts on gleba
+      game --file out/cargo_gleba.lua pad=-84,-278 trip=3
+      game --file out/cargo_gleba.lua hub=swallow trip=3
+      # both fields on their own soil: ports and poles, then ground under the belts, then the belts
+      gleba_jports1g: paste ../spine/out/gleba_jelly_ports.fkp @0,0 ghosts on gleba
+      gleba_yports1g: paste ../spine/out/gleba_yumako_ports.fkp @0,0 ghosts on gleba
+      when built gleba_jports1g and built gleba_yports1g
+      game --file ../spine/out/gleba_jelly_fill.lua clear
+      game --file ../spine/out/gleba_yumako_fill.lua clear
+      at +4m
+      game --file ../spine/out/gleba_jelly_fill.lua
+      game --file ../spine/out/gleba_yumako_fill.lua
+      when built gleba_works1g
+      gleba_mods1g: paste out/mods_gleba.fkp @0,0 ghosts on gleba
+      paste out/guard_gleba.fkp @0,0 ghosts on gleba         # turrets round the loop, before the first egg
+      game --file ../spine/lua/arm.lua surface=gleba -88,-294,-56,-282 firearm-magazine=10
+      carry spoilage 100 in @-57,-285 --name assembling-machine-2 on gleba      # by hand once: the chest that feeds it comes with the chambers
+      at +6m
+      gleba_jelly1g: paste ../spine/out/gleba_jelly.fkp @0,0 ghosts on gleba
+      gleba_yumako1g: paste ../spine/out/gleba_yumako.fkp @0,0 ghosts on gleba
+      when built gleba_jelly1g and built gleba_yumako1g      # the towers last: with three hundred belts still to come they had picked the wild trees, and every seed rotted in its fruit
+      gleba_jpick1g: paste ../spine/out/gleba_jelly_tower.fkp @0,0 ghosts on gleba
+      gleba_ypick1g: paste ../spine/out/gleba_yumako_tower.fkp @0,0 ghosts on gleba
+      when built gleba_jpick1g and built gleba_ypick1g
+      when research biochamber               # the first ten nutrients
+      at +40m                                # fruit runs, seeds go back to the fields; nothing here has a clock running before the first egg
+      # eggs last a quarter of an hour: one nest, straight home, and the chambers
+      game --file ../spine/lua/launchers.lua rocket 40
+      at +4m
+      game --file spider.lua go -60,-275 -20,-262 12,-300 12,-330 24,-432 unit=spider-g
+      at +5s
+      when arrived spider-g
+      at +30s
+      game --file spider.lua go 24,-450 unit=spider-g
+      at +5s
+      when arrived spider-g
+      at +10s
+      game --file ../spine/lua/pick.lua gleba 24,-467 item-on-ground
+      at +20s
+      game --file spider.lua go 24,-432 12,-330 12,-300 -20,-262 -60,-275 -76,-284 unit=spider-g
+      at +5s
+      when arrived spider-g
+      game --file spider.lua trash pentapod-egg unit=spider-g
+      gleba_first1g: paste ../spine/out/gleba_first.fkp @0,0 ghosts on gleba        # bioflux, the maker of nutrients, a breeder of eggs; the rest lives on them
+      when built gleba_first1g
+      gleba_more1g: paste ../spine/out/gleba_more.fkp @0,0 ghosts on gleba
+      when built gleba_more1g
+      at +10m                                                # chambers for choppers give half as many seeds again
+      decon -74,-297,-74,-297 on gleba
+      decon -66,-297,-66,-297 on gleba
+      at +1m
+      gleba_chop1g: paste ../spine/out/gleba_chop.fkp @0,0 ghosts on gleba
+      game --file ../spine/lua/launchers.lua rocket 40
+      at +4m
+      game --file spider.lua go -126,-276 -120,-214 unit=spider-g      # the nests west and east of the works, a minute or two for each
+      at +2m
+      game --file spider.lua go -126,-276 -200,-276 -265,-276 unit=spider-g
+      at +2m
+      game --file spider.lua go -126,-276 -90,-290 -60,-275 -20,-262 40,-170 60,-140 unit=spider-g
+      at +2m
+      game --file spider.lua go 12,-250 -20,-262 -60,-275 -76,-284 unit=spider-g
+      when research agricultural-science-pack                # twenty-five bioflux
+      at +10m
+      gleba_cells1g: paste ../spine/out/gleba_cells.fkp @0,0 ghosts on gleba
+      when built gleba_cells1g
+      game --file out/cargo_gleba.lua pad=-84,-278 trip=4
+      game --file out/cargo_gleba.lua hub=swallow trip=4
+      gleba_silo1g: paste ../spine/out/gleba_silo.fkp @0,0 ghosts on gleba
+      when built gleba_silo1g
+      decon -76,-274,-73,-272 on gleba              # the silo's maker: left standing, it hoards the rockets' parts for a second one
+      decon -72,-273,-72,-272 on gleba
+      game --file out/cargo_gleba.lua pad=-84,-278 trip=keep
+      game --file out/cargo_gleba.lua hub=swallow trip=0
+      game --file out/cargo_gleba.lua hub=swallow trip=keep as=gleba
+      game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=gleba as=home3
+      game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<500 nauvis:firearm-magazine>1100,ice>100,low-density-structure>60,processing-unit>60 gleba:agricultural-science-pack>450      # straight there and back: the packs spoil in an hour, and "loaded" would wait for a full press and a thousand plates; what it does wait for is its rounds and the parts of the rocket that sends the packs up
+      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=18
+      sv_gleba: save gleba
+    ]
+  )
+]
+# ---- m10
+[ when built sv_fulgora
+  (
+    [ # refineries, tanks and what else nobody makes yet, on the yard's second bench
+      recipe @286,190 assembling-machine-2 oil-refinery
+      when have steel-plate >= 90
+      carry steel-plate 90 in @289,189 --name steel-chest --slot 2
+      when have iron-gear-wheel >= 60
+      carry iron-gear-wheel 60 in @289,190 --name steel-chest --slot 32
+      when have electronic-circuit >= 60
+      carry electronic-circuit 60 in @289,190 --name steel-chest --slot 33
+      when have pipe >= 60
+      carry pipe 60 in @289,191 --name steel-chest --slot 21
+      when have stone-brick >= 60
+      carry stone-brick 60 in @289,191 --name steel-chest --slot 22
+      when made oil-refinery >= 6
+      recipe @286,190 assembling-machine-2 storage-tank
+      when have iron-plate >= 40
+      carry iron-plate 40 in @289,189 --name steel-chest --slot 3
+      when have steel-plate >= 10
+      carry steel-plate 10 in @289,190 --name steel-chest --slot 34
+      when made storage-tank >= 2
+      recipe @286,190 assembling-machine-2 offshore-pump
+      when have iron-gear-wheel >= 2
+      carry iron-gear-wheel 2 in @289,189 --name steel-chest --slot 4
+      when have pipe >= 3
+      carry pipe 3 in @289,190 --name steel-chest --slot 35
+      when made offshore-pump >= 5
+      recipe @286,190 assembling-machine-2 boiler
+      when have pipe >= 8
+      carry pipe 8 in @289,189 --name steel-chest --slot 5
+      when have stone-furnace >= 2
+      carry stone-furnace 2 in @289,190 --name steel-chest --slot 36
+      when made boiler >= 12
+      recipe @286,190 assembling-machine-2 barrel
+      when have steel-plate >= 14
+      carry steel-plate 14 in @289,189 --name steel-chest --slot 6
+      when made barrel >= 24
+      m10_hb: paste out/heavybarrel.fkp @0,0 ghosts      # the first heavy oil goes to the coal in barrels
+      when built m10_hb
+      carry barrel 10 in @278,117 --name steel-chest --slot 0
+    ]
+    [ # three silos, one after the other, where the first was made
+      recipe @66,37 assembling-machine-2 rocket-silo
+      recipe @62,37 assembling-machine-2 concrete
+      when have stone-brick >= 250
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 6
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 7
+      carry stone-brick 50 in @59,37 --name steel-chest --slot 8
+      when have iron-ore >= 50
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 9
+      when have stone-brick >= 250
+      carry stone-brick 100 in @69,33 --name steel-chest --slot 6
+      carry stone-brick 100 in @69,33 --name steel-chest --slot 7
+      carry stone-brick 50 in @69,33 --name steel-chest --slot 8
+      when have iron-ore >= 50
+      carry iron-ore 50 in @69,33 --name steel-chest --slot 9
+      when have steel-plate >= 500
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 17
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 18
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 19
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 20
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 21
+      at +2m
+      when have steel-plate >= 500
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 19
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 20
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 21
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 22
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 23
+      when have processing-unit >= 200
+      carry processing-unit 100 in @69,37 --name steel-chest --slot 24
+      carry processing-unit 100 in @69,37 --name steel-chest --slot 25
+      when have pipe >= 100
+      carry pipe 100 in @69,38 --name steel-chest --slot 15
+      when have electric-engine-unit >= 200
+      carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 16
+      carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 17
+      carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 18
+      carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 19
+      when made rocket-silo >= 2
+      recipe @66,37 assembling-machine-2 rocket-silo
+      recipe @62,37 assembling-machine-2 concrete
+      when have stone-brick >= 250
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 10
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 11
+      carry stone-brick 50 in @59,37 --name steel-chest --slot 12
+      when have iron-ore >= 50
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 13
+      when have stone-brick >= 250
+      carry stone-brick 100 in @69,33 --name steel-chest --slot 10
+      carry stone-brick 100 in @69,33 --name steel-chest --slot 11
+      carry stone-brick 50 in @69,33 --name steel-chest --slot 12
+      when have iron-ore >= 50
+      carry iron-ore 50 in @69,33 --name steel-chest --slot 13
+      when have steel-plate >= 500
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 22
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 23
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 24
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 25
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 26
+      at +2m
+      when have steel-plate >= 500
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 26
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 27
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 28
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 29
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 30
+      when have processing-unit >= 200
+      carry processing-unit 100 in @69,37 --name steel-chest --slot 31
+      carry processing-unit 100 in @69,37 --name steel-chest --slot 32
+      when have pipe >= 100
+      carry pipe 100 in @69,38 --name steel-chest --slot 20
+      when have electric-engine-unit >= 200
+      carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 21
+      carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 22
+      carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 23
+      carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 24
+      when made rocket-silo >= 3
+      recipe @66,37 assembling-machine-2 rocket-silo
+      recipe @62,37 assembling-machine-2 concrete
+      when have stone-brick >= 250
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 14
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 15
+      carry stone-brick 50 in @59,37 --name steel-chest --slot 16
+      when have iron-ore >= 50
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 17
+      when have stone-brick >= 250
+      carry stone-brick 100 in @69,33 --name steel-chest --slot 14
+      carry stone-brick 100 in @69,33 --name steel-chest --slot 15
+      carry stone-brick 50 in @69,33 --name steel-chest --slot 16
+      when have iron-ore >= 50
+      carry iron-ore 50 in @69,33 --name steel-chest --slot 17
+      when have steel-plate >= 500
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 27
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 28
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 29
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 30
+      carry steel-plate 100 in @69,36 --name steel-chest --slot 31
+      at +2m
+      when have steel-plate >= 500
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 33
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 34
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 35
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 36
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 37
+      when have processing-unit >= 200
+      carry processing-unit 100 in @69,37 --name steel-chest --slot 38
+      carry processing-unit 100 in @69,37 --name steel-chest --slot 39
+      when have pipe >= 100
+      carry pipe 100 in @69,38 --name steel-chest --slot 25
+      when have electric-engine-unit >= 200
+      carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 26
+      carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 27
+      carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 28
+      carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 29
+      when made rocket-silo >= 4
+      recipe @66,37 assembling-machine-2 asteroid-collector
+    ]
+    [ # the ground: two ports, a strike on the nests by the lake, the others and their guards
+      m10_p1: paste out/m10a_frame.fkp @0,0 ghosts
+      m10_p2: paste out/m10a_ports.fkp @0,0 ghosts
+      at +12m
+      game --file lua/creep.lua go port=296,-160 reach=50 blocks=5 rounds=16
+      at +12m
+      game --file lua/creep.lua go port=344,-178 reach=50 blocks=5 rounds=16
+      at +12m
+      game --file lua/creep.lua back port=320,-170 reach=90 keep=299,-159,308,-152;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;315,-168,324,-161;337,-203,346,-196;369,-215,378,-208      # home again
+      paste out/guns12.fkp @300,-158 ghosts force
+      game --file lua/arm.lua 299,-159,307,-153 firearm-magazine=15
+      paste out/guns12.fkp @262,-156 ghosts force
+      game --file lua/arm.lua 261,-157,269,-151 firearm-magazine=15
+      paste out/guns12.fkp @214,-142 ghosts force
+      game --file lua/arm.lua 213,-143,221,-137 firearm-magazine=15
+      paste out/guns12.fkp @198,-104 ghosts force
+      game --file lua/arm.lua 197,-105,205,-99 firearm-magazine=15
+      paste out/guns12.fkp @316,-167 ghosts force
+      game --file lua/arm.lua 315,-168,323,-162 firearm-magazine=15
+      paste out/guns12.fkp @338,-202 ghosts force
+      game --file lua/arm.lua 337,-203,345,-197 firearm-magazine=15
+      paste out/guns12.fkp @370,-214 ghosts force
+      game --file lua/arm.lua 369,-215,377,-209 firearm-magazine=15
+      when research coal-liquefaction and made oil-refinery >= 6 and built m10_p1 and built m10_p2
+      m10_w: paste out/m10a_water.fkp @0,0 ghosts
+      m10_l: paste out/m10a.fkp @0,0 ghosts
+      m10_f: paste out/m10a_fuel.fkp @0,0 ghosts
+      when built m10_w and built m10_l and built m10_f
+      paste out/m10a_coal.fkp @0,0 ghosts force      # the coal last, off a running trunk
+      sv_m10a: save m10a
+    ]
+    [ when done m10_l and have foundry >= 5 and have calcite >= 200
+      m10_b1: paste out/m10b_frame.fkp @0,0 ghosts
+      m10_b2: paste out/m10b.fkp @0,0 ghosts
+      when built m10_b1 and built m10_b2
+      paste out/m10b_ore.fkp @0,0 ghosts force
+      sv_m10b: save m10b
+    ]
+    [ when made rocket-silo >= 4
+      m10_d1: paste out/m10d_frame.fkp @0,0 ghosts
+      m10_d2: paste out/m10d.fkp @0,0 ghosts
+    ]
+    [ when built m10_d2 and have electromagnetic-plant >= 18 and have processing-unit >= 200      # M4's circuits go only when everything for the new ones lies there
+      decon 178,97,217,146
+      decon 223,106,223,107
+      decon 218,109,224,109
+      decon 224,110,224,125
+      decon 223,117,223,118
+      decon 221,120,221,120
+      decon 231,122,237,122
+      decon 223,123,223,123
+      decon 232,123,232,140
+      decon 235,123,235,140
+      decon 237,123,237,123
+      decon 225,124,225,125
+      decon 229,124,231,125
+      decon 233,124,234,129
+      decon 236,124,236,129
+      decon 229,126,229,138
+      decon 231,126,231,129
+      decon 218,128,219,128
+      decon 223,128,223,129
+      decon 237,128,237,129
+      decon 218,129,218,130
+      decon 225,129,225,131
+      decon 231,131,231,131
+      decon 233,131,234,131
+      decon 236,131,237,131
+      decon 219,133,219,133
+      decon 231,133,231,138
+      decon 233,133,234,138
+      decon 236,133,236,138
+      decon 223,134,228,134
+      decon 218,135,223,135
+      decon 225,136,225,137
+      decon 226,137,226,137
+      decon 230,137,230,138
+      decon 223,139,223,140
+      decon 237,139,237,140
+      decon 231,140,231,140
+      decon 233,140,234,140
+      decon 236,140,236,140
+      at +4m
+      m10_c1: paste out/m10c_frame.fkp @0,0 ghosts force
+      m10_c2: paste out/m10c.fkp @0,0 ghosts force
+      when built m10_c1 and built m10_c2
+      game --file out/cargo_yard.lua hub=swallow trip=0 as=yardf
+      game --file out/cargo_yard.lua hub=swallow trip=calcite as=yardv
+      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 calcite=1000
+      sv_m10: save m10
     ]
   )
 ]
 on r1_keep repeat 1m when alert no-research do research concrete flammables low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining
 on r1_guns when research research-speed-2 do research weapon-shooting-speed-1 physical-projectile-damage-1 weapon-shooting-speed-2      # the raid's, before the rocket's; the queue holds seven
 on r1_more when research weapon-shooting-speed-1 do research physical-projectile-damage-2 mining-productivity-1
-on r1_tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
+on r1_tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4 better=piercing-rounds-magazine      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
 on arms_keep repeat 1m when alert no-research and built sv_r1 do research research-speed-3 low-density-structure processing-unit
+on guard_keep repeat 1m when alert no-research and built sv_arms do research weapon-shooting-speed-5
 on m3_more when research weapon-shooting-speed-1 and built sv_r1 do research physical-projectile-damage-2 mining-productivity-1
 on m3_keep repeat 1m when alert no-research and built sv_r1 do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3 solar-energy
 on m3_then repeat 1m when alert no-research and research research-speed-3 and built sv_r1 do research modules speed-module productivity-module research-speed-4 mining-productivity-2 logistics-2 electric-energy-distribution-2
@@ -1242,14 +3195,21 @@ on m5a_keep repeat 1m when alert no-research and built sv_m4b do research uraniu
 on react_keep repeat 1m when alert no-research and built sv_m5b do research nuclear-power solar-energy
 on m8_keep repeat 1m when alert no-research and built sv_m4b do research stone-wall military-2 military-science-pack bulk-inserter inserter-capacity-bonus-1
 on ship_keep repeat 1m when alert no-research and built sv_m6p do research space-platform-thruster planet-discovery-vulcanus logistic-system electric-energy-accumulators planet-discovery-fulgora
-on m7_keep repeat 1m when alert no-research and built sv_m6s do research space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba
-on m7_boardv repeat 5m when done m7_foldv and stands spidertron >= 1 and built sv_m6s do game --file spider.lua board x=286 y=178
+on m7_tails repeat 15m when done m7_sent and built sv_m6s do game --file lua/tails.lua      # the last few of a list
+on m7_keep repeat 1m when alert no-research and built sv_m6s do research radar repair-pack space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba
+on m7_boardv repeat 5m when done m7_foldv and stands spidertron >= 1 and built sv_m6s do game --file lua/spider.lua board x=286 y=178 ship=swallow aboard=cargo-landing-pad:1,roboport:1,solar-panel:14,storage-chest:3,requester-chest:3,medium-electric-pole:18,inserter:3,construction-robot:50,logistic-robot:10,gun-turret:190,firearm-magazine:1600
 on m7_upv repeat 10m when done m7_foldv and stands radar < 1 and built sv_m6s do game --file lua/spider.lua launch x=286 y=178 platform=swallow with=spidertron
 on m7_downv repeat 10m when done m7_latev and stands radar < 1 and built sv_m6s do game --file lua/spider.lua drop platform=swallow over=vulcanus x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=190
 on m7_landv repeat 1m when done m7_latev and stands radar < 1 and built sv_m6s do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
 on fulgora_keep repeat 1m when alert no-research and built sv_m7 do research planet-discovery-fulgora electric-energy-accumulators bulk-inserter logistics-2 planet-discovery-gleba
-on fulgora_boardf repeat 5m when done fulgora_foldf and stands radar < 2 and built sv_m7 do game --file spider.lua board x=0 y=-42
+on fulgora_boardf repeat 5m when done fulgora_foldf and stands radar < 2 and built sv_m7 do game --file lua/spider.lua board x=0 y=-42 surface=vulcanus ship=swallow aboard=accumulator:53,cargo-landing-pad:1,roboport:2,storage-chest:3,requester-chest:3,medium-electric-pole:24,inserter:3,substation:2,lightning-rod:7,construction-robot:50,logistic-robot:10
 on fulgora_upf repeat 10m when done fulgora_foldf and stands radar < 2 and built sv_m7 do game --file lua/spider.lua launch x=0 y=-42 platform=swallow surface=vulcanus with=spidertron
 on fulgora_downf repeat 10m when done fulgora_latef and stands radar < 2 and built sv_m7 do game --file lua/spider.lua drop platform=swallow over=fulgora x=-12 y=-10 construction-robot=50 logistic-robot=10 cargo-landing-pad=1 roboport=2 lightning-rod=7
-on fulgora_landf repeat 1m when done fulgora_latef and stands radar < 2 and built sv_m7 do game --file spider.lua deploy surface=fulgora x=-12 y=-10 radius=6 label=kit-spider
+on fulgora_landf repeat 1m when done fulgora_latef and stands radar < 2 and built sv_m7 do game --file spider.lua deploy surface=fulgora x=-12 y=-10 radius=6 label=spider-f
+on gleba_keep repeat 1m when alert no-research and built sv_fulgora do research rocketry productivity-module planet-discovery-gleba
+on gleba_boardg repeat 5m when done gleba_foldg and stands radar < 3 and built sv_fulgora do game --file lua/spider.lua board x=6 y=-10 unit=spider-f surface=fulgora ship=swallow aboard=cargo-landing-pad:1,roboport:1,solar-panel:11,storage-chest:4,medium-electric-pole:22,requester-chest:4,inserter:5,assembling-machine-2:1,passive-provider-chest:1,rocket:100,construction-robot:50,logistic-robot:10
+on gleba_upg repeat 10m when done gleba_foldg and stands radar < 3 and built sv_fulgora do game --file lua/spider.lua launch x=6 y=-10 platform=swallow surface=fulgora with=spidertron
+on gleba_downg repeat 10m when done gleba_lateg and stands radar < 3 and built sv_fulgora do game --file lua/spider.lua drop platform=swallow over=gleba x=-102 y=-292 construction-robot=50 logistic-robot=10
+on gleba_landg repeat 1m when done gleba_lateg and stands radar < 3 and built sv_fulgora do game --file spider.lua deploy surface=gleba x=-102 y=-292 radius=6 label=spider-g
+on m10_keep repeat 1m when alert no-research and built sv_fulgora do research coal-liquefaction
 end +1800m

@@ -10,4 +10,4 @@ if __name__ == "__main__":
     open(os.path.join(OUT, "m10a_water.fkp"), "w").write("fkp 3 m10a_water\n" + "".join(f"e w{i} {l}\n" for i, l in enumerate(hand)))
     open(os.path.join(OUT, "m10a_coal.fkp"), "w").write("fkp 3 m10a_coal\ne s splitter 346,-111 S\n")
     print("over the trunk:", {(346, -111), (347, -111)} & st.cells)
-    district("m10a", box=(186, -210, 366, -78), stands=st, research="all", hands=("inserter", "long-handed-inserter", "fast-inserter"), keep=set(lay) | {(346, -111)} | rect(203, -110, 251, -78) | rect(193, -88, 200, -78), joins=[(353, -124)], parts={"m10a_ports": ["ports"], "m10a_fuel": ["rf1", "rf2", "st", "c", "d"], "m10a": []})
+    district("m10a", box=(186, -210, 366, -78), stands=st, research="all", hands=("inserter", "long-handed-inserter", "fast-inserter"), keep=set(lay) | {(346, -111)} | rect(333, -87, 335, -79) | rect(336, -89, 338, -85) | rect(203, -110, 251, -78) | rect(193, -88, 200, -78), joins=[(353, -124)], parts={"m10a_ports": ["ports"], "m10a_fuel": ["rf1", "rf2", "st", "c", "d"], "m10a": []})

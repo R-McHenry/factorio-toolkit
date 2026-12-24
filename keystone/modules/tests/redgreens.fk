@@ -1,0 +1,13 @@
+import RedGreens from "../redgreens.fk"
+param n = 1
+s = RedGreens @(0, 0)
+port a: in copper-plate @(-1, 3, w) rate=3.6/s
+port b: in iron-plate @(-1, 9, w) rate=2.1/s
+port c: in plastic-bar @(-1, 24, w) rate=2.3/s
+port o: out advanced-circuit @(45, 9, e)
+port p: out electronic-circuit @(45, 20, e)
+net na: a -> s.copper
+net nb: b -> s.iron
+net nc: c -> s.plastic
+net no: s.red -> o
+net np: s.green -> p

@@ -7,7 +7,7 @@ sl = Store<item=low-density-structure> @(248, -106)
 cal = FromStock<item=calcite, per_s=0.3> @(196, -84)
 port cuo: in copper-ore @(212, -74, e) rate=8.9/s
 port feo: in iron-ore @(271, -59, e) rate=2.9/s
-port pl: in plastic-bar @(336, -144, e) rate=1.4/s
+port pl: in plastic-bar @(337, -148, w) rate=1.4/s
 net a: cuo -> ld.copper
 net b: feo -> ld.iron
 net c: cal.out -> ld.calcite

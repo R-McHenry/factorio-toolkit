@@ -2,6 +2,7 @@
 from m6s
 game --file lua/cellslent.lua
 game --file lua/jolt.lua nauvis on 80
+game --file lua/peace.lua 180,-300,460,-60
 game --file lua/know.lua coal-liquefaction foundry metallurgic-science-pack electromagnetic-plant
 paste out/coal_turn.fkp @0,0 ghosts force
 game --file lua/know.lua logistics-2 bulk-inserter inserter-capacity-bonus-1 inserter-capacity-bonus-2
@@ -10,26 +11,9 @@ game --file lua/lend.lua 283,194 electromagnetic-plant=18 offshore-pump=1 boiler
 [ # the ground: two ports, a strike on the nests by the lake, the others and their guards
   p1: paste out/m10a_frame.fkp @0,0 ghosts
   p2: paste out/m10a_ports.fkp @0,0 ghosts
-  at +12m
-  game --file lua/creep.lua go port=296,-160 reach=50 blocks=5 rounds=16
-  at +12m
-  game --file lua/creep.lua go port=344,-178 reach=50 blocks=5 rounds=16
-  at +12m
-  game --file lua/creep.lua back port=320,-170 reach=90 keep=299,-159,308,-152;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;315,-168,324,-161;337,-203,346,-196;369,-215,378,-208      # home again
-  paste out/guns12.fkp @300,-158 ghosts force
-  game --file lua/arm.lua 299,-159,307,-153 firearm-magazine=15
-  paste out/guns12.fkp @262,-156 ghosts force
-  game --file lua/arm.lua 261,-157,269,-151 firearm-magazine=15
-  paste out/guns12.fkp @214,-142 ghosts force
-  game --file lua/arm.lua 213,-143,221,-137 firearm-magazine=15
-  paste out/guns12.fkp @198,-104 ghosts force
-  game --file lua/arm.lua 197,-105,205,-99 firearm-magazine=15
-  paste out/guns12.fkp @316,-167 ghosts force
-  game --file lua/arm.lua 315,-168,323,-162 firearm-magazine=15
-  paste out/guns12.fkp @338,-202 ghosts force
-  game --file lua/arm.lua 337,-203,345,-197 firearm-magazine=15
-  paste out/guns12.fkp @370,-214 ghosts force
-  game --file lua/arm.lua 369,-215,377,-209 firearm-magazine=15
+  at +6m
+  at +6m
+  at +6m
   when research coal-liquefaction and built p1 and built p2
   w: paste out/m10a_water.fkp @0,0 ghosts
   l: paste out/m10a.fkp @0,0 ghosts

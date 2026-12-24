@@ -1,38 +1,38 @@
 fkp 3 m10a
 area box -60,-240,640,260
-inst lq module origin 334,-84 rot 2 box 0,0,76,62
-inst lq/b1 module origin 328,-89 rot 2 box -1,-1,1,0
-inst lq/b1/m literal origin 328,-89 rot 2
-inst lq/b2 module origin 328,-94 rot 2 box -1,-1,1,0
-inst lq/b2/m literal origin 328,-94 rot 2
-inst lq/hc1 module origin 318,-128 rot 2 box -1,-1,1,1
-inst lq/hc1/m literal origin 318,-128 rot 2
-inst lq/hc2 module origin 310,-128 rot 2 box -1,-1,1,1
-inst lq/hc2/m literal origin 310,-128 rot 2
-inst lq/hc3 module origin 302,-128 rot 2 box -1,-1,1,1
-inst lq/hc3/m literal origin 302,-128 rot 2
-inst lq/hc4 module origin 294,-128 rot 2 box -1,-1,1,1
-inst lq/hc4/m literal origin 294,-128 rot 2
-inst lq/hc5 module origin 286,-128 rot 2 box -1,-1,1,1
-inst lq/hc5/m literal origin 286,-128 rot 2
-inst lq/heavy module origin 298,-110 rot 2 box -1,-1,1,1
-inst lq/heavy/m literal origin 298,-110 rot 2
-inst lq/light module origin 278,-118 rot 2 box -1,-1,1,1
-inst lq/light/m literal origin 278,-118 rot 2
-inst lq/pl module origin 326,-138 rot 2 box -1,-1,1,1
-inst lq/pl/m literal origin 326,-138 rot 2
-inst lq/r1 module origin 318,-92 rot 0 box -2,-2,2,2
-inst lq/r1/m literal origin 318,-92 rot 0
-inst lq/r2 module origin 308,-92 rot 0 box -2,-2,2,2
-inst lq/r2/m literal origin 308,-92 rot 0
-inst lq/r3 module origin 298,-92 rot 0 box -2,-2,2,2
-inst lq/r3/m literal origin 298,-92 rot 0
-inst lq/r4 module origin 288,-92 rot 0 box -2,-2,2,2
-inst lq/r4/m literal origin 288,-92 rot 0
-inst lq/r5 module origin 278,-92 rot 0 box -2,-2,2,2
-inst lq/r5/m literal origin 278,-92 rot 0
-inst lq/r6 module origin 268,-92 rot 0 box -2,-2,2,2
-inst lq/r6/m literal origin 268,-92 rot 0
+inst lq module origin 332,-88 rot 2 box 0,0,76,62
+inst lq/b1 module origin 326,-93 rot 2 box -1,-1,1,0
+inst lq/b1/m literal origin 326,-93 rot 2
+inst lq/b2 module origin 326,-98 rot 2 box -1,-1,1,0
+inst lq/b2/m literal origin 326,-98 rot 2
+inst lq/hc1 module origin 316,-132 rot 2 box -1,-1,1,1
+inst lq/hc1/m literal origin 316,-132 rot 2
+inst lq/hc2 module origin 308,-132 rot 2 box -1,-1,1,1
+inst lq/hc2/m literal origin 308,-132 rot 2
+inst lq/hc3 module origin 300,-132 rot 2 box -1,-1,1,1
+inst lq/hc3/m literal origin 300,-132 rot 2
+inst lq/hc4 module origin 292,-132 rot 2 box -1,-1,1,1
+inst lq/hc4/m literal origin 292,-132 rot 2
+inst lq/hc5 module origin 284,-132 rot 2 box -1,-1,1,1
+inst lq/hc5/m literal origin 284,-132 rot 2
+inst lq/heavy module origin 296,-114 rot 2 box -1,-1,1,1
+inst lq/heavy/m literal origin 296,-114 rot 2
+inst lq/light module origin 276,-122 rot 2 box -1,-1,1,1
+inst lq/light/m literal origin 276,-122 rot 2
+inst lq/pl module origin 324,-142 rot 2 box -1,-1,1,1
+inst lq/pl/m literal origin 324,-142 rot 2
+inst lq/r1 module origin 316,-96 rot 0 box -2,-2,2,2
+inst lq/r1/m literal origin 316,-96 rot 0
+inst lq/r2 module origin 306,-96 rot 0 box -2,-2,2,2
+inst lq/r2/m literal origin 306,-96 rot 0
+inst lq/r3 module origin 296,-96 rot 0 box -2,-2,2,2
+inst lq/r3/m literal origin 296,-96 rot 0
+inst lq/r4 module origin 286,-96 rot 0 box -2,-2,2,2
+inst lq/r4/m literal origin 286,-96 rot 0
+inst lq/r5 module origin 276,-96 rot 0 box -2,-2,2,2
+inst lq/r5/m literal origin 276,-96 rot 0
+inst lq/r6 module origin 266,-96 rot 0 box -2,-2,2,2
+inst lq/r6/m literal origin 266,-96 rot 0
 inst ports literal origin 0,0 rot 0
 inst rf1 module origin 250,-124 rot 2 box 0,0,51,6
 inst rf1/row stack origin 248,-124 rot 2
@@ -120,6 +120,7 @@ net lq/plastic
 net lq/starts
 net lq/steam
 net lq/water
+net p
 net rf1/l
 net rf1/o
 net rf1/row/0/f
