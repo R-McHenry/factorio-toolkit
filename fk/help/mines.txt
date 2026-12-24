@@ -24,5 +24,6 @@ How
 What mines do not do alone
 - From evolution 0.7, waves a few seconds apart outrun the robots. Flamethrower turrets every 8
   tiles and a few guns behind the mines hold those; they need crude oil piped along the front.
-  Next to nothing a wave, 39 raw a tile to build. Robots burn in their fire: let them wait 15 seconds after the last biter.
+  Next to nothing a wave, 39 raw a tile to build. Robots burn in their fire: let them wait 15
+  seconds after the last biter.
 - A field that no robots reach is gone after a few waves.
