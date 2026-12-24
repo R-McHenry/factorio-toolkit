@@ -704,7 +704,7 @@ def pull_apart(text):
     return [l for l in lines if l.startswith("import ")], "\n".join(itertools.dropwhile(lambda l: l.startswith(("#", "import ")) or not l, lines))
 
 
-def source(s, goals, title, plan, keep_off=()):
+def source(s, goals, title):
     """The factory as a design: its modules, the ports on its edges, where each module stands, and a net for each road."""
     imports, mods = set(), {}
     for p in s.placed.values():
@@ -755,7 +755,7 @@ def cells_of(text):
 
 
 def compile_design(text, o, size, keep_off=(), *, seconds=300):
-    """The design compiled with what the research offers, and powered -> (the verdict, what is wrong, the layout)."""
+    """The design compiled with what the research offers, and powered -> (what is wrong, the layout)."""
     t0 = time.time()
     w, h = size
     off = frozenset(keep_off) | {(x, y) for x in range(-8, w + 8) for y in range(-8, h + 8) if not (0 <= x < w and 0 <= y < h)}
@@ -773,7 +773,7 @@ def compile_design(text, o, size, keep_off=(), *, seconds=300):
     standing = [k for k, q in r.layout.entities.items() if "electric-pole" in q.name]
     c = place_poles(r.layout, pole=list(o.poles), standing=standing, keep_off=off)
     bad += [f"power: {x.msg}" for x in c.findings if x.code != "no-source" and not x.warning]
-    return j.verdict, bad, merge(r.layout, c.layout)
+    return bad, merge(r.layout, c.layout)
 
 
 # -- the whole ---------------------------------------------------------------------------------------
@@ -863,6 +863,9 @@ def arrange(goals, raw, area=None, *, research=None, belt=None, inserter=None, a
         if i not in fluids and v > n * cap * 1.0001:
             raise CannotArrange(f"{a_minute(v)} {i} a minute are needed and {plural(n, o.belt)} of it "
                                 f"{'brings' if n == 1 else 'bring'} {a_minute(n * cap)}: bring {math.ceil(v / cap)}, or ask for less")
+    for i in raw:
+        if i not in takes:
+            show(f"{i}: nothing here takes it")
     for i, v in lean.items():
         show(f"{i}: {a_minute(v)}/min, from what {' and '.join(m.recipe for m in makings.values() if i in m.makes)} leaves")
     W, H = area or (0, 0)
@@ -891,11 +894,13 @@ def arrange(goals, raw, area=None, *, research=None, belt=None, inserter=None, a
             continue
         left = {r.item: sum(s.placed[m].use * s.placed[m].part.full[n] for m, n in r.src) - r.flow for r in s.roads if r.waste}
         title = headline(goals, takes, left, s, o)
-        text = source(s, rows, title, makings)
+        text = source(s, rows, title)
         t1 = time.time()
-        verdict, bad, layout = compile_design(text, o, (W, H), keep_off, seconds=max(30, seconds - (time.time() - t0)))
+        bad, layout = compile_design(text, o, (W, H), keep_off, seconds=max(30, seconds - (time.time() - t0)))
         show(f"try {t + 1}: {W}x{H}, {plural(len(s.placed), 'module')}, {plural(len(s.roads), 'road')}, looked at {s.looked} places; "
              + ("complete" if not bad else f"{plural(len(bad), 'problem')}, first: {bad[0][:160]}") + f" ({time.time() - t1:.1f} s)")
+        if bad:
+            text = "\n".join(l for b in [f"NOT complete, {plural(len(bad), 'problem')}:", *bad[:12]] for l in wrap("# " + b)) + "\n" + text
         got = Arranged(text, not bad, bad, (W, H), layout, makings, s.placed, s.roads, takes, left, o, t + 1, tuple(title))
         if best is None or len(bad) < len(best.short):
             best = got
@@ -934,12 +939,15 @@ def main(argv=None):
         goals = dict(g.split("=", 1) if "=" in g else (g, "15/min") for g in q.goal)
         raw = {}
         for r in q.raw:
-            i, _, rows = r.partition("@")
-            i, _, n = i.partition("=")
-            raw[i] = [int(v) for v in rows.split(",")] if rows else int(n or 1)
-        area = tuple(int(v) for v in q.area.lower().split("x")) if q.area else None
+            m = re.fullmatch(r"([\w-]+)(?:=([1-9]\d*)|@(\d+(?:,\d+)*))?", r)
+            if not m:
+                raise CannotArrange(f"--raw {r}: write ITEM, ITEM=2 for two belts of it, or ITEM@10,11 for the rows it comes in at")
+            raw[m[1]] = [int(v) for v in m[3].split(",")] if m[3] else int(m[2] or 1)
+        if q.area and not re.fullmatch(r"\d+x\d+", q.area):
+            raise CannotArrange(f"--area {q.area}: write COLUMNSxROWS, as 90x50")
+        area = tuple(int(v) for v in q.area.split("x")) if q.area else None
         m = arrange(goals, raw, area, research=q.research, belt=q.belt, inserter=q.inserter, avoid=q.avoid, tries=q.tries, show=lambda s: print(s, flush=True))
-    except (Misuse, ValueError) as e:
+    except Misuse as e:
         print(e)
         return 1
     m.write(q.out)

@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from fk import force
 from fk.api import Misuse, elaborate
@@ -80,6 +81,12 @@ class Factory(unittest.TestCase):
             d = elaborate(m.write(os.path.join(tmp, "f.fk")))
         self.assertEqual({p for p in d.ports if p.startswith(".") and p != ".power"},
                          {".automation_science_pack", ".transport_belt", ".iron_plate_in", ".copper_plate_in"})
+
+    def test_one_that_is_not_complete_says_what_is_short(self):
+        with mock.patch.object(R, "compile_design", lambda *a, **kw: (["short x net x asked 2/s, the route can carry 1/s there"], None)):
+            m = R.arrange({"iron-gear-wheel": "60/min"}, {"iron-plate": 1}, (30, 20), kinds=kinds(), tries=2)
+        self.assertFalse(m.complete)
+        self.assertTrue(m.text.startswith("# NOT complete, 1 problem:\n# short x net x asked 2/s"), m.text[:200])
 
     def test_what_cannot_be_done_is_said(self):
         two = {"iron-plate": 1, "copper-plate": 1}
