@@ -119,7 +119,7 @@ class World:
         F = np.array(F); ef = np.array([[E[m].get(q, 0) for q in ('speed', 'consumption', 'productivity', 'quality')] for m in M]) if M else np.zeros((0, 4)); fe = F @ ef; B = [(0, 0., np.zeros(len(M)), np.zeros(4), 0.)]; P = self.beacon['profile']; eff = self.beacon['distribution_effectivity']
         if beacons and self.beacons and slots:
             l = self.lay.get(f'{w}x{w}') or self.lay['3x3']; prof = lambda n: P[min(int(n), len(P)) - 1] + (n - int(n)) * (P[min(int(n) + 1, len(P)) - 1] - P[min(int(n), len(P)) - 1])
-            for seen, share in ((1, 1 / l['star']), (l['row'] / 2, w / 6), (l['row'], w / 3), (l['alone'], l['alone'])):
+            for seen, share in ((1, 1 / l['star']), (l['row'] / 2, w / 6), (l['row'], w / 3), (l['alone'], l['alone']))[1 if getattr(self, 'nostar', False) else 0:]:
                 for m in M:
                     if self.D['module'][m]['category'] in ('speed', 'efficiency'): c = np.zeros(len(M)); c[M.index(m)] = 2 * share; v = 2 * seen * prof(seen) * eff * np.array([E[m].get(q, 0) for q in ('speed', 'consumption', 'productivity', 'quality')]); B.append((seen, share, c, v, share * 480e3))
         return self.cross(F, fe, B)

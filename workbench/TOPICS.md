@@ -89,9 +89,20 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
   each kind instead of one best plan.
 - **Measured (`ways/`):** beacons, modules, machines and quality. The formula fits 300 random set-ups in the game. For the EM plant a rare one beats a legendary one on
   solar power for good, and on coal until legendary has run about a day (an hour, late in the game); assemblers and foundries are worth
-  taking to legendary. Millions of combinations a recipe come down to a few hundred or thousand worth offering to the planner. Not joined to the time plan yet.
+  taking to legendary. Millions of combinations a recipe come down to a few hundred or thousand worth offering to the planner. Joined to the time plan in `plan2/`, below.
 - **The link to space:** the program puts a price on every item at every moment; the module search could use those prices, and hand
   back real modules with their real size as new ways.
+
+## Built: the time plan with modules, beacons, better machines and quality (`plan2/`, pictures `worth.png`, `story.png`)
+
+- **One rocket** (half a second a thing placed): 89.9 minutes with modules, 92.6 without. Beacons and assembler 3 add nothing. At one a tick, 42.9 and 43.4.
+- **200,000 processing units:** 400 minutes with none of them, 382 with modules, 337 with beacons, 313 with assembler 3, 290 with quality up to rare.
+  EM plants from a guessed Fulgora trip, without quality: 247, or 260 with the trip twice as long and the metal four times dearer.
+- **The order of technologies matters most:** 106 minutes in the first order, 90 in the best, with the same choices. A choice can only be priced once the order is good.
+- **The random search over kinds of plans did not beat plain improvement;** it was hardly tested (three seeds, 270 seconds each).
+- All times are plans that hold, not bounds. Every quoted plan was solved and checked again.
+- **Left:** quality together with EM plants (the solver gives up), the order of technologies for the large goal, whole machines, ore that runs out,
+  the one-beacon-for-twelve layout tried on ore. The time one base takes to build another, from Keystone's trials, is a real number to check it against.
 
 ## For Rory
 

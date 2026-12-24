@@ -116,7 +116,9 @@ class Plan:
         """Free lengths: small moves, each checked with the lengths held. Returns the shortest lengths that hold, or None."""
         t0 = time.time(); self.solve(T, dt); self.price(margin); self.solve(T, dt); good = np.array(dt) if self.ok() else None; tot = sum(dt) / 60 if good is not None else 1e9; dt = np.array(dt, float); N = self.N.copy(); log(f'  start {sum(dt) / 60:.1f} min, goal {self.done:.4f}, late {sum(self.late.values()):.4f} ({time.time() - t0:.0f} s)')
         while time.time() - t0 < secs and trust > stop:
-            self.solve(T, dt, N, trust); c = self.price(margin); self.solve(T, self.dt.copy(), self.N.copy(), .04); say = sum(self.dt) / 60; new = self.dt * 1.0005; self.solve(T, new); k = 0
+            try: self.solve(T, dt, N, trust); c = self.price(margin); self.solve(T, self.dt.copy(), self.N.copy(), .04)
+            except RuntimeError as x: log(f'  the solver gave up ({x}); a smaller move'); trust *= .5; continue
+            say = sum(self.dt) / 60; new = self.dt * 1.0005; self.solve(T, new); k = 0
             while not self.ok() and k < 6: k += 1; new = new * (1.002, 1.004, 1.008, 1.015, 1.03, 1.05)[k - 1]; self.solve(T, new)
             yes = self.ok() and sum(new) / 60 < tot - .02; log(f'  {time.time() - t0:4.0f} s: hoped {say:.2f}, holds at {sum(new) / 60:.2f} ({self.done:.4f}, late {sum(self.late.values()):.4f}), trust {trust:.2f}, {c[0]} new ways {"" if yes else "no"}')
             if yes or good is None: 

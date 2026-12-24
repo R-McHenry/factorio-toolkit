@@ -1,5 +1,0 @@
-plain: start 95.10 min, kind (2, 3)
-     67 s, 16 tried: 95.08 min, kind (2, 3), 32 steps, extra ['efficiency-m', 'electric-mining-drill', 'fast-inserter', 'rs-1', 'rs-2']
-plain: best 95.08 after 28 tried, 16 cut short, 1 better, 0 failed solves, kinds (2, 3): 95.1
--drill', 'fast-inserter', 'rs-1', 'rs-2']
-plain: best 95.05 after 26 tried, 13 cut short, 2 better, 0 failed solves, kinds (2, 3): 95.1

@@ -1,7 +1,0 @@
-plain: start 97.86 min, kind (2, 0)
-     34 s, 12 tried: 97.70 min, kind (2, 0), 32 steps, extra ['electric-mining-drill', 'fast-inserter', 'mp-1', 'rs-1', 'rs-2']
-     44 s, 13 tried: 96.52 min, kind (2, 0), 32 steps, extra ['electric-mining-drill', 'fast-inserter', 'mp-1', 'rs-1', 'rs-2', 'uranium-mining', 'uranium-processing']
-     72 s, 20 tried: 96.46 min, kind (2, 0), 33 steps, extra ['electric-mining-drill', 'fast-inserter', 'mp-1', 'rs-1', 'rs-2', 'uranium-mining', 'uranium-processing']
-     84 s, 21 tried: 96.43 min, kind (2, 0), 34 steps, extra ['electric-mining-drill', 'fast-inserter', 'mp-1', 'rs-1', 'rs-2', 'uranium-mining', 'uranium-processing']
-    105 s, 27 tried: 95.79 min, kind (3, 0), 34 steps, extra ['electric-mining-drill', 'fast-inserter', 'mp-1', 'rs-1', 'rs-2', 'uranium-mining', 'uranium-processing']
-plain: best 95.79 after 27 tried, 13 cut short, 5 better, 0 failed solves, kinds (2, 0): 96.4, (3, 0): 95.8

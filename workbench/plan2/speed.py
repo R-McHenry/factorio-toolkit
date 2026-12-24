@@ -1,6 +1,0 @@
-from search import *
-w = World({'rocket-part': 100}); g = json.load(open('r_mb3.json')); P = Plan(w, g['n'], .5); P.keep = [set(map(tuple, k)) for k in g['keep']]; P.solve(g['T'], g['dt']); N = P.N.copy(); print('fixed', P.last, P.obj); A, lo, hi, cl, cu, c = P.build(g['T'], g['dt'], N, .2); print(A.shape, A.nnz)
-def go(**o):
-    h = highspy.Highs(); [h.setOptionValue(a, b) for a, b in dict(output_flag=False, threads=1, solver='ipm', run_crossover='off', **{}).items()]; [print('bad option', a) for a, b in o.items() if h.setOptionValue(a, b) != highspy.HighsStatus.kOk]; q = highspy.HighsLp(); q.num_row_, q.num_col_ = A.shape; q.col_cost_ = c; q.col_lower_, q.col_upper_, q.row_lower_, q.row_upper_ = cl, cu, lo, hi; q.a_matrix_.format_ = highspy.MatrixFormat.kColwise; q.a_matrix_.start_, q.a_matrix_.index_, q.a_matrix_.value_ = A.indptr, A.indices, A.data
-    h.passModel(q); t = time.time(); h.run(); i = h.getInfo(); print(o, h.modelStatusToString(h.getModelStatus()), round(time.time() - t, 2), 's', round(i.objective_function_value, 4), i.ipm_iteration_count)
-go(); go(ipm_optimality_tolerance=1e-5); go(ipm_optimality_tolerance=1e-4); go(solver='hipo'); go(solver='simplex', time_limit=20.); go(solver='pdlp', time_limit=15.); go(presolve='off'); go(ipm_optimality_tolerance=1e-5, primal_feasibility_tolerance=1e-6, dual_feasibility_tolerance=1e-5)

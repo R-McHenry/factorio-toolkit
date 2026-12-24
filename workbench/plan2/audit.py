@@ -4,7 +4,7 @@ import collections, json, sys
 from lp import *
 def load(f, solve=True, **kw):
     g = json.load(open(f)); m = g['mode']
-    if 'level' in g: from qworld import QWorld; w = QWorld(g['goal'], level=g['level'], fulgora=bool(g['fulgora']), wait=g['wait'], modules='m' in m, beacons='b' in m, am3='3' in m, ban=('centrifuge', 'nuclear-reactor'))
+    if 'level' in g: from qworld import QWorld; w = QWorld(g['goal'], level=g['level'], fulgora=bool(g['fulgora']), wait=g['wait'], plate=g.get('plate', .05), modules='m' in m, beacons='b' in m, am3='3' in m, ban=('centrifuge', 'nuclear-reactor'))
     else: w = World(g.get('goal') or {'rocket-part': 100}, game=g.get('game', 'base'), modules='m' in m, beacons='b' in m, am3='3' in m, **kw)
     P = Plan(w, g['n'], g['act'], carry=g.get('carry', False)); P.dist = np.array(g.get('dist', np.zeros(g['n'])))
     P.keep = [set(map(tuple, k)) for k in g['keep']]
@@ -69,7 +69,12 @@ def audit(w, P, T, eps=1e-6):
         for name, x in zip(P.pn, P.Pv[t]):
             if x < 1e-9: continue
             if name[0] == 'h':
-                r = D['recipe'][name[1]]; craft += x
+                craft += x
+                if name[1] == 'trade':                                      # the stand-in's counter: costs nothing, only after the trip
+                    d['trade'] += x; gross['trade'] += x
+                    if 'fulgora back' not in known: bad['trade too early'] = 1
+                    continue
+                r = D['recipe'][name[1]]
                 if r.get('enabled') is False and not opened[name[1]] & known: bad['locked hand recipe ' + name[1]] = 1
                 for i in r['ingredients']: d[i['name']] -= i['amount'] * x / r.get('energy_required', .5)
                 for i in r['results']: d[i['name']] += i['amount'] * x / r.get('energy_required', .5); gross[i['name']] += i['amount'] * x / r.get('energy_required', .5)

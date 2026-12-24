@@ -27,10 +27,11 @@ class QWorld(World):
             new('buy holmium', {'rocket-part': self.plate}, {'holmium-plate': 1}, .1, ('trade',), F); new('recycler', q('recycler'), {'recycler': 1}, 3, ('crafting',), F); new('electromagnetic-plant', q('electromagnetic-plant'), {'electromagnetic-plant': 1}, 10, ('electromagnetics', 'advanced-crafting'), F)
             K['trade'] = dict(speed=1, W=0, burn=0, cats={'trade'}, slots=0, allow=set(), base=0., w=3, put={}); R['trade'] = dict(i={}, o={'trade': 1}, o0={}, sec=1, cats={'trade'}, tech=F, prod=False, hand=True)
             for n in ('recycler', 'electromagnetic-plant'):
-                m = D['furnace' if n == 'recycler' else 'assembling-machine'][n]; K[n] = dict(speed=m['crafting_speed'], W=watts(m['energy_usage']) * 31 / 30, burn=0, cats=set(m['crafting_categories']), slots=m['module_slots'], allow=set(m['allowed_effects']), base=((m.get('effect_receiver') or {}).get('base_effect') or {}).get('productivity', 0.), w=SIZE[n], put={'inserter': 2, 'transport-belt': 4, 'medium-electric-pole': .5})
+                m = D['furnace' if n == 'recycler' else 'assembling-machine'][n]; K[n] = dict(speed=m['crafting_speed'], W=watts(m['energy_usage']) * 31 / 30, burn=0, cats=set(m['crafting_categories']), slots=m['module_slots'], allow=set(m['allowed_effects']), base=((m.get('effect_receiver') or {}).get('base_effect') or {}).get('productivity', 0.), w=SIZE[n], put={'inserter': 2, 'transport-belt': 4, 'small-electric-pole': .5})
         self.modules = [m for m in self.modules if m in K]
         if self.level:                                                        # better modules and machines are kinds of their own
-            up = ['quality-module']; mods = list(self.modules); self.mq = {m: (m, 0) for m in mods}; good = [k for k in K if K[k]['slots'] and k != 'rocket-silo']; G = set(mods) | set(good) | set(self.goal)
+            up = ['quality-module']; mods = list(self.modules); self.mq = {m: (m, 0) for m in mods}; good = [k for k in K if K[k]['slots'] and k not in ('rocket-silo', 'electric-mining-drill', 'pumpjack')]         # a better drill is no faster (measured)
+            G = set(mods) | set(good) | set(self.goal)
             grown = set(); st = list(G)
             while st:
                 x = st.pop(); x = x.split('|')[0]

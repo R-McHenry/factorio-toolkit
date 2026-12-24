@@ -17,5 +17,6 @@ those of the machine they were written on.
 | `overhaul/` | the factory search in Bob's and Angel's mods, from raw ore; its toolkit data is on `claude/overhaul` | red and green work in the game |
 | `ways/` | machines, modules, beacons and quality in Space Age: rules measured, choices priced | done, not joined to the time plan |
 | `timeplan/` | a factory that builds itself, planned over time as a linear program | first results |
+| `plan2/` | the time plan with modules, beacons, better machines and quality | built; quality with EM plants not solved |
 | `kiss/` | small designs that ask what the router does with butted ports | done |
 | `mating.png`, `loops.png` | pictures of `examples/mating`, drawn by `draw_ex.py` and `draw_loop.py` | |
