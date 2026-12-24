@@ -1,0 +1,277 @@
+T advanced-asteroid-processing | 2000 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 space:1 agricultural:1 | agricultural-science-pack production-science-pack utility-science-pack
+T advanced-circuit | 200 | 15 | automation:1 logistic:1 | plastics
+T advanced-combinators | 50 | 30 | automation:1 logistic:1 chemical:1 | circuit-network chemical-science-pack
+T advanced-material-processing | 75 | 30 | automation:1 logistic:1 | steel-processing logistic-science-pack
+T advanced-material-processing-2 | 250 | 30 | automation:1 logistic:1 chemical:1 | advanced-material-processing chemical-science-pack
+T advanced-oil-processing | 75 | 30 | automation:1 logistic:1 chemical:1 | chemical-science-pack
+T agricultural-science-pack | 1 | 0 |  | bioflux-processing bacteria-cultivation artificial-soil
+T agriculture | 1 | 0 |  | planet-discovery-gleba
+T artificial-soil | 1 | 0 |  | yumako jellynut
+T artillery | 1500 | 30 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 metallurgic:1 | military-4 metallurgic-science-pack radar
+T artillery-shell-damage-1 | 1000 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 metallurgic:1 | artillery
+T artillery-shell-range-1 | 1000 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 metallurgic:1 | artillery
+T artillery-shell-speed-1 | 1000 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 metallurgic:1 | artillery
+T asteroid-productivity | 1500 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 space:1 agricultural:1 | advanced-asteroid-processing
+T asteroid-reprocessing | 500 | 60 | automation:1 logistic:1 chemical:1 space:1 metallurgic:1 | metallurgic-science-pack
+T atomic-bomb | 5000 | 45 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 | military-4 kovarex-enrichment-process rocketry
+T automated-rail-transportation | 200 | 30 | automation:1 logistic:1 | railway
+T automation | 10 | 10 | automation:1 | automation-science-pack
+T automation-2 | 40 | 15 | automation:1 logistic:1 | automation steel-processing logistic-science-pack
+T automation-3 | 500 | 60 | automation:1 logistic:1 chemical:1 production:1 | speed-module production-science-pack electric-engine
+T automation-science-pack | 1 | 0 |  | steam-power electronics
+T automobilism | 100 | 30 | automation:1 logistic:1 | logistics-2 engine
+T bacteria-cultivation | 1 | 0 |  | bioflux
+T battery | 150 | 30 | automation:1 logistic:1 | sulfur-processing
+T battery-equipment | 50 | 15 | automation:1 logistic:1 | battery solar-panel-equipment
+T battery-mk2-equipment | 100 | 30 | automation:1 logistic:1 chemical:1 utility:1 | battery-equipment power-armor utility-science-pack
+T battery-mk3-equipment | 500 | 60 | automation:1 logistic:1 chemical:1 utility:1 space:1 electromagnetic:1 | battery-mk2-equipment electromagnetic-science-pack
+T belt-immunity-equipment | 50 | 15 | automation:1 logistic:1 | solar-panel-equipment
+T big-mining-drill | 1 | 0 |  | foundry electric-mining-drill
+T biochamber | 1 | 0 |  | yumako jellynut
+T bioflux | 1 | 0 |  | biochamber
+T bioflux-processing | 1 | 0 |  | bioflux
+T biolab | 1000 | 60 | automation:1 logistic:1 military:1 chemical:1 production:1 utility:1 space:1 agricultural:1 | biter-egg-handling production-science-pack utility-science-pack uranium-processing
+T biter-egg-handling | 1 | 0 |  | captivity
+T braking-force-1 | 100 | 30 | automation:1 logistic:1 chemical:1 | railway chemical-science-pack
+T braking-force-2 | 200 | 30 | automation:1 logistic:1 chemical:1 | braking-force-1
+T braking-force-3 | 250 | 30 | automation:1 logistic:1 chemical:1 production:1 | braking-force-2 production-science-pack
+T braking-force-4 | 350 | 30 | automation:1 logistic:1 chemical:1 production:1 | braking-force-3
+T braking-force-5 | 450 | 35 | automation:1 logistic:1 chemical:1 production:1 | braking-force-4
+T braking-force-6 | 550 | 45 | automation:1 logistic:1 chemical:1 production:1 utility:1 | braking-force-5 utility-science-pack
+T braking-force-7 | 650 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 | braking-force-6
+T bulk-inserter | 150 | 30 | automation:1 logistic:1 | fast-inserter logistics-2 advanced-circuit
+T calcite-processing | 1 | 0 |  | planet-discovery-vulcanus
+T captive-biter-spawner | 3000 | 60 | automation:1 logistic:1 military:1 chemical:1 production:1 utility:1 space:1 metallurgic:1 agricultural:1 electromagnetic:1 cryogenic:1 | cryogenic-science-pack biter-egg-handling kovarex-enrichment-process
+T captivity | 1000 | 60 | automation:1 logistic:1 military:1 chemical:1 space:1 agricultural:1 | agricultural-science-pack military-3 rocketry
+T carbon-fiber | 500 | 60 | automation:1 logistic:1 chemical:1 space:1 agricultural:1 | agricultural-science-pack
+T chemical-science-pack | 75 | 10 | automation:1 logistic:1 | advanced-circuit sulfur-processing
+T circuit-network | 100 | 15 | automation:1 logistic:1 | logistic-science-pack
+T cliff-explosives | 500 | 30 | automation:1 logistic:1 chemical:1 space:1 metallurgic:1 | explosives military-science-pack metallurgic-science-pack
+T coal-liquefaction | 500 | 30 | automation:1 logistic:1 chemical:1 space:1 metallurgic:1 | metallurgic-science-pack
+T concrete | 250 | 30 | automation:1 logistic:1 | advanced-material-processing automation-2
+T construction-robotics | 100 | 30 | automation:1 logistic:1 chemical:1 | robotics
+T cryogenic-plant | 1 | 0 |  | lithium-processing
+T cryogenic-science-pack | 1 | 0 |  | cryogenic-plant
+T defender | 100 | 30 | automation:1 logistic:1 military:1 | military-science-pack
+T destroyer | 300 | 30 | automation:1 logistic:1 military:1 chemical:1 utility:1 | military-4 distractor speed-module
+T discharge-defense-equipment | 100 | 30 | automation:1 logistic:1 military:1 chemical:1 | laser-turret military-3 power-armor solar-panel-equipment
+T distractor | 200 | 30 | automation:1 logistic:1 military:1 chemical:1 | defender military-3 laser
+T effect-transmission | 75 | 30 | automation:1 logistic:1 chemical:1 production:1 | processing-unit production-science-pack
+T efficiency-module | 50 | 30 | automation:1 logistic:1 | modules
+T efficiency-module-2 | 200 | 30 | automation:1 logistic:1 chemical:1 space:1 | efficiency-module space-science-pack
+T efficiency-module-3 | 300 | 60 | automation:1 logistic:1 chemical:1 space:1 agricultural:1 | efficiency-module-2 agricultural-science-pack
+T electric-energy-accumulators | 150 | 30 | automation:1 logistic:1 | electric-energy-distribution-1 battery
+T electric-energy-distribution-1 | 120 | 30 | automation:1 logistic:1 | steel-processing logistic-science-pack
+T electric-energy-distribution-2 | 100 | 45 | automation:1 logistic:1 chemical:1 | electric-energy-distribution-1 chemical-science-pack
+T electric-engine | 50 | 30 | automation:1 logistic:1 chemical:1 | lubricant
+T electric-mining-drill | 25 | 10 | automation:1 | automation-science-pack
+T electric-weapons-damage-1 | 250 | 30 | automation:1 logistic:1 military:1 chemical:1 utility:1 | destroyer
+T electric-weapons-damage-2 | 500 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 | electric-weapons-damage-1 space-science-pack
+T electric-weapons-damage-3 | 1000 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 electromagnetic:1 | electric-weapons-damage-2 tesla-weapons
+T electric-weapons-damage-4 | 2000 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 electromagnetic:1 | electric-weapons-damage-3
+T electromagnetic-plant | 1 | 0 |  | holmium-processing
+T electromagnetic-science-pack | 1 | 0 |  | electromagnetic-plant
+T electronics | 1 | 0 |  | 
+T elevated-rail | 100 | 30 | automation:1 logistic:1 chemical:1 production:1 | concrete production-science-pack
+T energy-shield-equipment | 150 | 15 | automation:1 logistic:1 military:1 | solar-panel-equipment military-science-pack
+T energy-shield-mk2-equipment | 750 | 30 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 electromagnetic:1 | energy-shield-equipment military-4 electromagnetic-science-pack power-armor
+T engine | 100 | 15 | automation:1 logistic:1 | steel-processing logistic-science-pack
+T epic-quality | 5000 | 60 | automation:1 logistic:1 chemical:1 utility:1 space:1 agricultural:1 | agricultural-science-pack utility-science-pack quality-module
+T exoskeleton-equipment | 50 | 30 | automation:1 logistic:1 chemical:1 | processing-unit electric-engine solar-panel-equipment
+T explosive-rocketry | 100 | 30 | automation:1 logistic:1 military:1 chemical:1 | rocketry military-3
+T explosives | 100 | 15 | automation:1 logistic:1 | sulfur-processing
+T fast-inserter | 30 | 15 | automation:1 | automation-science-pack
+T fish-breeding | 500 | 60 | automation:1 logistic:1 chemical:1 space:1 agricultural:1 | tree-seeding
+T fission-reactor-equipment | 200 | 30 | automation:1 logistic:1 military:1 chemical:1 utility:1 | utility-science-pack power-armor military-science-pack nuclear-power
+T flamethrower | 50 | 30 | automation:1 logistic:1 military:1 | flammables military-science-pack
+T flammables | 50 | 30 | automation:1 logistic:1 | oil-processing
+T fluid-handling | 50 | 15 | automation:1 logistic:1 | automation-2 engine
+T fluid-wagon | 200 | 30 | automation:1 logistic:1 | railway fluid-handling
+T follower-robot-count-1 | 100 | 30 | automation:1 logistic:1 military:1 | defender
+T follower-robot-count-2 | 200 | 30 | automation:1 logistic:1 military:1 | follower-robot-count-1
+T follower-robot-count-3 | 300 | 30 | automation:1 logistic:1 military:1 chemical:1 | follower-robot-count-2 chemical-science-pack
+T follower-robot-count-4 | 400 | 30 | automation:1 logistic:1 military:1 chemical:1 utility:1 | follower-robot-count-3 destroyer
+T follower-robot-count-5 | 1000 | 30 | automation:1 logistic:1 military:1 chemical:1 production:1 utility:1 space:1 | follower-robot-count-4 space-science-pack production-science-pack
+T foundation | 2000 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 space:1 metallurgic:1 agricultural:1 electromagnetic:1 cryogenic:1 | cryogenic-science-pack
+T foundry | 1 | 0 |  | calcite-processing tungsten-carbide
+T fusion-reactor | 2000 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 space:1 metallurgic:1 agricultural:1 electromagnetic:1 cryogenic:1 | quantum-processor
+T fusion-reactor-equipment | 1000 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 space:1 metallurgic:1 agricultural:1 electromagnetic:1 cryogenic:1 | fusion-reactor fission-reactor-equipment
+T gate | 100 | 30 | automation:1 logistic:1 | stone-wall military-2
+T gun-turret | 10 | 10 | automation:1 | automation-science-pack
+T health | 100 | 60 | automation:1 logistic:1 chemical:1 utility:1 space:1 agricultural:1 | agricultural-science-pack utility-science-pack
+T heating-tower | 1 | 0 |  | planet-discovery-gleba
+T heavy-armor | 30 | 30 | automation:1 | military steel-processing
+T holmium-processing | 1 | 0 |  | recycling
+T inserter-capacity-bonus-1 | 200 | 30 | automation:1 logistic:1 | bulk-inserter
+T inserter-capacity-bonus-2 | 250 | 30 | automation:1 logistic:1 | inserter-capacity-bonus-1
+T inserter-capacity-bonus-3 | 250 | 30 | automation:1 logistic:1 chemical:1 | inserter-capacity-bonus-2 chemical-science-pack
+T inserter-capacity-bonus-4 | 250 | 30 | automation:1 logistic:1 chemical:1 production:1 | inserter-capacity-bonus-3 production-science-pack
+T inserter-capacity-bonus-5 | 300 | 30 | automation:1 logistic:1 chemical:1 production:1 | inserter-capacity-bonus-4
+T inserter-capacity-bonus-6 | 400 | 30 | automation:1 logistic:1 chemical:1 production:1 | inserter-capacity-bonus-5
+T inserter-capacity-bonus-7 | 600 | 30 | automation:1 logistic:1 chemical:1 production:1 utility:1 | inserter-capacity-bonus-6 utility-science-pack
+T jellynut | 1 | 0 |  | agriculture
+T kovarex-enrichment-process | 1000 | 30 | automation:1 logistic:1 chemical:1 space:1 | uranium-processing space-science-pack
+T lamp | 10 | 15 | automation:1 | automation-science-pack
+T land-mine | 100 | 30 | automation:1 logistic:1 military:1 | explosives military-science-pack
+T landfill | 50 | 30 | automation:1 logistic:1 | logistic-science-pack
+T landing-pad-unloading-bay | 750 | 60 | automation:1 logistic:1 chemical:1 space:1 | space-science-pack
+T laser | 100 | 30 | automation:1 logistic:1 chemical:1 | battery chemical-science-pack
+T laser-shooting-speed-1 | 50 | 30 | automation:1 logistic:1 military:1 chemical:1 | laser military-science-pack
+T laser-shooting-speed-2 | 100 | 30 | automation:1 logistic:1 military:1 chemical:1 | laser-shooting-speed-1
+T laser-shooting-speed-3 | 200 | 60 | automation:1 logistic:1 military:1 chemical:1 | laser-shooting-speed-2
+T laser-shooting-speed-4 | 200 | 60 | automation:1 logistic:1 military:1 chemical:1 | laser-shooting-speed-3
+T laser-shooting-speed-5 | 200 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 | laser-shooting-speed-4 utility-science-pack
+T laser-shooting-speed-6 | 350 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 | laser-shooting-speed-5
+T laser-shooting-speed-7 | 450 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 | laser-shooting-speed-6
+T laser-turret | 150 | 30 | automation:1 logistic:1 military:1 chemical:1 | laser military-science-pack
+T laser-weapons-damage-1 | 100 | 30 | automation:1 logistic:1 military:1 chemical:1 | laser military-science-pack
+T laser-weapons-damage-2 | 200 | 30 | automation:1 logistic:1 military:1 chemical:1 | laser-weapons-damage-1
+T laser-weapons-damage-3 | 300 | 60 | automation:1 logistic:1 military:1 chemical:1 | laser-weapons-damage-2
+T laser-weapons-damage-4 | 400 | 60 | automation:1 logistic:1 military:1 chemical:1 | laser-weapons-damage-3
+T laser-weapons-damage-5 | 500 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 | laser-weapons-damage-4 utility-science-pack
+T laser-weapons-damage-6 | 600 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 | laser-weapons-damage-5
+T laser-weapons-damage-7 | 1000 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 | laser-weapons-damage-6 space-science-pack
+T legendary-quality | 5000 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 space:1 metallurgic:1 agricultural:1 electromagnetic:1 cryogenic:1 | cryogenic-science-pack epic-quality
+T lightning-collector | 1000 | 60 | automation:1 logistic:1 chemical:1 space:1 electromagnetic:1 | electromagnetic-science-pack
+T lithium-processing | 1 | 0 |  | planet-discovery-aquilo
+T logistic-robotics | 250 | 30 | automation:1 logistic:1 chemical:1 | robotics
+T logistic-science-pack | 75 | 5 | automation:1 | automation-science-pack
+T logistic-system | 500 | 30 | automation:1 logistic:1 chemical:1 space:1 | space-science-pack
+T logistics | 20 | 15 | automation:1 | automation-science-pack
+T logistics-2 | 200 | 30 | automation:1 logistic:1 | logistics logistic-science-pack
+T logistics-3 | 300 | 15 | automation:1 logistic:1 chemical:1 production:1 | production-science-pack lubricant
+T low-density-structure | 300 | 45 | automation:1 logistic:1 chemical:1 | advanced-material-processing chemical-science-pack
+T low-density-structure-productivity | 1500 | 60 | automation:1 logistic:1 chemical:1 production:1 metallurgic:1 | production-science-pack metallurgic-science-pack
+T lubricant | 50 | 30 | automation:1 logistic:1 chemical:1 | advanced-oil-processing
+T mech-armor | 5000 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 electromagnetic:1 | electromagnetic-science-pack power-armor-mk2
+T metallurgic-science-pack | 1 | 0 |  | tungsten-steel
+T military | 10 | 15 | automation:1 | automation-science-pack
+T military-2 | 20 | 15 | automation:1 logistic:1 | military steel-processing logistic-science-pack
+T military-3 | 100 | 30 | automation:1 logistic:1 military:1 chemical:1 | chemical-science-pack military-science-pack
+T military-4 | 150 | 45 | automation:1 logistic:1 military:1 chemical:1 utility:1 | military-3 utility-science-pack explosives
+T military-science-pack | 30 | 15 | automation:1 logistic:1 | military-2 stone-wall
+T mining-productivity-1 | 250 | 60 | automation:1 logistic:1 | advanced-circuit
+T mining-productivity-2 | 500 | 60 | automation:1 logistic:1 chemical:1 | mining-productivity-1 chemical-science-pack
+T mining-productivity-3 | 1000 | 60 | automation:1 logistic:1 chemical:1 production:1 | mining-productivity-2 production-science-pack
+T modular-armor | 100 | 30 | automation:1 logistic:1 | heavy-armor advanced-circuit
+T modules | 100 | 30 | automation:1 logistic:1 | advanced-circuit
+T night-vision-equipment | 50 | 15 | automation:1 logistic:1 | solar-panel-equipment
+T nuclear-fuel-reprocessing | 50 | 30 | automation:1 logistic:1 chemical:1 production:1 | nuclear-power production-science-pack
+T nuclear-power | 800 | 30 | automation:1 logistic:1 chemical:1 | uranium-processing
+T oil-gathering | 100 | 30 | automation:1 logistic:1 | fluid-handling
+T oil-processing | 1 | 0 |  | oil-gathering
+T overgrowth-soil | 2000 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 space:1 agricultural:1 | biter-egg-handling production-science-pack utility-science-pack
+T personal-laser-defense-equipment | 100 | 30 | automation:1 logistic:1 military:1 chemical:1 | laser-turret military-3 low-density-structure power-armor solar-panel-equipment
+T personal-roboport-equipment | 50 | 30 | automation:1 logistic:1 chemical:1 | construction-robotics solar-panel-equipment
+T personal-roboport-mk2-equipment | 750 | 30 | automation:1 logistic:1 chemical:1 utility:1 space:1 electromagnetic:1 | personal-roboport-equipment electromagnetic-science-pack utility-science-pack
+T physical-projectile-damage-1 | 100 | 30 | automation:1 | military
+T physical-projectile-damage-2 | 200 | 30 | automation:1 logistic:1 | physical-projectile-damage-1 logistic-science-pack
+T physical-projectile-damage-3 | 300 | 60 | automation:1 logistic:1 military:1 | physical-projectile-damage-2 military-science-pack
+T physical-projectile-damage-4 | 400 | 60 | automation:1 logistic:1 military:1 | physical-projectile-damage-3
+T physical-projectile-damage-5 | 500 | 60 | automation:1 logistic:1 military:1 chemical:1 | physical-projectile-damage-4 chemical-science-pack
+T physical-projectile-damage-6 | 600 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 | physical-projectile-damage-5 utility-science-pack
+T physical-projectile-damage-7 | 1000 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 | physical-projectile-damage-6 space-science-pack
+T planet-discovery-aquilo | 3000 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 space:1 metallurgic:1 agricultural:1 electromagnetic:1 | rocket-turret advanced-asteroid-processing heating-tower asteroid-reprocessing electromagnetic-science-pack
+T planet-discovery-fulgora | 1000 | 60 | automation:1 logistic:1 chemical:1 space:1 | space-platform-thruster electric-energy-accumulators
+T planet-discovery-gleba | 1000 | 60 | automation:1 logistic:1 chemical:1 space:1 | space-platform-thruster landfill
+T planet-discovery-vulcanus | 1000 | 60 | automation:1 logistic:1 chemical:1 space:1 | space-platform-thruster
+T plastic-bar-productivity | 1500 | 60 | automation:1 logistic:1 chemical:1 production:1 agricultural:1 | agricultural-science-pack production-science-pack
+T plastics | 200 | 30 | automation:1 logistic:1 | oil-processing
+T power-armor | 200 | 30 | automation:1 logistic:1 chemical:1 | modular-armor electric-engine processing-unit
+T power-armor-mk2 | 400 | 30 | automation:1 logistic:1 military:1 chemical:1 utility:1 | power-armor military-4 speed-module efficiency-module
+T processing-unit | 300 | 30 | automation:1 logistic:1 chemical:1 | chemical-science-pack
+T processing-unit-productivity | 1500 | 60 | automation:1 logistic:1 chemical:1 production:1 electromagnetic:1 | electromagnetic-science-pack production-science-pack
+T production-science-pack | 100 | 30 | automation:1 logistic:1 chemical:1 | productivity-module advanced-material-processing-2 railway
+T productivity-module | 50 | 30 | automation:1 logistic:1 | modules
+T productivity-module-2 | 200 | 30 | automation:1 logistic:1 chemical:1 space:1 | productivity-module space-science-pack
+T productivity-module-3 | 300 | 60 | automation:1 logistic:1 chemical:1 space:1 agricultural:1 | productivity-module-2 biter-egg-handling
+T promethium-science-pack | 1000 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 space:1 metallurgic:1 agricultural:1 electromagnetic:1 cryogenic:1 | biter-egg-handling stellar-discovery-solar-system-edge
+T quality-module | 500 | 30 | automation:1 logistic:1 | modules
+T quality-module-2 | 500 | 30 | automation:1 logistic:1 chemical:1 space:1 | quality-module space-science-pack
+T quality-module-3 | 2000 | 60 | automation:1 logistic:1 chemical:1 space:1 electromagnetic:1 | quality-module-2 electromagnetic-science-pack
+T quantum-processor | 500 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 space:1 metallurgic:1 agricultural:1 electromagnetic:1 cryogenic:1 | cryogenic-science-pack
+T radar | 20 | 10 | automation:1 | automation-science-pack
+T rail-support-foundations | 2000 | 30 | automation:1 logistic:1 chemical:1 production:1 utility:1 space:1 metallurgic:1 electromagnetic:1 | electromagnetic-science-pack utility-science-pack metallurgic-science-pack elevated-rail
+T railgun | 2000 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 metallurgic:1 agricultural:1 electromagnetic:1 cryogenic:1 | quantum-processor
+T railgun-damage-1 | 1000 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 metallurgic:1 agricultural:1 | railgun
+T railgun-shooting-speed-1 | 1000 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 electromagnetic:1 cryogenic:1 | railgun
+T railway | 75 | 30 | automation:1 logistic:1 | logistics-2 engine
+T recycling | 1 | 0 |  | planet-discovery-fulgora
+T refined-flammables-1 | 100 | 30 | automation:1 logistic:1 military:1 | flamethrower
+T refined-flammables-2 | 200 | 30 | automation:1 logistic:1 military:1 | refined-flammables-1
+T refined-flammables-3 | 300 | 60 | automation:1 logistic:1 military:1 chemical:1 | refined-flammables-2 chemical-science-pack
+T refined-flammables-4 | 400 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 | refined-flammables-3 utility-science-pack
+T refined-flammables-5 | 500 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 | refined-flammables-4
+T refined-flammables-6 | 600 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 | refined-flammables-5 space-science-pack
+T refined-flammables-7 | 1000 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 agricultural:1 | refined-flammables-6 agricultural-science-pack
+T repair-pack | 25 | 10 | automation:1 | automation-science-pack
+T research-productivity | 1200 | 120 | automation:1 logistic:1 military:1 chemical:1 production:1 utility:1 space:1 metallurgic:1 agricultural:1 electromagnetic:1 cryogenic:1 promethium:1 | promethium-science-pack
+T research-speed-1 | 100 | 30 | automation:1 logistic:1 | automation-2
+T research-speed-2 | 200 | 30 | automation:1 logistic:1 | research-speed-1
+T research-speed-3 | 250 | 30 | automation:1 logistic:1 chemical:1 | research-speed-2 chemical-science-pack
+T research-speed-4 | 500 | 30 | automation:1 logistic:1 chemical:1 | research-speed-3
+T research-speed-5 | 500 | 30 | automation:1 logistic:1 chemical:1 production:1 | research-speed-4 production-science-pack
+T research-speed-6 | 500 | 30 | automation:1 logistic:1 chemical:1 production:1 utility:1 | research-speed-5 utility-science-pack
+T robotics | 75 | 30 | automation:1 logistic:1 chemical:1 | electric-engine battery
+T rocket-fuel | 300 | 45 | automation:1 logistic:1 chemical:1 | flammables advanced-oil-processing
+T rocket-fuel-productivity | 1500 | 60 | automation:1 logistic:1 chemical:1 production:1 agricultural:1 | agricultural-science-pack production-science-pack
+T rocket-part-productivity | 3000 | 60 | automation:1 logistic:1 chemical:1 production:1 cryogenic:1 | cryogenic-science-pack
+T rocket-silo | 1000 | 60 | automation:1 logistic:1 chemical:1 | concrete rocket-fuel processing-unit logistic-robotics low-density-structure advanced-material-processing-2
+T rocket-turret | 1000 | 30 | automation:1 logistic:1 military:1 chemical:1 space:1 agricultural:1 | rocketry carbon-fiber stronger-explosives-2
+T rocketry | 120 | 15 | automation:1 logistic:1 military:1 | explosives flammables military-science-pack
+T scrap-recycling-productivity | 750 | 60 | automation:1 logistic:1 chemical:1 production:1 electromagnetic:1 | electromagnetic-science-pack production-science-pack
+T solar-energy | 250 | 30 | automation:1 logistic:1 | steel-processing logistic-science-pack
+T solar-panel-equipment | 100 | 15 | automation:1 logistic:1 | modular-armor solar-energy
+T space-platform | 1 | 0 |  | rocket-silo
+T space-platform-thruster | 500 | 60 | automation:1 logistic:1 chemical:1 space:1 | space-science-pack
+T space-science-pack | 1 | 0 |  | space-platform
+T speed-module | 50 | 30 | automation:1 logistic:1 | modules
+T speed-module-2 | 200 | 30 | automation:1 logistic:1 chemical:1 space:1 | speed-module space-science-pack
+T speed-module-3 | 2000 | 60 | automation:1 logistic:1 chemical:1 space:1 metallurgic:1 | speed-module-2 metallurgic-science-pack
+T stack-inserter | 1000 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 space:1 agricultural:1 | carbon-fiber production-science-pack utility-science-pack bulk-inserter
+T steam-power | 1 | 0 |  | 
+T steel-axe | 1 | 0 |  | steel-processing
+T steel-plate-productivity | 1500 | 60 | automation:1 logistic:1 chemical:1 production:1 | production-science-pack
+T steel-processing | 50 | 5 | automation:1 | automation-science-pack
+T stellar-discovery-solar-system-edge | 1000 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 space:1 metallurgic:1 agricultural:1 electromagnetic:1 cryogenic:1 | fusion-reactor railgun
+T stone-wall | 10 | 10 | automation:1 | automation-science-pack
+T stronger-explosives-1 | 100 | 30 | automation:1 logistic:1 | military-2
+T stronger-explosives-2 | 200 | 30 | automation:1 logistic:1 military:1 | stronger-explosives-1 military-science-pack
+T stronger-explosives-3 | 300 | 60 | automation:1 logistic:1 military:1 chemical:1 | stronger-explosives-2 chemical-science-pack
+T stronger-explosives-4 | 400 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 | stronger-explosives-3 utility-science-pack
+T stronger-explosives-5 | 500 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 | stronger-explosives-4 space-science-pack
+T stronger-explosives-6 | 600 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 | stronger-explosives-5
+T stronger-explosives-7 | 1000 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 agricultural:1 | stronger-explosives-6 agricultural-science-pack
+T sulfur-processing | 150 | 30 | automation:1 logistic:1 | oil-processing
+T tank | 250 | 30 | automation:1 logistic:1 military:1 chemical:1 | automobilism military-3 explosives
+T tesla-weapons | 1500 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 space:1 electromagnetic:1 | electromagnetic-science-pack military-4
+T toolbelt | 100 | 30 | automation:1 logistic:1 | logistic-science-pack
+T toolbelt-equipment | 300 | 30 | automation:1 logistic:1 chemical:1 space:1 agricultural:1 | power-armor toolbelt carbon-fiber
+T transport-belt-capacity-1 | 2000 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 space:1 agricultural:1 | stack-inserter
+T transport-belt-capacity-2 | 3000 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 space:1 agricultural:1 | transport-belt-capacity-1 inserter-capacity-bonus-7
+T tree-seeding | 50 | 60 | automation:1 logistic:1 chemical:1 space:1 agricultural:1 | agricultural-science-pack
+T tungsten-carbide | 1 | 0 |  | planet-discovery-vulcanus
+T tungsten-steel | 1 | 0 |  | big-mining-drill
+T turbo-transport-belt | 500 | 60 | automation:1 logistic:1 chemical:1 production:1 space:1 metallurgic:1 | metallurgic-science-pack logistics-3
+T uranium-ammo | 1000 | 45 | automation:1 logistic:1 military:1 chemical:1 utility:1 | uranium-processing military-4 tank
+T uranium-mining | 100 | 30 | automation:1 logistic:1 chemical:1 | chemical-science-pack concrete
+T uranium-processing | 1 | 0 |  | uranium-mining
+T utility-science-pack | 100 | 30 | automation:1 logistic:1 chemical:1 | robotics processing-unit low-density-structure
+T weapon-shooting-speed-1 | 100 | 30 | automation:1 | military
+T weapon-shooting-speed-2 | 200 | 30 | automation:1 logistic:1 | weapon-shooting-speed-1 logistic-science-pack
+T weapon-shooting-speed-3 | 300 | 60 | automation:1 logistic:1 military:1 | weapon-shooting-speed-2 military-science-pack
+T weapon-shooting-speed-4 | 400 | 60 | automation:1 logistic:1 military:1 | weapon-shooting-speed-3
+T weapon-shooting-speed-5 | 500 | 60 | automation:1 logistic:1 military:1 chemical:1 | weapon-shooting-speed-4 chemical-science-pack
+T weapon-shooting-speed-6 | 600 | 60 | automation:1 logistic:1 military:1 chemical:1 utility:1 | weapon-shooting-speed-5 utility-science-pack
+T worker-robots-speed-1 | 50 | 30 | automation:1 logistic:1 chemical:1 | robotics
+T worker-robots-speed-2 | 100 | 30 | automation:1 logistic:1 chemical:1 | worker-robots-speed-1
+T worker-robots-speed-3 | 150 | 60 | automation:1 logistic:1 chemical:1 utility:1 | worker-robots-speed-2 utility-science-pack
+T worker-robots-speed-4 | 250 | 60 | automation:1 logistic:1 chemical:1 utility:1 | worker-robots-speed-3
+T worker-robots-speed-5 | 500 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 | worker-robots-speed-4 production-science-pack
+T worker-robots-speed-7 | 2000 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 space:1 electromagnetic:1 | worker-robots-speed-6 electromagnetic-science-pack
+T worker-robots-storage-1 | 200 | 30 | automation:1 logistic:1 chemical:1 | robotics
+T worker-robots-storage-2 | 300 | 60 | automation:1 logistic:1 chemical:1 production:1 | worker-robots-storage-1 production-science-pack
+T worker-robots-storage-3 | 450 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 | worker-robots-storage-2 utility-science-pack
+T yumako | 1 | 0 |  | agriculture
+T worker-robots-speed-6 | 1000 | 60 | automation:1 logistic:1 chemical:1 production:1 utility:1 space:1 | worker-robots-speed-5 space-science-pack
+T spidertron | 2500 | 30 | automation:1 logistic:1 military:1 chemical:1 production:1 utility:1 space:1 agricultural:1 | rocket-turret exoskeleton-equipment fission-reactor-equipment military-4 production-science-pack radar

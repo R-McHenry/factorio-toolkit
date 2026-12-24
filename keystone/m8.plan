@@ -50,5 +50,5 @@ paste out/m8_frame.fkp @0,0 ghosts force
   game --file lua/arm.lua 563,-61,571,-55 firearm-magazine=12
 ]
 on keep repeat 1m when alert no-research do research stone-wall military-2 military-science-pack bulk-inserter inserter-capacity-bonus-1
-on tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
+on tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4 better=piercing-rounds-magazine      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
 end +180m

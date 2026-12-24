@@ -1,8 +1,8 @@
 """Military packs for the worm of Vulcanus (and the ring's guns): arms.plan, from R1's save, beside M3. Grenades where coal and iron run on one belt, walls at the brick belt, both carried to a bench at the blue packs' belt, whose other lane is empty until white packs come.
-1,040 crafts, 2,080 packs: bullet damage 3, 4 and 5 (1,200), firing speed 3 and 4 (700), rockets for Gleba (120) (lab/worm.sh and worm2.sh say why those)."""
+1,300 crafts, 2,600 packs: bullet damage 3, 4 and 5 (1,200), firing speed 3 and 4 (700), rockets for Gleba (120), firing speed 5 (500) (lab/worm.sh and worm2.sh say why those)."""
 from collections import Counter
 from base import *
-N, LOTS = 1040, 10
+N, LOTS = 1300, 13
 def fkp(name, ents, wires=()):
     own(name, ents, wires); lay = read_layout(os.path.join(OUT, name + ".fkp")); n = Counter(tuple(c) for e in lay.entities.values() for c in lay.cells(CAT, e)); bad = [c for c, k in n.items() if k > 1]; assert not bad, f"{name}: two pieces on {bad[:4]}"
 def own(name, ents, wires=()): open(os.path.join(OUT, name + ".fkp"), "w").write(f"fkp 3 {name}\n" + "".join(f"e {l}\n" for l in ents) + "".join(f"w 0 copper {w}\n" for w in wires))

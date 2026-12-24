@@ -137,10 +137,10 @@ from fulgora
   carry electronic-circuit 40 in @289,190 --name steel-chest
   when made productivity-module >= 8
   recipe @286,190 assembling-machine-2 repair-pack
-  when have iron-gear-wheel >= 100
-  carry iron-gear-wheel 100 in @289,189 --name steel-chest
-  when have electronic-circuit >= 100
-  carry electronic-circuit 100 in @289,190 --name steel-chest
+  when have iron-gear-wheel >= 400
+  carry iron-gear-wheel 400 in @289,189 --name steel-chest
+  when have electronic-circuit >= 400
+  carry electronic-circuit 400 in @289,190 --name steel-chest
 ]
 [ when research planet-discovery-gleba
   game --file out/cargo_gleba.lua hub=swallow trip=1

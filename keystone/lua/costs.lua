@@ -1,0 +1,2 @@
+-- reading: every technology, its units, seconds a unit, packs a unit, what comes before
+for n,t in pairs(game.forces.player.technologies) do local p={} for _,g in pairs(t.research_unit_ingredients) do p[#p+1]=g.name:gsub("%-science%-pack","")..":"..g.amount end local q={} for k in pairs(t.prerequisites) do q[#q+1]=k end rcon.print("T "..n.." | "..t.research_unit_count.." | "..math.floor(t.research_unit_energy/60).." | "..table.concat(p," ").." | "..table.concat(q," ")) end

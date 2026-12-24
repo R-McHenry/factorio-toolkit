@@ -162,6 +162,9 @@ net rf2/row/mate1.1
 net rf2/row/mate1.2
 cover power
 cover stands
+w 0 copper +power/join0 +power/join1
+w 0 copper +power/join0 +power/p20
+w 0 copper +power/join1 +power/p71
 w 0 copper +power/p0 +power/p13
 w 0 copper +power/p0 +power/p25
 w 0 copper +power/p1 +power/p13
@@ -256,6 +259,8 @@ w 0 copper +stands/p99 +stands/p105
 w 0 copper +stands/p105 +stands/p106
 w 0 copper +stands/p186 +stands/p198
 w 0 copper +stands/p211 +stands/p215
+e +power/join0 medium-electric-pole 306,-118
+e +power/join1 medium-electric-pole 305,-112
 e +power/p0 medium-electric-pole 243,-113 power=0
 e +power/p1 medium-electric-pole 231,-113 power=0
 e +power/p2 medium-electric-pole 243,-123 power=0

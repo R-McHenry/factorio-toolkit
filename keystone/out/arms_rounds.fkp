@@ -1,0 +1,8 @@
+fkp 3 arms_rounds
+e oa inserter 42,130 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e ca passive-provider-chest 42,131
+e ob inserter 42,118 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e cb passive-provider-chest 42,117
+e p medium-electric-pole 43,118
+e q medium-electric-pole 40,122
+w 0 copper p q

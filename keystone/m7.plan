@@ -14,6 +14,32 @@ paste out/fuel_tap.fkp @0,0 ghosts
 [ when made requester-chest >= 8
   paste out/silostore.fkp @0,0 ghosts
 ]
+[ # Vulcanus's turrets on a bench of their own, or the ship takes the ring's whole reserve
+  recipe @286,186 assembling-machine-2 gun-turret
+  when have iron-plate >= 1000
+  carry iron-plate 1000 in @289,185 --name steel-chest
+  at +2m
+  when have iron-plate >= 1000
+  carry iron-plate 1000 in @289,185 --name steel-chest
+  at +2m
+  when have iron-gear-wheel >= 1000
+  carry iron-gear-wheel 1000 in @289,186 --name steel-chest
+  at +2m
+  when have copper-plate >= 1000
+  carry copper-plate 1000 in @289,187 --name steel-chest
+  at +2m
+  when have iron-plate >= 1000
+  carry iron-plate 1000 in @289,185 --name steel-chest
+  at +2m
+  when have iron-plate >= 1000
+  carry iron-plate 1000 in @289,185 --name steel-chest
+  at +2m
+  when have iron-gear-wheel >= 1000
+  carry iron-gear-wheel 1000 in @289,186 --name steel-chest
+  at +2m
+  when have copper-plate >= 1000
+  carry copper-plate 1000 in @289,187 --name steel-chest
+]
 [ # what the trips carry and nothing here makes yet
   h: paste out/m7_home.fkp @0,0 ghosts
   recipe @286,190 assembling-machine-2 solar-panel
@@ -81,10 +107,10 @@ paste out/fuel_tap.fkp @0,0 ghosts
   carry pipe 80 in @289,191 --name steel-chest
   when made steam-turbine >= 4
   recipe @286,190 assembling-machine-2 repair-pack
-  when have iron-gear-wheel >= 140
-  carry iron-gear-wheel 140 in @289,189 --name steel-chest
-  when have electronic-circuit >= 140
-  carry electronic-circuit 140 in @289,190 --name steel-chest
+  when have iron-gear-wheel >= 500
+  carry iron-gear-wheel 500 in @289,189 --name steel-chest
+  when have electronic-circuit >= 500
+  carry electronic-circuit 500 in @289,190 --name steel-chest
 ]
 [ when built h
   recipe @286,194 assembling-machine-2 barrel
@@ -276,5 +302,5 @@ on boardv repeat 5m when done foldv and stands spidertron >= 1 do game --file lu
 on upv repeat 10m when done foldv and stands radar < 1 do game --file lua/spider.lua launch x=286 y=178 platform=swallow with=spidertron
 on downv repeat 10m when done latev and stands radar < 1 do game --file lua/spider.lua drop platform=swallow over=vulcanus x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=190
 on landv repeat 1m when done latev and stands radar < 1 do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
-on tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
+on tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4 better=piercing-rounds-magazine      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
 end +600m

@@ -87,7 +87,7 @@ def FACING(n, c1, c2, w1, w2, lay, at, others):
 
 def join_islands(lay, off, standing=()):
     """Poles the compile leaves in a net of their own (it wires for coverage and says nothing of it): each such island is joined to the rest by its shortest gap, over poles set on free ground between."""
-    pole = {k: tuple(lay.xy(e)) for k, e in lay.entities.items() if is_pole(e)}; reach = lambda k: {"small-electric-pole": 7.5, "medium-electric-pole": 9, "big-electric-pole": 30, "substation": 18}[lay.entities[k].name]
+    pole = {k: tuple(lay.xy(e)) for k, e in lay.entities.items() if is_pole(e) and not k.startswith("=")}; reach = lambda k: {"small-electric-pole": 7.5, "medium-electric-pole": 9, "big-electric-pole": 30, "substation": 18}[lay.entities[k].name]
     top = {k: k for k in pole}
     def root(k):
         while top[k] != k: k = top[k]
@@ -111,7 +111,7 @@ def join_islands(lay, off, standing=()):
             x, y = (round(pole[a][q] + (pole[b][q] - pole[a][q]) * i / (n + 1)) for q in (0, 1))
             c = min(((x + u, y + v) for u in range(-2, 3) for v in range(-2, 3) if (x + u, y + v) not in taken), key=lambda c: (c[0] - x) ** 2 + (c[1] - y) ** 2, default=None)
             if c is None: print("  NO ROOM for a pole near", (x, y)); return lay
-            k = f"join{len(made)}"; made.append(k); taken.add(c); chain.append(k); lay = merge(lay, layout_loads(f"fkp 3 j\ne {k} medium-electric-pole {c[0]},{c[1]}\n")); pole[k] = c; top[k] = k
+            k = f"+power/join{len(made)}"; made.append(k); taken.add(c); chain.append(k); m = next(e for q, e in lay.entities.items() if e.name == "medium-electric-pole" and q.startswith("+")); lay = lay.with_entities([dataclasses.replace(m, key=k, attrs=(), piece=type(m.piece)(c[0], c[1], None, m.piece.node))]); pole[k] = c; top[k] = k
         for u, v in zip(chain, chain[1:] + [b]): lay = dataclasses.replace(lay, wires=tuple(lay.wires) + (dataclasses.replace(next(w for w in lay.wires if w.colour == "copper"), a=u, b=v),)); top[root(u)] = root(v)
         print("  an island of poles joined:", pole[a], "to", pole[b], "over", n, "poles")
     return lay
