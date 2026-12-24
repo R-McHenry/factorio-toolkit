@@ -5710,3 +5710,8 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
   `os.kill(pid, 0)` finds it. `alive` said it still ran, so fk waited 30 s at each stop of a game it
   had started itself. It reads the process's state in `/proc` now. The last 19 game minutes of
   Ember on the EliteDesk: 106 s before, 46 s after, the same record.
+- `argparse` of Python 3.12.3 (Ubuntu 24.04) refuses a name that comes after an option
+  (`fk sim play --folder F PLAN`); 3.12.10 takes it. `fk sim` parses intermixed, which both take.
+- On Ubuntu `python3` is a link to `python3.12`. Six tests of `test_server_state` and
+  `test_planner_record` hold the name of the running executable against `sys.executable`, and fail
+  under `python3`; under `python3.12` they pass.

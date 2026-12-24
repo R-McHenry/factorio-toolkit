@@ -666,7 +666,8 @@ def cmd_sim(args) -> int:
                    "after its last use, 24h at most (default: 24h)")
     p.add_argument("--folder", default=".", help=argparse.SUPPRESS if served() is not None
                    else "the game folder (default: here)")
-    o = p.parse_args(args)
+    # intermixed: Python 3.12.3 refuses a name after an option else (`play --folder F PLAN`)
+    o = p.parse_intermixed_args(args)
     folder = os.path.abspath(o.folder)
 
     def need(n):
