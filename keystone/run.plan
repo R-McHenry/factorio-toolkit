@@ -2308,13 +2308,13 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry advanced-circuit 6 in @289,191 --name steel-chest --slot 12
       when made requester-chest >= 49
       recipe @286,190 assembling-machine-2 buffer-chest
-      when have steel-chest >= 22
-      carry steel-chest 22 in @289,189 --name steel-chest --slot 11
-      when have electronic-circuit >= 66
-      carry electronic-circuit 66 in @289,190 --name steel-chest --slot 11
-      when have advanced-circuit >= 22
-      carry advanced-circuit 22 in @289,191 --name steel-chest --slot 13
-      when made buffer-chest >= 22
+      when have steel-chest >= 24
+      carry steel-chest 24 in @289,189 --name steel-chest --slot 11
+      when have electronic-circuit >= 72
+      carry electronic-circuit 72 in @289,190 --name steel-chest --slot 11
+      when have advanced-circuit >= 24
+      carry advanced-circuit 24 in @289,191 --name steel-chest --slot 13
+      when made buffer-chest >= 24
       recipe @286,190 assembling-machine-2 storage-chest
       when have steel-chest >= 6
       carry steel-chest 6 in @289,189 --name steel-chest --slot 12
@@ -2640,44 +2640,17 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/creep.lua go port=528,-48 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
       at +3m
       game --file lua/creep.lua back port=528,-48 reach=70 keep=455,-51,464,-44;483,-47,492,-40;509,-44,518,-37;537,-46,546,-39;563,-61,572,-54;561,-123,570,-116;543,-109,552,-102;453,-126,462,-119;501,-115,510,-108
-      at +4m
-      when built m7_e
-      when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
-      game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=572,-112 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
-      at +1m
-      game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=572,-112 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
-      at +1m
-      game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=572,-112 reach=70 keep=509,-44,518,-37;537,-46,546,-39;563,-61,572,-54;563,-159,572,-152;563,-141,572,-134;561,-123,570,-116;543,-109,552,-102;529,-173,538,-166;507,-161,516,-154;501,-115,510,-108
-      at +4m
-      when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
-      game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=88,165 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
-      at +1m
-      game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=88,165 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
-      at +1m
-      game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=88,165 reach=70 keep=162,188,167,193;148,189,153,194;124,183,129,188;100,181,105,186;76,179,81,184;53,177,58,182;29,175,34,180
-      sv_struck: save struck
-      when built m7_l_acid1v      # Vulcanus's thirteen ports have gone up: the mall makes one in eight minutes
+      at +2m
       m7_n1: paste out/m10a_near.fkp @0,0 ghosts      # the northern ground, long before its works (make_front.py)
-      when built m7_n1
+      m7_w1: paste out/m11b_near.fkp @0,0 ghosts
+      when built m7_n1 and built m7_w1
+      when have gun-turret >= 40
+      m7_gw0: paste out/guns12.fkp @148,-118 ghosts force
+      game --file lua/arm.lua 147,-119,155,-113 firearm-magazine=12
+      at +1m
       m7_n3: paste out/front_north.fkp @0,0 ghosts force
       when built m7_n3
-      at +8m
+      at +5m
       when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
       game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
       at +3m
@@ -2752,26 +2725,9 @@ paste out/opening_frame.fkp @0,0 ghosts
       m7_gn6: paste out/guns12.fkp @370,-214 ghosts force
       game --file lua/arm.lua 369,-215,377,-209 firearm-magazine=12
       at +1m
-      when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
-      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=204,-134 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
-      at +1m
-      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=204,-134 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
-      at +1m
-      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=204,-134 reach=70 keep=265,-74,274,-67;211,-56,216,-51;192,-67,197,-62;165,-66,170,-61;141,-65,146,-60;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;173,-197,182,-190;147,-119,156,-112
-      at +2m
       paste out/m11a_ports.fkp @0,0 ghosts
-      paste out/m11a_frame.fkp @0,0 ghosts
-      paste out/m11b_ports.fkp @0,0 ghosts
-      paste out/m11b_frame.fkp @0,0 ghosts
-      at +6m
+      m7_n4: paste out/m11a_frame.fkp @0,0 ghosts
+      when built m7_n4
       when have gun-turret >= 40
       m7_gm0: paste out/guns12.fkp @316,-242 ghosts force
       game --file lua/arm.lua 315,-243,323,-237 firearm-magazine=12
@@ -2792,27 +2748,101 @@ paste out/opening_frame.fkp @0,0 ghosts
       m7_gm4: paste out/guns12.fkp @414,-177 ghosts force
       game --file lua/arm.lua 413,-178,421,-172 firearm-magazine=12
       at +1m
-      when have gun-turret >= 40
-      m7_gm5: paste out/guns12.fkp @148,-118 ghosts force
-      game --file lua/arm.lua 147,-119,155,-113 firearm-magazine=12
+      when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=32,-103 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua go port=32,-103 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=32,-103 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
       at +1m
+      game --file lua/creep.lua go port=32,-103 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=32,-103 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+      at +1m
+      game --file lua/creep.lua go port=32,-103 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=32,-103 reach=70 keep=93,-63,98,-58;69,-63,74,-58;45,-63,50,-58;21,-63,26,-58;-1,-58,4,-53;-15,-42,-10,-37;-27,-29,-22,-24;99,-131,108,-124;59,-131,68,-124;21,-121,30,-114;21,-79,30,-72
+      at +4m
+      when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=32,-103 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua go port=32,-103 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=32,-103 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+      at +1m
+      game --file lua/creep.lua go port=32,-103 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=32,-103 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+      at +1m
+      game --file lua/creep.lua go port=32,-103 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=32,-103 reach=70 keep=93,-63,98,-58;69,-63,74,-58;45,-63,50,-58;21,-63,26,-58;-1,-58,4,-53;-15,-42,-10,-37;-27,-29,-22,-24;99,-131,108,-124;59,-131,68,-124;21,-121,30,-114;21,-79,30,-72
+      at +4m
+      when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=204,-134 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+      at +1m
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=204,-134 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+      at +1m
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=204,-134 reach=70 keep=265,-74,274,-67;211,-56,216,-51;192,-67,197,-62;165,-66,170,-61;141,-65,146,-60;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;173,-197,182,-190;147,-119,156,-112
+      at +2m
+      paste out/m11b_far.fkp @0,0 ghosts force
       when have gun-turret >= 40
-      m7_gm6: paste out/guns12.fkp @100,-130 ghosts force
+      m7_gl0: paste out/guns12.fkp @100,-130 ghosts force
       game --file lua/arm.lua 99,-131,107,-125 firearm-magazine=12
       at +1m
       when have gun-turret >= 40
-      m7_gm7: paste out/guns12.fkp @60,-130 ghosts force
+      m7_gl1: paste out/guns12.fkp @60,-130 ghosts force
       game --file lua/arm.lua 59,-131,67,-125 firearm-magazine=12
       at +1m
       when have gun-turret >= 40
-      m7_gm8: paste out/guns12.fkp @22,-120 ghosts force
+      m7_gl2: paste out/guns12.fkp @22,-120 ghosts force
       game --file lua/arm.lua 21,-121,29,-115 firearm-magazine=12
       at +1m
       when have gun-turret >= 40
-      m7_gm9: paste out/guns12.fkp @22,-78 ghosts force
+      m7_gl3: paste out/guns12.fkp @22,-78 ghosts force
       game --file lua/arm.lua 21,-79,29,-73 firearm-magazine=12
       at +1m
       sv_ground: save ground
+      at +2m
+      when built m7_e
+      when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=572,-112 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+      at +1m
+      game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=572,-112 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+      at +1m
+      game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=572,-112 reach=70 keep=509,-44,518,-37;537,-46,546,-39;563,-61,572,-54;563,-159,572,-152;563,-141,572,-134;561,-123,570,-116;543,-109,552,-102;529,-173,538,-166;507,-161,516,-154;501,-115,510,-108
+      at +4m
+      when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=88,165 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+      at +1m
+      game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=88,165 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+      at +1m
+      game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=88,165 reach=70 keep=162,188,167,193;148,189,153,194;124,183,129,188;100,181,105,186;76,179,81,184;53,177,58,182;29,175,34,180
+      sv_struck: save struck
     ]
     [ when done m7_works1      # landed (base.py, ahead)
       at +20s

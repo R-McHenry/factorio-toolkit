@@ -1,0 +1,6 @@
+fkp 3 m11b_far
+e +power/p0 medium-electric-pole 54,-108 power=0
+e +power/p8 medium-electric-pole 54,-117 power=0
+e +power/p35 medium-electric-pole 52,-117 power=0
+w 0 copper +power/p0 +power/p8
+w 0 copper +power/p8 +power/p35

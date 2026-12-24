@@ -14,12 +14,20 @@ e ci fast-inserter 204,-132 S circuit_enabled=true circuit_condition='{"comparat
 e cb0 buffer-chest 204,-131 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"gun-turret","quality":"normal"},{"comparator":"=","count":800,"index":2,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"repair-pack","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"construction-robot","quality":"normal"}],"index":1}]}'
 e cb1 buffer-chest 205,-131 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"gun-turret","quality":"normal"},{"comparator":"=","count":800,"index":2,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"repair-pack","quality":"normal"}],"index":1}]}'
 e cq medium-electric-pole 203,-132
-e s0 medium-electric-pole 291,-152
-e s1 medium-electric-pole 339,-174
-e s2 medium-electric-pole 206,-130
+e dport roboport 32,-103 read_robot_stats=true
+e di fast-inserter 32,-101 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e db0 buffer-chest 32,-100 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"gun-turret","quality":"normal"},{"comparator":"=","count":800,"index":2,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"repair-pack","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"construction-robot","quality":"normal"}],"index":1}]}'
+e db1 buffer-chest 33,-100 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"gun-turret","quality":"normal"},{"comparator":"=","count":800,"index":2,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"repair-pack","quality":"normal"}],"index":1}]}'
+e dq medium-electric-pole 31,-101
+e s0 medium-electric-pole 36,-104
+e s1 medium-electric-pole 291,-152
+e s2 medium-electric-pole 339,-174
+e s3 medium-electric-pole 206,-130
 w 0 red aport ai
 w 0 red bport bi
 w 0 red cport ci
-w 0 copper s0 aq
-w 0 copper s1 bq
-w 0 copper s2 cq
+w 0 red dport di
+w 0 copper s0 dq
+w 0 copper s1 aq
+w 0 copper s2 bq
+w 0 copper s3 cq
