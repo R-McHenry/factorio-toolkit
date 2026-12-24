@@ -10,8 +10,9 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ID = re.compile(r"\*\*([A-Z]\d+)\.")
-USE = re.compile(r"(?<![A-Za-z0-9_])([A-Z]\d{1,2})(?:-([A-Z]?)(\d{1,2}))?(?![A-Za-z0-9_])")
+#: a letter and a number; two letters where the alphabet ran out (RL1)
+ID = re.compile(r"\*\*([A-Z]{1,2}\d+)\.")
+USE = re.compile(r"(?<![A-Za-z0-9_])([A-Z]{1,2}\d{1,2})(?:-([A-Z]{0,2})(\d{1,2}))?(?![A-Za-z0-9_])")
 
 
 def spec_ids():
@@ -35,7 +36,8 @@ def mentions(text, ids):
         if a in ids:
             out.add(a)
         if m.group(3):                       # a range: K10-K13
-            letter, lo, hi = a[0], int(a[1:]), int(m.group(3))
+            letter = a.rstrip("0123456789")
+            lo, hi = int(a[len(letter):]), int(m.group(3))
             for k in range(lo, hi + 1):
                 if f"{letter}{k}" in ids:
                     out.add(f"{letter}{k}")

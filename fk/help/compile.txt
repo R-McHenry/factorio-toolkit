@@ -87,5 +87,7 @@ Growing a layout
   still serve stay where they stand and only what changed is placed. Change the design (more
   cells: n=7 -> n=12; a new net), compile again, paste the new x.fkp over the old one: robots
   construct only what is new.
+- A design with rail ports: lay = lay_tracks(d, standing).layout, and route on that. train=N is the longest train
+  in tiles (24, three cars, by default), keep_off= cells no track may take.
 - A layout in several parts (pasted at different times): filter its lines by key and write
   them to separate files.

@@ -8,12 +8,12 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 195 |
-| Tests | 2171 |
+| Test files | 196 |
+| Tests | 2212 |
 | Of them xfail | 1 |
 | Tests naming no id | 36 |
-| Promises in SPEC.md | 296 |
-| Promises a test names | 284 |
+| Promises in SPEC.md | 310 |
+| Promises a test names | 298 |
 | Promises no test names | 12 |
 
 ## By part
@@ -21,7 +21,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | Part | Promises | Named by a test | Not named | Tests naming one |
 |---|---|---|---|---|
 | Preamble | 3 | 1 | 2 | 2 |
-| 2. Geometry | 26 | 26 | 0 | 137 |
+| 2. Geometry | 26 | 26 | 0 | 139 |
 | 3. Who decides what | 7 | 6 | 1 | 24 |
 | 4. Nets | 14 | 14 | 0 | 115 |
 | 5. Asks | 9 | 9 | 0 | 73 |
@@ -29,17 +29,18 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 7. What stands | 7 | 7 | 0 | 66 |
 | 8. Sharing a belt | 4 | 4 | 0 | 46 |
 | 9. Reuse | 6 | 6 | 0 | 43 |
-| 10. The make script | 33 | 30 | 3 | 249 |
+| 10. The make script | 33 | 30 | 3 | 250 |
 | 11. Default policies | 2 | 2 | 0 | 56 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
-| 13. The layout and the game | 11 | 10 | 1 | 201 |
+| 13. The layout and the game | 11 | 10 | 1 | 202 |
 | 14. Pictures | 9 | 9 | 0 | 24 |
 | 15. The planner and its plans | 37 | 37 | 0 | 345 |
 | 16. Covers | 14 | 14 | 0 | 109 |
-| 17. The language | 47 | 46 | 1 | 318 |
+| 17. The language | 47 | 46 | 1 | 322 |
 | 18. Working with a game | 23 | 23 | 0 | 261 |
 | 19. Circuits | 20 | 18 | 2 | 98 |
 | 20. Terrain | 9 | 7 | 2 | 59 |
+| 21. Rails | 14 | 14 | 0 | 41 |
 
 ## By promise
 
@@ -65,7 +66,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | G6 | 8 | test_covers_power.py (1), test_facts.py (6), test_geom.py (1) |
 | G7 | 9 | test_game_read.py (2), test_geom.py (6), test_layout.py (1) |
 | G8 | 4 | test_geom.py (1), test_lang_parser.py (3) |
-| G9 | 9 | test_design_stack.py (1), test_game_live_p26.py (1), test_geom.py (5), test_lang_p19_fluid_box.py (1), test_layout.py (1) |
+| G9 | 10 | test_design_stack.py (1), test_game_live_p26.py (1), test_geom.py (5), test_lang_p19_fluid_box.py (1), test_layout.py (1), test_rails.py (1) |
 | G10 | 3 | test_geom.py (3) |
 | G11 | 1 | test_geom.py (1) |
 | G12 | 5 | test_geom.py (1), test_judge_lanes.py (1), test_lang_p19_fluid_box.py (1), test_layout.py (1), test_router_fluid_merged.py (1) |
@@ -82,7 +83,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | G23 | 18 | test_design_elaborate.py (1), test_design_power_search_edit.py (1), test_geom.py (3), test_lang_expr.py (3), test_lang_p18_modules.py (1), test_lang_parser.py (4), test_layout.py (3), test_picture_p26.py (1), test_promises_g1_whole_cells.py (1) |
 | G24 | 1 | test_design_elaborate.py (1) |
 | G25 | 8 | test_geom.py (1), test_inst_shape.py (2), test_lang_parser.py (4), test_layout.py (1) |
-| G26 | 8 | test_design_elaborate.py (1), test_judge_p56_mirror.py (1), test_layout.py (1), test_layout_box.py (1), test_router_calls.py (1), test_router_p44_hierarchy.py (1), test_scripts_p50_recipes.py (2) |
+| G26 | 9 | test_design_elaborate.py (1), test_judge_p56_mirror.py (1), test_layout.py (1), test_layout_box.py (1), test_rails.py (1), test_router_calls.py (1), test_router_p44_hierarchy.py (1), test_scripts_p50_recipes.py (2) |
 
 ### 3. Who decides what
 
@@ -189,7 +190,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | B9 | 13 | test_game_live_p58_alone.py (1), test_judge_core.py (2), test_router_calls.py (2), test_router_p44_hierarchy.py (6), test_scripts_p50_recipes.py (2) |
 | B10 | 7 | test_compile_context.py (5), test_design_p29_seeds_add_net.py (1), test_power_kinds_budget.py (1) |
 | B11 | 6 | test_design_power_search_edit.py (6) |
-| B12 | 16 | test_design_p29_seeds_add_net.py (3), test_design_p52_remove.py (5), test_design_power_search_edit.py (5), test_scripts_p50_recipes.py (3) |
+| B12 | 17 | test_design_p29_seeds_add_net.py (3), test_design_p52_remove.py (5), test_design_power_search_edit.py (5), test_rails.py (1), test_scripts_p50_recipes.py (3) |
 | B13 | 2 | test_design_power_search_edit.py (1), test_scripts_p50_recipes.py (1) |
 | B14 | 6 | test_compile_p26_promises.py (4), test_compile_p29_patch_targets.py (2) |
 | B15 | 5 | test_compile_context.py (2), test_compile_p26_promises.py (1), test_compile_p29_patch_targets.py (2) |
@@ -240,7 +241,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | L3 | 11 | test_inst_shape.py (2), test_layout.py (7), test_layout_box.py (2) |
 | L4 | 9 | test_circuits_p33_ride.py (1), test_covers_beacon_modules.py (1), test_game_compare.py (1), test_layout.py (5), test_p59_splitter_settings.py (1) |
 | L5 | 1 | test_layout.py (1) |
-| I1 | 27 | test_astra_rates.py (1), test_compile_p26_promises.py (1), test_inst_shape.py (2), test_layout.py (12), test_layout_box.py (8), test_router_box.py (1), test_router_p40_bus_parts.py (2) |
+| I1 | 28 | test_astra_rates.py (1), test_compile_p26_promises.py (1), test_inst_shape.py (2), test_layout.py (12), test_layout_box.py (8), test_rails.py (1), test_router_box.py (1), test_router_p40_bus_parts.py (2) |
 | W1 | 5 | test_w1.py (5) |
 | F1 | 105 | test_filtered_pick.py (1), test_judge_busy_lane.py (8), test_judge_lanes.py (4), test_judge_moving_lane.py (1), test_judge_p62_splitter_filter.py (8), test_judge_pair_capacity.py (4), test_judge_pair_seed.py (2), test_judge_pass18_lane_merge.py (1), test_judge_pass18_pair_feed_take.py (2), test_judge_pass24_driver_waits.py (2), test_judge_pass24_split_share.py (1), test_lanes_graph.py (18), test_lanes_physics.py (27), test_p59_splitter_settings.py (1), test_router_busy_lane.py (1), test_router_calls.py (1), test_router_p38_lane_stop.py (3), test_router_p38_two_partners.py (2), test_router_p40_lone_exits.py (4), test_router_p43_widebal.py (1), test_router_p55_connector.py (1), test_router_pass18_lane_merge.py (3), test_router_pass18_pair_feed_take.py (2), test_router_pass18_stone_reason.py (2), test_router_pass25_pair_two_feeds.py (4), test_router_pass25_uneven.py (1) |
 | F2 | 30 | test_compile_store.py (1), test_corpus_entry.py (1), test_facts.py (6), test_force.py (6), test_lanes_graph.py (3), test_lanes_physics.py (9), test_oracle_report.py (2), test_power_kinds_budget.py (1), test_ratio.py (1) |
@@ -339,7 +340,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | M11 | 10 | test_design_elaborate.py (5), test_lang_expr.py (2), test_lang_p17_kind_param.py (1), test_lang_parser.py (1), test_ratio.py (1) |
 | M12 | 3 | test_design_elaborate.py (1), test_lang_p17_kind_param.py (1), test_lang_p18_modules.py (1) |
 | M13 | 13 | test_design_elaborate.py (2), test_inst_shape.py (2), test_lang_parser.py (3), test_layout_box.py (1), test_merge_p39_merge.py (2), test_promises_g1_whole_cells.py (1), test_router_box.py (1), test_router_p40_bus_parts.py (1) |
-| M14 | 12 | test_design_elaborate.py (2), test_router_belt_only_module.py (1), test_router_p43_module_area.py (2), test_router_p44_named_tier.py (1), test_router_p46_shut_box.py (3), test_router_p57_cut_every_port.py (3) |
+| M14 | 13 | test_design_elaborate.py (2), test_rails.py (1), test_router_belt_only_module.py (1), test_router_p43_module_area.py (2), test_router_p44_named_tier.py (1), test_router_p46_shut_box.py (3), test_router_p57_cut_every_port.py (3) |
 | M15 | 5 | test_compile_p26_promises.py (5) |
 | M16 | 18 | test_design_elaborate.py (2), test_design_p44_port_edge.py (2), test_lang_p19_fluid_box.py (1), test_lang_parser.py (2), test_p59_hand_standing_line.py (1), test_router_p55_connector.py (5), test_router_p56_corridor.py (1), test_router_p57_cut_every_port.py (4) |
 | M17 | 10 | test_design_elaborate.py (4), test_lang_parser.py (3), test_router_calls.py (2), test_router_hand_line.py (1) |
@@ -361,10 +362,10 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | M41 | 3 | test_library_power.py (3) |
 | M42 | 1 | test_library_power.py (1) |
 | M45 | 3 | test_design_faces.py (3) |
-| M46 | 5 | test_design_faces.py (5) |
+| M46 | 6 | test_design_faces.py (5), test_rails.py (1) |
 | M47 | 7 | test_design_faces.py (7) |
-| M48 | 6 | test_design_faces.py (6) |
-| M49 | 4 | test_design_faces.py (4) |
+| M48 | 7 | test_design_faces.py (6), test_rails.py (1) |
+| M49 | 5 | test_design_faces.py (4), test_rails.py (1) |
 | M29 | 5 | test_design_elaborate.py (2), test_lang_p19_fluid_box.py (1), test_lang_parser.py (1), test_library_p49_stock.py (1) |
 | M30 | 9 | test_compile_store.py (2), test_design_elaborate.py (4), test_lang_p18_modules.py (1), test_lang_parser.py (2) |
 | M31 | 4 | test_covers_power.py (3), test_design_power_search_edit.py (1) |
@@ -440,6 +441,25 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | Z7 | 2 | test_facts_p62_platform.py (2) |
 | Z8 | - | - |
 | Z9 | 9 | test_api_p63_platform.py (4), test_facts_p62_platform.py (5) |
+
+### 21. Rails
+
+| Promise | Tests | Files |
+|---|---|---|
+| RL1 | 2 | test_rails.py (2) |
+| RL2 | 6 | test_rails.py (6) |
+| RL3 | 1 | test_rails.py (1) |
+| RL4 | 2 | test_rails.py (2) |
+| RL5 | 6 | test_rails.py (6) |
+| RL6 | 1 | test_rails.py (1) |
+| RL7 | 4 | test_rails.py (4) |
+| RL8 | 2 | test_rails.py (2) |
+| RL9 | 6 | test_rails.py (6) |
+| RL10 | 2 | test_rails.py (2) |
+| RL11 | 2 | test_rails.py (2) |
+| RL12 | 6 | test_rails.py (6) |
+| RL13 | 3 | test_rails.py (3) |
+| RL14 | 1 | test_rails.py (1) |
 
 ## Promises no test names
 
@@ -586,6 +606,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_power_sources.py | 11 | 0 | Q4 Q6 Q10 Q11 | Q4 Q10 Q11 |
 | test_promises_g1_whole_cells.py | 11 | 0 | G1 G3 G23 M13 | G1 G5 G23 |
 | test_promises_n4_balance.py | 8 | 0 | N3 N4 | N3 N4 |
+| test_rails.py | 41 | 0 | B12 G9 G26 I1 M14 M46 M48 M49 RL1 RL2 RL3 RL4 RL5 RL6 RL7 RL8 RL9 RL10 RL11 RL12 RL13 RL14 | RL1 RL2 RL3 RL4 RL5 RL6 RL7 RL8 RL9 RL10 RL11 RL12 RL13 RL14 |
 | test_ratio.py | 18 | 0 | A2 F2 K24 M11 | A2 K24 M11 |
 | test_router_belt_only_module.py | 1 | 0 | M14 | M14 |
 | test_router_box.py | 1 | 0 | I1 M13 | I1 M13 M14 |

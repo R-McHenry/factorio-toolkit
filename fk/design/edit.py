@@ -11,6 +11,7 @@ import re
 
 from ..report import Finding, Misuse, Frozen
 from . import model as M
+from .rails import networks
 
 __all__ = ["add_instance", "add_net", "add_connection", "alter", "seed", "unroute", "hold",
            "unhold", "not_flowing", "remove_net", "remove_instance"]
@@ -183,8 +184,10 @@ def add_instance(design, name, kind, params=None, *, at, parent="", catalog=None
              {p: v for p, v in alone.wires.items() if mine(p)},
              tuple(s for s in alone.settings if mine(s.entity)),
              tuple(s for s in alone.seeds if mine(s.net)),
-             tuple(s for s in alone.values if mine(s.where.split(" ")[0])))
-    (node, insts, ports, nets, ents, recs, wires, settings, seeds, values) = \
+             tuple(s for s in alone.values if mine(s.where.split(" ")[0])),
+             {p: v for p, v in alone.rail_ports.items() if mine(p)},
+             tuple(t for t in alone.tracks if mine(t.net)))
+    (node, insts, ports, nets, ents, recs, wires, settings, seeds, values, rails, tracks) = \
         copy.deepcopy(parts, memo2)
     host = d.root.find(f"{d.root.name}/{parent}") if parent else d.root
     host.children[name] = node
@@ -233,6 +236,7 @@ def add_instance(design, name, kind, params=None, *, at, parent="", catalog=None
                  nets=all_nets, power=power, power_nets=tuple(power_nets), signals=signals,
                  wires={**d.wires, **wires}, settings=d.settings + settings,
                  seeds=d.seeds + seeds, values=d.values + values, layout=layout, data=data,
+                 rail_ports={**d.rail_ports, **rails}, tracks=networks(d.tracks + tracks),
                  findings=d.findings + tuple(found),
                  lines=d.lines + (f"add_instance {path}: {line}",))
 
@@ -391,6 +395,9 @@ def remove_instance(design, path):
                  settings=tuple(s for s in design.settings if not mine(s.entity)),
                  seeds=tuple(s for s in design.seeds if not mine(s.net)),
                  data={p: v for p, v in design.data.items() if not mine(p)},
+                 rail_ports={p: v for p, v in design.rail_ports.items() if not mine(p)},
+                 tracks=networks([t for t in (dataclasses.replace(t, ports=tuple(p for p in t.ports if not mine(p)))
+                                              for t in design.tracks if not mine(t.net)) if len(t.ports) > t.made]),
                  lines=design.lines + (f"remove_instance {path}",))
 
 

@@ -5546,3 +5546,37 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
   splitters. Measured in the game, half full and full: `loop.fk` (branching roads) is one loop, and in 150 s every item got to
   seven or all eight of its dead ends; `block.fk` (a closed ring) is two loops that never mix, and full, one lane of the inner one
   stood still, with no gap left in it; `block-joined.fk`, with one splitter intersection on the ring, is one system again.
+
+## Rails: rail ports, train nets, track laid between ports (part 21, RL1-RL14)
+
+- **Ids of two letters.** Every single letter had a part already, so the ids are RL. `tools/promises.py` and
+  `tools/test_map.py` read two letters now. `CLAUDE.md` said 294 promises where the spec had 296; it is 310 now.
+- **The syntax adds a type of lane, not a kind of port.** `interface Road { come: in track   go: out track @4 }`. Plug,
+  socket, `@one.e by w`, `fit` and the kiss then work with no new word. The other choice, a statement of its own for rail
+  ports, would have needed each of those again. `track` is no reserved word: a name `track` still parses.
+- **The written cell and the next one along the face.** A track is two tiles wide and its middle is a line between two
+  cells. "The next one" follows the order of the lanes (clockwise for a plug), so a turned module keeps its meaning.
+- **`in` first, then `out @4`.** That order is trains on the right for a plug. The other order would be a road that
+  drives on the left and would meet the first kind face to face, so it is refused.
+- **`track NAME: PORTS` is a promise, the name is the net.** Each line says that a train can drive between its own ports.
+  Two separate roads of one network are two lines of one name, and nothing asks for a way between them.
+- **`wait` is written on the line and not on the module,** because a module can hold a junction and a siding.
+- **A road is a module with no rails in it.** `Straight<n>` has two ports and a line, and the step lays its rails. So its
+  length is a number, `n=fit` works, and there is no literal for each length.
+- **The step stands before the belts** in the default compile: belts can go round and under a rail, and track bends in
+  5 tiles or more. Its pieces are taken up and laid again each compile, so a committed layout never holds back a change.
+- **The longest train is 24 tiles** (three cars) unless a script says `lay_tracks(..., train=N)`.
+- **The router** (`rail/route.py`) looks from the first port turned north, so a design turned gets the same track turned
+  (G26). A shortest double track can lie across itself in a tight place; it then looks again without that place, 12 times.
+  A double track needs 15 to 20 tiles before an obstacle to turn away from it.
+- **A signal has more than one place** at a joint: at the end of either rail, and further off at the angles between the
+  diagonals. The judge reads all of them (`facts/raildata.PLACES`, measured); the step uses the nearest two.
+- **The old probe for signals beside rails** in `layout/invariants.py` is gone. The rule is now `track.hits`, measured for each
+  rail and direction.
+- **Measured in the game (2.1.28),** `examples/rails/network.fk`: a signalled junction, three roads that meet it by their
+  faces, a double track of 39 tiles laid round an obstacle, three stations. Built, and again as ghosts: 259 of 259 pieces in
+  their place and direction. 26 of 26 signals on a rail. 18 rail blocks, the same division of the rails as the layout gives.
+  Three trains of three cars, four minutes: 64 arrivals, every train at every station at least five times, none stuck.
+- **Not covered:** ports at an angle, raised rails, a junction designed by the toolkit, a track across a standing one, a Stack
+  whose cells hold rail ports, `fk oracle` on trains.
+- The version is `0.4.0+rails`, since saved results are keyed on it.

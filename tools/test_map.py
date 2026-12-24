@@ -24,7 +24,7 @@ from promises import mentions  # noqa: E402
 
 OUT = os.path.join(ROOT, "docs", "TEST-MAP.md")
 TESTS = os.path.join(ROOT, "tests")
-ID = re.compile(r"\*\*([A-Z]\d+)\.")
+ID = re.compile(r"\*\*([A-Z]{1,2}\d+)\.")
 PART = re.compile(r"^## (\d+)\. (.+?)\s*$")
 
 
@@ -78,7 +78,7 @@ def tests(idset):
 
 
 def _ids(s) -> str:
-    return " ".join(sorted(s, key=lambda i: (i[0], int(i[1:])))) or "-"
+    return " ".join(sorted(s, key=lambda i: (i.rstrip("0123456789"), int(i.lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ"))))) or "-"
 
 
 def render() -> str:

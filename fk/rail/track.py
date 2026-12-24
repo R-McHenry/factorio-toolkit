@@ -1,6 +1,8 @@
 """fk.rail.track: joints and rail pieces. Points are the game's, whole numbers; a heading is 0 to 15, 0 north, 4 east."""
 from __future__ import annotations
 
+# TEST: RL1 RL3 tests/test_rails.py TheGrid: one place for each rail; a signal clear of the rails
+
 from typing import NamedTuple
 
 from fk.facts import raildata as D
@@ -61,6 +63,22 @@ def turn(x, y, k):
     for _ in range(k % 4):
         x, y = -y, x
     return x, y
+
+
+def turned(v, k):
+    """A joint or a piece ``k`` quarter turns clockwise about the point (0, 0)."""
+    x, y = turn(v[-3], v[-2], k)
+    if isinstance(v, Piece):
+        d = (v.d + 4 * k) % 16
+        return Piece(v.name, x, y, d % 8 if v.name in SYMMETRIC else d)
+    return Joint(x, y, (v[2] + 4 * k) % 16)
+
+
+def turned_cells(cells, k):
+    """Cells turned the same way: a cell is the corners (x, y) to (x + 1, y + 1)."""
+    for _ in range(k % 4):
+        cells = {(-y - 1, x) for x, y in cells}
+    return cells
 
 
 def step(j, s):

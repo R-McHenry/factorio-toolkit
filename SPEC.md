@@ -1634,8 +1634,8 @@ ports at an angle to their edge.
 - **RL6.** `track NAME: a.e, b.w` is a line of a train net: it names rail ports, with no arrow, no items and no
   rate. It says that a train can drive from each of them to each other, by the ways the ports allow. A line may
   name one port, which is then on the net.
-- **RL7.** A train net's name belongs to its module. Lines of one name in one module are one net, each line
-  owing its own ports. Nets are joined where a port of one is a port of the other and where rail ports meet:
+- **RL7.** A train net's name belongs to its module, and no net of items there may have it. Lines of one name in
+  one module are one net, each line owing its own ports. Nets are joined where a port of one is a port of the other and where rail ports meet:
   the whole is a network, called by the name of its outermost net. Where rail ports meet that no line names
   together, they are joined by a net of their own (M49).
 - **RL8.** Two names in one module say two networks. Where they end up joined, by ports that meet, by nets

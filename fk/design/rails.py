@@ -7,6 +7,10 @@ judged in ``fk.rail``.
 """
 from __future__ import annotations
 
+# TEST: RL2 tests/test_rails.py TheGrid: an instance a tile off is named with its place, turned or nested
+# TEST: RL4 RL5 tests/test_rails.py RailPorts: the two kinds, where the track crosses, mates, fit, touching faces
+# TEST: RL6 RL7 RL8 tests/test_rails.py TrainNets: lines, names, networks, two names joined
+
 from dataclasses import replace
 
 from ..rail import ports as P
@@ -57,10 +61,6 @@ def _named(el, ref, path, where, line, file):
 def track(el, st, file, path):
     """RL6: one line of a train net."""
     net = el.net_path(path, st.name)
-    if net in el.nets:
-        el.find("net-name", net, f"{st.name} is a net of items here, and a train net", st.line, file,
-                advice="give one of them another name")
-        return
     ports = [pp for r in st.ports for pp in _named(el, r, path, net, st.line, file)]
     if len(ports) != len(set(ports)):
         el.find("rail-net", net, "a line of a train net names a port once", st.line, file)
@@ -83,48 +83,58 @@ def finish(el, area):
     """What is known once the whole design stands: the networks, and what is out of place."""
     if not el.rail_ports and not any(el.cat.is_rail(e.name) for e in el.entities.values()):
         return
+    for t in [t for t in el.tracks if t.net in el.nets]:        # its pieces would be the other's
+        el.tracks.remove(t)
+        el.find("net-name", t.net, f"{t.net.split('/')[-1]} is a net of items here, and a train net", t.line, t.file,
+                advice="give one of them another name")
     _join(el)
     _grid(el)
     _edge(el, area)
     _open(el)
 
 
-def _join(el):
-    """RL7: the networks; RL8: two names of one module that are one network."""
-    on = {}                                             # port -> the nets that name it
-    for t in el.tracks:
+def _maps(tracks):
+    """(port -> the nets that name it, net -> its ports)."""
+    on, ports = {}, {}
+    for t in tracks:
         for p in t.ports:
             on.setdefault(p, []).append(t.net)
-    ports = {}                                          # net -> its ports
-    for p, nets in on.items():
-        for n in nets:
-            ports.setdefault(n, []).append(p)
-    scope = {t.net: t.scope for t in el.tracks}
-    made = {t.net for t in el.tracks if t.made}
+            ports.setdefault(t.net, []).append(p)
+    return on, ports
+
+
+def networks(tracks) -> tuple:
+    """RL7: the lines with their networks: the nets that share ports, called by the outermost."""
+    on, ports = _maps(tracks)
+    made = {t.net for t in tracks if t.made}
     name = {}
     for start in ports:
         if start in name:
             continue
         seen, todo = {start}, [start]
         for n in todo:
-            new = [m for p in ports[n] for m in on[p] if m not in seen]
+            new = dict.fromkeys(m for p in ports[n] for m in on[p] if m not in seen)
             seen.update(new)
-            todo += dict.fromkeys(new)
-        whole = min(seen, key=lambda n: (n in made, n.count("/"), n))
-        name.update(dict.fromkeys(seen, whole))
-        said = {}
-        for n in sorted(seen - made):
-            said.setdefault(scope[n], []).append(n)
-        for sc, nets in sorted(said.items()):
-            if len(nets) < 2:
-                continue
-            by = _way(nets[0], nets[1], ports, on)
-            line = max(t.line for t in el.tracks if t.net in nets)
-            el.find("track-joined", ", ".join(nets), f"{nets[0]} and {nets[1]} are two train networks, and "
-                    f"are joined at {', '.join(by)} (RL8)", line, next(
-                        t.file for t in el.tracks if t.net == nets[1]),
+            todo += new
+        name.update(dict.fromkeys(seen, min(seen, key=lambda n: (n in made, n.count("/"), n))))
+    return tuple(replace(t, joined=name[t.net]) for t in tracks)
+
+
+def _join(el):
+    """The networks (RL7), and two names of one module that are one network (RL8)."""
+    el.tracks[:] = networks(el.tracks)
+    on, ports = _maps(el.tracks)
+    said = {}                                           # (network, module) -> net -> its last line
+    for t in el.tracks:
+        if not t.made:
+            said.setdefault((t.joined, t.scope), {})[t.net] = t
+    for nets in said.values():
+        if len(nets) > 1:
+            a, b = sorted(nets)[:2]
+            t = max((nets[a], nets[b]), key=lambda t: t.line)
+            el.find("track-joined", f"{a}, {b}", f"{a} and {b} are two train networks, and are joined at "
+                    f"{', '.join(_way(a, b, ports, on))} (RL8)", t.line, t.file,
                     advice="give them one name, or keep the tracks apart")
-    el.tracks[:] = [replace(t, joined=name[t.net]) for t in el.tracks]
 
 
 def _way(a, b, ports, on):

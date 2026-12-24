@@ -91,5 +91,30 @@ Modules that meet face to face (no gap, no net to write)
 - examples/mating has a four-belt bus, a science road, and a sushi road with two
   intersections; SPEC.md M45-M49 says the rest.
 
+Rails and trains
+    import Road, Tee, Station from "rails.fk"                         # examples/rails/rails.fk, where
+    # interface Road { come: in track   go: out track @4 }            # is a track each way, on the right
+    # interface Line { line: track }                                  # is one track, used both ways
+    module Straight<n> box (0, 0) (2 * $n - 1, 7) {
+      plug w: Road @(0, 6, w)
+      plug e: Road @(2 * $n - 1, 1, e)
+      track main wait: w, e                                           # a train net: which ports it joins
+    }
+    t = Tee @(0, 0)
+    a = Straight<n=14> @t.e by w                                      # meets it, face to face
+    b = Straight<n=14> @(120, 41)
+    track main: a.e, b.w                                              # laid by the toolkit, round what stands
+- `track NAME: PORTS` says a train can drive between those ports. It has no arrow, item or rate. The name is
+  the module's own; nets join where ports meet. Two names in one module are two networks, kept apart.
+- Rails you bring are a Literal. A module with a `track` line and no rails gets them laid inside its box.
+- The toolkit lays a line between two ports. For three or more, place a junction (Tee, Split) and lay to each arm.
+- The toolkit stands the signals at every rail port: write none there. `wait` says a train may stop on that
+  line. It then has a rail signal into it, and a chain signal without `wait`.
+- A track is two tiles wide: a port's cell and the next one along the edge. Rails stand on a grid of two
+  tiles, so a place a tile off is an error, and the error gives the right place. Paste at even offsets.
+- A port crosses its edge straight: an angle such as `ne` is not supported yet.
+- examples/rails/network.fk is a junction, roads, a laid track and three stations; SPEC.md part 21
+  says the rest.
+
 Many of one: `row = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal,
 out=iron-plate, n=7, along=p_out> @(-30, 12)`; row[0] is the first cell, row[-1] the last.

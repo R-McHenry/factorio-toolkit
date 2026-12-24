@@ -1,6 +1,9 @@
 """fk.rail.lay: the step that lays the track the train nets ask for and stands its signals (RL9-RL12)."""
 from __future__ import annotations
 
+# TEST: RL9 RL10 tests/test_rails.py Laying: what is laid, what it keeps off, what it cannot lay
+# TEST: RL11 RL12 tests/test_rails.py Laying: which signal stands where, and what stops one
+
 import math
 from dataclasses import dataclass
 
@@ -182,7 +185,8 @@ class _Lay:
         for p, n in net.items():
             for j in self._joints(p):
                 nets.setdefault((j.x, j.y, j.h % 8), n)
-        need = sorted(j for j in self.out if j in self.into)
+        need = sorted((j for j in self.out if j in self.into),              # by name: the same however it is turned
+                      key=lambda j: (self.out[j][2], self.into[j][2], j))
         done = set()
         for j in need:
             n = nets.get((j.x, j.y, j.h % 8))

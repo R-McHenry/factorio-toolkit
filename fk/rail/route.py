@@ -8,7 +8,7 @@ import itertools
 import math
 from typing import NamedTuple
 
-from .track import Joint, cells, ends_of, hits, on_grid, overlap, run, signal, turn
+from .track import Joint, cells, ends_of, hits, on_grid, overlap, run, signal, turn, turned, turned_cells
 
 BEND = 3.0        # what a sixteenth of a turn costs beyond its length, in tiles
 #: where the left track of a pair stands from the right one, by heading (north, north-east); the rest by turning
@@ -87,11 +87,17 @@ class _Crosses(NoRoute):
 
 
 def route(a, b, blocked, *, rails=(), cross=None, limit=400_000, again=12):
-    """:func:`_route`, and where the shortest track would lie across itself, the shortest that keeps off that place."""
-    shut = frozenset(blocked)
+    """:func:`_route`, and where the shortest track would lie across itself, the shortest that keeps off that place.
+    It is looked for with the first port turned north, so that a design turned gives the same track turned (G26)."""
+    pair = isinstance(a[0], tuple)
+    k = -(a[0] if pair else a)[2] // 4 % 4
+    ends = [tuple(turned(Joint(*j), k) for j in e) if pair else turned(Joint(*e), k) for e in (a, b)]
+    shut, rails = frozenset(turned_cells(blocked, k)), tuple(turned(p, k) for p in rails)
     for n in range(again + 1):
         try:
-            return _route(a, b, shut, rails=rails, cross=cross, limit=limit)
+            r = _route(*ends, shut, rails=rails, cross=cross, limit=limit, back=-k)
+            return r._replace(tracks=tuple(tuple(turned(j, -k) for j in t) for t in r.tracks),
+                              pieces=tuple(tuple(turned(p, -k) for p in t) for t in r.pieces))
         except _Crosses as err:
             if n == again:
                 raise
@@ -102,15 +108,16 @@ def route(a, b, blocked, *, rails=(), cross=None, limit=400_000, again=12):
             raise
 
 
-def _route(a, b, blocked, *, rails, cross, limit):
+def _route(a, b, blocked, *, rails, cross, limit, back):
     """The track from joint ``a`` (heading out of its port) to joint ``b`` (heading into the other). Each may be a
     pair of joints, the right-hand track first as driven from ``a``. ``blocked`` holds the cells that are taken.
     ``rails``: track that stands already; it is not touched, or crossed at ``cross`` tiles a time where that is given."""
     pair = isinstance(a[0], tuple)
+    said = lambda v: "{},{}".format(*turned(v, back)[-3:-1])              # as it is written          # noqa: E731
     A, B = (tuple(Joint(*j) for j in e) if pair else (Joint(*e),) for e in (a, b))
     for j in A + B:
         if not on_grid(j):
-            raise NoRoute(f"the rail end at {j.x},{j.y} is off the two-tile rail grid")
+            raise NoRoute(f"the rail end at {said(j)} is off the two-tile rail grid")
     start = (*A[0], 0)
     goal = (*B[0], 0)
     if pair:
@@ -127,7 +134,7 @@ def _route(a, b, blocked, *, rails, cross, limit):
         theirs = {(j[0], j[1], j[2] % 8) for p in rails for j in ends_of(p)}
     shut = blocked if cross is not None else blocked | under
     if _shut(tuple(j.back for j in reversed(B)), shut, pair) and not _shut(A, shut, pair):
-        raise NoRoute(f"the way into the port at {B[0].x},{B[0].y} is closed")
+        raise NoRoute(f"the way into the port at {said(B[0])} is closed")
     gx, gy, gh, _ = goal
 
     def left(x, y, h):
@@ -164,7 +171,7 @@ def _route(a, b, blocked, *, rails, cross, limit):
             prev[to] = at, m
             heapq.heappush(heap, (c + left(*to[:3]), c, to))
     else:
-        raise NoRoute(f"the way out of the port at {A[0].x},{A[0].y} is closed: only {looked} places can be reached from it"
+        raise NoRoute(f"the way out of the port at {said(A[0])} is closed: only {looked} places can be reached from it"
                       + (", for there is no room to turn" if looked < 100 else ""))
     runs = []
     while at != start:
@@ -178,7 +185,7 @@ def _route(a, b, blocked, *, rails, cross, limit):
     mine = [(k, p) for k, t in enumerate(laid) for p in enumerate(t)]
     for (ka, (na, p)), (kb, (nb, q)) in itertools.combinations(mine, 2):
         if (ka != kb or abs(na - nb) > 1) and overlap(p, q):
-            err = _Crosses(f"the shortest track crosses itself near {p.x},{p.y}")
+            err = _Crosses(f"the shortest track crosses itself near {said(p)}")
             err.cells = frozenset(cells(p) & cells(q)) or frozenset(cells(q))
             raise err
     return Route(tuple(tracks), tuple(laid), seen[goal], looked)

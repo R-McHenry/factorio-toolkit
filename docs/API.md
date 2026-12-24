@@ -26,6 +26,14 @@ plan_routes(design, layout, table, *, units=(), options: Options = Options(effor
 
 Classify standing routes and seeds against the judge (S2, S4, S5, H2, H4).
 
+### `lay_tracks`
+
+```python
+lay_tracks(design, layout, *, train: float = 24, keep_off=(), catalog=None) -> Tracked
+```
+
+Lay the track that joins the rail ports of each line of a train net where no rails join them yet, and stand the signals where rail ports are crossed (RL9-RL12).
+
 ### `route`
 
 ```python
@@ -554,6 +562,8 @@ The elaborated design: the netlist of B8.
 | `files` | `tuple` | `()` |
 | `area` | `object` | `None` |
 | `data` | `object` | `{}` |
+| `rail_ports` | `object` | `{}` |
+| `tracks` | `tuple` | `()` |
 
 ### `Instance`
 
@@ -699,6 +709,34 @@ A route piece the player owns, from a ``seed`` line or a script call (S4).
 | `piece` | `object` |  |
 | `attrs` | `tuple` | `()` |
 | `line` | `int` | `0` |
+
+### `RailPort`
+
+Where the track crosses the edge of a module (RL5). ``tracks`` is ((lane, way, (Edge, Edge)), ...): a track is two tiles wide, so it crosses the edges of two cells; ``way`` is ``in``, ``out`` or ``both``. ``fk.rail.ports`` gives the points and headings.
+
+| field | type | default |
+|---|---|---|
+| `path` | `str` |  |
+| `instance` | `str` | `''` |
+| `name` | `str` | `''` |
+| `tracks` | `tuple` | `()` |
+| `line` | `int` | `0` |
+| `file` | `str` | `''` |
+
+### `Track`
+
+One line of a train net (RL6): a train can drive between any two of ``ports``. ``net`` is the net's path, the same for every line of the name; ``joined`` is its network, named by the outermost net (RL7). ``made``: joined where two rail ports meet, with no line written.
+
+| field | type | default |
+|---|---|---|
+| `net` | `str` |  |
+| `scope` | `str` | `''` |
+| `ports` | `tuple` | `()` |
+| `wait` | `bool` | `False` |
+| `made` | `bool` | `False` |
+| `joined` | `str` | `''` |
+| `line` | `int` | `0` |
+| `file` | `str` | `''` |
 
 ### `Layout`
 
@@ -889,6 +927,31 @@ A value for a compile, with overrides for modules (by instance path) and nets (b
 | `default` | `object` |  |
 | `modules` | `tuple` | `()` |
 | `nets` | `tuple` | `()` |
+
+### `Tracked`
+
+The layout with its tracks and their signals.
+
+| field | type | default |
+|---|---|---|
+| `findings` | `tuple` | `()` |
+| `lines` | `tuple` | `()` |
+| `layout` | `object` | `None` |
+| `lines_laid` | `tuple` | `()` |
+
+### `TrackRec`
+
+What the step did for one line of a train net.
+
+| field | type | default |
+|---|---|---|
+| `net` | `str` |  |
+| `ports` | `tuple` |  |
+| `state` | `str` |  |
+| `joined` | `str` | `''` |
+| `length` | `float` | `0.0` |
+| `wait` | `bool` | `False` |
+| `reason` | `str` | `''` |
 
 ### `Judged`
 
@@ -1536,7 +1599,7 @@ What foundation asked on ``cells`` does to a standing ``name`` (a thruster or an
 
 ### `functools`
 
-A value of type `module`: `<module 'functools' from 'C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\functools.py'>`.
+A value of type `module`: `<module 'functools' from '/usr/lib/python3.12/functools.py'>`.
 
 ### `hand_cells`
 
@@ -1756,4 +1819,4 @@ Write a ``Terrain`` to its plain-text file (``fk.terrain.file``), the file ``rea
 
 ## Everything, in one list
 
-`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Obstacles`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerBudget`, `PowerNet`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `Reading`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Seen`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `capital_reads`, `check_beacons`, `check_ground`, `check_power`, `check_power_budget`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `edge_rule`, `elaborate`, `empty_space_of`, `ends`, `finding`, `force`, `force_stated`, `foundation_of`, `foundation_over_rule`, `functools`, `hand_cells`, `hold`, `join_standing`, `judge`, `judge_net`, `judge_unit`, `layout_dumps`, `layout_loads`, `lua_mode`, `material_cost`, `measure`, `merge`, `module_effects`, `not_flowing`, `out_dir`, `parse_plan`, `patch`, `picture`, `place_beacons`, `place_into`, `place_poles`, `place_roboports`, `place_routes`, `place_wires`, `plan_routes`, `platform_ground`, `play`, `power_budget`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `qualities`, `quality_roll`, `rate_plan`, `ratio`, `read_alerts`, `read_layout`, `read_plan`, `read_reading`, `read_record`, `read_terrain`, `reading_nets`, `record_table`, `remove_instance`, `remove_net`, `route`, `route_module`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `standing_tier`, `start_planner`, `stop_on`, `stop_requested`, `surface_allows`, `table_columns`, `tech_cost`, `technologies`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `upgrades_in_place`, `with_foundation`, `write_layout`, `write_terrain`
+`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Obstacles`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerBudget`, `PowerNet`, `RailPort`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `Reading`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Seen`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Track`, `TrackRec`, `Tracked`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `capital_reads`, `check_beacons`, `check_ground`, `check_power`, `check_power_budget`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `edge_rule`, `elaborate`, `empty_space_of`, `ends`, `finding`, `force`, `force_stated`, `foundation_of`, `foundation_over_rule`, `functools`, `hand_cells`, `hold`, `join_standing`, `judge`, `judge_net`, `judge_unit`, `lay_tracks`, `layout_dumps`, `layout_loads`, `lua_mode`, `material_cost`, `measure`, `merge`, `module_effects`, `not_flowing`, `out_dir`, `parse_plan`, `patch`, `picture`, `place_beacons`, `place_into`, `place_poles`, `place_roboports`, `place_routes`, `place_wires`, `plan_routes`, `platform_ground`, `play`, `power_budget`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `qualities`, `quality_roll`, `rate_plan`, `ratio`, `read_alerts`, `read_layout`, `read_plan`, `read_reading`, `read_record`, `read_terrain`, `reading_nets`, `record_table`, `remove_instance`, `remove_net`, `route`, `route_module`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `standing_tier`, `start_planner`, `stop_on`, `stop_requested`, `surface_allows`, `table_columns`, `tech_cost`, `technologies`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `upgrades_in_place`, `with_foundation`, `write_layout`, `write_terrain`
