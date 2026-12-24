@@ -323,7 +323,9 @@ Rails stand on a grid of their own, of two tiles: part 21.
   nothing leaking, every ask met, every belt of the design's own on a net or behind ports, J10),
   **short**, with counts of nets not routed, leaking, design-bound, limited by setting, and
   unresolved, or **unchecked**, where the nets are complete and belts of the design's own are on
-  none (J9). A short verdict counts those belts too. A script that does not call the judge is
+  none (J9), or **in error**, where the nets there are are complete and part of what the source says is not in the
+  layout or stands in a wrong place: an instance with no place, a port off its module's edge, a net's end that is
+  not there. A short verdict counts those belts and those errors too. A script that does not call the judge is
   judged at the end.
 - **J6.** The toolkit never stops a compile on a finding. Only source that cannot be read or a
   broken invariant stops a compile. A make script may choose to stop on anything.

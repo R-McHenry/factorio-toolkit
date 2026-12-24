@@ -5964,3 +5964,11 @@ Found while modules were written for every recipe of the game (`scripts/author.p
   thing: 79.6 minutes, where the plans it grew from had 89.9 after a long search. Part of that is their rocket silo at 3.99 MW.
 - **Whole machines, places and travel are not in it.** Nor quality, recycling, nuclear power (the kit's plant counts as power that is
   there) and other planets.
+
+## A design with errors in its source is not complete (J5)
+
+- **The fault.** The judge read the nets there were. A road that could not be placed, a module off its interface, a port off the edge of its box: each was a
+  finding of `elaborate`, and the closing line still said complete. Four highways missing from a wall of rails were called complete so.
+- **What counts:** every finding of elaboration that is not a warning, but for what is said of a sushi net's limits and end (N8, N9) and of circuits (J8).
+  None of the 46 designs of the corpus and the examples has one. A module judged by itself (`unit`) and one net (`only`) are read as before.
+
