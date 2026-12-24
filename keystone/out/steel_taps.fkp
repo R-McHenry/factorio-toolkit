@@ -1,0 +1,7 @@
+fkp 3 steel_taps
+e h0 fast-inserter 451,-85 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e c0 passive-provider-chest 451,-84
+e h1 fast-inserter 455,-85 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e c1 passive-provider-chest 455,-84
+e h2 fast-inserter 134,121 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"steel-plate","type":"item"}}'
+e c2 passive-provider-chest 135,121

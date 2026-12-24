@@ -3277,6 +3277,12 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +3m
       carry electronic-circuit 180 in @109,16 --name iron-chest --slot 9
     ]
+    [ # far coal for the mall's steel, whose pit is dug out by hour 17, and more steel for the robots (make_coalturn2.py)
+      decon 163,57,164,58
+      at +15s
+      paste out/coal_turn2.fkp @0,0 ghosts force
+      paste out/steel_taps.fkp @0,0 ghosts
+    ]
     [ # refineries, tanks and what else nobody makes yet, on the yard's second bench
       recipe @286,190 assembling-machine-2 oil-refinery
       when have steel-plate >= 90

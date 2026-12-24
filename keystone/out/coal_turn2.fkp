@@ -1,0 +1,22 @@
+fkp 3 coal_turn2
+e s splitter 166,57 W
+e a165 transport-belt 165,57 W
+e b165 transport-belt 165,58 S
+e a164 transport-belt 164,57 W
+e a163 transport-belt 163,57 W
+e a162 transport-belt 162,57 W
+e a161 transport-belt 161,57 W
+e u1 underground-belt 160,57 W ug=in
+e u2 underground-belt 155,57 W ug=out
+e a154 transport-belt 154,57 W
+e a153 transport-belt 153,57 W
+e a152 transport-belt 152,57 W
+e a151 transport-belt 151,57 W
+e a150 transport-belt 150,57 W
+e a149 transport-belt 149,57 W
+e a148 transport-belt 148,57 W
+e a147 transport-belt 147,57 W
+e a146 transport-belt 146,57 W
+e a145 transport-belt 145,57 W
+e a144 transport-belt 144,57 W
+e e transport-belt 143,57 N
