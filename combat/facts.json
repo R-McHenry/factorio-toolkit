@@ -1,0 +1,1525 @@
+{
+ "defences": {
+  "artillery-turret": {
+   "cooldown": 200,
+   "damage": 1,
+   "hp": 2000,
+   "min": 32,
+   "range": 224,
+   "resists": {
+    "acid": [
+     3,
+     0.20000000298023224
+    ],
+    "explosion": [
+     15,
+     0.30000001192092896
+    ],
+    "fire": [
+     15,
+     0.5
+    ],
+    "impact": [
+     50,
+     0.5
+    ],
+    "physical": [
+     15,
+     0.30000001192092896
+    ]
+   }
+  },
+  "behemoth-worm-turret": {
+   "cooldown": 4,
+   "damage": 96,
+   "hp": 3000,
+   "min": 0,
+   "range": 48,
+   "resists": {
+    "explosion": [
+     10,
+     0.30000001192092896
+    ],
+    "fire": [
+     3,
+     0.699999988079071
+    ],
+    "laser": [
+     0,
+     0.800000011920929
+    ],
+    "physical": [
+     10,
+     0
+    ]
+   }
+  },
+  "big-worm-turret": {
+   "cooldown": 4,
+   "damage": 72,
+   "hp": 1500,
+   "min": 0,
+   "range": 38,
+   "resists": {
+    "explosion": [
+     10,
+     0.30000001192092896
+    ],
+    "fire": [
+     3,
+     0.699999988079071
+    ],
+    "laser": [
+     0,
+     0.5
+    ],
+    "physical": [
+     10,
+     0
+    ]
+   }
+  },
+  "flamethrower-turret": {
+   "cooldown": 4,
+   "damage": 1,
+   "hp": 1400,
+   "min": 6,
+   "range": 30,
+   "resists": {
+    "fire": [
+     0,
+     1
+    ]
+   }
+  },
+  "gate": {
+   "hp": 350,
+   "resists": {
+    "acid": [
+     0,
+     0.800000011920929
+    ],
+    "explosion": [
+     10,
+     0.30000001192092896
+    ],
+    "fire": [
+     0,
+     1
+    ],
+    "impact": [
+     45,
+     0.6000000238418579
+    ],
+    "laser": [
+     0,
+     0.699999988079071
+    ],
+    "physical": [
+     3,
+     0.20000000298023224
+    ]
+   }
+  },
+  "gun-turret": {
+   "cooldown": 6,
+   "damage": 1,
+   "hp": 400,
+   "min": 0,
+   "range": 18,
+   "resists": {}
+  },
+  "land-mine": {
+   "hp": 15,
+   "resists": {}
+  },
+  "laser-turret": {
+   "cooldown": 40,
+   "damage": 2,
+   "hp": 1000,
+   "min": 0,
+   "range": 24,
+   "resists": {}
+  },
+  "medium-worm-turret": {
+   "cooldown": 4,
+   "damage": 48,
+   "hp": 500,
+   "min": 0,
+   "range": 30,
+   "resists": {
+    "explosion": [
+     5,
+     0.15000000596046448
+    ],
+    "fire": [
+     2,
+     0.5
+    ],
+    "laser": [
+     0,
+     0.20000000298023224
+    ],
+    "physical": [
+     5,
+     0
+    ]
+   }
+  },
+  "railgun-turret": {
+   "cooldown": 170,
+   "damage": 1,
+   "hp": 4000,
+   "min": 3.5,
+   "range": 40,
+   "resists": {}
+  },
+  "rocket-turret": {
+   "cooldown": 120,
+   "damage": 1,
+   "hp": 1500,
+   "min": 15,
+   "range": 36,
+   "resists": {}
+  },
+  "small-worm-turret": {
+   "cooldown": 4,
+   "damage": 36,
+   "hp": 200,
+   "min": 0,
+   "range": 25,
+   "resists": {}
+  },
+  "stone-wall": {
+   "hp": 350,
+   "resists": {
+    "acid": [
+     0,
+     0.800000011920929
+    ],
+    "explosion": [
+     10,
+     0.30000001192092896
+    ],
+    "fire": [
+     0,
+     1
+    ],
+    "impact": [
+     45,
+     0.6000000238418579
+    ],
+    "laser": [
+     0,
+     0.699999988079071
+    ],
+    "physical": [
+     3,
+     0.20000000298023224
+    ]
+   }
+  },
+  "tesla-turret": {
+   "cooldown": 120,
+   "damage": 1,
+   "hp": 2000,
+   "min": 0,
+   "range": 30,
+   "resists": {}
+  }
+ },
+ "game": "2.1.28",
+ "groups": {
+  "max_gathering_unit_groups": 30,
+  "max_group_gathering_time": 36000,
+  "max_group_radius": 30,
+  "max_unit_group_size": 200,
+  "max_wait_time_for_late_members": 7200,
+  "min_group_gathering_time": 3600
+ },
+ "research": {
+  "artillery-shell-damage-1": {
+   "effects": [
+    [
+     "ammo-damage",
+     "artillery-shell",
+     0.1
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack",
+    "space-science-pack",
+    "metallurgic-science-pack"
+   ],
+   "units": 500
+  },
+  "artillery-shell-speed-1": {
+   "effects": [
+    [
+     "gun-speed",
+     "artillery-shell",
+     1
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack",
+    "space-science-pack",
+    "metallurgic-science-pack"
+   ],
+   "units": 500
+  },
+  "electric-weapons-damage-1": {
+   "effects": [
+    [
+     "ammo-damage",
+     "beam",
+     0.3
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack"
+   ],
+   "units": 250
+  },
+  "electric-weapons-damage-2": {
+   "effects": [
+    [
+     "ammo-damage",
+     "beam",
+     0.4
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack",
+    "space-science-pack"
+   ],
+   "units": 500
+  },
+  "electric-weapons-damage-3": {
+   "effects": [
+    [
+     "ammo-damage",
+     "tesla",
+     0.7
+    ],
+    [
+     "ammo-damage",
+     "electric",
+     0.7
+    ],
+    [
+     "ammo-damage",
+     "beam",
+     0.6
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack",
+    "space-science-pack",
+    "electromagnetic-science-pack"
+   ],
+   "units": 1000
+  },
+  "electric-weapons-damage-4": {
+   "effects": [
+    [
+     "ammo-damage",
+     "tesla",
+     0.7
+    ],
+    [
+     "ammo-damage",
+     "electric",
+     0.7
+    ],
+    [
+     "ammo-damage",
+     "beam",
+     0.3
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack",
+    "space-science-pack",
+    "electromagnetic-science-pack"
+   ],
+   "units": 125
+  },
+  "laser-shooting-speed-1": {
+   "effects": [
+    [
+     "gun-speed",
+     "laser",
+     0.1
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack"
+   ],
+   "units": 50
+  },
+  "laser-shooting-speed-2": {
+   "effects": [
+    [
+     "gun-speed",
+     "laser",
+     0.2
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack"
+   ],
+   "units": 100
+  },
+  "laser-shooting-speed-3": {
+   "effects": [
+    [
+     "gun-speed",
+     "laser",
+     0.3
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack"
+   ],
+   "units": 200
+  },
+  "laser-shooting-speed-4": {
+   "effects": [
+    [
+     "gun-speed",
+     "laser",
+     0.3
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack"
+   ],
+   "units": 200
+  },
+  "laser-shooting-speed-5": {
+   "effects": [
+    [
+     "gun-speed",
+     "laser",
+     0.4
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack"
+   ],
+   "units": 200
+  },
+  "laser-shooting-speed-6": {
+   "effects": [
+    [
+     "gun-speed",
+     "laser",
+     0.4
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack"
+   ],
+   "units": 350
+  },
+  "laser-shooting-speed-7": {
+   "effects": [
+    [
+     "gun-speed",
+     "laser",
+     0.5
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack"
+   ],
+   "units": 450
+  },
+  "laser-weapons-damage-1": {
+   "effects": [
+    [
+     "ammo-damage",
+     "laser",
+     0.2
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack"
+   ],
+   "units": 100
+  },
+  "laser-weapons-damage-2": {
+   "effects": [
+    [
+     "ammo-damage",
+     "laser",
+     0.2
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack"
+   ],
+   "units": 200
+  },
+  "laser-weapons-damage-3": {
+   "effects": [
+    [
+     "ammo-damage",
+     "laser",
+     0.3
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack"
+   ],
+   "units": 300
+  },
+  "laser-weapons-damage-4": {
+   "effects": [
+    [
+     "ammo-damage",
+     "laser",
+     0.4
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack"
+   ],
+   "units": 400
+  },
+  "laser-weapons-damage-5": {
+   "effects": [
+    [
+     "ammo-damage",
+     "laser",
+     0.5
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack"
+   ],
+   "units": 500
+  },
+  "laser-weapons-damage-6": {
+   "effects": [
+    [
+     "ammo-damage",
+     "laser",
+     0.7
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack"
+   ],
+   "units": 600
+  },
+  "laser-weapons-damage-7": {
+   "effects": [
+    [
+     "ammo-damage",
+     "laser",
+     0.7
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack",
+    "space-science-pack"
+   ],
+   "units": 7
+  },
+  "physical-projectile-damage-1": {
+   "effects": [
+    [
+     "ammo-damage",
+     "bullet",
+     0.1
+    ],
+    [
+     "turret-attack",
+     "gun-turret",
+     0.1
+    ],
+    [
+     "ammo-damage",
+     "shotgun-shell",
+     0.1
+    ]
+   ],
+   "packs": [
+    "automation-science-pack"
+   ],
+   "units": 100
+  },
+  "physical-projectile-damage-2": {
+   "effects": [
+    [
+     "ammo-damage",
+     "bullet",
+     0.1
+    ],
+    [
+     "turret-attack",
+     "gun-turret",
+     0.1
+    ],
+    [
+     "ammo-damage",
+     "shotgun-shell",
+     0.1
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack"
+   ],
+   "units": 200
+  },
+  "physical-projectile-damage-3": {
+   "effects": [
+    [
+     "ammo-damage",
+     "bullet",
+     0.2
+    ],
+    [
+     "turret-attack",
+     "gun-turret",
+     0.2
+    ],
+    [
+     "ammo-damage",
+     "shotgun-shell",
+     0.2
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack"
+   ],
+   "units": 300
+  },
+  "physical-projectile-damage-4": {
+   "effects": [
+    [
+     "ammo-damage",
+     "bullet",
+     0.2
+    ],
+    [
+     "turret-attack",
+     "gun-turret",
+     0.2
+    ],
+    [
+     "ammo-damage",
+     "shotgun-shell",
+     0.2
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack"
+   ],
+   "units": 400
+  },
+  "physical-projectile-damage-5": {
+   "effects": [
+    [
+     "ammo-damage",
+     "bullet",
+     0.2
+    ],
+    [
+     "turret-attack",
+     "gun-turret",
+     0.2
+    ],
+    [
+     "ammo-damage",
+     "shotgun-shell",
+     0.2
+    ],
+    [
+     "ammo-damage",
+     "cannon-shell",
+     0.9
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack"
+   ],
+   "units": 500
+  },
+  "physical-projectile-damage-6": {
+   "effects": [
+    [
+     "ammo-damage",
+     "bullet",
+     0.2
+    ],
+    [
+     "turret-attack",
+     "gun-turret",
+     0.2
+    ],
+    [
+     "ammo-damage",
+     "shotgun-shell",
+     0.4
+    ],
+    [
+     "ammo-damage",
+     "cannon-shell",
+     1.3
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack"
+   ],
+   "units": 600
+  },
+  "physical-projectile-damage-7": {
+   "effects": [
+    [
+     "ammo-damage",
+     "bullet",
+     0.2
+    ],
+    [
+     "turret-attack",
+     "gun-turret",
+     0.2
+    ],
+    [
+     "ammo-damage",
+     "shotgun-shell",
+     0.4
+    ],
+    [
+     "ammo-damage",
+     "cannon-shell",
+     1
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack",
+    "space-science-pack"
+   ],
+   "units": 7
+  },
+  "railgun-damage-1": {
+   "effects": [
+    [
+     "ammo-damage",
+     "railgun",
+     0.4
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack",
+    "space-science-pack",
+    "metallurgic-science-pack",
+    "agricultural-science-pack"
+   ],
+   "units": 500
+  },
+  "railgun-shooting-speed-1": {
+   "effects": [
+    [
+     "gun-speed",
+     "railgun",
+     0.15
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack",
+    "space-science-pack",
+    "electromagnetic-science-pack",
+    "cryogenic-science-pack"
+   ],
+   "units": 500
+  },
+  "refined-flammables-1": {
+   "effects": [
+    [
+     "ammo-damage",
+     "flamethrower",
+     0.2
+    ],
+    [
+     "turret-attack",
+     "flamethrower-turret",
+     0.2
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack"
+   ],
+   "units": 100
+  },
+  "refined-flammables-2": {
+   "effects": [
+    [
+     "ammo-damage",
+     "flamethrower",
+     0.2
+    ],
+    [
+     "turret-attack",
+     "flamethrower-turret",
+     0.2
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack"
+   ],
+   "units": 200
+  },
+  "refined-flammables-3": {
+   "effects": [
+    [
+     "ammo-damage",
+     "flamethrower",
+     0.2
+    ],
+    [
+     "turret-attack",
+     "flamethrower-turret",
+     0.2
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack"
+   ],
+   "units": 300
+  },
+  "refined-flammables-4": {
+   "effects": [
+    [
+     "ammo-damage",
+     "flamethrower",
+     0.3
+    ],
+    [
+     "turret-attack",
+     "flamethrower-turret",
+     0.3
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack"
+   ],
+   "units": 400
+  },
+  "refined-flammables-5": {
+   "effects": [
+    [
+     "ammo-damage",
+     "flamethrower",
+     0.3
+    ],
+    [
+     "turret-attack",
+     "flamethrower-turret",
+     0.3
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack"
+   ],
+   "units": 500
+  },
+  "refined-flammables-6": {
+   "effects": [
+    [
+     "ammo-damage",
+     "flamethrower",
+     0.4
+    ],
+    [
+     "turret-attack",
+     "flamethrower-turret",
+     0.4
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack",
+    "space-science-pack"
+   ],
+   "units": 600
+  },
+  "refined-flammables-7": {
+   "effects": [
+    [
+     "ammo-damage",
+     "flamethrower",
+     0.2
+    ],
+    [
+     "turret-attack",
+     "flamethrower-turret",
+     0.2
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack",
+    "space-science-pack",
+    "agricultural-science-pack"
+   ],
+   "units": 7
+  },
+  "stronger-explosives-1": {
+   "effects": [
+    [
+     "ammo-damage",
+     "grenade",
+     0.25
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack"
+   ],
+   "units": 100
+  },
+  "stronger-explosives-2": {
+   "effects": [
+    [
+     "ammo-damage",
+     "grenade",
+     0.2
+    ],
+    [
+     "ammo-damage",
+     "landmine",
+     0.2
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack"
+   ],
+   "units": 200
+  },
+  "stronger-explosives-3": {
+   "effects": [
+    [
+     "ammo-damage",
+     "rocket",
+     0.3
+    ],
+    [
+     "ammo-damage",
+     "grenade",
+     0.2
+    ],
+    [
+     "ammo-damage",
+     "landmine",
+     0.2
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack"
+   ],
+   "units": 300
+  },
+  "stronger-explosives-4": {
+   "effects": [
+    [
+     "ammo-damage",
+     "rocket",
+     0.4
+    ],
+    [
+     "ammo-damage",
+     "grenade",
+     0.2
+    ],
+    [
+     "ammo-damage",
+     "landmine",
+     0.2
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack"
+   ],
+   "units": 400
+  },
+  "stronger-explosives-5": {
+   "effects": [
+    [
+     "ammo-damage",
+     "rocket",
+     0.5
+    ],
+    [
+     "ammo-damage",
+     "grenade",
+     0.2
+    ],
+    [
+     "ammo-damage",
+     "landmine",
+     0.2
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack",
+    "space-science-pack"
+   ],
+   "units": 500
+  },
+  "stronger-explosives-6": {
+   "effects": [
+    [
+     "ammo-damage",
+     "rocket",
+     0.6
+    ],
+    [
+     "ammo-damage",
+     "grenade",
+     0.2
+    ],
+    [
+     "ammo-damage",
+     "landmine",
+     0.2
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack",
+    "space-science-pack"
+   ],
+   "units": 600
+  },
+  "stronger-explosives-7": {
+   "effects": [
+    [
+     "ammo-damage",
+     "rocket",
+     0.5
+    ],
+    [
+     "ammo-damage",
+     "grenade",
+     0.2
+    ],
+    [
+     "ammo-damage",
+     "landmine",
+     0.2
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack",
+    "space-science-pack",
+    "agricultural-science-pack"
+   ],
+   "units": 7
+  },
+  "weapon-shooting-speed-1": {
+   "effects": [
+    [
+     "gun-speed",
+     "bullet",
+     0.1
+    ],
+    [
+     "gun-speed",
+     "shotgun-shell",
+     0.1
+    ]
+   ],
+   "packs": [
+    "automation-science-pack"
+   ],
+   "units": 100
+  },
+  "weapon-shooting-speed-2": {
+   "effects": [
+    [
+     "gun-speed",
+     "bullet",
+     0.2
+    ],
+    [
+     "gun-speed",
+     "shotgun-shell",
+     0.2
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack"
+   ],
+   "units": 200
+  },
+  "weapon-shooting-speed-3": {
+   "effects": [
+    [
+     "gun-speed",
+     "bullet",
+     0.2
+    ],
+    [
+     "gun-speed",
+     "shotgun-shell",
+     0.2
+    ],
+    [
+     "gun-speed",
+     "rocket",
+     0.5
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack"
+   ],
+   "units": 300
+  },
+  "weapon-shooting-speed-4": {
+   "effects": [
+    [
+     "gun-speed",
+     "bullet",
+     0.3
+    ],
+    [
+     "gun-speed",
+     "shotgun-shell",
+     0.3
+    ],
+    [
+     "gun-speed",
+     "rocket",
+     0.7
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack"
+   ],
+   "units": 400
+  },
+  "weapon-shooting-speed-5": {
+   "effects": [
+    [
+     "gun-speed",
+     "bullet",
+     0.3
+    ],
+    [
+     "gun-speed",
+     "shotgun-shell",
+     0.4
+    ],
+    [
+     "gun-speed",
+     "cannon-shell",
+     0.8
+    ],
+    [
+     "gun-speed",
+     "rocket",
+     0.9
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack"
+   ],
+   "units": 500
+  },
+  "weapon-shooting-speed-6": {
+   "effects": [
+    [
+     "gun-speed",
+     "bullet",
+     0.4
+    ],
+    [
+     "gun-speed",
+     "shotgun-shell",
+     0.4
+    ],
+    [
+     "gun-speed",
+     "cannon-shell",
+     1.5
+    ],
+    [
+     "gun-speed",
+     "rocket",
+     1.3
+    ]
+   ],
+   "packs": [
+    "automation-science-pack",
+    "logistic-science-pack",
+    "military-science-pack",
+    "chemical-science-pack",
+    "utility-science-pack"
+   ],
+   "units": 600
+  }
+ },
+ "units": {
+  "behemoth-biter": {
+   "cooldown": 50,
+   "hp": 3000,
+   "pollution": 400,
+   "range": 1.5,
+   "resists": {
+    "explosion": [
+     12,
+     0.10000000149011612
+    ],
+    "physical": [
+     12,
+     0.10000000149011612
+    ]
+   },
+   "speed": 0.30000001192092896
+  },
+  "behemoth-spitter": {
+   "cooldown": 100,
+   "hp": 1500,
+   "pollution": 200,
+   "range": 16,
+   "resists": {
+    "explosion": [
+     0,
+     0.30000001192092896
+    ]
+   },
+   "speed": 0.15000000596046448
+  },
+  "big-biter": {
+   "cooldown": 35,
+   "hp": 375,
+   "pollution": 80,
+   "range": 1.5,
+   "resists": {
+    "explosion": [
+     0,
+     0.10000000149011612
+    ],
+    "physical": [
+     8,
+     0.10000000149011612
+    ]
+   },
+   "speed": 0.23000000417232513
+  },
+  "big-spitter": {
+   "cooldown": 100,
+   "hp": 200,
+   "pollution": 30,
+   "range": 15,
+   "resists": {
+    "explosion": [
+     0,
+     0.15000000596046448
+    ]
+   },
+   "speed": 0.15000000596046448
+  },
+  "biter-spawner": {
+   "behemoth-biter": [
+    [
+     0.9,
+     0
+    ],
+    [
+     1,
+     0.3
+    ]
+   ],
+   "big-biter": [
+    [
+     0.5,
+     0
+    ],
+    [
+     1,
+     0.4
+    ]
+   ],
+   "medium-biter": [
+    [
+     0.2,
+     0
+    ],
+    [
+     0.6,
+     0.3
+    ],
+    [
+     0.7,
+     0.1
+    ]
+   ],
+   "small-biter": [
+    [
+     0,
+     0.3
+    ],
+    [
+     0.6,
+     0
+    ]
+   ]
+  },
+  "medium-biter": {
+   "cooldown": 35,
+   "hp": 75,
+   "pollution": 20,
+   "range": 1,
+   "resists": {
+    "explosion": [
+     0,
+     0.10000000149011612
+    ],
+    "physical": [
+     4,
+     0.10000000149011612
+    ]
+   },
+   "speed": 0.23999999463558197
+  },
+  "medium-spitter": {
+   "cooldown": 100,
+   "hp": 50,
+   "pollution": 12,
+   "range": 14,
+   "resists": {
+    "explosion": [
+     0,
+     0.10000000149011612
+    ]
+   },
+   "speed": 0.16500000655651093
+  },
+  "small-biter": {
+   "cooldown": 35,
+   "hp": 15,
+   "pollution": 4,
+   "range": 0.5,
+   "resists": {},
+   "speed": 0.20000000298023224
+  },
+  "small-spitter": {
+   "cooldown": 100,
+   "hp": 10,
+   "pollution": 4,
+   "range": 13,
+   "resists": {},
+   "speed": 0.1850000023841858
+  },
+  "spitter-spawner": {
+   "behemoth-spitter": [
+    [
+     0.9,
+     0
+    ],
+    [
+     1,
+     0.3
+    ]
+   ],
+   "big-spitter": [
+    [
+     0.5,
+     0
+    ],
+    [
+     1,
+     0.4
+    ]
+   ],
+   "medium-spitter": [
+    [
+     0.4,
+     0
+    ],
+    [
+     0.7,
+     0.3
+    ],
+    [
+     0.9,
+     0.1
+    ]
+   ],
+   "small-biter": [
+    [
+     0,
+     0.3
+    ],
+    [
+     0.35,
+     0
+    ]
+   ],
+   "small-spitter": [
+    [
+     0.25,
+     0
+    ],
+    [
+     0.5,
+     0.3
+    ],
+    [
+     0.7,
+     0
+    ]
+   ]
+  }
+ }
+}

@@ -116,6 +116,20 @@ script.on_event(defines.events.on_train_changed_state, function(e)
   end
 end)
 
+-- The waves of a test (O10, fk/oracle/waves.py). On a surface that has a record in storage.fk_waves, by its index, every death
+-- is written down at its tick: an enemy's by its name, anything else's by its name and place.
+script.on_event(defines.events.on_entity_died, function(e)
+  local w = storage.fk_waves and storage.fk_waves[e.entity.surface_index]
+  if not w then return end
+  local n, p = e.entity.name, e.entity.position
+  if e.entity.force.name == "enemy" then
+    w.killed[n] = (w.killed[n] or 0) + 1
+    w.last = e.tick
+  else
+    w.lost[#w.lost + 1] = {n, p.x, p.y, e.tick - w.from, e.cause and e.cause.valid and e.cause.name or ""}
+  end
+end)
+
 script.on_init(function()
   local ms = game.map_settings
   ms.pollution.enabled = false

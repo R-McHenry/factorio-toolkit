@@ -1,0 +1,10 @@
+{
+ "green": {"evo": 0.2, "research": ["gun-turret", "stone-wall", "physical-projectile-damage-2", "weapon-shooting-speed-2"],
+           "ammo": {"gun-turret": "firearm-magazine"}},
+ "black": {"evo": 0.45, "research": ["physical-projectile-damage-3", "weapon-shooting-speed-3", "refined-flammables-1", "stronger-explosives-2", "land-mine", "flamethrower"],
+           "ammo": {"gun-turret": "piercing-rounds-magazine"}},
+ "blue": {"evo": 0.7, "research": ["physical-projectile-damage-5", "weapon-shooting-speed-5", "laser-weapons-damage-4", "laser-shooting-speed-4", "refined-flammables-3", "stronger-explosives-3", "laser-turret", "land-mine"],
+          "ammo": {"gun-turret": "piercing-rounds-magazine", "rocket-turret": "rocket"}},
+ "yellow": {"evo": 0.95, "research": ["physical-projectile-damage-6", "weapon-shooting-speed-6", "laser-weapons-damage-6", "laser-shooting-speed-7", "refined-flammables-5", "stronger-explosives-4", "laser-turret", "land-mine"],
+            "ammo": {"gun-turret": "piercing-rounds-magazine", "rocket-turret": "rocket"}}
+}
