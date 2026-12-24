@@ -258,6 +258,8 @@ def least(text):
         for item in ("low-density-structure", "processing-unit", "rocket-fuel"): keep = keep.replace(f'["{item}"] = 100', f'["{item}"] = 250'); assert f'["{item}"] = 250' in keep, item
         keep, n = re.subn(r'\["refined-concrete"\] = 100, ', "", keep); assert n == 1; keep, n = re.subn(r'\["lubricant-barrel"\] = 5, ', "", keep); assert n == 1      # her foundry takes twenty for each foundry and never stops: eighteen stood ready, and she waited over Nauvis for concrete nobody made any more
         text = text[:k] + keep + text[e:]; text = text.replace('["4"] = {', '["4"] = {["refined-concrete"] = 200, ["lubricant-barrel"] = 20, ', 1)      # ten foundries; more from M11 on, with the lime rounds' parts. The barrels: all thirty go once, and nobody sends the empty ones back; asked for by the list for good they held her over Nauvis
+    if text.startswith('local PLANET = "fulgora"'):      # spare rods and fast belts, which the bench made to the piece: no more came, and she waited over Nauvis with Gleba's first load
+        for item in ("fast-transport-belt", "lightning-rod"): text, n = re.subn(rf'(\["keep"\] = \{{[^}}]*?)\["{item}"\] = \d+, ', r"\1", text); assert n == 1, item
     m = re.search(r'\["keep"\] = (\{[^}]*\})', text)
     return text if not m else text[:m.start()] + f'["stay"] = {m[1]}, ' + text[m.start():]
 
