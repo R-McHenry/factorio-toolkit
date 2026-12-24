@@ -3,7 +3,8 @@ from base import *
 if __name__ == "__main__":
     st = Stands("h15.json"); r = st.readings[0]; L = r.layout; site, box = rect(180, 98, 221, 146), rect(178, 97, 237, 146)
     # all of the old works and what brought it its goods inside the box goes; poles only where the new works stand
-    drop = [k for k, e in L.entities.items() if tuple(L.xy(e)) in (site if is_pole(e) else box) and e.name != "roboport"]
+    wells = {tuple(l.split()[3].split(",")) for l in open(os.path.join(OUT, "m4_wells.fkp")) if l.startswith("e ") and "pipe" in l}; through = {(int(x), int(y)) for x, y in wells}      # the crude's way to the refineries, down column 223: cleared once with the rest, and M4 stood without oil for hours
+    drop = [k for k, e in L.entities.items() if tuple(L.xy(e)) in (site if is_pole(e) else box) and e.name != "roboport" and tuple(L.xy(e)) not in through]
     left = L.with_entities(remove=drop); st.readings[0] = dataclasses.replace(r, layout=left); st.cells = cells(left)
     print(len(drop), "pieces go; of", len(set(drop)), "poles", sum(is_pole(L.entities[k]) for k in drop))
     open(os.path.join(OUT, "m10c_old.fkp"), "w").write("fkp 3 m10c_old\n" + "".join(f"e o{n} {L.entities[k].name} {L.xy(L.entities[k])[0]},{L.xy(L.entities[k])[1]}\n" for n, k in enumerate(drop) if L.xy(L.entities[k])[0] > 217))

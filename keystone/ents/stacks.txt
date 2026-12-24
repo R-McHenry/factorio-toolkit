@@ -33,3 +33,6 @@ heat-pipe 50
 spoilage 200
 stone 50
 sulfur 50
+underground-belt 50
+fast-underground-belt 50
+fast-splitter 50

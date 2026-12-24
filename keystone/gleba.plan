@@ -300,7 +300,7 @@ from fulgora
   game --file out/cargo_gleba.lua hub=swallow trip=keep as=gleba
   game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=gleba as=home3
   game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<500 nauvis:firearm-magazine>1100,ice>100,low-density-structure>60,processing-unit>60 gleba:agricultural-science-pack>450      # straight there and back: the packs spoil in an hour, and "loaded" would wait for a full press and a thousand plates; what it does wait for is its rounds and the parts of the rocket that sends the packs up
-  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=18
+  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26
   save gleba
 ]
 on keep repeat 1m when alert no-research do research rocketry productivity-module planet-discovery-gleba

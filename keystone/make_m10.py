@@ -8,17 +8,17 @@ fkp = m7.fkp
 put = lambda name, text: open(os.path.join(OUT, name), "w").write(text)
 # what comes home: lists of our own in the freighter's hub, written with Spine's cargo script
 src = open(os.path.join(HERE, "..", "spine", "out", "cargo_nauvis.lua")).read(); i, j = src.index("local TRIPS = {"), src.index("local FROM = ")
-src = src[:i] + 'local TRIPS = {["foundries"] = {["foundry"] = 5, ["calcite"] = 1000}, ["plants"] = {["electromagnetic-plant"] = 18}, ["calcite"] = {["calcite"] = 1000}}\n' + src[j:].replace('["foundry"] = "vulcanus"', '["calcite"] = "vulcanus", ["foundry"] = "vulcanus"', 1)
+src = src[:i] + 'local TRIPS = {["foundries"] = {["foundry"] = 5, ["calcite"] = 1000}, ["plants"] = {["electromagnetic-plant"] = 26}, ["more"] = {["foundry"] = 9, ["calcite"] = 1000}, ["calcite"] = {["calcite"] = 1000}}\n' + src[j:].replace('["foundry"] = "vulcanus"', '["calcite"] = "vulcanus", ["foundry"] = "vulcanus"', 1)
 assert '["calcite"] = "vulcanus"' in src; put("cargo_yard.lua", least(src))
 fkp("calcite_tap", [f"h inserter 7,-76 W {m7.LIM('calcite', 1500)}", "c passive-provider-chest 8,-76"])
 fkp("heavybarrel", ["m assembling-machine-2 279,114 recipe=heavy-oil-barrel", "h inserter 278,116 S", "c steel-chest 278,117", "o inserter 280,116 N", "oc passive-provider-chest 280,117"])
-GUARD = [(300, -158), (262, -156), (214, -142), (198, -104), (316, -167), (338, -202), (370, -214)]
+GUARD = [(300, -158), (262, -156), (214, -142), (198, -104), (316, -167), (360, -196), (370, -214)]
 def put_in(c, *goods): return [q for g, n in goods for q in (f"  when have {g} >= {min(n, 1000)}", f"  carry {g} {n} in @{c} --name steel-chest")]
 def goods(bench, item, total, *rows):
     (x, y), chests = B[bench]; return [f"  recipe @{x},{y} assembling-machine-2 {item}"] + [q for (cx, cy), row in zip(chests, rows) for q in put_in(f"{cx},{cy}", *row)] + [f"  when made {item} >= {total}"]
 def silo(k): return ["  recipe @66,37 assembling-machine-2 rocket-silo", "  recipe @62,37 assembling-machine-2 concrete"] + put_in("59,37", ("stone-brick", 250), ("iron-ore", 50)) + put_in("69,33", ("stone-brick", 250), ("iron-ore", 50)) + put_in("69,36", ("steel-plate", 500)) + ["  at +2m"] + put_in("69,37", ("steel-plate", 500), ("processing-unit", 200)) + put_in("69,38", ("pipe", 100), ("electric-engine-unit", 200)) + [f"  when made rocket-silo >= {k}"]
 if __name__ == "__main__":
-    F = [(read_layout(os.path.join(OUT, n + ".fkp"))) for n in ("m10a", "m10a_fuel", "m10a_water", "m10a_frame", "m10a_ports")]; busy = set().union(*(cells(l) for l in F)) | Stands("h15.json").cells | HARD
+    F = [(read_layout(os.path.join(OUT, n + ".fkp"))) for n in ("m10a", "m10a_fuel", "m10a_water", "m10a_frame", "m10a_ports", "m11a", "m11a_gp", "m11a_mine", "m11a_frame", "m11a_ports", "m11b", "m11b_frame", "m11b_ports") if os.path.exists(os.path.join(OUT, n + ".fkp"))]; busy = set().union(*(cells(l) for l in F)) | Stands("h15.json").cells | HARD
     for x, y in GUARD:
         hit = {(x + a, y + b) for a in range(-1, 9) for b in range(-1, 7)} & busy
         if hit: print("guard", (x, y), "on something:", sorted(hit)[:4])

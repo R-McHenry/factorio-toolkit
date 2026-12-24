@@ -11,9 +11,26 @@ game --file lua/lend.lua 283,194 electromagnetic-plant=18 offshore-pump=1 boiler
 [ # the ground: two ports, a strike on the nests by the lake, the others and their guards
   p1: paste out/m10a_frame.fkp @0,0 ghosts
   p2: paste out/m10a_ports.fkp @0,0 ghosts
-  at +6m
-  at +6m
-  at +6m
+  at +12m
+  game --file lua/creep.lua go port=296,-160 reach=50 blocks=5 rounds=16
+  at +12m
+  game --file lua/creep.lua go port=344,-178 reach=50 blocks=5 rounds=16
+  at +12m
+  game --file lua/creep.lua back port=320,-170 reach=90 keep=299,-159,308,-152;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;315,-168,324,-161;359,-197,368,-190;369,-215,378,-208      # home again
+  paste out/guns12.fkp @300,-158 ghosts force
+  game --file lua/arm.lua 299,-159,307,-153 firearm-magazine=15
+  paste out/guns12.fkp @262,-156 ghosts force
+  game --file lua/arm.lua 261,-157,269,-151 firearm-magazine=15
+  paste out/guns12.fkp @214,-142 ghosts force
+  game --file lua/arm.lua 213,-143,221,-137 firearm-magazine=15
+  paste out/guns12.fkp @198,-104 ghosts force
+  game --file lua/arm.lua 197,-105,205,-99 firearm-magazine=15
+  paste out/guns12.fkp @316,-167 ghosts force
+  game --file lua/arm.lua 315,-168,323,-162 firearm-magazine=15
+  paste out/guns12.fkp @360,-196 ghosts force
+  game --file lua/arm.lua 359,-197,367,-191 firearm-magazine=15
+  paste out/guns12.fkp @370,-214 ghosts force
+  game --file lua/arm.lua 369,-215,377,-209 firearm-magazine=15
   when research coal-liquefaction and built p1 and built p2
   w: paste out/m10a_water.fkp @0,0 ghosts
   l: paste out/m10a.fkp @0,0 ghosts
@@ -35,10 +52,8 @@ game --file lua/lend.lua 283,194 electromagnetic-plant=18 offshore-pump=1 boiler
 ]
 [ when built d2 and have electromagnetic-plant >= 18 and have processing-unit >= 200      # M4's circuits go only when everything for the new ones lies there
   decon 178,97,217,146
-  decon 223,106,223,107
   decon 218,109,224,109
   decon 224,110,224,125
-  decon 223,117,223,118
   decon 221,120,221,120
   decon 231,122,237,122
   decon 223,123,223,123
@@ -52,7 +67,6 @@ game --file lua/lend.lua 283,194 electromagnetic-plant=18 offshore-pump=1 boiler
   decon 229,126,229,138
   decon 231,126,231,129
   decon 218,128,219,128
-  decon 223,128,223,129
   decon 237,128,237,129
   decon 218,129,218,130
   decon 225,129,225,131
@@ -68,7 +82,6 @@ game --file lua/lend.lua 283,194 electromagnetic-plant=18 offshore-pump=1 boiler
   decon 225,136,225,137
   decon 226,137,226,137
   decon 230,137,230,138
-  decon 223,139,223,140
   decon 237,139,237,140
   decon 231,140,231,140
   decon 233,140,234,140

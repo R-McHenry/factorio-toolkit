@@ -13,6 +13,12 @@ w: paste out/m5a_way.fkp @0,0 ghosts
   game --file lua/arm.lua 447,99,455,105 firearm-magazine=15
   g3: paste out/guns12.fkp @396,71 ghosts force
   game --file lua/arm.lua 395,70,403,76 firearm-magazine=15
+  g4: paste out/guns12.fkp @438,90 ghosts force
+  game --file lua/arm.lua 437,89,445,95 firearm-magazine=15
+  g5: paste out/guns12.fkp @436,79 ghosts force
+  game --file lua/arm.lua 435,78,443,84 firearm-magazine=15
+  g6: paste out/guns12.fkp @416,74 ghosts force
+  game --file lua/arm.lua 415,73,423,79 firearm-magazine=15
   when research uranium-mining and built g0 and built g1 and built g2
   dr: paste out/m5a_drills.fkp @0,0 ghosts force
   when built dr and research uranium-processing

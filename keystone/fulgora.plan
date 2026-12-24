@@ -152,7 +152,7 @@ from m7
   game --file out/cargo_fulgora.lua hub=swallow trip=keep as=fulgora
   game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=fulgora as=home2
   game --file out/cargo_yard.lua hub=swallow trip=plants as=yardf
-  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=18
+  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26
   save fulgora
 ]
 on keep repeat 1m when alert no-research do research planet-discovery-fulgora electric-energy-accumulators bulk-inserter logistics-2 planet-discovery-gleba

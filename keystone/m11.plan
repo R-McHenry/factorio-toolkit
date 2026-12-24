@@ -1,0 +1,141 @@
+# M11: plastic, purple, yellow (written by make_m11.py)
+from m10
+[ # red belts for the coal, refineries, turrets for the new ground
+  recipe @286,190 assembling-machine-2 fast-transport-belt
+  when have iron-gear-wheel >= 900
+  carry iron-gear-wheel 900 in @289,189 --name steel-chest
+  when have transport-belt >= 180
+  carry transport-belt 180 in @289,190 --name steel-chest
+  at +2m
+  when have iron-gear-wheel >= 900
+  carry iron-gear-wheel 900 in @289,189 --name steel-chest
+  when have transport-belt >= 180
+  carry transport-belt 180 in @289,190 --name steel-chest
+  when made fast-transport-belt >= 687
+  recipe @286,190 assembling-machine-2 fast-underground-belt
+  when have iron-gear-wheel >= 160
+  carry iron-gear-wheel 160 in @289,189 --name steel-chest
+  when have underground-belt >= 8
+  carry underground-belt 8 in @289,190 --name steel-chest
+  when made fast-underground-belt >= 8
+  recipe @286,190 assembling-machine-2 fast-splitter
+  when have iron-gear-wheel >= 30
+  carry iron-gear-wheel 30 in @289,189 --name steel-chest
+  when have electronic-circuit >= 30
+  carry electronic-circuit 30 in @289,190 --name steel-chest
+  when have splitter >= 3
+  carry splitter 3 in @289,191 --name steel-chest
+  when made fast-splitter >= 4
+  recipe @286,190 assembling-machine-2 oil-refinery
+  when have steel-plate >= 90
+  carry steel-plate 90 in @289,189 --name steel-chest
+  when have iron-gear-wheel >= 60
+  carry iron-gear-wheel 60 in @289,190 --name steel-chest
+  when have electronic-circuit >= 60
+  carry electronic-circuit 60 in @289,190 --name steel-chest
+  when have pipe >= 60
+  carry pipe 60 in @289,191 --name steel-chest
+  when have stone-brick >= 60
+  carry stone-brick 60 in @289,191 --name steel-chest
+  when made oil-refinery >= 12
+  recipe @286,190 assembling-machine-2 storage-tank
+  when have iron-plate >= 40
+  carry iron-plate 40 in @289,189 --name steel-chest
+  when have steel-plate >= 10
+  carry steel-plate 10 in @289,190 --name steel-chest
+  when made storage-tank >= 4
+  decon 338,-121,338,-121      # the yard's own unbarrelling asks no more: the next heavy oil is the plastic works'
+  when have barrel >= 10
+  carry barrel 10 in @278,117 --name steel-chest
+  recipe @286,190 assembling-machine-2 gun-turret
+  when have iron-plate >= 1000 and have iron-gear-wheel >= 500 and have copper-plate >= 500
+  carry iron-plate 1000 in @289,189 --name steel-chest
+  carry iron-gear-wheel 500 in @289,190 --name steel-chest
+  carry copper-plate 500 in @289,191 --name steel-chest
+  at +12m
+  when have iron-plate >= 1000 and have iron-gear-wheel >= 500 and have copper-plate >= 500
+  carry iron-plate 1000 in @289,189 --name steel-chest
+  carry iron-gear-wheel 500 in @289,190 --name steel-chest
+  carry copper-plate 500 in @289,191 --name steel-chest
+]
+[ # nine foundries more from Vulcanus
+  game --file out/cargo_yard.lua hub=swallow trip=more as=yardv
+  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 calcite=1000 foundry=9 electromagnetic-plant=8
+]
+[ # the nests round the new ground, then its guards
+  game --file lua/creep.lua go port=204,-134 reach=50 blocks=4 rounds=16
+  at +12m
+  game --file lua/creep.lua go port=204,-134 reach=50 blocks=4 rounds=16
+  at +12m
+  game --file lua/creep.lua back port=204,-134 reach=70 keep=299,-159,308,-152;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;315,-168,324,-161;359,-197,368,-190;369,-215,378,-208;315,-243,324,-236;261,-235,270,-228;205,-223,214,-216;173,-197,182,-190;417,-175,426,-168;147,-119,156,-112;99,-131,108,-124;59,-131,68,-124;21,-121,30,-114;21,-79,30,-72
+  at +3m
+  p: paste out/m11a_ports.fkp @0,0 ghosts
+  f: paste out/m11a_frame.fkp @0,0 ghosts
+  q: paste out/m11b_ports.fkp @0,0 ghosts
+  r: paste out/m11b_frame.fkp @0,0 ghosts
+  when built p and built f and built q and built r
+  save m11p
+  when have gun-turret >= 12
+  paste out/guns12.fkp @316,-242 ghosts force
+  game --file lua/arm.lua 315,-243,323,-237 firearm-magazine=15
+  at +1m
+  when have gun-turret >= 12
+  paste out/guns12.fkp @262,-234 ghosts force
+  game --file lua/arm.lua 261,-235,269,-229 firearm-magazine=15
+  at +1m
+  when have gun-turret >= 12
+  paste out/guns12.fkp @206,-222 ghosts force
+  game --file lua/arm.lua 205,-223,213,-217 firearm-magazine=15
+  at +1m
+  when have gun-turret >= 12
+  paste out/guns12.fkp @174,-196 ghosts force
+  game --file lua/arm.lua 173,-197,181,-191 firearm-magazine=15
+  at +1m
+  when have gun-turret >= 12
+  paste out/guns12.fkp @418,-174 ghosts force
+  game --file lua/arm.lua 417,-175,425,-169 firearm-magazine=15
+  at +1m
+  when have gun-turret >= 12
+  paste out/guns12.fkp @148,-118 ghosts force
+  game --file lua/arm.lua 147,-119,155,-113 firearm-magazine=15
+  at +1m
+  when have gun-turret >= 12
+  paste out/guns12.fkp @100,-130 ghosts force
+  game --file lua/arm.lua 99,-131,107,-125 firearm-magazine=15
+  at +1m
+  when have gun-turret >= 12
+  paste out/guns12.fkp @60,-130 ghosts force
+  game --file lua/arm.lua 59,-131,67,-125 firearm-magazine=15
+  at +1m
+  when have gun-turret >= 12
+  paste out/guns12.fkp @22,-120 ghosts force
+  game --file lua/arm.lua 21,-121,29,-115 firearm-magazine=15
+  at +1m
+  when have gun-turret >= 12
+  paste out/guns12.fkp @22,-78 ghosts force
+  game --file lua/arm.lua 21,-79,29,-73 firearm-magazine=15
+]
+[ # plastic
+  when built f and built p and made fast-transport-belt >= 687 and made oil-refinery >= 12
+  w: paste out/m11a_water.fkp @0,0 ghosts
+  g: paste out/m11a_gp.fkp @0,0 ghosts
+  l: paste out/m11a.fkp @0,0 ghosts
+  m: paste out/m11a_mine.fkp @0,0 ghosts
+  when built w and built g and built l and built m
+  save m11a
+]
+[ # yellow: robots feed it
+  y: paste out/m11c_frame.fkp @0,0 ghosts
+  z: paste out/m11c.fkp @0,0 ghosts
+  when built z
+  save m11c
+]
+[ # purple
+  when built q and built r and have foundry >= 9 and have electromagnetic-plant >= 8
+  b: paste out/m11b.fkp @0,0 ghosts
+  when built b
+  o: paste out/m11b_ore.fkp @0,0 ghosts force
+  save m11b
+]
+on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack mining-productivity-2
+end +900m
