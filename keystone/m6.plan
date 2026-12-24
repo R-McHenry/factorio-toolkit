@@ -5,6 +5,7 @@ game --file ../spine/lua/first.lua solar-energy      # the station's panels: beh
   decon 139,134,139,134
   at +10s
   paste out/home_iron.fkp @0,0 ghosts
+  paste out/iron_share.fkp @0,0 ghosts force      # the line that feeds M4's circuits ran thin beside two full ones: 5 processing units a minute, drawn for 18 (make_coalturn2.py)
 ]
 paste out/yard_frame.fkp @0,0 ghosts
 [ # the starter pack, the first rocket
