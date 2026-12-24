@@ -2338,17 +2338,17 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # what the trips carry and nothing here makes yet
       m7_h: paste out/m7_home.fkp @0,0 ghosts
       recipe @286,190 assembling-machine-2 solar-panel
-      when have copper-plate >= 170
+      when have copper-plate >= 165
       carry copper-plate 100 in @289,189 --name steel-chest --slot 3
-      carry copper-plate 70 in @289,189 --name steel-chest --slot 4
-      when have steel-plate >= 170
+      carry copper-plate 65 in @289,189 --name steel-chest --slot 4
+      when have steel-plate >= 165
       carry steel-plate 100 in @289,190 --name steel-chest --slot 3
-      carry steel-plate 70 in @289,190 --name steel-chest --slot 4
-      when have electronic-circuit >= 510
+      carry steel-plate 65 in @289,190 --name steel-chest --slot 4
+      when have electronic-circuit >= 495
       carry electronic-circuit 200 in @289,191 --name steel-chest --slot 4
       carry electronic-circuit 200 in @289,191 --name steel-chest --slot 5
-      carry electronic-circuit 110 in @289,191 --name steel-chest --slot 6
-      when made solar-panel >= 62
+      carry electronic-circuit 95 in @289,191 --name steel-chest --slot 6
+      when made solar-panel >= 61
       recipe @286,190 assembling-machine-2 requester-chest
       when have steel-chest >= 8
       carry steel-chest 8 in @289,189 --name steel-chest --slot 5
@@ -3391,7 +3391,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry steel-plate 55 in @289,190 --name steel-chest --slot 30
       when have electronic-circuit >= 165
       carry electronic-circuit 165 in @289,191 --name steel-chest --slot 22
-      when made solar-panel >= 73
+      when made solar-panel >= 72
       recipe @286,190 assembling-machine-2 heat-exchanger
       when have copper-plate >= 200
       carry copper-plate 100 in @289,189 --name steel-chest --slot 47
