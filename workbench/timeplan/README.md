@@ -8,4 +8,6 @@ What makes it optimistic: machines are real numbers, nothing has a place, belts 
 biters. The table `WITH` (belts, inserters, poles that go down with each machine) and 0.5 s of the player's time per thing placed are guesses.
 Productivity modules and beacons are left out, which makes it pessimistic there. Technologies outside the way to the silo are left out too.
 
-With technologies that open gradually, 60 minutes is not enough and 90 is: no plan under these assumptions beats a time in between.
+**A true bound** (`t3.py`): let technologies open gradually, and let a machine or a technology count for the whole step in which it arrives. No plan in
+this model can do better than that, and in 60 minutes it reaches 0.83 of the goal, so 60 minutes is impossible here. 75 is not ruled out.
+Plans that keep every rule (`free.py`) are the other side.

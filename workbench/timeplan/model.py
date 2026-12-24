@@ -43,7 +43,8 @@ def recipes(techs):
     R['pump oil'] = ({}, {'crude-oil': OIL}, 1, ('oil',), 'oil-gathering'); R['pump water'] = ({}, {'water': 1200}, 1, ('water',), 'steam-power')
     return R
 class Plan:
-    def __init__(self, goal, techs, dts, act=0.5, rate_goal=None, extra=WITH, keep=None, hand=1.0):
+    def __init__(self, goal, techs, dts, act=0.5, rate_goal=None, extra=WITH, keep=None, hand=1.0, early=False, big=400):
+        # `early`: what is put down or learned in a step counts for all of that step. No real run can do better, so the answer is a true bound.
         self.dt = dts; n = len(dts); self.n = n; self.techs = sorted(techs); R = recipes(techs)
         want = set(goal) | set(KIND) | {i for w in extra.values() for i in w} | {i['name'] if isinstance(i, dict) else i[0] for k in techs if D['technology'][k].get('unit') for i in D['technology'][k]['unit']['ingredients']} | {'lab', 'coal'} | {(D['technology'][k].get('research_trigger') or {}).get('item') for k in techs} - {None}
         want = {w for w in want if isinstance(w, str)}; use = {}; ch = True
@@ -91,14 +92,14 @@ class Plan:
             for i in self.items: self.bal[i, t] = row([(('S', i, t), 1), (('S', i, t + 1), -1)] + out[i], 0, 0 if D['item'].get(i) or D['fluid'].get(i) or 1 else math.inf)
             for k in kinds:
                 if t + 1 < n: row([(('N', k, t + 1), 1), (('N', k, t), -1), (('put', k, t), -1)], 0, 0)
-                if k not in ('lab', 'steam-engine'): row([(('x', r, q, t), 1) for r, q in run if q == k] + [(('N', k, t), -1)], -math.inf, 0, ('machines', k, t))
-            row([(('f', k, t), T[k]['unit']['count'] * T[k]['unit']['time']) for k in self.techs if T[k].get('unit')] + [(('N', 'lab', t), -dt)], -math.inf, 0, ('machines', 'lab', t))
-            row([(('x', r, k, t), KIND[k][1] / 1e6) for r, k in run] + [(('N', 'steam-engine', t), -0.9)] + ([(('N', 'lab', t), 0.062)]), -math.inf, 0, ('power', t))
+                if k not in ('lab', 'steam-engine'): row([(('x', r, q, t), 1) for r, q in run if q == k] + [(('N', k, t), -1)] + ([(('put', k, t), -1)] if early else []), -math.inf, 0, ('machines', k, t))
+            row([(('f', k, t), T[k]['unit']['count'] * T[k]['unit']['time']) for k in self.techs if T[k].get('unit')] + [(('N', 'lab', t), -dt)] + ([(('put', 'lab', t), -dt)] if early else []), -math.inf, 0, ('machines', 'lab', t))
+            row([(('x', r, k, t), KIND[k][1] / 1e6) for r, k in run] + [(('N', 'steam-engine', t), -0.9)] + ([(('put', 'steam-engine', t), -0.9)] if early else []) + ([(('N', 'lab', t), 0.062)]), -math.inf, 0, ('power', t))
             row([(('x', r, k, t), (KIND[k][2] + KIND[k][1]) * dt / 1e6) for r, k in run] + [(('N', 'lab', t), 0.062 * dt)] + [(('burn', f, t), -v / 1e6) for f, v in FUEL.items()], -math.inf, 0, ('fuel', t))
             row([(('h', r, t), 1) for r in hands], -math.inf, dt * hand, ('hand craft', t))
             row([(('dig', o, t), 1) for o in ('iron-ore', 'copper-ore', 'coal', 'stone', 'wood')] + [(('put', k, t), act * (1 + sum(extra.get(k, {}).values()))) for k in kinds], -math.inf, dt, ('player', t))
             for k in self.techs:
-                row([(('z', k, t), 1)] + [(('f', k, s), -1) for s in range(t)], -math.inf, 0)
+                row([(('z', k, t), 1)] + [(('f', k, s), -1) for s in range(t + bool(early))], -math.inf, 0)
                 if t: row([(('z', k, t), 1), (('z', k, t - 1), -1)], 0, math.inf)
                 for p in L(T[k].get('prerequisites')): row([(('f', k, t), 1), (('z', p, t), -1)], -math.inf, 0)
                 g = T[k].get('research_trigger')
@@ -111,7 +112,7 @@ class Plan:
             for r, v in use.items():
                 if v[4]:
                     for q, k in run:
-                        if q == r: self.big[r, k, t] = row([(('x', r, k, t), 1), (('z', v[4], t), -400)], -math.inf, 0)
+                        if q == r: self.big[r, k, t] = row([(('x', r, k, t), 1), (('z', v[4], t), -big)], -math.inf, 0)
                     if r in hands: row([(('h', r, t), 1), (('z', v[4], t), -dts[t] * hand)], -math.inf, 0)
         for i in self.items: self.fix(('S', i, 0), START.get(i, 0) if i not in ('burner-mining-drill', 'stone-furnace') else 0)
         for k in kinds: self.fix(('N', k, 0), START.get(k, 0))
