@@ -167,6 +167,18 @@ class Catalog:
         """Every recipe row the fixture holds, in fixture order (a read-only copy)."""
         return list(self._recipes.values())
 
+    def entities(self) -> list[dict]:
+        """Every entity row the data set holds, in its order (a read-only copy, as ``recipes``)."""
+        return list(self._entities.values())
+
+    def burns(self, name) -> dict:
+        """{fuel: joules an item} of every fuel the burner ``name`` takes, by its fuel categories; {} for
+        an entity that burns nothing."""
+        row = _facts.entity(_quality.base(name))
+        cats = row.get("fuel_categories") or ()
+        return {n: r["fuel_value_j"] for n, r in sorted((_facts.load().get("fuels") or {}).items())
+                if r.get("category") in cats}
+
     def electric_poles(self) -> list[dict]:
         """Every electric-pole prototype, strongest first (supply area, then wire reach)."""
         rows = [row for row in self._entities.values()

@@ -259,7 +259,9 @@ Rails stand on a grid of their own, of two tiles: part 21.
   this connection. It is not a prediction of flow. Flow in a running game is measured, not
   promised.
 - **A2.** Asks are taken at nominal machine speed: the machine's full speed with its modules
-  and beacons, times `duty=` where the player wrote one.
+  and beacons, times `duty=` where the player wrote one. An item a recipe both takes and makes (the
+  uranium-235 of kovarex enrichment) has its whole figure on each side: a port that feeds it asks all
+  that is taken, one that empties it all that is made.
 - **A3.** There is one ask table. It holds a figure for each connection and a total for each
   net. It is computed once, before routing, and stored. The router routes to it and the judge
   grades against it. No other figure is used for either purpose.
@@ -714,6 +716,7 @@ Rails stand on a grid of their own, of two tiles: part 21.
   regenerated from a running game by a tool of the toolkit. The default data set is the
   supported game's (C3); another is read from another mod set into a data set of its own name
   and chosen for a compile by that name, once. A file a named data set lacks is the default's.
+  A script reads it through the catalog: every entity and every recipe, and what a burner burns.
 - **F4.** A technology's prerequisites, the recipes it unlocks and its cost are data from the
   game: units, time per unit and science packs per unit for one researched in labs, or the
   trigger for one researched by doing something. A total over prerequisites is the script's own
@@ -1258,7 +1261,8 @@ poles, roboports and beacons.
   A box with more than one pipe connection, an entity without the box, or a name that is no
   entity of the Literal is an error that names the edges to write instead (M4).
 - **M41.** A cell port that names a fluid is the fluid box of that fluid of the machine it
-  stands on (M17). A pipe meets the box at any of its pipe connections that is free, and two
+  stands on (M17), the one that takes it for an `in` port and the one that gives it for an `out`
+  port where the recipe has both. A pipe meets the box at any of its pipe connections that is free, and two
   boxes of one net that meet connection on connection are joined with nothing placed. A box
   that is an end of a net passes the net's fluid on to what its other connections join, one way
   where the game's connection is one way: boilers side by side share their water through their

@@ -44,14 +44,14 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
     idle = set(not_flowing)
     rates = {}
 
-    def machine(key):
+    def machine(key, way):
         if key not in rates:
             from . import nominal
             from ..facts.catalog import Catalog
             nonlocal catalog
             catalog = catalog or Catalog.load()
-            rates[key] = nominal.machine_rates(design.layout, design.layout.entities[key], catalog)
-        return rates[key]
+            rates[key] = nominal.machine_sides(design.layout, design.layout.entities[key], catalog)
+        return rates[key][way != "in"]
     rows, nets, found, lines = [], [], [], []
     # Where nets meet at a port (J7), the port passes on what stands behind it: as a driver of
     # one net it has the supply of the net it is a consumer of, and as a consumer the need of
@@ -99,9 +99,9 @@ def asks(design, *, policy=_policy.automatic, catalog=None, not_flowing=()) -> A
             return True, float(c.rate)
         duty = c.duty if c.duty is not None else 1.0
         if port is not None and port.machine and not port.rate_written:         # M20, A2
-            r = machine(port.machine)       # the machine's rate of what this connection carries
+            r = machine(port.machine, port.way)     # its rate of what this connection carries
             # M35: an item at another quality is another item, so by its full name
-            return True, sum(abs(r.get(i, 0.0)) for i in (mine(c, items) or c.items)) * duty
+            return True, sum(r.get(i, 0.0) for i in (mine(c, items) or c.items)) * duty
         if port is not None and port.rate is not None:                          # A5
             return True, float(port.rate) * duty
         return False, None

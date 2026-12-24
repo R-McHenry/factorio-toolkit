@@ -732,16 +732,15 @@ class _Elab:
             key = litmod.machine_of(mine, port, self.root, self.cat)
             items, rate = port.items, port.rate
             if key is not None:
-                rates = nominal.machine_rates(layout, self.entities[key], self.cat)
-                sign = -1 if port.way == "in" else 1
+                rates = nominal.machine_sides(layout, self.entities[key], self.cat)[port.way != "in"]
                 if not items and pp not in self.idle_boxes:
-                    items = (tuple(sorted(i for i, r in rates.items() if r * sign > 0))
+                    items = (tuple(sorted(i for i, r in rates.items() if r > 0))
                              # a burner on mixed fuel takes its fuels as written (N12, N13)
                              + (nominal.fuel_items(self.entities[key], self.cat)
                                 if port.way == "in" else ()),)
                 if rate is None:
                     flat = list(dict.fromkeys(i for lane in items for i in lane))
-                    rate = sum(abs(rates.get(i, 0.0)) for i in flat) if flat else None
+                    rate = sum(rates.get(i, 0.0) for i in flat) if flat else None
             flat = [i.split("@")[0] for lane in items for i in lane]
             fluid = bool(flat) and all(self.cat.is_fluid(i) for i in flat)
             self.ports[pp] = dataclasses.replace(port, items=items, rate=rate, machine=key,

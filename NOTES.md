@@ -5798,3 +5798,18 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
 - **Not covered:** ports at an angle, raised rails, a junction designed by the toolkit, a track across a standing one, a Stack
   whose cells hold rail ports, `fk oracle` on trains.
 - The version is `0.4.2+rails`, since saved results are keyed on it.
+
+## Pipes in narrow cells, and an item taken and made (A2, M14, M41, P2)
+
+Found while modules were written for every recipe of the game (`scripts/author.py`).
+
+- **A pipe may stand beside another fluid's pipe-to-ground** unless the open side of it is on the pipe. The fluid router kept off every
+  neighbour of a foreign carrier, so in a cell three wide a second fluid had no way under the pipe of the first.
+- **A fluid net that failed although it was placed first** is now tried last in the next pass. The passes put what failed first, so where
+  the first one failed every pass had the same order.
+- **A fluid net is held to the box of the module it is written in,** as belts are. The router read the cells it is kept off only from
+  a flag no caller set any more, so in a call with several modules a pipe could go round outside its own.
+- **An item a recipe takes and makes** was asked at the difference on both sides (coal liquefaction: 13 heavy oil a second in, where it is 5).
+  `machine_sides` has each side; `machine_rates` is still the difference. Coal liquefaction's two heavy-oil boxes were read as one.
+- `Catalog.entities()` and `Catalog.burns(name)` are new calls for scripts: a script could list recipes and not machines or fuels.
+- Saved results are keyed on the version, which this change leaves as it is: whoever merges it names a new one.

@@ -28,7 +28,7 @@ from ..facts import rates as _rates
 from ..facts import sets as _sets
 from ..facts.catalog import REACTOR_FUEL_S, STEAM_PER_S, HEAT_W
 
-__all__ = ["machine_rates", "beacon_effect", "port_rate", "is_machine", "fuel_entries",
+__all__ = ["machine_rates", "machine_sides", "beacon_effect", "port_rate", "is_machine", "fuel_entries",
            "fuel_items", "burner_fuels"]
 
 #: the entity types that have a rate of their own
@@ -246,11 +246,24 @@ def _roll(makes: dict, effect: float, catalog) -> dict:
 
 def machine_rates(layout, entity, catalog, duty: float | None = None) -> dict:
     """{item: items per second}, negative for what the machine takes and positive for what it
-    makes, at nominal speed (A2). A machine with no recipe gives {}."""
+    makes, at nominal speed (A2); an item it both takes and makes is the difference
+    (``machine_sides`` has each). A machine with no recipe gives {}."""
+    takes, makes = machine_sides(layout, entity, catalog, duty)
+    out = {k: -v for k, v in takes.items()}
+    for k, v in makes.items():
+        _add(out, k, v)
+    return {k: v for k, v in out.items() if abs(v) > _EPS}
+
+
+def machine_sides(layout, entity, catalog, duty: float | None = None) -> tuple:
+    """({item: what the machine takes a second}, {item: what it makes a second}) at nominal speed
+    (A2). An item on both sides (the uranium-235 of kovarex enrichment) has its whole figure on
+    each: that is what the hands and pipes there carry. A machine with no recipe gives ({}, {})."""
+    # TEST: A2 tests/test_asks_both_sides.py an item taken and made has each side's figure
     name = _quality.base(entity.name)
     kind = _kind(catalog, name)
     if kind not in _MACHINE_KINDS or not catalog.has_entity(name):
-        return {}
+        return {}, {}
     row = _facts.entity(name) or {}
     cat_row = catalog.entity(name)
     key = _quality.key(name, entity.attr("quality"))
@@ -258,18 +271,17 @@ def machine_rates(layout, entity, catalog, duty: float | None = None) -> dict:
     fuel = entity.attr("fuel")
     if fuel in ("", "[]"):                          # a parameter left empty: not given
         fuel = None
-    out: dict = {}
 
     # what is made and taken at full speed, before modules
     if kind in ("assembling-machine", "furnace", "rocket-silo"):
         if not recipe:
-            return {}
+            return {}, {}
         rname, rq = _quality.split(recipe)
         if not catalog.has_recipe(rname):
-            return {}
+            return {}, {}
         speed = _quality.machine_speed(key, cat_row.get("crafting_speed"))
         if speed is None:
-            return {}
+            return {}, {}
         takes, makes = catalog.recipe_rates(recipe, speed)
         rrow = _facts.load()["recipes"].get(rname) or {}
         recipe_effects = rrow.get("effects")
@@ -283,7 +295,7 @@ def machine_rates(layout, entity, catalog, duty: float | None = None) -> dict:
         takes, makes, wet = {}, {}, {}
         recipe_effects, productive, cap, mining = None, True, None, True
         if speed is None:
-            return {}
+            return {}, {}
         if resource:
             t = _facts.mining_time(resource)
             if t:
@@ -309,7 +321,7 @@ def machine_rates(layout, entity, catalog, duty: float | None = None) -> dict:
             try:
                 rate = _rates.pump_rate(name)
             except NotImplementedError:
-                return {}
+                return {}, {}
         takes, makes = {}, {"water": float(rate)}
         recipe_effects, productive, cap, mining, speed, wet = None, False, None, False, 1.0, {}
     elif kind == "boiler":
@@ -335,7 +347,7 @@ def machine_rates(layout, entity, catalog, duty: float | None = None) -> dict:
             fuel = None                                 # counted
         recipe_effects, productive, cap, mining, speed, wet = None, False, None, False, 1.0, {}
     else:                                               # a lab: its packs depend on the research
-        return {}
+        return {}, {}
 
     # modules and beacons (A2)
     effects = _slotted(_modules(entity), row, recipe_effects)
@@ -364,10 +376,6 @@ def machine_rates(layout, entity, catalog, duty: float | None = None) -> dict:
     if qeff > 0 and scalable and not mining:
         makes = _roll(makes, qeff, catalog)
 
-    for k, v in takes.items():
-        _add(out, k, -v)
-    for k, v in makes.items():
-        _add(out, k, v)
     # what a burner burns
     if row.get("burner") and kind != "reactor":
         # one fuel: energy use over its fuel value. A set name or a list (`fuel=fuel`,
@@ -376,15 +384,17 @@ def machine_rates(layout, entity, catalog, duty: float | None = None) -> dict:
         # TEST: N10 a stone furnace on `fuel` asks its ore and no fuel rate; on `coal` 0.0225/s
         entries = fuel_entries(fuel)
         if len(entries) == 1 and not _sets.is_set(entries[0]):
-            _add(out, entries[0], -_fuel_use(name, row, entries[0], cons))
+            takes = dict(takes)
+            _add(takes, entries[0], _fuel_use(name, row, entries[0], cons))
         elif not entries:
             _fuel_use(name, row, None, cons)            # raises, listing the options
         else:
             _check_fuels(name, row, entries)
 
     if duty is not None:
-        out = _scaled(out, float(duty))
-    return {k: v for k, v in out.items() if abs(v) > _EPS}
+        takes, makes = _scaled(takes, float(duty)), _scaled(makes, float(duty))
+    return ({k: v for k, v in takes.items() if abs(v) > _EPS},
+            {k: v for k, v in makes.items() if abs(v) > _EPS})
     # TEST: A2 full speed with modules and beacons, times duty
 
 
@@ -396,7 +406,8 @@ def port_rate(design, port, catalog) -> float | None:
     entity = design.layout.entities.get(port.machine)
     if entity is None:
         return None
-    rates = machine_rates(design.layout, entity, catalog)
+    takes, makes = machine_sides(design.layout, entity, catalog)
+    rates = takes if port.way == "in" else makes
     names = [i for lane in port.items
              for i in (lane if isinstance(lane, (tuple, list, set, frozenset)) else (lane,))]
     total = 0.0

@@ -293,6 +293,7 @@ class _World:
         self.box = box
         self.occ = set(occ)
         self.owner = {}                      # tile -> the net of the fluid carrier on it
+        self.open = {}                       # a pipe-to-ground's tile -> the tile its open side is on
         self.reserve = {}                    # connection tile -> net, None (nobody), _CONTESTED
         self.ends = {0: set(), 1: set()}     # axis -> tiles of pipe-to-ground ends
         self.spans = {0: set(), 1: set()}    # axis -> tiles strictly inside a pair
@@ -326,6 +327,8 @@ class _World:
             # 2.1: across a fluid port's edge, the nets the port joins meet on purpose
             mine = self.cross.get((t, n), ()) or self.xcon.get((t, n), ())
             mine = mine if net in mine else (net,)
+            if self.open.get(n, t) != t:
+                continue                    # a pipe-to-ground whose open side is elsewhere: no joint
             if self.owner.get(n, net) not in mine:
                 return False
             r = self.reserve.get(n)
@@ -343,18 +346,21 @@ class _World:
     def take(self, path, net):
         for tile, kind, d in path:
             self.owner[tile] = net
+            self.open.pop(tile, None)
             if kind != PIPE:
                 self.ends[_axis(d)].add(tile)
+                dx, dy = _STEP[(d + 8) % 16 if kind == "ug_in" else d]
+                self.open[tile] = (tile[0] + dx, tile[1] + dy)
         for (a, ka, _da), (b, kb, db) in zip(path, path[1:]):
             if ka == "ug_in" and kb == "ug_out":
                 self.spans[_axis(db)] |= set(_between(a, b))
 
     def snapshot(self):
         return (dict(self.owner), {k: set(v) for k, v in self.ends.items()},
-                {k: set(v) for k, v in self.spans.items()})
+                {k: set(v) for k, v in self.spans.items()}, dict(self.open))
 
     def restore(self, snap):
-        self.owner, self.ends, self.spans = snap[0], snap[1], snap[2]
+        self.owner, self.ends, self.spans, self.open = snap
 
 
 def _world(flat, lay, cat, nets_all, blocked, box, keep, standing=((), ())):
@@ -431,6 +437,9 @@ def _world(flat, lay, cat, nets_all, blocked, box, keep, standing=((), ())):
                 w.owner[t] = e.net
             if e.name == PTG or cat.kind(e.name) == "pipe-to-ground":
                 w.ends[_axis(e.dir or 0)] |= tiles
+                dx, dy = _STEP[(e.dir or 0) % 16]
+                for t in tiles:
+                    w.open[t] = (t[0] + dx, t[1] + dy)
             continue
         w.occ |= cat.water_cells(e.name, e.cell, e.dir)
         for b in _boxes(cat, e):
@@ -873,8 +882,9 @@ class Pass:
                  region_of=None, pipe=None, standing=None, jump=None):
         from . import route as routemod
         self.flat, self.layout, self.cat, self.limit = flat, lay, cat, limit
-        # PLAN-FOOTPRINT wave 2: route.region_of(net, ends), the tiles a footprint keeps a net off
-        self.region_of = region_of if getattr(region_of, "on", False) else None
+        # M14: route.region_of(net, ends), the cells outside the module a net is written in
+        # TEST: M14 tests/test_router_fluid_cells.py the pipes of a cell stand inside its box
+        self.region_of = region_of
         # the pipe world's box leaves its last column and row out (``_World.inside``)
         b = lay.box or (0, 0, -1, -1)
         self.box = box or (b[0], b[1], b[2] + 1, b[3] + 1)
@@ -920,7 +930,7 @@ class Pass:
         return got
 
     def region(self, net):
-        """The tiles ``route --avoid/--within`` keep ``net`` off (``route._region_ground``), its
+        """The cells ``net`` is kept off (M14, ``route._regions_of``), its
         own ends (the connection tiles reserved for it, a port's edge, its carriers) left free."""
         if self.region_of is None:
             return set()
@@ -976,6 +986,7 @@ class Pass:
         # 2.1.29: retries stop once one routes no more nets than the best before it; each placed
         # every fluid net again, len(order) + 1 times (12+ min on the 20261030-2352 world)
         last = 0
+        tried = set()
         took = spent = 0
         left = None                    # 3.0: the retry budget, set by the first pass's failures
         for attempt in range(len(order) + 1):
@@ -1017,7 +1028,11 @@ class Pass:
                 left = float(budget) * SEARCHES_A_SECOND * sum(1 for n in failed if n in ends)
             if len(added) == len(order):
                 break
-            order = [n for n in order if n in failed] + [n for n in order if n not in failed]
+            tried.add(tuple(order))
+            short, done = [n for n in order if n in failed], [n for n in order if n not in failed]
+            order = short + done
+            if tuple(order) in tried:       # what failed went first already: the others first, then
+                order = done + short
         if best is None:
             w.restore(_copy(snap0))
             return {}, {}, dict(failed0)
@@ -1029,7 +1044,7 @@ class Pass:
 def _copy(snap):
     """A ``_World.snapshot`` the world may change without touching the one copied."""
     return (dict(snap[0]), {k: set(v) for k, v in snap[1].items()},
-            {k: set(v) for k, v in snap[2].items()})
+            {k: set(v) for k, v in snap[2].items()}, dict(snap[3]))
 
 
 def route(flat, lay, cat, nets, blocked=(), box=None, limit=60000, budget=None, jobs=None,
