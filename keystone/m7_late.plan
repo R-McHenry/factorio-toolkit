@@ -140,8 +140,8 @@ game --file spider.lua deploy surface=nauvis x=0 y=-10 radius=6 label=kit-spider
 ]
 on look repeat 5s when done wh0 do game --file lua/vlook.lua
 on parts repeat 1m when time > 0 do game --file lua/rockets.lua
-on keep repeat 1m when alert no-research do research space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba
-on boardv repeat 5m when done foldv and stands spidertron >= 1 do game --file spider.lua board x=286 y=178
+on keep repeat 1m when alert no-research do research radar repair-pack space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba
+on boardv repeat 5m when done foldv and stands spidertron >= 1 do game --file lua/spider.lua board x=286 y=178 ship=swallow aboard=cargo-landing-pad:1,roboport:1,solar-panel:14,storage-chest:3,requester-chest:3,medium-electric-pole:18,inserter:3,construction-robot:50,logistic-robot:10,gun-turret:190,firearm-magazine:1600
 on upv repeat 10m when done foldv and stands radar < 1 do game --file lua/spider.lua launch x=286 y=178 platform=swallow with=spidertron
 on downv repeat 10m when done latev and stands radar < 1 do game --file lua/spider.lua drop platform=swallow over=vulcanus x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=190
 on landv repeat 1m when done latev and stands radar < 1 do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider

@@ -7,7 +7,6 @@ e power_b-30_-186 big-electric-pole -30,-186
 e power_b-32_-153 big-electric-pole -32,-153
 e power_b-33_-98 big-electric-pole -33,-98
 e power_b-33_-130 big-electric-pole -33,-130
-e power_b-37_-197 big-electric-pole -37,-197
 e stands_p-17_-86 medium-electric-pole -17,-86
 e p2_p_m roboport -33,-187
 e p3_p_m roboport -31,-156
@@ -20,5 +19,4 @@ w 0 copper power_b-28_-157 power_b-30_-186
 w 0 copper power_b-28_-157 power_b-32_-153
 w 0 copper power_b-29_-102 power_b-33_-98
 w 0 copper power_b-29_-102 power_b-33_-130
-w 0 copper power_b-30_-186 power_b-37_-197
 w 0 copper power_b-32_-153 power_b-33_-130

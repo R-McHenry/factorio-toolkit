@@ -6,8 +6,8 @@ game --file lua/landing.lua on=gleba atx=-102 aty=-292 ready construction-robot=
   at +5s
   game --file lua/landing.lua on=gleba trunk assembling-machine-2=1 cargo-landing-pad=1 electronic-circuit=6 inserter=5 landfill=2 medium-electric-pole=22 passive-provider-chest=1 requester-chest=4 roboport=1 rocket=100 solar-panel=11 steel-plate=20 storage-chest=4 logistic-robot=10
   yard1g: paste ../spine/out/gleba_yard.fkp @0,0 ghosts on gleba
-  game --file spider.lua go -90,-290 unit=spider-g
-  at +3m
+  game --file spider.lua go -94,-286 unit=spider-g
+  at +2m
   game --file spider.lua go -76,-284 unit=spider-g      # the east side of the yard, out of reach from where it stood
   when built yard1g
   carry logistic-robot 10 in @-70,-285 --name roboport on gleba

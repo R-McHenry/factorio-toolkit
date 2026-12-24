@@ -110,6 +110,6 @@ game --file lua/lend.lua 98,85 radar=1 passive-provider-chest=10
 ]
 on look repeat 5s when time > 0 do game --file lua/vlook.lua
 on parts repeat 1m when time > 0 do game --file lua/rockets.lua
-on keep repeat 1m when alert no-research do research space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba
+on keep repeat 1m when alert no-research do research radar repair-pack space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba
 on tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
 end +600m

@@ -1517,7 +1517,8 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +3m
       m7_wt: paste out/worm_guns.fkp @-34,-182 ghosts force on vulcanus
       game --file ../spine/lua/arm.lua surface=vulcanus -34,-182,-3,-169 firearm-magazine=10
-      at +12m
+      when built m7_wt
+      at +9m
       m7_wu: paste out/worm_bait.fkp @-26,-200 ghosts force on vulcanus
       game --file ../spine/lua/arm.lua surface=vulcanus -26,-200,-19,-199 firearm-magazine=10
       at +15m      # its round takes nine
@@ -2123,8 +2124,8 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file spider.lua empty x=-102 y=-286 radius=12 unit=spider-g
       at +40s
       gleba_yard1g: paste ../spine/out/gleba_yard.fkp @0,0 ghosts on gleba
-      game --file spider.lua go -90,-290 unit=spider-g
-      at +3m
+      game --file spider.lua go -94,-286 unit=spider-g
+      at +2m
       game --file spider.lua go -76,-284 unit=spider-g      # the east side of the yard, out of reach from where it stood
       when built gleba_yard1g
       carry logistic-robot 10 in @-70,-285 --name roboport on gleba
