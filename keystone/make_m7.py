@@ -10,6 +10,7 @@ src = src.replace('["gun-turret"] = 60, ["inserter"] = 3', f'["gun-turret"] = {G
 src = src.replace('["iron-plate"] = 2000', '["iron-plate"] = 9000').replace('["own"] = {', '["home"] = {["firearm-magazine"] = 50, ["gun-turret"] = 2, ["iron-plate"] = 2000, ["transport-belt"] = 20},\n  ["rounds"] = {["firearm-magazine"] = 800, ["gun-turret"] = 40},\n  ["own"] = {')      # plates for the fight's rounds go up a thousand to a rocket, 250 magazines; magazines fifty
 src = src.replace('["2"] = {', '["2"] = {["gun-turret"] = 40, ', 1).replace('["carbon"] = "aboard"', '["carbon"] = "aboard", ["firearm-magazine"] = "aboard"')
 src = src.replace(', ["repair-pack"] = 20', '')      # twenty in one list and fifty in another: the rest falls below the least load, and `loaded` waits for ever
+i = src.index('["keep"]'); src = src[:i] + src[i:].replace('["advanced-circuit"] = 200', '["advanced-circuit"] = 100', 1)      # the stock keeps 130
 assert f'= {GUNS}' in src and "uranium" not in src
 open(os.path.join(OUT, "cargo_vulcanus.lua"), "w").write(src)
 stand = lambda name, w, h: open(os.path.join(OUT, name + ".fkp"), "w").write(f"fkp 3 {name}\n" + "".join(f"e g{i}_{j} gun-turret {2 * i + 1},{2 * j + 1}\n" for i in range(w) for j in range(h)))
@@ -76,6 +77,10 @@ up = [f"on boardv repeat 5m when done foldv and stands spidertron >= 1 do game -
 # What goes up by the hundred lies ready beside the silo: carriers bring two at a time and the stock is 240 cells off, so a rocket of steel took five minutes, more than its own parts
 STORE = [("steel-plate", 8), ("transport-belt", 6), ("concrete", 10), ("electronic-circuit", 2), ("iron-gear-wheel", 5)]
 fkp("silostore", [q for i, (g, bar) in enumerate(STORE) for q in (f"r{i} requester-chest 293,{177 + i} request_filters='{{\"sections\":[{{\"filters\":[{{\"comparator\":\"=\",\"count\":200,\"index\":1,\"name\":\"{g}\",\"quality\":\"normal\"}}],\"index\":1}}]}}'", f"h{i} inserter 294,{177 + i} W", f"c{i} passive-provider-chest 295,{177 + i} bar={bar}")] + ["p medium-electric-pole 296,175", "q medium-electric-pole 296,180"], ["p q"])
+LIM = lambda item, n: f"connect_to_logistic_network=true logistic_condition='{{\"comparator\":\"<\",\"constant\":{n},\"first_signal\":{{\"name\":\"{item}\",\"type\":\"item\"}}}}'"
+# Rocket fuel for the planets' first launches, off the silo's own belt; and two of the mall's hands to a higher stock: a silo sends 25 poles only when 25 lie there
+fkp("fuel_tap", [f"h fast-inserter 298,175 N {LIM('rocket-fuel', 160)}", "c passive-provider-chest 298,176", "p medium-electric-pole 296,175"])
+fkp("mall_up", [f"a inserter 82,105 S {LIM('big-electric-pole', 60)}", f"b inserter 110,13 E {LIM('steel-chest', 40)}"])
 fkp("m7_tap", ["h fast-inserter 280,152 S", "c passive-provider-chest 280,151"])      # plates for the ship beside the silo: carriers bring two at a time, and the base's stock lies 240 cells off
 press = lambda n: ["made fast-inserter -3,4 S circuit_condition='{\"first_signal\":{\"type\":\"item\",\"name\":\"firearm-magazine\"},\"comparator\":\"<\",\"constant\":%d}' circuit_enabled=true" % n]
 fkp("rounds_up", press(ROUNDS + 1200)); fkp("rounds_as", press(1700))
@@ -83,4 +88,4 @@ fly = ["[ # the ship asks for its own needs and the first trip, and its magazine
 trip = ["[ when research physical-projectile-damage-5 and research weapon-shooting-speed-4 and research planet-discovery-vulcanus and done sent      # below that the worm wins"] + out + ["  save m7", "]"]
 if __name__ == "__main__":
     fly[-2] = "  sent: " + fly[-2].strip()
-    open(os.path.join(HERE, "m7.plan"), "w").write("\n".join(["# M7: Vulcanus (written by make_m7.py)", "from m6s"] + ["[ when made requester-chest >= 8", "  paste out/silostore.fkp @0,0 ghosts", "]"] + block(home) + block(other) + conc + carriers + fly + trip + ["on keep repeat 1m when alert no-research do research radar repair-pack space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba"] + up + ["end +600m", ""]))
+    open(os.path.join(HERE, "m7.plan"), "w").write("\n".join(["# M7: Vulcanus (written by make_m7.py)", "from m6s"] + ["paste out/mall_up.fkp @0,0 ghosts", "paste out/fuel_tap.fkp @0,0 ghosts", "[ when made requester-chest >= 8", "  paste out/silostore.fkp @0,0 ghosts", "]"] + block(home) + block(other) + conc + carriers + fly + trip + ["on keep repeat 1m when alert no-research do research radar repair-pack space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba"] + up + ["end +600m", ""]))

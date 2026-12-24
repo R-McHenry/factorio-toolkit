@@ -12,11 +12,11 @@ from m7
 ]
 [ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)
   recipe @286,190 assembling-machine-2 fast-transport-belt
-  when have iron-gear-wheel >= 1550
-  carry iron-gear-wheel 1550 in @289,189 --name steel-chest
-  when have transport-belt >= 310
-  carry transport-belt 310 in @289,190 --name steel-chest
-  when made fast-transport-belt >= 310
+  when have iron-gear-wheel >= 1700
+  carry iron-gear-wheel 1700 in @289,189 --name steel-chest
+  when have transport-belt >= 340
+  carry transport-belt 340 in @289,190 --name steel-chest
+  when made fast-transport-belt >= 340
   recipe @286,190 assembling-machine-2 offshore-pump
   when have iron-gear-wheel >= 8
   carry iron-gear-wheel 8 in @289,189 --name steel-chest
@@ -53,13 +53,13 @@ from m7
   carry copper-plate 120 in @289,193 --name steel-chest
   when have copper-cable >= 240
   recipe @286,194 assembling-machine-2 lightning-rod
-  when have steel-plate >= 144
-  carry steel-plate 144 in @289,193 --name steel-chest
-  when have copper-cable >= 216
-  carry copper-cable 216 in @289,194 --name steel-chest
-  when have stone-brick >= 72
-  carry stone-brick 72 in @289,195 --name steel-chest
-  when made lightning-rod >= 18
+  when have steel-plate >= 176
+  carry steel-plate 176 in @289,193 --name steel-chest
+  when have copper-cable >= 264
+  carry copper-cable 264 in @289,194 --name steel-chest
+  when have stone-brick >= 88
+  carry stone-brick 88 in @289,195 --name steel-chest
+  when made lightning-rod >= 22
   recipe @286,194 assembling-machine-2 boiler
   when have pipe >= 16
   carry pipe 16 in @289,193 --name steel-chest

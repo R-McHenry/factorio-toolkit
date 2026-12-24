@@ -1,5 +1,7 @@
 # M7: Vulcanus (written by make_m7.py)
 from m6s
+paste out/mall_up.fkp @0,0 ghosts
+paste out/fuel_tap.fkp @0,0 ghosts
 [ when made requester-chest >= 8
   paste out/silostore.fkp @0,0 ghosts
 ]

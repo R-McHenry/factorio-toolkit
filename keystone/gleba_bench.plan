@@ -1,10 +1,10 @@
-# bench: Gleba from the landing on (written by lab/glebabench.py)
+# bench: gleba from the landing on (written by lab/landbench.py)
 from start
-game --file lua/glebaland.lua ready construction-robot=50 logistic-robot=10 advanced-circuit advanced-material-processing advanced-material-processing-2 advanced-oil-processing automation automation-2 automation-science-pack battery bulk-inserter chemical-science-pack concrete construction-robotics electric-energy-accumulators electric-energy-distribution-1 electric-energy-distribution-2 electric-engine electric-mining-drill electronics engine explosives fast-inserter flammables fluid-handling gun-turret inserter-capacity-bonus-1 inserter-capacity-bonus-2 inserter-capacity-bonus-3 landfill laser logistic-robotics logistic-science-pack logistic-system logistics logistics-2 low-density-structure lubricant military military-2 military-science-pack mining-productivity-1 mining-productivity-2 modules nuclear-power oil-gathering oil-processing physical-projectile-damage-1 physical-projectile-damage-2 physical-projectile-damage-3 physical-projectile-damage-4 physical-projectile-damage-5 planet-discovery-fulgora planet-discovery-gleba planet-discovery-vulcanus plastics processing-unit production-science-pack productivity-module radar railway repair-pack research-speed-1 research-speed-2 research-speed-3 research-speed-4 robotics rocket-fuel rocket-silo rocketry solar-energy space-platform space-platform-thruster space-science-pack speed-module steam-power steel-processing stone-wall stronger-explosives-1 sulfur-processing uranium-mining uranium-processing utility-science-pack weapon-shooting-speed-1 weapon-shooting-speed-2 weapon-shooting-speed-3 weapon-shooting-speed-4 worker-robots-speed-1 worker-robots-speed-2
+game --file lua/landing.lua on=gleba atx=-102 aty=-292 ready construction-robot=50 logistic-robot=10 advanced-circuit advanced-material-processing advanced-material-processing-2 advanced-oil-processing automation automation-2 automation-science-pack battery bulk-inserter chemical-science-pack concrete construction-robotics electric-energy-accumulators electric-energy-distribution-1 electric-energy-distribution-2 electric-engine electric-mining-drill electronics engine explosives fast-inserter flammables fluid-handling gun-turret inserter-capacity-bonus-1 inserter-capacity-bonus-2 inserter-capacity-bonus-3 landfill laser logistic-robotics logistic-science-pack logistic-system logistics logistics-2 low-density-structure lubricant military military-2 military-science-pack mining-productivity-1 mining-productivity-2 modules nuclear-power oil-gathering oil-processing physical-projectile-damage-1 physical-projectile-damage-2 physical-projectile-damage-3 physical-projectile-damage-4 physical-projectile-damage-5 planet-discovery-fulgora planet-discovery-gleba planet-discovery-vulcanus plastics processing-unit production-science-pack productivity-module radar railway repair-pack research-speed-1 research-speed-2 research-speed-3 research-speed-4 robotics rocket-fuel rocket-silo rocketry solar-energy space-platform space-platform-thruster space-science-pack speed-module steam-power steel-processing stone-wall stronger-explosives-1 sulfur-processing uranium-mining uranium-processing utility-science-pack weapon-shooting-speed-1 weapon-shooting-speed-2 weapon-shooting-speed-3 weapon-shooting-speed-4 worker-robots-speed-1 worker-robots-speed-2
 [ at +2s
   game --file spider.lua deploy surface=gleba x=-102 y=-292 radius=6 label=spider-g
   at +5s
-  game --file lua/glebaland.lua trunk assembling-machine-2=1 cargo-landing-pad=1 electronic-circuit=6 inserter=5 landfill=2 medium-electric-pole=22 passive-provider-chest=1 requester-chest=4 roboport=1 rocket=100 solar-panel=11 steel-plate=20 storage-chest=4 logistic-robot=10
+  game --file lua/landing.lua on=gleba trunk assembling-machine-2=1 cargo-landing-pad=1 electronic-circuit=6 inserter=5 landfill=2 medium-electric-pole=22 passive-provider-chest=1 requester-chest=4 roboport=1 rocket=100 solar-panel=11 steel-plate=20 storage-chest=4 logistic-robot=10
   yard1g: paste ../spine/out/gleba_yard.fkp @0,0 ghosts on gleba
   game --file spider.lua go -90,-290 unit=spider-g
   at +3m
@@ -51,7 +51,7 @@ game --file lua/glebaland.lua ready construction-robot=50 logistic-robot=10 adva
   at +10m                                # and it is warm by then
   # the nests between the works and the yumako field, before anything is built there. A rocket flies 36 cells and what comes out reaches 25 at most:
   # it stands 33 off each and lets them come. With thirty rockets, 17 cells from one, it died
-  game --file ../spine/lua/launchers.lua rocket 75
+  game --file ../spine/lua/launchers.lua rocket 40
   at +4m
   game --file spider.lua go -100,-300 -98,-328 unit=spider-g
   at +5s
@@ -96,7 +96,7 @@ game --file lua/glebaland.lua ready construction-robot=50 logistic-robot=10 adva
   save gl_fields
   at +40m                                # fruit runs, seeds go back to the fields; nothing here has a clock running before the first egg
   # eggs last a quarter of an hour: one nest, straight home, and the chambers
-  game --file ../spine/lua/launchers.lua rocket 75
+  game --file ../spine/lua/launchers.lua rocket 40
   at +4m
   game --file spider.lua go -60,-275 -20,-262 12,-300 12,-330 24,-432 unit=spider-g
   at +5s
@@ -122,7 +122,7 @@ game --file lua/glebaland.lua ready construction-robot=50 logistic-robot=10 adva
   decon -66,-297,-66,-297 on gleba
   at +1m
   chop1g: paste ../spine/out/gleba_chop.fkp @0,0 ghosts on gleba
-  game --file ../spine/lua/launchers.lua rocket 75
+  game --file ../spine/lua/launchers.lua rocket 40
   at +4m
   game --file spider.lua go -126,-276 -120,-214 unit=spider-g      # the nests west and east of the works, a minute or two for each
   at +2m
@@ -144,5 +144,5 @@ game --file lua/glebaland.lua ready construction-robot=50 logistic-robot=10 adva
   game --file out/cargo_gleba.lua pad=-84,-278 trip=keep
   save gl_end
 ]
-on fly repeat 1m when time > 0 do game --file lua/glebaland.lua fill
+on fly repeat 1m when time > 0 do game --file lua/landing.lua on=gleba fill
 end +600m

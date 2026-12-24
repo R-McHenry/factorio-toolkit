@@ -1293,13 +1293,17 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have logistic-robot >= 50
       carry logistic-robot 50 in @302,172 --name roboport
     ]
-    [ game --file ../spine/lua/first.lua electric-energy-distribution-2 modules speed-module space-platform-thruster logistic-system planet-discovery-vulcanus
+    [ game --file ../spine/lua/first.lua electric-energy-distribution-2 modules speed-module
+      when have space-science-pack >= 20      # what asks for white packs waits till there are some, or the labs stand before it and the bullets' studies behind
+      game --file ../spine/lua/first.lua space-platform-thruster logistic-system planet-discovery-vulcanus
     ]
   )
 ]
 # ---- m7
 [ when built sv_m6s
   (
+    paste out/mall_up.fkp @0,0 ghosts
+    paste out/fuel_tap.fkp @0,0 ghosts
     [ when made requester-chest >= 8
       paste out/silostore.fkp @0,0 ghosts
     ]
@@ -1580,7 +1584,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     ]
     [ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)
       recipe @286,190 assembling-machine-2 fast-transport-belt
-      when have iron-gear-wheel >= 1550
+      when have iron-gear-wheel >= 1700
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 12
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 13
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 14
@@ -1596,22 +1600,23 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 24
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 25
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 26
-      carry iron-gear-wheel 50 in @289,189 --name steel-chest --slot 27
-      when have transport-belt >= 310
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 27
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 28
+      when have transport-belt >= 340
       carry transport-belt 100 in @289,190 --name steel-chest --slot 11
       carry transport-belt 100 in @289,190 --name steel-chest --slot 12
       carry transport-belt 100 in @289,190 --name steel-chest --slot 13
-      carry transport-belt 10 in @289,190 --name steel-chest --slot 14
-      when made fast-transport-belt >= 310
+      carry transport-belt 40 in @289,190 --name steel-chest --slot 14
+      when made fast-transport-belt >= 340
       recipe @286,190 assembling-machine-2 offshore-pump
       when have iron-gear-wheel >= 8
-      carry iron-gear-wheel 8 in @289,189 --name steel-chest --slot 28
+      carry iron-gear-wheel 8 in @289,189 --name steel-chest --slot 29
       when have pipe >= 12
       carry pipe 12 in @289,190 --name steel-chest --slot 15
       when made offshore-pump >= 4
       recipe @286,190 assembling-machine-2 steam-engine
       when have iron-plate >= 80
-      carry iron-plate 80 in @289,189 --name steel-chest --slot 29
+      carry iron-plate 80 in @289,189 --name steel-chest --slot 30
       when have iron-gear-wheel >= 64
       carry iron-gear-wheel 64 in @289,190 --name steel-chest --slot 16
       when have pipe >= 40
@@ -1619,7 +1624,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made steam-engine >= 8
       recipe @286,190 assembling-machine-2 fast-splitter
       when have iron-gear-wheel >= 10
-      carry iron-gear-wheel 10 in @289,189 --name steel-chest --slot 30
+      carry iron-gear-wheel 10 in @289,189 --name steel-chest --slot 31
       when have electronic-circuit >= 10
       carry electronic-circuit 10 in @289,190 --name steel-chest --slot 17
       when have splitter >= 1
@@ -1641,15 +1646,15 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry copper-plate 20 in @289,193 --name steel-chest --slot 12
       when have copper-cable >= 240
       recipe @286,194 assembling-machine-2 lightning-rod
-      when have steel-plate >= 144
+      when have steel-plate >= 176
       carry steel-plate 100 in @289,193 --name steel-chest --slot 13
-      carry steel-plate 44 in @289,193 --name steel-chest --slot 14
-      when have copper-cable >= 216
+      carry steel-plate 76 in @289,193 --name steel-chest --slot 14
+      when have copper-cable >= 264
       carry copper-cable 200 in @289,194 --name steel-chest --slot 9
-      carry copper-cable 16 in @289,194 --name steel-chest --slot 10
-      when have stone-brick >= 72
-      carry stone-brick 72 in @289,195 --name steel-chest --slot 12
-      when made lightning-rod >= 18
+      carry copper-cable 64 in @289,194 --name steel-chest --slot 10
+      when have stone-brick >= 88
+      carry stone-brick 88 in @289,195 --name steel-chest --slot 12
+      when made lightning-rod >= 22
       recipe @286,194 assembling-machine-2 boiler
       when have pipe >= 16
       carry pipe 16 in @289,193 --name steel-chest --slot 15
@@ -1777,39 +1782,25 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # rockets for the spider: two to a sulfur and a coal, two plates each
       gleba_rk: paste out/rockets.fkp @0,0 ghosts
       when built gleba_rk and research rocketry
-      when have sulfur >= 160
+      when have sulfur >= 90
       carry sulfur 50 in @72,35 --name steel-chest --slot 0
-      carry sulfur 50 in @72,35 --name steel-chest --slot 1
-      carry sulfur 50 in @72,35 --name steel-chest --slot 2
-      carry sulfur 10 in @72,35 --name steel-chest --slot 3
+      carry sulfur 40 in @72,35 --name steel-chest --slot 1
       carry coal 50 in @74,35 --name steel-chest --slot 0
-      carry coal 50 in @74,35 --name steel-chest --slot 1
-      carry coal 50 in @74,35 --name steel-chest --slot 2
-      carry coal 10 in @74,35 --name steel-chest --slot 3
+      carry coal 40 in @74,35 --name steel-chest --slot 1
       carry iron-plate 100 in @77,35 --name steel-chest --slot 0
       carry iron-plate 100 in @77,35 --name steel-chest --slot 1
       carry iron-plate 100 in @77,35 --name steel-chest --slot 2
-      carry iron-plate 100 in @77,35 --name steel-chest --slot 3
+      carry iron-plate 60 in @77,35 --name steel-chest --slot 3
+      at +10m
+      when have sulfur >= 90
+      carry sulfur 50 in @72,35 --name steel-chest --slot 2
+      carry sulfur 40 in @72,35 --name steel-chest --slot 3
+      carry coal 50 in @74,35 --name steel-chest --slot 2
+      carry coal 40 in @74,35 --name steel-chest --slot 3
       carry iron-plate 100 in @77,35 --name steel-chest --slot 4
       carry iron-plate 100 in @77,35 --name steel-chest --slot 5
-      carry iron-plate 40 in @77,35 --name steel-chest --slot 6
-      at +10m
-      when have sulfur >= 160
-      carry sulfur 50 in @72,35 --name steel-chest --slot 4
-      carry sulfur 50 in @72,35 --name steel-chest --slot 5
-      carry sulfur 50 in @72,35 --name steel-chest --slot 6
-      carry sulfur 10 in @72,35 --name steel-chest --slot 7
-      carry coal 50 in @74,35 --name steel-chest --slot 4
-      carry coal 50 in @74,35 --name steel-chest --slot 5
-      carry coal 50 in @74,35 --name steel-chest --slot 6
-      carry coal 10 in @74,35 --name steel-chest --slot 7
-      carry iron-plate 100 in @77,35 --name steel-chest --slot 7
-      carry iron-plate 100 in @77,35 --name steel-chest --slot 8
-      carry iron-plate 100 in @77,35 --name steel-chest --slot 9
-      carry iron-plate 100 in @77,35 --name steel-chest --slot 10
-      carry iron-plate 100 in @77,35 --name steel-chest --slot 11
-      carry iron-plate 100 in @77,35 --name steel-chest --slot 12
-      carry iron-plate 40 in @77,35 --name steel-chest --slot 13
+      carry iron-plate 100 in @77,35 --name steel-chest --slot 6
+      carry iron-plate 60 in @77,35 --name steel-chest --slot 7
     ]
     [ # ground for the wet places: fifty stone to a cell
       recipe @66,37 assembling-machine-2 landfill
@@ -2051,7 +2042,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # bench b
       recipe @286,190 assembling-machine-2 requester-chest
       when have steel-chest >= 7
-      carry steel-chest 7 in @289,189 --name steel-chest --slot 31
+      carry steel-chest 7 in @289,189 --name steel-chest --slot 32
       when have electronic-circuit >= 21
       carry electronic-circuit 21 in @289,190 --name steel-chest --slot 18
       when have advanced-circuit >= 7
@@ -2059,7 +2050,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made requester-chest >= 37
       recipe @286,190 assembling-machine-2 requester-chest
       when have steel-chest >= 7
-      carry steel-chest 7 in @289,189 --name steel-chest --slot 32
+      carry steel-chest 7 in @289,189 --name steel-chest --slot 33
       when have electronic-circuit >= 21
       carry electronic-circuit 21 in @289,190 --name steel-chest --slot 19
       when have advanced-circuit >= 7
@@ -2067,7 +2058,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made requester-chest >= 44
       recipe @286,190 assembling-machine-2 storage-chest
       when have steel-chest >= 4
-      carry steel-chest 4 in @289,189 --name steel-chest --slot 33
+      carry steel-chest 4 in @289,189 --name steel-chest --slot 34
       when have electronic-circuit >= 12
       carry electronic-circuit 12 in @289,190 --name steel-chest --slot 20
       when have advanced-circuit >= 4
@@ -2075,7 +2066,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made storage-chest >= 14
       recipe @286,190 assembling-machine-2 solar-panel
       when have copper-plate >= 55
-      carry copper-plate 55 in @289,189 --name steel-chest --slot 34
+      carry copper-plate 55 in @289,189 --name steel-chest --slot 35
       when have steel-plate >= 55
       carry steel-plate 55 in @289,190 --name steel-chest --slot 21
       when have electronic-circuit >= 165
@@ -2083,8 +2074,8 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made solar-panel >= 53
       recipe @286,190 assembling-machine-2 heat-exchanger
       when have copper-plate >= 200
-      carry copper-plate 100 in @289,189 --name steel-chest --slot 35
       carry copper-plate 100 in @289,189 --name steel-chest --slot 36
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 37
       when have steel-plate >= 20
       carry steel-plate 20 in @289,190 --name steel-chest --slot 22
       when have pipe >= 20
@@ -2092,8 +2083,8 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made heat-exchanger >= 5
       recipe @286,190 assembling-machine-2 steam-turbine
       when have copper-plate >= 200
-      carry copper-plate 100 in @289,189 --name steel-chest --slot 37
       carry copper-plate 100 in @289,189 --name steel-chest --slot 38
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 39
       when have iron-gear-wheel >= 200
       carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 23
       carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 24
@@ -2103,13 +2094,13 @@ paste out/opening_frame.fkp @0,0 ghosts
       when research productivity-module
       recipe @286,190 assembling-machine-2 productivity-module
       when have advanced-circuit >= 40
-      carry advanced-circuit 40 in @289,189 --name steel-chest --slot 39
+      carry advanced-circuit 40 in @289,189 --name steel-chest --slot 40
       when have electronic-circuit >= 40
       carry electronic-circuit 40 in @289,190 --name steel-chest --slot 25
       when made productivity-module >= 8
       recipe @286,190 assembling-machine-2 repair-pack
       when have iron-gear-wheel >= 100
-      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 40
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 41
       when have electronic-circuit >= 100
       carry electronic-circuit 100 in @289,190 --name steel-chest --slot 26
     ]
@@ -2178,7 +2169,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +10m                                # and it is warm by then
       # the nests between the works and the yumako field, before anything is built there. A rocket flies 36 cells and what comes out reaches 25 at most:
       # it stands 33 off each and lets them come. With thirty rockets, 17 cells from one, it died
-      game --file ../spine/lua/launchers.lua rocket 75
+      game --file ../spine/lua/launchers.lua rocket 40
       at +4m
       game --file spider.lua go -100,-300 -98,-328 unit=spider-g
       at +5s
@@ -2222,7 +2213,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when research biochamber               # the first ten nutrients
       at +40m                                # fruit runs, seeds go back to the fields; nothing here has a clock running before the first egg
       # eggs last a quarter of an hour: one nest, straight home, and the chambers
-      game --file ../spine/lua/launchers.lua rocket 75
+      game --file ../spine/lua/launchers.lua rocket 40
       at +4m
       game --file spider.lua go -60,-275 -20,-262 12,-300 12,-330 24,-432 unit=spider-g
       at +5s
@@ -2247,7 +2238,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       decon -66,-297,-66,-297 on gleba
       at +1m
       gleba_chop1g: paste ../spine/out/gleba_chop.fkp @0,0 ghosts on gleba
-      game --file ../spine/lua/launchers.lua rocket 75
+      game --file ../spine/lua/launchers.lua rocket 40
       at +4m
       game --file spider.lua go -126,-276 -120,-214 unit=spider-g      # the nests west and east of the works, a minute or two for each
       at +2m

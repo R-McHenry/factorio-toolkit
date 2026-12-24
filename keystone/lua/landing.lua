@@ -1,10 +1,11 @@
--- the bench only: what the run has when it comes to Gleba. ready: the technologies of ents/known.txt (given as words) and the kit's spider with its robots in a chest where its pod would land; fill: whatever a
--- the pad of Gleba asks for laid into it, if anything opened so far makes it (a stand-in for the freighter); trunk: goods into the spider's trunk; tell: the spider, the nests, the towers, what works
-local w = ARGS.words local F = game.forces.player local s = game.planets.gleba.surface or game.planets.gleba.create_surface()
+-- the bench only: what the run has when it comes to a planet (on=PLANET). ready: the technologies of ents/known.txt (given as words) and the kit's spider with its robots in a chest where its pod would land; fill: whatever a
+-- the pad asks for laid into it, if anything opened so far makes it (a stand-in for the freighter); trunk: goods into the spider's trunk; tell: the spider, the nests, the towers, what works
+local w = ARGS.words local F, P = game.forces.player, ARGS.kv.on or "gleba" local s = game.planets[P].surface or game.planets[P].create_surface() local AT = {gleba = {-60, -330}, fulgora = {-40, -60}, vulcanus = {0, -100}, aquilo = {0, 0}}
+local at = {x = tonumber(ARGS.kv.atx), y = tonumber(ARGS.kv.aty)}
 if w[1] == "ready" then
-  s.request_to_generate_chunks({-60, -330}, 14) s.force_generate_chunk_requests()
+  s.request_to_generate_chunks(AT[P], 14) s.force_generate_chunk_requests()
   for i = 2, #w do if F.technologies[w[i]] then F.technologies[w[i]].researched = true end end
-  local c = s.create_entity{name = "steel-chest", position = {-101.5, -291.5}, force = F} local n
+  local c = s.create_entity{name = "steel-chest", position = {at.x + .5, at.y + .5}, force = F} local n
   for _, e in pairs(game.surfaces.nauvis.find_entities_filtered{name = "spidertron"}) do for _, k in pairs{"spider_trunk", "spider_trash", "spider_ammo"} do e.get_inventory(defines.inventory[k]).clear() end n = e.mine{inventory = c.get_inventory(1), force = true} end
   for k, v in pairs(ARGS.kv) do if prototypes.item[k] then c.insert{name = k, count = tonumber(v)} end end
   rcon.print("spider packed " .. tostring(n) .. ", chest " .. serpent.line(c.get_inventory(1).get_contents())) return end

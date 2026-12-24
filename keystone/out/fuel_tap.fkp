@@ -1,0 +1,4 @@
+fkp 3 fuel_tap
+e h fast-inserter 298,175 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":160,"first_signal":{"name":"rocket-fuel","type":"item"}}'
+e c passive-provider-chest 298,176
+e p medium-electric-pole 296,175

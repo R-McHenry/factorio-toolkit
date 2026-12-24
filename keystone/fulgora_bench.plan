@@ -1,0 +1,31 @@
+# bench: fulgora from the landing on (written by lab/landbench.py)
+from start
+game --file lua/landing.lua on=fulgora atx=-12 aty=-10 ready construction-robot=50 logistic-robot=10 advanced-circuit advanced-material-processing advanced-material-processing-2 advanced-oil-processing automation automation-2 automation-science-pack battery bulk-inserter chemical-science-pack concrete construction-robotics electric-energy-accumulators electric-energy-distribution-1 electric-energy-distribution-2 electric-engine electric-mining-drill electronics engine explosives fast-inserter flammables fluid-handling gun-turret inserter-capacity-bonus-1 inserter-capacity-bonus-2 inserter-capacity-bonus-3 landfill laser logistic-robotics logistic-science-pack logistic-system logistics logistics-2 low-density-structure lubricant military military-2 military-science-pack mining-productivity-1 mining-productivity-2 modules nuclear-power oil-gathering oil-processing physical-projectile-damage-1 physical-projectile-damage-2 physical-projectile-damage-3 physical-projectile-damage-4 physical-projectile-damage-5 planet-discovery-fulgora planet-discovery-gleba planet-discovery-vulcanus plastics processing-unit production-science-pack productivity-module radar railway repair-pack research-speed-1 research-speed-2 research-speed-3 research-speed-4 robotics rocket-fuel rocket-silo rocketry solar-energy space-platform space-platform-thruster space-science-pack speed-module steam-power steel-processing stone-wall stronger-explosives-1 sulfur-processing uranium-mining uranium-processing utility-science-pack weapon-shooting-speed-1 weapon-shooting-speed-2 weapon-shooting-speed-3 weapon-shooting-speed-4 worker-robots-speed-1 worker-robots-speed-2 foundry tungsten-carbide big-mining-drill tungsten-steel metallurgic-science-pack calcite-processing
+[ at +2s
+  game --file spider.lua deploy surface=fulgora x=-12 y=-10 radius=6 label=spider-f
+  at +5s
+  game --file lua/landing.lua on=fulgora trunk accumulator=53 cargo-landing-pad=1 inserter=3 lightning-rod=7 medium-electric-pole=24 requester-chest=3 roboport=2 storage-chest=3 substation=2 logistic-robot=10
+  yard1f: paste ../spine/out/fulgora_base.fkp @0,0 ghosts on fulgora
+  at +1m
+  game --file spider.lua go 2,-14 unit=spider-f      # its robots reach 21 cells: the west side first, then the east
+  when built yard1f
+  save fu_yard
+  carry logistic-robot 10 in @14,-6 --name roboport on fulgora
+  game --file out/cargo_fulgora.lua pad=-4,-10 trip=2
+  scrap1: paste ../spine/out/scrap.fkp @0,0 ghosts on fulgora
+  when built scrap1
+  save fu_scrap
+  game --file out/cargo_fulgora.lua pad=-4,-10 trip=3
+  works1f: paste ../spine/out/fulgora.fkp @0,0 ghosts on fulgora
+  when built works1f
+  save fu_works
+  game --file out/cargo_fulgora.lua pad=-4,-10 trip=4
+  silo1f: paste ../spine/out/fulgora_silo.fkp @0,0 ghosts on fulgora
+  when built silo1f
+  decon 13,-14,17,-12 on fulgora                # the silo's maker: left standing, it hoards the rockets' parts for a second one
+  decon 14,-11,14,-10 on fulgora
+  game --file out/cargo_fulgora.lua pad=-4,-10 trip=keep
+  save fu_end
+]
+on fly repeat 1m when time > 0 do game --file lua/landing.lua on=fulgora fill
+end +600m

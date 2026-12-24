@@ -7,7 +7,9 @@ from make_m7 import R
 R |= {"accumulator": {"iron-plate": 2, "battery": 5}, "lightning-rod": {"steel-plate": 8, "copper-cable": 12, "stone-brick": 4}, "bulk-inserter": {"iron-gear-wheel": 15, "electronic-circuit": 15, "fast-inserter": 1, "advanced-circuit": 1}, "copper-cable": {"copper-plate": .5},
       "boiler": {"pipe": 4, "stone-furnace": 1}, "steam-engine": {"iron-plate": 10, "iron-gear-wheel": 8, "pipe": 5}, "fast-transport-belt": {"iron-gear-wheel": 5, "transport-belt": 1}, "fast-splitter": {"iron-gear-wheel": 10, "electronic-circuit": 10, "splitter": 1}}
 fkp = lambda name, ents, wires=(): open(os.path.join(OUT, name + ".fkp"), "w").write(f"fkp 3 {name}\n" + "".join(f"e {l}\n" for l in ents) + "".join(f"w 0 copper {w}\n" for w in wires))
-open(os.path.join(OUT, "cargo_fulgora.lua"), "w").write(open(os.path.join(HERE, S, "out", "cargo_fulgora.lua")).read().replace(', ["repair-pack"] = 20', ""))
+open(os.path.join(OUT, "cargo_fulgora.lua"), "w").write(open(os.path.join(HERE, S, "out", "cargo_fulgora.lua")).read().replace(', ["repair-pack"] = 20', "")
+    .replace('["fast-transport-belt"] = 244', '["fast-transport-belt"] = 264').replace('["medium-electric-pole"] = 42', '["medium-electric-pole"] = 52')      # lightning takes a piece now and then: two were missing at the end of trip 2
+    .replace('["keep"] = {', '["keep"] = {["fast-transport-belt"] = 20, ["medium-electric-pole"] = 10, ["lightning-rod"] = 4, '))
 fkp("fulgora_mark", ["r radar 300,200"])
 R |= {"offshore-pump": {"iron-gear-wheel": 2, "pipe": 3}}
 def concrete(n, first="  recipe @62,37 assembling-machine-2 concrete"):
@@ -17,8 +19,8 @@ def concrete(n, first="  recipe @62,37 assembling-machine-2 concrete"):
     return out[:-1] + ["]"]
 PADC = ["  when have concrete >= 200", "  carry concrete 200 in @289,195 --name steel-chest"]
 def pad(total): return job("c", "cargo-landing-pad", 1, total)[:-1] + PADC + [f"  when made cargo-landing-pad >= {total}"]
-one = ["[ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)"] + job("b", "fast-transport-belt", 310, 310) + job("b", "offshore-pump", 4, 4) + job("b", "steam-engine", 8, 8) + job("b", "fast-splitter", 1, 1)
-two = ["[ # bench c"] + pad(3) + job("c", "copper-cable", 240, 0) + job("c", "lightning-rod", 18, 18) + job("c", "boiler", 4, 4) + job("c", "substation", 3, 4) + job("c", "requester-chest", 6, 30) + job("c", "storage-chest", 4, 10)
+one = ["[ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)"] + job("b", "fast-transport-belt", 340, 340) + job("b", "offshore-pump", 4, 4) + job("b", "steam-engine", 8, 8) + job("b", "fast-splitter", 1, 1)
+two = ["[ # bench c"] + pad(3) + job("c", "copper-cable", 240, 0) + job("c", "lightning-rod", 22, 22) + job("c", "boiler", 4, 4) + job("c", "substation", 3, 4) + job("c", "requester-chest", 6, 30) + job("c", "storage-chest", 4, 10)
 # accumulators in the silo's maker, batteries off M4's robot works; the bulk hands' four goods in the silo maker's chests
 three = ["[ # the silo's maker: accumulators"] + job("a", "accumulator", 120, 120)
 t = open(os.path.join(HERE, S, "spine.plan")).read().split("\n")

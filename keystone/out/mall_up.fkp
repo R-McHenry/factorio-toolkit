@@ -1,0 +1,3 @@
+fkp 3 mall_up
+e a inserter 82,105 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"big-electric-pole","type":"item"}}'
+e b inserter 110,13 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"steel-chest","type":"item"}}'

@@ -13,13 +13,16 @@ for n in ("gleba", "mods_gleba"):
     t = src(n + ".fkp").replace("assembling-machine-3", "assembling-machine-2").replace(',{"inventory":4,"stack":2},{"inventory":4,"stack":3}', ""); assert '"stack":2' not in t or n == "gleba"; put(n + ".fkp", t)
 t = src("guard_gleba.fkp").replace("laser-turret", "gun-turret"); put("guard_gleba.fkp", t); GUARDS = [tuple(map(int, l.split()[3].split(","))) for l in t.split("\n") if " gun-turret " in l]
 t = src("cargo_gleba.lua").replace(', ["repair-pack"] = 20', "").replace('["assembling-machine-3"] = 2, ', "").replace('["2"] = {["assembling-machine-2"] = 2', '["2"] = {["firearm-magazine"] = 100, ["assembling-machine-2"] = 4').replace('["laser-turret"]', '["gun-turret"]')
-assert '"] = 100, ["assembling-machine-2"] = 4' in t and "laser" not in t.split("local FROM")[0]; put("cargo_gleba.lua", t)
+assert '"] = 100, ["assembling-machine-2"] = 4' in t and "laser" not in t.split("local FROM")[0]; 
+# Rockets go up twenty-five to a launch. The bench's spider shot 84 on the first two nests and some fifty for the eggs: forty to a launcher, not seventy-five, and none for ever after
+for a, b in (('["rocket"] = 300', '["rocket"] = 150'), ('["rocket"] = 100, ["rocket-fuel"] = 100}', '["rocket-fuel"] = 100}')): assert a in t; t = t.replace(a, b)
+put("cargo_gleba.lua", t)
 fkp("gleba_mark", ["r radar 300,204"])
 # rockets, beside the silo works' water: a plant for explosives, a hand from it into the assembler, three chests that robots fill; and a tap on the sulfur belt
 fkp("rockets", [f"w{x} pipe {x},30" for x in range(67, 73)] + ["x chemical-plant 73,32 recipe=explosives", "xa inserter 72,34 S", "xb inserter 74,34 S", "ca steel-chest 72,35", "cb steel-chest 74,35", "h inserter 75,32 W", "m assembling-machine-2 77,32 recipe=rocket",
     "mi inserter 77,34 S", "ci steel-chest 77,35", "o inserter 79,32 W", "co passive-provider-chest 80,32", "p medium-electric-pole 73,34", "q medium-electric-pole 76,34", "old medium-electric-pole 65,35",
     """t inserter 59,31 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"sulfur","type":"item"}}'""", "tc passive-provider-chest 60,31"], ["old p", "p q"])
-ROCKETS = 640
+ROCKETS = 360
 arms = ["[ # rockets for the spider: two to a sulfur and a coal, two plates each", "  rk: paste out/rockets.fkp @0,0 ghosts", "  when built rk and research rocketry"]
 for k in range(2):
     arms += [f"  when have sulfur >= {ROCKETS // 4}", f"  carry sulfur {ROCKETS // 4} in @72,35 --name steel-chest", f"  carry coal {ROCKETS // 4} in @74,35 --name steel-chest", f"  carry iron-plate {ROCKETS} in @77,35 --name steel-chest"] + (["  at +10m"] if k == 0 else [])
@@ -41,7 +44,7 @@ for l in ride + ["at +1h", "game --file spider.lua trash unrequested=no", "foldg
     if "vulcanus:loaded,keeps gleba:quiet>60" in s: s = s.replace(" vulcanus:loaded,keeps", "")      # the trips go straight there: what Vulcanus and Fulgora press meanwhile keeps
     if not any(q in s for q in ("cargo_gleba", "gleba_mark", "out/gleba.fkp", "mods_gleba", "guard_gleba")): s = re.sub(r"\bout/", S + "/out/", s)
     s = s.replace("--file lua/", f"--file {S}/lua/")
-    s = s.replace("# lasers round", "# turrets round")
+    s = s.replace("launchers.lua rocket 75", "launchers.lua rocket 40").replace("# lasers round", "# turrets round")
     out.append("  " + s)
     if "guard_gleba.fkp" in s:
         x0, y0, x1, y1 = min(x for x, _ in GUARDS) - 1, min(y for _, y in GUARDS) - 1, max(x for x, _ in GUARDS), max(y for _, y in GUARDS); out.append(f"  game --file {S}/lua/arm.lua surface=gleba {x0},{y0},{x1},{y1} firearm-magazine=10")

@@ -13,15 +13,15 @@ from fulgora
 [ # rockets for the spider: two to a sulfur and a coal, two plates each
   rk: paste out/rockets.fkp @0,0 ghosts
   when built rk and research rocketry
-  when have sulfur >= 160
-  carry sulfur 160 in @72,35 --name steel-chest
-  carry coal 160 in @74,35 --name steel-chest
-  carry iron-plate 640 in @77,35 --name steel-chest
+  when have sulfur >= 90
+  carry sulfur 90 in @72,35 --name steel-chest
+  carry coal 90 in @74,35 --name steel-chest
+  carry iron-plate 360 in @77,35 --name steel-chest
   at +10m
-  when have sulfur >= 160
-  carry sulfur 160 in @72,35 --name steel-chest
-  carry coal 160 in @74,35 --name steel-chest
-  carry iron-plate 640 in @77,35 --name steel-chest
+  when have sulfur >= 90
+  carry sulfur 90 in @72,35 --name steel-chest
+  carry coal 90 in @74,35 --name steel-chest
+  carry iron-plate 360 in @77,35 --name steel-chest
 ]
 [ # ground for the wet places: fifty stone to a cell
   recipe @66,37 assembling-machine-2 landfill
@@ -207,7 +207,7 @@ from fulgora
   at +10m                                # and it is warm by then
   # the nests between the works and the yumako field, before anything is built there. A rocket flies 36 cells and what comes out reaches 25 at most:
   # it stands 33 off each and lets them come. With thirty rockets, 17 cells from one, it died
-  game --file ../spine/lua/launchers.lua rocket 75
+  game --file ../spine/lua/launchers.lua rocket 40
   at +4m
   game --file spider.lua go -100,-300 -98,-328 unit=spider-g
   at +5s
@@ -251,7 +251,7 @@ from fulgora
   when research biochamber               # the first ten nutrients
   at +40m                                # fruit runs, seeds go back to the fields; nothing here has a clock running before the first egg
   # eggs last a quarter of an hour: one nest, straight home, and the chambers
-  game --file ../spine/lua/launchers.lua rocket 75
+  game --file ../spine/lua/launchers.lua rocket 40
   at +4m
   game --file spider.lua go -60,-275 -20,-262 12,-300 12,-330 24,-432 unit=spider-g
   at +5s
@@ -276,7 +276,7 @@ from fulgora
   decon -66,-297,-66,-297 on gleba
   at +1m
   chop1g: paste ../spine/out/gleba_chop.fkp @0,0 ghosts on gleba
-  game --file ../spine/lua/launchers.lua rocket 75
+  game --file ../spine/lua/launchers.lua rocket 40
   at +4m
   game --file spider.lua go -126,-276 -120,-214 unit=spider-g      # the nests west and east of the works, a minute or two for each
   at +2m
