@@ -162,7 +162,6 @@ from fulgora
   when have gun-turret >= 40
   gm9: paste out/guns12.fkp @22,-78 ghosts force
   game --file lua/arm.lua 21,-79,29,-73 firearm-magazine=12
-  at +1m
 ]
 # ---- gleba
 [ # concrete for the pad, the towers and the silo
