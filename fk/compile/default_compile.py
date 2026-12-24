@@ -31,7 +31,8 @@ def compile(source, out=None):
     j = judge(d, lay, t, routed=r, options=Options())   # the verdict, under the default effort
     w = place_wires(d, lay)                         # the written wires
     lay = w.layout
-    robots = place_roboports(lay, "logistic")        # roboports over the logistic chests
+    own = [k for k, e in lay.entities.items() if e.name == "roboport"]
+    robots = place_roboports(lay, "logistic", standing=own)     # roboports over the logistic chests the design's own do not reach
     lay = merge(lay, robots.layout)
     power = place_poles(lay, ids=power_ids(d, lay),   # one network for each power net id,
                         switches=power_switches(d))  # wired to its side of each switch (Q12)

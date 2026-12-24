@@ -458,7 +458,7 @@ Rails stand on a grid of their own, of two tiles: part 21.
   instances the script names by path (M3). The player applies each one, by a command or in a
   plan (K15).
 - **B5.** With no script, the toolkit runs its default compile. That default is an ordinary
-  shipped script, short enough to read and copy. It takes the force (F2) from
+  shipped script, short enough to read and copy. It counts the roboports a design holds before it places more. It takes the force (F2) from
   `fk compile --research`; without it, it stops with that error.
 - **B6.** `fk compile` runs a script, reports progress from every step, and honours a stop
   request between steps and between nets. `--background` runs it in the background.
@@ -599,7 +599,9 @@ Rails stand on a grid of their own, of two tiles: part 21.
   that none walks round it, unless the call leaves it open. A base stands behind the layout. A wave is held when all of it is dead in the time asked and the base is
   whole; the first that is not ends the run and is a finding. The result says for each wave who came, how many died, what fell, what is
   damaged, and the rounds, fluid and energy used. Every death is counted at its tick. Turrets are filled by hand each second with what the call names, and with fluid until they are full before the first wave, or by
-  the design's own nets, which are supplied as in O2, and a turret found with nothing to shoot is a finding. Nothing is mended or replaced between waves.
+  the design's own nets, which are supplied as in O2, and a turret found with nothing to shoot is a finding. Nothing is mended or replaced between waves, unless the call puts robots into the layout's
+  roboports and a stock into its logistic chests: then what falls leaves a ghost, the next wave comes after the rest asked, and the result says how many robots each wave
+  cost and what was still missing. What stands on the right side of a power switch has power only through it.
 
 ## 11. Default policies
 

@@ -103,7 +103,7 @@ class Sending(unittest.TestCase):
         count = {}
         for e in lay.entities.values():
             count[e.name] = count.get(e.name, 0) + 1
-        self.assertEqual((count["flamethrower-turret"], count["gun-turret"], count["stone-wall"]), (8, 16, 64))
+        self.assertEqual((count["flamethrower-turret"], count["gun-turret"], count["stone-wall"]), (8, 16, 128))
 
 
     def test_O10_M47_the_mined_wall_is_the_other_behind_mines(self):
@@ -113,6 +113,36 @@ class Sending(unittest.TestCase):
         self.assertEqual(len(mines), 128)
         self.assertEqual({y for _x, y in mines}, {0, 2, 4, 6})
         self.assertEqual(min(lay.xy(e)[1] for e in lay.entities.values() if e.name == "stone-wall"), 10)
+
+    def test_O10_M40_the_keeper_holds_its_chest_back_and_switches_the_lasers(self):
+        """The chest is in the network while the clock is past `wait`, the switch on while it is not, and the clock hangs on the tank."""
+        from fk.api import place_wires
+        d, lay, t, r = wall("kept_wall")
+        self.assertTrue(judge(d, lay, t, routed=r).verdict.complete)
+        e = {k.rsplit("/", 1)[-1]: (k, dict(x.attrs)) for k, x in lay.entities.items() if k.startswith("keep/")}
+        text = str(e["stock"][1]) + str(e["sw"][1])
+        self.assertIn("circuit_condition_enabled", text)
+        self.assertEqual(text.count("signal-T"), 2)
+        self.assertEqual(text.count("900"), 2)
+        w = place_wires(d, lay)
+        self.assertFalse([f.text() for f in w.findings])
+
+    def test_O10_robots_need_a_port_and_a_chest(self):
+        d, lay, _t, _r = wall()
+
+        class Fake(mock.MagicMock):
+            __enter__ = lambda self: self                                                    # noqa: E731
+            __exit__ = lambda self, *a: False                                                # noqa: E731
+
+            def paste(self, layout, **kw):
+                self.kw = kw
+                b = layout.box(CAT)
+                return mock.MagicMock(box=(b[0] - 2, b[1] - 2, b[2] + 2, b[3] + 2), things={})
+
+            def _send(self, lua): return "0 0" if "a.robots" in lua else "0"
+        with mock.patch.object(X, "Oracle", Fake), self.assertRaises(Misuse) as got:
+            X.run_waves(d, lay, catalog=CAT, research="none", robots=5)
+        self.assertIn("0 roboports", str(got.exception))
 
     def test_O10_B18_the_ladder_of_scripts_hold(self):
         """It climbs until no seed holds, and prices what a wave takes."""
@@ -141,6 +171,19 @@ class LiveWaves(unittest.TestCase):
         m = X.run_waves(d, bare, waves=(30,), evolution=0.45, research="none", catalog=CAT)
         self.assertFalse(m.held)
         self.assertIn("line-lost", [f.code for f in m.findings])
+
+    def test_O10_M40_robots_wait_for_the_fire_to_go_out(self):
+        """The kept wall against one wave, robots mending after it; its lasers' switch and its chest are driven by the tank alone."""
+        from fk.api import merge, place_poles, place_wires, power_ids, power_switches
+        d, lay, t, _r = wall("kept_wall")
+        lay = place_wires(d, lay).layout
+        lay = merge(lay, place_poles(lay, ids=power_ids(d, lay), switches=power_switches(d)).layout)
+        m = X.run_waves(d, lay, waves=(200,), evolution=0.45, table=t, warmup=200, research=BLACK + ",worker-robots-speed-2", catalog=CAT,
+                        robots=25, stock={"land-mine": 300, "repair-pack": 50}, rest=75)
+        self.assertTrue(m.held, m.lines)
+        self.assertGreater(dict(m.waves[0].lost)["land-mine"], 20)
+        self.assertEqual(m.waves[0].robots, 0, m.lines)
+        self.assertLess(dict(m.waves[0].missing).get("land-mine", 0), 10, m.lines)
 
     def test_O10_the_designs_own_belt_and_pipe_feed_it(self):
         d, lay, t, _r = wall()

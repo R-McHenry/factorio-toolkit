@@ -11,6 +11,8 @@
 # only power. Every turret stands at its origin like the machines of machines.fk (G11: a 2x2's
 # origin is its higher-x, higher-y cell); turn it with `rot`.
 
+import Tank from "power.fk"
+
 # A 2x2 ammo turret: gun-turret. `ammo` is what its port carries, `use` the rate it asks.
 module GunTurret<entity = gun-turret, ammo = firearm-magazine, use = 0> box (-1, -1) (0, 0) {
   m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
@@ -66,25 +68,76 @@ interface Supply<ammo, fluid> {
   ammo: out $ammo @4
 }
 
-# Stone, six free tiles, a flamethrower turret in front of two gun turrets. The flamethrower stands in front
-# because it bears 1400 hit points of the spit that would kill the guns.
-module FireWall<ammo = piercing-rounds-magazine, fluid = crude-oil, gun = gun-turret, belt = transport-belt, hand = inserter> box (0, 0) (7, 13) {
-  w = Literal<file="ents/wall_row.ent"> @(0, 0)
-  c = Literal<file="ents/fire_wall.ent", belt=$belt, hand=$hand> @(0, 0)
-  f = FlameTurret<fluid=$fluid> @(4, 8)
-  g1 = GunTurret<entity=$gun, ammo=$ammo> @(1, 11)
-  g2 = GunTurret<entity=$gun, ammo=$ammo> @(5, 11)
-  socket i: Supply<ammo=$ammo, fluid=$fluid> @(0, 9, w)
-  plug o: Supply<ammo=$ammo, fluid=$fluid> @(7, 9, e)
-  net fluid: i.fluid -> o.fluid, f.fluid
+# Two rows of stone, `gap` free tiles, a flamethrower turret in front of two gun turrets. The gap is what matters most: a biter
+# stops at the stone, and the spit of the largest reaches 16 tiles. 14 to 16 keep the turrets out of it and the stone in the fire, which
+# reaches 30. The flamethrower stands in front because it bears 1400 hit points of what does come through.
+module FireWall<gap = 15, ammo = piercing-rounds-magazine, fluid = crude-oil, gun = gun-turret, belt = transport-belt, hand = inserter> box (0, 0) (7, $gap + 9) {
+  w1 = Literal<file="ents/wall_row.ent"> @(0, 0)
+  w2 = Literal<file="ents/wall_row.ent"> @(0, 1)
+  c = Literal<file="ents/fire_wall.ent", belt=$belt, hand=$hand> @(0, $gap + 2)
+  f = FlameTurret<fluid=$fluid> @(4, $gap + 3)
+  g1 = GunTurret<entity=$gun, ammo=$ammo> @(1, $gap + 6)
+  g2 = GunTurret<entity=$gun, ammo=$ammo> @(5, $gap + 6)
+  socket i: Supply<ammo=$ammo, fluid=$fluid> @(0, $gap + 4, w)
+  plug o: Supply<ammo=$ammo, fluid=$fluid> @(7, $gap + 4, e)
+  port tap: out $fluid @(2, $gap + 9, s)                         # oil out at the back, for a tank there
+  net fluid: i.fluid -> o.fluid, f.fluid, tap
   net ammo: i.ammo -> o.ammo, g1.ammo, g2.ammo
 }
 
 # The same behind four rows of mines. Robots have to put the mines back: 50 to 70 of them after 200 attackers, and not before the
 # fire on the ground is out, some 15 seconds after the last biter: the flames of these turrets burn robots.
-module MinedWall<ammo = piercing-rounds-magazine, fluid = crude-oil, gun = gun-turret, belt = transport-belt, hand = inserter> box (0, 0) (7, 23) {
+module MinedWall<gap = 15, ammo = piercing-rounds-magazine, fluid = crude-oil, gun = gun-turret, belt = transport-belt, hand = inserter> box (0, 0) (7, $gap + 19) {
   m = Literal<file="ents/mine_rows.ent", entity=land-mine> @(0, 0)
-  w = FireWall<ammo=$ammo, fluid=$fluid, gun=$gun, belt=$belt, hand=$hand> @(0, 10)
-  socket i: Supply<ammo=$ammo, fluid=$fluid> @(0, 19, w)
-  plug o: Supply<ammo=$ammo, fluid=$fluid> @(7, 19, e)
+  w = FireWall<gap=$gap, ammo=$ammo, fluid=$fluid, gun=$gun, belt=$belt, hand=$hand> @(0, 10)
+  socket i: Supply<ammo=$ammo, fluid=$fluid> @(0, $gap + 14, w)
+  plug o: Supply<ammo=$ammo, fluid=$fluid> @(7, $gap + 14, e)
+  port tap: out $fluid @(2, $gap + 19, s)
+  net tap: w.tap -> tap
+}
+
+# -- robots that know when to come ------------------------------------------------------------------------------------
+#
+# The flames of a wall burn the robots that mend it, so they have to wait until a fight is over and the ground has gone out. A tank on the
+# wall's own oil says so: its level falls as soon as the first turret fires and for as long as one does.
+
+# The ticks since `level` last fell, on `quiet` as `out`. `level` is a wire that carries the count of `item` (a tank's). Wire both from
+# outside on red: the green one is the count's own.
+module AttackClock<item = crude-oil, type = fluid, out = signal-T> box (0, -1) (2, 0) {
+  c = Literal<file="ents/attack_clock.ent"> @(0, 0)
+  set prev: arithmetic_conditions = {first_signal: {type: $type, name: $item}, second_constant: -1, operation: "*", output_signal: {type: $type, name: $item}}
+  set k: sections = {sections: [{index: 1, filters: [{index: 1, type: virtual, name: $out, quality: normal, comparator: "=", count: 1}]}]}
+  set clock: decider_conditions = {conditions: [{first_signal: {type: $type, name: $item}, comparator: ">", constant: -1}], outputs: [{signal: {type: virtual, name: $out}}]}
+  wire now red: level -> clock.in
+  wire count green: k, prev.out, clock.out -> clock.in
+  port level: wire prev.in
+  port quiet: wire clock.out
+}
+
+# What stands behind 50 to 100 tiles of wall and keeps it: a tank on the wall's oil, a roboport with a logistic network of its own, and one
+# chest with the stock (mines, stone, repair packs, turrets). The chest is out of the network until no turret has fired for `wait` ticks, so
+# no robot has anything to carry before that. `fight` is switched the other way: on in a fight and `wait` ticks after it, off in peace; lasers that hang on it draw
+# nothing while nothing comes. Keep its roboport 50 tiles or more from others, or they are one network and the robots take from theirs.
+#
+#   keep = Keeper @(50, 30)
+#   net tank: wall[6].tap -> keep.oil
+#   net goods: train.out -> keep.goods                        # or fill the chest by hand
+#   power lasers: keep.fight -> guard.power
+module Keeper<goods = land-mine, fluid = crude-oil, wait = 900, belt = transport-belt, hand = inserter> box (0, -1) (9, 4) {
+  c = Literal<file="ents/keeper.ent", belt=$belt, hand=$hand> @(0, 0)
+  tank = Tank<fluid=$fluid> @(7, 1)
+  clock = AttackClock<item=$fluid> @(5, 4)
+  s = Literal<file="ents/switch.ent"> @(9, 4)
+  port oil: in $fluid @(6, -1, n)
+  port goods: in $goods @(4, -1, n)
+  port chest: in $goods @cells (4, 1) rate=0/s
+  port fight: power sw.right
+  set stock: circuit_condition_enabled = true
+  set stock: circuit_condition = {first_signal: {type: virtual, name: signal-T}, comparator: ">", constant: $wait}
+  set sw: circuit_enabled = true
+  set sw: circuit_condition = {first_signal: {type: virtual, name: signal-T}, comparator: "<", constant: $wait}
+  net oil: oil -> tank.fill
+  net goods: goods -> chest
+  wire level red: tank.read -> clock.level
+  wire quiet red: clock.quiet -> stock.circuit, sw.circuit
 }

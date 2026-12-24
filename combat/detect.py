@@ -28,7 +28,7 @@ LOG = """local b = storage.bench.c0 local low, sum = 99, 0
 for _, t in pairs(b.turrets) do if t.valid then local n = t.get_inventory(defines.inventory.turret_ammo).get_item_count(b.ammo[t.name]) low = math.min(low, n) sum = sum + n end end
 local k = 0 for _, v in pairs(storage.fk_waves[b.s.index].killed) do k = k + v end
 b.log[#b.log + 1] = {game.tick, b.tank.valid and math.floor(b.tank.get_fluid_count()) or -1, b.acc.valid and math.floor(b.acc.energy / 5e4) or -1, low, sum, k, b.s.count_entities_filtered{type = 'unit', force = 'enemy'}}
-if b.tank.valid then b.tank.insert_fluid{name = 'crude-oil', amount = %g} end rcon.print(1)"""
+local oil = %g if b.tank.valid and oil > 0 then b.tank.insert_fluid{name = 'crude-oil', amount = oil} end rcon.print(1)"""
 
 
 def watch(a):

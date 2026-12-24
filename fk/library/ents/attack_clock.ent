@@ -1,0 +1,4 @@
+# a level's own past (one tick), a 1 for every tick, and the count that a fall sets back (defence.fk AttackClock)
+prev: arithmetic-combinator 0,0 N
+k: constant-combinator 1,0
+clock: decider-combinator 2,0 N

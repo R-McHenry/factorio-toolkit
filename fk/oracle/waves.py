@@ -40,6 +40,8 @@ class Wave:
     ammo: tuple = ()                # ((item, how many), ...) put into turrets by hand
     fluid: float = 0.0              # units put into turrets by hand
     energy: float = 0.0             # MJ drawn, all consumers of the layout
+    robots: int = 0                 # construction robots that fell, in it and in the rest after it
+    missing: tuple = ()             # ((entity, how many), ...) of the layout that do not stand after the rest
 
 
 @dataclass(frozen=True)
@@ -92,6 +94,31 @@ storage.fk_wave = w rcon.print(#w.base)"""
 _LUA_MINE = """storage.fk_mine = {} local s = game.get_surface('oracle')
 for _, t in ipairs(helpers.json_to_table(%s)) do local e = s.find_entity(t[1], {t[2], t[3]})
   if e then storage.fk_mine[#storage.fk_mine + 1] = e end end rcon.print(#storage.fk_mine)"""
+
+#: robots in every roboport, the stock in every logistic chest, a ghost for what falls
+_LUA_ROBOTS = """local a = helpers.json_to_table(%s) local s, f = game.get_surface('oracle'), game.forces['oracle'] local ports, chests = 0, 0
+f.create_ghost_on_entity_death = true storage.fk_places = {}
+for i, e in pairs(storage.fk_mine) do storage.fk_places[i] = {e.name, e.position}
+  if e.type == 'roboport' then ports = ports + 1 e.insert{name = 'construction-robot', count = a.robots}
+  elseif e.type == 'logistic-container' then chests = chests + 1 for item, n in pairs(a.stock) do e.insert{name = item, count = n} end end end
+rcon.print(ports .. ' ' .. chests)"""
+
+#: what the right side of a power switch feeds lives by the switch
+_LUA_SWITCHES = """local s, n = game.get_surface('oracle'), 0
+for _, w in pairs(s.find_entities_filtered{type = 'power-switch'}) do
+  local c = w.get_wire_connector(defines.wire_connector_id.power_switch_right_copper, false) local id
+  for _, x in pairs(c and c.connections or {}) do id = x.target.owner.electric_network_id end
+  for _, e in pairs(s.find_entities_filtered{type = 'electric-energy-interface'}) do
+    if id and e.electric_network_id == id then e.destroy() n = n + 1 end end end rcon.print(n)"""
+
+#: what robots put back is the layout's again
+_LUA_AGAIN = """if storage.fk_places then local s = game.get_surface('oracle')
+  for i, p in pairs(storage.fk_places) do if not storage.fk_mine[i] or not storage.fk_mine[i].valid then storage.fk_mine[i] = s.find_entity(p[1], p[2]) end end end
+"""
+_LUA_MISSING = _LUA_AGAIN + """local s = game.get_surface('oracle') local out, bots = {}, 0
+for i, p in pairs(storage.fk_places) do if not storage.fk_mine[i] then out[p[1]] = (out[p[1]] or 0) + 1 end end
+for _, l in pairs(storage.fk_waves[s.index].lost) do if l[1] == 'construction-robot' then bots = bots + 1 end end
+rcon.print(helpers.table_to_json{missing = out, robots = bots})"""
 
 #: turrets by hand, as an inserter or a pipe keeps them: ``ammo`` {turret: item}, ``fluid`` the name or ''
 _LUA_FEED = """local ammo, fluid = helpers.json_to_table(%s), %s local w, dry = storage.fk_wave, 0
@@ -163,7 +190,8 @@ rcon.print(helpers.table_to_json{killed = r.killed, lost = r.lost, last = r.last
 
 
 def run_waves(design, layout, *, waves=(100,), evolution=0.5, mix=None, side="n", closed=True, base_at=None, ammo=None, fluid="",
-              table=None, seconds=75, warmup=0, distance=60, seed=1, research=None, factorio=None, catalog=None) -> WaveRun:
+              table=None, seconds=75, warmup=0, distance=60, seed=1, research=None, factorio=None, catalog=None,
+              robots=0, stock=None, rest=0) -> WaveRun:
     """Send waves of biters against a layout in the oracle and say how it held (O10).
 
     ``waves``: the size of each; the next is sent when the last is dead, on what is left standing. ``evolution`` 0 to 1 picks who comes, by
@@ -172,7 +200,8 @@ def run_waves(design, layout, *, waves=(100,), evolution=0.5, mix=None, side="n"
     ``base_at``: the cell the base stands round (left out: 20 tiles behind the layout). ``ammo`` {turret: item} and
     ``fluid`` are put into the turrets each second, by hand. With an ask ``table`` the design's own ends are supplied instead (O2),
     after ``warmup`` seconds to fill. ``seconds``: how long a wave may live. A wall holds a wave when all of it is dead by then and
-    the base is whole. ``seed``: another number, other places and another draw."""
+    the base is whole. ``seed``: another number, other places and another draw. ``robots``: that many construction robots in each roboport of
+    the layout, ``stock`` {item: count} in each of its logistic chests, and what falls leaves a ghost; ``rest``: the seconds between a wave's end and the next."""
     if catalog is None:
         from ..facts.catalog import Catalog
         catalog = Catalog.load()
@@ -193,13 +222,18 @@ def run_waves(design, layout, *, waves=(100,), evolution=0.5, mix=None, side="n"
     found = []
     vertical = side in "ns"
     with Oracle(factorio=factorio, name="waves", research=research, catalog=catalog) as o:
-        p = o.paste(layout, design=design, table=table)
+        p = o.paste(layout, design=design, table=table, logistic=bool(robots))
+        o._send(_LUA_SWITCHES)
         x0, y0, x1, y1 = (p.box[0] + 2, p.box[1] + 2, p.box[2] - 2, p.box[3] - 2)
         land, at, start, across = strip((x0, y0, x1, y1), side, distance)
         at = tuple(base_at) if base_at else at
         o._send(S.lua_generate((land[0] - 12, land[1] - 12, land[2] + 12, land[3] + 12)))
         own = [[t.name, *S.game_pos(catalog, t.name, t.cell, t.d)] for t in p.things.values()]
         got = int(o._send(_LUA_MINE % S.lua_q(json.dumps(own))))
+        if robots:
+            ports, chests = o._send(_LUA_ROBOTS % S.lua_q(json.dumps({"robots": int(robots), "stock": dict(stock or {})}))).split()
+            if ports == "0" or chests == "0":
+                raise Misuse(f"robots={robots}: the layout has {ports} roboports and {chests} logistic chests", advice="Keeper of defence.fk has both")
         if table is not None:
             done = set()
             for r in table.rows:
@@ -208,7 +242,7 @@ def run_waves(design, layout, *, waves=(100,), evolution=0.5, mix=None, side="n"
                     pd = design.ports.get(r.port)       # turrets ask for nothing until they shoot: the written rate, not the ask's
                     o.supply(design, table, r.port, rate=float(pd.rate) if pd is not None and pd.rate_written and pd.rate else None)
         o._send(_lua_world(land, at, across, vertical, closed, evolution))
-        feed = _LUA_FEED % (S.lua_q(json.dumps(ammo)), S.lua_q(fluid))
+        feed = (_LUA_AGAIN if robots else "") + _LUA_FEED % (S.lua_q(json.dumps(ammo)), S.lua_q(fluid))
         o._send(feed + "rcon.print(1)")
         o.advance(max(1, int(warmup)) * SECOND, warmup=True)
         full = None
@@ -236,9 +270,16 @@ def run_waves(design, layout, *, waves=(100,), evolution=0.5, mix=None, side="n"
                     lost[name] = lost.get(name, 0) + 1
                     fallen.append((name, (int(x // 1), int(y // 1)), i, round(tick / SECOND, 1)))
             held = not now["alive"] and not now["base"]
+            after = {"missing": {}, "robots": 0}
+            for _ in range(int(rest) if held else 0):
+                o.advance(SECOND)
+                o._send(feed + "rcon.print(1)")
+            if robots:
+                after = json.loads(o._send(_LUA_MISSING))
             rows.append(Wave(size=sum(count.values()), mix=tuple(sorted(count.items())), killed=sum(dict(r["killed"] or {}).values()), held=held,
                              seconds=round(r["last"] / SECOND, 1) if held else float(len(dry)), lost=tuple(sorted(lost.items())), base=now["base"], hurt=round(r["hurt"]),
-                             ammo=tuple(sorted(dict(r["ammo"] or {}).items())), fluid=round(r["fluid"]), energy=round(r["energy"], 1)))
+                             ammo=tuple(sorted(dict(r["ammo"] or {}).items())), fluid=round(r["fluid"]), energy=round(r["energy"], 1),
+                             robots=after["robots"], missing=tuple(sorted(dict(after["missing"] or {}).items()))))
             if any(dry):
                 found.append(Finding("turret-empty", f"wave {i}", f"up to {max(dry)} turrets at once had nothing to shoot, in {sum(map(bool, dry))} of the "
                                      f"{len(dry)} seconds", step="waves", warning=True,
@@ -256,7 +297,8 @@ def run_waves(design, layout, *, waves=(100,), evolution=0.5, mix=None, side="n"
     for i, w in enumerate(rows, 1):
         used = [*w.ammo, *([(fluid, w.fluid)] if w.fluid else []), *([("MJ", w.energy)] if w.energy else [])]
         lines.append(f"  {i}. {w.size} ({say(w.mix)}): {'held' if w.held else 'LOST'} {'in' if w.held else 'after'} {w.seconds:g} s, {w.killed} killed; lost {say(w.lost) or 'nothing'}, "
-                     f"{w.hurt:g} hit points down; used {say(used) or 'nothing'}{fed}")
+                     f"{w.hurt:g} hit points down; used {say(used) or 'nothing'}{fed}"
+                     + (f"; {w.robots} robots lost, after {rest:g} s of rest missing {say(w.missing) or 'nothing'}" if robots else ""))
     lines += [f.text() for f in found]
     return WaveRun(held=len(rows) == len(waves) and all(w.held for w in rows), waves=tuple(rows), lost=tuple(fallen), game_version=version,
                    findings=tuple(found), lines=tuple(lines))

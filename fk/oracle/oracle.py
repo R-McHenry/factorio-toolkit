@@ -632,9 +632,9 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
 
     # -- O3: paste --------------------------------------------------------------------------------
     def paste(self, layout, x: int = 0, y: int = 0, rot: int = 0, *, design=None, table=None,
-              terrain=None):
+              terrain=None, logistic=False):
         """Paste a layout, built and powered: its origin on cell ``(x, y)``, turned ``rot``
-        quarter turns. Logistic chests stand as steel chests (a bare world has no robots).
+        quarter turns. Logistic chests stand as steel chests (a bare world has no robots), or as they are with ``logistic``.
         ``design`` and ``table`` (an ``AskTable``), when given, name the connections the power
         keeps clear of. ``terrain`` (an ``fk.terrain.Terrain`` in the layout's cells) gives the
         ground: its resources around the layout are pasted first; with none, each mining drill
@@ -652,7 +652,7 @@ rcon.print(helpers.table_to_json({{mods = script.active_mods, hand = f.inserter_
             wx, wy = t.cell(cx, cy)
             wd = None if d is None else t.dir(d)
             name, attrs = e.name, dict(e.attrs)
-            if name in LOGISTIC_CHESTS:
+            if name in LOGISTIC_CHESTS and not logistic:
                 original[key] = (name, dict(attrs))
                 name, attrs = "steel-chest", {}
             things[key] = Thing(key, name, (wx, wy), wd, attrs)

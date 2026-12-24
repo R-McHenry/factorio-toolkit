@@ -1,0 +1,14 @@
+# FIGURES
+import MinedWall, Keeper from "defence.fk"
+
+box (0, 0) (63, 44)
+
+wall = Stack<cell=MinedWall, n=8> @(0, 0)
+port oil: in crude-oil @(0, 29, w)
+port rounds: in piercing-rounds-magazine @(0, 33, w)
+net oil: oil -> wall[0].i.fluid
+net rounds: rounds -> wall[0].i.ammo
+
+# behind it: the tank that feels the turrets fire, the robots it holds back, and the chest they take from
+keep = Keeper @(44, 39)
+net tank: wall[6].tap -> keep.oil

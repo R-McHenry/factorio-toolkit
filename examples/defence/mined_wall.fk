@@ -1,12 +1,10 @@
-# The same 64 tiles behind four rows of mines: 59 raw units a tile, and robots to put the mines back.
-# Measured (game 2.1.28, 3 seeds a size, combat/README.md): it holds 800 attackers at once at evolution 0.45, 0.7 and 0.95, each with the war research of
-# its time. 200 of them take 84, 90 and 150 raw units from it: 50 to 66 mines, few rounds or none.
+# FIGURES
 import MinedWall from "defence.fk"
 
-box (0, 0) (63, 23)
+box (0, 0) (63, 34)
 
 wall = Stack<cell=MinedWall, n=8> @(0, 0)
-port oil: in crude-oil @(0, 19, w)
-port rounds: in piercing-rounds-magazine @(0, 23, w)
+port oil: in crude-oil @(0, 29, w)
+port rounds: in piercing-rounds-magazine @(0, 33, w)
 net oil: oil -> wall[0].i.fluid
 net rounds: rounds -> wall[0].i.ammo

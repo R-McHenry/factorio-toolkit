@@ -1,0 +1,6 @@
+# defence.fk Keeper: a roboport; the chest its robots take from, with a hand that fills it from the belt at the edge; the tank's pipe
+port: roboport 2,2
+stock: passive-provider-chest 4,1
+fill: $hand 4,0 N
+$belt 4,-1 S
+pipe 6,-1
