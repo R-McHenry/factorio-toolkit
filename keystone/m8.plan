@@ -1,5 +1,5 @@
 # M8b, the floor works, from ghosts on M4's base: the second iron field smelted to steel beside itself, and platform floor out of it, 0.3 a second, by belt to the silo.
-from m4s
+from m4b
 [ # guards: rounds for every turret that holds fewer than 12 (written by make_raid.py)
   game --file lua/arm.lua 563,-159,571,-153 firearm-magazine=20 below=12
   game --file lua/arm.lua 563,-141,571,-135 firearm-magazine=20 below=12

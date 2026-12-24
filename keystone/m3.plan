@@ -237,17 +237,24 @@ s: paste out/m3_smelt.fkp @0,0 ghosts force
   e1: paste out/guns12.fkp @478,-64 ghosts force
   game --file lua/arm.lua 477,-65,485,-59 firearm-magazine=25
   when built e1
-  at +2m
-  e2: paste out/guns12.fkp @470,-54 ghosts force
-  game --file lua/arm.lua 469,-55,477,-49 firearm-magazine=25
-  when built e2
-  at +4m
-  game --file lua/arm.lua 469,-79,486,-48 firearm-magazine=25 below=12
+  at +1m
+  e2: paste out/guns12.fkp @470,-55 ghosts force
+  game --file lua/arm.lua 469,-56,477,-50 firearm-magazine=25
+  e3: paste out/guns12.fkp @484,-57 ghosts force
+  game --file lua/arm.lua 483,-58,491,-52 firearm-magazine=25
+  e4: paste out/guns12.fkp @494,-54 ghosts force
+  game --file lua/arm.lua 493,-55,501,-49 firearm-magazine=25
+  when built e2 and built e3 and built e4
+  at +3m
+  game --file lua/arm.lua 469,-79,503,-48 firearm-magazine=25 below=12
   at +4m
   game --file lua/foelist.lua 440,-100,560,0
   decon 477,-79,484,-74
   decon 477,-65,484,-60
-  decon 469,-55,476,-50
+  decon 469,-56,476,-51
+  decon 483,-58,490,-53
+  decon 493,-55,500,-50
+  save m3n
 ]
 on keep repeat 1m when alert no-research do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3 solar-energy
 on then repeat 1m when alert no-research and research research-speed-3 do research modules speed-module productivity-module research-speed-4 mining-productivity-2 logistics-2 electric-energy-distribution-2
