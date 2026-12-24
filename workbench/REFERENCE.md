@@ -18,6 +18,10 @@ In a private game you may fill infinity chests, build for free, grant research a
 the real plan would have, so that shortages still show, and keep one list of what is still supplied for free. Only designs, plans and
 measurements leave the test games.
 
+This is what makes the middle of the game reachable now. Every so often, take a piece from there, such as the factory for one intermediate product, set
+it down whole and already built, supply it for free, and see what it really gives and needs. A paste without the word `ghosts` puts the buildings there
+at once. Nothing before it has to exist yet.
+
 ## Fair play, in the real run
 
 It must be a run that a person could have played from the map view.

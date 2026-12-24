@@ -52,6 +52,7 @@ There were at least six versions in a little over two hours, each a patch on the
 | A sense of what lies between; the ends connected, in a hand plan that is easy to fill out completely | 3 |
 | A cycle, not a gate: factories are small pieces fitted in gradually, and what each one teaches goes back into the whole plan | 3, 4 |
 | Free to design a factory of any stage, with free items | 4 |
+| Now and then a piece from the middle, leaning heavily on free items and freely placed buildings | 4, and how in `REFERENCE.md` |
 | Finished modules as the pieces of the final plan | 4 |
 | Each thing resting on what comes before it | 5 |
 | No list of first steps, no waiting for approval | left out on purpose |
