@@ -401,7 +401,7 @@ e mall/n7/l/out inserter 73,105 S connect_to_logistic_network=true logistic_cond
 e mall/n8/a/m/m assembling-machine-1 76,107 recipe=lab
 e mall/n8/l/in1 inserter 75,109 S
 e mall/n8/l/in2 inserter 77,109 S
-e mall/n8/l/out inserter 76,105 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"lab","type":"item"}}'
+e mall/n8/l/out inserter 76,105 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"lab","type":"item"}}'
 e mall/on0/l/h fast-inserter 91,110 E circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e mall/on1/l/h fast-inserter 91,111 E circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
 e mall/on2/l/h fast-inserter 91,112 E circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
@@ -445,20 +445,27 @@ e ~cu/b13 transport-belt 106,109 S net=cu
 e ~cu/b14 transport-belt 106,110 S net=cu
 e ~cu/b15 transport-belt 106,111 S net=cu
 e ~cu/b16 transport-belt 106,112 S net=cu
-e ~cu/b17 transport-belt 106,113 S net=cu
-e ~cu/b18 transport-belt 106,114 W net=cu
-e ~cu/b19 transport-belt 105,114 W net=cu
-e ~cu/b20 transport-belt 104,114 W net=cu
-e ~cu/b21 transport-belt 103,114 W net=cu
-e ~cu/b22 transport-belt 102,114 W net=cu
-e ~cu/b23 transport-belt 101,114 W net=cu
-e ~cu/b24 transport-belt 100,114 W net=cu
-e ~cu/b25 transport-belt 99,114 W net=cu
-e ~cu/b26 transport-belt 98,114 W net=cu
-e ~cu/b27 transport-belt 97,114 W net=cu
-e ~cu/b28 transport-belt 96,114 W net=cu
-e ~cu/b29 transport-belt 95,114 W net=cu
-e ~cu/b30 transport-belt 94,114 W net=cu
+e ~cu/b17 transport-belt 106,114 S net=cu
+e ~cu/b18 transport-belt 106,115 S net=cu
+e ~cu/b19 transport-belt 106,116 S net=cu
+e ~cu/b20 transport-belt 106,117 S net=cu
+e ~cu/b21 transport-belt 106,118 S net=cu
+e ~cu/b22 transport-belt 106,119 S net=cu
+e ~cu/b23 transport-belt 106,120 S net=cu
+e ~cu/b24 transport-belt 106,121 S net=cu
+e ~cu/b25 transport-belt 106,122 S net=cu
+e ~cu/b26 transport-belt 106,123 S net=cu
+e ~cu/b27 transport-belt 106,124 S net=cu
+e ~cu/b28 transport-belt 106,125 S net=cu
+e ~cu/b29 transport-belt 105,114 W net=cu
+e ~cu/b30 transport-belt 104,114 W net=cu
+e ~cu/b31 transport-belt 103,114 W net=cu
+e ~cu/b32 transport-belt 96,114 W net=cu
+e ~cu/b33 transport-belt 95,114 W net=cu
+e ~cu/b34 transport-belt 94,114 W net=cu
+e ~cu/s0 splitter 105,113 S net=cu
+e ~cu/u0 underground-belt 102,114 W net=cu ug=in
+e ~cu/u1 underground-belt 97,114 W net=cu ug=out
 e ~fe/b0 transport-belt 100,98 S net=fe
 e ~fe/b1 transport-belt 100,99 S net=fe
 e ~fe/b2 transport-belt 100,100 S net=fe
@@ -472,11 +479,26 @@ e ~fe/b9 transport-belt 100,107 S net=fe
 e ~fe/b10 transport-belt 100,108 S net=fe
 e ~fe/b11 transport-belt 100,109 S net=fe
 e ~fe/b12 transport-belt 100,110 S net=fe
-e ~fe/b13 transport-belt 100,111 S net=fe
-e ~fe/b14 transport-belt 100,112 W net=fe
-e ~fe/b15 transport-belt 99,112 W net=fe
-e ~fe/b16 transport-belt 98,112 W net=fe
-e ~fe/b17 transport-belt 97,112 W net=fe
-e ~fe/b18 transport-belt 96,112 W net=fe
-e ~fe/b19 transport-belt 95,112 W net=fe
-e ~fe/b20 transport-belt 94,112 W net=fe
+e ~fe/b13 transport-belt 100,112 W net=fe
+e ~fe/b14 transport-belt 99,112 W net=fe
+e ~fe/b15 transport-belt 98,112 W net=fe
+e ~fe/b16 transport-belt 97,112 W net=fe
+e ~fe/b17 transport-belt 96,112 W net=fe
+e ~fe/b18 transport-belt 95,112 W net=fe
+e ~fe/b19 transport-belt 94,112 W net=fe
+e ~fe/b20 transport-belt 101,112 S net=fe
+e ~fe/b21 transport-belt 101,113 S net=fe
+e ~fe/b22 transport-belt 101,114 S net=fe
+e ~fe/b23 transport-belt 101,115 S net=fe
+e ~fe/b24 transport-belt 101,116 S net=fe
+e ~fe/b25 transport-belt 101,117 S net=fe
+e ~fe/b26 transport-belt 101,118 S net=fe
+e ~fe/b27 transport-belt 101,119 S net=fe
+e ~fe/b28 transport-belt 101,120 S net=fe
+e ~fe/b29 transport-belt 101,121 S net=fe
+e ~fe/b30 transport-belt 101,122 S net=fe
+e ~fe/b31 transport-belt 101,123 S net=fe
+e ~fe/b32 transport-belt 101,124 S net=fe
+e ~fe/b33 transport-belt 101,125 W net=fe
+e ~fe/b34 transport-belt 100,125 S net=fe
+e ~fe/s0 splitter 100,111 S net=fe

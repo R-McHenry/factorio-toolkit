@@ -31,12 +31,12 @@ module FirstMall box (0, -6) (43, 12) {
   n5 = Outside<recipe=long-handed-inserter, limit=40> @(17, -1)
   n6 = Outside<recipe=pipe, limit=200> @(20, -1)
   n7 = Outside<recipe=small-electric-pole, limit=60> @(23, -1)
-  n8 = Outside<recipe=lab, limit=6> @(26, -1)
+  n8 = Outside<recipe=lab, limit=12> @(26, -1)
   s0 = Outside<recipe=underground-belt, limit=50> @(2, 7, rot 2)
   s1 = Outside<recipe=splitter, limit=30> @(5, 7, rot 2)
   s2 = Outside<recipe=transport-belt, limit=400> @(8, 7, rot 2)
   s3 = Outside<recipe=inserter, limit=150> @(11, 7, rot 2)
-  port iron: in iron-plate @(43, 2, e) rate=3/s
+  port iron: in iron-plate @(43, 2, e) rate=2.5/s
   port copper: in copper-plate @(43, 4, e) rate=1.66/s
   wire counts red: read.count -> on0.gate, on1.gate, on2.gate, on3.gate, on4.gate, on5.gate, on6.gate, in0.gate, in1.gate, in2.gate, in3.gate, in4.gate, in5.gate, in6.gate, in7.gate, in8.gate, in9.gate, in10.gate
 }

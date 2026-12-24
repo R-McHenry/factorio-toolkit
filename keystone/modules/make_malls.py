@@ -18,12 +18,12 @@ def ring(name, inside, north, south):
     for i, (q, lim) in enumerate(inside): s.append(f"  in{i} = Inside<recipe={q}, limit={lim}> @({2 + 3 * i}, 0)"); g.append(f"in{i}.gate")
     for i, (q, lim) in enumerate(north): s.append(f"  n{i} = Outside<recipe={q}, limit={lim}> @({2 + 3 * i}, -1)")
     for i, (q, lim) in enumerate(south): s.append(f"  s{i} = Outside<recipe={q}, limit={lim}> @({2 + 3 * i}, 7, rot 2)")
-    s += ["  port iron: in iron-plate @(43, 2, e) rate=3/s", "  port copper: in copper-plate @(43, 4, e) rate=1.66/s", "  wire counts red: read.count -> " + ", ".join(g)]
+    s += ["  port iron: in iron-plate @(43, 2, e) rate=2.5/s", "  port copper: in copper-plate @(43, 4, e) rate=1.66/s", "  wire counts red: read.count -> " + ", ".join(g)]
     return f"module {name} box (0, -6) (43, 12) {{\n" + "\n".join(s) + "\n}\n"
 FIRST = ring("FirstMall",
     [("iron-gear-wheel", 60), ("copper-cable", 60), ("electronic-circuit", 40), ("copper-cable", 60), ("iron-gear-wheel", 60), ("copper-cable", 60),
      ("electronic-circuit", 40), ("inserter", 12), ("transport-belt", 16), ("pipe", 20), ("assembling-machine-1", 4)],
     [("transport-belt", 400), ("inserter", 150), ("assembling-machine-1", 20), ("electric-mining-drill", 20), ("stone-furnace", 40),
-     ("long-handed-inserter", 40), ("pipe", 200), ("small-electric-pole", 60), ("lab", 6)],
+     ("long-handed-inserter", 40), ("pipe", 200), ("small-electric-pole", 60), ("lab", 12)],
     [("underground-belt", 50), ("splitter", 30), ("transport-belt", 400), ("inserter", 150)])        # belts and hands twice: everything is made of them
 open(os.path.join(M, "mall.fk"), "w").write('# written by make_malls.py, which holds the tables\nimport Reader, Board, Inside, Outside, Ask from "loop.fk"\n' + FIRST)

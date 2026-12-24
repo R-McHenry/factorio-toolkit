@@ -1,0 +1,10 @@
+# F4, second half: red and green science at 30 a minute, and twelve labs. Red alone first: it buys the green.
+from f4a
+paste out/science_frame.fkp @0,0 ghosts
+[ s: paste out/science.fkp @0,0 ghosts
+  l: paste out/labs.fkp @0,0 ghosts
+  research logistic-science-pack steel-processing fast-inserter automation-2 electric-energy-distribution-1 advanced-material-processing fluid-handling military stone-wall
+  when built s and built l and research steel-processing and made logistic-science-pack >= 150
+  save f4
+]
+end 120m

@@ -1,0 +1,469 @@
+fkp 3 science
+area box -60,-40,110,170
+inst labs module origin 52,154 rot 0 box 0,0,35,4
+inst labs/row stack origin 53,157 rot 0
+inst labs/row/0 module origin 53,157 rot 0 box -1,-3,1,1
+inst labs/row/0/c literal origin 53,157 rot 0
+inst labs/row/0/m module origin 53,157 rot 0 box -1,-1,1,1
+inst labs/row/0/m/m literal origin 53,157 rot 0
+inst labs/row/1 module origin 56,157 rot 0 box -1,-3,1,1
+inst labs/row/1/c literal origin 56,157 rot 0
+inst labs/row/1/m module origin 56,157 rot 0 box -1,-1,1,1
+inst labs/row/1/m/m literal origin 56,157 rot 0
+inst labs/row/2 module origin 59,157 rot 0 box -1,-3,1,1
+inst labs/row/2/c literal origin 59,157 rot 0
+inst labs/row/2/m module origin 59,157 rot 0 box -1,-1,1,1
+inst labs/row/2/m/m literal origin 59,157 rot 0
+inst labs/row/3 module origin 62,157 rot 0 box -1,-3,1,1
+inst labs/row/3/c literal origin 62,157 rot 0
+inst labs/row/3/m module origin 62,157 rot 0 box -1,-1,1,1
+inst labs/row/3/m/m literal origin 62,157 rot 0
+inst labs/row/4 module origin 65,157 rot 0 box -1,-3,1,1
+inst labs/row/4/c literal origin 65,157 rot 0
+inst labs/row/4/m module origin 65,157 rot 0 box -1,-1,1,1
+inst labs/row/4/m/m literal origin 65,157 rot 0
+inst labs/row/5 module origin 68,157 rot 0 box -1,-3,1,1
+inst labs/row/5/c literal origin 68,157 rot 0
+inst labs/row/5/m module origin 68,157 rot 0 box -1,-1,1,1
+inst labs/row/5/m/m literal origin 68,157 rot 0
+inst labs/row/6 module origin 71,157 rot 0 box -1,-3,1,1
+inst labs/row/6/c literal origin 71,157 rot 0
+inst labs/row/6/m module origin 71,157 rot 0 box -1,-1,1,1
+inst labs/row/6/m/m literal origin 71,157 rot 0
+inst labs/row/7 module origin 74,157 rot 0 box -1,-3,1,1
+inst labs/row/7/c literal origin 74,157 rot 0
+inst labs/row/7/m module origin 74,157 rot 0 box -1,-1,1,1
+inst labs/row/7/m/m literal origin 74,157 rot 0
+inst labs/row/8 module origin 77,157 rot 0 box -1,-3,1,1
+inst labs/row/8/c literal origin 77,157 rot 0
+inst labs/row/8/m module origin 77,157 rot 0 box -1,-1,1,1
+inst labs/row/8/m/m literal origin 77,157 rot 0
+inst labs/row/9 module origin 80,157 rot 0 box -1,-3,1,1
+inst labs/row/9/c literal origin 80,157 rot 0
+inst labs/row/9/m module origin 80,157 rot 0 box -1,-1,1,1
+inst labs/row/9/m/m literal origin 80,157 rot 0
+inst labs/row/10 module origin 83,157 rot 0 box -1,-3,1,1
+inst labs/row/10/c literal origin 83,157 rot 0
+inst labs/row/10/m module origin 83,157 rot 0 box -1,-1,1,1
+inst labs/row/10/m/m literal origin 83,157 rot 0
+inst labs/row/11 module origin 86,157 rot 0 box -1,-3,1,1
+inst labs/row/11/c literal origin 86,157 rot 0
+inst labs/row/11/m module origin 86,157 rot 0 box -1,-1,1,1
+inst labs/row/11/m/m literal origin 86,157 rot 0
+inst sci module origin 92,150 rot 2 box 0,0,43,24
+inst sci/blt module origin 78,143 rot 2 box -1,-1,1,1
+inst sci/blt/m literal origin 78,143 rot 2
+inst sci/cab module origin 85,132 rot 2 box -1,-1,1,1
+inst sci/cab/m literal origin 85,132 rot 2
+inst sci/cir module origin 81,132 rot 2 box -1,-1,1,1
+inst sci/cir/m literal origin 81,132 rot 2
+inst sci/ge1 module origin 85,146 rot 2 box -1,-1,1,1
+inst sci/ge1/m literal origin 85,146 rot 2
+inst sci/ge2 module origin 85,140 rot 2 box -1,-1,1,1
+inst sci/ge2/m literal origin 85,140 rot 2
+inst sci/greens stack origin 70,133 rot 2
+inst sci/greens/0 module origin 70,133 rot 2 box -1,-3,1,3
+inst sci/greens/0/c literal origin 70,133 rot 2
+inst sci/greens/0/m module origin 70,133 rot 2 box -1,-1,1,1
+inst sci/greens/0/m/m literal origin 70,133 rot 2
+inst sci/greens/1 module origin 67,133 rot 2 box -1,-3,1,3
+inst sci/greens/1/c literal origin 67,133 rot 2
+inst sci/greens/1/m module origin 67,133 rot 2 box -1,-1,1,1
+inst sci/greens/1/m/m literal origin 67,133 rot 2
+inst sci/greens/2 module origin 64,133 rot 2 box -1,-3,1,3
+inst sci/greens/2/c literal origin 64,133 rot 2
+inst sci/greens/2/m module origin 64,133 rot 2 box -1,-1,1,1
+inst sci/greens/2/m/m literal origin 64,133 rot 2
+inst sci/greens/3 module origin 61,133 rot 2 box -1,-3,1,3
+inst sci/greens/3/c literal origin 61,133 rot 2
+inst sci/greens/3/m module origin 61,133 rot 2 box -1,-1,1,1
+inst sci/greens/3/m/m literal origin 61,133 rot 2
+inst sci/greens/4 module origin 58,133 rot 2 box -1,-3,1,3
+inst sci/greens/4/c literal origin 58,133 rot 2
+inst sci/greens/4/m module origin 58,133 rot 2 box -1,-1,1,1
+inst sci/greens/4/m/m literal origin 58,133 rot 2
+inst sci/greens/5 module origin 55,133 rot 2 box -1,-3,1,3
+inst sci/greens/5/c literal origin 55,133 rot 2
+inst sci/greens/5/m module origin 55,133 rot 2 box -1,-1,1,1
+inst sci/greens/5/m/m literal origin 55,133 rot 2
+inst sci/ins module origin 78,138 rot 2 box -1,-1,1,1
+inst sci/ins/m literal origin 78,138 rot 2
+inst sci/reds stack origin 70,146 rot 2
+inst sci/reds/0 module origin 70,146 rot 2 box -1,-3,1,3
+inst sci/reds/0/c literal origin 70,146 rot 2
+inst sci/reds/0/m module origin 70,146 rot 2 box -1,-1,1,1
+inst sci/reds/0/m/m literal origin 70,146 rot 2
+inst sci/reds/1 module origin 67,146 rot 2 box -1,-3,1,3
+inst sci/reds/1/c literal origin 67,146 rot 2
+inst sci/reds/1/m module origin 67,146 rot 2 box -1,-1,1,1
+inst sci/reds/1/m/m literal origin 67,146 rot 2
+inst sci/reds/2 module origin 64,146 rot 2 box -1,-3,1,3
+inst sci/reds/2/c literal origin 64,146 rot 2
+inst sci/reds/2/m module origin 64,146 rot 2 box -1,-1,1,1
+inst sci/reds/2/m/m literal origin 64,146 rot 2
+inst sci/reds/3 module origin 61,146 rot 2 box -1,-3,1,3
+inst sci/reds/3/c literal origin 61,146 rot 2
+inst sci/reds/3/m module origin 61,146 rot 2 box -1,-1,1,1
+inst sci/reds/3/m/m literal origin 61,146 rot 2
+inst sci/reds/4 module origin 58,146 rot 2 box -1,-3,1,3
+inst sci/reds/4/c literal origin 58,146 rot 2
+inst sci/reds/4/m module origin 58,146 rot 2 box -1,-1,1,1
+inst sci/reds/4/m/m literal origin 58,146 rot 2
+net cu
+net fe
+net g
+net labs/a_
+net labs/b_
+net labs/row/0/p1
+net labs/row/0/p2
+net labs/row/1/p1
+net labs/row/1/p2
+net labs/row/2/p1
+net labs/row/2/p2
+net labs/row/3/p1
+net labs/row/3/p2
+net labs/row/4/p1
+net labs/row/4/p2
+net labs/row/5/p1
+net labs/row/5/p2
+net labs/row/6/p1
+net labs/row/6/p2
+net labs/row/7/p1
+net labs/row/7/p2
+net labs/row/8/p1
+net labs/row/8/p2
+net labs/row/9/p1
+net labs/row/9/p2
+net labs/row/10/p1
+net labs/row/10/p2
+net labs/row/11/p1
+net labs/row/11/p2
+net labs/row/mate0.0
+net labs/row/mate0.1
+net labs/row/mate0.2
+net labs/row/mate0.3
+net labs/row/mate0.4
+net labs/row/mate0.5
+net labs/row/mate0.6
+net labs/row/mate0.7
+net labs/row/mate0.8
+net labs/row/mate0.9
+net labs/row/mate0.10
+net labs/row/mate1.0
+net labs/row/mate1.1
+net labs/row/mate1.2
+net labs/row/mate1.3
+net labs/row/mate1.4
+net labs/row/mate1.5
+net labs/row/mate1.6
+net labs/row/mate1.7
+net labs/row/mate1.8
+net labs/row/mate1.9
+net labs/row/mate1.10
+net r
+net sci/b
+net sci/cu
+net sci/fe
+net sci/g
+net sci/gc
+net sci/gp
+net sci/greens/0/l
+net sci/greens/0/p
+net sci/greens/0/r
+net sci/greens/1/l
+net sci/greens/1/p
+net sci/greens/1/r
+net sci/greens/2/l
+net sci/greens/2/p
+net sci/greens/2/r
+net sci/greens/3/l
+net sci/greens/3/p
+net sci/greens/3/r
+net sci/greens/4/l
+net sci/greens/4/p
+net sci/greens/4/r
+net sci/greens/5/l
+net sci/greens/5/p
+net sci/greens/5/r
+net sci/greens/mate0.0
+net sci/greens/mate0.1
+net sci/greens/mate0.2
+net sci/greens/mate0.3
+net sci/greens/mate0.4
+net sci/greens/mate1.0
+net sci/greens/mate1.1
+net sci/greens/mate1.2
+net sci/greens/mate1.3
+net sci/greens/mate1.4
+net sci/greens/mate2.0
+net sci/greens/mate2.1
+net sci/greens/mate2.2
+net sci/greens/mate2.3
+net sci/greens/mate2.4
+net sci/i
+net sci/kb
+net sci/reds/0/l
+net sci/reds/0/p
+net sci/reds/0/r
+net sci/reds/1/l
+net sci/reds/1/p
+net sci/reds/1/r
+net sci/reds/2/l
+net sci/reds/2/p
+net sci/reds/2/r
+net sci/reds/3/l
+net sci/reds/3/p
+net sci/reds/3/r
+net sci/reds/4/l
+net sci/reds/4/p
+net sci/reds/4/r
+net sci/reds/mate0.0
+net sci/reds/mate0.1
+net sci/reds/mate0.2
+net sci/reds/mate0.3
+net sci/reds/mate1.0
+net sci/reds/mate1.1
+net sci/reds/mate1.2
+net sci/reds/mate1.3
+net sci/reds/mate2.0
+net sci/reds/mate2.1
+net sci/reds/mate2.2
+net sci/reds/mate2.3
+net sci/rp
+cover power
+cover stands
+e sci/blt/m/m assembling-machine-1 78,143 S recipe=transport-belt
+e sci/cab/m/m assembling-machine-1 85,132 S recipe=copper-cable
+e sci/cir/m/m assembling-machine-1 81,132 S recipe=electronic-circuit
+e sci/ge1/m/m assembling-machine-1 85,146 S recipe=iron-gear-wheel
+e sci/ge2/m/m assembling-machine-1 85,140 S recipe=iron-gear-wheel
+e sci/greens/0/c/3 transport-belt 71,136 W
+e sci/greens/0/c/4 transport-belt 70,136 W
+e sci/greens/0/c/5 transport-belt 69,136 W
+e sci/greens/0/c/6 transport-belt 71,130 W
+e sci/greens/0/c/7 transport-belt 70,130 W
+e sci/greens/0/c/8 transport-belt 69,130 W
+e sci/greens/0/c/feed inserter 71,135 S
+e sci/greens/0/c/take inserter 70,131 S
+e sci/greens/0/m/m/m assembling-machine-1 70,133 S recipe=logistic-science-pack
+e sci/greens/1/c/3 transport-belt 68,136 W
+e sci/greens/1/c/4 transport-belt 67,136 W
+e sci/greens/1/c/5 transport-belt 66,136 W
+e sci/greens/1/c/6 transport-belt 68,130 W
+e sci/greens/1/c/7 transport-belt 67,130 W
+e sci/greens/1/c/8 transport-belt 66,130 W
+e sci/greens/1/c/feed inserter 68,135 S
+e sci/greens/1/c/take inserter 67,131 S
+e sci/greens/1/m/m/m assembling-machine-1 67,133 S recipe=logistic-science-pack
+e sci/greens/2/c/3 transport-belt 65,136 W
+e sci/greens/2/c/4 transport-belt 64,136 W
+e sci/greens/2/c/5 transport-belt 63,136 W
+e sci/greens/2/c/6 transport-belt 65,130 W
+e sci/greens/2/c/7 transport-belt 64,130 W
+e sci/greens/2/c/8 transport-belt 63,130 W
+e sci/greens/2/c/feed inserter 65,135 S
+e sci/greens/2/c/take inserter 64,131 S
+e sci/greens/2/m/m/m assembling-machine-1 64,133 S recipe=logistic-science-pack
+e sci/greens/3/c/3 transport-belt 62,136 W
+e sci/greens/3/c/4 transport-belt 61,136 W
+e sci/greens/3/c/5 transport-belt 60,136 W
+e sci/greens/3/c/6 transport-belt 62,130 W
+e sci/greens/3/c/7 transport-belt 61,130 W
+e sci/greens/3/c/8 transport-belt 60,130 W
+e sci/greens/3/c/feed inserter 62,135 S
+e sci/greens/3/c/take inserter 61,131 S
+e sci/greens/3/m/m/m assembling-machine-1 61,133 S recipe=logistic-science-pack
+e sci/greens/4/c/3 transport-belt 59,136 W
+e sci/greens/4/c/4 transport-belt 58,136 W
+e sci/greens/4/c/5 transport-belt 57,136 W
+e sci/greens/4/c/6 transport-belt 59,130 W
+e sci/greens/4/c/7 transport-belt 58,130 W
+e sci/greens/4/c/8 transport-belt 57,130 W
+e sci/greens/4/c/feed inserter 59,135 S
+e sci/greens/4/c/take inserter 58,131 S
+e sci/greens/4/m/m/m assembling-machine-1 58,133 S recipe=logistic-science-pack
+e sci/greens/5/c/3 transport-belt 56,136 W
+e sci/greens/5/c/4 transport-belt 55,136 W
+e sci/greens/5/c/5 transport-belt 54,136 W
+e sci/greens/5/c/6 transport-belt 56,130 W
+e sci/greens/5/c/7 transport-belt 55,130 W
+e sci/greens/5/c/8 transport-belt 54,130 W
+e sci/greens/5/c/feed inserter 56,135 S
+e sci/greens/5/c/take inserter 55,131 S
+e sci/greens/5/m/m/m assembling-machine-1 55,133 S recipe=logistic-science-pack
+e sci/ins/m/m assembling-machine-1 78,138 S recipe=inserter
+e sci/reds/0/c/3 transport-belt 71,149 W
+e sci/reds/0/c/4 transport-belt 70,149 W
+e sci/reds/0/c/5 transport-belt 69,149 W
+e sci/reds/0/c/6 transport-belt 71,143 W
+e sci/reds/0/c/7 transport-belt 70,143 W
+e sci/reds/0/c/8 transport-belt 69,143 W
+e sci/reds/0/c/feed inserter 71,148 S
+e sci/reds/0/c/take inserter 70,144 S
+e sci/reds/0/m/m/m assembling-machine-1 70,146 S recipe=automation-science-pack
+e sci/reds/1/c/3 transport-belt 68,149 W
+e sci/reds/1/c/4 transport-belt 67,149 W
+e sci/reds/1/c/5 transport-belt 66,149 W
+e sci/reds/1/c/6 transport-belt 68,143 W
+e sci/reds/1/c/7 transport-belt 67,143 W
+e sci/reds/1/c/8 transport-belt 66,143 W
+e sci/reds/1/c/feed inserter 68,148 S
+e sci/reds/1/c/take inserter 67,144 S
+e sci/reds/1/m/m/m assembling-machine-1 67,146 S recipe=automation-science-pack
+e sci/reds/2/c/3 transport-belt 65,149 W
+e sci/reds/2/c/4 transport-belt 64,149 W
+e sci/reds/2/c/5 transport-belt 63,149 W
+e sci/reds/2/c/6 transport-belt 65,143 W
+e sci/reds/2/c/7 transport-belt 64,143 W
+e sci/reds/2/c/8 transport-belt 63,143 W
+e sci/reds/2/c/feed inserter 65,148 S
+e sci/reds/2/c/take inserter 64,144 S
+e sci/reds/2/m/m/m assembling-machine-1 64,146 S recipe=automation-science-pack
+e sci/reds/3/c/3 transport-belt 62,149 W
+e sci/reds/3/c/4 transport-belt 61,149 W
+e sci/reds/3/c/5 transport-belt 60,149 W
+e sci/reds/3/c/6 transport-belt 62,143 W
+e sci/reds/3/c/7 transport-belt 61,143 W
+e sci/reds/3/c/8 transport-belt 60,143 W
+e sci/reds/3/c/feed inserter 62,148 S
+e sci/reds/3/c/take inserter 61,144 S
+e sci/reds/3/m/m/m assembling-machine-1 61,146 S recipe=automation-science-pack
+e sci/reds/4/c/3 transport-belt 59,149 W
+e sci/reds/4/c/4 transport-belt 58,149 W
+e sci/reds/4/c/5 transport-belt 57,149 W
+e sci/reds/4/c/6 transport-belt 59,143 W
+e sci/reds/4/c/7 transport-belt 58,143 W
+e sci/reds/4/c/8 transport-belt 57,143 W
+e sci/reds/4/c/feed inserter 59,148 S
+e sci/reds/4/c/take inserter 58,144 S
+e sci/reds/4/m/m/m assembling-machine-1 58,146 S recipe=automation-science-pack
+e ~cu/b0 transport-belt 106,126 W net=cu
+e ~cu/b1 transport-belt 105,126 W net=cu
+e ~cu/b2 transport-belt 104,126 W net=cu
+e ~cu/b3 transport-belt 103,126 W net=cu
+e ~cu/b4 transport-belt 102,126 W net=cu
+e ~cu/b5 transport-belt 95,126 W net=cu
+e ~cu/b6 transport-belt 94,126 W net=cu
+e ~cu/b7 transport-belt 93,126 S net=cu
+e ~cu/b8 transport-belt 93,127 S net=cu
+e ~cu/b9 transport-belt 93,128 S net=cu
+e ~cu/b10 transport-belt 93,129 S net=cu
+e ~cu/b11 transport-belt 93,130 S net=cu
+e ~cu/b12 transport-belt 93,131 S net=cu
+e ~cu/b13 transport-belt 93,132 W net=cu
+e ~cu/u0 underground-belt 101,126 W net=cu ug=in
+e ~cu/u1 underground-belt 96,126 W net=cu ug=out
+e ~fe/b0 transport-belt 100,126 S net=fe
+e ~fe/b1 transport-belt 100,127 S net=fe
+e ~fe/b2 transport-belt 100,128 S net=fe
+e ~fe/b3 transport-belt 100,129 S net=fe
+e ~fe/b4 transport-belt 100,130 S net=fe
+e ~fe/b5 transport-belt 100,131 S net=fe
+e ~fe/b6 transport-belt 100,132 S net=fe
+e ~fe/b7 transport-belt 100,133 S net=fe
+e ~fe/b8 transport-belt 100,134 S net=fe
+e ~fe/b9 transport-belt 100,135 S net=fe
+e ~fe/b10 transport-belt 100,136 S net=fe
+e ~fe/b11 transport-belt 100,137 S net=fe
+e ~fe/b12 transport-belt 100,138 S net=fe
+e ~fe/b13 transport-belt 100,139 S net=fe
+e ~fe/b14 transport-belt 100,140 S net=fe
+e ~fe/b15 transport-belt 100,141 S net=fe
+e ~fe/b16 transport-belt 100,142 S net=fe
+e ~fe/b17 transport-belt 100,143 S net=fe
+e ~fe/b18 transport-belt 100,144 W net=fe
+e ~fe/b19 transport-belt 99,144 W net=fe
+e ~fe/b20 transport-belt 98,144 W net=fe
+e ~fe/b21 transport-belt 97,144 W net=fe
+e ~fe/b22 transport-belt 96,144 W net=fe
+e ~fe/b23 transport-belt 95,144 W net=fe
+e ~fe/b24 transport-belt 94,144 W net=fe
+e ~fe/b25 transport-belt 93,144 W net=fe
+e ~fe/p1.b0 transport-belt 92,144 W net=fe
+e ~fe/p1.b1 transport-belt 91,144 W net=fe
+e ~fe/p1.b2 transport-belt 90,144 W net=fe
+e ~fe/p1.b3 transport-belt 88,144 S net=fe
+e ~fe/p1.b4 transport-belt 88,145 S net=fe
+e ~fe/p1.b5 transport-belt 88,146 S net=fe
+e ~fe/p1.b6 transport-belt 88,147 S net=fe
+e ~fe/p1.b7 transport-belt 88,143 W net=fe
+e ~fe/p1.b8 transport-belt 87,143 W net=fe
+e ~fe/p1.b9 transport-belt 86,143 W net=fe
+e ~fe/p1.b10 transport-belt 85,143 W net=fe
+e ~fe/p1.b11 transport-belt 84,143 W net=fe
+e ~fe/p1.b12 transport-belt 83,143 W net=fe
+e ~fe/p1.b13 transport-belt 82,143 net=fe
+e ~fe/p1.b14 transport-belt 82,142 net=fe
+e ~fe/p1.b15 transport-belt 82,141 net=fe
+e ~fe/p1.b16 transport-belt 82,139 net=fe
+e ~fe/p1.b17 transport-belt 81,139 net=fe
+e ~fe/p1.b18 transport-belt 81,138 net=fe
+e ~fe/p1.b19 transport-belt 81,137 net=fe
+e ~fe/p1.i0 inserter 87,145 E net=fe
+e ~fe/p1.i1 inserter 87,146 E net=fe
+e ~fe/p1.i2 inserter 87,147 E net=fe
+e ~fe/p1.i3 inserter 86,142 S net=fe
+e ~fe/p1.i4 inserter 85,142 S net=fe
+e ~fe/p1.i5 inserter 84,142 S net=fe
+e ~fe/p1.i6 long-handed-inserter 80,143 E net=fe
+e ~fe/p1.i7 long-handed-inserter 80,139 E net=fe
+e ~fe/p1.i8 long-handed-inserter 81,135 S net=fe
+e ~fe/p1.s0 splitter 89,143 W net=fe
+e ~fe/p1.s1 splitter 82,140 net=fe
+e ~sci/gc/b0 transport-belt 82,137 net=sci/gc
+e ~sci/gc/i0 long-handed-inserter 80,137 E net=sci/gc
+e ~sci/gc/i1 long-handed-inserter 82,135 net=sci/gc
+e ~sci/g|cu/p1.b0 transport-belt 80,141 W net=sci/g|cu
+e ~sci/g|cu/p1.b1 transport-belt 79,141 W net=sci/g|cu
+e ~sci/g|cu/p1.b2 transport-belt 74,141 S net=sci/g|cu
+e ~sci/g|cu/p1.b3 transport-belt 74,142 S net=sci/g|cu
+e ~sci/g|cu/p1.b4 transport-belt 74,143 S net=sci/g|cu
+e ~sci/g|cu/p1.b5 transport-belt 74,144 S net=sci/g|cu
+e ~sci/g|cu/p1.b6 transport-belt 74,145 S net=sci/g|cu
+e ~sci/g|cu/p1.b7 transport-belt 74,146 S net=sci/g|cu
+e ~sci/g|cu/p1.b8 transport-belt 74,147 S net=sci/g|cu
+e ~sci/g|cu/p1.b9 transport-belt 74,148 S net=sci/g|cu
+e ~sci/g|cu/p1.b10 transport-belt 74,149 W net=sci/g|cu
+e ~sci/g|cu/p1.b11 transport-belt 73,149 W net=sci/g|cu
+e ~sci/g|cu/p1.b12 transport-belt 72,149 W net=sci/g|cu
+e ~sci/g|cu/p1.i0 inserter 79,140 S net=sci/g+cu
+e ~sci/g|cu/p1.i1 inserter 78,140 S net=sci/g+cu
+e ~sci/g|cu/p1.i2 long-handed-inserter 76,142 W net=sci/g+cu
+e ~sci/g|cu/p1.i3 long-handed-inserter 87,132 E net=sci/g+cu
+e ~sci/g|cu/p1.lb0 transport-belt 81,145 net=sci/g
+e ~sci/g|cu/p1.lb1 transport-belt 81,144 net=sci/g
+e ~sci/g|cu/p1.lb2 transport-belt 81,143 net=sci/g
+e ~sci/g|cu/p1.lb3 transport-belt 81,142 net=sci/g
+e ~sci/g|cu/p1.lb4 transport-belt 81,141 W net=sci/g
+e ~sci/g|cu/p1.li0 long-handed-inserter 83,145 E net=sci/g
+e ~sci/g|cu/p1.li1 long-handed-inserter 83,141 E net=sci/g
+e ~sci/g|cu/p1.rb0 transport-belt 92,132 W net=cu
+e ~sci/g|cu/p1.rb1 transport-belt 91,132 W net=cu
+e ~sci/g|cu/p1.rb2 transport-belt 90,132 W net=cu
+e ~sci/g|cu/p1.rb3 transport-belt 89,132 W net=cu
+e ~sci/g|cu/p1.rb4 transport-belt 88,132 S net=cu
+e ~sci/g|cu/p1.rb5 transport-belt 88,133 S net=cu
+e ~sci/g|cu/p1.rb6 transport-belt 88,134 W net=cu
+e ~sci/g|cu/p1.rb7 transport-belt 87,134 W net=cu
+e ~sci/g|cu/p1.rb8 transport-belt 80,134 S net=cu
+e ~sci/g|cu/p1.ru0 underground-belt 86,134 W net=cu ug=in
+e ~sci/g|cu/p1.ru1 underground-belt 81,134 W net=cu ug=out
+e ~sci/g|cu/p1.ru2 underground-belt 80,135 S net=cu ug=in
+e ~sci/g|cu/p1.ru3 underground-belt 80,140 S net=cu ug=out
+e ~sci/g|cu/p1.u0 underground-belt 78,141 W net=sci/g|cu ug=in
+e ~sci/g|cu/p1.u1 underground-belt 75,141 W net=sci/g|cu ug=out
+e ~sci/i|sci/b/b0 transport-belt 75,139 net=sci/i|sci/b
+e ~sci/i|sci/b/b1 transport-belt 75,138 net=sci/i|sci/b
+e ~sci/i|sci/b/b2 transport-belt 75,137 net=sci/i|sci/b
+e ~sci/i|sci/b/b3 transport-belt 75,136 W net=sci/i|sci/b
+e ~sci/i|sci/b/b4 transport-belt 74,136 W net=sci/i|sci/b
+e ~sci/i|sci/b/b5 transport-belt 73,136 W net=sci/i|sci/b
+e ~sci/i|sci/b/b6 transport-belt 72,136 W net=sci/i|sci/b
+e ~sci/i|sci/b/li0 inserter 76,139 E net=sci/i
+e ~sci/i|sci/b/rb0 transport-belt 77,140 W net=sci/b
+e ~sci/i|sci/b/rb1 transport-belt 76,140 W net=sci/b
+e ~sci/i|sci/b/rb2 transport-belt 75,140 net=sci/b
+e ~sci/i|sci/b/ri0 inserter 77,141 S net=sci/b
+e ~sci/kb/i0 inserter 83,133 E net=sci/kb
+e ~sci/kb/i1 inserter 83,132 E net=sci/kb
+e ~sci/kb/i2 inserter 83,131 E net=sci/kb
