@@ -7,7 +7,7 @@ local TRIPS = {
   ["keep"] = {["advanced-circuit"] = 100, ["electric-engine-unit"] = 200, ["electric-mining-drill"] = 10, ["electronic-circuit"] = 200, ["low-density-structure"] = 100, ["lubricant-barrel"] = 5, ["processing-unit"] = 100, ["refined-concrete"] = 100, ["rocket-fuel"] = 100, ["steel-plate"] = 200},
   ["home"] = {["firearm-magazine"] = 50, ["gun-turret"] = 2, ["iron-plate"] = 2000, ["transport-belt"] = 20},
   ["rounds"] = {["firearm-magazine"] = 800, ["gun-turret"] = 40},
-  ["own"] = {["firearm-magazine"] = 50, ["gun-turret"] = 2, ["iron-plate"] = 9000, ["transport-belt"] = 20}}
+  ["own"] = {["firearm-magazine"] = 50, ["gun-turret"] = 2, ["iron-plate"] = 7500, ["transport-belt"] = 20}}
 local FROM = {["foundry"] = "vulcanus", ["big-mining-drill"] = "vulcanus", ["tungsten-carbide"] = "vulcanus", ["tungsten-plate"] = "vulcanus", ["metallurgic-science-pack"] = "vulcanus", ["holmium-plate"] = "fulgora", ["superconductor"] = "fulgora", ["electromagnetic-plant"] = "fulgora", ["recycler"] = "fulgora", ["electromagnetic-science-pack"] = "fulgora", ["biochamber"] = "gleba", ["carbon-fiber"] = "gleba", ["agricultural-science-pack"] = "gleba", ["lithium-plate"] = "aquilo", ["quantum-processor"] = "aquilo", ["railgun-turret"] = "aquilo", ["cryogenic-science-pack"] = "aquilo", ["carbon"] = "aboard", ["firearm-magazine"] = "aboard"}
 -- One list, as the hub's and the landing pad's own request screens set it (out/cargo_PLANET.lua has PLANET, TRIPS and FROM above this).
 --   hub=PLATFORM trip=N      the platform asks the planets that make them for the trip's items: Nauvis, or what FROM names

@@ -221,6 +221,7 @@ from fulgora
   c1: paste out/m10c_frame.fkp @0,0 ghosts force
   c2: paste out/m10c.fkp @0,0 ghosts force
   when built c1 and built c2
+  paste out/silo_port.fkp @0,0 ghosts
   paste out/m10_tap.fkp @0,0 ghosts      # the robots' red circuits: their old store went with M4's works
   game --file out/cargo_yard.lua hub=swallow trip=0 as=yardf
   game --file ../spine/lua/limit.lua 7,-76 2400 surface=vulcanus

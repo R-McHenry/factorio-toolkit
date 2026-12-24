@@ -106,3 +106,7 @@
 - **On Gleba turrets find no ground** (wetland), the spider's rockets do the work; it waits six minutes for its launchers to be loaded, or it dies on its first walk. Twenty-five rockets fill a launch.
 - **Fulgora's lightning takes a piece now and then**: a trip counted to the last pole stands unfinished.
 - Look for a repeated count when a landing is rehearsed with freight stood in: my own stand-ins (what flies, what counts as flown) cost three plays.
+- **A silo sends a rocket only when the whole load fits in the hold.** It tops a rocket up to a full tonne with whatever else the ship asks for (14 panels, then 700 iron plates), and with 6 free slots of 159 it stood ready for three hours and sent nothing. A freighter needs ten slots free at the last load, and one for the spider: she asks for 7,500 iron plates now, not 9,000.
+- A silo outside every port's reach makes rockets and never gets cargo: the yard's third stood so.
+- Works that burn calcite stop all at once when the robots' stock is out. M11 in full eats 17 a minute.
+- Home's fields run dry one after another: iron by hour 12, the coal for the mall's steel by 17. Each first shows as something else (no green packs; no steel in stock).
