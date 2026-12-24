@@ -1,0 +1,5 @@
+fkp 3 m3_trunks
+area box 140,-190,600,100
+inst lines literal origin 0,0 rot 0
+cover power
+cover stands

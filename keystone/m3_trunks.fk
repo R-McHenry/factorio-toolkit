@@ -1,0 +1,3 @@
+# M3's long lines, drawn by make_m3.py
+box (140, -190) (600, 100)
+lines = Literal<file="ents/m3_trunks.ent"> @(0, 0)

@@ -1,0 +1,51 @@
+# M4 and the silo of M6: rocket parts at 0.3 a second each on plain machines, on the open ground south of M1's smelters. A launch every 170 seconds.
+# Plates and coal come down from the north at row 93: copper 153..155 and 160 (M3's), iron 156..158 (M1's), coal 165 and 166.
+import BlueCircuits, Structures, RocketFuel, Silo from "modules/parts.fk"
+import Refinery3 from "modules/refinery.fk"
+import SmeltRow from "modules/smelt.fk"
+import Pumpjack from "machines.fk"
+box (-60, -190) (600, 260)
+bc = BlueCircuits @(176, 98)
+st = SmeltRow<makes=steel-plate, from=iron-plate, n=5, furnace=steel-furnace> @(181, 156)
+ld = Structures @(205, 151)
+rf = Refinery3 @(254, 96)
+fu = RocketFuel<n=3> @(316, 122, rot 1)
+silo = Silo @(286, 178)
+w1 = Pumpjack @(186, 234)
+w2 = Pumpjack @(176, 236)
+w3 = Pumpjack @(192, 238)
+w4 = Pumpjack @(168, 239)
+w5 = Pumpjack @(186, 240)
+w6 = Pumpjack @(176, 241)
+w7 = Pumpjack @(173, 244)
+water_ = Literal<file="ents/m4w.ent"> @(0, 0)      # the pump, its pipes to 260,92, two ports and big poles: make_m4w.py
+ports = Literal<file="ents/m4_ports.ent"> @(0, 0)
+port fe1: in iron-plate @(156, 93, n) rate=7/s
+port fe2: in iron-plate @(157, 93, n) rate=7/s
+port fe3: in iron-plate @(158, 93, n) rate=5/s
+port cu1: in copper-plate @(153, 93, n) rate=9/s
+port cu2: in copper-plate @(154, 93, n) rate=9/s
+port cu3: in copper-plate @(155, 93, n) rate=7/s
+port cu4: in copper-plate @(160, 93, n) rate=7/s
+port coal: in coal @(165, 93, n) rate=3/s
+port coal2: in coal @(166, 93, n) rate=0.5/s
+port water: in water @(260, 93, n) rate=100/s
+net a: fe1 -> bc.iron
+net b: fe2 -> bc.iron2, rf.iron
+net b3: fe3 -> st.from
+net c1: cu1 -> bc.copper
+net c2: cu2 -> bc.copper3
+net c3: cu3 -> bc.copper2
+net c4: cu4 -> ld.copper
+net k: coal -> rf.coal
+net k2: coal2 -> st.coal
+net s: st.out -> ld.steel
+net pl: rf.plastic -> ld.plastic
+net pl2: rf.plastic2 -> bc.plastic
+net ac: rf.acid_out -> bc.acid
+net w: water -> rf.water
+net li: rf.light_out -> fu.light
+net cr: w1.out, w2.out, w3.out, w4.out, w5.out, w6.out, w7.out -> rf.crude
+net pu: bc.out -> silo.feed
+net lds: ld.out -> silo.feed
+net fuel: fu.out -> silo.feed

@@ -1,0 +1,12 @@
+# M3 put down whole, for free, on M1's base: does it run? (The timed one, from ghosts, is another play.)
+from m1
+decon 191,16,191,17
+at +30s
+paste out/m3_frame.fkp @0,0 force
+paste out/m3_ports.fkp @0,0 force
+paste out/m3_mine.fkp @0,0 force
+paste out/m3_smelt.fkp @0,0 force
+paste out/m3_long.fkp @0,0 force
+at +20m
+save m3
+end +22m

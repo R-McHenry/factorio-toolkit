@@ -1,0 +1,15 @@
+# M3: the far copper and the far coal. Four Mines on the copper at 521..557, -165..-123, two and two on a belt; two on the coal at 375..408; all three belts run north of M1's mine to four
+# rows of steel furnaces north of M1's, whose plates go down x 153..155 and 160.
+import Mine from "modules/mine.fk"
+import SmeltRow from "modules/smelt.fk"
+box (140, -190) (600, 100)
+k = Mine<ore=coal, n=4> @(378, -148)
+m1 = Mine<ore=copper-ore, n=4> @(526, -135)
+m2 = Mine<ore=copper-ore, n=5> @(522, -142)
+m3 = Mine<ore=copper-ore, n=4> @(527, -149)
+m4 = Mine<ore=copper-ore, n=3> @(531, -156)
+s1 = SmeltRow<makes=copper-plate, from=copper-ore, n=12, furnace=steel-furnace> @(187, -16, rot 2)
+s2 = SmeltRow<makes=copper-plate, from=copper-ore, n=12, furnace=steel-furnace> @(187, -7, rot 2)
+s3 = SmeltRow<makes=copper-plate, from=copper-ore, n=12, furnace=steel-furnace> @(187, 2, rot 2)
+s4 = SmeltRow<makes=copper-plate, from=copper-ore, n=12, furnace=steel-furnace> @(187, 11, rot 2)
+ports = Literal<file="ents/m3_ports.ent"> @(0, 0)      # and the big poles between them

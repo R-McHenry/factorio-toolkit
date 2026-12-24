@@ -1,0 +1,8 @@
+# written by a make script
+a: roboport 146,118
+b: roboport 168,168
+c: roboport 214,176
+d: roboport 258,176
+e: roboport 302,172
+f: roboport 194,224
+g: roboport 248,140

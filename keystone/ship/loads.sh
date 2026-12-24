@@ -5,3 +5,6 @@ KNOW="uranium-ammo railgun-shooting-speed-1=3 physical-projectile-damage-4 physi
 # The ship without launchers (ramg, ramh): uranium rounds instead of rockets; guns to damage 6 and speed 6, no railgun speed, no explosives past the way to the edge.
 GLOAD="railgun-ammo=3500 uranium-rounds-magazine=9000 repair-pack=400 space-platform-foundation=1500 railgun-turret=8 gun-turret=30 fast-transport-belt=200 inserter=50 bulk-inserter=20 cargo-bay=6 fast-underground-belt=8 fast-splitter=4"
 GKNOW="uranium-ammo physical-projectile-damage-6 physical-projectile-damage-5 physical-projectile-damage-4 physical-projectile-damage-3 physical-projectile-damage-2 physical-projectile-damage-1 weapon-shooting-speed-1 weapon-shooting-speed-2 weapon-shooting-speed-3 weapon-shooting-speed-4 weapon-shooting-speed-5 weapon-shooting-speed-6 construction-robotics bulk-inserter inserter-capacity-bonus-1 inserter-capacity-bonus-2"
+# raml: the new bow with ram's launchers behind it
+LLOAD="railgun-ammo=3500 uranium-rounds-magazine=5000 rocket=12000 repair-pack=500 space-platform-foundation=1500 railgun-turret=8 gun-turret=40 rocket-turret=20 stone-wall=800 fast-transport-belt=300 inserter=100 bulk-inserter=20 cargo-bay=6 fast-underground-belt=20 fast-splitter=8"
+LKNOW="$GKNOW stronger-explosives-3 stronger-explosives-4"

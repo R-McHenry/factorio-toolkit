@@ -1,7 +1,7 @@
 # Refinery3: three refineries on advanced oil: what M4's rockets take, 60 crude a second in. Light oil has the first call; what is over 5,000 in its tank is cracked, so gas and light
 # never block each other (a rocket wants 1.12 light to 1 gas, the refineries give 1.16). After Spine's oil.fk.
 #   in,  north: crude column 3 (60 a second), water column 6 (90 a second)       in, west: coal row 52 (1.4 a second), iron plate row 57 (0.1 a second)
-#   out, west:  plastic row 62 (4 a second at most)          out, east: light oil row 26, lubricant row 32, acid row 46
+#   out, west:  acid row 46, plastic rows 60 and 62 (2 a second each, a plant of its own)          out, east: light oil row 26, lubricant row 32
 import Refinery, ChemPlant from "machines.fk"
 import Tank from "power.fk"
 # A pump that runs while the tank it is wired to holds more than `level`.
@@ -38,7 +38,8 @@ module Refinery3 box (0, 0) (50, 64) {
   port coal: in coal @(0, 52, w) rate=2/s
   port iron: in iron-plate @(0, 57, w) rate=0.1/s
   port plastic: out plastic-bar @(0, 62, w)
-  port acid_out: out sulfuric-acid @(50, 46, e) rate=25/s
+  port plastic2: out plastic-bar @(0, 60, w)
+  port acid_out: out sulfuric-acid @(0, 46, w) rate=25/s
   port lube_out: out lubricant @(50, 32, e) rate=10/s
   port light_out: out light-oil @(50, 26, e) rate=40/s
   net crude: crude -> r1.in2, r2.in2, r3.in2
@@ -49,7 +50,8 @@ module Refinery3 box (0, 0) (50, 64) {
   net light2: ls.front -> lc1.in2, lc2.in2
   net gas_: r1.out3, r2.out3, r3.out3, lc1.out1, lc2.out1 -> gas.fill, pl1.in1, pl2.in1, su1.in2
   net coal_: coal -> pl1.feed, pl2.feed
-  net plastic_: pl1.take, pl2.take -> plastic
+  net plastic_: pl1.take -> plastic
+  net plasticb: pl2.take -> plastic2
   net sulfur: su1.take -> ac1.feed
   net iron_: iron -> ac1.feed
   net acid_: ac1.out1 -> acid.fill, acid_out

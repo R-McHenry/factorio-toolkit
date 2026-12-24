@@ -1,0 +1,1079 @@
+fkp 3 m3
+area box 140,-190,600,100
+inst k module origin 378,-148 rot 0 box 0,-3,27,3
+inst k/row stack origin 378,-148 rot 0
+inst k/row/0 module origin 378,-148 rot 0 box 0,-3,6,3
+inst k/row/0/a module origin 379,-150 rot 2 box -1,-1,1,1
+inst k/row/0/a/m literal origin 379,-150 rot 2
+inst k/row/0/b literal origin 378,-148 rot 0
+inst k/row/0/c module origin 382,-150 rot 2 box -1,-1,1,1
+inst k/row/0/c/m literal origin 382,-150 rot 2
+inst k/row/0/d module origin 379,-146 rot 0 box -1,-1,1,1
+inst k/row/0/d/m literal origin 379,-146 rot 0
+inst k/row/0/e module origin 382,-146 rot 0 box -1,-1,1,1
+inst k/row/0/e/m literal origin 382,-146 rot 0
+inst k/row/1 module origin 385,-148 rot 0 box 0,-3,6,3
+inst k/row/1/a module origin 386,-150 rot 2 box -1,-1,1,1
+inst k/row/1/a/m literal origin 386,-150 rot 2
+inst k/row/1/b literal origin 385,-148 rot 0
+inst k/row/1/c module origin 389,-150 rot 2 box -1,-1,1,1
+inst k/row/1/c/m literal origin 389,-150 rot 2
+inst k/row/1/d module origin 386,-146 rot 0 box -1,-1,1,1
+inst k/row/1/d/m literal origin 386,-146 rot 0
+inst k/row/1/e module origin 389,-146 rot 0 box -1,-1,1,1
+inst k/row/1/e/m literal origin 389,-146 rot 0
+inst k/row/2 module origin 392,-148 rot 0 box 0,-3,6,3
+inst k/row/2/a module origin 393,-150 rot 2 box -1,-1,1,1
+inst k/row/2/a/m literal origin 393,-150 rot 2
+inst k/row/2/b literal origin 392,-148 rot 0
+inst k/row/2/c module origin 396,-150 rot 2 box -1,-1,1,1
+inst k/row/2/c/m literal origin 396,-150 rot 2
+inst k/row/2/d module origin 393,-146 rot 0 box -1,-1,1,1
+inst k/row/2/d/m literal origin 393,-146 rot 0
+inst k/row/2/e module origin 396,-146 rot 0 box -1,-1,1,1
+inst k/row/2/e/m literal origin 396,-146 rot 0
+inst k/row/3 module origin 399,-148 rot 0 box 0,-3,6,3
+inst k/row/3/a module origin 400,-150 rot 2 box -1,-1,1,1
+inst k/row/3/a/m literal origin 400,-150 rot 2
+inst k/row/3/b literal origin 399,-148 rot 0
+inst k/row/3/c module origin 403,-150 rot 2 box -1,-1,1,1
+inst k/row/3/c/m literal origin 403,-150 rot 2
+inst k/row/3/d module origin 400,-146 rot 0 box -1,-1,1,1
+inst k/row/3/d/m literal origin 400,-146 rot 0
+inst k/row/3/e module origin 403,-146 rot 0 box -1,-1,1,1
+inst k/row/3/e/m literal origin 403,-146 rot 0
+inst m1 module origin 526,-135 rot 0 box 0,-3,27,3
+inst m1/row stack origin 526,-135 rot 0
+inst m1/row/0 module origin 526,-135 rot 0 box 0,-3,6,3
+inst m1/row/0/a module origin 527,-137 rot 2 box -1,-1,1,1
+inst m1/row/0/a/m literal origin 527,-137 rot 2
+inst m1/row/0/b literal origin 526,-135 rot 0
+inst m1/row/0/c module origin 530,-137 rot 2 box -1,-1,1,1
+inst m1/row/0/c/m literal origin 530,-137 rot 2
+inst m1/row/0/d module origin 527,-133 rot 0 box -1,-1,1,1
+inst m1/row/0/d/m literal origin 527,-133 rot 0
+inst m1/row/0/e module origin 530,-133 rot 0 box -1,-1,1,1
+inst m1/row/0/e/m literal origin 530,-133 rot 0
+inst m1/row/1 module origin 533,-135 rot 0 box 0,-3,6,3
+inst m1/row/1/a module origin 534,-137 rot 2 box -1,-1,1,1
+inst m1/row/1/a/m literal origin 534,-137 rot 2
+inst m1/row/1/b literal origin 533,-135 rot 0
+inst m1/row/1/c module origin 537,-137 rot 2 box -1,-1,1,1
+inst m1/row/1/c/m literal origin 537,-137 rot 2
+inst m1/row/1/d module origin 534,-133 rot 0 box -1,-1,1,1
+inst m1/row/1/d/m literal origin 534,-133 rot 0
+inst m1/row/1/e module origin 537,-133 rot 0 box -1,-1,1,1
+inst m1/row/1/e/m literal origin 537,-133 rot 0
+inst m1/row/2 module origin 540,-135 rot 0 box 0,-3,6,3
+inst m1/row/2/a module origin 541,-137 rot 2 box -1,-1,1,1
+inst m1/row/2/a/m literal origin 541,-137 rot 2
+inst m1/row/2/b literal origin 540,-135 rot 0
+inst m1/row/2/c module origin 544,-137 rot 2 box -1,-1,1,1
+inst m1/row/2/c/m literal origin 544,-137 rot 2
+inst m1/row/2/d module origin 541,-133 rot 0 box -1,-1,1,1
+inst m1/row/2/d/m literal origin 541,-133 rot 0
+inst m1/row/2/e module origin 544,-133 rot 0 box -1,-1,1,1
+inst m1/row/2/e/m literal origin 544,-133 rot 0
+inst m1/row/3 module origin 547,-135 rot 0 box 0,-3,6,3
+inst m1/row/3/a module origin 548,-137 rot 2 box -1,-1,1,1
+inst m1/row/3/a/m literal origin 548,-137 rot 2
+inst m1/row/3/b literal origin 547,-135 rot 0
+inst m1/row/3/c module origin 551,-137 rot 2 box -1,-1,1,1
+inst m1/row/3/c/m literal origin 551,-137 rot 2
+inst m1/row/3/d module origin 548,-133 rot 0 box -1,-1,1,1
+inst m1/row/3/d/m literal origin 548,-133 rot 0
+inst m1/row/3/e module origin 551,-133 rot 0 box -1,-1,1,1
+inst m1/row/3/e/m literal origin 551,-133 rot 0
+inst m2 module origin 522,-142 rot 0 box 0,-3,34,3
+inst m2/row stack origin 522,-142 rot 0
+inst m2/row/0 module origin 522,-142 rot 0 box 0,-3,6,3
+inst m2/row/0/a module origin 523,-144 rot 2 box -1,-1,1,1
+inst m2/row/0/a/m literal origin 523,-144 rot 2
+inst m2/row/0/b literal origin 522,-142 rot 0
+inst m2/row/0/c module origin 526,-144 rot 2 box -1,-1,1,1
+inst m2/row/0/c/m literal origin 526,-144 rot 2
+inst m2/row/0/d module origin 523,-140 rot 0 box -1,-1,1,1
+inst m2/row/0/d/m literal origin 523,-140 rot 0
+inst m2/row/0/e module origin 526,-140 rot 0 box -1,-1,1,1
+inst m2/row/0/e/m literal origin 526,-140 rot 0
+inst m2/row/1 module origin 529,-142 rot 0 box 0,-3,6,3
+inst m2/row/1/a module origin 530,-144 rot 2 box -1,-1,1,1
+inst m2/row/1/a/m literal origin 530,-144 rot 2
+inst m2/row/1/b literal origin 529,-142 rot 0
+inst m2/row/1/c module origin 533,-144 rot 2 box -1,-1,1,1
+inst m2/row/1/c/m literal origin 533,-144 rot 2
+inst m2/row/1/d module origin 530,-140 rot 0 box -1,-1,1,1
+inst m2/row/1/d/m literal origin 530,-140 rot 0
+inst m2/row/1/e module origin 533,-140 rot 0 box -1,-1,1,1
+inst m2/row/1/e/m literal origin 533,-140 rot 0
+inst m2/row/2 module origin 536,-142 rot 0 box 0,-3,6,3
+inst m2/row/2/a module origin 537,-144 rot 2 box -1,-1,1,1
+inst m2/row/2/a/m literal origin 537,-144 rot 2
+inst m2/row/2/b literal origin 536,-142 rot 0
+inst m2/row/2/c module origin 540,-144 rot 2 box -1,-1,1,1
+inst m2/row/2/c/m literal origin 540,-144 rot 2
+inst m2/row/2/d module origin 537,-140 rot 0 box -1,-1,1,1
+inst m2/row/2/d/m literal origin 537,-140 rot 0
+inst m2/row/2/e module origin 540,-140 rot 0 box -1,-1,1,1
+inst m2/row/2/e/m literal origin 540,-140 rot 0
+inst m2/row/3 module origin 543,-142 rot 0 box 0,-3,6,3
+inst m2/row/3/a module origin 544,-144 rot 2 box -1,-1,1,1
+inst m2/row/3/a/m literal origin 544,-144 rot 2
+inst m2/row/3/b literal origin 543,-142 rot 0
+inst m2/row/3/c module origin 547,-144 rot 2 box -1,-1,1,1
+inst m2/row/3/c/m literal origin 547,-144 rot 2
+inst m2/row/3/d module origin 544,-140 rot 0 box -1,-1,1,1
+inst m2/row/3/d/m literal origin 544,-140 rot 0
+inst m2/row/3/e module origin 547,-140 rot 0 box -1,-1,1,1
+inst m2/row/3/e/m literal origin 547,-140 rot 0
+inst m2/row/4 module origin 550,-142 rot 0 box 0,-3,6,3
+inst m2/row/4/a module origin 551,-144 rot 2 box -1,-1,1,1
+inst m2/row/4/a/m literal origin 551,-144 rot 2
+inst m2/row/4/b literal origin 550,-142 rot 0
+inst m2/row/4/c module origin 554,-144 rot 2 box -1,-1,1,1
+inst m2/row/4/c/m literal origin 554,-144 rot 2
+inst m2/row/4/d module origin 551,-140 rot 0 box -1,-1,1,1
+inst m2/row/4/d/m literal origin 551,-140 rot 0
+inst m2/row/4/e module origin 554,-140 rot 0 box -1,-1,1,1
+inst m2/row/4/e/m literal origin 554,-140 rot 0
+inst m3 module origin 527,-149 rot 0 box 0,-3,27,3
+inst m3/row stack origin 527,-149 rot 0
+inst m3/row/0 module origin 527,-149 rot 0 box 0,-3,6,3
+inst m3/row/0/a module origin 528,-151 rot 2 box -1,-1,1,1
+inst m3/row/0/a/m literal origin 528,-151 rot 2
+inst m3/row/0/b literal origin 527,-149 rot 0
+inst m3/row/0/c module origin 531,-151 rot 2 box -1,-1,1,1
+inst m3/row/0/c/m literal origin 531,-151 rot 2
+inst m3/row/0/d module origin 528,-147 rot 0 box -1,-1,1,1
+inst m3/row/0/d/m literal origin 528,-147 rot 0
+inst m3/row/0/e module origin 531,-147 rot 0 box -1,-1,1,1
+inst m3/row/0/e/m literal origin 531,-147 rot 0
+inst m3/row/1 module origin 534,-149 rot 0 box 0,-3,6,3
+inst m3/row/1/a module origin 535,-151 rot 2 box -1,-1,1,1
+inst m3/row/1/a/m literal origin 535,-151 rot 2
+inst m3/row/1/b literal origin 534,-149 rot 0
+inst m3/row/1/c module origin 538,-151 rot 2 box -1,-1,1,1
+inst m3/row/1/c/m literal origin 538,-151 rot 2
+inst m3/row/1/d module origin 535,-147 rot 0 box -1,-1,1,1
+inst m3/row/1/d/m literal origin 535,-147 rot 0
+inst m3/row/1/e module origin 538,-147 rot 0 box -1,-1,1,1
+inst m3/row/1/e/m literal origin 538,-147 rot 0
+inst m3/row/2 module origin 541,-149 rot 0 box 0,-3,6,3
+inst m3/row/2/a module origin 542,-151 rot 2 box -1,-1,1,1
+inst m3/row/2/a/m literal origin 542,-151 rot 2
+inst m3/row/2/b literal origin 541,-149 rot 0
+inst m3/row/2/c module origin 545,-151 rot 2 box -1,-1,1,1
+inst m3/row/2/c/m literal origin 545,-151 rot 2
+inst m3/row/2/d module origin 542,-147 rot 0 box -1,-1,1,1
+inst m3/row/2/d/m literal origin 542,-147 rot 0
+inst m3/row/2/e module origin 545,-147 rot 0 box -1,-1,1,1
+inst m3/row/2/e/m literal origin 545,-147 rot 0
+inst m3/row/3 module origin 548,-149 rot 0 box 0,-3,6,3
+inst m3/row/3/a module origin 549,-151 rot 2 box -1,-1,1,1
+inst m3/row/3/a/m literal origin 549,-151 rot 2
+inst m3/row/3/b literal origin 548,-149 rot 0
+inst m3/row/3/c module origin 552,-151 rot 2 box -1,-1,1,1
+inst m3/row/3/c/m literal origin 552,-151 rot 2
+inst m3/row/3/d module origin 549,-147 rot 0 box -1,-1,1,1
+inst m3/row/3/d/m literal origin 549,-147 rot 0
+inst m3/row/3/e module origin 552,-147 rot 0 box -1,-1,1,1
+inst m3/row/3/e/m literal origin 552,-147 rot 0
+inst m4 module origin 531,-156 rot 0 box 0,-3,20,3
+inst m4/row stack origin 531,-156 rot 0
+inst m4/row/0 module origin 531,-156 rot 0 box 0,-3,6,3
+inst m4/row/0/a module origin 532,-158 rot 2 box -1,-1,1,1
+inst m4/row/0/a/m literal origin 532,-158 rot 2
+inst m4/row/0/b literal origin 531,-156 rot 0
+inst m4/row/0/c module origin 535,-158 rot 2 box -1,-1,1,1
+inst m4/row/0/c/m literal origin 535,-158 rot 2
+inst m4/row/0/d module origin 532,-154 rot 0 box -1,-1,1,1
+inst m4/row/0/d/m literal origin 532,-154 rot 0
+inst m4/row/0/e module origin 535,-154 rot 0 box -1,-1,1,1
+inst m4/row/0/e/m literal origin 535,-154 rot 0
+inst m4/row/1 module origin 538,-156 rot 0 box 0,-3,6,3
+inst m4/row/1/a module origin 539,-158 rot 2 box -1,-1,1,1
+inst m4/row/1/a/m literal origin 539,-158 rot 2
+inst m4/row/1/b literal origin 538,-156 rot 0
+inst m4/row/1/c module origin 542,-158 rot 2 box -1,-1,1,1
+inst m4/row/1/c/m literal origin 542,-158 rot 2
+inst m4/row/1/d module origin 539,-154 rot 0 box -1,-1,1,1
+inst m4/row/1/d/m literal origin 539,-154 rot 0
+inst m4/row/1/e module origin 542,-154 rot 0 box -1,-1,1,1
+inst m4/row/1/e/m literal origin 542,-154 rot 0
+inst m4/row/2 module origin 545,-156 rot 0 box 0,-3,6,3
+inst m4/row/2/a module origin 546,-158 rot 2 box -1,-1,1,1
+inst m4/row/2/a/m literal origin 546,-158 rot 2
+inst m4/row/2/b literal origin 545,-156 rot 0
+inst m4/row/2/c module origin 549,-158 rot 2 box -1,-1,1,1
+inst m4/row/2/c/m literal origin 549,-158 rot 2
+inst m4/row/2/d module origin 546,-154 rot 0 box -1,-1,1,1
+inst m4/row/2/d/m literal origin 546,-154 rot 0
+inst m4/row/2/e module origin 549,-154 rot 0 box -1,-1,1,1
+inst m4/row/2/e/m literal origin 549,-154 rot 0
+inst ports literal origin 0,0 rot 0
+inst s1 module origin 187,-16 rot 2 box -1,-3,22,2
+inst s1/row stack origin 187,-16 rot 2
+inst s1/row/0 module origin 187,-16 rot 2 box -1,-3,0,2
+inst s1/row/0/c literal origin 187,-16 rot 2
+inst s1/row/0/m module origin 187,-16 rot 2 box -1,-1,0,0
+inst s1/row/0/m/m literal origin 187,-16 rot 2
+inst s1/row/1 module origin 185,-16 rot 2 box -1,-3,0,2
+inst s1/row/1/c literal origin 185,-16 rot 2
+inst s1/row/1/m module origin 185,-16 rot 2 box -1,-1,0,0
+inst s1/row/1/m/m literal origin 185,-16 rot 2
+inst s1/row/2 module origin 183,-16 rot 2 box -1,-3,0,2
+inst s1/row/2/c literal origin 183,-16 rot 2
+inst s1/row/2/m module origin 183,-16 rot 2 box -1,-1,0,0
+inst s1/row/2/m/m literal origin 183,-16 rot 2
+inst s1/row/3 module origin 181,-16 rot 2 box -1,-3,0,2
+inst s1/row/3/c literal origin 181,-16 rot 2
+inst s1/row/3/m module origin 181,-16 rot 2 box -1,-1,0,0
+inst s1/row/3/m/m literal origin 181,-16 rot 2
+inst s1/row/4 module origin 179,-16 rot 2 box -1,-3,0,2
+inst s1/row/4/c literal origin 179,-16 rot 2
+inst s1/row/4/m module origin 179,-16 rot 2 box -1,-1,0,0
+inst s1/row/4/m/m literal origin 179,-16 rot 2
+inst s1/row/5 module origin 177,-16 rot 2 box -1,-3,0,2
+inst s1/row/5/c literal origin 177,-16 rot 2
+inst s1/row/5/m module origin 177,-16 rot 2 box -1,-1,0,0
+inst s1/row/5/m/m literal origin 177,-16 rot 2
+inst s1/row/6 module origin 175,-16 rot 2 box -1,-3,0,2
+inst s1/row/6/c literal origin 175,-16 rot 2
+inst s1/row/6/m module origin 175,-16 rot 2 box -1,-1,0,0
+inst s1/row/6/m/m literal origin 175,-16 rot 2
+inst s1/row/7 module origin 173,-16 rot 2 box -1,-3,0,2
+inst s1/row/7/c literal origin 173,-16 rot 2
+inst s1/row/7/m module origin 173,-16 rot 2 box -1,-1,0,0
+inst s1/row/7/m/m literal origin 173,-16 rot 2
+inst s1/row/8 module origin 171,-16 rot 2 box -1,-3,0,2
+inst s1/row/8/c literal origin 171,-16 rot 2
+inst s1/row/8/m module origin 171,-16 rot 2 box -1,-1,0,0
+inst s1/row/8/m/m literal origin 171,-16 rot 2
+inst s1/row/9 module origin 169,-16 rot 2 box -1,-3,0,2
+inst s1/row/9/c literal origin 169,-16 rot 2
+inst s1/row/9/m module origin 169,-16 rot 2 box -1,-1,0,0
+inst s1/row/9/m/m literal origin 169,-16 rot 2
+inst s1/row/10 module origin 167,-16 rot 2 box -1,-3,0,2
+inst s1/row/10/c literal origin 167,-16 rot 2
+inst s1/row/10/m module origin 167,-16 rot 2 box -1,-1,0,0
+inst s1/row/10/m/m literal origin 167,-16 rot 2
+inst s1/row/11 module origin 165,-16 rot 2 box -1,-3,0,2
+inst s1/row/11/c literal origin 165,-16 rot 2
+inst s1/row/11/m module origin 165,-16 rot 2 box -1,-1,0,0
+inst s1/row/11/m/m literal origin 165,-16 rot 2
+inst s2 module origin 187,-7 rot 2 box -1,-3,22,2
+inst s2/row stack origin 187,-7 rot 2
+inst s2/row/0 module origin 187,-7 rot 2 box -1,-3,0,2
+inst s2/row/0/c literal origin 187,-7 rot 2
+inst s2/row/0/m module origin 187,-7 rot 2 box -1,-1,0,0
+inst s2/row/0/m/m literal origin 187,-7 rot 2
+inst s2/row/1 module origin 185,-7 rot 2 box -1,-3,0,2
+inst s2/row/1/c literal origin 185,-7 rot 2
+inst s2/row/1/m module origin 185,-7 rot 2 box -1,-1,0,0
+inst s2/row/1/m/m literal origin 185,-7 rot 2
+inst s2/row/2 module origin 183,-7 rot 2 box -1,-3,0,2
+inst s2/row/2/c literal origin 183,-7 rot 2
+inst s2/row/2/m module origin 183,-7 rot 2 box -1,-1,0,0
+inst s2/row/2/m/m literal origin 183,-7 rot 2
+inst s2/row/3 module origin 181,-7 rot 2 box -1,-3,0,2
+inst s2/row/3/c literal origin 181,-7 rot 2
+inst s2/row/3/m module origin 181,-7 rot 2 box -1,-1,0,0
+inst s2/row/3/m/m literal origin 181,-7 rot 2
+inst s2/row/4 module origin 179,-7 rot 2 box -1,-3,0,2
+inst s2/row/4/c literal origin 179,-7 rot 2
+inst s2/row/4/m module origin 179,-7 rot 2 box -1,-1,0,0
+inst s2/row/4/m/m literal origin 179,-7 rot 2
+inst s2/row/5 module origin 177,-7 rot 2 box -1,-3,0,2
+inst s2/row/5/c literal origin 177,-7 rot 2
+inst s2/row/5/m module origin 177,-7 rot 2 box -1,-1,0,0
+inst s2/row/5/m/m literal origin 177,-7 rot 2
+inst s2/row/6 module origin 175,-7 rot 2 box -1,-3,0,2
+inst s2/row/6/c literal origin 175,-7 rot 2
+inst s2/row/6/m module origin 175,-7 rot 2 box -1,-1,0,0
+inst s2/row/6/m/m literal origin 175,-7 rot 2
+inst s2/row/7 module origin 173,-7 rot 2 box -1,-3,0,2
+inst s2/row/7/c literal origin 173,-7 rot 2
+inst s2/row/7/m module origin 173,-7 rot 2 box -1,-1,0,0
+inst s2/row/7/m/m literal origin 173,-7 rot 2
+inst s2/row/8 module origin 171,-7 rot 2 box -1,-3,0,2
+inst s2/row/8/c literal origin 171,-7 rot 2
+inst s2/row/8/m module origin 171,-7 rot 2 box -1,-1,0,0
+inst s2/row/8/m/m literal origin 171,-7 rot 2
+inst s2/row/9 module origin 169,-7 rot 2 box -1,-3,0,2
+inst s2/row/9/c literal origin 169,-7 rot 2
+inst s2/row/9/m module origin 169,-7 rot 2 box -1,-1,0,0
+inst s2/row/9/m/m literal origin 169,-7 rot 2
+inst s2/row/10 module origin 167,-7 rot 2 box -1,-3,0,2
+inst s2/row/10/c literal origin 167,-7 rot 2
+inst s2/row/10/m module origin 167,-7 rot 2 box -1,-1,0,0
+inst s2/row/10/m/m literal origin 167,-7 rot 2
+inst s2/row/11 module origin 165,-7 rot 2 box -1,-3,0,2
+inst s2/row/11/c literal origin 165,-7 rot 2
+inst s2/row/11/m module origin 165,-7 rot 2 box -1,-1,0,0
+inst s2/row/11/m/m literal origin 165,-7 rot 2
+inst s3 module origin 187,2 rot 2 box -1,-3,22,2
+inst s3/row stack origin 187,2 rot 2
+inst s3/row/0 module origin 187,2 rot 2 box -1,-3,0,2
+inst s3/row/0/c literal origin 187,2 rot 2
+inst s3/row/0/m module origin 187,2 rot 2 box -1,-1,0,0
+inst s3/row/0/m/m literal origin 187,2 rot 2
+inst s3/row/1 module origin 185,2 rot 2 box -1,-3,0,2
+inst s3/row/1/c literal origin 185,2 rot 2
+inst s3/row/1/m module origin 185,2 rot 2 box -1,-1,0,0
+inst s3/row/1/m/m literal origin 185,2 rot 2
+inst s3/row/2 module origin 183,2 rot 2 box -1,-3,0,2
+inst s3/row/2/c literal origin 183,2 rot 2
+inst s3/row/2/m module origin 183,2 rot 2 box -1,-1,0,0
+inst s3/row/2/m/m literal origin 183,2 rot 2
+inst s3/row/3 module origin 181,2 rot 2 box -1,-3,0,2
+inst s3/row/3/c literal origin 181,2 rot 2
+inst s3/row/3/m module origin 181,2 rot 2 box -1,-1,0,0
+inst s3/row/3/m/m literal origin 181,2 rot 2
+inst s3/row/4 module origin 179,2 rot 2 box -1,-3,0,2
+inst s3/row/4/c literal origin 179,2 rot 2
+inst s3/row/4/m module origin 179,2 rot 2 box -1,-1,0,0
+inst s3/row/4/m/m literal origin 179,2 rot 2
+inst s3/row/5 module origin 177,2 rot 2 box -1,-3,0,2
+inst s3/row/5/c literal origin 177,2 rot 2
+inst s3/row/5/m module origin 177,2 rot 2 box -1,-1,0,0
+inst s3/row/5/m/m literal origin 177,2 rot 2
+inst s3/row/6 module origin 175,2 rot 2 box -1,-3,0,2
+inst s3/row/6/c literal origin 175,2 rot 2
+inst s3/row/6/m module origin 175,2 rot 2 box -1,-1,0,0
+inst s3/row/6/m/m literal origin 175,2 rot 2
+inst s3/row/7 module origin 173,2 rot 2 box -1,-3,0,2
+inst s3/row/7/c literal origin 173,2 rot 2
+inst s3/row/7/m module origin 173,2 rot 2 box -1,-1,0,0
+inst s3/row/7/m/m literal origin 173,2 rot 2
+inst s3/row/8 module origin 171,2 rot 2 box -1,-3,0,2
+inst s3/row/8/c literal origin 171,2 rot 2
+inst s3/row/8/m module origin 171,2 rot 2 box -1,-1,0,0
+inst s3/row/8/m/m literal origin 171,2 rot 2
+inst s3/row/9 module origin 169,2 rot 2 box -1,-3,0,2
+inst s3/row/9/c literal origin 169,2 rot 2
+inst s3/row/9/m module origin 169,2 rot 2 box -1,-1,0,0
+inst s3/row/9/m/m literal origin 169,2 rot 2
+inst s3/row/10 module origin 167,2 rot 2 box -1,-3,0,2
+inst s3/row/10/c literal origin 167,2 rot 2
+inst s3/row/10/m module origin 167,2 rot 2 box -1,-1,0,0
+inst s3/row/10/m/m literal origin 167,2 rot 2
+inst s3/row/11 module origin 165,2 rot 2 box -1,-3,0,2
+inst s3/row/11/c literal origin 165,2 rot 2
+inst s3/row/11/m module origin 165,2 rot 2 box -1,-1,0,0
+inst s3/row/11/m/m literal origin 165,2 rot 2
+inst s4 module origin 187,11 rot 2 box -1,-3,22,2
+inst s4/row stack origin 187,11 rot 2
+inst s4/row/0 module origin 187,11 rot 2 box -1,-3,0,2
+inst s4/row/0/c literal origin 187,11 rot 2
+inst s4/row/0/m module origin 187,11 rot 2 box -1,-1,0,0
+inst s4/row/0/m/m literal origin 187,11 rot 2
+inst s4/row/1 module origin 185,11 rot 2 box -1,-3,0,2
+inst s4/row/1/c literal origin 185,11 rot 2
+inst s4/row/1/m module origin 185,11 rot 2 box -1,-1,0,0
+inst s4/row/1/m/m literal origin 185,11 rot 2
+inst s4/row/2 module origin 183,11 rot 2 box -1,-3,0,2
+inst s4/row/2/c literal origin 183,11 rot 2
+inst s4/row/2/m module origin 183,11 rot 2 box -1,-1,0,0
+inst s4/row/2/m/m literal origin 183,11 rot 2
+inst s4/row/3 module origin 181,11 rot 2 box -1,-3,0,2
+inst s4/row/3/c literal origin 181,11 rot 2
+inst s4/row/3/m module origin 181,11 rot 2 box -1,-1,0,0
+inst s4/row/3/m/m literal origin 181,11 rot 2
+inst s4/row/4 module origin 179,11 rot 2 box -1,-3,0,2
+inst s4/row/4/c literal origin 179,11 rot 2
+inst s4/row/4/m module origin 179,11 rot 2 box -1,-1,0,0
+inst s4/row/4/m/m literal origin 179,11 rot 2
+inst s4/row/5 module origin 177,11 rot 2 box -1,-3,0,2
+inst s4/row/5/c literal origin 177,11 rot 2
+inst s4/row/5/m module origin 177,11 rot 2 box -1,-1,0,0
+inst s4/row/5/m/m literal origin 177,11 rot 2
+inst s4/row/6 module origin 175,11 rot 2 box -1,-3,0,2
+inst s4/row/6/c literal origin 175,11 rot 2
+inst s4/row/6/m module origin 175,11 rot 2 box -1,-1,0,0
+inst s4/row/6/m/m literal origin 175,11 rot 2
+inst s4/row/7 module origin 173,11 rot 2 box -1,-3,0,2
+inst s4/row/7/c literal origin 173,11 rot 2
+inst s4/row/7/m module origin 173,11 rot 2 box -1,-1,0,0
+inst s4/row/7/m/m literal origin 173,11 rot 2
+inst s4/row/8 module origin 171,11 rot 2 box -1,-3,0,2
+inst s4/row/8/c literal origin 171,11 rot 2
+inst s4/row/8/m module origin 171,11 rot 2 box -1,-1,0,0
+inst s4/row/8/m/m literal origin 171,11 rot 2
+inst s4/row/9 module origin 169,11 rot 2 box -1,-3,0,2
+inst s4/row/9/c literal origin 169,11 rot 2
+inst s4/row/9/m module origin 169,11 rot 2 box -1,-1,0,0
+inst s4/row/9/m/m literal origin 169,11 rot 2
+inst s4/row/10 module origin 167,11 rot 2 box -1,-3,0,2
+inst s4/row/10/c literal origin 167,11 rot 2
+inst s4/row/10/m module origin 167,11 rot 2 box -1,-1,0,0
+inst s4/row/10/m/m literal origin 167,11 rot 2
+inst s4/row/11 module origin 165,11 rot 2 box -1,-3,0,2
+inst s4/row/11/c literal origin 165,11 rot 2
+inst s4/row/11/m module origin 165,11 rot 2 box -1,-1,0,0
+inst s4/row/11/m/m literal origin 165,11 rot 2
+net k/o
+net k/row/0/n
+net k/row/1/n
+net k/row/2/n
+net k/row/3/n
+net k/row/mate0.0
+net k/row/mate0.1
+net k/row/mate0.2
+net m1/o
+net m1/row/0/n
+net m1/row/1/n
+net m1/row/2/n
+net m1/row/3/n
+net m1/row/mate0.0
+net m1/row/mate0.1
+net m1/row/mate0.2
+net m2/o
+net m2/row/0/n
+net m2/row/1/n
+net m2/row/2/n
+net m2/row/3/n
+net m2/row/4/n
+net m2/row/mate0.0
+net m2/row/mate0.1
+net m2/row/mate0.2
+net m2/row/mate0.3
+net m3/o
+net m3/row/0/n
+net m3/row/1/n
+net m3/row/2/n
+net m3/row/3/n
+net m3/row/mate0.0
+net m3/row/mate0.1
+net m3/row/mate0.2
+net m4/o
+net m4/row/0/n
+net m4/row/1/n
+net m4/row/2/n
+net m4/row/mate0.0
+net m4/row/mate0.1
+net s1/c
+net s1/f
+net s1/p
+net s1/row/0/fuel
+net s1/row/0/ore
+net s1/row/0/p
+net s1/row/1/fuel
+net s1/row/1/ore
+net s1/row/1/p
+net s1/row/2/fuel
+net s1/row/2/ore
+net s1/row/2/p
+net s1/row/3/fuel
+net s1/row/3/ore
+net s1/row/3/p
+net s1/row/4/fuel
+net s1/row/4/ore
+net s1/row/4/p
+net s1/row/5/fuel
+net s1/row/5/ore
+net s1/row/5/p
+net s1/row/6/fuel
+net s1/row/6/ore
+net s1/row/6/p
+net s1/row/7/fuel
+net s1/row/7/ore
+net s1/row/7/p
+net s1/row/8/fuel
+net s1/row/8/ore
+net s1/row/8/p
+net s1/row/9/fuel
+net s1/row/9/ore
+net s1/row/9/p
+net s1/row/10/fuel
+net s1/row/10/ore
+net s1/row/10/p
+net s1/row/11/fuel
+net s1/row/11/ore
+net s1/row/11/p
+net s1/row/mate0.0
+net s1/row/mate0.1
+net s1/row/mate0.2
+net s1/row/mate0.3
+net s1/row/mate0.4
+net s1/row/mate0.5
+net s1/row/mate0.6
+net s1/row/mate0.7
+net s1/row/mate0.8
+net s1/row/mate0.9
+net s1/row/mate0.10
+net s1/row/mate1.0
+net s1/row/mate1.1
+net s1/row/mate1.2
+net s1/row/mate1.3
+net s1/row/mate1.4
+net s1/row/mate1.5
+net s1/row/mate1.6
+net s1/row/mate1.7
+net s1/row/mate1.8
+net s1/row/mate1.9
+net s1/row/mate1.10
+net s1/row/mate2.0
+net s1/row/mate2.1
+net s1/row/mate2.2
+net s1/row/mate2.3
+net s1/row/mate2.4
+net s1/row/mate2.5
+net s1/row/mate2.6
+net s1/row/mate2.7
+net s1/row/mate2.8
+net s1/row/mate2.9
+net s1/row/mate2.10
+net s2/c
+net s2/f
+net s2/p
+net s2/row/0/fuel
+net s2/row/0/ore
+net s2/row/0/p
+net s2/row/1/fuel
+net s2/row/1/ore
+net s2/row/1/p
+net s2/row/2/fuel
+net s2/row/2/ore
+net s2/row/2/p
+net s2/row/3/fuel
+net s2/row/3/ore
+net s2/row/3/p
+net s2/row/4/fuel
+net s2/row/4/ore
+net s2/row/4/p
+net s2/row/5/fuel
+net s2/row/5/ore
+net s2/row/5/p
+net s2/row/6/fuel
+net s2/row/6/ore
+net s2/row/6/p
+net s2/row/7/fuel
+net s2/row/7/ore
+net s2/row/7/p
+net s2/row/8/fuel
+net s2/row/8/ore
+net s2/row/8/p
+net s2/row/9/fuel
+net s2/row/9/ore
+net s2/row/9/p
+net s2/row/10/fuel
+net s2/row/10/ore
+net s2/row/10/p
+net s2/row/11/fuel
+net s2/row/11/ore
+net s2/row/11/p
+net s2/row/mate0.0
+net s2/row/mate0.1
+net s2/row/mate0.2
+net s2/row/mate0.3
+net s2/row/mate0.4
+net s2/row/mate0.5
+net s2/row/mate0.6
+net s2/row/mate0.7
+net s2/row/mate0.8
+net s2/row/mate0.9
+net s2/row/mate0.10
+net s2/row/mate1.0
+net s2/row/mate1.1
+net s2/row/mate1.2
+net s2/row/mate1.3
+net s2/row/mate1.4
+net s2/row/mate1.5
+net s2/row/mate1.6
+net s2/row/mate1.7
+net s2/row/mate1.8
+net s2/row/mate1.9
+net s2/row/mate1.10
+net s2/row/mate2.0
+net s2/row/mate2.1
+net s2/row/mate2.2
+net s2/row/mate2.3
+net s2/row/mate2.4
+net s2/row/mate2.5
+net s2/row/mate2.6
+net s2/row/mate2.7
+net s2/row/mate2.8
+net s2/row/mate2.9
+net s2/row/mate2.10
+net s3/c
+net s3/f
+net s3/p
+net s3/row/0/fuel
+net s3/row/0/ore
+net s3/row/0/p
+net s3/row/1/fuel
+net s3/row/1/ore
+net s3/row/1/p
+net s3/row/2/fuel
+net s3/row/2/ore
+net s3/row/2/p
+net s3/row/3/fuel
+net s3/row/3/ore
+net s3/row/3/p
+net s3/row/4/fuel
+net s3/row/4/ore
+net s3/row/4/p
+net s3/row/5/fuel
+net s3/row/5/ore
+net s3/row/5/p
+net s3/row/6/fuel
+net s3/row/6/ore
+net s3/row/6/p
+net s3/row/7/fuel
+net s3/row/7/ore
+net s3/row/7/p
+net s3/row/8/fuel
+net s3/row/8/ore
+net s3/row/8/p
+net s3/row/9/fuel
+net s3/row/9/ore
+net s3/row/9/p
+net s3/row/10/fuel
+net s3/row/10/ore
+net s3/row/10/p
+net s3/row/11/fuel
+net s3/row/11/ore
+net s3/row/11/p
+net s3/row/mate0.0
+net s3/row/mate0.1
+net s3/row/mate0.2
+net s3/row/mate0.3
+net s3/row/mate0.4
+net s3/row/mate0.5
+net s3/row/mate0.6
+net s3/row/mate0.7
+net s3/row/mate0.8
+net s3/row/mate0.9
+net s3/row/mate0.10
+net s3/row/mate1.0
+net s3/row/mate1.1
+net s3/row/mate1.2
+net s3/row/mate1.3
+net s3/row/mate1.4
+net s3/row/mate1.5
+net s3/row/mate1.6
+net s3/row/mate1.7
+net s3/row/mate1.8
+net s3/row/mate1.9
+net s3/row/mate1.10
+net s3/row/mate2.0
+net s3/row/mate2.1
+net s3/row/mate2.2
+net s3/row/mate2.3
+net s3/row/mate2.4
+net s3/row/mate2.5
+net s3/row/mate2.6
+net s3/row/mate2.7
+net s3/row/mate2.8
+net s3/row/mate2.9
+net s3/row/mate2.10
+net s4/c
+net s4/f
+net s4/p
+net s4/row/0/fuel
+net s4/row/0/ore
+net s4/row/0/p
+net s4/row/1/fuel
+net s4/row/1/ore
+net s4/row/1/p
+net s4/row/2/fuel
+net s4/row/2/ore
+net s4/row/2/p
+net s4/row/3/fuel
+net s4/row/3/ore
+net s4/row/3/p
+net s4/row/4/fuel
+net s4/row/4/ore
+net s4/row/4/p
+net s4/row/5/fuel
+net s4/row/5/ore
+net s4/row/5/p
+net s4/row/6/fuel
+net s4/row/6/ore
+net s4/row/6/p
+net s4/row/7/fuel
+net s4/row/7/ore
+net s4/row/7/p
+net s4/row/8/fuel
+net s4/row/8/ore
+net s4/row/8/p
+net s4/row/9/fuel
+net s4/row/9/ore
+net s4/row/9/p
+net s4/row/10/fuel
+net s4/row/10/ore
+net s4/row/10/p
+net s4/row/11/fuel
+net s4/row/11/ore
+net s4/row/11/p
+net s4/row/mate0.0
+net s4/row/mate0.1
+net s4/row/mate0.2
+net s4/row/mate0.3
+net s4/row/mate0.4
+net s4/row/mate0.5
+net s4/row/mate0.6
+net s4/row/mate0.7
+net s4/row/mate0.8
+net s4/row/mate0.9
+net s4/row/mate0.10
+net s4/row/mate1.0
+net s4/row/mate1.1
+net s4/row/mate1.2
+net s4/row/mate1.3
+net s4/row/mate1.4
+net s4/row/mate1.5
+net s4/row/mate1.6
+net s4/row/mate1.7
+net s4/row/mate1.8
+net s4/row/mate1.9
+net s4/row/mate1.10
+net s4/row/mate2.0
+net s4/row/mate2.1
+net s4/row/mate2.2
+net s4/row/mate2.3
+net s4/row/mate2.4
+net s4/row/mate2.5
+net s4/row/mate2.6
+net s4/row/mate2.7
+net s4/row/mate2.8
+net s4/row/mate2.9
+net s4/row/mate2.10
+cover power
+cover stands
+e s1/row/0/c/3 transport-belt 188,-13 W
+e s1/row/0/c/4 transport-belt 187,-13 W
+e s1/row/0/c/5 transport-belt 188,-18 W
+e s1/row/0/c/6 transport-belt 187,-18 W
+e s1/row/0/c/feed inserter 188,-14 S
+e s1/row/0/c/take inserter 188,-17 S
+e s1/row/0/m/m/m steel-furnace 187,-16 S recipe=copper-plate fuel=coal
+e s1/row/1/c/3 transport-belt 186,-13 W
+e s1/row/1/c/4 transport-belt 185,-13 W
+e s1/row/1/c/5 transport-belt 186,-18 W
+e s1/row/1/c/6 transport-belt 185,-18 W
+e s1/row/1/c/feed inserter 186,-14 S
+e s1/row/1/c/take inserter 186,-17 S
+e s1/row/1/m/m/m steel-furnace 185,-16 S recipe=copper-plate fuel=coal
+e s1/row/2/c/3 transport-belt 184,-13 W
+e s1/row/2/c/4 transport-belt 183,-13 W
+e s1/row/2/c/5 transport-belt 184,-18 W
+e s1/row/2/c/6 transport-belt 183,-18 W
+e s1/row/2/c/feed inserter 184,-14 S
+e s1/row/2/c/take inserter 184,-17 S
+e s1/row/2/m/m/m steel-furnace 183,-16 S recipe=copper-plate fuel=coal
+e s1/row/3/c/3 transport-belt 182,-13 W
+e s1/row/3/c/4 transport-belt 181,-13 W
+e s1/row/3/c/5 transport-belt 182,-18 W
+e s1/row/3/c/6 transport-belt 181,-18 W
+e s1/row/3/c/feed inserter 182,-14 S
+e s1/row/3/c/take inserter 182,-17 S
+e s1/row/3/m/m/m steel-furnace 181,-16 S recipe=copper-plate fuel=coal
+e s1/row/4/c/3 transport-belt 180,-13 W
+e s1/row/4/c/4 transport-belt 179,-13 W
+e s1/row/4/c/5 transport-belt 180,-18 W
+e s1/row/4/c/6 transport-belt 179,-18 W
+e s1/row/4/c/feed inserter 180,-14 S
+e s1/row/4/c/take inserter 180,-17 S
+e s1/row/4/m/m/m steel-furnace 179,-16 S recipe=copper-plate fuel=coal
+e s1/row/5/c/3 transport-belt 178,-13 W
+e s1/row/5/c/4 transport-belt 177,-13 W
+e s1/row/5/c/5 transport-belt 178,-18 W
+e s1/row/5/c/6 transport-belt 177,-18 W
+e s1/row/5/c/feed inserter 178,-14 S
+e s1/row/5/c/take inserter 178,-17 S
+e s1/row/5/m/m/m steel-furnace 177,-16 S recipe=copper-plate fuel=coal
+e s1/row/6/c/3 transport-belt 176,-13 W
+e s1/row/6/c/4 transport-belt 175,-13 W
+e s1/row/6/c/5 transport-belt 176,-18 W
+e s1/row/6/c/6 transport-belt 175,-18 W
+e s1/row/6/c/feed inserter 176,-14 S
+e s1/row/6/c/take inserter 176,-17 S
+e s1/row/6/m/m/m steel-furnace 175,-16 S recipe=copper-plate fuel=coal
+e s1/row/7/c/3 transport-belt 174,-13 W
+e s1/row/7/c/4 transport-belt 173,-13 W
+e s1/row/7/c/5 transport-belt 174,-18 W
+e s1/row/7/c/6 transport-belt 173,-18 W
+e s1/row/7/c/feed inserter 174,-14 S
+e s1/row/7/c/take inserter 174,-17 S
+e s1/row/7/m/m/m steel-furnace 173,-16 S recipe=copper-plate fuel=coal
+e s1/row/8/c/3 transport-belt 172,-13 W
+e s1/row/8/c/4 transport-belt 171,-13 W
+e s1/row/8/c/5 transport-belt 172,-18 W
+e s1/row/8/c/6 transport-belt 171,-18 W
+e s1/row/8/c/feed inserter 172,-14 S
+e s1/row/8/c/take inserter 172,-17 S
+e s1/row/8/m/m/m steel-furnace 171,-16 S recipe=copper-plate fuel=coal
+e s1/row/9/c/3 transport-belt 170,-13 W
+e s1/row/9/c/4 transport-belt 169,-13 W
+e s1/row/9/c/5 transport-belt 170,-18 W
+e s1/row/9/c/6 transport-belt 169,-18 W
+e s1/row/9/c/feed inserter 170,-14 S
+e s1/row/9/c/take inserter 170,-17 S
+e s1/row/9/m/m/m steel-furnace 169,-16 S recipe=copper-plate fuel=coal
+e s1/row/10/c/3 transport-belt 168,-13 W
+e s1/row/10/c/4 transport-belt 167,-13 W
+e s1/row/10/c/5 transport-belt 168,-18 W
+e s1/row/10/c/6 transport-belt 167,-18 W
+e s1/row/10/c/feed inserter 168,-14 S
+e s1/row/10/c/take inserter 168,-17 S
+e s1/row/10/m/m/m steel-furnace 167,-16 S recipe=copper-plate fuel=coal
+e s1/row/11/c/3 transport-belt 166,-13 W
+e s1/row/11/c/4 transport-belt 165,-13 W
+e s1/row/11/c/5 transport-belt 166,-18 W
+e s1/row/11/c/6 transport-belt 165,-18 W
+e s1/row/11/c/feed inserter 166,-14 S
+e s1/row/11/c/take inserter 166,-17 S
+e s1/row/11/m/m/m steel-furnace 165,-16 S recipe=copper-plate fuel=coal
+e s2/row/0/c/3 transport-belt 188,-4 W
+e s2/row/0/c/4 transport-belt 187,-4 W
+e s2/row/0/c/5 transport-belt 188,-9 W
+e s2/row/0/c/6 transport-belt 187,-9 W
+e s2/row/0/c/feed inserter 188,-5 S
+e s2/row/0/c/take inserter 188,-8 S
+e s2/row/0/m/m/m steel-furnace 187,-7 S recipe=copper-plate fuel=coal
+e s2/row/1/c/3 transport-belt 186,-4 W
+e s2/row/1/c/4 transport-belt 185,-4 W
+e s2/row/1/c/5 transport-belt 186,-9 W
+e s2/row/1/c/6 transport-belt 185,-9 W
+e s2/row/1/c/feed inserter 186,-5 S
+e s2/row/1/c/take inserter 186,-8 S
+e s2/row/1/m/m/m steel-furnace 185,-7 S recipe=copper-plate fuel=coal
+e s2/row/2/c/3 transport-belt 184,-4 W
+e s2/row/2/c/4 transport-belt 183,-4 W
+e s2/row/2/c/5 transport-belt 184,-9 W
+e s2/row/2/c/6 transport-belt 183,-9 W
+e s2/row/2/c/feed inserter 184,-5 S
+e s2/row/2/c/take inserter 184,-8 S
+e s2/row/2/m/m/m steel-furnace 183,-7 S recipe=copper-plate fuel=coal
+e s2/row/3/c/3 transport-belt 182,-4 W
+e s2/row/3/c/4 transport-belt 181,-4 W
+e s2/row/3/c/5 transport-belt 182,-9 W
+e s2/row/3/c/6 transport-belt 181,-9 W
+e s2/row/3/c/feed inserter 182,-5 S
+e s2/row/3/c/take inserter 182,-8 S
+e s2/row/3/m/m/m steel-furnace 181,-7 S recipe=copper-plate fuel=coal
+e s2/row/4/c/3 transport-belt 180,-4 W
+e s2/row/4/c/4 transport-belt 179,-4 W
+e s2/row/4/c/5 transport-belt 180,-9 W
+e s2/row/4/c/6 transport-belt 179,-9 W
+e s2/row/4/c/feed inserter 180,-5 S
+e s2/row/4/c/take inserter 180,-8 S
+e s2/row/4/m/m/m steel-furnace 179,-7 S recipe=copper-plate fuel=coal
+e s2/row/5/c/3 transport-belt 178,-4 W
+e s2/row/5/c/4 transport-belt 177,-4 W
+e s2/row/5/c/5 transport-belt 178,-9 W
+e s2/row/5/c/6 transport-belt 177,-9 W
+e s2/row/5/c/feed inserter 178,-5 S
+e s2/row/5/c/take inserter 178,-8 S
+e s2/row/5/m/m/m steel-furnace 177,-7 S recipe=copper-plate fuel=coal
+e s2/row/6/c/3 transport-belt 176,-4 W
+e s2/row/6/c/4 transport-belt 175,-4 W
+e s2/row/6/c/5 transport-belt 176,-9 W
+e s2/row/6/c/6 transport-belt 175,-9 W
+e s2/row/6/c/feed inserter 176,-5 S
+e s2/row/6/c/take inserter 176,-8 S
+e s2/row/6/m/m/m steel-furnace 175,-7 S recipe=copper-plate fuel=coal
+e s2/row/7/c/3 transport-belt 174,-4 W
+e s2/row/7/c/4 transport-belt 173,-4 W
+e s2/row/7/c/5 transport-belt 174,-9 W
+e s2/row/7/c/6 transport-belt 173,-9 W
+e s2/row/7/c/feed inserter 174,-5 S
+e s2/row/7/c/take inserter 174,-8 S
+e s2/row/7/m/m/m steel-furnace 173,-7 S recipe=copper-plate fuel=coal
+e s2/row/8/c/3 transport-belt 172,-4 W
+e s2/row/8/c/4 transport-belt 171,-4 W
+e s2/row/8/c/5 transport-belt 172,-9 W
+e s2/row/8/c/6 transport-belt 171,-9 W
+e s2/row/8/c/feed inserter 172,-5 S
+e s2/row/8/c/take inserter 172,-8 S
+e s2/row/8/m/m/m steel-furnace 171,-7 S recipe=copper-plate fuel=coal
+e s2/row/9/c/3 transport-belt 170,-4 W
+e s2/row/9/c/4 transport-belt 169,-4 W
+e s2/row/9/c/5 transport-belt 170,-9 W
+e s2/row/9/c/6 transport-belt 169,-9 W
+e s2/row/9/c/feed inserter 170,-5 S
+e s2/row/9/c/take inserter 170,-8 S
+e s2/row/9/m/m/m steel-furnace 169,-7 S recipe=copper-plate fuel=coal
+e s2/row/10/c/3 transport-belt 168,-4 W
+e s2/row/10/c/4 transport-belt 167,-4 W
+e s2/row/10/c/5 transport-belt 168,-9 W
+e s2/row/10/c/6 transport-belt 167,-9 W
+e s2/row/10/c/feed inserter 168,-5 S
+e s2/row/10/c/take inserter 168,-8 S
+e s2/row/10/m/m/m steel-furnace 167,-7 S recipe=copper-plate fuel=coal
+e s2/row/11/c/3 transport-belt 166,-4 W
+e s2/row/11/c/4 transport-belt 165,-4 W
+e s2/row/11/c/5 transport-belt 166,-9 W
+e s2/row/11/c/6 transport-belt 165,-9 W
+e s2/row/11/c/feed inserter 166,-5 S
+e s2/row/11/c/take inserter 166,-8 S
+e s2/row/11/m/m/m steel-furnace 165,-7 S recipe=copper-plate fuel=coal
+e s3/row/0/c/3 transport-belt 188,5 W
+e s3/row/0/c/4 transport-belt 187,5 W
+e s3/row/0/c/5 transport-belt 188,0 W
+e s3/row/0/c/6 transport-belt 187,0 W
+e s3/row/0/c/feed inserter 188,4 S
+e s3/row/0/c/take inserter 188,1 S
+e s3/row/0/m/m/m steel-furnace 187,2 S recipe=copper-plate fuel=coal
+e s3/row/1/c/3 transport-belt 186,5 W
+e s3/row/1/c/4 transport-belt 185,5 W
+e s3/row/1/c/5 transport-belt 186,0 W
+e s3/row/1/c/6 transport-belt 185,0 W
+e s3/row/1/c/feed inserter 186,4 S
+e s3/row/1/c/take inserter 186,1 S
+e s3/row/1/m/m/m steel-furnace 185,2 S recipe=copper-plate fuel=coal
+e s3/row/2/c/3 transport-belt 184,5 W
+e s3/row/2/c/4 transport-belt 183,5 W
+e s3/row/2/c/5 transport-belt 184,0 W
+e s3/row/2/c/6 transport-belt 183,0 W
+e s3/row/2/c/feed inserter 184,4 S
+e s3/row/2/c/take inserter 184,1 S
+e s3/row/2/m/m/m steel-furnace 183,2 S recipe=copper-plate fuel=coal
+e s3/row/3/c/3 transport-belt 182,5 W
+e s3/row/3/c/4 transport-belt 181,5 W
+e s3/row/3/c/5 transport-belt 182,0 W
+e s3/row/3/c/6 transport-belt 181,0 W
+e s3/row/3/c/feed inserter 182,4 S
+e s3/row/3/c/take inserter 182,1 S
+e s3/row/3/m/m/m steel-furnace 181,2 S recipe=copper-plate fuel=coal
+e s3/row/4/c/3 transport-belt 180,5 W
+e s3/row/4/c/4 transport-belt 179,5 W
+e s3/row/4/c/5 transport-belt 180,0 W
+e s3/row/4/c/6 transport-belt 179,0 W
+e s3/row/4/c/feed inserter 180,4 S
+e s3/row/4/c/take inserter 180,1 S
+e s3/row/4/m/m/m steel-furnace 179,2 S recipe=copper-plate fuel=coal
+e s3/row/5/c/3 transport-belt 178,5 W
+e s3/row/5/c/4 transport-belt 177,5 W
+e s3/row/5/c/5 transport-belt 178,0 W
+e s3/row/5/c/6 transport-belt 177,0 W
+e s3/row/5/c/feed inserter 178,4 S
+e s3/row/5/c/take inserter 178,1 S
+e s3/row/5/m/m/m steel-furnace 177,2 S recipe=copper-plate fuel=coal
+e s3/row/6/c/3 transport-belt 176,5 W
+e s3/row/6/c/4 transport-belt 175,5 W
+e s3/row/6/c/5 transport-belt 176,0 W
+e s3/row/6/c/6 transport-belt 175,0 W
+e s3/row/6/c/feed inserter 176,4 S
+e s3/row/6/c/take inserter 176,1 S
+e s3/row/6/m/m/m steel-furnace 175,2 S recipe=copper-plate fuel=coal
+e s3/row/7/c/3 transport-belt 174,5 W
+e s3/row/7/c/4 transport-belt 173,5 W
+e s3/row/7/c/5 transport-belt 174,0 W
+e s3/row/7/c/6 transport-belt 173,0 W
+e s3/row/7/c/feed inserter 174,4 S
+e s3/row/7/c/take inserter 174,1 S
+e s3/row/7/m/m/m steel-furnace 173,2 S recipe=copper-plate fuel=coal
+e s3/row/8/c/3 transport-belt 172,5 W
+e s3/row/8/c/4 transport-belt 171,5 W
+e s3/row/8/c/5 transport-belt 172,0 W
+e s3/row/8/c/6 transport-belt 171,0 W
+e s3/row/8/c/feed inserter 172,4 S
+e s3/row/8/c/take inserter 172,1 S
+e s3/row/8/m/m/m steel-furnace 171,2 S recipe=copper-plate fuel=coal
+e s3/row/9/c/3 transport-belt 170,5 W
+e s3/row/9/c/4 transport-belt 169,5 W
+e s3/row/9/c/5 transport-belt 170,0 W
+e s3/row/9/c/6 transport-belt 169,0 W
+e s3/row/9/c/feed inserter 170,4 S
+e s3/row/9/c/take inserter 170,1 S
+e s3/row/9/m/m/m steel-furnace 169,2 S recipe=copper-plate fuel=coal
+e s3/row/10/c/3 transport-belt 168,5 W
+e s3/row/10/c/4 transport-belt 167,5 W
+e s3/row/10/c/5 transport-belt 168,0 W
+e s3/row/10/c/6 transport-belt 167,0 W
+e s3/row/10/c/feed inserter 168,4 S
+e s3/row/10/c/take inserter 168,1 S
+e s3/row/10/m/m/m steel-furnace 167,2 S recipe=copper-plate fuel=coal
+e s3/row/11/c/3 transport-belt 166,5 W
+e s3/row/11/c/4 transport-belt 165,5 W
+e s3/row/11/c/5 transport-belt 166,0 W
+e s3/row/11/c/6 transport-belt 165,0 W
+e s3/row/11/c/feed inserter 166,4 S
+e s3/row/11/c/take inserter 166,1 S
+e s3/row/11/m/m/m steel-furnace 165,2 S recipe=copper-plate fuel=coal
+e s4/row/0/c/3 transport-belt 188,14 W
+e s4/row/0/c/4 transport-belt 187,14 W
+e s4/row/0/c/5 transport-belt 188,9 W
+e s4/row/0/c/6 transport-belt 187,9 W
+e s4/row/0/c/feed inserter 188,13 S
+e s4/row/0/c/take inserter 188,10 S
+e s4/row/0/m/m/m steel-furnace 187,11 S recipe=copper-plate fuel=coal
+e s4/row/1/c/3 transport-belt 186,14 W
+e s4/row/1/c/4 transport-belt 185,14 W
+e s4/row/1/c/5 transport-belt 186,9 W
+e s4/row/1/c/6 transport-belt 185,9 W
+e s4/row/1/c/feed inserter 186,13 S
+e s4/row/1/c/take inserter 186,10 S
+e s4/row/1/m/m/m steel-furnace 185,11 S recipe=copper-plate fuel=coal
+e s4/row/2/c/3 transport-belt 184,14 W
+e s4/row/2/c/4 transport-belt 183,14 W
+e s4/row/2/c/5 transport-belt 184,9 W
+e s4/row/2/c/6 transport-belt 183,9 W
+e s4/row/2/c/feed inserter 184,13 S
+e s4/row/2/c/take inserter 184,10 S
+e s4/row/2/m/m/m steel-furnace 183,11 S recipe=copper-plate fuel=coal
+e s4/row/3/c/3 transport-belt 182,14 W
+e s4/row/3/c/4 transport-belt 181,14 W
+e s4/row/3/c/5 transport-belt 182,9 W
+e s4/row/3/c/6 transport-belt 181,9 W
+e s4/row/3/c/feed inserter 182,13 S
+e s4/row/3/c/take inserter 182,10 S
+e s4/row/3/m/m/m steel-furnace 181,11 S recipe=copper-plate fuel=coal
+e s4/row/4/c/3 transport-belt 180,14 W
+e s4/row/4/c/4 transport-belt 179,14 W
+e s4/row/4/c/5 transport-belt 180,9 W
+e s4/row/4/c/6 transport-belt 179,9 W
+e s4/row/4/c/feed inserter 180,13 S
+e s4/row/4/c/take inserter 180,10 S
+e s4/row/4/m/m/m steel-furnace 179,11 S recipe=copper-plate fuel=coal
+e s4/row/5/c/3 transport-belt 178,14 W
+e s4/row/5/c/4 transport-belt 177,14 W
+e s4/row/5/c/5 transport-belt 178,9 W
+e s4/row/5/c/6 transport-belt 177,9 W
+e s4/row/5/c/feed inserter 178,13 S
+e s4/row/5/c/take inserter 178,10 S
+e s4/row/5/m/m/m steel-furnace 177,11 S recipe=copper-plate fuel=coal
+e s4/row/6/c/3 transport-belt 176,14 W
+e s4/row/6/c/4 transport-belt 175,14 W
+e s4/row/6/c/5 transport-belt 176,9 W
+e s4/row/6/c/6 transport-belt 175,9 W
+e s4/row/6/c/feed inserter 176,13 S
+e s4/row/6/c/take inserter 176,10 S
+e s4/row/6/m/m/m steel-furnace 175,11 S recipe=copper-plate fuel=coal
+e s4/row/7/c/3 transport-belt 174,14 W
+e s4/row/7/c/4 transport-belt 173,14 W
+e s4/row/7/c/5 transport-belt 174,9 W
+e s4/row/7/c/6 transport-belt 173,9 W
+e s4/row/7/c/feed inserter 174,13 S
+e s4/row/7/c/take inserter 174,10 S
+e s4/row/7/m/m/m steel-furnace 173,11 S recipe=copper-plate fuel=coal
+e s4/row/8/c/3 transport-belt 172,14 W
+e s4/row/8/c/4 transport-belt 171,14 W
+e s4/row/8/c/5 transport-belt 172,9 W
+e s4/row/8/c/6 transport-belt 171,9 W
+e s4/row/8/c/feed inserter 172,13 S
+e s4/row/8/c/take inserter 172,10 S
+e s4/row/8/m/m/m steel-furnace 171,11 S recipe=copper-plate fuel=coal
+e s4/row/9/c/3 transport-belt 170,14 W
+e s4/row/9/c/4 transport-belt 169,14 W
+e s4/row/9/c/5 transport-belt 170,9 W
+e s4/row/9/c/6 transport-belt 169,9 W
+e s4/row/9/c/feed inserter 170,13 S
+e s4/row/9/c/take inserter 170,10 S
+e s4/row/9/m/m/m steel-furnace 169,11 S recipe=copper-plate fuel=coal
+e s4/row/10/c/3 transport-belt 168,14 W
+e s4/row/10/c/4 transport-belt 167,14 W
+e s4/row/10/c/5 transport-belt 168,9 W
+e s4/row/10/c/6 transport-belt 167,9 W
+e s4/row/10/c/feed inserter 168,13 S
+e s4/row/10/c/take inserter 168,10 S
+e s4/row/10/m/m/m steel-furnace 167,11 S recipe=copper-plate fuel=coal
+e s4/row/11/c/3 transport-belt 166,14 W
+e s4/row/11/c/4 transport-belt 165,14 W
+e s4/row/11/c/5 transport-belt 166,9 W
+e s4/row/11/c/6 transport-belt 165,9 W
+e s4/row/11/c/feed inserter 166,13 S
+e s4/row/11/c/take inserter 166,10 S
+e s4/row/11/m/m/m steel-furnace 165,11 S recipe=copper-plate fuel=coal

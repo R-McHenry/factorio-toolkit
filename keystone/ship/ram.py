@@ -15,7 +15,7 @@ def put(line):
     taken[at] = line; L.append(line)
 def aim(*sizes): return " ignore-unprioritised=true priority-list='[" + ",".join(f'"{s}-{k}-asteroid"' for s in sizes for k in ("metallic", "carbonic", "oxide")) + "]'"
 def only(item): return f" use_filters=true filters='[{{\"index\":1,\"name\":\"{item}\",\"quality\":\"normal\",\"comparator\":\"=\"}}]'"
-MED = "--rails-medium" in sys.argv; GUNS = "--guns" in sys.argv; NAME = "ramb" if MED else (("rams" if "--spread" in sys.argv else "ramh") if "--bow" in sys.argv else "ramg") if GUNS else "ram"   # --guns: no launchers, belt B carries uranium rounds to two more rows of guns
+MED = "--rails-medium" in sys.argv; GUNS = "--guns" in sys.argv; NAME = "ramb" if MED else (("rams" if "--spread" in sys.argv else "ramh") if "--bow" in sys.argv else "ramg") if GUNS else ("raml" if "--bow" in sys.argv else "ram")   # --guns: no launchers, belt B carries uranium rounds to two more rows of guns
 RAIL, GUN, ROCKET = aim(*(("huge", "big", "medium") if MED else ("huge", "big"))), aim("small", "medium"), aim("medium")
 def spread(lines):
     """--spread: neighbours prefer different targets, so that one volley is not spent on one asteroid. The kinds turn by one from gun to gun, and every other gun takes its second size first."""
@@ -33,7 +33,7 @@ mx = lambda x: -1 - x                    # the other side of the ship
 A, C = F + 6, F + 14                     # the two belts' rows
 SIDE_COL = 22                            # the column that takes belt A down to the flanks
 # --- the bow
-if NAME in ("ramh", "rams"):      # --bow: a gun between every two railguns, its top three rows behind theirs, clear of their fire at 36 degrees (lua/friendly.lua: a railgun kills what of ours stands in its line)
+if NAME in ("ramh", "rams", "raml"):      # --bow: a gun between every two railguns, its top three rows behind theirs, clear of their fire at 36 degrees (lua/friendly.lua: a railgun kills what of ours stands in its line)
     for k in range(6):
         for c in (3 + 5 * k, mx(3 + 5 * k)): put(f"railgun-turret {c},{F + 2} N{RAIL}"); put(f"bulk-inserter {c},{F + 5} S")
         for g, h in ((1 + 5 * k, 5 * k), (mx(5 * k), mx(5 * k))): put(f"gun-turret {g},{F + 4}{GUN}"); put(f"inserter {h},{F + 5} S")
@@ -89,9 +89,19 @@ for x in range(6, 21, 4):
         for c in (x, -x):
             if c > 0 and y == -2 and x == 6: continue      # the rockets' hands stand there
             put(f"cargo-bay {c},{y}")
+# --- --walls: a big asteroid that passes the bow meets nothing until the hub; it loses to each thing it breaks what that thing had in health (350 a wall)
+if "--walls" in sys.argv:
+    NAME += "w"
+    for y in range(C + 6, -7):
+        for x in range(-20, 20):
+            if x not in (0, 3) and f"{x},{y}" not in taken: put(f"stone-wall {x},{y}")
+    if NAME.startswith(("raml", "ramh", "rams")):      # and before each gun of the bow, no further forward than the railguns' own front, where their fire does not reach
+        for k in range(6):
+            for x in (5 * k, 5 * k + 1, mx(5 * k), mx(5 * k + 1)):
+                for y in range(F, F + 3): put(f"stone-wall {x},{y}")
 # --- the stern
 for x in (-21, -7, 7, 21): put(f"thruster {x},{STERN - 1} N")
-if NAME == "rams": L = spread(L)
+if "--spread" in sys.argv: L = spread(L)
 with open(os.path.join(SHIP, "ents", "ram.ent") if os.path.isdir(os.path.join(SHIP, "ents")) else (os.makedirs(os.path.join(SHIP, "ents")) or os.path.join(SHIP, "ents", "ram.ent")), "w") as f: f.write("# written by ram.py\n" + "\n".join(L) + "\n")
 open(os.path.join(SHIP, "ram.fk"), "w").write(f'# Ram: see ram.py\nhull = Literal<file="ents/ram.ent"> @(0, 0)\n')
 FLOOR = """-- Ram's floor, all of it at once. ARGS surface=platform-N

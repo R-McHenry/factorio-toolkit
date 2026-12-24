@@ -1,0 +1,63 @@
+# written by a make script
+q9: big-electric-pole 326,167
+pump: offshore-pump 436,163 E
+pipe 435,163
+pipe-to-ground 434,163 E
+pipe-to-ground 424,163 W
+pipe-to-ground 423,163 E
+pipe-to-ground 413,163 W
+pipe-to-ground 412,163 E
+pipe-to-ground 402,163 W
+pipe-to-ground 401,163 E
+pipe-to-ground 391,163 W
+pipe-to-ground 390,163 E
+pipe-to-ground 380,163 W
+pipe-to-ground 379,163 E
+pipe-to-ground 369,163 W
+pipe-to-ground 368,163 E
+pipe-to-ground 358,163 W
+pipe-to-ground 357,163 E
+pipe-to-ground 347,163 W
+pipe-to-ground 346,163 E
+pipe-to-ground 341,163 W
+pipe 340,163
+pipe-to-ground 340,162 S
+pipe-to-ground 340,152 N
+pipe-to-ground 340,151 S
+pipe-to-ground 340,141 N
+pipe-to-ground 340,140 S
+pipe-to-ground 340,130 N
+pipe-to-ground 340,129 S
+pipe-to-ground 340,119 N
+pipe-to-ground 340,118 S
+pipe-to-ground 340,108 N
+pipe-to-ground 340,107 S
+pipe-to-ground 340,97 N
+pipe-to-ground 340,96 S
+pipe-to-ground 340,92 N
+pipe 340,91
+pipe-to-ground 339,91 E
+pipe-to-ground 329,91 W
+pipe-to-ground 328,91 E
+pipe-to-ground 318,91 W
+pipe-to-ground 317,91 E
+pipe-to-ground 307,91 W
+pipe-to-ground 306,91 E
+pipe-to-ground 296,91 W
+pipe-to-ground 295,91 E
+pipe-to-ground 285,91 W
+pipe-to-ground 284,91 E
+pipe-to-ground 274,91 W
+pipe-to-ground 273,91 E
+pipe-to-ground 263,91 W
+pipe 262,91
+pipe 261,91
+pipe 260,91
+pipe 260,92
+p0: roboport 350,168
+p1: roboport 396,168
+q0: big-electric-pole 353,168
+q1: big-electric-pole 381,162
+q2: big-electric-pole 399,168
+q3: big-electric-pole 427,162
+q4: big-electric-pole 430,162

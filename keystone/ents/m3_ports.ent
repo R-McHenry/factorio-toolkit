@@ -1,0 +1,21 @@
+# written by a make script
+p0: roboport 195,-28
+p1: roboport 302,-71
+p2: roboport 348,-70
+p3: roboport 394,-70
+p4: roboport 401,-121
+p5: roboport 448,-132
+p6: roboport 493,-128
+p7: roboport 538,-116
+q0: big-electric-pole 305,-71
+q1: big-electric-pole 331,-73
+q2: big-electric-pole 351,-70
+q3: big-electric-pole 379,-77
+q4: big-electric-pole 394,-73
+q5: big-electric-pole 412,-98
+q6: big-electric-pole 404,-121
+q7: big-electric-pole 428,-140
+q8: big-electric-pole 451,-132
+q9: big-electric-pole 479,-143
+q10: big-electric-pole 496,-127
+q11: big-electric-pole 514,-143
