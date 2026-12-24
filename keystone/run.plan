@@ -616,711 +616,6 @@ paste out/opening_frame.fkp @0,0 ghosts
     ]
   )
 ]
-# ---- guard
-[ when built sv_arms
-  (
-    [ # two makers of packs turn to piercing rounds; their hands onto the packs' belt go
-      at +5m
-      decon 44,128,44,128
-      decon 44,120,44,120
-      recipe @42,128 assembling-machine-2 piercing-rounds-magazine
-      recipe @42,120 assembling-machine-2 piercing-rounds-magazine
-      guard_p: paste out/arms_rounds.fkp @0,0 ghosts
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 13
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 14
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 15
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 16
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 17
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 13
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 14
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 15
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 16
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 17
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 18
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 19
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 20
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 13
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 14
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 15
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 16
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 17
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 13
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 14
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 15
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 16
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 17
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 18
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 19
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 20
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 18
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 19
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 20
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 21
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 22
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 21
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 22
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 23
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 24
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 25
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 26
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 27
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 28
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 18
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 19
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 20
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 21
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 22
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 21
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 22
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 23
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 24
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 25
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 26
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 27
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 28
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 23
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 24
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 25
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 26
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 27
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 29
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 30
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 31
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 32
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 33
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 34
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 35
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 36
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 23
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 24
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 25
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 26
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 27
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 29
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 30
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 31
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 32
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 33
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 34
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 35
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 36
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 28
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 29
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 30
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 31
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 32
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 37
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 38
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 39
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 40
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 41
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 42
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 43
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 44
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 28
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 29
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 30
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 31
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 32
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 37
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 38
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 39
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 40
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 41
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 42
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 43
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 44
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 33
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 34
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 35
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 36
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 37
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 45
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 46
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 47
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 0
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 1
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 2
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 3
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 4
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 33
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 34
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 35
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 36
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 37
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 45
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 46
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 47
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 0
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 1
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 2
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 3
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 4
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 38
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 39
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 40
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 41
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 42
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 5
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 6
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 7
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 8
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 9
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 10
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 11
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 12
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 38
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 39
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 40
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 41
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 42
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 5
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 6
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 7
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 8
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 9
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 10
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 11
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 12
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 43
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 44
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 45
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 46
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 47
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 13
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 14
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 15
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 16
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 17
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 18
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 19
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 20
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 43
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 44
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 45
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 46
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 47
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 13
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 14
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 15
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 16
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 17
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 18
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 19
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 20
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 0
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 1
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 2
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 3
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 4
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 21
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 22
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 23
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 24
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 25
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 26
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 27
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 28
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 0
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 1
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 2
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 3
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 4
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 21
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 22
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 23
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 24
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 25
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 26
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 27
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 28
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 5
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 6
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 7
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 8
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 9
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 29
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 30
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 31
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 32
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 33
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 34
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 35
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 36
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 5
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 6
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 7
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 8
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 9
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 29
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 30
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 31
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 32
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 33
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 34
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 35
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 36
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 10
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 11
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 12
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 13
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 14
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 37
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 38
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 39
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 40
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 41
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 42
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 43
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 44
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 10
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 11
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 12
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 13
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 14
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 37
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 38
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 39
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 40
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 41
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 42
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 43
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 44
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 15
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 16
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 17
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 18
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 19
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 45
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 46
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 47
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 0
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 1
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 2
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 3
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 4
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 15
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 16
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 17
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 18
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 19
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 45
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 46
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 47
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 0
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 1
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 2
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 3
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 4
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 20
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 21
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 22
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 23
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 24
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 5
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 6
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 7
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 8
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 9
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 10
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 11
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 12
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 20
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 21
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 22
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 23
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 24
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 5
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 6
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 7
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 8
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 9
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 10
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 11
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 12
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 25
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 26
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 27
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 28
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 29
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 13
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 14
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 15
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 16
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 17
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 18
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 19
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 20
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 25
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 26
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 27
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 28
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 29
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 13
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 14
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 15
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 16
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 17
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 18
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 19
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 20
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 30
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 31
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 32
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 33
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 34
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 21
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 22
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 23
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 24
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 25
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 26
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 27
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 28
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 30
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 31
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 32
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 33
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 34
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 21
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 22
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 23
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 24
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 25
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 26
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 27
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 28
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 35
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 36
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 37
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 38
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 39
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 29
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 30
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 31
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 32
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 33
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 34
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 35
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 36
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 35
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 36
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 37
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 38
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 39
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 29
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 30
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 31
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 32
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 33
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 34
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 35
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 36
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 40
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 41
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 42
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 43
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 44
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 37
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 38
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 39
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 40
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 41
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 42
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 43
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 44
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 40
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 41
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 42
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 43
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 44
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 37
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 38
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 39
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 40
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 41
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 42
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 43
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 44
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 45
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 46
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 47
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 0
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 1
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 45
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 46
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 47
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 0
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 1
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 2
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 3
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 4
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 45
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 46
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 47
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 0
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 1
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 45
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 46
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 47
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 0
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 1
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 2
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 3
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 4
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 2
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 3
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 4
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 5
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 6
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 5
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 6
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 7
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 8
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 9
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 10
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 11
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 12
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 2
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 3
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 4
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 5
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 6
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 5
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 6
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 7
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 8
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 9
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 10
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 11
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 12
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 7
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 8
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 9
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 10
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 11
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 13
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 14
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 15
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 16
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 17
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 18
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 19
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 20
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 7
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 8
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 9
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 10
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 11
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 13
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 14
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 15
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 16
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 17
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 18
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 19
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 20
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 12
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 13
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 14
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 15
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 16
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 21
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 22
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 23
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 24
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 25
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 26
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 27
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 28
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 12
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 13
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 14
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 15
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 16
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 21
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 22
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 23
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 24
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 25
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 26
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 27
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 28
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 17
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 18
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 19
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 20
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 21
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 29
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 30
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 31
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 32
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 33
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 34
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 35
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 36
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 17
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 18
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 19
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 20
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 21
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 29
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 30
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 31
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 32
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 33
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 34
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 35
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 36
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 22
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 23
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 24
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 25
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 26
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 37
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 38
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 39
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 40
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 41
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 42
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 43
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 44
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 22
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 23
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 24
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 25
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 26
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 37
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 38
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 39
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 40
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 41
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 42
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 43
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 44
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 27
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 28
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 29
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 30
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 31
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 45
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 46
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 47
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 0
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 1
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 2
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 3
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 4
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 27
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 28
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 29
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 30
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 31
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 45
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 46
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 47
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 0
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 1
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 2
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 3
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 4
-      at +50m
-      when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 32
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 33
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 34
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 35
-      carry firearm-magazine 100 in @39,127 --name steel-chest --slot 36
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 5
-      carry steel-plate 100 in @39,128 --name steel-chest --slot 6
-      carry steel-plate 50 in @39,128 --name steel-chest --slot 7
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 8
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 9
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 10
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 11
-      carry copper-plate 100 in @39,128 --name steel-chest --slot 12
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 32
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 33
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 34
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 35
-      carry firearm-magazine 100 in @39,120 --name steel-chest --slot 36
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 5
-      carry steel-plate 100 in @39,121 --name steel-chest --slot 6
-      carry steel-plate 50 in @39,121 --name steel-chest --slot 7
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 8
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 9
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 10
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 11
-      carry copper-plate 100 in @39,121 --name steel-chest --slot 12
-    ]
-    [ # four turrets more to a stand, a quarter of the ring at a time, as the gun works bring them
-      when have gun-turret >= 60
-      guard_r0: paste out/ring_more0.fkp @0,0 ghosts
-      game --file lua/arm.lua -100,-100,360,280 firearm-magazine=12
-      at +25m
-      when have gun-turret >= 60
-      guard_r1: paste out/ring_more1.fkp @0,0 ghosts
-      game --file lua/arm.lua -100,-100,360,280 firearm-magazine=12
-      at +25m
-      when have gun-turret >= 56
-      guard_r2: paste out/ring_more2.fkp @0,0 ghosts
-      game --file lua/arm.lua -100,-100,360,280 firearm-magazine=12
-      at +25m
-      when have gun-turret >= 56
-      guard_r3: paste out/ring_more3.fkp @0,0 ghosts
-      game --file lua/arm.lua -100,-100,360,280 firearm-magazine=12
-      sv_guard: save guard
-    ]
-    [ when research physical-projectile-damage-5
-      game --file ../spine/lua/first.lua weapon-shooting-speed-5
-    ]
-  )
-]
 # ---- m3
 [ when built sv_r1
   (
@@ -1882,6 +1177,755 @@ paste out/opening_frame.fkp @0,0 ghosts
     ]
   )
 ]
+# ---- guard
+[ when built sv_m8b
+  (
+    [ # rounds of the better kind, five hundred at a time to a maker
+      guard_p: paste out/arms_rounds.fkp @0,0 ghosts
+      when built guard_p and research military-2
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 0
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 1
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 2
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 3
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 4
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 0
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 1
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 2
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 0
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 1
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 2
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 3
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 4
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 0
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 1
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 2
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 3
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 4
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 0
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 1
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 2
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 0
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 1
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 2
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 3
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 4
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 5
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 6
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 7
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 8
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 9
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 3
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 4
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 5
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 5
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 6
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 7
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 8
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 9
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 5
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 6
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 7
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 8
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 9
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 3
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 4
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 5
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 5
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 6
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 7
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 8
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 9
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 10
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 11
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 12
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 13
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 14
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 6
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 7
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 8
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 10
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 11
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 12
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 13
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 14
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 10
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 11
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 12
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 13
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 14
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 6
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 7
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 8
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 10
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 11
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 12
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 13
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 14
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 15
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 16
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 17
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 18
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 19
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 9
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 10
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 11
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 15
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 16
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 17
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 18
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 19
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 15
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 16
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 17
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 18
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 19
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 9
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 10
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 11
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 15
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 16
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 17
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 18
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 19
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 20
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 21
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 22
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 23
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 24
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 12
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 13
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 14
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 20
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 21
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 22
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 23
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 24
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 20
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 21
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 22
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 23
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 24
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 12
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 13
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 14
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 20
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 21
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 22
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 23
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 24
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 25
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 26
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 27
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 28
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 29
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 15
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 16
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 17
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 25
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 26
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 27
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 28
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 29
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 25
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 26
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 27
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 28
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 29
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 15
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 16
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 17
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 25
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 26
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 27
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 28
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 29
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 30
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 31
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 32
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 33
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 34
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 18
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 19
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 20
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 30
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 31
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 32
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 33
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 34
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 30
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 31
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 32
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 33
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 34
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 18
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 19
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 20
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 30
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 31
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 32
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 33
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 34
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 35
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 36
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 37
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 38
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 39
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 21
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 22
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 23
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 35
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 36
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 37
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 38
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 39
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 35
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 36
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 37
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 38
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 39
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 21
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 22
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 23
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 35
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 36
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 37
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 38
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 39
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 40
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 41
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 42
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 43
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 44
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 24
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 25
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 26
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 40
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 41
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 42
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 43
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 44
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 40
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 41
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 42
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 43
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 44
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 24
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 25
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 26
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 40
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 41
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 42
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 43
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 44
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 45
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 46
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 47
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 0
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 1
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 27
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 28
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 29
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 45
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 46
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 47
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 0
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 1
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 45
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 46
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 47
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 0
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 1
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 27
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 28
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 29
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 45
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 46
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 47
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 0
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 1
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 2
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 3
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 4
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 5
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 6
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 30
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 31
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 32
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 2
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 3
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 4
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 5
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 6
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 2
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 3
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 4
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 5
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 6
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 30
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 31
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 32
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 2
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 3
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 4
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 5
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 6
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 7
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 8
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 9
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 10
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 11
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 33
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 34
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 35
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 7
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 8
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 9
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 10
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 11
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 7
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 8
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 9
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 10
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 11
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 33
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 34
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 35
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 7
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 8
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 9
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 10
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 11
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 12
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 13
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 14
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 15
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 16
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 36
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 37
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 38
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 12
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 13
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 14
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 15
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 16
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 12
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 13
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 14
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 15
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 16
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 36
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 37
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 38
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 12
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 13
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 14
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 15
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 16
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 17
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 18
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 19
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 20
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 21
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 39
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 40
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 41
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 17
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 18
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 19
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 20
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 21
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 17
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 18
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 19
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 20
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 21
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 39
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 40
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 41
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 17
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 18
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 19
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 20
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 21
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 22
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 23
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 24
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 25
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 26
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 42
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 43
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 44
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 22
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 23
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 24
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 25
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 26
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 22
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 23
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 24
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 25
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 26
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 42
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 43
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 44
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 22
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 23
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 24
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 25
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 26
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 27
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 28
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 29
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 30
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 31
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 45
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 46
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 47
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 27
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 28
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 29
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 30
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 31
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 27
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 28
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 29
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 30
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 31
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 45
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 46
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 47
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 27
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 28
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 29
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 30
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 31
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 32
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 33
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 34
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 35
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 36
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 0
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 1
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 2
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 32
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 33
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 34
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 35
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 36
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 32
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 33
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 34
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 35
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 36
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 0
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 1
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 2
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 32
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 33
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 34
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 35
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 36
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 37
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 38
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 39
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 40
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 41
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 3
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 4
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 5
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 37
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 38
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 39
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 40
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 41
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 37
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 38
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 39
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 40
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 41
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 3
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 4
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 5
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 37
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 38
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 39
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 40
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 41
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 42
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 43
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 44
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 45
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 46
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 6
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 7
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 8
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 42
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 43
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 44
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 45
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 46
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 42
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 43
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 44
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 45
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 46
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 6
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 7
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 8
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 42
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 43
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 44
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 45
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 46
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 47
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 0
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 1
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 2
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 3
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 9
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 10
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 11
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 47
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 0
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 1
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 2
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 3
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 47
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 0
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 1
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 2
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 3
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 9
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 10
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 11
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 47
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 0
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 1
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 2
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 3
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 4
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 5
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 6
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 7
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 8
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 12
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 13
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 14
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 4
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 5
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 6
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 7
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 8
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 4
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 5
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 6
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 7
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 8
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 12
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 13
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 14
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 4
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 5
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 6
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 7
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 8
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 9
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 10
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 11
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 12
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 13
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 15
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 16
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 17
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 9
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 10
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 11
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 12
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 13
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 9
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 10
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 11
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 12
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 13
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 15
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 16
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 17
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 9
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 10
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 11
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 12
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 13
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 14
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 15
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 16
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 17
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 18
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 18
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 19
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 20
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 14
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 15
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 16
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 17
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 18
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 14
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 15
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 16
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 17
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 18
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 18
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 19
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 20
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 14
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 15
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 16
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 17
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 18
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 19
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 20
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 21
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 22
+      carry firearm-magazine 100 in @30,119 --name steel-chest --slot 23
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 21
+      carry steel-plate 100 in @30,120 --name steel-chest --slot 22
+      carry steel-plate 50 in @30,120 --name steel-chest --slot 23
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 19
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 20
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 21
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 22
+      carry copper-plate 100 in @30,121 --name steel-chest --slot 23
+      at +25m
+      when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 19
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 20
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 21
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 22
+      carry firearm-magazine 100 in @30,125 --name steel-chest --slot 23
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 21
+      carry steel-plate 100 in @30,126 --name steel-chest --slot 22
+      carry steel-plate 50 in @30,126 --name steel-chest --slot 23
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 19
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 20
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 21
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 22
+      carry copper-plate 100 in @30,127 --name steel-chest --slot 23
+    ]
+    [ # four turrets more to a stand, a quarter of the ring at a time, as the gun works bring them
+      when have gun-turret >= 60
+      guard_r0: paste out/ring_more0.fkp @0,0 ghosts
+      game --file lua/arm.lua -100,-100,360,280 firearm-magazine=12
+      at +25m
+      when have gun-turret >= 60
+      guard_r1: paste out/ring_more1.fkp @0,0 ghosts
+      game --file lua/arm.lua -100,-100,360,280 firearm-magazine=12
+      at +25m
+      when have gun-turret >= 56
+      guard_r2: paste out/ring_more2.fkp @0,0 ghosts
+      game --file lua/arm.lua -100,-100,360,280 firearm-magazine=12
+      at +25m
+      when have gun-turret >= 56
+      guard_r3: paste out/ring_more3.fkp @0,0 ghosts
+      game --file lua/arm.lua -100,-100,360,280 firearm-magazine=12
+      sv_guard: save guard
+    ]
+    [ when research physical-projectile-damage-5
+      game --file ../spine/lua/first.lua weapon-shooting-speed-5
+    ]
+  )
+]
 # ---- m6
 [ when built sv_m8
   (
@@ -2080,6 +2124,7 @@ paste out/opening_frame.fkp @0,0 ghosts
 [ when built sv_m6s
   (
     game --file ../spine/lua/first.lua radar repair-pack      # small ones the benches wait for
+    paste out/loops_home.fkp @0,0 ghosts      # more ways round for the grid, which grew as a tree (make_loops.py)
     paste out/mall_up.fkp @0,0 ghosts
     paste out/fuel_tap.fkp @0,0 ghosts
     [ when made requester-chest >= 1 and research logistic-system
@@ -3459,6 +3504,11 @@ paste out/opening_frame.fkp @0,0 ghosts
       decon 338,-121,338,-121      # the yard's own unbarrelling asks no more: the next heavy oil is the plastic works'
       when have barrel >= 10
       carry barrel 10 in @278,117 --name steel-chest --slot 1
+      decon 59,37,59,37
+      decon 62,39,62,39
+      recipe @62,37 assembling-machine-2 concrete
+      at +1m
+      paste out/concrete_auto.fkp @0,0 ghosts
       sv_shop: save shop
     ]
     [ # eighteen foundries more from Vulcanus
@@ -3544,6 +3594,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       m11_u: paste out/m11d.fkp @0,0 ghosts
       when built m11_t and built m11_u
       m11_v: paste out/m11d_ore.fkp @0,0 ghosts force
+      paste out/loops.fkp @0,0 ghosts      # and the new ground's poles into a mesh
       sv_m11: save m11
     ]
   )
@@ -3558,7 +3609,6 @@ on r1_guns when research research-speed-2 and built sv_l1b do research weapon-sh
 on r1_more when research weapon-shooting-speed-1 and built sv_l1b do research physical-projectile-damage-2 mining-productivity-1
 on r1_tour repeat 10m when time > 300m and built sv_l1b do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4 better=piercing-rounds-magazine      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
 on arms_keep repeat 1m when alert no-research and built sv_r1 do research research-speed-3 low-density-structure processing-unit
-on guard_keep repeat 1m when alert no-research and built sv_arms do research weapon-shooting-speed-5
 on m3_more when research weapon-shooting-speed-1 and built sv_r1 do research physical-projectile-damage-2 mining-productivity-1
 on m3_keep repeat 1m when alert no-research and built sv_r1 do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3 solar-energy
 on m3_then repeat 1m when alert no-research and research research-speed-3 and built sv_r1 do research modules speed-module productivity-module research-speed-4 mining-productivity-2 logistics-2 electric-energy-distribution-2
@@ -3571,6 +3621,7 @@ on m4_idle repeat 1m when alert no-research and research utility-science-pack an
 on m5a_keep repeat 1m when alert no-research and built sv_m4b do research uranium-mining nuclear-power solar-energy
 on react_keep repeat 1m when alert no-research and built sv_m5b do research nuclear-power solar-energy
 on m8_keep repeat 1m when alert no-research and built sv_m4b do research stone-wall military-2 military-science-pack bulk-inserter inserter-capacity-bonus-1
+on guard_keep repeat 1m when alert no-research and built sv_m8b do research weapon-shooting-speed-5
 on ship_keep repeat 1m when alert no-research and built sv_m6p do research space-platform-thruster planet-discovery-vulcanus logistic-system electric-energy-accumulators planet-discovery-fulgora
 on m7_tails repeat 15m when done m7_sent and built sv_m6s do game --file lua/tails.lua      # the last few of a list
 on m7_keep repeat 1m when alert no-research and built sv_m6s do research radar repair-pack space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba

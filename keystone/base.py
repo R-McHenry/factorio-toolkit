@@ -146,6 +146,8 @@ def district(name, box, stands, parts, src=None, params=None, research="none", t
         else: print("  UNDERGROUNDS STILL PAIR WITH ANOTHER DRAWING'S:", bad)
         j = judge(d, lay, t, routed=routed)
         say += [f for f in j.findings if not f.warning]
+    on = (cells(lay) & (stands.cells | HARD))      # a port named on a standing pole laid its belt there: the pole went, and the eastern half of the base with it
+    if on: print('  LAID ON WHAT STANDS:', sorted(on)[:12])
     w = place_wires(d, lay, keep_off=off, pole=pole); say += [f for f in w.findings if not f.warning]; lay = w.layout
     own = [k for k, e in lay.entities.items() if is_pole(e)]
     keys = []

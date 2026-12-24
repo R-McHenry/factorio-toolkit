@@ -1,0 +1,150 @@
+fkp 3 loops_home
+e l0 medium-electric-pole 158,-21
+e l1 medium-electric-pole 163,-19
+e l2 medium-electric-pole 533,-105
+e l3 medium-electric-pole 534,-97
+e l4 medium-electric-pole 158,183
+e l5 medium-electric-pole 164,184
+e l6 medium-electric-pole 171,184
+e l7 medium-electric-pole 295,-50
+e l8 medium-electric-pole 88,127
+e l9 medium-electric-pole 201,-23
+e l10 medium-electric-pole 207,-20
+e l11 medium-electric-pole 215,-19
+e l12 medium-electric-pole 221,-16
+e l13 medium-electric-pole 229,-14
+e l14 medium-electric-pole 236,-12
+e l15 medium-electric-pole 242,-10
+e l16 medium-electric-pole 20,80
+e l17 medium-electric-pole 23,74
+e l18 medium-electric-pole 269,-50
+e l19 medium-electric-pole 265,-44
+e l20 medium-electric-pole 261,-39
+e l21 medium-electric-pole 258,-33
+e l22 medium-electric-pole 254,-27
+e l23 medium-electric-pole 250,-22
+e l24 medium-electric-pole 246,-16
+e l25 medium-electric-pole 242,111
+e l26 medium-electric-pole 249,111
+e l27 medium-electric-pole 257,112
+e l28 medium-electric-pole 264,113
+e l29 medium-electric-pole 419,-97
+e l30 medium-electric-pole 426,-96
+e l31 medium-electric-pole 432,-96
+e l32 medium-electric-pole 439,-95
+e l33 medium-electric-pole 310,-56
+e l34 medium-electric-pole 317,-54
+e l35 medium-electric-pole 324,-52
+e l36 medium-electric-pole 330,-49
+e l37 medium-electric-pole 336,-46
+e l38 medium-electric-pole 304,166
+e l39 medium-electric-pole 310,165
+e l40 medium-electric-pole 386,-80
+e l41 medium-electric-pole 392,-84
+e l42 medium-electric-pole 399,-87
+e l43 medium-electric-pole 406,-90
+e l44 medium-electric-pole 412,-94
+e l45 medium-electric-pole 349,-48
+e l46 medium-electric-pole 354,-53
+e l47 medium-electric-pole 360,-58
+e l48 medium-electric-pole 365,-62
+e l49 medium-electric-pole 370,-66
+e l50 medium-electric-pole 376,-71
+e l51 medium-electric-pole 381,-77
+e s0 medium-electric-pole 17,85
+e s1 medium-electric-pole 26,69
+e s2 small-electric-pole 85,130
+e s3 medium-electric-pole 91,124
+e s4 medium-electric-pole 152,-23
+e s5 medium-electric-pole 152,183
+e s6 medium-electric-pole 159,-45
+e s7 medium-electric-pole 164,-47
+e s8 medium-electric-pole 169,-17
+e s9 medium-electric-pole 177,184
+e s10 medium-electric-pole 195,-25
+e s11 medium-electric-pole 213,142
+e s12 medium-electric-pole 215,136
+e s13 medium-electric-pole 235,110
+e s14 medium-electric-pole 249,-8
+e s15 medium-electric-pole 271,113
+e s16 medium-electric-pole 273,-56
+e s17 medium-electric-pole 296,-56
+e s18 medium-electric-pole 297,-45
+e s19 medium-electric-pole 297,167
+e s20 medium-electric-pole 303,-59
+e s21 medium-electric-pole 317,164
+e s22 big-electric-pole 344,-44
+e s23 big-electric-pole 379,-77
+e s24 big-electric-pole 412,-98
+e s25 medium-electric-pole 446,-94
+e s26 medium-electric-pole 533,-112
+e s27 medium-electric-pole 534,-90
+w 0 copper s4 l0
+w 0 copper l0 l1
+w 0 copper l1 s8
+w 0 copper s11 s12
+w 0 copper s26 l2
+w 0 copper l2 l3
+w 0 copper l3 s27
+w 0 copper s5 l4
+w 0 copper l4 l5
+w 0 copper l5 l6
+w 0 copper l6 s9
+w 0 copper s17 l7
+w 0 copper l7 s18
+w 0 copper s2 l8
+w 0 copper l8 s3
+w 0 copper s10 l9
+w 0 copper l9 l10
+w 0 copper l10 l11
+w 0 copper l11 l12
+w 0 copper l12 l13
+w 0 copper l13 l14
+w 0 copper l14 l15
+w 0 copper l15 s14
+w 0 copper s0 l16
+w 0 copper l16 l17
+w 0 copper l17 s1
+w 0 copper s16 l18
+w 0 copper l18 l19
+w 0 copper l19 l20
+w 0 copper l20 l21
+w 0 copper l21 l22
+w 0 copper l22 l23
+w 0 copper l23 l24
+w 0 copper l24 l15
+w 0 copper s13 l25
+w 0 copper l25 l26
+w 0 copper l26 l27
+w 0 copper l27 l28
+w 0 copper l28 s15
+w 0 copper s24 l29
+w 0 copper l29 l30
+w 0 copper l30 l31
+w 0 copper l31 l32
+w 0 copper l32 s25
+w 0 copper s20 l33
+w 0 copper l33 l34
+w 0 copper l34 l35
+w 0 copper l35 l36
+w 0 copper l36 l37
+w 0 copper l37 s22
+w 0 copper s19 l38
+w 0 copper l38 l39
+w 0 copper l39 s21
+w 0 copper s17 s20
+w 0 copper s6 s7
+w 0 copper s23 l40
+w 0 copper l40 l41
+w 0 copper l41 l42
+w 0 copper l42 l43
+w 0 copper l43 l44
+w 0 copper l44 l29
+w 0 copper s22 l45
+w 0 copper l45 l46
+w 0 copper l46 l47
+w 0 copper l47 l48
+w 0 copper l48 l49
+w 0 copper l49 l50
+w 0 copper l50 l51
+w 0 copper l51 l40

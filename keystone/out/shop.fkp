@@ -41,7 +41,6 @@ e w/a34 fast-inserter 236,-21 S
 e w/a35 fast-inserter 239,-21 S
 e w/a36 fast-inserter 206,-8 S
 e w/a37 fast-inserter 209,-8 S
-e w/a38 fast-inserter 212,-8 S
 e w/m0 assembling-machine-2 207,-35 recipe=space-platform-starter-pack
 e w/m1 assembling-machine-2 210,-35 recipe=cargo-bay
 e w/m2 assembling-machine-2 213,-35 recipe=asteroid-collector
@@ -66,21 +65,20 @@ e w/m20 assembling-machine-2 231,-29 recipe=solar-panel
 e w/m21 assembling-machine-2 234,-29 recipe=boiler
 e w/m22 assembling-machine-2 237,-29 recipe=heating-tower
 e w/m23 assembling-machine-2 240,-29 recipe=cargo-landing-pad
-e w/m24 assembling-machine-2 207,-23 recipe=concrete
-e w/m25 assembling-machine-2 210,-23 recipe=burner-inserter
-e w/m26 assembling-machine-2 213,-23 recipe=iron-stick
-e w/m27 assembling-machine-2 216,-23 recipe=fast-transport-belt
-e w/m28 assembling-machine-2 219,-23 recipe=fast-underground-belt
-e w/m29 assembling-machine-2 222,-23 recipe=fast-splitter
-e w/m30 assembling-machine-2 225,-23 recipe=gun-turret
-e w/m31 assembling-machine-2 228,-23 recipe=requester-chest
-e w/m32 assembling-machine-2 231,-23 recipe=storage-chest
-e w/m33 assembling-machine-2 234,-23 recipe=repair-pack
-e w/m34 assembling-machine-2 237,-23 recipe=centrifuge
-e w/m35 assembling-machine-2 240,-23 recipe=oil-refinery
-e w/m36 assembling-machine-2 207,-10 recipe=offshore-pump
-e w/m37 assembling-machine-2 210,-10 recipe=barrel
-e w/m38 assembling-machine-2 213,-10 recipe=roboport
+e w/m24 assembling-machine-2 207,-23 recipe=burner-inserter
+e w/m25 assembling-machine-2 210,-23 recipe=iron-stick
+e w/m26 assembling-machine-2 213,-23 recipe=fast-transport-belt
+e w/m27 assembling-machine-2 216,-23 recipe=fast-underground-belt
+e w/m28 assembling-machine-2 219,-23 recipe=fast-splitter
+e w/m29 assembling-machine-2 222,-23 recipe=gun-turret
+e w/m30 assembling-machine-2 225,-23 recipe=requester-chest
+e w/m31 assembling-machine-2 228,-23 recipe=storage-chest
+e w/m32 assembling-machine-2 231,-23 recipe=repair-pack
+e w/m33 assembling-machine-2 234,-23 recipe=centrifuge
+e w/m34 assembling-machine-2 237,-23 recipe=oil-refinery
+e w/m35 assembling-machine-2 240,-23 recipe=offshore-pump
+e w/m36 assembling-machine-2 207,-10 recipe=barrel
+e w/m37 assembling-machine-2 210,-10 recipe=roboport
 e w/o0 inserter 208,-33 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
 e w/o1 inserter 211,-33 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"cargo-bay","type":"item"}}'
 e w/o2 inserter 214,-33 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"asteroid-collector","type":"item"}}'
@@ -105,21 +103,20 @@ e w/o20 inserter 232,-27 connect_to_logistic_network=true logistic_condition='{"
 e w/o21 inserter 235,-27 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"boiler","type":"item"}}'
 e w/o22 inserter 238,-27 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"heating-tower","type":"item"}}'
 e w/o23 inserter 241,-27 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
-e w/o24 inserter 208,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1200,"first_signal":{"name":"concrete","type":"item"}}'
-e w/o25 inserter 211,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"burner-inserter","type":"item"}}'
-e w/o26 inserter 214,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-stick","type":"item"}}'
-e w/o27 inserter 217,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"fast-transport-belt","type":"item"}}'
-e w/o28 inserter 220,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"fast-underground-belt","type":"item"}}'
-e w/o29 inserter 223,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"fast-splitter","type":"item"}}'
-e w/o30 inserter 226,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"gun-turret","type":"item"}}'
-e w/o31 inserter 229,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"requester-chest","type":"item"}}'
-e w/o32 inserter 232,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"storage-chest","type":"item"}}'
-e w/o33 inserter 235,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"repair-pack","type":"item"}}'
-e w/o34 inserter 238,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"centrifuge","type":"item"}}'
-e w/o35 inserter 241,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"oil-refinery","type":"item"}}'
-e w/o36 inserter 208,-8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"offshore-pump","type":"item"}}'
-e w/o37 inserter 211,-8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"barrel","type":"item"}}'
-e w/o38 inserter 214,-8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"roboport","type":"item"}}'
+e w/o24 inserter 208,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"burner-inserter","type":"item"}}'
+e w/o25 inserter 211,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-stick","type":"item"}}'
+e w/o26 inserter 214,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"fast-transport-belt","type":"item"}}'
+e w/o27 inserter 217,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"fast-underground-belt","type":"item"}}'
+e w/o28 inserter 220,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"fast-splitter","type":"item"}}'
+e w/o29 inserter 223,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"gun-turret","type":"item"}}'
+e w/o30 inserter 226,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"requester-chest","type":"item"}}'
+e w/o31 inserter 229,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"storage-chest","type":"item"}}'
+e w/o32 inserter 232,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"repair-pack","type":"item"}}'
+e w/o33 inserter 235,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"centrifuge","type":"item"}}'
+e w/o34 inserter 238,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"oil-refinery","type":"item"}}'
+e w/o35 inserter 241,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"offshore-pump","type":"item"}}'
+e w/o36 inserter 208,-8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"barrel","type":"item"}}'
+e w/o37 inserter 211,-8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"roboport","type":"item"}}'
 e w/p0 passive-provider-chest 208,-32
 e w/p1 passive-provider-chest 211,-32
 e w/p2 passive-provider-chest 214,-32
@@ -158,7 +155,6 @@ e w/p34 passive-provider-chest 238,-20
 e w/p35 passive-provider-chest 241,-20
 e w/p36 passive-provider-chest 208,-7
 e w/p37 passive-provider-chest 211,-7
-e w/p38 passive-provider-chest 214,-7
 e w/r0 requester-chest 206,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"space-platform-foundation","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"processing-unit","quality":"normal"}],"index":1}]}'
 e w/r1 requester-chest 209,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"low-density-structure","quality":"normal"}],"index":1}]}'
 e w/r2 requester-chest 212,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":8,"index":2,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"low-density-structure","quality":"normal"}],"index":1}]}'
@@ -183,18 +179,17 @@ e w/r20 requester-chest 230,-26 request_filters='{"sections":[{"filters":[{"comp
 e w/r21 requester-chest 233,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"pipe","quality":"normal"},{"comparator":"=","count":2,"index":2,"name":"stone-furnace","quality":"normal"}],"index":1}]}'
 e w/r22 requester-chest 236,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":2,"index":1,"name":"boiler","quality":"normal"},{"comparator":"=","count":5,"index":2,"name":"heat-pipe","quality":"normal"}],"index":1}]}'
 e w/r23 requester-chest 239,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":25,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"concrete","quality":"normal"}],"index":1}]}'
-e w/r24 requester-chest 206,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"stone-brick","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"iron-ore","quality":"normal"}],"index":1}]}'
-e w/r25 requester-chest 209,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":5,"index":2,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}'
-e w/r26 requester-chest 212,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e w/r27 requester-chest 215,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"transport-belt","quality":"normal"}],"index":1}]}'
-e w/r28 requester-chest 218,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":80,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":4,"index":2,"name":"underground-belt","quality":"normal"}],"index":1}]}'
-e w/r29 requester-chest 221,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":2,"index":3,"name":"splitter","quality":"normal"}],"index":1}]}'
-e w/r30 requester-chest 224,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":120,"index":3,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e w/r24 requester-chest 206,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":5,"index":2,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}'
+e w/r25 requester-chest 209,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e w/r26 requester-chest 212,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"transport-belt","quality":"normal"}],"index":1}]}'
+e w/r27 requester-chest 215,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":80,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":4,"index":2,"name":"underground-belt","quality":"normal"}],"index":1}]}'
+e w/r28 requester-chest 218,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":2,"index":3,"name":"splitter","quality":"normal"}],"index":1}]}'
+e w/r29 requester-chest 221,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":120,"index":3,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e w/r30 requester-chest 224,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"steel-chest","quality":"normal"},{"comparator":"=","count":15,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":5,"index":3,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
 e w/r31 requester-chest 227,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"steel-chest","quality":"normal"},{"comparator":"=","count":15,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":5,"index":3,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
-e w/r32 requester-chest 230,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"steel-chest","quality":"normal"},{"comparator":"=","count":15,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":5,"index":3,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
-e w/r33 requester-chest 233,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
-e w/r34 requester-chest 236,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"concrete","quality":"normal"}],"index":1}]}'
-e w/r35 requester-chest 239,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":15,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":10,"index":5,"name":"stone-brick","quality":"normal"}],"index":1}]}'
-e w/r36 requester-chest 206,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":4,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":6,"index":2,"name":"pipe","quality":"normal"}],"index":1}]}'
-e w/r37 requester-chest 209,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'
-e w/r38 requester-chest 212,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":45,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":45,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":45,"index":3,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
+e w/r32 requester-chest 230,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e w/r33 requester-chest 233,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"concrete","quality":"normal"}],"index":1}]}'
+e w/r34 requester-chest 236,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":15,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":10,"index":5,"name":"stone-brick","quality":"normal"}],"index":1}]}'
+e w/r35 requester-chest 239,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":4,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":6,"index":2,"name":"pipe","quality":"normal"}],"index":1}]}'
+e w/r36 requester-chest 206,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'
+e w/r37 requester-chest 209,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":45,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":45,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":45,"index":3,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'

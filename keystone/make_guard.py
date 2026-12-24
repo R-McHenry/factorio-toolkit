@@ -20,11 +20,13 @@ if __name__ == "__main__":
     G = groups(); K = 4; parts = [G[i::K] for i in range(K)]
     for i, p in enumerate(parts): open(os.path.join(OUT, f"ring_more{i}.fkp"), "w").write(f"fkp 3 ring_more{i}\n" + "".join(f"e s{k}t{j} gun-turret {x + dx},{y + dy}\n" for k, (x, y) in enumerate(p) for j, (dx, dy) in enumerate(((1, 1), (3, 1), (1, 3), (3, 3)))))
     lim = "connect_to_logistic_network=true logistic_condition='{\"comparator\":\"<\",\"constant\":3000,\"first_signal\":{\"name\":\"piercing-rounds-magazine\",\"type\":\"item\"}}'"
-    open(os.path.join(OUT, "arms_rounds.fkp"), "w").write("fkp 3 arms_rounds\n" + "".join(f"e {l}\n" for l in (f"oa inserter 42,130 N {lim}", "ca passive-provider-chest 42,131", f"ob inserter 42,118 S {lim}", "cb passive-provider-chest 42,117", "p medium-electric-pole 43,118", "q medium-electric-pole 40,122")) + "w 0 copper p q\n")
-    c = lambda item, n, y: f"  carry {item} {n} in @39,{y} --name steel-chest"
-    L = ["# The guard of the second half (written by make_guard.py)", "from arms",
-         "[ # two makers of packs turn to piercing rounds; their hands onto the packs' belt go", "  at +5m", "  decon 44,128,44,128", "  decon 44,120,44,120", "  recipe @42,128 assembling-machine-2 piercing-rounds-magazine", "  recipe @42,120 assembling-machine-2 piercing-rounds-magazine", "  p: paste out/arms_rounds.fkp @0,0 ghosts"]
-    for i in range(24): L += ["  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000"] + [q for a, b in ((127, 128), (120, 121)) for q in (c("firearm-magazine", 500, a), c("steel-plate", 250, b), c("copper-plate", 500, b))] + ["  at +50m"]
+    # two makers of piercing rounds of their own, west of the arms bench: its own two never finished their packs while the belt was full, and the guard waited for them past hour 12
+    R = [l for k, y in enumerate((120, 126)) for l in [f"m{k} assembling-machine-2 33,{y} recipe=piercing-rounds-magazine", f"o{k} inserter 35,{y} W {lim}", f"c{k} passive-provider-chest 36,{y}"] + [q for i, d in enumerate((-1, 0, 1)) for q in (f"h{k}{i} inserter 31,{y + d} W", f"s{k}{i} steel-chest 30,{y + d}")]]
+    open(os.path.join(OUT, "arms_rounds.fkp"), "w").write("fkp 3 arms_rounds\n" + "".join(f"e {l}\n" for l in R + ["p medium-electric-pole 32,123", "q medium-electric-pole 35,123", "old medium-electric-pole 40,122"]) + "w 0 copper p q\nw 0 copper q old\n")
+    c = lambda item, n, y: f"  carry {item} {n} in @30,{y} --name steel-chest"
+    L = ["# The guard of the second half (written by make_guard.py)", "from m8b",
+         "[ # rounds of the better kind, five hundred at a time to a maker", "  p: paste out/arms_rounds.fkp @0,0 ghosts", "  when built p and research military-2"]
+    for i in range(24): L += [q for y in (119, 125) for q in ["  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500", c("firearm-magazine", 500, y), c("steel-plate", 250, y + 1), c("copper-plate", 500, y + 2), "  at +25m"]]
     L = L[:-1] + ["]", "[ # four turrets more to a stand, a quarter of the ring at a time, as the gun works bring them"]
     for i in range(K): L += [f"  when have gun-turret >= {min(100, 4 * len(parts[i]))}", f"  r{i}: paste out/ring_more{i}.fkp @0,0 ghosts", "  game --file lua/arm.lua -100,-100,360,280 firearm-magazine=12", "  at +25m"]
     L = L[:-1] + ["  save guard", "]", "[ when research physical-projectile-damage-5", "  game --file ../spine/lua/first.lua weapon-shooting-speed-5", "]", "on keep repeat 1m when alert no-research do research weapon-shooting-speed-5", "end +1800m", ""]

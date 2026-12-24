@@ -44,7 +44,6 @@ w 0 copper w/q32 w/q33
 w 0 copper w/q33 w/q34
 w 0 copper w/q34 w/q35
 w 0 copper w/q36 w/q37
-w 0 copper w/q37 w/q38
 e +power/p1 medium-electric-pole 207,-17 power=0
 e +power/p3 medium-electric-pole 203,-25 power=0
 e +stands/p195 medium-electric-pole 186,-25
@@ -88,4 +87,3 @@ e w/q34 medium-electric-pole 237,-21
 e w/q35 medium-electric-pole 240,-21
 e w/q36 medium-electric-pole 207,-8
 e w/q37 medium-electric-pole 210,-8
-e w/q38 medium-electric-pole 213,-8

@@ -1,203 +1,247 @@
 # The guard of the second half (written by make_guard.py)
-from arms
-[ # two makers of packs turn to piercing rounds; their hands onto the packs' belt go
-  at +5m
-  decon 44,128,44,128
-  decon 44,120,44,120
-  recipe @42,128 assembling-machine-2 piercing-rounds-magazine
-  recipe @42,120 assembling-machine-2 piercing-rounds-magazine
+from m8b
+[ # rounds of the better kind, five hundred at a time to a maker
   p: paste out/arms_rounds.fkp @0,0 ghosts
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
-  at +50m
-  when have firearm-magazine >= 1000 and have steel-plate >= 400 and have copper-plate >= 1000
-  carry firearm-magazine 500 in @39,127 --name steel-chest
-  carry steel-plate 250 in @39,128 --name steel-chest
-  carry copper-plate 500 in @39,128 --name steel-chest
-  carry firearm-magazine 500 in @39,120 --name steel-chest
-  carry steel-plate 250 in @39,121 --name steel-chest
-  carry copper-plate 500 in @39,121 --name steel-chest
+  when built p and research military-2
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,119 --name steel-chest
+  carry steel-plate 250 in @30,120 --name steel-chest
+  carry copper-plate 500 in @30,121 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500
+  carry firearm-magazine 500 in @30,125 --name steel-chest
+  carry steel-plate 250 in @30,126 --name steel-chest
+  carry copper-plate 500 in @30,127 --name steel-chest
 ]
 [ # four turrets more to a stand, a quarter of the ring at a time, as the gun works bring them
   when have gun-turret >= 60

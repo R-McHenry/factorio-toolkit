@@ -8,80 +8,22 @@ w 0 copper +power/p0 +power/p7
 w 0 copper +power/p1 +power/p5
 w 0 copper +power/p1 +power/p17
 w 0 copper +power/p2 +power/p6
-w 0 copper +power/p3 +power/p8
 w 0 copper +power/p4 +power/p5
 w 0 copper +power/p6 +power/p7
-w 0 copper +power/p8 +power/p9
-w 0 copper +power/p9 +power/p10
-w 0 copper +power/p10 +power/p11
-w 0 copper +power/p11 +power/p12
-w 0 copper +power/p12 +stands/p18
-w 0 copper +power/p13 +stands/p53
-w 0 copper +power/p13 +stands/p63
-w 0 copper +power/p14 +power/p15
-w 0 copper +power/p14 +stands/p134
-w 0 copper +power/p15 +power/p16
-w 0 copper +power/p16 +stands/p105
 w 0 copper +power/p17 +power/p18
 w 0 copper +power/p18 +stands/p42
-w 0 copper +power/p19 +power/p20
-w 0 copper +power/p19 +stands/p211
-w 0 copper +power/p20 +stands/p198
-w 0 copper +power/p21 +power/p22
-w 0 copper +power/p21 +stands/p51
-w 0 copper +power/p22 +stands/p54
-w 0 copper +stands/p15 +stands/p18
-w 0 copper +stands/p16 +stands/p18
 w 0 copper +stands/p36 +stands/p42
 w 0 copper +stands/p42 +stands/p48
-w 0 copper +stands/p46 +stands/p51
-w 0 copper +stands/p51 +stands/p53
-w 0 copper +stands/p54 +stands/p55
-w 0 copper +stands/p99 +stands/p105
-w 0 copper +stands/p105 +stands/p106
-w 0 copper +stands/p186 +stands/p198
-w 0 copper +stands/p211 +stands/p215
 e +power/p0 medium-electric-pole 234,-50 power=0
 e +power/p1 medium-electric-pole 253,-50 power=0
 e +power/p2 medium-electric-pole 217,-50 power=0
-e +power/p3 medium-electric-pole 435,-57 power=0
 e +power/p4 medium-electric-pole 238,-42 power=0
 e +power/p5 medium-electric-pole 245,-47 power=0
 e +power/p6 medium-electric-pole 221,-42 power=0
 e +power/p7 medium-electric-pole 226,-48 power=0
-e +power/p8 medium-electric-pole 426,-57 power=0
-e +power/p9 medium-electric-pole 417,-57 power=0
-e +power/p10 medium-electric-pole 408,-57 power=0
-e +power/p11 medium-electric-pole 401,-62 power=0
-e +power/p12 medium-electric-pole 401,-71 power=0
-e +power/p13 medium-electric-pole 140,-13 power=0
-e +power/p14 medium-electric-pole 149,113 power=0
-e +power/p15 medium-electric-pole 153,105 power=0
-e +power/p16 medium-electric-pole 149,97 power=0
 e +power/p17 medium-electric-pole 255,-42 power=0
 e +power/p18 medium-electric-pole 263,-41 power=0
-e +power/p19 medium-electric-pole 156,164 power=0
-e +power/p20 medium-electric-pole 164,160 power=0
-e +power/p21 medium-electric-pole 160,-19 power=0
-e +power/p22 medium-electric-pole 165,-25 power=0
-e +stands/p15 big-electric-pole 412,-98
-e +stands/p16 big-electric-pole 379,-77
-e +stands/p18 big-electric-pole 394,-73
 e +stands/p36 medium-electric-pole 274,-45
 e +stands/p42 medium-electric-pole 271,-37
-e +stands/p46 medium-electric-pole 156,-31
 e +stands/p48 medium-electric-pole 271,-28
-e +stands/p51 medium-electric-pole 152,-23
-e +stands/p53 medium-electric-pole 145,-18
-e +stands/p54 medium-electric-pole 169,-17
-e +stands/p55 medium-electric-pole 177,-17
-e +stands/p63 medium-electric-pole 140,-4
-e +stands/p99 medium-electric-pole 148,81
-e +stands/p105 medium-electric-pole 152,89
-e +stands/p106 medium-electric-pole 161,89
-e +stands/p134 medium-electric-pole 141,117
-e +stands/p186 medium-electric-pole 173,155
-e +stands/p198 medium-electric-pole 172,163
-e +stands/p211 medium-electric-pole 152,172
-e +stands/p215 medium-electric-pole 148,174
 e silos/port roboport 230,-45

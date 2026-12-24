@@ -13,7 +13,7 @@ SHOP = {
     "nuclear-reactor": ("copper-plate=500 steel-plate=500 advanced-circuit=500 concrete=500", 1, 1), "heat-exchanger": ("copper-plate=100 steel-plate=10 pipe=10", 5, 1), "steam-turbine": ("copper-plate=50 iron-gear-wheel=50 pipe=20", 8, 1),
     "heat-pipe": ("copper-plate=20 steel-plate=10", 300, 5), "bulk-inserter": ("iron-gear-wheel=15 electronic-circuit=15 advanced-circuit=1 fast-inserter=1", 10, 2), "electric-furnace": ("steel-plate=10 advanced-circuit=5 stone-brick=10", 12, 2),
     "speed-module": ("electronic-circuit=5 advanced-circuit=5", 20, 4), "storage-tank": ("iron-plate=20 steel-plate=5", 5, 2), "solar-panel": ("copper-plate=5 steel-plate=5 electronic-circuit=15", 20, 4), "boiler": ("pipe=4 stone-furnace=1", 6, 2),
-    "heating-tower": ("boiler=2 heat-pipe=5", 3, 1), "cargo-landing-pad": ("steel-plate=25 processing-unit=10 concrete=200", 1, 1), "concrete": ("stone-brick=5 iron-ore=1", 1200, 40), "burner-inserter": ("iron-plate=1 iron-gear-wheel=1", 5, 5),
+    "heating-tower": ("boiler=2 heat-pipe=5", 3, 1), "cargo-landing-pad": ("steel-plate=25 processing-unit=10 concrete=200", 1, 1), "burner-inserter": ("iron-plate=1 iron-gear-wheel=1", 5, 5),
     "iron-stick": ("iron-plate=1", 400, 50), "fast-transport-belt": ("iron-gear-wheel=5 transport-belt=1", 300, 20), "fast-underground-belt": ("iron-gear-wheel=40 underground-belt=2", 10, 2), "fast-splitter": ("iron-gear-wheel=10 electronic-circuit=10 splitter=1", 5, 2),
     "gun-turret": ("iron-gear-wheel=10 copper-plate=10 iron-plate=20", 100, 6), "requester-chest": ("steel-chest=1 electronic-circuit=3 advanced-circuit=1", 20, 5), "storage-chest": ("steel-chest=1 electronic-circuit=3 advanced-circuit=1", 10, 5), "repair-pack": ("iron-gear-wheel=1 electronic-circuit=2", 200, 10),
     "centrifuge": ("steel-plate=50 iron-gear-wheel=100 advanced-circuit=100 concrete=100", 2, 1), "oil-refinery": ("steel-plate=15 iron-gear-wheel=10 electronic-circuit=10 pipe=10 stone-brick=10", 6, 1), "offshore-pump": ("iron-gear-wheel=2 pipe=3", 2, 2), "barrel": ("steel-plate=1", 12, 10),
@@ -27,3 +27,5 @@ for i, (item, (goods, most, k)) in enumerate(SHOP.items()):
 ent("shop", E); open(os.path.join(HERE, "shop.fk"), "w").write('# the parts shop (make_shop.py)\nbox (20, -270) (470, 230)\nw = Literal<file="ents/shop.ent"> @(0, 0)\n')
 if __name__ == "__main__":
     print(len(SHOP), "makers"); district("shop", box=(200, -46, 262, 6), stands=Stands("h17.json"), research="all", parts={"shop": []})
+# concrete stays at the silo works, where the water is: robots fill its chest too, and its hand keeps 1,500 in stock
+open(os.path.join(OUT, "concrete_auto.fkp"), "w").write(f"fkp 3 concrete_auto\ne c requester-chest 59,37 {ask('stone-brick=5 iron-ore=1', 40)}\ne o inserter 62,39 N {LIM('concrete', 1500)}\n")

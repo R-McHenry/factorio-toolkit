@@ -15,6 +15,11 @@ from m10
   decon 338,-121,338,-121      # the yard's own unbarrelling asks no more: the next heavy oil is the plastic works'
   when have barrel >= 10
   carry barrel 10 in @278,117 --name steel-chest
+  decon 59,37,59,37
+  decon 62,39,62,39
+  recipe @62,37 assembling-machine-2 concrete
+  at +1m
+  paste out/concrete_auto.fkp @0,0 ghosts
   save shop
 ]
 [ # eighteen foundries more from Vulcanus
@@ -100,6 +105,7 @@ from m10
   u: paste out/m11d.fkp @0,0 ghosts
   when built t and built u
   v: paste out/m11d_ore.fkp @0,0 ghosts force
+  paste out/loops.fkp @0,0 ghosts      # and the new ground's poles into a mesh
   save m11
 ]
 on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack mining-productivity-2

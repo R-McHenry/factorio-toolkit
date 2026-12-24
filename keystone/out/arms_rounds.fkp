@@ -1,8 +1,24 @@
 fkp 3 arms_rounds
-e oa inserter 42,130 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
-e ca passive-provider-chest 42,131
-e ob inserter 42,118 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
-e cb passive-provider-chest 42,117
-e p medium-electric-pole 43,118
-e q medium-electric-pole 40,122
+e m0 assembling-machine-2 33,120 recipe=piercing-rounds-magazine
+e o0 inserter 35,120 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e c0 passive-provider-chest 36,120
+e h00 inserter 31,119 W
+e s00 steel-chest 30,119
+e h01 inserter 31,120 W
+e s01 steel-chest 30,120
+e h02 inserter 31,121 W
+e s02 steel-chest 30,121
+e m1 assembling-machine-2 33,126 recipe=piercing-rounds-magazine
+e o1 inserter 35,126 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e c1 passive-provider-chest 36,126
+e h10 inserter 31,125 W
+e s10 steel-chest 30,125
+e h11 inserter 31,126 W
+e s11 steel-chest 30,126
+e h12 inserter 31,127 W
+e s12 steel-chest 30,127
+e p medium-electric-pole 32,123
+e q medium-electric-pole 35,123
+e old medium-electric-pole 40,122
 w 0 copper p q
+w 0 copper q old
