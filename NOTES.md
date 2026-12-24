@@ -5829,3 +5829,6 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
 - **`measure(trains=...)`:** `examples/rails/ore.fk` at 8 ore a second gets 8.000 with one train; at 15 asked one train gives 11.7. Two trains between two
   stops of one place each carry nothing: neither can leave first. `put` says so.
 - **`fk draw`** (V10) is a plan and not a picture: SVG, stdlib only, no game. `fk picture` stays the game's own graphics.
+- **A road may run at 22.5 degrees** (`route.PAIR`): two tracks 4.47 tiles apart there, the one spacing the grid allows. Of 24 crowded fields
+  the router now solves 22, before 21, and each of those 21 costs 0.8 to 9.4% less; it takes about 1.7 times as long, 3 s at the most.
+  A search that found its own double-track parts (185 of them, `workbench/modroute`) had shown what there was to gain.

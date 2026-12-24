@@ -389,7 +389,7 @@ b = Straight<n=15> @a.e by w
         d = elaborate(os.path.join(HERE, "examples", "rails", "network.fk"))
         t = lay_tracks(d, d.layout)
         self.assertEqual((d.findings, t.findings), ((), ()))
-        self.assertEqual(len(t.layout.entities), 259)
+        self.assertEqual(len(t.layout.entities), 255)
         self.assertEqual(pairs(t, "t"), (6, 6, 6, 6))
         self.assertTrue(verdict(d, t.layout).verdict.complete)
         W = Ways(t.layout, CAT)
@@ -662,6 +662,13 @@ class TheRouter(unittest.TestCase):
             t = lambda js: tuple(T.turned(T.Joint(*j), k) for j in js)                          # noqa: E731
             got = route(t(a), t(b), frozenset(T.turned_cells(wall, k)))
             self.assertEqual([[T.turned(p, -k) for p in ps] for ps in got.pieces], [list(ps) for ps in want.pieces])
+
+    def test_RL9_a_road_may_run_at_a_shallow_angle(self):
+        """Two tracks side by side at 22.5 degrees too: a road a little to one side goes there straight."""
+        r = route(((1, 0, 0), (-3, 0, 0)), ((31, -100, 0), (27, -100, 0)), frozenset())
+        self.assertTrue(all(sum(p.name == "half-diagonal-rail" for p in ps) > 5 for ps in r.pieces))
+        self.assertLess(max(sum(p.length for p in ps) for ps in r.pieces), 108)               # 104 as the crow flies
+        self.assertFalse(any(T.overlap(p, q) for p in r.pieces[0] for q in r.pieces[1]))
 
     def test_RL10_a_closed_port_is_told(self):
         box = {(x, y) for x in range(-12, 14) for y in range(-14, 12) if max(abs(x), abs(y)) > 9}

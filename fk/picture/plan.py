@@ -138,8 +138,8 @@ class _Plan:
         elif name in SIGNALS:
             self.top.append(f'<circle cx="{_n(cx)}" cy="{_n(cy)}" r=".55" fill="{SIGNALS[name]}" stroke="#fff" stroke-width=".12">{tip}</circle>')
         elif kind == "train-stop":
-            rx, ry = side_step("nesw"[(d // 4 + 1) % 4])          # its name on the side away from the track
-            tx, ty = (cx + rx * 1.4, cy + .7) if rx else (cx, y1 + 1.7 if ry > 0 else y0 - .5)
+            rx, ry = side_step("nesw"[(d // 4 + 1) % 4])          # its name on the side away from the track, clear of a module's
+            tx, ty = (cx + rx * 1.4, cy + .7) if rx else (cx, y1 + 1.7 if ry > 0 else y0 - 2.1)
             anchor = "start" if rx > 0 else "end" if rx < 0 else "middle"
             self.top.append(f"<g>{tip}{_rect(x0 + .2, y0 + .2, x1 - .2, y1 - .2, .3, fill='#b83232')}/>"
                             f'<text x="{_n(tx)}" y="{_n(ty)}" font-size="1.9" font-weight="600" text-anchor="{anchor}" fill="{INK}" '

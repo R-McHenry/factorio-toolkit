@@ -113,7 +113,7 @@ class LiveTrains(unittest.TestCase):
             for words, why in ((("put", "at=North", "to=North:5s,South:noon"), "noon is no WHEN"), (("put", "at=North", "to=North"), "is not STOP:WHEN"),
                                (("put", "at=North", "to=North:5s", "cars=CC"), "cars=CC"), (("put", "at=X", "to=North:5s"), "no stop is named X"),
                                (("put", "at=North", "to=North:5s", "fuel=stone:3"), "no ITEM:COUNT that burns"),
-                               (("put", "at=North", "to=North:5s", "cars=LCCCCCCCCL"), "does not fit"), (("go", "train=9"), "no train 9"), (("x",), "no command x")):
+                               (("put", "at=East", "to=North:5s", "cars=LCCCCCCCCL"), "does not fit"), (("go", "train=9"), "no train 9"), (("x",), "no command x")):
                 got = call(*words)
                 self.assertFalse(got["ok"])
                 self.assertIn(why, got["why"])

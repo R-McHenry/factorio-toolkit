@@ -11,8 +11,8 @@ from typing import NamedTuple
 from .track import Joint, cells, ends_of, hits, on_grid, overlap, run, signal, turn, turned, turned_cells
 
 BEND = 3.0        # what a sixteenth of a turn costs beyond its length, in tiles
-#: where the left track of a pair stands from the right one, by heading (north, north-east); the rest by turning
-PAIR = {0: ((-4, 0),), 2: ((-4, -2), (-2, -4), (-4, -4))}
+#: where the left track of a pair stands from the right one, by heading (north to the last before east); the rest by turning
+PAIR = {0: ((-4, 0),), 1: ((-4, -2),), 2: ((-4, -2), (-2, -4), (-4, -4)), 3: ((-2, -4),)}
 
 
 class Route(NamedTuple):
@@ -65,7 +65,7 @@ def _moves(h, o, pair):
     for s in ("RL", "LR"):
         if not any(overlap(p, q) for p in run(starts[0], s)[0] for q in run(starts[1], s)[0]):
             out.append(_move(starts, (s, s), o))
-    for s, dh in (("RR", 2), ("LL", -2)):
+    for s, dh in (("R", 1), ("L", -1), ("RR", 2), ("LL", -2)):
         for o2, want in enumerate(_offsets((h + dh) % 16)):
             best = None
             for n in sorted(itertools.product(range(3), repeat=4), key=sum):
