@@ -1,6 +1,7 @@
 # M5a, the fuel works (written by make_m5a.py): uranium, and cells for the kit's reactor, whose own hundred are gone by hour 12. Its first ore opens nuclear power.
 from m8b
 paste out/m5a_taps.fkp @0,0 ghosts
+game --file ../spine/lua/first.lua uranium-mining      # to the front of the queue: at hour 9 thirty of the kit's hundred cells are left
 paste out/m5a_frame.fkp @0,0 ghosts
 w: paste out/m5a_way.fkp @0,0 ghosts
 [ when built w
@@ -12,9 +13,10 @@ w: paste out/m5a_way.fkp @0,0 ghosts
   game --file lua/arm.lua 447,99,455,105 firearm-magazine=15
   g3: paste out/guns12.fkp @396,71 ghosts force
   game --file lua/arm.lua 395,70,403,76 firearm-magazine=15
-  when built g0 and built g1 and built g2
+  when research uranium-mining and built g0 and built g1 and built g2
   dr: paste out/m5a_drills.fkp @0,0 ghosts force
   when built dr and research uranium-processing
+  game --file ../spine/lua/first.lua nuclear-power
   u: paste out/m5a_works.fkp @0,0 ghosts force
   when built u
   save m5b

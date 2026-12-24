@@ -9,12 +9,10 @@ R |= {"accumulator": {"iron-plate": 2, "battery": 5}, "lightning-rod": {"steel-p
 fkp = lambda name, ents, wires=(): open(os.path.join(OUT, name + ".fkp"), "w").write(f"fkp 3 {name}\n" + "".join(f"e {l}\n" for l in ents) + "".join(f"w 0 copper {w}\n" for w in wires))
 open(os.path.join(OUT, "cargo_fulgora.lua"), "w").write(open(os.path.join(HERE, S, "out", "cargo_fulgora.lua")).read().replace(', ["repair-pack"] = 20', ""))
 fkp("fulgora_mark", ["r radar 300,200"])
-more = lambda item, n: ["  # " + item] + job("b", item, n, n)
-one = ["[ # the yard, bench b: gears first, then what is made of them; and rods"] + more("iron-gear-wheel", 1400)[1:] + more("fast-transport-belt", 260)[1:] + more("iron-gear-wheel", 500)[1:] + more("steam-engine", 8)[1:] + more("fast-splitter", 1)[1:] + ["  recipe @286,190 assembling-machine-2 iron-gear-wheel"] + more("iron-gear-wheel", 830)[2:]
+one = ["[ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)"] + job("b", "fast-transport-belt", 250, 250) + job("b", "steam-engine", 8, 8) + job("b", "fast-splitter", 1, 1)
 two = ["[ # bench c"] + job("c", "copper-cable", 240, 0) + job("c", "lightning-rod", 18, 18) + job("c", "boiler", 4, 4) + job("c", "substation", 3, 4) + job("c", "requester-chest", 6, 22) + job("c", "storage-chest", 4, 10)
-# batteries off M4's belt beside its robot works, and the accumulators of a machine of its own; the bulk hands' four goods in the silo maker's chests
-fkp("fulgora_tap", ["h fast-inserter 207,191 S", "c passive-provider-chest 207,190"])
-three = ["[ # the silo's maker: accumulators", "  bt: paste out/fulgora_tap.fkp @0,0 ghosts"] + job("a", "accumulator", 120, 120)
+# accumulators in the silo's maker, batteries off M4's robot works; the bulk hands' four goods in the silo maker's chests
+three = ["[ # the silo's maker: accumulators"] + job("a", "accumulator", 120, 120)
 t = open(os.path.join(HERE, S, "spine.plan")).read().split("\n")
 i0 = next(i for i, l in enumerate(t) if l.strip() == "# fulgora {"); i1 = next(i for i, l in enumerate(t) if "twin: paste out/swallow.fkp" in l and i > i0); L = t[i0:i1]
 def without(L, first, last):

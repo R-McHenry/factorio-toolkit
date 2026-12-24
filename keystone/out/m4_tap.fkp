@@ -5,3 +5,7 @@ e h1 inserter 277,170 S connect_to_logistic_network=true logistic_condition='{"c
 e c1 passive-provider-chest 277,169
 e h2 inserter 144,-48 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"electronic-circuit","type":"item"}}'
 e c2 passive-provider-chest 144,-49
+e h3 inserter 126,-43 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e c3 passive-provider-chest 127,-43
+e h4 inserter 208,192 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":620,"first_signal":{"name":"battery","type":"item"}}'
+e c4 passive-provider-chest 209,192

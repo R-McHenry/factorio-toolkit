@@ -26,10 +26,6 @@ from m6s
   when have advanced-circuit >= 6
   carry advanced-circuit 6 in @289,191 --name steel-chest
   when made storage-chest >= 6
-  recipe @286,190 assembling-machine-2 iron-gear-wheel
-  when have iron-plate >= 700
-  carry iron-plate 700 in @289,189 --name steel-chest
-  when have iron-gear-wheel >= 350
   recipe @286,190 assembling-machine-2 steam-turbine
   when have copper-plate >= 200
   carry copper-plate 200 in @289,189 --name steel-chest
