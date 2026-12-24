@@ -8,7 +8,7 @@ fkp = m7.fkp
 put = lambda name, text: open(os.path.join(OUT, name), "w").write(text)
 # what comes home: lists of our own in the freighter's hub, written with Spine's cargo script
 src = open(os.path.join(HERE, "..", "spine", "out", "cargo_nauvis.lua")).read(); i, j = src.index("local TRIPS = {"), src.index("local FROM = ")
-src = src[:i] + 'local TRIPS = {["foundries"] = {["foundry"] = 5, ["calcite"] = 1000}, ["plants"] = {["electromagnetic-plant"] = 26}, ["more"] = {["foundry"] = 9, ["calcite"] = 1000}, ["calcite"] = {["calcite"] = 1000}}\n' + src[j:].replace('["foundry"] = "vulcanus"', '["calcite"] = "vulcanus", ["foundry"] = "vulcanus"', 1)
+src = src[:i] + 'local TRIPS = {["foundries"] = {["foundry"] = 5, ["calcite"] = 1000}, ["plants"] = {["electromagnetic-plant"] = 26}, ["more"] = {["foundry"] = 18, ["calcite"] = 1000}, ["calcite"] = {["calcite"] = 1000}}\n' + src[j:].replace('["foundry"] = "vulcanus"', '["calcite"] = "vulcanus", ["foundry"] = "vulcanus"', 1)
 assert '["calcite"] = "vulcanus"' in src; put("cargo_yard.lua", least(src))
 fkp("calcite_tap", [f"h inserter 7,-76 W {m7.LIM('calcite', 1500)}", "c passive-provider-chest 8,-76"])
 fkp("heavybarrel", ["m assembling-machine-2 279,114 recipe=heavy-oil-barrel", "h inserter 278,116 S", "c steel-chest 278,117", "o inserter 280,116 N", "oc passive-provider-chest 280,117"])

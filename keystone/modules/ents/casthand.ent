@@ -1,0 +1,3 @@
+# what a caster gives, more than a long hand lifts: a bulk hand and the first tile of the belt
+h: bulk-inserter 1,0 E
+b: transport-belt 0,0 S

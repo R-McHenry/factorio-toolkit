@@ -1,0 +1,236 @@
+# written by a make script
+port: roboport 224,-16
+m0: assembling-machine-2 207,-35 recipe=space-platform-starter-pack
+a0: fast-inserter 206,-33 S
+o0: inserter 208,-33 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
+r0: requester-chest 206,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"space-platform-foundation","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"processing-unit","quality":"normal"}],"index":1}]}'
+p0: passive-provider-chest 208,-32
+q0: medium-electric-pole 207,-33
+m1: assembling-machine-2 210,-35 recipe=cargo-bay
+a1: fast-inserter 209,-33 S
+o1: inserter 211,-33 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"cargo-bay","type":"item"}}'
+r1: requester-chest 209,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"low-density-structure","quality":"normal"}],"index":1}]}'
+p1: passive-provider-chest 211,-32
+q1: medium-electric-pole 210,-33
+m2: assembling-machine-2 213,-35 recipe=asteroid-collector
+a2: fast-inserter 212,-33 S
+o2: inserter 214,-33 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"asteroid-collector","type":"item"}}'
+r2: requester-chest 212,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":8,"index":2,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"low-density-structure","quality":"normal"}],"index":1}]}'
+p2: passive-provider-chest 214,-32
+q2: medium-electric-pole 213,-33
+m3: assembling-machine-2 216,-35 recipe=crusher
+a3: fast-inserter 215,-33 S
+o3: inserter 217,-33 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"crusher","type":"item"}}'
+r3: requester-chest 215,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"low-density-structure","quality":"normal"}],"index":1}]}'
+p3: passive-provider-chest 217,-32
+q3: medium-electric-pole 216,-33
+m4: assembling-machine-2 219,-35 recipe=thruster
+a4: fast-inserter 218,-33 S
+o4: inserter 220,-33 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"thruster","type":"item"}}'
+r4: requester-chest 218,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":5,"index":3,"name":"electric-engine-unit","quality":"normal"}],"index":1}]}'
+p4: passive-provider-chest 220,-32
+q4: medium-electric-pole 219,-33
+m5: assembling-machine-2 222,-35 recipe=assembling-machine-3
+a5: fast-inserter 221,-33 S
+o5: inserter 223,-33 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"assembling-machine-3","type":"item"}}'
+r5: requester-chest 221,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":2,"index":1,"name":"assembling-machine-2","quality":"normal"},{"comparator":"=","count":4,"index":2,"name":"speed-module","quality":"normal"}],"index":1}]}'
+p5: passive-provider-chest 223,-32
+q5: medium-electric-pole 222,-33
+m6: assembling-machine-2 225,-35 recipe=constant-combinator
+a6: fast-inserter 224,-33 S
+o6: inserter 226,-33 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"constant-combinator","type":"item"}}'
+r6: requester-chest 224,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":4,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+p6: passive-provider-chest 226,-32
+q6: medium-electric-pole 225,-33
+m7: assembling-machine-2 228,-35 recipe=decider-combinator
+a7: fast-inserter 227,-33 S
+o7: inserter 229,-33 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"decider-combinator","type":"item"}}'
+r7: requester-chest 227,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"copper-cable","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+p7: passive-provider-chest 229,-32
+q7: medium-electric-pole 228,-33
+m8: assembling-machine-2 231,-35 recipe=engine-unit
+a8: fast-inserter 230,-33 S
+o8: inserter 232,-33 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"engine-unit","type":"item"}}'
+r8: requester-chest 230,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":5,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"pipe","quality":"normal"}],"index":1}]}'
+p8: passive-provider-chest 232,-32
+q8: medium-electric-pole 231,-33
+m9: assembling-machine-2 234,-35 recipe=pump
+a9: fast-inserter 233,-33 S
+o9: inserter 235,-33 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"pump","type":"item"}}'
+r9: requester-chest 233,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":2,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":2,"index":2,"name":"engine-unit","quality":"normal"},{"comparator":"=","count":2,"index":3,"name":"pipe","quality":"normal"}],"index":1}]}'
+p9: passive-provider-chest 235,-32
+q9: medium-electric-pole 234,-33
+m10: assembling-machine-2 237,-35 recipe=rocket-launcher
+a10: fast-inserter 236,-33 S
+o10: inserter 238,-33 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"rocket-launcher","type":"item"}}'
+r10: requester-chest 236,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+p10: passive-provider-chest 238,-32
+q10: medium-electric-pole 237,-33
+m11: assembling-machine-2 240,-35 recipe=rocket-turret
+a11: fast-inserter 239,-33 S
+o11: inserter 241,-33 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"rocket-turret","type":"item"}}'
+r11: requester-chest 239,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"carbon-fiber","quality":"normal"},{"comparator":"=","count":4,"index":5,"name":"rocket-launcher","quality":"normal"}],"index":1}]}'
+p11: passive-provider-chest 241,-32
+q11: medium-electric-pole 240,-33
+m12: assembling-machine-2 207,-29 recipe=nuclear-reactor
+a12: fast-inserter 206,-27 S
+o12: inserter 208,-27 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"nuclear-reactor","type":"item"}}'
+r12: requester-chest 206,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":500,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":500,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":500,"index":3,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":500,"index":4,"name":"concrete","quality":"normal"}],"index":1}]}'
+p12: passive-provider-chest 208,-26
+q12: medium-electric-pole 207,-27
+m13: assembling-machine-2 210,-29 recipe=heat-exchanger
+a13: fast-inserter 209,-27 S
+o13: inserter 211,-27 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"heat-exchanger","type":"item"}}'
+r13: requester-chest 209,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"pipe","quality":"normal"}],"index":1}]}'
+p13: passive-provider-chest 211,-26
+q13: medium-electric-pole 210,-27
+m14: assembling-machine-2 213,-29 recipe=steam-turbine
+a14: fast-inserter 212,-27 S
+o14: inserter 214,-27 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"steam-turbine","type":"item"}}'
+r14: requester-chest 212,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"pipe","quality":"normal"}],"index":1}]}'
+p14: passive-provider-chest 214,-26
+q14: medium-electric-pole 213,-27
+m15: assembling-machine-2 216,-29 recipe=heat-pipe
+a15: fast-inserter 215,-27 S
+o15: inserter 217,-27 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"heat-pipe","type":"item"}}'
+r15: requester-chest 215,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"steel-plate","quality":"normal"}],"index":1}]}'
+p15: passive-provider-chest 217,-26
+q15: medium-electric-pole 216,-27
+m16: assembling-machine-2 219,-29 recipe=bulk-inserter
+a16: fast-inserter 218,-27 S
+o16: inserter 220,-27 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"bulk-inserter","type":"item"}}'
+r16: requester-chest 218,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":30,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":2,"index":3,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":2,"index":4,"name":"fast-inserter","quality":"normal"}],"index":1}]}'
+p16: passive-provider-chest 220,-26
+q16: medium-electric-pole 219,-27
+m17: assembling-machine-2 222,-29 recipe=electric-furnace
+a17: fast-inserter 221,-27 S
+o17: inserter 223,-27 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"electric-furnace","type":"item"}}'
+r17: requester-chest 221,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"stone-brick","quality":"normal"}],"index":1}]}'
+p17: passive-provider-chest 223,-26
+q17: medium-electric-pole 222,-27
+m18: assembling-machine-2 225,-29 recipe=speed-module
+a18: fast-inserter 224,-27 S
+o18: inserter 226,-27 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"speed-module","type":"item"}}'
+r18: requester-chest 224,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
+p18: passive-provider-chest 226,-26
+q18: medium-electric-pole 225,-27
+m19: assembling-machine-2 228,-29 recipe=storage-tank
+a19: fast-inserter 227,-27 S
+o19: inserter 229,-27 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"storage-tank","type":"item"}}'
+r19: requester-chest 227,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"steel-plate","quality":"normal"}],"index":1}]}'
+p19: passive-provider-chest 229,-26
+q19: medium-electric-pole 228,-27
+m20: assembling-machine-2 231,-29 recipe=solar-panel
+a20: fast-inserter 230,-27 S
+o20: inserter 232,-27 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"solar-panel","type":"item"}}'
+r20: requester-chest 230,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+p20: passive-provider-chest 232,-26
+q20: medium-electric-pole 231,-27
+m21: assembling-machine-2 234,-29 recipe=boiler
+a21: fast-inserter 233,-27 S
+o21: inserter 235,-27 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"boiler","type":"item"}}'
+r21: requester-chest 233,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"pipe","quality":"normal"},{"comparator":"=","count":2,"index":2,"name":"stone-furnace","quality":"normal"}],"index":1}]}'
+p21: passive-provider-chest 235,-26
+q21: medium-electric-pole 234,-27
+m22: assembling-machine-2 237,-29 recipe=heating-tower
+a22: fast-inserter 236,-27 S
+o22: inserter 238,-27 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"heating-tower","type":"item"}}'
+r22: requester-chest 236,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":2,"index":1,"name":"boiler","quality":"normal"},{"comparator":"=","count":5,"index":2,"name":"heat-pipe","quality":"normal"}],"index":1}]}'
+p22: passive-provider-chest 238,-26
+q22: medium-electric-pole 237,-27
+m23: assembling-machine-2 240,-29 recipe=cargo-landing-pad
+a23: fast-inserter 239,-27 S
+o23: inserter 241,-27 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"cargo-landing-pad","type":"item"}}'
+r23: requester-chest 239,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":25,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":200,"index":3,"name":"concrete","quality":"normal"}],"index":1}]}'
+p23: passive-provider-chest 241,-26
+q23: medium-electric-pole 240,-27
+m24: assembling-machine-2 207,-23 recipe=concrete
+a24: fast-inserter 206,-21 S
+o24: inserter 208,-21 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1200,"first_signal":{"name":"concrete","type":"item"}}'
+r24: requester-chest 206,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"stone-brick","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"iron-ore","quality":"normal"}],"index":1}]}'
+p24: passive-provider-chest 208,-20
+q24: medium-electric-pole 207,-21
+m25: assembling-machine-2 210,-23 recipe=burner-inserter
+a25: fast-inserter 209,-21 S
+o25: inserter 211,-21 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"burner-inserter","type":"item"}}'
+r25: requester-chest 209,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":5,"index":2,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}'
+p25: passive-provider-chest 211,-20
+q25: medium-electric-pole 210,-21
+m26: assembling-machine-2 213,-23 recipe=iron-stick
+a26: fast-inserter 212,-21 S
+o26: inserter 214,-21 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-stick","type":"item"}}'
+r26: requester-chest 212,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+p26: passive-provider-chest 214,-20
+q26: medium-electric-pole 213,-21
+m27: assembling-machine-2 216,-23 recipe=fast-transport-belt
+a27: fast-inserter 215,-21 S
+o27: inserter 217,-21 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"fast-transport-belt","type":"item"}}'
+r27: requester-chest 215,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"transport-belt","quality":"normal"}],"index":1}]}'
+p27: passive-provider-chest 217,-20
+q27: medium-electric-pole 216,-21
+m28: assembling-machine-2 219,-23 recipe=fast-underground-belt
+a28: fast-inserter 218,-21 S
+o28: inserter 220,-21 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"fast-underground-belt","type":"item"}}'
+r28: requester-chest 218,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":80,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":4,"index":2,"name":"underground-belt","quality":"normal"}],"index":1}]}'
+p28: passive-provider-chest 220,-20
+q28: medium-electric-pole 219,-21
+m29: assembling-machine-2 222,-23 recipe=fast-splitter
+a29: fast-inserter 221,-21 S
+o29: inserter 223,-21 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"fast-splitter","type":"item"}}'
+r29: requester-chest 221,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":2,"index":3,"name":"splitter","quality":"normal"}],"index":1}]}'
+p29: passive-provider-chest 223,-20
+q29: medium-electric-pole 222,-21
+m30: assembling-machine-2 225,-23 recipe=gun-turret
+a30: fast-inserter 224,-21 S
+o30: inserter 226,-21 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"gun-turret","type":"item"}}'
+r30: requester-chest 224,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":120,"index":3,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+p30: passive-provider-chest 226,-20
+q30: medium-electric-pole 225,-21
+m31: assembling-machine-2 228,-23 recipe=requester-chest
+a31: fast-inserter 227,-21 S
+o31: inserter 229,-21 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"requester-chest","type":"item"}}'
+r31: requester-chest 227,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"steel-chest","quality":"normal"},{"comparator":"=","count":15,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":5,"index":3,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
+p31: passive-provider-chest 229,-20
+q31: medium-electric-pole 228,-21
+m32: assembling-machine-2 231,-23 recipe=storage-chest
+a32: fast-inserter 230,-21 S
+o32: inserter 232,-21 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"storage-chest","type":"item"}}'
+r32: requester-chest 230,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"steel-chest","quality":"normal"},{"comparator":"=","count":15,"index":2,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":5,"index":3,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
+p32: passive-provider-chest 232,-20
+q32: medium-electric-pole 231,-21
+m33: assembling-machine-2 234,-23 recipe=repair-pack
+a33: fast-inserter 233,-21 S
+o33: inserter 235,-21 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"repair-pack","type":"item"}}'
+r33: requester-chest 233,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+p33: passive-provider-chest 235,-20
+q33: medium-electric-pole 234,-21
+m34: assembling-machine-2 237,-23 recipe=centrifuge
+a34: fast-inserter 236,-21 S
+o34: inserter 238,-21 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"centrifuge","type":"item"}}'
+r34: requester-chest 236,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"concrete","quality":"normal"}],"index":1}]}'
+p34: passive-provider-chest 238,-20
+q34: medium-electric-pole 237,-21
+m35: assembling-machine-2 240,-23 recipe=oil-refinery
+a35: fast-inserter 239,-21 S
+o35: inserter 241,-21 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"oil-refinery","type":"item"}}'
+r35: requester-chest 239,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":15,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":10,"index":3,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":10,"index":4,"name":"pipe","quality":"normal"},{"comparator":"=","count":10,"index":5,"name":"stone-brick","quality":"normal"}],"index":1}]}'
+p35: passive-provider-chest 241,-20
+q35: medium-electric-pole 240,-21
+m36: assembling-machine-2 207,-10 recipe=offshore-pump
+a36: fast-inserter 206,-8 S
+o36: inserter 208,-8 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"offshore-pump","type":"item"}}'
+r36: requester-chest 206,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":4,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":6,"index":2,"name":"pipe","quality":"normal"}],"index":1}]}'
+p36: passive-provider-chest 208,-7
+q36: medium-electric-pole 207,-8
+m37: assembling-machine-2 210,-10 recipe=barrel
+a37: fast-inserter 209,-8 S
+o37: inserter 211,-8 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"barrel","type":"item"}}'
+r37: requester-chest 209,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'
+p37: passive-provider-chest 211,-7
+q37: medium-electric-pole 210,-8
+m38: assembling-machine-2 213,-10 recipe=roboport
+a38: fast-inserter 212,-8 S
+o38: inserter 214,-8 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"roboport","type":"item"}}'
+r38: requester-chest 212,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":45,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":45,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":45,"index":3,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
+p38: passive-provider-chest 214,-7
+q38: medium-electric-pole 213,-8

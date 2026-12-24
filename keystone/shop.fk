@@ -1,0 +1,3 @@
+# the parts shop (make_shop.py)
+box (20, -270) (470, 230)
+w = Literal<file="ents/shop.ent"> @(0, 0)

@@ -6,6 +6,10 @@ inst cc module origin 171,-88 rot 0 box -2,-2,2,2
 inst cc/m literal origin 171,-88 rot 0
 inst cm module origin 171,-78 rot 0 box -2,-2,2,2
 inst cm/m literal origin 171,-78 rot 0
+inst hc module origin 167,-88 rot 0 box 0,0,1,0
+inst hc/l literal origin 167,-88 rot 0
+inst hi module origin 177,-88 rot 0 box 0,0,1,0
+inst hi/l literal origin 177,-88 rot 0
 inst ic module origin 181,-88 rot 0 box -2,-2,2,2
 inst ic/m literal origin 181,-88 rot 0
 inst im module origin 181,-78 rot 0 box -2,-2,2,2

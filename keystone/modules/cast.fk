@@ -33,3 +33,8 @@ module LowDensity box (0, 0) (37, 31) {
   net mi: i1.out1, i1.out2 -> l1.in1, l2.in1
   net o: l1.take, l2.take -> out
 }
+# CastHand: set against a foundry's west side, it lifts four plates and more a second where the router's long hand lifts two; the belt leaves south.
+module CastHand<item, per_s> box (0, 0) (1, 0) {
+  l = Literal<file="ents/casthand.ent"> @(0, 0)
+  port out: out $item @(0, 0, s) rate=($per_s)/s
+}

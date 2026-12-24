@@ -1,5 +1,5 @@
 # M11b: purple science on the field north of the smelters: iron and copper cast from the two standing ore belts, RedGreens on M11a's plastic, Purple west of it, stone from eight drills on the home quarry. Calcite by robot.
-import Foundry from "modules/cast.fk"
+import Foundry, CastHand from "modules/cast.fk"
 import RedGreens from "modules/redgreens.fk"
 import Purple from "modules/purple.fk"
 import Drill from "machines.fk"
@@ -9,6 +9,8 @@ im = Foundry<recipe=iron-ore-melting> @(181, -78)
 ic = Foundry<recipe=casting-iron> @(181, -88)
 cm = Foundry<recipe=copper-ore-melting> @(171, -78)
 cc = Foundry<recipe=casting-copper> @(171, -88)
+hi = CastHand<item=iron-plate, per_s=2.1> @(177, -88)
+hc = CastHand<item=copper-plate, per_s=3.6> @(167, -88)
 cal = FromStock<item=calcite, per_s=0.3> @(172, -70)
 rg = RedGreens @(160, -78, rot 2)
 pu = Purple @(104, -64, rot 2)
@@ -31,8 +33,8 @@ net b: cuo -> cm.feed
 net c: cal.out -> im.feed, cm.feed, pu.calcite
 net d: im.out1, im.out2 -> ic.in1, ic.in2
 net e: cm.out1, cm.out2 -> cc.in1, cc.in2
-net f: ic.take -> rg.iron
-net g: cc.take -> rg.copper
+net f: hi.out -> rg.iron
+net g: hc.out -> rg.copper
 net h: pl -> rg.plastic, ld
 net i: rg.red -> pu.red
 net j: rg.green -> pu.green

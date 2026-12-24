@@ -11,3 +11,5 @@ net nz: a2 -> s.iron2
 net nb: b -> s.copper
 net nc: c -> s.calcite
 net no: s.out -> o
+port q: out steel-plate @(58, 21, e)
+net nq: s.steel -> q

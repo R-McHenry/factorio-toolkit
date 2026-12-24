@@ -1,66 +1,25 @@
-# M11: plastic, purple, yellow (written by make_m11.py)
+# M11: plastic, purple, yellow, floor (written by make_m11.py)
 from m10
-[ # red belts for the coal, refineries, turrets for the new ground
-  recipe @286,190 assembling-machine-2 fast-transport-belt
-  when have iron-gear-wheel >= 900
-  carry iron-gear-wheel 900 in @289,189 --name steel-chest
-  when have transport-belt >= 180
-  carry transport-belt 180 in @289,190 --name steel-chest
-  at +2m
-  when have iron-gear-wheel >= 900
-  carry iron-gear-wheel 900 in @289,189 --name steel-chest
-  when have transport-belt >= 180
-  carry transport-belt 180 in @289,190 --name steel-chest
-  when made fast-transport-belt >= 687
-  recipe @286,190 assembling-machine-2 fast-underground-belt
-  when have iron-gear-wheel >= 160
-  carry iron-gear-wheel 160 in @289,189 --name steel-chest
-  when have underground-belt >= 8
-  carry underground-belt 8 in @289,190 --name steel-chest
-  when made fast-underground-belt >= 8
-  recipe @286,190 assembling-machine-2 fast-splitter
-  when have iron-gear-wheel >= 30
-  carry iron-gear-wheel 30 in @289,189 --name steel-chest
-  when have electronic-circuit >= 30
-  carry electronic-circuit 30 in @289,190 --name steel-chest
-  when have splitter >= 3
-  carry splitter 3 in @289,191 --name steel-chest
-  when made fast-splitter >= 4
-  recipe @286,190 assembling-machine-2 oil-refinery
-  when have steel-plate >= 90
-  carry steel-plate 90 in @289,189 --name steel-chest
-  when have iron-gear-wheel >= 60
-  carry iron-gear-wheel 60 in @289,190 --name steel-chest
-  when have electronic-circuit >= 60
-  carry electronic-circuit 60 in @289,190 --name steel-chest
-  when have pipe >= 60
-  carry pipe 60 in @289,191 --name steel-chest
-  when have stone-brick >= 60
-  carry stone-brick 60 in @289,191 --name steel-chest
-  when made oil-refinery >= 12
-  recipe @286,190 assembling-machine-2 storage-tank
-  when have iron-plate >= 40
-  carry iron-plate 40 in @289,189 --name steel-chest
-  when have steel-plate >= 10
-  carry steel-plate 10 in @289,190 --name steel-chest
-  when made storage-tank >= 4
+[ # the parts shop: forty chests that ask, then it makes what the rest is built of
+  recipe @286,190 assembling-machine-2 requester-chest
+  when have steel-chest >= 41
+  carry steel-chest 41 in @289,189 --name steel-chest
+  when have electronic-circuit >= 123
+  carry electronic-circuit 123 in @289,190 --name steel-chest
+  when have advanced-circuit >= 41
+  carry advanced-circuit 41 in @289,191 --name steel-chest
+  when made requester-chest >= 104
+  s0: paste out/shop_frame.fkp @0,0 ghosts
+  s1: paste out/shop.fkp @0,0 ghosts
+  when built s0 and built s1
   decon 338,-121,338,-121      # the yard's own unbarrelling asks no more: the next heavy oil is the plastic works'
   when have barrel >= 10
   carry barrel 10 in @278,117 --name steel-chest
-  recipe @286,190 assembling-machine-2 gun-turret
-  when have iron-plate >= 1000 and have iron-gear-wheel >= 500 and have copper-plate >= 500
-  carry iron-plate 1000 in @289,189 --name steel-chest
-  carry iron-gear-wheel 500 in @289,190 --name steel-chest
-  carry copper-plate 500 in @289,191 --name steel-chest
-  at +12m
-  when have iron-plate >= 1000 and have iron-gear-wheel >= 500 and have copper-plate >= 500
-  carry iron-plate 1000 in @289,189 --name steel-chest
-  carry iron-gear-wheel 500 in @289,190 --name steel-chest
-  carry copper-plate 500 in @289,191 --name steel-chest
+  save shop
 ]
-[ # nine foundries more from Vulcanus
+[ # eighteen foundries more from Vulcanus
   game --file out/cargo_yard.lua hub=swallow trip=more as=yardv
-  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 calcite=1000 foundry=9 electromagnetic-plant=8
+  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 calcite=1000 foundry=18 electromagnetic-plant=8
 ]
 [ # the nests round the new ground, then its guards
   game --file lua/creep.lua go port=204,-134 reach=50 blocks=4 rounds=16
@@ -116,7 +75,7 @@ from m10
   game --file lua/arm.lua 21,-79,29,-73 firearm-magazine=15
 ]
 [ # plastic
-  when built f and built p and made fast-transport-belt >= 687 and made oil-refinery >= 12
+  when built f and built p and done s1 and have fast-transport-belt >= 200 and have oil-refinery >= 6
   w: paste out/m11a_water.fkp @0,0 ghosts
   g: paste out/m11a_gp.fkp @0,0 ghosts
   l: paste out/m11a.fkp @0,0 ghosts
@@ -131,11 +90,17 @@ from m10
   save m11c
 ]
 [ # purple
-  when built q and built r and have foundry >= 9 and have electromagnetic-plant >= 8
+  when built q and built r and have foundry >= 9 and have electromagnetic-plant >= 8 and have bulk-inserter >= 10
   b: paste out/m11b.fkp @0,0 ghosts
   when built b
   o: paste out/m11b_ore.fkp @0,0 ghosts force
   save m11b
+  when have foundry >= 9
+  t: paste out/m11d_frame.fkp @0,0 ghosts
+  u: paste out/m11d.fkp @0,0 ghosts
+  when built t and built u
+  v: paste out/m11d_ore.fkp @0,0 ghosts force
+  save m11
 ]
 on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack mining-productivity-2
 end +900m

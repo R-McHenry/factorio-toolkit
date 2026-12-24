@@ -34,6 +34,8 @@ inst fl/s4/m literal origin 321,-5 rot 0
 inst fl/s5 module origin 330,-5 rot 0 box -2,-2,2,2
 inst fl/s5/m literal origin 330,-5 rot 0
 inst st module origin 345,-11 rot 0 box 0,0,0,2
+inst st2 module origin 349,-3 rot 0 box 0,0,0,2
+inst st2/l literal origin 349,-3 rot 0
 inst st/l literal origin 345,-11 rot 0
 net a
 net b
@@ -49,56 +51,59 @@ net fl/p
 net fl/q
 net fl/s
 net fl/u
+net g
 cover power
 cover stands
-w 0 copper +power/p0 +power/p12
-w 0 copper +power/p1 +power/p3
-w 0 copper +power/p1 +power/p13
-w 0 copper +power/p2 +power/p12
-w 0 copper +power/p2 +power/p13
-w 0 copper +power/p3 +power/p4
-w 0 copper +power/p3 +power/p5
-w 0 copper +power/p5 +power/p10
-w 0 copper +power/p5 +power/p14
-w 0 copper +power/p6 +power/p16
+w 0 copper +power/p0 +power/p4
+w 0 copper +power/p0 +power/p13
+w 0 copper +power/p0 +power/p24
+w 0 copper +power/p1 +power/p6
+w 0 copper +power/p1 +power/p22
+w 0 copper +power/p2 +power/p4
+w 0 copper +power/p2 +power/p5
+w 0 copper +power/p2 +power/p6
+w 0 copper +power/p3 +power/p14
+w 0 copper +power/p4 +power/p14
+w 0 copper +power/p6 +power/p11
 w 0 copper +power/p7 +power/p17
-w 0 copper +power/p7 +power/p22
-w 0 copper +power/p8 +power/p16
-w 0 copper +power/p8 +power/p17
+w 0 copper +power/p8 +power/p18
+w 0 copper +power/p8 +power/p23
+w 0 copper +power/p9 +power/p17
 w 0 copper +power/p9 +power/p18
-w 0 copper +power/p10 +power/p18
+w 0 copper +power/p10 +power/p19
 w 0 copper +power/p11 +power/p19
-w 0 copper +power/p11 +power/p23
-w 0 copper +power/p12 +power/p23
-w 0 copper +power/p14 +power/p20
-w 0 copper +power/p15 +power/p20
-w 0 copper +power/p18 +power/p22
-w 0 copper +power/p19 +stands/p170
+w 0 copper +power/p12 +power/p20
+w 0 copper +power/p12 +power/p24
+w 0 copper +power/p15 +power/p16
+w 0 copper +power/p15 +power/p22
+w 0 copper +power/p19 +power/p23
+w 0 copper +power/p20 +stands/p170
 w 0 copper +stands/p159 +stands/p170
 w 0 copper +stands/p170 +stands/p171
-e +power/p0 medium-electric-pole 300,-18 power=0
-e +power/p1 medium-electric-pole 309,-18 power=0
-e +power/p2 medium-electric-pole 298,-10 power=0
-e +power/p3 medium-electric-pole 317,-18 power=0
-e +power/p4 medium-electric-pole 316,-10 power=0
-e +power/p5 medium-electric-pole 325,-18 power=0
-e +power/p6 medium-electric-pole 291,8 power=0
-e +power/p7 medium-electric-pole 315,9 power=0
-e +power/p8 medium-electric-pole 305,12 power=0
-e +power/p9 medium-electric-pole 330,4 power=0
-e +power/p10 medium-electric-pole 325,-10 power=0
-e +power/p11 medium-electric-pole 290,-29 power=0
-e +power/p12 medium-electric-pole 298,-18 power=0
-e +power/p13 medium-electric-pole 305,-10 power=0
-e +power/p14 medium-electric-pole 333,-18 power=0
+e +power/p0 medium-electric-pole 300,-19 power=0
+e +power/p1 medium-electric-pole 332,-18 power=0
+e +power/p2 medium-electric-pole 316,-18 power=0
+e +power/p3 medium-electric-pole 298,-10 power=0
+e +power/p4 medium-electric-pole 308,-18 power=0
+e +power/p5 medium-electric-pole 316,-10 power=0
+e +power/p6 medium-electric-pole 324,-18 power=0
+e +power/p7 medium-electric-pole 291,8 power=0
+e +power/p8 medium-electric-pole 315,9 power=0
+e +power/p9 medium-electric-pole 305,12 power=0
+e +power/p10 medium-electric-pole 330,4 power=0
+e +power/p11 medium-electric-pole 325,-10 power=0
+e +power/p12 medium-electric-pole 290,-29 power=0
+e +power/p13 medium-electric-pole 294,-18 power=0
+e +power/p14 medium-electric-pole 305,-10 power=0
 e +power/p15 medium-electric-pole 342,-13 power=0
-e +power/p16 medium-electric-pole 299,6 power=0
-e +power/p17 medium-electric-pole 308,4 power=0
-e +power/p18 medium-electric-pole 326,-4 power=0
-e +power/p19 medium-electric-pole 290,-38 power=0
-e +power/p20 medium-electric-pole 338,-21 power=0
-e +power/p22 medium-electric-pole 319,1 power=0
-e +power/p23 medium-electric-pole 296,-26 power=0
+e +power/p16 medium-electric-pole 346,-5 power=0
+e +power/p17 medium-electric-pole 299,6 power=0
+e +power/p18 medium-electric-pole 308,4 power=0
+e +power/p19 medium-electric-pole 326,-4 power=0
+e +power/p20 medium-electric-pole 290,-38 power=0
+e +power/p22 medium-electric-pole 338,-21 power=0
+e +power/p23 medium-electric-pole 319,1 power=0
+e +power/p24 medium-electric-pole 296,-27 power=0
 e +stands/p159 medium-electric-pole 288,-49
 e +stands/p170 medium-electric-pole 290,-45
 e +stands/p171 medium-electric-pole 297,-45

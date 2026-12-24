@@ -6,6 +6,10 @@ inst cc module origin 171,-88 rot 0 box -2,-2,2,2
 inst cc/m literal origin 171,-88 rot 0
 inst cm module origin 171,-78 rot 0 box -2,-2,2,2
 inst cm/m literal origin 171,-78 rot 0
+inst hc module origin 167,-88 rot 0 box 0,0,1,0
+inst hc/l literal origin 167,-88 rot 0
+inst hi module origin 177,-88 rot 0 box 0,0,1,0
+inst hi/l literal origin 177,-88 rot 0
 inst ic module origin 181,-88 rot 0 box -2,-2,2,2
 inst ic/m literal origin 181,-88 rot 0
 inst im module origin 181,-78 rot 0 box -2,-2,2,2
@@ -192,6 +196,10 @@ e cal/l/h inserter 173,-70 W filters='[{"comparator":"=","index":1,"name":"calci
 e cal/l/req requester-chest 172,-70 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"calcite","quality":"normal"}],"index":1}]}'
 e cc/m/m foundry 171,-88 recipe=casting-copper
 e cm/m/m foundry 171,-78 recipe=copper-ore-melting
+e hc/l/b transport-belt 167,-88 S
+e hc/l/h bulk-inserter 168,-88 E
+e hi/l/b transport-belt 177,-88 S
+e hi/l/h bulk-inserter 178,-88 E
 e ic/m/m foundry 181,-88 recipe=casting-iron
 e im/m/m foundry 181,-78 recipe=iron-ore-melting
 e pu/b1/m/m electric-furnace 92,-88 S
@@ -406,7 +414,7 @@ e ~a/b62 transport-belt 112,-74 S net=a
 e ~a/b63 transport-belt 112,-73 W net=a
 e ~a/b64 transport-belt 111,-73 net=a
 e ~a/b65 transport-belt 111,-78 W net=a
-e ~a/i0 fast-inserter 183,-75 S net=a
+e ~a/i0 bulk-inserter 183,-75 S net=a
 e ~a/p1.b0 transport-belt 104,-78 W net=a
 e ~a/p1.b1 transport-belt 103,-78 W net=a
 e ~a/p1.b2 transport-belt 102,-78 W net=a
@@ -417,7 +425,7 @@ e ~a/p1.b6 transport-belt 99,-77 S net=a
 e ~a/p1.b7 transport-belt 99,-76 S net=a
 e ~a/p1.b8 transport-belt 99,-75 S net=a
 e ~a/p1.b9 transport-belt 99,-74 S net=a
-e ~a/p1.i0 fast-inserter 98,-74 E net=a
+e ~a/p1.i0 bulk-inserter 98,-74 E net=a
 e ~a/u0 underground-belt 192,-74 W net=a ug=in
 e ~a/u1 underground-belt 187,-74 W net=a ug=out
 e ~a/u2 underground-belt 177,-74 W net=a ug=in
@@ -603,19 +611,15 @@ e ~e/p5 pipe 170,-83 net=e
 e ~e/p6 pipe 170,-82 net=e
 e ~e/p7 pipe 172,-85 net=e
 e ~e/p8 pipe 171,-85 net=e
-e ~f/b0 transport-belt 175,-86 S net=f
-e ~f/b1 transport-belt 175,-85 W net=f
-e ~f/b2 transport-belt 174,-85 W net=f
-e ~f/b3 transport-belt 167,-85 W net=f
-e ~f/b4 transport-belt 166,-85 W net=f
-e ~f/b5 transport-belt 165,-85 W net=f
-e ~f/b6 transport-belt 164,-85 W net=f
-e ~f/b7 transport-belt 163,-85 W net=f
-e ~f/b8 transport-belt 162,-85 W net=f
-e ~f/b9 transport-belt 161,-85 net=f
-e ~f/b10 transport-belt 161,-86 net=f
-e ~f/b11 transport-belt 161,-87 W net=f
-e ~f/i0 long-handed-inserter 177,-86 E net=f
+e ~f/b0 transport-belt 177,-87 S net=f
+e ~f/b1 transport-belt 177,-86 S net=f
+e ~f/b2 transport-belt 177,-85 W net=f
+e ~f/b3 transport-belt 176,-85 W net=f
+e ~f/b4 transport-belt 175,-85 W net=f
+e ~f/b5 transport-belt 162,-85 W net=f
+e ~f/b6 transport-belt 161,-85 net=f
+e ~f/b7 transport-belt 161,-86 net=f
+e ~f/b8 transport-belt 161,-87 W net=f
 e ~f/p1.b0 transport-belt 160,-87 W net=f
 e ~f/p1.b1 transport-belt 159,-87 W net=f
 e ~f/p1.b2 transport-belt 158,-87 W net=f
@@ -628,19 +632,23 @@ e ~f/p1.b8 transport-belt 152,-87 W net=f
 e ~f/p1.b9 transport-belt 151,-87 W net=f
 e ~f/p1.b10 transport-belt 150,-87 W net=f
 e ~f/p1.i0 long-handed-inserter 150,-85 net=f
-e ~f/u0 underground-belt 173,-85 W net=f ug=in
-e ~f/u1 underground-belt 168,-85 W net=f ug=out
-e ~g/b0 transport-belt 169,-82 W net=g
-e ~g/b1 transport-belt 168,-82 W net=g
-e ~g/b2 transport-belt 167,-82 W net=g
-e ~g/b3 transport-belt 166,-82 W net=g
-e ~g/b4 transport-belt 165,-82 W net=g
-e ~g/b5 transport-belt 164,-82 W net=g
-e ~g/b6 transport-belt 163,-82 W net=g
-e ~g/b7 transport-belt 162,-82 W net=g
-e ~g/b8 transport-belt 161,-82 S net=g
-e ~g/b9 transport-belt 161,-81 W net=g
-e ~g/i0 long-handed-inserter 169,-84 net=g
+e ~f/u0 underground-belt 174,-85 W net=f ug=in
+e ~f/u1 underground-belt 169,-85 W net=f ug=out
+e ~f/u2 underground-belt 168,-85 W net=f ug=in
+e ~f/u3 underground-belt 163,-85 W net=f ug=out
+e ~g/b0 transport-belt 167,-87 S net=g
+e ~g/b1 transport-belt 167,-86 S net=g
+e ~g/b2 transport-belt 167,-85 S net=g
+e ~g/b3 transport-belt 167,-84 S net=g
+e ~g/b4 transport-belt 167,-83 S net=g
+e ~g/b5 transport-belt 167,-82 S net=g
+e ~g/b6 transport-belt 167,-81 W net=g
+e ~g/b7 transport-belt 166,-81 W net=g
+e ~g/b8 transport-belt 165,-81 W net=g
+e ~g/b9 transport-belt 164,-81 W net=g
+e ~g/b10 transport-belt 163,-81 W net=g
+e ~g/b11 transport-belt 162,-81 W net=g
+e ~g/b12 transport-belt 161,-81 W net=g
 e ~g/p1.b0 transport-belt 160,-81 W net=g
 e ~g/p1.b1 transport-belt 159,-81 W net=g
 e ~g/p1.b2 transport-belt 158,-81 W net=g
@@ -663,8 +671,8 @@ e ~g/p1.b18 transport-belt 147,-86 W net=g
 e ~g/p1.b19 transport-belt 145,-87 net=g
 e ~g/p1.b20 transport-belt 145,-88 W net=g
 e ~g/p1.i0 long-handed-inserter 156,-81 E net=g
-e ~g/p1.i1 fast-inserter 139,-86 E net=g
-e ~g/p1.i2 fast-inserter 128,-88 E net=g
+e ~g/p1.i1 bulk-inserter 139,-86 E net=g
+e ~g/p1.i2 bulk-inserter 128,-88 E net=g
 e ~g/p1.s0 splitter 146,-87 W net=g
 e ~g/p1.u0 underground-belt 145,-86 W net=g ug=in
 e ~g/p1.u1 underground-belt 140,-86 W net=g ug=out
@@ -1213,9 +1221,9 @@ e ~k|pu/s/p1.b34 transport-belt 55,-68 S net=k|pu/s
 e ~k|pu/s/p1.b35 transport-belt 55,-67 S net=k|pu/s
 e ~k|pu/s/p1.b36 transport-belt 55,-66 W net=k|pu/s
 e ~k|pu/s/p1.b37 transport-belt 54,-66 W net=k|pu/s
-e ~k|pu/s/p1.i0 fast-inserter 94,-89 E net=k+pu/s
-e ~k|pu/s/p1.i1 fast-inserter 88,-87 E net=k+pu/s
-e ~k|pu/s/p1.i2 fast-inserter 81,-90 net=k+pu/s
+e ~k|pu/s/p1.i0 bulk-inserter 94,-89 E net=k+pu/s
+e ~k|pu/s/p1.i1 bulk-inserter 88,-87 E net=k+pu/s
+e ~k|pu/s/p1.i2 bulk-inserter 81,-90 net=k+pu/s
 e ~k|pu/s/p1.lb0 transport-belt 81,-91 S net=k
 e ~k|pu/s/p1.lb1 transport-belt 95,-90 S net=k
 e ~k|pu/s/p1.lb2 transport-belt 95,-89 S net=k
@@ -1328,9 +1336,9 @@ e ~pu/b|pu/sf/lb17 transport-belt 65,-88 W net=pu/b
 e ~pu/b|pu/sf/lb18 transport-belt 64,-88 W net=pu/b
 e ~pu/b|pu/sf/lb19 transport-belt 63,-88 W net=pu/b
 e ~pu/b|pu/sf/lb20 transport-belt 62,-88 W net=pu/b
-e ~pu/b|pu/sf/li0 fast-inserter 90,-88 E net=pu/b
-e ~pu/b|pu/sf/li1 fast-inserter 84,-88 E net=pu/b
-e ~pu/b|pu/sf/li2 fast-inserter 78,-88 E net=pu/b
+e ~pu/b|pu/sf/li0 bulk-inserter 90,-88 E net=pu/b
+e ~pu/b|pu/sf/li1 bulk-inserter 84,-88 E net=pu/b
+e ~pu/b|pu/sf/li2 bulk-inserter 78,-88 E net=pu/b
 e ~pu/b|pu/sf/lu0 underground-belt 88,-88 W net=pu/b ug=in
 e ~pu/b|pu/sf/lu1 underground-belt 83,-88 W net=pu/b ug=out
 e ~pu/b|pu/sf/lu2 underground-belt 82,-88 W net=pu/b ug=in
@@ -1401,9 +1409,9 @@ e ~pu/fu|pu/pm/rb30 transport-belt 86,-102 W net=pu/pm
 e ~pu/fu|pu/pm/rb31 transport-belt 85,-102 W net=pu/pm
 e ~pu/fu|pu/pm/rb32 transport-belt 84,-102 W net=pu/pm
 e ~pu/fu|pu/pm/ri0 long-handed-inserter 90,-103 E net=pu/pm
-e ~pu/fu|pu/pm/ri1 fast-inserter 84,-103 E net=pu/pm
-e ~pu/fu|pu/pm/ri2 fast-inserter 82,-103 W net=pu/pm
-e ~pu/fu|pu/pm/ri3 fast-inserter 72,-103 E net=pu/pm
+e ~pu/fu|pu/pm/ri1 bulk-inserter 84,-103 E net=pu/pm
+e ~pu/fu|pu/pm/ri2 bulk-inserter 82,-103 W net=pu/pm
+e ~pu/fu|pu/pm/ri3 bulk-inserter 72,-103 E net=pu/pm
 e ~pu/fu|pu/pm/rs0 splitter 61,-102 W net=pu/pm
 e ~pu/fu|pu/pm/u0 underground-belt 59,-101 net=pu/fu|pu/pm ug=in
 e ~pu/fu|pu/pm/u1 underground-belt 59,-106 net=pu/fu|pu/pm ug=out
@@ -1517,5 +1525,4 @@ e ~rg/k2_/i0 inserter 135,-85 net=rg/k2_
 e ~rg/k2_/i1 inserter 135,-90 S net=rg/k2_
 e ~rg/k3_/i0 inserter 124,-85 net=rg/k3_
 e ~rg/k3_/i1 inserter 124,-90 S net=rg/k3_
-e ~rg/kb/i0 fast-inserter 151,-84 E net=rg/kb
-e ~rg/kb/i1 fast-inserter 151,-83 E net=rg/kb
+e ~rg/kb/i0 bulk-inserter 151,-84 E net=rg/kb

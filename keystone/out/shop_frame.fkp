@@ -1,0 +1,91 @@
+fkp 3 shop
+area box 20,-270,470,230
+inst w literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p1 w/q24
+w 0 copper +power/p1 w/q36
+w 0 copper +power/p3 +stands/p196
+w 0 copper +power/p3 w/q12
+w 0 copper +power/p3 w/q24
+w 0 copper +stands/p195 +stands/p196
+w 0 copper w/q0 w/q1
+w 0 copper w/q0 w/q12
+w 0 copper w/q1 w/q2
+w 0 copper w/q2 w/q3
+w 0 copper w/q3 w/q4
+w 0 copper w/q4 w/q5
+w 0 copper w/q5 w/q6
+w 0 copper w/q6 w/q7
+w 0 copper w/q7 w/q8
+w 0 copper w/q8 w/q9
+w 0 copper w/q9 w/q10
+w 0 copper w/q10 w/q11
+w 0 copper w/q12 w/q13
+w 0 copper w/q13 w/q14
+w 0 copper w/q14 w/q15
+w 0 copper w/q15 w/q16
+w 0 copper w/q16 w/q17
+w 0 copper w/q17 w/q18
+w 0 copper w/q18 w/q19
+w 0 copper w/q19 w/q20
+w 0 copper w/q20 w/q21
+w 0 copper w/q21 w/q22
+w 0 copper w/q22 w/q23
+w 0 copper w/q24 w/q25
+w 0 copper w/q25 w/q26
+w 0 copper w/q26 w/q27
+w 0 copper w/q27 w/q28
+w 0 copper w/q28 w/q29
+w 0 copper w/q29 w/q30
+w 0 copper w/q30 w/q31
+w 0 copper w/q31 w/q32
+w 0 copper w/q32 w/q33
+w 0 copper w/q33 w/q34
+w 0 copper w/q34 w/q35
+w 0 copper w/q36 w/q37
+w 0 copper w/q37 w/q38
+e +power/p1 medium-electric-pole 207,-17 power=0
+e +power/p3 medium-electric-pole 203,-25 power=0
+e +stands/p195 medium-electric-pole 186,-25
+e +stands/p196 medium-electric-pole 195,-25
+e w/port roboport 224,-16
+e w/q0 medium-electric-pole 207,-33
+e w/q1 medium-electric-pole 210,-33
+e w/q2 medium-electric-pole 213,-33
+e w/q3 medium-electric-pole 216,-33
+e w/q4 medium-electric-pole 219,-33
+e w/q5 medium-electric-pole 222,-33
+e w/q6 medium-electric-pole 225,-33
+e w/q7 medium-electric-pole 228,-33
+e w/q8 medium-electric-pole 231,-33
+e w/q9 medium-electric-pole 234,-33
+e w/q10 medium-electric-pole 237,-33
+e w/q11 medium-electric-pole 240,-33
+e w/q12 medium-electric-pole 207,-27
+e w/q13 medium-electric-pole 210,-27
+e w/q14 medium-electric-pole 213,-27
+e w/q15 medium-electric-pole 216,-27
+e w/q16 medium-electric-pole 219,-27
+e w/q17 medium-electric-pole 222,-27
+e w/q18 medium-electric-pole 225,-27
+e w/q19 medium-electric-pole 228,-27
+e w/q20 medium-electric-pole 231,-27
+e w/q21 medium-electric-pole 234,-27
+e w/q22 medium-electric-pole 237,-27
+e w/q23 medium-electric-pole 240,-27
+e w/q24 medium-electric-pole 207,-21
+e w/q25 medium-electric-pole 210,-21
+e w/q26 medium-electric-pole 213,-21
+e w/q27 medium-electric-pole 216,-21
+e w/q28 medium-electric-pole 219,-21
+e w/q29 medium-electric-pole 222,-21
+e w/q30 medium-electric-pole 225,-21
+e w/q31 medium-electric-pole 228,-21
+e w/q32 medium-electric-pole 231,-21
+e w/q33 medium-electric-pole 234,-21
+e w/q34 medium-electric-pole 237,-21
+e w/q35 medium-electric-pole 240,-21
+e w/q36 medium-electric-pole 207,-8
+e w/q37 medium-electric-pole 210,-8
+e w/q38 medium-electric-pole 213,-8
