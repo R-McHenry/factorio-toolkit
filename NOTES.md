@@ -5842,3 +5842,59 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
 - **A road may run at 22.5 degrees** (`route.PAIR`): two tracks 4.47 tiles apart there, the one spacing the grid allows. Of 24 crowded fields
   the router now solves 22, before 21, and each of those 21 costs 0.8 to 9.4% less; it takes about 1.7 times as long, 3 s at the most.
   A search that found its own double-track parts (185 of them, `workbench/modroute`) had shown what there was to gain.
+
+- **Not covered:** ports at an angle, raised rails, a junction designed by the toolkit, a track across a standing one, a Stack
+  whose cells hold rail ports, `fk oracle` on trains.
+- The version is `0.4.2+rails`, since saved results are keyed on it.
+
+## Pipes in narrow cells, and an item taken and made (A2, M14, M41, P2)
+
+Found while modules were written for every recipe of the game (`scripts/author.py`).
+
+- **A pipe may stand beside another fluid's pipe-to-ground** unless the open side of it is on the pipe. The fluid router kept off every
+  neighbour of a foreign carrier, so in a cell three wide a second fluid had no way under the pipe of the first.
+- **A fluid net that failed although it was placed first** is now tried last in the next pass. The passes put what failed first, so where
+  the first one failed every pass had the same order.
+- **A fluid net is held to the box of the module it is written in,** as belts are. The router read the cells it is kept off only from
+  a flag no caller set any more, so in a call with several modules a pipe could go round outside its own.
+- **An item a recipe takes and makes** was asked at the difference on both sides (coal liquefaction: 13 heavy oil a second in, where it is 5).
+  `machine_sides` has each side; `machine_rates` is still the difference. Coal liquefaction's two heavy-oil boxes were read as one.
+- **The routes of a Stack's cells are kept** when they were laid alone and placed at each copy. A port where two cells meet face to face has
+  nothing laid on it, so it was not counted as a port the inside part ends at, and the whole net was laid again: 24 machines took 20 s, now 2.
+- **A road's pipe meets the pipe of a kept part** at the module's port. The kept part has a name of its own in the search, and the pipe outside kept
+  off it as off another fluid's: a road that had to turn at the port found no way.
+- `Catalog.entities()` and `Catalog.burns(name)` are new calls for scripts: a script could list recipes and not machines or fuels.
+- Saved results are keyed on the version, which this change leaves as it is: whoever merges it names a new one.
+
+## A module written from a recipe (`scripts/author.py`)
+
+- **A cell and a `Stack`, not a row of machines.** The script writes one machine with the lines that pass it and puts `n` of them side by
+  side, so the router lays each cell alone in a small box and the number of machines is a parameter. More rows follow each other: a row is fed by
+  the end of the row above, turned about, so no line crosses another and no splitter is needed.
+- **The verdict is taken of the module by itself** (`elaborate(FILE, module=NAME)`). A module placed in a design with nothing at its ports asks
+  nothing of its inputs, and its verdict is complete whatever its hands carry.
+- **The research where none is stated** is the least that gives the recipe, a machine for it, belts, undergrounds, splitters, hands of both reaches,
+  a pole and, for a fluid, pipes. The file says it. **The fuel** where none is named is coal, else the first the machine burns.
+- **`duty=`** is written only where hands cannot serve a machine at full speed; there are then more machines, each asked for a part.
+- **A recycler** puts all it makes on the tile ahead of it. The module stands a pole there, and hands take each product out.
+- **A column is left free at the end** the lines run out at: a belt that ends at the edge of the box would feed what stands outside it.
+- **The research of Bob's and Angel's data set** was missing, so its technologies were the plain game's: read from the game now (866). The
+  router places the belts a mod adds with their own undergrounds; it stopped with an error on any belt but the game's four.
+- **A recipe no technology gives is refused** (eight in the plain game, the loaders among them; 253 in Bob's and Angel's). The game shows such a
+  machine as "recipe not researched" with every technology done: found when an arranged factory stood still. A furnace works by what is put in it.
+
+## A factory arranged from modules (`scripts/arrange.py`)
+
+- **The search and the compile are apart.** The search places boxes and draws roads by its own rules, and only the places are used: the toolkit
+  lays every road afresh between the modules, and its verdict is the answer. A road the search drew is a sign that there is room, no more.
+- **A belt that comes in is a road like any other.** The search starts as many of them as the player has; whatever else wants the thing splits
+  off a road that has enough to spare. So the flow asked of a belt is known before it is laid, and what is short is said before anything is placed.
+- **How many modules** a thing has follows from its roads: one road comes from one module, and carries a belt, or a lane where hands load it.
+- **A by-product** has a road to the edge, and a later need may take half of what passes there, which is what one splitter gives. Where that
+  covers a need, the thing gets no module. More than half would starve one side or stop the machine that makes it.
+- **Each machine is asked for its part** (`duty=`), so the figures at the raw belts are what the goals take and not what the machines could.
+- **The research where none is stated** is the least that gives the goals; where they cannot be made with that, the least that gives the
+  recipes the choice finds with everything researched.
+- **Left out:** packing its own answers into bigger modules. It made the first search shorter only where they covered nearly
+  everything, and took a third more machines, since nothing is shared between them. The modules here grow with the rate instead.
+

@@ -492,12 +492,14 @@ def _takes(m):
 
 def endpoint_box(boxes, item, side):
     """The FluidBox of a machine that is its endpoint for fluid ``item`` on ``side`` ("out": it
-    drives the net, "in": it consumes): the box holding that fluid, else the first box with no
-    fixed fluid that can give (or take) it. None if none."""
-    for b in boxes:
-        if item is not None and b.fluid == item:
-            return b
+    drives the net, "in": it consumes): the box holding that fluid, the one that gives (or takes)
+    it where two do, else the first box with no fixed fluid that can give (or take) it. None if
+    none."""
+    # TEST: M41 tests/test_asks_both_sides.py coal liquefaction's heavy oil in and out are two boxes
     fits = {"out": _GIVES_FLUID | {"none"}, "in": _TAKES_FLUID | {"none"}}[side]
+    held = [b for b in boxes if item is not None and b.fluid == item]
+    if held:
+        return next((b for b in held if b.production in fits), held[0])
     return next((b for b in boxes if b.fluid is None and b.production in fits), None)
 
 

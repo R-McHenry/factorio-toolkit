@@ -56,6 +56,9 @@ def ug_tiers(cat, tier="yellow"):
     turbo, or an underground's name), slowest first: what ``RouteCtx.ug_tiers`` holds."""
     from .tiers import FAMILY, TIERS
     names = FAMILY["underground-belt"]
+    if tier not in names and tier not in TIERS:         # a mod's belt: its own underground alone
+        # TEST: P2 tests/test_router_mod_tier.py a net placed at a belt the plain game has not
+        return ((tier, int(cat.entity(tier).get("max_distance") or 5)),)
     top = names.index(tier) if tier in names else TIERS.index(tier)
     return tuple((name, int(cat.entity(name).get("max_distance") or 5))
                  for name in names[:top + 1] if cat.has_entity(name))

@@ -226,7 +226,7 @@ def rate_plan(design, table=None, *, catalog=None, layout=None, outputs=None,
             conn_of[(n.path, c.port)] = c
 
     # -- the machines and what they take and make at full speed (A2, no duty) -----------------
-    rates, recipe_of, relays, no_rate = {}, {}, set(), {}
+    rates, sides, recipe_of, relays, no_rate = {}, {}, {}, set(), {}
     keys = {k for g in grps for k in (*g.src, *g.dst)}
     for k in sorted(keys):
         ent = layout.entities.get(k)
@@ -244,6 +244,7 @@ def rate_plan(design, table=None, *, catalog=None, layout=None, outputs=None,
                           + "; planned as taking and making nothing")
             continue
         rates[k] = r
+        sides[k] = _nominal.machine_sides(layout, ent, cat)     # an item it takes and makes, on each
 
     # -- the nodes: what each takes and makes through the groups, at full speed ---------------
     # an ingredient no group brings is given freely and a product no group takes is emptied (O2):
@@ -264,13 +265,13 @@ def rate_plan(design, table=None, *, catalog=None, layout=None, outputs=None,
     for g in grps:
         i = g.item
         for k in g.dst:
-            if k in rates and rates[k].get(i, 0.0) < -_EPS:
-                need.setdefault(k, {})[i] = -rates[k][i]
+            if k in rates and sides[k][0].get(i, 0.0) > _EPS:
+                need.setdefault(k, {})[i] = sides[k][0][i]
             elif k in relays:
                 need.setdefault(k, {})[i] = _BIG
         for k in g.src:
-            if k in rates and rates[k].get(i, 0.0) > _EPS:
-                make.setdefault(k, {})[i] = rates[k][i]
+            if k in rates and sides[k][1].get(i, 0.0) > _EPS:
+                make.setdefault(k, {})[i] = sides[k][1][i]
             elif k in relays:
                 make.setdefault(k, {})[i] = _BIG
     nodes = sorted(set(rates) | (relays & (set(need) | set(make))))
@@ -515,8 +516,7 @@ def rate_plan(design, table=None, *, catalog=None, layout=None, outputs=None,
                 mates = per.get((gi, key, r.role), [r])
                 share = 1.0 / max(1, len(mates))
                 if key in rates:
-                    full = abs(rates[key].get(it, 0.0)) if (
-                        (rates[key].get(it, 0.0) < 0) == (r.role == CONSUMER)) else 0.0
+                    full = sides[key][r.role != CONSUMER].get(it, 0.0)
                     nominal_ += full * share
                 bucket = recv if r.role == CONSUMER else took
                 planned += bucket.get((gi, key), 0.0) * share
