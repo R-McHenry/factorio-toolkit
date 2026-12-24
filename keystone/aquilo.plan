@@ -69,6 +69,9 @@ from albatross
   game --file ../spine/out/aquilo_lines_floor.lua
   line1a: paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
   when built works1a and built line1a
+  game --file out/aquilo_brine_floor.lua
+  at +10m
+  brine: paste out/aquilo_brine.fkp @0,0 ghosts on aquilo
   cells1a: paste ../spine/out/aquilo_cells.fkp @0,0 ghosts on aquilo
   game --file out/cargo_aquilo.lua hub=albatross trip=0 as=lines
   game --file out/cargo_aquilo.lua hub=albatross trip=4

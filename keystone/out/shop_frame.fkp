@@ -9,7 +9,7 @@ w 0 copper +stands/p156 +stands/p173
 w 0 copper +stands/p160 +stands/p173
 w 0 copper +stands/p228 +stands/p234
 w 0 copper +stands/p234 +stands/p238
-w 0 copper +stands/p234 w/q45
+w 0 copper +stands/p234 w/q47
 w 0 copper w/q0 w/q1
 w 0 copper w/q0 w/q12
 w 0 copper w/q1 w/q2
@@ -54,6 +54,8 @@ w 0 copper w/q41 w/q42
 w 0 copper w/q42 w/q43
 w 0 copper w/q43 w/q44
 w 0 copper w/q44 w/q45
+w 0 copper w/q45 w/q46
+w 0 copper w/q46 w/q47
 e +power/p2 medium-electric-pole 213,-39 power=0
 e +stands/p156 medium-electric-pole 217,-50
 e +stands/p160 medium-electric-pole 226,-48
@@ -108,3 +110,5 @@ e w/q42 medium-electric-pole 225,-8
 e w/q43 medium-electric-pole 228,-8
 e w/q44 medium-electric-pole 231,-8
 e w/q45 medium-electric-pole 234,-8
+e w/q46 medium-electric-pole 237,-8
+e w/q47 medium-electric-pole 240,-8

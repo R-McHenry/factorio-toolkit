@@ -1656,9 +1656,6 @@ decon 25,-6,25,-6
       game --file lua/arm.lua -100,-100,360,280 firearm-magazine=12
       sv_guard: save guard
     ]
-    [ when research physical-projectile-damage-5
-      game --file ../spine/lua/first.lua weapon-shooting-speed-5
-    ]
   )
 ]
 # ---- m6
@@ -1706,8 +1703,11 @@ decon 25,-6,25,-6
       m6_l: paste out/pad.fkp @0,0 ghosts
       when built m6_l
       sv_m6p: save m6p
-      when research physical-projectile-damage-5 and research weapon-shooting-speed-4      # the military packs use the same lane: white ones only when the last of those is eaten, or neither gets by the other
-      at +10s
+      when research physical-projectile-damage-5 and research weapon-shooting-speed-4      # the military packs use the same lane, and what of them no study wants stops it: from now on they go into a chest, and a hand at the lane's end takes the last of them off
+      decon 44,128,44,128
+      decon 44,120,44,120
+      paste out/lane_clear.fkp @0,0 ghosts
+      at +4m
       request @38,157 cargo-landing-pad space-science-pack=400
     ]
     m6_y: paste out/yard.fkp @0,0 ghosts
@@ -1869,7 +1869,9 @@ decon 25,-6,25,-6
       paste out/cells.fkp @0,0 ghosts
     ]
     [ when made requester-chest >= 43
-      paste out/labs_more.fkp @0,0 ghosts
+      m7_lm: paste out/labs_more.fkp @0,0 ghosts
+      when built m7_lm and research physical-projectile-damage-5
+      game --file ../spine/lua/first.lua weapon-shooting-speed-5      # its military packs come by robot now: the belt's lane is the white ones'
     ]
     [ when made requester-chest >= 8
       paste out/silostore.fkp @0,0 ghosts
@@ -3323,6 +3325,21 @@ decon 25,-6,25,-6
       when built m11_z
       sv_m11c: save m11c
     ]
+    [ # three hundred carriers more: with eighty every one was in the air, and what the shop, the yard and yellow asked for waited
+      when done m11_s1
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @224,-16 --name roboport
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @230,-45 --name roboport
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @167,-47 --name roboport
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @254,-98 --name roboport
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @195,-28 --name roboport
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @278,-24 --name roboport
+    ]
     [ # purple
       when built m11_q and built m11_r and have foundry >= 9 and have electromagnetic-plant >= 8 and have bulk-inserter >= 10
       m11_b: paste out/m11b.fkp @0,0 ghosts
@@ -3357,7 +3374,7 @@ on m4_idle repeat 1m when alert no-research and research utility-science-pack an
 on m5a_keep repeat 1m when alert no-research and built sv_m4b do research uranium-mining nuclear-power solar-energy
 on react_keep repeat 1m when alert no-research and built sv_m5b do research nuclear-power solar-energy
 on m8_keep repeat 1m when alert no-research and built sv_m4b do research stone-wall military-2 military-science-pack bulk-inserter inserter-capacity-bonus-1
-on guard_keep repeat 1m when alert no-research and built sv_m8b do research weapon-shooting-speed-5
+on guard_keep repeat 1m when alert no-research and built sv_m8b do research research-speed-3
 on ship_keep repeat 1m when alert no-research and built sv_m6p do research space-platform-thruster planet-discovery-vulcanus logistic-system electric-energy-accumulators planet-discovery-fulgora
 on m7_tails repeat 15m when done m7_sent and built sv_m6s do game --file lua/tails.lua      # the last few of a list
 on m7_keep repeat 1m when alert no-research and built sv_m6s do research radar repair-pack space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba

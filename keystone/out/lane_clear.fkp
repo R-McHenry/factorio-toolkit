@@ -1,0 +1,13 @@
+fkp 3 lane_clear
+e oa inserter 42,130 N
+e ca passive-provider-chest 42,131
+e ob inserter 42,118 S
+e cb passive-provider-chest 42,117
+e p medium-electric-pole 43,118
+e q medium-electric-pole 40,122
+e d fast-inserter 109,160 W use_filters=true filters='[{"index":1,"name":"military-science-pack","quality":"normal","comparator":"="}]'
+e dc passive-provider-chest 110,160
+e r medium-electric-pole 110,161
+e s medium-electric-pole 101,161
+w 0 copper p q
+w 0 copper r s

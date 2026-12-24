@@ -7,7 +7,14 @@ from make_fulgora import fkp, S
 src = lambda name: open(os.path.join(HERE, S, "out", name)).read()
 put = lambda name, text: open(os.path.join(OUT, name), "w").write(text)
 P3 = "platform-3"      # lantern, swallow, then this one
-put("cargo_aquilo.lua", least(src("cargo_aquilo.lua")))
+t = src("cargo_aquilo.lua"); i = t.index('["3"] = {'); j = t.index("}", i)
+# two brine wells more and what warms them (make_brine.py), with the third trip
+def more(s, **k):
+    for n, c in k.items():
+        n = n.replace("_", "-"); m = re.search(r'\["%s"\] = (\d+)' % n, s); s = s[:m.start(1)] + str(int(m[1]) + c) + s[m.end(1):] if m else s + f', ["{n}"] = {c}'
+    return s
+t = t[:i] + more(t[i:j], pumpjack=2, heat_pipe=40, pipe=20, pipe_to_ground=6, medium_electric_pole=3, concrete=80, speed_module_2=6) + t[j:]
+put("cargo_aquilo.lua", least(t))
 fkp("aquilo_mark", ["r radar 300,208"])
 t = open(os.path.join(HERE, S, "spine.plan")).read().split("\n")
 i0 = next(i for i, l in enumerate(t) if l.strip() == "# aquilo {"); i1 = next(i for i, l in enumerate(t) if l.strip() == "# aquilo }"); L = t[i0 + 1:i1]
@@ -29,7 +36,7 @@ DROP = f"game --file lua/spider.lua drop platform=albatross over=aquilo x=-14 y=
 beats = [f"on boarda repeat 5m when done folda and {RAD} do game --file lua/spider.lua board x=-65 y=-279 unit=spider-g surface=gleba ship=albatross aboard={ABOARD}",
          f"on upa repeat 10m when done folda and {RAD} do game --file lua/spider.lua launch x=-65 y=-279 platform=albatross surface=gleba with=spidertron",
          f"on downa repeat 2m when done latea and {RAD} do {DROP}", f"on landa repeat 1m when done latea and {RAD} do game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=spider-a"]
-STUDY = "production-science-pack utility-science-pack stronger-explosives-3 physical-projectile-damage-6 weapon-shooting-speed-6 stronger-explosives-4 carbon-fiber rocket-turret stronger-explosives-6 asteroid-reprocessing advanced-asteroid-processing planet-discovery-aquilo"
+STUDY = "production-science-pack utility-science-pack stronger-explosives-3 physical-projectile-damage-6 weapon-shooting-speed-6 stronger-explosives-4 carbon-fiber rocket-turret stronger-explosives-6 asteroid-reprocessing advanced-asteroid-processing planet-discovery-aquilo speed-module-2"
 if __name__ == "__main__":
     ship = ["# M12a: the far freighter (written by make_aquilo.py)", "from shop",
       "[ # its pack and its floor", "  when have space-platform-starter-pack >= 1", "  game --file platform.lua create name=albatross", "  when used space-platform-starter-pack >= 3", "  at +2m", f"  game --file {S}/out/albatross_floor.lua surface={P3}",
@@ -38,5 +45,7 @@ if __name__ == "__main__":
       f"on study repeat 1m when alert no-research do research {STUDY} circuit-network automation-3 speed-module", "end +1200m", ""]
     put("../albatross.plan", "\n".join(ship))
     pad = "  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=200 calcite=1000"
+    k = next(i for i, l in enumerate(out) if "cells1a: paste" in l)
+    out[k:k] = ["  game --file out/aquilo_brine_floor.lua", "  at +10m", "  brine: paste out/aquilo_brine.fkp @0,0 ghosts on aquilo"]
     plan = ["# M12: Aquilo (written by make_aquilo.py)", "from albatross", "[ when research planet-discovery-aquilo"] + out + [pad, "  save aquilo", "]", "on study2 repeat 1m when alert no-research do research quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge"] + beats + ["end +1800m", ""]
     put("../aquilo.plan", "\n".join(plan)); print(len(ship), len(plan), "lines")

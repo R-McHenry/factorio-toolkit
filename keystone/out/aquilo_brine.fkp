@@ -1,0 +1,62 @@
+fkp 3 aquilo_brine
+e j0 pumpjack 79,2 S items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1}]}}]'
+e j1 pumpjack 90,10 S items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1}]}}]'
+e j2 pumpjack 92,17 W items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1}]}}]'
+e p0 pipe 75,11
+e p1 pipe 76,11
+e p2 pipe 77,11
+e p3 pipe 78,11
+e p4 pipe 79,11
+e p5 pipe 80,11
+e p6 pipe 81,11
+e p7 pipe 86,11
+e p8 pipe 87,11
+e p9 pipe 88,11
+e p10 pipe 88,12
+e p11 pipe 89,12
+e p12 pipe 90,12
+e p13 pipe 90,16
+e p14 pipe 90,17
+e p15 pipe 90,18
+e g0 pipe-to-ground 82,11 W
+e g1 pipe-to-ground 85,11 E
+e g2 pipe-to-ground 90,13 N
+e g3 pipe-to-ground 90,15 S
+e h0 heat-pipe 79,7
+e h1 heat-pipe 79,8
+e h2 heat-pipe 79,9
+e h3 heat-pipe 79,10
+e h4 heat-pipe 76,10
+e h5 heat-pipe 77,10
+e h6 heat-pipe 78,10
+e h7 heat-pipe 80,10
+e h8 heat-pipe 81,10
+e h9 heat-pipe 82,10
+e h10 heat-pipe 83,10
+e h11 heat-pipe 84,10
+e h12 heat-pipe 85,10
+e h13 heat-pipe 86,10
+e h14 heat-pipe 87,10
+e h15 heat-pipe 88,10
+e h16 heat-pipe 83,11
+e h17 heat-pipe 83,12
+e h18 heat-pipe 83,13
+e h19 heat-pipe 83,14
+e h20 heat-pipe 84,14
+e h21 heat-pipe 85,14
+e h22 heat-pipe 86,14
+e h23 heat-pipe 87,14
+e h24 heat-pipe 88,14
+e h25 heat-pipe 89,14
+e h26 heat-pipe 90,14
+e h27 heat-pipe 91,14
+e h28 heat-pipe 91,15
+e h29 heat-pipe 89,13
+e h30 heat-pipe 89,15
+e h31 heat-pipe 89,16
+e h32 heat-pipe 89,17
+e a medium-electric-pole 86,8
+e b medium-electric-pole 88,15
+e old medium-electric-pole 77,8
+w 0 copper a b
+w 0 copper old a

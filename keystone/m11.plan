@@ -99,6 +99,21 @@ from m10
   when built z
   save m11c
 ]
+[ # three hundred carriers more: with eighty every one was in the air, and what the shop, the yard and yellow asked for waited
+  when done s1
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @224,-16 --name roboport
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @230,-45 --name roboport
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @167,-47 --name roboport
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @254,-98 --name roboport
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @195,-28 --name roboport
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @278,-24 --name roboport
+]
 [ # purple
   when built q and built r and have foundry >= 9 and have electromagnetic-plant >= 8 and have bulk-inserter >= 10
   b: paste out/m11b.fkp @0,0 ghosts

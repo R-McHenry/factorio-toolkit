@@ -261,8 +261,5 @@ from m8b
   game --file lua/arm.lua -100,-100,360,280 firearm-magazine=12
   save guard
 ]
-[ when research physical-projectile-damage-5
-  game --file ../spine/lua/first.lua weapon-shooting-speed-5
-]
-on keep repeat 1m when alert no-research do research weapon-shooting-speed-5
+on keep repeat 1m when alert no-research do research research-speed-3
 end +1800m

@@ -1,0 +1,70 @@
+# bench: aquilo from the landing on (written by lab/landbench.py)
+from start
+game --file lua/landing.lua on=aquilo atx=-14 aty=4 ready construction-robot=50 logistic-robot=10 advanced-circuit advanced-material-processing advanced-material-processing-2 advanced-oil-processing automation automation-2 automation-science-pack battery bulk-inserter chemical-science-pack concrete construction-robotics electric-energy-accumulators electric-energy-distribution-1 electric-energy-distribution-2 electric-engine electric-mining-drill electronics engine explosives fast-inserter flammables fluid-handling gun-turret inserter-capacity-bonus-1 inserter-capacity-bonus-2 inserter-capacity-bonus-3 landfill laser logistic-robotics logistic-science-pack logistic-system logistics logistics-2 low-density-structure lubricant military military-2 military-science-pack mining-productivity-1 mining-productivity-2 modules nuclear-power oil-gathering oil-processing physical-projectile-damage-1 physical-projectile-damage-2 physical-projectile-damage-3 physical-projectile-damage-4 physical-projectile-damage-5 planet-discovery-fulgora planet-discovery-gleba planet-discovery-vulcanus plastics processing-unit production-science-pack productivity-module radar railway repair-pack research-speed-1 research-speed-2 research-speed-3 research-speed-4 robotics rocket-fuel rocket-silo rocketry solar-energy space-platform space-platform-thruster space-science-pack speed-module steam-power steel-processing stone-wall stronger-explosives-1 sulfur-processing uranium-mining uranium-processing utility-science-pack weapon-shooting-speed-1 weapon-shooting-speed-2 weapon-shooting-speed-3 weapon-shooting-speed-4 worker-robots-speed-1 worker-robots-speed-2 foundry tungsten-carbide big-mining-drill tungsten-steel metallurgic-science-pack calcite-processing holmium-processing recycling electromagnetic-plant electromagnetic-science-pack carbon-fiber agricultural-science-pack bioflux heating-tower speed-module speed-module-2 production-science-pack utility-science-pack rocket-turret planet-discovery-aquilo lithium-processing
+[ at +2s
+  game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=spider-a
+  at +5s
+  game --file lua/landing.lua on=aquilo trunk assembling-machine-2=1 burner-inserter=4 cargo-landing-pad=1 chemical-plant=3 concrete=208 fast-inserter=5 heat-exchanger=2 heat-pipe=263 heating-tower=3 ice=200 inserter=6 medium-electric-pole=30 offshore-pump=1 passive-provider-chest=3 pipe=42 pipe-to-ground=18 pumpjack=1 requester-chest=8 roboport=1 rocket-fuel=680 solar-panel=11 steam-turbine=2 storage-chest=3 transport-belt=6 underground-belt=6 logistic-robot=10
+  game --file spider.lua go -18,-2 unit=spider-a      # reaches both the pad's far side and the port
+  game --file ../spine/out/aquilo_west_floor.lua
+  at +3m
+  pad1a: paste ../spine/out/aquilo_pad.fkp @0,0 ghosts on aquilo
+  west1a: paste ../spine/out/aquilo_west.fkp @0,0 ghosts on aquilo
+  at +5m
+  when built pad1a                       # the south end first, then a stand for the north one: forty-one cells, and the spider's robots reach twenty-one
+  game --file spider.lua go -18,-16 unit=spider-a
+  at +6m
+  game --file spider.lua go 2,-16 unit=spider-a      # and one for the warm line to the east
+  when built west1a
+  save aq_west
+  game --file spider.lua go -18,-5 unit=spider-a      # from here its robots reach the towers in the north and the hearth in the south
+  at +10s
+  when arrived spider-a
+  carry rocket-fuel 30 in @-20,-23 --name heating-tower on aquilo
+  carry rocket-fuel 30 in @-20,-19 --name heating-tower on aquilo
+  carry rocket-fuel 20 in @-15,9 --name heating-tower on aquilo
+  carry rocket-fuel 120 in @-18,10 --name requester-chest on aquilo
+  carry rocket-fuel 120 in @-16,12 --name requester-chest on aquilo
+  carry ice 50 in @-24,-14 --name chemical-plant on aquilo      # the first water: each piece is 19 MJ of steam, and its own first ice takes the panels, in this dark, two hours
+  carry logistic-robot 10 in @-20,-7 --name roboport on aquilo
+  game --file out/cargo_aquilo.lua pad=-28,10 trip=2
+  game --file out/cargo_aquilo.lua pad=-28,10 trip=3 as=lines
+  at +10m                            # the hold is empty: home, for the last trip once the works ask for it
+  at +25m                            # warm, and it makes its own fuel
+  game --file spider.lua requests construction-robot=0:50 unit=spider-a
+  game --file spider.lua trash unrequested=yes unit=spider-a
+  game --file ../spine/out/aquilo_floor.lua
+  game --file ../spine/out/aquilo_lines_floor.lua
+  works1a: paste ../spine/out/aquilo.fkp @0,0 ghosts on aquilo
+  at +30m                            # concrete goes on the platforms when they lie
+  game --file ../spine/out/aquilo_floor.lua
+  game --file ../spine/out/aquilo_lines_floor.lua
+  paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
+  at +45m                            # the works make an ice platform every forty seconds, and the lines want 148: concrete on those that lie by now,
+  game --file ../spine/out/aquilo_floor.lua
+  game --file ../spine/out/aquilo_lines_floor.lua
+  paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo          # and the pieces the game would not have over open sea
+  at +45m
+  game --file ../spine/out/aquilo_floor.lua
+  game --file ../spine/out/aquilo_lines_floor.lua
+  line1a: paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
+  when built works1a and built line1a
+  save aq_works
+  game --file out/aquilo_brine_floor.lua
+  at +10m
+  brine: paste out/aquilo_brine.fkp @0,0 ghosts on aquilo
+  save aq_cells
+  cells1a: paste ../spine/out/aquilo_cells.fkp @0,0 ghosts on aquilo
+  game --file out/cargo_aquilo.lua pad=-28,10 trip=0 as=lines
+  game --file out/cargo_aquilo.lua pad=-28,10 trip=4
+  silo1a: paste ../spine/out/aquilo_silo.fkp @0,0 ghosts on aquilo
+  when built silo1a
+  decon 19,-25,21,-23 on aquilo
+  decon 19,-22,19,-21 on aquilo
+  decon 20,-27,20,-26 on aquilo
+  game --file out/cargo_aquilo.lua pad=-28,10 trip=keep
+  save aq_end
+]
+on fly repeat 1m when time > 0 do game --file lua/landing.lua on=aquilo fill
+on look repeat 1m when time > 0 do game --file lua/landing.lua on=aquilo tell
+end +600m

@@ -29,5 +29,5 @@ if __name__ == "__main__":
     for i in range(24): L += [q for y in (119, 125) for q in ["  when have firearm-magazine >= 700 and have steel-plate >= 250 and have copper-plate >= 500", c("firearm-magazine", 500, y), c("steel-plate", 250, y + 1), c("copper-plate", 500, y + 2), "  at +25m"]]
     L = L[:-1] + ["]", "[ # four turrets more to a stand, a quarter of the ring at a time, as the gun works bring them"]
     for i in range(K): L += [f"  when have gun-turret >= {min(100, 4 * len(parts[i]))}", f"  r{i}: paste out/ring_more{i}.fkp @0,0 ghosts", "  game --file lua/arm.lua -100,-100,360,280 firearm-magazine=12", "  at +25m"]
-    L = L[:-1] + ["  save guard", "]", "[ when research physical-projectile-damage-5", "  game --file ../spine/lua/first.lua weapon-shooting-speed-5", "]", "on keep repeat 1m when alert no-research do research weapon-shooting-speed-5", "end +1800m", ""]
+    L = L[:-1] + ["  save guard", "]", "on keep repeat 1m when alert no-research do research research-speed-3", "end +1800m", ""]
     open(os.path.join(HERE, "guard.plan"), "w").write("\n".join(L)); print(len(G), "stands more,", 4 * len(G), "turrets")

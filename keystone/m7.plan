@@ -11,7 +11,9 @@ paste out/fuel_tap.fkp @0,0 ghosts
   paste out/cells.fkp @0,0 ghosts
 ]
 [ when made requester-chest >= 43
-  paste out/labs_more.fkp @0,0 ghosts
+  lm: paste out/labs_more.fkp @0,0 ghosts
+  when built lm and research physical-projectile-damage-5
+  game --file ../spine/lua/first.lua weapon-shooting-speed-5      # its military packs come by robot now: the belt's lane is the white ones'
 ]
 [ when made requester-chest >= 8
   paste out/silostore.fkp @0,0 ghosts
