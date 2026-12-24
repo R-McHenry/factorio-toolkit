@@ -2132,6 +2132,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     paste out/loops_home.fkp @0,0 ghosts      # more ways round for the grid, which grew as a tree (make_loops.py)
     paste out/mall_up.fkp @0,0 ghosts
     paste out/fuel_tap.fkp @0,0 ghosts
+    paste out/stone_pit.fkp @0,0 ghosts
     [ when made requester-chest >= 1 and research logistic-system
       decon -3,-13,-3,-13
       decon 417,84,417,84

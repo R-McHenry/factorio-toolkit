@@ -1,0 +1,10 @@
+fkp 3 stone_pit
+e o medium-electric-pole 71,-10
+e p medium-electric-pole 70,-17
+e a0 electric-mining-drill 68,-18 E
+e b0 electric-mining-drill 72,-18 W
+e c0 passive-provider-chest 70,-18
+e a1 electric-mining-drill 68,-21 E
+e b1 electric-mining-drill 72,-21 W
+e c1 passive-provider-chest 70,-21
+w 0 copper o p
