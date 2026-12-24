@@ -3899,6 +3899,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       m10_b2: paste out/m10b.fkp @0,0 ghosts
       when built m10_b1 and built m10_b2
       paste out/m10b_ore.fkp @0,0 ghosts force
+      paste out/copper_share.fkp @0,0 ghosts force      # the two copper lines shared out (the third beside them is coal): the foundries take half of one, and the drills of the other stand
       sv_m10b: save m10b
     ]
     [ when have big-mining-drill >= 12 and made fast-transport-belt >= 580 and made fast-underground-belt >= 6 and made fast-splitter >= 4      # the third iron, before the near field is worked out (make_farore.py)

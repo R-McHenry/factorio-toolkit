@@ -237,6 +237,7 @@ game --file ../spine/lua/limit.lua 304,185 6000
   b2: paste out/m10b.fkp @0,0 ghosts
   when built b1 and built b2
   paste out/m10b_ore.fkp @0,0 ghosts force
+  paste out/copper_share.fkp @0,0 ghosts force      # the two copper lines shared out (the third beside them is coal): the foundries take half of one, and the drills of the other stand
   save m10b
 ]
 [ when have big-mining-drill >= 12 and made fast-transport-belt >= 580 and made fast-underground-belt >= 6 and made fast-splitter >= 4      # the third iron, before the near field is worked out (make_farore.py)
