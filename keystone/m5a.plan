@@ -30,15 +30,15 @@ w: paste out/m5a_way.fkp @0,0 ghosts
   at +2m
   carry iron-ore 44 in @59,37 --name steel-chest
   when research uranium-processing
-  recipe @286,198 assembling-machine-2 centrifuge
+  recipe @286,186 assembling-machine-2 centrifuge
   when have steel-plate >= 200
-  carry steel-plate 200 in @289,197 --name steel-chest
+  carry steel-plate 200 in @289,185 --name steel-chest
   when have iron-gear-wheel >= 400
-  carry iron-gear-wheel 400 in @289,198 --name steel-chest
+  carry iron-gear-wheel 400 in @289,186 --name steel-chest
   when have advanced-circuit >= 400
-  carry advanced-circuit 400 in @289,199 --name steel-chest
+  carry advanced-circuit 400 in @289,187 --name steel-chest
   when have concrete >= 400
-  carry concrete 400 in @286,201 --name steel-chest
+  carry concrete 400 in @286,183 --name steel-chest
 ]
 on keep repeat 1m when alert no-research do research uranium-mining nuclear-power solar-energy
 on tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)

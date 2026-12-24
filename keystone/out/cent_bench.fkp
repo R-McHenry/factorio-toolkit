@@ -1,18 +1,18 @@
 fkp 3 cent_bench
-e m assembling-machine-2 286,198
-e h0 fast-inserter 288,197 E
-e h1 fast-inserter 288,198 E
-e h2 fast-inserter 288,199 E
-e c0 steel-chest 289,197
-e c1 steel-chest 289,198
-e c2 steel-chest 289,199
-e h3 fast-inserter 286,200 S
-e c3 steel-chest 286,201
-e o inserter 287,200 N
-e oc passive-provider-chest 287,201
-e p medium-electric-pole 290,196
-e r medium-electric-pole 288,202
-e q medium-electric-pole 288,192
+e m assembling-machine-2 286,186
+e h0 fast-inserter 288,185 E
+e h1 fast-inserter 288,186 E
+e h2 fast-inserter 288,187 E
+e c0 steel-chest 289,185
+e c1 steel-chest 289,186
+e c2 steel-chest 289,187
+e h3 fast-inserter 286,184 N
+e c3 steel-chest 286,183
+e o inserter 287,184 S
+e oc passive-provider-chest 287,183
+e p medium-electric-pole 290,184
+e r medium-electric-pole 284,184
+e q medium-electric-pole 294,184
 e k inserter 62,39 N
 e kc passive-provider-chest 62,40
 w 0 copper p q

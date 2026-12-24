@@ -39,8 +39,9 @@ paste out/yard_frame.fkp @0,0 ghosts
   paste out/pad_frame.fkp @0,0 ghosts
   l: paste out/pad.fkp @0,0 ghosts
   when built l
-  request @38,157 cargo-landing-pad space-science-pack=400
   save m6p
+  when research physical-projectile-damage-5 and research weapon-shooting-speed-4      # the military packs use the same lane: white ones only when the last of those is eaten, or neither gets by the other
+  request @38,157 cargo-landing-pad space-science-pack=400
 ]
 y: paste out/yard.fkp @0,0 ghosts
 [ when built y and research solar-energy and used space-platform-starter-pack >= 1

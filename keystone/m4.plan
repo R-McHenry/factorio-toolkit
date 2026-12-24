@@ -80,6 +80,7 @@ paste out/m4_frame.fkp @0,0 ghosts force
   when have processing-unit >= 200
   carry processing-unit 200 in @69,37 --name steel-chest
   when made rocket-silo >= 1
+  recipe @66,37 assembling-machine-2 asteroid-collector      # or it hoards the concrete of a second silo
   save m4s
 ]
 [ when built m and research logistic-robotics      # carrier robots, which hand the silo what a platform asks for: M4's robot works turns to them, red circuits by robot
