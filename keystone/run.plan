@@ -3934,4 +3934,4 @@ on aquilo_upa repeat 10m when done aquilo_folda and stands radar < 4 and built s
 on aquilo_downa repeat 2m when done aquilo_latea and stands radar < 4 and built sv_albatross do game --file lua/spider.lua drop platform=albatross over=aquilo x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=253 rocket-fuel=40
 on aquilo_landa repeat 1m when done aquilo_latea and stands radar < 4 and built sv_albatross do game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=spider-a
 on ram_edge repeat 1m when done ram_sail and built sv_aquilo do game --file lua/edge_tell.lua
-end +1800m
+end +4800m
