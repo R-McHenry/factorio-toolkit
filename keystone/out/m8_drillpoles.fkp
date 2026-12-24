@@ -1,0 +1,52 @@
+fkp 3 m8_drillpoles
+e p0 medium-electric-pole 383,-141
+e p1 medium-electric-pole 390,-141
+e p2 medium-electric-pole 525,-86
+e p3 medium-electric-pole 525,-75
+e p4 medium-electric-pole 525,-69
+e p5 medium-electric-pole 534,-90
+e p6 medium-electric-pole 534,-86
+e p7 medium-electric-pole 534,-84
+e p8 medium-electric-pole 534,-83
+e p9 medium-electric-pole 534,-76
+e p10 medium-electric-pole 534,-75
+e p11 medium-electric-pole 534,-69
+e p12 medium-electric-pole 541,-90
+e p13 medium-electric-pole 541,-86
+e p14 medium-electric-pole 541,-83
+e p15 medium-electric-pole 541,-76
+e p16 medium-electric-pole 541,-75
+e p17 medium-electric-pole 541,-69
+e p18 medium-electric-pole 542,-92
+e p19 medium-electric-pole 542,-63
+e p20 medium-electric-pole 548,-90
+e p21 medium-electric-pole 548,-83
+e p22 medium-electric-pole 548,-76
+e p23 medium-electric-pole 548,-69
+e p24 medium-electric-pole 555,-90
+e p25 medium-electric-pole 555,-83
+e p26 medium-electric-pole 555,-76
+e p27 medium-electric-pole 555,-69
+w 0 copper p8 p7
+w 0 copper p9 p10
+w 0 copper p15 p16
+w 0 copper p12 p18
+w 0 copper p8 p6
+w 0 copper p14 p13
+w 0 copper p5 p6
+w 0 copper p12 p13
+w 0 copper p11 p10
+w 0 copper p17 p16
+w 0 copper p17 p19
+w 0 copper p20 p18
+w 0 copper p5 p12
+w 0 copper p20 p24
+w 0 copper p20 p21
+w 0 copper p24 p25
+w 0 copper p8 p9
+w 0 copper p14 p15
+w 0 copper p21 p22
+w 0 copper p25 p26
+w 0 copper p22 p23
+w 0 copper p26 p27
+w 0 copper p0 p1

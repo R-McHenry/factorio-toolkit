@@ -23,11 +23,11 @@ stage("M3", "Far copper and its smelters; the seven wells; stone", "M2 R1", .75,
 stage("M4", "Rocket parts on plain machines: structures, blue circuits, rocket fuel, 0.3 a second each", "M3", 1, "lds=.3 pu=.3 rf=.3", "iron=11 copper=18 coal=1.5 crude=60 power=6", "processing-units modules", "acid lubricant", research=1000, where="170..316, 92..245; its own seven wells", module="BlueCircuits, Structures, RocketFuel, Refinery3: 0.37, 0.3 and 0.3 a second measured on M1's base with M3, put down free")
 stage("M5a", "The fuel works: uranium and cells for the kit's reactors, whose own 100 are gone by hour 12", "M4", .8, "cells=.01", "power=3", "cells", "acid lubricant", research=150, where="uranium 418,96; acid from M4's at 296,150 along row 151", module="Spine's uranium works; our way there drawn (make_m5a.py). Four centrifuges to be made by hand of a bench")
 stage("M5", "Lasting power: four reactors", "M5a", 4, "power=480", "power=2", "nuclear", "cells", research=800, where="443,63, by the eastern lake", module="Spine's plant: 4 reactors, 48 exchangers, 96 turbines, 196 heat pipes, some 21,000 plates and parts for its first half")
-stage("M6", "First silo, white science, the first freighter", "M4", 2, "white=.5 launch=.0064", "lds=.28 pu=.28 rf=.28 power=3", "silo freighters space", "processing-units robots-many", launches=33, research=3000, where="286,178", module="Silo (drawn in m4.fk); Spine's Lantern (261 floor, 7 launches) and Swallow (908 floor, 24), two starter packs. Four productivity modules in the silo: 43 of each part a launch, one in 156 s: 1.5 hours")
+stage("M8b", "The second far oil, the next iron field, five times the coal", "M3 M2", 1.3, "iron=30 coal=52", "power=6", "", "land-cleared robots-many", where="-202,-618 (4.6M); 460,-224")
+stage("M6", "First silo, white science, the first freighter", "M4 M8b", 2, "white=.5 launch=.0064", "lds=.28 pu=.28 rf=.28 power=3", "silo freighters space", "processing-units robots-many", launches=33, research=3000, where="286,178", module="Silo (drawn in m4.fk); Spine's Lantern (261 floor, 7 launches) and Swallow (908 floor, 24), two starter packs. Floor is steel, 20 a piece: 20,000 for both, 6 a second out of 48 furnaces for an hour. Four productivity modules in the silo: 43 of each part a launch, one in 156 s: 1.5 hours")
 stage("M7", "Vulcanus", "M6", 4, "metal=.6 tungsten=.3", "", "foundries tungsten", "freighters armed-spider space", launches=30, research=1000, where="Spine's site, 4,-85", module="Spine's works put down free: 36 packs a minute, 18 launches and the silo's parts")
 stage("M8", "Fulgora", "M6", 4, "electro=.29 holmium=.6", "", "em-plants superconductor holmium-known", "freighters space", launches=30, research=1000, where="Spine's site, -46,-104", module="Spine's works put down free: 17 packs a minute, 24 launches and the silo's parts")
 stage("M9", "Gleba", "M6", 5.6, "agri=.5 carbonfibre=.4", "", "biolab-eggs bioflux carbon-known", "freighters space armed-spider", launches=30, research=1500, where="its own", module="served by the one freighter too: its trips take minutes, its loads hours of launching")
-stage("M8b", "The second far oil, the next iron field, five times the coal", "M3 M2", 1.3, "iron=30 coal=52", "power=6", "", "land-cleared robots-many", where="-202,-618 (4.6M); 460,-224")
 stage("M10", "Home rebuilt with foundries and plants: purple and yellow for the first time, 60 of each pack", "M7 M8 M8b M5", 2.5, "iron=50 copper=45 lds=.8 pu=1.17 rf=.8 launch=.016 red=.5 green=.5 blue=.5 purple=1 yellow=1 white=.5 steel=5 crude=276 military=.5", "iron=39 copper=42 stone=2.5 crude=220 coal=48 power=172", "four-silos beacons electric-furnaces pumpjack-modules", "foundries em-plants modules nuclear", launches=10, research=1500, where="beside the silos; the bus's south", module="LowDensity (0.85/s measured), 2 x Processors, RocketFuel, four silos: benched together, 58 launches an hour on 13 iron, 21 copper and 140 crude a second")
 stage("M11", "Biolabs", "M9 M10", .7, "lab=1", "power=20", "biolabs", "biolab-eggs modules", research=4500, where="where the labs were")
 stage("M12", "A ship for Aquilo, and Aquilo", "M11", 3.5, "cryo=.4 lithium=.8 quantum=.55 power=100", "pu=.2", "quantum fusion", "foundries em-plants carbon-known holmium-known four-silos", launches=70, research=10000, where="Spine's site at 0,0; brine at 79..92, 2..17", module="FusionPlant (100 MW measured), Quantum<6> (414 in the first 12 minutes on the bench); Spine's works with brine to spare: 24 packs a minute, 31 launches and concrete, silo. Lithium only with speed-2 modules and four beacons at each of three brine wells")
@@ -39,7 +39,8 @@ NEED = {"metal": (9000, 0), "electro": (8500, 0), "agri": (14300, 2000), "cryo":
 # Coal made into oil (after Vulcanus, 500 units): a refinery burns 2 coal a second and is worth 11.5 crude; M10 has 24 of them.
 # Oil. A well gives its yield (100% = 10 crude a second) and loses 12% of what is left in an hour of pumping, down to 2 a second; measured on home's three wells. Fields: when a stage has them, what they start with, how many wells.
 WELLS = {"F6": (27, 3), "M3": (98, 7), "M8b": (153, 11)}
-ONCE = set()                          # stages whose crude is drawn only while they run
+ONCE = set()
+WHILE = {"M6": {"iron": 30, "copper": 3, "power": 4}}      # drawn only while the stage runs: the floor of the station and the freighter                          # stages whose crude is drawn only while they run
 def oil(end, step=.05):
     """Hours in which the wells give less than what is asked: (from, to, worst gap, asked then). Crude in `gives` is steady (coal made into oil), WELLS run down as they are pumped."""
     t, left, bad = 0, {k: 1.0 for k in WELLS}, []
@@ -71,6 +72,8 @@ def check():
             flow[k] -= v
             if k == "crude": continue      # oil() looks at it hour by hour
             if flow[k] < -1e-6: holes.append(f"{s['id']} ({s['name']}): {k} is short by {-flow[k]:.2g} a second from hour {end[s['id']]:.1f}")
+        for k, v in WHILE.get(s["id"], {}).items():
+            if flow[k] < v: holes.append(f"{s['id']} ({s['name']}): {k} is short by {v - flow[k]:.2g} a second while it runs")
         for n in s["has"]: have.setdefault(n, s["id"])
     # rockets: what has been asked for by the end of a stage against what the silos standing could have sent by then
     rate = [(end[s["id"]], s["gives"]["launch"]) for s in S if "launch" in s["gives"]]

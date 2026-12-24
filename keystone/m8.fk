@@ -1,0 +1,47 @@
+# M8b, the floor works: the iron field south of the far copper, smelted beside itself. Four Mines (32 ore a second), four rows of 12 steel furnaces for plates, each straight into a row of 12 for steel, and one bench of
+# platform floor behind each steel row: 6 steel a second, 0.3 floor. Cable from a small row on M3's copper ore. What it makes leaves on one belt in the south-west: floor on it.
+import Mine from "modules/mine.fk"
+import SmeltRow from "modules/smelt.fk"
+import Assembler from "machines.fk"
+box (140, -190) (600, 260)
+m1 = Mine<ore=iron-ore, n=4> @(528, -88)
+m2 = Mine<ore=iron-ore, n=4> @(528, -81)
+m3 = Mine<ore=iron-ore, n=4> @(528, -74)
+m4 = Mine<ore=iron-ore, n=4> @(528, -67)
+p1 = SmeltRow<makes=iron-plate, from=iron-ore, n=12, furnace=steel-furnace> @(508, -94, rot 2)
+p2 = SmeltRow<makes=iron-plate, from=iron-ore, n=12, furnace=steel-furnace> @(508, -84, rot 2)
+p3 = SmeltRow<makes=iron-plate, from=iron-ore, n=12, furnace=steel-furnace> @(508, -74, rot 2)
+p4 = SmeltRow<makes=iron-plate, from=iron-ore, n=12, furnace=steel-furnace> @(508, -64, rot 2)
+s1 = SmeltRow<makes=steel-plate, from=iron-plate, n=12, furnace=steel-furnace> @(478, -94, rot 2)
+s2 = SmeltRow<makes=steel-plate, from=iron-plate, n=12, furnace=steel-furnace> @(478, -84, rot 2)
+s3 = SmeltRow<makes=steel-plate, from=iron-plate, n=12, furnace=steel-furnace> @(478, -74, rot 2)
+s4 = SmeltRow<makes=steel-plate, from=iron-plate, n=12, furnace=steel-furnace> @(478, -64, rot 2)
+cr = SmeltRow<makes=copper-plate, from=copper-ore, n=6, furnace=steel-furnace> @(478, -104, rot 2)
+k = Mine<ore=coal, n=2> @(396, -139, rot 2)
+c1 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(446, -99)
+c2 = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(446, -79)
+f1 = Assembler<entity=assembling-machine-2, recipe=space-platform-foundation> @(446, -92)
+f2 = Assembler<entity=assembling-machine-2, recipe=space-platform-foundation> @(446, -85)
+f3 = Assembler<entity=assembling-machine-2, recipe=space-platform-foundation> @(446, -73)
+f4 = Assembler<entity=assembling-machine-2, recipe=space-platform-foundation> @(446, -66)
+ports = Literal<file="ents/m8_ports.ent"> @(0, 0)
+port cuo: in copper-ore @(505, -141, e) rate=3.2/s
+port out: out space-platform-foundation @(434, -56, s) rate=0.3/s
+net o1: m1.out -> p1.from
+net o2: m2.out -> p2.from
+net o3: m3.out -> p3.from
+net o4: m4.out -> p4.from
+net i1: p1.out -> s1.from
+net i2: p2.out -> s2.from
+net i3: p3.out -> s3.from
+net i4: p4.out -> s4.from
+net co: cuo -> cr.from
+net kk: k.out -> p1.coal, p2.coal, p3.coal, p4.coal, s1.coal, s2.coal, s3.coal, s4.coal, cr.coal
+net cu: cr.out -> c1.feed, c2.feed
+net ca: c1.take -> f1.feed, f2.feed
+net cb: c2.take -> f3.feed, f4.feed
+net t1: s1.out -> f1.feed
+net t2: s2.out -> f2.feed
+net t3: s3.out -> f3.feed
+net t4: s4.out -> f4.feed
+net fl limited "the silo's end stops both by the robots' stock": f1.take, f2.take, f3.take, f4.take -> out

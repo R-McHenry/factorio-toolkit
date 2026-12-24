@@ -147,6 +147,14 @@ paste out/m3_frame.fkp @0,0 ghosts force
   game --file lua/arm.lua 529,-173,537,-167 firearm-magazine=10
   k5: paste out/guns12.fkp @508,-160 ghosts force
   game --file lua/arm.lua 507,-161,515,-155 firearm-magazine=10
+  c0: paste out/guns12.fkp @364,-155 ghosts force      # the far coal's
+  game --file lua/arm.lua 363,-156,371,-150 firearm-magazine=10
+  c1: paste out/guns12.fkp @392,-170 ghosts force      # the far coal's
+  game --file lua/arm.lua 391,-171,399,-165 firearm-magazine=10
+  c2: paste out/guns12.fkp @422,-150 ghosts force      # the far coal's
+  game --file lua/arm.lua 421,-151,429,-145 firearm-magazine=10
+  c3: paste out/guns12.fkp @380,-128 ghosts force      # the far coal's
+  game --file lua/arm.lua 379,-129,387,-123 firearm-magazine=10
 ]
 on keep repeat 1m when alert no-research do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3
 on then repeat 1m when alert no-research and research research-speed-3 do research modules speed-module productivity-module research-speed-4 mining-productivity-2 logistics-2 electric-energy-distribution-2

@@ -1,0 +1,18 @@
+# M8b, the floor works, from ghosts on M4's base: the second iron field smelted to steel beside itself, and platform floor out of it, 0.3 a second, by belt to the silo.
+from m4b
+decon 506,-142,506,-142                    # for the splitter into M3's copper ore
+paste out/m8_frame.fkp @0,0 ghosts force
+[ r: paste out/m8_ports.fkp @0,0 ghosts force
+  when built r
+  paste out/m8_drillpoles.fkp @0,0 ghosts
+  m: paste out/m8_mine.fkp @0,0 ghosts force
+  t: paste out/m8_tap.fkp @0,0 ghosts
+  l: paste out/m8_trunk.fkp @0,0 ghosts force
+  w: paste out/m8.fkp @0,0 ghosts force
+  when built m and built l and built w and built t
+  save m8b
+  when made space-platform-foundation >= 300
+  save m8
+]
+on keep repeat 1m when alert no-research do research stone-wall military-2 military-science-pack bulk-inserter inserter-capacity-bonus-1
+end +180m

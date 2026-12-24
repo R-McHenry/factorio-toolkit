@@ -174,7 +174,7 @@ paste out/m4_frame.fkp @0,0 ghosts force
   carry electric-engine-unit 200 in @69,38 --name steel-chest
   at +2m
   when have processing-unit >= 200
-  carry processing-unit 200 in @69,38 --name steel-chest
+  carry processing-unit 200 in @69,37 --name steel-chest
   when made rocket-silo >= 1
   save m4s
 ]
