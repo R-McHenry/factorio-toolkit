@@ -65,4 +65,4 @@ if __name__ == "__main__":
     out = [l for l in out if "board x=6 y=-10" not in l]
     plan = ["# M9: Gleba (written by make_gleba.py)", "from fulgora", "[ # concrete for the pad, the towers and the silo"] + concrete(1300) + arms + block(fill) + two + block(one) + ["[ when research planet-discovery-gleba"] + out + ["  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26 carbon-fiber=100", "  save gleba", "]",
         "on keep repeat 1m when alert no-research do research rocketry productivity-module planet-discovery-gleba"] + beats + ["end +900m", ""]
-    put("../gleba.plan", "\n".join(plan))
+    put("../gleba.plan", ahead("\n".join(plan), "cargo_gleba", "-84,-278", [("heat1g", "heating-tower", 2, "3"), ("yports1g", "roboport", 5, "4"), ("silo1g", "assembling-machine-2", 1, "0")]))

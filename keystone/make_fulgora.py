@@ -56,4 +56,4 @@ if __name__ == "__main__":
     bulk += ["  at +2m", "  when have advanced-circuit >= 30", f"  carry advanced-circuit 30 in @{chests[2][0]},{chests[2][1]} --name steel-chest", "]"]
     plan = ["# M8: Fulgora (written by make_fulgora.py)", "from m7", "[ # concrete for the pad, trip 2 and the silo"] + concrete(1800) + block(one) + block(two) + block(three) + bulk + ["[ when research planet-discovery-fulgora"] + out + ["  game --file out/cargo_yard.lua hub=swallow trip=plants as=yardf", "  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26", "  save fulgora", "]",
         "on keep repeat 1m when alert no-research do research planet-discovery-fulgora electric-energy-accumulators bulk-inserter logistics-2 planet-discovery-gleba"] + beats + ["end +600m", ""]
-    open(os.path.join(HERE, "fulgora.plan"), "w").write("\n".join(plan))
+    open(os.path.join(HERE, "fulgora.plan"), "w").write(ahead("\n".join(plan), "cargo_fulgora", "-4,-10", [("scrap1", "boiler", 4, "3"), ("works1f", "offshore-pump", 1, "4"), ("silo1f", "assembling-machine-2", 1, "0")]))

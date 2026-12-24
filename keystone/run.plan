@@ -2498,8 +2498,6 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file spider.lua go 50,20 100,60 146,72 100,60 50,20 -2,-32     # it shows the ground the lines cross
       when built m7_works1
       paste out/vulcan_caps.fkp @0,0 ghosts force on vulcanus      # her makers of drills and foundries know an end
-      game --file out/cargo_vulcanus.lua pad=-10,-42 trip=3
-      game --file out/cargo_vulcanus.lua hub=swallow trip=3
       m7_coal1v: paste ../spine/out/vulcan_coal.fkp @0,0 ghosts on vulcanus
       m7_lime1v: paste ../spine/out/vulcan_calcite.fkp @0,0 ghosts on vulcanus
       m7_acid1v: paste ../spine/out/vulcan_acid.fkp @0,0 ghosts on vulcanus
@@ -2544,8 +2542,6 @@ paste out/opening_frame.fkp @0,0 ghosts
       when built m7_ore1v
       m7_cast1v: paste ../spine/out/vulcanus_cast.fkp @0,0 ghosts on vulcanus
       when built m7_coal1v and built m7_acid1v and built m7_lime1v and built m7_cast1v
-      game --file out/cargo_vulcanus.lua pad=-10,-42 trip=4
-      game --file out/cargo_vulcanus.lua hub=swallow trip=4
       m7_silo1v: paste ../spine/out/vulcanus_silo.fkp @0,0 ghosts on vulcanus
       when built m7_silo1v
       decon 7,-46,11,-44 on vulcanus                # the silo's maker: left standing, it hoards the rockets' parts for a second one
@@ -2985,6 +2981,23 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +3m
       game --file lua/creep.lua back port=448,22 reach=70 keep=455,-51,464,-44;483,-47,492,-40;509,-44,518,-37;433,-31,442,-24;452,-31,461,-24;433,19,442,26;452,19,461,26
     ]
+    [ when done m7_works1      # landed (base.py, ahead)
+      at +1m
+      when ghosts steam-turbine < 5
+      game --file out/cargo_vulcanus.lua pad=-10,-42 trip=3
+      game --file out/cargo_vulcanus.lua hub=swallow trip=3
+    ]
+    [ when done m7_acid1v      # landed (base.py, ahead)
+      at +1m
+      when ghosts pumpjack < 4
+      game --file out/cargo_vulcanus.lua pad=-10,-42 trip=4
+      game --file out/cargo_vulcanus.lua hub=swallow trip=4
+    ]
+    [ when done m7_silo1v      # landed (base.py, ahead)
+      at +1m
+      when ghosts assembling-machine-2 < 1 or built m7_silo1v
+      game --file out/cargo_vulcanus.lua hub=swallow trip=0
+    ]
   )
 ]
 # ---- fulgora
@@ -3186,12 +3199,8 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/route.lua name=swallow home=firearm-magazine<1000 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:loaded fulgora:quiet>60
       fulgora_scrap1: paste ../spine/out/scrap.fkp @0,0 ghosts on fulgora
       when built fulgora_scrap1
-      game --file out/cargo_fulgora.lua pad=-4,-10 trip=3
-      game --file out/cargo_fulgora.lua hub=swallow trip=3
       fulgora_works1f: paste ../spine/out/fulgora.fkp @0,0 ghosts on fulgora
       when built fulgora_works1f
-      game --file out/cargo_fulgora.lua pad=-4,-10 trip=4
-      game --file out/cargo_fulgora.lua hub=swallow trip=4
       fulgora_silo1f: paste ../spine/out/fulgora_silo.fkp @0,0 ghosts on fulgora
       when built fulgora_silo1f
       decon 13,-14,17,-12 on fulgora                # the silo's maker: left standing, it hoards the rockets' parts for a second one
@@ -3203,6 +3212,23 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_yard.lua hub=swallow trip=plants as=yardf
       request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26
       sv_fulgora: save fulgora
+    ]
+    [ when done fulgora_scrap1      # landed (base.py, ahead)
+      at +1m
+      when ghosts boiler < 4
+      game --file out/cargo_fulgora.lua pad=-4,-10 trip=3
+      game --file out/cargo_fulgora.lua hub=swallow trip=3
+    ]
+    [ when done fulgora_works1f      # landed (base.py, ahead)
+      at +1m
+      when ghosts offshore-pump < 1
+      game --file out/cargo_fulgora.lua pad=-4,-10 trip=4
+      game --file out/cargo_fulgora.lua hub=swallow trip=4
+    ]
+    [ when done fulgora_silo1f      # landed (base.py, ahead)
+      at +1m
+      when ghosts assembling-machine-2 < 1 or built fulgora_silo1f
+      game --file out/cargo_fulgora.lua hub=swallow trip=0
     ]
   )
 ]
@@ -3647,8 +3673,6 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file ../spine/out/gleba_fill.lua
       at +2m
       gleba_works1g: paste out/gleba.fkp @0,0 ghosts on gleba
-      game --file out/cargo_gleba.lua pad=-84,-278 trip=3
-      game --file out/cargo_gleba.lua hub=swallow trip=3
       # both fields on their own soil: ports and poles, then ground under the belts, then the belts
       gleba_jports1g: paste ../spine/out/gleba_jelly_ports.fkp @0,0 ghosts on gleba
       gleba_yports1g: paste ../spine/out/gleba_yumako_ports.fkp @0,0 ghosts on gleba
@@ -3711,8 +3735,6 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +10m
       gleba_cells1g: paste ../spine/out/gleba_cells.fkp @0,0 ghosts on gleba
       when built gleba_cells1g
-      game --file out/cargo_gleba.lua pad=-84,-278 trip=4
-      game --file out/cargo_gleba.lua hub=swallow trip=4
       gleba_silo1g: paste ../spine/out/gleba_silo.fkp @0,0 ghosts on gleba
       when built gleba_silo1g
       decon -76,-274,-73,-272 on gleba              # the silo's maker: left standing, it hoards the rockets' parts for a second one
@@ -3725,6 +3747,23 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100,low-density-structure>60,processing-unit>60 vulcanus:metallurgic-science-pack>600,quiet>60,ice>100 gleba:agricultural-science-pack>450 fulgora:electromagnetic-science-pack>300,quiet>60
       request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26 carbon-fiber=100
       sv_gleba: save gleba
+    ]
+    [ when done gleba_heat1g      # landed (base.py, ahead)
+      at +1m
+      when ghosts heating-tower < 2
+      game --file out/cargo_gleba.lua pad=-84,-278 trip=3
+      game --file out/cargo_gleba.lua hub=swallow trip=3
+    ]
+    [ when done gleba_yports1g      # landed (base.py, ahead)
+      at +1m
+      when ghosts roboport < 5
+      game --file out/cargo_gleba.lua pad=-84,-278 trip=4
+      game --file out/cargo_gleba.lua hub=swallow trip=4
+    ]
+    [ when done gleba_silo1g      # landed (base.py, ahead)
+      at +1m
+      when ghosts assembling-machine-2 < 1 or built gleba_silo1g
+      game --file out/cargo_gleba.lua hub=swallow trip=0
     ]
   )
 ]

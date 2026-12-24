@@ -260,8 +260,6 @@ paste out/fuel_tap.fkp @0,0 ghosts
   game --file spider.lua go 50,20 100,60 146,72 100,60 50,20 -2,-32     # it shows the ground the lines cross
   when built works1
   paste out/vulcan_caps.fkp @0,0 ghosts force on vulcanus      # her makers of drills and foundries know an end
-  game --file out/cargo_vulcanus.lua pad=-10,-42 trip=3
-  game --file out/cargo_vulcanus.lua hub=swallow trip=3
   coal1v: paste ../spine/out/vulcan_coal.fkp @0,0 ghosts on vulcanus
   lime1v: paste ../spine/out/vulcan_calcite.fkp @0,0 ghosts on vulcanus
   acid1v: paste ../spine/out/vulcan_acid.fkp @0,0 ghosts on vulcanus
@@ -306,8 +304,6 @@ paste out/fuel_tap.fkp @0,0 ghosts
   when built ore1v
   cast1v: paste ../spine/out/vulcanus_cast.fkp @0,0 ghosts on vulcanus
   when built coal1v and built acid1v and built lime1v and built cast1v
-  game --file out/cargo_vulcanus.lua pad=-10,-42 trip=4
-  game --file out/cargo_vulcanus.lua hub=swallow trip=4
   silo1v: paste ../spine/out/vulcanus_silo.fkp @0,0 ghosts on vulcanus
   when built silo1v
   decon 7,-46,11,-44 on vulcanus                # the silo's maker: left standing, it hoards the rockets' parts for a second one
@@ -746,6 +742,23 @@ paste out/fuel_tap.fkp @0,0 ghosts
   game --file lua/creep.lua go port=448,22 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
   at +3m
   game --file lua/creep.lua back port=448,22 reach=70 keep=455,-51,464,-44;483,-47,492,-40;509,-44,518,-37;433,-31,442,-24;452,-31,461,-24;433,19,442,26;452,19,461,26
+]
+[ when done works1      # landed (base.py, ahead)
+  at +1m
+  when ghosts steam-turbine < 5
+  game --file out/cargo_vulcanus.lua pad=-10,-42 trip=3
+  game --file out/cargo_vulcanus.lua hub=swallow trip=3
+]
+[ when done acid1v      # landed (base.py, ahead)
+  at +1m
+  when ghosts pumpjack < 4
+  game --file out/cargo_vulcanus.lua pad=-10,-42 trip=4
+  game --file out/cargo_vulcanus.lua hub=swallow trip=4
+]
+[ when done silo1v      # landed (base.py, ahead)
+  at +1m
+  when ghosts assembling-machine-2 < 1 or built silo1v
+  game --file out/cargo_vulcanus.lua hub=swallow trip=0
 ]
 on tails repeat 15m when done sent do game --file lua/tails.lua      # the last few of a list
 on clean repeat 10m when research efficiency-module and made efficiency-module >= 12 do game --file lua/clean.lua efficiency-module electric-mining-drill pumpjack big-mining-drill assembling-machine-2 assembling-machine-1 chemical-plant oil-refinery      # what holds no module yet, drills first, as far as the stock goes

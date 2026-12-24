@@ -225,8 +225,6 @@ from fulgora
   game --file ../spine/out/gleba_fill.lua
   at +2m
   works1g: paste out/gleba.fkp @0,0 ghosts on gleba
-  game --file out/cargo_gleba.lua pad=-84,-278 trip=3
-  game --file out/cargo_gleba.lua hub=swallow trip=3
   # both fields on their own soil: ports and poles, then ground under the belts, then the belts
   jports1g: paste ../spine/out/gleba_jelly_ports.fkp @0,0 ghosts on gleba
   yports1g: paste ../spine/out/gleba_yumako_ports.fkp @0,0 ghosts on gleba
@@ -289,8 +287,6 @@ from fulgora
   at +10m
   cells1g: paste ../spine/out/gleba_cells.fkp @0,0 ghosts on gleba
   when built cells1g
-  game --file out/cargo_gleba.lua pad=-84,-278 trip=4
-  game --file out/cargo_gleba.lua hub=swallow trip=4
   silo1g: paste ../spine/out/gleba_silo.fkp @0,0 ghosts on gleba
   when built silo1g
   decon -76,-274,-73,-272 on gleba              # the silo's maker: left standing, it hoards the rockets' parts for a second one
@@ -303,6 +299,23 @@ from fulgora
   game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100,low-density-structure>60,processing-unit>60 vulcanus:metallurgic-science-pack>600,quiet>60,ice>100 gleba:agricultural-science-pack>450 fulgora:electromagnetic-science-pack>300,quiet>60
   request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26 carbon-fiber=100
   save gleba
+]
+[ when done heat1g      # landed (base.py, ahead)
+  at +1m
+  when ghosts heating-tower < 2
+  game --file out/cargo_gleba.lua pad=-84,-278 trip=3
+  game --file out/cargo_gleba.lua hub=swallow trip=3
+]
+[ when done yports1g      # landed (base.py, ahead)
+  at +1m
+  when ghosts roboport < 5
+  game --file out/cargo_gleba.lua pad=-84,-278 trip=4
+  game --file out/cargo_gleba.lua hub=swallow trip=4
+]
+[ when done silo1g      # landed (base.py, ahead)
+  at +1m
+  when ghosts assembling-machine-2 < 1 or built silo1g
+  game --file out/cargo_gleba.lua hub=swallow trip=0
 ]
 on keep repeat 1m when alert no-research do research rocketry productivity-module planet-discovery-gleba
 on boardg repeat 5m when done foldg and stands radar < 3 do game --file lua/spider.lua board x=6 y=-10 unit=spider-f surface=fulgora ship=swallow aboard=cargo-landing-pad:1,roboport:1,solar-panel:11,storage-chest:4,medium-electric-pole:22,requester-chest:4,inserter:5,assembling-machine-2:1,passive-provider-chest:1,rocket:100,construction-robot:50,logistic-robot:10

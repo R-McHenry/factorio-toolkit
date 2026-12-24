@@ -267,3 +267,13 @@ def threeround(parts, lime=""):
     """The freighter's round of all three planets: Vulcanus, Gleba, Fulgora and home, four legs of some 430 rounds each. Vulcanus to Fulgora leads back past Nauvis: with Gleba last it was five, and with 1,300 aboard she came to Fulgora with none and went to pieces on the way home. Seventeen hundred rounds, and plates for the press to make seven hundred more on the way."""
     return "lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100," + ",".join(f"{i}>{n}" for i, n in parts) + f" vulcanus:metallurgic-science-pack>600,{lime}quiet>60,ice>100 gleba:agricultural-science-pack>450 fulgora:electromagnetic-science-pack>300,quiet>60"
 PLATES = "game --file out/cargo_yard.lua hub=swallow trip=round as=round      # fifteen hundred plates over her own fifteen hundred: the round's rounds"
+
+def ahead(text, cargo, pad, marks):
+    """The pad's list too, or she would carry the next load to and fro till the works ask for it. The freighter's list goes on to the next trip as soon as this one has landed, told by the first piece standing of a kind only this trip brings: MARKS are (paste's label, piece, how many of it the paste has, the list then). She used to keep the list till the works stood, came home and loaded it all a second time: what the benches had made to the piece was gone, 264 fast belts lay twice on Fulgora and Gleba's fifty never came."""
+    out = []
+    for label, piece, n, trip in marks:
+        lines = [f"  game --file out/{cargo}.lua {to} trip={trip}" for to in (f"pad={pad}", "hub=swallow")][trip == "0":]
+        for line in lines if trip != "0" else (): assert text.count(line + "\n") == 1, line; text = text.replace(line + "\n", "")
+        assert f" {label}: paste" in text, label
+        out += [f"[ when done {label}      # landed (base.py, ahead)", "  at +1m", f"  when ghosts {piece} < {n}" + (f" or built {label}" if trip == "0" else ""), *lines, "]"]
+    i = text.index("\non ") + 1; return text[:i] + "\n".join(out) + "\n" + text[i:]
