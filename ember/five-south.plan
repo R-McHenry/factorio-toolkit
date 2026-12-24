@@ -1,0 +1,89 @@
+from kilnway_refit657a
+[
+  south: paste kw_southposts.fkp @0,0 ghosts
+  wire @-100,70 small-electric-pole @-100,76 small-electric-pole copper
+  wire @-69,73 small-electric-pole @-69,80 small-electric-pole copper
+  wire @-15,87 small-electric-pole @-15,94 small-electric-pole copper
+  game --file kw_southshield.lua back
+  at 658m20s
+  game --file kw_southshield.lua front
+  at 660m30s
+  game --file kw_southshield.lua both
+  at 664m
+  game --file kw_threat.lua
+  at 666m
+  game --file kw_threat.lua
+  at 669m
+  game --file kw_southshield.lua both
+  game --file kw_threat.lua
+]
+on coalWatch repeat 34s when have land-mine >= 60 do game --file kw_ridge_contact.lua westcoal
+on charge repeat 120s when have land-mine < 1100 do (
+  game --file kw_restock.lua land-mine steel-plate 32 0,-39 0,-45 8,-39 8,-45
+  game --file kw_restock.lua explosives coal 40 4,-39 4,-45
+  game --file kw_restock.lua explosives sulfur 40 4,-39 4,-45
+)
+[
+  game --file kw_ballast.lua refit
+  game --file kw_threat.lua
+  game --file kw_armament.lua
+  game --file kw_flightboard.lua scan
+  game --file kw_foundry.lua
+  at 659m
+  game --file kw_ballast.lua scan
+  game --file kw_flightboard.lua scan
+  at 663m
+  game --file kw_armament.lua
+  game --file kw_ballast.lua scan
+  game --file kw_threat.lua
+  at 668m
+  game --file kw_armament.lua
+  game --file kw_flightboard.lua scan
+]
+[
+  bins: paste kw_magloader.fkp @0,0 ghosts strict
+  wire @361,130 small-electric-pole @364,130 small-electric-pole copper
+  wire @358,135 small-electric-pole @358,133 small-electric-pole copper
+  wire @361,140 small-electric-pole @364,140 small-electric-pole copper
+  wire @358,145 small-electric-pole @358,143 small-electric-pole copper
+  when built bins
+  request @359,129 requester-chest iron-plate=100
+  request @360,129 requester-chest iron-plate=100
+  request @356,135 requester-chest copper-plate=60 steel-plate=30
+  request @364,135 requester-chest copper-plate=60 steel-plate=30
+  request @357,136 requester-chest copper-plate=60 steel-plate=30
+  request @359,139 requester-chest iron-plate=100
+  request @360,139 requester-chest iron-plate=100
+  request @356,145 requester-chest copper-plate=60 steel-plate=30
+  request @364,145 requester-chest copper-plate=60 steel-plate=30
+  request @357,146 requester-chest copper-plate=60 steel-plate=30
+]
+on rounds repeat 69s when time < 672m50s do game --file kw_loadout.lua
+on fly repeat 60s when time < 672m50s do game --file kw_cargo.lua depart
+on watch repeat 105s when have land-mine >= 75 do (
+  game --file kw_ridge_contact.lua oil
+  game --file kw_ridge_contact.lua skirt
+  game --file kw_ridge_contact.lua steam
+  game --file kw_ridge_contact.lua pit
+  game --file kw_assault.lua sweep
+)
+on launchChip repeat 115s when have processing-unit >= 24 do carry processing-unit 23 in @297,76
+on launchComposite repeat 126s when have low-density-structure >= 40 do carry low-density-structure 40 in @297,76
+on stock repeat 84s when robots construction idle >= 150 do game --file kw_foundry.lua
+on boards repeat 134s when time < 672m45s do (
+  game --file kw_restock.lua processing-unit advanced-circuit 12 270,14 270,17 270,20 270,23 270,26 270,29
+  game --file kw_restock.lua processing-unit electronic-circuit 75 270,57 270,60 270,63 270,71 270,75 270,79
+  game --file kw_restock.lua copper-cable copper-plate 80 241,28 251,-11 251,-14 258,-11 258,-14
+)
+[
+  at 672m55s
+  game --file kw_armament.lua
+  game --file kw_flightboard.lua scan
+  game --file kw_ballast.lua scan
+  game --file kw_threat.lua
+  game --file platform.lua state name=Kilnway
+  read -18,-14,18,28 on platform-1
+  read -380,-311,590,275
+  save kilnway_south673b
+]
+end 673m

@@ -14,6 +14,8 @@ string when the field is a string (``iron-plate``); a string that would read as 
 - ``ug`` (``in`` or ``out``) is an underground belt's ``type`` (``input`` or ``output``);
 - ``pick`` and ``drop`` (an inserter's vectors, ``fk.facts.arms``) are ``pickup_position`` and
   ``drop_position``;
+- ``filter`` on an inserter (item names between bars) is ``filters`` with ``use_filters``: a
+  whitelist of those items;
 - ``control_behavior`` is the field's whole JSON object, and any other name the type's
   ``control_behavior`` has (``circuit_condition``, ``read_contents`` ...) is that field of it;
   reading gives each such field as its own attribute, and the fields the game has beyond its
@@ -219,6 +221,16 @@ def _num(v):
 
 # -- one entity ------------------------------------------------------------------------------------
 
+def _hand_filter(value) -> dict:
+    """The blueprint fields of an inserter's ``filter`` (item names between bars, at most five):
+    the hand takes only these. The router writes it on a hand that would else pick up another
+    net's item, and the judge reads it, so the game has to have it."""
+    items = [x.strip() for x in str(value).replace(",", "|").split("|") if x.strip()]
+    return {"use_filters": True, "filter_mode": "whitelist",
+            "filters": [{"index": i, "name": n, "quality": "normal", "comparator": "="}
+                        for i, n in enumerate(items, 1)]}
+
+
 def entity_json(layout: Layout, catalog, e: Entity, number: int, *, reset: bool = True) -> dict:
     """One entity as the blueprint entity a paste places."""
     if not catalog.has_entity(e.name):
@@ -251,6 +263,9 @@ def entity_json(layout: Layout, catalog, e: Entity, number: int, *, reset: bool 
     if arm:
         out.update(_arms.blueprint_fields(dict(arm)))
         fkp.update(arm)
+    if kind == "inserter" and attrs.get("filter"):
+        fkp["filter"] = attrs.pop("filter")
+        out.update(_hand_filter(fkp["filter"]))
     base_cb = attrs.pop("control_behavior", None)
     extra_tags = attrs.pop("tags", None)
     for k, v in attrs.items():
@@ -308,6 +323,11 @@ def _entity_attrs(entity: dict, name: str, kind: str, catalog) -> tuple:
     if arm:
         made = _arms.blueprint_fields(dict(arm))
         for f, v in made.items():
+            if extra.get(f) == v:
+                del extra[f]
+    # and the fields that came from its ``filter``
+    if kind == "inserter" and fkp.get("filter"):
+        for f, v in _hand_filter(fkp["filter"]).items():
             if extra.get(f) == v:
                 del extra[f]
     _bp, cb_fields = _lists(kind)

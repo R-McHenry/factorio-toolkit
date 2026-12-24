@@ -4,6 +4,7 @@
 # (row -10, past the crushers and overboard). Panels behind, thrusters last. The hub's count is the stock wire.
 import Crush from "lantern.fk"
 import ChemPlant, Assembler from "machines.fk"
+import GunTurret from "defence.fk"
 
 module Bow box (-17, -16) (15, 28) {
   l = Literal<file="ents/swallow.ent"> @(0, 0)
@@ -12,6 +13,7 @@ module Bow box (-17, -16) (15, 28) {
   port cc_: wire cc.circuit
   port co_: wire co.circuit
   port plates_: wire plates.circuit
+  port made_: wire made.circuit
   port ore_: wire ore.circuit
   port plate_: wire plate.circuit
   port ore2_: wire ore2.circuit
@@ -31,7 +33,34 @@ module Thrust box (-2, -2) (1, 2) {
   port fuel: in thruster-fuel @(1, 0, e)
   port ox: in thruster-oxidizer @(-2, 0, w)
 }
+module Collector box (-1, -1) (1, 1) {
+  m = Literal<file="ents/north.ent", entity=asteroid-collector> @(0, 0)
+  port out: out metallic-asteroid-chunk, carbonic-asteroid-chunk, oxide-asteroid-chunk @cells box (-1, -1) (1, 1)
+}
+module Low box (-1, -1) (1, 1) {        # downstream of the ice crusher: its ice goes overboard
+  m = Literal<file="ents/north.ent", entity=asteroid-collector> @(0, 0)
+  port out: out metallic-asteroid-chunk, carbonic-asteroid-chunk @cells box (-1, -1) (1, 1)
+}
 bow = Bow @(0, 0)
+c1 = Low @(1, -14)
+c2 = Collector @(4, -14)
+c3 = Collector @(7, -14)
+g1 = GunTurret @(-10, -13)
+g2 = GunTurret @(-8, -13)
+g3 = GunTurret @(-6, -13)
+g4 = GunTurret @(-4, -13)
+g5 = GunTurret @(-2, -13)
+g6 = GunTurret @(10, -13)
+g7 = GunTurret @(-8, -7)
+g8 = GunTurret @(-6, -7)
+g9 = GunTurret @(6, -6)
+g10 = GunTurret @(8, -6)
+g11 = GunTurret @(13, -5)
+g12 = GunTurret @(-14, -5)
+g13 = GunTurret @(13, -8)
+g14 = GunTurret @(-14, -8)
+g15 = GunTurret @(10, 24)
+g16 = GunTurret @(-10, 24)
 metal = Crush<chunk=metallic-asteroid-chunk, recipe=metallic-asteroid-crushing, product=iron-ore, short=400> @(-3, 0)
 coal = Crush<chunk=carbonic-asteroid-chunk, recipe=carbonic-asteroid-crushing, product=carbon, short=100> @(0, 0)
 ice = Crush<chunk=oxide-asteroid-chunk, recipe=oxide-asteroid-crushing, product=ice, short=200> @(3, 0)
@@ -45,8 +74,13 @@ fo = Feed<item=iron-ore, keep=0> @(-5, -3, rot 1)
 ff = Feed<item=carbon, keep=0> @(4, 2, rot 3)
 t1 = Thrust @(-4, 24)
 t2 = Thrust @(4, 24)
+port rounds1: in firearm-magazine @(5, -1, w)      # two hands from the hub: one belt to the bow and its sides, one to the stern
+port rounds2: in firearm-magazine @(5, 0, w)
+net bows: rounds1 -> g1.ammo, g2.ammo, g3.ammo, g4.ammo, g5.ammo, g6.ammo, g7.ammo, g8.ammo, g9.ammo, g10.ammo, g11.ammo, g12.ammo, g13.ammo, g14.ammo
+net stern: rounds2 -> g15.ammo, g16.ammo
+net chunks limited "what no crusher takes goes overboard at the belt's end": c1.out, c2.out, c3.out -> metal.feed, coal.feed, ice.feed
 net wa: w1.out1, w1.out2 -> oxid.in1, oxid.in2
 net wb: w2.out2 -> fuel.in2
 net ox: oxid.out1, oxid.out2 -> t1.ox, t2.ox
 net fu: fuel.out1, fuel.out2 -> t1.fuel, t2.fuel
-wire stock red: bow.stock -> bow.cm_, bow.cc_, bow.co_, bow.plates_, bow.ore_, bow.plate_, bow.ore2_, bow.plate2_, metal.stock, coal.stock, ice.stock, fw1.stock, fw2.stock, fo.stock, ff.stock
+wire stock red: bow.stock -> bow.cm_, bow.cc_, bow.co_, bow.made_, bow.plates_, bow.ore_, bow.plate_, bow.ore2_, bow.plate2_, metal.stock, coal.stock, ice.stock, fw1.stock, fw2.stock, fo.stock, ff.stock

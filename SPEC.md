@@ -203,7 +203,8 @@ Rails stand on a grid of their own, of two tiles: part 21.
   than one lane carries takes as many lanes, and belts, as its flow needs: the width is its
   total over what one belt of the tier it is placed at (P2) carries, rounded up. The drivers
   gathered onto one belt fill its two lanes evenly, each lane counted at what a lane of that
-  tier carries.
+  tier carries. A net that ends on one lane of several belts splits while it is on both lanes,
+  and each branch goes onto its one lane after the split.
 - **N3.** A net's reach mode is a property the player writes: `reach belt`, `reach lane`,
   `balance belt`, `balance lane`, or `any`. The default is that every driver reaches every
   consumer; a net of more than one belt under it has its belts joined by a balancer, tried from
@@ -287,7 +288,8 @@ Rails stand on a grid of their own, of two tiles: part 21.
   compared.
 - **A8.** The judge uses the same basis whether a unit is judged alone or in place.
 - **A9.** A consumer with no figure that shares its net with other consumers is reported, with
-  the advice to write `rate=`, and is owed joining only.
+  the advice to write `rate=`, and is owed joining only. It is routed to as any end is, and its
+  cells are kept for its net.
 
 ## 6. Judging and the verdict
 
@@ -297,6 +299,9 @@ Rails stand on a grid of their own, of two tiles: part 21.
   are met. A stretch of a net that its own ends do not show (a loop's, or a side road's that
   comes back to where it left) is owed as it is written: where it names a belt port and nothing
   stands on its side of the edge, the net is not connected.
+  What arrives at a consumer's port is held against the nets that end there, on a belt
+  that carries two nets as on any other. A hand of the design's own that takes from a place several
+  nets take from is the hand of the net whose consumer it feeds.
 - **J2.** A net that cannot be routed is reported with a reason. It is never raised as an
   error.
 - **J3.** A shortfall is reported in one of three classes.
@@ -307,8 +312,10 @@ Rails stand on a grid of their own, of two tiles: part 21.
   - **Unresolved**, in every other case. It blames neither side.
 - **J4.** A setting never turns a shortfall into design-bound.
 - **J5.** Every compile ends with one verdict line. It says **complete** (every net connected,
-  nothing leaking, every ask met) or **short**, with counts of nets not routed, leaking,
-  design-bound, limited by setting, and unresolved. A script that does not call the judge is
+  nothing leaking, every ask met, every belt of the design's own on a net or behind ports, J10),
+  **short**, with counts of nets not routed, leaking, design-bound, limited by setting, and
+  unresolved, or **unchecked**, where the nets are complete and belts of the design's own are on
+  none (J9). A short verdict counts those belts too. A script that does not call the judge is
   judged at the end.
 - **J6.** The toolkit never stops a compile on a finding. Only source that cannot be read or a
   broken invariant stops a compile. A make script may choose to stop on anything.
@@ -319,10 +326,33 @@ Rails stand on a grid of their own, of two tiles: part 21.
   and nets that end at one cell port never meet there (M17). A driver and a consumer of one net
   on one edge, the driver's items crossing it the way the consumer takes them, kiss: the
   crossing joins them with nothing standing, and they are a place on a belt, not two ends.
-  Module boundaries change nothing it finds. A reading of one net takes in that net's own
-  pieces and the pieces they meet (what its items or its flow can come to, and what stands next
-  to that), never the rest of the layout, and gives what the whole layout gives.
+  Module boundaries change nothing it finds, but for a Literal behind ports (J10). A reading of
+  one net takes in that net's own pieces and the pieces they meet (what its items or its flow
+  can come to, and what stands next to that), never the rest of the layout, and gives what the
+  whole layout gives.
 - **J8.** The judge reads no circuit. A limit, a condition or a signal never changes a verdict.
+- **J9.** The judge reads belts through nets, so a belt no net reaches is not checked, and the
+  judge says so. A belt of the design's own (transport belt, underground or splitter, M27) is on
+  a net when items one of the nets puts on can come to it by the lane physics (F1), from any
+  driver of the net or of a net joined to it; the belt a driver's edge port stands on is on
+  the net too. The others are counted in the verdict (J5) and reported, a finding for each
+  stretch that joins, with the edges it starts and ends at, the belts of a net it feeds, where
+  it runs into a belt that takes nothing from it, and any underground end of it with no
+  partner. A lead-in is not counted and is a warning with the edges it starts at: a line that
+  nothing in the design feeds or takes from, every belt of which comes onto a net's belt. A net written between ports at those edges takes the stretch in, and where the
+  belts already carry that net nothing is placed for it (S2). A unit judged alone takes its own
+  `in` ports as places items come from (A8). Belts in a layout that are no part of the design
+  are not counted, nor are hands and pipes on no net, nor the belts of a Literal behind ports
+  (J10).
+- **J10.** A Literal behind ports is read at the ports alone (M14). It is one whose module has
+  ports and writes no net of its own. What a net brings to an `in` port of it is judged there, as
+  at any port, and followed no further; what an `out` port says it gives is taken as given. The
+  belts between are neither counted (J9) nor reported: that the inside does what the ports say is
+  the author's word, and a run of the game shows it (O2). This is so at a cell port as at an edge
+  port, and where the Literal is in a module within the one whose ports are named, if that one
+  writes no net either. Items that come into the module where
+  no net names a port are followed as anywhere, for no port speaks for them. A net written in the
+  module, from port to port, has the inside read.
 
 ## 7. What stands
 
@@ -374,8 +404,11 @@ Rails stand on a grid of their own, of two tiles: part 21.
   net's items that go no further (what a line's consumers left over), the router stops that lane
   where the net starts, by a piece that passes one lane (F1), so those items stay where their
   own net ends. That piece is never placed where the game would link it with another underground
-  end (F1). A net on one lane may end at several belt ends, each shared with a different net
-  on the other lane; each still meets its own asks there.
+  end (F1). A net may end at several belt ends, each shared with another net on the other lane,
+  the same net at each or a different one; each still meets its own asks there. The lane is
+  each end's own (G14): an ore net may end on the left lane of one furnace belt and on the
+  right lane of the next. Two nets share a belt only from where one lane carries all that the
+  rider's ends past it ask, and a belt both are on leads only to ends that both have.
 - **H2.** A rider records its host. When the router places a host's route again, a rider whose
   pieces stood on the host's keeps them where the judge, reading the new layout, still finds
   them meeting its asks, and is placed again only where they do not. The judge reads only the
@@ -623,6 +656,8 @@ Rails stand on a grid of their own, of two tiles: part 21.
   An attribute that is a game setting is named as the game's blueprint names the field (a
   splitter's `input_priority`, `output_priority` and `filter`): the router writes it, the judge
   reads it, and the codec and the game's read carry it, under that one name.
+  An inserter's `filter` is the exception in form: item names with bars between them
+  (`coal|stone`), which the codec turns into the game's whitelist and back.
 - **L2.** A key is `<owner>/<local>`. The owner is an instance path, a net, or a cover
   such as power. A layout matches a game by cell and name, never by the game's unit
   numbers.
@@ -766,7 +801,9 @@ commands on the live game (K17).
 - **K8.** A play from a `from` line saves checkpoints. A checkpoint's key is the `from` line and
   every statement started by then: its place in the blocks, its words, and the content of the
   files it read if it had acted. A rerun resumes from the newest checkpoint whose key the plan
-  still gives, at a tick not past its end; an edit to what had not started keeps it.
+  still gives, at a tick not past its end; an edit to what had not started keeps it. The rows of
+  the record are written once for all the checkpoints of a play, and those of a resumed play go
+  on from the rows of the one it resumed from. How long one is kept is K38.
 - **K9.** However a play ends, each statement never done gets a line: a condition's last look
   (the tests that held it, with what the game read), an `at` whose time did not come, or the
   line a statement that never started waits on.
@@ -789,7 +826,9 @@ commands on the live game (K17).
   gives a new map. A start may be asked for with no player, and then says that it charts
   nothing.
 - **K11.** Time stands still in it except while a play moves it on. The same save with the same
-  actions gives the same game.
+  actions gives the same game. While nothing moves its time it takes next to nothing of the
+  machine; it is as fast as the machine allows, or as `speed` says, from a play's start until the
+  play's process is gone, a kill included.
 - **K12.** A save state is named, and can be saved, loaded and listed.
 - **K13.** Every write and read of part 18 works on the planner by the same calls. The planner
   adds only time control, save states and building that is free.
@@ -953,6 +992,18 @@ commands on the live game (K17).
   reader takes the whole lines, so it gets every row so far and no part of one. When the play
   ends the file is replaced, whole, by the finished record. `fk sim table RECORD` (K28) prints
   the table of a play that has not ended from its rows so far, and says that it has not ended.
+- **K38.** A checkpoint (K8) is kept for 1 hour after its last use: being saved, loaded or
+  resumed from. A play from a `from` line clears the older ones as it starts, each with its save
+  state and the rows no other checkpoint shares, and says how many and how much. The time counts
+  back from the folder's last use before that play, so the first play after days away still has
+  what the last one left. `FK_CHECKPOINT_HOURS` names another number of hours; 0 keeps them for
+  good. The player may have chosen checkpoints kept longer, 24 hours after their last use at
+  most: `fk sim checkpoints [PLAN] --keep WHICH [--for TIME]`, for 24 hours unless `--for` says
+  less. WHICH is a checkpoint's name, or a game time: the one PLAN would resume from if it ended
+  then. Its rows stay with it. To ask is no use of it, and changes no other's time. A save state
+  under a name the player gave is never cleared. `fk sim checkpoints` says how many there are by
+  age, their size, which were asked for and what `--clear` would remove; `--clear` removes it;
+  `--older TIME` names the age for either, and one asked for longer stays.
 
 **Sizing**
 
@@ -1127,9 +1178,14 @@ poles, roboports and beacons.
   When a module states an area, its edge ports are on the edge of that area to be reachable
   (M14): an edge port whose edge is not on the area's boundary is a finding naming the module,
   the port and its cell and side, saying it cannot be reached from outside the module.
-- **M17.** A cell port is the filled rectangle of a module's cells, a machine's own cells where
-  it stands on one; a single cell is one. An inserter outside the module takes from one of
-  those cells or drops into one. The router places that inserter as it places any route piece (N2).
+- **M17.** A cell port is one or more of a module's cells, in any shape: a machine's own cells
+  where it stands on one, a single cell, a row, a ring. It is written as cells and boxes together,
+  `@cells (0, 0) box (2, 0) (4, 0)`. An inserter outside the module takes from one of
+  those cells or drops into one: from whatever of the module's own stands on them, never from what
+  another module has there. The router places that inserter as it places any route piece (N2),
+  and where the port has several things on its cells it chooses which to meet, by the way the net
+  comes and which have a free cell beside them, and meets more of them where the hands at one do
+  not carry the ask.
   A cell port has no lanes and is never written with `|`. Each net that ends there is a net of
   its own, owed its own hands and asked only its own items, and nets that end there are never
   joined (N1).
@@ -1270,7 +1326,11 @@ poles, roboports and beacons.
 - **M33.** A buffer has a wire port that reads what it holds. A buffer without one is an error.
 - **M34.** Outside a buffer, what goes in at its ports is taken as a sink and what comes out as
   a supply; no ask passes through it. Inside, a buffer is judged as any module, with its in
-  ports as supply. A player typically writes `intermittent` on its ports.
+  ports as supply. A buffer made of belts is read from outside as a chest is: items brought to a
+  cell port are in it, and what a hand outside takes there is the item its net is owed, whichever
+  of the buffer's belts it reaches; at an edge port the belt that crosses is cut at the edge. So two
+  nets at a ring of belts never meet round it. A player typically writes `intermittent` on its
+  ports.
 - **M35.** An item at another quality is another item. `iron-plate` is the normal plate,
   `iron-plate@rare` the rare one.
 
@@ -1332,26 +1392,31 @@ poles, roboports and beacons.
   map of the chunks drawn a character a chunk. It says when the force has no player: on a
   headless game such a force charts nothing, whatever stands. `fk chart` prints it and takes the
   words a view command takes for its game.
-- **X23.** What a play's look asks (K7) of a game that runs on this machine under Windows is
-  read where the game keeps it, in its own memory, and not through Lua: the tick, what was made
-  and used, the logistic networks' stock and robots, research, what the force has destroyed and
-  lost, and, for a wait on a paste being built (K16), what stands, is a ghost or is ordered out
-  on the cells waited for and which way it faces. A count of ghosts or of what stands is one
-  short call; the other alerts and what is owed are a whole sample (K19). So a look costs what
-  it asks, not what the factory holds. A reading (X1) and the ground of an area (Z2) come from
-  there too: what stands, where, which way and in what state, the items on belts, in chests and
-  machines and in inserters' hands, what an inserter reaches, the tiles, ores, cliffs, trees,
+- **X23.** What a play's look asks (K7) of a game that runs on this machine, under Windows or
+  Linux, is read where the game keeps it, in its own memory, and not through Lua: the tick, what
+  was made and used, the logistic networks' stock and robots, research, the ghosts by name, what
+  is owed (K34), the alerts of what waits (`no-material`, `no-robots`, `out-of-reach`), `no-ammo`,
+  `no-research`, what the force has destroyed and lost, and, for a wait on a paste being built
+  (K16), what stands, is a ghost or is ordered out on the cells waited for and which way it faces.
+  What stands on those cells is read again within a tick only after an action that can change it.
+  A count of what stands is one short call, and so is what item requests ask for, where there are
+  any; the other alerts, which take the status of everything that stands, are a whole sample (K19).
+  So a look costs what it asks, not what the factory holds. A reading (X1) and the ground of an area (Z2) come
+  from there too: what stands, where, which way and in what state, the items on belts, in chests
+  and machines and in inserters' hands, what an inserter reaches, the tiles, ores, cliffs, trees,
   rocks and nests. What the game works out only when asked (a blueprint's settings, wires, a
-  status, a pipe's share of its fluid, a network's number) comes in one call for the whole area.
-  A view takes the parts it uses: a look no settings, wires or live state; a comparison the
-  contents only of what the layout asks items of. The memory is only read. Where each thing is
-  comes from the symbols shipped with the game, worked out once for each build of it. The
-  answers are the ones Lua gives, and are held against them: two of each kind of entity when a
-  game is first read, and the figures at every interval row. A game with no symbols, on another
-  system or another machine, or whose memory does not agree, is read through Lua, with the same
-  answers; where it could have been read, the play or the view command says so, with the reason.
-  So is a small area that is the first thing a command reads, as opening the memory takes longer.
-  `FK_MEMORY=0` reads every game through Lua.
+  status, a pipe's share of its fluid, a network's number) comes in one call for the whole area. A
+  view takes the parts it uses: a look no settings, wires or live state; a comparison the contents
+  only of what the layout asks items of. The memory is only read. Where each thing is comes from
+  the symbols shipped with the game, worked out once for each build of it. A Linux build's symbols
+  do not say where a class keeps its members: that comes with fk, for the builds it was held
+  against. The answers are the ones Lua gives, and are held against them: two of each kind of
+  entity when a game is first read, and the figures at every interval row. A game with no symbols,
+  a Linux build fk has no table for, a game on another system or another machine, or one whose
+  memory does not agree, is read through Lua, with the same answers; where it could have been
+  read, the play or the view command says so, with the reason. So is a small area that is the
+  first thing a command reads, as opening the memory takes longer. `FK_MEMORY=0` reads every game
+  through Lua.
 - **X3.** From a reading alone the toolkit works out the nets that stand: which entities carry
   which items between which machines. A found net has the same form as a declared one, with a
   generated name.

@@ -5,4 +5,4 @@
   when done pitFuel
   bankFuel: paste kw_ironfork.fkp @0,0 ghosts strict
 ]
-on bankCoal repeat 140s when built bankFuel and have coal >= 300 do carry coal 60 in @-21,64
+on bankCoal repeat 180s when built bankFuel and free coal >= 180 and (time < 110m or flow steel-plate < 0.25/s) do carry coal 40 in @-21,64

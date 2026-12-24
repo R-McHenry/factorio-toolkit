@@ -1,23 +1,25 @@
 fkp 3 kw_westmill_bins
-inst parts literal origin 0,0 rot 0
-e parts/1 transport-belt -76,60 E
-e parts/2 transport-belt -75,60 E
-e parts/3 transport-belt -74,60 E
-e parts/4 transport-belt -73,60 E
-e parts/5 transport-belt -72,60 E
-e parts/6 transport-belt -71,60 E
-e parts/7 transport-belt -70,60 E
-e parts/8 transport-belt -69,60 E
-e parts/9 transport-belt -68,60 E
-e parts/10 transport-belt -67,60 E
-e parts/11 transport-belt -66,60 E
-e parts/12 transport-belt -65,60 E
-e parts/13 small-electric-pole -71,61
-e parts/14 inserter -72,59 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
-e parts/15 storage-chest -72,58 bar=1
-e parts/16 inserter -72,61 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
-e parts/17 storage-chest -72,62 bar=1
-e parts/18 inserter -69,59 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
-e parts/19 storage-chest -69,58 bar=1
-e parts/20 inserter -69,61 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
-e parts/21 storage-chest -69,62 bar=1
+inst store module origin 0,0 rot 0 box -76,58,-65,62
+inst store/line literal origin 0,0 rot 0
+net store/distribution
+e store/line/1 transport-belt -76,60 E
+e store/line/2 transport-belt -75,60 E
+e store/line/3 transport-belt -74,60 E
+e store/line/4 transport-belt -73,60 E
+e store/line/5 transport-belt -72,60 E
+e store/line/6 transport-belt -71,60 E
+e store/line/7 transport-belt -70,60 E
+e store/line/8 transport-belt -69,60 E
+e store/line/9 transport-belt -68,60 E
+e store/line/10 transport-belt -67,60 E
+e store/line/11 transport-belt -66,60 E
+e store/line/12 transport-belt -65,60 E
+e store/line/13 small-electric-pole -71,61
+e store/line/14 inserter -72,59 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
+e store/line/15 storage-chest -72,58 bar=1
+e store/line/16 inserter -72,61 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
+e store/line/17 storage-chest -72,62 bar=1
+e store/line/18 inserter -69,59 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
+e store/line/19 storage-chest -69,58 bar=1
+e store/line/20 inserter -69,61 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":320,"first_signal":{"name":"iron-plate","type":"item"}}'
+e store/line/21 storage-chest -69,62 bar=1

@@ -33,13 +33,20 @@ def split():
     # Each reserve stays with its own module, including the original FK entity keys.
     for group,(source,keep) in SEEDS.items():
         full = read_layout(source+'.fkp')
-        assert not (full.wires or full.nets or full.covers)
+        assert not (full.wires or full.covers)
+        if group=='red':
+            assert set(full.nets)=={'ore/top','ore/lower'}
+        else:
+            assert not full.nets
         later = {k:e for k,e in full.entities.items() if e.name==DRILL and full.xy(e) not in keep}
         early = {k:e for k,e in full.entities.items() if k not in later}
         assert {full.xy(e) for e in early.values() if e.name==DRILL}==keep
         assert not (set(early)&set(later)) and {**early,**later}==full.entities
         for suffix,cells in [('',early),('_rest',later)]:
-            yield replace(full,name='kw_infill_'+group+suffix,entities=cells)
+            # The early order owns both paths and the lower drill. All
+            # three later drills join the upper path of the same module.
+            nets=('ore/top',) if group=='red' and suffix else full.nets
+            yield replace(full,name='kw_infill_'+group+suffix,entities=cells,nets=nets)
 
 
 def check(build=False):
@@ -63,7 +70,7 @@ def check(build=False):
             for l in split():
                 assert plan.count('paste '+l.name+'.fkp ')==1, l.name
             assert plan.index('  copperInfill: paste') < plan.index('  wire @-56,21 small-electric-pole @-53,19')
-            assert 'when built westDig or made electric-mining-drill >= 74 or time >= 116m' in plan
+            assert 'when (built westDig and built westNorth) or made electric-mining-drill >= 74 or time >= 116m' in plan
             for count,x in ((30,28),(12,20),(18,24)):
                 assert f'carry electronic-circuit {count} in @{x},32' in plan
         for main,qty in [('works',0),('utilities',18)]:

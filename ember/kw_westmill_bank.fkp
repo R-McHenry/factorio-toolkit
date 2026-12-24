@@ -253,6 +253,11 @@ net site/bank/mate4.11
 net site/bank/mate4.12
 net site/bank/mate4.13
 net site/bank/mate4.14
+net site/northCoal
+net site/northOre
+net site/plates
+net site/southCoal
+net site/southOre
 w 0 copper site/poles/1 site/poles/2
 w 0 copper site/poles/1 site/poles/5
 w 0 copper site/poles/2 site/poles/3

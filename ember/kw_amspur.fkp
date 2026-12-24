@@ -1,31 +1,33 @@
 fkp 3 kw_amspur
-inst spur literal origin 0,0 rot 0
-e spur/1 inserter 26,51 S filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
-e spur/2 transport-belt 26,50 E
-e spur/3 transport-belt 27,50 E
-e spur/4 transport-belt 28,50
-e spur/5 transport-belt 28,49
-e spur/6 transport-belt 28,48
-e spur/7 transport-belt 28,47
-e spur/8 transport-belt 28,46
-e spur/9 transport-belt 28,45
-e spur/10 transport-belt 28,44
-e spur/11 transport-belt 28,43
-e spur/12 transport-belt 28,42
-e spur/13 transport-belt 28,41
-e spur/14 transport-belt 28,40 E
-e spur/15 transport-belt 29,40
-e spur/16 transport-belt 29,39
-e spur/17 transport-belt 29,38
-e spur/18 splitter 29,37
-e spur/19 transport-belt 28,36 W
-e spur/20 transport-belt 27,36
-e spur/21 long-handed-inserter 25,36 E
-e spur/22 transport-belt 23,36
-e spur/23 transport-belt 23,35 W
-e spur/24 transport-belt 22,35 W
-e spur/25 inserter 21,35 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-plate","type":"item"}}'
-e spur/26 inserter 23,34 S
-e spur/27 transport-belt 29,36
-e spur/28 transport-belt 29,35
-e spur/29 inserter 29,34 S
+inst spur module origin 0,0 rot 0 box 21,34,29,51
+inst spur/spur literal origin 0,0 rot 0
+net spur/ironLine
+e spur/spur/1 inserter 26,51 S filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+e spur/spur/2 transport-belt 26,50 E
+e spur/spur/3 transport-belt 27,50 E
+e spur/spur/4 transport-belt 28,50
+e spur/spur/5 transport-belt 28,49
+e spur/spur/6 transport-belt 28,48
+e spur/spur/7 transport-belt 28,47
+e spur/spur/8 transport-belt 28,46
+e spur/spur/9 transport-belt 28,45
+e spur/spur/10 transport-belt 28,44
+e spur/spur/11 transport-belt 28,43
+e spur/spur/12 transport-belt 28,42
+e spur/spur/13 transport-belt 28,41
+e spur/spur/14 transport-belt 28,40 E
+e spur/spur/15 transport-belt 29,40
+e spur/spur/16 transport-belt 29,39
+e spur/spur/17 transport-belt 29,38
+e spur/spur/18 splitter 29,37
+e spur/spur/19 transport-belt 28,36 W
+e spur/spur/20 transport-belt 27,36
+e spur/spur/21 long-handed-inserter 25,36 E
+e spur/spur/22 transport-belt 23,36
+e spur/spur/23 transport-belt 23,35 W
+e spur/spur/24 transport-belt 22,35 W
+e spur/spur/25 inserter 21,35 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-plate","type":"item"}}'
+e spur/spur/26 inserter 23,34 S
+e spur/spur/27 transport-belt 29,36
+e spur/spur/28 transport-belt 29,35
+e spur/spur/29 inserter 29,34 S

@@ -101,16 +101,7 @@ w 0 copper +power/p7 +stands/p4_3
 w 0 copper +power/p9 +stands/p8_11
 w 0 copper +stands/p4_3 +stands/p8_11
 w 0 copper +stands/p4_3 +stands/p-4_0
-w 0 copper +stands/p8_11 +stands/p10_14
-w 0 copper +stands/p10_14 +stands/p10_18
-w 0 copper +stands/p10_14 +stands/p14_14
-w 0 copper +stands/p10_18 +stands/p14_18
-w 0 copper +stands/p14_14 +stands/p14_18
-w 0 copper +stands/p14_14 +stands/p21_13
-w 0 copper +stands/p14_18 +stands/p21_17
 w 0 copper +stands/p21_13 +stands/p21_17
-w 0 copper +stands/p-4_0 +stands/p-12_-4
-w 0 copper +stands/p-12_-4 +stands/p-13_-11
 e +power/p0 medium-electric-pole 22,4 power=0
 e +power/p1 medium-electric-pole 22,25 power=0
 e +power/p2 medium-electric-pole -6,21 power=0
@@ -123,15 +114,9 @@ e +power/p8 medium-electric-pole 18,-4 power=0
 e +power/p9 medium-electric-pole 0,15 power=0
 e +stands/p4_3 medium-electric-pole 4,3
 e +stands/p8_11 medium-electric-pole 8,11
-e +stands/p10_14 medium-electric-pole 10,14
-e +stands/p10_18 medium-electric-pole 10,18
-e +stands/p14_14 medium-electric-pole 14,14
-e +stands/p14_18 medium-electric-pole 14,18
 e +stands/p21_13 medium-electric-pole 21,13
 e +stands/p21_17 medium-electric-pole 21,17
 e +stands/p-4_0 medium-electric-pole -4,0
-e +stands/p-12_-4 medium-electric-pole -12,-4
-e +stands/p-13_-11 medium-electric-pole -13,-11
 e belt/c/m/m passive-provider-chest 24,12 E
 e belt/h/feed fast-inserter 24,7
 e belt/h/out fast-inserter 24,11 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"transport-belt","type":"item"}}'

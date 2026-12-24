@@ -1,0 +1,14 @@
+# Feeds across the stamp boundary from EarlyMaterials and ArmExchange.
+module ArmPress box (-12,43) (-6,51) {
+  shop = Literal<file="kw_foundryarms_iron.ent"> @(0,0)
+  port gearMaker: out iron-gear-wheel @cells (-8,50)
+  port gears: in iron-gear-wheel @cells (-8,46)
+  port bin: in electronic-circuit @cells (-8,44)
+  port circuits: in electronic-circuit @cells (-8,46)
+  port arms: out inserter @cells (-8,46)
+  port shared: out inserter @(-12,43,n)
+  net wheels: gearMaker rate=0.83/s -> gears rate=0.83/s
+  net boards: bin rate=0.83/s -> circuits rate=0.83/s
+  net export: arms rate=0.83/s -> shared rate=0.83/s
+}
+press = ArmPress @(0,0)

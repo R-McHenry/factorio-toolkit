@@ -1,0 +1,4 @@
+module WestShield box (0,0) (4,80) {
+  screen = Literal<file="kw_westshield.ent"> @(0,0)
+}
+west = WestShield @(-148,-17)

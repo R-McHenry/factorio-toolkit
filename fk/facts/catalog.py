@@ -100,6 +100,8 @@ MINING_RADIUS = {n: float(r["mining_drill_radius"])
                  for n, r in _facts.load()["entities"].items() if "mining_drill_radius" in r}
 
 
+_SHARED: list = []          # [the learned overlay, the Catalog with it]: Catalog.shared
+
 
 class Catalog:
     """Immutable view over the measured prototype catalog."""
@@ -129,6 +131,14 @@ class Catalog:
             with open(fluid, encoding="utf-8") as fh:
                 data = dict(data, fluidboxes=json.load(fh))
         return cls.from_dict(_learned.merge_catalog(data, ov))
+
+    @classmethod
+    def shared(cls) -> "Catalog":
+        """What ``load()`` gives, read again only once the run's learned overlay is another."""
+        ov = _learned.load()
+        if not _SHARED or _SHARED[0] is not ov:
+            _SHARED[:] = ov, cls.load()
+        return _SHARED[1]
 
     @classmethod
     def from_dict(cls, data: dict) -> "Catalog":

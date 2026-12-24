@@ -1,0 +1,62 @@
+fkp 3 gleba_yumako
+inst p1 module origin -182,-425 rot 0 box -2,-2,1,1
+inst p1/p literal origin -182,-425 rot 0
+inst p2 module origin -169,-390 rot 0 box -2,-2,1,1
+inst p2/p literal origin -169,-390 rot 0
+inst p3 module origin -151,-342 rot 0 box -2,-2,1,1
+inst p3/p literal origin -151,-342 rot 0
+inst p4 module origin -111,-294 rot 0 box -2,-2,1,1
+inst p4/p literal origin -111,-294 rot 0
+cover power
+cover stands
+w 0 copper +power/b-81_-295 +power/b-108_-294
+w 0 copper +power/b-81_-295 +power/p2
+w 0 copper +power/b-108_-294 +power/b-109_-298
+w 0 copper +power/b-109_-298 +power/b-127_-321
+w 0 copper +power/b-127_-321 +power/b-151_-339
+w 0 copper +power/b-151_-339 +power/b-152_-362
+w 0 copper +power/b-152_-362 +power/b-169_-387
+w 0 copper +power/b-169_-387 +power/b-180_-394
+w 0 copper +power/b-180_-394 +power/b-182_-422
+w 0 copper +power/b-182_-422 +power/p1
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p2 +stands/p-75_-287
+w 0 copper +stands/p-60_-277 +stands/p-64_-284
+w 0 copper +stands/p-64_-284 +stands/p-71_-282
+w 0 copper +stands/p-71_-282 +stands/p-72_-274
+w 0 copper +stands/p-71_-282 +stands/p-75_-287
+w 0 copper +stands/p-71_-282 +stands/p-79_-279
+w 0 copper +stands/p-79_-279 +stands/p-87_-283
+w 0 copper +stands/p-87_-283 +stands/p-89_-276
+w 0 copper +stands/p-89_-276 +stands/p-94_-278
+w 0 copper +stands/p-94_-278 +stands/p-102_-278
+w 0 copper +stands/p-98_-270 +stands/p-102_-278
+w 0 copper +stands/p-102_-278 +stands/p-107_-276
+e +power/b-81_-295 big-electric-pole -81,-295
+e +power/b-108_-294 big-electric-pole -108,-294
+e +power/b-109_-298 big-electric-pole -109,-298
+e +power/b-127_-321 big-electric-pole -127,-321
+e +power/b-151_-339 big-electric-pole -151,-339
+e +power/b-152_-362 big-electric-pole -152,-362
+e +power/b-169_-387 big-electric-pole -169,-387
+e +power/b-180_-394 big-electric-pole -180,-394
+e +power/b-182_-422 big-electric-pole -182,-422
+e +power/p0 medium-electric-pole -170,-433 power=0
+e +power/p1 medium-electric-pole -178,-430 power=0
+e +power/p2 medium-electric-pole -78,-295 power=0
+e +stands/p-60_-277 medium-electric-pole -60,-277
+e +stands/p-64_-284 medium-electric-pole -64,-284
+e +stands/p-71_-282 medium-electric-pole -71,-282
+e +stands/p-72_-274 medium-electric-pole -72,-274
+e +stands/p-75_-287 medium-electric-pole -75,-287
+e +stands/p-79_-279 medium-electric-pole -79,-279
+e +stands/p-87_-283 medium-electric-pole -87,-283
+e +stands/p-89_-276 medium-electric-pole -89,-276
+e +stands/p-94_-278 medium-electric-pole -94,-278
+e +stands/p-98_-270 medium-electric-pole -98,-270
+e +stands/p-102_-278 medium-electric-pole -102,-278
+e +stands/p-107_-276 medium-electric-pole -107,-276
+e p1/p/m roboport -182,-425
+e p2/p/m roboport -169,-390
+e p3/p/m roboport -151,-342
+e p4/p/m roboport -111,-294

@@ -1,0 +1,15 @@
+parts = Literal<file="kw_violet_finish.ent"> @(0,0)
+port plate: in iron-plate @cells (236,112)
+port rod: out iron-plate @(247,112,e)
+port green: in electronic-circuit @(249,76,n)
+port red: in advanced-circuit @(250,76,n)
+port north: in electronic-circuit, advanced-circuit @cells (253,79)
+port south: in electronic-circuit, advanced-circuit @cells (253,84)
+port top: out productivity-module @cells (253,79)
+port bottom: out productivity-module @cells (253,84)
+port kilns: out advanced-circuit @(250,104,s)
+port packs: out productivity-module @(255,104,s)
+net iron: plate -> rod
+net low: green -> north, south
+net high: red -> north, south, kilns
+net modules: top, bottom -> packs

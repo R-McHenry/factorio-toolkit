@@ -21,13 +21,17 @@ ORDER = """# Feed both belt-press rows from eleven drills on the starter patch.
   when done ridge
   wire @-15,87 small-electric-pole @-16,81 small-electric-pole copper
 ]
-# Keep pit coal at the west arm's pickup. Only clean ore reaches the upper row.
+# Remove the approach to the old mixing tile. The tunnel and the coal
+# overpass can then be built at the same time without crossing inventories.
 [
-  when built beltMill and free underground-belt >= 2
+  when built beltMill and have underground-belt >= 2
   pressNorth: decon -1,68,-1,68
   pressSouth: decon -1,70,-1,70
   when built pressNorth and built pressSouth
   pressCross: paste kw_pressore_cross.fkp @0,0 ghosts strict
+  clearCoal: decon -2,69,-1,69
+  when built clearCoal
+  coalMain: paste kw_pitcross.fkp @0,0 ghosts strict
 ]
 """
 
@@ -43,7 +47,11 @@ def integrated(plan):
 def check(plan):
     plan = integrated(plan)
     assert ORDER in plan
-    assert 'when built millClear\n  beltMill:' in plan
+    for y in (52,55):
+        assert f'turn @24,{y} long-handed-inserter' not in plan
+    assert 'recipe @22,53 assembling-machine-1 splitter' in plan
+    assert 'recipe @22,56 assembling-machine-1 underground-belt' in plan
+    assert re.search(r'when built millClear[^\n]*\n  beltMill:',plan)
     assert 'when built relaySteel and research fast-inserter' in plan
     parsed = parser.parse(plan)
     parser.check(parsed)
@@ -122,11 +130,12 @@ def check(plan):
         u,v = DIRECTIONS[parts[x,y][1]]
         path = trace((x+2*u,y+2*v),(-1,70))
         assert {(-1,76),(-1,77)} <= path
-    # The upper ore crossing leaves a coal-only pickup tile at (-1,69).
+    # The upper ore crossing leaves a coal-only belt at (-1,69).
     for y,end in ((70,'in'),(68,'out')):
         assert parts[-1,y][:2] == ('underground-belt',0) and parts[-1,y][2]['ug']==end
     assert parts[0,69][:2] == ('transport-belt',12)
-    assert parts[-2,69][:2] == ('inserter',4)
+    assert parts[-2,69][:2] == parts[-1,69][:2] == ('transport-belt',12)
+    assert (-2,69) in trace((0,69),(-14,70))
     assert parts[-1,62][:2] == ('transport-belt',8)
     top = trace((-1,67),(7,63))
     assert (-1,64) in top and (-1,63) in top

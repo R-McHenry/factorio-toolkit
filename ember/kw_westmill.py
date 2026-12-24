@@ -101,30 +101,15 @@ def build():
     for q in [(-128,61),(-130,68),(-136,72),(-160,76),(-160,84)]:p.pole(*q)
     for x in (-154,-148,-142):
         for y in (72,80,88):p.pole(x,y)
-    p.save(PIT,'''module IronPit box (-160,58) (-117,88) {
-  rows = Literal<file="kw_westmill_pit.ent"> @(0,0)
-  port upper: out iron-ore @(-117,58,e)
-  port lower: out iron-ore @(-117,60,e)
-}
-site = IronPit @(0,0)
-''')
-    # The two ore lanes stay on the surface. A long arm carries only the
-    # lower row's coal over both ore lines. No shared splitter is required.
+    p.save(PIT,Path(PIT+'.fk').read_text())
+    # The two ore lanes stay on the surface. The pipe shop and the
+    # lower row share the coal tunnel exit south of both ore belts.
     from spine_build import build as compile_module
     compile_module(BLEND)
     p=Parts()
     for x in (*range(0,29,4),30):
         for y in (-4,-1,1,4):p.pole(x,y)
-    p.save(BANK,'''import StonePair from "kw_westmill_cell.fk"
-module StoneBank box (0,-5) (31,5) {
-  poles = Literal<file="kw_westmill_bank.ent"> @(0,0)
-  bank = Stack<cell=StonePair,ore=iron-ore,recipe=iron-plate,product=iron-plate,n=16,along=plates> @(0,0,rot 3)
-  port upper, coalUpper: in coal | iron-ore @(0,-5,w)
-  port lower, coalLower: in iron-ore | coal @(0,5,w)
-  port output: out iron-plate @(31,0,e)
-}
-site = StoneBank @(-108,60)
-''')
+    p.save(BANK,Path(BANK+'.fk').read_text())
     p=Parts()
     p.row(-76,-65,60)
     p.pole(-71,61)
@@ -133,11 +118,11 @@ site = StoneBank @(-108,60)
         for sign in (-1,1):
             p.put('inserter',x,60+sign,('S' if sign<0 else 'N')+cap)
             p.put('storage-chest',x,60+2*sign,'bar=1')
-    p.save(BINS)
+    p.save(BINS,Path(BINS+'.fk').read_text())
     p=Parts()
     p.put('underground-belt',-64,60,'E ug=in')
     p.put('underground-belt',-60,60,'E ug=out')
-    p.save(END)
+    p.save(END,Path(END+'.fk').read_text())
 
 
 def check(p=None):
@@ -160,6 +145,13 @@ def check(p=None):
     placements=set(re.findall(r'paste ([-\w]+)\.fkp @(-?\d+),(-?\d+)',p))
     from kw_stores import alias
     bins=alias(BINS,p)
+    # Count the checked two-row ore order once, in the PIT pass below.
+    from kw_pitrows import LOW,HIGH,verify as verify_rows
+    rows={(LOW,'0','0'),(HIGH,'0','0')}
+    if placements & rows:
+        assert rows<=placements and (PIT,'0','0') not in placements
+        verify_rows()
+        placements-=rows
     placements.add((FUEL,'0','0'))
     for s,a,b in placements:
         if s!=bins and not s.startswith('kw_westmill_'):collect(read_layout(s+'.fkp'),s,int(a),int(b))
@@ -254,24 +246,21 @@ def check(p=None):
                 q=peer
             else:q=q[0]+dx,q[1]+dy
         return visited|{goal}
-    assert total['splitter']==0
+    assert total['splitter']==1
     for (x,y),d in drills.items():
         walk((x,y+2*STEP[d][1]),(-109,55 if y<80 else 65))
-    walk((-64,52),(-109,55))
-    assert occupied[-113,52]==(BLEND,'long-handed-inserter',4)
-    assert (-111,52) in walk((-64,52),(-112,53))
-    walk((-115,52),(-117,57))
-    # Direct the pickup away from the ore running immediately below it.
-    assert belts[-117,57][1]==12 and (-118,57) not in belts
+    walk((-64,52),(-110,52))
+    assert all(occupied[-110,y]==(BLEND,'splitter',12) for y in (52,53))
+    walk((-111,53),(-109,55))
+    assert belts[-117,57]==('underground-belt',8,'in')
+    assert belts[-117,61]==('underground-belt',8,'out')
     assert belts[-110,55]==belts[-110,65]==('transport-belt',4,None)
-    assert occupied[-117,59] == (BLEND,'long-handed-inserter',0)
     for y in (58,60):
         assert occupied[-117,y] == (PIT,'transport-belt',4)
-    walk((-117,61),(-109,65))
-    assert occupied[-80,50]==(BLEND,'long-handed-inserter',4)
-    assert occupied[-78,50][1]=='iron-chest'
-    walk((-82,50),(-109,55))
-    assert not any(n == 'underground-belt' for m,n,_ in occupied.values() if m == BLEND)
+    assert (-117,61) in walk((-111,52),(-109,65))
+    assert occupied[-78,50][1]=='iron-chest' and occupied[-78,51][1:]==('inserter',0)
+    walk((-78,52),(-110,52))
+    assert not any(n == 'long-handed-inserter' for m,n,_ in occupied.values() if m == BLEND)
     path=walk((-108,60),(-59,60))
     for sign in (-1,1):
         y=60+5*sign

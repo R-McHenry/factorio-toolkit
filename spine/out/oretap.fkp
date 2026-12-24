@@ -5,35 +5,11 @@ cover stands
 w 0 copper +power/p0 +power/p1
 w 0 copper +power/p0 +stands/p116_49
 w 0 copper +power/p1 +stands/p104_49
-w 0 copper +stands/p94_40 +stands/p97_40
-w 0 copper +stands/p94_40 +stands/p97_47
-w 0 copper +stands/p95_28 +stands/p102_30
-w 0 copper +stands/p97_40 +stands/p104_40
 w 0 copper +stands/p101_49 +stands/p104_49
-w 0 copper +stands/p101_49 +stands/p106_44
-w 0 copper +stands/p102_30 +stands/p106_36
-w 0 copper +stands/p102_30 +stands/p109_32
-w 0 copper +stands/p104_40 +stands/p106_43
-w 0 copper +stands/p104_40 +stands/p112_40
-w 0 copper +stands/p106_36 +stands/p106_43
-w 0 copper +stands/p106_43 +stands/p106_44
-w 0 copper +stands/p109_32 +stands/p115_32
 e +power/p0 small-electric-pole 111,53 power=0
 e +power/p1 small-electric-pole 104,53 power=0
-e +stands/p94_40 medium-electric-pole 94,40
-e +stands/p95_28 small-electric-pole 95,28
-e +stands/p97_40 small-electric-pole 97,40
-e +stands/p97_47 medium-electric-pole 97,47
 e +stands/p101_49 small-electric-pole 101,49
-e +stands/p102_30 small-electric-pole 102,30
-e +stands/p104_40 medium-electric-pole 104,40
 e +stands/p104_49 small-electric-pole 104,49
-e +stands/p106_36 small-electric-pole 106,36
-e +stands/p106_43 small-electric-pole 106,43
-e +stands/p106_44 small-electric-pole 106,44
-e +stands/p109_32 small-electric-pole 109,32
-e +stands/p112_40 medium-electric-pole 112,40
-e +stands/p115_32 small-electric-pole 115,32
 e +stands/p116_49 small-electric-pole 116,49
-e l/1 inserter 106,37 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":100}'
-e l/2 passive-provider-chest 107,37
+e l/1 inserter 106,39 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":100}'
+e l/2 passive-provider-chest 107,39

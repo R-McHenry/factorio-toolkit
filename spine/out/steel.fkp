@@ -682,14 +682,12 @@ e strip/p/6 small-electric-pole 139,133
 e strip/p/7 small-electric-pole 139,140
 e strip/p/8 small-electric-pole 139,147
 e strip/p/9 small-electric-pole 139,154
-e ~a/b0 transport-belt 140,106 E net=a
-e ~a/b1 transport-belt 141,106 E net=a
-e ~a/b2 transport-belt 142,106 E net=a
-e ~a/b3 transport-belt 143,106 E net=a
-e ~a/b4 transport-belt 144,106 E net=a
-e ~a/b5 transport-belt 145,106 E net=a
-e ~a/b6 transport-belt 146,106 S net=a
-e ~b/b0 transport-belt 140,108 E net=b
+e ~a/b0 transport-belt 141,106 E net=a
+e ~a/b1 transport-belt 142,106 E net=a
+e ~a/b2 transport-belt 143,106 E net=a
+e ~a/b3 transport-belt 144,106 E net=a
+e ~a/b4 transport-belt 145,106 E net=a
+e ~a/b5 transport-belt 146,106 S net=a
 e ~c/b0 transport-belt 146,155 W net=c
 e ~c/u0 underground-belt 145,155 W net=c ug=in
 e ~c/u1 underground-belt 140,155 W net=c ug=out

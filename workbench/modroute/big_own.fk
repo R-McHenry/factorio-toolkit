@@ -1,0 +1,207 @@
+import Assembler from "machines.fk"
+interface One<item> {
+  a: out $item
+}
+
+module CopperCableX1 box (0, 0) (4, 6) {
+  socket i0: One<item=copper-plate> @(0, 0, w)
+  plug o: One<item=copper-cable> @(4, 6, e)
+  m0 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(2, 3)
+  net f0: i0.a -> m0.feed
+  net out: m0.take -> o.a
+}
+
+module ElectronicCircuitX1 box (0, 0) (4, 6) {
+  socket i0: One<item=iron-plate> @(0, 0, w)
+  socket i1: One<item=copper-cable> @(0, 1, w)
+  plug o: One<item=electronic-circuit> @(4, 6, e)
+  m0 = Assembler<entity=assembling-machine-1, recipe=electronic-circuit> @(2, 3)
+  net f0: i0.a -> m0.feed
+  net f1: i1.a -> m0.feed
+  net out: m0.take -> o.a
+}
+
+module InserterX1 box (0, 0) (4, 8) {
+  socket i0: One<item=iron-plate> @(0, 0, w)
+  socket i1: One<item=iron-gear-wheel> @(0, 1, w)
+  socket i2: One<item=electronic-circuit> @(0, 2, w)
+  plug o: One<item=inserter> @(4, 8, e)
+  m0 = Assembler<entity=assembling-machine-1, recipe=inserter> @(2, 5)
+  net f0: i0.a -> m0.feed
+  net f1: i1.a -> m0.feed
+  net f2: i2.a -> m0.feed
+  net out: m0.take -> o.a
+}
+
+module IronGearWheelX1 box (0, 0) (4, 6) {
+  socket i0: One<item=iron-plate> @(0, 0, w)
+  plug o: One<item=iron-gear-wheel> @(4, 6, e)
+  m0 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(2, 3)
+  net f0: i0.a -> m0.feed
+  net out: m0.take -> o.a
+}
+
+module LogisticSciencePackX3 box (0, 0) (10, 7) {
+  socket i0: One<item=transport-belt> @(0, 0, w)
+  socket i1: One<item=inserter> @(0, 1, w)
+  plug o: One<item=logistic-science-pack> @(10, 7, e)
+  m0 = Assembler<entity=assembling-machine-1, recipe=logistic-science-pack> @(2, 3)
+  m1 = Assembler<entity=assembling-machine-1, recipe=logistic-science-pack> @(5, 3)
+  m2 = Assembler<entity=assembling-machine-1, recipe=logistic-science-pack> @(8, 3)
+  net f0: i0.a -> m0.feed, m1.feed, m2.feed
+  net f1: i1.a -> m0.feed, m1.feed, m2.feed
+  net out: m0.take, m1.take, m2.take -> o.a
+}
+
+module TransportBeltX1 box (0, 0) (4, 6) {
+  socket i0: One<item=iron-plate> @(0, 0, w)
+  socket i1: One<item=iron-gear-wheel> @(0, 1, w)
+  plug o: One<item=transport-belt> @(4, 6, e)
+  m0 = Assembler<entity=assembling-machine-1, recipe=transport-belt> @(2, 3)
+  net f0: i0.a -> m0.feed
+  net f1: i1.a -> m0.feed
+  net out: m0.take -> o.a
+}
+
+module GreenFactory box (0, 0) (34, 21) {
+  socket i0: One<item=iron-plate> @(0, 17, w)
+  socket i1: One<item=iron-plate> @(0, 6, w)
+  socket i2: One<item=iron-plate> @(0, 18, w)
+  socket i3: One<item=copper-plate> @(0, 21, w)
+  socket i4: One<item=iron-plate> @(0, 19, w)
+  socket i5: One<item=iron-plate> @(0, 11, w)
+  plug o: One<item=logistic-science-pack> @(34, 11, e)
+  m0 = LogisticSciencePackX3 @(24, 4)
+  m1 = InserterX1 @(7, 10, rot 3)
+  m2 = IronGearWheelX1 @(2, 16, rot 3)
+  m3 = TransportBeltX1 @(5, 5, rot 3)
+  m4 = ElectronicCircuitX1 @(9, 16, rot 3)
+  m5 = CopperCableX1 @(21, 20, rot 2)
+  m6 = IronGearWheelX1 @(16, 10, rot 3)
+  net r0: m0.o.a -> o.a
+  net r1: m1.o.a -> m0.i1.a
+  net r2: m2.o.a -> m1.i1.a
+  net r3: i0.a -> m2.i0.a
+  net r4: m3.o.a -> m0.i0.a
+  net r5: i1.a -> m3.i0.a
+  net r6: m4.o.a -> m1.i2.a
+  net r7: i2.a -> m4.i0.a
+  net r8: m5.o.a -> m4.i1.a
+  net r9: i3.a -> m5.i0.a
+  net r10: m6.o.a -> m3.i1.a
+  net r11: i4.a -> m6.i0.a
+  net r12: i5.a -> m1.i0.a
+}
+
+module AutomationSciencePackX2 box (0, 0) (7, 7) {
+  socket i0: One<item=copper-plate> @(0, 0, w)
+  socket i1: One<item=iron-gear-wheel> @(0, 1, w)
+  plug o: One<item=automation-science-pack> @(7, 7, e)
+  m0 = Assembler<entity=assembling-machine-1, recipe=automation-science-pack> @(2, 3)
+  m1 = Assembler<entity=assembling-machine-1, recipe=automation-science-pack> @(5, 3)
+  net f0: i0.a -> m0.feed, m1.feed
+  net f1: i1.a -> m0.feed, m1.feed
+  net out: m0.take, m1.take -> o.a
+}
+
+module RedFactory box (0, 0) (15, 7) {
+  socket i0: One<item=copper-plate> @(0, 0, w)
+  socket i1: One<item=iron-plate> @(0, 1, w)
+  plug o: One<item=automation-science-pack> @(15, 7, e)
+  m0 = AutomationSciencePackX2 @(8, 0)
+  m1 = IronGearWheelX1 @(2, 1)
+  net r0: m0.o.a -> o.a
+  net r1: i0.a -> m0.i0.a
+  net r2: m1.o.a -> m0.i1.a
+  net r3: i1.a -> m1.i0.a
+}
+
+box (0, 0) (99, 129)
+port red0: out automation-science-pack @(99, 8, e) rate=0.2/s
+port green0: out logistic-science-pack @(99, 22, e) rate=0.25/s
+port red1: out automation-science-pack @(99, 38, e) rate=0.2/s
+port green1: out logistic-science-pack @(99, 52, e) rate=0.25/s
+port red2: out automation-science-pack @(99, 68, e) rate=0.2/s
+port green2: out logistic-science-pack @(99, 82, e) rate=0.25/s
+port red3: out automation-science-pack @(99, 98, e) rate=0.2/s
+port green3: out logistic-science-pack @(99, 112, e) rate=0.25/s
+m0 = GreenFactory @(2, 11)
+m1 = GreenFactory @(2, 41)
+m2 = GreenFactory @(2, 71)
+m3 = GreenFactory @(2, 101)
+m4 = RedFactory @(4, 1)
+m5 = RedFactory @(3, 33)
+m6 = RedFactory @(3, 63)
+m7 = RedFactory @(3, 93)
+net r0: m0.o.a -> green0
+port in1: in iron-plate @(0, 28, w)
+net r1: in1 -> m0.i0.a
+net r2: m1.o.a -> green1
+port in3: in iron-plate @(0, 58, w)
+net r3: in3 -> m1.i0.a
+net r4: m2.o.a -> green2
+port in5: in iron-plate @(0, 88, w)
+net r5: in5 -> m2.i0.a
+net r6: m3.o.a -> green3
+port in7: in iron-plate @(0, 118, w)
+net r7: in7 -> m3.i0.a
+net r8: m4.o.a -> red0
+port in9: in copper-plate @(0, 1, w)
+net r9: in9 -> m4.i0.a
+net r10: m5.o.a -> red1
+port in11: in copper-plate @(0, 33, w)
+net r11: in11 -> m5.i0.a
+net r12: m6.o.a -> red2
+port in13: in copper-plate @(0, 63, w)
+net r13: in13 -> m6.i0.a
+net r14: m7.o.a -> red3
+port in15: in copper-plate @(0, 93, w)
+net r15: in15 -> m7.i0.a
+port in16: in iron-plate @(0, 17, w)
+net r16: in16 -> m0.i1.a
+port in17: in iron-plate @(0, 29, w)
+net r17: in17 -> m0.i2.a
+port in18: in copper-plate @(0, 32, w)
+net r18: in18 -> m0.i3.a
+port in19: in iron-plate @(0, 30, w)
+net r19: in19 -> m0.i4.a
+port in20: in iron-plate @(0, 22, w)
+net r20: in20 -> m0.i5.a
+port in21: in iron-plate @(0, 47, w)
+net r21: in21 -> m1.i1.a
+port in22: in iron-plate @(0, 59, w)
+net r22: in22 -> m1.i2.a
+port in23: in copper-plate @(0, 62, w)
+net r23: in23 -> m1.i3.a
+port in24: in iron-plate @(0, 60, w)
+net r24: in24 -> m1.i4.a
+port in25: in iron-plate @(0, 52, w)
+net r25: in25 -> m1.i5.a
+port in26: in iron-plate @(0, 77, w)
+net r26: in26 -> m2.i1.a
+port in27: in iron-plate @(0, 89, w)
+net r27: in27 -> m2.i2.a
+port in28: in copper-plate @(0, 92, w)
+net r28: in28 -> m2.i3.a
+port in29: in iron-plate @(0, 90, w)
+net r29: in29 -> m2.i4.a
+port in30: in iron-plate @(0, 82, w)
+net r30: in30 -> m2.i5.a
+port in31: in iron-plate @(0, 107, w)
+net r31: in31 -> m3.i1.a
+port in32: in iron-plate @(0, 119, w)
+net r32: in32 -> m3.i2.a
+port in33: in copper-plate @(0, 122, w)
+net r33: in33 -> m3.i3.a
+port in34: in iron-plate @(0, 120, w)
+net r34: in34 -> m3.i4.a
+port in35: in iron-plate @(0, 112, w)
+net r35: in35 -> m3.i5.a
+port in36: in iron-plate @(0, 2, w)
+net r36: in36 -> m4.i1.a
+port in37: in iron-plate @(0, 34, w)
+net r37: in37 -> m5.i1.a
+port in38: in iron-plate @(0, 64, w)
+net r38: in38 -> m6.i1.a
+port in39: in iron-plate @(0, 94, w)
+net r39: in39 -> m7.i1.a

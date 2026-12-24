@@ -1,0 +1,103 @@
+from kilnway_discovery621a
+# Close the contact at the east return and reactivate the six red science
+# benches that were waiting for copper. Keep the science deck on Kilnway.
+[
+  game --file kw_threat.lua
+  game --file kw_oilscreen.lua hook
+  game --file kw_oilscreen.lua bend
+  game --file kw_ridge_contact.lua skirt
+  game --file kw_whitefloor.lua scan
+  game --file kw_armament.lua
+  game --file kw_ballast.lua scan
+  game --file kw_foundry.lua
+  game --file kw_restock.lua automation-science-pack copper-plate 84 -95,9 -98,9 -101,9 -104,9 -107,9 -110,9
+  game --file kw_restock.lua steel-chest steel-plate 95 304,152
+  carry metallic-asteroid-chunk 24 out @312,92
+  carry carbonic-asteroid-chunk 12 out @312,92
+  carry oxide-asteroid-chunk 9 out @312,92
+  at 626m
+  game --file kw_armament.lua
+  game --file kw_whitefloor.lua scan
+  at 631m
+  game --file kw_ballast.lua scan
+  game --file kw_threat.lua
+  game --file kw_armament.lua
+  game --file kw_whitefloor.lua scan
+  at 636m
+  game --file kw_armament.lua
+  game --file kw_whitefloor.lua scan
+]
+[
+  when research logistic-system
+  chests: paste sb_mid_logistic_system.fkp @0,0 ghosts
+  when built chests
+  game --file kw_restock.lua requester-chest steel-chest 15 322,152
+  game --file kw_restock.lua requester-chest advanced-circuit 15 322,152
+  game --file kw_restock.lua requester-chest electronic-circuit 45 322,152
+  game --file kw_restock.lua buffer-chest steel-chest 4 334,152
+  game --file kw_restock.lua buffer-chest advanced-circuit 4 334,152
+  game --file kw_restock.lua active-provider-chest advanced-circuit 4 328,152
+]
+on rounds repeat 94s when time < 640m50s do game --file kw_loadout.lua
+on blueNorth repeat 110s when have advanced-circuit >= 46 do game --file kw_restock.lua processing-unit advanced-circuit 14 270,14 270,17 270,20 270,23 270,26 270,29
+on blueSouth repeat 114s when have electronic-circuit >= 340 do game --file kw_restock.lua processing-unit electronic-circuit 90 270,57 270,60 270,63 270,71 270,75 270,79
+on metalBins repeat 95s when have steel-chest < 35 and have steel-plate > 230 do game --file kw_restock.lua steel-chest steel-plate 96 304,152
+on feed repeat 130s when time < 640m50s do (
+  game --file kw_foundry.lua
+  carry low-density-structure 45 in @297,76
+  game --file kw_restock.lua copper-cable copper-plate 75 241,28 251,-11 251,-14 258,-11 258,-14
+  game --file kw_restock.lua plastic-bar coal 42 98,96 102,96 106,96
+  game --file kw_restock.lua electric-furnace advanced-circuit 12 253,107 253,110 253,113 253,116
+  game --file kw_restock.lua productivity-module advanced-circuit 14 253,75 253,79 253,84 260,76 260,79
+)
+on fuel repeat 104s when have coal < 275 do carry coal 180 out @54,51
+on launchChip repeat 119s when have processing-unit >= 21 do carry processing-unit 20 in @297,76
+on cartridges repeat 83s when have piercing-rounds-magazine < 430 do (
+  game --file kw_restock.lua firearm-magazine iron-plate 100 360,132 360,142
+  game --file kw_restock.lua piercing-rounds-magazine steel-plate 40 356,132 364,132 360,136 356,142 364,142 360,146
+  game --file kw_restock.lua piercing-rounds-magazine copper-plate 54 356,132 364,132 360,136 356,142 364,142 360,146
+)
+on watch repeat 105s when have land-mine >= 75 do (
+  game --file kw_ridge_contact.lua oil
+  game --file kw_ridge_contact.lua skirt
+  game --file kw_ridge_contact.lua steam
+  game --file kw_ridge_contact.lua pit
+  game --file kw_assault.lua sweep
+)
+on mineSteel repeat 85s when have land-mine < 1150 do game --file kw_restock.lua land-mine steel-plate 20 0,-39 0,-45 8,-39 8,-45
+on bombs repeat 112s when have land-mine < 1150 do (
+  game --file kw_restock.lua explosives coal 40 4,-39 4,-45
+  game --file kw_restock.lua explosives sulfur 40 4,-39 4,-45
+)
+on boiler repeat 130s when alert no-fuel boiler >= 2 and have rocket-fuel >= 120 do (
+  carry rocket-fuel 14 in @17,82 --inventory fuel
+  carry rocket-fuel 14 in @17,86 --inventory fuel
+  carry rocket-fuel 14 in @20,82 --inventory fuel
+  carry rocket-fuel 14 in @20,86 --inventory fuel
+  carry rocket-fuel 14 in @23,82 --inventory fuel
+  carry rocket-fuel 14 in @23,86 --inventory fuel
+  carry rocket-fuel 14 in @26,82 --inventory fuel
+  carry rocket-fuel 14 in @26,86 --inventory fuel
+  carry rocket-fuel 14 in @29,82 --inventory fuel
+  carry rocket-fuel 14 in @29,86 --inventory fuel
+  carry rocket-fuel 14 in @32,82 --inventory fuel
+  carry rocket-fuel 14 in @32,86 --inventory fuel
+  carry rocket-fuel 14 in @35,82 --inventory fuel
+  carry rocket-fuel 14 in @35,86 --inventory fuel
+  carry rocket-fuel 14 in @38,82 --inventory fuel
+  carry rocket-fuel 14 in @38,86 --inventory fuel
+)
+
+[
+  at 640m55s
+  game --file kw_whitefloor.lua scan
+  game --file kw_ballast.lua scan
+  game --file kw_armament.lua
+  game --file kw_flightboard.lua close
+  game --file kw_threat.lua
+  game --file platform.lua state name=Kilnway
+  read -18,-14,18,28 on platform-1
+  read -380,-311,590,275
+  save kilnway_chests641a
+]
+end 641m

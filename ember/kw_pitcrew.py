@@ -89,7 +89,16 @@ def campaign(path):
     assert at((28,54),'underground-belt',0)['ug']=='in'
     assert at((28,51),'underground-belt',0)['ug']=='out'
     at((28,52),BELT,4)
-    for y in range(41,51):at((28,y),BELT,0)
+    # The starter spur is continuous until the arsenal splitter is installed.
+    # Both phases must keep the northbound outlet to the drill press.
+    first=stamp('kw_amspur')
+    assert any(first.xy(e)==(28,45) and e.name==BELT and not first.dir(e)
+               for e in first.entities.values())
+    assert 'siegeGap: decon 28,45,28,45\n  when built siegeGap\n  siegeFeed: paste kw_siegefeed.fkp' in text
+    at((28,45),'splitter',0)
+    at((27,44),BELT,0)
+    for y in range(41,51):
+        if y!=45:at((28,y),BELT,0)
     at((28,40),BELT,4)
     for y in range(38,41):at((29,y),BELT,0)
     at((29,37),'splitter',0)

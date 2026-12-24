@@ -1,0 +1,71 @@
+fkp 3 armoury
+inst c1 module origin -4,-3 rot 0 box 0,0,0,1
+inst c1/p literal origin -4,-3 rot 0
+inst c2 module origin -6,-1 rot 3 box 0,0,0,1
+inst c2/p literal origin -6,-1 rot 3
+inst guns module origin 2,-1 rot 0 box -3,-4,1,-1
+inst guns/g literal origin 0,-4 rot 0
+inst guns/i literal origin 2,-2 rot 0
+inst guns/m module origin 2,-4 rot 0 box -1,-1,1,1
+inst guns/m/m literal origin 2,-4 rot 0
+inst red1 module origin 2,-1 rot 2 box 1,-1,6,1
+inst red1/c module origin -4,-1 rot 2 box 0,0,0,0
+inst red1/c/m literal origin -4,-1 rot 2
+inst red1/h literal origin 2,-1 rot 2
+inst red1/m module origin -1,-1 rot 2 box -1,-1,1,1
+inst red1/m/m literal origin -1,-1 rot 2
+inst redhub module origin 2,-1 rot 0 box 0,0,0,0
+inst redhub/h literal origin 2,-1 rot 0
+inst rounds module origin 2,-1 rot 1 box -3,-4,1,-1
+inst rounds/g literal origin 5,-3 rot 1
+inst rounds/i literal origin 3,-1 rot 1
+inst rounds/m module origin 5,-1 rot 1 box -1,-1,1,1
+inst rounds/m/m literal origin 5,-1 rot 1
+net g
+net r
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +stands/p4_2
+w 0 copper +power/p1 +stands/p18_-4
+w 0 copper +stands/p4_2 +stands/p4_3
+w 0 copper +stands/p4_3 +stands/p-4_0
+e +power/p0 medium-electric-pole 3,-2 power=0
+e +power/p1 medium-electric-pole 10,-7 power=0
+e +stands/p4_2 medium-electric-pole 4,2
+e +stands/p4_3 medium-electric-pole 4,3
+e +stands/p18_-4 medium-electric-pole 18,-4
+e +stands/p-4_0 medium-electric-pole -4,0
+e c1/p/b transport-belt -4,-3 S
+e c1/p/h inserter -4,-2
+e c2/p/b transport-belt -6,-1 E
+e c2/p/h inserter -5,-1 W
+e guns/g/b transport-belt -1,-4 W
+e guns/g/h inserter 0,-4 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":14,"first_signal":{"name":"gun-turret","type":"item"}}'
+e guns/i/1 inserter 2,-2 S
+e guns/m/m/m assembling-machine-1 2,-4 recipe=gun-turret
+e red1/c/m/m passive-provider-chest -4,-1 S
+e red1/h/feed inserter 1,-1 E
+e red1/h/out inserter -3,-1 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"automation-science-pack","type":"item"}}'
+e red1/m/m/m assembling-machine-1 -1,-1 S recipe=automation-science-pack
+e redhub/h/req requester-chest 2,-1 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"copper-plate","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e rounds/g/b transport-belt 5,-4
+e rounds/g/h inserter 5,-3 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e rounds/i/1 inserter 3,-1 W
+e rounds/m/m/m assembling-machine-1 5,-1 E recipe=firearm-magazine
+e ~g/b0 transport-belt -2,-4 W net=g
+e ~g/b1 transport-belt -3,-4 W net=g
+e ~g/b2 transport-belt -4,-4 S net=g
+e ~r/b0 transport-belt 5,-5 W net=r
+e ~r/b1 transport-belt -2,-5 W net=r
+e ~r/b2 transport-belt -3,-5 W net=r
+e ~r/b3 transport-belt -4,-5 W net=r
+e ~r/b4 transport-belt -5,-5 W net=r
+e ~r/b5 transport-belt -6,-5 W net=r
+e ~r/b6 transport-belt -7,-5 S net=r
+e ~r/b7 transport-belt -7,-4 S net=r
+e ~r/b8 transport-belt -7,-3 S net=r
+e ~r/b9 transport-belt -7,-2 S net=r
+e ~r/b10 transport-belt -7,-1 E net=r
+e ~r/u0 underground-belt 4,-5 W net=r ug=in
+e ~r/u1 underground-belt -1,-5 W net=r ug=out

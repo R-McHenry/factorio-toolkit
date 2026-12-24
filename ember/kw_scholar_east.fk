@@ -1,1 +1,40 @@
-parts = Literal<file="kw_scholar_east.ent"> @(0,0)
+# The pipe maker and the five southern engine benches share the original
+# shop's mixed feed. The three tunnels span the two eastbound fuel lines.
+module EngineExtension box (0,0) (12,53) {
+  branch = Literal<file="kw_scholar_east.ent"> @(-160,-69)
+  port iron: in iron-plate @(0,0,n)
+  port metal: in iron-plate @cells (2,11)
+  port spool: out pipe @cells (2,11)
+  port join: out pipe @cells (4,11)
+  net input: iron rate=1/s -> metal rate=1/s
+  net pipeFeed: spool rate=1/s -> join rate=1/s
+  port steel: in steel-plate @cells (5,34)
+  port cogs: in iron-gear-wheel @cells (6,35)
+  port pipeIn: in pipe @cells (6,35)
+  port return: out engine-unit @cells (12,35)
+  port plate0: in steel-plate @cells (9,40)
+  port gear0: in iron-gear-wheel @cells (9,40)
+  port tube0: in pipe @cells (9,40)
+  port out0: out engine-unit @cells (9,40)
+  port plate1: in steel-plate @cells (9,43)
+  port gear1: in iron-gear-wheel @cells (9,43)
+  port tube1: in pipe @cells (9,43)
+  port out1: out engine-unit @cells (9,43)
+  port plate2: in steel-plate @cells (9,46)
+  port gear2: in iron-gear-wheel @cells (9,46)
+  port tube2: in pipe @cells (9,46)
+  port out2: out engine-unit @cells (9,46)
+  port plate3: in steel-plate @cells (9,49)
+  port gear3: in iron-gear-wheel @cells (9,49)
+  port tube3: in pipe @cells (9,49)
+  port out3: out engine-unit @cells (9,49)
+  port plate4: in steel-plate @cells (9,52)
+  port gear4: in iron-gear-wheel @cells (9,52)
+  port tube4: in pipe @cells (9,52)
+  port out4: out engine-unit @cells (9,52)
+  net charge: steel -> plate0, plate1, plate2, plate3, plate4
+  net gearing: cogs -> gear0, gear1, gear2, gear3, gear4
+  net tubing: pipeIn -> tube0, tube1, tube2, tube3, tube4
+  net motors: out0, out1, out2, out3, out4 -> return
+}
+tail = EngineExtension @(160,69)

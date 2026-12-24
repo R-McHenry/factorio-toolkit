@@ -2,6 +2,8 @@ fkp 3 kw_headwater_iron
 inst head module origin 90,34 rot 0 box -8,-8,6,-1
 inst head/line literal origin 90,34 rot 0
 inst poles literal origin 90,34 rot 0
+net head/coal
+net head/ore
 w 0 copper head/line/40 poles/1
 w 0 copper head/line/41 poles/4
 w 0 copper poles/1 poles/2

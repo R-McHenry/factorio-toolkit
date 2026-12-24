@@ -1,0 +1,3 @@
+# Mines over the ground a nest took or would take, written by make_outpost.py.
+sown = Literal<file="ents/$which.ent"> @(0, 0)
+param which = sown

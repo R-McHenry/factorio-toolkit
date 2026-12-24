@@ -1,5 +1,7 @@
 fkp 3 kw_flightpath_sour
 inst parts literal origin 0,0 rot 0
+net gas
+net water
 e parts/1 pipe 8,-36
 e parts/2 pipe 9,-36
 e parts/3 pipe 10,-36

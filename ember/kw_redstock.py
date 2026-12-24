@@ -1,13 +1,13 @@
-"""Run python -B kw_redstock.py from ember to check the three circuit feeds offline."""
+"""Check three circuit feeds offline. Use --build after editing their FK nets."""
 
 from collections import Counter
 from dataclasses import replace
 from functools import lru_cache
 import json
 from pathlib import Path
-import re
+import re, sys
 
-from fk.api import Catalog, asks, elaborate, force, judge, read_layout, read_reading, standing_layout
+from fk.api import Catalog, asks, elaborate, force, read_layout, read_reading, standing_layout
 from fk.circuits.copper import wires_of
 from fk.layout.text import dumps
 from kw_rim import terrain
@@ -23,9 +23,18 @@ def stamp(stem):
     return read_layout(stem+'.fkp')
 
 
-def check():
+def check(build=False):
     force(research='none')
     cat = Catalog.load()
+    if build:
+        from kw_westbelts import compile_site
+        from kw_firstshift import signatures, joins
+        for stem in STEMS:
+            old=read_layout(stem+'.fkp')
+            new=standing_layout(elaborate(stem+'.fk'))
+            assert signatures(old)==signatures(new)
+            assert joins(old)==joins(replace(new,wires=tuple(wires_of(new,cat))))
+            compile_site(cat,True,stem)
     chunks, blocked, _ = terrain()
     survey = json.loads(Path('kw_masonry_survey.json').read_text())
     ore = {(x,y): n for x,y,k,n in survey['ore'] if k=='copper-ore'}
@@ -39,7 +48,12 @@ def check():
         if stem in STEMS:
             design = elaborate(stem+'.fk')
             expected = standing_layout(design)
-            assert judge(design,expected,asks(design)).verdict.complete,stem
+            from kw_nets_test import interrupt
+            cuts={'kw_redstock_ore':[(-50,22),(-55,20),(-50,36)],
+                  'kw_redstock_iron':[(-33,-27),(-22,-35),(-18,-35),(-10,-35),(-6,-32)],
+                  'kw_redstock_feed':[(39,-31),(45,-31),(56,-31)]}
+            assert design.nets,stem
+            interrupt(design,asks(design),expected,cuts[stem])
             wired = replace(expected,wires=tuple(wires_of(expected,cat)))
             assert dumps(wired,cat)==Path(stem+'.fkp').read_text(),stem
         for e in layout.entities.values():
@@ -138,4 +152,4 @@ def check():
 
 
 if __name__=='__main__':
-    check()
+    check('--build' in sys.argv)

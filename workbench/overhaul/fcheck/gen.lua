@@ -1,0 +1,1 @@
+local s=game.surfaces[1]; s.request_to_generate_chunks({0,0},4); s.force_generate_chunk_requests(); for _,e in pairs(s.find_entities_filtered{area={{10,10},{40,30}}}) do if e.type=="tree" or e.type=="simple-entity" or e.type=="cliff" then e.destroy() end end rcon.print("ground")

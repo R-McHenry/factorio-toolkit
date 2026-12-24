@@ -93,9 +93,13 @@ def alive(pid) -> bool:
         return bool(ok) and code.value == 259             # STILL_ACTIVE
     try:
         os.kill(int(pid), 0)
-        return True
     except OSError:
         return False
+    try:        # one that has ended is listed until what started it waits for it: state Z
+        with open(f"/proc/{int(pid)}/stat", "rb") as f:
+            return f.read().rpartition(b")")[2].split()[0] != b"Z"
+    except (OSError, IndexError):
+        return True
 
 
 def image_of(pid) -> str | None:

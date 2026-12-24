@@ -1,0 +1,5 @@
+module CoalRun<last> box (0,0) ($last,0) {
+  port fuel: in coal @(0,0,w) rate=1/s
+  port further: out coal @($last,0,e) rate=1/s
+  net coal: fuel -> further
+}

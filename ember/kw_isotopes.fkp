@@ -1,5 +1,7 @@
 fkp 3 kw_isotopes
 inst parts literal origin 0,0 rot 0
+net feed
+net productsOut
 w 0 copper parts/25 parts/26
 w 0 copper parts/25 parts/30
 w 0 copper parts/26 parts/31

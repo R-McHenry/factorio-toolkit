@@ -183,20 +183,24 @@ class Inst:
     line: int = 0
 
 
+def is_box(part) -> bool:
+    """Is a part of a cell port's ``cells`` a box (two corner cells), and not one cell?"""
+    return isinstance(part[0], tuple)
+
+
 @dataclass(frozen=True)
 class PortAt:
     """Where a port stands (G13, G14, M16, M17).
 
     An edge port: ``side`` and maybe ``lane``, pinned when ``cell`` is given, or pinned at a fluid
     box of an entity of the module's Literal when ``fluid`` is given (M39: ``@m.fluid2`` is
-    ``("m", 2)``; the cell and side follow from the entity). A cell port: ``cells`` (a list of
-    cells) or ``box`` (two cells).
+    ``("m", 2)``; the cell and side follow from the entity). A cell port: ``cells``, each a cell
+    or a box of cells (two cells, its corners).
     """
     side: str | None = None
     lane: str | None = None        # "L" | "R"
     cell: tuple | None = None      # (Expr, Expr)
-    cells: tuple | None = None     # ((Expr, Expr), ...)
-    box: tuple | None = None       # ((Expr, Expr), (Expr, Expr))
+    cells: tuple | None = None     # ((Expr, Expr) | ((Expr, Expr), (Expr, Expr)), ...)
     fluid: tuple | None = None     # (entity, box number): M39
 
 

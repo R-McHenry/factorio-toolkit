@@ -5,10 +5,5 @@ inst spent/c/m literal origin -16,-12 rot 0
 inst spent/h literal origin 0,0 rot 0
 cover power
 cover stands
-w 0 copper +stands/p-12_-4 +stands/p-13_-11
-w 0 copper +stands/p-12_-18 +stands/p-13_-11
-e +stands/p-12_-4 medium-electric-pole -12,-4
-e +stands/p-12_-18 small-electric-pole -12,-18
-e +stands/p-13_-11 medium-electric-pole -13,-11
 e spent/c/m/m iron-chest -16,-12
 e spent/h/1 fast-inserter -15,-12 E

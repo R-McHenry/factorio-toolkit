@@ -1,6 +1,8 @@
 # written by make_lantern.py
-inserter -16,-75 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"tungsten-carbide"},"comparator":"<","constant":300}'
+inserter -16,-75 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"tungsten-carbide"},"comparator":"<","constant":600}'
 passive-provider-chest -17,-75
+inserter -2,-86 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"tungsten-plate"},"comparator":"<","constant":600}'
+passive-provider-chest -1,-86
 requester-chest -17,-74 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"tungsten-ore","quality":"normal"}],"index":1}]}'
 inserter -16,-74 W
 requester-chest 18,-75 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"advanced-circuit","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"tungsten-carbide","quality":"normal"},{"comparator":"=","count":2,"index":4,"name":"electric-mining-drill","quality":"normal"}],"index":1}]}'

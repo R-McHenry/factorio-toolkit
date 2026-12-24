@@ -10,11 +10,11 @@ gr1 = Assembler<entity=$m, recipe=grenade> @(84, 224)
 gr2 = Assembler<entity=$m, recipe=grenade> @(78, 224)
 wal = Assembler<entity=$m, recipe=stone-wall> @(84, 230)
 row = Stack<cell=Twin, recipe=military-science-pack, a=piercing-rounds-magazine, b=grenade, c=stone-wall, m=$m, n=1, along=na_o> @(63, 229, rot 2)
-port coal: in coal @(93, 214, e) rate=2/s
-port st: in steel-plate @(93, 215, e) rate=0.2/s
-port brick: in stone-brick @(93, 223, e) rate=2/s
-port fe: in iron-plate @(93, 217, e) rate=3/s
-port cu: in copper-plate @(93, 218, e) rate=1/s
+port coal: in coal @(92, 214, e) rate=2/s
+port st: in steel-plate @(92, 215, e) rate=0.2/s
+port brick: in stone-brick @(92, 223, e) rate=2/s
+port fe: in iron-plate @(92, 217, e) rate=3/s
+port cu: in copper-plate @(92, 218, e) rate=1/s
 port packs: out military-science-pack @(93, 226, e) rate=0.3/s
 net fe: fe -> mag.feed, gr1.feed, gr2.feed
 net coal: coal -> gr1.feed, gr2.feed

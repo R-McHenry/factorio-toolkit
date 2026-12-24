@@ -1,6 +1,29 @@
 fkp 3 copper2
-inst lines literal origin 0,0 rot 0
+inst bal module origin 499,-146 rot 3 box 0,0,3,14
+inst bal/c literal origin 499,-146 rot 3
+inst j1 module origin 129,37 rot 0 box 0,0,1,0
+inst j1/s literal origin 129,37 rot 0
+inst j2 module origin 117,37 rot 0 box 0,0,1,0
+inst j2/s literal origin 117,37 rot 0
 inst mines literal origin 0,0 rot 0
+inst p1 module origin 278,20 rot 0 box -2,-2,1,1
+inst p1/p literal origin 278,20 rot 0
+inst p2 module origin 322,0 rot 0 box -2,-2,1,1
+inst p2/p literal origin 322,0 rot 0
+inst p3 module origin 322,-48 rot 0 box -2,-2,1,1
+inst p3/p literal origin 322,-48 rot 0
+inst p4 module origin 322,-96 rot 0 box -2,-2,1,1
+inst p4/p literal origin 322,-96 rot 0
+inst p5 module origin 350,-125 rot 0 box -2,-2,1,1
+inst p5/p literal origin 350,-125 rot 0
+inst p6 module origin 398,-125 rot 0 box -2,-2,1,1
+inst p6/p literal origin 398,-125 rot 0
+inst p7 module origin 446,-125 rot 0 box -2,-2,1,1
+inst p7/p literal origin 446,-125 rot 0
+inst p8 module origin 494,-125 rot 0 box -2,-2,1,1
+inst p8/p literal origin 494,-125 rot 0
+inst p9 module origin 533,-125 rot 0 box -2,-2,1,1
+inst p9/p literal origin 533,-125 rot 0
 inst r1 stack origin 559,-135 rot 2
 inst r1/0 module origin 559,-135 rot 2 box 0,-3,6,3
 inst r1/0/b literal origin 559,-135 rot 2
@@ -249,6 +272,7 @@ net a1
 net a2
 net a3
 net a4
+net bal/bal
 net r1/0/a
 net r1/1/a
 net r1/2/a
@@ -293,7 +317,10 @@ net r4/mate0.1
 net r4/mate0.2
 net r4/mate0.3
 net r4/mate0.4
+net z1
+net z2
+net z3
 cover power
 cover stands
-e lines/join117 splitter 117,37 S
-e lines/join129 splitter 129,37 S
+e j1/s/1 splitter 129,37 S
+e j2/s/1 splitter 117,37 S

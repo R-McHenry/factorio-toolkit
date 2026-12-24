@@ -1,6 +1,12 @@
 fkp 3 albatross
 inst arms module origin 9,2 rot 0 box 0,-1,1,0
 inst arms/l literal origin 9,2 rot 0
+inst c1 module origin 0,-14 rot 0 box -1,-1,1,1
+inst c1/m literal origin 0,-14 rot 0
+inst c2 module origin 3,-14 rot 0 box -1,-1,1,1
+inst c2/m literal origin 3,-14 rot 0
+inst c3 module origin 9,-14 rot 0 box -1,-1,1,1
+inst c3/m literal origin 9,-14 rot 0
 inst coal module origin 0,0 rot 0 box -1,-8,0,-5
 inst coal/l literal origin 0,0 rot 0
 inst enough module origin 1,46 rot 3 box 0,-1,0,0
@@ -9,10 +15,62 @@ inst fuel module origin 8,31 rot 0 box -1,-1,1,1
 inst fuel2 module origin 8,13 rot 0 box -1,-1,1,1
 inst fuel2/m literal origin 8,13 rot 0
 inst fuel/m literal origin 8,31 rot 0
+inst gun1 module origin -12,-13 rot 0 box -1,-1,0,0
+inst gun1/l literal origin -12,-13 rot 0
+inst gun2 module origin -7,-13 rot 0 box -1,-1,0,0
+inst gun2/l literal origin -7,-13 rot 0
+inst gun3 module origin -5,-13 rot 0 box -1,-1,0,0
+inst gun3/l literal origin -5,-13 rot 0
+inst gun4 module origin 12,-13 rot 0 box -1,-1,0,0
+inst gun4/l literal origin 12,-13 rot 0
+inst gun5 module origin -9,-7 rot 0 box -1,-1,0,0
+inst gun5/l literal origin -9,-7 rot 0
+inst gun6 module origin 10,-7 rot 0 box -1,-1,0,0
+inst gun6/l literal origin 10,-7 rot 0
+inst gun7 module origin -14,1 rot 0 box -1,-1,0,0
+inst gun7/l literal origin -14,1 rot 0
+inst gun8 module origin 14,1 rot 0 box -1,-1,0,0
+inst gun8/l literal origin 14,1 rot 0
+inst gun9 module origin -14,16 rot 0 box -1,-1,0,0
+inst gun9/l literal origin -14,16 rot 0
+inst gun10 module origin 14,16 rot 0 box -1,-1,0,0
+inst gun10/l literal origin 14,16 rot 0
+inst gun11 module origin -14,31 rot 0 box -1,-1,0,0
+inst gun11/l literal origin -14,31 rot 0
+inst gun12 module origin 14,31 rot 0 box -1,-1,0,0
+inst gun12/l literal origin 14,31 rot 0
+inst gun13 module origin -14,41 rot 0 box -1,-1,0,0
+inst gun13/l literal origin -14,41 rot 0
+inst gun14 module origin 14,41 rot 0 box -1,-1,0,0
+inst gun14/l literal origin 14,41 rot 0
+inst gun15 module origin -14,48 rot 0 box -1,-1,0,0
+inst gun15/l literal origin -14,48 rot 0
+inst gun16 module origin 14,48 rot 0 box -1,-1,0,0
+inst gun16/l literal origin 14,48 rot 0
+inst gun17 module origin -8,52 rot 0 box -1,-1,0,0
+inst gun17/l literal origin -8,52 rot 0
+inst gun18 module origin 9,52 rot 0 box -1,-1,0,0
+inst gun18/l literal origin 9,52 rot 0
 inst hull module origin 0,0 rot 0 box -18,-18,17,55
 inst hull/l literal origin 0,0 rot 0
 inst ice module origin 3,0 rot 0 box -1,-8,0,-5
 inst ice/l literal origin 3,0 rot 0
+inst kiln1 module origin 14,4 rot 0 box -1,-1,1,1
+inst kiln1/m literal origin 14,4 rot 0
+inst kiln2 module origin 14,12 rot 0 box -1,-1,1,1
+inst kiln2/m literal origin 14,12 rot 0
+inst kiln3 module origin 14,19 rot 0 box -1,-1,1,1
+inst kiln3/m literal origin 14,19 rot 0
+inst kiln4 module origin 14,27 rot 0 box -1,-1,1,1
+inst kiln4/m literal origin 14,27 rot 0
+inst kiln5 module origin -15,4 rot 0 box -1,-1,1,1
+inst kiln5/m literal origin -15,4 rot 0
+inst kiln6 module origin -15,12 rot 0 box -1,-1,1,1
+inst kiln6/m literal origin -15,12 rot 0
+inst kiln7 module origin -15,19 rot 0 box -1,-1,1,1
+inst kiln7/m literal origin -15,19 rot 0
+inst kiln8 module origin -15,27 rot 0 box -1,-1,1,1
+inst kiln8/m literal origin -15,27 rot 0
 inst metal module origin -3,0 rot 0 box -1,-8,0,-5
 inst metal/l literal origin -3,0 rot 0
 inst oxid module origin -9,31 rot 0 box -1,-1,1,1
@@ -21,6 +79,20 @@ inst oxid2/m literal origin -9,13 rot 0
 inst oxid/m literal origin -9,31 rot 0
 inst r module origin 0,31 rot 0 box -2,-2,2,2
 inst r/m literal origin 0,31 rot 0
+inst rail1 module origin -10,-15 rot 0 box -1,-2,1,2
+inst rail1/l literal origin -10,-15 rot 0
+inst rail2 module origin -3,-15 rot 0 box -1,-2,1,2
+inst rail2/l literal origin -3,-15 rot 0
+inst rail3 module origin 6,-15 rot 0 box -1,-2,1,2
+inst rail3/l literal origin 6,-15 rot 0
+inst rail4 module origin -16,-3 rot 3 box -1,-2,1,2
+inst rail4/l literal origin -16,-3 rot 3
+inst rail5 module origin 15,-3 rot 1 box -1,-2,1,2
+inst rail5/l literal origin 15,-3 rot 1
+inst rail6 module origin -16,38 rot 3 box -1,-2,1,2
+inst rail6/l literal origin -16,38 rot 3
+inst rail7 module origin 15,38 rot 1 box -1,-2,1,2
+inst rail7/l literal origin 15,38 rot 1
 inst se1 module origin 5,36 rot 0 box -1,-2,1,2
 inst se1/m literal origin 5,36 rot 0
 inst se2 module origin 5,41 rot 0 box -1,-2,1,2
@@ -41,6 +113,18 @@ inst tfu module origin 5,46 rot 0 box -1,-1,1,1
 inst tfu/m literal origin 5,46 rot 0
 inst tox module origin -6,46 rot 0 box -1,-1,1,1
 inst tox/m literal origin -6,46 rot 0
+inst tube1 module origin -7,-7 rot 0 box -1,-1,1,1
+inst tube1/l literal origin -7,-7 rot 0
+inst tube2 module origin 7,-7 rot 0 box -1,-1,1,1
+inst tube2/l literal origin 7,-7 rot 0
+inst tube3 module origin -15,-6 rot 0 box -1,-1,1,1
+inst tube3/l literal origin -15,-6 rot 0
+inst tube4 module origin 14,-6 rot 0 box -1,-1,1,1
+inst tube4/l literal origin 14,-6 rot 0
+inst tube5 module origin -15,-10 rot 0 box -1,-1,1,1
+inst tube5/l literal origin -15,-10 rot 0
+inst tube6 module origin 14,-10 rot 0 box -1,-1,1,1
+inst tube6/l literal origin 14,-10 rot 0
 inst w1 module origin -9,6 rot 0 box -1,-1,1,1
 inst w1/m literal origin -9,6 rot 0
 inst w2 module origin 8,6 rot 0 box -1,-1,1,1
@@ -49,14 +133,18 @@ inst xe module origin 3,31 rot 1 box -1,-1,1,0
 inst xe/m literal origin 3,31 rot 1
 inst xw module origin -3,31 rot 3 box -1,-1,1,0
 inst xw/m literal origin -3,31 rot 3
+net cells
+net chunks
 net fu
 net fu2
 net fu3
 net ox
+net ring
+net spents
 net ste
 net stw
 net water
-e hull/l/mag inserter 4,-4 W circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":5000}' circuit_enabled=true
-e hull/l/rail inserter -5,1 E circuit_condition='{"first_signal":{"type":"item","name":"railgun-ammo"},"comparator":"<","constant":700}' circuit_enabled=true
-e hull/l/rocket inserter -5,-4 E circuit_condition='{"first_signal":{"type":"item","name":"rocket"},"comparator":"<","constant":12000}' circuit_enabled=true
+e hull/l/mag inserter 4,-4 W circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":5000}' circuit_enabled=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' use_filters=true
+e hull/l/rail inserter -5,1 E circuit_condition='{"first_signal":{"type":"item","name":"railgun-ammo"},"comparator":"<","constant":700}' circuit_enabled=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"copper-cable","quality":"normal","comparator":"="},{"index":3,"name":"explosives","quality":"normal","comparator":"="}]' use_filters=true
+e hull/l/rocket inserter -5,-4 E circuit_condition='{"first_signal":{"type":"item","name":"rocket"},"comparator":"<","constant":12000}' circuit_enabled=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"explosives","quality":"normal","comparator":"="}]' use_filters=true
 e slow/p/m pump -2,46 W circuit_condition='{"comparator":"<","constant":15,"first_signal":{"name":"signal-S","type":"virtual"}}' circuit_enabled=true

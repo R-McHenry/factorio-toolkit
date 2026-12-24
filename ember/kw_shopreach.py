@@ -118,7 +118,7 @@ def check():
     for target in [(33,41),tags['busPort'],tags['shopPort']]:
         assert linked(target,REACH), target
     assert tags['east1'] == EAST and linked(EAST,tags['busPort']) and linked(EAST,(198,3))
-    wing = read_layout('kw_stores_arms.fkp')
+    wing = read_layout('kw_armworks.fkp')
     for e in wing.entities.values():
         if 'chest' in e.name or 'logistic_condition' in dict(e.attrs):
             assert inside(wing.xy(e),REACH,reach), wing.xy(e)
@@ -137,7 +137,7 @@ def check():
         if dist(a,b)<=7.5:
             graph[a].add(b)
             graph[b].add(a)
-    for stem in ('kw_district_works','kw_district_eastiron','kw_armspan','kw_stores_arms','rangeeast'):
+    for stem in ('kw_district_works','kw_district_eastiron','kw_armspan','kw_armworks','rangeeast'):
         grid = read_layout(stem+'.fkp')
         for w in grid.wires:
             if w.colour=='copper':

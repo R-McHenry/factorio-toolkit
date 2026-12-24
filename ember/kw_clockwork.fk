@@ -1,0 +1,16 @@
+import Assembler, Chest from "machines.fk"
+
+# The chest blank press shares the standing stamp at the west end.
+# Robot deliveries supply iron to both machines and basic arms to the upgrader.
+module LongArms box (-5,0) (5,9) {
+  starter = Literal<file="kw_cases_core.ent"> @(-4,6)
+  store = Literal<file="kw_longs.ent"> @(0,0)
+  gears = Assembler<entity=assembling-machine-1,recipe=iron-gear-wheel> @(4,5)
+  reserve = Chest<entity=storage-chest> @(4,8)
+  port upgrade: in iron-gear-wheel @cells (0,6)
+  port built: out long-handed-inserter @cells (0,6)
+  port bin: out long-handed-inserter @cells (0,9)
+  net wheels: gears.take duty=0.7 -> upgrade rate=0.3/s, reserve.fill rate=0.4/s
+  net finished: built rate=0.3/s -> bin
+}
+arms = LongArms @(0,0)

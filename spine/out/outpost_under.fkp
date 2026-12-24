@@ -1,0 +1,10 @@
+fkp 3 outpost_under
+inst under literal origin 540,-8 rot 0
+cover power
+cover stands
+w 0 copper +stands/p527_-40 under/3
+w 0 copper under/2 under/3
+e +stands/p527_-40 substation 527,-40
+e under/1 roboport 540,-8
+e under/2 substation 537,-12
+e under/3 substation 533,-24

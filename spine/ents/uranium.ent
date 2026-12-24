@@ -1,5 +1,5 @@
-# written by make_uranium.py: the ore belt (row 93), the centrifuges between it and what they make (row 87),
-# the cell maker above, the chests for the uranium-238 that is over
+# written by make_uranium.py: the ore belt (row 93), the belt of what the centrifuges make (row 87),
+# and the hands of the works
 transport-belt 419,104 N
 transport-belt 419,103 N
 transport-belt 419,102 N
@@ -25,19 +25,14 @@ transport-belt 428,93 E
 transport-belt 429,93 E
 transport-belt 430,93 E
 transport-belt 431,93 E
-centrifuge 421,90 recipe=uranium-processing
 h0: inserter 421,92 S
 inserter 421,88 S
-centrifuge 424,90 recipe=uranium-processing
 h1: inserter 424,92 S
 inserter 424,88 S
-centrifuge 427,90 recipe=uranium-processing
 h2: inserter 427,92 S
 inserter 427,88 S
-centrifuge 430,90 recipe=uranium-processing
 h3: inserter 430,92 S
 inserter 430,88 S
-transport-belt 431,87 W
 transport-belt 430,87 W
 transport-belt 429,87 W
 transport-belt 428,87 W
@@ -67,26 +62,15 @@ transport-belt 414,96 S
 transport-belt 414,97 S
 transport-belt 414,98 S
 inserter 413,89 E
-steel-chest 412,89
 inserter 413,90 E
-steel-chest 412,90
 inserter 413,91 E
-steel-chest 412,91
 inserter 413,92 E
-steel-chest 412,92
 inserter 413,93 E
-steel-chest 412,93
 inserter 413,94 E
-steel-chest 412,94
 inserter 413,95 E
-steel-chest 412,95
 inserter 413,96 E
-steel-chest 412,96
 inserter 413,97 E
-steel-chest 412,97
 inserter 413,98 E
-steel-chest 412,98
-a: assembling-machine-2 420,84 recipe=uranium-fuel-cell
 u5: inserter 419,86 S
 u8: inserter 421,86 S
 inserter 418,84 W

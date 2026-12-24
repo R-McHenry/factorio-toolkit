@@ -1,0 +1,4 @@
+from g import lua
+print(lua('''local o={} for k,v in pairs(script.active_mods) do o[#o+1]=k.."="..v end
+for n,q in pairs(prototypes.quality) do local s=n..": level "..q.level for _,k in ipairs{"next_probability","chain_probability","default_multiplier","beacon_power_usage_multiplier","mining_drill_resource_drain_multiplier","science_pack_drain_multiplier","crafting_machine_speed_multiplier","crafting_machine_energy_usage_multiplier","beacon_module_slots_bonus","beacon_supply_area_distance_bonus","crafting_machine_module_slots_bonus","mining_drill_module_slots_bonus","lab_module_slots_bonus","lab_research_speed_multiplier","mining_drill_mining_speed_multiplier","inserter_speed_multiplier","asteroid_collector_collection_radius_bonus","tool_durability_multiplier","chain_probability"} do local ok,v=pcall(function() return q[k] end) if ok then s=s.." "..k.."="..tostring(v) end end o[#o+1]=s end
+rcon.print(table.concat(o,"\\n"))'''))

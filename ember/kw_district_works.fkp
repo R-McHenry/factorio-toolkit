@@ -17,6 +17,8 @@ inst shopGrid module origin 0,0 rot 0
 inst shopGrid/block literal origin 0,0 rot 0
 inst south module origin 0,0 rot 0
 inst south/parts literal origin 0,0 rot 0
+net feed/head/coal
+net feed/head/ore
 w 0 copper bridge/parts/1 bridge/parts/2
 w 0 copper bridge/parts/2 bridge/parts/3
 w 0 copper bridge/parts/3 bridge/parts/4

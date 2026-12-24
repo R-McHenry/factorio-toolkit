@@ -1,14 +1,22 @@
 -- A platform's timetable, as its schedule screen sets it: ARGS name=P then a stop each, PLANET or
 -- PLANET:ITEM>N,ITEM<N,...,quiet>SECONDS,loaded (the hub holds all it asks for; no = in them; all of them hold before it leaves). It repeats for ever.
+-- keeps: nothing is unloaded at this stop. A landing pad asks for its own planet's parts for ever, and takes them out of a hold on its way to another.
+-- home=ITEM<N: with fewer than that aboard it waits three minutes at most wherever it is, to unload, and goes straight to the first stop. N is two legs' worth: a
+-- far stop never waits for rounds, since nothing there makes any.
 local kv, p = ARGS.kv, nil
 for _, q in pairs(game.forces.player.platforms) do if q.name == kv.name then p = q end end
-local records = {}
+local records, low = {}, nil
+if kv.home then
+  local item, n = kv.home:gsub('"', ""):match("^([%w-]+)<(%d+)$")
+  low = function(how) return {type = "item_count", compare_type = how, condition = {first_signal = {type = "item", name = item}, comparator = "<", constant = tonumber(n)}} end
+end
 for _, w in ipairs(ARGS.words) do
   local planet, rest = w:gsub('"', ""):match("^([%w-]+):?(.*)$")     -- a plan line keeps its quotes, a shell drops them
-  local conds = {}
+  local conds, keeps = {}, false
   for c in rest:gmatch("[^,]+") do
     local item, op, n = c:match("^([%w-]+)([<>])(%d+)$")
-    if c == "loaded" then
+    if c == "keeps" then keeps = true
+    elseif c == "loaded" then
       conds[#conds + 1] = {type = "all_requests_satisfied", compare_type = "and"}
     elseif item ~= "quiet" then
       local kind = prototypes.fluid[item] and "fluid" or "item"
@@ -18,9 +26,13 @@ for _, w in ipairs(ARGS.words) do
       conds[#conds + 1] = {type = "inactivity", compare_type = "and", ticks = 60 * tonumber(n)}
     end
   end
-  records[#records + 1] = {station = planet, wait_conditions = conds}
+  if low and #records > 0 then conds[#conds + 1] = low("or") conds[#conds + 1] = {type = "time", compare_type = "and", ticks = 10800} end
+  records[#records + 1] = {station = planet, wait_conditions = conds, allows_unloading = not keeps}
 end
 p.schedule = {current = tonumber(kv.at or 1), records = records}
+local s = p.get_schedule()
+s.clear_interrupts()
+if low then s.add_interrupt{name = "home", conditions = {low("and")}, targets = {{station = records[1].station, wait_conditions = records[1].wait_conditions}}} end
 p.paused = false
 local c = p.hub.get_or_create_control_behavior()      -- its speed as signal S beside its stock: a ship's own valves read it
 c.read_speed, c.speed_signal = true, {type = "virtual", name = "signal-S"}

@@ -1,0 +1,9 @@
+parts = Literal<file="kw_aggregate.ent"> @(0,0)
+# The brick press takes its share at 225,107. Both belts continue to purple.
+port rock: in stone @(181,106,w)
+port brick: in stone-brick @(181,107,w)
+port rail: out stone @(247,114,s)
+port kiln: out stone-brick @(248,107,e)
+port paving: out stone-brick @cells (225,107)
+net solids: rock -> rail
+net fired: brick -> paving, kiln

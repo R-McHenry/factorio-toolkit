@@ -1,5 +1,6 @@
 fkp 3 kw_westhopper
 inst hopper module origin -78,50 rot 0 box 0,0,0,1
 inst hopper/parts literal origin -78,50 rot 0
+net hopper/coal
 e hopper/parts/1 iron-chest -78,50 bar=4
 e hopper/parts/2 inserter -78,51

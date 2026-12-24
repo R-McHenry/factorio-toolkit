@@ -1,0 +1,110 @@
+fkp 3 kw_bay_power
+inst pair module origin 214,68 rot 0 box 0,0,16,33
+inst pair/bin module origin 230,70 rot 0 box 0,0,0,0
+inst pair/bin/m literal origin 230,70 rot 0
+inst pair/blue0 module origin 226,78 rot 0 box -1,-1,1,1
+inst pair/blue0/m literal origin 226,78 rot 0
+inst pair/blue1 module origin 226,81 rot 0 box -1,-1,1,1
+inst pair/blue1/m literal origin 226,81 rot 0
+inst pair/blue2 module origin 226,84 rot 0 box -1,-1,1,1
+inst pair/blue2/m literal origin 226,84 rot 0
+inst pair/blue3 module origin 226,87 rot 0 box -1,-1,1,1
+inst pair/blue3/m literal origin 226,87 rot 0
+inst pair/blue4 module origin 226,90 rot 0 box -1,-1,1,1
+inst pair/blue4/m literal origin 226,90 rot 0
+inst pair/blue5 module origin 226,93 rot 0 box -1,-1,1,1
+inst pair/blue5/m literal origin 226,93 rot 0
+inst pair/blue6 module origin 226,96 rot 0 box -1,-1,1,1
+inst pair/blue6/m literal origin 226,96 rot 0
+inst pair/blue7 module origin 226,99 rot 0 box -1,-1,1,1
+inst pair/blue7/m literal origin 226,99 rot 0
+inst pair/cable module origin 218,71 rot 0 box -1,-1,1,1
+inst pair/cable/m literal origin 218,71 rot 0
+inst pair/red0 module origin 218,78 rot 0 box -1,-1,1,1
+inst pair/red0/m literal origin 218,78 rot 0
+inst pair/red1 module origin 218,81 rot 0 box -1,-1,1,1
+inst pair/red1/m literal origin 218,81 rot 0
+inst pair/red2 module origin 218,84 rot 0 box -1,-1,1,1
+inst pair/red2/m literal origin 218,84 rot 0
+inst pair/red3 module origin 218,87 rot 0 box -1,-1,1,1
+inst pair/red3/m literal origin 218,87 rot 0
+inst pair/red4 module origin 218,90 rot 0 box -1,-1,1,1
+inst pair/red4/m literal origin 218,90 rot 0
+inst pair/red5 module origin 218,93 rot 0 box -1,-1,1,1
+inst pair/red5/m literal origin 218,93 rot 0
+inst pair/runs literal origin 214,68 rot 0
+net pair/advanced
+net pair/bars
+net pair/chips
+net pair/engines
+net pair/metal
+net pair/packs
+net pair/winding
+net pair/yellow
+w 0 copper pair/runs/37 pair/runs/38
+w 0 copper pair/runs/38 pair/runs/188
+w 0 copper pair/runs/38 pair/runs/193
+w 0 copper pair/runs/186 pair/runs/187
+w 0 copper pair/runs/187 pair/runs/189
+w 0 copper pair/runs/188 pair/runs/189
+w 0 copper pair/runs/193 pair/runs/194
+w 0 copper pair/runs/193 pair/runs/204
+w 0 copper pair/runs/194 pair/runs/199
+w 0 copper pair/runs/194 pair/runs/205
+w 0 copper pair/runs/199 pair/runs/200
+w 0 copper pair/runs/199 pair/runs/210
+w 0 copper pair/runs/200 pair/runs/211
+w 0 copper pair/runs/204 pair/runs/215
+w 0 copper pair/runs/205 pair/runs/216
+w 0 copper pair/runs/210 pair/runs/221
+w 0 copper pair/runs/211 pair/runs/222
+w 0 copper pair/runs/215 pair/runs/226
+w 0 copper pair/runs/216 pair/runs/227
+w 0 copper pair/runs/221 pair/runs/232
+w 0 copper pair/runs/222 pair/runs/233
+w 0 copper pair/runs/226 pair/runs/237
+w 0 copper pair/runs/227 pair/runs/238
+w 0 copper pair/runs/232 pair/runs/243
+w 0 copper pair/runs/233 pair/runs/244
+w 0 copper pair/runs/237 pair/runs/248
+w 0 copper pair/runs/238 pair/runs/249
+w 0 copper pair/runs/243 pair/runs/254
+w 0 copper pair/runs/244 pair/runs/255
+w 0 copper pair/runs/254 pair/runs/260
+w 0 copper pair/runs/255 pair/runs/261
+w 0 copper pair/runs/260 pair/runs/266
+w 0 copper pair/runs/261 pair/runs/267
+e pair/runs/37 small-electric-pole 216,69
+e pair/runs/38 small-electric-pole 216,75
+e pair/runs/186 small-electric-pole 228,71
+e pair/runs/187 small-electric-pole 228,74
+e pair/runs/188 small-electric-pole 220,74
+e pair/runs/189 small-electric-pole 224,74
+e pair/runs/193 small-electric-pole 216,79
+e pair/runs/194 small-electric-pole 220,79
+e pair/runs/199 small-electric-pole 224,79
+e pair/runs/200 small-electric-pole 228,79
+e pair/runs/204 small-electric-pole 216,82
+e pair/runs/205 small-electric-pole 220,82
+e pair/runs/210 small-electric-pole 224,82
+e pair/runs/211 small-electric-pole 228,82
+e pair/runs/215 small-electric-pole 216,85
+e pair/runs/216 small-electric-pole 220,85
+e pair/runs/221 small-electric-pole 224,85
+e pair/runs/222 small-electric-pole 228,85
+e pair/runs/226 small-electric-pole 216,88
+e pair/runs/227 small-electric-pole 220,88
+e pair/runs/232 small-electric-pole 224,88
+e pair/runs/233 small-electric-pole 228,88
+e pair/runs/237 small-electric-pole 216,91
+e pair/runs/238 small-electric-pole 220,91
+e pair/runs/243 small-electric-pole 224,91
+e pair/runs/244 small-electric-pole 228,91
+e pair/runs/248 small-electric-pole 216,94
+e pair/runs/249 small-electric-pole 220,94
+e pair/runs/254 small-electric-pole 224,94
+e pair/runs/255 small-electric-pole 228,94
+e pair/runs/260 small-electric-pole 224,97
+e pair/runs/261 small-electric-pole 228,97
+e pair/runs/266 small-electric-pole 224,100
+e pair/runs/267 small-electric-pole 228,100

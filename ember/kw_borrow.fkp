@@ -1,0 +1,25 @@
+fkp 3 kw_borrow
+inst tap0 module origin 42,-12 rot 0 box 0,0,0,0
+inst tap0/hand literal origin 42,-12 rot 0
+inst tap1 module origin 45,-12 rot 0 box 0,0,0,0
+inst tap1/hand literal origin 45,-12 rot 0
+inst tap2 module origin 48,-12 rot 0 box 0,0,0,0
+inst tap2/hand literal origin 48,-12 rot 0
+inst tap3 module origin 51,-12 rot 0 box 0,0,0,0
+inst tap3/hand literal origin 51,-12 rot 0
+inst tap4 module origin 54,-12 rot 0 box 0,0,0,0
+inst tap4/hand literal origin 54,-12 rot 0
+inst tap5 module origin 57,-12 rot 0 box 0,0,0,0
+inst tap5/hand literal origin 57,-12 rot 0
+net tap0/feed
+net tap1/feed
+net tap2/feed
+net tap3/feed
+net tap4/feed
+net tap5/feed
+e tap0/hand/1 long-handed-inserter 42,-12
+e tap1/hand/1 long-handed-inserter 45,-12
+e tap2/hand/1 long-handed-inserter 48,-12
+e tap3/hand/1 long-handed-inserter 51,-12
+e tap4/hand/1 long-handed-inserter 54,-12
+e tap5/hand/1 long-handed-inserter 57,-12

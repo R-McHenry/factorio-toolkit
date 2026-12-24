@@ -1,1 +1,10 @@
 block = Literal<file="kw_wells.ent"> @(159,232)
+port well0: out crude-oil @cells (176,236)
+port well1: out crude-oil @cells (186,234)
+port well2: out crude-oil @cells (186,240)
+port well3: out crude-oil @cells (176,241)
+port well4: out crude-oil @cells (168,239)
+port well5: out crude-oil @cells (173,244)
+port well6: out crude-oil @cells (192,238)
+port crude: out crude-oil @(159,232,n)
+net field: well0, well1, well2, well3, well4, well5, well6 -> crude

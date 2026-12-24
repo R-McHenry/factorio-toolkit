@@ -1,0 +1,20 @@
+# The lower turn serves the original furnaces. The upper turn goes
+# under the plate belt and straight to the far end of the mill.
+module SteelCut box (-3,-8) (2,1) {
+  next = Literal<file="kw_steelcut.ent"> @(0,0)
+  old = Literal<file="kw_steelcut_turn.ent"> @(0,0)
+  port ore, fuel: in iron-ore | coal @(2,-1,e)
+  port west: out iron-ore @cells (-2,-1)
+  port westCoal: out coal @cells (-2,-1)
+  port east: out iron-ore @cells (-1,-8)
+  port eastCoal: out coal @cells (-1,-8)
+  port row: in iron-ore @cells (-3,-8)
+  port rowFuel: in coal @cells (-3,-8)
+  port last: out iron-ore @cells (-2,-8)
+  port lastFuel: out coal @cells (-2,-8)
+  net iron: ore -> west, east
+  net coal: fuel -> westCoal, eastCoal
+  net endRow: row -> last
+  net endFuel: rowFuel -> lastFuel
+}
+cut = SteelCut @(-40,63)

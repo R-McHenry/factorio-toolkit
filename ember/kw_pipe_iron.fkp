@@ -1,0 +1,28 @@
+fkp 3 kw_pipe_iron
+area box 0,0,12,16
+net plates
+e ~plates/b0 transport-belt 0,0 S net=plates
+e ~plates/b1 transport-belt 0,1 S net=plates
+e ~plates/b2 transport-belt 0,2 S net=plates
+e ~plates/b3 transport-belt 0,3 S net=plates
+e ~plates/b4 transport-belt 0,4 S net=plates
+e ~plates/b5 transport-belt 0,5 S net=plates
+e ~plates/b6 transport-belt 0,6 S net=plates
+e ~plates/b7 transport-belt 0,7 S net=plates
+e ~plates/b8 transport-belt 0,8 S net=plates
+e ~plates/b9 transport-belt 0,9 S net=plates
+e ~plates/b10 transport-belt 0,10 S net=plates
+e ~plates/b11 transport-belt 0,11 S net=plates
+e ~plates/b12 transport-belt 0,12 S net=plates
+e ~plates/b13 transport-belt 0,13 S net=plates
+e ~plates/b14 transport-belt 0,14 E net=plates
+e ~plates/b15 transport-belt 1,14 E net=plates
+e ~plates/b16 transport-belt 2,14 E net=plates
+e ~plates/b17 transport-belt 3,14 E net=plates
+e ~plates/b18 transport-belt 4,14 E net=plates
+e ~plates/b19 transport-belt 5,14 E net=plates
+e ~plates/b20 transport-belt 6,14 E net=plates
+e ~plates/b21 transport-belt 7,14 E net=plates
+e ~plates/b22 transport-belt 8,14 E net=plates
+e ~plates/b23 transport-belt 9,14 E net=plates
+e ~plates/i0 inserter 9,13 S net=plates

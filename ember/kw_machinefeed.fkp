@@ -11,6 +11,14 @@ inst site/gears module origin -75,40 rot 0 box -1,-1,1,1
 inst site/gears/m literal origin -75,40 rot 0
 inst site/upgrade module origin -70,46 rot 0 box -1,-1,1,1
 inst site/upgrade/m literal origin -70,46 rot 0
+net site/circuits
+net site/copperWire
+net site/finished
+net site/iron
+net site/machines
+net site/upgradeSteel
+net site/wheels
+net site/wirePlate
 w 0 copper site/feeds/127 site/feeds/128
 w 0 copper site/feeds/129 site/feeds/130
 w 0 copper site/feeds/130 site/feeds/140

@@ -1,0 +1,151 @@
+interface One<item> {
+  a: out $item
+}
+
+module K_angels_ore1_crushed box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=angels-ore-crusher, recipe=angels-ore1-crushed> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out angels-ore1-crushed @cells box (-1, -1) (1, 1)
+  port t1: out angels-stone-crushed @cells box (-1, -1) (1, 1)
+}
+module M_angels_ore1_crushed_1 box (0, 0) (4, 6) {
+  socket i0: One<item=angels-ore1> @(0, 0, w)
+  plug o0: One<item=angels-ore1-crushed> @(4, 6, e)
+  plug o1: One<item=angels-stone-crushed> @(4, 0, e)
+  m0 = K_angels_ore1_crushed @(2, 3)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  net y1: m0.t1 -> o1.a
+}
+module K_angels_ore3_crushed box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=angels-ore-crusher, recipe=angels-ore3-crushed> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out angels-ore3-crushed @cells box (-1, -1) (1, 1)
+  port t1: out angels-stone-crushed @cells box (-1, -1) (1, 1)
+}
+module M_angels_ore3_crushed_1 box (0, 0) (4, 6) {
+  socket i0: One<item=angels-ore3> @(0, 0, w)
+  plug o0: One<item=angels-ore3-crushed> @(4, 6, e)
+  plug o1: One<item=angels-stone-crushed> @(4, 0, e)
+  m0 = K_angels_ore3_crushed @(2, 3)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  net y1: m0.t1 -> o1.a
+}
+module K_automation_science_pack box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=assembling-machine-1, recipe=automation-science-pack> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out automation-science-pack @cells box (-1, -1) (1, 1)
+}
+module M_automation_science_pack_2 box (0, 0) (8, 6) {
+  socket i0: One<item=iron-gear-wheel> @(0, 0, w)
+  socket i1: One<item=bob-basic-circuit-board> @(0, 1, w)
+  plug o0: One<item=automation-science-pack> @(8, 6, e)
+  m0 = K_automation_science_pack @(3, 3)
+  m1 = K_automation_science_pack @(6, 3)
+  net x0: i0.a -> m0.feed, m1.feed
+  net x1: i1.a -> m0.feed, m1.feed
+  net y0: m0.t0, m1.t0 -> o0.a
+}
+module K_bob_basic_circuit_board box (-1, -1) (0, 0) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=bob-electronics-machine-1, recipe=bob-basic-circuit-board> @(0, 0)
+  port feed: in @cells box (-1, -1) (0, 0)
+  port t0: out bob-basic-circuit-board @cells box (-1, -1) (0, 0)
+}
+module M_bob_basic_circuit_board_1 box (0, 0) (3, 5) {
+  socket i0: One<item=bob-wooden-board> @(0, 0, w)
+  socket i1: One<item=copper-cable> @(0, 1, w)
+  plug o0: One<item=bob-basic-circuit-board> @(3, 5, e)
+  m0 = K_bob_basic_circuit_board @(2, 3)
+  net x0: i0.a -> m0.feed
+  net x1: i1.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+}
+module K_bob_wooden_board box (-1, -1) (0, 0) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=bob-electronics-machine-1, recipe=bob-wooden-board> @(0, 0)
+  port feed: in @cells box (-1, -1) (0, 0)
+  port t0: out bob-wooden-board @cells box (-1, -1) (0, 0)
+}
+module M_bob_wooden_board_1 box (0, 0) (3, 5) {
+  socket i0: One<item=wood> @(0, 0, w)
+  plug o0: One<item=bob-wooden-board> @(3, 5, e)
+  m0 = K_bob_wooden_board @(2, 3)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+}
+module K_copper_cable box (-1, -1) (0, 0) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=bob-electronics-machine-1, recipe=copper-cable> @(0, 0)
+  port feed: in @cells box (-1, -1) (0, 0)
+  port t0: out copper-cable @cells box (-1, -1) (0, 0)
+}
+module M_copper_cable_1 box (0, 0) (3, 5) {
+  socket i0: One<item=copper-plate> @(0, 0, w)
+  plug o0: One<item=copper-cable> @(3, 5, e)
+  m0 = K_copper_cable @(2, 3)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+}
+module K_copper_plate box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=electric-furnace, recipe=copper-plate> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out copper-plate @cells box (-1, -1) (1, 1)
+}
+module M_copper_plate_1 box (0, 0) (4, 6) {
+  socket i0: One<item=angels-ore3-crushed> @(0, 0, w)
+  plug o0: One<item=copper-plate> @(4, 6, e)
+  m0 = K_copper_plate @(2, 3)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+}
+module K_iron_gear_wheel box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=assembling-machine-1, recipe=iron-gear-wheel> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out iron-gear-wheel @cells box (-1, -1) (1, 1)
+}
+module M_iron_gear_wheel_1 box (0, 0) (4, 6) {
+  socket i0: One<item=iron-plate> @(0, 0, w)
+  plug o0: One<item=iron-gear-wheel> @(4, 6, e)
+  m0 = K_iron_gear_wheel @(2, 3)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+}
+module K_iron_plate box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=electric-furnace, recipe=iron-plate> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out iron-plate @cells box (-1, -1) (1, 1)
+}
+module M_iron_plate_1 box (0, 0) (4, 6) {
+  socket i0: One<item=angels-ore1-crushed> @(0, 0, w)
+  plug o0: One<item=iron-plate> @(4, 6, e)
+  m0 = K_iron_plate @(2, 3)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+}
+box (0, 0) (59, 33)
+port red: out automation-science-pack @(59, 12, e) rate=0.2/s
+port in4: in angels-ore1 @(0, 0, w)
+port in7: in wood @(0, 12, w)
+port in11: in angels-ore3 @(0, 24, w)
+port by12: out angels-stone-crushed @(59, 13, e) rate=0.525/s
+m0 = M_automation_science_pack_2 @(50, 6)
+m1 = M_iron_gear_wheel_1 @(41, 0)
+m2 = M_iron_plate_1 @(12, 5, rot 3)
+m3 = M_angels_ore1_crushed_1 @(6, 0)
+m4 = M_bob_basic_circuit_board_1 @(36, 2)
+m5 = M_bob_wooden_board_1 @(4, 11, rot 3)
+m6 = M_copper_cable_1 @(22, 7, rot 3)
+m7 = M_copper_plate_1 @(16, 15, rot 3)
+m8 = M_angels_ore3_crushed_1 @(10, 23, rot 3)
+net n0: m0.o0.a -> red
+net n1: m1.o0.a -> m0.i0.a
+net n2: m2.o0.a -> m1.i0.a
+net n3: m3.o0.a -> m2.i0.a
+net n4: in4 -> m3.i0.a
+net n5: m4.o0.a -> m0.i1.a
+net n6: m5.o0.a -> m4.i0.a
+net n7: in7 -> m5.i0.a
+net n8: m6.o0.a -> m4.i1.a
+net n9: m7.o0.a -> m6.i0.a
+net n10: m8.o0.a -> m7.i0.a
+net n11: in11 -> m8.i0.a
+net n12: m3.o1.a, m8.o1.a -> by12

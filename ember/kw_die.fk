@@ -1,0 +1,32 @@
+import Assembler, Chest from "machines.fk"
+
+module Mixer box (-1,-1) (1,1) {
+  wet = Literal<file="kw_die_mixer.ent"> @(0,0)
+  port inlet: in @wet.fluid1
+  port take: out @cells box (-1,-1) (1,1)
+}
+module Moulds box (0,0) (0,0) {
+  chest = Literal<file="kw_die_bin.ent"> @(0,0)
+  port fill: in concrete @cells (0,0)
+  port take: out concrete @cells (0,0)
+}
+
+# Press position is (4,0). The stock of concrete starts building on its own.
+# FK routes the handoffs. The starter water pipe and the cross belt stay put.
+module CentrifugeShop box (-1,-3) (11,5) {
+  anchors = Literal<file="kw_die_fixed.ent"> @(0,0)
+  cog = Assembler<entity=assembling-machine-1,recipe=iron-gear-wheel> @(0,0)
+  press = Assembler<entity=assembling-machine-2,recipe=centrifuge> @(4,0)
+  stock = Moulds @(7,0)
+  mix = Mixer @(10,0,rot 2)
+  export = Chest<entity=storage-chest> @(4,-3)
+  port main: in water @cells (10,3)
+  port plates: in iron-plate @cells box (-1,5) (1,5)
+  net waterLine: main rate=7.5/s -> mix.inlet
+  net feed: plates -> cog.feed duty=0.6
+  net gearing: cog.take duty=0.6 -> press.feed duty=0.032
+  net paving: mix.take -> stock.fill rate=0.75/s
+  net casting: stock.take rate=0.6/s -> press.feed duty=0.032
+  net tools: press.take duty=0.032 -> export.fill
+}
+shop = CentrifugeShop @(-21,-40)

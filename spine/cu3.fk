@@ -1,0 +1,14 @@
+# The third copper column, east of the bricks: the far field's third belt, coal off the far coal's line, and its plate does not go on the bus but down
+# the free ground east of the ribs, straight to those that take most of it: the second half of the red circuits, the structures, the makers of platform floor.
+import SmeltCol from "smelt.fk"
+col = SmeltCol<plate=copper-plate, ore=copper-ore, on=4.6> @(160, 41)
+port ore: in copper-ore @(165, 38, n) rate=10/s
+port coal: in coal @(157, 41, w) rate=6/s
+port coal_on: out coal @(171, 41, e) rate=4.6/s       # the steelworks'
+port reds: out copper-plate @(215, 165, w) rate=5/s
+port lds: out copper-plate @(215, 260, w) rate=7.5/s
+port floors: out copper-plate @(210, 265, s) rate=3/s
+net o: ore -> col.ore
+net c: coal -> col.coal
+net k: col.coal_on -> coal_on
+net p: col.plate -> reds, lds, floors

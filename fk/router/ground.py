@@ -46,6 +46,13 @@ def _area_cells(design, path, node):
     return set(C.box_cells(a.tuple(node))) if hasattr(a, "tuple") else set(a.cells(node))
 
 
+def shut_cells(design, scope, node) -> set:
+    """The cells of every module that states an area and does not hold ``scope``: a net written
+    there places nothing on them (M14)."""
+    return set().union(*(_area_cells(design, p, node) for p, i in design.instances.items()
+                         if i.area is not None and not (scope == p or scope.startswith(p + "/"))))
+
+
 def _scope_cells(design, scopes, node):
     """The cells the route pieces of nets written in ``scopes`` may stand on (I1, M13): the union
     of each scope's stated area (the nearest enclosing module that states one; the design's own

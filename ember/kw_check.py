@@ -12,7 +12,7 @@ observed={(x,y):n for x,y,n in record}
 # The new layout replaces the old future academy relay.
 relays={p for p,n in observed.items() if n=='roboport'}-{(135,129)}
 spine_poles=set()
-science='kw_academy kw_firebox_brick kw_firebox_transfer kw_firebox_tail kw_firebox_press kw_metalway_pack kw_violet12_feed kw_air12_feed kw_chip12_acid kw_chip12_red kw_chip12_blue kw_air12 kw_goldfeed kw_violet12 kw_gold12_relay kw_gold12'.split()
+science='kw_academy kw_firebox_brick kw_firebox_transfer kw_firebox_tail kw_firebox_press kw_metalway_pack kw_violet12_feed kw_air12_feed kw_chip12_acid kw_chip12_red kw_blue_assembly kw_air12 kw_goldfeed kw_violet12 kw_gold12_relay kw_gold12'.split()
 flight=['kw_flightpath_'+tag for tag in ('metal','stock','wire','paving','refine','ramp','hoses','docks')
         if 'paste kw_flightpath_'+tag+'.fkp ' in Path('kilnway.plan').read_text()]
 for name,kind,pos,d,attrs,foot in verify(expansion=True):
@@ -25,7 +25,7 @@ ore={(x,y) for x,y,_ in survey['ore']}
 wet=set(map(tuple,survey['wet']))
 if 'kw_ignition_core.fkp' in Path('kilnway.plan').read_text():flight.append('kw_ignition_core')
 copper='kw_headwater_copper' if 'kw_headwater_copper.fkp' in Path('kilnway.plan').read_text() else 'kw_ridge_south'
-for stem in science+flight+[copper]+'kw_ridge_north reachn3 kw_cargo_ground kw_alloy_row kw_processors kw_propellant kw_chipfeed kw_berth kw_ridgeway kw_leach_line kw_leach_mine kw_isotopes kw_leach_cells kw_lakeside_shop kw_lakeside kw_lakeside_concrete kw_flightstores kw_sortie_point kw_sortie_tip kw_sortie_scout kw_sortie_near kw_sortie_watch kw_sortie_height kw_sortie_east kw_sortie_screen kw_wave_far kw_screen kw_eastguard'.split():
+for stem in science+flight+[copper]+'kw_ridge_north reachn3 kw_cargo_ground kw_alloy_row kw_ore_service kw_chip_assembly kw_propellant kw_chipfeed kw_berth kw_orebridge kw_ridgeway kw_leach_line kw_leach_mine kw_fuelbank kw_fuelout kw_lakeside_shop kw_lakeside kw_lakeside_concrete kw_flightstores kw_sortie_point kw_sortie_tip kw_sortie_scout kw_sortie_near kw_sortie_watch kw_sortie_height kw_sortie_east kw_sortie_screen kw_wave_far kw_screen kw_eastguard'.split():
     l=read_layout(stem+'.fkp')
     for e in l.entities.values():
         if e.name=='roboport':relays.add(l.xy(e))
@@ -50,7 +50,7 @@ def join(a,b):
     assert math.dist(a,b)<=7.5,(a,b)
     links[a].add(b)
     links[b].add(a)
-for stem in science+flight+'kw_masonry_kiln kw_cargo_ground kw_alloy_row kw_processors kw_propellant kw_berth kw_ridgeway kw_leach_line kw_leach_mine kw_isotopes kw_leach_cells kw_lakeside_shop kw_lakeside kw_lakeside_concrete kw_flightstores kw_sortie_point kw_sortie_tip kw_sortie_watch kw_sortie_height'.split():
+for stem in science+flight+'kw_masonry_kiln kw_cargo_ground kw_alloy_row kw_ore_service kw_chip_assembly kw_propellant kw_berth kw_orebridge kw_ridgeway kw_leach_line kw_leach_mine kw_fuelbank kw_fuelout kw_lakeside_shop kw_lakeside kw_lakeside_concrete kw_flightstores kw_sortie_point kw_sortie_tip kw_sortie_watch kw_sortie_height'.split():
     l=read_layout(stem+'.fkp')
     for e in l.entities.values():
         if e.name=='small-electric-pole':poles.add(l.xy(e))
@@ -59,7 +59,7 @@ for stem in science+flight+'kw_masonry_kiln kw_cargo_ground kw_alloy_row kw_proc
     for w in l.wires:
         if w.colour=='copper':join(l.xy(l.entities[w.a]),l.xy(l.entities[w.b]))
 # The belt-fed brick press also taps the independently verified arm workshop.
-armstamp=next(n for n in ('kw_stores_arms','kw_crate_arm','kw_armwing') if f'paste {n}.fkp ' in Path('kilnway.plan').read_text())
+armstamp=next(n for n in ('kw_armworks','kw_stores_arms','kw_crate_arm','kw_armwing') if f'paste {n}.fkp ' in Path('kilnway.plan').read_text())
 arms=read_layout(armstamp+'.fkp')
 assert any(e.name=='small-electric-pole' and arms.xy(e)==(103,64) for e in arms.entities.values())
 live=spine_poles|{(103,64),(85,21)}|{(64,-14),(69,7),(25,-167),(19,-213),(25,-201),(225,-19)}
@@ -190,8 +190,12 @@ if 'kw_ore2.fkp' in plan:
     if 'kw_flightpath_refine.fkp' in plan or 'kw_ignition_core.fkp' in plan:
         leach=leach.replace('done batteryLine and done processors','done batteryLine and done chipAcid')
         leach=leach.replace('when built midFluidHandling and have engine-unit >= 1 and have steel-plate >= 1 and have pipe >= 1','when built midFluidHandling')
-    assert leach in plan
-    assert 'cellshop: paste kw_leach_cells.fkp' in plan and 'carry iron-plate 100 in @443,56' in plan
+    # The separate ore bridge, resin stock and starter pump orders can
+    # run between mining, supplying acid and loading the mall pump press.
+    for block in re.findall(r'^\[\n.*?^\]',leach,re.M|re.S):
+        assert plan.count(block)==1,block
+    assert plan.count('paste kw_orebridge.fkp ')==1
+    assert 'cellshop: paste kw_fuelout.fkp' in plan and 'carry iron-plate 100 in @443,56' in plan
     for fragment in ('kw_swarm.inc','kw_sortie.plan'):
         assert Path(fragment).read_text().strip() in plan, fragment
     kw_ridge.check()

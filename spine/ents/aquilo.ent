@@ -60,21 +60,25 @@ transport-belt 17,0 E
 transport-belt 18,0 S
 transport-belt 18,1 S
 transport-belt 18,2 S
-transport-belt 18,3 S
 fast-inserter -29,-12 N
 fast-inserter -24,-12 S
-fast-inserter -22,-22 W
-fast-inserter -22,-20 W
+fast-inserter -22,-22 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":">","constant":60}'
+fast-inserter -22,-20 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":">","constant":60}'
 inserter -26,-21 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"solid-fuel"},"comparator":"<","constant":200}'
 passive-provider-chest -27,-21
 requester-chest -23,-24 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
 requester-chest -23,-18 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
-heat-pipe -20,-25 N
+heat-pipe -22,-21 N
+heat-pipe -21,-21 N
 heat-pipe -20,-21 N
 heat-pipe -18,-23 N
 heat-pipe -18,-19 N
-electric-furnace -9,3
-electric-furnace -2,3
+requester-chest -18,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+requester-chest -16,12 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"solid-fuel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+inserter -30,-26 W
+requester-chest -31,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"ice","quality":"normal"}],"index":1}]}'
+inserter -26,-26 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"ice-platform"},"comparator":"<","constant":160}'
+passive-provider-chest -25,-26
 inserter -9,5 S
 inserter -2,5 S
 inserter -9,1 S
@@ -98,9 +102,13 @@ passive-provider-chest -5,-8
 passive-provider-chest 3,-8
 passive-provider-chest 11,-8
 passive-provider-chest 12,8
-fast-inserter 17,3 E use_filters=true filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]'
-recycler 16,3 N
-inserter 4,1 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lithium-plate"},"comparator":"<","constant":300}'
+fast-inserter -23,-10 N use_filters=true filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]'
+passive-provider-chest -23,-9
+fast-inserter 17,4 E use_filters=true filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]'
+transport-belt 16,5 E
+transport-belt 17,5 E
+transport-belt 18,5 N
+inserter 4,1 N use_filters=true filters='[{"index":1,"name":"lithium-plate","quality":"normal","comparator":"="}]' connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"lithium-plate"},"comparator":"<","constant":300}'
 passive-provider-chest 4,2
 assembling-machine-2 -14,2 recipe=cryogenic-plant
 inserter -14,4 S
@@ -117,7 +125,6 @@ inserter -1,-17 N
 passive-provider-chest -1,-16
 pad: cargo-landing-pad -28,10
 port: roboport -20,-7
-port_s-9: storage-chest -23,-9
 port_s-8: storage-chest -23,-8
 port_s-7: storage-chest -23,-7
 port_s-6: storage-chest -23,-6
@@ -264,14 +271,16 @@ heat-pipe 17,-4 N
 heat-pipe 17,-3 N
 heat-pipe 17,-2 N
 heat-pipe 17,-1 N
-heat-pipe 17,4 N
-heat-pipe 17,5 N
+heat-pipe 17,3 N
 heat-pipe 17,6 N
-heat-pipe 18,4 N
+heat-pipe 18,3 N
+heat-pipe 18,6 N
 heat-pipe 19,1 N
 heat-pipe 19,2 N
 heat-pipe 19,3 N
 heat-pipe 19,4 N
+heat-pipe 19,5 N
+heat-pipe 19,6 N
 heat-pipe 20,-8 N
 heat-pipe 20,-7 N
 heat-pipe 20,-6 N

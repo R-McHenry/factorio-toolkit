@@ -79,7 +79,7 @@ def _catalog(catalog):
     if catalog is not None:
         return catalog
     from ..facts.catalog import Catalog
-    return Catalog.load()
+    return Catalog.shared()
 
 
 def _vars(game) -> dict:

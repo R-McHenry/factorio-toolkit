@@ -29,7 +29,7 @@ The packages, in the order data moves through a compile:
 """
 #: part of every saved step's key (U1, ``compile.content.code_key``): a result saved under
 #: another version is not found again
-__version__ = "0.4.0+rails"
+__version__ = "0.4.2+rails"
 
 #: the supported game (C3). The corpus is measured again when this changes.
 GAME_VERSION = "2.1"

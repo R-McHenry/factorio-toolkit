@@ -1,0 +1,3 @@
+# The same stand inside the far field's south side, written by make_outpost.py: see there.
+import Stand from "outpost.fk"
+far = Stand @(524, -40)

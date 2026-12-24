@@ -43,6 +43,15 @@ class StateFile(unittest.TestCase):
         self.assertFalse(S.runs_game(0))
         self.assertFalse(S.runs_game(None, "factorio.exe"))
 
+    def test_a_child_that_ended_is_gone_before_it_is_waited_for(self):
+        p = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+        try:
+            self.assertTrue(S.alive(p.pid))
+            self.assertTrue(S.kill(p.pid, wait_s=5))
+        finally:
+            p.kill()
+            p.wait()
+
     def test_the_image_of_this_process_is_its_executable(self):
         img = S.image_of(os.getpid())
         self.assertIsNotNone(img)

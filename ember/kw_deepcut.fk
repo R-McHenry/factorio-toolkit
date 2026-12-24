@@ -1,0 +1,18 @@
+# Reuse the old coal riser. Feed the two lanes from opposite sides.
+module CoreMine box (-18,62) (-3,77) {
+  bank = Literal<file="kw_deepcut.ent"> @(0,0)
+  riser = Literal<file="kw_deepcut_riser.ent"> @(0,0)
+  port northA: out iron-ore @cells (-10,72)
+  port northB: out iron-ore @cells (-7,72)
+  port northC: out iron-ore @cells (-4,72)
+  port southA: out iron-ore @cells (-12,76)
+  port southB: out iron-ore @cells (-9,76)
+  port southC: out iron-ore @cells (-6,76)
+  port coal: in coal @cells (-14,70)
+  port oreWest: out iron-ore @cells (-18,62)
+  port coalWest: out coal @cells (-18,62)
+  port coalEast: out coal @cells (-15,62)
+  net iron: northA, northB, northC, southA, southB, southC -> oreWest
+  net fuel: coal -> coalWest, coalEast
+}
+pit = CoreMine @(0,0)

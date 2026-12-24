@@ -10,6 +10,18 @@ module Productivity6 box (0,0) (5,17) {
   p5 = Assembler<entity=assembling-machine-2,recipe=productivity-module> @(4,16)
   net boards: green -> p0.feed, p1.feed, p2.feed, p3.feed, p4.feed, p5.feed
   net circuits: red -> p0.feed, p1.feed, p2.feed, p3.feed, p4.feed, p5.feed
+  # The purple feed order provides the remainder of this output belt.
+  shared = Literal<file="kw_productivity_common.ent"> @(0,0)
+  port packed: out productivity-module @cells (0,16)
+  net output: p0.take, p1.take, p2.take, p3.take, p4.take, p5.take -> packed
 }
-row = Productivity6 @(256,75)
-tap = Literal<file="kw_productivity_tap.ent"> @(0,0)
+module PurpleFeed box (248,75) (261,94) {
+  row = Productivity6 @(256,75)
+  tap = Literal<file="kw_productivity_tap.ent"> @(0,0)
+  port green: in electronic-circuit @cells (249,85)
+  port redA: in advanced-circuit @cells (251,91)
+  port redB: in advanced-circuit @cells (251,92)
+  net boardTap: green -> row.green
+  net redTap: redA, redB -> row.red
+}
+extension = PurpleFeed @(0,0)

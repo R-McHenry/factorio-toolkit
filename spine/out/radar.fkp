@@ -3,14 +3,6 @@ inst r literal origin 42,164 rot 0
 cover power
 cover stands
 w 0 copper +power/p0 +stands/p46_156
-w 0 copper +stands/p46_156 +stands/p51_154
-w 0 copper +stands/p48_146 +stands/p52_148
-w 0 copper +stands/p51_154 +stands/p52_148
-w 0 copper +stands/p51_154 +stands/p53_158
 e +power/p0 small-electric-pole 42,162 power=0
 e +stands/p46_156 small-electric-pole 46,156
-e +stands/p48_146 small-electric-pole 48,146
-e +stands/p51_154 small-electric-pole 51,154
-e +stands/p52_148 small-electric-pole 52,148
-e +stands/p53_158 small-electric-pole 53,158
 e r/m radar 42,164

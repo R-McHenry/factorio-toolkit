@@ -1,0 +1,15 @@
+import PitBench from "kw_pitboards.fk"
+
+# One filter shares its copper between the board shop and the eastern line.
+# The other keeps the drill's iron supply separate from the arsenal return.
+module ToolFeed box (-1,-1) (11,27) {
+  export = Literal<file="kw_toolfeed.ent"> @(0,0)
+  booth = PitBench<entity=assembling-machine-2> @(0,0)
+  port copper: in copper-plate @cells (2,3)
+  port iron: in iron-plate @cells (-1,27)
+  port east: out copper-plate @cells (10,3)
+  port ammo: out iron-plate @(11,21,e)
+  net feed: copper rate=0.75/s -> booth.blank rate=0.6/s, east rate=0.15/s
+  net shells: iron -> ammo
+}
+tools = ToolFeed @(28,25)

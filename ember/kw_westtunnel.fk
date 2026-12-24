@@ -3,8 +3,12 @@ import Assembler from "machines.fk"
 module WestTunnels<entity> box (-2,-13) (8,2) {
   machine = Assembler<entity=$entity,recipe=underground-belt> @(0,1)
   parts = Literal<file="kw_westtunnel.ent"> @(0,0)
-  port belts: in transport-belt @(1,-1,n)
-  port iron: in iron-plate @(8,-13,n)
+  port belts: in transport-belt @cells (1,-1) rate=0.4/s
+  port iron: in iron-plate @(8,-13,n) rate=0.8/s
   port tunnels: out underground-belt @cells (-1,-1)
+  # One ordinary iron inserter sustains 0.8 plates per second.
+  net ironLine: iron -> machine.feed duty=0.08
+  net beltLine: belts -> machine.feed duty=0.08
+  net pickup: machine.take duty=0.08 -> tunnels
 }
 extension = WestTunnels<entity=assembling-machine-1> @(-72,74)

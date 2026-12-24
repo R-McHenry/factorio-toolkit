@@ -27,7 +27,31 @@ def flood(graph, starts):
     return seen
 
 
+def branch(build=False):
+    """Verify the shared module belt in place and order only new hardware."""
+    from kw_firstshift import signatures
+    from kw_nets_test import compiled,check as netcheck
+    from fk.api import write_layout
+    d,t,l=compiled('productivity')
+    netcheck(d,t,l)
+    issued='kw_productivity.fkp'
+    common=read_layout('kw_violet12_feed.fkp')
+    ids=[k for k in l.entities if k.startswith('extension/row/shared/')]
+    assert len(ids)==13
+    new=l.with_entities(remove=ids)
+    shared=signatures(l)-signatures(new)
+    assert shared<=signatures(common)
+    assert {l.xy(l.entities[k]) for k in ids}=={(256,y) for y in range(79,92)}
+    if build:
+        # Never order the shared belt twice.
+        write_layout(new,issued,catalog=Catalog.load())
+    assert signatures(new)==signatures(read_layout(issued))
+    print(len(new.entities),'ordered and',len(ids),'shared sites in',len(d.nets),'nets')
+    return d,t,l
+
+
 def check(record):
+    branch()
     cat = Catalog.load()
     plan = Path('kilnway.plan').read_text()
     if 'paste kw_productivity.fkp' not in plan:
@@ -154,7 +178,5 @@ if __name__=='__main__':
     ap.add_argument('--record')
     args = ap.parse_args()
     force(research='none')
-    if args.build:
-        from make_kilnway import build
-        build('kw_productivity')
+    if args.build:branch(True)
     check(args.record)

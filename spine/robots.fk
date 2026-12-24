@@ -24,6 +24,18 @@ module Robots box (-1, -1) (3, 1) {
 }
 rob = Robots @(147, 233, rot 2)
 
+# The swarm grows by itself: a port beside the makers' chest, and a hand that puts robots in it while the network has fewer than `swarm`
+# (a port's own request brought none)
+module Nest<swarm> box (-2, -2) (2, 1) {
+  p = Literal<file="ents/single.ent", entity=roboport> @(0, 0)
+  l = Literal<file="ents/hand.ent", hand=inserter> @(2, -1, rot 1)
+  set m: read_robot_stats = true
+  set h: circuit_enabled = true
+  set h: circuit_condition = {first_signal: {type: virtual, name: signal-T}, comparator: "<", constant: $swarm}
+  wire count red: m.circuit -> h.circuit
+}
+nest = Nest<swarm=150> @(141, 234)
+
 port st: in steel-plate @(141, 218, w) rate=0.6/s
 port gc: in electronic-circuit @(141, 221, w) rate=1.5/s
 port fe: in iron-plate @(141, 222, w) rate=2/s

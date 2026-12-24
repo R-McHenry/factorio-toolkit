@@ -1,5 +1,7 @@
 fkp 3 kw_flightpath_stock
 inst parts literal origin 0,0 rot 0
+net brick
+net ore
 w 0 copper parts/4 parts/5
 e parts/1 fast-inserter 225,108
 e parts/2 small-electric-pole 226,108

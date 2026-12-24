@@ -15,7 +15,8 @@ from spine_build import Parts
 
 MINE = 'kw_leach_mine'
 LINE = 'kw_leach_line'
-CELLS = 'kw_leach_cells'
+BANK = 'kw_fuelbank'
+CELLS = 'kw_fuelout'
 
 
 def build():
@@ -34,14 +35,14 @@ def build():
   path = Literal<file="kw_leach_line.ent"> @(0,0)
   port input: in sulfuric-acid @(0,0,w)
   port manifold: out sulfuric-acid @(143,32,s)
+  net acid: input -> manifold
 }
 line = EastAcid @(274,69)
 ''')
     p = Parts()
-    for x in range(5,18,3):
-        for y in (36,44):
-            p.put('electric-mining-drill', x, y, 'S')
-            p.put('electric-mining-drill', x, y+4, 'N')
+    drills=[(x,y) for x in range(5,18,3) for y in (36,40,44,48)]
+    for x,y in drills:
+        p.put('electric-mining-drill',x,y,'S' if y%8==4 else 'N')
     for y in (38,46):
         p.row(5,23,y)
     # Belts leave at x=441 to meet the existing centrifuges.
@@ -51,27 +52,16 @@ line = EastAcid @(274,69)
             p.put('pipe', x, y)
     p.save(MINE, '''module UraniumBank box (0,0) (24,49) {
   field = Literal<file="kw_leach_mine.ent"> @(0,0)
-  port acid: in sulfuric-acid @(0,36,n)
+  port acid: in sulfuric-acid @cells (0,36)
   port ore: out uranium-ore @(24,0,n)
+''' + '\n'.join(f'  port drill{i}: out uranium-ore @cells ({x},{y})'
+                 for i,(x,y) in enumerate(drills)) + '\n  net extraction: ' + ', '.join(
+                 f'drill{i}' for i in range(len(drills))) + ''' -> ore
 }
 mine = UraniumBank @(417,66)
 ''')
-    # One delivery to the assembler covers ten crafts. No chest blank or
-    # reagent input inserter is required while the mall consumes blanks.
-    p = Parts()
-    p.put('assembling-machine-2',0,3,'recipe=uranium-fuel-cell')
-    p.put('inserter',0,5,'S')
-    p.put('inserter',0,1,'S')
-    p.put('storage-chest',0,0)
-    p.put('inserter',2,6,'W filters=\'[{"index":1,"name":"uranium-238"}]\' use_filters=true')
-    p.put('storage-chest',3,6)
-    p.pole(2,5)
-    p.pole(2,1)
-    p.save(CELLS, '''module FuelCells box (-1,0) (3,6) {
-  shop = Literal<file="kw_leach_cells.ent"> @(0,0)
-}
-cells = FuelCells @(443,53)
-''')
+    from kw_fuelworks import factory
+    factory(build=True)
 
 
 def orders():
@@ -161,7 +151,7 @@ def verify_fluids(cat, layouts):
 def verify_ore(layouts):
     """Walk every drill outlet to the six intakes, then the shared output."""
     items = {}
-    for stem in (MINE,'kw_isotopes',CELLS):
+    for stem in (MINE,BANK,CELLS):
         lay = layouts[stem]
         for e in lay.entities.values():
             pos=lay.xy(e)
@@ -185,19 +175,19 @@ def verify_ore(layouts):
         elif n=='centrifuge':
             assert attrs['recipe']=='uranium-processing'
             assert items[x,64][:2]==items[x,60][:2]==('inserter',8)
-            assert (443,59) in walk((x,59),(444,59))
+            assert (441,59) in walk((x,59),(441,59))
     assert items[443,58][:2]==items[443,54][:2]==('inserter',8)
-    assert items[445,59][:2]==('inserter',12)
-    assert json.loads(items[445,59][2]['filters'])[0]['name']=='uranium-238'
-    assert items[443,53][0]==items[446,59][0]=='storage-chest'
-    print('Ore to centrifuges and products to cell assembly, U-238 overflow filtered')
+    assert items[442,59][:2]==('inserter',12)
+    assert not items[442,59][2].get('filters')
+    assert items[443,59][0]=='steel-chest' and items[443,53][0]=='storage-chest'
+    print('All drills feed six centrifuges. Both products enter storage before the fuel press.')
 
 
 def check():
     cat = Catalog.load()
     layouts = {s:read_layout(s+'.fkp') for s in (
         'kw_framefeed','kw_chipacid','kw_processors','kw_propellant','kw_ridgeway',
-        'kw_isotopes',CELLS,'sb_mid_fluid_handling','sb_mid_steel_processing',
+        BANK,CELLS,'sb_mid_fluid_handling','sb_mid_steel_processing',
         'sb_mid_uranium_processing','kw_cases_core', LINE, MINE)}
     source=Path('kilnway.plan').read_text(encoding='utf8')
     if 'kw_ignition_core.fkp' in source:
@@ -215,14 +205,23 @@ def check():
     assert Counter(n for _,n,_ in mine)=={'electric-mining-drill':20,'transport-belt':85,'pipe':25}
     assert Counter(n for _,n,_ in positions(layouts[LINE]))=={'pump':1,'pipe-to-ground':32,'pipe':1}
     old_cells=positions(read_layout('kw_cells.fkp'))
-    assert positions(layouts[CELLS])==old_cells-{((445,56),'inserter',4),((446,56),'steel-chest',0)}
+    assert positions(layouts[CELLS])==old_cells-{((445,56),'inserter',4),((446,56),'steel-chest',0),
+                                                ((445,59),'inserter',12),((446,59),'storage-chest',0)}
+    previous=positions(read_layout('kw_isotopes.fkp'))
+    legacy={((x,59),'transport-belt',4) for x in (442,443,444)}
+    assert positions(layouts[BANK])==previous-legacy|{((442,59),'inserter',12),((443,59),'steel-chest',0)}
+    for path in ('kilnway.plan','kilnway-open.plan'):
+        orders=Path(path).read_text()
+        first=orders.index('isotopes: paste '+BANK+'.fkp')
+        last=orders.index('cellshop: paste '+CELLS+'.fkp')
+        assert first<last and 'when research nuclear-power' in orders[first:last]
     verify_ore(layouts)
     # A placement stamp may overlap its own historical replacement in the
     # old plan. Check the actual alternatives separately.
     plan = Path('kilnway.plan').read_text(encoding='utf8')
     used, relays = {}, {(33,41)}
     for stem,u,v in re.findall(r'paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)', plan):
-        if stem in ('kw_pitchblende','kw_cells',LINE,MINE,CELLS,'kw_drive','kw_hub'):
+        if stem in ('kw_pitchblende','kw_cells',LINE,MINE,BANK,CELLS,'kw_drive','kw_hub'):
             continue
         lay = read_layout(stem+'.fkp')
         for e in lay.entities.values():
@@ -244,7 +243,7 @@ def check():
     def covered(x,y,k):
         r=reach[k]
         return any(-r<=x-i<r and -r<=y-j<r for i,j in linked)
-    for stem in (LINE,MINE,CELLS):
+    for stem in (LINE,MINE,BANK,CELLS):
         lay=layouts[stem]
         for e in lay.entities.values():
             for q in lay.cells(cat,e):
@@ -256,7 +255,7 @@ def check():
             if e.name=='electric-mining-drill':
                 x,y=lay.xy(e)
                 assert sum(ore.get((x+i,y+j),0) for i in range(-2,3) for j in range(-2,3))>0
-    for q in ((443,53),(446,59),(443,56),(364,176),(361,176),(337,166)):
+    for q in ((443,53),(443,59),(443,56),(364,176),(361,176),(337,166)):
         assert covered(*q,'logistic_radius'),q
     machines={lay.xy(e):dict(e.attrs)['recipe'] for lay in layouts.values()
               for e in lay.entities.values() if 'recipe' in dict(e.attrs)}

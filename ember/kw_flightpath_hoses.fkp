@@ -1,5 +1,9 @@
 fkp 3 kw_flightpath_hoses
 inst parts literal origin 0,0 rot 0
+net cracking
+net gas
+net oil
+net paving
 e parts/1 pipe-to-ground 195,102
 e parts/2 pipe-to-ground 195,112 S
 e parts/3 pipe-to-ground 195,113

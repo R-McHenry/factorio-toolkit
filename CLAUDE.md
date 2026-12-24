@@ -2,7 +2,7 @@
 
 fk is a toolkit for designing Factorio factories and building them in a live game. A player, an
 AI or a person, writes source and a make script; the toolkit turns them into layouts, judges
-them, and puts them in the game. `SPEC.md` says what it promises: 310 promises, each with an id.
+them, and puts them in the game. `SPEC.md` says what it promises: 313 promises, each with an id.
 
 This is a new project, and it is yours. Its architecture, its module boundaries, its names and
 its internal forms are your decisions. `SPEC.md` is the design the project answers to. Everything

@@ -1,1 +1,8 @@
 parts = Literal<file="kw_flightpath_stock.ent"> @(0,0)
+# The two inserters take from the main brick and raw iron trunks.
+port quarry: in stone-brick @cells (225,109)
+port mine: in iron-ore @cells (239,0)
+port oreOut: out iron-ore @(273,106,e)
+port brickOut: out stone-brick @(273,107,e)
+net ore: mine -> oreOut
+net brick: quarry -> brickOut

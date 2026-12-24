@@ -1,0 +1,42 @@
+transport-belt -2,12
+transport-belt -2,11
+transport-belt -2,10
+transport-belt -2,9
+transport-belt -2,8
+transport-belt -2,7
+transport-belt -2,6
+transport-belt -2,5
+transport-belt -2,4
+transport-belt -2,3
+transport-belt -2,2 E
+transport-belt -1,2 E
+transport-belt 0,2 E
+transport-belt 1,2 E
+transport-belt 2,2 E
+transport-belt 3,2 E
+transport-belt 4,2 E
+transport-belt 5,2 E
+transport-belt 6,2 E
+transport-belt 7,2 E
+transport-belt 8,2 E
+stone-furnace 0,5
+inserter 0,3
+inserter 0,6
+stone-furnace 2,5
+inserter 2,3
+inserter 2,6
+stone-furnace 4,5
+inserter 4,3
+inserter 4,6
+stone-furnace 6,5
+inserter 6,3
+inserter 6,6
+stone-furnace 8,5
+inserter 8,3
+inserter 8,6
+small-electric-pole 1,3
+small-electric-pole 1,6
+small-electric-pole 5,3
+small-electric-pole 5,6
+small-electric-pole 9,3
+small-electric-pole 9,6

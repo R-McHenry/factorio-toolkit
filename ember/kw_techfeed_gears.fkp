@@ -1,6 +1,7 @@
 fkp 3 kw_techfeed_gears
 inst tap module origin 2,27 rot 0 box 0,0,6,12
 inst tap/feed literal origin 2,27 rot 0
+net tap/iron
 e tap/feed/1 inserter 8,38 E
 e tap/feed/2 inserter 8,39 E
 e tap/feed/3 transport-belt 7,39

@@ -955,7 +955,7 @@ What the step did for one line of a train net.
 
 ### `Judged`
 
-Judged(rows: 'tuple' = (), nets: 'tuple' = (), verdict: 'Verdict' = Verdict(complete=True, unrouted=0, leaking=0, design_bound=0, limited=0, unresolved=0), *, findings: 'tuple' = (), lines: 'tuple' = ())
+Judged(rows: 'tuple' = (), nets: 'tuple' = (), verdict: 'Verdict' = Verdict(complete=True, unrouted=0, leaking=0, design_bound=0, limited=0, unresolved=0, unchecked=0), *, findings: 'tuple' = (), lines: 'tuple' = ())
 
 | field | type | default |
 |---|---|---|
@@ -963,7 +963,7 @@ Judged(rows: 'tuple' = (), nets: 'tuple' = (), verdict: 'Verdict' = Verdict(comp
 | `lines` | `tuple` | `()` |
 | `rows` | `tuple` | `()` |
 | `nets` | `tuple` | `()` |
-| `verdict` | `Verdict` | `Verdict(complete=True, unrouted=0, leaking=0, design_bound=0, limited=0, unresolved=0)` |
+| `verdict` | `Verdict` | `Verdict(complete=True, unrouted=0, leaking=0, design_bound=0, limited=0, unresolved=0, unchecked=0)` |
 
 ### `JudgeRow`
 
@@ -1015,6 +1015,7 @@ The compile's one verdict (J5).
 | `design_bound` | `int` | `0` |
 | `limited` | `int` | `0` |
 | `unresolved` | `int` | `0` |
+| `unchecked` | `int` | `0` |
 
 ### `Ends`
 

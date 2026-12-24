@@ -1,0 +1,32 @@
+logistic-science-pack 30 things, 35 machines
+   logistic-science-pack x3: none of 8 shapes; last: ["unrouted m/x1 no route: m/x1: cannot reach ['m/m0/m/m', 'm/m1/m/m', 'm/m2/m/m']", 'partly-connected m/x1 not connected: m.i1.a -> *: nothing stands at the w edge of 0,1']
+M_electronic_circuit_1: 4x7 at try 3, 4.8 s
+M_inserter_1: 5x8 at try 1, 3.2 s
+M_transport_belt_1: 5x8 at try 1, 3.1 s
+M_angels_wire_tin_1: 5x6 at try 3, 3.1 s
+M_iron_gear_wheel_1: 5x7 at try 1, 1.5 s
+M_angels_plate_tin_1: 5x7 at try 1, 0.6 s
+M_bob_basic_circuit_board_1: 4x6 at try 1, 1.0 s
+M_angels_ingot_lead_1: 8x10 at try 15, 12.5 s
+M_bob_basic_transport_belt_1: 5x7 at try 1, 0.9 s
+M_angels_ingot_tin_1: 7x9 at try 1, 0.8 s
+M_angels_ore6_crushed_processing_1: 9x11 at try 1, 1.1 s
+M_angels_ore5_crushed_processing_1: 9x11 at try 1, 1.1 s
+M_angels_solder_1: 5x7 at try 1, 3.1 s
+M_bob_basic_electronic_components_1: 4x6 at try 1, 0.9 s
+M_iron_plate_3: 11x7 at try 1, 0.8 s
+M_copper_plate_2: 8x7 at try 1, 0.7 s
+M_copper_cable_1: 4x6 at try 1, 0.3 s
+M_angels_solid_carbon_1: 5x7 at try 1, 0.5 s
+M_angels_solid_coke_1: 5x7 at try 1, 0.4 s
+M_angels_liquid_molten_solder_1: 7x9 at try 1, 3.4 s
+M_angels_liquid_molten_tin_1: 7x9 at try 1, 0.6 s
+M_angels_ore1_crushed_1: 5x7 at try 1, 0.7 s
+M_angels_ore3_crushed_1: 5x7 at try 1, 0.6 s
+M_angels_ore6_crushed_1: 5x7 at try 1, 0.6 s
+M_angels_ore5_crushed_1: 5x7 at try 1, 0.6 s
+M_bob_wooden_board_1: 4x6 at try 1, 2.9 s
+M_angels_coal_crushed_1: 5x7 at try 1, 0.5 s
+M_angels_dirt_water_separation_1: 7x9 at try 1, 1.3 s
+M_angels_steam_water_1: 5x7 at try 1, 0.6 s
+end 0

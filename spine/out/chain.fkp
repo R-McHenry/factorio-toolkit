@@ -9,7 +9,6 @@ cover power
 cover stands
 w 0 copper +power/p0 +stands/p14_18
 w 0 copper +power/p0 one/e/3
-w 0 copper +stands/p10_18 +stands/p14_18
 w 0 copper +stands/p14_18 +stands/p21_17
 w 0 copper one/e/3 one/e/11
 w 0 copper one/e/4 one/e/5
@@ -46,7 +45,6 @@ w 0 copper two/e/5 two/e/6
 w 0 copper two/e/6 two/e/7
 w 0 copper two/e/7 two/e/8
 e +power/p0 medium-electric-pole 18,25 power=0
-e +stands/p10_18 medium-electric-pole 10,18
 e +stands/p14_18 medium-electric-pole 14,18
 e +stands/p21_17 medium-electric-pole 21,17
 e one/e/1 roboport -30,52

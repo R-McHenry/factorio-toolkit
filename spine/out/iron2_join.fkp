@@ -1,5 +1,18 @@
 fkp 3 iron2
-inst lines literal origin 0,0 rot 0
+inst bal module origin 160,31 rot 3 box 0,0,3,14
+inst bal/c literal origin 160,31 rot 3
+inst j1 module origin 104,38 rot 0 box 0,0,1,0
+inst j1/s literal origin 104,38 rot 0
+inst j2 module origin 87,38 rot 0 box 0,0,1,0
+inst j2/s literal origin 87,38 rot 0
+inst p1 module origin 145,20 rot 0 box -2,-2,1,1
+inst p1/p literal origin 145,20 rot 0
+inst p2 module origin 190,10 rot 0 box -2,-2,1,1
+inst p2/p literal origin 190,10 rot 0
+inst p3 module origin 232,-20 rot 0 box -2,-2,1,1
+inst p3/p literal origin 232,-20 rot 0
+inst p4 module origin 266,-52 rot 0 box -2,-2,1,1
+inst p4/p literal origin 266,-52 rot 0
 inst r1 stack origin 308,-43 rot 2
 inst r1/0 module origin 308,-43 rot 2 box 0,-3,6,3
 inst r1/0/b literal origin 308,-43 rot 2
@@ -208,6 +221,7 @@ net a1
 net a2
 net a3
 net a4
+net bal/bal
 net r1/0/a
 net r1/1/a
 net r1/2/a
@@ -244,8 +258,11 @@ net r4/mate0.0
 net r4/mate0.1
 net r4/mate0.2
 net r4/mate0.3
+net z1
+net z2
+net z3
+net z4
 cover power
 cover stands
-e lines/join3788 splitter 87,38 S
-e lines/join3876 splitter 75,39 S
-e lines/join37104 splitter 104,38 S
+e j1/s/1 splitter 104,38 S
+e j2/s/1 splitter 87,38 S

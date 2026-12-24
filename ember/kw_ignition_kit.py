@@ -54,12 +54,12 @@ def orders():
     for i in (2,5,8):
         if i>2:entries.append(f'  when made oil-refinery >= {i}')
         charge('oil-refinery',3)
-    # Surface orders use 22 chemical plants. Two here, two at the
-    # explosive plant and five in the turret shop leave thirteen to issue.
+    # Surface orders use 24 chemical plants. Two here, two at the
+    # explosive plant and five in the turret shop leave fifteen to issue.
     entries.extend(['  when made oil-refinery >= 11','  at +5s',
-                    '  # Finish the 22-plant surface bill alongside the capped oil mall.'])
+                    '  # Include two more plants for local sulfur and acid alongside the capped oil mall.'])
     recipe('chemical-plant')
-    charge('chemical-plant',13)
+    charge('chemical-plant',15)
     entries.append(']')
     return '\n'.join(entries)+'\n'
 
@@ -85,10 +85,10 @@ def check_bill(plan):
         name,num,i=m.groups()
         req=CAT.recipe(current)['ingredients'][int(i)]
         assert name==req['name']
-        count={'chemical-plant':13 if indices['oil-refinery'] else 2,'pumpjack':5,'storage-tank':4,'oil-refinery':3}[current]
+        count={'chemical-plant':15 if indices['oil-refinery'] else 2,'pumpjack':5,'storage-tank':4,'oil-refinery':3}[current]
         assert int(num)==req['amount']*count
         if i=='0':indices[current]+=count
-    assert indices=={'chemical-plant':15,'pumpjack':5,'storage-tank':4,'oil-refinery':9}
+    assert indices=={'chemical-plant':17,'pumpjack':5,'storage-tank':4,'oil-refinery':9}
     assert '  when made storage-tank >= 7' in orders()
     assert '  when made oil-refinery >= 11' in orders()
     assert '  when made oil-refinery >= 5' in orders() and '  when made oil-refinery >= 8' in orders()

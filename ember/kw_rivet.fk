@@ -2,5 +2,6 @@ module DrillBridge box (0,0) (12,3) {
   deck = Literal<file="kw_rivet.ent"> @(0,0)
   port fromMill: in iron-plate @(0,0,w)
   port workshops: out iron-plate @(12,3,e)
+  net iron: fromMill -> workshops
 }
 line = DrillBridge @(16,36)

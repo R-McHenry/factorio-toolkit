@@ -1,0 +1,7 @@
+# Southbound coal under both iron belts. The pipe shop shares the exit.
+module CoalBore box (0,0) (0,4) {
+  path = Literal<file="kw_coal_bore.ent"> @(0,0)
+  port feed: in coal @(0,0,n)
+  port through: out coal @(0,4,s)
+  net fuel: feed -> through
+}

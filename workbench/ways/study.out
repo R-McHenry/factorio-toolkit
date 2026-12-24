@@ -1,0 +1,198 @@
+== early: electromagnetic-plant making electronic-circuit; price {'normal': 3246, 'uncommon': 33664, 'rare': 188936}
+  sun             best from hour [(0.1, 'normal')] | pays after {'normal>uncommon': None, 'uncommon>rare': None} | extra % at 10 h {'norm': 0.0, 'unco': 6.9, 'rare': 26.9} 50 h {'norm': 0.0, 'unco': 1.6, 'rare': 8.9}
+  coal            best from hour [(0.1, 'normal'), (134.0, 'uncommon'), (459.4, 'rare')] | pays after {'normal>uncommon': 134.0, 'uncommon>rare': 459.4} | extra % at 10 h {'norm': 0.0, 'unco': 5.6, 'rare': 20.8} 50 h {'norm': 0.0, 'unco': 0.9, 'rare': 4.7}
+  sun, floor 100  best from hour [(0.1, 'normal')] | pays after {'normal>uncommon': None, 'uncommon>rare': None} | extra % at 10 h {'norm': 0.0, 'unco': 6.3, 'rare': 25.8} 50 h {'norm': 0.0, 'unco': 1.5, 'rare': 8.8}
+  sun, all x0.2   best from hour [(0.1, 'normal')] | pays after {'normal>uncommon': None, 'uncommon>rare': None} | extra % at 10 h {'norm': 0.0, 'unco': 0.9, 'rare': 7.5} 50 h {'norm': 0.0, 'unco': 0.2, 'rare': 1.6}
+  at 10 h, sun: a rare one is worth up to 12385 raw, costs 188936 (0.07 of it)
+  at 10 h, coal: a rare one is worth up to 16483 raw, costs 188936 (0.09 of it)
+  at 10 h rare first best at None (coal .25, sun 0.0385)
+  at 50 h, sun: a rare one is worth up to 12385 raw, costs 188936 (0.07 of it)
+  at 50 h, coal: a rare one is worth up to 38150 raw, costs 188936 (0.20 of it)
+  at 50 h rare first best at 7.9341 raw a MJ (coal .25, sun 0.0077)
+== early: electromagnetic-plant making processing-unit; price {'normal': 3246, 'uncommon': 33664, 'rare': 188936}
+  sun             best from hour [(0.1, 'normal')] | pays after {'normal>uncommon': None, 'uncommon>rare': None} | extra % at 10 h {'norm': 0.0, 'unco': 6.9, 'rare': 26.6} 50 h {'norm': 0.0, 'unco': 1.6, 'rare': 8.9}
+  coal            best from hour [(0.1, 'normal'), (134.0, 'uncommon'), (442.1, 'rare')] | pays after {'normal>uncommon': 134.0, 'uncommon>rare': 442.1} | extra % at 10 h {'norm': 0.0, 'unco': 5.5, 'rare': 19.7} 50 h {'norm': 0.0, 'unco': 0.9, 'rare': 4.6}
+  sun, floor 100  best from hour [(0.1, 'normal')] | pays after {'normal>uncommon': None, 'uncommon>rare': None} | extra % at 10 h {'norm': 0.0, 'unco': 6.3, 'rare': 25.4} 50 h {'norm': 0.0, 'unco': 1.5, 'rare': 8.7}
+  sun, all x0.2   best from hour [(0.1, 'normal')] | pays after {'normal>uncommon': None, 'uncommon>rare': None} | extra % at 10 h {'norm': 0.0, 'unco': 0.9, 'rare': 7.4} 50 h {'norm': 0.0, 'unco': 0.2, 'rare': 1.6}
+  at 10 h, sun: a rare one is worth up to 12385 raw, costs 188936 (0.07 of it)
+  at 10 h, coal: a rare one is worth up to 16795 raw, costs 188936 (0.09 of it)
+  at 10 h rare first best at None (coal .25, sun 0.0385)
+  at 50 h, sun: a rare one is worth up to 12385 raw, costs 188936 (0.07 of it)
+  at 50 h, coal: a rare one is worth up to 39712 raw, costs 188936 (0.21 of it)
+  at 50 h rare first best at 7.9341 raw a MJ (coal .25, sun 0.0077)
+== early: electromagnetic-plant making supercapacitor; price {'normal': 3246, 'uncommon': 33664, 'rare': 188936}
+  sun             best from hour [(0.1, 'normal')] | pays after {'normal>uncommon': None, 'uncommon>rare': None} | extra % at 10 h {'norm': 0.0, 'unco': 4.1, 'rare': 18.3} 50 h {'norm': 0.0, 'unco': 0.9, 'rare': 4.8}
+  coal            best from hour [(0.1, 'normal'), (18.1, 'uncommon'), (119.4, 'rare')] | pays after {'normal>uncommon': 18.1, 'uncommon>rare': 119.4} | extra % at 10 h {'norm': 0.0, 'unco': 1.1, 'rare': 11.1} 50 h {'norm': 1.6, 'unco': 0.0, 'rare': 2.0}
+  sun, floor 100  best from hour [(0.1, 'normal')] | pays after {'normal>uncommon': None, 'uncommon>rare': None} | extra % at 10 h {'norm': 0.0, 'unco': 3.9, 'rare': 17.7} 50 h {'norm': 0.0, 'unco': 0.8, 'rare': 4.8}
+  sun, all x0.2   best from hour [(0.1, 'normal')] | pays after {'normal>uncommon': None, 'uncommon>rare': None} | extra % at 10 h {'norm': 0.0, 'unco': 0.5, 'rare': 4.1} 50 h {'norm': 0.0, 'unco': 0.1, 'rare': 0.9}
+  at 10 h, sun: a rare one is worth up to 12385 raw, costs 188936 (0.07 of it)
+  at 10 h, coal: a rare one is worth up to 41174 raw, costs 188936 (0.22 of it)
+  at 10 h rare first best at None (coal .25, sun 0.0385)
+  at 50 h, sun: a rare one is worth up to 12385 raw, costs 188936 (0.07 of it)
+  at 50 h, coal: a rare one is worth up to 105255 raw, costs 188936 (0.56 of it)
+  at 50 h rare first best at 7.9341 raw a MJ (coal .25, sun 0.0077)
+== middle: electromagnetic-plant making electronic-circuit; price {'normal': 1517, 'uncommon': 6796, 'rare': 27341, 'epic': 103084}
+  sun             best from hour [(0.1, 'normal')] | pays after {'normal>uncommon': None, 'uncommon>rare': None, 'rare>epic': None} | extra % at 10 h {'norm': 0.0, 'unco': 0.2, 'rare': 3.1, 'epic': 8.8} 50 h {'norm': 0.0, 'unco': 0.0, 'rare': 0.7, 'epic': 1.9}
+  coal            best from hour [(0.1, 'normal'), (0.8, 'uncommon'), (7.5, 'rare'), (28.7, 'uncommon'), (102.3, 'rare'), (625.2, 'epic')] | pays after {'normal>uncommon': 0.8, 'uncommon>rare': 102.3, 'rare>epic': 625.2} | extra % at 10 h {'norm': 6.0, 'unco': 1.0, 'rare': 0.0, 'epic': 3.8} 50 h {'norm': 1.8, 'unco': 0.0, 'rare': 0.9, 'epic': 1.9}
+  sun, floor 100  best from hour [(0.1, 'normal')] | pays after {'normal>uncommon': None, 'uncommon>rare': None, 'rare>epic': None} | extra % at 10 h {'norm': 0.0, 'unco': 0.2, 'rare': 2.9, 'epic': 9.1} 50 h {'norm': 0.0, 'unco': 0.0, 'rare': 0.6, 'epic': 2.0}
+  sun, all x0.2   best from hour [(0.1, 'normal'), (0.3, 'uncommon')] | pays after {'normal>uncommon': 0.3, 'uncommon>rare': None, 'rare>epic': None} | extra % at 10 h {'norm': 0.2, 'unco': 0.0, 'rare': 0.4, 'epic': 1.5} 50 h {'norm': 0.0, 'unco': 0.0, 'rare': 0.1, 'epic': 0.3}
+  at 10 h, sun: a epic one is worth up to 8973 raw, costs 103084 (0.09 of it)
+  at 10 h, coal: a epic one is worth up to 46416 raw, costs 103084 (0.45 of it)
+  at 10 h epic first best at None (coal .25, sun 0.0098)
+  at 50 h, sun: a epic one is worth up to 8973 raw, costs 103084 (0.09 of it)
+  at 50 h, coal: a epic one is worth up to 34373 raw, costs 103084 (0.33 of it)
+  at 50 h epic first best at 0.1846 raw a MJ (coal .25, sun 0.0020)
+== middle: electromagnetic-plant making processing-unit; price {'normal': 1517, 'uncommon': 6796, 'rare': 27341, 'epic': 103084}
+  sun             best from hour [(0.1, 'normal'), (0.2, 'uncommon')] | pays after {'normal>uncommon': 0.2, 'uncommon>rare': None, 'rare>epic': None} | extra % at 10 h {'norm': 0.6, 'unco': 0.0, 'rare': 0.4, 'epic': 3.2} 50 h {'norm': 0.1, 'unco': 0.0, 'rare': 0.1, 'epic': 0.7}
+  coal            best from hour [(0.1, 'normal'), (0.3, 'uncommon'), (1.9, 'rare'), (14.4, 'epic')] | pays after {'normal>uncommon': 0.3, 'uncommon>rare': 1.9, 'rare>epic': 14.4} | extra % at 10 h {'norm': 6.9, 'unco': 2.2, 'rare': 0.0, 'epic': 0.7} 50 h {'norm': 4.2, 'unco': 2.9, 'rare': 1.4, 'epic': 0.0}
+  sun, floor 100  best from hour [(0.1, 'uncommon')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': None, 'rare>epic': None} | extra % at 10 h {'norm': 0.7, 'unco': 0.0, 'rare': 0.4, 'epic': 3.1} 50 h {'norm': 0.1, 'unco': 0.0, 'rare': 0.1, 'epic': 0.7}
+  sun, all x0.2   best from hour [(0.1, 'normal'), (0.1, 'uncommon'), (0.2, 'rare')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.2, 'rare>epic': None} | extra % at 10 h {'norm': 0.3, 'unco': 0.0, 'rare': 0.0, 'epic': 0.5} 50 h {'norm': 0.1, 'unco': 0.0, 'rare': 0.0, 'epic': 0.1}
+  at 10 h, sun: a epic one is worth up to 31493 raw, costs 103084 (0.31 of it)
+  at 10 h, coal: a epic one is worth up to 85028 raw, costs 103084 (0.82 of it)
+  at 10 h epic first best at 0.3697 raw a MJ (coal .25, sun 0.0098)
+  at 50 h, sun: a epic one is worth up to 31493 raw, costs 103084 (0.31 of it)
+  at 50 h, coal: a epic one is worth up to 267381 raw, costs 103084 (2.59 of it)
+  at 50 h epic first best at 0.0732 raw a MJ (coal .25, sun 0.0020)
+== middle: electromagnetic-plant making supercapacitor; price {'normal': 1517, 'uncommon': 6796, 'rare': 27341, 'epic': 103084}
+  sun             best from hour [(0.1, 'uncommon')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': None, 'rare>epic': None} | extra % at 10 h {'norm': 0.2, 'unco': 0.0, 'rare': 0.1, 'epic': 1.0} 50 h {'norm': 0.0, 'unco': 0.0, 'rare': 0.0, 'epic': 0.2}
+  coal            best from hour [(0.1, 'normal'), (0.2, 'uncommon'), (1.9, 'rare'), (14.4, 'epic')] | pays after {'normal>uncommon': 0.2, 'uncommon>rare': 1.9, 'rare>epic': 14.4} | extra % at 10 h {'norm': 2.4, 'unco': 0.8, 'rare': 0.0, 'epic': 0.2} 50 h {'norm': 2.9, 'unco': 1.4, 'rare': 0.5, 'epic': 0.0}
+  sun, floor 100  best from hour [(0.1, 'uncommon')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': None, 'rare>epic': None} | extra % at 10 h {'norm': 0.2, 'unco': 0.0, 'rare': 0.1, 'epic': 1.0} 50 h {'norm': 0.0, 'unco': 0.0, 'rare': 0.0, 'epic': 0.2}
+  sun, all x0.2   best from hour [(0.1, 'rare')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': None} | extra % at 10 h {'norm': 0.1, 'unco': 0.0, 'rare': 0.0, 'epic': 0.2} 50 h {'norm': 0.0, 'unco': 0.0, 'rare': 0.0, 'epic': 0.0}
+  at 10 h, sun: a epic one is worth up to 31493 raw, costs 103084 (0.31 of it)
+  at 10 h, coal: a epic one is worth up to 85028 raw, costs 103084 (0.82 of it)
+  at 10 h epic first best at 0.3697 raw a MJ (coal .25, sun 0.0098)
+  at 50 h, sun: a epic one is worth up to 31493 raw, costs 103084 (0.31 of it)
+  at 50 h, coal: a epic one is worth up to 267381 raw, costs 103084 (2.59 of it)
+  at 50 h epic first best at 0.0732 raw a MJ (coal .25, sun 0.0020)
+== middle: assembling-machine-3 making chemical-science-pack; price {'normal': 67, 'uncommon': 201, 'rare': 611, 'epic': 1637}
+  sun             best from hour [(0.1, 'normal'), (0.3, 'uncommon'), (0.4, 'rare'), (0.4, 'epic')] | pays after {'normal>uncommon': 0.3, 'uncommon>rare': 0.4, 'rare>epic': 0.4} | extra % at 10 h {'norm': 4.8, 'unco': 2.4, 'rare': 0.9, 'epic': 0.0} 50 h {'norm': 1.0, 'unco': 0.5, 'rare': 0.2, 'epic': 0.0}
+  coal            best from hour [(0.1, 'normal'), (0.2, 'uncommon'), (0.4, 'rare'), (0.4, 'epic')] | pays after {'normal>uncommon': 0.2, 'uncommon>rare': 0.4, 'rare>epic': 0.4} | extra % at 10 h {'norm': 11.1, 'unco': 5.6, 'rare': 2.2, 'epic': 0.0} 50 h {'norm': 8.1, 'unco': 4.1, 'rare': 1.7, 'epic': 0.0}
+  sun, floor 100  best from hour [(0.1, 'epic')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': 0.1} | extra % at 10 h {'norm': 5.3, 'unco': 2.6, 'rare': 1.0, 'epic': 0.0} 50 h {'norm': 1.1, 'unco': 0.6, 'rare': 0.2, 'epic': 0.0}
+  sun, all x0.2   best from hour [(0.1, 'normal'), (0.1, 'epic')] | pays after {'normal>uncommon': 0.2, 'uncommon>rare': 0.1, 'rare>epic': 0.1} | extra % at 10 h {'norm': 1.2, 'unco': 0.6, 'rare': 0.2, 'epic': 0.0} 50 h {'norm': 0.3, 'unco': 0.1, 'rare': 0.0, 'epic': 0.0}
+  at 10 h, sun: a epic one is worth up to 6510 raw, costs 1637 (3.98 of it)
+  at 10 h, coal: a epic one is worth up to 14528 raw, costs 1637 (8.87 of it)
+  at 10 h epic first best at 0.0001 raw a MJ (coal .25, sun 0.0098)
+  at 50 h, sun: a epic one is worth up to 6510 raw, costs 1637 (3.98 of it)
+  at 50 h, coal: a epic one is worth up to 47910 raw, costs 1637 (29.26 of it)
+  at 50 h epic first best at 0.0001 raw a MJ (coal .25, sun 0.0020)
+== middle: foundry making casting-low-density-structure; price {'normal': 136, 'uncommon': 541, 'rare': 2135, 'epic': 8098}
+  sun             best from hour [(0.1, 'normal'), (0.6, 'rare'), (1.4, 'epic')] | pays after {'normal>uncommon': 0.7, 'uncommon>rare': 0.5, 'rare>epic': 1.4} | extra % at 10 h {'norm': 2.3, 'unco': 0.9, 'rare': 0.2, 'epic': 0.0} 50 h {'norm': 0.5, 'unco': 0.2, 'rare': 0.0, 'epic': 0.0}
+  coal            best from hour [(0.1, 'normal'), (0.7, 'epic')] | pays after {'normal>uncommon': 1.0, 'uncommon>rare': 0.7, 'rare>epic': 0.5} | extra % at 10 h {'norm': 8.5, 'unco': 5.0, 'rare': 3.2, 'epic': 0.0} 50 h {'norm': 3.8, 'unco': 1.6, 'rare': 0.4, 'epic': 0.0}
+  sun, floor 100  best from hour [(0.1, 'rare'), (0.4, 'epic')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': 0.4} | extra % at 10 h {'norm': 2.7, 'unco': 1.2, 'rare': 0.3, 'epic': 0.0} 50 h {'norm': 0.6, 'unco': 0.2, 'rare': 0.1, 'epic': 0.0}
+  sun, all x0.2   best from hour [(0.1, 'uncommon'), (0.3, 'epic')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.3, 'rare>epic': 0.2} | extra % at 10 h {'norm': 1.1, 'unco': 0.5, 'rare': 0.2, 'epic': 0.0} 50 h {'norm': 0.2, 'unco': 0.1, 'rare': 0.0, 'epic': 0.0}
+  at 10 h, sun: a epic one is worth up to 11092 raw, costs 8098 (1.37 of it)
+  at 10 h, coal: a epic one is worth up to 64277 raw, costs 8098 (7.94 of it)
+  at 10 h epic first best at 0.0016 raw a MJ (coal .25, sun 0.0098)
+  at 50 h, sun: a epic one is worth up to 11092 raw, costs 8098 (1.37 of it)
+  at 50 h, coal: a epic one is worth up to 11471 raw, costs 8098 (1.42 of it)
+  at 50 h epic first best at 0.0003 raw a MJ (coal .25, sun 0.0020)
+== unlock: electromagnetic-plant making electronic-circuit; price {'normal': 1517, 'uncommon': 6796, 'rare': 27341, 'epic': 114538, 'legendary': 436166}
+  sun             best from hour [(0.1, 'normal')] | pays after {'normal>uncommon': None, 'uncommon>rare': None, 'rare>epic': None, 'epic>legendary': None, 'rare>legendary': None} | extra % at 10 h {'norm': 0.0, 'unco': 0.2, 'rare': 2.8, 'epic': 15.6, 'lege': 41.6} 50 h {'norm': 0.0, 'unco': 0.0, 'rare': 0.6, 'epic': 3.6, 'lege': 9.6}
+  coal            best from hour [(0.1, 'normal'), (1.0, 'uncommon'), (9.8, 'rare'), (64.5, 'epic'), (102.3, 'legendary')] | pays after {'normal>uncommon': 1.0, 'uncommon>rare': 9.8, 'rare>epic': 64.5, 'epic>legendary': 102.3, 'rare>legendary': 84.4} | extra % at 10 h {'norm': 3.6, 'unco': 0.2, 'rare': 0.0, 'epic': 9.1, 'lege': 28.2} 50 h {'norm': 6.5, 'unco': 2.2, 'rare': 0.0, 'epic': 0.6, 'lege': 3.1}
+  sun, floor 100  best from hour [(0.1, 'normal')] | pays after {'normal>uncommon': None, 'uncommon>rare': None, 'rare>epic': None, 'epic>legendary': None, 'rare>legendary': None} | extra % at 10 h {'norm': 0.0, 'unco': 0.1, 'rare': 2.6, 'epic': 15.3, 'lege': 41.7} 50 h {'norm': 0.0, 'unco': 0.0, 'rare': 0.6, 'epic': 3.6, 'lege': 9.7}
+  sun, all x0.2   best from hour [(0.1, 'normal'), (0.3, 'uncommon')] | pays after {'normal>uncommon': 0.3, 'uncommon>rare': None, 'rare>epic': None, 'epic>legendary': None, 'rare>legendary': None} | extra % at 10 h {'norm': 0.1, 'unco': 0.0, 'rare': 0.4, 'epic': 3.1, 'lege': 8.8} 50 h {'norm': 0.0, 'unco': 0.0, 'rare': 0.1, 'epic': 0.7, 'lege': 1.9}
+  at 10 h, sun: a legendary one is worth up to 10834 raw, costs 436166 (0.02 of it)
+  at 10 h, coal: a legendary one is worth up to 61224 raw, costs 436166 (0.14 of it)
+  at 10 h legendary first best at None (coal .25, sun 0.0098)
+  at 50 h, sun: a legendary one is worth up to 10834 raw, costs 436166 (0.02 of it)
+  at 50 h, coal: a legendary one is worth up to 233367 raw, costs 436166 (0.54 of it)
+  at 50 h legendary first best at None (coal .25, sun 0.0020)
+== unlock: electromagnetic-plant making processing-unit; price {'normal': 1517, 'uncommon': 6796, 'rare': 27341, 'epic': 114538, 'legendary': 436166}
+  sun             best from hour [(0.1, 'normal'), (0.4, 'uncommon'), (1.3, 'rare')] | pays after {'normal>uncommon': 0.4, 'uncommon>rare': 1.3, 'rare>epic': None, 'epic>legendary': None, 'rare>legendary': None} | extra % at 10 h {'norm': 1.5, 'unco': 0.3, 'rare': 0.0, 'epic': 1.7, 'lege': 7.1} 50 h {'norm': 0.3, 'unco': 0.1, 'rare': 0.0, 'epic': 0.4, 'lege': 1.5}
+  coal            best from hour [(0.1, 'normal'), (0.4, 'uncommon'), (1.0, 'rare'), (12.3, 'epic'), (29.8, 'legendary')] | pays after {'normal>uncommon': 0.4, 'uncommon>rare': 1.0, 'rare>epic': 12.3, 'epic>legendary': 29.8, 'rare>legendary': 22.8} | extra % at 10 h {'norm': 6.3, 'unco': 2.1, 'rare': 0.0, 'epic': 0.3, 'lege': 3.6} 50 h {'norm': 7.4, 'unco': 3.9, 'rare': 1.8, 'epic': 0.7, 'lege': 0.0}
+  sun, floor 100  best from hour [(0.1, 'uncommon'), (1.3, 'rare')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 1.3, 'rare>epic': None, 'epic>legendary': None, 'rare>legendary': None} | extra % at 10 h {'norm': 1.6, 'unco': 0.3, 'rare': 0.0, 'epic': 1.7, 'lege': 7.0} 50 h {'norm': 0.3, 'unco': 0.1, 'rare': 0.0, 'epic': 0.4, 'lege': 1.5}
+  sun, all x0.2   best from hour [(0.1, 'rare')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': None, 'epic>legendary': None, 'rare>legendary': None} | extra % at 10 h {'norm': 0.5, 'unco': 0.1, 'rare': 0.0, 'epic': 0.3, 'lege': 1.4} 50 h {'norm': 0.1, 'unco': 0.0, 'rare': 0.0, 'epic': 0.1, 'lege': 0.3}
+  at 10 h, sun: a legendary one is worth up to 108282 raw, costs 436166 (0.25 of it)
+  at 10 h, coal: a legendary one is worth up to 254055 raw, costs 436166 (0.58 of it)
+  at 10 h legendary first best at 0.7402 raw a MJ (coal .25, sun 0.0098)
+  at 50 h, sun: a legendary one is worth up to 108282 raw, costs 436166 (0.25 of it)
+  at 50 h, coal: a legendary one is worth up to 610055 raw, costs 436166 (1.40 of it)
+  at 50 h legendary first best at 0.1552 raw a MJ (coal .25, sun 0.0020)
+== unlock: electromagnetic-plant making supercapacitor; price {'normal': 1517, 'uncommon': 6796, 'rare': 27341, 'epic': 114538, 'legendary': 436166}
+  sun             best from hour [(0.1, 'normal'), (0.1, 'uncommon'), (0.4, 'rare')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.4, 'rare>epic': None, 'epic>legendary': None, 'rare>legendary': None} | extra % at 10 h {'norm': 0.5, 'unco': 0.1, 'rare': 0.0, 'epic': 0.6, 'lege': 2.3} 50 h {'norm': 0.1, 'unco': 0.0, 'rare': 0.0, 'epic': 0.1, 'lege': 0.5}
+  coal            best from hour [(0.1, 'normal'), (0.1, 'uncommon'), (0.4, 'rare'), (12.3, 'epic'), (29.8, 'legendary')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.4, 'rare>epic': 12.3, 'epic>legendary': 29.8, 'rare>legendary': 22.8} | extra % at 10 h {'norm': 2.2, 'unco': 0.7, 'rare': 0.0, 'epic': 0.1, 'lege': 1.2} 50 h {'norm': 2.5, 'unco': 1.3, 'rare': 0.6, 'epic': 0.2, 'lege': 0.0}
+  sun, floor 100  best from hour [(0.1, 'uncommon'), (0.4, 'rare')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.4, 'rare>epic': None, 'epic>legendary': None, 'rare>legendary': None} | extra % at 10 h {'norm': 0.5, 'unco': 0.1, 'rare': 0.0, 'epic': 0.5, 'lege': 2.3} 50 h {'norm': 0.1, 'unco': 0.0, 'rare': 0.0, 'epic': 0.1, 'lege': 0.5}
+  sun, all x0.2   best from hour [(0.1, 'rare')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': None, 'epic>legendary': None, 'rare>legendary': None} | extra % at 10 h {'norm': 0.2, 'unco': 0.0, 'rare': 0.0, 'epic': 0.1, 'lege': 0.4} 50 h {'norm': 0.0, 'unco': 0.0, 'rare': 0.0, 'epic': 0.0, 'lege': 0.1}
+  at 10 h, sun: a legendary one is worth up to 108282 raw, costs 436166 (0.25 of it)
+  at 10 h, coal: a legendary one is worth up to 254055 raw, costs 436166 (0.58 of it)
+  at 10 h legendary first best at 0.7402 raw a MJ (coal .25, sun 0.0098)
+  at 50 h, sun: a legendary one is worth up to 108282 raw, costs 436166 (0.25 of it)
+  at 50 h, coal: a legendary one is worth up to 610055 raw, costs 436166 (1.40 of it)
+  at 50 h legendary first best at 0.1552 raw a MJ (coal .25, sun 0.0020)
+== unlock: assembling-machine-3 making chemical-science-pack; price {'normal': 67, 'uncommon': 201, 'rare': 611, 'epic': 1791, 'legendary': 4543}
+  sun             best from hour [(0.1, 'normal'), (0.3, 'rare'), (0.4, 'legendary')] | pays after {'normal>uncommon': 0.3, 'uncommon>rare': 0.3, 'rare>epic': 0.6, 'epic>legendary': 0.2, 'rare>legendary': 0.4} | extra % at 10 h {'norm': 10.8, 'unco': 6.5, 'rare': 3.9, 'epic': 2.2, 'lege': 0.0} 50 h {'norm': 2.4, 'unco': 1.4, 'rare': 0.9, 'epic': 0.5, 'lege': 0.0}
+  coal            best from hour [(0.1, 'normal'), (0.2, 'uncommon'), (0.3, 'rare'), (0.4, 'legendary')] | pays after {'normal>uncommon': 0.2, 'uncommon>rare': 0.3, 'rare>epic': 0.6, 'epic>legendary': 0.3, 'rare>legendary': 0.4} | extra % at 10 h {'norm': 16.4, 'unco': 10.0, 'rare': 6.0, 'epic': 3.3, 'lege': 0.0} 50 h {'norm': 8.8, 'unco': 5.4, 'rare': 3.3, 'epic': 1.8, 'lege': 0.0}
+  sun, floor 100  best from hour [(0.1, 'legendary')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': 0.2, 'epic>legendary': 0.1, 'rare>legendary': 0.1} | extra % at 10 h {'norm': 11.2, 'unco': 6.8, 'rare': 4.0, 'epic': 2.2, 'lege': 0.0} 50 h {'norm': 2.5, 'unco': 1.5, 'rare': 0.9, 'epic': 0.5, 'lege': 0.0}
+  sun, all x0.2   best from hour [(0.1, 'legendary')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': 0.1, 'epic>legendary': 0.1, 'rare>legendary': 0.1} | extra % at 10 h {'norm': 2.5, 'unco': 1.5, 'rare': 0.9, 'epic': 0.5, 'lege': 0.0} 50 h {'norm': 0.5, 'unco': 0.3, 'rare': 0.2, 'epic': 0.1, 'lege': 0.0}
+  at 10 h, sun: a legendary one is worth up to 29281 raw, costs 4543 (6.45 of it)
+  at 10 h, coal: a legendary one is worth up to 43970 raw, costs 4543 (9.68 of it)
+  at 10 h legendary first best at 0.0001 raw a MJ (coal .25, sun 0.0098)
+  at 50 h, sun: a legendary one is worth up to 29281 raw, costs 4543 (6.45 of it)
+  at 50 h, coal: a legendary one is worth up to 105123 raw, costs 4543 (23.14 of it)
+  at 50 h legendary first best at 0.0001 raw a MJ (coal .25, sun 0.0020)
+== unlock: foundry making casting-low-density-structure; price {'normal': 136, 'uncommon': 541, 'rare': 2135, 'epic': 8995, 'legendary': 35347}
+  sun             best from hour [(0.1, 'normal'), (0.4, 'rare'), (1.1, 'legendary')] | pays after {'normal>uncommon': 0.5, 'uncommon>rare': 0.4, 'rare>epic': 1.2, 'epic>legendary': 1.1, 'rare>legendary': 1.1} | extra % at 10 h {'norm': 4.3, 'unco': 2.2, 'rare': 1.0, 'epic': 0.4, 'lege': 0.0} 50 h {'norm': 0.9, 'unco': 0.5, 'rare': 0.2, 'epic': 0.1, 'lege': 0.0}
+  coal            best from hour [(0.1, 'normal'), (0.6, 'rare'), (0.6, 'epic'), (0.7, 'legendary')] | pays after {'normal>uncommon': 1.0, 'uncommon>rare': 0.3, 'rare>epic': 0.6, 'epic>legendary': 0.7, 'rare>legendary': 0.7} | extra % at 10 h {'norm': 18.3, 'unco': 10.9, 'rare': 6.3, 'epic': 3.4, 'lege': 0.0} 50 h {'norm': 14.1, 'unco': 9.9, 'rare': 5.9, 'epic': 3.3, 'lege': 0.0}
+  sun, floor 100  best from hour [(0.1, 'rare'), (0.4, 'epic'), (0.9, 'legendary')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': 0.4, 'epic>legendary': 0.9, 'rare>legendary': 0.7} | extra % at 10 h {'norm': 4.6, 'unco': 2.4, 'rare': 1.1, 'epic': 0.4, 'lege': 0.0} 50 h {'norm': 1.0, 'unco': 0.5, 'rare': 0.2, 'epic': 0.1, 'lege': 0.0}
+  sun, all x0.2   best from hour [(0.1, 'uncommon'), (0.2, 'legendary')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.2, 'rare>epic': 0.2, 'epic>legendary': 0.1, 'rare>legendary': 0.1} | extra % at 10 h {'norm': 1.4, 'unco': 0.8, 'rare': 0.4, 'epic': 0.2, 'lege': 0.0} 50 h {'norm': 0.3, 'unco': 0.2, 'rare': 0.1, 'epic': 0.0, 'lege': 0.0}
+  at 10 h, sun: a legendary one is worth up to 46715 raw, costs 35347 (1.32 of it)
+  at 10 h, coal: a legendary one is worth up to 146393 raw, costs 35347 (4.14 of it)
+  at 10 h legendary first best at 0.0001 raw a MJ (coal .25, sun 0.0098)
+  at 50 h, sun: a legendary one is worth up to 46715 raw, costs 35347 (1.32 of it)
+  at 50 h, coal: a legendary one is worth up to 594550 raw, costs 35347 (16.82 of it)
+  at 50 h legendary first best at 0.0001 raw a MJ (coal .25, sun 0.0020)
+== late: electromagnetic-plant making electronic-circuit; price {'normal': 690, 'uncommon': 1632, 'rare': 4389, 'epic': 11666, 'legendary': 27897}
+  sun             best from hour [(0.1, 'normal'), (0.1, 'uncommon')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': None, 'rare>epic': None, 'epic>legendary': None, 'rare>legendary': None} | extra % at 10 h {'norm': 0.1, 'unco': 0.0, 'rare': 0.2, 'epic': 1.3, 'lege': 2.6} 50 h {'norm': 0.0, 'unco': 0.0, 'rare': 0.0, 'epic': 0.3, 'lege': 0.5}
+  coal            best from hour [(0.1, 'uncommon'), (0.7, 'rare'), (2.0, 'epic'), (2.6, 'legendary'), (32.2, 'rare'), (64.5, 'epic'), (75.2, 'legendary')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.7, 'rare>epic': 64.5, 'epic>legendary': 75.2, 'rare>legendary': 69.6} | extra % at 10 h {'norm': 10.0, 'unco': 6.2, 'rare': 5.8, 'epic': 3.5, 'lege': 0.0} 50 h {'norm': 3.2, 'unco': 1.0, 'rare': 0.0, 'epic': 0.2, 'lege': 0.7}
+  sun, floor 100  best from hour [(0.1, 'uncommon')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': None, 'rare>epic': None, 'epic>legendary': None, 'rare>legendary': None} | extra % at 10 h {'norm': 0.1, 'unco': 0.0, 'rare': 0.1, 'epic': 1.3, 'lege': 3.0} 50 h {'norm': 0.0, 'unco': 0.0, 'rare': 0.0, 'epic': 0.3, 'lege': 0.6}
+  sun, all x0.2   best from hour [(0.1, 'normal'), (0.1, 'rare')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': None, 'epic>legendary': None, 'rare>legendary': None} | extra % at 10 h {'norm': 0.3, 'unco': 0.1, 'rare': 0.0, 'epic': 0.1, 'lege': 0.3} 50 h {'norm': 0.1, 'unco': 0.0, 'rare': 0.0, 'epic': 0.0, 'lege': 0.1}
+  at 10 h, sun: a legendary one is worth up to 4864 raw, costs 27897 (0.17 of it)
+  at 10 h, coal: a legendary one is worth up to 74882 raw, costs 27897 (2.68 of it)
+  at 10 h legendary first best at 0.0652 raw a MJ (coal .25, sun 0.0058)
+  at 50 h, sun: a legendary one is worth up to 4864 raw, costs 27897 (0.17 of it)
+  at 50 h, coal: a legendary one is worth up to 23175 raw, costs 27897 (0.83 of it)
+  at 50 h legendary first best at 0.0129 raw a MJ (coal .25, sun 0.0012)
+== late: electromagnetic-plant making processing-unit; price {'normal': 690, 'uncommon': 1632, 'rare': 4389, 'epic': 11666, 'legendary': 27897}
+  sun             best from hour [(0.1, 'uncommon'), (0.1, 'rare')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': None, 'epic>legendary': None, 'rare>legendary': None} | extra % at 10 h {'norm': 0.4, 'unco': 0.1, 'rare': 0.0, 'epic': 0.2, 'lege': 0.5} 50 h {'norm': 0.1, 'unco': 0.0, 'rare': 0.0, 'epic': 0.0, 'lege': 0.1}
+  coal            best from hour [(0.1, 'uncommon'), (0.2, 'rare'), (0.9, 'epic'), (1.1, 'legendary')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.2, 'rare>epic': 0.9, 'epic>legendary': 1.1, 'rare>legendary': 1.0} | extra % at 10 h {'norm': 11.2, 'unco': 8.6, 'rare': 5.0, 'epic': 2.8, 'lege': 0.0} 50 h {'norm': 5.6, 'unco': 4.2, 'rare': 3.7, 'epic': 3.0, 'lege': 0.0}
+  sun, floor 100  best from hour [(0.1, 'rare')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': None, 'epic>legendary': None, 'rare>legendary': None} | extra % at 10 h {'norm': 0.6, 'unco': 0.2, 'rare': 0.0, 'epic': 0.1, 'lege': 0.4} 50 h {'norm': 0.1, 'unco': 0.0, 'rare': 0.0, 'epic': 0.0, 'lege': 0.1}
+  sun, all x0.2   best from hour [(0.1, 'legendary')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': 0.1, 'epic>legendary': 0.1, 'rare>legendary': 0.1} | extra % at 10 h {'norm': 0.3, 'unco': 0.1, 'rare': 0.0, 'epic': 0.0, 'lege': 0.0} 50 h {'norm': 0.1, 'unco': 0.0, 'rare': 0.0, 'epic': 0.0, 'lege': 0.0}
+  at 10 h, sun: a legendary one is worth up to 16447 raw, costs 27897 (0.59 of it)
+  at 10 h, coal: a legendary one is worth up to 120847 raw, costs 27897 (4.33 of it)
+  at 10 h legendary first best at 0.0274 raw a MJ (coal .25, sun 0.0058)
+  at 50 h, sun: a legendary one is worth up to 16447 raw, costs 27897 (0.59 of it)
+  at 50 h, coal: a legendary one is worth up to 526460 raw, costs 27897 (18.87 of it)
+  at 50 h legendary first best at 0.0054 raw a MJ (coal .25, sun 0.0012)
+== late: electromagnetic-plant making supercapacitor; price {'normal': 690, 'uncommon': 1632, 'rare': 4389, 'epic': 11666, 'legendary': 27897}
+  sun             best from hour [(0.1, 'rare')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': None, 'epic>legendary': None, 'rare>legendary': None} | extra % at 10 h {'norm': 0.2, 'unco': 0.0, 'rare': 0.0, 'epic': 0.1, 'lege': 0.2} 50 h {'norm': 0.0, 'unco': 0.0, 'rare': 0.0, 'epic': 0.0, 'lege': 0.0}
+  coal            best from hour [(0.1, 'rare'), (0.9, 'epic'), (1.1, 'legendary')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': 0.9, 'epic>legendary': 1.1, 'rare>legendary': 1.0} | extra % at 10 h {'norm': 5.9, 'unco': 3.5, 'rare': 2.1, 'epic': 1.1, 'lege': 0.0} 50 h {'norm': 5.9, 'unco': 3.6, 'rare': 2.2, 'epic': 1.2, 'lege': 0.0}
+  sun, floor 100  best from hour [(0.1, 'rare')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': None, 'epic>legendary': None, 'rare>legendary': None} | extra % at 10 h {'norm': 0.2, 'unco': 0.1, 'rare': 0.0, 'epic': 0.0, 'lege': 0.1} 50 h {'norm': 0.0, 'unco': 0.0, 'rare': 0.0, 'epic': 0.0, 'lege': 0.0}
+  sun, all x0.2   best from hour [(0.1, 'legendary')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': 0.1, 'epic>legendary': 0.1, 'rare>legendary': 0.1} | extra % at 10 h {'norm': 0.1, 'unco': 0.0, 'rare': 0.0, 'epic': 0.0, 'lege': 0.0} 50 h {'norm': 0.0, 'unco': 0.0, 'rare': 0.0, 'epic': 0.0, 'lege': 0.0}
+  at 10 h, sun: a legendary one is worth up to 16447 raw, costs 27897 (0.59 of it)
+  at 10 h, coal: a legendary one is worth up to 120847 raw, costs 27897 (4.33 of it)
+  at 10 h legendary first best at 0.0274 raw a MJ (coal .25, sun 0.0058)
+  at 50 h, sun: a legendary one is worth up to 16447 raw, costs 27897 (0.59 of it)
+  at 50 h, coal: a legendary one is worth up to 526460 raw, costs 27897 (18.87 of it)
+  at 50 h legendary first best at 0.0054 raw a MJ (coal .25, sun 0.0012)
+== late: assembling-machine-3 making chemical-science-pack; price {'normal': 40, 'uncommon': 70, 'rare': 119, 'epic': 214, 'legendary': 351}
+  sun             best from hour [(0.1, 'legendary')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': 0.1, 'epic>legendary': 0.1, 'rare>legendary': 0.1} | extra % at 10 h {'norm': 2.5, 'unco': 1.5, 'rare': 0.9, 'epic': 0.5, 'lege': 0.0} 50 h {'norm': 0.5, 'unco': 0.3, 'rare': 0.2, 'epic': 0.1, 'lege': 0.0}
+  coal            best from hour [(0.1, 'legendary')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': 0.1, 'epic>legendary': 0.1, 'rare>legendary': 0.1} | extra % at 10 h {'norm': 14.1, 'unco': 8.7, 'rare': 5.3, 'epic': 3.0, 'lege': 0.0} 50 h {'norm': 12.6, 'unco': 7.8, 'rare': 4.7, 'epic': 2.7, 'lege': 0.0}
+  sun, floor 100  best from hour [(0.1, 'legendary')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': 0.1, 'epic>legendary': 0.1, 'rare>legendary': 0.1} | extra % at 10 h {'norm': 3.3, 'unco': 2.0, 'rare': 1.2, 'epic': 0.7, 'lege': 0.0} 50 h {'norm': 0.7, 'unco': 0.4, 'rare': 0.3, 'epic': 0.1, 'lege': 0.0}
+  sun, all x0.2   best from hour [(0.1, 'legendary')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': 0.1, 'epic>legendary': 0.1, 'rare>legendary': 0.1} | extra % at 10 h {'norm': 0.8, 'unco': 0.5, 'rare': 0.3, 'epic': 0.2, 'lege': 0.0} 50 h {'norm': 0.2, 'unco': 0.1, 'rare': 0.1, 'epic': 0.0, 'lege': 0.0}
+  at 10 h, sun: a legendary one is worth up to 3331 raw, costs 351 (9.48 of it)
+  at 10 h, coal: a legendary one is worth up to 17917 raw, costs 351 (51.00 of it)
+  at 10 h legendary first best at 0.0001 raw a MJ (coal .25, sun 0.0058)
+  at 50 h, sun: a legendary one is worth up to 3331 raw, costs 351 (9.48 of it)
+  at 50 h, coal: a legendary one is worth up to 17917 raw, costs 351 (51.00 of it)
+  at 50 h legendary first best at 0.0001 raw a MJ (coal .25, sun 0.0012)
+== late: foundry making casting-low-density-structure; price {'normal': 75, 'uncommon': 174, 'rare': 435, 'epic': 1206, 'legendary': 3042}
+  sun             best from hour [(0.1, 'uncommon'), (0.1, 'legendary')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.2, 'rare>epic': 0.1, 'epic>legendary': 0.1, 'rare>legendary': 0.1} | extra % at 10 h {'norm': 1.5, 'unco': 0.8, 'rare': 0.5, 'epic': 0.3, 'lege': 0.0} 50 h {'norm': 0.3, 'unco': 0.2, 'rare': 0.1, 'epic': 0.1, 'lege': 0.0}
+  coal            best from hour [(0.1, 'legendary')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': 0.1, 'epic>legendary': 0.1, 'rare>legendary': 0.1} | extra % at 10 h {'norm': 8.6, 'unco': 4.7, 'rare': 2.4, 'epic': 1.3, 'lege': 0.0} 50 h {'norm': 5.9, 'unco': 3.5, 'rare': 2.1, 'epic': 1.1, 'lege': 0.0}
+  sun, floor 100  best from hour [(0.1, 'legendary')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': 0.1, 'epic>legendary': 0.1, 'rare>legendary': 0.1} | extra % at 10 h {'norm': 2.0, 'unco': 1.2, 'rare': 0.7, 'epic': 0.4, 'lege': 0.0} 50 h {'norm': 0.4, 'unco': 0.2, 'rare': 0.1, 'epic': 0.1, 'lege': 0.0}
+  sun, all x0.2   best from hour [(0.1, 'legendary')] | pays after {'normal>uncommon': 0.1, 'uncommon>rare': 0.1, 'rare>epic': 0.1, 'epic>legendary': 0.1, 'rare>legendary': 0.1} | extra % at 10 h {'norm': 0.9, 'unco': 0.5, 'rare': 0.3, 'epic': 0.2, 'lege': 0.0} 50 h {'norm': 0.2, 'unco': 0.1, 'rare': 0.1, 'epic': 0.0, 'lege': 0.0}
+  at 10 h, sun: a legendary one is worth up to 7078 raw, costs 3042 (2.33 of it)
+  at 10 h, coal: a legendary one is worth up to 30248 raw, costs 3042 (9.94 of it)
+  at 10 h legendary first best at 0.0001 raw a MJ (coal .25, sun 0.0058)
+  at 50 h, sun: a legendary one is worth up to 7078 raw, costs 3042 (2.33 of it)
+  at 50 h, coal: a legendary one is worth up to 11883 raw, costs 3042 (3.91 of it)
+  at 50 h legendary first best at 0.0001 raw a MJ (coal .25, sun 0.0012)

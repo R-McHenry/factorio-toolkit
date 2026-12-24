@@ -11,7 +11,17 @@ module MachineFeed<entity> box (-6,-38) (28,13) {
   port steel: in steel-plate @cells (28,-2)
   port ironLeft: in iron-plate @(-4,13,s)
   port ironRight: in iron-plate @(-3,13,s)
-  port machines: out assembling-machine-1, assembling-machine-2 @cells (0,11)
+  port first: out assembling-machine-1 @cells (0,11)
+  port second: out assembling-machine-2 @cells (0,11)
+  # Three basic machines per minute. Export half and upgrade the rest.
+  net iron: ironLeft rate=0.7125/s, ironRight rate=0.7125/s -> gears.feed duty=0.375, boards.feed duty=0.225, basic.feed duty=0.05
+  net wirePlate: copper rate=0.3375/s -> cable.feed duty=0.3375
+  net copperWire: cable.take duty=0.3375 -> boards.feed duty=0.225
+  net upgradeSteel: steel rate=0.05/s -> upgrade.feed duty=0.025
+  net wheels: gears.take duty=0.375 -> basic.feed duty=0.05, upgrade.feed duty=0.025
+  net circuits: boards.take duty=0.225 -> basic.feed duty=0.05, upgrade.feed duty=0.025
+  net machines: basic.take duty=0.05 -> upgrade.feed duty=0.025, first rate=0.025/s
+  net finished: upgrade.take duty=0.025 -> second rate=0.025/s
 }
 
 site = MachineFeed<entity=assembling-machine-1> @(-72,46)

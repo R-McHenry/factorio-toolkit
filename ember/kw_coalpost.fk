@@ -1,0 +1,2 @@
+# The two poles extend the drill row's copper connection west of the minefield.
+coal = Literal<file="kw_coalpost.ent"> @(0,0)

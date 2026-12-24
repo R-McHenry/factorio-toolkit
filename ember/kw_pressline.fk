@@ -1,0 +1,48 @@
+# The starter ore trunk and two rows of furnaces share a construction stop.
+# The header stands at 90 minutes. Only the new lower row is ordered.
+module Upper box (3,63) (7,63) {
+  header = Literal<file="kw_sortore.ent"> @(0,0)
+  port oreTop, coalTop: in iron-ore | coal @(3,63,w)
+  port oreEast, coalEast: out iron-ore | coal @(7,63,e)
+  net upperOre: oreTop -> oreEast
+  net upperCoal: coalTop -> coalEast
+}
+module Mill box (0,63) (13,77) {
+  top = Upper @(0,0)
+  row = Literal<file="kw_beltmill.ent"> @(0,0)
+  port ore: in iron-ore @cells box (0,76) (0,77)
+  port fuel: in coal @cells (0,70)
+  port charge0: in iron-ore @cells (3,72)
+  port heat0: in coal @cells (3,72)
+  port metal0: out iron-plate @cells (3,72)
+  port output0: out iron-plate @cells (2,70)
+  net plates0: metal0 -> output0
+  port charge1: in iron-ore @cells (5,72)
+  port heat1: in coal @cells (5,72)
+  port metal1: out iron-plate @cells (5,72)
+  port output1: out iron-plate @cells (4,70)
+  net plates1: metal1 -> output1
+  port charge2: in iron-ore @cells (7,72)
+  port heat2: in coal @cells (7,72)
+  port metal2: out iron-plate @cells (7,72)
+  port output2: out iron-plate @cells (6,70)
+  net plates2: metal2 -> output2
+  port charge3: in iron-ore @cells (9,72)
+  port heat3: in coal @cells (9,72)
+  port metal3: out iron-plate @cells (9,72)
+  port output3: out iron-plate @cells (8,70)
+  net plates3: metal3 -> output3
+  port charge4: in iron-ore @cells (11,72)
+  port heat4: in coal @cells (11,72)
+  port metal4: out iron-plate @cells (11,72)
+  port output4: out iron-plate @cells (10,70)
+  net plates4: metal4 -> output4
+  port charge5: in iron-ore @cells (13,72)
+  port heat5: in coal @cells (13,72)
+  port metal5: out iron-plate @cells (13,72)
+  port output5: out iron-plate @cells (12,70)
+  net plates5: metal5 -> output5
+  net lowerOre: ore rate=1.5/s -> charge0 rate=0.25/s, charge1 rate=0.25/s, charge2 rate=0.25/s, charge3 rate=0.25/s, charge4 rate=0.25/s, charge5 rate=0.25/s
+  net lowerCoal: fuel -> heat0, heat1, heat2, heat3, heat4, heat5
+}
+press = Mill @(0,0)

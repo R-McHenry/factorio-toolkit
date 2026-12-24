@@ -1,0 +1,116 @@
+electronic-circuit: tried 16148870, kept 445, could be chosen 70 (18 s)
+     1 h: electromagnetic-plant rare, 5 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 196/s, inputs x0.364, 18.64 MW, 44 tiles, 15229 raw | 0.1223 raw each
+    10 h: electromagnetic-plant legendary, 5 productivity-3 legendary; alone, ringed: 12 beacons legendary with speed-3 legendary | 391/s, inputs x0.364, 23.27 MW, 140 tiles, 59305 raw | 0.09592 raw each
+   100 h: electromagnetic-plant legendary, 1 speed-3 legendary + 4 productivity-3 legendary; one beacon, machines round it: 1 beacons legendary with efficiency-2 legendary | 41.2/s, inputs x0.400, 0.48 MW, 33 tiles, 35457 raw | 0.0898 raw each
+   10 h, no beacon: electromagnetic-plant rare, 1 speed-3 legendary + 2 productivity-3 legendary + 2 efficiency-3 legendary; no beacons | 0.1336 raw each
+   10 h, no quality: electromagnetic-plant normal, 2 speed-3 normal + 1 productivity-3 normal + 2 efficiency normal; row, beacons one side: 4 beacons normal with efficiency-2 normal | 0.1518 raw each
+processing-unit: tried 16148870, kept 404, could be chosen 53 (16 s)
+     1 h: electromagnetic-plant epic, 5 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 18.7/s, inputs x0.364, 29.97 MW, 44 tiles, 22507 raw | 3.471 raw each
+    10 h: electromagnetic-plant legendary, 5 productivity-3 legendary; alone, ringed: 12 beacons legendary with speed-3 legendary | 30.1/s, inputs x0.364, 35.27 MW, 140 tiles, 59305 raw | 3.085 raw each
+   100 h: electromagnetic-plant legendary, 5 productivity-3 legendary; alone, ringed: 12 beacons legendary with speed-3 legendary | 30.1/s, inputs x0.364, 35.27 MW, 140 tiles, 59305 raw | 3.035 raw each
+   10 h, no beacon: electromagnetic-plant rare, 1 speed-3 legendary + 2 productivity-3 legendary + 2 efficiency-3 legendary; no beacons | 4.322 raw each
+   10 h, no quality: electromagnetic-plant normal, 2 speed-3 normal + 2 productivity-3 normal + 1 efficiency-2 normal; row, beacons both sides: 8 beacons normal with efficiency-2 normal | 4.99 raw each
+low-density-structure: tried 6337545, kept 271, could be chosen 29 (5 s)
+     1 h: assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 7.53/s, inputs x0.500, 5.38 MW, 30 tiles, 8895 raw | 2.753 raw each
+    10 h: assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 7.53/s, inputs x0.500, 5.38 MW, 30 tiles, 8895 raw | 2.457 raw each
+   100 h: assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 7.53/s, inputs x0.500, 5.38 MW, 30 tiles, 8895 raw | 2.428 raw each
+   10 h, no beacon: assembling-machine-3 legendary, 1 speed-3 legendary + 3 productivity-3 legendary; no beacons | 3.418 raw each
+   10 h, no quality: assembling-machine-3 normal, 1 speed-3 normal + 1 productivity-3 normal + 2 efficiency-2 normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal | 4.46 raw each
+casting-low-density-structure: tried 6337545, kept 510, could be chosen 58 (6 s)
+     1 h: foundry legendary, 4 productivity-3 legendary; row, beacons both sides: 8.67 beacons legendary with speed-3 legendary | 31.4/s, inputs x0.400, 36.50 MW, 60 tiles, 12871 raw | 1.779 raw each
+    10 h: foundry legendary, 1 speed-3 legendary + 3 productivity-3 legendary; one beacon, machines round it: 1 beacons legendary with efficiency-2 legendary | 2.7/s, inputs x0.444, 0.59 MW, 46 tiles, 8948 raw | 1.673 raw each
+   100 h: foundry legendary, 1 speed-3 legendary + 3 productivity-3 legendary; one beacon, machines round it: 1 beacons legendary with efficiency-2 legendary | 2.7/s, inputs x0.444, 0.59 MW, 46 tiles, 8948 raw | 1.59 raw each
+   10 h, no beacon: foundry legendary, 1 speed-3 legendary + 1 productivity-3 legendary + 2 efficiency-3 legendary; no beacons | 2.102 raw each
+   10 h, no quality: foundry normal, 1 speed-3 normal + 1 productivity-3 normal + 2 efficiency-2 normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal | 2.453 raw each
+rocket-fuel: tried 12675090, kept 628, could be chosen 67 (9 s)
+     1 h: biochamber legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 15.1/s, inputs x0.400, 7.13 MW, 30 tiles, 8894 raw | 2.033 raw each
+    10 h: biochamber legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 15.1/s, inputs x0.400, 7.13 MW, 30 tiles, 8894 raw | 1.886 raw each
+   100 h: biochamber legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 15.1/s, inputs x0.400, 7.13 MW, 30 tiles, 8894 raw | 1.871 raw each
+   10 h, no beacon: biochamber legendary, 1 speed-3 legendary + 3 productivity-3 legendary; no beacons | 2.452 raw each
+   10 h, no quality: biochamber normal, 1 speed-3 normal + 1 productivity-3 normal + 2 efficiency-2 normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal | 2.905 raw each
+rocket-fuel-from-jelly: tried 6337545, kept 627, could be chosen 67 (6 s)
+     1 h: biochamber legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 22.6/s, inputs x0.400, 7.13 MW, 30 tiles, 8894 raw | 2.448 raw each
+    10 h: biochamber legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 22.6/s, inputs x0.400, 7.13 MW, 30 tiles, 8894 raw | 2.35 raw each
+   100 h: biochamber legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 22.6/s, inputs x0.400, 7.13 MW, 30 tiles, 8894 raw | 2.34 raw each
+   10 h, no beacon: biochamber legendary, 1 speed-3 legendary + 3 productivity-3 legendary; no beacons | 2.849 raw each
+   10 h, no quality: biochamber normal, 2 productivity-3 normal + 2 efficiency-3 normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal | 3.557 raw each
+ammonia-rocket-fuel: tried 26801595, kept 411, could be chosen 55 (23 s)
+     1 h: cryogenic-plant legendary, 8 productivity-3 legendary; row, beacons both sides: 8.67 beacons legendary with speed-3 legendary | 27.3/s, inputs x0.333, 26.75 MW, 60 tiles, 18602 raw | 1.814 raw each
+    10 h: cryogenic-plant legendary, 8 productivity-3 legendary; alone, ringed: 16 beacons legendary with speed-3 legendary | 37.2/s, inputs x0.333, 33.43 MW, 189 tiles, 46239 raw | 1.639 raw each
+   100 h: cryogenic-plant legendary, 1 speed-3 legendary + 7 productivity-3 legendary; row, beacons one side: 4.33 beacons legendary with efficiency legendary | 1.65/s, inputs x0.364, 0.42 MW, 52 tiles, 14839 raw | 1.594 raw each
+   10 h, no beacon: cryogenic-plant legendary, 3 speed-3 legendary + 5 productivity-3 legendary; no beacons | 2.515 raw each
+   10 h, no quality: cryogenic-plant normal, 2 speed-3 normal + 3 productivity-3 normal + 3 efficiency-3 normal; row, beacons one side: 4.33 beacons normal with efficiency-3 normal | 3.783 raw each
+automation-science-pack: tried 6337545, kept 271, could be chosen 29 (4 s)
+     1 h: assembling-machine-3 legendary, 4 productivity-2 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 18.3/s, inputs x0.625, 5.08 MW, 30 tiles, 3275 raw | 0.2414 raw each
+    10 h: assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 22.6/s, inputs x0.500, 5.38 MW, 30 tiles, 8895 raw | 0.1682 raw each
+   100 h: assembling-machine-3 legendary, 1 speed-3 legendary + 3 productivity-3 legendary; one beacon, machines round it: 1 beacons legendary with efficiency-2 legendary | 1.97/s, inputs x0.571, 0.09 MW, 22 tiles, 6227 raw | 0.1324 raw each
+   10 h, no beacon: assembling-machine-3 legendary, 1 speed-2 legendary + 1 productivity-2 legendary + 2 efficiency-2 legendary; no beacons | 0.2199 raw each
+   10 h, no quality: assembling-machine-3 normal, 2 speed-2 normal + 2 efficiency normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal | 0.2886 raw each
+logistic-science-pack: tried 6337545, kept 271, could be chosen 29 (4 s)
+     1 h: assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 18.8/s, inputs x0.500, 5.38 MW, 30 tiles, 8895 raw | 0.4594 raw each
+    10 h: assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 18.8/s, inputs x0.500, 5.38 MW, 30 tiles, 8895 raw | 0.3413 raw each
+   100 h: assembling-machine-3 legendary, 1 speed-3 legendary + 3 productivity-3 legendary; one beacon, machines round it: 1 beacons legendary with efficiency-2 legendary | 1.64/s, inputs x0.571, 0.09 MW, 22 tiles, 6227 raw | 0.3183 raw each
+   10 h, no beacon: assembling-machine-3 legendary, 2 productivity-2 legendary + 2 efficiency-2 legendary; no beacons | 0.5044 raw each
+   10 h, no quality: assembling-machine-3 normal, 1 speed-3 normal + 1 productivity-2 normal + 2 efficiency normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal | 0.6161 raw each
+military-science-pack: tried 6337545, kept 271, could be chosen 29 (3 s)
+     1 h: assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 11.3/s, inputs x0.500, 5.38 MW, 30 tiles, 8895 raw | 6.065 raw each
+    10 h: assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 11.3/s, inputs x0.500, 5.38 MW, 30 tiles, 8895 raw | 5.868 raw each
+   100 h: assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 11.3/s, inputs x0.500, 5.38 MW, 30 tiles, 8895 raw | 5.848 raw each
+   10 h, no beacon: assembling-machine-3 legendary, 1 speed-3 legendary + 3 productivity-3 legendary; no beacons | 7.113 raw each
+   10 h, no quality: assembling-machine-3 normal, 4 productivity-3 normal; row, beacons both sides: 8 beacons normal with speed-3 normal | 9.541 raw each
+chemical-science-pack: tried 6337545, kept 271, could be chosen 29 (5 s)
+     1 h: assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 4.71/s, inputs x0.500, 5.38 MW, 30 tiles, 8895 raw | 4.027 raw each
+    10 h: assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 4.71/s, inputs x0.500, 5.38 MW, 30 tiles, 8895 raw | 3.554 raw each
+   100 h: assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 4.71/s, inputs x0.500, 5.38 MW, 30 tiles, 8895 raw | 3.507 raw each
+   10 h, no beacon: assembling-machine-3 legendary, 1 speed-3 legendary + 3 productivity-3 legendary; no beacons | 5.038 raw each
+   10 h, no quality: assembling-machine-3 normal, 1 speed-3 normal + 1 productivity-3 normal + 2 efficiency-2 normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal | 6.45 raw each
+production-science-pack: tried 6337545, kept 271, could be chosen 29 (5 s)
+     1 h: assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 5.38/s, inputs x0.500, 5.38 MW, 30 tiles, 8895 raw | 12.61 raw each
+    10 h: assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 5.38/s, inputs x0.500, 5.38 MW, 30 tiles, 8895 raw | 12.2 raw each
+   100 h: assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 5.38/s, inputs x0.500, 5.38 MW, 30 tiles, 8895 raw | 12.16 raw each
+   10 h, no beacon: assembling-machine-3 legendary, 1 speed-3 legendary + 3 productivity-3 legendary; no beacons | 14.8 raw each
+   10 h, no quality: assembling-machine-3 normal, 4 productivity-3 normal; row, beacons both sides: 8 beacons normal with speed-3 normal | 19.86 raw each
+utility-science-pack: tried 6337545, kept 271, could be chosen 29 (5 s)
+     1 h: assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 5.38/s, inputs x0.500, 5.38 MW, 30 tiles, 8895 raw | 14.13 raw each
+    10 h: assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 5.38/s, inputs x0.500, 5.38 MW, 30 tiles, 8895 raw | 13.72 raw each
+   100 h: assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 5.38/s, inputs x0.500, 5.38 MW, 30 tiles, 8895 raw | 13.67 raw each
+   10 h, no beacon: assembling-machine-3 legendary, 1 speed-3 legendary + 3 productivity-3 legendary; no beacons | 16.53 raw each
+   10 h, no quality: assembling-machine-3 normal, 4 productivity-3 normal; row, beacons both sides: 8 beacons normal with speed-3 normal | 22.03 raw each
+space-science-pack: tried 6337545, kept 271, could be chosen 29 (5 s)
+   no price for ['carbon']
+     1 h: assembling-machine-3 legendary, 4 efficiency legendary; one beacon, machines round it: 1 beacons uncommon with speed-3 legendary | 1.09/s, inputs x1.000, 0.19 MW, 22 tiles, 658 raw | 0.4393 raw each
+    10 h: assembling-machine-3 legendary, 2 speed legendary + 2 productivity legendary; one beacon, machines round it: 1 beacons legendary with efficiency epic | 0.475/s, inputs x0.833, 0.09 MW, 22 tiles, 534 raw | 0.2718 raw each
+   100 h: assembling-machine-3 legendary, 2 speed-3 legendary + 2 productivity-3 legendary; one beacon, machines round it: 1 beacons legendary with efficiency-2 epic | 1/s, inputs x0.667, 0.09 MW, 22 tiles, 5418 raw | 0.1914 raw each
+   10 h, no beacon: assembling-machine-3 legendary, 1 speed legendary + 3 efficiency rare; no beacons | 0.3396 raw each
+   10 h, no quality: assembling-machine-3 normal, 2 speed-2 normal + 2 efficiency normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal | 0.5086 raw each
+metallurgic-science-pack: tried 6337545, kept 511, could be chosen 58 (7 s)
+     1 h: foundry legendary, 4 productivity-3 legendary; row, beacons both sides: 8.67 beacons legendary with speed-3 legendary | 47/s, inputs x0.400, 36.50 MW, 60 tiles, 12871 raw | 5.785 raw each
+    10 h: foundry legendary, 4 productivity-3 legendary; row, beacons both sides: 8.67 beacons legendary with speed-3 legendary | 47/s, inputs x0.400, 36.50 MW, 60 tiles, 12871 raw | 5.717 raw each
+   100 h: foundry legendary, 4 productivity-3 legendary; one beacon, machines round it: 1 beacons legendary with efficiency-2 legendary | 1/s, inputs x0.400, 0.59 MW, 46 tiles, 9748 raw | 5.691 raw each
+   10 h, no beacon: foundry legendary, 1 speed-3 legendary + 3 productivity-3 legendary; no beacons | 6.827 raw each
+   10 h, no quality: foundry normal, 1 speed-3 normal + 3 productivity-3 normal; row, beacons both sides: 8.67 beacons normal with efficiency-3 normal | 8.169 raw each
+agricultural-science-pack: tried 6337545, kept 629, could be chosen 67 (7 s)
+     1 h: biochamber legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 56.5/s, inputs x0.400, 7.13 MW, 30 tiles, 8894 raw | 0.7898 raw each
+    10 h: biochamber legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 56.5/s, inputs x0.400, 7.13 MW, 30 tiles, 8894 raw | 0.7505 raw each
+   100 h: biochamber legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 56.5/s, inputs x0.400, 7.13 MW, 30 tiles, 8894 raw | 0.7465 raw each
+   10 h, no beacon: biochamber legendary, 1 speed-3 legendary + 3 productivity-3 legendary; no beacons | 0.929 raw each
+   10 h, no quality: biochamber normal, 2 productivity-3 normal + 2 efficiency-3 normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal | 1.144 raw each
+electromagnetic-science-pack: tried 9811325, kept 400, could be chosen 52 (10 s)
+     1 h: electromagnetic-plant epic, 5 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary | 18.7/s, inputs x0.364, 29.97 MW, 44 tiles, 22507 raw | 21.23 raw each
+    10 h: electromagnetic-plant legendary, 5 productivity-3 legendary; alone, ringed: 12 beacons legendary with speed-3 legendary | 30.1/s, inputs x0.364, 35.27 MW, 140 tiles, 59305 raw | 20.85 raw each
+   100 h: electromagnetic-plant legendary, 5 productivity-3 legendary; alone, ringed: 12 beacons legendary with speed-3 legendary | 30.1/s, inputs x0.364, 35.27 MW, 140 tiles, 59305 raw | 20.8 raw each
+   10 h, no beacon: electromagnetic-plant legendary, 1 speed-3 legendary + 4 productivity-3 legendary; no beacons | 24.22 raw each
+   10 h, no quality: electromagnetic-plant normal, 1 speed-3 normal + 4 productivity-3 normal; row, beacons both sides: 8 beacons normal with efficiency-3 normal | 31.32 raw each
+cryogenic-science-pack: tried 23649350, kept 289, could be chosen 28 (26 s)
+     1 h: cryogenic-plant legendary, 8 productivity-3 legendary; row, beacons both sides: 8.67 beacons legendary with speed-3 legendary | 13.7/s, inputs x0.333, 26.75 MW, 60 tiles, 18602 raw | 1.78 raw each
+    10 h: cryogenic-plant legendary, 2 speed-3 legendary + 6 productivity-3 legendary; row, beacons one side: 4.33 beacons legendary with efficiency legendary | 1.62/s, inputs x0.400, 0.42 MW, 52 tiles, 14039 raw | 1.399 raw each
+   100 h: cryogenic-plant legendary, 1 speed-3 legendary + 7 productivity-3 legendary; row, beacons one side: 4.33 beacons legendary with efficiency legendary | 0.825/s, inputs x0.364, 0.42 MW, 52 tiles, 14839 raw | 1.172 raw each
+   10 h, no beacon: cryogenic-plant legendary, 1 speed-3 legendary + 3 productivity-3 legendary + 4 efficiency-2 legendary; no beacons | 1.992 raw each
+   10 h, no quality: cryogenic-plant normal, 2 speed-3 normal + 1 productivity-3 normal + 5 efficiency normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal | 3.104 raw each
+promethium-science-pack: tried 23649350, kept 382, could be chosen 49 (20 s)
+   no price for ['biter-egg', 'quantum-processor', 'promethium-asteroid-chunk']
+     1 h: cryogenic-plant uncommon, 1 productivity legendary + 7 efficiency legendary; one beacon, machines round it: 1 beacons legendary with speed-3 legendary | 4.12/s, inputs x0.909, 0.36 MW, 46 tiles, 889 raw | 0.0818 raw each
+    10 h: cryogenic-plant legendary, 1 productivity-2 legendary + 7 efficiency legendary; one beacon, machines round it: 1 beacons legendary with speed-3 legendary | 8.22/s, inputs x0.870, 0.36 MW, 46 tiles, 2927 raw | 0.02083 raw each
+   100 h: cryogenic-plant legendary, 1 productivity-2 legendary + 7 efficiency-3 legendary; row, beacons one side: 4.33 beacons legendary with speed-3 legendary | 11.6/s, inputs x0.870, 0.33 MW, 52 tiles, 9425 raw | 0.009433 raw each
+   10 h, no beacon: cryogenic-plant legendary, 4 speed-3 legendary + 4 efficiency-2 legendary; no beacons | 0.04499 raw each
+   10 h, no quality: cryogenic-plant normal, 8 efficiency-2 normal; one beacon, machines round it: 1 beacons normal with speed-3 normal | 0.1211 raw each

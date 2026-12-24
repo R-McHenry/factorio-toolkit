@@ -63,6 +63,11 @@ PIPES = "pipe 3,3\npipe 3,2\npipe 3,1\npipe 3,0\npipe 4,1\n"
 BOTH = PIPES + FED
 
 
+def whole(j, net="lube"):
+    n = j.of(net)
+    return n.routed and n.connected and n.met and not n.leaks
+
+
 def compile(src, one):
     from fk.corpus.rounds import ROUNDS
     d = design(src, files={"crafter.ent": CRAFTER, "one.ent": one}, head=False)
@@ -71,7 +76,7 @@ def compile(src, one):
     for options in ROUNDS:
         r = route(d, st, t, options=options)
         j = judge(d, r.layout, t, routed=r, options=options)
-        if j.verdict.complete:
+        if whole(j):
             break
     return d, r, j
 
@@ -88,7 +93,7 @@ class FedByThePlayer(unittest.TestCase):
         _d, r, j = compile(CELL, FED)
         rec = {x.net: x for x in r.routes}["lube"]
         self.assertNotEqual(rec.state, FAILED, rec.reason)
-        self.assertTrue(j.verdict.complete, j.lines)
+        self.assertTrue(whole(j), j.lines)
         self.assertFalse(any(xy == (9, 2) for xy in pieces(r)))
 
 
@@ -100,7 +105,7 @@ class PlayersPipeOnTheConnection(unittest.TestCase):
         rec = {x.net: x for x in r.routes}["lube"]
         self.assertNotEqual(rec.state, FAILED, rec.reason)
         self.assertNotIn("every connection tile", rec.reason or "")
-        self.assertTrue(j.verdict.complete, j.lines)
+        self.assertTrue(whole(j), j.lines)
         # the route joins the player's pipe column at the port: x=3 below the module
         got = pieces(r)
         self.assertTrue(got)
@@ -110,12 +115,12 @@ class PlayersPipeOnTheConnection(unittest.TestCase):
         _d, r, j = compile(TOP, "pipe 4,1\npipe 3,1\n")
         rec = {x.net: x for x in r.routes}["lube"]
         self.assertNotEqual(rec.state, FAILED, rec.reason)
-        self.assertTrue(j.verdict.complete, j.lines)
+        self.assertTrue(whole(j), j.lines)
         self.assertNotIn((4, 1), pieces(r))
 
     def test_S3_N5_pipes_and_the_feeding_inserter_together(self):
         _d, r, j = compile(CELL, BOTH)
-        self.assertTrue(j.verdict.complete, j.lines)
+        self.assertTrue(whole(j), j.lines)
 
 
 if __name__ == "__main__":

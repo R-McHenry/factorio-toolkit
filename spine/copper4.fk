@@ -1,0 +1,25 @@
+# The southern copper field, three hundred and fifty rows below the silo: seven and a half million, for the far one in the east gives out at some hundred and twenty
+# hours and takes the structures, the blue circuits and the rockets with it. Four rows of drills, a belt to two of them, up through the gap in the cliffs and into two of the
+# standing lines to the smelters at a splitter each: it takes over drill by drill, and needs no column of its own.
+import OreCell from "field.fk"
+import Join from "joins.fk"
+import Port from "mall.fk"
+r1 = Stack<cell=OreCell, item=copper-ore, n=5> @(299, 632, rot 2)
+r2 = Stack<cell=OreCell, item=copper-ore, n=6> @(299, 639, rot 2)
+r3 = Stack<cell=OreCell, item=copper-ore, n=4> @(291, 646, rot 2)
+r4 = Stack<cell=OreCell, item=copper-ore, n=4> @(289, 653, rot 2)
+p1 = Port @(254, 326)
+p2 = Port @(250, 372)
+p3 = Port @(248, 418)
+p4 = Port @(241, 462)
+p5 = Port @(241, 508)
+p6 = Port @(246, 554)
+p7 = Port @(250, 600)
+p8 = Port @(252, 645)
+j1 = Join @(280, 34, rot 1)      # the first column's line, on row 35
+j2 = Join @(308, 28)             # the third column's, where it comes down x 309
+port on1: out copper-ore @(281, 34, w) rate=15/s
+port on2: out copper-ore @(308, 27, s) rate=15/s
+net a: r1[-1].o, r4[-1].o -> on1        # a rich row with a poor one
+net b: r2[-1].o, r3[-1].o -> on2
+guard = Literal<file="ents/copper4_guard.ent"> @(0, 0)      # two rows of mines round the field, and four turrets to a port

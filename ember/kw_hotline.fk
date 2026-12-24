@@ -1,0 +1,10 @@
+# Span one occupied three-tile strip at the full output of four steel furnaces.
+module Crossing box (0,0) (4,0) {
+  port supply: in iron-plate @(0,0,w) rate=2.5/s
+  port onward: out iron-plate @(4,0,e) rate=2.5/s
+  net plates: supply -> onward
+}
+mill = Crossing @(-54,41,rot 3)
+works = Crossing @(-54,33,rot 3)
+boards = Crossing @(-54,10,rot 3)
+steam = Crossing @(-49,-26)

@@ -1,0 +1,20 @@
+import Assembler from "machines.fk"
+
+# Robots deliver plates at the assemblers. One 45/min magazine machine
+# feeds three 7.5/min piercing-rounds machines by direct insertion.
+module MagazineShop box (-7,-2) (7,5) {
+  base = Assembler<entity=assembling-machine-2,recipe=firearm-magazine> @(0,0)
+  left = Assembler<entity=assembling-machine-2,recipe=piercing-rounds-magazine> @(-4,0)
+  right = Assembler<entity=assembling-machine-2,recipe=piercing-rounds-magazine> @(4,0)
+  rear = Assembler<entity=assembling-machine-2,recipe=piercing-rounds-magazine> @(0,4)
+  racks = Literal<file="kw_magazines.ent"> @(0,0)
+  port westBin: out piercing-rounds-magazine @cells (-7,0)
+  port eastBin: out piercing-rounds-magazine @cells (7,0)
+  port rearBin: out piercing-rounds-magazine @cells (3,4)
+  net blanks: base.take -> left.feed, right.feed, rear.feed
+  net westStock: left.take -> westBin rate=0.125/s
+  net eastStock: right.take -> eastBin rate=0.125/s
+  net rearStock: rear.take -> rearBin rate=0.125/s
+}
+first = MagazineShop @(360,132)
+second = MagazineShop @(360,142)

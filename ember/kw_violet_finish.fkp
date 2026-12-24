@@ -1,0 +1,94 @@
+fkp 3 kw_violet_finish
+inst parts literal origin 0,0 rot 0
+net high
+net iron
+net low
+net modules
+w 0 copper parts/38 parts/43
+w 0 copper parts/38 parts/44
+e parts/1 fast-inserter 235,112 W
+e parts/2 transport-belt 236,112 E
+e parts/3 transport-belt 237,112 E
+e parts/4 transport-belt 238,112 E
+e parts/5 transport-belt 239,112 E
+e parts/6 transport-belt 240,112 E
+e parts/7 transport-belt 241,112 E
+e parts/8 transport-belt 242,112 E
+e parts/9 transport-belt 243,112 E
+e parts/10 transport-belt 244,112 E
+e parts/11 transport-belt 245,112 E
+e parts/12 transport-belt 246,112 E
+e parts/13 transport-belt 247,112 E
+e parts/14 small-electric-pole 236,113
+e parts/15 transport-belt 249,76 S
+e parts/16 transport-belt 249,77 S
+e parts/17 transport-belt 249,78 S
+e parts/18 transport-belt 249,79 S
+e parts/19 transport-belt 249,80 S
+e parts/20 transport-belt 249,81 S
+e parts/21 transport-belt 249,82 S
+e parts/22 transport-belt 249,83 S
+e parts/23 transport-belt 249,84 S
+e parts/24 transport-belt 250,76 S
+e parts/25 transport-belt 250,77 S
+e parts/26 transport-belt 250,78 S
+e parts/27 transport-belt 250,79 S
+e parts/28 transport-belt 250,80 S
+e parts/29 transport-belt 250,81 S
+e parts/30 transport-belt 250,82 S
+e parts/31 transport-belt 250,83 S
+e parts/32 transport-belt 250,84 S
+e parts/33 transport-belt 250,85 S
+e parts/34 assembling-machine-2 253,79 recipe=productivity-module
+e parts/35 fast-inserter 251,79 W
+e parts/36 long-handed-inserter 251,78 W
+e parts/37 inserter 255,79 W
+e parts/38 small-electric-pole 255,80
+e parts/39 assembling-machine-2 253,84 recipe=productivity-module
+e parts/40 fast-inserter 251,84 W
+e parts/41 long-handed-inserter 251,83 W
+e parts/42 inserter 255,84 W
+e parts/43 small-electric-pole 255,85
+e parts/44 small-electric-pole 251,80
+e parts/45 transport-belt 256,79 S
+e parts/46 transport-belt 256,80 S
+e parts/47 transport-belt 256,81 S
+e parts/48 transport-belt 256,82 S
+e parts/49 transport-belt 256,83 S
+e parts/50 transport-belt 256,84 S
+e parts/51 transport-belt 256,85 S
+e parts/52 transport-belt 256,86 S
+e parts/53 transport-belt 256,87 S
+e parts/54 transport-belt 256,88 S
+e parts/55 transport-belt 256,89 S
+e parts/56 transport-belt 256,90 S
+e parts/57 transport-belt 256,91 S
+e parts/58 transport-belt 256,92 S
+e parts/59 transport-belt 256,93 S
+e parts/60 transport-belt 256,94 S
+e parts/61 transport-belt 256,95 S
+e parts/62 transport-belt 256,96 S
+e parts/63 transport-belt 256,97 S
+e parts/64 transport-belt 256,98 S
+e parts/65 transport-belt 256,99 S
+e parts/66 transport-belt 256,100 S
+e parts/67 transport-belt 256,101 S
+e parts/68 transport-belt 256,102 S
+e parts/69 transport-belt 256,103 S
+e parts/70 transport-belt 256,104 W
+e parts/71 transport-belt 255,104 S
+e parts/72 underground-belt 250,86 S ug=in
+e parts/73 underground-belt 250,91 S ug=out
+e parts/74 transport-belt 250,92 S
+e parts/75 transport-belt 250,93 S
+e parts/76 transport-belt 250,94 S
+e parts/77 transport-belt 250,95 S
+e parts/78 transport-belt 250,96 S
+e parts/79 transport-belt 250,97 S
+e parts/80 transport-belt 250,98 S
+e parts/81 transport-belt 250,99 S
+e parts/82 transport-belt 250,100 S
+e parts/83 transport-belt 250,101 S
+e parts/84 transport-belt 250,102 S
+e parts/85 transport-belt 250,103 S
+e parts/86 transport-belt 250,104 S

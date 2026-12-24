@@ -8,10 +8,6 @@ inserter 21,0 N
 transport-belt 21,1 S
 transport-belt 21,2 S
 transport-belt 21,3 W
-transport-belt 20,3 W
-transport-belt 19,3 W
-underground-belt 18,3 W ug=in
-underground-belt 16,3 W ug=out
 transport-belt 15,3 W
 transport-belt 14,3 W
 transport-belt 13,3 W

@@ -1,6 +1,7 @@
 fkp 3 kw_siegefeed
 inst bridge module origin 28,45 rot 0 box -1,-1,8,0
 inst bridge/parts literal origin 28,45 rot 0
+net bridge/iron
 e bridge/parts/1 splitter 28,45
 e bridge/parts/2 transport-belt 27,44
 e bridge/parts/3 long-handed-inserter 29,44 W

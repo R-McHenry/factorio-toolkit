@@ -1,0 +1,12 @@
+plain: start 105.77 min, kind (4, 3)
+     19 s, 1 tried: 105.25 min, kind (4, 3), 29 steps, extra ['automation-3', 'effect-transmission', 'efficiency-m', 'electric-mining-drill']
+     46 s, 10 tried: 104.96 min, kind (4, 3), 29 steps, extra ['automation-3', 'effect-transmission', 'efficiency-m', 'electric-mining-drill', 'mp-1']
+     61 s, 12 tried: 104.46 min, kind (4, 3), 29 steps, extra ['automation-3', 'effect-transmission', 'efficiency-m', 'electric-mining-drill', 'fast-inserter']
+    141 s, 37 tried: 103.89 min, kind (4, 3), 29 steps, extra ['automation-3', 'effect-transmission', 'efficiency-m', 'electric-mining-drill', 'fast-inserter']
+    174 s, 43 tried: 103.46 min, kind (4, 3), 30 steps, extra ['automation-3', 'effect-transmission', 'efficiency-m', 'electric-mining-drill', 'fast-inserter']
+    192 s, 45 tried: 102.85 min, kind (3, 3), 31 steps, extra ['automation-3', 'effect-transmission', 'efficiency-m', 'electric-mining-drill', 'fast-inserter']
+    211 s, 46 tried: 102.17 min, kind (3, 3), 31 steps, extra ['automation-3', 'effect-transmission', 'efficiency-m', 'electric-mining-drill', 'fast-inserter']
+    233 s, 47 tried: 101.63 min, kind (3, 3), 31 steps, extra ['automation-3', 'effect-transmission', 'efficiency-m', 'electric-mining-drill', 'fast-inserter', 'rs-1']
+    255 s, 48 tried: 101.57 min, kind (3, 3), 31 steps, extra ['automation-3', 'effect-transmission', 'efficiency-m', 'electric-mining-drill', 'fast-inserter', 'rs-1']
+    284 s, 52 tried: 101.50 min, kind (3, 3), 31 steps, extra ['automation-3', 'effect-transmission', 'efficiency-m', 'electric-mining-drill', 'fast-inserter', 'rs-1']
+plain: best 101.50 after 52 tried, 31 cut short, 10 better, 0 failed solves, kinds (3, 3): 101.5, (4, 3): 103.5

@@ -1,6 +1,7 @@
 fkp 3 kw_researchdrive
 inst motor module origin -29,36 rot 0 box -15,-17,1,8
 inst motor/lift literal origin -29,36 rot 0
+net motor/supply
 e motor/lift/1 transport-belt -29,44
 e motor/lift/2 transport-belt -29,43
 e motor/lift/3 transport-belt -29,42

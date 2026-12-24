@@ -1,0 +1,7 @@
+transport-belt 2,-1 W
+transport-belt 1,-1 S
+transport-belt -1,-1 N
+transport-belt -2,-1 W
+transport-belt -1,-8 E
+transport-belt -2,-8 N
+transport-belt -3,-8 E

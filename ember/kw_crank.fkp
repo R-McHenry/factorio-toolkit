@@ -1,0 +1,68 @@
+fkp 3 kw_crank
+inst mill module origin -26,22 rot 0 box -27,-2,16,20
+inst mill/lifts literal origin -26,22 rot 0
+inst mill/press module origin -15,22 rot 0 box -1,-1,1,1
+inst mill/press/m literal origin -15,22 rot 0
+net mill/pipeLane
+net mill/plates
+e mill/lifts/1 inserter -53,42 W filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+e mill/lifts/2 transport-belt -52,42 E
+e mill/lifts/3 transport-belt -51,42 E
+e mill/lifts/4 transport-belt -50,42 E
+e mill/lifts/5 transport-belt -49,42 E
+e mill/lifts/6 transport-belt -48,42 E
+e mill/lifts/7 transport-belt -47,42 E
+e mill/lifts/8 long-handed-inserter -45,42 W
+e mill/lifts/9 transport-belt -43,42 E
+e mill/lifts/10 transport-belt -42,42 E
+e mill/lifts/11 transport-belt -41,42 E
+e mill/lifts/12 long-handed-inserter -39,42 W
+e mill/lifts/13 transport-belt -37,42 E
+e mill/lifts/14 transport-belt -36,42 E
+e mill/lifts/15 transport-belt -35,42 E
+e mill/lifts/16 transport-belt -34,42 E
+e mill/lifts/17 transport-belt -33,42 E
+e mill/lifts/18 transport-belt -32,42 E
+e mill/lifts/19 long-handed-inserter -30,42 W
+e mill/lifts/20 transport-belt -28,42 E
+e mill/lifts/21 transport-belt -27,42 E
+e mill/lifts/22 transport-belt -26,42
+e mill/lifts/23 transport-belt -26,41
+e mill/lifts/24 transport-belt -26,40
+e mill/lifts/25 transport-belt -26,39
+e mill/lifts/26 transport-belt -26,38
+e mill/lifts/27 long-handed-inserter -26,36 S
+e mill/lifts/28 transport-belt -26,34
+e mill/lifts/29 transport-belt -26,33
+e mill/lifts/30 small-electric-pole -30,41
+e mill/lifts/31 inserter -15,24 S
+e mill/lifts/32 long-handed-inserter -15,20 S
+e mill/lifts/33 small-electric-pole -14,24
+e mill/lifts/34 inserter -10,22 S
+e mill/lifts/ToGears19 transport-belt -14,25 E net=mill/plates
+e mill/lifts/ToGears20 transport-belt -13,25 E net=mill/plates
+e mill/lifts/ToGears21 transport-belt -12,25 E net=mill/plates
+e mill/lifts/ToGears22 transport-belt -11,25 E net=mill/plates
+e mill/lifts/ToGears23 transport-belt -10,25 net=mill/plates
+e mill/lifts/ToGears24 transport-belt -10,24 net=mill/plates
+e mill/lifts/ToGears25 transport-belt -10,23 net=mill/plates
+e mill/lifts/ToPipe0 transport-belt -26,32 net=mill/plates
+e mill/lifts/ToPipe1 transport-belt -26,31 net=mill/plates
+e mill/lifts/ToPipe2 transport-belt -23,25 E net=mill/plates
+e mill/lifts/ToPipe3 transport-belt -22,25 E net=mill/plates
+e mill/lifts/ToPipe4 transport-belt -21,25 E net=mill/plates
+e mill/lifts/ToPipe5 transport-belt -20,25 E net=mill/plates
+e mill/lifts/ToPipe6 transport-belt -19,25 E net=mill/plates
+e mill/lifts/ToPipe7 transport-belt -18,25 E net=mill/plates
+e mill/lifts/ToPipe8 transport-belt -17,25 E net=mill/plates
+e mill/lifts/ToPipe9 transport-belt -16,25 E net=mill/plates
+e mill/lifts/ToPipe10 transport-belt -15,25 E net=mill/plates
+e mill/lifts/ToPipe11 transport-belt -26,30 net=mill/plates
+e mill/lifts/ToPipe12 transport-belt -26,29 net=mill/plates
+e mill/lifts/ToPipe13 transport-belt -26,28 net=mill/plates
+e mill/lifts/ToPipe14 transport-belt -26,27 net=mill/plates
+e mill/lifts/ToPipe15 transport-belt -26,26 net=mill/plates
+e mill/lifts/ToPipe16 transport-belt -26,25 E net=mill/plates
+e mill/lifts/ToPipe17 transport-belt -25,25 E net=mill/plates
+e mill/lifts/ToPipe18 transport-belt -24,25 E net=mill/plates
+e mill/press/m/m assembling-machine-2 -15,22 recipe=pipe

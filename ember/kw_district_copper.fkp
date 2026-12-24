@@ -8,6 +8,7 @@ inst n3/block literal origin 0,0 rot 0
 inst northpit module origin 0,0 rot 0
 inst northpit/pit module origin 30,-209 rot 0 box -15,-4,5,68
 inst northpit/pit/south literal origin 30,-209 rot 0
+net northpit/pit/ore
 w 0 copper n1/block/p29 n1/block/p35
 w 0 copper n1/block/p35 n1/block/p41
 w 0 copper n1/block/p41 n1/block/p47

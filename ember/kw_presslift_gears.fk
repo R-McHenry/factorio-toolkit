@@ -2,6 +2,12 @@ module ParallelHands box (-2,-3) (1,2) {
   hands = Literal<file="kw_presslift_gears.ent"> @(0,0)
   port upper: in iron-plate @(-2,-1,w)
   port lower: in iron-plate @(-2,1,w)
+  port high: out iron-plate @cells (-2,-1)
+  port low: out iron-plate @cells (-2,1)
+  port press: in iron-gear-wheel @cells (1,2)
   port gears: out iron-gear-wheel @(1,2,s)
+  net highArm: upper -> high
+  net lowArm: lower -> low
+  net gearsOut: press -> gears
 }
 shop = ParallelHands @(-75,40)

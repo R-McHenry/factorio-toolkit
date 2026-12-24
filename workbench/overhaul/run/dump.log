@@ -1,0 +1,144 @@
+   0.000 2026-12-24 00:03:54; Factorio 2.1.28 (build 88205, linux64, headless, space-age)
+   0.025 Operating system: Linux (Ubuntu 24.04)
+   0.025 Program arguments: "/home/user/factorio-2.1.28/factorio/bin/x64/factorio" "--config" "run/config.ini" "--mod-directory" "run/mods" "--dump-data" 
+   0.025 Config path: /home/user/work/overhaul/run/config.ini
+   0.025 Read data path: /home/user/factorio-2.1.28/factorio/data
+   0.025 Write data path: /home/user/work/overhaul/run/write [57213/258019MB]
+   0.025 Binaries path: /home/user/factorio-2.1.28/factorio/bin
+   0.034 System info: [CPU: Intel(R) Xeon(R) Processor @ 2.30GHz, 4 cores, RAM: 16087 MB]
+   0.034 Environment: DISPLAY=<unset> WAYLAND_DISPLAY=<unset> DESKTOP_SESSION=<unset> XDG_SESSION_DESKTOP=<unset> XDG_CURRENT_DESKTOP=<unset> SDL_VIDEO_DRIVER=<unset> SDL_ENABLE_STEAM_SCREEN_KEYBOARD=<unset> SteamDeck=<unset> __GL_FSAA_MODE=<unset> __GL_LOG_MAX_ANISO=<unset> __GL_SYNC_TO_VBLANK=<unset> __GL_SORT_FBCONFIGS=<unset> __GL_YIELD=<unset>
+   0.039 Running in headless mode
+   0.039 Audio is disabled
+   0.074 Info ModManager.cpp:455: FeatureFlag: 
+   0.076 Loading mod settings bobinserters 3.0.0 (settings.lua)
+   0.077 Loading mod settings boblibrary 3.0.2 (settings.lua)
+   0.077 Loading mod settings bobenemies 3.0.1 (settings.lua)
+   0.077 Loading mod settings bobores 3.0.1 (settings.lua)
+   0.077 Loading mod settings bobplates 3.0.3 (settings.lua)
+   0.078 Loading mod settings bobassembly 3.0.3 (settings.lua)
+   0.078 Loading mod settings bobelectronics 3.0.1 (settings.lua)
+   0.078 Loading mod settings boblogistics 3.0.3 (settings.lua)
+   0.078 Loading mod settings bobmining 3.0.2 (settings.lua)
+   0.078 Loading mod settings bobpower 3.0.2 (settings.lua)
+   0.079 Loading mod settings bobrevamp 3.0.1 (settings.lua)
+   0.079 Loading mod settings bobtech 3.0.1 (settings.lua)
+   0.079 Loading mod settings bobwarfare 3.0.3 (settings.lua)
+   0.079 Loading mod settings bobmodules 3.0.1 (settings.lua)
+   0.080 Loading mod settings bobvehicleequipment 3.0.1 (settings.lua)
+   0.080 Loading mod settings angelsrefining 2.1.4 (settings.lua)
+   0.081 Loading mod settings angelsaddons-mobility 2.1.2 (settings.lua)
+   0.081 Loading mod settings angelsinfiniteores 2.1.0 (settings.lua)
+   0.082 Loading mod settings angelspetrochem 2.1.4 (settings.lua)
+   0.082 Loading mod settings angelsaddons-storage 2.1.2 (settings.lua)
+   0.083 Loading mod settings angelsbioprocessing 2.1.3 (settings.lua)
+   0.084 Loading mod settings bobenemies 3.0.1 (settings-updates.lua)
+   0.086 Loading mod settings bobplates 3.0.3 (settings-updates.lua)
+   0.089 Loading mod settings boblogistics 3.0.3 (settings-updates.lua)
+   0.091 Loading mod settings angelsrefining 2.1.4 (settings-updates.lua)
+   0.092 Loading mod settings angelsaddons-mobility 2.1.2 (settings-updates.lua)
+   0.096 Loading mod settings angelspetrochem 2.1.4 (settings-updates.lua)
+   0.098 Loading mod settings angelsaddons-storage 2.1.2 (settings-updates.lua)
+   0.099 Loading mod settings angelssmelting 2.1.2 (settings-updates.lua)
+   0.102 Loading mod settings angelsbioprocessing 2.1.3 (settings-updates.lua)
+   0.109 Loading mod core 0.0.0 (data.lua)
+   0.153 Loading mod base 2.1.28 (data.lua)
+   0.301 Loading mod bobinserters 3.0.0 (data.lua)
+   0.318 Loading mod boblibrary 3.0.2 (data.lua)
+   0.349 Loading mod bobenemies 3.0.1 (data.lua)
+   0.441 Loading mod bobores 3.0.1 (data.lua)
+   0.475 Loading mod bobplates 3.0.3 (data.lua)
+   0.516 Loading mod bobassembly 3.0.3 (data.lua)
+   0.551 Loading mod bobelectronics 3.0.1 (data.lua)
+   0.596 Loading mod bobgreenhouse 3.0.2 (data.lua)
+   0.642 Loading mod boblogistics 3.0.3 (data.lua)
+   0.706 Loading mod bobmining 3.0.2 (data.lua)
+   0.775 Loading mod bobpower 3.0.2 (data.lua)
+   0.836 Loading mod bobrevamp 3.0.1 (data.lua)
+   0.869 Loading mod bobtech 3.0.1 (data.lua)
+   0.904 Loading mod bobwarfare 3.0.3 (data.lua)
+   0.955 Loading mod bobequipment 3.0.0 (data.lua)
+   0.997 Loading mod bobmodules 3.0.1 (data.lua)
+   1.050 Loading mod bobvehicleequipment 3.0.1 (data.lua)
+   1.098 Loading mod angelsrefining 2.1.4 (data.lua)
+   1.168 Loading mod angelsaddons-mobility 2.1.2 (data.lua)
+   1.229 Loading mod angelsinfiniteores 2.1.0 (data.lua)
+   1.275 Loading mod angelspetrochem 2.1.4 (data.lua)
+   1.387 Loading mod angelsaddons-storage 2.1.2 (data.lua)
+   1.495 Loading mod angelssmelting 2.1.2 (data.lua)
+   1.643 Loading mod angelsbioprocessing 2.1.3 (data.lua)
+   1.725 Loading mod base 2.1.28 (data-updates.lua)
+   1.803 Loading mod bobinserters 3.0.0 (data-updates.lua)
+   1.865 Loading mod bobenemies 3.0.1 (data-updates.lua)
+   1.944 Loading mod bobores 3.0.1 (data-updates.lua)
+   2.037 Loading mod bobplates 3.0.3 (data-updates.lua)
+   2.140 Loading mod bobassembly 3.0.3 (data-updates.lua)
+   2.232 Loading mod bobelectronics 3.0.1 (data-updates.lua)
+   2.313 Loading mod bobgreenhouse 3.0.2 (data-updates.lua)
+   2.372 Loading mod boblogistics 3.0.3 (data-updates.lua)
+   2.443 Loading mod bobmining 3.0.2 (data-updates.lua)
+   2.507 Loading mod bobpower 3.0.2 (data-updates.lua)
+   2.608 Loading mod bobrevamp 3.0.1 (data-updates.lua)
+   2.722 Loading mod bobtech 3.0.1 (data-updates.lua)
+   2.827 Loading mod bobwarfare 3.0.3 (data-updates.lua)
+   2.930 Loading mod bobequipment 3.0.0 (data-updates.lua)
+   3.030 Loading mod bobmodules 3.0.1 (data-updates.lua)
+   3.106 Loading mod bobvehicleequipment 3.0.1 (data-updates.lua)
+   3.181 Loading mod angelsrefining 2.1.4 (data-updates.lua)
+   3.329 Loading mod angelsaddons-mobility 2.1.2 (data-updates.lua)
+   3.441 Loading mod angelsinfiniteores 2.1.0 (data-updates.lua)
+   3.554 Loading mod angelspetrochem 2.1.4 (data-updates.lua)
+   3.701 Loading mod angelsaddons-storage 2.1.2 (data-updates.lua)
+   3.859 Loading mod angelssmelting 2.1.2 (data-updates.lua)
+   3.987 Loading mod angelsbioprocessing 2.1.3 (data-updates.lua)
+   4.107 Loading mod bobinserters 3.0.0 (data-final-fixes.lua)
+   4.185 Loading mod boblibrary 3.0.2 (data-final-fixes.lua)
+   4.186 Script @__boblibrary__/recipe-functions.lua:310: Running recipe ingredients cleanup...
+   4.342 Loading mod bobplates 3.0.3 (data-final-fixes.lua)
+   4.443 Loading mod bobassembly 3.0.3 (data-final-fixes.lua)
+   4.545 Loading mod bobelectronics 3.0.1 (data-final-fixes.lua)
+   4.621 Loading mod boblogistics 3.0.3 (data-final-fixes.lua)
+   4.703 Loading mod bobtech 3.0.1 (data-final-fixes.lua)
+   4.792 Loading mod bobwarfare 3.0.3 (data-final-fixes.lua)
+   4.870 Loading mod bobvehicleequipment 3.0.1 (data-final-fixes.lua)
+   4.989 Loading mod angelsrefining 2.1.4 (data-final-fixes.lua)
+   5.170 Loading mod angelsaddons-mobility 2.1.2 (data-final-fixes.lua)
+   5.273 Loading mod angelspetrochem 2.1.4 (data-final-fixes.lua)
+   5.398 Loading mod angelssmelting 2.1.2 (data-final-fixes.lua)
+   5.654 Checksum for core: 2148909959
+   5.654 Checksum of angelsaddons-mobility-graphics-crawler: 0
+   5.654 Checksum of angelsaddons-mobility-graphics-petro: 0
+   5.654 Checksum of angelsaddons-mobility-graphics-smelting: 0
+   5.654 Checksum of angelsbioprocessinggraphics: 0
+   5.654 Checksum of angelspetrochemgraphics: 0
+   5.654 Checksum of angelsrefininggraphics: 0
+   5.654 Checksum of angelssmeltinggraphics: 0
+   5.654 Checksum of base: 3616331504
+   5.654 Checksum of bobinserters: 1611861952
+   5.654 Checksum of boblibrary: 1409093917
+   5.654 Checksum of bobenemies: 3220759726
+   5.654 Checksum of bobores: 259379052
+   5.654 Checksum of bobplates: 2634450704
+   5.654 Checksum of bobassembly: 1026294923
+   5.654 Checksum of bobelectronics: 2665680935
+   5.654 Checksum of bobgreenhouse: 1239374326
+   5.654 Checksum of boblogistics: 505996867
+   5.654 Checksum of bobmining: 3014925966
+   5.654 Checksum of bobpower: 1251283083
+   5.654 Checksum of bobrevamp: 2743132195
+   5.654 Checksum of bobtech: 2791963308
+   5.654 Checksum of bobwarfare: 2983699663
+   5.654 Checksum of bobequipment: 2094778588
+   5.654 Checksum of bobmodules: 2610643217
+   5.654 Checksum of bobvehicleequipment: 3738255741
+   5.654 Checksum of angelsrefining: 2048463475
+   5.654 Checksum of angelsaddons-mobility: 1653278609
+   5.654 Checksum of angelsinfiniteores: 1319446070
+   5.654 Checksum of angelspetrochem: 3344648417
+   5.654 Checksum of angelsaddons-storage: 3039730570
+   5.654 Checksum of angelssmelting: 2768673906
+   5.654 Checksum of angelsbioprocessing: 3862096864
+   6.432 Prototype list checksum: 3165768342
+  10.425 Info PlayerData.cpp:582: Local player-data.json unavailable
+  10.425 Info GlobalContext.cpp:1349: Resetting config.
+  10.426 Factorio initialised
+  10.549 Goodbye

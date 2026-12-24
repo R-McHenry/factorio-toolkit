@@ -1,11 +1,11 @@
 local PLANET = "gleba"
 local TRIPS = {
   ["1"] = {["assembling-machine-2"] = 1, ["cargo-landing-pad"] = 1, ["construction-robot"] = 100, ["electronic-circuit"] = 6, ["inserter"] = 5, ["landfill"] = 2, ["logistic-robot"] = 60, ["medium-electric-pole"] = 22, ["passive-provider-chest"] = 1, ["requester-chest"] = 4, ["roboport"] = 1, ["rocket"] = 100, ["solar-panel"] = 11, ["steel-plate"] = 20, ["storage-chest"] = 4},
-  ["2"] = {["big-electric-pole"] = 4, ["construction-robot"] = 50, ["electronic-circuit"] = 3, ["fast-inserter"] = 1, ["fast-transport-belt"] = 105, ["fast-underground-belt"] = 10, ["inserter"] = 2, ["landfill"] = 1, ["logistic-robot"] = 50, ["medium-electric-pole"] = 15, ["repair-pack"] = 50, ["requester-chest"] = 2, ["roboport"] = 1, ["steel-plate"] = 10},
-  ["3"] = {["assembling-machine-2"] = 3, ["assembling-machine-3"] = 2, ["big-electric-pole"] = 3, ["bulk-inserter"] = 5, ["burner-inserter"] = 1, ["carbon"] = 50, ["electronic-circuit"] = 48, ["fast-inserter"] = 16, ["fast-transport-belt"] = 113, ["heat-exchanger"] = 2, ["heat-pipe"] = 3, ["heating-tower"] = 2, ["inserter"] = 28, ["iron-plate"] = 180, ["landfill"] = 118, ["long-handed-inserter"] = 1, ["medium-electric-pole"] = 23, ["offshore-pump"] = 2, ["passive-provider-chest"] = 7, ["pipe"] = 19, ["pipe-to-ground"] = 12, ["productivity-module"] = 8, ["requester-chest"] = 7, ["rocket"] = 200, ["rocket-fuel"] = 50, ["steam-turbine"] = 4, ["steel-plate"] = 10},
+  ["2"] = {["assembling-machine-2"] = 2, ["assembling-machine-3"] = 2, ["big-electric-pole"] = 6, ["bulk-inserter"] = 5, ["burner-inserter"] = 1, ["carbon"] = 50, ["construction-robot"] = 50, ["electronic-circuit"] = 10, ["fast-inserter"] = 12, ["fast-transport-belt"] = 54, ["heat-exchanger"] = 2, ["heat-pipe"] = 3, ["heating-tower"] = 2, ["inserter"] = 27, ["iron-plate"] = 40, ["landfill"] = 50, ["laser-turret"] = 8, ["logistic-robot"] = 50, ["medium-electric-pole"] = 45, ["offshore-pump"] = 2, ["passive-provider-chest"] = 8, ["pipe"] = 21, ["pipe-to-ground"] = 8, ["productivity-module"] = 8, ["repair-pack"] = 50, ["requester-chest"] = 5, ["rocket"] = 300, ["rocket-fuel"] = 100, ["steam-turbine"] = 4, ["transport-belt"] = 34, ["underground-belt"] = 4},
+  ["3"] = {["big-electric-pole"] = 12, ["bulk-inserter"] = 1, ["electronic-circuit"] = 35, ["fast-inserter"] = 5, ["fast-transport-belt"] = 2, ["inserter"] = 5, ["iron-plate"] = 140, ["landfill"] = 107, ["medium-electric-pole"] = 31, ["requester-chest"] = 3, ["roboport"] = 5, ["rocket"] = 100, ["transport-belt"] = 300, ["underground-belt"] = 16},
   ["4"] = {["assembling-machine-2"] = 1, ["concrete"] = 1000, ["electric-engine-unit"] = 200, ["fast-inserter"] = 3, ["low-density-structure"] = 100, ["passive-provider-chest"] = 1, ["pipe"] = 100, ["processing-unit"] = 300, ["requester-chest"] = 2, ["rocket-fuel"] = 100, ["steel-plate"] = 1000},
   ["keep"] = {["carbon"] = 50, ["landfill"] = 20, ["low-density-structure"] = 100, ["processing-unit"] = 100, ["rocket"] = 100, ["rocket-fuel"] = 100},
-  ["own"] = {["firearm-magazine"] = 700, ["iron-plate"] = 1000, ["repair-pack"] = 20}}
+  ["own"] = {["firearm-magazine"] = 50, ["gun-turret"] = 2, ["iron-plate"] = 2000, ["repair-pack"] = 20, ["transport-belt"] = 20}}
 local FROM = {["foundry"] = "vulcanus", ["big-mining-drill"] = "vulcanus", ["tungsten-carbide"] = "vulcanus", ["tungsten-plate"] = "vulcanus", ["metallurgic-science-pack"] = "vulcanus", ["holmium-plate"] = "fulgora", ["superconductor"] = "fulgora", ["electromagnetic-plant"] = "fulgora", ["recycler"] = "fulgora", ["electromagnetic-science-pack"] = "fulgora", ["biochamber"] = "gleba", ["carbon-fiber"] = "gleba", ["agricultural-science-pack"] = "gleba", ["lithium-plate"] = "aquilo", ["quantum-processor"] = "aquilo", ["railgun-turret"] = "aquilo", ["cryogenic-science-pack"] = "aquilo", ["carbon"] = "aboard"}
 -- One list, as the hub's and the landing pad's own request screens set it (out/cargo_PLANET.lua has PLANET, TRIPS and FROM above this).
 --   hub=PLATFORM trip=N      the platform asks the planets that make them for the trip's items: Nauvis, or what FROM names
@@ -13,13 +13,18 @@ local FROM = {["foundry"] = "vulcanus", ["big-mining-drill"] = "vulcanus", ["tun
 --                            left of them aboard comes down and leaves its slots to the next
 --   trip=0                   and for nothing
 --   as=NAME                  in a section of this name (the trips share one, "trip"), so a standing list lives beside the trips
--- N may be a word: trip=keep is what the planet goes on needing.
+-- N may be a word: trip=keep is what the planet goes on needing; a pad with it asks for all the trips' things too, for a hold full of what nobody asks for
+-- any more has no slot for carbon, and a ship without carbon drifts till it is eaten.
 local kv = ARGS.kv
 local list = kv.trip ~= "0" and TRIPS[kv.trip] or {}
 if kv.trip ~= "0" and not TRIPS[kv.trip] then rcon.print("no trip " .. kv.trip) return end
-if kv.pad and tonumber(kv.trip) then
-  local all = {}
-  for n = 1, tonumber(kv.trip) do for item, count in pairs(TRIPS[tostring(n)]) do all[item] = math.max(all[item] or 0, count) end end
+if kv.pad and (tonumber(kv.trip) or kv.trip == "keep") then
+  local all, n = {}, 1
+  for item, count in pairs(list) do all[item] = count end
+  while TRIPS[tostring(n)] and n <= (tonumber(kv.trip) or n) do
+    for item, count in pairs(TRIPS[tostring(n)]) do all[item] = math.max(all[item] or 0, count) end
+    n = n + 1
+  end
   list = all
 end
 local e

@@ -1,6 +1,20 @@
 fkp 3 kw_westresearch
 inst west module origin -120,19 rot 0 box -8,-16,49,38
 inst west/shop literal origin -120,19 rot 0
+net west/belts
+net west/boards
+net west/cable
+net west/copperCharge
+net west/copperFeed
+net west/copperHeat
+net west/greenGears
+net west/greenPacks
+net west/hands
+net west/ironCharge
+net west/ironFeed
+net west/ironHeat
+net west/redGears
+net west/redPacks
 w 0 copper west/shop/460 west/shop/486
 w 0 copper west/shop/462 west/shop/503
 w 0 copper west/shop/463 west/shop/478

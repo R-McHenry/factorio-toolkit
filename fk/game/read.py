@@ -114,7 +114,7 @@ def _of_memory(mem, game, box, catalog, settings, wires, live) -> Reading:
     from . import memory_area
     if catalog is None:
         from ..facts.catalog import Catalog
-        catalog = Catalog.load()
+        catalog = Catalog.shared()
     area, found = memory_area.pieces(mem, game, box)
     found.sort(key=lambda p: (p.y, p.x, p.name, p.state == GHOST))
     names = live if isinstance(live, (set, frozenset)) else None
@@ -281,7 +281,7 @@ def from_rows(dump: dict, box=None, *, catalog=None) -> Reading:
     the read had no area, and the reading's area is the box the game answered with."""
     if catalog is None:
         from ..facts.catalog import Catalog
-        catalog = Catalog.load()
+        catalog = Catalog.shared()
     node = Node("reading")
     usable, skipped = [], []
     # one place may hold two rows of one name: a ghost over an ordered-out entity (a paste over

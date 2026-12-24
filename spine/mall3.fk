@@ -2,35 +2,40 @@
 # The same loop as mall2.fk; robots bring what the first mall makes.
 import Reader, OntoLine, OntoAsk, Inner, Make, Off from "sushi.fk"
 import Out, Port from "mall.fk"
+import Buffer from "buffer.fk"
+import Ring, Shelf from "mall2.fk"
 param m = assembling-machine-2
 param hand = fast-inserter
 param belt = transport-belt
 
-module Belts<belt> box (45, 296) (85, 316) {
-  l = Literal<file="ents/mall3belts.ent", belt=$belt, product=transport-belt> @(0, 0)
-}
-loop = Belts<belt=$belt> @(0, 0)
+loop = Ring<belt=$belt> @(46, 303)
+shelfn = Shelf @(47, 297)
+shelfs = Shelf @(47, 315)
 read = Reader<belt=$belt> @(84, 305)
 outn = Out @(85, 297)
 outs = Out @(85, 315)
-port_ = Port @(77, 306)
+storen = Buffer<entity=passive-provider-chest> @(86, 297)
+stores = Buffer<entity=passive-provider-chest> @(86, 315)
+port_ = Port @(77, 306)          # the mines south of here are in its reach
+porw_ = Port @(69, 306)          # and the hands of the westmost makers in the network of this one
 
 # parts off the bus
-gc = OntoLine<item=electronic-circuit, limit=60, hand=$hand> @(85, 303, rot 1)
-fe = OntoLine<item=iron-plate, limit=80, hand=$hand> @(85, 304, rot 1)
-st = OntoLine<item=steel-plate, limit=60, hand=$hand> @(85, 305, rot 1)
-rc = OntoLine<item=advanced-circuit, limit=40, hand=$hand> @(85, 306, rot 1)
-sn = OntoLine<item=stone, limit=60, hand=$hand> @(85, 307, rot 1)
-br = OntoLine<item=stone-brick, limit=20, hand=$hand> @(85, 308, rot 1)
-cu = OntoLine<item=copper-plate, limit=40, hand=$hand> @(85, 309, rot 1)
+gc = OntoLine<item=electronic-circuit, limit=40, hand=$hand> @(85, 303, rot 1)
+fe = OntoLine<item=iron-plate, limit=45, hand=$hand> @(85, 304, rot 1)
+st = OntoLine<item=steel-plate, limit=40, hand=$hand> @(85, 305, rot 1)
+rc = OntoLine<item=advanced-circuit, limit=25, hand=$hand> @(85, 306, rot 1)
+sn = OntoLine<item=stone, limit=40, hand=$hand> @(85, 307, rot 1)
+br = OntoLine<item=stone-brick, limit=10, hand=$hand> @(85, 308, rot 1)
+cu = OntoLine<item=copper-plate, limit=25, hand=$hand> @(85, 309, rot 1)
 # what the other malls make, brought by robots
-tb = OntoAsk<item=transport-belt, limit=12, count=100, hand=$hand> @(82, 310, rot 2)
+tb = OntoAsk<item=transport-belt, limit=9, count=100, hand=$hand> @(82, 310, rot 2)
 ub = OntoAsk<item=underground-belt, limit=4, count=10, hand=$hand> @(80, 310, rot 2)
 sp = OntoAsk<item=splitter, limit=2, count=4, hand=$hand> @(78, 310, rot 2)
 fi = OntoAsk<item=fast-inserter, limit=3, count=10, hand=$hand> @(76, 310, rot 2)
-co = OntoAsk<item=concrete, limit=20, count=40, hand=$hand> @(74, 310, rot 2)
+co = OntoAsk<item=concrete, limit=10, count=40, hand=$hand> @(74, 310, rot 2)
 hp = OntoAsk<item=heat-pipe, limit=6, count=10, hand=$hand> @(72, 310, rot 2)
 sf = OntoAsk<item=stone-furnace, limit=2, count=4, hand=$hand> @(70, 310, rot 2)
+rf = OntoAsk<item=flying-robot-frame, limit=3, count=5, hand=$hand> @(68, 310, rot 2)
 
 # parts made inside the loop
 i1 = Inner<recipe=iron-gear-wheel, limit=80, m=$m, hand=$hand> @(49, 306)
@@ -41,7 +46,9 @@ i5 = Inner<recipe=steel-chest, limit=3, m=$m, hand=$hand> @(61, 306)
 i6 = Inner<recipe=boiler, limit=4, m=$m, hand=$hand> @(64, 306)
 
 # stores for robots
-k1 = Off<item=stone-brick, limit=200> @(72, 304)
+k1 = Off<item=stone-brick, limit=200, over=6> @(72, 304)
+k2 = Off<item=copper-cable, limit=600, over=12> @(79, 304)          # the far ship makes rounds of it
+k3 = Off<item=iron-gear-wheel, limit=500, over=40> @(80, 304)       # and Fulgora belts
 
 # products, north side
 n1 = Make<recipe=fast-transport-belt, limit=400, m=$m, hand=$hand> @(48, 303)
@@ -53,7 +60,7 @@ n6 = Make<recipe=passive-provider-chest, limit=20, m=$m, hand=$hand> @(63, 303)
 n7 = Make<recipe=storage-chest, limit=10, m=$m, hand=$hand> @(66, 303)
 n8 = Make<recipe=steel-chest, limit=20, m=$m, hand=$hand> @(69, 303)
 n9 = Make<recipe=efficiency-module, limit=50, m=$m, hand=$hand> @(72, 303)
-n10 = Make<recipe=gun-turret, limit=30, m=$m, hand=$hand> @(75, 303)
+n10 = Make<recipe=logistic-robot, limit=40, m=$m, hand=$hand> @(75, 303)           # ten for each planet; the kit's own fly at home
 n11 = Make<recipe=landfill, limit=100, m=$m, hand=$hand> @(78, 303)
 n12 = Make<recipe=burner-inserter, limit=10, m=$m, hand=$hand> @(81, 303)
 
@@ -65,15 +72,15 @@ s4 = Make<recipe=boiler, limit=5, m=$m, hand=$hand> @(57, 309, rot 2)
 s5 = Make<recipe=steam-engine, limit=10, m=$m, hand=$hand> @(60, 309, rot 2)
 s6 = Make<recipe=rocket-launcher, limit=20, m=$m, hand=$hand> @(63, 309, rot 2)
 
-wire counts red: read.count -> gc.gate, fe.gate, st.gate, rc.gate, sn.gate, br.gate, cu.gate, tb.gate, ub.gate, sp.gate, fi.gate, co.gate, hp.gate, sf.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate
+wire counts red: read.count -> gc.gate, fe.gate, st.gate, rc.gate, sn.gate, br.gate, cu.gate, tb.gate, ub.gate, sp.gate, fi.gate, co.gate, hp.gate, sf.gate, rf.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate, k1.gate, k2.gate, k3.gate
 
-port gc_: in electronic-circuit @(93, 297, e) rate=2/s
-port fe_: in iron-plate @(93, 299, e) rate=5/s
-port st_: in steel-plate @(93, 300, e) rate=2/s
-port rc_: in advanced-circuit @(93, 294, e) rate=1/s
-port sn_: in stone @(93, 303, e) rate=1/s
-port br_: in stone-brick @(93, 295, e) rate=0.5/s
-port cu_: in copper-plate @(93, 306, e) rate=2/s
+port gc_: in electronic-circuit @(92, 297, e) rate=2/s
+port fe_: in iron-plate @(92, 299, e) rate=5/s
+port st_: in steel-plate @(92, 300, e) rate=2/s
+port rc_: in advanced-circuit @(92, 294, e) rate=1/s
+port sn_: in stone @(92, 303, e) rate=1/s
+port br_: in stone-brick @(92, 295, e) rate=0.5/s
+port cu_: in copper-plate @(92, 306, e) rate=2/s
 net gc: gc_ -> gc.feed
 net fe: fe_ -> fe.feed
 net st: st_ -> st.feed
@@ -81,3 +88,6 @@ net rc: rc_ -> rc.feed
 net sn: sn_ -> sn.feed
 net br: br_ -> br.feed
 net cu: cu_ -> cu.feed
+net loop limited "a hand onto the loop stops while the reader counts its limit": i1.take, i2.take, i3.take, i4.take, i5.take, i6.take -> i1.feed, i2.feed, i3.feed, i4.feed, i5.feed, i6.feed, n1.feed, n2.feed, n3.feed, n4.feed, n5.feed, n6.feed, n7.feed, n8.feed, n9.feed, n10.feed, n11.feed, n12.feed, s1.feed, s2.feed, s3.feed, s4.feed, s5.feed, s6.feed
+net north limited "a maker stops while the network holds its limit": n1.take, n2.take, n3.take, n4.take, n5.take, n6.take, n7.take, n8.take, n9.take, n10.take, n11.take, n12.take -> storen.fill
+net south limited "a maker stops while the network holds its limit": s1.take, s2.take, s3.take, s4.take, s5.take, s6.take -> stores.fill

@@ -1,4 +1,4 @@
-# the far ship on the bench to the edge, its hold filled at once with what it would make over Nauvis; its log in $TMP/voyage.txt
+# the far ship on the bench to the edge, its hold filled at once with what it would make over Nauvis; its log in $TMP/edge.txt
 # bash lab/edge.sh MINUTES
 cd /c/fk/spine; export PYTHONPATH=C:/fk L='C:\fk\.game\spine-lab'; B="--sim --folder $L"
 while python -m fk sim status --folder $L | grep -q "running .*s (pid"; do sleep 2; done
@@ -13,4 +13,4 @@ python -m fk game --file lab/stock.lua name=albatross rocket=10000 firearm-magaz
 python -m fk game --file lua/route.lua name=albatross "nauvis:carbon>200" "fulgora:ice>110,carbon>200,thruster-fuel>10000" "aquilo:ice>110,thruster-fuel>15000" "solar-system-edge:quiet>60" $B >> $TMP/alb.txt 2>&1
 python -m fk paste out/albatross_full.fkp @0,0 on $(cat $TMP/ship) $B >> $TMP/alb.txt 2>&1
 python -m fk game --file lab/levels.lua explosives=8 $B >> $TMP/alb.txt
-bash lab/voyage.sh $1 > $TMP/voyage.txt 2>&1
+bash lab/voyage.sh $1 > $TMP/edge.txt 2>&1

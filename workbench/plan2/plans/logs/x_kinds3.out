@@ -1,0 +1,8 @@
+kinds: start 106.09 min, kind (4, 3)
+     28 s, 2 tried: 105.13 min, kind (4, 3), 30 steps, extra ['automation-3', 'effect-transmission', 'electric-mining-drill']
+     44 s, 3 tried: 104.67 min, kind (4, 3), 30 steps, extra ['automation-3', 'effect-transmission', 'electric-mining-drill']
+     78 s, 8 tried: 104.61 min, kind (3, 3), 29 steps, extra ['automation-3', 'effect-transmission', 'electric-mining-drill']
+    138 s, 28 tried: 104.33 min, kind (3, 3), 30 steps, extra ['automation-3', 'effect-transmission', 'electric-mining-drill']
+    175 s, 39 tried: 102.81 min, kind (3, 3), 31 steps, extra ['automation-3', 'effect-transmission', 'electric-mining-drill']
+    235 s, 54 tried: 102.61 min, kind (3, 3), 31 steps, extra ['automation-3', 'effect-transmission', 'electric-mining-drill']
+kinds: best 102.61 after 59 tried, 29 cut short, 6 better, 0 failed solves, kinds (3, 3): 102.6, (4, 3): 103.4, (5, 3): 105.8

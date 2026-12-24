@@ -179,20 +179,13 @@ fast-transport-belt 9,0 E
 bulk-inserter 10,0 W
 src1: bulk-inserter 4,-1 W use_filters=true circuit_set_filters=true
 src2: bulk-inserter 4,0 W use_filters=true circuit_set_filters=true
-asteroid-collector -7,-14 N
-long-handed-inserter -7,-12 N
-asteroid-collector 1,-14 N
 long-handed-inserter 1,-12 N
-asteroid-collector 9,-14 N
+long-handed-inserter 4,-12 N
 long-handed-inserter 9,-12 N
-gun-turret -12,-13 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter -12,-12 S
-gun-turret -4,-13 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter -4,-12 S
-gun-turret 4,-13 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter 4,-12 S
-gun-turret 12,-13 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter 11,-12 S
+fast-inserter -12,-12 S
+fast-inserter -7,-12 S
+fast-inserter -6,-12 S
+fast-inserter 11,-12 S
 transport-belt 9,-10 W
 transport-belt 8,-10 W
 transport-belt 7,-10 W
@@ -213,88 +206,64 @@ transport-belt -7,-10 W
 transport-belt -8,-10 W
 transport-belt -9,-10 W
 transport-belt -10,-10 W
-underground-belt -11,-10 W ug=in
-underground-belt -13,-10 W ug=out
-fast-inserter -14,-10 E
+fast-underground-belt -11,-10 W ug=in
+fast-underground-belt -17,-10 W ug=out
+fast-inserter -18,-10 E
 cm: inserter -3,-9 N use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":500}'
 cc: inserter 0,-9 N use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":300}'
 co: inserter 3,-9 N use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":300}'
-rocket-turret -7,-7 ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
-long-handed-inserter -7,-9 N
-gun-turret -9,-7 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
 long-handed-inserter -9,-9 N
-rocket-turret 7,-7 ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+long-handed-inserter -7,-9 N
 long-handed-inserter 7,-9 N
-gun-turret 10,-7 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
 long-handed-inserter 9,-9 N
-rocket-turret -15,-6 ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
-inserter -13,-6 E
-rocket-turret 14,-6 ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
-inserter 12,-6 W
-gun-turret -14,1 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter -13,1 E
-gun-turret 14,1 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter 12,1 W
-gun-turret -14,16 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter -13,16 E
-gun-turret 14,16 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter 12,16 W
-gun-turret -14,31 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter -13,31 E
-gun-turret 14,31 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter 12,31 W
-gun-turret -14,41 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter -13,41 E
-gun-turret 14,41 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter 12,41 W
-gun-turret -14,51 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter -13,51 E
-gun-turret 14,51 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
-inserter 12,51 W
-electric-furnace 14,4
-electric-furnace 14,12
+fast-inserter -13,-6 E
+fast-inserter 12,-6 W
+fast-inserter -13,-10 E
+fast-inserter 12,-10 W
+fast-inserter -13,1 E
+fast-inserter 12,1 W
+fast-inserter -13,16 E
+fast-inserter 12,16 W
+fast-inserter -13,31 E
+fast-inserter 12,31 W
+fast-inserter -13,41 E
+fast-inserter 12,41 W
+fast-inserter -13,48 E
+fast-inserter 12,48 W
 inserter 12,4 W
 inserter 12,12 W
 inserter 14,6 N
 inserter 14,10 S
 assembling-machine-2 14,8 recipe=firearm-magazine
 me1: inserter 12,8 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":120}'
-electric-furnace 14,19
-electric-furnace 14,27
 inserter 12,19 W
 inserter 12,27 W
 inserter 14,21 N
 inserter 14,25 S
 assembling-machine-2 14,23 recipe=firearm-magazine
 me2: inserter 12,23 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":120}'
-electric-furnace -15,4
-electric-furnace -15,12
 inserter -13,4 E
 inserter -13,12 E
 inserter -15,6 N
 inserter -15,10 S
 assembling-machine-2 -15,8 recipe=firearm-magazine
 mw1: inserter -13,8 W circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":120}'
-electric-furnace -15,19
-electric-furnace -15,27
 inserter -13,19 E
 inserter -13,27 E
 inserter -15,21 N
 inserter -15,25 S
 assembling-machine-2 -15,23 recipe=firearm-magazine
 mw2: inserter -13,23 W circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":120}'
-gun-turret -8,52 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
 inserter -9,50 N
-gun-turret 9,52 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
 inserter 9,50 N
 rocketm: assembling-machine-3 -7,-3 recipe=rocket
-rocket: inserter -5,-4 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"rocket"},"comparator":"<","constant":4500}'
+rocket: inserter -5,-4 E use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="},{"index":2,"name":"explosives","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"rocket"},"comparator":"<","constant":4500}'
 inserter -5,-2 W
 railm: assembling-machine-3 -7,2 recipe=railgun-ammo
-rail: inserter -5,1 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"railgun-ammo"},"comparator":"<","constant":600}'
+rail: inserter -5,1 E use_filters=true filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="},{"index":2,"name":"copper-cable","quality":"normal","comparator":"="},{"index":3,"name":"explosives","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"railgun-ammo"},"comparator":"<","constant":600}'
 inserter -5,3 W
 magm: assembling-machine-2 6,-3 recipe=firearm-magazine
-mag: inserter 4,-4 W circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":2000}'
+mag: inserter 4,-4 W use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":2000}'
 inserter 4,-2 E
 electric-furnace 6,2
 ore: inserter 4,1 W use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":200}'
@@ -423,17 +392,10 @@ medium-electric-pole -6,24
 medium-electric-pole 6,24
 medium-electric-pole -11,24
 medium-electric-pole 10,24
-rail-10: railgun-turret -10,-15 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
 railhand-10: inserter -10,-12 S
-rail-2: railgun-turret -2,-15 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
-railhand-2: inserter -2,-12 S
-rail6: railgun-turret 6,-15 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
+railhand-3: inserter -3,-12 S
 railhand6: inserter 6,-12 S
-railw-3: railgun-turret -16,-3 W ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
 railhandw-3: inserter -13,-3 E
-raile-3: railgun-turret 15,-3 E ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
 railhande-3: inserter 12,-3 W
-railw38: railgun-turret -16,38 W ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
 railhandw38: inserter -13,38 E
-raile38: railgun-turret 15,38 E ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
 railhande38: inserter 12,38 W

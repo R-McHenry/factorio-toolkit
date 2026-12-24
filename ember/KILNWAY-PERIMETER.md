@@ -32,6 +32,8 @@ Run `python -B kw_contact_test.py` to place the three approaches, the 55 existin
 
 Run `python -B kw_cleanup_test.py` to check that a surviving worm wins over a fresh nest and an immediate repeat leaves the incoming squad alone. The isolated and competing fights both cleared with all 120 builders. `python -B kw_rim_test.py` also places 24 distant mine jobs before the attack and checks rearming after a breach.
 
+In the **Robot workshops first** run, three worms beside the northern route were gone by 3h20m45s. The 3h30 and 4h surveys each found 46 mines within 22 tiles of (92,−257) and no worms or spawners within 23 tiles. Six mine orders hit occupied worm tiles in the near and far attacks. At 4h the surveyed northern strip from x72 to x126 above y−224 was clear of worms and spawners. The nearest surviving worm was about 126 tiles from a standing port. The whole run recorded five construction robot losses and one lost port across all causes. The final patrol counted **23 spawners and 19 worms inside the perimeter**. The 627 standing mines on the map were local defences and attacks. All 3,887 loop positions were still missing. The atlas marks surviving worms beside fallen nests with gold rings on the relevant surveys.
+
 ## Production
 
 | Order | Quantity | Resource demand |

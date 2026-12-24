@@ -1,11 +1,31 @@
 module RedIron box (0,2) (1,35) {
   feed = Literal<file="kw_labline_red.ent"> @(0,0)
+  port input: in iron-plate @cells (0,35)
+  port red: out iron-plate @cells (0,4)
+  net plates: input -> red
 }
 module GreenBelts box (0,0) (5,21) {
   cell = Literal<file="kw_labline_green.ent"> @(0,0)
+  port supply: in iron-plate @cells (1,21)
+  port gearsIn: in iron-plate @cells (3,9)
+  port beltIn: in iron-plate @cells (3,5)
+  port more: out iron-plate @cells (0,0)
+  port gears: out iron-gear-wheel @cells (3,9)
+  port cog: in iron-gear-wheel @cells (3,5)
+  port belts: out transport-belt @cells (3,5)
+  port science: out transport-belt @cells (5,5)
+  # Four AM2s consume half a belt per second. The other plate lane
+  # continues north to the existing inserter and gear presses.
+  net iron: supply -> gearsIn rate=0.5/s, beltIn rate=0.25/s, more rate=0.5/s
+  net drive: gears rate=0.25/s -> cog rate=0.25/s
+  net packs: belts rate=0.5/s -> science rate=0.5/s
 }
 module ReturnLoad box (0,0) (3,1) {
   taps = Literal<file="kw_labline_load.ent"> @(0,0)
+  port upper: in iron-plate @cells (2,0)
+  port lower: in iron-plate @cells (3,0)
+  port labs: out iron-plate @cells (0,1)
+  net iron: upper, lower -> labs
 }
 red = RedIron @(2,25)
 green = GreenBelts @(11,39)

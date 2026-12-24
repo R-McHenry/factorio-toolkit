@@ -667,7 +667,7 @@ if __name__ == "__main__":
 
 class LanePorts(unittest.TestCase):
     """G14, M16, M17, M21, J7 (pass 37): two lanes of an edge are two ports; nets join lane by
-    lane; a cells port is a filled rectangle."""
+    lane; a cells port has no lanes."""
 
     SRC = '''
 module Cell box (0, 0) (2, 2) {
@@ -705,12 +705,14 @@ net b: j -> s[0].cu_in
         self.assertEqual(codes(d, "pair-lane"), [])
         self.assertEqual([c.port for c in d.nets["c"].connections], [".k", "s/1.ab.r"])
 
-    def test_M17_a_cells_port_is_a_filled_rectangle(self):
-        """M17: a cells list that is not a filled rectangle is refused; one cell is one."""
+    def test_M17_a_cells_port_is_any_cells_and_boxes_together(self):
+        """M17: a cells port is one or more cells of any shape: cells and boxes, each cell once."""
         d = compile("module M box (0, 0) (2, 2) {\n  port f: in a @cells (0, 0) (2, 0)\n"
-                  "  port g: in a @cells (1, 1)\n}\nm = M @(0, 0)\n")
-        self.assertEqual([f.where for f in codes(d, "cells-port")], ["m.f"])
-        self.assertIn("m.g", d.ports)
+                  "  port g: in a @cells (1, 1)\n"
+                  "  port h: in a @cells box (0, 0) (2, 0) (1, 2) box (0, 0) (0, 1)\n}\n"
+                  "m = M @(5, 0)\n")
+        self.assertEqual([sorted(d.resolved(f"m.{p}").cells(d.root)) for p in "fgh"], [
+            [(5, 0), (7, 0)], [(6, 1)], [(5, 0), (5, 1), (6, 0), (6, 2), (7, 0)]])
 
     def test_M17_N1_two_one_lane_nets_into_one_machine_port_stay_apart(self):
         """M17: nets that end at a cells port do not join there and each takes its own item."""

@@ -75,14 +75,19 @@ def check():
     bank = {mix.xy(e):e for e in mix.entities.values()}
     assert link.dir(at[-63,56]) == 12
     assert all(not link.dir(at[-64,y]) for y in range(53,57))
-    assert all(mix.dir(bank[x,52]) == 12 for x in range(-111,-63))
-    assert mix.dir(bank[-112,52]) == mix.dir(bank[-112,53]) == 8
-    assert bank[-113,52].name=='long-handed-inserter' and mix.dir(bank[-113,52])==4
+    assert all(mix.dir(bank[x,52]) == 12 for x in range(-109,-63))
+    assert mix.dir(bank[-112,52])==12 and mix.dir(bank[-112,53])==8
+    assert bank[-110,52].name=='splitter' and mix.dir(bank[-110,52])==12
+    assert all(mix.dir(bank[x,52])==12 for x in range(-114,-110))
+    assert mix.dir(bank[-111,53])==12
     assert all(mix.dir(bank[-115,y])==8 for y in (52,53))
     assert all(mix.dir(bank[x,54]) == 12 for x in range(-116,-114))
-    assert bank[-117,59].name=='long-handed-inserter' and not mix.dir(bank[-117,59])
-    assert all(mix.dir(bank[-117,y]) == 8 for y in (54,55,56,61,62,63,64,65))
-    assert mix.dir(bank[-117,57])==12 and (-118,57) not in bank
+    assert all(mix.dir(bank[-117,y]) == 8 for y in (54,55,56,57,61,62,63,64,65))
+    assert not set(bank).intersection({(-117,y) for y in (58,59,60)})
+    assert mix.dir(bank[-114,52])==12
+    for y,side in [(57,'in'),(61,'out')]:
+        end=bank[-117,y]
+        assert end.name=='underground-belt' and dict(end.attrs)['ug']==side
     assert mix.dir(bank[-109,54]) == 8 and not mix.dir(bank[-109,66])
     print('Split pit coal feeds the west and north. Both iron rows reached. Western tunnel press checked.')
 

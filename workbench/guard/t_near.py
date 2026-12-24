@@ -7,7 +7,7 @@ if '--sample' in a: i = a.index('--sample'); k = int(a[i+1]); del a[i:i+2]
 n, apart = int(a[0]), a[1] == 'apart'; arms = a[2:] or ['none', 'guard', 'half', 'late']
 R = rules.Rules(n); G, T = rules.G, rules.G.T; K = list(enumerate(near.killers(R))); print(f'{n} trains, stations {"named apart" if apart else "called A and B"}: {len(K)} (state, fatal move) pairs' + (f', {k} drawn at random' if k else ', all of them'))
 if k: K = random.Random(12).sample(K, k)
-OUT = open(f'/tmp/claude-0/s/776719653131/scratchpad/guard/near{n}{a[1]}.jsonl', 'a')
+OUT = open(game.HERE + f'/results/near{n}{a[1]}.jsonl', 'a')
 t0 = time.time(); jobs = [(arm, i, s, f) for i, (s, f) in K for arm in arms]; res = collections.defaultdict(list)
 for q in range(0, len(jobs), 96):
     game.clear(); batch = jobs[q:q+96]; orders = {}; asked = {}

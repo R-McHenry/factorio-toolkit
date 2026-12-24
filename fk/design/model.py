@@ -16,7 +16,8 @@ the design's. What a thing belongs to is not its system.
 
 **The flat design** (J7). ``Design.layout`` holds every entity of every Literal, placed.
 ``Design.resolved(port)`` gives a port's cells or edge in the design's system. The judge and the
-router read those; module boundaries change nothing they find except where a unit is asked for.
+router read those; module boundaries change nothing they find except where a unit is asked for,
+and at a Literal behind ports, which the judge reads at the ports (``fk.judge.flat.shut``).
 
 **Free data** (M30). ``data`` fields are handed to the make script and given no meaning. They
 are left out of every content key (``fk.compile.content``), so a change to ``data`` alone changes

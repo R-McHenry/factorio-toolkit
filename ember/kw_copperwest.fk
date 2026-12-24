@@ -1,0 +1,20 @@
+# Cross above the iron field, turn south through the mine screen, and
+# side-load the copper line ahead of the two green circuit banks.
+module Ridge box (0,0) (98,0) {
+  port mill: in copper-plate @(98,0,e) rate=7.5/s
+  port gap: out copper-plate @(0,0,w) rate=7.5/s
+  net copper: mill -> gap
+}
+module Crossing box (0,0) (60,64) {
+  port gap: in copper-plate @(60,0,e) rate=7.5/s
+  port approach: out copper-plate @(0,64,s) rate=7.5/s
+  net copper: gap -> approach
+}
+module Header box (0,0) (0,31) {
+  port approach: in copper-plate @(0,0,n) rate=7.5/s
+  port boards: out copper-plate @(0,31,s) rate=7.5/s
+  net copper: approach -> boards
+}
+ridge = Ridge @(212,-89)
+crossing = Crossing @(151,-89)
+header = Header @(151,-24)

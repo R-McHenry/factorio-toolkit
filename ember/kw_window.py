@@ -1,7 +1,9 @@
 """Compare common game ticks or run an observation from Kilnway.
 
+  python -B kw_window.py --brief kw_gearfront136 kw_directarms108 --end 108
   python -B kw_window.py kw_spring136 kw_watch132 --start 115 --end 132
   python -B kw_window.py --play kw_next --end 127
+  python -B kw_window.py --parallel --final-only --play kw_next98 --end 98
 """
 from pathlib import Path
 import argparse,json,re,sys
@@ -64,7 +66,7 @@ def read(stem):
     return rows
 
 
-def report(series,start=None,end=None):
+def report(series,start=None,end=None,brief=False):
     common=set.intersection(*(set(d) for d in series.values()))
     times=sorted(t for t in common if (start is None or t>=3600*start) and
                  (end is None or t<=3600*end))
@@ -72,6 +74,21 @@ def report(series,start=None,end=None):
     a,b=times[0],times[-1]
     last=next(t for t in times if t>=b-5*3600)
     print(f'Shared game minutes {a/3600:g} to {b/3600:g}. Recent window {(b-last)/3600:g} min.')
+    if brief:
+        # One row per run, always at identical ticks. Counts on the left
+        # are standing. The rest are items made during the common window.
+        products=('electric-mining-drill','inserter','long-handed-inserter','assembling-machine-1',
+                  'assembling-machine-2','engine-unit','advanced-circuit','chemical-science-pack')
+        width=max(6,max(map(len,series)))
+        print(f'{"record":<{width}}  sites ports  bots  open | drill  arms  long   AM1   AM2 motor  reds  blue | research')
+        for name,d in series.items():
+            r=d[b]
+            station=(structures(r),r['stands'].get('roboport',0),sum(r['robots']),sum(r['ghosts'].values()))
+            made=[r['made'].get(k,0)-d[a]['made'].get(k,0) for k in products]
+            tech,progress=r['research'][:2]
+            print(f'{name:<{width}} '+''.join(f'{n:6d}' for n in station)+' |'+''.join(
+                  f'{n:6d}' for n in made)+f' | {tech} {progress:.1%}')
+        return
     totals=[]
     for name,d in series.items():
         prev,now=d[a],d[b]
@@ -328,7 +345,9 @@ def furnace_supply(stem,endtick):
     monitored=set.union(*districts.values(),*(set(pair) for pair in bins.values()))
     tools={(-56,66):'west',(-16,53):'row',(0,2):'starter'}
     ports={(-106,47):'mine',(77,58):'arms',(-81,47):'steel',(127,88):'bus'}
-    wing=read_layout('kw_stores_arms.fkp')
+    snapshot=record(stem,'.plan')
+    plan=snapshot.read_text() if snapshot.exists() else ''
+    wing=read_layout('kw_armworks.fkp' if 'paste kw_armworks.fkp' in plan else 'kw_stores_arms.fkp')
     wing_sites={wing.xy(e):e.name for e in wing.entities.values()}
     reserve=(54,51)
     input_belts={(x,y) for x in range(-108,-76) for y in (55,65)}
@@ -468,19 +487,27 @@ def main():
     ap.add_argument('names',nargs='*')
     ap.add_argument('--start',type=int)
     ap.add_argument('--end',type=int,help='Absolute game minute. A preview may continue beyond the source end.')
+    ap.add_argument('--brief',action='store_true',help='Compare installed capacity and production at the same game ticks in one row per run.')
     ap.add_argument('--fronts',action='store_true',help='Check installed pieces against issued stamp orders in recorded site reads.')
     ap.add_argument('--supply',action='store_true',help='Compare construction output and both sets of starter inserters.')
     ap.add_argument('--starter',action='store_true',help='Check early build milestones and the original lab belt for misplaced items.')
     ap.add_argument('--workshops',action='store_true',help='Show full outputs and unfilled ingredient deliveries with coordinates.')
     ap.add_argument('--plan',choices=['kilnway.plan','kilnway-open.plan'],default='kilnway-open.plan')
     ap.add_argument('--play',metavar='NEW_RECORD')
+    ap.add_argument('--parallel',action='store_true',help='Play in the separate ember-parallel private field.')
+    ap.add_argument('--final-only',action='store_true',help='Omit intermediate checkpoint saves during this preview. Keep every scheduled look, interval and final save.')
     args=ap.parse_args()
+    if (args.parallel or args.final_only) and not args.play:
+        ap.error('--parallel and --final-only apply to --play only.')
+    base=BASE.with_name('ember-parallel') if args.parallel else BASE
     code=0
     if args.play:
         if not args.end:ap.error('Give the observation minute with --end.')
         import kw_looks as k
         source=window(args.end,args.plan)
         path=record(args.play,'.plan')
+        if args.parallel:
+            path=base/'plays'/path.name
         if record(args.play,'.jsonl').exists() or path.exists():ap.error('Use a fresh record name.')
         # FK resolves every relative layout and Lua reference beside the plan.
         # Use an exclusive sibling while playing and archive the copy afterward.
@@ -496,8 +523,12 @@ def main():
             def start_field(server, **options):
                 options.setdefault('rcon_timeout',60.0)
                 return start(server,**options)
-            with patch.object(Server,'start',start_field):
-                code=k.field.main(['sim','play',str(local),'--folder',str(BASE),'--new-record','--record',args.play])
+            # A short test needs one world snapshot at its observation tick.
+            # Leave all FK readings, actions and the unconditional final save intact.
+            driver=k.field.driver
+            spacing=(args.end+1)*3600 if args.final_only else driver.CHECKPOINT_TICKS
+            with patch.object(Server,'start',start_field), patch.object(driver,'CHECKPOINT_TICKS',spacing):
+                code=k.field.main(['sim','play',str(local),'--folder',str(base),'--new-record','--record',args.play])
         finally:
             if not path.exists():local.rename(path)
         if not record(args.play,'.jsonl').exists():return code or 1
@@ -507,7 +538,7 @@ def main():
     if args.play and len(rows[args.play])<2:
         print('Stopped before a second interval. Check',record(args.play,'.log'))
         return code or 1
-    report(rows,args.start,args.end)
+    report(rows,args.start,args.end,brief=args.brief)
     if args.supply:
         for name in args.names:supplies(name,rows[name],args.end)
     if args.fronts:

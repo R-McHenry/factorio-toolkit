@@ -5,26 +5,42 @@
 import Cryo, EMPlant, FluidPump, Spark, Tower from "cast.fk"
 import ChemPlant, Pumpjack from "machines.fk"
 import HeatExchanger, SteamTurbine from "power.fk"
+import Wet from "twin.fk"
+import Reader, Onto from "sushi.fk"
 
 hands = Literal<file="ents/aquilo.ent"> @(0, 0)
+module Parter box (-1, -1) (1, 1) {              # a plant with two products: one leaves by pipe, one by hand
+  m = Literal<file="ents/crafter.ent", entity=chemical-plant, recipe=ammoniacal-solution-separation> @(0, 0)
+  port ice: out ice @cells box (-1, -1) (1, 1)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+  port out2: out @m.fluid4
+}
 
 # the ocean parted, ice melted, fuel made
 sea = FluidPump<fluid=ammoniacal-solution> @(-34, -11, rot 3)
-part = ChemPlant<recipe=ammoniacal-solution-separation> @(-29, -14)
+part = Parter @(-29, -14)
 melt = ChemPlant<recipe=ice-melting> @(-24, -14)
 fuel = ChemPlant<recipe=solid-fuel-from-ammonia> @(-24, -21)
 jack = Pumpjack @(-16, -30, rot 3)
+plat = Wet<recipe=ice-platform> @(-28, -26, rot 2)              # ground to build on: the two lines cross the sea, and no other planet makes it
 net sol: sea.out -> part.in1
 net crude: jack.out -> fuel.in2
 
-# 23 MW: two towers, an exchanger and two turbines each. Rocket fuel from off the planet warms them the first time, and
-# again should they ever cool
+# 23 MW: two towers, an exchanger and two turbines each, and nothing else on their heat: rocket fuel from off the planet warms them the first
+# time, and again should they ever cool. What only must not freeze hangs on the hearth, a tower of its own, held as hot as it takes to reach the last of seven hundred pipes:
+# on one net, six hundred cold pipes took the steam away the hour they were laid
 hot1 = Tower @(-20, -23)
 hot0 = Tower @(-20, -19)
 spark1 = Spark<below=530, fuel=[{index: 1, name: rocket-fuel, quality: normal, comparator: "="}], hand=burner-inserter> @(-22, -24, rot 3)
 spark0 = Spark<below=530, fuel=[{index: 1, name: rocket-fuel, quality: normal, comparator: "="}], hand=burner-inserter> @(-22, -18, rot 3)
 wire heat1 red: hot1.temp -> spark1.gate
 wire heat0 red: hot0.temp -> spark0.gate
+hearth = Tower @(-15, 9)
+spark2 = Spark<below=450, fuel=[{index: 1, name: solid-fuel, quality: normal, comparator: "="}, {index: 2, name: rocket-fuel, quality: normal, comparator: "="}], hand=burner-inserter> @(-17, 10, rot 3)
+spark3 = Spark<below=450, fuel=[{index: 1, name: solid-fuel, quality: normal, comparator: "="}, {index: 2, name: rocket-fuel, quality: normal, comparator: "="}], hand=burner-inserter> @(-16, 11, rot 2)
+wire heat2 red: hearth.temp -> spark2.gate, spark3.gate
 x1 = HeatExchanger @(-17, -23, rot 1)
 x0 = HeatExchanger @(-17, -19, rot 1)
 t1 = SteamTurbine @(-13, -23, rot 1)
@@ -38,12 +54,38 @@ net steam0: x0.steam -> t3.steam, t4.steam
 # lithium, and the fluoroketone it goes into
 li1 = ChemPlant<recipe=lithium> @(-9, 7, rot 2)
 li2 = ChemPlant<recipe=lithium> @(-2, 7, rot 2)
-ket = Cryo<recipe=fluoroketone> @(4, 7, rot 1)
+# The coolant's maker filled every hole at once, and the quantum processor, half of whose coolant comes back, stood still with its way back full. The loop holds twelve thousand, a pack loses three:
+# it runs only while the store has few packs, and what the packs after those use up is the room the rest needs.
+module Seldom box (-2, -2) (2, 2) {
+  m = Literal<file="ents/crafter.ent", entity=cryogenic-plant, recipe=fluoroketone> @(0, 0)
+  set m: connect_to_logistic_network = true
+  set m: logistic_condition = {first_signal: {type: item, name: cryogenic-science-pack}, comparator: "<", constant: 400}
+  port in1: in @m.fluid1
+  port in3: in @m.fluid3
+  port out1: out @m.fluid4
+}
+ket = Seldom @(4, 7, rot 1)
 port brine: in lithium-brine @(1, 14, s) rate=5/s
 port fluor: in fluorine @(-3, 14, s) rate=8/s
 net brine: brine -> li1.in1, li2.in1
 net fluor: fluor -> ket.in1
-net ammonia: part.out1 -> fuel.in1, li1.in2, li2.in2, ket.in3
+net ammonia: part.out1 -> plat.wet, fuel.in1, li1.in2, li2.in2, ket.in3
+
+module Smelt box (-1, -1) (1, 1) {
+  m = Literal<file="ents/single.ent", entity=electric-furnace> @(0, 0)
+  port plate: out lithium-plate @cells box (-1, -1) (1, 1)
+}
+module Grind box (-1, -2) (0, 1) {
+  m = Literal<file="ents/single.ent", entity=recycler> @(0, 0)
+  port ice: in ice @cells box (-1, -2) (0, 1)
+  port rest: out ice @(-1, -3, s) rate=0.5/s       # it drops a cell past its end
+}
+k1 = Smelt @(-9, 3)
+k2 = Smelt @(-2, 3)
+grind = Grind @(15, 2, rot 2)             # what it gives back comes round on a belt of its own: dropped on the full one it stood still, the ice with it, and then the ammonia, the fuel and the heat
+ground = Reader @(18, 4, rot 2)          # new ice waits while that belt holds six: full, it stops the recycler for good, and one hand built late had filled it
+fresh = Onto<item=ice, limit=6, hand=fast-inserter> @(17, 2, rot 1)
+wire ground red: ground.count -> fresh.gate
 
 # the packs, and the coolers their fluoroketone comes back to
 pk1 = Cryo<recipe=cryogenic-science-pack> @(-5, -4, rot 1)
@@ -58,3 +100,6 @@ quant = EMPlant<recipe=quantum-processor> @(-5, -14)
 gun = Cryo<recipe=railgun-turret> @(-1, -20, rot 1)
 net hot: ket.out1, quant.out1, pk1.out1, pk2.out1, pk3.out1, pk4.out1 -> cool1.in1, cool2.in1
 net cold: cool1.out1, cool2.out1 -> pk1.in1, pk2.in1, pk3.in1, pk4.in1, quant.in1, gun.in1
+net rest: grind.rest -> grind.ice
+# the second furnace drops its plates past the first pack maker, which lives off the first one
+net belt limited "plates stand on their lane until a pack maker takes one, ice runs through to the recycler": part.ice, k1.plate -> melt.feed, pk1.feed, pk2.feed, pk3.feed, pk4.feed, grind.ice

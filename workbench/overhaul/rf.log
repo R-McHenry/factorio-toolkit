@@ -1,0 +1,8 @@
+placeable entities: 560
+created: 511 of 560
+signals a combinator takes: 6448
+signals on its wire: 6440
+facts: 560 entities, 18 resources, 30 fuels, 30 modules, 2572 recipes, signals asteroid-chunk 1, entity 1755, fluid 205, item 1757, quality 2, recipe 2572, space-location 2, virtual 146; never transmit virtual 8
+catalog: 560 -> 560 entities
+wrote /home/user/work/overhaul/fk/fk/facts/data/packs/bobang/facts.json, /home/user/work/overhaul/fk/fk/facts/data/packs/bobang/catalog.json, /home/user/work/overhaul/fk/fk/facts/data/packs/bobang/prototype-types.json, /home/user/work/overhaul/fk/fk/facts/data/packs/bobang/replace-groups.json (78 s)
+facts 0

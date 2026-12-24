@@ -1,0 +1,16 @@
+fkp 3 kw_steelcut
+inst cut module origin -40,63 rot 0 box -3,-8,2,1
+inst cut/next literal origin -40,63 rot 0
+inst cut/old literal origin -40,63 rot 0
+net cut/coal
+net cut/endFuel
+net cut/endRow
+net cut/iron
+e cut/next/1 transport-belt -39,63 W
+e cut/next/2 splitter -40,63 W
+e cut/next/3 transport-belt -41,63
+e cut/next/4 transport-belt -41,64 W
+e cut/next/5 transport-belt -42,64
+e cut/next/6 transport-belt -42,63
+e cut/next/7 underground-belt -41,61 ug=in
+e cut/next/8 underground-belt -41,56 ug=out

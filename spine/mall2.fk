@@ -1,32 +1,42 @@
 # The second mall (west slot 260-283): what takes red and blue circuits, steel by the hundred and concrete.
 # The same loop as mall.fk; robots bring only what comes a few at a time.
-import Reader, OntoLine, OntoAsk, Inner, Make, Off from "sushi.fk"
+import Reader, OntoLine, OntoFourE, OntoAsk, Aside, Inner, Make, After, Off from "sushi.fk"
 import Out, Port from "mall.fk"
+import Buffer from "buffer.fk"
 param m = assembling-machine-2
 param hand = fast-inserter
 param belt = transport-belt
 
-module Belts<belt> box (45, 260) (85, 280) {
-  l = Literal<file="ents/mall2belts.ent", belt=$belt, product=transport-belt> @(0, 0)
+module Ring<belt> box (0, 0) (38, 6) {
+  l = Literal<file="ents/ring38.ent", belt=$belt> @(0, 0)       # clockwise, the reader its third tile down the east side
 }
-loop = Belts<belt=$belt> @(0, 0)
+module Shelf box (0, 0) (37, 0) {
+  l = Literal<file="ents/shelf38.ent", belt=transport-belt> @(0, 0)       # the belt a side's products leave on
+}
+loop = Ring<belt=$belt> @(46, 267)
+shelfn = Shelf @(47, 261)
+shelfs = Shelf @(47, 279)
 read = Reader<belt=$belt> @(84, 269)
 outn = Out @(85, 261)
 outs = Out @(85, 279)
+storen = Buffer<entity=passive-provider-chest> @(86, 261)
+stores = Buffer<entity=passive-provider-chest> @(86, 279)
 port_ = Port @(73, 270)
 
 # parts off the bus
-gc = OntoLine<item=electronic-circuit, limit=60, hand=$hand> @(85, 267, rot 1)
-fe = OntoLine<item=iron-plate, limit=60, hand=$hand> @(85, 268, rot 1)
-st = OntoLine<item=steel-plate, limit=80, hand=$hand> @(85, 269, rot 1)
-rc = OntoLine<item=advanced-circuit, limit=50, hand=$hand> @(85, 270, rot 1)
-pu = OntoLine<item=processing-unit, limit=20, hand=$hand> @(85, 271, rot 1)
-br = OntoLine<item=stone-brick, limit=20, hand=$hand> @(85, 272, rot 1)
-cu = OntoLine<item=copper-plate, limit=40, hand=$hand> @(85, 273, rot 1)
+gc = OntoLine<item=electronic-circuit, limit=45, hand=$hand> @(85, 267, rot 1)
+fe = OntoLine<item=iron-plate, limit=38, hand=$hand> @(85, 268, rot 1)
+st = OntoLine<item=steel-plate, limit=60, hand=$hand> @(85, 269, rot 1)
+st2 = OntoLine<item=steel-plate, limit=60, hand=$hand> @(84, 266)      # the lasting power is three thousand steel: one hand took half of what the furnaces could give
+rc = OntoLine<item=advanced-circuit, limit=40, hand=$hand> @(85, 270, rot 1)
+pu = OntoLine<item=processing-unit, limit=10, hand=$hand> @(85, 271, rot 1)
+br = OntoLine<item=stone-brick, limit=10, hand=$hand> @(85, 272, rot 1)
+cu = OntoFourE<item=copper-plate, limit=130, hand=$hand, belt=$belt> @(83, 272, rot 3)      # from inside, onto the makers' lane: the other is full
 # parts robots bring
-co = OntoAsk<item=concrete, limit=40, count=100, hand=$hand> @(82, 274, rot 2)
-ee = OntoAsk<item=electric-engine-unit, limit=15, count=20, hand=$hand> @(80, 274, rot 2)
-ld = OntoAsk<item=low-density-structure, limit=25, count=20, hand=$hand> @(78, 274, rot 2)
+co = OntoAsk<item=concrete, limit=25, count=100, hand=$hand> @(82, 274, rot 2)
+ee = OntoAsk<item=electric-engine-unit, limit=8, count=20, hand=$hand> @(80, 274, rot 2)
+ld = OntoAsk<item=low-density-structure, limit=12, count=20, hand=$hand> @(78, 274, rot 2)
+ra = OntoAsk<item=advanced-circuit, limit=40, count=50, hand=$hand> @(76, 274, rot 2)      # from the store at the red rib's mouth: the bus's own come last to this slot
 
 # parts made inside the loop
 i1 = Inner<recipe=iron-gear-wheel, limit=50, m=$m, hand=$hand> @(49, 270)
@@ -36,49 +46,65 @@ i4 = Inner<recipe=speed-module, limit=4, m=$m, hand=$hand> @(58, 270)
 i5 = Inner<recipe=space-platform-foundation, limit=10, m=$m, hand=$hand> @(61, 270)
 
 # stores for robots: freight for the planets, the ships' steel
-k1 = Off<item=steel-plate, limit=1500> @(67, 268)
-k2 = Off<item=processing-unit, limit=250> @(69, 268)
+k1 = Off<item=steel-plate, limit=1500, over=45> @(67, 268)
+k2 = Off<item=processing-unit, limit=250, over=7> @(69, 268)
+# and what the makers that robots feed (wares.fk) ask for besides plates, which the kiosk on the spine keeps
+k3 = Off<item=electronic-circuit, limit=600, over=30> @(66, 272, rot 2)
+k4 = Off<item=iron-gear-wheel, limit=100, over=35> @(67, 272, rot 2)
 
 i6 = Inner<recipe=steel-chest, limit=3, m=$m, hand=$hand> @(77, 270)
 
-# products, north side
-n1 = Make<recipe=roboport, limit=5, m=$m, hand=$hand> @(48, 267)
-n2 = Make<recipe=substation, limit=20, m=$m, hand=$hand> @(51, 267)
-n3 = Make<recipe=electric-furnace, limit=50, m=$m, hand=$hand> @(54, 267)
-n4 = Make<recipe=speed-module, limit=50, m=$m, hand=$hand> @(57, 267)
-n5 = Make<recipe=productivity-module, limit=50, m=$m, hand=$hand> @(60, 267)
-n6 = Make<recipe=beacon, limit=20, m=$m, hand=$hand> @(63, 267)
+# products, north side. What red circuits there are go down a chain, each link waiting for one of the last to lie spare in the store: provider chests, centrifuges, heat pipes, reactors, the rest
+n1 = After<recipe=roboport, first=passive-provider-chest, limit=5, m=$m, hand=$hand> @(48, 267)
+n2 = After<recipe=substation, first=passive-provider-chest, limit=20, m=$m, hand=$hand> @(51, 267)
+n3 = After<recipe=electric-furnace, first=nuclear-reactor, limit=50, m=$m, hand=$hand> @(54, 267)
+n4 = After<recipe=speed-module, first=nuclear-reactor, limit=50, m=$m, hand=$hand> @(57, 267)
+n5 = After<recipe=productivity-module, first=nuclear-reactor, limit=50, m=$m, hand=$hand> @(60, 267)
+n6 = After<recipe=beacon, first=nuclear-reactor, limit=20, m=$m, hand=$hand> @(63, 267)
 n7 = Make<recipe=solar-panel, limit=50, m=$m, hand=$hand> @(66, 267)
 n8 = Make<recipe=heat-exchanger, limit=16, m=$m, hand=$hand> @(69, 267)
 n9 = Make<recipe=steam-turbine, limit=20, m=$m, hand=$hand> @(72, 267)
-n10 = Make<recipe=heat-pipe, limit=50, m=$m, hand=$hand> @(75, 267)
-n11 = Make<recipe=nuclear-reactor, limit=1, m=$m, hand=$hand> @(78, 267)
-n12 = Make<recipe=centrifuge, limit=2, m=$m, hand=$hand> @(81, 267)
+n10 = After<recipe=heat-pipe, first=centrifuge, limit=50, m=$m, hand=$hand> @(75, 267)
+n11 = Make<recipe=passive-provider-chest, limit=20, m=$m, hand=$hand> @(78, 267)      # on this side, whose store is the last of the kit's ten: it stands before the mall does (mall2_store in the plan). What eats red circuits waits for these
+n12 = After<recipe=centrifuge, first=passive-provider-chest, limit=2, m=$m, hand=$hand> @(81, 267)
 
 # products, south side
-s1 = Make<recipe=rocket-silo, limit=1, m=$m, hand=$hand> @(48, 273, rot 2)
+s1 = After<recipe=rocket-silo, first=nuclear-reactor, limit=1, m=$m, hand=$hand> @(48, 273, rot 2)      # it comes out when the silo stands: the next one is a thousand steel too
 s2 = Make<recipe=cargo-landing-pad, limit=1, m=$m, hand=$hand> @(51, 273, rot 2)
-s3 = Make<recipe=space-platform-foundation, limit=200, m=$m, hand=$hand> @(54, 273, rot 2)
-s4 = Make<recipe=space-platform-starter-pack, limit=1, m=$m, hand=$hand> @(57, 273, rot 2)
+s3 = After<recipe=space-platform-foundation, first=nuclear-reactor, limit=50, m=$m, hand=$hand> @(54, 273, rot 2)
+s4 = After<recipe=space-platform-starter-pack, first=nuclear-reactor, limit=1, m=$m, hand=$hand> @(57, 273, rot 2)
 s5 = Make<recipe=thruster, limit=4, m=$m, hand=$hand> @(60, 273, rot 2)
 s6 = Make<recipe=asteroid-collector, limit=4, m=$m, hand=$hand> @(63, 273, rot 2)
 s7 = Make<recipe=crusher, limit=4, m=$m, hand=$hand> @(66, 273, rot 2)
 s8 = Make<recipe=cargo-bay, limit=4, m=$m, hand=$hand> @(69, 273, rot 2)
-s9 = Make<recipe=passive-provider-chest, limit=10, m=$m, hand=$hand> @(72, 273, rot 2)      # the kit has ten and the ribs' stores want more
+s9 = After<recipe=nuclear-reactor, first=heat-pipe, limit=1, m=$m, hand=$hand> @(72, 273, rot 2)
+# the two that eat concrete by the thousand. The kit's ten carriers would do nothing else for hours, so these ask for a handful until there are more of them (`request` in the
+# plan); the first thousands come by builders, who stand idle by then
+c1 = Aside<item=concrete, count=10> @(49, 278, rot 2)
+c9 = Aside<item=concrete, count=10> @(73, 278, rot 2)
 
-wire counts red: read.count -> gc.gate, fe.gate, st.gate, rc.gate, pu.gate, br.gate, cu.gate, co.gate, ee.gate, ld.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate
+wire counts red: read.count -> gc.gate, fe.gate, st.gate, st2.gate, rc.gate, pu.gate, br.gate, cu.g1, cu.g2, cu.g3, cu.g4, co.gate, ee.gate, ld.gate, ra.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate, k1.gate, k2.gate, k3.gate, k4.gate
 
-port gc_: in electronic-circuit @(93, 262, e) rate=2/s
-port fe_: in iron-plate @(93, 264, e) rate=3/s
-port st_: in steel-plate @(93, 265, e) rate=3/s
-port rc_: in advanced-circuit @(93, 266, e) rate=1/s
-port pu_: in processing-unit @(93, 267, e) rate=0.5/s
-port br_: in stone-brick @(93, 271, e) rate=0.5/s
-port cu_: in copper-plate @(93, 273, e) rate=2/s
+port gc_: in electronic-circuit @(92, 262, e) rate=2/s
+port fe_: in iron-plate @(92, 264, e) rate=3/s
+port st_: in steel-plate @(92, 265, e) rate=3/s
+port rc_: in advanced-circuit @(92, 266, e) rate=1/s
+port pu_: in processing-unit @(92, 267, e) rate=0.5/s
+port br_: in stone-brick @(92, 271, e) rate=0.5/s
+port cu_: in copper-plate @(92, 273, e) rate=8/s
 net gc: gc_ -> gc.feed
 net fe: fe_ -> fe.feed
-net st: st_ -> st.feed
+net st: st_ -> st.feed, st2.feed
 net rc: rc_ -> rc.feed
 net pu: pu_ -> pu.feed
 net br: br_ -> br.feed
 net cu: cu_ -> cu.feed
+net loop limited "a hand onto the loop stops while the reader counts its limit": i1.take, i2.take, i3.take, i4.take, i5.take, i6.take -> i1.feed, i2.feed, i3.feed, i4.feed, i5.feed, i6.feed, n1.feed, n2.feed, n3.feed, n4.feed, n5.feed, n6.feed, n7.feed, n8.feed, n9.feed, n10.feed, n11.feed, n12.feed, s1.feed, s2.feed, s3.feed, s4.feed, s5.feed, s6.feed, s7.feed, s8.feed, s9.feed
+net north limited "a maker stops while the network holds its limit": n1.take, n2.take, n3.take, n4.take, n5.take, n6.take, n7.take, n8.take, n9.take, n10.take, n11.take, n12.take -> storen.fill
+net south limited "a maker stops while the network holds its limit": s1.take, s2.take, s3.take, s4.take, s5.take, s6.take, s7.take, s8.take, s9.take -> stores.fill
+
+# its light, from the port north of it: the ribs that stand between them are pasted later and take longer
+module Light box (89, 246) (95, 260) {
+  p = Literal<file="ents/mall2light.ent"> @(0, 0)
+}
+light = Light @(0, 0)

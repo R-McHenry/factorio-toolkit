@@ -1,0 +1,4 @@
+fkp 3 kw_gapport
+inst gap literal origin 0,0 rot 0
+e gap/1 small-electric-pole 98,-21
+e gap/2 roboport 101,-24

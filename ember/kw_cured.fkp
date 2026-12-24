@@ -1,55 +1,29 @@
 fkp 3 kw_cured
-inst feed module origin -55,-3 rot 0 box 0,-25,8,0
-inst feed/spine literal origin -55,-3 rot 0
-inst infill literal origin -56,23 rot 0
-inst row module origin -72,0 rot 0 box 0,-3,17,2
+inst infill module origin -56,23 rot 0 box -2,-1,21,18
+inst infill/taps literal origin -56,23 rot 0
+inst row module origin -72,0 rot 0 box 0,-28,25,2
+inst row/entry module origin -63,2 rot 0 box 0,0,0,0
+inst row/entry/belt literal origin -63,2 rot 0
 inst row/ovens literal origin -72,0 rot 0
+inst row/spine literal origin -55,-3 rot 0
+net infill/southOre
+net infill/westOre
+net row/coal
+net row/ore
+net row/take
 w 0 copper row/ovens/45 row/ovens/46
 w 0 copper row/ovens/46 row/ovens/47
 w 0 copper row/ovens/47 row/ovens/48
 w 0 copper row/ovens/48 row/ovens/49
 w 0 copper row/ovens/48 row/ovens/50
 w 0 copper row/ovens/49 row/ovens/51
-e feed/spine/1 transport-belt -55,-3
-e feed/spine/2 transport-belt -55,-4
-e feed/spine/3 transport-belt -55,-5
-e feed/spine/4 transport-belt -55,-6
-e feed/spine/5 transport-belt -55,-7
-e feed/spine/6 transport-belt -55,-8
-e feed/spine/7 transport-belt -55,-9
-e feed/spine/8 transport-belt -55,-10
-e feed/spine/9 transport-belt -55,-11
-e feed/spine/10 transport-belt -55,-12
-e feed/spine/11 transport-belt -55,-13
-e feed/spine/12 transport-belt -55,-14
-e feed/spine/13 transport-belt -55,-15
-e feed/spine/14 transport-belt -55,-16
-e feed/spine/15 transport-belt -55,-17
-e feed/spine/16 transport-belt -55,-18
-e feed/spine/17 transport-belt -55,-19
-e feed/spine/18 transport-belt -55,-20
-e feed/spine/19 transport-belt -55,-21
-e feed/spine/20 transport-belt -55,-22
-e feed/spine/21 transport-belt -55,-23
-e feed/spine/22 transport-belt -55,-24
-e feed/spine/23 transport-belt -55,-25
-e feed/spine/24 transport-belt -55,-26
-e feed/spine/25 transport-belt -55,-27
-e feed/spine/26 transport-belt -55,-28 E
-e feed/spine/27 transport-belt -54,-28 E
-e feed/spine/28 transport-belt -53,-28 E
-e feed/spine/29 transport-belt -52,-28 E
-e feed/spine/30 transport-belt -51,-28 E
-e feed/spine/31 transport-belt -50,-28 E
-e feed/spine/32 transport-belt -49,-28 E
-e feed/spine/33 transport-belt -48,-28 E
-e feed/spine/34 transport-belt -47,-28 E
-e infill/1 electric-mining-drill -56,23 W
-e infill/2 transport-belt -58,23 W
-e infill/3 electric-mining-drill -36,40
-e infill/4 transport-belt -36,38 W
-e infill/5 transport-belt -37,38 W
-e infill/6 transport-belt -38,38 W
+e infill/taps/1 electric-mining-drill -56,23 W
+e infill/taps/2 transport-belt -58,23 W
+e infill/taps/3 electric-mining-drill -36,40
+e infill/taps/4 transport-belt -36,38 W
+e infill/taps/5 transport-belt -37,38 W
+e infill/taps/6 transport-belt -38,38 W
+e row/entry/belt/1 transport-belt -63,2 E
 e row/ovens/1 stone-furnace -71,0
 e row/ovens/2 inserter -72,1 S
 e row/ovens/3 inserter -72,-2 S
@@ -101,11 +75,44 @@ e row/ovens/48 small-electric-pole -59,-2
 e row/ovens/49 small-electric-pole -55,-2
 e row/ovens/50 small-electric-pole -59,1
 e row/ovens/51 small-electric-pole -55,1
-e row/ovens/52 transport-belt -63,2 E
-e row/ovens/53 transport-belt -62,2 E
-e row/ovens/54 transport-belt -61,2 E
-e row/ovens/55 transport-belt -60,2 E
-e row/ovens/56 transport-belt -59,2 E
-e row/ovens/57 transport-belt -58,2 E
-e row/ovens/58 transport-belt -57,2 E
-e row/ovens/59 transport-belt -56,2 E
+e row/ovens/52 transport-belt -62,2 E
+e row/ovens/53 transport-belt -61,2 E
+e row/ovens/54 transport-belt -60,2 E
+e row/ovens/55 transport-belt -59,2 E
+e row/ovens/56 transport-belt -58,2 E
+e row/ovens/57 transport-belt -57,2 E
+e row/ovens/58 transport-belt -56,2 E
+e row/spine/1 transport-belt -55,-3
+e row/spine/2 transport-belt -55,-4
+e row/spine/3 transport-belt -55,-5
+e row/spine/4 transport-belt -55,-6
+e row/spine/5 transport-belt -55,-7
+e row/spine/6 transport-belt -55,-8
+e row/spine/7 transport-belt -55,-9
+e row/spine/8 transport-belt -55,-10
+e row/spine/9 transport-belt -55,-11
+e row/spine/10 transport-belt -55,-12
+e row/spine/11 transport-belt -55,-13
+e row/spine/12 transport-belt -55,-14
+e row/spine/13 transport-belt -55,-15
+e row/spine/14 transport-belt -55,-16
+e row/spine/15 transport-belt -55,-17
+e row/spine/16 transport-belt -55,-18
+e row/spine/17 transport-belt -55,-19
+e row/spine/18 transport-belt -55,-20
+e row/spine/19 transport-belt -55,-21
+e row/spine/20 transport-belt -55,-22
+e row/spine/21 transport-belt -55,-23
+e row/spine/22 transport-belt -55,-24
+e row/spine/23 transport-belt -55,-25
+e row/spine/24 transport-belt -55,-26
+e row/spine/25 transport-belt -55,-27
+e row/spine/26 transport-belt -55,-28 E
+e row/spine/27 transport-belt -54,-28 E
+e row/spine/28 transport-belt -53,-28 E
+e row/spine/29 transport-belt -52,-28 E
+e row/spine/30 transport-belt -51,-28 E
+e row/spine/31 transport-belt -50,-28 E
+e row/spine/32 transport-belt -49,-28 E
+e row/spine/33 transport-belt -48,-28 E
+e row/spine/34 transport-belt -47,-28 E
