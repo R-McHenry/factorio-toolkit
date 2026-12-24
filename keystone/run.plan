@@ -2308,13 +2308,13 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry advanced-circuit 6 in @289,191 --name steel-chest --slot 12
       when made requester-chest >= 49
       recipe @286,190 assembling-machine-2 buffer-chest
-      when have steel-chest >= 19
-      carry steel-chest 19 in @289,189 --name steel-chest --slot 11
-      when have electronic-circuit >= 57
-      carry electronic-circuit 57 in @289,190 --name steel-chest --slot 11
-      when have advanced-circuit >= 19
-      carry advanced-circuit 19 in @289,191 --name steel-chest --slot 13
-      when made buffer-chest >= 19
+      when have steel-chest >= 22
+      carry steel-chest 22 in @289,189 --name steel-chest --slot 11
+      when have electronic-circuit >= 66
+      carry electronic-circuit 66 in @289,190 --name steel-chest --slot 11
+      when have advanced-circuit >= 22
+      carry advanced-circuit 22 in @289,191 --name steel-chest --slot 13
+      when made buffer-chest >= 22
       recipe @286,190 assembling-machine-2 storage-chest
       when have steel-chest >= 6
       carry steel-chest 6 in @289,189 --name steel-chest --slot 12
@@ -2579,7 +2579,10 @@ paste out/opening_frame.fkp @0,0 ghosts
       m7_gd: paste out/guns12.fkp @453,20 ghosts force
       game --file lua/arm.lua 452,19,460,25 firearm-magazine=12
     ]
-    [ when research logistic-system and made buffer-chest >= 15      # the far ports hold turrets, rounds and robots of their own (make_front.py)
+    [ when research logistic-system and made buffer-chest >= 3
+      paste out/arms_more.fkp @0,0 ghosts      # turrets and ports by robot (make_front.py)
+    ]
+    [ when research logistic-system and made buffer-chest >= 18      # the far ports hold turrets, rounds and robots of their own (make_front.py)
       decon 217,185,217,185      # the carriers' works asks for its own red circuits from here on: hour 21 had ninety-seven carriers and not one free
       at +1m
       paste out/carriers_ask.fkp @0,0 ghosts force
@@ -2669,11 +2672,27 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +3m
       game --file lua/creep.lua back port=88,165 reach=70 keep=162,188,167,193;148,189,153,194;124,183,129,188;100,181,105,186;76,179,81,184;53,177,58,182;29,175,34,180
       sv_struck: save struck
+      when built m7_l_acid1v      # Vulcanus's thirteen ports have gone up: the mall makes one in eight minutes
       m7_n1: paste out/m10a_near.fkp @0,0 ghosts      # the northern ground, long before its works (make_front.py)
       when built m7_n1
       m7_n3: paste out/front_north.fkp @0,0 ghosts force
       when built m7_n3
       at +8m
+      when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=296,-156 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+      at +1m
+      game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=296,-156 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+      at +1m
+      game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=296,-156 reach=70 keep=285,-84,294,-77;363,-156,372,-149;299,-159,308,-152;261,-157,270,-150;315,-168,324,-161;359,-197,368,-190;369,-215,378,-208;261,-235,270,-228
+      at +4m
       when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
       game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
       at +3m
