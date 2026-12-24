@@ -39,7 +39,9 @@ R |= {"requester-chest": {"steel-chest": 1, "electronic-circuit": 3, "advanced-c
 def mix(item, n, y): return [f"  when have {item} >= {n}", f"  carry {item} {n} in @59,37 --name steel-chest"]
 # K1 of the silo's maker: concrete for the last trip and for the refined, then the refined; and the barrels filled beside R1's lubricant
 fkp = lambda name, ents, wires=(): open(os.path.join(OUT, name + ".fkp"), "w").write(f"fkp 3 {name}\n" + "".join(f"e {l}\n" for l in ents) + "".join(f"w 0 copper {w}\n" for w in wires))
-fkp("m7_home", ["h inserter 62,39 N", "c passive-provider-chest 62,40", "f assembling-machine-2 117,2 recipe=lubricant-barrel", "i inserter 116,4 S", "ic steel-chest 116,5", "o inserter 118,4 N", "oc passive-provider-chest 118,5", "p medium-electric-pole 117,6", "q medium-electric-pole 114,-2"], ["p q"])
+LIM = lambda item, n: f"connect_to_logistic_network=true logistic_condition='{{\"comparator\":\"<\",\"constant\":{n},\"first_signal\":{{\"name\":\"{item}\",\"type\":\"item\"}}}}'"
+fkp("m7_home", ["h inserter 62,39 N", "c passive-provider-chest 62,40", "f assembling-machine-2 117,2 recipe=lubricant-barrel", "i inserter 116,4 S", "ic steel-chest 116,5", "o inserter 118,4 N", "oc passive-provider-chest 118,5", "p medium-electric-pole 117,6", "q medium-electric-pole 114,-2",
+    f"oh inserter 263,-17 E {LIM('iron-ore', 400)}", "oo passive-provider-chest 262,-17"], ["p q"])      # ore off the near field's belt: all concrete wants it, and what the robots held was a remnant
 home = ["[ # what the trips carry and nothing here makes yet", "  h: paste out/m7_home.fkp @0,0 ghosts"] + job("b", "solar-panel", 29, 57) + job("b", "requester-chest", 8, 8) + job("b", "requester-chest", 8, 16) + job("b", "requester-chest", 8, 24) + job("b", "requester-chest", 10, 34) + job("b", "requester-chest", 9, 43) + job("b", "storage-chest", 6, 6) + job("b", "steam-turbine", 5, 17) + job("b", "repair-pack", 250, 250)
 turrets = ["[ # Vulcanus's turrets on a bench of their own, or the ship takes the ring's whole reserve", "  recipe @286,186 assembling-machine-2 gun-turret"]
 for _ in range(2):
@@ -84,7 +86,6 @@ fkp("silostore", [q for i, (g, bar) in enumerate(STORE) for q in (f"r{i} request
 ASK = lambda item, n: f"request_filters='{{\"sections\":[{{\"filters\":[{{\"comparator\":\"=\",\"count\":{n},\"index\":1,\"name\":\"{item}\",\"quality\":\"normal\"}}],\"index\":1}}]}}'"
 # The second reactor's fifty cells last under three hours, and it burns them hot or cold (the kit's own takes one only when it cools): from now on robots bring them
 fkp("cells", ["c requester-chest -3,-13 " + ASK("uranium-fuel-cell", 5), "i requester-chest 417,84 " + ASK("iron-plate", 200)])      # and the cells' iron: a raid took the chest with the 600 a hand had put there
-LIM = lambda item, n: f"connect_to_logistic_network=true logistic_condition='{{\"comparator\":\"<\",\"constant\":{n},\"first_signal\":{{\"name\":\"{item}\",\"type\":\"item\"}}}}'"
 # Rocket fuel for the planets' first launches, off the silo's own belt; and two of the mall's hands to a higher stock: a silo sends 25 poles only when 25 lie there
 fkp("fuel_tap", [f"h fast-inserter 298,175 N {LIM('rocket-fuel', 160)}", "c passive-provider-chest 298,176", "p medium-electric-pole 296,175"])
 fkp("mall_up", [f"a inserter 82,105 S {LIM('big-electric-pole', 60)}", f"b inserter 110,13 E {LIM('steel-chest', 40)}"])
