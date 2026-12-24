@@ -1,0 +1,998 @@
+# The run, m7 to gleba, in one plan (written by make_run.py)
+from m6s
+# ---- m7
+paste out/mall_up.fkp @0,0 ghosts
+paste out/fuel_tap.fkp @0,0 ghosts
+[ when made requester-chest >= 1 and research logistic-system
+  decon -3,-13,-3,-13
+  at +40s
+  paste out/cells.fkp @0,0 ghosts
+]
+[ when made requester-chest >= 8
+  paste out/silostore.fkp @0,0 ghosts
+]
+[ # what the trips carry and nothing here makes yet
+  m7_h: paste out/m7_home.fkp @0,0 ghosts
+  recipe @286,190 assembling-machine-2 solar-panel
+  when have copper-plate >= 70
+  carry copper-plate 70 in @289,189 --name steel-chest --slot 0
+  when have steel-plate >= 70
+  carry steel-plate 70 in @289,190 --name steel-chest --slot 0
+  when have electronic-circuit >= 210
+  carry electronic-circuit 200 in @289,191 --name steel-chest --slot 0
+  carry electronic-circuit 10 in @289,191 --name steel-chest --slot 1
+  when made solar-panel >= 42
+  recipe @286,190 assembling-machine-2 requester-chest
+  when have steel-chest >= 8
+  carry steel-chest 8 in @289,189 --name steel-chest --slot 1
+  when have electronic-circuit >= 24
+  carry electronic-circuit 24 in @289,190 --name steel-chest --slot 1
+  when have advanced-circuit >= 8
+  carry advanced-circuit 8 in @289,191 --name steel-chest --slot 2
+  when made requester-chest >= 8
+  recipe @286,190 assembling-machine-2 requester-chest
+  when have steel-chest >= 8
+  carry steel-chest 8 in @289,189 --name steel-chest --slot 2
+  when have electronic-circuit >= 24
+  carry electronic-circuit 24 in @289,190 --name steel-chest --slot 2
+  when have advanced-circuit >= 8
+  carry advanced-circuit 8 in @289,191 --name steel-chest --slot 3
+  when made requester-chest >= 16
+  recipe @286,190 assembling-machine-2 requester-chest
+  when have steel-chest >= 8
+  carry steel-chest 8 in @289,189 --name steel-chest --slot 3
+  when have electronic-circuit >= 24
+  carry electronic-circuit 24 in @289,190 --name steel-chest --slot 3
+  when have advanced-circuit >= 8
+  carry advanced-circuit 8 in @289,191 --name steel-chest --slot 4
+  when made requester-chest >= 24
+  recipe @286,190 assembling-machine-2 storage-chest
+  when have steel-chest >= 6
+  carry steel-chest 6 in @289,189 --name steel-chest --slot 4
+  when have electronic-circuit >= 18
+  carry electronic-circuit 18 in @289,190 --name steel-chest --slot 4
+  when have advanced-circuit >= 6
+  carry advanced-circuit 6 in @289,191 --name steel-chest --slot 5
+  when made storage-chest >= 6
+  recipe @286,190 assembling-machine-2 steam-turbine
+  when have copper-plate >= 200
+  carry copper-plate 100 in @289,189 --name steel-chest --slot 5
+  carry copper-plate 100 in @289,189 --name steel-chest --slot 6
+  when have iron-gear-wheel >= 200
+  carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 5
+  carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 6
+  when have pipe >= 80
+  carry pipe 80 in @289,191 --name steel-chest --slot 6
+  when made steam-turbine >= 4
+  recipe @286,190 assembling-machine-2 repair-pack
+  when have iron-gear-wheel >= 140
+  carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 7
+  carry iron-gear-wheel 40 in @289,189 --name steel-chest --slot 8
+  when have electronic-circuit >= 140
+  carry electronic-circuit 140 in @289,190 --name steel-chest --slot 7
+]
+[ when built m7_h
+  recipe @286,194 assembling-machine-2 barrel
+  when have steel-plate >= 10
+  carry steel-plate 10 in @289,193 --name steel-chest --slot 0
+  when made barrel >= 10
+  carry barrel 10 in @116,5 --name steel-chest --slot 0
+  recipe @286,194 assembling-machine-2 iron-stick
+  when have iron-plate >= 60
+  carry iron-plate 60 in @289,193 --name steel-chest --slot 1
+  when have iron-stick >= 120
+  recipe @286,194 assembling-machine-2 cargo-landing-pad
+  when have steel-plate >= 25
+  carry steel-plate 25 in @289,193 --name steel-chest --slot 2
+  when have processing-unit >= 10
+  carry processing-unit 10 in @289,194 --name steel-chest --slot 0
+  when have concrete >= 200
+  carry concrete 100 in @289,195 --name steel-chest --slot 0
+  carry concrete 100 in @289,195 --name steel-chest --slot 1
+  when made cargo-landing-pad >= 2
+  recipe @286,194 assembling-machine-2 radar
+  when have iron-plate >= 40
+  carry iron-plate 40 in @289,193 --name steel-chest --slot 3
+  when have iron-gear-wheel >= 20
+  carry iron-gear-wheel 20 in @289,194 --name steel-chest --slot 1
+  when have electronic-circuit >= 20
+  carry electronic-circuit 20 in @289,195 --name steel-chest --slot 2
+]
+[ when built m7_h
+  when have stone-brick >= 500 and have iron-ore >= 160
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 0
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 1
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 2
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 3
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 4
+  carry iron-ore 50 in @59,37 --name steel-chest --slot 5
+  carry iron-ore 50 in @59,37 --name steel-chest --slot 6
+  carry iron-ore 50 in @59,37 --name steel-chest --slot 7
+  carry iron-ore 10 in @59,37 --name steel-chest --slot 8
+  at +5m
+  when have stone-brick >= 270
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 9
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 10
+  carry stone-brick 70 in @59,37 --name steel-chest --slot 11
+  when have concrete >= 1290 and have iron-stick >= 112
+  recipe @62,37 assembling-machine-2 refined-concrete
+  when have concrete >= 280
+  carry concrete 100 in @59,37 --name steel-chest --slot 12
+  carry concrete 100 in @59,37 --name steel-chest --slot 13
+  carry concrete 80 in @59,37 --name steel-chest --slot 14
+  when have iron-stick >= 112
+  carry iron-stick 100 in @59,37 --name steel-chest --slot 15
+  carry iron-stick 12 in @59,37 --name steel-chest --slot 16
+  when have steel-plate >= 14
+  carry steel-plate 14 in @59,37 --name steel-chest --slot 17
+]
+[ when built m7_h and have advanced-circuit >= 120      # carriers for the planet: M4's robot works make them still
+  carry advanced-circuit 120 in @217,185 --name steel-chest --slot 0
+  when have advanced-circuit >= 120
+  at +12m
+  carry advanced-circuit 120 in @217,185 --name steel-chest --slot 1
+]
+[ # the ship asks for its own needs and the first trip, and its magazine press goes past its 1,700
+  paste out/m7_tap.fkp @0,0 ghosts
+  paste out/rounds_up.fkp @0,0 ghosts on platform-2
+  game --file out/cargo_vulcanus.lua hub=swallow trip=own as=own
+  game --file out/cargo_vulcanus.lua hub=swallow trip=1
+  m7_sent: game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>2500,ice>100,spidertron>0 vulcanus:quiet>36000
+]
+[ when research physical-projectile-damage-5 and research weapon-shooting-speed-4 and research planet-discovery-vulcanus and done m7_sent      # below that the worm wins
+  game --file spider.lua requests clear
+  game --file spider.lua go 150,120 200,150 278,188
+  at +5m
+  at +2m
+  game --file spider.lua trash unrequested=yes
+  at +3m
+  game --file spider.lua trash unrequested=no
+  m7_foldv: game --file spider.lua list      # it boards when a rocket stands ready (the beat at the plan's end)
+  when stands spidertron < 1           # a spider still at home has "arrived" too
+  m7_latev: game --file spider.lua list
+  when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
+  paste out/m7_mark.fkp @0,0 ghosts      # a radar by the silo: it ends the three beats
+  game --file out/cargo_vulcanus.lua hub=swallow trip=0
+  game --file spider.lua drop platform=swallow x=-2 y=-20 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=14 storage-chest=3 medium-electric-pole=18 requester-chest=3 inserter=3
+  at +30s
+  game --file spider.lua empty x=0 y=-10 radius=6
+  game --file spider.lua drop platform=swallow x=0 y=-14 spiders=0 firearm-magazine=800
+  at +20s
+  game --file spider.lua drop platform=swallow x=3 y=-14 spiders=0 firearm-magazine=800
+  at +20s
+  at +20s
+  game --file spider.lua empty x=0 y=-10 radius=10
+  at +1m
+  game --file spider.lua go 14,-60 14,-139
+  at +5s
+  when arrived kit-spider
+  m7_wh0: paste out/worm_block.fkp @0,-150 ghosts force on vulcanus
+  game --file ../spine/lua/arm.lua surface=vulcanus 0,-150,27,-131 firearm-magazine=9
+  when built m7_wh0
+  at +7m
+  m7_wh1: paste out/worm_bait.fkp @4,-162 ghosts force on vulcanus
+  game --file ../spine/lua/arm.lua surface=vulcanus 4,-162,11,-161 firearm-magazine=10
+  when built m7_wh1
+  at +40s
+  game --file spider.lua go 14,-95
+  at +5s
+  when arrived kit-spider
+  at +7m      # its round takes four
+  game --file spider.lua go 14,-139
+  at +5s
+  when arrived kit-spider
+  decon 0,-163,10,-127 on vulcanus
+  decon 18,-163,28,-127 on vulcanus
+  decon 11,-163,17,-145 on vulcanus
+  decon 11,-135,17,-127 on vulcanus
+  at +6m
+  game --file spider.lua go 14,-95 -12,-60
+  at +5s
+  when arrived kit-spider
+  game --file spider.lua go -2,-32
+  at +5s
+  when arrived kit-spider
+  game --file spider.lua empty x=-2 y=-20 radius=6
+  at +20s
+  m7_yard1: paste ../spine/out/vulcanus_yard.fkp @0,0 ghosts on vulcanus
+  when built m7_yard1
+  carry logistic-robot 10 in @8,-38 --name roboport on vulcanus
+  game --file out/cargo_vulcanus.lua pad=-10,-42 trip=rounds as=rounds
+  game --file out/cargo_vulcanus.lua pad=-10,-42 trip=2
+  paste out/rounds_as.fkp @0,0 ghosts on platform-2      # the press back to its 1,700: `loaded` waits for the plates it would go on eating
+  game --file out/cargo_vulcanus.lua hub=swallow trip=home as=own
+  game --file out/cargo_vulcanus.lua hub=swallow trip=2
+  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:quiet>60,ice>100
+  m7_works1: paste ../spine/out/vulcanus.fkp @0,0 ghosts on vulcanus
+  game --file spider.lua go 50,20 100,60 146,72 100,60 50,20 -2,-32     # it shows the ground the lines cross
+  when built m7_works1
+  game --file out/cargo_vulcanus.lua pad=-10,-42 trip=3
+  game --file out/cargo_vulcanus.lua hub=swallow trip=3
+  m7_coal1v: paste ../spine/out/vulcan_coal.fkp @0,0 ghosts on vulcanus
+  m7_lime1v: paste ../spine/out/vulcan_calcite.fkp @0,0 ghosts on vulcanus
+  m7_acid1v: paste ../spine/out/vulcan_acid.fkp @0,0 ghosts on vulcanus
+  paste ../spine/out/vulcanus_first.fkp @0,0 ghosts on vulcanus      # iron and the drills' maker: the rocks' ore goes no further than two foundries and a drill or three
+  m7_wo: paste out/ore_way.fkp @0,0 ghosts force on vulcanus
+  game --file spider.lua go -2,-32
+  at +5s
+  when arrived kit-spider
+  game --file spider.lua trash gun-turret firearm-magazine      # into the works' store
+  when built m7_wo
+  at +3m
+  m7_wt: paste out/worm_guns.fkp @-34,-182 ghosts force on vulcanus
+  game --file ../spine/lua/arm.lua surface=vulcanus -34,-182,-3,-169 firearm-magazine=10
+  when built m7_wt
+  at +9m
+  m7_wu: paste out/worm_bait.fkp @-26,-200 ghosts force on vulcanus
+  game --file ../spine/lua/arm.lua surface=vulcanus -26,-200,-19,-199 firearm-magazine=10
+  at +15m      # its round takes nine
+  game --file out/cargo_vulcanus.lua pad=-10,-42 trip=0 as=rounds
+  decon -34,-182,-3,-169 on vulcanus
+  game --file spider.lua go -12,-100 -33,-133 -42,-212
+  at +5s
+  when arrived kit-spider
+  game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them
+  at +3m
+  m7_ore1v: paste ../spine/out/vulcan_ore.fkp @0,0 ghosts on vulcanus
+  # two more fields of rocks: the first foundry and the first big drill take 70 carbide between them, and the packs' belt fills first
+  game --file spider.lua go -33,-133 -42,-212 -72,-226
+  at +5s
+  when arrived kit-spider
+  game --file spider.lua clear radius=20
+  at +2m
+  game --file spider.lua go -42,-212 -33,-133 4,-238
+  at +5s
+  when arrived kit-spider
+  game --file spider.lua clear radius=20
+  at +2m
+  game --file spider.lua go -33,-133 -10,-70
+  at +5s
+  when arrived kit-spider
+  game --file spider.lua trash tungsten-ore stone iron-ore copper-ore gun-turret firearm-magazine
+  when built m7_ore1v
+  m7_cast1v: paste ../spine/out/vulcanus_cast.fkp @0,0 ghosts on vulcanus
+  when built m7_coal1v and built m7_acid1v and built m7_lime1v and built m7_cast1v
+  game --file out/cargo_vulcanus.lua pad=-10,-42 trip=4
+  game --file out/cargo_vulcanus.lua hub=swallow trip=4
+  m7_silo1v: paste ../spine/out/vulcanus_silo.fkp @0,0 ghosts on vulcanus
+  when built m7_silo1v
+  decon 7,-46,11,-44 on vulcanus                # the silo's maker: left standing, it hoards the rockets' parts for a second one
+  decon 8,-43,8,-42 on vulcanus
+  # and what the works go on needing; what they make for the other planets waits in their chests
+  game --file out/cargo_vulcanus.lua pad=-10,-42 trip=keep
+  game --file out/cargo_vulcanus.lua hub=swallow trip=0
+  game --file out/cargo_vulcanus.lua hub=swallow trip=keep as=vulcanus
+  game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=vulcanus as=home
+  sv_m7: save m7
+]
+# ---- fulgora
+[ when built sv_m7
+  (
+    [ # concrete for the pad, trip 2 and the silo
+      recipe @62,37 assembling-machine-2 concrete
+      when have stone-brick >= 500 and have iron-ore >= 100
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 18
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 19
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 20
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 21
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 22
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 23
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 24
+      at +5m
+      when have stone-brick >= 250 and have iron-ore >= 50
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 25
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 26
+      carry stone-brick 50 in @59,37 --name steel-chest --slot 27
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 28
+    ]
+    [ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)
+      recipe @286,190 assembling-machine-2 fast-transport-belt
+      when have iron-gear-wheel >= 1700
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 9
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 10
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 11
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 12
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 13
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 14
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 15
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 16
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 17
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 18
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 19
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 20
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 21
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 22
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 23
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 24
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 25
+      when have transport-belt >= 340
+      carry transport-belt 100 in @289,190 --name steel-chest --slot 8
+      carry transport-belt 100 in @289,190 --name steel-chest --slot 9
+      carry transport-belt 100 in @289,190 --name steel-chest --slot 10
+      carry transport-belt 40 in @289,190 --name steel-chest --slot 11
+      when made fast-transport-belt >= 340
+      recipe @286,190 assembling-machine-2 offshore-pump
+      when have iron-gear-wheel >= 8
+      carry iron-gear-wheel 8 in @289,189 --name steel-chest --slot 26
+      when have pipe >= 12
+      carry pipe 12 in @289,190 --name steel-chest --slot 12
+      when made offshore-pump >= 4
+      recipe @286,190 assembling-machine-2 steam-engine
+      when have iron-plate >= 80
+      carry iron-plate 80 in @289,189 --name steel-chest --slot 27
+      when have iron-gear-wheel >= 64
+      carry iron-gear-wheel 64 in @289,190 --name steel-chest --slot 13
+      when have pipe >= 40
+      carry pipe 40 in @289,191 --name steel-chest --slot 7
+      when made steam-engine >= 8
+      recipe @286,190 assembling-machine-2 fast-splitter
+      when have iron-gear-wheel >= 10
+      carry iron-gear-wheel 10 in @289,189 --name steel-chest --slot 28
+      when have electronic-circuit >= 10
+      carry electronic-circuit 10 in @289,190 --name steel-chest --slot 14
+      when have splitter >= 1
+      carry splitter 1 in @289,191 --name steel-chest --slot 8
+    ]
+    [ # bench c
+      recipe @286,194 assembling-machine-2 cargo-landing-pad
+      when have steel-plate >= 25
+      carry steel-plate 25 in @289,193 --name steel-chest --slot 4
+      when have processing-unit >= 10
+      carry processing-unit 10 in @289,194 --name steel-chest --slot 2
+      when have concrete >= 200
+      carry concrete 100 in @289,195 --name steel-chest --slot 3
+      carry concrete 100 in @289,195 --name steel-chest --slot 4
+      when made cargo-landing-pad >= 3
+      recipe @286,194 assembling-machine-2 copper-cable
+      when have copper-plate >= 120
+      carry copper-plate 100 in @289,193 --name steel-chest --slot 5
+      carry copper-plate 20 in @289,193 --name steel-chest --slot 6
+      when have copper-cable >= 240
+      recipe @286,194 assembling-machine-2 lightning-rod
+      when have steel-plate >= 176
+      carry steel-plate 100 in @289,193 --name steel-chest --slot 7
+      carry steel-plate 76 in @289,193 --name steel-chest --slot 8
+      when have copper-cable >= 264
+      carry copper-cable 200 in @289,194 --name steel-chest --slot 3
+      carry copper-cable 64 in @289,194 --name steel-chest --slot 4
+      when have stone-brick >= 88
+      carry stone-brick 88 in @289,195 --name steel-chest --slot 5
+      when made lightning-rod >= 22
+      recipe @286,194 assembling-machine-2 boiler
+      when have pipe >= 16
+      carry pipe 16 in @289,193 --name steel-chest --slot 9
+      when have stone-furnace >= 4
+      carry stone-furnace 4 in @289,194 --name steel-chest --slot 5
+      when made boiler >= 4
+      recipe @286,194 assembling-machine-2 substation
+      when have steel-plate >= 30
+      carry steel-plate 30 in @289,193 --name steel-chest --slot 10
+      when have copper-cable >= 18
+      carry copper-cable 18 in @289,194 --name steel-chest --slot 6
+      when have advanced-circuit >= 15
+      carry advanced-circuit 15 in @289,195 --name steel-chest --slot 6
+      when made substation >= 4
+      recipe @286,194 assembling-machine-2 requester-chest
+      when have steel-chest >= 6
+      carry steel-chest 6 in @289,193 --name steel-chest --slot 11
+      when have electronic-circuit >= 18
+      carry electronic-circuit 18 in @289,194 --name steel-chest --slot 7
+      when have advanced-circuit >= 6
+      carry advanced-circuit 6 in @289,195 --name steel-chest --slot 7
+      when made requester-chest >= 30
+      recipe @286,194 assembling-machine-2 storage-chest
+      when have steel-chest >= 4
+      carry steel-chest 4 in @289,193 --name steel-chest --slot 12
+      when have electronic-circuit >= 12
+      carry electronic-circuit 12 in @289,194 --name steel-chest --slot 8
+      when have advanced-circuit >= 4
+      carry advanced-circuit 4 in @289,195 --name steel-chest --slot 8
+    ]
+    [ # the silo's maker: accumulators
+      recipe @66,37 assembling-machine-2 accumulator
+      when have iron-plate >= 240
+      carry iron-plate 100 in @69,36 --name steel-chest --slot 0
+      carry iron-plate 100 in @69,36 --name steel-chest --slot 1
+      carry iron-plate 40 in @69,36 --name steel-chest --slot 2
+      when have battery >= 600
+      carry battery 200 in @69,37 --name steel-chest --slot 0
+      carry battery 200 in @69,37 --name steel-chest --slot 1
+      carry battery 200 in @69,37 --name steel-chest --slot 2
+    ]
+    [ # and the bulk hands, with the last of the gears
+      when made accumulator >= 120
+      recipe @66,37 assembling-machine-2 bulk-inserter
+      when have iron-gear-wheel >= 450
+      carry iron-gear-wheel 100 in @69,36 --name steel-chest --slot 3
+      carry iron-gear-wheel 100 in @69,36 --name steel-chest --slot 4
+      carry iron-gear-wheel 100 in @69,36 --name steel-chest --slot 5
+      carry iron-gear-wheel 100 in @69,36 --name steel-chest --slot 6
+      carry iron-gear-wheel 50 in @69,36 --name steel-chest --slot 7
+      when have electronic-circuit >= 450
+      carry electronic-circuit 200 in @69,37 --name steel-chest --slot 3
+      carry electronic-circuit 200 in @69,37 --name steel-chest --slot 4
+      carry electronic-circuit 50 in @69,37 --name steel-chest --slot 5
+      when have fast-inserter >= 30
+      carry fast-inserter 30 in @69,38 --name steel-chest --slot 0
+      at +2m
+      when have advanced-circuit >= 30
+      carry advanced-circuit 30 in @69,38 --name steel-chest --slot 1
+    ]
+    [ when research planet-discovery-fulgora
+      game --file out/cargo_fulgora.lua hub=swallow trip=1
+      game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:spidertron>0 fulgora:quiet>36000
+      game --file spider.lua go -2,-32
+      game --file spider.lua trash unrequested=yes
+      at +1h
+      game --file spider.lua trash unrequested=no
+      fulgora_foldf: game --file spider.lua list
+      at +25m
+      fulgora_latef: game --file spider.lua list
+      when arrived spider-f              # up, over and down again: the three beats at the plan's end see to it
+      paste out/fulgora_mark.fkp @0,0 ghosts
+      game --file out/cargo_fulgora.lua hub=swallow trip=0
+      game --file spider.lua drop platform=swallow x=-12 y=2 spiders=0 accumulator=53 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2
+      at +30s
+      game --file spider.lua empty x=-12 y=-4 radius=12 unit=spider-f
+      at +40s
+      fulgora_yard1f: paste ../spine/out/fulgora_base.fkp @0,0 ghosts on fulgora
+      at +1m
+      game --file spider.lua go 2,-14 unit=spider-f      # its robots reach 21 cells: the west side first, then the east
+      when built fulgora_yard1f
+      carry logistic-robot 10 in @14,-6 --name roboport on fulgora
+      game --file out/cargo_fulgora.lua pad=-4,-10 trip=2
+      game --file out/cargo_fulgora.lua hub=swallow trip=2
+      game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<1000 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:loaded fulgora:quiet>60
+      fulgora_scrap1: paste ../spine/out/scrap.fkp @0,0 ghosts on fulgora
+      when built fulgora_scrap1
+      game --file out/cargo_fulgora.lua pad=-4,-10 trip=3
+      game --file out/cargo_fulgora.lua hub=swallow trip=3
+      fulgora_works1f: paste ../spine/out/fulgora.fkp @0,0 ghosts on fulgora
+      when built fulgora_works1f
+      game --file out/cargo_fulgora.lua pad=-4,-10 trip=4
+      game --file out/cargo_fulgora.lua hub=swallow trip=4
+      fulgora_silo1f: paste ../spine/out/fulgora_silo.fkp @0,0 ghosts on fulgora
+      when built fulgora_silo1f
+      decon 13,-14,17,-12 on fulgora                # the silo's maker: left standing, it hoards the rockets' parts for a second one
+      decon 14,-11,14,-10 on fulgora
+      game --file out/cargo_fulgora.lua pad=-4,-10 trip=keep
+      game --file out/cargo_fulgora.lua hub=swallow trip=0
+      game --file out/cargo_fulgora.lua hub=swallow trip=keep as=fulgora
+      game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=fulgora as=home2
+      sv_fulgora: save fulgora
+    ]
+  )
+]
+# ---- gleba
+[ when built sv_fulgora
+  (
+    [ # concrete for the pad, the towers and the silo
+      recipe @62,37 assembling-machine-2 concrete
+      when have stone-brick >= 500 and have iron-ore >= 100
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 29
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 30
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 31
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 32
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 33
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 34
+      carry iron-ore 50 in @59,37 --name steel-chest --slot 35
+      at +5m
+      when have stone-brick >= 150 and have iron-ore >= 30
+      carry stone-brick 100 in @59,37 --name steel-chest --slot 36
+      carry stone-brick 50 in @59,37 --name steel-chest --slot 37
+      carry iron-ore 30 in @59,37 --name steel-chest --slot 38
+    ]
+    [ # rockets for the spider: two to a sulfur and a coal, two plates each
+      gleba_rk: paste out/rockets.fkp @0,0 ghosts
+      when built gleba_rk and research rocketry
+      when have sulfur >= 90
+      carry sulfur 50 in @72,35 --name steel-chest --slot 0
+      carry sulfur 40 in @72,35 --name steel-chest --slot 1
+      carry coal 50 in @74,35 --name steel-chest --slot 0
+      carry coal 40 in @74,35 --name steel-chest --slot 1
+      carry iron-plate 100 in @77,35 --name steel-chest --slot 0
+      carry iron-plate 100 in @77,35 --name steel-chest --slot 1
+      carry iron-plate 100 in @77,35 --name steel-chest --slot 2
+      carry iron-plate 60 in @77,35 --name steel-chest --slot 3
+      at +10m
+      when have sulfur >= 90
+      carry sulfur 50 in @72,35 --name steel-chest --slot 2
+      carry sulfur 40 in @72,35 --name steel-chest --slot 3
+      carry coal 50 in @74,35 --name steel-chest --slot 2
+      carry coal 40 in @74,35 --name steel-chest --slot 3
+      carry iron-plate 100 in @77,35 --name steel-chest --slot 4
+      carry iron-plate 100 in @77,35 --name steel-chest --slot 5
+      carry iron-plate 100 in @77,35 --name steel-chest --slot 6
+      carry iron-plate 60 in @77,35 --name steel-chest --slot 7
+    ]
+    [ # ground for the wet places: fifty stone to a cell
+      recipe @66,37 assembling-machine-2 landfill
+      when have stone >= 1900
+      carry stone 50 in @69,36 --name steel-chest --slot 8
+      carry stone 50 in @69,36 --name steel-chest --slot 9
+      carry stone 50 in @69,36 --name steel-chest --slot 10
+      carry stone 50 in @69,36 --name steel-chest --slot 11
+      carry stone 50 in @69,36 --name steel-chest --slot 12
+      carry stone 50 in @69,36 --name steel-chest --slot 13
+      carry stone 50 in @69,36 --name steel-chest --slot 14
+      carry stone 50 in @69,36 --name steel-chest --slot 15
+      carry stone 50 in @69,36 --name steel-chest --slot 16
+      carry stone 50 in @69,36 --name steel-chest --slot 17
+      carry stone 50 in @69,36 --name steel-chest --slot 18
+      carry stone 50 in @69,36 --name steel-chest --slot 19
+      carry stone 50 in @69,36 --name steel-chest --slot 20
+      carry stone 50 in @69,36 --name steel-chest --slot 21
+      carry stone 50 in @69,36 --name steel-chest --slot 22
+      carry stone 50 in @69,36 --name steel-chest --slot 23
+      carry stone 50 in @69,36 --name steel-chest --slot 24
+      carry stone 50 in @69,36 --name steel-chest --slot 25
+      carry stone 50 in @69,36 --name steel-chest --slot 26
+      carry stone 50 in @69,36 --name steel-chest --slot 27
+      carry stone 50 in @69,36 --name steel-chest --slot 28
+      carry stone 50 in @69,36 --name steel-chest --slot 29
+      carry stone 50 in @69,36 --name steel-chest --slot 30
+      carry stone 50 in @69,36 --name steel-chest --slot 31
+      carry stone 50 in @69,36 --name steel-chest --slot 32
+      carry stone 50 in @69,36 --name steel-chest --slot 33
+      carry stone 50 in @69,36 --name steel-chest --slot 34
+      carry stone 50 in @69,36 --name steel-chest --slot 35
+      carry stone 50 in @69,36 --name steel-chest --slot 36
+      carry stone 50 in @69,36 --name steel-chest --slot 37
+      carry stone 50 in @69,36 --name steel-chest --slot 38
+      carry stone 50 in @69,36 --name steel-chest --slot 39
+      carry stone 50 in @69,36 --name steel-chest --slot 40
+      carry stone 50 in @69,36 --name steel-chest --slot 41
+      carry stone 50 in @69,36 --name steel-chest --slot 42
+      carry stone 50 in @69,36 --name steel-chest --slot 43
+      carry stone 50 in @69,36 --name steel-chest --slot 44
+      carry stone 50 in @69,36 --name steel-chest --slot 45
+      when made landfill >= 38
+      recipe @66,37 assembling-machine-2 landfill
+      when have stone >= 1900
+      carry stone 50 in @69,36 --name steel-chest --slot 46
+      carry stone 50 in @69,36 --name steel-chest --slot 47
+      carry stone 50 in @69,36 --name steel-chest --slot 0
+      carry stone 50 in @69,36 --name steel-chest --slot 1
+      carry stone 50 in @69,36 --name steel-chest --slot 2
+      carry stone 50 in @69,36 --name steel-chest --slot 3
+      carry stone 50 in @69,36 --name steel-chest --slot 4
+      carry stone 50 in @69,36 --name steel-chest --slot 5
+      carry stone 50 in @69,36 --name steel-chest --slot 6
+      carry stone 50 in @69,36 --name steel-chest --slot 7
+      carry stone 50 in @69,36 --name steel-chest --slot 8
+      carry stone 50 in @69,36 --name steel-chest --slot 9
+      carry stone 50 in @69,36 --name steel-chest --slot 10
+      carry stone 50 in @69,36 --name steel-chest --slot 11
+      carry stone 50 in @69,36 --name steel-chest --slot 12
+      carry stone 50 in @69,36 --name steel-chest --slot 13
+      carry stone 50 in @69,36 --name steel-chest --slot 14
+      carry stone 50 in @69,36 --name steel-chest --slot 15
+      carry stone 50 in @69,36 --name steel-chest --slot 16
+      carry stone 50 in @69,36 --name steel-chest --slot 17
+      carry stone 50 in @69,36 --name steel-chest --slot 18
+      carry stone 50 in @69,36 --name steel-chest --slot 19
+      carry stone 50 in @69,36 --name steel-chest --slot 20
+      carry stone 50 in @69,36 --name steel-chest --slot 21
+      carry stone 50 in @69,36 --name steel-chest --slot 22
+      carry stone 50 in @69,36 --name steel-chest --slot 23
+      carry stone 50 in @69,36 --name steel-chest --slot 24
+      carry stone 50 in @69,36 --name steel-chest --slot 25
+      carry stone 50 in @69,36 --name steel-chest --slot 26
+      carry stone 50 in @69,36 --name steel-chest --slot 27
+      carry stone 50 in @69,36 --name steel-chest --slot 28
+      carry stone 50 in @69,36 --name steel-chest --slot 29
+      carry stone 50 in @69,36 --name steel-chest --slot 30
+      carry stone 50 in @69,36 --name steel-chest --slot 31
+      carry stone 50 in @69,36 --name steel-chest --slot 32
+      carry stone 50 in @69,36 --name steel-chest --slot 33
+      carry stone 50 in @69,36 --name steel-chest --slot 34
+      carry stone 50 in @69,36 --name steel-chest --slot 35
+      when made landfill >= 76
+      recipe @66,37 assembling-machine-2 landfill
+      when have stone >= 1900
+      carry stone 50 in @69,36 --name steel-chest --slot 36
+      carry stone 50 in @69,36 --name steel-chest --slot 37
+      carry stone 50 in @69,36 --name steel-chest --slot 38
+      carry stone 50 in @69,36 --name steel-chest --slot 39
+      carry stone 50 in @69,36 --name steel-chest --slot 40
+      carry stone 50 in @69,36 --name steel-chest --slot 41
+      carry stone 50 in @69,36 --name steel-chest --slot 42
+      carry stone 50 in @69,36 --name steel-chest --slot 43
+      carry stone 50 in @69,36 --name steel-chest --slot 44
+      carry stone 50 in @69,36 --name steel-chest --slot 45
+      carry stone 50 in @69,36 --name steel-chest --slot 46
+      carry stone 50 in @69,36 --name steel-chest --slot 47
+      carry stone 50 in @69,36 --name steel-chest --slot 0
+      carry stone 50 in @69,36 --name steel-chest --slot 1
+      carry stone 50 in @69,36 --name steel-chest --slot 2
+      carry stone 50 in @69,36 --name steel-chest --slot 3
+      carry stone 50 in @69,36 --name steel-chest --slot 4
+      carry stone 50 in @69,36 --name steel-chest --slot 5
+      carry stone 50 in @69,36 --name steel-chest --slot 6
+      carry stone 50 in @69,36 --name steel-chest --slot 7
+      carry stone 50 in @69,36 --name steel-chest --slot 8
+      carry stone 50 in @69,36 --name steel-chest --slot 9
+      carry stone 50 in @69,36 --name steel-chest --slot 10
+      carry stone 50 in @69,36 --name steel-chest --slot 11
+      carry stone 50 in @69,36 --name steel-chest --slot 12
+      carry stone 50 in @69,36 --name steel-chest --slot 13
+      carry stone 50 in @69,36 --name steel-chest --slot 14
+      carry stone 50 in @69,36 --name steel-chest --slot 15
+      carry stone 50 in @69,36 --name steel-chest --slot 16
+      carry stone 50 in @69,36 --name steel-chest --slot 17
+      carry stone 50 in @69,36 --name steel-chest --slot 18
+      carry stone 50 in @69,36 --name steel-chest --slot 19
+      carry stone 50 in @69,36 --name steel-chest --slot 20
+      carry stone 50 in @69,36 --name steel-chest --slot 21
+      carry stone 50 in @69,36 --name steel-chest --slot 22
+      carry stone 50 in @69,36 --name steel-chest --slot 23
+      carry stone 50 in @69,36 --name steel-chest --slot 24
+      carry stone 50 in @69,36 --name steel-chest --slot 25
+      when made landfill >= 114
+      recipe @66,37 assembling-machine-2 landfill
+      when have stone >= 1900
+      carry stone 50 in @69,36 --name steel-chest --slot 26
+      carry stone 50 in @69,36 --name steel-chest --slot 27
+      carry stone 50 in @69,36 --name steel-chest --slot 28
+      carry stone 50 in @69,36 --name steel-chest --slot 29
+      carry stone 50 in @69,36 --name steel-chest --slot 30
+      carry stone 50 in @69,36 --name steel-chest --slot 31
+      carry stone 50 in @69,36 --name steel-chest --slot 32
+      carry stone 50 in @69,36 --name steel-chest --slot 33
+      carry stone 50 in @69,36 --name steel-chest --slot 34
+      carry stone 50 in @69,36 --name steel-chest --slot 35
+      carry stone 50 in @69,36 --name steel-chest --slot 36
+      carry stone 50 in @69,36 --name steel-chest --slot 37
+      carry stone 50 in @69,36 --name steel-chest --slot 38
+      carry stone 50 in @69,36 --name steel-chest --slot 39
+      carry stone 50 in @69,36 --name steel-chest --slot 40
+      carry stone 50 in @69,36 --name steel-chest --slot 41
+      carry stone 50 in @69,36 --name steel-chest --slot 42
+      carry stone 50 in @69,36 --name steel-chest --slot 43
+      carry stone 50 in @69,36 --name steel-chest --slot 44
+      carry stone 50 in @69,36 --name steel-chest --slot 45
+      carry stone 50 in @69,36 --name steel-chest --slot 46
+      carry stone 50 in @69,36 --name steel-chest --slot 47
+      carry stone 50 in @69,36 --name steel-chest --slot 0
+      carry stone 50 in @69,36 --name steel-chest --slot 1
+      carry stone 50 in @69,36 --name steel-chest --slot 2
+      carry stone 50 in @69,36 --name steel-chest --slot 3
+      carry stone 50 in @69,36 --name steel-chest --slot 4
+      carry stone 50 in @69,36 --name steel-chest --slot 5
+      carry stone 50 in @69,36 --name steel-chest --slot 6
+      carry stone 50 in @69,36 --name steel-chest --slot 7
+      carry stone 50 in @69,36 --name steel-chest --slot 8
+      carry stone 50 in @69,36 --name steel-chest --slot 9
+      carry stone 50 in @69,36 --name steel-chest --slot 10
+      carry stone 50 in @69,36 --name steel-chest --slot 11
+      carry stone 50 in @69,36 --name steel-chest --slot 12
+      carry stone 50 in @69,36 --name steel-chest --slot 13
+      carry stone 50 in @69,36 --name steel-chest --slot 14
+      carry stone 50 in @69,36 --name steel-chest --slot 15
+      when made landfill >= 152
+      recipe @66,37 assembling-machine-2 landfill
+      when have stone >= 1900
+      carry stone 50 in @69,36 --name steel-chest --slot 16
+      carry stone 50 in @69,36 --name steel-chest --slot 17
+      carry stone 50 in @69,36 --name steel-chest --slot 18
+      carry stone 50 in @69,36 --name steel-chest --slot 19
+      carry stone 50 in @69,36 --name steel-chest --slot 20
+      carry stone 50 in @69,36 --name steel-chest --slot 21
+      carry stone 50 in @69,36 --name steel-chest --slot 22
+      carry stone 50 in @69,36 --name steel-chest --slot 23
+      carry stone 50 in @69,36 --name steel-chest --slot 24
+      carry stone 50 in @69,36 --name steel-chest --slot 25
+      carry stone 50 in @69,36 --name steel-chest --slot 26
+      carry stone 50 in @69,36 --name steel-chest --slot 27
+      carry stone 50 in @69,36 --name steel-chest --slot 28
+      carry stone 50 in @69,36 --name steel-chest --slot 29
+      carry stone 50 in @69,36 --name steel-chest --slot 30
+      carry stone 50 in @69,36 --name steel-chest --slot 31
+      carry stone 50 in @69,36 --name steel-chest --slot 32
+      carry stone 50 in @69,36 --name steel-chest --slot 33
+      carry stone 50 in @69,36 --name steel-chest --slot 34
+      carry stone 50 in @69,36 --name steel-chest --slot 35
+      carry stone 50 in @69,36 --name steel-chest --slot 36
+      carry stone 50 in @69,36 --name steel-chest --slot 37
+      carry stone 50 in @69,36 --name steel-chest --slot 38
+      carry stone 50 in @69,36 --name steel-chest --slot 39
+      carry stone 50 in @69,36 --name steel-chest --slot 40
+      carry stone 50 in @69,36 --name steel-chest --slot 41
+      carry stone 50 in @69,36 --name steel-chest --slot 42
+      carry stone 50 in @69,36 --name steel-chest --slot 43
+      carry stone 50 in @69,36 --name steel-chest --slot 44
+      carry stone 50 in @69,36 --name steel-chest --slot 45
+      carry stone 50 in @69,36 --name steel-chest --slot 46
+      carry stone 50 in @69,36 --name steel-chest --slot 47
+      carry stone 50 in @69,36 --name steel-chest --slot 0
+      carry stone 50 in @69,36 --name steel-chest --slot 1
+      carry stone 50 in @69,36 --name steel-chest --slot 2
+      carry stone 50 in @69,36 --name steel-chest --slot 3
+      carry stone 50 in @69,36 --name steel-chest --slot 4
+      carry stone 50 in @69,36 --name steel-chest --slot 5
+    ]
+    [ # bench c
+      recipe @286,194 assembling-machine-2 cargo-landing-pad
+      when have steel-plate >= 25
+      carry steel-plate 25 in @289,193 --name steel-chest --slot 13
+      when have processing-unit >= 10
+      carry processing-unit 10 in @289,194 --name steel-chest --slot 9
+      when have concrete >= 200
+      carry concrete 100 in @289,195 --name steel-chest --slot 9
+      carry concrete 100 in @289,195 --name steel-chest --slot 10
+      when made cargo-landing-pad >= 4
+      recipe @286,194 assembling-machine-2 boiler
+      when have pipe >= 24
+      carry pipe 24 in @289,193 --name steel-chest --slot 14
+      when have stone-furnace >= 6
+      carry stone-furnace 6 in @289,194 --name steel-chest --slot 10
+      when made boiler >= 10
+      recipe @286,194 assembling-machine-2 heat-pipe
+      when have copper-plate >= 360
+      carry copper-plate 100 in @289,193 --name steel-chest --slot 15
+      carry copper-plate 100 in @289,193 --name steel-chest --slot 16
+      carry copper-plate 100 in @289,193 --name steel-chest --slot 17
+      carry copper-plate 60 in @289,193 --name steel-chest --slot 18
+      when have steel-plate >= 180
+      carry steel-plate 100 in @289,194 --name steel-chest --slot 11
+      carry steel-plate 80 in @289,194 --name steel-chest --slot 12
+      when made heat-pipe >= 24
+      recipe @286,194 assembling-machine-2 burner-inserter
+      when have iron-plate >= 1
+      carry iron-plate 1 in @289,193 --name steel-chest --slot 19
+      when have iron-gear-wheel >= 1
+      carry iron-gear-wheel 1 in @289,194 --name steel-chest --slot 13
+      when made burner-inserter >= 1
+      when research heating-tower      # opened by the first copper stromatolite the spider picks: the ship waits over Nauvis for them
+      recipe @286,194 assembling-machine-2 heating-tower
+      when have boiler >= 6
+      carry boiler 6 in @289,193 --name steel-chest --slot 20
+      when have heat-pipe >= 15
+      carry heat-pipe 15 in @289,194 --name steel-chest --slot 14
+      when have concrete >= 60
+      carry concrete 60 in @289,195 --name steel-chest --slot 11
+    ]
+    [ # bench b
+      recipe @286,190 assembling-machine-2 requester-chest
+      when have steel-chest >= 7
+      carry steel-chest 7 in @289,189 --name steel-chest --slot 29
+      when have electronic-circuit >= 21
+      carry electronic-circuit 21 in @289,190 --name steel-chest --slot 15
+      when have advanced-circuit >= 7
+      carry advanced-circuit 7 in @289,191 --name steel-chest --slot 9
+      when made requester-chest >= 37
+      recipe @286,190 assembling-machine-2 requester-chest
+      when have steel-chest >= 7
+      carry steel-chest 7 in @289,189 --name steel-chest --slot 30
+      when have electronic-circuit >= 21
+      carry electronic-circuit 21 in @289,190 --name steel-chest --slot 16
+      when have advanced-circuit >= 7
+      carry advanced-circuit 7 in @289,191 --name steel-chest --slot 10
+      when made requester-chest >= 44
+      recipe @286,190 assembling-machine-2 storage-chest
+      when have steel-chest >= 4
+      carry steel-chest 4 in @289,189 --name steel-chest --slot 31
+      when have electronic-circuit >= 12
+      carry electronic-circuit 12 in @289,190 --name steel-chest --slot 17
+      when have advanced-circuit >= 4
+      carry advanced-circuit 4 in @289,191 --name steel-chest --slot 11
+      when made storage-chest >= 14
+      recipe @286,190 assembling-machine-2 solar-panel
+      when have copper-plate >= 55
+      carry copper-plate 55 in @289,189 --name steel-chest --slot 32
+      when have steel-plate >= 55
+      carry steel-plate 55 in @289,190 --name steel-chest --slot 18
+      when have electronic-circuit >= 165
+      carry electronic-circuit 165 in @289,191 --name steel-chest --slot 12
+      when made solar-panel >= 53
+      recipe @286,190 assembling-machine-2 heat-exchanger
+      when have copper-plate >= 200
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 33
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 34
+      when have steel-plate >= 20
+      carry steel-plate 20 in @289,190 --name steel-chest --slot 19
+      when have pipe >= 20
+      carry pipe 20 in @289,191 --name steel-chest --slot 13
+      when made heat-exchanger >= 5
+      recipe @286,190 assembling-machine-2 steam-turbine
+      when have copper-plate >= 200
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 35
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 36
+      when have iron-gear-wheel >= 200
+      carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 20
+      carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 21
+      when have pipe >= 80
+      carry pipe 80 in @289,191 --name steel-chest --slot 14
+      when made steam-turbine >= 20
+      when research productivity-module
+      recipe @286,190 assembling-machine-2 productivity-module
+      when have advanced-circuit >= 40
+      carry advanced-circuit 40 in @289,189 --name steel-chest --slot 37
+      when have electronic-circuit >= 40
+      carry electronic-circuit 40 in @289,190 --name steel-chest --slot 22
+      when made productivity-module >= 8
+      recipe @286,190 assembling-machine-2 repair-pack
+      when have iron-gear-wheel >= 100
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 38
+      when have electronic-circuit >= 100
+      carry electronic-circuit 100 in @289,190 --name steel-chest --slot 23
+    ]
+    [ when research planet-discovery-gleba
+      game --file out/cargo_gleba.lua hub=swallow trip=1
+      game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 fulgora:spidertron>0,keeps gleba:quiet>36000
+      game --file spider.lua go -5,-3 unit=spider-f
+      game --file spider.lua trash unrequested=yes unit=spider-f
+      at +1h
+      game --file spider.lua trash unrequested=no unit=spider-f
+      gleba_foldg: game --file spider.lua list
+      at +25m
+      gleba_lateg: game --file spider.lua list
+      when arrived spider-g              # up, over and down again: the three beats at the plan's end see to it
+      paste out/gleba_mark.fkp @0,0 ghosts
+      game --file out/cargo_gleba.lua hub=swallow trip=0
+      game --file spider.lua drop platform=swallow x=-104 y=-280 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=11 storage-chest=4 medium-electric-pole=22 requester-chest=4 inserter=5 assembling-machine-2=1 passive-provider-chest=1
+      game --file spider.lua drop platform=swallow x=-100 y=-286 spiders=0 rocket=100
+      at +30s
+      game --file spider.lua empty x=-102 y=-286 radius=12 unit=spider-g
+      at +40s
+      gleba_yard1g: paste ../spine/out/gleba_yard.fkp @0,0 ghosts on gleba
+      game --file spider.lua go -94,-286 unit=spider-g
+      at +2m
+      game --file spider.lua go -76,-284 unit=spider-g      # the east side of the yard, out of reach from where it stood
+      when built gleba_yard1g
+      carry logistic-robot 10 in @-70,-285 --name roboport on gleba
+      # it cannot ride armed, and only a port's robots fill its launchers: ten of its own go into the store, and the port sends for them
+      game --file spider.lua requests construction-robot=0:40 unit=spider-g
+      request @-70,-285 roboport construction-robot=10 on gleba
+      game --file spider.lua trash rocket unit=spider-g
+      at +2m
+      game --file spider.lua requests rocket=drop trash=no unit=spider-g      # or it throws out what they load
+      game --file ../spine/lua/launchers.lua rocket 25              # and it shoots by itself what comes within 36 cells, nests too
+      game --file out/cargo_gleba.lua pad=-84,-278 trip=2
+      game --file out/cargo_gleba.lua hub=swallow trip=2
+      game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<1000 nauvis:loaded,firearm-magazine>1600,ice>100 gleba:quiet>60
+      gleba_heat1g: paste ../spine/out/gleba_heat.fkp @0,0 ghosts on gleba          # before any more ports: the yard's panels feed one, and with six on them no robot flew
+      at +6m      # ten robots of the yard's load its launchers first: at two minutes it walked off empty and died
+      # a planet's first techs are the first of each wild thing picked, in this order; the fruit lies till it is spoilage, which the farm towers and the
+      # first nutrients are made of
+      game --file spider.lua go -70,-300 -60,-275 -20,-262 12,-250 unit=spider-g
+      at +5s
+      when arrived spider-g
+      game --file ../spine/lua/pick.lua gleba 16,-247 iron-stromatolite
+      at +2m
+      game --file spider.lua go 12,-212 unit=spider-g
+      at +5s
+      when arrived spider-g
+      game --file ../spine/lua/pick.lua gleba 12,-212 jellystem most=27
+      at +2m
+      game --file spider.lua go 12,-250 -20,-262 -60,-275 -100,-300 -105,-312 unit=spider-g
+      at +5s
+      when arrived spider-g
+      game --file ../spine/lua/pick.lua gleba -105,-314 copper-stromatolite cuttlepop
+      at +2m
+      game --file spider.lua go -90,-300 unit=spider-g
+      at +5s
+      when arrived spider-g
+      game --file ../spine/lua/pick.lua gleba -84,-316 yumako-tree
+      at +2m
+      game --file spider.lua trash yumako jellynut spoilage iron-ore copper-ore stone unit=spider-g
+      game --file spider.lua go -76,-284 unit=spider-g
+      at +2m
+      when built gleba_heat1g                      # the rockets come on the same trip as the heat
+      at +10m                                # and it is warm by then
+      # the nests between the works and the yumako field, before anything is built there. A rocket flies 36 cells and what comes out reaches 25 at most:
+      # it stands 33 off each and lets them come. With thirty rockets, 17 cells from one, it died
+      game --file ../spine/lua/launchers.lua rocket 40
+      at +4m
+      game --file spider.lua go -100,-300 -98,-328 unit=spider-g
+      at +5s
+      when arrived spider-g
+      at +90s
+      game --file spider.lua go -100,-338 -118,-376 -125,-397 unit=spider-g
+      at +5s
+      when arrived spider-g
+      at +90s
+      game --file spider.lua go -130,-380 -100,-338 -100,-300 -76,-284 unit=spider-g
+      # the works first, down to the choppers, and only then what bears: fruit rots in an hour, and the towers pick the wild trees on their plots, some
+      # eight hundred fruit, the moment they have power. Those give the first seeds
+      game --file ../spine/out/gleba_fill.lua clear
+      at +4m
+      game --file ../spine/out/gleba_fill.lua
+      at +2m
+      gleba_works1g: paste out/gleba.fkp @0,0 ghosts on gleba
+      game --file out/cargo_gleba.lua pad=-84,-278 trip=3
+      game --file out/cargo_gleba.lua hub=swallow trip=3
+      # both fields on their own soil: ports and poles, then ground under the belts, then the belts
+      gleba_jports1g: paste ../spine/out/gleba_jelly_ports.fkp @0,0 ghosts on gleba
+      gleba_yports1g: paste ../spine/out/gleba_yumako_ports.fkp @0,0 ghosts on gleba
+      when built gleba_jports1g and built gleba_yports1g
+      game --file ../spine/out/gleba_jelly_fill.lua clear
+      game --file ../spine/out/gleba_yumako_fill.lua clear
+      at +4m
+      game --file ../spine/out/gleba_jelly_fill.lua
+      game --file ../spine/out/gleba_yumako_fill.lua
+      when built gleba_works1g
+      gleba_mods1g: paste out/mods_gleba.fkp @0,0 ghosts on gleba
+      paste out/guard_gleba.fkp @0,0 ghosts on gleba         # turrets round the loop, before the first egg
+      game --file ../spine/lua/arm.lua surface=gleba -88,-294,-56,-282 firearm-magazine=10
+      carry spoilage 100 in @-57,-285 --name assembling-machine-2 on gleba      # by hand once: the chest that feeds it comes with the chambers
+      at +6m
+      gleba_jelly1g: paste ../spine/out/gleba_jelly.fkp @0,0 ghosts on gleba
+      gleba_yumako1g: paste ../spine/out/gleba_yumako.fkp @0,0 ghosts on gleba
+      when built gleba_jelly1g and built gleba_yumako1g      # the towers last: with three hundred belts still to come they had picked the wild trees, and every seed rotted in its fruit
+      gleba_jpick1g: paste ../spine/out/gleba_jelly_tower.fkp @0,0 ghosts on gleba
+      gleba_ypick1g: paste ../spine/out/gleba_yumako_tower.fkp @0,0 ghosts on gleba
+      when built gleba_jpick1g and built gleba_ypick1g
+      when research biochamber               # the first ten nutrients
+      at +40m                                # fruit runs, seeds go back to the fields; nothing here has a clock running before the first egg
+      # eggs last a quarter of an hour: one nest, straight home, and the chambers
+      game --file ../spine/lua/launchers.lua rocket 40
+      at +4m
+      game --file spider.lua go -60,-275 -20,-262 12,-300 12,-330 24,-432 unit=spider-g
+      at +5s
+      when arrived spider-g
+      at +30s
+      game --file spider.lua go 24,-450 unit=spider-g
+      at +5s
+      when arrived spider-g
+      at +10s
+      game --file ../spine/lua/pick.lua gleba 24,-467 item-on-ground
+      at +20s
+      game --file spider.lua go 24,-432 12,-330 12,-300 -20,-262 -60,-275 -76,-284 unit=spider-g
+      at +5s
+      when arrived spider-g
+      game --file spider.lua trash pentapod-egg unit=spider-g
+      gleba_first1g: paste ../spine/out/gleba_first.fkp @0,0 ghosts on gleba        # bioflux, the maker of nutrients, a breeder of eggs; the rest lives on them
+      when built gleba_first1g
+      gleba_more1g: paste ../spine/out/gleba_more.fkp @0,0 ghosts on gleba
+      when built gleba_more1g
+      at +10m                                                # chambers for choppers give half as many seeds again
+      decon -74,-297,-74,-297 on gleba
+      decon -66,-297,-66,-297 on gleba
+      at +1m
+      gleba_chop1g: paste ../spine/out/gleba_chop.fkp @0,0 ghosts on gleba
+      game --file ../spine/lua/launchers.lua rocket 40
+      at +4m
+      game --file spider.lua go -126,-276 -120,-214 unit=spider-g      # the nests west and east of the works, a minute or two for each
+      at +2m
+      game --file spider.lua go -126,-276 -200,-276 -265,-276 unit=spider-g
+      at +2m
+      game --file spider.lua go -126,-276 -90,-290 -60,-275 -20,-262 40,-170 60,-140 unit=spider-g
+      at +2m
+      game --file spider.lua go 12,-250 -20,-262 -60,-275 -76,-284 unit=spider-g
+      when research agricultural-science-pack                # twenty-five bioflux
+      at +10m
+      gleba_cells1g: paste ../spine/out/gleba_cells.fkp @0,0 ghosts on gleba
+      when built gleba_cells1g
+      game --file out/cargo_gleba.lua pad=-84,-278 trip=4
+      game --file out/cargo_gleba.lua hub=swallow trip=4
+      gleba_silo1g: paste ../spine/out/gleba_silo.fkp @0,0 ghosts on gleba
+      when built gleba_silo1g
+      decon -76,-274,-73,-272 on gleba              # the silo's maker: left standing, it hoards the rockets' parts for a second one
+      decon -72,-273,-72,-272 on gleba
+      game --file out/cargo_gleba.lua pad=-84,-278 trip=keep
+      game --file out/cargo_gleba.lua hub=swallow trip=0
+      game --file out/cargo_gleba.lua hub=swallow trip=keep as=gleba
+      game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=gleba as=home3
+      game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<500 nauvis:firearm-magazine>1100,ice>100,low-density-structure>60,processing-unit>60 gleba:agricultural-science-pack>450      # straight there and back: the packs spoil in an hour, and "loaded" would wait for a full press and a thousand plates; what it does wait for is its rounds and the parts of the rocket that sends the packs up
+      sv_gleba: save gleba
+    ]
+  )
+]
+on m7_keep repeat 1m when alert no-research do research radar repair-pack space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba
+on m7_boardv repeat 5m when done m7_foldv and stands spidertron >= 1 do game --file lua/spider.lua board x=286 y=178 ship=swallow aboard=cargo-landing-pad:1,roboport:1,solar-panel:14,storage-chest:3,requester-chest:3,medium-electric-pole:18,inserter:3,construction-robot:50,logistic-robot:10,gun-turret:190,firearm-magazine:1600
+on m7_upv repeat 10m when done m7_foldv and stands radar < 1 do game --file lua/spider.lua launch x=286 y=178 platform=swallow with=spidertron
+on m7_downv repeat 10m when done m7_latev and stands radar < 1 do game --file lua/spider.lua drop platform=swallow over=vulcanus x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=190
+on m7_landv repeat 1m when done m7_latev and stands radar < 1 do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
+on m7_tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
+on fulgora_keep repeat 1m when alert no-research and built sv_m7 do research planet-discovery-fulgora electric-energy-accumulators bulk-inserter logistics-2 planet-discovery-gleba
+on fulgora_boardf repeat 5m when done fulgora_foldf and stands radar < 2 and built sv_m7 do game --file lua/spider.lua board x=0 y=-42 surface=vulcanus ship=swallow aboard=accumulator:53,cargo-landing-pad:1,roboport:2,storage-chest:3,requester-chest:3,medium-electric-pole:24,inserter:3,substation:2,lightning-rod:7,construction-robot:50,logistic-robot:10
+on fulgora_upf repeat 10m when done fulgora_foldf and stands radar < 2 and built sv_m7 do game --file lua/spider.lua launch x=0 y=-42 platform=swallow surface=vulcanus with=spidertron
+on fulgora_downf repeat 10m when done fulgora_latef and stands radar < 2 and built sv_m7 do game --file lua/spider.lua drop platform=swallow over=fulgora x=-12 y=-10 construction-robot=50 logistic-robot=10 cargo-landing-pad=1 roboport=2 lightning-rod=7
+on fulgora_landf repeat 1m when done fulgora_latef and stands radar < 2 and built sv_m7 do game --file spider.lua deploy surface=fulgora x=-12 y=-10 radius=6 label=spider-f
+on gleba_keep repeat 1m when alert no-research and built sv_fulgora do research rocketry productivity-module planet-discovery-gleba
+on gleba_boardg repeat 5m when done gleba_foldg and stands radar < 3 and built sv_fulgora do game --file lua/spider.lua board x=6 y=-10 unit=spider-f surface=fulgora ship=swallow aboard=cargo-landing-pad:1,roboport:1,solar-panel:11,storage-chest:4,medium-electric-pole:22,requester-chest:4,inserter:5,assembling-machine-2:1,passive-provider-chest:1,rocket:100,construction-robot:50,logistic-robot:10
+on gleba_upg repeat 10m when done gleba_foldg and stands radar < 3 and built sv_fulgora do game --file lua/spider.lua launch x=6 y=-10 platform=swallow surface=fulgora with=spidertron
+on gleba_downg repeat 10m when done gleba_lateg and stands radar < 3 and built sv_fulgora do game --file lua/spider.lua drop platform=swallow over=gleba x=-102 y=-292 construction-robot=50 logistic-robot=10
+on gleba_landg repeat 1m when done gleba_lateg and stands radar < 3 and built sv_fulgora do game --file spider.lua deploy surface=gleba x=-102 y=-292 radius=6 label=spider-g
+end +1800m

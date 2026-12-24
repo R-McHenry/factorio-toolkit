@@ -94,3 +94,15 @@
 - **One reactor is 40 MW, and the base asks that much at hour 7.** `lua/plant.lua` shows cells, heat and load. `make_react.py` sets a second one beside it.
 - **Two kinds of packs on one lane stop each other** as soon as a study wants only one of them: white comes down only when the last military study is done.
 - **A drill on uranium is refused before uranium mining is known; a request to a pad in the second it is built is answered "gone".**
+- **Two orders into one chest get the same slots, and what comes second goes home**: 445 of 500 circuits, half an ore order, the wall and grenade chests. `make_run.py` gives every order slots of its own (`slots()`, stack sizes in `ents/stacks.txt`).
+- **A silo sends the least load a list names or nothing.** Twenty-five poles with twenty-one in stock, ninety circuits still lacking of a hundred with a least load of a hundred, ten panels asked for by ghosts: each held a ship for hours. So: stock limits above every list (`mall_up`), the least load halved (`base.least`), the last pieces of a hull asked for by hand (`lua/ask.lua`).
+- **What a hull asks for blocks every other platform until all of it can be made.** The freighter's thrusters wanted the white packs of the station whose panels waited behind them.
+- **Does the plan study what it makes?** `lab/known.py` reads the joined plan and answers; repair packs, radars and solar panels were missing.
+- **`stands` counts Nauvis, `arrived` is true of a spider that never left**: it gets a new name on each planet, and boards only when the hub holds its first load (`aboard=`).
+- **A works whose hands ask the network needs the network over it**: the centrifuges stood 6 cells outside every roboport's 25 and did nothing for four hours.
+- **A requester asking for one cell at a time is a reactor's death** when the cells are made 440 cells away: the robot flies longer than a cell lasts, power sinks, the robots' ports with it.
+- **The home coal pit is dug out at hour 13**; M4's branch and with it the rocket fuel hung on it (`make_coalturn.py`).
+- **One pole on a worm's ground wakes it.** The ore line's northernmost pole stood 7 cells inside; a third of the works went before the block was up.
+- **On Gleba turrets find no ground** (wetland), the spider's rockets do the work; it waits six minutes for its launchers to be loaded, or it dies on its first walk. Twenty-five rockets fill a launch.
+- **Fulgora's lightning takes a piece now and then**: a trip counted to the last pole stands unfinished.
+- Look for a repeated count when a landing is rehearsed with freight stood in: my own stand-ins (what flies, what counts as flown) cost three plays.

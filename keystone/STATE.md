@@ -16,9 +16,19 @@ All of it from ghosts, in one play of the joined plan from R1 on (`make_run.py l
 | the silo | 7:35 | a rocket ten minutes later |
 | M8b | 7:42, whole 8:07 | platform floor, 250 in stock and the belts full |
 | M6 | station whole 8:25 | nine launches; white packs in the labs at 8:31 |
-| the freighter | being played | on the bench whole after 30 launches |
+| the freighter | whole at 16:09 in the second chain, 11:50 in the first | the second chain lost some five hours to a study queue that has been put right since |
 
-**Vulcanus on the bench** (from the freighter's save, goods lent): landing, the first worm dead with the spider unhurt, the yard, the works of trip 2, trip 3 delivered. The second worm took its stand there; the cure (block out of reach, bait, bullet damage 5) is measured and drawn, not yet played in the plan. Fulgora's stage is drawn after it.
+**The planets, each on a bench from the landing on** (freight stood in for, `lab/landbench.py`, `lab/m7bench.py`):
+
+| planet | played | what it gave |
+|---|---|---|
+| Vulcanus | landing, first worm, yard, works, second worm (86 of 105 turrets left), ore, foundries, packs | about 7 h of game with the freight really flown for part of it |
+| Fulgora | landing to its own silo in 3:32 | packs from about 2:50; 17 a minute measured before |
+| Gleba | landing to packs in 2:36 | 37 a minute over 50 minutes (`lab/gleba.sh`) |
+
+**Being played now**: the chain from the freighter on (`run_m7r.plan` in `.game/raid`, Vulcanus to Gleba, freight and all), on what the stages before really gave but for a hundred fuel cells.
+
+**Drawn, not played**: M10, the launch yard: `m10a` (light oil out of coal and rocket fuel beside the far coal; its module measured on a bench: 99 light oil a second), `m10b` (structures cast from ore), `m10c` (both Processors in the place of M4's circuit works, on its belts). Compiled on `h15.json`, the base as it stood at hour 15. Still to write: its plan, its three silos, the foundries and plants brought home.
 
 ## What the plays overturned
 - **The raid is out.** M3 creeps to the nests from roboport to roboport, a depot of turrets at the last port, blocks placed where the nests are when the order is given (`make_creep.py`, `lua/creep.lua`): 7 to 40 turrets a run.
@@ -35,7 +45,7 @@ All of it from ghosts, in one play of the joined plan from R1 on (`make_run.py l
 
 | stages | standing |
 |---|---|
-| M5a: uranium and fuel cells | drawn (`make_m5a.py`, Spine's works); not played |
+| M5a: uranium and fuel cells; the second reactor | **played**: 200 cells in five hours |
 | M10, M12: LowDensity, Processors, Quantum, FusionPlant | modules on the **bench** |
 | the works of Vulcanus, Fulgora, Aquilo | Spine's works **measured free on our map's planets** (`notes/planets.md`) |
 | M5, M9, M10, M11, M13, B2 | *estimated* |
@@ -49,10 +59,10 @@ All of it from ghosts, in one play of the joined plan from R1 on (`make_run.py l
 - Not drawn: making ammunition aboard, its power (S5) and its thruster fluids (S6).
 
 ## What to do next
-- See the freighter, then `m7.plan` and `fulgora.plan`, through from the play's own save.
-- M5a has not been seen working (its big poles stood on cliffs; moved).
+- See `run_m7r.plan` through; then the whole from the kit (`run.plan`), for the fixes of the evening have not been played from the start.
+- M10's plan; how the planets' packs reach the labs (the pad's one hand takes white packs only); purple and yellow.
 - M5, the big plant (Spine's `nuclear.fkp`, 480 MW): needed by M10 at about hour 16.
-- Gleba, M10 and what feeds the launch yard are still arithmetic. Ram's own fluids, power and ammunition works are not drawn.
+- M9 (purple, yellow), M11 to M13 and B2 are still arithmetic. Ram's own fluids, power and ammunition works are not drawn.
 
 ## Known gaps
 - M3, M4 and all after are compiled on `m1.json` with each other's files kept off, not on a reading of the base as it stands.
