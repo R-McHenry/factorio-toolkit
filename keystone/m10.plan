@@ -29,6 +29,7 @@ from fulgora
   at +15s
   paste out/coal_turn2.fkp @0,0 ghosts force
   paste out/steel_taps.fkp @0,0 ghosts
+  paste out/iron_share.fkp @0,0 ghosts force
 ]
 game --file ../spine/lua/limit.lua 303,185 6000      # platform floor: the far makers stood at 1,100
 game --file ../spine/lua/limit.lua 304,185 6000

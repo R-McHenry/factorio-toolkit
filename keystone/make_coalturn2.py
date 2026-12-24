@@ -6,3 +6,5 @@ open(os.path.join(OUT, "coal_turn2.fkp"), "w").write("fkp 3 coal_turn2\n" + "".j
 # And steel for the robots, whose one hand by the mall gives 50 a minute at best: two on the far steel, which stands full once the floor's first thousand tiles are made, and one on M4's.
 lim = lambda n: "connect_to_logistic_network=true logistic_condition='" + '{"comparator":"<","constant":%d,"first_signal":{"name":"steel-plate","type":"item"}}' % n + "'"
 open(os.path.join(OUT, "steel_taps.fkp"), "w").write("fkp 3 steel_taps\n" + "".join(f"e h{i} fast-inserter {x},{y} {d} {lim(n)}\ne c{i} passive-provider-chest {a},{b}\n" for i, (x, y, d, a, b, n) in enumerate([(451, -85, "N", 451, -84, 4000), (455, -85, "N", 455, -84, 4000), (134, 121, "W", 135, 121, 1500)])))
+# And the three iron lines at x 156..158 shared out: 156, which feeds the northern Processors, hangs on the smelter row whose ore ran out first; its neighbours stand full.
+open(os.path.join(OUT, "iron_share.fkp"), "w").write("fkp 3 iron_share\ne a splitter 157,66 S\ne b splitter 156,70 S\n")
