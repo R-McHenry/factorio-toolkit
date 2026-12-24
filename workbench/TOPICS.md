@@ -19,12 +19,13 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
 - **A raised-rail four-way with no crossings**, only splits and merges, with the same port as the flat ones. Two routes would then clash only
   when they share a way in or a way out: 42 of 66 pairs could run at once, against 26 on flat track. Needs production science.
 
-## Investigated: rails in the toolkit (`RAILS.md`)
+## Under way: rails in the toolkit (branch `claude/rails`, notes in `RAILS.md`)
 
-- A generated junction works as a wrapped module after two small toolkit fixes: 125 of 125 pieces right in the game, built and as ghosts.
-- A rail port is a point with one of 16 angles, not a tile edge. A train net is a network, not a flow; nets join where ports kiss, and a kiss
-  between two networks is an error.
-- Next: rail interfaces, then the train net with its signals. After that a train network can be used in a run.
+- **Rail router, built:** joins two rail ports round obstacles, one track or a pair laid together. In the game, 22 of 22 routes over random walls
+  were right, and the game's own train pathfinder drives each one. It does not yet cross other tracks in a tested way.
+- **Being built:** rail ports (straight angles first) that meet by kissing or by routed track, and the train net: a network, not a flow. Nets join
+  where ports meet; two networks are two nets, and joining them is an error.
+- **Later:** slanted ports, raised rails, junctions made by size inside the language.
 
 ## Built: finely signalled train intersections (`junction/`)
 
@@ -45,15 +46,24 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
 
 ## Open
 
-- **Deadlock guard in the game** (under way): built from circuit signals, it blocks only the move that would cause a
-  lock-up. It works in the model; the in-game version is being built and tested now.
-- **Double track, retest:** the earlier result assumed a station's slot stays taken until its train has left.
+- **Deadlock guard: built and tested, and not needed in normal running** (`guard/`). An earlier premise was wrong: the game keeps a station's
+  slot taken until the train has left the bay, so ordinary running never reached a lock-up. One wire per station covers the odd cases (a train
+  switched to manual, a stop rebuilt). The dead states counted in `railkit` rest on the wrong premise and need a recount.
 - **Stackers and single-headed trains** as `railkit` modules.
 - **Router faults still there:** ports one row off are joined by a long detour and called complete; a wrong item, or a
   port that is not on its box's edge, is reported, but the design is still called complete.
 - **Next for interfaces:** one straight and one pair of bends that work for any interface (today each interface needs its
   own), and rail interfaces in the language.
 - **Universal belt router:** a core that knows only sources, destinations, obstacles and belt physics.
+
+## Started: search through modules (`modroute/`)
+
+- A search whose steps are modules: road pieces and whole factories. Asked for red and green science at a rate, it writes the small modules, places
+  them, and the toolkit lays the belts. In the game it made exactly what was asked.
+- It packs its own answers into bigger modules and uses those one level up: four times the science worked the first time that way, and not at
+  all from the small ones.
+- **Under way:** the same on Bob's and Angel's (2,187 recipes against 202), which needs choice of recipe, by-products and fluids.
+- **Further out:** a program that plays Factorio by itself.
 
 ## For Rory
 
