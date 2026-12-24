@@ -244,7 +244,7 @@ class Bundle:
             "atlas": FORMAT, "name": self.name, "title": self.title or self.name, "made": None,
             "fk": _version(), "facts": "facts.json", "play": None, "surfaces": [], "blocks": [],
             "live": [], "missing": []}
-        self.row_at, self.names, self._served = {}, set(), {}
+        self.row_at, self.names, self._served, self._designs, self._poles = {}, set(), {}, {}, {}
         for s in sorted(surfaces, key=lambda s: -len(surfaces[s])):
             rows = surfaces[s]
             rel = f"map/{_file_word(s)}.json"
@@ -417,11 +417,44 @@ class Bundle:
         row["design"] = self.out.put(f"blocks/{b.id}/design.json", {"block": b.id, **got["design"]})
         row["cover"] = self.out.put(f"blocks/{b.id}/cover.json", {"block": b.id, **got["cover"]})
 
+    def _elsewhere(self, g, left) -> list:
+        """Where each piece a design's layouts leave out is, if anywhere: ``row``, the map's piece of
+        that name on its cell, of another paste; or ``layout``, a layout of the same design that has
+        it and was not pasted here."""
+        first, out = g["blocks"][0], []
+        if left and not self._designs:
+            for f in self.inputs.layout_files():
+                self._designs.setdefault(named_by(f), []).append(f)
+        mine = {b.file for b in g["blocks"]}
+        kin = [f for f in self._designs.get(named_by(first.file), ()) if f not in mine] if left else ()
+        at, spot = self.row_at[first.surface], Place(*first.place)
+        for e in left:
+            row = at.get((*spot.cell(*e["at"]), e["name"]))
+            piece = (e["key"], e["name"], *e["at"])
+            if row is not None:
+                out.append({"row": row})
+                continue
+            file = next((f for f in kin if piece in self.layouts.pieces(f)), None)
+            out.append({"layout": self._said(file)} if file else {})
+        return out
+
+    def _around(self, surface) -> str:
+        """One word for the poles and roboports of a surface: they say which findings of a block
+        hold there."""
+        if surface not in self._poles:
+            some = [(r.x, r.y, r.name) for r in self.rows[surface]
+                    if self.catalog.has_entity(r.name)
+                    and self.catalog.kind(r.name) in ("electric-pole", "roboport")]
+            self._poles[surface] = hashlib.sha256(json.dumps(some).encode()).hexdigest()[:24]
+        return self._poles[surface]
+
     def _mark(self, g) -> str:
-        """Everything a group's files are made from beside its result: where its rows are."""
+        """Everything a group's files are made from beside its result: where its rows are, and
+        the surface's poles."""
         b = g["blocks"][0]
         some = [[x.id, self._rows_of(x, self.layouts.entities(x.file))] for x in g["blocks"]]
-        text = json.dumps([g["job"].key, b.place, some, self._measured, FORMAT])
+        text = json.dumps([g["job"].key, b.place, some, self._measured, FORMAT,
+                           self._around(b.surface)])
         return hashlib.sha256(text.encode()).hexdigest()[:24]
 
     def _kept(self, g) -> bool:
@@ -438,7 +471,8 @@ class Bundle:
         except (OSError, ValueError):
             last = None
         if last and last["mark"] == mark and all(work._sha(p) == sha for p, sha in last["reads"]) \
-                and all(os.path.exists(self.out.full(p)) for p in last["files"]):
+                and all(os.path.exists(self.out.full(p)) for p in last["files"]) \
+                and self._elsewhere(g, last["left"]) == last["elsewhere"]:
             g["state"], g["reads"] = "ready", [p for p, _sha in last["reads"]]
             for b in g["blocks"]:
                 self.lines[b.id].update(last["lines"][b.id])
@@ -452,7 +486,8 @@ class Bundle:
         files = sorted({v for row in lines.values() for k, v in row.items()
                         if k in ("design", "rates", "lanes", "cover") and v})
         with open(path, "w", encoding="utf-8") as f:
-            json.dump({"mark": mark, "reads": doc["reads"], "lines": lines, "files": files}, f)
+            json.dump({"mark": mark, "reads": doc["reads"], "lines": lines, "files": files,
+                       **g.get("lack", {"left": [], "elsewhere": []})}, f)
         return True
 
     def _fill(self, g, doc):
@@ -468,6 +503,10 @@ class Bundle:
                 self._plain(b, row)
             return
         got = stand(doc, self._rows_of(first, doc["entities"]), Place(*first.place))
+        left = doc["design"]["left_out"]
+        g["lack"] = {"left": left, "elsewhere": self._elsewhere(g, left)}
+        for e, where in zip(got["design"]["left_out"], g["lack"]["elsewhere"]):
+            e.update(where)
         if got["rates"] is not None:
             self._measure(got["rates"], g["blocks"])
             if sum(b.surface == first.surface for b in self.blocks) > len(blocks):
@@ -484,6 +523,7 @@ class Bundle:
         said = {"source": self._said(made.source) if made.source else None, "params": made.params,
                 "module": made.module, "research": research, "edited": made.edited or None,
                 "differs": doc.get("differs") or None, "absent": doc["absent"] or None,
+                "left_out": g["lack"]["elsewhere"].count({}) or None,
                 "why": doc["why"], "how": doc.get("how")}
         g["state"] = "ready"
         for b in blocks:

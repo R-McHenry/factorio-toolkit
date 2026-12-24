@@ -23,6 +23,14 @@ a = Src<item=$item> @(0, 0)
 b = Dst<item=$item> @($far, 0)
 net n: a.take rate=0.5/s -> b.fill rate=0.5/s
 '''
+#: two drills on one chest
+MINE = '''
+import Chest, Drill from "machines.fk"
+d1 = Drill<item=iron-ore> @(0, 0)
+d2 = Drill<item=iron-ore> @(6, 0)
+b = Chest @(14, -4)
+net ore: d1.out, d2.out -> b.fill rate=0.9/s
+'''
 PLACES = {"one": (0, 0), "two": (0, 10)}
 
 

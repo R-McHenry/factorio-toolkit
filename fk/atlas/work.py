@@ -21,7 +21,7 @@ import time
 
 __all__ = ["Job", "Pool", "read", "run"]
 
-FORM = 1                                # of the kept results; one made in another form is remade
+FORM = 2                                # of the kept results; one made in another form is remade
 
 
 def _sha(path: str) -> str | None:

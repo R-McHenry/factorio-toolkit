@@ -96,7 +96,16 @@ def _top(d):
                 paths[0] if paths else None)
 
 
-def _design(d, layout, at: dict) -> dict:
+def _left_out(d, layout, catalog) -> list:
+    """What the design places and the layout does not have: pieces a script took out of a layout
+    after its design was read (a drill with too little ore under it), left to a later layout, or
+    left to another design's that has them there."""
+    return [{"key": k, "name": name, "at": [x, y], "box": box, "d": way}
+            for k, name, x, y, way, box, _net, _attrs in entities_of(d.layout, catalog)
+            if k not in layout.entities]
+
+
+def _design(d, layout, at: dict, left_out: list) -> dict:
     top = _top(d)
     paths = {i.path: os.path.normpath(str(i.file)) if i.file else top
              for i in d.instances.values()}
@@ -108,6 +117,7 @@ def _design(d, layout, at: dict) -> dict:
     home = names.get(top)
     inst = {p: n for n, p in enumerate(d.instances)}
     port = {p: n for n, p in enumerate(d.ports)}
+    out_of = {e["key"]: n for n, e in enumerate(left_out)}
 
     def port_row(path, p):
         spot = d.resolved(path)
@@ -117,10 +127,13 @@ def _design(d, layout, at: dict) -> dict:
             edge = [x, y, side]
         elif spot is not None:
             cells = sorted([x, y] for x, y in spot.cells(d.root))
-        return {"path": path, "inst": inst.get(p.instance, -1), "kind": p.kind, "way": p.way,
-                "items": p.items, "rate": num(p.rate), "machine": at.get(p.machine, -1),
-                "side": p.side, "lane": p.lane, "cells": cells, "edge": edge,
-                "written": [body.get(p.instance, home), p.line]}
+        row = {"path": path, "inst": inst.get(p.instance, -1), "kind": p.kind, "way": p.way,
+               "items": p.items, "rate": num(p.rate), "machine": at.get(p.machine, -1),
+               "side": p.side, "lane": p.lane, "cells": cells, "edge": edge,
+               "written": [body.get(p.instance, home), p.line]}
+        if p.machine in out_of:
+            row["left_out"] = out_of[p.machine]
+        return row
 
     instances = []
     for p, i in d.instances.items():
@@ -134,7 +147,7 @@ def _design(d, layout, at: dict) -> dict:
     return {
         "files": {names[p]: t for p, t in texts.items()}, "top": home,
         "lists": sorted(set(literals.values())),
-        "instances": instances,
+        "instances": instances, "left_out": left_out,
         "ports": [port_row(path, p) for path, p in d.ports.items()],
         "nets": [{"path": p, "joined": n.joined, "fluid": n.fluid, "limit": n.limit, "reach": n.reach,
                   "written": [body.get(n.scope, home), n.line],
@@ -292,7 +305,7 @@ def analyse(design, layout, table=None, *, judged=None, routed=None, catalog=Non
         layout = stand_in(design, layout)
     at = {k: n for n, k in enumerate(layout.entities)}
     out = {"entities": entities_of(layout, cat), "cover": _cover(layout, cat),
-           "design": _design(design, layout, at), "rates": None, "lanes": None, "why": None,
+           "design": _design(design, layout, at, _left_out(design, layout, cat)), "rates": None, "lanes": None, "why": None,
            "absent": sum(1 for p, i in design.instances.items() if p not in layout.insts)}
     out["lists"] = out["design"].pop("lists")
     if forcemod.stated() is None:
@@ -336,8 +349,8 @@ def plain(layout, catalog) -> dict:
                        "parent": inst.get(p.rpartition("/")[0], -1), "params": {},
                        "box": _box_of(r), "written": None, "body": None}
                       for p, r in layout.insts.items()],
-        "ports": [], "nets": [], "wires": _wires(layout, at), "circuits": [], "signals": {},
-        "settings": [], "values": [], "power": []}
+        "left_out": [], "ports": [], "nets": [], "wires": _wires(layout, at), "circuits": [],
+        "signals": {}, "settings": [], "values": [], "power": []}
     return {"design": design, "rates": None, "lanes": None, "cover": _cover(layout, catalog)}
 
 
@@ -351,6 +364,8 @@ def stand(doc: dict, rows: list, place=HERE) -> dict:
     d["ports"] = [{**p, "machine": row(p["machine"]),
                    "cells": p["cells"] and [list(place.cell(*c)) for c in p["cells"]],
                    "edge": p["edge"] and place.edge(p["edge"])} for p in d["ports"]]
+    d["left_out"] = [{**e, "at": list(place.cell(*e["at"])), "box": place.box(e["box"]),
+                      "d": place.d(e["d"])} for e in d["left_out"]]
     d["instances"] = [{**i, "box": i["box"] and place.box(i["box"])} for i in d["instances"]]
     d["wires"] = [[row(a), row(b), c, net] for a, b, c, net in d["wires"]
                   if row(a) >= 0 and row(b) >= 0]
@@ -374,3 +389,5 @@ def stand(doc: dict, rows: list, place=HERE) -> dict:
 
 # TEST: V11 tests/test_atlas_block.py an analysis holds the judge's own rows and the lanes' loads;
 #       ``stand`` names the map's rows and turns every position with the paste
+# TEST: V11 tests/test_atlas_base.py a drill a script took out of the layout is listed and its port
+#       points at it; one that another paste or another layout of the design has says so

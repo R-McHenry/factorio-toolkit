@@ -15,7 +15,8 @@ from tests import _atlaskit as K
 
 class Served(unittest.TestCase):
     def setUp(self):
-        tmp = tempfile.TemporaryDirectory()
+        # Windows may hold a file just written for a moment (a scanner), which is not the server's doing
+        tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         self.addCleanup(tmp.cleanup)
         self.dir = K.base(tmp.name)
         at = os.path.join(self.dir, "running")
@@ -24,7 +25,8 @@ class Served(unittest.TestCase):
         self.addCleanup(mine.stop)
         K.write(os.path.join(self.dir, "page", "index.html"), "the page")
         K.write(os.path.join(self.dir, "secret.txt"), "not served")
-        K.write(os.path.join(self.dir, "icons", "belt.png"), "an icon")
+        for name in ("belt", "empty-barrel", "accumulator"):
+            K.write(os.path.join(self.dir, "icons", f"{name}.png"), f"icon {name}")
         b = Bundle(os.path.join(self.dir, "b"), sort([os.path.join(self.dir, "out", "one.fkp")]),
                    workers=1)
         b.refresh()
@@ -51,7 +53,10 @@ class Served(unittest.TestCase):
     def test_V18_the_page_the_bundle_and_an_icon_and_nothing_else(self):
         self.assertEqual(self.get("/"), (200, "the page"))
         self.assertEqual(json.loads(self.get("/bundle/manifest.json")[1])["atlas"], 1)
-        self.assertEqual(self.get("/icons/belt.png"), (200, "an icon"))
+        self.assertEqual(self.get("/icons/belt.png"), (200, "icon belt"))
+        self.assertEqual(self.get("/icons/water-barrel.png"), (200, "icon empty-barrel"))
+        self.assertEqual(self.get("/icons/electric-energy-interface.png"), (200, "icon accumulator"))
+        self.assertEqual(self.get("/icons/no-such-thing.png")[0], 404)
         store = next(iter(os.listdir(os.path.join(self.dir, "b", "store"))))
         for path in ("/../secret.txt", "/%2e%2e/secret.txt", "/bundle/../../secret.txt",
                      "/icons/..%5c..%5csecret.txt", "/icons/../secret.png", f"/bundle/store/{store}"):

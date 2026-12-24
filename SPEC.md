@@ -758,7 +758,8 @@ judge, the play and a reading say of it.
   and what supplies it. It is never written empty.
 - **V11.** For a block whose design is known the bundle holds the steps' own results: the judge's
   table, nets, findings and duties, the load of every lane, the covers' areas and the wires.
-  Nothing is worked out a second way.
+  Nothing is worked out a second way. What the design places and its layouts do not have is
+  listed, each piece with where it is otherwise, if anywhere.
 - **V12.** A bundle is kept in place. Written again, it changes only the files whose contents
   changed, and a page never sees a file half written.
 - **V13.** A whole base is one bundle, from a game's record of what was pasted. Each paste is a

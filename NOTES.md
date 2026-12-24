@@ -5755,5 +5755,9 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
   (Spine: 0.35 s for 160 files), at most a twentieth of the time.
 - **Two servers never write one folder:** a second `fk atlas` on the same bundle opens the first one's
   page.
-- `docs/BUNDLE.md` is a copy with additions of the page's own `viewer/BUNDLE.md`, where the format
-  was agreed.
+- **Pieces left out.** A script may take pieces out of a layout after the design is read: 14 of
+  Spine's 16 short blocks lack drills with too little ore under them (`edit=worked_out()`). fk's
+  verdict stays short, since the design asks for them, and `left_out` says which they are. Pieces
+  missing for another reason are told apart: a provider chest that `stores` pastes (`hold=`), and
+  the turrets of a layout that is compiled and not pasted yet.
+- `docs/BUNDLE.md` is the format's only home.

@@ -1,5 +1,6 @@
 """The atlas's bundle of a whole base, and what is kept between two writings of it (V10, V12-V17,
 O5), on the tiny base of ``_atlaskit``. No game."""
+import json
 import os
 import tempfile
 import unittest
@@ -80,6 +81,11 @@ class Base(unittest.TestCase):
         self.assertEqual([r["surface"] for r in b.man["blocks"]], ["nauvis", "two"])
 
 
+def open_lines(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read().splitlines()
+
+
 class Kept(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -134,6 +140,53 @@ class Kept(unittest.TestCase):
         self.assertEqual(rows["one"]["verdict"], "verdict: complete")
         self.assertEqual(rows["one"]["rates"], rows["rest"]["rates"])
         self.assertEqual(os.listdir(os.path.join(self.dir, "b", "blocks")), ["one"])
+
+    def without(self, name, start, to=None):
+        """``out/NAME.fkp`` with no entity line that starts so, written to ``out/TO.fkp``."""
+        path = os.path.join(self.dir, "out", f"{name}.fkp")
+        with open(path, encoding="utf-8") as f:
+            text = f.readlines()
+        self.assertTrue(any(t.startswith(start) for t in text))
+        K.write(os.path.join(self.dir, "out", f"{to or name}.fkp"),
+                "".join(t for t in text if not t.startswith(start)))
+
+    def test_V11_a_piece_a_script_took_out_of_the_layout_is_left_out(self):
+        """A drill of two: the design's port on it points at it, and the verdict is short by it."""
+        K.write(os.path.join(self.dir, "mine.fk"), K.MINE)
+        K.compile_to(self.dir, "whole", source="mine.fk")
+        self.without("whole", "e d2/", to="mine")
+        b = self.open("out/mine.fkp")
+        row, = b.man["blocks"]
+        d = K.doc(self.dir, row["design"])
+        self.assertEqual(d["left_out"], [{"key": "d2/m/m", "name": "electric-mining-drill",
+                                          "at": [6, 0], "box": [5, -1, 7, 1], "d": -1}])
+        ports = {p["path"]: (p["machine"] >= 0, p.get("left_out")) for p in d["ports"]}
+        self.assertEqual((ports["d1.out"], ports["d2.out"]), ((True, None), (False, 0)))
+        self.assertEqual(row["left_out"], 1)
+        self.assertIn("short", row["verdict"])
+
+    def test_V11_a_piece_that_is_elsewhere_says_where_and_is_not_counted(self):
+        """The chest ``two`` lacks stands on the map; the drill is in a layout not pasted here."""
+        self.without("two", "e b/")
+        K.write(os.path.join(self.dir, "mine.fk"), K.MINE)
+        K.compile_to(self.dir, "whole", source="mine.fk")
+        self.without("whole", "e d2/", to="mine")
+        K.lines(os.path.join(self.dir, "game", "record.jsonl"), [
+            *(json.loads(t) for t in open_lines(os.path.join(self.dir, "game", "record.jsonl"))),
+            *({"by": "mine", "cell": [x, y + 40], "key": k, "name": n, "net": net, "tick": 300,
+               "surface": "nauvis"}
+              for k, n, x, y, net in K.pieces(os.path.join(self.dir, "out", "mine.fkp"), (0, 0)))])
+        b = self.open("out", "game")
+        got = {}
+        for r in b.man["blocks"]:
+            e = K.doc(self.dir, r["design"])["left_out"]
+            got[r["id"]] = (r.get("left_out"), [{k: v for k, v in x.items() if k in ("row", "layout")}
+                                                for x in e])
+        m = K.doc(self.dir, "map", "nauvis.json")
+        there = next(i for i in range(m["n"]) if m["at"][2 * i:2 * i + 2] == [6, 10])
+        self.assertEqual(got["two"], (None, [{"row": there}]))
+        self.assertEqual(got["mine"][0], None)
+        self.assertTrue(got["mine"][1][0]["layout"].endswith("out/whole.fkp"))
 
     def test_V14_a_source_that_gives_another_design_is_not_used(self):
         """No line of its own (an older layout), and defaults that are not what it was made with."""

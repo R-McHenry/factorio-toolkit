@@ -9,7 +9,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | | |
 |---|---|
 | Test files | 204 |
-| Tests | 2249 |
+| Tests | 2251 |
 | Of them xfail | 1 |
 | Tests naming no id | 37 |
 | Promises in SPEC.md | 305 |
@@ -33,7 +33,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 11. Default policies | 2 | 2 | 0 | 56 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 12 | 11 | 1 | 210 |
-| 14. Pictures | 19 | 19 | 0 | 51 |
+| 14. Pictures | 19 | 19 | 0 | 53 |
 | 15. The planner and its plans | 38 | 38 | 0 | 377 |
 | 16. Covers | 14 | 14 | 0 | 109 |
 | 17. The language | 42 | 41 | 1 | 297 |
@@ -264,7 +264,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | V8 | 4 | test_picture_p26.py (1), test_picture_p28_viewer.py (3) |
 | V9 | 2 | test_picture_p26.py (2) |
 | V10 | 6 | test_atlas_base.py (3), test_atlas_cli.py (3) |
-| V11 | 3 | test_atlas_base.py (1), test_atlas_block.py (2) |
+| V11 | 5 | test_atlas_base.py (3), test_atlas_block.py (2) |
 | V12 | 1 | test_atlas_base.py (1) |
 | V13 | 4 | test_atlas_base.py (4) |
 | V14 | 3 | test_atlas_base.py (2), test_atlas_block.py (1) |
@@ -472,7 +472,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_astra_delivery.py | 1 | 0 | K16 X1 X13 X20 | K16 X1 X13 X20 |
 | test_astra_live.py | 1 | 0 | K16 X1 Y13 | - |
 | test_astra_rates.py | 7 | 0 | I1 K19 K24 K37 X1 X3 X20 | - |
-| test_atlas_base.py | 14 | 0 | L6 O5 V10 V11 V12 V13 V14 V15 V17 V19 | O5 V10 V12 V13 V14 V15 V16 V17 |
+| test_atlas_base.py | 16 | 0 | L6 O5 V10 V11 V12 V13 V14 V15 V17 V19 | O5 V10 V12 V13 V14 V15 V16 V17 |
 | test_atlas_block.py | 3 | 0 | V11 V14 | V11 V14 |
 | test_atlas_cli.py | 6 | 0 | V10 V16 | V16 |
 | test_atlas_serve.py | 4 | 0 | V18 V19 | V18 V19 |

@@ -25,7 +25,8 @@ A bundle is a folder of JSON files that describes one factory. `fk atlas` and th
 atlas 1 | name | title | made | fk (version) | facts (path) | play (path or null)
 surfaces  [{name, entities, box, map, ground, past}]                                    paths, or null
 blocks    [{id, surface, entities, nets, verdict, box, design, rates, lanes, cover,     paths, or null
-            state, why, how, with, file, source, params, module, research, edited, differs, absent}]
+            state, why, how, with, file, source, params, module, research, edited, differs, absent,
+            left_out}]
 live      [{tick, surface, file}]
 missing   [{part, why, how}]
 ```
@@ -42,7 +43,9 @@ Map, ground and manifest are read first; a block's files when it is looked into.
 - `with`: the ids of the blocks it is judged together with. They are layouts of one design and share its files.
 - `file` is the layout, `source`, `params` and `module` the design it is made from, `research` what it is judged
   under. `edited`: the script changed the design after elaborating it. `differs`: how many of its pieces the design
-  read again places otherwise; `absent`: how many pieces of its layout the map does not have.
+  read again places otherwise; `absent`: how many of the design's instances its layouts do not have.
+- `left_out`: how many pieces the design places that are in no layout of it and stand nowhere, such as drills a script
+  took out after the design was read. A verdict can be short by these alone. `design.json` lists them.
 - A field that would be null or empty is left out of a block, apart from the paths.
 
 ## `map/SURFACE.json`: every entity, as columns
@@ -64,6 +67,10 @@ Map, ground and manifest are read first; a block's files when it is looked into.
   module is in. An entity's instance is the longest instance path its key starts with.
 - `ports [{path, inst, kind (edge, cell, wire, power), way (in, out), items, rate, machine (row), side, lane,
   cells, edge [x, y, side], written}]`. `items` is a list of lists: alternatives within, one for each lane without.
+- `left_out [{key, name, at, box, d}]`: the pieces the design places that the block's layouts do not have, where they
+  would stand on the map. One with `row` does stand: another paste put it there, and that is its map row. One with
+  `layout` is in that layout of the design, which is not pasted here. The rest, with neither, are the block's
+  `left_out` count. A port whose machine is in this list has `left_out`, its index in it, and `machine` -1.
 - `nets [{path, joined, fluid, written, connections [{port, role (driver, consumer), items, rate, intermittent}]}]`.
   `joined` is the name the net goes by in `rates`, after the modules it passes through are joined.
 - `wires [[row, row, colour, net]]`, colour copper, red or green.
@@ -152,7 +159,8 @@ not known, only the count.
 ## Served
 
 `fk atlas` serves the page at `/`, the bundle at `/bundle/` and the installed game's icons at `/icons/NAME.png`
-(the first 64x64 of a file is the icon; smaller copies follow it). A page tells the server and is told:
+(the first 64x64 of a file is the icon; smaller copies follow it). A fluid's barrel is the empty one: the game tints
+it and has no file for it. A page tells the server and is told:
 
 - `GET /events`, server-sent events. `changed {files, gone}`: paths in the bundle that were written, the manifest
   first, and those taken away. `working {done, waiting, now}`: how many blocks are judged, how many wait, the ids

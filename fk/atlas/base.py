@@ -82,6 +82,13 @@ class Layouts:
             got["entities"] = entities_of(self.layout(path), self.catalog)
         return got["entities"]
 
+    def pieces(self, path) -> set:
+        """{(key, name, x, y)} of a layout, in its own cells."""
+        got = self._of(path)
+        if "pieces" not in got:
+            got["pieces"] = {tuple(r[:4]) for r in self.entities(path)}
+        return got["pieces"]
+
     def placed(self, path, place) -> dict:
         """{(x, y, name): entity} of the layout pasted at ``place``."""
         got = self._of(path)

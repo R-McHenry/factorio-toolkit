@@ -71,8 +71,17 @@ def icon_dirs(factorio: str | None = None) -> tuple:
     out = []
     for mod in ("base", "space-age", "quality", "elevated-rails", "recycler"):
         icons = os.path.join(data, mod, "graphics", "icons")
-        out += [d for d in (icons, os.path.join(icons, "fluid")) if os.path.isdir(d)]
+        out += [d for d in (icons, os.path.join(icons, "fluid"), os.path.join(icons, "fluid", "barreling"))
+                if os.path.isdir(d)]
     return tuple(out)
+
+
+def drawn_as(name: str) -> str:
+    """The icon file of a thing that has none of its own: the game tints one empty barrel for every
+    fluid, and shows its energy interface as an accumulator."""
+    if name == "barrel" or name.endswith("-barrel"):
+        return "empty-barrel"
+    return {"electric-energy-interface": "accumulator"}.get(name, name)
 
 
 # -- the servers there are ---------------------------------------------------------------------
@@ -284,7 +293,8 @@ class Server:
         if parts[:1] == ["icons"]:
             if len(parts) != 2 or not parts[1].endswith(".png"):
                 return None
-            got = (os.path.join(d, parts[1]) for d in self.icons)
+            names = (parts[1], drawn_as(parts[1][:-4]) + ".png")
+            got = (os.path.join(d, n) for n in names for d in self.icons)
             return next((p for p in got if os.path.isfile(p)), None)
         if parts[:1] == ["bundle"]:
             from .bundle import STORE
