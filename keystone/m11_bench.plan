@@ -1,35 +1,90 @@
-# bench: M11's works, from m10y, what the planets give lent (written by lab/m11bench.py)
-from m10y
+# bench: M11 as its plan has it, from the save m10b (written by lab/m1011.py)
+from m10b
 game --file lua/peace.lua 130,-300,460,-60 20,-160,190,-60
-game --file lua/jolt.lua nauvis off
-game --file lua/know.lua fast-inserter logistics-2 productivity-module electric-energy-accumulators advanced-material-processing-2 railway robotics low-density-structure production-science-pack utility-science-pack
-game --file lua/lend.lua 283,190 foundry=9 calcite=1000 electromagnetic-plant=8 fast-transport-belt=343 fast-underground-belt=8 fast-splitter=3 oil-refinery=6 storage-tank=2
-game --file lua/lend.lua 283,194 boiler=2 heavy-oil-barrel=12 chemical-plant=16 requester-chest=12 passive-provider-chest=14 roboport=8 electric-furnace=3 pipe=200 pipe-to-ground=150 medium-electric-pole=100 offshore-pump=1 assembling-machine-2=21 electric-mining-drill=40
-decon 338,-121,338,-121      # the yard's own unbarrelling asks no more
+game --file lua/know.lua fast-inserter logistics-2 productivity-module electric-energy-accumulators advanced-material-processing-2 railway robotics logistic-robotics low-density-structure production-science-pack utility-science-pack rocket-fuel concrete automation-3 circuit-network repair-pack speed-module speed-module-2 space-science-pack nuclear-power kovarex-enrichment-process rocketry
+game --file lua/lend.lua 283,190 foundry=18 calcite=2000 electromagnetic-plant=8 heavy-oil-barrel=12 centrifuge=4 uranium-fuel-cell=100
+game --file lua/lend.lua 283,194 requester-chest=60
+[ # the parts shop: forty chests that ask, then it makes what the rest is built of
+  recipe @286,190 assembling-machine-2 requester-chest
+  when have steel-chest >= 41
+  carry steel-chest 41 in @289,189 --name steel-chest
+  when have electronic-circuit >= 123
+  carry electronic-circuit 123 in @289,190 --name steel-chest
+  when have advanced-circuit >= 41
+  carry advanced-circuit 41 in @289,191 --name steel-chest
+  when have requester-chest >= 41
+  ns0: paste out/shop_frame.fkp @0,0 ghosts
+  ns1: paste out/shop.fkp @0,0 ghosts
+  when built ns0 and built ns1
+  decon 338,-121,338,-121      # the yard's own unbarrelling asks no more: the next heavy oil is the plastic works'
+  when have barrel >= 10
+  carry barrel 10 in @278,117 --name steel-chest
+  decon 59,37,59,37
+  decon 62,39,62,39
+  recipe @62,37 assembling-machine-2 concrete
+  at +5s
+  paste out/concrete_auto.fkp @0,0 ghosts
+  decon 39,120,39,121
+  decon 39,123,39,125
+  decon 39,127,39,128
+  at +5s
+  paste out/arms_auto.fkp @0,0 ghosts      # and the arms bench feeds itself
+  save shop
+]
+[ # the nests round the new ground, then its guards
+  at +5s
+  at +5s
+  at +5s
+  np: paste out/m11a_ports.fkp @0,0 ghosts
+  nf: paste out/m11a_frame.fkp @0,0 ghosts
+  nq: paste out/m11b_ports.fkp @0,0 ghosts
+  nr: paste out/m11b_frame.fkp @0,0 ghosts
+  when built np and built nf and built nq and built nr
+  save m11p
+]
 [ # plastic
-  p: paste out/m11a_ports.fkp @0,0 ghosts
-  f: paste out/m11a_frame.fkp @0,0 ghosts
-  when built p and built f
-  w: paste out/m11a_water.fkp @0,0 ghosts
-  g: paste out/m11a_gp.fkp @0,0 ghosts
-  l: paste out/m11a.fkp @0,0 ghosts
-  m: paste out/m11a_mine.fkp @0,0 ghosts
-  when built w and built g and built l and built m
+  when built nf and built np and done ns1 and have fast-transport-belt >= 200 and have oil-refinery >= 6
+  nw: paste out/m11a_water.fkp @0,0 ghosts
+  ng: paste out/m11a_gp.fkp @0,0 ghosts
+  nl: paste out/m11a.fkp @0,0 ghosts
+  nm: paste out/m11a_mine.fkp @0,0 ghosts
+  when built nw and built ng and built nl and built nm
   save m11a
 ]
-[ # purple
-  q: paste out/m11b_ports.fkp @0,0 ghosts
-  r: paste out/m11b_frame.fkp @0,0 ghosts
-  when built q and built r
-  b: paste out/m11b.fkp @0,0 ghosts
-  when built b
-  paste out/m11b_ore.fkp @0,0 ghosts force
-  save m11b
-]
-[ # yellow
-  y: paste out/m11c_frame.fkp @0,0 ghosts
-  z: paste out/m11c.fkp @0,0 ghosts
-  when built z
+[ # yellow: robots feed it
+  ny: paste out/m11c_frame.fkp @0,0 ghosts
+  nz: paste out/m11c.fkp @0,0 ghosts
+  when built nz
   save m11c
 ]
-end +300m
+[ # three hundred carriers more: with eighty every one was in the air, and what the shop, the yard and yellow asked for waited
+  when done ns1
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @224,-16 --name roboport
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @230,-45 --name roboport
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @167,-47 --name roboport
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @254,-98 --name roboport
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @195,-28 --name roboport
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @278,-24 --name roboport
+]
+[ # purple
+  when built nq and built nr and have foundry >= 9 and have electromagnetic-plant >= 8 and have bulk-inserter >= 10
+  nb: paste out/m11b.fkp @0,0 ghosts
+  when built nb
+  no: paste out/m11b_ore.fkp @0,0 ghosts force
+  save m11b
+  when have foundry >= 9
+  nt: paste out/m11d_frame.fkp @0,0 ghosts
+  nu: paste out/m11d.fkp @0,0 ghosts
+  when built nt and built nu
+  nv: paste out/m11d_ore.fkp @0,0 ghosts force
+  paste out/loops.fkp @0,0 ghosts      # and the new ground's poles into a mesh
+  save m11
+]
+on keep repeat 1m when alert no-research do research mining-productivity-2 mining-productivity-3
+end +600m

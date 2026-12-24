@@ -7,7 +7,9 @@ if __name__ == "__main__":
     drop = [k for k, e in L.entities.items() if tuple(L.xy(e)) in (site if is_pole(e) else box) and e.name != "roboport" and tuple(L.xy(e)) not in through]
     left = L.with_entities(remove=drop); st.readings[0] = dataclasses.replace(r, layout=left); st.cells = cells(left)
     print(len(drop), "pieces go; of", len(set(drop)), "poles", sum(is_pole(L.entities[k]) for k in drop))
-    open(os.path.join(OUT, "m10c_old.fkp"), "w").write("fkp 3 m10c_old\n" + "".join(f"e o{n} {L.entities[k].name} {L.xy(L.entities[k])[0]},{L.xy(L.entities[k])[1]}\n" for n, k in enumerate(drop) if L.xy(L.entities[k])[0] > 217))
     kept = [(L.xy(e), e.name) for e in L.entities.values() if tuple(L.xy(e)) in rect(178, 97, 217, 146) and tuple(L.xy(e)) not in {tuple(L.xy(L.entities[k])) for k in drop}]; print("kept in the big box:", kept)
-    out = ["decon 178,97,217,146"] + takeout("m10c_old"); print(len(out), "orders clear it"); open(os.path.join(HERE, "ents", "m10c_goes.txt"), "w").write("\n".join(out) + "\n")
     district("m10c", box=(176, 97, 246, 146), stands=st, research="all", hands=("inserter", "long-handed-inserter", "fast-inserter"), joins=[(238, 122), (237, 122)], parts={"m10c": []})
+    # what the new works puts back in the same place stays: six belts ordered out and pasted again as they were left the play waiting for ever for the old ones to go
+    n = read_layout(os.path.join(OUT, "m10c.fkp")); same = {(e.name, tuple(n.xy(e)), n.dir(e) or 0) for e in n.entities.values()}; drop = [k for k in drop if (L.entities[k].name, tuple(L.xy(L.entities[k])), L.dir(L.entities[k]) or 0) not in same or L.xy(L.entities[k])[0] <= 217]
+    open(os.path.join(OUT, "m10c_old.fkp"), "w").write("fkp 3 m10c_old\n" + "".join(f"e o{n} {L.entities[k].name} {L.xy(L.entities[k])[0]},{L.xy(L.entities[k])[1]}\n" for n, k in enumerate(drop) if L.xy(L.entities[k])[0] > 217))
+    out = ["decon 178,97,217,146"] + takeout("m10c_old"); print(len(out), "orders clear it"); open(os.path.join(HERE, "ents", "m10c_goes.txt"), "w").write("\n".join(out) + "\n")

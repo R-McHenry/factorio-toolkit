@@ -13,9 +13,11 @@ def more(s, **k):
     for n, c in k.items():
         n = n.replace("_", "-"); m = re.search(r'\["%s"\] = (\d+)' % n, s); s = s[:m.start(1)] + str(int(m[1]) + c) + s[m.end(1):] if m else s + f', ["{n}"] = {c}'
     return s
-t = t[:i] + more(t[i:j], pumpjack=2, heat_pipe=40, pipe=20, pipe_to_ground=6, medium_electric_pole=3, concrete=80, speed_module_2=6) + t[j:]
+t = t[:i] + more(t[i:j], pumpjack=2, heat_pipe=40, pipe=20, pipe_to_ground=6, medium_electric_pole=3, concrete=80, speed_module_2=11) + t[j:]
 put("cargo_aquilo.lua", least(t))
 fkp("aquilo_mark", ["r radar 300,208"])
+# five speed modules in the one maker of quantum processors: 15 a minute for 6, and 8 MW, which the works have to spare
+fkp("aquilo_quant", ["q electromagnetic-plant -5,-14 recipe=quantum-processor items='[{\"id\":{\"name\":\"speed-module-2\"},\"items\":{\"in_inventory\":[" + ",".join('{\"inventory\":4,\"stack\":%d}' % i for i in range(5)) + "]}}]'"])
 t = open(os.path.join(HERE, S, "spine.plan")).read().split("\n")
 i0 = next(i for i, l in enumerate(t) if l.strip() == "# aquilo {"); i1 = next(i for i, l in enumerate(t) if l.strip() == "# aquilo }"); L = t[i0 + 1:i1]
 def ours(s):
@@ -49,5 +51,5 @@ if __name__ == "__main__":
     out[k:k] = ["  game --file out/aquilo_brine_floor.lua", "  at +6m", "  game --file out/aquilo_brine_floor.lua      # concrete on the platform that lies by now", "  at +6m", "  brine: paste out/aquilo_brine.fkp @0,0 ghosts on aquilo"]
     k = next(i for i, l in enumerate(out) if "paste" in l and "aquilo_lines.fkp" in l); again = [l.strip().split(": ", 1)[-1] for l in out if "aquilo.fkp" in l or "aquilo_west.fkp" in l]
     out[k:k] = ["  " + l + "      # and again: a belt's one tile was refused before its floor lay; ice stood, ammonia with it, and the towers went cold" for l in again]
-    plan = ["# M12: Aquilo (written by make_aquilo.py)", "from albatross", "[ when research planet-discovery-aquilo"] + out + [pad, "  save aquilo", "]", "on study2 repeat 1m when alert no-research do research quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge"] + beats + ["end +1800m", ""]
+    plan = ["# M12: Aquilo (written by make_aquilo.py)", "from albatross", "[ when research planet-discovery-aquilo"] + out + [pad, "  save aquilo", "]", "[ when built brine and research quantum-processor and research speed-module-2", "  paste out/aquilo_quant.fkp @0,0 ghosts on aquilo", "]", "on study2 repeat 1m when alert no-research do research quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge"] + beats + ["end +1800m", ""]
     put("../aquilo.plan", "\n".join(plan)); print(len(ship), len(plan), "lines")

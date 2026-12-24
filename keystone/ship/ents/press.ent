@@ -1,0 +1,6 @@
+# a machine on the ring: one hand takes what it needs off the belt north of it, one lays what it makes on the belt south of it
+m: $entity 0,0 recipe=$recipe
+a: fast-inserter -1,-2 N
+o: fast-inserter 0,2 N
+p: medium-electric-pole 0,-2
+q: medium-electric-pole 1,2

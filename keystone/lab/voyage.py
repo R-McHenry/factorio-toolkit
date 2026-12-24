@@ -15,6 +15,8 @@ say(lua("bench_tech.lua", *closure([n for n in T if n.endswith("solar-system-edg
 P = lua("ship_bench.lua", "make", "name=" + ship, "from=" + kv.pop("from", "aquilo")).split()[-1]; say(lua(f"{D}/{ship}_floor.lua", "surface=" + P))
 say(fk("paste", f"{D}/{ship}.fkp", "@0,0", "on", P, "--sim", "--folder", G)[-300:])
 stops = kv.pop("to", "solar-system-edge")
+if kv.pop("ENGINE", None):      # a ship with its own power and fluids: the hub's wire to the post beside it, and its speed as signal S, as spine/lua/meter.lua and route.lua set them in the run
+    say(fk("game", "--file", os.path.join(ROOT, "spine", "lua", "meter.lua"), "surface=" + P, "--sim", "--folder", G)); say(fk("game", "for _, p in pairs(game.forces.player.platforms) do local c = p.hub.get_or_create_control_behavior() c.read_contents = true c.read_speed, c.speed_signal = true, {type = 'virtual', name = 'signal-S'} rcon.print('hub reads') end", "--sim", "--folder", G))
 say(lua("ship_bench.lua", "finish", *[f"{k}={v}" for k, v in kv.items()])); fk("sim", "run", settle + "m", "--folder", G)
 say("after settling:", lua("rig_state.lua", "x")[:900]); say(lua("ship_bench.lua", "finish", "to=" + stops, "wait=" + kv.get("wait", "120")))
 if at: fk("sim", "run", "20s", "--folder", G); a, b, d = at.split(","); say(lua("jump.lua", f"from={a}", f"to={b}", f"at={d}"))

@@ -41,10 +41,10 @@ game --file lua/lend.lua 283,194 electromagnetic-plant=18 offshore-pump=1 boiler
   decon 218,109,224,109
   decon 224,110,224,125
   decon 221,120,221,120
-  decon 231,122,237,122
+  decon 231,122,234,122
   decon 223,123,223,123
-  decon 232,123,232,140
-  decon 235,123,235,140
+  decon 232,123,232,130
+  decon 235,123,235,130
   decon 237,123,237,123
   decon 225,124,225,125
   decon 229,124,231,125
@@ -56,9 +56,8 @@ game --file lua/lend.lua 283,194 electromagnetic-plant=18 offshore-pump=1 boiler
   decon 237,128,237,129
   decon 218,129,218,130
   decon 225,129,225,131
-  decon 231,131,231,131
-  decon 233,131,234,131
-  decon 236,131,237,131
+  decon 232,132,232,140
+  decon 235,132,235,140
   decon 219,133,219,133
   decon 231,133,231,138
   decon 233,133,234,138
@@ -72,7 +71,7 @@ game --file lua/lend.lua 283,194 electromagnetic-plant=18 offshore-pump=1 boiler
   decon 231,140,231,140
   decon 233,140,234,140
   decon 236,140,236,140
-  at +4m
+  at +10m
   c1: paste out/m10c_frame.fkp @0,0 ghosts force
   c2: paste out/m10c.fkp @0,0 ghosts force
   when built c1 and built c2
@@ -93,7 +92,7 @@ game --file lua/lend.lua 283,194 electromagnetic-plant=18 offshore-pump=1 boiler
       carry electronic-circuit 123 in @289,190 --name steel-chest
       when have advanced-circuit >= 41
       carry advanced-circuit 41 in @289,191 --name steel-chest
-      when made requester-chest >= 104
+      when have requester-chest >= 41
       ns0: paste out/shop_frame.fkp @0,0 ghosts
       ns1: paste out/shop.fkp @0,0 ghosts
       when built ns0 and built ns1

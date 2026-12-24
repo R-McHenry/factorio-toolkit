@@ -1,0 +1,181 @@
+# written by make_ramx.py
+post: medium-electric-pole -2,-5
+cells: inserter 0,4 N use_filters=true filters='[{"index":1,"name":"uranium-fuel-cell","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"uranium-fuel-cell"},"comparator":"<","constant":2}'
+way: fast-transport-belt 0,5 S circuit_read_hand_contents=true circuit_contents_read_mode=2
+cell: inserter 0,20 N circuit_enabled=true circuit_condition='{"first_signal":{"type":"virtual","name":"signal-T"},"comparator":"<","constant":600}'
+fast-transport-belt 0,6 S
+fast-transport-belt 0,7 S
+fast-transport-belt 0,8 S
+fast-transport-belt 0,9 S
+fast-transport-belt 0,10 S
+fast-transport-belt 0,15 S
+fast-transport-belt 0,16 S
+fast-transport-belt 0,17 S
+fast-transport-belt 0,18 S
+fast-transport-belt 0,19 S
+fast-underground-belt 0,11 S ug=in
+fast-underground-belt 0,14 S ug=out
+fast-transport-belt -1,5 N
+fast-transport-belt -1,6 N
+fast-transport-belt -1,7 N
+fast-transport-belt -1,8 N
+fast-transport-belt -1,9 N
+fast-transport-belt -1,10 N
+fast-transport-belt -1,15 N
+fast-transport-belt -1,16 N
+fast-transport-belt -1,17 N
+fast-transport-belt -1,18 N
+fast-transport-belt -1,19 N
+fast-underground-belt -1,14 N ug=in
+fast-underground-belt -1,11 N ug=out
+fast-inserter -1,4 S
+fast-transport-belt 1,5 N
+fast-transport-belt 1,6 N
+fast-transport-belt 1,7 N
+fast-transport-belt 1,8 N
+fast-transport-belt 1,9 N
+fast-transport-belt 1,10 N
+fast-transport-belt 1,15 N
+fast-transport-belt 1,16 N
+fast-transport-belt 1,17 N
+fast-transport-belt 1,18 N
+fast-transport-belt 1,19 N
+fast-underground-belt 1,14 N ug=in
+fast-underground-belt 1,11 N ug=out
+fast-inserter 1,4 S
+fast-transport-belt -16,19 E
+fast-transport-belt -15,19 E
+fast-transport-belt -14,19 E
+fast-transport-belt -13,19 E
+fast-transport-belt -12,19 E
+fast-transport-belt -11,19 E
+fast-transport-belt -10,19 E
+fast-transport-belt -9,19 E
+fast-transport-belt -8,19 E
+fast-transport-belt -7,19 E
+fast-transport-belt -6,19 E
+fast-transport-belt -5,19 E
+fast-transport-belt -4,19 E
+fast-transport-belt -3,19 E
+fast-transport-belt -2,19 E
+fast-transport-belt 2,19 W
+fast-transport-belt 3,19 W
+fast-transport-belt 4,19 W
+fast-transport-belt 5,19 W
+fast-transport-belt 6,19 W
+fast-transport-belt 7,19 W
+fast-transport-belt 8,19 W
+fast-transport-belt 9,19 W
+fast-transport-belt 10,19 W
+fast-transport-belt 11,19 W
+fast-transport-belt 12,19 W
+fast-transport-belt 13,19 W
+fast-transport-belt 14,19 W
+fast-transport-belt 15,19 W
+fast-transport-belt 16,19 W
+src1: bulk-inserter 2,4 N use_filters=true circuit_set_filters=true
+src2: bulk-inserter 3,4 N use_filters=true circuit_set_filters=true
+fast-transport-belt 2,5 E
+fast-transport-belt 3,5 S
+fast-transport-belt 3,6 S
+fast-transport-belt 3,7 S
+fast-transport-belt 3,8 S
+fast-transport-belt 3,9 S
+fast-transport-belt 3,10 S
+fast-transport-belt 3,11 S
+fast-transport-belt -20,12 E
+fast-transport-belt -19,12 E
+fast-transport-belt -18,12 E
+fast-transport-belt -17,12 E
+fast-transport-belt -16,12 E
+fast-transport-belt -15,12 E
+fast-transport-belt -14,12 E
+fast-transport-belt -13,12 E
+fast-transport-belt -12,12 E
+fast-transport-belt -11,12 E
+fast-transport-belt -10,12 E
+fast-transport-belt -9,12 E
+fast-transport-belt -8,12 E
+fast-transport-belt -7,12 E
+fast-transport-belt -6,12 E
+fast-transport-belt -5,12 E
+fast-transport-belt -4,12 E
+fast-transport-belt -3,12 E
+fast-transport-belt -2,12 E
+fast-transport-belt -1,12 E
+fast-transport-belt 0,12 E
+fast-transport-belt 1,12 E
+fast-transport-belt 2,12 E
+fast-transport-belt 3,12 E
+fast-transport-belt 4,12 E
+fast-transport-belt 5,12 E
+fast-transport-belt 6,12 E
+fast-transport-belt 7,12 E
+fast-transport-belt 8,12 E
+fast-transport-belt 9,12 E
+fast-transport-belt 10,12 E
+fast-transport-belt 11,12 E
+fast-transport-belt 12,12 E
+fast-transport-belt 13,12 E
+fast-transport-belt 14,12 E
+fast-transport-belt 15,12 E
+fast-transport-belt 16,12 E
+fast-transport-belt 17,12 E
+fast-transport-belt 18,12 E
+fast-transport-belt 19,12 E
+fast-transport-belt 20,12 S
+fast-transport-belt 20,13 W
+fast-transport-belt -20,13 N
+read: fast-transport-belt -19,13 W circuit_read_hand_contents=true circuit_contents_read_mode=2
+fast-transport-belt -18,13 W
+fast-transport-belt -17,13 W
+fast-transport-belt -16,13 W
+fast-transport-belt -15,13 W
+fast-transport-belt -14,13 W
+fast-transport-belt -13,13 W
+fast-transport-belt -12,13 W
+fast-transport-belt -11,13 W
+fast-transport-belt -10,13 W
+fast-transport-belt -9,13 W
+fast-transport-belt -8,13 W
+fast-transport-belt -7,13 W
+fast-transport-belt -6,13 W
+fast-transport-belt -5,13 W
+fast-transport-belt -4,13 W
+fast-transport-belt -3,13 W
+fast-transport-belt -2,13 W
+fast-transport-belt -1,13 W
+fast-transport-belt 0,13 W
+fast-transport-belt 1,13 W
+fast-transport-belt 2,13 W
+fast-transport-belt 3,13 W
+fast-transport-belt 4,13 W
+fast-transport-belt 5,13 W
+fast-transport-belt 6,13 W
+fast-transport-belt 7,13 W
+fast-transport-belt 8,13 W
+fast-transport-belt 9,13 W
+fast-transport-belt 10,13 W
+fast-transport-belt 11,13 W
+fast-transport-belt 12,13 W
+fast-transport-belt 13,13 W
+fast-transport-belt 14,13 W
+fast-transport-belt 15,13 W
+fast-transport-belt 16,13 W
+fast-transport-belt 17,13 W
+fast-transport-belt 18,13 W
+fast-transport-belt 19,13 W
+solar-panel -19,-6
+solar-panel -15,-6
+solar-panel -11,-6
+solar-panel 9,-6
+solar-panel 13,-6
+solar-panel 17,-6
+medium-electric-pole -17,-6
+medium-electric-pole -13,-6
+medium-electric-pole -9,-6
+medium-electric-pole 6,-6
+medium-electric-pole 11,-6
+medium-electric-pole 15,-6
+medium-electric-pole -2,4
+medium-electric-pole 2,7

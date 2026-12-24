@@ -118,7 +118,7 @@ e w/o15 inserter 217,-27 connect_to_logistic_network=true logistic_condition='{"
 e w/o16 inserter 220,-27 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"bulk-inserter","type":"item"}}'
 e w/o17 inserter 223,-27 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"electric-furnace","type":"item"}}'
 e w/o18 inserter 226,-27 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"speed-module","type":"item"}}'
-e w/o19 inserter 229,-27 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"speed-module-2","type":"item"}}'
+e w/o19 inserter 229,-27 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"speed-module-2","type":"item"}}'
 e w/o20 inserter 232,-27 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"storage-tank","type":"item"}}'
 e w/o21 inserter 235,-27 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"solar-panel","type":"item"}}'
 e w/o22 inserter 238,-27 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6,"first_signal":{"name":"boiler","type":"item"}}'

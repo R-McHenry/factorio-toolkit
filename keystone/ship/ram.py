@@ -7,7 +7,7 @@ sys.path[:0] = [os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
 from base import *
 SHIP = os.path.dirname(os.path.abspath(__file__))
 F, X0, X1 = -34, -30, 29                 # the bow's row, the sides
-STERN = 27
+STERN = 31 if "--engine" in sys.argv else 27      # four rows more for the ring of the engine room
 L, taken = [], {}
 def put(line):
     name, at = line.split()[0 if ":" not in line.split()[0] else 1], line.split()[1 if ":" not in line.split()[0] else 2]
@@ -103,13 +103,14 @@ if "--walls" in sys.argv:
     for y in range(C + 6, STERN - 6):                    # the flanks: behind the front of the railguns there, whose fire goes outward
         for x in range(24, 29):
             for c in (x, mx(x)): L_free.append((c, y))
-    for t in (-21, -7, 7, 21):                           # before the engines
+    for t in () if "--engine" in sys.argv else (-21, -7, 7, 21):                           # before the engines
         for y in range(STERN - 9, STERN - 4):
             for x in range(t - 3, t + 3): L_free.append((x, y))
     for y in range(-3, STERN - 6):                       # between the bays and the side belt
-        for c in (21, mx(21)): L_free.append((c, y))
+        for c in (21, mx(21)):
+            if not ("--engine" in sys.argv and y > 13): L_free.append((c, y))      # the engine room's outer pipes
 # --- the stern
-for x in (-21, -7, 7, 21): put(f"thruster {x},{STERN - 1} N")
+for x in () if "--engine" in sys.argv else (-21, -7, 7, 21): put(f"thruster {x},{STERN - 1} N")      # --engine: they stand in ramx.fk with all that feeds them
 def covered():
     d = set()
     for l in L:
@@ -122,6 +123,7 @@ if L_free:
     d = covered()
     for x, y in L_free:
         if (x, y) not in d and f"{x},{y}" not in taken: put(f"stone-wall {x},{y}")
+if "--pierce" in sys.argv: L = [l.replace("uranium-rounds-magazine", "piercing-rounds-magazine") for l in L]      # they weigh a sixth, as plates and steel
 if "--spread" in sys.argv: L = spread(L)
 with open(os.path.join(SHIP, "ents", "ram.ent") if os.path.isdir(os.path.join(SHIP, "ents")) else (os.makedirs(os.path.join(SHIP, "ents")) or os.path.join(SHIP, "ents", "ram.ent")), "w") as f: f.write("# written by ram.py\n" + "\n".join(L) + "\n")
 open(os.path.join(SHIP, "ram.fk"), "w").write(f'# Ram: see ram.py\nhull = Literal<file="ents/ram.ent"> @(0, 0)\n')

@@ -1,0 +1,2 @@
+fkp 3 aquilo_quant
+e q electromagnetic-plant -5,-14 recipe=quantum-processor items='[{"id":{"name":"speed-module-2"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3},{"inventory":4,"stack":4}]}}]'

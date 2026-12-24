@@ -95,6 +95,9 @@ from albatross
   request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=200 calcite=1000
   save aquilo
 ]
+[ when built brine and research quantum-processor and research speed-module-2
+  paste out/aquilo_quant.fkp @0,0 ghosts on aquilo
+]
 on study2 repeat 1m when alert no-research do research quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge
 on boarda repeat 5m when done folda and stands radar < 4 do game --file lua/spider.lua board x=-65 y=-279 unit=spider-g surface=gleba ship=albatross aboard=cargo-landing-pad:1,roboport:1,concrete:200,heat-pipe:253,rocket-fuel:600,heating-tower:3,chemical-plant:3,medium-electric-pole:30,solar-panel:11,requester-chest:6,storage-chest:3,steam-turbine:2,heat-exchanger:2,offshore-pump:1,pumpjack:1,ice:50,construction-robot:50,logistic-robot:10
 on upa repeat 10m when done folda and stands radar < 4 do game --file lua/spider.lua launch x=-65 y=-279 platform=albatross surface=gleba with=spidertron

@@ -154,6 +154,10 @@ fast-transport-belt 22,17 S
 fast-transport-belt 22,18 S
 fast-transport-belt 22,19 S
 fast-transport-belt 22,20 S
+fast-transport-belt 22,21 S
+fast-transport-belt 22,22 S
+fast-transport-belt 22,23 S
+fast-transport-belt 22,24 S
 fast-transport-belt -23,-27 S
 fast-transport-belt -23,-26 S
 fast-transport-belt -23,-25 S
@@ -201,6 +205,10 @@ fast-transport-belt -23,17 S
 fast-transport-belt -23,18 S
 fast-transport-belt -23,19 S
 fast-transport-belt -23,20 S
+fast-transport-belt -23,21 S
+fast-transport-belt -23,22 S
+fast-transport-belt -23,23 S
+fast-transport-belt -23,24 S
 gun-turret 3,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
 inserter 2,-27 N
 gun-turret -3,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
@@ -318,7 +326,7 @@ bulk-inserter 23,18 W
 railgun-turret -27,18 W ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
 bulk-inserter -24,18 E
 bulk-inserter -1,-5 S use_filters=true filters='[{"index":1,"name":"railgun-ammo","quality":"normal","comparator":"="}]'
-bulk-inserter 1,-5 S use_filters=true filters='[{"index":1,"name":"uranium-rounds-magazine","quality":"normal","comparator":"="}]'
+bulk-inserter 1,-5 S use_filters=true filters='[{"index":1,"name":"piercing-rounds-magazine","quality":"normal","comparator":"="}]'
 bulk-inserter 3,-5 S use_filters=true filters='[{"index":1,"name":"rocket","quality":"normal","comparator":"="}]'
 bulk-inserter 4,-4 W use_filters=true filters='[{"index":1,"name":"rocket","quality":"normal","comparator":"="}]'
 bulk-inserter 4,-3 W use_filters=true filters='[{"index":1,"name":"rocket","quality":"normal","comparator":"="}]'
@@ -796,10 +804,6 @@ stone-wall -26,-32
 stone-wall -27,-34
 stone-wall -27,-33
 stone-wall -27,-32
-thruster -21,26 N
-thruster -7,26 N
-thruster 7,26 N
-thruster 21,26 N
 stone-wall 24,-14
 stone-wall -25,-14
 stone-wall 25,-14
@@ -1006,98 +1010,46 @@ stone-wall 27,20
 stone-wall -28,20
 stone-wall 28,20
 stone-wall -29,20
-stone-wall -22,18
-stone-wall -21,18
-stone-wall -20,18
-stone-wall -19,18
-stone-wall -24,19
-stone-wall -22,19
-stone-wall -21,19
-stone-wall -20,19
-stone-wall -19,19
-stone-wall -24,20
-stone-wall -22,20
-stone-wall -21,20
-stone-wall -20,20
-stone-wall -19,20
-stone-wall -24,21
-stone-wall -23,21
-stone-wall -22,21
-stone-wall -21,21
-stone-wall -20,21
-stone-wall -19,21
-stone-wall -24,22
-stone-wall -10,18
-stone-wall -9,18
-stone-wall -8,18
-stone-wall -7,18
-stone-wall -6,18
-stone-wall -5,18
-stone-wall -10,19
-stone-wall -9,19
-stone-wall -8,19
-stone-wall -7,19
-stone-wall -6,19
-stone-wall -5,19
-stone-wall -10,20
-stone-wall -9,20
-stone-wall -8,20
-stone-wall -7,20
-stone-wall -6,20
-stone-wall -5,20
-stone-wall -10,21
-stone-wall -9,21
-stone-wall -8,21
-stone-wall -7,21
-stone-wall -6,21
-stone-wall -5,21
-stone-wall -10,22
-stone-wall 4,18
-stone-wall 5,18
-stone-wall 6,18
-stone-wall 7,18
-stone-wall 8,18
-stone-wall 9,18
-stone-wall 4,19
-stone-wall 5,19
-stone-wall 6,19
-stone-wall 7,19
-stone-wall 8,19
-stone-wall 9,19
-stone-wall 4,20
-stone-wall 5,20
-stone-wall 6,20
-stone-wall 7,20
-stone-wall 8,20
-stone-wall 9,20
-stone-wall 4,21
-stone-wall 5,21
-stone-wall 6,21
-stone-wall 7,21
-stone-wall 8,21
-stone-wall 9,21
-stone-wall 4,22
-stone-wall 18,18
-stone-wall 19,18
-stone-wall 20,18
-stone-wall 21,18
-stone-wall 18,19
-stone-wall 19,19
-stone-wall 20,19
-stone-wall 21,19
-stone-wall 23,19
-stone-wall 18,20
-stone-wall 19,20
-stone-wall 20,20
-stone-wall 21,20
-stone-wall 23,20
-stone-wall 18,21
-stone-wall 19,21
-stone-wall 20,21
-stone-wall 21,21
-stone-wall 22,21
-stone-wall 23,21
-stone-wall 18,22
+stone-wall 24,21
+stone-wall -25,21
+stone-wall 25,21
+stone-wall -26,21
+stone-wall 26,21
+stone-wall -27,21
+stone-wall 27,21
+stone-wall -28,21
+stone-wall 28,21
+stone-wall -29,21
+stone-wall 24,22
+stone-wall -25,22
+stone-wall 25,22
+stone-wall -26,22
+stone-wall 26,22
+stone-wall -27,22
+stone-wall 27,22
+stone-wall -28,22
+stone-wall 28,22
+stone-wall -29,22
+stone-wall 24,23
+stone-wall -25,23
+stone-wall 25,23
+stone-wall -26,23
+stone-wall 26,23
+stone-wall -27,23
+stone-wall 27,23
+stone-wall -28,23
+stone-wall 28,23
+stone-wall -29,23
+stone-wall 24,24
+stone-wall -25,24
+stone-wall 25,24
+stone-wall -26,24
+stone-wall 26,24
+stone-wall -27,24
+stone-wall 27,24
+stone-wall -28,24
+stone-wall 28,24
+stone-wall -29,24
 stone-wall 21,-3
 stone-wall -22,-3
 stone-wall 21,-2
@@ -1132,11 +1084,3 @@ stone-wall 21,12
 stone-wall -22,12
 stone-wall 21,13
 stone-wall -22,13
-stone-wall 21,14
-stone-wall -22,14
-stone-wall 21,15
-stone-wall -22,15
-stone-wall 21,16
-stone-wall -22,16
-stone-wall 21,17
-stone-wall -22,17

@@ -1,0 +1,104 @@
+# Ram whole: ram.py's hull (guns, belts, bays, walls) and behind the bays the engine room: ten presses for its ammunition, a reactor with four turbines, ice melted for them and for the engines' two fluids.
+# Only the hub's own edge gives and takes (a hand gets nothing out of a cargo bay), so two hands feed a ring belt, rows 12 and 13, with what it is short of, after Spine's Albatross; the presses stand on it and lay what they
+# make on row 19, which comes back to the hub. They fill the hold over Nauvis out of plates, steel, cable and explosives: a tenth of the launches that finished rounds take.
+import ChemPlant from "machines.fk"
+import Reactor, HeatExchanger, SteamTurbine, Tank from "power.fk"
+module Hull box (-30, -34) (29, 32) {
+  l = Literal<file="ents/ram.ent"> @(0, 0)
+  p = Literal<file="ents/engine.ent"> @(0, 0)
+  port stock: wire post.circuit
+  port cells_: wire cells.circuit
+  port cell_: wire cell.circuit
+  port way_: wire way.circuit
+  port ring: wire read.circuit
+  port src1_: wire src1.circuit
+  port src2_: wire src2.circuit
+}
+module Press<entity = assembling-machine-3, recipe, item = $recipe, limit> box (-1, -2) (1, 2) {
+  l = Literal<file="ents/press.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  set m: modules = [speed-module * 4]
+  set a: circuit_enabled = true
+  set a: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  port stock: wire a.circuit
+}
+module Feeder box (0, -2) (0, -2) {
+  l = Literal<file="ents/feeder.ent"> @(0, 0)
+}
+module Want<bill> box (0, -1) (1, 0) {
+  l = Literal<file="ents/want.ent"> @(0, 0)
+  set k: sections = {sections: [{index: 1, filters: $bill}]}
+  set d: decider_conditions = {conditions: [{first_signal: {type: virtual, name: signal-each}, comparator: ">", second_signal: {type: virtual, name: signal-each}, first_signal_networks: {red: true, green: false}, second_signal_networks: {red: false, green: true}}], outputs: [{signal: {type: virtual, name: signal-each}, copy_count_from_input: false}]}
+  wire bill red: k -> d.in
+  port have: wire d.in
+  port short: wire d.out
+}
+module Melter box (-1, -1) (1, 1) {
+  m = Literal<file="ents/melter.ent"> @(0, 0)
+  set m: modules = [speed-module-2 * 3]
+  port out1: out water @m.fluid3
+  port out2: out water @m.fluid4
+}
+module Thrust box (-2, -2) (1, 2) {
+  l = Literal<file="ents/thruster.ent"> @(0, 0)
+  port fuel: in thruster-fuel @(1, 0, e)
+  port ox: in thruster-oxidizer @(-2, 0, w)
+}
+# it flies no faster than its guns clear the way: the fuel passes a pump that stops above so many cells a second (signal S from the hub)
+module Valve<limit> box (0, -1) (0, 0) {
+  p = Literal<file="ents/pump.ent"> @(0, 0)
+  set m: circuit_enabled = true
+  set m: circuit_condition = {first_signal: {type: virtual, name: signal-S}, comparator: "<", constant: $limit}
+  port back: in thruster-fuel @cells box (0, -1) (0, 0)
+  port front: out thruster-fuel @cells box (0, -1) (0, 0)
+  port stock: wire m.circuit
+}
+box (-31, -36) (30, 34)
+hull = Hull @(0, 0)
+p1 = Press<recipe=railgun-ammo, limit=3600> @(-15, 16)
+p2 = Press<recipe=railgun-ammo, limit=3600> @(-12, 16)
+p3 = Press<recipe=railgun-ammo, limit=3600> @(-9, 16)
+p4 = Press<recipe=railgun-ammo, limit=3600> @(-6, 16)
+p5 = Press<recipe=railgun-ammo, limit=3600> @(-3, 16)
+p6 = Press<recipe=rocket, limit=12000> @(3, 16)
+p7 = Press<recipe=rocket, limit=12000> @(6, 16)
+p8 = Press<recipe=rocket, limit=12000> @(9, 16)
+p9 = Press<recipe=piercing-rounds-magazine, limit=6000> @(12, 16)
+p10 = Press<recipe=firearm-magazine, limit=600> @(15, 16)
+plates = Want<bill=[{index: 1, type: item, name: iron-plate, quality: normal, comparator: "=", count: 60}, {index: 2, type: item, name: copper-cable, quality: normal, comparator: "=", count: 60}, {index: 3, type: item, name: copper-plate, quality: normal, comparator: "=", count: 10}, {index: 4, type: item, name: carbon, quality: normal, comparator: "=", count: 8}, {index: 5, type: item, name: calcite, quality: normal, comparator: "=", count: 8}]> @(-9, 21)
+loads = Want<bill=[{index: 1, type: item, name: explosives, quality: normal, comparator: "=", count: 30}, {index: 2, type: item, name: steel-plate, quality: normal, comparator: "=", count: 36}, {index: 3, type: item, name: firearm-magazine, quality: normal, comparator: "=", count: 10}, {index: 4, type: item, name: iron-ore, quality: normal, comparator: "=", count: 8}]> @(9, 21)
+# the engines' fluids by the advanced recipes: twenty times the fluid from an ore
+fuel = ChemPlant<recipe=advanced-thruster-fuel> @(-19, 16, rot 3)
+oxid = ChemPlant<recipe=advanced-thruster-oxidizer> @(19, 16, rot 1)
+ff = Feeder @(-19, 16)
+fo = Feeder @(19, 16)
+# water from the hold's ice, straight out of the hub
+w1 = Melter @(-3, 6)      # three speed modules of the second kind: at 20 water a second it fell behind a full load's 21, the lights dimmed, it slowed, and all went dark
+f1 = Feeder @(-3, 6)
+tw = Tank<fluid=water> @(14, 28)
+# power, as Albatross has it: an exchanger at each side of the reactor, two turbines end to end behind each
+r = Reactor @(0, 23)
+xw = HeatExchanger @(-3, 23, rot 3)
+xe = HeatExchanger @(3, 23, rot 1)
+sw1 = SteamTurbine @(-7, 23, rot 1)
+sw2 = SteamTurbine @(-12, 23, rot 1)
+se1 = SteamTurbine @(7, 23, rot 1)
+se2 = SteamTurbine @(12, 23, rot 1)
+tfu = Tank<fluid=thruster-fuel> @(-18, 24)
+tox = Tank<fluid=thruster-oxidizer> @(18, 24)
+t1 = Thrust @(-21, 30)
+t2 = Thrust @(-7, 30)
+t3 = Thrust @(7, 30)
+t4 = Thrust @(21, 30)
+slow = Valve<limit=28> @(-13, 28, rot 1)
+net water: w1.out1, w1.out2 -> tw.fill, xw.water, xe.water, fuel.in1, fuel.in2, oxid.in1, oxid.in2
+net stw: xw.steam -> sw1.steam, sw2.steam
+net ste: xe.steam -> se1.steam, se2.steam
+net fu: fuel.out1, fuel.out2 -> tfu.fill, slow.back rate=36/s
+net fu2: slow.front -> t1.fuel, t2.fuel, t3.fuel, t4.fuel
+net ox: oxid.out1, oxid.out2 -> tox.fill, t1.ox, t2.ox, t3.ox, t4.ox
+wire stock red: hull.stock -> p1.stock, p2.stock, p3.stock, p4.stock, p5.stock, p6.stock, p7.stock, p8.stock, p9.stock, p10.stock, slow.stock
+wire have green: hull.ring -> plates.have, loads.have
+wire short green: plates.short -> hull.src1_
+wire short2 green: loads.short -> hull.src2_
+wire heat red: r.temp -> hull.cell_
+wire fed red: hull.way_ -> hull.cells_

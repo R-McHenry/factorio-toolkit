@@ -1,0 +1,3 @@
+# what a belt should hold (a constant combinator) against what it holds
+k: constant-combinator 0,0
+d: decider-combinator 1,0 N
