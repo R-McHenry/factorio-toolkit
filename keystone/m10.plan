@@ -310,7 +310,6 @@ game --file ../spine/lua/limit.lua 304,185 6000
   when built c1 and built c2
   paste out/silo_port.fkp @0,0 ghosts
   paste out/m10_tap.fkp @0,0 ghosts      # the robots' red circuits: their old store went with M4's works
-  game --file out/cargo_yard.lua hub=swallow trip=0 as=yardf
   when have agricultural-science-pack >= 100      # Gleba's own trips are over and her round has begun
   game --file ../spine/lua/limit.lua 7,-76 2400 surface=vulcanus
   game --file out/cargo_lime.lua pad=-10,-42 trip=parts as=lime
@@ -320,6 +319,9 @@ game --file ../spine/lua/limit.lua 304,185 6000
   game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200 vulcanus:metallurgic-science-pack>600,calcite>1900,quiet>60,ice>100 gleba:agricultural-science-pack>450 fulgora:electromagnetic-science-pack>300,quiet>60
   request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1500
   save m10
+]
+[ when built c1 and built c2 and have electromagnetic-plant >= 8      # purple's eight, over and above M10c's eighteen: in the chain the order went off with the eighteen, and purple stood
+  game --file out/cargo_yard.lua hub=swallow trip=0 as=yardf
 ]
 on keep repeat 1m when alert no-research do research coal-liquefaction
 end +900m
