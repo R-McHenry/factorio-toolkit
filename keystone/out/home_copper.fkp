@@ -37,11 +37,8 @@ e a119 transport-belt 119,88 W
 e a118 transport-belt 118,88 W
 e u1 underground-belt 117,88 W ug=in
 e u2 underground-belt 112,88 W ug=out
-e b111 transport-belt 111,88 W
-e b110 transport-belt 110,88 W
-e b109 transport-belt 109,88 W
-e b108 transport-belt 108,88 W
-e b107 transport-belt 107,88 W
+e u3 underground-belt 111,88 W ug=in
+e u4 underground-belt 107,88 W ug=out
 e c transport-belt 106,88 S
 e v1 underground-belt 106,89 S ug=in
 e v2 underground-belt 106,91 S ug=out

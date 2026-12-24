@@ -265,8 +265,11 @@ decon 25,-6,25,-6
     [ when made stone-wall >= 1600
       decon 81,-9,81,-9
     ]
+    [ when made military-science-pack >= 200      # these two want no blue pack, and the ring needs them
+      game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-4
+    ]
     [ when made military-science-pack >= 200 and research rocket-silo
-      game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-4 physical-projectile-damage-4 physical-projectile-damage-5
+      game --file ../spine/lua/first.lua physical-projectile-damage-4 physical-projectile-damage-5
     ]
     [ when made military-science-pack >= 1600
       sv_arms: save arms
@@ -350,11 +353,11 @@ decon 25,-6,25,-6
       when have passive-provider-chest >= 2
       m3_ad: paste out/depot_a.fkp @0,0 ghosts force
       when built m3_ad
-      when have gun-turret >= 36 and have firearm-magazine >= 612
-      carry gun-turret 36 in @351,-34 --name passive-provider-chest
-      carry firearm-magazine 612 in @352,-34 --name passive-provider-chest
+      when have gun-turret >= 60 and have firearm-magazine >= 1020
+      carry gun-turret 60 in @351,-34 --name passive-provider-chest
+      carry firearm-magazine 1020 in @352,-34 --name passive-provider-chest
       at +2m
-      game --file lua/creep.lua go port=352,-30 blocks=3 rounds=16
+      game --file lua/creep.lua go port=352,-30 blocks=5 rounds=16
       at +3m
       when have gun-turret >= 36 and have firearm-magazine >= 612
       carry gun-turret 36 in @351,-34 --name passive-provider-chest
@@ -418,6 +421,9 @@ decon 25,-6,25,-6
       paste out/m3_hop.fkp @0,0 ghosts force
       at +20s
       sv_m3b: save m3b
+      decon 153,87,153,87                       # home's copper ore is gone at hour 5.5: from here on the far copper feeds its line (make_homecopper.py)
+      at +10s
+      paste out/home_copper.fkp @0,0 ghosts
     ]
     [ when built m3_m                             # (written by make_creep.py)
       at +1s
@@ -508,6 +514,7 @@ decon 25,-6,25,-6
       when have processing-unit >= 200
       carry processing-unit 200 in @69,37 --name steel-chest
       when made rocket-silo >= 1
+      recipe @66,37 assembling-machine-2 asteroid-collector      # or it hoards the concrete of a second silo
       sv_m4s: save m4s
     ]
     [ when built m4_m and research logistic-robotics      # carrier robots, which hand the silo what a platform asks for: M4's robot works turns to them, red circuits by robot
@@ -526,6 +533,118 @@ decon 25,-6,25,-6
       carry advanced-circuit 40 in @109,16 --name iron-chest
       at +3m
       carry electronic-circuit 120 in @109,16 --name iron-chest
+    ]
+  )
+]
+# ---- m5a
+[ when built sv_m4b
+  (
+    paste out/m5a_taps.fkp @0,0 ghosts
+    game --file ../spine/lua/first.lua uranium-mining      # to the front of the queue: at hour 9 thirty of the kit's hundred cells are left
+    paste out/m5a_frame.fkp @0,0 ghosts
+    m5a_w: paste out/m5a_way.fkp @0,0 ghosts
+    [ when built m5a_w
+      m5a_g0: paste out/guns12.fkp @388,96 ghosts force
+      game --file lua/arm.lua 387,95,395,101 firearm-magazine=15
+      m5a_g1: paste out/guns12.fkp @420,112 ghosts force
+      game --file lua/arm.lua 419,111,427,117 firearm-magazine=15
+      m5a_g2: paste out/guns12.fkp @448,100 ghosts force
+      game --file lua/arm.lua 447,99,455,105 firearm-magazine=15
+      m5a_g3: paste out/guns12.fkp @396,71 ghosts force
+      game --file lua/arm.lua 395,70,403,76 firearm-magazine=15
+      when research uranium-mining and built m5a_g0 and built m5a_g1 and built m5a_g2
+      m5a_dr: paste out/m5a_drills.fkp @0,0 ghosts force
+      when built m5a_dr and research uranium-processing
+      game --file ../spine/lua/first.lua nuclear-power
+      m5a_u: paste out/m5a_works.fkp @0,0 ghosts force
+      when built m5a_u
+      sv_m5b: save m5b
+      carry iron-plate 200 in @417,84 --name steel-chest
+      when research nuclear-power and have uranium-fuel-cell >= 40
+      sv_m5a: save m5a
+    ]
+    [ paste out/yard_frame.fkp @0,0 ghosts
+      paste out/cent_bench.fkp @0,0 ghosts
+      when made rocket-silo >= 1      # until then all concrete is the silo's
+      carry stone-brick 220 in @59,37 --name steel-chest
+      at +2m
+      carry iron-ore 44 in @59,37 --name steel-chest
+      when research uranium-processing
+      recipe @286,186 assembling-machine-2 centrifuge
+      when have steel-plate >= 200
+      carry steel-plate 200 in @289,185 --name steel-chest
+      when have iron-gear-wheel >= 400
+      carry iron-gear-wheel 400 in @289,186 --name steel-chest
+      when have advanced-circuit >= 400
+      carry advanced-circuit 400 in @289,187 --name steel-chest
+      when have concrete >= 400
+      carry concrete 400 in @286,183 --name steel-chest
+    ]
+  )
+]
+# ---- react
+[ when built sv_m5b
+  (
+    react_w: paste out/react_water.fkp @0,0 ghosts
+    [ # concrete for the reactor: the silo works' first machine
+      when made centrifuge >= 3
+      carry stone-brick 260 in @59,37 --name steel-chest
+      at +2m
+      carry iron-ore 52 in @59,37 --name steel-chest
+    ]
+    [ # the centrifuges' bench goes on: turbines, exchangers, pipes for the heat, the reactor. The kit's store has 4 exchangers, 21 heat pipes and 2 turbines left
+      when made centrifuge >= 4
+      at +30s
+      recipe @286,186 assembling-machine-2 steam-turbine
+      when have copper-plate >= 300
+      carry copper-plate 300 in @289,185 --name steel-chest
+      at +2m
+      when have copper-plate >= 300
+      carry copper-plate 300 in @289,185 --name steel-chest
+      when have iron-gear-wheel >= 600
+      carry iron-gear-wheel 600 in @289,186 --name steel-chest
+      when have pipe >= 240
+      carry pipe 240 in @289,187 --name steel-chest
+      when made steam-turbine >= 12
+      recipe @286,186 assembling-machine-2 heat-exchanger
+      when have copper-plate >= 300
+      carry copper-plate 300 in @289,185 --name steel-chest
+      when have steel-plate >= 30
+      carry steel-plate 30 in @289,186 --name steel-chest
+      when have pipe >= 30
+      carry pipe 30 in @289,187 --name steel-chest
+      when made heat-exchanger >= 3
+      recipe @286,186 assembling-machine-2 heat-pipe
+      when have copper-plate >= 120
+      carry copper-plate 120 in @289,185 --name steel-chest
+      when have steel-plate >= 60
+      carry steel-plate 60 in @289,186 --name steel-chest
+      when made heat-pipe >= 6 and research nuclear-power
+      recipe @286,186 assembling-machine-2 nuclear-reactor
+      when have copper-plate >= 300
+      carry copper-plate 300 in @289,185 --name steel-chest
+      at +2m
+      when have copper-plate >= 200
+      carry copper-plate 200 in @289,185 --name steel-chest
+      when have steel-plate >= 500
+      carry steel-plate 500 in @289,186 --name steel-chest
+      when have advanced-circuit >= 200
+      carry advanced-circuit 200 in @289,187 --name steel-chest
+      at +2m
+      when have advanced-circuit >= 200
+      carry advanced-circuit 200 in @289,187 --name steel-chest
+      at +2m
+      when have advanced-circuit >= 100
+      carry advanced-circuit 100 in @289,187 --name steel-chest
+      when have concrete >= 500
+      carry concrete 500 in @286,183 --name steel-chest
+      when made nuclear-reactor >= 1 and built react_w
+      decon -8,-16,-8,-9                      # the water column where it goes
+      at +20s
+      react_n: paste out/react.fkp @0,0 ghosts
+      when built react_n and have uranium-fuel-cell >= 60
+      carry uranium-fuel-cell 50 in @-3,-13 --name steel-chest
+      sv_react: save react
     ]
   )
 ]
@@ -583,48 +702,6 @@ decon 25,-6,25,-6
     ]
   )
 ]
-# ---- m5a
-[ when built sv_m8b
-  (
-    paste out/m5a_taps.fkp @0,0 ghosts
-    paste out/m5a_frame.fkp @0,0 ghosts
-    m5a_w: paste out/m5a_way.fkp @0,0 ghosts
-    [ when built m5a_w
-      m5a_g0: paste out/guns12.fkp @388,96 ghosts force
-      game --file lua/arm.lua 387,95,395,101 firearm-magazine=15
-      m5a_g1: paste out/guns12.fkp @420,112 ghosts force
-      game --file lua/arm.lua 419,111,427,117 firearm-magazine=15
-      m5a_g2: paste out/guns12.fkp @448,100 ghosts force
-      game --file lua/arm.lua 447,99,455,105 firearm-magazine=15
-      m5a_g3: paste out/guns12.fkp @396,71 ghosts force
-      game --file lua/arm.lua 395,70,403,76 firearm-magazine=15
-      when built m5a_g0 and built m5a_g1 and built m5a_g2
-      m5a_dr: paste out/m5a_drills.fkp @0,0 ghosts force
-      when built m5a_dr and research uranium-processing
-      m5a_u: paste out/m5a_works.fkp @0,0 ghosts force
-      when built m5a_u
-      sv_m5b: save m5b
-      carry iron-plate 200 in @417,84 --name steel-chest
-      when research nuclear-power and have uranium-fuel-cell >= 40
-      sv_m5a: save m5a
-    ]
-    [ # four centrifuges, their concrete out of the silo works' two makers
-      carry stone-brick 110 in @59,37 --name steel-chest
-      carry stone-brick 110 in @69,33 --name steel-chest
-      at +3m
-      carry iron-ore 22 in @59,37 --name steel-chest
-      carry iron-ore 22 in @69,33 --name steel-chest
-      when research uranium-processing
-      recipe @66,37 assembling-machine-2 centrifuge
-      when have steel-plate >= 200
-      carry steel-plate 200 in @69,36 --name steel-chest
-      when have iron-gear-wheel >= 400
-      carry iron-gear-wheel 400 in @69,37 --name steel-chest
-      when have advanced-circuit >= 400
-      carry advanced-circuit 400 in @69,38 --name steel-chest
-    ]
-  )
-]
 # ---- m6
 [ when built sv_m8
   (
@@ -667,8 +744,10 @@ decon 25,-6,25,-6
       paste out/pad_frame.fkp @0,0 ghosts
       m6_l: paste out/pad.fkp @0,0 ghosts
       when built m6_l
-      request @38,157 cargo-landing-pad space-science-pack=400
       sv_m6p: save m6p
+      when research physical-projectile-damage-5 and research weapon-shooting-speed-4      # the military packs use the same lane: white ones only when the last of those is eaten, or neither gets by the other
+      at +10s
+      request @38,157 cargo-landing-pad space-science-pack=400
     ]
     m6_y: paste out/yard.fkp @0,0 ghosts
     [ when built m6_y and research solar-energy and used space-platform-starter-pack >= 1
@@ -792,6 +871,8 @@ decon 25,-6,25,-6
       at +25m
       sv_m6s: save m6s
     ]
+    [ game --file ../spine/lua/first.lua electric-energy-distribution-2 modules speed-module space-platform-thruster logistic-system planet-discovery-vulcanus
+    ]
   )
 ]
 # ---- m7
@@ -823,10 +904,6 @@ decon 25,-6,25,-6
       when have advanced-circuit >= 6
       carry advanced-circuit 6 in @289,191 --name steel-chest
       when made storage-chest >= 6
-      recipe @286,190 assembling-machine-2 iron-gear-wheel
-      when have iron-plate >= 700
-      carry iron-plate 700 in @289,189 --name steel-chest
-      when have iron-gear-wheel >= 350
       recipe @286,190 assembling-machine-2 steam-turbine
       when have copper-plate >= 200
       carry copper-plate 200 in @289,189 --name steel-chest
@@ -1016,21 +1093,13 @@ decon 25,-6,25,-6
 # ---- fulgora
 [ when built sv_m7
   (
-    [ # the yard, bench b: gears first, then what is made of them; and rods
-      recipe @286,190 assembling-machine-2 iron-gear-wheel
-      when have iron-plate >= 2800
-      carry iron-plate 2800 in @289,189 --name steel-chest
-      when have iron-gear-wheel >= 1400
+    [ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)
       recipe @286,190 assembling-machine-2 fast-transport-belt
-      when have iron-gear-wheel >= 1300
-      carry iron-gear-wheel 1300 in @289,189 --name steel-chest
-      when have transport-belt >= 260
-      carry transport-belt 260 in @289,190 --name steel-chest
-      when made fast-transport-belt >= 260
-      recipe @286,190 assembling-machine-2 iron-gear-wheel
-      when have iron-plate >= 1000
-      carry iron-plate 1000 in @289,189 --name steel-chest
-      when have iron-gear-wheel >= 500
+      when have iron-gear-wheel >= 1250
+      carry iron-gear-wheel 1250 in @289,189 --name steel-chest
+      when have transport-belt >= 250
+      carry transport-belt 250 in @289,190 --name steel-chest
+      when made fast-transport-belt >= 250
       recipe @286,190 assembling-machine-2 steam-engine
       when have iron-plate >= 80
       carry iron-plate 80 in @289,189 --name steel-chest
@@ -1046,10 +1115,6 @@ decon 25,-6,25,-6
       carry electronic-circuit 10 in @289,190 --name steel-chest
       when have splitter >= 1
       carry splitter 1 in @289,191 --name steel-chest
-      when made fast-splitter >= 1
-      recipe @286,190 assembling-machine-2 iron-gear-wheel
-      when have iron-plate >= 1660
-      carry iron-plate 1660 in @289,189 --name steel-chest
     ]
     [ # bench c
       recipe @286,194 assembling-machine-2 copper-cable
@@ -1095,7 +1160,6 @@ decon 25,-6,25,-6
       carry advanced-circuit 4 in @289,195 --name steel-chest
     ]
     [ # the silo's maker: accumulators
-      fulgora_bt: paste out/fulgora_tap.fkp @0,0 ghosts
       recipe @66,37 assembling-machine-2 accumulator
       when have iron-plate >= 240
       carry iron-plate 240 in @69,36 --name steel-chest
@@ -1174,9 +1238,10 @@ on m4_keep repeat 1m when alert no-research and built sv_m3b do research low-den
 on m4_then repeat 1m when alert no-research and research research-speed-3 and built sv_m3b do research modules speed-module productivity-module research-speed-4 mining-productivity-2 logistics-2 electric-energy-distribution-2
 on m4_last repeat 1m when alert no-research and research electric-energy-distribution-2 and built sv_m3b do research stone-wall military-2 military-science-pack explosives stronger-explosives-1 production-science-pack utility-science-pack
 on m4_idle repeat 1m when alert no-research and research utility-science-pack and built sv_m3b do research bulk-inserter inserter-capacity-bonus-1 laser inserter-capacity-bonus-2 inserter-capacity-bonus-3 electric-energy-accumulators
+on m5a_keep repeat 1m when alert no-research and built sv_m4b do research uranium-mining nuclear-power solar-energy
+on react_keep repeat 1m when alert no-research and built sv_m5b do research nuclear-power solar-energy
 on m8_keep repeat 1m when alert no-research and built sv_m4b do research stone-wall military-2 military-science-pack bulk-inserter inserter-capacity-bonus-1
-on m5a_keep repeat 1m when alert no-research and built sv_m8b do research uranium-mining nuclear-power solar-energy
-on ship_keep repeat 1m when alert no-research and built sv_m6p do research space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora
+on ship_keep repeat 1m when alert no-research and built sv_m6p do research space-platform-thruster planet-discovery-vulcanus logistic-system electric-energy-accumulators planet-discovery-fulgora
 on m7_keep repeat 1m when alert no-research and built sv_m6s do research space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba
 on m7_boardv repeat 5m when done m7_foldv and stands spidertron >= 1 and built sv_m6s do game --file spider.lua board x=286 y=178
 on m7_upv repeat 10m when done m7_foldv and stands radar < 1 and built sv_m6s do game --file lua/spider.lua launch x=286 y=178 platform=swallow with=spidertron
