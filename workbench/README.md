@@ -13,6 +13,7 @@ those of the machine they were written on.
 | `junction/` | finely signalled train intersections | done |
 | `guard/` | a circuit guard against train deadlock | done; not needed in normal running |
 | `modroute/` | a search whose steps are modules: roads and factories; `factories.png` is its picture | first results |
+| `overhaul/` | the factory search in Bob's and Angel's mods, from raw ore; its toolkit data is on `claude/overhaul` | red and green work in the game |
 | `ways/` | machines, modules, beacons and quality in Space Age: rules measured, choices priced | done, not joined to the time plan |
 | `timeplan/` | a factory that builds itself, planned over time as a linear program | first results |
 | `kiss/` | small designs that ask what the router does with butted ports | done |

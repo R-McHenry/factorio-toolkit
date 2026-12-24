@@ -62,7 +62,10 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
   them, and the toolkit lays the belts. In the game it made exactly what was asked.
 - It packs its own answers into bigger modules and uses those one level up: four times the science worked the first time that way, and not at
   all from the small ones.
-- **Under way:** the same on Bob's and Angel's (2,187 recipes against 202), which needs choice of recipe, by-products and fluids.
+- **Done on Bob's and Angel's (`overhaul/`):** red and green science from raw ore, 12 and 15 a minute in the modded game, every machine used. It
+  chooses recipes, leads by-products away and handles fluids; with the usual copper ore taken away it found another way to copper.
+- **Not there yet:** a factory of its own *large* modules compiles one road or pipe short there; by-products are led off, not used; recipes that need some of their own
+  product are left out. Seablock does not load on the current Bob's and Angel's.
 - **Double track as a test of the general router: passed** (`parts.py`, `railparts.py`). The core knows no rails, only parts and ports. With the
   parts of the dedicated router: the same track on 20 of the 21 fields it can solve, equal cost on the other. With 185 parts found by itself: cheaper on
   all 21 (up to 8%), and it solved one of the 3 fields the dedicated router calls closed. All 22 tracks were accepted by the game. It is slower on open fields.
