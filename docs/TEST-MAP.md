@@ -8,8 +8,8 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 208 |
-| Tests | 2312 |
+| Test files | 209 |
+| Tests | 2315 |
 | Of them xfail | 1 |
 | Tests naming no id | 52 |
 | Promises in SPEC.md | 313 |
@@ -26,10 +26,10 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 4. Nets | 14 | 14 | 0 | 116 |
 | 5. Asks | 9 | 9 | 0 | 77 |
 | 6. Judging and the verdict | 10 | 10 | 0 | 126 |
-| 7. What stands | 7 | 7 | 0 | 66 |
+| 7. What stands | 7 | 7 | 0 | 67 |
 | 8. Sharing a belt | 4 | 4 | 0 | 50 |
 | 9. Reuse | 6 | 6 | 0 | 43 |
-| 10. The make script | 33 | 30 | 3 | 250 |
+| 10. The make script | 33 | 30 | 3 | 252 |
 | 11. Default policies | 2 | 2 | 0 | 58 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 11 | 10 | 1 | 206 |
@@ -150,7 +150,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | Promise | Tests | Files |
 |---|---|---|
 | S1 | 1 | test_router_calls.py (1) |
-| S2 | 21 | test_corpus_p39_bus.py (1), test_judge_bare_ports.py (1), test_merge_p39_kiss.py (3), test_router_calls.py (4), test_router_p39_already_routed.py (3), test_router_p40_tier_floor.py (1), test_router_p44_hierarchy.py (2), test_router_p65_carried_unplanned.py (2), test_router_pass25_net_met.py (2), test_router_time_judge.py (2) |
+| S2 | 22 | test_corpus_p39_bus.py (1), test_judge_bare_ports.py (1), test_merge_p39_kiss.py (3), test_router_calls.py (4), test_router_kept_cells.py (1), test_router_p39_already_routed.py (3), test_router_p40_tier_floor.py (1), test_router_p44_hierarchy.py (2), test_router_p65_carried_unplanned.py (2), test_router_pass25_net_met.py (2), test_router_time_judge.py (2) |
 | S3 | 15 | test_compile_p26_promises.py (1), test_corpus_p39_bus.py (1), test_covers_power.py (1), test_design_p29_seeds_add_net.py (1), test_judge_bare_ports.py (1), test_p59_hand_standing_line.py (1), test_router_calls.py (2), test_router_fluid_player.py (4), test_router_hand_line.py (1), test_router_p40_tier_floor.py (1), test_router_p44_hand_other_belt.py (1) |
 | S4 | 15 | test_design_p29_seeds_add_net.py (2), test_design_p44_port_edge.py (1), test_design_power_search_edit.py (2), test_lang_parser.py (3), test_router_calls.py (1), test_router_p39_already_routed.py (1), test_router_p40_seed_reach.py (3), test_router_p57_cut_every_port.py (1), test_router_pass18_h4_seeds.py (1) |
 | S5 | 6 | test_design_power_search_edit.py (1), test_lang_parser.py (1), test_router_calls.py (3), test_router_p39_already_routed.py (1) |
@@ -189,7 +189,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | B6 | 12 | test_compile_api.py (1), test_compile_context.py (10), test_runner_pass_plan.py (1) |
 | B7 | 1 | test_compile_api.py (1) |
 | B8 | 1 | test_router_calls.py (1) |
-| B9 | 13 | test_game_live_p58_alone.py (1), test_judge_core.py (2), test_router_calls.py (2), test_router_p44_hierarchy.py (6), test_scripts_p50_recipes.py (2) |
+| B9 | 15 | test_game_live_p58_alone.py (1), test_judge_core.py (2), test_router_calls.py (2), test_router_kept_cells.py (2), test_router_p44_hierarchy.py (6), test_scripts_p50_recipes.py (2) |
 | B10 | 7 | test_compile_context.py (5), test_design_p29_seeds_add_net.py (1), test_power_kinds_budget.py (1) |
 | B11 | 6 | test_design_power_search_edit.py (6) |
 | B12 | 17 | test_design_p29_seeds_add_net.py (3), test_design_p52_remove.py (5), test_design_power_search_edit.py (5), test_rails.py (1), test_scripts_p50_recipes.py (3) |
@@ -626,6 +626,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_router_fluid_merged.py | 2 | 0 | G12 J1 | G12 J1 |
 | test_router_fluid_player.py | 4 | 0 | N5 S3 | M17 N5 S3 |
 | test_router_hand_line.py | 1 | 0 | M17 S3 | M17 N1 S3 |
+| test_router_kept_cells.py | 3 | 0 | B9 S2 | B9 S2 |
 | test_router_mod_tier.py | 1 | 0 | P2 | P2 |
 | test_router_obstacles.py | 3 | 0 | - | - |
 | test_router_open_exit.py | 1 | 0 | A9 | A9 |

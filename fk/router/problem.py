@@ -168,7 +168,11 @@ def _inside_standing(design, table, layout, cat, g0, parts, joint, own, cellsets
     node = layout.node
     out = []
     for base, gp in parts:
-        inner = [c for c in gp.conns if c.port in joint and c.inner and c.edge is not None]
+        # a port that meets another copy's face to face (a Stack's cells) has no part of its own between
+        # them, so it is seen in this part alone: it is a cut port of the module all the same
+        # TEST: B9 S2 tests/test_router_kept_cells.py the pasted routes of a Stack's cells are kept
+        inner = [c for c in gp.conns if c.inner and c.edge is not None and (
+            c.port in joint or gp.scope and getattr(design.ports.get(c.port), "instance", None) == gp.scope)]
         if not inner:
             continue                            # the outside part
         m = gp.scope

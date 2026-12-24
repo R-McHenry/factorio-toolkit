@@ -15,9 +15,10 @@ if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from fk.api import (Catalog, Effort, Misuse, Options, Scoped, asks, elaborate, force, force_stated, hand_cells, judge,
-                    merge, place_poles, route, standing_layout, technologies, write_layout)
+                    merge, place_poles, technologies, write_layout)
 
 from scripts._common import plural
+from scripts.hierarchy import route_hierarchy
 
 
 class CannotAuthor(Misuse):
@@ -135,6 +136,8 @@ class Plan:
     research: object            # as ``force`` takes it
     lines: list
     kinds: Kinds
+    exact: bool = False         # the duty is written whatever it is
+    fits: bool = True           # whether hands can serve a machine at full speed
     duty: float = 1.0           # the part of its full speed asked of each machine: below 1 where hands cannot serve one at that
 
 
@@ -224,8 +227,10 @@ def find_recipe(k, what):
                        " and none makes it: check the name (hyphens, as in iron-gear-wheel)"), "no-recipe")
 
 
-def make_plan(what, rate, *, machine=None, belt=None, inserter=None, fuel=None, research=None, pair=True, kinds=None):
-    """How many machines of which kind, and what each belt and pipe past them carries."""
+def make_plan(what, rate, *, machine=None, belt=None, inserter=None, fuel=None, research=None, pair=True, product=None, exact=False,
+              kinds=None):
+    """How many machines of which kind, and what each belt and pipe past them carries. ``product``: what the rate is of, where the
+    recipe gives several things; ``exact``: each machine is asked for just its part of the rate, not for its full speed."""
     k = kinds or Kinds()
     cat, name = k.cat, find_recipe(k, what)
     r = cat.recipe(name)
@@ -251,13 +256,15 @@ def make_plan(what, rate, *, machine=None, belt=None, inserter=None, fuel=None, 
     more = [i for i in makes if makes[i] > needs.get(i, 0)]         # the rate is of the item asked, else of the first it gives
     if not more:
         raise CannotAuthor(f"{name} gives nothing but what it takes, and no more of it: there is no rate to make", "makes-nothing")
-    product = what if what in more else name if name in more else more[0]
+    if product is not None and product not in more:
+        raise CannotAuthor(f"{name} does not make {product}: it makes {', '.join(more)}", "wrong-product")
+    product = product or (what if what in more else name if name in more else more[0])
     net = makes[product] - needs.get(product, 0)
     if e["type"] == "rocket-silo":
         makes = {}                                  # the parts stay in the silo
     asked = rate_of(rate)
     least = max(1, math.ceil(asked / net - 1e-6))
-    p = Plan(name, product, e["name"], least, 0, needs, makes, fuel, o.belts[0], o.hands, o.poles, o.research, [], k)
+    p = Plan(name, product, e["name"], least, 0, needs, makes, fuel, o.belts[0], o.hands, o.poles, o.research, [], k, exact)
 
     def load(count, duty):
         """The plan with this many machines working this part of the time; False where a flow is more than its belt."""
@@ -268,15 +275,18 @@ def make_plan(what, rate, *, machine=None, belt=None, inserter=None, fuel=None, 
             if p.lines is not None:
                 return True
         return False
-    fast = load(least, 1.0)
+    def part(count):
+        return min(1.0, math.ceil(asked / net / count * 10000 - 1e-6) / 10000)
+    fast = load(least, part(least) if exact else 1.0)
     if fast and hands_fit(p):
         return p
+    p.fits = False
     if fast and sum(not l.fluid for l in p.lines) > 2 * SIDE:
         raise CannotAuthor(f"{name} has {plural(sum(not l.fluid for l in p.lines), 'belt')} of different things, and {2 * SIDE} are the most that "
                            "pass a machine here: sort what it gives in a design of your own", "too-many-things")
     # more machines, each with less to do, until its hands can bring and take it
     for count in range(least, 6 * least + 24):
-        if load(count, min(1.0, math.ceil(asked / net / count * 1000) / 1000)) and hands_fit(p):
+        if load(count, part(count)) and hands_fit(p):
             return p
     if not load(least, min(1.0, asked / net / least)):
         lane = cat.belt_throughput(p.belt) / 2
@@ -487,7 +497,7 @@ def shapes(p):
         for gap in (0, 1, 2, 3):
             if gap < 2 and max(len(up[0]), len(down[0])) > 2 or (full or lost) and not gap:
                 continue
-            out.append((cost + (w + gap) * (y1 - y0 + 1 + len(top) + len(low)), len(out), Shape(rot, top, low, gap)))
+            out.append((cost + 20 * (lost and gap < 2) + (w + gap) * (y1 - y0 + 1 + len(top) + len(low)), len(out), Shape(rot, top, low, gap)))
     return [s for _, _, s in sorted(out, key=lambda s: s[:2])]
 
 
@@ -545,8 +555,8 @@ def write(p, s, rows, per, last):
 
     turn = f", rot {s.rot}" if s.rot else ""
     T, lib, m = machine_source(p.kinds, p.recipe, p.machine, p.fuel)
-    par = [f"machine = {p.machine}"] + ([f"fuel = {p.fuel}"] if p.fuel else []) + ([f"duty = {p.duty:g}"] if p.duty < 1 else [])
-    duty = " duty=$duty" if p.duty < 1 else ""
+    par = [f"machine = {p.machine}"] + ([f"fuel = {p.fuel}"] if p.fuel else []) + ([f"duty = {p.duty:g}"] if p.duty < 1 or p.exact else [])
+    duty = " duty=$duty" if p.duty < 1 or p.exact else ""
 
     def item(i):
         return "$fuel" if i == p.fuel and i not in {x["name"] for x in cat.recipe(p.recipe)["ingredients"]} else i
@@ -573,7 +583,7 @@ def write(p, s, rows, per, last):
     x_end = f"{times(n_, W)} + {west + east - 1}" if west + east != 1 else times(n_, W)
     var = [f"n = {per}"] + ([f"last = {last}"] if last != per else [])
     done = ", ".join(par)
-    ways = ["machine=$machine"] + (["fuel=$fuel"] if p.fuel else []) + (["duty=$duty"] if p.duty < 1 else [])
+    ways = ["machine=$machine"] + (["fuel=$fuel"] if p.fuel else []) + (["duty=$duty"] if p.duty < 1 or p.exact else [])
     T += [f"# `n` machines a row" + (f", {rows} rows: each row is fed by the end of the one above it, turned about" if rows > 1 else "")
           + ("; `last` in the last row" if last != per else ""),
           f"module {name}<{', '.join(var + par)}> box (0, 0) ({x_end}, {rows * H - 1}) {{"]
@@ -619,7 +629,7 @@ def write(p, s, rows, per, last):
 def header(p, name, total, ends):
     def say(out):
         return ", ".join(f"{e.item} {a_minute(e.rate)}" for e in ends.values() if e.out == out)
-    out = [f"# {p.recipe}: {total} {p.machine}" + (f", asked for {p.duty * 100:.3g}% of full speed: hands cannot serve one at more" if p.duty < 1 else ""),
+    out = [f"# {p.recipe}: {total} {p.machine}" + (f", asked for {p.duty * 100:.3g}% of full speed" + ("" if p.fits else ": hands cannot serve one at more") if p.duty < 1 else ""),
            f"# makes a minute: {say(True) or 'nothing that leaves it'}", f"# takes a minute: {say(False) or 'nothing'}",
            f'# compiled complete by itself, elaborate(FILE, module="{name}"), with force(research={research_text(p.research)}) and',
            f"# {effort_text(p)}", ""]
@@ -683,13 +693,13 @@ def compile_source(text, name, p, size, *, seconds=60):
         f = os.path.join(tmp, "module.fk")
         with open(f, "w", encoding="utf-8") as fh:
             fh.write(text)
-        d = elaborate(f, module=name)            # its ports are the ends of its nets, so each asks what the machines take
-        t = asks(d)
         w, h = size
         off = frozenset((x, y) for x in range(-8, w + 8) for y in range(-8, h + 8) if not (0 <= x < w and 0 <= y < h))
         o = Options(effort=Scoped(Effort(lanes=True, ground=True, inserters=p.hands, tier=p.belt)), keep_off=off)
-        r = route(d, standing_layout(d), t, options=o, stop=lambda: time.time() - t0 > seconds)
-        j = judge(d, r.layout, t, routed=r)
+        # its ports are the ends of its nets, so each asks what the machines take; a cell is laid once, for all its copies
+        got = route_hierarchy(f, module=name, options=o, stop=lambda: time.time() - t0 > seconds)
+        d, r = got.design, got.routed
+        j = judge(d, r.layout, got.table, routed=r)
         bad = [(x.code, f"{x.where} {x.msg}") for x in (*d.findings, *j.findings) if not x.warning]
         if not j.verdict.complete and not bad:
             bad = [("incomplete", str(j.verdict))]
@@ -741,10 +751,10 @@ def row_counts(count, w, width, rows):
 
 
 def author(recipe, rate="15/min", *, machine=None, belt=None, inserter=None, fuel=None, research=None, rows=None, width=36,
-           pair=True, tries=40, seconds=60, show=None, kinds=None):
+           pair=True, product=None, exact=False, tries=40, seconds=60, show=None, kinds=None):
     """A module that makes ``recipe`` at ``rate`` -> Authored; CannotAuthor says why there is none."""
     p = make_plan(recipe, rate, machine=machine, belt=belt, inserter=inserter, fuel=fuel, research=research, pair=pair,
-                  kinds=kinds)
+                  product=product, exact=exact, kinds=kinds)
     t0 = time.time()
     tried, why = 0, []
     for s in shapes(p)[:tries]:

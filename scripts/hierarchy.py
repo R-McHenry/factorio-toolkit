@@ -22,7 +22,7 @@ import sys
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from fk.api import Options, asks, elaborate, place_routes, route, route_module, standing_layout
+from fk.api import Obstacles, Options, asks, elaborate, place_routes, plan_routes, route, route_module, standing_layout
 
 from scripts._common import is_piece, params_dict
 
@@ -61,23 +61,26 @@ def copies_to_route(design, kinds=None) -> dict:
 
 
 def route_hierarchy(source, *, options: Options = Options(), kinds=None, committed=None,
-                    params=None) -> Hierarchy:
+                    params=None, module=None, stop=None) -> Hierarchy:
     """The ten-line recipe: route each distinct module kind alone, place at each copy, route the
-    top (B9). ``committed``: a layout routed before (S2) the top level starts from."""
+    top (B9), which keeps what was placed (a plan, S2). ``committed``: a layout routed before (S2)
+    the top level starts from. ``module``: the module kind of ``source`` that is the top level.
+    The cells ``options`` keep off are the top level's, so a module routed alone has none."""
     # TEST: B9 tests/test_router_p44_hierarchy.py the verdict agrees with the flat route and every
     #       inside piece of every copy is the pasted one
-    d = elaborate(source, params)
+    d = elaborate(source, params, module=module) if module else elaborate(source, params)
     t = asks(d)
     copies = copies_to_route(d, kinds)
     alone, base = {}, standing_layout(d, committed)
+    inner = dataclasses.replace(options, keep_off=frozenset(), obstacles=Obstacles())
     before = sum(1 for k in base.entities if is_piece(k))
     for path, (kind, ps) in copies.items():
         key = (kind, repr(ps))
         if key not in alone:
-            alone[key] = route_module(source, kind, params_dict(ps), options=options)
+            alone[key] = route_module(source, kind, params_dict(ps), options=inner, stop=stop)
         base = place_routes(base, alone[key].layout, d, path)
     pasted = sum(1 for k in base.entities if is_piece(k)) - before
-    r = route(d, base, t, options=options)
+    r = route(d, base, t, options=options, plan=plan_routes(d, base, t, options=options), stop=stop)
     return Hierarchy(d, t, r, alone, {p: (k, repr(ps)) for p, (k, ps) in copies.items()}, pasted)
 
 
