@@ -3968,6 +3968,10 @@ paste out/opening_frame.fkp @0,0 ghosts
 [ when built sv_m10
   (
     [ # the parts shop: forty chests that ask, then it makes what the rest is built of
+      decon 288,189,288,191      # new hands for the bench: one that still holds a gear of the last recipe never lets go of it
+      at +1m
+      m11_hb: paste out/bench_hands.fkp @0,0 ghosts
+      when built m11_hb
       recipe @286,190 assembling-machine-2 requester-chest
       when have steel-chest >= 24
       carry steel-chest 24 in @289,189 --name steel-chest --slot 28
