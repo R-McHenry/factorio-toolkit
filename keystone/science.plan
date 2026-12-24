@@ -3,7 +3,7 @@ from f4a
 paste out/science_frame.fkp @0,0 ghosts
 [ s: paste out/science.fkp @0,0 ghosts
   l: paste out/labs.fkp @0,0 ghosts
-  research logistic-science-pack steel-processing fast-inserter automation-2 electric-energy-distribution-1 advanced-material-processing fluid-handling military stone-wall
+  research logistic-science-pack steel-processing fast-inserter automation-2 electric-energy-distribution-1 advanced-material-processing fluid-handling oil-gathering military stone-wall landfill concrete
   when built s and built l and research steel-processing and made logistic-science-pack >= 150
   save f4
 ]

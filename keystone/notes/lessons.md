@@ -24,3 +24,5 @@
 - Requester chests are a budget of ten until logistic-system, which costs space science. After F4 all ten stand: plant, two hubs, lab, four coal feeds,
   stone and wood. The next one needed has to come from F1's yard, or the item has to come by belt.
 - The kit's roboports are spent too, and new ones need red circuits. Until oil runs, everything has to lie within x 152 and y 164.
+- The kit's 200 stone and the loose rocks lasted until F4, then the mall had none, and nothing said so: it had simply stopped making furnaces. After each layer, read the
+  stock for what is *missing* as well as for what is there.

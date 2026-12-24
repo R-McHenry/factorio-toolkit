@@ -1,0 +1,11 @@
+# F5: the yard's second hub and its lab come out, for their chests; then stone, steel and brick.
+from f4
+decon -12,13,-12,13                      # the old lab's request: twelve others read the belts now
+decon 0,21,0,21                          # the hub of benches the mall has replaced
+paste out/steel_frame.fkp @0,0 ghosts
+[ q: paste out/quarry.fkp @0,0 ghosts
+  s: paste out/steel.fkp @0,0 ghosts
+  when built q and built s and made steel-plate >= 100 and made medium-electric-pole >= 20 and made assembling-machine-2 >= 5
+  save f5
+]
+end 150m

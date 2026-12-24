@@ -1,0 +1,187 @@
+fkp 3 steel
+area box -60,-40,140,170
+inst box_ module origin 66,8 rot 0 box 0,0,0,0
+inst box_/m literal origin 66,8 rot 0
+inst brcoal module origin 52,5 rot 0 box 0,0,2,0
+inst brcoal/l literal origin 52,5 rot 0
+inst brick module origin 60,-14 rot 0 box -1,0,6,6
+inst brick/end module origin 65,-14 rot 0 box 0,0,1,6
+inst brick/end/e literal origin 65,-14 rot 0
+inst brick/row stack origin 60,-14 rot 0
+inst brick/row/0 module origin 60,-14 rot 0 box -1,0,1,6
+inst brick/row/0/d module origin 60,-13 rot 2 box -1,-1,1,1
+inst brick/row/0/d/m literal origin 60,-13 rot 2
+inst brick/row/0/f module origin 60,-10 rot 0 box -1,-1,0,0
+inst brick/row/0/f/m literal origin 60,-10 rot 0
+inst brick/row/0/h literal origin 60,-14 rot 0
+inst brick/row/1 module origin 63,-14 rot 0 box -1,0,1,6
+inst brick/row/1/d module origin 63,-13 rot 2 box -1,-1,1,1
+inst brick/row/1/d/m literal origin 63,-13 rot 2
+inst brick/row/1/f module origin 63,-10 rot 0 box -1,-1,0,0
+inst brick/row/1/f/m literal origin 63,-10 rot 0
+inst brick/row/1/h literal origin 63,-14 rot 0
+inst quarry module origin 68,-7 rot 2 box -1,-1,1,1
+inst quarry/m literal origin 68,-7 rot 2
+inst stcoal module origin 112,130 rot 0 box 0,0,2,0
+inst stcoal/l literal origin 112,130 rot 0
+inst steel module origin 118,141 rot 0 box -1,-3,14,2
+inst steel/row stack origin 118,141 rot 0
+inst steel/row/0 module origin 118,141 rot 0 box -1,-3,0,2
+inst steel/row/0/c literal origin 118,141 rot 0
+inst steel/row/0/m module origin 118,141 rot 0 box -1,-1,0,0
+inst steel/row/0/m/m literal origin 118,141 rot 0
+inst steel/row/1 module origin 120,141 rot 0 box -1,-3,0,2
+inst steel/row/1/c literal origin 120,141 rot 0
+inst steel/row/1/m module origin 120,141 rot 0 box -1,-1,0,0
+inst steel/row/1/m/m literal origin 120,141 rot 0
+inst steel/row/2 module origin 122,141 rot 0 box -1,-3,0,2
+inst steel/row/2/c literal origin 122,141 rot 0
+inst steel/row/2/m module origin 122,141 rot 0 box -1,-1,0,0
+inst steel/row/2/m/m literal origin 122,141 rot 0
+inst steel/row/3 module origin 124,141 rot 0 box -1,-3,0,2
+inst steel/row/3/c literal origin 124,141 rot 0
+inst steel/row/3/m module origin 124,141 rot 0 box -1,-1,0,0
+inst steel/row/3/m/m literal origin 124,141 rot 0
+inst steel/row/4 module origin 126,141 rot 0 box -1,-3,0,2
+inst steel/row/4/c literal origin 126,141 rot 0
+inst steel/row/4/m module origin 126,141 rot 0 box -1,-1,0,0
+inst steel/row/4/m/m literal origin 126,141 rot 0
+inst steel/row/5 module origin 128,141 rot 0 box -1,-3,0,2
+inst steel/row/5/c literal origin 128,141 rot 0
+inst steel/row/5/m module origin 128,141 rot 0 box -1,-1,0,0
+inst steel/row/5/m/m literal origin 128,141 rot 0
+inst steel/row/6 module origin 130,141 rot 0 box -1,-3,0,2
+inst steel/row/6/c literal origin 130,141 rot 0
+inst steel/row/6/m module origin 130,141 rot 0 box -1,-1,0,0
+inst steel/row/6/m/m literal origin 130,141 rot 0
+inst steel/row/7 module origin 132,141 rot 0 box -1,-3,0,2
+inst steel/row/7/c literal origin 132,141 rot 0
+inst steel/row/7/m module origin 132,141 rot 0 box -1,-1,0,0
+inst steel/row/7/m/m literal origin 132,141 rot 0
+net b
+net bc
+net brick/c
+net brick/ce
+net brick/end/p
+net brick/m
+net brick/out
+net brick/p
+net brick/row/0/c
+net brick/row/0/o
+net brick/row/0/p
+net brick/row/1/c
+net brick/row/1/o
+net brick/row/1/p
+net brick/row/mate0.0
+net brick/row/mate1.0
+net fe
+net q
+net s
+net sc
+net steel/c
+net steel/f
+net steel/p
+net steel/row/0/fuel
+net steel/row/0/ore
+net steel/row/0/p
+net steel/row/1/fuel
+net steel/row/1/ore
+net steel/row/1/p
+net steel/row/2/fuel
+net steel/row/2/ore
+net steel/row/2/p
+net steel/row/3/fuel
+net steel/row/3/ore
+net steel/row/3/p
+net steel/row/4/fuel
+net steel/row/4/ore
+net steel/row/4/p
+net steel/row/5/fuel
+net steel/row/5/ore
+net steel/row/5/p
+net steel/row/6/fuel
+net steel/row/6/ore
+net steel/row/6/p
+net steel/row/7/fuel
+net steel/row/7/ore
+net steel/row/7/p
+net steel/row/mate0.0
+net steel/row/mate0.1
+net steel/row/mate0.2
+net steel/row/mate0.3
+net steel/row/mate0.4
+net steel/row/mate0.5
+net steel/row/mate0.6
+net steel/row/mate1.0
+net steel/row/mate1.1
+net steel/row/mate1.2
+net steel/row/mate1.3
+net steel/row/mate1.4
+net steel/row/mate1.5
+net steel/row/mate1.6
+net steel/row/mate2.0
+net steel/row/mate2.1
+net steel/row/mate2.2
+net steel/row/mate2.3
+net steel/row/mate2.4
+net steel/row/mate2.5
+net steel/row/mate2.6
+cover power
+cover stands
+e box_/m/m storage-chest 66,8
+e brcoal/l/b transport-belt 54,5 S
+e brcoal/l/h inserter 53,5 W filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e brcoal/l/req requester-chest 52,5 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
+e brick/end/e/out transport-belt 66,-8 E
+e brick/end/e/s splitter 65,-8 E filter='{"name":"stone-brick","quality":"normal","comparator":"="}' output_priority=right
+e brick/end/e/stub transport-belt 66,-9 E
+e brick/row/0/d/m/m electric-mining-drill 60,-13 S resource=stone
+e brick/row/0/f/m/m stone-furnace 60,-10 recipe=stone-brick fuel=coal
+e brick/row/0/h/3 transport-belt 59,-8 E
+e brick/row/0/h/4 transport-belt 60,-8 E
+e brick/row/0/h/5 transport-belt 61,-8 E
+e brick/row/0/h/in inserter 59,-9 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e brick/row/0/h/out inserter 60,-9
+e brick/row/1/d/m/m electric-mining-drill 63,-13 S resource=stone
+e brick/row/1/f/m/m stone-furnace 63,-10 recipe=stone-brick fuel=coal
+e brick/row/1/h/3 transport-belt 62,-8 E
+e brick/row/1/h/4 transport-belt 63,-8 E
+e brick/row/1/h/5 transport-belt 64,-8 E
+e brick/row/1/h/in inserter 62,-9 S filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
+e brick/row/1/h/out inserter 63,-9
+e quarry/m/m electric-mining-drill 68,-7 S resource=stone
+e ~bc/b0 transport-belt 55,6 net=bc|
+e ~bc/b1 transport-belt 55,5 net=bc|
+e ~bc/b2 transport-belt 55,4 net=bc|
+e ~bc/b3 transport-belt 55,3 net=bc|
+e ~bc/b4 transport-belt 55,2 net=bc|
+e ~bc/b5 transport-belt 55,1 net=bc|
+e ~bc/b6 transport-belt 55,0 net=bc|
+e ~bc/b7 transport-belt 55,-1 net=bc|
+e ~bc/b8 transport-belt 55,-2 net=bc|
+e ~bc/b9 transport-belt 55,-3 net=bc|
+e ~bc/b10 transport-belt 55,-4 net=bc|
+e ~bc/b11 transport-belt 55,-5 net=bc|
+e ~bc/b12 transport-belt 55,-6 net=bc|
+e ~bc/b13 transport-belt 55,-7 net=bc|
+e ~bc/b14 transport-belt 55,-8 E net=bc|
+e ~bc/b15 transport-belt 56,-8 E net=bc|
+e ~bc/b16 transport-belt 57,-8 E net=bc|
+e ~bc/b17 transport-belt 58,-8 E net=bc|
+e ~bc/lb0 transport-belt 54,6 E net=bc
+e ~bc/z0 transport-belt 55,7 net=bc
+e ~q/b0 transport-belt 68,-5 S net=q
+e ~q/b1 transport-belt 68,-4 S net=q
+e ~q/b2 transport-belt 68,-3 S net=q
+e ~q/b3 transport-belt 68,-2 S net=q
+e ~q/b4 transport-belt 68,-1 S net=q
+e ~q/b5 transport-belt 68,0 S net=q
+e ~q/b6 transport-belt 68,1 S net=q
+e ~q/b7 transport-belt 68,2 S net=q
+e ~q/b8 transport-belt 68,3 S net=q
+e ~q/b9 transport-belt 68,4 S net=q
+e ~q/b10 transport-belt 68,5 S net=q
+e ~q/b11 transport-belt 68,6 S net=q
+e ~q/b12 transport-belt 68,7 S net=q
+e ~q/b13 transport-belt 68,8 S net=q
+e ~q/i0 inserter 67,8 E net=q

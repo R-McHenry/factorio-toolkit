@@ -46,14 +46,18 @@ The slow part is the trunks: 330 belts take 12 minutes from one bench. Kit poles
 ## F4. Red and green science and twelve labs
 | | |
 |---|---|
-| **Gives** | *30 red and 30 green a minute into 12 labs* (**the module alone: measured**) |
-| **Needs, running** | *225 iron and 75 copper plates a minute* |
-| **Shown by** | `science.plan` from F4a's save: playing |
+| **Gives** | **30 red and 30 green a minute into 12 labs, for as long as something is queued; steel researched at 1:25:00** |
+| **Needs, running** | **225 iron and 75 copper plates a minute; 3 to 4 MW** |
+| **Leaves** | **150 iron and 130 copper plates a minute once the mall is full; no stone at all** |
+| **Shown by** | `lab/chain.sh` from the kit, five layers, each exit 0 |
 
-## F5. Steel, and a second mall for what needs it (next, not placed)
-Medium poles, better assemblers, and the parts of an oil works. It has to stand within x 152 and y 164, where the kit's last roboports reach.
-*Eight furnaces make 30 steel a minute from 150 iron.* With the mall at full work and science at 225 that is more than the 375 there is, so either the mall
-rests while steel is made (it does, once full) or the far iron comes first. **To settle by play.**
+## F5. Steel, brick and stone (drawn, not played)
+| | |
+|---|---|
+| **Gives** | *30 steel and 18 brick a minute into the mall, stone for the robots; from the mall medium and big poles, better assemblers, and the parts of an oil works* |
+| **Needs, once** | *8 + 2 furnaces, 3 drills, about 150 belts; two requester chests out of F1's yard* |
+| **Needs, running** | *150 iron a minute, which is what F4 leaves* |
+| **Still standing in** | nothing |
 
 ## The gap
 Between F3 and B2: all science, steel, oil, the far ore, the silo and four planets. In layers, about eight are missing. In numbers, B3 wants

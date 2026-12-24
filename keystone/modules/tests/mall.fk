@@ -1,7 +1,11 @@
 import FirstMall from "../mall.fk"
 param n = 1
 m = FirstMall @(0, 0)
-port iron: in iron-plate @(43, 2, e) rate=3/s
-port copper: in copper-plate @(43, 4, e) rate=1.66/s
+port iron: in iron-plate @(43, 0, e) rate=3/s
+port copper: in copper-plate @(43, 3, e) rate=1.66/s
+port brick: in stone-brick @(43, 2, e) rate=0.3/s
+port steel: in steel-plate @(43, 5, e) rate=0.5/s
+net c: brick -> m.brick
+net d: steel -> m.steel
 net a: iron -> m.iron
 net b: copper -> m.copper

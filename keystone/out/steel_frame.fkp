@@ -1,0 +1,186 @@
+fkp 3 steel
+area box -60,-40,140,170
+inst box_ module origin 66,8 rot 0 box 0,0,0,0
+inst box_/m literal origin 66,8 rot 0
+inst brcoal module origin 52,5 rot 0 box 0,0,2,0
+inst brcoal/l literal origin 52,5 rot 0
+inst brick module origin 60,-14 rot 0 box -1,0,6,6
+inst brick/end module origin 65,-14 rot 0 box 0,0,1,6
+inst brick/end/e literal origin 65,-14 rot 0
+inst brick/row stack origin 60,-14 rot 0
+inst brick/row/0 module origin 60,-14 rot 0 box -1,0,1,6
+inst brick/row/0/d module origin 60,-13 rot 2 box -1,-1,1,1
+inst brick/row/0/d/m literal origin 60,-13 rot 2
+inst brick/row/0/f module origin 60,-10 rot 0 box -1,-1,0,0
+inst brick/row/0/f/m literal origin 60,-10 rot 0
+inst brick/row/0/h literal origin 60,-14 rot 0
+inst brick/row/1 module origin 63,-14 rot 0 box -1,0,1,6
+inst brick/row/1/d module origin 63,-13 rot 2 box -1,-1,1,1
+inst brick/row/1/d/m literal origin 63,-13 rot 2
+inst brick/row/1/f module origin 63,-10 rot 0 box -1,-1,0,0
+inst brick/row/1/f/m literal origin 63,-10 rot 0
+inst brick/row/1/h literal origin 63,-14 rot 0
+inst quarry module origin 68,-7 rot 2 box -1,-1,1,1
+inst quarry/m literal origin 68,-7 rot 2
+inst stcoal module origin 112,130 rot 0 box 0,0,2,0
+inst stcoal/l literal origin 112,130 rot 0
+inst steel module origin 118,141 rot 0 box -1,-3,14,2
+inst steel/row stack origin 118,141 rot 0
+inst steel/row/0 module origin 118,141 rot 0 box -1,-3,0,2
+inst steel/row/0/c literal origin 118,141 rot 0
+inst steel/row/0/m module origin 118,141 rot 0 box -1,-1,0,0
+inst steel/row/0/m/m literal origin 118,141 rot 0
+inst steel/row/1 module origin 120,141 rot 0 box -1,-3,0,2
+inst steel/row/1/c literal origin 120,141 rot 0
+inst steel/row/1/m module origin 120,141 rot 0 box -1,-1,0,0
+inst steel/row/1/m/m literal origin 120,141 rot 0
+inst steel/row/2 module origin 122,141 rot 0 box -1,-3,0,2
+inst steel/row/2/c literal origin 122,141 rot 0
+inst steel/row/2/m module origin 122,141 rot 0 box -1,-1,0,0
+inst steel/row/2/m/m literal origin 122,141 rot 0
+inst steel/row/3 module origin 124,141 rot 0 box -1,-3,0,2
+inst steel/row/3/c literal origin 124,141 rot 0
+inst steel/row/3/m module origin 124,141 rot 0 box -1,-1,0,0
+inst steel/row/3/m/m literal origin 124,141 rot 0
+inst steel/row/4 module origin 126,141 rot 0 box -1,-3,0,2
+inst steel/row/4/c literal origin 126,141 rot 0
+inst steel/row/4/m module origin 126,141 rot 0 box -1,-1,0,0
+inst steel/row/4/m/m literal origin 126,141 rot 0
+inst steel/row/5 module origin 128,141 rot 0 box -1,-3,0,2
+inst steel/row/5/c literal origin 128,141 rot 0
+inst steel/row/5/m module origin 128,141 rot 0 box -1,-1,0,0
+inst steel/row/5/m/m literal origin 128,141 rot 0
+inst steel/row/6 module origin 130,141 rot 0 box -1,-3,0,2
+inst steel/row/6/c literal origin 130,141 rot 0
+inst steel/row/6/m module origin 130,141 rot 0 box -1,-1,0,0
+inst steel/row/6/m/m literal origin 130,141 rot 0
+inst steel/row/7 module origin 132,141 rot 0 box -1,-3,0,2
+inst steel/row/7/c literal origin 132,141 rot 0
+inst steel/row/7/m module origin 132,141 rot 0 box -1,-1,0,0
+inst steel/row/7/m/m literal origin 132,141 rot 0
+net b
+net bc
+net brick/c
+net brick/ce
+net brick/end/p
+net brick/m
+net brick/out
+net brick/p
+net brick/row/0/c
+net brick/row/0/o
+net brick/row/0/p
+net brick/row/1/c
+net brick/row/1/o
+net brick/row/1/p
+net brick/row/mate0.0
+net brick/row/mate1.0
+net fe
+net q
+net s
+net sc
+net steel/c
+net steel/f
+net steel/p
+net steel/row/0/fuel
+net steel/row/0/ore
+net steel/row/0/p
+net steel/row/1/fuel
+net steel/row/1/ore
+net steel/row/1/p
+net steel/row/2/fuel
+net steel/row/2/ore
+net steel/row/2/p
+net steel/row/3/fuel
+net steel/row/3/ore
+net steel/row/3/p
+net steel/row/4/fuel
+net steel/row/4/ore
+net steel/row/4/p
+net steel/row/5/fuel
+net steel/row/5/ore
+net steel/row/5/p
+net steel/row/6/fuel
+net steel/row/6/ore
+net steel/row/6/p
+net steel/row/7/fuel
+net steel/row/7/ore
+net steel/row/7/p
+net steel/row/mate0.0
+net steel/row/mate0.1
+net steel/row/mate0.2
+net steel/row/mate0.3
+net steel/row/mate0.4
+net steel/row/mate0.5
+net steel/row/mate0.6
+net steel/row/mate1.0
+net steel/row/mate1.1
+net steel/row/mate1.2
+net steel/row/mate1.3
+net steel/row/mate1.4
+net steel/row/mate1.5
+net steel/row/mate1.6
+net steel/row/mate2.0
+net steel/row/mate2.1
+net steel/row/mate2.2
+net steel/row/mate2.3
+net steel/row/mate2.4
+net steel/row/mate2.5
+net steel/row/mate2.6
+cover power
+cover stands
+w 0 copper +power/p0 +power/p11
+w 0 copper +power/p1 +power/p2
+w 0 copper +power/p1 +power/p14
+w 0 copper +power/p2 +power/p5
+w 0 copper +power/p3 +power/p4
+w 0 copper +power/p4 +power/p6
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p7 +power/p12
+w 0 copper +power/p8 +power/p13
+w 0 copper +power/p8 +power/p15
+w 0 copper +power/p9 +power/p11
+w 0 copper +power/p9 +power/p12
+w 0 copper +power/p10 +power/p14
+w 0 copper +power/p10 +power/p19
+w 0 copper +power/p12 +power/p13
+w 0 copper +power/p15 +power/p16
+w 0 copper +power/p16 +power/p17
+w 0 copper +power/p17 +power/p18
+w 0 copper +power/p18 +stands/p31
+w 0 copper +power/p19 +power/p20
+w 0 copper +power/p20 +power/p21
+w 0 copper +power/p21 +stands/p83
+w 0 copper +stands/p23 +stands/p31
+w 0 copper +stands/p31 +stands/p36
+w 0 copper +stands/p75 +stands/p83
+w 0 copper +stands/p83 +stands/p86
+w 0 copper +stands/p83 +stands/p89
+e +power/p0 small-electric-pole 61,-10 power=0
+e +power/p1 small-electric-pole 119,137 power=0
+e +power/p2 small-electric-pole 125,137 power=0
+e +power/p3 small-electric-pole 119,144 power=0
+e +power/p4 small-electric-pole 125,144 power=0
+e +power/p5 small-electric-pole 129,137 power=0
+e +power/p6 small-electric-pole 130,142 power=0
+e +power/p7 small-electric-pole 69,10 power=0
+e +power/p8 small-electric-pole 54,7 power=0
+e +power/p9 small-electric-pole 69,-4 power=0
+e +power/p10 small-electric-pole 111,128 power=0
+e +power/p11 small-electric-pole 67,-11 power=0
+e +power/p12 small-electric-pole 67,3 power=0
+e +power/p13 small-electric-pole 60,3 power=0
+e +power/p14 small-electric-pole 117,130 power=0
+e +power/p15 small-electric-pole 52,14 power=0
+e +power/p16 small-electric-pole 50,21 power=0
+e +power/p17 small-electric-pole 50,28 power=0
+e +power/p18 small-electric-pole 50,31 power=0
+e +power/p19 small-electric-pole 105,124 power=0
+e +power/p20 small-electric-pole 99,120 power=0
+e +power/p21 small-electric-pole 93,116 power=0
+e +stands/p23 medium-electric-pole 42,32
+e +stands/p31 medium-electric-pole 47,37
+e +stands/p36 medium-electric-pole 47,46
+e +stands/p75 medium-electric-pole 88,107
+e +stands/p83 medium-electric-pole 88,114
+e +stands/p86 medium-electric-pole 80,115
+e +stands/p89 medium-electric-pole 88,119

@@ -5,11 +5,12 @@ module FirstMall box (0, -6) (43, 12) {
   read = Reader @(40, 3)
   on0 = Board<item=iron-plate, limit=100, hand=fast-inserter> @(41, 0, rot 1)
   on1 = Board<item=iron-plate, limit=100, hand=fast-inserter> @(41, 1, rot 1)
-  on2 = Board<item=iron-plate, limit=100, hand=fast-inserter> @(41, 2, rot 1)
-  on3 = Board<item=copper-plate, limit=60> @(41, 4, rot 1)
-  on4 = Board<item=copper-plate, limit=60> @(41, 5, rot 1)
-  on5 = Board<item=stone, limit=30> @(38, 7, rot 2)
-  on6 = Board<item=wood, limit=10> @(36, 7, rot 2)
+  on2 = Board<item=stone-brick, limit=30> @(41, 2, rot 1)
+  on3 = Board<item=copper-plate, limit=60> @(41, 3, rot 1)
+  on4 = Board<item=copper-plate, limit=60> @(41, 4, rot 1)
+  on5 = Board<item=steel-plate, limit=40> @(41, 5, rot 1)
+  on6 = Board<item=stone, limit=30> @(38, 7, rot 2)
+  on7 = Board<item=wood, limit=10> @(36, 7, rot 2)
   stone = Ask<item=stone, count=50> @(38, 8)
   wood = Ask<item=wood, count=20> @(36, 8)
   in0 = Inside<recipe=iron-gear-wheel, limit=60> @(2, 0)
@@ -23,6 +24,7 @@ module FirstMall box (0, -6) (43, 12) {
   in8 = Inside<recipe=transport-belt, limit=16> @(26, 0)
   in9 = Inside<recipe=pipe, limit=20> @(29, 0)
   in10 = Inside<recipe=assembling-machine-1, limit=4> @(32, 0)
+  in11 = Inside<recipe=iron-stick, limit=30> @(35, 0)
   n0 = Outside<recipe=transport-belt, limit=400> @(2, -1)
   n1 = Outside<recipe=inserter, limit=150> @(5, -1)
   n2 = Outside<recipe=assembling-machine-1, limit=20> @(8, -1)
@@ -32,11 +34,24 @@ module FirstMall box (0, -6) (43, 12) {
   n6 = Outside<recipe=pipe, limit=200> @(20, -1)
   n7 = Outside<recipe=small-electric-pole, limit=60> @(23, -1)
   n8 = Outside<recipe=lab, limit=12> @(26, -1)
+  n9 = Outside<recipe=medium-electric-pole, limit=100> @(29, -1)
+  n10 = Outside<recipe=big-electric-pole, limit=20> @(32, -1)
+  n11 = Outside<recipe=assembling-machine-2, limit=20> @(35, -1)
+  n12 = Outside<recipe=pipe-to-ground, limit=40> @(38, -1)
   s0 = Outside<recipe=underground-belt, limit=50> @(2, 7, rot 2)
   s1 = Outside<recipe=splitter, limit=30> @(5, 7, rot 2)
   s2 = Outside<recipe=transport-belt, limit=400> @(8, 7, rot 2)
   s3 = Outside<recipe=inserter, limit=150> @(11, 7, rot 2)
-  port iron: in iron-plate @(43, 2, e) rate=2.5/s
-  port copper: in copper-plate @(43, 4, e) rate=1.66/s
-  wire counts red: read.count -> on0.gate, on1.gate, on2.gate, on3.gate, on4.gate, on5.gate, on6.gate, in0.gate, in1.gate, in2.gate, in3.gate, in4.gate, in5.gate, in6.gate, in7.gate, in8.gate, in9.gate, in10.gate
+  s4 = Outside<recipe=fast-inserter, limit=40> @(14, 7, rot 2)
+  s5 = Outside<recipe=steel-furnace, limit=40> @(17, 7, rot 2)
+  s6 = Outside<recipe=storage-tank, limit=5> @(20, 7, rot 2)
+  s7 = Outside<recipe=pumpjack, limit=4> @(23, 7, rot 2)
+  s8 = Outside<recipe=chemical-plant, limit=10> @(26, 7, rot 2)
+  s9 = Outside<recipe=oil-refinery, limit=2> @(29, 7, rot 2)
+  s10 = Outside<recipe=radar, limit=3> @(32, 7, rot 2)
+  port iron: in iron-plate @(43, 0, e) rate=2.5/s
+  port brick: in stone-brick @(43, 2, e) rate=0.25/s
+  port copper: in copper-plate @(43, 3, e) rate=1.66/s
+  port steel: in steel-plate @(43, 5, e) rate=0.5/s
+  wire counts red: read.count -> on0.gate, on1.gate, on2.gate, on3.gate, on4.gate, on5.gate, on6.gate, on7.gate, in0.gate, in1.gate, in2.gate, in3.gate, in4.gate, in5.gate, in6.gate, in7.gate, in8.gate, in9.gate, in10.gate, in11.gate
 }

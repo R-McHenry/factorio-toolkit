@@ -1,0 +1,21 @@
+# F5: steel beside the bus, brick and stone from the near quarry. The mall gets steel and brick by belt, the robots raw stone.
+import Shelf from "modules/shelf.fk"
+import SmeltRow from "modules/smelt.fk"
+import FromStock from "modules/store.fk"
+import Drill, Chest from "machines.fk"
+box (-60, -40) (140, 170)
+steel = SmeltRow<makes=steel-plate, from=iron-plate, n=8> @(118, 141)
+stcoal = FromStock<item=coal, per_s=0.18> @(112, 130)
+brick = Shelf<ore=stone, plate=stone-brick, n=2> @(60, -14)
+brcoal = FromStock<item=coal, per_s=0.045> @(52, 5)
+quarry = Drill<item=stone> @(68, -7, rot 2)
+box_ = Chest<entity=storage-chest> @(66, 8)
+port iron: in iron-plate @(100, 153, n) rate=2.5/s
+port st: out steel-plate @(94, 115, w) rate=0.5/s
+port br: out stone-brick @(94, 112, w) rate=0.3/s
+net fe: iron -> steel.from
+net sc: stcoal.out -> steel.coal
+net s: steel.out -> st
+net bc: brcoal.out -> brick.coal
+net b: brick.plate -> br
+net q: quarry.out -> box_.fill
