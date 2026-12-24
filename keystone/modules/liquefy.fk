@@ -138,3 +138,22 @@ module GasPlastic box (0, 0) (66, 34) {
   net c: coal -> p1.feed, p2.feed, p3.feed, p4.feed
   net o: p1.take, p2.take, p3.take, p4.take -> out
 }
+# Boom: explosives, 150 a minute, from gas, coal and water: a ship that presses her own rockets and railgun rounds eats nineteen thousand.
+#   in, west: gas row 2 (19 a second), water row 5 (25), coal row 17 (1.3)        out, east: row 15
+module Boom box (0, 0) (54, 18) {
+  su = ChemPlant<recipe=sulfur> @(6, 9)
+  x1 = ChemPlant<recipe=explosives> @(17, 10)
+  x2 = ChemPlant<recipe=explosives> @(25, 10)
+  x3 = ChemPlant<recipe=explosives> @(33, 10)
+  x4 = ChemPlant<recipe=explosives> @(41, 10)
+  x5 = ChemPlant<recipe=explosives> @(49, 10)
+  port gas: in petroleum-gas @(0, 2, w) rate=19/s
+  port water: in water @(0, 5, w) rate=32/s
+  port coal: in coal @(0, 17, w) rate=1.3/s
+  port out: out explosives @(54, 15, e) rate=2.5/s
+  net g: gas -> su.in2
+  net w: water -> su.in1, x1.in1, x2.in1, x3.in1, x4.in1, x5.in1
+  net c: coal -> x1.feed, x2.feed, x3.feed, x4.feed, x5.feed
+  net s: su.take -> x1.feed, x2.feed, x3.feed, x4.feed, x5.feed
+  net o: x1.take, x2.take, x3.take, x4.take, x5.take -> out
+}
