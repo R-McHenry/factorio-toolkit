@@ -23,3 +23,9 @@ if __name__ == "__main__":
     q = os.path.join(HERE, "m3.plan"); t = open(q).read()
     t = re.sub(r"\[ # the way there.*?\n\]\n", "", t, flags=re.S); t = re.sub(r"\[ r: paste out/m3_ports.*?\n\]\n", "", t, flags=re.S); t = re.sub(r"\[ when built r  .*?\n\]\n", "", t, flags=re.S); t = t.replace("s: paste out/m3_smelt.fkp @0,0 ghosts force\n", "")
     i = t.index("on keep"); open(q, "w").write(t[:i] + "s: paste out/m3_smelt.fkp @0,0 ghosts force\n" + "\n".join(opening) + "\n" + t[i:])
+    # M8b's ground: the cluster at 480,-45 lies beside it. Three stands, a step nearer each time, and they stay up while the rest is built further off
+    q = os.path.join(HERE, "m8.plan"); t = open(q).read(); t = re.sub(r"\[ # creep.*?\n\]\n", "", t, flags=re.S)
+    near = ["  # creep: the nests at 480,-45 first, from the port M3 left at 488,-100 (written by make_creep.py)"] + stand("e0", 478, -78, 20) + ["  when built e0"] + stand("e1", 478, -64, 25) + ["  when built e1", "  at +2m"] + stand("e2", 470, -54, 25) + ["  when built e2", "  at +3m", "  game --file lua/arm.lua 469,-79,486,-48 firearm-magazine=25 below=12", "  at +3m", "  game --file lua/foelist.lua 440,-100,560,0", "  decon 477,-79,484,-74", "  decon 477,-65,484,-60", "  decon 469,-55,476,-50", "  at +1m", "  save m8c", "  # end of the creep"]
+    t = re.sub(r"  # creep:.*?  # end of the creep\n", "", t, flags=re.S).replace("[ r: paste", "[ l: paste out/m8_trunk.fkp @0,0 ghosts force\n  r: paste") if "[ r: paste" in t else re.sub(r"  # creep:.*?  # end of the creep\n", "", t, flags=re.S)
+    t = t.replace("  l: paste out/m8_trunk.fkp @0,0 ghosts force\n", "")
+    open(q, "w").write(t.replace("  r: paste out/m8_ports", "\n".join(near) + "\n  r: paste out/m8_ports", 1))

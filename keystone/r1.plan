@@ -6,9 +6,6 @@ from l1b
   paste out/guns12.fkp @266,-73 ghosts force
   game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
   game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
-  paste out/ring_ports_frame.fkp @0,0 ghosts
-  paste out/ring_ports.fkp @0,0 ghosts
-  at +1m
   paste out/guns4.fkp @234,-45 ghosts force
   game --file lua/arm.lua 234,-45,237,-42 firearm-magazine=8
   paste out/guns4.fkp @212,-55 ghosts force
@@ -97,6 +94,9 @@ from l1b
   game --file lua/arm.lua -74,66,-71,69 firearm-magazine=8
   paste out/guns4.fkp @-74,90 ghosts force
   game --file lua/arm.lua -74,90,-71,93 firearm-magazine=8
+  when built p      # R1's own ports first: six are in stock, and one is made a minute
+  paste out/ring_ports_frame.fkp @0,0 ghosts
+  paste out/ring_ports.fkp @0,0 ghosts
   # end of the ring
 ]
 [ carry copper-plate 130 in @150,178 --name passive-provider-chest      # the gun works' copper: 10 a turret
