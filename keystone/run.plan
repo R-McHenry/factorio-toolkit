@@ -464,101 +464,145 @@ paste out/opening_frame.fkp @0,0 ghosts
       arms_k: paste out/arms_packs.fkp @0,0 ghosts
     ]
     [ when built arms_k      # the rounds: magazines, steel and copper in four lots
-      when have firearm-magazine >= 600 and have steel-plate >= 100
+      when have firearm-magazine >= 720 and have steel-plate >= 130
       carry firearm-magazine 100 in @39,123 --name steel-chest --slot 0
       carry firearm-magazine 100 in @39,123 --name steel-chest --slot 1
+      carry firearm-magazine 60 in @39,123 --name steel-chest --slot 2
       carry steel-plate 100 in @39,124 --name steel-chest --slot 0
-      when have copper-plate >= 200
+      carry steel-plate 30 in @39,124 --name steel-chest --slot 1
+      when have copper-plate >= 260
       carry copper-plate 100 in @39,125 --name steel-chest --slot 0
       carry copper-plate 100 in @39,125 --name steel-chest --slot 1
+      carry copper-plate 60 in @39,125 --name steel-chest --slot 2
       at +15m
-      when have firearm-magazine >= 600 and have steel-plate >= 100
-      carry firearm-magazine 100 in @39,123 --name steel-chest --slot 2
+      when have firearm-magazine >= 720 and have steel-plate >= 130
       carry firearm-magazine 100 in @39,123 --name steel-chest --slot 3
-      carry steel-plate 100 in @39,124 --name steel-chest --slot 1
-      when have copper-plate >= 200
-      carry copper-plate 100 in @39,125 --name steel-chest --slot 2
-      carry copper-plate 100 in @39,125 --name steel-chest --slot 3
-      at +15m
-      when have firearm-magazine >= 600 and have steel-plate >= 100
       carry firearm-magazine 100 in @39,123 --name steel-chest --slot 4
-      carry firearm-magazine 100 in @39,123 --name steel-chest --slot 5
+      carry firearm-magazine 60 in @39,123 --name steel-chest --slot 5
       carry steel-plate 100 in @39,124 --name steel-chest --slot 2
-      when have copper-plate >= 200
+      carry steel-plate 30 in @39,124 --name steel-chest --slot 3
+      when have copper-plate >= 260
+      carry copper-plate 100 in @39,125 --name steel-chest --slot 3
       carry copper-plate 100 in @39,125 --name steel-chest --slot 4
-      carry copper-plate 100 in @39,125 --name steel-chest --slot 5
+      carry copper-plate 60 in @39,125 --name steel-chest --slot 5
       at +15m
-      when have firearm-magazine >= 600 and have steel-plate >= 100
+      when have firearm-magazine >= 720 and have steel-plate >= 130
       carry firearm-magazine 100 in @39,123 --name steel-chest --slot 6
       carry firearm-magazine 100 in @39,123 --name steel-chest --slot 7
-      carry steel-plate 100 in @39,124 --name steel-chest --slot 3
-      when have copper-plate >= 200
+      carry firearm-magazine 60 in @39,123 --name steel-chest --slot 8
+      carry steel-plate 100 in @39,124 --name steel-chest --slot 4
+      carry steel-plate 30 in @39,124 --name steel-chest --slot 5
+      when have copper-plate >= 260
       carry copper-plate 100 in @39,125 --name steel-chest --slot 6
       carry copper-plate 100 in @39,125 --name steel-chest --slot 7
+      carry copper-plate 60 in @39,125 --name steel-chest --slot 8
+      at +15m
+      when have firearm-magazine >= 720 and have steel-plate >= 130
+      carry firearm-magazine 100 in @39,123 --name steel-chest --slot 9
+      carry firearm-magazine 100 in @39,123 --name steel-chest --slot 10
+      carry firearm-magazine 60 in @39,123 --name steel-chest --slot 11
+      carry steel-plate 100 in @39,124 --name steel-chest --slot 6
+      carry steel-plate 30 in @39,124 --name steel-chest --slot 7
+      when have copper-plate >= 260
+      carry copper-plate 100 in @39,125 --name steel-chest --slot 9
+      carry copper-plate 100 in @39,125 --name steel-chest --slot 10
+      carry copper-plate 60 in @39,125 --name steel-chest --slot 11
     ]
     [ when built arms_g and built arms_w and built arms_k
-      when have grenade >= 100 and have stone-wall >= 200
-      carry grenade 50 in @39,127 --name steel-chest --slot 0
+      when have grenade >= 104 and have stone-wall >= 208
+      carry grenade 52 in @39,127 --name steel-chest --slot 0
       carry stone-wall 100 in @39,128 --name steel-chest --slot 0
-      carry grenade 50 in @39,120 --name steel-chest --slot 0
+      carry stone-wall 4 in @39,128 --name steel-chest --slot 1
+      carry grenade 52 in @39,120 --name steel-chest --slot 0
       carry stone-wall 100 in @39,121 --name steel-chest --slot 0
+      carry stone-wall 4 in @39,121 --name steel-chest --slot 1
       at +1m
-      when have grenade >= 100 and have stone-wall >= 200
-      carry grenade 50 in @39,127 --name steel-chest --slot 1
-      carry stone-wall 100 in @39,128 --name steel-chest --slot 1
-      carry grenade 50 in @39,120 --name steel-chest --slot 1
-      carry stone-wall 100 in @39,121 --name steel-chest --slot 1
-      at +1m
-      when have grenade >= 100 and have stone-wall >= 200
-      carry grenade 50 in @39,127 --name steel-chest --slot 2
+      when have grenade >= 104 and have stone-wall >= 208
+      carry grenade 52 in @39,127 --name steel-chest --slot 1
       carry stone-wall 100 in @39,128 --name steel-chest --slot 2
-      carry grenade 50 in @39,120 --name steel-chest --slot 2
+      carry stone-wall 4 in @39,128 --name steel-chest --slot 3
+      carry grenade 52 in @39,120 --name steel-chest --slot 1
       carry stone-wall 100 in @39,121 --name steel-chest --slot 2
+      carry stone-wall 4 in @39,121 --name steel-chest --slot 3
       at +1m
-      when have grenade >= 100 and have stone-wall >= 200
-      carry grenade 50 in @39,127 --name steel-chest --slot 3
-      carry stone-wall 100 in @39,128 --name steel-chest --slot 3
-      carry grenade 50 in @39,120 --name steel-chest --slot 3
-      carry stone-wall 100 in @39,121 --name steel-chest --slot 3
-      at +1m
-      when have grenade >= 100 and have stone-wall >= 200
-      carry grenade 50 in @39,127 --name steel-chest --slot 4
+      when have grenade >= 104 and have stone-wall >= 208
+      carry grenade 52 in @39,127 --name steel-chest --slot 2
       carry stone-wall 100 in @39,128 --name steel-chest --slot 4
-      carry grenade 50 in @39,120 --name steel-chest --slot 4
+      carry stone-wall 4 in @39,128 --name steel-chest --slot 5
+      carry grenade 52 in @39,120 --name steel-chest --slot 2
       carry stone-wall 100 in @39,121 --name steel-chest --slot 4
+      carry stone-wall 4 in @39,121 --name steel-chest --slot 5
       at +1m
-      when have grenade >= 100 and have stone-wall >= 200
-      carry grenade 50 in @39,127 --name steel-chest --slot 5
-      carry stone-wall 100 in @39,128 --name steel-chest --slot 5
-      carry grenade 50 in @39,120 --name steel-chest --slot 5
-      carry stone-wall 100 in @39,121 --name steel-chest --slot 5
-      at +1m
-      when have grenade >= 100 and have stone-wall >= 200
-      carry grenade 50 in @39,127 --name steel-chest --slot 6
+      when have grenade >= 104 and have stone-wall >= 208
+      carry grenade 52 in @39,127 --name steel-chest --slot 3
       carry stone-wall 100 in @39,128 --name steel-chest --slot 6
-      carry grenade 50 in @39,120 --name steel-chest --slot 6
+      carry stone-wall 4 in @39,128 --name steel-chest --slot 7
+      carry grenade 52 in @39,120 --name steel-chest --slot 3
       carry stone-wall 100 in @39,121 --name steel-chest --slot 6
+      carry stone-wall 4 in @39,121 --name steel-chest --slot 7
       at +1m
-      when have grenade >= 100 and have stone-wall >= 200
-      carry grenade 50 in @39,127 --name steel-chest --slot 7
-      carry stone-wall 100 in @39,128 --name steel-chest --slot 7
-      carry grenade 50 in @39,120 --name steel-chest --slot 7
-      carry stone-wall 100 in @39,121 --name steel-chest --slot 7
+      when have grenade >= 104 and have stone-wall >= 208
+      carry grenade 52 in @39,127 --name steel-chest --slot 4
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 8
+      carry stone-wall 4 in @39,128 --name steel-chest --slot 9
+      carry grenade 52 in @39,120 --name steel-chest --slot 4
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 8
+      carry stone-wall 4 in @39,121 --name steel-chest --slot 9
+      at +1m
+      when have grenade >= 104 and have stone-wall >= 208
+      carry grenade 52 in @39,127 --name steel-chest --slot 5
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 10
+      carry stone-wall 4 in @39,128 --name steel-chest --slot 11
+      carry grenade 52 in @39,120 --name steel-chest --slot 5
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 10
+      carry stone-wall 4 in @39,121 --name steel-chest --slot 11
+      at +1m
+      when have grenade >= 104 and have stone-wall >= 208
+      carry grenade 52 in @39,127 --name steel-chest --slot 6
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 12
+      carry stone-wall 4 in @39,128 --name steel-chest --slot 13
+      carry grenade 52 in @39,120 --name steel-chest --slot 6
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 12
+      carry stone-wall 4 in @39,121 --name steel-chest --slot 13
+      at +1m
+      when have grenade >= 104 and have stone-wall >= 208
+      carry grenade 52 in @39,127 --name steel-chest --slot 7
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 14
+      carry stone-wall 4 in @39,128 --name steel-chest --slot 15
+      carry grenade 52 in @39,120 --name steel-chest --slot 7
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 14
+      carry stone-wall 4 in @39,121 --name steel-chest --slot 15
+      at +1m
+      when have grenade >= 104 and have stone-wall >= 208
+      carry grenade 52 in @39,127 --name steel-chest --slot 8
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 16
+      carry stone-wall 4 in @39,128 --name steel-chest --slot 17
+      carry grenade 52 in @39,120 --name steel-chest --slot 8
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 16
+      carry stone-wall 4 in @39,121 --name steel-chest --slot 17
+      at +1m
+      when have grenade >= 104 and have stone-wall >= 208
+      carry grenade 52 in @39,127 --name steel-chest --slot 9
+      carry stone-wall 100 in @39,128 --name steel-chest --slot 18
+      carry stone-wall 4 in @39,128 --name steel-chest --slot 19
+      carry grenade 52 in @39,120 --name steel-chest --slot 9
+      carry stone-wall 100 in @39,121 --name steel-chest --slot 18
+      carry stone-wall 4 in @39,121 --name steel-chest --slot 19
     ]
-    [ when made grenade >= 800
+    [ when made grenade >= 1040
       decon -23,86,-23,86
       decon -17,86,-17,86
     ]
-    [ when made stone-wall >= 1600
+    [ when made stone-wall >= 2080
       decon 81,-9,81,-9
     ]
     [ when made military-science-pack >= 200      # these two want no blue pack, and the ring needs them
-      game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-4
+      game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-3 weapon-shooting-speed-4
     ]
     [ when made military-science-pack >= 200 and research rocket-silo
       game --file ../spine/lua/first.lua physical-projectile-damage-4 physical-projectile-damage-5
     ]
-    [ when made military-science-pack >= 1600
+    [ when made military-science-pack >= 2080
       sv_arms: save arms
     ]
     [ when research physical-projectile-damage-5 and research weapon-shooting-speed-4
