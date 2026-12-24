@@ -33,7 +33,7 @@ fill = ["[ # ground for the wet places: fifty stone to a cell"]
 for k in range(1, 6): fill += job("a", "landfill", 38, 38 * k)
 two = ["[ # bench c"] + pad(4) + job("c", "boiler", 6, 10) + job("c", "heat-pipe", 18, 24) + job("c", "burner-inserter", 1, 1) + ["  when research heating-tower      # opened by the first copper stromatolite the spider picks: the ship waits over Nauvis for them"] + job("c", "heating-tower", 3, 3)[:-1] + [
     "  when have concrete >= 60", "  carry concrete 60 in @289,195 --name steel-chest", "]"]
-one = ["[ # bench b"] + job("b", "requester-chest", 7, 37) + job("b", "requester-chest", 7, 44) + job("b", "storage-chest", 4, 14) + job("b", "solar-panel", 11, 53) + job("b", "heat-exchanger", 2, 5) + job("b", "steam-turbine", 4, 20) + ["  when research productivity-module"] + job("b", "productivity-module", 8, 8) + job("b", "repair-pack", 50, 120)
+one = ["[ # bench b"] + job("b", "requester-chest", 7, 56) + job("b", "requester-chest", 7, 63) + job("b", "storage-chest", 4, 14) + job("b", "solar-panel", 11, 53) + job("b", "heat-exchanger", 2, 5) + job("b", "steam-turbine", 4, 20) + ["  when research productivity-module"] + job("b", "productivity-module", 8, 8) + job("b", "repair-pack", 50, 120)
 t = open(os.path.join(HERE, S, "spine.plan")).read().split("\n")
 i0 = next(i for i, l in enumerate(t) if l.strip() == "# gleba {"); i1 = next(i for i, l in enumerate(t) if l.strip() == "# gleba }"); L = t[i0:i1]
 at = lambda what, k=0: next(i for i, l in enumerate(L) if what in l and i >= k)
@@ -59,6 +59,6 @@ beats = [f"on boardg repeat 5m when done foldg and {RAD} do game --file lua/spid
          f"on downg repeat 10m when done lateg and {RAD} do game --file lua/spider.lua drop platform=swallow over=gleba x=-102 y=-292 construction-robot=50 logistic-robot=10", f"on landg repeat 1m when done lateg and {RAD} do game --file spider.lua deploy surface=gleba x=-102 y=-292 radius=6 label=spider-g"]
 if __name__ == "__main__":
     out = [l for l in out if "board x=6 y=-10" not in l]
-    plan = ["# M9: Gleba (written by make_gleba.py)", "from fulgora", "[ # concrete for the pad, the towers and the silo"] + concrete(1300) + arms + block(fill) + two + block(one) + ["[ when research planet-discovery-gleba"] + out + ["  save gleba", "]",
+    plan = ["# M9: Gleba (written by make_gleba.py)", "from fulgora", "[ # concrete for the pad, the towers and the silo"] + concrete(1300) + arms + block(fill) + two + block(one) + ["[ when research planet-discovery-gleba"] + out + ["  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=18", "  save gleba", "]",
         "on keep repeat 1m when alert no-research do research rocketry productivity-module planet-discovery-gleba"] + beats + ["end +900m", ""]
     put("../gleba.plan", "\n".join(plan))

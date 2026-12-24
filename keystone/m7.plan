@@ -7,6 +7,9 @@ paste out/fuel_tap.fkp @0,0 ghosts
   at +40s
   paste out/cells.fkp @0,0 ghosts
 ]
+[ when made requester-chest >= 43
+  paste out/labs_more.fkp @0,0 ghosts
+]
 [ when made requester-chest >= 8
   paste out/silostore.fkp @0,0 ghosts
 ]
@@ -44,6 +47,22 @@ paste out/fuel_tap.fkp @0,0 ghosts
   when have advanced-circuit >= 8
   carry advanced-circuit 8 in @289,191 --name steel-chest
   when made requester-chest >= 24
+  recipe @286,190 assembling-machine-2 requester-chest
+  when have steel-chest >= 10
+  carry steel-chest 10 in @289,189 --name steel-chest
+  when have electronic-circuit >= 30
+  carry electronic-circuit 30 in @289,190 --name steel-chest
+  when have advanced-circuit >= 10
+  carry advanced-circuit 10 in @289,191 --name steel-chest
+  when made requester-chest >= 34
+  recipe @286,190 assembling-machine-2 requester-chest
+  when have steel-chest >= 9
+  carry steel-chest 9 in @289,189 --name steel-chest
+  when have electronic-circuit >= 27
+  carry electronic-circuit 27 in @289,190 --name steel-chest
+  when have advanced-circuit >= 9
+  carry advanced-circuit 9 in @289,191 --name steel-chest
+  when made requester-chest >= 43
   recipe @286,190 assembling-machine-2 storage-chest
   when have steel-chest >= 6
   carry steel-chest 6 in @289,189 --name steel-chest
@@ -245,6 +264,9 @@ paste out/fuel_tap.fkp @0,0 ghosts
   game --file out/cargo_vulcanus.lua hub=swallow trip=0
   game --file out/cargo_vulcanus.lua hub=swallow trip=keep as=vulcanus
   game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=vulcanus as=home
+  paste out/calcite_tap.fkp @0,0 ghosts on vulcanus
+  game --file out/cargo_yard.lua hub=swallow trip=foundries as=yardv      # what the launch yard is built of comes home with the packs
+  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 foundry=5 calcite=1000      # and robots take them to the labs (labs_more)
   save m7
 ]
 on keep repeat 1m when alert no-research do research radar repair-pack space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba

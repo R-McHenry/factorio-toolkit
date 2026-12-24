@@ -1,0 +1,3 @@
+# M10d: three silos more, south of the ore trunk, each fed by robots from two requester chests: structures come from 130 cells north, fuel from 60, processing units from M4.
+box (-60, -240) (640, 260)
+silos = Literal<file="ents/m10_silos.ent"> @(0, 0)

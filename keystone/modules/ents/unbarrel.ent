@@ -1,0 +1,4 @@
+h: inserter -2,0 W
+c: requester-chest -3,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"heavy-oil-barrel","quality":"normal"}],"index":1}]}'
+o: inserter -2,1 E
+oc: passive-provider-chest -3,1

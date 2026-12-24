@@ -1,0 +1,16 @@
+# written by a make script
+s0: rocket-silo 222,-53 recipe=rocket-part use_transitional_requests=true
+c0: requester-chest 216,-53 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+h0: fast-inserter 217,-53 W
+c20: requester-chest 216,-52 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+h20: fast-inserter 217,-52 W
+s1: rocket-silo 240,-53 recipe=rocket-part use_transitional_requests=true
+c1: requester-chest 234,-53 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+h1: fast-inserter 235,-53 W
+c21: requester-chest 234,-52 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+h21: fast-inserter 235,-52 W
+s2: rocket-silo 258,-53 recipe=rocket-part use_transitional_requests=true
+c2: requester-chest 252,-53 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+h2: fast-inserter 253,-53 W
+c22: requester-chest 252,-52 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+h22: fast-inserter 253,-52 W

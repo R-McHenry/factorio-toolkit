@@ -1,0 +1,3 @@
+fkp 3 calcite_tap
+e h inserter 7,-76 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"calcite","type":"item"}}'
+e c passive-provider-chest 8,-76

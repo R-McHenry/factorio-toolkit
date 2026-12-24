@@ -1,0 +1,20 @@
+fkp 3 m10d
+area box -60,-240,640,260
+inst silos literal origin 0,0 rot 0
+cover power
+cover stands
+e silos/c0 requester-chest 216,-53 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e silos/c1 requester-chest 234,-53 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e silos/c2 requester-chest 252,-53 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e silos/c20 requester-chest 216,-52 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e silos/c21 requester-chest 234,-52 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e silos/c22 requester-chest 252,-52 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+e silos/h0 fast-inserter 217,-53 W
+e silos/h1 fast-inserter 235,-53 W
+e silos/h2 fast-inserter 253,-53 W
+e silos/h20 fast-inserter 217,-52 W
+e silos/h21 fast-inserter 235,-52 W
+e silos/h22 fast-inserter 253,-52 W
+e silos/s0 rocket-silo 222,-53 recipe=rocket-part use_transitional_requests=true
+e silos/s1 rocket-silo 240,-53 recipe=rocket-part use_transitional_requests=true
+e silos/s2 rocket-silo 258,-53 recipe=rocket-part use_transitional_requests=true

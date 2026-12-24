@@ -1,0 +1,6 @@
+fkp 3 heavybarrel
+e m assembling-machine-2 279,114 recipe=heavy-oil-barrel
+e h inserter 278,116 S
+e c steel-chest 278,117
+e o inserter 280,116 N
+e oc passive-provider-chest 280,117

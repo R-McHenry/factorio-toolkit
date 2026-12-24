@@ -104,10 +104,14 @@ inst rf2/row/3/s module origin 207,-116 rot 2 box -1,-1,1,1
 inst rf2/row/3/s/m literal origin 207,-116 rot 2
 inst st module origin 192,-120 rot 0 box 0,0,0,2
 inst st/l literal origin 192,-120 rot 0
+inst u module origin 341,-121 rot 0 box -3,-1,1,1
+inst u/l literal origin 341,-121 rot 0
+inst u/m literal origin 341,-121 rot 0
 net a
 net b
 net c
 net d
+net e
 net lq/coal
 net lq/gas
 net lq/heavy

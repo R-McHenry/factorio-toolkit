@@ -2,8 +2,14 @@
 import Liquefier from "modules/liquefy.fk"
 import RocketFuel from "modules/parts.fk"
 import Store from "modules/store.fk"
-import OffshorePump from "power.fk"
+# Barrels emptied: the first heavy oil, 25 a refinery; robots bring them and take the empties.
+module Unbarrel box (-3, -1) (1, 1) {
+  l = Literal<file="modules/ents/unbarrel.ent"> @(0, 0)
+  m = Literal<file="modules/ents/works.ent", entity=assembling-machine-2, recipe=empty-heavy-oil-barrel> @(0, 0)
+  port out: out @m.fluid2
+}
 box (-60, -240) (640, 260)
+u = Unbarrel @(341, -121)
 lq = Liquefier @(334, -84, rot 2)
 rf1 = RocketFuel<n=4> @(250, -124, rot 2)
 rf2 = RocketFuel<n=4> @(250, -114, rot 2)
@@ -13,5 +19,6 @@ port coal: in coal @(346, -110, n) rate=13/s
 port water: in water @(352, -124, e) rate=100/s
 net a: coal -> lq.coal
 net b: water -> lq.water
+net e: u.out -> lq.kin
 net c: lq.light_out -> rf1.light, rf2.light
 net d: rf1.out, rf2.out -> st.i

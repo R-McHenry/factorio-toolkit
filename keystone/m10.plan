@@ -1,0 +1,203 @@
+# M10: the launch yard (written by make_m10.py)
+from fulgora
+[ # refineries, tanks and what else nobody makes yet, on the yard's second bench
+  recipe @286,190 assembling-machine-2 oil-refinery
+  when have steel-plate >= 90
+  carry steel-plate 90 in @289,189 --name steel-chest
+  when have iron-gear-wheel >= 60
+  carry iron-gear-wheel 60 in @289,190 --name steel-chest
+  when have electronic-circuit >= 60
+  carry electronic-circuit 60 in @289,190 --name steel-chest
+  when have pipe >= 60
+  carry pipe 60 in @289,191 --name steel-chest
+  when have stone-brick >= 60
+  carry stone-brick 60 in @289,191 --name steel-chest
+  when made oil-refinery >= 6
+  recipe @286,190 assembling-machine-2 storage-tank
+  when have iron-plate >= 40
+  carry iron-plate 40 in @289,189 --name steel-chest
+  when have steel-plate >= 10
+  carry steel-plate 10 in @289,190 --name steel-chest
+  when made storage-tank >= 2
+  recipe @286,190 assembling-machine-2 offshore-pump
+  when have iron-gear-wheel >= 2
+  carry iron-gear-wheel 2 in @289,189 --name steel-chest
+  when have pipe >= 3
+  carry pipe 3 in @289,190 --name steel-chest
+  when made offshore-pump >= 5
+  recipe @286,190 assembling-machine-2 boiler
+  when have pipe >= 8
+  carry pipe 8 in @289,189 --name steel-chest
+  when have stone-furnace >= 2
+  carry stone-furnace 2 in @289,190 --name steel-chest
+  when made boiler >= 12
+  recipe @286,190 assembling-machine-2 barrel
+  when have steel-plate >= 14
+  carry steel-plate 14 in @289,189 --name steel-chest
+  when made barrel >= 24
+  hb: paste out/heavybarrel.fkp @0,0 ghosts      # the first heavy oil goes to the coal in barrels
+  when built hb
+  carry barrel 10 in @278,117 --name steel-chest
+]
+[ # three silos, one after the other, where the first was made
+  recipe @66,37 assembling-machine-2 rocket-silo
+  recipe @62,37 assembling-machine-2 concrete
+  when have stone-brick >= 250
+  carry stone-brick 250 in @59,37 --name steel-chest
+  when have iron-ore >= 50
+  carry iron-ore 50 in @59,37 --name steel-chest
+  when have stone-brick >= 250
+  carry stone-brick 250 in @69,33 --name steel-chest
+  when have iron-ore >= 50
+  carry iron-ore 50 in @69,33 --name steel-chest
+  when have steel-plate >= 500
+  carry steel-plate 500 in @69,36 --name steel-chest
+  at +2m
+  when have steel-plate >= 500
+  carry steel-plate 500 in @69,37 --name steel-chest
+  when have processing-unit >= 200
+  carry processing-unit 200 in @69,37 --name steel-chest
+  when have pipe >= 100
+  carry pipe 100 in @69,38 --name steel-chest
+  when have electric-engine-unit >= 200
+  carry electric-engine-unit 200 in @69,38 --name steel-chest
+  when made rocket-silo >= 2
+  recipe @66,37 assembling-machine-2 rocket-silo
+  recipe @62,37 assembling-machine-2 concrete
+  when have stone-brick >= 250
+  carry stone-brick 250 in @59,37 --name steel-chest
+  when have iron-ore >= 50
+  carry iron-ore 50 in @59,37 --name steel-chest
+  when have stone-brick >= 250
+  carry stone-brick 250 in @69,33 --name steel-chest
+  when have iron-ore >= 50
+  carry iron-ore 50 in @69,33 --name steel-chest
+  when have steel-plate >= 500
+  carry steel-plate 500 in @69,36 --name steel-chest
+  at +2m
+  when have steel-plate >= 500
+  carry steel-plate 500 in @69,37 --name steel-chest
+  when have processing-unit >= 200
+  carry processing-unit 200 in @69,37 --name steel-chest
+  when have pipe >= 100
+  carry pipe 100 in @69,38 --name steel-chest
+  when have electric-engine-unit >= 200
+  carry electric-engine-unit 200 in @69,38 --name steel-chest
+  when made rocket-silo >= 3
+  recipe @66,37 assembling-machine-2 rocket-silo
+  recipe @62,37 assembling-machine-2 concrete
+  when have stone-brick >= 250
+  carry stone-brick 250 in @59,37 --name steel-chest
+  when have iron-ore >= 50
+  carry iron-ore 50 in @59,37 --name steel-chest
+  when have stone-brick >= 250
+  carry stone-brick 250 in @69,33 --name steel-chest
+  when have iron-ore >= 50
+  carry iron-ore 50 in @69,33 --name steel-chest
+  when have steel-plate >= 500
+  carry steel-plate 500 in @69,36 --name steel-chest
+  at +2m
+  when have steel-plate >= 500
+  carry steel-plate 500 in @69,37 --name steel-chest
+  when have processing-unit >= 200
+  carry processing-unit 200 in @69,37 --name steel-chest
+  when have pipe >= 100
+  carry pipe 100 in @69,38 --name steel-chest
+  when have electric-engine-unit >= 200
+  carry electric-engine-unit 200 in @69,38 --name steel-chest
+  when made rocket-silo >= 4
+  recipe @66,37 assembling-machine-2 asteroid-collector
+]
+[ # the ground: two ports, a strike on the nests by the lake, the others and their guards
+  p1: paste out/m10a_frame.fkp @0,0 ghosts
+  p2: paste out/m10a_ports.fkp @0,0 ghosts
+  at +12m
+  game --file lua/creep.lua go port=296,-160 reach=50 blocks=5 rounds=16
+  at +12m
+  game --file lua/creep.lua go port=344,-178 reach=50 blocks=5 rounds=16
+  at +12m
+  game --file lua/creep.lua back port=320,-170 reach=90 keep=299,-159,308,-152;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;335,-159,344,-152;337,-203,346,-196;369,-215,378,-208      # home again
+  paste out/guns12.fkp @300,-158 ghosts force
+  game --file lua/arm.lua 299,-159,307,-153 firearm-magazine=15
+  paste out/guns12.fkp @262,-156 ghosts force
+  game --file lua/arm.lua 261,-157,269,-151 firearm-magazine=15
+  paste out/guns12.fkp @214,-142 ghosts force
+  game --file lua/arm.lua 213,-143,221,-137 firearm-magazine=15
+  paste out/guns12.fkp @198,-104 ghosts force
+  game --file lua/arm.lua 197,-105,205,-99 firearm-magazine=15
+  paste out/guns12.fkp @336,-158 ghosts force
+  game --file lua/arm.lua 335,-159,343,-153 firearm-magazine=15
+  paste out/guns12.fkp @338,-202 ghosts force
+  game --file lua/arm.lua 337,-203,345,-197 firearm-magazine=15
+  paste out/guns12.fkp @370,-214 ghosts force
+  game --file lua/arm.lua 369,-215,377,-209 firearm-magazine=15
+  when research coal-liquefaction and made oil-refinery >= 6 and built p1 and built p2
+  w: paste out/m10a_water.fkp @0,0 ghosts
+  l: paste out/m10a.fkp @0,0 ghosts
+  f: paste out/m10a_fuel.fkp @0,0 ghosts
+  when built w and built l and built f
+  paste out/m10a_coal.fkp @0,0 ghosts force      # the coal last, off a running trunk
+  save m10a
+]
+[ when done l and have foundry >= 5 and have calcite >= 200
+  b1: paste out/m10b_frame.fkp @0,0 ghosts
+  b2: paste out/m10b.fkp @0,0 ghosts
+  when built b1 and built b2
+  paste out/m10b_ore.fkp @0,0 ghosts force
+  save m10b
+]
+[ when made rocket-silo >= 4
+  d1: paste out/m10d_frame.fkp @0,0 ghosts
+  d2: paste out/m10d.fkp @0,0 ghosts
+]
+[ when built d2 and have electromagnetic-plant >= 18 and have processing-unit >= 200      # M4's circuits go only when everything for the new ones lies there
+  decon 178,97,217,146
+  decon 223,106,223,107
+  decon 218,109,224,109
+  decon 224,110,224,125
+  decon 223,117,223,118
+  decon 221,120,221,120
+  decon 231,122,237,122
+  decon 223,123,223,123
+  decon 232,123,232,140
+  decon 235,123,235,140
+  decon 237,123,237,123
+  decon 225,124,225,125
+  decon 229,124,231,125
+  decon 233,124,234,129
+  decon 236,124,236,129
+  decon 229,126,229,138
+  decon 231,126,231,129
+  decon 218,128,219,128
+  decon 223,128,223,129
+  decon 237,128,237,129
+  decon 218,129,218,130
+  decon 225,129,225,131
+  decon 231,131,231,131
+  decon 233,131,234,131
+  decon 236,131,237,131
+  decon 219,133,219,133
+  decon 231,133,231,138
+  decon 233,133,234,138
+  decon 236,133,236,138
+  decon 223,134,228,134
+  decon 218,135,223,135
+  decon 225,136,225,137
+  decon 226,137,226,137
+  decon 230,137,230,138
+  decon 223,139,223,140
+  decon 237,139,237,140
+  decon 231,140,231,140
+  decon 233,140,234,140
+  decon 236,140,236,140
+  at +4m
+  c1: paste out/m10c_frame.fkp @0,0 ghosts force
+  c2: paste out/m10c.fkp @0,0 ghosts force
+  when built c1 and built c2
+  game --file out/cargo_yard.lua hub=swallow trip=0 as=yardf
+  game --file out/cargo_yard.lua hub=swallow trip=calcite as=yardv
+  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 calcite=1000
+  save m10
+]
+on keep repeat 1m when alert no-research do research coal-liquefaction
+end +900m

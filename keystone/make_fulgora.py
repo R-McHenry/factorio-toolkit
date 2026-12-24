@@ -20,7 +20,7 @@ def concrete(n, first="  recipe @62,37 assembling-machine-2 concrete"):
 PADC = ["  when have concrete >= 200", "  carry concrete 200 in @289,195 --name steel-chest"]
 def pad(total): return job("c", "cargo-landing-pad", 1, total)[:-1] + PADC + [f"  when made cargo-landing-pad >= {total}"]
 one = ["[ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)"] + job("b", "fast-transport-belt", 340, 340) + job("b", "offshore-pump", 4, 4) + job("b", "steam-engine", 8, 8) + job("b", "fast-splitter", 1, 1)
-two = ["[ # bench c"] + pad(3) + job("c", "copper-cable", 240, 0) + job("c", "lightning-rod", 22, 22) + job("c", "boiler", 4, 4) + job("c", "substation", 3, 4) + job("c", "requester-chest", 6, 30) + job("c", "storage-chest", 4, 10)
+two = ["[ # bench c"] + pad(3) + job("c", "copper-cable", 240, 0) + job("c", "lightning-rod", 22, 22) + job("c", "boiler", 4, 4) + job("c", "substation", 3, 4) + job("c", "requester-chest", 6, 49) + job("c", "storage-chest", 4, 10)
 # accumulators in the silo's maker, batteries off M4's robot works; the bulk hands' four goods in the silo maker's chests
 three = ["[ # the silo's maker: accumulators"] + job("a", "accumulator", 120, 120)
 t = open(os.path.join(HERE, S, "spine.plan")).read().split("\n")
@@ -52,6 +52,6 @@ if __name__ == "__main__":
     (x, y), chests = B["a"]
     for (cx, cy), (g, k) in zip([chests[0], chests[1], chests[2]], [("iron-gear-wheel", 15), ("electronic-circuit", 15), ("fast-inserter", 1)]): bulk += [f"  when have {g} >= {30 * k}", f"  carry {g} {30 * k} in @{cx},{cy} --name steel-chest"]
     bulk += ["  at +2m", "  when have advanced-circuit >= 30", f"  carry advanced-circuit 30 in @{chests[2][0]},{chests[2][1]} --name steel-chest", "]"]
-    plan = ["# M8: Fulgora (written by make_fulgora.py)", "from m7", "[ # concrete for the pad, trip 2 and the silo"] + concrete(1500) + block(one) + block(two) + block(three) + bulk + ["[ when research planet-discovery-fulgora"] + out + ["  save fulgora", "]",
+    plan = ["# M8: Fulgora (written by make_fulgora.py)", "from m7", "[ # concrete for the pad, trip 2 and the silo"] + concrete(1500) + block(one) + block(two) + block(three) + bulk + ["[ when research planet-discovery-fulgora"] + out + ["  game --file out/cargo_yard.lua hub=swallow trip=plants as=yardf", "  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=18", "  save fulgora", "]",
         "on keep repeat 1m when alert no-research do research planet-discovery-fulgora electric-energy-accumulators bulk-inserter logistics-2 planet-discovery-gleba"] + beats + ["end +600m", ""]
     open(os.path.join(HERE, "fulgora.plan"), "w").write("\n".join(plan))
