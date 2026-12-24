@@ -205,7 +205,8 @@ def run_waves(design, layout, *, waves=(100,), evolution=0.5, mix=None, side="n"
             for r in table.rows:
                 if r.role == DRIVER and r.port not in done and o._lookup(p, r.port, r.role)[0].kind != "none":
                     done.add(r.port)
-                    o.supply(design, table, r.port)
+                    pd = design.ports.get(r.port)       # turrets ask for nothing until they shoot: the written rate, not the ask's
+                    o.supply(design, table, r.port, rate=float(pd.rate) if pd is not None and pd.rate_written and pd.rate else None)
         o._send(_lua_world(land, at, across, vertical, closed, evolution))
         feed = _LUA_FEED % (S.lua_q(json.dumps(ammo)), S.lua_q(fluid))
         o._send(feed + "rcon.print(1)")

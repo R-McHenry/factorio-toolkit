@@ -53,7 +53,7 @@ def spawned(args):
     d, stage, evo, seed, n, length, m = args
     with Oracle(name="spawned", research="none") as o:
         c = case(d, n, evo, stage, seed=seed, len=length, mix=m)
-        _lua(o, NEW, [{**{k: c[k] for k in ("w", "len", "ents", "evo", "stage", "ammo", "fluid", "research")}, "id": "c0"}])
+        _lua(o, NEW, [{**{k: c[k] for k in KEYS if c.get(k) is not None}, "id": "c0"}])
         _lua(o, SPAWN, {"c0": units(c)})
         o._send("local b = storage.bench.c0 b.seen = {} b.log = {} rcon.print(1)")
         for _ in range(180):
@@ -69,7 +69,7 @@ def nests(args):
     L = 140
     with Oracle(name="nests", research="none") as o:
         c = case(d, 1, evo, stage, seed=seed, len=L)
-        _lua(o, NEW, [{**{k: c[k] for k in ("w", "len", "ents", "evo", "stage", "ammo", "fluid", "research")}, "id": "c0"}])
+        _lua(o, NEW, [{**{k: c[k] for k in KEYS if c.get(k) is not None}, "id": "c0"}])
         _lua(o, NESTS, {"seed": seed * 9973 + 11, "nests": n, "len": L})
         t0 = int(o._send("storage.fk_waves[storage.bench.c0.s.index].from = game.tick rcon.print(game.tick)"))
         for _ in range(int(minutes * 60)):

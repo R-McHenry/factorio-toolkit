@@ -62,3 +62,37 @@ def design(wall_="solid:1", gap=2, turrets=(("gun", 4),), mines=0, minegap=3, w=
     label = name or "+".join(([f"mines{mines}"] if mines else []) + ([wall_] if wall_ != "none" else []) + ([f"gap{gap}"] if deep else [])
                              + ["/".join(str(q) for q in t) for t in turrets])
     return label, out
+
+
+def turned(ents, q):
+    """A design's entities turned ``q`` quarters clockwise about the point 0,0."""
+    out = []
+    for n, x, y, d in ents:
+        for _ in range(q): x, y, d = -y, x, (d + 4) % 16
+        out.append([n, x, y, d])
+    return out
+
+
+def ring(side=64, flame=8, gun=4, thick=1, corner="", name=None):
+    """A closed square, flamethrowers in front of the guns on every side as in ``flame/8+gun/4``. The rows end where the next side's
+    begin, so the corner is thinner than a side. ``corner``: ``flame`` puts two flamethrowers in each corner, one for each side;
+    ``laser`` / ``guns`` four of those."""
+    h, out = side // 2, []
+    deep = thick + 2 + 3 + 2
+    for q in range(4):
+        part = []
+        for x in range(-h, h - thick):
+            for t in range(thick): part.append(["stone-wall", x + 0.5, -h + t + 0.5, 0])
+        part += [[n, x, y - h, d] for n, x, y, d in row("flamethrower-turret", thick + 2, side - 2 * deep, flame) + row("gun-turret", thick + 5, side - 2 * deep, gun)]
+        c = -h + thick + 2                          # the free corner behind the wall, 5 by 5
+        if corner == "flame": part.append(["flamethrower-turret", c + 1, c + 1.5, 0])
+        out += turned(part, q)
+        if corner == "flame2": out += turned([["flamethrower-turret", c + 1, c + 1.5, 0]], q) + turned([["flamethrower-turret", -c - 3, c + 1.5, 0]], q)
+        if corner in ("laser", "guns"):
+            nm = {"laser": "laser-turret", "guns": "gun-turret"}[corner]
+            out += turned([[nm, c + 1 + 2 * i, c + 1 + 2 * j, 0] for i in range(2) for j in range(2)], q)
+    seen, kept = set(), []
+    for e in out:
+        k = (e[1], e[2])
+        if k not in seen: seen.add(k); kept.append(e)
+    return name or f"ring{side}+{corner or 'bare'}", kept

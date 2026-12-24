@@ -593,6 +593,13 @@ Rails stand on a grid of their own, of two tiles: part 21.
   no train came to and two stops with no way between them are findings. These trains carry nothing. A measurement (O2)
   may run with trains as well, each in the words that ask a game for one: what they carry between stations is then in the
   figures, and the result says what each train does.
+- **O10.** The oracle sends waves of biters against a layout: of the sizes the call names, one when the last is dead, on what
+  that left standing. Who comes is drawn from the game's own table of what nests send at the evolution asked, or from a mix the
+  call gives, and they come as the game's own attack groups do, 200 at most in one. The land is as wide as the layout and ends at its sides, so
+  that none walks round it, unless the call leaves it open. A base stands behind the layout. A wave is held when all of it is dead in the time asked and the base is
+  whole; the first that is not ends the run and is a finding. The result says for each wave who came, how many died, what fell, what is
+  damaged, and the rounds, fluid and energy used. Every death is counted at its tick. Turrets are filled by hand each second with what the call names, or by
+  the design's own nets, which are supplied as in O2, and a turret found with nothing to shoot is a finding. Nothing is mended or replaced between waves.
 
 ## 11. Default policies
 

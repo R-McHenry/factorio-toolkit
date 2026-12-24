@@ -33,6 +33,10 @@ fk help tools: calls that answer questions before you build
     fk draw x.fkp --blocks --box 0,0,60,40           rails in colours by signal block; only these cells
     fk oracle trains x.fk x.fkp --minutes 5          trains sent from stop to stop in a test game: arrivals
                                                      a minute, what holds them up, who is stuck
+    fk oracle waves x.fk x.fkp --research all --waves 100,200 --evolution 0.7 --side n
+                                                     biters sent against a layout: does it hold, what falls,
+                                                     what it shoots. defence.fk has a wall; combat/README.md
+                                                     says what holds and what it costs
 
 Looking at a game (an area X0,Y0,X1,Y1 is optional: without it, everything you have)
 

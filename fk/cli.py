@@ -22,7 +22,7 @@ function, and prints what it returned. Nothing is computed here.
     fk sim start|stop|play PLAN|save NAME|load NAME|saves|compare A B                 K6, K10-K12, K23
     fk sim play PLAN --background | fk sim status | read [--all] | run TIME           K36
     fk sim table RECORD [--items A,B] [--columns N] [--step N] [--with FILE.py]       K28
-    fk oracle measure SOURCE LAYOUT | lua SOURCE | trains SOURCE LAYOUT               O2, O6, O9
+    fk oracle measure SOURCE LAYOUT | lua SOURCE | trains | waves SOURCE LAYOUT       O2, O6, O9, O10
     fk corpus [NAME ...]                                                              C1
     fk check power|power-budget|robots|beacons LAYOUT                                 Q11, Q14
     fk help [TOPIC | commands] | fk note TOPIC TEXT ...                               B23-B25
@@ -965,13 +965,13 @@ def _oracle_lines(m, what: str) -> int:
 
 
 def cmd_oracle(args) -> int:
-    """fk oracle measure SOURCE LAYOUT | fk oracle lua SOURCE | fk oracle trains SOURCE LAYOUT (O2, O6, O9)."""
+    """fk oracle measure SOURCE LAYOUT | fk oracle lua SOURCE | fk oracle trains | waves SOURCE LAYOUT (O2, O6, O9, O10)."""
     from . import api
     p = _parser("oracle", "measure SOURCE LAYOUT: build a layout in the oracle's bare world and "
                 "measure asked against got (O2, O5). lua SOURCE: the design's own figure with "
                 "no route (O6, O7). trains SOURCE LAYOUT: trains sent from stop to stop, their arrivals and "
-                "what holds them up (O9).")
-    p.add_argument("word", choices=("measure", "lua", "trains"))
+                "what holds them up (O9). waves SOURCE LAYOUT: waves of biters sent against it, whether it holds and what it loses (O10).")
+    p.add_argument("word", choices=("measure", "lua", "trains", "waves"))
     p.add_argument("source")
     p.add_argument("layout", nargs="?")
     p.add_argument("--ticks", type=int, default=3600)
@@ -987,6 +987,13 @@ def cmd_oracle(args) -> int:
     p.add_argument("--minutes", type=float, default=5, help="trains: minutes of the game that are counted (5)")
     p.add_argument("--fuel", default="coal", help="trains: what the locomotives burn (coal)")
     p.add_argument("--seed", type=int, default=1, help="trains: another number, other orders")
+    p.add_argument("--waves", default="100", help="waves: the size of each, one after the other: 50,100,200 (100)")
+    p.add_argument("--evolution", type=float, default=0.5, help="waves: 0 to 1, who comes (0.5)")
+    p.add_argument("--side", default="n", help="waves: where they come from, n e s w (n)")
+    p.add_argument("--open", action="store_true", help="waves: open land, where they may walk round the layout")
+    p.add_argument("--ammo", action="append", default=[], metavar="TURRET=ITEM", help="waves: put into those turrets by hand, "
+                   "once for each kind; with neither --ammo nor --fluid the design's own nets are supplied")
+    p.add_argument("--fluid", default="", help="waves: put into flamethrower turrets by hand")
     p.add_argument("--put", action="append", default=[], metavar="\"at=STOP to=STOP:full,STOP:empty\"", help="measure: a train "
                    "that runs meanwhile, in the words of train.lua; once for each")
     o = p.parse_args(args)
@@ -1001,6 +1008,21 @@ def cmd_oracle(args) -> int:
     api.force(research=o.research)          # F2: stated, never assumed (none given: NoForce)
     design = api.elaborate(o.source)
     table = api.asks(design)
+    if o.word == "waves":                   # O10
+        if not o.layout:
+            raise _misuse("fk oracle waves SOURCE LAYOUT: name the layout")
+        try:
+            sizes = tuple(int(n) for n in o.waves.split(","))
+            ammo = dict(a.split("=") for a in o.ammo)
+        except ValueError:
+            raise _misuse("--waves 50,100,200 and --ammo gun-turret=firearm-magazine") from None
+        hand = bool(ammo or o.fluid)
+        got = api.run_waves(design, api.read_layout(o.layout), waves=sizes, evolution=o.evolution, side=o.side, closed=not o.open,
+                            ammo=ammo, fluid=o.fluid, table=None if hand else table, warmup=0 if hand else o.warmup // 60, seed=o.seed,
+                            research=o.research, factorio=o.factorio)
+        for line in got.lines:
+            print(line)
+        return _code(got)
     terrain = api.read_terrain(o.terrain) if o.terrain else None
     if o.word == "lua":
         return _oracle_lines(api.lua_mode(design, table, ticks=o.ticks, warmup=o.warmup,

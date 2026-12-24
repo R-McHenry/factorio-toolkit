@@ -1,0 +1,9 @@
+import FireWall from "defence.fk"
+
+box (0, 0) (63, 9)
+
+wall = Stack<cell=FireWall, n=8> @(0, 0)
+port oil: in crude-oil @(0, 5, w)
+port rounds: in piercing-rounds-magazine @(0, 9, w)
+net oil: oil -> wall[0].i.fluid
+net rounds: rounds -> wall[0].i.ammo

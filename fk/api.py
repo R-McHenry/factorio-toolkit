@@ -56,6 +56,7 @@ from .force import force, Force, NoForce                    # F2: the compile st
 from .force import stated as force_stated
 from .oracle.lua_mode import lua_mode
 from .oracle.trains import run_trains, TrainRun            # O9
+from .oracle.waves import run_waves, WaveRun, Wave         # O10
 from .oracle.oracle import Measurement
 
 # -- the steps (B8) --------------------------------------------------------------------------

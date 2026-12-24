@@ -16,6 +16,7 @@ from fk.oracle.oracle import Oracle
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STEP = 60
+KEYS = ("w", "len", "ents", "evo", "stage", "ammo", "fluid", "research", "land", "goal")
 #: what each stage of a run has researched, and the ammunition it shoots
 STAGES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stages.json")))
 
@@ -23,11 +24,11 @@ NEW = """local C = helpers.json_to_table(%s)
 storage.fk_waves = storage.fk_waves or {} storage.bench = storage.bench or {}
 local out = {}
 for _, c in ipairs(C) do
-  local W, L, B = c.w / 2, c.len, 48
-  local s = game.create_surface(c.id, {width = c.w, height = 2 * L, default_enable_all_autoplace_controls = false,
+  local W, L, B = (c.land and c.land[1] or c.w) / 2, c.len, 48
+  local s = game.create_surface(c.id, {width = 2 * W, height = 2 * L, default_enable_all_autoplace_controls = false,
     autoplace_settings = {entity = {treat_missing_as_default = false, settings = {}}, decorative = {treat_missing_as_default = false, settings = {}}}, cliff_settings = {richness = 0}})
   s.generate_with_lab_tiles = true s.always_day = true s.peaceful_mode = false s.no_enemies_mode = false
-  s.request_to_generate_chunks({0, 0}, math.ceil(L / 32) + 1) s.force_generate_chunk_requests()
+  s.request_to_generate_chunks({0, 0}, math.ceil(math.max(L, W) / 32) + 1) s.force_generate_chunk_requests()
   local f = game.forces[c.stage]
   if not f then f = game.create_force(c.stage)
     local function get(t) for _, p in pairs(t.prerequisites) do if not p.researched then get(p) end end t.researched = true end
@@ -37,7 +38,7 @@ for _, c in ipairs(C) do
   local eei = s.create_entity{name = 'electric-energy-interface', position = {W - 3, B - 3}, force = f}
   eei.power_production = 1e9 eei.electric_buffer_size = 1e10 eei.energy = 1e10 eei.destructible = false
   game.forces.enemy.set_evolution_factor(c.evo, s)
-  local b = {s = s, f = f, turrets = {}, all = {}, eei = eei, used = 0, oil = 0, hp = 0, ammo = c.ammo, fluid = c.fluid, goal = {0, 24}, units = {}, bad = 0}
+  local b = {s = s, f = f, turrets = {}, all = {}, eei = eei, used = 0, oil = 0, hp = 0, ammo = c.ammo, fluid = c.fluid, goal = c.goal or {0, 24}, units = {}, bad = 0}
   for _, e in ipairs(c.ents) do
     local x = s.create_entity{name = e[1], position = {e[2], e[3]}, direction = e[4] or 0, force = f, raise_built = false}
     if x then b.all[#b.all + 1] = x
@@ -45,7 +46,7 @@ for _, c in ipairs(C) do
       if x.type == 'land-mine' then x.timeout = 0 end
     else b.bad = b.bad + 1 end
   end
-  for i = 0, 5 do s.create_entity{name = 'assembling-machine-1', position = {(i - 2.5) * c.w / 6.5, 24.5}, force = f} end
+  for i = 0, 5 do s.create_entity{name = 'assembling-machine-1', position = c.goal and {c.goal[1] + (i %% 3 - 1) * 4 + 0.5, c.goal[2] + (i < 3 and -2 or 2) + 0.5} or {(i - 2.5) * c.w / 6.5, 24.5}, force = f} end
   storage.bench[c.id] = b
   storage.fk_waves[s.index] = {killed = {}, lost = {}, from = game.tick}
   if b.bad > 0 then out[#out + 1] = {c.id, b.bad} end
@@ -147,6 +148,13 @@ def units(c):
     names = r.choices(sorted(m), [m[k] for k in sorted(m)], k=c["n"])
     R = 3 + 0.9 * math.sqrt(c["n"])
     cx = r.uniform(-0.25, 0.25) * c["w"]
+    if c.get("start"):                                  # the middle of the blob, given; the seed moves it by 8 tiles at most
+        cx, cy = c["start"][0] + r.uniform(-8, 8), c["start"][1] + r.uniform(-8, 8)
+        out = []
+        for u in names:
+            a, q = r.uniform(0, 2 * math.pi), R * math.sqrt(r.random())
+            out.append([u, round(cx + q * math.cos(a), 2), round(cy + q * math.sin(a), 2)])
+        return out
     out = []
     for u in names:
         a, q = r.uniform(0, 2 * math.pi), R * math.sqrt(r.random())
@@ -155,11 +163,11 @@ def units(c):
     return out
 
 
-def case(design, n, evo, stage, seed=1, w=64, len=90, mix=None, ammo=None, fluid="crude-oil", waves=1, **tag):
+def case(design, n, evo, stage, seed=1, w=64, len=90, mix=None, ammo=None, fluid="crude-oil", waves=1, land=None, start=None, goal=None, **tag):
     """``design``: (name, [[entity, x, y, direction], ...])."""
     st = STAGES[stage]
     return dict(name=design[0], ents=design[1], n=n, evo=evo, stage=stage, seed=seed, w=w, len=len, mix=mix, ammo={**st["ammo"], **(ammo or {})},
-                fluid=fluid, waves=waves, research=st["research"], tag=tag)
+                fluid=fluid, waves=waves, land=land, start=start, goal=goal, research=st["research"], tag=tag)
 
 
 def _lua(o, text, data):
@@ -174,7 +182,7 @@ def one_game(args):
     with Oracle(name="combat", research="none") as o:
         ids = {f"c{i}": c for i, c in enumerate(cases)}
         for i, c in ids.items():
-            bad = _lua(o, NEW, [{**{k: c[k] for k in ("w", "len", "ents", "evo", "stage", "ammo", "fluid", "research")}, "id": i}])
+            bad = _lua(o, NEW, [{**{k: c[k] for k in KEYS if c.get(k) is not None}, "id": i}])
             if json.loads(bad): raise SystemExit(f"{c['name']}: {bad} entities could not be placed")
         _tick(o, STEP)
         for i, c in ids.items(): _lua(o, SPAWN, {i: units(c)})

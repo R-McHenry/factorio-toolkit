@@ -22,6 +22,13 @@ module LaserTurret<entity = laser-turret> box (-1, -1) (0, 0) {
   m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
 }
 
+# A 2x3 turret that burns oil: flamethrower-turret. Its origin is the right one of its middle cells. The pipe meets it at either
+# side of its back row, and it passes its oil on to the pipe on the other side.
+module FlameTurret<entity = flamethrower-turret, fluid = crude-oil, use = 0> box (-1, -1) (0, 1) {
+  m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
+  port fluid: in $fluid @cells box (-1, -1) (0, 1) rate=($use)/s
+}
+
 # One landmine.
 module LandMine<entity = land-mine> box (0, 0) (0, 0) {
   m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
@@ -37,4 +44,20 @@ module MineStrip<entity = land-mine> box (0, 0) (14, 0) {
 # through it on a diagonal.
 module MineBand<entity = land-mine> box (0, 0) (14, 4) {
   m = Literal<file="ents/mine_band.ent", entity=$entity> @(0, 0)
+}
+
+interface Supply<ammo, fluid> { fluid: out $fluid
+                                ammo: out $ammo @4 }
+
+module FireWall<ammo = piercing-rounds-magazine, fluid = crude-oil, gun = gun-turret, belt = transport-belt, hand = inserter,
+                pole = medium-electric-pole> box (0, 0) (7, 9) {
+  w = Literal<file="ents/wall_row.ent"> @(0, 0)
+  c = Literal<file="ents/fire_wall.ent", belt=$belt, hand=$hand, pole=$pole> @(0, 0)
+  f = FlameTurret<fluid=$fluid> @(4, 4)
+  g1 = GunTurret<entity=$gun, ammo=$ammo> @(1, 7)
+  g2 = GunTurret<entity=$gun, ammo=$ammo> @(5, 7)
+  socket i: Supply<ammo=$ammo, fluid=$fluid> @(0, 5, w)
+  plug o: Supply<ammo=$ammo, fluid=$fluid> @(7, 5, e)
+  net fluid: i.fluid -> o.fluid, f.fluid
+  net ammo: i.ammo -> o.ammo, g1.ammo, g2.ammo
 }

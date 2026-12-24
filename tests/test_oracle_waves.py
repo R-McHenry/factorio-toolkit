@@ -1,0 +1,128 @@
+"""Waves of biters against a layout in the oracle (O10): where things are put, what is refused, how a run is read; live, the example wall."""
+import json
+import os
+import unittest
+from unittest import mock
+
+from fk import force
+from fk.asks.step import asks
+from fk.design.elaborate import elaborate
+from fk.facts.catalog import Catalog
+from fk.judge.calls import judge
+from fk.oracle import waves as X
+from fk.report import Misuse
+
+LIVE = os.environ.get("FK_LIVE") == "1" and bool(os.environ.get("FK_FACTORIO"))
+CAT = Catalog.load()
+EXAMPLES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "examples", "defence")
+BLACK = "physical-projectile-damage-3,weapon-shooting-speed-3,refined-flammables-1"
+ROUNDS = {"gun-turret": "piercing-rounds-magazine"}
+
+
+def setUpModule():
+    force.force("none")
+
+
+def tearDownModule():
+    force.clear()
+
+
+def wall(name="fire_wall"):
+    """The example, its nets routed: every belt and pipe of it is the module's own."""
+    from fk.api import Options, plan_routes, route, standing_layout
+    d = elaborate(os.path.join(EXAMPLES, name + ".fk"))
+    t = asks(d)
+    base = standing_layout(d, None)
+    r = route(d, base, t, options=Options(), plan=plan_routes(d, base, t))
+    return d, r.layout, t, r
+
+
+class Sending(unittest.TestCase):
+    def test_O10_the_strip_the_base_and_the_start(self):
+        land, base, start, across = X.strip((0, 0, 63, 9), "n", 60)
+        self.assertEqual((land, base, start, across), ((0, -90, 63, 41), (32, 29), (32, -60), 64))
+        land, base, start, across = X.strip((0, 0, 9, 63), "e", 60)
+        self.assertEqual((land, base, start, across), ((-32, 0, 99, 63), (-20, 32), (69, 32), 64))
+
+    def test_O10_what_is_refused_says_what_to_write(self):
+        d, lay, _t, _r = wall()
+        for kw, word in (({"waves": ()}, "size of each wave"), ({"waves": (0,)}, "size of each wave"), ({"side": "up"}, "n, e, s, w"),
+                         ({"evolution": 2}, "from 0 to 1"), ({"distance": 20}, "45 tiles"), ({"ammo": {"rocket-turret": "rocket"}}, "the layout has none")):
+            with self.assertRaises(Misuse) as got:
+                X.run_waves(d, lay, catalog=CAT, research="none", **kw)
+            self.assertIn(word, str(got.exception))
+
+    def test_O10_how_a_run_is_read(self):
+        """A game in which the first wave takes a turret and the second comes through: the third is not sent."""
+        d, lay, _t, _r = wall()
+        guns = [e for e in lay.entities.values() if e.name == "gun-turret"]
+        x, y = X.S.game_pos(CAT, "gun-turret", lay.xy(guns[0]), lay.dir(guns[0]))
+        reads = iter([{"killed": {"small-biter": 50}, "lost": [["gun-turret", x, y, 300, "big-spitter"], ["substation", 500, 500, 9, ""]], "last": 600,
+                       "hurt": 90, "ammo": {"piercing-rounds-magazine": 7}, "fluid": 0, "energy": 1.25},
+                      {"killed": {"small-biter": 20}, "lost": [], "last": 100, "hurt": 90, "ammo": {}, "fluid": 0, "energy": 0}])
+        looks = iter([{"alive": 5, "base": 0, "dry": 2}, {"alive": 0, "base": 0, "dry": 0}, {"alive": 30, "base": 1, "dry": 0}])
+        sent = []
+
+        class Fake(mock.MagicMock):
+            version = "2.1"
+            __enter__ = lambda self: self                                                    # noqa: E731
+            __exit__ = lambda self, *a: False                                                # noqa: E731
+
+            def paste(self, layout, **kw):
+                b = layout.box(CAT)
+                things = {k: X_Thing(e.name, layout.xy(e), layout.dir(e)) for k, e in layout.entities.items()}
+                return mock.MagicMock(box=(b[0] - 2, b[1] - 2, b[2] + 2, b[3] + 2), things=things)
+
+            def force_line(self): return "force: none"
+
+            def _send(self, lua):
+                if "create_unit_group" in lua: sent.append(lua); return json.dumps({"small-biter": 50})
+                if "killed = r.killed" in lua: return json.dumps(next(reads))
+                if "alive = alive" in lua: return json.dumps(next(looks))
+                return str(len(lay.entities))
+
+        class X_Thing:
+            def __init__(self, name, cell, d): self.name, self.cell, self.d = name, cell, d
+        with mock.patch.object(X, "Oracle", Fake):
+            m = X.run_waves(d, lay, waves=(50, 50, 50), catalog=CAT, research="none")
+        self.assertEqual(len(sent), 2)
+        self.assertFalse(m.held)
+        self.assertEqual([(w.held, w.killed, w.lost, w.base) for w in m.waves], [(True, 50, (("gun-turret", 1),), 0), (False, 20, (), 1)])
+        self.assertEqual([(n, w, s) for n, _at, w, s in m.lost], [("gun-turret", 1, 5.0)])       # what is not of the layout is not counted
+        self.assertEqual([f.code for f in m.findings], ["turret-empty", "line-lost"])
+        self.assertIn("7 piercing-rounds-magazine", "\n".join(m.lines))
+
+    def test_O10_M29_the_library_wall_joins_end_to_end(self):
+        d, lay, t, r = wall()
+        j = judge(d, lay, t, routed=r)
+        self.assertTrue(j.verdict.complete, j.lines)
+        self.assertFalse([f.text() for f in d.findings if not getattr(f, "warning", False)])
+        count = {}
+        for e in lay.entities.values():
+            count[e.name] = count.get(e.name, 0) + 1
+        self.assertEqual((count["flamethrower-turret"], count["gun-turret"], count["stone-wall"]), (8, 16, 64))
+
+
+@unittest.skipUnless(LIVE, "a real game: set FK_FACTORIO to factorio.exe and FK_LIVE=1")
+class LiveWaves(unittest.TestCase):
+    def test_O10_the_example_holds_and_a_wall_with_no_turret_does_not(self):
+        d, lay, _t, _r = wall()
+        m = X.run_waves(d, lay, waves=(100, 200), evolution=0.45, ammo=ROUNDS, fluid="crude-oil", research=BLACK, catalog=CAT)
+        self.assertTrue(m.held, m.lines)
+        self.assertEqual([w.killed for w in m.waves], [100, 200])
+        again = X.run_waves(d, lay, waves=(100, 200), evolution=0.45, ammo=ROUNDS, fluid="crude-oil", research=BLACK, catalog=CAT)
+        self.assertEqual(m.waves, again.waves)                                                # O4: the same call, the same result
+        bare = lay.with_entities(remove=[k for k, e in lay.entities.items() if "turret" in e.name])
+        m = X.run_waves(d, bare, waves=(30,), evolution=0.45, research="none", catalog=CAT)
+        self.assertFalse(m.held)
+        self.assertIn("line-lost", [f.code for f in m.findings])
+
+    def test_O10_the_designs_own_belt_and_pipe_feed_it(self):
+        d, lay, t, _r = wall()
+        m = X.run_waves(d, lay, waves=(200,), evolution=0.45, table=t, warmup=120, research=BLACK, catalog=CAT)
+        self.assertTrue(m.held, m.lines)
+        self.assertNotIn("turret-empty", [f.code for f in m.findings])
+
+
+if __name__ == "__main__":
+    unittest.main()
