@@ -34,12 +34,13 @@ def home(port, reach, keep=None):
     return [f"  game --file lua/creep.lua back port={port[0]},{port[1]} reach={reach} keep=" + (";".join("%d,%d,%d,%d" % (x - 1, y - 1, x + w, y + h) for x, y, w, h in near) or "0,0,0,0")]
 SW = (88, 165)
 NE3 = (572, -112)      # the cluster at 607..637,-150..-115 lies 70 from the far port: out of its robots' reach with fifteen cells between. Thirty-five further on a port sees all of it
+MID = (528, -48)      # M8b's south
 LAKE, NORTH, WEST = (296, -156), (344, -178), (204, -134)      # M10's ports: their depots are out/front_north.fkp
 def rounds(*ports, **kw): return [l for k, p in enumerate(ports) for l in (["  at +4m"] if k else []) + strike(p, **kw)]
 PORTS = ((302, 172), (240, 115), (195, -28), (232, 18), (278, -24), (404, 124))
 FRONT = ["[ when research logistic-system and made buffer-chest >= 7      # the far ports hold turrets, rounds and robots of their own (make_front.py)", "  decon 217,185,217,185      # the carriers' works asks for its own red circuits from here on: hour 21 had ninety-seven carriers and not one free", "  at +1m", "  paste out/carriers_ask.fkp @0,0 ghosts force", "  game --file ../spine/lua/limit.lua 218,188 100", "  f: paste out/front.fkp @0,0 ghosts force", "  save front", "]",
          "[ when built f"] + [q for x, y in PORTS for q in ("  when have logistic-robot >= 50", f"  carry logistic-robot 50 in @{x},{y} --name roboport")] + ["]",
-         "[ when built f      # and the nests that settle in reach of the stands are taken out"] + ["  e: paste out/front_east.fkp @0,0 ghosts force"] + rounds(NE1) + ["  at +4m", "  when built e"] + rounds(NE3, SW) + ["  save struck", "  at +2h"] + rounds(NE1, NE3, SW) + ["]"]
+         "[ when built f      # and the nests that settle in reach of the stands are taken out"] + ["  e: paste out/front_east.fkp @0,0 ghosts force"] + rounds(NE1) + ["  at +4m", "  when built e"] + rounds(NE3, SW) + ["  save struck"] + 3 * (["  at +3h      # and again, where new ones have settled: an order that finds none near does nothing"] + rounds(NE1, NE3, MID, SW)) + ["]"]
 if __name__ == "__main__":
     write("front", {"a": (NE1, 1), "b": (NE2, 1), "c": (SW, 1)}, [(92, 161, "medium-electric-pole", "cq"), (496, -127, "big-electric-pole", "aq"), (533, -112, "medium-electric-pole", "bq")])
     write("front_north", {"a": (LAKE, 1), "b": (NORTH, 1), "c": (WEST, 1)}, [(291, -152, "medium-electric-pole", "aq"), (339, -174, "medium-electric-pole", "bq"), (206, -130, "medium-electric-pole", "cq")])
