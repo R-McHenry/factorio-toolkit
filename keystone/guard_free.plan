@@ -1,0 +1,14 @@
+# Six stands of twelve turrets round the far copper, put down free with 20 magazines each on the save m3b: does the mine live?
+from m3b
+paste out/guns12.fkp @564,-158 force
+paste out/guns12.fkp @564,-140 force
+paste out/guns12.fkp @562,-122 force
+paste out/guns12.fkp @544,-108 force
+paste out/guns12.fkp @530,-172 force
+paste out/guns12.fkp @508,-160 force
+[ at +1s
+  game --file lua/fill.lua firearm-magazine 20 490,-190,590,-90
+  at +50m
+  save guard
+]
+end +52m
