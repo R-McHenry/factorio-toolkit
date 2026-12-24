@@ -4,11 +4,16 @@ The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what 
 the real base before it. **Bench**: alone, on free input. *Estimated*: arithmetic. The real run has not been started, and most stages after M4 are not drawn.
 
 ## The hand plan
-`sketch.py` holds the whole run as data and checks it (needs, flows, research, and since this session launches against silos); `python3.12 keystone/sketch.py` rewrites `SKETCH.md`. 22 stages, 28 hours, 710 launches, no holes.
+`sketch.py` holds the whole run as data and checks it (needs, flows, research, and since this session launches against silos); `python3.12 keystone/sketch.py` rewrites `SKETCH.md`. 25 stages, about 25 hours, 590 launches, no holes. It checks needs, flows, launches against silos and research against labs.
 Changed on 24 December, second session:
 - **Purple and yellow science moved behind foundries** (M4 to M10). Nothing before Vulcanus and Fulgora asks for them in the game's tree. M4 now makes only rocket parts. Both old iron holes closed by this.
 - **The raid (M2) comes before the far copper (M3)**: without it the base was taken apart in 15 minutes.
-- **Launches**: Ram as flown weighs about 530, not 170. The planets' stages were lengthened to what one silo can send.
+- **The labs were never fast enough.** Twelve plain labs do 12 units of 60 s a minute; the plan counted on 30, and the played base did about 6 in M3, five labs short of green packs while M1's iron reached nothing. New stages: **L1** (30 labs, M1's iron onto the
+  old bus, a third copper shelf) and **L2** (red, green and blue doubled, 60 labs). Built from finished modules; neither is sited or drawn.
+- **Robots before the far copper (R1).** M3 played again with 60 free robots added (`m3_swarm.plan`): **60 minutes with 100 robots, 122 with 40**; pieces placed a minute grew in step, 58 against 23. SwarmWorks makes 100 in about 30 minutes on the bench. Not sited.
+  Next limit: the mall keeps 20 drills and M3 wants 80 (8 of those 60 minutes).
+- **The launch yard holds** (`modules/tests/launch.fk`): four silos, one LowDensity, two Processors and eight fuel cells send 58 an hour on the bench without productivity research, on free plates, ore and fluids. They burn 140 crude a second, more than all M10 had been given; now 220 is, with speed modules in the pumpjacks (*estimated*).
+- **Launches**: Ram as flown weighs about 530, with piercing rounds 410, not 170. The planets' stages were lengthened to what one silo can send.
 
 | stages | standing |
 |---|---|
@@ -30,12 +35,13 @@ Changed on 24 December, second session:
 - Not drawn: making ammunition aboard, its power (S5) and its thruster fluids (S6).
 
 ## What to do next
-1. **Something standing guard at the far copper**, before M3's drills start. In a free test six stands of twelve turrets (`guard_free.plan`, on the save `m3b`) kept every belt and drill for 50 minutes: 378 biters killed, 16 turrets lost, three out of
-   rounds. The mine was idle for most of it (full belts), so it drew less than it will at work. Not drawn as a stage: it wants 72 turrets and 1,440 magazines from GunWorks, and a way to be filled again.
-2. Play M4 from ghosts on M3's save. The mall makes all of it but the silo (1,000 steel, 1,000 concrete, 200 processing units, 200 electric engines, 100 pipes): **concrete and the silo's own maker are not drawn**.
-   Its robots come late: M3 alone took two hours with 40, so think of RobotWorks before M3. It needs lubricant and acid, so a refinery first.
-3. M5 (uranium and reactors), M6, then the planets. Spine (`spine/`) has a plan and rehearsed works for all four, tied to its home only by freight: the cheapest start.
-4. Ram's fluids, power and ammunition works aboard, and a lighter way to carry its spares.
+In no order; the plan is open from both ends.
+- **L1 and R1** on the base as played: the cheapest hours in the plan. Join M1's belts (156..159,92) to the bus, labs, SwarmWorks.
+- **A standing guard for the far copper.** Free test: six stands of twelve turrets (`guard_free.plan`) kept every belt and drill for 50 minutes, but the mine was idle for most of it. Not a stage yet.
+- **M4 from ghosts** (`m4.plan`, never played). Concrete and the silo's own maker are not drawn.
+- **What feeds the launch yard**: 13 iron, 21 copper, 4.5 plastic and 89 light oil a second at one place. Foundries and refineries for it are arithmetic.
+- **A planet's works.** Spine has rehearsed all four; what each takes in launches and hours is still a guess here.
+- **Ram aboard**: fluids, power, ammunition works. Quantum with six plants made 414 in its first 12 minutes on the bench, so Ram's 3,750 or so take under two hours; what feeds it on Aquilo is not drawn.
 
 ## Known gaps
 - M2 makes no military packs, which the ship's research needs from M11 on. Stone for them is not drawn either.

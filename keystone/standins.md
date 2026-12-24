@@ -1,6 +1,6 @@
 # Stand-ins
 
-What a bench gives that no layer makes yet. Each has a size, and a layer that takes it over. **Open: 8** (S4, roboports, closed: F6 makes them)
+What a bench gives that no layer makes yet. Each has a size, and a layer that takes it over. **Open: 10** (S4, roboports, closed: F6 makes them)
 
 | | stands in for | size | taken over by |
 |---|---|---|---|
@@ -12,3 +12,5 @@ What a bench gives that no layer makes yet. Each has a size, and a layer that ta
 | S7 | the nests by the far copper, taken away by script in `m4.plan` | 4 clusters | M2, the raid |
 | S8 | power for M3 and M4 | 60 MW beside the grid in `m4.plan`; they drew up to 27 | M0, then M5 |
 | S9 | M4's research | rocket silo and what it rests on, about 1,900 units after F6 | the labs, from F6 on |
+| S10 | 60 robots in `m3_swarm.plan` | 100 in all | R1, SwarmWorks |
+| S11 | the launch yard's plates, ore, calcite, plastic, acid and light oil | rates in `modules/tests/launch.fk` | M10 |

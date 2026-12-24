@@ -53,4 +53,6 @@
 - Roboports more than 50 apart are two networks, and nothing says so: the far one stands, charged and idle, and all beyond it stays ghosts. And they go first: behind 2,700 other pieces they came last.
 - A mine whose belts nobody empties stops within minutes and looks like a fault, or hides one. M1's iron and M3's copper both did.
 - A wait in a play that can never come true costs hours. Look at the ghosts by kind as soon as the count stands still.
-
+- A plan that adds up its research and never asks how fast the labs are is wrong everywhere at once. Any total in the sketch needs a rate beside it: launches, research, then robots.
+- What a played base really does is worth a look even when the play was about something else: M3's record held the labs' real rate all along.
+- A bench with "research ALL" has productivity the plan never buys. `lua/plain.lua` takes it back.
