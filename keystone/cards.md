@@ -1,5 +1,7 @@
 # The layers
 
+> The whole run is in `SKETCH.md`. These cards hold what was measured of each stage.
+
 F counts up from the kit, B counts back from the win. One layer's needs are its neighbour's goal.
 **Measured** means a play showed it, *worked out* means arithmetic on the game's data, and open means nobody knows yet.
 

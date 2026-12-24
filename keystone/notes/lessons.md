@@ -34,3 +34,6 @@
 - A port of two items on one belt is only for items that go nowhere else. As soon as one of them branches off, the other leaks with it (plastic and sulfur, red circuits and
   sulfur, both caught by the compiler). A module takes them on ports of their own and pairs them inside.
 - Blue science ran at 29 a minute on the near fields alone, where I had worked out a third of that: a full mall draws nothing, so what it leaves is far more than its full appetite suggests.
+- An outline that reads well can still have eleven holes. Written as data with a check (`sketch.py`), it showed in a second that the kit's 20 MW runs out before the first far smelter,
+  that crude is short four times over, and that military science stood before there was iron for it. Redo it whenever a measurement changes.
+- A splitter's anchor cell moves with its direction (N: x-1 and x; E: y-1 and y; S: x and x+1; W: y and y+1). Two of Ram's stood one cell off, and every gun was empty.

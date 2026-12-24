@@ -1,0 +1,60 @@
+"""The whole run in one table, from the kit to the edge, and a check that nothing in it hangs in the air. python3.12 keystone/sketch.py   -> writes SKETCH.md
+Rates are items a second at full work. m = measured, e = estimate. A stage: name, hours it takes (e), what it gives and draws as rates, what it gives and needs as things
+(technologies, machines, places), launches it uses, packs' worth of research done in it. Change a line and run it again."""
+import os
+from collections import defaultdict
+S = []
+def stage(id, name, after, hours, gives="", draws="", has="", needs="", launches=0, research=0, mark="e", where="", module=""):
+    r = lambda t: {k: float(v) for k, v in (x.split("=") for x in t.split())}
+    S.append(dict(id=id, name=name, after=after.split(), hours=hours, gives=r(gives), draws=r(draws), has=has.split(), needs=needs.split(), launches=launches, research=research, mark=mark, where=where, module=module))
+stage("F1", "Opening from the kit", "", .27, "iron=1.5 copper=.5 power=20", "power=.5", "robots reach-home drills", mark="m", where="round 8,8", module="opening")
+stage("F2", "Near fields smelt in place", "F1", .31, "iron=3.1 copper=1.6 coal=1.5", "iron=1.5 copper=.5 coal=.4 power=1.6", "bus", "drills", mark="m", where="the near fields", module="Shelf, Tap, FromStock")
+stage("F3", "Mall", "F2", .5, "", "power=.5", "mall-basic", "bus", mark="m", where="bus, slot 1 west", module="FirstMall")
+stage("F4", "Second shelves; red and green; labs", "F3", .4, "iron=3.1 copper=1.9 red=.5 green=.5", "iron=3.75 copper=1.25 coal=.4 power=2.5", "labs steel-known", "mall-basic", research=300, mark="m", where="bus, slot 2 west", module="RedGreen, LabRow")
+stage("F5", "Steel, brick, stone", "F4", .45, "steel=.5 brick=.5 stone=.5", "power=.5", "poles mall-steel", "steel-known", research=400, mark="m", where="118,141 and the near quarry", module="SmeltRow")
+stage("F6", "Oil, red circuits, blue science", "F5", 1.2, "blue=.5 crude=90 coal=1", "iron=.8 copper=1.7 steel=.5 crude=60 power=6 coal=.7", "oil plastic redcircuits roboports acid", "poles mall-steel", research=1500, mark="m", where="wells at 11,-10; x 46..151, y 62..89", module="OilWorks, RedCircuits, BluePacks, PortWorks")
+stage("M0", "The reactor's other half", "F6", .2, "power=20", "", "", "poles", where="beside the kit's plant: 2 of its exchangers and 4 of its turbines are left in the store")
+stage("M1", "Far iron; ports; a real smelter; robots", "F6 M0", 1, "iron=36 steel=1", "iron=5 power=12 coal=.7", "reach-east robots-many", "roboports", research=500, where="275,-67; smelters at the bus head")
+stage("M2", "Defence and military science", "M1", .7, "military=.5", "iron=3 copper=.2 steel=.5 stone=.4 power=1", "mines walls armed-spider land-cleared", "steel-known plastic", research=700, where="bus, slot 3 west; nests at 87,-300 and 484,-41 first")
+stage("M5", "Lasting power: uranium and the first four reactors", "M1", 1.2, "power=480", "power=5", "nuclear", "acid reach-east", research=900, where="uranium 418,96; the lake east of it")
+stage("M3", "Far copper, coal, oil and stone", "M2 M5", 1.3, "copper=30 coal=15 crude=98 stone=8", "power=20", "lubricant all-oil", "reach-east land-cleared", where="521,-164; 375,-165; 168,234; 377,315")
+stage("M4", "Electric smelting, purple, yellow, modules", "M3", 1.5, "purple=.5 yellow=.5 steel=5", "iron=22 copper=17 stone=3 coal=2 crude=70 power=40", "modules electric-furnaces processing-units", "acid lubricant", research=3500, where="ribs, y 176 to 300")
+stage("M6", "First silos, white science, two freighters", "M4", 1.2, "white=1 launch=.0055", "iron=5 copper=9 crude=40 power=20", "silo freighters space", "processing-units robots-many", launches=25, research=3000, where="east of the bus, y 250")
+stage("M7", "Vulcanus", "M6", 2.5, "metal=1 tungsten=.3", "", "foundries tungsten", "freighters armed-spider space", launches=30, research=1000, where="its own")
+stage("M8", "Fulgora", "M6", 2.5, "electro=1 holmium=.6", "", "em-plants superconductor holmium-known", "freighters space", launches=30, research=1000, where="its own")
+stage("M9", "Gleba", "M6", 3, "agri=1 carbonfibre=.4", "", "biolab-eggs bioflux carbon-known", "freighters space armed-spider", launches=30, research=1500, where="its own")
+stage("M8b", "The second far oil and the next iron field", "M6", 1, "crude=153 iron=30", "power=10", "", "land-cleared robots-many", where="-202,-618 (4.6M); 460,-224")
+stage("M10", "Home rebuilt: foundries and plants, 60 of each pack", "M7 M8 M8b", 2, "iron=50 copper=45 lds=.85 pu=.6 launch=.0125 red=.5 green=.5 blue=.5 purple=.5 yellow=.5 military=0", "iron=30 copper=35 crude=110 power=150", "four-silos beacons", "foundries em-plants modules", launches=10, where="beside the silos; the bus's south", module="LowDensity, Processors")
+stage("M11", "Biolabs", "M9 M10", .7, "", "power=20", "biolabs", "biolab-eggs modules", research=4500, where="where the labs were")
+stage("M12", "A ship for Aquilo, and Aquilo", "M11", 3.5, "cryo=1 lithium=.8 quantum=.25", "", "quantum fusion", "foundries em-plants carbon-known holmium-known four-silos", launches=70, research=10000, where="its own")
+stage("M13", "The ship's research", "M12", 1.5, "", "", "railgun edge-known", "biolabs quantum", research=12500, where="the biolabs")
+stage("B2", "The shipyard: Ram built and loaded", "M13", 4, "", "lds=.6 pu=.6", "ram", "railgun fusion four-silos", launches=170, where="over Nauvis", module="Ram (gun deck and feeds)")
+stage("B1", "The voyage", "B2", 2, "", "", "THE-EDGE", "ram edge-known", mark="e", where="Fulgora, Aquilo, the edge")
+PACKS = "red green blue purple yellow military white metal electro agri cryo".split()
+def check():
+    at, have, flow, holes, end = {}, {}, defaultdict(float), [], {}
+    for s in S:
+        for a in s["after"]:
+            if a not in end: holes.append(f"{s['id']} comes after {a}, which is not before it")
+        s["start"] = max([end[a] for a in s["after"]] or [0]); end[s["id"]] = s["start"] + s["hours"]
+    for s in sorted(S, key=lambda s: end[s["id"]]):
+        for n in s["needs"]:
+            if n not in have: holes.append(f"{s['id']} ({s['name']}) needs `{n}`, and nothing before it gives that")
+            elif end[have[n]] > s["start"] + 1e-6 and have[n] not in s["after"]: holes.append(f"{s['id']} needs `{n}` from {have[n]}, which ends later than {s['id']} starts")
+        for k, v in s["gives"].items(): flow[k] += v
+        for k, v in s["draws"].items():
+            flow[k] -= v
+            if flow[k] < -1e-6: holes.append(f"{s['id']} ({s['name']}): {k} is short by {-flow[k]:.2g} a second from hour {end[s['id']]:.1f}")
+        for n in s["has"]: have.setdefault(n, s["id"])
+    done, launch = sum(s["research"] for s in S), sum(s["launches"] for s in S)
+    if done < 39560: holes.append(f"research: the stages do {done:,} units, the bill is 39,560: {39560 - done:,} have no stage")
+    return holes, end, flow, launch, done
+if __name__ == "__main__":
+    holes, end, flow, launch, done = check(); f = lambda d: ", ".join(f"{k} {v:g}" for k, v in d.items()) or "-"
+    out = ["# The whole run, in one sketch", "", "Written by `sketch.py`, which holds the data and checks it. Rates are items a second. **Bold ids have been played or measured**; the rest are estimates, good to a factor of two.", "",
+           "| | stage | hours | gives | draws | opens | launches | research | where | modules drawn |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for s in S:
+        i = f"**{s['id']}**" if s["mark"] == "m" else s["id"]
+        out.append(f"| {i} | {s['name']} | {s['start']:.1f} to {end[s['id']]:.1f} | {f(s['gives'])} | {f(s['draws'])} | {' '.join(s['has'])} | {s['launches'] or ''} | {s['research'] or ''} | {s['where']} | {s['module']} |")
+    out += ["", f"**It ends at hour {max(end.values()):.0f}** with {launch} launches and {done:,} units of research.", "", f"## Holes the check finds: {len(holes)}", ""] + ([f"- {h}" for h in holes] or ["None: every stage's needs are given by one before it, and no flow runs short."])
+    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "SKETCH.md"), "w").write("\n".join(out) + "\n"); print("\n".join(out[-(len(holes) + 5):]))

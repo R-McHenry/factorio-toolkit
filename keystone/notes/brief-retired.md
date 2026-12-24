@@ -1,3 +1,5 @@
+<!-- Retired on 24 December 2026. The goal is in ../GOAL.md, facts and fair play in ../REFERENCE.md. Kept for what it records about how the work changed. -->
+
 # Keystone: plan the whole game from both ends, then play it once
 
 ## The goal
