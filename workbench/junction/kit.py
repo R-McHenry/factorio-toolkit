@@ -8,6 +8,10 @@ on the same joints: nothing is laid between them.
 A module says one thing about itself: `wait`, whether a train may come to rest inside it. The signal at a
 kiss follows from the module being ENTERED: a rail signal into a module that may be waited in, a chain signal
 into one that may not. No signal is ever written by hand.
+
+Raised track: a joint on it has a fourth number, (x, y, heading, 1). The step `U` is a ramp, up from the ground or down to
+it. Raised rails have the shapes of those on the ground, with `elevated-` before the name (measured: extract.lua holds
+for both). `supports` are the joints that stand on a pillar.
 """
 import os, collections
 from dataclasses import dataclass, field
@@ -22,14 +26,16 @@ for L in open(os.path.join(HERE, 'geom.txt')):
         o = list(map(float, w[4].split(','))); SIGNAL[int(w[1])] = (o[0], o[1], int(o[2]))
         o = list(map(float, w[6].split(','))); OPPOSITE[int(w[1])] = (o[0], o[1], int(o[2]))
 LEN = {'straight-rail': 2.0, 'curved-rail-a': 5.13, 'curved-rail-b': 4.5, 'half-diagonal-rail': 4.47}
+UP = 'elevated-'; LEN |= {UP + n: L for n, L in LEN.items()} | {'rail-ramp': 16.0}
+back = lambda j: (j[0], j[1], (j[2] + 8) % 16, *j[3:])               # a joint driven the other way
 SPACING = 4                              # between the two tracks of a double port
-SYMMETRIC = ('straight-rail', 'half-diagonal-rail')
+SYMMETRIC = ('straight-rail', 'half-diagonal-rail', UP + 'straight-rail', UP + 'half-diagonal-rail')
 
 def signal_at(j, signals):
     """Where the signal for joint `j` stands: right of the track. On two-way track the pair must stand exactly
     opposite each other, or the game reads each as one-way: the second takes the place facing the first."""
-    x, y, h = j; b = (h + 8) % 16
-    o = OPPOSITE[b] if h >= 8 and (x, y, b) in signals else SIGNAL[h]
+    x, y, h = j[:3]; b = (h + 8) % 16
+    o = OPPOSITE[b] if h >= 8 and back(j) in signals else SIGNAL[h]
     return x + o[0], y + o[1], o[2]
 
 class KitError(Exception): pass
@@ -46,21 +52,35 @@ class Piece:
     @property
     def key(self): return self.name, self.x, self.y, self.d
     @property
-    def length(self): return LEN[self.name] * (1.414 if self.name == 'straight-rail' and self.a[2] % 4 else 1)
+    def length(self): return LEN[self.name] * (1.414 if self.name.endswith('straight-rail') and self.a[2] % 4 else 1)
     def moved(self, k, dx, dy):
         x, y = turn(k, self.x, self.y); d = (self.d + 4 * k) % 16
-        e = [(*(lambda q: (q[0] + dx, q[1] + dy))(turn(k, j[0], j[1])), (j[2] + 4 * k) % 16) for j in (self.a, self.b)]
+        e = [(*(lambda q: (q[0] + dx, q[1] + dy))(turn(k, j[0], j[1])), (j[2] + 4 * k) % 16, *j[3:]) for j in (self.a, self.b)]
         return Piece(self.name, x + dx, y + dy, d % 8 if self.name in SYMMETRIC else d, *e)
+
+def piece(joint, s):
+    """The rail that step `s` lays from a joint, or a KeyError: ramps only stand in the four main directions."""
+    x, y, h = joint[:3]; up = joint[3:]
+    if s == 'U':
+        if h % 4: raise KeyError((h, s))
+        gx, gy = turn(h // 4, 0, -16); return Piece('rail-ramp', x + gx / 2, y + gy / 2, (h + 8 * len(up)) % 16, back(joint), (x + gx, y + gy, h, *(() if up else (1,))))
+    n, px, py, d, gx, gy, gh = STEP[h, s]; return Piece((UP if up else '') + n, x + px, y + py, d, back(joint), (x + gx, y + gy, gh, *up))
 
 @dataclass(frozen=True)
 class Port:
-    kind: str                            # 'single' or 'double'
+    kind: str                            # 'single', 'double' or 'quad' (two tracks each way)
     h: int                               # the heading out of the module
     out: tuple                           # (x, y) of the track trains leave by
     inn: tuple                           # (x, y) of the track they come in by (the same for single)
+    outs2: tuple = ()                    # further tracks out and in, from the middle outwards (`quad`: one more each)
+    inns2: tuple = ()
+    @property
+    def outs(self): return (self.out,) + self.outs2
+    @property
+    def inns(self): return (self.inn,) + self.inns2
     def moved(self, k, dx, dy):
         f = lambda p: (turn(k, *p)[0] + dx, turn(k, *p)[1] + dy)
-        return Port(self.kind, (self.h + 4 * k) % 16, f(self.out), f(self.inn))
+        return Port(self.kind, (self.h + 4 * k) % 16, f(self.out), f(self.inn), tuple(map(f, self.outs2)), tuple(map(f, self.inns2)))
 
 @dataclass
 class Stop:
@@ -72,21 +92,19 @@ class Module:
     kind: str; wait: bool
     pieces: dict = field(default_factory=dict); ports: dict = field(default_factory=dict); stops: list = field(default_factory=list)
     inner: dict = field(default_factory=dict)      # chain signals inside: joint as driven -> (x, y, direction) of the signal
+    supports: list = field(default_factory=list)   # raised joints that stand on a pillar
     def run(self, joint, steps):
-        """Lay pieces from a joint (x, y, heading): S straight, L / R an eighth of a quarter-turn each way."""
-        x, y, h = joint
-        for s in steps:
-            n, px, py, d, gx, gy, gh = STEP[h, s]
-            p = Piece(n, x + px, y + py, d, (x, y, (h + 8) % 16), (x + gx, y + gy, gh))
-            self.pieces.setdefault(p.key, p); x, y, h = x + gx, y + gy, gh
-        return x, y, h
+        """Lay pieces from a joint (x, y, heading): S straight, L / R an eighth of a quarter-turn each way, U a ramp."""
+        for s in steps: p = piece(joint, s); self.pieces.setdefault(p.key, p); joint = p.b
+        return joint
     def moved(self, k, dx, dy):
         m = Module(self.kind, self.wait)
         for p in self.pieces.values(): q = p.moved(k, dx, dy); m.pieces[q.key] = q
         m.ports = {n: p.moved(k, dx, dy) for n, p in self.ports.items()}
         f = lambda p: (turn(k, *p)[0] + dx, turn(k, *p)[1] + dy)
         m.stops = [Stop((*f(s.at[:2]), (s.at[2] + 4 * k) % 16), f(s.pos), (s.d + 4 * k) % 16, s.name, s.limit) for s in self.stops]
-        m.inner = {(*f(j[:2]), (j[2] + 4 * k) % 16): (*f(s[:2]), (s[2] + 4 * k) % 16) for j, s in self.inner.items()}
+        m.inner = {(*f(j[:2]), (j[2] + 4 * k) % 16, *j[3:]): (*f(s[:2]), (s[2] + 4 * k) % 16) for j, s in self.inner.items()}
+        m.supports = [(*f(j[:2]), (j[2] + 4 * k) % 16, 1) for j in self.supports]
         return m
     def single(self, name, x, y, h): self.ports[name] = Port('single', h, (x, y), (x, y))
 
@@ -132,8 +150,32 @@ def stub(name, n=14, limit=1):
     m = Module('stub', True); m.run((0, 1, 4), 'S' * n); m.single('P', 0, 1, 12)
     m.stops = [Stop((2 * n, 1, 4), (2 * n - 1, 3), 4, name, limit)]; return m
 
+# ---- two tracks each way: `quad` ports, the tracks 4 apart, counted from the middle outwards ---------------
+def quad(h, x, lanes_out, lanes_in): return Port('quad', h, (x, lanes_out[0]), (x, lanes_in[0]), ((x, lanes_out[1]),), ((x, lanes_in[1]),))
+def straight4(n=14, wait=True):
+    m = Module('straight4', wait)
+    for y in (5, 9): m.run((0, y, 4), 'S' * n)
+    for y in (1, -3): m.run((2 * n, y, 12), 'S' * n)
+    m.ports = {'W': quad(12, 0, (1, -3), (5, 9)), 'E': quad(4, 2 * n, (5, 9), (1, -3))}; return m
+def bend4(wait=False):
+    """A quarter turn; the tracks stay side by side."""
+    m = Module('bend4', wait); e = [m.run((0, y, 4), 'S' * i + 'RRRR' + 'S' * i) for y, i in ((9, 0), (5, 2), (1, 4), (-3, 6))]
+    m.ports = {'W': quad(12, 0, (1, -3), (5, 9)), 'S': Port('quad', 8, e[1][:2], e[2][:2], (e[0][:2],), (e[3][:2],))}; return m
+def split4(n=7):
+    """One track each way (W) into two each way (E)."""
+    m = Module('split4', False); pad = 'S' * (n - 7); m.run((0, 5, 4), 'S' * n); m.run((0, 5, 4), 'RSL' + pad); m.run((2 * n, 1, 12), 'S' * n); m.run((2 * n, -3, 12), pad + 'LSR')
+    m.ports = {'W': Port('double', 12, (0, 1), (0, 5)), 'E': quad(4, 2 * n, (5, 9), (1, -3))}; return m
+def lanes4(gap=1, lead=0):
+    """Two tracks each way in which a train on its way from W to E may change to the other track: from the outer to the
+    inner first, then from the inner to the outer. Same port on both ends, so it goes in anywhere on the road."""
+    n = 14 + gap + 2 * lead; m = Module('lanes4', False)
+    for y in (5, 9): m.run((0, y, 4), 'S' * n)
+    for y in (1, -3): m.run((2 * n, y, 12), 'S' * n)
+    m.run((2 * lead, 9, 4), 'LSR'); m.run((2 * (lead + 7 + gap), 5, 4), 'RSL')
+    m.ports = {'W': quad(12, 0, (1, -3), (5, 9)), 'E': quad(4, 2 * n, (5, 9), (1, -3))}; return m
+
 # ---- mating ----------------------------------------------------------------------------------------------
-def faces(a, b): return (a.h + 8) % 16 == b.h and a.out == b.inn and a.inn == b.out
+def faces(a, b): return (a.h + 8) % 16 == b.h and a.outs == b.inns and a.inns == b.outs
 class Net:
     """Modules placed by their ports. The first stands at the origin; `mate` puts the next against a port."""
     def __init__(self, train=21): self.mods, self.train, self.kisses, self.open = {}, train, [], []
@@ -155,10 +197,10 @@ class Net:
         P = [(f'{m}.{p}', q) for m, M in self.mods.items() for p, q in M.ports.items()]
         by = collections.defaultdict(list)
         for r, q in P:
-            for j in {q.out, q.inn}: by[j].append((r, q))
+            for j in {*q.outs, *q.inns}: by[j].append((r, q))
         joined = set(); self.kisses = []
         for r, q in P:
-            for r2, q2 in by[q.out]:
+            for r2, q2 in dict.fromkeys(x for j in (*q.outs, *q.inns) for x in by[j]):
                 if r2 <= r: continue
                 if not faces(q, q2): raise KitError(f'{r} and {r2} touch but do not match: {q} against {q2}')
                 self.kisses.append((r, r2)); joined |= {r, r2}
@@ -174,16 +216,17 @@ class Net:
         signals = {}                                     # (x, y, heading crossed) -> 'rail' or 'chain'
         for r, r2 in self.kisses:
             a, b = self.port(r), self.port(r2); A, B = self.mods[r.rsplit('.', 1)[0]], self.mods[r2.rsplit('.', 1)[0]]
-            signals[(*a.out, a.h)] = 'rail' if B.wait else 'chain'      # leaving A: entering B
-            signals[(*b.out, b.h)] = 'rail' if A.wait else 'chain'
+            for j in a.outs: signals[(*j, a.h)] = 'rail' if B.wait else 'chain'      # leaving A: entering B
+            for j in b.outs: signals[(*j, b.h)] = 'rail' if A.wait else 'chain'
         place = {}
         for M in self.mods.values():
             for j, at in M.inner.items(): signals[j] = 'chain'; place[j] = at
         stops = [(f'{m}', s) for m, M in self.mods.items() for s in M.stops]
-        return Track(pieces, owner, signals, stops, self, place)
+        return Track(pieces, owner, signals, stops, self, place, [j for M in self.mods.values() for j in M.supports])
 
 @dataclass
 class Track:
     pieces: dict; owner: dict; signals: dict; stops: list; net: Net
     place: dict = field(default_factory=dict)            # where the signals inside modules stand
+    supports: list = field(default_factory=list)
     def stand(self, j): return self.place.get(j) or signal_at(j, self.signals)

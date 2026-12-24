@@ -7,27 +7,27 @@
 #include <vector>
 #include <algorithm>
 #include <array>
-using namespace std; typedef uint64_t u64; typedef array<u64, 3> Mask;
+using namespace std; typedef uint64_t u64; typedef array<u64, 4> Mask;
 struct Tr { int next, goal; Mask need; }; struct St { int moving, goal; Mask held; vector<Tr> tr; bool rest; };
-vector<St> S; vector<int> lim; int T, bits; vector<u64> order, tab; vector<uint32_t> val; u64 M;
+vector<St> S; vector<int> lim; int T, bits; vector<u64> order; vector<uint32_t> tab; u64 M;       // tab: 1 + the place in order
 static inline u64 mix(u64 x) { x ^= x >> 33; x *= 0xff51afd7ed558ccdULL; x ^= x >> 33; x *= 0xc4ceb9fe1a85ec53ULL; return x ^ (x >> 33); }
-static long find(u64 k) { u64 i = mix(k + 1) & M; while (tab[i]) { if (tab[i] == k + 1) return val[i]; i = (i + 1) & M; } return -1; }
-static bool add(u64 k) { u64 i = mix(k + 1) & M; while (tab[i]) { if (tab[i] == k + 1) return false; i = (i + 1) & M; } tab[i] = k + 1; val[i] = order.size(); order.push_back(k); return true; }
+static long find(u64 k) { u64 i = mix(k + 1) & M; while (tab[i]) { if (order[tab[i] - 1] == k) return tab[i] - 1; i = (i + 1) & M; } return -1; }
+static bool add(u64 k) { u64 i = mix(k + 1) & M; while (tab[i]) { if (order[tab[i] - 1] == k) return false; i = (i + 1) & M; } order.push_back(k); tab[i] = order.size(); return true; }
 static u64 pack(vector<int> v) { sort(v.begin(), v.end()); u64 k = 0; for (int x : v) k = k << bits | x; return k; }
 static void open(u64 k, vector<int>& v) { for (int i = T - 1; i >= 0; i--) { v[i] = k & ((1ULL << bits) - 1); k >>= bits; } }
 template <class F> static void events(const vector<int>& v, F f) {
   vector<int> owe(lim.size(), 0); for (int x : v) owe[S[x].goal]++;
-  for (int i = 0; i < T; i++) { Mask o = {0, 0, 0}; for (int j = 0; j < T; j++) if (j != i) for (int w = 0; w < 3; w++) o[w] |= S[v[j]].held[w];
+  for (int i = 0; i < T; i++) { Mask o = {0, 0, 0, 0}; for (int j = 0; j < T; j++) if (j != i) for (int w = 0; w < 4; w++) o[w] |= S[v[j]].held[w];
     for (const Tr& t : S[v[i]].tr) { if (t.goal >= 0 && owe[t.goal] >= lim[t.goal]) continue;
-      if ((t.need[0] & o[0]) | (t.need[1] & o[1]) | (t.need[2] & o[2])) continue;
+      if ((t.need[0] & o[0]) | (t.need[1] & o[1]) | (t.need[2] & o[2]) | (t.need[3] & o[3])) continue;
       vector<int> n = v; n[i] = t.next; f(i, pack(n), t); } } }
 int main() {
   int n, W; long cap; if (scanf("%d %d %d", &T, &W, &n) != 3) return 1; vector<int> st(T); for (int& x : st) scanf("%d", &x); S.resize(n);
-  for (St& s : S) { int k; s.held = {0, 0, 0}; scanf("%d %d", &s.moving, &s.goal); for (int w = 0; w < W; w++) scanf("%lu", &s.held[w]); scanf("%d", &k); s.tr.resize(k); s.rest = true;
-    for (Tr& t : s.tr) { t.need = {0, 0, 0}; scanf("%d %d", &t.next, &t.goal); for (int w = 0; w < W; w++) scanf("%lu", &t.need[w]); if (t.goal == -1 && !(t.need[0] | t.need[1] | t.need[2])) s.rest = false; } }
+  for (St& s : S) { int k; s.held = {0, 0, 0, 0}; scanf("%d %d", &s.moving, &s.goal); for (int w = 0; w < W; w++) scanf("%lu", &s.held[w]); scanf("%d", &k); s.tr.resize(k); s.rest = true;
+    for (Tr& t : s.tr) { t.need = {0, 0, 0, 0}; scanf("%d %d", &t.next, &t.goal); for (int w = 0; w < W; w++) scanf("%lu", &t.need[w]); if (t.goal == -1 && !(t.need[0] | t.need[1] | t.need[2] | t.need[3])) s.rest = false; } }
   int q; scanf("%d", &q); lim.resize(q); for (int& x : lim) scanf("%d", &x); scanf("%ld", &cap);
   bits = 1; while ((1 << bits) < n) bits++; if (bits * T > 63) { puts("TOOBIG"); return 0; }
-  u64 z = 1024; while (z < (u64)cap * 2) z <<= 1; M = z - 1; tab.assign(z, 0); val.assign(z, 0); vector<int> v(T);
+  u64 z = 1024; while (z < (u64)cap * 5 / 4) z <<= 1; M = z - 1; tab.assign(z, 0); order.reserve(cap + 100000); vector<int> v(T);
   add(pack(st)); bool full = true; u64 most = 0; vector<char> seen(n, 0);
   for (size_t i = 0; i < order.size() && full; i++) { open(order[i], v); u64 mv = 0; for (int x : v) { seen[x] = 1; mv += S[x].moving && !S[x].rest; } most = max(most, mv);
     events(v, [&](int, u64 k, const Tr&) { add(k); }); if ((long)order.size() > cap) full = false; }

@@ -8,7 +8,7 @@ is given its next stop, which must be under its limit) and `move`.
 import collections, heapq, random
 import signals
 RAIL, CHAIN = 'rail', 'chain'
-back = lambda j: (j[0], j[1], (j[2] + 8) % 16)
+from kit import back
 class Graph:
     def __init__(self, T):
         self.T = T; up = {k: k for k in T.pieces}

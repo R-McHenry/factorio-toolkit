@@ -28,13 +28,21 @@ def panel(m, title, lines, box, s=7.2):
     hue = {b: HUES[i % len(HUES)] for i, b in enumerate(sorted(size, key=lambda b: (-size[b], b)))} if len(size) > 1 else {b: '#5b6470' for b in size}
     f = lambda x, y: f'{(x - 1 + box / 2) * s:.1f},{(y - 1 + box / 2) * s:.1f}'
     o = [f'<div class="p"><h2>{title}</h2><p>{lines}</p><svg xmlns="http://www.w3.org/2000/svg" width="{w:.0f}" height="{w:.0f}">']
-    for k in sorted(P, key=lambda k: size[B[k]], reverse=True): o.append(f'<polyline points="{" ".join(f(*p) for p in P[k])}" fill="none" stroke="{hue[B[k]]}" stroke-width="5" stroke-linecap="butt"/>')
+    low = [k for k in P if not k[0].startswith('elevated-') and k[0] != 'rail-ramp']; ramps = [k for k in P if k[0] == 'rail-ramp']; high = [k for k in P if k[0].startswith('elevated-')]
+    for x, y, h, _ in m.supports: c = f(x, y).split(','); o.append(f'<rect x="{float(c[0])-1.4*s:.1f}" y="{float(c[1])-1.4*s:.1f}" width="{2.8*s:.1f}" height="{2.8*s:.1f}" transform="rotate({h*22.5:g} {c[0]} {c[1]})" fill="#d5dae0" stroke="#9aa3ad"/>')
+    for ks, casing in ((low, 0), (ramps, 0), (high, 10)):             # ground, ramps as wedges, then raised track with a dark edge
+        if casing: o += [f'<polyline points="{" ".join(f(*q) for q in P[k])}" fill="none" stroke="#1b1f24" stroke-width="{casing}"/>' for k in ks]
+        for k in sorted(ks, key=lambda k: size[B[k]], reverse=True):
+            if k[0] == 'rail-ramp':
+                p = m.pieces[k]; lo, hi = (p.b, p.a) if len(p.a) == 4 else (p.a, p.b); d = ((hi[1] - lo[1]) / 16, (hi[0] - lo[0]) / 16); q = lambda e, r: f(e[0] + r * abs(d[0]), e[1] + r * abs(d[1]))
+                o.append(f'<polygon points="{q(lo, .5)} {q(hi, 1.5)} {q(hi, -1.5)} {q(lo, -.5)}" fill="{hue[B[k]]}" stroke="#1b1f24" stroke-width="1.2"/>')
+            else: o.append(f'<polyline points="{" ".join(f(*p) for p in P[k])}" fill="none" stroke="{hue[B[k]]}" stroke-width="5" stroke-linecap="butt"/>')
     ends = {js[0]: 'chain' for js in Y.routes.values()} | {js[-1]: 'rail' for js in Y.routes.values()}
     at = [(signal_at(j, {}), k, 0) for j, k in ends.items()] + [(p, 'chain', 1) for p in m.inner.values()]
     for (x, y, _), k, inn in at:
         c = f(x, y).split(','); o.append(f'<circle cx="{c[0]}" cy="{c[1]}" r="{4.6 if inn else 3.6}" fill="{"#17924f" if k == "rail" else "#1b1f24" if inn else "#7fa8ea"}" stroke="#fff" stroke-width="1.2"/>')
     return ''.join(o) + '</svg></div>'
-def page(rows, out):
+def page(rows, out, title='Junctions cut into blocks: each colour is one block', more=''):
     css = 'body{margin:0;padding:22px;background:#fff;color:#1b1f24;font:15px/1.4 sans-serif;width:max-content}.r{display:flex;gap:34px;align-items:flex-start;margin-bottom:26px}h1{font-size:23px;margin:0 0 4px}h2{font-size:18px;margin:0}p{margin:2px 0 8px;white-space:pre-line}b.d{display:inline-block;width:11px;height:11px;border-radius:9px;margin:0 5px 0 14px}'
     key = '<b class="d" style="background:#1b1f24;margin-left:0"></b>chain signal inside<b class="d" style="background:#7fa8ea"></b>chain signal at the way in<b class="d" style="background:#17924f"></b>rail signal at the way out'
-    open(out, 'w').write(f'<meta charset="utf-8"><style>{css}</style><h1>Junctions cut into blocks: each colour is one block</h1><p>{key}   (a grey junction is one block)</p>' + ''.join('<div class="r">' + ''.join(r) + '</div>' for r in rows))
+    open(out, 'w').write(f'<meta charset="utf-8"><style>{css}</style><h1>{title}</h1><p>{key}{more or "   (a grey junction is one block)"}</p>' + ''.join('<div class="r">' + ''.join(r) + '</div>' for r in rows))

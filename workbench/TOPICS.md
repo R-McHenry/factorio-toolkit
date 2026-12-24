@@ -11,13 +11,18 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
 - **Two sushi intersections, one port:** with splitters (a small ring of its own), and without (four belts, one giant loop). Without
   splitters, a closed block of roads makes a second loop that never mixes; one splitter intersection on the block joins them.
 
-## Under way: bigger train intersections
+## Built: bigger train intersections (`junction/`, picture `junctions2.png`)
 
-- Two tracks each way: a four-way in a few sizes, with a lane change on the approach and straights and bends that fit it.
-- First, a fairer test: earlier runs used 18 trains, so the roads may have set the pace instead of the junction.
-- Lock-up search on the four-ways, which has not been done yet.
-- **A raised-rail four-way with no crossings**, only splits and merges, with the same port as the flat ones. Two routes would then clash only
-  when they share a way in or a way out: 42 of 66 pairs could run at once, against 26 on flat track. Needs production science.
+- **Two tracks each way pays off.** The flat 42-tile four-way passes about 65 trains a minute (sd 4), against about 40 for the best one-track design.
+  Its lane change should stand at least 28 tiles before the junction; with none it drops to 46. The two-track T passes 56.
+- **One track each way tops out at about 42 to 48** with mixed routes: the first train in line waits for a busy way out and holds the rest up.
+- **Raised four-way:** works, with no crossings at all (42 of 66 pairs of routes at once), in 106 or 90 tiles. With mixed traffic it is no faster than the
+  flat 54; it gains 22 to 29 % only when nearly all trains go straight on or all turn left.
+- **Lock-ups:** the signals added none wherever the search finished, and 45 minutes at full load in the game had none. The two-track 42 with four trains
+  taking any way was stopped unfinished; two of the bigger ones were not searched that far; more than four trains was not tried.
+- Earlier numbers corrected: the T passes 40.5, the 38 passes 35.8, the 54 passes 40.1.
+- New parts with the matching port: a straight, a bend, one track to two, and a lane change.
+- **Left:** a raised one with two tracks each way (about 90 a minute, a guess), other trains than the one 21-tile type.
 
 ## Built: rails in the toolkit (branch `claude/rails`, notes in `RAILS.md`)
 
