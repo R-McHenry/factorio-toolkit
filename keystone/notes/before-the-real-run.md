@@ -1,0 +1,3 @@
+- (100,-130) lies half out of reach: 100,-126 before the real run
+- front: drop rounds(LAKE, NORTH, WEST, FW): nothing lives there, cost 100 turrets and 100 builders at h14.5
+- base.py LEAST: goods from another planet with count<=5 get least load 1 (h21.5: sixth foundry never sent: list 5 (least 2) + trip's 1; refined concrete out on Vulcanus). Changes cargo_*.lua: whole replay only
