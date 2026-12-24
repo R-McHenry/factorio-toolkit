@@ -1,0 +1,3 @@
+# written by make_ring.py
+box (-100, -100) (600, 260)
+ports = Literal<file="ents/ring_ports.ent"> @(0, 0)

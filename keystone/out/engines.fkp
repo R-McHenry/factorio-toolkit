@@ -1,0 +1,2 @@
+fkp 3 engines
+e h inserter 143,-32 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":210,"first_signal":{"name":"electric-engine-unit","type":"item"}}'

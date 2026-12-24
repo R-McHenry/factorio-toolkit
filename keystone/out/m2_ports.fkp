@@ -1,18 +1,23 @@
 fkp 3 m2
 area box -60,-100,600,260
 inst ports literal origin 0,0 rot 0
-inst w module origin 140,172 rot 0 box 0,0,14,12
+inst tap literal origin 0,0 rot 0
+inst w module origin 140,172 rot 0 box 0,0,16,16
 inst w/c module origin 150,178 rot 0 box 0,0,0,0
 inst w/c/m literal origin 150,178 rot 0
 inst w/g module origin 145,175 rot 0 box -1,-1,1,1
 inst w/g/m literal origin 145,175 rot 0
 inst w/o literal origin 140,172 rot 0
 inst w/r module origin 150,182 rot 0 box -1,-1,1,1
+inst w/r2 module origin 153,185 rot 0 box -1,-1,1,1
+inst w/r2/m literal origin 153,185 rot 0
 inst w/r/m literal origin 150,182 rot 0
 inst w/t module origin 150,175 rot 0 box -1,-1,1,1
 inst w/t/m literal origin 150,175 rot 0
 net a
+net b
 net w/c_
+net w/cb
 net w/i
 net w/j
 net w/k

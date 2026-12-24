@@ -1,0 +1,3 @@
+fkp 3 m2_copper
+e h inserter 60,94 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"copper-plate","type":"item"}}'
+e c passive-provider-chest 60,93

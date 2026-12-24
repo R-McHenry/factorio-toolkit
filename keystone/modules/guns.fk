@@ -1,24 +1,29 @@
 # GunWorks: gun turrets and magazines for the spider's raids, into the robots' stock up to a limit each.
-#   iron in, west side, rows 3 and 10: 40 plates a turret with its gears, 4 a magazine; copper from a chest that is filled once by robots (10 a turret)
+#   iron in, west side, rows 3 and 10: 40 plates a turret with its gears, 4 a magazine; copper by belt from the south, column 5, and from a chest that robots fill (10 a turret)
 import Assembler from "machines.fk"
 module Copper box (0, 0) (0, 0) {
   m = Literal<file="ents/single.ent", entity=passive-provider-chest> @(0, 0)
   port take: out copper-plate @cells (0, 0)
 }
-module GunWorks<turrets = 60, rounds = 850, m = assembling-machine-2> box (0, 0) (14, 12) {
+module GunWorks<turrets = 60, rounds = 850, m = assembling-machine-2> box (0, 0) (16, 16) {
   g = Assembler<entity=$m, recipe=iron-gear-wheel> @(5, 3)
   t = Assembler<entity=$m, recipe=gun-turret> @(10, 3)
   r = Assembler<entity=$m, recipe=firearm-magazine> @(10, 10)
+  r2 = Assembler<entity=$m, recipe=firearm-magazine> @(13, 13)      # the second maker: a ring of guns takes four thousand magazines
   c = Copper @(10, 6)
   o = Literal<file="ents/gunout.ent"> @(0, 0)
   set o/t: connect_to_logistic_network = true
   set o/t: logistic_condition = {first_signal: {type: item, name: gun-turret}, comparator: "<", constant: $turrets}
   set o/m: connect_to_logistic_network = true
   set o/m: logistic_condition = {first_signal: {type: item, name: firearm-magazine}, comparator: "<", constant: $rounds}
+  set o/m2: connect_to_logistic_network = true
+  set o/m2: logistic_condition = {first_signal: {type: item, name: firearm-magazine}, comparator: "<", constant: $rounds}
   port iron: in iron-plate @(0, 3, w)
   port iron2: in iron-plate @(0, 10, w)
+  port copper: in copper-plate @(5, 16, s)
+  net cb: copper -> t.feed
   net i: iron -> g.feed, t.feed
-  net j: iron2 -> r.feed
+  net j: iron2 -> r.feed, r2.feed
   net k: g.take -> t.feed
   net c_: c.take rate=0.5/s -> t.feed
 }

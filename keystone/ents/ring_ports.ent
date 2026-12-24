@@ -1,0 +1,7 @@
+# written by a make script
+r0: roboport -25,-10
+r1: roboport 40,135
+r2: roboport 240,115
+r3: roboport -20,95
+r4: roboport 95,-20
+r5: roboport 220,140

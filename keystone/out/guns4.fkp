@@ -1,0 +1,5 @@
+fkp 3 guns4
+e t11 gun-turret 1,1
+e t13 gun-turret 1,3
+e t31 gun-turret 3,1
+e t33 gun-turret 3,3

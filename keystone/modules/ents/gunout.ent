@@ -3,3 +3,4 @@ t: inserter 12,3 W
 tc: passive-provider-chest 13,3
 m: inserter 12,10 W
 mc: passive-provider-chest 13,10
+m2: inserter 13,11 S

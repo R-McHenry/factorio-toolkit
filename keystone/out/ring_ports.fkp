@@ -1,0 +1,11 @@
+fkp 3 ring_ports
+area box -100,-100,600,260
+inst ports literal origin 0,0 rot 0
+cover power
+cover stands
+e ports/r0 roboport -25,-10
+e ports/r1 roboport 40,135
+e ports/r2 roboport 240,115
+e ports/r3 roboport -20,95
+e ports/r4 roboport 95,-20
+e ports/r5 roboport 220,140

@@ -1,7 +1,10 @@
 # M2, first part: the raid's works at the south end of M1's fourth plate belt, and the two roboports that reach it. The nests are the raid's (make_raid.py).
 import GunWorks from "modules/guns.fk"
 box (-60, -100) (600, 260)
-w = GunWorks<turrets=75> @(140, 172)
+w = GunWorks<turrets=260, rounds=3000> @(140, 172)
 ports = Literal<file="ents/m2_ports.ent"> @(0, 0)
 port fe: in iron-plate @(159, 93, n) rate=5/s
+tap = Literal<file="ents/m2_tap.ent"> @(0, 0)      # a splitter into the bus's copper where it runs on to the science
+port cu: in copper-plate @(107, 128, n) rate=0.9/s
 net a: fe -> w.iron, w.iron2
+net b: cu -> w.copper
