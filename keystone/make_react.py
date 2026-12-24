@@ -14,7 +14,7 @@ pipes = [f"p{i} pipe {x},{y}" for i, (x, y) in enumerate([(-7, -17), (-6, -17), 
 poles = {"pa": (-4, -20), "pb": (-4, -24), "pc": (3, -19), "pd": (3, -24), "pe": (10, -20), "pf": (10, -24), "pg": (-4, -5), "ph": (-4, 0), "pi": (0, -5), "pj": (0, 0), "pk": (-3, -10), "q": (10, -15), "r": (6, -6)}
 hands = ["fh inserter -4,-13 E", "fc steel-chest -3,-13", "sh inserter -4,-12 W", "sc steel-chest -3,-12"]
 E = ["r2 nuclear-reactor -7,-14"] + heat + ex + tu + pipes + [f"{k} {P} {x},{y}" for k, (x, y) in poles.items()] + hands
-F("react", E, ["pa pc", "pc pe", "pa pb", "pc pd", "pe pf", "pe q", "pg pi", "pg ph", "pi pj", "pg pk", "pi r"])
+F("react", E + [f"old {P} 10,-6"], ["r old", "pa pc", "pc pe", "pa pb", "pc pd", "pe pf", "pe q", "pg pi", "pg ph", "pi pj", "pg pk", "pi r"])
 if __name__ == "__main__":
     lay = read_layout(os.path.join(OUT, "react.fkp")); n = Counter(tuple(c) for e in lay.entities.values() for c in lay.cells(CAT, e)); print("on each other:", [c for c, k in n.items() if k > 1][:6]); print(Counter(e.name for e in lay.entities.values()))
     C = {"copper-plate": "289,185", "iron-gear-wheel": "289,186", "steel-plate": "289,185", "pipe": "289,187", "advanced-circuit": "289,187", "concrete": "286,183"}

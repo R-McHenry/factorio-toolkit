@@ -3439,6 +3439,8 @@ paste out/opening_frame.fkp @0,0 ghosts
       m10_d2: paste out/m10d.fkp @0,0 ghosts
     ]
     [ when built m10_d2 and have electromagnetic-plant >= 18 and have processing-unit >= 200      # M4's circuits go only when everything for the new ones lies there
+      m10_ways: paste out/m10c_ways.fkp @0,0 ghosts      # the grid's way round first: the poles that go with them held M4 and the silo
+      when built m10_ways
       decon 178,97,217,146
       decon 218,109,224,109
       decon 224,110,224,125

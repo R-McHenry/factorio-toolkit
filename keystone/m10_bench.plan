@@ -1,6 +1,7 @@
 # bench: the launch yard, from m6s, its goods lent (written by lab/m10bench.py)
 from m6s
 game --file lua/cellslent.lua
+lh: paste out/loops_home.fkp @0,0 ghosts
 game --file lua/jolt.lua nauvis on 80
 game --file lua/peace.lua 180,-300,460,-60
 game --file lua/know.lua coal-liquefaction foundry metallurgic-science-pack electromagnetic-plant
@@ -51,6 +52,8 @@ game --file lua/lend.lua 283,194 electromagnetic-plant=18 offshore-pump=1 boiler
   d2: paste out/m10d.fkp @0,0 ghosts
 ]
 [ when built d2 and have electromagnetic-plant >= 18 and have processing-unit >= 200      # M4's circuits go only when everything for the new ones lies there
+  ways: paste out/m10c_ways.fkp @0,0 ghosts      # the grid's way round first: the poles that go with them held M4 and the silo
+  when built ways
   decon 178,97,217,146
   decon 218,109,224,109
   decon 224,110,224,125

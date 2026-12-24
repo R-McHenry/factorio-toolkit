@@ -72,6 +72,8 @@ e fh inserter -4,-13 E
 e fc steel-chest -3,-13
 e sh inserter -4,-12 W
 e sc steel-chest -3,-12
+e old medium-electric-pole 10,-6
+w 0 copper r old
 w 0 copper pa pc
 w 0 copper pc pe
 w 0 copper pa pb

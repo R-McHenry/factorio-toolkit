@@ -29,7 +29,7 @@ for s in ride + ["at +1h"] + rest:
     if not s or s in ("[", "]", "(", ")") or s.startswith("#") or "board x=-65 y=-279" in s and not s.startswith("folda"): continue
     out.append("  " + s.replace("folda: game --file spider.lua board x=-65 y=-279", "folda: game --file spider.lua list"))
 k = next(i for i, l in enumerate(out) if "when arrived kit-spider" in l); out = [ful.named(l, "spider-g") for l in out[:k]] + [ful.named(l, "spider-a") for l in out[k:]]
-out = [l.replace("gleba:spidertron>0,keeps", "gleba:spidertron>0,keeps") for l in out]
+k = next(i for i, l in enumerate(out) if "spider.lua go 2,-16" in l); out[k + 1:k + 1] = ["  at +6m", "  game --file spider.lua go -18,-2 unit=spider-a      # back over the south: two pieces of it were left the first time, and the wait below held the spider in the north"]
 RAD = "stands radar < 4"
 ABOARD = "cargo-landing-pad:1,roboport:1,concrete:200,heat-pipe:253,rocket-fuel:600,heating-tower:3,chemical-plant:3,medium-electric-pole:30,solar-panel:11,requester-chest:6,storage-chest:3,steam-turbine:2,heat-exchanger:2,offshore-pump:1,pumpjack:1,ice:50,construction-robot:50,logistic-robot:10"
 DROP = f"game --file lua/spider.lua drop platform=albatross over=aquilo x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=253 rocket-fuel=40"
@@ -46,6 +46,8 @@ if __name__ == "__main__":
     put("../albatross.plan", "\n".join(ship))
     pad = "  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=200 calcite=1000"
     k = next(i for i, l in enumerate(out) if "cells1a: paste" in l)
-    out[k:k] = ["  game --file out/aquilo_brine_floor.lua", "  at +10m", "  brine: paste out/aquilo_brine.fkp @0,0 ghosts on aquilo"]
+    out[k:k] = ["  game --file out/aquilo_brine_floor.lua", "  at +6m", "  game --file out/aquilo_brine_floor.lua      # concrete on the platform that lies by now", "  at +6m", "  brine: paste out/aquilo_brine.fkp @0,0 ghosts on aquilo"]
+    k = next(i for i, l in enumerate(out) if "paste" in l and "aquilo_lines.fkp" in l); again = [l.strip().split(": ", 1)[-1] for l in out if "aquilo.fkp" in l or "aquilo_west.fkp" in l]
+    out[k:k] = ["  " + l + "      # and again: a belt's one tile was refused before its floor lay; ice stood, ammonia with it, and the towers went cold" for l in again]
     plan = ["# M12: Aquilo (written by make_aquilo.py)", "from albatross", "[ when research planet-discovery-aquilo"] + out + [pad, "  save aquilo", "]", "on study2 repeat 1m when alert no-research do research quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge"] + beats + ["end +1800m", ""]
     put("../aquilo.plan", "\n".join(plan)); print(len(ship), len(plan), "lines")

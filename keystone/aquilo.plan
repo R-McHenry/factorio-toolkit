@@ -35,6 +35,8 @@ from albatross
   game --file spider.lua go -18,-16 unit=spider-a
   at +6m
   game --file spider.lua go 2,-16 unit=spider-a      # and one for the warm line to the east
+  at +6m
+  game --file spider.lua go -18,-2 unit=spider-a      # back over the south: two pieces of it were left the first time, and the wait below held the spider in the north
   when built west1a
   game --file spider.lua go -18,-5 unit=spider-a      # from here its robots reach the towers in the north and the hearth in the south
   at +10s
@@ -59,6 +61,8 @@ from albatross
   at +30m                            # concrete goes on the platforms when they lie
   game --file ../spine/out/aquilo_floor.lua
   game --file ../spine/out/aquilo_lines_floor.lua
+  paste ../spine/out/aquilo_west.fkp @0,0 ghosts on aquilo      # and again: a belt's one tile was refused before its floor lay; ice stood, ammonia with it, and the towers went cold
+  paste ../spine/out/aquilo.fkp @0,0 ghosts on aquilo      # and again: a belt's one tile was refused before its floor lay; ice stood, ammonia with it, and the towers went cold
   paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
   at +45m                            # the works make an ice platform every forty seconds, and the lines want 148: concrete on those that lie by now,
   game --file ../spine/out/aquilo_floor.lua
@@ -70,7 +74,9 @@ from albatross
   line1a: paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
   when built works1a and built line1a
   game --file out/aquilo_brine_floor.lua
-  at +10m
+  at +6m
+  game --file out/aquilo_brine_floor.lua      # concrete on the platform that lies by now
+  at +6m
   brine: paste out/aquilo_brine.fkp @0,0 ghosts on aquilo
   cells1a: paste ../spine/out/aquilo_cells.fkp @0,0 ghosts on aquilo
   game --file out/cargo_aquilo.lua hub=albatross trip=0 as=lines

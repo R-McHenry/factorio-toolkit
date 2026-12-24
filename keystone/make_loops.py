@@ -46,13 +46,28 @@ def chain(a, b, busy):
         out.append(c); last = c
     return out if math.dist(last, b) <= 8.8 else None
 if __name__ == "__main__":
-    out = sys.argv[1] if len(sys.argv) > 1 else "loops"; st = Stands(*(sys.argv[2:] or ["h17.json"])); fr = [] if len(sys.argv) > 2 else [f for f in ("m11a_frame", "m11b_frame", "m11c_frame", "m11d_frame", "shop_frame") if os.path.exists(os.path.join(OUT, f + ".fkp"))]
+    out = sys.argv[1] if len(sys.argv) > 1 else "loops"; st = Stands(*(sys.argv[2:] or ["h17.json"])); fr = os.environ.get("WITH", "").split() if len(sys.argv) > 2 else [f for f in ("m11a_frame", "m11b_frame", "m11c_frame", "m11d_frame", "shop_frame") if os.path.exists(os.path.join(OUT, f + ".fkp"))]
     P, A = grid(st, fr); lab, n = comps(A); top = max(range(len(n)), key=lambda i: n[i]); A = {k: v for k, v in A.items() if lab[k] == top}; print(len(A), "poles in the net of", len(P))
     busy = set(st.cells) | HARD | reserved(*[f.replace("_frame", s) for f in fr for s in ("_frame", "", "_ports", "_gp", "_mine")]); E, W = [], []
     # nor on what later stages bring, nor where no robot comes
     LATER = ["arms_rounds", "coal_turn", "labs_more", "pad", "pad_frame", "m7_home", "mall_more", "mall_up", "fuel_tap", "rockets", "silostore", "swarm_works", "calcite_tap", "heavybarrel"] + [f"ring_more{i}" for i in range(4)] + [m + p for m in ("m10a", "m10b", "m10c", "m10d", "m11a", "m11b", "m11c", "m11d", "shop") for p in ("", "_frame", "_ports", "_fuel", "_gp", "_mine", "_water")]
     if len(sys.argv) > 2: busy |= reserved(*LATER)
     PORTS = {tuple(r.layout.xy(e)) for r in st.readings for e in r.layout.entities.values() if e.name == "roboport"} | {tuple(l.xy(e)) for f in fr for l in [read_layout(os.path.join(OUT, f.replace("_frame", s) + ".fkp")) for s in ("_frame", "_ports") if os.path.exists(os.path.join(OUT, f.replace("_frame", s) + ".fkp"))] for e in l.entities.values() if e.name == "roboport"}
+    # OUT=x0,y0,x1,y1: poles in there are about to go (M10c clears M4's circuits): what they alone held together is joined round them first
+    if os.environ.get("CLEAR"):
+        x0, y0, x1, y1 = map(int, os.environ["CLEAR"].split(",")); site = rect(x0, y0, x1, y1); busy |= rect(x0 - 3, y0 - 1, x1, y1)
+        A = {k: {v for v in w if v not in site} for k, w in A.items() if k not in site}
+        while True:
+            lab, n = comps(A); big = max(range(len(n)), key=lambda i: n[i]); far = [c for c in A if lab[c] != big and n[lab[c]] > 3]
+            if not far: break
+            best = min(((math.dist(a, b), a, b) for a in far for b in A if lab[b] == big), key=lambda t: t[0]); cand = sorted(((math.dist(a, b), a, b) for a in far for b in A if lab[b] == big), key=lambda t: t[0])[:4000]
+            for d, a, b in cand:
+                c = [] if d <= min(REACH[P[a]], REACH[P[b]]) else chain(a, b, busy)
+                if c is not None: break
+            else: print("no way round for", len(far)); break
+            for x in c: P[x] = "medium-electric-pole"; A[x] = set(); busy.add(x); E.append(x)
+            for u, v in zip([a] + c, c + [b]): A[u].add(v); A[v].add(u); W.append((u, v))
+            print("joined", a, "to", b, "over", len(c))
     for step in range(40):
         C = cuts(A); worst = max((m for _, m in C.values()), default=0); print(step, len(C), "poles carry 12 and more alone, the worst", worst, "| new poles", len(E))
         if worst < 30: break
