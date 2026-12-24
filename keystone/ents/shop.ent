@@ -147,7 +147,7 @@ q23: medium-electric-pole 240,-27
 m24: assembling-machine-2 207,-23 recipe=heating-tower
 a24: fast-inserter 206,-21 S
 o24: inserter 208,-21 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3,"first_signal":{"name":"heating-tower","type":"item"}}'
-r24: requester-chest 206,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":2,"index":1,"name":"boiler","quality":"normal"},{"comparator":"=","count":5,"index":2,"name":"heat-pipe","quality":"normal"}],"index":1}]}'
+r24: requester-chest 206,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":2,"index":1,"name":"boiler","quality":"normal"},{"comparator":"=","count":5,"index":2,"name":"heat-pipe","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"concrete","quality":"normal"}],"index":1}]}'
 p24: passive-provider-chest 208,-20
 q24: medium-electric-pole 207,-21
 m25: assembling-machine-2 210,-23 recipe=cargo-landing-pad
@@ -207,7 +207,7 @@ q33: medium-electric-pole 234,-21
 m34: assembling-machine-2 237,-23 recipe=repair-pack
 a34: fast-inserter 236,-21 S
 o34: inserter 238,-21 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"repair-pack","type":"item"}}'
-r34: requester-chest 236,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+r34: requester-chest 236,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
 p34: passive-provider-chest 238,-20
 q34: medium-electric-pole 237,-21
 m35: assembling-machine-2 240,-23 recipe=centrifuge
