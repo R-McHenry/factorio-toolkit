@@ -63,14 +63,21 @@ The slow part is the trunks: 330 belts take 12 minutes from one bench. Kit poles
 | **Shown by** | `steel.plan` from F4's save, exit 0, saved at 1:51:20 |
 | **Still standing in** | nothing |
 
-## F6. Oil, red circuits, the first blue science (left as it is, 24 December)
+## F6. Oil, red circuits, the first blue science
 | | |
 |---|---|
-| **Gives** | **29 blue packs a minute on the base** (176 in six minutes, in a play that stopped further on); red circuits 45 a minute. *Meant to give roboports, one a minute at most* |
+| **Gives** | **29 blue packs a minute on the base** ; red circuits 45 a minute; **roboports** (2 made by 3:03:40, 6 in stock when the base ran on to 4:00) |
 | **Needs, running** | iron and copper of the near fields, once the mall is full |
-| **What does not work yet** | no play has reached its end. The last was stopped at 3:03:40 with construction robotics 95 % researched; the maker of roboports has never made one |
-| **Shown by** | `blue.plan` from F5's save: science in one play, 48 to 240 packs in eight minutes in the last |
-| **Still standing in** | S4, the roboports |
+| **Shown by** | `blue.plan` from F5's save, exit 0: `f6a` saved at 2:42:10, `f6` at 3:03:40 with construction robotics known |
+| **Still standing in** | nothing |
+
+## M1. The far iron (one skip-ahead trial from F6's save)
+| | |
+|---|---|
+| **Gives** | **26 ore a second and about as many plates at its peak**, for some five minutes, until the belts filled; no layer takes the plates yet |
+| **Needs, once** | 1,477 belts, 63 electric drills, 48 steel furnaces, 96 inserters, 51 medium poles, 4 roboports |
+| **Time to build** | **57 minutes** with F6's 40 robots, all busy; goods never short |
+| **Shown by** | `m1.plan` from F6's save, saved as `m1b` at 4:00:50 and `m1` at 4:15:50 |
 
 ## The gap
 In outline: `notes/middle.md`, twelve stages between F6 and the ship, all estimates. The late factory is sized in `notes/endgame.md`: 60 packs of each kind a minute, 0.6 rocket parts a second.
@@ -98,7 +105,7 @@ Needs *a silo, about 2,000 floor and the ship's bill; for the hold, 10,000 rocke
 | **Needs, once** | *about 1,900 floor, 18 gun turrets, 7 railguns, 12 cargo bays, a reactor, and more rocket launchers than the reference ship's four* |
 | **Needs, known** | the 86, and damage research: *4, 4 and explosives 6 if our hull is good enough* |
 | **Drawn to** | `notes/ship.md`: twelve launchers instead of four, short feeds, ore for oxidizer alone |
-| **Shown by** | reference flights with Spine's Albatross. Our own ship is not drawn yet |
+| **Shown by** | reference flights with Spine's Albatross. Our own ship is Ram: `notes/ship.md` |
 | **Still standing in** | S1 the hold, S2 the ship, S3 the research |
 
 Flights of the reference ship, same hull each time:

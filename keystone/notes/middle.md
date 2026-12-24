@@ -1,5 +1,5 @@
 # The middle, in outline
-n> The connected and checked version of this outline is `../SKETCH.md` (written by `sketch.py`). Where the two differ, the sketch is right: power and a second oil field moved forward.
+> The connected and checked version of this outline is `../SKETCH.md` (written by `sketch.py`). Where the two differ, the sketch is right: power and a second oil field moved forward.
 
 
 From blue science (F6) to the far ship. **Everything here is an estimate** unless it says measured: arithmetic on the game's recipes and on Spine's measured planets, good to

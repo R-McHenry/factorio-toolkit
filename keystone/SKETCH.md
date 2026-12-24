@@ -11,7 +11,7 @@ Written by `sketch.py`, which holds the data and checks it. Rates are items a se
 | **F5** | Steel, brick, stone | 1.5 to 1.9 | steel 0.5, brick 0.5, stone 0.5 | power 0.5 | poles mall-steel |  | 400 | 118,141 and the near quarry | SmeltRow |
 | **F6** | Oil, red circuits, blue science | 1.9 to 3.1 | blue 0.5, crude 90, coal 1 | iron 0.8, copper 1.7, steel 0.5, crude 60, power 6, coal 0.7 | oil plastic redcircuits roboports acid |  | 1500 | wells at 11,-10; x 46..151, y 62..89 | OilWorks, RedCircuits, BluePacks, PortWorks |
 | M0 | The reactor's other half | 3.1 to 3.3 | power 20 | - |  |  |  | beside the kit's plant: 2 of its exchangers and 4 of its turbines are left in the store |  |
-| M1 | Far iron; ports; a real smelter; robots | 3.3 to 4.3 | iron 36, steel 1 | iron 5, power 12, coal 0.7 | reach-east robots-many |  | 500 | 275,-67; smelters at the bus head |  |
+| M1 | Far iron; ports; a real smelter; robots | 3.3 to 4.3 | iron 27, steel 1 | iron 5, power 12, coal 0.7 | reach-east robots-many |  | 500 | 275,-67; smelters at the bus head |  |
 | M2 | Defence and military science | 4.3 to 5.0 | military 0.5 | iron 3, copper 0.2, steel 0.5, stone 0.4, power 1 | mines walls armed-spider land-cleared |  | 700 | bus, slot 3 west; nests at 87,-300 and 484,-41 first |  |
 | M5 | Lasting power: uranium and the first four reactors | 4.3 to 5.5 | power 480 | power 5 | nuclear |  | 900 | uranium 418,96; the lake east of it |  |
 | M3 | Far copper, coal, oil and stone | 5.5 to 6.8 | copper 30, coal 15, crude 98, stone 8 | power 20 | lubricant all-oil |  |  | 521,-164; 375,-165; 168,234; 377,315 |  |
@@ -30,6 +30,7 @@ Written by `sketch.py`, which holds the data and checks it. Rates are items a se
 
 **It ends at hour 26** with 365 launches and 41,300 units of research.
 
-## Holes the check finds: 0
+## Holes the check finds: 2
 
-None: every stage's needs are given by one before it, and no flow runs short.
+- M4 (Electric smelting, purple, yellow, modules): iron is short by 1.4 a second from hour 8.3
+- M6 (First silos, white science, two freighters): iron is short by 6.4 a second from hour 9.5

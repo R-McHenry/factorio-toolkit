@@ -34,7 +34,7 @@ not an extension but part of the plan, and the bus must be loaded from the east 
 - **Power:** the kit's reactor at the lake, then its other half, then the lasting plant by the uranium.
 
 ## Science sized
-86 technologies, 29 by trigger, 1,127,275 lab-seconds: the brief's numbers hold (`lab/techs.py`).
+86 technologies, 29 by trigger, 1,127,275 lab-seconds: counted from the game (`lab/techs.py`).
 At 30 a minute the 21,805 units take 12.1 h, spread over the planets' work, which takes about as long. Nearly all are 60 s units, so
 30 a minute keeps 30 plain labs busy, or 20 at +50 % speed.
 At full flow Nauvis makes red, green, blue, purple and yellow: 53 iron ore/s and 40 copper ore/s with plain machines and no modules.

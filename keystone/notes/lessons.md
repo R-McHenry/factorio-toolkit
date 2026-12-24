@@ -23,7 +23,7 @@
   first and the third. Look at the belt before the port when a module measures wrong.
 - Requester chests are a budget of ten until logistic-system, which costs space science. After F4 all ten stand: plant, two hubs, lab, four coal feeds,
   stone and wood. The next one needed has to come from F1's yard, or the item has to come by belt.
-- The kit's roboports are spent too, and new ones need red circuits. Until oil runs, everything has to lie within x 152 and y 164.
+- The kit's roboports are spent too, and new ones need red circuits. Until F6 runs, robots build only within x 152 and y 164.
 - The kit's 200 stone and the loose rocks lasted until F4, then the mall had none, and nothing said so: it had simply stopped making furnaces. After each layer, read the
   stock for what is *missing* as well as for what is there.
 - The parked spider's robots help take things down, and what they take goes into its trunk, not the base's store. One requester chest lost that way kept steel from starting for
@@ -37,3 +37,5 @@
 - An outline that reads well can still have eleven holes. Written as data with a check (`sketch.py`), it showed in a second that the kit's 20 MW runs out before the first far smelter,
   that crude is short four times over, and that military science stood before there was iron for it. Redo it whenever a measurement changes.
 - A splitter's anchor cell moves with its direction (N: x-1 and x; E: y-1 and y; S: x and x+1; W: y and y+1). Two of Ram's stood one cell off, and every gun was empty.
+- `fk paste ... ghosts` refuses a whole layout if one chunk under it is not generated; the play goes on and only the record and `fk paste` say so. `force` generates the ground. The first M1 trial
+  spent an hour of game time with 4 of 6 pastes missing. The record marks a refused paste as built at once.

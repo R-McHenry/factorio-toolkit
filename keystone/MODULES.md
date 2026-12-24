@@ -1,6 +1,6 @@
 # The modules
 
-One line each. **Finished** means: stands anywhere, ports and rates written, parameters where useful, measured on its own bench at the plan's sizes.
+One line each. The state says what was measured; **finished** is short for: stands anywhere, ports and rates written, measured on a bench at the sizes named.
 
 | module | file | what it is for | state |
 |---|---|---|---|
@@ -22,6 +22,7 @@ One line each. **Finished** means: stands anywhere, ports and rates written, par
 | **Quantum**<n> | `modules/quantum.fk` | quantum processors in thin air (Aquilo, a platform), 0.1 a second a plant | **finished** at n = 3: 90 in five minutes, 0.3 a second as worked out, with one Cooler returning its coolant, on a platform. The 2,750 for Ram take 2.5 hours |
 | Reader, Board, Inside, Outside | `modules/loop.fk` | the pieces a mall is written from | parts of FirstMall, not used alone |
 | Bench, PitPair | `opening.fk` | the opening's robot-fed makers and burner pits | scaffolding of F1; shown only there |
+| Mine<ore, n> | `modules/mine.fk` | n cells of drills either side of one belt, running west | compiles alone at n = 1 and 4 (`modules/tests/mine.fk`); only run inside the M1 trial (`m1.plan`), no bench |
+| PortWorks | `modules/portworks.fk` | roboports from red circuits, steel and gears | works on the base: F6's play. No bench of its own |
 
-F1 is one-off scaffolding round the kit. F2 and F3 are now drawn from modules joined by nets.
-Next: F4's second shelves (`shelf2.fk`), then red and green science as modules.
+F2 to F6 are drawn from modules joined by nets.

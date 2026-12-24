@@ -1,14 +1,15 @@
 # M1: the far iron, from ghosts, with F6's robots and what F6 makes. Roboports go up one after another as PortWorks makes them.
+# `force`: the far ground is not generated yet at F6, and a paste over ungenerated chunks is refused without it.
 from f6
 research electric-engine robotics construction-robotics logistic-robotics low-density-structure advanced-material-processing-2 worker-robots-speed-2
-paste out/m1_frame.fkp @0,0 ghosts
-[ r: paste out/m1_ports.fkp @0,0 ghosts
+paste out/m1_frame.fkp @0,0 ghosts force
+[ r: paste out/m1_ports.fkp @0,0 ghosts force
   save m1r
 ]
-[ s: paste out/m1_smelt.fkp @0,0 ghosts
-  c: paste out/m1_coal.fkp @0,0 ghosts
-  l: paste out/m1_long.fkp @0,0 ghosts
-  m: paste out/m1_mine.fkp @0,0 ghosts
+[ s: paste out/m1_smelt.fkp @0,0 ghosts force
+  c: paste out/m1_coal.fkp @0,0 ghosts force
+  l: paste out/m1_long.fkp @0,0 ghosts force
+  m: paste out/m1_mine.fkp @0,0 ghosts force
   when built s and built c
   save m1s
   when built l and built m
@@ -17,4 +18,4 @@ paste out/m1_frame.fkp @0,0 ghosts
   save m1
 ]
 on keep repeat 1m when alert no-research and research worker-robots-speed-2 do research electric-engine robotics
-end 240m
+end 330m

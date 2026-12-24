@@ -26,7 +26,12 @@ Every gun is fed from the hold by belts that end and stand full. Power (40 MW) a
 | ram1n | 28, 20, 10 | none | 39 | **lost** at about 53 %, launchers running dry from 23 % on |
 | ram2b | 28, 30, 20, railguns also at medium asteroids | billed and hand stacks | 28 | **lost** at 33 % with not a scratch before: 1,756 railgun rounds gone, the guns empty |
 | ram2 | 28, 30, 20 | billed and hand stacks | 28 | whole to 73 %; **lost** at 83 %: 12 railguns dry with 1,490 of 2,200 rounds shot, the other 700 lying on the belts and in the guns |
-| ram3, ram3f | the same, 4,000 rounds and 12,000 rockets, 31 bays | billed and hand stacks | 28 and 40 | flying |
+| ram3 | the same, 4,000 rounds and 12,000 rockets, 31 bays | billed and hand stacks | 28 | **reached the edge in 86 min**, with 23 railguns, 22 guns and 10 launchers left. Used 1,930 railgun rounds, 2,294 magazines, 10,027 rockets |
+| ram3b | ram3 again | the same | 28 | **lost** after 54 %: whole to 43 %, then bays and floor went |
+| ram3s | ram3, less fuel (6) | the same | 28 | **lost** after 73 %: 15 launchers dry from 63 %, no rockets used after 6,706 |
+| ram3f | ram3, more fuel (12) | the same | 40 | **lost** at 75 % with every gun standing, sudden |
+
+So this ship arrived once in three flights at speed 28: it is not reliable.
 
 What that settled: railguns shoot at big and huge only; three hands for the rockets; spares in the hold, since a platform builds again what it has the parts for.
 
