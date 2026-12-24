@@ -20,7 +20,7 @@ game --file lua/landing.lua on=gleba atx=-102 aty=-292 ready construction-robot=
   game --file ../spine/lua/launchers.lua rocket 25              # and it shoots by itself what comes within 36 cells, nests too
   game --file out/cargo_gleba.lua pad=-84,-278 trip=2
   heat1g: paste ../spine/out/gleba_heat.fkp @0,0 ghosts on gleba          # before any more ports: the yard's panels feed one, and with six on them no robot flew
-  at +2m
+  at +6m      # ten robots of the yard's load its launchers first: at two minutes it walked off empty and died
   # a planet's first techs are the first of each wild thing picked, in this order; the fruit lies till it is spoilage, which the farm towers and the
   # first nutrients are made of
   game --file spider.lua go -70,-300 -60,-275 -20,-262 12,-250 unit=spider-g
@@ -145,4 +145,5 @@ game --file lua/landing.lua on=gleba atx=-102 aty=-292 ready construction-robot=
   save gl_end
 ]
 on fly repeat 1m when time > 0 do game --file lua/landing.lua on=gleba fill
+on look repeat 1m when time > 0 do game --file lua/landing.lua on=gleba tell
 end +600m

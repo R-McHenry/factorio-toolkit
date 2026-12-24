@@ -1,5 +1,6 @@
 # M6: the first platform and white science (written by make_m6.py)
 from m8
+game --file ../spine/lua/first.lua solar-energy      # the station's panels: behind studies that want white packs it waits for ever
 paste out/yard_frame.fkp @0,0 ghosts
 [ # the starter pack, the first rocket
   game --file platform.lua create name=lantern

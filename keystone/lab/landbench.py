@@ -13,4 +13,4 @@ for l in keep:
     out.append(l)
     for k, n in SAVES.items():
         if l.strip().startswith(k): out.append("  save " + n)
-open(f"{H}/{W}_bench.plan", "w").write("\n".join(out + [f"  save {W[:2]}_end", "]", f"on fly repeat 1m when time > 0 do game --file lua/landing.lua on={W} fill", "end +600m", ""]))
+open(f"{H}/{W}_bench.plan", "w").write("\n".join(out + [f"  save {W[:2]}_end", "]", f"on fly repeat 1m when time > 0 do game --file lua/landing.lua on={W} fill", f"on look repeat 1m when time > 0 do game --file lua/landing.lua on={W} tell", "end +600m", ""]))

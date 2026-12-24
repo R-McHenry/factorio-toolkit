@@ -1,0 +1,2 @@
+fkp 3 cells
+e c requester-chest -3,-13 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"uranium-fuel-cell","quality":"normal"}],"index":1}]}'

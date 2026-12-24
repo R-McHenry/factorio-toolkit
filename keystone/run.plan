@@ -1114,6 +1114,7 @@ paste out/opening_frame.fkp @0,0 ghosts
 # ---- m6
 [ when built sv_m8
   (
+    game --file ../spine/lua/first.lua solar-energy      # the station's panels: behind studies that want white packs it waits for ever
     paste out/yard_frame.fkp @0,0 ghosts
     [ # the starter pack, the first rocket
       game --file platform.lua create name=lantern
@@ -1304,6 +1305,11 @@ paste out/opening_frame.fkp @0,0 ghosts
   (
     paste out/mall_up.fkp @0,0 ghosts
     paste out/fuel_tap.fkp @0,0 ghosts
+    [ when made requester-chest >= 1 and research logistic-system
+      decon -3,-13,-3,-13
+      at +40s
+      paste out/cells.fkp @0,0 ghosts
+    ]
     [ when made requester-chest >= 8
       paste out/silostore.fkp @0,0 ghosts
     ]
@@ -2140,7 +2146,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_gleba.lua hub=swallow trip=2
       game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<1000 nauvis:loaded,firearm-magazine>1600,ice>100 gleba:quiet>60
       gleba_heat1g: paste ../spine/out/gleba_heat.fkp @0,0 ghosts on gleba          # before any more ports: the yard's panels feed one, and with six on them no robot flew
-      at +2m
+      at +6m      # ten robots of the yard's load its launchers first: at two minutes it walked off empty and died
       # a planet's first techs are the first of each wild thing picked, in this order; the fruit lies till it is spoilage, which the farm towers and the
       # first nutrients are made of
       game --file spider.lua go -70,-300 -60,-275 -20,-262 12,-250 unit=spider-g

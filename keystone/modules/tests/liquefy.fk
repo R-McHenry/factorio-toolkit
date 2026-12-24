@@ -1,0 +1,13 @@
+import Liquefier from "../liquefy.fk"
+param n = 6
+s = Liquefier @(0, 0)
+port coal: in coal @(-1, 0, w) rate=13/s
+port water: in water @(-1, 40, w) rate=100/s
+port kin: in heavy-oil @(-1, 26, w)
+port light: out light-oil @(77, 30, e)
+port plastic: out plastic-bar @(-1, 60, w)
+net a: coal -> s.coal
+net b: water -> s.water
+net c: kin -> s.kin
+net d: s.light_out -> light
+net e: s.plastic -> plastic

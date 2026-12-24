@@ -1,0 +1,54 @@
+# Liquefier: light oil out of coal for the launch yard's fuel (wells sink, coal does not): each refinery makes 13.8 light oil a second out of 2 coal, its heavy oil cracked; n = 6: 83 a second. After Spine's synth.fk.
+#   in,  west: coal row 0 (2 a second a refinery, one for the boilers), water row 40              out, west: plastic row 60 (1.2 a second at n = 6: take it first, or its gas stops the rest)
+#   out, east: light oil row 30.     The heavy oil goes round: 25 a refinery to start it, from barrels or another works, in west, row 26 (`kin`)
+import ChemPlant from "machines.fk"
+import Tank, Boiler from "power.fk"
+import Cracker from "refinery.fk"
+module CoalRefinery box (-2, -2) (2, 2) {
+  m = Literal<file="ents/works.ent", entity=oil-refinery, recipe=coal-liquefaction> @(0, 0)
+  port feed: in coal @cells box (-2, -2) (2, 2)
+  port heavy: in @m.fluid1
+  port steam: in @m.fluid2
+  port out1: out @m.fluid3
+  port out2: out @m.fluid4
+  port out3: out @m.fluid5
+}
+# A tank with a way in and a way out: refineries that each make and take heavy oil would be tied each to itself.
+module Through<fluid> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/tank.ent"> @(0, 0)
+  port fill: in $fluid @cells box (-1, -1) (1, 1)
+  port draw: out $fluid @cells box (-1, -1) (1, 1)
+  port read: wire m.circuit
+}
+module Liquefier box (0, 0) (76, 62) {
+  r1 = CoalRefinery @(16, 8, rot 2)
+  r2 = CoalRefinery @(26, 8, rot 2)
+  r3 = CoalRefinery @(36, 8, rot 2)
+  r4 = CoalRefinery @(46, 8, rot 2)
+  r5 = CoalRefinery @(56, 8, rot 2)
+  r6 = CoalRefinery @(66, 8, rot 2)
+  b1 = Boiler<fuel=coal> @(6, 5)
+  b2 = Boiler<fuel=coal> @(6, 10)
+  heavy = Through<fluid=heavy-oil> @(36, 26)
+  light = Tank<fluid=light-oil> @(56, 34)
+  wire hw red: heavy.read -> hc1.gate, hc2.gate, hc3.gate, hc4.gate, hc5.gate
+  hc1 = Cracker<recipe=heavy-oil-cracking, fluid=heavy-oil, level=3000> @(16, 44)
+  hc2 = Cracker<recipe=heavy-oil-cracking, fluid=heavy-oil, level=3000> @(24, 44)
+  hc3 = Cracker<recipe=heavy-oil-cracking, fluid=heavy-oil, level=3000> @(32, 44)
+  hc4 = Cracker<recipe=heavy-oil-cracking, fluid=heavy-oil, level=3000> @(40, 44)
+  hc5 = Cracker<recipe=heavy-oil-cracking, fluid=heavy-oil, level=3000> @(48, 44)
+  pl = ChemPlant<recipe=plastic-bar> @(8, 54)
+  port coal: in coal @(0, 0, w) rate=13/s
+  port water: in water @(0, 40, w) rate=100/s
+  port kin: in heavy-oil @(0, 26, w)
+  port light_out: out light-oil @(76, 30, e) rate=80/s
+  port plastic: out plastic-bar @(0, 60, w)
+  net coal: coal -> r1.feed, r2.feed, r3.feed, r4.feed, r5.feed, r6.feed, b1.fuel, b2.fuel, pl.feed
+  net steam: b1.steam, b2.steam -> r1.steam, r2.steam, r3.steam, r4.steam, r5.steam, r6.steam
+  net water: water -> b1.water, b2.water, hc1.in1, hc2.in1, hc3.in1, hc4.in1, hc5.in1
+  net heavy: kin, r1.out1, r2.out1, r3.out1, r4.out1, r5.out1, r6.out1 -> heavy.fill, hc1.in2, hc2.in2, hc3.in2, hc4.in2, hc5.in2
+  net starts: heavy.draw -> r1.heavy, r2.heavy, r3.heavy, r4.heavy, r5.heavy, r6.heavy
+  net light: r1.out2, r2.out2, r3.out2, r4.out2, r5.out2, r6.out2, hc1.out1, hc2.out1, hc3.out1, hc4.out1, hc5.out1 -> light.fill, light_out
+  net gas: r1.out3, r2.out3, r3.out3, r4.out3, r5.out3, r6.out3 -> pl.in1
+  net plastic: pl.take -> plastic
+}
