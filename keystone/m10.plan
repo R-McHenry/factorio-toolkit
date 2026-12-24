@@ -33,6 +33,7 @@ from fulgora
   at +15s
   paste out/coal_turn2.fkp @0,0 ghosts force
   paste out/steel_taps.fkp @0,0 ghosts
+  paste out/pu_store.fkp @0,0 ghosts      # two hundred processing units for the days without a works: the silos eat all that comes, but not out of a buffer chest
   paste out/robot_copper.fkp @0,0 ghosts force      # and far copper for the robot works (make_robotcopper.py)
 ]
 game --file ../spine/lua/limit.lua 303,185 6000      # platform floor: the far makers stood at 1,100
