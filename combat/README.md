@@ -91,6 +91,25 @@ So the wall is safe one stage behind, and behemoths are what research is for. At
 - **Lasers or teslas behind the fire bring the toll of 200 to 134 and 124**, from 776 with guns, for 84 and 76 raw a tile.
 - **Uranium rounds help guns, not enough.** A gun every 4 tiles held 100 instead of 50, two rows of one every 2 tiles 400 instead of 283. Behind fire they saved a third of the magazines at more than twice the price each.
 
+## Fed by its own pipe and belt
+
+`FireWall` with oil and rounds coming in at one end only, ten waves of 200 straight after each other, nothing mended, two seeds (`supply.py`). At evolution 0.7 unless it says otherwise.
+
+| Supply | Time to fill | Front | Waves held of 10 |
+|---|---|---|---|
+| as much as it takes | 200 s | 64 | 10, 10 |
+| as much as it takes | 200 s | 192 | 10, 10 |
+| oil 5 a second, 1 magazine a second | 200 s | 64 | 10, 10 |
+| all the oil it takes, 1 magazine in 10 seconds | 200 s | 64 | 10, 10 |
+| **oil 1 a second**, 1 magazine a second | 200 s | 64 | **4, 4** |
+| **oil 0.2 a second**, 1 magazine a second | 200 s | 64 | **1, 1** |
+| oil 5 a second, 1 magazine a second | **20 s** | 64 | **0, 0** |
+| as much as it takes, evolution 0.95 | 200 s | 64 | 9, 5 |
+
+- **Oil decides, not rounds.** With up to 14 turrets empty at a time for want of magazines it still held everything; short of oil it fell.
+- **Fill it before you need it.** 64 tiles hold about 3,200 units of oil, and a new wall whose pipes are not full yet is no wall. A tank at the wall would help; that is a guess.
+- **Behemoths need mending**, however well the wall is fed: alone it lasted five to nine waves.
+
 ## Is a spawned wave a real one?
 
 Yes, as far as we could tell. Nests were fed with pollution and their first attack was set against the same units spawned, on two walls at four stages (22 attacks, three copies of each).
@@ -129,8 +148,8 @@ of its copies. Behind the flamethrower wall both cost almost nothing. A polluted
 
 - **Worms**, artillery, railgun turrets, light oil: not tried. Demolishers and Gleba's enemies neither.
 - **The ground is bare and flat.** Trees and cliffs in the way, and fire spreading in a forest, are not in it.
-- **Turrets in the study are filled by hand each second.** The library's wall held 200 at evolution 0.45 on its own belt and pipe too (a test does it); longer fights on the belt were not tried.
-- **Every flamethrower had full pipes.** What a long wall does when the oil runs low was not tried.
+- **Turrets in the screens are filled by hand each second.** The section on pipe and belt is the check on that, for one wall at two stages.
+- **Where between 1 and 5 oil a second the line runs**, and walls longer than 192 tiles, were not tried.
 - **Repair packs are counted at 600 hit points each**, which is a guess; they are a small part of every toll.
 
 ## What is here
@@ -143,6 +162,7 @@ of its copies. Behind the flamethrower wall both cost almost nothing. A polluted
 | `real.py` | nests against spawned waves |
 | `screen1.py`, `screen2.py`, `screen3.py` | what stone, guns, lasers, fire and mines are worth |
 | `places.py`, `siege.py`, `siege2.py` | corners, gaps and ends; wave after wave with robots |
+| `supply.py` | the wall on its own pipe and belt, well and badly fed |
 | `later.py` | behind on research, later turrets, how many robots and when |
 | `library.py` | the library's walls through the toolkit's own waves |
 | `results/` | a line for each fight |

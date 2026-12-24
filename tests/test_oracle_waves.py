@@ -90,7 +90,10 @@ class Sending(unittest.TestCase):
         self.assertEqual([(w.held, w.killed, w.lost, w.base) for w in m.waves], [(True, 50, (("gun-turret", 1),), 0), (False, 20, (), 1)])
         self.assertEqual([(n, w, s) for n, _at, w, s in m.lost], [("gun-turret", 1, 5.0)])       # what is not of the layout is not counted
         self.assertEqual([f.code for f in m.findings], ["turret-empty", "line-lost"])
-        self.assertIn("7 piercing-rounds-magazine", "\n".join(m.lines))
+        said = "\n".join(m.lines)
+        self.assertIn("7 piercing-rounds-magazine", said)
+        self.assertIn("LOST after 1 s", said)
+        self.assertIn("up to 2 turrets at once had nothing to shoot, in 1 of the 2 seconds", said)
 
     def test_O10_M29_the_library_wall_joins_end_to_end(self):
         d, lay, t, r = wall()
@@ -144,6 +147,7 @@ class LiveWaves(unittest.TestCase):
         m = X.run_waves(d, lay, waves=(200,), evolution=0.45, table=t, warmup=120, research=BLACK, catalog=CAT)
         self.assertTrue(m.held, m.lines)
         self.assertNotIn("turret-empty", [f.code for f in m.findings])
+        self.assertIn("own nets brought is not counted", m.lines[1])
 
 
 if __name__ == "__main__":

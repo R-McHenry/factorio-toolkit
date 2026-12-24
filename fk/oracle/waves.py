@@ -33,7 +33,7 @@ class Wave:
     mix: tuple = ()                 # ((unit, how many), ...)
     killed: int = 0
     held: bool = False              # every enemy dead in the time, and nothing of the base lost
-    seconds: float = 0.0            # from its start to its last death
+    seconds: float = 0.0            # from its start to its last death; of one that came through, to the end of the run
     lost: tuple = ()                # ((entity, how many), ...) of the layout
     base: int = 0                   # machines of the base that fell
     hurt: float = 0.0               # hit points the layout stands below full, after it
@@ -222,11 +222,11 @@ def run_waves(design, layout, *, waves=(100,), evolution=0.5, mix=None, side="n"
         for i, size in enumerate(waves, 1):
             o._send(feed + "rcon.print(1)")
             count = json.loads(o._send(_lua_send(size, dict(mix or {}), start, across, vertical, seed + 1000 * (i - 1)))) or {}
-            now, dry = {"alive": size, "base": 0}, 0
+            now, dry = {"alive": size, "base": 0}, []
             for t in range(seconds):
                 o.advance(SECOND)
                 now = json.loads(o._send(feed + _LUA_LOOK))
-                dry = max(dry, now["dry"])
+                dry.append(now["dry"])
                 if not now["alive"] or now["base"]:
                     break
             r = json.loads(o._send(_LUA_READ))
@@ -237,10 +237,11 @@ def run_waves(design, layout, *, waves=(100,), evolution=0.5, mix=None, side="n"
                     fallen.append((name, (int(x // 1), int(y // 1)), i, round(tick / SECOND, 1)))
             held = not now["alive"] and not now["base"]
             rows.append(Wave(size=sum(count.values()), mix=tuple(sorted(count.items())), killed=sum(dict(r["killed"] or {}).values()), held=held,
-                             seconds=round(r["last"] / SECOND, 1), lost=tuple(sorted(lost.items())), base=now["base"], hurt=round(r["hurt"]),
+                             seconds=round(r["last"] / SECOND, 1) if held else float(len(dry)), lost=tuple(sorted(lost.items())), base=now["base"], hurt=round(r["hurt"]),
                              ammo=tuple(sorted(dict(r["ammo"] or {}).items())), fluid=round(r["fluid"]), energy=round(r["energy"], 1)))
-            if dry:
-                found.append(Finding("turret-empty", f"wave {i}", f"{dry} turrets had nothing to shoot at some time", step="waves", warning=True,
+            if any(dry):
+                found.append(Finding("turret-empty", f"wave {i}", f"up to {max(dry)} turrets at once had nothing to shoot, in {sum(map(bool, dry))} of the "
+                                     f"{len(dry)} seconds", step="waves", warning=True,
                                      advice="ammo={turret: item} and fluid= feed them by hand, or table= supplies the design's own nets"))
             if not held:
                 why = f"{now['base']} machines of the base fell" if now["base"] else f"{now['alive']} were alive after {seconds} s"
@@ -251,10 +252,11 @@ def run_waves(design, layout, *, waves=(100,), evolution=0.5, mix=None, side="n"
         found.append(Finding("not-watched", layout.name, f"{len(own) - got} entities of the layout were not found again", step="waves", warning=True))
     lines = [f"waves: from the {side}, evolution {evolution:g}, {across} tiles of front, seed {seed}, game {version}; {force}"]
     say = lambda kv: ", ".join(f"{v:g} {k}" for k, v in kv)                                                           # noqa: E731
+    fed = "; what the design's own nets brought is not counted" if table is not None else ""
     for i, w in enumerate(rows, 1):
         used = [*w.ammo, *([(fluid, w.fluid)] if w.fluid else []), *([("MJ", w.energy)] if w.energy else [])]
-        lines.append(f"  {i}. {w.size} ({say(w.mix)}): {'held' if w.held else 'LOST'} in {w.seconds:g} s, {w.killed} killed; lost {say(w.lost) or 'nothing'}, "
-                     f"{w.hurt:g} hit points down; used {say(used) or 'nothing counted'}")
+        lines.append(f"  {i}. {w.size} ({say(w.mix)}): {'held' if w.held else 'LOST'} {'in' if w.held else 'after'} {w.seconds:g} s, {w.killed} killed; lost {say(w.lost) or 'nothing'}, "
+                     f"{w.hurt:g} hit points down; used {say(used) or 'nothing'}{fed}")
     lines += [f.text() for f in found]
     return WaveRun(held=len(rows) == len(waves) and all(w.held for w in rows), waves=tuple(rows), lost=tuple(fallen), game_version=version,
                    findings=tuple(found), lines=tuple(lines))
