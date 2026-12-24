@@ -59,21 +59,12 @@ Read them and leave them as they are. Pieces from different bases will not join 
 
 - You are in a cloud session, in the toolkit's repository, already on the right branch. Use the toolkit as it is. Its `CLAUDE.md` is for
   the people building it, not for you, and `workbench/` is other work that you can ignore.
-- Save the goal as `keystone/GOAL.md` first, and read it again whenever you have lost the thread.
+- The goal is in `keystone/GOAL.md`. Read it again whenever you have lost the thread.
 - Everything of yours goes in `keystone/`, on a branch of your own named `claude/keystone-run`. Do not push to `main`. Leave everyone else's folders alone.
 - **This machine is temporary.** Commit and push after every finished step. Saves stay behind when the machine goes, so anything
   you need again must be rebuildable from your files. Write down how long that takes.
-- Setting up takes about a minute, and these steps have been tried on a clean copy. Run them from the repository, and keep them as a script
-  in your folder for the next machine:
-
-  ```
-  export FK_FACTORIO=$HOME/factorio-2.1.28/factorio/bin/x64/factorio
-  mkdir -p ~/factorio-2.1.28
-  curl -sSL https://factorio.com/get-download/2.1.28/headless/linux64 | tar -xJ -C ~/factorio-2.1.28
-  python3.12 tools/native_build.py                                     # the fast router
-  python3.12 -m fk sim start --kickoff --folder .game/keystone         # the map and the kit, as the save `start`
-  ```
-
+- `keystone/setup.sh` sets up a fresh machine in about a minute: the game (2.1.28), the fast router, and the start map as the save `start`. Every
+  shell then needs `export FK_FACTORIO=$HOME/factorio-2.1.28/factorio/bin/x64/factorio`.
 - The game folder goes under `.game/`, which git ignores. Use a separate one for each bench. Two or three games at once
   is plenty for a four-core machine.
 - `python3.12 -m fk help` is the guide, with pages on designs, make scripts and plans. `fk sim play` plays a plan, `fk sim table` shows
