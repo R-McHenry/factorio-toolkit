@@ -1,0 +1,3 @@
+fkp 3 vulcan_caps
+e d inserter 17,-76 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":16,"first_signal":{"name":"big-mining-drill","type":"item"}}'
+e f inserter 24,-67 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"foundry","type":"item"}}'

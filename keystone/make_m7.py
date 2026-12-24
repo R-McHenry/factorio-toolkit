@@ -75,6 +75,8 @@ for l in land:
     s = s.replace("lua/arm.lua", S + "/lua/arm.lua").replace("lua/route.lua", S + "/lua/route.lua").replace("out/cargo_nauvis.lua", S + "/out/cargo_nauvis.lua")
     s = s.replace("--file lua/", f"--file {S}/lua/").replace(f"{S}/{S}", S).replace("../spine/../spine", "../spine")
     out.append("  " + s)
+    if s == "when built works1": out.append("  paste out/vulcan_caps.fkp @0,0 ghosts force on vulcanus      # her makers of drills and foundries know an end")
+fkp("vulcan_caps", [f"d inserter 17,-76 W {LIM('big-mining-drill', 16)}", f"f inserter 24,-67 W {LIM('foundry', 20)}"])      # in the chain they went on for ever: 84 big drills and 28 foundries by hour 28, and all the thirty barrels, the engines and the concrete of every round with them
 ABOARD = "cargo-landing-pad:1,roboport:1,solar-panel:14,storage-chest:3,requester-chest:3,medium-electric-pole:18,inserter:3,construction-robot:50,logistic-robot:10,gun-turret:%d,firearm-magazine:%d" % (GUNS, ROUNDS)      # the first landing asks all this of the hub: the spider boards when it is there
 up = [f"on boardv repeat 5m when done foldv and stands spidertron >= 1 do game --file lua/spider.lua board x={SILO[0]} y={SILO[1]} ship=swallow aboard={ABOARD}",
       f"on upv repeat 10m when done foldv and stands radar < 1 do game --file lua/spider.lua launch x={SILO[0]} y={SILO[1]} platform=swallow with=spidertron",

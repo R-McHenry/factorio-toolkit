@@ -2497,6 +2497,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       m7_works1: paste ../spine/out/vulcanus.fkp @0,0 ghosts on vulcanus
       game --file spider.lua go 50,20 100,60 146,72 100,60 50,20 -2,-32     # it shows the ground the lines cross
       when built m7_works1
+      paste out/vulcan_caps.fkp @0,0 ghosts force on vulcanus      # her makers of drills and foundries know an end
       game --file out/cargo_vulcanus.lua pad=-10,-42 trip=3
       game --file out/cargo_vulcanus.lua hub=swallow trip=3
       m7_coal1v: paste ../spine/out/vulcan_coal.fkp @0,0 ghosts on vulcanus
