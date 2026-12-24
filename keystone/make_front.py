@@ -39,7 +39,8 @@ LAKE, NORTH, WEST = (296, -156), (344, -178), (204, -134)      # M10's ports: th
 def rounds(*ports, **kw): return [l for k, p in enumerate(ports) for l in (["  at +4m"] if k else []) + strike(p, **kw)]
 PORTS = ((302, 172), (240, 115), (195, -28), (232, 18), (278, -24), (404, 124))
 FRONT = ["[ when research logistic-system and made buffer-chest >= 9      # the far ports hold turrets, rounds and robots of their own (make_front.py)", "  decon 217,185,217,185      # the carriers' works asks for its own red circuits from here on: hour 21 had ninety-seven carriers and not one free", "  at +1m", "  paste out/carriers_ask.fkp @0,0 ghosts force", "  game --file ../spine/lua/limit.lua 218,188 100", "  f: paste out/front.fkp @0,0 ghosts force", "  save front", "]",
-         "[ when built f"] + [q for x, y in PORTS for q in ("  when have logistic-robot >= 50", f"  carry logistic-robot 50 in @{x},{y} --name roboport")] + ["]",
+         "[ when built f"] + [q for x, y in PORTS for q in ("  when have logistic-robot >= 50", f"  carry logistic-robot 50 in @{x},{y} --name roboport", "  at +2m")][:-1] + ["]",      # the stock must show what left it, or all six orders fall on the first fifty
+        
          "[ when built f      # and the nests that settle in reach of the stands are taken out"] + ["  e: paste out/front_east.fkp @0,0 ghosts force"] + rounds(NE1, MID) + ["  at +4m", "  when built e"] + rounds(NE3, SW) + ["  save struck"] + 3 * (["  at +3h      # and again, where new ones have settled: an order that finds none near does nothing"] + rounds(MID, NE1, NE3, SW)) + ["]"]
 if __name__ == "__main__":
     write("front", {"a": (NE1, 1), "b": (NE2, 1), "c": (SW, 1), "d": (MID, 1)}, [(524, -49, "medium-electric-pole", "dq"), (92, 161, "medium-electric-pole", "cq"), (496, -127, "big-electric-pole", "aq"), (533, -112, "medium-electric-pole", "bq")])

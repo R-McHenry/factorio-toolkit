@@ -2574,14 +2574,19 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ when built m7_f
       when have logistic-robot >= 50
       carry logistic-robot 50 in @302,172 --name roboport
+      at +2m
       when have logistic-robot >= 50
       carry logistic-robot 50 in @240,115 --name roboport
+      at +2m
       when have logistic-robot >= 50
       carry logistic-robot 50 in @195,-28 --name roboport
+      at +2m
       when have logistic-robot >= 50
       carry logistic-robot 50 in @232,18 --name roboport
+      at +2m
       when have logistic-robot >= 50
       carry logistic-robot 50 in @278,-24 --name roboport
+      at +2m
       when have logistic-robot >= 50
       carry logistic-robot 50 in @404,124 --name roboport
     ]
