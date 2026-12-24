@@ -1,0 +1,45 @@
+# belts.fk: runs of a whole bus at once, whatever the bus is (SPEC M45-M50). A bus is an interface, a row of belts across an
+# edge, and every module here takes yours as `of`: placed against a face it takes that face's, so it need not be written.
+#
+#   import Run, RightTurn, LeftTurn from "belts.fk"
+#   interface Bus { iron: out iron-plate   copper: out copper-plate   gears: out iron-gear-wheel | copper-cable }
+#   socket i: Bus @(0, 0, w)                              # the design's own edge
+#   plug o: Bus @(40, 30, s)
+#   a = Run<length=5> @i
+#   b = RightTurn<before=fit, after=fit> @a.o to o        # the sizes that end it on o
+#
+# Each keeps its belts in their order, and a turn keeps them side by side. `i` is where the items come in, `o` where they go out.
+
+# `length` tiles straight on.
+module Run<of, length = 4> box (0, 0) ($length - 1, width($of) - 1) {
+  socket i: $of @(0, 0, w)
+  plug o: $of @($length - 1, 0, e)
+  net run: i -> o
+}
+
+# To the right: `before` tiles straight on, the turn, `after` tiles more.
+module RightTurn<of, before = 0, after = 0> box (0, 0) ($before + width($of) - 1, $after + width($of) - 1) {
+  socket i: $of @(0, 0, w)
+  plug o: $of @($before + width($of) - 1, $after + width($of) - 1, s)
+  net run: i -> o
+}
+
+# To the left.
+module LeftTurn<of, before = 0, after = 0> box (0, 0 - $after) ($before + width($of) - 1, width($of) - 1) {
+  socket i: $of @(0, 0, w)
+  plug o: $of @($before, 0 - $after, n)
+  net run: i -> o
+}
+
+# A step to the side: `length` tiles on and `right` (or `left`) tiles over. The belts cross over one behind the other: 3
+# tiles more than the bus is wide are enough.
+module StepRight<of, length, right = 1> box (0, 0) ($length - 1, $right + width($of) - 1) {
+  socket i: $of @(0, 0, w)
+  plug o: $of @($length - 1, $right, e)
+  net run: i -> o
+}
+module StepLeft<of, length, left = 1> box (0, 0 - $left) ($length - 1, width($of) - 1) {
+  socket i: $of @(0, 0, w)
+  plug o: $of @($length - 1, 0 - $left, e)
+  net run: i -> o
+}

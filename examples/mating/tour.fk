@@ -1,10 +1,19 @@
-# A four-belt bus from the west edge to the south edge. Only q has a cell written; the rest stand by their faces.
-import Straight, Right, Left, Bus4 from "bus.fk"
+# A four-belt bus from the west edge to the south edge. Only q has a cell written; the rest stand by their faces. The
+# runs and turns are the library's, which take any bus: this one is Bus4.
+import Run, RightTurn, LeftTurn from "belts.fk"
+
+interface Bus4 {
+  iron: out iron-plate rate=7/s
+  copper: out copper-plate rate=7/s
+  steel: out steel-plate rate=7/s
+  green: out electronic-circuit rate=7/s
+}
+
 box (0, 0) (36, 36)
 socket i: Bus4 @(0, 0, w)
 plug o: Bus4 @(33, 36, s)
-s = Straight<length=5> @i
-r = Right<before=2, after=1> @s.o
-g = Straight<length=fit> @r.o to q.i
-q = Left<before=1, after=2> @(10, 20, rot 1)
-z = Right<before=fit, after=fit> @q.o to o
+s = Run<length=5> @i
+r = RightTurn<before=2, after=1> @s.o
+g = Run<length=fit> @r.o to q.i
+q = LeftTurn<of=Bus4, before=1, after=2> @(10, 20, rot 1)
+z = RightTurn<before=fit, after=fit> @q.o to o

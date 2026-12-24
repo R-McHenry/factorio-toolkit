@@ -1,0 +1,46 @@
+# sushi.fk: a sushi road is two belts side by side that carry many things, one belt each way. Every module here has the same
+# port on each side, so either crossing fits anywhere, and `of` is your road's interface, taken from the face a module stands
+# against. The road's two lanes have to be called `there` and `back`, and say what limits them (N8, N12):
+#
+#   import Run from "belts.fk"
+#   import Pass, Junction, End from "sushi.fk"
+#   interface Road {
+#     there: in iron-plate, copper-plate limited "the feeders stop at a count"
+#     back: out iron-plate, copper-plate limited "the feeders stop at a count"
+#   }
+#   p = Pass<of=Road> @(0, 0)
+#   east = Run<length=6> @p.e by i                       # a Run is a road too: `by` says which end meets it
+#   e = End @east.o
+#
+# Which crossing: roads that branch and never close a ring need no splitter: with Pass at every crossing and End at every end
+# the whole is one loop of belt. A closed block has a second loop inside it, and one Junction anywhere on the block joins the
+# two. Leave gaps on the belts: a lane that is full all the way round stops.
+
+# Four roads, no splitter: each road's belt turns the corner onto the next.
+module Pass<of> box (0, 0) (1, 1) {
+  plug n: $of @(0, 0, n)
+  plug e: $of @(1, 0, e)
+  plug s: $of @(1, 1, s)
+  plug w: $of @(0, 1, w)
+  net nw limited "the road's feeders": n.there -> w.back
+  net ws limited "the road's feeders": w.there -> s.back
+  net se limited "the road's feeders": s.there -> e.back
+  net en limited "the road's feeders": e.there -> n.back
+}
+
+# Four roads on a small ring of splitters, that lets items on and off every road.
+module Junction<of, belt = transport-belt, splitter = splitter> box (-2, -2) (7, 7) {
+  c = Literal<file="ents/sushi_junction.ent", belt=$belt, splitter=$splitter> @(0, 0)
+  plug n: $of @(2, -2, n)
+  plug e: $of @(7, 2, e)
+  plug s: $of @(3, 7, s)
+  plug w: $of @(-2, 3, w)
+  net mix limited "the road's feeders": n.there, e.there, s.there, w.there -> n.back, e.back, s.back, w.back
+}
+
+# The end of a road: what comes in goes back.
+module End<of, belt = transport-belt> box (0, 0) (0, 1) {
+  c = Literal<file="ents/sushi_end.ent", belt=$belt> @(0, 0)
+  plug a: $of @(0, 1, w)
+  net back limited "the road's feeders": a.there -> a.back
+}

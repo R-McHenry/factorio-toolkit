@@ -67,10 +67,10 @@ def load(path: str) -> Source:
 
     def resolve(importer, imp):
         beside = os.path.join(os.path.dirname(importer), imp.file)
-        if os.path.exists(beside):
+        if os.path.exists(beside) and os.path.abspath(beside) != importer:
             return os.path.abspath(beside)
-        lib = library_path(imp.file)
-        if lib:
+        lib = library_path(imp.file)                # a design may have the name of the library file it uses
+        if lib and os.path.abspath(lib) != importer:
             return os.path.abspath(lib)
         raise FkSyntaxError(importer, imp.line, f"import from {imp.file!r}: no such file beside "
                             "this one or in the library")

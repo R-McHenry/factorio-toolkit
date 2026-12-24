@@ -534,8 +534,11 @@ class _Parser:
         role = self.next()
         name = self.name(f"a {role.text}")
         self.expect(":", f"':' after the {role.text}'s name", _FORMS[role.text])
-        kind = self.word("an interface")
-        args = self.args()
+        param = self.peek().kind == "param"                     # M50: the interface a parameter names
+        kind = self.next() if param else self.word("an interface")
+        if param and self.at("<"):
+            self.err(self.peek(), f"{kind.text} brings its own values (M50)", f"{role.text} {name.text}: {kind.text} @(x, y, side)")
+        args = () if param else self.args()
         tok = self.peek()
         self.slanted = f"{role.text} {name.text}: a port at an angle"
         at = self.portat(name.text, "in")

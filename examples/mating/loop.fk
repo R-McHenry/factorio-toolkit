@@ -1,23 +1,30 @@
 # One giant loop: three intersections without splitters, on roads that never close a ring.
-import Pass, Arm, End from "road.fk"
+import Run from "belts.fk"
+import Pass, End from "sushi.fk"
+
+interface Road {
+  there: in iron-plate, copper-plate, iron-gear-wheel limited "the feeders stop at a count"
+  back: out iron-plate, copper-plate, iron-gear-wheel limited "the feeders stop at a count"
+}
+
 box (-20, -20) (40, 30)
-p = Pass @(0, 0)
-pn = Arm<length=6> @p.n by a
-pw = Arm<length=8> @p.w by a
-ps = Arm<length=5> @p.s by a
-pe = Arm<length=9> @p.e by a
-q = Pass @pe.b by w
-qn = Arm<length=5> @q.n by a
-qe = Arm<length=7> @q.e by a
-qs = Arm<length=6> @q.s by a
-r = Pass @qs.b by n
-re = Arm<length=6> @r.e by a
-rs = Arm<length=4> @r.s by a
-e1 = End @pn.b
-e2 = End @pw.b
-e3 = End @ps.b
-e4 = End @qn.b
-e5 = End @qe.b
-e6 = End @re.b
-e7 = End @rs.b
+p = Pass<of=Road> @(0, 0)
+pn = Run<length=6> @p.n by i
+pw = Run<length=8> @p.w by i
+ps = Run<length=5> @p.s by i
+pe = Run<length=9> @p.e by i
+q = Pass @pe.o by w
+qn = Run<length=5> @q.n by i
+qe = Run<length=7> @q.e by i
+qs = Run<length=6> @q.s by i
+r = Pass @qs.o by n
+re = Run<length=6> @r.e by i
+rs = Run<length=4> @r.s by i
+e1 = End @pn.o
+e2 = End @pw.o
+e3 = End @ps.o
+e4 = End @qn.o
+e5 = End @qe.o
+e6 = End @re.o
+e7 = End @rs.o
 e8 = End @r.w

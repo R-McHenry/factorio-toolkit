@@ -105,8 +105,15 @@ Modules that meet face to face (no gap, no net to write)
     gap = Straight<length=fit> @two.b to far.a                        # the length that closes the gap
 - `by NAME` says which face meets where more than one could: `@one.b by a`, `to far.a by b`.
 - An interface that reads the same from both sides (a two-way road) meets itself: plug to plug.
-- examples/mating has a four-belt bus, a science road, and a sushi road with two
-  intersections; SPEC.md M45-M49 says the rest.
+- The library has the straight, the turns and the step to the side of any bus: they take the interface of the face
+  they stand against, so only one that stands by a cell names it.
+    import Run, RightTurn, LeftTurn, StepRight, StepLeft from "belts.fk"
+    a = Run<length=8> @one.b
+    b = RightTurn<before=fit, after=fit> @a.o to far.a                # turn and lengths that end on the face
+  Yours can do the same: `module M<of> box (0, 0) (9, width($of) - 1) { socket i: $of @(0, 0, w) ... }`.
+- A sushi road, two belts that carry many things: Pass, Junction and End from "sushi.fk" are its crossings and its end.
+- examples/mating has a four-belt bus, a science road, and sushi roads with both
+  crossings; SPEC.md M45-M50 says the rest.
 
 Rails and trains
     import Cross, Straight, Branch, Split, Station from "rail.fk"     # the library's; no rail in any of them
