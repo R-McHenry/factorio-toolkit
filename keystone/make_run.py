@@ -2,7 +2,7 @@
     python3.12 keystone/make_run.py [FIRST [LAST]]     e.g. l1 m6: from the save l1 starts from, for a rehearsal of that stretch"""
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-STAGES = ["opening", "shelf", "mall", "shelf2", "science", "steel", "blue", "m1", "l1", "r1", "m3", "m4", "m8", "m5a", "m6"]
+STAGES = ["opening", "shelf", "mall", "shelf2", "science", "steel", "blue", "m1", "l1", "r1", "arms", "m3", "m4", "m8", "m5a", "m6"]
 def stage(name):
     t = open(os.path.join(HERE, name + ".plan")).read(); start, out, ons = None, [], []
     labels = set(re.findall(r"(?m)^[ \t\[(]*([A-Za-z_]\w*): ", t))
@@ -21,6 +21,7 @@ def run(first, last):
     for n in names:
         start, out, ons = stage(n); L.append(f"# ---- {n}")
         if n == first: begin = start; L += out; O += [o.replace(f" and built sv_{start}", "") for o in ons]
+        elif start == begin: L += out; O += [o.replace(f" and built sv_{start}", "") for o in ons]      # two stages from one save run side by side
         else: L += [f"[ when built sv_{start}", "  ("] + ["    " + l for l in out] + ["  )", "]"]; O += ons
     return begin, L, O
 if __name__ == "__main__":

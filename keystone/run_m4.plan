@@ -1,5 +1,5 @@
 # The run, m4 to m6, in one plan (written by make_run.py)
-from m3n
+from m3b
 # ---- m4
 [ # guards: rounds for every turret that holds fewer than 12 (written by make_raid.py)
   game --file lua/arm.lua 563,-159,571,-153 firearm-magazine=20 below=12

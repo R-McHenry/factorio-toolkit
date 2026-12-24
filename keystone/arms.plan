@@ -1,0 +1,64 @@
+# Military packs beside M3 (written by make_arms.py)
+from r1
+game --file ../spine/lua/first.lua stone-wall military-2 military-science-pack      # the queue is full by now: to its front
+[ when research military-science-pack
+  g: paste out/arms_grenades.fkp @0,0 ghosts
+  w: paste out/arms_walls.fkp @0,0 ghosts
+  k: paste out/arms_packs.fkp @0,0 ghosts
+]
+[ when built k      # the rounds: magazines, steel and copper in two lots
+  when have firearm-magazine >= 400 and have steel-plate >= 200
+  carry firearm-magazine 400 in @39,123 --name steel-chest
+  carry steel-plate 200 in @39,124 --name steel-chest
+  when have copper-plate >= 400
+  carry copper-plate 400 in @39,125 --name steel-chest
+  at +25m
+  when have firearm-magazine >= 400 and have steel-plate >= 200
+  carry firearm-magazine 400 in @39,123 --name steel-chest
+  carry steel-plate 200 in @39,124 --name steel-chest
+  when have copper-plate >= 400
+  carry copper-plate 400 in @39,125 --name steel-chest
+]
+[ when built g and built w and built k
+  when have grenade >= 200 and have stone-wall >= 400
+  carry grenade 100 in @39,127 --name steel-chest
+  carry stone-wall 200 in @39,128 --name steel-chest
+  carry grenade 100 in @39,120 --name steel-chest
+  carry stone-wall 200 in @39,121 --name steel-chest
+  at +1m
+  when have grenade >= 200 and have stone-wall >= 400
+  carry grenade 100 in @39,127 --name steel-chest
+  carry stone-wall 200 in @39,128 --name steel-chest
+  carry grenade 100 in @39,120 --name steel-chest
+  carry stone-wall 200 in @39,121 --name steel-chest
+  at +1m
+  when have grenade >= 200 and have stone-wall >= 400
+  carry grenade 100 in @39,127 --name steel-chest
+  carry stone-wall 200 in @39,128 --name steel-chest
+  carry grenade 100 in @39,120 --name steel-chest
+  carry stone-wall 200 in @39,121 --name steel-chest
+  at +1m
+  when have grenade >= 200 and have stone-wall >= 400
+  carry grenade 100 in @39,127 --name steel-chest
+  carry stone-wall 200 in @39,128 --name steel-chest
+  carry grenade 100 in @39,120 --name steel-chest
+  carry stone-wall 200 in @39,121 --name steel-chest
+]
+[ when made grenade >= 800
+  decon -23,86,-23,86
+  decon -17,86,-17,86
+]
+[ when made stone-wall >= 1600
+  decon 81,-9,81,-9
+]
+[ when made military-science-pack >= 200 and research rocket-silo
+  game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-4 physical-projectile-damage-4 physical-projectile-damage-5
+]
+[ when made military-science-pack >= 1600
+  save arms
+]
+[ when research physical-projectile-damage-5 and research weapon-shooting-speed-4
+  save arms5
+]
+on keep repeat 1m when alert no-research do research research-speed-3 low-density-structure processing-unit
+end +300m

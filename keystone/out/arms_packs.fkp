@@ -1,0 +1,27 @@
+fkp 3 arms_packs
+e a assembling-machine-2 42,128 recipe=military-science-pack
+e r assembling-machine-2 42,124 recipe=piercing-rounds-magazine
+e b assembling-machine-2 42,120 recipe=military-science-pack
+e ra inserter 42,126 N
+e rb inserter 42,122 S
+e oa inserter 44,128 W
+e ob inserter 44,120 W
+e p medium-electric-pole 40,126
+e q medium-electric-pole 40,122
+e t medium-electric-pole 44,130
+e ah0 inserter 40,127 W
+e ah1 inserter 40,128 W
+e rh0 inserter 40,123 W
+e rh1 inserter 40,124 W
+e rh2 inserter 40,125 W
+e bh0 inserter 40,120 W
+e bh1 inserter 40,121 W
+e ac0 steel-chest 39,127
+e ac1 steel-chest 39,128
+e rc0 steel-chest 39,123
+e rc1 steel-chest 39,124
+e rc2 steel-chest 39,125
+e bc0 steel-chest 39,120
+e bc1 steel-chest 39,121
+w 0 copper p q
+w 0 copper p t

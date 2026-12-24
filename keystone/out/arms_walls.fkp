@@ -1,0 +1,5 @@
+fkp 3 arms_walls
+e m assembling-machine-2 81,-11 recipe=stone-wall
+e h fast-inserter 81,-9 S
+e o inserter 81,-13 S
+e c passive-provider-chest 81,-14

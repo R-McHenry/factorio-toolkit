@@ -1,0 +1,12 @@
+fkp 3 arms_grenades
+e m0 assembling-machine-2 -23,88 recipe=grenade
+e h0 fast-inserter -23,86 N
+e o0 inserter -23,90 N
+e c0 passive-provider-chest -23,91
+e m1 assembling-machine-2 -17,88 recipe=grenade
+e h1 fast-inserter -17,86 N
+e o1 inserter -17,90 N
+e c1 passive-provider-chest -17,91
+e p medium-electric-pole -20,87
+e s medium-electric-pole -18,82
+w 0 copper s p
