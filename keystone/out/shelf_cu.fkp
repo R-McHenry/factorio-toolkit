@@ -255,43 +255,37 @@ e cu/row/4/h/out inserter -43,29
 e cucoal/l/b transport-belt -35,33 S
 e cucoal/l/h inserter -36,33 W filters='[{"comparator":"=","index":1,"name":"coal","quality":"normal"}]' use_filters=true
 e cucoal/l/req requester-chest -37,33 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"coal","quality":"normal"}],"index":1}]}'
-e ~cc/b0 transport-belt -57,23 S net=cc|
-e ~cc/b1 transport-belt -57,24 S net=cc|
-e ~cc/b2 transport-belt -57,25 S net=cc|
-e ~cc/b3 transport-belt -57,26 S net=cc|
-e ~cc/b4 transport-belt -57,27 S net=cc|
-e ~cc/b5 transport-belt -57,28 S net=cc|
-e ~cc/b6 transport-belt -57,29 S net=cc|
-e ~cc/b7 transport-belt -57,30 E net=cc|
-e ~cc/lb0 transport-belt -35,34 S net=cc
-e ~cc/lb1 transport-belt -35,35 W net=cc
-e ~cc/lb2 transport-belt -36,35 W net=cc
-e ~cc/lb3 transport-belt -37,35 net=cc
-e ~cc/lb4 transport-belt -37,28 net=cc
-e ~cc/lb5 transport-belt -37,27 net=cc
-e ~cc/lb6 transport-belt -37,26 net=cc
-e ~cc/lb7 transport-belt -37,25 net=cc
-e ~cc/lb8 transport-belt -37,24 net=cc
-e ~cc/lb9 transport-belt -37,23 W net=cc
-e ~cc/lb10 transport-belt -38,23 W net=cc
-e ~cc/lb11 transport-belt -39,23 W net=cc
-e ~cc/lb12 transport-belt -40,23 W net=cc
-e ~cc/lb13 transport-belt -41,23 W net=cc
-e ~cc/lb14 transport-belt -42,23 W net=cc
-e ~cc/lb15 transport-belt -43,23 W net=cc
-e ~cc/lb16 transport-belt -44,23 W net=cc
-e ~cc/lb17 transport-belt -45,23 W net=cc
-e ~cc/lb18 transport-belt -46,23 W net=cc
-e ~cc/lb19 transport-belt -47,23 W net=cc
-e ~cc/lb20 transport-belt -48,23 W net=cc
-e ~cc/lb21 transport-belt -49,23 W net=cc
-e ~cc/lb22 transport-belt -50,23 W net=cc
-e ~cc/lb23 transport-belt -51,23 W net=cc
-e ~cc/lb24 transport-belt -52,23 W net=cc
-e ~cc/lb25 transport-belt -53,23 W net=cc
-e ~cc/lb26 transport-belt -54,23 W net=cc
-e ~cc/lb27 transport-belt -55,23 W net=cc
-e ~cc/lb28 transport-belt -56,23 W net=cc
-e ~cc/lu0 underground-belt -37,34 net=cc ug=in
-e ~cc/lu1 underground-belt -37,29 net=cc ug=out
-e ~cc/z0 transport-belt -57,22 S net=cc
+e ~cc/b0 transport-belt -57,39 W net=cc|
+e ~cc/b1 transport-belt -58,39 net=cc|
+e ~cc/b2 transport-belt -58,38 net=cc|
+e ~cc/b3 transport-belt -58,37 net=cc|
+e ~cc/b4 transport-belt -58,36 net=cc|
+e ~cc/b5 transport-belt -58,35 net=cc|
+e ~cc/b6 transport-belt -58,34 net=cc|
+e ~cc/b7 transport-belt -58,33 net=cc|
+e ~cc/b8 transport-belt -58,32 net=cc|
+e ~cc/b9 transport-belt -58,31 net=cc|
+e ~cc/b10 transport-belt -58,30 E net=cc|
+e ~cc/b11 transport-belt -57,30 E net=cc|
+e ~cc/lb0 transport-belt -35,40 W net=cc
+e ~cc/lb1 transport-belt -36,40 W net=cc
+e ~cc/lb2 transport-belt -37,40 W net=cc
+e ~cc/lb3 transport-belt -38,40 W net=cc
+e ~cc/lb4 transport-belt -39,40 W net=cc
+e ~cc/lb5 transport-belt -40,40 W net=cc
+e ~cc/lb6 transport-belt -41,40 W net=cc
+e ~cc/lb7 transport-belt -42,40 W net=cc
+e ~cc/lb8 transport-belt -43,40 W net=cc
+e ~cc/lb9 transport-belt -44,40 W net=cc
+e ~cc/lb10 transport-belt -45,40 W net=cc
+e ~cc/lb11 transport-belt -46,40 W net=cc
+e ~cc/lb12 transport-belt -47,40 W net=cc
+e ~cc/lb13 transport-belt -48,40 W net=cc
+e ~cc/lb14 transport-belt -49,40 W net=cc
+e ~cc/lb15 transport-belt -56,40 W net=cc
+e ~cc/lb16 transport-belt -57,40 net=cc
+e ~cc/lu0 underground-belt -35,34 S net=cc ug=in
+e ~cc/lu1 underground-belt -35,39 S net=cc ug=out
+e ~cc/lu2 underground-belt -50,40 W net=cc ug=in
+e ~cc/lu3 underground-belt -55,40 W net=cc ug=out
+e ~cc/z0 transport-belt -56,39 W net=cc
