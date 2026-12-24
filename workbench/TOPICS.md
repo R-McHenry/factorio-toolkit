@@ -72,6 +72,10 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
 
 - **A factory that builds itself, as one linear program:** at each moment, how many machines stand and what they run, all from one stock.
   Runs on the base game, to a rocket. Machines are real numbers, nothing has a place, belts take no time.
+- **Kinds of run:** a person, a robot swarm and a scripted run place at very different speeds, so that is a setting. Also run with no build time and free
+  movement: the limit of production alone.
+- **Belts without a layout:** a proven least number of belt tiles for a block of machines, and a second limit from carrying items over a distance.
+- **Later, a discrete version:** whole machines, and every inserter at every machine counted as part of the plan.
 - **Next, Space Age:** every machine, quality, module and beacon choice is one more *way* to make a thing, and the program can weigh thousands of
   ways at once. What it cannot weigh (order of research and planets, what to skip) goes to a random search on top, which keeps the best plan of
   each kind instead of one best plan.

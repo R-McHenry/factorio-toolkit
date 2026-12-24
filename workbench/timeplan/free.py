@@ -3,6 +3,9 @@ Machines times step length is a product of two unknowns, so it is solved as a ru
 from sched import *
 from run import spread
 INF = highspy.kHighsInf
+#: technologies the silo does not ask for, but that pay for themselves: {tech: the step to open it in, for a file that has none}
+EXTRA = {'electric-mining-drill': 5}
+FAST = __import__('os').environ.get('FAST', '1') == '1'
 class Free(Sched):
     def __init__(self, goal, techs, n, **kw): super().__init__(goal, techs, [1.0] * n, **kw)
     def ready(self, T, dt0, N0=None):
@@ -14,9 +17,10 @@ class Free(Sched):
             t = x[-1]
             if x[0] in ('hand craft', 'player'): h.changeRowBounds(i, -INF, 0.0); h.changeCoeff(i, self.D[t], -1.0)
             else: self.prod.append((i, t, [(j, c) for j, c in rows[i] if j in Nc]))
-        for k, v in T.items(): self.put(k, v)
+        [self.put(k, v) for k, v in T.items() if v and k in self.T]       # 0: nothing asks for it
         for t in range(self.n): h.changeColCost(self.D[t], 1.0)
         for k in self.op: h.changeColCost(self.col['late', k], 2e4)
+        if FAST: h.setOptionValue('solver', 'ipm'); h.setOptionValue('run_crossover', 'off')
         h.changeColCost(self.done, -2e5); self.dt = np.array(dt0, float); return self
     def around(self, dt, N, trust):
         """The products as they are near this point; ``trust``: how far a step may stretch or shrink."""
@@ -34,7 +38,7 @@ class Free(Sched):
         """With the lengths held: an ordinary linear program, so an honest answer. How much of the goal is reached?"""
         self.around(dt, np.zeros(len(self.lo)), 0.0); st = self.step(); return self.v[self.done], sum(self.v[self.col['late', k]] for k in self.op), st
 if __name__ == '__main__':
-    G = {'rocket-silo': 1, 'rocket-part': 100}; TC = closure('rocket-silo'); f, n, secs = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]); out = sys.argv[4]; t0 = time.time(); g = json.load(open(f)); T = {k: min(n - 1, max(1, round(v * n / g['n']))) for k, v in g['T'].items()}; total = g['total'] * 60 * 1.05
+    G = {'rocket-silo': 1, 'rocket-part': 100}; TC = closure('rocket-silo') | {k for x in EXTRA for k in closure(x)}; f, n, secs = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]); out = sys.argv[4]; t0 = time.time(); g = json.load(open(f)); T = {k: min(n - 1, max(1, round(v * n / g['n']))) for k, v in (EXTRA | g['T']).items() if v}; total = g['total'] * 60 * 1.05
     S = Free(G, TC, n).ready(T, [x * 1.001 for x in g['dt']] if 'dt' in g else grid(total, n)); d = S.fixed(S.dt); print(f'start {sum(S.dt) / 60:.0f} min: {d}', f'{time.time() - t0:.1f} s', flush=True); dt, N, trust, best = S.dt.copy(), S.v.copy(), 0.25, sum(S.dt) if d[0] > 0.999 and d[1] < 1e-4 else 1e9; bd = dt.copy()
     while time.time() - t0 < secs and trust > 0.01:
         S.around(dt, N, trust); st = S.step(); new = np.array([S.v[c] for c in S.D]); say = sum(new); v0 = S.v.copy(); d = S.fixed(new); k = 0

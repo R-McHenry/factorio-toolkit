@@ -5,7 +5,7 @@ recipes they run, what the player makes and mines by hand, what gets built, and 
 goes through one stock. It is a *relaxation*: nothing has a place, belts take no time, a machine changes recipe for free.
 So with the same figures no real run can be faster. What a machine costs beyond itself (belts, hands, poles, the player's
 time to put them down) is a table, ``WITH``: the one place where space comes in."""
-import collections, json, math, sys, time
+import collections, json, math, os, sys, time
 import numpy as np, highspy
 from scipy.sparse import csc_matrix
 D = json.load(open('/home/user/work/overhaul/van/write/script-output/data-raw-dump.json'))
@@ -16,11 +16,26 @@ KIND = {'burner-mining-drill': (0.25, 0, 150e3, ('mine',)), 'electric-mining-dri
         'stone-furnace': (1, 0, 90e3, ('smelting',)), 'steel-furnace': (2, 0, 90e3, ('smelting',)), 'electric-furnace': (2, 186e3, 0, ('smelting',)),
         'assembling-machine-1': (0.5, 77.5e3, 0, ('crafting', 'basic-crafting', 'advanced-crafting')), 'assembling-machine-2': (0.75, 155e3, 0, ('crafting', 'basic-crafting', 'advanced-crafting', 'crafting-with-fluid')),
         'chemical-plant': (1, 217e3, 0, ('chemistry',)), 'oil-refinery': (1, 434e3, 0, ('oil-processing',)), 'lab': (1, 62e3, 0, ('lab',)), 'rocket-silo': (1, 258e3, 0, ('rocket-building',)), 'offshore-pump': (1, 0, 0, ('water',)), 'steam-engine': (1, 0, 0, ('power',))}
+#: machines the player feeds and empties by hand: no belts, but they take the player's time
+ITEM = {'hand-fed drill': 'burner-mining-drill', 'hand-fed furnace': 'stone-furnace'}
+#: what kind of run it is: seconds for each thing placed (0.5 a person, 1/60 a scripted run, 0 the limit of production alone)
+ACT = float(os.environ.get('ACT', 0.5))
+TEND = ACT / 10                    # seconds of the player for each second one of them works
+for _k, _i in ITEM.items(): KIND[_k] = KIND[_i]
 #: what goes down with a machine, and how many things that is for the player to place
-WITH = {'electric-mining-drill': {'transport-belt': 3, 'small-electric-pole': 0.5}, 'stone-furnace': {'inserter': 2, 'transport-belt': 4, 'small-electric-pole': 0.5}, 'steel-furnace': {'inserter': 2, 'transport-belt': 4, 'small-electric-pole': 0.5},
+WITH = {'burner-mining-drill': {'transport-belt': 4, 'inserter': 1}, 'electric-mining-drill': {'transport-belt': 3, 'small-electric-pole': 0.5}, 'stone-furnace': {'inserter': 2, 'transport-belt': 4, 'small-electric-pole': 0.5}, 'steel-furnace': {'inserter': 2, 'transport-belt': 4, 'small-electric-pole': 0.5},
         'electric-furnace': {'inserter': 2, 'transport-belt': 6, 'small-electric-pole': 0.5}, 'assembling-machine-1': {'inserter': 3, 'transport-belt': 8, 'small-electric-pole': 1}, 'assembling-machine-2': {'inserter': 3, 'transport-belt': 8, 'small-electric-pole': 1},
         'chemical-plant': {'inserter': 2, 'transport-belt': 6, 'pipe': 8, 'small-electric-pole': 1}, 'oil-refinery': {'pipe': 30, 'small-electric-pole': 1}, 'pumpjack': {'pipe': 20, 'small-electric-pole': 2}, 'lab': {'inserter': 2, 'transport-belt': 4, 'small-electric-pole': 0.5},
         'steam-engine': {'boiler': 0.5, 'offshore-pump': 0.05, 'pipe': 2, 'inserter': 0.5, 'transport-belt': 1}}
+#: the least a machine can do with: one inserter for each input or output it does not handle itself, belts shared by the rows on both sides.
+#: Counted on paper from the sizes of the machines, not from layouts that were built.
+LEAN = {'burner-mining-drill': {'transport-belt': 1, 'inserter': 1}, 'electric-mining-drill': {'transport-belt': 1.5, 'small-electric-pole': 0.5}, 'stone-furnace': {'inserter': 2, 'transport-belt': 2, 'small-electric-pole': 0.33},
+        'steel-furnace': {'inserter': 2, 'transport-belt': 2, 'small-electric-pole': 0.33}, 'electric-furnace': {'inserter': 2, 'transport-belt': 3, 'small-electric-pole': 0.5}, 'assembling-machine-1': {'inserter': 2, 'transport-belt': 3, 'small-electric-pole': 0.5},
+        'assembling-machine-2': {'inserter': 2, 'transport-belt': 3, 'small-electric-pole': 0.5}, 'chemical-plant': {'inserter': 2, 'transport-belt': 3, 'pipe': 2, 'small-electric-pole': 0.5}, 'oil-refinery': {'pipe': 10, 'small-electric-pole': 0.5},
+        'pumpjack': {'pipe': 10, 'small-electric-pole': 1}, 'lab': {'inserter': 1, 'transport-belt': 1.5, 'small-electric-pole': 0.33}, 'steam-engine': {'boiler': 0.5, 'offshore-pump': 0.05, 'inserter': 0.5, 'transport-belt': 0.75}}
+#: `none`: items are where they are wanted at once
+WITH = {'full': WITH, 'lean': LEAN, 'none': {'steam-engine': {'boiler': 0.5, 'offshore-pump': 0.05}}}[os.environ.get('INFRA', 'lean')]
+if os.environ.get('INFRA') == 'none': TEND = 0.0
 START = {'iron-plate': 8, 'wood': 1, 'burner-mining-drill': 1, 'stone-furnace': 1}
 OIL = 20.0                         # crude a second from one pumpjack (a 200% field)
 class Tech: pass
@@ -43,7 +58,7 @@ def recipes(techs):
     R['pump oil'] = ({}, {'crude-oil': OIL}, 1, ('oil',), 'oil-gathering'); R['pump water'] = ({}, {'water': 1200}, 1, ('water',), 'steam-power')
     return R
 class Plan:
-    def __init__(self, goal, techs, dts, act=0.5, rate_goal=None, extra=WITH, keep=None, hand=1.0, early=False, big=400):
+    def __init__(self, goal, techs, dts, act=ACT, rate_goal=None, extra=WITH, keep=None, hand=1.0, early=False, big=400):
         # `early`: what is put down or learned in a step counts for all of that step. No real run can do better, so the answer is a true bound.
         self.dt = dts; n = len(dts); self.n = n; self.techs = sorted(techs); R = recipes(techs)
         want = set(goal) | set(KIND) | {i for w in extra.values() for i in w} | {i['name'] if isinstance(i, dict) else i[0] for k in techs if D['technology'][k].get('unit') for i in D['technology'][k]['unit']['ingredients']} | {'lab', 'coal'} | {(D['technology'][k].get('research_trigger') or {}).get('item') for k in techs} - {None}
@@ -83,7 +98,7 @@ class Plan:
             for o in ('iron-ore', 'copper-ore', 'coal', 'stone', 'wood'): out[o].append((('dig', o, t), 0.5 if o != 'wood' else 4.0))   # a second of digging
             for f in FUEL: out[f].append((('burn', f, t), -1))
             for k in kinds:
-                out[k].append((('put', k, t), -1))
+                out[ITEM.get(k, k)].append((('put', k, t), -1))
                 for q, a in extra.get(k, {}).items(): out[q].append((('put', k, t), -a))
             for k in self.techs:
                 u = T[k].get('unit')
@@ -97,7 +112,7 @@ class Plan:
             row([(('x', r, k, t), KIND[k][1] / 1e6) for r, k in run] + [(('N', 'steam-engine', t), -0.9)] + ([(('put', 'steam-engine', t), -0.9)] if early else []) + ([(('N', 'lab', t), 0.062)]), -math.inf, 0, ('power', t))
             row([(('x', r, k, t), (KIND[k][2] + KIND[k][1]) * dt / 1e6) for r, k in run] + [(('N', 'lab', t), 0.062 * dt)] + [(('burn', f, t), -v / 1e6) for f, v in FUEL.items()], -math.inf, 0, ('fuel', t))
             row([(('h', r, t), 1) for r in hands], -math.inf, dt * hand, ('hand craft', t))
-            row([(('dig', o, t), 1) for o in ('iron-ore', 'copper-ore', 'coal', 'stone', 'wood')] + [(('put', k, t), act * (1 + sum(extra.get(k, {}).values()))) for k in kinds], -math.inf, dt, ('player', t))
+            row([(('dig', o, t), 1) for o in ('iron-ore', 'copper-ore', 'coal', 'stone', 'wood')] + [(('put', k, t), act * (1 + sum(extra.get(k, {}).values()))) for k in kinds] + [(('x', r, k, t), TEND * dt) for r, k in run if k in ITEM], -math.inf, dt, ('player', t))
             for k in self.techs:
                 row([(('z', k, t), 1)] + [(('f', k, s), -1) for s in range(t + bool(early))], -math.inf, 0)
                 if t: row([(('z', k, t), 1), (('z', k, t - 1), -1)], 0, math.inf)
@@ -115,7 +130,7 @@ class Plan:
                         if q == r: self.big[r, k, t] = row([(('x', r, k, t), 1), (('z', v[4], t), -big)], -math.inf, 0)
                     if r in hands: row([(('h', r, t), 1), (('z', v[4], t), -dts[t] * hand)], -math.inf, 0)
         for i in self.items: self.fix(('S', i, 0), START.get(i, 0) if i not in ('burner-mining-drill', 'stone-furnace') else 0)
-        for k in kinds: self.fix(('N', k, 0), START.get(k, 0))
+        for k in kinds: self.fix(('N', k, 0), START.get(ITEM[k], 0) if k in ITEM else 0)
         self.done = var(('done',), 0, 1)
         for i, a in goal.items():
             if i in self.techs: row([(('f', i, t), 1) for t in range(n)] + [(('done',), -1)], 0, math.inf)
