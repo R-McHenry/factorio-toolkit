@@ -96,6 +96,14 @@ paste out/fuel_tap.fkp @0,0 ghosts
   when have advanced-circuit >= 9
   carry advanced-circuit 9 in @289,191 --name steel-chest
   when made requester-chest >= 43
+  recipe @286,190 assembling-machine-2 requester-chest
+  when have steel-chest >= 5
+  carry steel-chest 5 in @289,189 --name steel-chest
+  when have electronic-circuit >= 15
+  carry electronic-circuit 15 in @289,190 --name steel-chest
+  when have advanced-circuit >= 5
+  carry advanced-circuit 5 in @289,191 --name steel-chest
+  when made requester-chest >= 48
   recipe @286,190 assembling-machine-2 storage-chest
   when have steel-chest >= 6
   carry steel-chest 6 in @289,189 --name steel-chest
@@ -302,7 +310,11 @@ paste out/fuel_tap.fkp @0,0 ghosts
   request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 foundry=5 calcite=1000      # and robots take them to the labs (labs_more)
   save m7
 ]
+[ when research logistic-system and made requester-chest >= 6
+  paste out/clean.fkp @0,0 ghosts      # clean air for the nests' sake (make_clean.py)
+]
 on tails repeat 15m when done sent do game --file lua/tails.lua      # the last few of a list
+on clean repeat 10m when research efficiency-module and made efficiency-module >= 12 do game --file lua/clean.lua efficiency-module electric-mining-drill pumpjack big-mining-drill assembling-machine-2 assembling-machine-1 chemical-plant oil-refinery      # what holds no module yet, drills first, as far as the stock goes
 on keep repeat 1m when alert no-research do research radar repair-pack space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba circuit-network efficiency-module speed-module-2      # none that wants military packs: nobody makes those now, and what stands at the head of the queue without its packs stops all twenty labs
 on boardv repeat 5m when done foldv and stands spidertron >= 1 do game --file lua/spider.lua board x=286 y=178 ship=swallow aboard=cargo-landing-pad:1,roboport:1,solar-panel:14,storage-chest:3,requester-chest:3,medium-electric-pole:18,inserter:3,construction-robot:50,logistic-robot:10,gun-turret:190,firearm-magazine:1600
 on upv repeat 10m when done foldv and stands radar < 1 do game --file lua/spider.lua launch x=286 y=178 platform=swallow with=spidertron

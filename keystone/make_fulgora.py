@@ -20,7 +20,7 @@ def concrete(n, first="  recipe @62,37 assembling-machine-2 concrete"):
 PADC = ["  when have concrete >= 200", "  carry concrete 200 in @289,195 --name steel-chest"]
 def pad(total): return job("c", "cargo-landing-pad", 1, total)[:-1] + PADC + [f"  when made cargo-landing-pad >= {total}"]
 one = ["[ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)"] + job("b", "fast-transport-belt", 170, 170) + job("b", "fast-transport-belt", 170, 340) + job("b", "offshore-pump", 4, 4) + job("b", "steam-engine", 8, 8) + job("b", "fast-splitter", 1, 1)
-two = ["[ # bench c"] + pad(3) + [l.replace("copper-cable >= 340", "copper-cable >= 290") for l in job("c", "copper-cable", 340, 0)] + job("c", "lightning-rod", 22, 22) + job("c", "boiler", 4, 4) + job("c", "substation", 3, 4) + job("c", "requester-chest", 6, 49) + job("c", "storage-chest", 4, 10)
+two = ["[ # bench c"] + pad(3) + [l.replace("copper-cable >= 340", "copper-cable >= 290") for l in job("c", "copper-cable", 340, 0)] + job("c", "lightning-rod", 22, 22) + job("c", "boiler", 4, 4) + job("c", "substation", 3, 4) + job("c", "requester-chest", 6, 54) + job("c", "storage-chest", 4, 10)
 # accumulators in the silo's maker, batteries off M4's robot works; the bulk hands' four goods in the silo maker's chests
 three = ["[ # the silo's maker: accumulators"] + job("a", "accumulator", 120, 120)
 t = open(os.path.join(HERE, S, "spine.plan")).read().split("\n")

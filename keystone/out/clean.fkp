@@ -1,0 +1,39 @@
+fkp 3 clean
+e m0 assembling-machine-2 191,166 recipe=efficiency-module
+e a0 fast-inserter 190,168 S
+e o0 inserter 192,168 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"efficiency-module","type":"item"}}'
+e r0 requester-chest 190,169 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
+e p0 passive-provider-chest 192,169
+e q0 medium-electric-pole 191,168
+e m1 assembling-machine-2 194,166 recipe=efficiency-module
+e a1 fast-inserter 193,168 S
+e o1 inserter 195,168 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"efficiency-module","type":"item"}}'
+e r1 requester-chest 193,169 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
+e p1 passive-provider-chest 195,169
+e q1 medium-electric-pole 194,168
+e m2 assembling-machine-2 197,166 recipe=efficiency-module
+e a2 fast-inserter 196,168 S
+e o2 inserter 198,168 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"efficiency-module","type":"item"}}'
+e r2 requester-chest 196,169 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
+e p2 passive-provider-chest 198,169
+e q2 medium-electric-pole 197,168
+e m3 assembling-machine-2 200,166 recipe=efficiency-module
+e a3 fast-inserter 199,168 S
+e o3 inserter 201,168 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"efficiency-module","type":"item"}}'
+e r3 requester-chest 199,169 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"electronic-circuit","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
+e p3 passive-provider-chest 201,169
+e q3 medium-electric-pole 200,168
+e m4 assembling-machine-2 203,166 recipe=piercing-rounds-magazine
+e a4 fast-inserter 202,168 S
+e o4 inserter 204,168 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e r4 requester-chest 202,169 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"firearm-magazine","quality":"normal"},{"comparator":"=","count":25,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e p4 passive-provider-chest 204,169
+e q4 medium-electric-pole 203,168
+e old1 medium-electric-pole 183,165
+e old2 medium-electric-pole 209,171
+w 0 copper q0 q1
+w 0 copper q1 q2
+w 0 copper q2 q3
+w 0 copper q3 q4
+w 0 copper old1 q0
+w 0 copper q4 old2

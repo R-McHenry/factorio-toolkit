@@ -87,7 +87,7 @@ from m7
   carry electronic-circuit 18 in @289,194 --name steel-chest
   when have advanced-circuit >= 6
   carry advanced-circuit 6 in @289,195 --name steel-chest
-  when made requester-chest >= 49
+  when made requester-chest >= 54
   recipe @286,194 assembling-machine-2 storage-chest
   when have steel-chest >= 4
   carry steel-chest 4 in @289,193 --name steel-chest
