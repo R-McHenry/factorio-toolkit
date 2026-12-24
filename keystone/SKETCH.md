@@ -20,16 +20,16 @@ Written by `sketch.py`, which holds the data and checks it. Rates are items a se
 | L2 | Red, green and blue doubled, 60 labs | 6.7 to 7.7 | lab 0.5, red 0.5, green 0.5, blue 0.5 | iron 9.75, copper 5, crude 30, power 8 | labs-60 |  |  | new bus | RedGreen, BluePacks, RedCircuits, LabRow (finished modules); nothing sited |
 | M4 | Rocket parts on plain machines: structures, blue circuits, rocket fuel, 0.3 a second each | 6.7 to 7.7 | lds 0.3, pu 0.3, rf 0.3 | iron 11, copper 18, coal 1.5, crude 60, power 20 | processing-units modules |  | 1000 | 170..316, 92..245; its own seven wells | BlueCircuits, Structures, RocketFuel, Refinery3: 0.37, 0.3 and 0.3 a second measured on M1's base with M3, put down free |
 | M6 | First silo, white science, two freighters | 7.7 to 8.9 | white 0.5, launch 0.0055 | lds 0.28, pu 0.28, rf 0.28, power 6 | silo freighters space | 10 | 3000 | 286,178 | Silo (drawn in m4.fk) |
-| M7 | Vulcanus | 8.9 to 12.5 | metal 1, tungsten 0.3 | - | foundries tungsten | 30 | 1000 | its own |  |
-| M8 | Fulgora | 8.9 to 12.5 | electro 1, holmium 0.6 | - | em-plants superconductor holmium-known | 30 | 1000 | its own |  |
-| M9 | Gleba | 8.9 to 14.0 | agri 1, carbonfibre 0.4 | - | biolab-eggs bioflux carbon-known | 30 | 1500 | its own |  |
+| M7 | Vulcanus | 8.9 to 12.5 | metal 0.6, tungsten 0.3 | - | foundries tungsten | 30 | 1000 | Spine's site, 4,-85 | Spine's works put down free: 36 packs a minute, 18 launches and the silo's parts |
+| M8 | Fulgora | 8.9 to 12.5 | electro 0.29, holmium 0.6 | - | em-plants superconductor holmium-known | 30 | 1000 | Spine's site, -46,-104 | Spine's works put down free: 17 packs a minute, 24 launches and the silo's parts |
+| M9 | Gleba | 8.9 to 14.0 | agri 0.5, carbonfibre 0.4 | - | biolab-eggs bioflux carbon-known | 30 | 1500 | its own |  |
 | M8b | The second far oil and the next iron field | 8.9 to 9.9 | crude 153, iron 30 | power 10 |  |  |  | -202,-618 (4.6M); 460,-224 |  |
 | M10 | Home rebuilt with foundries and plants: purple and yellow for the first time, 60 of each pack | 12.5 to 15.0 | iron 50, copper 45, lds 0.8, pu 1.17, rf 0.8, launch 0.016, red 0.5, green 0.5, blue 0.5, purple 1, yellow 1, white 0.5, steel 5, crude 60, military 0.5 | iron 39, copper 42, stone 2.5, crude 220, power 165 | four-silos beacons electric-furnaces pumpjack-modules | 10 | 1500 | beside the silos; the bus's south | LowDensity (0.85/s measured), 2 x Processors, RocketFuel, four silos: benched together, 58 launches an hour on 13 iron, 21 copper and 140 crude a second |
 | M11 | Biolabs | 15.0 to 15.7 | lab 1 | power 20 | biolabs |  | 4500 | where the labs were |  |
-| M12 | A ship for Aquilo, and Aquilo | 15.7 to 19.2 | cryo 1, lithium 0.8, quantum 0.55, power 100 | pu 0.2 | quantum fusion | 70 | 10000 | its own | FusionPlant (100 MW measured), Quantum<6> (414 in the first 12 minutes on the bench) |
-| M13 | The ship's research | 19.2 to 20.7 | - | - | railgun edge-known |  | 12500 | the biolabs |  |
-| B2 | The shipyard: Ram built and loaded | 20.7 to 22.7 | - | lds 0.61, pu 0.61 | ram | 410 |  | over Nauvis | Ram: 3,780 floor, 20 railguns; its own power, fluids and ammunition not drawn |
-| B1 | The voyage | 22.7 to 24.7 | - | - | THE-EDGE |  |  | Fulgora, Aquilo, the edge | flown whole from Nauvis: 86.5 minutes, 2 of 2 without a loss, on stand-ins S1 to S6 |
+| M12 | A ship for Aquilo, and Aquilo | 15.7 to 19.2 | cryo 0.4, lithium 0.8, quantum 0.55, power 100 | pu 0.2 | quantum fusion | 70 | 10000 | Spine's site at 0,0; brine at 79..92, 2..17 | FusionPlant (100 MW measured), Quantum<6> (414 in the first 12 minutes on the bench); Spine's works with brine to spare: 24 packs a minute, 31 launches and concrete, silo. Lithium only with speed-2 modules and four beacons at each of three brine wells |
+| M13 | The ship's research | 19.2 to 21.2 | - | - | railgun edge-known |  | 12500 | the biolabs |  |
+| B2 | The shipyard: Ram built and loaded | 21.2 to 23.2 | - | lds 0.61, pu 0.61 | ram | 410 |  | over Nauvis | Ram: 3,780 floor, 20 railguns; its own power, fluids and ammunition not drawn |
+| B1 | The voyage | 23.2 to 25.2 | - | - | THE-EDGE |  |  | Fulgora, Aquilo, the edge | flown whole from Nauvis: 86.5 minutes, 2 of 2 without a loss, on stand-ins S1 to S6 |
 
 **It ends at hour 25** with 590 launches and 38,985 units of research.
 

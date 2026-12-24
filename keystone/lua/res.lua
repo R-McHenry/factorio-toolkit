@@ -1,0 +1,4 @@
+-- reading: the resources of SURFACE by kind and patch of 32 cells: cells, amount, and the drills on them
+local s, g = game.surfaces[ARGS.words[1]], {} for _, e in pairs(s.find_entities_filtered{type = "resource"}) do local k = e.name .. " " .. math.floor(e.position.x / 32) * 32 .. "," .. math.floor(e.position.y / 32) * 32 g[k] = g[k] or {0, 0} g[k][1] = g[k][1] + 1 g[k][2] = g[k][2] + e.amount end
+for k, v in pairs(g) do rcon.print(k .. ": " .. v[1] .. " cells, " .. v[2]) end
+local st = {} for k, v in pairs(defines.entity_status) do st[v] = k end for _, e in pairs(s.find_entities_filtered{type = "mining-drill"}) do rcon.print("drill " .. e.name .. " " .. math.floor(e.position.x) .. "," .. math.floor(e.position.y) .. " " .. st[e.status] .. " on " .. (e.mining_target and e.mining_target.name .. " " .. e.mining_target.amount or "nothing")) end

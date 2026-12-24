@@ -4,7 +4,7 @@ The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what 
 the real base before it. **Bench**: alone, on free input. *Estimated*: arithmetic. The real run has not been started, and most stages after M4 are not drawn.
 
 ## The hand plan
-`sketch.py` holds the whole run as data and checks it (needs, flows, research, and since this session launches against silos); `python3.12 keystone/sketch.py` rewrites `SKETCH.md`. 25 stages, about 25 hours, 590 launches, no holes. It checks needs, flows, launches against silos and research against labs.
+`sketch.py` holds the whole run as data and checks it (needs, flows, research, and since this session launches against silos); `python3.12 keystone/sketch.py` rewrites `SKETCH.md`. 25 stages, about 26 hours, 590 launches, no holes. It checks needs, flows, launches against silos, research against labs, and each planet's packs against the time left for them.
 Changed on 24 December, second session:
 - **Purple and yellow science moved behind foundries** (M4 to M10). Nothing before Vulcanus and Fulgora asks for them in the game's tree. M4 now makes only rocket parts. Both old iron holes closed by this.
 - **The raid (M2) comes before the far copper (M3)**: without it the base was taken apart in 15 minutes.
@@ -24,7 +24,8 @@ Changed on 24 December, second session:
 | M3: far copper and coal | **played from M2**: 2 hours 2 minutes with 40 robots, standing at 7:37:40; then **1,861 copper plates a minute** (31 a second). After eight minutes the plate belts were full, since nothing takes them yet, and biters began to take the mine apart: nests had grown back in new places during the build |
 | M4: rocket parts, robots, silo | **whole-base test** on M1 with M3 and stand-ins S7 to S9: 18 structures and 17 to 19 processing units a minute, with rocket fuel to match, while the robot works beside them filled its chest of 50 robots; on the drawing before the last coal drills **a finished rocket stood in the silo**. Not built from ghosts yet (`m4.plan` is written, never played) |
 | M10, M12: LowDensity, Processors, Quantum, FusionPlant | modules on the **bench**; the stages round them *estimated* |
-| M5 to M9, M8b, M11, M13, B2 | *estimated*, nothing drawn |
+| M7, M8, M12: Vulcanus, Fulgora, Aquilo | Spine's works **measured free on our map's planets**; nothing of our own drawn |
+| M5, M6, M9, M8b, M11, M13, B2, L1, L2, R1 | *estimated*, nothing sited |
 | B1: the voyage | the ship built and loaded free: **from Nauvis by Fulgora and Aquilo to the edge in 86.5 minutes, 2 of 2 with every railgun, gun and bay and the whole floor** |
 
 ## The ship
@@ -41,7 +42,8 @@ In no order; the plan is open from both ends.
 - **A standing guard for the far copper.** Free test: six stands of twelve turrets (`guard_free.plan`) kept every belt and drill for 50 minutes, but the mine was idle for most of it. Not a stage yet.
 - **M4 from ghosts** (`m4.plan`, never played). Concrete and the silo's own maker are not drawn.
 - **What feeds the launch yard**: 13 iron, 21 copper, 4.5 plastic and 89 light oil a second at one place. Foundries and refineries for it are arithmetic.
-- **A planet's works.** Spine has rehearsed all four; what each takes in launches and hours is still a guess here.
+- **The planets** (`notes/planets.md`). Spine's works put down free: Vulcanus 36 packs a minute and Fulgora 17, enough for our bill; Aquilo 4, held by one brine well, and 24 with brine to spare. To draw: beacons at Aquilo's three wells and a
+  power source to carry them. Landing, fighting and hours of building are still guesses.
 - **Ram aboard**: fluids, power, ammunition works. Quantum with six plants made 414 in its first 12 minutes on the bench, so Ram's 3,750 or so take under two hours; what feeds it on Aquilo is not drawn.
 
 ## Known gaps

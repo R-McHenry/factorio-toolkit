@@ -23,16 +23,18 @@ stage("M3", "Far copper and its smelters; the seven wells; stone", "M2 R1", 1.05
 stage("L2", "Red, green and blue doubled, 60 labs", "M3", 1, "lab=.5 red=.5 green=.5 blue=.5", "iron=9.75 copper=5 crude=30 power=8", "labs-60", "labs-30", where="new bus", module="RedGreen, BluePacks, RedCircuits, LabRow (finished modules); nothing sited")
 stage("M4", "Rocket parts on plain machines: structures, blue circuits, rocket fuel, 0.3 a second each", "M3", 1, "lds=.3 pu=.3 rf=.3", "iron=11 copper=18 coal=1.5 crude=60 power=20", "processing-units modules", "acid lubricant", research=1000, where="170..316, 92..245; its own seven wells", module="BlueCircuits, Structures, RocketFuel, Refinery3: 0.37, 0.3 and 0.3 a second measured on M1's base with M3, put down free")
 stage("M6", "First silo, white science, two freighters", "M4", 1.2, "white=.5 launch=.0055", "lds=.28 pu=.28 rf=.28 power=6", "silo freighters space", "processing-units robots-many", launches=10, research=3000, where="286,178", module="Silo (drawn in m4.fk)")
-stage("M7", "Vulcanus", "M6", 3.6, "metal=1 tungsten=.3", "", "foundries tungsten", "freighters armed-spider space", launches=30, research=1000, where="its own")
-stage("M8", "Fulgora", "M6", 3.6, "electro=1 holmium=.6", "", "em-plants superconductor holmium-known", "freighters space", launches=30, research=1000, where="its own")
-stage("M9", "Gleba", "M6", 5.1, "agri=1 carbonfibre=.4", "", "biolab-eggs bioflux carbon-known", "freighters space armed-spider", launches=30, research=1500, where="its own")
+stage("M7", "Vulcanus", "M6", 3.6, "metal=.6 tungsten=.3", "", "foundries tungsten", "freighters armed-spider space", launches=30, research=1000, where="Spine's site, 4,-85", module="Spine's works put down free: 36 packs a minute, 18 launches and the silo's parts")
+stage("M8", "Fulgora", "M6", 3.6, "electro=.29 holmium=.6", "", "em-plants superconductor holmium-known", "freighters space", launches=30, research=1000, where="Spine's site, -46,-104", module="Spine's works put down free: 17 packs a minute, 24 launches and the silo's parts")
+stage("M9", "Gleba", "M6", 5.1, "agri=.5 carbonfibre=.4", "", "biolab-eggs bioflux carbon-known", "freighters space armed-spider", launches=30, research=1500, where="its own")
 stage("M8b", "The second far oil and the next iron field", "M6", 1, "crude=153 iron=30", "power=10", "", "land-cleared robots-many", where="-202,-618 (4.6M); 460,-224")
 stage("M10", "Home rebuilt with foundries and plants: purple and yellow for the first time, 60 of each pack", "M7 M8 M8b M5", 2.5, "iron=50 copper=45 lds=.8 pu=1.17 rf=.8 launch=.016 red=.5 green=.5 blue=.5 purple=1 yellow=1 white=.5 steel=5 crude=60 military=.5", "iron=39 copper=42 stone=2.5 crude=220 power=165", "four-silos beacons electric-furnaces pumpjack-modules", "foundries em-plants modules nuclear", launches=10, research=1500, where="beside the silos; the bus's south", module="LowDensity (0.85/s measured), 2 x Processors, RocketFuel, four silos: benched together, 58 launches an hour on 13 iron, 21 copper and 140 crude a second")
 stage("M11", "Biolabs", "M9 M10", .7, "lab=1", "power=20", "biolabs", "biolab-eggs modules", research=4500, where="where the labs were")
-stage("M12", "A ship for Aquilo, and Aquilo", "M11", 3.5, "cryo=1 lithium=.8 quantum=.55 power=100", "pu=.2", "quantum fusion", "foundries em-plants carbon-known holmium-known four-silos", launches=70, research=10000, where="its own", module="FusionPlant (100 MW measured), Quantum<6> (414 in the first 12 minutes on the bench)")
-stage("M13", "The ship's research", "M12", 1.5, "", "", "railgun edge-known", "biolabs quantum", research=12500, where="the biolabs")
+stage("M12", "A ship for Aquilo, and Aquilo", "M11", 3.5, "cryo=.4 lithium=.8 quantum=.55 power=100", "pu=.2", "quantum fusion", "foundries em-plants carbon-known holmium-known four-silos", launches=70, research=10000, where="Spine's site at 0,0; brine at 79..92, 2..17", module="FusionPlant (100 MW measured), Quantum<6> (414 in the first 12 minutes on the bench); Spine's works with brine to spare: 24 packs a minute, 31 launches and concrete, silo. Lithium only with speed-2 modules and four beacons at each of three brine wells")
+stage("M13", "The ship's research", "M12", 2, "", "", "railgun edge-known", "biolabs quantum", research=12500, where="the biolabs")
 stage("B2", "The shipyard: Ram built and loaded", "M13", 2, "", "lds=.61 pu=.61", "ram", "railgun fusion four-silos", launches=410, where="over Nauvis", module="Ram: 3,780 floor, 20 railguns; its own power, fluids and ammunition not drawn")
 stage("B1", "The voyage", "B2", 2, "", "", "THE-EDGE", "ram edge-known", mark="e", where="Fulgora, Aquilo, the edge", module="flown whole from Nauvis: 86.5 minutes, 2 of 2 without a loss, on stand-ins S1 to S6")
+# planet packs over the whole bill, in units (lab/endgame.py), and how many of them are used before biolabs, which take half a pack a unit
+NEED = {"metal": (9000, 0), "electro": (8500, 0), "agri": (14300, 2000), "cryo": (5500, 0)}
 PACKS = "red green blue purple yellow military white metal electro agri cryo".split()
 def check():
     at, have, flow, holes, end = {}, {}, defaultdict(float), [], {}
@@ -60,6 +62,10 @@ def check():
     for s in sorted(S, key=lambda s: end[s["id"]]):
         t = end[s["id"]]; asked = sum(o["research"] for o in S if end[o["id"]] <= t + 1e-6); can = sum((t - b) * 3600 * r for b, r in lab if b < t)
         if s["research"] and end[s["id"]] > 3.2 and asked > can * 1.02: holes.append(f"{s['id']} ({s['name']}): {asked:,} units of research asked for by hour {t:.1f}, and the labs can have done {can:,.0f}")
+    last = end["M13"]
+    for k, (n, early) in NEED.items():
+        need = early + (n - early) / 2; got = sum((last - end[s["id"]]) * 3600 * s["gives"][k] for s in S if k in s["gives"])
+        if need > got: holes.append(f"{k} packs: {need:,.0f} wanted by hour {last:.1f} with biolabs, and {got:,.0f} can have been made")
     done, launch = sum(s["research"] for s in S), sum(s["launches"] for s in S)
     if done < 31000: holes.append(f"research: the stages do {done:,} units, the bill is 31,000: {31000 - done:,} have no stage")
     return holes, end, flow, launch, done

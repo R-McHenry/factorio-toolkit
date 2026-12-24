@@ -56,3 +56,5 @@
 - A plan that adds up its research and never asks how fast the labs are is wrong everywhere at once. Any total in the sketch needs a rate beside it: launches, research, then robots.
 - What a played base really does is worth a look even when the play was about something else: M3's record held the labs' real rate all along.
 - A bench with "research ALL" has productivity the plan never buys. `lua/plain.lua` takes it back.
+- A works that melts the water for its own steam dies of one module too many, and cannot start again. Its load needs a margin, or its melters a source apart.
+- Give a works one thing it lacks for free and look what it does next: brine for nothing showed in ten minutes what Aquilo is worth and what holds it.

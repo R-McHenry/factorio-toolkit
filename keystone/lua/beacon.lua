@@ -1,0 +1,8 @@
+-- the bench only: a powered pumpjack on a well made for it on Nauvis with two MODULE and N beacons of two; its speed bonus after a second. ARGS set MODULE N | read
+local s, F, w = game.surfaces.nauvis, game.forces.player, ARGS.words local X, Y = -200, -200
+if w[1] == "set" then s.request_to_generate_chunks({X, Y}, 1) s.force_generate_chunk_requests() for _, e in pairs(s.find_entities_filtered{area = {{X - 15, Y - 15}, {X + 15, Y + 15}}}) do if e.valid then e.destroy() end end
+  local t = {} for i = -15, 15 do for j = -15, 15 do t[#t + 1] = {name = "grass-1", position = {X + i, Y + j}} end end s.set_tiles(t) s.create_entity{name = "crude-oil", position = {X, Y}, amount = 300000}
+  local p = s.create_entity{name = "pumpjack", position = {X, Y}, force = F} p.get_module_inventory().insert{name = w[2], count = 2}
+  local e = s.create_entity{name = "electric-energy-interface", position = {X + 8, Y + 8}, force = F} e.power_production = 1e6 e.electric_buffer_size = 1e9 e.energy = 1e9 s.create_entity{name = "substation", position = {X + 2, Y + 8}, force = F} s.create_entity{name = "substation", position = {X - 8, Y - 8}, force = F}  s.create_entity{name = "substation", position = {X + 8, Y - 4}, force = F}
+  local k = 0 for _, d in ipairs{{-4, 0}, {4, 0}, {0, 4}, {0, -4}} do if k < tonumber(w[3]) then local b = s.create_entity{name = "beacon", position = {X + d[1], Y + d[2]}, force = F} b.get_module_inventory().insert{name = w[2], count = 2} k = k + 1 end end rcon.print("set") return end
+local p = s.find_entities_filtered{name = "pumpjack", position = {X, Y}}[1] rcon.print("speed bonus " .. math.floor(p.speed_bonus * 100) .. "%")

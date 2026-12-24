@@ -1,0 +1,4 @@
+-- reading: what still waits as a ghost on SURFACE, by kind, and the requests of its requester chests. ARGS SURFACE
+local s, g = game.surfaces[ARGS.words[1]], {} for _, e in pairs(s.find_entities_filtered{type = {"entity-ghost", "tile-ghost"}}) do g[e.ghost_name] = (g[e.ghost_name] or 0) + 1 end rcon.print("ghosts " .. serpent.line(g))
+for _, e in pairs(s.find_entities_filtered{name = {"requester-chest", "cargo-landing-pad"}}) do local o = {} for _, p in pairs(e.get_logistic_point()) do for _, f in pairs(p.filters or {}) do o[#o + 1] = f.name .. " " .. f.count end end rcon.print(e.name .. " " .. math.floor(e.position.x) .. "," .. math.floor(e.position.y) .. ": " .. table.concat(o, ", "):sub(1, 260)) end
+for _, e in pairs(s.find_entities_filtered{name = {"heating-tower"}}) do rcon.print("tower " .. math.floor(e.position.x) .. "," .. math.floor(e.position.y) .. " " .. math.floor(e.temperature)) end
