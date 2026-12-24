@@ -1,0 +1,25 @@
+fkp 3 rockets
+e w67 pipe 67,30
+e w68 pipe 68,30
+e w69 pipe 69,30
+e w70 pipe 70,30
+e w71 pipe 71,30
+e w72 pipe 72,30
+e x chemical-plant 73,32 recipe=explosives
+e xa inserter 72,34 S
+e xb inserter 74,34 S
+e ca steel-chest 72,35
+e cb steel-chest 74,35
+e h inserter 75,32 W
+e m assembling-machine-2 77,32 recipe=rocket
+e mi inserter 77,34 S
+e ci steel-chest 77,35
+e o inserter 79,32 W
+e co passive-provider-chest 80,32
+e p medium-electric-pole 73,34
+e q medium-electric-pole 76,34
+e old medium-electric-pole 65,35
+e t inserter 59,31 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"sulfur","type":"item"}}'
+e tc passive-provider-chest 60,31
+w 0 copper old p
+w 0 copper p q

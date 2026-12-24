@@ -1,0 +1,278 @@
+T advanced-asteroid-processing | agricultural-science-pack production-science-pack utility-science-pack | advanced-metallic-asteroid-crushing advanced-carbonic-asteroid-crushing advanced-oxide-asteroid-crushing advanced-thruster-fuel advanced-thruster-oxidizer
+T advanced-circuit | plastics | advanced-circuit
+T advanced-combinators | circuit-network chemical-science-pack | selector-combinator
+T advanced-material-processing | steel-processing logistic-science-pack | steel-furnace
+T advanced-material-processing-2 | advanced-material-processing chemical-science-pack | electric-furnace
+T advanced-oil-processing | chemical-science-pack | advanced-oil-processing heavy-oil-cracking light-oil-cracking solid-fuel-from-heavy-oil solid-fuel-from-light-oil
+T agricultural-science-pack | bioflux-processing bacteria-cultivation artificial-soil | agricultural-science-pack
+T agriculture | planet-discovery-gleba | agricultural-tower nutrients-from-spoilage
+T artificial-soil | yumako jellynut | artificial-yumako-soil artificial-jellynut-soil
+T artillery | military-4 metallurgic-science-pack radar | artillery-wagon artillery-turret artillery-shell
+T artillery-shell-damage-1 | artillery | 
+T artillery-shell-range-1 | artillery | 
+T artillery-shell-speed-1 | artillery | 
+T asteroid-productivity | advanced-asteroid-processing | 
+T asteroid-reprocessing | metallurgic-science-pack | metallic-asteroid-reprocessing oxide-asteroid-reprocessing carbonic-asteroid-reprocessing
+T atomic-bomb | military-4 kovarex-enrichment-process rocketry | atomic-bomb
+T automated-rail-transportation | railway | train-stop rail-signal rail-chain-signal
+T automation | automation-science-pack | assembling-machine-1 long-handed-inserter
+T automation-2 | automation steel-processing logistic-science-pack | assembling-machine-2
+T automation-3 | speed-module production-science-pack electric-engine | assembling-machine-3
+T automation-science-pack | steam-power electronics | automation-science-pack
+T automobilism | logistics-2 engine | car
+T bacteria-cultivation | bioflux | copper-bacteria-cultivation iron-bacteria-cultivation
+T battery | sulfur-processing | battery
+T battery-equipment | battery solar-panel-equipment | battery-equipment
+T battery-mk2-equipment | battery-equipment power-armor utility-science-pack | battery-mk2-equipment
+T battery-mk3-equipment | battery-mk2-equipment electromagnetic-science-pack | battery-mk3-equipment
+T belt-immunity-equipment | solar-panel-equipment | belt-immunity-equipment
+T big-mining-drill | foundry electric-mining-drill | big-mining-drill
+T biochamber | yumako jellynut | biochamber nutrients-from-yumako-mash burnt-spoilage pentapod-egg
+T bioflux | biochamber | bioflux nutrients-from-bioflux
+T bioflux-processing | bioflux | bioplastic rocket-fuel-from-jelly biosulfur biolubricant coal-synthesis
+T biolab | biter-egg-handling production-science-pack utility-science-pack uranium-processing | biolab
+T biter-egg-handling | captivity | biter-egg nutrients-from-biter-egg
+T braking-force-1 | railway chemical-science-pack | 
+T braking-force-2 | braking-force-1 | 
+T braking-force-3 | braking-force-2 production-science-pack | 
+T braking-force-4 | braking-force-3 | 
+T braking-force-5 | braking-force-4 | 
+T braking-force-6 | braking-force-5 utility-science-pack | 
+T braking-force-7 | braking-force-6 | 
+T bulk-inserter | fast-inserter logistics-2 advanced-circuit | bulk-inserter
+T calcite-processing | planet-discovery-vulcanus | acid-neutralisation steam-condensation simple-coal-liquefaction
+T captive-biter-spawner | cryogenic-science-pack biter-egg-handling kovarex-enrichment-process | captive-biter-spawner
+T captivity | agricultural-science-pack military-3 rocketry | capture-robot-rocket
+T carbon-fiber | agricultural-science-pack | carbon-fiber
+T chemical-science-pack | advanced-circuit sulfur-processing | chemical-science-pack
+T circuit-network | logistic-science-pack | arithmetic-combinator decider-combinator constant-combinator power-switch programmable-speaker display-panel iron-stick
+T cliff-explosives | explosives military-science-pack metallurgic-science-pack | cliff-explosives
+T coal-liquefaction | metallurgic-science-pack | coal-liquefaction
+T concrete | advanced-material-processing automation-2 | concrete hazard-concrete refined-concrete refined-hazard-concrete iron-stick
+T construction-robotics | robotics | roboport passive-provider-chest storage-chest construction-robot
+T cryogenic-plant | lithium-processing | cryogenic-plant fluoroketone fluoroketone-cooling
+T cryogenic-science-pack | cryogenic-plant | cryogenic-science-pack
+T defender | military-science-pack | defender-capsule
+T destroyer | military-4 distractor speed-module | destroyer-capsule
+T discharge-defense-equipment | laser-turret military-3 power-armor solar-panel-equipment | discharge-defense-equipment
+T distractor | defender military-3 laser | distractor-capsule
+T effect-transmission | processing-unit production-science-pack | beacon
+T efficiency-module | modules | efficiency-module
+T efficiency-module-2 | efficiency-module space-science-pack | efficiency-module-2
+T efficiency-module-3 | efficiency-module-2 agricultural-science-pack | efficiency-module-3
+T electric-energy-accumulators | electric-energy-distribution-1 battery | accumulator
+T electric-energy-distribution-1 | steel-processing logistic-science-pack | medium-electric-pole big-electric-pole iron-stick
+T electric-energy-distribution-2 | electric-energy-distribution-1 chemical-science-pack | substation
+T electric-engine | lubricant | electric-engine-unit
+T electric-mining-drill | automation-science-pack | electric-mining-drill
+T electric-weapons-damage-1 | destroyer | 
+T electric-weapons-damage-2 | electric-weapons-damage-1 space-science-pack | 
+T electric-weapons-damage-3 | electric-weapons-damage-2 tesla-weapons | 
+T electric-weapons-damage-4 | electric-weapons-damage-3 | 
+T electromagnetic-plant | holmium-processing | electromagnetic-plant superconductor supercapacitor electrolyte
+T electromagnetic-science-pack | electromagnetic-plant | electromagnetic-science-pack
+T electronics |  | copper-cable electronic-circuit lab inserter small-electric-pole
+T elevated-rail | concrete production-science-pack | rail-support rail-ramp
+T energy-shield-equipment | solar-panel-equipment military-science-pack | energy-shield-equipment
+T energy-shield-mk2-equipment | energy-shield-equipment military-4 electromagnetic-science-pack power-armor | energy-shield-mk2-equipment
+T engine | steel-processing logistic-science-pack | engine-unit
+T epic-quality | agricultural-science-pack utility-science-pack quality-module | 
+T exoskeleton-equipment | processing-unit electric-engine solar-panel-equipment | exoskeleton-equipment
+T explosive-rocketry | rocketry military-3 | explosive-rocket
+T explosives | sulfur-processing | explosives
+T fast-inserter | automation-science-pack | fast-inserter
+T fish-breeding | tree-seeding | fish-breeding nutrients-from-fish
+T fission-reactor-equipment | utility-science-pack power-armor military-science-pack nuclear-power | fission-reactor-equipment
+T flamethrower | flammables military-science-pack | flamethrower flamethrower-ammo flamethrower-turret
+T flammables | oil-processing | 
+T fluid-handling | automation-2 engine | storage-tank pump barrel water-barrel empty-water-barrel sulfuric-acid-barrel empty-sulfuric-acid-barrel crude-oil-barrel empty-crude-oil-barrel heavy-oil-barrel empty-heavy-oil-barrel light-oil-barrel empty-light-oil-barrel petroleum-gas-barrel empty-petroleum-gas-barrel lubricant-barrel empty-lubricant-barrel fluoroketone-cold-barrel empty-fluoroketone-cold-barrel fluoroketone-hot-barrel empty-fluoroketone-hot-barrel
+T fluid-wagon | railway fluid-handling | fluid-wagon
+T follower-robot-count-1 | defender | 
+T follower-robot-count-2 | follower-robot-count-1 | 
+T follower-robot-count-3 | follower-robot-count-2 chemical-science-pack | 
+T follower-robot-count-4 | follower-robot-count-3 destroyer | 
+T follower-robot-count-5 | follower-robot-count-4 space-science-pack production-science-pack | 
+T foundation | cryogenic-science-pack | foundation
+T foundry | calcite-processing tungsten-carbide | foundry molten-iron-from-lava molten-copper-from-lava concrete-from-molten-iron casting-low-density-structure iron-ore-melting copper-ore-melting casting-iron casting-steel casting-copper casting-iron-gear-wheel casting-iron-stick casting-pipe casting-pipe-to-ground casting-copper-cable
+T fusion-reactor | quantum-processor | fusion-reactor fusion-generator fusion-power-cell
+T fusion-reactor-equipment | fusion-reactor fission-reactor-equipment | fusion-reactor-equipment
+T gate | stone-wall military-2 | gate
+T gun-turret | automation-science-pack | gun-turret
+T health | agricultural-science-pack utility-science-pack | 
+T heating-tower | planet-discovery-gleba | heating-tower heat-pipe heat-exchanger steam-turbine
+T heavy-armor | military steel-processing | heavy-armor
+T holmium-processing | recycling | holmium-solution holmium-plate
+T inserter-capacity-bonus-1 | bulk-inserter | 
+T inserter-capacity-bonus-2 | inserter-capacity-bonus-1 | 
+T inserter-capacity-bonus-3 | inserter-capacity-bonus-2 chemical-science-pack | 
+T inserter-capacity-bonus-4 | inserter-capacity-bonus-3 production-science-pack | 
+T inserter-capacity-bonus-5 | inserter-capacity-bonus-4 | 
+T inserter-capacity-bonus-6 | inserter-capacity-bonus-5 | 
+T inserter-capacity-bonus-7 | inserter-capacity-bonus-6 utility-science-pack | 
+T jellynut | agriculture | jellynut-processing iron-bacteria
+T kovarex-enrichment-process | uranium-processing space-science-pack | kovarex-enrichment-process nuclear-fuel
+T lamp | automation-science-pack | small-lamp
+T land-mine | explosives military-science-pack | land-mine
+T landfill | logistic-science-pack | landfill
+T landing-pad-unloading-bay | space-science-pack | landing-pad-unloading-bay
+T laser | battery chemical-science-pack | 
+T laser-shooting-speed-1 | laser military-science-pack | 
+T laser-shooting-speed-2 | laser-shooting-speed-1 | 
+T laser-shooting-speed-3 | laser-shooting-speed-2 | 
+T laser-shooting-speed-4 | laser-shooting-speed-3 | 
+T laser-shooting-speed-5 | laser-shooting-speed-4 utility-science-pack | 
+T laser-shooting-speed-6 | laser-shooting-speed-5 | 
+T laser-shooting-speed-7 | laser-shooting-speed-6 | 
+T laser-turret | laser military-science-pack | laser-turret
+T laser-weapons-damage-1 | laser military-science-pack | 
+T laser-weapons-damage-2 | laser-weapons-damage-1 | 
+T laser-weapons-damage-3 | laser-weapons-damage-2 | 
+T laser-weapons-damage-4 | laser-weapons-damage-3 | 
+T laser-weapons-damage-5 | laser-weapons-damage-4 utility-science-pack | 
+T laser-weapons-damage-6 | laser-weapons-damage-5 | 
+T laser-weapons-damage-7 | laser-weapons-damage-6 space-science-pack | 
+T legendary-quality | cryogenic-science-pack epic-quality | 
+T lightning-collector | electromagnetic-science-pack | lightning-collector
+T lithium-processing | planet-discovery-aquilo | lithium lithium-plate
+T logistic-robotics | robotics | roboport passive-provider-chest storage-chest logistic-robot
+T logistic-science-pack | automation-science-pack | logistic-science-pack
+T logistic-system | space-science-pack | active-provider-chest requester-chest buffer-chest
+T logistics | automation-science-pack | underground-belt splitter
+T logistics-2 | logistics logistic-science-pack | fast-transport-belt fast-underground-belt fast-splitter
+T logistics-3 | production-science-pack lubricant | express-transport-belt express-underground-belt express-splitter
+T low-density-structure | advanced-material-processing chemical-science-pack | low-density-structure
+T low-density-structure-productivity | production-science-pack metallurgic-science-pack | 
+T lubricant | advanced-oil-processing | lubricant
+T mech-armor | electromagnetic-science-pack power-armor-mk2 | mech-armor
+T metallurgic-science-pack | tungsten-steel | metallurgic-science-pack
+T military | automation-science-pack | submachine-gun shotgun shotgun-shell
+T military-2 | military steel-processing logistic-science-pack | piercing-rounds-magazine grenade
+T military-3 | chemical-science-pack military-science-pack | poison-capsule slowdown-capsule piercing-shotgun-shell
+T military-4 | military-3 utility-science-pack explosives | cluster-grenade combat-shotgun
+T military-science-pack | military-2 stone-wall | military-science-pack
+T mining-productivity-1 | advanced-circuit | 
+T mining-productivity-2 | mining-productivity-1 chemical-science-pack | 
+T mining-productivity-3 | mining-productivity-2 production-science-pack | 
+T modular-armor | heavy-armor advanced-circuit | modular-armor
+T modules | advanced-circuit | 
+T night-vision-equipment | solar-panel-equipment | night-vision-equipment
+T nuclear-fuel-reprocessing | nuclear-power production-science-pack | nuclear-fuel-reprocessing
+T nuclear-power | uranium-processing | nuclear-reactor heat-exchanger heat-pipe steam-turbine uranium-fuel-cell
+T oil-gathering | fluid-handling | pumpjack
+T oil-processing | oil-gathering | oil-refinery chemical-plant basic-oil-processing solid-fuel-from-petroleum-gas
+T overgrowth-soil | biter-egg-handling production-science-pack utility-science-pack | overgrowth-yumako-soil overgrowth-jellynut-soil
+T personal-laser-defense-equipment | laser-turret military-3 low-density-structure power-armor solar-panel-equipment | personal-laser-defense-equipment
+T personal-roboport-equipment | construction-robotics solar-panel-equipment | personal-roboport-equipment
+T personal-roboport-mk2-equipment | personal-roboport-equipment electromagnetic-science-pack utility-science-pack | personal-roboport-mk2-equipment
+T physical-projectile-damage-1 | military | 
+T physical-projectile-damage-2 | physical-projectile-damage-1 logistic-science-pack | 
+T physical-projectile-damage-3 | physical-projectile-damage-2 military-science-pack | 
+T physical-projectile-damage-4 | physical-projectile-damage-3 | 
+T physical-projectile-damage-5 | physical-projectile-damage-4 chemical-science-pack | 
+T physical-projectile-damage-6 | physical-projectile-damage-5 utility-science-pack | 
+T physical-projectile-damage-7 | physical-projectile-damage-6 space-science-pack | 
+T planet-discovery-aquilo | rocket-turret advanced-asteroid-processing heating-tower asteroid-reprocessing electromagnetic-science-pack | ammoniacal-solution-separation solid-fuel-from-ammonia ammonia-rocket-fuel ice-platform
+T planet-discovery-fulgora | space-platform-thruster electric-energy-accumulators | lightning-rod
+T planet-discovery-gleba | space-platform-thruster landfill | 
+T planet-discovery-vulcanus | space-platform-thruster | 
+T plastic-bar-productivity | agricultural-science-pack production-science-pack | 
+T plastics | oil-processing | plastic-bar
+T power-armor | modular-armor electric-engine processing-unit | power-armor
+T power-armor-mk2 | power-armor military-4 speed-module efficiency-module | power-armor-mk2
+T processing-unit | chemical-science-pack | processing-unit
+T processing-unit-productivity | electromagnetic-science-pack production-science-pack | 
+T production-science-pack | productivity-module advanced-material-processing-2 railway | production-science-pack
+T productivity-module | modules | productivity-module
+T productivity-module-2 | productivity-module space-science-pack | productivity-module-2
+T productivity-module-3 | productivity-module-2 biter-egg-handling | productivity-module-3
+T promethium-science-pack | biter-egg-handling stellar-discovery-solar-system-edge | promethium-science-pack
+T quality-module | modules | quality-module
+T quality-module-2 | quality-module space-science-pack | quality-module-2
+T quality-module-3 | quality-module-2 electromagnetic-science-pack | quality-module-3
+T quantum-processor | cryogenic-science-pack | quantum-processor
+T radar | automation-science-pack | radar
+T rail-support-foundations | electromagnetic-science-pack utility-science-pack metallurgic-science-pack elevated-rail | 
+T railgun | quantum-processor | railgun railgun-turret railgun-ammo
+T railgun-damage-1 | railgun | 
+T railgun-shooting-speed-1 | railgun | 
+T railway | logistics-2 engine | rail locomotive cargo-wagon iron-stick
+T recycling | planet-discovery-fulgora | recycler scrap-recycling speed-module-recycling speed-module-2-recycling speed-module-3-recycling productivity-module-recycling productivity-module-2-recycling productivity-module-3-recycling efficiency-module-recycling efficiency-module-2-recycling efficiency-module-3-recycling bulk-inserter-recycling barrel-recycling night-vision-equipment-recycling belt-immunity-equipment-recycling energy-shield-equipment-recycling energy-shield-mk2-equipment-recycling battery-equipment-recycling battery-mk2-equipment-recycling solar-panel-equipment-recycling fission-reactor-equipment-recycling personal-laser-defense-equipment-recycling discharge-defense-equipment-recycling exoskeleton-equipment-recycling personal-roboport-equipment-recycling personal-roboport-mk2-equipment-recycling laser-turret-recycling flamethrower-turret-recycling artillery-turret-recycling gun-turret-recycling wooden-chest-recycling display-panel-recycling iron-stick-recycling stone-furnace-recycling boiler-recycling steam-engine-recycling iron-gear-wheel-recycling electronic-circuit-recycling transport-belt-recycling electric-mining-drill-recycling burner-mining-drill-recycling inserter-recycling fast-inserter-recycling long-handed-inserter-recycling burner-inserter-recycling pipe-recycling offshore-pump-recycling copper-cable-recycling small-electric-pole-recycling submachine-gun-recycling firearm-magazine-recycling light-armor-recycling radar-recycling small-lamp-recycling pipe-to-ground-recycling assembling-machine-1-recycling repair-pack-recycling lab-recycling stone-wall-recycling assembling-machine-2-recycling splitter-recycling underground-belt-recycling loader-recycling car-recycling engine-unit-recycling iron-chest-recycling big-electric-pole-recycling medium-electric-pole-recycling shotgun-recycling shotgun-shell-recycling piercing-rounds-magazine-recycling grenade-recycling steel-furnace-recycling gate-recycling heavy-armor-recycling steel-chest-recycling fast-underground-belt-recycling fast-splitter-recycling concrete-recycling hazard-concrete-recycling refined-concrete-recycling refined-hazard-concrete-recycling fast-transport-belt-recycling solar-panel-recycling rail-recycling locomotive-recycling cargo-wagon-recycling rail-signal-recycling rail-chain-signal-recycling train-stop-recycling arithmetic-combinator-recycling decider-combinator-recycling constant-combinator-recycling selector-combinator-recycling power-switch-recycling programmable-speaker-recycling poison-capsule-recycling slowdown-capsule-recycling cluster-grenade-recycling defender-capsule-recycling distractor-capsule-recycling destroyer-capsule-recycling cliff-explosives-recycling uranium-rounds-magazine-recycling rocket-recycling explosive-rocket-recycling atomic-bomb-recycling piercing-shotgun-shell-recycling cannon-shell-recycling explosive-cannon-shell-recycling uranium-cannon-shell-recycling explosive-uranium-cannon-shell-recycling artillery-shell-recycling express-transport-belt-recycling assembling-machine-3-recycling tank-recycling spidertron-recycling fluid-wagon-recycling artillery-wagon-recycling modular-armor-recycling power-armor-recycling power-armor-mk2-recycling flamethrower-recycling land-mine-recycling rocket-launcher-recycling combat-shotgun-recycling express-underground-belt-recycling fast-loader-recycling express-loader-recycling express-splitter-recycling advanced-circuit-recycling processing-unit-recycling logistic-robot-recycling construction-robot-recycling passive-provider-chest-recycling active-provider-chest-recycling storage-chest-recycling buffer-chest-recycling requester-chest-recycling rocket-silo-recycling cargo-landing-pad-recycling roboport-recycling substation-recycling accumulator-recycling electric-furnace-recycling beacon-recycling pumpjack-recycling oil-refinery-recycling electric-engine-unit-recycling flying-robot-frame-recycling battery-recycling storage-tank-recycling pump-recycling chemical-plant-recycling low-density-structure-recycling rocket-fuel-recycling nuclear-reactor-recycling centrifuge-recycling nuclear-fuel-recycling heat-exchanger-recycling heat-pipe-recycling steam-turbine-recycling rail-support-recycling rail-ramp-recycling recycler-recycling quality-module-recycling quality-module-2-recycling quality-module-3-recycling artificial-yumako-soil-recycling overgrowth-yumako-soil-recycling artificial-jellynut-soil-recycling overgrowth-jellynut-soil-recycling nutrients-recycling toolbelt-equipment-recycling battery-mk3-equipment-recycling space-platform-foundation-recycling stack-inserter-recycling rocket-turret-recycling infinity-chest-recycling infinity-pipe-recycling heat-interface-recycling space-platform-starter-pack-recycling cargo-bay-recycling landing-pad-unloading-bay-recycling asteroid-collector-recycling crusher-recycling thruster-recycling foundry-recycling turbo-transport-belt-recycling turbo-underground-belt-recycling turbo-splitter-recycling turbo-loader-recycling big-mining-drill-recycling mech-armor-recycling railgun-recycling railgun-turret-recycling railgun-ammo-recycling agricultural-tower-recycling biochamber-recycling capture-robot-rocket-recycling lightning-rod-recycling electromagnetic-plant-recycling supercapacitor-recycling lightning-collector-recycling teslagun-recycling tesla-turret-recycling tesla-ammo-recycling heating-tower-recycling cryogenic-plant-recycling quantum-processor-recycling fusion-reactor-equipment-recycling fusion-reactor-recycling fusion-generator-recycling ice-platform-recycling foundation-recycling water-barrel-recycling sulfuric-acid-barrel-recycling crude-oil-barrel-recycling heavy-oil-barrel-recycling light-oil-barrel-recycling petroleum-gas-barrel-recycling lubricant-barrel-recycling fluoroketone-cold-barrel-recycling fluoroketone-hot-barrel-recycling flamethrower-ammo-recycling blueprint-recycling blueprint-book-recycling raw-fish-recycling yumako-recycling jellynut-recycling yumako-mash-recycling jelly-recycling bioflux-recycling deconstruction-planner-recycling pistol-recycling item-unknown-recycling stone-brick-recycling wood-recycling coal-recycling stone-recycling iron-ore-recycling copper-ore-recycling iron-plate-recycling copper-plate-recycling automation-science-pack-recycling logistic-science-pack-recycling steel-plate-recycling solid-fuel-recycling landfill-recycling uranium-ore-recycling chemical-science-pack-recycling military-science-pack-recycling production-science-pack-recycling utility-science-pack-recycling space-science-pack-recycling lane-splitter-recycling coin-recycling sulfur-recycling plastic-bar-recycling explosives-recycling electric-energy-interface-recycling uranium-235-recycling uranium-238-recycling uranium-fuel-cell-recycling depleted-uranium-fuel-cell-recycling simple-entity-with-force-recycling simple-entity-with-owner-recycling infinity-cargo-wagon-recycling burner-generator-recycling linked-chest-recycling proxy-container-recycling bottomless-chest-recycling linked-belt-recycling one-way-valve-recycling overflow-valve-recycling top-up-valve-recycling empty-module-slot-recycling electric-energy-interface-equipment-recycling science-recycling metallurgic-science-pack-recycling agricultural-science-pack-recycling electromagnetic-science-pack-recycling cryogenic-science-pack-recycling promethium-science-pack-recycling metallic-asteroid-chunk-recycling carbonic-asteroid-chunk-recycling oxide-asteroid-chunk-recycling promethium-asteroid-chunk-recycling ice-recycling carbon-recycling calcite-recycling tungsten-ore-recycling tungsten-plate-recycling tungsten-carbide-recycling copper-bacteria-recycling iron-bacteria-recycling yumako-seed-recycling jellynut-seed-recycling biolab-recycling captive-biter-spawner-recycling biter-egg-recycling pentapod-egg-recycling carbon-fiber-recycling holmium-ore-recycling holmium-plate-recycling lithium-recycling lithium-plate-recycling superconductor-recycling fusion-power-cell-recycling spoilage-recycling space-platform-hub-recycling tree-seed-recycling selection-tool-recycling upgrade-planner-recycling
+T refined-flammables-1 | flamethrower | 
+T refined-flammables-2 | refined-flammables-1 | 
+T refined-flammables-3 | refined-flammables-2 chemical-science-pack | 
+T refined-flammables-4 | refined-flammables-3 utility-science-pack | 
+T refined-flammables-5 | refined-flammables-4 | 
+T refined-flammables-6 | refined-flammables-5 space-science-pack | 
+T refined-flammables-7 | refined-flammables-6 agricultural-science-pack | 
+T repair-pack | automation-science-pack | repair-pack
+T research-productivity | promethium-science-pack | 
+T research-speed-1 | automation-2 | 
+T research-speed-2 | research-speed-1 | 
+T research-speed-3 | research-speed-2 chemical-science-pack | 
+T research-speed-4 | research-speed-3 | 
+T research-speed-5 | research-speed-4 production-science-pack | 
+T research-speed-6 | research-speed-5 utility-science-pack | 
+T robotics | electric-engine battery | flying-robot-frame
+T rocket-fuel | flammables advanced-oil-processing | rocket-fuel
+T rocket-fuel-productivity | agricultural-science-pack production-science-pack | 
+T rocket-part-productivity | cryogenic-science-pack | 
+T rocket-silo | concrete rocket-fuel processing-unit logistic-robotics low-density-structure advanced-material-processing-2 | rocket-silo rocket-part cargo-landing-pad space-platform-starter-pack space-platform-foundation
+T rocket-turret | rocketry carbon-fiber stronger-explosives-2 | rocket-turret
+T rocketry | explosives flammables military-science-pack | rocket-launcher rocket
+T scrap-recycling-productivity | electromagnetic-science-pack production-science-pack | 
+T solar-energy | steel-processing logistic-science-pack | solar-panel
+T solar-panel-equipment | modular-armor solar-energy | solar-panel-equipment
+T space-platform | rocket-silo | asteroid-collector crusher metallic-asteroid-crushing carbonic-asteroid-crushing oxide-asteroid-crushing cargo-bay
+T space-platform-thruster | space-science-pack | thruster ice-melting thruster-fuel thruster-oxidizer
+T space-science-pack | space-platform | space-science-pack
+T speed-module | modules | speed-module
+T speed-module-2 | speed-module space-science-pack | speed-module-2
+T speed-module-3 | speed-module-2 metallurgic-science-pack | speed-module-3
+T stack-inserter | carbon-fiber production-science-pack utility-science-pack bulk-inserter | stack-inserter
+T steam-power |  | pipe pipe-to-ground offshore-pump boiler steam-engine
+T steel-axe | steel-processing | 
+T steel-plate-productivity | production-science-pack | 
+T steel-processing | automation-science-pack | steel-plate steel-chest
+T stellar-discovery-solar-system-edge | fusion-reactor railgun | 
+T stone-wall | automation-science-pack | stone-wall
+T stronger-explosives-1 | military-2 | 
+T stronger-explosives-2 | stronger-explosives-1 military-science-pack | 
+T stronger-explosives-3 | stronger-explosives-2 chemical-science-pack | 
+T stronger-explosives-4 | stronger-explosives-3 utility-science-pack | 
+T stronger-explosives-5 | stronger-explosives-4 space-science-pack | 
+T stronger-explosives-6 | stronger-explosives-5 | 
+T stronger-explosives-7 | stronger-explosives-6 agricultural-science-pack | 
+T sulfur-processing | oil-processing | sulfuric-acid sulfur
+T tank | automobilism military-3 explosives | tank cannon-shell explosive-cannon-shell
+T tesla-weapons | electromagnetic-science-pack military-4 | teslagun tesla-turret tesla-ammo
+T toolbelt | logistic-science-pack | 
+T toolbelt-equipment | power-armor toolbelt carbon-fiber | toolbelt-equipment
+T transport-belt-capacity-1 | stack-inserter | 
+T transport-belt-capacity-2 | transport-belt-capacity-1 inserter-capacity-bonus-7 | 
+T tree-seeding | agricultural-science-pack | tree-seed
+T tungsten-carbide | planet-discovery-vulcanus | carbon tungsten-carbide
+T tungsten-steel | big-mining-drill | tungsten-plate
+T turbo-transport-belt | metallurgic-science-pack logistics-3 | turbo-transport-belt turbo-underground-belt turbo-splitter
+T uranium-ammo | uranium-processing military-4 tank | uranium-rounds-magazine uranium-cannon-shell explosive-uranium-cannon-shell
+T uranium-mining | chemical-science-pack concrete | 
+T uranium-processing | uranium-mining | centrifuge uranium-processing
+T utility-science-pack | robotics processing-unit low-density-structure | utility-science-pack
+T weapon-shooting-speed-1 | military | 
+T weapon-shooting-speed-2 | weapon-shooting-speed-1 logistic-science-pack | 
+T weapon-shooting-speed-3 | weapon-shooting-speed-2 military-science-pack | 
+T weapon-shooting-speed-4 | weapon-shooting-speed-3 | 
+T weapon-shooting-speed-5 | weapon-shooting-speed-4 chemical-science-pack | 
+T weapon-shooting-speed-6 | weapon-shooting-speed-5 utility-science-pack | 
+T worker-robots-speed-1 | robotics | 
+T worker-robots-speed-2 | worker-robots-speed-1 | 
+T worker-robots-speed-3 | worker-robots-speed-2 utility-science-pack | 
+T worker-robots-speed-4 | worker-robots-speed-3 | 
+T worker-robots-speed-5 | worker-robots-speed-4 production-science-pack | 
+T worker-robots-speed-7 | worker-robots-speed-6 electromagnetic-science-pack | 
+T worker-robots-storage-1 | robotics | 
+T worker-robots-storage-2 | worker-robots-storage-1 production-science-pack | 
+T worker-robots-storage-3 | worker-robots-storage-2 utility-science-pack | 
+T yumako | agriculture | yumako-processing copper-bacteria
+T worker-robots-speed-6 | worker-robots-speed-5 space-science-pack | 
+T spidertron | rocket-turret exoskeleton-equipment fission-reactor-equipment military-4 production-science-pack radar | spidertron
+START wooden-chest iron-chest transport-belt burner-inserter stone-brick burner-mining-drill stone-furnace iron-plate copper-plate iron-gear-wheel firearm-magazine light-armor parameter-0 parameter-1 parameter-2 parameter-3 parameter-4 parameter-5 parameter-6 parameter-7 parameter-8 parameter-9 recipe-unknown

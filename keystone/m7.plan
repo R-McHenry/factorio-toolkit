@@ -11,12 +11,20 @@ from m6s
   carry electronic-circuit 210 in @289,191 --name steel-chest
   when made solar-panel >= 42
   recipe @286,190 assembling-machine-2 requester-chest
-  when have steel-chest >= 16
-  carry steel-chest 16 in @289,189 --name steel-chest
-  when have electronic-circuit >= 48
-  carry electronic-circuit 48 in @289,190 --name steel-chest
-  when have advanced-circuit >= 16
-  carry advanced-circuit 16 in @289,191 --name steel-chest
+  when have steel-chest >= 8
+  carry steel-chest 8 in @289,189 --name steel-chest
+  when have electronic-circuit >= 24
+  carry electronic-circuit 24 in @289,190 --name steel-chest
+  when have advanced-circuit >= 8
+  carry advanced-circuit 8 in @289,191 --name steel-chest
+  when made requester-chest >= 8
+  recipe @286,190 assembling-machine-2 requester-chest
+  when have steel-chest >= 8
+  carry steel-chest 8 in @289,189 --name steel-chest
+  when have electronic-circuit >= 24
+  carry electronic-circuit 24 in @289,190 --name steel-chest
+  when have advanced-circuit >= 8
+  carry advanced-circuit 8 in @289,191 --name steel-chest
   when made requester-chest >= 16
   recipe @286,190 assembling-machine-2 storage-chest
   when have steel-chest >= 6
@@ -220,7 +228,7 @@ from m6s
   game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=vulcanus as=home
   save m7
 ]
-on keep repeat 1m when alert no-research do research radar space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba
+on keep repeat 1m when alert no-research do research radar repair-pack space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba
 on boardv repeat 5m when done foldv and stands spidertron >= 1 do game --file lua/spider.lua board x=286 y=178 ship=swallow aboard=cargo-landing-pad:1,roboport:1,solar-panel:14,storage-chest:3,requester-chest:3,medium-electric-pole:18,inserter:3,construction-robot:50,logistic-robot:10,gun-turret:190,firearm-magazine:1600
 on upv repeat 10m when done foldv and stands radar < 1 do game --file lua/spider.lua launch x=286 y=178 platform=swallow with=spidertron
 on downv repeat 10m when done latev and stands radar < 1 do game --file lua/spider.lua drop platform=swallow over=vulcanus x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=190

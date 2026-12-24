@@ -17,7 +17,7 @@ def concrete(n, first="  recipe @62,37 assembling-machine-2 concrete"):
     return out[:-1] + ["]"]
 PADC = ["  when have concrete >= 200", "  carry concrete 200 in @289,195 --name steel-chest"]
 def pad(total): return job("c", "cargo-landing-pad", 1, total)[:-1] + PADC + [f"  when made cargo-landing-pad >= {total}"]
-one = ["[ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)"] + job("b", "fast-transport-belt", 250, 250) + job("b", "offshore-pump", 4, 4) + job("b", "steam-engine", 8, 8) + job("b", "fast-splitter", 1, 1)
+one = ["[ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)"] + job("b", "fast-transport-belt", 310, 310) + job("b", "offshore-pump", 4, 4) + job("b", "steam-engine", 8, 8) + job("b", "fast-splitter", 1, 1)
 two = ["[ # bench c"] + pad(3) + job("c", "copper-cable", 240, 0) + job("c", "lightning-rod", 18, 18) + job("c", "boiler", 4, 4) + job("c", "substation", 3, 4) + job("c", "requester-chest", 6, 22) + job("c", "storage-chest", 4, 10)
 # accumulators in the silo's maker, batteries off M4's robot works; the bulk hands' four goods in the silo maker's chests
 three = ["[ # the silo's maker: accumulators"] + job("a", "accumulator", 120, 120)
@@ -36,14 +36,20 @@ for l in ride[:4] + ["at +1h", "game --file spider.lua trash unrequested=no", "f
     s = s.replace("out/mark2.fkp", "out/fulgora_mark.fkp").replace("accumulator=54", "accumulator=53")
     if "cargo_fulgora" not in s: s = re.sub(r"\bout/(?!fulgora_mark)", S + "/out/", s)
     s = s.replace("--file lua/", f"--file {S}/lua/"); out.append("  " + s)
+def named(l, name):
+    """The spider gets a new name on each planet: `arrived` is true of one that still stands on the last."""
+    if re.search(r"spider\.lua (go|trash|requests|empty|clear|board) ", l) or re.search(r"spider\.lua (go|trash|requests|empty|clear) *$", l):
+        code, _, note = l.partition("#"); l = code.rstrip() + f" unit={name}" + (("      # " + note.strip()) if note else "")
+    return l.replace("arrived kit-spider", "arrived " + name).replace("label=kit-spider", "label=" + name)
+k = next(i for i, l in enumerate(out) if "when arrived kit-spider" in l); out = out[:k] + [named(l, "spider-f") for l in out[k:]]
 RAD = "stands radar < 2"
 beats = [f"on boardf repeat 5m when done foldf and {RAD} do game --file lua/spider.lua board x=0 y=-42 surface=vulcanus ship=swallow aboard=accumulator:53,cargo-landing-pad:1,roboport:2,storage-chest:3,requester-chest:3,medium-electric-pole:24,inserter:3,substation:2,lightning-rod:7,construction-robot:50,logistic-robot:10", f"on upf repeat 10m when done foldf and {RAD} do game --file lua/spider.lua launch x=0 y=-42 platform=swallow surface=vulcanus with=spidertron",
-         f"on downf repeat 10m when done latef and {RAD} do game --file lua/spider.lua drop platform=swallow over=fulgora x=-12 y=-10 construction-robot=50 logistic-robot=10 cargo-landing-pad=1 roboport=2 lightning-rod=7", f"on landf repeat 1m when done latef and {RAD} do game --file spider.lua deploy surface=fulgora x=-12 y=-10 radius=6 label=kit-spider"]
+         f"on downf repeat 10m when done latef and {RAD} do game --file lua/spider.lua drop platform=swallow over=fulgora x=-12 y=-10 construction-robot=50 logistic-robot=10 cargo-landing-pad=1 roboport=2 lightning-rod=7", f"on landf repeat 1m when done latef and {RAD} do game --file spider.lua deploy surface=fulgora x=-12 y=-10 radius=6 label=spider-f"]
 if __name__ == "__main__":
     bulk = ["[ # and the bulk hands, with the last of the gears", "  when made accumulator >= 120", "  recipe @66,37 assembling-machine-2 bulk-inserter"]
     (x, y), chests = B["a"]
-    for (cx, cy), (g, k) in zip([chests[0], chests[1], chests[2]], [("iron-gear-wheel", 15), ("electronic-circuit", 15), ("fast-inserter", 1)]): bulk += [f"  when have {g} >= {24 * k}", f"  carry {g} {24 * k} in @{cx},{cy} --name steel-chest"]
-    bulk += ["  at +2m", "  when have advanced-circuit >= 24", f"  carry advanced-circuit 24 in @{chests[2][0]},{chests[2][1]} --name steel-chest", "]"]
+    for (cx, cy), (g, k) in zip([chests[0], chests[1], chests[2]], [("iron-gear-wheel", 15), ("electronic-circuit", 15), ("fast-inserter", 1)]): bulk += [f"  when have {g} >= {30 * k}", f"  carry {g} {30 * k} in @{cx},{cy} --name steel-chest"]
+    bulk += ["  at +2m", "  when have advanced-circuit >= 30", f"  carry advanced-circuit 30 in @{chests[2][0]},{chests[2][1]} --name steel-chest", "]"]
     plan = ["# M8: Fulgora (written by make_fulgora.py)", "from m7", "[ # concrete for the pad, trip 2 and the silo"] + concrete(1500) + block(one) + block(two) + block(three) + bulk + ["[ when research planet-discovery-fulgora"] + out + ["  save fulgora", "]",
         "on keep repeat 1m when alert no-research do research planet-discovery-fulgora electric-energy-accumulators bulk-inserter logistics-2 planet-discovery-gleba"] + beats + ["end +600m", ""]
     open(os.path.join(HERE, "fulgora.plan"), "w").write("\n".join(plan))

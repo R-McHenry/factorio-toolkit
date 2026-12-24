@@ -28,3 +28,8 @@ stone-furnace 50
 stone-wall 100
 transport-belt 100
 uranium-fuel-cell 50
+boiler 50
+heat-pipe 50
+spoilage 200
+stone 50
+sulfur 50

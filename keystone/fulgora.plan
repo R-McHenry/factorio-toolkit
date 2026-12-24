@@ -12,11 +12,11 @@ from m7
 ]
 [ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)
   recipe @286,190 assembling-machine-2 fast-transport-belt
-  when have iron-gear-wheel >= 1250
-  carry iron-gear-wheel 1250 in @289,189 --name steel-chest
-  when have transport-belt >= 250
-  carry transport-belt 250 in @289,190 --name steel-chest
-  when made fast-transport-belt >= 250
+  when have iron-gear-wheel >= 1550
+  carry iron-gear-wheel 1550 in @289,189 --name steel-chest
+  when have transport-belt >= 310
+  carry transport-belt 310 in @289,190 --name steel-chest
+  when made fast-transport-belt >= 310
   recipe @286,190 assembling-machine-2 offshore-pump
   when have iron-gear-wheel >= 8
   carry iron-gear-wheel 8 in @289,189 --name steel-chest
@@ -100,15 +100,15 @@ from m7
 [ # and the bulk hands, with the last of the gears
   when made accumulator >= 120
   recipe @66,37 assembling-machine-2 bulk-inserter
-  when have iron-gear-wheel >= 360
-  carry iron-gear-wheel 360 in @69,36 --name steel-chest
-  when have electronic-circuit >= 360
-  carry electronic-circuit 360 in @69,37 --name steel-chest
-  when have fast-inserter >= 24
-  carry fast-inserter 24 in @69,38 --name steel-chest
+  when have iron-gear-wheel >= 450
+  carry iron-gear-wheel 450 in @69,36 --name steel-chest
+  when have electronic-circuit >= 450
+  carry electronic-circuit 450 in @69,37 --name steel-chest
+  when have fast-inserter >= 30
+  carry fast-inserter 30 in @69,38 --name steel-chest
   at +2m
-  when have advanced-circuit >= 24
-  carry advanced-circuit 24 in @69,38 --name steel-chest
+  when have advanced-circuit >= 30
+  carry advanced-circuit 30 in @69,38 --name steel-chest
 ]
 [ when research planet-discovery-fulgora
   game --file out/cargo_fulgora.lua hub=swallow trip=1
@@ -120,16 +120,16 @@ from m7
   foldf: game --file spider.lua list
   at +25m
   latef: game --file spider.lua list
-  when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
+  when arrived spider-f              # up, over and down again: the three beats at the plan's end see to it
   paste out/fulgora_mark.fkp @0,0 ghosts
   game --file out/cargo_fulgora.lua hub=swallow trip=0
   game --file spider.lua drop platform=swallow x=-12 y=2 spiders=0 accumulator=53 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2
   at +30s
-  game --file spider.lua empty x=-12 y=-4 radius=12
+  game --file spider.lua empty x=-12 y=-4 radius=12 unit=spider-f
   at +40s
   yard1f: paste ../spine/out/fulgora_base.fkp @0,0 ghosts on fulgora
   at +1m
-  game --file spider.lua go 2,-14       # its robots reach 21 cells: the west side first, then the east
+  game --file spider.lua go 2,-14 unit=spider-f      # its robots reach 21 cells: the west side first, then the east
   when built yard1f
   carry logistic-robot 10 in @14,-6 --name roboport on fulgora
   game --file out/cargo_fulgora.lua pad=-4,-10 trip=2
@@ -157,5 +157,5 @@ on keep repeat 1m when alert no-research do research planet-discovery-fulgora el
 on boardf repeat 5m when done foldf and stands radar < 2 do game --file lua/spider.lua board x=0 y=-42 surface=vulcanus ship=swallow aboard=accumulator:53,cargo-landing-pad:1,roboport:2,storage-chest:3,requester-chest:3,medium-electric-pole:24,inserter:3,substation:2,lightning-rod:7,construction-robot:50,logistic-robot:10
 on upf repeat 10m when done foldf and stands radar < 2 do game --file lua/spider.lua launch x=0 y=-42 platform=swallow surface=vulcanus with=spidertron
 on downf repeat 10m when done latef and stands radar < 2 do game --file lua/spider.lua drop platform=swallow over=fulgora x=-12 y=-10 construction-robot=50 logistic-robot=10 cargo-landing-pad=1 roboport=2 lightning-rod=7
-on landf repeat 1m when done latef and stands radar < 2 do game --file spider.lua deploy surface=fulgora x=-12 y=-10 radius=6 label=kit-spider
+on landf repeat 1m when done latef and stands radar < 2 do game --file spider.lua deploy surface=fulgora x=-12 y=-10 radius=6 label=spider-f
 end +600m
