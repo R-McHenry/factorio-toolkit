@@ -1,0 +1,25 @@
+fkp 3 front_north
+e aport roboport 296,-156 read_robot_stats=true
+e ai fast-inserter 296,-154 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e ab0 buffer-chest 296,-153 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"gun-turret","quality":"normal"},{"comparator":"=","count":800,"index":2,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"repair-pack","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"construction-robot","quality":"normal"}],"index":1}]}'
+e ab1 buffer-chest 297,-153 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"gun-turret","quality":"normal"},{"comparator":"=","count":800,"index":2,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"repair-pack","quality":"normal"}],"index":1}]}'
+e aq medium-electric-pole 295,-154
+e bport roboport 344,-178 read_robot_stats=true
+e bi fast-inserter 344,-176 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e bb0 buffer-chest 344,-175 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"gun-turret","quality":"normal"},{"comparator":"=","count":800,"index":2,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"repair-pack","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"construction-robot","quality":"normal"}],"index":1}]}'
+e bb1 buffer-chest 345,-175 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"gun-turret","quality":"normal"},{"comparator":"=","count":800,"index":2,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"repair-pack","quality":"normal"}],"index":1}]}'
+e bq medium-electric-pole 343,-176
+e cport roboport 204,-134 read_robot_stats=true
+e ci fast-inserter 204,-132 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e cb0 buffer-chest 204,-131 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"gun-turret","quality":"normal"},{"comparator":"=","count":800,"index":2,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"repair-pack","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"construction-robot","quality":"normal"}],"index":1}]}'
+e cb1 buffer-chest 205,-131 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"gun-turret","quality":"normal"},{"comparator":"=","count":800,"index":2,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"repair-pack","quality":"normal"}],"index":1}]}'
+e cq medium-electric-pole 203,-132
+e s0 medium-electric-pole 291,-152
+e s1 medium-electric-pole 339,-174
+e s2 medium-electric-pole 206,-130
+w 0 red aport ai
+w 0 red bport bi
+w 0 red cport ci
+w 0 copper s0 aq
+w 0 copper s1 bq
+w 0 copper s2 cq

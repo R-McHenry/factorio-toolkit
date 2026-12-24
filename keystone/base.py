@@ -255,6 +255,7 @@ def least(text):
     if text.startswith('local PLANET = "vulcanus"'):      # five rockets go up from there at each call (packs, foundries, calcite, drills) and all their parts come from home: with a hundred of each she hung over Vulcanus, "loaded" but for fifty calcite
         k = text.find('["keep"] = {'); e = text.index("}", k); keep = text[k:e]
         for item in ("low-density-structure", "processing-unit", "rocket-fuel"): keep = keep.replace(f'["{item}"] = 100', f'["{item}"] = 250'); assert f'["{item}"] = 250' in keep, item
-        text = text[:k] + keep + text[e:]
+        keep, n = re.subn(r'\["refined-concrete"\] = 100, ', "", keep); assert n == 1      # her foundry takes twenty for each foundry and never stops: eighteen stood ready, and she waited over Nauvis for concrete nobody made any more
+        text = text[:k] + keep + text[e:]; text = text.replace('["4"] = {', '["4"] = {["refined-concrete"] = 200, ', 1)      # ten foundries; more from M11 on, with the lime rounds' parts
     m = re.search(r'\["keep"\] = (\{[^}]*\})', text)
     return text if not m else text[:m.start()] + f'["stay"] = {m[1]}, ' + text[m.start():]

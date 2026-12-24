@@ -1,14 +1,14 @@
 -- A player's look and click, once per call: ghosts of gun turrets where the nests are NOW, from ground a roboport holds. Nothing is made: robots bring turrets and rounds from stock.
---   go port=X,Y [reach=52] [blocks=3] [gap=15] [rounds=20]   blocks of twelve side by side, their middle GAP cells from the nearest worm or nest within REACH+25 of the port; nothing where there is none
+--   go port=X,Y [reach=52] [blocks=3] [gap=15] [rounds=20] [round=firearm-magazine]   blocks of twelve side by side, their middle GAP cells from the nearest worm or nest within REACH+25 of the port; nothing where there is none
 --   both take surface=PLANET (Nauvis if nothing is said)
 --   back port=X,Y keep=X0,Y0,X1,Y1[;...] [reach=60]         every gun turret round the port ordered out again, but for those in the boxes KEEP
 local kv, F = ARGS.kv, game.forces.player local s = game.surfaces[kv.surface or "nauvis"]
 local px, py = kv.port:match("(-?%d+),(-?%d+)") px, py = tonumber(px), tonumber(py) local R = tonumber(kv.reach or 52)
 if ARGS.words[1] == "back" then
-  local n = 0 R = tonumber(kv.reach or 60)
+  local n, own = 0, storage.creep or {} R = tonumber(kv.reach or 60)      -- only what GO itself ordered: the ring's and the plan's stands are no business of this
   local function kept(p) for a, b, c, d in kv.keep:gmatch("(-?%d+),(-?%d+),(-?%d+),(-?%d+)") do if p.x >= tonumber(a) and p.x <= c + 1 and p.y >= tonumber(b) and p.y <= d + 1 then return true end end end
   for _, e in pairs(s.find_entities_filtered{name = {"gun-turret", "entity-ghost"}, ghost_name = nil, area = {{px - R, py - R}, {px + R, py + R}}, force = F}) do
-    if e.name == "gun-turret" or e.ghost_name == "gun-turret" then if not kept(e.position) then e.order_deconstruction(F) n = n + 1 end end end
+    if e.name == "gun-turret" or e.ghost_name == "gun-turret" then local at = s.name .. e.position.x .. "," .. e.position.y if own[at] and not kept(e.position) then e.order_deconstruction(F) own[at] = nil n = n + 1 end end end
   rcon.print(n .. " turrets ordered back") return
 end
 local gap, rounds = tonumber(kv.gap or 15), tonumber(kv.rounds or 20)
@@ -26,5 +26,5 @@ for k = 1, tonumber(kv.blocks or 3) do local best, bx, by
   if best then taken[#taken + 1] = {bx, by}
     if kv.surface then for _, e in pairs(s.find_entities_filtered{area = {{bx, by}, {bx + 8, by + 6}}, force = "neutral"}) do e.order_deconstruction(F) end end      -- built with shift held: what grows there is ordered out
     for i = 0, 3 do for j = 0, 2 do local g = s.create_entity{name = "entity-ghost", inner_name = "gun-turret", position = {bx + 2 * i + 1, by + 2 * j + 1}, force = F, expires = false}
-      if g then g.insert_plan = {{id = {name = "firearm-magazine"}, items = {in_inventory = {{inventory = defines.inventory.turret_ammo, stack = 0, count = rounds}}}}} placed = placed + 1 end end end end end
+      if g then storage.creep = storage.creep or {} storage.creep[s.name .. g.position.x .. "," .. g.position.y] = true g.insert_plan = {{id = {name = kv.round or "firearm-magazine"}, items = {in_inventory = {{inventory = defines.inventory.turret_ammo, stack = 0, count = rounds}}}}} placed = placed + 1 end end end end end
 local o = {} for _, t in pairs(taken) do o[#o + 1] = t[1] .. "," .. t[2] end rcon.print(#foes .. " worms and nests near; " .. placed .. " turrets ordered at " .. table.concat(o, "  "))

@@ -1,0 +1,43 @@
+"""Front depots: buffer chests with turrets, piercing rounds and repair packs beside the far ports, and a hand that tops up the robots. The bench of hour 20 (evolution .59): blocks brought from home's store, 400 cells off, were shot as they came (130 turrets, stock to nothing); out of buffer chests thirty-six stand loaded in 45 seconds, and stepping up 40, 28, 18, 15 cells the whole cluster fell for about twenty. The robots had gone from 477 at hour 14 to 88, not one free.
+Writes out/front.fkp and gives the plan FRONT (depots, then the strikes north-east and south-west) and strike() to the later stages."""
+from make_m7 import *
+from make_creep import STANDS
+def buffer(goods): return "request_filters='{\"sections\":[{\"filters\":[" + ",".join('{"comparator":"=","count":%d,"index":%d,"name":"%s","quality":"normal"}' % (n, i + 1, g) for i, (g, n) in enumerate(goods)) + "],\"index\":1}]}'"
+FULL = 300      # construction robots the whole net is to hold
+FEED = "circuit_enabled=true circuit_condition='{\"comparator\":\"<\",\"constant\":%d,\"first_signal\":{\"name\":\"signal-T\",\"type\":\"virtual\"}}'" % FULL
+HOLD = [("gun-turret", 100), ("piercing-rounds-magazine", 800), ("repair-pack", 100)]
+def depot(tag, port, d=1):
+    """Beside a port (its south side, or north with d=-1): two buffer chests, and a hand from the first into the port. The hand takes only what a port holds: robots and repair packs."""
+    x, y = port; a = y + 2 if d == 1 else y - 3; b = a + d; side = "S" if d == 1 else "N"
+    return [f"{tag}i fast-inserter {x},{a} {side} {FEED}", f"{tag}b0 buffer-chest {x},{b} {buffer(HOLD + [('construction-robot', 20)])}", f"{tag}b1 buffer-chest {x + 1},{b} {buffer(HOLD)}", f"{tag}q medium-electric-pole {x - 1},{a}"]
+NE1, NE2 = (493, -128), (538, -116)
+def port(tag, at): return [f"{tag}port roboport {at[0]},{at[1]} read_robot_stats=true"], [f"red {tag}port {tag}i"]
+def write(name, depots, poles):
+    """DEPOTS: tag -> (port, side); POLES: standing pole and the new one it feeds."""
+    E, W = [], []
+    for t, (at, d) in depots.items(): e, w = port(t, at); E += e + depot(t, at, d); W += w
+    for k, (x, y, kind, to) in enumerate(poles): E.append(f"s{k} {kind} {x},{y}"); W.append(f"copper s{k} {to}")
+    open(os.path.join(OUT, name + ".fkp"), "w").write(f"fkp 3 {name}\n" + "".join(f"e {l}\n" for l in E) + "".join(f"w 0 {w}\n" for w in W)); print(name, len(E))
+GAPS = (40, 28, 18, 15)
+def strike(port, times=1, blocks=3, reach=55, gaps=GAPS, keep=None, back_reach=70):
+    """Step by step up to the nests round a port, each step under the guns of the last; every order at its set time, and what stands there afterwards comes home but for the plan's own stands."""
+    at = f"port={port[0]},{port[1]} reach={reach}"; out = []
+    for t in range(times):
+        out += [f"  when have gun-turret >= {24 * blocks} and have piercing-rounds-magazine >= {480 * blocks}"]
+        for g in gaps: out += [f"  game --file lua/creep.lua go {at} blocks={blocks} gap={g} rounds=20 round=piercing-rounds-magazine", "  at +2m"]
+        out += ["  at +2m"] + home(port, back_reach, keep) + ["  at +4m"]
+    return out[:-1]
+def home(port, reach, keep=None):
+    keep = STANDS + (keep or []); near = [(x, y, w, h) for x, y, w, h in keep if abs(x - port[0]) < reach + 10 and abs(y - port[1]) < reach + 10]
+    return [f"  game --file lua/creep.lua back port={port[0]},{port[1]} reach={reach} keep=" + (";".join("%d,%d,%d,%d" % (x - 1, y - 1, x + w, y + h) for x, y, w, h in near) or "0,0,0,0")]
+SW = (88, 165)
+LAKE, NORTH, WEST = (296, -156), (344, -178), (204, -134)      # M10's ports: their depots are out/front_north.fkp
+def rounds(*ports, **kw): return [l for k, p in enumerate(ports) for l in (["  at +4m"] if k else []) + strike(p, **kw)]
+PORTS = ((302, 172), (240, 115), (195, -28), (232, 18), (278, -24), (404, 124))
+FRONT = ["[ when research logistic-system and made buffer-chest >= 5      # the far ports hold turrets, rounds and robots of their own (make_front.py)", "  decon 217,185,217,185      # the carriers' works asks for its own red circuits from here on: hour 21 had ninety-seven carriers and not one free", "  at +1m", "  paste out/carriers_ask.fkp @0,0 ghosts force", "  game --file ../spine/lua/limit.lua 218,188 100", "  f: paste out/front.fkp @0,0 ghosts force", "  save front", "]",
+         "[ when built f"] + [q for x, y in PORTS for q in ("  when have logistic-robot >= 50", f"  carry logistic-robot 50 in @{x},{y} --name roboport")] + ["]",
+         "[ when built f      # and the nests that settle in reach of the stands are taken out"] + rounds(NE1, NE2, SW) + ["  save struck", "  at +2h"] + rounds(NE1, NE2, SW) + ["]"]
+if __name__ == "__main__":
+    write("front", {"a": (NE1, 1), "b": (NE2, 1)}, [(496, -127, "big-electric-pole", "aq"), (533, -112, "medium-electric-pole", "bq")])
+    write("front_north", {"a": (LAKE, 1), "b": (NORTH, 1), "c": (WEST, 1)}, [(291, -152, "medium-electric-pole", "aq"), (339, -174, "medium-electric-pole", "bq"), (206, -130, "medium-electric-pole", "cq")])
+    open(os.path.join(OUT, "carriers_ask.fkp"), "w").write(f"fkp 3 carriers\ne c buffer-chest 217,185 {buffer([('advanced-circuit', 60)])}\n")

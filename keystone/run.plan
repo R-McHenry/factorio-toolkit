@@ -2306,37 +2306,45 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have advanced-circuit >= 6
       carry advanced-circuit 6 in @289,191 --name steel-chest --slot 12
       when made requester-chest >= 49
+      recipe @286,190 assembling-machine-2 buffer-chest
+      when have steel-chest >= 9
+      carry steel-chest 9 in @289,189 --name steel-chest --slot 11
+      when have electronic-circuit >= 27
+      carry electronic-circuit 27 in @289,190 --name steel-chest --slot 11
+      when have advanced-circuit >= 9
+      carry advanced-circuit 9 in @289,191 --name steel-chest --slot 13
+      when made buffer-chest >= 9
       recipe @286,190 assembling-machine-2 storage-chest
       when have steel-chest >= 6
-      carry steel-chest 6 in @289,189 --name steel-chest --slot 11
+      carry steel-chest 6 in @289,189 --name steel-chest --slot 12
       when have electronic-circuit >= 18
-      carry electronic-circuit 18 in @289,190 --name steel-chest --slot 11
+      carry electronic-circuit 18 in @289,190 --name steel-chest --slot 12
       when have advanced-circuit >= 6
-      carry advanced-circuit 6 in @289,191 --name steel-chest --slot 13
+      carry advanced-circuit 6 in @289,191 --name steel-chest --slot 14
       when made storage-chest >= 6
       recipe @286,190 assembling-machine-2 steam-turbine
       when have copper-plate >= 250
-      carry copper-plate 100 in @289,189 --name steel-chest --slot 12
       carry copper-plate 100 in @289,189 --name steel-chest --slot 13
-      carry copper-plate 50 in @289,189 --name steel-chest --slot 14
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 14
+      carry copper-plate 50 in @289,189 --name steel-chest --slot 15
       when have iron-gear-wheel >= 250
-      carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 12
       carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 13
-      carry iron-gear-wheel 50 in @289,190 --name steel-chest --slot 14
+      carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 14
+      carry iron-gear-wheel 50 in @289,190 --name steel-chest --slot 15
       when have pipe >= 100
-      carry pipe 100 in @289,191 --name steel-chest --slot 14
+      carry pipe 100 in @289,191 --name steel-chest --slot 15
       when made steam-turbine >= 17
       recipe @286,190 assembling-machine-2 repair-pack
       when have iron-gear-wheel >= 500
-      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 15
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 16
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 17
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 18
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 19
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 20
       when have electronic-circuit >= 500
-      carry electronic-circuit 200 in @289,190 --name steel-chest --slot 15
       carry electronic-circuit 200 in @289,190 --name steel-chest --slot 16
-      carry electronic-circuit 100 in @289,190 --name steel-chest --slot 17
+      carry electronic-circuit 200 in @289,190 --name steel-chest --slot 17
+      carry electronic-circuit 100 in @289,190 --name steel-chest --slot 18
     ]
     [ when built m7_h
       recipe @286,194 assembling-machine-2 barrel
@@ -2554,6 +2562,102 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ when research logistic-system and made requester-chest >= 6
       paste out/clean.fkp @0,0 ghosts      # clean air for the nests' sake (make_clean.py)
     ]
+    [ when research logistic-system and made buffer-chest >= 5      # the far ports hold turrets, rounds and robots of their own (make_front.py)
+      decon 217,185,217,185      # the carriers' works asks for its own red circuits from here on: hour 21 had ninety-seven carriers and not one free
+      at +1m
+      paste out/carriers_ask.fkp @0,0 ghosts force
+      game --file ../spine/lua/limit.lua 218,188 100
+      m7_f: paste out/front.fkp @0,0 ghosts force
+      sv_front: save front
+    ]
+    [ when built m7_f
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @302,172 --name roboport
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @240,115 --name roboport
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @195,-28 --name roboport
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @232,18 --name roboport
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @278,-24 --name roboport
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @404,124 --name roboport
+    ]
+    [ when built m7_f      # and the nests that settle in reach of the stands are taken out
+      when have gun-turret >= 72 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      at +2m
+      game --file lua/creep.lua back port=493,-128 reach=70 keep=455,-51,464,-44;563,-61,572,-54;563,-159,572,-152;563,-141,572,-134;561,-123,570,-116;543,-109,552,-102;529,-173,538,-166;507,-161,516,-154;421,-151,430,-144;453,-126,462,-119;501,-115,510,-108
+      at +4m
+      when have gun-turret >= 72 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=538,-116 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=538,-116 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=538,-116 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=538,-116 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      at +2m
+      game --file lua/creep.lua back port=538,-116 reach=70 keep=483,-47,492,-40;509,-44,518,-37;537,-46,546,-39;563,-61,572,-54;563,-159,572,-152;563,-141,572,-134;561,-123,570,-116;543,-109,552,-102;529,-173,538,-166;507,-161,516,-154;501,-115,510,-108
+      at +4m
+      when have gun-turret >= 72 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      at +2m
+      game --file lua/creep.lua back port=88,165 reach=70 keep=162,188,167,193;148,189,153,194;124,183,129,188;100,181,105,186;76,179,81,184;53,177,58,182;29,175,34,180
+      sv_struck: save struck
+      at +2h
+      when have gun-turret >= 72 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      at +2m
+      game --file lua/creep.lua back port=493,-128 reach=70 keep=455,-51,464,-44;563,-61,572,-54;563,-159,572,-152;563,-141,572,-134;561,-123,570,-116;543,-109,552,-102;529,-173,538,-166;507,-161,516,-154;421,-151,430,-144;453,-126,462,-119;501,-115,510,-108
+      at +4m
+      when have gun-turret >= 72 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=538,-116 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=538,-116 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=538,-116 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=538,-116 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      at +2m
+      game --file lua/creep.lua back port=538,-116 reach=70 keep=483,-47,492,-40;509,-44,518,-37;537,-46,546,-39;563,-61,572,-54;563,-159,572,-152;563,-141,572,-134;561,-123,570,-116;543,-109,552,-102;529,-173,538,-166;507,-161,516,-154;501,-115,510,-108
+      at +4m
+      when have gun-turret >= 72 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      at +2m
+      game --file lua/creep.lua back port=88,165 reach=70 keep=162,188,167,193;148,189,153,194;124,183,129,188;100,181,105,186;76,179,81,184;53,177,58,182;29,175,34,180
+    ]
   )
 ]
 # ---- fulgora
@@ -2579,18 +2683,17 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)
       recipe @286,190 assembling-machine-2 cargo-bay
       when have steel-plate >= 40
-      carry steel-plate 40 in @289,189 --name steel-chest --slot 20
+      carry steel-plate 40 in @289,189 --name steel-chest --slot 21
       when have processing-unit >= 10
-      carry processing-unit 10 in @289,190 --name steel-chest --slot 18
+      carry processing-unit 10 in @289,190 --name steel-chest --slot 19
       when have low-density-structure >= 40
-      carry low-density-structure 40 in @289,191 --name steel-chest --slot 15
+      carry low-density-structure 40 in @289,191 --name steel-chest --slot 16
       when made cargo-bay >= 7
       game --file lua/wider.lua surface=platform-2
       at +5m
       paste out/wider.fkp @0,0 ghosts on platform-2
       recipe @286,190 assembling-machine-2 fast-transport-belt
       when have iron-gear-wheel >= 850
-      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 21
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 22
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 23
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 24
@@ -2598,14 +2701,14 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 26
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 27
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 28
-      carry iron-gear-wheel 50 in @289,189 --name steel-chest --slot 29
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 29
+      carry iron-gear-wheel 50 in @289,189 --name steel-chest --slot 30
       when have transport-belt >= 170
-      carry transport-belt 100 in @289,190 --name steel-chest --slot 19
-      carry transport-belt 70 in @289,190 --name steel-chest --slot 20
+      carry transport-belt 100 in @289,190 --name steel-chest --slot 20
+      carry transport-belt 70 in @289,190 --name steel-chest --slot 21
       when made fast-transport-belt >= 170
       recipe @286,190 assembling-machine-2 fast-transport-belt
       when have iron-gear-wheel >= 850
-      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 30
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 31
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 32
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 33
@@ -2613,32 +2716,33 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 35
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 36
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 37
-      carry iron-gear-wheel 50 in @289,189 --name steel-chest --slot 38
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 38
+      carry iron-gear-wheel 50 in @289,189 --name steel-chest --slot 39
       when have transport-belt >= 170
-      carry transport-belt 100 in @289,190 --name steel-chest --slot 21
-      carry transport-belt 70 in @289,190 --name steel-chest --slot 22
+      carry transport-belt 100 in @289,190 --name steel-chest --slot 22
+      carry transport-belt 70 in @289,190 --name steel-chest --slot 23
       when made fast-transport-belt >= 340
       recipe @286,190 assembling-machine-2 offshore-pump
       when have iron-gear-wheel >= 8
-      carry iron-gear-wheel 8 in @289,189 --name steel-chest --slot 39
+      carry iron-gear-wheel 8 in @289,189 --name steel-chest --slot 40
       when have pipe >= 12
-      carry pipe 12 in @289,190 --name steel-chest --slot 23
+      carry pipe 12 in @289,190 --name steel-chest --slot 24
       when made offshore-pump >= 4
       recipe @286,190 assembling-machine-2 steam-engine
       when have iron-plate >= 80
-      carry iron-plate 80 in @289,189 --name steel-chest --slot 40
+      carry iron-plate 80 in @289,189 --name steel-chest --slot 41
       when have iron-gear-wheel >= 64
-      carry iron-gear-wheel 64 in @289,190 --name steel-chest --slot 24
+      carry iron-gear-wheel 64 in @289,190 --name steel-chest --slot 25
       when have pipe >= 40
-      carry pipe 40 in @289,191 --name steel-chest --slot 16
+      carry pipe 40 in @289,191 --name steel-chest --slot 17
       when made steam-engine >= 8
       recipe @286,190 assembling-machine-2 fast-splitter
       when have iron-gear-wheel >= 10
-      carry iron-gear-wheel 10 in @289,189 --name steel-chest --slot 41
+      carry iron-gear-wheel 10 in @289,189 --name steel-chest --slot 42
       when have electronic-circuit >= 10
-      carry electronic-circuit 10 in @289,190 --name steel-chest --slot 25
+      carry electronic-circuit 10 in @289,190 --name steel-chest --slot 26
       when have splitter >= 1
-      carry splitter 1 in @289,191 --name steel-chest --slot 17
+      carry splitter 1 in @289,191 --name steel-chest --slot 18
     ]
     [ # bench c
       recipe @286,194 assembling-machine-2 cargo-landing-pad
@@ -3065,71 +3169,71 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # bench b
       recipe @286,190 assembling-machine-2 requester-chest
       when have steel-chest >= 7
-      carry steel-chest 7 in @289,189 --name steel-chest --slot 42
-      when have electronic-circuit >= 21
-      carry electronic-circuit 21 in @289,190 --name steel-chest --slot 26
-      when have advanced-circuit >= 7
-      carry advanced-circuit 7 in @289,191 --name steel-chest --slot 18
-      when made requester-chest >= 62
-      recipe @286,190 assembling-machine-2 requester-chest
-      when have steel-chest >= 7
       carry steel-chest 7 in @289,189 --name steel-chest --slot 43
       when have electronic-circuit >= 21
       carry electronic-circuit 21 in @289,190 --name steel-chest --slot 27
       when have advanced-circuit >= 7
       carry advanced-circuit 7 in @289,191 --name steel-chest --slot 19
+      when made requester-chest >= 62
+      recipe @286,190 assembling-machine-2 requester-chest
+      when have steel-chest >= 7
+      carry steel-chest 7 in @289,189 --name steel-chest --slot 44
+      when have electronic-circuit >= 21
+      carry electronic-circuit 21 in @289,190 --name steel-chest --slot 28
+      when have advanced-circuit >= 7
+      carry advanced-circuit 7 in @289,191 --name steel-chest --slot 20
       when made requester-chest >= 69
       recipe @286,190 assembling-machine-2 storage-chest
       when have steel-chest >= 4
-      carry steel-chest 4 in @289,189 --name steel-chest --slot 44
+      carry steel-chest 4 in @289,189 --name steel-chest --slot 45
       when have electronic-circuit >= 12
-      carry electronic-circuit 12 in @289,190 --name steel-chest --slot 28
+      carry electronic-circuit 12 in @289,190 --name steel-chest --slot 29
       when have advanced-circuit >= 4
-      carry advanced-circuit 4 in @289,191 --name steel-chest --slot 20
+      carry advanced-circuit 4 in @289,191 --name steel-chest --slot 21
       when made storage-chest >= 14
       recipe @286,190 assembling-machine-2 solar-panel
       when have copper-plate >= 55
-      carry copper-plate 55 in @289,189 --name steel-chest --slot 45
+      carry copper-plate 55 in @289,189 --name steel-chest --slot 46
       when have steel-plate >= 55
-      carry steel-plate 55 in @289,190 --name steel-chest --slot 29
+      carry steel-plate 55 in @289,190 --name steel-chest --slot 30
       when have electronic-circuit >= 165
-      carry electronic-circuit 165 in @289,191 --name steel-chest --slot 21
+      carry electronic-circuit 165 in @289,191 --name steel-chest --slot 22
       when made solar-panel >= 68
       recipe @286,190 assembling-machine-2 heat-exchanger
       when have copper-plate >= 200
-      carry copper-plate 100 in @289,189 --name steel-chest --slot 46
       carry copper-plate 100 in @289,189 --name steel-chest --slot 47
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 0
       when have steel-plate >= 20
-      carry steel-plate 20 in @289,190 --name steel-chest --slot 30
+      carry steel-plate 20 in @289,190 --name steel-chest --slot 31
       when have pipe >= 20
-      carry pipe 20 in @289,191 --name steel-chest --slot 22
+      carry pipe 20 in @289,191 --name steel-chest --slot 23
       when made heat-exchanger >= 5
       recipe @286,190 assembling-machine-2 steam-turbine
       when have copper-plate >= 200
-      carry copper-plate 100 in @289,189 --name steel-chest --slot 0
       carry copper-plate 100 in @289,189 --name steel-chest --slot 1
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 2
       when have iron-gear-wheel >= 200
-      carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 31
       carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 32
+      carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 33
       when have pipe >= 80
-      carry pipe 80 in @289,191 --name steel-chest --slot 23
+      carry pipe 80 in @289,191 --name steel-chest --slot 24
       when made steam-turbine >= 21
       when research productivity-module
       recipe @286,190 assembling-machine-2 productivity-module
       when have advanced-circuit >= 40
-      carry advanced-circuit 40 in @289,189 --name steel-chest --slot 2
+      carry advanced-circuit 40 in @289,189 --name steel-chest --slot 3
       when have electronic-circuit >= 40
-      carry electronic-circuit 40 in @289,190 --name steel-chest --slot 33
+      carry electronic-circuit 40 in @289,190 --name steel-chest --slot 34
       when made productivity-module >= 8
       recipe @286,190 assembling-machine-2 repair-pack
       when have iron-gear-wheel >= 400
-      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 3
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 4
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 5
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 6
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 7
       when have electronic-circuit >= 400
-      carry electronic-circuit 200 in @289,190 --name steel-chest --slot 34
       carry electronic-circuit 200 in @289,190 --name steel-chest --slot 35
+      carry electronic-circuit 200 in @289,190 --name steel-chest --slot 36
     ]
     [ when research planet-discovery-gleba
       game --file out/cargo_gleba.lua hub=swallow trip=1
@@ -3332,37 +3436,45 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # refineries, tanks and what else nobody makes yet, on the yard's second bench
       recipe @286,190 assembling-machine-2 oil-refinery
       when have steel-plate >= 90
-      carry steel-plate 90 in @289,189 --name steel-chest --slot 7
+      carry steel-plate 90 in @289,189 --name steel-chest --slot 8
       when have iron-gear-wheel >= 60
-      carry iron-gear-wheel 60 in @289,190 --name steel-chest --slot 36
+      carry iron-gear-wheel 60 in @289,190 --name steel-chest --slot 37
       when have electronic-circuit >= 60
-      carry electronic-circuit 60 in @289,190 --name steel-chest --slot 37
+      carry electronic-circuit 60 in @289,190 --name steel-chest --slot 38
       when have pipe >= 60
-      carry pipe 60 in @289,191 --name steel-chest --slot 24
+      carry pipe 60 in @289,191 --name steel-chest --slot 25
       when have stone-brick >= 60
-      carry stone-brick 60 in @289,191 --name steel-chest --slot 25
+      carry stone-brick 60 in @289,191 --name steel-chest --slot 26
       when made oil-refinery >= 6
       recipe @286,190 assembling-machine-2 storage-tank
       when have iron-plate >= 40
-      carry iron-plate 40 in @289,189 --name steel-chest --slot 8
+      carry iron-plate 40 in @289,189 --name steel-chest --slot 9
       when have steel-plate >= 10
-      carry steel-plate 10 in @289,190 --name steel-chest --slot 38
+      carry steel-plate 10 in @289,190 --name steel-chest --slot 39
       when made storage-tank >= 2
       recipe @286,190 assembling-machine-2 offshore-pump
       when have iron-gear-wheel >= 2
-      carry iron-gear-wheel 2 in @289,189 --name steel-chest --slot 9
+      carry iron-gear-wheel 2 in @289,189 --name steel-chest --slot 10
       when have pipe >= 3
-      carry pipe 3 in @289,190 --name steel-chest --slot 39
+      carry pipe 3 in @289,190 --name steel-chest --slot 40
       when made offshore-pump >= 5
       recipe @286,190 assembling-machine-2 boiler
       when have pipe >= 8
-      carry pipe 8 in @289,189 --name steel-chest --slot 10
+      carry pipe 8 in @289,189 --name steel-chest --slot 11
       when have stone-furnace >= 2
-      carry stone-furnace 2 in @289,190 --name steel-chest --slot 40
+      carry stone-furnace 2 in @289,190 --name steel-chest --slot 41
       when made boiler >= 12
+      recipe @286,190 assembling-machine-2 buffer-chest
+      when have steel-chest >= 6
+      carry steel-chest 6 in @289,189 --name steel-chest --slot 12
+      when have electronic-circuit >= 18
+      carry electronic-circuit 18 in @289,190 --name steel-chest --slot 42
+      when have advanced-circuit >= 6
+      carry advanced-circuit 6 in @289,191 --name steel-chest --slot 27
+      when made buffer-chest >= 15
       recipe @286,190 assembling-machine-2 barrel
       when have steel-plate >= 14
-      carry steel-plate 14 in @289,189 --name steel-chest --slot 11
+      carry steel-plate 14 in @289,189 --name steel-chest --slot 13
       when made barrel >= 24
       m10_hb: paste out/heavybarrel.fkp @0,0 ghosts      # the first heavy oil goes to the coal in barrels
       when built m10_hb
@@ -3488,12 +3600,58 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # the ground: two ports, a strike on the nests by the lake, the others and their guards
       m10_p1: paste out/m10a_frame.fkp @0,0 ghosts
       m10_p2: paste out/m10a_ports.fkp @0,0 ghosts
-      at +12m
-      game --file lua/creep.lua go port=296,-160 reach=50 blocks=5 rounds=16
-      at +12m
-      game --file lua/creep.lua go port=344,-178 reach=50 blocks=5 rounds=16
-      at +12m
-      game --file lua/creep.lua back port=320,-170 reach=90 keep=299,-159,308,-152;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;315,-168,324,-161;359,-197,368,-190;369,-215,378,-208      # home again
+      when built m10_p1 and built m10_p2 and made buffer-chest >= 15
+      m10_p3: paste out/front_north.fkp @0,0 ghosts force      # turrets, rounds and robots lie ready there (make_front.py)
+      when built m10_p3
+      at +10m
+      when have gun-turret >= 72 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      at +2m
+      game --file lua/creep.lua back port=296,-156 reach=70 keep=285,-84,294,-77;363,-156,372,-149;299,-159,308,-152;261,-157,270,-150;315,-168,324,-161;359,-197,368,-190;369,-215,378,-208
+      at +4m
+      when have gun-turret >= 72 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      at +2m
+      game --file lua/creep.lua back port=296,-156 reach=70 keep=285,-84,294,-77;363,-156,372,-149;299,-159,308,-152;261,-157,270,-150;315,-168,324,-161;359,-197,368,-190;369,-215,378,-208
+      at +4m
+      when have gun-turret >= 72 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      at +2m
+      game --file lua/creep.lua back port=344,-178 reach=70 keep=363,-156,372,-149;391,-171,400,-164;421,-151,430,-144;379,-129,388,-122;299,-159,308,-152;315,-168,324,-161;359,-197,368,-190;369,-215,378,-208
+      at +4m
+      when have gun-turret >= 72 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      at +2m
+      game --file lua/creep.lua back port=344,-178 reach=70 keep=363,-156,372,-149;391,-171,400,-164;421,-151,430,-144;379,-129,388,-122;299,-159,308,-152;315,-168,324,-161;359,-197,368,-190;369,-215,378,-208
+      at +2m
       paste out/guns12.fkp @300,-158 ghosts force
       game --file lua/arm.lua 299,-159,307,-153 firearm-magazine=15
       paste out/guns12.fkp @262,-156 ghosts force
@@ -3587,18 +3745,18 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # the parts shop: forty chests that ask, then it makes what the rest is built of
       recipe @286,190 assembling-machine-2 requester-chest
       when have steel-chest >= 24
-      carry steel-chest 24 in @289,189 --name steel-chest --slot 12
+      carry steel-chest 24 in @289,189 --name steel-chest --slot 14
       when have electronic-circuit >= 72
-      carry electronic-circuit 72 in @289,190 --name steel-chest --slot 41
+      carry electronic-circuit 72 in @289,190 --name steel-chest --slot 43
       when have advanced-circuit >= 24
-      carry advanced-circuit 24 in @289,191 --name steel-chest --slot 26
+      carry advanced-circuit 24 in @289,191 --name steel-chest --slot 28
       at +4m
       when have steel-chest >= 24
-      carry steel-chest 24 in @289,189 --name steel-chest --slot 13
+      carry steel-chest 24 in @289,189 --name steel-chest --slot 15
       when have electronic-circuit >= 72
-      carry electronic-circuit 72 in @289,190 --name steel-chest --slot 42
+      carry electronic-circuit 72 in @289,190 --name steel-chest --slot 44
       when have advanced-circuit >= 24
-      carry advanced-circuit 24 in @289,191 --name steel-chest --slot 27
+      carry advanced-circuit 24 in @289,191 --name steel-chest --slot 29
       when made requester-chest >= 117
       m11_s0: paste out/shop_frame.fkp @0,0 ghosts
       m11_s1: paste out/shop.fkp @0,0 ghosts
@@ -3635,11 +3793,29 @@ paste out/opening_frame.fkp @0,0 ghosts
       request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=3000 foundry=18 electromagnetic-plant=8
     ]
     [ # the nests round the new ground, then its guards
-      game --file lua/creep.lua go port=204,-134 reach=50 blocks=4 rounds=16
-      at +12m
-      game --file lua/creep.lua go port=204,-134 reach=50 blocks=4 rounds=16
-      at +12m
-      game --file lua/creep.lua back port=204,-134 reach=70 keep=299,-159,308,-152;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;315,-168,324,-161;359,-197,368,-190;369,-215,378,-208;315,-243,324,-236;261,-235,270,-228;205,-223,214,-216;173,-197,182,-190;413,-178,422,-171;147,-119,156,-112;99,-131,108,-124;59,-131,68,-124;21,-121,30,-114;21,-79,30,-72
+      when have gun-turret >= 72 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      at +2m
+      game --file lua/creep.lua back port=204,-134 reach=70 keep=265,-74,274,-67;211,-56,216,-51;192,-67,197,-62;165,-66,170,-61;141,-65,146,-60;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;173,-197,182,-190;147,-119,156,-112
+      at +4m
+      when have gun-turret >= 72 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +2m
+      at +2m
+      game --file lua/creep.lua back port=204,-134 reach=70 keep=265,-74,274,-67;211,-56,216,-51;192,-67,197,-62;165,-66,170,-61;141,-65,146,-60;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;173,-197,182,-190;147,-119,156,-112
       at +3m
       m11_p: paste out/m11a_ports.fkp @0,0 ghosts
       m11_f: paste out/m11a_frame.fkp @0,0 ghosts
