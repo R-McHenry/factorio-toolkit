@@ -1924,6 +1924,11 @@ paste out/opening_frame.fkp @0,0 ghosts
 [ when built sv_m8
   (
     game --file ../spine/lua/first.lua solar-energy      # the station's panels: behind studies that want white packs it waits for ever
+    [ # home's iron field is worked out by hour twelve: the far iron feeds the red and green packs too (make_homeiron.py)
+      decon 139,134,139,134
+      at +10s
+      paste out/home_iron.fkp @0,0 ghosts
+    ]
     paste out/yard_frame.fkp @0,0 ghosts
     [ # the starter pack, the first rocket
       game --file platform.lua create name=lantern

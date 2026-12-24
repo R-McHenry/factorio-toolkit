@@ -1,6 +1,11 @@
 # M6: the first platform and white science (written by make_m6.py)
 from m8
 game --file ../spine/lua/first.lua solar-energy      # the station's panels: behind studies that want white packs it waits for ever
+[ # home's iron field is worked out by hour twelve: the far iron feeds the red and green packs too (make_homeiron.py)
+  decon 139,134,139,134
+  at +10s
+  paste out/home_iron.fkp @0,0 ghosts
+]
 paste out/yard_frame.fkp @0,0 ghosts
 [ # the starter pack, the first rocket
   game --file platform.lua create name=lantern
@@ -83,5 +88,4 @@ y: paste out/yard.fkp @0,0 ghosts
   at +25m
   save m6
 ]
-on tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4 better=piercing-rounds-magazine      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
 end +180m

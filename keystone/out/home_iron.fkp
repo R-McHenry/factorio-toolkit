@@ -1,0 +1,41 @@
+fkp 3 home_iron
+e s splitter 138,134 S
+e a138 transport-belt 138,135 W
+e a137 transport-belt 137,135 W
+e a136 transport-belt 136,135 W
+e a135 transport-belt 135,135 W
+e a134 transport-belt 134,135 W
+e a133 transport-belt 133,135 W
+e a132 transport-belt 132,135 W
+e a131 transport-belt 131,135 W
+e a130 transport-belt 130,135 W
+e a129 transport-belt 129,135 W
+e a128 transport-belt 128,135 W
+e a127 transport-belt 127,135 W
+e a126 transport-belt 126,135 W
+e a125 transport-belt 125,135 W
+e a124 transport-belt 124,135 W
+e a123 transport-belt 123,135 W
+e a122 transport-belt 122,135 W
+e a121 transport-belt 121,135 W
+e a120 transport-belt 120,135 W
+e a119 transport-belt 119,135 W
+e a118 transport-belt 118,135 W
+e a117 transport-belt 117,135 W
+e a116 transport-belt 116,135 W
+e a115 transport-belt 115,135 W
+e a114 transport-belt 114,135 W
+e a113 transport-belt 113,135 W
+e a112 transport-belt 112,135 W
+e a111 transport-belt 111,135 W
+e a110 transport-belt 110,135 W
+e a109 transport-belt 109,135 W
+e u1 underground-belt 108,135 W ug=in
+e u2 underground-belt 106,135 W ug=out
+e b105 transport-belt 105,135 W
+e b104 transport-belt 104,135 W
+e b103 transport-belt 103,135 W
+e c1 transport-belt 102,135 S
+e c2 transport-belt 102,136 S
+e d1 transport-belt 102,137 W
+e d2 transport-belt 101,137 W
