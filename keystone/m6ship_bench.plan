@@ -1,0 +1,80 @@
+# bench: the freighter, from the save m6p, its floor lent
+from m6p
+game --file lua/lend.lua 109,13 space-platform-foundation=1100
+[ # the freighter: its pack, its floor, its parts
+  game --file platform.lua create name=swallow
+  recipe @66,37 assembling-machine-2 space-platform-starter-pack
+  when have space-platform-foundation >= 60
+  carry space-platform-foundation 60 in @69,36 --name steel-chest
+  when have steel-plate >= 20
+  carry steel-plate 20 in @69,37 --name steel-chest
+  when have processing-unit >= 20
+  carry processing-unit 20 in @69,38 --name steel-chest
+  when made space-platform-starter-pack >= 2
+  when used space-platform-starter-pack >= 2
+  at +2m
+  game --file ../spine/out/swallow_floor.lua surface=platform-2
+  when have space-platform-foundation < 40      # the floor is on its way up; the parts after it
+  sw: paste ../spine/out/swallow.fkp @0,0 ghosts on platform-2
+  game --file ../spine/lua/meter.lua surface=platform-2
+  recipe @66,37 assembling-machine-2 cargo-bay
+  when have steel-plate >= 100
+  carry steel-plate 100 in @69,36 --name steel-chest
+  when have processing-unit >= 25
+  carry processing-unit 25 in @69,37 --name steel-chest
+  when have low-density-structure >= 100
+  carry low-density-structure 100 in @69,38 --name steel-chest
+  when made cargo-bay >= 5
+  recipe @66,37 assembling-machine-2 asteroid-collector
+  when have processing-unit >= 15
+  carry processing-unit 15 in @69,36 --name steel-chest
+  when have electric-engine-unit >= 24
+  carry electric-engine-unit 24 in @69,37 --name steel-chest
+  when have low-density-structure >= 60
+  carry low-density-structure 60 in @69,38 --name steel-chest
+]
+[ when used space-platform-starter-pack >= 2
+  recipe @286,190 assembling-machine-2 solar-panel
+  when have copper-plate >= 90
+  carry copper-plate 90 in @289,189 --name steel-chest
+  when have steel-plate >= 90
+  carry steel-plate 90 in @289,190 --name steel-chest
+  when have electronic-circuit >= 270
+  carry electronic-circuit 270 in @289,191 --name steel-chest
+  when made solar-panel >= 28
+  recipe @286,190 assembling-machine-2 electric-furnace
+  when have steel-plate >= 20
+  carry steel-plate 20 in @289,189 --name steel-chest
+  when have advanced-circuit >= 10
+  carry advanced-circuit 10 in @289,190 --name steel-chest
+  when have stone-brick >= 20
+  carry stone-brick 20 in @289,191 --name steel-chest
+]
+[ when used space-platform-starter-pack >= 2
+  recipe @286,194 assembling-machine-2 crusher
+  when have steel-plate >= 30
+  carry steel-plate 30 in @289,193 --name steel-chest
+  when have electric-engine-unit >= 30
+  carry electric-engine-unit 30 in @289,194 --name steel-chest
+  when have low-density-structure >= 60
+  carry low-density-structure 60 in @289,195 --name steel-chest
+  when made crusher >= 6
+  recipe @286,194 assembling-machine-2 substation
+  when have steel-plate >= 10
+  carry steel-plate 10 in @289,193 --name steel-chest
+  when have copper-cable >= 6
+  carry copper-cable 6 in @289,194 --name steel-chest
+  when have advanced-circuit >= 5
+  carry advanced-circuit 5 in @289,195 --name steel-chest
+  when made substation >= 1
+  when research space-platform-thruster
+  recipe @286,194 assembling-machine-2 thruster
+  when have steel-plate >= 20
+  carry steel-plate 20 in @289,193 --name steel-chest
+  when have processing-unit >= 20
+  carry processing-unit 20 in @289,194 --name steel-chest
+  when have electric-engine-unit >= 10
+  carry electric-engine-unit 10 in @289,195 --name steel-chest
+]
+on keep repeat 1m when alert no-research do research space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora
+end +200m

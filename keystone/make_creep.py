@@ -11,19 +11,24 @@ write("creep_a", ["m big-electric-pole 351,-70", "a big-electric-pole 344,-44", 
 write("creep_b", ["m big-electric-pole 496,-127", "a big-electric-pole 484,-117", "b big-electric-pole 484,-107", "c big-electric-pole 486,-103", "r roboport 488,-100"], ["m a", "a b", "b c"])
 stand = lambda k, x, y, n=15, note="": [f"  {k}: paste out/guns12.fkp @{x},{y} ghosts force" + (f"      # {note}" if note else ""), f"  game --file lua/arm.lua {x - 1},{y - 1},{x + 7},{y + 5} firearm-magazine={n}"]
 FAR = {"k0": (564, -158), "k1": (564, -140), "k2": (562, -122), "k3": (544, -108), "k4": (530, -172), "k5": (508, -160), "c0": (364, -155), "c1": (392, -170), "c2": (422, -150), "c3": (380, -128), "o1": (396, -60), "o2": (454, -125), "o3": (502, -114)}
-def attack(tag, port, guard, stands):
-    """A port with its guard, then stand after stand at the nests, each while the one before still shoots; all but the guard come down again."""
-    out = [f"  {tag}p: paste out/{port}.fkp @0,0 ghosts force"] + (stand(tag + "g", *guard, 20, "stays") if guard else []) + [f"  when built {tag}p" + (f" and built {tag}g" if guard else "")]
-    for i, s in enumerate(stands): out += stand(f"{tag}{i}", *s, 20) + [f"  when built {tag}{i}", "  at +90s", f"  game --file lua/arm.lua {s[0] - 1},{s[1] - 1},{s[0] + 7},{s[1] + 5} firearm-magazine=20 below=8", "  at +60s"]
-    return out + [f"  decon {x - 1},{y - 1},{x + 6},{y + 4}" for x, y in stands]
-opening = ["[ # the way there is taken step by step (written by make_creep.py): near ports, the cluster at 390,3, far ports and their stands, the cluster at 480,-45; then the mine", "  n: paste out/m3_ports_near.fkp @0,0 ghosts force", "  wire @298,-69 medium-electric-pole @305,-71 big-electric-pole copper      # M1's last pole to the first big one"] + stand("o0", 352, -60, 20) + ["  when built n and built o0"] + attack("a", "creep_a", (356, -27), [(361, -3), (376, -3)]) + \
-    ["  r: paste out/m3_ports_far.fkp @0,0 ghosts force", "  save m3r", "  at +2m", "  wire @523,-136 medium-electric-pole @532,-136 medium-electric-pole copper      # the compile joins the far port by a pole only that port can build"] + [l for k, (x, y) in FAR.items() for l in stand(k, x, y, 8)] + ["  when built r and " + " and ".join("built " + k for k in FAR)] + ["  bp: paste out/creep_b.fkp @0,0 ghosts force", "  save m3g", "  l: paste out/m3_long.fkp @0,0 ghosts force", "  m: paste out/m3_mine.fkp @0,0 ghosts force", "  when built s and built l and built m and built r",
+DEPOT = {"a": [(351, -34), (352, -34)], "b": [(490, -105), (491, -105)]}
+for t_, c_ in DEPOT.items(): write("depot_" + t_, [f"{k} passive-provider-chest {x},{y}" for k, (x, y) in zip("tr", c_)])
+def attack(tag, port, guard=None, rounds=3):
+    """From a port with a depot of turrets and rounds beside it (one by one from the base's store they are shot as they come): three blocks at once where the nests are when the order is given (lua/creep.lua), several times over; then all but the guard comes back."""
+    (tx, ty), (rx, ry) = DEPOT[tag]; name = "--name passive-provider-chest"; at = "%d,%d" % port; keep = "%d,%d,%d,%d" % (guard[0] - 1, guard[1] - 1, guard[0] + 8, guard[1] + 6) if guard else "0,0,0,0"
+    out = [f"  {tag}d: paste out/depot_{tag}.fkp @0,0 ghosts force", f"  when built {tag}d"]
+    for _ in range(rounds): out += ["  when have gun-turret >= 36 and have firearm-magazine >= 600", f"  carry gun-turret 36 in @{tx},{ty} {name}", f"  carry firearm-magazine 600 in @{rx},{ry} {name}", "  at +2m", f"  game --file lua/creep.lua go port={at} rounds=16", "  at +3m"]
+    return out + [f"  game --file lua/creep.lua back port={at} keep={keep}", f"  decon {tx},{ty},{rx},{ry}"]
+A_GUARD = (356, -27)
+way = ["[ # the way there is taken step by step (written by make_creep.py): near ports, the cluster at 390,3, far ports and their stands; then the mine", "  n: paste out/m3_ports_near.fkp @0,0 ghosts force", "  wire @298,-69 medium-electric-pole @305,-71 big-electric-pole copper      # M1's last pole to the first big one"]
+way += stand("o0", 352, -60, 20) + ["  when built n and built o0", "  ap: paste out/creep_a.fkp @0,0 ghosts force"] + stand("ag", *A_GUARD, 20, "stays") + ["  when built ap and built ag"] + attack("a", (352, -30), A_GUARD, 2)
+way += ["  r: paste out/m3_ports_far.fkp @0,0 ghosts force", "  save m3r", "  at +2m", "  wire @523,-136 medium-electric-pole @532,-136 medium-electric-pole copper      # the compile joins the far port by a pole only that port can build"]
+way += [l for k, (x, y) in FAR.items() for l in stand(k, x, y, 8)] + ["  when built r and " + " and ".join("built " + k for k in FAR), "  bp: paste out/creep_b.fkp @0,0 ghosts force", "  save m3g", "  l: paste out/m3_long.fkp @0,0 ghosts force", "  m: paste out/m3_mine.fkp @0,0 ghosts force", "  when built s and built l and built m and built r",
     "  decon 191,16,191,17                       # M1's near coal hands this row of furnaces over to the far coal: last, or they stand cold", "  at +20s", "  paste out/m3_hop.fkp @0,0 ghosts force", "  at +20s", "  save m3b", "]"]
+# the cluster at 480,-45, beside M8b's ground, while the mine is built: at hour 6 it is four nests, at hour 8 it cost 110 turrets
+beside = ["[ when built bp                            # (written by make_creep.py)"] + attack("b", (488, -100), None, 4) + ["  save m3n", "]"]
 if __name__ == "__main__":
     q = os.path.join(HERE, "m3.plan"); t = open(q).read()
-    t = re.sub(r"\[ # the way there.*?\n\]\n", "", t, flags=re.S); t = re.sub(r"\[ r: paste out/m3_ports.*?\n\]\n", "", t, flags=re.S); t = re.sub(r"\[ when built r  .*?\n\]\n", "", t, flags=re.S); t = t.replace("s: paste out/m3_smelt.fkp @0,0 ghosts force\n", "")
-    i = t.index("on keep"); open(q, "w").write(t[:i] + "s: paste out/m3_smelt.fkp @0,0 ghosts force\n" + "\n".join(opening) + "\n" + t[i:])
-    # the cluster at 480,-45, beside M8b's ground: three stands, a step nearer each time, from the port at 488,-100, while the mine is built (at hour 6 four nests; at hour 8 they cost 110 turrets)
-    trio = [("e2", 470, -55), ("e3", 484, -57), ("e4", 494, -54)]      # side by side: one stand alone was shot down by three worms and what came to help them
-    near = ["[ when built bp                            # (written by make_creep.py)"] + stand("e0", 478, -78, 20) + ["  when built e0"] + stand("e1", 478, -64, 25) + ["  when built e1", "  at +1m"] + [l for k, x, y in trio for l in stand(k, x, y, 25)] + ["  when built e2 and built e3 and built e4", "  at +3m", "  game --file lua/arm.lua 469,-79,503,-48 firearm-magazine=25 below=12", "  at +4m", "  game --file lua/foelist.lua 440,-100,560,0"] + [f"  decon {x - 1},{y - 1},{x + 6},{y + 4}" for x, y in [(478, -78), (478, -64)] + [(x, y) for _, x, y in trio]] + ["  save m3n", "]"]
-    t = open(q).read(); t = re.sub(r"\[ when built bp  .*?\n\]\n", "", t, flags=re.S); i = t.index("on keep"); open(q, "w").write(t[:i] + "\n".join(near) + "\n" + t[i:])
+    for cut in (r"\[ # the way there.*?\n\]\n", r"\[ when built b[pq]  .*?\n\]\n"): t = re.sub(cut, "", t, flags=re.S)
+    t = t.replace("s: paste out/m3_smelt.fkp @0,0 ghosts force\n", ""); i = t.index("on keep")
+    open(q, "w").write(t[:i] + "s: paste out/m3_smelt.fkp @0,0 ghosts force\n" + "\n".join(way + beside) + "\n" + t[i:])

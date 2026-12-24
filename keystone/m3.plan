@@ -164,7 +164,7 @@ paste out/m3_frame.fkp @0,0 ghosts force
   wire @185,10 medium-electric-pole @185,19 medium-electric-pole copper
 ]
 s: paste out/m3_smelt.fkp @0,0 ghosts force
-[ # the way there is taken step by step (written by make_creep.py): near ports, the cluster at 390,3, far ports and their stands, the cluster at 480,-45; then the mine
+[ # the way there is taken step by step (written by make_creep.py): near ports, the cluster at 390,3, far ports and their stands; then the mine
   n: paste out/m3_ports_near.fkp @0,0 ghosts force
   wire @298,-69 medium-electric-pole @305,-71 big-electric-pole copper      # M1's last pole to the first big one
   o0: paste out/guns12.fkp @352,-60 ghosts force
@@ -174,20 +174,22 @@ s: paste out/m3_smelt.fkp @0,0 ghosts force
   ag: paste out/guns12.fkp @356,-27 ghosts force      # stays
   game --file lua/arm.lua 355,-28,363,-22 firearm-magazine=20
   when built ap and built ag
-  a0: paste out/guns12.fkp @361,-3 ghosts force
-  game --file lua/arm.lua 360,-4,368,2 firearm-magazine=20
-  when built a0
-  at +90s
-  game --file lua/arm.lua 360,-4,368,2 firearm-magazine=20 below=8
-  at +60s
-  a1: paste out/guns12.fkp @376,-3 ghosts force
-  game --file lua/arm.lua 375,-4,383,2 firearm-magazine=20
-  when built a1
-  at +90s
-  game --file lua/arm.lua 375,-4,383,2 firearm-magazine=20 below=8
-  at +60s
-  decon 360,-4,367,1
-  decon 375,-4,382,1
+  ad: paste out/depot_a.fkp @0,0 ghosts force
+  when built ad
+  when have gun-turret >= 36 and have firearm-magazine >= 600
+  carry gun-turret 36 in @351,-34 --name passive-provider-chest
+  carry firearm-magazine 600 in @352,-34 --name passive-provider-chest
+  at +2m
+  game --file lua/creep.lua go port=352,-30 rounds=16
+  at +3m
+  when have gun-turret >= 36 and have firearm-magazine >= 600
+  carry gun-turret 36 in @351,-34 --name passive-provider-chest
+  carry firearm-magazine 600 in @352,-34 --name passive-provider-chest
+  at +2m
+  game --file lua/creep.lua go port=352,-30 rounds=16
+  at +3m
+  game --file lua/creep.lua back port=352,-30 keep=355,-28,364,-21
+  decon 351,-34,352,-34
   r: paste out/m3_ports_far.fkp @0,0 ghosts force
   save m3r
   at +2m
@@ -231,29 +233,34 @@ s: paste out/m3_smelt.fkp @0,0 ghosts force
   save m3b
 ]
 [ when built bp                            # (written by make_creep.py)
-  e0: paste out/guns12.fkp @478,-78 ghosts force
-  game --file lua/arm.lua 477,-79,485,-73 firearm-magazine=20
-  when built e0
-  e1: paste out/guns12.fkp @478,-64 ghosts force
-  game --file lua/arm.lua 477,-65,485,-59 firearm-magazine=25
-  when built e1
-  at +1m
-  e2: paste out/guns12.fkp @470,-55 ghosts force
-  game --file lua/arm.lua 469,-56,477,-50 firearm-magazine=25
-  e3: paste out/guns12.fkp @484,-57 ghosts force
-  game --file lua/arm.lua 483,-58,491,-52 firearm-magazine=25
-  e4: paste out/guns12.fkp @494,-54 ghosts force
-  game --file lua/arm.lua 493,-55,501,-49 firearm-magazine=25
-  when built e2 and built e3 and built e4
+  bd: paste out/depot_b.fkp @0,0 ghosts force
+  when built bd
+  when have gun-turret >= 36 and have firearm-magazine >= 600
+  carry gun-turret 36 in @490,-105 --name passive-provider-chest
+  carry firearm-magazine 600 in @491,-105 --name passive-provider-chest
+  at +2m
+  game --file lua/creep.lua go port=488,-100 rounds=16
   at +3m
-  game --file lua/arm.lua 469,-79,503,-48 firearm-magazine=25 below=12
-  at +4m
-  game --file lua/foelist.lua 440,-100,560,0
-  decon 477,-79,484,-74
-  decon 477,-65,484,-60
-  decon 469,-56,476,-51
-  decon 483,-58,490,-53
-  decon 493,-55,500,-50
+  when have gun-turret >= 36 and have firearm-magazine >= 600
+  carry gun-turret 36 in @490,-105 --name passive-provider-chest
+  carry firearm-magazine 600 in @491,-105 --name passive-provider-chest
+  at +2m
+  game --file lua/creep.lua go port=488,-100 rounds=16
+  at +3m
+  when have gun-turret >= 36 and have firearm-magazine >= 600
+  carry gun-turret 36 in @490,-105 --name passive-provider-chest
+  carry firearm-magazine 600 in @491,-105 --name passive-provider-chest
+  at +2m
+  game --file lua/creep.lua go port=488,-100 rounds=16
+  at +3m
+  when have gun-turret >= 36 and have firearm-magazine >= 600
+  carry gun-turret 36 in @490,-105 --name passive-provider-chest
+  carry firearm-magazine 600 in @491,-105 --name passive-provider-chest
+  at +2m
+  game --file lua/creep.lua go port=488,-100 rounds=16
+  at +3m
+  game --file lua/creep.lua back port=488,-100 keep=0,0,0,0
+  decon 490,-105,491,-105
   save m3n
 ]
 on keep repeat 1m when alert no-research do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3 solar-energy
