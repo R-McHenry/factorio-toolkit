@@ -37,6 +37,6 @@ the yard's fuel hung on its gas; 350 carriers are too few for Ram; marks of the 
 
 ## On another machine
 `keystone/setup.sh`, then `export FK_FACTORIO=$HOME/factorio-2.1.28/factorio/bin/x64/factorio FK_CHECKPOINT_HOURS=0` (the second keeps every checkpoint: a play deletes old ones otherwise) in each shell. Saves live in `.game/`, not in git. To have them again, about 45 minutes of real time:
-`keystone/lab/chain.sh BENCH` (F1 to F6), then `fk sim play keystone/m1.plan --fresh --background --folder .game/BENCH` (to its save `m1`), then `make_run.py l1` or `r1` and its plan from there.
+A new folder needs its kit first: `fk sim start --kickoff --folder .game/BENCH`, then `sim stop` (without it `from start` plays on a bare map, and the plan stands still at minute 5 without a word). `keystone/lab/chain.sh BENCH` (F1 to F6), then `fk sim play keystone/m1.plan --fresh --background --folder .game/BENCH` (to its save `m1`), then `make_run.py l1` or `r1` and its plan from there.
 Order of the scripts after a change: the stage's own `make_*.py`, then `make_raid.py` (the round of refills in each stage), then `make_fulgora.py`, `make_gleba.py`, `make_m10.py`, `make_m11.py`, `make_aquilo.py`, `make_ramplan.py`, then `make_run.py`, then `fk sim play keystone/run.plan --check`.
 Benches: `lab/m10bench.py` and `lab/m1011.py` (M10 and M11 from m6s, or M11 from m10b), `lab/landbench.py gleba|fulgora|aquilo`, `lab/ramfly.sh BENCH TAG from=nauvis to=fulgora,aquilo,solar-system-edge`.
