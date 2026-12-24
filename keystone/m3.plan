@@ -188,7 +188,7 @@ s: paste out/m3_smelt.fkp @0,0 ghosts force
   at +2m
   game --file lua/creep.lua go port=352,-30 rounds=16
   at +3m
-  game --file lua/creep.lua back port=352,-30 keep=355,-28,364,-21
+  game --file lua/creep.lua back port=352,-30 keep=311,-61,320,-54;351,-61,360,-54;395,-61,404,-54;355,-28,364,-21
   decon 351,-34,352,-34
   r: paste out/m3_ports_far.fkp @0,0 ghosts force
   save m3r
@@ -253,13 +253,7 @@ s: paste out/m3_smelt.fkp @0,0 ghosts force
   at +2m
   game --file lua/creep.lua go port=488,-100 rounds=16
   at +3m
-  when have gun-turret >= 36 and have firearm-magazine >= 600
-  carry gun-turret 36 in @490,-105 --name passive-provider-chest
-  carry firearm-magazine 600 in @491,-105 --name passive-provider-chest
-  at +2m
-  game --file lua/creep.lua go port=488,-100 rounds=16
-  at +3m
-  game --file lua/creep.lua back port=488,-100 keep=0,0,0,0
+  game --file lua/creep.lua back port=488,-100 keep=543,-109,552,-102;507,-161,516,-154;421,-151,430,-144;453,-126,462,-119;501,-115,510,-108
   decon 490,-105,491,-105
   save m3n
 ]

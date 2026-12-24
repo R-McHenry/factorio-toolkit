@@ -1,12 +1,13 @@
 -- A player's look and click, once per call: ghosts of gun turrets where the nests are NOW, from ground a roboport holds. Nothing is made: robots bring turrets and rounds from stock.
 --   go port=X,Y [reach=52] [blocks=3] [gap=15] [rounds=20]   blocks of twelve side by side, their middle GAP cells from the nearest worm or nest within REACH+25 of the port; nothing where there is none
---   back port=X,Y keep=X0,Y0,X1,Y1 [reach=60]                every gun turret round the port ordered out again, but for those in KEEP
+--   back port=X,Y keep=X0,Y0,X1,Y1[;...] [reach=60]         every gun turret round the port ordered out again, but for those in the boxes KEEP
 local kv, s, F = ARGS.kv, game.surfaces.nauvis, game.forces.player
 local px, py = kv.port:match("(-?%d+),(-?%d+)") px, py = tonumber(px), tonumber(py) local R = tonumber(kv.reach or 52)
 if ARGS.words[1] == "back" then
-  local a, b, c, d = kv.keep:match("(-?%d+),(-?%d+),(-?%d+),(-?%d+)") a, b, c, d = tonumber(a), tonumber(b), tonumber(c), tonumber(d) local n = 0 R = tonumber(kv.reach or 60)
+  local n = 0 R = tonumber(kv.reach or 60)
+  local function kept(p) for a, b, c, d in kv.keep:gmatch("(-?%d+),(-?%d+),(-?%d+),(-?%d+)") do if p.x >= tonumber(a) and p.x <= c + 1 and p.y >= tonumber(b) and p.y <= d + 1 then return true end end end
   for _, e in pairs(s.find_entities_filtered{name = {"gun-turret", "entity-ghost"}, ghost_name = nil, area = {{px - R, py - R}, {px + R, py + R}}, force = F}) do
-    if e.name == "gun-turret" or e.ghost_name == "gun-turret" then local p = e.position if not (p.x >= a and p.x <= c + 1 and p.y >= b and p.y <= d + 1) then e.order_deconstruction(F) n = n + 1 end end end
+    if e.name == "gun-turret" or e.ghost_name == "gun-turret" then if not kept(e.position) then e.order_deconstruction(F) n = n + 1 end end end
   rcon.print(n .. " turrets ordered back") return
 end
 local gap, rounds = tonumber(kv.gap or 15), tonumber(kv.rounds or 20)

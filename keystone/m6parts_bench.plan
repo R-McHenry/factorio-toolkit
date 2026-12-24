@@ -1,0 +1,22 @@
+# bench: the freighter's parts, from the save m6floor (its floor lies)
+from m6floor
+[ at +1s
+  sw: paste ../spine/out/swallow.fkp @0,0 ghosts on platform-2
+  game --file ../spine/lua/meter.lua surface=platform-2
+  recipe @66,37 assembling-machine-2 cargo-bay
+  when have steel-plate >= 100
+  carry steel-plate 100 in @69,36 --name steel-chest
+  when have processing-unit >= 25
+  carry processing-unit 25 in @69,37 --name steel-chest
+  when have low-density-structure >= 100
+  carry low-density-structure 100 in @69,38 --name steel-chest
+  when made cargo-bay >= 5
+  recipe @66,37 assembling-machine-2 asteroid-collector
+  when have processing-unit >= 15
+  carry processing-unit 15 in @69,36 --name steel-chest
+  when have electric-engine-unit >= 24
+  carry electric-engine-unit 24 in @69,37 --name steel-chest
+  when have low-density-structure >= 60
+  carry low-density-structure 60 in @69,38 --name steel-chest
+]
+end +90m

@@ -77,3 +77,7 @@
 - Robots of a base that builds have no time to carry. What a works needs steadily comes by belt.
 - Platform floor is steel, 20 a piece: a freighter's hull is as much iron as an hour of the far iron.
 - `made` counts nothing that is made in orbit.
+
+- **A silo fetches a mixed load for a platform only when every item of it is in stock.** The freighter's three collectors lay in a chest for an hour because sixteen turrets and two speed modules were missing: `lab`-look `orbit.lua` shows what a platform still asks for, and each of those has to have a maker.
+- **`ghosts` in a plan's wait looks at Nauvis alone,** and `have FLOOR < 40` never holds once the works make floor: for a platform's floor a set time does.
+- **What an attack leaves behind is taken back by box, not by distance.** `creep.lua back` once took the iron mine's own stand along, and fifty minutes later the mine was gone: it now gets every stand the plan wants to keep.

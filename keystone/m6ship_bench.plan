@@ -14,7 +14,7 @@ game --file lua/lend.lua 109,13 space-platform-foundation=1100
   when used space-platform-starter-pack >= 2
   at +2m
   game --file ../spine/out/swallow_floor.lua surface=platform-2
-  when have space-platform-foundation < 40      # the floor is on its way up; the parts after it
+  at +55m      # the floor goes up first: a collector standing while floor is laid round it can jam
   sw: paste ../spine/out/swallow.fkp @0,0 ghosts on platform-2
   game --file ../spine/lua/meter.lua surface=platform-2
   recipe @66,37 assembling-machine-2 cargo-bay
@@ -75,6 +75,13 @@ game --file lua/lend.lua 109,13 space-platform-foundation=1100
   carry processing-unit 20 in @289,194 --name steel-chest
   when have electric-engine-unit >= 10
   carry electric-engine-unit 10 in @289,195 --name steel-chest
+  when made thruster >= 2
+  when research speed-module
+  recipe @286,194 assembling-machine-2 speed-module
+  when have advanced-circuit >= 10
+  carry advanced-circuit 10 in @289,193 --name steel-chest
+  when have electronic-circuit >= 10
+  carry electronic-circuit 10 in @289,194 --name steel-chest
 ]
 on keep repeat 1m when alert no-research do research space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora
 end +200m
