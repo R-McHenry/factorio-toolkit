@@ -1,0 +1,18 @@
+# PortWorks: one maker of something from red circuits, steel and gears (its own, from iron), into the robots' stock up to `limit`.
+#   red   in, west side, row 0      iron  in, west side, row 3      steel  in, west side, row 6
+# A roboport takes 45 of each and 5 s of an assembling-machine-2: 45 a minute of red circuits is one a minute.
+import Assembler from "machines.fk"
+module PortWorks<makes = roboport, limit = 6, m = assembling-machine-2> box (0, 0) (12, 6) {
+  g = Assembler<entity=$m, recipe=iron-gear-wheel> @(5, 3)
+  a = Assembler<entity=$m, recipe=$makes> @(9, 3)
+  o = Literal<file="ents/portout.ent"> @(0, 0)
+  set o/h: connect_to_logistic_network = true
+  set o/h: logistic_condition = {first_signal: {type: item, name: $makes}, comparator: "<", constant: $limit}
+  port red: in advanced-circuit @(0, 0, w)
+  port iron: in iron-plate @(0, 3, w)
+  port steel: in steel-plate @(0, 6, w)
+  net r: red -> a.feed
+  net i: iron -> g.feed
+  net s: steel -> a.feed
+  net k: g.take -> a.feed
+}

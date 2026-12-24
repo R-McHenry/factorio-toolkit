@@ -1,7 +1,8 @@
 # BluePacks: chemical science from red circuits, sulfur, iron and steel, 30 a minute with assembling-machine-2.
 #   steel    in,  west side, row 3     0.5 a second
 #   iron     in,  west side, row 10    2 a second
-#   red circuits, sulfur   in, west side, row 24, a lane each    0.75 and 0.25 a second
+#   red      in,  west side, row 23    0.75 a second (red circuits)
+#   sulfur   in,  west side, row 26    0.25 a second
 #   out      east side, row 21         0.5 a second
 import Assembler from "machines.fk"
 import Cell3 from "redcircuits.fk"
@@ -12,7 +13,8 @@ module BluePacks<m = assembling-machine-2, engines = 7, n = 8> box (0, 0) (45, 2
   row = Stack<cell=Cell3, m=$m, recipe=chemical-science-pack, l=advanced-circuit, r=sulfur, far=engine-unit, out=chemical-science-pack, n=$n> @(17, 19)
   port steel: in steel-plate @(0, 3, w)
   port iron: in iron-plate @(0, 10, w)
-  port red, sulfur: in advanced-circuit | sulfur @(0, 24, w)
+  port red: in advanced-circuit @(0, 23, w)
+  port sulfur: in sulfur @(0, 26, w)
   port out: out chemical-science-pack @(45, 21, e)
   net st: steel -> eng[0].l_in
   net fe: iron -> pi.feed, ge.feed

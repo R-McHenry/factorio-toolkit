@@ -14,12 +14,14 @@ paste out/blue_frame.fkp @0,0 ghosts
 [ c: paste out/coal2.fkp @0,0 ghosts
   o: paste out/oil.fkp @0,0 ghosts               # the pumpjacks' first oil is what unlocks the refineries
   when research oil-processing                   # an event, not packs: nothing behind it can be queued before it
-  research plastics sulfur-processing advanced-circuit battery chemical-science-pack advanced-oil-processing lubricant electric-engine robotics construction-robotics
+  research plastics sulfur-processing advanced-circuit battery chemical-science-pack advanced-oil-processing lubricant
   when research plastics
   b: paste out/blue.fkp @0,0 ghosts
   when built c and built o and built b and made chemical-science-pack >= 50
   save f6a
-  when research construction-robotics
+  when research construction-robotics and made roboport >= 2
   save f6
 ]
-end 270m
+# the game's queue holds seven: whenever it runs dry it is filled again (what is known already is skipped)
+on keep repeat 1m when alert no-research and research lubricant do research electric-engine robotics construction-robotics logistic-robotics low-density-structure advanced-material-processing-2 worker-robots-speed-2
+end 240m

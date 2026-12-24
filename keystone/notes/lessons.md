@@ -30,3 +30,7 @@
   an hour. It walks clear (21 cells) before anything scarce comes out.
 - A technology behind a trigger (first crude, first uranium, first rock) cannot be queued before the trigger has fired, and the line says so only in the record. Research lines
   are cut at every trigger, with a `when research` between. 29 of the 86 are triggers, so this comes back on every planet.
+- The game's research queue holds seven and drops the rest without a word. A long list goes into an `on ... when alert no-research do research` line instead.
+- A port of two items on one belt is only for items that go nowhere else. As soon as one of them branches off, the other leaks with it (plastic and sulfur, red circuits and
+  sulfur, both caught by the compiler). A module takes them on ports of their own and pairs them inside.
+- Blue science ran at 29 a minute on the near fields alone, where I had worked out a third of that: a full mall draws nothing, so what it leaves is far more than its full appetite suggests.
