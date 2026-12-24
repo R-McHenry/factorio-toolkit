@@ -48,3 +48,9 @@
 - A whole base put down for free found in a quarter of an hour what no module could: with the far copper running, the nests beside it take the base apart.
 - A spider that stands among its own turrets cannot lift its legs and stays there, "moving" at speed 0. It stands beside a stand, not on it.
 - The robots' stock is thin (a tap stops at a hundred): ask for 400 plates and 120 come. Several small deliveries, or a belt.
+- A worm reaches 25 cells and a turret 18. A stand between the two is only shot at: one beyond 25, the next about 12 from the worms.
+- Nests cleared once grow back elsewhere: two hours after the raid the mine they had stood by was attacked from new ones. A raid buys time for a build; a mine needs a guard.
+- Roboports more than 50 apart are two networks, and nothing says so: the far one stands, charged and idle, and all beyond it stays ghosts. And they go first: behind 2,700 other pieces they came last.
+- A mine whose belts nobody empties stops within minutes and looks like a fault, or hides one. M1's iron and M3's copper both did.
+- A wait in a play that can never come true costs hours. Look at the ghosts by kind as soon as the count stands still.
+

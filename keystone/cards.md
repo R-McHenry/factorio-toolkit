@@ -80,7 +80,7 @@ The slow part is the trunks: 330 belts take 12 minutes from one bench. Kit poles
 | **Shown by** | `m1.plan` from F6's save, saved as `m1b` at 4:00:50 and `m1` at 4:15:50 |
 
 ## M0. The reactor's other half
-Drawn (`m0.fk`, clean on M1's base), not played. The oil works' water line hops under the new turbines: `out/m0_hop.fkp`, after three old joints are taken out.
+**Played from M2's save: built 50 seconds after the paste.** The oil works' water line hops under the new turbines: `out/m0_hop.fkp`, after three old joints are taken out.
 
 ## M2. The raid on the far copper's nests
 | | |
@@ -88,23 +88,25 @@ Drawn (`m0.fk`, clean on M1's base), not played. The oil works' water line hops 
 | **Why it comes first** | with M3 running on M1's base and the nests standing, **biters destroyed 1,856 pieces within 15 minutes**, the near copper field first |
 | **What stands there** | three clusters by the far copper (480,-44; 500,-195; 477,-255: 8 nests, 9 small worms) and one by the far coal that shows once the ground is seen (410,-235). They appear only when their ground is generated |
 | **How** | the kit's spider creeps up behind stands of twelve gun turrets (`make_raid.py`), each built by its own ten robots and taken down again |
-| **Shown** | in rehearsals on free turrets: the first cluster (5 nests, 3 worms) in 6.5 minutes, the second once. Not yet all four in one go |
-| **Needs, once** | 40 turrets, 600 magazines; its works (`m2.fk`) stood 6 min 40 after the paste, from ghosts |
+| **Shown by** | **`m2.plan` from M1's save, from ghosts and on the base's own goods: works, turrets and rounds, two levels of gun damage and speed, then the raid. Saved at 5:35:10, 1 h 20 after M1.** One cluster was left in part. A rehearsal on free turrets cleared all four in 40 minutes |
+| **Needs, once** | 56 turrets and 800 magazines aboard the spider, with 24 robots |
+| **What does not last** | two hours later nests stood in new places round the far copper |
 
 ## M3. The far copper and coal
 | | |
 |---|---|
 | **Gives** | **1,834 copper plates a minute (30.6 a second)** on M1's real base, put down whole and free, with the nests taken away by hand |
 | **Needs, once** | 1,815 belts, 80 drills, 48 steel furnaces, 96 inserters, 8 roboports, 12 big poles |
-| **Not known** | how long the base takes to build it from ghosts |
+| **Shown by** | **`m3.plan` from M2's save, from ghosts: the ports in 9 minutes, all of it in 2 h 2 min with 40 robots; 1,861 plates a minute for as long as the belts had room** |
+| **What went wrong after** | biters: 68 drills and 161 belts lost by 8:03, 26 minutes after it stood |
 
 ## M4. Rocket parts on plain machines, and a silo
 | | |
 |---|---|
-| **Gives** | **22 structures, 18 blue circuits, 18 rocket fuel a minute**, all at once, on M1's real base with M3, put down whole and free. A rocket every 170 seconds |
+| **Gives** | **18 structures and 17 to 19 processing units a minute, rocket fuel to match**, all at once, with the robot works beside them, on M1's real base with M3, put down whole and free; a finished rocket in the silo on the drawing before. Worked out: a rocket every 170 seconds |
 | **Draws** | 27 MW for the whole base while it runs |
 | **Stood in for it** | the nests gone (M2), 60 MW more (M0, M5), its research |
-| **Not known** | how long the base takes to build it, and where the silo's own parts come from |
+| **Not known** | how long the base takes to build it, and who makes the silo: concrete and the silo itself have no maker |
 
 ## The gap
 In outline: `notes/middle.md`, twelve stages between F6 and the ship, all estimates. The late factory is sized in `notes/endgame.md`: 60 packs of each kind a minute, 0.6 rocket parts a second.
