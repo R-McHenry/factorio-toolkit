@@ -43,13 +43,36 @@ P1, P2, P3 = (448, -28), (448, 22), (496, -5)
 HELD = [(434, -30, 8, 6), (453, -30, 8, 6), (434, 20, 8, 6), (453, 20, 8, 6), (482, 4, 8, 6), (502, 4, 8, 6)]
 gun = lambda k, at: [f"  {k}: paste out/guns12.fkp @{at[0]},{at[1]} ghosts force", f"  game --file lua/arm.lua {at[0] - 1},{at[1] - 1},{at[0] + 7},{at[1] + 5} firearm-magazine=12"]
 HOLD_IT = ["[ when have roboport >= 3 and have gun-turret >= 60 and have big-electric-pole >= 6      # the pocket between the mines and the works, while it is empty (make_front.py)", "  pb: paste out/pocket_b.fkp @0,0 ghosts force"] + gun("ga", HELD[0]) + gun("gb", HELD[1]) + ["  when built pb and built ga and built gb", "  pd: paste out/pocket_d.fkp @0,0 ghosts force"] + gun("ge", HELD[4]) + gun("gf", HELD[5]) + ["  when built pd and built ge and built gf and have gun-turret >= 24", "  pc: paste out/pocket_c.fkp @0,0 ghosts force"] + gun("gc", HELD[2]) + gun("gd", HELD[3]) + ["]"]
-# M10's and M11's ground in the north, taken in M7's first hours: at hour 12.4 six nests stand round it, at hour 35 seventeen, and what cost two hundred turrets an hour then costs a few now. Ports, strikes, guards, and nothing settles there again; the works come when their time comes
+# M10's and M11's stands in the north
 MORE = [(316, -242), (262, -234), (206, -222), (174, -196), (414, -177), (148, -118), (100, -130), (60, -130), (22, -120), (22, -78)]
 NORTHERN = [(x, y, 8, 6) for x, y in GUARD + MORE]
-guards = lambda tag, L: [q for k, at in enumerate(L) for q in ["  when have gun-turret >= 40"] + gun(f"{tag}{k}", at) + ["  at +1m"]]
-FW = (32, -103)      # M11's westernmost port: six nests and seven worms stand 47 off at hour 12
-# First what is empty is taken: at hour 12.4 nothing stands between x 100 and 200, at hour 16 seven nests; the guards ordered then stood among them, and five hundred builders died in half an hour. Then the two clusters are struck, each from its depot, and what lies beyond them follows
-GROUND = ["  n1: paste out/m10a_near.fkp @0,0 ghosts      # the northern ground, long before its works (make_front.py)", "  w1: paste out/m11b_near.fkp @0,0 ghosts", "  when built n1 and built w1"] + guards("gw", MORE[5:6]) + ["  n3: paste out/front_north.fkp @0,0 ghosts force", "  when built n3", "  at +5m"] + rounds(LAKE, LAKE, NORTH, keep=NORTHERN) + ["  at +2m", "  paste out/m10a_far.fkp @0,0 ghosts force"] + guards("gn", GUARD) + ["  paste out/m11a_ports.fkp @0,0 ghosts", "  n4: paste out/m11a_frame.fkp @0,0 ghosts", "  when built n4"] + guards("gm", MORE[:5]) + rounds(FW, FW, WEST, keep=NORTHERN) + ["  at +2m", "  paste out/m11b_far.fkp @0,0 ghosts force"] + guards("gl", MORE[6:]) + ["  save ground"]
+FW = (32, -103)      # M11's westernmost port
+# The northern ground has a stage of its own, from hour 6.3 on (north.plan): then nothing lives there. By hour 7.7 six nests and five worms stand by the lake, by hour 10.9 as many in the west, at hour 14 seven more between them: and each cluster struck then had the next behind it, two hundred and forty turrets and as many builders an hour. First three ports and two stands on the lake's shore, before that cluster comes; then all of M10's ground and M11's, out of stores that lie full from hour 8 to 11
+guards = lambda tag, L, least=40: [q for k, at in enumerate(L) for q in [f"  when have gun-turret >= {least}"] + gun(f"{tag}{k}", at) + ["  at +30s"]]
+NORTH_PLAN = ["# The north, taken while it is empty (written by make_front.py)", "from m3b", "[ when made construction-robot >= 60 and have roboport >= 3", "  na: paste out/north_a.fkp @0,0 ghosts", "  when built na"] + guards("ga", [(262, -156), (300, -158)], 24) + ["  when have medium-electric-pole >= 60 and have roboport >= 2", "  n1: paste out/m10a_near.fkp @0,0 ghosts", "  when built n1"] + guards("gn", [q for q in GUARD if q not in ((262, -156), (300, -158))], 50) + ["  paste out/m10a_far.fkp @0,0 ghosts force", "  when have medium-electric-pole >= 60 and have roboport >= 3", "  n4: paste out/m11a_frame.fkp @0,0 ghosts", "  n5: paste out/m11a_ports.fkp @0,0 ghosts", "  when built n4 and built n5"] + guards("gm", MORE[:5], 50) + ["  when have medium-electric-pole >= 60 and have roboport >= 3", "  w1: paste out/m11b_near.fkp @0,0 ghosts", "  when built w1", "  paste out/m11b_far.fkp @0,0 ghosts force"] + guards("gl", MORE[5:], 50) + ["  save ground", "]",
+         "on nortour repeat 10m when made construction-robot >= 60 do game --file lua/arm.lua -100,-300,620,-220 firearm-magazine=12 below=4 better=piercing-rounds-magazine", "end +300m", ""]
+def shore():
+    """M10a's ports 1, 2 and 6 and the shortest chain of its poles to them, from those that stand."""
+    from collections import deque
+    A = open(os.path.join(OUT, "m10a_frame.fkp")).read().split("\n"); P = {l.split()[1]: (l, tuple(map(int, l.split()[3].split(",")))) for l in A if l.startswith("e ")}; near = {}
+    for l in A:
+        if l.startswith("w 0 copper"): a, b = l.split()[3:5]; near.setdefault(a, []).append(b); near.setdefault(b, []).append(a)
+    ports = [l for l in open(os.path.join(OUT, "m10a_ports.fkp")).read().split("\n") if l.startswith("e ") and l.split()[3] in ("254,-98", "250,-136", "296,-156")]
+    par = {k: None for k in P if k.startswith("+stands")}; q = deque(par)
+    while q:
+        k = q.popleft()
+        for m in near.get(k, []):
+            if m not in par: par[m] = k; q.append(m)
+    keep = set()
+    for l in ports:
+        x, y = map(int, l.split()[3].split(",")); ok = [k for k, (e, (a, b)) in P.items() if "medium" in e and k in par and abs(a + .5 - x) < 5.4 and abs(b + .5 - y) < 5.4]; assert ok, l
+        def way(k):
+            w = []
+            while k: w.append(k); k = par[k]
+            return w
+        keep |= set(min((way(k) for k in ok), key=len))
+    W = [f"w 0 copper {k} {par[k]}" for k in keep if par[k]]
+    open(os.path.join(OUT, "north_a.fkp"), "w").write("fkp 3 north_a\n" + "\n".join([P[k][0] for k in sorted(keep)] + ports + W) + "\n"); print("north_a", len(keep), "poles")
 def split(frame, ports, tag, far):
     """A stage's poles and ports in two parts, near and far, with the wires that belong to each."""
     A = open(os.path.join(OUT, frame + ".fkp")).read().split("\n") + [l for l in open(os.path.join(OUT, ports + ".fkp")).read().split("\n") if l.startswith("e ")]; at = {l.split()[1]: tuple(map(int, l.split()[3].split(","))) for l in A if l.startswith("e ")}
@@ -69,9 +92,9 @@ def arms_more():
 FRONT = ["[ when research logistic-system and made buffer-chest >= 3", "  paste out/arms_more.fkp @0,0 ghosts      # turrets and ports by robot (make_front.py)", "]", "[ when research logistic-system and made buffer-chest >= 18      # the far ports hold turrets, rounds and robots of their own (make_front.py)", "  decon 217,185,217,185      # the carriers' works asks for its own red circuits from here on: hour 21 had ninety-seven carriers and not one free", "  at +1m", "  paste out/carriers_ask.fkp @0,0 ghosts force", "  game --file ../spine/lua/limit.lua 218,188 100", "  f: paste out/front.fkp @0,0 ghosts force", "  save front", "]",
          "[ when built f"] + [q for x, y in PORTS for q in ("  when have logistic-robot >= 50", f"  carry logistic-robot 50 in @{x},{y} --name roboport", "  at +2m")][:-1] + ["]",      # the stock must show what left it, or all six orders fall on the first fifty
         
-         "[ when built f      # and the nests in reach of the stands are taken out, once, while the worms are weak: at evolution .66 the same strikes cost two hundred turrets an hour, where a home that left its neighbours alone at forty cells had lost none in nine"] + ["  e: paste out/front_east.fkp @0,0 ghosts force"] + rounds(NE1, MID) + ["  at +2m"] + GROUND + ["  at +2m", "  when built e"] + rounds(NE3, SW) + ["  save struck", "]"]
+         "[ when built f      # and the nests in reach of the stands are taken out, once, while the worms are weak: at evolution .66 the same strikes cost two hundred turrets an hour, where a home that left its neighbours alone at forty cells had lost none in nine"] + ["  e: paste out/front_east.fkp @0,0 ghosts force"] + rounds(NE1, MID) + ["  at +4m", "  when built e"] + rounds(NE3, SW) + ["  paste out/front_north.fkp @0,0 ghosts force", "  at +10m"] + rounds(LAKE, NORTH, WEST, FW, keep=NORTHERN) + ["  save struck", "]"]
 if __name__ == "__main__":
-    arms_more(); split("m11b_frame", "m11b_ports", "m11b", lambda x, y: y < -112)
+    shore(); open(os.path.join(HERE, "north.plan"), "w").write("\n".join(NORTH_PLAN)); arms_more(); split("m11b_frame", "m11b_ports", "m11b", lambda x, y: y < -112)
     write("front", {"a": (NE1, 1), "b": (NE2, 1), "c": (SW, 1), "d": (MID, 1)}, [(524, -49, "medium-electric-pole", "dq"), (92, 161, "medium-electric-pole", "cq"), (496, -127, "big-electric-pole", "aq"), (533, -112, "medium-electric-pole", "bq")])
     write("front_north", {"a": (LAKE, 1), "b": (NORTH, 1), "c": (WEST, 1), "d": (FW, 1)}, [(36, -104, "medium-electric-pole", "dq"), (291, -152, "medium-electric-pole", "aq"), (339, -174, "medium-electric-pole", "bq"), (206, -130, "medium-electric-pole", "cq")])
     fkp("front_east", ["s medium-electric-pole 533,-112", "a big-electric-pole 541,-112", "b big-electric-pole 569,-112", f"p roboport {NE3[0]},{NE3[1]}"], ["s a", "a b"])

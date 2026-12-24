@@ -1,0 +1,89 @@
+# The north, taken while it is empty (written by make_front.py)
+from m3b
+[ when made construction-robot >= 60 and have roboport >= 3
+  na: paste out/north_a.fkp @0,0 ghosts
+  when built na
+  when have gun-turret >= 24
+  ga0: paste out/guns12.fkp @262,-156 ghosts force
+  game --file lua/arm.lua 261,-157,269,-151 firearm-magazine=12
+  at +30s
+  when have gun-turret >= 24
+  ga1: paste out/guns12.fkp @300,-158 ghosts force
+  game --file lua/arm.lua 299,-159,307,-153 firearm-magazine=12
+  at +30s
+  when have medium-electric-pole >= 60 and have roboport >= 2
+  n1: paste out/m10a_near.fkp @0,0 ghosts
+  when built n1
+  when have gun-turret >= 50
+  gn0: paste out/guns12.fkp @214,-142 ghosts force
+  game --file lua/arm.lua 213,-143,221,-137 firearm-magazine=12
+  at +30s
+  when have gun-turret >= 50
+  gn1: paste out/guns12.fkp @198,-104 ghosts force
+  game --file lua/arm.lua 197,-105,205,-99 firearm-magazine=12
+  at +30s
+  when have gun-turret >= 50
+  gn2: paste out/guns12.fkp @316,-167 ghosts force
+  game --file lua/arm.lua 315,-168,323,-162 firearm-magazine=12
+  at +30s
+  when have gun-turret >= 50
+  gn3: paste out/guns12.fkp @360,-196 ghosts force
+  game --file lua/arm.lua 359,-197,367,-191 firearm-magazine=12
+  at +30s
+  when have gun-turret >= 50
+  gn4: paste out/guns12.fkp @370,-214 ghosts force
+  game --file lua/arm.lua 369,-215,377,-209 firearm-magazine=12
+  at +30s
+  paste out/m10a_far.fkp @0,0 ghosts force
+  when have medium-electric-pole >= 60 and have roboport >= 3
+  n4: paste out/m11a_frame.fkp @0,0 ghosts
+  n5: paste out/m11a_ports.fkp @0,0 ghosts
+  when built n4 and built n5
+  when have gun-turret >= 50
+  gm0: paste out/guns12.fkp @316,-242 ghosts force
+  game --file lua/arm.lua 315,-243,323,-237 firearm-magazine=12
+  at +30s
+  when have gun-turret >= 50
+  gm1: paste out/guns12.fkp @262,-234 ghosts force
+  game --file lua/arm.lua 261,-235,269,-229 firearm-magazine=12
+  at +30s
+  when have gun-turret >= 50
+  gm2: paste out/guns12.fkp @206,-222 ghosts force
+  game --file lua/arm.lua 205,-223,213,-217 firearm-magazine=12
+  at +30s
+  when have gun-turret >= 50
+  gm3: paste out/guns12.fkp @174,-196 ghosts force
+  game --file lua/arm.lua 173,-197,181,-191 firearm-magazine=12
+  at +30s
+  when have gun-turret >= 50
+  gm4: paste out/guns12.fkp @414,-177 ghosts force
+  game --file lua/arm.lua 413,-178,421,-172 firearm-magazine=12
+  at +30s
+  when have medium-electric-pole >= 60 and have roboport >= 3
+  w1: paste out/m11b_near.fkp @0,0 ghosts
+  when built w1
+  paste out/m11b_far.fkp @0,0 ghosts force
+  when have gun-turret >= 50
+  gl0: paste out/guns12.fkp @148,-118 ghosts force
+  game --file lua/arm.lua 147,-119,155,-113 firearm-magazine=12
+  at +30s
+  when have gun-turret >= 50
+  gl1: paste out/guns12.fkp @100,-130 ghosts force
+  game --file lua/arm.lua 99,-131,107,-125 firearm-magazine=12
+  at +30s
+  when have gun-turret >= 50
+  gl2: paste out/guns12.fkp @60,-130 ghosts force
+  game --file lua/arm.lua 59,-131,67,-125 firearm-magazine=12
+  at +30s
+  when have gun-turret >= 50
+  gl3: paste out/guns12.fkp @22,-120 ghosts force
+  game --file lua/arm.lua 21,-121,29,-115 firearm-magazine=12
+  at +30s
+  when have gun-turret >= 50
+  gl4: paste out/guns12.fkp @22,-78 ghosts force
+  game --file lua/arm.lua 21,-79,29,-73 firearm-magazine=12
+  at +30s
+  save ground
+]
+on nortour repeat 10m when made construction-robot >= 60 do game --file lua/arm.lua -100,-300,620,-220 firearm-magazine=12 below=4 better=piercing-rounds-magazine
+end +300m
