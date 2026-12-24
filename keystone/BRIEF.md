@@ -166,3 +166,18 @@ almost 16 hours for twenty plain labs. Check it, then let it size your science.
 At each finished layer, a few plain sentences: the layers done on each side, the stand-ins left, what the gap in the middle is
 now, and what comes next. Add a picture when there is something to see. Say plainly what failed and what has not been tested.
 Then carry on without waiting for an answer. If Rory writes, that comes first.
+
+## Change of direction, 24 December (relayed by the session that started this one; reworded here)
+
+The forward half got nearly all the work and the ship was still undrawn. So: finish and record F6 (blue science and the maker of roboports), then leave the
+forward half there for now. The next stretch is the backward half and the middle.
+
+1. **A far bigger ship.** Not Albatross with more launchers. Start from the best the game offers by then: railguns as a main weapon, and a hull with the room for them,
+   their ammunition and their power. The ship decides which research, planets and factories are needed, also beyond the 86. `notes/ship.md` is written again,
+   without keeping the research as small as possible. It is drawn and flown on a bench with named stand-ins.
+2. **The whole middle in outline** before more of either end is drawn: the stages from blue science to that ship, their order, what each gives and needs, rough rates and
+   places, as cards of estimates marked as such. The point is the shape of the game and the size of the gap.
+3. **One or two mid-game factories as examples**, such as one for low density structures and circuits at the size the ship and its launches ask for: to the module
+   standard, benched with stand-ins.
+
+Where a measurement speaks against a point, write down what and why, and go on with what seems right. Reference: `workbench/ways/` on the branch `claude/mating-and-keystone`.

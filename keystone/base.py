@@ -19,6 +19,8 @@ def is_pole(e): return e.name.endswith("electric-pole") or e.name == "substation
 def cells(lay): return {tuple(c) for e in lay.entities.values() for c in lay.cells(CAT, e)}
 def bill(lay): return ", ".join(f"{l.item} {l.count:g}" for l in bill_of(lay).lines)
 
+def built_from(ports, c): return any(px - 55 <= c[0] < px + 55 and py - 55 <= c[1] < py + 55 for px, py in ports)
+
 class Stands:
     """What is there before a district: the kit's reading, or a reading of a play."""
     def __init__(self, *readings):
@@ -35,6 +37,11 @@ def district(name, box, stands, parts, src=None, params=None, research="none", t
     x0, y0, x1, y1 = box
     if mine - rect(*box): print("  OUTSIDE", sorted(mine - rect(*box))[:8])
     off = frozenset(((rect(x0 - 12, y0 - 12, x1 + 12, y1 + 12) - rect(*box)) | stands.cells | HARD | set(keep)) - mine)
+    # nothing goes where no roboport builds: 55 cells from one that stands, or that this district brings
+    ports = {tuple(l.xy(e)) for l in [base] + [r.layout for r in stands.readings] for e in l.entities.values() if e.name == "roboport"}
+    far = {c for c in rect(*box) if not built_from(ports, c)}
+    if mine & far: print("  OUTSIDE every port's reach:", sorted(mine & far)[:8])
+    off = off | (far - mine)
     lay, routed = base, None
     if d.nets:
         t = asks(d)

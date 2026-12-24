@@ -6,4 +6,6 @@ files = [m for p in glob.glob(os.path.join(HERE, "*.plan")) for m in re.findall(
 ports = {(8, 8)} | {tuple(l.xy(e)) for f in set(files) for l in [read_layout(os.path.join(OUT, f + ".fkp"))] for e in l.entities.values() if e.name == "roboport"}
 bad = uncovered(sorted(set(files)), ports)
 print(len(set(files)), "files,", len(ports), "ports,", len(bad), "pieces out of reach"); [print("  ", *b) for b in bad]
-sys.exit(bool(bad))
+far = [(f, e.name, *l.xy(e)) for f in sorted(set(files)) for l in [read_layout(os.path.join(OUT, f + ".fkp"))] for e in l.entities.values() if not built_from(ports, l.xy(e))]
+print(len(far), "pieces where no roboport builds", far[:5])
+sys.exit(bool(bad or far))
