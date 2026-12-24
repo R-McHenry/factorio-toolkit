@@ -2,6 +2,7 @@
  "about": "what the toolkit's kickoff kit gives (fk/library/kit/kickoff.lua), read from a fresh kickoff: a roboport with 40 building robots and the spider's 10, no player's hands, its six solar panels, and its nuclear plant (fk help start) taken as standing: 20 MW, fuelled for 11 hours",
  "power": 20.25,
  "hands": false,
+ "nests": "far",
  "exact": true,
  "technologies": ["electronics", "steam-power", "worker-robots-speed-1", "worker-robots-storage-1"],
  "machines": {"roboport": 1, "construction-robot": 50},

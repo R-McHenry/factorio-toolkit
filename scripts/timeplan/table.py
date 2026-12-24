@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from collections import Counter
 
+from . import attacks
+
 STRETCHES = 8                  # how many stretches of time a table has
 SHOWN = 10                      # kinds of work named in a stretch; the rest are counted
 
@@ -90,6 +92,29 @@ def _builders(data, steps, a, z) -> str:
         f"things a minute" + (f"; by hand {hand / secs * 60:,.0f}" if hand / secs * 60 >= 0.5 else "")
 
 
+def fought(data, a=0, z=None) -> tuple:
+    """(attackers, {weapon: how many it takes}, the enemy's evolution at the end) of the steps from ``a`` to ``z``."""
+    known, come, spent, evo = set(data["start"]["technologies"]), 0.0, Counter(), 0.0
+    for i, s in enumerate(data["steps"]):
+        known |= set(s["opens"])
+        if i < a or z is not None and i > z or "evolution" not in s:
+            continue
+        evo = s["evolution"]
+        for x, n in s["guards"].items():
+            come += 1000 * n * attacks.attackers(evo)
+            spent[x] += 1000 * n * attacks.toll(x, evo, known, s["group"])
+    return come, spent, evo
+
+
+def _attacks(data, a, z) -> str:
+    """Who comes in a stretch and what stops them; "" where hardly anyone does."""
+    come, spent, evo = fought(data, a, z)
+    if come < 1:
+        return ""
+    return f"{come:,.0f} attackers at evolution {evo:.2f}, stopped by " + _join([(x, n) for x, n in spent.most_common() if n >= 0.5]
+                                                                              or spent.most_common(1), "kinds", 3)
+
+
 def goal_words(data) -> str:
     return ", ".join([f"{n:,.10g} {x}" for x, n in data["goal"].items()] + list(data["learn"]))
 
@@ -117,9 +142,15 @@ def lines(data, *, seconds=None, asked=0, better=0, every=None, next_steps=None)
     wells = any("pump crude-oil" == r["recipe"] for s in steps for r in s["runs"])
     out += _wrap("  assumes", "machines are real numbers, nothing has a place, things are where they are "
                  "wanted at once" + (" but for the belts that carry them" if any(s.get("way") for s in steps)
-                                     else "") + ", ore and oil never run out, no enemies; beside a machine go "
-                 "its inserters, belts and poles" + (f"; an oil well gives {data['well'] / 10:.3g} crude oil a "
+                                     else "") + ", ore and oil never run out" + (", no enemies" if data.get("nests") is None else "")
+                 + "; beside a machine go its inserters, belts and poles" + (f"; an oil well gives {data['well'] / 10:.3g} crude oil a "
                                                      "second" if wells else ""))
+    if data.get("nests") is not None:
+        come, spent, evo = fought(data)
+        out += _wrap("  attacks", f"{come:,.0f} biters, evolution {evo:.2f} at the end; " + (
+            "stopped by " + _join([(x, n) for x, n in spent.most_common() if n >= 0.5], "kinds", 3) + ", made and paid for in the plan"
+            if come >= 1 else "nothing to pay for") + "; " + {v: f"nests are {k}" for k, v in attacks.NESTS.items()}.get(data["nests"], f"the ground takes up {data['nests']:g} a minute")
+            + "; turrets, walls and what falls are not counted")
     given = start.get("given", {})
     for name in sorted({k.partition(" on ")[0] for k in start["machines"] if " on " in k} & set(given)):
         on = [(k.partition(" on ")[2], n) for k, n in start["machines"].items() if k.startswith(name + " on ")]
@@ -144,8 +175,8 @@ def lines(data, *, seconds=None, asked=0, better=0, every=None, next_steps=None)
         out += _wrap(f"  {clock(at):>7} to {clock(at + s['length']):>7}", words or "let it run")
         at += s["length"]
         shown += 1
-    out += ["", "timetable: l learned (when), r who builds, + put down, = at work at the end of the stretch: what is made "
-            "and by how many machines"]
+    out += ["", "timetable: l learned (when), r who builds, a who attacks, + put down, = at work at the end of the stretch: what is",
+            "           made and by how many machines"]
     ends, t = [], 0.0
     for s in steps:
         t += s["length"]
@@ -174,7 +205,7 @@ def lines(data, *, seconds=None, asked=0, better=0, every=None, next_steps=None)
         more = len(made) - SHOWN
         doing = "; ".join(f"{what}: " + " + ".join(f"{many(n)} {x}" for x, n in by[:3])
                           for what, by in made[:SHOWN]) + (f"; {more} more thing{'s' * (more > 1)}" if more > 0 else "")
-        rows = [("l", ", ".join(opens)), ("r", _builders(data, steps, a, min(z, len(steps) - 2))), ("+", _join([(k, n) for k, n in puts.most_common() if n >= 0.05],
+        rows = [("l", ", ".join(opens)), ("r", _builders(data, steps, a, min(z, len(steps) - 2))), ("a", _attacks(data, a, z)), ("+", _join([(k, n) for k, n in puts.most_common() if n >= 0.05],
                                                      "kinds", 9)), ("=", doing)]
         for mark, text in rows:
             if text:

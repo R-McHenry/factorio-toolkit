@@ -12,21 +12,21 @@ from .world import World
 #: a technology the goal does not need is in the first plan where it costs under this share of it all,
 #: and is tried by the search under the second
 CHEAP, DEAR = 0.02, 0.5
-#: robots, which change how fast everything stands, are in it up to this share: ``prune`` leaves out what does not pay
+#: robots, which change how fast everything stands, and mines and better rounds are in it up to this share: ``prune`` leaves out what does not pay
 SWARM = 0.3
 TAIL = 6                        # steps after the last technology
 FINER = (1.35, 1.6)             # the steps are cut to so many times their first number
 
 
 def find(goal, learn, state, *, need, share, extras, allow, without, place, carry, trip, well, seconds,
-         search, seed, say, sound):
+         search, seed, say, sound, nests="far"):
     """(the timetable as plain data, orders asked, orders kept). ``sound(data)``: the audit's word."""
     say = say or (lambda line: None)
     clock = Clock(seconds)
     f_techs = need[1]
     if extras is None:
-        from . import facts, flies
-        chosen = {t for t, s in share.items() if s <= (SWARM if flies(facts(), t) else CHEAP)}
+        from . import facts, flies, guards
+        chosen = {t for t, s in share.items() if s <= (SWARM if flies(facts(), t) or guards(facts(), t) else CHEAP)}
         options = {t for t, s in share.items() if s <= DEAR}
     else:
         chosen = options = set(extras)
@@ -34,7 +34,7 @@ def find(goal, learn, state, *, need, share, extras, allow, without, place, carr
             if t not in f_techs:
                 raise Misuse(f"{t} cannot be researched here")
     w = World(goal, learn, state=state, allow=allow, without=without, extras=chosen | options, well=well,
-              need=need)
+              need=need, nests=nests)
     more = set(w.must)
     for t in chosen:
         more |= f_techs[t] - w.known

@@ -89,12 +89,17 @@ class Clock:
         return time.time() - self.start
 
 
+#: times in all a plan may ask for more than it was solved with (longer ways, stronger attacks) before ``shorten`` leaves it: one that
+#: brings on itself more biters than it can stop never settles
+SWINGS = 12
+
+
 def shorten(P: Program, T, p, clock, *, reach=0.5, near=0.05, twice=True, say=None):
     """Better lengths by small moves from ``p``, a solved plan with its lengths held: ask the program
     with free lengths, hold the lengths it chose, and where that leaves a debt ask once more close by to
     put it right. Stops when a move saves under ``near`` minutes, or with ``twice`` two in a row. The
     best plan by merit."""
-    flat = 0
+    flat = swings = 0
     while clock.left > 0 and reach > 0.01:
         try:
             grown = P.spread(p)                         # its factory asks for longer ways: ``p`` no longer counts
@@ -114,7 +119,9 @@ def shorten(P: Program, T, p, clock, *, reach=0.5, near=0.05, twice=True, say=No
                 say(f"    {clock.spent:5.1f} s: longer ways: hoped {hoped.merit:.2f}, got {got.merit:.2f} ({got.minutes:.1f} min, "
                     f"{got.owed:.3f} owed, {got.done:.3f} of the goal), reach {reach:.2f}")
             reach = min(0.5, reach * (1.0 if got.merit - hoped.merit < 0.05 * hoped.minutes else 0.7))
-            p = got
+            p, swings = got, swings + 1
+            if swings >= SWINGS:
+                break
             continue
         if say:
             say(f"    {clock.spent:5.1f} s: {p.merit:.2f} min, hoped {hoped.merit:.2f}, got {got.merit:.2f} "

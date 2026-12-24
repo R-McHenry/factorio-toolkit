@@ -1,0 +1,544 @@
+{
+ "about": "enemies of nauvis and what fights them, read from game 2.1.28 by workbench/attacks/facts.py: pollution a minute of a machine at full power; a unit's health, the pollution its nest takes up to send it, what its resistances take off (a number, then a share); how often a nest makes it at an evolution; what research adds to rounds, gun turrets and mines; damage of a shot",
+ "evolution": {
+  "pollution": 9e-07,
+  "second": 4e-06
+ },
+ "machines": {
+  "assembling-machine-1": 4,
+  "assembling-machine-2": 3,
+  "assembling-machine-3": 2,
+  "big-mining-drill": 40,
+  "biochamber": -1,
+  "biolab": 8,
+  "boiler": 30,
+  "burner-mining-drill": 12,
+  "captive-biter-spawner": -1,
+  "centrifuge": 4,
+  "chemical-plant": 4,
+  "cryogenic-plant": 6,
+  "electric-furnace": 1,
+  "electric-mining-drill": 10,
+  "electromagnetic-plant": 4,
+  "foundry": 6,
+  "heating-tower": 100,
+  "oil-refinery": 6,
+  "pumpjack": 10,
+  "recycler": 2,
+  "steel-furnace": 4,
+  "stone-furnace": 2
+ },
+ "mine": {},
+ "nests": {
+  "biter-spawner": {
+   "behemoth-biter": [
+    [
+     0.9,
+     0
+    ],
+    [
+     1,
+     0.3
+    ]
+   ],
+   "big-biter": [
+    [
+     0.5,
+     0
+    ],
+    [
+     1,
+     0.4
+    ]
+   ],
+   "medium-biter": [
+    [
+     0.2,
+     0
+    ],
+    [
+     0.6,
+     0.3
+    ],
+    [
+     0.7,
+     0.1
+    ]
+   ],
+   "small-biter": [
+    [
+     0,
+     0.3
+    ],
+    [
+     0.6,
+     0
+    ]
+   ]
+  },
+  "gleba-spawner": {
+   "big-stomper-pentapod": [
+    [
+     0.6,
+     0
+    ],
+    [
+     0.95,
+     0.2
+    ],
+    [
+     1,
+     0.2
+    ]
+   ],
+   "big-strafer-pentapod": [
+    [
+     0.6,
+     0
+    ],
+    [
+     0.95,
+     0.4
+    ],
+    [
+     1,
+     0.4
+    ]
+   ],
+   "big-wriggler-pentapod": [
+    [
+     0.6,
+     0
+    ],
+    [
+     0.95,
+     0.4
+    ],
+    [
+     1,
+     0.4
+    ]
+   ],
+   "medium-stomper-pentapod": [
+    [
+     0.1,
+     0
+    ],
+    [
+     0.6,
+     0.2
+    ],
+    [
+     0.95,
+     0
+    ]
+   ],
+   "medium-strafer-pentapod": [
+    [
+     0.1,
+     0
+    ],
+    [
+     0.6,
+     0.4
+    ],
+    [
+     0.95,
+     0
+    ]
+   ],
+   "medium-wriggler-pentapod": [
+    [
+     0.1,
+     0
+    ],
+    [
+     0.6,
+     0.4
+    ],
+    [
+     0.95,
+     0
+    ]
+   ],
+   "small-stomper-pentapod": [
+    [
+     0,
+     0.2
+    ],
+    [
+     0.1,
+     0.2
+    ],
+    [
+     0.6,
+     0
+    ]
+   ],
+   "small-strafer-pentapod": [
+    [
+     0,
+     0.4
+    ],
+    [
+     0.1,
+     0.4
+    ],
+    [
+     0.6,
+     0
+    ]
+   ],
+   "small-wriggler-pentapod": [
+    [
+     0,
+     0.4
+    ],
+    [
+     0.1,
+     0.4
+    ],
+    [
+     0.6,
+     0
+    ]
+   ]
+  },
+  "gleba-spawner-small": {
+   "big-wriggler-pentapod": [
+    [
+     0.6,
+     0
+    ],
+    [
+     0.95,
+     0.9
+    ],
+    [
+     1,
+     0.9
+    ]
+   ],
+   "medium-wriggler-pentapod": [
+    [
+     0.1,
+     0
+    ],
+    [
+     0.6,
+     0.9
+    ],
+    [
+     0.95,
+     0
+    ]
+   ],
+   "small-wriggler-pentapod": [
+    [
+     0,
+     0.9
+    ],
+    [
+     0.1,
+     0.9
+    ],
+    [
+     0.6,
+     0
+    ]
+   ]
+  },
+  "spitter-spawner": {
+   "behemoth-spitter": [
+    [
+     0.9,
+     0
+    ],
+    [
+     1,
+     0.3
+    ]
+   ],
+   "big-spitter": [
+    [
+     0.5,
+     0
+    ],
+    [
+     1,
+     0.4
+    ]
+   ],
+   "medium-spitter": [
+    [
+     0.4,
+     0
+    ],
+    [
+     0.7,
+     0.3
+    ],
+    [
+     0.9,
+     0.1
+    ]
+   ],
+   "small-biter": [
+    [
+     0,
+     0.3
+    ],
+    [
+     0.35,
+     0
+    ]
+   ],
+   "small-spitter": [
+    [
+     0.25,
+     0
+    ],
+    [
+     0.5,
+     0.3
+    ],
+    [
+     0.7,
+     0
+    ]
+   ]
+  }
+ },
+ "research": {
+  "physical-projectile-damage-1": {
+   "gun": 0.1,
+   "round": 0.1
+  },
+  "physical-projectile-damage-2": {
+   "gun": 0.1,
+   "round": 0.1
+  },
+  "physical-projectile-damage-3": {
+   "gun": 0.2,
+   "round": 0.2
+  },
+  "physical-projectile-damage-4": {
+   "gun": 0.2,
+   "round": 0.2
+  },
+  "physical-projectile-damage-5": {
+   "gun": 0.2,
+   "round": 0.2
+  },
+  "physical-projectile-damage-6": {
+   "gun": 0.2,
+   "round": 0.2
+  },
+  "physical-projectile-damage-7": {
+   "gun": 0.2,
+   "round": 0.2
+  },
+  "stronger-explosives-2": {
+   "mine": 0.2
+  },
+  "stronger-explosives-3": {
+   "mine": 0.2
+  },
+  "stronger-explosives-4": {
+   "mine": 0.2
+  },
+  "stronger-explosives-5": {
+   "mine": 0.2
+  },
+  "stronger-explosives-6": {
+   "mine": 0.2
+  },
+  "stronger-explosives-7": {
+   "mine": 0.2
+  }
+ },
+ "rounds": {
+  "firearm-magazine": {
+   "damage": 5,
+   "shots": 10
+  },
+  "piercing-rounds-magazine": {
+   "damage": 8,
+   "shots": 10
+  },
+  "uranium-rounds-magazine": {
+   "damage": 24,
+   "shots": 10
+  }
+ },
+ "units": {
+  "behemoth-biter": {
+   "explosion": [
+    12,
+    0.1
+   ],
+   "hp": 3000,
+   "physical": [
+    12,
+    0.1
+   ],
+   "pollution": 400
+  },
+  "behemoth-spitter": {
+   "explosion": [
+    0,
+    0.3
+   ],
+   "hp": 1500,
+   "physical": [
+    0,
+    0
+   ],
+   "pollution": 200
+  },
+  "big-biter": {
+   "explosion": [
+    0,
+    0.1
+   ],
+   "hp": 375,
+   "physical": [
+    8,
+    0.1
+   ],
+   "pollution": 80
+  },
+  "big-spitter": {
+   "explosion": [
+    0,
+    0.15
+   ],
+   "hp": 200,
+   "physical": [
+    0,
+    0
+   ],
+   "pollution": 30
+  },
+  "big-wriggler-pentapod": {
+   "explosion": [
+    0,
+    0
+   ],
+   "hp": 400,
+   "physical": [
+    0,
+    0
+   ],
+   "pollution": 0
+  },
+  "big-wriggler-pentapod-premature": {
+   "explosion": [
+    0,
+    0
+   ],
+   "hp": 400,
+   "physical": [
+    0,
+    0
+   ],
+   "pollution": 0
+  },
+  "medium-biter": {
+   "explosion": [
+    0,
+    0.1
+   ],
+   "hp": 75,
+   "physical": [
+    4,
+    0.1
+   ],
+   "pollution": 20
+  },
+  "medium-spitter": {
+   "explosion": [
+    0,
+    0.1
+   ],
+   "hp": 50,
+   "physical": [
+    0,
+    0
+   ],
+   "pollution": 12
+  },
+  "medium-wriggler-pentapod": {
+   "explosion": [
+    0,
+    0
+   ],
+   "hp": 200,
+   "physical": [
+    0,
+    0
+   ],
+   "pollution": 0
+  },
+  "medium-wriggler-pentapod-premature": {
+   "explosion": [
+    0,
+    0
+   ],
+   "hp": 200,
+   "physical": [
+    0,
+    0
+   ],
+   "pollution": 0
+  },
+  "small-biter": {
+   "explosion": [
+    0,
+    0
+   ],
+   "hp": 15,
+   "physical": [
+    0,
+    0
+   ],
+   "pollution": 4
+  },
+  "small-spitter": {
+   "explosion": [
+    0,
+    0
+   ],
+   "hp": 10,
+   "physical": [
+    0,
+    0
+   ],
+   "pollution": 4
+  },
+  "small-wriggler-pentapod": {
+   "explosion": [
+    0,
+    0
+   ],
+   "hp": 100,
+   "physical": [
+    0,
+    0
+   ],
+   "pollution": 0
+  },
+  "small-wriggler-pentapod-premature": {
+   "explosion": [
+    0,
+    0
+   ],
+   "hp": 100,
+   "physical": [
+    0,
+    0
+   ],
+   "pollution": 0
+  }
+ }
+}

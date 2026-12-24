@@ -242,16 +242,22 @@ toolkit does not: `pip install highspy numpy scipy`.
   there are robots, as research lets them fly, as far as they have to go and as roboports charge them; and robots
   and roboports have to be made first. The rule is measured (`workbench/robots`, `scripts/timeplan/robots.py`). The way
   is 30 tiles at first and grows with the base; `--trip 200` where the fields lie far out.
+- **What its pollution costs.** Running machines pollute, the ground takes most of it up, and what reaches a nest comes back as
+  biters. The plan makes the land mines and the magazines that stop them, whichever is cheaper at the time, and robots or hands lay
+  the mines. Who comes follows from the enemy's evolution, how many one mine reaches from the size of the crowd, and research on
+  either weapon counts. All of it is measured (`workbench/attacks`, `scripts/timeplan/attacks.py`). `--nests` says how near they are: `far`
+  (300 tiles, the kickoff's map), `near` (200, as on most maps, and what is taken where nothing is said), `none`, or a number. A factory that stands
+  says how far the enemy is: `--evolution 0.4 --hours 6`, or `evolution:` and `hours:` in its file.
 - **What it takes for granted**, said with every plan: machines are real numbers, nothing has a place,
   things are where they are wanted at once but for the belts that carry them (each item once, the mean
   way from the middle of a factory that size; `--no-carry` leaves that out), ore and oil never run
-  out, no enemies. Beside a machine go its inserters, belts and poles; a drill stays on its ore. So a
+  out. Turrets, walls and what falls to an attack are not counted, nor is clearing nests. Beside a machine go its inserters, belts and poles; a drill stays on its ore. So a
   plan is a pace to steer by and a list of what comes next. Quality, recycling, nuclear power built by
   the plan and other planets are left out.
 - **What is shown holds.** `scripts/timeplan/audit.py` replays every plan from the game's facts without
   the program that found it: stocks, power, fuel, machines at work against those that stand, every
-  technology's science, the player's time, hands and robots enough for all that is put down. A plan that breaks a rule is refused with the rule's name.
-- From Python: `plan(goal, state, place=, trip=, allow=, without=, seconds=, search=)` gives a `Timetable`
+  technology's science, the player's time, hands and robots enough for all that is put down, mines and rounds for all who come. A plan that breaks a rule is refused with the rule's name.
+- From Python: `plan(goal, state, place=, trip=, nests=, allow=, without=, seconds=, search=)` gives a `Timetable`
   (`minutes`, `lines`, `data`, `write(path)`); `bare()`, `kit()`, `read(path)`, `of_reading(reading,
   science=)` give states.
 

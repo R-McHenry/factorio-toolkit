@@ -11,6 +11,9 @@ A state file is JSON, or text like this (any part may be left out; # starts a co
     technologies: automation-2, logistics
     science: logistic          # everything this pack and those before it can research
     power: 12                  # MW that needs nothing from the plan (beside steam engines, solar panels)
+    nests: far                 # 300 tiles off, near: 200, none, or a number (--nests)
+    hours: 6                   # played so far, and the enemy's evolution now, 0 to 1 (/evolution in the game says it)
+    evolution: 0.4
     hands: 0                   # no player: nothing crafted, dug or put down by hand, robots build it all
 """
 from __future__ import annotations
@@ -38,6 +41,9 @@ class State:
     power: float = 0.0                                          # MW from what the plan does not model
     place: float | None = None                                  # seconds a thing put down by hand, where the state says
     hands: bool = True                                          # there is a player to craft, dig and put down
+    nests: str | float = "near"                                 # how far off the nests are (``attacks.py``)
+    hours: float = 0.0                                          # played so far: how long its pollution has spread
+    evolution: float = 0.0                                      # the enemy's now, 0 to 1
     said: str = "a bare character"
     notes: tuple = ()
 
@@ -60,8 +66,9 @@ def _near(name, known) -> str:
 def _of(doc, said) -> State:
     cat, techs = Catalog.load(), technologies()
     for k in doc:
-        if k not in ("machines", "stock", "technologies", "science", "power", "place", "hands", "exact", "about"):
-            raise Misuse(f"{said}: no part named {k} (machines, stock, technologies, science, power, place, hands)")
+        if k not in ("machines", "stock", "technologies", "science", "power", "place", "hands", "nests", "hours", "evolution", "exact", "about"):
+            raise Misuse(f"{said}: no part named {k} (machines, stock, technologies, science, power, place, hands, nests, "
+                         "hours, evolution)")
     for part, ok in (("machines", lambda n: cat.has_entity(n.partition(" on ")[0]) or cat.is_item(n)),
                      ("stock", lambda n: cat.is_item(n) or cat.is_fluid(n))):
         for n, v in (doc.get(part) or {}).items():
@@ -76,7 +83,8 @@ def _of(doc, said) -> State:
     else:
         got, _levels, _said = researched(techs, names, doc.get("science"))
     return State(dict(doc.get("machines") or {}), dict(doc.get("stock") or {}), got,
-                 float(doc.get("power") or 0.0), doc.get("place"), bool(doc.get("hands", True)), said)
+                 float(doc.get("power") or 0.0), doc.get("place"), bool(doc.get("hands", True)),
+                 doc.get("nests") or "near", float(doc.get("hours") or 0.0), float(doc.get("evolution") or 0.0), said)
 
 
 def parse(text, said="the state") -> State:
@@ -101,6 +109,9 @@ def parse(text, said="the state") -> State:
                 line = rest.strip()
             elif part in ("technologies", "science"):
                 doc[part] = [x.strip() for x in rest.split(",") if x.strip()]
+                continue
+            elif part == "nests":
+                doc[part] = rest.strip()
                 continue
             else:
                 try:
@@ -153,8 +164,8 @@ def of_reading(reading, *, technologies=(), science=None, power=0.0) -> State:
                 stock[item] = stock.get(item, 0) + n
     got, _levels, said = researched(all_of(), technologies, science)
     note = (f"{ghosts} ghost{' is' if ghosts == 1 else 's are'} not counted",) if ghosts else ()
-    return State(machines, stock, got, power, None, True,
-                 f"the reading at tick {reading.tick:,} (researched: {said})", note)
+    return State(machines, stock, got, power, hours=reading.tick / 216000,
+                 said=f"the reading at tick {reading.tick:,} (researched: {said})", notes=note)
 
 
 def with_technologies(state: State, names=(), science=None) -> State:

@@ -1,0 +1,240 @@
+{"rate": 1000.0, "seed": 0, "minutes": 0.0, "made": 333, "nests": 0, "rest": 0, "evo": 0, "came": {}}
+{"rate": 1000.0, "seed": 0, "minutes": 5.0, "made": 5333, "nests": 0, "rest": 1708, "evo": 0.0057, "came": {}}
+{"rate": 1000.0, "seed": 0, "minutes": 10.0, "made": 10333, "nests": 0, "rest": 5369, "evo": 0.0113, "came": {}}
+{"rate": 1000.0, "seed": 0, "minutes": 15.0, "made": 15333, "nests": 0, "rest": 9666, "evo": 0.0168, "came": {}}
+{"rate": 1000.0, "seed": 0, "minutes": 20.0, "made": 20333, "nests": 2, "rest": 14223, "evo": 0.0223, "came": {}}
+{"rate": 1000.0, "seed": 0, "minutes": 25.0, "made": 25333, "nests": 10, "rest": 18738, "evo": 0.0277, "came": {}}
+{"rate": 1000.0, "seed": 0, "minutes": 30.0, "made": 30333, "nests": 21, "rest": 23305, "evo": 0.0331, "came": {"small-biter": 4}}
+{"rate": 1000.0, "seed": 0, "minutes": 35.0, "made": 35333, "nests": 35, "rest": 27885, "evo": 0.0384, "came": {"small-biter": 4}}
+{"rate": 1000.0, "seed": 0, "minutes": 40.0, "made": 40333, "nests": 50, "rest": 32729, "evo": 0.0436, "came": {"small-biter": 9}}
+{"rate": 1000.0, "seed": 0, "minutes": 45.0, "made": 45333, "nests": 66, "rest": 37502, "evo": 0.0488, "came": {"small-biter": 14}}
+{"rate": 1000.0, "seed": 0, "minutes": 50.0, "made": 50333, "nests": 86, "rest": 42255, "evo": 0.0539, "came": {"small-biter": 14}}
+{"rate": 1000.0, "seed": 0, "minutes": 55.0, "made": 55333, "nests": 108, "rest": 46942, "evo": 0.059, "came": {"small-biter": 21}}
+{"rate": 1000.0, "seed": 0, "minutes": 60.0, "made": 60333, "nests": 133, "rest": 51460, "evo": 0.064, "came": {"small-biter": 28}}
+{"rate": 1000.0, "seed": 0, "minutes": 65.0, "made": 65333, "nests": 159, "rest": 56231, "evo": 0.069, "came": {"small-biter": 34}}
+{"rate": 1000.0, "seed": 0, "minutes": 70.0, "made": 70333, "nests": 186, "rest": 61159, "evo": 0.0739, "came": {"small-biter": 34}}
+{"rate": 1000.0, "seed": 0, "minutes": 75.0, "made": 75333, "nests": 214, "rest": 66141, "evo": 0.0788, "came": {"small-biter": 34}}
+{"rate": 1000.0, "seed": 0, "minutes": 80.0, "made": 80333, "nests": 244, "rest": 70851, "evo": 0.0836, "came": {"small-biter": 47}}
+{"rate": 1000.0, "seed": 0, "minutes": 85.0, "made": 85333, "nests": 280, "rest": 75562, "evo": 0.0884, "came": {"small-biter": 57}}
+{"rate": 1000.0, "seed": 0, "minutes": 90.0, "made": 90333, "nests": 323, "rest": 80208, "evo": 0.0931, "came": {"small-biter": 66}}
+{"rate": 1000.0, "seed": 0, "minutes": 95.0, "made": 95333, "nests": 370, "rest": 85116, "evo": 0.0977, "came": {"small-biter": 73}}
+{"rate": 1000.0, "seed": 0, "minutes": 100.0, "made": 100333, "nests": 422, "rest": 89897, "evo": 0.1024, "came": {"small-biter": 78}}
+{"rate": 1000.0, "seed": 0, "minutes": 105.0, "made": 105333, "nests": 481, "rest": 94694, "evo": 0.1069, "came": {"small-biter": 96}}
+{"rate": 1000.0, "seed": 0, "minutes": 110.0, "made": 110333, "nests": 543, "rest": 99492, "evo": 0.1114, "came": {"small-biter": 108}}
+{"rate": 1000.0, "seed": 0, "minutes": 115.0, "made": 115333, "nests": 609, "rest": 104391, "evo": 0.1159, "came": {"small-biter": 132}}
+{"rate": 1000.0, "seed": 0, "minutes": 120.0, "made": 120333, "nests": 674, "rest": 109275, "evo": 0.1204, "came": {"small-biter": 135}}
+{"rate": 1000.0, "seed": 0, "minutes": 125.0, "made": 125333, "nests": 744, "rest": 114028, "evo": 0.1248, "came": {"small-biter": 156}}
+{"rate": 1000.0, "seed": 0, "minutes": 130.0, "made": 130333, "nests": 818, "rest": 118833, "evo": 0.1291, "came": {"small-biter": 156}}
+{"rate": 1000.0, "seed": 0, "minutes": 135.0, "made": 135333, "nests": 899, "rest": 123627, "evo": 0.1334, "came": {"small-biter": 187}}
+{"rate": 1000.0, "seed": 0, "minutes": 140.0, "made": 140333, "nests": 987, "rest": 128402, "evo": 0.1377, "came": {"small-biter": 196}}
+{"rate": 1000.0, "seed": 0, "minutes": 145.0, "made": 145333, "nests": 1076, "rest": 133470, "evo": 0.1419, "came": {"small-biter": 212}}
+{"rate": 1000.0, "seed": 0, "minutes": 150.0, "made": 150333, "nests": 1163, "rest": 138247, "evo": 0.1461, "came": {"small-biter": 242}}
+{"rate": 1000.0, "seed": 0, "minutes": 155.0, "made": 155333, "nests": 1215, "rest": 143107, "evo": 0.1502, "came": {"small-biter": 249}}
+{"rate": 1000.0, "seed": 0, "minutes": 160.0, "made": 160333, "nests": 1320, "rest": 147925, "evo": 0.1543, "came": {"small-biter": 282}}
+{"rate": 1000.0, "seed": 0, "minutes": 165.0, "made": 165333, "nests": 1419, "rest": 152686, "evo": 0.1583, "came": {"small-biter": 309}}
+{"rate": 1000.0, "seed": 0, "minutes": 170.0, "made": 170333, "nests": 1524, "rest": 157428, "evo": 0.1624, "came": {"small-biter": 323}}
+{"rate": 1000.0, "seed": 0, "minutes": 175.0, "made": 175333, "nests": 1628, "rest": 162321, "evo": 0.1663, "came": {"small-biter": 344}}
+{"rate": 3000.0, "seed": 0, "minutes": 0.0, "made": 1000, "nests": 0, "rest": 0, "evo": 0, "came": {}}
+{"rate": 3000.0, "seed": 0, "minutes": 5.0, "made": 16000, "nests": 0, "rest": 7014, "evo": 0.0145, "came": {}}
+{"rate": 3000.0, "seed": 0, "minutes": 10.0, "made": 31000, "nests": 14, "rest": 19524, "evo": 0.0286, "came": {}}
+{"rate": 3000.0, "seed": 0, "minutes": 15.0, "made": 46000, "nests": 86, "rest": 31537, "evo": 0.0423, "came": {"small-biter": 5}}
+{"rate": 3000.0, "seed": 0, "minutes": 20.0, "made": 61000, "nests": 248, "rest": 43721, "evo": 0.0556, "came": {"small-biter": 11}}
+{"rate": 3000.0, "seed": 0, "minutes": 25.0, "made": 76000, "nests": 486, "rest": 57070, "evo": 0.0685, "came": {"small-biter": 81}}
+{"rate": 3000.0, "seed": 0, "minutes": 30.0, "made": 91000, "nests": 750, "rest": 70549, "evo": 0.0811, "came": {"small-biter": 118}}
+{"rate": 3000.0, "seed": 0, "minutes": 35.0, "made": 106000, "nests": 1028, "rest": 83863, "evo": 0.0934, "came": {"small-biter": 152}}
+{"rate": 3000.0, "seed": 0, "minutes": 40.0, "made": 121000, "nests": 1369, "rest": 97592, "evo": 0.1053, "came": {"small-biter": 238}}
+{"rate": 3000.0, "seed": 0, "minutes": 45.0, "made": 136000, "nests": 1736, "rest": 111712, "evo": 0.1169, "came": {"small-biter": 358}}
+{"rate": 3000.0, "seed": 0, "minutes": 50.0, "made": 151000, "nests": 2134, "rest": 125333, "evo": 0.1282, "came": {"small-biter": 396}}
+{"rate": 3000.0, "seed": 0, "minutes": 55.0, "made": 166000, "nests": 2555, "rest": 139308, "evo": 0.1393, "came": {"small-biter": 516}}
+{"rate": 3000.0, "seed": 0, "minutes": 60.0, "made": 181000, "nests": 2994, "rest": 153356, "evo": 0.15, "came": {"small-biter": 632}}
+{"rate": 3000.0, "seed": 0, "minutes": 65.0, "made": 196000, "nests": 3401, "rest": 167473, "evo": 0.1605, "came": {"small-biter": 740}}
+{"rate": 3000.0, "seed": 0, "minutes": 70.0, "made": 211000, "nests": 3800, "rest": 180678, "evo": 0.1708, "came": {"small-biter": 821}}
+{"rate": 3000.0, "seed": 0, "minutes": 75.0, "made": 226000, "nests": 4316, "rest": 193774, "evo": 0.1808, "came": {"small-biter": 970}}
+{"rate": 3000.0, "seed": 0, "minutes": 80.0, "made": 241000, "nests": 4899, "rest": 206229, "evo": 0.1905, "came": {"small-biter": 1049}}
+{"rate": 3000.0, "seed": 0, "minutes": 85.0, "made": 256000, "nests": 5514, "rest": 219480, "evo": 0.2001, "came": {"small-biter": 1182}}
+{"rate": 3000.0, "seed": 0, "minutes": 90.0, "made": 271000, "nests": 6184, "rest": 233130, "evo": 0.2094, "came": {"small-biter": 1426}}
+{"rate": 3000.0, "seed": 0, "minutes": 95.0, "made": 286000, "nests": 6867, "rest": 246754, "evo": 0.2184, "came": {"small-biter": 1559, "medium-biter": 2}}
+{"rate": 3000.0, "seed": 0, "minutes": 100.0, "made": 301000, "nests": 7472, "rest": 260332, "evo": 0.2273, "came": {"small-biter": 1693, "medium-biter": 5}}
+{"rate": 3000.0, "seed": 0, "minutes": 105.0, "made": 316000, "nests": 8197, "rest": 274106, "evo": 0.236, "came": {"small-biter": 1735, "medium-biter": 9}}
+{"rate": 3000.0, "seed": 0, "minutes": 110.0, "made": 331000, "nests": 8956, "rest": 287408, "evo": 0.2445, "came": {"small-biter": 1886, "medium-biter": 15}}
+{"rate": 3000.0, "seed": 0, "minutes": 115.0, "made": 346000, "nests": 9741, "rest": 300502, "evo": 0.2528, "came": {"small-biter": 2087, "medium-biter": 30}}
+{"rate": 3000.0, "seed": 0, "minutes": 120.0, "made": 361000, "nests": 10546, "rest": 313760, "evo": 0.2609, "came": {"small-biter": 2231, "medium-biter": 58, "small-spitter": 6}}
+{"rate": 3000.0, "seed": 0, "minutes": 125.0, "made": 376000, "nests": 11376, "rest": 325870, "evo": 0.2689, "came": {"small-biter": 2231, "medium-biter": 58, "small-spitter": 6}}
+{"rate": 3000.0, "seed": 0, "minutes": 130.0, "made": 391000, "nests": 12235, "rest": 338278, "evo": 0.2767, "came": {"small-biter": 2396, "medium-biter": 87, "small-spitter": 28}}
+{"rate": 3000.0, "seed": 0, "minutes": 135.0, "made": 406000, "nests": 13132, "rest": 350740, "evo": 0.2843, "came": {"small-biter": 2434, "medium-biter": 92, "small-spitter": 28}}
+{"rate": 3000.0, "seed": 0, "minutes": 140.0, "made": 421000, "nests": 14095, "rest": 363279, "evo": 0.2917, "came": {"small-biter": 2604, "medium-biter": 118, "small-spitter": 78}}
+{"rate": 3000.0, "seed": 0, "minutes": 145.0, "made": 436000, "nests": 15142, "rest": 376389, "evo": 0.299, "came": {"small-biter": 2752, "medium-biter": 143, "small-spitter": 139}}
+{"rate": 3000.0, "seed": 0, "minutes": 150.0, "made": 451000, "nests": 16247, "rest": 389224, "evo": 0.3062, "came": {"small-biter": 2773, "medium-biter": 153, "small-spitter": 139}}
+{"rate": 3000.0, "seed": 0, "minutes": 155.0, "made": 466000, "nests": 17383, "rest": 401908, "evo": 0.3132, "came": {"small-biter": 2885, "medium-biter": 185, "small-spitter": 219}}
+{"rate": 3000.0, "seed": 0, "minutes": 160.0, "made": 481000, "nests": 18511, "rest": 414939, "evo": 0.3201, "came": {"small-biter": 2965, "medium-biter": 208, "small-spitter": 276}}
+{"rate": 3000.0, "seed": 0, "minutes": 165.0, "made": 496000, "nests": 19637, "rest": 427483, "evo": 0.3268, "came": {"small-biter": 2998, "medium-biter": 235, "small-spitter": 276}}
+{"rate": 3000.0, "seed": 0, "minutes": 170.0, "made": 511000, "nests": 20870, "rest": 440514, "evo": 0.3334, "came": {"small-biter": 3119, "medium-biter": 278, "small-spitter": 365}}
+{"rate": 3000.0, "seed": 0, "minutes": 175.0, "made": 526000, "nests": 22131, "rest": 453633, "evo": 0.3399, "came": {"small-biter": 3173, "medium-biter": 294, "small-spitter": 495}}
+{"rate": 10000.0, "seed": 0, "minutes": 0.0, "made": 3333, "nests": 0, "rest": 0, "evo": 0, "came": {}}
+{"rate": 10000.0, "seed": 0, "minutes": 5.0, "made": 53333, "nests": 6, "rest": 25765, "evo": 0.0443, "came": {}}
+{"rate": 10000.0, "seed": 0, "minutes": 10.0, "made": 103333, "nests": 220, "rest": 61483, "evo": 0.0848, "came": {"small-biter": 13}}
+{"rate": 10000.0, "seed": 0, "minutes": 15.0, "made": 153333, "nests": 685, "rest": 101415, "evo": 0.122, "came": {"small-biter": 27}}
+{"rate": 10000.0, "seed": 0, "minutes": 20.0, "made": 203333, "nests": 1485, "rest": 141693, "evo": 0.1563, "came": {"small-biter": 189}}
+{"rate": 10000.0, "seed": 0, "minutes": 25.0, "made": 253333, "nests": 2482, "rest": 181598, "evo": 0.1881, "came": {"small-biter": 341}}
+{"rate": 10000.0, "seed": 0, "minutes": 30.0, "made": 303333, "nests": 3753, "rest": 220221, "evo": 0.2175, "came": {"small-biter": 599}}
+{"rate": 10000.0, "seed": 0, "minutes": 35.0, "made": 353333, "nests": 5192, "rest": 259422, "evo": 0.2448, "came": {"small-biter": 1003, "medium-biter": 16}}
+{"rate": 10000.0, "seed": 0, "minutes": 40.0, "made": 403333, "nests": 6802, "rest": 296846, "evo": 0.2704, "came": {"small-biter": 1177, "medium-biter": 29}}
+{"rate": 10000.0, "seed": 0, "minutes": 45.0, "made": 453333, "nests": 8634, "rest": 332211, "evo": 0.2942, "came": {"small-biter": 1313, "medium-biter": 63, "small-spitter": 1}}
+{"rate": 10000.0, "seed": 0, "minutes": 50.0, "made": 503333, "nests": 10705, "rest": 367798, "evo": 0.3165, "came": {"small-biter": 1480, "medium-biter": 79, "small-spitter": 18}}
+{"rate": 10000.0, "seed": 0, "minutes": 55.0, "made": 553333, "nests": 12935, "rest": 404138, "evo": 0.3375, "came": {"small-biter": 1719, "medium-biter": 157, "small-spitter": 72}}
+{"rate": 10000.0, "seed": 0, "minutes": 60.0, "made": 603333, "nests": 15624, "rest": 441613, "evo": 0.3572, "came": {"small-biter": 1841, "medium-biter": 217, "small-spitter": 147}}
+{"rate": 10000.0, "seed": 0, "minutes": 65.0, "made": 653333, "nests": 18578, "rest": 478002, "evo": 0.3758, "came": {"small-biter": 1973, "medium-biter": 368, "small-spitter": 248}}
+{"rate": 10000.0, "seed": 0, "minutes": 70.0, "made": 703333, "nests": 21968, "rest": 514966, "evo": 0.3933, "came": {"small-biter": 2045, "medium-biter": 443, "small-spitter": 330}}
+{"rate": 10000.0, "seed": 0, "minutes": 75.0, "made": 753333, "nests": 26136, "rest": 554672, "evo": 0.4099, "came": {"small-biter": 2165, "medium-biter": 584, "small-spitter": 460}}
+{"rate": 10000.0, "seed": 0, "minutes": 80.0, "made": 803333, "nests": 30634, "rest": 591068, "evo": 0.4256, "came": {"small-biter": 2215, "medium-biter": 637, "small-spitter": 757, "medium-spitter": 16}}
+{"rate": 10000.0, "seed": 0, "minutes": 85.0, "made": 853333, "nests": 35734, "rest": 626607, "evo": 0.4404, "came": {"small-biter": 2388, "medium-biter": 864, "small-spitter": 1195, "medium-spitter": 77}}
+{"rate": 10000.0, "seed": 0, "minutes": 90.0, "made": 903333, "nests": 40963, "rest": 662968, "evo": 0.4546, "came": {"small-biter": 2452, "medium-biter": 976, "small-spitter": 1549, "medium-spitter": 135}}
+{"rate": 10000.0, "seed": 0, "minutes": 95.0, "made": 953333, "nests": 47086, "rest": 696588, "evo": 0.468, "came": {"small-biter": 2506, "medium-biter": 1143, "small-spitter": 1841, "medium-spitter": 190}}
+{"rate": 10000.0, "seed": 0, "minutes": 100.0, "made": 1003333, "nests": 54132, "rest": 729962, "evo": 0.4808, "came": {"small-biter": 2546, "medium-biter": 1248, "small-spitter": 2289, "medium-spitter": 305}}
+{"rate": 10000.0, "seed": 0, "minutes": 105.0, "made": 1053333, "nests": 61222, "rest": 762828, "evo": 0.4929, "came": {"small-biter": 2610, "medium-biter": 1458, "small-spitter": 2685, "medium-spitter": 426}}
+{"rate": 10000.0, "seed": 0, "minutes": 110.0, "made": 1103333, "nests": 69949, "rest": 795504, "evo": 0.5046, "came": {"small-biter": 2666, "medium-biter": 1619, "small-spitter": 3158, "medium-spitter": 584, "big-biter": 1}}
+{"rate": 10000.0, "seed": 0, "minutes": 115.0, "made": 1153333, "nests": 78592, "rest": 829926, "evo": 0.5157, "came": {"small-biter": 2732, "medium-biter": 1867, "small-spitter": 3581, "medium-spitter": 719, "big-biter": 3, "big-spitter": 6}}
+{"rate": 10000.0, "seed": 0, "minutes": 120.0, "made": 1203333, "nests": 87941, "rest": 862873, "evo": 0.5263, "came": {"small-biter": 2764, "medium-biter": 2011, "small-spitter": 3911, "medium-spitter": 834, "big-biter": 11, "big-spitter": 19}}
+{"rate": 10000.0, "seed": 0, "minutes": 125.0, "made": 1253333, "nests": 97382, "rest": 896733, "evo": 0.5364, "came": {"small-biter": 2812, "medium-biter": 2205, "small-spitter": 4312, "medium-spitter": 1008, "big-biter": 28, "big-spitter": 35}}
+{"rate": 10000.0, "seed": 0, "minutes": 130.0, "made": 1303333, "nests": 107513, "rest": 930518, "evo": 0.5462, "came": {"small-biter": 2875, "medium-biter": 2477, "small-spitter": 4661, "medium-spitter": 1215, "big-biter": 48, "big-spitter": 70}}
+{"rate": 10000.0, "seed": 0, "minutes": 135.0, "made": 1353333, "nests": 117798, "rest": 965126, "evo": 0.5555, "came": {"small-biter": 2881, "medium-biter": 2522, "small-spitter": 4787, "medium-spitter": 1315, "big-biter": 55, "big-spitter": 109}}
+{"rate": 10000.0, "seed": 0, "minutes": 140.0, "made": 1403333, "nests": 128224, "rest": 998880, "evo": 0.5645, "came": {"small-biter": 2917, "medium-biter": 2720, "small-spitter": 5090, "medium-spitter": 1506, "big-biter": 77, "big-spitter": 155}}
+{"rate": 10000.0, "seed": 0, "minutes": 145.0, "made": 1453333, "nests": 137019, "rest": 1032405, "evo": 0.5731, "came": {"small-biter": 2926, "medium-biter": 2815, "small-spitter": 5273, "medium-spitter": 1671, "big-biter": 95, "big-spitter": 197}}
+{"rate": 10000.0, "seed": 0, "minutes": 150.0, "made": 1503333, "nests": 146852, "rest": 1062927, "evo": 0.5813, "came": {"small-biter": 2945, "medium-biter": 2993, "small-spitter": 5513, "medium-spitter": 1856, "big-biter": 124, "big-spitter": 267}}
+{"rate": 10000.0, "seed": 0, "minutes": 155.0, "made": 1553333, "nests": 158855, "rest": 1093576, "evo": 0.5893, "came": {"small-biter": 2954, "medium-biter": 3096, "small-spitter": 5676, "medium-spitter": 2038, "big-biter": 154, "big-spitter": 344}}
+{"rate": 10000.0, "seed": 0, "minutes": 160.0, "made": 1603333, "nests": 172292, "rest": 1124158, "evo": 0.5969, "came": {"small-biter": 2963, "medium-biter": 3229, "small-spitter": 5819, "medium-spitter": 2195, "big-biter": 182, "big-spitter": 389}}
+{"rate": 10000.0, "seed": 0, "minutes": 165.0, "made": 1653333, "nests": 183556, "rest": 1154992, "evo": 0.6043, "came": {"small-biter": 2977, "medium-biter": 3432, "small-spitter": 6000, "medium-spitter": 2439, "big-biter": 238, "big-spitter": 466}}
+{"rate": 10000.0, "seed": 0, "minutes": 170.0, "made": 1703333, "nests": 195286, "rest": 1187441, "evo": 0.6114, "came": {"small-biter": 2982, "medium-biter": 3582, "small-spitter": 6104, "medium-spitter": 2552, "big-biter": 267, "big-spitter": 525}}
+{"rate": 10000.0, "seed": 0, "minutes": 175.0, "made": 1753333, "nests": 209457, "rest": 1218642, "evo": 0.6183, "came": {"small-biter": 2996, "medium-biter": 3753, "small-spitter": 6285, "medium-spitter": 2800, "big-biter": 325, "big-spitter": 626}}
+{"rate": 30000.0, "seed": 0, "minutes": 0.0, "made": 10000, "nests": 0, "rest": 0, "evo": 0, "came": {}}
+{"rate": 30000.0, "seed": 0, "minutes": 5.0, "made": 160000, "nests": 68, "rest": 66325, "evo": 0.1208, "came": {}}
+{"rate": 30000.0, "seed": 0, "minutes": 10.0, "made": 310000, "nests": 873, "rest": 160121, "evo": 0.2154, "came": {"small-biter": 94}}
+{"rate": 30000.0, "seed": 0, "minutes": 15.0, "made": 460000, "nests": 2602, "rest": 252684, "evo": 0.2916, "came": {"small-biter": 317, "medium-biter": 2, "small-spitter": 5}}
+{"rate": 30000.0, "seed": 0, "minutes": 20.0, "made": 610000, "nests": 5267, "rest": 328153, "evo": 0.3543, "came": {"small-biter": 418, "medium-biter": 17, "small-spitter": 67}}
+{"rate": 30000.0, "seed": 0, "minutes": 25.0, "made": 760000, "nests": 9354, "rest": 406782, "evo": 0.4068, "came": {"small-biter": 656, "medium-biter": 115, "small-spitter": 341}}
+{"rate": 30000.0, "seed": 0, "minutes": 30.0, "made": 910000, "nests": 14963, "rest": 490594, "evo": 0.4513, "came": {"small-biter": 751, "medium-biter": 238, "small-spitter": 786, "medium-spitter": 17}}
+{"rate": 30000.0, "seed": 0, "minutes": 35.0, "made": 1060000, "nests": 22405, "rest": 573457, "evo": 0.4896, "came": {"small-biter": 834, "medium-biter": 408, "small-spitter": 1129, "medium-spitter": 90}}
+{"rate": 30000.0, "seed": 0, "minutes": 40.0, "made": 1210000, "nests": 32636, "rest": 651983, "evo": 0.523, "came": {"small-biter": 935, "medium-biter": 677, "small-spitter": 1592, "medium-spitter": 247, "big-spitter": 5, "big-biter": 5}}
+{"rate": 30000.0, "seed": 0, "minutes": 45.0, "made": 1360000, "nests": 44803, "rest": 728426, "evo": 0.5522, "came": {"small-biter": 990, "medium-biter": 879, "small-spitter": 1881, "medium-spitter": 405, "big-spitter": 33, "big-biter": 23}}
+{"rate": 30000.0, "seed": 0, "minutes": 50.0, "made": 1510000, "nests": 59882, "rest": 807761, "evo": 0.578, "came": {"small-biter": 1033, "medium-biter": 1098, "small-spitter": 2154, "medium-spitter": 602, "big-spitter": 68, "big-biter": 65}}
+{"rate": 30000.0, "seed": 0, "minutes": 55.0, "made": 1660000, "nests": 74885, "rest": 889671, "evo": 0.601, "came": {"small-biter": 1090, "medium-biter": 1231, "small-spitter": 2371, "medium-spitter": 813, "big-spitter": 135, "big-biter": 87}}
+{"rate": 30000.0, "seed": 0, "minutes": 60.0, "made": 1810000, "nests": 92271, "rest": 975580, "evo": 0.6217, "came": {"small-biter": 1119, "medium-biter": 1435, "small-spitter": 2510, "medium-spitter": 989, "big-spitter": 191, "big-biter": 122}}
+{"rate": 30000.0, "seed": 0, "minutes": 65.0, "made": 1960000, "nests": 112952, "rest": 1049046, "evo": 0.6403, "came": {"small-biter": 1144, "medium-biter": 1856, "small-spitter": 2740, "medium-spitter": 1373, "big-spitter": 346, "big-biter": 237}}
+{"rate": 30000.0, "seed": 0, "minutes": 70.0, "made": 2110000, "nests": 135664, "rest": 1126594, "evo": 0.6571, "came": {"small-biter": 1162, "medium-biter": 2031, "small-spitter": 2831, "medium-spitter": 1613, "big-spitter": 446, "big-biter": 318}}
+{"rate": 30000.0, "seed": 0, "minutes": 75.0, "made": 2260000, "nests": 161934, "rest": 1200697, "evo": 0.6725, "came": {"small-biter": 1177, "medium-biter": 2237, "small-spitter": 2915, "medium-spitter": 1982, "big-spitter": 631, "big-biter": 454}}
+{"rate": 30000.0, "seed": 0, "minutes": 80.0, "made": 2410000, "nests": 189569, "rest": 1278838, "evo": 0.6865, "came": {"small-biter": 1186, "medium-biter": 2387, "small-spitter": 2985, "medium-spitter": 2344, "big-spitter": 824, "big-biter": 576}}
+{"rate": 30000.0, "seed": 0, "minutes": 85.0, "made": 2560000, "nests": 219014, "rest": 1354855, "evo": 0.6994, "came": {"small-biter": 1189, "medium-biter": 2588, "small-spitter": 3023, "medium-spitter": 2699, "big-spitter": 1005, "big-biter": 740}}
+{"rate": 30000.0, "seed": 0, "minutes": 90.0, "made": 2710000, "nests": 249880, "rest": 1429407, "evo": 0.7112, "came": {"small-biter": 1201, "medium-biter": 2773, "small-spitter": 3033, "medium-spitter": 3215, "big-spitter": 1299, "big-biter": 971}}
+{"rate": 30000.0, "seed": 0, "minutes": 95.0, "made": 2860000, "nests": 283193, "rest": 1504198, "evo": 0.7222, "came": {"small-biter": 1216, "medium-biter": 2866, "small-spitter": 3036, "medium-spitter": 3560, "big-spitter": 1476, "big-biter": 1144}}
+{"rate": 30000.0, "seed": 0, "minutes": 100.0, "made": 3010000, "nests": 318903, "rest": 1578033, "evo": 0.7323, "came": {"small-biter": 1221, "medium-biter": 2982, "small-spitter": 3038, "medium-spitter": 4122, "big-spitter": 1769, "big-biter": 1362}}
+{"rate": 30000.0, "seed": 0, "minutes": 105.0, "made": 3160000, "nests": 356481, "rest": 1650707, "evo": 0.7418, "came": {"small-biter": 1240, "medium-biter": 3090, "small-spitter": 3039, "medium-spitter": 4481, "big-spitter": 2038, "big-biter": 1557}}
+{"rate": 30000.0, "seed": 0, "minutes": 110.0, "made": 3310000, "nests": 394498, "rest": 1726909, "evo": 0.7505, "came": {"small-biter": 1244, "medium-biter": 3247, "small-spitter": 3039, "medium-spitter": 4913, "big-spitter": 2338, "big-biter": 1834}}
+{"rate": 30000.0, "seed": 0, "minutes": 115.0, "made": 3460000, "nests": 434293, "rest": 1801234, "evo": 0.7588, "came": {"small-biter": 1251, "medium-biter": 3376, "small-spitter": 3039, "medium-spitter": 5381, "big-spitter": 2716, "big-biter": 2081}}
+{"rate": 30000.0, "seed": 0, "minutes": 120.0, "made": 3610000, "nests": 476809, "rest": 1875417, "evo": 0.7665, "came": {"small-biter": 1257, "medium-biter": 3503, "small-spitter": 3040, "medium-spitter": 5863, "big-spitter": 3084, "big-biter": 2325}}
+{"rate": 30000.0, "seed": 0, "minutes": 125.0, "made": 3760000, "nests": 521772, "rest": 1951551, "evo": 0.7737, "came": {"small-biter": 1260, "medium-biter": 3629, "small-spitter": 3040, "medium-spitter": 6284, "big-spitter": 3489, "big-biter": 2618}}
+{"rate": 30000.0, "seed": 0, "minutes": 130.0, "made": 3910000, "nests": 567139, "rest": 2027384, "evo": 0.7804, "came": {"small-biter": 1268, "medium-biter": 3741, "small-spitter": 3040, "medium-spitter": 6694, "big-spitter": 3837, "big-biter": 2859}}
+{"rate": 30000.0, "seed": 0, "minutes": 135.0, "made": 4060000, "nests": 614870, "rest": 2103674, "evo": 0.7868, "came": {"small-biter": 1269, "medium-biter": 3899, "small-spitter": 3040, "medium-spitter": 7170, "big-spitter": 4271, "big-biter": 3215}}
+{"rate": 30000.0, "seed": 0, "minutes": 140.0, "made": 4210000, "nests": 665256, "rest": 2175513, "evo": 0.7929, "came": {"small-biter": 1272, "medium-biter": 4010, "small-spitter": 3040, "medium-spitter": 7580, "big-spitter": 4758, "big-biter": 3456}}
+{"rate": 30000.0, "seed": 0, "minutes": 145.0, "made": 4360000, "nests": 717554, "rest": 2247891, "evo": 0.7986, "came": {"small-biter": 1284, "medium-biter": 4193, "small-spitter": 3042, "medium-spitter": 8033, "big-spitter": 5268, "big-biter": 3906}}
+{"rate": 30000.0, "seed": 0, "minutes": 150.0, "made": 4510000, "nests": 771571, "rest": 2316534, "evo": 0.8039, "came": {"small-biter": 1286, "medium-biter": 4327, "small-spitter": 3043, "medium-spitter": 8491, "big-spitter": 5794, "big-biter": 4222}}
+{"rate": 30000.0, "seed": 0, "minutes": 155.0, "made": 4660000, "nests": 828136, "rest": 2385616, "evo": 0.8091, "came": {"small-biter": 1287, "medium-biter": 4486, "small-spitter": 3043, "medium-spitter": 8945, "big-spitter": 6331, "big-biter": 4602}}
+{"rate": 30000.0, "seed": 0, "minutes": 160.0, "made": 4810000, "nests": 887441, "rest": 2451000, "evo": 0.8139, "came": {"small-biter": 1291, "medium-biter": 4614, "small-spitter": 3043, "medium-spitter": 9431, "big-spitter": 6913, "big-biter": 4951}}
+{"rate": 30000.0, "seed": 0, "minutes": 165.0, "made": 4960000, "nests": 949593, "rest": 2511465, "evo": 0.8185, "came": {"small-biter": 1298, "medium-biter": 4743, "small-spitter": 3043, "medium-spitter": 9932, "big-spitter": 7569, "big-biter": 5339}}
+{"rate": 30000.0, "seed": 0, "minutes": 170.0, "made": 5110000, "nests": 1014088, "rest": 2572203, "evo": 0.8229, "came": {"small-biter": 1302, "medium-biter": 4890, "small-spitter": 3043, "medium-spitter": 10336, "big-spitter": 8183, "big-biter": 5742}}
+{"rate": 30000.0, "seed": 0, "minutes": 175.0, "made": 5260000, "nests": 1080687, "rest": 2630272, "evo": 0.8271, "came": {"small-biter": 1310, "medium-biter": 5063, "small-spitter": 3043, "medium-spitter": 10846, "big-spitter": 8923, "big-biter": 6243}}
+{"rate": 1000.0, "seed": 2, "minutes": 0.0, "made": 333, "nests": 0, "rest": 0, "evo": 0, "came": {}, "parties": []}
+{"rate": 1000.0, "seed": 2, "minutes": 5.0, "made": 5333, "nests": 77, "rest": 1777, "evo": 0.0057, "came": {}, "parties": []}
+{"rate": 1000.0, "seed": 2, "minutes": 10.0, "made": 10333, "nests": 295, "rest": 5404, "evo": 0.0113, "came": {"small-biter": 27}, "parties": [27]}
+{"rate": 1000.0, "seed": 2, "minutes": 15.0, "made": 15333, "nests": 559, "rest": 9346, "evo": 0.0168, "came": {"small-biter": 91}, "parties": [64]}
+{"rate": 1000.0, "seed": 2, "minutes": 20.0, "made": 20333, "nests": 883, "rest": 13148, "evo": 0.0223, "came": {"small-biter": 148}, "parties": [57]}
+{"rate": 1000.0, "seed": 2, "minutes": 25.0, "made": 25333, "nests": 1254, "rest": 17180, "evo": 0.0277, "came": {"small-biter": 148}, "parties": []}
+{"rate": 1000.0, "seed": 2, "minutes": 30.0, "made": 30333, "nests": 1334, "rest": 21311, "evo": 0.0331, "came": {"small-biter": 148}, "parties": []}
+{"rate": 1000.0, "seed": 2, "minutes": 35.0, "made": 35333, "nests": 1358, "rest": 25879, "evo": 0.0384, "came": {"small-biter": 148}, "parties": []}
+{"rate": 1000.0, "seed": 2, "minutes": 40.0, "made": 40333, "nests": 1366, "rest": 30501, "evo": 0.0436, "came": {"small-biter": 148}, "parties": []}
+{"rate": 1000.0, "seed": 2, "minutes": 45.0, "made": 45333, "nests": 1869, "rest": 34957, "evo": 0.0488, "came": {"small-biter": 225}, "parties": [2, 75]}
+{"rate": 1000.0, "seed": 2, "minutes": 50.0, "made": 50333, "nests": 2357, "rest": 39529, "evo": 0.0539, "came": {"small-biter": 225}, "parties": []}
+{"rate": 1000.0, "seed": 2, "minutes": 55.0, "made": 55333, "nests": 2786, "rest": 43871, "evo": 0.059, "came": {"small-biter": 425}, "parties": [200]}
+{"rate": 1000.0, "seed": 2, "minutes": 60.0, "made": 60333, "nests": 3201, "rest": 48350, "evo": 0.064, "came": {"small-biter": 551}, "parties": [126]}
+{"rate": 1000.0, "seed": 2, "minutes": 65.0, "made": 65333, "nests": 3636, "rest": 52704, "evo": 0.069, "came": {"small-biter": 678}, "parties": [7, 120]}
+{"rate": 1000.0, "seed": 2, "minutes": 70.0, "made": 70333, "nests": 4114, "rest": 56921, "evo": 0.0739, "came": {"small-biter": 733}, "parties": [52, 3]}
+{"rate": 1000.0, "seed": 2, "minutes": 75.0, "made": 75333, "nests": 4599, "rest": 61394, "evo": 0.0788, "came": {"small-biter": 752}, "parties": [16, 1, 2]}
+{"rate": 1000.0, "seed": 2, "minutes": 80.0, "made": 80333, "nests": 5081, "rest": 65695, "evo": 0.0836, "came": {"small-biter": 948}, "parties": [193, 3]}
+{"rate": 1000.0, "seed": 2, "minutes": 85.0, "made": 85333, "nests": 5534, "rest": 69836, "evo": 0.0884, "came": {"small-biter": 951}, "parties": [1, 2]}
+{"rate": 1000.0, "seed": 2, "minutes": 90.0, "made": 90333, "nests": 5960, "rest": 74134, "evo": 0.0931, "came": {"small-biter": 1191}, "parties": [201, 39]}
+{"rate": 1000.0, "seed": 2, "minutes": 95.0, "made": 95333, "nests": 6423, "rest": 78656, "evo": 0.0977, "came": {"small-biter": 1201}, "parties": [7, 3]}
+{"rate": 1000.0, "seed": 2, "minutes": 100.0, "made": 100333, "nests": 6957, "rest": 83001, "evo": 0.1024, "came": {"small-biter": 1389}, "parties": [169, 19]}
+{"rate": 1000.0, "seed": 2, "minutes": 105.0, "made": 105333, "nests": 7454, "rest": 87333, "evo": 0.1069, "came": {"small-biter": 1503}, "parties": [107, 7]}
+{"rate": 1000.0, "seed": 2, "minutes": 110.0, "made": 110333, "nests": 7906, "rest": 91795, "evo": 0.1114, "came": {"small-biter": 1656}, "parties": [4, 149]}
+{"rate": 1000.0, "seed": 2, "minutes": 115.0, "made": 115333, "nests": 8364, "rest": 96371, "evo": 0.1159, "came": {"small-biter": 1663}, "parties": [7]}
+{"rate": 1000.0, "seed": 2, "minutes": 120.0, "made": 120333, "nests": 8844, "rest": 100920, "evo": 0.1204, "came": {"small-biter": 1870}, "parties": [202, 5]}
+{"rate": 1000.0, "seed": 2, "minutes": 125.0, "made": 125333, "nests": 9383, "rest": 105382, "evo": 0.1248, "came": {"small-biter": 2046}, "parties": [2, 2, 172]}
+{"rate": 1000.0, "seed": 2, "minutes": 130.0, "made": 130333, "nests": 9871, "rest": 109759, "evo": 0.1291, "came": {"small-biter": 2094}, "parties": [6, 39, 3]}
+{"rate": 1000.0, "seed": 2, "minutes": 135.0, "made": 135333, "nests": 10331, "rest": 113907, "evo": 0.1334, "came": {"small-biter": 2219}, "parties": [125]}
+{"rate": 1000.0, "seed": 2, "minutes": 140.0, "made": 140333, "nests": 10810, "rest": 118221, "evo": 0.1377, "came": {"small-biter": 2227}, "parties": [5, 3]}
+{"rate": 1000.0, "seed": 2, "minutes": 145.0, "made": 145333, "nests": 11352, "rest": 122640, "evo": 0.1419, "came": {"small-biter": 2412}, "parties": [185]}
+{"rate": 1000.0, "seed": 2, "minutes": 150.0, "made": 150333, "nests": 11898, "rest": 126895, "evo": 0.1461, "came": {"small-biter": 2589}, "parties": [7, 148, 6, 16]}
+{"rate": 1000.0, "seed": 2, "minutes": 155.0, "made": 155333, "nests": 12365, "rest": 131300, "evo": 0.1502, "came": {"small-biter": 2770}, "parties": [5, 2, 174]}
+{"rate": 1000.0, "seed": 4, "minutes": 0.0, "made": 333, "nests": 0, "rest": 0, "evo": 0, "came": {}, "parties": []}
+{"rate": 1000.0, "seed": 4, "minutes": 5.0, "made": 5333, "nests": 7, "rest": 1493, "evo": 0.0057, "came": {}, "parties": []}
+{"rate": 1000.0, "seed": 4, "minutes": 10.0, "made": 10333, "nests": 93, "rest": 4775, "evo": 0.0113, "came": {"small-biter": 21}, "parties": [13, 8]}
+{"rate": 1000.0, "seed": 4, "minutes": 15.0, "made": 15333, "nests": 207, "rest": 8797, "evo": 0.0168, "came": {"small-biter": 21}, "parties": []}
+{"rate": 1000.0, "seed": 4, "minutes": 20.0, "made": 20333, "nests": 347, "rest": 12678, "evo": 0.0223, "came": {"small-biter": 61}, "parties": [40]}
+{"rate": 1000.0, "seed": 4, "minutes": 25.0, "made": 25333, "nests": 537, "rest": 16904, "evo": 0.0277, "came": {"small-biter": 91}, "parties": [30]}
+{"rate": 1000.0, "seed": 4, "minutes": 30.0, "made": 30333, "nests": 752, "rest": 21293, "evo": 0.0331, "came": {"small-biter": 174}, "parties": [12, 71]}
+{"rate": 1000.0, "seed": 4, "minutes": 35.0, "made": 35333, "nests": 980, "rest": 25375, "evo": 0.0384, "came": {"small-biter": 196}, "parties": [22]}
+{"rate": 1000.0, "seed": 4, "minutes": 40.0, "made": 40333, "nests": 1252, "rest": 29750, "evo": 0.0436, "came": {"small-biter": 262}, "parties": [66]}
+{"rate": 1000.0, "seed": 4, "minutes": 45.0, "made": 45333, "nests": 1536, "rest": 34004, "evo": 0.0488, "came": {"small-biter": 328}, "parties": [5, 4, 57]}
+{"rate": 1000.0, "seed": 4, "minutes": 50.0, "made": 50333, "nests": 1822, "rest": 38494, "evo": 0.0539, "came": {"small-biter": 381}, "parties": [44, 9]}
+{"rate": 1000.0, "seed": 4, "minutes": 55.0, "made": 55333, "nests": 2085, "rest": 42997, "evo": 0.059, "came": {"small-biter": 414}, "parties": [33]}
+{"rate": 1000.0, "seed": 4, "minutes": 60.0, "made": 60333, "nests": 2433, "rest": 47370, "evo": 0.064, "came": {"small-biter": 502}, "parties": [64, 24]}
+{"rate": 1000.0, "seed": 4, "minutes": 65.0, "made": 65333, "nests": 2795, "rest": 51712, "evo": 0.069, "came": {"small-biter": 593}, "parties": [62, 29]}
+{"rate": 1000.0, "seed": 4, "minutes": 70.0, "made": 70333, "nests": 3216, "rest": 56164, "evo": 0.0739, "came": {"small-biter": 633}, "parties": [28, 12]}
+{"rate": 1000.0, "seed": 4, "minutes": 75.0, "made": 75333, "nests": 3662, "rest": 60500, "evo": 0.0788, "came": {"small-biter": 772}, "parties": [48, 91]}
+{"rate": 1000.0, "seed": 4, "minutes": 80.0, "made": 80333, "nests": 4125, "rest": 64885, "evo": 0.0836, "came": {"small-biter": 904}, "parties": [21, 18, 67, 26]}
+{"rate": 1000.0, "seed": 4, "minutes": 85.0, "made": 85333, "nests": 4609, "rest": 69034, "evo": 0.0884, "came": {"small-biter": 975}, "parties": [6, 15, 45, 5]}
+{"rate": 1000.0, "seed": 4, "minutes": 90.0, "made": 90333, "nests": 5135, "rest": 73202, "evo": 0.0931, "came": {"small-biter": 1132}, "parties": [100, 11, 46]}
+{"rate": 1000.0, "seed": 4, "minutes": 95.0, "made": 95333, "nests": 5687, "rest": 77536, "evo": 0.0977, "came": {"small-biter": 1275}, "parties": [20, 116, 7]}
+{"rate": 1000.0, "seed": 4, "minutes": 100.0, "made": 100333, "nests": 6248, "rest": 81811, "evo": 0.1024, "came": {"small-biter": 1400}, "parties": [29, 6, 6, 84]}
+{"rate": 1000.0, "seed": 4, "minutes": 105.0, "made": 105333, "nests": 6821, "rest": 86104, "evo": 0.1069, "came": {"small-biter": 1516}, "parties": [20, 62, 29, 5]}
+{"rate": 1000.0, "seed": 4, "minutes": 110.0, "made": 110333, "nests": 7414, "rest": 90110, "evo": 0.1114, "came": {"small-biter": 1724}, "parties": [74, 119, 15]}
+{"rate": 1000.0, "seed": 4, "minutes": 115.0, "made": 115333, "nests": 8035, "rest": 94321, "evo": 0.1159, "came": {"small-biter": 1855}, "parties": [26, 12, 15, 78]}
+{"rate": 1000.0, "seed": 4, "minutes": 120.0, "made": 120333, "nests": 8687, "rest": 98377, "evo": 0.1204, "came": {"small-biter": 1993}, "parties": [22, 7, 10, 20, 79]}
+{"rate": 1000.0, "seed": 4, "minutes": 125.0, "made": 125333, "nests": 9396, "rest": 102396, "evo": 0.1248, "came": {"small-biter": 2132}, "parties": [117, 22]}
+{"rate": 1000.0, "seed": 4, "minutes": 130.0, "made": 130333, "nests": 10123, "rest": 106616, "evo": 0.1291, "came": {"small-biter": 2249}, "parties": [53, 31, 33]}
+{"rate": 1000.0, "seed": 4, "minutes": 135.0, "made": 135333, "nests": 10857, "rest": 110775, "evo": 0.1334, "came": {"small-biter": 2465}, "parties": [137, 60, 19]}
+{"rate": 1000.0, "seed": 4, "minutes": 140.0, "made": 140333, "nests": 11602, "rest": 114966, "evo": 0.1377, "came": {"small-biter": 2702}, "parties": [47, 10, 147, 33]}
+{"rate": 1000.0, "seed": 4, "minutes": 145.0, "made": 145333, "nests": 12354, "rest": 119138, "evo": 0.1419, "came": {"small-biter": 2936}, "parties": [102, 132]}
+{"rate": 1000.0, "seed": 4, "minutes": 150.0, "made": 150333, "nests": 13109, "rest": 123445, "evo": 0.1461, "came": {"small-biter": 3023}, "parties": [4, 24, 27, 32]}
+{"rate": 1000.0, "seed": 4, "minutes": 155.0, "made": 155333, "nests": 13862, "rest": 127604, "evo": 0.1502, "came": {"small-biter": 3302}, "parties": [61, 170, 48]}
+{"rate": 10000.0, "seed": 2, "minutes": 0.0, "made": 3333, "nests": 0, "rest": 0, "evo": 0, "came": {}, "parties": []}
+{"rate": 10000.0, "seed": 2, "minutes": 5.0, "made": 53333, "nests": 397, "rest": 23125, "evo": 0.0443, "came": {"small-biter": 67}, "parties": [67]}
+{"rate": 10000.0, "seed": 2, "minutes": 10.0, "made": 103333, "nests": 1188, "rest": 56524, "evo": 0.0848, "came": {"small-biter": 198}, "parties": [72, 59]}
+{"rate": 10000.0, "seed": 2, "minutes": 15.0, "made": 153333, "nests": 2278, "rest": 91847, "evo": 0.122, "came": {"small-biter": 300}, "parties": [11, 43, 48]}
+{"rate": 10000.0, "seed": 2, "minutes": 20.0, "made": 203333, "nests": 3581, "rest": 127667, "evo": 0.1563, "came": {"small-biter": 634}, "parties": [162, 18, 106, 48]}
+{"rate": 10000.0, "seed": 2, "minutes": 25.0, "made": 253333, "nests": 5118, "rest": 162325, "evo": 0.1881, "came": {"small-biter": 967}, "parties": [189, 144]}
+{"rate": 10000.0, "seed": 2, "minutes": 30.0, "made": 303333, "nests": 7009, "rest": 197150, "evo": 0.2175, "came": {"small-biter": 1530}, "parties": [186, 177, 200]}
+{"rate": 10000.0, "seed": 2, "minutes": 35.0, "made": 353333, "nests": 9345, "rest": 230572, "evo": 0.2448, "came": {"small-biter": 2068, "medium-biter": 6}, "parties": [72, 162, 167, 143]}
+{"rate": 10000.0, "seed": 2, "minutes": 40.0, "made": 403333, "nests": 12087, "rest": 259879, "evo": 0.2704, "came": {"small-biter": 2398, "medium-biter": 9, "small-spitter": 18}, "parties": [88, 263]}
+{"rate": 10000.0, "seed": 2, "minutes": 45.0, "made": 453333, "nests": 15166, "rest": 288750, "evo": 0.2942, "came": {"small-biter": 2822, "medium-biter": 12, "small-spitter": 117}, "parties": [58, 221, 26, 21, 200]}
+{"rate": 10000.0, "seed": 2, "minutes": 50.0, "made": 503333, "nests": 18469, "rest": 317958, "evo": 0.3165, "came": {"small-biter": 3326, "medium-biter": 62, "small-spitter": 420}, "parties": [12, 384, 461]}
+{"rate": 10000.0, "seed": 2, "minutes": 55.0, "made": 553333, "nests": 21959, "rest": 347624, "evo": 0.3375, "came": {"small-biter": 3488, "medium-biter": 109, "small-spitter": 742}, "parties": [128, 91, 312]}
+{"rate": 10000.0, "seed": 2, "minutes": 60.0, "made": 603333, "nests": 26672, "rest": 377429, "evo": 0.3572, "came": {"small-biter": 3626, "medium-biter": 170, "small-spitter": 1206}, "parties": [129, 192, 335, 7]}
+{"rate": 10000.0, "seed": 2, "minutes": 65.0, "made": 653333, "nests": 31881, "rest": 408489, "evo": 0.3758, "came": {"small-biter": 3723, "medium-biter": 231, "small-spitter": 1417}, "parties": [49, 120, 200]}
+{"rate": 10000.0, "seed": 2, "minutes": 70.0, "made": 703333, "nests": 37500, "rest": 438545, "evo": 0.3933, "came": {"small-biter": 3902, "medium-biter": 420, "small-spitter": 2058}, "parties": [200, 449, 360]}
+{"rate": 10000.0, "seed": 2, "minutes": 75.0, "made": 753333, "nests": 43680, "rest": 468302, "evo": 0.4099, "came": {"small-biter": 4043, "medium-biter": 591, "small-spitter": 2492}, "parties": [146, 83, 256, 261]}
+{"rate": 10000.0, "seed": 2, "minutes": 80.0, "made": 803333, "nests": 51102, "rest": 498148, "evo": 0.4256, "came": {"small-biter": 4105, "medium-biter": 719, "small-spitter": 3343, "medium-spitter": 39}, "parties": [200, 51, 142, 287, 400]}
+{"rate": 10000.0, "seed": 2, "minutes": 85.0, "made": 853333, "nests": 59236, "rest": 528472, "evo": 0.4404, "came": {"small-biter": 4199, "medium-biter": 913, "small-spitter": 3735, "medium-spitter": 93}, "parties": [163, 412, 29, 130]}
+{"rate": 10000.0, "seed": 2, "minutes": 90.0, "made": 903333, "nests": 67959, "rest": 560128, "evo": 0.4546, "came": {"small-biter": 4331, "medium-biter": 1167, "small-spitter": 4530, "medium-spitter": 231}, "parties": [559, 71, 689]}
+{"rate": 10000.0, "seed": 2, "minutes": 95.0, "made": 953333, "nests": 77227, "rest": 592425, "evo": 0.468, "came": {"small-biter": 4400, "medium-biter": 1306, "small-spitter": 5040, "medium-spitter": 358}, "parties": [1, 578, 266]}
+{"rate": 10000.0, "seed": 2, "minutes": 100.0, "made": 1003333, "nests": 87085, "rest": 623177, "evo": 0.4808, "came": {"small-biter": 4498, "medium-biter": 1601, "small-spitter": 5706, "medium-spitter": 504}, "parties": [200, 657, 348]}
+{"rate": 10000.0, "seed": 2, "minutes": 105.0, "made": 1053333, "nests": 97331, "rest": 652005, "evo": 0.4929, "came": {"small-biter": 4566, "medium-biter": 1815, "small-spitter": 6266, "medium-spitter": 638}, "parties": [46, 273, 5, 394, 153, 105]}
+{"rate": 10000.0, "seed": 2, "minutes": 110.0, "made": 1103333, "nests": 108630, "rest": 680629, "evo": 0.5046, "came": {"small-biter": 4650, "medium-biter": 2034, "small-spitter": 6875, "medium-spitter": 825}, "parties": [64, 612, 423]}
+{"rate": 10000.0, "seed": 2, "minutes": 115.0, "made": 1153333, "nests": 118885, "rest": 709862, "evo": 0.5157, "came": {"small-biter": 4720, "medium-biter": 2285, "small-spitter": 7391, "medium-spitter": 995, "big-spitter": 8, "big-biter": 3}, "parties": [299, 462, 198, 59]}
+{"rate": 10000.0, "seed": 2, "minutes": 120.0, "made": 1203333, "nests": 131844, "rest": 738938, "evo": 0.5263, "came": {"small-biter": 4759, "medium-biter": 2461, "small-spitter": 7803, "medium-spitter": 1172, "big-spitter": 23, "big-biter": 8}, "parties": [56, 13, 354, 47, 181, 173]}
+{"rate": 10000.0, "seed": 2, "minutes": 125.0, "made": 1253333, "nests": 143644, "rest": 768841, "evo": 0.5364, "came": {"small-biter": 4805, "medium-biter": 2725, "small-spitter": 8256, "medium-spitter": 1353, "big-spitter": 44, "big-biter": 22}, "parties": [103, 571, 102, 203]}
+{"rate": 10000.0, "seed": 2, "minutes": 130.0, "made": 1303333, "nests": 154819, "rest": 800378, "evo": 0.5462, "came": {"small-biter": 4840, "medium-biter": 2926, "small-spitter": 8473, "medium-spitter": 1491, "big-spitter": 69, "big-biter": 49}, "parties": [27, 19, 328, 269]}
+{"rate": 10000.0, "seed": 2, "minutes": 135.0, "made": 1353333, "nests": 167881, "rest": 830810, "evo": 0.5555, "came": {"small-biter": 4866, "medium-biter": 3128, "small-spitter": 8737, "medium-spitter": 1643, "big-spitter": 91, "big-biter": 73}, "parties": [210, 385, 21, 3, 71]}
+{"rate": 10000.0, "seed": 2, "minutes": 140.0, "made": 1403333, "nests": 182742, "rest": 859677, "evo": 0.5645, "came": {"small-biter": 4895, "medium-biter": 3408, "small-spitter": 9163, "medium-spitter": 1934, "big-spitter": 175, "big-biter": 113}, "parties": [536, 614]}
+{"rate": 10000.0, "seed": 2, "minutes": 145.0, "made": 1453333, "nests": 198774, "rest": 885612, "evo": 0.5731, "came": {"small-biter": 4910, "medium-biter": 3663, "small-spitter": 9544, "medium-spitter": 2264, "big-spitter": 265, "big-biter": 156}, "parties": [291, 315, 508]}
+{"rate": 10000.0, "seed": 2, "minutes": 150.0, "made": 1503333, "nests": 215405, "rest": 911077, "evo": 0.5813, "came": {"small-biter": 4932, "medium-biter": 3897, "small-spitter": 9819, "medium-spitter": 2484, "big-spitter": 333, "big-biter": 193}, "parties": [3, 455, 216, 182]}
+{"rate": 10000.0, "seed": 2, "minutes": 155.0, "made": 1553333, "nests": 232825, "rest": 936876, "evo": 0.5893, "came": {"small-biter": 4952, "medium-biter": 4145, "small-spitter": 10120, "medium-spitter": 2783, "big-spitter": 429, "big-biter": 238}, "parties": [1, 565, 332, 111]}
