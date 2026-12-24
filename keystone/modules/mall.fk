@@ -3,9 +3,9 @@ import Reader, Board, Inside, Outside, Ask from "loop.fk"
 module FirstMall box (0, -6) (43, 12) {
   belts = Literal<file="ents/firstmall.ent"> @(0, 0)
   read = Reader @(40, 3)
-  on0 = Board<item=iron-plate, limit=100> @(41, 0, rot 1)
-  on1 = Board<item=iron-plate, limit=100> @(41, 1, rot 1)
-  on2 = Board<item=iron-plate, limit=100> @(41, 2, rot 1)
+  on0 = Board<item=iron-plate, limit=100, hand=fast-inserter> @(41, 0, rot 1)
+  on1 = Board<item=iron-plate, limit=100, hand=fast-inserter> @(41, 1, rot 1)
+  on2 = Board<item=iron-plate, limit=100, hand=fast-inserter> @(41, 2, rot 1)
   on3 = Board<item=copper-plate, limit=60> @(41, 4, rot 1)
   on4 = Board<item=copper-plate, limit=60> @(41, 5, rot 1)
   on5 = Board<item=stone, limit=30> @(38, 7, rot 2)
@@ -36,7 +36,7 @@ module FirstMall box (0, -6) (43, 12) {
   s1 = Outside<recipe=splitter, limit=30> @(5, 7, rot 2)
   s2 = Outside<recipe=transport-belt, limit=400> @(8, 7, rot 2)
   s3 = Outside<recipe=inserter, limit=150> @(11, 7, rot 2)
-  port iron: in iron-plate @(43, 2, e) rate=2.49/s
+  port iron: in iron-plate @(43, 2, e) rate=3/s
   port copper: in copper-plate @(43, 4, e) rate=1.66/s
   wire counts red: read.count -> on0.gate, on1.gate, on2.gate, on3.gate, on4.gate, on5.gate, on6.gate, in0.gate, in1.gate, in2.gate, in3.gate, in4.gate, in5.gate, in6.gate, in7.gate, in8.gate, in9.gate, in10.gate
 }

@@ -13,12 +13,12 @@ def ring(name, inside, north, south):
     open(os.path.join(M, "ents", name.lower() + ".ent"), "w").write("# written by make_malls.py\n" + "\n".join(r) + "\n")
     s, g = [f'  belts = Literal<file="ents/{name.lower()}.ent"> @(0, 0)', "  read = Reader @(40, 3)"], []
     on = [("iron-plate", 100, 41, 0, 1), ("iron-plate", 100, 41, 1, 1), ("iron-plate", 100, 41, 2, 1), ("copper-plate", 60, 41, 4, 1), ("copper-plate", 60, 41, 5, 1), ("stone", 30, 38, 7, 2), ("wood", 10, 36, 7, 2)]
-    for i, (item, lim, x, y, rot) in enumerate(on): s.append(f"  on{i} = Board<item={item}, limit={lim}> @({x}, {y}, rot {rot})"); g.append(f"on{i}.gate")
+    for i, (item, lim, x, y, rot) in enumerate(on): s.append(f"  on{i} = Board<item={item}, limit={lim}{', hand=fast-inserter' if item == 'iron-plate' else ''}> @({x}, {y}, rot {rot})"); g.append(f"on{i}.gate")
     s += ["  stone = Ask<item=stone, count=50> @(38, 8)", "  wood = Ask<item=wood, count=20> @(36, 8)"]
     for i, (q, lim) in enumerate(inside): s.append(f"  in{i} = Inside<recipe={q}, limit={lim}> @({2 + 3 * i}, 0)"); g.append(f"in{i}.gate")
     for i, (q, lim) in enumerate(north): s.append(f"  n{i} = Outside<recipe={q}, limit={lim}> @({2 + 3 * i}, -1)")
     for i, (q, lim) in enumerate(south): s.append(f"  s{i} = Outside<recipe={q}, limit={lim}> @({2 + 3 * i}, 7, rot 2)")
-    s += ["  port iron: in iron-plate @(43, 2, e) rate=2.49/s", "  port copper: in copper-plate @(43, 4, e) rate=1.66/s", "  wire counts red: read.count -> " + ", ".join(g)]
+    s += ["  port iron: in iron-plate @(43, 2, e) rate=3/s", "  port copper: in copper-plate @(43, 4, e) rate=1.66/s", "  wire counts red: read.count -> " + ", ".join(g)]
     return f"module {name} box (0, -6) (43, 12) {{\n" + "\n".join(s) + "\n}\n"
 FIRST = ring("FirstMall",
     [("iron-gear-wheel", 60), ("copper-cable", 60), ("electronic-circuit", 40), ("copper-cable", 60), ("iron-gear-wheel", 60), ("copper-cable", 60),

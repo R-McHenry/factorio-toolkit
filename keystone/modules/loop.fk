@@ -8,8 +8,8 @@ module Reader box (0, 0) (0, 0) {
   port count: wire b.circuit
 }
 # A hand that boards one item, picking from its north.
-module Board<item, limit> box (0, 0) (0, 0) {
-  l = Literal<file="ents/board.ent", hand=inserter> @(0, 0)
+module Board<item, limit, hand = inserter> box (0, 0) (0, 0) {
+  l = Literal<file="ents/board.ent", hand=$hand> @(0, 0)
   set h: use_filters = true
   set h: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
   set h: circuit_enabled = true
