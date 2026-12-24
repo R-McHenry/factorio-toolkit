@@ -76,7 +76,7 @@ def call(g, mode: str, tag: str | None = None, names=None, slow: float = CALL_S)
     took = time.time() - t0
     if reply.startswith("Cannot execute command"):
         raise RuntimeError(f"{mode}: {reply[:400]}")
-    if took > slow:
+    if took > max(slow, 120):
         raise RuntimeError(f"{mode} took {took:.1f} s: split it further")
     return reply, (json.loads(g.read_script_output(f"fk/read-facts-{tag}.json")) if tag else None)
 
