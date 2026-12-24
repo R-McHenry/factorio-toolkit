@@ -1,0 +1,7 @@
+fkp 3 pocket_d
+e b big-electric-pole 445,-28
+e c big-electric-pole 471,-17
+e d big-electric-pole 493,-5
+e p roboport 496,-5
+w 0 copper b c
+w 0 copper c d

@@ -76,7 +76,7 @@ game --file ../spine/lua/limit.lua 304,185 6000
   carry electronic-circuit 18 in @289,190 --name steel-chest
   when have advanced-circuit >= 6
   carry advanced-circuit 6 in @289,191 --name steel-chest
-  when made buffer-chest >= 21
+  when made buffer-chest >= 19
   recipe @286,190 assembling-machine-2 barrel
   when have steel-plate >= 14
   carry steel-plate 14 in @289,189 --name steel-chest
@@ -159,7 +159,7 @@ game --file ../spine/lua/limit.lua 304,185 6000
 [ # the ground: two ports, a strike on the nests by the lake, the others and their guards
   p1: paste out/m10a_near.fkp @0,0 ghosts
   when built p1
-  when made buffer-chest >= 21
+  when made buffer-chest >= 19
   p3: paste out/front_north.fkp @0,0 ghosts force      # turrets, rounds and robots lie ready there (make_front.py)
   when built p3
   at +10m
