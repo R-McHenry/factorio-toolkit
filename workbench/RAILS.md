@@ -1,5 +1,8 @@
 # Rails in the toolkit: a first look
 
+*This page is the first look, kept as it was. Steps 1 to 5 of "The way there" are built since: see part 21 of `SPEC.md` and `fk/library/rail.fk` on the branch
+`claude/rails`. Left: ports at an angle, raised rails.*
+
 The question: can a generated train junction be wrapped as a module and used like any other, and what is a rail port?
 
 ## Short answer

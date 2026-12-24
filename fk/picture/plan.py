@@ -84,6 +84,7 @@ class _Plan:
         self.lay, self.cat, self.box = layout, cat, box
         self.low, self.mid, self.top = [], [], []           # what lies under, the things, and what is written over them
         self.count, self.hue = 0, {}
+        self.names = []                                     # where the names of stops are written
         x0, y0, x1, y1 = box
         rails = []
         for key, e in sorted(layout.entities.items()):
@@ -138,9 +139,12 @@ class _Plan:
         elif name in SIGNALS:
             self.top.append(f'<circle cx="{_n(cx)}" cy="{_n(cy)}" r=".55" fill="{SIGNALS[name]}" stroke="#fff" stroke-width=".12">{tip}</circle>')
         elif kind == "train-stop":
-            rx, ry = side_step("nesw"[(d // 4 + 1) % 4])          # its name on the side away from the track, clear of a module's
-            tx, ty = (cx + rx * 1.4, cy + .7) if rx else (cx, y1 + 1.7 if ry > 0 else y0 - 2.1)
+            rx, ry = side_step("nesw"[(d // 4 + 1) % 4])          # its name on the side away from the track
+            tx, ty = (cx + rx * 1.4, cy + .7) if rx else (cx, y1 + 1.7 if ry > 0 else y0 - .5)
             anchor = "start" if rx > 0 else "end" if rx < 0 else "middle"
+            wide = 1.1 * len(str(attrs.get("station") or "stop"))
+            left = tx - (wide if rx < 0 else 0 if rx > 0 else wide / 2)
+            self.names.append((left, ty - 1.6, left + wide, ty + .4))
             self.top.append(f"<g>{tip}{_rect(x0 + .2, y0 + .2, x1 - .2, y1 - .2, .3, fill='#b83232')}/>"
                             f'<text x="{_n(tx)}" y="{_n(ty)}" font-size="1.9" font-weight="600" text-anchor="{anchor}" fill="{INK}" '
                             f'stroke="#fff" stroke-width=".5" paint-order="stroke">{escape(str(attrs.get("station") or "stop"))}</text></g>')
@@ -200,7 +204,11 @@ class _Plan:
             self.top.append(_rect(a0, b0, a1 + 1, b1 + 1, fill="none", stroke=PALE, stroke_width=.14 if deep else .2,
                                   stroke_dasharray=".5 .4") + "/>")
             if not deep:
-                self.top.append(f'<text x="{_n(a0 + .25)}" y="{_n(b0 - .35)}" font-size="1.3" fill="{PALE}" stroke="#fff" stroke-width=".35" '
+                wide = .8 * len(r.path)                         # above the box, or where a stop has its name, elsewhere by it
+                spots = [(a0 + .25, b0 - .35), (a1 + 1 - wide, b0 - .35), (a0 + .25, b1 + 2.2), (a1 + 1 - wide, b1 + 2.2)]
+                free = [(x, y) for x, y in spots if not any(x < c and x + wide > a and y - 1.1 < d and y + .3 > b for a, b, c, d in self.names)]
+                x, y = (free or spots)[0]
+                self.top.append(f'<text x="{_n(x)}" y="{_n(y)}" font-size="1.3" fill="{PALE}" stroke="#fff" stroke-width=".35" '
                                 f'paint-order="stroke">{escape(r.path)}</text>')
 
     def svg(self, zoom):

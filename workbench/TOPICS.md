@@ -24,13 +24,29 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
 - New parts with the matching port: a straight, a bend, one track to two, and a lane change.
 - **Left:** a raised one with two tracks each way (about 90 a minute, a guess), other trains than the one 21-tile type.
 
-## Built: rails in the toolkit (branch `claude/rails`, notes in `RAILS.md`)
+## Built: trains in the toolkit (branch `claude/rails`)
 
-- **Rail ports and train nets:** single and double track ports at straight angles. Two ports join by touching, or by track the toolkit lays round
-  obstacles. A `track` line is a network, not a flow; the toolkit places the signals. In the game: 259 of 259 pieces right, and three
-  trains made 45 arrivals in three minutes.
-- **Left:** slanted ports, raised rails, laid track crossing standing track, junctions made by size inside the language.
-- **To decide at the merge:** the longest train it plans for (now 24 tiles), and the version number.
+- **Junctions are designed by the toolkit.** A module is a box, its rail ports anywhere on the edge, and one line, `track main: n, e, s, w`. The compile lays the
+  track, picks shapes that let the most trains through at once, and stands every signal, inside too. One-way lines leave out turns nobody needs.
+- **Better than the hand-made ones:** four roads in 30 tiles with every pair of ways there can be at once, 49.5 trains a minute in the game, against 23.6 for the
+  old one of that size and 40 for the old 54-tile one.
+- **A library** (`rail.fk`): Straight, Bend, Loop, Cross, Tee, Over, Split, Branch, Fork, Station, Load, Unload. No rail is written in any of them.
+- **Cargo:** Load and Unload join a train to a belt. `train.lua` asks for trains by plan lines, and robots build them from storage with fuel and orders.
+- **Measured with trains running:** `fk oracle trains` counts arrivals and says what holds trains up; `fk oracle measure --put ...` gives a design's rates with
+  its trains. One train carried 8 ore a second as asked, 11.7 at the most, over a short road.
+- **Shorter double track:** roads may run at 22.5 degrees. Cheaper on all 21 test fields it could do before, by 0.8 to 9.4%, and one more field solved.
+- **A fault found:** a signal beside a curve fits or not by the way it faces. The old table missed that; 9,334 places now agree with the game.
+- **Left:** two tracks each way, raised track, ports at an angle, a lock-up search for whole networks, stations for longer trains, trains as part of the design
+  (which train serves which station) instead of plan lines.
+
+## Built: drawing a layout without the game (`fk draw`, branch `claude/rails`)
+
+- An SVG plan of any layout: machines with recipes, belts with direction and net, hands, rails, signals, stations, modules by name. `--blocks` colours rails by signal block.
+
+## Being turned from demos into scripts
+
+- **Planning** (branch `claude/plan-scripts`): which machine, modules, beacons and quality to use for a recipe, and a timetable for a goal from any start.
+- **Writing modules** (branch `claude/author-scripts`): a module from a recipe and a rate, and a factory arranged from such modules, for any set of mods.
 
 ## Built: finely signalled train intersections (`junction/`)
 
@@ -106,7 +122,9 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
 
 ## For Rory
 
-- Push the newest toolkit, with the Linux update, and Tern's folder. The mating patch then gets moved onto it.
+- Push Tern's folder. (The newest toolkit, 0.4.2 with the Linux update, is on `main`; `claude/mating-and-keystone` and `claude/rails` sit on it, tested.
+  `claude/overhaul` is merged into `claude/rails`.)
+- Say when `claude/rails` may go into `main`. It holds everything: mating, trains, the Bob's and Angel's data, the drawing. It calls itself 0.5.0.dev0.
 - Decide whether to save this setup for future sessions.
 - Voice bot and local MCP servers: at the computer, update the Claude app and check its Remote Control settings
   (Settings, Claude Code, Remote Control). Its four folders are listed, but not offered to cloud sessions yet.
