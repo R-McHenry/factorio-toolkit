@@ -13,3 +13,7 @@ net nc: c -> s.calcite
 net no: s.out -> o
 port q: out steel-plate @(58, 21, e)
 net nq: s.steel -> q
+port q2: out iron-plate @(58, 24, e)
+net nq2: s.plate -> q2
+port q3: out copper-cable @(58, 41, e)
+net nq3: s.cable -> q3

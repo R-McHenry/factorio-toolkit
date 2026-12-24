@@ -1,4 +1,4 @@
-# The run, opening to m11, in one plan (written by make_run.py)
+# The run, opening to aquilo, in one plan (written by make_run.py)
 from start
 # ---- opening
 paste out/opening_frame.fkp @0,0 ghosts
@@ -2538,7 +2538,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     ]
     [ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)
       recipe @286,190 assembling-machine-2 fast-transport-belt
-      when have iron-gear-wheel >= 1700
+      when have iron-gear-wheel >= 850
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 17
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 18
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 19
@@ -2547,7 +2547,13 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 22
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 23
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 24
-      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 25
+      carry iron-gear-wheel 50 in @289,189 --name steel-chest --slot 25
+      when have transport-belt >= 170
+      carry transport-belt 100 in @289,190 --name steel-chest --slot 15
+      carry transport-belt 70 in @289,190 --name steel-chest --slot 16
+      when made fast-transport-belt >= 170
+      recipe @286,190 assembling-machine-2 fast-transport-belt
+      when have iron-gear-wheel >= 850
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 26
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 27
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 28
@@ -2556,21 +2562,20 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 31
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 32
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 33
-      when have transport-belt >= 340
-      carry transport-belt 100 in @289,190 --name steel-chest --slot 15
-      carry transport-belt 100 in @289,190 --name steel-chest --slot 16
+      carry iron-gear-wheel 50 in @289,189 --name steel-chest --slot 34
+      when have transport-belt >= 170
       carry transport-belt 100 in @289,190 --name steel-chest --slot 17
-      carry transport-belt 40 in @289,190 --name steel-chest --slot 18
+      carry transport-belt 70 in @289,190 --name steel-chest --slot 18
       when made fast-transport-belt >= 340
       recipe @286,190 assembling-machine-2 offshore-pump
       when have iron-gear-wheel >= 8
-      carry iron-gear-wheel 8 in @289,189 --name steel-chest --slot 34
+      carry iron-gear-wheel 8 in @289,189 --name steel-chest --slot 35
       when have pipe >= 12
       carry pipe 12 in @289,190 --name steel-chest --slot 19
       when made offshore-pump >= 4
       recipe @286,190 assembling-machine-2 steam-engine
       when have iron-plate >= 80
-      carry iron-plate 80 in @289,189 --name steel-chest --slot 35
+      carry iron-plate 80 in @289,189 --name steel-chest --slot 36
       when have iron-gear-wheel >= 64
       carry iron-gear-wheel 64 in @289,190 --name steel-chest --slot 20
       when have pipe >= 40
@@ -2578,7 +2583,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made steam-engine >= 8
       recipe @286,190 assembling-machine-2 fast-splitter
       when have iron-gear-wheel >= 10
-      carry iron-gear-wheel 10 in @289,189 --name steel-chest --slot 36
+      carry iron-gear-wheel 10 in @289,189 --name steel-chest --slot 37
       when have electronic-circuit >= 10
       carry electronic-circuit 10 in @289,190 --name steel-chest --slot 21
       when have splitter >= 1
@@ -3008,7 +3013,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # bench b
       recipe @286,190 assembling-machine-2 requester-chest
       when have steel-chest >= 7
-      carry steel-chest 7 in @289,189 --name steel-chest --slot 37
+      carry steel-chest 7 in @289,189 --name steel-chest --slot 38
       when have electronic-circuit >= 21
       carry electronic-circuit 21 in @289,190 --name steel-chest --slot 22
       when have advanced-circuit >= 7
@@ -3016,7 +3021,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made requester-chest >= 56
       recipe @286,190 assembling-machine-2 requester-chest
       when have steel-chest >= 7
-      carry steel-chest 7 in @289,189 --name steel-chest --slot 38
+      carry steel-chest 7 in @289,189 --name steel-chest --slot 39
       when have electronic-circuit >= 21
       carry electronic-circuit 21 in @289,190 --name steel-chest --slot 23
       when have advanced-circuit >= 7
@@ -3024,7 +3029,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made requester-chest >= 63
       recipe @286,190 assembling-machine-2 storage-chest
       when have steel-chest >= 4
-      carry steel-chest 4 in @289,189 --name steel-chest --slot 39
+      carry steel-chest 4 in @289,189 --name steel-chest --slot 40
       when have electronic-circuit >= 12
       carry electronic-circuit 12 in @289,190 --name steel-chest --slot 24
       when have advanced-circuit >= 4
@@ -3032,7 +3037,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made storage-chest >= 14
       recipe @286,190 assembling-machine-2 solar-panel
       when have copper-plate >= 55
-      carry copper-plate 55 in @289,189 --name steel-chest --slot 40
+      carry copper-plate 55 in @289,189 --name steel-chest --slot 41
       when have steel-plate >= 55
       carry steel-plate 55 in @289,190 --name steel-chest --slot 25
       when have electronic-circuit >= 165
@@ -3040,8 +3045,8 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made solar-panel >= 53
       recipe @286,190 assembling-machine-2 heat-exchanger
       when have copper-plate >= 200
-      carry copper-plate 100 in @289,189 --name steel-chest --slot 41
       carry copper-plate 100 in @289,189 --name steel-chest --slot 42
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 43
       when have steel-plate >= 20
       carry steel-plate 20 in @289,190 --name steel-chest --slot 26
       when have pipe >= 20
@@ -3049,8 +3054,8 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made heat-exchanger >= 5
       recipe @286,190 assembling-machine-2 steam-turbine
       when have copper-plate >= 200
-      carry copper-plate 100 in @289,189 --name steel-chest --slot 43
       carry copper-plate 100 in @289,189 --name steel-chest --slot 44
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 45
       when have iron-gear-wheel >= 200
       carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 27
       carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 28
@@ -3060,16 +3065,16 @@ paste out/opening_frame.fkp @0,0 ghosts
       when research productivity-module
       recipe @286,190 assembling-machine-2 productivity-module
       when have advanced-circuit >= 40
-      carry advanced-circuit 40 in @289,189 --name steel-chest --slot 45
+      carry advanced-circuit 40 in @289,189 --name steel-chest --slot 46
       when have electronic-circuit >= 40
       carry electronic-circuit 40 in @289,190 --name steel-chest --slot 29
       when made productivity-module >= 8
       recipe @286,190 assembling-machine-2 repair-pack
       when have iron-gear-wheel >= 400
-      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 46
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 47
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 0
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 1
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 2
       when have electronic-circuit >= 400
       carry electronic-circuit 200 in @289,190 --name steel-chest --slot 30
       carry electronic-circuit 200 in @289,190 --name steel-chest --slot 31
@@ -3243,7 +3248,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # refineries, tanks and what else nobody makes yet, on the yard's second bench
       recipe @286,190 assembling-machine-2 oil-refinery
       when have steel-plate >= 90
-      carry steel-plate 90 in @289,189 --name steel-chest --slot 2
+      carry steel-plate 90 in @289,189 --name steel-chest --slot 3
       when have iron-gear-wheel >= 60
       carry iron-gear-wheel 60 in @289,190 --name steel-chest --slot 32
       when have electronic-circuit >= 60
@@ -3255,25 +3260,25 @@ paste out/opening_frame.fkp @0,0 ghosts
       when made oil-refinery >= 6
       recipe @286,190 assembling-machine-2 storage-tank
       when have iron-plate >= 40
-      carry iron-plate 40 in @289,189 --name steel-chest --slot 3
+      carry iron-plate 40 in @289,189 --name steel-chest --slot 4
       when have steel-plate >= 10
       carry steel-plate 10 in @289,190 --name steel-chest --slot 34
       when made storage-tank >= 2
       recipe @286,190 assembling-machine-2 offshore-pump
       when have iron-gear-wheel >= 2
-      carry iron-gear-wheel 2 in @289,189 --name steel-chest --slot 4
+      carry iron-gear-wheel 2 in @289,189 --name steel-chest --slot 5
       when have pipe >= 3
       carry pipe 3 in @289,190 --name steel-chest --slot 35
       when made offshore-pump >= 5
       recipe @286,190 assembling-machine-2 boiler
       when have pipe >= 8
-      carry pipe 8 in @289,189 --name steel-chest --slot 5
+      carry pipe 8 in @289,189 --name steel-chest --slot 6
       when have stone-furnace >= 2
       carry stone-furnace 2 in @289,190 --name steel-chest --slot 36
       when made boiler >= 12
       recipe @286,190 assembling-machine-2 barrel
       when have steel-plate >= 14
-      carry steel-plate 14 in @289,189 --name steel-chest --slot 6
+      carry steel-plate 14 in @289,189 --name steel-chest --slot 7
       when made barrel >= 24
       m10_hb: paste out/heavybarrel.fkp @0,0 ghosts      # the first heavy oil goes to the coal in barrels
       when built m10_hb
@@ -3491,13 +3496,20 @@ paste out/opening_frame.fkp @0,0 ghosts
   (
     [ # the parts shop: forty chests that ask, then it makes what the rest is built of
       recipe @286,190 assembling-machine-2 requester-chest
-      when have steel-chest >= 41
-      carry steel-chest 41 in @289,189 --name steel-chest --slot 7
-      when have electronic-circuit >= 123
-      carry electronic-circuit 123 in @289,190 --name steel-chest --slot 37
-      when have advanced-circuit >= 41
-      carry advanced-circuit 41 in @289,191 --name steel-chest --slot 23
-      when made requester-chest >= 104
+      when have steel-chest >= 24
+      carry steel-chest 24 in @289,189 --name steel-chest --slot 8
+      when have electronic-circuit >= 72
+      carry electronic-circuit 72 in @289,190 --name steel-chest --slot 37
+      when have advanced-circuit >= 24
+      carry advanced-circuit 24 in @289,191 --name steel-chest --slot 23
+      at +4m
+      when have steel-chest >= 24
+      carry steel-chest 24 in @289,189 --name steel-chest --slot 9
+      when have electronic-circuit >= 72
+      carry electronic-circuit 72 in @289,190 --name steel-chest --slot 38
+      when have advanced-circuit >= 24
+      carry advanced-circuit 24 in @289,191 --name steel-chest --slot 24
+      when made requester-chest >= 111
       m11_s0: paste out/shop_frame.fkp @0,0 ghosts
       m11_s1: paste out/shop.fkp @0,0 ghosts
       when built m11_s0 and built m11_s1
@@ -3619,6 +3631,128 @@ paste out/opening_frame.fkp @0,0 ghosts
     ]
   )
 ]
+# ---- albatross
+[ when built sv_shop
+  (
+    [ # its pack and its floor
+      when have space-platform-starter-pack >= 1
+      game --file platform.lua create name=albatross
+      when used space-platform-starter-pack >= 3
+      at +2m
+      game --file ../spine/out/albatross_floor.lua surface=platform-3
+      when research rocket-turret and research assembling-machine-3 and research circuit-network
+      at +90m      # two thousand tiles, fifty to a rocket
+      albatross_hull: paste ../spine/out/albatross.fkp @0,0 ghosts on platform-3
+      game --file ../spine/lua/meter.lua surface=platform-3      # on the ghost: with nothing to tell them the crushers filled the hold with ore, and the last four parts had no slot
+      when built albatross_hull
+      game --file out/cargo_aquilo.lua hub=albatross trip=far as=own
+      sv_albatross: save albatross
+    ]
+  )
+]
+# ---- aquilo
+[ when built sv_albatross
+  (
+    [ when research planet-discovery-aquilo
+      game --file out/cargo_aquilo.lua hub=albatross trip=1 as=west
+      game --file out/cargo_aquilo.lua hub=albatross trip=2
+      game --file out/cargo_aquilo.lua hub=albatross trip=3 as=lines
+      game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps fulgora:loaded,keeps gleba:spidertron>0,keeps aquilo:quiet>36000      # it waits for the spider; over Aquilo it shoots 1100 rockets an hour, and the way home wants 1500
+      at +1h
+      game --file ../spine/lua/launchers.lua off                      # it boards empty: launchers, trunk and trash
+      game --file spider.lua trash construction-robot unrequested=yes unit=spider-g
+      at +5m
+      game --file spider.lua requests clear trash=no unit=spider-g      # an order to throw robots out would ride along
+      aquilo_folda: game --file spider.lua list
+      at +5m
+      at +10m
+      aquilo_latea: game --file spider.lua list
+      when arrived spider-a              # up, over and down again: the three beats at the plan's end see to it
+      paste out/aquilo_mark.fkp @0,0 ghosts
+      game --file out/cargo_aquilo.lua hub=albatross trip=0 as=west
+      game --file spider.lua drop platform=albatross x=-20 y=2 spiders=0 concrete=208 medium-electric-pole=31 chemical-plant=3 transport-belt=12 underground-belt=6 fast-inserter=6 inserter=6 storage-chest=4 requester-chest=6
+      game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 passive-provider-chest=3 solar-panel=11 cargo-landing-pad=1 roboport=1 heating-tower=3 pumpjack=1 offshore-pump=1 burner-inserter=4 steam-turbine=2
+      game --file spider.lua drop platform=albatross x=-14 y=10 spiders=0 heat-exchanger=2 pipe-to-ground=18 pipe=42 heat-pipe=10 assembling-machine-2=1
+      game --file spider.lua drop platform=albatross x=-20 y=5 spiders=0 rocket-fuel=200
+      game --file spider.lua drop platform=albatross x=-14 y=7 spiders=0 rocket-fuel=200 ice=50
+      at +30s
+      game --file spider.lua empty x=-17 y=6 radius=10 unit=spider-a
+      at +2m
+      game --file spider.lua go -18,-2 unit=spider-a      # reaches both the pad's far side and the port
+      game --file ../spine/out/aquilo_west_floor.lua
+      at +3m
+      aquilo_pad1a: paste ../spine/out/aquilo_pad.fkp @0,0 ghosts on aquilo
+      aquilo_west1a: paste ../spine/out/aquilo_west.fkp @0,0 ghosts on aquilo
+      at +5m
+      when built aquilo_pad1a                       # the south end first, then a stand for the north one: forty-one cells, and the spider's robots reach twenty-one
+      game --file spider.lua go -18,-16 unit=spider-a
+      at +6m
+      game --file spider.lua go 2,-16 unit=spider-a      # and one for the warm line to the east
+      at +6m
+      game --file spider.lua go -18,-2 unit=spider-a      # back over the south: two pieces of it were left the first time, and the wait below held the spider in the north
+      when built aquilo_west1a
+      game --file spider.lua go -18,-5 unit=spider-a      # from here its robots reach the towers in the north and the hearth in the south
+      at +10s
+      when arrived spider-a
+      carry rocket-fuel 30 in @-20,-23 --name heating-tower on aquilo
+      carry rocket-fuel 30 in @-20,-19 --name heating-tower on aquilo
+      carry rocket-fuel 20 in @-15,9 --name heating-tower on aquilo
+      carry rocket-fuel 120 in @-18,10 --name requester-chest on aquilo
+      carry rocket-fuel 120 in @-16,12 --name requester-chest on aquilo
+      carry ice 50 in @-24,-14 --name chemical-plant on aquilo      # the first water: each piece is 19 MJ of steam, and its own first ice takes the panels, in this dark, two hours
+      carry logistic-robot 10 in @-20,-7 --name roboport on aquilo
+      game --file out/cargo_aquilo.lua pad=-28,10 trip=2
+      game --file out/cargo_aquilo.lua pad=-28,10 trip=3 as=lines
+      at +10m                            # the hold is empty: home, for the last trip once the works ask for it
+      game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200,low-density-structure>0 vulcanus:loaded,keeps gleba:loaded,keeps fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000
+      at +25m                            # warm, and it makes its own fuel
+      game --file spider.lua requests construction-robot=0:50 unit=spider-a
+      game --file spider.lua trash unrequested=yes unit=spider-a
+      game --file ../spine/out/aquilo_floor.lua
+      game --file ../spine/out/aquilo_lines_floor.lua
+      aquilo_works1a: paste ../spine/out/aquilo.fkp @0,0 ghosts on aquilo
+      at +30m                            # concrete goes on the platforms when they lie
+      game --file ../spine/out/aquilo_floor.lua
+      game --file ../spine/out/aquilo_lines_floor.lua
+      paste ../spine/out/aquilo_west.fkp @0,0 ghosts on aquilo      # and again: a belt's one tile was refused before its floor lay; ice stood, ammonia with it, and the towers went cold
+      paste ../spine/out/aquilo.fkp @0,0 ghosts on aquilo      # and again: a belt's one tile was refused before its floor lay; ice stood, ammonia with it, and the towers went cold
+      paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
+      at +45m                            # the works make an ice platform every forty seconds, and the lines want 148: concrete on those that lie by now,
+      game --file ../spine/out/aquilo_floor.lua
+      game --file ../spine/out/aquilo_lines_floor.lua
+      paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo          # and the pieces the game would not have over open sea
+      at +45m
+      game --file ../spine/out/aquilo_floor.lua
+      game --file ../spine/out/aquilo_lines_floor.lua
+      aquilo_line1a: paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
+      when built aquilo_works1a and built aquilo_line1a
+      game --file out/aquilo_brine_floor.lua
+      at +6m
+      game --file out/aquilo_brine_floor.lua      # concrete on the platform that lies by now
+      at +6m
+      aquilo_brine: paste out/aquilo_brine.fkp @0,0 ghosts on aquilo
+      aquilo_cells1a: paste ../spine/out/aquilo_cells.fkp @0,0 ghosts on aquilo
+      game --file out/cargo_aquilo.lua hub=albatross trip=0 as=lines
+      game --file out/cargo_aquilo.lua hub=albatross trip=4
+      game --file out/cargo_aquilo.lua pad=-28,10 trip=0 as=lines
+      game --file out/cargo_aquilo.lua pad=-28,10 trip=4
+      game --file ../spine/out/cargo_nauvis.lua hub=albatross trip=aquilo as=home4
+      game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps gleba:loaded,keeps fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000
+      aquilo_silo1a: paste ../spine/out/aquilo_silo.fkp @0,0 ghosts on aquilo
+      when built aquilo_silo1a
+      decon 19,-25,21,-23 on aquilo
+      decon 19,-22,19,-21 on aquilo
+      decon 20,-27,20,-26 on aquilo
+      game --file out/cargo_aquilo.lua pad=-28,10 trip=keep
+      game --file out/cargo_aquilo.lua hub=albatross trip=keep
+      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=200 calcite=1000
+      sv_aquilo: save aquilo
+    ]
+    [ when built aquilo_brine and research quantum-processor and research speed-module-2
+      paste out/aquilo_quant.fkp @0,0 ghosts on aquilo
+    ]
+  )
+]
 on blue_keep repeat 1m when alert no-research and research lubricant and built sv_f5 do research electric-engine robotics construction-robotics logistic-robotics low-density-structure advanced-material-processing-2 worker-robots-speed-2
 on m1_keep repeat 1m when alert no-research and research worker-robots-speed-2 and built sv_f6 do research electric-engine robotics
 on l1_keep repeat 1m when alert no-research and built sv_m1 do research concrete flammables low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining
@@ -3662,4 +3796,10 @@ on gleba_downg repeat 10m when done gleba_lateg and stands radar < 3 and built s
 on gleba_landg repeat 1m when done gleba_lateg and stands radar < 3 and built sv_fulgora do game --file spider.lua deploy surface=gleba x=-102 y=-292 radius=6 label=spider-g
 on m10_keep repeat 1m when alert no-research and built sv_fulgora do research coal-liquefaction
 on m11_keep repeat 1m when alert no-research and built sv_m10 do research production-science-pack utility-science-pack mining-productivity-2
+on albatross_study repeat 1m when alert no-research and built sv_shop do research production-science-pack utility-science-pack stronger-explosives-3 physical-projectile-damage-6 weapon-shooting-speed-6 stronger-explosives-4 carbon-fiber rocket-turret stronger-explosives-6 asteroid-reprocessing advanced-asteroid-processing planet-discovery-aquilo speed-module-2 circuit-network automation-3 speed-module
+on aquilo_study2 repeat 1m when alert no-research and built sv_albatross do research quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge
+on aquilo_boarda repeat 5m when done aquilo_folda and stands radar < 4 and built sv_albatross do game --file lua/spider.lua board x=-65 y=-279 unit=spider-g surface=gleba ship=albatross aboard=cargo-landing-pad:1,roboport:1,concrete:200,heat-pipe:253,rocket-fuel:600,heating-tower:3,chemical-plant:3,medium-electric-pole:30,solar-panel:11,requester-chest:6,storage-chest:3,steam-turbine:2,heat-exchanger:2,offshore-pump:1,pumpjack:1,ice:50,construction-robot:50,logistic-robot:10
+on aquilo_upa repeat 10m when done aquilo_folda and stands radar < 4 and built sv_albatross do game --file lua/spider.lua launch x=-65 y=-279 platform=albatross surface=gleba with=spidertron
+on aquilo_downa repeat 2m when done aquilo_latea and stands radar < 4 and built sv_albatross do game --file lua/spider.lua drop platform=albatross over=aquilo x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=253 rocket-fuel=40
+on aquilo_landa repeat 1m when done aquilo_latea and stands radar < 4 and built sv_albatross do game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=spider-a
 end +1800m

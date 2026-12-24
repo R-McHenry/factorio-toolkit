@@ -73,3 +73,10 @@ Tried without a gain that showed over the noise: more damage research (rockets 6
 
 ## The earlier flights
 Four with Spine's Albatross, all lost: `cards.md`. Their lesson holds: thousands of rounds were left each time; launchers were at their ceiling and one ring belt starved the guns.
+
+## Ram whole: `ramx`, with her own engine room (24 December, evening)
+`python3.12 keystone/ship/ram.py --bow --spread --walls --engine --pierce; python3.12 keystone/ship/make_ramx.py`; flown by `lab/ramfly.sh BENCH TAG from=nauvis to=fulgora,aquilo,solar-system-edge`.
+- Nothing borrowed any more: one reactor, two exchangers, four turbines (23 MW; the worst stretch flown at 23 lost no more than at 40), 11 fuel cells for the way; the engines' fluids by the advanced recipes out of some 130 carbon, 130 ore and 223 calcite; ice melted for both.
+- A hand takes nothing out of a cargo bay, only out of the hub's own 32 edge cells. So the ten presses stand on a ring belt that two hands keep at what a combinator lists, as on Spine's Albatross, and their goods come back on a second belt.
+- A dead ship cannot start: the hands that feed the reactor need power. Six solar panels wake it over Nauvis. One ice melter without modules fell behind a full load by one water in twenty, and everything went dark; three speed-2 modules.
+- **rx5: from Nauvis to the edge**, 12 railguns, 42 guns, 16 launchers, 31 bays, four engines and the whole floor left. Used 1,866 railgun rounds, 4,600 piercing magazines, 10,190 rockets.

@@ -12,10 +12,16 @@ from m7
 ]
 [ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)
   recipe @286,190 assembling-machine-2 fast-transport-belt
-  when have iron-gear-wheel >= 1700
-  carry iron-gear-wheel 1700 in @289,189 --name steel-chest
-  when have transport-belt >= 340
-  carry transport-belt 340 in @289,190 --name steel-chest
+  when have iron-gear-wheel >= 850
+  carry iron-gear-wheel 850 in @289,189 --name steel-chest
+  when have transport-belt >= 170
+  carry transport-belt 170 in @289,190 --name steel-chest
+  when made fast-transport-belt >= 170
+  recipe @286,190 assembling-machine-2 fast-transport-belt
+  when have iron-gear-wheel >= 850
+  carry iron-gear-wheel 850 in @289,189 --name steel-chest
+  when have transport-belt >= 170
+  carry transport-belt 170 in @289,190 --name steel-chest
   when made fast-transport-belt >= 340
   recipe @286,190 assembling-machine-2 offshore-pump
   when have iron-gear-wheel >= 8

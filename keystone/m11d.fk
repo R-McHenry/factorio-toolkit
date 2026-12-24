@@ -5,7 +5,9 @@ box (20, -270) (470, 30)
 fl = Floor @(286, -22)
 cal = FromStock<item=calcite, per_s=0.3> @(286, -26)
 st = Store<item=space-platform-foundation> @(345, -11)
-st2 = Store<item=steel-plate> @(349, -3)
+st2 = Store<item=steel-plate> @(349, -11)
+st3 = Store<item=iron-plate> @(353, -11)
+st4 = Store<item=copper-cable> @(357, -11)
 port fe1: in iron-ore @(271, -33, n) rate=6.5/s
 port fe2: in iron-ore @(272, -50, e) rate=6.5/s
 port cu: in copper-ore @(311, -74, e) rate=1/s
@@ -15,3 +17,5 @@ net b: cu -> fl.copper
 net c: cal.out -> fl.calcite
 net d: fl.out -> st.i
 net g: fl.steel -> st2.i
+net h: fl.plate -> st3.i
+net i: fl.cable -> st4.i

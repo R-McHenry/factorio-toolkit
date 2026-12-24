@@ -2,13 +2,20 @@
 from m10
 [ # the parts shop: forty chests that ask, then it makes what the rest is built of
   recipe @286,190 assembling-machine-2 requester-chest
-  when have steel-chest >= 41
-  carry steel-chest 41 in @289,189 --name steel-chest
-  when have electronic-circuit >= 123
-  carry electronic-circuit 123 in @289,190 --name steel-chest
-  when have advanced-circuit >= 41
-  carry advanced-circuit 41 in @289,191 --name steel-chest
-  when made requester-chest >= 104
+  when have steel-chest >= 24
+  carry steel-chest 24 in @289,189 --name steel-chest
+  when have electronic-circuit >= 72
+  carry electronic-circuit 72 in @289,190 --name steel-chest
+  when have advanced-circuit >= 24
+  carry advanced-circuit 24 in @289,191 --name steel-chest
+  at +4m
+  when have steel-chest >= 24
+  carry steel-chest 24 in @289,189 --name steel-chest
+  when have electronic-circuit >= 72
+  carry electronic-circuit 72 in @289,190 --name steel-chest
+  when have advanced-circuit >= 24
+  carry advanced-circuit 24 in @289,191 --name steel-chest
+  when made requester-chest >= 111
   s0: paste out/shop_frame.fkp @0,0 ghosts
   s1: paste out/shop.fkp @0,0 ghosts
   when built s0 and built s1

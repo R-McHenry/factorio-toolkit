@@ -79,6 +79,7 @@ game --file lua/lend.lua 283,194 electromagnetic-plant=18 offshore-pump=1 boiler
 ]
 [ when built c1 and built c2
   at +5m
+  paste out/mall_up.fkp @0,0 ghosts
   game --file lua/peace.lua 130,-300,460,-60 20,-160,190,-60
   game --file lua/know.lua fast-inserter logistics-2 productivity-module electric-energy-accumulators advanced-material-processing-2 railway robotics logistic-robotics low-density-structure production-science-pack utility-science-pack rocket-fuel concrete automation-3 circuit-network repair-pack speed-module speed-module-2 space-science-pack nuclear-power kovarex-enrichment-process rocketry
   game --file lua/lend.lua 283,190 foundry=18 calcite=2000 electromagnetic-plant=8 heavy-oil-barrel=12 centrifuge=4 uranium-fuel-cell=100
@@ -86,12 +87,19 @@ game --file lua/lend.lua 283,194 electromagnetic-plant=18 offshore-pump=1 boiler
   (
     [ # the parts shop: forty chests that ask, then it makes what the rest is built of
       recipe @286,190 assembling-machine-2 requester-chest
-      when have steel-chest >= 41
-      carry steel-chest 41 in @289,189 --name steel-chest
-      when have electronic-circuit >= 123
-      carry electronic-circuit 123 in @289,190 --name steel-chest
-      when have advanced-circuit >= 41
-      carry advanced-circuit 41 in @289,191 --name steel-chest
+      when have steel-chest >= 24
+      carry steel-chest 24 in @289,189 --name steel-chest
+      when have electronic-circuit >= 72
+      carry electronic-circuit 72 in @289,190 --name steel-chest
+      when have advanced-circuit >= 24
+      carry advanced-circuit 24 in @289,191 --name steel-chest
+      at +4m
+      when have steel-chest >= 24
+      carry steel-chest 24 in @289,189 --name steel-chest
+      when have electronic-circuit >= 72
+      carry electronic-circuit 72 in @289,190 --name steel-chest
+      when have advanced-circuit >= 24
+      carry advanced-circuit 24 in @289,191 --name steel-chest
       when have requester-chest >= 41
       ns0: paste out/shop_frame.fkp @0,0 ghosts
       ns1: paste out/shop.fkp @0,0 ghosts
