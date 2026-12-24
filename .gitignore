@@ -5,6 +5,7 @@ __pycache__/
 # the earlier implementation, kept beside the project as read-only material
 prototype/
 *.pyd
+*.so
 native/fkroute/target/
 
 # private game servers of the planner
