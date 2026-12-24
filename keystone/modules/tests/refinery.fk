@@ -1,0 +1,17 @@
+import Refinery3 from "../refinery.fk"
+param n = 1
+s = Refinery3 @(0, 0)
+port crude: in crude-oil @(3, -1, n) rate=60/s
+port water: in water @(6, -1, n) rate=100/s
+port coal: in coal @(-1, 52, w) rate=2/s
+port iron: in iron-plate @(-1, 57, w) rate=0.1/s
+port plastic: out plastic-bar @(-1, 62, w)
+port acid: out sulfuric-acid @(51, 46, e)
+port light: out light-oil @(51, 26, e)
+net a: crude -> s.crude
+net b: water -> s.water
+net c: coal -> s.coal
+net d: iron -> s.iron
+net e: s.plastic -> plastic
+net f: s.acid_out -> acid
+net g: s.light_out -> light

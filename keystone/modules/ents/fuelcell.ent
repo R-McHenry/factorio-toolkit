@@ -1,0 +1,29 @@
+# solid fuel plant between two rocket fuel makers: one pipe over all three, hands from the plant to each side, one belt under them
+pipe 0,0
+pipe 1,0
+pipe 2,0
+pipe 3,0
+pipe 4,0
+pipe 5,0
+pipe 6,0
+pipe 7,0
+pipe 8,0
+pipe 9,0
+pipe 10,0
+pipe 11,0
+$hand 3,2 E
+$hand 7,2 W
+$hand 1,4 N
+$hand 9,4 N
+$belt 0,5 E
+$belt 1,5 E
+$belt 2,5 E
+$belt 3,5 E
+$belt 4,5 E
+$belt 5,5 E
+$belt 6,5 E
+$belt 7,5 E
+$belt 8,5 E
+$belt 9,5 E
+$belt 10,5 E
+$belt 11,5 E

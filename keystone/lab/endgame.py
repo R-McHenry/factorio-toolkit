@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."), os.path.dirname(os.path.abspath(__file__))]
 from techs import T, closure
 EDGE = [n for n in T if n.endswith("solar-system-edge")]
-SHIP = {"railgun-shooting-speed-1": 2, "physical-projectile-damage-4": 4, "weapon-shooting-speed-4": 4, "stronger-explosives-4": 4, "uranium-ammo": 1}
+SHIP = {"physical-projectile-damage-6": 6, "weapon-shooting-speed-6": 6, "uranium-ammo": 1}      # the ship without launchers; before it: railgun speed 2, damage 4, speed 4, explosives 4
 WORKS = {n: 1 for n in ("nuclear-power", "construction-robotics", "logistic-system", "effect-transmission", "speed-module-2", "productivity-module-2", "automation-3", "bulk-inserter",
          "electric-energy-distribution-2", "logistics-3", "worker-robots-speed-4", "worker-robots-storage-2", "research-speed-6", "biolab", "productivity-module-3", "mining-productivity-2",
          "land-mine", "kovarex-enrichment-process", "elevated-rail")}

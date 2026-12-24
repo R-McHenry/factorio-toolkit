@@ -1,0 +1,57 @@
+# Refinery3: three refineries on advanced oil: what M4's rockets take, 60 crude a second in. Light oil has the first call; what is over 5,000 in its tank is cracked, so gas and light
+# never block each other (a rocket wants 1.12 light to 1 gas, the refineries give 1.16). After Spine's oil.fk.
+#   in,  north: crude column 3 (60 a second), water column 6 (90 a second)       in, west: coal row 52 (1.4 a second), iron plate row 57 (0.1 a second)
+#   out, west:  plastic row 62 (4 a second at most)          out, east: light oil row 26, lubricant row 32, acid row 46
+import Refinery, ChemPlant from "machines.fk"
+import Tank from "power.fk"
+# A pump that runs while the tank it is wired to holds more than `level`.
+module Spill<fluid, level> box (0, -1) (0, 0) {
+  p = Literal<file="ents/pump.ent"> @(0, 0)
+  set m: circuit_enabled = true
+  set m: circuit_condition = {first_signal: {type: fluid, name: $fluid}, comparator: ">", constant: $level}
+  port back: in $fluid @cells box (0, -1) (0, 0)
+  port front: out $fluid @cells box (0, -1) (0, 0)
+  port gate: wire m.circuit
+}
+module Refinery3 box (0, 0) (50, 64) {
+  r1 = Refinery<recipe=advanced-oil-processing> @(12, 12, rot 2)
+  r2 = Refinery<recipe=advanced-oil-processing> @(22, 12, rot 2)
+  r3 = Refinery<recipe=advanced-oil-processing> @(32, 12, rot 2)
+  heavy = Tank<fluid=heavy-oil> @(36, 25)
+  light = Tank<fluid=light-oil> @(22, 25)
+  gas = Tank<fluid=petroleum-gas> @(8, 25)
+  hs = Spill<fluid=heavy-oil, level=5000> @(36, 30, rot 2)
+  ls = Spill<fluid=light-oil, level=5000> @(22, 30, rot 2)
+  wire hw red: heavy.read -> hs.gate
+  wire lw red: light.read -> ls.gate
+  hc = ChemPlant<recipe=heavy-oil-cracking> @(36, 38)
+  lc1 = ChemPlant<recipe=light-oil-cracking> @(28, 38)
+  lc2 = ChemPlant<recipe=light-oil-cracking> @(22, 38)
+  pl1 = ChemPlant<recipe=plastic-bar> @(8, 52)
+  pl2 = ChemPlant<recipe=plastic-bar> @(14, 52)
+  su1 = ChemPlant<recipe=sulfur> @(23, 52)
+  ac1 = ChemPlant<recipe=sulfuric-acid> @(30, 52)
+  lu1 = ChemPlant<recipe=lubricant> @(43, 38)
+  acid = Tank<fluid=sulfuric-acid> @(44, 48)
+  port crude: in crude-oil @(3, 0, n) rate=60/s
+  port water: in water @(6, 0, n) rate=100/s
+  port coal: in coal @(0, 52, w) rate=2/s
+  port iron: in iron-plate @(0, 57, w) rate=0.1/s
+  port plastic: out plastic-bar @(0, 62, w)
+  port acid_out: out sulfuric-acid @(50, 46, e) rate=25/s
+  port lube_out: out lubricant @(50, 32, e) rate=10/s
+  port light_out: out light-oil @(50, 26, e) rate=40/s
+  net crude: crude -> r1.in2, r2.in2, r3.in2
+  net water: water -> r1.in1, r2.in1, r3.in1, hc.in1, lc1.in1, lc2.in1, su1.in1, ac1.in1
+  net heavy_: r1.out1, r2.out1, r3.out1 -> heavy.fill, hs.back, lu1.in1
+  net heavy2: hs.front -> hc.in2
+  net light_: r1.out2, r2.out2, r3.out2, hc.out1 -> light.fill, ls.back, light_out
+  net light2: ls.front -> lc1.in2, lc2.in2
+  net gas_: r1.out3, r2.out3, r3.out3, lc1.out1, lc2.out1 -> gas.fill, pl1.in1, pl2.in1, su1.in2
+  net coal_: coal -> pl1.feed, pl2.feed
+  net plastic_: pl1.take, pl2.take -> plastic
+  net sulfur: su1.take -> ac1.feed
+  net iron_: iron -> ac1.feed
+  net acid_: ac1.out1 -> acid.fill, acid_out
+  net lube_: lu1.out1 -> lube_out
+}

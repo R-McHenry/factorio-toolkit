@@ -1,0 +1,10 @@
+import Structures from "../parts.fk"
+param n = 4
+s = Structures<n=$n> @(0, 0)
+port steel, plastic: in steel-plate | plastic-bar @(-1, 1, w)
+port copper: in copper-plate @(-1, 8, w)
+port out: out low-density-structure @(3 * $n + 7, 8, e)
+net a: steel -> s.steel
+net b: plastic -> s.plastic
+net c: copper -> s.copper
+net d: s.out -> out

@@ -15,14 +15,25 @@ def put(line):
     taken[at] = line; L.append(line)
 def aim(*sizes): return " ignore-unprioritised=true priority-list='[" + ",".join(f'"{s}-{k}-asteroid"' for s in sizes for k in ("metallic", "carbonic", "oxide")) + "]'"
 def only(item): return f" use_filters=true filters='[{{\"index\":1,\"name\":\"{item}\",\"quality\":\"normal\",\"comparator\":\"=\"}}]'"
-MED = "--rails-medium" in sys.argv; GUNS = "--guns" in sys.argv; NAME = "ramb" if MED else ("ramh" if "--bow" in sys.argv else "ramg") if GUNS else "ram"   # --guns: no launchers, belt B carries uranium rounds to two more rows of guns
+MED = "--rails-medium" in sys.argv; GUNS = "--guns" in sys.argv; NAME = "ramb" if MED else (("rams" if "--spread" in sys.argv else "ramh") if "--bow" in sys.argv else "ramg") if GUNS else "ram"   # --guns: no launchers, belt B carries uranium rounds to two more rows of guns
 RAIL, GUN, ROCKET = aim(*(("huge", "big", "medium") if MED else ("huge", "big"))), aim("small", "medium"), aim("medium")
+def spread(lines):
+    """--spread: neighbours prefer different targets, so that one volley is not spent on one asteroid. The kinds turn by one from gun to gun, and every other gun takes its second size first."""
+    n, out = {}, []
+    for l in lines:
+        w = l.split(); kind = w[0]
+        if kind in ("railgun-turret", "gun-turret"):
+            i = n[kind] = n.get(kind, -1) + 1; sizes = ("huge", "big") if kind == "railgun-turret" else ("small", "medium"); kinds = ("metallic", "carbonic", "oxide")
+            if i // 2 % 2: sizes = sizes[::-1]
+            k = i // 2 % 3; l = l[:l.index(" ignore")] + " ignore-unprioritised=true priority-list='[" + ",".join(f'"{s}-{c}-asteroid"' for s in sizes for c in kinds[k:] + kinds[:k]) + "]'"
+        out.append(l)
+    return out
 B = "fast-transport-belt"
 mx = lambda x: -1 - x                    # the other side of the ship
 A, C = F + 6, F + 14                     # the two belts' rows
 SIDE_COL = 22                            # the column that takes belt A down to the flanks
 # --- the bow
-if NAME == "ramh":      # --bow: a gun between every two railguns, its top three rows behind theirs, clear of their fire at 36 degrees (lua/friendly.lua: a railgun kills what of ours stands in its line)
+if NAME in ("ramh", "rams"):      # --bow: a gun between every two railguns, its top three rows behind theirs, clear of their fire at 36 degrees (lua/friendly.lua: a railgun kills what of ours stands in its line)
     for k in range(6):
         for c in (3 + 5 * k, mx(3 + 5 * k)): put(f"railgun-turret {c},{F + 2} N{RAIL}"); put(f"bulk-inserter {c},{F + 5} S")
         for g, h in ((1 + 5 * k, 5 * k), (mx(5 * k), mx(5 * k))): put(f"gun-turret {g},{F + 4}{GUN}"); put(f"inserter {h},{F + 5} S")
@@ -80,6 +91,7 @@ for x in range(6, 21, 4):
             put(f"cargo-bay {c},{y}")
 # --- the stern
 for x in (-21, -7, 7, 21): put(f"thruster {x},{STERN - 1} N")
+if NAME == "rams": L = spread(L)
 with open(os.path.join(SHIP, "ents", "ram.ent") if os.path.isdir(os.path.join(SHIP, "ents")) else (os.makedirs(os.path.join(SHIP, "ents")) or os.path.join(SHIP, "ents", "ram.ent")), "w") as f: f.write("# written by ram.py\n" + "\n".join(L) + "\n")
 open(os.path.join(SHIP, "ram.fk"), "w").write(f'# Ram: see ram.py\nhull = Literal<file="ents/ram.ent"> @(0, 0)\n')
 FLOOR = """-- Ram's floor, all of it at once. ARGS surface=platform-N

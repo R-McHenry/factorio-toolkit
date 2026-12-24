@@ -29,13 +29,13 @@ else
   end end
   for j = 0, tonumber(ARGS.kv.h or 24), 6 do s.create_entity{name = 'medium-electric-pole', position = {x - 11.5, y + j + 0.5}, force = F} end
   -- the module's own poles joined to the bench's: poles on the straight line between the nearest two
-  local mine, theirs, best = s.find_entities_filtered{type = "electric-pole", area = {{x - 15, y - 6}, {x + 80, y + 40}}}, {}, nil
+  local mine, theirs, best = s.find_entities_filtered{type = "electric-pole", area = {{x - 15, y - 6}, {x + 80, y + 80}}}, {}, nil
   for _, p in pairs(mine) do for _, q in pairs(mine) do if p.electric_network_id ~= q.electric_network_id then
     local d = (p.position.x - q.position.x) ^ 2 + (p.position.y - q.position.y) ^ 2 if not best or d < best[1] then best = {d, p.position, q.position} end end end end
   if best then local d = math.sqrt(best[1]) local k = math.ceil(d / 6) for i = 1, k - 1 do
     local c = {best[2].x + (best[3].x - best[2].x) * i / k, best[2].y + (best[3].y - best[2].y) * i / k}
     local free = s.find_non_colliding_position("medium-electric-pole", c, 2, 0.5, true) if free then s.create_entity{name = "medium-electric-pole", position = free, force = F} end end end
-  local a, n = {}, 0 for _, p in pairs(s.find_entities_filtered{type = "electric-pole", area = {{x - 15, y - 6}, {x + 60, y + 40}}}) do a[p.electric_network_id] = (a[p.electric_network_id] or 0) + 1 end
+  local a, n = {}, 0 for _, p in pairs(s.find_entities_filtered{type = "electric-pole", area = {{x - 15, y - 6}, {x + 60, y + 80}}}) do a[p.electric_network_id] = (a[p.electric_network_id] or 0) + 1 end
   for _ in pairs(a) do n = n + 1 end
   rcon.print(n == 1 and "fed, one power network" or "NOT A TEST: " .. n .. " power networks " .. serpent.line(a))
 end

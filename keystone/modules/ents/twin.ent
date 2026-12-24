@@ -1,0 +1,22 @@
+# two makers over and under one product belt; two feed belts on each outer side, the outer one by long hands
+$belt -1,0 E
+$belt 0,0 E
+$belt 1,0 E
+$belt -1,1 E
+$belt 0,1 E
+$belt 1,1 E
+$long -1,2 N
+$hand 1,2 N
+$out 0,6 N
+$belt -1,7 $way
+$belt 0,7 $way
+$belt 1,7 $way
+$out 0,8 S
+$long -1,12 S
+$hand 1,12 S
+$belt -1,13 E
+$belt 0,13 E
+$belt 1,13 E
+$belt -1,14 E
+$belt 0,14 E
+$belt 1,14 E

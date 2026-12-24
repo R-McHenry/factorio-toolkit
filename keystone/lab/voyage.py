@@ -3,7 +3,7 @@ import fcntl, json, os, subprocess, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")); sys.path[:0] = [ROOT, os.path.dirname(os.path.abspath(__file__))]
 from techs import closure, T
 from fk.planner.game import running
-bench, run, ship, know = sys.argv[1:5]; kv = dict(a.split("=", 1) for a in sys.argv[5:]); G = os.path.join(ROOT, ".game", "rig-" + bench); settle = kv.pop("SETTLE", "3")
+bench, run, ship, know = sys.argv[1:5]; kv = dict(a.split("=", 1) for a in sys.argv[5:]); G = os.path.join(ROOT, ".game", "rig-" + bench); settle = kv.pop("SETTLE", "3"); step = kv.pop("STEP", "20s")
 def fk(*w):
     r = subprocess.run([sys.executable, "-m", "fk", *w], cwd=ROOT, capture_output=True, text=True); return (r.stdout + r.stderr).strip()
 lua = lambda f, *w: fk("game", "--file", f if "/" in f else os.path.join(ROOT, "keystone", "lua", f), *w, "--sim", "--folder", G)
@@ -18,9 +18,9 @@ stops = kv.pop("to", "solar-system-edge")
 say(lua("ship_bench.lua", "finish", *[f"{k}={v}" for k, v in kv.items()])); fk("sim", "run", settle + "m", "--folder", G)
 say("after settling:", lua("rig_state.lua", "x")[:900]); say(lua("ship_bench.lua", "finish", "to=" + stops, "wait=" + kv.get("wait", "120")))
 log = open(os.path.join(G, run + ".jsonl"), "w"); t0 = None; last = {}
-for i in range(400):
+for i in range(4000):
     o = json.loads(lua("rig_state.lua", "x").splitlines()[-1]); t0 = t0 or o["tick"]; o["min"] = (o["tick"] - t0) / 3600; log.write(json.dumps(o) + "\n"); log.flush()
     if o.get("lost"): say("LOST after", last.get("min"), "min at", last.get("way"), last.get("d")); break
     if o.get("at") == "solar-system-edge": say("EDGE in", o["min"], "min"); last = o; break
-    last = o; fk("sim", "run", "2m", "--folder", G)
+    last = o; fk("sim", "run", step, "--folder", G)
 say(json.dumps({k: last.get(k) for k in ("min", "d", "v", "used", "kills", "n", "pieces", "tiles", "low", "near")}))

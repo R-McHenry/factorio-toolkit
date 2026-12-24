@@ -1,0 +1,7 @@
+import RocketFuel from "../parts.fk"
+param n = 6
+s = RocketFuel<n=$n> @(0, 0)
+port light: in light-oil @(-1, 0, w)
+port out: out rocket-fuel @(12 * $n + 4, 5, e)
+net a: light -> s.light
+net b: s.out -> out
