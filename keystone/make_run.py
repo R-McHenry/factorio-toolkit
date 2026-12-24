@@ -4,7 +4,7 @@ import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 STAGES = ["opening", "shelf", "mall", "shelf2", "science", "steel", "blue", "m1", "l1", "r1", "arms", "m3", "m4", "m5a", "react", "m8", "guard", "m6", "ship", "m7", "fulgora", "gleba", "m10", "m11", "albatross", "aquilo", "ram"]
 def stage(name):
-    t = open(os.path.join(HERE, name + ".plan")).read(); start, out, ons = None, [], []
+    t = open(os.path.join(HERE, name + ".plan")).read().replace("../spine/lua/route.lua", "lua/route.lua"); start, out, ons = None, [], []
     labels = set(re.findall(r"(?m)^[ \t\[(]*([A-Za-z_]\w*): ", t))
     ren = lambda c: re.sub(r"\b(built|done) (\w+)", lambda m: f"{m[1]} {name}_{m[2]}" if m[2] in labels else m[0], c)
     for l in t.split("\n"):
