@@ -6,9 +6,9 @@ from m7
   carry stone-brick 500 in @59,37 --name steel-chest
   carry iron-ore 100 in @59,37 --name steel-chest
   at +5m
-  when have stone-brick >= 250 and have iron-ore >= 50
-  carry stone-brick 250 in @59,37 --name steel-chest
-  carry iron-ore 50 in @59,37 --name steel-chest
+  when have stone-brick >= 400 and have iron-ore >= 80
+  carry stone-brick 400 in @59,37 --name steel-chest
+  carry iron-ore 80 in @59,37 --name steel-chest
 ]
 [ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)
   recipe @286,190 assembling-machine-2 cargo-bay

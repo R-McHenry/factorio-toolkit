@@ -250,6 +250,7 @@ def least(text):
     if k < 0: return text
     e = text.index("}", k); four = text[k:e]
     for item, n in (("steel-plate", 1400), ("electric-engine-unit", 300)): four = re.sub(rf'\["{item}"\] = \d+', f'["{item}"] = {n}', four)
+    if text.startswith('local PLANET = "fulgora"'): four = four.replace('["concrete"] = 1000', '["concrete"] = 1300'); assert "1300" in four      # the plants' maker keeps 240 by it: the silo's stood at 766 and the ship over Nauvis for a second thousand
     text = text[:k] + four + text[e:]
     # "keep" makes a planet's pad ask for all its earlier trips' goods too, so that a hold gets rid of leftovers; "stay" is the same list alone, for when the ship calls there with another planet's goods aboard: Vulcanus took the pad, the ports and the robots meant for Fulgora out of her
     if text.startswith('local PLANET = "vulcanus"'):      # five rockets go up from there at each call (packs, foundries, calcite, drills) and all their parts come from home: with a hundred of each she hung over Vulcanus, "loaded" but for fifty calcite
