@@ -22,6 +22,7 @@ end
 -- With two thousand of the better round lying in stock, twenty-five turrets that still hold the old one change over at each call, those with the most kills first: at hour 16 three thousand lay at their limit and nine turrets in ten shot plain ones.
 if better and better >= 2000 then local L = {} for _, e in pairs(s.find_entities_filtered{area = area, type = "ammo-turret", force = game.forces.player}) do local st = e.get_inventory(defines.inventory.turret_ammo)[1]
     if st.valid_for_read and st.name ~= kv.better and prototypes.item[kv.better].ammo_category.name == st.prototype.ammo_category.name and not s.find_entities_filtered{name = "item-request-proxy", position = e.position}[1] then L[#L + 1] = e end end
+  local calm = {} for _, e in pairs(L) do if s.count_entities_filtered{force = "enemy", type = "unit", position = e.position, radius = 60, limit = 1} == 0 then calm[#calm + 1] = e end end L = calm      -- never in a fight: the first way of it emptied turrets that were shooting and cost 140 robots in half an hour
   table.sort(L, function(a, b) return a.kills > b.kills end)
   for i = 1, math.min(25, #L) do local e = L[i] local st = e.get_inventory(defines.inventory.turret_ammo)[1] local at = function(n, c) return {{id = {name = n}, items = {in_inventory = {{inventory = defines.inventory.turret_ammo, stack = 0, count = c}}}}} end
     s.create_entity{name = "item-request-proxy", position = e.position, force = e.force, target = e, modules = at(kv.better, count), removal_plan = at(st.name, st.count)} up = up + 1 t = t + 1 end end

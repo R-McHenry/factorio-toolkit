@@ -97,13 +97,13 @@ paste out/fuel_tap.fkp @0,0 ghosts
   carry advanced-circuit 9 in @289,191 --name steel-chest
   when made requester-chest >= 43
   recipe @286,190 assembling-machine-2 requester-chest
-  when have steel-chest >= 5
-  carry steel-chest 5 in @289,189 --name steel-chest
-  when have electronic-circuit >= 15
-  carry electronic-circuit 15 in @289,190 --name steel-chest
-  when have advanced-circuit >= 5
-  carry advanced-circuit 5 in @289,191 --name steel-chest
-  when made requester-chest >= 48
+  when have steel-chest >= 6
+  carry steel-chest 6 in @289,189 --name steel-chest
+  when have electronic-circuit >= 18
+  carry electronic-circuit 18 in @289,190 --name steel-chest
+  when have advanced-circuit >= 6
+  carry advanced-circuit 6 in @289,191 --name steel-chest
+  when made requester-chest >= 49
   recipe @286,190 assembling-machine-2 storage-chest
   when have steel-chest >= 6
   carry steel-chest 6 in @289,189 --name steel-chest

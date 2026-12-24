@@ -29,11 +29,18 @@ e o4 inserter 204,168 N connect_to_logistic_network=true logistic_condition='{"c
 e r4 requester-chest 202,169 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"firearm-magazine","quality":"normal"},{"comparator":"=","count":25,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":50,"index":3,"name":"copper-plate","quality":"normal"}],"index":1}]}'
 e p4 passive-provider-chest 204,169
 e q4 medium-electric-pole 203,168
+e m5 assembling-machine-2 206,166 recipe=repair-pack
+e a5 fast-inserter 205,168 S
+e o5 inserter 207,168 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"repair-pack","type":"item"}}'
+e r5 requester-chest 205,169 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":50,"index":2,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e p5 passive-provider-chest 207,169
+e q5 medium-electric-pole 206,168
 e old1 medium-electric-pole 183,165
 e old2 medium-electric-pole 209,171
 w 0 copper q0 q1
 w 0 copper q1 q2
 w 0 copper q2 q3
 w 0 copper q3 q4
+w 0 copper q4 q5
 w 0 copper old1 q0
-w 0 copper q4 old2
+w 0 copper q5 old2

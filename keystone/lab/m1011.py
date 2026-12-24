@@ -5,7 +5,7 @@ DROP = ("creep.lua", "guns12.fkp", "lua/arm.lua", "cargo_yard", "request @38", "
 a = [l for l in R("m10_bench.plan") if not any(w in l for w in DROP)]; a = a[:next(k for k, l in enumerate(a) if l.startswith("end "))]
 b = [l for l in R("m11.plan") if not any(w in l for w in DROP) and not l.startswith(("from ", "#", "end ", "on "))]
 b = [re.sub(r"^(\s*)at \+(1|3|12)m$", r"\1at +5s", l) for l in b]
-b = [l.replace("made requester-chest >= 116", "have requester-chest >= 41") for l in b]
+b = [l.replace("made requester-chest >= 117", "have requester-chest >= 41") for l in b]
 i = 0
 while i < len(b) - 1:      # a block whose last line waits for nothing any more, or with nothing left in it
     if b[i + 1].strip() == "]" and re.match(r"\s*(at \+|when )", b[i]): del b[i]; i = max(i - 1, 0)

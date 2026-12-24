@@ -15,7 +15,7 @@ from m10
   carry electronic-circuit 72 in @289,190 --name steel-chest
   when have advanced-circuit >= 24
   carry advanced-circuit 24 in @289,191 --name steel-chest
-  when made requester-chest >= 116
+  when made requester-chest >= 117
   s0: paste out/shop_frame.fkp @0,0 ghosts
   s1: paste out/shop.fkp @0,0 ghosts
   when built s0 and built s1
