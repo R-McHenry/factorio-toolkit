@@ -4036,7 +4036,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when done m11_s1 and have cargo-bay >= 8
       m11_pb: paste out/pad_bays.fkp @0,0 ghosts force
       when built m11_pb
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 foundry=18 electromagnetic-plant=8
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 foundry=18 electromagnetic-plant=8
     ]
     [ # the new ground and its guards, taken in M7 (make_front.py): what is missing
       m11_p: paste out/m11a_ports.fkp @0,0 ghosts
@@ -4180,6 +4180,13 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_yard.lua hub=swallow trip=0 as=yards
       sv_guns: save guns
     ]
+    [ # and two bays more for it all: seven kinds from home, eighteen hundred each, filled her 239 slots to the last four
+      when finished @56,-106 >= 5
+      when have cargo-bay >= 2
+      game --file lua/wider.lua surface=platform-2 box=-20,6,-17,13
+      at +5m
+      paste out/wider3.fkp @0,0 ghosts on platform-2
+    ]
     [ # sixteen labs on Gleba, whose packs do not keep (make_glabs.py), when purple works
       when finished @56,-106 >= 5
       game --file out/cargo_glabs.lua hub=swallow trip=labs as=glabs
@@ -4313,7 +4320,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       decon 20,-27,20,-26 on aquilo
       game --file out/cargo_aquilo.lua pad=-28,10 trip=keep
       game --file out/cargo_aquilo.lua hub=albatross trip=keep
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 carbon-fiber=200 calcite=3000
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000
       sv_aquilo: save aquilo
     ]
     [ when built aquilo_brine and research quantum-processor and research speed-module-2
@@ -4346,7 +4353,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # Aquilo's railguns and ice, home with the packs
       when research railgun
       game --file out/cargo_guns.lua hub=albatross trip=guns as=guns
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 carbon-fiber=400 calcite=3000 railgun-turret=30 ice=3500 carbon=300
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=400 calcite=3000 railgun-turret=30 ice=3500 carbon=300
     ]
     [ # the presses have filled her hold: 2,900 railgun rounds, 12,500 rockets and 7,500 magazines beside what lies on the belts, and not a study missing
       when built ram_hull and research stellar-discovery-solar-system-edge

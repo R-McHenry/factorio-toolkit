@@ -21,7 +21,8 @@ def cargo():
 def plan():
     """The plan's lines. The pad's own stock and the ship's load each lie in a list of their own; the packs of Gleba stay there."""
     L = "  game --file out/cargo_glabs.lua "
-    return ["[ # sixteen labs on Gleba, whose packs do not keep (make_glabs.py), when purple works", "  when finished @56,-106 >= 5", L + "hub=swallow trip=labs as=glabs", L + "pad=-84,-278 trip=labs as=glabs", "  ga: paste out/glabs_a.fkp @0,0 ghosts force on gleba", "  gb: paste out/glabs_b.fkp @0,0 ghosts force on gleba",
+    bays = ["[ # and two bays more for it all: seven kinds from home, eighteen hundred each, filled her 239 slots to the last four", "  when finished @56,-106 >= 5", "  when have cargo-bay >= 2", "  game --file lua/wider.lua surface=platform-2 box=-20,6,-17,13", "  at +5m", "  paste out/wider3.fkp @0,0 ghosts on platform-2", "]"]
+    return bays + ["[ # sixteen labs on Gleba, whose packs do not keep (make_glabs.py), when purple works", "  when finished @56,-106 >= 5", L + "hub=swallow trip=labs as=glabs", L + "pad=-84,-278 trip=labs as=glabs", "  ga: paste out/glabs_a.fkp @0,0 ghosts force on gleba", "  gb: paste out/glabs_b.fkp @0,0 ghosts force on gleba",
       L + "pad=-84,-278 trip=stock as=packs", L + "hub=swallow trip=load as=packs", L + "hub=swallow trip=fiber as=home3      # and none of Gleba's packs go home", 
       "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200), ("chemical-science-pack", 900), ("space-science-pack", 900)], "calcite>1900,", full=True),
       "  when built ga", L + "hub=swallow trip=0 as=glabs", "  when built gb", L + "pad=-84,-278 trip=0 as=glabs", "  save glabs", "]"]
@@ -31,4 +32,5 @@ if __name__ == "__main__":
         w = [("ep0", "ep1"), ("ep1", "fp0"), ("fp0", "old")] if n == "a" else [("wp0", "wp1"), ("wp1", "far")]
         extra = [] if n == "a" else ["far medium-electric-pole -108,-289"]
         open(os.path.join(OUT, f"glabs_{n}.fkp"), "w").write(f"fkp 3 glabs_{n}\n" + "".join(f"e {l}\n" for l in E + extra) + "".join(f"w 0 copper {p} {q}\n" for p, q in w)); print(n, len(E))
+    open(os.path.join(OUT, "wider3.fkp"), "w").write("fkp 3 wider3\ne a cargo-bay -18,8\ne b cargo-bay -18,12\n")
     open(os.path.join(OUT, "cargo_glabs.lua"), "w").write(cargo())

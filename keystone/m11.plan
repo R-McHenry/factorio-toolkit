@@ -54,7 +54,7 @@ from m10
   when done s1 and have cargo-bay >= 8
   pb: paste out/pad_bays.fkp @0,0 ghosts force
   when built pb
-  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 foundry=18 electromagnetic-plant=8
+  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 foundry=18 electromagnetic-plant=8
 ]
 [ # the new ground and its guards, taken in M7 (make_front.py): what is missing
   p: paste out/m11a_ports.fkp @0,0 ghosts
@@ -197,6 +197,13 @@ from m10
   when built as
   game --file out/cargo_yard.lua hub=swallow trip=0 as=yards
   save guns
+]
+[ # and two bays more for it all: seven kinds from home, eighteen hundred each, filled her 239 slots to the last four
+  when finished @56,-106 >= 5
+  when have cargo-bay >= 2
+  game --file lua/wider.lua surface=platform-2 box=-20,6,-17,13
+  at +5m
+  paste out/wider3.fkp @0,0 ghosts on platform-2
 ]
 [ # sixteen labs on Gleba, whose packs do not keep (make_glabs.py), when purple works
   when finished @56,-106 >= 5

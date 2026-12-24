@@ -267,7 +267,7 @@ def threeround(parts, lime="", full=False):
     """The freighter's round of all three planets: Vulcanus, Gleba, Fulgora and home, four legs of some 430 rounds each. Vulcanus to Fulgora leads back past Nauvis: with Gleba last it was five, and with 1,300 aboard she came to Fulgora with none and went to pieces on the way home. Seventeen hundred rounds, and plates for the press to make seven hundred more on the way. FULL: from M11 on what she carries is packs for the labs of Gleba (make_glabs.py), and none of Gleba's own."""
     m, a, e = (1500, "quiet>60", 1500) if full else (600, "agricultural-science-pack>450", 300)
     return "lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100," + ",".join(f"{i}>{n}" for i, n in parts) + f" vulcanus:metallurgic-science-pack>{m},{lime}quiet>60,ice>100 gleba:{a} fulgora:electromagnetic-science-pack>{e},quiet>60"
-PACKS = "metallurgic-science-pack=400 electromagnetic-science-pack=400"      # what home's labs keep by them; the rest goes to Gleba
+PACKS = "metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400"      # what home's labs keep by them; the rest goes to Gleba. And what is left in the freighter's hold: packs gone bad and motors took fourteen slots, and no rocket of plates went in any more
 PLATES = "game --file out/cargo_yard.lua hub=swallow trip=round as=round      # fifteen hundred plates over her own fifteen hundred: the round's rounds"
 
 def ahead(text, cargo, planet, pad, marks):
