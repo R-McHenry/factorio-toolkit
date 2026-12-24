@@ -1,0 +1,5868 @@
+{
+ "area": [
+  196,
+  176,
+  236,
+  216
+ ],
+ "entities": [
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/196,192,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 196,
+   "y": 192
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/196,199,transport-belt",
+   "name": "transport-belt",
+   "x": 196,
+   "y": 199
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/196,201,long-handed-inserter",
+   "name": "long-handed-inserter",
+   "x": 196,
+   "y": 201
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/196,208,transport-belt",
+   "name": "transport-belt",
+   "x": 196,
+   "y": 208
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/196,213,transport-belt",
+   "name": "transport-belt",
+   "x": 196,
+   "y": 213
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/197,192,pipe",
+   "name": "pipe",
+   "x": 197,
+   "y": 192
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/197,193,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 197,
+   "y": 193
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/197,194,pipe",
+   "name": "pipe",
+   "x": 197,
+   "y": 194
+  },
+  {
+   "attrs": [
+    [
+     "recipe",
+     "electric-engine-unit"
+    ]
+   ],
+   "d": 0,
+   "key": "?/197,196,assembling-machine-2",
+   "name": "assembling-machine-2",
+   "x": 197,
+   "y": 196
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/197,198,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 197,
+   "y": 198
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/197,199,transport-belt",
+   "name": "transport-belt",
+   "x": 197,
+   "y": 199
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/197,200,transport-belt",
+   "name": "transport-belt",
+   "x": 197,
+   "y": 200
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/197,201,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 197,
+   "y": 201
+  },
+  {
+   "attrs": [
+    [
+     "recipe",
+     "electric-engine-unit"
+    ]
+   ],
+   "d": 0,
+   "key": "?/197,203,assembling-machine-2",
+   "name": "assembling-machine-2",
+   "x": 197,
+   "y": 203
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/197,208,transport-belt",
+   "name": "transport-belt",
+   "x": 197,
+   "y": 208
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/197,213,transport-belt",
+   "name": "transport-belt",
+   "x": 197,
+   "y": 213
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/198,188,gun-turret",
+   "name": "gun-turret",
+   "x": 198,
+   "y": 188
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/198,190,gun-turret",
+   "name": "gun-turret",
+   "x": 198,
+   "y": 190
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/198,192,pipe",
+   "name": "pipe",
+   "x": 198,
+   "y": 192
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/198,193,pipe",
+   "name": "pipe",
+   "x": 198,
+   "y": 193
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/198,194,pipe",
+   "name": "pipe",
+   "x": 198,
+   "y": 194
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/198,198,fast-inserter",
+   "name": "fast-inserter",
+   "x": 198,
+   "y": 198
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/198,199,transport-belt",
+   "name": "transport-belt",
+   "x": 198,
+   "y": 199
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/198,200,transport-belt",
+   "name": "transport-belt",
+   "x": 198,
+   "y": 200
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/198,201,long-handed-inserter",
+   "name": "long-handed-inserter",
+   "x": 198,
+   "y": 201
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/198,205,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 198,
+   "y": 205
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/198,208,transport-belt",
+   "name": "transport-belt",
+   "x": 198,
+   "y": 208
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/198,210,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 198,
+   "y": 210
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/198,213,transport-belt",
+   "name": "transport-belt",
+   "x": 198,
+   "y": 213
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/199,199,transport-belt",
+   "name": "transport-belt",
+   "x": 199,
+   "y": 199
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/199,200,transport-belt",
+   "name": "transport-belt",
+   "x": 199,
+   "y": 200
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/199,202,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 199,
+   "y": 202
+  },
+  {
+   "attrs": [
+    [
+     "connect_to_logistic_network",
+     "true"
+    ],
+    [
+     "logistic_condition",
+     "{\"comparator\":\"<\",\"constant\":200,\"first_signal\":{\"name\":\"electric-engine-unit\"}}"
+    ]
+   ],
+   "d": 12,
+   "key": "?/199,204,inserter",
+   "name": "inserter",
+   "x": 199,
+   "y": 204
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/199,208,transport-belt",
+   "name": "transport-belt",
+   "x": 199,
+   "y": 208
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/199,213,transport-belt",
+   "name": "transport-belt",
+   "x": 199,
+   "y": 213
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/200,188,gun-turret",
+   "name": "gun-turret",
+   "x": 200,
+   "y": 188
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/200,190,gun-turret",
+   "name": "gun-turret",
+   "x": 200,
+   "y": 190
+  },
+  {
+   "attrs": [
+    [
+     "ug",
+     "in"
+    ]
+   ],
+   "d": 4,
+   "key": "?/200,199,underground-belt",
+   "name": "underground-belt",
+   "x": 200,
+   "y": 199
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/200,200,transport-belt",
+   "name": "transport-belt",
+   "x": 200,
+   "y": 200
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/200,202,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 200,
+   "y": 202
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/200,204,passive-provider-chest",
+   "name": "passive-provider-chest",
+   "x": 200,
+   "y": 204
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/200,208,transport-belt",
+   "name": "transport-belt",
+   "x": 200,
+   "y": 208
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/200,213,transport-belt",
+   "name": "transport-belt",
+   "x": 200,
+   "y": 213
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/201,200,transport-belt",
+   "name": "transport-belt",
+   "x": 201,
+   "y": 200
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/201,208,transport-belt",
+   "name": "transport-belt",
+   "x": 201,
+   "y": 208
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/201,213,transport-belt",
+   "name": "transport-belt",
+   "x": 201,
+   "y": 213
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/202,200,splitter",
+   "name": "splitter",
+   "x": 202,
+   "y": 200
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/202,205,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 202,
+   "y": 205
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/202,208,transport-belt",
+   "name": "transport-belt",
+   "x": 202,
+   "y": 208
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/202,213,transport-belt",
+   "name": "transport-belt",
+   "x": 202,
+   "y": 213
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/203,189,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 189
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/203,190,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 190
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/203,191,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 191
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/203,192,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 192
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/203,193,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 193
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/203,194,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 194
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/203,195,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 195
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/203,196,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 196
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/203,197,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 197
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/203,198,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 198
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/203,199,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 199
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/203,200,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 200
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/203,201,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 201
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/203,202,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 203,
+   "y": 202
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/203,203,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 203
+  },
+  {
+   "attrs": [
+    [
+     "ug",
+     "out"
+    ]
+   ],
+   "d": 0,
+   "key": "?/203,204,underground-belt",
+   "name": "underground-belt",
+   "x": 203,
+   "y": 204
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/203,205,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 203,
+   "y": 205
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/203,208,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 208
+  },
+  {
+   "attrs": [
+    [
+     "ug",
+     "in"
+    ]
+   ],
+   "d": 0,
+   "key": "?/203,209,underground-belt",
+   "name": "underground-belt",
+   "x": 203,
+   "y": 209
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/203,210,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 210
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/203,211,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 211
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/203,212,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 212
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/203,213,transport-belt",
+   "name": "transport-belt",
+   "x": 203,
+   "y": 213
+  },
+  {
+   "attrs": [
+    [
+     "ug",
+     "out"
+    ]
+   ],
+   "d": 0,
+   "key": "?/204,188,underground-belt",
+   "name": "underground-belt",
+   "x": 204,
+   "y": 188
+  },
+  {
+   "attrs": [
+    [
+     "ug",
+     "in"
+    ]
+   ],
+   "d": 4,
+   "key": "?/204,189,underground-belt",
+   "name": "underground-belt",
+   "x": 204,
+   "y": 189
+  },
+  {
+   "attrs": [
+    [
+     "ug",
+     "in"
+    ]
+   ],
+   "d": 0,
+   "key": "?/204,193,underground-belt",
+   "name": "underground-belt",
+   "x": 204,
+   "y": 193
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/204,194,transport-belt",
+   "name": "transport-belt",
+   "x": 204,
+   "y": 194
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/204,195,transport-belt",
+   "name": "transport-belt",
+   "x": 204,
+   "y": 195
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/204,196,transport-belt",
+   "name": "transport-belt",
+   "x": 204,
+   "y": 196
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/204,197,transport-belt",
+   "name": "transport-belt",
+   "x": 204,
+   "y": 197
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/204,198,transport-belt",
+   "name": "transport-belt",
+   "x": 204,
+   "y": 198
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/204,199,transport-belt",
+   "name": "transport-belt",
+   "x": 204,
+   "y": 199
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/204,200,transport-belt",
+   "name": "transport-belt",
+   "x": 204,
+   "y": 200
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/204,201,transport-belt",
+   "name": "transport-belt",
+   "x": 204,
+   "y": 201
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/204,202,transport-belt",
+   "name": "transport-belt",
+   "x": 204,
+   "y": 202
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/204,203,transport-belt",
+   "name": "transport-belt",
+   "x": 204,
+   "y": 203
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/204,208,transport-belt",
+   "name": "transport-belt",
+   "x": 204,
+   "y": 208
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/205,188,fast-inserter",
+   "name": "fast-inserter",
+   "x": 205,
+   "y": 188
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/205,189,long-handed-inserter",
+   "name": "long-handed-inserter",
+   "x": 205,
+   "y": 189
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/205,195,fast-inserter",
+   "name": "fast-inserter",
+   "x": 205,
+   "y": 195
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/205,196,long-handed-inserter",
+   "name": "long-handed-inserter",
+   "x": 205,
+   "y": 196
+  },
+  {
+   "attrs": [
+    [
+     "ug",
+     "out"
+    ]
+   ],
+   "d": 4,
+   "key": "?/205,199,underground-belt",
+   "name": "underground-belt",
+   "x": 205,
+   "y": 199
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/205,201,long-handed-inserter",
+   "name": "long-handed-inserter",
+   "x": 205,
+   "y": 201
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/205,203,long-handed-inserter",
+   "name": "long-handed-inserter",
+   "x": 205,
+   "y": 203
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/205,208,transport-belt",
+   "name": "transport-belt",
+   "x": 205,
+   "y": 208
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/206,190,long-handed-inserter",
+   "name": "long-handed-inserter",
+   "x": 206,
+   "y": 190
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/206,192,transport-belt",
+   "name": "transport-belt",
+   "x": 206,
+   "y": 192
+  },
+  {
+   "attrs": [
+    [
+     "ug",
+     "out"
+    ]
+   ],
+   "d": 0,
+   "key": "?/206,193,underground-belt",
+   "name": "underground-belt",
+   "x": 206,
+   "y": 193
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/206,197,long-handed-inserter",
+   "name": "long-handed-inserter",
+   "x": 206,
+   "y": 197
+  },
+  {
+   "attrs": [
+    [
+     "ug",
+     "in"
+    ]
+   ],
+   "d": 0,
+   "key": "?/206,198,underground-belt",
+   "name": "underground-belt",
+   "x": 206,
+   "y": 198
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/206,199,transport-belt",
+   "name": "transport-belt",
+   "x": 206,
+   "y": 199
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/206,200,fast-inserter",
+   "name": "fast-inserter",
+   "x": 206,
+   "y": 200
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/206,204,long-handed-inserter",
+   "name": "long-handed-inserter",
+   "x": 206,
+   "y": 204
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/206,206,transport-belt",
+   "name": "transport-belt",
+   "x": 206,
+   "y": 206
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/206,207,transport-belt",
+   "name": "transport-belt",
+   "x": 206,
+   "y": 207
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/206,208,transport-belt",
+   "name": "transport-belt",
+   "x": 206,
+   "y": 208
+  },
+  {
+   "attrs": [
+    [
+     "recipe",
+     "flying-robot-frame"
+    ]
+   ],
+   "d": 0,
+   "key": "?/207,188,assembling-machine-2",
+   "name": "assembling-machine-2",
+   "x": 207,
+   "y": 188
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/207,190,long-handed-inserter",
+   "name": "long-handed-inserter",
+   "x": 207,
+   "y": 190
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/207,191,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 207,
+   "y": 191
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/207,192,transport-belt",
+   "name": "transport-belt",
+   "x": 207,
+   "y": 192
+  },
+  {
+   "attrs": [
+    [
+     "ug",
+     "out"
+    ]
+   ],
+   "d": 0,
+   "key": "?/207,193,underground-belt",
+   "name": "underground-belt",
+   "x": 207,
+   "y": 193
+  },
+  {
+   "attrs": [
+    [
+     "recipe",
+     "flying-robot-frame"
+    ]
+   ],
+   "d": 0,
+   "key": "?/207,195,assembling-machine-2",
+   "name": "assembling-machine-2",
+   "x": 207,
+   "y": 195
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/207,197,long-handed-inserter",
+   "name": "long-handed-inserter",
+   "x": 207,
+   "y": 197
+  },
+  {
+   "attrs": [
+    [
+     "ug",
+     "in"
+    ]
+   ],
+   "d": 0,
+   "key": "?/207,198,underground-belt",
+   "name": "underground-belt",
+   "x": 207,
+   "y": 198
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/207,199,transport-belt",
+   "name": "transport-belt",
+   "x": 207,
+   "y": 199
+  },
+  {
+   "attrs": [
+    [
+     "ug",
+     "out"
+    ]
+   ],
+   "d": 0,
+   "key": "?/207,200,underground-belt",
+   "name": "underground-belt",
+   "x": 207,
+   "y": 200
+  },
+  {
+   "attrs": [
+    [
+     "recipe",
+     "flying-robot-frame"
+    ]
+   ],
+   "d": 0,
+   "key": "?/207,202,assembling-machine-2",
+   "name": "assembling-machine-2",
+   "x": 207,
+   "y": 202
+  },
+  {
+   "attrs": [
+    [
+     "ug",
+     "in"
+    ]
+   ],
+   "d": 0,
+   "key": "?/207,205,underground-belt",
+   "name": "underground-belt",
+   "x": 207,
+   "y": 205
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/207,206,transport-belt",
+   "name": "transport-belt",
+   "x": 207,
+   "y": 206
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/208,190,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 208,
+   "y": 190
+  },
+  {
+   "attrs": [
+    [
+     "connect_to_logistic_network",
+     "true"
+    ],
+    [
+     "logistic_condition",
+     "{\"comparator\":\"<\",\"constant\":620,\"first_signal\":{\"name\":\"battery\"}}"
+    ]
+   ],
+   "d": 12,
+   "key": "?/208,192,inserter",
+   "name": "inserter",
+   "x": 208,
+   "y": 192
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/208,198,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 208,
+   "y": 198
+  },
+  {
+   "attrs": [
+    [
+     "ug",
+     "out"
+    ]
+   ],
+   "d": 4,
+   "key": "?/209,189,underground-belt",
+   "name": "underground-belt",
+   "x": 209,
+   "y": 189
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/209,192,passive-provider-chest",
+   "name": "passive-provider-chest",
+   "x": 209,
+   "y": 192
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/210,188,long-handed-inserter",
+   "name": "long-handed-inserter",
+   "x": 210,
+   "y": 188
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/210,189,transport-belt",
+   "name": "transport-belt",
+   "x": 210,
+   "y": 189
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/210,194,long-handed-inserter",
+   "name": "long-handed-inserter",
+   "x": 210,
+   "y": 194
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/210,201,long-handed-inserter",
+   "name": "long-handed-inserter",
+   "x": 210,
+   "y": 201
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/210,202,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 210,
+   "y": 202
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/211,178,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 211,
+   "y": 178
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/211,189,transport-belt",
+   "name": "transport-belt",
+   "x": 211,
+   "y": 189
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/211,202,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 211,
+   "y": 202
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/212,187,transport-belt",
+   "name": "transport-belt",
+   "x": 212,
+   "y": 187
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/212,188,transport-belt",
+   "name": "transport-belt",
+   "x": 212,
+   "y": 188
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/212,189,transport-belt",
+   "name": "transport-belt",
+   "x": 212,
+   "y": 189
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/212,194,transport-belt",
+   "name": "transport-belt",
+   "x": 212,
+   "y": 194
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/212,195,transport-belt",
+   "name": "transport-belt",
+   "x": 212,
+   "y": 195
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/212,196,transport-belt",
+   "name": "transport-belt",
+   "x": 212,
+   "y": 196
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/212,197,transport-belt",
+   "name": "transport-belt",
+   "x": 212,
+   "y": 197
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/212,198,transport-belt",
+   "name": "transport-belt",
+   "x": 212,
+   "y": 198
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/212,199,transport-belt",
+   "name": "transport-belt",
+   "x": 212,
+   "y": 199
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/212,200,transport-belt",
+   "name": "transport-belt",
+   "x": 212,
+   "y": 200
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/212,201,transport-belt",
+   "name": "transport-belt",
+   "x": 212,
+   "y": 201
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/213,187,transport-belt",
+   "name": "transport-belt",
+   "x": 213,
+   "y": 187
+  },
+  {
+   "attrs": [
+    [
+     "ug",
+     "out"
+    ]
+   ],
+   "d": 0,
+   "key": "?/213,188,underground-belt",
+   "name": "underground-belt",
+   "x": 213,
+   "y": 188
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/213,189,transport-belt",
+   "name": "transport-belt",
+   "x": 213,
+   "y": 189
+  },
+  {
+   "attrs": [
+    [
+     "ug",
+     "in"
+    ]
+   ],
+   "d": 0,
+   "key": "?/213,193,underground-belt",
+   "name": "underground-belt",
+   "x": 213,
+   "y": 193
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/213,194,transport-belt",
+   "name": "transport-belt",
+   "x": 213,
+   "y": 194
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/213,205,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 213,
+   "y": 205
+  },
+  {
+   "attrs": [
+    [
+     "request_filters",
+     "{\"sections\":[{\"index\":1}]}"
+    ]
+   ],
+   "d": 0,
+   "key": "?/214,176,roboport",
+   "name": "roboport",
+   "x": 214,
+   "y": 176
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/214,188,long-handed-inserter",
+   "name": "long-handed-inserter",
+   "x": 214,
+   "y": 188
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/214,189,fast-inserter",
+   "name": "fast-inserter",
+   "x": 214,
+   "y": 189
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/214,205,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 214,
+   "y": 205
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/215,186,medium-electric-pole",
+   "name": "medium-electric-pole",
+   "x": 215,
+   "y": 186
+  },
+  {
+   "attrs": [
+    [
+     "recipe",
+     "logistic-robot"
+    ]
+   ],
+   "d": 0,
+   "key": "?/216,188,assembling-machine-2",
+   "name": "assembling-machine-2",
+   "x": 216,
+   "y": 188
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/217,185,steel-chest",
+   "name": "steel-chest",
+   "x": 217,
+   "y": 185
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/217,186,inserter",
+   "name": "inserter",
+   "x": 217,
+   "y": 186
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/218,177,gun-turret",
+   "name": "gun-turret",
+   "x": 218,
+   "y": 177
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/218,179,gun-turret",
+   "name": "gun-turret",
+   "x": 218,
+   "y": 179
+  },
+  {
+   "attrs": [
+    [
+     "connect_to_logistic_network",
+     "true"
+    ],
+    [
+     "logistic_condition",
+     "{\"comparator\":\"<\",\"constant\":40,\"first_signal\":{\"name\":\"logistic-robot\"}}"
+    ]
+   ],
+   "d": 12,
+   "key": "?/218,188,inserter",
+   "name": "inserter",
+   "x": 218,
+   "y": 188
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/219,188,passive-provider-chest",
+   "name": "passive-provider-chest",
+   "x": 219,
+   "y": 188
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/220,177,gun-turret",
+   "name": "gun-turret",
+   "x": 220,
+   "y": 177
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/220,179,gun-turret",
+   "name": "gun-turret",
+   "x": 220,
+   "y": 179
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/221,202,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 221,
+   "y": 202
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/222,202,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 222,
+   "y": 202
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/223,183,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 223,
+   "y": 183
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/223,184,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 223,
+   "y": 184
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/223,194,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 223,
+   "y": 194
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/223,195,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 223,
+   "y": 195
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/223,205,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 223,
+   "y": 205
+  },
+  {
+   "attrs": [],
+   "d": 0,
+   "key": "?/223,206,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 223,
+   "y": 206
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/223,216,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 223,
+   "y": 216
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/224,205,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 224,
+   "y": 205
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/225,205,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 225,
+   "y": 205
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/232,202,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 232,
+   "y": 202
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/233,202,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 233,
+   "y": 202
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/235,205,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 235,
+   "y": 205
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/236,205,pipe-to-ground",
+   "name": "pipe-to-ground",
+   "x": 236,
+   "y": 205
+  }
+ ],
+ "nets": [],
+ "seen": {
+  "?/196,192,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "lubricant",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/196,199,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/196,201,long-handed-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-2",
+    197.5,
+    203.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    196.5,
+    199.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/196,208,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/196,213,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/197,192,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "lubricant",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/197,193,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "lubricant",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/197,194,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "lubricant",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/197,196,assembling-machine-2": {
+   "awaits": [],
+   "doing": "full_output",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "crafter_output",
+     "electric-engine-unit",
+     4
+    ],
+    [
+     "fluid",
+     "lubricant",
+     60
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/197,198,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/197,199,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/197,200,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/197,201,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "lubricant",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/197,203,assembling-machine-2": {
+   "awaits": [],
+   "doing": "full_output",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "crafter_output",
+     "electric-engine-unit",
+     4
+    ],
+    [
+     "fluid",
+     "lubricant",
+     60
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/197,208,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/197,213,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/198,188,gun-turret": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "turret_ammo",
+     "firearm-magazine",
+     8
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/198,190,gun-turret": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "turret_ammo",
+     "firearm-magazine",
+     8
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/198,192,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "lubricant",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/198,193,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "lubricant",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/198,194,pipe": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "lubricant",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/198,198,fast-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "transport-belt",
+    198.5,
+    199.5
+   ],
+   "grid": null,
+   "holds": [
+    [
+     "hand",
+     "electric-engine-unit",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "assembling-machine-2",
+    197.5,
+    196.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/198,199,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane1",
+     "electric-engine-unit",
+     3
+    ],
+    [
+     "lane2",
+     "electric-engine-unit",
+     3
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/198,200,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/198,201,long-handed-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "transport-belt",
+    198.5,
+    199.5
+   ],
+   "grid": null,
+   "holds": [
+    [
+     "hand",
+     "electric-engine-unit",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "assembling-machine-2",
+    197.5,
+    203.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/198,205,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/198,208,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/198,210,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/198,213,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/199,199,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane1",
+     "electric-engine-unit",
+     4
+    ],
+    [
+     "lane2",
+     "electric-engine-unit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/199,200,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/199,202,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "sulfuric-acid",
+     97.4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/199,204,inserter": {
+   "awaits": [],
+   "doing": "disabled_by_control_behavior",
+   "drop": [
+    "passive-provider-chest",
+    200.5,
+    204.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "assembling-machine-2",
+    197.5,
+    203.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/199,208,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/199,213,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/200,188,gun-turret": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "turret_ammo",
+     "firearm-magazine",
+     8
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/200,190,gun-turret": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "turret_ammo",
+     "firearm-magazine",
+     8
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/200,199,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane1",
+     "electric-engine-unit",
+     2
+    ],
+    [
+     "lane2",
+     "electric-engine-unit",
+     2
+    ],
+    [
+     "lane3",
+     "electric-engine-unit",
+     20
+    ],
+    [
+     "lane4",
+     "electric-engine-unit",
+     20
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/200,200,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/200,202,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "sulfuric-acid",
+     97.4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/200,204,passive-provider-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "electric-engine-unit",
+     71
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/200,208,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/200,213,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/201,200,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/201,208,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/201,213,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/202,200,splitter": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane4",
+     "electronic-circuit",
+     3
+    ],
+    [
+     "lane6",
+     "electronic-circuit",
+     2
+    ],
+    [
+     "lane8",
+     "electronic-circuit",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/202,205,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "lubricant",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/202,208,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/202,213,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,189,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,190,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,191,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,192,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,193,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,194,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,195,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,196,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,197,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,198,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,199,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,200,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,201,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,202,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,203,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,204,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,205,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "lubricant",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,208,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,209,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     2
+    ],
+    [
+     "lane4",
+     "steel-plate",
+     20
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,210,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,211,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,212,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/203,213,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/204,188,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/204,189,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     2
+    ],
+    [
+     "lane4",
+     "electronic-circuit",
+     20
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/204,193,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     2
+    ],
+    [
+     "lane4",
+     "steel-plate",
+     20
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/204,194,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/204,195,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/204,196,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/204,197,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/204,198,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/204,199,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/204,200,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/204,201,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/204,202,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/204,203,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "steel-plate",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/204,208,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/205,188,fast-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-2",
+    207.5,
+    188.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "underground-belt",
+    204.5,
+    188.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/205,189,long-handed-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-2",
+    207.5,
+    188.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    203.5,
+    189.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/205,195,fast-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-2",
+    207.5,
+    195.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    204.5,
+    195.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/205,196,long-handed-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-2",
+    207.5,
+    195.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    203.5,
+    196.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/205,199,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane1",
+     "electric-engine-unit",
+     2
+    ],
+    [
+     "lane2",
+     "electric-engine-unit",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/205,201,long-handed-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-2",
+    207.5,
+    202.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    203.5,
+    201.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/205,203,long-handed-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-2",
+    207.5,
+    202.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    203.5,
+    203.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/205,208,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/206,190,long-handed-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-2",
+    207.5,
+    188.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    206.5,
+    192.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/206,192,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane1",
+     "electric-engine-unit",
+     4
+    ],
+    [
+     "lane2",
+     "electric-engine-unit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/206,193,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane1",
+     "electric-engine-unit",
+     2
+    ],
+    [
+     "lane2",
+     "electric-engine-unit",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/206,197,long-handed-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-2",
+    207.5,
+    195.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    206.5,
+    199.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/206,198,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane1",
+     "electric-engine-unit",
+     2
+    ],
+    [
+     "lane2",
+     "electric-engine-unit",
+     2
+    ],
+    [
+     "lane3",
+     "electric-engine-unit",
+     20
+    ],
+    [
+     "lane4",
+     "electric-engine-unit",
+     20
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/206,199,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane1",
+     "electric-engine-unit",
+     2
+    ],
+    [
+     "lane2",
+     "electric-engine-unit",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/206,200,fast-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-2",
+    207.5,
+    202.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    206.5,
+    199.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/206,204,long-handed-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-2",
+    207.5,
+    202.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    206.5,
+    206.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/206,206,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/206,207,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/206,208,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/207,188,assembling-machine-2": {
+   "awaits": [],
+   "doing": "full_output",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "crafter_input",
+     "steel-plate",
+     2
+    ],
+    [
+     "crafter_input",
+     "electronic-circuit",
+     6
+    ],
+    [
+     "crafter_input",
+     "electric-engine-unit",
+     2
+    ],
+    [
+     "crafter_output",
+     "flying-robot-frame",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/207,190,long-handed-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-2",
+    207.5,
+    188.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    207.5,
+    192.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/207,191,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/207,192,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/207,193,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/207,195,assembling-machine-2": {
+   "awaits": [],
+   "doing": "full_output",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "crafter_output",
+     "flying-robot-frame",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/207,197,long-handed-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "assembling-machine-2",
+    207.5,
+    195.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    207.5,
+    199.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/207,198,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     2
+    ],
+    [
+     "lane4",
+     "battery",
+     20
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/207,199,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/207,200,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/207,202,assembling-machine-2": {
+   "awaits": [],
+   "doing": "full_output",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "crafter_output",
+     "flying-robot-frame",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/207,205,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     2
+    ],
+    [
+     "lane4",
+     "battery",
+     20
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/207,206,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "battery",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/208,190,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/208,192,inserter": {
+   "awaits": [],
+   "doing": "disabled_by_control_behavior",
+   "drop": [
+    "passive-provider-chest",
+    209.5,
+    192.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    207.5,
+    192.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/208,198,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/209,189,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/209,192,passive-provider-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "battery",
+     620
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/210,188,long-handed-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "transport-belt",
+    212.5,
+    188.5
+   ],
+   "grid": null,
+   "holds": [
+    [
+     "hand",
+     "flying-robot-frame",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "assembling-machine-2",
+    207.5,
+    188.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/210,189,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/210,194,long-handed-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "transport-belt",
+    212.5,
+    194.5
+   ],
+   "grid": null,
+   "holds": [
+    [
+     "hand",
+     "flying-robot-frame",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "assembling-machine-2",
+    207.5,
+    195.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/210,201,long-handed-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_space_in_destination",
+   "drop": [
+    "transport-belt",
+    212.5,
+    201.5
+   ],
+   "grid": null,
+   "holds": [
+    [
+     "hand",
+     "flying-robot-frame",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "assembling-machine-2",
+    207.5,
+    202.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/210,202,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "sulfuric-acid",
+     97.4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/211,178,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/211,189,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/211,202,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "sulfuric-acid",
+     97.4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/212,187,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "flying-robot-frame",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/212,188,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane1",
+     "flying-robot-frame",
+     4
+    ],
+    [
+     "lane2",
+     "flying-robot-frame",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/212,189,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/212,194,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "flying-robot-frame",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/212,195,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "flying-robot-frame",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/212,196,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "flying-robot-frame",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/212,197,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "flying-robot-frame",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/212,198,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "flying-robot-frame",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/212,199,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "flying-robot-frame",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/212,200,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "flying-robot-frame",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/212,201,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "flying-robot-frame",
+     3
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/213,187,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "flying-robot-frame",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/213,188,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "flying-robot-frame",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/213,189,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "electronic-circuit",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/213,193,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "flying-robot-frame",
+     2
+    ],
+    [
+     "lane4",
+     "flying-robot-frame",
+     20
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/213,194,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "flying-robot-frame",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/213,205,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "lubricant",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/214,176,roboport": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/214,188,long-handed-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "assembling-machine-2",
+    216.5,
+    188.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    212.5,
+    188.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/214,189,fast-inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "assembling-machine-2",
+    216.5,
+    188.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "transport-belt",
+    213.5,
+    189.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/214,205,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "lubricant",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/215,186,medium-electric-pole": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": 1,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/216,188,assembling-machine-2": {
+   "awaits": [],
+   "doing": "item_ingredient_shortage",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "crafter_input",
+     "flying-robot-frame",
+     3
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": 0,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/217,185,steel-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/217,186,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "assembling-machine-2",
+    216.5,
+    188.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "steel-chest",
+    217.5,
+    185.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/218,177,gun-turret": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "turret_ammo",
+     "firearm-magazine",
+     12
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/218,179,gun-turret": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "turret_ammo",
+     "firearm-magazine",
+     12
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/218,188,inserter": {
+   "awaits": [],
+   "doing": "waiting_for_source_items",
+   "drop": [
+    "passive-provider-chest",
+    219.5,
+    188.5
+   ],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [
+    "assembling-machine-2",
+    216.5,
+    188.5
+   ],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/219,188,passive-provider-chest": {
+   "awaits": [],
+   "doing": "normal",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "chest",
+     "logistic-robot",
+     10
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/220,177,gun-turret": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "turret_ammo",
+     "firearm-magazine",
+     8
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/220,179,gun-turret": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "turret_ammo",
+     "firearm-magazine",
+     12
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/221,202,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "sulfuric-acid",
+     97.4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/222,202,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "sulfuric-acid",
+     97.4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/223,183,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "crude-oil",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/223,184,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "crude-oil",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/223,194,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "crude-oil",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/223,195,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "crude-oil",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/223,205,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "crude-oil",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/223,206,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "crude-oil",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/223,216,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "crude-oil",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/224,205,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "lubricant",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/225,205,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "lubricant",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/232,202,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "sulfuric-acid",
+     97.4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/233,202,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "sulfuric-acid",
+     97.4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/235,205,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "lubricant",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/236,205,pipe-to-ground": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "fluid",
+     "lubricant",
+     100
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  }
+ },
+ "skipped": [],
+ "surface": "nauvis",
+ "tick": 3984344,
+ "wires": [
+  [
+   "1",
+   "copper",
+   "?/197,198,medium-electric-pole",
+   "?/198,205,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/198,205,medium-electric-pole",
+   "?/198,210,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/198,205,medium-electric-pole",
+   "?/203,202,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/203,202,medium-electric-pole",
+   "?/208,198,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/207,191,medium-electric-pole",
+   "?/208,190,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/207,191,medium-electric-pole",
+   "?/208,198,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/208,190,medium-electric-pole",
+   "?/215,186,medium-electric-pole"
+  ],
+  [
+   "1",
+   "copper",
+   "?/211,178,medium-electric-pole",
+   "?/215,186,medium-electric-pole"
+  ]
+ ]
+}

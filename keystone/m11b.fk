@@ -1,0 +1,40 @@
+# M11b: purple science on the field north of the smelters: iron and copper cast from the two standing ore belts, RedGreens on M11a's plastic, Purple west of it, stone from eight drills on the home quarry. Calcite by robot.
+import Foundry from "modules/cast.fk"
+import RedGreens from "modules/redgreens.fk"
+import Purple from "modules/purple.fk"
+import Drill from "machines.fk"
+import Store, FromStock from "modules/store.fk"
+box (20, -270) (470, 30)
+im = Foundry<recipe=iron-ore-melting> @(181, -78)
+ic = Foundry<recipe=casting-iron> @(181, -88)
+cm = Foundry<recipe=copper-ore-melting> @(171, -78)
+cc = Foundry<recipe=casting-copper> @(171, -88)
+cal = FromStock<item=calcite, per_s=0.3> @(172, -70)
+rg = RedGreens @(160, -78, rot 2)
+pu = Purple @(104, -64, rot 2)
+q1 = Drill<item=stone> @(67, -21, rot 2)
+q2 = Drill<item=stone> @(70, -21, rot 2)
+q3 = Drill<item=stone> @(73, -21, rot 2)
+q4 = Drill<item=stone> @(62, -17)
+q5 = Drill<item=stone> @(65, -17)
+q6 = Drill<item=stone> @(68, -17)
+q7 = Drill<item=stone> @(71, -17)
+q8 = Drill<item=stone> @(74, -17)
+st = Store<item=production-science-pack> @(34, -108)
+ports = Literal<file="ents/m11b_ports.ent"> @(0, 0)
+port feo: in iron-ore @(195, -71, s) rate=7.3/s
+port cuo: in copper-ore @(197, -71, n) rate=1.6/s
+port pl: in plastic-bar @(186, -210, e) rate=8/s
+port ld: out plastic-bar @(202, -108, e) rate=3/s
+net a: feo -> im.feed, pu.ore
+net b: cuo -> cm.feed
+net c: cal.out -> im.feed, cm.feed, pu.calcite
+net d: im.out1, im.out2 -> ic.in1, ic.in2
+net e: cm.out1, cm.out2 -> cc.in1, cc.in2
+net f: ic.take -> rg.iron
+net g: cc.take -> rg.copper
+net h: pl -> rg.plastic, ld
+net i: rg.red -> pu.red
+net j: rg.green -> pu.green
+net k: q1.out, q2.out, q3.out, q4.out, q5.out, q6.out, q7.out, q8.out -> pu.stone
+net l: pu.out -> st.i

@@ -84,3 +84,57 @@ module Liquefier5 box (0, 0) (57, 62) {
   net gas: r1.out3, r2.out3, r3.out3, r4.out3, r5.out3 -> pl.in1
   net plastic: pl.take -> plastic
 }
+# Plastic from coal, 7 to 8 a second: a Liquefier that gives its gas away, and its light oil cracked to gas too. 17 coal a second in all.
+module LiquefierGas box (0, 0) (76, 50) {
+  r1 = CoalRefinery @(16, 8, rot 2)
+  r2 = CoalRefinery @(26, 8, rot 2)
+  r3 = CoalRefinery @(36, 8, rot 2)
+  r4 = CoalRefinery @(46, 8, rot 2)
+  r5 = CoalRefinery @(56, 8, rot 2)
+  r6 = CoalRefinery @(66, 8, rot 2)
+  b1 = Boiler<fuel=coal> @(6, 5)
+  b2 = Boiler<fuel=coal> @(6, 10)
+  heavy = Through<fluid=heavy-oil> @(36, 26)
+  light = Tank<fluid=light-oil> @(56, 34)
+  wire hw red: heavy.read -> hc1.gate, hc2.gate, hc3.gate, hc4.gate, hc5.gate
+  hc1 = Cracker<recipe=heavy-oil-cracking, fluid=heavy-oil, level=3000> @(16, 44)
+  hc2 = Cracker<recipe=heavy-oil-cracking, fluid=heavy-oil, level=3000> @(24, 44)
+  hc3 = Cracker<recipe=heavy-oil-cracking, fluid=heavy-oil, level=3000> @(32, 44)
+  hc4 = Cracker<recipe=heavy-oil-cracking, fluid=heavy-oil, level=3000> @(40, 44)
+  hc5 = Cracker<recipe=heavy-oil-cracking, fluid=heavy-oil, level=3000> @(48, 44)
+  port coal: in coal @(0, 0, w) rate=13/s
+  port water: in water @(0, 40, w) rate=100/s
+  port kin: in heavy-oil @(0, 26, w)
+  port light_out: out light-oil @(76, 30, e) rate=80/s
+  port gas: out petroleum-gas @(76, 20, e)
+  net coal: coal -> r1.feed, r2.feed, r3.feed, r4.feed, r5.feed, r6.feed, b1.fuel, b2.fuel
+  net steam: b1.steam, b2.steam -> r1.steam, r2.steam, r3.steam, r4.steam, r5.steam, r6.steam
+  net water: water -> b1.water, b2.water, hc1.in1, hc2.in1, hc3.in1, hc4.in1, hc5.in1
+  net heavy: kin, r1.out1, r2.out1, r3.out1, r4.out1, r5.out1, r6.out1 -> heavy.fill, hc1.in2, hc2.in2, hc3.in2, hc4.in2, hc5.in2
+  net starts: heavy.draw -> r1.heavy, r2.heavy, r3.heavy, r4.heavy, r5.heavy, r6.heavy
+  net light: r1.out2, r2.out2, r3.out2, r4.out2, r5.out2, r6.out2, hc1.out1, hc2.out1, hc3.out1, hc4.out1, hc5.out1 -> light.fill, light_out
+  net gas: r1.out3, r2.out3, r3.out3, r4.out3, r5.out3, r6.out3 -> gas
+}
+module GasPlastic box (0, 0) (66, 34) {
+  c1 = ChemPlant<recipe=light-oil-cracking> @(10, 8)
+  c2 = ChemPlant<recipe=light-oil-cracking> @(18, 8)
+  c3 = ChemPlant<recipe=light-oil-cracking> @(26, 8)
+  c4 = ChemPlant<recipe=light-oil-cracking> @(34, 8)
+  c5 = ChemPlant<recipe=light-oil-cracking> @(42, 8)
+  c6 = ChemPlant<recipe=light-oil-cracking> @(50, 8)
+  c7 = ChemPlant<recipe=light-oil-cracking> @(58, 8)
+  p1 = ChemPlant<recipe=plastic-bar> @(14, 25)
+  p2 = ChemPlant<recipe=plastic-bar> @(26, 25)
+  p3 = ChemPlant<recipe=plastic-bar> @(38, 25)
+  p4 = ChemPlant<recipe=plastic-bar> @(50, 25)
+  port light: in light-oil @(0, 2, w) rate=90/s
+  port gas: in petroleum-gas @(0, 16, w) rate=12/s
+  port water: in water @(0, 12, w) rate=105/s
+  port coal: in coal @(0, 32, w) rate=4/s
+  port out: out plastic-bar @(66, 30, e) rate=8/s
+  net l: light -> c1.in2, c2.in2, c3.in2, c4.in2, c5.in2, c6.in2, c7.in2
+  net w: water -> c1.in1, c2.in1, c3.in1, c4.in1, c5.in1, c6.in1, c7.in1
+  net g: gas, c1.out1, c2.out1, c3.out1, c4.out1, c5.out1, c6.out1, c7.out1 -> p1.in1, p2.in1, p3.in1, p4.in1
+  net c: coal -> p1.feed, p2.feed, p3.feed, p4.feed
+  net o: p1.take, p2.take, p3.take, p4.take -> out
+}

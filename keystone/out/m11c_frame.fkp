@@ -1,0 +1,76 @@
+fkp 3 m11c
+area box 20,-270,470,230
+inst w literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p167
+w 0 copper +power/p1 +power/p4
+w 0 copper +power/p2 +power/p5
+w 0 copper +power/p3 +stands/p5
+w 0 copper +power/p4 +stands/p16
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p6 +stands/p9
+w 0 copper +power/p7 +stands/p269
+w 0 copper +power/p7 +stands/p270
+w 0 copper +power/p8 +stands/p125
+w 0 copper +power/p8 +stands/p134
+w 0 copper +stands/p3 +stands/p4
+w 0 copper +stands/p3 +stands/p5
+w 0 copper +stands/p4 +stands/p5
+w 0 copper +stands/p4 +stands/p7
+w 0 copper +stands/p5 +stands/p6
+w 0 copper +stands/p6 +stands/p7
+w 0 copper +stands/p6 +stands/p8
+w 0 copper +stands/p7 +stands/p8
+w 0 copper +stands/p7 +stands/p16
+w 0 copper +stands/p8 +stands/p9
+w 0 copper +stands/p16 +stands/p18
+w 0 copper +stands/p113 +stands/p125
+w 0 copper +stands/p125 +stands/p127
+w 0 copper +stands/p133 +stands/p134
+w 0 copper +stands/p162 +stands/p167
+w 0 copper +stands/p162 +stands/p180
+w 0 copper +stands/p162 w/q0
+w 0 copper +stands/p166 +stands/p167
+w 0 copper +stands/p266 +stands/p270
+w 0 copper w/q0 w/q1
+w 0 copper w/q1 w/q2
+w 0 copper w/q2 w/q3
+w 0 copper w/q3 w/q4
+w 0 copper w/q4 w/q5
+e +power/p0 medium-electric-pole 156,-43 power=0
+e +power/p1 medium-electric-pole 292,-152 power=0
+e +power/p2 medium-electric-pole 340,-174 power=0
+e +power/p3 medium-electric-pole 211,200 power=0
+e +power/p4 medium-electric-pole 287,-151 power=0
+e +power/p5 medium-electric-pole 336,-166 power=0
+e +power/p6 medium-electric-pole 333,-158 power=0
+e +power/p7 medium-electric-pole 43,28 power=0
+e +power/p8 medium-electric-pole 440,-71 power=0
+e +stands/p3 medium-electric-pole 207,191
+e +stands/p4 medium-electric-pole 197,198
+e +stands/p5 medium-electric-pole 208,198
+e +stands/p6 medium-electric-pole 203,202
+e +stands/p7 medium-electric-pole 198,205
+e +stands/p8 medium-electric-pole 198,210
+e +stands/p9 medium-electric-pole 333,-149
+e +stands/p16 medium-electric-pole 291,-143
+e +stands/p18 medium-electric-pole 296,-141
+e +stands/p113 medium-electric-pole 448,-75
+e +stands/p125 medium-electric-pole 446,-69
+e +stands/p127 medium-electric-pole 444,-65
+e +stands/p133 medium-electric-pole 426,-64
+e +stands/p134 medium-electric-pole 435,-64
+e +stands/p162 medium-electric-pole 164,-47
+e +stands/p166 medium-electric-pole 151,-45
+e +stands/p167 medium-electric-pole 159,-45
+e +stands/p180 medium-electric-pole 160,-39
+e +stands/p266 small-electric-pole 50,21
+e +stands/p269 medium-electric-pole 34,28
+e +stands/p270 small-electric-pole 50,28
+e w/q0 medium-electric-pole 171,-50
+e w/q1 medium-electric-pole 174,-50
+e w/q2 medium-electric-pole 177,-50
+e w/q3 medium-electric-pole 180,-50
+e w/q4 medium-electric-pole 183,-50
+e w/q5 medium-electric-pole 186,-50

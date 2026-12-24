@@ -1,0 +1,49 @@
+# written by a make script
+m0: assembling-machine-2 171,-52 recipe=utility-science-pack
+a0: fast-inserter 170,-50 S
+o0: inserter 172,-50 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+r0: requester-chest 170,-49 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+p0: passive-provider-chest 172,-49
+q0: medium-electric-pole 171,-50
+m1: assembling-machine-2 174,-52 recipe=utility-science-pack
+a1: fast-inserter 173,-50 S
+o1: inserter 175,-50 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+r1: requester-chest 173,-49 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+p1: passive-provider-chest 175,-49
+q1: medium-electric-pole 174,-50
+m2: assembling-machine-2 177,-52 recipe=utility-science-pack
+a2: fast-inserter 176,-50 S
+o2: inserter 178,-50 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+r2: requester-chest 176,-49 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+p2: passive-provider-chest 178,-49
+q2: medium-electric-pole 177,-50
+m3: assembling-machine-2 180,-52 recipe=utility-science-pack
+a3: fast-inserter 179,-50 S
+o3: inserter 181,-50 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+r3: requester-chest 179,-49 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+p3: passive-provider-chest 181,-49
+q3: medium-electric-pole 180,-50
+m4: assembling-machine-2 183,-52 recipe=utility-science-pack
+a4: fast-inserter 182,-50 S
+o4: inserter 184,-50 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+r4: requester-chest 182,-49 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+p4: passive-provider-chest 184,-49
+q4: medium-electric-pole 183,-50
+m5: assembling-machine-2 186,-52 recipe=utility-science-pack
+a5: fast-inserter 185,-50 S
+o5: inserter 187,-50 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+r5: requester-chest 185,-49 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+p5: passive-provider-chest 187,-49
+q5: medium-electric-pole 186,-50
+t0: inserter 153,-48 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+u0: passive-provider-chest 154,-48
+t1: inserter 153,-41 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+u1: passive-provider-chest 154,-41
+t2: inserter 153,-33 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+u2: passive-provider-chest 154,-33
+t3: inserter 209,187 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+u3: passive-provider-chest 210,187
+t4: inserter 209,195 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+u4: passive-provider-chest 210,195
+t5: inserter 209,203 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+u5: passive-provider-chest 210,203

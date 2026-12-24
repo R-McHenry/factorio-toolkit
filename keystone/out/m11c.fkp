@@ -1,0 +1,47 @@
+fkp 3 m11c
+area box 20,-270,470,230
+inst w literal origin 0,0 rot 0
+cover power
+cover stands
+e w/a0 fast-inserter 170,-50 S
+e w/a1 fast-inserter 173,-50 S
+e w/a2 fast-inserter 176,-50 S
+e w/a3 fast-inserter 179,-50 S
+e w/a4 fast-inserter 182,-50 S
+e w/a5 fast-inserter 185,-50 S
+e w/m0 assembling-machine-2 171,-52 recipe=utility-science-pack
+e w/m1 assembling-machine-2 174,-52 recipe=utility-science-pack
+e w/m2 assembling-machine-2 177,-52 recipe=utility-science-pack
+e w/m3 assembling-machine-2 180,-52 recipe=utility-science-pack
+e w/m4 assembling-machine-2 183,-52 recipe=utility-science-pack
+e w/m5 assembling-machine-2 186,-52 recipe=utility-science-pack
+e w/o0 inserter 172,-50 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e w/o1 inserter 175,-50 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e w/o2 inserter 178,-50 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e w/o3 inserter 181,-50 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e w/o4 inserter 184,-50 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e w/o5 inserter 187,-50 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"utility-science-pack","type":"item"}}'
+e w/p0 passive-provider-chest 172,-49
+e w/p1 passive-provider-chest 175,-49
+e w/p2 passive-provider-chest 178,-49
+e w/p3 passive-provider-chest 181,-49
+e w/p4 passive-provider-chest 184,-49
+e w/p5 passive-provider-chest 187,-49
+e w/r0 requester-chest 170,-49 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+e w/r1 requester-chest 173,-49 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+e w/r2 requester-chest 176,-49 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+e w/r3 requester-chest 179,-49 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+e w/r4 requester-chest 182,-49 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+e w/r5 requester-chest 185,-49 request_filters='{"sections":[{"filters":[{"comparator":"=","count":8,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":4,"index":3,"name":"flying-robot-frame","quality":"normal"}],"index":1}]}'
+e w/t0 inserter 153,-48 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+e w/t1 inserter 153,-41 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+e w/t2 inserter 153,-33 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+e w/t3 inserter 209,187 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+e w/t4 inserter 209,195 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+e w/t5 inserter 209,203 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"flying-robot-frame","type":"item"}}'
+e w/u0 passive-provider-chest 154,-48
+e w/u1 passive-provider-chest 154,-41
+e w/u2 passive-provider-chest 154,-33
+e w/u3 passive-provider-chest 210,187
+e w/u4 passive-provider-chest 210,195
+e w/u5 passive-provider-chest 210,203

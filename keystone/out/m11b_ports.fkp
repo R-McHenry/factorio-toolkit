@@ -1,0 +1,193 @@
+fkp 3 m11b
+area box 20,-270,470,30
+inst cal module origin 172,-70 rot 0 box 0,0,2,0
+inst cal/l literal origin 172,-70 rot 0
+inst cc module origin 171,-88 rot 0 box -2,-2,2,2
+inst cc/m literal origin 171,-88 rot 0
+inst cm module origin 171,-78 rot 0 box -2,-2,2,2
+inst cm/m literal origin 171,-78 rot 0
+inst ic module origin 181,-88 rot 0 box -2,-2,2,2
+inst ic/m literal origin 181,-88 rot 0
+inst im module origin 181,-78 rot 0 box -2,-2,2,2
+inst im/m literal origin 181,-78 rot 0
+inst ports literal origin 0,0 rot 0
+inst pu module origin 104,-64 rot 2 box 0,0,66,54
+inst pu/b1 module origin 92,-88 rot 2 box -1,-1,1,1
+inst pu/b1/m literal origin 92,-88 rot 2
+inst pu/b2 module origin 86,-88 rot 2 box -1,-1,1,1
+inst pu/b2/m literal origin 86,-88 rot 2
+inst pu/b3 module origin 80,-88 rot 2 box -1,-1,1,1
+inst pu/b3/m literal origin 80,-88 rot 2
+inst pu/ee module origin 52,-84 rot 2 box -1,0,1,14
+inst pu/ee/l literal origin 52,-84 rot 2
+inst pu/ee/n module origin 52,-88 rot 2 box -1,-1,1,1
+inst pu/ee/n/m literal origin 52,-88 rot 2
+inst pu/ee/s module origin 52,-94 rot 2 box -1,-1,1,1
+inst pu/ee/s/m literal origin 52,-94 rot 2
+inst pu/im module origin 95,-72 rot 2 box -2,-2,2,2
+inst pu/im/m literal origin 95,-72 rot 2
+inst pu/m1 module origin 92,-104 rot 2 box -1,-1,1,1
+inst pu/m1/m literal origin 92,-104 rot 2
+inst pu/m2 module origin 86,-104 rot 2 box -1,-1,1,1
+inst pu/m2/m literal origin 86,-104 rot 2
+inst pu/m3 module origin 80,-104 rot 2 box -1,-1,1,1
+inst pu/m3/m literal origin 80,-104 rot 2
+inst pu/m4 module origin 74,-104 rot 2 box -1,-1,1,1
+inst pu/m4/m literal origin 74,-104 rot 2
+inst pu/row stack origin 56,-102 rot 2
+inst pu/row/0 module origin 56,-102 rot 2 box -1,0,1,14
+inst pu/row/0/l literal origin 56,-102 rot 2
+inst pu/row/0/n module origin 56,-106 rot 2 box -1,-1,1,1
+inst pu/row/0/n/m literal origin 56,-106 rot 2
+inst pu/row/0/s module origin 56,-112 rot 2 box -1,-1,1,1
+inst pu/row/0/s/m literal origin 56,-112 rot 2
+inst pu/row/1 module origin 53,-102 rot 2 box -1,0,1,14
+inst pu/row/1/l literal origin 53,-102 rot 2
+inst pu/row/1/n module origin 53,-106 rot 2 box -1,-1,1,1
+inst pu/row/1/n/m literal origin 53,-106 rot 2
+inst pu/row/1/s module origin 53,-112 rot 2 box -1,-1,1,1
+inst pu/row/1/s/m literal origin 53,-112 rot 2
+inst pu/row/2 module origin 50,-102 rot 2 box -1,0,1,14
+inst pu/row/2/l literal origin 50,-102 rot 2
+inst pu/row/2/n module origin 50,-106 rot 2 box -1,-1,1,1
+inst pu/row/2/n/m literal origin 50,-106 rot 2
+inst pu/row/2/s module origin 50,-112 rot 2 box -1,-1,1,1
+inst pu/row/2/s/m literal origin 50,-112 rot 2
+inst pu/rr module origin 52,-66 rot 2 box -1,0,1,14
+inst pu/rr/l literal origin 52,-66 rot 2
+inst pu/rr/n module origin 52,-70 rot 2 box -1,-1,1,1
+inst pu/rr/n/m literal origin 52,-70 rot 2
+inst pu/rr/s module origin 52,-76 rot 2 box -1,-1,1,1
+inst pu/rr/s/m literal origin 52,-76 rot 2
+inst pu/s1 module origin 84,-72 rot 2 box -2,-2,2,2
+inst pu/s1/m literal origin 84,-72 rot 2
+inst pu/s2 module origin 75,-72 rot 2 box -2,-2,2,2
+inst pu/s2/m literal origin 75,-72 rot 2
+inst pu/s3 module origin 66,-84 rot 2 box -2,-2,2,2
+inst pu/s3/m literal origin 66,-84 rot 2
+inst pu/st module origin 66,-72 rot 2 box -2,-2,2,2
+inst pu/st/m literal origin 66,-72 rot 2
+inst q1 module origin 67,-21 rot 2 box -1,-1,1,1
+inst q1/m literal origin 67,-21 rot 2
+inst q2 module origin 70,-21 rot 2 box -1,-1,1,1
+inst q2/m literal origin 70,-21 rot 2
+inst q3 module origin 73,-21 rot 2 box -1,-1,1,1
+inst q3/m literal origin 73,-21 rot 2
+inst q4 module origin 62,-17 rot 0 box -1,-1,1,1
+inst q4/m literal origin 62,-17 rot 0
+inst q5 module origin 65,-17 rot 0 box -1,-1,1,1
+inst q5/m literal origin 65,-17 rot 0
+inst q6 module origin 68,-17 rot 0 box -1,-1,1,1
+inst q6/m literal origin 68,-17 rot 0
+inst q7 module origin 71,-17 rot 0 box -1,-1,1,1
+inst q7/m literal origin 71,-17 rot 0
+inst q8 module origin 74,-17 rot 0 box -1,-1,1,1
+inst q8/m literal origin 74,-17 rot 0
+inst rg module origin 160,-78 rot 2 box 0,0,44,28
+inst rg/g module origin 148,-83 rot 2 box -2,-2,1,1
+inst rg/g/m literal origin 148,-83 rot 2
+inst rg/k module origin 153,-83 rot 2 box -2,-2,1,1
+inst rg/k2 module origin 136,-88 rot 2 box -2,-2,1,1
+inst rg/k2/m literal origin 136,-88 rot 2
+inst rg/k3 module origin 125,-88 rot 2 box -2,-2,1,1
+inst rg/k3/m literal origin 125,-88 rot 2
+inst rg/k/m literal origin 153,-83 rot 2
+inst rg/r1 module origin 136,-83 rot 2 box -2,-2,1,1
+inst rg/r1/m literal origin 136,-83 rot 2
+inst rg/r2 module origin 136,-93 rot 2 box -2,-2,1,1
+inst rg/r2/m literal origin 136,-93 rot 2
+inst rg/r3 module origin 125,-83 rot 2 box -2,-2,1,1
+inst rg/r3/m literal origin 125,-83 rot 2
+inst rg/r4 module origin 125,-93 rot 2 box -2,-2,1,1
+inst rg/r4/m literal origin 125,-93 rot 2
+inst st module origin 34,-108 rot 0 box 0,0,0,2
+inst st/l literal origin 34,-108 rot 0
+net a
+net b
+net c
+net d
+net e
+net f
+net g
+net h
+net i
+net j
+net k
+net l
+net pu/b
+net pu/c
+net pu/ee/na
+net pu/ee/nb
+net pu/ee/nc
+net pu/ee/p
+net pu/ee/sa
+net pu/ee/sb
+net pu/ee/sc
+net pu/fu
+net pu/g
+net pu/i
+net pu/k
+net pu/o
+net pu/p
+net pu/pm
+net pu/r
+net pu/ra
+net pu/row/0/na
+net pu/row/0/nb
+net pu/row/0/nc
+net pu/row/0/p
+net pu/row/0/sa
+net pu/row/0/sb
+net pu/row/0/sc
+net pu/row/1/na
+net pu/row/1/nb
+net pu/row/1/nc
+net pu/row/1/p
+net pu/row/1/sa
+net pu/row/1/sb
+net pu/row/1/sc
+net pu/row/2/na
+net pu/row/2/nb
+net pu/row/2/nc
+net pu/row/2/p
+net pu/row/2/sa
+net pu/row/2/sb
+net pu/row/2/sc
+net pu/row/mate0.0
+net pu/row/mate0.1
+net pu/row/mate1.0
+net pu/row/mate1.1
+net pu/row/mate2.0
+net pu/row/mate2.1
+net pu/row/mate3.0
+net pu/row/mate3.1
+net pu/row/mate4.0
+net pu/row/mate4.1
+net pu/row/mate5.0
+net pu/row/mate5.1
+net pu/row/mate6.0
+net pu/row/mate6.1
+net pu/rr/na
+net pu/rr/nb
+net pu/rr/nc
+net pu/rr/p
+net pu/rr/sa
+net pu/rr/sb
+net pu/rr/sc
+net pu/s
+net pu/sf
+net pu/t
+net rg/cu
+net rg/fe
+net rg/gc
+net rg/k2_
+net rg/k3_
+net rg/kb
+net rg/pl
+net rg/rc
+cover power
+cover stands
+e ports/p0 roboport 150,-72
+e ports/p1 roboport 107,-72
+e ports/p2 roboport 58,-63
+e ports/p3 roboport 32,-103

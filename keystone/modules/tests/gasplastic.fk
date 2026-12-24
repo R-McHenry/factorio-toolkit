@@ -1,0 +1,13 @@
+import GasPlastic from "../liquefy.fk"
+param n = 1
+s = GasPlastic @(0, 0)
+port a: in light-oil @(-1, 2, w) rate=90/s
+port b: in petroleum-gas @(-1, 16, w) rate=12/s
+port c: in water @(-1, 12, w) rate=105/s
+port d: in coal @(-1, 32, w) rate=4/s
+port o: out plastic-bar @(67, 30, e)
+net na: a -> s.light
+net nb: b -> s.gas
+net nc: c -> s.water
+net nd: d -> s.coal
+net no: s.out -> o

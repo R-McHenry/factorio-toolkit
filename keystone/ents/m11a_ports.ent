@@ -1,0 +1,4 @@
+# written by a make script
+p0: roboport 300,-179
+p1: roboport 252,-176
+p2: roboport 205,-176

@@ -1,0 +1,191 @@
+fkp 3 m11a
+area box 30,-270,470,30
+inst c1 module origin 377,-155 rot 0 box 0,-3,27,3
+inst c1/row stack origin 377,-155 rot 0
+inst c1/row/0 module origin 377,-155 rot 0 box 0,-3,6,3
+inst c1/row/0/a module origin 378,-157 rot 2 box -1,-1,1,1
+inst c1/row/0/a/m literal origin 378,-157 rot 2
+inst c1/row/0/b literal origin 377,-155 rot 0
+inst c1/row/0/c module origin 381,-157 rot 2 box -1,-1,1,1
+inst c1/row/0/c/m literal origin 381,-157 rot 2
+inst c1/row/0/d module origin 378,-153 rot 0 box -1,-1,1,1
+inst c1/row/0/d/m literal origin 378,-153 rot 0
+inst c1/row/0/e module origin 381,-153 rot 0 box -1,-1,1,1
+inst c1/row/0/e/m literal origin 381,-153 rot 0
+inst c1/row/1 module origin 384,-155 rot 0 box 0,-3,6,3
+inst c1/row/1/a module origin 385,-157 rot 2 box -1,-1,1,1
+inst c1/row/1/a/m literal origin 385,-157 rot 2
+inst c1/row/1/b literal origin 384,-155 rot 0
+inst c1/row/1/c module origin 388,-157 rot 2 box -1,-1,1,1
+inst c1/row/1/c/m literal origin 388,-157 rot 2
+inst c1/row/1/d module origin 385,-153 rot 0 box -1,-1,1,1
+inst c1/row/1/d/m literal origin 385,-153 rot 0
+inst c1/row/1/e module origin 388,-153 rot 0 box -1,-1,1,1
+inst c1/row/1/e/m literal origin 388,-153 rot 0
+inst c1/row/2 module origin 391,-155 rot 0 box 0,-3,6,3
+inst c1/row/2/a module origin 392,-157 rot 2 box -1,-1,1,1
+inst c1/row/2/a/m literal origin 392,-157 rot 2
+inst c1/row/2/b literal origin 391,-155 rot 0
+inst c1/row/2/c module origin 395,-157 rot 2 box -1,-1,1,1
+inst c1/row/2/c/m literal origin 395,-157 rot 2
+inst c1/row/2/d module origin 392,-153 rot 0 box -1,-1,1,1
+inst c1/row/2/d/m literal origin 392,-153 rot 0
+inst c1/row/2/e module origin 395,-153 rot 0 box -1,-1,1,1
+inst c1/row/2/e/m literal origin 395,-153 rot 0
+inst c1/row/3 module origin 398,-155 rot 0 box 0,-3,6,3
+inst c1/row/3/a module origin 399,-157 rot 2 box -1,-1,1,1
+inst c1/row/3/a/m literal origin 399,-157 rot 2
+inst c1/row/3/b literal origin 398,-155 rot 0
+inst c1/row/3/c module origin 402,-157 rot 2 box -1,-1,1,1
+inst c1/row/3/c/m literal origin 402,-157 rot 2
+inst c1/row/3/d module origin 399,-153 rot 0 box -1,-1,1,1
+inst c1/row/3/d/m literal origin 399,-153 rot 0
+inst c1/row/3/e module origin 402,-153 rot 0 box -1,-1,1,1
+inst c1/row/3/e/m literal origin 402,-153 rot 0
+inst c2 module origin 377,-162 rot 0 box 0,-3,27,3
+inst c2/row stack origin 377,-162 rot 0
+inst c2/row/0 module origin 377,-162 rot 0 box 0,-3,6,3
+inst c2/row/0/a module origin 378,-164 rot 2 box -1,-1,1,1
+inst c2/row/0/a/m literal origin 378,-164 rot 2
+inst c2/row/0/b literal origin 377,-162 rot 0
+inst c2/row/0/c module origin 381,-164 rot 2 box -1,-1,1,1
+inst c2/row/0/c/m literal origin 381,-164 rot 2
+inst c2/row/0/d module origin 378,-160 rot 0 box -1,-1,1,1
+inst c2/row/0/d/m literal origin 378,-160 rot 0
+inst c2/row/0/e module origin 381,-160 rot 0 box -1,-1,1,1
+inst c2/row/0/e/m literal origin 381,-160 rot 0
+inst c2/row/1 module origin 384,-162 rot 0 box 0,-3,6,3
+inst c2/row/1/a module origin 385,-164 rot 2 box -1,-1,1,1
+inst c2/row/1/a/m literal origin 385,-164 rot 2
+inst c2/row/1/b literal origin 384,-162 rot 0
+inst c2/row/1/c module origin 388,-164 rot 2 box -1,-1,1,1
+inst c2/row/1/c/m literal origin 388,-164 rot 2
+inst c2/row/1/d module origin 385,-160 rot 0 box -1,-1,1,1
+inst c2/row/1/d/m literal origin 385,-160 rot 0
+inst c2/row/1/e module origin 388,-160 rot 0 box -1,-1,1,1
+inst c2/row/1/e/m literal origin 388,-160 rot 0
+inst c2/row/2 module origin 391,-162 rot 0 box 0,-3,6,3
+inst c2/row/2/a module origin 392,-164 rot 2 box -1,-1,1,1
+inst c2/row/2/a/m literal origin 392,-164 rot 2
+inst c2/row/2/b literal origin 391,-162 rot 0
+inst c2/row/2/c module origin 395,-164 rot 2 box -1,-1,1,1
+inst c2/row/2/c/m literal origin 395,-164 rot 2
+inst c2/row/2/d module origin 392,-160 rot 0 box -1,-1,1,1
+inst c2/row/2/d/m literal origin 392,-160 rot 0
+inst c2/row/2/e module origin 395,-160 rot 0 box -1,-1,1,1
+inst c2/row/2/e/m literal origin 395,-160 rot 0
+inst c2/row/3 module origin 398,-162 rot 0 box 0,-3,6,3
+inst c2/row/3/a module origin 399,-164 rot 2 box -1,-1,1,1
+inst c2/row/3/a/m literal origin 399,-164 rot 2
+inst c2/row/3/b literal origin 398,-162 rot 0
+inst c2/row/3/c module origin 402,-164 rot 2 box -1,-1,1,1
+inst c2/row/3/c/m literal origin 402,-164 rot 2
+inst c2/row/3/d module origin 399,-160 rot 0 box -1,-1,1,1
+inst c2/row/3/d/m literal origin 399,-160 rot 0
+inst c2/row/3/e module origin 402,-160 rot 0 box -1,-1,1,1
+inst c2/row/3/e/m literal origin 402,-160 rot 0
+inst gp module origin 255,-180 rot 2 box 0,0,66,34
+inst gp/c1 module origin 245,-188 rot 2 box -1,-1,1,1
+inst gp/c1/m literal origin 245,-188 rot 2
+inst gp/c2 module origin 237,-188 rot 2 box -1,-1,1,1
+inst gp/c2/m literal origin 237,-188 rot 2
+inst gp/c3 module origin 229,-188 rot 2 box -1,-1,1,1
+inst gp/c3/m literal origin 229,-188 rot 2
+inst gp/c4 module origin 221,-188 rot 2 box -1,-1,1,1
+inst gp/c4/m literal origin 221,-188 rot 2
+inst gp/c5 module origin 213,-188 rot 2 box -1,-1,1,1
+inst gp/c5/m literal origin 213,-188 rot 2
+inst gp/c6 module origin 205,-188 rot 2 box -1,-1,1,1
+inst gp/c6/m literal origin 205,-188 rot 2
+inst gp/c7 module origin 197,-188 rot 2 box -1,-1,1,1
+inst gp/c7/m literal origin 197,-188 rot 2
+inst gp/p1 module origin 241,-205 rot 2 box -1,-1,1,1
+inst gp/p1/m literal origin 241,-205 rot 2
+inst gp/p2 module origin 229,-205 rot 2 box -1,-1,1,1
+inst gp/p2/m literal origin 229,-205 rot 2
+inst gp/p3 module origin 217,-205 rot 2 box -1,-1,1,1
+inst gp/p3/m literal origin 217,-205 rot 2
+inst gp/p4 module origin 205,-205 rot 2 box -1,-1,1,1
+inst gp/p4/m literal origin 205,-205 rot 2
+inst lq module origin 345,-184 rot 2 box 0,0,76,50
+inst lq/b1 module origin 339,-189 rot 2 box -1,-1,1,0
+inst lq/b1/m literal origin 339,-189 rot 2
+inst lq/b2 module origin 339,-194 rot 2 box -1,-1,1,0
+inst lq/b2/m literal origin 339,-194 rot 2
+inst lq/hc1 module origin 329,-228 rot 2 box -1,-1,1,1
+inst lq/hc1/m literal origin 329,-228 rot 2
+inst lq/hc2 module origin 321,-228 rot 2 box -1,-1,1,1
+inst lq/hc2/m literal origin 321,-228 rot 2
+inst lq/hc3 module origin 313,-228 rot 2 box -1,-1,1,1
+inst lq/hc3/m literal origin 313,-228 rot 2
+inst lq/hc4 module origin 305,-228 rot 2 box -1,-1,1,1
+inst lq/hc4/m literal origin 305,-228 rot 2
+inst lq/hc5 module origin 297,-228 rot 2 box -1,-1,1,1
+inst lq/hc5/m literal origin 297,-228 rot 2
+inst lq/heavy module origin 309,-210 rot 2 box -1,-1,1,1
+inst lq/heavy/m literal origin 309,-210 rot 2
+inst lq/light module origin 289,-218 rot 2 box -1,-1,1,1
+inst lq/light/m literal origin 289,-218 rot 2
+inst lq/r1 module origin 329,-192 rot 0 box -2,-2,2,2
+inst lq/r1/m literal origin 329,-192 rot 0
+inst lq/r2 module origin 319,-192 rot 0 box -2,-2,2,2
+inst lq/r2/m literal origin 319,-192 rot 0
+inst lq/r3 module origin 309,-192 rot 0 box -2,-2,2,2
+inst lq/r3/m literal origin 309,-192 rot 0
+inst lq/r4 module origin 299,-192 rot 0 box -2,-2,2,2
+inst lq/r4/m literal origin 299,-192 rot 0
+inst lq/r5 module origin 289,-192 rot 0 box -2,-2,2,2
+inst lq/r5/m literal origin 289,-192 rot 0
+inst lq/r6 module origin 279,-192 rot 0 box -2,-2,2,2
+inst lq/r6/m literal origin 279,-192 rot 0
+inst ports literal origin 0,0 rot 0
+inst u module origin 352,-210 rot 0 box -3,-1,1,1
+inst u/l literal origin 352,-210 rot 0
+inst u/m literal origin 352,-210 rot 0
+net a
+net b
+net c
+net c1/o
+net c1/row/0/n
+net c1/row/1/n
+net c1/row/2/n
+net c1/row/3/n
+net c1/row/mate0.0
+net c1/row/mate0.1
+net c1/row/mate0.2
+net c2/o
+net c2/row/0/n
+net c2/row/1/n
+net c2/row/2/n
+net c2/row/3/n
+net c2/row/mate0.0
+net c2/row/mate0.1
+net c2/row/mate0.2
+net e
+net g
+net gp/c
+net gp/g
+net gp/l
+net gp/o
+net gp/w
+net lq/coal
+net lq/gas
+net lq/heavy
+net lq/light
+net lq/starts
+net lq/steam
+net lq/water
+net p
+cover power
+cover stands
+e gp/c1/m/m chemical-plant 245,-188 S recipe=light-oil-cracking
+e gp/c2/m/m chemical-plant 237,-188 S recipe=light-oil-cracking
+e gp/c3/m/m chemical-plant 229,-188 S recipe=light-oil-cracking
+e gp/c4/m/m chemical-plant 221,-188 S recipe=light-oil-cracking
+e gp/c5/m/m chemical-plant 213,-188 S recipe=light-oil-cracking
+e gp/c6/m/m chemical-plant 205,-188 S recipe=light-oil-cracking
+e gp/c7/m/m chemical-plant 197,-188 S recipe=light-oil-cracking
+e gp/p1/m/m chemical-plant 241,-205 S recipe=plastic-bar
+e gp/p2/m/m chemical-plant 229,-205 S recipe=plastic-bar
+e gp/p3/m/m chemical-plant 217,-205 S recipe=plastic-bar
+e gp/p4/m/m chemical-plant 205,-205 S recipe=plastic-bar

@@ -1,0 +1,3 @@
+# M11c: yellow packs and the taps for its robot frames (make_m11c.py)
+box (20, -270) (470, 230)
+w = Literal<file="ents/m11c.ent"> @(0, 0)

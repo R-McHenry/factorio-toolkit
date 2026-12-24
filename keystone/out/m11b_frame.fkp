@@ -1,0 +1,331 @@
+fkp 3 m11b
+area box 20,-270,470,30
+inst cal module origin 172,-70 rot 0 box 0,0,2,0
+inst cal/l literal origin 172,-70 rot 0
+inst cc module origin 171,-88 rot 0 box -2,-2,2,2
+inst cc/m literal origin 171,-88 rot 0
+inst cm module origin 171,-78 rot 0 box -2,-2,2,2
+inst cm/m literal origin 171,-78 rot 0
+inst ic module origin 181,-88 rot 0 box -2,-2,2,2
+inst ic/m literal origin 181,-88 rot 0
+inst im module origin 181,-78 rot 0 box -2,-2,2,2
+inst im/m literal origin 181,-78 rot 0
+inst ports literal origin 0,0 rot 0
+inst pu module origin 104,-64 rot 2 box 0,0,66,54
+inst pu/b1 module origin 92,-88 rot 2 box -1,-1,1,1
+inst pu/b1/m literal origin 92,-88 rot 2
+inst pu/b2 module origin 86,-88 rot 2 box -1,-1,1,1
+inst pu/b2/m literal origin 86,-88 rot 2
+inst pu/b3 module origin 80,-88 rot 2 box -1,-1,1,1
+inst pu/b3/m literal origin 80,-88 rot 2
+inst pu/ee module origin 52,-84 rot 2 box -1,0,1,14
+inst pu/ee/l literal origin 52,-84 rot 2
+inst pu/ee/n module origin 52,-88 rot 2 box -1,-1,1,1
+inst pu/ee/n/m literal origin 52,-88 rot 2
+inst pu/ee/s module origin 52,-94 rot 2 box -1,-1,1,1
+inst pu/ee/s/m literal origin 52,-94 rot 2
+inst pu/im module origin 95,-72 rot 2 box -2,-2,2,2
+inst pu/im/m literal origin 95,-72 rot 2
+inst pu/m1 module origin 92,-104 rot 2 box -1,-1,1,1
+inst pu/m1/m literal origin 92,-104 rot 2
+inst pu/m2 module origin 86,-104 rot 2 box -1,-1,1,1
+inst pu/m2/m literal origin 86,-104 rot 2
+inst pu/m3 module origin 80,-104 rot 2 box -1,-1,1,1
+inst pu/m3/m literal origin 80,-104 rot 2
+inst pu/m4 module origin 74,-104 rot 2 box -1,-1,1,1
+inst pu/m4/m literal origin 74,-104 rot 2
+inst pu/row stack origin 56,-102 rot 2
+inst pu/row/0 module origin 56,-102 rot 2 box -1,0,1,14
+inst pu/row/0/l literal origin 56,-102 rot 2
+inst pu/row/0/n module origin 56,-106 rot 2 box -1,-1,1,1
+inst pu/row/0/n/m literal origin 56,-106 rot 2
+inst pu/row/0/s module origin 56,-112 rot 2 box -1,-1,1,1
+inst pu/row/0/s/m literal origin 56,-112 rot 2
+inst pu/row/1 module origin 53,-102 rot 2 box -1,0,1,14
+inst pu/row/1/l literal origin 53,-102 rot 2
+inst pu/row/1/n module origin 53,-106 rot 2 box -1,-1,1,1
+inst pu/row/1/n/m literal origin 53,-106 rot 2
+inst pu/row/1/s module origin 53,-112 rot 2 box -1,-1,1,1
+inst pu/row/1/s/m literal origin 53,-112 rot 2
+inst pu/row/2 module origin 50,-102 rot 2 box -1,0,1,14
+inst pu/row/2/l literal origin 50,-102 rot 2
+inst pu/row/2/n module origin 50,-106 rot 2 box -1,-1,1,1
+inst pu/row/2/n/m literal origin 50,-106 rot 2
+inst pu/row/2/s module origin 50,-112 rot 2 box -1,-1,1,1
+inst pu/row/2/s/m literal origin 50,-112 rot 2
+inst pu/rr module origin 52,-66 rot 2 box -1,0,1,14
+inst pu/rr/l literal origin 52,-66 rot 2
+inst pu/rr/n module origin 52,-70 rot 2 box -1,-1,1,1
+inst pu/rr/n/m literal origin 52,-70 rot 2
+inst pu/rr/s module origin 52,-76 rot 2 box -1,-1,1,1
+inst pu/rr/s/m literal origin 52,-76 rot 2
+inst pu/s1 module origin 84,-72 rot 2 box -2,-2,2,2
+inst pu/s1/m literal origin 84,-72 rot 2
+inst pu/s2 module origin 75,-72 rot 2 box -2,-2,2,2
+inst pu/s2/m literal origin 75,-72 rot 2
+inst pu/s3 module origin 66,-84 rot 2 box -2,-2,2,2
+inst pu/s3/m literal origin 66,-84 rot 2
+inst pu/st module origin 66,-72 rot 2 box -2,-2,2,2
+inst pu/st/m literal origin 66,-72 rot 2
+inst q1 module origin 67,-21 rot 2 box -1,-1,1,1
+inst q1/m literal origin 67,-21 rot 2
+inst q2 module origin 70,-21 rot 2 box -1,-1,1,1
+inst q2/m literal origin 70,-21 rot 2
+inst q3 module origin 73,-21 rot 2 box -1,-1,1,1
+inst q3/m literal origin 73,-21 rot 2
+inst q4 module origin 62,-17 rot 0 box -1,-1,1,1
+inst q4/m literal origin 62,-17 rot 0
+inst q5 module origin 65,-17 rot 0 box -1,-1,1,1
+inst q5/m literal origin 65,-17 rot 0
+inst q6 module origin 68,-17 rot 0 box -1,-1,1,1
+inst q6/m literal origin 68,-17 rot 0
+inst q7 module origin 71,-17 rot 0 box -1,-1,1,1
+inst q7/m literal origin 71,-17 rot 0
+inst q8 module origin 74,-17 rot 0 box -1,-1,1,1
+inst q8/m literal origin 74,-17 rot 0
+inst rg module origin 160,-78 rot 2 box 0,0,44,28
+inst rg/g module origin 148,-83 rot 2 box -2,-2,1,1
+inst rg/g/m literal origin 148,-83 rot 2
+inst rg/k module origin 153,-83 rot 2 box -2,-2,1,1
+inst rg/k2 module origin 136,-88 rot 2 box -2,-2,1,1
+inst rg/k2/m literal origin 136,-88 rot 2
+inst rg/k3 module origin 125,-88 rot 2 box -2,-2,1,1
+inst rg/k3/m literal origin 125,-88 rot 2
+inst rg/k/m literal origin 153,-83 rot 2
+inst rg/r1 module origin 136,-83 rot 2 box -2,-2,1,1
+inst rg/r1/m literal origin 136,-83 rot 2
+inst rg/r2 module origin 136,-93 rot 2 box -2,-2,1,1
+inst rg/r2/m literal origin 136,-93 rot 2
+inst rg/r3 module origin 125,-83 rot 2 box -2,-2,1,1
+inst rg/r3/m literal origin 125,-83 rot 2
+inst rg/r4 module origin 125,-93 rot 2 box -2,-2,1,1
+inst rg/r4/m literal origin 125,-93 rot 2
+inst st module origin 34,-108 rot 0 box 0,0,0,2
+inst st/l literal origin 34,-108 rot 0
+net a
+net b
+net c
+net d
+net e
+net f
+net g
+net h
+net i
+net j
+net k
+net l
+net pu/b
+net pu/c
+net pu/ee/na
+net pu/ee/nb
+net pu/ee/nc
+net pu/ee/p
+net pu/ee/sa
+net pu/ee/sb
+net pu/ee/sc
+net pu/fu
+net pu/g
+net pu/i
+net pu/k
+net pu/o
+net pu/p
+net pu/pm
+net pu/r
+net pu/ra
+net pu/row/0/na
+net pu/row/0/nb
+net pu/row/0/nc
+net pu/row/0/p
+net pu/row/0/sa
+net pu/row/0/sb
+net pu/row/0/sc
+net pu/row/1/na
+net pu/row/1/nb
+net pu/row/1/nc
+net pu/row/1/p
+net pu/row/1/sa
+net pu/row/1/sb
+net pu/row/1/sc
+net pu/row/2/na
+net pu/row/2/nb
+net pu/row/2/nc
+net pu/row/2/p
+net pu/row/2/sa
+net pu/row/2/sb
+net pu/row/2/sc
+net pu/row/mate0.0
+net pu/row/mate0.1
+net pu/row/mate1.0
+net pu/row/mate1.1
+net pu/row/mate2.0
+net pu/row/mate2.1
+net pu/row/mate3.0
+net pu/row/mate3.1
+net pu/row/mate4.0
+net pu/row/mate4.1
+net pu/row/mate5.0
+net pu/row/mate5.1
+net pu/row/mate6.0
+net pu/row/mate6.1
+net pu/rr/na
+net pu/rr/nb
+net pu/rr/nc
+net pu/rr/p
+net pu/rr/sa
+net pu/rr/sb
+net pu/rr/sc
+net pu/s
+net pu/sf
+net pu/t
+net rg/cu
+net rg/fe
+net rg/gc
+net rg/k2_
+net rg/k3_
+net rg/kb
+net rg/pl
+net rg/rc
+cover power
+cover stands
+w 0 copper +power/p0 +power/p10
+w 0 copper +power/p0 +power/p16
+w 0 copper +power/p1 +power/p4
+w 0 copper +power/p1 +power/p55
+w 0 copper +power/p2 +power/p11
+w 0 copper +power/p3 +power/p6
+w 0 copper +power/p3 +power/p19
+w 0 copper +power/p3 +power/p50
+w 0 copper +power/p4 +power/p47
+w 0 copper +power/p5 +power/p24
+w 0 copper +power/p5 +power/p31
+w 0 copper +power/p5 +power/p49
+w 0 copper +power/p7 +power/p27
+w 0 copper +power/p7 +power/p44
+w 0 copper +power/p8 +power/p21
+w 0 copper +power/p8 +power/p40
+w 0 copper +power/p8 +power/p48
+w 0 copper +power/p9 +power/p15
+w 0 copper +power/p9 +power/p48
+w 0 copper +power/p10 +power/p36
+w 0 copper +power/p11 +power/p30
+w 0 copper +power/p11 +power/p49
+w 0 copper +power/p12 +power/p13
+w 0 copper +power/p12 +power/p39
+w 0 copper +power/p13 +power/p32
+w 0 copper +power/p13 +power/p50
+w 0 copper +power/p14 +power/p32
+w 0 copper +power/p16 +power/p22
+w 0 copper +power/p16 +power/p35
+w 0 copper +power/p16 +power/p53
+w 0 copper +power/p17 +power/p38
+w 0 copper +power/p17 +power/p51
+w 0 copper +power/p18 +power/p39
+w 0 copper +power/p19 +power/p34
+w 0 copper +power/p20 +power/p27
+w 0 copper +power/p21 +power/p53
+w 0 copper +power/p22 +power/p42
+w 0 copper +power/p23 +power/p37
+w 0 copper +power/p24 +power/p52
+w 0 copper +power/p25 +power/p40
+w 0 copper +power/p25 +power/p41
+w 0 copper +power/p25 +power/p54
+w 0 copper +power/p26 +power/p41
+w 0 copper +power/p27 +power/p57
+w 0 copper +power/p28 +power/p42
+w 0 copper +power/p29 +power/p43
+w 0 copper +power/p29 +power/p55
+w 0 copper +power/p30 +power/p47
+w 0 copper +power/p32 +power/p54
+w 0 copper +power/p33 +power/p44
+w 0 copper +power/p33 +power/p52
+w 0 copper +power/p37 +power/p38
+w 0 copper +power/p39 +power/p43
+w 0 copper +power/p45 +power/p46
+w 0 copper +power/p45 +stands/p269
+w 0 copper +power/p46 +stands/p266
+w 0 copper +power/p51 +stands/p211
+w 0 copper +power/p56 +stands/p125
+w 0 copper +power/p56 +stands/p134
+w 0 copper +power/p57 +power/p58
+w 0 copper +power/p58 +stands/p94
+w 0 copper +stands/p94 +stands/p95
+w 0 copper +stands/p113 +stands/p125
+w 0 copper +stands/p125 +stands/p127
+w 0 copper +stands/p133 +stands/p134
+w 0 copper +stands/p211 +stands/p214
+w 0 copper +stands/p211 +stands/p222
+w 0 copper +stands/p259 +stands/p266
+w 0 copper +stands/p266 +stands/p270
+e +power/p0 medium-electric-pole 54,-108 power=0
+e +power/p1 medium-electric-pole 126,-85 power=0
+e +power/p2 medium-electric-pole 136,-85 power=0
+e +power/p3 medium-electric-pole 84,-104 power=0
+e +power/p4 medium-electric-pole 126,-90 power=0
+e +power/p5 medium-electric-pole 148,-85 power=0
+e +power/p6 medium-electric-pole 91,-102 power=0
+e +power/p7 medium-electric-pole 176,-83 power=0
+e +power/p8 medium-electric-pole 54,-89 power=0
+e +power/p9 medium-electric-pole 54,-75 power=0
+e +power/p10 medium-electric-pole 54,-117 power=0
+e +power/p11 medium-electric-pole 136,-90 power=0
+e +power/p12 medium-electric-pole 91,-86 power=0
+e +power/p13 medium-electric-pole 84,-87 power=0
+e +power/p14 medium-electric-pole 80,-77 power=0
+e +power/p15 medium-electric-pole 54,-68 power=0
+e +power/p16 medium-electric-pole 53,-104 power=0
+e +power/p17 medium-electric-pole 65,-21 power=0
+e +power/p18 medium-electric-pole 100,-77 power=0
+e +power/p19 medium-electric-pole 78,-103 power=0
+e +power/p20 medium-electric-pole 174,-73 power=0
+e +power/p21 medium-electric-pole 54,-93 power=0
+e +power/p22 medium-electric-pole 48,-107 power=0
+e +power/p23 medium-electric-pole 75,-21 power=0
+e +power/p24 medium-electric-pole 153,-80 power=0
+e +power/p25 medium-electric-pole 65,-81 power=0
+e +power/p26 medium-electric-pole 65,-69 power=0
+e +power/p27 medium-electric-pole 180,-75 power=0
+e +power/p28 medium-electric-pole 36,-104 power=0
+e +power/p29 medium-electric-pole 111,-76 power=0
+e +power/p30 medium-electric-pole 135,-95 power=0
+e +power/p31 medium-electric-pole 145,-77 power=0
+e +power/p32 medium-electric-pole 81,-85 power=0
+e +power/p33 medium-electric-pole 166,-86 power=0
+e +power/p34 medium-electric-pole 75,-100 power=0
+e +power/p35 medium-electric-pole 60,-103 power=0
+e +power/p36 medium-electric-pole 52,-117 power=0
+e +power/p37 medium-electric-pole 74,-25 power=0
+e +power/p38 medium-electric-pole 66,-29 power=0
+e +power/p39 medium-electric-pole 100,-86 power=0
+e +power/p40 medium-electric-pole 62,-89 power=0
+e +power/p41 medium-electric-pole 65,-78 power=0
+e +power/p42 medium-electric-pole 40,-111 power=0
+e +power/p43 medium-electric-pole 107,-84 power=0
+e +power/p44 medium-electric-pole 172,-91 power=0
+e +power/p45 medium-electric-pole 42,24 power=0
+e +power/p46 medium-electric-pole 45,16 power=0
+e +power/p47 medium-electric-pole 129,-93 power=0
+e +power/p48 medium-electric-pole 50,-83 power=0
+e +power/p49 medium-electric-pole 144,-93 power=0
+e +power/p50 medium-electric-pole 84,-96 power=0
+e +power/p51 medium-electric-pole 57,-23 power=0
+e +power/p52 medium-electric-pole 158,-86 power=0
+e +power/p53 medium-electric-pole 51,-100 power=0
+e +power/p54 medium-electric-pole 73,-82 power=0
+e +power/p55 medium-electric-pole 118,-81 power=0
+e +power/p56 medium-electric-pole 442,-69 power=0
+e +power/p57 medium-electric-pole 189,-75 power=0
+e +power/p58 medium-electric-pole 189,-84 power=0
+e +stands/p94 medium-electric-pole 196,-89
+e +stands/p95 medium-electric-pole 202,-88
+e +stands/p113 medium-electric-pole 448,-75
+e +stands/p125 medium-electric-pole 446,-69
+e +stands/p127 medium-electric-pole 444,-65
+e +stands/p133 medium-electric-pole 426,-64
+e +stands/p134 medium-electric-pole 435,-64
+e +stands/p211 medium-electric-pole 56,-15
+e +stands/p214 medium-electric-pole 48,-14
+e +stands/p222 small-electric-pole 61,-10
+e +stands/p259 small-electric-pole 52,14
+e +stands/p266 small-electric-pole 50,21
+e +stands/p269 medium-electric-pole 34,28
+e +stands/p270 small-electric-pole 50,28
