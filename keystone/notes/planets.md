@@ -8,7 +8,7 @@ Files are Spine's, read from `spine/out/`; nothing there was changed. How: `lua/
 | Vulcanus | **36**, steady for 35 minutes, by itself from the first minute | its one pack foundry; all else backs up. With speed modules in it and the drills 42: the hands that feed it | 18, and the silo's parts | 9,000 at most in some 9 hours: **36 is enough** |
 | Fulgora | **17** over 50 minutes, after 40 of starting | not looked into | 24, and the silo's parts | 4,250 with biolabs: **enough, with little to spare** |
 | Aquilo | **4** as drawn; **24 with brine to spare** | lithium: one well gives 1 brine a second, 6 lithium a minute. Then its four pack plants | 31, and concrete, floor and the silo's parts | 2,750 with biolabs, beside some 5,000 lithium for Ram's quantum processors: **not enough as drawn** |
-| Gleba | not tried; Spine measured 30 | | | 8,150 with biolabs |
+| Gleba | **37** over 50 minutes, 1,350 in the first 66 with the start | nothing stands still but the breeders, which wait on the count | not counted | 8,150 with biolabs: **enough**; from seeds, five eggs a breeder and warm towers (`lab/gleba.sh`) |
 
 ## Aquilo is the narrow place
 - **Brine.** Three wells near the works, 2.5 a second in all. The next field (seven wells, 12 a second) lies 480 cells north over open ocean, and others are further. So the near wells have to work harder:

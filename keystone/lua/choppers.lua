@@ -1,0 +1,2 @@
+-- the bench only: what the choppers of Gleba are given by robots in the play: nutrients and four productivity modules
+for _,e in pairs(game.surfaces.gleba.find_entities_filtered{name="biochamber"}) do local r=e.get_recipe() if r and r.name:find("processing") then e.insert{name="nutrients",count=50} local m=e.get_module_inventory() m.insert{name="productivity-module",count=4} rcon.print(r.name.." "..m.get_item_count()) end end

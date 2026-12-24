@@ -1,0 +1,2 @@
+on x repeat 1m when time > 0m do game --file lua/serve.lua serve gleba
+end +181m

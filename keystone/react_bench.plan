@@ -1,0 +1,12 @@
+# bench: the end of react.plan, from where its clock ran out
+[ when made nuclear-reactor >= 1
+  decon -8,-16,-8,-9
+  at +20s
+  n: paste out/react.fkp @0,0 ghosts
+  when built n and have uranium-fuel-cell >= 60
+  carry uranium-fuel-cell 50 in @-3,-13 --name steel-chest
+  save react
+  at +15m
+  save react2
+]
+end +60m
