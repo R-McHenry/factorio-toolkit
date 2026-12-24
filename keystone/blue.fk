@@ -1,0 +1,19 @@
+# F6, second part: red circuits and blue packs north of the trunks, inside the reach of the kit's roboports.
+import RedCircuits from "modules/redcircuits.fk"
+import BluePacks from "modules/blue.fk"
+box (-60, -60) (156, 170)
+red = RedCircuits @(106, 62)
+blue = BluePacks @(91, 89, rot 2)
+port fe: in iron-plate @(113, 98, w) rate=3/s
+port cu: in copper-plate @(113, 101, w) rate=3.75/s
+port st: in steel-plate @(113, 104, w) rate=0.5/s
+port packs: out chemical-science-pack @(51, 160, e) rate=0.5/s
+port plastic: in plastic-bar @(60, -17, n) rate=1.5/s
+port sulfur: in sulfur @(58, -17, n) rate=0.25/s
+net pl: plastic -> red.plastic
+net su: sulfur -> blue.sulfur
+net iron: fe -> red.iron, blue.iron
+net copper: cu -> red.copper
+net steel: st -> blue.steel
+net circuits: red.out -> blue.red
+net p: blue.out -> packs

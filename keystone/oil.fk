@@ -1,0 +1,22 @@
+# F6, first part: oil by the three near wells, water from the lake, two more coal drills.
+import OilWorks from "modules/oil.fk"
+import FromStock from "modules/store.fk"
+import Pumpjack, Drill from "machines.fk"
+import OffshorePump from "power.fk"
+box (-60, -60) (156, 170)
+w1 = Pumpjack @(6, -10)
+w2 = Pumpjack @(11, -10)
+w3 = Pumpjack @(16, -10)
+sea = OffshorePump @(-21, -45, rot 0)
+oil = OilWorks @(24, -46)
+oilcoal = FromStock<item=coal, per_s=0.75> @(14, -17)
+coal3 = Drill<item=coal> @(48, 44)
+coal4 = Drill<item=coal> @(51, 53)
+coalbox = Literal<file="ents/coalbox2.ent"> @(0, 0)
+net crude: w1.out, w2.out, w3.out -> oil.crude
+net water: sea.out -> oil.water
+net coal: oilcoal.out -> oil.coal
+port plastic: out plastic-bar @(60, -18, s) rate=1.5/s
+port sulfur: out sulfur @(58, -18, s) rate=0.25/s
+net p: oil.plastic -> plastic
+net s: oil.sulfur -> sulfur

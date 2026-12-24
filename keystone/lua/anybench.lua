@@ -14,12 +14,13 @@ else
   for i = 3, #ARGS.words do local fluid, fx, fy = ARGS.words[i]:match("^~([%w-]+)@(-?%d+),(-?%d+)")      -- ~FLUID@DX,DY: an endless pipe at that cell
     if fluid then local e = s.create_entity{name = "infinity-pipe", position = {x + fx + 0.5, y + fy + 0.5}, force = F} e.set_infinity_pipe_filter{name = fluid, percentage = 1, mode = "at-least"} end end
   for i = 3, #ARGS.words do if ARGS.words[i]:sub(1, 1) ~= "~" then
-    local item, dx, dy, n, f = ARGS.words[i]:match("([%w-]+)@(-?%d+),(-?%d+),(%d+)(f?)") dx, dy, n = tonumber(dx), tonumber(dy), tonumber(n)
+    local item, dx, dy, n, f = ARGS.words[i]:match("([%w+-]+)@(-?%d+),(-?%d+),(%d+)(f?)") dx, dy, n = tonumber(dx), tonumber(dy), tonumber(n)
     if s.count_entities_filtered{force = F, area = {{x + dx - 10, y + dy - 2}, {x + dx, y + dy + 3}}} > 0 then rcon.print("NOT A TEST: the feed of " .. item .. " lies on something") return end
     for k = 1, 10 do s.create_entity{name = "transport-belt", position = {x + dx - k + 0.5, y + dy + 0.5}, direction = 4, force = F} end
+    local a, b = item:match("^(.+)%+(.+)$")      -- A+B: A on the left lane, B on the right, each from its own side (n counts both)
     for k = 1, n do local up = k % 2 == 1 local px = x + dx - 1 - math.floor((k + 1) / 2) + 0.5
       s.create_entity{name = f == "f" and "fast-inserter" or "inserter", position = {px, y + dy + (up and -0.5 or 1.5)}, direction = up and 0 or 8, force = F}
-      s.create_entity{name = "infinity-chest", position = {px, y + dy + (up and -1.5 or 2.5)}, force = F}.set_infinity_container_filter(1, {name = item, count = 100, mode = "at-least"}) end
+      s.create_entity{name = "infinity-chest", position = {px, y + dy + (up and -1.5 or 2.5)}, force = F}.set_infinity_container_filter(1, {name = a and (up and b or a) or item, count = 100, mode = "at-least"}) end
     local last for k = 0, 2 do last = s.create_entity{name = "medium-electric-pole", position = {x + dx - 0.5 - k * 5, y + dy - 1.5 + (k > 0 and 0 or 0)}, force = F} end
   end end
   for j = 0, tonumber(ARGS.kv.h or 24), 6 do s.create_entity{name = 'medium-electric-pole', position = {x - 11.5, y + j + 0.5}, force = F} end

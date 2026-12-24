@@ -1,0 +1,45 @@
+fkp 3 oil
+area box -60,-60,156,170
+inst coal3 module origin 48,44 rot 0 box -1,-1,1,1
+inst coal3/m literal origin 48,44 rot 0
+inst coal4 module origin 51,53 rot 0 box -1,-1,1,1
+inst coal4/m literal origin 51,53 rot 0
+inst coalbox literal origin 0,0 rot 0
+inst oil module origin 24,-46 rot 0 box 0,0,31,25
+inst oil/pl module origin 44,-27 rot 0 box -1,-1,1,1
+inst oil/pl/m literal origin 44,-27 rot 0
+inst oil/r1 module origin 29,-39 rot 0 box -2,-2,2,2
+inst oil/r1/m literal origin 29,-39 rot 0
+inst oil/r2 module origin 37,-39 rot 0 box -2,-2,2,2
+inst oil/r2/m literal origin 37,-39 rot 0
+inst oil/r3 module origin 45,-39 rot 0 box -2,-2,2,2
+inst oil/r3/m literal origin 45,-39 rot 0
+inst oil/su module origin 50,-27 rot 0 box -1,-1,1,1
+inst oil/su/m literal origin 50,-27 rot 0
+inst oilcoal module origin 14,-17 rot 0 box 0,0,2,0
+inst oilcoal/l literal origin 14,-17 rot 0
+inst sea module origin -21,-45 rot 0 box 0,0,0,0
+inst sea/m literal origin -21,-45 rot 0
+inst w1 module origin 6,-10 rot 0 box -1,-1,1,1
+inst w1/m literal origin 6,-10 rot 0
+inst w2 module origin 11,-10 rot 0 box -1,-1,1,1
+inst w2/m literal origin 11,-10 rot 0
+inst w3 module origin 16,-10 rot 0 box -1,-1,1,1
+inst w3/m literal origin 16,-10 rot 0
+net coal
+net crude
+net oil/c
+net oil/g
+net oil/k
+net oil/p
+net oil/s
+net oil/w
+net p
+net s
+net water
+cover power
+cover stands
+e coal3/m/m electric-mining-drill 48,44 resource=coal
+e coal4/m/m electric-mining-drill 51,53 resource=coal
+e coalbox/a passive-provider-chest 48,42
+e coalbox/b passive-provider-chest 51,51

@@ -14,8 +14,8 @@ One line each. **Finished** means: stands anywhere, ports and rates written, par
 | LabRow<p1, p2, n, use> | `modules/labs.fk` | labs on one belt of two packs | compiles complete at 12; its proof is F4's play |
 | **SmeltRow**<makes, from, n> | `modules/smelt.fk` | furnaces on a belt with coal: steel, or plates from ore | **finished** for steel: 30 a minute at n = 8 and 60 at 16 (as worked out), steady for 7 minutes, at -110,-120 and 90,-150. Test: `modules/tests/smelt.fk`, `lab/bench.sh`. Plates from ore not benched |
 | **OilWorks** | `modules/oil.fk` | plastic and sulfur from crude, water and coal: three refineries, two plants | **finished** at its one size: 120 plastic a minute with sulfur backed up; 64 and 66 when both run free, which is all the gas (27 a second). Blue science at 30 needs 90 and 15. At -120,-140 |
-| RedCircuits<m, n> | `modules/redcircuits.fk` | red circuits from plates and plastic, asked for 45 a minute | compiles complete; bench playing |
-| BluePacks<m, engines, n> | `modules/blue.fk` | blue packs from red circuits, sulfur, iron and steel, asked for 30 a minute | drawn |
+| **RedCircuits**<m, n> | `modules/redcircuits.fk` | red circuits from plates and plastic, asked for 45 a minute | **finished** at n = 6: 44 to 46 a minute for 7 minutes, at -120,-140 |
+| **BluePacks**<m, engines, n> | `modules/blue.fk` | blue packs from red circuits, sulfur, iron and steel | **finished** at n = 8, engines = 7: 30 a minute for 7 minutes, at -120,-140 |
 | Reader, Board, Inside, Outside | `modules/loop.fk` | the pieces a mall is written from | parts of FirstMall, not used alone |
 | Bench, PitPair | `opening.fk` | the opening's robot-fed makers and burner pits | scaffolding of F1; shown only there |
 

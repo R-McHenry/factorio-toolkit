@@ -15,7 +15,8 @@ port st: out steel-plate @(94, 115, w) rate=0.5/s
 port br: out stone-brick @(94, 112, w) rate=0.3/s
 net fe: iron -> steel.from
 net sc: stcoal.out -> steel.coal
-net s: steel.out -> st
+port steel_up: out steel-plate @(112, 104, e) rate=0.5/s      # for the blue packs
+net s limited "the mall rests once its stock is full": steel.out -> st, steel_up
 net bc: brcoal.out -> brick.coal
 net b: brick.plate -> br
 net q: quarry.out -> box_.fill

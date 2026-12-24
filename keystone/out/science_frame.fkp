@@ -1,55 +1,67 @@
 fkp 3 science
 area box -60,-40,110,170
-inst labs module origin 52,154 rot 0 box 0,0,35,4
+inst labs module origin 52,154 rot 0 box 0,0,35,6
 inst labs/row stack origin 53,157 rot 0
-inst labs/row/0 module origin 53,157 rot 0 box -1,-3,1,1
+inst labs/row/0 module origin 53,157 rot 0 box -1,-3,1,3
 inst labs/row/0/c literal origin 53,157 rot 0
 inst labs/row/0/m module origin 53,157 rot 0 box -1,-1,1,1
 inst labs/row/0/m/m literal origin 53,157 rot 0
-inst labs/row/1 module origin 56,157 rot 0 box -1,-3,1,1
+inst labs/row/0/s literal origin 53,157 rot 0
+inst labs/row/1 module origin 56,157 rot 0 box -1,-3,1,3
 inst labs/row/1/c literal origin 56,157 rot 0
 inst labs/row/1/m module origin 56,157 rot 0 box -1,-1,1,1
 inst labs/row/1/m/m literal origin 56,157 rot 0
-inst labs/row/2 module origin 59,157 rot 0 box -1,-3,1,1
+inst labs/row/1/s literal origin 56,157 rot 0
+inst labs/row/2 module origin 59,157 rot 0 box -1,-3,1,3
 inst labs/row/2/c literal origin 59,157 rot 0
 inst labs/row/2/m module origin 59,157 rot 0 box -1,-1,1,1
 inst labs/row/2/m/m literal origin 59,157 rot 0
-inst labs/row/3 module origin 62,157 rot 0 box -1,-3,1,1
+inst labs/row/2/s literal origin 59,157 rot 0
+inst labs/row/3 module origin 62,157 rot 0 box -1,-3,1,3
 inst labs/row/3/c literal origin 62,157 rot 0
 inst labs/row/3/m module origin 62,157 rot 0 box -1,-1,1,1
 inst labs/row/3/m/m literal origin 62,157 rot 0
-inst labs/row/4 module origin 65,157 rot 0 box -1,-3,1,1
+inst labs/row/3/s literal origin 62,157 rot 0
+inst labs/row/4 module origin 65,157 rot 0 box -1,-3,1,3
 inst labs/row/4/c literal origin 65,157 rot 0
 inst labs/row/4/m module origin 65,157 rot 0 box -1,-1,1,1
 inst labs/row/4/m/m literal origin 65,157 rot 0
-inst labs/row/5 module origin 68,157 rot 0 box -1,-3,1,1
+inst labs/row/4/s literal origin 65,157 rot 0
+inst labs/row/5 module origin 68,157 rot 0 box -1,-3,1,3
 inst labs/row/5/c literal origin 68,157 rot 0
 inst labs/row/5/m module origin 68,157 rot 0 box -1,-1,1,1
 inst labs/row/5/m/m literal origin 68,157 rot 0
-inst labs/row/6 module origin 71,157 rot 0 box -1,-3,1,1
+inst labs/row/5/s literal origin 68,157 rot 0
+inst labs/row/6 module origin 71,157 rot 0 box -1,-3,1,3
 inst labs/row/6/c literal origin 71,157 rot 0
 inst labs/row/6/m module origin 71,157 rot 0 box -1,-1,1,1
 inst labs/row/6/m/m literal origin 71,157 rot 0
-inst labs/row/7 module origin 74,157 rot 0 box -1,-3,1,1
+inst labs/row/6/s literal origin 71,157 rot 0
+inst labs/row/7 module origin 74,157 rot 0 box -1,-3,1,3
 inst labs/row/7/c literal origin 74,157 rot 0
 inst labs/row/7/m module origin 74,157 rot 0 box -1,-1,1,1
 inst labs/row/7/m/m literal origin 74,157 rot 0
-inst labs/row/8 module origin 77,157 rot 0 box -1,-3,1,1
+inst labs/row/7/s literal origin 74,157 rot 0
+inst labs/row/8 module origin 77,157 rot 0 box -1,-3,1,3
 inst labs/row/8/c literal origin 77,157 rot 0
 inst labs/row/8/m module origin 77,157 rot 0 box -1,-1,1,1
 inst labs/row/8/m/m literal origin 77,157 rot 0
-inst labs/row/9 module origin 80,157 rot 0 box -1,-3,1,1
+inst labs/row/8/s literal origin 77,157 rot 0
+inst labs/row/9 module origin 80,157 rot 0 box -1,-3,1,3
 inst labs/row/9/c literal origin 80,157 rot 0
 inst labs/row/9/m module origin 80,157 rot 0 box -1,-1,1,1
 inst labs/row/9/m/m literal origin 80,157 rot 0
-inst labs/row/10 module origin 83,157 rot 0 box -1,-3,1,1
+inst labs/row/9/s literal origin 80,157 rot 0
+inst labs/row/10 module origin 83,157 rot 0 box -1,-3,1,3
 inst labs/row/10/c literal origin 83,157 rot 0
 inst labs/row/10/m module origin 83,157 rot 0 box -1,-1,1,1
 inst labs/row/10/m/m literal origin 83,157 rot 0
-inst labs/row/11 module origin 86,157 rot 0 box -1,-3,1,1
+inst labs/row/10/s literal origin 83,157 rot 0
+inst labs/row/11 module origin 86,157 rot 0 box -1,-3,1,3
 inst labs/row/11/c literal origin 86,157 rot 0
 inst labs/row/11/m module origin 86,157 rot 0 box -1,-1,1,1
 inst labs/row/11/m/m literal origin 86,157 rot 0
+inst labs/row/11/s literal origin 86,157 rot 0
 inst sci module origin 92,150 rot 2 box 0,0,43,24
 inst sci/blt module origin 78,143 rot 2 box -1,-1,1,1
 inst sci/blt/m literal origin 78,143 rot 2
@@ -114,30 +126,56 @@ net fe
 net g
 net labs/a_
 net labs/b_
-net labs/row/0/p1
-net labs/row/0/p2
-net labs/row/1/p1
-net labs/row/1/p2
-net labs/row/2/p1
-net labs/row/2/p2
-net labs/row/3/p1
-net labs/row/3/p2
-net labs/row/4/p1
-net labs/row/4/p2
-net labs/row/5/p1
-net labs/row/5/p2
-net labs/row/6/p1
-net labs/row/6/p2
-net labs/row/7/p1
-net labs/row/7/p2
-net labs/row/8/p1
-net labs/row/8/p2
-net labs/row/9/p1
-net labs/row/9/p2
-net labs/row/10/p1
-net labs/row/10/p2
-net labs/row/11/p1
-net labs/row/11/p2
+net labs/c_
+net labs/d_
+net labs/row/0/a
+net labs/row/0/b
+net labs/row/0/c_
+net labs/row/0/d
+net labs/row/1/a
+net labs/row/1/b
+net labs/row/1/c_
+net labs/row/1/d
+net labs/row/2/a
+net labs/row/2/b
+net labs/row/2/c_
+net labs/row/2/d
+net labs/row/3/a
+net labs/row/3/b
+net labs/row/3/c_
+net labs/row/3/d
+net labs/row/4/a
+net labs/row/4/b
+net labs/row/4/c_
+net labs/row/4/d
+net labs/row/5/a
+net labs/row/5/b
+net labs/row/5/c_
+net labs/row/5/d
+net labs/row/6/a
+net labs/row/6/b
+net labs/row/6/c_
+net labs/row/6/d
+net labs/row/7/a
+net labs/row/7/b
+net labs/row/7/c_
+net labs/row/7/d
+net labs/row/8/a
+net labs/row/8/b
+net labs/row/8/c_
+net labs/row/8/d
+net labs/row/9/a
+net labs/row/9/b
+net labs/row/9/c_
+net labs/row/9/d
+net labs/row/10/a
+net labs/row/10/b
+net labs/row/10/c_
+net labs/row/10/d
+net labs/row/11/a
+net labs/row/11/b
+net labs/row/11/c_
+net labs/row/11/d
 net labs/row/mate0.0
 net labs/row/mate0.1
 net labs/row/mate0.2
@@ -160,6 +198,28 @@ net labs/row/mate1.7
 net labs/row/mate1.8
 net labs/row/mate1.9
 net labs/row/mate1.10
+net labs/row/mate2.0
+net labs/row/mate2.1
+net labs/row/mate2.2
+net labs/row/mate2.3
+net labs/row/mate2.4
+net labs/row/mate2.5
+net labs/row/mate2.6
+net labs/row/mate2.7
+net labs/row/mate2.8
+net labs/row/mate2.9
+net labs/row/mate2.10
+net labs/row/mate3.0
+net labs/row/mate3.1
+net labs/row/mate3.2
+net labs/row/mate3.3
+net labs/row/mate3.4
+net labs/row/mate3.5
+net labs/row/mate3.6
+net labs/row/mate3.7
+net labs/row/mate3.8
+net labs/row/mate3.9
+net labs/row/mate3.10
 net r
 net sci/b
 net sci/cu
@@ -232,62 +292,72 @@ net sci/reds/mate2.3
 net sci/rp
 cover power
 cover stands
-w 0 copper +power/p0 +power/p19
-w 0 copper +power/p0 +power/p27
-w 0 copper +power/p1 +power/p25
-w 0 copper +power/p1 +power/p26
-w 0 copper +power/p2 +power/p13
-w 0 copper +power/p2 +power/p18
-w 0 copper +power/p3 +power/p15
-w 0 copper +power/p3 +power/p16
-w 0 copper +power/p3 +power/p22
-w 0 copper +power/p4 +power/p16
-w 0 copper +power/p4 +power/p17
-w 0 copper +power/p5 +power/p23
-w 0 copper +power/p6 +power/p17
-w 0 copper +power/p6 +power/p25
-w 0 copper +power/p7 +power/p8
-w 0 copper +power/p7 +power/p9
+w 0 copper +power/p0 +power/p22
+w 0 copper +power/p0 +power/p30
+w 0 copper +power/p1 +power/p29
+w 0 copper +power/p2 +power/p14
+w 0 copper +power/p2 +power/p21
+w 0 copper +power/p3 +power/p18
+w 0 copper +power/p3 +power/p19
+w 0 copper +power/p3 +power/p27
+w 0 copper +power/p4 +power/p20
+w 0 copper +power/p4 +power/p28
+w 0 copper +power/p5 +power/p18
+w 0 copper +power/p6 +power/p7
+w 0 copper +power/p6 +power/p8
+w 0 copper +power/p6 +power/p23
+w 0 copper +power/p7 +power/p15
+w 0 copper +power/p7 +power/p24
+w 0 copper +power/p8 +power/p9
 w 0 copper +power/p8 +power/p20
-w 0 copper +power/p9 +power/p10
-w 0 copper +power/p10 +power/p11
-w 0 copper +power/p11 +power/p21
-w 0 copper +power/p12 +power/p14
-w 0 copper +power/p12 +power/p22
-w 0 copper +power/p13 +power/p19
-w 0 copper +power/p13 +power/p26
-w 0 copper +power/p14 +stands/p95
-w 0 copper +power/p15 +power/p23
-w 0 copper +power/p16 +power/p24
-w 0 copper +power/p21 +power/p27
+w 0 copper +power/p8 +power/p25
+w 0 copper +power/p9 +power/p26
+w 0 copper +power/p10 +power/p16
+w 0 copper +power/p10 +power/p31
+w 0 copper +power/p10 +power/p32
+w 0 copper +power/p11 +power/p17
+w 0 copper +power/p11 +power/p19
+w 0 copper +power/p12 +power/p27
+w 0 copper +power/p12 +power/p28
+w 0 copper +power/p13 +power/p20
+w 0 copper +power/p14 +power/p22
+w 0 copper +power/p14 +power/p29
+w 0 copper +power/p17 +stands/p95
+w 0 copper +power/p26 +power/p32
+w 0 copper +power/p30 +power/p31
 w 0 copper +stands/p87 +stands/p95
 e +power/p0 small-electric-pole 85,144 power=0
 e +power/p1 small-electric-pole 76,141 power=0
 e +power/p2 small-electric-pole 82,134 power=0
-e +power/p3 small-electric-pole 61,135 power=0
-e +power/p4 small-electric-pole 61,148 power=0
-e +power/p5 small-electric-pole 68,131 power=0
-e +power/p6 small-electric-pole 68,144 power=0
-e +power/p7 small-electric-pole 63,155 power=0
-e +power/p8 small-electric-pole 58,155 power=0
-e +power/p9 small-electric-pole 69,155 power=0
-e +power/p10 small-electric-pole 75,155 power=0
-e +power/p11 small-electric-pole 81,155 power=0
-e +power/p12 small-electric-pole 57,131 power=0
-e +power/p13 small-electric-pole 80,138 power=0
-e +power/p14 small-electric-pole 62,129 power=0
-e +power/p15 small-electric-pole 66,135 power=0
-e +power/p16 small-electric-pole 62,142 power=0
-e +power/p17 small-electric-pole 66,148 power=0
-e +power/p18 small-electric-pole 85,130 power=0
-e +power/p19 small-electric-pole 83,139 power=0
-e +power/p20 small-electric-pole 55,155 power=0
-e +power/p21 small-electric-pole 84,155 power=0
-e +power/p22 small-electric-pole 58,135 power=0
-e +power/p23 small-electric-pole 69,135 power=0
-e +power/p24 small-electric-pole 60,142 power=0
-e +power/p25 small-electric-pole 72,146 power=0
-e +power/p26 small-electric-pole 80,142 power=0
-e +power/p27 small-electric-pole 85,148 power=0
+e +power/p3 small-electric-pole 64,135 power=0
+e +power/p4 small-electric-pole 64,148 power=0
+e +power/p5 small-electric-pole 57,131 power=0
+e +power/p6 small-electric-pole 63,155 power=0
+e +power/p7 small-electric-pole 58,155 power=0
+e +power/p8 small-electric-pole 69,155 power=0
+e +power/p9 small-electric-pole 75,155 power=0
+e +power/p10 small-electric-pole 81,155 power=0
+e +power/p11 small-electric-pole 68,131 power=0
+e +power/p12 small-electric-pole 60,144 power=0
+e +power/p13 small-electric-pole 68,144 power=0
+e +power/p14 small-electric-pole 80,138 power=0
+e +power/p15 small-electric-pole 51,157 power=0
+e +power/p16 small-electric-pole 84,159 power=0
+e +power/p17 small-electric-pole 63,129 power=0
+e +power/p18 small-electric-pole 58,135 power=0
+e +power/p19 small-electric-pole 69,135 power=0
+e +power/p20 small-electric-pole 69,148 power=0
+e +power/p21 small-electric-pole 85,130 power=0
+e +power/p22 small-electric-pole 83,139 power=0
+e +power/p23 small-electric-pole 63,159 power=0
+e +power/p24 small-electric-pole 58,159 power=0
+e +power/p25 small-electric-pole 69,159 power=0
+e +power/p26 small-electric-pole 75,159 power=0
+e +power/p27 small-electric-pole 63,142 power=0
+e +power/p28 small-electric-pole 61,148 power=0
+e +power/p29 small-electric-pole 80,142 power=0
+e +power/p30 small-electric-pole 85,148 power=0
+e +power/p31 small-electric-pole 84,153 power=0
+e +power/p32 small-electric-pole 78,159 power=0
 e +stands/p87 medium-electric-pole 65,115
 e +stands/p95 medium-electric-pole 64,123

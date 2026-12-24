@@ -1,0 +1,357 @@
+fkp 3 blue
+area box -60,-60,156,170
+inst blue module origin 91,89 rot 2 box 0,0,45,27
+inst blue/eng stack origin 74,83 rot 2
+inst blue/eng/0 module origin 74,83 rot 2 box -1,-4,1,3
+inst blue/eng/0/a module origin 74,83 rot 2 box -1,-1,1,1
+inst blue/eng/0/a/m literal origin 74,83 rot 2
+inst blue/eng/0/c literal origin 74,83 rot 2
+inst blue/eng/1 module origin 71,83 rot 2 box -1,-4,1,3
+inst blue/eng/1/a module origin 71,83 rot 2 box -1,-1,1,1
+inst blue/eng/1/a/m literal origin 71,83 rot 2
+inst blue/eng/1/c literal origin 71,83 rot 2
+inst blue/eng/2 module origin 68,83 rot 2 box -1,-4,1,3
+inst blue/eng/2/a module origin 68,83 rot 2 box -1,-1,1,1
+inst blue/eng/2/a/m literal origin 68,83 rot 2
+inst blue/eng/2/c literal origin 68,83 rot 2
+inst blue/eng/3 module origin 65,83 rot 2 box -1,-4,1,3
+inst blue/eng/3/a module origin 65,83 rot 2 box -1,-1,1,1
+inst blue/eng/3/a/m literal origin 65,83 rot 2
+inst blue/eng/3/c literal origin 65,83 rot 2
+inst blue/eng/4 module origin 62,83 rot 2 box -1,-4,1,3
+inst blue/eng/4/a module origin 62,83 rot 2 box -1,-1,1,1
+inst blue/eng/4/a/m literal origin 62,83 rot 2
+inst blue/eng/4/c literal origin 62,83 rot 2
+inst blue/eng/5 module origin 59,83 rot 2 box -1,-4,1,3
+inst blue/eng/5/a module origin 59,83 rot 2 box -1,-1,1,1
+inst blue/eng/5/a/m literal origin 59,83 rot 2
+inst blue/eng/5/c literal origin 59,83 rot 2
+inst blue/eng/6 module origin 56,83 rot 2 box -1,-4,1,3
+inst blue/eng/6/a module origin 56,83 rot 2 box -1,-1,1,1
+inst blue/eng/6/a/m literal origin 56,83 rot 2
+inst blue/eng/6/c literal origin 56,83 rot 2
+inst blue/ge module origin 85,77 rot 2 box -1,-1,1,1
+inst blue/ge/m literal origin 85,77 rot 2
+inst blue/pi module origin 85,84 rot 2 box -1,-1,1,1
+inst blue/pi/m literal origin 85,84 rot 2
+inst blue/row stack origin 74,70 rot 2
+inst blue/row/0 module origin 74,70 rot 2 box -1,-4,1,3
+inst blue/row/0/a module origin 74,70 rot 2 box -1,-1,1,1
+inst blue/row/0/a/m literal origin 74,70 rot 2
+inst blue/row/0/c literal origin 74,70 rot 2
+inst blue/row/1 module origin 71,70 rot 2 box -1,-4,1,3
+inst blue/row/1/a module origin 71,70 rot 2 box -1,-1,1,1
+inst blue/row/1/a/m literal origin 71,70 rot 2
+inst blue/row/1/c literal origin 71,70 rot 2
+inst blue/row/2 module origin 68,70 rot 2 box -1,-4,1,3
+inst blue/row/2/a module origin 68,70 rot 2 box -1,-1,1,1
+inst blue/row/2/a/m literal origin 68,70 rot 2
+inst blue/row/2/c literal origin 68,70 rot 2
+inst blue/row/3 module origin 65,70 rot 2 box -1,-4,1,3
+inst blue/row/3/a module origin 65,70 rot 2 box -1,-1,1,1
+inst blue/row/3/a/m literal origin 65,70 rot 2
+inst blue/row/3/c literal origin 65,70 rot 2
+inst blue/row/4 module origin 62,70 rot 2 box -1,-4,1,3
+inst blue/row/4/a module origin 62,70 rot 2 box -1,-1,1,1
+inst blue/row/4/a/m literal origin 62,70 rot 2
+inst blue/row/4/c literal origin 62,70 rot 2
+inst blue/row/5 module origin 59,70 rot 2 box -1,-4,1,3
+inst blue/row/5/a module origin 59,70 rot 2 box -1,-1,1,1
+inst blue/row/5/a/m literal origin 59,70 rot 2
+inst blue/row/5/c literal origin 59,70 rot 2
+inst blue/row/6 module origin 56,70 rot 2 box -1,-4,1,3
+inst blue/row/6/a module origin 56,70 rot 2 box -1,-1,1,1
+inst blue/row/6/a/m literal origin 56,70 rot 2
+inst blue/row/6/c literal origin 56,70 rot 2
+inst blue/row/7 module origin 53,70 rot 2 box -1,-4,1,3
+inst blue/row/7/a module origin 53,70 rot 2 box -1,-1,1,1
+inst blue/row/7/a/m literal origin 53,70 rot 2
+inst blue/row/7/c literal origin 53,70 rot 2
+inst red module origin 106,62 rot 0 box 0,0,45,22
+inst red/c1 module origin 112,65 rot 0 box -1,-1,1,1
+inst red/c1/m literal origin 112,65 rot 0
+inst red/c2 module origin 112,72 rot 0 box -1,-1,1,1
+inst red/c2/m literal origin 112,72 rot 0
+inst red/c3 module origin 112,79 rot 0 box -1,-1,1,1
+inst red/c3/m literal origin 112,79 rot 0
+inst red/g1 module origin 116,65 rot 0 box -1,-1,1,1
+inst red/g1/m literal origin 116,65 rot 0
+inst red/g2 module origin 116,72 rot 0 box -1,-1,1,1
+inst red/g2/m literal origin 116,72 rot 0
+inst red/row stack origin 130,71 rot 0
+inst red/row/0 module origin 130,71 rot 0 box -1,-4,1,3
+inst red/row/0/a module origin 130,71 rot 0 box -1,-1,1,1
+inst red/row/0/a/m literal origin 130,71 rot 0
+inst red/row/0/c literal origin 130,71 rot 0
+inst red/row/1 module origin 133,71 rot 0 box -1,-4,1,3
+inst red/row/1/a module origin 133,71 rot 0 box -1,-1,1,1
+inst red/row/1/a/m literal origin 133,71 rot 0
+inst red/row/1/c literal origin 133,71 rot 0
+inst red/row/2 module origin 136,71 rot 0 box -1,-4,1,3
+inst red/row/2/a module origin 136,71 rot 0 box -1,-1,1,1
+inst red/row/2/a/m literal origin 136,71 rot 0
+inst red/row/2/c literal origin 136,71 rot 0
+inst red/row/3 module origin 139,71 rot 0 box -1,-4,1,3
+inst red/row/3/a module origin 139,71 rot 0 box -1,-1,1,1
+inst red/row/3/a/m literal origin 139,71 rot 0
+inst red/row/3/c literal origin 139,71 rot 0
+inst red/row/4 module origin 142,71 rot 0 box -1,-4,1,3
+inst red/row/4/a module origin 142,71 rot 0 box -1,-1,1,1
+inst red/row/4/a/m literal origin 142,71 rot 0
+inst red/row/4/c literal origin 142,71 rot 0
+inst red/row/5 module origin 145,71 rot 0 box -1,-4,1,3
+inst red/row/5/a module origin 145,71 rot 0 box -1,-1,1,1
+inst red/row/5/a/m literal origin 145,71 rot 0
+inst red/row/5/c literal origin 145,71 rot 0
+net blue/e
+net blue/eng/0/f
+net blue/eng/0/l
+net blue/eng/0/p
+net blue/eng/0/r
+net blue/eng/1/f
+net blue/eng/1/l
+net blue/eng/1/p
+net blue/eng/1/r
+net blue/eng/2/f
+net blue/eng/2/l
+net blue/eng/2/p
+net blue/eng/2/r
+net blue/eng/3/f
+net blue/eng/3/l
+net blue/eng/3/p
+net blue/eng/3/r
+net blue/eng/4/f
+net blue/eng/4/l
+net blue/eng/4/p
+net blue/eng/4/r
+net blue/eng/5/f
+net blue/eng/5/l
+net blue/eng/5/p
+net blue/eng/5/r
+net blue/eng/6/f
+net blue/eng/6/l
+net blue/eng/6/p
+net blue/eng/6/r
+net blue/eng/mate0.0
+net blue/eng/mate0.1
+net blue/eng/mate0.2
+net blue/eng/mate0.3
+net blue/eng/mate0.4
+net blue/eng/mate0.5
+net blue/eng/mate1.0
+net blue/eng/mate1.1
+net blue/eng/mate1.2
+net blue/eng/mate1.3
+net blue/eng/mate1.4
+net blue/eng/mate1.5
+net blue/eng/mate2.0
+net blue/eng/mate2.1
+net blue/eng/mate2.2
+net blue/eng/mate2.3
+net blue/eng/mate2.4
+net blue/eng/mate2.5
+net blue/eng/mate3.0
+net blue/eng/mate3.1
+net blue/eng/mate3.2
+net blue/eng/mate3.3
+net blue/eng/mate3.4
+net blue/eng/mate3.5
+net blue/fe
+net blue/g
+net blue/o
+net blue/p
+net blue/r
+net blue/row/0/f
+net blue/row/0/l
+net blue/row/0/p
+net blue/row/0/r
+net blue/row/1/f
+net blue/row/1/l
+net blue/row/1/p
+net blue/row/1/r
+net blue/row/2/f
+net blue/row/2/l
+net blue/row/2/p
+net blue/row/2/r
+net blue/row/3/f
+net blue/row/3/l
+net blue/row/3/p
+net blue/row/3/r
+net blue/row/4/f
+net blue/row/4/l
+net blue/row/4/p
+net blue/row/4/r
+net blue/row/5/f
+net blue/row/5/l
+net blue/row/5/p
+net blue/row/5/r
+net blue/row/6/f
+net blue/row/6/l
+net blue/row/6/p
+net blue/row/6/r
+net blue/row/7/f
+net blue/row/7/l
+net blue/row/7/p
+net blue/row/7/r
+net blue/row/mate0.0
+net blue/row/mate0.1
+net blue/row/mate0.2
+net blue/row/mate0.3
+net blue/row/mate0.4
+net blue/row/mate0.5
+net blue/row/mate0.6
+net blue/row/mate1.0
+net blue/row/mate1.1
+net blue/row/mate1.2
+net blue/row/mate1.3
+net blue/row/mate1.4
+net blue/row/mate1.5
+net blue/row/mate1.6
+net blue/row/mate2.0
+net blue/row/mate2.1
+net blue/row/mate2.2
+net blue/row/mate2.3
+net blue/row/mate2.4
+net blue/row/mate2.5
+net blue/row/mate2.6
+net blue/row/mate3.0
+net blue/row/mate3.1
+net blue/row/mate3.2
+net blue/row/mate3.3
+net blue/row/mate3.4
+net blue/row/mate3.5
+net blue/row/mate3.6
+net blue/s
+net blue/st
+net circuits
+net copper
+net iron
+net p
+net pl
+net red/cu
+net red/fe
+net red/gc
+net red/k1
+net red/k2
+net red/k3
+net red/o
+net red/pl
+net red/row/0/f
+net red/row/0/l
+net red/row/0/p
+net red/row/0/r
+net red/row/1/f
+net red/row/1/l
+net red/row/1/p
+net red/row/1/r
+net red/row/2/f
+net red/row/2/l
+net red/row/2/p
+net red/row/2/r
+net red/row/3/f
+net red/row/3/l
+net red/row/3/p
+net red/row/3/r
+net red/row/4/f
+net red/row/4/l
+net red/row/4/p
+net red/row/4/r
+net red/row/5/f
+net red/row/5/l
+net red/row/5/p
+net red/row/5/r
+net red/row/mate0.0
+net red/row/mate0.1
+net red/row/mate0.2
+net red/row/mate0.3
+net red/row/mate0.4
+net red/row/mate1.0
+net red/row/mate1.1
+net red/row/mate1.2
+net red/row/mate1.3
+net red/row/mate1.4
+net red/row/mate2.0
+net red/row/mate2.1
+net red/row/mate2.2
+net red/row/mate2.3
+net red/row/mate2.4
+net red/row/mate3.0
+net red/row/mate3.1
+net red/row/mate3.2
+net red/row/mate3.3
+net red/row/mate3.4
+net steel
+net su
+cover power
+cover stands
+w 0 copper +power/p0 +power/p8
+w 0 copper +power/p0 +power/p25
+w 0 copper +power/p0 +power/p29
+w 0 copper +power/p1 +power/p10
+w 0 copper +power/p1 +power/p11
+w 0 copper +power/p1 +power/p16
+w 0 copper +power/p1 +power/p20
+w 0 copper +power/p2 +power/p7
+w 0 copper +power/p2 +power/p12
+w 0 copper +power/p2 +power/p16
+w 0 copper +power/p3 +power/p11
+w 0 copper +power/p3 +power/p17
+w 0 copper +power/p3 +power/p22
+w 0 copper +power/p4 +power/p9
+w 0 copper +power/p4 +power/p13
+w 0 copper +power/p4 +power/p17
+w 0 copper +power/p5 +power/p14
+w 0 copper +power/p5 +power/p19
+w 0 copper +power/p5 +power/p27
+w 0 copper +power/p6 +power/p21
+w 0 copper +power/p6 +power/p32
+w 0 copper +power/p7 +power/p18
+w 0 copper +power/p7 +power/p24
+w 0 copper +power/p8 +power/p26
+w 0 copper +power/p11 +power/p23
+w 0 copper +power/p13 +stands/p76
+w 0 copper +power/p14 +power/p15
+w 0 copper +power/p19 +power/p28
+w 0 copper +power/p21 +power/p22
+w 0 copper +power/p26 +power/p30
+w 0 copper +power/p27 +power/p29
+w 0 copper +power/p30 +power/p31
+w 0 copper +power/p31 +power/p32
+w 0 copper +stands/p75 +stands/p76
+w 0 copper +stands/p76 +stands/p78
+e +power/p0 medium-electric-pole 113,68 power=0
+e +power/p1 medium-electric-pole 71,72 power=0
+e +power/p2 medium-electric-pole 62,72 power=0
+e +power/p3 medium-electric-pole 71,85 power=0
+e +power/p4 medium-electric-pole 62,85 power=0
+e +power/p5 medium-electric-pole 133,69 power=0
+e +power/p6 medium-electric-pole 85,80 power=0
+e +power/p7 medium-electric-pole 56,72 power=0
+e +power/p8 medium-electric-pole 112,75 power=0
+e +power/p9 medium-electric-pole 59,79 power=0
+e +power/p10 medium-electric-pole 71,66 power=0
+e +power/p11 medium-electric-pole 71,78 power=0
+e +power/p12 medium-electric-pole 62,66 power=0
+e +power/p13 medium-electric-pole 56,85 power=0
+e +power/p14 medium-electric-pole 133,75 power=0
+e +power/p15 medium-electric-pole 142,75 power=0
+e +power/p16 medium-electric-pole 68,72 power=0
+e +power/p17 medium-electric-pole 68,85 power=0
+e +power/p18 medium-electric-pole 56,66 power=0
+e +power/p19 medium-electric-pole 135,66 power=0
+e +power/p20 medium-electric-pole 78,69 power=0
+e +power/p21 medium-electric-pole 80,82 power=0
+e +power/p22 medium-electric-pole 78,82 power=0
+e +power/p23 medium-electric-pole 68,78 power=0
+e +power/p24 medium-electric-pole 53,72 power=0
+e +power/p25 medium-electric-pole 111,63 power=0
+e +power/p26 medium-electric-pole 112,76 power=0
+e +power/p27 medium-electric-pole 126,68 power=0
+e +power/p28 medium-electric-pole 143,66 power=0
+e +power/p29 medium-electric-pole 119,63 power=0
+e +power/p30 medium-electric-pole 103,76 power=0
+e +power/p31 medium-electric-pole 95,80 power=0
+e +power/p32 medium-electric-pole 90,73 power=0
+e +stands/p75 medium-electric-pole 49,88
+e +stands/p76 medium-electric-pole 57,92
+e +stands/p78 medium-electric-pole 65,96

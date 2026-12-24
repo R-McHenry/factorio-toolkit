@@ -1,0 +1,23 @@
+# F6: oil, red circuits and blue packs, up to the research that gives new roboports.
+from f5
+[ # the last hub of the yard gives its request chest, two of its benches their chests; the spider stands clear
+  game --file spider.lua go 90,30
+  at +5s
+  when arrived kit-spider
+  decon 25,0,25,0
+  decon 31,0,31,0
+  decon 25,6,25,6
+]
+research automation-2 fast-inserter electric-energy-distribution-1 advanced-material-processing engine fluid-handling oil-gathering plastics sulfur-processing advanced-circuit battery chemical-science-pack advanced-oil-processing lubricant electric-engine robotics construction-robotics
+paste out/oil_frame.fkp @0,0 ghosts
+paste out/blue_frame.fkp @0,0 ghosts
+[ c: paste out/coal2.fkp @0,0 ghosts
+  o: paste out/oil.fkp @0,0 ghosts               # the pumpjacks' first oil is what unlocks the refineries
+  when research plastics
+  b: paste out/blue.fkp @0,0 ghosts
+  when built c and built o and built b and made chemical-science-pack >= 50
+  save f6a
+  when research construction-robotics
+  save f6
+]
+end 330m

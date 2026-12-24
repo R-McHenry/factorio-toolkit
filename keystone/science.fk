@@ -3,7 +3,7 @@ import RedGreen from "modules/redgreen.fk"
 import LabRow from "modules/labs.fk"
 box (-60, -40) (110, 170)
 sci = RedGreen @(92, 150, rot 2)
-labs = LabRow<p1=automation-science-pack, p2=logistic-science-pack, n=12> @(52, 154)
+labs = LabRow<p1=automation-science-pack, p2=logistic-science-pack, p3=chemical-science-pack, p4=military-science-pack, n=12> @(52, 154)
 port iron: in iron-plate @(100, 126, n) rate=6.25/s
 port copper: in copper-plate @(106, 126, n) rate=1.25/s
 port iron_on: out iron-plate @(100, 152, s) rate=2.5/s      # what science leaves goes on to steel

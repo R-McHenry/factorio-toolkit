@@ -1,11 +1,14 @@
 # F3: the first mall, in the first slot west of the bus, fed by the two trunks.
 import FirstMall from "modules/mall.fk"
-box (-60, -40) (110, 125)
+box (-60, -40) (114, 125)
 mall = FirstMall @(50, 110)
 port iron: in iron-plate @(100, 98, n) rate=6.25/s
 port copper: in copper-plate @(106, 96, n) rate=3.4375/s
 # the lanes run on past the mall for whatever stands further down the bus
 port iron_on: out iron-plate @(100, 125, s) rate=6.25/s
 port copper_on: out copper-plate @(106, 125, s) rate=1.25/s
-net fe limited "the mall rests once its stock is full": iron -> mall.iron, iron_on
-net cu: copper -> mall.copper, copper_on
+# and a branch of each goes east, for what stands north of the trunks
+port iron_up: out iron-plate @(112, 98, e) rate=3/s
+port copper_up: out copper-plate @(112, 101, e) rate=2/s
+net fe limited "the mall rests once its stock is full": iron -> mall.iron, iron_on, iron_up
+net cu limited "the mall rests once its stock is full": copper -> mall.copper, copper_on, copper_up
