@@ -100,7 +100,7 @@ e st4/l/c passive-provider-chest 357,-9
 e st4/l/h fast-inserter 357,-10
 e st/l/b transport-belt 345,-11 S
 e st/l/c passive-provider-chest 345,-9
-e st/l/h fast-inserter 345,-10
+e st/l/h fast-inserter 345,-10 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2500,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
 e ~a/b0 transport-belt 271,-33 S net=a
 e ~a/b1 transport-belt 271,-32 S net=a
 e ~a/b2 transport-belt 271,-31 S net=a
