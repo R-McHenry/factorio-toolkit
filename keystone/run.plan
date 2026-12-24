@@ -2621,10 +2621,10 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry concrete 100 in @289,195 --name steel-chest --slot 11
       when made cargo-landing-pad >= 3
       recipe @286,194 assembling-machine-2 copper-cable
-      when have copper-plate >= 120
+      when have copper-plate >= 170
       carry copper-plate 100 in @289,193 --name steel-chest --slot 12
-      carry copper-plate 20 in @289,193 --name steel-chest --slot 13
-      when have copper-cable >= 240
+      carry copper-plate 70 in @289,193 --name steel-chest --slot 13
+      when have copper-cable >= 290
       recipe @286,194 assembling-machine-2 lightning-rod
       when have steel-plate >= 176
       carry steel-plate 100 in @289,193 --name steel-chest --slot 14
