@@ -22,8 +22,9 @@ i = t.index('["4"] = {'); t = t[:i] + t[i:].replace('["steel-plate"] = 1000', '[
 put("cargo_gleba.lua", least(t))
 fkp("gleba_mark", ["r radar 300,204"])
 # rockets, beside the silo works' water: a plant for explosives, a hand from it into the assembler, three chests that robots fill; and a tap on the sulfur belt
+# (its store lies west, by a belt: beside the bench it stood nine cells outside every port's reach, 360 rockets that no robot could see)
 fkp("rockets", [f"w{x} pipe {x},30" for x in range(67, 73)] + ["x chemical-plant 73,32 recipe=explosives", "xa inserter 72,34 S", "xb inserter 74,34 S", "ca steel-chest 72,35", "cb steel-chest 74,35", "h inserter 75,32 W", "m assembling-machine-2 77,32 recipe=rocket",
-    "mi inserter 77,34 S", "ci steel-chest 77,35", "o inserter 79,32 W", "co passive-provider-chest 80,32", "p medium-electric-pole 73,34", "q medium-electric-pole 76,34", "old medium-electric-pole 65,35",
+    "mi inserter 77,34 S", "ci steel-chest 77,35", "o inserter 79,32 W", "o2 inserter 71,37 E", "co passive-provider-chest 70,37", *[f"b{y} transport-belt 80,{y} S" for y in range(32, 37)], *[f"b{x} transport-belt {x},37 W" for x in range(80, 71, -1)], "p medium-electric-pole 73,34", "q medium-electric-pole 76,34", "old medium-electric-pole 65,35",
     """t inserter 59,31 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"sulfur","type":"item"}}'""", "tc passive-provider-chest 60,31"], ["old p", "p q"])
 ROCKETS = 360
 arms = ["[ # rockets for the spider: two to a sulfur and a coal, two plates each", "  rk: paste out/rockets.fkp @0,0 ghosts", "  when built rk and research rocketry"]

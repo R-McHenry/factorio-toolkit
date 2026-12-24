@@ -15,7 +15,22 @@ e m assembling-machine-2 77,32 recipe=rocket
 e mi inserter 77,34 S
 e ci steel-chest 77,35
 e o inserter 79,32 W
-e co passive-provider-chest 80,32
+e o2 inserter 71,37 E
+e co passive-provider-chest 70,37
+e b32 transport-belt 80,32 S
+e b33 transport-belt 80,33 S
+e b34 transport-belt 80,34 S
+e b35 transport-belt 80,35 S
+e b36 transport-belt 80,36 S
+e b80 transport-belt 80,37 W
+e b79 transport-belt 79,37 W
+e b78 transport-belt 78,37 W
+e b77 transport-belt 77,37 W
+e b76 transport-belt 76,37 W
+e b75 transport-belt 75,37 W
+e b74 transport-belt 74,37 W
+e b73 transport-belt 73,37 W
+e b72 transport-belt 72,37 W
 e p medium-electric-pole 73,34
 e q medium-electric-pole 76,34
 e old medium-electric-pole 65,35
