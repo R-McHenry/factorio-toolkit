@@ -1,0 +1,26 @@
+-- the bench only: bare ground and power for a module, and hands from endless chests onto its input belts at a stated rate.
+-- ARGS: setup X,Y W H RESEARCH...  |  feed X,Y  ITEM@DX,DY,HANDS ...   (a west-side input at DX,DY of the module; 0.83 a second for each hand, fast ones 2.3 with a trailing f)
+local s, F = game.surfaces.nauvis, game.forces.player
+local x, y = ARGS.words[2]:match("(-?%d+),(-?%d+)") x, y = tonumber(x), tonumber(y)
+if ARGS.words[1] == "setup" then
+  local w, h = tonumber(ARGS.words[3]), tonumber(ARGS.words[4])
+  s.request_to_generate_chunks({x + w / 2, y + h / 2}, 3) s.force_generate_chunk_requests()
+  for _, e in pairs(s.find_entities_filtered{area = {{x - 14, y - 6}, {x + w + 6, y + h + 6}}, type = {"tree", "simple-entity", "resource", "cliff"}}) do e.destroy() end
+  local t = {} for i = x - 14, x + w + 6 do for j = y - 6, y + h + 6 do t[#t + 1] = {name = "grass-1", position = {i, j}} end end s.set_tiles(t)
+  for i = 5, #ARGS.words do F.technologies[ARGS.words[i]].researched = true end
+  rcon.print("ground ready")
+else
+  s.create_entity{name = "electric-energy-interface", position = {x - 13, y + 1}, force = F}
+  for i = 3, #ARGS.words do
+    local item, dx, dy, n, f = ARGS.words[i]:match("([%w-]+)@(-?%d+),(-?%d+),(%d+)(f?)") dx, dy, n = tonumber(dx), tonumber(dy), tonumber(n)
+    for k = 1, 10 do s.create_entity{name = "transport-belt", position = {x + dx - k + 0.5, y + dy + 0.5}, direction = 4, force = F} end
+    for k = 1, n do local up = k % 2 == 1 local px = x + dx - 1 - math.floor((k + 1) / 2) + 0.5
+      s.create_entity{name = f == "f" and "fast-inserter" or "inserter", position = {px, y + dy + (up and -0.5 or 1.5)}, direction = up and 0 or 8, force = F}
+      s.create_entity{name = "infinity-chest", position = {px, y + dy + (up and -1.5 or 2.5)}, force = F}.set_infinity_container_filter(1, {name = item, count = 100, mode = "at-least"}) end
+    local last for k = 0, 2 do last = s.create_entity{name = "medium-electric-pole", position = {x + dx - 0.5 - k * 5, y + dy - 1.5 + (k > 0 and 0 or 0)}, force = F} end
+  end
+  for j = 0, tonumber(ARGS.kv.h or 24), 6 do s.create_entity{name = 'medium-electric-pole', position = {x - 11.5, y + j + 0.5}, force = F} end
+  local a, n = {}, 0 for _, p in pairs(s.find_entities_filtered{type = "electric-pole", area = {{x - 15, y - 6}, {x + 60, y + 40}}}) do a[p.electric_network_id] = (a[p.electric_network_id] or 0) + 1 end
+  for _ in pairs(a) do n = n + 1 end
+  rcon.print(n == 1 and "fed, one power network" or "NOT A TEST: " .. n .. " power networks " .. serpent.line(a))
+end

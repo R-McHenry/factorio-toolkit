@@ -6,7 +6,7 @@ name, (key, vals) = sys.argv[1], sys.argv[2].split("=")
 force(research="logistics"); os.makedirs(os.path.join(ROOT, ".game", "mod"), exist_ok=True); bad = 0
 for v in vals.split(","):
     d = elaborate(os.path.join(HERE, "modules", "tests", name + ".fk"), {key: int(v)}); t = asks(d)
-    r = route(d, standing_layout(d), t); j = judge(d, r.layout, t, routed=r)
+    r = route(d, standing_layout(d), t, options=Options(effort=Scoped(Effort(lanes=True, ground=True, inserters=("inserter", "long-handed-inserter"), tier="transport-belt")))); j = judge(d, r.layout, t, routed=r)
     f = [x for x in (*d.findings, *j.findings) if not x.warning]; bad += bool(f) or not j.verdict.complete
     w = place_wires(d, r.layout, pole=POLE); f += [x for x in w.findings if not x.warning]; bad += bool(w.findings and f)
     c = place_poles(w.layout, pole=POLE, standing=[k for k, e in w.layout.entities.items() if is_pole(e)]); lay = merge(w.layout, c.layout)

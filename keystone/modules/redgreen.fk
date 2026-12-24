@@ -1,0 +1,28 @@
+# RedGreen: red and green science from plates alone, 30 of each a minute with assembling-machine-1.
+#   iron    in,  west side, row 6    3.75 a second
+#   copper  in,  west side, row 18   1.25 a second
+#   red, green out, east side, row 10, a lane each   0.5 a second each
+import Assembler from "machines.fk"
+import AsmCellLR from "rows.fk"
+module RedGreen<m = assembling-machine-1> box (0, 0) (43, 24) {
+  ge1 = Assembler<entity=$m, recipe=iron-gear-wheel> @(7, 4)
+  ge2 = Assembler<entity=$m, recipe=iron-gear-wheel> @(7, 10)
+  cab = Assembler<entity=$m, recipe=copper-cable> @(7, 18)
+  cir = Assembler<entity=$m, recipe=electronic-circuit> @(11, 18)
+  ins = Assembler<entity=$m, recipe=inserter> @(14, 12)
+  blt = Assembler<entity=$m, recipe=transport-belt> @(14, 7)
+  reds = Stack<cell=AsmCellLR, entity=$m, recipe=automation-science-pack, l=iron-gear-wheel, r=copper-plate, out=automation-science-pack, n=5> @(22, 4)
+  greens = Stack<cell=AsmCellLR, entity=$m, recipe=logistic-science-pack, l=inserter, r=transport-belt, out=logistic-science-pack, n=6> @(22, 17)
+  port iron: in iron-plate @(0, 6, w)
+  port copper: in copper-plate @(0, 18, w)
+  port red, green: out automation-science-pack | logistic-science-pack @(43, 10, e)
+  net fe: iron -> ge1.feed, ge2.feed, cir.feed, ins.feed, blt.feed
+  net cu: copper -> cab.feed, reds[0].r_in
+  net kb: cab.take -> cir.feed
+  net gc: cir.take -> ins.feed
+  net g: ge1.take, ge2.take -> reds[0].l_in, ins.feed, blt.feed
+  net i: ins.take -> greens[0].l_in
+  net b: blt.take -> greens[0].r_in
+  net rp: reds[-1].p_out -> red
+  net gp: greens[-1].p_out -> green
+}

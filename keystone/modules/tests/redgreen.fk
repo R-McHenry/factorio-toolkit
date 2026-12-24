@@ -1,0 +1,10 @@
+import RedGreen from "../redgreen.fk"
+param n = 1
+s = RedGreen @(0, 0)
+port iron: in iron-plate @(0, 6, w) rate=3.75/s
+port copper: in copper-plate @(0, 18, w) rate=1.25/s
+port red, green: out automation-science-pack | logistic-science-pack @(43, 10, e)
+net a: iron -> s.iron
+net b: copper -> s.copper
+net r: s.red -> red
+net g: s.green -> green
