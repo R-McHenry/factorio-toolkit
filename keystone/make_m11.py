@@ -4,9 +4,11 @@ from make_m10 import GUARD, goods
 MORE = [(316, -242), (262, -234), (206, -222), (174, -196), (418, -174), (148, -118), (100, -130), (60, -130), (22, -120), (22, -78)]
 if __name__ == "__main__":
     F = [read_layout(os.path.join(OUT, n + ".fkp")) for n in "m11a m11a_gp m11a_mine m11a_frame m11a_ports m11a_water m11b m11b_frame m11b_ports m11c m11c_frame m10a m10a_frame m10a_ports m10b m10b_frame".split()]; busy = set().union(*(cells(l) for l in F)) | Stands("h17.json").cells | HARD
-    for x, y in MORE:
-        hit = rect(x - 1, y - 1, x + 7, y + 5) & busy
-        if hit: print("guard", (x, y), "on something:", sorted(hit)[:4])
+    def free(x, y):      # the nearest ground with room for twelve and an aisle round them
+        for d in sorted(((a, b) for a in range(-24, 25) for b in range(-24, 25)), key=lambda d: d[0] ** 2 + d[1] ** 2):
+            c = rect(x + d[0] - 1, y + d[1] - 1, x + d[0] + 8, y + d[1] + 6)
+            if not c & busy: busy.update(c); return x + d[0], y + d[1]
+    MORE[:] = [free(x, y) for x, y in MORE]; print("guards", MORE)
     paste = lambda n, f, force="": f"  {n}: paste out/{f}.fkp @0,0 ghosts{force}"
     back = lambda port, reach: f"  game --file lua/creep.lua back port={port} reach={reach} keep=" + ";".join(f"{x - 1},{y - 1},{x + 8},{y + 6}" for x, y in GUARD + MORE)
     P = ["# M11: plastic, purple, yellow (written by make_m11.py)", "from m10",

@@ -1,0 +1,13 @@
+import Floor from "../floor.fk"
+param n = 6
+s = Floor @(0, 0)
+port a: in iron-ore @(-1, 38, w) rate=6.3/s
+port a2: in iron-ore @(-1, 41, w) rate=6.3/s
+port b: in copper-ore @(-1, 44, w) rate=1/s
+port c: in calcite @(-1, 47, w) rate=0.3/s
+port o: out space-platform-foundation @(58, 8, e)
+net na: a -> s.iron
+net nz: a2 -> s.iron2
+net nb: b -> s.copper
+net nc: c -> s.calcite
+net no: s.out -> o

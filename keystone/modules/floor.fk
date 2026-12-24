@@ -1,0 +1,35 @@
+# Floor: space platform foundation, 27 a minute, from ore: five foundries cast its 9 steel a second, one its cable. A platform takes thousands of tiles at 20 steel each.
+#   in, west: iron ore rows 38 and 41 (6.3 a second each), copper ore row 44 (1), calcite row 47 (0.3)        out, east: row 8
+import Assembler from "machines.fk"
+import Foundry from "cast.fk"
+module Floor<n = 6> box (0, 0) (57, 48) {
+  im1 = Foundry<recipe=iron-ore-melting> @(8, 31)
+  im2 = Foundry<recipe=iron-ore-melting> @(20, 31)
+  cm = Foundry<recipe=copper-ore-melting> @(34, 31)
+  s1 = Foundry<recipe=casting-steel> @(8, 17)
+  s2 = Foundry<recipe=casting-steel> @(17, 17)
+  s3 = Foundry<recipe=casting-steel> @(26, 17)
+  s4 = Foundry<recipe=casting-steel> @(35, 17)
+  s5 = Foundry<recipe=casting-steel> @(44, 17)
+  cc = Foundry<recipe=casting-copper-cable> @(45, 31)
+  f1 = Assembler<entity=assembling-machine-2, recipe=space-platform-foundation> @(10, 5)
+  f2 = Assembler<entity=assembling-machine-2, recipe=space-platform-foundation> @(18, 5)
+  f3 = Assembler<entity=assembling-machine-2, recipe=space-platform-foundation> @(26, 5)
+  f4 = Assembler<entity=assembling-machine-2, recipe=space-platform-foundation> @(34, 5)
+  f5 = Assembler<entity=assembling-machine-2, recipe=space-platform-foundation> @(42, 5)
+  f6 = Assembler<entity=assembling-machine-2, recipe=space-platform-foundation> @(50, 5)
+  port iron: in iron-ore @(0, 38, w) rate=6.3/s
+  port iron2: in iron-ore @(0, 41, w) rate=6.3/s
+  port copper: in copper-ore @(0, 44, w) rate=1/s
+  port calcite: in calcite @(0, 47, w) rate=0.3/s
+  port out: out space-platform-foundation @(57, 8, e) rate=0.45/s
+  net o: iron -> im1.feed
+  net q: iron2 -> im2.feed
+  net u: copper -> cm.feed
+  net c: calcite -> im1.feed, im2.feed, cm.feed
+  net i: im1.out1, im1.out2, im2.out1, im2.out2 -> s1.in1, s1.in2, s2.in1, s2.in2, s3.in1, s3.in2, s4.in1, s4.in2, s5.in1, s5.in2
+  net m: cm.out1, cm.out2 -> cc.in1, cc.in2
+  net s: s1.take, s2.take, s3.take, s4.take, s5.take -> f1.feed, f2.feed, f3.feed, f4.feed, f5.feed, f6.feed
+  net k: cc.take -> f1.feed, f2.feed, f3.feed, f4.feed, f5.feed, f6.feed
+  net p: f1.take, f2.take, f3.take, f4.take, f5.take, f6.take -> out
+}

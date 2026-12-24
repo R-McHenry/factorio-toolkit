@@ -2084,6 +2084,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     paste out/fuel_tap.fkp @0,0 ghosts
     [ when made requester-chest >= 1 and research logistic-system
       decon -3,-13,-3,-13
+      decon 417,84,417,84
       at +40s
       paste out/cells.fkp @0,0 ghosts
     ]
@@ -3563,7 +3564,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +12m
       game --file lua/creep.lua go port=204,-134 reach=50 blocks=4 rounds=16
       at +12m
-      game --file lua/creep.lua back port=204,-134 reach=70 keep=299,-159,308,-152;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;315,-168,324,-161;359,-197,368,-190;369,-215,378,-208;315,-243,324,-236;261,-235,270,-228;205,-223,214,-216;173,-197,182,-190;417,-175,426,-168;147,-119,156,-112;99,-131,108,-124;59,-131,68,-124;21,-121,30,-114;21,-79,30,-72
+      game --file lua/creep.lua back port=204,-134 reach=70 keep=299,-159,308,-152;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;315,-168,324,-161;359,-197,368,-190;369,-215,378,-208;315,-243,324,-236;261,-235,270,-228;205,-223,214,-216;173,-197,182,-190;413,-178,422,-171;147,-119,156,-112;99,-131,108,-124;59,-131,68,-124;21,-121,30,-114;21,-79,30,-72
       at +3m
       m11_p: paste out/m11a_ports.fkp @0,0 ghosts
       m11_f: paste out/m11a_frame.fkp @0,0 ghosts
@@ -3588,8 +3589,8 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/arm.lua 173,-197,181,-191 firearm-magazine=15
       at +1m
       when have gun-turret >= 12
-      paste out/guns12.fkp @418,-174 ghosts force
-      game --file lua/arm.lua 417,-175,425,-169 firearm-magazine=15
+      paste out/guns12.fkp @414,-177 ghosts force
+      game --file lua/arm.lua 413,-178,421,-172 firearm-magazine=15
       at +1m
       when have gun-turret >= 12
       paste out/guns12.fkp @148,-118 ghosts force

@@ -1,0 +1,15 @@
+# M11d: the floor works south of the near iron field: ore off two of its three belts, which stand full, copper ore off the trunk north of it. Calcite by robot; the floor into stock.
+import Floor from "modules/floor.fk"
+import Store, FromStock from "modules/store.fk"
+box (20, -270) (470, 30)
+fl = Floor @(286, -22)
+cal = FromStock<item=calcite, per_s=0.3> @(286, -26)
+st = Store<item=space-platform-foundation> @(345, -11)
+port fe1: in iron-ore @(271, -37, n) rate=6.5/s
+port fe2: in iron-ore @(272, -50, e) rate=6.5/s
+port cu: in copper-ore @(311, -74, e) rate=1/s
+net a: fe1 -> fl.iron
+net e: fe2 -> fl.iron2
+net b: cu -> fl.copper
+net c: cal.out -> fl.calcite
+net d: fl.out -> st.i

@@ -1,0 +1,728 @@
+fkp 3 m11d
+area box 20,-270,470,30
+inst cal module origin 286,-26 rot 0 box 0,0,2,0
+inst cal/l literal origin 286,-26 rot 0
+inst fl module origin 286,-22 rot 0 box 0,0,57,48
+inst fl/cc module origin 331,9 rot 0 box -2,-2,2,2
+inst fl/cc/m literal origin 331,9 rot 0
+inst fl/cm module origin 320,9 rot 0 box -2,-2,2,2
+inst fl/cm/m literal origin 320,9 rot 0
+inst fl/f1 module origin 296,-17 rot 0 box -1,-1,1,1
+inst fl/f1/m literal origin 296,-17 rot 0
+inst fl/f2 module origin 304,-17 rot 0 box -1,-1,1,1
+inst fl/f2/m literal origin 304,-17 rot 0
+inst fl/f3 module origin 312,-17 rot 0 box -1,-1,1,1
+inst fl/f3/m literal origin 312,-17 rot 0
+inst fl/f4 module origin 320,-17 rot 0 box -1,-1,1,1
+inst fl/f4/m literal origin 320,-17 rot 0
+inst fl/f5 module origin 328,-17 rot 0 box -1,-1,1,1
+inst fl/f5/m literal origin 328,-17 rot 0
+inst fl/f6 module origin 336,-17 rot 0 box -1,-1,1,1
+inst fl/f6/m literal origin 336,-17 rot 0
+inst fl/im1 module origin 294,9 rot 0 box -2,-2,2,2
+inst fl/im1/m literal origin 294,9 rot 0
+inst fl/im2 module origin 306,9 rot 0 box -2,-2,2,2
+inst fl/im2/m literal origin 306,9 rot 0
+inst fl/s1 module origin 294,-5 rot 0 box -2,-2,2,2
+inst fl/s1/m literal origin 294,-5 rot 0
+inst fl/s2 module origin 303,-5 rot 0 box -2,-2,2,2
+inst fl/s2/m literal origin 303,-5 rot 0
+inst fl/s3 module origin 312,-5 rot 0 box -2,-2,2,2
+inst fl/s3/m literal origin 312,-5 rot 0
+inst fl/s4 module origin 321,-5 rot 0 box -2,-2,2,2
+inst fl/s4/m literal origin 321,-5 rot 0
+inst fl/s5 module origin 330,-5 rot 0 box -2,-2,2,2
+inst fl/s5/m literal origin 330,-5 rot 0
+inst st module origin 345,-11 rot 0 box 0,0,0,2
+inst st/l literal origin 345,-11 rot 0
+net a
+net b
+net c
+net d
+net e
+net fl/c
+net fl/i
+net fl/k
+net fl/m
+net fl/o
+net fl/p
+net fl/q
+net fl/s
+net fl/u
+cover power
+cover stands
+e cal/l/b transport-belt 288,-26 S
+e cal/l/h inserter 287,-26 W filters='[{"comparator":"=","index":1,"name":"calcite","quality":"normal"}]' use_filters=true
+e cal/l/req requester-chest 286,-26 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"calcite","quality":"normal"}],"index":1}]}'
+e fl/cc/m/m foundry 331,9 recipe=casting-copper-cable
+e fl/cm/m/m foundry 320,9 recipe=copper-ore-melting
+e fl/f1/m/m assembling-machine-2 296,-17 recipe=space-platform-foundation
+e fl/f2/m/m assembling-machine-2 304,-17 recipe=space-platform-foundation
+e fl/f3/m/m assembling-machine-2 312,-17 recipe=space-platform-foundation
+e fl/f4/m/m assembling-machine-2 320,-17 recipe=space-platform-foundation
+e fl/f5/m/m assembling-machine-2 328,-17 recipe=space-platform-foundation
+e fl/f6/m/m assembling-machine-2 336,-17 recipe=space-platform-foundation
+e fl/im1/m/m foundry 294,9 recipe=iron-ore-melting
+e fl/im2/m/m foundry 306,9 recipe=iron-ore-melting
+e fl/s1/m/m foundry 294,-5 recipe=casting-steel
+e fl/s2/m/m foundry 303,-5 recipe=casting-steel
+e fl/s3/m/m foundry 312,-5 recipe=casting-steel
+e fl/s4/m/m foundry 321,-5 recipe=casting-steel
+e fl/s5/m/m foundry 330,-5 recipe=casting-steel
+e st/l/b transport-belt 345,-11 S
+e st/l/c passive-provider-chest 345,-9
+e st/l/h fast-inserter 345,-10
+e ~a/b0 transport-belt 271,-37 S net=a
+e ~a/b1 transport-belt 271,-36 S net=a
+e ~a/b2 transport-belt 271,-35 S net=a
+e ~a/b3 transport-belt 271,-34 S net=a
+e ~a/b4 transport-belt 271,-33 S net=a
+e ~a/b5 transport-belt 271,-32 S net=a
+e ~a/b6 transport-belt 271,-31 S net=a
+e ~a/b7 transport-belt 271,-30 S net=a
+e ~a/b8 transport-belt 271,-23 S net=a
+e ~a/b9 transport-belt 271,-22 S net=a
+e ~a/b10 transport-belt 271,-21 S net=a
+e ~a/b11 transport-belt 271,-20 S net=a
+e ~a/b12 transport-belt 271,-19 S net=a
+e ~a/b13 transport-belt 271,-18 S net=a
+e ~a/b14 transport-belt 271,-17 S net=a
+e ~a/b15 transport-belt 271,-16 S net=a
+e ~a/b16 transport-belt 271,-15 S net=a
+e ~a/b17 transport-belt 271,-14 S net=a
+e ~a/b18 transport-belt 271,-13 S net=a
+e ~a/b19 transport-belt 271,-12 S net=a
+e ~a/b20 transport-belt 271,-11 S net=a
+e ~a/b21 transport-belt 271,-10 S net=a
+e ~a/b22 transport-belt 271,-9 S net=a
+e ~a/b23 transport-belt 271,-8 S net=a
+e ~a/b24 transport-belt 271,-7 S net=a
+e ~a/b25 transport-belt 271,-6 S net=a
+e ~a/b26 transport-belt 271,-5 S net=a
+e ~a/b27 transport-belt 271,-4 S net=a
+e ~a/b28 transport-belt 271,-3 S net=a
+e ~a/b29 transport-belt 271,-2 S net=a
+e ~a/b30 transport-belt 271,-1 S net=a
+e ~a/b31 transport-belt 271,0 S net=a
+e ~a/b32 transport-belt 271,1 S net=a
+e ~a/b33 transport-belt 271,2 S net=a
+e ~a/b34 transport-belt 271,3 S net=a
+e ~a/b35 transport-belt 271,4 S net=a
+e ~a/b36 transport-belt 271,5 S net=a
+e ~a/b37 transport-belt 271,6 S net=a
+e ~a/b38 transport-belt 271,7 S net=a
+e ~a/b39 transport-belt 271,8 S net=a
+e ~a/b40 transport-belt 271,9 S net=a
+e ~a/b41 transport-belt 271,10 S net=a
+e ~a/b42 transport-belt 271,11 S net=a
+e ~a/b43 transport-belt 271,12 S net=a
+e ~a/b44 transport-belt 271,13 S net=a
+e ~a/b45 transport-belt 271,14 S net=a
+e ~a/b46 transport-belt 271,15 S net=a
+e ~a/b47 transport-belt 271,16 E net=a
+e ~a/b48 transport-belt 272,16 E net=a
+e ~a/b49 transport-belt 273,16 E net=a
+e ~a/b50 transport-belt 274,16 E net=a
+e ~a/b51 transport-belt 275,16 E net=a
+e ~a/b52 transport-belt 276,16 E net=a
+e ~a/b53 transport-belt 277,16 E net=a
+e ~a/b54 transport-belt 278,16 E net=a
+e ~a/b55 transport-belt 279,16 E net=a
+e ~a/p1.b0 transport-belt 286,16 E net=a
+e ~a/p1.b1 transport-belt 287,16 E net=a
+e ~a/p1.b2 transport-belt 288,16 E net=a
+e ~a/p1.b3 transport-belt 289,16 E net=a
+e ~a/p1.b4 transport-belt 290,16 net=a
+e ~a/p1.i0 fast-inserter 291,10 W net=a
+e ~a/p1.u0 underground-belt 290,15 net=a ug=in
+e ~a/p1.u1 underground-belt 290,10 net=a ug=out
+e ~a/u0 underground-belt 271,-29 S net=a ug=in
+e ~a/u1 underground-belt 271,-24 S net=a ug=out
+e ~a/u2 underground-belt 280,16 E net=a ug=in
+e ~a/u3 underground-belt 285,16 E net=a ug=out
+e ~b/b0 transport-belt 311,-74 W net=b
+e ~b/b1 transport-belt 310,-74 W net=b
+e ~b/b2 transport-belt 309,-74 W net=b
+e ~b/b3 transport-belt 308,-74 W net=b
+e ~b/b4 transport-belt 307,-74 W net=b
+e ~b/b5 transport-belt 306,-74 S net=b
+e ~b/b6 transport-belt 306,-73 S net=b
+e ~b/b7 transport-belt 306,-72 S net=b
+e ~b/b8 transport-belt 306,-71 S net=b
+e ~b/b9 transport-belt 306,-70 S net=b
+e ~b/b10 transport-belt 306,-69 S net=b
+e ~b/b11 transport-belt 306,-68 S net=b
+e ~b/b12 transport-belt 306,-67 S net=b
+e ~b/b13 transport-belt 306,-66 S net=b
+e ~b/b14 transport-belt 306,-65 S net=b
+e ~b/b15 transport-belt 306,-64 S net=b
+e ~b/b16 transport-belt 306,-63 S net=b
+e ~b/b17 transport-belt 306,-62 S net=b
+e ~b/b18 transport-belt 306,-61 S net=b
+e ~b/b19 transport-belt 306,-60 S net=b
+e ~b/b20 transport-belt 306,-59 S net=b
+e ~b/b21 transport-belt 306,-58 S net=b
+e ~b/b22 transport-belt 306,-57 S net=b
+e ~b/b23 transport-belt 306,-56 S net=b
+e ~b/b24 transport-belt 306,-55 S net=b
+e ~b/b25 transport-belt 306,-54 S net=b
+e ~b/b26 transport-belt 306,-53 S net=b
+e ~b/b27 transport-belt 306,-52 S net=b
+e ~b/b28 transport-belt 306,-51 S net=b
+e ~b/b29 transport-belt 306,-50 S net=b
+e ~b/b30 transport-belt 306,-49 S net=b
+e ~b/b31 transport-belt 306,-48 S net=b
+e ~b/b32 transport-belt 306,-47 S net=b
+e ~b/b33 transport-belt 306,-46 S net=b
+e ~b/b34 transport-belt 306,-45 S net=b
+e ~b/b35 transport-belt 306,-44 S net=b
+e ~b/b36 transport-belt 306,-43 S net=b
+e ~b/b37 transport-belt 306,-42 S net=b
+e ~b/b38 transport-belt 306,-41 S net=b
+e ~b/b39 transport-belt 306,-40 S net=b
+e ~b/b40 transport-belt 306,-39 S net=b
+e ~b/b41 transport-belt 306,-38 S net=b
+e ~b/b42 transport-belt 306,-37 S net=b
+e ~b/b43 transport-belt 306,-36 S net=b
+e ~b/b44 transport-belt 306,-35 S net=b
+e ~b/b45 transport-belt 306,-34 S net=b
+e ~b/b46 transport-belt 306,-33 S net=b
+e ~b/b47 transport-belt 306,-32 S net=b
+e ~b/b48 transport-belt 306,-25 S net=b
+e ~b/b49 transport-belt 306,-24 S net=b
+e ~b/b50 transport-belt 306,-23 W net=b
+e ~b/b51 transport-belt 305,-23 W net=b
+e ~b/b52 transport-belt 304,-23 W net=b
+e ~b/b53 transport-belt 303,-23 W net=b
+e ~b/b54 transport-belt 302,-23 W net=b
+e ~b/b55 transport-belt 301,-23 W net=b
+e ~b/b56 transport-belt 300,-23 W net=b
+e ~b/b57 transport-belt 299,-23 W net=b
+e ~b/b58 transport-belt 298,-23 W net=b
+e ~b/b59 transport-belt 297,-23 W net=b
+e ~b/b60 transport-belt 296,-23 W net=b
+e ~b/b61 transport-belt 295,-23 W net=b
+e ~b/b62 transport-belt 294,-23 W net=b
+e ~b/b63 transport-belt 293,-23 W net=b
+e ~b/b64 transport-belt 292,-23 W net=b
+e ~b/b65 transport-belt 291,-23 W net=b
+e ~b/b66 transport-belt 290,-23 W net=b
+e ~b/b67 transport-belt 289,-23 W net=b
+e ~b/b68 transport-belt 288,-23 W net=b
+e ~b/b69 transport-belt 287,-23 W net=b
+e ~b/b70 transport-belt 286,-23 W net=b
+e ~b/b71 transport-belt 285,-23 S net=b
+e ~b/b72 transport-belt 285,-22 S net=b
+e ~b/b73 transport-belt 285,-21 S net=b
+e ~b/b74 transport-belt 285,-20 S net=b
+e ~b/b75 transport-belt 285,-19 S net=b
+e ~b/b76 transport-belt 285,-18 S net=b
+e ~b/b77 transport-belt 285,-17 S net=b
+e ~b/b78 transport-belt 285,-16 S net=b
+e ~b/b79 transport-belt 285,-15 S net=b
+e ~b/b80 transport-belt 285,-14 S net=b
+e ~b/b81 transport-belt 285,-13 S net=b
+e ~b/b82 transport-belt 285,-12 S net=b
+e ~b/b83 transport-belt 285,-11 S net=b
+e ~b/b84 transport-belt 285,-10 S net=b
+e ~b/b85 transport-belt 285,-9 S net=b
+e ~b/b86 transport-belt 285,-8 S net=b
+e ~b/b87 transport-belt 285,-7 S net=b
+e ~b/b88 transport-belt 285,-6 S net=b
+e ~b/b89 transport-belt 285,-5 S net=b
+e ~b/b90 transport-belt 285,-4 S net=b
+e ~b/b91 transport-belt 285,-3 S net=b
+e ~b/b92 transport-belt 285,-2 S net=b
+e ~b/b93 transport-belt 285,-1 S net=b
+e ~b/b94 transport-belt 285,0 S net=b
+e ~b/b95 transport-belt 285,1 S net=b
+e ~b/b96 transport-belt 285,2 S net=b
+e ~b/b97 transport-belt 285,3 S net=b
+e ~b/b98 transport-belt 285,4 S net=b
+e ~b/b99 transport-belt 285,5 S net=b
+e ~b/b100 transport-belt 285,6 S net=b
+e ~b/b101 transport-belt 285,7 S net=b
+e ~b/b102 transport-belt 285,8 S net=b
+e ~b/b103 transport-belt 285,9 S net=b
+e ~b/b104 transport-belt 285,10 S net=b
+e ~b/b105 transport-belt 285,11 S net=b
+e ~b/b106 transport-belt 285,12 S net=b
+e ~b/b107 transport-belt 285,13 S net=b
+e ~b/b108 transport-belt 285,14 S net=b
+e ~b/b109 transport-belt 285,21 S net=b
+e ~b/b110 transport-belt 285,22 E net=b
+e ~b/p1.b0 transport-belt 286,22 E net=b
+e ~b/p1.b1 transport-belt 287,22 E net=b
+e ~b/p1.b2 transport-belt 294,22 E net=b
+e ~b/p1.b3 transport-belt 295,22 E net=b
+e ~b/p1.b4 transport-belt 296,22 E net=b
+e ~b/p1.b5 transport-belt 297,22 E net=b
+e ~b/p1.b6 transport-belt 298,22 E net=b
+e ~b/p1.b7 transport-belt 299,22 E net=b
+e ~b/p1.b8 transport-belt 300,22 E net=b
+e ~b/p1.b9 transport-belt 301,22 E net=b
+e ~b/p1.b10 transport-belt 302,22 E net=b
+e ~b/p1.b11 transport-belt 303,22 E net=b
+e ~b/p1.b12 transport-belt 304,22 E net=b
+e ~b/p1.b13 transport-belt 305,22 E net=b
+e ~b/p1.b14 transport-belt 306,22 E net=b
+e ~b/p1.b15 transport-belt 307,22 E net=b
+e ~b/p1.b16 transport-belt 308,22 E net=b
+e ~b/p1.b17 transport-belt 309,22 E net=b
+e ~b/p1.b18 transport-belt 310,22 E net=b
+e ~b/p1.b19 transport-belt 311,22 E net=b
+e ~b/p1.b20 transport-belt 312,22 E net=b
+e ~b/p1.b21 transport-belt 313,22 E net=b
+e ~b/p1.b22 transport-belt 314,22 E net=b
+e ~b/p1.b23 transport-belt 315,22 net=b
+e ~b/p1.b24 transport-belt 315,21 net=b
+e ~b/p1.b25 transport-belt 315,20 net=b
+e ~b/p1.b26 transport-belt 315,19 net=b
+e ~b/p1.b27 transport-belt 315,18 net=b
+e ~b/p1.b28 transport-belt 315,11 net=b
+e ~b/p1.i0 long-handed-inserter 317,11 W net=b
+e ~b/p1.u0 underground-belt 288,22 E net=b ug=in
+e ~b/p1.u1 underground-belt 293,22 E net=b ug=out
+e ~b/p1.u2 underground-belt 315,17 net=b ug=in
+e ~b/p1.u3 underground-belt 315,12 net=b ug=out
+e ~b/u0 underground-belt 306,-31 S net=b ug=in
+e ~b/u1 underground-belt 306,-26 S net=b ug=out
+e ~b/u2 underground-belt 285,15 S net=b ug=in
+e ~b/u3 underground-belt 285,20 S net=b ug=out
+e ~c/b0 transport-belt 288,-25 S net=c
+e ~c/b1 transport-belt 288,-24 W net=c
+e ~c/b2 transport-belt 282,-24 S net=c
+e ~c/b3 transport-belt 282,-23 S net=c
+e ~c/b4 transport-belt 282,-22 S net=c
+e ~c/b5 transport-belt 282,-21 S net=c
+e ~c/b6 transport-belt 282,-20 S net=c
+e ~c/b7 transport-belt 282,-19 S net=c
+e ~c/b8 transport-belt 282,-18 S net=c
+e ~c/b9 transport-belt 282,-17 S net=c
+e ~c/b10 transport-belt 282,-16 S net=c
+e ~c/b11 transport-belt 282,-15 S net=c
+e ~c/b12 transport-belt 282,-14 S net=c
+e ~c/b13 transport-belt 282,-13 S net=c
+e ~c/b14 transport-belt 282,-12 S net=c
+e ~c/b15 transport-belt 282,-11 S net=c
+e ~c/b16 transport-belt 282,-10 S net=c
+e ~c/b17 transport-belt 282,-9 S net=c
+e ~c/b18 transport-belt 282,-8 S net=c
+e ~c/b19 transport-belt 282,-7 S net=c
+e ~c/b20 transport-belt 282,-6 S net=c
+e ~c/b21 transport-belt 282,-5 S net=c
+e ~c/b22 transport-belt 282,-4 S net=c
+e ~c/b23 transport-belt 282,-3 S net=c
+e ~c/b24 transport-belt 282,-2 S net=c
+e ~c/b25 transport-belt 282,-1 S net=c
+e ~c/b26 transport-belt 282,0 S net=c
+e ~c/b27 transport-belt 282,1 S net=c
+e ~c/b28 transport-belt 282,2 S net=c
+e ~c/b29 transport-belt 282,3 S net=c
+e ~c/b30 transport-belt 282,4 S net=c
+e ~c/b31 transport-belt 282,5 S net=c
+e ~c/b32 transport-belt 282,6 S net=c
+e ~c/b33 transport-belt 282,7 S net=c
+e ~c/b34 transport-belt 282,8 S net=c
+e ~c/b35 transport-belt 282,9 S net=c
+e ~c/b36 transport-belt 282,10 S net=c
+e ~c/b37 transport-belt 282,11 S net=c
+e ~c/b38 transport-belt 282,12 S net=c
+e ~c/b39 transport-belt 282,13 S net=c
+e ~c/b40 transport-belt 282,14 S net=c
+e ~c/b41 transport-belt 282,15 S net=c
+e ~c/b42 transport-belt 282,16 S net=c
+e ~c/b43 transport-belt 282,17 S net=c
+e ~c/b44 transport-belt 282,18 S net=c
+e ~c/b45 transport-belt 282,19 S net=c
+e ~c/b46 transport-belt 282,20 S net=c
+e ~c/b47 transport-belt 282,21 S net=c
+e ~c/b48 transport-belt 282,22 S net=c
+e ~c/b49 transport-belt 282,23 S net=c
+e ~c/b50 transport-belt 282,24 S net=c
+e ~c/b51 transport-belt 282,25 E net=c
+e ~c/p1.b0 transport-belt 286,25 E net=c
+e ~c/p1.b1 transport-belt 287,25 E net=c
+e ~c/p1.b2 transport-belt 288,25 E net=c
+e ~c/p1.b3 transport-belt 289,25 net=c
+e ~c/p1.b4 transport-belt 289,24 net=c
+e ~c/p1.b5 transport-belt 289,23 net=c
+e ~c/p1.b6 transport-belt 289,22 net=c
+e ~c/p1.b7 transport-belt 289,21 net=c
+e ~c/p1.b8 transport-belt 289,14 net=c
+e ~c/p1.b9 transport-belt 289,12 net=c
+e ~c/p1.b10 transport-belt 289,11 net=c
+e ~c/p1.b11 transport-belt 290,12 E net=c
+e ~c/p1.b12 transport-belt 291,12 E net=c
+e ~c/p1.b13 transport-belt 292,12 E net=c
+e ~c/p1.b14 transport-belt 293,12 E net=c
+e ~c/p1.b15 transport-belt 294,12 E net=c
+e ~c/p1.b16 transport-belt 295,12 E net=c
+e ~c/p1.b17 transport-belt 296,12 E net=c
+e ~c/p1.b18 transport-belt 297,12 E net=c
+e ~c/p1.b19 transport-belt 298,12 E net=c
+e ~c/p1.b20 transport-belt 299,12 E net=c
+e ~c/p1.b21 transport-belt 300,12 S net=c
+e ~c/p1.b22 transport-belt 300,13 E net=c
+e ~c/p1.b23 transport-belt 308,13 E net=c
+e ~c/p1.b24 transport-belt 309,13 E net=c
+e ~c/p1.b25 transport-belt 310,13 E net=c
+e ~c/p1.b26 transport-belt 311,13 E net=c
+e ~c/p1.b27 transport-belt 312,13 E net=c
+e ~c/p1.b28 transport-belt 313,13 E net=c
+e ~c/p1.b29 transport-belt 314,13 E net=c
+e ~c/p1.b30 transport-belt 315,13 E net=c
+e ~c/p1.b31 transport-belt 316,13 E net=c
+e ~c/p1.b32 transport-belt 317,13 E net=c
+e ~c/p1.b33 transport-belt 318,13 E net=c
+e ~c/p1.b34 transport-belt 308,14 E net=c
+e ~c/p1.i0 long-handed-inserter 291,11 W net=c
+e ~c/p1.i1 fast-inserter 318,12 S net=c
+e ~c/p1.i2 long-handed-inserter 308,12 S net=c
+e ~c/p1.s0 splitter 290,13 net=c
+e ~c/p1.s1 splitter 307,14 E net=c
+e ~c/p1.u0 underground-belt 289,20 net=c ug=in
+e ~c/p1.u1 underground-belt 289,15 net=c ug=out
+e ~c/p1.u2 underground-belt 301,13 E net=c ug=in
+e ~c/p1.u3 underground-belt 306,13 E net=c ug=out
+e ~c/u0 underground-belt 287,-24 W net=c ug=in
+e ~c/u1 underground-belt 283,-24 W net=c ug=out
+e ~c/u2 underground-belt 283,25 E net=c ug=in
+e ~c/u3 underground-belt 285,25 E net=c ug=out
+e ~d/b0 transport-belt 344,-14 S net=d
+e ~d/b1 transport-belt 344,-13 S net=d
+e ~d/b2 transport-belt 344,-12 E net=d
+e ~d/b3 transport-belt 345,-12 S net=d
+e ~d/p1.b0 transport-belt 301,-16 S net=d
+e ~d/p1.b1 transport-belt 301,-15 S net=d
+e ~d/p1.b2 transport-belt 301,-14 E net=d
+e ~d/p1.b3 transport-belt 302,-14 E net=d
+e ~d/p1.b4 transport-belt 303,-14 E net=d
+e ~d/p1.b5 transport-belt 304,-14 E net=d
+e ~d/p1.b6 transport-belt 305,-14 E net=d
+e ~d/p1.b7 transport-belt 306,-14 E net=d
+e ~d/p1.b8 transport-belt 307,-14 E net=d
+e ~d/p1.b9 transport-belt 308,-14 E net=d
+e ~d/p1.b10 transport-belt 309,-14 E net=d
+e ~d/p1.b11 transport-belt 310,-14 E net=d
+e ~d/p1.b12 transport-belt 311,-14 E net=d
+e ~d/p1.b13 transport-belt 312,-14 E net=d
+e ~d/p1.b14 transport-belt 313,-14 E net=d
+e ~d/p1.b15 transport-belt 314,-14 E net=d
+e ~d/p1.b16 transport-belt 315,-14 E net=d
+e ~d/p1.b17 transport-belt 316,-14 E net=d
+e ~d/p1.b18 transport-belt 317,-14 E net=d
+e ~d/p1.b19 transport-belt 318,-14 E net=d
+e ~d/p1.b20 transport-belt 319,-14 E net=d
+e ~d/p1.b21 transport-belt 320,-14 E net=d
+e ~d/p1.b22 transport-belt 321,-14 E net=d
+e ~d/p1.b23 transport-belt 322,-14 E net=d
+e ~d/p1.b24 transport-belt 323,-14 E net=d
+e ~d/p1.b25 transport-belt 324,-14 E net=d
+e ~d/p1.b26 transport-belt 325,-14 E net=d
+e ~d/p1.b27 transport-belt 326,-14 E net=d
+e ~d/p1.b28 transport-belt 327,-14 E net=d
+e ~d/p1.b29 transport-belt 328,-14 E net=d
+e ~d/p1.b30 transport-belt 329,-14 E net=d
+e ~d/p1.b31 transport-belt 330,-14 E net=d
+e ~d/p1.b32 transport-belt 331,-14 E net=d
+e ~d/p1.b33 transport-belt 332,-14 E net=d
+e ~d/p1.b34 transport-belt 333,-14 E net=d
+e ~d/p1.b35 transport-belt 334,-14 E net=d
+e ~d/p1.b36 transport-belt 335,-14 E net=d
+e ~d/p1.b37 transport-belt 336,-14 E net=d
+e ~d/p1.b38 transport-belt 337,-14 E net=d
+e ~d/p1.b39 transport-belt 338,-14 E net=d
+e ~d/p1.b40 transport-belt 339,-14 E net=d
+e ~d/p1.b41 transport-belt 340,-14 E net=d
+e ~d/p1.b42 transport-belt 341,-14 E net=d
+e ~d/p1.b43 transport-belt 342,-14 E net=d
+e ~d/p1.b44 transport-belt 343,-14 E net=d
+e ~d/p1.i0 long-handed-inserter 299,-16 W net=d
+e ~d/p1.i1 fast-inserter 302,-16 E net=d
+e ~d/p1.i2 fast-inserter 312,-15 net=d
+e ~d/p1.i3 fast-inserter 320,-15 net=d
+e ~d/p1.i4 fast-inserter 328,-15 net=d
+e ~d/p1.i5 fast-inserter 336,-15 net=d
+e ~e/b0 transport-belt 272,-50 S net=e
+e ~e/b1 transport-belt 272,-49 S net=e
+e ~e/b2 transport-belt 272,-48 S net=e
+e ~e/b3 transport-belt 272,-47 S net=e
+e ~e/b4 transport-belt 272,-46 S net=e
+e ~e/b5 transport-belt 272,-39 S net=e
+e ~e/b6 transport-belt 272,-38 S net=e
+e ~e/b7 transport-belt 272,-37 S net=e
+e ~e/b8 transport-belt 272,-36 S net=e
+e ~e/b9 transport-belt 272,-35 S net=e
+e ~e/b10 transport-belt 272,-34 S net=e
+e ~e/b11 transport-belt 272,-33 S net=e
+e ~e/b12 transport-belt 272,-32 S net=e
+e ~e/b13 transport-belt 272,-31 S net=e
+e ~e/b14 transport-belt 272,-30 S net=e
+e ~e/b15 transport-belt 272,-29 S net=e
+e ~e/b16 transport-belt 272,-28 S net=e
+e ~e/b17 transport-belt 272,-27 S net=e
+e ~e/b18 transport-belt 272,-26 S net=e
+e ~e/b19 transport-belt 272,-25 S net=e
+e ~e/b20 transport-belt 272,-24 S net=e
+e ~e/b21 transport-belt 272,-23 S net=e
+e ~e/b22 transport-belt 272,-22 S net=e
+e ~e/b23 transport-belt 272,-21 S net=e
+e ~e/b24 transport-belt 272,-20 S net=e
+e ~e/b25 transport-belt 272,-19 S net=e
+e ~e/b26 transport-belt 272,-18 S net=e
+e ~e/b27 transport-belt 272,-17 S net=e
+e ~e/b28 transport-belt 272,-16 S net=e
+e ~e/b29 transport-belt 272,-15 S net=e
+e ~e/b30 transport-belt 272,-14 S net=e
+e ~e/b31 transport-belt 272,-13 S net=e
+e ~e/b32 transport-belt 272,-12 S net=e
+e ~e/b33 transport-belt 272,-11 S net=e
+e ~e/b34 transport-belt 272,-10 S net=e
+e ~e/b35 transport-belt 272,-9 S net=e
+e ~e/b36 transport-belt 272,-8 S net=e
+e ~e/b37 transport-belt 272,-7 S net=e
+e ~e/b38 transport-belt 272,-6 S net=e
+e ~e/b39 transport-belt 272,-5 S net=e
+e ~e/b40 transport-belt 272,-4 S net=e
+e ~e/b41 transport-belt 272,-3 S net=e
+e ~e/b42 transport-belt 272,-2 S net=e
+e ~e/b43 transport-belt 272,-1 S net=e
+e ~e/b44 transport-belt 272,0 S net=e
+e ~e/b45 transport-belt 272,1 S net=e
+e ~e/b46 transport-belt 272,2 S net=e
+e ~e/b47 transport-belt 272,3 S net=e
+e ~e/b48 transport-belt 272,4 S net=e
+e ~e/b49 transport-belt 272,5 S net=e
+e ~e/b50 transport-belt 272,6 S net=e
+e ~e/b51 transport-belt 272,7 S net=e
+e ~e/b52 transport-belt 272,8 S net=e
+e ~e/b53 transport-belt 272,9 S net=e
+e ~e/b54 transport-belt 272,10 S net=e
+e ~e/b55 transport-belt 272,11 S net=e
+e ~e/b56 transport-belt 272,12 S net=e
+e ~e/b57 transport-belt 272,19 E net=e
+e ~e/b58 transport-belt 273,19 E net=e
+e ~e/b59 transport-belt 274,19 E net=e
+e ~e/b60 transport-belt 275,19 E net=e
+e ~e/b61 transport-belt 276,19 E net=e
+e ~e/b62 transport-belt 277,19 E net=e
+e ~e/b63 transport-belt 278,19 E net=e
+e ~e/b64 transport-belt 279,19 E net=e
+e ~e/p1.b0 transport-belt 286,19 E net=e
+e ~e/p1.b1 transport-belt 287,19 E net=e
+e ~e/p1.b2 transport-belt 288,19 E net=e
+e ~e/p1.b3 transport-belt 289,19 E net=e
+e ~e/p1.b4 transport-belt 290,19 E net=e
+e ~e/p1.b5 transport-belt 291,19 E net=e
+e ~e/p1.b6 transport-belt 292,19 E net=e
+e ~e/p1.b7 transport-belt 293,19 E net=e
+e ~e/p1.b8 transport-belt 294,19 E net=e
+e ~e/p1.b9 transport-belt 295,19 E net=e
+e ~e/p1.b10 transport-belt 296,19 E net=e
+e ~e/p1.b11 transport-belt 297,19 E net=e
+e ~e/p1.b12 transport-belt 298,19 E net=e
+e ~e/p1.b13 transport-belt 299,19 E net=e
+e ~e/p1.b14 transport-belt 300,19 E net=e
+e ~e/p1.b15 transport-belt 301,19 E net=e
+e ~e/p1.b16 transport-belt 302,19 net=e
+e ~e/p1.b17 transport-belt 302,18 net=e
+e ~e/p1.b18 transport-belt 302,17 net=e
+e ~e/p1.b19 transport-belt 302,16 net=e
+e ~e/p1.b20 transport-belt 302,15 net=e
+e ~e/p1.b21 transport-belt 302,14 net=e
+e ~e/p1.b22 transport-belt 302,13 net=e
+e ~e/p1.b23 transport-belt 302,12 net=e
+e ~e/p1.b24 transport-belt 302,11 net=e
+e ~e/p1.i0 fast-inserter 303,11 W net=e
+e ~e/u0 underground-belt 272,-45 S net=e ug=in
+e ~e/u1 underground-belt 272,-40 S net=e ug=out
+e ~e/u2 underground-belt 272,13 S net=e ug=in
+e ~e/u3 underground-belt 272,18 S net=e ug=out
+e ~e/u4 underground-belt 280,19 E net=e ug=in
+e ~e/u5 underground-belt 285,19 E net=e ug=out
+e ~fl/i/g0 pipe-to-ground 293,-1 net=fl/i
+e ~fl/i/g1 pipe-to-ground 293,5 S net=fl/i
+e ~fl/i/g2 pipe-to-ground 301,-2 E net=fl/i
+e ~fl/i/g3 pipe-to-ground 296,-2 W net=fl/i
+e ~fl/i/g4 pipe-to-ground 310,-2 E net=fl/i
+e ~fl/i/g5 pipe-to-ground 305,-2 W net=fl/i
+e ~fl/i/g6 pipe-to-ground 319,-2 E net=fl/i
+e ~fl/i/g7 pipe-to-ground 314,-2 W net=fl/i
+e ~fl/i/g8 pipe-to-ground 328,-2 E net=fl/i
+e ~fl/i/g9 pipe-to-ground 323,-2 W net=fl/i
+e ~fl/i/g10 pipe-to-ground 304,6 E net=fl/i
+e ~fl/i/g11 pipe-to-ground 296,6 W net=fl/i
+e ~fl/i/p0 pipe 295,6 net=fl/i
+e ~fl/i/p1 pipe 294,6 net=fl/i
+e ~fl/i/p2 pipe 293,6 net=fl/i
+e ~fl/i/p3 pipe 293,-2 net=fl/i
+e ~fl/i/p4 pipe 295,-2 net=fl/i
+e ~fl/i/p5 pipe 294,-2 net=fl/i
+e ~fl/i/p6 pipe 302,-2 net=fl/i
+e ~fl/i/p7 pipe 304,-2 net=fl/i
+e ~fl/i/p8 pipe 303,-2 net=fl/i
+e ~fl/i/p9 pipe 311,-2 net=fl/i
+e ~fl/i/p10 pipe 313,-2 net=fl/i
+e ~fl/i/p11 pipe 312,-2 net=fl/i
+e ~fl/i/p12 pipe 320,-2 net=fl/i
+e ~fl/i/p13 pipe 322,-2 net=fl/i
+e ~fl/i/p14 pipe 321,-2 net=fl/i
+e ~fl/i/p15 pipe 329,-2 net=fl/i
+e ~fl/i/p16 pipe 331,-2 net=fl/i
+e ~fl/i/p17 pipe 330,-2 net=fl/i
+e ~fl/i/p18 pipe 305,6 net=fl/i
+e ~fl/i/p19 pipe 307,6 net=fl/i
+e ~fl/i/p20 pipe 306,6 net=fl/i
+e ~fl/k/b0 transport-belt 332,5 net=fl/k
+e ~fl/k/b1 transport-belt 332,4 net=fl/k
+e ~fl/k/b2 transport-belt 332,3 net=fl/k
+e ~fl/k/b3 transport-belt 332,2 E net=fl/k
+e ~fl/k/b4 transport-belt 333,2 net=fl/k
+e ~fl/k/b5 transport-belt 333,1 net=fl/k
+e ~fl/k/b6 transport-belt 333,0 net=fl/k
+e ~fl/k/b7 transport-belt 333,-1 net=fl/k
+e ~fl/k/b8 transport-belt 333,-2 net=fl/k
+e ~fl/k/b9 transport-belt 333,-3 net=fl/k
+e ~fl/k/b10 transport-belt 333,-4 net=fl/k
+e ~fl/k/b11 transport-belt 333,-5 net=fl/k
+e ~fl/k/b12 transport-belt 333,-6 net=fl/k
+e ~fl/k/b13 transport-belt 333,-7 net=fl/k
+e ~fl/k/b14 transport-belt 333,-8 net=fl/k
+e ~fl/k/b15 transport-belt 333,-9 net=fl/k
+e ~fl/k/b16 transport-belt 333,-16 net=fl/k
+e ~fl/k/b17 transport-belt 333,-17 W net=fl/k
+e ~fl/k/b18 transport-belt 332,-17 W net=fl/k
+e ~fl/k/b19 transport-belt 331,-17 W net=fl/k
+e ~fl/k/b20 transport-belt 324,-17 W net=fl/k
+e ~fl/k/b21 transport-belt 317,-17 W net=fl/k
+e ~fl/k/b22 transport-belt 316,-17 W net=fl/k
+e ~fl/k/b23 transport-belt 309,-17 W net=fl/k
+e ~fl/k/b24 transport-belt 308,-17 W net=fl/k
+e ~fl/k/b25 transport-belt 301,-17 W net=fl/k
+e ~fl/k/b26 transport-belt 300,-17 W net=fl/k
+e ~fl/k/b27 transport-belt 333,3 net=fl/k
+e ~fl/k/i0 fast-inserter 334,-16 W net=fl/k
+e ~fl/k/i1 long-handed-inserter 331,-16 E net=fl/k
+e ~fl/k/i2 long-handed-inserter 322,-17 E net=fl/k
+e ~fl/k/i3 long-handed-inserter 314,-17 E net=fl/k
+e ~fl/k/i4 long-handed-inserter 306,-17 E net=fl/k
+e ~fl/k/i5 long-handed-inserter 298,-17 E net=fl/k
+e ~fl/k/i6 long-handed-inserter 333,5 S net=fl/k
+e ~fl/k/i7 fast-inserter 332,6 S net=fl/k
+e ~fl/k/u0 underground-belt 333,-10 net=fl/k ug=in
+e ~fl/k/u1 underground-belt 333,-15 net=fl/k ug=out
+e ~fl/k/u2 underground-belt 330,-17 W net=fl/k ug=in
+e ~fl/k/u3 underground-belt 325,-17 W net=fl/k ug=out
+e ~fl/k/u4 underground-belt 323,-17 W net=fl/k ug=in
+e ~fl/k/u5 underground-belt 318,-17 W net=fl/k ug=out
+e ~fl/k/u6 underground-belt 315,-17 W net=fl/k ug=in
+e ~fl/k/u7 underground-belt 310,-17 W net=fl/k ug=out
+e ~fl/k/u8 underground-belt 307,-17 W net=fl/k ug=in
+e ~fl/k/u9 underground-belt 302,-17 W net=fl/k ug=out
+e ~fl/m/g0 pipe-to-ground 329,12 E net=fl/m
+e ~fl/m/g1 pipe-to-ground 324,12 W net=fl/m
+e ~fl/m/p0 pipe 321,6 net=fl/m
+e ~fl/m/p1 pipe 320,6 net=fl/m
+e ~fl/m/p2 pipe 319,6 net=fl/m
+e ~fl/m/p3 pipe 330,12 net=fl/m
+e ~fl/m/p4 pipe 323,12 net=fl/m
+e ~fl/m/p5 pipe 323,11 net=fl/m
+e ~fl/m/p6 pipe 323,10 net=fl/m
+e ~fl/m/p7 pipe 323,9 net=fl/m
+e ~fl/m/p8 pipe 323,8 net=fl/m
+e ~fl/m/p9 pipe 323,7 net=fl/m
+e ~fl/m/p10 pipe 323,6 net=fl/m
+e ~fl/m/p11 pipe 322,6 net=fl/m
+e ~fl/m/p12 pipe 332,12 net=fl/m
+e ~fl/m/p13 pipe 331,12 net=fl/m
+e ~fl/s/b0 transport-belt 295,-11 net=fl/s|fl/s
+e ~fl/s/b1 transport-belt 295,-12 net=fl/s|fl/s
+e ~fl/s/b2 transport-belt 295,-13 E net=fl/s|fl/s
+e ~fl/s/b3 transport-belt 296,-13 E net=fl/s|fl/s
+e ~fl/s/b4 transport-belt 297,-13 E net=fl/s|fl/s
+e ~fl/s/b5 transport-belt 298,-13 E net=fl/s|fl/s
+e ~fl/s/b6 transport-belt 299,-13 E net=fl/s|fl/s
+e ~fl/s/b7 transport-belt 300,-13 E net=fl/s|fl/s
+e ~fl/s/b8 transport-belt 301,-13 E net=fl/s|fl/s
+e ~fl/s/b9 transport-belt 302,-13 E net=fl/s|fl/s
+e ~fl/s/b10 transport-belt 303,-13 E net=fl/s|fl/s
+e ~fl/s/b11 transport-belt 304,-13 E net=fl/s|fl/s
+e ~fl/s/b12 transport-belt 305,-13 E net=fl/s|fl/s
+e ~fl/s/b13 transport-belt 306,-13 E net=fl/s|fl/s
+e ~fl/s/b14 transport-belt 307,-13 E net=fl/s|fl/s
+e ~fl/s/b15 transport-belt 308,-13 E net=fl/s|fl/s
+e ~fl/s/b16 transport-belt 309,-13 E net=fl/s|fl/s
+e ~fl/s/b17 transport-belt 310,-13 E net=fl/s|fl/s
+e ~fl/s/b18 transport-belt 311,-13 E net=fl/s|fl/s
+e ~fl/s/b19 transport-belt 312,-13 E net=fl/s|fl/s
+e ~fl/s/b20 transport-belt 313,-13 E net=fl/s|fl/s
+e ~fl/s/b21 transport-belt 314,-13 E net=fl/s|fl/s
+e ~fl/s/b22 transport-belt 315,-13 E net=fl/s|fl/s
+e ~fl/s/b23 transport-belt 316,-13 E net=fl/s|fl/s
+e ~fl/s/b24 transport-belt 317,-13 E net=fl/s|fl/s
+e ~fl/s/b25 transport-belt 318,-13 E net=fl/s|fl/s
+e ~fl/s/b26 transport-belt 319,-13 E net=fl/s|fl/s
+e ~fl/s/b27 transport-belt 320,-13 E net=fl/s|fl/s
+e ~fl/s/b28 transport-belt 321,-13 E net=fl/s|fl/s
+e ~fl/s/b29 transport-belt 322,-13 E net=fl/s|fl/s
+e ~fl/s/b30 transport-belt 323,-13 E net=fl/s|fl/s
+e ~fl/s/b31 transport-belt 324,-13 E net=fl/s|fl/s
+e ~fl/s/b32 transport-belt 325,-13 E net=fl/s|fl/s
+e ~fl/s/b33 transport-belt 326,-13 E net=fl/s|fl/s
+e ~fl/s/b34 transport-belt 327,-13 E net=fl/s|fl/s
+e ~fl/s/b35 transport-belt 328,-13 E net=fl/s|fl/s
+e ~fl/s/b36 transport-belt 329,-13 E net=fl/s|fl/s
+e ~fl/s/b37 transport-belt 330,-13 E net=fl/s|fl/s
+e ~fl/s/b38 transport-belt 331,-13 E net=fl/s|fl/s
+e ~fl/s/b39 transport-belt 332,-13 E net=fl/s|fl/s
+e ~fl/s/b40 transport-belt 333,-13 E net=fl/s|fl/s
+e ~fl/s/b41 transport-belt 334,-13 E net=fl/s|fl/s
+e ~fl/s/b42 transport-belt 335,-13 E net=fl/s|fl/s
+e ~fl/s/b43 transport-belt 301,-11 W net=fl/s|fl/s
+e ~fl/s/b44 transport-belt 300,-11 W net=fl/s|fl/s
+e ~fl/s/b45 transport-belt 299,-11 W net=fl/s|fl/s
+e ~fl/s/b46 transport-belt 298,-11 W net=fl/s|fl/s
+e ~fl/s/b47 transport-belt 297,-11 W net=fl/s|fl/s
+e ~fl/s/b48 transport-belt 296,-11 W net=fl/s|fl/s
+e ~fl/s/b49 transport-belt 306,-7 net=fl/s
+e ~fl/s/b50 transport-belt 306,-8 net=fl/s
+e ~fl/s/b51 transport-belt 306,-9 net=fl/s
+e ~fl/s/b52 transport-belt 306,-10 net=fl/s
+e ~fl/s/b53 transport-belt 306,-11 W net=fl/s
+e ~fl/s/b54 transport-belt 305,-11 W net=fl/s
+e ~fl/s/b55 transport-belt 304,-11 W net=fl/s
+e ~fl/s/b56 transport-belt 303,-11 W net=fl/s
+e ~fl/s/b57 transport-belt 302,-11 W net=fl/s
+e ~fl/s/b58 transport-belt 315,-7 net=fl/s
+e ~fl/s/b59 transport-belt 315,-8 W net=fl/s
+e ~fl/s/b60 transport-belt 314,-8 W net=fl/s
+e ~fl/s/b61 transport-belt 313,-8 W net=fl/s
+e ~fl/s/b62 transport-belt 312,-8 W net=fl/s
+e ~fl/s/b63 transport-belt 311,-8 W net=fl/s
+e ~fl/s/b64 transport-belt 310,-8 W net=fl/s
+e ~fl/s/b65 transport-belt 309,-8 W net=fl/s
+e ~fl/s/b66 transport-belt 308,-8 W net=fl/s
+e ~fl/s/b67 transport-belt 307,-8 S net=fl/s
+e ~fl/s/b68 transport-belt 307,-7 W net=fl/s
+e ~fl/s/b69 transport-belt 324,-7 net=fl/s
+e ~fl/s/b70 transport-belt 324,-8 W net=fl/s
+e ~fl/s/b71 transport-belt 323,-8 W net=fl/s
+e ~fl/s/b72 transport-belt 322,-8 W net=fl/s
+e ~fl/s/b73 transport-belt 321,-8 W net=fl/s
+e ~fl/s/b74 transport-belt 320,-8 W net=fl/s
+e ~fl/s/b75 transport-belt 319,-8 W net=fl/s
+e ~fl/s/b76 transport-belt 318,-8 W net=fl/s
+e ~fl/s/b77 transport-belt 317,-8 W net=fl/s
+e ~fl/s/b78 transport-belt 316,-8 W net=fl/s
+e ~fl/s/i0 long-handed-inserter 295,-15 S net=fl/s
+e ~fl/s/i1 long-handed-inserter 303,-15 S net=fl/s
+e ~fl/s/i2 long-handed-inserter 311,-15 S net=fl/s
+e ~fl/s/i3 long-handed-inserter 319,-15 S net=fl/s
+e ~fl/s/i4 long-handed-inserter 327,-15 S net=fl/s
+e ~fl/s/i5 long-handed-inserter 335,-15 S net=fl/s
+e ~fl/s/li0 long-handed-inserter 295,-9 S net=fl/s
+e ~fl/s/li1 long-handed-inserter 301,-9 S net=fl/s
+e ~fl/s/li2 long-handed-inserter 308,-7 E net=fl/s
+e ~fl/s/li3 long-handed-inserter 317,-7 E net=fl/s
+e ~fl/s/li4 long-handed-inserter 326,-7 E net=fl/s

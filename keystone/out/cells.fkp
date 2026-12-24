@@ -1,2 +1,3 @@
 fkp 3 cells
 e c requester-chest -3,-13 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"uranium-fuel-cell","quality":"normal"}],"index":1}]}'
+e i requester-chest 417,84 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'

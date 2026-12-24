@@ -5,6 +5,7 @@ game --file lua/jolt.lua nauvis off
 game --file lua/know.lua fast-inserter logistics-2 productivity-module electric-energy-accumulators advanced-material-processing-2 railway robotics low-density-structure production-science-pack utility-science-pack
 game --file lua/lend.lua 283,190 foundry=9 calcite=1000 electromagnetic-plant=8 fast-transport-belt=343 fast-underground-belt=8 fast-splitter=3 oil-refinery=6 storage-tank=2
 game --file lua/lend.lua 283,194 boiler=2 heavy-oil-barrel=12 chemical-plant=16 requester-chest=12 passive-provider-chest=14 roboport=8 electric-furnace=3 pipe=200 pipe-to-ground=150 medium-electric-pole=100 offshore-pump=1 assembling-machine-2=21 electric-mining-drill=40
+decon 338,-121,338,-121      # the yard's own unbarrelling asks no more
 [ # plastic
   p: paste out/m11a_ports.fkp @0,0 ghosts
   f: paste out/m11a_frame.fkp @0,0 ghosts

@@ -5,6 +5,7 @@ paste out/mall_up.fkp @0,0 ghosts
 paste out/fuel_tap.fkp @0,0 ghosts
 [ when made requester-chest >= 1 and research logistic-system
   decon -3,-13,-3,-13
+  decon 417,84,417,84
   at +40s
   paste out/cells.fkp @0,0 ghosts
 ]
