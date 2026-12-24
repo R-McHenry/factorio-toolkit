@@ -114,3 +114,8 @@
 - A wait for a study that does not exist passes `--check` and never ends (`assembling-machine-3` for `automation-3`): `lab/techcheck.py`.
 - `when made X >= N` counts from the kit on, and orders of earlier stages count too: `lab/made.py` finds the marks that are met before anything is made.
 - A study without its packs at the head of the queue stops every lab, whatever stands behind it.
+- **An idle home is a quiet home, and proves nothing about its guard.** The chain whose circuits starved held to hour 33 with 255 turrets lost; the same base with that mended worked, smoked four times as much (10,000 against 2,400 standing in the air), and was overrun from hour 15 on: 1,400 piercing rounds an hour beyond what was made, none left at 16.5, 1,600 turrets gone at 19.
+- **Over half of home's smoke is its drills** (599 of 1,070 a minute). Three efficiency modules a drill take four fifths of it and of its power: 33 drills were fitted by robots in half a minute (`make_clean.py`, `lua/clean.lua`).
+- A chain from a save loses whatever the plan's earlier blocks still had to do, here the rounds' loads. What hangs on counted loads should feed itself once request chests are known.
+- `keeps` or not: a landing pad with all its trips' lists takes another planet's goods out of the ship. The pad's standing list alone (`trip=stay`) when she calls with a load for elsewhere.
+- A play that says nothing may stand still: look at its last line and its hour, not at the silence.
