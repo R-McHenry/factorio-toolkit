@@ -11,8 +11,8 @@ if w[1] == "ready" then
 if w[1] == "trunk" then for _, e in pairs(s.find_entities_filtered{name = "spidertron"}) do local o = {} for k, v in pairs(ARGS.kv) do if prototypes.item[k] then o[#o + 1] = k .. "=" .. e.get_inventory(defines.inventory.spider_trunk).insert{name = k, count = tonumber(v)} end end rcon.print(table.concat(o, " ")) end return end
 if w[1] == "fill" then local o = {}
   for _, e in pairs(s.find_entities_filtered{name = "cargo-landing-pad"}) do for _, p in pairs(e.get_logistic_point()) do for _, f in pairs(p.filters or {}) do
-    local r = F.recipes[f.name] local miss = f.count - e.get_item_count(f.name) if (not r or r.enabled) and miss > 0 then storage.flown = storage.flown or {} local had = storage.flown[f.name] or 0
-      if had < f.count then local k = e.insert{name = f.name, count = f.count - had} storage.flown[f.name] = had + k o[#o + 1] = f.name .. "=" .. k end end end end end
+    local r = F.recipes[f.name] local miss = f.count - e.get_item_count(f.name) if (not r or r.enabled) and miss > 0 then storage.flown = storage.flown or {} local key = f.name .. "=" .. f.count local had = storage.flown[key] or 0
+      if had < f.count then local k = e.insert{name = f.name, count = f.count - had} storage.flown[key] = had + k o[#o + 1] = f.name .. "=" .. k end end end end end
   rcon.print("landed " .. table.concat(o, " ")) return end
 for _, e in pairs(s.find_entities_filtered{name = "spidertron"}) do rcon.print("spider " .. math.floor(e.position.x) .. "," .. math.floor(e.position.y) .. " hp " .. math.floor(e.health) .. " rockets " .. e.get_inventory(defines.inventory.spider_ammo).get_item_count("rocket") .. " holds " .. serpent.line(e.get_inventory(defines.inventory.spider_trunk).get_contents(), {nocode = true}):sub(1, 400)) end
 local g = {} for _, e in pairs(s.find_entities_filtered{name = "entity-ghost"}) do g[e.ghost_name] = (g[e.ghost_name] or 0) + 1 end rcon.print("ghosts " .. serpent.line(g):sub(1, 500))

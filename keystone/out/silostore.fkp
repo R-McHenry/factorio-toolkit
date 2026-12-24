@@ -1,0 +1,19 @@
+fkp 3 silostore
+e r0 requester-chest 293,177 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'
+e h0 inserter 294,177 W
+e c0 passive-provider-chest 295,177 bar=8
+e r1 requester-chest 293,178 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"transport-belt","quality":"normal"}],"index":1}]}'
+e h1 inserter 294,178 W
+e c1 passive-provider-chest 295,178 bar=6
+e r2 requester-chest 293,179 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"concrete","quality":"normal"}],"index":1}]}'
+e h2 inserter 294,179 W
+e c2 passive-provider-chest 295,179 bar=10
+e r3 requester-chest 293,180 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e h3 inserter 294,180 W
+e c3 passive-provider-chest 295,180 bar=2
+e r4 requester-chest 293,181 request_filters='{"sections":[{"filters":[{"comparator":"=","count":200,"index":1,"name":"iron-gear-wheel","quality":"normal"}],"index":1}]}'
+e h4 inserter 294,181 W
+e c4 passive-provider-chest 295,181 bar=5
+e p medium-electric-pole 296,175
+e q medium-electric-pole 296,180
+w 0 copper p q

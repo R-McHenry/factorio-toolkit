@@ -1286,6 +1286,13 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +25m
       sv_m6s: save m6s
     ]
+    [ at +10s      # sixty more carriers for the silo: with eighty they were what a rocket waited for
+      when have advanced-circuit >= 120
+      carry advanced-circuit 120 in @217,185 --name steel-chest --slot 2
+      at +15m
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @302,172 --name roboport
+    ]
     [ game --file ../spine/lua/first.lua electric-energy-distribution-2 modules speed-module space-platform-thruster logistic-system planet-discovery-vulcanus
     ]
   )
@@ -1293,6 +1300,9 @@ paste out/opening_frame.fkp @0,0 ghosts
 # ---- m7
 [ when built sv_m6s
   (
+    [ when made requester-chest >= 8
+      paste out/silostore.fkp @0,0 ghosts
+    ]
     [ # what the trips carry and nothing here makes yet
       m7_h: paste out/m7_home.fkp @0,0 ghosts
       recipe @286,190 assembling-machine-2 solar-panel
@@ -1320,30 +1330,38 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have advanced-circuit >= 8
       carry advanced-circuit 8 in @289,191 --name steel-chest --slot 7
       when made requester-chest >= 16
+      recipe @286,190 assembling-machine-2 requester-chest
+      when have steel-chest >= 8
+      carry steel-chest 8 in @289,189 --name steel-chest --slot 6
+      when have electronic-circuit >= 24
+      carry electronic-circuit 24 in @289,190 --name steel-chest --slot 6
+      when have advanced-circuit >= 8
+      carry advanced-circuit 8 in @289,191 --name steel-chest --slot 8
+      when made requester-chest >= 24
       recipe @286,190 assembling-machine-2 storage-chest
       when have steel-chest >= 6
-      carry steel-chest 6 in @289,189 --name steel-chest --slot 6
+      carry steel-chest 6 in @289,189 --name steel-chest --slot 7
       when have electronic-circuit >= 18
-      carry electronic-circuit 18 in @289,190 --name steel-chest --slot 6
+      carry electronic-circuit 18 in @289,190 --name steel-chest --slot 7
       when have advanced-circuit >= 6
-      carry advanced-circuit 6 in @289,191 --name steel-chest --slot 8
+      carry advanced-circuit 6 in @289,191 --name steel-chest --slot 9
       when made storage-chest >= 6
       recipe @286,190 assembling-machine-2 steam-turbine
       when have copper-plate >= 200
-      carry copper-plate 100 in @289,189 --name steel-chest --slot 7
       carry copper-plate 100 in @289,189 --name steel-chest --slot 8
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 9
       when have iron-gear-wheel >= 200
-      carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 7
       carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 8
+      carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 9
       when have pipe >= 80
-      carry pipe 80 in @289,191 --name steel-chest --slot 9
+      carry pipe 80 in @289,191 --name steel-chest --slot 10
       when made steam-turbine >= 4
       recipe @286,190 assembling-machine-2 repair-pack
       when have iron-gear-wheel >= 140
-      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 9
-      carry iron-gear-wheel 40 in @289,189 --name steel-chest --slot 10
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 10
+      carry iron-gear-wheel 40 in @289,189 --name steel-chest --slot 11
       when have electronic-circuit >= 140
-      carry electronic-circuit 140 in @289,190 --name steel-chest --slot 9
+      carry electronic-circuit 140 in @289,190 --name steel-chest --slot 10
     ]
     [ when built m7_h
       recipe @286,194 assembling-machine-2 barrel
@@ -1401,10 +1419,10 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry steel-plate 14 in @59,37 --name steel-chest --slot 32
     ]
     [ when built m7_h and have advanced-circuit >= 120      # carriers for the planet: M4's robot works make them still
-      carry advanced-circuit 120 in @217,185 --name steel-chest --slot 2
+      carry advanced-circuit 120 in @217,185 --name steel-chest --slot 3
       when have advanced-circuit >= 120
       at +12m
-      carry advanced-circuit 120 in @217,185 --name steel-chest --slot 3
+      carry advanced-circuit 120 in @217,185 --name steel-chest --slot 4
     ]
     [ # the ship asks for its own needs and the first trip, and its magazine press goes past its 1,700
       paste out/m7_tap.fkp @0,0 ghosts
@@ -1563,7 +1581,6 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)
       recipe @286,190 assembling-machine-2 fast-transport-belt
       when have iron-gear-wheel >= 1550
-      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 11
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 12
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 13
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 14
@@ -1578,34 +1595,35 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 23
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 24
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 25
-      carry iron-gear-wheel 50 in @289,189 --name steel-chest --slot 26
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 26
+      carry iron-gear-wheel 50 in @289,189 --name steel-chest --slot 27
       when have transport-belt >= 310
-      carry transport-belt 100 in @289,190 --name steel-chest --slot 10
       carry transport-belt 100 in @289,190 --name steel-chest --slot 11
       carry transport-belt 100 in @289,190 --name steel-chest --slot 12
-      carry transport-belt 10 in @289,190 --name steel-chest --slot 13
+      carry transport-belt 100 in @289,190 --name steel-chest --slot 13
+      carry transport-belt 10 in @289,190 --name steel-chest --slot 14
       when made fast-transport-belt >= 310
       recipe @286,190 assembling-machine-2 offshore-pump
       when have iron-gear-wheel >= 8
-      carry iron-gear-wheel 8 in @289,189 --name steel-chest --slot 27
+      carry iron-gear-wheel 8 in @289,189 --name steel-chest --slot 28
       when have pipe >= 12
-      carry pipe 12 in @289,190 --name steel-chest --slot 14
+      carry pipe 12 in @289,190 --name steel-chest --slot 15
       when made offshore-pump >= 4
       recipe @286,190 assembling-machine-2 steam-engine
       when have iron-plate >= 80
-      carry iron-plate 80 in @289,189 --name steel-chest --slot 28
+      carry iron-plate 80 in @289,189 --name steel-chest --slot 29
       when have iron-gear-wheel >= 64
-      carry iron-gear-wheel 64 in @289,190 --name steel-chest --slot 15
+      carry iron-gear-wheel 64 in @289,190 --name steel-chest --slot 16
       when have pipe >= 40
-      carry pipe 40 in @289,191 --name steel-chest --slot 10
+      carry pipe 40 in @289,191 --name steel-chest --slot 11
       when made steam-engine >= 8
       recipe @286,190 assembling-machine-2 fast-splitter
       when have iron-gear-wheel >= 10
-      carry iron-gear-wheel 10 in @289,189 --name steel-chest --slot 29
+      carry iron-gear-wheel 10 in @289,189 --name steel-chest --slot 30
       when have electronic-circuit >= 10
-      carry electronic-circuit 10 in @289,190 --name steel-chest --slot 16
+      carry electronic-circuit 10 in @289,190 --name steel-chest --slot 17
       when have splitter >= 1
-      carry splitter 1 in @289,191 --name steel-chest --slot 11
+      carry splitter 1 in @289,191 --name steel-chest --slot 12
     ]
     [ # bench c
       recipe @286,194 assembling-machine-2 cargo-landing-pad
@@ -1653,7 +1671,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry electronic-circuit 18 in @289,194 --name steel-chest --slot 13
       when have advanced-circuit >= 6
       carry advanced-circuit 6 in @289,195 --name steel-chest --slot 14
-      when made requester-chest >= 22
+      when made requester-chest >= 30
       recipe @286,194 assembling-machine-2 storage-chest
       when have steel-chest >= 4
       carry steel-chest 4 in @289,193 --name steel-chest --slot 18
@@ -2033,67 +2051,67 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # bench b
       recipe @286,190 assembling-machine-2 requester-chest
       when have steel-chest >= 7
-      carry steel-chest 7 in @289,189 --name steel-chest --slot 30
-      when have electronic-circuit >= 21
-      carry electronic-circuit 21 in @289,190 --name steel-chest --slot 17
-      when have advanced-circuit >= 7
-      carry advanced-circuit 7 in @289,191 --name steel-chest --slot 12
-      when made requester-chest >= 29
-      recipe @286,190 assembling-machine-2 requester-chest
-      when have steel-chest >= 7
       carry steel-chest 7 in @289,189 --name steel-chest --slot 31
       when have electronic-circuit >= 21
       carry electronic-circuit 21 in @289,190 --name steel-chest --slot 18
       when have advanced-circuit >= 7
       carry advanced-circuit 7 in @289,191 --name steel-chest --slot 13
-      when made requester-chest >= 36
+      when made requester-chest >= 37
+      recipe @286,190 assembling-machine-2 requester-chest
+      when have steel-chest >= 7
+      carry steel-chest 7 in @289,189 --name steel-chest --slot 32
+      when have electronic-circuit >= 21
+      carry electronic-circuit 21 in @289,190 --name steel-chest --slot 19
+      when have advanced-circuit >= 7
+      carry advanced-circuit 7 in @289,191 --name steel-chest --slot 14
+      when made requester-chest >= 44
       recipe @286,190 assembling-machine-2 storage-chest
       when have steel-chest >= 4
-      carry steel-chest 4 in @289,189 --name steel-chest --slot 32
+      carry steel-chest 4 in @289,189 --name steel-chest --slot 33
       when have electronic-circuit >= 12
-      carry electronic-circuit 12 in @289,190 --name steel-chest --slot 19
+      carry electronic-circuit 12 in @289,190 --name steel-chest --slot 20
       when have advanced-circuit >= 4
-      carry advanced-circuit 4 in @289,191 --name steel-chest --slot 14
+      carry advanced-circuit 4 in @289,191 --name steel-chest --slot 15
       when made storage-chest >= 14
       recipe @286,190 assembling-machine-2 solar-panel
       when have copper-plate >= 55
-      carry copper-plate 55 in @289,189 --name steel-chest --slot 33
+      carry copper-plate 55 in @289,189 --name steel-chest --slot 34
       when have steel-plate >= 55
-      carry steel-plate 55 in @289,190 --name steel-chest --slot 20
+      carry steel-plate 55 in @289,190 --name steel-chest --slot 21
       when have electronic-circuit >= 165
-      carry electronic-circuit 165 in @289,191 --name steel-chest --slot 15
+      carry electronic-circuit 165 in @289,191 --name steel-chest --slot 16
       when made solar-panel >= 53
       recipe @286,190 assembling-machine-2 heat-exchanger
       when have copper-plate >= 200
-      carry copper-plate 100 in @289,189 --name steel-chest --slot 34
       carry copper-plate 100 in @289,189 --name steel-chest --slot 35
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 36
       when have steel-plate >= 20
-      carry steel-plate 20 in @289,190 --name steel-chest --slot 21
+      carry steel-plate 20 in @289,190 --name steel-chest --slot 22
       when have pipe >= 20
-      carry pipe 20 in @289,191 --name steel-chest --slot 16
+      carry pipe 20 in @289,191 --name steel-chest --slot 17
       when made heat-exchanger >= 5
       recipe @286,190 assembling-machine-2 steam-turbine
       when have copper-plate >= 200
-      carry copper-plate 100 in @289,189 --name steel-chest --slot 36
       carry copper-plate 100 in @289,189 --name steel-chest --slot 37
+      carry copper-plate 100 in @289,189 --name steel-chest --slot 38
       when have iron-gear-wheel >= 200
-      carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 22
       carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 23
+      carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 24
       when have pipe >= 80
-      carry pipe 80 in @289,191 --name steel-chest --slot 17
+      carry pipe 80 in @289,191 --name steel-chest --slot 18
       when made steam-turbine >= 20
       when research productivity-module
       recipe @286,190 assembling-machine-2 productivity-module
       when have advanced-circuit >= 40
-      carry advanced-circuit 40 in @289,189 --name steel-chest --slot 38
+      carry advanced-circuit 40 in @289,189 --name steel-chest --slot 39
       when have electronic-circuit >= 40
-      carry electronic-circuit 40 in @289,190 --name steel-chest --slot 24
+      carry electronic-circuit 40 in @289,190 --name steel-chest --slot 25
       when made productivity-module >= 8
       recipe @286,190 assembling-machine-2 repair-pack
       when have iron-gear-wheel >= 100
-      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 39
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 40
       when have electronic-circuit >= 100
-      carry electronic-circuit 100 in @289,190 --name steel-chest --slot 25
+      carry electronic-circuit 100 in @289,190 --name steel-chest --slot 26
     ]
     [ when research planet-discovery-gleba
       game --file out/cargo_gleba.lua hub=swallow trip=1

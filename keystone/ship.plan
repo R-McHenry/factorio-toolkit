@@ -86,6 +86,13 @@ from m6p
   at +25m
   save m6s
 ]
+[ at +10s      # sixty more carriers for the silo: with eighty they were what a rocket waited for
+  when have advanced-circuit >= 120
+  carry advanced-circuit 120 in @217,185 --name steel-chest
+  at +15m
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @302,172 --name roboport
+]
 [ game --file ../spine/lua/first.lua electric-energy-distribution-2 modules speed-module space-platform-thruster logistic-system planet-discovery-vulcanus
 ]
 on keep repeat 1m when alert no-research do research space-platform-thruster planet-discovery-vulcanus logistic-system electric-energy-accumulators planet-discovery-fulgora

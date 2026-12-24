@@ -88,7 +88,7 @@ from fulgora
   carry electronic-circuit 21 in @289,190 --name steel-chest
   when have advanced-circuit >= 7
   carry advanced-circuit 7 in @289,191 --name steel-chest
-  when made requester-chest >= 29
+  when made requester-chest >= 37
   recipe @286,190 assembling-machine-2 requester-chest
   when have steel-chest >= 7
   carry steel-chest 7 in @289,189 --name steel-chest
@@ -96,7 +96,7 @@ from fulgora
   carry electronic-circuit 21 in @289,190 --name steel-chest
   when have advanced-circuit >= 7
   carry advanced-circuit 7 in @289,191 --name steel-chest
-  when made requester-chest >= 36
+  when made requester-chest >= 44
   recipe @286,190 assembling-machine-2 storage-chest
   when have steel-chest >= 4
   carry steel-chest 4 in @289,189 --name steel-chest
