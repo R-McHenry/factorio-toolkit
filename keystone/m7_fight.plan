@@ -1,0 +1,20 @@
+# bench: the first worm, from the save m7block (written by lab/m7bench.py)
+from m7block
+[ at +1s
+  wh1: paste out/worm_bait.fkp @4,-162 ghosts force on vulcanus
+  game --file ../spine/lua/arm.lua surface=vulcanus 4,-162,11,-161 firearm-magazine=10
+  when built wh1
+  at +40s
+  game --file spider.lua go 14,-95
+  at +5s
+  when arrived kit-spider
+  at +7m      # its round takes four
+  game --file spider.lua go 14,-139
+  at +5s
+  when arrived kit-spider
+  decon 4,-162,31,-127 on vulcanus
+  at +5m
+  save m7won
+]
+on look repeat 5s when time > 0 do game --file lua/vlook.lua
+end +15m

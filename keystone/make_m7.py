@@ -11,15 +11,15 @@ src = src.replace('["iron-plate"] = 2000', '["iron-plate"] = 9000').replace('["o
 assert f'= {GUNS}' in src and "uranium" not in src
 open(os.path.join(OUT, "cargo_vulcanus.lua"), "w").write(src)
 stand = lambda name, w, h: open(os.path.join(OUT, name + ".fkp"), "w").write(f"fkp 3 {name}\n" + "".join(f"e g{i}_{j} gun-turret {2 * i + 1},{2 * j + 1}\n" for i in range(w) for j in range(h)))
-stand("worm_back", 14, 9); stand("worm_front", 14, 3); stand("worm_guns", 16, 10)
-# The first worm's round runs along y -173, and the ground south of y -160 is nobody's (lua/edge.lua). The block stands there, all of it within the 21 cells the spider's robots reach: first the nine rows
-# whose guns do not reach the round, at leisure; then the three in front, which call it. The second worm sleeps far off: its stand is built on its round, over the tungsten, and stays.
-A1, BACK, A2 = (-30, -160), (-30, -154), (-58, -232)
+stand("worm_block", 14, 12); stand("worm_bait", 4, 1); stand("worm_guns", 16, 10)
+# The first worm's round runs along y -173 as far east as x 10, and the ground south of y -160 is nobody's (lua/edge.lua). The block stands there, twenty cells from the round, where no gun reaches the worm
+# and none wakes it, all of it within the 21 cells of the spider's robots; then four loaded turrets in front call it. The second worm sleeps far off: its stand is built on its round, over the tungsten, and stays.
+A1, BAIT, A2 = (0, -150), (4, -162), (-58, -232)
 box = lambda a, w, h: f"{a[0]},{a[1]},{a[0] + 2 * w - 1},{a[1] + 2 * h - 1}"
 ARM = "game --file ../spine/lua/arm.lua surface=vulcanus"
 def walk(*way): return ["game --file spider.lua go " + " ".join("%d,%d" % q for q in way), "at +5s", "when arrived kit-spider"]
-fight = walk((0, -60), (-16, -140)) + [f"wh0: paste out/worm_back.fkp @{BACK[0]},{BACK[1]} ghosts force on vulcanus", f"{ARM} {box(BACK, 14, 9)} firearm-magazine={EACH}", "when built wh0", "at +4m",
-    f"wh1: paste out/worm_front.fkp @{A1[0]},{A1[1]} ghosts force on vulcanus", f"{ARM} {box(A1, 14, 3)} firearm-magazine={EACH}", "at +8m      # its round takes four", f"decon {box(A1, 14, 12)} on vulcanus", "at +4m"]
+fight = walk((14, -60), (14, -139)) + [f"wh0: paste out/worm_block.fkp @{A1[0]},{A1[1]} ghosts force on vulcanus", f"{ARM} {box(A1, 14, 12)} firearm-magazine={EACH}", "when built wh0", "at +7m",
+    f"wh1: paste out/worm_bait.fkp @{BAIT[0]},{BAIT[1]} ghosts force on vulcanus", f"{ARM} {box(BAIT, 4, 1)} firearm-magazine=10", "when built wh1", "at +40s"] + walk((14, -95)) + ["at +7m      # its round takes four"] + walk((14, -139)) + [f"decon {box((BAIT[0], BAIT[1]), 14, 18)} on vulcanus", "at +5m"]
 fight += walk((-33, -133), (-42, -212)) + [f"wt: paste out/worm_guns.fkp @{A2[0]},{A2[1]} ghosts force on vulcanus", f"{ARM} {box(A2, 16, 10)} firearm-magazine=7", "game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them", "at +5m"]
 SILO = (286, 178)
 R |= {"requester-chest": {"steel-chest": 1, "electronic-circuit": 3, "advanced-circuit": 1}, "storage-chest": {"steel-chest": 1, "electronic-circuit": 3, "advanced-circuit": 1}, "barrel": {"steel-plate": 1}, "iron-gear-wheel": {"iron-plate": 2},

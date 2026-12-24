@@ -87,5 +87,5 @@ from m6p
   save m6s
 ]
 on keep repeat 1m when alert no-research do research space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora
-on tour repeat 20m when time > 330m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=16 below=6      # a round of all guards as long as the run lasts: whoever holds fewer than 6 gets more (at 12 it took four thousand magazines at once)
+on tour repeat 10m when time > 275m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=16 below=6      # a round of all guards as long as the run lasts: whoever holds fewer than 6 gets more (at 12 it took four thousand magazines at once)
 end +300m

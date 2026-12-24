@@ -42,18 +42,26 @@ game --file lua/lend.lua 98,85 storage-chest=3
   at +20s
   game --file spider.lua empty x=0 y=-10 radius=10
   at +1m
-  game --file spider.lua go 0,-60 -16,-140
+  game --file spider.lua go 14,-60 14,-139
   at +5s
   when arrived kit-spider
-  wh0: paste out/worm_back.fkp @-30,-154 ghosts force on vulcanus
-  game --file ../spine/lua/arm.lua surface=vulcanus -30,-154,-3,-137 firearm-magazine=9
+  wh0: paste out/worm_block.fkp @0,-150 ghosts force on vulcanus
+  game --file ../spine/lua/arm.lua surface=vulcanus 0,-150,27,-127 firearm-magazine=9
   when built wh0
-  at +4m
-  wh1: paste out/worm_front.fkp @-30,-160 ghosts force on vulcanus
-  game --file ../spine/lua/arm.lua surface=vulcanus -30,-160,-3,-155 firearm-magazine=9
-  at +8m      # its round takes four
-  decon -30,-160,-3,-137 on vulcanus
-  at +4m
+  at +7m
+  wh1: paste out/worm_bait.fkp @4,-162 ghosts force on vulcanus
+  game --file ../spine/lua/arm.lua surface=vulcanus 4,-162,11,-161 firearm-magazine=10
+  when built wh1
+  at +40s
+  game --file spider.lua go 14,-95
+  at +5s
+  when arrived kit-spider
+  at +7m      # its round takes four
+  game --file spider.lua go 14,-139
+  at +5s
+  when arrived kit-spider
+  decon 4,-162,31,-127 on vulcanus
+  at +5m
   game --file spider.lua go -33,-133 -42,-212
   at +5s
   when arrived kit-spider
@@ -131,5 +139,5 @@ on boardv repeat 5m when done foldv and stands spidertron >= 1 do game --file sp
 on upv repeat 10m when done foldv and stands radar < 1 do game --file lua/spider.lua launch x=286 y=178 platform=swallow with=spidertron
 on downv repeat 10m when done latev and stands radar < 1 do game --file lua/spider.lua drop platform=swallow over=vulcanus x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=230
 on landv repeat 1m when done latev and stands radar < 1 do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
-on tour repeat 20m when time > 330m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=16 below=6      # a round of all guards as long as the run lasts: whoever holds fewer than 6 gets more (at 12 it took four thousand magazines at once)
+on tour repeat 10m when time > 275m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=16 below=6      # a round of all guards as long as the run lasts: whoever holds fewer than 6 gets more (at 12 it took four thousand magazines at once)
 end +600m

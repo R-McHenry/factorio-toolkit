@@ -20,7 +20,7 @@ def lines(every=60):
     return out
 if __name__ == "__main__":
     import re
-    TOUR = "on tour repeat 20m when time > 330m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=16 below=6      # a round of all guards as long as the run lasts: whoever holds fewer than 6 gets more (at 12 it took four thousand magazines at once)"
+    TOUR = "on tour repeat 10m when time > 275m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=16 below=6      # a round of all guards as long as the run lasts: whoever holds fewer than 6 gets more (at 12 it took four thousand magazines at once)"
     for f in ("r1.plan", "m3.plan", "m4.plan", "m8.plan", "m5a.plan", "m6.plan", "ship.plan", "m7.plan"):      # in each stage for its own play; make_run.py keeps the first
         q = os.path.join(os.path.dirname(os.path.abspath(__file__)), f)
         if not os.path.exists(q): continue

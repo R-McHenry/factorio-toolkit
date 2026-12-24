@@ -1,0 +1,5 @@
+fkp 3 worm_bait
+e g0_0 gun-turret 1,1
+e g1_0 gun-turret 3,1
+e g2_0 gun-turret 5,1
+e g3_0 gun-turret 7,1
