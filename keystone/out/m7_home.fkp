@@ -1,0 +1,11 @@
+fkp 3 m7_home
+e h inserter 62,39 N
+e c passive-provider-chest 62,40
+e f assembling-machine-2 117,2 recipe=lubricant-barrel
+e i inserter 116,4 S
+e ic steel-chest 116,5
+e o inserter 118,4 N
+e oc passive-provider-chest 118,5
+e p medium-electric-pole 117,6
+e q medium-electric-pole 114,-2
+w 0 copper p q

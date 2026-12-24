@@ -1,6 +1,7 @@
--- the bench only: a block of turrets under a Vulcanus worm's way. ARGS put X,Y cols=N rows=N ammo=NAME rounds=N ppd=LEVEL wss=LEVEL | look
+-- the bench only: a block of turrets under a Vulcanus worm's way. ARGS put X,Y cols=N rows=N ammo=NAME rounds=N ppd=LEVEL wss=LEVEL [skip=1: the first worm is gone] | look
 local s = game.planets.vulcanus.surface or game.planets.vulcanus.create_surface() local f, kv = game.forces.player, ARGS.kv
 if ARGS.words[1] == "put" then s.request_to_generate_chunks({-20, -130}, 7) s.force_generate_chunk_requests()
+  if kv.skip then for _, e in pairs(s.find_entities_filtered{type = "segmented-unit", area = {{-100, -230}, {40, -100}}}) do e.destroy() end s.request_to_generate_chunks({-60, -280}, 9) s.force_generate_chunk_requests() end
   for i = 1, 6 do f.technologies["physical-projectile-damage-" .. i].researched = i <= tonumber(kv.ppd) f.technologies["weapon-shooting-speed-" .. i].researched = i <= tonumber(kv.wss) end
   local x, y = ARGS.words[2]:match("(-?%d+),(-?%d+)") x, y = tonumber(x), tonumber(y) local n = 0
   for _, e in pairs(s.find_entities_filtered{area = {{x - 2, y - 2}, {x + 2 * kv.cols + 2, y + 2 * kv.rows + 2}}}) do if e.force.name ~= "enemy" then e.destroy() end end
@@ -9,4 +10,4 @@ if ARGS.words[1] == "put" then s.request_to_generate_chunks({-20, -130}, 7) s.fo
 end
 local t, r = s.find_entities_filtered{name = "gun-turret"}, 0 for _, e in pairs(t) do r = r + e.get_inventory(defines.inventory.turret_ammo).get_item_count() end
 rcon.print("turrets " .. #t .. " rounds " .. r)
-for _, e in pairs(s.find_entities_filtered{type = "segmented-unit", area = {{-150, -300}, {60, 0}}}) do rcon.print(e.name .. string.format(" at %d,%d hp %d", e.position.x, e.position.y, e.health)) end
+for _, e in pairs(s.find_entities_filtered{type = "segmented-unit", area = {{-250, -420}, {120, 0}}}) do rcon.print(e.name .. string.format(" at %d,%d hp %d", e.position.x, e.position.y, e.health)) end

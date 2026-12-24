@@ -1,0 +1,12 @@
+fkp 3 arms_bricks
+e a electric-mining-drill 67,-12 E
+e b electric-mining-drill 72,-12 W
+e f steel-furnace 69,-12
+e c inserter 69,-10 S
+e l long-handed-inserter 70,-10 N
+e p medium-electric-pole 71,-10
+e q medium-electric-pole 75,-11
+e t67 transport-belt 67,-9 E
+e t68 transport-belt 68,-9 E
+e t69 transport-belt 69,-9 E
+w 0 copper p q

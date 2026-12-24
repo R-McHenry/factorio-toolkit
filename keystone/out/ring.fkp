@@ -1,4 +1,4 @@
 fkp 3 ring
 e mall/in9/l/out inserter 79,115 circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"pipe","type":"item"}}' circuit_enabled=true
-e mall/on0/l/h fast-inserter 91,110 E circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
-e mall/on1/l/h fast-inserter 91,111 E circuit_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e mall/on0/l/h fast-inserter 91,110 E circuit_condition='{"comparator":"<","constant":130,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e mall/on1/l/h fast-inserter 91,111 E circuit_condition='{"comparator":"<","constant":130,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true

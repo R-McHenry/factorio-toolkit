@@ -202,6 +202,72 @@ paste out/ahead_m3.fkp @0,0 ghosts          # the mall stocks up for M3 from her
     ]
   )
 ]
+# ---- arms
+[ when built sv_r1
+  (
+    arms_b: paste out/arms_bricks.fkp @0,0 ghosts
+    game --file ../spine/lua/first.lua stone-wall military-2 military-science-pack      # the queue is full by now: to its front
+    [ when research military-science-pack
+      arms_g: paste out/arms_grenades.fkp @0,0 ghosts
+      arms_w: paste out/arms_walls.fkp @0,0 ghosts
+      arms_k: paste out/arms_packs.fkp @0,0 ghosts
+    ]
+    [ when built arms_k      # the rounds: magazines, steel and copper in two lots
+      when have firearm-magazine >= 280 and have steel-plate >= 140
+      carry firearm-magazine 280 in @39,123 --name steel-chest
+      carry steel-plate 140 in @39,124 --name steel-chest
+      when have copper-plate >= 280
+      carry copper-plate 280 in @39,125 --name steel-chest
+      at +25m
+      when have firearm-magazine >= 280 and have steel-plate >= 140
+      carry firearm-magazine 280 in @39,123 --name steel-chest
+      carry steel-plate 140 in @39,124 --name steel-chest
+      when have copper-plate >= 280
+      carry copper-plate 280 in @39,125 --name steel-chest
+    ]
+    [ when built arms_g and built arms_w and built arms_k
+      when have grenade >= 140 and have stone-wall >= 280
+      carry grenade 70 in @39,127 --name steel-chest
+      carry stone-wall 140 in @39,128 --name steel-chest
+      carry grenade 70 in @39,120 --name steel-chest
+      carry stone-wall 140 in @39,121 --name steel-chest
+      at +1m
+      when have grenade >= 140 and have stone-wall >= 280
+      carry grenade 70 in @39,127 --name steel-chest
+      carry stone-wall 140 in @39,128 --name steel-chest
+      carry grenade 70 in @39,120 --name steel-chest
+      carry stone-wall 140 in @39,121 --name steel-chest
+      at +1m
+      when have grenade >= 140 and have stone-wall >= 280
+      carry grenade 70 in @39,127 --name steel-chest
+      carry stone-wall 140 in @39,128 --name steel-chest
+      carry grenade 70 in @39,120 --name steel-chest
+      carry stone-wall 140 in @39,121 --name steel-chest
+      at +1m
+      when have grenade >= 140 and have stone-wall >= 280
+      carry grenade 70 in @39,127 --name steel-chest
+      carry stone-wall 140 in @39,128 --name steel-chest
+      carry grenade 70 in @39,120 --name steel-chest
+      carry stone-wall 140 in @39,121 --name steel-chest
+    ]
+    [ when made grenade >= 560
+      decon -23,86,-23,86
+      decon -17,86,-17,86
+    ]
+    [ when made stone-wall >= 1120
+      decon 81,-9,81,-9
+    ]
+    [ when made military-science-pack >= 200 and research rocket-silo
+      game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-4 physical-projectile-damage-4
+    ]
+    [ when made military-science-pack >= 1120
+      sv_arms: save arms
+    ]
+    [ when research physical-projectile-damage-4 and research weapon-shooting-speed-4
+      sv_arms4: save arms4
+    ]
+  )
+]
 # ---- m3
 [ when built sv_r1
   (
@@ -368,7 +434,7 @@ paste out/ahead_m3.fkp @0,0 ghosts          # the mall stocks up for M3 from her
       wire @185,10 medium-electric-pole @185,19 medium-electric-pole copper
     ]
     m3_s: paste out/m3_smelt.fkp @0,0 ghosts force
-    [ # the way there is taken step by step (written by make_creep.py): near ports, the cluster at 390,3, far ports and their stands, the cluster at 480,-45; then the mine
+    [ # the way there is taken step by step (written by make_creep.py): near ports, the cluster at 390,3, far ports and their stands; then the mine
       m3_n: paste out/m3_ports_near.fkp @0,0 ghosts force
       wire @298,-69 medium-electric-pole @305,-71 big-electric-pole copper      # M1's last pole to the first big one
       m3_o0: paste out/guns12.fkp @352,-60 ghosts force
@@ -378,24 +444,39 @@ paste out/ahead_m3.fkp @0,0 ghosts          # the mall stocks up for M3 from her
       m3_ag: paste out/guns12.fkp @356,-27 ghosts force      # stays
       game --file lua/arm.lua 355,-28,363,-22 firearm-magazine=20
       when built m3_ap and built m3_ag
-      m3_a0: paste out/guns12.fkp @361,-3 ghosts force
-      game --file lua/arm.lua 360,-4,368,2 firearm-magazine=20
-      when built m3_a0
-      at +90s
-      game --file lua/arm.lua 360,-4,368,2 firearm-magazine=20 below=8
-      at +60s
-      m3_a1: paste out/guns12.fkp @376,-3 ghosts force
-      game --file lua/arm.lua 375,-4,383,2 firearm-magazine=20
-      when built m3_a1
-      at +90s
-      game --file lua/arm.lua 375,-4,383,2 firearm-magazine=20 below=8
-      at +60s
-      decon 360,-4,367,1
-      decon 375,-4,382,1
+      m3_ad: paste out/depot_a.fkp @0,0 ghosts force
+      when built m3_ad
+      when have gun-turret >= 36 and have firearm-magazine >= 612
+      carry gun-turret 36 in @351,-34 --name passive-provider-chest
+      carry firearm-magazine 612 in @352,-34 --name passive-provider-chest
+      at +2m
+      game --file lua/creep.lua go port=352,-30 blocks=3 rounds=16
+      at +3m
+      when have gun-turret >= 36 and have firearm-magazine >= 612
+      carry gun-turret 36 in @351,-34 --name passive-provider-chest
+      carry firearm-magazine 612 in @352,-34 --name passive-provider-chest
+      at +2m
+      game --file lua/creep.lua go port=352,-30 blocks=3 rounds=16
+      at +3m
+      game --file lua/creep.lua back port=352,-30 keep=311,-61,320,-54;351,-61,360,-54;395,-61,404,-54;355,-28,364,-21
+      decon 351,-34,352,-34
       m3_r: paste out/m3_ports_far.fkp @0,0 ghosts force
       sv_m3r: save m3r
       at +2m
       wire @523,-136 medium-electric-pole @532,-136 medium-electric-pole copper      # the compile joins the far port by a pole only that port can build
+      when built m3_r      # the cluster at 480,-45 before the stands and the mine: robots on their way there fly over it, eight a minute were lost; and with the mine's belts in hand they brought the turrets one by one
+      m3_bp: paste out/creep_b.fkp @0,0 ghosts force
+      when built m3_bp
+      m3_bd: paste out/depot_b.fkp @0,0 ghosts force
+      when built m3_bd
+      when have gun-turret >= 60 and have firearm-magazine >= 1020
+      carry gun-turret 60 in @490,-105 --name passive-provider-chest
+      carry firearm-magazine 1020 in @491,-105 --name passive-provider-chest
+      at +2m
+      game --file lua/creep.lua go port=488,-100 blocks=5 rounds=16
+      at +3m
+      game --file lua/creep.lua back port=488,-100 keep=543,-109,552,-102;507,-161,516,-154;421,-151,430,-144;453,-126,462,-119;501,-115,510,-108
+      decon 490,-105,491,-105
       m3_k0: paste out/guns12.fkp @564,-158 ghosts force
       game --file lua/arm.lua 563,-159,571,-153 firearm-magazine=8
       m3_k1: paste out/guns12.fkp @564,-140 ghosts force
@@ -422,8 +503,7 @@ paste out/ahead_m3.fkp @0,0 ghosts          # the mall stocks up for M3 from her
       game --file lua/arm.lua 453,-126,461,-120 firearm-magazine=8
       m3_o3: paste out/guns12.fkp @502,-114 ghosts force
       game --file lua/arm.lua 501,-115,509,-109 firearm-magazine=8
-      when built m3_r and built m3_k0 and built m3_k1 and built m3_k2 and built m3_k3 and built m3_k4 and built m3_k5 and built m3_c0 and built m3_c1 and built m3_c2 and built m3_c3 and built m3_o1 and built m3_o2 and built m3_o3
-      m3_bp: paste out/creep_b.fkp @0,0 ghosts force
+      at +1s
       sv_m3g: save m3g
       m3_l: paste out/m3_long.fkp @0,0 ghosts force
       m3_m: paste out/m3_mine.fkp @0,0 ghosts force
@@ -434,30 +514,8 @@ paste out/ahead_m3.fkp @0,0 ghosts          # the mall stocks up for M3 from her
       at +20s
       sv_m3b: save m3b
     ]
-    [ when built m3_bp                            # (written by make_creep.py)
-      m3_e0: paste out/guns12.fkp @478,-78 ghosts force
-      game --file lua/arm.lua 477,-79,485,-73 firearm-magazine=20
-      when built m3_e0
-      m3_e1: paste out/guns12.fkp @478,-64 ghosts force
-      game --file lua/arm.lua 477,-65,485,-59 firearm-magazine=25
-      when built m3_e1
-      at +1m
-      m3_e2: paste out/guns12.fkp @470,-55 ghosts force
-      game --file lua/arm.lua 469,-56,477,-50 firearm-magazine=25
-      m3_e3: paste out/guns12.fkp @484,-57 ghosts force
-      game --file lua/arm.lua 483,-58,491,-52 firearm-magazine=25
-      m3_e4: paste out/guns12.fkp @494,-54 ghosts force
-      game --file lua/arm.lua 493,-55,501,-49 firearm-magazine=25
-      when built m3_e2 and built m3_e3 and built m3_e4
-      at +3m
-      game --file lua/arm.lua 469,-79,503,-48 firearm-magazine=25 below=12
-      at +4m
-      game --file lua/foelist.lua 440,-100,560,0
-      decon 477,-79,484,-74
-      decon 477,-65,484,-60
-      decon 469,-56,476,-51
-      decon 483,-58,490,-53
-      decon 493,-55,500,-50
+    [ when built m3_m                             # (written by make_creep.py)
+      at +1s
       sv_m3n: save m3n
     ]
   )
@@ -962,6 +1020,7 @@ on l1_more when research weapon-shooting-speed-1 do research physical-projectile
 on r1_keep repeat 1m when alert no-research and built sv_l1b do research concrete flammables low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining
 on r1_guns when research research-speed-2 and built sv_l1b do research weapon-shooting-speed-1 physical-projectile-damage-1 weapon-shooting-speed-2      # the raid's, before the rocket's; the queue holds seven
 on r1_more when research weapon-shooting-speed-1 and built sv_l1b do research physical-projectile-damage-2 mining-productivity-1
+on arms_keep repeat 1m when alert no-research and built sv_r1 do research research-speed-3 low-density-structure processing-unit
 on m3_more when research weapon-shooting-speed-1 and built sv_r1 do research physical-projectile-damage-2 mining-productivity-1
 on m3_keep repeat 1m when alert no-research and built sv_r1 do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3 solar-energy
 on m3_then repeat 1m when alert no-research and research research-speed-3 and built sv_r1 do research modules speed-module productivity-module research-speed-4 mining-productivity-2 logistics-2 electric-energy-distribution-2
