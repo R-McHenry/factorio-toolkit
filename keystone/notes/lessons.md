@@ -110,3 +110,7 @@
 - A silo outside every port's reach makes rockets and never gets cargo: the yard's third stood so.
 - Works that burn calcite stop all at once when the robots' stock is out. M11 in full eats 17 a minute.
 - Home's fields run dry one after another: iron by hour 12, the coal for the mall's steel by 17. Each first shows as something else (no green packs; no steel in stock).
+- **A refinery's least product stops all its others.** The launch yard's gas went into a little plastic for the structures; once M11 brought plastic of its own the gas stood, the light oil with it, and rocket fuel fell from 36 a minute to 11. The gas goes into the fuel itself now (`make_gasfuel.py`): 41.
+- A wait for a study that does not exist passes `--check` and never ends (`assembling-machine-3` for `automation-3`): `lab/techcheck.py`.
+- `when made X >= N` counts from the kit on, and orders of earlier stages count too: `lab/made.py` finds the marks that are met before anything is made.
+- A study without its packs at the head of the queue stops every lab, whatever stands behind it.

@@ -1,6 +1,7 @@
 """M11: plastic from coal, purple and yellow science: m11.plan, from the save m10. Drawn by make_m11a/b/c.py, benched together (lab/m11bench.py): purple 25 a minute, yellow till the processing units ran out, structures 37 a minute."""
 from base import *
 from make_m10 import GUARD, goods
+from make_gasfuel import GAS
 MORE = [(316, -242), (262, -234), (206, -222), (174, -196), (418, -174), (148, -118), (100, -130), (60, -130), (22, -120), (22, -78)]
 if __name__ == "__main__":
     F = [read_layout(os.path.join(OUT, n + ".fkp")) for n in "m11a m11a_gp m11a_mine m11a_frame m11a_ports m11a_water m11b m11b_frame m11b_ports m11c m11c_frame m11d m11d_frame m11e m11e_frame shop shop_frame m10a m10a_frame m10a_ports m10b m10b_frame".split()]; busy = set().union(*(cells(l) for l in F)) | Stands("h17.json").cells | HARD
@@ -18,7 +19,7 @@ if __name__ == "__main__":
     P += ["[ # the nests round the new ground, then its guards", "  game --file lua/creep.lua go port=204,-134 reach=50 blocks=4 rounds=16", "  at +12m", "  game --file lua/creep.lua go port=204,-134 reach=50 blocks=4 rounds=16", "  at +12m", back("204,-134", 70), "  at +3m", paste("p", "m11a_ports"), paste("f", "m11a_frame"), paste("q", "m11b_ports"), paste("r", "m11b_frame"), "  when built p and built f and built q and built r", "  save m11p"]
     for x, y in MORE: P += ["  when have gun-turret >= 12", f"  paste out/guns12.fkp @{x},{y} ghosts force", f"  game --file lua/arm.lua {x - 1},{y - 1},{x + 7},{y + 5} firearm-magazine=15", "  at +1m"]
     P = P[:-1] + ["]"]
-    P += ["[ # plastic", "  when built f and built p and done s1 and have fast-transport-belt >= 200 and have oil-refinery >= 6", paste("w", "m11a_water"), paste("g", "m11a_gp"), paste("l", "m11a"), paste("m", "m11a_mine"), "  when built w and built g and built l and built m", "  decon 202,-108,202,-108", "  at +15s", "  paste out/plastic_lanes.fkp @0,0 ghosts force      # the yard's own plastic next to the casters' hands (make_lanes.py)", "  save m11a", "]"]
+    P += ["[ # plastic", "  when built f and built p and done s1 and have fast-transport-belt >= 200 and have oil-refinery >= 6", paste("w", "m11a_water"), paste("g", "m11a_gp"), paste("l", "m11a"), paste("m", "m11a_mine"), "  when built w and built g and built l and built m", *GAS, "  save m11a", "]"]
     P += ["[ # yellow: robots feed it", paste("y", "m11c_frame"), paste("z", "m11c"), "  when built z", "  save m11c", "]"]
     P += ["[ # three hundred carriers more: with eighty every one was in the air, and what the shop, the yard and yellow asked for waited", "  when done s1"] + [q for x, y in ((224, -16), (230, -45), (167, -47), (254, -98), (195, -28), (278, -24)) for q in ("  when have logistic-robot >= 50", f"  carry logistic-robot 50 in @{x},{y} --name roboport")] + ["]"]
     P += ["[ # purple", "  when built q and built r and have foundry >= 9 and have electromagnetic-plant >= 8 and have bulk-inserter >= 10", paste("b", "m11b"), "  when built b", paste("o", "m11b_ore", " force"), "  save m11b", "  when have foundry >= 9", paste("t", "m11d_frame"), paste("u", "m11d"), "  when built t and built u", paste("v", "m11d_ore", " force"), "  paste out/loops.fkp @0,0 ghosts      # and the new ground's poles into a mesh",

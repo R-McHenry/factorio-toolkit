@@ -4,9 +4,13 @@ game --file lua/peace.lua 130,-300,460,-60 20,-160,190,-60
 game --file lua/know.lua electronics steam-power automation-science-pack logistic-science-pack landfill steel-processing advanced-material-processing automation automation-2 engine fluid-handling oil-gathering oil-processing plastics advanced-circuit sulfur-processing chemical-science-pack advanced-material-processing-2 concrete battery advanced-oil-processing lubricant electric-engine robotics logistic-robotics low-density-structure processing-unit flammables rocket-fuel rocket-silo space-platform space-science-pack space-platform-thruster planet-discovery-gleba agriculture jellynut yumako artificial-soil biochamber bioflux bacteria-cultivation bioflux-processing agricultural-science-pack modules productivity-module logistics logistics-2 railway production-science-pack utility-science-pack advanced-asteroid-processing electric-mining-drill planet-discovery-vulcanus calcite-processing tungsten-carbide foundry big-mining-drill tungsten-steel metallurgic-science-pack asteroid-reprocessing electric-energy-distribution-1 electric-energy-accumulators planet-discovery-fulgora recycling holmium-processing electromagnetic-plant electromagnetic-science-pack heating-tower carbon-fiber explosives military military-2 stone-wall military-science-pack rocketry stronger-explosives-1 stronger-explosives-2 rocket-turret planet-discovery-aquilo lithium-processing cryogenic-plant cryogenic-science-pack quantum-processor fusion-reactor railgun stellar-discovery-solar-system-edge efficiency-module stronger-explosives-3 stronger-explosives-4 physical-projectile-damage-6 weapon-shooting-speed-6
 game --file lua/benchstore.lua 209,10 ice=1200 carbon=600 carbon-fiber=1000 uranium-fuel-cell=60 calcite=2000 passive-provider-chest=3 iron-ore=600
 paste out/silo_port.fkp @0,0 ghosts
-[ decon 202,-108,202,-108
-  at +10s
-  paste out/plastic_lanes.fkp @0,0 ghosts force
+[
+  recipe @324,-142 chemical-plant solid-fuel-from-petroleum-gas      # the yard's gas into its fuel, no longer into plastic (make_gasfuel.py)
+  decon 325,-148,337,-147
+  decon 258,-146,337,-146
+  decon 258,-145,258,-121
+  at +2m
+  paste out/gas_fuel.fkp @0,0 ghosts
 ]
 [ # its pack and its floor
   when have space-platform-starter-pack >= 1

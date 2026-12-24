@@ -98,9 +98,12 @@ from m10
   l: paste out/m11a.fkp @0,0 ghosts
   m: paste out/m11a_mine.fkp @0,0 ghosts
   when built w and built g and built l and built m
-  decon 202,-108,202,-108
-  at +15s
-  paste out/plastic_lanes.fkp @0,0 ghosts force      # the yard's own plastic next to the casters' hands (make_lanes.py)
+  recipe @324,-142 chemical-plant solid-fuel-from-petroleum-gas      # the yard's gas into its fuel, no longer into plastic (make_gasfuel.py)
+  decon 325,-148,337,-147
+  decon 258,-146,337,-146
+  decon 258,-145,258,-121
+  at +2m
+  paste out/gas_fuel.fkp @0,0 ghosts
   save m11a
 ]
 [ # yellow: robots feed it
