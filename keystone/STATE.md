@@ -1,6 +1,6 @@
 # State of Keystone, 24 December 2026
 
-The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what stands. **Played** means a game ran it on what earlier stages left; **bench** means a game ran it alone on
+The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what stands. **Played** means a game ran it on what the stages it rests on had made; **bench** means a game ran it alone on
 free input; *estimated* means arithmetic. The real run has not been started.
 
 ## The hand plan
@@ -11,7 +11,7 @@ kind a minute (`notes/endgame.md`). The check finds **two holes**: iron is short
 | stages | standing |
 |---|---|
 | F1 to F6: kit, near fields, mall, red and green, steel, oil and blue | **played in a chain from the kit**, every plan exit 0. F6 saved at 3:03:40. Measured numbers in `cards.md` |
-| M1: far iron and its smelters | **played once from F6's save** as a skip-ahead trial, below |
+| M1: far iron and its smelters | **played once from F6's save**, a trial of one base building another, below |
 | M4, M10: LowDensity, Processors. M12: Quantum, FusionPlant | these modules **bench**; the stages round them *estimated* |
 | M0, M2, M3, M5 to M9, M8b, M11, M13, B2 | *estimated*, nothing drawn |
 | B1, the voyage | flown with a ship and hold built free, 1 arrival in 3 flights at the same speed |
