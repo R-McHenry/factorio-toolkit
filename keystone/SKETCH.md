@@ -23,7 +23,7 @@ Written by `sketch.py`, which holds the data and checks it. Rates are items a se
 | M8b | The second far oil and the next iron field | 9.5 to 10.5 | crude 153, iron 30 | power 10 |  |  |  | -202,-618 (4.6M); 460,-224 |  |
 | M10 | Home rebuilt: foundries and plants, 60 of each pack | 12.0 to 14.0 | iron 50, copper 45, lds 0.85, pu 1.17, launch 0.0125, red 0.5, green 0.5, blue 0.5, purple 0.5, yellow 0.5, military 0 | iron 36, copper 42, crude 115, power 165 | four-silos beacons | 10 |  | beside the silos; the bus's south | LowDensity (0.85/s measured), 2 x Processors (0.585/s each, measured) |
 | M11 | Biolabs | 14.0 to 14.7 | - | power 20 | biolabs |  | 4500 | where the labs were |  |
-| M12 | A ship for Aquilo, and Aquilo | 14.7 to 18.2 | cryo 1, lithium 0.8, quantum 0.25, power 100 | pu 0.22 | quantum fusion | 70 | 10000 | its own | FusionPlant (100 MW measured) |
+| M12 | A ship for Aquilo, and Aquilo | 14.7 to 18.2 | cryo 1, lithium 0.8, quantum 0.3, power 100 | pu 0.2 | quantum fusion | 70 | 10000 | its own | FusionPlant (100 MW measured), Quantum (0.3/s measured) |
 | M13 | The ship's research | 18.2 to 19.7 | - | - | railgun edge-known |  | 12500 | the biolabs |  |
 | B2 | The shipyard: Ram built and loaded | 19.7 to 23.7 | - | lds 0.61, pu 0.61 | ram | 170 |  | over Nauvis | Ram (gun deck and feeds) |
 | B1 | The voyage | 23.7 to 25.7 | - | - | THE-EDGE |  |  | Fulgora, Aquilo, the edge |  |

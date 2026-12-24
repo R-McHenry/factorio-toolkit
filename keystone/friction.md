@@ -15,3 +15,5 @@ Where the toolkit got in the way: the command, what it said, what I expected, wh
 - `net p: reactor.plasma -> generator.plasma` between a fusion reactor and a generator that touch each other: "search defect ... nothing stands at 5,10". The game joins them
   by contact (68 MW flowed). Expected: joined by touching, as an engine on a boiler is. What I do: no net, and a comment.
 - `fk help` and the library have no fusion machines; `fusion-reactor`'s boxes have four connections each, and `@m.fluid1` asks for an edge. `@cells box` works.
+
+- `fk sim table --items` counts nauvis alone: a platform's factory reads 0 a minute while it works (`lua/made_on.lua` asks the platform). Expected: every surface, or a word for which.
