@@ -1,0 +1,3 @@
+# drawn by make_l1.py
+box (-60, -190) (600, 260)
+line = Literal<file="ents/l1_iron.ent"> @(0, 0)

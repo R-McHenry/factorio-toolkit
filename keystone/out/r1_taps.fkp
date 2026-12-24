@@ -1,0 +1,131 @@
+fkp 3 r1
+area box -60,-190,600,260
+inst ports literal origin 0,0 rot 0
+inst st module origin 108,42 rot 0 box -1,-3,6,2
+inst st/row stack origin 108,42 rot 0
+inst st/row/0 module origin 108,42 rot 0 box -1,-3,0,2
+inst st/row/0/c literal origin 108,42 rot 0
+inst st/row/0/m module origin 108,42 rot 0 box -1,-1,0,0
+inst st/row/0/m/m literal origin 108,42 rot 0
+inst st/row/1 module origin 110,42 rot 0 box -1,-3,0,2
+inst st/row/1/c literal origin 110,42 rot 0
+inst st/row/1/m module origin 110,42 rot 0 box -1,-1,0,0
+inst st/row/1/m/m literal origin 110,42 rot 0
+inst st/row/2 module origin 112,42 rot 0 box -1,-3,0,2
+inst st/row/2/c literal origin 112,42 rot 0
+inst st/row/2/m module origin 112,42 rot 0 box -1,-1,0,0
+inst st/row/2/m/m literal origin 112,42 rot 0
+inst st/row/3 module origin 114,42 rot 0 box -1,-3,0,2
+inst st/row/3/c literal origin 114,42 rot 0
+inst st/row/3/m module origin 114,42 rot 0 box -1,-1,0,0
+inst st/row/3/m/m literal origin 114,42 rot 0
+inst sw module origin 106,-52 rot 0 box 0,0,56,72
+inst sw/ac module origin 130,-11 rot 0 box -1,-1,1,1
+inst sw/ac/m literal origin 130,-11 rot 0
+inst sw/lc module origin 128,0 rot 0 box -1,-1,1,1
+inst sw/lc/m literal origin 128,0 rot 0
+inst sw/light module origin 134,8 rot 0 box -1,-1,1,1
+inst sw/light/m literal origin 134,8 rot 0
+inst sw/lu module origin 114,-2 rot 0 box -1,-1,1,1
+inst sw/lu/m literal origin 114,-2 rot 0
+inst sw/r module origin 118,10 rot 0 box -2,-2,2,2
+inst sw/r/m literal origin 118,10 rot 0
+inst sw/su module origin 122,-11 rot 0 box -1,-1,1,1
+inst sw/su/m literal origin 122,-11 rot 0
+inst sw/w module origin 110,-52 rot 0 box 0,0,50,30
+inst sw/w/b module origin 126,-27 rot 0 box -1,-1,1,1
+inst sw/w/b/m literal origin 126,-27 rot 0
+inst sw/w/e1 module origin 126,-41 rot 0 box -1,-1,1,1
+inst sw/w/e1/m literal origin 126,-41 rot 0
+inst sw/w/e2 module origin 126,-35 rot 0 box -1,-1,1,1
+inst sw/w/e2/m literal origin 126,-35 rot 0
+inst sw/w/f1 module origin 147,-48 rot 0 box -1,-1,1,1
+inst sw/w/f1/m literal origin 147,-48 rot 0
+inst sw/w/f2 module origin 147,-41 rot 0 box -1,-1,1,1
+inst sw/w/f2/m literal origin 147,-41 rot 0
+inst sw/w/f3 module origin 147,-34 rot 0 box -1,-1,1,1
+inst sw/w/f3/m literal origin 147,-34 rot 0
+inst sw/w/g module origin 120,-49 rot 0 box -1,-1,1,1
+inst sw/w/g/m literal origin 120,-49 rot 0
+inst sw/w/k module origin 116,-49 rot 0 box -1,-1,1,1
+inst sw/w/k/m literal origin 116,-49 rot 0
+inst sw/w/o literal origin 110,-52 rot 0
+inst sw/w/p1 module origin 122,-41 rot 0 box -1,-1,1,1
+inst sw/w/p1/m literal origin 122,-41 rot 0
+inst sw/w/p2 module origin 122,-35 rot 0 box -1,-1,1,1
+inst sw/w/p2/m literal origin 122,-35 rot 0
+inst sw/w/r module origin 156,-48 rot 0 box -1,-1,1,1
+inst sw/w/r/m literal origin 156,-48 rot 0
+inst sw/w/v1 module origin 137,-40 rot 0 box -1,-1,1,1
+inst sw/w/v1/m literal origin 137,-40 rot 0
+inst sw/w/v2 module origin 137,-33 rot 0 box -1,-1,1,1
+inst sw/w/v2/m literal origin 137,-33 rot 0
+inst sw/w/w module origin 116,-42 rot 0 box -1,-1,1,1
+inst sw/w/w/m literal origin 116,-42 rot 0
+inst taps literal origin 0,0 rot 0
+net a
+net b
+net c
+net d
+net e
+net f
+net st/c
+net st/f
+net st/p
+net st/row/0/fuel
+net st/row/0/ore
+net st/row/0/p
+net st/row/1/fuel
+net st/row/1/ore
+net st/row/1/p
+net st/row/2/fuel
+net st/row/2/ore
+net st/row/2/p
+net st/row/3/fuel
+net st/row/3/ore
+net st/row/3/p
+net st/row/mate0.0
+net st/row/mate0.1
+net st/row/mate0.2
+net st/row/mate1.0
+net st/row/mate1.1
+net st/row/mate1.2
+net st/row/mate2.0
+net st/row/mate2.1
+net st/row/mate2.2
+net sw/a
+net sw/b
+net sw/c
+net sw/d
+net sw/e
+net sw/f
+net sw/g
+net sw/h
+net sw/i
+net sw/j
+net sw/k
+net sw/l
+net sw/m
+net sw/w/ac
+net sw/w/ba
+net sw/w/cu
+net sw/w/ee
+net sw/w/en
+net sw/w/fe
+net sw/w/fr
+net sw/w/gc
+net sw/w/gw
+net sw/w/kb
+net sw/w/lu
+net sw/w/pi
+net sw/w/pj
+net sw/w/s2
+net sw/w/st
+cover power
+cover stands
+e taps/1 splitter 139,27 W
+e taps/2 transport-belt 138,26
+e taps/3 splitter 30,34 S
+e taps/4 transport-belt 31,35 E
+e taps/5 splitter 142,57 E
+e taps/6 transport-belt 143,56

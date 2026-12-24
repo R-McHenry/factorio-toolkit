@@ -1,0 +1,5 @@
+fkp 3 l1_iron
+area box -60,-190,600,260
+inst line literal origin 0,0 rot 0
+cover power
+cover stands

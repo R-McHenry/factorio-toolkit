@@ -1,0 +1,7 @@
+# written by a make script
+splitter 139,27 W
+transport-belt 138,26 N
+splitter 30,34 S
+transport-belt 31,35 E
+splitter 142,57 E
+transport-belt 143,56 N

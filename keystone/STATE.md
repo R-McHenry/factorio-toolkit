@@ -4,7 +4,7 @@ The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what 
 the real base before it. **Bench**: alone, on free input. *Estimated*: arithmetic. The real run has not been started, and most stages after M4 are not drawn.
 
 ## The hand plan
-`sketch.py` holds the whole run as data and checks it (needs, flows, research, and since this session launches against silos); `python3.12 keystone/sketch.py` rewrites `SKETCH.md`. 25 stages, about 26 hours, 590 launches, no holes. It checks needs, flows, launches against silos, research against labs, and each planet's packs against the time left for them.
+`sketch.py` holds the whole run as data and checks it (needs, flows, research, and since this session launches against silos); `python3.12 keystone/sketch.py` rewrites `SKETCH.md`. 25 stages, about 25 hours, 590 launches, no holes. It checks needs, flows, launches against silos, research against labs, and each planet's packs against the time left for them.
 Changed on 24 December, second session:
 - **Purple and yellow science moved behind foundries** (M4 to M10). Nothing before Vulcanus and Fulgora asks for them in the game's tree. M4 now makes only rocket parts. Both old iron holes closed by this.
 - **The raid (M2) comes before the far copper (M3)**: without it the base was taken apart in 15 minutes.

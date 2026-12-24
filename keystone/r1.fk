@@ -1,0 +1,19 @@
+# R1: the robot works, on the clear block east of the brick line. Iron off L1's line, copper off the near trunk at 30,34, crude and water off F6's pipes, its own small row of steel with coal off M1's line.
+import SwarmWorks from "modules/swarm.fk"
+import SmeltRow from "modules/smelt.fk"
+box (-60, -190) (600, 260)
+sw = SwarmWorks<robots=100> @(106, -52)
+st = SmeltRow<makes=steel-plate, from=iron-plate, n=4, furnace=steel-furnace> @(108, 42)
+ports = Literal<file="ents/r1_ports.ent"> @(0, 0)
+taps = Literal<file="ents/r1_taps.ent"> @(0, 0)
+port fe: in iron-plate @(138, 26, n) rate=3.4/s
+port cu: in copper-plate @(32, 35, w) rate=2/s
+port k: in coal @(141, 55, s) rate=0.5/s
+port crude: in crude-oil @(19, -12, w) rate=20/s
+port water: in water @(52, -29, w) rate=40/s
+net a: fe -> sw.iron, sw.iron2, st.from
+net b: cu -> sw.copper
+net c: k -> st.coal
+net d: st.out -> sw.steel, sw.steel2
+net e: crude -> sw.crude
+net f: water -> sw.water

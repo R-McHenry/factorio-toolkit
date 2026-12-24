@@ -1,0 +1,27 @@
+# L1: science at full work, on M1's base. M1's iron onto the old bus, seven more labs, steel furnaces in the copper shelves (their drills dig 0.5, a stone furnace melts 0.31), lab speed.
+from m1
+research research-speed-1 research-speed-2 concrete flammables
+decon 158,18,158,18
+[ at +20s
+  a: paste out/l1_iron.fkp @0,0 ghosts
+  paste out/l1_labs_frame.fkp @0,0 ghosts
+  b: paste out/l1_labs.fkp @0,0 ghosts
+  upgrade @-55,28 stone-furnace steel-furnace
+  upgrade @-55,35 stone-furnace steel-furnace
+  upgrade @-52,28 stone-furnace steel-furnace
+  upgrade @-52,35 stone-furnace steel-furnace
+  upgrade @-49,28 stone-furnace steel-furnace
+  upgrade @-49,35 stone-furnace steel-furnace
+  upgrade @-46,28 stone-furnace steel-furnace
+  upgrade @-46,35 stone-furnace steel-furnace
+  upgrade @-43,28 stone-furnace steel-furnace
+  upgrade @-43,35 stone-furnace steel-furnace
+  upgrade @-40,35 stone-furnace steel-furnace
+  when built a and built b
+  save l1b
+  at +40m
+  save l1
+]
+on keep repeat 1m when alert no-research and research rocket-silo do research nuclear-power
+on more when research research-speed-2 do research low-density-structure processing-unit rocket-fuel rocket-silo
+end +61m

@@ -1,0 +1,4 @@
+# L1, second part: the row of labs grows eastward by seven, to nineteen, off the ends of its two belts.
+import LabRow from "modules/labs.fk"
+box (-60, -190) (600, 260)
+row = LabRow<p1=automation-science-pack, p2=logistic-science-pack, p3=chemical-science-pack, p4=military-science-pack, n=7> @(88, 154)
