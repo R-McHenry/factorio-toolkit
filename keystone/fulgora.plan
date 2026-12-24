@@ -11,6 +11,17 @@ from m7
   carry iron-ore 50 in @59,37 --name steel-chest
 ]
 [ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)
+  recipe @286,190 assembling-machine-2 cargo-bay
+  when have steel-plate >= 40
+  carry steel-plate 40 in @289,189 --name steel-chest
+  when have processing-unit >= 10
+  carry processing-unit 10 in @289,190 --name steel-chest
+  when have low-density-structure >= 40
+  carry low-density-structure 40 in @289,191 --name steel-chest
+  when made cargo-bay >= 7
+  game --file lua/wider.lua surface=platform-2
+  at +5m
+  paste out/wider.fkp @0,0 ghosts on platform-2
   recipe @286,190 assembling-machine-2 fast-transport-belt
   when have iron-gear-wheel >= 850
   carry iron-gear-wheel 850 in @289,189 --name steel-chest

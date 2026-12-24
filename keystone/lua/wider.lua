@@ -1,0 +1,2 @@
+-- The freighter's two bays more: 32 tiles of floor west of the ones she has, as ghosts. ARGS surface=platform-N
+local s, n = game.surfaces[ARGS.kv.surface], 0 for x = -16, -13 do for y = 6, 13 do if s.get_tile(x, y).name == "empty-space" and #s.find_entities_filtered{name = "tile-ghost", position = {x + .5, y + .5}} == 0 then s.create_entity{name = "tile-ghost", inner_name = "space-platform-foundation", position = {x + .5, y + .5}, force = "player"} n = n + 1 end end end rcon.print(n .. " tiles of floor laid as ghosts")
