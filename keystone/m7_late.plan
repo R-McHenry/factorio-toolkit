@@ -17,11 +17,9 @@ game --file spider.lua deploy surface=nauvis x=0 y=-10 radius=6 label=kit-spider
   game --file spider.lua drop platform=swallow x=-2 y=-20 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=14 storage-chest=3 medium-electric-pole=18 requester-chest=3 inserter=3
   at +30s
   game --file spider.lua empty x=0 y=-10 radius=6
-  game --file spider.lua drop platform=swallow x=0 y=-14 spiders=0 firearm-magazine=630
+  game --file spider.lua drop platform=swallow x=0 y=-14 spiders=0 firearm-magazine=800
   at +20s
-  game --file spider.lua drop platform=swallow x=3 y=-14 spiders=0 firearm-magazine=630
-  at +20s
-  game --file spider.lua drop platform=swallow x=6 y=-14 spiders=0 firearm-magazine=630
+  game --file spider.lua drop platform=swallow x=3 y=-14 spiders=0 firearm-magazine=800
   at +20s
   at +20s
   game --file spider.lua empty x=0 y=-10 radius=10
@@ -30,7 +28,7 @@ game --file spider.lua deploy surface=nauvis x=0 y=-10 radius=6 label=kit-spider
   at +5s
   when arrived kit-spider
   wh0: paste out/worm_block.fkp @0,-150 ghosts force on vulcanus
-  game --file ../spine/lua/arm.lua surface=vulcanus 0,-150,27,-127 firearm-magazine=9
+  game --file ../spine/lua/arm.lua surface=vulcanus 0,-150,27,-131 firearm-magazine=9
   when built wh0
   at +7m
   save m7block
@@ -91,12 +89,15 @@ game --file spider.lua deploy surface=nauvis x=0 y=-10 radius=6 label=kit-spider
   game --file spider.lua trash gun-turret firearm-magazine      # into the works' store
   when built wo
   at +3m
-  wt: paste out/worm_guns.fkp @-58,-232 ghosts force on vulcanus
-  game --file ../spine/lua/arm.lua surface=vulcanus -58,-232,-27,-213 firearm-magazine=8
-  when built wt
-  at +4m
+  wt: paste out/worm_guns.fkp @-34,-182 ghosts force on vulcanus
+  game --file ../spine/lua/arm.lua surface=vulcanus -34,-182,-3,-169 firearm-magazine=10
+  at +12m
+  wu: paste out/worm_bait.fkp @-26,-200 ghosts force on vulcanus
+  game --file ../spine/lua/arm.lua surface=vulcanus -26,-200,-19,-199 firearm-magazine=10
+  at +15m      # its round takes nine
   game --file out/cargo_vulcanus.lua pad=-10,-42 trip=0 as=rounds
-  game --file spider.lua go -12,-100 -33,-133 -42,-200
+  decon -34,-182,-3,-169 on vulcanus
+  game --file spider.lua go -12,-100 -33,-133 -42,-212
   at +5s
   when arrived kit-spider
   game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them
@@ -142,7 +143,7 @@ on parts repeat 1m when time > 0 do game --file lua/rockets.lua
 on keep repeat 1m when alert no-research do research space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba
 on boardv repeat 5m when done foldv and stands spidertron >= 1 do game --file spider.lua board x=286 y=178
 on upv repeat 10m when done foldv and stands radar < 1 do game --file lua/spider.lua launch x=286 y=178 platform=swallow with=spidertron
-on downv repeat 10m when done latev and stands radar < 1 do game --file lua/spider.lua drop platform=swallow over=vulcanus x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=230
+on downv repeat 10m when done latev and stands radar < 1 do game --file lua/spider.lua drop platform=swallow over=vulcanus x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=190
 on landv repeat 1m when done latev and stands radar < 1 do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
 on tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
 end +600m

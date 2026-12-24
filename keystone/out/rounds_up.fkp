@@ -1,2 +1,2 @@
 fkp 3 rounds_up
-e made fast-inserter -3,4 S circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":3450}' circuit_enabled=true
+e made fast-inserter -3,4 S circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":2800}' circuit_enabled=true

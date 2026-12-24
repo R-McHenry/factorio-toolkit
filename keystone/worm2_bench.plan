@@ -1,0 +1,5 @@
+# bench: the second worm (written by lab/worm2.sh)
+from awake
+game --file lua/worm2.lua -34,-182 16 7 -26,-200 rounds=10 ppd=4 wss=4
+on look repeat 5s when time > 0 do game --file lua/vlook.lua
+end +12m

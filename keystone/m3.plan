@@ -62,6 +62,8 @@ s: paste out/m3_smelt.fkp @0,0 ghosts force
   wire @298,-69 medium-electric-pole @305,-71 big-electric-pole copper      # M1's last pole to the first big one
   o0: paste out/guns12.fkp @352,-60 ghosts force
   game --file lua/arm.lua 351,-61,359,-55 firearm-magazine=20
+  o9: paste out/guns12.fkp @286,-83 ghosts force      # every raid out of the north comes down on the belts here, between the mine's two stands
+  game --file lua/arm.lua 285,-84,293,-78 firearm-magazine=25
   when built n and built o0
   ap: paste out/creep_a.fkp @0,0 ghosts force
   ag: paste out/guns12.fkp @356,-27 ghosts force      # stays
@@ -82,7 +84,7 @@ s: paste out/m3_smelt.fkp @0,0 ghosts force
   at +2m
   game --file lua/creep.lua go port=352,-30 blocks=3 rounds=16
   at +3m
-  game --file lua/creep.lua back port=352,-30 keep=311,-61,320,-54;351,-61,360,-54;395,-61,404,-54;355,-28,364,-21
+  game --file lua/creep.lua back port=352,-30 keep=311,-61,320,-54;351,-61,360,-54;285,-84,294,-77;395,-61,404,-54;355,-28,364,-21
   decon 351,-34,352,-34
   r: paste out/m3_ports_far.fkp @0,0 ghosts force
   save m3r

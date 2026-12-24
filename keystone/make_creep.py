@@ -15,7 +15,7 @@ DEPOT = {"a": [(351, -34), (352, -34)], "b": [(490, -105), (491, -105)]}
 for t_, c_ in DEPOT.items(): write("depot_" + t_, [f"{k} passive-provider-chest {x},{y}" for k, (x, y) in zip("tr", c_)])
 A_GUARD = (356, -27)
 # every stand the plan wants to keep: R1's (the iron mines' and the ring's), the way's own, the far ones. What comes back from an attack is not to take them along
-STANDS = [(int(x), int(y), *((8, 6) if n == "12" else (4, 4))) for n, x, y in re.findall(r"paste out/guns(12|4)\.fkp @(-?\d+),(-?\d+)", open(os.path.join(HERE, "r1.plan")).read())] + [(352, -60, 8, 6)] + [(x, y, 8, 6) for x, y in FAR.values()]
+STANDS = [(int(x), int(y), *((8, 6) if n == "12" else (4, 4))) for n, x, y in re.findall(r"paste out/guns(12|4)\.fkp @(-?\d+),(-?\d+)", open(os.path.join(HERE, "r1.plan")).read())] + [(352, -60, 8, 6), (286, -83, 8, 6)] + [(x, y, 8, 6) for x, y in FAR.values()]
 def depot(tag): return ["  when have passive-provider-chest >= 2", f"  {tag}d: paste out/depot_{tag}.fkp @0,0 ghosts force", f"  when built {tag}d"]
 def strike(tag, port, blocks=3):
     """From a port with a depot of turrets and rounds beside it (one by one from the base's store they are shot as they come): blocks of twelve at once where the nests are when the order is given (lua/creep.lua). The robots are to have nothing else to do in these minutes."""
@@ -27,7 +27,7 @@ def home(tag, port, guard=None):
     return [f"  game --file lua/creep.lua back port={port[0]},{port[1]} keep={keep}", f"  decon {tx},{ty},{rx},{ry}"]
 PA, PB = (352, -30), (488, -100)
 way = ["[ # the way there is taken step by step (written by make_creep.py): near ports, the cluster at 390,3, far ports and their stands; then the mine", "  n: paste out/m3_ports_near.fkp @0,0 ghosts force", "  wire @298,-69 medium-electric-pole @305,-71 big-electric-pole copper      # M1's last pole to the first big one"]
-way += stand("o0", 352, -60, 20) + ["  when built n and built o0", "  ap: paste out/creep_a.fkp @0,0 ghosts force"] + stand("ag", *A_GUARD, 20, "stays") + ["  when built ap and built ag"] + depot("a") + strike("a", PA) + strike("a", PA) + home("a", PA, A_GUARD)
+way += stand("o0", 352, -60, 20) + stand("o9", 286, -83, 25, "every raid out of the north comes down on the belts here, between the mine's two stands") + ["  when built n and built o0", "  ap: paste out/creep_a.fkp @0,0 ghosts force"] + stand("ag", *A_GUARD, 20, "stays") + ["  when built ap and built ag"] + depot("a") + strike("a", PA) + strike("a", PA) + home("a", PA, A_GUARD)
 way += ["  r: paste out/m3_ports_far.fkp @0,0 ghosts force", "  save m3r", "  at +2m", "  wire @523,-136 medium-electric-pole @532,-136 medium-electric-pole copper      # the compile joins the far port by a pole only that port can build",
     "  when built r      # the cluster at 480,-45 before the stands and the mine: robots on their way there fly over it, eight a minute were lost; and with the mine's belts in hand they brought the turrets one by one", "  bp: paste out/creep_b.fkp @0,0 ghosts force", "  when built bp"] + depot("b") + strike("b", PB, 5) + home("b", PB)
 way += [l for k, (x, y) in FAR.items() for l in stand(k, x, y, 8)] + ["  at +1s", "  save m3g", "  l: paste out/m3_long.fkp @0,0 ghosts force", "  m: paste out/m3_mine.fkp @0,0 ghosts force", "  when built s and built l and built m and built r",

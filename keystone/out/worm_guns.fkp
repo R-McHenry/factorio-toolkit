@@ -6,9 +6,6 @@ e g0_3 gun-turret 1,7
 e g0_4 gun-turret 1,9
 e g0_5 gun-turret 1,11
 e g0_6 gun-turret 1,13
-e g0_7 gun-turret 1,15
-e g0_8 gun-turret 1,17
-e g0_9 gun-turret 1,19
 e g1_0 gun-turret 3,1
 e g1_1 gun-turret 3,3
 e g1_2 gun-turret 3,5
@@ -16,9 +13,6 @@ e g1_3 gun-turret 3,7
 e g1_4 gun-turret 3,9
 e g1_5 gun-turret 3,11
 e g1_6 gun-turret 3,13
-e g1_7 gun-turret 3,15
-e g1_8 gun-turret 3,17
-e g1_9 gun-turret 3,19
 e g2_0 gun-turret 5,1
 e g2_1 gun-turret 5,3
 e g2_2 gun-turret 5,5
@@ -26,9 +20,6 @@ e g2_3 gun-turret 5,7
 e g2_4 gun-turret 5,9
 e g2_5 gun-turret 5,11
 e g2_6 gun-turret 5,13
-e g2_7 gun-turret 5,15
-e g2_8 gun-turret 5,17
-e g2_9 gun-turret 5,19
 e g3_0 gun-turret 7,1
 e g3_1 gun-turret 7,3
 e g3_2 gun-turret 7,5
@@ -36,9 +27,6 @@ e g3_3 gun-turret 7,7
 e g3_4 gun-turret 7,9
 e g3_5 gun-turret 7,11
 e g3_6 gun-turret 7,13
-e g3_7 gun-turret 7,15
-e g3_8 gun-turret 7,17
-e g3_9 gun-turret 7,19
 e g4_0 gun-turret 9,1
 e g4_1 gun-turret 9,3
 e g4_2 gun-turret 9,5
@@ -46,9 +34,6 @@ e g4_3 gun-turret 9,7
 e g4_4 gun-turret 9,9
 e g4_5 gun-turret 9,11
 e g4_6 gun-turret 9,13
-e g4_7 gun-turret 9,15
-e g4_8 gun-turret 9,17
-e g4_9 gun-turret 9,19
 e g5_0 gun-turret 11,1
 e g5_1 gun-turret 11,3
 e g5_2 gun-turret 11,5
@@ -56,9 +41,6 @@ e g5_3 gun-turret 11,7
 e g5_4 gun-turret 11,9
 e g5_5 gun-turret 11,11
 e g5_6 gun-turret 11,13
-e g5_7 gun-turret 11,15
-e g5_8 gun-turret 11,17
-e g5_9 gun-turret 11,19
 e g6_0 gun-turret 13,1
 e g6_1 gun-turret 13,3
 e g6_2 gun-turret 13,5
@@ -66,9 +48,6 @@ e g6_3 gun-turret 13,7
 e g6_4 gun-turret 13,9
 e g6_5 gun-turret 13,11
 e g6_6 gun-turret 13,13
-e g6_7 gun-turret 13,15
-e g6_8 gun-turret 13,17
-e g6_9 gun-turret 13,19
 e g7_0 gun-turret 15,1
 e g7_1 gun-turret 15,3
 e g7_2 gun-turret 15,5
@@ -76,9 +55,6 @@ e g7_3 gun-turret 15,7
 e g7_4 gun-turret 15,9
 e g7_5 gun-turret 15,11
 e g7_6 gun-turret 15,13
-e g7_7 gun-turret 15,15
-e g7_8 gun-turret 15,17
-e g7_9 gun-turret 15,19
 e g8_0 gun-turret 17,1
 e g8_1 gun-turret 17,3
 e g8_2 gun-turret 17,5
@@ -86,9 +62,6 @@ e g8_3 gun-turret 17,7
 e g8_4 gun-turret 17,9
 e g8_5 gun-turret 17,11
 e g8_6 gun-turret 17,13
-e g8_7 gun-turret 17,15
-e g8_8 gun-turret 17,17
-e g8_9 gun-turret 17,19
 e g9_0 gun-turret 19,1
 e g9_1 gun-turret 19,3
 e g9_2 gun-turret 19,5
@@ -96,9 +69,6 @@ e g9_3 gun-turret 19,7
 e g9_4 gun-turret 19,9
 e g9_5 gun-turret 19,11
 e g9_6 gun-turret 19,13
-e g9_7 gun-turret 19,15
-e g9_8 gun-turret 19,17
-e g9_9 gun-turret 19,19
 e g10_0 gun-turret 21,1
 e g10_1 gun-turret 21,3
 e g10_2 gun-turret 21,5
@@ -106,9 +76,6 @@ e g10_3 gun-turret 21,7
 e g10_4 gun-turret 21,9
 e g10_5 gun-turret 21,11
 e g10_6 gun-turret 21,13
-e g10_7 gun-turret 21,15
-e g10_8 gun-turret 21,17
-e g10_9 gun-turret 21,19
 e g11_0 gun-turret 23,1
 e g11_1 gun-turret 23,3
 e g11_2 gun-turret 23,5
@@ -116,9 +83,6 @@ e g11_3 gun-turret 23,7
 e g11_4 gun-turret 23,9
 e g11_5 gun-turret 23,11
 e g11_6 gun-turret 23,13
-e g11_7 gun-turret 23,15
-e g11_8 gun-turret 23,17
-e g11_9 gun-turret 23,19
 e g12_0 gun-turret 25,1
 e g12_1 gun-turret 25,3
 e g12_2 gun-turret 25,5
@@ -126,9 +90,6 @@ e g12_3 gun-turret 25,7
 e g12_4 gun-turret 25,9
 e g12_5 gun-turret 25,11
 e g12_6 gun-turret 25,13
-e g12_7 gun-turret 25,15
-e g12_8 gun-turret 25,17
-e g12_9 gun-turret 25,19
 e g13_0 gun-turret 27,1
 e g13_1 gun-turret 27,3
 e g13_2 gun-turret 27,5
@@ -136,9 +97,6 @@ e g13_3 gun-turret 27,7
 e g13_4 gun-turret 27,9
 e g13_5 gun-turret 27,11
 e g13_6 gun-turret 27,13
-e g13_7 gun-turret 27,15
-e g13_8 gun-turret 27,17
-e g13_9 gun-turret 27,19
 e g14_0 gun-turret 29,1
 e g14_1 gun-turret 29,3
 e g14_2 gun-turret 29,5
@@ -146,9 +104,6 @@ e g14_3 gun-turret 29,7
 e g14_4 gun-turret 29,9
 e g14_5 gun-turret 29,11
 e g14_6 gun-turret 29,13
-e g14_7 gun-turret 29,15
-e g14_8 gun-turret 29,17
-e g14_9 gun-turret 29,19
 e g15_0 gun-turret 31,1
 e g15_1 gun-turret 31,3
 e g15_2 gun-turret 31,5
@@ -156,6 +111,3 @@ e g15_3 gun-turret 31,7
 e g15_4 gun-turret 31,9
 e g15_5 gun-turret 31,11
 e g15_6 gun-turret 31,13
-e g15_7 gun-turret 31,15
-e g15_8 gun-turret 31,17
-e g15_9 gun-turret 31,19

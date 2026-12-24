@@ -1,8 +1,8 @@
 """Military packs for the worm of Vulcanus (and the ring's guns): arms.plan, from R1's save, beside M3. Grenades where coal and iron run on one belt, walls at the brick belt, both carried to a bench at the blue packs' belt, whose other lane is empty until white packs come.
-560 crafts, 1,120 packs: bullet damage 3 and 4 and firing speed 4 (lab/worm.sh says why those)."""
+800 crafts, 1,600 packs: bullet damage 3, 4 and 5 and firing speed 4 (lab/worm.sh and worm2.sh say why those)."""
 from collections import Counter
 from base import *
-N, LOTS = 560, 4
+N, LOTS = 800, 8
 def fkp(name, ents, wires=()):
     own(name, ents, wires); lay = read_layout(os.path.join(OUT, name + ".fkp")); n = Counter(tuple(c) for e in lay.entities.values() for c in lay.cells(CAT, e)); bad = [c for c, k in n.items() if k > 1]; assert not bad, f"{name}: two pieces on {bad[:4]}"
 def own(name, ents, wires=()): open(os.path.join(OUT, name + ".fkp"), "w").write(f"fkp 3 {name}\n" + "".join(f"e {l}\n" for l in ents) + "".join(f"w 0 copper {w}\n" for w in wires))
@@ -19,13 +19,13 @@ def carry(item, n, y): return f"  carry {item} {n} in @39,{y} --name steel-chest
 L = ["# Military packs beside M3 (written by make_arms.py)", "from r1", "b: paste out/arms_bricks.fkp @0,0 ghosts", "game --file ../spine/lua/first.lua stone-wall military-2 military-science-pack      # the queue is full by now: to its front",
      "[ when research military-science-pack and have passive-provider-chest >= 3 and have steel-chest >= 7      # out of stock, not from under the bench that makes them", "  g: paste out/arms_grenades.fkp @0,0 ghosts", "  w: paste out/arms_walls.fkp @0,0 ghosts", "  k: paste out/arms_packs.fkp @0,0 ghosts", "]"]
 half = N // 2
-L += ["[ when built k      # the rounds: magazines, steel and copper in two lots"]
-for i in range(2): L += [f"  when have firearm-magazine >= {half} and have steel-plate >= {half // 2}", carry("firearm-magazine", half, 123), carry("steel-plate", half // 2, 124), f"  when have copper-plate >= {half}", carry("copper-plate", half, 125), "  at +25m"]
+L += ["[ when built k      # the rounds: magazines, steel and copper in four lots"]
+for i in range(4): L += [f"  when have firearm-magazine >= {half + 200} and have steel-plate >= {half // 4}", carry("firearm-magazine", half // 2, 123), carry("steel-plate", half // 4, 124), f"  when have copper-plate >= {half // 2}", carry("copper-plate", half // 2, 125), "  at +15m"]
 L = L[:-1] + ["]", "[ when built g and built w and built k"]
 lot = half // LOTS
 for i in range(LOTS): L += [f"  when have grenade >= {2 * lot} and have stone-wall >= {4 * lot}"] + [c for ys in ((127, 128), (120, 121)) for c in (carry("grenade", lot, ys[0]), carry("stone-wall", 2 * lot, ys[1]))] + ["  at +1m"]
 L = L[:-1] + ["]", f"[ when made grenade >= {N}", "  decon -23,86,-23,86", "  decon -17,86,-17,86", "]", f"[ when made stone-wall >= {2 * N}", "  decon 81,-9,81,-9", "]",
-     "[ when made military-science-pack >= 200 and research rocket-silo", "  game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-4 physical-projectile-damage-4", "]",
-     f"[ when made military-science-pack >= {2 * N}", "  save arms", "]", "[ when research physical-projectile-damage-4 and research weapon-shooting-speed-4", "  save arms4", "]",
+     "[ when made military-science-pack >= 200 and research rocket-silo", "  game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-4 physical-projectile-damage-4 physical-projectile-damage-5", "]",
+     f"[ when made military-science-pack >= {2 * N}", "  save arms", "]", "[ when research physical-projectile-damage-5 and research weapon-shooting-speed-4", "  save arms5", "]",
      "on keep repeat 1m when alert no-research do research research-speed-3 low-density-structure processing-unit", "end +300m", ""]
 open(os.path.join(HERE, "arms.plan"), "w").write("\n".join(L))

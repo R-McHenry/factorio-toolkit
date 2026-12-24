@@ -7,59 +7,95 @@ game --file ../spine/lua/first.lua stone-wall military-2 military-science-pack  
   w: paste out/arms_walls.fkp @0,0 ghosts
   k: paste out/arms_packs.fkp @0,0 ghosts
 ]
-[ when built k      # the rounds: magazines, steel and copper in two lots
-  when have firearm-magazine >= 280 and have steel-plate >= 140
-  carry firearm-magazine 280 in @39,123 --name steel-chest
-  carry steel-plate 140 in @39,124 --name steel-chest
-  when have copper-plate >= 280
-  carry copper-plate 280 in @39,125 --name steel-chest
-  at +25m
-  when have firearm-magazine >= 280 and have steel-plate >= 140
-  carry firearm-magazine 280 in @39,123 --name steel-chest
-  carry steel-plate 140 in @39,124 --name steel-chest
-  when have copper-plate >= 280
-  carry copper-plate 280 in @39,125 --name steel-chest
+[ when built k      # the rounds: magazines, steel and copper in four lots
+  when have firearm-magazine >= 600 and have steel-plate >= 100
+  carry firearm-magazine 200 in @39,123 --name steel-chest
+  carry steel-plate 100 in @39,124 --name steel-chest
+  when have copper-plate >= 200
+  carry copper-plate 200 in @39,125 --name steel-chest
+  at +15m
+  when have firearm-magazine >= 600 and have steel-plate >= 100
+  carry firearm-magazine 200 in @39,123 --name steel-chest
+  carry steel-plate 100 in @39,124 --name steel-chest
+  when have copper-plate >= 200
+  carry copper-plate 200 in @39,125 --name steel-chest
+  at +15m
+  when have firearm-magazine >= 600 and have steel-plate >= 100
+  carry firearm-magazine 200 in @39,123 --name steel-chest
+  carry steel-plate 100 in @39,124 --name steel-chest
+  when have copper-plate >= 200
+  carry copper-plate 200 in @39,125 --name steel-chest
+  at +15m
+  when have firearm-magazine >= 600 and have steel-plate >= 100
+  carry firearm-magazine 200 in @39,123 --name steel-chest
+  carry steel-plate 100 in @39,124 --name steel-chest
+  when have copper-plate >= 200
+  carry copper-plate 200 in @39,125 --name steel-chest
 ]
 [ when built g and built w and built k
-  when have grenade >= 140 and have stone-wall >= 280
-  carry grenade 70 in @39,127 --name steel-chest
-  carry stone-wall 140 in @39,128 --name steel-chest
-  carry grenade 70 in @39,120 --name steel-chest
-  carry stone-wall 140 in @39,121 --name steel-chest
+  when have grenade >= 100 and have stone-wall >= 200
+  carry grenade 50 in @39,127 --name steel-chest
+  carry stone-wall 100 in @39,128 --name steel-chest
+  carry grenade 50 in @39,120 --name steel-chest
+  carry stone-wall 100 in @39,121 --name steel-chest
   at +1m
-  when have grenade >= 140 and have stone-wall >= 280
-  carry grenade 70 in @39,127 --name steel-chest
-  carry stone-wall 140 in @39,128 --name steel-chest
-  carry grenade 70 in @39,120 --name steel-chest
-  carry stone-wall 140 in @39,121 --name steel-chest
+  when have grenade >= 100 and have stone-wall >= 200
+  carry grenade 50 in @39,127 --name steel-chest
+  carry stone-wall 100 in @39,128 --name steel-chest
+  carry grenade 50 in @39,120 --name steel-chest
+  carry stone-wall 100 in @39,121 --name steel-chest
   at +1m
-  when have grenade >= 140 and have stone-wall >= 280
-  carry grenade 70 in @39,127 --name steel-chest
-  carry stone-wall 140 in @39,128 --name steel-chest
-  carry grenade 70 in @39,120 --name steel-chest
-  carry stone-wall 140 in @39,121 --name steel-chest
+  when have grenade >= 100 and have stone-wall >= 200
+  carry grenade 50 in @39,127 --name steel-chest
+  carry stone-wall 100 in @39,128 --name steel-chest
+  carry grenade 50 in @39,120 --name steel-chest
+  carry stone-wall 100 in @39,121 --name steel-chest
   at +1m
-  when have grenade >= 140 and have stone-wall >= 280
-  carry grenade 70 in @39,127 --name steel-chest
-  carry stone-wall 140 in @39,128 --name steel-chest
-  carry grenade 70 in @39,120 --name steel-chest
-  carry stone-wall 140 in @39,121 --name steel-chest
+  when have grenade >= 100 and have stone-wall >= 200
+  carry grenade 50 in @39,127 --name steel-chest
+  carry stone-wall 100 in @39,128 --name steel-chest
+  carry grenade 50 in @39,120 --name steel-chest
+  carry stone-wall 100 in @39,121 --name steel-chest
+  at +1m
+  when have grenade >= 100 and have stone-wall >= 200
+  carry grenade 50 in @39,127 --name steel-chest
+  carry stone-wall 100 in @39,128 --name steel-chest
+  carry grenade 50 in @39,120 --name steel-chest
+  carry stone-wall 100 in @39,121 --name steel-chest
+  at +1m
+  when have grenade >= 100 and have stone-wall >= 200
+  carry grenade 50 in @39,127 --name steel-chest
+  carry stone-wall 100 in @39,128 --name steel-chest
+  carry grenade 50 in @39,120 --name steel-chest
+  carry stone-wall 100 in @39,121 --name steel-chest
+  at +1m
+  when have grenade >= 100 and have stone-wall >= 200
+  carry grenade 50 in @39,127 --name steel-chest
+  carry stone-wall 100 in @39,128 --name steel-chest
+  carry grenade 50 in @39,120 --name steel-chest
+  carry stone-wall 100 in @39,121 --name steel-chest
+  at +1m
+  when have grenade >= 100 and have stone-wall >= 200
+  carry grenade 50 in @39,127 --name steel-chest
+  carry stone-wall 100 in @39,128 --name steel-chest
+  carry grenade 50 in @39,120 --name steel-chest
+  carry stone-wall 100 in @39,121 --name steel-chest
 ]
-[ when made grenade >= 560
+[ when made grenade >= 800
   decon -23,86,-23,86
   decon -17,86,-17,86
 ]
-[ when made stone-wall >= 1120
+[ when made stone-wall >= 1600
   decon 81,-9,81,-9
 ]
 [ when made military-science-pack >= 200 and research rocket-silo
-  game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-4 physical-projectile-damage-4
+  game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-4 physical-projectile-damage-4 physical-projectile-damage-5
 ]
-[ when made military-science-pack >= 1120
+[ when made military-science-pack >= 1600
   save arms
 ]
-[ when research physical-projectile-damage-4 and research weapon-shooting-speed-4
-  save arms4
+[ when research physical-projectile-damage-5 and research weapon-shooting-speed-4
+  save arms5
 ]
 on keep repeat 1m when alert no-research do research research-speed-3 low-density-structure processing-unit
 end +300m
