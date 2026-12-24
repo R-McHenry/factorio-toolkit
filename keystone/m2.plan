@@ -1,6 +1,5 @@
 # M2: turrets and rounds made on M1's fourth plate belt, then the raid on the three nest clusters by the far copper. Written by make_raid.py.
 from r1
-research gun-turret military weapon-shooting-speed-1 physical-projectile-damage-1 weapon-shooting-speed-2
 decon 0,15,0,15                          # three provider chests of F1's yard, whose benches are gone: nothing makes any yet
 decon 0,27,0,27
 decon -6,21,-6,21
@@ -8,6 +7,8 @@ paste out/m2_frame.fkp @0,0 ghosts
 p: paste out/m2_ports.fkp @0,0 ghosts
 [ game --file spider.lua go 140,150
   w: paste out/m2.fkp @0,0 ghosts
+  when built w
+  paste out/ahead_m3.fkp @0,0 ghosts          # the mall stocks up for M3 while the raid is on (make_ahead.py)
   when built w and research gun-turret
   carry copper-plate 130 in @150,178 --name passive-provider-chest
   at +2m
@@ -141,9 +142,9 @@ p: paste out/m2_ports.fkp @0,0 ghosts
   game --file spider.lua go 440,-60 300,0 140,150
   save m2
 ]
-[ when made construction-robot >= 50      # R1's last line, and `made` counts from this play's start
+[ when made construction-robot >= 110      # R1's last line; `made` counts what the save had made too
   decon 164,-48,164,-48
 ]
-on more when research weapon-shooting-speed-1 do research physical-projectile-damage-2      # the queue holds seven, and M1 left two in it
-on keep repeat 1m when alert no-research and research physical-projectile-damage-2 do research concrete flammables mining-productivity-1 low-density-structure processing-unit rocket-fuel rocket-silo
+on more when research weapon-shooting-speed-1 do research physical-projectile-damage-2 mining-productivity-1
+on keep repeat 1m when alert no-research do research concrete flammables mining-productivity-1 low-density-structure processing-unit rocket-fuel rocket-silo nuclear-power
 end +150m

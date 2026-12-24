@@ -1,0 +1,12 @@
+"""Order ahead: the mall's hands for a coming stage's goods, pasted over themselves with higher limits (what a player does by copying a hand's settings). python3.12 keystone/make_ahead.py -> out/ahead_m3.fkp"""
+import re
+from base import *
+def ahead(name, limits):
+    head, out, seen = None, [], set()
+    for line in open(os.path.join(OUT, "mall.fkp")):
+        if head is None: head = line
+        m = re.search(r'logistic_condition=.*"constant":(\d+).*"name":"([a-z0-9-]+)"', line)
+        if m and m[2] in limits: out.append(line[:m.start(1)] + str(limits[m[2]]) + line[m.end(1):]); seen.add(m[2])
+    assert seen == set(limits), set(limits) - seen
+    open(os.path.join(OUT, name + ".fkp"), "w").write(re.sub(r"\S+\s*$", name + "\n", head) + "".join(out)); print(name, len(out), "hands", limits)
+ahead("ahead_m3", {"transport-belt": 1800, "electric-mining-drill": 85, "steel-furnace": 55, "underground-belt": 60})

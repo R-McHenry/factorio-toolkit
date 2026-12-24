@@ -22,6 +22,7 @@ decon 158,18,158,18
   at +40m
   save l1
 ]
-on keep repeat 1m when alert no-research and research rocket-silo do research nuclear-power
-on more when research research-speed-2 do research mining-productivity-1 low-density-structure processing-unit rocket-fuel rocket-silo
+on keep repeat 1m when alert no-research do research concrete flammables low-density-structure processing-unit rocket-fuel rocket-silo nuclear-power
+on guns when research research-speed-2 do research gun-turret military weapon-shooting-speed-1 physical-projectile-damage-1 weapon-shooting-speed-2      # the raid's, before the rocket's; the queue holds seven
+on more when research weapon-shooting-speed-1 do research physical-projectile-damage-2 mining-productivity-1
 end +61m
