@@ -3046,7 +3046,8 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_fulgora.lua hub=swallow trip=keep as=fulgora
       game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=fulgora as=home2
       game --file out/cargo_yard.lua hub=swallow trip=plants as=yardf
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26
+      game --file out/cargo_yard.lua hub=swallow trip=drills as=yardd      # for the third iron (make_farore.py)
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26 big-mining-drill=14
       sv_fulgora: save fulgora
     ]
     [ when done fulgora_scrap1      # landed (base.py, ahead)
@@ -3584,7 +3585,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=gleba as=home3
       game --file out/cargo_yard.lua hub=swallow trip=round as=round      # fifteen hundred plates over her own fifteen hundred: the round's rounds
       game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100,low-density-structure>60,processing-unit>60 vulcanus:metallurgic-science-pack>600,quiet>60,ice>100 gleba:agricultural-science-pack>450 fulgora:electromagnetic-science-pack>300,quiet>60
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26 carbon-fiber=100
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26 big-mining-drill=14 carbon-fiber=100
       sv_gleba: save gleba
     ]
     [ when done gleba_heat1g      # landed (base.py, ahead)
@@ -3686,6 +3687,41 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have steel-plate >= 14
       carry steel-plate 14 in @289,189 --name steel-chest --slot 12
       when made barrel >= 24
+      recipe @286,190 assembling-machine-2 fast-transport-belt
+      when have iron-gear-wheel >= 600
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 13
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 14
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 15
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 16
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 17
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 18
+      when have iron-gear-wheel >= 600
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 19
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 20
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 21
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 22
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 23
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 24
+      when have transport-belt >= 240
+      carry transport-belt 100 in @289,190 --name steel-chest --slot 42
+      carry transport-belt 100 in @289,190 --name steel-chest --slot 43
+      carry transport-belt 40 in @289,190 --name steel-chest --slot 44
+      when made fast-transport-belt >= 580
+      recipe @286,190 assembling-machine-2 fast-underground-belt
+      when have iron-gear-wheel >= 120
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 25
+      carry iron-gear-wheel 20 in @289,189 --name steel-chest --slot 26
+      when have underground-belt >= 6
+      carry underground-belt 6 in @289,190 --name steel-chest --slot 45
+      when made fast-underground-belt >= 6
+      recipe @286,190 assembling-machine-2 fast-splitter
+      when have iron-gear-wheel >= 30
+      carry iron-gear-wheel 30 in @289,189 --name steel-chest --slot 27
+      when have electronic-circuit >= 30
+      carry electronic-circuit 30 in @289,190 --name steel-chest --slot 46
+      when have splitter >= 3
+      carry splitter 3 in @289,191 --name steel-chest --slot 27
+      when made fast-splitter >= 4
       m10_hb: paste out/heavybarrel.fkp @0,0 ghosts      # the first heavy oil goes to the coal in barrels
       when built m10_hb
       carry barrel 10 in @278,117 --name steel-chest --slot 0
@@ -3721,17 +3757,24 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry steel-plate 100 in @69,37 --name steel-chest --slot 21
       carry steel-plate 100 in @69,37 --name steel-chest --slot 22
       carry steel-plate 100 in @69,37 --name steel-chest --slot 23
-      when have processing-unit >= 200
-      carry processing-unit 100 in @69,37 --name steel-chest --slot 24
-      carry processing-unit 100 in @69,37 --name steel-chest --slot 25
+      when have processing-unit >= 50
+      carry processing-unit 50 in @69,37 --name steel-chest --slot 24
+      when have processing-unit >= 50
+      carry processing-unit 50 in @69,37 --name steel-chest --slot 25
+      when have processing-unit >= 50
+      carry processing-unit 50 in @69,37 --name steel-chest --slot 26
+      when have processing-unit >= 50
+      carry processing-unit 50 in @69,37 --name steel-chest --slot 27
       when have pipe >= 100
       carry pipe 100 in @69,38 --name steel-chest --slot 15
-      when have electric-engine-unit >= 200
+      when have electric-engine-unit >= 50
       carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 16
+      when have electric-engine-unit >= 50
       carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 17
+      when have electric-engine-unit >= 50
       carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 18
+      when have electric-engine-unit >= 50
       carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 19
-      when made rocket-silo >= 2
       recipe @66,37 assembling-machine-2 rocket-silo
       recipe @62,37 assembling-machine-2 concrete
       when have stone-brick >= 250
@@ -3754,22 +3797,29 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry steel-plate 100 in @69,36 --name steel-chest --slot 26
       at +2m
       when have steel-plate >= 500
-      carry steel-plate 100 in @69,37 --name steel-chest --slot 26
-      carry steel-plate 100 in @69,37 --name steel-chest --slot 27
       carry steel-plate 100 in @69,37 --name steel-chest --slot 28
       carry steel-plate 100 in @69,37 --name steel-chest --slot 29
       carry steel-plate 100 in @69,37 --name steel-chest --slot 30
-      when have processing-unit >= 200
-      carry processing-unit 100 in @69,37 --name steel-chest --slot 31
-      carry processing-unit 100 in @69,37 --name steel-chest --slot 32
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 31
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 32
+      when have processing-unit >= 50
+      carry processing-unit 50 in @69,37 --name steel-chest --slot 33
+      when have processing-unit >= 50
+      carry processing-unit 50 in @69,37 --name steel-chest --slot 34
+      when have processing-unit >= 50
+      carry processing-unit 50 in @69,37 --name steel-chest --slot 35
+      when have processing-unit >= 50
+      carry processing-unit 50 in @69,37 --name steel-chest --slot 36
       when have pipe >= 100
       carry pipe 100 in @69,38 --name steel-chest --slot 20
-      when have electric-engine-unit >= 200
+      when have electric-engine-unit >= 50
       carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 21
+      when have electric-engine-unit >= 50
       carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 22
+      when have electric-engine-unit >= 50
       carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 23
+      when have electric-engine-unit >= 50
       carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 24
-      when made rocket-silo >= 3
       recipe @66,37 assembling-machine-2 rocket-silo
       recipe @62,37 assembling-machine-2 concrete
       when have stone-brick >= 250
@@ -3792,22 +3842,29 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry steel-plate 100 in @69,36 --name steel-chest --slot 31
       at +2m
       when have steel-plate >= 500
-      carry steel-plate 100 in @69,37 --name steel-chest --slot 33
-      carry steel-plate 100 in @69,37 --name steel-chest --slot 34
-      carry steel-plate 100 in @69,37 --name steel-chest --slot 35
-      carry steel-plate 100 in @69,37 --name steel-chest --slot 36
       carry steel-plate 100 in @69,37 --name steel-chest --slot 37
-      when have processing-unit >= 200
-      carry processing-unit 100 in @69,37 --name steel-chest --slot 38
-      carry processing-unit 100 in @69,37 --name steel-chest --slot 39
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 38
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 39
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 40
+      carry steel-plate 100 in @69,37 --name steel-chest --slot 41
+      when have processing-unit >= 50
+      carry processing-unit 50 in @69,37 --name steel-chest --slot 42
+      when have processing-unit >= 50
+      carry processing-unit 50 in @69,37 --name steel-chest --slot 43
+      when have processing-unit >= 50
+      carry processing-unit 50 in @69,37 --name steel-chest --slot 44
+      when have processing-unit >= 50
+      carry processing-unit 50 in @69,37 --name steel-chest --slot 45
       when have pipe >= 100
       carry pipe 100 in @69,38 --name steel-chest --slot 25
-      when have electric-engine-unit >= 200
+      when have electric-engine-unit >= 50
       carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 26
+      when have electric-engine-unit >= 50
       carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 27
+      when have electric-engine-unit >= 50
       carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 28
+      when have electric-engine-unit >= 50
       carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 29
-      when made rocket-silo >= 4
       recipe @66,37 assembling-machine-2 asteroid-collector
     ]
     [ # the ground, which was taken in M7 (make_front.py): what is missing of it
@@ -3842,6 +3899,13 @@ paste out/opening_frame.fkp @0,0 ghosts
       when built m10_b1 and built m10_b2
       paste out/m10b_ore.fkp @0,0 ghosts force
       sv_m10b: save m10b
+    ]
+    [ when have big-mining-drill >= 12 and made fast-transport-belt >= 580 and made fast-underground-belt >= 6 and made fast-splitter >= 4      # the third iron, before the near field is worked out (make_farore.py)
+      m10_fm: paste out/farore_mine.fkp @0,0 ghosts force
+      m10_fw: paste out/farore_way.fkp @0,0 ghosts force
+      when built m10_fm and built m10_fw
+      game --file out/cargo_yard.lua hub=swallow trip=0 as=yardd
+      sv_farore: save farore
     ]
     [ when made rocket-silo >= 4
       m10_d1: paste out/m10d_frame.fkp @0,0 ghosts
@@ -3909,18 +3973,18 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # the parts shop: forty chests that ask, then it makes what the rest is built of
       recipe @286,190 assembling-machine-2 requester-chest
       when have steel-chest >= 24
-      carry steel-chest 24 in @289,189 --name steel-chest --slot 13
+      carry steel-chest 24 in @289,189 --name steel-chest --slot 28
       when have electronic-circuit >= 72
-      carry electronic-circuit 72 in @289,190 --name steel-chest --slot 42
-      when have advanced-circuit >= 24
-      carry advanced-circuit 24 in @289,191 --name steel-chest --slot 27
-      at +4m
-      when have steel-chest >= 24
-      carry steel-chest 24 in @289,189 --name steel-chest --slot 14
-      when have electronic-circuit >= 72
-      carry electronic-circuit 72 in @289,190 --name steel-chest --slot 43
+      carry electronic-circuit 72 in @289,190 --name steel-chest --slot 47
       when have advanced-circuit >= 24
       carry advanced-circuit 24 in @289,191 --name steel-chest --slot 28
+      at +4m
+      when have steel-chest >= 24
+      carry steel-chest 24 in @289,189 --name steel-chest --slot 29
+      when have electronic-circuit >= 72
+      carry electronic-circuit 72 in @289,190 --name steel-chest --slot 0
+      when have advanced-circuit >= 24
+      carry advanced-circuit 24 in @289,191 --name steel-chest --slot 29
       when made requester-chest >= 117
       m11_s0: paste out/shop_frame.fkp @0,0 ghosts
       m11_s1: paste out/shop.fkp @0,0 ghosts

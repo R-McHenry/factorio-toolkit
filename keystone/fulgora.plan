@@ -166,7 +166,8 @@ from m7
   game --file out/cargo_fulgora.lua hub=swallow trip=keep as=fulgora
   game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=fulgora as=home2
   game --file out/cargo_yard.lua hub=swallow trip=plants as=yardf
-  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26
+  game --file out/cargo_yard.lua hub=swallow trip=drills as=yardd      # for the third iron (make_farore.py)
+  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26 big-mining-drill=14
   save fulgora
 ]
 [ when done scrap1      # landed (base.py, ahead)

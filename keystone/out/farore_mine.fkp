@@ -1,0 +1,63 @@
+fkp 3 farore_mine
+e n525 big-mining-drill 525,-60 S
+e n531 big-mining-drill 531,-60 S
+e n537 big-mining-drill 537,-60 S
+e n543 big-mining-drill 543,-60 S
+e n549 big-mining-drill 549,-60 S
+e n555 big-mining-drill 555,-60 S
+e s525 big-mining-drill 525,-54
+e s531 big-mining-drill 531,-54
+e s537 big-mining-drill 537,-54
+e s543 big-mining-drill 543,-54
+e s549 big-mining-drill 549,-54
+e s555 big-mining-drill 555,-54
+e m557 fast-transport-belt 557,-57 W
+e m556 fast-transport-belt 556,-57 W
+e m555 fast-transport-belt 555,-57 W
+e m554 fast-transport-belt 554,-57 W
+e m553 fast-transport-belt 553,-57 W
+e m552 fast-transport-belt 552,-57 W
+e m551 fast-transport-belt 551,-57 W
+e m550 fast-transport-belt 550,-57 W
+e m549 fast-transport-belt 549,-57 W
+e m548 fast-transport-belt 548,-57 W
+e m547 fast-transport-belt 547,-57 W
+e m546 fast-transport-belt 546,-57 W
+e m545 fast-transport-belt 545,-57 W
+e m544 fast-transport-belt 544,-57 W
+e m543 fast-transport-belt 543,-57 W
+e m542 fast-transport-belt 542,-57 W
+e m541 fast-transport-belt 541,-57 W
+e m540 fast-transport-belt 540,-57 W
+e m539 fast-transport-belt 539,-57 W
+e m538 fast-transport-belt 538,-57 W
+e m537 fast-transport-belt 537,-57 W
+e m536 fast-transport-belt 536,-57 W
+e m535 fast-transport-belt 535,-57 W
+e m534 fast-transport-belt 534,-57 W
+e m533 fast-transport-belt 533,-57 W
+e m532 fast-transport-belt 532,-57 W
+e m531 fast-transport-belt 531,-57 W
+e m530 fast-transport-belt 530,-57 W
+e m529 fast-transport-belt 529,-57 W
+e m528 fast-transport-belt 528,-57 W
+e m527 fast-transport-belt 527,-57 W
+e m526 fast-transport-belt 526,-57 W
+e m525 fast-transport-belt 525,-57 W
+e m524 fast-transport-belt 524,-57 W
+e m523 fast-transport-belt 523,-57 W
+e m522 fast-transport-belt 522,-57 W
+e m521 fast-transport-belt 521,-57 W
+e p517 medium-electric-pole 517,-57
+e p522 medium-electric-pole 522,-58
+e p528 medium-electric-pole 528,-58
+e p534 medium-electric-pole 534,-58
+e p540 medium-electric-pole 540,-58
+e p546 medium-electric-pole 546,-58
+e p552 medium-electric-pole 552,-58
+w 0 copper p517 p522
+w 0 copper p522 p528
+w 0 copper p528 p534
+w 0 copper p534 p540
+w 0 copper p540 p546
+w 0 copper p546 p552

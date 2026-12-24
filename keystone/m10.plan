@@ -74,6 +74,28 @@ game --file ../spine/lua/limit.lua 304,185 6000
   when have steel-plate >= 14
   carry steel-plate 14 in @289,189 --name steel-chest
   when made barrel >= 24
+  recipe @286,190 assembling-machine-2 fast-transport-belt
+  when have iron-gear-wheel >= 600
+  carry iron-gear-wheel 600 in @289,189 --name steel-chest
+  when have iron-gear-wheel >= 600
+  carry iron-gear-wheel 600 in @289,189 --name steel-chest
+  when have transport-belt >= 240
+  carry transport-belt 240 in @289,190 --name steel-chest
+  when made fast-transport-belt >= 580
+  recipe @286,190 assembling-machine-2 fast-underground-belt
+  when have iron-gear-wheel >= 120
+  carry iron-gear-wheel 120 in @289,189 --name steel-chest
+  when have underground-belt >= 6
+  carry underground-belt 6 in @289,190 --name steel-chest
+  when made fast-underground-belt >= 6
+  recipe @286,190 assembling-machine-2 fast-splitter
+  when have iron-gear-wheel >= 30
+  carry iron-gear-wheel 30 in @289,189 --name steel-chest
+  when have electronic-circuit >= 30
+  carry electronic-circuit 30 in @289,190 --name steel-chest
+  when have splitter >= 3
+  carry splitter 3 in @289,191 --name steel-chest
+  when made fast-splitter >= 4
   hb: paste out/heavybarrel.fkp @0,0 ghosts      # the first heavy oil goes to the coal in barrels
   when built hb
   carry barrel 10 in @278,117 --name steel-chest
@@ -97,13 +119,24 @@ game --file ../spine/lua/limit.lua 304,185 6000
   at +2m
   when have steel-plate >= 500
   carry steel-plate 500 in @69,37 --name steel-chest
-  when have processing-unit >= 200
-  carry processing-unit 200 in @69,37 --name steel-chest
+  when have processing-unit >= 50
+  carry processing-unit 50 in @69,37 --name steel-chest
+  when have processing-unit >= 50
+  carry processing-unit 50 in @69,37 --name steel-chest
+  when have processing-unit >= 50
+  carry processing-unit 50 in @69,37 --name steel-chest
+  when have processing-unit >= 50
+  carry processing-unit 50 in @69,37 --name steel-chest
   when have pipe >= 100
   carry pipe 100 in @69,38 --name steel-chest
-  when have electric-engine-unit >= 200
-  carry electric-engine-unit 200 in @69,38 --name steel-chest
-  when made rocket-silo >= 2
+  when have electric-engine-unit >= 50
+  carry electric-engine-unit 50 in @69,38 --name steel-chest
+  when have electric-engine-unit >= 50
+  carry electric-engine-unit 50 in @69,38 --name steel-chest
+  when have electric-engine-unit >= 50
+  carry electric-engine-unit 50 in @69,38 --name steel-chest
+  when have electric-engine-unit >= 50
+  carry electric-engine-unit 50 in @69,38 --name steel-chest
   recipe @66,37 assembling-machine-2 rocket-silo
   recipe @62,37 assembling-machine-2 concrete
   when have stone-brick >= 250
@@ -119,13 +152,24 @@ game --file ../spine/lua/limit.lua 304,185 6000
   at +2m
   when have steel-plate >= 500
   carry steel-plate 500 in @69,37 --name steel-chest
-  when have processing-unit >= 200
-  carry processing-unit 200 in @69,37 --name steel-chest
+  when have processing-unit >= 50
+  carry processing-unit 50 in @69,37 --name steel-chest
+  when have processing-unit >= 50
+  carry processing-unit 50 in @69,37 --name steel-chest
+  when have processing-unit >= 50
+  carry processing-unit 50 in @69,37 --name steel-chest
+  when have processing-unit >= 50
+  carry processing-unit 50 in @69,37 --name steel-chest
   when have pipe >= 100
   carry pipe 100 in @69,38 --name steel-chest
-  when have electric-engine-unit >= 200
-  carry electric-engine-unit 200 in @69,38 --name steel-chest
-  when made rocket-silo >= 3
+  when have electric-engine-unit >= 50
+  carry electric-engine-unit 50 in @69,38 --name steel-chest
+  when have electric-engine-unit >= 50
+  carry electric-engine-unit 50 in @69,38 --name steel-chest
+  when have electric-engine-unit >= 50
+  carry electric-engine-unit 50 in @69,38 --name steel-chest
+  when have electric-engine-unit >= 50
+  carry electric-engine-unit 50 in @69,38 --name steel-chest
   recipe @66,37 assembling-machine-2 rocket-silo
   recipe @62,37 assembling-machine-2 concrete
   when have stone-brick >= 250
@@ -141,13 +185,24 @@ game --file ../spine/lua/limit.lua 304,185 6000
   at +2m
   when have steel-plate >= 500
   carry steel-plate 500 in @69,37 --name steel-chest
-  when have processing-unit >= 200
-  carry processing-unit 200 in @69,37 --name steel-chest
+  when have processing-unit >= 50
+  carry processing-unit 50 in @69,37 --name steel-chest
+  when have processing-unit >= 50
+  carry processing-unit 50 in @69,37 --name steel-chest
+  when have processing-unit >= 50
+  carry processing-unit 50 in @69,37 --name steel-chest
+  when have processing-unit >= 50
+  carry processing-unit 50 in @69,37 --name steel-chest
   when have pipe >= 100
   carry pipe 100 in @69,38 --name steel-chest
-  when have electric-engine-unit >= 200
-  carry electric-engine-unit 200 in @69,38 --name steel-chest
-  when made rocket-silo >= 4
+  when have electric-engine-unit >= 50
+  carry electric-engine-unit 50 in @69,38 --name steel-chest
+  when have electric-engine-unit >= 50
+  carry electric-engine-unit 50 in @69,38 --name steel-chest
+  when have electric-engine-unit >= 50
+  carry electric-engine-unit 50 in @69,38 --name steel-chest
+  when have electric-engine-unit >= 50
+  carry electric-engine-unit 50 in @69,38 --name steel-chest
   recipe @66,37 assembling-machine-2 asteroid-collector
 ]
 [ # the ground, which was taken in M7 (make_front.py): what is missing of it
@@ -182,6 +237,13 @@ game --file ../spine/lua/limit.lua 304,185 6000
   when built b1 and built b2
   paste out/m10b_ore.fkp @0,0 ghosts force
   save m10b
+]
+[ when have big-mining-drill >= 12 and made fast-transport-belt >= 580 and made fast-underground-belt >= 6 and made fast-splitter >= 4      # the third iron, before the near field is worked out (make_farore.py)
+  fm: paste out/farore_mine.fkp @0,0 ghosts force
+  fw: paste out/farore_way.fkp @0,0 ghosts force
+  when built fm and built fw
+  game --file out/cargo_yard.lua hub=swallow trip=0 as=yardd
+  save farore
 ]
 [ when made rocket-silo >= 4
   d1: paste out/m10d_frame.fkp @0,0 ghosts
