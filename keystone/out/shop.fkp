@@ -41,6 +41,14 @@ e w/a34 fast-inserter 236,-21 S
 e w/a35 fast-inserter 239,-21 S
 e w/a36 fast-inserter 206,-8 S
 e w/a37 fast-inserter 209,-8 S
+e w/a38 fast-inserter 212,-8 S
+e w/a39 fast-inserter 215,-8 S
+e w/a40 fast-inserter 218,-8 S
+e w/a41 fast-inserter 221,-8 S
+e w/a42 fast-inserter 224,-8 S
+e w/a43 fast-inserter 227,-8 S
+e w/a44 fast-inserter 230,-8 S
+e w/a45 fast-inserter 233,-8 S
 e w/m0 assembling-machine-2 207,-35 recipe=space-platform-starter-pack
 e w/m1 assembling-machine-2 210,-35 recipe=cargo-bay
 e w/m2 assembling-machine-2 213,-35 recipe=asteroid-collector
@@ -79,6 +87,14 @@ e w/m34 assembling-machine-2 237,-23 recipe=oil-refinery
 e w/m35 assembling-machine-2 240,-23 recipe=offshore-pump
 e w/m36 assembling-machine-2 207,-10 recipe=barrel
 e w/m37 assembling-machine-2 210,-10 recipe=roboport
+e w/m38 assembling-machine-2 213,-10 recipe=military-science-pack
+e w/m39 assembling-machine-2 216,-10 recipe=grenade
+e w/m40 assembling-machine-2 219,-10 recipe=stone-wall
+e w/m41 assembling-machine-2 222,-10 recipe=piercing-rounds-magazine
+e w/m42 assembling-machine-2 225,-10 recipe=military-science-pack
+e w/m43 assembling-machine-2 228,-10 recipe=grenade
+e w/m44 assembling-machine-2 231,-10 recipe=grenade
+e w/m45 assembling-machine-2 234,-10 recipe=piercing-rounds-magazine
 e w/o0 inserter 208,-33 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"space-platform-starter-pack","type":"item"}}'
 e w/o1 inserter 211,-33 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"cargo-bay","type":"item"}}'
 e w/o2 inserter 214,-33 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4,"first_signal":{"name":"asteroid-collector","type":"item"}}'
@@ -117,6 +133,14 @@ e w/o34 inserter 238,-21 connect_to_logistic_network=true logistic_condition='{"
 e w/o35 inserter 241,-21 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"offshore-pump","type":"item"}}'
 e w/o36 inserter 208,-8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"barrel","type":"item"}}'
 e w/o37 inserter 211,-8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"roboport","type":"item"}}'
+e w/o38 inserter 214,-8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"military-science-pack","type":"item"}}'
+e w/o39 inserter 217,-8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"grenade","type":"item"}}'
+e w/o40 inserter 220,-8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"stone-wall","type":"item"}}'
+e w/o41 inserter 223,-8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e w/o42 inserter 226,-8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"military-science-pack","type":"item"}}'
+e w/o43 inserter 229,-8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"grenade","type":"item"}}'
+e w/o44 inserter 232,-8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"grenade","type":"item"}}'
+e w/o45 inserter 235,-8 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
 e w/p0 passive-provider-chest 208,-32
 e w/p1 passive-provider-chest 211,-32
 e w/p2 passive-provider-chest 214,-32
@@ -155,6 +179,14 @@ e w/p34 passive-provider-chest 238,-20
 e w/p35 passive-provider-chest 241,-20
 e w/p36 passive-provider-chest 208,-7
 e w/p37 passive-provider-chest 211,-7
+e w/p38 passive-provider-chest 214,-7
+e w/p39 passive-provider-chest 217,-7
+e w/p40 passive-provider-chest 220,-7
+e w/p41 passive-provider-chest 223,-7
+e w/p42 passive-provider-chest 226,-7
+e w/p43 passive-provider-chest 229,-7
+e w/p44 passive-provider-chest 232,-7
+e w/p45 passive-provider-chest 235,-7
 e w/r0 requester-chest 206,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"space-platform-foundation","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"processing-unit","quality":"normal"}],"index":1}]}'
 e w/r1 requester-chest 209,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"low-density-structure","quality":"normal"}],"index":1}]}'
 e w/r2 requester-chest 212,-32 request_filters='{"sections":[{"filters":[{"comparator":"=","count":5,"index":1,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":8,"index":2,"name":"electric-engine-unit","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"low-density-structure","quality":"normal"}],"index":1}]}'
@@ -193,3 +225,11 @@ e w/r34 requester-chest 236,-20 request_filters='{"sections":[{"filters":[{"comp
 e w/r35 requester-chest 239,-20 request_filters='{"sections":[{"filters":[{"comparator":"=","count":4,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":6,"index":2,"name":"pipe","quality":"normal"}],"index":1}]}'
 e w/r36 requester-chest 206,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'
 e w/r37 requester-chest 209,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":45,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":45,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":45,"index":3,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
+e w/r38 requester-chest 212,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"grenade","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"stone-wall","quality":"normal"}],"index":1}]}'
+e w/r39 requester-chest 215,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":80,"index":2,"name":"coal","quality":"normal"}],"index":1}]}'
+e w/r40 requester-chest 218,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone-brick","quality":"normal"}],"index":1}]}'
+e w/r41 requester-chest 221,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"firearm-magazine","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e w/r42 requester-chest 224,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"grenade","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"stone-wall","quality":"normal"}],"index":1}]}'
+e w/r43 requester-chest 227,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":80,"index":2,"name":"coal","quality":"normal"}],"index":1}]}'
+e w/r44 requester-chest 230,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":80,"index":2,"name":"coal","quality":"normal"}],"index":1}]}'
+e w/r45 requester-chest 233,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"firearm-magazine","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"copper-plate","quality":"normal"}],"index":1}]}'

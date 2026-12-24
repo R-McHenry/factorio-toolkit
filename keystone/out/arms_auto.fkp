@@ -1,0 +1,8 @@
+fkp 3 arms_auto
+e c123 requester-chest 39,123 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"firearm-magazine","quality":"normal"}],"index":1}]}'
+e c124 requester-chest 39,124 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'
+e c125 requester-chest 39,125 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e c127 requester-chest 39,127 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"grenade","quality":"normal"}],"index":1}]}'
+e c120 requester-chest 39,120 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"grenade","quality":"normal"}],"index":1}]}'
+e c128 requester-chest 39,128 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone-wall","quality":"normal"}],"index":1}]}'
+e c121 requester-chest 39,121 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone-wall","quality":"normal"}],"index":1}]}'

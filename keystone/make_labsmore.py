@@ -1,6 +1,6 @@
 """The planets' packs to the labs: the two belts' four lanes are taken (red, green, blue, white and military), so a requester chest south of the lower belt and a long hand over it for each of the nineteen labs, two roboports. Writes out/labs_more.fkp."""
 from base import *
-PACKS = ["metallurgic-science-pack", "electromagnetic-science-pack", "agricultural-science-pack", "production-science-pack", "utility-science-pack", "cryogenic-science-pack"]
+PACKS = ["metallurgic-science-pack", "electromagnetic-science-pack", "agricultural-science-pack", "production-science-pack", "utility-science-pack", "cryogenic-science-pack", "military-science-pack"]
 FIL = "request_filters='{\"sections\":[{\"filters\":[" + ",".join('{"comparator":"=","count":%d,"index":%d,"name":"%s","quality":"normal"}' % (6, i + 1, p) for i, p in enumerate(PACKS)) + "],\"index\":1}]}'"
 POLES = {(51, 157): 2, (58, 159): 2, (63, 159): 2, (69, 159): 2, (75, 159): 2, (78, 159): 2, (84, 159): 2, (92, 161): 3, (101, 161): 3, (109, 156): 3}
 E = []

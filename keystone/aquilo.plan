@@ -1,0 +1,94 @@
+# M12: Aquilo (written by make_aquilo.py)
+from albatross
+[ when research planet-discovery-aquilo
+  game --file out/cargo_aquilo.lua hub=albatross trip=1 as=west
+  game --file out/cargo_aquilo.lua hub=albatross trip=2
+  game --file out/cargo_aquilo.lua hub=albatross trip=3 as=lines
+  game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps fulgora:loaded,keeps gleba:spidertron>0,keeps aquilo:quiet>36000      # it waits for the spider; over Aquilo it shoots 1100 rockets an hour, and the way home wants 1500
+  at +1h
+  game --file ../spine/lua/launchers.lua off                      # it boards empty: launchers, trunk and trash
+  game --file spider.lua trash construction-robot unrequested=yes unit=spider-g
+  at +5m
+  game --file spider.lua requests clear trash=no unit=spider-g      # an order to throw robots out would ride along
+  folda: game --file spider.lua list
+  at +5m
+  at +10m
+  latea: game --file spider.lua list
+  when arrived spider-a              # up, over and down again: the three beats at the plan's end see to it
+  paste out/aquilo_mark.fkp @0,0 ghosts
+  game --file out/cargo_aquilo.lua hub=albatross trip=0 as=west
+  game --file spider.lua drop platform=albatross x=-20 y=2 spiders=0 concrete=208 medium-electric-pole=31 chemical-plant=3 transport-belt=12 underground-belt=6 fast-inserter=6 inserter=6 storage-chest=4 requester-chest=6
+  game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 passive-provider-chest=3 solar-panel=11 cargo-landing-pad=1 roboport=1 heating-tower=3 pumpjack=1 offshore-pump=1 burner-inserter=4 steam-turbine=2
+  game --file spider.lua drop platform=albatross x=-14 y=10 spiders=0 heat-exchanger=2 pipe-to-ground=18 pipe=42 heat-pipe=10 assembling-machine-2=1
+  game --file spider.lua drop platform=albatross x=-20 y=5 spiders=0 rocket-fuel=200
+  game --file spider.lua drop platform=albatross x=-14 y=7 spiders=0 rocket-fuel=200 ice=50
+  at +30s
+  game --file spider.lua empty x=-17 y=6 radius=10 unit=spider-a
+  at +2m
+  game --file spider.lua go -18,-2 unit=spider-a      # reaches both the pad's far side and the port
+  game --file ../spine/out/aquilo_west_floor.lua
+  at +3m
+  pad1a: paste ../spine/out/aquilo_pad.fkp @0,0 ghosts on aquilo
+  west1a: paste ../spine/out/aquilo_west.fkp @0,0 ghosts on aquilo
+  at +5m
+  when built pad1a                       # the south end first, then a stand for the north one: forty-one cells, and the spider's robots reach twenty-one
+  game --file spider.lua go -18,-16 unit=spider-a
+  at +6m
+  game --file spider.lua go 2,-16 unit=spider-a      # and one for the warm line to the east
+  when built west1a
+  game --file spider.lua go -18,-5 unit=spider-a      # from here its robots reach the towers in the north and the hearth in the south
+  at +10s
+  when arrived spider-a
+  carry rocket-fuel 30 in @-20,-23 --name heating-tower on aquilo
+  carry rocket-fuel 30 in @-20,-19 --name heating-tower on aquilo
+  carry rocket-fuel 20 in @-15,9 --name heating-tower on aquilo
+  carry rocket-fuel 120 in @-18,10 --name requester-chest on aquilo
+  carry rocket-fuel 120 in @-16,12 --name requester-chest on aquilo
+  carry ice 50 in @-24,-14 --name chemical-plant on aquilo      # the first water: each piece is 19 MJ of steam, and its own first ice takes the panels, in this dark, two hours
+  carry logistic-robot 10 in @-20,-7 --name roboport on aquilo
+  game --file out/cargo_aquilo.lua pad=-28,10 trip=2
+  game --file out/cargo_aquilo.lua pad=-28,10 trip=3 as=lines
+  at +10m                            # the hold is empty: home, for the last trip once the works ask for it
+  game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200,low-density-structure>0 vulcanus:loaded,keeps gleba:loaded,keeps fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000
+  at +25m                            # warm, and it makes its own fuel
+  game --file spider.lua requests construction-robot=0:50 unit=spider-a
+  game --file spider.lua trash unrequested=yes unit=spider-a
+  game --file ../spine/out/aquilo_floor.lua
+  game --file ../spine/out/aquilo_lines_floor.lua
+  works1a: paste ../spine/out/aquilo.fkp @0,0 ghosts on aquilo
+  at +30m                            # concrete goes on the platforms when they lie
+  game --file ../spine/out/aquilo_floor.lua
+  game --file ../spine/out/aquilo_lines_floor.lua
+  paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
+  at +45m                            # the works make an ice platform every forty seconds, and the lines want 148: concrete on those that lie by now,
+  game --file ../spine/out/aquilo_floor.lua
+  game --file ../spine/out/aquilo_lines_floor.lua
+  paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo          # and the pieces the game would not have over open sea
+  at +45m
+  game --file ../spine/out/aquilo_floor.lua
+  game --file ../spine/out/aquilo_lines_floor.lua
+  line1a: paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
+  when built works1a and built line1a
+  cells1a: paste ../spine/out/aquilo_cells.fkp @0,0 ghosts on aquilo
+  game --file out/cargo_aquilo.lua hub=albatross trip=0 as=lines
+  game --file out/cargo_aquilo.lua hub=albatross trip=4
+  game --file out/cargo_aquilo.lua pad=-28,10 trip=0 as=lines
+  game --file out/cargo_aquilo.lua pad=-28,10 trip=4
+  game --file ../spine/out/cargo_nauvis.lua hub=albatross trip=aquilo as=home4
+  game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps gleba:loaded,keeps fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000
+  silo1a: paste ../spine/out/aquilo_silo.fkp @0,0 ghosts on aquilo
+  when built silo1a
+  decon 19,-25,21,-23 on aquilo
+  decon 19,-22,19,-21 on aquilo
+  decon 20,-27,20,-26 on aquilo
+  game --file out/cargo_aquilo.lua pad=-28,10 trip=keep
+  game --file out/cargo_aquilo.lua hub=albatross trip=keep
+  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=200 calcite=1000
+  save aquilo
+]
+on study2 repeat 1m when alert no-research do research quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge
+on boarda repeat 5m when done folda and stands radar < 4 do game --file lua/spider.lua board x=-65 y=-279 unit=spider-g surface=gleba ship=albatross aboard=cargo-landing-pad:1,roboport:1,concrete:200,heat-pipe:253,rocket-fuel:600,heating-tower:3,chemical-plant:3,medium-electric-pole:30,solar-panel:11,requester-chest:6,storage-chest:3,steam-turbine:2,heat-exchanger:2,offshore-pump:1,pumpjack:1,ice:50,construction-robot:50,logistic-robot:10
+on upa repeat 10m when done folda and stands radar < 4 do game --file lua/spider.lua launch x=-65 y=-279 platform=albatross surface=gleba with=spidertron
+on downa repeat 2m when done latea and stands radar < 4 do game --file lua/spider.lua drop platform=albatross over=aquilo x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=253 rocket-fuel=40
+on landa repeat 1m when done latea and stands radar < 4 do game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=spider-a
+end +1800m

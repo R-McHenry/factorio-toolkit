@@ -25,7 +25,7 @@ L = L[:-1] + ["]", "[ when built g and built w and built k"]
 lot = half // LOTS
 for i in range(LOTS): L += [f"  when have grenade >= {2 * lot} and have stone-wall >= {4 * lot}"] + [c for ys in ((127, 128), (120, 121)) for c in (carry("grenade", lot, ys[0]), carry("stone-wall", 2 * lot, ys[1]))] + ["  at +1m"]
 L = L[:-1] + ["]", f"[ when made grenade >= {N}", "  decon -23,86,-23,86", "  decon -17,86,-17,86", "]", f"[ when made stone-wall >= {2 * N}", "  decon 81,-9,81,-9", "]",
-     "[ when made military-science-pack >= 200      # these two want no blue pack, and the ring needs them", "  game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-3 weapon-shooting-speed-4", "]", "[ when made military-science-pack >= 200 and research rocket-silo", "  game --file ../spine/lua/first.lua physical-projectile-damage-4 physical-projectile-damage-5", "]",
+     "[ when made military-science-pack >= 200      # these two want no blue pack, and the ring needs them", "  game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-3 weapon-shooting-speed-4", "]",
      f"[ when made military-science-pack >= {2 * N}", "  save arms", "]", "[ when research physical-projectile-damage-5 and research weapon-shooting-speed-4", "  save arms5", "]",
-     "on keep repeat 1m when alert no-research do research research-speed-3 low-density-structure processing-unit", "end +300m", ""]
+     "on harm repeat 10m when made military-science-pack >= 200 and research rocket-silo do game --file ../spine/lua/first.lua physical-projectile-damage-4 physical-projectile-damage-5      # again and again: the queue holds seven, and once, pushed off its end, this one never came back: the pad waited for it, and all white packs for the pad", "on keep repeat 1m when alert no-research do research research-speed-3 low-density-structure processing-unit", "end +300m", ""]
 open(os.path.join(HERE, "arms.plan"), "w").write("\n".join(L))

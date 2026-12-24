@@ -228,3 +228,51 @@ o37: inserter 211,-8 N connect_to_logistic_network=true logistic_condition='{"co
 r37: requester-chest 209,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":45,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":45,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":45,"index":3,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
 p37: passive-provider-chest 211,-7
 q37: medium-electric-pole 210,-8
+m38: assembling-machine-2 213,-10 recipe=military-science-pack
+a38: fast-inserter 212,-8 S
+o38: inserter 214,-8 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"military-science-pack","type":"item"}}'
+r38: requester-chest 212,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"grenade","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"stone-wall","quality":"normal"}],"index":1}]}'
+p38: passive-provider-chest 214,-7
+q38: medium-electric-pole 213,-8
+m39: assembling-machine-2 216,-10 recipe=grenade
+a39: fast-inserter 215,-8 S
+o39: inserter 217,-8 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"grenade","type":"item"}}'
+r39: requester-chest 215,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":80,"index":2,"name":"coal","quality":"normal"}],"index":1}]}'
+p39: passive-provider-chest 217,-7
+q39: medium-electric-pole 216,-8
+m40: assembling-machine-2 219,-10 recipe=stone-wall
+a40: fast-inserter 218,-8 S
+o40: inserter 220,-8 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"stone-wall","type":"item"}}'
+r40: requester-chest 218,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"stone-brick","quality":"normal"}],"index":1}]}'
+p40: passive-provider-chest 220,-7
+q40: medium-electric-pole 219,-8
+m41: assembling-machine-2 222,-10 recipe=piercing-rounds-magazine
+a41: fast-inserter 221,-8 S
+o41: inserter 223,-8 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+r41: requester-chest 221,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"firearm-magazine","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+p41: passive-provider-chest 223,-7
+q41: medium-electric-pole 222,-8
+m42: assembling-machine-2 225,-10 recipe=military-science-pack
+a42: fast-inserter 224,-8 S
+o42: inserter 226,-8 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"military-science-pack","type":"item"}}'
+r42: requester-chest 224,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"grenade","quality":"normal"},{"comparator":"=","count":20,"index":3,"name":"stone-wall","quality":"normal"}],"index":1}]}'
+p42: passive-provider-chest 226,-7
+q42: medium-electric-pole 225,-8
+m43: assembling-machine-2 228,-10 recipe=grenade
+a43: fast-inserter 227,-8 S
+o43: inserter 229,-8 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"grenade","type":"item"}}'
+r43: requester-chest 227,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":80,"index":2,"name":"coal","quality":"normal"}],"index":1}]}'
+p43: passive-provider-chest 229,-7
+q43: medium-electric-pole 228,-8
+m44: assembling-machine-2 231,-10 recipe=grenade
+a44: fast-inserter 230,-8 S
+o44: inserter 232,-8 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"grenade","type":"item"}}'
+r44: requester-chest 230,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":80,"index":2,"name":"coal","quality":"normal"}],"index":1}]}'
+p44: passive-provider-chest 232,-7
+q44: medium-electric-pole 231,-8
+m45: assembling-machine-2 234,-10 recipe=piercing-rounds-magazine
+a45: fast-inserter 233,-8 S
+o45: inserter 235,-8 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+r45: requester-chest 233,-7 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"firearm-magazine","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+p45: passive-provider-chest 235,-7
+q45: medium-electric-pole 234,-8

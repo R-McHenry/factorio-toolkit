@@ -19,13 +19,19 @@ SHOP = {
     "centrifuge": ("steel-plate=50 iron-gear-wheel=100 advanced-circuit=100 concrete=100", 2, 1), "oil-refinery": ("steel-plate=15 iron-gear-wheel=10 electronic-circuit=10 pipe=10 stone-brick=10", 6, 1), "offshore-pump": ("iron-gear-wheel=2 pipe=3", 2, 2), "barrel": ("steel-plate=1", 12, 10),
     "roboport": ("steel-plate=45 iron-gear-wheel=45 advanced-circuit=45", 5, 1)}
 def ask(goods, k): return "request_filters='{\"sections\":[{\"filters\":[" + ",".join('{"comparator":"=","count":%d,"index":%d,"name":"%s","quality":"normal"}' % (int(n) * k, i + 1, g) for i, (g, n) in enumerate(q.split("=") for q in goods.split())) + "],\"index\":1}]}'"
+# military packs for the far weapons and the railgun, six thousand of them: two makers here beside the arms bench's two, whose chests robots fill from now on (arms_auto)
+SHOP |= {"military-science-pack": ("piercing-rounds-magazine=1 grenade=1 stone-wall=2", 400, 10), "grenade": ("iron-plate=5 coal=10", 300, 8), "stone-wall": ("stone-brick=5", 600, 20), "piercing-rounds-magazine": ("firearm-magazine=2 steel-plate=1 copper-plate=2", 1500, 20)}
+TWICE = ["military-science-pack", "grenade", "grenade", "piercing-rounds-magazine"]
 ROWS, X0, N = (-35, -29, -23, -10), 207, 12
 E = ["port: roboport 224,-16"]
-for i, (item, (goods, most, k)) in enumerate(SHOP.items()):
+for i, (item, (goods, most, k)) in enumerate([*SHOP.items()] + [(t, SHOP[t]) for t in TWICE]):
     x, y = X0 + 3 * (i % N), ROWS[i // N]
     E += [f"m{i}: {A} {x},{y} recipe={item}", f"a{i}: fast-inserter {x - 1},{y + 2} S", f"o{i}: inserter {x + 1},{y + 2} N {LIM(item, most)}", f"r{i}: requester-chest {x - 1},{y + 3} {ask(goods, k)}", f"p{i}: passive-provider-chest {x + 1},{y + 3}", f"q{i}: medium-electric-pole {x},{y + 2}"]
 ent("shop", E); open(os.path.join(HERE, "shop.fk"), "w").write('# the parts shop (make_shop.py)\nbox (20, -270) (470, 230)\nw = Literal<file="ents/shop.ent"> @(0, 0)\n')
 if __name__ == "__main__":
-    print(len(SHOP), "makers"); district("shop", box=(200, -46, 262, 6), stands=Stands("h17.json"), research="all", parts={"shop": []})
+    print(i + 1, "makers"); district("shop", box=(200, -46, 262, 6), stands=Stands("h17.json"), research="all", parts={"shop": []})
 # concrete stays at the silo works, where the water is: robots fill its chest too, and its hand keeps 1,500 in stock
 open(os.path.join(OUT, "concrete_auto.fkp"), "w").write(f"fkp 3 concrete_auto\ne c requester-chest 59,37 {ask('stone-brick=5 iron-ore=1', 40)}\ne o inserter 62,39 N {LIM('concrete', 1500)}\n")
+# the arms bench's seven chests, asking
+ARMS = {123: "firearm-magazine=100", 124: "steel-plate=50", 125: "copper-plate=100", 127: "grenade=50", 120: "grenade=50", 128: "stone-wall=100", 121: "stone-wall=100"}
+open(os.path.join(OUT, "arms_auto.fkp"), "w").write("fkp 3 arms_auto\n" + "".join(f"e c{y} requester-chest 39,{y} {ask(g, 1)}\n" for y, g in ARMS.items()))

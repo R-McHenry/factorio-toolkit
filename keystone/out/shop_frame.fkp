@@ -3,12 +3,13 @@ area box 20,-270,470,230
 inst w literal origin 0,0 rot 0
 cover power
 cover stands
-w 0 copper +power/p1 w/q24
-w 0 copper +power/p1 w/q36
-w 0 copper +power/p3 +stands/p196
-w 0 copper +power/p3 w/q12
-w 0 copper +power/p3 w/q24
-w 0 copper +stands/p195 +stands/p196
+w 0 copper +power/p2 +stands/p173
+w 0 copper +power/p2 w/q2
+w 0 copper +stands/p156 +stands/p173
+w 0 copper +stands/p160 +stands/p173
+w 0 copper +stands/p228 +stands/p234
+w 0 copper +stands/p234 +stands/p238
+w 0 copper +stands/p234 w/q45
 w 0 copper w/q0 w/q1
 w 0 copper w/q0 w/q12
 w 0 copper w/q1 w/q2
@@ -22,6 +23,7 @@ w 0 copper w/q8 w/q9
 w 0 copper w/q9 w/q10
 w 0 copper w/q10 w/q11
 w 0 copper w/q12 w/q13
+w 0 copper w/q12 w/q24
 w 0 copper w/q13 w/q14
 w 0 copper w/q14 w/q15
 w 0 copper w/q15 w/q16
@@ -44,10 +46,21 @@ w 0 copper w/q32 w/q33
 w 0 copper w/q33 w/q34
 w 0 copper w/q34 w/q35
 w 0 copper w/q36 w/q37
-e +power/p1 medium-electric-pole 207,-17 power=0
-e +power/p3 medium-electric-pole 203,-25 power=0
-e +stands/p195 medium-electric-pole 186,-25
-e +stands/p196 medium-electric-pole 195,-25
+w 0 copper w/q37 w/q38
+w 0 copper w/q38 w/q39
+w 0 copper w/q39 w/q40
+w 0 copper w/q40 w/q41
+w 0 copper w/q41 w/q42
+w 0 copper w/q42 w/q43
+w 0 copper w/q43 w/q44
+w 0 copper w/q44 w/q45
+e +power/p2 medium-electric-pole 213,-39 power=0
+e +stands/p156 medium-electric-pole 217,-50
+e +stands/p160 medium-electric-pole 226,-48
+e +stands/p173 medium-electric-pole 221,-42
+e +stands/p228 medium-electric-pole 249,-8
+e +stands/p234 medium-electric-pole 241,-4
+e +stands/p238 medium-electric-pole 233,0
 e w/port roboport 224,-16
 e w/q0 medium-electric-pole 207,-33
 e w/q1 medium-electric-pole 210,-33
@@ -87,3 +100,11 @@ e w/q34 medium-electric-pole 237,-21
 e w/q35 medium-electric-pole 240,-21
 e w/q36 medium-electric-pole 207,-8
 e w/q37 medium-electric-pole 210,-8
+e w/q38 medium-electric-pole 213,-8
+e w/q39 medium-electric-pole 216,-8
+e w/q40 medium-electric-pole 219,-8
+e w/q41 medium-electric-pole 222,-8
+e w/q42 medium-electric-pole 225,-8
+e w/q43 medium-electric-pole 228,-8
+e w/q44 medium-electric-pole 231,-8
+e w/q45 medium-electric-pole 234,-8

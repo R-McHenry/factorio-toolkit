@@ -605,9 +605,6 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ when made military-science-pack >= 200      # these two want no blue pack, and the ring needs them
       game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-3 weapon-shooting-speed-4
     ]
-    [ when made military-science-pack >= 200 and research rocket-silo
-      game --file ../spine/lua/first.lua physical-projectile-damage-4 physical-projectile-damage-5
-    ]
     [ when made military-science-pack >= 2600
       sv_arms: save arms
     ]
@@ -3232,8 +3229,8 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_gleba.lua hub=swallow trip=0
       game --file out/cargo_gleba.lua hub=swallow trip=keep as=gleba
       game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=gleba as=home3
-      game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<500 nauvis:firearm-magazine>1100,ice>100,low-density-structure>60,processing-unit>60 gleba:agricultural-science-pack>450      # straight there and back: the packs spoil in an hour, and "loaded" would wait for a full press and a thousand plates; what it does wait for is its rounds and the parts of the rocket that sends the packs up
-      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26
+      game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<500 nauvis:firearm-magazine>1100,ice>100,low-density-structure>60,processing-unit>60 vulcanus:metallurgic-science-pack>600,quiet>60,ice>100 fulgora:electromagnetic-science-pack>300,quiet>60 gleba:agricultural-science-pack>450
+      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26 carbon-fiber=100
       sv_gleba: save gleba
     ]
   )
@@ -3481,7 +3478,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when built m10_c1 and built m10_c2
       game --file out/cargo_yard.lua hub=swallow trip=0 as=yardf
       game --file out/cargo_yard.lua hub=swallow trip=calcite as=yardv
-      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 calcite=1000
+      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1000
       sv_m10: save m10
     ]
   )
@@ -3509,11 +3506,16 @@ paste out/opening_frame.fkp @0,0 ghosts
       recipe @62,37 assembling-machine-2 concrete
       at +1m
       paste out/concrete_auto.fkp @0,0 ghosts
+      decon 39,120,39,121
+      decon 39,123,39,125
+      decon 39,127,39,128
+      at +1m
+      paste out/arms_auto.fkp @0,0 ghosts      # and the arms bench feeds itself
       sv_shop: save shop
     ]
     [ # eighteen foundries more from Vulcanus
       game --file out/cargo_yard.lua hub=swallow trip=more as=yardv
-      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 calcite=1000 foundry=18 electromagnetic-plant=8
+      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1000 foundry=18 electromagnetic-plant=8
     ]
     [ # the nests round the new ground, then its guards
       game --file lua/creep.lua go port=204,-134 reach=50 blocks=4 rounds=16
@@ -3608,6 +3610,7 @@ on r1_keep repeat 1m when alert no-research and built sv_l1b do research concret
 on r1_guns when research research-speed-2 and built sv_l1b do research weapon-shooting-speed-1 physical-projectile-damage-1 weapon-shooting-speed-2      # the raid's, before the rocket's; the queue holds seven
 on r1_more when research weapon-shooting-speed-1 and built sv_l1b do research physical-projectile-damage-2 mining-productivity-1
 on r1_tour repeat 10m when time > 300m and built sv_l1b do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4 better=piercing-rounds-magazine      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
+on arms_harm repeat 10m when made military-science-pack >= 200 and research rocket-silo and built sv_r1 do game --file ../spine/lua/first.lua physical-projectile-damage-4 physical-projectile-damage-5      # again and again: the queue holds seven, and once, pushed off its end, this one never came back: the pad waited for it, and all white packs for the pad
 on arms_keep repeat 1m when alert no-research and built sv_r1 do research research-speed-3 low-density-structure processing-unit
 on m3_more when research weapon-shooting-speed-1 and built sv_r1 do research physical-projectile-damage-2 mining-productivity-1
 on m3_keep repeat 1m when alert no-research and built sv_r1 do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3 solar-energy

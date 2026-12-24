@@ -192,7 +192,7 @@ from fulgora
   when built c1 and built c2
   game --file out/cargo_yard.lua hub=swallow trip=0 as=yardf
   game --file out/cargo_yard.lua hub=swallow trip=calcite as=yardv
-  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 calcite=1000
+  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1000
   save m10
 ]
 on keep repeat 1m when alert no-research do research coal-liquefaction

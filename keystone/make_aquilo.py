@@ -1,0 +1,42 @@
+"""M12: the far freighter and Aquilo. albatross.plan, from the save shop: Spine's Albatross over Nauvis, its parts out of the parts shop, its floor out of the floor works, and the studies it flies on.
+aquilo.plan, from the save albatross: the spider's ride from Gleba, the warm landing, Spine's works in their steps."""
+import re
+from base import *
+import make_fulgora as ful
+from make_fulgora import fkp, S
+src = lambda name: open(os.path.join(HERE, S, "out", name)).read()
+put = lambda name, text: open(os.path.join(OUT, name), "w").write(text)
+P3 = "platform-3"      # lantern, swallow, then this one
+put("cargo_aquilo.lua", least(src("cargo_aquilo.lua")))
+fkp("aquilo_mark", ["r radar 300,208"])
+t = open(os.path.join(HERE, S, "spine.plan")).read().split("\n")
+i0 = next(i for i, l in enumerate(t) if l.strip() == "# aquilo {"); i1 = next(i for i, l in enumerate(t) if l.strip() == "# aquilo }"); L = t[i0 + 1:i1]
+def ours(s):
+    s = s.strip().replace("platform-4", P3).replace("out/mark4.fkp", "out/aquilo_mark.fkp").replace("as=home", "as=home4")
+    if not any(q in s for q in ("cargo_aquilo", "aquilo_mark")): s = re.sub(r"\bout/", S + "/out/", s)
+    return s.replace("--file lua/", f"--file {S}/lua/")
+at = lambda what, k=0: next(i for i, l in enumerate(L) if what in l and i >= k)
+ride, rest = [ours(l) for l in L[at("trip=1 as=west"):at("at +6h")]], [ours(l) for l in L[at("launchers.lua off"):]]
+out = []
+for s in ride + ["at +1h"] + rest:
+    if not s or s in ("[", "]", "(", ")") or s.startswith("#") or "board x=-65 y=-279" in s and not s.startswith("folda"): continue
+    out.append("  " + s.replace("folda: game --file spider.lua board x=-65 y=-279", "folda: game --file spider.lua list"))
+k = next(i for i, l in enumerate(out) if "when arrived kit-spider" in l); out = [ful.named(l, "spider-g") for l in out[:k]] + [ful.named(l, "spider-a") for l in out[k:]]
+out = [l.replace("gleba:spidertron>0,keeps", "gleba:spidertron>0,keeps") for l in out]
+RAD = "stands radar < 4"
+ABOARD = "cargo-landing-pad:1,roboport:1,concrete:200,heat-pipe:253,rocket-fuel:600,heating-tower:3,chemical-plant:3,medium-electric-pole:30,solar-panel:11,requester-chest:6,storage-chest:3,steam-turbine:2,heat-exchanger:2,offshore-pump:1,pumpjack:1,ice:50,construction-robot:50,logistic-robot:10"
+DROP = f"game --file lua/spider.lua drop platform=albatross over=aquilo x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=253 rocket-fuel=40"
+beats = [f"on boarda repeat 5m when done folda and {RAD} do game --file lua/spider.lua board x=-65 y=-279 unit=spider-g surface=gleba ship=albatross aboard={ABOARD}",
+         f"on upa repeat 10m when done folda and {RAD} do game --file lua/spider.lua launch x=-65 y=-279 platform=albatross surface=gleba with=spidertron",
+         f"on downa repeat 2m when done latea and {RAD} do {DROP}", f"on landa repeat 1m when done latea and {RAD} do game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=spider-a"]
+STUDY = "production-science-pack utility-science-pack stronger-explosives-3 physical-projectile-damage-6 weapon-shooting-speed-6 stronger-explosives-4 carbon-fiber rocket-turret stronger-explosives-6 asteroid-reprocessing advanced-asteroid-processing planet-discovery-aquilo"
+if __name__ == "__main__":
+    ship = ["# M12a: the far freighter (written by make_aquilo.py)", "from shop",
+      "[ # its pack and its floor", "  when have space-platform-starter-pack >= 1", "  game --file platform.lua create name=albatross", "  when used space-platform-starter-pack >= 3", "  at +2m", f"  game --file {S}/out/albatross_floor.lua surface={P3}",
+      "  when research rocket-turret and research assembling-machine-3 and research circuit-network", "  at +90m      # two thousand tiles, fifty to a rocket", f"  hull: paste {S}/out/albatross.fkp @0,0 ghosts on {P3}", f"  game --file {S}/lua/meter.lua surface={P3}      # on the ghost: with nothing to tell them the crushers filled the hold with ore, and the last four parts had no slot",
+      "  when built hull", "  game --file out/cargo_aquilo.lua hub=albatross trip=far as=own", "  save albatross", "]",
+      f"on study repeat 1m when alert no-research do research {STUDY} circuit-network automation-3 speed-module", "end +1200m", ""]
+    put("../albatross.plan", "\n".join(ship))
+    pad = "  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=200 calcite=1000"
+    plan = ["# M12: Aquilo (written by make_aquilo.py)", "from albatross", "[ when research planet-discovery-aquilo"] + out + [pad, "  save aquilo", "]", "on study2 repeat 1m when alert no-research do research quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge"] + beats + ["end +1800m", ""]
+    put("../aquilo.plan", "\n".join(plan)); print(len(ship), len(plan), "lines")

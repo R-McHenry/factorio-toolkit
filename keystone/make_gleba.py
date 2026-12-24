@@ -47,6 +47,8 @@ for l in ride + ["at +1h", "game --file spider.lua trash unrequested=no", "foldg
     if "vulcanus:loaded,keeps gleba:quiet>60" in s: s = s.replace(" vulcanus:loaded,keeps", "")      # the trips go straight there: what Vulcanus and Fulgora press meanwhile keeps
     if not any(q in s for q in ("cargo_gleba", "gleba_mark", "out/gleba.fkp", "mods_gleba", "guard_gleba")): s = re.sub(r"\bout/", S + "/out/", s)
     s = s.replace("--file lua/", f"--file {S}/lua/")
+    # the last route is a round of all three planets, not there and back: one freighter carries every planet's packs, and what the yard at home still waits for. Gleba comes last, its packs spoil
+    if "gleba:agricultural-science-pack>450" in s: s = s[:s.index("nauvis:")] + "nauvis:firearm-magazine>1100,ice>100,low-density-structure>60,processing-unit>60 vulcanus:metallurgic-science-pack>600,quiet>60,ice>100 fulgora:electromagnetic-science-pack>300,quiet>60 gleba:agricultural-science-pack>450"
     s = s.replace("launchers.lua rocket 75", "launchers.lua rocket 40").replace("# lasers round", "# turrets round")
     out.append("  " + s)
     if "guard_gleba.fkp" in s:
@@ -60,6 +62,6 @@ beats = [f"on boardg repeat 5m when done foldg and {RAD} do game --file lua/spid
          f"on downg repeat 10m when done lateg and {RAD} do game --file lua/spider.lua drop platform=swallow over=gleba x=-102 y=-292 construction-robot=50 logistic-robot=10", f"on landg repeat 1m when done lateg and {RAD} do game --file spider.lua deploy surface=gleba x=-102 y=-292 radius=6 label=spider-g"]
 if __name__ == "__main__":
     out = [l for l in out if "board x=6 y=-10" not in l]
-    plan = ["# M9: Gleba (written by make_gleba.py)", "from fulgora", "[ # concrete for the pad, the towers and the silo"] + concrete(1300) + arms + block(fill) + two + block(one) + ["[ when research planet-discovery-gleba"] + out + ["  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26", "  save gleba", "]",
+    plan = ["# M9: Gleba (written by make_gleba.py)", "from fulgora", "[ # concrete for the pad, the towers and the silo"] + concrete(1300) + arms + block(fill) + two + block(one) + ["[ when research planet-discovery-gleba"] + out + ["  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26 carbon-fiber=100", "  save gleba", "]",
         "on keep repeat 1m when alert no-research do research rocketry productivity-module planet-discovery-gleba"] + beats + ["end +900m", ""]
     put("../gleba.plan", "\n".join(plan))
