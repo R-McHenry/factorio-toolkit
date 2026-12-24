@@ -1,0 +1,11 @@
+fkp 3 m10a_far
+e +power/p34 medium-electric-pole 339,-174 power=0
+e +power/p35 medium-electric-pole 357,-202 power=0
+e +power/p53 medium-electric-pole 353,-194 power=0
+e +power/p54 medium-electric-pole 349,-186 power=0
+e +power/p55 medium-electric-pole 341,-182 power=0
+e ports/p8 roboport 362,-206
+w 0 copper +power/p34 +power/p55
+w 0 copper +power/p35 +power/p53
+w 0 copper +power/p53 +power/p54
+w 0 copper +power/p54 +power/p55

@@ -157,9 +157,8 @@ game --file ../spine/lua/limit.lua 304,185 6000
   recipe @66,37 assembling-machine-2 asteroid-collector
 ]
 [ # the ground: two ports, a strike on the nests by the lake, the others and their guards
-  p1: paste out/m10a_frame.fkp @0,0 ghosts
-  p2: paste out/m10a_ports.fkp @0,0 ghosts
-  at +12m
+  p1: paste out/m10a_near.fkp @0,0 ghosts
+  when built p1
   when made buffer-chest >= 21
   p3: paste out/front_north.fkp @0,0 ghosts force      # turrets, rounds and robots lie ready there (make_front.py)
   when built p3
@@ -224,6 +223,7 @@ game --file ../spine/lua/limit.lua 304,185 6000
   at +3m
   game --file lua/creep.lua back port=344,-178 reach=70 keep=363,-156,372,-149;391,-171,400,-164;421,-151,430,-144;379,-129,388,-122;299,-159,308,-152;315,-168,324,-161;359,-197,368,-190;369,-215,378,-208
   at +2m
+  p2: paste out/m10a_far.fkp @0,0 ghosts force
   paste out/guns12.fkp @300,-158 ghosts force
   game --file lua/arm.lua 299,-159,307,-153 firearm-magazine=15
   paste out/guns12.fkp @262,-156 ghosts force
