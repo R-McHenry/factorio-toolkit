@@ -3,7 +3,7 @@
 Each way through a junction is a track from the joint a train comes in by to the joint it leaves by. A way has many
 shapes: a turn can cut the corner or keep to its lane for longer, and lanes can be moved apart before they cross. What a junction
 is worth is how many pairs of its ways can be driven at once, once signals stand in it (``signals``). So shapes are changed one
-kind of way at a time while that number grows, from a few starts; at the same number the shorter track wins.
+kind of way at a time while that number grows, from a few starts; at the same number the shorter ways win, then the fewer rails.
 """
 from __future__ import annotations
 
@@ -158,16 +158,17 @@ class _Search:
             over.update(self.over[t, u])
         return Yard(pieces, ways, self.held, self.free, over)
 
-    def value(self, choice, least=(-1, 0)):
-        """(pairs at once, less the length): larger is better. None where it cannot be more than ``least``, which is told
-        without looking at signals where too many of the ways touch."""
+    def value(self, choice, least=(-1, 0, 0)):
+        """(pairs at once, less the length of the ways, less the rails): larger is better. None where it cannot be more than
+        ``least``, which is told without looking at signals where too many of the ways touch."""
         key = tuple(choice[i].steps for i in self.kinds)
         if key not in self.score:
             short = -round(sum(choice[i].length * len(self.kinds[i][2]) for i in self.kinds), 3)
-            if least[0] >= 0 and (self.apart(choice), short) <= least:
+            rails = -len({p for i in self.kinds for n in self.kinds[i][2] for p in self.drawn[n, choice[i].steps][0]})
+            if least[0] >= 0 and (self.apart(choice), short, rails) <= least:
                 return None
             y = self.yard(choice)
-            self.score[key] = len(y.together(y.places)), short
+            self.score[key] = len(y.together(y.places)), short, rails
         return self.score[key]
 
     def apart(self, choice):
@@ -203,10 +204,10 @@ class _Search:
     def run(self):
         found = {}
         if math.prod(len(fit) for _h, fit, _names in self.kinds.values()) <= ALL:
-            top = -1, 0
+            top = -1, 0, 0
             for c in itertools.product(*(fit for _h, fit, _names in self.kinds.values())):
                 c = dict(zip(self.kinds, c))
-                v = self.value(c, (top[0] - 1, 0) if top[0] > 0 else (-1, 0))
+                v = self.value(c, (top[0] - 1, 0, 0) if top[0] > 0 else (-1, 0, 0))
                 if v is not None:
                     found[tuple(s.steps for s in c.values())] = v, c
                     top = max(top, v)
@@ -226,7 +227,7 @@ class _Search:
             if ways != y.ways:                                      # a train takes the shortest way there is, by whosever track
                 y = Yard(y.pieces, ways, self.held, self.free)
             lights, pairs = inner(y)
-            v = len(pairs), self.value(c)[1]
+            v = len(pairs), *self.value(c)[1:]
             if best is None or v > best[0]:
                 best = v, y, lights, tuple(pairs)
         _v, y, lights, pairs = best

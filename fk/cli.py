@@ -6,6 +6,7 @@ function, and prints what it returned. Nothing is computed here.
     fk compile [SCRIPT | SOURCE.fk] [--fresh] [--background] | fk compile status|stop|wait     B5, B6
     fk seeds LAYOUT NET                                                               S5
     fk picture LAYOUT [--box X0,Y0,X1,Y1] [--zoom N] [--terrain FILE] [--empty]       V1
+    fk draw LAYOUT [-o FILE] [--box X0,Y0,X1,Y1] [--zoom N] [--blocks]                V10
     fk ratio ITEM RATE                                                                K24
     fk rates SOURCE [--output PORT=RATE]                                              K24
     fk terrain read AREA -o FILE                                                      Z2
@@ -303,6 +304,23 @@ def cmd_picture(args) -> int:
         return OK
     _print(r, f"picture: not drawn: {r.why}")
     return FOUND
+
+
+def cmd_draw(args) -> int:
+    from . import api
+    p = _parser("draw", "Draw a layout as a plan, an SVG file (V10). No game is needed.")
+    p.add_argument("layout")
+    p.add_argument("-o", "--output", help="the file (default: the layout's name, .svg)")
+    p.add_argument("--box", help="X0,Y0,X1,Y1: the cells to show (default: all that stands and 2 more)")
+    p.add_argument("--zoom", type=int, default=12, help="pixels a cell (12)")
+    p.add_argument("--blocks", action="store_true", help="rails in colours by the block their signals put them in")
+    p.add_argument("--no-modules", action="store_true", help="leave the outlines and names of the modules out")
+    o = p.parse_args(args)
+    r = api.draw(api.read_layout(o.layout), o.output or os.path.splitext(o.layout)[0] + ".svg", zoom=o.zoom,
+                 box=tuple(_area(o.box)) if o.box else None, blocks=o.blocks, modules=not o.no_modules)
+    for line in r.lines:
+        print(line)
+    return OK
 
 
 def cmd_ratio(args) -> int:
@@ -1033,7 +1051,7 @@ _VIEWS = ("read", "inspect", "walk", "census", "stock", "look")
 _WRITES = ("paste", "remove", "decon", "turn", "recipe", "request", "wire", "cut",
            "upgrade", "research", "carry", "game", "speed", "warn")
 
-COMMANDS = {"compile": cmd_compile, "seeds": cmd_seeds, "picture": cmd_picture, "ratio": cmd_ratio,
+COMMANDS = {"compile": cmd_compile, "seeds": cmd_seeds, "picture": cmd_picture, "draw": cmd_draw, "ratio": cmd_ratio,
             "rates": cmd_rates,
             "terrain": cmd_terrain, "compare": cmd_compare, "sim": cmd_sim, "oracle": cmd_oracle,
             "corpus": cmd_corpus, "check": cmd_check}
@@ -1053,7 +1071,8 @@ _WHAT = {
     "compile": ("fk compile [SCRIPT | SOURCE.fk]",
               "run a make script, or the default compile of a source"),
     "seeds": ("fk seeds LAYOUT NET", "a net's route as it stands, as seed lines"),
-    "picture": ("fk picture LAYOUT", "draw a layout to an image"),
+    "picture": ("fk picture LAYOUT", "draw a layout to an image, as the game draws it (Windows)"),
+    "draw": ("fk draw LAYOUT", "draw a layout as a plan, an SVG file; no game is needed"),
     "ratio": ("fk ratio ITEM RATE", "the machines and raw inputs a rate of an item takes"),
     "rates": ("fk rates SOURCE", "what each machine of a design carries at its asks"),
     "terrain": ("fk terrain read X0,Y0,X1,Y1 -o FILE", "keep the ground of an area in a file"),

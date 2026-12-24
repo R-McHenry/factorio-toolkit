@@ -45,6 +45,7 @@ from .circuits.place import Wired
 from .circuits import ride as _ride
 from .picture.picture import picture as _picture
 from .picture.picture import Picture
+from .picture.plan import draw as _draw, Drawing
 from .facts.catalog import Catalog                         # the game's data: Catalog.load() (B18)
 from .terrain import Terrain, load as _tload                # Z3: one call gives the contents
 from .terrain import save as _tsave
@@ -183,6 +184,7 @@ checks = _step("checks")(_checks)                           # B10
 patch = _step("patch")(_patch)                              # B14
 write_layout = _step("write_layout", save=False)(_write_layout)   # B3, B4, I1
 picture = _step("picture", save=False)(_picture)      # V7, V9
+draw = _step("draw", save=False)(_draw)               # V10: a plan, with no game
 ratio = _step("ratio")(_ratio)                              # K24
 rate_plan = _step("rate_plan")(_rate_plan)                  # K24: the rates a built design runs at
 

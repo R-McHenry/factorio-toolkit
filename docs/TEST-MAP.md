@@ -8,12 +8,12 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 205 |
-| Tests | 2315 |
+| Test files | 206 |
+| Tests | 2320 |
 | Of them xfail | 1 |
 | Tests naming no id | 38 |
-| Promises in SPEC.md | 316 |
-| Promises a test names | 304 |
+| Promises in SPEC.md | 317 |
+| Promises a test names | 305 |
 | Promises no test names | 12 |
 
 ## By part
@@ -33,7 +33,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 11. Default policies | 2 | 2 | 0 | 56 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 11 | 10 | 1 | 206 |
-| 14. Pictures | 9 | 9 | 0 | 24 |
+| 14. Pictures | 10 | 10 | 0 | 29 |
 | 15. The planner and its plans | 38 | 38 | 0 | 377 |
 | 16. Covers | 14 | 14 | 0 | 109 |
 | 17. The language | 47 | 46 | 1 | 330 |
@@ -264,6 +264,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | V7 | 2 | test_picture_p26.py (2) |
 | V8 | 4 | test_picture_p26.py (1), test_picture_p28_viewer.py (3) |
 | V9 | 2 | test_picture_p26.py (2) |
+| V10 | 5 | test_picture_plan.py (5) |
 
 ### 15. The planner and its plans
 
@@ -601,6 +602,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_paste_bill_live.py | 3 | 0 | X20 X21 | K10 K16 X20 X21 |
 | test_picture_p26.py | 19 | 0 | B2 B16 G1 G5 G19 G23 V1 V2 V3 V4 V5 V6 V7 V8 V9 | V1 V2 V3 V4 V5 V6 V7 V8 V9 |
 | test_picture_p28_viewer.py | 5 | 0 | V1 V8 | V1 V8 |
+| test_picture_plan.py | 5 | 0 | V10 | V10 |
 | test_planner_checkpoints.py | 21 | 0 | K8 K38 | K8 K38 |
 | test_planner_conditions.py | 18 | 0 | K3 K9 K16 K20 K25 | K3 K9 K16 K20 |
 | test_planner_kickoff.py | 23 | 0 | K8 K10 K12 X14 X15 X22 | K10 X14 X15 X22 |

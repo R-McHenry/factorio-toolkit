@@ -752,6 +752,12 @@ Rails stand on a grid of their own, of two tiles: part 21.
   for that (B16).
 - **V9.** A picture is a report. No step takes one as input, so reuse (section 9) does not
   cover pictures.
+- **V10.** `fk draw LAYOUT` draws a layout as a plan and writes an SVG file. It needs no game and runs
+  wherever the toolkit does. Every entity is its cells in a colour of its kind: a belt with its direction and
+  in the colour of its net, a hand from the cell it takes from to the one it drops on, a machine with its
+  recipe, a rail as its curve, a signal by its kind, a train stop with its name. Modules are outlined and the
+  outermost named, and each entity carries its key as a tooltip. Asked for blocks, it draws rails in colours by the
+  block their signals put them in. It draws what stands in the layout, never how it runs.
 
 ## 15. The planner and its plans
 

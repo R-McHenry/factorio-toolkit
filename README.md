@@ -14,7 +14,8 @@ where the result falls short.
 ## What it needs
 
 - Python 3.12. Only `fk picture`, which draws a layout with the game's own graphics, needs
-  packages: `pip install frida pillow`. It runs on Windows only.
+  packages: `pip install frida pillow`. It runs on Windows only; `fk draw` draws a layout as a plan (SVG) anywhere, with no
+  packages and no game.
 - Factorio 2.1 with Space Age, for the commands that read, build in or draw with a game. It is
   found where Steam puts it on Windows; anywhere else, set `FK_FACTORIO` to the game's executable.
 - Rust, if you want the faster router: `python tools/native_build.py` builds it. Without it the

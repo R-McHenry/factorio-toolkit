@@ -13,6 +13,12 @@ fk help tools: calls that answer questions before you build
     bill_of(read_layout("x.fkp"))                    # the items a layout takes to build
     tech_total("electric-mining-drill")              # packs for it and what it needs first
 
+    fk draw x.fkp                                    x.svg: a plan of the layout, with each machine's recipe,
+                                                     each belt's direction and net, modules by name
+    fk draw x.fkp --blocks --box 0,0,60,40           rails in colours by signal block; only these cells
+    fk oracle trains x.fk x.fkp --minutes 5          trains sent from stop to stop in a test game: arrivals
+                                                     a minute, what holds them up, who is stuck
+
 Looking at a game (an area X0,Y0,X1,Y1 is optional: without it, everything you have)
 
     fk look [AREA]                   the ground and what stands drawn as text, a character a
