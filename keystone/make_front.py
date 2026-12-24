@@ -33,7 +33,7 @@ def home(port, reach, keep=None):
     keep = STANDS + (keep or []); near = [(x, y, w, h) for x, y, w, h in keep if abs(x - port[0]) < reach + 10 and abs(y - port[1]) < reach + 10]
     return [f"  game --file lua/creep.lua back port={port[0]},{port[1]} reach={reach} keep=" + (";".join("%d,%d,%d,%d" % (x - 1, y - 1, x + w, y + h) for x, y, w, h in near) or "0,0,0,0")]
 SW = (88, 165)
-NE3 = (573, -112)      # the cluster at 607..637,-150..-115 lies 70 from the far port: out of its robots' reach with fifteen cells between. Thirty-five further on a port sees all of it
+NE3 = (572, -112)      # the cluster at 607..637,-150..-115 lies 70 from the far port: out of its robots' reach with fifteen cells between. Thirty-five further on a port sees all of it
 LAKE, NORTH, WEST = (296, -156), (344, -178), (204, -134)      # M10's ports: their depots are out/front_north.fkp
 def rounds(*ports, **kw): return [l for k, p in enumerate(ports) for l in (["  at +4m"] if k else []) + strike(p, **kw)]
 PORTS = ((302, 172), (240, 115), (195, -28), (232, 18), (278, -24), (404, 124))

@@ -119,3 +119,7 @@
 - A chain from a save loses whatever the plan's earlier blocks still had to do, here the rounds' loads. What hangs on counted loads should feed itself once request chests are known.
 - `keeps` or not: a landing pad with all its trips' lists takes another planet's goods out of the ship. The pad's standing list alone (`trip=stay`) when she calls with a load for elsewhere.
 - A play that says nothing may stand still: look at its last line and its hour, not at the silence.
+- **A strike lives off what lies beside the port** (hour 22, evolution .59). Out of home's store, 400 cells off, 130 turrets were shot piece by piece. With two buffer chests at the port (100 turrets, 800 piercing rounds, repair packs), steps at 40, 28, 18 and 15 cells and three minutes each, 72 turrets took five of six nests for about thirty. Stands more than 32 from any nest come home between the steps, or the third step finds the store empty.
+- **Robots run out unseen**: 477 builders at hour 14, 88 at hour 21, not one free; 97 carriers, not one free. A hand on the port's own count (`read_robot_stats`, signal T < 300) keeps the builders up out of a buffer chest; the carriers' works asks for its own red circuits.
+- **`back` takes only what `go` placed** (it is written down in the game). Before that it sent a whole side of the home ring to the store.
+- **Never put an old file back while another game plays from the same folder.** The south-west ring went that way: 70 stood, none was left.
