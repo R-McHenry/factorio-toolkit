@@ -40,7 +40,8 @@ beats = [f"on boarda repeat 5m when done folda and {RAD} do game --file lua/spid
          f"on downa repeat 2m when done latea and {RAD} do {DROP}", f"on landa repeat 1m when done latea and {RAD} do game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=spider-a"]
 STUDY = "production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 stronger-explosives-3 physical-projectile-damage-6 weapon-shooting-speed-6 stronger-explosives-4 carbon-fiber rocket-turret stronger-explosives-6 asteroid-reprocessing advanced-asteroid-processing planet-discovery-aquilo speed-module-2"
 if __name__ == "__main__":
-    ship = ["# M12a: the far freighter (written by make_aquilo.py)", "from shop",
+    ship = ["# M12a: the far freighter (written by make_aquilo.py)", "from m11b",      # not from the shop on: her floor took every structure, the freighter waited for hers, and the plants for purple waited for the freighter
+           
       "[ # its pack and its floor", "  when have space-platform-starter-pack >= 1", "  game --file platform.lua create name=albatross", "  when used space-platform-starter-pack >= 3", "  at +2m", f"  game --file {S}/out/albatross_floor.lua surface={P3}",
       "  when research rocket-turret and research automation-3 and research circuit-network", "  at +90m      # two thousand tiles, fifty to a rocket", f"  hull: paste {S}/out/albatross.fkp @0,0 ghosts on {P3}", f"  game --file {S}/lua/meter.lua surface={P3}      # on the ghost: with nothing to tell them the crushers filled the hold with ore, and the last four parts had no slot",
       "  when built hull", "  game --file out/cargo_aquilo.lua hub=albatross trip=far as=own", "  save albatross", "]",
