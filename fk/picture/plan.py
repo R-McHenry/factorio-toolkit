@@ -80,7 +80,7 @@ def _words(text, x0, y0, x1, y1, colour=INK, most=0.95):
 
 
 class _Plan:
-    def __init__(self, layout, box, blocks, modules, cat):
+    def __init__(self, layout, box, blocks, modules, cat, grow=False):
         self.lay, self.cat, self.box = layout, cat, box
         self.low, self.mid, self.top = [], [], []           # what lies under, the things, and what is written over them
         self.count, self.hue = 0, {}
@@ -99,6 +99,9 @@ class _Plan:
             xs, ys = [c[0] for c in cells], [c[1] for c in cells]
             self.one(key, e, name, (min(xs), min(ys), max(xs) + 1, max(ys) + 1))
         self.rails(rails, blocks)
+        if grow and self.names:                             # room for the names of stops at the edge
+            a, b, c, d = zip(*self.names)
+            self.box = (min(x0, math.floor(min(a))), min(y0, math.floor(min(b))), max(x1, math.ceil(max(c)) - 1), max(y1, math.ceil(max(d)) - 1))
         if modules:
             self.modules()
 
@@ -255,10 +258,11 @@ def draw(layout, path=None, *, box=None, zoom=12, blocks=False, modules=True, ca
         catalog = Catalog.load()
     if not layout.entities:
         raise Misuse("the layout is empty: there is nothing to draw")
-    if box is None:
+    grow = box is None
+    if grow:
         x0, y0, x1, y1 = layout.box(catalog)
         box = x0 - 2, y0 - 2, x1 + 2, y1 + 2
-    p = _Plan(layout, tuple(int(v) for v in box), blocks, modules, catalog)
+    p = _Plan(layout, tuple(int(v) for v in box), blocks, modules, catalog, grow)
     text = p.svg(zoom)
     if path:
         path = os.path.abspath(path)
