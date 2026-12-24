@@ -1,6 +1,6 @@
 -- Modules ordered into machines that have none, the way the upgrade planner does it with "empty slot": ARGS MODULE ENTITY ENTITY ...   in that order, each kind nearest to home first, no more than lie in stock.
 -- A machine with any module in it, or with one on its way, is left as it is.
-local s, w = game.surfaces[ARGS.kv and ARGS.kv.surface or "nauvis"], ARGS.words local item, left, out = w[1], 0, {}
+local s, w = game.surfaces[ARGS.kv and ARGS.kv.surface or "nauvis"], ARGS.words local item, left, out = w[1], 0, {} w[#w + 1] = "foundry" w[#w + 1] = "electromagnetic-plant" w[#w + 1] = "biochamber"      -- the last ones always, so that the order in the plan stays as it is
 for _, n in pairs(game.forces.player.logistic_networks[s.name] or {}) do left = math.max(left, n.get_item_count(item)) end
 for _, p in pairs(s.find_entities_filtered{name = "item-request-proxy"}) do for _, r in pairs(p.item_requests) do if r.name == item then left = left - r.count end end end
 for i = 2, #w do local L = s.find_entities_filtered{name = w[i], force = "player"} table.sort(L, function(a, b) return a.position.x ^ 2 + a.position.y ^ 2 < b.position.x ^ 2 + b.position.y ^ 2 end)
