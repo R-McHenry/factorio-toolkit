@@ -36,7 +36,8 @@ Changed on 24 December, second session:
 
 ## What to do next
 In no order; the plan is open from both ends.
-- **L1 and R1** on the base as played: the cheapest hours in the plan. Join M1's belts (156..159,92) to the bus, labs, SwarmWorks.
+- **L1 and R1** on the base as played: the cheapest hours in the plan. Join M1's belts (156..159,92) to the bus, labs, SwarmWorks. Looked at, not drawn: the old iron trunk carries plates on one lane only,
+  and a belt coming down on 100,96 would fill the other (row 96 from the west is free to it). M1's belts are shut in by M3's columns on the west (153..155), so the way out is south, off M2's belt at x 159. Moving M3's columns before M3 is built would open a shorter one.
 - **A standing guard for the far copper.** Free test: six stands of twelve turrets (`guard_free.plan`) kept every belt and drill for 50 minutes, but the mine was idle for most of it. Not a stage yet.
 - **M4 from ghosts** (`m4.plan`, never played). Concrete and the silo's own maker are not drawn.
 - **What feeds the launch yard**: 13 iron, 21 copper, 4.5 plastic and 89 light oil a second at one place. Foundries and refineries for it are arithmetic.
