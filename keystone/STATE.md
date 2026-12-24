@@ -7,9 +7,9 @@ The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what 
 | stages | standing |
 |---|---|
 | kit to M6 (white packs, the freighter) | **played** in one chain several times; in the last one (`.game/raid2`, `run_r1b.plan`) M6 stood at 11:15 with 17 turrets lost an hour |
-| M7 Vulcanus, Fulgora, Gleba | **played through in the chain** (`.game/raid3`): Vulcanus stood at 18:51, Fulgora at 33:18, Gleba at 41:46, with some goods lent where the older plan had run dry. Every cause of those halts is mended in `run.plan`; the chain from the kit (`.game/full`) goes over the same ground with them, two to three hours ahead at Vulcanus |
-| M10, the launch yard | **on a bench** from its own plan: whole; 37 rocket parts a minute with its gas in the fuel, 43 launches an hour |
-| M11: plastic from coal, yellow, purple, the parts shop, the floor works, explosives | **on a bench** from its own plan, whole: plastic 570 a minute, structures 60, yellow 38, purple 34, explosives 150, floor 15 beside the far field's 18; it eats 17 calcite a minute |
+| M7 Vulcanus, Fulgora, Gleba | **played through in the chain** (`.game/raid3`): Vulcanus 18:51, Fulgora 33:18, Gleba 41:46, some goods lent. The play from the kit (`.game/full`), nothing lent: Vulcanus' works 16:32, Fulgora's landing 18:20 |
+| M10, the launch yard | **played in the chain**, whole at 44:45 |
+| M11: plastic from coal, yellow, purple, the parts shop, the floor works, explosives | **played in the chain**, whole at 53:52; purple had stood six hours for eight plants whose order was taken off too soon (mended) |
 | albatross (the far freighter) | **on a bench** by her own plan on M11's base: hull in an hour, all that Nauvis gives for the first trips in two |
 | Aquilo | **on a bench** from the landing by its own plan: works in 3:40, silo 5:25, then 24 cryogenic packs a minute, or 13 and 15 quantum processors, on 18 MW |
 | Ram, hull and engine room (`ship/ramx.fk`) | **flown** whole from Nauvis on her own power, fuel, water and presses: every flight so far arrived (`notes/ship.md`) |
@@ -34,6 +34,8 @@ The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what 
 - **The freighter**: finishes unloading when low on rounds; goes on to the next trip's list when one has landed (`base.py`, `ahead`); standing lists hold only what has a maker; the round goes Vulcanus, Gleba, Fulgora with plates for the press.
 - **Home runs dry of more things**: stone for the robots (`out/stone_pit.fkp`), copper for the robot works by hour 33 (`make_robotcopper.py`).
 - **Gleba and M10 share benches**: M10 waits.
+- **The freighter's loads decide the end of the run**: the studies to the edge eat 12,000 agricultural packs and 9,000 of the other two planets' each; from purple on she brings two thousand of a kind a round.
+- **Military packs without a limit took a hundred carriers** out of 400, and the silos waited for plates: `out/arms_cap.fkp`.
 - `lab/chain_from.py STAGE` goes on from an older save with today's plan; `lua/unseen.lua` finds chests no robot reaches.
 
 ## What the benches of M11 to Ram overturned (24 December)
