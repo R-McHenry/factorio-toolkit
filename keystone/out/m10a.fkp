@@ -34,76 +34,76 @@ inst lq/r5/m literal origin 278,-92 rot 0
 inst lq/r6 module origin 268,-92 rot 0 box -2,-2,2,2
 inst lq/r6/m literal origin 268,-92 rot 0
 inst ports literal origin 0,0 rot 0
-inst rf1 module origin 250,-121 rot 2 box 0,0,51,6
-inst rf1/row stack origin 248,-121 rot 2
-inst rf1/row/0 module origin 248,-121 rot 2 box 0,0,11,5
-inst rf1/row/0/a module origin 247,-123 rot 2 box -1,-1,1,1
-inst rf1/row/0/a/m literal origin 247,-123 rot 2
-inst rf1/row/0/b module origin 239,-123 rot 2 box -1,-1,1,1
-inst rf1/row/0/b/m literal origin 239,-123 rot 2
-inst rf1/row/0/l literal origin 248,-121 rot 2
-inst rf1/row/0/s module origin 243,-123 rot 2 box -1,-1,1,1
-inst rf1/row/0/s/m literal origin 243,-123 rot 2
-inst rf1/row/1 module origin 236,-121 rot 2 box 0,0,11,5
-inst rf1/row/1/a module origin 235,-123 rot 2 box -1,-1,1,1
-inst rf1/row/1/a/m literal origin 235,-123 rot 2
-inst rf1/row/1/b module origin 227,-123 rot 2 box -1,-1,1,1
-inst rf1/row/1/b/m literal origin 227,-123 rot 2
-inst rf1/row/1/l literal origin 236,-121 rot 2
-inst rf1/row/1/s module origin 231,-123 rot 2 box -1,-1,1,1
-inst rf1/row/1/s/m literal origin 231,-123 rot 2
-inst rf1/row/2 module origin 224,-121 rot 2 box 0,0,11,5
-inst rf1/row/2/a module origin 223,-123 rot 2 box -1,-1,1,1
-inst rf1/row/2/a/m literal origin 223,-123 rot 2
-inst rf1/row/2/b module origin 215,-123 rot 2 box -1,-1,1,1
-inst rf1/row/2/b/m literal origin 215,-123 rot 2
-inst rf1/row/2/l literal origin 224,-121 rot 2
-inst rf1/row/2/s module origin 219,-123 rot 2 box -1,-1,1,1
-inst rf1/row/2/s/m literal origin 219,-123 rot 2
-inst rf1/row/3 module origin 212,-121 rot 2 box 0,0,11,5
-inst rf1/row/3/a module origin 211,-123 rot 2 box -1,-1,1,1
-inst rf1/row/3/a/m literal origin 211,-123 rot 2
-inst rf1/row/3/b module origin 203,-123 rot 2 box -1,-1,1,1
-inst rf1/row/3/b/m literal origin 203,-123 rot 2
-inst rf1/row/3/l literal origin 212,-121 rot 2
-inst rf1/row/3/s module origin 207,-123 rot 2 box -1,-1,1,1
-inst rf1/row/3/s/m literal origin 207,-123 rot 2
-inst rf2 module origin 250,-109 rot 2 box 0,0,51,6
-inst rf2/row stack origin 248,-109 rot 2
-inst rf2/row/0 module origin 248,-109 rot 2 box 0,0,11,5
-inst rf2/row/0/a module origin 247,-111 rot 2 box -1,-1,1,1
-inst rf2/row/0/a/m literal origin 247,-111 rot 2
-inst rf2/row/0/b module origin 239,-111 rot 2 box -1,-1,1,1
-inst rf2/row/0/b/m literal origin 239,-111 rot 2
-inst rf2/row/0/l literal origin 248,-109 rot 2
-inst rf2/row/0/s module origin 243,-111 rot 2 box -1,-1,1,1
-inst rf2/row/0/s/m literal origin 243,-111 rot 2
-inst rf2/row/1 module origin 236,-109 rot 2 box 0,0,11,5
-inst rf2/row/1/a module origin 235,-111 rot 2 box -1,-1,1,1
-inst rf2/row/1/a/m literal origin 235,-111 rot 2
-inst rf2/row/1/b module origin 227,-111 rot 2 box -1,-1,1,1
-inst rf2/row/1/b/m literal origin 227,-111 rot 2
-inst rf2/row/1/l literal origin 236,-109 rot 2
-inst rf2/row/1/s module origin 231,-111 rot 2 box -1,-1,1,1
-inst rf2/row/1/s/m literal origin 231,-111 rot 2
-inst rf2/row/2 module origin 224,-109 rot 2 box 0,0,11,5
-inst rf2/row/2/a module origin 223,-111 rot 2 box -1,-1,1,1
-inst rf2/row/2/a/m literal origin 223,-111 rot 2
-inst rf2/row/2/b module origin 215,-111 rot 2 box -1,-1,1,1
-inst rf2/row/2/b/m literal origin 215,-111 rot 2
-inst rf2/row/2/l literal origin 224,-109 rot 2
-inst rf2/row/2/s module origin 219,-111 rot 2 box -1,-1,1,1
-inst rf2/row/2/s/m literal origin 219,-111 rot 2
-inst rf2/row/3 module origin 212,-109 rot 2 box 0,0,11,5
-inst rf2/row/3/a module origin 211,-111 rot 2 box -1,-1,1,1
-inst rf2/row/3/a/m literal origin 211,-111 rot 2
-inst rf2/row/3/b module origin 203,-111 rot 2 box -1,-1,1,1
-inst rf2/row/3/b/m literal origin 203,-111 rot 2
-inst rf2/row/3/l literal origin 212,-109 rot 2
-inst rf2/row/3/s module origin 207,-111 rot 2 box -1,-1,1,1
-inst rf2/row/3/s/m literal origin 207,-111 rot 2
-inst st module origin 192,-116 rot 0 box 0,0,0,2
-inst st/l literal origin 192,-116 rot 0
+inst rf1 module origin 250,-124 rot 2 box 0,0,51,6
+inst rf1/row stack origin 248,-124 rot 2
+inst rf1/row/0 module origin 248,-124 rot 2 box 0,0,11,5
+inst rf1/row/0/a module origin 247,-126 rot 2 box -1,-1,1,1
+inst rf1/row/0/a/m literal origin 247,-126 rot 2
+inst rf1/row/0/b module origin 239,-126 rot 2 box -1,-1,1,1
+inst rf1/row/0/b/m literal origin 239,-126 rot 2
+inst rf1/row/0/l literal origin 248,-124 rot 2
+inst rf1/row/0/s module origin 243,-126 rot 2 box -1,-1,1,1
+inst rf1/row/0/s/m literal origin 243,-126 rot 2
+inst rf1/row/1 module origin 236,-124 rot 2 box 0,0,11,5
+inst rf1/row/1/a module origin 235,-126 rot 2 box -1,-1,1,1
+inst rf1/row/1/a/m literal origin 235,-126 rot 2
+inst rf1/row/1/b module origin 227,-126 rot 2 box -1,-1,1,1
+inst rf1/row/1/b/m literal origin 227,-126 rot 2
+inst rf1/row/1/l literal origin 236,-124 rot 2
+inst rf1/row/1/s module origin 231,-126 rot 2 box -1,-1,1,1
+inst rf1/row/1/s/m literal origin 231,-126 rot 2
+inst rf1/row/2 module origin 224,-124 rot 2 box 0,0,11,5
+inst rf1/row/2/a module origin 223,-126 rot 2 box -1,-1,1,1
+inst rf1/row/2/a/m literal origin 223,-126 rot 2
+inst rf1/row/2/b module origin 215,-126 rot 2 box -1,-1,1,1
+inst rf1/row/2/b/m literal origin 215,-126 rot 2
+inst rf1/row/2/l literal origin 224,-124 rot 2
+inst rf1/row/2/s module origin 219,-126 rot 2 box -1,-1,1,1
+inst rf1/row/2/s/m literal origin 219,-126 rot 2
+inst rf1/row/3 module origin 212,-124 rot 2 box 0,0,11,5
+inst rf1/row/3/a module origin 211,-126 rot 2 box -1,-1,1,1
+inst rf1/row/3/a/m literal origin 211,-126 rot 2
+inst rf1/row/3/b module origin 203,-126 rot 2 box -1,-1,1,1
+inst rf1/row/3/b/m literal origin 203,-126 rot 2
+inst rf1/row/3/l literal origin 212,-124 rot 2
+inst rf1/row/3/s module origin 207,-126 rot 2 box -1,-1,1,1
+inst rf1/row/3/s/m literal origin 207,-126 rot 2
+inst rf2 module origin 250,-114 rot 2 box 0,0,51,6
+inst rf2/row stack origin 248,-114 rot 2
+inst rf2/row/0 module origin 248,-114 rot 2 box 0,0,11,5
+inst rf2/row/0/a module origin 247,-116 rot 2 box -1,-1,1,1
+inst rf2/row/0/a/m literal origin 247,-116 rot 2
+inst rf2/row/0/b module origin 239,-116 rot 2 box -1,-1,1,1
+inst rf2/row/0/b/m literal origin 239,-116 rot 2
+inst rf2/row/0/l literal origin 248,-114 rot 2
+inst rf2/row/0/s module origin 243,-116 rot 2 box -1,-1,1,1
+inst rf2/row/0/s/m literal origin 243,-116 rot 2
+inst rf2/row/1 module origin 236,-114 rot 2 box 0,0,11,5
+inst rf2/row/1/a module origin 235,-116 rot 2 box -1,-1,1,1
+inst rf2/row/1/a/m literal origin 235,-116 rot 2
+inst rf2/row/1/b module origin 227,-116 rot 2 box -1,-1,1,1
+inst rf2/row/1/b/m literal origin 227,-116 rot 2
+inst rf2/row/1/l literal origin 236,-114 rot 2
+inst rf2/row/1/s module origin 231,-116 rot 2 box -1,-1,1,1
+inst rf2/row/1/s/m literal origin 231,-116 rot 2
+inst rf2/row/2 module origin 224,-114 rot 2 box 0,0,11,5
+inst rf2/row/2/a module origin 223,-116 rot 2 box -1,-1,1,1
+inst rf2/row/2/a/m literal origin 223,-116 rot 2
+inst rf2/row/2/b module origin 215,-116 rot 2 box -1,-1,1,1
+inst rf2/row/2/b/m literal origin 215,-116 rot 2
+inst rf2/row/2/l literal origin 224,-114 rot 2
+inst rf2/row/2/s module origin 219,-116 rot 2 box -1,-1,1,1
+inst rf2/row/2/s/m literal origin 219,-116 rot 2
+inst rf2/row/3 module origin 212,-114 rot 2 box 0,0,11,5
+inst rf2/row/3/a module origin 211,-116 rot 2 box -1,-1,1,1
+inst rf2/row/3/a/m literal origin 211,-116 rot 2
+inst rf2/row/3/b module origin 203,-116 rot 2 box -1,-1,1,1
+inst rf2/row/3/b/m literal origin 203,-116 rot 2
+inst rf2/row/3/l literal origin 212,-114 rot 2
+inst rf2/row/3/s module origin 207,-116 rot 2 box -1,-1,1,1
+inst rf2/row/3/s/m literal origin 207,-116 rot 2
+inst st module origin 192,-120 rot 0 box 0,0,0,2
+inst st/l literal origin 192,-120 rot 0
 net a
 net b
 net c
@@ -390,10 +390,10 @@ e ~b/p3 pipe 349,-124 E net=b
 e ~b/p4 pipe 350,-124 E net=b
 e ~b/p5 pipe 351,-124 E net=b
 e ~b/p6 pipe 352,-124 E net=b
-e ~c/g0 pipe-to-ground 251,-120 net=c
-e ~c/g1 pipe-to-ground 251,-110 S net=c
-e ~c/p0 pipe 251,-109 E net=c
-e ~c/p1 pipe 252,-109 E net=c
+e ~c/g0 pipe-to-ground 251,-123 net=c
+e ~c/g1 pipe-to-ground 251,-115 S net=c
+e ~c/p0 pipe 251,-114 E net=c
+e ~c/p1 pipe 252,-114 E net=c
 e ~c/p1.g0 pipe-to-ground 312,-130 W net=c
 e ~c/p1.g1 pipe-to-ground 318,-130 E net=c
 e ~c/p1.g2 pipe-to-ground 304,-130 W net=c
@@ -466,50 +466,43 @@ e ~c/p1.p20 pipe 268,-116 E net=c
 e ~c/p1.p21 pipe 258,-114 E net=c
 e ~c/p1.p22 pipe 258,-115 E net=c
 e ~c/p1.p23 pipe 258,-116 E net=c
-e ~c/p2 pipe 253,-109 E net=c
-e ~c/p2.p0 pipe 249,-121 E net=c
-e ~c/p2.p1 pipe 250,-121 E net=c
-e ~c/p3 pipe 254,-109 E net=c
-e ~c/p3.p0 pipe 249,-109 E net=c
-e ~c/p3.p1 pipe 250,-109 E net=c
-e ~c/p4 pipe 255,-109 E net=c
-e ~c/p5 pipe 256,-109 E net=c
-e ~c/p6 pipe 256,-110 E net=c
-e ~c/p7 pipe 256,-111 E net=c
-e ~c/p8 pipe 256,-112 E net=c
-e ~c/p9 pipe 256,-113 E net=c
-e ~c/p10 pipe 256,-114 E net=c
-e ~c/p11 pipe 257,-114 E net=c
-e ~c/p12 pipe 251,-121 E net=c
-e ~d/b0 transport-belt 198,-126 W net=d
-e ~d/b1 transport-belt 197,-126 W net=d
-e ~d/b2 transport-belt 196,-126 W net=d
-e ~d/b3 transport-belt 195,-126 W net=d
-e ~d/b4 transport-belt 194,-126 W net=d
-e ~d/b5 transport-belt 193,-126 W net=d
-e ~d/b6 transport-belt 192,-126 S net=d
-e ~d/b7 transport-belt 192,-125 S net=d
-e ~d/b8 transport-belt 192,-124 S net=d
-e ~d/b9 transport-belt 192,-123 S net=d
-e ~d/b10 transport-belt 192,-122 S net=d
-e ~d/b11 transport-belt 192,-121 S net=d
-e ~d/b12 transport-belt 192,-120 S net=d
-e ~d/b13 transport-belt 192,-119 S net=d
-e ~d/b14 transport-belt 192,-118 S net=d
-e ~d/b15 transport-belt 192,-117 S net=d
-e ~d/b16 transport-belt 198,-114 W net=d
-e ~d/b17 transport-belt 197,-114 W net=d
-e ~d/b18 transport-belt 196,-114 W net=d
-e ~d/b19 transport-belt 195,-114 W net=d
-e ~d/b20 transport-belt 194,-114 W net=d
-e ~d/b21 transport-belt 193,-114 net=d
-e ~d/b22 transport-belt 193,-115 net=d
-e ~d/b23 transport-belt 193,-116 net=d
-e ~d/b24 transport-belt 193,-117 W net=d
-e ~d/p1.b0 transport-belt 200,-126 W net=d
-e ~d/p1.b1 transport-belt 199,-126 W net=d
-e ~d/p2.b0 transport-belt 200,-114 W net=d
-e ~d/p2.b1 transport-belt 199,-114 W net=d
+e ~c/p2 pipe 253,-114 E net=c
+e ~c/p2.p0 pipe 249,-124 E net=c
+e ~c/p2.p1 pipe 250,-124 E net=c
+e ~c/p3 pipe 254,-114 E net=c
+e ~c/p3.p0 pipe 249,-114 E net=c
+e ~c/p3.p1 pipe 250,-114 E net=c
+e ~c/p4 pipe 255,-114 E net=c
+e ~c/p5 pipe 256,-114 E net=c
+e ~c/p6 pipe 257,-114 E net=c
+e ~c/p7 pipe 251,-124 E net=c
+e ~d/b0 transport-belt 198,-129 W net=d
+e ~d/b1 transport-belt 197,-129 W net=d
+e ~d/b2 transport-belt 196,-129 W net=d
+e ~d/b3 transport-belt 195,-129 W net=d
+e ~d/b4 transport-belt 194,-129 W net=d
+e ~d/b5 transport-belt 193,-129 W net=d
+e ~d/b6 transport-belt 192,-129 S net=d
+e ~d/b7 transport-belt 192,-128 S net=d
+e ~d/b8 transport-belt 192,-127 S net=d
+e ~d/b9 transport-belt 192,-126 S net=d
+e ~d/b10 transport-belt 192,-125 S net=d
+e ~d/b11 transport-belt 192,-124 S net=d
+e ~d/b12 transport-belt 192,-123 S net=d
+e ~d/b13 transport-belt 192,-122 S net=d
+e ~d/b14 transport-belt 192,-121 S net=d
+e ~d/b15 transport-belt 198,-119 W net=d
+e ~d/b16 transport-belt 197,-119 W net=d
+e ~d/b17 transport-belt 196,-119 W net=d
+e ~d/b18 transport-belt 195,-119 W net=d
+e ~d/b19 transport-belt 194,-119 W net=d
+e ~d/b20 transport-belt 193,-119 net=d
+e ~d/b21 transport-belt 193,-120 net=d
+e ~d/b22 transport-belt 193,-121 W net=d
+e ~d/p1.b0 transport-belt 200,-129 W net=d
+e ~d/p1.b1 transport-belt 199,-129 W net=d
+e ~d/p2.b0 transport-belt 200,-119 W net=d
+e ~d/p2.b1 transport-belt 199,-119 W net=d
 e ~lq/gas/g0 pipe-to-ground 312,-96 W net=lq/gas
 e ~lq/gas/g1 pipe-to-ground 321,-96 E net=lq/gas
 e ~lq/gas/g2 pipe-to-ground 302,-97 W net=lq/gas

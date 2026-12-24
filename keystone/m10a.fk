@@ -5,9 +5,9 @@ import Store from "modules/store.fk"
 import OffshorePump from "power.fk"
 box (-60, -240) (640, 260)
 lq = Liquefier @(334, -84, rot 2)
-rf1 = RocketFuel<n=4> @(250, -121, rot 2)
-rf2 = RocketFuel<n=4> @(250, -109, rot 2)
-st = Store<item=rocket-fuel> @(192, -116)
+rf1 = RocketFuel<n=4> @(250, -124, rot 2)
+rf2 = RocketFuel<n=4> @(250, -114, rot 2)
+st = Store<item=rocket-fuel> @(192, -120)
 ports = Literal<file="ents/m10a_ports.ent"> @(0, 0)
 port coal: in coal @(346, -110, n) rate=13/s
 port water: in water @(352, -124, e) rate=100/s

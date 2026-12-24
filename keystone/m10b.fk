@@ -1,0 +1,15 @@
+# M10b: LowDensity north of the ore trunk (rows -76 and -75, copper), on the plastic that Liquefier gives off; iron ore from M1's field at 281,-58. Calcite comes by robot.
+import LowDensity from "modules/cast.fk"
+import Store, FromStock from "modules/store.fk"
+box (-60, -240) (640, 260)
+ld = LowDensity @(204, -109)
+sl = Store<item=low-density-structure> @(248, -106)
+cal = FromStock<item=calcite, per_s=0.3> @(196, -84)
+port cuo: in copper-ore @(212, -74, e) rate=8.9/s
+port feo: in iron-ore @(271, -59, e) rate=2.9/s
+port pl: in plastic-bar @(336, -144, e) rate=1.4/s
+net a: cuo -> ld.copper
+net b: feo -> ld.iron
+net c: cal.out -> ld.calcite
+net d: pl -> ld.plastic
+net e: ld.out -> sl.i

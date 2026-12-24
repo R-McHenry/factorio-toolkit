@@ -64,6 +64,11 @@ w: paste out/react_water.fkp @0,0 ghosts
   carry uranium-fuel-cell 50 in @-3,-13 --name steel-chest
   save react
 ]
+[ when done n and have uranium-fuel-cell >= 20      # the kit's chest asks for one cell at a time, and from the fuel works a robot flies longer than one lasts: at hour 15 both reactors went out and took the robots with them
+  request @-16,-14 requester-chest uranium-fuel-cell=10
+  when have uranium-fuel-cell >= 110
+  carry uranium-fuel-cell 100 in @-3,-13 --name steel-chest
+]
 on keep repeat 1m when alert no-research do research nuclear-power solar-energy
 on tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
 end +300m

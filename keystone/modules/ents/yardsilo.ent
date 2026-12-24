@@ -1,0 +1,6 @@
+# a silo fed by robots: a requester chest and two fast hands
+s: rocket-silo 0,0 recipe=rocket-part use_transitional_requests=true
+c: requester-chest -6,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+h: fast-inserter -5,0 W
+c2: requester-chest -6,1 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
+h2: fast-inserter -5,1 W

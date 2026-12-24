@@ -31,5 +31,6 @@ if __name__ == "__main__":
     L += load("copper-plate", 120, "289,185") + load("steel-plate", 60, "289,186") + ["  when made heat-pipe >= 6 and research nuclear-power", "  recipe @286,186 assembling-machine-2 nuclear-reactor"]
     L += load("copper-plate", 500, "289,185") + load("steel-plate", 500, "289,186") + load("advanced-circuit", 600, "289,187") + load("concrete", 500, "286,183") + ["  when made nuclear-reactor >= 1 and built w",
          "  decon -8,-16,-8,-9                      # the water column where it goes", "  at +20s", "  n: paste out/react.fkp @0,0 ghosts", "  when built n and have uranium-fuel-cell >= 60", "  carry uranium-fuel-cell 50 in @-3,-13 --name steel-chest", "  save react", "]",
+         "[ when done n and have uranium-fuel-cell >= 20      # the kit's chest asks for one cell at a time, and from the fuel works a robot flies longer than one lasts: at hour 15 both reactors went out and took the robots with them", "  request @-16,-14 requester-chest uranium-fuel-cell=10", "  when have uranium-fuel-cell >= 110", "  carry uranium-fuel-cell 100 in @-3,-13 --name steel-chest", "]",
          "on keep repeat 1m when alert no-research do research nuclear-power solar-energy", "end +300m", ""]
     open(os.path.join(HERE, "react.plan"), "w").write("\n".join(L))

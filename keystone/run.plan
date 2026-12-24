@@ -953,6 +953,10 @@ paste out/opening_frame.fkp @0,0 ghosts
       sv_m5b: save m5b
       carry iron-plate 100 in @417,84 --name steel-chest --slot 0
       carry iron-plate 100 in @417,84 --name steel-chest --slot 1
+      carry iron-plate 100 in @417,84 --name steel-chest --slot 2
+      carry iron-plate 100 in @417,84 --name steel-chest --slot 3
+      carry iron-plate 100 in @417,84 --name steel-chest --slot 4
+      carry iron-plate 100 in @417,84 --name steel-chest --slot 5
       when research nuclear-power and have uranium-fuel-cell >= 40
       sv_m5a: save m5a
     ]
@@ -1079,6 +1083,12 @@ paste out/opening_frame.fkp @0,0 ghosts
       when built react_n and have uranium-fuel-cell >= 60
       carry uranium-fuel-cell 50 in @-3,-13 --name steel-chest --slot 0
       sv_react: save react
+    ]
+    [ when done react_n and have uranium-fuel-cell >= 20      # the kit's chest asks for one cell at a time, and from the fuel works a robot flies longer than one lasts: at hour 15 both reactors went out and took the robots with them
+      request @-16,-14 requester-chest uranium-fuel-cell=10
+      when have uranium-fuel-cell >= 110
+      carry uranium-fuel-cell 50 in @-3,-13 --name steel-chest --slot 1
+      carry uranium-fuel-cell 50 in @-3,-13 --name steel-chest --slot 2
     ]
   )
 ]

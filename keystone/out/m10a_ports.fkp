@@ -34,76 +34,76 @@ inst lq/r5/m literal origin 278,-92 rot 0
 inst lq/r6 module origin 268,-92 rot 0 box -2,-2,2,2
 inst lq/r6/m literal origin 268,-92 rot 0
 inst ports literal origin 0,0 rot 0
-inst rf1 module origin 250,-121 rot 2 box 0,0,51,6
-inst rf1/row stack origin 248,-121 rot 2
-inst rf1/row/0 module origin 248,-121 rot 2 box 0,0,11,5
-inst rf1/row/0/a module origin 247,-123 rot 2 box -1,-1,1,1
-inst rf1/row/0/a/m literal origin 247,-123 rot 2
-inst rf1/row/0/b module origin 239,-123 rot 2 box -1,-1,1,1
-inst rf1/row/0/b/m literal origin 239,-123 rot 2
-inst rf1/row/0/l literal origin 248,-121 rot 2
-inst rf1/row/0/s module origin 243,-123 rot 2 box -1,-1,1,1
-inst rf1/row/0/s/m literal origin 243,-123 rot 2
-inst rf1/row/1 module origin 236,-121 rot 2 box 0,0,11,5
-inst rf1/row/1/a module origin 235,-123 rot 2 box -1,-1,1,1
-inst rf1/row/1/a/m literal origin 235,-123 rot 2
-inst rf1/row/1/b module origin 227,-123 rot 2 box -1,-1,1,1
-inst rf1/row/1/b/m literal origin 227,-123 rot 2
-inst rf1/row/1/l literal origin 236,-121 rot 2
-inst rf1/row/1/s module origin 231,-123 rot 2 box -1,-1,1,1
-inst rf1/row/1/s/m literal origin 231,-123 rot 2
-inst rf1/row/2 module origin 224,-121 rot 2 box 0,0,11,5
-inst rf1/row/2/a module origin 223,-123 rot 2 box -1,-1,1,1
-inst rf1/row/2/a/m literal origin 223,-123 rot 2
-inst rf1/row/2/b module origin 215,-123 rot 2 box -1,-1,1,1
-inst rf1/row/2/b/m literal origin 215,-123 rot 2
-inst rf1/row/2/l literal origin 224,-121 rot 2
-inst rf1/row/2/s module origin 219,-123 rot 2 box -1,-1,1,1
-inst rf1/row/2/s/m literal origin 219,-123 rot 2
-inst rf1/row/3 module origin 212,-121 rot 2 box 0,0,11,5
-inst rf1/row/3/a module origin 211,-123 rot 2 box -1,-1,1,1
-inst rf1/row/3/a/m literal origin 211,-123 rot 2
-inst rf1/row/3/b module origin 203,-123 rot 2 box -1,-1,1,1
-inst rf1/row/3/b/m literal origin 203,-123 rot 2
-inst rf1/row/3/l literal origin 212,-121 rot 2
-inst rf1/row/3/s module origin 207,-123 rot 2 box -1,-1,1,1
-inst rf1/row/3/s/m literal origin 207,-123 rot 2
-inst rf2 module origin 250,-109 rot 2 box 0,0,51,6
-inst rf2/row stack origin 248,-109 rot 2
-inst rf2/row/0 module origin 248,-109 rot 2 box 0,0,11,5
-inst rf2/row/0/a module origin 247,-111 rot 2 box -1,-1,1,1
-inst rf2/row/0/a/m literal origin 247,-111 rot 2
-inst rf2/row/0/b module origin 239,-111 rot 2 box -1,-1,1,1
-inst rf2/row/0/b/m literal origin 239,-111 rot 2
-inst rf2/row/0/l literal origin 248,-109 rot 2
-inst rf2/row/0/s module origin 243,-111 rot 2 box -1,-1,1,1
-inst rf2/row/0/s/m literal origin 243,-111 rot 2
-inst rf2/row/1 module origin 236,-109 rot 2 box 0,0,11,5
-inst rf2/row/1/a module origin 235,-111 rot 2 box -1,-1,1,1
-inst rf2/row/1/a/m literal origin 235,-111 rot 2
-inst rf2/row/1/b module origin 227,-111 rot 2 box -1,-1,1,1
-inst rf2/row/1/b/m literal origin 227,-111 rot 2
-inst rf2/row/1/l literal origin 236,-109 rot 2
-inst rf2/row/1/s module origin 231,-111 rot 2 box -1,-1,1,1
-inst rf2/row/1/s/m literal origin 231,-111 rot 2
-inst rf2/row/2 module origin 224,-109 rot 2 box 0,0,11,5
-inst rf2/row/2/a module origin 223,-111 rot 2 box -1,-1,1,1
-inst rf2/row/2/a/m literal origin 223,-111 rot 2
-inst rf2/row/2/b module origin 215,-111 rot 2 box -1,-1,1,1
-inst rf2/row/2/b/m literal origin 215,-111 rot 2
-inst rf2/row/2/l literal origin 224,-109 rot 2
-inst rf2/row/2/s module origin 219,-111 rot 2 box -1,-1,1,1
-inst rf2/row/2/s/m literal origin 219,-111 rot 2
-inst rf2/row/3 module origin 212,-109 rot 2 box 0,0,11,5
-inst rf2/row/3/a module origin 211,-111 rot 2 box -1,-1,1,1
-inst rf2/row/3/a/m literal origin 211,-111 rot 2
-inst rf2/row/3/b module origin 203,-111 rot 2 box -1,-1,1,1
-inst rf2/row/3/b/m literal origin 203,-111 rot 2
-inst rf2/row/3/l literal origin 212,-109 rot 2
-inst rf2/row/3/s module origin 207,-111 rot 2 box -1,-1,1,1
-inst rf2/row/3/s/m literal origin 207,-111 rot 2
-inst st module origin 192,-116 rot 0 box 0,0,0,2
-inst st/l literal origin 192,-116 rot 0
+inst rf1 module origin 250,-124 rot 2 box 0,0,51,6
+inst rf1/row stack origin 248,-124 rot 2
+inst rf1/row/0 module origin 248,-124 rot 2 box 0,0,11,5
+inst rf1/row/0/a module origin 247,-126 rot 2 box -1,-1,1,1
+inst rf1/row/0/a/m literal origin 247,-126 rot 2
+inst rf1/row/0/b module origin 239,-126 rot 2 box -1,-1,1,1
+inst rf1/row/0/b/m literal origin 239,-126 rot 2
+inst rf1/row/0/l literal origin 248,-124 rot 2
+inst rf1/row/0/s module origin 243,-126 rot 2 box -1,-1,1,1
+inst rf1/row/0/s/m literal origin 243,-126 rot 2
+inst rf1/row/1 module origin 236,-124 rot 2 box 0,0,11,5
+inst rf1/row/1/a module origin 235,-126 rot 2 box -1,-1,1,1
+inst rf1/row/1/a/m literal origin 235,-126 rot 2
+inst rf1/row/1/b module origin 227,-126 rot 2 box -1,-1,1,1
+inst rf1/row/1/b/m literal origin 227,-126 rot 2
+inst rf1/row/1/l literal origin 236,-124 rot 2
+inst rf1/row/1/s module origin 231,-126 rot 2 box -1,-1,1,1
+inst rf1/row/1/s/m literal origin 231,-126 rot 2
+inst rf1/row/2 module origin 224,-124 rot 2 box 0,0,11,5
+inst rf1/row/2/a module origin 223,-126 rot 2 box -1,-1,1,1
+inst rf1/row/2/a/m literal origin 223,-126 rot 2
+inst rf1/row/2/b module origin 215,-126 rot 2 box -1,-1,1,1
+inst rf1/row/2/b/m literal origin 215,-126 rot 2
+inst rf1/row/2/l literal origin 224,-124 rot 2
+inst rf1/row/2/s module origin 219,-126 rot 2 box -1,-1,1,1
+inst rf1/row/2/s/m literal origin 219,-126 rot 2
+inst rf1/row/3 module origin 212,-124 rot 2 box 0,0,11,5
+inst rf1/row/3/a module origin 211,-126 rot 2 box -1,-1,1,1
+inst rf1/row/3/a/m literal origin 211,-126 rot 2
+inst rf1/row/3/b module origin 203,-126 rot 2 box -1,-1,1,1
+inst rf1/row/3/b/m literal origin 203,-126 rot 2
+inst rf1/row/3/l literal origin 212,-124 rot 2
+inst rf1/row/3/s module origin 207,-126 rot 2 box -1,-1,1,1
+inst rf1/row/3/s/m literal origin 207,-126 rot 2
+inst rf2 module origin 250,-114 rot 2 box 0,0,51,6
+inst rf2/row stack origin 248,-114 rot 2
+inst rf2/row/0 module origin 248,-114 rot 2 box 0,0,11,5
+inst rf2/row/0/a module origin 247,-116 rot 2 box -1,-1,1,1
+inst rf2/row/0/a/m literal origin 247,-116 rot 2
+inst rf2/row/0/b module origin 239,-116 rot 2 box -1,-1,1,1
+inst rf2/row/0/b/m literal origin 239,-116 rot 2
+inst rf2/row/0/l literal origin 248,-114 rot 2
+inst rf2/row/0/s module origin 243,-116 rot 2 box -1,-1,1,1
+inst rf2/row/0/s/m literal origin 243,-116 rot 2
+inst rf2/row/1 module origin 236,-114 rot 2 box 0,0,11,5
+inst rf2/row/1/a module origin 235,-116 rot 2 box -1,-1,1,1
+inst rf2/row/1/a/m literal origin 235,-116 rot 2
+inst rf2/row/1/b module origin 227,-116 rot 2 box -1,-1,1,1
+inst rf2/row/1/b/m literal origin 227,-116 rot 2
+inst rf2/row/1/l literal origin 236,-114 rot 2
+inst rf2/row/1/s module origin 231,-116 rot 2 box -1,-1,1,1
+inst rf2/row/1/s/m literal origin 231,-116 rot 2
+inst rf2/row/2 module origin 224,-114 rot 2 box 0,0,11,5
+inst rf2/row/2/a module origin 223,-116 rot 2 box -1,-1,1,1
+inst rf2/row/2/a/m literal origin 223,-116 rot 2
+inst rf2/row/2/b module origin 215,-116 rot 2 box -1,-1,1,1
+inst rf2/row/2/b/m literal origin 215,-116 rot 2
+inst rf2/row/2/l literal origin 224,-114 rot 2
+inst rf2/row/2/s module origin 219,-116 rot 2 box -1,-1,1,1
+inst rf2/row/2/s/m literal origin 219,-116 rot 2
+inst rf2/row/3 module origin 212,-114 rot 2 box 0,0,11,5
+inst rf2/row/3/a module origin 211,-116 rot 2 box -1,-1,1,1
+inst rf2/row/3/a/m literal origin 211,-116 rot 2
+inst rf2/row/3/b module origin 203,-116 rot 2 box -1,-1,1,1
+inst rf2/row/3/b/m literal origin 203,-116 rot 2
+inst rf2/row/3/l literal origin 212,-114 rot 2
+inst rf2/row/3/s module origin 207,-116 rot 2 box -1,-1,1,1
+inst rf2/row/3/s/m literal origin 207,-116 rot 2
+inst st module origin 192,-120 rot 0 box 0,0,0,2
+inst st/l literal origin 192,-120 rot 0
 net a
 net b
 net c

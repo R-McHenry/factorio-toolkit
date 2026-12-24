@@ -1,0 +1,19 @@
+# M10c: both Processors on the ground of M4's BlueCircuits, on the same belts: copper rows 98, 119 and 129, iron 108 and 135, plastic 142, all from the west (x 176, one lane each), acid from the east, the goods out by M4's own belt to the silo.
+import Processors from "modules/processors.fk"
+box (-60, -240) (640, 260)
+p1 = Processors @(180, 98)
+p2 = Processors @(180, 123)
+port c1: in copper-plate @(178, 98, w) rate=6.8/s
+port c2: in copper-plate @(178, 129, w) rate=6.8/s
+port f1: in iron-plate @(178, 108, w) rate=6.1/s
+port f2: in iron-plate @(178, 135, w) rate=6.1/s
+port pl: in plastic-bar @(178, 142, w) rate=2.2/s
+port ac: in sulfuric-acid @(237, 122, e) rate=4/s
+port out: out processing-unit @(237, 131, e)
+net a: c1 -> p1.copper
+net b: c2 -> p2.copper
+net c: f1 -> p1.iron
+net d: f2 -> p2.iron
+net e: pl -> p1.plastic, p2.plastic
+net f: ac -> p1.acid, p2.acid
+net g: p1.out, p2.out -> out
