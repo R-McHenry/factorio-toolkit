@@ -1,0 +1,85 @@
+fkp 3 react
+e r2 nuclear-reactor -7,-14
+e a-11 heat-pipe -7,-11
+e a-10 heat-pipe -7,-10
+e b0 heat-pipe -7,-9
+e b1 heat-pipe -6,-9
+e b2 heat-pipe -5,-9
+e b3 heat-pipe -4,-9
+e b4 heat-pipe -3,-9
+e b5 heat-pipe -2,-9
+e b6 heat-pipe -1,-9
+e b7 heat-pipe 0,-9
+e b8 heat-pipe 1,-9
+e b9 heat-pipe 2,-9
+e c0 heat-pipe -4,-14
+e c1 heat-pipe -3,-14
+e c2 heat-pipe -2,-14
+e c3 heat-pipe -1,-14
+e c4 heat-pipe 0,-14
+e c5 heat-pipe 1,-14
+e c6 heat-pipe 2,-14
+e c7 heat-pipe 3,-14
+e c8 heat-pipe 4,-14
+e c9 heat-pipe 5,-14
+e c10 heat-pipe 6,-14
+e c11 heat-pipe 7,-14
+e c12 heat-pipe 8,-14
+e n0 heat-exchanger -2,-15
+e n1 heat-exchanger 1,-15
+e n2 heat-exchanger 5,-15
+e n3 heat-exchanger 8,-15
+e s0 heat-exchanger -6,-8 S
+e s1 heat-exchanger -2,-8 S
+e s2 heat-exchanger 2,-8 S
+e tn00 steam-turbine -2,-19
+e tn01 steam-turbine -2,-24
+e tn10 steam-turbine 1,-19
+e tn11 steam-turbine 1,-24
+e tn20 steam-turbine 5,-19
+e tn21 steam-turbine 5,-24
+e tn30 steam-turbine 8,-19
+e tn31 steam-turbine 8,-24
+e ts00 steam-turbine -6,-4
+e ts01 steam-turbine -6,1
+e ts10 steam-turbine -2,-4
+e ts11 steam-turbine -2,1
+e ts20 steam-turbine 2,-4
+e ts21 steam-turbine 2,1
+e p0 pipe -7,-17
+e p1 pipe -6,-17
+e p2 pipe -5,-17
+e p3 pipe -4,-17
+e p4 pipe -4,-16
+e p5 pipe -4,-15
+e p6 pipe 3,-15
+e p7 pipe -4,-8
+e p8 pipe 0,-8
+e pa medium-electric-pole -4,-20
+e pb medium-electric-pole -4,-24
+e pc medium-electric-pole 3,-19
+e pd medium-electric-pole 3,-24
+e pe medium-electric-pole 10,-20
+e pf medium-electric-pole 10,-24
+e pg medium-electric-pole -4,-5
+e ph medium-electric-pole -4,0
+e pi medium-electric-pole 0,-5
+e pj medium-electric-pole 0,0
+e pk medium-electric-pole -3,-10
+e q medium-electric-pole 10,-15
+e r medium-electric-pole 6,-6
+e fh inserter -4,-13 E
+e fc steel-chest -3,-13
+e sh inserter -4,-12 W
+e sc steel-chest -3,-12
+w 0 copper pa pc
+w 0 copper pc pe
+w 0 copper pa pb
+w 0 copper pc pd
+w 0 copper pe pf
+w 0 copper pe q
+w 0 copper pg pi
+w 0 copper pg ph
+w 0 copper pi pj
+w 0 copper pg pk
+w 0 copper pi r

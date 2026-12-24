@@ -1,5 +1,5 @@
 # M5a, the fuel works (written by make_m5a.py): uranium, and cells for the kit's reactor, whose own hundred are gone by hour 12. Its first ore opens nuclear power.
-from m8b
+from m4b
 paste out/m5a_taps.fkp @0,0 ghosts
 game --file ../spine/lua/first.lua uranium-mining      # to the front of the queue: at hour 9 thirty of the kit's hundred cells are left
 paste out/m5a_frame.fkp @0,0 ghosts
@@ -24,7 +24,8 @@ w: paste out/m5a_way.fkp @0,0 ghosts
   when research nuclear-power and have uranium-fuel-cell >= 40
   save m5a
 ]
-[ paste out/cent_bench.fkp @0,0 ghosts
+[ paste out/yard_frame.fkp @0,0 ghosts
+  paste out/cent_bench.fkp @0,0 ghosts
   when made rocket-silo >= 1      # until then all concrete is the silo's
   carry stone-brick 220 in @59,37 --name steel-chest
   at +2m

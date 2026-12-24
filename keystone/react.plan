@@ -1,0 +1,57 @@
+# The second reactor (written by make_react.py)
+from m5b
+w: paste out/react_water.fkp @0,0 ghosts
+[ # concrete for the reactor: the silo works' first machine
+  when made centrifuge >= 3
+  carry stone-brick 260 in @59,37 --name steel-chest
+  at +2m
+  carry iron-ore 52 in @59,37 --name steel-chest
+]
+[ # the centrifuges' bench goes on: turbines, exchangers, pipes for the heat, the reactor. The kit's store has 4 exchangers, 21 heat pipes and 2 turbines left
+  when made centrifuge >= 4
+  at +30s
+  recipe @286,186 assembling-machine-2 steam-turbine
+  when have copper-plate >= 600
+  carry copper-plate 600 in @289,185 --name steel-chest
+  when have iron-gear-wheel >= 600
+  carry iron-gear-wheel 600 in @289,186 --name steel-chest
+  when have pipe >= 240
+  carry pipe 240 in @289,187 --name steel-chest
+  when made steam-turbine >= 12
+  recipe @286,186 assembling-machine-2 heat-exchanger
+  when have copper-plate >= 300
+  carry copper-plate 300 in @289,185 --name steel-chest
+  when have steel-plate >= 30
+  carry steel-plate 30 in @289,186 --name steel-chest
+  when have pipe >= 30
+  carry pipe 30 in @289,187 --name steel-chest
+  when made heat-exchanger >= 3
+  recipe @286,186 assembling-machine-2 heat-pipe
+  when have copper-plate >= 120
+  carry copper-plate 120 in @289,185 --name steel-chest
+  when have steel-plate >= 60
+  carry steel-plate 60 in @289,186 --name steel-chest
+  when made heat-pipe >= 6 and research nuclear-power
+  recipe @286,186 assembling-machine-2 nuclear-reactor
+  when have copper-plate >= 500
+  carry copper-plate 500 in @289,185 --name steel-chest
+  when have steel-plate >= 500
+  carry steel-plate 500 in @289,186 --name steel-chest
+  when have advanced-circuit >= 250
+  carry advanced-circuit 250 in @289,187 --name steel-chest
+  at +3m
+  when have advanced-circuit >= 250
+  carry advanced-circuit 250 in @289,187 --name steel-chest
+  when have concrete >= 500
+  carry concrete 500 in @286,183 --name steel-chest
+  when made nuclear-reactor >= 1 and built w
+  decon -8,-16,-8,-9                      # the water column where it goes
+  at +20s
+  n: paste out/react.fkp @0,0 ghosts
+  when built n and have uranium-fuel-cell >= 60
+  carry uranium-fuel-cell 50 in @-3,-13 --name steel-chest
+  save react
+]
+on keep repeat 1m when alert no-research do research nuclear-power solar-energy
+on tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
+end +180m
