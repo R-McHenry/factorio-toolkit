@@ -25,6 +25,7 @@ paste out/m3_frame.fkp @0,0 ghosts force
   m: paste out/m3_mine.fkp @0,0 ghosts force
   when built s and built l and built m and built r
   save m3b
+  paste out/ahead_m4.fkp @0,0 ghosts          # the mall's next stock: M4's (make_ahead.py)
   at +15m
   save m3
 ]

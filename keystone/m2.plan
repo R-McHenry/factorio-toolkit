@@ -222,7 +222,6 @@ p: paste out/m2_ports.fkp @0,0 ghosts
   game --file lua/arm.lua 227,-35,235,-29 firearm-magazine=10
 ]
 [ when made gun-turret >= 80              # copper for the far copper's own 72 turrets, made while the raid is on
-  carry copper-plate 100 in @150,178 --name passive-provider-chest
   at +3m
   carry copper-plate 100 in @150,178 --name passive-provider-chest
   at +3m
@@ -236,6 +235,7 @@ p: paste out/m2_ports.fkp @0,0 ghosts
   at +3m
   carry copper-plate 100 in @150,178 --name passive-provider-chest
   at +3m
+  carry copper-plate 100 in @150,178 --name passive-provider-chest
 ]
 [ when made construction-robot >= 110      # R1's last line; `made` counts what the save had made too
   decon 164,-48,164,-48

@@ -10,3 +10,4 @@ def ahead(name, limits):
     assert seen == set(limits), set(limits) - seen
     open(os.path.join(OUT, name + ".fkp"), "w").write(re.sub(r"\S+\s*$", name + "\n", head) + "".join(out)); print(name, len(out), "hands", limits)
 ahead("ahead_m3", {"transport-belt": 1800, "electric-mining-drill": 85, "steel-furnace": 55, "underground-belt": 60})
+ahead("ahead_m4", {"transport-belt": 1800, "pipe": 320, "pipe-to-ground": 260, "underground-belt": 170, "fast-inserter": 110, "assembling-machine-2": 66, "long-handed-inserter": 70, "medium-electric-pole": 120, "chemical-plant": 14, "pumpjack": 8, "oil-refinery": 3, "electric-mining-drill": 20, "steel-furnace": 20})
