@@ -1,0 +1,165 @@
+fkp 3 robots
+inst ele stack origin 171,214 rot 0
+inst ele/0 module origin 171,214 rot 0 box -1,0,1,18
+inst ele/0/l literal origin 171,214 rot 0
+inst ele/0/n module origin 171,220 rot 0 box -1,-1,1,1
+inst ele/0/n/m literal origin 171,220 rot 0
+inst ele/0/s module origin 171,226 rot 2 box -1,-1,1,1
+inst ele/0/s/m literal origin 171,226 rot 2
+inst ele/1 module origin 174,214 rot 0 box -1,0,1,18
+inst ele/1/l literal origin 174,214 rot 0
+inst ele/1/n module origin 174,220 rot 0 box -1,-1,1,1
+inst ele/1/n/m literal origin 174,220 rot 0
+inst ele/1/s module origin 174,226 rot 2 box -1,-1,1,1
+inst ele/1/s/m literal origin 174,226 rot 2
+inst eng stack origin 157,216 rot 0
+inst eng/0 module origin 157,216 rot 0 box -1,0,1,14
+inst eng/0/l literal origin 157,216 rot 0
+inst eng/0/n module origin 157,220 rot 0 box -1,-1,1,1
+inst eng/0/n/m literal origin 157,220 rot 0
+inst eng/0/s module origin 157,226 rot 0 box -1,-1,1,1
+inst eng/0/s/m literal origin 157,226 rot 0
+inst eng/1 module origin 160,216 rot 0 box -1,0,1,14
+inst eng/1/l literal origin 160,216 rot 0
+inst eng/1/n module origin 160,220 rot 0 box -1,-1,1,1
+inst eng/1/n/m literal origin 160,220 rot 0
+inst eng/1/s module origin 160,226 rot 0 box -1,-1,1,1
+inst eng/1/s/m literal origin 160,226 rot 0
+inst g module origin 147,214 rot 0 box -1,-1,1,1
+inst g/m literal origin 147,214 rot 0
+inst kept module origin 181,222 rot 0 box 0,0,0,2
+inst kept2 module origin 181,232 rot 0 box 0,0,0,2
+inst kept2/b literal origin 181,232 rot 0
+inst kept2/c literal origin 181,234 rot 0
+inst kept2/l literal origin 181,233 rot 0
+inst kept/b literal origin 181,222 rot 0
+inst kept/c literal origin 181,224 rot 0
+inst kept/l literal origin 181,223 rot 0
+inst nest module origin 141,234 rot 0 box -2,-2,2,1
+inst nest/l literal origin 143,233 rot 1
+inst nest/p literal origin 141,234 rot 0
+inst p module origin 147,226 rot 0 box -1,-1,1,1
+inst p/m literal origin 147,226 rot 0
+inst port_ module origin 182,218 rot 0 box -2,-2,1,1
+inst port_/p literal origin 182,218 rot 0
+inst rob module origin 147,233 rot 2 box -1,-1,3,1
+inst rob/a module origin 147,233 rot 2 box -1,-1,1,1
+inst rob/a/m literal origin 147,233 rot 2
+inst rob/h literal origin 147,233 rot 2
+inst row stack origin 192,216 rot 0
+inst row/0 module origin 192,216 rot 0 box -1,0,1,14
+inst row/0/l literal origin 192,216 rot 0
+inst row/0/n module origin 192,220 rot 0 box -1,-1,1,1
+inst row/0/n/m literal origin 192,220 rot 0
+inst row/0/s module origin 192,226 rot 0 box -1,-1,1,1
+inst row/0/s/m literal origin 192,226 rot 0
+inst row/1 module origin 195,216 rot 0 box -1,0,1,14
+inst row/1/l literal origin 195,216 rot 0
+inst row/1/n module origin 195,220 rot 0 box -1,-1,1,1
+inst row/1/n/m literal origin 195,220 rot 0
+inst row/1/s module origin 195,226 rot 0 box -1,-1,1,1
+inst row/1/s/m literal origin 195,226 rot 0
+inst row/2 module origin 198,216 rot 0 box -1,0,1,14
+inst row/2/l literal origin 198,216 rot 0
+inst row/2/n module origin 198,220 rot 0 box -1,-1,1,1
+inst row/2/n/m literal origin 198,220 rot 0
+inst row/2/s module origin 198,226 rot 0 box -1,-1,1,1
+inst row/2/s/m literal origin 198,226 rot 0
+net ba
+net ee
+net ele/0/na
+net ele/0/nc
+net ele/0/nw
+net ele/0/p
+net ele/0/sa
+net ele/0/sc
+net ele/0/sw
+net ele/1/na
+net ele/1/nc
+net ele/1/nw
+net ele/1/p
+net ele/1/sa
+net ele/1/sc
+net ele/1/sw
+net ele/mate0.0
+net ele/mate1.0
+net ele/mate2.0
+net ele/mate3.0
+net ele/mate4.0
+net ele/mate5.0
+net ele/mate6.0
+net en
+net eng/0/na
+net eng/0/nb
+net eng/0/nc
+net eng/0/p
+net eng/0/sa
+net eng/0/sb
+net eng/0/sc
+net eng/1/na
+net eng/1/nb
+net eng/1/nc
+net eng/1/p
+net eng/1/sa
+net eng/1/sb
+net eng/1/sc
+net eng/mate0.0
+net eng/mate1.0
+net eng/mate2.0
+net eng/mate3.0
+net eng/mate4.0
+net eng/mate5.0
+net eng/mate6.0
+net fe
+net frames
+net g
+net gc
+net lube
+net pi
+net row/0/na
+net row/0/nb
+net row/0/nc
+net row/0/nd
+net row/0/p
+net row/0/sa
+net row/0/sb
+net row/0/sc
+net row/0/sd
+net row/1/na
+net row/1/nb
+net row/1/nc
+net row/1/nd
+net row/1/p
+net row/1/sa
+net row/1/sb
+net row/1/sc
+net row/1/sd
+net row/2/na
+net row/2/nb
+net row/2/nc
+net row/2/nd
+net row/2/p
+net row/2/sa
+net row/2/sb
+net row/2/sc
+net row/2/sd
+net row/mate0.0
+net row/mate0.1
+net row/mate1.0
+net row/mate1.1
+net row/mate2.0
+net row/mate2.1
+net row/mate3.0
+net row/mate3.1
+net row/mate4.0
+net row/mate4.1
+net row/mate5.0
+net row/mate5.1
+net row/mate6.0
+net row/mate6.1
+net row/mate7.0
+net row/mate7.1
+net row/mate8.0
+net row/mate8.1
+net st
+e rob/h/out inserter 145,233 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"construction-robot","type":"item"}}'

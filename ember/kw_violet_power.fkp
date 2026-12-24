@@ -1,0 +1,9 @@
+fkp 3 kw_violet_power
+inst tie literal origin 255,91 rot 0
+w 0 copper tie/1 tie/2
+w 0 copper tie/2 tie/3
+w 0 copper tie/3 tie/4
+e tie/1 small-electric-pole 255,91
+e tie/2 small-electric-pole 255,97
+e tie/3 small-electric-pole 255,103
+e tie/4 small-electric-pole 255,109

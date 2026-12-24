@@ -1,0 +1,171 @@
+from kilnway_three
+# Continue the installed factory at 3h. The existing 1,831 jobs remain live.
+# Reduce duplicate ingredient orders before reserving any more parts.
+[
+  game --file kw_three_orders.lua
+  carry uranium-fuel-cell 5 in @-12,-11 --inventory fuel
+  read -55,-49,56,56
+]
+# Match the new four-tunnel FK feed while retaining every unchanged tile.
+[
+  clear0: decon -45,42,-45,42
+  clear1: decon -43,42,-41,42
+  clear2: decon -39,42,-39,42
+  clear3: decon -37,42,-34,42
+  clear4: decon -32,42,-32,42
+  clear5: decon -30,42,-30,42
+  clear6: decon -28,42,-27,42
+  clear7: decon -26,33,-26,34
+  clear8: decon -26,36,-26,36
+  clear9: decon -26,38,-26,38
+  when built clear0 and built clear1 and built clear2 and built clear3 and built clear4 and built clear5 and built clear6 and built clear7 and built clear8 and built clear9
+  feed: paste kw_three_tunnels.fkp @0,0 ghosts strict
+  when built feed and have fast-inserter >= 1
+  upgrade @-53,42 inserter fast-inserter
+]
+# Give the loaded long arm upgrader a direct source of gears.
+[
+  recipe @4,5 assembling-machine-1 iron-gear-wheel
+  transfer: paste kw_three_hand.fkp @0,0 ghosts strict
+  carry iron-plate 80 in @4,5
+  fast: paste sb_fast.fkp @1,7 ghosts strict
+  when built fast
+  game --file kw_restock.lua fast-inserter electronic-circuit 36 5,12
+  game --file kw_restock.lua fast-inserter iron-plate 36 5,12
+  game --file kw_restock.lua fast-inserter inserter 14 5,12
+]
+# Both existing outlets take regular arms. One also supplies green science.
+on gearIron repeat 75s when ghosts long-handed-inserter >= 1 or have iron-gear-wheel < 100 do game --file kw_restock.lua iron-gear-wheel iron-plate 80 4,5 0,-4
+on arms repeat 45s when ghosts inserter >= 1 or flow logistic-science-pack < 16/min or have inserter < 40 do (
+  game --file kw_restock.lua inserter iron-plate 28 -8,46 20,32
+  game --file kw_restock.lua inserter electronic-circuit 28 -8,46 20,32
+)
+on longArms repeat 90s when ghosts long-handed-inserter >= 1 do (
+  game --file kw_restock.lua long-handed-inserter inserter 24 0,6
+  game --file kw_restock.lua long-handed-inserter iron-plate 24 0,6
+)
+on gears repeat 90s when flow automation-science-pack < 22/min do game --file kw_restock.lua iron-gear-wheel iron-plate 40 9,25 20,25
+on blue repeat 60s when flow engine-unit < 24/min do (
+  game --file kw_restock.lua iron-gear-wheel iron-plate 48 -10,20
+  game --file kw_restock.lua pipe iron-plate 48 -10,16
+)
+# Restore construction equipment in parallel with the installed power shops.
+on westernAM repeat 60s when ghosts assembling-machine-2 >= 1 do (
+  game --file kw_restock.lua assembling-machine-2 electronic-circuit 36 -70,46 4,2
+  game --file kw_restock.lua assembling-machine-2 steel-plate 10 -70,46 4,2
+  game --file kw_restock.lua assembling-machine-2 iron-gear-wheel 24 -70,46 4,2
+  game --file kw_restock.lua assembling-machine-1 iron-gear-wheel 36 24,32 -74,46
+  game --file kw_restock.lua assembling-machine-1 electronic-circuit 24 24,32 -74,46
+)
+on basePress repeat 45s when ghosts assembling-machine-2 >= 1 and have assembling-machine-1 < 6 do (
+  carry assembling-machine-1 4 out @-74,46
+  carry assembling-machine-1 4 out @24,32
+)
+on pressUpgrade repeat 45s when ghosts assembling-machine-2 >= 1 and have assembling-machine-1 >= 2 do game --file kw_restock.lua assembling-machine-2 assembling-machine-1 3 4,2 -70,46
+on drill repeat 75s when ghosts electric-mining-drill >= 1 do (
+  game --file kw_restock.lua electric-mining-drill iron-plate 60 28,32 136,82
+  game --file kw_restock.lua electric-mining-drill iron-gear-wheel 50 28,32 136,82
+  game --file kw_restock.lua electric-mining-drill electronic-circuit 18 136,82
+)
+on boilerFuel repeat 120s when ghosts boiler >= 1 do game --file kw_restock.lua boiler stone-furnace 10 -34,-17
+on steamFeed repeat 60s when ghosts steam-engine >= 1 or ghosts pipe >= 10 do game --file kw_restock.lua pipe iron-plate 70 -34,-23
+# The two explosives plants already have 64 charges between them.
+# Use four basic machines available now. The eastern pair can upgrade later.
+[
+  oldMine0: decon 0,-45,0,-45
+  when built oldMine0
+  mines0: paste kw_patchshop.fkp @0,-45 ghosts strict
+  when built mines0 and research land-mine
+  recipe @0,-45 assembling-machine-1 land-mine
+  carry steel-plate 8 in @0,-45
+]
+[
+  oldMine1: decon 0,-39,0,-39
+  when built oldMine1
+  mines1: paste kw_patchshop.fkp @0,-39 ghosts strict
+  when built mines1 and research land-mine
+  recipe @0,-39 assembling-machine-1 land-mine
+  carry steel-plate 8 in @0,-39
+]
+[
+  oldMine2: decon 8,-45,8,-45
+  when built oldMine2
+  mines2: paste kw_patchshop.fkp @8,-45 ghosts strict
+  when built mines2 and research land-mine
+  recipe @8,-45 assembling-machine-1 land-mine
+  carry steel-plate 8 in @8,-45
+]
+[
+  oldMine3: decon 8,-39,8,-39
+  when built oldMine3
+  mines3: paste kw_patchshop.fkp @8,-39 ghosts strict
+  when built mines3 and research land-mine
+  recipe @8,-39 assembling-machine-1 land-mine
+  carry steel-plate 8 in @8,-39
+]
+# The grenade and wall inputs already hold the last 44 packs' ingredients.
+[
+  carry iron-plate 96 in @35,16
+  carry steel-plate 14 in @39,16
+  carry copper-plate 30 in @39,16
+  at +90s
+  game --file kw_restock.lua firearm-magazine iron-plate 96 35,16
+]
+on magazines repeat 90s when made military-science-pack < 108 do game --file kw_restock.lua firearm-magazine iron-plate 70 35,16
+[
+  when research land-mine
+  research processing-unit railway
+  request @4,-42 requester-chest coal=64 sulfur=36 steel-plate=48
+]
+[
+  when research processing-unit
+  research modules speed-module productivity-module circuit-network advanced-material-processing-2
+]
+[
+  at 182m
+  read -90,-50,66,75
+  at 186m
+  read -160,-50,170,107
+  at 191m
+  read -90,-50,66,75
+]
+# Keep the western smelters and the quarry on the same side of the line.
+[
+  when research land-mine
+  westShield: paste kw_westshield.fkp @0,0 ghosts
+  at +30s
+  pitGuard: paste kw_pitguard.fkp @0,0 ghosts
+]
+[
+  at 194m55s
+  game --file kw_threat.lua
+  carry uranium-fuel-cell 11 out @15,4 --name spidertron --inventory spider_trunk
+  game --file kw_restock.lua pumpjack iron-gear-wheel 20 31,32
+  game --file kw_restock.lua steam-engine iron-plate 60 -38,-23
+  game --file kw_restock.lua steam-engine iron-gear-wheel 40 -38,-23
+  rigShop: paste kw_rigshop.fkp @0,0 ghosts strict
+  wire @-76,42 small-electric-pole @-79,41 small-electric-pole copper
+]
+on breach repeat 50s when have land-mine >= 50 do game --file kw_contact.lua
+on rigBoards repeat 90s when done rigShop and ghosts electric-mining-drill >= 1 do game --file kw_restock.lua electric-mining-drill electronic-circuit 48 -81,43
+on upgrades repeat 50s when time >= 195m and ghosts assembling-machine-2 >= 1 do carry assembling-machine-2 4 out @-70,46
+on boards repeat 75s when time >= 195m and flow logistic-science-pack < 20/min do game --file kw_restock.lua inserter electronic-circuit 32 -108,22 95,77
+[
+  at 193m
+  game --file kw_threat.lua
+  at 194m
+  game --file kw_threat.lua
+  at 195m30s
+  game --file kw_threat.lua
+  at 196m
+  game --file kw_threat.lua
+  at 197m
+  game --file kw_threat.lua
+  at 198m
+  game --file kw_threat.lua
+  at 199m55s
+  game --file kw_threat.lua
+  read -246,-226,309,245
+  save kilnway_guard200c
+]
+end 200m

@@ -49,14 +49,30 @@ def _lane_edges(design, g, node):
     return out
 
 
-def belt_pairs(design, gs, node) -> dict:
+def _outgrows(a, b, lane_rate) -> bool:
+    """Is one belt too little for the two nets of a lane pair, where a belt each is not (N2, H1)?
+    A pair's belt gives each net one lane from where the two meet, whatever it feeds. Two nets
+    that share several belt ends, and start apart, bring each end a lane's worth when each has
+    its own belt up to there: so where either asks more than a lane carries (``lane_rate``, a
+    group's), they are placed alone."""
+    ends = [{c.edge for c in g.conns if c.role != DRIVER and c.edge is not None
+             and c.lane in ("L", "R")} for g in (a, b)]
+    starts = [{c.edge for c in g.conns if c.role == DRIVER and c.edge is not None}
+              for g in (a, b)]
+    return len(ends[0] & ends[1]) > 1 and not starts[0] & starts[1] \
+        and any((g.total or 0.0) > lane_rate(g) * (1 + 1e-6) for g in (a, b))
+
+
+def belt_pairs(design, gs, node, lane_rate=None) -> dict:
     """{group name: (pair name, its lane, the other group)} for the groups placed as one lane pair
     (F1, H1; pass 37). Two nets whose lane ports stand on one edge, one on each lane, share the
     belt that crosses it: that is where the player put them (G14), not a contract of either.
     They go to the search's pair job, ``A|B`` with A on the left lane, when they are each other's
     only partners on every edge they share, keep their lanes there, and both end at one place, a
     machine port or an edge (both lanes arrive there together, as the pair job places them). Any other nets on shared
-    belts are each placed alone, held to their lane (``pose``)."""
+    belts are each placed alone, held to their lane (``pose``), and so are two whose flow one
+    belt does not carry (``_outgrows``; ``lane_rate``: group -> items/s of one lane of the belt
+    it is placed at)."""
     # TEST: F1 H1 two nets on the two lanes of a cell's belt that both feed its machine, or both
     #       end at its far edge, are placed as one pair job named A|B; a net on a lane that meets
     #       the other at no end is placed alone
@@ -72,6 +88,7 @@ def belt_pairs(design, gs, node) -> dict:
                 if other != name:
                     partners.setdefault(name, set()).add((other, ln, oln))
     unit = {g.name: g.unit for g in gs}
+    by_name = {g.name: g for g in gs}
     # where a group ends: its machine ports and the edges of its ends
     cells = {g.name: {c.port for c in g.conns if c.cells} | {c.edge for c in g.conns
                                                              if c.edge is not None}
@@ -88,6 +105,9 @@ def belt_pairs(design, gs, node) -> dict:
         if len(lanes) != 1 or next(iter(lanes)) not in (("L", "R"), ("R", "L")):
             continue
         if unit.get(name) != unit.get(other) or not (cells[name] & cells[other]):
+            continue
+        if lane_rate is not None and _outgrows(by_name[name], by_name[other], lane_rate):
+            # TEST: N2 H1 tests/test_router_end_lanes.py (one lane order: ore above a lane's rate)
             continue
         ln = next(iter(lanes))[0]
         left, right = (name, other) if ln == "L" else (other, name)
@@ -220,8 +240,33 @@ def connector_stops(design, posed, flat) -> dict:
     return out
 
 
+def end_lanes(posed, flat) -> dict:
+    """{(net, end key): lane}: the lane each consumer end asks, for the nets whose lane ports
+    name different lanes at different belts (F1, G14, H1): an ore net that ends on the left lane
+    of one furnace belt and on the right lane of the next. No one lane is the net's
+    (``group_lane``), so the lane is each end's own: the net's belt carries its items on any lane
+    and each branch puts them on the lane its end names. An end the net names both lanes of
+    asks nothing here."""
+    # TEST: F1 H1 tests/test_router_end_lanes.py (ore and coal across two furnace belts whose
+    #       lanes are mirrored; the ore alone)
+    out = {}
+    for name, _g, ends in posed:
+        fn = flat.nets.get(name)
+        if fn is None or name in flat.lane_of or fn.lane is not None:
+            continue
+        by_key = {}
+        for c, key, _items in ends:
+            if c.role != DRIVER and c.lane in ("L", "R"):
+                by_key.setdefault(key, set()).add(c.lane)
+        if len(set().union(*by_key.values())) < 2:
+            continue
+        out.update({(name, k): next(iter(ls)) for k, ls in by_key.items() if len(ls) == 1})
+    return out
+
+
 def shared_ends(posed, flat) -> set:
-    """{(net, end key)}: the consumer ends of nets held to one lane (``NetSpec.lane``) where
+    """{(net, end key)}: the consumer ends of nets held to one lane (``NetSpec.lane``, or the
+    end's own lane, ``end_lanes``) where
     another net ends too (F1, H1; pass 38): the belt end both meet, each on its own lane. Each is
     placed alone (it shares belts with more than one net, so it is no pair job, ``belt_pairs``),
     and its end there asks its own lane and leaves the other to the other net: empty or that
@@ -239,9 +284,11 @@ def shared_ends(posed, flat) -> set:
     out = set()
     for name, _g, ends in posed:
         fn = flat.nets.get(name)
-        if fn is None or fn.lane not in ("L", "R") or name in flat.lane_of:
+        if fn is None or name in flat.lane_of:
             continue
         for c, key, _items in ends:
+            if fn.lane not in ("L", "R") and (name, key) not in flat.end_lane:
+                continue
             if c.role != DRIVER and by_key.get(key, set()) - {name}:
                 out.add((name, key))
     return out
@@ -436,6 +483,11 @@ def pose(design, layout, cat, flat, out, options, g0, base, g, ends, belt_ends, 
             # lanes arrive at it together
             two = pair or (f"{names['L']}|{names['R']}" if split else None)
             held = two if two is not None and role != "driver" else fn.name
+            if held == two and two is not None:
+                # which of the two ends there: a belt end of one of them alone takes its items
+                # only (``search.pairs._alone_ends``)
+                flat.pair_ends.setdefault(two, {}).setdefault(key, {}).setdefault(
+                    fn.name, set()).add(c.lane)
             hold = (flat._out_hold if role == "driver" else flat._in_hold).setdefault(
                 (key, item), [])
             if held not in hold:

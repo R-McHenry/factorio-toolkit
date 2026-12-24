@@ -598,26 +598,20 @@ class _Elab:
                 edge = node.edge(cx, cy, at.side)               # G13
             port = M.Port(pp, M.EDGE, edge=edge, side=at.side, lane=at.lane, **kw)
         else:
+            # M17: any one or more cells, written as cells and boxes of cells
             cells = []
-            for ex, ey in (at.cells or at.box or ()):
-                cx = self.whole(ex, env, "port cell", where, st.line, file)
-                cy = self.whole(ey, env, "port cell", where, st.line, file)
-                if cx is None or cy is None:
-                    return
-                cells.append((cx, cy))
-            if at.box is not None and len(cells) == 2:
-                (ax, ay), (bx, by) = cells
-                cells = [(x, y) for y in range(min(ay, by), max(ay, by) + 1)
-                         for x in range(min(ax, bx), max(ax, bx) + 1)]
-            elif cells and not _filled(cells):
-                # M17: a cells port is the filled rectangle of the module's cells
-                xs, ys = [c[0] for c in cells], [c[1] for c in cells]
-                self.find("cells-port", where, "a cells port is a filled rectangle of the "
-                          "module's cells (M17): these cells are not one", st.line, file,
-                          advice=f"port {st.name}: {st.way} @cells box ({min(xs)}, {min(ys)}) "
-                          f"({max(xs)}, {max(ys)})")
-                return
-            port = M.Port(pp, M.CELL, cells=node.cells(cells), **kw)
+            for part in at.cells or ():
+                got = []
+                for ex, ey in (part if S.is_box(part) else (part,)):
+                    cx = self.whole(ex, env, "port cell", where, st.line, file)
+                    cy = self.whole(ey, env, "port cell", where, st.line, file)
+                    if cx is None or cy is None:
+                        return
+                    got.append((cx, cy))
+                (ax, ay), (bx, by) = got[0], got[-1]
+                cells += [(x, y) for y in range(min(ay, by), max(ay, by) + 1)
+                          for x in range(min(ax, bx), max(ax, bx) + 1)]
+            port = M.Port(pp, M.CELL, cells=node.cells(dict.fromkeys(cells)), **kw)
         at = self.__dict__.setdefault("_port_at", {})     # {port path: (file, line) written}
         first = at.setdefault(pp, (str(file), st.line))
         if first != (str(file), st.line):
@@ -1110,13 +1104,6 @@ class _Elab:
                       "cannot be reached from outside the module (M14, M16)", port.line,
                       warning=pp not in self.face_ports,        # M46: then it is no such face
                       advice="put the port on the edge of the module's box")
-
-
-def _filled(cells) -> bool:
-    """Do ``cells`` fill the rectangle that bounds them (M17)? One cell does."""
-    got = set(cells)
-    xs, ys = [c[0] for c in got], [c[1] for c in got]
-    return len(got) == (max(xs) - min(xs) + 1) * (max(ys) - min(ys) + 1)
 
 
 def join_nets(nets, ports, instances) -> dict:

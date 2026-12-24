@@ -1,0 +1,8 @@
+import Assembler from "machines.fk"
+
+# The existing buried-pipe press is the sink. Only the route is issued.
+module PipeIron box (0,0) (12,16) {
+  port spare: in iron-plate @(0,0,n) rate=0.6/s
+  buried = Assembler<entity=assembling-machine-2,recipe=pipe-to-ground> @(10,11,rot 2)
+  net plates: spare -> buried.feed duty=0.08
+}

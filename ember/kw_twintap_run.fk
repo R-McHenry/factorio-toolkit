@@ -1,0 +1,17 @@
+module ArmBoards box (-5,-2) (4,3) {
+  shop = Literal<file="kw_twintap_run.ent"> @(0,0)
+  port copper: in copper-plate @(-4,-2,n)
+  port plate: in copper-plate @cells (-4,0)
+  port cable: out copper-cable @cells (-4,0)
+  port wireIn: in copper-cable @cells (0,0)
+  port iron: in iron-plate @cells (3,0)
+  port reserve: in iron-plate @(4,1,e)
+  port metal: in iron-plate @cells (0,0)
+  port circuits: out electronic-circuit @cells (0,0)
+  port overflow: out electronic-circuit @cells (0,2)
+  net copperLine: copper rate=0.8/s -> plate rate=0.8/s
+  net windings: cable rate=1.6/s -> wireIn rate=1.6/s
+  net ironLine: iron, reserve -> metal rate=0.53/s
+  net stock: circuits rate=0.53/s -> overflow rate=0.53/s
+}
+west = ArmBoards @(-8,40)

@@ -1,0 +1,65 @@
+# Plastic out of coal, for the wells sink to a fifth of what they gave: by the hundred and twentieth hour there was gas for a hundred plastic a minute, and the structures, the circuits
+# and with them the rockets stood on that. Four refineries on liquefaction, two and a half hundred plastic a minute more. It hangs at the end of the steelworks' coal line and
+# lives on what the furnaces leave; its heavy and light oil are one with the oil rib's, whose heavy oil starts it, and whose light oil goes to the rockets.
+import ChemPlant from "machines.fk"
+import Tank, Boiler from "power.fk"
+import Spill from "oil.fk"
+import Join from "joins.fk"
+
+# The library's refinery with a side for coal.
+module Liquefier box (-2, -2) (2, 2) {
+  m = Literal<file="ents/crafter.ent", entity=oil-refinery, recipe=coal-liquefaction> @(0, 0)
+  port feed: in coal @cells box (-2, -2) (2, 2)
+  port heavy: in @m.fluid1
+  port steam: in @m.fluid2
+  port out1: out @m.fluid3
+  port out2: out @m.fluid4
+  port out3: out @m.fluid5
+}
+# A tank with a way in and a way out: four refineries that each make and take heavy oil are one net only in the player's head, the router ties each to itself.
+module Through<fluid> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/single.ent", entity=storage-tank> @(0, 0)
+  port fill: in $fluid @cells box (-1, -1) (1, 1)
+  port draw: out $fluid @cells box (-1, -1) (1, 1)
+  port read: wire m.circuit
+}
+r1 = Liquefier @(235, 95, rot 2)
+r2 = Liquefier @(245, 95, rot 2)
+r3 = Liquefier @(255, 95, rot 2)
+r4 = Liquefier @(265, 95, rot 2)
+b = Boiler<fuel=coal> @(231, 88)
+
+heavy = Through<fluid=heavy-oil> @(254, 109)
+light = Tank<fluid=light-oil> @(240, 109)
+hs = Spill<fluid=heavy-oil, level=5000> @(254, 114, rot 2)
+ls = Spill<fluid=light-oil, level=5000> @(240, 114, rot 2)
+wire hw red: heavy.read -> hs.gate
+wire lw red: light.read -> ls.gate
+hc1 = ChemPlant<recipe=heavy-oil-cracking> @(262, 121)
+hc2 = ChemPlant<recipe=heavy-oil-cracking> @(257, 121)
+hc3 = ChemPlant<recipe=heavy-oil-cracking> @(252, 121)
+lc1 = ChemPlant<recipe=light-oil-cracking> @(246, 121)
+lc2 = ChemPlant<recipe=light-oil-cracking> @(241, 121)
+lc3 = ChemPlant<recipe=light-oil-cracking> @(236, 121)
+lc4 = ChemPlant<recipe=light-oil-cracking> @(231, 121)
+pl1 = ChemPlant<recipe=plastic-bar> @(236, 133)
+pl2 = ChemPlant<recipe=plastic-bar> @(241, 133)
+pl3 = ChemPlant<recipe=plastic-bar> @(246, 133)
+
+port coal: in coal @(223, 41, w) rate=11/s
+port water: in water @(192, 120, w)
+port kin: in heavy-oil @(194, 135, w)        # the oil rib's, by its lubricant plant
+port rockets: out light-oil @(203, 127, n)   # the light main's first pipe
+port on: out plastic-bar @(154, 152, s) rate=5/s
+j = Join @(154, 153)
+
+net coal: coal -> r1.feed, r2.feed, r3.feed, r4.feed, b.fuel, pl1.feed, pl2.feed, pl3.feed
+net steam: b.steam -> r1.steam, r2.steam, r3.steam, r4.steam
+net water: water -> b.water, hc1.in1, hc2.in1, hc3.in1, lc1.in1, lc2.in1, lc3.in1, lc4.in1
+net heavy: kin, r1.out1, r2.out1, r3.out1, r4.out1 -> heavy.fill, hs.back rate=20/s
+net starts: heavy.draw -> r1.heavy, r2.heavy, r3.heavy, r4.heavy
+net heavy2: hs.front -> hc1.in2, hc2.in2, hc3.in2
+net light: r1.out2, r2.out2, r3.out2, r4.out2, hc1.out1, hc2.out1, hc3.out1 -> light.fill, ls.back, rockets rate=20/s
+net light2: ls.front -> lc1.in2, lc2.in2, lc3.in2, lc4.in2
+net gas: r1.out3, r2.out3, r3.out3, r4.out3, lc1.out1, lc2.out1, lc3.out1, lc4.out1 -> pl1.in1, pl2.in1, pl3.in1
+net plastic: pl1.take, pl2.take, pl3.take -> on

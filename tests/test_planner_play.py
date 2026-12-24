@@ -17,7 +17,7 @@ from fk.geom import Node
 from fk.layout import InstRec, Layout, save as save_layout
 from fk.planner import checkpoints as CP, conditions as C, record as R
 from fk.planner.plan import Action, parse
-from fk.planner.play import Play, perform, play, undone_lines, LOOK_TICKS
+from fk.planner.play import Play, perform, play, unbuilt, undone_lines, LOOK_TICKS
 from fk.report import Misuse
 from tests import _fake_link as F
 from tests._fake_planner import FakePlanner, rising
@@ -577,6 +577,34 @@ class PlayRecordTest(PlayCase):
         self.assertEqual(p.done, 0)
         self.assertEqual(p.built, 2 * M)
         self.assertEqual([r.done for r in rec.actions if r.words == "warn built"], [2 * M])
+
+    def test_K16_what_stands_is_read_again_only_after_an_action_that_can_change_it(self):
+        g = self.game()
+        self.layout_file(g)
+        ticks = []
+
+        def dump(t):
+            ticks.append(t)
+            return F.dump(at("wooden-chest", (0, 0), g=t < 2 * M),
+                          at("transport-belt", (1, 0), 4, g=t < 2 * M))
+        g.dump = dump
+        rec = play("p: paste base.fkp @0,0 ghosts\n[when built p, warn built]\n"
+                   "[at 1m, warn a, warn b, warn c]\n[at 1m10s, game x=1, game x=2, warn d]", g,
+                   base_dir=g.folder)
+        self.assertEqual([r.done for r in rec.actions if r.words == "warn built"], [2 * M])
+        self.assertEqual(ticks.count(M), 1)             # a warning moves nothing
+        self.assertEqual(ticks.count(M + 600), 2)       # a call may
+        self.assertEqual(ticks.count(2 * M), 1)
+
+    def test_K16_a_piece_that_faces_the_wrong_way_or_is_missing_is_named(self):
+        s = Play("p: paste a.fkp @0,0 ghosts", 0).root.children[0]
+        s.pasted, s.moved = frozenset(), ()
+        s.intended = (((0, 0), "inserter", 4), ((1, 0), "inserter", 4), ((2, 0), "pipe", -1),
+                      ((3, 0), "inserter", 0))
+        look = C.Look(standing_facing=frozenset({((0, 0), "inserter", 4), ((1, 0), "inserter", 8),
+                                                 ((2, 0), "pipe", 0)}))
+        self.assertEqual(unbuilt(s, look), (("direction", (1, 0), "inserter"),
+                                            ("refused", (3, 0), "inserter")))
 
     def test_K21_a_view_the_plan_asks_for_goes_into_the_record(self):
         g = self.game(dump=F.dump(at("wooden-chest", (1, 1))))

@@ -1,0 +1,9 @@
+# Restore the temporarily lifted section of midmall's G feed.
+module LaunchFeed box (0,0) (0,0) {
+  part = Literal<file="kw_patchbelt.ent"> @(0,0)
+  port chips, motors: in processing-unit | electric-engine-unit @(0,0,e)
+  port moreChips, moreMotors: out processing-unit | electric-engine-unit @(0,0,w)
+  net processors: chips -> moreChips
+  net drives: motors -> moreMotors
+}
+feed = LaunchFeed @(0,0)

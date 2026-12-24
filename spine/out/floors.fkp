@@ -1,0 +1,97 @@
+fkp 3 floors
+inst row module origin 199,273 rot 0 box 0,-6,10,7
+inst row/c1 module origin 204,270 rot 0 box -1,-1,1,1
+inst row/c1/m literal origin 204,270 rot 0
+inst row/c2 module origin 204,277 rot 0 box -1,-1,1,1
+inst row/c2/m literal origin 204,277 rot 0
+inst row/f1 module origin 200,270 rot 0 box -1,-1,1,1
+inst row/f1/m literal origin 200,270 rot 0
+inst row/f2 module origin 208,270 rot 0 box -1,-1,1,1
+inst row/f2/m literal origin 208,270 rot 0
+inst row/f3 module origin 200,277 rot 0 box -1,-1,1,1
+inst row/f3/m literal origin 200,277 rot 0
+inst row/f4 module origin 208,277 rot 0 box -1,-1,1,1
+inst row/f4/m literal origin 208,277 rot 0
+inst row/l literal origin 199,273 rot 0
+net cu
+net row/c1
+net row/c2
+net row/cu
+net row/st
+net st
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p1 +stands/p205_266
+e +power/p0 medium-electric-pole 203,275 power=0
+e +power/p1 medium-electric-pole 205,272 power=0
+e +power/p2 medium-electric-pole 206,276 power=0
+e +power/p3 medium-electric-pole 202,276 power=0
+e +stands/p205_266 medium-electric-pole 205,266
+e row/c1/m/m assembling-machine-2 204,270 recipe=copper-cable
+e row/c2/m/m assembling-machine-2 204,277 recipe=copper-cable
+e row/f1/m/m assembling-machine-2 200,270 recipe=space-platform-foundation
+e row/f2/m/m assembling-machine-2 208,270 recipe=space-platform-foundation
+e row/f3/m/m assembling-machine-2 200,277 recipe=space-platform-foundation
+e row/f4/m/m assembling-machine-2 208,277 recipe=space-platform-foundation
+e row/l/1 transport-belt 199,273 W
+e row/l/2 transport-belt 200,273 W
+e row/l/3 transport-belt 201,273 W
+e row/l/4 transport-belt 202,273 W
+e row/l/5 transport-belt 203,273 W
+e row/l/6 transport-belt 204,273 W
+e row/l/7 transport-belt 205,273 W
+e row/l/8 transport-belt 206,273 W
+e row/l/9 transport-belt 207,273 W
+e row/l/10 transport-belt 208,273 W
+e row/l/11 transport-belt 209,273 W
+e row/l/12 transport-belt 199,274 W
+e row/l/13 transport-belt 200,274 W
+e row/l/14 transport-belt 201,274 W
+e row/l/15 transport-belt 202,274 W
+e row/l/16 transport-belt 203,274 W
+e row/l/17 transport-belt 204,274 W
+e row/l/18 transport-belt 205,274 W
+e row/l/19 transport-belt 206,274 W
+e row/l/20 transport-belt 207,274 W
+e row/l/21 transport-belt 208,274 W
+e row/l/22 transport-belt 209,274 W
+e row/l/23 long-handed-inserter 200,272 S
+e row/l/24 fast-inserter 204,272 S
+e row/l/25 long-handed-inserter 208,272 S
+e row/l/26 fast-inserter 200,275
+e row/l/27 long-handed-inserter 204,275
+e row/l/28 fast-inserter 208,275
+e row/l/29 fast-inserter 202,270 E
+e row/l/30 fast-inserter 206,270 W
+e row/l/31 fast-inserter 202,277 E
+e row/l/32 fast-inserter 206,277 W
+e row/l/34 passive-provider-chest 200,267
+e row/l/36 passive-provider-chest 208,267
+e row/l/38 passive-provider-chest 200,280
+e row/l/40 passive-provider-chest 208,280
+e row/l/o1 inserter 200,268 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e row/l/o2 inserter 208,268 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e row/l/o3 inserter 200,279 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e row/l/o4 inserter 208,279 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e ~cu/b0 transport-belt 210,266 S net=cu
+e ~cu/b1 transport-belt 210,267 S net=cu
+e ~cu/b2 transport-belt 210,268 S net=cu
+e ~cu/b3 transport-belt 210,269 S net=cu
+e ~cu/b4 transport-belt 210,270 S net=cu
+e ~cu/b5 transport-belt 210,271 S net=cu
+e ~cu/b6 transport-belt 210,272 S net=cu
+e ~cu/b7 transport-belt 210,273 W net=cu
+e ~st/b0 transport-belt 212,266 S net=st
+e ~st/b1 transport-belt 212,267 S net=st
+e ~st/b2 transport-belt 212,268 S net=st
+e ~st/b3 transport-belt 212,269 S net=st
+e ~st/b4 transport-belt 212,270 S net=st
+e ~st/b5 transport-belt 212,271 S net=st
+e ~st/b6 transport-belt 212,272 S net=st
+e ~st/b7 transport-belt 212,273 S net=st
+e ~st/b8 transport-belt 212,274 W net=st
+e ~st/b9 transport-belt 211,274 W net=st
+e ~st/b10 transport-belt 210,274 W net=st

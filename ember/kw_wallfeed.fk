@@ -1,7 +1,9 @@
 module WallFeed box (0,0) (22,3) {
   parts = Literal<file="kw_wallfeed.ent"> @(0,0)
+  lift = Literal<file="kw_wallfeed_lift.ent"> @(0,0)
   port quarryWest: in stone-brick @(20,0,n)
   port quarryEast: in stone-brick @(21,0,n)
   port wall: out stone-brick @(0,3,w)
+  net bricks: quarryWest rate=0.35/s, quarryEast rate=0.35/s -> wall rate=0.7/s
 }
 tap = WallFeed @(45,9)

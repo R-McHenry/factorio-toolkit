@@ -1,0 +1,6 @@
+assembling-machine-2 0,3 recipe=uranium-fuel-cell
+inserter 0,5 S
+inserter 0,1 S
+storage-chest 0,0
+small-electric-pole 2,5
+small-electric-pole 2,1

@@ -66,7 +66,7 @@ def run():
         p.put('inserter',x,60,'S')
         for y in (60,64):p.pole(x+1,y)
     p.row(421,444,59)
-    p.save('kw_isotopes')
+    p.save('kw_isotopes',Path('kw_isotopes.fk').read_text(encoding='utf8'))
     p=Parts()
     p.put('assembling-machine-2',443,56,'recipe=uranium-fuel-cell')
     p.put('inserter',443,58,'S')

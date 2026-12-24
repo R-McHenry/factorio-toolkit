@@ -1,0 +1,2 @@
+# Extend the southwest relay toward the last nest and worm.
+west = Literal<file="kw_westpost.ent"> @(0,0)

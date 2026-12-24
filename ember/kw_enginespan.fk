@@ -1,0 +1,11 @@
+# The return inserter draws from the engine factory's own chest. After
+# the last underground pair the bus continues east to the frame line.
+module EngineSpan box (0,0) (56,14) {
+  lead = Literal<file="sb_motor_return.ent"> @(-173,-57)
+  fork = Literal<file="kw_enginefork.ent"> @(34,0)
+  port engines: in engine-unit @(0,14,w)
+  port blue: out engine-unit @cells (55,10)
+  port onward: out engine-unit @(56,0,e)
+  net engines: engines -> blue, onward
+}
+supply = EngineSpan @(173,57)

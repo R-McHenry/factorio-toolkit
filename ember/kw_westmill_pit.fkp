@@ -1,6 +1,8 @@
 fkp 3 kw_westmill_pit
 inst site module origin 0,0 rot 0 box -160,58,-117,88
 inst site/rows literal origin 0,0 rot 0
+net site/northOre
+net site/southOre
 w 0 copper site/rows/144 site/rows/145
 w 0 copper site/rows/145 site/rows/146
 w 0 copper site/rows/146 site/rows/155

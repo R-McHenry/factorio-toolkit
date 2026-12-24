@@ -1,1 +1,7 @@
-parts = Literal<file="kw_crate_bin.ent"> @(0,0)
+module BoardOutlet box (22,58) (24,59) {
+  line = Literal<file="kw_crate_bin.ent"> @(0,0)
+  port surplus: in electronic-circuit @(24,58,e)
+  port chest: out electronic-circuit @(22,59,w)
+  net boards: surplus -> chest
+}
+tap = BoardOutlet @(0,0)

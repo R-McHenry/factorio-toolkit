@@ -1,0 +1,175 @@
+fkp 3 wells
+inst over stack origin 224,107 rot 2
+inst over/0 module origin 224,107 rot 2 box 0,0,10,0
+inst over/0/p literal origin 224,107 rot 2
+inst over/1 module origin 213,107 rot 2 box 0,0,10,0
+inst over/1/p literal origin 213,107 rot 2
+inst over/2 module origin 202,107 rot 2 box 0,0,10,0
+inst over/2/p literal origin 202,107 rot 2
+inst port_ module origin 208,129 rot 0 box -2,-2,1,1
+inst port_/p literal origin 208,129 rot 0
+inst up stack origin 225,236 rot 3
+inst up/0 module origin 225,236 rot 3 box 0,0,10,0
+inst up/0/p literal origin 225,236 rot 3
+inst up/1 module origin 225,225 rot 3 box 0,0,10,0
+inst up/1/p literal origin 225,225 rot 3
+inst up/2 module origin 225,214 rot 3 box 0,0,10,0
+inst up/2/p literal origin 225,214 rot 3
+inst up/3 module origin 225,203 rot 3 box 0,0,10,0
+inst up/3/p literal origin 225,203 rot 3
+inst up/4 module origin 225,192 rot 3 box 0,0,10,0
+inst up/4/p literal origin 225,192 rot 3
+inst up/5 module origin 225,181 rot 3 box 0,0,10,0
+inst up/5/p literal origin 225,181 rot 3
+inst up/6 module origin 225,170 rot 3 box 0,0,10,0
+inst up/6/p literal origin 225,170 rot 3
+inst up/7 module origin 225,159 rot 3 box 0,0,10,0
+inst up/7/p literal origin 225,159 rot 3
+inst up/8 module origin 225,148 rot 3 box 0,0,10,0
+inst up/8/p literal origin 225,148 rot 3
+inst up/9 module origin 225,137 rot 3 box 0,0,10,0
+inst up/9/p literal origin 225,137 rot 3
+inst up/10 module origin 225,126 rot 3 box 0,0,10,0
+inst up/10/p literal origin 225,126 rot 3
+inst w1 module origin 168,239 rot 1 box -1,-1,1,1
+inst w1/m literal origin 168,239 rot 1
+inst w2 module origin 173,244 rot 1 box -1,-1,1,1
+inst w2/m literal origin 173,244 rot 1
+inst w3 module origin 176,236 rot 2 box -1,-1,1,1
+inst w3/m literal origin 176,236 rot 2
+inst w4 module origin 176,241 rot 3 box -1,-1,1,1
+inst w4/m literal origin 176,241 rot 3
+inst w5 module origin 186,240 rot 1 box -1,-1,1,1
+inst w5/m literal origin 186,240 rot 1
+inst w6 module origin 192,238 rot 1 box -1,-1,1,1
+inst w6/m literal origin 192,238 rot 1
+net ca
+net cb
+net cc
+net over/0/a
+net over/1/a
+net over/2/a
+net over/mate0.0
+net over/mate0.1
+net up/0/a
+net up/1/a
+net up/2/a
+net up/3/a
+net up/4/a
+net up/5/a
+net up/6/a
+net up/7/a
+net up/8/a
+net up/9/a
+net up/10/a
+net up/mate0.0
+net up/mate0.1
+net up/mate0.2
+net up/mate0.3
+net up/mate0.4
+net up/mate0.5
+net up/mate0.6
+net up/mate0.7
+net up/mate0.8
+net up/mate0.9
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p178_231
+w 0 copper +power/p1 +power/p2
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p3 +stands/p191_140
+w 0 copper +power/p4 +stands/p168_205
+w 0 copper +power/p4 +stands/p168_217
+w 0 copper +stands/p160_218 +stands/p168_217
+w 0 copper +stands/p168_217 +stands/p173_215
+w 0 copper +stands/p173_231 +stands/p178_231
+e +power/p0 medium-electric-pole 180,232 power=0
+e +power/p1 medium-electric-pole 208,133 power=0
+e +power/p2 medium-electric-pole 204,141 power=0
+e +power/p3 medium-electric-pole 197,136 power=0
+e +power/p4 medium-electric-pole 166,212 power=0
+e +stands/p160_218 medium-electric-pole 160,218
+e +stands/p168_205 small-electric-pole 168,205
+e +stands/p168_217 medium-electric-pole 168,217
+e +stands/p173_215 medium-electric-pole 173,215
+e +stands/p173_231 medium-electric-pole 173,231
+e +stands/p178_231 medium-electric-pole 178,231
+e +stands/p191_140 small-electric-pole 191,140
+e over/0/p/a pipe-to-ground 224,107 E
+e over/0/p/b pipe-to-ground 214,107 W
+e over/1/p/a pipe-to-ground 213,107 E
+e over/1/p/b pipe-to-ground 203,107 W
+e over/2/p/a pipe-to-ground 202,107 E
+e over/2/p/b pipe-to-ground 192,107 W
+e port_/p/m roboport 208,129
+e up/0/p/a pipe-to-ground 225,236 S
+e up/0/p/b pipe-to-ground 225,226
+e up/1/p/a pipe-to-ground 225,225 S
+e up/1/p/b pipe-to-ground 225,215
+e up/2/p/a pipe-to-ground 225,214 S
+e up/2/p/b pipe-to-ground 225,204
+e up/3/p/a pipe-to-ground 225,203 S
+e up/3/p/b pipe-to-ground 225,193
+e up/4/p/a pipe-to-ground 225,192 S
+e up/4/p/b pipe-to-ground 225,182
+e up/5/p/a pipe-to-ground 225,181 S
+e up/5/p/b pipe-to-ground 225,171
+e up/6/p/a pipe-to-ground 225,170 S
+e up/6/p/b pipe-to-ground 225,160
+e up/7/p/a pipe-to-ground 225,159 S
+e up/7/p/b pipe-to-ground 225,149
+e up/8/p/a pipe-to-ground 225,148 S
+e up/8/p/b pipe-to-ground 225,138
+e up/9/p/a pipe-to-ground 225,137 S
+e up/9/p/b pipe-to-ground 225,127
+e up/10/p/a pipe-to-ground 225,126 S
+e up/10/p/b pipe-to-ground 225,116
+e w1/m/m pumpjack 168,239 E
+e w2/m/m pumpjack 173,244 E
+e w3/m/m pumpjack 176,236 S
+e w4/m/m pumpjack 176,241 W
+e w5/m/m pumpjack 186,240 E
+e w6/m/m pumpjack 192,238 E
+e ~ca/g0 pipe-to-ground 174,246 S net=ca
+e ~ca/g1 pipe-to-ground 174,241 net=ca
+e ~ca/g2 pipe-to-ground 188,239 E net=ca
+e ~ca/g3 pipe-to-ground 184,239 W net=ca
+e ~ca/g4 pipe-to-ground 183,239 E net=ca
+e ~ca/g5 pipe-to-ground 176,239 W net=ca
+e ~ca/g6 pipe-to-ground 224,238 E net=ca
+e ~ca/g7 pipe-to-ground 214,238 W net=ca
+e ~ca/g8 pipe-to-ground 213,238 E net=ca
+e ~ca/g9 pipe-to-ground 203,238 W net=ca
+e ~ca/g10 pipe-to-ground 200,238 E net=ca
+e ~ca/g11 pipe-to-ground 190,238 W net=ca
+e ~ca/p0 pipe 174,240 E net=ca
+e ~ca/p1 pipe 173,240 E net=ca
+e ~ca/p1.g0 pipe-to-ground 225,108 net=ca
+e ~ca/p1.g1 pipe-to-ground 225,114 S net=ca
+e ~ca/p1.p0 pipe 225,107 E net=ca
+e ~ca/p1.p1 pipe 225,115 E net=ca
+e ~ca/p2 pipe 172,240 E net=ca
+e ~ca/p3 pipe 171,240 E net=ca
+e ~ca/p4 pipe 170,240 E net=ca
+e ~ca/p5 pipe 175,238 E net=ca
+e ~ca/p6 pipe 175,239 E net=ca
+e ~ca/p7 pipe 174,239 E net=ca
+e ~ca/p8 pipe 175,245 E net=ca
+e ~ca/p9 pipe 175,246 E net=ca
+e ~ca/p10 pipe 175,247 E net=ca
+e ~ca/p11 pipe 174,247 E net=ca
+e ~ca/p12 pipe 188,241 E net=ca
+e ~ca/p13 pipe 189,241 E net=ca
+e ~ca/p14 pipe 189,240 E net=ca
+e ~ca/p15 pipe 189,239 E net=ca
+e ~ca/p16 pipe 194,239 E net=ca
+e ~ca/p17 pipe 194,240 E net=ca
+e ~ca/p18 pipe 193,240 E net=ca
+e ~ca/p19 pipe 192,240 E net=ca
+e ~ca/p20 pipe 191,240 E net=ca
+e ~ca/p21 pipe 190,240 E net=ca
+e ~ca/p22 pipe 225,237 E net=ca
+e ~ca/p23 pipe 225,238 E net=ca
+e ~ca/p24 pipe 202,238 E net=ca
+e ~ca/p25 pipe 201,238 E net=ca
+e ~ca/p26 pipe 189,238 E net=ca

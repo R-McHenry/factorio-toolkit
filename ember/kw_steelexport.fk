@@ -1,5 +1,7 @@
 module Export box (0,0) (1,0) {
   tap = Literal<file="kw_steelexport.ent"> @(0,0)
   port inlet: in steel-plate @(0,0,w)
+  port reserve: out steel-plate @cells (1,0)
+  net stock: inlet -> reserve
 }
 overflow = Export @(-50,63)

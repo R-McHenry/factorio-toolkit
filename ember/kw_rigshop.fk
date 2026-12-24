@@ -1,0 +1,23 @@
+import Assembler from "machines.fk"
+
+# Standing plate return runs north beside the drill and turns east under spares.
+# One green circuit delivery of 48 covers 16 drills.
+module RigShop box (-3,-7) (8,5) {
+  motor = Assembler<entity=assembling-machine-1,recipe=iron-gear-wheel> @(0,0)
+  drill = Assembler<entity=assembling-machine-1,recipe=electric-mining-drill> @(0,4)
+  spares = Assembler<entity=assembling-machine-1,recipe=iron-gear-wheel> @(6,-4)
+  pickups = Literal<file="kw_rigshop.ent"> @(0,0)
+  port backing: in iron-plate @cells (2,4)
+  port iron: in iron-plate @cells box (2,-1) (2,1)
+  port excess: in iron-plate @cells box (6,-2) (7,-2)
+  port boards: in electronic-circuit @cells (0,4)
+  port machines: out electric-mining-drill @cells (-3,4)
+  port wheels: out iron-gear-wheel @cells (6,-7)
+  net gears: motor.take duty=0.25 -> drill.feed duty=0.2
+  net plate: iron rate=0.5/s -> motor.feed duty=0.25
+  net casing: backing rate=0.5/s -> drill.feed duty=0.2
+  net rigs: drill.take duty=0.2 -> machines rate=0.05/s
+  net surplus: excess rate=1/s -> spares.feed duty=0.5
+  net export: spares.take duty=0.5 -> wheels rate=0.5/s
+}
+shop = RigShop @(-81,39)

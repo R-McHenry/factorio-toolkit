@@ -129,6 +129,15 @@ def check():
             poles[starter.xy(e)] = 2 if e.name == POLE else 3
     plan = Path('kilnway.plan').read_text()
     for stem,x,y,suffix in re.findall(r'paste (\w+)\.fkp @(-?\d+),(-?\d+)([^\n]*)',plan):
+        if stem=='kw_hotline':
+            # Check the starter feed here. Every later tunnel endpoint
+            # has its own deconstruction order before the replacement.
+            from kw_hotline import orders as lift_orders,LIFTS,span
+            assert lift_orders() in plan and (x,y)==('0','0')
+            upgrades=read_layout(stem+'.fkp')
+            ends={p for q in LIFTS for p in span(*q)[::4]}
+            assert {upgrades.xy(e) for e in upgrades.entities.values()}==ends
+            continue
         if 'on platform-' in suffix or stem in (FEED,PRESS,SHOP,'kw_generation_pipe',
                                                'kw_crate_steam','kw_generation_shop'):
             continue

@@ -1,0 +1,10 @@
+fkp 3 kw_bight
+inst site literal origin 0,0 rot 0
+w 0 copper site/1 site/2
+w 0 copper site/2 site/3
+w 0 copper site/3 site/4
+e site/1 small-electric-pole 275,218
+e site/2 small-electric-pole 281,218
+e site/3 small-electric-pole 287,218
+e site/4 small-electric-pole 293,218
+e site/5 roboport 296,218

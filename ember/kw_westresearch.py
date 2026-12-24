@@ -82,6 +82,18 @@ def check(module,cat):
     print('Both plans checked, including all input tiles, power and science requests.',counts,recipes)
 
 
+def breaks():
+    from kw_nets_test import compiled, interrupt
+    from kw_firstshift import signatures
+    d,t,l=compiled('westresearch')
+    assert len(d.nets)==14
+    assert signatures(l)==signatures(read_layout(NAME+'.fkp'))
+    # Single cuts on ore, cable, board, gear, inserter and both science lines.
+    local=[(-5,31),(6,2),(10,3),(14,3),(12,5),(27,4),(17,13)]
+    interrupt(d,t,l,[(x-120,y+19) for x,y in local])
+    print(len(l.entities),'sites, 14 nets, seven cuts detected')
+
+
 def trial(module):
     # Match the plan's input tiles. The extra arms, poles and chests replace
     # the upstream pits and power network. No injection inside the workshop.
@@ -156,4 +168,5 @@ if __name__=='__main__':
     cat=Catalog.load()
     site=compile_site(cat,'--build' in sys.argv,NAME)
     check(site,cat)
+    if '--cuts' in sys.argv:breaks()
     if '--lab' in sys.argv:lab(site)

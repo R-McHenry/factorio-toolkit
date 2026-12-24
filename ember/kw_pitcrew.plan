@@ -6,4 +6,4 @@
 ]
 # Top up the drill press from spare stock while ore fields still have orders.
 on pitBoards repeat 75s when time >= 96m and ghosts electric-mining-drill >= 8 and have electric-mining-drill < 6 and have electronic-circuit >= 48 do carry electronic-circuit 24 in @28,32
-on pitIron repeat 90s when time >= 96m and ghosts electric-mining-drill >= 8 and have electric-mining-drill < 6 and have iron-plate >= 180 do carry iron-plate 60 in @28,32
+on pitIron repeat 90s when time >= 96m and (time < 118m or free iron-plate >= 80) and ghosts electric-mining-drill >= 8 and have electric-mining-drill < 6 and have iron-plate >= 180 do carry iron-plate 60 in @28,32

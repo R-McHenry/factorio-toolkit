@@ -91,6 +91,8 @@ class Problem:
         self.buffers, self.literal_names, self.asserts = {}, {}, []
         self.start_lane = {}            # {(net, belt end key): lane}: a lane stop at its start (F1)
         self.shared_ends = set()        # {(net, end key)}: a held net's end another net shares (F1)
+        self.end_lane = {}              # {(net, end key): lane}: a net's ends on different lanes (F1)
+        self.pair_ends = {}             # {lane pair: {end key: {net: {its lanes there}}}} (F1, H1)
         self.circuit, self.ladders, self.net_ladders = None, {}, {}
         self.connectors = {}            # {end key: Connector}: the edge ports ended at (M16)
 
@@ -326,9 +328,10 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     from .ends import _cut_modules, _own_seed, _split
     from .ends import pose as _pose_ends
     from .ground import pose as _pose_ground
-    from .lanes import belt_pairs, connector_stops, lane_stops, shared_ends
+    from .lanes import belt_pairs, connector_stops, end_lanes, lane_stops, shared_ends
     from .lanes import pose as _pose_lanes
     from .settings import pose as _pose_settings
+    from .tiers import named_rate
     from .ends import _ask_table
     node = layout.node
     cat = catalog
@@ -341,7 +344,9 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     # the standing pieces of nets that are searched again leave the layout and go as patch/seeds
     patch, seeds, originals, out_stale, kept = {}, {}, {}, {}, {}
     # two nets on the two lanes of one belt, placed by the search's pair job ``A|B`` (F1, H1)
-    pairs = belt_pairs(design, gs, node)
+    def lane_rate(g):
+        return named_rate(cat, options.effort.of(g.name, g.scope)) / 2.0
+    pairs = belt_pairs(design, gs, node, lane_rate)
     for g in gs:
         word = plan.word(g.name) if plan is not None else st.FRESH
         route = layout.route_of(g.name)
@@ -445,7 +450,7 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     for g0 in sorted(gs, key=lambda g: g.name):
         # a group the player's own belts carry through (a module's hand-placed belts) is routed
         # as its parts outside them, each to the player's belt at the port (N1, S3)
-        parts = _split(design, table, layout, g0, base_graph, cellsets,
+        parts = _split(design, table, layout, cat, g0, base_graph, cellsets,
                        handed=flat.__dict__.setdefault("_handed", {}))
         word0 = plan.word(g0.name) if plan is not None else st.FRESH
         own = frozenset(e.key for e in layout.route_of(g0.name) if e.owned_by != "player") \
@@ -545,7 +550,8 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     # pairs are read on the parts: two parts on the two lanes of one connector, on one side of
     # it, are one belt there (``lanes.belt_pairs``)
     import dataclasses as _dc
-    part_pairs = belt_pairs(design, [_dc.replace(g, name=base) for base, _g0, g in work], node)
+    part_pairs = belt_pairs(design, [_dc.replace(g, name=base) for base, _g0, g in work], node,
+                            lane_rate)
     # S4 M14 (pass 57): a seeded group is cut and shut as any other; each seed of the player's
     # goes to the search with the part whose box it stands in (the innermost part's whose
     # module's area holds it; the outermost part's otherwise), named by that part, so a part never
@@ -595,6 +601,8 @@ def pose(design, layout, table, options, catalog, gs, plan, boost=None, shared=(
     stops.update(connector_stops(design, posed, flat))
     flat.start_lane = {nk: ln for nk, ln in stops.items()
                        if nk[0] in flat.nets and nk[0] not in flat.lane_of}
+    # F1, H1: a net whose belt ends name different lanes asks each end's own lane there
+    flat.end_lane = end_lanes(posed, flat)
     # F1, H1: a net held to one lane that ends at a belt another net brings on the other lane
     flat.shared_ends = shared_ends(posed, flat) | {(n, k) for n, k in shared
                                                    if n in flat.nets and n not in flat.lane_of

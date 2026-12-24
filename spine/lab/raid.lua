@@ -1,13 +1,8 @@
--- Gleba, who is near the works and what stands: python -m fk game --file lab/raid.lua [X,Y RADIUS]
-local x, y = (ARGS.words[1] or "-84,-300"):match("^(-?[%d.]+),(-?[%d.]+)$") x, y = tonumber(x), tonumber(y)
-local s, r, n, o = game.surfaces.gleba, tonumber(ARGS.words[2] or 70), {}, {}
-for _, e in pairs(s.find_entities_filtered{position = {x, y}, radius = r, force = "enemy", type = {"unit", "spider-unit", "unit-spawner"}}) do
-  local d = math.sqrt((e.position.x - x) ^ 2 + (e.position.y - y) ^ 2)
-  local k = n[e.name] or {0, 1e9} k[1] = k[1] + 1
-  if d < k[2] then k[2], k[3] = d, e.position end n[e.name] = k
-end
-for k, v in pairs(n) do o[#o + 1] = string.format("%s %d nearest %.0f (%.0f,%.0f)", k, v[1], v[2], v[3].x, v[3].y) end
-local t, a, l = 0, 0, 0
-for _, e in pairs(s.find_entities_filtered{force = "player", type = "ammo-turret"}) do t = t + 1 a = a + e.get_inventory(1).get_item_count() end
-local w = "gone" for _, e in pairs(s.find_entities_filtered{name = "spidertron"}) do w = string.format("%.0f,%.0f hp %.0f", e.position.x, e.position.y, e.health) end
-rcon.print(string.format("%.0f s | guns %d rounds %d mines %d things %d | spider %s | %s", game.tick / 60, t, a, s.count_entities_filtered{force = "player", name = "land-mine"}, s.count_entities_filtered{force = "player"}, w, table.concat(o, "; ")))
+-- where a raid came through: turrets that have killed, enemies near the base by 20-cell square, and what lies destroyed (corpses' ghosts) by 20-cell square
+local s=game.surfaces.nauvis
+local function sq(p) return math.floor(p.x/20)*20 ..','..math.floor(p.y/20)*20 end
+local function show(t,l) local o={} for k,v in pairs(t) do o[#o+1]={k,v} end table.sort(o,function(a,b) return a[2]>b[2] end) local r={} for i=1,math.min(14,#o) do r[i]=o[i][1]..'='..o[i][2] end rcon.print(l..table.concat(r,'  ')) end
+local k={} for _,t in pairs(s.find_entities_filtered{name='gun-turret'}) do if t.kills>0 then k[t.position.x..','..t.position.y]=t.kills end end show(k,'turret kills: ')
+local e={} for _,u in pairs(s.find_entities_filtered{type='unit',force='enemy',area={{-200,-260},{640,360}}}) do e[sq(u.position)]=(e[sq(u.position)] or 0)+1 end show(e,'enemies: ')
+local g={} for _,u in pairs(s.find_entities_filtered{type='entity-ghost'}) do if u.ghost_name~='land-mine' then g[sq(u.position)]=(g[sq(u.position)] or 0)+1 end end show(g,'ghosts: ')
+local m={} for _,u in pairs(s.find_entities_filtered{ghost_name='land-mine'}) do m[sq(u.position)]=(m[sq(u.position)] or 0)+1 end show(m,'mine ghosts: ')

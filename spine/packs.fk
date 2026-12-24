@@ -1,6 +1,6 @@
 # The labs' loop, second length (rows 236-296): purple and yellow science join it beside their ribs, and what
 # comes down from orbit joins it off the landing pad at its south end. The tile at (96,235) turns south.
-import Reader, Onto from "sushi.fk"
+import Reader, Onto, OntoLine from "sushi.fk"
 param hand = inserter
 param far = long-handed-inserter      # over the cell between the pad and the loop, onto its second belt
 param some = 60
@@ -11,11 +11,21 @@ module Belts box (94, 236) (99, 296) {
 module Pad box (-4, -4) (3, 3) {
   m = Literal<file="ents/single.ent", entity=cargo-landing-pad> @(0, 0)
 }
+# Packs from Gleba rot on the loop and in the pad, and nothing here wants what is left: a hand and a chest of ten thousand
+module Spoilt box (0, 0) (0, 1) {
+  h = Literal<file="ents/hand.ent", hand=inserter> @(0, 0)
+  c = Literal<file="ents/single.ent", entity=steel-chest> @(0, 1)
+  set h: use_filters = true
+  set h: filters = [{index: 1, name: spoilage, quality: normal, comparator: "="}]
+}
 loop = Belts @(0, 0)
+rot1 = Spoilt @(98, 283, rot 3)
+rot2 = Spoilt @(98, 285, rot 3)
+rot3 = Spoilt @(94, 293, rot 3)
 r1 = Reader @(96, 254)
-purple = Onto<item=production-science-pack, limit=$some, hand=$hand> @(95, 254, rot 3)
+purple = OntoLine<item=production-science-pack, limit=$some, hand=$hand> @(95, 254, rot 3)
 wire c1 red: r1.count -> purple.gate
-r2 = Reader @(97, 278)
+r2 = Reader @(97, 278, rot 2)
 yellow = Onto<item=utility-science-pack, limit=$some, hand=$hand> @(98, 278, rot 1)
 wire c2 red: r2.count -> yellow.gate
 pad = Pad @(90, 290)      # a pad stands on even cells only
@@ -26,3 +36,10 @@ charge = Onto<item=electromagnetic-science-pack, limit=$some, hand=$far> @(95, 2
 farm = Onto<item=agricultural-science-pack, limit=$some, hand=$far> @(95, 290, rot 3)
 cryo = Onto<item=cryogenic-science-pack, limit=$some, hand=$far> @(95, 291, rot 3)
 wire c3 red: r3.count -> space.gate, metal.gate, charge.gate, farm.gate, cryo.gate
+
+# the loop comes from the labs and goes back to them; the purple rib's line ends beside it
+port down: in automation-science-pack, logistic-science-pack, military-science-pack, chemical-science-pack, production-science-pack, utility-science-pack, space-science-pack, metallurgic-science-pack, electromagnetic-science-pack, agricultural-science-pack, cryogenic-science-pack @(96, 236, n)
+port up: out automation-science-pack, logistic-science-pack, military-science-pack, chemical-science-pack, production-science-pack, utility-science-pack, space-science-pack, metallurgic-science-pack, electromagnetic-science-pack, agricultural-science-pack, cryogenic-science-pack @(97, 236, n)
+port purple_: in production-science-pack @(94, 254, w) rate=0.5/s
+net loop limited "a hand onto the loop stops while the loop holds its limit of that pack": down -> up
+net purple: purple_ -> purple.feed

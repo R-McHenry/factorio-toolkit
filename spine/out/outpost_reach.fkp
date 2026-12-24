@@ -1,0 +1,8 @@
+fkp 3 outpost_reach
+inst reach literal origin 282,108 rot 0
+cover power
+cover stands
+w 0 copper +stands/p285_88 reach/2
+e +stands/p285_88 substation 285,88
+e reach/1 roboport 282,108
+e reach/2 substation 285,106

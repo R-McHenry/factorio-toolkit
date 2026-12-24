@@ -1,0 +1,2 @@
+# One port further on from the eastern ones, for the nest that sat down past their reach, written by make_outpost.py: see there.
+east = Literal<file="ents/outpost_east.ent"> @(326, 106)

@@ -39,7 +39,7 @@ def canon(v):
     if isinstance(v, (set, frozenset)):
         return ("set",) + tuple(sorted(map(canon, v), key=repr))
     if isinstance(v, (list, tuple)):
-        return tuple(canon(x) for x in v)
+        return tuple([x if type(x) is str else canon(x) for x in v])
     if callable(v):
         return ("fn", getattr(v, "__module__", ""), getattr(v, "__qualname__", repr(type(v))),
                 code_key(v))

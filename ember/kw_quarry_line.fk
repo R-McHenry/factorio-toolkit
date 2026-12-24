@@ -1,1 +1,25 @@
-parts = Literal<file="kw_quarry_line.ent"> @(0,0)
+# The stone face supplies one lane. Coal turns onto the other from the west.
+# One long arm lifts bricks across the coal belt to the shared storage bin.
+module QuarryLine box (61,-17) (77,8) {
+  parts = Literal<file="kw_quarry_line.ent"> @(0,0)
+  port face: out stone @cells (66,-16)
+  port fuel: in coal @cells (63,4)
+  port stoneBin: out stone @cells (66,0)
+  port brickBin: out stone-brick @cells (66,0)
+  port rock0: out stone @cells (70,4)
+  port coal0: out coal @cells (70,4)
+  port fired0: in stone-brick @cells (70,7)
+  port rock1: out stone @cells (72,4)
+  port coal1: out coal @cells (72,4)
+  port fired1: in stone-brick @cells (72,7)
+  port rock2: out stone @cells (74,4)
+  port coal2: out coal @cells (74,4)
+  port fired2: in stone-brick @cells (74,7)
+  port rock3: out stone @cells (76,4)
+  port coal3: out coal @cells (76,4)
+  port fired3: in stone-brick @cells (76,7)
+  net rock: face -> stoneBin, rock0, rock1, rock2, rock3
+  net coal: fuel -> coal0, coal1, coal2, coal3
+  net bricks: fired0, fired1, fired2, fired3 -> brickBin rate=0.6/s
+}
+line = QuarryLine @(0,0)

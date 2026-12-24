@@ -1,0 +1,11 @@
+# The big iron field in the far east, beside the far copper: two rows of drills, a belt each, along the copper's lines to the steelworks (steelworks.fk).
+# Ten million; five more rows as wide lie south of these two.
+import OreCell from "field.fk"
+import Port from "mall.fk"
+r1 = Stack<cell=OreCell, item=iron-ore, n=6> @(563, -78, rot 2)
+r2 = Stack<cell=OreCell, item=iron-ore, n=6> @(563, -71, rot 2)
+p1 = Port @(515, -77)
+port on1: out iron-ore @(178, 37, s) rate=15/s
+port on2: out iron-ore @(191, 37, s) rate=15/s
+net a: r1[-1].o -> on1
+net b: r2[-1].o -> on2

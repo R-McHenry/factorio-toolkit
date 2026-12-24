@@ -324,7 +324,7 @@ def unknown_names(word: str, args, catalog=None) -> tuple:
         return ()
     if catalog is None:
         from ..facts.catalog import Catalog
-        catalog = Catalog.load()
+        catalog = Catalog.shared()
     techs = None
     out = []
     for kind, name in rows:

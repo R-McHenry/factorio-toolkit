@@ -1,0 +1,2104 @@
+fkp 3 copper4
+inst guard literal origin 0,0 rot 0
+inst j1 module origin 280,34 rot 1 box 0,0,1,0
+inst j1/s literal origin 280,34 rot 1
+inst j2 module origin 308,28 rot 0 box 0,0,1,0
+inst j2/s literal origin 308,28 rot 0
+inst p1 module origin 254,326 rot 0 box -2,-2,1,1
+inst p1/p literal origin 254,326 rot 0
+inst p2 module origin 250,372 rot 0 box -2,-2,1,1
+inst p2/p literal origin 250,372 rot 0
+inst p3 module origin 248,418 rot 0 box -2,-2,1,1
+inst p3/p literal origin 248,418 rot 0
+inst p4 module origin 241,462 rot 0 box -2,-2,1,1
+inst p4/p literal origin 241,462 rot 0
+inst p5 module origin 241,508 rot 0 box -2,-2,1,1
+inst p5/p literal origin 241,508 rot 0
+inst p6 module origin 246,554 rot 0 box -2,-2,1,1
+inst p6/p literal origin 246,554 rot 0
+inst p7 module origin 250,600 rot 0 box -2,-2,1,1
+inst p7/p literal origin 250,600 rot 0
+inst p8 module origin 252,645 rot 0 box -2,-2,1,1
+inst p8/p literal origin 252,645 rot 0
+inst r1 stack origin 299,632 rot 2
+inst r1/0 module origin 299,632 rot 2 box 0,-3,6,3
+inst r1/0/b literal origin 299,632 rot 2
+inst r1/0/n1 module origin 298,634 rot 0 box -1,-1,1,1
+inst r1/0/n1/m literal origin 298,634 rot 0
+inst r1/0/n2 module origin 295,634 rot 0 box -1,-1,1,1
+inst r1/0/n2/m literal origin 295,634 rot 0
+inst r1/0/s1 module origin 298,630 rot 2 box -1,-1,1,1
+inst r1/0/s1/m literal origin 298,630 rot 2
+inst r1/0/s2 module origin 295,630 rot 2 box -1,-1,1,1
+inst r1/0/s2/m literal origin 295,630 rot 2
+inst r1/1 module origin 292,632 rot 2 box 0,-3,6,3
+inst r1/1/b literal origin 292,632 rot 2
+inst r1/1/n1 module origin 291,634 rot 0 box -1,-1,1,1
+inst r1/1/n1/m literal origin 291,634 rot 0
+inst r1/1/n2 module origin 288,634 rot 0 box -1,-1,1,1
+inst r1/1/n2/m literal origin 288,634 rot 0
+inst r1/1/s1 module origin 291,630 rot 2 box -1,-1,1,1
+inst r1/1/s1/m literal origin 291,630 rot 2
+inst r1/1/s2 module origin 288,630 rot 2 box -1,-1,1,1
+inst r1/1/s2/m literal origin 288,630 rot 2
+inst r1/2 module origin 285,632 rot 2 box 0,-3,6,3
+inst r1/2/b literal origin 285,632 rot 2
+inst r1/2/n1 module origin 284,634 rot 0 box -1,-1,1,1
+inst r1/2/n1/m literal origin 284,634 rot 0
+inst r1/2/n2 module origin 281,634 rot 0 box -1,-1,1,1
+inst r1/2/n2/m literal origin 281,634 rot 0
+inst r1/2/s1 module origin 284,630 rot 2 box -1,-1,1,1
+inst r1/2/s1/m literal origin 284,630 rot 2
+inst r1/2/s2 module origin 281,630 rot 2 box -1,-1,1,1
+inst r1/2/s2/m literal origin 281,630 rot 2
+inst r1/3 module origin 278,632 rot 2 box 0,-3,6,3
+inst r1/3/b literal origin 278,632 rot 2
+inst r1/3/n1 module origin 277,634 rot 0 box -1,-1,1,1
+inst r1/3/n1/m literal origin 277,634 rot 0
+inst r1/3/n2 module origin 274,634 rot 0 box -1,-1,1,1
+inst r1/3/n2/m literal origin 274,634 rot 0
+inst r1/3/s1 module origin 277,630 rot 2 box -1,-1,1,1
+inst r1/3/s1/m literal origin 277,630 rot 2
+inst r1/3/s2 module origin 274,630 rot 2 box -1,-1,1,1
+inst r1/3/s2/m literal origin 274,630 rot 2
+inst r1/4 module origin 271,632 rot 2 box 0,-3,6,3
+inst r1/4/b literal origin 271,632 rot 2
+inst r1/4/n1 module origin 270,634 rot 0 box -1,-1,1,1
+inst r1/4/n1/m literal origin 270,634 rot 0
+inst r1/4/n2 module origin 267,634 rot 0 box -1,-1,1,1
+inst r1/4/n2/m literal origin 267,634 rot 0
+inst r1/4/s1 module origin 270,630 rot 2 box -1,-1,1,1
+inst r1/4/s1/m literal origin 270,630 rot 2
+inst r1/4/s2 module origin 267,630 rot 2 box -1,-1,1,1
+inst r1/4/s2/m literal origin 267,630 rot 2
+inst r2 stack origin 299,639 rot 2
+inst r2/0 module origin 299,639 rot 2 box 0,-3,6,3
+inst r2/0/b literal origin 299,639 rot 2
+inst r2/0/n1 module origin 298,641 rot 0 box -1,-1,1,1
+inst r2/0/n1/m literal origin 298,641 rot 0
+inst r2/0/n2 module origin 295,641 rot 0 box -1,-1,1,1
+inst r2/0/n2/m literal origin 295,641 rot 0
+inst r2/0/s1 module origin 298,637 rot 2 box -1,-1,1,1
+inst r2/0/s1/m literal origin 298,637 rot 2
+inst r2/0/s2 module origin 295,637 rot 2 box -1,-1,1,1
+inst r2/0/s2/m literal origin 295,637 rot 2
+inst r2/1 module origin 292,639 rot 2 box 0,-3,6,3
+inst r2/1/b literal origin 292,639 rot 2
+inst r2/1/n1 module origin 291,641 rot 0 box -1,-1,1,1
+inst r2/1/n1/m literal origin 291,641 rot 0
+inst r2/1/n2 module origin 288,641 rot 0 box -1,-1,1,1
+inst r2/1/n2/m literal origin 288,641 rot 0
+inst r2/1/s1 module origin 291,637 rot 2 box -1,-1,1,1
+inst r2/1/s1/m literal origin 291,637 rot 2
+inst r2/1/s2 module origin 288,637 rot 2 box -1,-1,1,1
+inst r2/1/s2/m literal origin 288,637 rot 2
+inst r2/2 module origin 285,639 rot 2 box 0,-3,6,3
+inst r2/2/b literal origin 285,639 rot 2
+inst r2/2/n1 module origin 284,641 rot 0 box -1,-1,1,1
+inst r2/2/n1/m literal origin 284,641 rot 0
+inst r2/2/n2 module origin 281,641 rot 0 box -1,-1,1,1
+inst r2/2/n2/m literal origin 281,641 rot 0
+inst r2/2/s1 module origin 284,637 rot 2 box -1,-1,1,1
+inst r2/2/s1/m literal origin 284,637 rot 2
+inst r2/2/s2 module origin 281,637 rot 2 box -1,-1,1,1
+inst r2/2/s2/m literal origin 281,637 rot 2
+inst r2/3 module origin 278,639 rot 2 box 0,-3,6,3
+inst r2/3/b literal origin 278,639 rot 2
+inst r2/3/n1 module origin 277,641 rot 0 box -1,-1,1,1
+inst r2/3/n1/m literal origin 277,641 rot 0
+inst r2/3/n2 module origin 274,641 rot 0 box -1,-1,1,1
+inst r2/3/n2/m literal origin 274,641 rot 0
+inst r2/3/s1 module origin 277,637 rot 2 box -1,-1,1,1
+inst r2/3/s1/m literal origin 277,637 rot 2
+inst r2/3/s2 module origin 274,637 rot 2 box -1,-1,1,1
+inst r2/3/s2/m literal origin 274,637 rot 2
+inst r2/4 module origin 271,639 rot 2 box 0,-3,6,3
+inst r2/4/b literal origin 271,639 rot 2
+inst r2/4/n1 module origin 270,641 rot 0 box -1,-1,1,1
+inst r2/4/n1/m literal origin 270,641 rot 0
+inst r2/4/n2 module origin 267,641 rot 0 box -1,-1,1,1
+inst r2/4/n2/m literal origin 267,641 rot 0
+inst r2/4/s1 module origin 270,637 rot 2 box -1,-1,1,1
+inst r2/4/s1/m literal origin 270,637 rot 2
+inst r2/4/s2 module origin 267,637 rot 2 box -1,-1,1,1
+inst r2/4/s2/m literal origin 267,637 rot 2
+inst r2/5 module origin 264,639 rot 2 box 0,-3,6,3
+inst r2/5/b literal origin 264,639 rot 2
+inst r2/5/n1 module origin 263,641 rot 0 box -1,-1,1,1
+inst r2/5/n1/m literal origin 263,641 rot 0
+inst r2/5/n2 module origin 260,641 rot 0 box -1,-1,1,1
+inst r2/5/n2/m literal origin 260,641 rot 0
+inst r2/5/s1 module origin 263,637 rot 2 box -1,-1,1,1
+inst r2/5/s1/m literal origin 263,637 rot 2
+inst r2/5/s2 module origin 260,637 rot 2 box -1,-1,1,1
+inst r2/5/s2/m literal origin 260,637 rot 2
+inst r3 stack origin 291,646 rot 2
+inst r3/0 module origin 291,646 rot 2 box 0,-3,6,3
+inst r3/0/b literal origin 291,646 rot 2
+inst r3/0/n1 module origin 290,648 rot 0 box -1,-1,1,1
+inst r3/0/n1/m literal origin 290,648 rot 0
+inst r3/0/n2 module origin 287,648 rot 0 box -1,-1,1,1
+inst r3/0/n2/m literal origin 287,648 rot 0
+inst r3/0/s1 module origin 290,644 rot 2 box -1,-1,1,1
+inst r3/0/s1/m literal origin 290,644 rot 2
+inst r3/0/s2 module origin 287,644 rot 2 box -1,-1,1,1
+inst r3/0/s2/m literal origin 287,644 rot 2
+inst r3/1 module origin 284,646 rot 2 box 0,-3,6,3
+inst r3/1/b literal origin 284,646 rot 2
+inst r3/1/n1 module origin 283,648 rot 0 box -1,-1,1,1
+inst r3/1/n1/m literal origin 283,648 rot 0
+inst r3/1/n2 module origin 280,648 rot 0 box -1,-1,1,1
+inst r3/1/n2/m literal origin 280,648 rot 0
+inst r3/1/s1 module origin 283,644 rot 2 box -1,-1,1,1
+inst r3/1/s1/m literal origin 283,644 rot 2
+inst r3/1/s2 module origin 280,644 rot 2 box -1,-1,1,1
+inst r3/1/s2/m literal origin 280,644 rot 2
+inst r3/2 module origin 277,646 rot 2 box 0,-3,6,3
+inst r3/2/b literal origin 277,646 rot 2
+inst r3/2/n1 module origin 276,648 rot 0 box -1,-1,1,1
+inst r3/2/n1/m literal origin 276,648 rot 0
+inst r3/2/n2 module origin 273,648 rot 0 box -1,-1,1,1
+inst r3/2/n2/m literal origin 273,648 rot 0
+inst r3/2/s1 module origin 276,644 rot 2 box -1,-1,1,1
+inst r3/2/s1/m literal origin 276,644 rot 2
+inst r3/2/s2 module origin 273,644 rot 2 box -1,-1,1,1
+inst r3/2/s2/m literal origin 273,644 rot 2
+inst r3/3 module origin 270,646 rot 2 box 0,-3,6,3
+inst r3/3/b literal origin 270,646 rot 2
+inst r3/3/n1 module origin 269,648 rot 0 box -1,-1,1,1
+inst r3/3/n1/m literal origin 269,648 rot 0
+inst r3/3/n2 module origin 266,648 rot 0 box -1,-1,1,1
+inst r3/3/n2/m literal origin 266,648 rot 0
+inst r3/3/s1 module origin 269,644 rot 2 box -1,-1,1,1
+inst r3/3/s1/m literal origin 269,644 rot 2
+inst r3/3/s2 module origin 266,644 rot 2 box -1,-1,1,1
+inst r3/3/s2/m literal origin 266,644 rot 2
+inst r4 stack origin 289,653 rot 2
+inst r4/0 module origin 289,653 rot 2 box 0,-3,6,3
+inst r4/0/b literal origin 289,653 rot 2
+inst r4/0/n1 module origin 288,655 rot 0 box -1,-1,1,1
+inst r4/0/n1/m literal origin 288,655 rot 0
+inst r4/0/n2 module origin 285,655 rot 0 box -1,-1,1,1
+inst r4/0/n2/m literal origin 285,655 rot 0
+inst r4/0/s1 module origin 288,651 rot 2 box -1,-1,1,1
+inst r4/0/s1/m literal origin 288,651 rot 2
+inst r4/0/s2 module origin 285,651 rot 2 box -1,-1,1,1
+inst r4/0/s2/m literal origin 285,651 rot 2
+inst r4/1 module origin 282,653 rot 2 box 0,-3,6,3
+inst r4/1/b literal origin 282,653 rot 2
+inst r4/1/n1 module origin 281,655 rot 0 box -1,-1,1,1
+inst r4/1/n1/m literal origin 281,655 rot 0
+inst r4/1/n2 module origin 278,655 rot 0 box -1,-1,1,1
+inst r4/1/n2/m literal origin 278,655 rot 0
+inst r4/1/s1 module origin 281,651 rot 2 box -1,-1,1,1
+inst r4/1/s1/m literal origin 281,651 rot 2
+inst r4/1/s2 module origin 278,651 rot 2 box -1,-1,1,1
+inst r4/1/s2/m literal origin 278,651 rot 2
+inst r4/2 module origin 275,653 rot 2 box 0,-3,6,3
+inst r4/2/b literal origin 275,653 rot 2
+inst r4/2/n1 module origin 274,655 rot 0 box -1,-1,1,1
+inst r4/2/n1/m literal origin 274,655 rot 0
+inst r4/2/n2 module origin 271,655 rot 0 box -1,-1,1,1
+inst r4/2/n2/m literal origin 271,655 rot 0
+inst r4/2/s1 module origin 274,651 rot 2 box -1,-1,1,1
+inst r4/2/s1/m literal origin 274,651 rot 2
+inst r4/2/s2 module origin 271,651 rot 2 box -1,-1,1,1
+inst r4/2/s2/m literal origin 271,651 rot 2
+inst r4/3 module origin 268,653 rot 2 box 0,-3,6,3
+inst r4/3/b literal origin 268,653 rot 2
+inst r4/3/n1 module origin 267,655 rot 0 box -1,-1,1,1
+inst r4/3/n1/m literal origin 267,655 rot 0
+inst r4/3/n2 module origin 264,655 rot 0 box -1,-1,1,1
+inst r4/3/n2/m literal origin 264,655 rot 0
+inst r4/3/s1 module origin 267,651 rot 2 box -1,-1,1,1
+inst r4/3/s1/m literal origin 267,651 rot 2
+inst r4/3/s2 module origin 264,651 rot 2 box -1,-1,1,1
+inst r4/3/s2/m literal origin 264,651 rot 2
+net a
+net b
+net r1/0/a
+net r1/1/a
+net r1/2/a
+net r1/3/a
+net r1/4/a
+net r1/mate0.0
+net r1/mate0.1
+net r1/mate0.2
+net r1/mate0.3
+net r2/0/a
+net r2/1/a
+net r2/2/a
+net r2/3/a
+net r2/4/a
+net r2/5/a
+net r2/mate0.0
+net r2/mate0.1
+net r2/mate0.2
+net r2/mate0.3
+net r2/mate0.4
+net r3/0/a
+net r3/1/a
+net r3/2/a
+net r3/3/a
+net r3/mate0.0
+net r3/mate0.1
+net r3/mate0.2
+net r4/0/a
+net r4/1/a
+net r4/2/a
+net r4/3/a
+net r4/mate0.0
+net r4/mate0.1
+net r4/mate0.2
+cover power
+cover stands
+w 0 copper +power/b223_285 +power/b233_301
+w 0 copper +power/b223_285 +stands/p224_280
+w 0 copper +power/b233_301 +power/b254_323
+w 0 copper +power/b240_459 +power/b240_477
+w 0 copper +power/b240_459 +power/b244_431
+w 0 copper +power/b240_459 +power/p31
+w 0 copper +power/b240_477 +power/b240_505
+w 0 copper +power/b240_477 +power/p29
+w 0 copper +power/b240_505 +power/b242_523
+w 0 copper +power/b240_505 +power/p28
+w 0 copper +power/b242_523 +power/b245_551
+w 0 copper +power/b242_523 +power/p26
+w 0 copper +power/b244_431 +power/b247_415
+w 0 copper +power/b244_431 +power/p32
+w 0 copper +power/b245_551 +power/b246_569
+w 0 copper +power/b245_551 +power/p22
+w 0 copper +power/b246_569 +power/b248_597
+w 0 copper +power/b246_569 +power/p19
+w 0 copper +power/b247_415 +power/b248_387
+w 0 copper +power/b247_415 +power/p34
+w 0 copper +power/b247_415 +power/p51
+w 0 copper +power/b248_387 +power/b249_369
+w 0 copper +power/b248_387 +power/p36
+w 0 copper +power/b248_597 +power/b253_614
+w 0 copper +power/b248_597 +power/p15
+w 0 copper +power/b248_597 +power/p16
+w 0 copper +power/b248_597 +power/p17
+w 0 copper +power/b249_369 +power/b251_341
+w 0 copper +power/b249_369 +power/p38
+w 0 copper +power/b249_369 +power/p46
+w 0 copper +power/b251_341 +power/b254_323
+w 0 copper +power/b251_341 +power/p40
+w 0 copper +power/b251_642 +power/b253_614
+w 0 copper +power/b251_642 +power/p23
+w 0 copper +power/b251_642 +power/p25
+w 0 copper +power/b254_323 +power/p41
+w 0 copper +power/p0 +power/p11
+w 0 copper +power/p0 +power/p24
+w 0 copper +power/p1 +power/p10
+w 0 copper +power/p1 +power/p11
+w 0 copper +power/p2 +power/p7
+w 0 copper +power/p3 +power/p7
+w 0 copper +power/p3 +power/p13
+w 0 copper +power/p4 +power/p8
+w 0 copper +power/p4 +power/p9
+w 0 copper +power/p4 +power/p11
+w 0 copper +power/p5 +power/p9
+w 0 copper +power/p5 +power/p12
+w 0 copper +power/p6 +power/p24
+w 0 copper +power/p6 +power/p52
+w 0 copper +power/p8 +power/p20
+w 0 copper +power/p10 +power/p13
+w 0 copper +power/p14 +power/p42
+w 0 copper +power/p16 +power/p42
+w 0 copper +power/p18 +power/p43
+w 0 copper +power/p18 +power/p48
+w 0 copper +power/p19 +power/p48
+w 0 copper +power/p21 +power/p43
+w 0 copper +power/p23 +power/p52
+w 0 copper +power/p26 +power/p49
+w 0 copper +power/p27 +power/p44
+w 0 copper +power/p29 +power/p50
+w 0 copper +power/p30 +power/p45
+w 0 copper +power/p33 +power/p51
+w 0 copper +power/p35 +power/p51
+w 0 copper +power/p37 +power/p46
+w 0 copper +power/p39 +power/p46
+w 0 copper +power/p44 +power/p49
+w 0 copper +power/p45 +power/p50
+w 0 copper +power/p47 +stands/p234_263
+w 0 copper +power/p47 +stands/p244_263
+e +power/b223_285 big-electric-pole 223,285
+e +power/b233_301 big-electric-pole 233,301
+e +power/b240_459 big-electric-pole 240,459
+e +power/b240_477 big-electric-pole 240,477
+e +power/b240_505 big-electric-pole 240,505
+e +power/b242_523 big-electric-pole 242,523
+e +power/b244_431 big-electric-pole 244,431
+e +power/b245_551 big-electric-pole 245,551
+e +power/b246_569 big-electric-pole 246,569
+e +power/b247_415 big-electric-pole 247,415
+e +power/b248_387 big-electric-pole 248,387
+e +power/b248_597 big-electric-pole 248,597
+e +power/b249_369 big-electric-pole 249,369
+e +power/b251_341 big-electric-pole 251,341
+e +power/b251_642 big-electric-pole 251,642
+e +power/b253_614 big-electric-pole 253,614
+e +power/b254_323 big-electric-pole 254,323
+e +power/p0 medium-electric-pole 272,640 power=0
+e +power/p1 medium-electric-pole 286,640 power=0
+e +power/p2 medium-electric-pole 269,651 power=0
+e +power/p3 medium-electric-pole 283,651 power=0
+e +power/p4 medium-electric-pole 279,633 power=0
+e +power/p5 medium-electric-pole 293,633 power=0
+e +power/p6 medium-electric-pole 265,637 power=0
+e +power/p7 medium-electric-pole 276,651 power=0
+e +power/p8 medium-electric-pole 272,630 power=0
+e +power/p9 medium-electric-pole 286,630 power=0
+e +power/p10 medium-electric-pole 294,644 power=0
+e +power/p11 medium-electric-pole 279,640 power=0
+e +power/p12 medium-electric-pole 300,633 power=0
+e +power/p13 medium-electric-pole 290,651 power=0
+e +power/p14 medium-electric-pole 256,589 power=0
+e +power/p15 medium-electric-pole 256,599 power=0
+e +power/p16 medium-electric-pole 246,589 power=0
+e +power/p17 medium-electric-pole 246,603 power=0
+e +power/p18 medium-electric-pole 256,564 power=0
+e +power/p19 medium-electric-pole 242,564 power=0
+e +power/p20 medium-electric-pole 268,626 power=0
+e +power/p21 medium-electric-pole 256,550 power=0
+e +power/p22 medium-electric-pole 242,550 power=0
+e +power/p23 medium-electric-pole 248,634 power=0
+e +power/p24 medium-electric-pole 265,640 power=0
+e +power/p25 medium-electric-pole 248,648 power=0
+e +power/p26 medium-electric-pole 237,518 power=0
+e +power/p27 medium-electric-pole 251,504 power=0
+e +power/p28 medium-electric-pole 237,504 power=0
+e +power/p29 medium-electric-pole 237,472 power=0
+e +power/p30 medium-electric-pole 251,458 power=0
+e +power/p31 medium-electric-pole 237,458 power=0
+e +power/p32 medium-electric-pole 244,428 power=0
+e +power/p33 medium-electric-pole 256,426 power=0
+e +power/p34 medium-electric-pole 244,414 power=0
+e +power/p35 medium-electric-pole 256,412 power=0
+e +power/p36 medium-electric-pole 246,382 power=0
+e +power/p37 medium-electric-pole 256,378 power=0
+e +power/p38 medium-electric-pole 246,368 power=0
+e +power/p39 medium-electric-pole 256,364 power=0
+e +power/p40 medium-electric-pole 247,335 power=0
+e +power/p41 medium-electric-pole 250,322 power=0
+e +power/p42 medium-electric-pole 251,582 power=0
+e +power/p43 medium-electric-pole 256,555 power=0
+e +power/p44 medium-electric-pole 251,509 power=0
+e +power/p45 medium-electric-pole 251,463 power=0
+e +power/p46 medium-electric-pole 256,369 power=0
+e +power/p47 medium-electric-pole 239,256 power=0
+e +power/p48 medium-electric-pole 248,560 power=0
+e +power/p49 medium-electric-pole 244,513 power=0
+e +power/p50 medium-electric-pole 244,467 power=0
+e +power/p51 medium-electric-pole 252,418 power=0
+e +power/p52 medium-electric-pole 257,634 power=0
+e +stands/p224_280 medium-electric-pole 224,280
+e +stands/p234_263 medium-electric-pole 234,263
+e +stands/p244_263 medium-electric-pole 244,263
+e guard/1 land-mine 268,620
+e guard/2 land-mine 270,622
+e guard/3 land-mine 272,620
+e guard/4 land-mine 274,622
+e guard/5 land-mine 276,620
+e guard/6 land-mine 278,622
+e guard/7 land-mine 280,620
+e guard/8 land-mine 282,622
+e guard/9 land-mine 284,620
+e guard/10 land-mine 286,622
+e guard/11 land-mine 288,620
+e guard/12 land-mine 290,622
+e guard/13 land-mine 292,620
+e guard/14 land-mine 294,622
+e guard/15 land-mine 296,620
+e guard/16 land-mine 298,622
+e guard/17 land-mine 300,620
+e guard/18 land-mine 302,622
+e guard/19 land-mine 304,620
+e guard/20 land-mine 248,666
+e guard/21 land-mine 250,664
+e guard/22 land-mine 252,666
+e guard/23 land-mine 254,664
+e guard/24 land-mine 256,666
+e guard/25 land-mine 258,664
+e guard/26 land-mine 260,666
+e guard/27 land-mine 262,664
+e guard/28 land-mine 264,666
+e guard/29 land-mine 266,664
+e guard/30 land-mine 268,666
+e guard/31 land-mine 270,664
+e guard/32 land-mine 272,666
+e guard/33 land-mine 274,664
+e guard/34 land-mine 276,666
+e guard/35 land-mine 278,664
+e guard/36 land-mine 280,666
+e guard/37 land-mine 282,664
+e guard/38 land-mine 284,666
+e guard/39 land-mine 286,664
+e guard/40 land-mine 304,622
+e guard/41 land-mine 302,624
+e guard/42 land-mine 304,626
+e guard/43 land-mine 302,628
+e guard/44 land-mine 304,630
+e guard/45 land-mine 302,632
+e guard/46 land-mine 304,634
+e guard/47 land-mine 302,636
+e guard/48 land-mine 244,620
+e guard/49 land-mine 246,622
+e guard/50 land-mine 244,624
+e guard/51 land-mine 246,626
+e guard/52 land-mine 244,628
+e guard/53 land-mine 246,630
+e guard/54 land-mine 244,632
+e guard/55 land-mine 246,634
+e guard/56 land-mine 244,636
+e guard/57 land-mine 246,638
+e guard/58 land-mine 244,640
+e guard/59 land-mine 246,642
+e guard/60 land-mine 244,644
+e guard/61 land-mine 246,646
+e guard/62 land-mine 244,648
+e guard/63 land-mine 246,650
+e guard/64 land-mine 246,654
+e guard/65 land-mine 244,656
+e guard/66 land-mine 246,658
+e guard/67 land-mine 244,660
+e guard/68 land-mine 246,662
+e guard/69 land-mine 244,664
+e guard/70 laser-turret 247,319
+e guard/71 laser-turret 244,332
+e guard/72 laser-turret 243,365
+e guard/73 laser-turret 253,361
+e guard/74 laser-turret 243,379
+e guard/75 laser-turret 253,375
+e guard/76 laser-turret 241,411
+e guard/77 laser-turret 253,409
+e guard/78 laser-turret 241,425
+e guard/79 laser-turret 253,423
+e guard/80 laser-turret 234,455
+e guard/81 laser-turret 248,455
+e guard/82 laser-turret 234,469
+e guard/83 laser-turret 248,469
+e guard/84 laser-turret 234,501
+e guard/85 laser-turret 248,501
+e guard/86 laser-turret 234,515
+e guard/87 laser-turret 248,515
+e guard/88 laser-turret 239,547
+e guard/89 laser-turret 253,547
+e guard/90 laser-turret 239,561
+e guard/91 laser-turret 253,561
+e guard/92 laser-turret 243,593
+e guard/93 laser-turret 253,589
+e guard/94 laser-turret 243,607
+e guard/95 laser-turret 253,603
+e guard/96 laser-turret 245,638
+e guard/97 laser-turret 245,652
+e p1/p/m roboport 254,326
+e p2/p/m roboport 250,372
+e p3/p/m roboport 248,418
+e p4/p/m roboport 241,462
+e p5/p/m roboport 241,508
+e p6/p/m roboport 246,554
+e p7/p/m roboport 250,600
+e p8/p/m roboport 252,645
+e r1/0/b/1 transport-belt 299,632 W
+e r1/0/b/2 transport-belt 298,632 W
+e r1/0/b/3 transport-belt 297,632 W
+e r1/0/b/4 transport-belt 296,632 W
+e r1/0/b/5 transport-belt 295,632 W
+e r1/0/b/6 transport-belt 294,632 W
+e r1/0/b/7 transport-belt 293,632 W
+e r1/0/n1/m/m electric-mining-drill 298,634 resource=copper-ore
+e r1/0/n2/m/m electric-mining-drill 295,634 resource=copper-ore
+e r1/0/s1/m/m electric-mining-drill 298,630 S resource=copper-ore
+e r1/0/s2/m/m electric-mining-drill 295,630 S resource=copper-ore
+e r1/1/b/1 transport-belt 292,632 W
+e r1/1/b/2 transport-belt 291,632 W
+e r1/1/b/3 transport-belt 290,632 W
+e r1/1/b/4 transport-belt 289,632 W
+e r1/1/b/5 transport-belt 288,632 W
+e r1/1/b/6 transport-belt 287,632 W
+e r1/1/b/7 transport-belt 286,632 W
+e r1/1/n1/m/m electric-mining-drill 291,634 resource=copper-ore
+e r1/1/n2/m/m electric-mining-drill 288,634 resource=copper-ore
+e r1/1/s1/m/m electric-mining-drill 291,630 S resource=copper-ore
+e r1/1/s2/m/m electric-mining-drill 288,630 S resource=copper-ore
+e r1/2/b/1 transport-belt 285,632 W
+e r1/2/b/2 transport-belt 284,632 W
+e r1/2/b/3 transport-belt 283,632 W
+e r1/2/b/4 transport-belt 282,632 W
+e r1/2/b/5 transport-belt 281,632 W
+e r1/2/b/6 transport-belt 280,632 W
+e r1/2/b/7 transport-belt 279,632 W
+e r1/2/n1/m/m electric-mining-drill 284,634 resource=copper-ore
+e r1/2/n2/m/m electric-mining-drill 281,634 resource=copper-ore
+e r1/2/s1/m/m electric-mining-drill 284,630 S resource=copper-ore
+e r1/2/s2/m/m electric-mining-drill 281,630 S resource=copper-ore
+e r1/3/b/1 transport-belt 278,632 W
+e r1/3/b/2 transport-belt 277,632 W
+e r1/3/b/3 transport-belt 276,632 W
+e r1/3/b/4 transport-belt 275,632 W
+e r1/3/b/5 transport-belt 274,632 W
+e r1/3/b/6 transport-belt 273,632 W
+e r1/3/b/7 transport-belt 272,632 W
+e r1/3/n1/m/m electric-mining-drill 277,634 resource=copper-ore
+e r1/3/n2/m/m electric-mining-drill 274,634 resource=copper-ore
+e r1/3/s1/m/m electric-mining-drill 277,630 S resource=copper-ore
+e r1/3/s2/m/m electric-mining-drill 274,630 S resource=copper-ore
+e r1/4/b/1 transport-belt 271,632 W
+e r1/4/b/2 transport-belt 270,632 W
+e r1/4/b/3 transport-belt 269,632 W
+e r1/4/b/4 transport-belt 268,632 W
+e r1/4/b/5 transport-belt 267,632 W
+e r1/4/b/6 transport-belt 266,632 W
+e r1/4/b/7 transport-belt 265,632 W
+e r1/4/n1/m/m electric-mining-drill 270,634 resource=copper-ore
+e r1/4/n2/m/m electric-mining-drill 267,634 resource=copper-ore
+e r1/4/s1/m/m electric-mining-drill 270,630 S resource=copper-ore
+e r1/4/s2/m/m electric-mining-drill 267,630 S resource=copper-ore
+e r2/0/b/1 transport-belt 299,639 W
+e r2/0/b/2 transport-belt 298,639 W
+e r2/0/b/3 transport-belt 297,639 W
+e r2/0/b/4 transport-belt 296,639 W
+e r2/0/b/5 transport-belt 295,639 W
+e r2/0/b/6 transport-belt 294,639 W
+e r2/0/b/7 transport-belt 293,639 W
+e r2/0/n1/m/m electric-mining-drill 298,641 resource=copper-ore
+e r2/0/n2/m/m electric-mining-drill 295,641 resource=copper-ore
+e r2/0/s1/m/m electric-mining-drill 298,637 S resource=copper-ore
+e r2/0/s2/m/m electric-mining-drill 295,637 S resource=copper-ore
+e r2/1/b/1 transport-belt 292,639 W
+e r2/1/b/2 transport-belt 291,639 W
+e r2/1/b/3 transport-belt 290,639 W
+e r2/1/b/4 transport-belt 289,639 W
+e r2/1/b/5 transport-belt 288,639 W
+e r2/1/b/6 transport-belt 287,639 W
+e r2/1/b/7 transport-belt 286,639 W
+e r2/1/n1/m/m electric-mining-drill 291,641 resource=copper-ore
+e r2/1/n2/m/m electric-mining-drill 288,641 resource=copper-ore
+e r2/1/s1/m/m electric-mining-drill 291,637 S resource=copper-ore
+e r2/1/s2/m/m electric-mining-drill 288,637 S resource=copper-ore
+e r2/2/b/1 transport-belt 285,639 W
+e r2/2/b/2 transport-belt 284,639 W
+e r2/2/b/3 transport-belt 283,639 W
+e r2/2/b/4 transport-belt 282,639 W
+e r2/2/b/5 transport-belt 281,639 W
+e r2/2/b/6 transport-belt 280,639 W
+e r2/2/b/7 transport-belt 279,639 W
+e r2/2/n1/m/m electric-mining-drill 284,641 resource=copper-ore
+e r2/2/n2/m/m electric-mining-drill 281,641 resource=copper-ore
+e r2/2/s1/m/m electric-mining-drill 284,637 S resource=copper-ore
+e r2/2/s2/m/m electric-mining-drill 281,637 S resource=copper-ore
+e r2/3/b/1 transport-belt 278,639 W
+e r2/3/b/2 transport-belt 277,639 W
+e r2/3/b/3 transport-belt 276,639 W
+e r2/3/b/4 transport-belt 275,639 W
+e r2/3/b/5 transport-belt 274,639 W
+e r2/3/b/6 transport-belt 273,639 W
+e r2/3/b/7 transport-belt 272,639 W
+e r2/3/n1/m/m electric-mining-drill 277,641 resource=copper-ore
+e r2/3/n2/m/m electric-mining-drill 274,641 resource=copper-ore
+e r2/3/s1/m/m electric-mining-drill 277,637 S resource=copper-ore
+e r2/3/s2/m/m electric-mining-drill 274,637 S resource=copper-ore
+e r2/4/b/1 transport-belt 271,639 W
+e r2/4/b/2 transport-belt 270,639 W
+e r2/4/b/3 transport-belt 269,639 W
+e r2/4/b/4 transport-belt 268,639 W
+e r2/4/b/5 transport-belt 267,639 W
+e r2/4/b/6 transport-belt 266,639 W
+e r2/4/b/7 transport-belt 265,639 W
+e r2/4/n1/m/m electric-mining-drill 270,641 resource=copper-ore
+e r2/4/n2/m/m electric-mining-drill 267,641 resource=copper-ore
+e r2/4/s1/m/m electric-mining-drill 270,637 S resource=copper-ore
+e r2/4/s2/m/m electric-mining-drill 267,637 S resource=copper-ore
+e r2/5/b/1 transport-belt 264,639 W
+e r2/5/b/2 transport-belt 263,639 W
+e r2/5/b/3 transport-belt 262,639 W
+e r2/5/b/4 transport-belt 261,639 W
+e r2/5/b/5 transport-belt 260,639 W
+e r2/5/b/6 transport-belt 259,639 W
+e r2/5/b/7 transport-belt 258,639 W
+e r2/5/n1/m/m electric-mining-drill 263,641 resource=copper-ore
+e r2/5/s1/m/m electric-mining-drill 263,637 S resource=copper-ore
+e r3/0/b/1 transport-belt 291,646 W
+e r3/0/b/2 transport-belt 290,646 W
+e r3/0/b/3 transport-belt 289,646 W
+e r3/0/b/4 transport-belt 288,646 W
+e r3/0/b/5 transport-belt 287,646 W
+e r3/0/b/6 transport-belt 286,646 W
+e r3/0/b/7 transport-belt 285,646 W
+e r3/0/n1/m/m electric-mining-drill 290,648 resource=copper-ore
+e r3/0/n2/m/m electric-mining-drill 287,648 resource=copper-ore
+e r3/0/s1/m/m electric-mining-drill 290,644 S resource=copper-ore
+e r3/0/s2/m/m electric-mining-drill 287,644 S resource=copper-ore
+e r3/1/b/1 transport-belt 284,646 W
+e r3/1/b/2 transport-belt 283,646 W
+e r3/1/b/3 transport-belt 282,646 W
+e r3/1/b/4 transport-belt 281,646 W
+e r3/1/b/5 transport-belt 280,646 W
+e r3/1/b/6 transport-belt 279,646 W
+e r3/1/b/7 transport-belt 278,646 W
+e r3/1/n1/m/m electric-mining-drill 283,648 resource=copper-ore
+e r3/1/n2/m/m electric-mining-drill 280,648 resource=copper-ore
+e r3/1/s1/m/m electric-mining-drill 283,644 S resource=copper-ore
+e r3/1/s2/m/m electric-mining-drill 280,644 S resource=copper-ore
+e r3/2/b/1 transport-belt 277,646 W
+e r3/2/b/2 transport-belt 276,646 W
+e r3/2/b/3 transport-belt 275,646 W
+e r3/2/b/4 transport-belt 274,646 W
+e r3/2/b/5 transport-belt 273,646 W
+e r3/2/b/6 transport-belt 272,646 W
+e r3/2/b/7 transport-belt 271,646 W
+e r3/2/n1/m/m electric-mining-drill 276,648 resource=copper-ore
+e r3/2/n2/m/m electric-mining-drill 273,648 resource=copper-ore
+e r3/2/s1/m/m electric-mining-drill 276,644 S resource=copper-ore
+e r3/2/s2/m/m electric-mining-drill 273,644 S resource=copper-ore
+e r3/3/b/1 transport-belt 270,646 W
+e r3/3/b/2 transport-belt 269,646 W
+e r3/3/b/3 transport-belt 268,646 W
+e r3/3/b/4 transport-belt 267,646 W
+e r3/3/b/5 transport-belt 266,646 W
+e r3/3/b/6 transport-belt 265,646 W
+e r3/3/b/7 transport-belt 264,646 W
+e r3/3/n1/m/m electric-mining-drill 269,648 resource=copper-ore
+e r3/3/n2/m/m electric-mining-drill 266,648 resource=copper-ore
+e r3/3/s1/m/m electric-mining-drill 269,644 S resource=copper-ore
+e r3/3/s2/m/m electric-mining-drill 266,644 S resource=copper-ore
+e r4/0/b/1 transport-belt 289,653 W
+e r4/0/b/2 transport-belt 288,653 W
+e r4/0/b/3 transport-belt 287,653 W
+e r4/0/b/4 transport-belt 286,653 W
+e r4/0/b/5 transport-belt 285,653 W
+e r4/0/b/6 transport-belt 284,653 W
+e r4/0/b/7 transport-belt 283,653 W
+e r4/0/n1/m/m electric-mining-drill 288,655 resource=copper-ore
+e r4/0/n2/m/m electric-mining-drill 285,655 resource=copper-ore
+e r4/0/s1/m/m electric-mining-drill 288,651 S resource=copper-ore
+e r4/0/s2/m/m electric-mining-drill 285,651 S resource=copper-ore
+e r4/1/b/1 transport-belt 282,653 W
+e r4/1/b/2 transport-belt 281,653 W
+e r4/1/b/3 transport-belt 280,653 W
+e r4/1/b/4 transport-belt 279,653 W
+e r4/1/b/5 transport-belt 278,653 W
+e r4/1/b/6 transport-belt 277,653 W
+e r4/1/b/7 transport-belt 276,653 W
+e r4/1/n1/m/m electric-mining-drill 281,655 resource=copper-ore
+e r4/1/n2/m/m electric-mining-drill 278,655 resource=copper-ore
+e r4/1/s1/m/m electric-mining-drill 281,651 S resource=copper-ore
+e r4/1/s2/m/m electric-mining-drill 278,651 S resource=copper-ore
+e r4/2/b/1 transport-belt 275,653 W
+e r4/2/b/2 transport-belt 274,653 W
+e r4/2/b/3 transport-belt 273,653 W
+e r4/2/b/4 transport-belt 272,653 W
+e r4/2/b/5 transport-belt 271,653 W
+e r4/2/b/6 transport-belt 270,653 W
+e r4/2/b/7 transport-belt 269,653 W
+e r4/2/n1/m/m electric-mining-drill 274,655 resource=copper-ore
+e r4/2/n2/m/m electric-mining-drill 271,655 resource=copper-ore
+e r4/2/s1/m/m electric-mining-drill 274,651 S resource=copper-ore
+e r4/2/s2/m/m electric-mining-drill 271,651 S resource=copper-ore
+e r4/3/b/1 transport-belt 268,653 W
+e r4/3/b/2 transport-belt 267,653 W
+e r4/3/b/3 transport-belt 266,653 W
+e r4/3/b/4 transport-belt 265,653 W
+e r4/3/b/5 transport-belt 264,653 W
+e r4/3/b/6 transport-belt 263,653 W
+e r4/3/b/7 transport-belt 262,653 W
+e r4/3/n1/m/m electric-mining-drill 267,655 resource=copper-ore
+e r4/3/s1/m/m electric-mining-drill 267,651 S resource=copper-ore
+e ~a/b0 transport-belt 264,632 W net=a|a
+e ~a/b1 transport-belt 263,632 W net=a|a
+e ~a/b2 transport-belt 262,632 W net=a|a
+e ~a/b3 transport-belt 261,632 W net=a|a
+e ~a/b4 transport-belt 260,632 W net=a|a
+e ~a/b5 transport-belt 259,632 W net=a|a
+e ~a/b6 transport-belt 258,632 W net=a|a
+e ~a/b7 transport-belt 257,632 W net=a|a
+e ~a/b8 transport-belt 256,632 W net=a|a
+e ~a/b9 transport-belt 255,632 W net=a|a
+e ~a/b10 transport-belt 254,632 net=a|a
+e ~a/b11 transport-belt 254,631 net=a|a
+e ~a/b12 transport-belt 254,630 net=a|a
+e ~a/b13 transport-belt 254,629 net=a|a
+e ~a/b14 transport-belt 254,628 net=a|a
+e ~a/b15 transport-belt 254,627 net=a|a
+e ~a/b16 transport-belt 254,626 net=a|a
+e ~a/b17 transport-belt 254,625 net=a|a
+e ~a/b18 transport-belt 254,624 net=a|a
+e ~a/b19 transport-belt 254,623 net=a|a
+e ~a/b20 transport-belt 254,622 net=a|a
+e ~a/b21 transport-belt 254,621 net=a|a
+e ~a/b22 transport-belt 254,620 net=a|a
+e ~a/b23 transport-belt 254,619 net=a|a
+e ~a/b24 transport-belt 254,618 net=a|a
+e ~a/b25 transport-belt 254,617 net=a|a
+e ~a/b26 transport-belt 254,616 net=a|a
+e ~a/b27 transport-belt 254,615 net=a|a
+e ~a/b28 transport-belt 254,614 net=a|a
+e ~a/b29 transport-belt 254,613 net=a|a
+e ~a/b30 transport-belt 254,612 net=a|a
+e ~a/b31 transport-belt 254,611 net=a|a
+e ~a/b32 transport-belt 254,610 net=a|a
+e ~a/b33 transport-belt 254,609 net=a|a
+e ~a/b34 transport-belt 254,608 net=a|a
+e ~a/b35 transport-belt 254,607 net=a|a
+e ~a/b36 transport-belt 254,606 net=a|a
+e ~a/b37 transport-belt 254,605 net=a|a
+e ~a/b38 transport-belt 254,604 net=a|a
+e ~a/b39 transport-belt 254,603 net=a|a
+e ~a/b40 transport-belt 254,602 net=a|a
+e ~a/b41 transport-belt 254,601 net=a|a
+e ~a/b42 transport-belt 254,600 net=a|a
+e ~a/b43 transport-belt 254,599 net=a|a
+e ~a/b44 transport-belt 254,598 net=a|a
+e ~a/b45 transport-belt 254,597 net=a|a
+e ~a/b46 transport-belt 254,596 net=a|a
+e ~a/b47 transport-belt 254,595 net=a|a
+e ~a/b48 transport-belt 254,594 net=a|a
+e ~a/b49 transport-belt 254,593 net=a|a
+e ~a/b50 transport-belt 254,592 net=a|a
+e ~a/b51 transport-belt 254,591 net=a|a
+e ~a/b52 transport-belt 254,590 net=a|a
+e ~a/b53 transport-belt 254,589 net=a|a
+e ~a/b54 transport-belt 254,588 net=a|a
+e ~a/b55 transport-belt 254,587 net=a|a
+e ~a/b56 transport-belt 254,586 net=a|a
+e ~a/b57 transport-belt 254,585 net=a|a
+e ~a/b58 transport-belt 254,584 net=a|a
+e ~a/b59 transport-belt 254,583 net=a|a
+e ~a/b60 transport-belt 254,582 net=a|a
+e ~a/b61 transport-belt 254,581 net=a|a
+e ~a/b62 transport-belt 254,580 net=a|a
+e ~a/b63 transport-belt 254,579 net=a|a
+e ~a/b64 transport-belt 254,578 net=a|a
+e ~a/b65 transport-belt 254,577 net=a|a
+e ~a/b66 transport-belt 254,576 net=a|a
+e ~a/b67 transport-belt 254,575 net=a|a
+e ~a/b68 transport-belt 254,574 net=a|a
+e ~a/b69 transport-belt 254,573 net=a|a
+e ~a/b70 transport-belt 254,572 net=a|a
+e ~a/b71 transport-belt 254,571 net=a|a
+e ~a/b72 transport-belt 254,570 net=a|a
+e ~a/b73 transport-belt 254,569 net=a|a
+e ~a/b74 transport-belt 254,568 net=a|a
+e ~a/b75 transport-belt 254,567 net=a|a
+e ~a/b76 transport-belt 254,566 net=a|a
+e ~a/b77 transport-belt 254,565 net=a|a
+e ~a/b78 transport-belt 254,564 net=a|a
+e ~a/b79 transport-belt 254,563 net=a|a
+e ~a/b80 transport-belt 254,562 net=a|a
+e ~a/b81 transport-belt 254,561 net=a|a
+e ~a/b82 transport-belt 254,560 net=a|a
+e ~a/b83 transport-belt 254,559 net=a|a
+e ~a/b84 transport-belt 254,558 net=a|a
+e ~a/b85 transport-belt 254,557 net=a|a
+e ~a/b86 transport-belt 254,556 net=a|a
+e ~a/b87 transport-belt 254,555 net=a|a
+e ~a/b88 transport-belt 254,554 net=a|a
+e ~a/b89 transport-belt 254,553 net=a|a
+e ~a/b90 transport-belt 254,552 net=a|a
+e ~a/b91 transport-belt 254,551 net=a|a
+e ~a/b92 transport-belt 254,550 net=a|a
+e ~a/b93 transport-belt 254,549 net=a|a
+e ~a/b94 transport-belt 254,548 net=a|a
+e ~a/b95 transport-belt 254,547 net=a|a
+e ~a/b96 transport-belt 254,546 net=a|a
+e ~a/b97 transport-belt 254,545 net=a|a
+e ~a/b98 transport-belt 254,544 net=a|a
+e ~a/b99 transport-belt 254,543 net=a|a
+e ~a/b100 transport-belt 254,542 net=a|a
+e ~a/b101 transport-belt 254,541 net=a|a
+e ~a/b102 transport-belt 254,540 net=a|a
+e ~a/b103 transport-belt 254,539 net=a|a
+e ~a/b104 transport-belt 254,538 net=a|a
+e ~a/b105 transport-belt 254,537 net=a|a
+e ~a/b106 transport-belt 254,536 net=a|a
+e ~a/b107 transport-belt 254,535 net=a|a
+e ~a/b108 transport-belt 254,534 net=a|a
+e ~a/b109 transport-belt 254,533 net=a|a
+e ~a/b110 transport-belt 254,532 net=a|a
+e ~a/b111 transport-belt 254,531 net=a|a
+e ~a/b112 transport-belt 254,530 net=a|a
+e ~a/b113 transport-belt 254,529 net=a|a
+e ~a/b114 transport-belt 254,528 net=a|a
+e ~a/b115 transport-belt 254,527 net=a|a
+e ~a/b116 transport-belt 254,526 net=a|a
+e ~a/b117 transport-belt 254,525 net=a|a
+e ~a/b118 transport-belt 254,524 net=a|a
+e ~a/b119 transport-belt 254,523 net=a|a
+e ~a/b120 transport-belt 254,522 net=a|a
+e ~a/b121 transport-belt 254,521 net=a|a
+e ~a/b122 transport-belt 254,520 net=a|a
+e ~a/b123 transport-belt 254,519 net=a|a
+e ~a/b124 transport-belt 254,518 net=a|a
+e ~a/b125 transport-belt 254,517 net=a|a
+e ~a/b126 transport-belt 254,516 net=a|a
+e ~a/b127 transport-belt 254,515 net=a|a
+e ~a/b128 transport-belt 254,514 net=a|a
+e ~a/b129 transport-belt 254,513 net=a|a
+e ~a/b130 transport-belt 254,512 net=a|a
+e ~a/b131 transport-belt 254,511 net=a|a
+e ~a/b132 transport-belt 254,510 net=a|a
+e ~a/b133 transport-belt 254,509 net=a|a
+e ~a/b134 transport-belt 254,508 net=a|a
+e ~a/b135 transport-belt 254,507 net=a|a
+e ~a/b136 transport-belt 254,506 net=a|a
+e ~a/b137 transport-belt 254,505 net=a|a
+e ~a/b138 transport-belt 254,504 net=a|a
+e ~a/b139 transport-belt 254,503 net=a|a
+e ~a/b140 transport-belt 254,502 net=a|a
+e ~a/b141 transport-belt 254,501 net=a|a
+e ~a/b142 transport-belt 254,500 W net=a|a
+e ~a/b143 transport-belt 253,500 W net=a|a
+e ~a/b144 transport-belt 252,500 W net=a|a
+e ~a/b145 transport-belt 245,500 net=a|a
+e ~a/b146 transport-belt 245,499 net=a|a
+e ~a/b147 transport-belt 245,498 net=a|a
+e ~a/b148 transport-belt 245,497 net=a|a
+e ~a/b149 transport-belt 245,496 net=a|a
+e ~a/b150 transport-belt 245,495 net=a|a
+e ~a/b151 transport-belt 245,494 net=a|a
+e ~a/b152 transport-belt 245,493 net=a|a
+e ~a/b153 transport-belt 245,492 net=a|a
+e ~a/b154 transport-belt 245,491 net=a|a
+e ~a/b155 transport-belt 245,490 net=a|a
+e ~a/b156 transport-belt 245,489 net=a|a
+e ~a/b157 transport-belt 245,488 net=a|a
+e ~a/b158 transport-belt 245,487 net=a|a
+e ~a/b159 transport-belt 245,486 net=a|a
+e ~a/b160 transport-belt 245,485 net=a|a
+e ~a/b161 transport-belt 245,484 net=a|a
+e ~a/b162 transport-belt 245,483 net=a|a
+e ~a/b163 transport-belt 245,482 net=a|a
+e ~a/b164 transport-belt 245,481 net=a|a
+e ~a/b165 transport-belt 245,480 net=a|a
+e ~a/b166 transport-belt 245,479 net=a|a
+e ~a/b167 transport-belt 245,478 net=a|a
+e ~a/b168 transport-belt 245,477 net=a|a
+e ~a/b169 transport-belt 245,476 net=a|a
+e ~a/b170 transport-belt 245,475 net=a|a
+e ~a/b171 transport-belt 245,474 net=a|a
+e ~a/b172 transport-belt 245,473 net=a|a
+e ~a/b173 transport-belt 245,472 net=a|a
+e ~a/b174 transport-belt 245,471 net=a|a
+e ~a/b175 transport-belt 245,470 net=a|a
+e ~a/b176 transport-belt 245,469 net=a|a
+e ~a/b177 transport-belt 245,468 net=a|a
+e ~a/b178 transport-belt 245,467 net=a|a
+e ~a/b179 transport-belt 245,466 net=a|a
+e ~a/b180 transport-belt 245,465 net=a|a
+e ~a/b181 transport-belt 245,464 net=a|a
+e ~a/b182 transport-belt 245,463 net=a|a
+e ~a/b183 transport-belt 245,462 net=a|a
+e ~a/b184 transport-belt 245,461 net=a|a
+e ~a/b185 transport-belt 245,460 net=a|a
+e ~a/b186 transport-belt 245,459 net=a|a
+e ~a/b187 transport-belt 245,458 net=a|a
+e ~a/b188 transport-belt 245,457 net=a|a
+e ~a/b189 transport-belt 245,456 net=a|a
+e ~a/b190 transport-belt 245,455 net=a|a
+e ~a/b191 transport-belt 245,454 net=a|a
+e ~a/b192 transport-belt 245,453 net=a|a
+e ~a/b193 transport-belt 245,452 net=a|a
+e ~a/b194 transport-belt 245,451 net=a|a
+e ~a/b195 transport-belt 245,450 net=a|a
+e ~a/b196 transport-belt 245,449 net=a|a
+e ~a/b197 transport-belt 245,448 net=a|a
+e ~a/b198 transport-belt 245,447 net=a|a
+e ~a/b199 transport-belt 245,446 net=a|a
+e ~a/b200 transport-belt 245,445 net=a|a
+e ~a/b201 transport-belt 245,444 net=a|a
+e ~a/b202 transport-belt 245,443 net=a|a
+e ~a/b203 transport-belt 245,442 net=a|a
+e ~a/b204 transport-belt 245,441 net=a|a
+e ~a/b205 transport-belt 245,440 net=a|a
+e ~a/b206 transport-belt 245,439 net=a|a
+e ~a/b207 transport-belt 245,438 net=a|a
+e ~a/b208 transport-belt 245,437 net=a|a
+e ~a/b209 transport-belt 245,436 net=a|a
+e ~a/b210 transport-belt 245,435 net=a|a
+e ~a/b211 transport-belt 245,434 net=a|a
+e ~a/b212 transport-belt 245,433 net=a|a
+e ~a/b213 transport-belt 245,432 net=a|a
+e ~a/b214 transport-belt 245,431 net=a|a
+e ~a/b215 transport-belt 245,430 net=a|a
+e ~a/b216 transport-belt 245,429 net=a|a
+e ~a/b217 transport-belt 245,428 net=a|a
+e ~a/b218 transport-belt 245,427 net=a|a
+e ~a/b219 transport-belt 245,426 net=a|a
+e ~a/b220 transport-belt 245,425 net=a|a
+e ~a/b221 transport-belt 245,424 net=a|a
+e ~a/b222 transport-belt 245,423 net=a|a
+e ~a/b223 transport-belt 245,422 net=a|a
+e ~a/b224 transport-belt 245,421 net=a|a
+e ~a/b225 transport-belt 245,420 net=a|a
+e ~a/b226 transport-belt 245,419 net=a|a
+e ~a/b227 transport-belt 245,418 net=a|a
+e ~a/b228 transport-belt 245,417 net=a|a
+e ~a/b229 transport-belt 245,416 net=a|a
+e ~a/b230 transport-belt 245,415 net=a|a
+e ~a/b231 transport-belt 245,414 net=a|a
+e ~a/b232 transport-belt 245,413 net=a|a
+e ~a/b233 transport-belt 245,412 net=a|a
+e ~a/b234 transport-belt 245,411 net=a|a
+e ~a/b235 transport-belt 245,410 net=a|a
+e ~a/b236 transport-belt 245,409 net=a|a
+e ~a/b237 transport-belt 245,408 net=a|a
+e ~a/b238 transport-belt 245,407 net=a|a
+e ~a/b239 transport-belt 245,406 net=a|a
+e ~a/b240 transport-belt 245,405 net=a|a
+e ~a/b241 transport-belt 245,404 net=a|a
+e ~a/b242 transport-belt 245,403 net=a|a
+e ~a/b243 transport-belt 245,402 net=a|a
+e ~a/b244 transport-belt 245,401 net=a|a
+e ~a/b245 transport-belt 245,400 net=a|a
+e ~a/b246 transport-belt 245,399 net=a|a
+e ~a/b247 transport-belt 245,398 net=a|a
+e ~a/b248 transport-belt 245,397 net=a|a
+e ~a/b249 transport-belt 245,396 net=a|a
+e ~a/b250 transport-belt 245,395 net=a|a
+e ~a/b251 transport-belt 245,394 net=a|a
+e ~a/b252 transport-belt 245,393 net=a|a
+e ~a/b253 transport-belt 245,392 net=a|a
+e ~a/b254 transport-belt 245,391 net=a|a
+e ~a/b255 transport-belt 245,390 net=a|a
+e ~a/b256 transport-belt 245,389 net=a|a
+e ~a/b257 transport-belt 245,388 net=a|a
+e ~a/b258 transport-belt 245,387 net=a|a
+e ~a/b259 transport-belt 245,386 net=a|a
+e ~a/b260 transport-belt 245,385 net=a|a
+e ~a/b261 transport-belt 245,384 net=a|a
+e ~a/b262 transport-belt 245,383 net=a|a
+e ~a/b263 transport-belt 245,382 net=a|a
+e ~a/b264 transport-belt 245,381 net=a|a
+e ~a/b265 transport-belt 245,380 net=a|a
+e ~a/b266 transport-belt 245,379 net=a|a
+e ~a/b267 transport-belt 245,378 net=a|a
+e ~a/b268 transport-belt 245,377 net=a|a
+e ~a/b269 transport-belt 245,376 net=a|a
+e ~a/b270 transport-belt 245,375 net=a|a
+e ~a/b271 transport-belt 245,374 net=a|a
+e ~a/b272 transport-belt 245,373 net=a|a
+e ~a/b273 transport-belt 245,372 net=a|a
+e ~a/b274 transport-belt 245,371 net=a|a
+e ~a/b275 transport-belt 245,370 net=a|a
+e ~a/b276 transport-belt 245,369 net=a|a
+e ~a/b277 transport-belt 245,368 net=a|a
+e ~a/b278 transport-belt 245,367 net=a|a
+e ~a/b279 transport-belt 245,366 net=a|a
+e ~a/b280 transport-belt 245,365 net=a|a
+e ~a/b281 transport-belt 245,364 net=a|a
+e ~a/b282 transport-belt 245,363 net=a|a
+e ~a/b283 transport-belt 245,362 net=a|a
+e ~a/b284 transport-belt 245,361 net=a|a
+e ~a/b285 transport-belt 245,360 net=a|a
+e ~a/b286 transport-belt 245,359 net=a|a
+e ~a/b287 transport-belt 245,358 net=a|a
+e ~a/b288 transport-belt 245,357 net=a|a
+e ~a/b289 transport-belt 245,356 net=a|a
+e ~a/b290 transport-belt 245,355 net=a|a
+e ~a/b291 transport-belt 245,354 net=a|a
+e ~a/b292 transport-belt 245,353 net=a|a
+e ~a/b293 transport-belt 245,352 net=a|a
+e ~a/b294 transport-belt 245,351 net=a|a
+e ~a/b295 transport-belt 245,350 net=a|a
+e ~a/b296 transport-belt 245,349 net=a|a
+e ~a/b297 transport-belt 245,348 net=a|a
+e ~a/b298 transport-belt 245,347 E net=a|a
+e ~a/b299 transport-belt 246,347 E net=a|a
+e ~a/b300 transport-belt 247,347 E net=a|a
+e ~a/b301 transport-belt 248,347 E net=a|a
+e ~a/b302 transport-belt 249,347 E net=a|a
+e ~a/b303 transport-belt 250,347 E net=a|a
+e ~a/b304 transport-belt 251,347 E net=a|a
+e ~a/b305 transport-belt 252,347 E net=a|a
+e ~a/b306 transport-belt 253,347 E net=a|a
+e ~a/b307 transport-belt 254,347 E net=a|a
+e ~a/b308 transport-belt 255,347 E net=a|a
+e ~a/b309 transport-belt 256,347 E net=a|a
+e ~a/b310 transport-belt 257,347 E net=a|a
+e ~a/b311 transport-belt 258,347 E net=a|a
+e ~a/b312 transport-belt 259,347 E net=a|a
+e ~a/b313 transport-belt 260,347 E net=a|a
+e ~a/b314 transport-belt 261,347 E net=a|a
+e ~a/b315 transport-belt 262,347 E net=a|a
+e ~a/b316 transport-belt 263,347 E net=a|a
+e ~a/b317 transport-belt 264,347 E net=a|a
+e ~a/b318 transport-belt 265,347 E net=a|a
+e ~a/b319 transport-belt 266,347 E net=a|a
+e ~a/b320 transport-belt 267,347 E net=a|a
+e ~a/b321 transport-belt 268,347 E net=a|a
+e ~a/b322 transport-belt 269,347 net=a|a
+e ~a/b323 transport-belt 269,346 net=a|a
+e ~a/b324 transport-belt 269,345 net=a|a
+e ~a/b325 transport-belt 269,344 net=a|a
+e ~a/b326 transport-belt 269,343 net=a|a
+e ~a/b327 transport-belt 269,342 net=a|a
+e ~a/b328 transport-belt 269,341 net=a|a
+e ~a/b329 transport-belt 269,340 net=a|a
+e ~a/b330 transport-belt 269,339 net=a|a
+e ~a/b331 transport-belt 269,338 net=a|a
+e ~a/b332 transport-belt 269,337 net=a|a
+e ~a/b333 transport-belt 269,336 net=a|a
+e ~a/b334 transport-belt 269,335 net=a|a
+e ~a/b335 transport-belt 269,334 net=a|a
+e ~a/b336 transport-belt 269,333 net=a|a
+e ~a/b337 transport-belt 269,332 net=a|a
+e ~a/b338 transport-belt 269,331 net=a|a
+e ~a/b339 transport-belt 269,330 net=a|a
+e ~a/b340 transport-belt 269,329 net=a|a
+e ~a/b341 transport-belt 269,328 net=a|a
+e ~a/b342 transport-belt 269,327 net=a|a
+e ~a/b343 transport-belt 269,326 net=a|a
+e ~a/b344 transport-belt 269,325 net=a|a
+e ~a/b345 transport-belt 269,324 net=a|a
+e ~a/b346 transport-belt 269,323 net=a|a
+e ~a/b347 transport-belt 269,322 net=a|a
+e ~a/b348 transport-belt 269,321 net=a|a
+e ~a/b349 transport-belt 269,320 net=a|a
+e ~a/b350 transport-belt 269,319 net=a|a
+e ~a/b351 transport-belt 269,318 net=a|a
+e ~a/b352 transport-belt 269,317 net=a|a
+e ~a/b353 transport-belt 269,316 net=a|a
+e ~a/b354 transport-belt 269,315 net=a|a
+e ~a/b355 transport-belt 269,314 net=a|a
+e ~a/b356 transport-belt 269,313 net=a|a
+e ~a/b357 transport-belt 269,312 net=a|a
+e ~a/b358 transport-belt 269,311 net=a|a
+e ~a/b359 transport-belt 269,310 net=a|a
+e ~a/b360 transport-belt 269,309 net=a|a
+e ~a/b361 transport-belt 269,308 net=a|a
+e ~a/b362 transport-belt 269,307 net=a|a
+e ~a/b363 transport-belt 269,306 net=a|a
+e ~a/b364 transport-belt 269,305 net=a|a
+e ~a/b365 transport-belt 269,304 net=a|a
+e ~a/b366 transport-belt 269,303 net=a|a
+e ~a/b367 transport-belt 269,302 net=a|a
+e ~a/b368 transport-belt 269,301 net=a|a
+e ~a/b369 transport-belt 269,300 net=a|a
+e ~a/b370 transport-belt 269,299 net=a|a
+e ~a/b371 transport-belt 269,298 net=a|a
+e ~a/b372 transport-belt 269,297 net=a|a
+e ~a/b373 transport-belt 269,296 net=a|a
+e ~a/b374 transport-belt 269,295 net=a|a
+e ~a/b375 transport-belt 269,294 net=a|a
+e ~a/b376 transport-belt 269,293 net=a|a
+e ~a/b377 transport-belt 269,292 net=a|a
+e ~a/b378 transport-belt 269,291 net=a|a
+e ~a/b379 transport-belt 269,290 net=a|a
+e ~a/b380 transport-belt 269,289 net=a|a
+e ~a/b381 transport-belt 269,288 net=a|a
+e ~a/b382 transport-belt 269,287 net=a|a
+e ~a/b383 transport-belt 269,286 net=a|a
+e ~a/b384 transport-belt 269,285 net=a|a
+e ~a/b385 transport-belt 269,284 net=a|a
+e ~a/b386 transport-belt 269,283 net=a|a
+e ~a/b387 transport-belt 269,282 net=a|a
+e ~a/b388 transport-belt 269,281 net=a|a
+e ~a/b389 transport-belt 269,280 net=a|a
+e ~a/b390 transport-belt 269,279 net=a|a
+e ~a/b391 transport-belt 269,278 net=a|a
+e ~a/b392 transport-belt 269,277 net=a|a
+e ~a/b393 transport-belt 269,276 net=a|a
+e ~a/b394 transport-belt 269,275 net=a|a
+e ~a/b395 transport-belt 269,274 net=a|a
+e ~a/b396 transport-belt 269,273 net=a|a
+e ~a/b397 transport-belt 269,272 net=a|a
+e ~a/b398 transport-belt 269,271 net=a|a
+e ~a/b399 transport-belt 269,270 net=a|a
+e ~a/b400 transport-belt 269,269 net=a|a
+e ~a/b401 transport-belt 269,268 net=a|a
+e ~a/b402 transport-belt 269,267 net=a|a
+e ~a/b403 transport-belt 269,266 net=a|a
+e ~a/b404 transport-belt 269,265 net=a|a
+e ~a/b405 transport-belt 269,264 net=a|a
+e ~a/b406 transport-belt 269,263 net=a|a
+e ~a/b407 transport-belt 269,262 net=a|a
+e ~a/b408 transport-belt 269,261 net=a|a
+e ~a/b409 transport-belt 269,260 net=a|a
+e ~a/b410 transport-belt 269,259 net=a|a
+e ~a/b411 transport-belt 269,258 net=a|a
+e ~a/b412 transport-belt 269,257 net=a|a
+e ~a/b413 transport-belt 269,256 net=a|a
+e ~a/b414 transport-belt 269,255 net=a|a
+e ~a/b415 transport-belt 269,254 net=a|a
+e ~a/b416 transport-belt 269,253 net=a|a
+e ~a/b417 transport-belt 269,252 net=a|a
+e ~a/b418 transport-belt 269,251 net=a|a
+e ~a/b419 transport-belt 269,250 net=a|a
+e ~a/b420 transport-belt 269,249 net=a|a
+e ~a/b421 transport-belt 269,248 net=a|a
+e ~a/b422 transport-belt 269,247 net=a|a
+e ~a/b423 transport-belt 269,246 net=a|a
+e ~a/b424 transport-belt 269,245 net=a|a
+e ~a/b425 transport-belt 269,244 net=a|a
+e ~a/b426 transport-belt 269,243 net=a|a
+e ~a/b427 transport-belt 269,242 net=a|a
+e ~a/b428 transport-belt 269,241 net=a|a
+e ~a/b429 transport-belt 269,240 net=a|a
+e ~a/b430 transport-belt 269,239 net=a|a
+e ~a/b431 transport-belt 269,238 net=a|a
+e ~a/b432 transport-belt 269,237 net=a|a
+e ~a/b433 transport-belt 269,236 net=a|a
+e ~a/b434 transport-belt 269,235 net=a|a
+e ~a/b435 transport-belt 269,234 net=a|a
+e ~a/b436 transport-belt 269,233 net=a|a
+e ~a/b437 transport-belt 269,232 net=a|a
+e ~a/b438 transport-belt 269,231 net=a|a
+e ~a/b439 transport-belt 269,230 net=a|a
+e ~a/b440 transport-belt 269,229 net=a|a
+e ~a/b441 transport-belt 269,228 net=a|a
+e ~a/b442 transport-belt 269,227 net=a|a
+e ~a/b443 transport-belt 269,226 net=a|a
+e ~a/b444 transport-belt 269,225 net=a|a
+e ~a/b445 transport-belt 269,224 net=a|a
+e ~a/b446 transport-belt 269,223 net=a|a
+e ~a/b447 transport-belt 269,222 net=a|a
+e ~a/b448 transport-belt 269,221 net=a|a
+e ~a/b449 transport-belt 269,220 net=a|a
+e ~a/b450 transport-belt 269,219 net=a|a
+e ~a/b451 transport-belt 269,218 net=a|a
+e ~a/b452 transport-belt 269,217 net=a|a
+e ~a/b453 transport-belt 269,216 net=a|a
+e ~a/b454 transport-belt 269,215 net=a|a
+e ~a/b455 transport-belt 269,214 net=a|a
+e ~a/b456 transport-belt 269,213 net=a|a
+e ~a/b457 transport-belt 269,212 net=a|a
+e ~a/b458 transport-belt 269,211 net=a|a
+e ~a/b459 transport-belt 269,210 net=a|a
+e ~a/b460 transport-belt 269,209 net=a|a
+e ~a/b461 transport-belt 269,208 net=a|a
+e ~a/b462 transport-belt 269,207 net=a|a
+e ~a/b463 transport-belt 269,206 net=a|a
+e ~a/b464 transport-belt 269,205 net=a|a
+e ~a/b465 transport-belt 269,204 net=a|a
+e ~a/b466 transport-belt 269,203 net=a|a
+e ~a/b467 transport-belt 269,202 net=a|a
+e ~a/b468 transport-belt 269,201 net=a|a
+e ~a/b469 transport-belt 269,200 net=a|a
+e ~a/b470 transport-belt 269,199 net=a|a
+e ~a/b471 transport-belt 269,198 net=a|a
+e ~a/b472 transport-belt 269,197 net=a|a
+e ~a/b473 transport-belt 269,196 net=a|a
+e ~a/b474 transport-belt 269,195 net=a|a
+e ~a/b475 transport-belt 269,194 net=a|a
+e ~a/b476 transport-belt 269,193 net=a|a
+e ~a/b477 transport-belt 269,192 net=a|a
+e ~a/b478 transport-belt 269,191 net=a|a
+e ~a/b479 transport-belt 269,190 net=a|a
+e ~a/b480 transport-belt 269,189 net=a|a
+e ~a/b481 transport-belt 269,188 net=a|a
+e ~a/b482 transport-belt 269,187 net=a|a
+e ~a/b483 transport-belt 269,186 net=a|a
+e ~a/b484 transport-belt 269,185 net=a|a
+e ~a/b485 transport-belt 269,184 net=a|a
+e ~a/b486 transport-belt 269,183 net=a|a
+e ~a/b487 transport-belt 269,182 net=a|a
+e ~a/b488 transport-belt 269,181 net=a|a
+e ~a/b489 transport-belt 269,180 net=a|a
+e ~a/b490 transport-belt 269,179 net=a|a
+e ~a/b491 transport-belt 269,178 net=a|a
+e ~a/b492 transport-belt 269,177 net=a|a
+e ~a/b493 transport-belt 269,176 net=a|a
+e ~a/b494 transport-belt 269,175 net=a|a
+e ~a/b495 transport-belt 269,174 net=a|a
+e ~a/b496 transport-belt 269,173 net=a|a
+e ~a/b497 transport-belt 269,172 net=a|a
+e ~a/b498 transport-belt 269,171 net=a|a
+e ~a/b499 transport-belt 269,170 net=a|a
+e ~a/b500 transport-belt 269,169 net=a|a
+e ~a/b501 transport-belt 269,168 net=a|a
+e ~a/b502 transport-belt 269,167 net=a|a
+e ~a/b503 transport-belt 269,166 net=a|a
+e ~a/b504 transport-belt 269,165 net=a|a
+e ~a/b505 transport-belt 269,164 net=a|a
+e ~a/b506 transport-belt 269,163 net=a|a
+e ~a/b507 transport-belt 269,162 net=a|a
+e ~a/b508 transport-belt 269,161 net=a|a
+e ~a/b509 transport-belt 269,160 net=a|a
+e ~a/b510 transport-belt 269,159 net=a|a
+e ~a/b511 transport-belt 269,158 net=a|a
+e ~a/b512 transport-belt 269,157 net=a|a
+e ~a/b513 transport-belt 269,156 net=a|a
+e ~a/b514 transport-belt 269,155 net=a|a
+e ~a/b515 transport-belt 269,154 net=a|a
+e ~a/b516 transport-belt 269,153 net=a|a
+e ~a/b517 transport-belt 269,152 net=a|a
+e ~a/b518 transport-belt 269,151 net=a|a
+e ~a/b519 transport-belt 269,150 net=a|a
+e ~a/b520 transport-belt 269,149 net=a|a
+e ~a/b521 transport-belt 269,148 net=a|a
+e ~a/b522 transport-belt 269,147 net=a|a
+e ~a/b523 transport-belt 269,146 net=a|a
+e ~a/b524 transport-belt 269,145 net=a|a
+e ~a/b525 transport-belt 269,144 net=a|a
+e ~a/b526 transport-belt 269,143 net=a|a
+e ~a/b527 transport-belt 269,142 net=a|a
+e ~a/b528 transport-belt 269,141 net=a|a
+e ~a/b529 transport-belt 269,140 net=a|a
+e ~a/b530 transport-belt 269,139 net=a|a
+e ~a/b531 transport-belt 269,138 net=a|a
+e ~a/b532 transport-belt 269,137 net=a|a
+e ~a/b533 transport-belt 269,136 net=a|a
+e ~a/b534 transport-belt 269,135 net=a|a
+e ~a/b535 transport-belt 269,134 net=a|a
+e ~a/b536 transport-belt 269,133 net=a|a
+e ~a/b537 transport-belt 269,132 net=a|a
+e ~a/b538 transport-belt 269,131 net=a|a
+e ~a/b539 transport-belt 269,130 net=a|a
+e ~a/b540 transport-belt 269,129 net=a|a
+e ~a/b541 transport-belt 269,128 net=a|a
+e ~a/b542 transport-belt 269,127 net=a|a
+e ~a/b543 transport-belt 269,126 net=a|a
+e ~a/b544 transport-belt 269,125 net=a|a
+e ~a/b545 transport-belt 269,124 net=a|a
+e ~a/b546 transport-belt 269,123 net=a|a
+e ~a/b547 transport-belt 269,122 net=a|a
+e ~a/b548 transport-belt 269,121 net=a|a
+e ~a/b549 transport-belt 269,120 net=a|a
+e ~a/b550 transport-belt 269,119 net=a|a
+e ~a/b551 transport-belt 269,118 net=a|a
+e ~a/b552 transport-belt 269,117 net=a|a
+e ~a/b553 transport-belt 269,116 net=a|a
+e ~a/b554 transport-belt 269,115 net=a|a
+e ~a/b555 transport-belt 269,114 net=a|a
+e ~a/b556 transport-belt 269,113 net=a|a
+e ~a/b557 transport-belt 269,112 net=a|a
+e ~a/b558 transport-belt 269,111 net=a|a
+e ~a/b559 transport-belt 269,110 net=a|a
+e ~a/b560 transport-belt 269,109 net=a|a
+e ~a/b561 transport-belt 269,108 net=a|a
+e ~a/b562 transport-belt 269,107 net=a|a
+e ~a/b563 transport-belt 269,106 net=a|a
+e ~a/b564 transport-belt 269,105 net=a|a
+e ~a/b565 transport-belt 269,104 net=a|a
+e ~a/b566 transport-belt 269,103 net=a|a
+e ~a/b567 transport-belt 269,102 net=a|a
+e ~a/b568 transport-belt 269,101 net=a|a
+e ~a/b569 transport-belt 269,100 net=a|a
+e ~a/b570 transport-belt 269,99 net=a|a
+e ~a/b571 transport-belt 269,98 net=a|a
+e ~a/b572 transport-belt 269,97 net=a|a
+e ~a/b573 transport-belt 269,96 net=a|a
+e ~a/b574 transport-belt 269,95 net=a|a
+e ~a/b575 transport-belt 269,94 net=a|a
+e ~a/b576 transport-belt 269,93 net=a|a
+e ~a/b577 transport-belt 269,92 net=a|a
+e ~a/b578 transport-belt 269,91 net=a|a
+e ~a/b579 transport-belt 269,90 net=a|a
+e ~a/b580 transport-belt 269,89 net=a|a
+e ~a/b581 transport-belt 269,88 net=a|a
+e ~a/b582 transport-belt 269,87 net=a|a
+e ~a/b583 transport-belt 269,86 net=a|a
+e ~a/b584 transport-belt 269,85 net=a|a
+e ~a/b585 transport-belt 269,84 net=a|a
+e ~a/b586 transport-belt 269,83 net=a|a
+e ~a/b587 transport-belt 269,82 net=a|a
+e ~a/b588 transport-belt 269,81 net=a|a
+e ~a/b589 transport-belt 269,80 net=a|a
+e ~a/b590 transport-belt 269,79 net=a|a
+e ~a/b591 transport-belt 269,78 net=a|a
+e ~a/b592 transport-belt 269,77 net=a|a
+e ~a/b593 transport-belt 269,76 net=a|a
+e ~a/b594 transport-belt 269,75 net=a|a
+e ~a/b595 transport-belt 269,74 net=a|a
+e ~a/b596 transport-belt 269,73 net=a|a
+e ~a/b597 transport-belt 269,72 net=a|a
+e ~a/b598 transport-belt 269,71 net=a|a
+e ~a/b599 transport-belt 269,70 net=a|a
+e ~a/b600 transport-belt 269,69 net=a|a
+e ~a/b601 transport-belt 269,68 net=a|a
+e ~a/b602 transport-belt 269,67 net=a|a
+e ~a/b603 transport-belt 269,66 E net=a|a
+e ~a/b604 transport-belt 276,66 E net=a|a
+e ~a/b605 transport-belt 277,66 E net=a|a
+e ~a/b606 transport-belt 278,66 E net=a|a
+e ~a/b607 transport-belt 279,66 E net=a|a
+e ~a/b608 transport-belt 280,66 E net=a|a
+e ~a/b609 transport-belt 281,66 E net=a|a
+e ~a/b610 transport-belt 282,66 net=a|a
+e ~a/b611 transport-belt 282,65 net=a|a
+e ~a/b612 transport-belt 282,64 net=a|a
+e ~a/b613 transport-belt 282,63 net=a|a
+e ~a/b614 transport-belt 282,62 net=a|a
+e ~a/b615 transport-belt 282,61 net=a|a
+e ~a/b616 transport-belt 282,60 net=a|a
+e ~a/b617 transport-belt 282,59 net=a|a
+e ~a/b618 transport-belt 282,58 net=a|a
+e ~a/b619 transport-belt 282,57 net=a|a
+e ~a/b620 transport-belt 282,56 net=a|a
+e ~a/b621 transport-belt 282,55 net=a|a
+e ~a/b622 transport-belt 282,54 net=a|a
+e ~a/b623 transport-belt 282,53 net=a|a
+e ~a/b624 transport-belt 282,52 net=a|a
+e ~a/b625 transport-belt 282,51 net=a|a
+e ~a/b626 transport-belt 282,50 net=a|a
+e ~a/b627 transport-belt 282,49 net=a|a
+e ~a/b628 transport-belt 282,48 net=a|a
+e ~a/b629 transport-belt 282,47 net=a|a
+e ~a/b630 transport-belt 282,46 net=a|a
+e ~a/b631 transport-belt 282,45 net=a|a
+e ~a/b632 transport-belt 282,44 net=a|a
+e ~a/b633 transport-belt 282,43 E net=a|a
+e ~a/b634 transport-belt 283,43 E net=a|a
+e ~a/b635 transport-belt 284,43 E net=a|a
+e ~a/b636 transport-belt 285,43 E net=a|a
+e ~a/b637 transport-belt 286,43 E net=a|a
+e ~a/b638 transport-belt 287,43 E net=a|a
+e ~a/b639 transport-belt 288,43 E net=a|a
+e ~a/b640 transport-belt 289,43 E net=a|a
+e ~a/b641 transport-belt 290,43 E net=a|a
+e ~a/b642 transport-belt 291,43 E net=a|a
+e ~a/b643 transport-belt 292,43 E net=a|a
+e ~a/b644 transport-belt 293,43 E net=a|a
+e ~a/b645 transport-belt 294,43 E net=a|a
+e ~a/b646 transport-belt 295,43 E net=a|a
+e ~a/b647 transport-belt 296,43 E net=a|a
+e ~a/b648 transport-belt 297,43 E net=a|a
+e ~a/b649 transport-belt 298,43 E net=a|a
+e ~a/b650 transport-belt 299,43 E net=a|a
+e ~a/b651 transport-belt 300,43 E net=a|a
+e ~a/b652 transport-belt 301,43 E net=a|a
+e ~a/b653 transport-belt 302,43 E net=a|a
+e ~a/b654 transport-belt 303,43 E net=a|a
+e ~a/b655 transport-belt 304,43 E net=a|a
+e ~a/b656 transport-belt 305,43 E net=a|a
+e ~a/b657 transport-belt 306,43 E net=a|a
+e ~a/b658 transport-belt 307,43 E net=a|a
+e ~a/b659 transport-belt 308,43 E net=a|a
+e ~a/b660 transport-belt 309,43 E net=a|a
+e ~a/b661 transport-belt 310,43 E net=a|a
+e ~a/b662 transport-belt 311,43 E net=a|a
+e ~a/b663 transport-belt 312,43 net=a|a
+e ~a/b664 transport-belt 312,42 net=a|a
+e ~a/b665 transport-belt 312,41 net=a|a
+e ~a/b666 transport-belt 312,34 W net=a|a
+e ~a/b667 transport-belt 305,34 W net=a|a
+e ~a/b668 transport-belt 304,34 W net=a|a
+e ~a/b669 transport-belt 303,34 W net=a|a
+e ~a/b670 transport-belt 302,34 W net=a|a
+e ~a/b671 transport-belt 301,34 W net=a|a
+e ~a/b672 transport-belt 300,34 W net=a|a
+e ~a/b673 transport-belt 299,34 W net=a|a
+e ~a/b674 transport-belt 298,34 W net=a|a
+e ~a/b675 transport-belt 297,34 W net=a|a
+e ~a/b676 transport-belt 296,34 W net=a|a
+e ~a/b677 transport-belt 295,34 W net=a|a
+e ~a/b678 transport-belt 294,34 W net=a|a
+e ~a/b679 transport-belt 293,34 W net=a|a
+e ~a/b680 transport-belt 292,34 W net=a|a
+e ~a/b681 transport-belt 291,34 W net=a|a
+e ~a/b682 transport-belt 290,34 W net=a|a
+e ~a/b683 transport-belt 289,34 W net=a|a
+e ~a/b684 transport-belt 288,34 W net=a|a
+e ~a/b685 transport-belt 287,34 W net=a|a
+e ~a/b686 transport-belt 286,34 W net=a|a
+e ~a/b687 transport-belt 285,34 W net=a|a
+e ~a/b688 transport-belt 284,34 W net=a|a
+e ~a/b689 transport-belt 283,34 W net=a|a
+e ~a/b690 transport-belt 282,34 W net=a|a
+e ~a/b691 transport-belt 281,34 W net=a|a
+e ~a/b692 transport-belt 261,653 W net=a|a
+e ~a/b693 transport-belt 260,653 W net=a|a
+e ~a/b694 transport-belt 259,653 W net=a|a
+e ~a/b695 transport-belt 258,653 W net=a|a
+e ~a/b696 transport-belt 257,653 W net=a|a
+e ~a/b697 transport-belt 256,653 net=a|a
+e ~a/b698 transport-belt 256,652 net=a|a
+e ~a/b699 transport-belt 256,651 net=a|a
+e ~a/b700 transport-belt 256,650 net=a|a
+e ~a/b701 transport-belt 256,649 net=a|a
+e ~a/b702 transport-belt 256,648 net=a|a
+e ~a/b703 transport-belt 256,647 net=a|a
+e ~a/b704 transport-belt 256,646 net=a|a
+e ~a/b705 transport-belt 256,645 net=a|a
+e ~a/b706 transport-belt 256,644 net=a|a
+e ~a/b707 transport-belt 256,643 net=a|a
+e ~a/b708 transport-belt 256,642 net=a|a
+e ~a/b709 transport-belt 256,641 net=a|a
+e ~a/b710 transport-belt 256,640 net=a|a
+e ~a/b711 transport-belt 256,639 net=a|a
+e ~a/b712 transport-belt 256,638 net=a|a
+e ~a/b713 transport-belt 256,637 net=a|a
+e ~a/b714 transport-belt 256,636 net=a|a
+e ~a/b715 transport-belt 256,635 net=a|a
+e ~a/b716 transport-belt 256,634 net=a|a
+e ~a/b717 transport-belt 256,633 net=a|a
+e ~a/u0 underground-belt 251,500 W net=a|a ug=in
+e ~a/u1 underground-belt 246,500 W net=a|a ug=out
+e ~a/u2 underground-belt 270,66 E net=a|a ug=in
+e ~a/u3 underground-belt 275,66 E net=a|a ug=out
+e ~a/u4 underground-belt 312,40 net=a|a ug=in
+e ~a/u5 underground-belt 312,35 net=a|a ug=out
+e ~a/u6 underground-belt 311,34 W net=a|a ug=in
+e ~a/u7 underground-belt 306,34 W net=a|a ug=out
+e ~b/b0 transport-belt 251,639 W net=b|b
+e ~b/b1 transport-belt 250,639 W net=b|b
+e ~b/b2 transport-belt 249,639 net=b|b
+e ~b/b3 transport-belt 249,638 net=b|b
+e ~b/b4 transport-belt 249,637 net=b|b
+e ~b/b5 transport-belt 249,636 net=b|b
+e ~b/b6 transport-belt 249,635 net=b|b
+e ~b/b7 transport-belt 249,634 net=b|b
+e ~b/b8 transport-belt 249,633 net=b|b
+e ~b/b9 transport-belt 249,632 net=b|b
+e ~b/b10 transport-belt 249,631 net=b|b
+e ~b/b11 transport-belt 249,630 net=b|b
+e ~b/b12 transport-belt 249,629 net=b|b
+e ~b/b13 transport-belt 249,628 net=b|b
+e ~b/b14 transport-belt 249,627 net=b|b
+e ~b/b15 transport-belt 249,626 net=b|b
+e ~b/b16 transport-belt 249,625 net=b|b
+e ~b/b17 transport-belt 249,624 net=b|b
+e ~b/b18 transport-belt 249,623 net=b|b
+e ~b/b19 transport-belt 249,622 net=b|b
+e ~b/b20 transport-belt 249,621 net=b|b
+e ~b/b21 transport-belt 249,620 net=b|b
+e ~b/b22 transport-belt 249,619 net=b|b
+e ~b/b23 transport-belt 249,618 net=b|b
+e ~b/b24 transport-belt 249,617 net=b|b
+e ~b/b25 transport-belt 249,616 net=b|b
+e ~b/b26 transport-belt 249,615 net=b|b
+e ~b/b27 transport-belt 249,614 net=b|b
+e ~b/b28 transport-belt 249,613 net=b|b
+e ~b/b29 transport-belt 249,612 net=b|b
+e ~b/b30 transport-belt 249,611 net=b|b
+e ~b/b31 transport-belt 249,610 net=b|b
+e ~b/b32 transport-belt 249,609 net=b|b
+e ~b/b33 transport-belt 249,608 net=b|b
+e ~b/b34 transport-belt 249,607 net=b|b
+e ~b/b35 transport-belt 249,606 net=b|b
+e ~b/b36 transport-belt 249,605 net=b|b
+e ~b/b37 transport-belt 249,604 net=b|b
+e ~b/b38 transport-belt 249,603 net=b|b
+e ~b/b39 transport-belt 249,596 net=b|b
+e ~b/b40 transport-belt 249,595 net=b|b
+e ~b/b41 transport-belt 249,594 net=b|b
+e ~b/b42 transport-belt 249,593 net=b|b
+e ~b/b43 transport-belt 249,592 net=b|b
+e ~b/b44 transport-belt 249,591 net=b|b
+e ~b/b45 transport-belt 249,590 net=b|b
+e ~b/b46 transport-belt 249,589 net=b|b
+e ~b/b47 transport-belt 249,588 net=b|b
+e ~b/b48 transport-belt 249,587 net=b|b
+e ~b/b49 transport-belt 249,586 net=b|b
+e ~b/b50 transport-belt 249,585 net=b|b
+e ~b/b51 transport-belt 249,584 net=b|b
+e ~b/b52 transport-belt 249,583 net=b|b
+e ~b/b53 transport-belt 249,582 net=b|b
+e ~b/b54 transport-belt 249,581 net=b|b
+e ~b/b55 transport-belt 249,580 net=b|b
+e ~b/b56 transport-belt 249,579 net=b|b
+e ~b/b57 transport-belt 249,578 net=b|b
+e ~b/b58 transport-belt 249,577 net=b|b
+e ~b/b59 transport-belt 249,576 net=b|b
+e ~b/b60 transport-belt 249,575 net=b|b
+e ~b/b61 transport-belt 249,574 net=b|b
+e ~b/b62 transport-belt 249,573 net=b|b
+e ~b/b63 transport-belt 249,572 net=b|b
+e ~b/b64 transport-belt 249,571 net=b|b
+e ~b/b65 transport-belt 249,570 net=b|b
+e ~b/b66 transport-belt 249,569 net=b|b
+e ~b/b67 transport-belt 249,568 net=b|b
+e ~b/b68 transport-belt 249,567 net=b|b
+e ~b/b69 transport-belt 249,566 net=b|b
+e ~b/b70 transport-belt 249,565 net=b|b
+e ~b/b71 transport-belt 249,564 net=b|b
+e ~b/b72 transport-belt 249,563 net=b|b
+e ~b/b73 transport-belt 249,562 net=b|b
+e ~b/b74 transport-belt 249,561 net=b|b
+e ~b/b75 transport-belt 249,560 net=b|b
+e ~b/b76 transport-belt 249,559 net=b|b
+e ~b/b77 transport-belt 249,558 net=b|b
+e ~b/b78 transport-belt 249,557 net=b|b
+e ~b/b79 transport-belt 249,556 net=b|b
+e ~b/b80 transport-belt 249,555 net=b|b
+e ~b/b81 transport-belt 249,554 net=b|b
+e ~b/b82 transport-belt 249,553 net=b|b
+e ~b/b83 transport-belt 249,552 net=b|b
+e ~b/b84 transport-belt 249,551 net=b|b
+e ~b/b85 transport-belt 249,550 net=b|b
+e ~b/b86 transport-belt 249,549 net=b|b
+e ~b/b87 transport-belt 249,548 net=b|b
+e ~b/b88 transport-belt 249,547 net=b|b
+e ~b/b89 transport-belt 249,546 net=b|b
+e ~b/b90 transport-belt 249,545 net=b|b
+e ~b/b91 transport-belt 249,544 net=b|b
+e ~b/b92 transport-belt 249,543 net=b|b
+e ~b/b93 transport-belt 249,542 net=b|b
+e ~b/b94 transport-belt 249,541 net=b|b
+e ~b/b95 transport-belt 249,540 net=b|b
+e ~b/b96 transport-belt 249,539 net=b|b
+e ~b/b97 transport-belt 249,538 net=b|b
+e ~b/b98 transport-belt 249,537 net=b|b
+e ~b/b99 transport-belt 249,536 net=b|b
+e ~b/b100 transport-belt 249,535 net=b|b
+e ~b/b101 transport-belt 249,534 net=b|b
+e ~b/b102 transport-belt 249,533 net=b|b
+e ~b/b103 transport-belt 249,532 net=b|b
+e ~b/b104 transport-belt 249,531 net=b|b
+e ~b/b105 transport-belt 249,530 net=b|b
+e ~b/b106 transport-belt 249,529 net=b|b
+e ~b/b107 transport-belt 249,528 net=b|b
+e ~b/b108 transport-belt 249,527 net=b|b
+e ~b/b109 transport-belt 249,526 net=b|b
+e ~b/b110 transport-belt 249,525 net=b|b
+e ~b/b111 transport-belt 249,524 net=b|b
+e ~b/b112 transport-belt 249,523 net=b|b
+e ~b/b113 transport-belt 249,522 net=b|b
+e ~b/b114 transport-belt 249,521 net=b|b
+e ~b/b115 transport-belt 249,520 net=b|b
+e ~b/b116 transport-belt 249,519 net=b|b
+e ~b/b117 transport-belt 249,518 net=b|b
+e ~b/b118 transport-belt 249,517 net=b|b
+e ~b/b119 transport-belt 249,516 net=b|b
+e ~b/b120 transport-belt 249,515 net=b|b
+e ~b/b121 transport-belt 249,514 net=b|b
+e ~b/b122 transport-belt 249,513 net=b|b
+e ~b/b123 transport-belt 249,512 net=b|b
+e ~b/b124 transport-belt 249,511 net=b|b
+e ~b/b125 transport-belt 249,510 net=b|b
+e ~b/b126 transport-belt 249,509 net=b|b
+e ~b/b127 transport-belt 249,508 net=b|b
+e ~b/b128 transport-belt 249,507 net=b|b
+e ~b/b129 transport-belt 249,506 net=b|b
+e ~b/b130 transport-belt 249,505 net=b|b
+e ~b/b131 transport-belt 249,504 net=b|b
+e ~b/b132 transport-belt 249,503 net=b|b
+e ~b/b133 transport-belt 249,502 net=b|b
+e ~b/b134 transport-belt 249,501 net=b|b
+e ~b/b135 transport-belt 249,500 net=b|b
+e ~b/b136 transport-belt 249,499 net=b|b
+e ~b/b137 transport-belt 249,498 net=b|b
+e ~b/b138 transport-belt 249,497 net=b|b
+e ~b/b139 transport-belt 249,496 net=b|b
+e ~b/b140 transport-belt 249,495 net=b|b
+e ~b/b141 transport-belt 249,494 net=b|b
+e ~b/b142 transport-belt 249,493 net=b|b
+e ~b/b143 transport-belt 249,492 net=b|b
+e ~b/b144 transport-belt 249,491 net=b|b
+e ~b/b145 transport-belt 249,490 net=b|b
+e ~b/b146 transport-belt 249,489 net=b|b
+e ~b/b147 transport-belt 249,488 net=b|b
+e ~b/b148 transport-belt 249,487 net=b|b
+e ~b/b149 transport-belt 249,486 net=b|b
+e ~b/b150 transport-belt 249,479 net=b|b
+e ~b/b151 transport-belt 249,478 net=b|b
+e ~b/b152 transport-belt 249,477 net=b|b
+e ~b/b153 transport-belt 249,476 net=b|b
+e ~b/b154 transport-belt 249,475 net=b|b
+e ~b/b155 transport-belt 249,474 net=b|b
+e ~b/b156 transport-belt 249,473 net=b|b
+e ~b/b157 transport-belt 249,472 net=b|b
+e ~b/b158 transport-belt 249,471 net=b|b
+e ~b/b159 transport-belt 249,470 net=b|b
+e ~b/b160 transport-belt 249,469 net=b|b
+e ~b/b161 transport-belt 249,468 net=b|b
+e ~b/b162 transport-belt 249,467 net=b|b
+e ~b/b163 transport-belt 249,466 net=b|b
+e ~b/b164 transport-belt 249,465 net=b|b
+e ~b/b165 transport-belt 249,464 net=b|b
+e ~b/b166 transport-belt 249,463 net=b|b
+e ~b/b167 transport-belt 249,462 net=b|b
+e ~b/b168 transport-belt 249,461 net=b|b
+e ~b/b169 transport-belt 249,460 net=b|b
+e ~b/b170 transport-belt 249,459 net=b|b
+e ~b/b171 transport-belt 249,458 net=b|b
+e ~b/b172 transport-belt 249,457 net=b|b
+e ~b/b173 transport-belt 249,456 net=b|b
+e ~b/b174 transport-belt 249,455 net=b|b
+e ~b/b175 transport-belt 249,454 net=b|b
+e ~b/b176 transport-belt 249,453 net=b|b
+e ~b/b177 transport-belt 249,452 net=b|b
+e ~b/b178 transport-belt 249,451 net=b|b
+e ~b/b179 transport-belt 249,450 net=b|b
+e ~b/b180 transport-belt 249,449 net=b|b
+e ~b/b181 transport-belt 249,448 net=b|b
+e ~b/b182 transport-belt 249,447 net=b|b
+e ~b/b183 transport-belt 249,446 net=b|b
+e ~b/b184 transport-belt 249,445 net=b|b
+e ~b/b185 transport-belt 249,444 net=b|b
+e ~b/b186 transport-belt 249,443 net=b|b
+e ~b/b187 transport-belt 249,442 net=b|b
+e ~b/b188 transport-belt 249,441 net=b|b
+e ~b/b189 transport-belt 249,440 net=b|b
+e ~b/b190 transport-belt 249,439 net=b|b
+e ~b/b191 transport-belt 249,438 net=b|b
+e ~b/b192 transport-belt 249,437 net=b|b
+e ~b/b193 transport-belt 249,436 net=b|b
+e ~b/b194 transport-belt 249,435 net=b|b
+e ~b/b195 transport-belt 249,434 net=b|b
+e ~b/b196 transport-belt 249,433 net=b|b
+e ~b/b197 transport-belt 249,432 net=b|b
+e ~b/b198 transport-belt 249,431 net=b|b
+e ~b/b199 transport-belt 249,430 net=b|b
+e ~b/b200 transport-belt 249,429 net=b|b
+e ~b/b201 transport-belt 249,428 net=b|b
+e ~b/b202 transport-belt 249,427 net=b|b
+e ~b/b203 transport-belt 249,426 net=b|b
+e ~b/b204 transport-belt 249,425 net=b|b
+e ~b/b205 transport-belt 249,424 net=b|b
+e ~b/b206 transport-belt 249,423 net=b|b
+e ~b/b207 transport-belt 249,422 net=b|b
+e ~b/b208 transport-belt 249,421 net=b|b
+e ~b/b209 transport-belt 249,420 E net=b|b
+e ~b/b210 transport-belt 250,420 E net=b|b
+e ~b/b211 transport-belt 251,420 E net=b|b
+e ~b/b212 transport-belt 252,420 E net=b|b
+e ~b/b213 transport-belt 253,420 E net=b|b
+e ~b/b214 transport-belt 254,420 E net=b|b
+e ~b/b215 transport-belt 255,420 E net=b|b
+e ~b/b216 transport-belt 256,420 E net=b|b
+e ~b/b217 transport-belt 257,420 E net=b|b
+e ~b/b218 transport-belt 258,420 E net=b|b
+e ~b/b219 transport-belt 259,420 E net=b|b
+e ~b/b220 transport-belt 260,420 E net=b|b
+e ~b/b221 transport-belt 261,420 E net=b|b
+e ~b/b222 transport-belt 262,420 E net=b|b
+e ~b/b223 transport-belt 263,420 E net=b|b
+e ~b/b224 transport-belt 264,420 E net=b|b
+e ~b/b225 transport-belt 265,420 E net=b|b
+e ~b/b226 transport-belt 266,420 E net=b|b
+e ~b/b227 transport-belt 267,420 E net=b|b
+e ~b/b228 transport-belt 268,420 E net=b|b
+e ~b/b229 transport-belt 269,420 E net=b|b
+e ~b/b230 transport-belt 270,420 E net=b|b
+e ~b/b231 transport-belt 271,420 net=b|b
+e ~b/b232 transport-belt 271,419 net=b|b
+e ~b/b233 transport-belt 271,418 net=b|b
+e ~b/b234 transport-belt 271,417 net=b|b
+e ~b/b235 transport-belt 271,416 net=b|b
+e ~b/b236 transport-belt 271,415 net=b|b
+e ~b/b237 transport-belt 271,414 net=b|b
+e ~b/b238 transport-belt 271,413 net=b|b
+e ~b/b239 transport-belt 271,412 net=b|b
+e ~b/b240 transport-belt 271,411 net=b|b
+e ~b/b241 transport-belt 271,410 net=b|b
+e ~b/b242 transport-belt 271,409 net=b|b
+e ~b/b243 transport-belt 271,408 net=b|b
+e ~b/b244 transport-belt 271,407 net=b|b
+e ~b/b245 transport-belt 271,406 net=b|b
+e ~b/b246 transport-belt 271,405 net=b|b
+e ~b/b247 transport-belt 271,404 net=b|b
+e ~b/b248 transport-belt 271,403 net=b|b
+e ~b/b249 transport-belt 271,402 net=b|b
+e ~b/b250 transport-belt 271,401 net=b|b
+e ~b/b251 transport-belt 271,400 net=b|b
+e ~b/b252 transport-belt 271,399 net=b|b
+e ~b/b253 transport-belt 271,398 net=b|b
+e ~b/b254 transport-belt 271,397 net=b|b
+e ~b/b255 transport-belt 271,396 net=b|b
+e ~b/b256 transport-belt 271,395 net=b|b
+e ~b/b257 transport-belt 271,394 net=b|b
+e ~b/b258 transport-belt 271,393 net=b|b
+e ~b/b259 transport-belt 271,392 net=b|b
+e ~b/b260 transport-belt 271,391 net=b|b
+e ~b/b261 transport-belt 271,390 net=b|b
+e ~b/b262 transport-belt 271,389 net=b|b
+e ~b/b263 transport-belt 271,388 net=b|b
+e ~b/b264 transport-belt 271,387 net=b|b
+e ~b/b265 transport-belt 271,386 net=b|b
+e ~b/b266 transport-belt 271,385 net=b|b
+e ~b/b267 transport-belt 271,384 net=b|b
+e ~b/b268 transport-belt 271,383 net=b|b
+e ~b/b269 transport-belt 271,382 net=b|b
+e ~b/b270 transport-belt 271,381 net=b|b
+e ~b/b271 transport-belt 271,380 net=b|b
+e ~b/b272 transport-belt 271,379 net=b|b
+e ~b/b273 transport-belt 271,378 net=b|b
+e ~b/b274 transport-belt 271,377 net=b|b
+e ~b/b275 transport-belt 271,376 net=b|b
+e ~b/b276 transport-belt 271,375 net=b|b
+e ~b/b277 transport-belt 271,374 net=b|b
+e ~b/b278 transport-belt 271,373 net=b|b
+e ~b/b279 transport-belt 271,372 net=b|b
+e ~b/b280 transport-belt 271,371 net=b|b
+e ~b/b281 transport-belt 271,370 net=b|b
+e ~b/b282 transport-belt 271,369 net=b|b
+e ~b/b283 transport-belt 271,368 net=b|b
+e ~b/b284 transport-belt 271,367 net=b|b
+e ~b/b285 transport-belt 271,366 net=b|b
+e ~b/b286 transport-belt 271,365 net=b|b
+e ~b/b287 transport-belt 271,364 net=b|b
+e ~b/b288 transport-belt 271,363 net=b|b
+e ~b/b289 transport-belt 271,362 net=b|b
+e ~b/b290 transport-belt 271,361 net=b|b
+e ~b/b291 transport-belt 271,360 net=b|b
+e ~b/b292 transport-belt 271,359 net=b|b
+e ~b/b293 transport-belt 271,358 net=b|b
+e ~b/b294 transport-belt 271,357 net=b|b
+e ~b/b295 transport-belt 271,356 net=b|b
+e ~b/b296 transport-belt 271,355 net=b|b
+e ~b/b297 transport-belt 271,354 net=b|b
+e ~b/b298 transport-belt 271,347 net=b|b
+e ~b/b299 transport-belt 271,346 net=b|b
+e ~b/b300 transport-belt 271,345 net=b|b
+e ~b/b301 transport-belt 271,344 net=b|b
+e ~b/b302 transport-belt 271,343 net=b|b
+e ~b/b303 transport-belt 271,342 net=b|b
+e ~b/b304 transport-belt 271,341 net=b|b
+e ~b/b305 transport-belt 271,340 net=b|b
+e ~b/b306 transport-belt 271,339 net=b|b
+e ~b/b307 transport-belt 271,338 net=b|b
+e ~b/b308 transport-belt 271,337 net=b|b
+e ~b/b309 transport-belt 271,336 net=b|b
+e ~b/b310 transport-belt 271,335 net=b|b
+e ~b/b311 transport-belt 271,334 net=b|b
+e ~b/b312 transport-belt 271,333 net=b|b
+e ~b/b313 transport-belt 271,332 net=b|b
+e ~b/b314 transport-belt 271,331 net=b|b
+e ~b/b315 transport-belt 271,330 net=b|b
+e ~b/b316 transport-belt 271,329 net=b|b
+e ~b/b317 transport-belt 271,328 net=b|b
+e ~b/b318 transport-belt 271,327 net=b|b
+e ~b/b319 transport-belt 271,326 net=b|b
+e ~b/b320 transport-belt 271,325 net=b|b
+e ~b/b321 transport-belt 271,324 net=b|b
+e ~b/b322 transport-belt 271,323 net=b|b
+e ~b/b323 transport-belt 271,322 net=b|b
+e ~b/b324 transport-belt 271,321 net=b|b
+e ~b/b325 transport-belt 271,320 net=b|b
+e ~b/b326 transport-belt 271,319 net=b|b
+e ~b/b327 transport-belt 271,318 net=b|b
+e ~b/b328 transport-belt 271,317 net=b|b
+e ~b/b329 transport-belt 271,316 net=b|b
+e ~b/b330 transport-belt 271,315 net=b|b
+e ~b/b331 transport-belt 271,314 net=b|b
+e ~b/b332 transport-belt 271,313 net=b|b
+e ~b/b333 transport-belt 271,312 net=b|b
+e ~b/b334 transport-belt 271,311 net=b|b
+e ~b/b335 transport-belt 271,310 net=b|b
+e ~b/b336 transport-belt 271,309 net=b|b
+e ~b/b337 transport-belt 271,308 net=b|b
+e ~b/b338 transport-belt 271,307 net=b|b
+e ~b/b339 transport-belt 271,306 net=b|b
+e ~b/b340 transport-belt 271,305 net=b|b
+e ~b/b341 transport-belt 271,304 net=b|b
+e ~b/b342 transport-belt 271,303 net=b|b
+e ~b/b343 transport-belt 271,302 net=b|b
+e ~b/b344 transport-belt 271,301 net=b|b
+e ~b/b345 transport-belt 271,300 net=b|b
+e ~b/b346 transport-belt 271,299 net=b|b
+e ~b/b347 transport-belt 271,298 net=b|b
+e ~b/b348 transport-belt 271,297 net=b|b
+e ~b/b349 transport-belt 271,296 net=b|b
+e ~b/b350 transport-belt 271,295 net=b|b
+e ~b/b351 transport-belt 271,294 net=b|b
+e ~b/b352 transport-belt 271,293 net=b|b
+e ~b/b353 transport-belt 271,292 net=b|b
+e ~b/b354 transport-belt 271,291 net=b|b
+e ~b/b355 transport-belt 271,290 net=b|b
+e ~b/b356 transport-belt 271,289 net=b|b
+e ~b/b357 transport-belt 271,288 net=b|b
+e ~b/b358 transport-belt 271,287 net=b|b
+e ~b/b359 transport-belt 271,286 net=b|b
+e ~b/b360 transport-belt 271,285 net=b|b
+e ~b/b361 transport-belt 271,284 net=b|b
+e ~b/b362 transport-belt 271,283 net=b|b
+e ~b/b363 transport-belt 271,282 net=b|b
+e ~b/b364 transport-belt 271,281 net=b|b
+e ~b/b365 transport-belt 271,280 net=b|b
+e ~b/b366 transport-belt 271,279 net=b|b
+e ~b/b367 transport-belt 271,278 net=b|b
+e ~b/b368 transport-belt 271,277 net=b|b
+e ~b/b369 transport-belt 271,276 net=b|b
+e ~b/b370 transport-belt 271,275 net=b|b
+e ~b/b371 transport-belt 271,274 net=b|b
+e ~b/b372 transport-belt 271,273 net=b|b
+e ~b/b373 transport-belt 271,272 net=b|b
+e ~b/b374 transport-belt 271,271 net=b|b
+e ~b/b375 transport-belt 271,270 net=b|b
+e ~b/b376 transport-belt 271,269 net=b|b
+e ~b/b377 transport-belt 271,268 net=b|b
+e ~b/b378 transport-belt 271,267 net=b|b
+e ~b/b379 transport-belt 271,266 net=b|b
+e ~b/b380 transport-belt 271,265 net=b|b
+e ~b/b381 transport-belt 271,264 net=b|b
+e ~b/b382 transport-belt 271,263 net=b|b
+e ~b/b383 transport-belt 271,262 net=b|b
+e ~b/b384 transport-belt 271,261 net=b|b
+e ~b/b385 transport-belt 271,260 net=b|b
+e ~b/b386 transport-belt 271,259 net=b|b
+e ~b/b387 transport-belt 271,258 net=b|b
+e ~b/b388 transport-belt 271,257 net=b|b
+e ~b/b389 transport-belt 271,256 net=b|b
+e ~b/b390 transport-belt 271,255 net=b|b
+e ~b/b391 transport-belt 271,254 net=b|b
+e ~b/b392 transport-belt 271,253 net=b|b
+e ~b/b393 transport-belt 271,252 net=b|b
+e ~b/b394 transport-belt 271,251 net=b|b
+e ~b/b395 transport-belt 271,250 net=b|b
+e ~b/b396 transport-belt 271,249 net=b|b
+e ~b/b397 transport-belt 271,248 net=b|b
+e ~b/b398 transport-belt 271,247 net=b|b
+e ~b/b399 transport-belt 271,246 net=b|b
+e ~b/b400 transport-belt 271,245 net=b|b
+e ~b/b401 transport-belt 271,244 net=b|b
+e ~b/b402 transport-belt 271,243 net=b|b
+e ~b/b403 transport-belt 271,242 net=b|b
+e ~b/b404 transport-belt 271,241 net=b|b
+e ~b/b405 transport-belt 271,240 net=b|b
+e ~b/b406 transport-belt 271,239 net=b|b
+e ~b/b407 transport-belt 271,238 net=b|b
+e ~b/b408 transport-belt 271,237 net=b|b
+e ~b/b409 transport-belt 271,236 net=b|b
+e ~b/b410 transport-belt 271,235 net=b|b
+e ~b/b411 transport-belt 271,234 net=b|b
+e ~b/b412 transport-belt 271,233 net=b|b
+e ~b/b413 transport-belt 271,232 net=b|b
+e ~b/b414 transport-belt 271,231 net=b|b
+e ~b/b415 transport-belt 271,230 net=b|b
+e ~b/b416 transport-belt 271,229 net=b|b
+e ~b/b417 transport-belt 271,228 net=b|b
+e ~b/b418 transport-belt 271,227 net=b|b
+e ~b/b419 transport-belt 271,226 net=b|b
+e ~b/b420 transport-belt 271,225 net=b|b
+e ~b/b421 transport-belt 271,224 net=b|b
+e ~b/b422 transport-belt 271,223 net=b|b
+e ~b/b423 transport-belt 271,222 net=b|b
+e ~b/b424 transport-belt 271,221 net=b|b
+e ~b/b425 transport-belt 271,220 net=b|b
+e ~b/b426 transport-belt 271,219 net=b|b
+e ~b/b427 transport-belt 271,218 net=b|b
+e ~b/b428 transport-belt 271,217 net=b|b
+e ~b/b429 transport-belt 271,216 net=b|b
+e ~b/b430 transport-belt 271,215 net=b|b
+e ~b/b431 transport-belt 271,214 net=b|b
+e ~b/b432 transport-belt 271,213 net=b|b
+e ~b/b433 transport-belt 271,212 net=b|b
+e ~b/b434 transport-belt 271,211 net=b|b
+e ~b/b435 transport-belt 271,210 net=b|b
+e ~b/b436 transport-belt 271,209 net=b|b
+e ~b/b437 transport-belt 271,208 net=b|b
+e ~b/b438 transport-belt 271,207 net=b|b
+e ~b/b439 transport-belt 271,206 net=b|b
+e ~b/b440 transport-belt 271,205 net=b|b
+e ~b/b441 transport-belt 271,204 net=b|b
+e ~b/b442 transport-belt 271,203 net=b|b
+e ~b/b443 transport-belt 271,202 net=b|b
+e ~b/b444 transport-belt 271,201 net=b|b
+e ~b/b445 transport-belt 271,200 net=b|b
+e ~b/b446 transport-belt 271,199 net=b|b
+e ~b/b447 transport-belt 271,198 net=b|b
+e ~b/b448 transport-belt 271,197 net=b|b
+e ~b/b449 transport-belt 271,196 net=b|b
+e ~b/b450 transport-belt 271,195 net=b|b
+e ~b/b451 transport-belt 271,194 net=b|b
+e ~b/b452 transport-belt 271,193 net=b|b
+e ~b/b453 transport-belt 271,192 net=b|b
+e ~b/b454 transport-belt 271,191 net=b|b
+e ~b/b455 transport-belt 271,190 net=b|b
+e ~b/b456 transport-belt 271,189 net=b|b
+e ~b/b457 transport-belt 271,188 net=b|b
+e ~b/b458 transport-belt 271,187 net=b|b
+e ~b/b459 transport-belt 271,186 net=b|b
+e ~b/b460 transport-belt 271,185 net=b|b
+e ~b/b461 transport-belt 271,184 net=b|b
+e ~b/b462 transport-belt 271,183 net=b|b
+e ~b/b463 transport-belt 271,182 net=b|b
+e ~b/b464 transport-belt 271,181 net=b|b
+e ~b/b465 transport-belt 271,180 net=b|b
+e ~b/b466 transport-belt 271,179 net=b|b
+e ~b/b467 transport-belt 271,178 net=b|b
+e ~b/b468 transport-belt 271,177 net=b|b
+e ~b/b469 transport-belt 271,176 net=b|b
+e ~b/b470 transport-belt 271,175 net=b|b
+e ~b/b471 transport-belt 271,174 net=b|b
+e ~b/b472 transport-belt 271,173 net=b|b
+e ~b/b473 transport-belt 271,172 net=b|b
+e ~b/b474 transport-belt 271,171 net=b|b
+e ~b/b475 transport-belt 271,170 net=b|b
+e ~b/b476 transport-belt 271,169 net=b|b
+e ~b/b477 transport-belt 271,168 net=b|b
+e ~b/b478 transport-belt 271,167 net=b|b
+e ~b/b479 transport-belt 271,166 net=b|b
+e ~b/b480 transport-belt 271,165 net=b|b
+e ~b/b481 transport-belt 271,164 net=b|b
+e ~b/b482 transport-belt 271,163 net=b|b
+e ~b/b483 transport-belt 271,162 net=b|b
+e ~b/b484 transport-belt 271,161 net=b|b
+e ~b/b485 transport-belt 271,160 net=b|b
+e ~b/b486 transport-belt 271,159 net=b|b
+e ~b/b487 transport-belt 271,158 net=b|b
+e ~b/b488 transport-belt 271,157 net=b|b
+e ~b/b489 transport-belt 271,156 net=b|b
+e ~b/b490 transport-belt 271,155 net=b|b
+e ~b/b491 transport-belt 271,154 net=b|b
+e ~b/b492 transport-belt 271,153 net=b|b
+e ~b/b493 transport-belt 271,152 net=b|b
+e ~b/b494 transport-belt 271,151 net=b|b
+e ~b/b495 transport-belt 271,150 net=b|b
+e ~b/b496 transport-belt 271,149 net=b|b
+e ~b/b497 transport-belt 271,148 net=b|b
+e ~b/b498 transport-belt 271,147 net=b|b
+e ~b/b499 transport-belt 271,146 net=b|b
+e ~b/b500 transport-belt 271,145 net=b|b
+e ~b/b501 transport-belt 271,144 net=b|b
+e ~b/b502 transport-belt 271,143 net=b|b
+e ~b/b503 transport-belt 271,142 net=b|b
+e ~b/b504 transport-belt 271,141 net=b|b
+e ~b/b505 transport-belt 271,140 net=b|b
+e ~b/b506 transport-belt 271,139 net=b|b
+e ~b/b507 transport-belt 271,138 net=b|b
+e ~b/b508 transport-belt 271,137 net=b|b
+e ~b/b509 transport-belt 271,136 net=b|b
+e ~b/b510 transport-belt 271,135 net=b|b
+e ~b/b511 transport-belt 271,134 net=b|b
+e ~b/b512 transport-belt 271,133 net=b|b
+e ~b/b513 transport-belt 271,132 net=b|b
+e ~b/b514 transport-belt 271,131 net=b|b
+e ~b/b515 transport-belt 271,130 net=b|b
+e ~b/b516 transport-belt 271,129 net=b|b
+e ~b/b517 transport-belt 271,128 net=b|b
+e ~b/b518 transport-belt 271,127 net=b|b
+e ~b/b519 transport-belt 271,126 net=b|b
+e ~b/b520 transport-belt 271,125 net=b|b
+e ~b/b521 transport-belt 271,124 net=b|b
+e ~b/b522 transport-belt 271,123 net=b|b
+e ~b/b523 transport-belt 271,122 net=b|b
+e ~b/b524 transport-belt 271,121 net=b|b
+e ~b/b525 transport-belt 271,120 net=b|b
+e ~b/b526 transport-belt 271,119 net=b|b
+e ~b/b527 transport-belt 271,118 net=b|b
+e ~b/b528 transport-belt 271,117 net=b|b
+e ~b/b529 transport-belt 271,116 net=b|b
+e ~b/b530 transport-belt 271,115 net=b|b
+e ~b/b531 transport-belt 271,114 net=b|b
+e ~b/b532 transport-belt 271,113 net=b|b
+e ~b/b533 transport-belt 271,112 net=b|b
+e ~b/b534 transport-belt 271,111 net=b|b
+e ~b/b535 transport-belt 271,110 net=b|b
+e ~b/b536 transport-belt 271,109 net=b|b
+e ~b/b537 transport-belt 271,108 net=b|b
+e ~b/b538 transport-belt 271,107 net=b|b
+e ~b/b539 transport-belt 271,106 net=b|b
+e ~b/b540 transport-belt 271,105 net=b|b
+e ~b/b541 transport-belt 271,104 net=b|b
+e ~b/b542 transport-belt 271,103 net=b|b
+e ~b/b543 transport-belt 271,102 net=b|b
+e ~b/b544 transport-belt 271,101 net=b|b
+e ~b/b545 transport-belt 271,100 net=b|b
+e ~b/b546 transport-belt 271,99 net=b|b
+e ~b/b547 transport-belt 271,98 net=b|b
+e ~b/b548 transport-belt 271,97 net=b|b
+e ~b/b549 transport-belt 271,96 net=b|b
+e ~b/b550 transport-belt 271,95 net=b|b
+e ~b/b551 transport-belt 271,94 net=b|b
+e ~b/b552 transport-belt 271,93 net=b|b
+e ~b/b553 transport-belt 271,92 net=b|b
+e ~b/b554 transport-belt 271,91 net=b|b
+e ~b/b555 transport-belt 271,90 net=b|b
+e ~b/b556 transport-belt 271,89 net=b|b
+e ~b/b557 transport-belt 271,88 net=b|b
+e ~b/b558 transport-belt 271,87 net=b|b
+e ~b/b559 transport-belt 271,86 net=b|b
+e ~b/b560 transport-belt 271,85 net=b|b
+e ~b/b561 transport-belt 271,84 net=b|b
+e ~b/b562 transport-belt 271,83 net=b|b
+e ~b/b563 transport-belt 271,82 net=b|b
+e ~b/b564 transport-belt 271,81 net=b|b
+e ~b/b565 transport-belt 271,80 net=b|b
+e ~b/b566 transport-belt 271,79 net=b|b
+e ~b/b567 transport-belt 271,78 net=b|b
+e ~b/b568 transport-belt 271,77 net=b|b
+e ~b/b569 transport-belt 271,76 net=b|b
+e ~b/b570 transport-belt 271,75 net=b|b
+e ~b/b571 transport-belt 271,74 net=b|b
+e ~b/b572 transport-belt 271,73 net=b|b
+e ~b/b573 transport-belt 271,72 net=b|b
+e ~b/b574 transport-belt 271,71 net=b|b
+e ~b/b575 transport-belt 271,70 net=b|b
+e ~b/b576 transport-belt 271,69 net=b|b
+e ~b/b577 transport-belt 271,68 net=b|b
+e ~b/b578 transport-belt 271,67 net=b|b
+e ~b/b579 transport-belt 271,66 net=b|b
+e ~b/b580 transport-belt 271,65 net=b|b
+e ~b/b581 transport-belt 271,64 net=b|b
+e ~b/b582 transport-belt 271,63 net=b|b
+e ~b/b583 transport-belt 271,62 net=b|b
+e ~b/b584 transport-belt 271,61 net=b|b
+e ~b/b585 transport-belt 271,60 net=b|b
+e ~b/b586 transport-belt 271,59 net=b|b
+e ~b/b587 transport-belt 271,58 net=b|b
+e ~b/b588 transport-belt 271,57 net=b|b
+e ~b/b589 transport-belt 271,56 net=b|b
+e ~b/b590 transport-belt 271,55 net=b|b
+e ~b/b591 transport-belt 271,54 net=b|b
+e ~b/b592 transport-belt 271,53 net=b|b
+e ~b/b593 transport-belt 271,52 net=b|b
+e ~b/b594 transport-belt 271,51 net=b|b
+e ~b/b595 transport-belt 271,50 net=b|b
+e ~b/b596 transport-belt 271,49 net=b|b
+e ~b/b597 transport-belt 271,48 net=b|b
+e ~b/b598 transport-belt 271,47 net=b|b
+e ~b/b599 transport-belt 271,46 net=b|b
+e ~b/b600 transport-belt 271,45 net=b|b
+e ~b/b601 transport-belt 271,44 net=b|b
+e ~b/b602 transport-belt 271,43 net=b|b
+e ~b/b603 transport-belt 271,42 E net=b|b
+e ~b/b604 transport-belt 272,42 E net=b|b
+e ~b/b605 transport-belt 273,42 E net=b|b
+e ~b/b606 transport-belt 274,42 E net=b|b
+e ~b/b607 transport-belt 275,42 E net=b|b
+e ~b/b608 transport-belt 276,42 E net=b|b
+e ~b/b609 transport-belt 277,42 E net=b|b
+e ~b/b610 transport-belt 278,42 E net=b|b
+e ~b/b611 transport-belt 279,42 E net=b|b
+e ~b/b612 transport-belt 280,42 E net=b|b
+e ~b/b613 transport-belt 281,42 E net=b|b
+e ~b/b614 transport-belt 282,42 E net=b|b
+e ~b/b615 transport-belt 283,42 E net=b|b
+e ~b/b616 transport-belt 284,42 E net=b|b
+e ~b/b617 transport-belt 285,42 E net=b|b
+e ~b/b618 transport-belt 286,42 E net=b|b
+e ~b/b619 transport-belt 287,42 E net=b|b
+e ~b/b620 transport-belt 288,42 E net=b|b
+e ~b/b621 transport-belt 289,42 E net=b|b
+e ~b/b622 transport-belt 290,42 E net=b|b
+e ~b/b623 transport-belt 291,42 E net=b|b
+e ~b/b624 transport-belt 292,42 E net=b|b
+e ~b/b625 transport-belt 293,42 E net=b|b
+e ~b/b626 transport-belt 294,42 E net=b|b
+e ~b/b627 transport-belt 295,42 E net=b|b
+e ~b/b628 transport-belt 296,42 E net=b|b
+e ~b/b629 transport-belt 297,42 E net=b|b
+e ~b/b630 transport-belt 298,42 E net=b|b
+e ~b/b631 transport-belt 299,42 E net=b|b
+e ~b/b632 transport-belt 300,42 E net=b|b
+e ~b/b633 transport-belt 301,42 E net=b|b
+e ~b/b634 transport-belt 302,42 E net=b|b
+e ~b/b635 transport-belt 303,42 E net=b|b
+e ~b/b636 transport-belt 304,42 E net=b|b
+e ~b/b637 transport-belt 305,42 E net=b|b
+e ~b/b638 transport-belt 306,42 E net=b|b
+e ~b/b639 transport-belt 307,42 net=b|b
+e ~b/b640 transport-belt 307,41 net=b|b
+e ~b/b641 transport-belt 307,40 net=b|b
+e ~b/b642 transport-belt 307,27 E net=b|b
+e ~b/b643 transport-belt 308,27 S net=b|b
+e ~b/b644 transport-belt 263,646 W net=b|b
+e ~b/b645 transport-belt 262,646 W net=b|b
+e ~b/b646 transport-belt 261,646 W net=b|b
+e ~b/b647 transport-belt 260,646 W net=b|b
+e ~b/b648 transport-belt 259,646 W net=b|b
+e ~b/b649 transport-belt 258,646 W net=b|b
+e ~b/b650 transport-belt 257,646 net=b
+e ~b/b651 transport-belt 257,645 net=b
+e ~b/b652 transport-belt 257,644 net=b
+e ~b/b653 transport-belt 257,643 net=b
+e ~b/b654 transport-belt 257,642 net=b
+e ~b/b655 transport-belt 257,641 net=b
+e ~b/b656 transport-belt 257,640 net=b
+e ~b/u0 underground-belt 257,639 W net=b|b ug=in
+e ~b/u1 underground-belt 252,639 W net=b|b ug=out
+e ~b/u2 underground-belt 249,602 net=b|b ug=in
+e ~b/u3 underground-belt 249,597 net=b|b ug=out
+e ~b/u4 underground-belt 249,485 net=b|b ug=in
+e ~b/u5 underground-belt 249,480 net=b|b ug=out
+e ~b/u6 underground-belt 271,353 net=b|b ug=in
+e ~b/u7 underground-belt 271,348 net=b|b ug=out
+e ~b/u8 underground-belt 307,39 net=b|b ug=in
+e ~b/u9 underground-belt 307,34 net=b|b ug=out
+e ~b/u10 underground-belt 307,33 net=b|b ug=in
+e ~b/u11 underground-belt 307,28 net=b|b ug=out
+e ~b/z0 transport-belt 257,647 net=b

@@ -1,0 +1,104 @@
+fkp 3 kw_deckmill
+inst shop module origin 319,-36 rot 0 box -10,-10,7,15
+inst shop/feed literal origin 319,-36 rot 0
+inst shop/hands0 literal origin 319,-36 rot 0
+inst shop/hands1 literal origin 319,-26 rot 0
+inst shop/north0 module origin 319,-38 rot 0 box -1,-1,1,1
+inst shop/north0/m literal origin 319,-38 rot 0
+inst shop/north1 module origin 319,-28 rot 0 box -1,-1,1,1
+inst shop/north1/m literal origin 319,-28 rot 0
+inst shop/south0 module origin 319,-34 rot 0 box -1,-1,1,1
+inst shop/south0/m literal origin 319,-34 rot 0
+inst shop/south1 module origin 319,-24 rot 0 box -1,-1,1,1
+inst shop/south1/m literal origin 319,-24 rot 0
+inst shop/spool0 module origin 323,-36 rot 0 box -1,-1,1,1
+inst shop/spool0/m literal origin 323,-36 rot 0
+inst shop/spool1 module origin 323,-26 rot 0 box -1,-1,1,1
+inst shop/spool1/m literal origin 323,-26 rot 0
+net shop/centreDrop
+net shop/copper
+net shop/northDrop
+net shop/southDrop
+net shop/steelBottom0
+net shop/steelBottom1
+net shop/steelTop0
+net shop/steelTop1
+net shop/strand0
+net shop/strand1
+w 0 copper shop/feed/1 shop/feed/2
+w 0 copper shop/feed/2 shop/hands0/1
+w 0 copper shop/hands0/1 shop/hands0/2
+w 0 copper shop/hands0/2 shop/hands0/5
+w 0 copper shop/hands0/3 shop/hands0/4
+w 0 copper shop/hands0/3 shop/hands1/1
+w 0 copper shop/hands0/4 shop/hands0/5
+w 0 copper shop/hands0/4 shop/hands1/2
+w 0 copper shop/hands1/2 shop/hands1/5
+w 0 copper shop/hands1/3 shop/hands1/4
+w 0 copper shop/hands1/4 shop/hands1/5
+e shop/feed/1 small-electric-pole 309,-46
+e shop/feed/2 small-electric-pole 314,-44
+e shop/feed/3 fast-inserter 312,-44 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e shop/feed/4 fast-inserter 312,-43 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e shop/feed/5 transport-belt 313,-44 S
+e shop/feed/6 transport-belt 313,-43 E
+e shop/feed/7 underground-belt 314,-43 E ug=in
+e shop/feed/8 underground-belt 318,-43 E ug=out
+e shop/feed/9 transport-belt 319,-43 E
+e shop/feed/10 transport-belt 320,-43 E
+e shop/feed/11 transport-belt 321,-43 E
+e shop/feed/12 transport-belt 322,-43 E
+e shop/feed/13 transport-belt 323,-43 E
+e shop/feed/14 transport-belt 324,-43 E
+e shop/feed/15 transport-belt 325,-43 E
+e shop/feed/16 transport-belt 326,-43 S
+e shop/feed/17 transport-belt 326,-42 S
+e shop/feed/18 transport-belt 326,-41 S
+e shop/feed/19 transport-belt 326,-40 S
+e shop/feed/20 transport-belt 326,-39 S
+e shop/feed/21 transport-belt 326,-38 S
+e shop/feed/22 transport-belt 326,-37 S
+e shop/feed/23 transport-belt 326,-36 S
+e shop/feed/24 transport-belt 326,-35 S
+e shop/feed/25 transport-belt 326,-34 S
+e shop/feed/26 transport-belt 326,-33 S
+e shop/feed/27 transport-belt 326,-32 S
+e shop/feed/28 transport-belt 326,-31 S
+e shop/feed/29 transport-belt 326,-30 S
+e shop/feed/30 transport-belt 326,-29 S
+e shop/feed/31 transport-belt 326,-28 S
+e shop/feed/32 transport-belt 326,-27 S
+e shop/feed/33 transport-belt 326,-26 S
+e shop/feed/34 passive-provider-chest 319,-41 bar=2
+e shop/feed/35 passive-provider-chest 319,-31 bar=2
+e shop/feed/36 passive-provider-chest 319,-21 bar=2
+e shop/hands0/1 small-electric-pole 317,-39
+e shop/hands0/2 small-electric-pole 321,-39
+e shop/hands0/3 small-electric-pole 317,-33
+e shop/hands0/4 small-electric-pole 321,-33
+e shop/hands0/5 small-electric-pole 325,-37
+e shop/hands0/6 fast-inserter 317,-38 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e shop/hands0/7 fast-inserter 317,-34 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e shop/hands0/8 fast-inserter 325,-36 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e shop/hands0/9 fast-inserter 321,-37 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e shop/hands0/10 fast-inserter 321,-35 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e shop/hands0/11 inserter 319,-40 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e shop/hands0/12 inserter 319,-32 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e shop/hands1/1 small-electric-pole 317,-29
+e shop/hands1/2 small-electric-pole 321,-29
+e shop/hands1/3 small-electric-pole 317,-23
+e shop/hands1/4 small-electric-pole 321,-23
+e shop/hands1/5 small-electric-pole 325,-27
+e shop/hands1/6 fast-inserter 317,-28 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e shop/hands1/7 fast-inserter 317,-24 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e shop/hands1/8 fast-inserter 325,-26 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e shop/hands1/9 fast-inserter 321,-27 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e shop/hands1/10 fast-inserter 321,-25 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e shop/hands1/11 inserter 319,-30 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e shop/hands1/12 inserter 319,-22 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"space-platform-foundation","type":"item"}}'
+e shop/north0/m/m assembling-machine-2 319,-38 recipe=space-platform-foundation
+e shop/north1/m/m assembling-machine-2 319,-28 recipe=space-platform-foundation
+e shop/south0/m/m assembling-machine-2 319,-34 recipe=space-platform-foundation
+e shop/south1/m/m assembling-machine-2 319,-24 recipe=space-platform-foundation
+e shop/spool0/m/m assembling-machine-2 323,-36 recipe=copper-cable
+e shop/spool1/m/m assembling-machine-2 323,-26 recipe=copper-cable

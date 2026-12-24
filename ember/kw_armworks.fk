@@ -1,0 +1,29 @@
+import Assembler from "machines.fk"
+
+# The two iron pickups also supply the onward belt. Green circuits and gears
+# ride opposite lanes into three workshops, each with a separate outlet.
+module ArmWorks<entity> box (-7,1) (6,28) {
+  line = Literal<file="kw_armworks.ent"> @(0,0)
+  wheel = Assembler<entity=$entity,recipe=iron-gear-wheel> @(-4,5)
+  spool = Assembler<entity=$entity,recipe=copper-cable> @(3,6)
+  board = Assembler<entity=$entity,recipe=electronic-circuit> @(3,10)
+  extend = Assembler<entity=$entity,recipe=long-handed-inserter> @(-4,13)
+  basic = Assembler<entity=$entity,recipe=inserter> @(-4,17)
+  speed = Assembler<entity=$entity,recipe=fast-inserter> @(-4,21)
+  port west: in iron-plate @(-1,1,n)
+  port east: in iron-plate @(0,1,n)
+  port copper: in copper-plate @cells (6,4)
+  port onward: out iron-plate @(0,28,s)
+  port yellow: out inserter @cells (-7,17)
+  port red: out long-handed-inserter @cells (-7,17)
+  port blue: out fast-inserter @cells (-7,17)
+  net iron: west rate=0.65/s, east rate=0.65/s -> wheel.feed duty=0.25, board.feed duty=0.3, basic.feed duty=0.2, extend.feed duty=0.05, speed.feed duty=0.05, onward rate=0.15/s
+  net conductor: copper rate=0.45/s -> spool.feed duty=0.45
+  net wires: spool.take duty=0.45 -> board.feed duty=0.3
+  net wheels: wheel.take duty=0.25 -> basic.feed duty=0.2, extend.feed duty=0.05
+  net circuits: board.take duty=0.3 -> basic.feed duty=0.2, speed.feed duty=0.05
+  net arms: basic.take duty=0.2 -> yellow rate=0.1/s, extend.feed duty=0.05, speed.feed duty=0.05
+  net reach: extend.take duty=0.05 -> red rate=0.05/s
+  net fast: speed.take duty=0.05 -> blue rate=0.05/s
+}
+shop = ArmWorks<entity=assembling-machine-1> @(99,60)

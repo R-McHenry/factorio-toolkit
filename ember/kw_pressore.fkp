@@ -1,6 +1,8 @@
 fkp 3 kw_pressore
 inst reserve module origin -18,82 rot 0 box -1,-1,17,9
 inst reserve/pit literal origin -18,82 rot 0
+net reserve/lowerFeed
+net reserve/ridgeFeed
 e reserve/pit/1 electric-mining-drill -18,82 E
 e reserve/pit/2 electric-mining-drill -18,85 E
 e reserve/pit/3 small-electric-pole -16,81

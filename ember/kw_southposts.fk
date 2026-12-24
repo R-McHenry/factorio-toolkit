@@ -1,0 +1,2 @@
+# Power and robot coverage only. The three ties to existing poles are in five-south.plan.
+posts = Literal<file="kw_southposts.ent"> @(0,0)

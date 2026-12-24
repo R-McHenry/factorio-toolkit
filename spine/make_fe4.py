@@ -1,4 +1,2 @@
 from base import *
-from make_lantern import ent
-ent("fe4", [f"fast-underground-belt {x},{y} S ug={k}" for x, a, b in ((63, 33, 39), (76, 32, 38)) for y, k in ((a, "in"), (b, "out"))])
-district("fe4", pole=WOOD, box=(57, 32, 99, 107), keep=rect(57, 42, 57, 96) | rect(57, 34, 99, 39))
+district("fe4", pole=WOOD, box=(44, 31, 99, 107), keep=rect(44, 42, 57, 107), over={(75, 39)}, gate=True, later={"fe4_join": ["j3/", "col/h/b/13", "col/h/b/19"]})      # the splitters in the standing lines, one of ore and two of coal, go in last, by themselves

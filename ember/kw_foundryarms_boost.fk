@@ -1,1 +1,10 @@
-parts = Literal<file="kw_foundryarms_boost.ent"> @(0,0)
+module FastArmShop box (-15,43) (-12,47) {
+  line = Literal<file="kw_foundryarms_boost.ent"> @(0,0)
+  port stock: in inserter @(-12,46,e)
+  port feed: in inserter @cells (-14,46)
+  port fast: out fast-inserter @cells (-14,46)
+  port shared: out fast-inserter @cells (-13,43)
+  net take: stock -> feed rate=0.83/s
+  net returnFast: fast rate=0.83/s -> shared rate=0.83/s
+}
+shop = FastArmShop @(0,0)

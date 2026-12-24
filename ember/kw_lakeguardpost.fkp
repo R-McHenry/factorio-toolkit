@@ -1,0 +1,12 @@
+fkp 3 kw_lakeguardpost
+inst relay literal origin 0,0 rot 0
+w 0 copper relay/1 relay/2
+w 0 copper relay/2 relay/3
+w 0 copper relay/3 relay/4
+w 0 copper relay/4 relay/5
+e relay/1 small-electric-pole 274,223
+e relay/2 small-electric-pole 274,230
+e relay/3 small-electric-pole 274,237
+e relay/4 small-electric-pole 274,244
+e relay/5 small-electric-pole 274,249
+e relay/6 roboport 277,248

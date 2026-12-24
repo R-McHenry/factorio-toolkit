@@ -1,6 +1,13 @@
 module PressOre box (-1,-1) (17,9) {
   pit = Literal<file="kw_pressore.ent"> @(0,0)
-  port ridge: out iron-ore @(2,1,e)
-  port south: out iron-ore @(17,3,n)
+  port topA: out iron-ore @cells (0,0)
+  port topB: out iron-ore @cells (0,3)
+  port bottomA: out iron-ore @cells (2,7)
+  port bottomB: out iron-ore @cells (5,6)
+  port bottomC: out iron-ore @cells (10,6)
+  port ridge: out iron-ore @cells (2,1)
+  port south: out iron-ore @cells (17,3)
+  net ridgeFeed: topA, topB -> ridge
+  net lowerFeed: bottomA, bottomB, bottomC -> south
 }
 reserve = PressOre @(-18,82)

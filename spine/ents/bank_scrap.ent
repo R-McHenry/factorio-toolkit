@@ -1,0 +1,89 @@
+# written by make_lantern.py
+$hand -32,-83 W
+recycler -30,-83 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c83: steel-chest -27,-84
+fast-inserter -26,-84 W
+$hand -32,-85 W
+recycler -30,-85 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c85: steel-chest -27,-86
+fast-inserter -26,-86 W
+$hand -32,-87 W
+recycler -30,-87 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c87: steel-chest -27,-88
+fast-inserter -26,-88 W
+$hand -32,-89 W
+recycler -30,-89 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c89: steel-chest -27,-90
+fast-inserter -26,-90 W
+$hand -32,-91 W
+recycler -30,-91 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c91: steel-chest -27,-92
+fast-inserter -26,-92 W
+$hand -32,-93 W
+recycler -30,-93 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c93: steel-chest -27,-94
+fast-inserter -26,-94 W
+$hand -32,-95 W
+recycler -30,-95 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c95: steel-chest -27,-96
+fast-inserter -26,-96 W
+$hand -32,-97 W
+recycler -30,-97 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c97: steel-chest -27,-98
+fast-inserter -26,-98 W
+$hand -32,-99 W
+recycler -30,-99 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c99: steel-chest -27,-100
+fast-inserter -26,-100 W
+$hand -32,-101 W
+recycler -30,-101 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c101: steel-chest -27,-102
+fast-inserter -26,-102 W
+$hand -32,-103 W
+recycler -30,-103 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c103: steel-chest -27,-104
+fast-inserter -26,-104 W
+$hand -32,-105 W
+recycler -30,-105 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c105: steel-chest -27,-106
+fast-inserter -26,-106 W
+$hand -32,-107 W
+recycler -30,-107 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c107: steel-chest -27,-108
+fast-inserter -26,-108 W
+$hand -32,-109 W
+recycler -30,-109 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c109: steel-chest -27,-110
+fast-inserter -26,-110 W
+$hand -32,-111 W
+recycler -30,-111 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c111: steel-chest -27,-112
+fast-inserter -26,-112 W
+$hand -32,-113 W
+recycler -30,-113 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c113: steel-chest -27,-114
+fast-inserter -26,-114 W
+$hand -32,-115 W
+recycler -30,-115 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c115: steel-chest -27,-116
+fast-inserter -26,-116 W
+$hand -32,-117 W
+recycler -30,-117 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c117: steel-chest -27,-118
+fast-inserter -26,-118 W
+$hand -32,-119 W
+recycler -30,-119 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c119: steel-chest -27,-120
+fast-inserter -26,-120 W
+$hand -32,-121 W
+recycler -30,-121 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c121: steel-chest -27,-122
+fast-inserter -26,-122 W
+$hand -32,-123 W
+recycler -30,-123 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c123: steel-chest -27,-124
+fast-inserter -26,-124 W
+$hand -32,-125 W
+recycler -30,-125 E items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+c125: steel-chest -27,-126
+fast-inserter -26,-126 W

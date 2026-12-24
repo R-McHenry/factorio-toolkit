@@ -3,6 +3,12 @@ inst work module origin 43,16 rot 0 box -7,-2,3,2
 inst work/iron module origin 36,18 rot 0 box 0,0,10,0
 inst work/iron/parts literal origin 36,18 rot 0
 inst work/parts literal origin 43,16 rot 0
+net work/ammo
+net work/iron/bullets
+net work/iron/explosives
+net work/load
+net work/masonry
+net work/ordnance
 e work/iron/parts/1 inserter 36,18 S
 e work/iron/parts/2 inserter 46,18 S
 e work/parts/1 inserter 37,16 W

@@ -1,6 +1,8 @@
 fkp 3 kw_mineunlock_arms
 inst work module origin 43,16 rot 0 box -6,-5,6,3
 inst work/parts literal origin 43,16 rot 0
+net work/collect
+net work/fuel
 w 0 copper work/parts/4 work/parts/6
 w 0 copper work/parts/5 work/parts/6
 w 0 copper work/parts/5 work/parts/9

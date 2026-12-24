@@ -1,0 +1,7 @@
+fkp 3 kw_redreserve
+inst exporter module origin 265,90 rot 0 box -1,-1,0,0
+inst exporter/tap literal origin 265,90 rot 0
+net exporter/overflow
+e exporter/tap/1 small-electric-pole 265,89
+e exporter/tap/2 fast-inserter 265,90 E connect_to_logistic_network=true filters='[{"index":1,"name":"advanced-circuit"}]' logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"advanced-circuit","type":"item"}}' use_filters=true
+e exporter/tap/3 storage-chest 264,90 bar=1

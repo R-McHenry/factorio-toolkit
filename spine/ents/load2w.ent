@@ -1,0 +1,4 @@
+# 2 belts running south, a splitter a row: what comes in on the W side fills the near belt first
+splitter -1,0 S input_priority=right output_priority=left
+transport-belt 1,0 S
+splitter 0,1 S input_priority=right output_priority=left

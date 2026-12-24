@@ -17,6 +17,7 @@ for S in platform-1 platform-2; do
 python -m fk paste out/swallow.fkp @0,0 on $S $B | tail -1 | cut -c1-200
 python -m fk game --file lab/mouths.lua $S $B
 python -m fk wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on $S $B | tail -1 | cut -c1-200; done
+[ $P = gleba ] || [ $P = aquilo ] && python -m fk game --file out/cargo_gleba.lua hub=martin trip=own as=own $B
 [ $P = vulcanus ] || python -m fk game --file out/cargo_vulcanus.lua hub=swallow trip=own as=own $B      # its rounds, asked for in Vulcanus's block
 printf '[ save dock ]\n' > lab/.save.plan; python -m fk sim play lab/.save.plan --folder $D | tail -1 | cut -c1-200
 fi

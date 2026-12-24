@@ -1,0 +1,8 @@
+module ShareCopper box (0,-1) (0,0) {
+  junction = Literal<file="kw_coppertee.ent"> @(0,0)
+  port plates: in copper-plate @(0,0,e) rate=15/s
+  port boards: out copper-plate @(0,-1,w) rate=7.5/s
+  port shells: out copper-plate @(0,0,w) rate=7.5/s
+  net copper: plates -> boards, shells
+}
+share = ShareCopper @(311,-88)

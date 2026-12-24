@@ -1,0 +1,13 @@
+fkp 3 corner
+inst port_ module origin 219,284 rot 0 box -2,-2,1,1
+inst port_/p literal origin 219,284 rot 0
+cover power
+cover stands
+w 0 copper +power/b204_241 +power/b212_262
+w 0 copper +power/b204_241 +stands/p198_236
+w 0 copper +power/b212_262 +power/b216_283
+e +power/b204_241 big-electric-pole 204,241
+e +power/b212_262 big-electric-pole 212,262
+e +power/b216_283 big-electric-pole 216,283
+e +stands/p198_236 medium-electric-pole 198,236
+e port_/p/m roboport 219,284

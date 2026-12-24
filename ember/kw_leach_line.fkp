@@ -1,6 +1,7 @@
 fkp 3 kw_leach_line
 inst line module origin 274,69 rot 0 box 0,0,143,32
 inst line/path literal origin 274,69 rot 0
+net line/acid
 e line/path/1 pump 274,69 E
 e line/path/2 pipe-to-ground 276,69 W
 e line/path/3 pipe-to-ground 286,69 E

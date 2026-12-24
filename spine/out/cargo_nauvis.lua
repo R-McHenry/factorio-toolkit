@@ -3,8 +3,8 @@ local TRIPS = {
   ["vulcanus"] = {["metallurgic-science-pack"] = 800},
   ["fulgora"] = {["electromagnetic-science-pack"] = 800},
   ["gleba"] = {["agricultural-science-pack"] = 800, ["carbon-fiber"] = 100},
-  ["aquilo"] = {["cryogenic-science-pack"] = 800},
-  ["all"] = {["agricultural-science-pack"] = 1000, ["carbon-fiber"] = 100, ["cryogenic-science-pack"] = 1000, ["electromagnetic-science-pack"] = 1000, ["metallurgic-science-pack"] = 1000, ["space-science-pack"] = 1000}}
+  ["aquilo"] = {["cryogenic-science-pack"] = 2000},
+  ["all"] = {["agricultural-science-pack"] = 1000, ["carbon-fiber"] = 100, ["cryogenic-science-pack"] = 2000, ["electromagnetic-science-pack"] = 1000, ["metallurgic-science-pack"] = 1000, ["space-science-pack"] = 1000, ["spoilage"] = 1000}}
 local FROM = {["foundry"] = "vulcanus", ["big-mining-drill"] = "vulcanus", ["tungsten-carbide"] = "vulcanus", ["tungsten-plate"] = "vulcanus", ["metallurgic-science-pack"] = "vulcanus", ["holmium-plate"] = "fulgora", ["superconductor"] = "fulgora", ["electromagnetic-plant"] = "fulgora", ["recycler"] = "fulgora", ["electromagnetic-science-pack"] = "fulgora", ["biochamber"] = "gleba", ["carbon-fiber"] = "gleba", ["agricultural-science-pack"] = "gleba", ["lithium-plate"] = "aquilo", ["quantum-processor"] = "aquilo", ["railgun-turret"] = "aquilo", ["cryogenic-science-pack"] = "aquilo", ["carbon"] = "aboard"}
 -- One list, as the hub's and the landing pad's own request screens set it (out/cargo_PLANET.lua has PLANET, TRIPS and FROM above this).
 --   hub=PLATFORM trip=N      the platform asks the planets that make them for the trip's items: Nauvis, or what FROM names
@@ -12,13 +12,18 @@ local FROM = {["foundry"] = "vulcanus", ["big-mining-drill"] = "vulcanus", ["tun
 --                            left of them aboard comes down and leaves its slots to the next
 --   trip=0                   and for nothing
 --   as=NAME                  in a section of this name (the trips share one, "trip"), so a standing list lives beside the trips
--- N may be a word: trip=keep is what the planet goes on needing.
+-- N may be a word: trip=keep is what the planet goes on needing; a pad with it asks for all the trips' things too, for a hold full of what nobody asks for
+-- any more has no slot for carbon, and a ship without carbon drifts till it is eaten.
 local kv = ARGS.kv
 local list = kv.trip ~= "0" and TRIPS[kv.trip] or {}
 if kv.trip ~= "0" and not TRIPS[kv.trip] then rcon.print("no trip " .. kv.trip) return end
-if kv.pad and tonumber(kv.trip) then
-  local all = {}
-  for n = 1, tonumber(kv.trip) do for item, count in pairs(TRIPS[tostring(n)]) do all[item] = math.max(all[item] or 0, count) end end
+if kv.pad and (tonumber(kv.trip) or kv.trip == "keep") then
+  local all, n = {}, 1
+  for item, count in pairs(list) do all[item] = count end
+  while TRIPS[tostring(n)] and n <= (tonumber(kv.trip) or n) do
+    for item, count in pairs(TRIPS[tostring(n)]) do all[item] = math.max(all[item] or 0, count) end
+    n = n + 1
+  end
   list = all
 end
 local e

@@ -3,233 +3,60 @@ inst fence module origin 0,0 rot 0 box -100,-190,590,340
 inst fence/p literal origin 0,0 rot 0
 cover power
 cover stands
-w 0 copper +stands/p68_28 +stands/p96_27
-w 0 copper +stands/p86_40 +stands/p94_40
-w 0 copper +stands/p88_26 +stands/p95_28
-w 0 copper +stands/p89_117 +stands/p94_116
-w 0 copper +stands/p92_123 +stands/p94_123
-w 0 copper +stands/p92_130 +stands/p94_130
-w 0 copper +stands/p93_50 +stands/p97_47
-w 0 copper +stands/p93_52 +stands/p97_54
-w 0 copper +stands/p93_58 +stands/p97_61
-w 0 copper +stands/p93_64 +stands/p97_61
-w 0 copper +stands/p93_70 +stands/p97_68
-w 0 copper +stands/p93_76 +stands/p97_75
-w 0 copper +stands/p93_82 +stands/p97_82
-w 0 copper +stands/p93_88 +stands/p97_89
-w 0 copper +stands/p94_40 +stands/p97_40
-w 0 copper +stands/p94_40 +stands/p97_47
-w 0 copper +stands/p94_102 +stands/p94_109
-w 0 copper +stands/p94_102 +stands/p97_96
-w 0 copper +stands/p94_109 +stands/p94_116
-w 0 copper +stands/p94_109 +stands/p99_110
-w 0 copper +stands/p94_116 +stands/p94_123
-w 0 copper +stands/p94_123 +stands/p94_130
-w 0 copper +stands/p94_130 +stands/p94_137
-w 0 copper +stands/p95_28 +stands/p96_27
-w 0 copper +stands/p95_28 +stands/p102_30
-w 0 copper +stands/p97_40 +stands/p104_40
-w 0 copper +stands/p97_47 +stands/p97_54
-w 0 copper +stands/p97_54 +stands/p97_61
-w 0 copper +stands/p97_61 +stands/p97_68
-w 0 copper +stands/p97_68 +stands/p97_75
-w 0 copper +stands/p97_75 +stands/p97_82
-w 0 copper +stands/p97_75 +stands/p101_75
-w 0 copper +stands/p97_82 +stands/p97_89
-w 0 copper +stands/p97_89 +stands/p97_96
-w 0 copper +stands/p99_110 +stands/p104_112
-w 0 copper +stands/p101_49 +stands/p101_51
-w 0 copper +stands/p101_49 +stands/p104_49
-w 0 copper +stands/p101_49 +stands/p106_44
-w 0 copper +stands/p101_51 +stands/p101_55
-w 0 copper +stands/p101_51 +stands/p104_51
-w 0 copper +stands/p101_55 +stands/p101_59
-w 0 copper +stands/p101_55 +stands/p104_55
-w 0 copper +stands/p101_59 +stands/p101_63
-w 0 copper +stands/p101_59 +stands/p104_59
-w 0 copper +stands/p101_63 +stands/p101_67
-w 0 copper +stands/p101_63 +stands/p104_63
-w 0 copper +stands/p101_67 +stands/p101_71
-w 0 copper +stands/p101_67 +stands/p104_67
-w 0 copper +stands/p101_71 +stands/p101_75
-w 0 copper +stands/p101_71 +stands/p104_71
-w 0 copper +stands/p101_75 +stands/p101_79
-w 0 copper +stands/p101_75 +stands/p104_75
-w 0 copper +stands/p101_79 +stands/p101_83
-w 0 copper +stands/p101_79 +stands/p104_79
-w 0 copper +stands/p101_83 +stands/p101_87
-w 0 copper +stands/p101_83 +stands/p104_83
-w 0 copper +stands/p101_87 +stands/p101_91
-w 0 copper +stands/p101_87 +stands/p104_87
-w 0 copper +stands/p101_91 +stands/p101_93
-w 0 copper +stands/p101_91 +stands/p104_91
-w 0 copper +stands/p102_30 +stands/p106_36
-w 0 copper +stands/p102_30 +stands/p109_32
-w 0 copper +stands/p104_40 +stands/p106_43
-w 0 copper +stands/p104_40 +stands/p112_40
-w 0 copper +stands/p104_49 +stands/p104_51
-w 0 copper +stands/p104_49 +stands/p104_53
-w 0 copper +stands/p104_49 +stands/p106_44
-w 0 copper +stands/p104_49 +stands/p111_50
-w 0 copper +stands/p104_51 +stands/p104_55
-w 0 copper +stands/p104_53 +stands/p111_53
-w 0 copper +stands/p104_55 +stands/p104_59
-w 0 copper +stands/p104_59 +stands/p104_63
-w 0 copper +stands/p104_63 +stands/p104_67
-w 0 copper +stands/p104_67 +stands/p104_71
-w 0 copper +stands/p104_71 +stands/p104_75
-w 0 copper +stands/p104_71 +stands/p111_70
-w 0 copper +stands/p104_75 +stands/p104_79
-w 0 copper +stands/p104_79 +stands/p104_83
-w 0 copper +stands/p104_83 +stands/p104_87
-w 0 copper +stands/p104_87 +stands/p104_91
-w 0 copper +stands/p104_91 +stands/p104_93
-w 0 copper +stands/p104_108 +stands/p104_112
-w 0 copper +stands/p106_36 +stands/p106_43
-w 0 copper +stands/p106_43 +stands/p106_44
-w 0 copper +stands/p109_32 +stands/p115_32
-w 0 copper +stands/p111_50 +stands/p111_52
-w 0 copper +stands/p111_52 +stands/p111_58
-w 0 copper +stands/p111_58 +stands/p111_64
-w 0 copper +stands/p111_64 +stands/p111_70
-w 0 copper +stands/p111_70 +stands/p111_76
-w 0 copper +stands/p111_76 +stands/p111_82
-w 0 copper +stands/p111_82 +stands/p111_88
-w 0 copper +stands/p111_88 +stands/p111_92
-e +stands/p68_28 big-electric-pole 68,28
-e +stands/p86_40 medium-electric-pole 86,40
-e +stands/p88_26 small-electric-pole 88,26
-e +stands/p89_117 small-electric-pole 89,117
-e +stands/p92_123 small-electric-pole 92,123
-e +stands/p92_130 small-electric-pole 92,130
-e +stands/p93_50 small-electric-pole 93,50
-e +stands/p93_52 small-electric-pole 93,52
-e +stands/p93_58 small-electric-pole 93,58
-e +stands/p93_64 small-electric-pole 93,64
-e +stands/p93_70 small-electric-pole 93,70
-e +stands/p93_76 small-electric-pole 93,76
-e +stands/p93_82 small-electric-pole 93,82
-e +stands/p93_88 small-electric-pole 93,88
-e +stands/p94_40 medium-electric-pole 94,40
-e +stands/p94_102 small-electric-pole 94,102
-e +stands/p94_109 small-electric-pole 94,109
-e +stands/p94_116 small-electric-pole 94,116
-e +stands/p94_123 small-electric-pole 94,123
-e +stands/p94_130 small-electric-pole 94,130
-e +stands/p94_137 small-electric-pole 94,137
-e +stands/p95_28 small-electric-pole 95,28
-e +stands/p96_27 big-electric-pole 96,27
-e +stands/p97_40 small-electric-pole 97,40
-e +stands/p97_47 medium-electric-pole 97,47
-e +stands/p97_54 small-electric-pole 97,54
-e +stands/p97_61 small-electric-pole 97,61
-e +stands/p97_68 small-electric-pole 97,68
-e +stands/p97_75 small-electric-pole 97,75
-e +stands/p97_82 small-electric-pole 97,82
-e +stands/p97_89 small-electric-pole 97,89
-e +stands/p97_96 small-electric-pole 97,96
-e +stands/p99_110 small-electric-pole 99,110
-e +stands/p101_49 small-electric-pole 101,49
-e +stands/p101_51 small-electric-pole 101,51
-e +stands/p101_55 small-electric-pole 101,55
-e +stands/p101_59 small-electric-pole 101,59
-e +stands/p101_63 small-electric-pole 101,63
-e +stands/p101_67 small-electric-pole 101,67
-e +stands/p101_71 small-electric-pole 101,71
-e +stands/p101_75 small-electric-pole 101,75
-e +stands/p101_79 small-electric-pole 101,79
-e +stands/p101_83 small-electric-pole 101,83
-e +stands/p101_87 small-electric-pole 101,87
-e +stands/p101_91 small-electric-pole 101,91
-e +stands/p101_93 small-electric-pole 101,93
-e +stands/p102_30 small-electric-pole 102,30
-e +stands/p104_40 medium-electric-pole 104,40
-e +stands/p104_49 small-electric-pole 104,49
-e +stands/p104_51 small-electric-pole 104,51
-e +stands/p104_53 small-electric-pole 104,53
-e +stands/p104_55 small-electric-pole 104,55
-e +stands/p104_59 small-electric-pole 104,59
-e +stands/p104_63 small-electric-pole 104,63
-e +stands/p104_67 small-electric-pole 104,67
-e +stands/p104_71 small-electric-pole 104,71
-e +stands/p104_75 small-electric-pole 104,75
-e +stands/p104_79 small-electric-pole 104,79
-e +stands/p104_83 small-electric-pole 104,83
-e +stands/p104_87 small-electric-pole 104,87
-e +stands/p104_91 small-electric-pole 104,91
-e +stands/p104_93 small-electric-pole 104,93
-e +stands/p104_108 small-electric-pole 104,108
-e +stands/p104_112 small-electric-pole 104,112
-e +stands/p106_36 small-electric-pole 106,36
-e +stands/p106_43 small-electric-pole 106,43
-e +stands/p106_44 small-electric-pole 106,44
-e +stands/p109_32 small-electric-pole 109,32
-e +stands/p111_50 small-electric-pole 111,50
-e +stands/p111_52 small-electric-pole 111,52
-e +stands/p111_53 small-electric-pole 111,53
-e +stands/p111_58 small-electric-pole 111,58
-e +stands/p111_64 small-electric-pole 111,64
-e +stands/p111_70 small-electric-pole 111,70
-e +stands/p111_76 small-electric-pole 111,76
-e +stands/p111_82 small-electric-pole 111,82
-e +stands/p111_88 small-electric-pole 111,88
-e +stands/p111_92 small-electric-pole 111,92
-e +stands/p112_40 medium-electric-pole 112,40
-e +stands/p115_32 small-electric-pole 115,32
-e fence/p/432 land-mine 412,32
-e fence/p/433 land-mine 414,34
-e fence/p/434 land-mine 416,32
-e fence/p/435 land-mine 418,34
-e fence/p/436 land-mine 420,32
-e fence/p/437 land-mine 424,32
-e fence/p/438 land-mine 426,34
-e fence/p/439 land-mine 432,32
-e fence/p/440 land-mine 434,34
-e fence/p/441 land-mine 436,32
-e fence/p/442 land-mine 438,34
-e fence/p/443 land-mine 440,32
-e fence/p/444 land-mine 444,32
-e fence/p/445 land-mine 446,34
-e fence/p/446 land-mine 448,32
-e fence/p/447 land-mine 450,34
-e fence/p/448 land-mine 452,32
-e fence/p/449 land-mine 454,34
-e fence/p/450 land-mine 456,32
-e fence/p/451 land-mine 458,34
-e fence/p/452 land-mine 460,32
-e fence/p/453 land-mine 462,34
-e fence/p/454 land-mine 464,32
-e fence/p/455 land-mine 466,34
-e fence/p/456 land-mine 468,32
-e fence/p/457 land-mine 470,34
-e fence/p/458 land-mine 472,32
-e fence/p/459 land-mine 474,34
-e fence/p/460 land-mine 476,32
-e fence/p/461 land-mine 478,34
-e fence/p/462 land-mine 480,32
-e fence/p/463 land-mine 482,34
-e fence/p/464 land-mine 484,32
-e fence/p/465 land-mine 486,34
-e fence/p/466 land-mine 488,32
-e fence/p/467 land-mine 490,34
-e fence/p/468 land-mine 492,32
-e fence/p/469 land-mine 494,34
-e fence/p/470 land-mine 496,32
-e fence/p/471 land-mine 412,136
-e fence/p/472 land-mine 416,136
-e fence/p/473 land-mine 418,138
-e fence/p/474 land-mine 420,136
-e fence/p/475 land-mine 424,136
-e fence/p/476 land-mine 426,138
-e fence/p/477 land-mine 428,136
-e fence/p/478 land-mine 430,138
-e fence/p/479 land-mine 432,136
-e fence/p/480 land-mine 434,138
-e fence/p/481 land-mine 436,136
-e fence/p/482 land-mine 438,138
-e fence/p/483 land-mine 440,136
-e fence/p/484 land-mine 442,138
-e fence/p/485 land-mine 444,136
-e fence/p/486 land-mine 446,138
-e fence/p/487 land-mine 448,136
-e fence/p/488 land-mine 450,138
+e fence/p/725 land-mine 412,32
+e fence/p/726 land-mine 414,34
+e fence/p/727 land-mine 416,32
+e fence/p/728 land-mine 418,34
+e fence/p/729 land-mine 420,32
+e fence/p/730 land-mine 424,32
+e fence/p/731 land-mine 426,34
+e fence/p/732 land-mine 432,32
+e fence/p/733 land-mine 434,34
+e fence/p/734 land-mine 436,32
+e fence/p/735 land-mine 438,34
+e fence/p/736 land-mine 440,32
+e fence/p/737 land-mine 444,32
+e fence/p/738 land-mine 446,34
+e fence/p/739 land-mine 448,32
+e fence/p/740 land-mine 450,34
+e fence/p/741 land-mine 452,32
+e fence/p/742 land-mine 454,34
+e fence/p/743 land-mine 456,32
+e fence/p/744 land-mine 458,34
+e fence/p/745 land-mine 460,32
+e fence/p/746 land-mine 462,34
+e fence/p/747 land-mine 464,32
+e fence/p/748 land-mine 466,34
+e fence/p/749 land-mine 468,32
+e fence/p/750 land-mine 470,34
+e fence/p/751 land-mine 472,32
+e fence/p/752 land-mine 474,34
+e fence/p/753 land-mine 476,32
+e fence/p/754 land-mine 478,34
+e fence/p/755 land-mine 480,32
+e fence/p/756 land-mine 482,34
+e fence/p/757 land-mine 484,32
+e fence/p/758 land-mine 486,34
+e fence/p/759 land-mine 488,32
+e fence/p/760 land-mine 490,34
+e fence/p/761 land-mine 492,32
+e fence/p/762 land-mine 494,34
+e fence/p/763 land-mine 496,32
+e fence/p/764 land-mine 412,136
+e fence/p/765 land-mine 416,136
+e fence/p/766 land-mine 418,138
+e fence/p/767 land-mine 420,136
+e fence/p/768 land-mine 424,136
+e fence/p/769 land-mine 426,138
+e fence/p/770 land-mine 428,136
+e fence/p/771 land-mine 430,138
+e fence/p/772 land-mine 432,136
+e fence/p/773 land-mine 434,138
+e fence/p/774 land-mine 436,136
+e fence/p/775 land-mine 438,138
+e fence/p/776 land-mine 440,136
+e fence/p/777 land-mine 442,138
+e fence/p/778 land-mine 444,136
+e fence/p/779 land-mine 446,138
+e fence/p/780 land-mine 448,136
+e fence/p/781 land-mine 450,138

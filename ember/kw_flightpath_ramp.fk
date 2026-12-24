@@ -1,1 +1,7 @@
 parts = Literal<file="kw_flightpath_ramp.ent"> @(0,0)
+port bound: in concrete @(269,113,e)
+port loose: in stone-brick @(270,114,e)
+port mix: out concrete @(304,183,w)
+port brick: out stone-brick @(304,184,w)
+net paving: bound -> mix
+net masonry: loose -> brick

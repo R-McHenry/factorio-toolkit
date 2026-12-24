@@ -1,246 +1,978 @@
-fkp 3 spine
-inst b5 module origin 0,0 rot 0 box 74,96,152,470
-inst b5/b literal origin 0,0 rot 0
-e b5/b/1 transport-belt 116,236 S
-e b5/b/2 transport-belt 119,236 S
-e b5/b/3 transport-belt 122,236 S
-e b5/b/4 splitter 124,236 S input_priority=left output_priority=right
-e b5/b/5 transport-belt 128,236 S
-e b5/b/6 transport-belt 131,236 S
-e b5/b/7 transport-belt 137,236 S
-e b5/b/8 underground-belt 93,237 W ug=out
-e b5/b/9 underground-belt 98,237 W ug=in
-e b5/b/10 underground-belt 99,237 W ug=out
-e b5/b/11 underground-belt 104,237 W ug=in
-e b5/b/12 underground-belt 105,237 W ug=out
-e b5/b/13 underground-belt 110,237 W ug=in
-e b5/b/14 underground-belt 111,237 W ug=out
-e b5/b/15 underground-belt 114,237 W ug=in
-e b5/b/16 underground-belt 115,237 W ug=out
-e b5/b/17 transport-belt 116,237 S
-e b5/b/18 underground-belt 117,237 W ug=in
-e b5/b/19 underground-belt 118,237 W ug=out
-e b5/b/20 transport-belt 119,237 S
-e b5/b/21 transport-belt 122,237 S
-e b5/b/22 underground-belt 123,237 W ug=in
-e b5/b/23 transport-belt 124,237 W
-e b5/b/24 transport-belt 125,237 S
-e b5/b/25 transport-belt 128,237 S
-e b5/b/26 transport-belt 131,237 S
-e b5/b/27 transport-belt 137,237 S
-e b5/b/28 transport-belt 116,238 S
-e b5/b/29 splitter 118,238 S input_priority=left output_priority=right
-e b5/b/30 transport-belt 122,238 S
-e b5/b/31 transport-belt 125,238 S
-e b5/b/32 transport-belt 128,238 S
-e b5/b/33 transport-belt 131,238 S
-e b5/b/34 transport-belt 137,238 S
-e b5/b/35 underground-belt 93,239 W ug=out
-e b5/b/36 underground-belt 98,239 W ug=in
-e b5/b/37 underground-belt 99,239 W ug=out
-e b5/b/38 underground-belt 104,239 W ug=in
-e b5/b/39 underground-belt 105,239 W ug=out
-e b5/b/40 underground-belt 110,239 W ug=in
-e b5/b/41 underground-belt 111,239 W ug=out
-e b5/b/42 underground-belt 114,239 W ug=in
-e b5/b/43 underground-belt 115,239 W ug=out
-e b5/b/44 transport-belt 116,239 S
-e b5/b/45 underground-belt 117,239 W ug=in
-e b5/b/46 transport-belt 118,239 W
-e b5/b/47 transport-belt 119,239 S
-e b5/b/48 transport-belt 122,239 S
-e b5/b/49 transport-belt 125,239 S
-e b5/b/50 transport-belt 128,239 S
-e b5/b/51 transport-belt 131,239 S
-e b5/b/52 transport-belt 137,239 S
-e b5/b/53 transport-belt 116,240 S
-e b5/b/54 transport-belt 119,240 S
-e b5/b/55 transport-belt 122,240 S
-e b5/b/56 transport-belt 125,240 S
-e b5/b/57 transport-belt 128,240 S
-e b5/b/58 transport-belt 131,240 S
-e b5/b/59 transport-belt 137,240 S
-e b5/b/60 transport-belt 116,241 S
-e b5/b/61 transport-belt 119,241 S
-e b5/b/62 transport-belt 122,241 S
-e b5/b/63 transport-belt 125,241 S
-e b5/b/64 transport-belt 128,241 S
-e b5/b/65 transport-belt 131,241 S
-e b5/b/66 transport-belt 137,241 S
-e b5/b/67 transport-belt 116,242 S
-e b5/b/68 transport-belt 119,242 S
-e b5/b/69 transport-belt 122,242 S
-e b5/b/70 transport-belt 125,242 S
-e b5/b/71 transport-belt 128,242 S
-e b5/b/72 splitter 131,242 S input_priority=right output_priority=left
-e b5/b/73 transport-belt 137,242 S
-e b5/b/74 transport-belt 116,243 S
-e b5/b/75 transport-belt 119,243 S
-e b5/b/76 transport-belt 122,243 S
-e b5/b/77 transport-belt 125,243 S
-e b5/b/78 transport-belt 128,243 S
-e b5/b/79 transport-belt 131,243 S
-e b5/b/80 transport-belt 132,243 E
-e b5/b/81 underground-belt 133,243 E ug=in
-e b5/b/82 transport-belt 137,243 S
-e b5/b/83 underground-belt 138,243 E ug=out
-e b5/b/84 transport-belt 139,243 E
-e b5/b/85 transport-belt 140,243 E
-e b5/b/86 transport-belt 116,244 S
-e b5/b/87 transport-belt 119,244 S
-e b5/b/88 transport-belt 122,244 S
-e b5/b/89 transport-belt 125,244 S
-e b5/b/90 splitter 127,244 S input_priority=left output_priority=right
-e b5/b/91 transport-belt 131,244 S
-e b5/b/92 transport-belt 137,244 S
-e b5/b/93 underground-belt 93,245 W ug=out
-e b5/b/94 underground-belt 98,245 W ug=in
-e b5/b/95 underground-belt 99,245 W ug=out
-e b5/b/96 underground-belt 104,245 W ug=in
-e b5/b/97 underground-belt 105,245 W ug=out
-e b5/b/98 underground-belt 110,245 W ug=in
-e b5/b/99 underground-belt 111,245 W ug=out
-e b5/b/100 underground-belt 114,245 W ug=in
-e b5/b/101 underground-belt 115,245 W ug=out
-e b5/b/102 transport-belt 116,245 S
-e b5/b/103 transport-belt 119,245 S
-e b5/b/104 underground-belt 120,245 W ug=in
-e b5/b/105 underground-belt 121,245 W ug=out
-e b5/b/106 transport-belt 122,245 S
-e b5/b/107 transport-belt 125,245 S
-e b5/b/108 underground-belt 126,245 W ug=in
-e b5/b/109 transport-belt 127,245 W
-e b5/b/110 transport-belt 128,245 S
-e b5/b/111 transport-belt 131,245 S
-e b5/b/112 transport-belt 137,245 S
-e b5/b/113 transport-belt 116,246 S
-e b5/b/114 transport-belt 119,246 S
-e b5/b/115 transport-belt 122,246 S
-e b5/b/116 transport-belt 125,246 S
-e b5/b/117 transport-belt 128,246 S
-e b5/b/118 transport-belt 131,246 S
-e b5/b/119 transport-belt 137,246 S
-e b5/b/120 transport-belt 116,247 S
-e b5/b/121 transport-belt 119,247 S
-e b5/b/122 transport-belt 122,247 S
-e b5/b/123 transport-belt 125,247 S
-e b5/b/124 transport-belt 128,247 S
-e b5/b/125 transport-belt 131,247 S
-e b5/b/126 transport-belt 134,247 S
-e b5/b/127 transport-belt 135,247 W
-e b5/b/128 underground-belt 136,247 W ug=out
-e b5/b/129 transport-belt 137,247 S
-e b5/b/130 underground-belt 138,247 W ug=in
-e b5/b/131 transport-belt 139,247 W
-e b5/b/132 transport-belt 140,247 W
-e b5/b/133 transport-belt 116,248 S
-e b5/b/134 transport-belt 119,248 S
-e b5/b/135 transport-belt 122,248 S
-e b5/b/136 transport-belt 125,248 S
-e b5/b/137 transport-belt 128,248 S
-e b5/b/138 transport-belt 131,248 S
-e b5/b/139 transport-belt 134,248 S
-e b5/b/140 transport-belt 137,248 S
-e b5/b/141 transport-belt 116,249 S
-e b5/b/142 transport-belt 119,249 S
-e b5/b/143 transport-belt 122,249 S
-e b5/b/144 transport-belt 125,249 S
-e b5/b/145 transport-belt 128,249 S
-e b5/b/146 transport-belt 131,249 S
-e b5/b/147 transport-belt 134,249 S
-e b5/b/148 transport-belt 137,249 S
-e b5/b/149 transport-belt 116,250 S
-e b5/b/150 transport-belt 119,250 S
-e b5/b/151 transport-belt 122,250 S
-e b5/b/152 transport-belt 125,250 S
-e b5/b/153 transport-belt 128,250 S
-e b5/b/154 splitter 130,250 S input_priority=left output_priority=right
-e b5/b/155 transport-belt 134,250 S
-e b5/b/156 transport-belt 137,250 S
-e b5/b/157 underground-belt 93,251 W ug=out
-e b5/b/158 underground-belt 98,251 W ug=in
-e b5/b/159 underground-belt 99,251 W ug=out
-e b5/b/160 underground-belt 104,251 W ug=in
-e b5/b/161 underground-belt 105,251 W ug=out
-e b5/b/162 underground-belt 110,251 W ug=in
-e b5/b/163 underground-belt 111,251 W ug=out
-e b5/b/164 underground-belt 114,251 W ug=in
-e b5/b/165 underground-belt 115,251 W ug=out
-e b5/b/166 transport-belt 116,251 S
-e b5/b/167 underground-belt 117,251 W ug=in
-e b5/b/168 underground-belt 118,251 W ug=out
-e b5/b/169 transport-belt 119,251 S
-e b5/b/170 transport-belt 122,251 S
-e b5/b/171 underground-belt 123,251 W ug=in
-e b5/b/172 underground-belt 124,251 W ug=out
-e b5/b/173 transport-belt 125,251 S
-e b5/b/174 transport-belt 128,251 S
-e b5/b/175 underground-belt 129,251 W ug=in
-e b5/b/176 transport-belt 130,251 W
-e b5/b/177 transport-belt 131,251 S
-e b5/b/178 transport-belt 134,251 S
-e b5/b/179 transport-belt 137,251 S
-e b5/b/180 transport-belt 116,252 S
-e b5/b/181 transport-belt 119,252 S
-e b5/b/182 transport-belt 122,252 S
-e b5/b/183 transport-belt 125,252 S
-e b5/b/184 transport-belt 128,252 S
-e b5/b/185 transport-belt 131,252 S
-e b5/b/186 transport-belt 134,252 S
-e b5/b/187 transport-belt 137,252 S
-e b5/b/188 transport-belt 116,253 S
-e b5/b/189 transport-belt 119,253 S
-e b5/b/190 transport-belt 122,253 S
-e b5/b/191 transport-belt 125,253 S
-e b5/b/192 transport-belt 128,253 S
-e b5/b/193 transport-belt 131,253 S
-e b5/b/194 transport-belt 134,253 S
-e b5/b/195 transport-belt 137,253 S
-e b5/b/196 transport-belt 116,254 S
-e b5/b/197 transport-belt 119,254 S
-e b5/b/198 transport-belt 122,254 S
-e b5/b/199 transport-belt 125,254 S
-e b5/b/200 transport-belt 128,254 S
-e b5/b/201 transport-belt 131,254 S
-e b5/b/202 transport-belt 134,254 S
-e b5/b/203 transport-belt 137,254 S
-e b5/b/204 transport-belt 116,255 S
-e b5/b/205 transport-belt 119,255 S
-e b5/b/206 transport-belt 122,255 S
-e b5/b/207 transport-belt 125,255 S
-e b5/b/208 transport-belt 128,255 S
-e b5/b/209 transport-belt 131,255 S
-e b5/b/210 transport-belt 134,255 S
-e b5/b/211 transport-belt 137,255 S
-e b5/b/212 transport-belt 116,256 S
-e b5/b/213 transport-belt 119,256 S
-e b5/b/214 transport-belt 122,256 S
-e b5/b/215 transport-belt 125,256 S
-e b5/b/216 transport-belt 128,256 S
-e b5/b/217 transport-belt 131,256 S
-e b5/b/218 transport-belt 134,256 S
-e b5/b/219 transport-belt 137,256 S
-e b5/b/220 transport-belt 116,257 S
-e b5/b/221 transport-belt 119,257 S
-e b5/b/222 transport-belt 122,257 S
-e b5/b/223 transport-belt 125,257 S
-e b5/b/224 transport-belt 128,257 S
-e b5/b/225 transport-belt 131,257 S
-e b5/b/226 transport-belt 134,257 S
-e b5/b/227 transport-belt 137,257 S
-e b5/b/228 transport-belt 116,258 S
-e b5/b/229 transport-belt 119,258 S
-e b5/b/230 transport-belt 122,258 S
-e b5/b/231 transport-belt 125,258 S
-e b5/b/232 transport-belt 128,258 S
-e b5/b/233 transport-belt 131,258 S
-e b5/b/234 transport-belt 134,258 S
-e b5/b/235 transport-belt 137,258 S
-e b5/b/236 transport-belt 116,259 S
-e b5/b/237 transport-belt 119,259 S
-e b5/b/238 transport-belt 122,259 S
-e b5/b/239 transport-belt 125,259 S
-e b5/b/240 transport-belt 128,259 S
-e b5/b/241 transport-belt 131,259 S
-e b5/b/242 transport-belt 134,259 S
-e b5/b/243 transport-belt 137,259 S
+fkp 3 spine_5
+inst blue0_248 stack origin 134,248 rot 1
+inst blue0_248/0 module origin 134,248 rot 1 box 0,0,0,0
+inst blue0_248/0/b literal origin 134,248 rot 1
+inst blue0_248/1 module origin 134,249 rot 1 box 0,0,0,0
+inst blue0_248/1/b literal origin 134,249 rot 1
+inst blue0_248/2 module origin 134,250 rot 1 box 0,0,0,0
+inst blue0_248/2/b literal origin 134,250 rot 1
+inst blue0_248/3 module origin 134,251 rot 1 box 0,0,0,0
+inst blue0_248/3/b literal origin 134,251 rot 1
+inst blue0_248/4 module origin 134,252 rot 1 box 0,0,0,0
+inst blue0_248/4/b literal origin 134,252 rot 1
+inst blue0_248/5 module origin 134,253 rot 1 box 0,0,0,0
+inst blue0_248/5/b literal origin 134,253 rot 1
+inst blue0_248/6 module origin 134,254 rot 1 box 0,0,0,0
+inst blue0_248/6/b literal origin 134,254 rot 1
+inst blue0_248/7 module origin 134,255 rot 1 box 0,0,0,0
+inst blue0_248/7/b literal origin 134,255 rot 1
+inst blue0_248/8 module origin 134,256 rot 1 box 0,0,0,0
+inst blue0_248/8/b literal origin 134,256 rot 1
+inst blue0_248/9 module origin 134,257 rot 1 box 0,0,0,0
+inst blue0_248/9/b literal origin 134,257 rot 1
+inst blue0_248/10 module origin 134,258 rot 1 box 0,0,0,0
+inst blue0_248/10/b literal origin 134,258 rot 1
+inst blue0_248/11 module origin 134,259 rot 1 box 0,0,0,0
+inst blue0_248/11/b literal origin 134,259 rot 1
+inst brick0_236 stack origin 128,236 rot 1
+inst brick0_236/0 module origin 128,236 rot 1 box 0,0,0,0
+inst brick0_236/0/b literal origin 128,236 rot 1
+inst brick0_236/1 module origin 128,237 rot 1 box 0,0,0,0
+inst brick0_236/1/b literal origin 128,237 rot 1
+inst brick0_236/2 module origin 128,238 rot 1 box 0,0,0,0
+inst brick0_236/2/b literal origin 128,238 rot 1
+inst brick0_236/3 module origin 128,239 rot 1 box 0,0,0,0
+inst brick0_236/3/b literal origin 128,239 rot 1
+inst brick0_236/4 module origin 128,240 rot 1 box 0,0,0,0
+inst brick0_236/4/b literal origin 128,240 rot 1
+inst brick0_236/5 module origin 128,241 rot 1 box 0,0,0,0
+inst brick0_236/5/b literal origin 128,241 rot 1
+inst brick0_236/6 module origin 128,242 rot 1 box 0,0,0,0
+inst brick0_236/6/b literal origin 128,242 rot 1
+inst brick0_236/7 module origin 128,243 rot 1 box 0,0,0,0
+inst brick0_236/7/b literal origin 128,243 rot 1
+inst brick0_246 stack origin 128,246 rot 1
+inst brick0_246/0 module origin 128,246 rot 1 box 0,0,0,0
+inst brick0_246/0/b literal origin 128,246 rot 1
+inst brick0_246/1 module origin 128,247 rot 1 box 0,0,0,0
+inst brick0_246/1/b literal origin 128,247 rot 1
+inst brick0_246/2 module origin 128,248 rot 1 box 0,0,0,0
+inst brick0_246/2/b literal origin 128,248 rot 1
+inst brick0_246/3 module origin 128,249 rot 1 box 0,0,0,0
+inst brick0_246/3/b literal origin 128,249 rot 1
+inst brick0_246/4 module origin 128,250 rot 1 box 0,0,0,0
+inst brick0_246/4/b literal origin 128,250 rot 1
+inst brick0_246/5 module origin 128,251 rot 1 box 0,0,0,0
+inst brick0_246/5/b literal origin 128,251 rot 1
+inst brick0_246/6 module origin 128,252 rot 1 box 0,0,0,0
+inst brick0_246/6/b literal origin 128,252 rot 1
+inst brick0_246/7 module origin 128,253 rot 1 box 0,0,0,0
+inst brick0_246/7/b literal origin 128,253 rot 1
+inst brick0_246/8 module origin 128,254 rot 1 box 0,0,0,0
+inst brick0_246/8/b literal origin 128,254 rot 1
+inst brick0_246/9 module origin 128,255 rot 1 box 0,0,0,0
+inst brick0_246/9/b literal origin 128,255 rot 1
+inst brick0_246/10 module origin 128,256 rot 1 box 0,0,0,0
+inst brick0_246/10/b literal origin 128,256 rot 1
+inst brick0_246/11 module origin 128,257 rot 1 box 0,0,0,0
+inst brick0_246/11/b literal origin 128,257 rot 1
+inst brick0_246/12 module origin 128,258 rot 1 box 0,0,0,0
+inst brick0_246/12/b literal origin 128,258 rot 1
+inst brick0_246/13 module origin 128,259 rot 1 box 0,0,0,0
+inst brick0_246/13/b literal origin 128,259 rot 1
+inst brick_245t module origin 128,244 rot 0 box -1,0,0,1
+inst brick_245t/s literal origin 128,244 rot 0
+inst coal0_236 stack origin 122,236 rot 1
+inst coal0_236/0 module origin 122,236 rot 1 box 0,0,0,0
+inst coal0_236/0/b literal origin 122,236 rot 1
+inst coal0_236/1 module origin 122,237 rot 1 box 0,0,0,0
+inst coal0_236/1/b literal origin 122,237 rot 1
+inst coal0_236/2 module origin 122,238 rot 1 box 0,0,0,0
+inst coal0_236/2/b literal origin 122,238 rot 1
+inst coal0_236/3 module origin 122,239 rot 1 box 0,0,0,0
+inst coal0_236/3/b literal origin 122,239 rot 1
+inst coal0_236/4 module origin 122,240 rot 1 box 0,0,0,0
+inst coal0_236/4/b literal origin 122,240 rot 1
+inst coal0_236/5 module origin 122,241 rot 1 box 0,0,0,0
+inst coal0_236/5/b literal origin 122,241 rot 1
+inst coal0_236/6 module origin 122,242 rot 1 box 0,0,0,0
+inst coal0_236/6/b literal origin 122,242 rot 1
+inst coal0_236/7 module origin 122,243 rot 1 box 0,0,0,0
+inst coal0_236/7/b literal origin 122,243 rot 1
+inst coal0_236/8 module origin 122,244 rot 1 box 0,0,0,0
+inst coal0_236/8/b literal origin 122,244 rot 1
+inst coal0_236/9 module origin 122,245 rot 1 box 0,0,0,0
+inst coal0_236/9/b literal origin 122,245 rot 1
+inst coal0_236/10 module origin 122,246 rot 1 box 0,0,0,0
+inst coal0_236/10/b literal origin 122,246 rot 1
+inst coal0_236/11 module origin 122,247 rot 1 box 0,0,0,0
+inst coal0_236/11/b literal origin 122,247 rot 1
+inst coal0_236/12 module origin 122,248 rot 1 box 0,0,0,0
+inst coal0_236/12/b literal origin 122,248 rot 1
+inst coal0_236/13 module origin 122,249 rot 1 box 0,0,0,0
+inst coal0_236/13/b literal origin 122,249 rot 1
+inst coal0_236/14 module origin 122,250 rot 1 box 0,0,0,0
+inst coal0_236/14/b literal origin 122,250 rot 1
+inst coal0_236/15 module origin 122,251 rot 1 box 0,0,0,0
+inst coal0_236/15/b literal origin 122,251 rot 1
+inst coal0_236/16 module origin 122,252 rot 1 box 0,0,0,0
+inst coal0_236/16/b literal origin 122,252 rot 1
+inst coal0_236/17 module origin 122,253 rot 1 box 0,0,0,0
+inst coal0_236/17/b literal origin 122,253 rot 1
+inst coal0_236/18 module origin 122,254 rot 1 box 0,0,0,0
+inst coal0_236/18/b literal origin 122,254 rot 1
+inst coal0_236/19 module origin 122,255 rot 1 box 0,0,0,0
+inst coal0_236/19/b literal origin 122,255 rot 1
+inst coal0_236/20 module origin 122,256 rot 1 box 0,0,0,0
+inst coal0_236/20/b literal origin 122,256 rot 1
+inst coal0_236/21 module origin 122,257 rot 1 box 0,0,0,0
+inst coal0_236/21/b literal origin 122,257 rot 1
+inst coal0_236/22 module origin 122,258 rot 1 box 0,0,0,0
+inst coal0_236/22/b literal origin 122,258 rot 1
+inst coal0_236/23 module origin 122,259 rot 1 box 0,0,0,0
+inst coal0_236/23/b literal origin 122,259 rot 1
+inst frame0_236 stack origin 137,236 rot 1
+inst frame0_236/0 module origin 137,236 rot 1 box 0,0,0,0
+inst frame0_236/0/b literal origin 137,236 rot 1
+inst frame0_236/1 module origin 137,237 rot 1 box 0,0,0,0
+inst frame0_236/1/b literal origin 137,237 rot 1
+inst frame0_236/2 module origin 137,238 rot 1 box 0,0,0,0
+inst frame0_236/2/b literal origin 137,238 rot 1
+inst frame0_236/3 module origin 137,239 rot 1 box 0,0,0,0
+inst frame0_236/3/b literal origin 137,239 rot 1
+inst frame0_236/4 module origin 137,240 rot 1 box 0,0,0,0
+inst frame0_236/4/b literal origin 137,240 rot 1
+inst frame0_236/5 module origin 137,241 rot 1 box 0,0,0,0
+inst frame0_236/5/b literal origin 137,241 rot 1
+inst frame0_236/6 module origin 137,242 rot 1 box 0,0,0,0
+inst frame0_236/6/b literal origin 137,242 rot 1
+inst frame0_236/7 module origin 137,243 rot 1 box 0,0,0,0
+inst frame0_236/7/b literal origin 137,243 rot 1
+inst frame0_236/8 module origin 137,244 rot 1 box 0,0,0,0
+inst frame0_236/8/b literal origin 137,244 rot 1
+inst frame0_236/9 module origin 137,245 rot 1 box 0,0,0,0
+inst frame0_236/9/b literal origin 137,245 rot 1
+inst frame0_236/10 module origin 137,246 rot 1 box 0,0,0,0
+inst frame0_236/10/b literal origin 137,246 rot 1
+inst frame0_236/11 module origin 137,247 rot 1 box 0,0,0,0
+inst frame0_236/11/b literal origin 137,247 rot 1
+inst frame0_236/12 module origin 137,248 rot 1 box 0,0,0,0
+inst frame0_236/12/b literal origin 137,248 rot 1
+inst frame0_236/13 module origin 137,249 rot 1 box 0,0,0,0
+inst frame0_236/13/b literal origin 137,249 rot 1
+inst frame0_236/14 module origin 137,250 rot 1 box 0,0,0,0
+inst frame0_236/14/b literal origin 137,250 rot 1
+inst frame0_236/15 module origin 137,251 rot 1 box 0,0,0,0
+inst frame0_236/15/b literal origin 137,251 rot 1
+inst frame0_236/16 module origin 137,252 rot 1 box 0,0,0,0
+inst frame0_236/16/b literal origin 137,252 rot 1
+inst frame0_236/17 module origin 137,253 rot 1 box 0,0,0,0
+inst frame0_236/17/b literal origin 137,253 rot 1
+inst frame0_236/18 module origin 137,254 rot 1 box 0,0,0,0
+inst frame0_236/18/b literal origin 137,254 rot 1
+inst frame0_236/19 module origin 137,255 rot 1 box 0,0,0,0
+inst frame0_236/19/b literal origin 137,255 rot 1
+inst frame0_236/20 module origin 137,256 rot 1 box 0,0,0,0
+inst frame0_236/20/b literal origin 137,256 rot 1
+inst frame0_236/21 module origin 137,257 rot 1 box 0,0,0,0
+inst frame0_236/21/b literal origin 137,257 rot 1
+inst frame0_236/22 module origin 137,258 rot 1 box 0,0,0,0
+inst frame0_236/22/b literal origin 137,258 rot 1
+inst frame0_236/23 module origin 137,259 rot 1 box 0,0,0,0
+inst frame0_236/23/b literal origin 137,259 rot 1
+inst plastic0_236 stack origin 116,236 rot 1
+inst plastic0_236/0 module origin 116,236 rot 1 box 0,0,0,0
+inst plastic0_236/0/b literal origin 116,236 rot 1
+inst plastic0_236/1 module origin 116,237 rot 1 box 0,0,0,0
+inst plastic0_236/1/b literal origin 116,237 rot 1
+inst plastic0_236/2 module origin 116,238 rot 1 box 0,0,0,0
+inst plastic0_236/2/b literal origin 116,238 rot 1
+inst plastic0_236/3 module origin 116,239 rot 1 box 0,0,0,0
+inst plastic0_236/3/b literal origin 116,239 rot 1
+inst plastic0_236/4 module origin 116,240 rot 1 box 0,0,0,0
+inst plastic0_236/4/b literal origin 116,240 rot 1
+inst plastic0_236/5 module origin 116,241 rot 1 box 0,0,0,0
+inst plastic0_236/5/b literal origin 116,241 rot 1
+inst plastic0_236/6 module origin 116,242 rot 1 box 0,0,0,0
+inst plastic0_236/6/b literal origin 116,242 rot 1
+inst plastic0_236/7 module origin 116,243 rot 1 box 0,0,0,0
+inst plastic0_236/7/b literal origin 116,243 rot 1
+inst plastic0_236/8 module origin 116,244 rot 1 box 0,0,0,0
+inst plastic0_236/8/b literal origin 116,244 rot 1
+inst plastic0_236/9 module origin 116,245 rot 1 box 0,0,0,0
+inst plastic0_236/9/b literal origin 116,245 rot 1
+inst plastic0_236/10 module origin 116,246 rot 1 box 0,0,0,0
+inst plastic0_236/10/b literal origin 116,246 rot 1
+inst plastic0_236/11 module origin 116,247 rot 1 box 0,0,0,0
+inst plastic0_236/11/b literal origin 116,247 rot 1
+inst plastic0_236/12 module origin 116,248 rot 1 box 0,0,0,0
+inst plastic0_236/12/b literal origin 116,248 rot 1
+inst plastic0_236/13 module origin 116,249 rot 1 box 0,0,0,0
+inst plastic0_236/13/b literal origin 116,249 rot 1
+inst plastic0_236/14 module origin 116,250 rot 1 box 0,0,0,0
+inst plastic0_236/14/b literal origin 116,250 rot 1
+inst plastic0_236/15 module origin 116,251 rot 1 box 0,0,0,0
+inst plastic0_236/15/b literal origin 116,251 rot 1
+inst plastic0_236/16 module origin 116,252 rot 1 box 0,0,0,0
+inst plastic0_236/16/b literal origin 116,252 rot 1
+inst plastic0_236/17 module origin 116,253 rot 1 box 0,0,0,0
+inst plastic0_236/17/b literal origin 116,253 rot 1
+inst plastic0_236/18 module origin 116,254 rot 1 box 0,0,0,0
+inst plastic0_236/18/b literal origin 116,254 rot 1
+inst plastic0_236/19 module origin 116,255 rot 1 box 0,0,0,0
+inst plastic0_236/19/b literal origin 116,255 rot 1
+inst plastic0_236/20 module origin 116,256 rot 1 box 0,0,0,0
+inst plastic0_236/20/b literal origin 116,256 rot 1
+inst plastic0_236/21 module origin 116,257 rot 1 box 0,0,0,0
+inst plastic0_236/21/b literal origin 116,257 rot 1
+inst plastic0_236/22 module origin 116,258 rot 1 box 0,0,0,0
+inst plastic0_236/22/b literal origin 116,258 rot 1
+inst plastic0_236/23 module origin 116,259 rot 1 box 0,0,0,0
+inst plastic0_236/23/b literal origin 116,259 rot 1
+inst red0_236 stack origin 131,236 rot 1
+inst red0_236/0 module origin 131,236 rot 1 box 0,0,0,0
+inst red0_236/0/b literal origin 131,236 rot 1
+inst red0_236/1 module origin 131,237 rot 1 box 0,0,0,0
+inst red0_236/1/b literal origin 131,237 rot 1
+inst red0_236/2 module origin 131,238 rot 1 box 0,0,0,0
+inst red0_236/2/b literal origin 131,238 rot 1
+inst red0_236/3 module origin 131,239 rot 1 box 0,0,0,0
+inst red0_236/3/b literal origin 131,239 rot 1
+inst red0_236/4 module origin 131,240 rot 1 box 0,0,0,0
+inst red0_236/4/b literal origin 131,240 rot 1
+inst red0_236/5 module origin 131,241 rot 1 box 0,0,0,0
+inst red0_236/5/b literal origin 131,241 rot 1
+inst red0_244 stack origin 131,244 rot 1
+inst red0_244/0 module origin 131,244 rot 1 box 0,0,0,0
+inst red0_244/0/b literal origin 131,244 rot 1
+inst red0_244/1 module origin 131,245 rot 1 box 0,0,0,0
+inst red0_244/1/b literal origin 131,245 rot 1
+inst red0_244/2 module origin 131,246 rot 1 box 0,0,0,0
+inst red0_244/2/b literal origin 131,246 rot 1
+inst red0_244/3 module origin 131,247 rot 1 box 0,0,0,0
+inst red0_244/3/b literal origin 131,247 rot 1
+inst red0_244/4 module origin 131,248 rot 1 box 0,0,0,0
+inst red0_244/4/b literal origin 131,248 rot 1
+inst red0_244/5 module origin 131,249 rot 1 box 0,0,0,0
+inst red0_244/5/b literal origin 131,249 rot 1
+inst red0_252 stack origin 131,252 rot 1
+inst red0_252/0 module origin 131,252 rot 1 box 0,0,0,0
+inst red0_252/0/b literal origin 131,252 rot 1
+inst red0_252/1 module origin 131,253 rot 1 box 0,0,0,0
+inst red0_252/1/b literal origin 131,253 rot 1
+inst red0_252/2 module origin 131,254 rot 1 box 0,0,0,0
+inst red0_252/2/b literal origin 131,254 rot 1
+inst red0_252/3 module origin 131,255 rot 1 box 0,0,0,0
+inst red0_252/3/b literal origin 131,255 rot 1
+inst red0_252/4 module origin 131,256 rot 1 box 0,0,0,0
+inst red0_252/4/b literal origin 131,256 rot 1
+inst red0_252/5 module origin 131,257 rot 1 box 0,0,0,0
+inst red0_252/5/b literal origin 131,257 rot 1
+inst red0_252/6 module origin 131,258 rot 1 box 0,0,0,0
+inst red0_252/6/b literal origin 131,258 rot 1
+inst red0_252/7 module origin 131,259 rot 1 box 0,0,0,0
+inst red0_252/7/b literal origin 131,259 rot 1
+inst red_243t module origin 131,242 rot 0 box 0,0,1,1
+inst red_243t/s literal origin 131,242 rot 0
+inst red_251t module origin 131,250 rot 0 box -1,0,0,1
+inst red_251t/s literal origin 131,250 rot 0
+inst steel0_236 stack origin 119,236 rot 1
+inst steel0_236/0 module origin 119,236 rot 1 box 0,0,0,0
+inst steel0_236/0/b literal origin 119,236 rot 1
+inst steel0_236/1 module origin 119,237 rot 1 box 0,0,0,0
+inst steel0_236/1/b literal origin 119,237 rot 1
+inst steel0_240 stack origin 119,240 rot 1
+inst steel0_240/0 module origin 119,240 rot 1 box 0,0,0,0
+inst steel0_240/0/b literal origin 119,240 rot 1
+inst steel0_240/1 module origin 119,241 rot 1 box 0,0,0,0
+inst steel0_240/1/b literal origin 119,241 rot 1
+inst steel0_240/2 module origin 119,242 rot 1 box 0,0,0,0
+inst steel0_240/2/b literal origin 119,242 rot 1
+inst steel0_240/3 module origin 119,243 rot 1 box 0,0,0,0
+inst steel0_240/3/b literal origin 119,243 rot 1
+inst steel0_240/4 module origin 119,244 rot 1 box 0,0,0,0
+inst steel0_240/4/b literal origin 119,244 rot 1
+inst steel0_240/5 module origin 119,245 rot 1 box 0,0,0,0
+inst steel0_240/5/b literal origin 119,245 rot 1
+inst steel0_240/6 module origin 119,246 rot 1 box 0,0,0,0
+inst steel0_240/6/b literal origin 119,246 rot 1
+inst steel0_240/7 module origin 119,247 rot 1 box 0,0,0,0
+inst steel0_240/7/b literal origin 119,247 rot 1
+inst steel0_240/8 module origin 119,248 rot 1 box 0,0,0,0
+inst steel0_240/8/b literal origin 119,248 rot 1
+inst steel0_240/9 module origin 119,249 rot 1 box 0,0,0,0
+inst steel0_240/9/b literal origin 119,249 rot 1
+inst steel0_240/10 module origin 119,250 rot 1 box 0,0,0,0
+inst steel0_240/10/b literal origin 119,250 rot 1
+inst steel0_240/11 module origin 119,251 rot 1 box 0,0,0,0
+inst steel0_240/11/b literal origin 119,251 rot 1
+inst steel0_240/12 module origin 119,252 rot 1 box 0,0,0,0
+inst steel0_240/12/b literal origin 119,252 rot 1
+inst steel0_240/13 module origin 119,253 rot 1 box 0,0,0,0
+inst steel0_240/13/b literal origin 119,253 rot 1
+inst steel0_240/14 module origin 119,254 rot 1 box 0,0,0,0
+inst steel0_240/14/b literal origin 119,254 rot 1
+inst steel0_240/15 module origin 119,255 rot 1 box 0,0,0,0
+inst steel0_240/15/b literal origin 119,255 rot 1
+inst steel0_240/16 module origin 119,256 rot 1 box 0,0,0,0
+inst steel0_240/16/b literal origin 119,256 rot 1
+inst steel0_240/17 module origin 119,257 rot 1 box 0,0,0,0
+inst steel0_240/17/b literal origin 119,257 rot 1
+inst steel0_240/18 module origin 119,258 rot 1 box 0,0,0,0
+inst steel0_240/18/b literal origin 119,258 rot 1
+inst steel0_240/19 module origin 119,259 rot 1 box 0,0,0,0
+inst steel0_240/19/b literal origin 119,259 rot 1
+inst steel_239t module origin 119,238 rot 0 box -1,0,0,1
+inst steel_239t/s literal origin 119,238 rot 0
+inst stone0_235 stack origin 125,235 rot 1
+inst stone0_235/0 module origin 125,235 rot 1 box 0,0,0,0
+inst stone0_235/0/b literal origin 125,235 rot 1
+inst stone0_238 stack origin 125,238 rot 1
+inst stone0_238/0 module origin 125,238 rot 1 box 0,0,0,0
+inst stone0_238/0/b literal origin 125,238 rot 1
+inst stone0_238/1 module origin 125,239 rot 1 box 0,0,0,0
+inst stone0_238/1/b literal origin 125,239 rot 1
+inst stone0_238/2 module origin 125,240 rot 1 box 0,0,0,0
+inst stone0_238/2/b literal origin 125,240 rot 1
+inst stone0_238/3 module origin 125,241 rot 1 box 0,0,0,0
+inst stone0_238/3/b literal origin 125,241 rot 1
+inst stone0_238/4 module origin 125,242 rot 1 box 0,0,0,0
+inst stone0_238/4/b literal origin 125,242 rot 1
+inst stone0_238/5 module origin 125,243 rot 1 box 0,0,0,0
+inst stone0_238/5/b literal origin 125,243 rot 1
+inst stone0_238/6 module origin 125,244 rot 1 box 0,0,0,0
+inst stone0_238/6/b literal origin 125,244 rot 1
+inst stone0_238/7 module origin 125,245 rot 1 box 0,0,0,0
+inst stone0_238/7/b literal origin 125,245 rot 1
+inst stone0_238/8 module origin 125,246 rot 1 box 0,0,0,0
+inst stone0_238/8/b literal origin 125,246 rot 1
+inst stone0_238/9 module origin 125,247 rot 1 box 0,0,0,0
+inst stone0_238/9/b literal origin 125,247 rot 1
+inst stone0_238/10 module origin 125,248 rot 1 box 0,0,0,0
+inst stone0_238/10/b literal origin 125,248 rot 1
+inst stone0_238/11 module origin 125,249 rot 1 box 0,0,0,0
+inst stone0_238/11/b literal origin 125,249 rot 1
+inst stone0_238/12 module origin 125,250 rot 1 box 0,0,0,0
+inst stone0_238/12/b literal origin 125,250 rot 1
+inst stone0_238/13 module origin 125,251 rot 1 box 0,0,0,0
+inst stone0_238/13/b literal origin 125,251 rot 1
+inst stone0_238/14 module origin 125,252 rot 1 box 0,0,0,0
+inst stone0_238/14/b literal origin 125,252 rot 1
+inst stone0_238/15 module origin 125,253 rot 1 box 0,0,0,0
+inst stone0_238/15/b literal origin 125,253 rot 1
+inst stone0_238/16 module origin 125,254 rot 1 box 0,0,0,0
+inst stone0_238/16/b literal origin 125,254 rot 1
+inst stone0_238/17 module origin 125,255 rot 1 box 0,0,0,0
+inst stone0_238/17/b literal origin 125,255 rot 1
+inst stone0_238/18 module origin 125,256 rot 1 box 0,0,0,0
+inst stone0_238/18/b literal origin 125,256 rot 1
+inst stone0_238/19 module origin 125,257 rot 1 box 0,0,0,0
+inst stone0_238/19/b literal origin 125,257 rot 1
+inst stone0_238/20 module origin 125,258 rot 1 box 0,0,0,0
+inst stone0_238/20/b literal origin 125,258 rot 1
+inst stone0_238/21 module origin 125,259 rot 1 box 0,0,0,0
+inst stone0_238/21/b literal origin 125,259 rot 1
+inst stone_237t module origin 125,236 rot 0 box -1,0,0,1
+inst stone_237t/s literal origin 125,236 rot 0
+net blue0_248/0/a
+net blue0_248/1/a
+net blue0_248/2/a
+net blue0_248/3/a
+net blue0_248/4/a
+net blue0_248/5/a
+net blue0_248/6/a
+net blue0_248/7/a
+net blue0_248/8/a
+net blue0_248/9/a
+net blue0_248/10/a
+net blue0_248/11/a
+net blue0_248/mate0.0
+net blue0_248/mate0.1
+net blue0_248/mate0.2
+net blue0_248/mate0.3
+net blue0_248/mate0.4
+net blue0_248/mate0.5
+net blue0_248/mate0.6
+net blue0_248/mate0.7
+net blue0_248/mate0.8
+net blue0_248/mate0.9
+net blue0_248/mate0.10
+net blue0_on259
+net blue_247
+net brick0_236/0/a
+net brick0_236/1/a
+net brick0_236/2/a
+net brick0_236/3/a
+net brick0_236/4/a
+net brick0_236/5/a
+net brick0_236/6/a
+net brick0_236/7/a
+net brick0_236/mate0.0
+net brick0_236/mate0.1
+net brick0_236/mate0.2
+net brick0_236/mate0.3
+net brick0_236/mate0.4
+net brick0_236/mate0.5
+net brick0_236/mate0.6
+net brick0_246
+net brick0_246/0/a
+net brick0_246/1/a
+net brick0_246/2/a
+net brick0_246/3/a
+net brick0_246/4/a
+net brick0_246/5/a
+net brick0_246/6/a
+net brick0_246/7/a
+net brick0_246/8/a
+net brick0_246/9/a
+net brick0_246/10/a
+net brick0_246/11/a
+net brick0_246/12/a
+net brick0_246/13/a
+net brick0_246/mate0.0
+net brick0_246/mate0.1
+net brick0_246/mate0.2
+net brick0_246/mate0.3
+net brick0_246/mate0.4
+net brick0_246/mate0.5
+net brick0_246/mate0.6
+net brick0_246/mate0.7
+net brick0_246/mate0.8
+net brick0_246/mate0.9
+net brick0_246/mate0.10
+net brick0_246/mate0.11
+net brick0_246/mate0.12
+net brick0_at236
+net brick0_on259
+net brick_245
+net brick_245_0
+net brick_245t/pool
+net coal0_236/0/a
+net coal0_236/1/a
+net coal0_236/2/a
+net coal0_236/3/a
+net coal0_236/4/a
+net coal0_236/5/a
+net coal0_236/6/a
+net coal0_236/7/a
+net coal0_236/8/a
+net coal0_236/9/a
+net coal0_236/10/a
+net coal0_236/11/a
+net coal0_236/12/a
+net coal0_236/13/a
+net coal0_236/14/a
+net coal0_236/15/a
+net coal0_236/16/a
+net coal0_236/17/a
+net coal0_236/18/a
+net coal0_236/19/a
+net coal0_236/20/a
+net coal0_236/21/a
+net coal0_236/22/a
+net coal0_236/23/a
+net coal0_236/mate0.0
+net coal0_236/mate0.1
+net coal0_236/mate0.2
+net coal0_236/mate0.3
+net coal0_236/mate0.4
+net coal0_236/mate0.5
+net coal0_236/mate0.6
+net coal0_236/mate0.7
+net coal0_236/mate0.8
+net coal0_236/mate0.9
+net coal0_236/mate0.10
+net coal0_236/mate0.11
+net coal0_236/mate0.12
+net coal0_236/mate0.13
+net coal0_236/mate0.14
+net coal0_236/mate0.15
+net coal0_236/mate0.16
+net coal0_236/mate0.17
+net coal0_236/mate0.18
+net coal0_236/mate0.19
+net coal0_236/mate0.20
+net coal0_236/mate0.21
+net coal0_236/mate0.22
+net coal0_at236
+net coal0_on259
+net frame0_236/0/a
+net frame0_236/1/a
+net frame0_236/2/a
+net frame0_236/3/a
+net frame0_236/4/a
+net frame0_236/5/a
+net frame0_236/6/a
+net frame0_236/7/a
+net frame0_236/8/a
+net frame0_236/9/a
+net frame0_236/10/a
+net frame0_236/11/a
+net frame0_236/12/a
+net frame0_236/13/a
+net frame0_236/14/a
+net frame0_236/15/a
+net frame0_236/16/a
+net frame0_236/17/a
+net frame0_236/18/a
+net frame0_236/19/a
+net frame0_236/20/a
+net frame0_236/21/a
+net frame0_236/22/a
+net frame0_236/23/a
+net frame0_236/mate0.0
+net frame0_236/mate0.1
+net frame0_236/mate0.2
+net frame0_236/mate0.3
+net frame0_236/mate0.4
+net frame0_236/mate0.5
+net frame0_236/mate0.6
+net frame0_236/mate0.7
+net frame0_236/mate0.8
+net frame0_236/mate0.9
+net frame0_236/mate0.10
+net frame0_236/mate0.11
+net frame0_236/mate0.12
+net frame0_236/mate0.13
+net frame0_236/mate0.14
+net frame0_236/mate0.15
+net frame0_236/mate0.16
+net frame0_236/mate0.17
+net frame0_236/mate0.18
+net frame0_236/mate0.19
+net frame0_236/mate0.20
+net frame0_236/mate0.21
+net frame0_236/mate0.22
+net frame0_at236
+net frame0_on259
+net plastic0_236/0/a
+net plastic0_236/1/a
+net plastic0_236/2/a
+net plastic0_236/3/a
+net plastic0_236/4/a
+net plastic0_236/5/a
+net plastic0_236/6/a
+net plastic0_236/7/a
+net plastic0_236/8/a
+net plastic0_236/9/a
+net plastic0_236/10/a
+net plastic0_236/11/a
+net plastic0_236/12/a
+net plastic0_236/13/a
+net plastic0_236/14/a
+net plastic0_236/15/a
+net plastic0_236/16/a
+net plastic0_236/17/a
+net plastic0_236/18/a
+net plastic0_236/19/a
+net plastic0_236/20/a
+net plastic0_236/21/a
+net plastic0_236/22/a
+net plastic0_236/23/a
+net plastic0_236/mate0.0
+net plastic0_236/mate0.1
+net plastic0_236/mate0.2
+net plastic0_236/mate0.3
+net plastic0_236/mate0.4
+net plastic0_236/mate0.5
+net plastic0_236/mate0.6
+net plastic0_236/mate0.7
+net plastic0_236/mate0.8
+net plastic0_236/mate0.9
+net plastic0_236/mate0.10
+net plastic0_236/mate0.11
+net plastic0_236/mate0.12
+net plastic0_236/mate0.13
+net plastic0_236/mate0.14
+net plastic0_236/mate0.15
+net plastic0_236/mate0.16
+net plastic0_236/mate0.17
+net plastic0_236/mate0.18
+net plastic0_236/mate0.19
+net plastic0_236/mate0.20
+net plastic0_236/mate0.21
+net plastic0_236/mate0.22
+net plastic0_at236
+net plastic0_on259
+net red0_236/0/a
+net red0_236/1/a
+net red0_236/2/a
+net red0_236/3/a
+net red0_236/4/a
+net red0_236/5/a
+net red0_236/mate0.0
+net red0_236/mate0.1
+net red0_236/mate0.2
+net red0_236/mate0.3
+net red0_236/mate0.4
+net red0_244
+net red0_244/0/a
+net red0_244/1/a
+net red0_244/2/a
+net red0_244/3/a
+net red0_244/4/a
+net red0_244/5/a
+net red0_244/mate0.0
+net red0_244/mate0.1
+net red0_244/mate0.2
+net red0_244/mate0.3
+net red0_244/mate0.4
+net red0_252
+net red0_252/0/a
+net red0_252/1/a
+net red0_252/2/a
+net red0_252/3/a
+net red0_252/4/a
+net red0_252/5/a
+net red0_252/6/a
+net red0_252/7/a
+net red0_252/mate0.0
+net red0_252/mate0.1
+net red0_252/mate0.2
+net red0_252/mate0.3
+net red0_252/mate0.4
+net red0_252/mate0.5
+net red0_252/mate0.6
+net red0_at236
+net red0_on259
+net red_243
+net red_243_0
+net red_243t/pool
+net red_251
+net red_251_0
+net red_251t/pool
+net steel0_236/0/a
+net steel0_236/1/a
+net steel0_236/mate0.0
+net steel0_240
+net steel0_240/0/a
+net steel0_240/1/a
+net steel0_240/2/a
+net steel0_240/3/a
+net steel0_240/4/a
+net steel0_240/5/a
+net steel0_240/6/a
+net steel0_240/7/a
+net steel0_240/8/a
+net steel0_240/9/a
+net steel0_240/10/a
+net steel0_240/11/a
+net steel0_240/12/a
+net steel0_240/13/a
+net steel0_240/14/a
+net steel0_240/15/a
+net steel0_240/16/a
+net steel0_240/17/a
+net steel0_240/18/a
+net steel0_240/19/a
+net steel0_240/mate0.0
+net steel0_240/mate0.1
+net steel0_240/mate0.2
+net steel0_240/mate0.3
+net steel0_240/mate0.4
+net steel0_240/mate0.5
+net steel0_240/mate0.6
+net steel0_240/mate0.7
+net steel0_240/mate0.8
+net steel0_240/mate0.9
+net steel0_240/mate0.10
+net steel0_240/mate0.11
+net steel0_240/mate0.12
+net steel0_240/mate0.13
+net steel0_240/mate0.14
+net steel0_240/mate0.15
+net steel0_240/mate0.16
+net steel0_240/mate0.17
+net steel0_240/mate0.18
+net steel0_at236
+net steel0_on259
+net steel_239
+net steel_239_0
+net steel_239t/pool
+net stone0_235/0/a
+net stone0_238
+net stone0_238/0/a
+net stone0_238/1/a
+net stone0_238/2/a
+net stone0_238/3/a
+net stone0_238/4/a
+net stone0_238/5/a
+net stone0_238/6/a
+net stone0_238/7/a
+net stone0_238/8/a
+net stone0_238/9/a
+net stone0_238/10/a
+net stone0_238/11/a
+net stone0_238/12/a
+net stone0_238/13/a
+net stone0_238/14/a
+net stone0_238/15/a
+net stone0_238/16/a
+net stone0_238/17/a
+net stone0_238/18/a
+net stone0_238/19/a
+net stone0_238/20/a
+net stone0_238/21/a
+net stone0_238/mate0.0
+net stone0_238/mate0.1
+net stone0_238/mate0.2
+net stone0_238/mate0.3
+net stone0_238/mate0.4
+net stone0_238/mate0.5
+net stone0_238/mate0.6
+net stone0_238/mate0.7
+net stone0_238/mate0.8
+net stone0_238/mate0.9
+net stone0_238/mate0.10
+net stone0_238/mate0.11
+net stone0_238/mate0.12
+net stone0_238/mate0.13
+net stone0_238/mate0.14
+net stone0_238/mate0.15
+net stone0_238/mate0.16
+net stone0_238/mate0.17
+net stone0_238/mate0.18
+net stone0_238/mate0.19
+net stone0_238/mate0.20
+net stone0_at235
+net stone0_on259
+net stone_237
+net stone_237_0
+net stone_237t/pool
+e blue0_248/0/b/b transport-belt 134,248 S
+e blue0_248/1/b/b transport-belt 134,249 S
+e blue0_248/2/b/b transport-belt 134,250 S
+e blue0_248/3/b/b transport-belt 134,251 S
+e blue0_248/4/b/b transport-belt 134,252 S
+e blue0_248/5/b/b transport-belt 134,253 S
+e blue0_248/6/b/b transport-belt 134,254 S
+e blue0_248/7/b/b transport-belt 134,255 S
+e blue0_248/8/b/b transport-belt 134,256 S
+e blue0_248/9/b/b transport-belt 134,257 S
+e blue0_248/10/b/b transport-belt 134,258 S
+e blue0_248/11/b/b transport-belt 134,259 S
+e brick0_236/0/b/b transport-belt 128,236 S
+e brick0_236/1/b/b transport-belt 128,237 S
+e brick0_236/2/b/b transport-belt 128,238 S
+e brick0_236/3/b/b transport-belt 128,239 S
+e brick0_236/4/b/b transport-belt 128,240 S
+e brick0_236/5/b/b transport-belt 128,241 S
+e brick0_236/6/b/b transport-belt 128,242 S
+e brick0_236/7/b/b transport-belt 128,243 S
+e brick0_246/0/b/b transport-belt 128,246 S
+e brick0_246/1/b/b transport-belt 128,247 S
+e brick0_246/2/b/b transport-belt 128,248 S
+e brick0_246/3/b/b transport-belt 128,249 S
+e brick0_246/4/b/b transport-belt 128,250 S
+e brick0_246/5/b/b transport-belt 128,251 S
+e brick0_246/6/b/b transport-belt 128,252 S
+e brick0_246/7/b/b transport-belt 128,253 S
+e brick0_246/8/b/b transport-belt 128,254 S
+e brick0_246/9/b/b transport-belt 128,255 S
+e brick0_246/10/b/b transport-belt 128,256 S
+e brick0_246/11/b/b transport-belt 128,257 S
+e brick0_246/12/b/b transport-belt 128,258 S
+e brick0_246/13/b/b transport-belt 128,259 S
+e brick_245t/s/1 splitter 127,244 S input_priority=left output_priority=right
+e brick_245t/s/2 transport-belt 128,245 S
+e brick_245t/s/stub transport-belt 127,245 W
+e coal0_236/0/b/b transport-belt 122,236 S
+e coal0_236/1/b/b transport-belt 122,237 S
+e coal0_236/2/b/b transport-belt 122,238 S
+e coal0_236/3/b/b transport-belt 122,239 S
+e coal0_236/4/b/b transport-belt 122,240 S
+e coal0_236/5/b/b transport-belt 122,241 S
+e coal0_236/6/b/b transport-belt 122,242 S
+e coal0_236/7/b/b transport-belt 122,243 S
+e coal0_236/8/b/b transport-belt 122,244 S
+e coal0_236/9/b/b transport-belt 122,245 S
+e coal0_236/10/b/b transport-belt 122,246 S
+e coal0_236/11/b/b transport-belt 122,247 S
+e coal0_236/12/b/b transport-belt 122,248 S
+e coal0_236/13/b/b transport-belt 122,249 S
+e coal0_236/14/b/b transport-belt 122,250 S
+e coal0_236/15/b/b transport-belt 122,251 S
+e coal0_236/16/b/b transport-belt 122,252 S
+e coal0_236/17/b/b transport-belt 122,253 S
+e coal0_236/18/b/b transport-belt 122,254 S
+e coal0_236/19/b/b transport-belt 122,255 S
+e coal0_236/20/b/b transport-belt 122,256 S
+e coal0_236/21/b/b transport-belt 122,257 S
+e coal0_236/22/b/b transport-belt 122,258 S
+e coal0_236/23/b/b transport-belt 122,259 S
+e frame0_236/0/b/b transport-belt 137,236 S
+e frame0_236/1/b/b transport-belt 137,237 S
+e frame0_236/2/b/b transport-belt 137,238 S
+e frame0_236/3/b/b transport-belt 137,239 S
+e frame0_236/4/b/b transport-belt 137,240 S
+e frame0_236/5/b/b transport-belt 137,241 S
+e frame0_236/6/b/b transport-belt 137,242 S
+e frame0_236/7/b/b transport-belt 137,243 S
+e frame0_236/8/b/b transport-belt 137,244 S
+e frame0_236/9/b/b transport-belt 137,245 S
+e frame0_236/10/b/b transport-belt 137,246 S
+e frame0_236/11/b/b transport-belt 137,247 S
+e frame0_236/12/b/b transport-belt 137,248 S
+e frame0_236/13/b/b transport-belt 137,249 S
+e frame0_236/14/b/b transport-belt 137,250 S
+e frame0_236/15/b/b transport-belt 137,251 S
+e frame0_236/16/b/b transport-belt 137,252 S
+e frame0_236/17/b/b transport-belt 137,253 S
+e frame0_236/18/b/b transport-belt 137,254 S
+e frame0_236/19/b/b transport-belt 137,255 S
+e frame0_236/20/b/b transport-belt 137,256 S
+e frame0_236/21/b/b transport-belt 137,257 S
+e frame0_236/22/b/b transport-belt 137,258 S
+e frame0_236/23/b/b transport-belt 137,259 S
+e plastic0_236/0/b/b transport-belt 116,236 S
+e plastic0_236/1/b/b transport-belt 116,237 S
+e plastic0_236/2/b/b transport-belt 116,238 S
+e plastic0_236/3/b/b transport-belt 116,239 S
+e plastic0_236/4/b/b transport-belt 116,240 S
+e plastic0_236/5/b/b transport-belt 116,241 S
+e plastic0_236/6/b/b transport-belt 116,242 S
+e plastic0_236/7/b/b transport-belt 116,243 S
+e plastic0_236/8/b/b transport-belt 116,244 S
+e plastic0_236/9/b/b transport-belt 116,245 S
+e plastic0_236/10/b/b transport-belt 116,246 S
+e plastic0_236/11/b/b transport-belt 116,247 S
+e plastic0_236/12/b/b transport-belt 116,248 S
+e plastic0_236/13/b/b transport-belt 116,249 S
+e plastic0_236/14/b/b transport-belt 116,250 S
+e plastic0_236/15/b/b transport-belt 116,251 S
+e plastic0_236/16/b/b transport-belt 116,252 S
+e plastic0_236/17/b/b transport-belt 116,253 S
+e plastic0_236/18/b/b transport-belt 116,254 S
+e plastic0_236/19/b/b transport-belt 116,255 S
+e plastic0_236/20/b/b transport-belt 116,256 S
+e plastic0_236/21/b/b transport-belt 116,257 S
+e plastic0_236/22/b/b transport-belt 116,258 S
+e plastic0_236/23/b/b transport-belt 116,259 S
+e red0_236/0/b/b transport-belt 131,236 S
+e red0_236/1/b/b transport-belt 131,237 S
+e red0_236/2/b/b transport-belt 131,238 S
+e red0_236/3/b/b transport-belt 131,239 S
+e red0_236/4/b/b transport-belt 131,240 S
+e red0_236/5/b/b transport-belt 131,241 S
+e red0_244/0/b/b transport-belt 131,244 S
+e red0_244/1/b/b transport-belt 131,245 S
+e red0_244/2/b/b transport-belt 131,246 S
+e red0_244/3/b/b transport-belt 131,247 S
+e red0_244/4/b/b transport-belt 131,248 S
+e red0_244/5/b/b transport-belt 131,249 S
+e red0_252/0/b/b transport-belt 131,252 S
+e red0_252/1/b/b transport-belt 131,253 S
+e red0_252/2/b/b transport-belt 131,254 S
+e red0_252/3/b/b transport-belt 131,255 S
+e red0_252/4/b/b transport-belt 131,256 S
+e red0_252/5/b/b transport-belt 131,257 S
+e red0_252/6/b/b transport-belt 131,258 S
+e red0_252/7/b/b transport-belt 131,259 S
+e red_243t/s/1 splitter 131,242 S input_priority=right output_priority=left
+e red_243t/s/2 transport-belt 131,243 S
+e red_243t/s/stub transport-belt 132,243 E
+e red_251t/s/1 splitter 130,250 S input_priority=left output_priority=right
+e red_251t/s/2 transport-belt 131,251 S
+e red_251t/s/stub transport-belt 130,251 W
+e steel0_236/0/b/b transport-belt 119,236 S
+e steel0_236/1/b/b transport-belt 119,237 S
+e steel0_240/0/b/b transport-belt 119,240 S
+e steel0_240/1/b/b transport-belt 119,241 S
+e steel0_240/2/b/b transport-belt 119,242 S
+e steel0_240/3/b/b transport-belt 119,243 S
+e steel0_240/4/b/b transport-belt 119,244 S
+e steel0_240/5/b/b transport-belt 119,245 S
+e steel0_240/6/b/b transport-belt 119,246 S
+e steel0_240/7/b/b transport-belt 119,247 S
+e steel0_240/8/b/b transport-belt 119,248 S
+e steel0_240/9/b/b transport-belt 119,249 S
+e steel0_240/10/b/b transport-belt 119,250 S
+e steel0_240/11/b/b transport-belt 119,251 S
+e steel0_240/12/b/b transport-belt 119,252 S
+e steel0_240/13/b/b transport-belt 119,253 S
+e steel0_240/14/b/b transport-belt 119,254 S
+e steel0_240/15/b/b transport-belt 119,255 S
+e steel0_240/16/b/b transport-belt 119,256 S
+e steel0_240/17/b/b transport-belt 119,257 S
+e steel0_240/18/b/b transport-belt 119,258 S
+e steel0_240/19/b/b transport-belt 119,259 S
+e steel_239t/s/1 splitter 118,238 S input_priority=left output_priority=right
+e steel_239t/s/2 transport-belt 119,239 S
+e steel_239t/s/stub transport-belt 118,239 W
+e stone0_235/0/b/b transport-belt 125,235 S
+e stone0_238/0/b/b transport-belt 125,238 S
+e stone0_238/1/b/b transport-belt 125,239 S
+e stone0_238/2/b/b transport-belt 125,240 S
+e stone0_238/3/b/b transport-belt 125,241 S
+e stone0_238/4/b/b transport-belt 125,242 S
+e stone0_238/5/b/b transport-belt 125,243 S
+e stone0_238/6/b/b transport-belt 125,244 S
+e stone0_238/7/b/b transport-belt 125,245 S
+e stone0_238/8/b/b transport-belt 125,246 S
+e stone0_238/9/b/b transport-belt 125,247 S
+e stone0_238/10/b/b transport-belt 125,248 S
+e stone0_238/11/b/b transport-belt 125,249 S
+e stone0_238/12/b/b transport-belt 125,250 S
+e stone0_238/13/b/b transport-belt 125,251 S
+e stone0_238/14/b/b transport-belt 125,252 S
+e stone0_238/15/b/b transport-belt 125,253 S
+e stone0_238/16/b/b transport-belt 125,254 S
+e stone0_238/17/b/b transport-belt 125,255 S
+e stone0_238/18/b/b transport-belt 125,256 S
+e stone0_238/19/b/b transport-belt 125,257 S
+e stone0_238/20/b/b transport-belt 125,258 S
+e stone0_238/21/b/b transport-belt 125,259 S
+e stone_237t/s/1 splitter 124,236 S input_priority=left output_priority=right
+e stone_237t/s/2 transport-belt 125,237 S
+e stone_237t/s/stub transport-belt 124,237 W
+e ~blue0_on259/b0 transport-belt 140,247 W net=blue0_on259
+e ~blue0_on259/b1 transport-belt 139,247 net=blue0_on259
+e ~blue0_on259/b2 transport-belt 139,246 W net=blue0_on259
+e ~blue0_on259/b3 transport-belt 132,246 S net=blue0_on259
+e ~blue0_on259/b4 transport-belt 132,247 E net=blue0_on259
+e ~blue0_on259/b5 transport-belt 133,247 E net=blue0_on259
+e ~blue0_on259/b6 transport-belt 134,247 S net=blue0_on259
+e ~blue0_on259/u0 underground-belt 138,246 W net=blue0_on259 ug=in
+e ~blue0_on259/u1 underground-belt 133,246 W net=blue0_on259 ug=out
+e ~brick0_246/u0 underground-belt 126,245 W net=brick0_246 ug=in
+e ~brick0_246/u1 underground-belt 121,245 W net=brick0_246 ug=out
+e ~brick0_246/u2 underground-belt 120,245 W net=brick0_246 ug=in
+e ~brick0_246/u3 underground-belt 115,245 W net=brick0_246 ug=out
+e ~brick0_246/u4 underground-belt 114,245 W net=brick0_246 ug=in
+e ~brick0_246/u5 underground-belt 111,245 W net=brick0_246 ug=out
+e ~brick0_246/u6 underground-belt 110,245 W net=brick0_246 ug=in
+e ~brick0_246/u7 underground-belt 105,245 W net=brick0_246 ug=out
+e ~brick0_246/u8 underground-belt 104,245 W net=brick0_246 ug=in
+e ~brick0_246/u9 underground-belt 99,245 W net=brick0_246 ug=out
+e ~brick0_246/u10 underground-belt 98,245 W net=brick0_246 ug=in
+e ~brick0_246/u11 underground-belt 93,245 W net=brick0_246 ug=out
+e ~red0_244/b0 transport-belt 139,243 E net=red0_244
+e ~red0_244/b1 transport-belt 140,243 E net=red0_244
+e ~red0_244/p1.u0 underground-belt 129,251 W net=red0_244 ug=in
+e ~red0_244/p1.u1 underground-belt 124,251 W net=red0_244 ug=out
+e ~red0_244/p1.u2 underground-belt 123,251 W net=red0_244 ug=in
+e ~red0_244/p1.u3 underground-belt 118,251 W net=red0_244 ug=out
+e ~red0_244/p1.u4 underground-belt 117,251 W net=red0_244 ug=in
+e ~red0_244/p1.u5 underground-belt 115,251 W net=red0_244 ug=out
+e ~red0_244/p1.u6 underground-belt 114,251 W net=red0_244 ug=in
+e ~red0_244/p1.u7 underground-belt 111,251 W net=red0_244 ug=out
+e ~red0_244/p1.u8 underground-belt 110,251 W net=red0_244 ug=in
+e ~red0_244/p1.u9 underground-belt 105,251 W net=red0_244 ug=out
+e ~red0_244/p1.u10 underground-belt 104,251 W net=red0_244 ug=in
+e ~red0_244/p1.u11 underground-belt 99,251 W net=red0_244 ug=out
+e ~red0_244/p1.u12 underground-belt 98,251 W net=red0_244 ug=in
+e ~red0_244/p1.u13 underground-belt 93,251 W net=red0_244 ug=out
+e ~red0_244/u0 underground-belt 133,243 E net=red0_244 ug=in
+e ~red0_244/u1 underground-belt 138,243 E net=red0_244 ug=out
+e ~steel0_240/u0 underground-belt 117,239 W net=steel0_240 ug=in
+e ~steel0_240/u1 underground-belt 115,239 W net=steel0_240 ug=out
+e ~steel0_240/u2 underground-belt 114,239 W net=steel0_240 ug=in
+e ~steel0_240/u3 underground-belt 111,239 W net=steel0_240 ug=out
+e ~steel0_240/u4 underground-belt 110,239 W net=steel0_240 ug=in
+e ~steel0_240/u5 underground-belt 105,239 W net=steel0_240 ug=out
+e ~steel0_240/u6 underground-belt 104,239 W net=steel0_240 ug=in
+e ~steel0_240/u7 underground-belt 99,239 W net=steel0_240 ug=out
+e ~steel0_240/u8 underground-belt 98,239 W net=steel0_240 ug=in
+e ~steel0_240/u9 underground-belt 93,239 W net=steel0_240 ug=out
+e ~stone0_238/u0 underground-belt 123,237 W net=stone0_238 ug=in
+e ~stone0_238/u1 underground-belt 118,237 W net=stone0_238 ug=out
+e ~stone0_238/u2 underground-belt 117,237 W net=stone0_238 ug=in
+e ~stone0_238/u3 underground-belt 115,237 W net=stone0_238 ug=out
+e ~stone0_238/u4 underground-belt 114,237 W net=stone0_238 ug=in
+e ~stone0_238/u5 underground-belt 111,237 W net=stone0_238 ug=out
+e ~stone0_238/u6 underground-belt 110,237 W net=stone0_238 ug=in
+e ~stone0_238/u7 underground-belt 105,237 W net=stone0_238 ug=out
+e ~stone0_238/u8 underground-belt 104,237 W net=stone0_238 ug=in
+e ~stone0_238/u9 underground-belt 99,237 W net=stone0_238 ug=out
+e ~stone0_238/u10 underground-belt 98,237 W net=stone0_238 ug=in
+e ~stone0_238/u11 underground-belt 93,237 W net=stone0_238 ug=out

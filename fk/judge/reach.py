@@ -276,8 +276,10 @@ def split_matrix(lane_graph, flat_net) -> dict:
 
 # -- the test ----------------------------------------------------------------------------------
 def _key(lg, conn):
+    """The entity a connection is read at: of several on a cell port, the first a hand meets."""
     nodes = lanesmod.nodes_of(lg, conn)
-    return nodes[0][0] if nodes else None
+    meets = lg.out if conn.role == DRIVER else lg.inn
+    return next((n[0] for n in nodes if meets.get(n)), nodes[0][0]) if nodes else None
 
 
 def _where(conn):
@@ -431,7 +433,7 @@ def _fluid_reach(lg, flat_net, drivers, consumers):
         return not n.nets or flat_net.net in {canon.get(x, x) for x in n.nets}
     out = {}
     for d in drivers:
-        got = g.fluid_reach(_fluid_ends(lg, d), ok)
+        got = g.fluid_reach(_fluid_ends(lg, d), ok, lg.stops)
         for c in consumers:
             ends = _fluid_ends(lg, c)
             out[(d.port, c.port)] = bool(ends) and any(e in got for e in ends)

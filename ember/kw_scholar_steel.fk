@@ -1,1 +1,92 @@
-parts = Literal<file="kw_scholar_steel.ent"> @(0,0)
+module SteelBank box (-49,44) (-25,56) {
+  # Each lower furnace picks up both lanes of the existing ore belt at y55.
+  # Plates share y50 with the coal feed for the eight upper furnaces.
+  line = Literal<file="kw_scholar_steel.ent"> @(0,0)
+  port coal: in coal @cells (-30,55)
+  port engines: out steel-plate @cells (-30,44)
+  port workshops: out steel-plate @(-25,56,e)
+  port ore0: in iron-ore @cells (-48,54)
+  port fuel0: in coal @cells (-48,54)
+  port iron0: out iron-plate @cells (-48,53)
+  port charge0: in iron-ore @cells (-48,53)
+  port heat0: in coal @cells (-48,53)
+  port fire0: in coal @cells (-48,48)
+  port stock0: in iron-plate @cells (-48,48)
+  port steel0: out steel-plate @cells (-48,48)
+  net oreLine0: ore0 -> charge0
+  net fuelLine0: fuel0 -> heat0
+  port ore1: in iron-ore @cells (-46,54)
+  port fuel1: in coal @cells (-46,54)
+  port iron1: out iron-plate @cells (-46,53)
+  port charge1: in iron-ore @cells (-46,53)
+  port heat1: in coal @cells (-46,53)
+  port fire1: in coal @cells (-46,48)
+  port stock1: in iron-plate @cells (-46,48)
+  port steel1: out steel-plate @cells (-46,48)
+  net oreLine1: ore1 -> charge1
+  net fuelLine1: fuel1 -> heat1
+  port ore2: in iron-ore @cells (-44,54)
+  port fuel2: in coal @cells (-44,54)
+  port iron2: out iron-plate @cells (-44,53)
+  port charge2: in iron-ore @cells (-44,53)
+  port heat2: in coal @cells (-44,53)
+  port fire2: in coal @cells (-44,48)
+  port stock2: in iron-plate @cells (-44,48)
+  port steel2: out steel-plate @cells (-44,48)
+  net oreLine2: ore2 -> charge2
+  net fuelLine2: fuel2 -> heat2
+  port ore3: in iron-ore @cells (-42,54)
+  port fuel3: in coal @cells (-42,54)
+  port iron3: out iron-plate @cells (-42,53)
+  port charge3: in iron-ore @cells (-42,53)
+  port heat3: in coal @cells (-42,53)
+  port fire3: in coal @cells (-42,48)
+  port stock3: in iron-plate @cells (-42,48)
+  port steel3: out steel-plate @cells (-42,48)
+  net oreLine3: ore3 -> charge3
+  net fuelLine3: fuel3 -> heat3
+  port ore4: in iron-ore @cells (-40,54)
+  port fuel4: in coal @cells (-40,54)
+  port iron4: out iron-plate @cells (-40,53)
+  port charge4: in iron-ore @cells (-40,53)
+  port heat4: in coal @cells (-40,53)
+  port fire4: in coal @cells (-40,48)
+  port stock4: in iron-plate @cells (-40,48)
+  port steel4: out steel-plate @cells (-40,48)
+  net oreLine4: ore4 -> charge4
+  net fuelLine4: fuel4 -> heat4
+  port ore5: in iron-ore @cells (-38,54)
+  port fuel5: in coal @cells (-38,54)
+  port iron5: out iron-plate @cells (-38,53)
+  port charge5: in iron-ore @cells (-38,53)
+  port heat5: in coal @cells (-38,53)
+  port fire5: in coal @cells (-38,48)
+  port stock5: in iron-plate @cells (-38,48)
+  port steel5: out steel-plate @cells (-38,48)
+  net oreLine5: ore5 -> charge5
+  net fuelLine5: fuel5 -> heat5
+  port ore6: in iron-ore @cells (-36,54)
+  port fuel6: in coal @cells (-36,54)
+  port iron6: out iron-plate @cells (-36,53)
+  port charge6: in iron-ore @cells (-36,53)
+  port heat6: in coal @cells (-36,53)
+  port fire6: in coal @cells (-36,48)
+  port stock6: in iron-plate @cells (-36,48)
+  port steel6: out steel-plate @cells (-36,48)
+  net oreLine6: ore6 -> charge6
+  net fuelLine6: fuel6 -> heat6
+  port ore7: in iron-ore @cells (-34,54)
+  port fuel7: in coal @cells (-34,54)
+  port iron7: out iron-plate @cells (-34,53)
+  port charge7: in iron-ore @cells (-34,53)
+  port heat7: in coal @cells (-34,53)
+  port fire7: in coal @cells (-34,48)
+  port stock7: in iron-plate @cells (-34,48)
+  port steel7: out steel-plate @cells (-34,48)
+  net oreLine7: ore7 -> charge7
+  net fuelLine7: fuel7 -> heat7
+  net fuel: coal -> fire0, fire1, fire2, fire3, fire4, fire5, fire6, fire7
+  net iron any: iron0, iron1, iron2, iron3, iron4, iron5, iron6, iron7 -> stock0, stock1, stock2, stock3, stock4, stock5, stock6, stock7
+  net distribution: steel0, steel1, steel2, steel3, steel4, steel5, steel6, steel7 -> engines, workshops
+}
+bank = SteelBank @(0,0)

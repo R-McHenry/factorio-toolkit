@@ -1,6 +1,7 @@
 fkp 3 kw_rivet
 inst line module origin 16,36 rot 0 box 0,0,12,3
 inst line/deck literal origin 16,36 rot 0
+net line/iron
 e line/deck/1 transport-belt 16,36 E
 e line/deck/2 long-handed-inserter 18,36 W
 e line/deck/3 transport-belt 20,36 E

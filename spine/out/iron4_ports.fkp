@@ -1,0 +1,166 @@
+fkp 3 iron4
+inst p1 module origin 398,-81 rot 0 box -2,-2,1,1
+inst p1/p literal origin 398,-81 rot 0
+inst p2 module origin 446,-81 rot 0 box -2,-2,1,1
+inst p2/p literal origin 446,-81 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p0 +power/p19
+w 0 copper +power/p1 +power/p3
+w 0 copper +power/p2 +power/p5
+w 0 copper +power/p3 +power/p4
+w 0 copper +power/p4 +power/p6
+w 0 copper +power/p7 +power/p13
+w 0 copper +power/p8 +power/p9
+w 0 copper +power/p8 +power/p17
+w 0 copper +power/p9 +power/p10
+w 0 copper +power/p10 +power/p11
+w 0 copper +power/p11 +power/p12
+w 0 copper +power/p12 +stands/p463_-126
+w 0 copper +power/p13 +power/p14
+w 0 copper +power/p14 +power/p15
+w 0 copper +power/p15 +power/p16
+w 0 copper +power/p16 +power/p17
+w 0 copper +power/p18 +stands/p309_-52
+w 0 copper +power/p18 +stands/p321_-45
+w 0 copper +power/p19 +stands/p531_-67
+w 0 copper +stands/p295_-52 +stands/p299_-46
+w 0 copper +stands/p295_-52 +stands/p302_-55
+w 0 copper +stands/p295_-62 +stands/p302_-58
+w 0 copper +stands/p302_-55 +stands/p302_-58
+w 0 copper +stands/p302_-55 +stands/p309_-52
+w 0 copper +stands/p321_-45 +stands/p321_-65
+w 0 copper +stands/p321_-65 +stands/p321_-93
+w 0 copper +stands/p321_-93 +stands/p325_-103
+w 0 copper +stands/p325_-103 +stands/p347_-124
+w 0 copper +stands/p347_-124 +stands/p368_-126
+w 0 copper +stands/p368_-126 +stands/p373_-133
+w 0 copper +stands/p368_-126 +stands/p395_-126
+w 0 copper +stands/p373_-133 +stands/p379_-139
+w 0 copper +stands/p379_-139 +stands/p383_-147
+w 0 copper +stands/p383_-147 +stands/p390_-147
+w 0 copper +stands/p390_-147 +stands/p397_-147
+w 0 copper +stands/p395_-126 +stands/p413_-126
+w 0 copper +stands/p397_-147 +stands/p404_-147
+w 0 copper +stands/p404_-147 +stands/p411_-147
+w 0 copper +stands/p413_-126 +stands/p443_-126
+w 0 copper +stands/p443_-126 +stands/p463_-126
+w 0 copper +stands/p463_-126 +stands/p491_-126
+w 0 copper +stands/p491_-126 +stands/p502_-126
+w 0 copper +stands/p502_-126 +stands/p530_-126
+w 0 copper +stands/p519_-75 +stands/p522_-76
+w 0 copper +stands/p522_-76 +stands/p529_-76
+w 0 copper +stands/p523_-137 +stands/p525_-134
+w 0 copper +stands/p523_-147 +stands/p532_-147
+w 0 copper +stands/p525_-134 +stands/p530_-126
+w 0 copper +stands/p525_-134 +stands/p532_-137
+w 0 copper +stands/p528_-67 +stands/p529_-75
+w 0 copper +stands/p528_-67 +stands/p531_-67
+w 0 copper +stands/p529_-75 +stands/p529_-76
+w 0 copper +stands/p529_-76 +stands/p536_-76
+w 0 copper +stands/p530_-126 +stands/p532_-118
+w 0 copper +stands/p532_-109 +stands/p532_-118
+w 0 copper +stands/p532_-109 +stands/p536_-101
+w 0 copper +stands/p532_-137 +stands/p539_-137
+w 0 copper +stands/p532_-147 +stands/p539_-147
+w 0 copper +stands/p536_-76 +stands/p536_-85
+w 0 copper +stands/p536_-76 +stands/p543_-76
+w 0 copper +stands/p536_-85 +stands/p536_-94
+w 0 copper +stands/p536_-94 +stands/p536_-101
+w 0 copper +stands/p539_-137 +stands/p546_-137
+w 0 copper +stands/p539_-147 +stands/p546_-147
+w 0 copper +stands/p542_-67 +stands/p543_-75
+w 0 copper +stands/p542_-67 +stands/p551_-67
+w 0 copper +stands/p543_-75 +stands/p543_-76
+w 0 copper +stands/p543_-76 +stands/p550_-76
+w 0 copper +stands/p546_-137 +stands/p553_-140
+w 0 copper +stands/p546_-147 +stands/p553_-150
+w 0 copper +stands/p550_-76 +stands/p557_-76
+w 0 copper +stands/p551_-67 +stands/p558_-67
+w 0 copper +stands/p553_-140 +stands/p554_-134
+w 0 copper +stands/p553_-140 +stands/p557_-143
+w 0 copper +stands/p553_-150 +stands/p557_-143
+w 0 copper +stands/p557_-76 +stands/p564_-76
+e +power/p0 medium-electric-pole 536,-58 power=0
+e +power/p1 medium-electric-pole 543,-58 power=0
+e +power/p2 medium-electric-pole 529,-58 power=0
+e +power/p3 medium-electric-pole 550,-58 power=0
+e +power/p4 medium-electric-pole 557,-58 power=0
+e +power/p5 medium-electric-pole 522,-58 power=0
+e +power/p6 medium-electric-pole 564,-58 power=0
+e +power/p7 medium-electric-pole 402,-77 power=0
+e +power/p8 medium-electric-pole 454,-85 power=0
+e +power/p9 medium-electric-pole 458,-93 power=0
+e +power/p10 medium-electric-pole 462,-101 power=0
+e +power/p11 medium-electric-pole 462,-110 power=0
+e +power/p12 medium-electric-pole 462,-119 power=0
+e +power/p13 medium-electric-pole 410,-81 power=0
+e +power/p14 medium-electric-pole 419,-81 power=0
+e +power/p15 medium-electric-pole 428,-81 power=0
+e +power/p16 medium-electric-pole 436,-85 power=0
+e +power/p17 medium-electric-pole 445,-85 power=0
+e +power/p18 medium-electric-pole 317,-53 power=0
+e +power/p19 medium-electric-pole 536,-67 power=0
+e +stands/p295_-52 medium-electric-pole 295,-52
+e +stands/p295_-62 medium-electric-pole 295,-62
+e +stands/p299_-46 medium-electric-pole 299,-46
+e +stands/p302_-55 medium-electric-pole 302,-55
+e +stands/p302_-58 medium-electric-pole 302,-58
+e +stands/p309_-52 medium-electric-pole 309,-52
+e +stands/p321_-45 big-electric-pole 321,-45
+e +stands/p321_-65 big-electric-pole 321,-65
+e +stands/p321_-93 big-electric-pole 321,-93
+e +stands/p325_-103 big-electric-pole 325,-103
+e +stands/p347_-124 big-electric-pole 347,-124
+e +stands/p368_-126 big-electric-pole 368,-126
+e +stands/p373_-133 medium-electric-pole 373,-133
+e +stands/p379_-139 medium-electric-pole 379,-139
+e +stands/p383_-147 medium-electric-pole 383,-147
+e +stands/p390_-147 medium-electric-pole 390,-147
+e +stands/p395_-126 big-electric-pole 395,-126
+e +stands/p397_-147 medium-electric-pole 397,-147
+e +stands/p404_-147 medium-electric-pole 404,-147
+e +stands/p411_-147 medium-electric-pole 411,-147
+e +stands/p413_-126 big-electric-pole 413,-126
+e +stands/p443_-126 big-electric-pole 443,-126
+e +stands/p463_-126 big-electric-pole 463,-126
+e +stands/p491_-126 big-electric-pole 491,-126
+e +stands/p502_-126 big-electric-pole 502,-126
+e +stands/p519_-75 medium-electric-pole 519,-75
+e +stands/p522_-76 medium-electric-pole 522,-76
+e +stands/p523_-137 medium-electric-pole 523,-137
+e +stands/p523_-147 medium-electric-pole 523,-147
+e +stands/p525_-134 medium-electric-pole 525,-134
+e +stands/p528_-67 medium-electric-pole 528,-67
+e +stands/p529_-75 medium-electric-pole 529,-75
+e +stands/p529_-76 medium-electric-pole 529,-76
+e +stands/p530_-126 big-electric-pole 530,-126
+e +stands/p531_-67 medium-electric-pole 531,-67
+e +stands/p532_-109 medium-electric-pole 532,-109
+e +stands/p532_-118 medium-electric-pole 532,-118
+e +stands/p532_-137 medium-electric-pole 532,-137
+e +stands/p532_-147 medium-electric-pole 532,-147
+e +stands/p536_-76 medium-electric-pole 536,-76
+e +stands/p536_-85 medium-electric-pole 536,-85
+e +stands/p536_-94 medium-electric-pole 536,-94
+e +stands/p536_-101 medium-electric-pole 536,-101
+e +stands/p539_-137 medium-electric-pole 539,-137
+e +stands/p539_-147 medium-electric-pole 539,-147
+e +stands/p542_-67 medium-electric-pole 542,-67
+e +stands/p543_-75 medium-electric-pole 543,-75
+e +stands/p543_-76 medium-electric-pole 543,-76
+e +stands/p546_-137 medium-electric-pole 546,-137
+e +stands/p546_-147 medium-electric-pole 546,-147
+e +stands/p550_-76 medium-electric-pole 550,-76
+e +stands/p551_-67 medium-electric-pole 551,-67
+e +stands/p553_-140 medium-electric-pole 553,-140
+e +stands/p553_-150 medium-electric-pole 553,-150
+e +stands/p554_-134 medium-electric-pole 554,-134
+e +stands/p557_-76 medium-electric-pole 557,-76
+e +stands/p557_-143 medium-electric-pole 557,-143
+e +stands/p558_-67 medium-electric-pole 558,-67
+e +stands/p564_-76 medium-electric-pole 564,-76
+e p1/p/m roboport 398,-81
+e p2/p/m roboport 446,-81

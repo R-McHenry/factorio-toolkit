@@ -1,9 +1,18 @@
-module WestMix box (-1,-10) (53,6) {
+import CoalBore from "kw_coal_bore.fk"
+
+# The coal feeder extends past both ore ports. Keep the footprint irregular.
+module WestMix {
   trunk = Literal<file="kw_westmill_bridge.ent"> @(0,0)
+  bore = CoalBore @(0,-3)
   port coal: in coal @(53,-8,e)
+  port hopper: in coal @cells (39,-8)
   port upperOre: in iron-ore @(1,-2,w)
   port lowerOre: in iron-ore @(1,0,w)
-  port top: out coal | iron-ore @(8,-5,e)
-  port bottom: out iron-ore | coal @(8,5,e)
+  port topCoal, topOre: out coal | iron-ore @(8,-5,e)
+  port bottomOre, bottomCoal: out iron-ore | coal @(8,5,e)
+  net north: upperOre -> topOre
+  net south: lowerOre -> bottomOre
+  net fuel: coal, hopper -> topCoal, bore.feed
+  net lowerFuel: bore.through -> bottomCoal
 }
 crossing = WestMix @(-117,60)

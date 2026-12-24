@@ -1,0 +1,26 @@
+transport-belt 0,0 E
+transport-belt 1,0 E
+transport-belt 2,0 E
+transport-belt 3,0 E
+transport-belt 4,0 E
+transport-belt 5,0 E
+underground-belt 6,0 E ug=in
+underground-belt 8,0 E ug=out
+transport-belt 9,0 E
+transport-belt 10,0 E
+transport-belt 11,0 E
+transport-belt 12,0 E
+transport-belt 13,0 E
+underground-belt 14,0 E ug=in
+underground-belt 16,0 E ug=out
+transport-belt 17,0 E
+transport-belt 18,0 E
+transport-belt 19,0 E
+splitter 20,1 E
+transport-belt 21,0 E
+transport-belt 22,0 E
+transport-belt 21,1 S
+underground-belt 21,2 S ug=in
+underground-belt 21,5 S ug=out
+underground-belt 21,6 S ug=in
+underground-belt 21,10 S ug=out

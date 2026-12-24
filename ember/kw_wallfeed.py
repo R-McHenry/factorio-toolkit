@@ -27,6 +27,33 @@ RECIPES={(35,16):'firearm-magazine',(39,16):'piercing-rounds-magazine',
          (43,12):'stone-wall',(43,16):'military-science-pack',(47,16):'grenade'}
 
 
+def lift_source():
+    # Use the identical routed quarry module, rotated west. The northbound
+    # belt comes from the existing factory. Leave its tile untouched.
+    from kw_pitstart import routed
+    _,_,l=routed('walllift')
+    rows=[]
+    for key,e in l.entities.items():
+        x,y=l.xy(e)
+        if (x,y)==(62,12):
+            assert e.name=='transport-belt' and not l.dir(e)
+            continue
+        direction='' if e.name.endswith('pole') else ' '+'NESW'[(l.dir(e) or 0)//4]
+        rows.append(f'{e.name} {x-45},{y-9}'+direction)
+    assert len(rows)==4
+    return '\n'.join(sorted(rows))+'\n'
+
+
+def issue(cat,build=False):
+    from kw_nets_test import compiled,interrupt
+    target=Path(NAME+'_lift.ent')
+    body=lift_source()
+    if build:target.write_text(body,encoding='utf8')
+    assert target.read_text()==body
+    interrupt(*compiled('wallfeed'),[(65,9),(66,9),(63,12),(61,12),(45,12)])
+    return compile_site(cat,build,NAME)
+
+
 def check(feed,cat):
     _,blocked,_,known=terrain()
     for file in ('kilnway.plan','kilnway-open.plan'):
@@ -55,7 +82,10 @@ def check(feed,cat):
             assert all(parts[x,y]==('transport-belt',8) for y in (10,11))
         assert parts[45,12]==('inserter',4) and parts[44,12][0]=='assembling-machine-1'
         for x in range(46,67):
-            if x!=62:assert parts[x,12]==('underground-belt' if x in (61,63) else 'transport-belt',12)
+            if x not in (62,63,64):assert parts[x,12]==('transport-belt',12)
+        assert parts[63,12]==('long-handed-inserter',4)
+        assert parts[64,12][0]=='small-electric-pole'
+        assert dist((64,12),(67,9))<=7.5
         for p,item in RECIPES.items():
             assert f'recipe @{p[0]},{p[1]} {parts[p][0]} {item}' in text
         assert text.count('carry stone-brick 100 in @43,12')<=6
@@ -94,7 +124,7 @@ def rig(feed,upgraded):
 
 
 def lab(feed,upgraded):
-    with Oracle(research='none') as o:
+    with Oracle(name='kw-wallfeed',research='none') as o:
         o.paste(rig(feed,upgraded))
         o._send("""local s=game.get_surface('oracle')
         for _,q in ipairs{{67,3,'stone',2200},{39,48,'iron-plate',950},
@@ -127,7 +157,7 @@ def lab(feed,upgraded):
 if __name__=='__main__':
     force(research='none')
     cat=Catalog.load()
-    feed=compile_site(cat,'--build' in sys.argv,NAME)
+    feed=issue(cat,'--build' in sys.argv)
     check(feed,cat)
     if '--lab' in sys.argv:
         for upgraded in (False,True):

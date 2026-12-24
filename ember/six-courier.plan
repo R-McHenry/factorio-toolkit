@@ -1,0 +1,59 @@
+from kilnway_cargo750a
+[
+  game --file kw_spares.lua roundtrip
+  game --file kw_transit.lua
+  game --file kw_southshield.lua both
+  game --file kw_ballast.lua scan
+  game --file kw_armament.lua
+  game --file kw_threat.lua
+]
+on voyage repeat 15s when time < 771m50s do (
+  game --file kw_icewatch.lua auto
+  game --file kw_fueltrim.lua auto
+  game --file kw_cargo.lua roundtrip
+)
+on monitor repeat 60s when time < 771m50s do (
+  game --file kw_armament.lua
+  game --file kw_threat.lua
+  game --file platform.lua state name=Kilnway
+)
+on coalWatch repeat 69s when have land-mine >= 60 do game --file kw_ridge_contact.lua westcoal
+on resin repeat 31s when have coal >= 85 do game --file kw_restock.lua plastic-bar coal 50 98,96 102,96 106,96
+on supply repeat 70s when have coal < 355 do carry coal 225 out @54,51
+on furnaceParts repeat 112s when have advanced-circuit >= 37 do game --file kw_restock.lua electric-furnace advanced-circuit 14 253,107 253,110 253,113 253,116
+on watch repeat 105s when have land-mine >= 75 do (
+  game --file kw_ridge_contact.lua oil
+  game --file kw_ridge_contact.lua skirt
+  game --file kw_ridge_contact.lua steam
+  game --file kw_ridge_contact.lua pit
+  game --file kw_assault.lua sweep
+)
+on launchChip repeat 115s when have processing-unit >= 24 do carry processing-unit 23 in @297,76
+on launchComposite repeat 126s when have low-density-structure >= 40 do carry low-density-structure 40 in @297,76
+on stock repeat 84s when robots construction idle >= 150 do game --file kw_foundry.lua
+on redScience repeat 193s when have copper-plate >= 90 do game --file kw_restock.lua automation-science-pack copper-plate 46 -95,9 -98,9 -101,9 -104,9 -107,9 -110,9
+on redFeed repeat 110s when have electronic-circuit >= 200 do (
+  game --file kw_restock.lua advanced-circuit electronic-circuit 22 251,-7 251,-4 251,-1 251,2 251,5 258,-7 258,-4 258,-1 258,2 258,5
+  game --file kw_restock.lua advanced-circuit copper-cable 50 251,8 258,8
+)
+on processorFeed repeat 73s when have electronic-circuit >= 160 do game --file kw_restock.lua processing-unit electronic-circuit 68 270,14 270,17 270,20 270,23
+on boards repeat 124s when time < 771m45s do (
+  game --file kw_restock.lua processing-unit advanced-circuit 12 270,14 270,17 270,20 270,23 270,26 270,29
+  game --file kw_restock.lua processing-unit electronic-circuit 75 270,57 270,60 270,63 270,71 270,75 270,79
+  game --file kw_restock.lua copper-cable copper-plate 80 241,28 251,-11 251,-14 258,-11 258,-14
+)
+
+[
+  at 771m55s
+  game --file kw_spares.lua scan
+  game --file kw_fueltrim.lua release
+  game --file kw_armament.lua
+  game --file kw_ballast.lua scan
+  game --file kw_flightboard.lua scan
+  game --file kw_threat.lua
+  game --file platform.lua state name=Kilnway
+  read -18,-14,18,28 on platform-1
+  read -380,-311,590,275
+  save kilnway_courier772a
+]
+end 772m

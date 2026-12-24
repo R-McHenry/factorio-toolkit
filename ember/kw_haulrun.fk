@@ -2,5 +2,6 @@ module RedRecovery box (-1,0) (0,0) {
   endTap = Literal<file="kw_haulrun.ent"> @(0,0)
   port tail: in advanced-circuit @(0,0,e)
   port stock: out advanced-circuit @cells (-1,0)
+  net recovery: tail -> stock
 }
 returnRed = RedRecovery @(21,-13)

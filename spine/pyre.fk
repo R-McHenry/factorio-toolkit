@@ -1,0 +1,9 @@
+# What rots in the pad by the labs goes into a tower's fire: packs from Gleba last an hour, and once the pad's eighty slots held nothing but spoilage the next ship's packs
+# landed in a storage chest at the far end of the base, out of the loop's reach.
+module Pyre box (0, 0) (3, 2) {
+  t = Literal<file="ents/single.ent", entity=heating-tower> @(1, 1)
+  h = Literal<file="ents/hand.ent", hand=fast-inserter> @(3, 1, rot 1)
+  set h: use_filters = true
+  set h: filters = [{index: 1, name: spoilage, quality: normal, comparator: "="}]
+}
+pyre = Pyre @(82, 289)

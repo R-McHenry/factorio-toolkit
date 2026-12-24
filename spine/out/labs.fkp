@@ -1,11 +1,14 @@
 fkp 3 labs
 inst blue module origin 98,208 rot 1 box 0,0,0,0
 inst blue/l literal origin 98,208 rot 1
+inst ends module origin 94,195 rot 0 box 0,0,0,1
+inst ends/b literal origin 94,195 rot 0
 inst green module origin 95,196 rot 3 box 0,0,0,0
 inst green/l literal origin 95,196 rot 3
 inst loop module origin 0,0 rot 0 box 45,175,97,235
 inst loop/l literal origin 0,0 rot 0
-inst mil module origin 95,226 rot 3 box 0,0,0,0
+inst mil module origin 95,226 rot 3 box 0,-1,0,0
+inst mil/b literal origin 94,226 rot 3
 inst mil/l literal origin 95,226 rot 3
 inst r1 module origin 96,195 rot 0 box 0,0,0,0
 inst r1/r literal origin 96,195 rot 0
@@ -78,6 +81,11 @@ inst row/5/s2 module origin 76,183 rot 0 box -1,-1,1,1
 inst row/5/s2/m literal origin 76,183 rot 0
 inst strip module origin 0,0 rot 0 box 94,157,94,235
 inst strip/p literal origin 0,0 rot 0
+net ends/g
+net ends/r
+net g
+net m
+net r
 net row/mate0.0
 net row/mate0.1
 net row/mate0.2
@@ -102,25 +110,7 @@ w 0 copper +power/p10 +power/p11
 w 0 copper +power/p12 strip/p/6
 w 0 copper +power/p13 strip/p/8
 w 0 copper +power/p14 +stands/p76_158
-w 0 copper +stands/p42_162 +stands/p46_156
-w 0 copper +stands/p46_156 +stands/p51_154
-w 0 copper +stands/p51_154 +stands/p52_148
-w 0 copper +stands/p51_154 +stands/p53_158
-w 0 copper +stands/p53_158 +stands/p57_154
-w 0 copper +stands/p57_154 +stands/p59_158
-w 0 copper +stands/p57_154 +stands/p60_152
-w 0 copper +stands/p59_158 +stands/p65_158
-w 0 copper +stands/p60_152 +stands/p64_148
-w 0 copper +stands/p65_158 +stands/p66_154
-w 0 copper +stands/p65_158 +stands/p70_158
-w 0 copper +stands/p66_154 +stands/p71_152
 w 0 copper +stands/p70_158 +stands/p76_158
-w 0 copper +stands/p71_152 +stands/p72_152
-w 0 copper +stands/p76_158 +stands/p78_154
-w 0 copper +stands/p78_154 +stands/p80_152
-w 0 copper +stands/p80_152 +stands/p85_152
-w 0 copper +stands/p85_148 +stands/p85_152
-w 0 copper +stands/p85_152 +stands/p85_157
 w 0 copper +stands/p94_151 strip/p/1
 w 0 copper strip/p/1 strip/p/2
 w 0 copper strip/p/2 strip/p/3
@@ -150,28 +140,12 @@ e +power/p11 small-electric-pole 78,174 power=0
 e +power/p12 small-electric-pole 93,194 power=0
 e +power/p13 small-electric-pole 98,206 power=0
 e +power/p14 small-electric-pole 74,164 power=0
-e +stands/p42_162 small-electric-pole 42,162
-e +stands/p46_156 small-electric-pole 46,156
-e +stands/p51_154 small-electric-pole 51,154
-e +stands/p52_148 small-electric-pole 52,148
-e +stands/p53_158 small-electric-pole 53,158
-e +stands/p57_154 small-electric-pole 57,154
-e +stands/p59_158 small-electric-pole 59,158
-e +stands/p60_152 small-electric-pole 60,152
-e +stands/p64_148 small-electric-pole 64,148
-e +stands/p65_158 small-electric-pole 65,158
-e +stands/p66_154 small-electric-pole 66,154
 e +stands/p70_158 small-electric-pole 70,158
-e +stands/p71_152 small-electric-pole 71,152
-e +stands/p72_152 small-electric-pole 72,152
 e +stands/p76_158 small-electric-pole 76,158
-e +stands/p78_154 small-electric-pole 78,154
-e +stands/p80_152 small-electric-pole 80,152
-e +stands/p85_148 small-electric-pole 85,148
-e +stands/p85_152 small-electric-pole 85,152
-e +stands/p85_157 small-electric-pole 85,157
 e +stands/p94_151 small-electric-pole 94,151
 e blue/l/h inserter 98,208 E circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"chemical-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"chemical-science-pack","quality":"normal"}]' use_filters=true
+e ends/b/1 transport-belt 94,195 S
+e ends/b/2 transport-belt 94,196 S
 e green/l/h inserter 95,196 W circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"logistic-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"logistic-science-pack","quality":"normal"}]' use_filters=true
 e loop/l/1 transport-belt 96,176 S
 e loop/l/2 transport-belt 96,177 S
@@ -300,10 +274,7 @@ e loop/l/124 transport-belt 74,176 E
 e loop/l/125 transport-belt 93,176 E
 e loop/l/126 transport-belt 94,176 E
 e loop/l/127 transport-belt 95,176 E
-e loop/l/128 transport-belt 94,195 S
-e loop/l/129 transport-belt 94,196 S
-e loop/l/130 transport-belt 94,226 S
-e loop/l/131 transport-belt 94,227 S
+e mil/b/b transport-belt 94,226 E
 e mil/l/h inserter 95,226 W circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"military-science-pack","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"military-science-pack","quality":"normal"}]' use_filters=true
 e r1/r/b transport-belt 96,195 S circuit_contents_read_mode=2 circuit_read_hand_contents=true
 e r2/r/b transport-belt 96,208 S circuit_contents_read_mode=2 circuit_read_hand_contents=true

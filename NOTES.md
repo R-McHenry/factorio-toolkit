@@ -231,8 +231,8 @@ Decisions:
 - **A port on a machine may leave out its items**; they are then the recipe's ingredients (an
   `in` port) or products (an `out` port) of the entity under it (M20 gives the ask this way; the
   items follow the same rule).
-- **Cell ports** are written `@cells (x,y) (x,y) ...` or `@cells box (x0,y0) (x1,y1)` (M17
-  gives no syntax).
+- **Cell ports** are written `@cells` and then any cells `(x,y)` and boxes `box (x0,y0) (x1,y1)`
+  (M17).
 - **`duty=`** is written on a connection (A2).
 - **`seed NET: <entity line>`** and **`unroute NET`** are the source forms of S4. `hold` is a
   net word (M24, S5).
@@ -328,6 +328,19 @@ Decisions:
 - "Built" is checked at each look, on `(cell, name)` against a read of the laid area (K18).
 - A checkpoint is the save `play-<12 hex>` plus `<folder>/checkpoints/<name>.json`, at most one
   a game minute after a look that acted, and at the end; the record is copied beside it (K8, X17).
+  Its `record` is one row, `{"row": "kept", "file", "bytes"}`: that much of the play's
+  `checkpoints/rows-<12 hex>.jsonl`, whose own first row may be such a row for the play it resumed.
+  Before, each held every row again: up to 170 MB each on Ember, 125 GB in all; now 1 to 2 MB.
+- A checkpoint's age is the newest time of its files; loading and resuming touch them, and its rows
+  files after it, so rows are never older than a checkpoint that names them (K38). One hour, by
+  the player's word: of 94 resumed plays 77 were from a checkpoint under an hour old, 13 from one a
+  later play had written again, 4 from one of 1 to 12 hours. One kept longer (`play-<12 hex>.keep`,
+  its hours) may outlive the time of its rows: `unused` keeps what it names. A game time is looked
+  up by the plan's keys, as resuming does (`at`). The rows files the last play's checkpoints name do
+  not tell: a play that comes to the same checkpoint writes it again with rows of its own.
+- The game writes a save beside its place and moves it there whole, so `save` ends as the file
+  there is another (55 to 100 ms); it slept a second before. Waits ask again after a twentieth of
+  the time waited (`link.pause`): a fixed 50 ms was 7% of a play with short runs.
 - The planner's game: mods from `<folder>/mods`, map `<folder>/map.zip`, Factorio from
   `factorio=` or `FK_FACTORIO` (K10).
 - `ratio` reports `no-rate` where the data has none (pumpjack, offshore pump) (F2, K24).
@@ -3136,7 +3149,7 @@ poles standing are exactly the cover's 4). Scratch:
 ## Pair ports and joining lane by lane, pass 37 (2026-12-13)
 
 The owner's decisions (REMAINING.md section 2): sharing a belt is placement, never contract; an
-edge of two lanes is two ports; nets join lane by lane; a cells port is a filled rectangle with
+edge of two lanes is two ports; nets join lane by lane; a cells port has
 no lanes; sushi is a net of more than one item; leaks are judged by net.
 
 **Built.**
@@ -3145,8 +3158,7 @@ no lanes; sushi is a net of more than one item; leaks are judged by net.
   `NAME.l` / `NAME.r` (refs `s[0].ab.l`). Refused at parse: two names without two lanes, a lane
   on the side of a two-lane port, `|` on `@cells` (M17). Elaboration: a two-lane edge port becomes
   two `Port`s with `lane` L/R and one lane of items (`_Elab.port`); a net naming a pair port whole
-  is the error `pair-lane`; a `@cells` list that is not a filled rectangle is the error
-  `cells-port` and the port is left out; `rate=` on a two-lane port is the error `lane-rate`.
+  is the error `pair-lane`; `rate=` on a two-lane port is the error `lane-rate`.
   `join_nets` is unchanged: lane ports are distinct ports. Stack mating needs the same lane
   (`stack.mating`); `along=` takes a pair port's own name or a lane's. `narrow` also narrows a
   consumer's written items at a cells port to what its net carries (two one-lane nets into one
@@ -3220,8 +3232,6 @@ this pass removes).
 - Every pair port named whole is an error, of one item or two (the same-item ones are written
   `in x` instead, so none is left).
 - `rate=` on a two-lane port is an error (`lane-rate`): it says neither lane's ask.
-- A `@cells` list that is not a filled rectangle is refused at elaboration (values may be
-  parameters), the port left out.
 - Lane-port names in the rewrite come from the items (iron-plate fe, copper-plate cu,
   electronic-circuit green, advanced-circuit red, processing-unit pu, ...); split inner nets are
   `NET_TAG` (`a_fe`, `a_cu`).
@@ -5466,15 +5476,33 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
   viewer's symbol reader, moved there: V9), 2 to 4 s once a build, kept in `.game/memory/`.
   `fk.game.memory` opens the process with read rights only. Time is paused at a look; a look
   during which the tick moved is no answer (`Moved`) and is read again through Lua.
-- Ghost counts stay with Lua: a ghost a robot is on its way to leaves the game's own list of
-  ghosts to build, so that list counts short while robots work. `built` is not affected, as it
-  reads the entities on the cells.
+- Ghosts, what is owed and the alerts of what waits (`fk.game.memory_orders`): the game keeps what
+  is to be built, taken down and upgraded in lists, one lot for each force and surface. What a
+  robot is on its way to is in none of them; it is in that robot's orders. Both are read, and
+  nothing that only stands is.
+- Two things the lists hide, both found by holding them against Lua while robots worked: a robot
+  takes several tiles in one order, and the mark on a tile to be taken up keeps its force in a
+  place of its own.
+- The game's list of item requests leaves out those that sleep until the item is there, so what
+  they ask for is one short call, made only where the force has any.
+- Linux, what a look at a factory of 27,030 pieces and 3,130 ghosts takes, through Lua and from
+  memory, in ms: ghosts 6.7 and 2.3 (7.1 and 4.5 while robots work), `free ITEM` 108 and 13,
+  `alert no-robots` 108 and 11, `alert no-ammo` 108 and 0.1. With 15,269 pieces and 4 ghosts: 3.2
+  and 0.2, 83 and 0.6, 83 and 0.6, 83 and 0.1. Five game minutes of the first factory under a plan
+  that asks all of these: 26 looks, 3.1 s and 0.6 s, with the same record. Tern's plan to 0h16m
+  asks none of them: 38.4 s, from 39.6 s.
+- On a busy laptop with Windows the same ghosts take 24 ms through Lua and 17 ms from memory:
+  Windows gives one place at a call, Linux a thousand.
+- Compared equal at 720 moments of three running factories on seven surfaces, two of them
+  platforms, with upgrades, removals, tiles, quality, item requests, a vehicle with a roboport, a
+  second force and things destroyed; on Windows at 220 of two of them.
 - Robots: Lua's `available_*` figures are the stationed counts, and a stock can be -1.
 - Compared equal besides: every placeable entity but rails, in the ways it can face, standing,
   as a ghost and ordered out (5,847 entities, 126 names); a save with six surfaces, two of them
   platforms; items of quality; infinite research.
-- Still through Lua: interval rows, capital rows, most alerts and what is owed, and any game on
-  Linux or another machine.
+- Still through Lua: interval rows, capital rows, what stands by name, the alerts `damaged`,
+  `no-power`, `no-fuel` and `no-storage`, power, pollution and evolution, and any game on another
+  machine.
 - `Look`, `_look_of(game, play, row)` and the row's field names keep their shape, as overlays in
   `ember/`, `spine/` and `tern/` build on them. All three ran on this with the same outcome. A
   look names the cells waited for and no others, so `ember/kw_looks.py`, which compares its whole
@@ -5504,6 +5532,189 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
 - A small area that a command reads first goes through Lua (`read.SMALL`): opening the memory
   takes 0.2 to 0.3 s, most of it the check of two entities of each kind.
 - `lua/read.lua` lists a lane splitter's lanes too; it had left them out.
+- The rocket standing in a silo (`rocket-silo-rocket`) is not in a reading from memory; Lua lists it
+  among what is skipped, as it is in no catalog. The same on Windows and Linux.
+- Linux, the 2.1.28 headless server (build `8e96f86fca72`) on a six-core desktop with nothing else
+  running. Tern's plan from its start to 0h16m: 39.6 s from memory (three runs) and 66.8 s through
+  Lua (two runs). All 1,653 lines of the record were equal.
+- The same, memory and Lua in seconds, on factories of 27,030, 15,269 and 945 pieces: the whole
+  factory as a `built` test 0.31 and 2.55, 0.17 and 1.45, 0.02 and 0.10; a whole reading 1.47 and
+  2.58, 0.90 and 1.43, 0.11 and 0.10; the ground 0.08 and 1.05, 0.05 and 0.73, 0.02 and 0.37.
+  Everything compared was equal, before and after the two large ones ran on, and on a save with
+  five surfaces, two of them platforms, but for the rocket above.
+- The Linux executable has its symbol table and no types. Its members' places are worked out on
+  Windows from `factorio.pdb` of the same version, by the Linux compiler's rules
+  (`fk.game.itanium`), and kept in `fk/game/memory_linux.json` by build id. The rules are checked
+  first: with Windows' sizes they must give Windows' own places, or the table is not written.
+- A new version of the game on Linux needs four steps:
+  1. on Windows, the same version of the game with its `factorio.pdb`;
+  2. the Linux build's id: `readelf -n ~/factorio/bin/x64/factorio`. The headless server and the
+     full game are two builds with an id each;
+  3. on Windows, `python -m fk.game.itanium --build ID`. It writes the table, or names what is not
+     certain and writes nothing;
+  4. on Linux, `FK_LIVE=1 FK_FACTORIO=~/factorio/bin/x64/factorio python3 -m unittest
+     tests.test_game_memory` (45 s). Only a build that passes is left in the file: a play checks
+     positions, states and figures as it goes, and not what inventories hold.
+  Until then that version is read through Lua, and a play says so.
+- Tried on Linux with a table spoiled on purpose: an unknown build and a wrong position go to Lua as
+  the play starts, a wrong robot count at the first interval row, each with the reason and with the
+  same record. A wrong place for a roboport's inventory was not noticed and gave a reading without
+  its robots, which is why step 4 comes before a build is listed.
+- Reading another process needs `kernel.yama.ptrace_scope` 0 on Linux (Debian's default; Ubuntu's
+  is 1). With 1, the play says the process does not open for reading and goes through Lua.
+
+## Belts no net reaches (J9)
+
+- The judge read belts only through nets, so a Literal of belts with no net was `complete`
+  whatever it did: `ember/kilnway_head.fk` with one belt turned round and one taken out judged as
+  it does whole. Tern's friction 9 and Spine's friction say the same.
+- The verdict has a third word, `unchecked`, and `Verdict.unchecked` counts the belts. `complete`
+  is false where there are any, so a script that asserts it stops on a Literal of belts with no
+  net. With five lines of ports and nets over the same belts `kilnway_head` is complete, nothing is
+  placed for it, and each of the two breaks is short, naming the ends and the belts cut off.
+- Items are followed from the drivers of every net written, not of the joined net alone: a cell's
+  belts are on its own net before anything feeds the cell, so one missing feeder leaves the count
+  at the belts it cuts off.
+- Belts decide it, and hands and pipes do not: a hand between a chest and a machine is a whole
+  design in the players' yards and malls. A hand or a pipe on no net is still not checked, and
+  nothing says so.
+- A lead-in is a warning and is not counted: a line nothing in the design feeds that comes whole
+  onto a net's belt. An output belt that starts a cell or more before the first hand is one
+  (`bay-efbay`'s furnace cell, `chain-purchain`'s rail cell); so is a stub that another layout
+  feeds (`spine/fe4.fk`'s tunnel at 63,33). A belt of it turned round or missing ends it short of
+  the net, and then it is counted.
+- Judged as stored: no corpus entry of the 35 has a belt counted, and two have lead-ins. Of 86
+  designs of Spine's, play and story, 68 have none. The check adds 0.08 s or less to a judge of
+  4 to 13 s, and 0.7 s to one of 12 s (`spine.fk`, the laptop at full load).
+- `spine/make_aquilo.py` gives its undergrounds `type` `input` and `output`, the game's own words.
+  The judge reads `ug=in` and `ug=out` only, so to it such an underground joins nothing; the
+  finding says so.
+
+## Two nets across belts that each carry both (F1, H1, N2)
+
+- A furnace head (ore and coal, each to two belts, a lane each) had no route when the two belts
+  want the ore on opposite lanes, which is what a column and its mirror image give. The net has no
+  one lane there, so each belt end asks its own (`lanes.end_lanes`). `ember/kilnway_head.ent` is
+  such a head placed by hand: 42 pieces, and the router's is 40.
+- With the lanes in one order the two nets were placed as one pair on one belt, which gives the
+  ore 7.5/s of its 15. Two nets that share several belt ends and start apart are a pair only where
+  each fits a lane (`_outgrows`); where they start on one edge they stay a pair, since the belt
+  they start on is what limits them.
+- A side-load early in a tree leaves one lane for every branch after it. The tree is built first
+  at the usual price. Where one of its lanes is asked more than it carries, it is built once more
+  with one-lane tiles at half a tile extra (`lanesearch.LATE`), which moves the side-loads to the
+  ends; the better of the two is kept. That second search runs in Python: the kernel has no such
+  price, and it is needed for few nets.
+- A tree that is still over its lanes is placed and judged short, with the figure, not refused.
+- A shared end that the first net turns onto may be entered from its other flank or from behind,
+  where that leaves the first net's items on the lane they are on (`_host_entries`). Before, the
+  second net was shut out of a low box.
+- A pair's belt end that only one of its nets has was planned for both: the pair job looked for
+  it in a port table that holds nothing for a posed module port. The other net's branch there was
+  cut off after the search, and where the two had met as two side-loads the net left turned onto
+  both lanes. Each end now says which nets it was posed for (`pair_ends`), and takes only those.
+  Of 200 random heads where some belts take both items and some the ore alone, 2 routed complete
+  before and 199 after. `spine/robots.fk` places 396 pieces where it placed 413, among them a
+  splitter with one output, left of a battery branch to the electric engine cells.
+  `spine/yellow.fk` places 335 where it placed 300: the robot frames had ridden with the
+  processing units to the exit that takes processing units alone, and the judge called that
+  complete. The judge reads a belt labelled for both nets as leave for both, up to the port.
+- 400 random heads (two to four belts, both lane orders, yellow and red, three sides): 71 routed
+  complete before, 390 after, and none of the 71 lost. In the ten left the belts stand three tiles
+  apart (one: six) and the net placed first closes the way for the second.
+- In the game's engine, a 24 furnace head makes 15.0 plates/s of the 15 asked with the lanes
+  mirrored and with them in one order, and 14.97 to 15.0 with its ports in four
+  other places; sixteen furnaces make the 10 asked.
+
+## The judge at the ports (J1, J10)
+
+- What arrives at a consumer's port was held against the port's net only where the belt there
+  names no net, and the router names every belt it places. A lane pair's belt that ran on to a
+  port of one of the two was `complete` (`spine/yellow.fk`: robot frames out of the exit for
+  processing units). It is a leak now. In the players' designs it finds two more, both the same
+  router fault: `ember/lab_sb_double.fk` and `lab_sb_metals.fk` place the steel belt over the
+  cell of the iron plate exit. Both were short already.
+- A Literal behind ports is read at the ports: its module has ports and writes no net. A net in
+  to it and another out of it, over belts that join them inside, were eight leaks for a line of
+  five belts, and with one belt turned round the verdict was `unchecked`. Both are `complete`.
+- The items stop at the port and not at everything inside. Cutting every move inside such a module
+  broke designs that are right: in `spine/fulgora.fk` the recyclers' own hands bring the loop's
+  items to the port's cells, and in `spine/labs.fk` the pack loop runs through cells whose ports
+  are there to set the Stack's step. No net names a port where those items come in, so nothing
+  speaks for them and they are followed.
+- 674 `.fk` files of the players and the library, the judge before and after: of 166 that have
+  nets and were routed, every verdict and every piece is the same but for the two leaks. Judged
+  as they stand, 58 go from `unchecked` to `complete`, each a module of a Literal and ports with
+  no net anywhere, and 16 more have fewer belts counted. A file like that is complete with nothing
+  read: a belt turned round behind its ports shows only in a run of the game.
+- The version is 0.4.1. `fk compile` finds saved steps by the version (`content.code_key`), so
+  at 0.4.0 a design that has not changed kept the verdict and the routes it was given before J9,
+  the lane pairs across several belts and this.
+
+## Open exits, belt buffers and the cells of a port (A9, J1, M17, M34)
+
+- An exit that states no rate, on a net with a consumer that does, was left out of the router's
+  problem: nothing was placed to it, and its cell looked free. `ember/lab_sb_double.fk` and
+  `lab_sb_metals.fk` ran the steel belt over the iron plate exit for that reason. It is an end
+  like any other now. The one left out is an open edge port of a module whose belt already holds
+  another end of the net, such as a cell line's leftovers at its last edge: what feeds the line
+  is at the port.
+- A buffer's belts are read from outside at its ports. The judge gives a belt that a net outside
+  names at a cell port a place of its own, as a chest has: hands outside put onto it and take from
+  it, and nothing joins it to the lanes of the belt. A belt that crosses at an edge port is cut
+  there. Until now the flow was cut and the leaks were not, so a net on and two nets off a ring
+  of belts leaked into each other round it. A Literal behind cell ports is read the same way.
+- Two nets that take from one place, with the hands the design's own: each hand was read as both
+  nets', and what it dropped was a leak of one into the other. A hand belongs to the net whose
+  consumer it leads to. Its items are still held to that net's.
+- A cell port is any cells, written as cells and boxes together. A port of a ring lists the four
+  sides, and a machine in the middle is no part of it; nor is it where the port is a box over the
+  whole ring, since a port counts what its own module has on the cells.
+- The router met a port at the first thing on its cells, so every net at a ring went to one
+  corner. It meets the one nearest the net's other ends with a free cell beside it, and more of
+  them where the ask is over what the hands there carry. Two nets at one port are posed one
+  after the other and do not count on the same free cells.
+- 701 designs of the players and the library, before and after: 205 have nets and were routed,
+  and 203 give the same verdict with the same pieces. The other two are the lab designs, short
+  before and complete now, with 27 more pieces each.
+- The version is 0.4.2, so that `fk compile` judges and routes saved steps again.
+
+## The planner at rest (K11)
+
+- A paused headless game turns its loop at `game.speed`. The planner was left at 1000 from its
+  start to its stop, so one that nothing played on took 84-88% of a core; one abandoned at tick 25
+  took 28 hours of processor time in 35 hours. Measured on a fresh kickoff map, paused, with the
+  time of one answer over the link: 1000: 88%, 0.3 ms; 30: 78%, 0.6 ms; 8: 20%, 2 ms; 4: 7%, 4 ms;
+  1: 2-3%, 17 ms.
+- An answer waits for the loop, so a play between its runs of time needs the loop fast too, and
+  slowing at every pause would cost it. A single command (`fk look`, `read`, `chart`, `sim status`)
+  makes one call and takes as long at 1 as at 1000.
+- The first 30 minutes of `spine/spine.plan`, 6,500 to 7,000 calls, before and after in turn:
+  63.5, 69.0, 61.8 s and 75.6, 61.9, 61.0 s, the laptop busy with other games.
+- So the planner is at speed 1 from its start, fast from when a process first moves time
+  (`PlannerGame.wake`: a play's start, `run_to`), and at 1 again once that process is gone. The
+  process that sees it go is `fk.planner.rest.watch`, started apart like the planner itself: a
+  killed play cannot do it. It is a Python process of 20 MB for as long as the play's process
+  lives; `planner/rest.json` has its pid.
+- `fk_mover` in the game's Lua is the id of the process that moves time. The watch asks and sets in
+  one command, so a play that began since is not slowed. It is a plain global: in no save, gone
+  when the game restarts.
+- What `speed` set is `pace` in `state.json`, kept over loads and for later processes, as the
+  game's own speed kept it before. A `speed 1` is kept over a load now; it was lost.
+- A process that attached with an older fk and moves time after a newer one has finished on the
+  same planner would run at speed 1: it reads the game's speed and sets none.
+
+## Linux: stopping a game, and names after options
+
+- A game that has ended stays listed as a zombie until what started it waits for it, and
+  `os.kill(pid, 0)` finds it. `alive` said it still ran, so fk waited 30 s at each stop of a game it
+  had started itself. It reads the process's state in `/proc` now. The last 19 game minutes of
+  Ember on the EliteDesk: 106 s before, 46 s after, the same record.
+- `argparse` of Python 3.12.3 (Ubuntu 24.04) refuses a name that comes after an option
+  (`fk sim play --folder F PLAN`); 3.12.10 takes it. `fk sim` parses intermixed, which both take.
+- On Ubuntu `python3` is a link to `python3.12`. Six tests of `test_server_state` and
+  `test_planner_record` hold the name of the running executable against `sys.executable`, and fail
+  under `python3`; under `python3.12` they pass.
 
 ## Interfaces and mating (M45-M49), and belt-only modules (M14)
 
@@ -5538,7 +5749,7 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
   fluids, modules with no stated area, and nets the script lets through a box (`cross`).
 - **An open output was taken as carried** by the player's belts with nothing standing at it (`ends._carried`, an end that
   states no rate). It now needs a belt there.
-- **The version is `0.4.0+mating`.** Saved results are keyed on the version alone (`content.code_key`), so without a new one
+- **The version is `0.4.2+mating`** (merged with 0.4.2). Saved results are keyed on the version alone (`content.code_key`), so without a new one
   an old "complete" would be read back from a store. Take whatever number suits when this is merged.
 - **Measured in the game (2.1.28):** the compiled sushi road (`examples/mating/sushi.fk`), half and three-quarters full, two
   minutes: no item lost, 95% and 97% of them moving in the last 9 s, every item type seen in every arm.

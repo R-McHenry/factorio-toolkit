@@ -1,0 +1,9 @@
+# two feed belts go on two cells more; a short and a long hand, the hand out and its chest
+transport-belt 0,4 E
+transport-belt 1,4 E
+transport-belt 0,5 E
+transport-belt 1,5 E
+inserter 0,3 S
+long-handed-inserter 1,3 S
+out: inserter 3,1 W
+passive-provider-chest 4,1

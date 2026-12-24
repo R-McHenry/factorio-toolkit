@@ -1,0 +1,27 @@
+inserter 2,3 W filters='[{"index":1,"name":"copper-plate"}]' use_filters=true
+transport-belt 3,3 E
+transport-belt 4,3 E
+transport-belt 5,3 E
+transport-belt 6,3 E
+transport-belt 7,3 E
+transport-belt 8,3 E
+transport-belt 9,3 E
+transport-belt 10,3 E
+inserter -1,27 W filters='[{"index":1,"name":"iron-plate"}]' use_filters=true
+transport-belt 0,27 E
+underground-belt 1,27 E ug=in
+underground-belt 3,27 E ug=out
+transport-belt 4,27 E
+transport-belt 5,27 E
+transport-belt 6,27 E
+transport-belt 7,27 E
+transport-belt 8,22
+transport-belt 8,23
+transport-belt 8,24
+transport-belt 8,25
+transport-belt 8,26
+transport-belt 8,27
+transport-belt 8,21 E
+transport-belt 9,21 E
+transport-belt 10,21 E
+transport-belt 11,21 E

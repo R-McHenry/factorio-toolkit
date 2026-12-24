@@ -1,0 +1,2 @@
+# One port further on from the east stand, for the ground beyond the first one's reach, written by make_outpost.py: see there.
+reach = Literal<file="ents/outpost_reach.ent"> @(282, 108)

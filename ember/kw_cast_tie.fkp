@@ -1,0 +1,5 @@
+fkp 3 kw_cast_tie
+inst tie literal origin 436,-49 rot 0
+w 0 copper tie/1 tie/2
+e tie/1 small-electric-pole 436,-49
+e tie/2 small-electric-pole 436,-43

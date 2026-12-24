@@ -1,0 +1,79 @@
+from kilnway_bank283a
+[
+  game --file kw_threat.lua
+  eastShore: paste kw_eastshore.fkp @0,0 ghosts strict
+  wire @405,53 small-electric-pole @405,47 small-electric-pole copper
+  carry uranium-fuel-cell 4 in @-12,-11 --inventory fuel
+]
+on westLabs repeat 90s when have inserter >= 40 do game --file kw_restock.lua logistic-science-pack inserter 12 -81,29 -84,29 -87,29 -90,29 -93,29 -96,29 -99,29
+on greenSteel repeat 90s when have iron-plate >= 60 do game --file kw_restock.lua inserter iron-plate 24 -108,22 95,77
+on greenBoards repeat 90s when have electronic-circuit >= 60 do game --file kw_restock.lua inserter electronic-circuit 24 -108,22 95,77
+on eastStudy repeat 92s when have advanced-circuit >= 80 do game --file kw_restock.lua chemical-science-pack advanced-circuit 15 226,78 226,81 226,84 226,87 226,90 226,93 226,96 226,99
+on compute repeat 120s when have electronic-circuit >= 400 do game --file kw_restock.lua processing-unit electronic-circuit 48 270,71 270,75 270,79 270,83 270,87 270,91
+on core repeat 32s when have land-mine >= 50 do game --file kw_ridge_contact.lua core
+on easternGreens repeat 78s when have electronic-circuit >= 250 do (
+  game --file kw_restock.lua advanced-circuit electronic-circuit 15 251,-7 251,-4 251,-1 251,2 251,5 251,8 251,11 251,14 251,17 251,20
+  game --file kw_restock.lua advanced-circuit electronic-circuit 15 258,-7 258,-4 258,-1 258,2 258,5 258,8 258,11 258,14 258,17 258,20
+)
+# The shops consume the four feeds in parallel. Release full furnaces while
+# the copper belt is backed up. Leave a plate reserve in each stack.
+on copperMain repeat 135s when have copper-plate < 750 do (
+  carry copper-plate 76 out @103,47
+  carry copper-plate 76 out @103,53
+  carry copper-plate 76 out @103,55
+  carry copper-plate 76 out @103,57
+  carry copper-plate 76 out @108,47
+  carry copper-plate 76 out @108,53
+  carry copper-plate 76 out @108,55
+  carry copper-plate 76 out @108,57
+)
+on copperBase repeat 155s when have copper-plate < 420 do (
+  carry copper-plate 44 out @103,37
+  carry copper-plate 44 out @103,39
+  carry copper-plate 44 out @103,41
+  carry copper-plate 44 out @103,43
+  carry copper-plate 44 out @103,45
+  carry copper-plate 44 out @108,37
+  carry copper-plate 44 out @108,39
+  carry copper-plate 44 out @108,41
+  carry copper-plate 44 out @108,43
+  carry copper-plate 44 out @108,45
+)
+on cables repeat 72s when have copper-plate >= 120 do game --file kw_restock.lua copper-cable copper-plate 62 20,-25 32,-25 43,-25 54,-25
+on instruments repeat 78s when have copper-plate >= 130 do game --file kw_restock.lua copper-cable copper-plate 64 251,-11 251,-14 258,-11 258,-14
+on centrifuges repeat 52s when made centrifuge < 6 do (
+  game --file kw_restock.lua centrifuge steel-plate 50 -17,-40
+  game --file kw_restock.lua centrifuge advanced-circuit 100 -17,-40
+  game --file kw_restock.lua centrifuge iron-gear-wheel 100 -17,-40
+)
+on chipFeed repeat 70s when have electronic-circuit >= 50 do game --file kw_restock.lua advanced-circuit electronic-circuit 16 16,-23 24,-23 28,-23 36,-23 39,-23 47,-23 50,-23 58,-23
+on attacks repeat 62s when have land-mine >= 55 and robots construction idle >= 50 do game --file kw_assault.lua sweep
+on coalBombs repeat 75s when have land-mine < 600 do game --file kw_restock.lua explosives coal 40 4,-39 4,-45
+on acidBombs repeat 75s when have land-mine < 600 do game --file kw_restock.lua explosives sulfur 40 4,-39 4,-45
+on mineSteel repeat 70s when have land-mine < 750 do game --file kw_restock.lua land-mine steel-plate 20 0,-39 0,-45 8,-39 8,-45
+on researchChips repeat 75s when have advanced-circuit >= 36 and flow chemical-science-pack < 25/min do game --file kw_restock.lua chemical-science-pack advanced-circuit 9 28,-10 31,-10 34,-10 37,-10
+on strays repeat 52s when have land-mine >= 25 do game --file kw_ridge_contact.lua south
+on coalStore repeat 75s when have coal < 200 do carry coal 140 out @54,51
+on defense repeat 70s when have land-mine >= 65 do game --file kw_ridge_contact.lua
+on eastAcid repeat 120s when have iron-plate >= 60 do game --file kw_restock.lua sulfuric-acid iron-plate 25 221,32
+[
+  when research nuclear-power
+  cellshop: paste kw_fuelout.fkp @0,0 ghosts strict
+  wire @442,60 small-electric-pole @445,58 small-electric-pole copper
+  when built cellshop
+  carry iron-plate 100 in @443,56
+]
+[
+  at 286m
+  game --file kw_threat.lua
+  at 290m
+  game --file kw_threat.lua
+  read 407,-122,512,130
+  at 294m
+  game --file kw_threat.lua
+  at 297m55s
+  game --file kw_threat.lua
+  read -380,-311,515,275
+  save kilnway_shore298a
+]
+end 298m

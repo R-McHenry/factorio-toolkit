@@ -237,7 +237,8 @@ def _conn(design, table, node, name, m, c, fl):
         intermittent=bool(c.intermittent or (row is not None and row.intermittent)),
         machine=port.machine if port else None, fluid=bool(m.fluid or (port.fluid if port else False)),
         inner=bool(port is not None and port.instance == m.scope),
-        part=m.path, source=row.source if row is not None else "")
+        part=m.path, source=row.source if row is not None else "",
+        module=port.instance if port is not None else "")
 
 
 # -- the layout a route step starts from ----------------------------------------------------------

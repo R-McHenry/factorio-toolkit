@@ -1,7 +1,7 @@
 # The road to the uranium: roboports 48 apart, a line of big poles and one acid pipe, from the oil complex's
 # east side along y 62-66 to x 413. `make_road.py` lists the ports and the poles.
 import Dive from "pipes.fk"
-module Posts box (199, 60) (460, 149) {
+module Posts box (194, 60) (460, 150) {
   p = Literal<file="ents/road.ent"> @(0, 0)
 }
 posts = Posts @(0, 0)

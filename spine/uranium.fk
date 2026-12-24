@@ -1,7 +1,8 @@
 # The uranium works, between the plant's south-west corner and the patch: twelve drills on one belt, four
 # centrifuges, a maker of fuel cells. The ore stops when the network holds enough cells; what uranium-238 is
-# over goes into chests.
-import Requester from "machines.fk"
+# over goes into chests, the first of them open to the robots: rounds are made of it.
+import Assembler, Requester from "machines.fk"
+import Buffer from "buffer.fk"
 module UDrill box (-1, -1) (1, 1) {
   m = Literal<file="ents/udrill.ent"> @(0, 0)
   port out: out uranium-ore @cells box (-1, -1) (1, 1)
@@ -36,6 +37,23 @@ module Works box (412, 83) (431, 104) {
   set u8: filters = [{index: 1, name: uranium-238, quality: normal, comparator: "="}]
 }
 works = Works @(0, 0)
+c1 = Assembler<entity=centrifuge, recipe=uranium-processing> @(421, 90)
+c2 = Assembler<entity=centrifuge, recipe=uranium-processing> @(424, 90)
+c3 = Assembler<entity=centrifuge, recipe=uranium-processing> @(427, 90)
+c4 = Assembler<entity=centrifuge, recipe=uranium-processing> @(430, 90)
+maker = Assembler<entity=assembling-machine-2, recipe=uranium-fuel-cell> @(420, 84)
+o1 = Buffer<entity=passive-provider-chest> @(412, 89)      # the first to fill: the magazine maker's robots fetch it here
+o2 = Buffer<entity=steel-chest> @(412, 90)
+o3 = Buffer<entity=steel-chest> @(412, 91)
+o4 = Buffer<entity=steel-chest> @(412, 92)
+o5 = Buffer<entity=steel-chest> @(412, 93)
+o6 = Buffer<entity=steel-chest> @(412, 94)
+o7 = Buffer<entity=steel-chest> @(412, 95)
+o8 = Buffer<entity=steel-chest> @(412, 96)
+o9 = Buffer<entity=steel-chest> @(412, 97)
+o10 = Buffer<entity=steel-chest> @(412, 98)
 iron = Requester<item=iron-plate, count=50> @(417, 84)
 port acid: in sulfuric-acid @(406, 99, w) rate=6/s
 net acid: acid -> row[2].w1, row[2].w2
+net ore: row[-1].o -> c1.feed, c2.feed, c3.feed, c4.feed
+net made limited "the centrifuges stop while the network holds 200 cells, and the chests take what is over": c1.take, c2.take, c3.take, c4.take -> maker.feed, o1.fill, o2.fill, o3.fill, o4.fill, o5.fill, o6.fill, o7.fill, o8.fill, o9.fill, o10.fill

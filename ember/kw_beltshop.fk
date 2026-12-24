@@ -1,0 +1,21 @@
+import Assembler from "machines.fk"
+
+# The first six belts feed both machines and the upstream drill branch.
+# At 90 belts/min, allow 0.6 plate/s past the gear press for the two
+# drill outlets. The plan upgrades the original pair in place.
+module PressPair<entity> box (-4,-1) (9,4) {
+  starter = Literal<file="kw_beltshop.ent"> @(0,0)
+  hands = Literal<file="kw_speedway.ent"> @(0,0)
+  branch = Literal<file="kw_pitlift.ent"> @(-2,3)
+  cog = Assembler<entity=$entity,recipe=iron-gear-wheel> @(0,1)
+  press = Assembler<entity=$entity,recipe=transport-belt> @(4,1)
+  port iron: in iron-plate @cells (-2,4)
+  port mine: out iron-plate @(9,-1,e)
+  port tunnel: out iron-plate @(1,-1,n)
+  port mall: out transport-belt @cells (4,-1)
+  port stock: out transport-belt @cells (7,0)
+  net metal: iron rate=2.85/s -> cog.feed duty=0.75, press.feed duty=0.75, mine rate=0.3/s, tunnel rate=0.3/s
+  net gears: cog.take duty=0.75 -> press.feed duty=0.75
+  net belts: press.take duty=0.75 -> mall rate=0.9/s, stock rate=0.6/s
+}
+shop = PressPair<entity=assembling-machine-1> @(13,64)

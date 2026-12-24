@@ -104,6 +104,9 @@ class FakePlanner(FakeGame):
         return d
 
     # -- time (K11) ---------------------------------------------------------------------------
+    def wake(self):
+        return 1000.0
+
     def run_to(self, tick, wait_s=None):
         tick = int(tick)
         if tick < self.now:

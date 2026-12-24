@@ -1,0 +1,214 @@
+fkp 3 pipes
+inst c2 stack origin 22,-23 rot 0
+inst c2/0 module origin 22,-23 rot 0 box 0,0,10,0
+inst c2/0/p literal origin 22,-23 rot 0
+inst c2/1 module origin 33,-23 rot 0 box 0,0,10,0
+inst c2/1/p literal origin 33,-23 rot 0
+inst c2/2 module origin 44,-23 rot 0 box 0,0,10,0
+inst c2/2/p literal origin 44,-23 rot 0
+inst c2/3 module origin 55,-23 rot 0 box 0,0,10,0
+inst c2/3/p literal origin 55,-23 rot 0
+inst c2/4 module origin 66,-23 rot 0 box 0,0,10,0
+inst c2/4/p literal origin 66,-23 rot 0
+inst c2/5 module origin 77,-23 rot 0 box 0,0,10,0
+inst c2/5/p literal origin 77,-23 rot 0
+inst c2/6 module origin 88,-23 rot 0 box 0,0,10,0
+inst c2/6/p literal origin 88,-23 rot 0
+inst c2/7 module origin 99,-23 rot 0 box 0,0,10,0
+inst c2/7/p literal origin 99,-23 rot 0
+inst c2/8 module origin 110,-23 rot 0 box 0,0,10,0
+inst c2/8/p literal origin 110,-23 rot 0
+inst c2/9 module origin 121,-23 rot 0 box 0,0,10,0
+inst c2/9/p literal origin 121,-23 rot 0
+inst c2/10 module origin 132,-23 rot 0 box 0,0,10,0
+inst c2/10/p literal origin 132,-23 rot 0
+inst c2/11 module origin 143,-23 rot 0 box 0,0,10,0
+inst c2/11/p literal origin 143,-23 rot 0
+inst c3 stack origin 155,-21 rot 1
+inst c3/0 module origin 155,-21 rot 1 box 0,0,10,0
+inst c3/0/p literal origin 155,-21 rot 1
+inst c3/1 module origin 155,-10 rot 1 box 0,0,10,0
+inst c3/1/p literal origin 155,-10 rot 1
+inst c3/2 module origin 155,1 rot 1 box 0,0,10,0
+inst c3/2/p literal origin 155,1 rot 1
+inst c3/3 module origin 155,12 rot 1 box 0,0,10,0
+inst c3/3/p literal origin 155,12 rot 1
+inst c3/4 module origin 155,23 rot 1 box 0,0,10,0
+inst c3/4/p literal origin 155,23 rot 1
+inst c3/5 module origin 155,34 rot 1 box 0,0,10,0
+inst c3/5/p literal origin 155,34 rot 1
+inst c3/6 module origin 155,45 rot 1 box 0,0,10,0
+inst c3/6/p literal origin 155,45 rot 1
+inst c3/7 module origin 155,56 rot 1 box 0,0,10,0
+inst c3/7/p literal origin 155,56 rot 1
+inst c3/8 module origin 155,67 rot 1 box 0,0,10,0
+inst c3/8/p literal origin 155,67 rot 1
+inst c3/9 module origin 155,78 rot 1 box 0,0,10,0
+inst c3/9/p literal origin 155,78 rot 1
+inst c3/10 module origin 155,89 rot 1 box 0,0,10,0
+inst c3/10/p literal origin 155,89 rot 1
+inst j1 module origin 6,-10 rot 0 box -1,-1,1,1
+inst j1/m literal origin 6,-10 rot 0
+inst j2 module origin 11,-10 rot 0 box -1,-1,1,1
+inst j2/m literal origin 11,-10 rot 0
+inst j3 module origin 16,-10 rot 0 box -1,-1,1,1
+inst j3/m literal origin 16,-10 rot 0
+inst w2 stack origin -7,-25 rot 0
+inst w2/0 module origin -7,-25 rot 0 box 0,0,10,0
+inst w2/0/p literal origin -7,-25 rot 0
+inst w2/1 module origin 4,-25 rot 0 box 0,0,10,0
+inst w2/1/p literal origin 4,-25 rot 0
+inst w2/2 module origin 15,-25 rot 0 box 0,0,10,0
+inst w2/2/p literal origin 15,-25 rot 0
+inst w2/3 module origin 26,-25 rot 0 box 0,0,10,0
+inst w2/3/p literal origin 26,-25 rot 0
+inst w2/4 module origin 37,-25 rot 0 box 0,0,10,0
+inst w2/4/p literal origin 37,-25 rot 0
+inst w2/5 module origin 48,-25 rot 0 box 0,0,10,0
+inst w2/5/p literal origin 48,-25 rot 0
+inst w2/6 module origin 59,-25 rot 0 box 0,0,10,0
+inst w2/6/p literal origin 59,-25 rot 0
+inst w2/7 module origin 70,-25 rot 0 box 0,0,10,0
+inst w2/7/p literal origin 70,-25 rot 0
+inst w2/8 module origin 81,-25 rot 0 box 0,0,10,0
+inst w2/8/p literal origin 81,-25 rot 0
+inst w2/9 module origin 92,-25 rot 0 box 0,0,10,0
+inst w2/9/p literal origin 92,-25 rot 0
+inst w2/10 module origin 103,-25 rot 0 box 0,0,10,0
+inst w2/10/p literal origin 103,-25 rot 0
+inst w2/11 module origin 114,-25 rot 0 box 0,0,10,0
+inst w2/11/p literal origin 114,-25 rot 0
+inst w2/12 module origin 125,-25 rot 0 box 0,0,10,0
+inst w2/12/p literal origin 125,-25 rot 0
+inst w2/13 module origin 136,-25 rot 0 box 0,0,10,0
+inst w2/13/p literal origin 136,-25 rot 0
+inst w2/14 module origin 147,-25 rot 0 box 0,0,10,0
+inst w2/14/p literal origin 147,-25 rot 0
+inst w3 stack origin 158,-21 rot 1
+inst w3/0 module origin 158,-21 rot 1 box 0,0,10,0
+inst w3/0/p literal origin 158,-21 rot 1
+inst w3/1 module origin 158,-10 rot 1 box 0,0,10,0
+inst w3/1/p literal origin 158,-10 rot 1
+inst w3/2 module origin 158,1 rot 1 box 0,0,10,0
+inst w3/2/p literal origin 158,1 rot 1
+inst w3/3 module origin 158,12 rot 1 box 0,0,10,0
+inst w3/3/p literal origin 158,12 rot 1
+inst w3/4 module origin 158,23 rot 1 box 0,0,10,0
+inst w3/4/p literal origin 158,23 rot 1
+inst w3/5 module origin 158,34 rot 1 box 0,0,10,0
+inst w3/5/p literal origin 158,34 rot 1
+inst w3/6 module origin 158,45 rot 1 box 0,0,10,0
+inst w3/6/p literal origin 158,45 rot 1
+inst w3/7 module origin 158,56 rot 1 box 0,0,10,0
+inst w3/7/p literal origin 158,56 rot 1
+inst w3/8 module origin 158,67 rot 1 box 0,0,10,0
+inst w3/8/p literal origin 158,67 rot 1
+inst w3/9 module origin 158,78 rot 1 box 0,0,10,0
+inst w3/9/p literal origin 158,78 rot 1
+inst w3/10 module origin 158,89 rot 1 box 0,0,10,0
+inst w3/10/p literal origin 158,89 rot 1
+net c2/0/a
+net c2/1/a
+net c2/2/a
+net c2/3/a
+net c2/4/a
+net c2/5/a
+net c2/6/a
+net c2/7/a
+net c2/8/a
+net c2/9/a
+net c2/10/a
+net c2/11/a
+net c2/mate0.0
+net c2/mate0.1
+net c2/mate0.2
+net c2/mate0.3
+net c2/mate0.4
+net c2/mate0.5
+net c2/mate0.6
+net c2/mate0.7
+net c2/mate0.8
+net c2/mate0.9
+net c2/mate0.10
+net c3/0/a
+net c3/1/a
+net c3/2/a
+net c3/3/a
+net c3/4/a
+net c3/5/a
+net c3/6/a
+net c3/7/a
+net c3/8/a
+net c3/9/a
+net c3/10/a
+net c3/mate0.0
+net c3/mate0.1
+net c3/mate0.2
+net c3/mate0.3
+net c3/mate0.4
+net c3/mate0.5
+net c3/mate0.6
+net c3/mate0.7
+net c3/mate0.8
+net c3/mate0.9
+net ca
+net cb
+net cc
+net w2/0/a
+net w2/1/a
+net w2/2/a
+net w2/3/a
+net w2/4/a
+net w2/5/a
+net w2/6/a
+net w2/7/a
+net w2/8/a
+net w2/9/a
+net w2/10/a
+net w2/11/a
+net w2/12/a
+net w2/13/a
+net w2/14/a
+net w2/mate0.0
+net w2/mate0.1
+net w2/mate0.2
+net w2/mate0.3
+net w2/mate0.4
+net w2/mate0.5
+net w2/mate0.6
+net w2/mate0.7
+net w2/mate0.8
+net w2/mate0.9
+net w2/mate0.10
+net w2/mate0.11
+net w2/mate0.12
+net w2/mate0.13
+net w3/0/a
+net w3/1/a
+net w3/2/a
+net w3/3/a
+net w3/4/a
+net w3/5/a
+net w3/6/a
+net w3/7/a
+net w3/8/a
+net w3/9/a
+net w3/10/a
+net w3/mate0.0
+net w3/mate0.1
+net w3/mate0.2
+net w3/mate0.3
+net w3/mate0.4
+net w3/mate0.5
+net w3/mate0.6
+net w3/mate0.7
+net w3/mate0.8
+net w3/mate0.9
+net wb
+net wc
+net wd
+cover power
+cover stands
+e j1/m/m pumpjack 6,-10 items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1}]}}]'
+e j2/m/m pumpjack 11,-10 items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1}]}}]'
+e j3/m/m pumpjack 16,-10 items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1}]}}]'

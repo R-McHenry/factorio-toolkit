@@ -16,18 +16,17 @@
   request @11,-1 requester-chest military-science-pack=12 chemical-science-pack=20 production-science-pack=12 utility-science-pack=12 space-science-pack=60
 ]
 # A collector only needs two rows of foundation. Its third row must be open.
-# Place two rows of temporary belts, recover them, then use single-entity ghosts.
+# Place two rows of temporary belts, recover them, then request the three collectors through the hub.
 [
   when research space-platform
   game --file platform.lua state name=Kilnway
   game --file kw_cargo.lua supply
   intake: paste kw_cargo_intake.fkp @0,0 ghosts strict on platform-1
+  game --file kw_rimfill.lua fill
   when built intake
   rimClear: decon -4,-11,4,-10 on platform-1
   when built rimClear
-  metalCollector: paste asteroid-collector @0,-11 N on platform-1
-  iceCollector: paste asteroid-collector @-3,-11 N on platform-1
-  carbonCollector: paste asteroid-collector @3,-11 N on platform-1
+  game --file kw_rimfill.lua order
 ]
 [
   when done intake

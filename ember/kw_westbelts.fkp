@@ -11,6 +11,11 @@ inst site/rowSouth/gears module origin -66,71 rot 0 box -1,-1,1,1
 inst site/rowSouth/gears/m literal origin -66,71 rot 0
 inst site/rowSouth/press module origin -70,71 rot 0 box -1,-1,1,1
 inst site/rowSouth/press/m literal origin -70,71 rot 0
+net site/iron
+net site/north
+net site/rowNorth/gearsOut
+net site/rowSouth/gearsOut
+net site/west
 w 0 copper site/handling/3 site/handling/29
 w 0 copper site/handling/29 site/handling/30
 w 0 copper site/handling/30 site/handling/31

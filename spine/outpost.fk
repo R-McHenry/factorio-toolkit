@@ -1,0 +1,5 @@
+# A stand beyond the wall, written by make_outpost.py: see there. The port is its own way to be mended, the lasers cover the port, and its substation hangs on the big pole beside it.
+module Stand box (-13, -13) (13, 13) {
+  all = Literal<file="ents/outpost.ent"> @(0, 0)
+}
+east = Stand @(282, 88)

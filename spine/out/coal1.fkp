@@ -284,20 +284,7 @@ w 0 copper +power/p1 +power/p7
 w 0 copper +power/p2 +power/p4
 w 0 copper +power/p2 +power/p5
 w 0 copper +power/p7 +stands/p48_40
-w 0 copper +stands/p27_40 +stands/p34_40
-w 0 copper +stands/p34_40 +stands/p41_40
-w 0 copper +stands/p41_40 +stands/p48_40
-w 0 copper +stands/p46_32 +stands/p48_40
 w 0 copper +stands/p48_40 +stands/p54_40
-w 0 copper +stands/p54_40 +stands/p62_40
-w 0 copper +stands/p62_40 +stands/p70_40
-w 0 copper +stands/p70_40 +stands/p78_40
-w 0 copper +stands/p78_40 +stands/p86_40
-w 0 copper +stands/p86_40 +stands/p94_40
-w 0 copper +stands/p94_40 +stands/p97_47
-w 0 copper +stands/p97_47 +stands/p97_54
-w 0 copper +stands/p97_54 +stands/p97_61
-w 0 copper +stands/p97_61 +stands/p97_68
 e +power/p0 small-electric-pole 47,53 power=0
 e +power/p1 small-electric-pole 47,48 power=0
 e +power/p2 small-electric-pole 40,53 power=0
@@ -306,21 +293,8 @@ e +power/p4 small-electric-pole 33,53 power=0
 e +power/p5 small-electric-pole 40,48 power=0
 e +power/p6 small-electric-pole 49,58 power=0
 e +power/p7 small-electric-pole 50,43 power=0
-e +stands/p27_40 medium-electric-pole 27,40
-e +stands/p34_40 medium-electric-pole 34,40
-e +stands/p41_40 medium-electric-pole 41,40
-e +stands/p46_32 medium-electric-pole 46,32
 e +stands/p48_40 medium-electric-pole 48,40
 e +stands/p54_40 medium-electric-pole 54,40
-e +stands/p62_40 medium-electric-pole 62,40
-e +stands/p70_40 medium-electric-pole 70,40
-e +stands/p78_40 medium-electric-pole 78,40
-e +stands/p86_40 medium-electric-pole 86,40
-e +stands/p94_40 medium-electric-pole 94,40
-e +stands/p97_47 medium-electric-pole 97,47
-e +stands/p97_54 small-electric-pole 97,54
-e +stands/p97_61 small-electric-pole 97,61
-e +stands/p97_68 small-electric-pole 97,68
 e r1/0/b/1 transport-belt 34,47 E
 e r1/0/b/2 transport-belt 35,47 E
 e r1/0/b/3 transport-belt 36,47 E

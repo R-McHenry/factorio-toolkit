@@ -1,0 +1,13 @@
+fkp 3 kw_fuelout
+inst cells module origin 443,53 rot 0 box -1,0,2,5
+inst cells/finish literal origin 443,53 rot 0
+net cells/cells
+net cells/common
+net cells/rare
+w 0 copper cells/finish/5 cells/finish/6
+e cells/finish/1 assembling-machine-2 443,56 recipe=uranium-fuel-cell
+e cells/finish/2 inserter 443,58 S
+e cells/finish/3 inserter 443,54 S
+e cells/finish/4 storage-chest 443,53
+e cells/finish/5 small-electric-pole 445,58
+e cells/finish/6 small-electric-pole 445,54

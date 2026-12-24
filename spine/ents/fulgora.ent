@@ -23,3 +23,5 @@ inserter -41,-75 N
 passive-provider-chest -41,-74
 inserter -39,-85 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"holmium-plate"},"comparator":"<","constant":600}'
 passive-provider-chest -38,-85
+long-handed-inserter -57,-92 N connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"superconductor"},"comparator":"<","constant":600}'
+passive-provider-chest -57,-90

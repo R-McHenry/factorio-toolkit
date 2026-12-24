@@ -1,0 +1,4 @@
+import ReturnLift from "kw_returnlift.fk"
+
+# Rotate the quarry's stock return to take bricks west over the coal line.
+lift = ReturnLift @(63,12,rot 3)

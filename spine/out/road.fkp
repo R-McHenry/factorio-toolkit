@@ -47,7 +47,7 @@ inst n1/5 module origin 226,87 rot 3 box 0,0,10,0
 inst n1/5/p literal origin 226,87 rot 3
 inst n1/6 module origin 226,76 rot 3 box 0,0,10,0
 inst n1/6/p literal origin 226,76 rot 3
-inst posts module origin 0,0 rot 0 box 199,60,460,149
+inst posts module origin 0,0 rot 0 box 194,60,460,150
 inst posts/p literal origin 0,0 rot 0
 net a
 net b
@@ -98,14 +98,19 @@ net n1/mate0.4
 net n1/mate0.5
 cover power
 cover stands
-w 0 copper +power/p0 +stands/p190_149
-w 0 copper +power/p0 +stands/p191_140
-w 0 copper +stands/p190_149 +stands/p191_152
+w 0 copper +power/p0 +stands/p184_116
+w 0 copper +power/p0 +stands/p186_126
+w 0 copper +power/p1 +power/p2
+w 0 copper +power/p1 posts/p/10
+w 0 copper +power/p2 +stands/p223_76
 w 0 copper +stands/p190_149 +stands/p194_154
-w 0 copper +stands/p191_152 +stands/p194_150
-w 0 copper +stands/p194_150 posts/p/7
+w 0 copper +stands/p190_151 +stands/p194_154
 w 0 copper +stands/p194_154 +stands/p198_156
+w 0 copper +stands/p194_154 posts/p/19
+w 0 copper +stands/p204_141 posts/p/7
+w 0 copper +stands/p223_70 +stands/p223_76
 w 0 copper posts/p/7 posts/p/8
+w 0 copper posts/p/7 posts/p/19
 w 0 copper posts/p/8 posts/p/9
 w 0 copper posts/p/9 posts/p/10
 w 0 copper posts/p/10 posts/p/11
@@ -116,13 +121,18 @@ w 0 copper posts/p/14 posts/p/15
 w 0 copper posts/p/15 posts/p/16
 w 0 copper posts/p/16 posts/p/17
 w 0 copper posts/p/17 posts/p/18
-e +power/p0 medium-electric-pole 186,143 power=0
+e +power/p0 medium-electric-pole 181,121 power=0
+e +power/p1 medium-electric-pole 234,83 power=0
+e +power/p2 medium-electric-pole 230,75 power=0
+e +stands/p184_116 small-electric-pole 184,116
+e +stands/p186_126 small-electric-pole 186,126
 e +stands/p190_149 small-electric-pole 190,149
-e +stands/p191_140 small-electric-pole 191,140
-e +stands/p191_152 small-electric-pole 191,152
-e +stands/p194_150 small-electric-pole 194,150
+e +stands/p190_151 medium-electric-pole 190,151
 e +stands/p194_154 small-electric-pole 194,154
 e +stands/p198_156 small-electric-pole 198,156
+e +stands/p204_141 medium-electric-pole 204,141
+e +stands/p223_70 medium-electric-pole 223,70
+e +stands/p223_76 small-electric-pole 223,76
 e e1/0/p/a pipe-to-ground 229,66 W
 e e1/0/p/b pipe-to-ground 239,66 E
 e e1/1/p/a pipe-to-ground 240,66 W
@@ -187,6 +197,7 @@ e posts/p/15 big-electric-pole 360,62
 e posts/p/16 big-electric-pole 384,62
 e posts/p/17 big-electric-pole 399,73
 e posts/p/18 big-electric-pole 416,84
+e posts/p/19 medium-electric-pole 195,150
 e ~a/p0 pipe 226,143 W net=a
 e ~a/p1 pipe 226,144 W net=a
 e ~a/p1.p0 pipe 228,66 W net=a

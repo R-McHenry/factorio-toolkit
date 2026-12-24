@@ -1,0 +1,292 @@
+fkp 3 kw_bay_science
+inst pair module origin 214,68 rot 0 box 0,0,16,33
+inst pair/bin module origin 230,70 rot 0 box 0,0,0,0
+inst pair/bin/m literal origin 230,70 rot 0
+inst pair/blue0 module origin 226,78 rot 0 box -1,-1,1,1
+inst pair/blue0/m literal origin 226,78 rot 0
+inst pair/blue1 module origin 226,81 rot 0 box -1,-1,1,1
+inst pair/blue1/m literal origin 226,81 rot 0
+inst pair/blue2 module origin 226,84 rot 0 box -1,-1,1,1
+inst pair/blue2/m literal origin 226,84 rot 0
+inst pair/blue3 module origin 226,87 rot 0 box -1,-1,1,1
+inst pair/blue3/m literal origin 226,87 rot 0
+inst pair/blue4 module origin 226,90 rot 0 box -1,-1,1,1
+inst pair/blue4/m literal origin 226,90 rot 0
+inst pair/blue5 module origin 226,93 rot 0 box -1,-1,1,1
+inst pair/blue5/m literal origin 226,93 rot 0
+inst pair/blue6 module origin 226,96 rot 0 box -1,-1,1,1
+inst pair/blue6/m literal origin 226,96 rot 0
+inst pair/blue7 module origin 226,99 rot 0 box -1,-1,1,1
+inst pair/blue7/m literal origin 226,99 rot 0
+inst pair/cable module origin 218,71 rot 0 box -1,-1,1,1
+inst pair/cable/m literal origin 218,71 rot 0
+inst pair/red0 module origin 218,78 rot 0 box -1,-1,1,1
+inst pair/red0/m literal origin 218,78 rot 0
+inst pair/red1 module origin 218,81 rot 0 box -1,-1,1,1
+inst pair/red1/m literal origin 218,81 rot 0
+inst pair/red2 module origin 218,84 rot 0 box -1,-1,1,1
+inst pair/red2/m literal origin 218,84 rot 0
+inst pair/red3 module origin 218,87 rot 0 box -1,-1,1,1
+inst pair/red3/m literal origin 218,87 rot 0
+inst pair/red4 module origin 218,90 rot 0 box -1,-1,1,1
+inst pair/red4/m literal origin 218,90 rot 0
+inst pair/red5 module origin 218,93 rot 0 box -1,-1,1,1
+inst pair/red5/m literal origin 218,93 rot 0
+inst pair/runs literal origin 214,68 rot 0
+net pair/advanced
+net pair/bars
+net pair/chips
+net pair/engines
+net pair/metal
+net pair/packs
+net pair/winding
+net pair/yellow
+e pair/bin/m/m storage-chest 230,70
+e pair/blue0/m/m assembling-machine-2 226,78 recipe=chemical-science-pack
+e pair/blue1/m/m assembling-machine-2 226,81 recipe=chemical-science-pack
+e pair/blue2/m/m assembling-machine-2 226,84 recipe=chemical-science-pack
+e pair/blue3/m/m assembling-machine-2 226,87 recipe=chemical-science-pack
+e pair/blue4/m/m assembling-machine-2 226,90 recipe=chemical-science-pack
+e pair/blue5/m/m assembling-machine-2 226,93 recipe=chemical-science-pack
+e pair/blue6/m/m assembling-machine-2 226,96 recipe=chemical-science-pack
+e pair/blue7/m/m assembling-machine-2 226,99 recipe=chemical-science-pack
+e pair/cable/m/m assembling-machine-2 218,71 recipe=copper-cable
+e pair/red0/m/m assembling-machine-2 218,78 recipe=advanced-circuit
+e pair/red1/m/m assembling-machine-2 218,81 recipe=advanced-circuit
+e pair/red2/m/m assembling-machine-2 218,84 recipe=advanced-circuit
+e pair/red3/m/m assembling-machine-2 218,87 recipe=advanced-circuit
+e pair/red4/m/m assembling-machine-2 218,90 recipe=advanced-circuit
+e pair/red5/m/m assembling-machine-2 218,93 recipe=advanced-circuit
+e pair/runs/1 transport-belt 214,68 S
+e pair/runs/2 transport-belt 214,69 S
+e pair/runs/3 transport-belt 214,70 S
+e pair/runs/4 transport-belt 214,71 S
+e pair/runs/5 transport-belt 214,72 S
+e pair/runs/6 transport-belt 214,73 S
+e pair/runs/7 transport-belt 214,74 E
+e pair/runs/8 transport-belt 215,74 S
+e pair/runs/9 transport-belt 215,75 S
+e pair/runs/10 transport-belt 215,76 S
+e pair/runs/11 transport-belt 215,77 S
+e pair/runs/12 transport-belt 215,78 S
+e pair/runs/13 transport-belt 215,79 S
+e pair/runs/14 transport-belt 215,80 S
+e pair/runs/15 transport-belt 215,81 S
+e pair/runs/16 transport-belt 215,82 S
+e pair/runs/17 transport-belt 215,83 S
+e pair/runs/18 transport-belt 215,84 S
+e pair/runs/19 transport-belt 215,85 S
+e pair/runs/20 transport-belt 215,86 S
+e pair/runs/21 transport-belt 215,87 S
+e pair/runs/22 transport-belt 215,88 S
+e pair/runs/23 transport-belt 215,89 S
+e pair/runs/24 transport-belt 215,90 S
+e pair/runs/25 transport-belt 215,91 S
+e pair/runs/26 transport-belt 215,92 S
+e pair/runs/27 transport-belt 215,93 S
+e pair/runs/28 transport-belt 215,94 S
+e pair/runs/29 transport-belt 218,68 S
+e pair/runs/30 fast-inserter 218,69
+e pair/runs/31 fast-inserter 217,73
+e pair/runs/32 fast-inserter 219,73
+e pair/runs/33 transport-belt 216,74 W
+e pair/runs/34 transport-belt 217,74 W
+e pair/runs/35 transport-belt 218,74 W
+e pair/runs/36 transport-belt 219,74 W
+e pair/runs/39 transport-belt 222,68 S
+e pair/runs/40 transport-belt 222,69 S
+e pair/runs/41 transport-belt 222,70 S
+e pair/runs/42 transport-belt 222,71 S
+e pair/runs/43 transport-belt 222,72 S
+e pair/runs/44 transport-belt 222,73 S
+e pair/runs/45 transport-belt 222,74 S
+e pair/runs/46 transport-belt 222,75 S
+e pair/runs/47 transport-belt 222,76 S
+e pair/runs/48 transport-belt 222,77 S
+e pair/runs/49 transport-belt 222,78 S
+e pair/runs/50 transport-belt 222,79 S
+e pair/runs/51 transport-belt 222,80 S
+e pair/runs/52 transport-belt 222,81 S
+e pair/runs/53 transport-belt 222,82 S
+e pair/runs/54 transport-belt 222,83 S
+e pair/runs/55 transport-belt 222,84 S
+e pair/runs/56 transport-belt 222,85 S
+e pair/runs/57 transport-belt 222,86 S
+e pair/runs/58 transport-belt 222,87 S
+e pair/runs/59 transport-belt 222,88 S
+e pair/runs/60 transport-belt 222,89 S
+e pair/runs/61 transport-belt 222,90 S
+e pair/runs/62 transport-belt 222,91 S
+e pair/runs/63 transport-belt 222,92 S
+e pair/runs/64 transport-belt 222,93 S
+e pair/runs/65 transport-belt 222,94 S
+e pair/runs/66 transport-belt 222,95 S
+e pair/runs/67 transport-belt 222,96 S
+e pair/runs/68 transport-belt 222,97 S
+e pair/runs/69 transport-belt 222,98 S
+e pair/runs/70 transport-belt 222,99 S
+e pair/runs/71 transport-belt 228,68 E
+e pair/runs/72 transport-belt 229,68 S
+e pair/runs/73 transport-belt 229,69 S
+e pair/runs/74 transport-belt 229,70 S
+e pair/runs/75 transport-belt 229,71 S
+e pair/runs/76 transport-belt 229,72 S
+e pair/runs/77 transport-belt 229,73 S
+e pair/runs/78 transport-belt 229,74 S
+e pair/runs/79 transport-belt 229,75 S
+e pair/runs/80 transport-belt 229,76 S
+e pair/runs/81 transport-belt 229,77 S
+e pair/runs/82 transport-belt 229,78 S
+e pair/runs/83 transport-belt 229,79 S
+e pair/runs/84 transport-belt 229,80 S
+e pair/runs/85 transport-belt 229,81 S
+e pair/runs/86 transport-belt 229,82 S
+e pair/runs/87 transport-belt 229,83 S
+e pair/runs/88 transport-belt 229,84 S
+e pair/runs/89 transport-belt 229,85 S
+e pair/runs/90 transport-belt 229,86 S
+e pair/runs/91 transport-belt 229,87 S
+e pair/runs/92 transport-belt 229,88 S
+e pair/runs/93 transport-belt 229,89 S
+e pair/runs/94 transport-belt 229,90 S
+e pair/runs/95 transport-belt 229,91 S
+e pair/runs/96 transport-belt 229,92 S
+e pair/runs/97 transport-belt 229,93 S
+e pair/runs/98 transport-belt 229,94 S
+e pair/runs/99 transport-belt 229,95 S
+e pair/runs/100 transport-belt 229,96 S
+e pair/runs/101 transport-belt 229,97 S
+e pair/runs/102 transport-belt 229,98 S
+e pair/runs/103 transport-belt 229,99 S
+e pair/runs/104 transport-belt 229,100 S
+e pair/runs/105 transport-belt 221,77 S
+e pair/runs/106 transport-belt 221,78 S
+e pair/runs/107 transport-belt 221,79 S
+e pair/runs/108 transport-belt 221,80 S
+e pair/runs/109 transport-belt 221,81 S
+e pair/runs/110 transport-belt 221,82 S
+e pair/runs/111 transport-belt 221,83 S
+e pair/runs/112 transport-belt 221,84 S
+e pair/runs/113 transport-belt 221,85 S
+e pair/runs/114 transport-belt 221,86 S
+e pair/runs/115 transport-belt 221,87 S
+e pair/runs/116 transport-belt 221,88 S
+e pair/runs/117 transport-belt 221,89 S
+e pair/runs/118 transport-belt 221,90 S
+e pair/runs/119 transport-belt 221,91 S
+e pair/runs/120 transport-belt 221,92 S
+e pair/runs/121 transport-belt 221,93 S
+e pair/runs/122 transport-belt 221,94 S
+e pair/runs/123 transport-belt 221,95 S
+e pair/runs/124 transport-belt 221,96 S
+e pair/runs/125 transport-belt 221,97 S
+e pair/runs/126 transport-belt 221,98 S
+e pair/runs/127 transport-belt 221,99 S
+e pair/runs/128 transport-belt 221,100 S
+e pair/runs/129 transport-belt 221,101 E
+e pair/runs/130 transport-belt 222,101 E
+e pair/runs/131 transport-belt 223,77
+e pair/runs/132 transport-belt 223,78
+e pair/runs/133 transport-belt 223,79
+e pair/runs/134 transport-belt 223,80
+e pair/runs/135 transport-belt 223,81
+e pair/runs/136 transport-belt 223,82
+e pair/runs/137 transport-belt 223,83
+e pair/runs/138 transport-belt 223,84
+e pair/runs/139 transport-belt 223,85
+e pair/runs/140 transport-belt 223,86
+e pair/runs/141 transport-belt 223,87
+e pair/runs/142 transport-belt 223,88
+e pair/runs/143 transport-belt 223,89
+e pair/runs/144 transport-belt 223,90
+e pair/runs/145 transport-belt 223,91
+e pair/runs/146 transport-belt 223,92
+e pair/runs/147 transport-belt 223,93
+e pair/runs/148 transport-belt 223,94
+e pair/runs/149 transport-belt 223,95
+e pair/runs/150 transport-belt 223,96
+e pair/runs/151 transport-belt 223,97
+e pair/runs/152 transport-belt 223,98
+e pair/runs/153 transport-belt 223,99
+e pair/runs/154 transport-belt 223,100
+e pair/runs/155 transport-belt 223,101
+e pair/runs/156 transport-belt 230,72
+e pair/runs/157 transport-belt 230,73
+e pair/runs/158 transport-belt 230,74
+e pair/runs/159 transport-belt 230,75
+e pair/runs/160 transport-belt 230,76
+e pair/runs/161 transport-belt 230,77
+e pair/runs/162 transport-belt 230,78
+e pair/runs/163 transport-belt 230,79
+e pair/runs/164 transport-belt 230,80
+e pair/runs/165 transport-belt 230,81
+e pair/runs/166 transport-belt 230,82
+e pair/runs/167 transport-belt 230,83
+e pair/runs/168 transport-belt 230,84
+e pair/runs/169 transport-belt 230,85
+e pair/runs/170 transport-belt 230,86
+e pair/runs/171 transport-belt 230,87
+e pair/runs/172 transport-belt 230,88
+e pair/runs/173 transport-belt 230,89
+e pair/runs/174 transport-belt 230,90
+e pair/runs/175 transport-belt 230,91
+e pair/runs/176 transport-belt 230,92
+e pair/runs/177 transport-belt 230,93
+e pair/runs/178 transport-belt 230,94
+e pair/runs/179 transport-belt 230,95
+e pair/runs/180 transport-belt 230,96
+e pair/runs/181 transport-belt 230,97
+e pair/runs/182 transport-belt 230,98
+e pair/runs/183 transport-belt 230,99
+e pair/runs/184 transport-belt 230,100
+e pair/runs/185 inserter 230,71 S
+e pair/runs/190 fast-inserter 216,78 W
+e pair/runs/191 inserter 220,78 W
+e pair/runs/192 long-handed-inserter 220,77 E
+e pair/runs/195 inserter 224,78 W
+e pair/runs/196 long-handed-inserter 224,77 W
+e pair/runs/197 inserter 228,78 E
+e pair/runs/198 long-handed-inserter 228,77 W
+e pair/runs/201 fast-inserter 216,81 W
+e pair/runs/202 inserter 220,81 W
+e pair/runs/203 long-handed-inserter 220,80 E
+e pair/runs/206 inserter 224,81 W
+e pair/runs/207 long-handed-inserter 224,80 W
+e pair/runs/208 inserter 228,81 E
+e pair/runs/209 long-handed-inserter 228,80 W
+e pair/runs/212 fast-inserter 216,84 W
+e pair/runs/213 inserter 220,84 W
+e pair/runs/214 long-handed-inserter 220,83 E
+e pair/runs/217 inserter 224,84 W
+e pair/runs/218 long-handed-inserter 224,83 W
+e pair/runs/219 inserter 228,84 E
+e pair/runs/220 long-handed-inserter 228,83 W
+e pair/runs/223 fast-inserter 216,87 W
+e pair/runs/224 inserter 220,87 W
+e pair/runs/225 long-handed-inserter 220,86 E
+e pair/runs/228 inserter 224,87 W
+e pair/runs/229 long-handed-inserter 224,86 W
+e pair/runs/230 inserter 228,87 E
+e pair/runs/231 long-handed-inserter 228,86 W
+e pair/runs/234 fast-inserter 216,90 W
+e pair/runs/235 inserter 220,90 W
+e pair/runs/236 long-handed-inserter 220,89 E
+e pair/runs/239 inserter 224,90 W
+e pair/runs/240 long-handed-inserter 224,89 W
+e pair/runs/241 inserter 228,90 E
+e pair/runs/242 long-handed-inserter 228,89 W
+e pair/runs/245 fast-inserter 216,93 W
+e pair/runs/246 inserter 220,93 W
+e pair/runs/247 long-handed-inserter 220,92 E
+e pair/runs/250 inserter 224,93 W
+e pair/runs/251 long-handed-inserter 224,92 W
+e pair/runs/252 inserter 228,93 E
+e pair/runs/253 long-handed-inserter 228,92 W
+e pair/runs/256 inserter 224,96 W
+e pair/runs/257 long-handed-inserter 224,95 W
+e pair/runs/258 inserter 228,96 E
+e pair/runs/259 long-handed-inserter 228,95 W
+e pair/runs/262 inserter 224,99 W
+e pair/runs/263 long-handed-inserter 224,98 W
+e pair/runs/264 inserter 228,99 E
+e pair/runs/265 long-handed-inserter 228,98 W

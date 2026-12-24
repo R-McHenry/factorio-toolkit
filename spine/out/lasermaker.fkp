@@ -1,0 +1,33 @@
+fkp 3 lasermaker
+inst end module origin 200,212 rot 0 box 0,0,4,5
+inst end/l literal origin 200,212 rot 0
+inst end/m module origin 201,213 rot 0 box -1,-1,1,1
+inst end/m/m literal origin 201,213 rot 0
+net ba
+net end/ba
+net end/gc
+net end/st
+net gc
+net st
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +stands/p196_215
+w 0 copper +power/p1 +stands/p200_205
+w 0 copper +stands/p194_205 +stands/p200_205
+w 0 copper +stands/p200_205 +stands/p206_205
+e +power/p0 medium-electric-pole 203,214 power=0
+e +power/p1 medium-electric-pole 200,208 power=0
+e +stands/p194_205 small-electric-pole 194,205
+e +stands/p196_215 medium-electric-pole 196,215
+e +stands/p200_205 small-electric-pole 200,205
+e +stands/p206_205 small-electric-pole 206,205
+e end/l/1 transport-belt 200,216 E
+e end/l/2 transport-belt 201,216 E
+e end/l/3 transport-belt 200,217 E
+e end/l/4 transport-belt 201,217 E
+e end/l/5 inserter 200,215 S
+e end/l/6 long-handed-inserter 201,215 S
+e end/l/8 passive-provider-chest 204,213
+e end/l/out inserter 203,213 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"laser-turret","type":"item"}}'
+e end/m/m/m assembling-machine-2 201,213 recipe=laser-turret

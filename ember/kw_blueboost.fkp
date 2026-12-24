@@ -1,6 +1,7 @@
 fkp 3 kw_blueboost
 inst branch module origin -30,11 rot 0 box -12,0,12,2
 inst branch/lifts literal origin -30,11 rot 0
+net branch/robotSupply
 e branch/lifts/1 transport-belt -42,11 E
 e branch/lifts/2 transport-belt -41,11 E
 e branch/lifts/3 transport-belt -40,11 E

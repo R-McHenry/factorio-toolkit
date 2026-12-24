@@ -1,0 +1,68 @@
+# Judge both copper orders as one. The entry is the last westbound
+# tile before the turn. The seam is the first tile of the new shelf.
+import CopperTap, PitTaps from "kw_cured.fk"
+module CopperYard box (-2,-28) (25,12) {
+  entry = CopperTap @(-1,12, rot 2)
+  west = Literal<file="kw_copperyard_west.ent"> @(0,0)
+  shelf = Literal<file="kw_cured_row.ent"> @(0,0)
+  seam = Literal<file="kw_curetap.ent"> @(9,2)
+  riser = Literal<file="kw_cured_riser.ent"> @(17,-3)
+  port chips: out copper-plate @(25,-28,e)
+  port ore0: in copper-ore @cells (1,0)
+  port coal0: in coal @cells (1,0)
+  port metal0: out copper-plate @cells (1,0)
+  port ore1: in copper-ore @cells (3,0)
+  port coal1: in coal @cells (3,0)
+  port metal1: out copper-plate @cells (3,0)
+  port ore2: in copper-ore @cells (5,0)
+  port coal2: in coal @cells (5,0)
+  port metal2: out copper-plate @cells (5,0)
+  port ore3: in copper-ore @cells (7,0)
+  port coal3: in coal @cells (7,0)
+  port metal3: out copper-plate @cells (7,0)
+  port ore4: in copper-ore @cells (9,0)
+  port coal4: in coal @cells (9,0)
+  port metal4: out copper-plate @cells (9,0)
+  port ore5: in copper-ore @cells (11,0)
+  port coal5: in coal @cells (11,0)
+  port metal5: out copper-plate @cells (11,0)
+  port ore6: in copper-ore @cells (13,0)
+  port coal6: in coal @cells (13,0)
+  port metal6: out copper-plate @cells (13,0)
+  port ore7: in copper-ore @cells (15,0)
+  port coal7: in coal @cells (15,0)
+  port metal7: out copper-plate @cells (15,0)
+  port ore8: in copper-ore @cells (17,0)
+  port coal8: in coal @cells (17,0)
+  port metal8: out copper-plate @cells (17,0)
+  port ore9: in copper-ore @cells (0,5)
+  port coal9: in coal @cells (0,5)
+  port metal9: out copper-plate @cells (0,5)
+  port south9: out copper-plate @cells (0,6)
+  net plates9: metal9 -> south9
+  port ore10: in copper-ore @cells (2,5)
+  port coal10: in coal @cells (2,5)
+  port metal10: out copper-plate @cells (2,5)
+  port south10: out copper-plate @cells (2,6)
+  net plates10: metal10 -> south10
+  port ore11: in copper-ore @cells (4,5)
+  port coal11: in coal @cells (4,5)
+  port metal11: out copper-plate @cells (4,5)
+  port south11: out copper-plate @cells (4,6)
+  net plates11: metal11 -> south11
+  port ore12: in copper-ore @cells (6,5)
+  port coal12: in coal @cells (6,5)
+  port metal12: out copper-plate @cells (6,5)
+  port south12: out copper-plate @cells (6,6)
+  net plates12: metal12 -> south12
+  port ore13: in copper-ore @cells (8,5)
+  port coal13: in coal @cells (8,5)
+  port metal13: out copper-plate @cells (8,5)
+  port south13: out copper-plate @cells (8,6)
+  net plates13: metal13 -> south13
+  net ore: entry.ore rate=4.375/s -> ore0 rate=0.3125/s, ore1 rate=0.3125/s, ore2 rate=0.3125/s, ore3 rate=0.3125/s, ore4 rate=0.3125/s, ore5 rate=0.3125/s, ore6 rate=0.3125/s, ore7 rate=0.3125/s, ore8 rate=0.3125/s, ore9 rate=0.3125/s, ore10 rate=0.3125/s, ore11 rate=0.3125/s, ore12 rate=0.3125/s, ore13 rate=0.3125/s
+  net coal: entry.coal -> coal0, coal1, coal2, coal3, coal4, coal5, coal6, coal7, coal8, coal9, coal10, coal11, coal12, coal13
+  net north: metal0 rate=0.3125/s, metal1 rate=0.3125/s, metal2 rate=0.3125/s, metal3 rate=0.3125/s, metal4 rate=0.3125/s, metal5 rate=0.3125/s, metal6 rate=0.3125/s, metal7 rate=0.3125/s, metal8 rate=0.3125/s -> chips rate=2.8125/s
+}
+yard = CopperYard @(-72,0)
+infill = PitTaps @(-56,23)

@@ -1,6 +1,8 @@
 fkp 3 kw_redstock_ore
 inst ore module origin -52,25 rot 0 box -6,-6,5,12
 inst ore/mine literal origin -52,25 rot 0
+net ore/lower
+net ore/top
 e ore/mine/1 electric-mining-drill -52,25 E
 e ore/mine/2 electric-mining-drill -48,25 W
 e ore/mine/3 electric-mining-drill -52,22 E

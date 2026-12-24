@@ -1,0 +1,3 @@
+# The silo's roboport, with the poles down to it: it stands hours before the yard round it, so that the fence closes in the south-east.
+import Port from "mall.fk"
+port_ = Port @(219, 284)

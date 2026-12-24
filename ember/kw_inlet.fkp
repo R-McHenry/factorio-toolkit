@@ -1,0 +1,23 @@
+fkp 3 kw_inlet
+inst inlet literal origin 0,0 rot 0
+w 0 copper inlet/3 inlet/4
+w 0 copper inlet/4 inlet/5
+w 0 copper inlet/5 inlet/6
+w 0 copper inlet/6 inlet/7
+w 0 copper inlet/7 inlet/8
+w 0 copper inlet/8 inlet/9
+w 0 copper inlet/9 inlet/10
+w 0 copper inlet/10 inlet/11
+w 0 copper inlet/11 inlet/12
+e inlet/1 roboport 266,174
+e inlet/2 roboport 294,174
+e inlet/3 small-electric-pole 269,211
+e inlet/4 small-electric-pole 269,204
+e inlet/5 small-electric-pole 269,197
+e inlet/6 small-electric-pole 269,190
+e inlet/7 small-electric-pole 269,183
+e inlet/8 small-electric-pole 269,176
+e inlet/9 small-electric-pole 276,176
+e inlet/10 small-electric-pole 283,176
+e inlet/11 small-electric-pole 290,176
+e inlet/12 small-electric-pole 297,176

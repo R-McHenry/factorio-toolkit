@@ -1,1 +1,12 @@
-spur = Literal<file="kw_amspur.ent"> @(0,0)
+module PressFeed box (21,34) (29,51) {
+  spur = Literal<file="kw_amspur.ent"> @(0,0)
+  port iron: in iron-plate @(26,51,s)
+  port boost: in iron-plate @cells (28,50)
+  port mill: in iron-plate @cells (29,39)
+  port machine: out iron-plate @(23,34,n)
+  port drill: out iron-plate @(29,34,n)
+  port pickup: out iron-plate @cells (27,36)
+  port spare: out iron-plate @(21,35,w)
+  net ironLine: iron, boost, mill -> machine, drill, pickup, spare
+}
+spur = PressFeed @(0,0)

@@ -228,7 +228,13 @@ class NetJob:
     # other lane another net brings: the other lane is that net's (FOREIGN) or empty, never this
     # net's (``fk.router.lanes.shared_ends``)
     shared_goals: set = field(default_factory=set)
+    # {goal tile: items/s} what each belt end asks, where the design works it out: a host's lane
+    # is boarded only where it carries what the ends past it ask (``unitroute.HostView``)
+    goal_flow: dict = field(default_factory=dict)
+    goal_key: dict = field(default_factory=dict)   # {(goal tile, heading): the belt end's key}
     alone: dict = field(default_factory=dict)      # 4.0.5: a pair's {(goal tile, heading): "l" | "r"}: an end that takes one net's item alone
+    # {(goal tile, heading): "L" | "R"}: an ``alone`` end that is one lane of its belt
+    alone_lane: dict = field(default_factory=dict)
     drops: dict = field(default_factory=dict)      # 3.0: {source key: tile} a drill drops onto
     # 5.0 review: a `balance` net (fkcore.balance): its consumers along one belt, no splitter.
     # A consumer before a splitter sees all of the flow and one after it half, and the search
@@ -593,17 +599,31 @@ def _belt_end(flat, lay, cat, out, fluids, path, name, key):
                 else:
                     job.goals.append((t, (edge + 2) % 4))
                     mine.append((side, job.goals[-1]))
+                    job.goal_flow[tuple(t)] = _end_flow(flat, net, key)
+                    job.goal_key[(tuple(t), (edge + 2) % 4)] = key
                     if (net, key) in (getattr(flat, "shared_ends", None) or ()):
                         job.shared_goals.add((tuple(t), (edge + 2) % 4))
+                    # a net whose ends name different lanes (``fk.router.lanes.end_lanes``)
+                    ln = (getattr(flat, "end_lane", None) or {}).get((net, key))
+                    if ln in ("L", "R"):
+                        job.goal_lane[(tuple(t), (edge + 2) % 4)] = ln
             elif side == "out":
                 job.starts.append(((tile[0] + _DX[h], tile[1] + _DY[h]), h))
                 job.drv.append((job.starts[-1], path))
                 mine.append((side, job.starts[-1]))
             else:
                 job.goals.append(((tile[0] - _DX[h], tile[1] - _DY[h]), h))
+                job.goal_key[job.goals[-1]] = key
                 mine.append((side, job.goals[-1]))
             if owner not in job.owners:
                 job.owners.append(owner)
+
+
+def _end_flow(flat, net, key):
+    """Items/s the design asks of ``net`` at its belt end ``key`` (0.0: not worked out)."""
+    fn = flat.nets.get(net)
+    return sum(r for (role, k, _i), r in (getattr(fn, "stated", None) or {}).items()
+               if role == "consumer" and k == key)
 
 
 def port_side(flat, lay, key):
@@ -1768,6 +1788,9 @@ def _lane_job(cat, job, blocked, spans, box, limit, straight=False, standing=Non
         job.short += [n for n in tree.starved if n not in job.short]
         notes += [f"short: {n} gets half of what its hands had (a splitter is the only way "
                   f"on to the net's next end)" for n in tree.starved]
+        # N2, F1: and what its fullest lane is asked above what it carries, so a route that
+        # carries its belt ends is not given up for one of fewer pieces that does not
+        job.gap += ls.lane_lack(tree, lj)
     if v.note:
         notes.append(f"{v.note} ({v.before})" if v.before else v.note)
     job.apart = bool(lj is not None and lj.thru)
@@ -1988,6 +2011,9 @@ def _lane_asks(flat, cat, js):
         if fn is None or job.parts or job.fluid or job.skip or not job.drivers() or \
                 not job.consumers() or net in getattr(flat, "lane_of", {}) or fn.width > 2:
             continue          # 2.1: a wide net (width above 2) is a ribbon (fkcore.ribbons)
+        if job.goal_lane:
+            # F1, H1: each belt end asks its own lane (``fk.router.lanes.end_lanes``)
+            continue
         pin = fn.lane if fn.width < 2 else None
         if pin is not None and job.shared_goals:
             # pass 38 (F1, H1): a net held to a lane whose ends share their belt with another
@@ -3580,7 +3606,8 @@ def _grow_net(flat, cat, table, job, old, ents, frames, js, box, limit, terrain=
 
         def moved(j):
             return _replace(j, goals=[to.get((tuple(g[0]), g[1]), g) for g in j.goals],
-                            alone={to.get(k, k): v for k, v in (j.alone or {}).items()})
+                            alone={to.get(k, k): v for k, v in (j.alone or {}).items()},
+                            alone_lane={to.get(k, k): v for k, v in j.alone_lane.items()})
         return _replace(moved(sjob), parts=tuple(moved(p) for p in sjob.parts))
 
     def search(sjob, st, extra=(), member=None, sides=True, lift=()):

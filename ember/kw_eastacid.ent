@@ -1,0 +1,37 @@
+pipe 24,12
+pipe-to-ground 24,11 S
+pipe-to-ground 24,4 N
+pipe 24,3
+pipe 25,3
+pipe 26,3
+pipe 26,4
+pipe 26,5
+pipe-to-ground 27,3 W
+pipe-to-ground 29,3 E
+pipe 30,3
+pipe 30,4
+pipe 30,5
+pipe 25,22
+pipe 25,23
+pipe 26,23
+pipe-to-ground 26,22 S
+pipe-to-ground 26,12 N
+pipe-to-ground 26,11 S
+pipe-to-ground 26,1 N
+pipe 26,0
+pipe 27,0
+pipe 28,0
+pipe 28,1
+pipe 28,2
+pipe 28,3
+pipe 28,4
+pipe 28,5
+pipe-to-ground 32,9 N
+pipe-to-ground 32,16 S
+fast-inserter 29,7 W
+inserter 30,9 S
+transport-belt 30,10 N
+small-electric-pole 15,13
+small-electric-pole 21,10
+small-electric-pole 25,9
+small-electric-pole 29,9

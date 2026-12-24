@@ -1,7 +1,8 @@
 module ArsenalIron box (-1,-1) (8,0) {
   parts = Literal<file="kw_siegefeed.ent"> @(0,0)
   port pickup: in iron-plate @(0,0,s)
-  port drill: out iron-plate @(0,0,n)
+  port drill: out iron-plate @cells (0,0)
   port arsenal: out iron-plate @(8,-1,e)
+  net iron: pickup -> drill, arsenal
 }
 bridge = ArsenalIron @(28,45)

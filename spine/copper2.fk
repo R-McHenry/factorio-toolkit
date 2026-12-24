@@ -1,17 +1,32 @@
-# The far copper patch in the east: four rows of drills, two and two on a belt of their own to the ore trunk (make_copper2.py lays
-# the lines), where each joins a copper column's own ore at a splitter.
+# The far copper patch in the east: four rows of drills through one balancer to three belts, one for each copper column. At the ore trunk the first two join
+# the column's own ore at a splitter. The roboports carry the network out to it, and mines stand round the field.
 import OreCell from "field.fk"
+import Rory4, Join from "joins.fk"
+import Port from "mall.fk"
 r1 = Stack<cell=OreCell, item=copper-ore, n=6> @(559, -135, rot 2)
 r2 = Stack<cell=OreCell, item=copper-ore, n=6> @(559, -142, rot 2)
 r3 = Stack<cell=OreCell, item=copper-ore, n=6> @(559, -149, rot 2)
 r4 = Stack<cell=OreCell, item=copper-ore, n=6> @(559, -156, rot 2)
-port o1: out copper-ore @(516, -135, w)
-port o2: out copper-ore @(516, -142, w)
-port o3: out copper-ore @(516, -149, w)
-port o4: out copper-ore @(516, -156, w)
-net a1: r1[-1].o -> o1
-net a2: r2[-1].o -> o2
-net a3: r3[-1].o -> o3
-net a4: r4[-1].o -> o4
-lines = Literal<file="ents/copper2.ent"> @(0, 0)
+j1 = Join @(129, 37)
+j2 = Join @(117, 37)
+p1 = Port @(278, 20)
+p2 = Port @(322, 0)
+p3 = Port @(322, -48)
+p4 = Port @(322, -96)
+p5 = Port @(350, -125)
+p6 = Port @(398, -125)
+p7 = Port @(446, -125)
+p8 = Port @(494, -125)
+p9 = Port @(533, -125)
+port on1: out copper-ore @(130, 36, s) rate=8/s
+port on2: out copper-ore @(118, 36, s) rate=8/s
+port on3: out copper-ore @(165, 37, s) rate=8/s
+bal = Rory4<item=copper-ore> @(499, -146, rot 3)       # the rows are not worth the same: the northern one gives out at thirty hours, and the third column stood on it alone
+net a1: r1[-1].o -> bal.i0
+net a2: r2[-1].o -> bal.i1
+net a3: r3[-1].o -> bal.i2
+net a4: r4[-1].o -> bal.i3
+net z1: bal.o0 -> on2
+net z2: bal.o1 -> on1
+net z3: bal.o2, bal.o3 -> on3        # structures, floors and the second half of the red circuits; what it leaves goes to the others
 mines = Literal<file="ents/copper2_mines.ent"> @(0, 0)

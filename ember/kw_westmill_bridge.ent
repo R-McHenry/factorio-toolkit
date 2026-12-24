@@ -19,7 +19,8 @@ transport-belt 6,4 E
 transport-belt 7,4 E
 transport-belt 8,4 S
 transport-belt 6,-8 W
-transport-belt 7,-8 W
+splitter 7,-8 W
+transport-belt 6,-7 W
 transport-belt 8,-8 W
 transport-belt 9,-8 W
 transport-belt 10,-8 W
@@ -66,15 +67,13 @@ transport-belt 50,-8 W
 transport-belt 51,-8 W
 transport-belt 52,-8 W
 transport-belt 53,-8 W
-transport-belt 5,-8 S
+transport-belt 5,-8 W
 transport-belt 5,-7 S
-long-handed-inserter 4,-8 E
+transport-belt 4,-8 W
+transport-belt 3,-8 W
 small-electric-pole 3,-7
 transport-belt 2,-8 S
 transport-belt 2,-7 S
-long-handed-inserter 37,-10 E
-transport-belt 35,-10 S
-transport-belt 35,-9 S
 transport-belt 5,-6 E
 transport-belt 6,-6 E
 transport-belt 7,-6 E
@@ -91,8 +90,6 @@ transport-belt 1,-6 W
 transport-belt 0,-6 S
 transport-belt 0,-5 S
 transport-belt 0,-4 S
-transport-belt 0,-3 W
-transport-belt 0,1 S
 transport-belt 0,2 S
 transport-belt 0,3 S
 transport-belt 0,4 S
@@ -101,7 +98,6 @@ transport-belt 0,6 E
 transport-belt 1,6 E
 transport-belt 2,6 E
 transport-belt 3,6 E
-long-handed-inserter 0,-1 N
 small-electric-pole -1,-1
 small-electric-pole -1,-5
 transport-belt 4,-4 E

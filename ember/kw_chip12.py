@@ -175,7 +175,26 @@ def check():
     cat=Catalog.load()
     plan=Path('kilnway.plan').read_text()
     if 'paste '+RED+'.fkp' in plan:
-        assert orders() in plan
+        if 'paste kw_ore_service.fkp' in plan:
+            from kw_ore_start import partition
+            partition()
+            # The acid inlet and poles ship with the first bank. Prove
+            # the installed split, then check the reunited processor rows.
+            expected=orders().replace('  wire @243,29',
+                '  oreService: paste kw_ore_service.fkp @0,0 ghosts strict\n'
+                '  chipAcid: paste kw_chip12_acid.fkp @0,0 ghosts strict\n'
+                '  wire @264,15 small-electric-pole @268,15 small-electric-pole copper\n'
+                '  wire @243,29')
+            expected=expected.replace('  extraBlue: paste kw_chip12_blue.fkp @0,0 ghosts strict\n'
+                '  wire @264,15 small-electric-pole @268,15 small-electric-pole copper\n'
+                '  wire @272,66 small-electric-pole @272,70 small-electric-pole copper',
+                '  extraBlue: paste kw_blue_assembly.fkp @0,0 ghosts strict')
+            assert expected in plan and plan.count('paste kw_chip_assembly.fkp ')==1
+            plan=plan.replace('kw_blue_assembly.fkp',BLUE+'.fkp').replace(
+                'kw_chip_assembly.fkp','kw_processors.fkp').replace(
+                '  oreService: paste kw_ore_service.fkp @0,0 ghosts strict\n','')
+        else:
+            assert orders() in plan
         for src,dst in SOURCES.items():
             assert dst+'.fkp' in plan and 'paste '+src+'.fkp' not in plan
     else:

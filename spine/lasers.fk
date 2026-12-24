@@ -1,0 +1,5 @@
+# The ring of lasers, written by make_lasers.py: see there.
+module Ring box (-110, -200) (600, 350) {
+  l = Literal<file="ents/lasers.ent"> @(0, 0)
+}
+ring = Ring @(0, 0)

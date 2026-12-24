@@ -1,0 +1,72 @@
+fkp 3 kw_magloader
+inst first module origin 360,132 rot 0 box -7,-3,7,5
+inst first/base module origin 360,132 rot 0 box -1,-1,1,1
+inst first/base/m literal origin 360,132 rot 0
+inst first/left module origin 356,132 rot 0 box -1,-1,1,1
+inst first/left/m literal origin 356,132 rot 0
+inst first/racks literal origin 360,132 rot 0
+inst first/rear module origin 360,136 rot 0 box -1,-1,1,1
+inst first/rear/m literal origin 360,136 rot 0
+inst first/right module origin 364,132 rot 0 box -1,-1,1,1
+inst first/right/m literal origin 364,132 rot 0
+inst first/supply literal origin 360,132 rot 0
+inst second module origin 360,142 rot 0 box -7,-3,7,5
+inst second/base module origin 360,142 rot 0 box -1,-1,1,1
+inst second/base/m literal origin 360,142 rot 0
+inst second/left module origin 356,142 rot 0 box -1,-1,1,1
+inst second/left/m literal origin 356,142 rot 0
+inst second/racks literal origin 360,142 rot 0
+inst second/rear module origin 360,146 rot 0 box -1,-1,1,1
+inst second/rear/m literal origin 360,146 rot 0
+inst second/right module origin 364,142 rot 0 box -1,-1,1,1
+inst second/right/m literal origin 364,142 rot 0
+inst second/supply literal origin 360,142 rot 0
+net first/alloyEast
+net first/alloyRear
+net first/alloyWest
+net first/blanks
+net first/eastStock
+net first/plates
+net first/rearStock
+net first/sheetEast
+net first/sheetRear
+net first/sheetWest
+net first/westStock
+net second/alloyEast
+net second/alloyRear
+net second/alloyWest
+net second/blanks
+net second/eastStock
+net second/plates
+net second/rearStock
+net second/sheetEast
+net second/sheetRear
+net second/sheetWest
+net second/westStock
+w 0 copper first/supply/1 first/supply/2
+w 0 copper first/supply/2 second/supply/1
+w 0 copper second/supply/1 second/supply/2
+e first/supply/1 small-electric-pole 361,130
+e first/supply/2 small-electric-pole 358,135
+e first/supply/3 requester-chest 360,129
+e first/supply/4 fast-inserter 360,130
+e first/supply/5 requester-chest 356,135
+e first/supply/6 inserter 356,134 S
+e first/supply/7 requester-chest 364,135
+e first/supply/8 inserter 364,134 S
+e first/supply/9 requester-chest 357,136
+e first/supply/10 inserter 358,136 W
+e first/supply/11 requester-chest 359,129
+e first/supply/12 fast-inserter 359,130
+e second/supply/1 small-electric-pole 361,140
+e second/supply/2 small-electric-pole 358,145
+e second/supply/3 requester-chest 360,139
+e second/supply/4 fast-inserter 360,140
+e second/supply/5 requester-chest 356,145
+e second/supply/6 inserter 356,144 S
+e second/supply/7 requester-chest 364,145
+e second/supply/8 inserter 364,144 S
+e second/supply/9 requester-chest 357,146
+e second/supply/10 inserter 358,146 W
+e second/supply/11 requester-chest 359,139
+e second/supply/12 fast-inserter 359,140

@@ -1,0 +1,20 @@
+fkp 3 sown
+inst sown literal origin 0,0 rot 0
+e sown/1 land-mine 337,125
+e sown/2 land-mine 337,127
+e sown/3 land-mine 337,129
+e sown/4 land-mine 337,153
+e sown/5 land-mine 337,155
+e sown/6 land-mine 337,157
+e sown/7 land-mine 332,132
+e sown/8 land-mine 334,132
+e sown/9 land-mine 332,134
+e sown/10 land-mine 334,134
+e sown/11 land-mine 332,136
+e sown/12 land-mine 334,136
+e sown/13 land-mine 332,147
+e sown/14 land-mine 334,147
+e sown/15 land-mine 332,149
+e sown/16 land-mine 334,149
+e sown/17 land-mine 332,151
+e sown/18 land-mine 334,151

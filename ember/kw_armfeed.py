@@ -29,7 +29,7 @@ def spur():
     p.pole(7, 55)
     p.pole(10, 34)
     p.pole(16, 30)
-    p.save('kw_armfeed')
+    p.save('kw_armfeed',Path('kw_armfeed.fk').read_text(encoding='utf8'))
     q = Parts()
     for line in Path('kw_study.ent').read_text().splitlines():
         if line.split()[1] in ('20,59','21,59'):

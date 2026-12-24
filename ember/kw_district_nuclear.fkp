@@ -4,6 +4,7 @@ inst eastClaim/parts literal origin 0,0 rot 0
 inst uraniumAcid module origin 0,0 rot 0
 inst uraniumAcid/line module origin 274,69 rot 0 box 0,0,143,32
 inst uraniumAcid/line/path literal origin 274,69 rot 0
+net uraniumAcid/line/acid
 w 0 copper eastClaim/parts/1 eastClaim/parts/2
 w 0 copper eastClaim/parts/2 eastClaim/parts/3
 w 0 copper eastClaim/parts/3 eastClaim/parts/4

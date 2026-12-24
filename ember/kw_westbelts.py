@@ -25,6 +25,26 @@ RELAY = (-81, 47)
 DIRECTIONS = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}
 
 
+def starter_arms(d,table,finished):
+    """Issue ordinary arms now. Both plans must upgrade every job in the design."""
+    arms={finished.xy(e):e for e in finished.entities.values() if e.name=='fast-inserter'}
+    assert len(arms)==11
+    opening=finished.with_entities(add=[replace(e,name='inserter') for e in arms.values()])
+    for path in ('kilnway.plan','kilnway-open.plan'):
+        text=Path(path).read_text()
+        orders=[tuple(map(int,p)) for p in re.findall(
+            r'^  upgrade @(-?\d+),(-?\d+) inserter fast-inserter$',text,re.M)]
+        assert Counter(p for p in orders if p in arms)==Counter(arms.keys()),path
+    old=judge(d,opening,table)
+    assert old.verdict.unresolved==5 and old.verdict.unrouted==old.verdict.leaking==0
+    for net in ('site/iron','site/north','site/west','site/rowNorth/gearsOut','site/rowSouth/gearsOut'):
+        assert old.of(net).got < old.of(net).asked
+    capacity=judge(d,finished,table).of('site/iron').got
+    assert capacity>=6,capacity
+    print('West belt presses start with eleven ordinary arms. All eleven have upgrades. Iron capacity',capacity)
+    return opening
+
+
 def compile_site(cat, build, stem=NAME):
     force(research='none')
     d = elaborate(stem + '.fk')
@@ -33,6 +53,8 @@ def compile_site(cat, build, stem=NAME):
     verdict = judge(d, layout, table)
     errors = [f for f in (*d.findings, *table.findings, *verdict.findings) if not f.warning]
     assert verdict.verdict.complete and not errors, errors
+    if stem==NAME:
+        layout=starter_arms(d,table,layout)
     target = Path(stem + '.fkp')
     if build:
         write_layout(layout, str(target), catalog=cat)

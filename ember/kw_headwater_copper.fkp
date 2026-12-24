@@ -1,6 +1,7 @@
 fkp 3 kw_headwater_copper
 inst pit module origin 30,-209 rot 0 box -15,-4,5,68
 inst pit/south literal origin 30,-209 rot 0
+net pit/ore
 w 0 copper pit/south/37 pit/south/38
 w 0 copper pit/south/37 pit/south/39
 w 0 copper pit/south/38 pit/south/40

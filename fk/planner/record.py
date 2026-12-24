@@ -739,9 +739,47 @@ def to_rows(record: PlayRecord) -> list:
     return out
 
 
-def from_rows(rows) -> PlayRecord:
-    acts, ivs, views, undone, ended, capital, stopped = [], [], [], [], None, [], ""
+def kept_row(path: str, size: int) -> dict:
+    """The row that stands for the first ``size`` bytes of rows in the file ``path`` (K8)."""
+    return {"row": "kept", "file": os.path.abspath(path).replace("\\", "/"), "bytes": size}
+
+
+def kept_files(row: dict, beside: str = "") -> list:
+    """The files a ``kept_row`` stands for, ``(path, bytes)``, the newest first: a file's own
+    first row may be such a row, for what it goes on from. Each is looked for in the folder
+    ``beside`` first, as a folder may have been moved."""
+    out = []
+    while row:
+        path = os.path.join(beside, row["file"].rpartition("/")[2])
+        if not os.path.isfile(path):
+            path = row["file"]
+        if os.path.getsize(path) < row["bytes"]:
+            raise ValueError(f"{path} does not hold the {row['bytes']} bytes it should")
+        out.append((path, row["bytes"]))
+        with open(path, "rb") as f:
+            line = f.readline(4096)
+        row = json.loads(line) if line.startswith(_KEPT) else None
+    return out
+
+
+_KEPT = b'{"row": "kept"'
+
+
+def _all_rows(rows, beside):
+    """``rows``, and in place of a ``kept_row`` the rows it stands for."""
     for d in rows:
+        if d.get("row") != "kept":
+            yield d
+            continue
+        for path, size in reversed(kept_files(d, beside)):
+            with open(path, "rb") as f:
+                lines = f.read(size).split(b"\n")
+            yield from (json.loads(x) for x in lines if x and not x.startswith(_KEPT))
+
+
+def from_rows(rows, beside: str = "") -> PlayRecord:
+    acts, ivs, views, undone, ended, capital, stopped = [], [], [], [], None, [], ""
+    for d in _all_rows(rows, beside):
         kind = d.get("row")
         if kind == "action":
             row = ActionRow(d["name"], d["line"], d["words"], d["started"], d["done"],
@@ -815,7 +853,7 @@ def keep(record: PlayRecord, path: str, kept: dict | None = None) -> dict:
     until ``save`` replaces it with the finished record. Returns what the file now holds, for
     the next call."""
     first = kept is None
-    kept = kept or {"actions": (), "intervals": 0, "views": 0, "capital": 0}
+    kept = kept or held(PlayRecord())
     was = kept["actions"]
     rows = [{"row": "action", "n": n, **_plain(r)} for n, r in enumerate(record.actions)
             if n >= len(was) or was[n] is not r]
@@ -826,6 +864,11 @@ def keep(record: PlayRecord, path: str, kept: dict | None = None) -> dict:
     if rows or first:
         with open(path, "w" if first else "a", encoding="utf-8", newline="\n") as f:
             f.write("".join(json.dumps(row, sort_keys=True) + "\n" for row in rows))
+    return held(record)
+
+
+def held(record: PlayRecord) -> dict:
+    """What a file with the rows of ``record`` holds, for ``keep``."""
     return {"actions": tuple(record.actions), "intervals": len(record.intervals),
             "views": len(record.views), "capital": len(record.capital)}
 

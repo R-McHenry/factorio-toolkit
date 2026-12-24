@@ -1,0 +1,6 @@
+fkp 3 kw_patchbelt
+inst feed module origin 0,0 rot 0 box 0,0,0,0
+inst feed/part literal origin 0,0 rot 0
+net feed/drives
+net feed/processors
+e feed/part/1 transport-belt 0,0 W

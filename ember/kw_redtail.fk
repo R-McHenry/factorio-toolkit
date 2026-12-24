@@ -1,0 +1,8 @@
+# Take spare red circuits from the end of the processor feed.
+module RedReserve box (-1,0) (0,0) {
+  tap = Literal<file="kw_redtail.ent"> @(0,0)
+  port tail: in advanced-circuit @(0,0,e)
+  port reserve: out advanced-circuit @cells (-1,0)
+  net overflow: tail -> reserve
+}
+exporter = RedReserve @(266,92,rot 3)

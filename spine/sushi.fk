@@ -24,6 +24,8 @@ module Onto<item, limit, hand = inserter> box (0, 0) (0, 0) {
 module Inner<recipe, limit, m = assembling-machine-1, hand = inserter> box (-1, -2) (1, 2) {
   l = Literal<file="ents/inner.ent", hand=$hand> @(0, 0)
   a = Assembler<entity=$m, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
   set out: circuit_enabled = true
   set out: circuit_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
   port gate: wire out.circuit
@@ -33,6 +35,23 @@ module Inner<recipe, limit, m = assembling-machine-1, hand = inserter> box (-1, 
 module Make<recipe, limit, m = assembling-machine-1, hand = inserter> box (-1, -5) (1, -1) {
   l = Literal<file="ents/make.ent", hand=$hand> @(0, 0)
   a = Assembler<entity=$m, recipe=$recipe> @(0, -3)
+  port feed: in @cells box (-1, -4) (1, -2)
+  port take: out @cells box (-1, -4) (1, -2)
+  set out: connect_to_logistic_network = true
+  set out: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
+}
+
+# A maker that waits its turn: it takes parts only while the network holds one of `first` to spare. What builders are short of is then made before what
+# swallows a thousand parts: a reactor's maker had laid by six hundred red circuits while four chests, one circuit each, held up everything after them.
+module After<recipe, limit, first, m = assembling-machine-1, hand = inserter> box (-1, -5) (1, -1) {
+  l = Literal<file="ents/make.ent", hand=$hand> @(0, 0)
+  a = Assembler<entity=$m, recipe=$recipe> @(0, -3)
+  port feed: in @cells box (-1, -4) (1, -2)
+  port take: out @cells box (-1, -4) (1, -2)
+  set in1: connect_to_logistic_network = true
+  set in1: logistic_condition = {first_signal: {type: item, name: $first}, comparator: ">", constant: 0}
+  set in2: connect_to_logistic_network = true
+  set in2: logistic_condition = {first_signal: {type: item, name: $first}, comparator: ">", constant: 0}
   set out: connect_to_logistic_network = true
   set out: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
 }
@@ -49,15 +68,70 @@ module OntoLine<item, limit, hand = inserter, belt = transport-belt> box (0, -1)
   port gate: wire h.circuit
 }
 
+# Four Ontos along one line, which runs west past them (north of them) and ends there.
+module OntoFour<item, limit, hand = inserter, belt = transport-belt> box (0, -1) (3, 0) {
+  b = Literal<file="ents/ontofour.ent", belt=$belt, hand=$hand> @(0, 0)
+  set h1: use_filters = true
+  set h1: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h1: circuit_enabled = true
+  set h1: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  set h2: use_filters = true
+  set h2: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h2: circuit_enabled = true
+  set h2: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  set h3: use_filters = true
+  set h3: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h3: circuit_enabled = true
+  set h3: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  set h4: use_filters = true
+  set h4: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h4: circuit_enabled = true
+  set h4: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  port feed: in $item @(3, -1, e)
+  port g1: wire h1.circuit
+  port g2: wire h2.circuit
+  port g3: wire h3.circuit
+  port g4: wire h4.circuit
+}
+
+# The same with the line coming in at the west end from the north and running east: where a line running west would end facing another belt, and run onto it.
+module OntoFourE<item, limit, hand = inserter, belt = transport-belt> box (0, -1) (3, 0) {
+  b = Literal<file="ents/ontofour_e.ent", belt=$belt, hand=$hand> @(0, 0)
+  set h1: use_filters = true
+  set h1: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h1: circuit_enabled = true
+  set h1: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  set h2: use_filters = true
+  set h2: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h2: circuit_enabled = true
+  set h2: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  set h3: use_filters = true
+  set h3: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h3: circuit_enabled = true
+  set h3: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  set h4: use_filters = true
+  set h4: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h4: circuit_enabled = true
+  set h4: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  port feed: in $item @(0, -1, n)
+  port g1: wire h1.circuit
+  port g2: wire h2.circuit
+  port g3: wire h3.circuit
+  port g4: wire h4.circuit
+}
+
 # Off the loop into the network's stock while the network holds fewer than `limit`: a mall's loop carries what the bus
 # does, so a hand and a chest inside it are a store for robots, a planet's freight or a ship's.
-module Off<item, limit, hand = fast-inserter> box (0, 0) (0, 1) {
+module Off<item, limit, over, hand = fast-inserter> box (0, 0) (0, 1) {      # and only while the loop holds more than `over` of it: the makers come first
   l = Literal<file="ents/hand.ent", hand=$hand> @(0, 0)
   c = Literal<file="ents/single.ent", entity=passive-provider-chest> @(0, 1)
   set h: use_filters = true
   set h: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
   set h: connect_to_logistic_network = true
   set h: logistic_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  set h: circuit_enabled = true
+  set h: circuit_condition = {first_signal: {type: item, name: $item}, comparator: ">", constant: $over}
+  port gate: wire h.circuit
 }
 
 # An Onto that robots feed, for what a mall takes a few of.
@@ -69,6 +143,13 @@ module OntoAsk<item, limit, count, hand = inserter> box (0, -1) (0, 0) {
   set h: circuit_enabled = true
   set h: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
   port gate: wire h.circuit
+}
+
+# What a maker of the loop eats by the thousand, past the loop: a chest that robots fill, and a long hand from it over the product belt.
+# It stands beside the maker's own hand out, in its row: a Make @(x, y) has it at (x - 1, y - 5) or (x + 1, y - 5), turned as the Make is.
+module Aside<item, count> box (0, -2) (0, 0) {
+  c = Requester<item=$item, count=$count> @(0, -2)
+  l = Literal<file="ents/hand.ent", hand=long-handed-inserter> @(0, 0)
 }
 
 # Off a belt into the network's stock, while the network holds fewer than `limit`: the last tile of a branch,

@@ -86,9 +86,9 @@ def data():
     assert sum(group['count'] for group in terrain['waves'])==sum(
         names[k][0] in owners and names[k][0]!='uranium' for *_,k in rows)
     releases=set().union(*(set(order.split()) for _,_,order in WAVES[:7]))
-    assert sum(group['count'] for group in terrain['waves'][:7])==3888
+    assert sum(group['count'] for group in terrain['waves'][:7])==3913
     priority={'turbines','southTie','study'}
-    priority.update(('speedway pressOre pressCross steelLift driveRelay driveCell driveMotor driveFrames plateBuffer hatchery hatchJoin hatchTip oilKit copperPass boardBridge pipeShop westRelay westQuarry westRoad westPort westBooster portBend westBlanks wingBridge drillMetal motorQueue motorSteelLine quarrySeven hiveFuel upperCopper pitCrew grid wireAssist westDig westMix westRow westBins westLink westFuel coalHopper bankFuel rowFuel northCopperRow eastPower motorIron blueTail linePress drillCircuits westCoal westTunnels coalReserve primeCore techGears cratePress machineFeed machineStore pitFuel spentBin portChips '
+    priority.update(('speedway pressOre pressCross steelLift driveRelay driveCell driveMotor driveFrames plateBuffer hatchery hatchJoin hatchTip oilKit copperPass boardBridge pipeShop westRelay westQuarry westRoad westPort westBooster portBend westBlanks wingBridge drillMetal motorQueue motorSteelLine quarrySeven hiveFuel upperCopper pitCrew grid wireAssist westDig westNorth wellPipe westMix westRow westBins westLink westFuel coalHopper bankFuel rowFuel northCopperRow eastPower motorIron blueTail linePress drillCircuits westCoal westTunnels coalReserve primeCore techGears cratePress machineFeed machineStore pitFuel spentBin portChips '
                      'relaySteel bank portWorks westBuffer primeMetals armWing armSpan robotBoards '
                      'frameLift poleWire lineStore westGearHands wirePlate amFeed westDraw copperInfill prime pressArms foundryArms foundryFast pressFeed starterReach beltMill westBelts redOre redOverflow redSpur steamIron caseShop poleFeed caseFeed pitLift enginePipe copperExport').split())
     terrain['priority']=[i for i,key in enumerate(names) if key[5] in releases or (key[5] is None and key[0] in priority)]
@@ -118,7 +118,7 @@ def data():
     # runs that released them alongside the later districts. Partial views
     # cannot establish which buildings are missing across the whole base.
     early=[i for i,(*_,k) in enumerate(rows[:terrain['planned']]) if names[k][5] in releases]
-    assert len(early)==len({sites[i] for i in early})==3888
+    assert len(early)==len({sites[i] for i in early})==3913
     terrain['earlyTotal']=len(early)
     for layer in terrain['surveys']:
         if layer.get('wholeMap'):
@@ -141,15 +141,25 @@ REVISED='kw_shift120'
 CAMPAIGN='kw_forward240'
 WEST='kw_westscience240'
 EXTENDED='kw_westscience300'
+ARRIVE='kw_arrival100'
+CREW='kw_coppercrew120'
+HANDS='kw_ironhands120'
+SOUTH='kw_southlead98'
+SWARM='kw_swarmworks240'
 BRIDGE='kw_orebridge300'
 COPPER='kw_copperlink300'
 SUPPLY='kw_reach300'
 GRID='kw_gridworks300'
 LIMITED='kw_supply300'
 SHIELD='kw_ironshield300'
-CAMPAIGNS=(BRIDGE,COPPER,SUPPLY,SHIELD,GRID,LIMITED,EXTENDED,WEST,CAMPAIGN)
+CAMPAIGNS=(SOUTH,SWARM,ARRIVE,CREW,HANDS,BRIDGE,COPPER,SUPPLY,SHIELD,GRID,LIMITED,EXTENDED,WEST,CAMPAIGN)
 TRACKED=(*CAMPAIGNS,TIMELINE,REVISED,'kw_firelane128','kw_drillshop122','kw_westcrew136','kw_pitworks124','kw_portpair118','kw_fastarms132','kw_presscrew124')
 OPENINGS={
+    SOUTH:'South iron row before copper',
+    SWARM:'Robot workshops first',
+    ARRIVE:'Eastern mine after arrival',
+    CREW:'Copper service by spider',
+    HANDS:'Western iron pickups',
     BRIDGE:'Construction first with three extra relays',
     COPPER:'Eastern relays and copper deliveries',
     SUPPLY:'Construction first with eastern relays',
@@ -211,7 +221,7 @@ def district_progress(names,rows,sites,world):
         i=index[q]
         k=rows[i][-1]
         label=names[k][0]
-        if label in ('westDig','westMix','westRow','westRoad','westFuel','coalHopper'):
+        if label in ('westDig','westNorth','wellPipe','westMix','westRow','westRoad','westFuel','coalHopper'):
             title='West iron'
         elif label=='westResearch':
             title='Western research'
@@ -346,9 +356,23 @@ def add_timeline(layers, run):
     if not frames: return
     rows = read(run)
     start = rows[min(rows)]
+    from kw_fights import sweeps,nearby_worms
+    contacts=sweeps(run) if any(r.get('patrol') for r in rows.values()) else []
     for frame in frames:
         tick = max(t for t in rows if t <= frame['second']*60)
         at = rows[tick]
+        prior=[r for r in contacts if r['at']<=frame['second']*60]
+        if prior:
+            last=prior[-1]
+            # Full surveys are newer than the last patrol. Keep their
+            # units and empty clearings intact. Partial views show only
+            # the stationary targets from the latest preceding patrol.
+            if 'enemies' not in frame:
+                frame['enemies']=[[x,y,kind] for key,kind in [('nests','spawner'),('worms','worm')]
+                                  for x,y in last[key]]
+                frame['patrolSecond']=last['at']//60
+            live={(x,y) for x,y,n in frame['enemies'] if 'worm' in n}
+            frame['survivors']=sorted(live & nearby_worms(prior))
         frame['totals'] = dict(second=tick//60,
             growth=structures(at)-structures(start),
             crew=sum(at['robots']), ports=at['stands'].get('roboport',0),
@@ -542,11 +566,13 @@ def read_layers(sites, run, times):
         layer=dict(label=label,run=run,zone=zone,state=state,detail=detail,ports=ports)
         match=re.fullmatch(r'read (-?\d+),(-?\d+),(-?\d+),(-?\d+)',r.get('words',''))
         if r.get('endSurvey'):layer['wholeMap']=True
-        if r.get('enemies'):layer['enemies']=r['enemies']
+        if r.get('enemies') or r.get('endSurvey'):layer['enemies']=r.get('enemies',[])
         if run in TRACKED and match:
             layer['west']=west_summary(seen)
             a,b,c,d=map(int,match.groups())
-            if a<=-167 and b<=-38 and c>=142 and d>=100:
+            # The footprint of a complete early survey can be smaller
+            # than the district rectangle used for in-plan reads.
+            if r.get('endSurvey') or (a<=-167 and b<=-38 and c>=142 and d>=100):
                 layer.update(second=seconds,area=[a,b,c,d])
         result.append(layer)
     return result
@@ -586,7 +612,7 @@ dialog{width:min(1230px,94vw);border:1px solid #345572;border-radius:12px;color:
 <footer><div id="focus"></div><div id="hint">Drag to pan · Scroll to zoom · Choose a district to reset</div></footer>
 <script>
 const [names,rows,field]=__FK__;
-const tabs=[['Perimeter',-340,-354,636,294],['First builds',-172,-12,148,110],['West iron',-167,35,-53,94],['Port press',-28,43,-8,65],['Arm wing',84,53,114,96],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Nuclear',407,45,493,104],['Districts',67,-98,452,208],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Copper feed',-57,0,32,55],['Science feed',-18,25,34,61],['Military science',31,9,53,24],['Quarry',57,-24,83,13],['Starter mall',-13,-10,15,12],['Robot shop',-61,-31,-11,21],['Coal line',-81,40,54,81],['Bus ore',0,-230,314,69],['Refineries',145,108,223,174],['West workshops',-95,29,-46,83],['Starter reactor',-46,-31,0,8],['Ore shuttle',64,-81,317,50],['West research',-134,-2,-65,63],['West approach',-267,-37,81,119]];
+const tabs=[['Perimeter',-340,-354,636,294],['First builds',-172,-12,148,110],['West iron',-167,35,-53,94],['Port press',-28,43,-8,65],['Arm wing',84,53,114,96],['West gate',-91,-24,-54,18],['West works',-266,-262,12,119],['Ordnance',-18,-55,20,-19],['Labs',96,88,171,168],['Science',193,68,276,191],['Steel',407,-98,505,-40],['Eastern mines',307,-233,574,-29],['Copper and structures',269,-116,397,4],['Nuclear',407,45,493,104],['Districts',67,-98,452,208],['Main bus',78,-12,322,134],['Starter',-90,-55,84,90],['Inserters',-18,34,1,55],['Copper feed',-57,0,32,55],['Science feed',-18,25,34,61],['Military science',31,9,53,24],['Quarry',57,-24,83,13],['Starter mall',-13,-10,15,12],['Robot shop',-61,-31,-11,21],['Coal line',-81,40,54,81],['Bus ore',0,-230,314,69],['Refineries',145,108,223,174],['West workshops',-95,29,-46,83],['Starter reactor',-46,-31,0,8],['Ore shuttle',64,-81,317,50],['West research',-134,-2,-65,63],['West approach',-267,-37,81,119],['Pipe shop',-132,52,-101,76],['Eastern acid',184,18,229,53],['Concrete',220,92,347,189],['Uranium route',198,21,483,111]];
 const key={'Purple':'#c89bff','Yellow':'#ffe179','Intermediates':'#69d9c0','Other machines':'#4595bf','Furnaces':'#ed9967','Mining':'#b78362','Belts':'#607589','Arms':'#98b9cd','Fluids':'#4a9ca3','Grid':'#b5a58d','Defence':'#fc7478'};
 const legend=document.querySelector('.legend');for(const [k,v]of Object.entries(key))legend.insertAdjacentHTML('beforeend','<span><i style="background:'+v+'"></i>'+k+'</span>');
 function shade([,s,n,r]){
@@ -824,7 +850,7 @@ function statusLine(){
    toggle('rimStats').textContent=lines.join('    /    ');return
  }
  if(layer?.history){toggle('rimStats').textContent=layer.run+' · '+layer.issued.toLocaleString()+' accepted · '+layer.seen.toLocaleString()+' confirmed in this run · '+layer.count.toLocaleString()+' orders match this plan · '+layer.bots+' builders · '+layer.outside.toLocaleString()+' jobs out of reach';return}
- if(layer){toggle('rimStats').textContent=layer.run+' · Mint standing · Amber ghost · Dim unconfirmed · '+layer.ports.length+' ports seen'+(layer.enemies&&toggle('targets').checked?' · Pink enemy units':'')+(toggle('reach').checked?' · Range of surveyed ports only, orange for weak power':'');return}
+ if(layer){toggle('rimStats').textContent=layer.run+' · Mint standing · Amber ghost · Dim unconfirmed · '+layer.ports.length+' ports seen'+(toggle('targets').checked?contactLegend(layer):'')+(toggle('reach').checked?' · Range of surveyed ports only, orange for weak power':'');return}
  const filled=toggle('inland').checked;
  toggle('rimStats').textContent=field.ring.toLocaleString()+' perimeter mines · 4 rows · '+(field.posts-(filled?0:field.inland))+' new ports · '+(filled?field.ground.toLocaleString()+' land tiles in reach':field.blind.toLocaleString()+' land tiles out of reach in orange');
 }
@@ -852,6 +878,12 @@ function ground(){
  if(!layer&&!toggle('inland').checked){c.fillStyle='rgba(255,142,69,.51)';for(const [x,y,end] of field.spans)c.fillRect(x,y,end-x,1+.35/z)}
  c.restore()
 }
+function contactLegend(l){
+ if(!l.enemies)return ' · Scout positions'
+ const worms=l.enemies.filter(e=>e[2].includes('worm')).length, n=l.survivors?.length||0
+ const when=l.patrolSecond, src=when?'Last patrol '+Math.floor(when/60)+'m '+(when%60)+'s':'Field survey'
+ return ' · '+src+' · '+worms+' worm'+(worms===1?'':'s')+(n?' · '+n+' near fallen nests (gold rings)':'')
+}
 function mark(){
  if(toggle('targets').checked)for(let [i,j,k] of (layer?.enemies||field.nests)){
  const a=(i+.5)*z+X,b=(j+.5)*z+Y,r=Math.max(2.1,Math.min(9,2.6*z));
@@ -859,6 +891,10 @@ function mark(){
    c.fillStyle='#ff496e';c.beginPath();c.arc(a,b,Math.max(1.65,z*.52),0,2*Math.PI);c.fill();continue
  }
  c.strokeStyle='#341621';c.lineWidth=1.1;c.fillStyle=k.endsWith('spawner')?'#ff885c':'#ffe0ab';c.beginPath();c.arc(a,b,r,0,2*Math.PI);c.fill();c.stroke()}
+ if(toggle('targets').checked && layer?.survivors?.length)for(const [i,j] of layer.survivors){
+   const a=(i+.5)*z+X,b=(j+.5)*z+Y;
+   c.strokeStyle='#ffbf48';c.lineWidth=2.3;c.beginPath();c.arc(a,b,Math.max(8,Math.min(16,4*z+6)),0,2*Math.PI);c.stroke()
+ }
  if(ix!==0||z>2.6)return;
  c.font='600 11px system-ui';c.textAlign='center';
  for(const [s,i,j] of [['STONE',-218,-252],['WEST IRON',-138,109],['COPPER',6,-235],['STARTER',-32,112],['BUS',159,19],['LABS',144,182],['SCIENCE',243,175],['OIL',177,216],['URANIUM',421,148],['STEEL',473,-14],['EAST IRON',530,-105]]){
@@ -911,7 +947,15 @@ window.onresize=resize;resize()
 </script></html>"""
 
 
-if __name__=='__main__':
-    entries=data()
-    print(entries[2]['planned'],'planned placements from FK stamps')
+def render(entries):
+    # A scout can look at an empty patch before the mine order is accepted.
+    # Keep that read in the replay. Only offer map layers with observations.
+    world=entries[2]
+    world['surveys']=[s for s in world['surveys']
+                      if s['state'] or s.get('enemies') or s.get('wholeMap') or s.get('totals')]
+    print(world['planned'],'planned placements from FK stamps')
     Path('Kilnway-atlas.html').write_text(PAGE.replace('__FK__',json.dumps(entries,separators=(',',':'))),encoding='utf8')
+
+
+if __name__=='__main__':
+    render(data())

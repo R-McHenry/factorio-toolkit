@@ -1,6 +1,8 @@
 module EngineLift box (-15,-17) (1,8) {
   lift = Literal<file="kw_researchdrive.ent"> @(0,0)
-  port steel: in steel-plate @(0,8,w)
-  port engines: out steel-plate @(-8,-17,e)
+  port steel: in steel-plate @cells (0,8)
+  port engines: out steel-plate @cells (-8,-17)
+  port west: in steel-plate @cells (0,7)
+  net supply: steel, west -> engines
 }
 motor = EngineLift @(-29,36)

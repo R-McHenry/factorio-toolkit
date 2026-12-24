@@ -9,6 +9,7 @@
 - ``leaks``      items of one net reaching another's connection; lanes the player did not put
                  together (J1)
 - ``ends``       every end, found and reported (E1)
+- ``offnet``     the design's own belts that no net reaches (J9)
 - ``shortfall``  a shortfall's class: design-bound, limited by setting, unresolved (J3, J4)
 - ``table``      ``Judged``, its rows and the verdict (J5, O5)
 - ``calls``      ``judge``, ``judge_unit``, ``judge_net``, ``ends`` (B9, A8)

@@ -1,0 +1,26 @@
+# The starter's armoury: turrets and magazines on the two free sides of the red packs' hub, from the first ten packs of research on, both into the packs'
+# own chest. The mall makes neither before its labs and refineries are done, and the raid that found the plant without a gun came before that.
+import Ask, Arm from "scaffold.fk"
+import Assembler from "machines.fk"
+
+# From the hub's chest at the origin into a maker above it, and out to a belt while the network holds fewer than `limit`.
+module Maker<recipe, limit, flow> box (-3, -4) (1, -1) {
+  i = Literal<file="ents/feed.ent"> @(0, -1)
+  m = Assembler<entity=assembling-machine-1, recipe=$recipe> @(0, -3)
+  g = Literal<file="ents/give.ent"> @(-2, -3)
+  set g/h: connect_to_logistic_network = true
+  set g/h: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
+  port on: out $recipe @(-3, -3, w) rate=($flow)/s
+}
+module Put<item, flow> box (0, 0) (0, 1) {
+  p = Literal<file="ents/put.ent"> @(0, 0)
+  port on: in $item @(0, 0, n) rate=($flow)/s
+}
+redhub = Ask<asks=[{index: 1, name: copper-plate, quality: normal, comparator: "=", count: 20}, {index: 2, name: iron-gear-wheel, quality: normal, comparator: "=", count: 20}, {index: 3, name: iron-plate, quality: normal, comparator: "=", count: 60}]> @(2, -1)
+red1 = Arm<recipe=automation-science-pack, limit=20> @(2, -1, rot 2)
+guns = Maker<recipe=gun-turret, limit=14, flow=0.05> @(2, -1)
+rounds = Maker<recipe=firearm-magazine, limit=400, flow=0.5> @(2, -1, rot 1)
+c1 = Put<item=gun-turret, flow=0.05> @(-4, -3)
+c2 = Put<item=firearm-magazine, flow=0.5> @(-6, -1, rot 3)
+net g: guns.on -> c1.on
+net r: rounds.on -> c2.on
