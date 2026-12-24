@@ -16,6 +16,8 @@ t = src("cargo_gleba.lua").replace(', ["repair-pack"] = 20', "").replace('["asse
 assert '"] = 100, ["assembling-machine-2"] = 4' in t and "laser" not in t.split("local FROM")[0]; 
 # Rockets go up twenty-five to a launch. The bench's spider shot 84 on the first two nests and some fifty for the eggs: forty to a launcher, not seventy-five, and none for ever after
 for a, b in (('["rocket"] = 300', '["rocket"] = 150'), ('["rocket"] = 100, ["rocket-fuel"] = 100}', '["rocket-fuel"] = 100}')): assert a in t; t = t.replace(a, b)
+# eight chambers and the towers take fifty-one circuits, all there were: one maker holding five back left the eggs without chambers
+i = t.index('["3"] = {'); t = t[:i] + t[i:].replace('["electronic-circuit"] = 35', '["electronic-circuit"] = 70', 1).replace('["iron-plate"] = 140', '["iron-plate"] = 220', 1).replace('["landfill"] = 107', '["landfill"] = 115', 1)
 put("cargo_gleba.lua", least(t))
 fkp("gleba_mark", ["r radar 300,204"])
 # rockets, beside the silo works' water: a plant for explosives, a hand from it into the assembler, three chests that robots fill; and a tap on the sulfur belt
@@ -28,7 +30,7 @@ for k in range(2):
     arms += [f"  when have sulfur >= {ROCKETS // 4}", f"  carry sulfur {ROCKETS // 4} in @72,35 --name steel-chest", f"  carry coal {ROCKETS // 4} in @74,35 --name steel-chest", f"  carry iron-plate {ROCKETS} in @77,35 --name steel-chest"] + (["  at +10m"] if k == 0 else [])
 arms += ["]"]
 fill = ["[ # ground for the wet places: fifty stone to a cell"]
-for k in range(1, 6): fill += job("a", "landfill", 36, 36 * k)
+for k in range(1, 6): fill += job("a", "landfill", 38, 38 * k)
 two = ["[ # bench c"] + pad(4) + job("c", "boiler", 6, 10) + job("c", "heat-pipe", 18, 24) + job("c", "burner-inserter", 1, 1) + ["  when research heating-tower      # opened by the first copper stromatolite the spider picks: the ship waits over Nauvis for them"] + job("c", "heating-tower", 3, 3)[:-1] + [
     "  when have concrete >= 60", "  carry concrete 60 in @289,195 --name steel-chest", "]"]
 one = ["[ # bench b"] + job("b", "requester-chest", 7, 37) + job("b", "requester-chest", 7, 44) + job("b", "storage-chest", 4, 14) + job("b", "solar-panel", 11, 53) + job("b", "heat-exchanger", 2, 5) + job("b", "steam-turbine", 4, 20) + ["  when research productivity-module"] + job("b", "productivity-module", 8, 8) + job("b", "repair-pack", 50, 120)

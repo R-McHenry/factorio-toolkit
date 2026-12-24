@@ -15,6 +15,7 @@ game --file lua/lend.lua 109,13 space-platform-foundation=1100
   at +2m
   game --file ../spine/out/swallow_floor.lua surface=platform-2
   at +55m      # the floor goes up first: a collector standing while floor is laid round it can jam
+  when research space-platform-thruster      # until then the hull asks for thrusters nobody can make, and a silo that serves it first sends the station nothing, whose white packs that study needs
   sw: paste ../spine/out/swallow.fkp @0,0 ghosts on platform-2
   game --file ../spine/lua/meter.lua surface=platform-2
   recipe @66,37 assembling-machine-2 cargo-bay

@@ -25,6 +25,10 @@ y: paste out/yard.fkp @0,0 ghosts
   carry steel-plate 50 in @289,190 --name steel-chest
   when have electronic-circuit >= 150
   carry electronic-circuit 150 in @289,191 --name steel-chest
+  when made solar-panel >= 10
+  game --file lua/ask.lua hub=lantern least=5 solar-panel=10
+  at +15m
+  game --file lua/ask.lua hub=lantern
 ]
 [ when built y
   recipe @286,194 assembling-machine-2 crusher

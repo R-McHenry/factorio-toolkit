@@ -1169,6 +1169,10 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry steel-plate 50 in @289,190 --name steel-chest --slot 0
       when have electronic-circuit >= 150
       carry electronic-circuit 150 in @289,191 --name steel-chest --slot 0
+      when made solar-panel >= 10
+      game --file lua/ask.lua hub=lantern least=5 solar-panel=10
+      at +15m
+      game --file lua/ask.lua hub=lantern
     ]
     [ when built m6_y and used space-platform-starter-pack >= 1
       recipe @286,194 assembling-machine-2 crusher
@@ -1211,6 +1215,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +2m
       game --file ../spine/out/swallow_floor.lua surface=platform-2
       at +55m      # the floor goes up first: a collector standing while floor is laid round it can jam
+      when research space-platform-thruster      # until then the hull asks for thrusters nobody can make, and a silo that serves it first sends the station nothing, whose white packs that study needs
       ship_sw: paste ../spine/out/swallow.fkp @0,0 ghosts on platform-2
       game --file ../spine/lua/meter.lua surface=platform-2
       recipe @66,37 assembling-machine-2 cargo-bay
@@ -1811,7 +1816,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     ]
     [ # ground for the wet places: fifty stone to a cell
       recipe @66,37 assembling-machine-2 landfill
-      when have stone >= 1800
+      when have stone >= 1900
       carry stone 50 in @69,36 --name steel-chest --slot 19
       carry stone 50 in @69,36 --name steel-chest --slot 20
       carry stone 50 in @69,36 --name steel-chest --slot 21
@@ -1848,11 +1853,11 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry stone 50 in @69,36 --name steel-chest --slot 4
       carry stone 50 in @69,36 --name steel-chest --slot 5
       carry stone 50 in @69,36 --name steel-chest --slot 6
-      when made landfill >= 36
-      recipe @66,37 assembling-machine-2 landfill
-      when have stone >= 1800
       carry stone 50 in @69,36 --name steel-chest --slot 7
       carry stone 50 in @69,36 --name steel-chest --slot 8
+      when made landfill >= 38
+      recipe @66,37 assembling-machine-2 landfill
+      when have stone >= 1900
       carry stone 50 in @69,36 --name steel-chest --slot 9
       carry stone 50 in @69,36 --name steel-chest --slot 10
       carry stone 50 in @69,36 --name steel-chest --slot 11
@@ -1887,13 +1892,13 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry stone 50 in @69,36 --name steel-chest --slot 40
       carry stone 50 in @69,36 --name steel-chest --slot 41
       carry stone 50 in @69,36 --name steel-chest --slot 42
-      when made landfill >= 72
-      recipe @66,37 assembling-machine-2 landfill
-      when have stone >= 1800
       carry stone 50 in @69,36 --name steel-chest --slot 43
       carry stone 50 in @69,36 --name steel-chest --slot 44
       carry stone 50 in @69,36 --name steel-chest --slot 45
       carry stone 50 in @69,36 --name steel-chest --slot 46
+      when made landfill >= 76
+      recipe @66,37 assembling-machine-2 landfill
+      when have stone >= 1900
       carry stone 50 in @69,36 --name steel-chest --slot 47
       carry stone 50 in @69,36 --name steel-chest --slot 0
       carry stone 50 in @69,36 --name steel-chest --slot 1
@@ -1926,9 +1931,60 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry stone 50 in @69,36 --name steel-chest --slot 28
       carry stone 50 in @69,36 --name steel-chest --slot 29
       carry stone 50 in @69,36 --name steel-chest --slot 30
-      when made landfill >= 108
+      carry stone 50 in @69,36 --name steel-chest --slot 31
+      carry stone 50 in @69,36 --name steel-chest --slot 32
+      carry stone 50 in @69,36 --name steel-chest --slot 33
+      carry stone 50 in @69,36 --name steel-chest --slot 34
+      carry stone 50 in @69,36 --name steel-chest --slot 35
+      carry stone 50 in @69,36 --name steel-chest --slot 36
+      when made landfill >= 114
       recipe @66,37 assembling-machine-2 landfill
-      when have stone >= 1800
+      when have stone >= 1900
+      carry stone 50 in @69,36 --name steel-chest --slot 37
+      carry stone 50 in @69,36 --name steel-chest --slot 38
+      carry stone 50 in @69,36 --name steel-chest --slot 39
+      carry stone 50 in @69,36 --name steel-chest --slot 40
+      carry stone 50 in @69,36 --name steel-chest --slot 41
+      carry stone 50 in @69,36 --name steel-chest --slot 42
+      carry stone 50 in @69,36 --name steel-chest --slot 43
+      carry stone 50 in @69,36 --name steel-chest --slot 44
+      carry stone 50 in @69,36 --name steel-chest --slot 45
+      carry stone 50 in @69,36 --name steel-chest --slot 46
+      carry stone 50 in @69,36 --name steel-chest --slot 47
+      carry stone 50 in @69,36 --name steel-chest --slot 0
+      carry stone 50 in @69,36 --name steel-chest --slot 1
+      carry stone 50 in @69,36 --name steel-chest --slot 2
+      carry stone 50 in @69,36 --name steel-chest --slot 3
+      carry stone 50 in @69,36 --name steel-chest --slot 4
+      carry stone 50 in @69,36 --name steel-chest --slot 5
+      carry stone 50 in @69,36 --name steel-chest --slot 6
+      carry stone 50 in @69,36 --name steel-chest --slot 7
+      carry stone 50 in @69,36 --name steel-chest --slot 8
+      carry stone 50 in @69,36 --name steel-chest --slot 9
+      carry stone 50 in @69,36 --name steel-chest --slot 10
+      carry stone 50 in @69,36 --name steel-chest --slot 11
+      carry stone 50 in @69,36 --name steel-chest --slot 12
+      carry stone 50 in @69,36 --name steel-chest --slot 13
+      carry stone 50 in @69,36 --name steel-chest --slot 14
+      carry stone 50 in @69,36 --name steel-chest --slot 15
+      carry stone 50 in @69,36 --name steel-chest --slot 16
+      carry stone 50 in @69,36 --name steel-chest --slot 17
+      carry stone 50 in @69,36 --name steel-chest --slot 18
+      carry stone 50 in @69,36 --name steel-chest --slot 19
+      carry stone 50 in @69,36 --name steel-chest --slot 20
+      carry stone 50 in @69,36 --name steel-chest --slot 21
+      carry stone 50 in @69,36 --name steel-chest --slot 22
+      carry stone 50 in @69,36 --name steel-chest --slot 23
+      carry stone 50 in @69,36 --name steel-chest --slot 24
+      carry stone 50 in @69,36 --name steel-chest --slot 25
+      carry stone 50 in @69,36 --name steel-chest --slot 26
+      when made landfill >= 152
+      recipe @66,37 assembling-machine-2 landfill
+      when have stone >= 1900
+      carry stone 50 in @69,36 --name steel-chest --slot 27
+      carry stone 50 in @69,36 --name steel-chest --slot 28
+      carry stone 50 in @69,36 --name steel-chest --slot 29
+      carry stone 50 in @69,36 --name steel-chest --slot 30
       carry stone 50 in @69,36 --name steel-chest --slot 31
       carry stone 50 in @69,36 --name steel-chest --slot 32
       carry stone 50 in @69,36 --name steel-chest --slot 33
@@ -1963,47 +2019,6 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry stone 50 in @69,36 --name steel-chest --slot 14
       carry stone 50 in @69,36 --name steel-chest --slot 15
       carry stone 50 in @69,36 --name steel-chest --slot 16
-      carry stone 50 in @69,36 --name steel-chest --slot 17
-      carry stone 50 in @69,36 --name steel-chest --slot 18
-      when made landfill >= 144
-      recipe @66,37 assembling-machine-2 landfill
-      when have stone >= 1800
-      carry stone 50 in @69,36 --name steel-chest --slot 19
-      carry stone 50 in @69,36 --name steel-chest --slot 20
-      carry stone 50 in @69,36 --name steel-chest --slot 21
-      carry stone 50 in @69,36 --name steel-chest --slot 22
-      carry stone 50 in @69,36 --name steel-chest --slot 23
-      carry stone 50 in @69,36 --name steel-chest --slot 24
-      carry stone 50 in @69,36 --name steel-chest --slot 25
-      carry stone 50 in @69,36 --name steel-chest --slot 26
-      carry stone 50 in @69,36 --name steel-chest --slot 27
-      carry stone 50 in @69,36 --name steel-chest --slot 28
-      carry stone 50 in @69,36 --name steel-chest --slot 29
-      carry stone 50 in @69,36 --name steel-chest --slot 30
-      carry stone 50 in @69,36 --name steel-chest --slot 31
-      carry stone 50 in @69,36 --name steel-chest --slot 32
-      carry stone 50 in @69,36 --name steel-chest --slot 33
-      carry stone 50 in @69,36 --name steel-chest --slot 34
-      carry stone 50 in @69,36 --name steel-chest --slot 35
-      carry stone 50 in @69,36 --name steel-chest --slot 36
-      carry stone 50 in @69,36 --name steel-chest --slot 37
-      carry stone 50 in @69,36 --name steel-chest --slot 38
-      carry stone 50 in @69,36 --name steel-chest --slot 39
-      carry stone 50 in @69,36 --name steel-chest --slot 40
-      carry stone 50 in @69,36 --name steel-chest --slot 41
-      carry stone 50 in @69,36 --name steel-chest --slot 42
-      carry stone 50 in @69,36 --name steel-chest --slot 43
-      carry stone 50 in @69,36 --name steel-chest --slot 44
-      carry stone 50 in @69,36 --name steel-chest --slot 45
-      carry stone 50 in @69,36 --name steel-chest --slot 46
-      carry stone 50 in @69,36 --name steel-chest --slot 47
-      carry stone 50 in @69,36 --name steel-chest --slot 0
-      carry stone 50 in @69,36 --name steel-chest --slot 1
-      carry stone 50 in @69,36 --name steel-chest --slot 2
-      carry stone 50 in @69,36 --name steel-chest --slot 3
-      carry stone 50 in @69,36 --name steel-chest --slot 4
-      carry stone 50 in @69,36 --name steel-chest --slot 5
-      carry stone 50 in @69,36 --name steel-chest --slot 6
     ]
     [ # bench c
       recipe @286,194 assembling-machine-2 cargo-landing-pad

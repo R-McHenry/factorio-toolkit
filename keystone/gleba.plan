@@ -25,24 +25,24 @@ from fulgora
 ]
 [ # ground for the wet places: fifty stone to a cell
   recipe @66,37 assembling-machine-2 landfill
-  when have stone >= 1800
-  carry stone 1800 in @69,36 --name steel-chest
-  when made landfill >= 36
+  when have stone >= 1900
+  carry stone 1900 in @69,36 --name steel-chest
+  when made landfill >= 38
   recipe @66,37 assembling-machine-2 landfill
-  when have stone >= 1800
-  carry stone 1800 in @69,36 --name steel-chest
-  when made landfill >= 72
+  when have stone >= 1900
+  carry stone 1900 in @69,36 --name steel-chest
+  when made landfill >= 76
   recipe @66,37 assembling-machine-2 landfill
-  when have stone >= 1800
-  carry stone 1800 in @69,36 --name steel-chest
-  when made landfill >= 108
+  when have stone >= 1900
+  carry stone 1900 in @69,36 --name steel-chest
+  when made landfill >= 114
   recipe @66,37 assembling-machine-2 landfill
-  when have stone >= 1800
-  carry stone 1800 in @69,36 --name steel-chest
-  when made landfill >= 144
+  when have stone >= 1900
+  carry stone 1900 in @69,36 --name steel-chest
+  when made landfill >= 152
   recipe @66,37 assembling-machine-2 landfill
-  when have stone >= 1800
-  carry stone 1800 in @69,36 --name steel-chest
+  when have stone >= 1900
+  carry stone 1900 in @69,36 --name steel-chest
 ]
 [ # bench c
   recipe @286,194 assembling-machine-2 cargo-landing-pad
