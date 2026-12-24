@@ -204,12 +204,23 @@ class _Plan:
             self.top.append(_rect(a0, b0, a1 + 1, b1 + 1, fill="none", stroke=PALE, stroke_width=.14 if deep else .2,
                                   stroke_dasharray=".5 .4") + "/>")
             if not deep:
-                wide = .8 * len(r.path)                         # above the box, or where a stop has its name, elsewhere by it
-                spots = [(a0 + .25, b0 - .35), (a1 + 1 - wide, b0 - .35), (a0 + .25, b1 + 2.2), (a1 + 1 - wide, b1 + 2.2)]
-                free = [(x, y) for x, y in spots if not any(x < c and x + wide > a and y - 1.1 < d and y + .3 > b for a, b, c, d in self.names)]
-                x, y = (free or spots)[0]
-                self.top.append(f'<text x="{_n(x)}" y="{_n(y)}" font-size="1.3" fill="{PALE}" stroke="#fff" stroke-width=".35" '
-                                f'paint-order="stroke">{escape(r.path)}</text>')
+                self.label(r.path, a0, b0, a1 + 1, b1 + 1)
+
+    def label(self, name, a0, b0, a1, b1):
+        """A module's name: above its box, or where another name stands there, below it or smaller, and never past the edge."""
+        x0, _y0, x1, _y1 = self.box
+        spots = []
+        for size in (1.3, 1.0, .8):
+            wide = .62 * size * len(name)
+            for y in (b0 - .35, b1 + .95 * size):
+                for x in (a0 + .25, a1 - wide):
+                    x = max(x0 + .2, min(x, x1 + .8 - wide))
+                    spots.append((x, y, size, (x, y - .85 * size, x + wide, y + .25 * size)))
+        x, y, size, at = next((s for s in spots if not any(s[3][0] < c and s[3][2] > a and s[3][1] < d and s[3][3] > b
+                                                           for a, b, c, d in self.names)), spots[0])
+        self.names.append(at)
+        self.top.append(f'<text x="{_n(x)}" y="{_n(y)}" font-size="{size}" fill="{PALE}" stroke="#fff" stroke-width=".35" '
+                        f'paint-order="stroke">{escape(name)}</text>')
 
     def svg(self, zoom):
         x0, y0, x1, y1 = self.box
