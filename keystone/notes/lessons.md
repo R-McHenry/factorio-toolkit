@@ -18,3 +18,4 @@
   near by, not a place at the end of a lap.
 - `when built` said the mall was done and it had never seen a plate: both trunks' last tiles faced east, the lanes began one cell south. Each layer's test
   has to be something it *made* (`when made`), not that it stands.
+- A mall with its signal wire missing does not stop, it floods: 174 stone on the ring against a limit of 30. A bench that leaves the wires out tests another machine.

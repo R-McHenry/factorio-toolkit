@@ -20,7 +20,7 @@ F counts up from the kit, B counts back from the win. One layer's needs are its 
 | **Needs, once** | 17 electric drills, 15 stone furnaces, 36 inserters, 419 belts, 34 medium poles, 3 roboports (the kit's last) |
 | **Needs, running** | coal **90 a minute dug, about 20 burnt**; **1.6 MW** |
 | **Needs, known** | electric mining drills |
-| **Shown by** | `shelf.plan` from F1's save: all of it at 35:30. Rates on the bench `drain-f2`, 11 minutes with drains at both ends, **for the first drawing**. Since redrawn from the Shelf module; being measured again |
+| **Shown by** | `shelf.plan` from F1's save: all of it at 35:30. Rates on the bench `drain-f2`, 11 minutes with drains at both ends, for the first drawing. **Redrawn from modules: the same 187 and 94, 7 minutes steady, standing at 34:40** |
 | **Still standing in** | nothing in the layer; the drains were the bench's only |
 
 The slow part is the trunks: 330 belts take 12 minutes from one bench. Kit poles left after F2: about 25, and none can be made before steel.

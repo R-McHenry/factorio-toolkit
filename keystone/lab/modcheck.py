@@ -8,7 +8,8 @@ for v in vals.split(","):
     d = elaborate(os.path.join(HERE, "modules", "tests", name + ".fk"), {key: int(v)}); t = asks(d)
     r = route(d, standing_layout(d), t); j = judge(d, r.layout, t, routed=r)
     f = [x for x in (*d.findings, *j.findings) if not x.warning]; bad += bool(f) or not j.verdict.complete
-    c = place_poles(r.layout, pole=POLE); lay = merge(r.layout, c.layout)
+    w = place_wires(d, r.layout, pole=POLE); f += [x for x in w.findings if not x.warning]; bad += bool(w.findings and f)
+    c = place_poles(w.layout, pole=POLE, standing=[k for k, e in w.layout.entities.items() if is_pole(e)]); lay = merge(w.layout, c.layout)
     write_layout(lay, os.path.join(ROOT, ".game", "mod", f"{name}-{key}{v}.fkp"))
     print(name, key, v, "complete" if j.verdict.complete else j.verdict, len(lay.entities), "pieces"); [print("   ", x.code, x.where, x.msg[:300]) for x in f[:6]]
 sys.exit(bool(bad))

@@ -1,5 +1,14 @@
-# F4, first half: a second Shelf on each near field. Their plates join the first ones' trunks.
+# F4, first half: a second Shelf on each near field. Iron runs straight onto the first trunk's bend at 4,85, copper joins its trunk from the side.
 import Shelf from "modules/shelf.fk"
-box (-60, 18) (4, 90)
+import FromStock from "modules/store.fk"
+box (-60, -40) (110, 125)
 fe = Shelf<ore=iron-ore, plate=iron-plate, n=10> @(-31, 72)
 cu = Shelf<ore=copper-ore, plate=copper-plate, n=6> @(-55, 31)
+fecoal = FromStock<item=coal, per_s=0.225> @(-38, 74)
+cucoal = FromStock<item=coal, per_s=0.135> @(-38, 41)
+port iron: out iron-plate @(4, 84, s) rate=3.125/s
+port copper: out copper-plate @(-28, 31, n) rate=1.875/s
+net fc: fecoal.out -> fe.coal
+net cc: cucoal.out -> cu.coal
+net f: fe.plate -> iron
+net c: cu.plate -> copper

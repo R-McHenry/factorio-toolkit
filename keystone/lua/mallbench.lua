@@ -21,6 +21,6 @@ else
       s.create_entity{name = "inserter", position = {x + 43 + k + 0.5, h}, direction = up and 0 or 8, force = F}
       local q = s.create_entity{name = "infinity-chest", position = {x + 43 + k + 0.5, up and j - 2 or j + 2}, force = F} q.set_infinity_container_filter(1, {name = w[2], count = 100, mode = "at-least"}) end
   end
-  s.create_entity{name = "medium-electric-pole", position = {x + 49.5, y + 3.5}, force = F}
+  s.create_entity{name = "medium-electric-pole", position = {x + 44.5, y + 3.5}, force = F}
   rcon.print("fed, networks " .. tostring(p.electric_network_id) .. " " .. tostring(r.electric_network_id))
 end

@@ -1,0 +1,8 @@
+# F4, first half: the mall's goods build a second Shelf on each near field.
+from f3
+paste out/shelf2_frame.fkp @0,0 ghosts
+[ s: paste out/shelf2.fkp @0,0 ghosts
+  when built s and flow iron-plate >= 5/s and flow copper-plate >= 2.5/s      # both rows at work, not only standing
+  save f4a
+]
+end 110m

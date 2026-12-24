@@ -1,0 +1,8 @@
+# FromStock feeds a line of Taps: what the chest gives and what the taps take off
+import FromStock, Tap from "../store.fk"
+param n = 3
+f = FromStock<item=coal, per_s=0.83> @(0, 0)
+t = Stack<cell=Tap, item=coal, limit=100, n=$n, along=o> @(2, 2)
+port out: out coal @(2, 2 + $n, s) rate=0.83/s
+net a: f.out -> t[0].i
+net b: t[-1].o -> out
