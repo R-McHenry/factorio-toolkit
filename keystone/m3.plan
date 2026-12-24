@@ -72,11 +72,11 @@ s: paste out/m3_smelt.fkp @0,0 ghosts force
   when have passive-provider-chest >= 2
   ad: paste out/depot_a.fkp @0,0 ghosts force
   when built ad
-  when have gun-turret >= 36 and have firearm-magazine >= 612
-  carry gun-turret 36 in @351,-34 --name passive-provider-chest
-  carry firearm-magazine 612 in @352,-34 --name passive-provider-chest
+  when have gun-turret >= 60 and have firearm-magazine >= 1020
+  carry gun-turret 60 in @351,-34 --name passive-provider-chest
+  carry firearm-magazine 1020 in @352,-34 --name passive-provider-chest
   at +2m
-  game --file lua/creep.lua go port=352,-30 blocks=3 rounds=16
+  game --file lua/creep.lua go port=352,-30 blocks=5 rounds=16
   at +3m
   when have gun-turret >= 36 and have firearm-magazine >= 612
   carry gun-turret 36 in @351,-34 --name passive-provider-chest
