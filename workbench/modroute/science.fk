@@ -1,0 +1,19 @@
+interface Science {
+  a: out automation-science-pack | logistic-science-pack rate=3/s | 3/s
+  b: out chemical-science-pack | military-science-pack rate=3/s | 3/s
+}
+module Straight<length=4> box (0, 0) ($length - 1, 1) {
+  socket i: Science @(0, 0, w)
+  plug o: Science @($length - 1, 0, e)
+  net run: i -> o
+}
+module Right<before=0, after=0> box (0, 0) ($before + 1, $after + 1) {
+  socket i: Science @(0, 0, w)
+  plug o: Science @($before + 1, $after + 1, s)
+  net run: i -> o
+}
+box (0, 0) (12, 15)
+socket i: Science @(0, 0, w)
+plug o: Science @(12, 15, s)
+s = Straight<length=5> @i
+r = Right<before=fit, after=fit> @s.o to o

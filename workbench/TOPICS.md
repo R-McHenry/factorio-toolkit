@@ -1,25 +1,5 @@
 # Factorio Toolkit: topics
 
-## Under way: auto-routed, finely signalled intersections
-
-**Goal:** given the sides an intersection joins and the turns it must allow, lay the track and place the signals so
-that as many trains as possible can cross at once.
-
-**What makes one good:** chain signals inside it cut the track into small blocks, so routes that do not cross or merge
-share no block and can be driven at the same time. Trains still never wait inside: chain in, rail out.
-
-**Where to start:** the four-way and T junctions in `railkit` are one block each, so one train at a time. Keep their
-track and add only the inside signals, then let the router move the track too.
-
-**How to score it:** for each pair of routes, can both run at once? Compare that with the most the track allows (pairs
-that do not physically cross or merge). Then size, and trains per minute measured in the game.
-
-**What limits it:** signals fit only at the joints between rail pieces, and rails that overlap always share a block, so
-smaller intersections allow fewer routes at once.
-
-**To check:** more blocks inside must not add a deadlock. The graph model can test that, since no inside block may be
-waited in.
-
 ## Built, waiting to be merged
 
 All of it is on the branch `claude/mating-and-keystone`; the test benches and documents are in its `workbench/` folder.
@@ -31,24 +11,87 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
 - **Two sushi intersections, one port:** with splitters (a small ring of its own), and without (four belts, one giant loop). Without
   splitters, a closed block of roads makes a second loop that never mixes; one splitter intersection on the block joins them.
 
+## Built: bigger train intersections (`junction/`, picture `junctions2.png`)
+
+- **Two tracks each way pays off.** The flat 42-tile four-way passes about 65 trains a minute (sd 4), against about 40 for the best one-track design.
+  Its lane change should stand at least 28 tiles before the junction; with none it drops to 46. The two-track T passes 56.
+- **One track each way tops out at about 42 to 48** with mixed routes: the first train in line waits for a busy way out and holds the rest up.
+- **Raised four-way:** works, with no crossings at all (42 of 66 pairs of routes at once), in 106 or 90 tiles. With mixed traffic it is no faster than the
+  flat 54; it gains 22 to 29 % only when nearly all trains go straight on or all turn left.
+- **Lock-ups:** the signals added none wherever the search finished, and 45 minutes at full load in the game had none. The two-track 42 with four trains
+  taking any way was stopped unfinished; two of the bigger ones were not searched that far; more than four trains was not tried.
+- Earlier numbers corrected: the T passes 40.5, the 38 passes 35.8, the 54 passes 40.1.
+- New parts with the matching port: a straight, a bend, one track to two, and a lane change.
+- **Left:** a raised one with two tracks each way (about 90 a minute, a guess), other trains than the one 21-tile type.
+
+## Built: rails in the toolkit (branch `claude/rails`, notes in `RAILS.md`)
+
+- **Rail ports and train nets:** single and double track ports at straight angles. Two ports join by touching, or by track the toolkit lays round
+  obstacles. A `track` line is a network, not a flow; the toolkit places the signals. In the game: 259 of 259 pieces right, and three
+  trains made 45 arrivals in three minutes.
+- **Left:** slanted ports, raised rails, laid track crossing standing track, junctions made by size inside the language.
+- **To decide at the merge:** the longest train it plans for (now 24 tiles), and the version number.
+
+## Built: finely signalled train intersections (`junction/`)
+
+- An algorithm places the fewest chain signals that let the most routes run at once. Model and game agreed on every pair of routes.
+- **T, 30 tiles:** 6 signals reach the most its track allows; 24.7 trains a minute became 37.8.
+- **Four-way, 30 tiles:** signals cannot help it, because its left turns leave no room for any. It needs longer legs.
+- **Four-way, 38 tiles:** 8 signals, 22 of the 26 pairs its track allows, 34.6 trains a minute against 23.0.
+- **Four-way, 54 tiles:** 24 signals, all 26 pairs, 39.4 against 20.8.
+- The signals add no lock-ups on a ring of four Ts, in the model. The four-ways have not been searched for lock-ups.
+- **Next:** routing the track automatically (today it comes from one family of shapes set by numbers), two-way track inside.
+
 ## Running
 
-- **Keystone, a run planned from both ends** (brief in `KICKOFF.md`): its own cloud session, with its work on the branch `claude/keystone-run`.
+- **Keystone, a run planned from both ends** (goal in `GOAL.md`, facts and setup in `REFERENCE.md`; the first brief is `KICKOFF.md`, and `KICKOFF-REVIEW.md` says what was wrong with it): its own cloud session, with its work on the branch `claude/keystone-run`.
   The goal is the whole plan: one half forward from the kit, the other backward from the win, meeting in the middle, then played once.
   It decides by itself when the plan is ready. Restarted on December 23 with a new brief; the branch `claude/keystone` holds the few minutes
   of the first start and can go.
 
 ## Open
 
-- **Deadlock guard in the game** (under way): built from circuit signals, it blocks only the move that would cause a
-  lock-up. It works in the model; the in-game version is being built and tested now.
-- **Double track, retest:** the earlier result assumed a station's slot stays taken until its train has left.
+- **Deadlock guard: built and tested, and not needed in normal running** (`guard/`). An earlier premise was wrong: the game keeps a station's
+  slot taken until the train has left the bay, so ordinary running never reached a lock-up. One wire per station covers the odd cases (a train
+  switched to manual, a stop rebuilt). The dead states counted in `railkit` rest on the wrong premise and need a recount.
 - **Stackers and single-headed trains** as `railkit` modules.
 - **Router faults still there:** ports one row off are joined by a long detour and called complete; a wrong item, or a
   port that is not on its box's edge, is reported, but the design is still called complete.
 - **Next for interfaces:** one straight and one pair of bends that work for any interface (today each interface needs its
   own), and rail interfaces in the language.
 - **Universal belt router:** a core that knows only sources, destinations, obstacles and belt physics.
+
+## Started: search through modules (`modroute/`)
+
+- A search whose steps are modules: road pieces and whole factories. Asked for red and green science at a rate, it writes the small modules, places
+  them, and the toolkit lays the belts. In the game it made exactly what was asked.
+- It packs its own answers into bigger modules and uses those one level up: four times the science worked the first time that way, and not at
+  all from the small ones.
+- **Done on Bob's and Angel's (`overhaul/`):** red and green science from raw ore, 12 and 15 a minute in the modded game, every machine used. It
+  chooses recipes, leads by-products away and handles fluids; with the usual copper ore taken away it found another way to copper.
+- **Not there yet:** a factory of its own *large* modules compiles one road or pipe short there; by-products are led off, not used; recipes that need some of their own
+  product are left out. Seablock does not load on the current Bob's and Angel's.
+- **Double track as a test of the general router: passed** (`parts.py`, `railparts.py`). The core knows no rails, only parts and ports. With the
+  parts of the dedicated router: the same track on 20 of the 21 fields it can solve, equal cost on the other. With 185 parts found by itself: cheaper on
+  all 21 (up to 8%), and it solved one of the 3 fields the dedicated router calls closed. All 22 tracks were accepted by the game. It is slower on open fields.
+- **Further out:** a program that plays Factorio by itself.
+
+## Started: planning a whole game over time (`timeplan/`)
+
+- **A factory that builds itself, as one linear program:** at each moment, how many machines stand and what they run, all from one stock.
+  Runs on the base game, to a rocket. Machines are real numbers, nothing has a place, belts take no time.
+- **Kinds of run:** a person, a robot swarm and a scripted run place at very different speeds, so that is a setting. Also run with no build time and free
+  movement: the limit of production alone.
+- **Belts without a layout:** a proven least number of belt tiles for a block of machines, and a second limit from carrying items over a distance.
+- **Later, a discrete version:** whole machines, and every inserter at every machine counted as part of the plan.
+- **Next, Space Age:** every machine, quality, module and beacon choice is one more *way* to make a thing, and the program can weigh thousands of
+  ways at once. What it cannot weigh (order of research and planets, what to skip) goes to a random search on top, which keeps the best plan of
+  each kind instead of one best plan.
+- **Measured (`ways/`):** beacons, modules, machines and quality. The formula fits 300 random set-ups in the game. For the EM plant a rare one beats a legendary one on
+  solar power for good, and on coal until legendary has run about a day (an hour, late in the game); assemblers and foundries are worth
+  taking to legendary. Millions of combinations a recipe come down to a few hundred or thousand worth offering to the planner. Not joined to the time plan yet.
+- **The link to space:** the program puts a price on every item at every moment; the module search could use those prices, and hand
+  back real modules with their real size as new ways.
 
 ## For Rory
 

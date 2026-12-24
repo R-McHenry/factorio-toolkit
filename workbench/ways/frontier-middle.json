@@ -1,0 +1,682 @@
+{
+ "electronic-circuit": {
+  "tried": 11223520,
+  "kept": 2341,
+  "could be chosen": 195,
+  "1 h": {
+   "way": "electromagnetic-plant uncommon, 5 productivity-3 uncommon; row, beacons one side: 4 beacons epic with speed-3 epic",
+   "value": 0.3233745797177065,
+   "rate": 39.02439024390244,
+   "made": 2.15,
+   "power": 20068958.74319992,
+   "floor": 38.0,
+   "price": 16955.2736
+  },
+  "10 h": {
+   "way": "electromagnetic-plant rare, 5 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 0.23957282149654932,
+   "rate": 37.2093023255814,
+   "made": 2.45,
+   "power": 13809714.427372204,
+   "floor": 44.0,
+   "price": 64524.5834
+  },
+  "100 h": {
+   "way": "electromagnetic-plant uncommon, 1 speed-3 epic + 4 productivity-3 epic; row, beacons one side: 4 beacons epic with efficiency epic",
+   "value": 0.21274373888786172,
+   "rate": 7.0200000000000005,
+   "made": 2.26,
+   "power": 626666.6666666667,
+   "floor": 38.0,
+   "price": 31548.70783333333
+  },
+  "no beacon": {
+   "way": "electromagnetic-plant normal, 2 productivity epic + 3 efficiency epic; no beacons",
+   "value": 0.30128340460870473
+  },
+  "no quality": {
+   "way": "electromagnetic-plant normal, 2 speed-3 normal + 2 productivity-3 normal + 1 efficiency-2 normal; row, beacons both sides: 8 beacons normal with efficiency-2 normal",
+   "value": 0.2938417387543253
+  }
+ },
+ "processing-unit": {
+  "tried": 11223520,
+  "kept": 2274,
+  "could be chosen": 175,
+  "1 h": {
+   "way": "electromagnetic-plant uncommon, 5 productivity-3 rare; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 7.993042988143846,
+   "rate": 2.9987671999999996,
+   "made": 2.3,
+   "power": 27015306.666666668,
+   "floor": 44.0,
+   "price": 29649.987200000003
+  },
+  "10 h": {
+   "way": "electromagnetic-plant rare, 5 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 6.4085064987567995,
+   "rate": 3.6907903999999996,
+   "made": 2.45,
+   "power": 27015306.666666668,
+   "floor": 44.0,
+   "price": 64524.5834
+  },
+  "100 h": {
+   "way": "electromagnetic-plant epic, 5 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 6.128644785084653,
+   "rate": 4.3828135999999995,
+   "made": 2.45,
+   "power": 27015306.666666668,
+   "floor": 44.0,
+   "price": 140267.64659999998
+  },
+  "no beacon": {
+   "way": "electromagnetic-plant normal, 2 productivity epic + 3 efficiency epic; no beacons",
+   "value": 8.728634193869013
+  },
+  "no quality": {
+   "way": "electromagnetic-plant normal, 1 speed-3 normal + 3 productivity-3 normal + 1 efficiency-3 normal; row, beacons both sides: 8 beacons normal with efficiency-2 normal",
+   "value": 8.41370970017637
+  }
+ },
+ "low-density-structure": {
+  "tried": 4258100,
+  "kept": 1474,
+  "could be chosen": 127,
+  "1 h": {
+   "way": "assembling-machine-3 epic, 4 productivity-3 rare; row, beacons both sides: 8 beacons epic with speed-3 rare",
+   "value": 7.527342434283815,
+   "rate": 1.5678293333333333,
+   "made": 1.6400000000000001,
+   "power": 4945369.999999999,
+   "floor": 30.0,
+   "price": 14666.822800000002
+  },
+  "10 h": {
+   "way": "assembling-machine-3 epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 5.731628835543224,
+   "rate": 1.8499223333333332,
+   "made": 1.76,
+   "power": 4945369.999999999,
+   "floor": 30.0,
+   "price": 30744.296199999997
+  },
+  "100 h": {
+   "way": "assembling-machine-3 epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 5.495560139592073,
+   "rate": 1.8499223333333332,
+   "made": 1.76,
+   "power": 4945369.999999999,
+   "floor": 30.0,
+   "price": 30744.296199999997
+  },
+  "no beacon": {
+   "way": "assembling-machine-3 epic, 2 speed-3 rare + 2 productivity-3 epic; no beacons",
+   "value": 8.08961512397882
+  },
+  "no quality": {
+   "way": "assembling-machine-3 normal, 2 productivity-3 normal + 2 efficiency-2 normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal",
+   "value": 8.393310972222222
+  }
+ },
+ "casting-low-density-structure": {
+  "tried": 4258100,
+  "kept": 1931,
+  "could be chosen": 158,
+  "1 h": {
+   "way": "foundry epic, 4 productivity-3 rare; row, beacons both sides: 8.67 beacons epic with speed-3 epic",
+   "value": 4.231834698427601,
+   "rate": 6.160232017777777,
+   "made": 2.14,
+   "power": 32643456.666666668,
+   "floor": 60.0,
+   "price": 32135.5769
+  },
+  "10 h": {
+   "way": "foundry epic, 4 productivity-3 epic; row, beacons both sides: 8.67 beacons epic with speed-3 epic",
+   "value": 3.452948675068782,
+   "rate": 6.160232017777777,
+   "made": 2.26,
+   "power": 32643456.666666668,
+   "floor": 60.0,
+   "price": 43599.279299999995
+  },
+  "100 h": {
+   "way": "foundry epic, 1 speed-3 epic + 3 productivity-3 epic; one beacon, machines round it: 1 beacons epic with efficiency-3 epic",
+   "value": 3.1821097267467926,
+   "rate": 0.7599999999999999,
+   "made": 2.0700000000000003,
+   "power": 613333.3333333333,
+   "floor": 46.125,
+   "price": 28156.927962499998
+  },
+  "no beacon": {
+   "way": "foundry rare, 1 productivity-3 rare + 3 efficiency epic; no beacons",
+   "value": 4.245431320871721
+  },
+  "no quality": {
+   "way": "foundry normal, 1 speed-3 normal + 2 productivity-3 normal; row, beacons one side: 4.33 beacons normal with efficiency-3 normal",
+   "value": 4.223933394607843
+  }
+ },
+ "rocket-fuel": {
+  "tried": 8516200,
+  "kept": 1848,
+  "could be chosen": 179,
+  "1 h": {
+   "way": "biochamber epic, 4 productivity-3 uncommon; row, beacons both sides: 8 beacons epic with speed-3 rare",
+   "value": 4.39517559341629,
+   "rate": 2.5085269333333335,
+   "made": 2.02,
+   "power": 6497160.0,
+   "floor": 30.0,
+   "price": 8939.0101
+  },
+  "10 h": {
+   "way": "biochamber epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 3.57157128642268,
+   "rate": 2.959875733333333,
+   "made": 2.26,
+   "power": 6497160.0,
+   "floor": 30.0,
+   "price": 30057.337099999997
+  },
+  "100 h": {
+   "way": "biochamber epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 3.459237966719101,
+   "rate": 2.959875733333333,
+   "made": 2.26,
+   "power": 6497160.0,
+   "floor": 30.0,
+   "price": 30057.337099999997
+  },
+  "no beacon": {
+   "way": "biochamber epic, 2 speed-3 rare + 2 productivity-3 epic; no beacons",
+   "value": 4.678749147962413
+  },
+  "no quality": {
+   "way": "biochamber normal, 2 productivity-3 normal + 2 efficiency-3 normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal",
+   "value": 4.689094073879552
+  }
+ },
+ "rocket-fuel-from-jelly": {
+  "tried": 4258100,
+  "kept": 1831,
+  "could be chosen": 179,
+  "1 h": {
+   "way": "biochamber epic, 4 productivity-3 rare; row, beacons both sides: 8 beacons epic with speed-3 rare",
+   "value": 4.384017345866244,
+   "rate": 3.7627904,
+   "made": 2.14,
+   "power": 6497160.0,
+   "floor": 30.0,
+   "price": 13979.863700000002
+  },
+  "10 h": {
+   "way": "biochamber epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 3.74867289301335,
+   "rate": 4.439813599999999,
+   "made": 2.26,
+   "power": 6497160.0,
+   "floor": 30.0,
+   "price": 30057.337099999997
+  },
+  "100 h": {
+   "way": "biochamber epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 3.673784013210964,
+   "rate": 4.439813599999999,
+   "made": 2.26,
+   "power": 6497160.0,
+   "floor": 30.0,
+   "price": 30057.337099999997
+  },
+  "no beacon": {
+   "way": "biochamber epic, 1 speed-3 epic + 3 productivity-3 epic; no beacons",
+   "value": 4.726863093388328
+  },
+  "no quality": {
+   "way": "biochamber normal, 1 speed-3 normal + 3 productivity-3 normal; row, beacons both sides: 8 beacons normal with efficiency-3 normal",
+   "value": 4.911847075249853
+  }
+ },
+ "ammonia-rocket-fuel": {
+  "tried": 1972740,
+  "kept": 1125,
+  "could be chosen": 128,
+  "1 h": {
+   "way": "chemical-plant epic, 3 productivity-3 uncommon; row, beacons both sides: 8 beacons epic with speed-3 uncommon",
+   "value": 5.82278724748458,
+   "rate": 1.5713836,
+   "made": 1.3900000000000001,
+   "power": 2707007.1999999997,
+   "floor": 30.0,
+   "price": 5374.1416
+  },
+  "10 h": {
+   "way": "chemical-plant epic, 3 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 4.662550212292991,
+   "rate": 2.2484067999999997,
+   "made": 1.57,
+   "power": 2707007.1999999997,
+   "floor": 30.0,
+   "price": 24785.6194
+  },
+  "100 h": {
+   "way": "chemical-plant epic, 3 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 4.487014598296064,
+   "rate": 2.2484067999999997,
+   "made": 1.57,
+   "power": 2707007.1999999997,
+   "floor": 30.0,
+   "price": 24785.6194
+  },
+  "no beacon": {
+   "way": "chemical-plant epic, 1 speed-3 rare + 2 productivity-3 rare; no beacons",
+   "value": 6.033702603520586
+  },
+  "no quality": {
+   "way": "chemical-plant normal, 3 productivity-3 normal; row, beacons both sides: 8 beacons normal with speed-3 normal",
+   "value": 6.212069421257651
+  }
+ },
+ "automation-science-pack": {
+  "tried": 4258100,
+  "kept": 1471,
+  "could be chosen": 127,
+  "1 h": {
+   "way": "assembling-machine-3 normal, 1 speed normal; one beacon, machines round it: 1 beacons uncommon with efficiency uncommon",
+   "value": 0.600298564152541,
+   "rate": 0.3,
+   "made": 1.0,
+   "power": 120833.33253860472,
+   "floor": 21.75,
+   "price": 99.35365
+  },
+  "10 h": {
+   "way": "assembling-machine-3 epic, 4 productivity-3 rare; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 0.4432239553513314,
+   "rate": 5.549767,
+   "made": 1.6400000000000001,
+   "power": 4945369.999999999,
+   "floor": 30.0,
+   "price": 19280.593800000002
+  },
+  "100 h": {
+   "way": "assembling-machine-3 epic, 1 speed-3 rare + 3 productivity-3 rare; one beacon, machines round it: 1 beacons epic with efficiency-3 epic",
+   "value": 0.3341842584543608,
+   "rate": 0.6412500000000001,
+   "made": 1.48,
+   "power": 107499.99999999999,
+   "floor": 21.75,
+   "price": 10404.956875
+  },
+  "no beacon": {
+   "way": "assembling-machine-3 uncommon, 1 productivity rare + 3 efficiency uncommon; no beacons",
+   "value": 0.4941404836314809
+  },
+  "no quality": {
+   "way": "assembling-machine-3 normal, 3 efficiency normal; no beacons",
+   "value": 0.5068446111111111
+  }
+ },
+ "logistic-science-pack": {
+  "tried": 4258100,
+  "kept": 1469,
+  "could be chosen": 127,
+  "1 h": {
+   "way": "assembling-machine-3 normal, 2 speed normal + 1 productivity normal + 1 efficiency normal; one beacon, machines round it: 1 beacons uncommon with efficiency epic",
+   "value": 1.22137879799121,
+   "rate": 0.28125,
+   "made": 1.04,
+   "power": 120833.33253860472,
+   "floor": 21.75,
+   "price": 164.42649999999998
+  },
+  "10 h": {
+   "way": "assembling-machine-3 epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 0.8252367614900168,
+   "rate": 4.624805833333333,
+   "made": 1.76,
+   "power": 4945369.999999999,
+   "floor": 30.0,
+   "price": 30744.296199999997
+  },
+  "100 h": {
+   "way": "assembling-machine-3 epic, 1 speed-3 epic + 3 productivity-3 epic; one beacon, machines round it: 1 beacons epic with efficiency-3 epic",
+   "value": 0.7295460399299736,
+   "rate": 0.59375,
+   "made": 1.57,
+   "power": 107499.99999999999,
+   "floor": 21.75,
+   "price": 21309.619175
+  },
+  "no beacon": {
+   "way": "assembling-machine-3 uncommon, 1 productivity epic + 3 efficiency uncommon; no beacons",
+   "value": 1.071135667665016
+  },
+  "no quality": {
+   "way": "assembling-machine-3 normal, 1 speed-3 normal + 1 productivity-3 normal + 2 efficiency-2 normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal",
+   "value": 1.089398751964085
+  }
+ },
+ "military-science-pack": {
+  "tried": 4258100,
+  "kept": 1474,
+  "could be chosen": 127,
+  "1 h": {
+   "way": "assembling-machine-3 epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 11.78315560579406,
+   "rate": 2.7748835,
+   "made": 1.76,
+   "power": 4945369.999999999,
+   "floor": 30.0,
+   "price": 30744.296199999997
+  },
+  "10 h": {
+   "way": "assembling-machine-3 epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 10.209364299453059,
+   "rate": 2.7748835,
+   "made": 1.76,
+   "power": 4945369.999999999,
+   "floor": 30.0,
+   "price": 30744.296199999997
+  },
+  "100 h": {
+   "way": "assembling-machine-3 epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 10.051985168818957,
+   "rate": 2.7748835,
+   "made": 1.76,
+   "power": 4945369.999999999,
+   "floor": 30.0,
+   "price": 30744.296199999997
+  },
+  "no beacon": {
+   "way": "assembling-machine-3 epic, 1 speed-3 epic + 3 productivity-3 epic; no beacons",
+   "value": 12.67787734694131
+  },
+  "no quality": {
+   "way": "assembling-machine-3 normal, 4 productivity-3 normal; row, beacons both sides: 8 beacons normal with speed-3 normal",
+   "value": 13.680364676897614
+  }
+ },
+ "chemical-science-pack": {
+  "tried": 4258100,
+  "kept": 1480,
+  "could be chosen": 127,
+  "1 h": {
+   "way": "assembling-machine-3 epic, 4 productivity-3 uncommon; row, beacons both sides: 8 beacons epic with speed-3 rare",
+   "value": 10.6449392334504,
+   "rate": 0.9798933333333334,
+   "made": 1.52,
+   "power": 4945369.999999999,
+   "floor": 30.0,
+   "price": 9625.9692
+  },
+  "10 h": {
+   "way": "assembling-machine-3 epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 7.95329363686916,
+   "rate": 1.1562014583333333,
+   "made": 1.76,
+   "power": 4945369.999999999,
+   "floor": 30.0,
+   "price": 30744.296199999997
+  },
+  "100 h": {
+   "way": "assembling-machine-3 epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 7.575583723347319,
+   "rate": 1.1562014583333333,
+   "made": 1.76,
+   "power": 4945369.999999999,
+   "floor": 30.0,
+   "price": 30744.296199999997
+  },
+  "no beacon": {
+   "way": "assembling-machine-3 epic, 2 speed-3 rare + 2 productivity-3 rare; no beacons",
+   "value": 11.37868239719853
+  },
+  "no quality": {
+   "way": "assembling-machine-3 normal, 2 productivity-3 normal + 2 efficiency-2 normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal",
+   "value": 11.64390588888889
+  }
+ },
+ "production-science-pack": {
+  "tried": 4258100,
+  "kept": 1479,
+  "could be chosen": 127,
+  "1 h": {
+   "way": "assembling-machine-3 epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 29.094821658531167,
+   "rate": 1.3213730952380953,
+   "made": 1.76,
+   "power": 4945369.999999999,
+   "floor": 30.0,
+   "price": 30744.296199999997
+  },
+  "10 h": {
+   "way": "assembling-machine-3 epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 25.78985991521506,
+   "rate": 1.3213730952380953,
+   "made": 1.76,
+   "power": 4945369.999999999,
+   "floor": 30.0,
+   "price": 30744.296199999997
+  },
+  "100 h": {
+   "way": "assembling-machine-3 epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 25.459363740883454,
+   "rate": 1.3213730952380953,
+   "made": 1.76,
+   "power": 4945369.999999999,
+   "floor": 30.0,
+   "price": 30744.296199999997
+  },
+  "no beacon": {
+   "way": "assembling-machine-3 epic, 1 speed-3 epic + 3 productivity-3 epic; no beacons",
+   "value": 31.50019402093344
+  },
+  "no quality": {
+   "way": "assembling-machine-3 normal, 4 productivity-3 normal; row, beacons both sides: 8 beacons normal with speed-3 normal",
+   "value": 34.19758225005642
+  }
+ },
+ "utility-science-pack": {
+  "tried": 4258100,
+  "kept": 1479,
+  "could be chosen": 127,
+  "1 h": {
+   "way": "assembling-machine-3 epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 33.203418249440254,
+   "rate": 1.3213730952380953,
+   "made": 1.76,
+   "power": 4945369.999999999,
+   "floor": 30.0,
+   "price": 30744.296199999997
+  },
+  "10 h": {
+   "way": "assembling-machine-3 epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 29.898456506124152,
+   "rate": 1.3213730952380953,
+   "made": 1.76,
+   "power": 4945369.999999999,
+   "floor": 30.0,
+   "price": 30744.296199999997
+  },
+  "100 h": {
+   "way": "assembling-machine-3 epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 29.567960331792545,
+   "rate": 1.3213730952380953,
+   "made": 1.76,
+   "power": 4945369.999999999,
+   "floor": 30.0,
+   "price": 30744.296199999997
+  },
+  "no beacon": {
+   "way": "assembling-machine-3 epic, 1 speed-3 epic + 3 productivity-3 epic; no beacons",
+   "value": 36.106009307557635
+  },
+  "no quality": {
+   "way": "assembling-machine-3 normal, 4 productivity-3 normal; row, beacons both sides: 8 beacons normal with speed-3 normal",
+   "value": 39.36267510719928
+  }
+ },
+ "space-science-pack": {
+  "tried": 4258100,
+  "kept": 1474,
+  "could be chosen": 127,
+  "1 h": {
+   "way": "assembling-machine-3 normal, 1 speed normal; one beacon, machines round it: 1 beacons uncommon with efficiency uncommon",
+   "value": 1.061555692457623,
+   "rate": 0.1,
+   "made": 1.0,
+   "power": 120833.33253860472,
+   "floor": 21.75,
+   "price": 99.35365
+  },
+  "10 h": {
+   "way": "assembling-machine-3 uncommon, 3 speed uncommon + 1 productivity uncommon; one beacon, machines round it: 1 beacons epic with efficiency-3 uncommon",
+   "value": 0.6769474864479974,
+   "rate": 0.18741666666666665,
+   "made": 1.052,
+   "power": 107499.99999999999,
+   "floor": 21.75,
+   "price": 575.260625
+  },
+  "100 h": {
+   "way": "assembling-machine-3 epic, 2 speed-3 rare + 2 productivity-3 rare; one beacon, machines round it: 1 beacons epic with efficiency-3 epic",
+   "value": 0.48198451491459215,
+   "rate": 0.36416666666666664,
+   "made": 1.32,
+   "power": 107499.99999999999,
+   "floor": 21.75,
+   "price": 10347.845275
+  },
+  "no beacon": {
+   "way": "assembling-machine-3 uncommon, 3 efficiency normal; no beacons",
+   "value": 0.7470521794871794
+  },
+  "no quality": {
+   "way": "assembling-machine-3 normal, 3 efficiency normal; no beacons",
+   "value": 0.7811938333333334
+  }
+ },
+ "metallurgic-science-pack": {
+  "tried": 4258100,
+  "kept": 1923,
+  "could be chosen": 158,
+  "1 h": {
+   "way": "foundry epic, 4 productivity-3 epic; row, beacons both sides: 8.67 beacons epic with speed-3 epic",
+   "value": 9.566921425274327,
+   "rate": 9.240348026666666,
+   "made": 2.26,
+   "power": 32643456.666666668,
+   "floor": 60.0,
+   "price": 43599.279299999995
+  },
+  "10 h": {
+   "way": "foundry epic, 4 productivity-3 epic; row, beacons both sides: 8.67 beacons epic with speed-3 epic",
+   "value": 9.044979057715471,
+   "rate": 9.240348026666666,
+   "made": 2.26,
+   "power": 32643456.666666668,
+   "floor": 60.0,
+   "price": 43599.279299999995
+  },
+  "100 h": {
+   "way": "foundry epic, 4 productivity-3 epic; one beacon, machines round it: 1 beacons epic with efficiency-3 epic",
+   "value": 8.94480844582274,
+   "rate": 0.304,
+   "made": 2.26,
+   "power": 638333.3333333344,
+   "floor": 46.125,
+   "price": 28773.079662499997
+  },
+  "no beacon": {
+   "way": "foundry epic, 1 speed-3 epic + 3 productivity-3 epic; no beacons",
+   "value": 10.797759667721369
+  },
+  "no quality": {
+   "way": "foundry normal, 1 speed-3 normal + 3 productivity-3 normal; row, beacons both sides: 8.67 beacons normal with efficiency-3 normal",
+   "value": 11.33475205393886
+  }
+ },
+ "agricultural-science-pack": {
+  "tried": 4258100,
+  "kept": 1824,
+  "could be chosen": 178,
+  "1 h": {
+   "way": "biochamber epic, 4 productivity-3 rare; row, beacons both sides: 8 beacons epic with speed-3 rare",
+   "value": 1.3494760972250024,
+   "rate": 9.406976,
+   "made": 2.14,
+   "power": 6497160.0,
+   "floor": 30.0,
+   "price": 13979.863700000002
+  },
+  "10 h": {
+   "way": "biochamber epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 1.1167965908336586,
+   "rate": 11.099533999999998,
+   "made": 2.26,
+   "power": 6497160.0,
+   "floor": 30.0,
+   "price": 30057.337099999997
+  },
+  "100 h": {
+   "way": "biochamber epic, 4 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 1.0868410389127043,
+   "rate": 11.099533999999998,
+   "made": 2.26,
+   "power": 6497160.0,
+   "floor": 30.0,
+   "price": 30057.337099999997
+  },
+  "no beacon": {
+   "way": "biochamber epic, 2 speed-3 rare + 2 productivity-3 epic; no beacons",
+   "value": 1.4452692763360762
+  },
+  "no quality": {
+   "way": "biochamber normal, 2 productivity-3 normal + 2 efficiency-3 normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal",
+   "value": 1.4689505765639588
+  }
+ },
+ "electromagnetic-science-pack": {
+  "tried": 6965420,
+  "kept": 1369,
+  "could be chosen": 111,
+  "1 h": {
+   "way": "electromagnetic-plant uncommon, 5 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 45.7065109133816,
+   "rate": 2.9987671999999996,
+   "made": 2.45,
+   "power": 27015306.666666668,
+   "floor": 44.0,
+   "price": 43979.6152
+  },
+  "10 h": {
+   "way": "electromagnetic-plant rare, 5 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 44.06956364161394,
+   "rate": 3.6907903999999996,
+   "made": 2.45,
+   "power": 27015306.666666668,
+   "floor": 44.0,
+   "price": 64524.5834
+  },
+  "100 h": {
+   "way": "electromagnetic-plant epic, 5 productivity-3 epic; row, beacons both sides: 8 beacons epic with speed-3 epic",
+   "value": 43.78970192794179,
+   "rate": 4.3828135999999995,
+   "made": 2.45,
+   "power": 27015306.666666668,
+   "floor": 44.0,
+   "price": 140267.64659999998
+  },
+  "no beacon": {
+   "way": "electromagnetic-plant rare, 1 speed-3 epic + 4 productivity-3 epic; no beacons",
+   "value": 50.73091893197586
+  },
+  "no quality": {
+   "way": "electromagnetic-plant normal, 5 productivity-3 normal; row, beacons both sides: 8 beacons normal with speed-3 normal",
+   "value": 56.02782888462204
+  }
+ }
+}

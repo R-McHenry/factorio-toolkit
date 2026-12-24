@@ -1,5 +1,5 @@
 """railkit.game: the same Track laid in Factorio, and the game's blocks held against the model's."""
-import os, subprocess, sys, json, collections
+import os, subprocess, sys, json, collections, time
 HERE = os.path.dirname(os.path.abspath(__file__)); FOLDER = os.path.join(HERE, 'gamefolder')
 def lua(text, name='q'):
     p = os.path.join(HERE, '.' + name + '.lua'); open(p, 'w').write(text)
@@ -11,21 +11,37 @@ def play(t):
     subprocess.run([sys.executable, '-m', 'fk', 'sim', 'play', p, '--fresh', '--record', 'k', '--folder', FOLDER], capture_output=True, text=True, timeout=300, check=True)
 def clear():
     """Delete the test surfaces, a few at a time: many large ones at once outlast the game's answer time."""
-    while lua('local n=0; for _,s in pairs(game.surfaces) do if s.name:find("#") and n<8 then game.delete_surface(s); n=n+1 end end rcon.print(n)') != '0': play('0.05s')
+    miss = 0
+    while True:
+        try:
+            if lua('local n=0; for _,s in pairs(game.surfaces) do if s.name:find("#") and n<4 then game.delete_surface(s); n=n+1 end end rcon.print(n)') == '0': return
+            play('0.05s')
+        except (RuntimeError, subprocess.SubprocessError):            # still busy with the last lot
+            miss += 1; time.sleep(5)
+            if miss > 6: raise
 def build(T, name, trains=(), dwell=(60, 400), seed=1):
-    """Lay the track on a surface of its own; `trains`: the stops (by index) a train starts at."""
-    xs = [p.x for p in T.pieces.values()]; ys = [p.y for p in T.pieces.values()]; cx, cy = (min(xs)+max(xs))/2, (min(ys)+max(ys))/2
-    r = int(max(max(xs)-min(xs), max(ys)-min(ys)) / 64) + 2
-    P = ','.join('{"%s",%g,%g,%d}' % k for k in T.pieces)
-    S = ','.join('{"%s",%g,%g,%d}' % ('rail-chain-signal' if k == 'chain' else 'rail-signal', *T.stand(j)) for j, k in T.signals.items())
+    """Lay the track on a surface of its own; `trains`: the stops (by index) a train starts at. Signals, ramps, supports and
+    raised rails are also asked for as if placed by hand, raised rails one by one from what already holds them up."""
+    near = {(int(p.x // 32) + i, int(p.y // 32) + j) for p in T.pieces.values() for i in (-1, 0, 1) for j in (-1, 0, 1)}
+    CH = ','.join('{%d,%d}' % (32 * x + 16, 32 * y + 16) for x, y in sorted(near))    # only the ground the track needs
+    f = lambda ks: ','.join('{"%s",%g,%g,%d}' % k for k in ks)
+    P = f(k for k in T.pieces if not k[0].startswith('elevated-')); HI = f(k for k in T.pieces if k[0].startswith('elevated-')); SU = f(('rail-support', j[0], j[1], j[2] % 8) for j in T.supports)
+    S = ','.join('{"%s",%g,%g,%d,%d}' % ('rail-chain-signal' if k == 'chain' else 'rail-signal', *T.stand(j), len(j) - 3) for j, k in T.signals.items())
     ST = ','.join('{%g,%g,%d,"%s",%d,%g,%g}' % (*s.pos, s.d, s.name, s.limit, s.at[0], s.at[1]) for _, s in T.stops)
     return lua(f'''local s=game.create_surface("{name}",{{width=3000,height=3000}}); s.generate_with_lab_tiles=true
-s.request_to_generate_chunks({{{cx},{cy}}},{r}); s.force_generate_chunk_requests(); local bad={{}}
-local function put(n,x,y,d) local e=s.create_entity{{name=n,position={{x,y}},direction=d,force="player"}}; if not e or e.position.x~=x or e.position.y~=y or (e.direction~=d and not n:find("rail",1,true)) then bad[#bad+1]=n.." "..x..","..y end; return e end
-for _,p in ipairs{{{P}}} do put(p[1],p[2],p[3],p[4]) end
-for _,p in ipairs{{{S}}} do
-  if not s.can_place_entity{{name=p[1],position={{p[2],p[3]}},direction=p[4],force="player",build_check_type=defines.build_check_type.manual}} then bad[#bad+1]="no room for "..p[1].." "..p[2]..","..p[3] end
-  put(p[1],p[2],p[3],p[4]) end
+for _,c in ipairs{{{CH}}} do s.request_to_generate_chunks(c,0) end; s.force_generate_chunk_requests(); local bad={{}}
+local M=defines.build_check_type.manual; local function hand(p) return s.can_place_entity{{name=p[1],position={{p[2],p[3]}},direction=p[4],force="player",build_check_type=M}} end
+local LAY=defines.rail_layer; local function put(n,x,y,d,up) local e=s.create_entity{{name=n,position={{x,y}},direction=d,force="player",rail_layer=up and LAY.elevated or nil}}; if not e or e.position.x~=x or e.position.y~=y or (e.direction~=d and not n:find("rail",1,true)) then bad[#bad+1]=n.." "..x..","..y end; return e end
+for _,p in ipairs{{{P}}} do if p[1]=="rail-ramp" and not hand(p) then bad[#bad+1]="no room for ramp "..p[2]..","..p[3] end put(p[1],p[2],p[3],p[4]) end
+for _,p in ipairs{{{SU}}} do if not hand(p) then bad[#bad+1]="no room for support "..p[2]..","..p[3] end put(p[1],p[2],p[3],p[4]) end
+local hi={{{HI}}}; while #hi>0 do local rest={{}}; for _,p in ipairs(hi) do if hand(p) then put(p[1],p[2],p[3],p[4]) else rest[#rest+1]=p end end
+  if #rest==#hi then for _,p in ipairs(rest) do bad[#bad+1]="nothing holds "..p[1].." "..p[2]..","..p[3]; put(p[1],p[2],p[3],p[4]) end break end hi=rest end
+local I=game.create_inventory(1); I[1].set_stack("blueprint")
+for _,p in ipairs{{{S}}} do local up=p[5]==1
+  if not up and not hand(p) then bad[#bad+1]="no room for "..p[1].." "..p[2]..","..p[3] end
+  if up then I[1].set_blueprint_entities{{{{entity_number=1,name=p[1],position={{0.5,0.5}},direction=p[4],rail_layer="elevated"}}}}; local g=I[1].build_blueprint{{surface=s,force="player",position={{p[2],p[3]}},build_mode=defines.build_mode.normal}}
+    local e; if g[1] then _,e=g[1].revive() end; if not e or e.position.x~=p[2] or e.position.y~=p[3] or e.direction~=p[4] or e.rail_layer~=LAY.elevated then bad[#bad+1]="no room for raised "..p[1].." "..p[2]..","..p[3]; if e then e.destroy() end put(p[1],p[2],p[3],p[4],true) end
+  else put(p[1],p[2],p[3],p[4]) end end I.destroy()
 local st={{{ST}}}; for _,p in ipairs(st) do local e=put("train-stop",p[1],p[2],p[3]); e.backer_name=p[4]; e.trains_limit=p[5] end
 local names={{}}; for _,p in ipairs(st) do names[p[4]]=true end; local order={{}}; for n in pairs(names) do order[#order+1]=n end; table.sort(order)
 local V={{[0]={{0,1}},[4]={{-1,0}},[8]={{0,-1}},[12]={{1,0}}}}; local rnd=game.create_random_generator({seed*99991+7})
@@ -97,10 +113,10 @@ def governs(T, name):
     meet at its joint, and the game itself gives it as the signal out of every rail behind, or into every rail ahead."""
     at = collections.defaultdict(list)
     for k, p in T.pieces.items(): at[p.a].append(k); at[p.b].append(k)       # joint -> the rails driven out of there
-    back = lambda j: (j[0], j[1], (j[2] + 8) % 16); f = lambda ks: ','.join('{"%s",%g,%g,%d}' % k for k in ks)
-    rows = ','.join('{{"%s",%g,%g,%d},{%s},{%s}}' % ('rail-chain-signal' if k == 'chain' else 'rail-signal', *T.stand(j), f(at[j]), f(at[back(j)])) for j, k in T.signals.items())
+    from kit import back; f = lambda ks: ','.join('{"%s",%g,%g,%d}' % k for k in ks)
+    rows = ','.join('{{"%s",%g,%g,%d,%d},{%s},{%s}}' % ('rail-chain-signal' if k == 'chain' else 'rail-signal', *T.stand(j), len(j) - 3, f(at[j]), f(at[back(j)])) for j, k in T.signals.items())
     r = lua(f'''local s=game.surfaces["{name}"]; local bad={{}}; local n=0; local D=defines.rail_direction
-local function get(k) for _,q in pairs(s.find_entities_filtered{{name=k[1],position={{k[2],k[3]}},radius=0.1}}) do if q.direction==k[4] then return q end end end
+local function get(k) for _,q in pairs(s.find_entities_filtered{{name=k[1],position={{k[2],k[3]}},radius=0.1}}) do if q.direction==k[4] and (not k[5] or q.rail_layer==(k[5]==1 and defines.rail_layer.elevated or defines.rail_layer.ground)) then return q end end end
 for _,p in ipairs{{{rows}}} do n=n+1; local e=get(p[1]); local w=p[1][1].." "..p[1][2]..","..p[1][3]..": "
   if not e then bad[#bad+1]=w.."not there" else
     local mine,right={{}},false

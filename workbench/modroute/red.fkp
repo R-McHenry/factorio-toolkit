@@ -1,0 +1,140 @@
+fkp 3 red
+area box 0,0,69,39
+inst m0 module origin 4,3 rot 0 box 0,0,7,7
+inst m0/m0 module origin 6,6 rot 0 box -1,-1,1,1
+inst m0/m0/m literal origin 6,6 rot 0
+inst m0/m1 module origin 9,6 rot 0 box -1,-1,1,1
+inst m0/m1/m literal origin 9,6 rot 0
+inst m1 module origin 1,16 rot 3 box 0,0,4,6
+inst m1/m0 module origin 4,14 rot 3 box -1,-1,1,1
+inst m1/m0/m literal origin 4,14 rot 3
+net m0/f0
+net m0/f1
+net m0/out
+net m1/f0
+net m1/out
+net r0
+net r1
+net r2
+net r3
+cover power
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p0 +power/p4
+w 0 copper +power/p1 +power/p2
+w 0 copper +power/p1 +power/p3
+e +power/p0 small-electric-pole 6,12 power=0
+e +power/p1 small-electric-pole 9,4 power=0
+e +power/p2 small-electric-pole 9,8 power=0
+e +power/p3 small-electric-pole 4,6 power=0
+e +power/p4 small-electric-pole 2,13 power=0
+e m0/m0/m/m assembling-machine-1 6,6 recipe=automation-science-pack
+e m0/m1/m/m assembling-machine-1 9,6 recipe=automation-science-pack
+e m1/m0/m/m assembling-machine-1 4,14 W recipe=iron-gear-wheel
+e ~r0/b0 transport-belt 12,10 E net=r0
+e ~r0/b1 transport-belt 13,10 E net=r0
+e ~r0/b2 transport-belt 14,10 E net=r0
+e ~r0/b3 transport-belt 15,10 E net=r0
+e ~r0/b4 transport-belt 16,10 E net=r0
+e ~r0/b5 transport-belt 17,10 E net=r0
+e ~r0/b6 transport-belt 18,10 E net=r0
+e ~r0/b7 transport-belt 19,10 E net=r0
+e ~r0/b8 transport-belt 20,10 E net=r0
+e ~r0/b9 transport-belt 21,10 E net=r0
+e ~r0/b10 transport-belt 22,10 E net=r0
+e ~r0/b11 transport-belt 23,10 E net=r0
+e ~r0/b12 transport-belt 24,10 E net=r0
+e ~r0/b13 transport-belt 25,10 E net=r0
+e ~r0/b14 transport-belt 26,10 E net=r0
+e ~r0/b15 transport-belt 27,10 E net=r0
+e ~r0/b16 transport-belt 28,10 E net=r0
+e ~r0/b17 transport-belt 29,10 E net=r0
+e ~r0/b18 transport-belt 30,10 E net=r0
+e ~r0/b19 transport-belt 31,10 E net=r0
+e ~r0/b20 transport-belt 32,10 E net=r0
+e ~r0/b21 transport-belt 33,10 E net=r0
+e ~r0/b22 transport-belt 34,10 E net=r0
+e ~r0/b23 transport-belt 35,10 E net=r0
+e ~r0/b24 transport-belt 36,10 E net=r0
+e ~r0/b25 transport-belt 37,10 E net=r0
+e ~r0/b26 transport-belt 38,10 E net=r0
+e ~r0/b27 transport-belt 39,10 E net=r0
+e ~r0/b28 transport-belt 40,10 E net=r0
+e ~r0/b29 transport-belt 41,10 E net=r0
+e ~r0/b30 transport-belt 42,10 E net=r0
+e ~r0/b31 transport-belt 43,10 E net=r0
+e ~r0/b32 transport-belt 44,10 E net=r0
+e ~r0/b33 transport-belt 45,10 E net=r0
+e ~r0/b34 transport-belt 46,10 E net=r0
+e ~r0/b35 transport-belt 47,10 E net=r0
+e ~r0/b36 transport-belt 48,10 E net=r0
+e ~r0/b37 transport-belt 49,10 E net=r0
+e ~r0/b38 transport-belt 50,10 E net=r0
+e ~r0/b39 transport-belt 51,10 E net=r0
+e ~r0/b40 transport-belt 52,10 E net=r0
+e ~r0/b41 transport-belt 53,10 E net=r0
+e ~r0/b42 transport-belt 54,10 E net=r0
+e ~r0/b43 transport-belt 55,10 E net=r0
+e ~r0/b44 transport-belt 56,10 E net=r0
+e ~r0/b45 transport-belt 57,10 E net=r0
+e ~r0/b46 transport-belt 58,10 E net=r0
+e ~r0/b47 transport-belt 59,10 E net=r0
+e ~r0/b48 transport-belt 60,10 E net=r0
+e ~r0/b49 transport-belt 61,10 E net=r0
+e ~r0/b50 transport-belt 62,10 E net=r0
+e ~r0/b51 transport-belt 63,10 E net=r0
+e ~r0/b52 transport-belt 64,10 E net=r0
+e ~r0/b53 transport-belt 65,10 E net=r0
+e ~r0/b54 transport-belt 66,10 E net=r0
+e ~r0/b55 transport-belt 67,10 E net=r0
+e ~r0/b56 transport-belt 68,10 E net=r0
+e ~r0/b57 transport-belt 69,10 E net=r0
+e ~r0/p1.b0 transport-belt 7,10 E net=r0
+e ~r0/p1.b1 transport-belt 8,10 E net=r0
+e ~r0/p1.b2 transport-belt 9,10 E net=r0
+e ~r0/p1.b3 transport-belt 10,10 E net=r0
+e ~r0/p1.b4 transport-belt 11,10 E net=r0
+e ~r0/p1.i0 long-handed-inserter 7,8 net=r0
+e ~r0/p1.i1 long-handed-inserter 10,8 net=r0
+e ~r1/b0 transport-belt 0,3 E net=r1
+e ~r1/b1 transport-belt 1,3 E net=r1
+e ~r1/b2 transport-belt 2,3 E net=r1
+e ~r1/b3 transport-belt 3,3 E net=r1
+e ~r1/p1.b0 transport-belt 4,3 E net=r1
+e ~r1/p1.b1 transport-belt 4,7 S net=r1
+e ~r1/p1.b2 transport-belt 4,8 S net=r1
+e ~r1/p1.b3 transport-belt 4,9 E net=r1
+e ~r1/p1.b4 transport-belt 5,9 E net=r1
+e ~r1/p1.b5 transport-belt 6,9 E net=r1
+e ~r1/p1.b6 transport-belt 7,9 E net=r1
+e ~r1/p1.b7 transport-belt 8,9 E net=r1
+e ~r1/p1.i0 fast-inserter 5,8 S net=r1
+e ~r1/p1.i1 fast-inserter 8,8 S net=r1
+e ~r1/p1.i2 long-handed-inserter 4,5 net=r1
+e ~r2/b0 transport-belt 7,11 W net=r2
+e ~r2/b1 transport-belt 6,11 W net=r2
+e ~r2/b2 transport-belt 5,11 W net=r2
+e ~r2/b3 transport-belt 4,11 W net=r2
+e ~r2/b4 transport-belt 3,11 net=r2
+e ~r2/b5 transport-belt 3,10 net=r2
+e ~r2/b6 transport-belt 3,9 net=r2
+e ~r2/b7 transport-belt 3,8 net=r2
+e ~r2/b8 transport-belt 3,7 net=r2
+e ~r2/b9 transport-belt 3,6 net=r2
+e ~r2/b10 transport-belt 3,5 net=r2
+e ~r2/b11 transport-belt 3,4 E net=r2
+e ~r2/p1.b0 transport-belt 4,4 E net=r2
+e ~r2/p1.b1 transport-belt 5,4 E net=r2
+e ~r2/p1.b2 transport-belt 6,4 net=r2
+e ~r2/p1.b3 transport-belt 6,3 E net=r2
+e ~r2/p1.b4 transport-belt 7,3 E net=r2
+e ~r2/p1.b5 transport-belt 8,3 E net=r2
+e ~r2/p1.i0 fast-inserter 7,4 net=r2
+e ~r2/p1.i1 fast-inserter 8,4 net=r2
+e ~r2/p2.b0 transport-belt 7,13 net=r2
+e ~r2/p2.b1 transport-belt 7,12 net=r2
+e ~r2/p2.i0 fast-inserter 6,13 W net=r2
+e ~r3/b0 transport-belt 0,17 E net=r3
+e ~r3/b1 transport-belt 1,17 net=r3
+e ~r3/p1.b0 transport-belt 1,16 net=r3
+e ~r3/p1.b1 transport-belt 1,15 net=r3
+e ~r3/p1.i0 fast-inserter 2,15 W net=r3

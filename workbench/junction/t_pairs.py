@@ -14,13 +14,13 @@ for _,s in pairs(game.surfaces) do local h=tonumber(s.name:match("^pair(%d+)#"))
  o[#o+1]=s.name..";"..table.concat(r,";")..";"..string.format("%.1f",gap) end end return table.concat(o,"|")'''
 def test(nm, make, secs=30):
     m = make(); Y = yard(m); R = Y.routes; half = round(max(abs(q.out[0] - 1) for q in m.ports.values()))
-    one, now, most = Y.together(()), Y.together(m.inner), Y.most; T = field(m).finish(); game.clear(); todo = []; bad = []
+    one, now, most = Y.together(()), Y.together(m.inner), Y.most; big = any(P.kind == 'quad' for P in m.ports.values()); T = (field4 if big else field)(m).finish(); goal = lambda r: r[len(r) // 2:]; game.clear(); todo = []; bad = []
     for i, (a, b) in enumerate(Y.pairs):
         s = f'pair{half}#{i}'; r = game.build(T, s)
         if r != 'ok': bad.append(r)
         ja, jb = R[a][0], R[b][0]
         if ja == jb: v = {0: (0, 1), 4: (-1, 0), 8: (0, -1), 12: (1, 0)}[jb[2]]; jb = (jb[0] + 28 * v[0], jb[1] + 28 * v[1], jb[2])
-        todo.append(game.put(s, [(ja, a[1]), (jb, b[1])]))
+        todo.append(game.put(s, [(ja, goal(a)), (jb, goal(b))]))
     if m.inner: n, w = game.governs(T, s); bad += w
     D = game.drives(T, game_copy(T), R); bad += [f'route {n} runs elsewhere' for n in R if {k for k in D[n] if k in m.pieces} != Y.track[n]]
     game.lua(' '.join(todo) + 'rcon.print("ok")', 'put')
@@ -36,7 +36,7 @@ def test(nm, make, secs=30):
     print(f'{nm}: {len(R)} routes, {len(Y.pairs)} pairs; at once: one block {len(one)}, with its {len(m.inner)} inside signals {len(now)}, the track allows {len(most)}\n'
           f'   game, {len(Y.pairs)} pairs of trains, {len(seen)} looks in {secs} s: both inside and neither held up {len(ran)}, the same pairs as the model: {ran == now}'
           f'; both got through {sum(x["through"] for x in v)}; hurt {sum(x["hurt"] for x in v)}; stood inside {sum(x["inside"] > 0 for x in v)}'
-          f'; nearest two carriages {min(x["gap"] for x in v)}; build {"ok" if not bad else bad[:3]}')
+          f'; nearest two carriages {min(x["gap"] for x in v)} ({"/".join(min(res, key=lambda p: res[p]["gap"]))}); build {"ok" if not bad else bad[:3]}')
     if most - now: print('   short of what the track allows:', ' '.join('/'.join(p) for p in sorted(most - now)))
     if ran != now: print('   model only', sorted(now - ran)[:9], 'game only', sorted(ran - now)[:9])
     return res

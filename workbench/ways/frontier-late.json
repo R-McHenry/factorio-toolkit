@@ -1,0 +1,762 @@
+{
+ "electronic-circuit": {
+  "tried": 16148870,
+  "kept": 445,
+  "could be chosen": 70,
+  "1 h": {
+   "way": "electromagnetic-plant rare, 5 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 0.12230188287659152,
+   "rate": 71.11111111111111,
+   "made": 2.75,
+   "power": 18642882.38346716,
+   "floor": 44.0,
+   "price": 15229.131399999998
+  },
+  "10 h": {
+   "way": "electromagnetic-plant legendary, 5 productivity-3 legendary; alone, ringed: 12 beacons legendary with speed-3 legendary",
+   "value": 0.09592219908822093,
+   "rate": 142.22222222222223,
+   "made": 2.75,
+   "power": 23269325.851350076,
+   "floor": 140.0,
+   "price": 59304.6305
+  },
+  "100 h": {
+   "way": "electromagnetic-plant legendary, 1 speed-3 legendary + 4 productivity-3 legendary; one beacon, machines round it: 1 beacons legendary with efficiency-2 legendary",
+   "value": 0.08979655965753011,
+   "rate": 16.5,
+   "made": 2.5,
+   "power": 476666.66696468985,
+   "floor": 33.125,
+   "price": 35456.9108875
+  },
+  "no beacon": {
+   "way": "electromagnetic-plant rare, 1 speed-3 legendary + 2 productivity-3 legendary + 2 efficiency-3 legendary; no beacons",
+   "value": 0.133580016025641
+  },
+  "no quality": {
+   "way": "electromagnetic-plant normal, 2 speed-3 normal + 1 productivity-3 normal + 2 efficiency normal; row, beacons one side: 4 beacons normal with efficiency-2 normal",
+   "value": 0.15177952397710212
+  }
+ },
+ "processing-unit": {
+  "tried": 16148870,
+  "kept": 404,
+  "could be chosen": 53,
+  "1 h": {
+   "way": "electromagnetic-plant epic, 5 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 3.4708878999621264,
+   "rate": 6.811499999999998,
+   "made": 2.75,
+   "power": 29969333.33651225,
+   "floor": 44.0,
+   "price": 22506.677999999996
+  },
+  "10 h": {
+   "way": "electromagnetic-plant legendary, 5 productivity-3 legendary; alone, ringed: 12 beacons legendary with speed-3 legendary",
+   "value": 3.084742208342841,
+   "rate": 10.947500000000002,
+   "made": 2.75,
+   "power": 35269066.6952769,
+   "floor": 140.0,
+   "price": 59304.6305
+  },
+  "100 h": {
+   "way": "electromagnetic-plant legendary, 5 productivity-3 legendary; alone, ringed: 12 beacons legendary with speed-3 legendary",
+   "value": 3.0354950738787667,
+   "rate": 10.947500000000002,
+   "made": 2.75,
+   "power": 35269066.6952769,
+   "floor": 140.0,
+   "price": 59304.6305
+  },
+  "no beacon": {
+   "way": "electromagnetic-plant rare, 1 speed-3 legendary + 2 productivity-3 legendary + 2 efficiency-3 legendary; no beacons",
+   "value": 4.3221753205128195
+  },
+  "no quality": {
+   "way": "electromagnetic-plant normal, 2 speed-3 normal + 2 productivity-3 normal + 1 efficiency-2 normal; row, beacons both sides: 8 beacons normal with efficiency-2 normal",
+   "value": 4.990006478277585
+  }
+ },
+ "low-density-structure": {
+  "tried": 6337545,
+  "kept": 271,
+  "could be chosen": 29,
+  "1 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 2.7527461042746255,
+   "rate": 3.765624999999999,
+   "made": 2.0,
+   "power": 5379250.002384186,
+   "floor": 30.0,
+   "price": 8895.1175
+  },
+  "10 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 2.4574724943161192,
+   "rate": 3.765624999999999,
+   "made": 2.0,
+   "power": 5379250.002384186,
+   "floor": 30.0,
+   "price": 8895.1175
+  },
+  "100 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 2.4279451333202684,
+   "rate": 3.765624999999999,
+   "made": 2.0,
+   "power": 5379250.002384186,
+   "floor": 30.0,
+   "price": 8895.1175
+  },
+  "no beacon": {
+   "way": "assembling-machine-3 legendary, 1 speed-3 legendary + 3 productivity-3 legendary; no beacons",
+   "value": 3.418490946031746
+  },
+  "no quality": {
+   "way": "assembling-machine-3 normal, 1 speed-3 normal + 1 productivity-3 normal + 2 efficiency-2 normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal",
+   "value": 4.460358507295174
+  }
+ },
+ "casting-low-density-structure": {
+  "tried": 6337545,
+  "kept": 510,
+  "could be chosen": 58,
+  "1 h": {
+   "way": "foundry legendary, 4 productivity-3 legendary; row, beacons both sides: 8.67 beacons legendary with speed-3 legendary",
+   "value": 1.7785943675635756,
+   "rate": 12.545648148148148,
+   "made": 2.5,
+   "power": 36502527.781751424,
+   "floor": 60.0,
+   "price": 12871.460099999998
+  },
+  "10 h": {
+   "way": "foundry legendary, 1 speed-3 legendary + 3 productivity-3 legendary; one beacon, machines round it: 1 beacons legendary with efficiency-2 legendary",
+   "value": 1.6732600801459077,
+   "rate": 1.2,
+   "made": 2.25,
+   "power": 593333.3336313565,
+   "floor": 46.125,
+   "price": 8947.7597875
+  },
+  "100 h": {
+   "way": "foundry legendary, 1 speed-3 legendary + 3 productivity-3 legendary; one beacon, machines round it: 1 beacons legendary with efficiency-2 legendary",
+   "value": 1.5904104524838705,
+   "rate": 1.2,
+   "made": 2.25,
+   "power": 593333.3336313565,
+   "floor": 46.125,
+   "price": 8947.7597875
+  },
+  "no beacon": {
+   "way": "foundry legendary, 1 speed-3 legendary + 1 productivity-3 legendary + 2 efficiency-3 legendary; no beacons",
+   "value": 2.102324870748299
+  },
+  "no quality": {
+   "way": "foundry normal, 1 speed-3 normal + 1 productivity-3 normal + 2 efficiency-2 normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal",
+   "value": 2.4534991307388117
+  }
+ },
+ "rocket-fuel": {
+  "tried": 12675090,
+  "kept": 628,
+  "could be chosen": 67,
+  "1 h": {
+   "way": "biochamber legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 2.0331456413489306,
+   "rate": 6.024999999999998,
+   "made": 2.5,
+   "power": 7129000.002384186,
+   "floor": 30.0,
+   "price": 8894.0924
+  },
+  "10 h": {
+   "way": "biochamber legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 1.8855258504775614,
+   "rate": 6.024999999999998,
+   "made": 2.5,
+   "power": 7129000.002384186,
+   "floor": 30.0,
+   "price": 8894.0924
+  },
+  "100 h": {
+   "way": "biochamber legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 1.8707638713904244,
+   "rate": 6.024999999999998,
+   "made": 2.5,
+   "power": 7129000.002384186,
+   "floor": 30.0,
+   "price": 8894.0924
+  },
+  "no beacon": {
+   "way": "biochamber legendary, 1 speed-3 legendary + 3 productivity-3 legendary; no beacons",
+   "value": 2.4518379320987655
+  },
+  "no quality": {
+   "way": "biochamber normal, 1 speed-3 normal + 1 productivity-3 normal + 2 efficiency-2 normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal",
+   "value": 2.904927898341049
+  }
+ },
+ "rocket-fuel-from-jelly": {
+  "tried": 6337545,
+  "kept": 627,
+  "could be chosen": 67,
+  "1 h": {
+   "way": "biochamber legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 2.4482144275659543,
+   "rate": 9.037499999999998,
+   "made": 2.5,
+   "power": 7129000.002384186,
+   "floor": 30.0,
+   "price": 8894.0924
+  },
+  "10 h": {
+   "way": "biochamber legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 2.349801233651708,
+   "rate": 9.037499999999998,
+   "made": 2.5,
+   "power": 7129000.002384186,
+   "floor": 30.0,
+   "price": 8894.0924
+  },
+  "100 h": {
+   "way": "biochamber legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 2.3399599142602834,
+   "rate": 9.037499999999998,
+   "made": 2.5,
+   "power": 7129000.002384186,
+   "floor": 30.0,
+   "price": 8894.0924
+  },
+  "no beacon": {
+   "way": "biochamber legendary, 1 speed-3 legendary + 3 productivity-3 legendary; no beacons",
+   "value": 2.8487630658436216
+  },
+  "no quality": {
+   "way": "biochamber normal, 2 productivity-3 normal + 2 efficiency-3 normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal",
+   "value": 3.557074679038282
+  }
+ },
+ "ammonia-rocket-fuel": {
+  "tried": 26801595,
+  "kept": 411,
+  "could be chosen": 55,
+  "1 h": {
+   "way": "cryogenic-plant legendary, 8 productivity-3 legendary; row, beacons both sides: 8.67 beacons legendary with speed-3 legendary",
+   "value": 1.8139790424714057,
+   "rate": 9.10923611111111,
+   "made": 3.0,
+   "power": 26754850.00397364,
+   "floor": 60.0,
+   "price": 18602.2674
+  },
+  "10 h": {
+   "way": "cryogenic-plant legendary, 8 productivity-3 legendary; alone, ringed: 16 beacons legendary with speed-3 legendary",
+   "value": 1.6393245001816927,
+   "rate": 12.4,
+   "made": 3.0,
+   "power": 33430000.03814697,
+   "floor": 189.0,
+   "price": 46238.8103
+  },
+  "100 h": {
+   "way": "cryogenic-plant legendary, 1 speed-3 legendary + 7 productivity-3 legendary; row, beacons one side: 4.33 beacons legendary with efficiency legendary",
+   "value": 1.5937123153683739,
+   "rate": 0.6,
+   "made": 2.75,
+   "power": 416666.6686534881,
+   "floor": 52.5,
+   "price": 14838.71515
+  },
+  "no beacon": {
+   "way": "cryogenic-plant legendary, 3 speed-3 legendary + 5 productivity-3 legendary; no beacons",
+   "value": 2.5148024808641978
+  },
+  "no quality": {
+   "way": "cryogenic-plant normal, 2 speed-3 normal + 3 productivity-3 normal + 3 efficiency-3 normal; row, beacons one side: 4.33 beacons normal with efficiency-3 normal",
+   "value": 3.7829582919768407
+  }
+ },
+ "automation-science-pack": {
+  "tried": 6337545,
+  "kept": 271,
+  "could be chosen": 29,
+  "1 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-2 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 0.24140605262419468,
+   "rate": 11.421874999999998,
+   "made": 1.6,
+   "power": 5079250.002384185,
+   "floor": 30.0,
+   "price": 3274.5307
+  },
+  "10 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 0.1681774981053729,
+   "rate": 11.296874999999996,
+   "made": 2.0,
+   "power": 5379250.002384186,
+   "floor": 30.0,
+   "price": 8895.1175
+  },
+  "100 h": {
+   "way": "assembling-machine-3 legendary, 1 speed-3 legendary + 3 productivity-3 legendary; one beacon, machines round it: 1 beacons legendary with efficiency-2 legendary",
+   "value": 0.13242347994292494,
+   "rate": 1.125,
+   "made": 1.75,
+   "power": 94166.6668653488,
+   "floor": 21.75,
+   "price": 6226.941391666666
+  },
+  "no beacon": {
+   "way": "assembling-machine-3 legendary, 1 speed-2 legendary + 1 productivity-2 legendary + 2 efficiency-2 legendary; no beacons",
+   "value": 0.219929376079637
+  },
+  "no quality": {
+   "way": "assembling-machine-3 normal, 2 speed-2 normal + 2 efficiency normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal",
+   "value": 0.28856202430555555
+  }
+ },
+ "logistic-science-pack": {
+  "tried": 6337545,
+  "kept": 271,
+  "could be chosen": 29,
+  "1 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 0.45941344170985,
+   "rate": 9.414062499999998,
+   "made": 2.0,
+   "power": 5379250.002384186,
+   "floor": 30.0,
+   "price": 8895.1175
+  },
+  "10 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 0.3413039977264475,
+   "rate": 9.414062499999998,
+   "made": 2.0,
+   "power": 5379250.002384186,
+   "floor": 30.0,
+   "price": 8895.1175
+  },
+  "100 h": {
+   "way": "assembling-machine-3 legendary, 1 speed-3 legendary + 3 productivity-3 legendary; one beacon, machines round it: 1 beacons legendary with efficiency-2 legendary",
+   "value": 0.31832646164579564,
+   "rate": 0.9375,
+   "made": 1.75,
+   "power": 94166.6668653488,
+   "floor": 21.75,
+   "price": 6226.941391666666
+  },
+  "no beacon": {
+   "way": "assembling-machine-3 legendary, 2 productivity-2 legendary + 2 efficiency-2 legendary; no beacons",
+   "value": 0.5044384512820512
+  },
+  "no quality": {
+   "way": "assembling-machine-3 normal, 1 speed-3 normal + 1 productivity-2 normal + 2 efficiency normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal",
+   "value": 0.6160897798742138
+  }
+ },
+ "military-science-pack": {
+  "tried": 6337545,
+  "kept": 271,
+  "could be chosen": 29,
+  "1 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 6.064594069516417,
+   "rate": 5.648437499999998,
+   "made": 2.0,
+   "power": 5379250.002384186,
+   "floor": 30.0,
+   "price": 8895.1175
+  },
+  "10 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 5.867744996210746,
+   "rate": 5.648437499999998,
+   "made": 2.0,
+   "power": 5379250.002384186,
+   "floor": 30.0,
+   "price": 8895.1175
+  },
+  "100 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 5.848060088880179,
+   "rate": 5.648437499999998,
+   "made": 2.0,
+   "power": 5379250.002384186,
+   "floor": 30.0,
+   "price": 8895.1175
+  },
+  "no beacon": {
+   "way": "assembling-machine-3 legendary, 1 speed-3 legendary + 3 productivity-3 legendary; no beacons",
+   "value": 7.11262824973545
+  },
+  "no quality": {
+   "way": "assembling-machine-3 normal, 4 productivity-3 normal; row, beacons both sides: 8 beacons normal with speed-3 normal",
+   "value": 9.541340289831288
+  }
+ },
+ "chemical-science-pack": {
+  "tried": 6337545,
+  "kept": 271,
+  "could be chosen": 29,
+  "1 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 4.0265387668394,
+   "rate": 2.3535156249999996,
+   "made": 2.0,
+   "power": 5379250.002384186,
+   "floor": 30.0,
+   "price": 8895.1175
+  },
+  "10 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 3.5541009909057903,
+   "rate": 2.3535156249999996,
+   "made": 2.0,
+   "power": 5379250.002384186,
+   "floor": 30.0,
+   "price": 8895.1175
+  },
+  "100 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 3.506857213312429,
+   "rate": 2.3535156249999996,
+   "made": 2.0,
+   "power": 5379250.002384186,
+   "floor": 30.0,
+   "price": 8895.1175
+  },
+  "no beacon": {
+   "way": "assembling-machine-3 legendary, 1 speed-3 legendary + 3 productivity-3 legendary; no beacons",
+   "value": 5.037751227936509
+  },
+  "no quality": {
+   "way": "assembling-machine-3 normal, 1 speed-3 normal + 1 productivity-3 normal + 2 efficiency-2 normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal",
+   "value": 6.449564520763188
+  }
+ },
+ "production-science-pack": {
+  "tried": 6337545,
+  "kept": 271,
+  "could be chosen": 29,
+  "1 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 12.613004545984476,
+   "rate": 2.6897321428571423,
+   "made": 2.0,
+   "power": 5379250.002384186,
+   "floor": 30.0,
+   "price": 8895.1175
+  },
+  "10 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 12.199621492042567,
+   "rate": 2.6897321428571423,
+   "made": 2.0,
+   "power": 5379250.002384186,
+   "floor": 30.0,
+   "price": 8895.1175
+  },
+  "100 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 12.158283186648376,
+   "rate": 2.6897321428571423,
+   "made": 2.0,
+   "power": 5379250.002384186,
+   "floor": 30.0,
+   "price": 8895.1175
+  },
+  "no beacon": {
+   "way": "assembling-machine-3 legendary, 1 speed-3 legendary + 3 productivity-3 legendary; no beacons",
+   "value": 14.796355895873015
+  },
+  "no quality": {
+   "way": "assembling-machine-3 normal, 4 productivity-3 normal; row, beacons both sides: 8 beacons normal with speed-3 normal",
+   "value": 19.861610322931416
+  }
+ },
+ "utility-science-pack": {
+  "tried": 6337545,
+  "kept": 271,
+  "could be chosen": 29,
+  "1 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 14.129489545984475,
+   "rate": 2.6897321428571423,
+   "made": 2.0,
+   "power": 5379250.002384186,
+   "floor": 30.0,
+   "price": 8895.1175
+  },
+  "10 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 13.716106492042567,
+   "rate": 2.6897321428571423,
+   "made": 2.0,
+   "power": 5379250.002384186,
+   "floor": 30.0,
+   "price": 8895.1175
+  },
+  "100 h": {
+   "way": "assembling-machine-3 legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 13.674768186648375,
+   "rate": 2.6897321428571423,
+   "made": 2.0,
+   "power": 5379250.002384186,
+   "floor": 30.0,
+   "price": 8895.1175
+  },
+  "no beacon": {
+   "way": "assembling-machine-3 legendary, 1 speed-3 legendary + 3 productivity-3 legendary; no beacons",
+   "value": 16.52948161015873
+  },
+  "no quality": {
+   "way": "assembling-machine-3 normal, 4 productivity-3 normal; row, beacons both sides: 8 beacons normal with speed-3 normal",
+   "value": 22.028017465788558
+  }
+ },
+ "space-science-pack": {
+  "tried": 6337545,
+  "kept": 271,
+  "could be chosen": 29,
+  "1 h": {
+   "way": "assembling-machine-3 legendary, 4 efficiency legendary; one beacon, machines round it: 1 beacons uncommon with speed-3 legendary",
+   "value": 0.43929016066490856,
+   "rate": 1.09375,
+   "made": 1.0,
+   "power": 188333.3325386047,
+   "floor": 21.75,
+   "price": 657.7300083333333
+  },
+  "10 h": {
+   "way": "assembling-machine-3 legendary, 2 speed legendary + 2 productivity legendary; one beacon, machines round it: 1 beacons legendary with efficiency epic",
+   "value": 0.27179881638137265,
+   "rate": 0.3958333333333333,
+   "made": 1.2,
+   "power": 94166.6668653488,
+   "floor": 21.75,
+   "price": 534.1597583333333
+  },
+  "100 h": {
+   "way": "assembling-machine-3 legendary, 2 speed-3 legendary + 2 productivity-3 legendary; one beacon, machines round it: 1 beacons legendary with efficiency-2 epic",
+   "value": 0.19139140146170758,
+   "rate": 0.6666666666666666,
+   "made": 1.5,
+   "power": 94166.66686534889,
+   "floor": 21.75,
+   "price": 5417.904508333333
+  },
+  "no beacon": {
+   "way": "assembling-machine-3 legendary, 1 speed legendary + 3 efficiency rare; no beacons",
+   "value": 0.33958696
+  },
+  "no quality": {
+   "way": "assembling-machine-3 normal, 2 speed-2 normal + 2 efficiency normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal",
+   "value": 0.5085660729166666
+  }
+ },
+ "metallurgic-science-pack": {
+  "tried": 6337545,
+  "kept": 511,
+  "could be chosen": 58,
+  "1 h": {
+   "way": "foundry legendary, 4 productivity-3 legendary; row, beacons both sides: 8.67 beacons legendary with speed-3 legendary",
+   "value": 5.785301578375718,
+   "rate": 18.81847222222222,
+   "made": 2.5,
+   "power": 36502527.781751424,
+   "floor": 60.0,
+   "price": 12871.460099999998
+  },
+  "10 h": {
+   "way": "foundry legendary, 4 productivity-3 legendary; row, beacons both sides: 8.67 beacons legendary with speed-3 legendary",
+   "value": 5.7169035705671964,
+   "rate": 18.81847222222222,
+   "made": 2.5,
+   "power": 36502527.781751424,
+   "floor": 60.0,
+   "price": 12871.460099999998
+  },
+  "100 h": {
+   "way": "foundry legendary, 4 productivity-3 legendary; one beacon, machines round it: 1 beacons legendary with efficiency-2 legendary",
+   "value": 5.690741993928674,
+   "rate": 0.4,
+   "made": 2.5,
+   "power": 593333.3336313565,
+   "floor": 46.125,
+   "price": 9747.597787499999
+  },
+  "no beacon": {
+   "way": "foundry legendary, 1 speed-3 legendary + 3 productivity-3 legendary; no beacons",
+   "value": 6.8267616913580245
+  },
+  "no quality": {
+   "way": "foundry normal, 1 speed-3 normal + 3 productivity-3 normal; row, beacons both sides: 8.67 beacons normal with efficiency-3 normal",
+   "value": 8.169476506466784
+  }
+ },
+ "agricultural-science-pack": {
+  "tried": 6337545,
+  "kept": 629,
+  "could be chosen": 67,
+  "1 h": {
+   "way": "biochamber legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 0.7898241710263816,
+   "rate": 22.593749999999993,
+   "made": 2.5,
+   "power": 7129000.002384186,
+   "floor": 30.0,
+   "price": 8894.0924
+  },
+  "10 h": {
+   "way": "biochamber legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 0.7504588934606831,
+   "rate": 22.593749999999993,
+   "made": 2.5,
+   "power": 7129000.002384186,
+   "floor": 30.0,
+   "price": 8894.0924
+  },
+  "100 h": {
+   "way": "biochamber legendary, 4 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 0.7465223657041132,
+   "rate": 22.593749999999993,
+   "made": 2.5,
+   "power": 7129000.002384186,
+   "floor": 30.0,
+   "price": 8894.0924
+  },
+  "no beacon": {
+   "way": "biochamber legendary, 1 speed-3 legendary + 3 productivity-3 legendary; no beacons",
+   "value": 0.9289923374485596
+  },
+  "no quality": {
+   "way": "biochamber normal, 2 productivity-3 normal + 2 efficiency-3 normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal",
+   "value": 1.1442098716153126
+  }
+ },
+ "electromagnetic-science-pack": {
+  "tried": 9811325,
+  "kept": 400,
+  "could be chosen": 52,
+  "1 h": {
+   "way": "electromagnetic-plant epic, 5 productivity-3 legendary; row, beacons both sides: 8 beacons legendary with speed-3 legendary",
+   "value": 21.23227699087122,
+   "rate": 6.811499999999998,
+   "made": 2.75,
+   "power": 29969333.33651225,
+   "floor": 44.0,
+   "price": 22506.677999999996
+  },
+  "10 h": {
+   "way": "electromagnetic-plant legendary, 5 productivity-3 legendary; alone, ringed: 12 beacons legendary with speed-3 legendary",
+   "value": 20.846131299251937,
+   "rate": 10.947500000000002,
+   "made": 2.75,
+   "power": 35269066.6952769,
+   "floor": 140.0,
+   "price": 59304.6305
+  },
+  "100 h": {
+   "way": "electromagnetic-plant legendary, 5 productivity-3 legendary; alone, ringed: 12 beacons legendary with speed-3 legendary",
+   "value": 20.796884164787862,
+   "rate": 10.947500000000002,
+   "made": 2.75,
+   "power": 35269066.6952769,
+   "floor": 140.0,
+   "price": 59304.6305
+  },
+  "no beacon": {
+   "way": "electromagnetic-plant legendary, 1 speed-3 legendary + 4 productivity-3 legendary; no beacons",
+   "value": 24.220673814141417
+  },
+  "no quality": {
+   "way": "electromagnetic-plant normal, 1 speed-3 normal + 4 productivity-3 normal; row, beacons both sides: 8 beacons normal with efficiency-3 normal",
+   "value": 31.316132350552305
+  }
+ },
+ "cryogenic-science-pack": {
+  "tried": 23649350,
+  "kept": 289,
+  "could be chosen": 28,
+  "1 h": {
+   "way": "cryogenic-plant legendary, 8 productivity-3 legendary; row, beacons both sides: 8.67 beacons legendary with speed-3 legendary",
+   "value": 1.780154751609478,
+   "rate": 4.554618055555555,
+   "made": 3.0,
+   "power": 26754850.00397364,
+   "floor": 60.0,
+   "price": 18602.2674
+  },
+  "10 h": {
+   "way": "cryogenic-plant legendary, 2 speed-3 legendary + 6 productivity-3 legendary; row, beacons one side: 4.33 beacons legendary with efficiency legendary",
+   "value": 1.399039370391135,
+   "rate": 0.65,
+   "made": 2.5,
+   "power": 416666.6686534881,
+   "floor": 52.5,
+   "price": 14038.877149999998
+  },
+  "100 h": {
+   "way": "cryogenic-plant legendary, 1 speed-3 legendary + 7 productivity-3 legendary; row, beacons one side: 4.33 beacons legendary with efficiency legendary",
+   "value": 1.1716391761912928,
+   "rate": 0.3,
+   "made": 2.75,
+   "power": 416666.6686534881,
+   "floor": 52.5,
+   "price": 14838.71515
+  },
+  "no beacon": {
+   "way": "cryogenic-plant legendary, 1 speed-3 legendary + 3 productivity-3 legendary + 4 efficiency-2 legendary; no beacons",
+   "value": 1.9916758059964725
+  },
+  "no quality": {
+   "way": "cryogenic-plant normal, 2 speed-3 normal + 1 productivity-3 normal + 5 efficiency normal; one beacon, machines round it: 1 beacons normal with efficiency-3 normal",
+   "value": 3.104137151924652
+  }
+ },
+ "promethium-science-pack": {
+  "tried": 23649350,
+  "kept": 382,
+  "could be chosen": 49,
+  "1 h": {
+   "way": "cryogenic-plant uncommon, 1 productivity legendary + 7 efficiency legendary; one beacon, machines round it: 1 beacons legendary with speed-3 legendary",
+   "value": 0.08180272022901428,
+   "rate": 3.7440000000000007,
+   "made": 1.1,
+   "power": 360000.00029802317,
+   "floor": 46.125,
+   "price": 888.8267625000001
+  },
+  "10 h": {
+   "way": "cryogenic-plant legendary, 1 productivity-2 legendary + 7 efficiency legendary; one beacon, machines round it: 1 beacons legendary with speed-3 legendary",
+   "value": 0.0208323295334016,
+   "rate": 7.15,
+   "made": 1.15,
+   "power": 360000.00029802317,
+   "floor": 46.125,
+   "price": 2926.5778625000003
+  },
+  "100 h": {
+   "way": "cryogenic-plant legendary, 1 productivity-2 legendary + 7 efficiency-3 legendary; row, beacons one side: 4.33 beacons legendary with speed-3 legendary",
+   "value": 0.00943262021443265,
+   "rate": 10.105263157894736,
+   "made": 1.15,
+   "power": 333750.73219580256,
+   "floor": 52.5,
+   "price": 9424.545450000001
+  },
+  "no beacon": {
+   "way": "cryogenic-plant legendary, 4 speed-3 legendary + 4 efficiency-2 legendary; no beacons",
+   "value": 0.044994338425925914
+  },
+  "no quality": {
+   "way": "cryogenic-plant normal, 8 efficiency-2 normal; one beacon, machines round it: 1 beacons normal with speed-3 normal",
+   "value": 0.12108371805555554
+  }
+ }
+}

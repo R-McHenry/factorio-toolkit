@@ -97,6 +97,9 @@ different bases will not join up. Check any number that you lean on.
 - **A bus with an open end.** Load it at one end and let it grow at the other, with small factories lined up along it. More of a
   material goes in at the head and reaches everyone. Leave more room than you think you need.
 - **Modules with ports, joined by nets.** Then moving something means compiling again, not drawing belts again.
+- **The modules are first class.** Each one is a finished piece to pick up when the plan is put together at the end: it stands on its own, its
+  ports say what goes in and out and at what rate, its size or recipe is a parameter where that helps, it has a bench test of its own, and one
+  list says what each is for. A module that only works in one spot, or needs hand fixes around it, is not finished yet.
 - **Let the factory decide what repeats.** Stock limits, reactor fuel and oil cracking belong in circuits, not in the plan.
 - **Keep the plan short.** Paste a district, wait for something meaningful, paste the next. Many small orders looking after one
   machine mean a belt or a circuit is missing.

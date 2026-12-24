@@ -17,19 +17,19 @@ def ring(how=None, names='ABAB', limit=1):
     T = N.finish(); assert not N.open
     if how == 'rail': T.signals |= {j: 'rail' for j in T.place}
     return T
-def onward(mods):
-    """Whether a way goes round the ring in the order t0, t1, t2, t3."""
-    t = [int(m[1]) for m in mods if m[0] == 't']; return all((b - a) % 4 == 1 for a, b in zip(t, t[1:]))
+def against(T):
+    """The signals that let a train into a road of the ring the wrong way round: barring them leaves t0, t1, t2, t3."""
+    return [(*P.inn, (P.h + 8) % 16) for r in 'abcd' for P in [T.net.mods[r].ports['E']]]
 ALL = [(None, True), ('few', True), ('all', True), ('rail', True), ('few', False)]
 CASES = [('stations A B A B, 3 trains', 'ABAB', 1, (0, 1, 2), {}, ALL), ('stations A A B B, 3 trains', 'AABB', 1, (0, 1, 2), {}, ALL),
-         ('A A B B, either way round, 3 trains', 'AABB', 1, (0, 1, 2), dict(ways=True), ALL),
+         ('A A B B, either way round, 3 trains', 'AABB', 1, (0, 1, 2), dict(slack=1e9), ALL),
          ('A A B B, 2 trains a station, 4 trains', 'AABB', 2, (0, 1, 2, 3), {}, ALL[:2]),
-         ('A A B B, 2 trains a station, all driven the same way round, 4 trains', 'AABB', 2, (0, 1, 2, 3), dict(ways=True, pick=onward), [ALL[0], ALL[1], ALL[3]])]
+         ('A A B B, 2 trains a station, all driven the same way round, 4 trains', 'AABB', 2, (0, 1, 2, 3), dict(bar=against), [ALL[0], ALL[1], ALL[3]])]
 def where(tab, st):
     """A dead state in words that do not depend on the signals inside."""
     return tuple(sorted(map(str, (tab.standing(s) for s in st))))
 def job(a):
-    c, how, reserve = a; nm, names, limit, start, how_far, _ = CASES[c]; t = time.time(); G = model.Graph(ring(how, names, limit)); tab = flight.Table(G, reserve=reserve, **how_far)
+    c, how, reserve = a; nm, names, limit, start, how_far, _ = CASES[c]; t = time.time(); G = model.Graph(ring(how, names, limit)); tab = flight.Table(G, reserve=reserve, **{k: v(G.T) if callable(v) else v for k, v in how_far.items()})
     r = tab.explore(start, 60_000_000); r['time'] = time.time() - t; r['blocks'] = G.nblocks; r['one'] = len(tab.states); r['short'] = len(G.short)
     r['inside'] = len(flight.inside(tab, r.get('used', ()))); r['set'] = {where(tab, s) for s in r.pop('still', ())}; r.pop('used', 0); return a, r
 if __name__ == '__main__':

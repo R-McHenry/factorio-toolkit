@@ -1,0 +1,113 @@
+import Assembler from "machines.fk"
+interface One<item> {
+  a: out $item
+}
+
+module AutomationSciencePackX2 box (0, 0) (7, 7) {
+  socket i0: One<item=copper-plate> @(0, 0, w)
+  socket i1: One<item=iron-gear-wheel> @(0, 1, w)
+  plug o: One<item=automation-science-pack> @(7, 7, e)
+  m0 = Assembler<entity=assembling-machine-1, recipe=automation-science-pack> @(2, 3)
+  m1 = Assembler<entity=assembling-machine-1, recipe=automation-science-pack> @(5, 3)
+  net f0: i0.a -> m0.feed, m1.feed
+  net f1: i1.a -> m0.feed, m1.feed
+  net out: m0.take, m1.take -> o.a
+}
+
+module CopperCableX1 box (0, 0) (4, 6) {
+  socket i0: One<item=copper-plate> @(0, 0, w)
+  plug o: One<item=copper-cable> @(4, 6, e)
+  m0 = Assembler<entity=assembling-machine-1, recipe=copper-cable> @(2, 3)
+  net f0: i0.a -> m0.feed
+  net out: m0.take -> o.a
+}
+
+module ElectronicCircuitX1 box (0, 0) (4, 6) {
+  socket i0: One<item=iron-plate> @(0, 0, w)
+  socket i1: One<item=copper-cable> @(0, 1, w)
+  plug o: One<item=electronic-circuit> @(4, 6, e)
+  m0 = Assembler<entity=assembling-machine-1, recipe=electronic-circuit> @(2, 3)
+  net f0: i0.a -> m0.feed
+  net f1: i1.a -> m0.feed
+  net out: m0.take -> o.a
+}
+
+module InserterX1 box (0, 0) (4, 8) {
+  socket i0: One<item=iron-plate> @(0, 0, w)
+  socket i1: One<item=iron-gear-wheel> @(0, 1, w)
+  socket i2: One<item=electronic-circuit> @(0, 2, w)
+  plug o: One<item=inserter> @(4, 8, e)
+  m0 = Assembler<entity=assembling-machine-1, recipe=inserter> @(2, 5)
+  net f0: i0.a -> m0.feed
+  net f1: i1.a -> m0.feed
+  net f2: i2.a -> m0.feed
+  net out: m0.take -> o.a
+}
+
+module IronGearWheelX1 box (0, 0) (4, 6) {
+  socket i0: One<item=iron-plate> @(0, 0, w)
+  plug o: One<item=iron-gear-wheel> @(4, 6, e)
+  m0 = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(2, 3)
+  net f0: i0.a -> m0.feed
+  net out: m0.take -> o.a
+}
+
+module LogisticSciencePackX3 box (0, 0) (10, 7) {
+  socket i0: One<item=transport-belt> @(0, 0, w)
+  socket i1: One<item=inserter> @(0, 1, w)
+  plug o: One<item=logistic-science-pack> @(10, 7, e)
+  m0 = Assembler<entity=assembling-machine-1, recipe=logistic-science-pack> @(2, 3)
+  m1 = Assembler<entity=assembling-machine-1, recipe=logistic-science-pack> @(5, 3)
+  m2 = Assembler<entity=assembling-machine-1, recipe=logistic-science-pack> @(8, 3)
+  net f0: i0.a -> m0.feed, m1.feed, m2.feed
+  net f1: i1.a -> m0.feed, m1.feed, m2.feed
+  net out: m0.take, m1.take, m2.take -> o.a
+}
+
+module TransportBeltX1 box (0, 0) (4, 6) {
+  socket i0: One<item=iron-plate> @(0, 0, w)
+  socket i1: One<item=iron-gear-wheel> @(0, 1, w)
+  plug o: One<item=transport-belt> @(4, 6, e)
+  m0 = Assembler<entity=assembling-machine-1, recipe=transport-belt> @(2, 3)
+  net f0: i0.a -> m0.feed
+  net f1: i1.a -> m0.feed
+  net out: m0.take -> o.a
+}
+
+box (0, 0) (69, 39)
+port red: out automation-science-pack @(69, 10, e) rate=0.2/s
+port green: out logistic-science-pack @(69, 30, e) rate=0.25/s
+m0 = LogisticSciencePackX3 @(56, 23)
+m1 = InserterX1 @(8, 16)
+m2 = AutomationSciencePackX2 @(4, 3)
+m3 = TransportBeltX1 @(15, 31, rot 3)
+m4 = IronGearWheelX1 @(10, 37, rot 3)
+m5 = ElectronicCircuitX1 @(1, 31, rot 3)
+m6 = IronGearWheelX1 @(14, 1)
+m7 = IronGearWheelX1 @(15, 14)
+m8 = CopperCableX1 @(24, 31, rot 3)
+net r0: m0.o.a -> green
+net r1: m1.o.a -> m0.i1.a
+port in2: in iron-plate @(0, 16, w)
+net r2: in2 -> m1.i0.a
+net r3: m2.o.a -> red
+port in4: in copper-plate @(0, 3, w)
+net r4: in4 -> m2.i0.a
+net r5: m3.o.a -> m0.i0.a
+net r6: m4.o.a -> m3.i1.a
+port in7: in iron-plate @(0, 38, w)
+net r7: in7 -> m4.i0.a
+net r8: m5.o.a -> m1.i2.a
+port in9: in iron-plate @(0, 32, w)
+net r9: in9 -> m5.i0.a
+port in10: in iron-plate @(0, 36, w)
+net r10: in10 -> m3.i0.a
+net r11: m6.o.a -> m1.i1.a
+port in12: in iron-plate @(0, 1, w)
+net r12: in12 -> m6.i0.a
+net r13: m7.o.a -> m2.i1.a
+port in14: in iron-plate @(0, 14, w)
+net r14: in14 -> m7.i0.a
+net r15: m8.o.a -> m5.i1.a
+port in16: in copper-plate @(0, 39, w)
+net r16: in16 -> m8.i0.a

@@ -1,0 +1,41 @@
+{
+ "RedFactory": {
+  "product": "automation-science-pack",
+  "n": 0,
+  "rate": 0.2,
+  "per": [
+   1.0,
+   2.0
+  ],
+  "text": "module RedFactory box (0, 0) (15, 7) {\n  socket i0: One<item=copper-plate> @(0, 0, w)\n  socket i1: One<item=iron-plate> @(0, 1, w)\n  plug o: One<item=automation-science-pack> @(15, 7, e)\n  m0 = AutomationSciencePackX2 @(8, 0)\n  m1 = IronGearWheelX1 @(2, 1)\n  net r0: m0.o.a -> o.a\n  net r1: i0.a -> m0.i0.a\n  net r2: m1.o.a -> m0.i1.a\n  net r3: i1.a -> m1.i0.a\n}",
+  "size": [
+   16,
+   8
+  ],
+  "inputs": [
+   "copper-plate",
+   "iron-plate"
+  ],
+  "ports": {
+   "o": [
+    15,
+    7,
+    1
+   ],
+   "i0": [
+    0,
+    0,
+    3
+   ],
+   "i1": [
+    0,
+    1,
+    3
+   ]
+  },
+  "uses": [
+   "AutomationSciencePackX2",
+   "IronGearWheelX1"
+  ]
+ }
+}

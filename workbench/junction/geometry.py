@@ -1,7 +1,7 @@
 """Which pieces cross each other between their ends (the game puts crossing rails in one block)."""
 import math, collections
 def line(p, n=6):
-    (x0, y0, h0), (x1, y1, h1) = p.a, p.b
+    (x0, y0, h0), (x1, y1, h1) = p.a[:3], p.b[:3]
     d = math.hypot(x1 - x0, y1 - y0); v = lambda h: (math.sin(h * math.pi / 8), -math.cos(h * math.pi / 8))
     (ax, ay), (bx, by) = v((h0 + 8) % 16), v(h1); out = []
     for i in range(n + 1):

@@ -1,0 +1,73 @@
+{
+ "GreenFactory": {
+  "product": "logistic-science-pack",
+  "n": 0,
+  "rate": 0.25,
+  "per": [
+   2.0,
+   0.5,
+   1.0,
+   1.5,
+   1.0,
+   1.0
+  ],
+  "text": "module GreenFactory box (0, 0) (34, 21) {\n  socket i0: One<item=iron-plate> @(0, 17, w)\n  socket i1: One<item=iron-plate> @(0, 6, w)\n  socket i2: One<item=iron-plate> @(0, 18, w)\n  socket i3: One<item=copper-plate> @(0, 21, w)\n  socket i4: One<item=iron-plate> @(0, 19, w)\n  socket i5: One<item=iron-plate> @(0, 11, w)\n  plug o: One<item=logistic-science-pack> @(34, 11, e)\n  m0 = LogisticSciencePackX3 @(24, 4)\n  m1 = InserterX1 @(7, 10, rot 3)\n  m2 = IronGearWheelX1 @(2, 16, rot 3)\n  m3 = TransportBeltX1 @(5, 5, rot 3)\n  m4 = ElectronicCircuitX1 @(9, 16, rot 3)\n  m5 = CopperCableX1 @(21, 20, rot 2)\n  m6 = IronGearWheelX1 @(16, 10, rot 3)\n  net r0: m0.o.a -> o.a\n  net r1: m1.o.a -> m0.i1.a\n  net r2: m2.o.a -> m1.i1.a\n  net r3: i0.a -> m2.i0.a\n  net r4: m3.o.a -> m0.i0.a\n  net r5: i1.a -> m3.i0.a\n  net r6: m4.o.a -> m1.i2.a\n  net r7: i2.a -> m4.i0.a\n  net r8: m5.o.a -> m4.i1.a\n  net r9: i3.a -> m5.i0.a\n  net r10: m6.o.a -> m3.i1.a\n  net r11: i4.a -> m6.i0.a\n  net r12: i5.a -> m1.i0.a\n}",
+  "size": [
+   35,
+   22
+  ],
+  "inputs": [
+   "iron-plate",
+   "iron-plate",
+   "iron-plate",
+   "copper-plate",
+   "iron-plate",
+   "iron-plate"
+  ],
+  "ports": {
+   "o": [
+    34,
+    11,
+    1
+   ],
+   "i0": [
+    0,
+    17,
+    3
+   ],
+   "i1": [
+    0,
+    6,
+    3
+   ],
+   "i2": [
+    0,
+    18,
+    3
+   ],
+   "i3": [
+    0,
+    21,
+    3
+   ],
+   "i4": [
+    0,
+    19,
+    3
+   ],
+   "i5": [
+    0,
+    11,
+    3
+   ]
+  },
+  "uses": [
+   "CopperCableX1",
+   "ElectronicCircuitX1",
+   "InserterX1",
+   "IronGearWheelX1",
+   "LogisticSciencePackX3",
+   "TransportBeltX1"
+  ]
+ }
+}

@@ -6,8 +6,7 @@ measured in the game). Cutting every such joint gives the smallest blocks the tr
 routes that share no block; then the fewest cuts that keep all those pairs are looked for.
 """
 import os, math, collections, itertools
-from kit import HERE, SYMMETRIC, turn, SIGNAL
-back = lambda j: (j[0], j[1], (j[2] + 8) % 16)
+from kit import HERE, SYMMETRIC, UP, turn, back
 axis = lambda j: j if j[2] < 8 else back(j)                         # a joint whichever way it is crossed
 
 # ---- measured facts --------------------------------------------------------------------------------------
@@ -22,13 +21,24 @@ for L in open(os.path.join(HERE, 'clash.txt')):
     w = L.split(); xy = lambda ts: {tuple(map(float, t.split(','))) for t in ts}
     if w[0] == 'O': CLASH[w[1], int(w[2]), w[3], int(w[4])] = xy(w[5:])
     else: HITS[w[1], int(w[2])] = xy(w[3:])
+# raised rails, ramps: clash3.txt (measure3.py). Raised and ground rails never share a block; a ramp fills both levels
+CLASH |= {(UP + a, da, UP + b, db): v for (a, da, b, db), v in list(CLASH.items())}
+RAMP = {}                                                           # what cannot stand where a ramp (up, north) stands
+for L in open(os.path.join(HERE, 'clash3.txt')):
+    w = L.split(); xy = {tuple(map(float, t.split(','))) for t in w[5:]}
+    if w[0] == 'C' and w[1] == 'rail-ramp': RAMP[w[3], int(w[4])] = xy
+RAMP |= {(UP + n, d): v for (n, d), v in RAMP.items() if n != 'rail-ramp'}
+HITS |= {(UP + n, d): v for (n, d), v in list(HITS.items())}
 def _norm(name, d): return d % 8 if name in SYMMETRIC else d % 16
 def overlap(p, q):
-    """Whether two rails that are not joined overlap (the game then keeps them in one block)."""
+    """Whether two rails that are not joined overlap: the game then keeps them in one block, or, with a ramp, refuses them."""
+    if q.name == 'rail-ramp': p, q = q, p
+    if p.name == 'rail-ramp': k = -(p.d // 4) % 4; return turn(k, q.x - p.x, q.y - p.y) in RAMP.get((q.name, _norm(q.name, q.d + 4 * k)), ())
     k = (-(p.d // 4)) % 4; dx, dy = turn(k, q.x - p.x, q.y - p.y)
     return (dx, dy) in CLASH.get((p.name, p.d % 4, q.name, _norm(q.name, q.d + 4 * k)), ())
 def hits(p, x, y):
-    """Whether a signal centred at (x, y) collides with rail p."""
+    """Whether a signal centred at (x, y), on the level of rail p, collides with it."""
+    if p.name == 'rail-ramp': dx, dy = turn(-(p.d // 4) % 4, x - p.x, y - p.y); return abs(dx) < 1.8 and abs(dy) < 7.8
     k = (-(p.d // 4)) % 4; return turn(k, x - p.x, y - p.y) in HITS[p.name, p.d % 4]
 def overlaps(pieces):
     """Pairs of rails that overlap, leaving out those joined end to end."""
@@ -44,12 +54,56 @@ def overlaps(pieces):
                     if {p.a, p.b} & {back(q.a), back(q.b)}: continue
                     if overlap(p, q): yield a, b
 
+# ---- supports --------------------------------------------------------------------------------------------
+REACH, REACH_RAMP = 11, 9                                           # tiles of track a support and a ramp's top hold up (measured)
+PILLAR = {}                                                         # what cannot stand by a support on a joint of heading 0-3
+for L in open(os.path.join(HERE, 'clash3.txt')):
+    w = L.split()
+    if w[0] in 'CB' and 'rail-support' in w[1:3]: PILLAR[(int(w[2]), w[3], int(w[4])) if w[0] == 'C' else (int(w[3]), 'signal')] = {tuple(map(float, t.split(','))) for t in w[5 if w[0] == 'C' else 4:]}
+def stands(j, pieces, lights=(), pillars=()):
+    """Whether a support fits under raised joint j, clear of ground rails, ramps, ground signals and other supports."""
+    h = j[2] % 8; k = -(h // 4) % 4; at = lambda x, y: turn(k, x - j[0], y - j[1])
+    for p in pieces:
+        if not p.name.startswith(UP) and abs(p.x - j[0]) < 14 and abs(p.y - j[1]) < 14 and at(p.x, p.y) in PILLAR.get((h % 4, p.name, _norm(p.name, p.d + 4 * k)), ()): return False
+    return not any(at(*s[:2]) in PILLAR[h % 4, 'signal'] for s in lights) and not any(at(*q[:2]) in PILLAR.get((h % 4, 'rail-support', (q[2] + 4 * k) % 8), ()) for q in pillars)
+def reach_of(pieces):
+    """j, far -> the raised rails that lie wholly within `far` tiles of raised joint j along the track, either way."""
+    at = collections.defaultdict(list)
+    for k, p in pieces.items(): at[back(p.a)].append((k, p.b, p.length)); at[back(p.b)].append((k, p.a, p.length))
+    def held(j, far):
+        out = set(); q = [(i, 0.) for i in (j, back(j))]
+        while q:
+            i, d = q.pop()
+            for k, e, L in at.get(i, ()):
+                if pieces[k].name.startswith(UP) and d + L <= far: out.add(k); q.append((e, d + L))
+        return out
+    return held
+def loose(pieces, pillars):
+    """Raised rails that neither a support nor a ramp holds up."""
+    held = reach_of(pieces); left = {k for k, p in pieces.items() if p.name.startswith(UP)}
+    for p in pieces.values():
+        if p.name == 'rail-ramp': left -= held(p.a if len(p.a) == 4 else p.b, REACH_RAMP)
+    return left.difference(*(held(j, REACH) for j in pillars))
+def supports(pieces, lights=(), have=()):
+    """Joints for supports that hold up all raised rails: `have`, less those that are not needed, else chosen greedily; None if some hang free."""
+    held = reach_of(pieces); left = loose(pieces, ()); need, take = set(left), []
+    if have:
+        can = {j: held(j, REACH) for j in have}; take = [j for i, j in enumerate(have) if stands(j, pieces.values(), lights, have[:i])]; left -= set().union(*(can[j] for j in take))
+    can = {j: held(j, REACH) for j in {axis(e) for k in left for e in (pieces[k].a, pieces[k].b)} if stands(j, pieces.values(), lights)} | {j: held(j, REACH) for j in take}
+    while left:
+        ok = [j for j in can if j not in take and stands(j, (), (), take)]; j = max(ok, key=lambda j: (len(can[j] & left), j), default=None)
+        if j is None or not can[j] & left: return None
+        take.append(j); left -= can[j]
+    for j in sorted(take, key=lambda j: (len(can[j]), j)):
+        if need <= set().union(*(can[i] for i in take if i != j)): take.remove(j)
+    return take
+
 # ---- track with routes over it ---------------------------------------------------------------------------
 class Yard:
     """Rail pieces, the routes over them, and what a cut at any joint does to the blocks."""
-    def __init__(self, pieces, routes, fixed):
+    def __init__(self, pieces, routes, fixed, pillars=()):
         """`fixed`: joints that carry a signal already (the junction's ports) -> the place it stands."""
-        self.pieces, self.fixed, self.held = pieces, {axis(j) for j in fixed}, dict(fixed)
+        self.pillars = pillars; self.pieces, self.fixed, self.held = pieces, {axis(j) for j in fixed}, dict(fixed)
         self.at = collections.defaultdict(list)                     # joint -> pieces that start there, as driven in
         for k, p in pieces.items(): self.at[back(p.a)].append((k, p.b)); self.at[back(p.b)].append((k, p.a))
         self.routes = {n: tuple(js) for n, js in routes.items()}
@@ -65,25 +119,30 @@ class Yard:
             if abs(a[0] - b[0]) + abs(a[1] - b[1]) < 12 and all(self.crowd(x, y) for x in self.places[a] for y in self.places[b]):
                 self.rivals[a].add(b); self.rivals[b].add(a)
     def crowd(self, v, w):
-        """Whether two joints' signals ({joint: place}) are in each other's way: on one tile, or on one rail and nearer
-        than two tiles (the game refuses both; measured in t_places.py)."""
+        """Whether two joints' signals ({joint: place}) are in each other's way: on one tile, by joints that share a rail and
+        nearer than two tiles, or both tied to one rail and nearer than 2.3 (the game refuses all three; t_places.py)."""
         for i, s in v.items():
             for j, t in w.items():
+                if i[3:] != j[3:]: continue                             # raised signals and those below them stand apart
                 d = math.hypot(s[0] - t[0], s[1] - t[1])
-                if d < 0.5 or d < 1.5 and self.rails(i) & self.rails(j): return True
+                if d < 0.5 or d < 1.5 and self.rails(i) & self.rails(j) or d < 2.3 and self.tied(i, s) & self.tied(j, t): return True
         return False
+    def tied(self, j, s):
+        """The rails a signal at place s belongs to: those that end at joint j, or those that start there."""
+        o = (s[0] - j[0], s[1] - j[1], s[2]); E = END[j[2]]; return {k for k, _ in self.at.get(back(j) if o in (E['out'], E['aout']) else j, ())}
     def rails(self, j): return {k for i in (j, back(j)) for k, _ in self.at.get(i, ())}
     def _places(self):
         """Joints that can be cut -> [{joint as driven: (x, y, direction)}, ...], every way to stand the signals."""
         cell = collections.defaultdict(list); out = {}; owner = collections.defaultdict(set)
         for p in self.pieces.values():
-            for i in (-1, 0, 1):
-                for j in (-1, 0, 1): cell[int(p.x // 6) + i, int(p.y // 6) + j].append(p)
-        put = lambda j, o: (j[0] + o[0], j[1] + o[1], o[2])
+            for i in (-2, -1, 0, 1, 2):
+                for j in (-2, -1, 0, 1, 2): cell[int(p.x // 6) + i, int(p.y // 6) + j].append(p)
+        put = lambda j, o: (j[0] + o[0], j[1] + o[1], o[2]); up = lambda j: j[3:]
         for j in {i for j in self.at for i in (j, back(j))}:          # every joint that a place would speak for
             for n, o in END[j[2]].items():
-                if o: owner[put(j, o)].add(axis(j))
-        clear = lambda s: len(owner[s]) == 1 and not any(hits(p, *s[:2]) for p in cell[int(s[0] // 6), int(s[1] // 6)])
+                if o: owner[put(j, o), up(j)].add(axis(j))
+        same = lambda p, u: p.name == 'rail-ramp' or p.name.startswith(UP) == bool(u)
+        clear = lambda s, u: len(owner[s, u]) == 1 and not any(same(p, u) and hits(p, *s[:2]) for p in cell[int(s[0] // 6), int(s[1] // 6)]) and (u or not any(math.hypot(s[0] - q[0], s[1] - q[1]) < 2.2 for q in self.pillars))
         for j in {axis(j) for j in self.used} - self.fixed:
             ahead, behind = self.at.get(j), self.at.get(back(j))
             if not ahead or not behind: continue
@@ -95,7 +154,7 @@ class Yard:
                 opts = [{i: put(i, o)} for o in (E['out'], F['in'], E['aout'], F['ain']) if o]
             else:                                                     # two-way track: a pair at one rail end, face to face
                 opts = [{i: put(i, END[i[2]]['out']), back(i): put(i, END[i[2]]['in'])} for i in (j, back(j))]
-            opts = [o for o in opts if all(clear(s) for s in o.values()) and not self.crowd(o, self.held)]
+            opts = [o for o in opts if all(clear(s, up(j)) for s in o.values()) and not self.crowd(o, self.held)]
             if opts: out[j] = opts
         return out
     def blocks(self, cuts):
