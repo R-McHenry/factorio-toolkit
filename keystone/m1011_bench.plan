@@ -109,8 +109,6 @@ game --file lua/lend.lua 283,194 electromagnetic-plant=18 offshore-pump=1 boiler
       paste out/arms_auto.fkp @0,0 ghosts      # and the arms bench feeds itself
       save shop
     ]
-    [ # eighteen foundries more from Vulcanus
-    ]
     [ # the nests round the new ground, then its guards
       at +5s
       at +5s
@@ -121,15 +119,6 @@ game --file lua/lend.lua 283,194 electromagnetic-plant=18 offshore-pump=1 boiler
       nr: paste out/m11b_frame.fkp @0,0 ghosts
       when built np and built nf and built nq and built nr
       save m11p
-      at +5s
-      at +5s
-      at +5s
-      at +5s
-      at +5s
-      at +5s
-      at +5s
-      at +5s
-      at +5s
     ]
     [ # plastic
       when built nf and built np and done ns1 and have fast-transport-belt >= 200 and have oil-refinery >= 6
