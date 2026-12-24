@@ -50,6 +50,7 @@ for l in ride + ["at +1h", "game --file spider.lua trash unrequested=no", "foldg
     s = s.replace("--file lua/", f"--file {S}/lua/")
     # the last route is a round of all three planets, not there and back: one freighter carries every planet's packs, and what the yard at home still waits for. Gleba in the middle: base.py, threeround
     if "gleba:agricultural-science-pack>450" in s: out.append("  " + PLATES); s = "game --file " + threeround([("low-density-structure", 60), ("processing-unit", 60)])
+    s = s.replace("ice>100 gleba:quiet>60", "ice>100 vulcanus:quiet>60,ice>100 gleba:quiet>60")      # by way of Vulcanus: the drills for the third iron, foundries and calcite lie there, and Gleba's trips take seven hours
     s = s.replace("launchers.lua rocket 75", "launchers.lua rocket 40").replace("# lasers round", "# turrets round")
     out.append("  " + s)
     if "guard_gleba.fkp" in s:
