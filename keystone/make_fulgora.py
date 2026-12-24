@@ -10,7 +10,7 @@ fkp = lambda name, ents, wires=(): open(os.path.join(OUT, name + ".fkp"), "w").w
 open(os.path.join(OUT, "cargo_fulgora.lua"), "w").write(least(open(os.path.join(HERE, S, "out", "cargo_fulgora.lua")).read().replace(', ["repair-pack"] = 20', "")
     .replace('["fast-transport-belt"] = 244', '["fast-transport-belt"] = 264').replace('["medium-electric-pole"] = 42', '["medium-electric-pole"] = 52')      # lightning takes a piece now and then: two were missing at the end of trip 2
     .replace('["keep"] = {', '["keep"] = {["fast-transport-belt"] = 20, ["medium-electric-pole"] = 10, ["lightning-rod"] = 4, ')))
-fkp("fulgora_mark", ["r radar 300,200"])
+fkp("fulgora_mark", ["r radar 309,204"])
 R |= {"offshore-pump": {"iron-gear-wheel": 2, "pipe": 3}}
 def concrete(n, first="  recipe @62,37 assembling-machine-2 concrete"):
     """The silo works' first machine: n of concrete, five bricks and one ore to ten of it."""

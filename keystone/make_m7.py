@@ -56,7 +56,7 @@ t = open(os.path.join(HERE, S, "spine.plan")).read().split("\n")
 a = next(i for i, l in enumerate(t) if "cargo_vulcanus.lua hub=swallow trip=own as=own" in l); b = next(i for i, l in enumerate(t) if "swallow_floor.lua surface=platform-3" in l)
 i0 = next(i for i, l in enumerate(t) if "game --file spider.lua requests clear" in l and i > a)
 land = t[i0:b]
-fkp("m7_mark", ["r radar 300,196"])
+fkp("m7_mark", ["r radar 309,200"])      # beside the ring, not on it: at 300,196 two of its guns stand, and a mark that is refused leaves the ferry orders running for ever
 own = [t[a].strip(), t[a + 1].strip(), t[a + 2].strip().split("      #")[0].rstrip().replace("nauvis:firearm-magazine>1600", f"nauvis:firearm-magazine>{ROUNDS + 900}")]
 out = []
 f0 = next(i for i, l in enumerate(land) if "foldv:" in l); f1 = next(i for i, l in enumerate(land) if "when stands spidertron < 1" in l)

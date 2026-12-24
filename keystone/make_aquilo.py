@@ -15,7 +15,7 @@ def more(s, **k):
     return s
 t = t[:i] + more(t[i:j], pumpjack=2, heat_pipe=40, pipe=20, pipe_to_ground=6, medium_electric_pole=3, concrete=80, speed_module_2=11) + t[j:]
 put("cargo_aquilo.lua", least(t))
-fkp("aquilo_mark", ["r radar 300,208"])
+fkp("aquilo_mark", ["r radar 309,212"])
 # five speed modules in the one maker of quantum processors: 15 a minute for 6, and 8 MW, which the works have to spare
 fkp("aquilo_quant", ["q electromagnetic-plant -5,-14 recipe=quantum-processor items='[{\"id\":{\"name\":\"speed-module-2\"},\"items\":{\"in_inventory\":[" + ",".join('{\"inventory\":4,\"stack\":%d}' % i for i in range(5)) + "]}}]'"])
 t = open(os.path.join(HERE, S, "spine.plan")).read().split("\n")

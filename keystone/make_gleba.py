@@ -20,7 +20,7 @@ for a, b in (('["rocket"] = 300', '["rocket"] = 150'), ('["rocket"] = 100, ["roc
 i = t.index('["3"] = {'); t = t[:i] + t[i:].replace('["electronic-circuit"] = 35', '["electronic-circuit"] = 70', 1).replace('["iron-plate"] = 140', '["iron-plate"] = 220', 1).replace('["landfill"] = 107', '["landfill"] = 115', 1)
 i = t.index('["4"] = {'); t = t[:i] + t[i:].replace('["steel-plate"] = 1000', '["steel-plate"] = 1100', 1)      # the towers' maker holds steel back: the silo stood at 930 of 1,000 for seven hours
 put("cargo_gleba.lua", least(t))
-fkp("gleba_mark", ["r radar 300,204"])
+fkp("gleba_mark", ["r radar 309,208"])
 # rockets, beside the silo works' water: a plant for explosives, a hand from it into the assembler, three chests that robots fill; and a tap on the sulfur belt
 # (its store lies west, by a belt: beside the bench it stood nine cells outside every port's reach, 360 rockets that no robot could see)
 fkp("rockets", [f"w{x} pipe {x},30" for x in range(67, 73)] + ["x chemical-plant 73,32 recipe=explosives", "xa inserter 72,34 S", "xb inserter 74,34 S", "ca steel-chest 72,35", "cb steel-chest 74,35", "h inserter 75,32 W", "m assembling-machine-2 77,32 recipe=rocket",
