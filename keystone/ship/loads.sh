@@ -9,5 +9,5 @@ GKNOW="uranium-ammo physical-projectile-damage-6 physical-projectile-damage-5 ph
 LLOAD="railgun-ammo=4000 uranium-rounds-magazine=4500 rocket=12500 repair-pack=600 space-platform-foundation=3500 railgun-turret=14 gun-turret=60 rocket-turret=30 stone-wall=1000 fast-transport-belt=400 inserter=100 bulk-inserter=30 cargo-bay=9 fast-underground-belt=30 fast-splitter=12"
 LKNOW="$GKNOW stronger-explosives-3 stronger-explosives-4"
 # ramlwp: ramlw with piercing rounds, which weigh 6 kg as plates and steel against 40 for a finished uranium magazine; and fewer spares
-PLOAD="railgun-ammo=3500 piercing-rounds-magazine=9000 rocket=12000 repair-pack=300 space-platform-foundation=2500 railgun-turret=14 gun-turret=50 rocket-turret=20 stone-wall=800 fast-transport-belt=300 inserter=50 bulk-inserter=20 cargo-bay=7 fast-underground-belt=20 fast-splitter=8"
+PLOAD="railgun-ammo=3500 piercing-rounds-magazine=6000 rocket=12000 repair-pack=300 space-platform-foundation=2500 railgun-turret=14 gun-turret=50 rocket-turret=20 stone-wall=800 fast-transport-belt=300 inserter=50 bulk-inserter=20 cargo-bay=7 thruster=4 fast-underground-belt=20 fast-splitter=8"
 PKNOW="${LKNOW/uranium-ammo/military-2}"

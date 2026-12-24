@@ -92,7 +92,7 @@ for x in range(6, 21, 4):
 # --- --walls: a big asteroid that passes the bow meets nothing until the hub; it loses to each thing it breaks what that thing had in health (350 a wall)
 L_free = []
 if "--walls" in sys.argv:
-    NAME += "w" + ("k" if "--kinds" in sys.argv else "" if "--spread" in sys.argv else "n")
+    NAME += ("e" if "--lean" in sys.argv else "") + "w" + ("k" if "--kinds" in sys.argv else "" if "--spread" in sys.argv else "n")
     for y in range(C + 6, -7):
         for x in range(-20, 20):
             if x not in (0, 3) and f"{x},{y}" not in taken: put(f"stone-wall {x},{y}")
@@ -103,6 +103,9 @@ if "--walls" in sys.argv:
     for y in range(C + 6, STERN - 6):                    # the flanks: behind the front of the railguns there, whose fire goes outward
         for x in range(24, 29):
             for c in (x, mx(x)): L_free.append((c, y))
+    for t in (-21, -7, 7, 21):                           # before the engines
+        for y in range(STERN - 9, STERN - 4):
+            for x in range(t - 3, t + 3): L_free.append((x, y))
     for y in range(-3, STERN - 6):                       # between the bays and the side belt
         for c in (21, mx(21)): L_free.append((c, y))
 # --- the stern
@@ -118,7 +121,7 @@ def covered():
 if L_free:
     d = covered()
     for x, y in L_free:
-        if (x, y) not in d: put(f"stone-wall {x},{y}")
+        if (x, y) not in d and f"{x},{y}" not in taken: put(f"stone-wall {x},{y}")
 if "--spread" in sys.argv: L = spread(L)
 with open(os.path.join(SHIP, "ents", "ram.ent") if os.path.isdir(os.path.join(SHIP, "ents")) else (os.makedirs(os.path.join(SHIP, "ents")) or os.path.join(SHIP, "ents", "ram.ent")), "w") as f: f.write("# written by ram.py\n" + "\n".join(L) + "\n")
 open(os.path.join(SHIP, "ram.fk"), "w").write(f'# Ram: see ram.py\nhull = Literal<file="ents/ram.ent"> @(0, 0)\n')
@@ -133,7 +136,36 @@ if __name__ == "__main__":
             if q in seen: print("OVERLAP", e.name, q, seen[q])
             seen[tuple(q)] = e.name
     out = [q for q in c if not (X0 <= q[0] <= X1 and F <= q[1] <= STERN + 1)]; print("outside the hull:", sorted(out)[:6])
-    write_layout(lay, os.path.join(SHIP, "out", NAME + ".fkp")); open(os.path.join(SHIP, "out", NAME + "_floor.lua"), "w").write(FLOOR % ("{%d, %d, %d, %d}" % (X0, F, X1, STERN + 1)))
+    write_layout(lay, os.path.join(SHIP, "out", NAME + ".fkp")); 
+    rects = [(X0, F, X1, STERN + 1)]
+    if "--lean" in sys.argv:      # floor only where something stands, and enough between to hold it together
+        from collections import deque
+        want = {tuple(q) for q in c} | {(x, y) for x in range(-4, 4) for y in range(-4, 4)}; hull = rect(X0, F, X1, STERN + 1)
+        want &= hull; near = lambda q: [(q[0] + 1, q[1]), (q[0] - 1, q[1]), (q[0], q[1] + 1), (q[0], q[1] - 1)]
+        while True:
+            mass, dq = {(0, 0)}, deque([(0, 0)])
+            while dq:
+                for n in near(dq.popleft()):
+                    if n in want and n not in mass: mass.add(n); dq.append(n)
+            if mass >= want: break
+            back, dq = {q: None for q in mass}, deque(mass)      # the shortest bridge from the mass to the nearest piece apart from it
+            while dq:
+                q = dq.popleft()
+                if q in want and q not in mass: break
+                for n in near(q):
+                    if n in hull and n not in back: back[n] = q; dq.append(n)
+            while q: want.add(q); q = back[q]
+        rects = []
+        for y in range(F, STERN + 2):
+            x = X0
+            while x <= X1:
+                if (x, y) in want:
+                    a = x
+                    while (x + 1, y) in want: x += 1
+                    rects.append((a, y, x, y))
+                x += 1
+        print("lean floor", len(want), "of", len(hull))
+    open(os.path.join(SHIP, "out", NAME + "_floor.lua"), "w").write(FLOOR % ", ".join("{%d, %d, %d, %d}" % r for r in rects))
     # every belt gives to a belt, or ends where a hand takes from it
     at = {tuple(q): e for e in lay.entities.values() for q in lay.cells(CAT, e)}; V = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}; ends = []
     for e in lay.entities.values():

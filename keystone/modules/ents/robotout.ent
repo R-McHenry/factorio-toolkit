@@ -1,0 +1,5 @@
+# robots and electric engines into the robots' stock, each hand stopping at a limit; the engines straight from their second maker
+r: inserter 48,4 W
+rc: passive-provider-chest 49,4
+e: inserter 29,20 W
+ec: passive-provider-chest 30,20

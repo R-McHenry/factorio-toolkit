@@ -23,3 +23,5 @@ Where the toolkit got in the way: the command, what it said, what I expected, wh
 - `poles()` from Spine's `trail.py` can put the last pole on the one before it (the end of a line within a cell of a port's pole). What I do: drop the second.
 - `fk game` refuses Lua that registers an event, so what kills a piece on a bench cannot be logged as it happens. What works: a look every 20 seconds.
 - `when built` never comes for a paste whose item nothing can make, and only `fk alerts` says which.
+- `write_layout` raises `malformed ~s/pi/i1: shared inserter names undeclared net c:p1` when a hand serves a net of a module (`s/pi`) and one that comes in from outside (`c`, steel) off the same belt. `route` and `judge` said nothing.
+  `Scoped(nets=((name, Effort(lanes=False)),))` for either net changed nothing. What works: that item handed over directly, machine to machine.

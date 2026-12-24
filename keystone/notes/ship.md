@@ -60,6 +60,9 @@ What that settled: railguns shoot at big and huge only; three hands for the rock
 | **y1 to y3** | spares: 3,500 floor, 14 railguns, 30 launchers, 70 guns, 1,000 walls | **3 of 3**, 99 to 100 % of the floor |
 | v1, v2 | the whole voyage from Nauvis | v1 **arrived in 88 min**, hub unhurt; v2 failing at 72 % when I stopped it: its hold had no room for spare splitters and undergrounds, and bigs came in by the flank, which had no wall yet |
 | **v3, v4** | the whole voyage, walls along the flanks, a load that fits | **2 of 2**, 86.5 min each: every railgun, gun and bay, the whole floor, hub unhurt |
+| **pi1 to pi3** | the last leg alone, piercing rounds in the guns (PLOAD, 9,000 aboard) | **3 of 3** whole; about 3,700 magazines used, 8,000 rockets, 1,700 railgun rounds |
+| le1 to le3 | the same on a lean hull (`--lean`: floor only under what stands) | thrusters gone at 20 to 40 %: the open middle lets things through to them. le3 lost, the others stopped by me |
+| lf1 to lf3 | lean, with a wall before each engine, 6,000 magazines | 3 of 3, but hurt: 9 to 12 of 20 railguns left. The lighter ship also flew faster (57 minutes at most while its engines lasted) |
 
 Used by v1 over the whole way: 10,077 rockets, 1,842 railgun rounds, 2,199 uranium magazines. About 900 railgun rounds more lie on belts and in guns.
 Tried without a gain that showed over the noise: more damage research (rockets 6, bullets 7 and 8); other orders of target. Power: railguns lacked a shot's 10 MJ in under one gun of 20 on average, at 40 MW as at 100.

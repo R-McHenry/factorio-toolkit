@@ -1,0 +1,46 @@
+# RobotWorks: construction robots, 0.1 a second, from plates, steel, acid and lubricant, into the robots' stock; and its electric engines too, which a rocket silo wants 200 of.
+#   in, west side: copper row 3 (1.3 a second), iron row 10 (2 a second), steel rows 17 and 29 (0.15 and 0.1 a second), lubricant row 22 (2.3 a second), acid row 26 (4 a second)
+import Assembler, ChemPlant from "machines.fk"
+import Wet from "parts.fk"
+module RobotWorks<robots = 50, engines = 200, m = assembling-machine-2> box (0, 0) (50, 30) {
+  k = Assembler<entity=$m, recipe=copper-cable> @(6, 3)
+  g = Assembler<entity=$m, recipe=electronic-circuit> @(10, 3)
+  w = Assembler<entity=$m, recipe=iron-gear-wheel> @(6, 10)
+  p1 = Assembler<entity=$m, recipe=pipe> @(12, 11)      # a pipe maker of its own beside each: one net for both met a fault of the compiler (friction.md)
+  p2 = Assembler<entity=$m, recipe=pipe> @(12, 17)
+  e1 = Assembler<entity=$m, recipe=engine-unit> @(16, 11)
+  e2 = Assembler<entity=$m, recipe=engine-unit> @(16, 17)
+  v1 = Wet<entity=$m, recipe=electric-engine-unit> @(27, 12)
+  v2 = Wet<entity=$m, recipe=electric-engine-unit> @(27, 19)
+  b = ChemPlant<recipe=battery> @(16, 25)
+  f1 = Assembler<entity=$m, recipe=flying-robot-frame> @(37, 4)
+  f2 = Assembler<entity=$m, recipe=flying-robot-frame> @(37, 11)
+  f3 = Assembler<entity=$m, recipe=flying-robot-frame> @(37, 18)
+  r = Assembler<entity=$m, recipe=construction-robot> @(46, 4)
+  o = Literal<file="ents/robotout.ent"> @(0, 0)
+  set o/r: connect_to_logistic_network = true
+  set o/r: logistic_condition = {first_signal: {type: item, name: construction-robot}, comparator: "<", constant: $robots}
+  set o/e: connect_to_logistic_network = true
+  set o/e: logistic_condition = {first_signal: {type: item, name: electric-engine-unit}, comparator: "<", constant: $engines}
+  port copper: in copper-plate @(0, 3, w)
+  port iron: in iron-plate @(0, 10, w)
+  port steel: in steel-plate @(0, 17, w)
+  port steel2: in steel-plate @(0, 29, w)
+  port lube: in lubricant @(0, 22, w)
+  port acid: in sulfuric-acid @(0, 26, w)
+  net cu: copper -> k.feed, b.feed
+  net fe: iron -> g.feed, w.feed, p1.feed, p2.feed, b.feed
+  net st: steel -> e1.feed, e2.feed
+  net s2: steel2 -> f1.feed, f2.feed, f3.feed
+  net lu: lube -> v1.wet, v2.wet
+  net ac: acid -> b.in1
+  net kb: k.take -> g.feed
+  net gc: g.take -> v1.feed, v2.feed, f1.feed, f2.feed, f3.feed, r.feed
+  net gw: w.take -> e1.feed, e2.feed
+  net pi: p1.take -> e1.feed
+  net pj: p2.take -> e2.feed
+  net en: e1.take, e2.take -> v1.feed, v2.feed
+  net ee: v1.take, v2.take -> f1.feed, f2.feed, f3.feed
+  net ba: b.take -> f1.feed, f2.feed, f3.feed
+  net fr: f1.take, f2.take, f3.take -> r.feed
+}

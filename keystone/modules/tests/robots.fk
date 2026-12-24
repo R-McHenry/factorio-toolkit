@@ -1,0 +1,15 @@
+import RobotWorks from "../robots.fk"
+param n = 1
+s = RobotWorks @(0, 0)
+port copper: in copper-plate @(-1, 3, w) rate=1.7/s
+port iron: in iron-plate @(-1, 10, w) rate=2.5/s
+port steel: in steel-plate @(-1, 16, w) rate=0.8/s
+port lube: in lubricant @(-1, 22, w) rate=5/s
+port acid: in sulfuric-acid @(-1, 26, w) rate=5/s
+port steel2: in steel-plate @(-1, 30, w) rate=0.8/s
+net f: steel2 -> s.steel2
+net a: copper -> s.copper
+net b: iron -> s.iron
+net c: steel -> s.steel
+net d: lube -> s.lube
+net e: acid -> s.acid
