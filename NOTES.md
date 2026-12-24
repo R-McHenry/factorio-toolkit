@@ -6001,3 +6001,4 @@ Found while modules were written for every recipe of the game (`scripts/author.p
 - **A turret asks for nothing until it shoots,** so an ask table gives a wall's belt a rate of 0. The waves supply an end at its written rate instead, or freely.
 - **Oil fills the pipes first**: 3,200 units for eight turrets, where a wave burns 60 to 220.
 - **The walls bring no poles** (M31). The library's wall takes oil and rounds at one end, so a wall of lasers alone would have no face to join by, and is not there.
+- **Flamethrower turrets burn the robots that mend behind them.** `MinedWall` lost 60 robots in ten waves of 200 when they flew at once, none or a few when they waited 15 seconds (`combat/README.md`).

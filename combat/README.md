@@ -2,9 +2,10 @@
 
 **Put flamethrower turrets in front of the guns.** One flamethrower every 8 tiles, two gun turrets behind it and one row of stone six tiles out cost 56 raw units a tile of front and
 held 800 attackers at once at every stage from military science on. Guns alone at about the same price (60) held 566 once big biters came and 283 against behemoths. Four rows of
-mines before that wall add 3 a tile and take 70 to 80 percent off what a wave costs at the late stages, as long as robots put the mines back.
+mines before that wall add 3 a tile and take 70 to 80 percent off what a wave costs at the late stages, but only if robots put the mines back **after the fire on the ground is out**: sent
+at once, they burn, and then the saving is mostly gone.
 
-All of it is measured in the game (2.1.28, headless), in 3,100 fights with 800,000 biters, three seeds for each number unless it says otherwise. The front is 64 tiles.
+All of it is measured in the game (2.1.28, headless), in 4,650 fights with 1.1 million biters, three seeds for each number unless it says otherwise. The front is 64 tiles.
 The wave comes as the game's own groups do. A wall **holds** when every attacker is dead within 75 seconds and nothing behind the wall has fallen.
 Prices are in **raw units**: an ore, a coal or a stone is 1, a fluid is 0, 4 MJ is a coal. **Toll** is what one wave takes: rounds, mines, repair packs, energy, and what has to be put back.
 
@@ -36,6 +37,7 @@ pipes and poles in the price and the turrets filled by hand. The screens below p
 - **Lasers alone are poor value.** A double row of them, one every 2 tiles (189 a tile), held 566 at evolution 0.7 where flamethrowers and guns at 52 held 800. Behind flamethrowers they pay in running cost: no rounds, a toll of 26 to 52 where guns there make it 230 to 390 (200 attackers at 0.7).
 - **Oil is nearly free.** 200 attackers burn about 130 units of crude. A gun wall's toll is mostly rounds: about 450 raw units for 200 attackers at evolution 0.45, 1,400 to 1,600 at 0.7.
 - **Mines are the cheapest killer there is**: 1.5 raw units each, and 50 to 66 of them stopped most of a wave of 200 at every stage.
+- **Our own fire kills our robots.** All 21 robots lost in the four fights we looked into died in the flames our turrets had left, most within 5 seconds after the last biter. None died to an enemy. See below.
 - **Corners are no weak point** when flamethrowers stand on both sides of them. A closed square of 64 tiles, its corners empty but for stone, lost at most one turret more at a corner than on a side.
 - **Gaps of 2, 6 and 12 tiles**, in the stone or through the turrets too, changed next to nothing. The fire reaches 30 tiles, so a belt or a train may pass.
 - **Open ends are the weak point.** Attacked from the side and behind, the same wall fell to a wave of 200 at military and chemical science, and of 100 at utility science. Close the ring, or end the wall in water or a cliff.
@@ -55,7 +57,39 @@ Ten waves, the next 45 or 5 seconds after the last one died, on 64 tiles of fron
 | the same with lasers for guns (94) | | | | 10, 10 | 10, 10 |
 
 - **Mines need time.** With 45 seconds between waves the robots put back up to 75 mines a wave, with 5 seconds 15 to 40. When waves come on each other's heels a wall that lives by its mines breaks; one of stone and fire does not notice.
-- **The robots cost as much as the wall.** Two roboports and 60 robots are 3,500 raw units, 55 a tile on this short front. How few would do was not tried.
+- **The robots cost as much as the wall.** Two roboports and 60 robots are 3,500 raw units, 55 a tile on this short front.
+
+### Robots and fire
+
+Robots left of 60 after ten waves of 200 (two seeds). A robot is 36 raw units. The mending was held back by taking the robots out of their ports until so many seconds after the last biter died.
+
+| Wall | They fly at once | When the wave is dead | 15 s later | 30 s later |
+|---|---|---|---|---|
+| `MinedWall`, evolution 0.95 | 0, 0 | 0, 0 | **59, 60** | 1, 19 |
+| `FireWall`, evolution 0.95 | 0, 15 | 51, 53 | **60, 60** | 58, 59 |
+| `MinedWall`, evolution 0.7 | 34, 31 | 31, 42 | **57, 60** | 45, 45 |
+| `FireWall`, evolution 0.7 | 59, 58 | 60, 60 | | |
+
+- **Sent at once at the last stage, the mined wall burns 60 robots or more in ten waves**, 220 raw units a wave at the least, beside its toll of 150. After 15 seconds of waiting the loss is nothing.
+- **30 seconds were too long** for the mined wall: the waves here come a minute apart (45 seconds in the first two columns), and the robots were still laying mines when the next one came.
+- **How few are enough** when they fly at once: at evolution 0.7, 12 robots for ten waves on `FireWall`, one lost. At 0.95, 24 ran out on both walls, and one siege of the four was lost; with 120, 54 to 68 were left on `FireWall` and 3 to 15 on `MinedWall`.
+- **How a player holds them back is open.** The test reached into the ports. A circuit that hands out mines and packs only when no alert is on is a guess at how to do it.
+
+## Behind on research, and the later turrets
+
+| Research of | Biters of evolution | `FireWall` holds | `MinedWall` holds |
+|---|---|---|---|
+| green science, plus the turrets | 0.45 and 0.7 | 800+ | 800+ |
+| military science | 0.7 | 800+ | 800+ |
+| military science | 0.95 | 200, losing 15 turrets | 800+, unhurt by 200 |
+| chemical science | 0.95 | 400 | 800+ |
+
+So the wall is safe one stage behind, and behemoths are what research is for. At the last stage, one row of stone at six tiles before each:
+
+- **Fire carries every good wall.** Behind a flamethrower every 8 tiles, guns, lasers, rocket turrets and tesla turrets all held 800. Without the flamethrowers, a rocket turret every 8 tiles (87 raw a tile) lost to
+  100 attackers in all three seeds, and a tesla turret every 8 (82) in two of three. Rocket turrets cannot shoot nearer than 15 tiles.
+- **Lasers or teslas behind the fire bring the toll of 200 to 134 and 124**, from 776 with guns, for 84 and 76 raw a tile.
+- **Uranium rounds help guns, not enough.** A gun every 4 tiles held 100 instead of 50, two rows of one every 2 tiles 400 instead of 283. Behind fire they saved a third of the magazines at more than twice the price each.
 
 ## Is a spawned wave a real one?
 
@@ -93,7 +127,7 @@ of its copies. Behind the flamethrower wall both cost almost nothing. A polluted
 
 ## What is not known
 
-- **Worms**, artillery, rocket, tesla and railgun turrets, uranium rounds, light oil: not tried. Demolishers and Gleba's enemies neither.
+- **Worms**, artillery, railgun turrets, light oil: not tried. Demolishers and Gleba's enemies neither.
 - **The ground is bare and flat.** Trees and cliffs in the way, and fire spreading in a forest, are not in it.
 - **Turrets in the study are filled by hand each second.** The library's wall held 200 at evolution 0.45 on its own belt and pipe too (a test does it); longer fights on the belt were not tried.
 - **Every flamethrower had full pipes.** What a long wall does when the oil runs low was not tried.
@@ -109,5 +143,6 @@ of its copies. Behind the flamethrower wall both cost almost nothing. A polluted
 | `real.py` | nests against spawned waves |
 | `screen1.py`, `screen2.py`, `screen3.py` | what stone, guns, lasers, fire and mines are worth |
 | `places.py`, `siege.py`, `siege2.py` | corners, gaps and ends; wave after wave with robots |
+| `later.py` | behind on research, later turrets, how many robots and when |
 | `library.py` | the library's walls through the toolkit's own waves |
 | `results/` | a line for each fight |
