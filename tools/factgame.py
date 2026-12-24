@@ -123,7 +123,11 @@ def game(o, prefix: str):
                     src = os.path.join(o.mods_dir, f)
                     if os.path.isfile(src):
                         shutil.copy2(src, os.path.join(mods, f))
+                    elif os.path.exists(os.path.join(src, "info.json")):    # an unpacked mod
+                        os.symlink(os.path.realpath(src), os.path.join(mods, f))
             g = pgame.start(folder, factorio=o.factorio)
+            if o.mods_dir:
+                g.rcon.sock.settimeout(100)              # a big mod set makes one read long
         yield g
     finally:
         if g is not None and folder is not None:

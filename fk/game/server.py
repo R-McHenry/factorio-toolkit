@@ -300,7 +300,11 @@ class Server:
         os.makedirs(mods, exist_ok=True)
         if self.own_mods and os.path.isdir(self.own_mods):
             for f in os.listdir(self.own_mods):
-                shutil.copy2(os.path.join(self.own_mods, f), os.path.join(mods, f))
+                src = os.path.join(self.own_mods, f)
+                if os.path.isdir(src):                  # an unpacked mod is linked, not copied
+                    os.symlink(os.path.realpath(src), os.path.join(mods, f))
+                else:
+                    shutil.copy2(src, os.path.join(mods, f))
         if not os.path.exists(os.path.join(mods, "mod-list.json")):
             data = (os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(self.exe))), "data")
                     if self.exe else None)
