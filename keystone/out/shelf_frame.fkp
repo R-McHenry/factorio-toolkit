@@ -215,16 +215,15 @@ net fetap/mate0.1
 cover power
 cover stands
 w 0 copper +power/p0 +power/p6
-w 0 copper +power/p0 +power/p15
 w 0 copper +power/p1 +power/p4
 w 0 copper +power/p1 +power/p7
+w 0 copper +power/p1 +stands/p32
 w 0 copper +power/p2 +power/p3
 w 0 copper +power/p2 +stands/p22
 w 0 copper +power/p3 +power/p8
 w 0 copper +power/p4 +power/p9
 w 0 copper +power/p5 +power/p15
 w 0 copper +power/p6 +power/p7
-w 0 copper +power/p6 +power/p28
 w 0 copper +power/p10 +power/p16
 w 0 copper +power/p10 +power/p27
 w 0 copper +power/p11 +power/p18
@@ -234,6 +233,7 @@ w 0 copper +power/p13 +power/p19
 w 0 copper +power/p13 +power/p23
 w 0 copper +power/p14 +power/p21
 w 0 copper +power/p15 +power/p18
+w 0 copper +power/p15 +stands/p34
 w 0 copper +power/p16 +power/p17
 w 0 copper +power/p19 +power/p20
 w 0 copper +power/p20 +power/p21
@@ -242,9 +242,9 @@ w 0 copper +power/p23 +power/p24
 w 0 copper +power/p24 +power/p25
 w 0 copper +power/p25 +power/p26
 w 0 copper +power/p26 +power/p27
-w 0 copper +power/p28 +stands/p33
 w 0 copper +stands/p22 +stands/p23
 w 0 copper +stands/p26 +stands/p28
+w 0 copper +stands/p31 +stands/p32
 w 0 copper +stands/p32 +stands/p33
 w 0 copper +stands/p33 +stands/p34
 e +power/p0 medium-electric-pole -6,82 power=0
@@ -272,14 +272,14 @@ e +power/p21 medium-electric-pole 86,100 power=0
 e +power/p22 medium-electric-pole 41,46 power=0
 e +power/p23 medium-electric-pole 57,92 power=0
 e +power/p24 medium-electric-pole 49,88 power=0
-e +power/p25 medium-electric-pole 43,82 power=0
-e +power/p26 medium-electric-pole 37,76 power=0
-e +power/p27 medium-electric-pole 33,68 power=0
-e +power/p28 medium-electric-pole -15,75 power=0
+e +power/p25 medium-electric-pole 42,83 power=0
+e +power/p26 medium-electric-pole 36,77 power=0
+e +power/p27 medium-electric-pole 32,69 power=0
 e +stands/p22 medium-electric-pole -45,34
 e +stands/p23 medium-electric-pole -36,34
 e +stands/p26 medium-electric-pole 47,37
 e +stands/p28 medium-electric-pole 47,46
-e +stands/p32 medium-electric-pole -23,73
-e +stands/p33 medium-electric-pole -17,73
-e +stands/p34 medium-electric-pole -8,73
+e +stands/p31 medium-electric-pole -20,67
+e +stands/p32 medium-electric-pole -24,75
+e +stands/p33 medium-electric-pole -15,75
+e +stands/p34 medium-electric-pole -6,75

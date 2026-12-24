@@ -1,122 +1,125 @@
 fkp 3 mall
-inst belts literal origin 0,0 rot 0
-inst feeds literal origin 0,0 rot 0
-inst in0 module origin 52,110 rot 0 box -1,1,1,5
-inst in0/a module origin 52,113 rot 0 box -1,-1,1,1
-inst in0/a/m literal origin 52,113 rot 0
-inst in0/l literal origin 52,110 rot 0
-inst in1 module origin 55,110 rot 0 box -1,1,1,5
-inst in1/a module origin 55,113 rot 0 box -1,-1,1,1
-inst in1/a/m literal origin 55,113 rot 0
-inst in1/l literal origin 55,110 rot 0
-inst in2 module origin 58,110 rot 0 box -1,1,1,5
-inst in2/a module origin 58,113 rot 0 box -1,-1,1,1
-inst in2/a/m literal origin 58,113 rot 0
-inst in2/l literal origin 58,110 rot 0
-inst in3 module origin 61,110 rot 0 box -1,1,1,5
-inst in3/a module origin 61,113 rot 0 box -1,-1,1,1
-inst in3/a/m literal origin 61,113 rot 0
-inst in3/l literal origin 61,110 rot 0
-inst in4 module origin 64,110 rot 0 box -1,1,1,5
-inst in4/a module origin 64,113 rot 0 box -1,-1,1,1
-inst in4/a/m literal origin 64,113 rot 0
-inst in4/l literal origin 64,110 rot 0
-inst in5 module origin 67,110 rot 0 box -1,1,1,5
-inst in5/a module origin 67,113 rot 0 box -1,-1,1,1
-inst in5/a/m literal origin 67,113 rot 0
-inst in5/l literal origin 67,110 rot 0
-inst in6 module origin 70,110 rot 0 box -1,1,1,5
-inst in6/a module origin 70,113 rot 0 box -1,-1,1,1
-inst in6/a/m literal origin 70,113 rot 0
-inst in6/l literal origin 70,110 rot 0
-inst in7 module origin 73,110 rot 0 box -1,1,1,5
-inst in7/a module origin 73,113 rot 0 box -1,-1,1,1
-inst in7/a/m literal origin 73,113 rot 0
-inst in7/l literal origin 73,110 rot 0
-inst in8 module origin 76,110 rot 0 box -1,1,1,5
-inst in8/a module origin 76,113 rot 0 box -1,-1,1,1
-inst in8/a/m literal origin 76,113 rot 0
-inst in8/l literal origin 76,110 rot 0
-inst in9 module origin 79,110 rot 0 box -1,1,1,5
-inst in9/a module origin 79,113 rot 0 box -1,-1,1,1
-inst in9/a/m literal origin 79,113 rot 0
-inst in9/l literal origin 79,110 rot 0
-inst in10 module origin 82,110 rot 0 box -1,1,1,5
-inst in10/a module origin 82,113 rot 0 box -1,-1,1,1
-inst in10/a/m literal origin 82,113 rot 0
-inst in10/l literal origin 82,110 rot 0
-inst n0 module origin 52,109 rot 0 box -1,-4,1,0
-inst n0/a module origin 52,107 rot 0 box -1,-1,1,1
-inst n0/a/m literal origin 52,107 rot 0
-inst n0/l literal origin 52,109 rot 0
-inst n1 module origin 55,109 rot 0 box -1,-4,1,0
-inst n1/a module origin 55,107 rot 0 box -1,-1,1,1
-inst n1/a/m literal origin 55,107 rot 0
-inst n1/l literal origin 55,109 rot 0
-inst n2 module origin 58,109 rot 0 box -1,-4,1,0
-inst n2/a module origin 58,107 rot 0 box -1,-1,1,1
-inst n2/a/m literal origin 58,107 rot 0
-inst n2/l literal origin 58,109 rot 0
-inst n3 module origin 61,109 rot 0 box -1,-4,1,0
-inst n3/a module origin 61,107 rot 0 box -1,-1,1,1
-inst n3/a/m literal origin 61,107 rot 0
-inst n3/l literal origin 61,109 rot 0
-inst n4 module origin 64,109 rot 0 box -1,-4,1,0
-inst n4/a module origin 64,107 rot 0 box -1,-1,1,1
-inst n4/a/m literal origin 64,107 rot 0
-inst n4/l literal origin 64,109 rot 0
-inst n5 module origin 67,109 rot 0 box -1,-4,1,0
-inst n5/a module origin 67,107 rot 0 box -1,-1,1,1
-inst n5/a/m literal origin 67,107 rot 0
-inst n5/l literal origin 67,109 rot 0
-inst n6 module origin 70,109 rot 0 box -1,-4,1,0
-inst n6/a module origin 70,107 rot 0 box -1,-1,1,1
-inst n6/a/m literal origin 70,107 rot 0
-inst n6/l literal origin 70,109 rot 0
-inst n7 module origin 73,109 rot 0 box -1,-4,1,0
-inst n7/a module origin 73,107 rot 0 box -1,-1,1,1
-inst n7/a/m literal origin 73,107 rot 0
-inst n7/l literal origin 73,109 rot 0
-inst n8 module origin 76,109 rot 0 box -1,-4,1,0
-inst n8/a module origin 76,107 rot 0 box -1,-1,1,1
-inst n8/a/m literal origin 76,107 rot 0
-inst n8/l literal origin 76,109 rot 0
-inst on0 module origin 91,110 rot 1 box 0,0,0,0
-inst on0/l literal origin 91,110 rot 1
-inst on1 module origin 91,111 rot 1 box 0,0,0,0
-inst on1/l literal origin 91,111 rot 1
-inst on2 module origin 91,112 rot 1 box 0,0,0,0
-inst on2/l literal origin 91,112 rot 1
-inst on3 module origin 91,114 rot 1 box 0,0,0,0
-inst on3/l literal origin 91,114 rot 1
-inst on4 module origin 91,115 rot 1 box 0,0,0,0
-inst on4/l literal origin 91,115 rot 1
-inst on5 module origin 88,117 rot 2 box 0,0,0,0
-inst on5/l literal origin 88,117 rot 2
-inst on6 module origin 86,117 rot 2 box 0,0,0,0
-inst on6/l literal origin 86,117 rot 2
-inst read module origin 90,113 rot 0 box 0,0,0,0
-inst read/t literal origin 90,113 rot 0
-inst s0 module origin 52,117 rot 2 box -1,-4,1,0
-inst s0/a module origin 52,119 rot 2 box -1,-1,1,1
-inst s0/a/m literal origin 52,119 rot 2
-inst s0/l literal origin 52,117 rot 2
-inst s1 module origin 55,117 rot 2 box -1,-4,1,0
-inst s1/a module origin 55,119 rot 2 box -1,-1,1,1
-inst s1/a/m literal origin 55,119 rot 2
-inst s1/l literal origin 55,117 rot 2
-inst s2 module origin 58,117 rot 2 box -1,-4,1,0
-inst s2/a module origin 58,119 rot 2 box -1,-1,1,1
-inst s2/a/m literal origin 58,119 rot 2
-inst s2/l literal origin 58,117 rot 2
-inst s3 module origin 61,117 rot 2 box -1,-4,1,0
-inst s3/a module origin 61,119 rot 2 box -1,-1,1,1
-inst s3/a/m literal origin 61,119 rot 2
-inst s3/l literal origin 61,117 rot 2
-inst stone module origin 88,118 rot 0 box 0,0,0,0
-inst stone/h literal origin 88,118 rot 0
-inst wood module origin 86,118 rot 0 box 0,0,0,0
-inst wood/h literal origin 86,118 rot 0
+area box -60,-40,110,125
+inst mall module origin 50,110 rot 0 box 0,-6,43,12
+inst mall/belts literal origin 50,110 rot 0
+inst mall/in0 module origin 52,110 rot 0 box -1,1,1,5
+inst mall/in0/a module origin 52,113 rot 0 box -1,-1,1,1
+inst mall/in0/a/m literal origin 52,113 rot 0
+inst mall/in0/l literal origin 52,110 rot 0
+inst mall/in1 module origin 55,110 rot 0 box -1,1,1,5
+inst mall/in1/a module origin 55,113 rot 0 box -1,-1,1,1
+inst mall/in1/a/m literal origin 55,113 rot 0
+inst mall/in1/l literal origin 55,110 rot 0
+inst mall/in2 module origin 58,110 rot 0 box -1,1,1,5
+inst mall/in2/a module origin 58,113 rot 0 box -1,-1,1,1
+inst mall/in2/a/m literal origin 58,113 rot 0
+inst mall/in2/l literal origin 58,110 rot 0
+inst mall/in3 module origin 61,110 rot 0 box -1,1,1,5
+inst mall/in3/a module origin 61,113 rot 0 box -1,-1,1,1
+inst mall/in3/a/m literal origin 61,113 rot 0
+inst mall/in3/l literal origin 61,110 rot 0
+inst mall/in4 module origin 64,110 rot 0 box -1,1,1,5
+inst mall/in4/a module origin 64,113 rot 0 box -1,-1,1,1
+inst mall/in4/a/m literal origin 64,113 rot 0
+inst mall/in4/l literal origin 64,110 rot 0
+inst mall/in5 module origin 67,110 rot 0 box -1,1,1,5
+inst mall/in5/a module origin 67,113 rot 0 box -1,-1,1,1
+inst mall/in5/a/m literal origin 67,113 rot 0
+inst mall/in5/l literal origin 67,110 rot 0
+inst mall/in6 module origin 70,110 rot 0 box -1,1,1,5
+inst mall/in6/a module origin 70,113 rot 0 box -1,-1,1,1
+inst mall/in6/a/m literal origin 70,113 rot 0
+inst mall/in6/l literal origin 70,110 rot 0
+inst mall/in7 module origin 73,110 rot 0 box -1,1,1,5
+inst mall/in7/a module origin 73,113 rot 0 box -1,-1,1,1
+inst mall/in7/a/m literal origin 73,113 rot 0
+inst mall/in7/l literal origin 73,110 rot 0
+inst mall/in8 module origin 76,110 rot 0 box -1,1,1,5
+inst mall/in8/a module origin 76,113 rot 0 box -1,-1,1,1
+inst mall/in8/a/m literal origin 76,113 rot 0
+inst mall/in8/l literal origin 76,110 rot 0
+inst mall/in9 module origin 79,110 rot 0 box -1,1,1,5
+inst mall/in9/a module origin 79,113 rot 0 box -1,-1,1,1
+inst mall/in9/a/m literal origin 79,113 rot 0
+inst mall/in9/l literal origin 79,110 rot 0
+inst mall/in10 module origin 82,110 rot 0 box -1,1,1,5
+inst mall/in10/a module origin 82,113 rot 0 box -1,-1,1,1
+inst mall/in10/a/m literal origin 82,113 rot 0
+inst mall/in10/l literal origin 82,110 rot 0
+inst mall/n0 module origin 52,109 rot 0 box -1,-4,1,0
+inst mall/n0/a module origin 52,107 rot 0 box -1,-1,1,1
+inst mall/n0/a/m literal origin 52,107 rot 0
+inst mall/n0/l literal origin 52,109 rot 0
+inst mall/n1 module origin 55,109 rot 0 box -1,-4,1,0
+inst mall/n1/a module origin 55,107 rot 0 box -1,-1,1,1
+inst mall/n1/a/m literal origin 55,107 rot 0
+inst mall/n1/l literal origin 55,109 rot 0
+inst mall/n2 module origin 58,109 rot 0 box -1,-4,1,0
+inst mall/n2/a module origin 58,107 rot 0 box -1,-1,1,1
+inst mall/n2/a/m literal origin 58,107 rot 0
+inst mall/n2/l literal origin 58,109 rot 0
+inst mall/n3 module origin 61,109 rot 0 box -1,-4,1,0
+inst mall/n3/a module origin 61,107 rot 0 box -1,-1,1,1
+inst mall/n3/a/m literal origin 61,107 rot 0
+inst mall/n3/l literal origin 61,109 rot 0
+inst mall/n4 module origin 64,109 rot 0 box -1,-4,1,0
+inst mall/n4/a module origin 64,107 rot 0 box -1,-1,1,1
+inst mall/n4/a/m literal origin 64,107 rot 0
+inst mall/n4/l literal origin 64,109 rot 0
+inst mall/n5 module origin 67,109 rot 0 box -1,-4,1,0
+inst mall/n5/a module origin 67,107 rot 0 box -1,-1,1,1
+inst mall/n5/a/m literal origin 67,107 rot 0
+inst mall/n5/l literal origin 67,109 rot 0
+inst mall/n6 module origin 70,109 rot 0 box -1,-4,1,0
+inst mall/n6/a module origin 70,107 rot 0 box -1,-1,1,1
+inst mall/n6/a/m literal origin 70,107 rot 0
+inst mall/n6/l literal origin 70,109 rot 0
+inst mall/n7 module origin 73,109 rot 0 box -1,-4,1,0
+inst mall/n7/a module origin 73,107 rot 0 box -1,-1,1,1
+inst mall/n7/a/m literal origin 73,107 rot 0
+inst mall/n7/l literal origin 73,109 rot 0
+inst mall/n8 module origin 76,109 rot 0 box -1,-4,1,0
+inst mall/n8/a module origin 76,107 rot 0 box -1,-1,1,1
+inst mall/n8/a/m literal origin 76,107 rot 0
+inst mall/n8/l literal origin 76,109 rot 0
+inst mall/on0 module origin 91,110 rot 1 box 0,0,0,0
+inst mall/on0/l literal origin 91,110 rot 1
+inst mall/on1 module origin 91,111 rot 1 box 0,0,0,0
+inst mall/on1/l literal origin 91,111 rot 1
+inst mall/on2 module origin 91,112 rot 1 box 0,0,0,0
+inst mall/on2/l literal origin 91,112 rot 1
+inst mall/on3 module origin 91,114 rot 1 box 0,0,0,0
+inst mall/on3/l literal origin 91,114 rot 1
+inst mall/on4 module origin 91,115 rot 1 box 0,0,0,0
+inst mall/on4/l literal origin 91,115 rot 1
+inst mall/on5 module origin 88,117 rot 2 box 0,0,0,0
+inst mall/on5/l literal origin 88,117 rot 2
+inst mall/on6 module origin 86,117 rot 2 box 0,0,0,0
+inst mall/on6/l literal origin 86,117 rot 2
+inst mall/read module origin 90,113 rot 0 box 0,0,0,0
+inst mall/read/t literal origin 90,113 rot 0
+inst mall/s0 module origin 52,117 rot 2 box -1,-4,1,0
+inst mall/s0/a module origin 52,119 rot 2 box -1,-1,1,1
+inst mall/s0/a/m literal origin 52,119 rot 2
+inst mall/s0/l literal origin 52,117 rot 2
+inst mall/s1 module origin 55,117 rot 2 box -1,-4,1,0
+inst mall/s1/a module origin 55,119 rot 2 box -1,-1,1,1
+inst mall/s1/a/m literal origin 55,119 rot 2
+inst mall/s1/l literal origin 55,117 rot 2
+inst mall/s2 module origin 58,117 rot 2 box -1,-4,1,0
+inst mall/s2/a module origin 58,119 rot 2 box -1,-1,1,1
+inst mall/s2/a/m literal origin 58,119 rot 2
+inst mall/s2/l literal origin 58,117 rot 2
+inst mall/s3 module origin 61,117 rot 2 box -1,-4,1,0
+inst mall/s3/a module origin 61,119 rot 2 box -1,-1,1,1
+inst mall/s3/a/m literal origin 61,119 rot 2
+inst mall/s3/l literal origin 61,117 rot 2
+inst mall/stone module origin 88,118 rot 0 box 0,0,0,0
+inst mall/stone/h literal origin 88,118 rot 0
+inst mall/wood module origin 86,118 rot 0 box 0,0,0,0
+inst mall/wood/h literal origin 86,118 rot 0
+net cu
+net fe
 cover power
 cover stands
 w 0 copper +power/p0 +power/p2
@@ -130,18 +133,19 @@ w 0 copper +power/p2 +power/p9
 w 0 copper +power/p3 +power/p4
 w 0 copper +power/p3 +power/p10
 w 0 copper +power/p4 +power/p12
+w 0 copper +power/p5 +power/p14
 w 0 copper +power/p5 +power/p18
 w 0 copper +power/p5 +power/p19
 w 0 copper +power/p7 +power/p15
+w 0 copper +power/p7 +stands/p59
 w 0 copper +power/p8 +power/p16
 w 0 copper +power/p11 +power/p14
 w 0 copper +power/p13 +power/p17
 w 0 copper +power/p14 +power/p17
-w 0 copper +power/p16 +stands/p61
-w 0 copper +power/p18 +stands/p63
-w 0 copper +stands/p59 +stands/p61
+w 0 copper +power/p18 +stands/p62
+w 0 copper +stands/p57 +stands/p59
+w 0 copper +stands/p58 +stands/p59
 w 0 copper +stands/p61 +stands/p62
-w 0 copper +stands/p62 +stands/p63
 e +power/p0 medium-electric-pole 61,109 power=0
 e +power/p1 medium-electric-pole 70,109 power=0
 e +power/p2 medium-electric-pole 55,109 power=0
@@ -162,7 +166,8 @@ e +power/p16 medium-electric-pole 73,102 power=0
 e +power/p17 medium-electric-pole 80,108 power=0
 e +power/p18 medium-electric-pole 88,107 power=0
 e +power/p19 medium-electric-pole 88,119 power=0
-e +stands/p59 medium-electric-pole 69,93
-e +stands/p61 medium-electric-pole 77,97
-e +stands/p62 medium-electric-pole 85,101
-e +stands/p63 medium-electric-pole 93,105
+e +stands/p57 medium-electric-pole 57,92
+e +stands/p58 medium-electric-pole 70,92
+e +stands/p59 medium-electric-pole 65,96
+e +stands/p61 medium-electric-pole 86,100
+e +stands/p62 medium-electric-pole 93,105

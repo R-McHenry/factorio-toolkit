@@ -1,0 +1,7 @@
+import FirstMall from "../mall.fk"
+param n = 1
+m = FirstMall @(0, 0)
+port iron: in iron-plate @(43, 2, e) rate=3/s
+port copper: in copper-plate @(43, 4, e) rate=1.66/s
+net a: iron -> m.iron
+net b: copper -> m.copper

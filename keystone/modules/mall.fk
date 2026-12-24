@@ -1,0 +1,42 @@
+# written by make_malls.py, which holds the tables
+import Reader, Board, Inside, Outside, Ask from "loop.fk"
+module FirstMall box (0, -6) (43, 12) {
+  belts = Literal<file="ents/firstmall.ent"> @(0, 0)
+  read = Reader @(40, 3)
+  on0 = Board<item=iron-plate, limit=100> @(41, 0, rot 1)
+  on1 = Board<item=iron-plate, limit=100> @(41, 1, rot 1)
+  on2 = Board<item=iron-plate, limit=100> @(41, 2, rot 1)
+  on3 = Board<item=copper-plate, limit=60> @(41, 4, rot 1)
+  on4 = Board<item=copper-plate, limit=60> @(41, 5, rot 1)
+  on5 = Board<item=stone, limit=30> @(38, 7, rot 2)
+  on6 = Board<item=wood, limit=10> @(36, 7, rot 2)
+  stone = Ask<item=stone, count=50> @(38, 8)
+  wood = Ask<item=wood, count=20> @(36, 8)
+  in0 = Inside<recipe=iron-gear-wheel, limit=60> @(2, 0)
+  in1 = Inside<recipe=copper-cable, limit=60> @(5, 0)
+  in2 = Inside<recipe=electronic-circuit, limit=40> @(8, 0)
+  in3 = Inside<recipe=copper-cable, limit=60> @(11, 0)
+  in4 = Inside<recipe=iron-gear-wheel, limit=60> @(14, 0)
+  in5 = Inside<recipe=copper-cable, limit=60> @(17, 0)
+  in6 = Inside<recipe=electronic-circuit, limit=40> @(20, 0)
+  in7 = Inside<recipe=inserter, limit=12> @(23, 0)
+  in8 = Inside<recipe=transport-belt, limit=16> @(26, 0)
+  in9 = Inside<recipe=pipe, limit=20> @(29, 0)
+  in10 = Inside<recipe=assembling-machine-1, limit=4> @(32, 0)
+  n0 = Outside<recipe=transport-belt, limit=400> @(2, -1)
+  n1 = Outside<recipe=inserter, limit=150> @(5, -1)
+  n2 = Outside<recipe=assembling-machine-1, limit=20> @(8, -1)
+  n3 = Outside<recipe=electric-mining-drill, limit=20> @(11, -1)
+  n4 = Outside<recipe=stone-furnace, limit=40> @(14, -1)
+  n5 = Outside<recipe=long-handed-inserter, limit=40> @(17, -1)
+  n6 = Outside<recipe=pipe, limit=200> @(20, -1)
+  n7 = Outside<recipe=small-electric-pole, limit=60> @(23, -1)
+  n8 = Outside<recipe=lab, limit=6> @(26, -1)
+  s0 = Outside<recipe=underground-belt, limit=50> @(2, 7, rot 2)
+  s1 = Outside<recipe=splitter, limit=30> @(5, 7, rot 2)
+  s2 = Outside<recipe=transport-belt, limit=400> @(8, 7, rot 2)
+  s3 = Outside<recipe=inserter, limit=150> @(11, 7, rot 2)
+  port iron: in iron-plate @(43, 2, e) rate=2.49/s
+  port copper: in copper-plate @(43, 4, e) rate=1.66/s
+  wire counts red: read.count -> on0.gate, on1.gate, on2.gate, on3.gate, on4.gate, on5.gate, on6.gate, in0.gate, in1.gate, in2.gate, in3.gate, in4.gate, in5.gate, in6.gate, in7.gate, in8.gate, in9.gate, in10.gate
+}
