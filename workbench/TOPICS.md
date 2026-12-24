@@ -106,7 +106,9 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
 
 ## For Rory
 
-- Push the newest toolkit, with the Linux update, and Tern's folder. The mating patch then gets moved onto it.
+- Push Tern's folder. (The newest toolkit, 0.4.2 with the Linux update, is on `main`; `claude/mating-and-keystone` and `claude/rails` sit on it, tested.
+  `claude/overhaul` is still on 0.4.0.)
+- Say when the two branches may go into `main`, and under which version number.
 - Decide whether to save this setup for future sessions.
 - Voice bot and local MCP servers: at the computer, update the Claude app and check its Remote Control settings
   (Settings, Claude Code, Remote Control). Its four folders are listed, but not offered to cloud sessions yet.
