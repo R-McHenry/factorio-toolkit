@@ -3,38 +3,41 @@
 The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what stands. **Played**: a game ran it from ghosts on what the stages before it had made. **Bench**: alone, or on lent goods. *Estimated*: arithmetic. The real run has not been started.
 
 ## Where the played chain has got to
-Every line from ghosts, on its own goods, from the save of the line above (`lab/stages.sh .game/run l1:l1b r1:r1 m3:m3b m4:m4s m8:m8b m5a:m5a`).
+All of it from ghosts, in one play of the joined plan from R1 on (`make_run.py l1 m7`, `lab/stages.sh`), each stage on what the ones before it had really made.
 
 | stage | stands at | what it gave |
 |---|---|---|
 | F1 to F6, M1 | 3:04, 4:16 | from the kit; the far iron |
-| L1 | 4:26 | 30 labs, both lanes of M1's iron on the old bus (850 to 1,400 plates a minute), the gun works |
-| R1 and the ring | 5:25 | robots at 6 to 8 a minute, home's oil through one advanced refinery (plastic tripled), 44 stands of four turrets round home |
-| M3 and M0 | 6:22 | the road's nests cleared by creeping from port to port, the far copper and coal, the reactor's other half |
-| M4 | 7:18 | structures, processing units and rocket fuel; the silo's goods; a second ring; 30 carrier robots |
-| the silo | 7:43 | a rocket stands ready some ten minutes later |
+| L1 | 4:26 | 30 labs, both lanes of M1's iron on the old bus, the gun works |
+| R1 and the ring | 5:00 | robots, home's oil through one advanced refinery, 44 stands of four turrets round home, the bench for chests |
+| M3 and M0 | 6:07 to 6:23 | both nest clusters by the road struck from depots at the ports, the far copper and coal, the reactor's other half |
+| arms | from 5:30 | military packs: brick cell, grenades, walls, a bench at the blue packs' belt |
+| M4 | 6:48 to 6:59 | structures, processing units and rocket fuel; the second ring; 30 carriers |
+| the silo | 7:35 | a rocket ten minutes later |
+| M8b | 7:42, whole 8:07 | platform floor, 250 in stock and the belts full |
+| M6 | station whole 8:25 | nine launches; white packs in the labs at 8:31 |
+| the freighter | being played | on the bench whole after 30 launches |
 
-**M6 on the bench**, from M4's own save with only the platform floor lent: starter pack, launch, Spine's Lantern whole in orbit after seven launches, 30 white packs a minute, the landing pad, and white packs in every lab.
+**Vulcanus on the bench** (from the freighter's save, goods lent): landing, the first worm dead with the spider unhurt, the yard, the works of trip 2, trip 3 delivered. The second worm took its stand there; the cure (block out of reach, bait, bullet damage 5) is measured and drawn, not yet played in the plan. Fulgora's stage is drawn after it.
 
-## What the plays overturned today
-- **The raid is out.** It hung on the kit's one spider, which died twice where it had passed twice. M3 now brings fourteen stands of its own and creeps to the nests from roboport to roboport (`make_creep.py`): 40 minutes less.
-- **Home needs a closed ring before hour 5** (`make_ring.py`). Scattered stands lost the base at hour 8.
+## What the plays overturned
+- **The raid is out.** M3 creeps to the nests from roboport to roboport, a depot of turrets at the last port, blocks placed where the nests are when the order is given (`make_creep.py`, `lua/creep.lua`): 7 to 40 turrets a run.
+- **Home needs a closed ring before hour 5** (`make_ring.py`), and one round of refills every ten minutes for as long as the run lasts, for those with fewer than four rounds only: a round that tops everybody up empties the store before a strike.
+- **The mall was the hidden brake**: too much iron on its ring kept steel off, one slow hand emptied its goods belt, R1's splitters cut its copper and iron for half an hour. M4 comes thirty minutes earlier since.
+- **Vulcanus needs no yellow science**: plain magazines, which the ship presses from plates, at bullet damage 5 and speed 4 (1,600 military packs).
 - **The kit's reactor stops at fifty spent cells**, hour 9.4, and its hundred cells last to about hour 12: a hand takes the spent ones out, and the fuel works (M5a) are due before the big plant (M5).
-- **Platform floor is steel**: 22,000 for the station and the first freighter. Hence M8b, the floor works on the second iron field, before M6.
+- **Platform floor is steel**: 22,000 for the station and the first freighter. Hence M8b before M6.
 - **Oil runs down** 12 % an hour of pumping; from M10 on nearly all of it has to come from coal.
-- **L2 is dropped**: the labs are ahead. They stand idle from about 7:30 until white packs come, unless military packs are made before (not drawn).
 
 ## The hand plan
 `sketch.py` holds the run as data and checks needs, flows, oil hour by hour, launches, research, packs, fuel cells; it writes `SKETCH.md`: about 26 hours, 613 launches, one small hole (home's oil between R1 and M3).
-`make_run.py` joins the stages' plans into one, `run.plan`; `make_run.py l1 m6` gives the stretch from M1's save to white science. It loads and starts; not played through yet.
+`make_run.py` joins the stages' plans into one, `run.plan`, now from the kit to Fulgora's works; `make_run.py l1 m7` gives a stretch. The sketch's hours are older than the table above.
 
 | stages | standing |
 |---|---|
-| M8b: iron field 2, steel, platform floor | drawn and compiled (`make_m8.py`, `make_m8t.py`); being played |
 | M5a: uranium and fuel cells | drawn (`make_m5a.py`, Spine's works); not played |
-| M6 | station and pad on the bench; the freighter is Spine's Swallow (861 floor, 24 launches), not tried |
 | M10, M12: LowDensity, Processors, Quantum, FusionPlant | modules on the **bench** |
-| M7, M8, M12: Vulcanus, Fulgora, Aquilo | Spine's works **measured free on our map's planets** (`notes/planets.md`) |
+| the works of Vulcanus, Fulgora, Aquilo | Spine's works **measured free on our map's planets** (`notes/planets.md`) |
 | M5, M9, M10, M11, M13, B2 | *estimated* |
 | B1: the voyage | the ship built and loaded free: **from Nauvis by Fulgora and Aquilo to the edge in 86.5 minutes, 2 of 2** |
 
@@ -46,15 +49,13 @@ Every line from ghosts, on its own goods, from the save of the line above (`lab/
 - Not drawn: making ammunition aboard, its power (S5) and its thruster fluids (S6).
 
 ## What to do next
-- Play M8b and M5a to the end; then `run_l1.plan` in one go, which shows what the joins between the stages hide.
-- The freighter and Vulcanus from our own silo: landing, first power, the works by launches.
+- See the freighter, then `m7.plan` and `fulgora.plan`, through from the play's own save.
+- M5a has not been seen working (its big poles stood on cliffs; moved).
 - M5, the big plant (Spine's `nuclear.fkp`, 480 MW): needed by M10 at about hour 16.
-- Military packs for the idle labs: some 3,000 units of the ship's bill take only red, green, blue and military.
 - Gleba, M10 and what feeds the launch yard are still arithmetic. Ram's own fluids, power and ammunition works are not drawn.
 
 ## Known gaps
 - M3, M4 and all after are compiled on `m1.json` with each other's files kept off, not on a reading of the base as it stands.
-- `m2.plan` and `raid.plan` are the old raid; nothing uses them. `make_raid.py` still writes the ring and the tours into the stages' plans.
 
 ## On another machine
 `keystone/setup.sh`, then `export FK_FACTORIO=$HOME/factorio-2.1.28/factorio/bin/x64/factorio FK_CHECKPOINT_HOURS=0` (the second keeps every checkpoint: a play deletes old ones otherwise) in each shell. Saves live in `.game/`, not in git. To have them again, about 45 minutes of real time:
