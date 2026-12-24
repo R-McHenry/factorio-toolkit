@@ -1,0 +1,19 @@
+# two tiles under the hands, north, under the fruit's line, and up past the towers' hands
+b0: transport-belt 0,0 E
+b1: transport-belt 1,0 E
+b2: transport-belt 2,0 N
+i: underground-belt 2,-1 N ug=in
+o: underground-belt 2,-6 N ug=out
+b3: transport-belt 2,-7 N
+b4: transport-belt 2,-8 E
+c8: transport-belt 3,-8 N
+c9: transport-belt 3,-9 N
+c10: transport-belt 3,-10 N
+c11: transport-belt 3,-11 N
+c12: transport-belt 3,-12 N
+c13: transport-belt 3,-13 N
+c14: transport-belt 3,-14 N
+c15: transport-belt 3,-15 N
+c16: transport-belt 3,-16 N
+c17: transport-belt 3,-17 N
+c18: transport-belt 3,-18 N

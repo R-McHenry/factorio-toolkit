@@ -57,7 +57,10 @@ class Site(Parts):
         self.put(T,x,y,OP[d])
         self.put(T,*step((x,y),d,amount),d)
     def save(self):
-        super().save(self.tag)
+        # The wrappers carry the FK nets for the factory interfaces.
+        # Regenerating the equipment must preserve those declarations.
+        wrapper=Path(self.tag+'.fk')
+        super().save(self.tag,wrapper.read_text(encoding='utf8') if wrapper.exists() else None)
     def route(self,source,sink,face=None,exitdir=None,fluid=False,extra=14):
         # Join authored stubs, minimising turns and preserving all foreign
         # underground pairs. New pipes never touch a foreign fluid network.

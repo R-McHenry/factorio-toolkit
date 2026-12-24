@@ -56,7 +56,7 @@ small-electric-pole 61,-3
 small-electric-pole 64,-8
 small-electric-pole 64,-14
 small-electric-pole 65,1
-small-electric-pole 64,5
+small-electric-pole 64,6
 small-electric-pole 69,4
 small-electric-pole 73,4
 small-electric-pole 77,4
@@ -71,7 +71,7 @@ transport-belt 64,1
 transport-belt 64,2
 transport-belt 64,8
 transport-belt 64,7
-underground-belt 64,6 N ug=in
-underground-belt 64,3 N ug=out
+long-handed-inserter 64,5 S
+transport-belt 64,3 N
 transport-belt 65,4 E
 transport-belt 66,3 E

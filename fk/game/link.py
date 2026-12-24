@@ -174,6 +174,12 @@ def connect(host: str = "127.0.0.1", port: int = 27015, password: str = "",
     return Rcon(host, port, password, script_output=script_output)
 
 
+def pause(began: float, least: float = 0.001, most: float = 0.2) -> float:
+    """How long to wait before asking again for what was asked for at ``began``
+    (``time.monotonic``): a twentieth of the wait so far, so that little is added to it."""
+    return min(most, max(least, (time.monotonic() - began) / 20))
+
+
 def read_file(base: str | None, rel: str, *, keep: bool = True, wait: float | None = None):
     """The answer file ``rel`` (e.g. ``fk/read-1.json``) of the script-output folder ``base`` as
     JSON. The game writes it on its own thread after the reply, so wait for it, and for its JSON
@@ -182,16 +188,16 @@ def read_file(base: str | None, rel: str, *, keep: bool = True, wait: float | No
         raise LinkError("a long answer lands in the game's script-output folder: give "
                         "script_output in game.json (or FK_SCRIPT_OUTPUT)")
     path = os.path.join(base, *rel.split("/"))
-    deadline = time.monotonic() + (FILE_WAIT if wait is None else wait)
+    began = time.monotonic()
     while True:
         try:
             with open(path, encoding="utf-8") as f:
                 data = json.load(f)
             break
         except (OSError, ValueError) as exc:
-            if time.monotonic() >= deadline:
+            if time.monotonic() - began >= (FILE_WAIT if wait is None else wait):
                 raise LinkError(f"the game's answer {path} is not there or not whole ({exc})")
-            time.sleep(0.2)
+            time.sleep(pause(began))
     if not keep:
         try:
             os.remove(path)

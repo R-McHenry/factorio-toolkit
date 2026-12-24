@@ -2,5 +2,6 @@ module MotorSteel box (0,-26) (25,0) {
   line = Literal<file="kw_motorsupply.ent"> @(0,0)
   port west: in steel-plate @(0,0,w)
   port lift: out steel-plate @(25,-26,e)
+  net steel: west -> lift
 }
 bridge = MotorSteel @(-55,69)

@@ -1,0 +1,9 @@
+locked states of all reachable                              3 trains                    4 trains                    5 trains
+premise: slot free once cleared to go                      0 of 1568                  36 of 3441                 216 of 3042
+premise, every station wired                                0 of 848                    0 of 849                    0 of 234
+the game as it is                                           0 of 848                    0 of 849                    0 of 234
+hand on trains in bays                                     0 of 7900       81 of 30021 (2 hands)     2868 of 57348 (1 hands)
+  and the B stations wired                                 0 of 5917                  0 of 14880     2004 of 15744 (1 hands)
+  and every station wired                                  0 of 4456                   0 of 6984                   0 of 3264
+hand on trains on the link                                 0 of 1292        12 of 2000 (1 hands)       144 of 1068 (1 hands)
+  and every station wired                                  0 of 1292        12 of 2000 (1 hands)       144 of 1068 (1 hands)

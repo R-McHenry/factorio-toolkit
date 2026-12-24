@@ -1,0 +1,99 @@
+fkp 3 stone2
+inst col stack origin 73,-12 rot 1
+inst col/0 module origin 73,-12 rot 1 box 0,-3,6,3
+inst col/0/b literal origin 73,-12 rot 1
+inst col/0/n1 module origin 75,-11 rot 3 box -1,-1,1,1
+inst col/0/n1/m literal origin 75,-11 rot 3
+inst col/0/n2 module origin 75,-8 rot 3 box -1,-1,1,1
+inst col/0/n2/m literal origin 75,-8 rot 3
+inst col/0/s1 module origin 71,-11 rot 1 box -1,-1,1,1
+inst col/0/s1/m literal origin 71,-11 rot 1
+inst col/0/s2 module origin 71,-8 rot 1 box -1,-1,1,1
+inst col/0/s2/m literal origin 71,-8 rot 1
+inst row stack origin 59,-17 rot 0
+inst row/0 module origin 59,-17 rot 0 box 0,-3,6,3
+inst row/0/b literal origin 59,-17 rot 0
+inst row/0/n1 module origin 60,-19 rot 2 box -1,-1,1,1
+inst row/0/n1/m literal origin 60,-19 rot 2
+inst row/0/n2 module origin 63,-19 rot 2 box -1,-1,1,1
+inst row/0/n2/m literal origin 63,-19 rot 2
+inst row/0/s1 module origin 60,-15 rot 0 box -1,-1,1,1
+inst row/0/s1/m literal origin 60,-15 rot 0
+inst row/0/s2 module origin 63,-15 rot 0 box -1,-1,1,1
+inst row/0/s2/m literal origin 63,-15 rot 0
+inst row/1 module origin 66,-17 rot 0 box 0,-3,6,3
+inst row/1/b literal origin 66,-17 rot 0
+inst row/1/n1 module origin 67,-19 rot 2 box -1,-1,1,1
+inst row/1/n1/m literal origin 67,-19 rot 2
+inst row/1/n2 module origin 70,-19 rot 2 box -1,-1,1,1
+inst row/1/n2/m literal origin 70,-19 rot 2
+inst row/1/s1 module origin 67,-15 rot 0 box -1,-1,1,1
+inst row/1/s1/m literal origin 67,-15 rot 0
+inst row/1/s2 module origin 70,-15 rot 0 box -1,-1,1,1
+inst row/1/s2/m literal origin 70,-15 rot 0
+net a
+net b
+net col/0/a
+net row/0/a
+net row/1/a
+net row/mate0.0
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p66_-13
+w 0 copper +power/p1 +power/p3
+w 0 copper +power/p2 +stands/p65_-6
+w 0 copper +power/p3 +stands/p66_-13
+w 0 copper +stands/p64_-1 +stands/p65_-6
+w 0 copper +stands/p65_-6 +stands/p66_-13
+e +power/p0 medium-electric-pole 72,-15 power=0
+e +power/p1 medium-electric-pole 64,-21 power=0
+e +power/p2 medium-electric-pole 71,-6 power=0
+e +power/p3 medium-electric-pole 64,-13 power=0
+e +stands/p64_-1 medium-electric-pole 64,-1
+e +stands/p65_-6 medium-electric-pole 65,-6
+e +stands/p66_-13 medium-electric-pole 66,-13
+e col/0/b/1 transport-belt 73,-12 S
+e col/0/b/2 transport-belt 73,-11 S
+e col/0/b/3 transport-belt 73,-10 S
+e col/0/b/4 transport-belt 73,-9 S
+e col/0/b/5 transport-belt 73,-8 S
+e col/0/b/6 transport-belt 73,-7 S
+e col/0/b/7 transport-belt 73,-6 S
+e col/0/n1/m/m electric-mining-drill 75,-11 W resource=stone
+e col/0/n2/m/m electric-mining-drill 75,-8 W resource=stone
+e col/0/s1/m/m electric-mining-drill 71,-11 E resource=stone
+e col/0/s2/m/m electric-mining-drill 71,-8 E resource=stone
+e row/0/b/1 transport-belt 59,-17 E
+e row/0/b/2 transport-belt 60,-17 E
+e row/0/b/3 transport-belt 61,-17 E
+e row/0/b/4 transport-belt 62,-17 E
+e row/0/b/5 transport-belt 63,-17 E
+e row/0/b/6 transport-belt 64,-17 E
+e row/0/b/7 transport-belt 65,-17 E
+e row/0/n1/m/m electric-mining-drill 60,-19 S resource=stone
+e row/0/n2/m/m electric-mining-drill 63,-19 S resource=stone
+e row/0/s1/m/m electric-mining-drill 60,-15 resource=stone
+e row/0/s2/m/m electric-mining-drill 63,-15 resource=stone
+e row/1/b/1 transport-belt 66,-17 E
+e row/1/b/2 transport-belt 67,-17 E
+e row/1/b/3 transport-belt 68,-17 E
+e row/1/b/4 transport-belt 69,-17 E
+e row/1/b/5 transport-belt 70,-17 E
+e row/1/b/6 transport-belt 71,-17 E
+e row/1/b/7 transport-belt 72,-17 E
+e row/1/n1/m/m electric-mining-drill 67,-19 S resource=stone
+e row/1/n2/m/m electric-mining-drill 70,-19 S resource=stone
+e row/1/s1/m/m electric-mining-drill 67,-15 resource=stone
+e row/1/s2/m/m electric-mining-drill 70,-15 resource=stone
+e ~a/b0 transport-belt 73,-17 S net=a
+e ~a/b1 transport-belt 73,-16 S net=a
+e ~a/b2 transport-belt 73,-15 S net=a
+e ~a/b3 transport-belt 73,-14 S net=a
+e ~a/b4 transport-belt 73,-13 S net=a
+e ~a/p1.b0 transport-belt 73,-5 W net=a
+e ~a/p1.b1 transport-belt 72,-5 W net=a
+e ~a/p1.b2 transport-belt 71,-5 W net=a
+e ~a/p1.b3 transport-belt 70,-5 W net=a
+e ~a/p1.b4 transport-belt 69,-5 W net=a
+e ~a/p1.b5 transport-belt 68,-5 W net=a
+e ~a/p1.b6 transport-belt 67,-5 W net=a

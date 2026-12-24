@@ -1,1 +1,11 @@
 parts = Literal<file="kw_flightpath_sour.ent"> @(0,0)
+port fresh: in water @(8,-36,w)
+port west: out water @(212,37,w)
+port east: out water @(212,37,e)
+port waterTap: in water @cells (213,50)
+port basic: in petroleum-gas @(143,101,w)
+port advanced: in petroleum-gas @(195,101,s)
+port acidWorks: out petroleum-gas @(214,47,e)
+port gasTap: in petroleum-gas @cells (213,50)
+net water: fresh -> west, east, waterTap
+net gas: basic, advanced -> gasTap, acidWorks

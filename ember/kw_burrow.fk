@@ -1,0 +1,6 @@
+module CopperUnderpass box (0,0) (0,5) {
+  port source: in copper-plate @(0,0,n) rate=7.5/s
+  port works: out copper-plate @(0,5,s) rate=7.5/s
+  net copper: source -> works
+}
+link = CopperUnderpass @(167,-60)

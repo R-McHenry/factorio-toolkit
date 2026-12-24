@@ -10,7 +10,7 @@ row = Stack<cell=Twin, recipe=advanced-circuit, a=plastic-bar, b=electronic-circ
 k1 = Assembler<entity=$m, recipe=copper-cable> @(149, 170)
 k2 = Assembler<entity=$m, recipe=copper-cable> @(149, 178)
 some = Keep<item=advanced-circuit, limit=200> @(162, 184)
-port cu: in copper-plate @(141, 165, w) rate=3.5/s
+port cu: in copper-plate @(141, 166, w) rate=3.5/s
 port gc: in electronic-circuit @(141, 170, w) rate=3/s
 port pl: in plastic-bar @(141, 172, w) rate=3/s
 port rc: out advanced-circuit @(141, 186, w) rate=1.5/s

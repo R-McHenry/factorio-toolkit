@@ -1,0 +1,16 @@
+fkp 3 kw_three_tunnels
+inst mill module origin -26,22 rot 0 box -27,-2,16,20
+inst mill/lifts literal origin -26,22 rot 0
+inst mill/press module origin -15,22 rot 0 box -1,-1,1,1
+inst mill/press/m literal origin -15,22 rot 0
+net mill/pipeLane
+net mill/plates
+e mill/lifts/AcrossCopper17 underground-belt -26,38 net=mill/plates ug=in
+e mill/lifts/AcrossCopper18 underground-belt -26,33 net=mill/plates ug=out
+e mill/lifts/AcrossSteel6 transport-belt -46,42 E net=mill/plates
+e mill/lifts/AcrossSteel8 underground-belt -45,42 E net=mill/plates ug=in
+e mill/lifts/AcrossSteel9 underground-belt -40,42 E net=mill/plates ug=out
+e mill/lifts/AcrossSteel10 underground-belt -39,42 E net=mill/plates ug=in
+e mill/lifts/AcrossSteel11 underground-belt -34,42 E net=mill/plates ug=out
+e mill/lifts/AcrossSteel12 underground-belt -32,42 E net=mill/plates ug=in
+e mill/lifts/AcrossSteel13 underground-belt -27,42 E net=mill/plates ug=out

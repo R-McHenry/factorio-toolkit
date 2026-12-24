@@ -1,0 +1,14 @@
+# Pull coal across the live ore tunnel. The two belts replace the old
+# northbound mixing belt and its filtered swing arm in the second order.
+module PitCross box (-14,68) (0,70) {
+  coal = Literal<file="kw_pitcross.ent"> @(0,0)
+  approach = Literal<file="kw_pitcross_side.ent"> @(0,0)
+  tunnel = Literal<file="kw_pressore_cross.ent"> @(-1,68)
+  port pit: in coal @(0,69,e)
+  port bank: out coal @(-14,70,w)
+  port drills: in iron-ore @(-1,70,s)
+  port mill: out iron-ore @(-1,68,n)
+  net fuel: pit -> bank
+  net ore: drills -> mill
+}
+crossing = PitCross @(0,0)

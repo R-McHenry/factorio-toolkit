@@ -1,0 +1,243 @@
+fkp 3 nuclear
+inst east module origin 445,66 rot 1 box -15,-34,14,-6
+inst east/a literal origin 445,66 rot 1
+inst north module origin 446,66 rot 0 box -15,-27,14,-6
+inst north/a literal origin 446,66 rot 0
+inst north/b1 literal origin 443,59 rot 0
+inst north/b2 literal origin 448,59 rot 0
+inst p1 module origin 485,65 rot 1 box 0,0,0,0
+inst p1/m literal origin 485,65 rot 1
+inst p2 module origin 485,67 rot 1 box 0,0,0,0
+inst p2/m literal origin 485,67 rot 1
+inst p3 module origin 485,69 rot 1 box 0,0,0,0
+inst p3/m literal origin 485,69 rot 1
+inst p4 module origin 485,71 rot 1 box 0,0,0,0
+inst p4/m literal origin 485,71 rot 1
+inst p5 module origin 484,73 rot 1 box 0,0,0,0
+inst p5/m literal origin 484,73 rot 1
+inst port_ module origin 463,84 rot 0 box -2,-2,1,1
+inst port_/p literal origin 463,84 rot 0
+inst r1 module origin 443,63 rot 0 box -2,-2,2,2
+inst r1/m literal origin 443,63 rot 0
+inst r2 module origin 448,63 rot 0 box -2,-2,2,2
+inst r2/m literal origin 448,63 rot 0
+inst r3 module origin 443,68 rot 0 box -2,-2,2,2
+inst r3/m literal origin 443,68 rot 0
+inst r4 module origin 448,68 rot 0 box -2,-2,2,2
+inst r4/m literal origin 448,68 rot 0
+inst south module origin 445,65 rot 2 box -15,-27,14,-6
+inst south/a literal origin 445,65 rot 2
+inst south/b1 literal origin 448,72 rot 2
+inst south/b2 literal origin 443,72 rot 2
+inst tap module origin 424,84 rot 0 box 0,0,1,0
+inst tap/l literal origin 424,84 rot 0
+inst west module origin 446,65 rot 3 box -15,-34,14,-6
+inst west/a literal origin 446,65 rot 3
+net cells
+net water
+cover power
+cover stands
+w 0 copper +stands/p420_86 west/a/98
+w 0 copper +stands/p432_49 west/a/97
+w 0 copper +stands/p459_82 east/a/97
+w 0 copper +stands/p460_49 east/a/98
+e +stands/p420_86 medium-electric-pole 420,86
+e +stands/p432_49 substation 432,49
+e +stands/p459_82 substation 459,82 S
+e +stands/p460_49 substation 460,49
+e east/a/1 heat-pipe 478,65 E
+e east/a/2 heat-pipe 478,66 E
+e east/a/3 heat-pipe 477,65 E
+e east/a/4 heat-pipe 477,66 E
+e east/a/5 heat-pipe 476,65 E
+e east/a/6 heat-pipe 476,66 E
+e east/a/7 heat-pipe 475,65 E
+e east/a/8 heat-pipe 475,66 E
+e east/a/9 heat-pipe 474,65 E
+e east/a/10 heat-pipe 474,66 E
+e east/a/11 heat-pipe 473,65 E
+e east/a/12 heat-pipe 473,66 E
+e east/a/13 heat-pipe 472,65 E
+e east/a/14 heat-pipe 472,66 E
+e east/a/15 heat-pipe 471,65 E
+e east/a/16 heat-pipe 471,66 E
+e east/a/17 heat-pipe 470,65 E
+e east/a/18 heat-pipe 470,66 E
+e east/a/19 heat-pipe 469,65 E
+e east/a/20 heat-pipe 469,66 E
+e east/a/21 heat-pipe 468,65 E
+e east/a/22 heat-pipe 468,66 E
+e east/a/23 heat-pipe 467,65 E
+e east/a/24 heat-pipe 467,66 E
+e east/a/25 heat-pipe 466,65 E
+e east/a/26 heat-pipe 466,66 E
+e east/a/27 heat-pipe 465,65 E
+e east/a/28 heat-pipe 465,66 E
+e east/a/29 heat-pipe 464,65 E
+e east/a/30 heat-pipe 464,66 E
+e east/a/31 heat-pipe 463,65 E
+e east/a/32 heat-pipe 463,66 E
+e east/a/33 heat-pipe 462,65 E
+e east/a/34 heat-pipe 462,66 E
+e east/a/35 heat-pipe 461,65 E
+e east/a/36 heat-pipe 461,66 E
+e east/a/37 heat-pipe 460,65 E
+e east/a/38 heat-pipe 460,66 E
+e east/a/39 heat-pipe 459,65 E
+e east/a/40 heat-pipe 459,66 E
+e east/a/41 heat-pipe 458,65 E
+e east/a/42 heat-pipe 458,66 E
+e east/a/43 heat-pipe 457,65 E
+e east/a/44 heat-pipe 457,66 E
+e east/a/45 heat-pipe 456,65 E
+e east/a/46 heat-pipe 456,66 E
+e east/a/47 heat-pipe 455,65 E
+e east/a/48 heat-pipe 455,66 E
+e east/a/49 heat-pipe 454,65 E
+e east/a/50 heat-pipe 454,66 E
+e east/a/51 heat-pipe 453,65 E
+e east/a/52 heat-pipe 453,66 E
+e east/a/53 heat-pipe 452,65 E
+e east/a/54 heat-pipe 452,66 E
+e east/a/55 heat-pipe 451,65 E
+e east/a/56 heat-pipe 451,66 E
+e east/a/57 heat-exchanger 477,67 S
+e east/a/58 heat-exchanger 477,64
+e east/a/59 steam-turbine 477,71 S
+e east/a/60 steam-turbine 477,76 S
+e east/a/61 steam-turbine 477,60
+e east/a/62 steam-turbine 477,55
+e east/a/63 heat-exchanger 474,67 S
+e east/a/64 heat-exchanger 474,64
+e east/a/65 steam-turbine 474,71 S
+e east/a/66 steam-turbine 474,76 S
+e east/a/67 steam-turbine 474,60
+e east/a/68 steam-turbine 474,55
+e east/a/69 heat-exchanger 471,67 S
+e east/a/70 heat-exchanger 471,64
+e east/a/71 steam-turbine 471,71 S
+e east/a/72 steam-turbine 471,76 S
+e east/a/73 steam-turbine 471,60
+e east/a/74 steam-turbine 471,55
+e east/a/75 heat-exchanger 468,67 S
+e east/a/76 heat-exchanger 468,64
+e east/a/77 steam-turbine 468,71 S
+e east/a/78 steam-turbine 468,76 S
+e east/a/79 steam-turbine 468,60
+e east/a/80 steam-turbine 468,55
+e east/a/81 heat-exchanger 465,67 S
+e east/a/82 heat-exchanger 465,64
+e east/a/83 steam-turbine 465,71 S
+e east/a/84 steam-turbine 465,76 S
+e east/a/85 steam-turbine 465,60
+e east/a/86 steam-turbine 465,55
+e east/a/87 heat-exchanger 462,67 S
+e east/a/88 heat-exchanger 462,64
+e east/a/89 steam-turbine 462,71 S
+e east/a/90 steam-turbine 462,76 S
+e east/a/91 steam-turbine 462,60
+e east/a/92 steam-turbine 462,55
+e east/a/93 pipe 479,64 E
+e east/a/94 pipe 479,65 E
+e east/a/95 pipe 479,66 E
+e east/a/96 pipe 479,67 E
+e east/a/97 substation 469,80 E
+e east/a/98 substation 469,52 E
+e west/a/1 heat-pipe 413,66 W
+e west/a/2 heat-pipe 413,65 W
+e west/a/3 heat-pipe 414,66 W
+e west/a/4 heat-pipe 414,65 W
+e west/a/5 heat-pipe 415,66 W
+e west/a/6 heat-pipe 415,65 W
+e west/a/7 heat-pipe 416,66 W
+e west/a/8 heat-pipe 416,65 W
+e west/a/9 heat-pipe 417,66 W
+e west/a/10 heat-pipe 417,65 W
+e west/a/11 heat-pipe 418,66 W
+e west/a/12 heat-pipe 418,65 W
+e west/a/13 heat-pipe 419,66 W
+e west/a/14 heat-pipe 419,65 W
+e west/a/15 heat-pipe 420,66 W
+e west/a/16 heat-pipe 420,65 W
+e west/a/17 heat-pipe 421,66 W
+e west/a/18 heat-pipe 421,65 W
+e west/a/19 heat-pipe 422,66 W
+e west/a/20 heat-pipe 422,65 W
+e west/a/21 heat-pipe 423,66 W
+e west/a/22 heat-pipe 423,65 W
+e west/a/23 heat-pipe 424,66 W
+e west/a/24 heat-pipe 424,65 W
+e west/a/25 heat-pipe 425,66 W
+e west/a/26 heat-pipe 425,65 W
+e west/a/27 heat-pipe 426,66 W
+e west/a/28 heat-pipe 426,65 W
+e west/a/29 heat-pipe 427,66 W
+e west/a/30 heat-pipe 427,65 W
+e west/a/31 heat-pipe 428,66 W
+e west/a/32 heat-pipe 428,65 W
+e west/a/33 heat-pipe 429,66 W
+e west/a/34 heat-pipe 429,65 W
+e west/a/35 heat-pipe 430,66 W
+e west/a/36 heat-pipe 430,65 W
+e west/a/37 heat-pipe 431,66 W
+e west/a/38 heat-pipe 431,65 W
+e west/a/39 heat-pipe 432,66 W
+e west/a/40 heat-pipe 432,65 W
+e west/a/41 heat-pipe 433,66 W
+e west/a/42 heat-pipe 433,65 W
+e west/a/43 heat-pipe 434,66 W
+e west/a/44 heat-pipe 434,65 W
+e west/a/45 heat-pipe 435,66 W
+e west/a/46 heat-pipe 435,65 W
+e west/a/47 heat-pipe 436,66 W
+e west/a/48 heat-pipe 436,65 W
+e west/a/49 heat-pipe 437,66 W
+e west/a/50 heat-pipe 437,65 W
+e west/a/51 heat-pipe 438,66 W
+e west/a/52 heat-pipe 438,65 W
+e west/a/53 heat-pipe 439,66 W
+e west/a/54 heat-pipe 439,65 W
+e west/a/55 heat-pipe 440,66 W
+e west/a/56 heat-pipe 440,65 W
+e west/a/57 heat-exchanger 414,64
+e west/a/58 heat-exchanger 414,67 S
+e west/a/59 steam-turbine 414,60
+e west/a/60 steam-turbine 414,55
+e west/a/61 steam-turbine 414,71 S
+e west/a/62 steam-turbine 414,76 S
+e west/a/63 heat-exchanger 417,64
+e west/a/64 heat-exchanger 417,67 S
+e west/a/65 steam-turbine 417,60
+e west/a/66 steam-turbine 417,55
+e west/a/67 steam-turbine 417,71 S
+e west/a/68 steam-turbine 417,76 S
+e west/a/69 heat-exchanger 420,64
+e west/a/70 heat-exchanger 420,67 S
+e west/a/71 steam-turbine 420,60
+e west/a/72 steam-turbine 420,55
+e west/a/73 steam-turbine 420,71 S
+e west/a/74 steam-turbine 420,76 S
+e west/a/75 heat-exchanger 423,64
+e west/a/76 heat-exchanger 423,67 S
+e west/a/77 steam-turbine 423,60
+e west/a/78 steam-turbine 423,55
+e west/a/79 steam-turbine 423,71 S
+e west/a/80 steam-turbine 423,76 S
+e west/a/81 heat-exchanger 426,64
+e west/a/82 heat-exchanger 426,67 S
+e west/a/83 steam-turbine 426,60
+e west/a/84 steam-turbine 426,55
+e west/a/85 steam-turbine 426,71 S
+e west/a/86 steam-turbine 426,76 S
+e west/a/87 heat-exchanger 429,64
+e west/a/88 heat-exchanger 429,67 S
+e west/a/89 steam-turbine 429,60
+e west/a/90 steam-turbine 429,55
+e west/a/91 steam-turbine 429,71 S
+e west/a/92 steam-turbine 429,76 S
+e west/a/93 pipe 412,67 W
+e west/a/94 pipe 412,66 W
+e west/a/95 pipe 412,65 W
+e west/a/96 pipe 412,64 W
+e west/a/97 substation 422,51 W
+e west/a/98 substation 422,79 W

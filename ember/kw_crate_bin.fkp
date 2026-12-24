@@ -1,8 +1,10 @@
 fkp 3 kw_crate_bin
-inst parts literal origin 0,0 rot 0
-e parts/1 long-handed-inserter 24,58 E connect_to_logistic_network=true filters='[{"index":1,"name":"electronic-circuit"}]' logistic_condition='{"comparator":">","constant":7,"first_signal":{"name":"splitter","type":"item"}}' use_filters=true
-e parts/2 transport-belt 22,58 E
-e parts/3 transport-belt 23,58 S
-e parts/4 transport-belt 23,59 W
-e parts/5 inserter 22,59 E
-e parts/6 small-electric-pole 24,59
+inst tap module origin 0,0 rot 0 box 22,58,24,59
+inst tap/line literal origin 0,0 rot 0
+net tap/boards
+e tap/line/1 long-handed-inserter 24,58 E connect_to_logistic_network=true filters='[{"index":1,"name":"electronic-circuit"}]' logistic_condition='{"comparator":">","constant":7,"first_signal":{"name":"splitter","type":"item"}}' use_filters=true
+e tap/line/2 transport-belt 22,58 E
+e tap/line/3 transport-belt 23,58 S
+e tap/line/4 transport-belt 23,59 W
+e tap/line/5 inserter 22,59 E
+e tap/line/6 small-electric-pole 24,59

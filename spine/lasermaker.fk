@@ -1,0 +1,21 @@
+# Lasers off the ends of the robots rib's feed belts, where steel, circuits and batteries come to a stop: for the far fields' ring. The wares rib makes them too, but not before the
+# first space packs bring requester chests, and from ten hours to fifteen the far copper lost its drills three times over.
+import Assembler from "machines.fk"
+param limit = 100
+module End<limit> box (0, 0) (4, 5) {
+  m = Assembler<entity=assembling-machine-2, recipe=laser-turret> @(1, 1)
+  l = Literal<file="ents/lasermaker.ent"> @(0, 0)
+  set out: connect_to_logistic_network = true
+  set out: logistic_condition = {first_signal: {type: item, name: laser-turret}, comparator: "<", constant: $limit}
+  port st_i, ee_i: in steel-plate | electric-engine-unit @(0, 4, w)
+  port gc_i, ba_i: in electronic-circuit | battery @(0, 5, w)
+  net st: st_i -> m.feed
+  net gc: gc_i -> m.feed
+  net ba: ba_i -> m.feed
+}
+end = End<limit=$limit> @(200, 212)
+port st, ee: in steel-plate | electric-engine-unit @(200, 216, w)
+port gc, ba: in electronic-circuit | battery @(200, 217, w)
+net st: st -> end.st_i
+net gc: gc -> end.gc_i
+net ba: ba -> end.ba_i

@@ -1,5 +1,9 @@
 fkp 3 kw_flightpath_paving
 inst parts literal origin 0,0 rot 0
+net finished
+net iron
+net masonry
+net waterline
 w 0 copper parts/5 parts/6
 w 0 copper parts/5 parts/13
 w 0 copper parts/6 parts/14

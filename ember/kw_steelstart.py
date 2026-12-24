@@ -32,7 +32,10 @@ def check(path, build=False):
         assert 'decon -18,62,-17,63' in plan and 'decon -30,62,-30,62' in plan
         for x,y in OLD:
             assert f'upgrade @{x},{y} ' not in plan
-        assert 'upgrade @-2,69 inserter fast-inserter' in plan
+        if 'coalMain: paste kw_pitcross.fkp' in plan:
+            assert 'clearCoal: decon -2,69,-1,69' in plan and 'when built clearCoal' in plan
+        else:
+            assert 'upgrade @-2,69 inserter fast-inserter' in plan
 
     layout = read_reading('history90_layout.json').layout
     cells, parts = {}, {}
@@ -69,13 +72,14 @@ def check(path, build=False):
     put(hopper,check_new=True)
     assert parts[-21,64][0]=='iron-chest'
     bins.append((-21,64))
-    # The shared chest press changes recipe after 65 seconds. Check the
+    # The shared chest press changes recipe on its assigned deadline. Check the
     # entire bill, even the two bins that the flight shop will need later.
     assert {(-21,64),(-60,53),(-78,50),(54,51)}<=set(bins)
     cost=cat.recipe('iron-chest')['ingredients'][0]['amount']
     assert len(bins)==len(set(bins))==9,bins
     assert f"recipe @-4,2 assembling-machine-1 iron-chest\n  carry iron-plate {len(bins)*cost} in @-4,2" in plan
-    assert f"when made iron-chest >= {len(bins)} or time >= 91m30s" in plan
+    deadline = '93m05s' if Path(path).name == 'kilnway-open.plan' else '91m30s'
+    assert f"when made iron-chest >= {len(bins)} or time >= {deadline}" in plan
     assert parts[-20,64][0]=='medium-electric-pole'
     assert parts[-7,54][0]=='roboport'
     assert abs(-21-(-7)) < 25 and abs(64-54)<25
@@ -118,7 +122,12 @@ def check(path, build=False):
 
     # The filtered arm drops coal on the right. Both ore belts feed from
     # the south and can only reach the left lane of the westbound trunk.
-    assert arm((-2,69),(-1,69),(-3,69),'coal')=='R'
+    if 'coalMain: paste kw_pitcross.fkp' in plan:
+        from kw_pitcross import crossing
+        crossing()
+        assert parts[-1,69][:2]==parts[-2,69][:2]==(BELT,12)
+    else:
+        assert arm((-2,69),(-1,69),(-3,69),'coal')=='R'
     trunk,route = path((-3,69),(-31,55),{'R':{'coal'}})
     assert set(OLD) <= route and trunk.get('R')=={'coal'} and not trunk.get('L')
     assert arm((-21,63),(-21,64),(-21,62))=='R'
@@ -127,8 +136,15 @@ def check(path, build=False):
     for x in (-32,-37):
         ore,feed = path((x,63),(-31,55),{'L':{'ore'},'R':{'ore'}})
         assert ore.get('L')=={'ore'} and not ore.get('R')
-    assert parts[-16,62][0]=='fast-inserter'
-    arm((-16,62),(-17,62),(-15,62))
+    if 'coreMine: paste kw_deepcut.fkp' in plan:
+        assert 'coalHand: decon -16,62,-16,62' in plan
+        assert 'when built burnerRow and built coalHand' in plan
+        assert parts[-16,62][:2]==(BELT,4)
+        assert parts[-16,63][:2]==(BELT,0)
+        assert parts[-17,62][:2]==(BELT,12)
+    else:
+        assert parts[-16,62][0]=='fast-inserter'
+        arm((-16,62),(-17,62),(-15,62))
     arm((-62,56),(-61,56),(-63,56),'coal')
     arm((-62,57),(-61,57),(-63,57),'coal')
     assert {(-61,56),(-61,57)} <= route

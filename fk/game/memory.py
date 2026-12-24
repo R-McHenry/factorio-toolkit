@@ -24,6 +24,7 @@ from __future__ import annotations
 import contextlib
 import os
 import struct
+import sys
 
 from ..geom import boundary
 from . import link, memory_map
@@ -33,6 +34,8 @@ from .reading import GHOST, ORDERED_OUT, STANDING
 __all__ = ["Memory", "Unreadable", "Moved", "of", "why_not", "drop", "failed"]
 
 _PAGE = 4096
+#: the most neighbouring pages one copy takes
+_RUN = 256
 _VM_READ, _QUERY = 0x0010, 0x0400
 _U64 = struct.Struct("<Q")
 _I64 = struct.Struct("<q")
@@ -56,7 +59,8 @@ class Moved(Unreadable):
 
 
 class _Process:
-    """Another process's memory, read a page at a time and kept until ``clear``."""
+    """Another process's memory, read a page at a time and kept until ``clear``: on Windows; what
+    is otherwise on Linux is in ``fk.game.memory_linux``."""
 
     def __init__(self, pid: int):
         import ctypes
@@ -81,19 +85,23 @@ class _Process:
             raise Unreadable(f"process {pid} does not say where its program is")
         self.base = first.value
         self._pages: dict = {}
-        self._buf = ctypes.create_string_buffer(_PAGE)
+        self._buf = ctypes.create_string_buffer(_RUN * _PAGE)
 
     def close(self):
         if self.handle:
             self._k.CloseHandle(self.handle)
             self.handle = None
 
+    def build(self) -> str:
+        """The build of the game that runs."""
+        return memory_map.build_of(self.copy(self.base, _PAGE))
+
     def clear(self):
         self._pages.clear()
 
     def copy(self, at: int, n: int) -> bytes:
         """``n`` bytes as they are now."""
-        buf = self._buf if n <= _PAGE else self._ct.create_string_buffer(n)
+        buf = self._buf if n <= _RUN * _PAGE else self._ct.create_string_buffer(n)
         got = self._ct.c_size_t()
         if not self._k.ReadProcessMemory(self.handle, at, buf, n, self._ct.byref(got)) \
                 or got.value != n:
@@ -117,7 +125,7 @@ class _Process:
         i = 0
         while i < len(need):
             j = i + 1
-            while j < len(need) and need[j] == need[j - 1] + 1 and j - i < 256:
+            while j < len(need) and need[j] == need[j - 1] + 1 and j - i < _RUN:
                 j += 1
             try:
                 b = self.copy(need[i] << 12, (j - i) << 12)
@@ -196,6 +204,49 @@ class _Process:
             node = self.u64(node + 0x10)
         return out
 
+    def deque(self, at, size: int) -> list:
+        """Where the members of a ``std::deque`` are, ``size`` bytes each, in order."""
+        blocks, room, first, n = struct.unpack("<QQQQ", self.read(at + 8, 32))
+        if n > _MOST or n and (not room or room & room - 1):
+            raise Unreadable(f"no queue at {at:#x}")
+        each = max(1, 16 // size)               # members in a block; the blocks go round
+        return [self.u64(blocks + 8 * (i // each & room - 1)) + i % each * size
+                for i in range(first, first + n)]
+
+    # -- what the compiler writes of a class ---------------------------------------------------
+
+    def classes(self, table: int, at) -> tuple:
+        """The names of the class whose virtual table is at ``table`` and of its bases, nearest
+        first."""
+        base = self.base
+
+        def name(rva):
+            b = self.read(base + rva + 16, 256)
+            return b[4:b.index(b"@@")].decode("ascii")          # .?AV<name>@@
+        _sig, _off, _cd, _type, chain = struct.unpack("<IIIii", self.read(self.u64(table - 8), 20))
+        count, bases = struct.unpack("<Ii", self.read(base + chain + 8, 8))
+        if not 0 < count < 200:
+            raise Unreadable(f"no class at {table:#x}")
+        return tuple(name(self.i32(base + self.i32(base + bases + 4 * i))) for i in range(count))
+
+    def turn(self, code: bytes):
+        """Where the object keeps the byte that a method returns, from the method's code: -1 where
+        it returns 0, None where it does something else."""
+        if code.startswith(b"\xc6\x02\x00\x48\x8b\xc2\xc3"):
+            return -1
+        if code[:3] == b"\x0f\xb6\x81" and code[7:13] == b"\x88\x02\x48\x8b\xc2\xc3":
+            return _U32.unpack_from(code, 3)[0]
+        if code[:3] == b"\x0f\xb6\x41" and code[4:10] == b"\x88\x02\x48\x8b\xc2\xc3":
+            return code[3]
+        return None
+
+
+def _open(pid: int) -> _Process:
+    if os.name == "nt":
+        return _Process(pid)
+    from .memory_linux import Process
+    return Process(pid)
+
 
 #: what comes of data that is not what it was taken for
 _MISREAD = (struct.error, UnicodeDecodeError, IndexError, KeyError, ZeroDivisionError)
@@ -207,9 +258,9 @@ class Memory:
     def __init__(self, pid: int, exe: str):
         self.pid = int(pid)
         self.at = memory_map.of(exe)
-        self.p = _Process(pid)
+        self.p = _open(pid)
         try:
-            build = memory_map.build_of(self.p.copy(self.p.base, _PAGE))
+            build = self.p.build()
             if build != self.at["build"]:
                 raise Unreadable(f"the game that runs is build {build}, its file is build "
                                  f"{self.at['build']}")
@@ -225,6 +276,8 @@ class Memory:
         self._classes: dict = {}
         #: what is so of the game for as long as it runs: its prototypes' kinds
         self.fixed: dict = {}
+        #: where things were at the last look: a guess that the next one starts from, and checks
+        self.last: dict = {}
         #: what a reading of one moment keeps for the next one of the same moment
         self.kept: dict = {}
         self._inside = 0
@@ -304,17 +357,7 @@ class Memory:
         what the compiler wrote beside the table for the game's own casts."""
         got = self._classes.get(table)
         if got is None:
-            p, base = self.p, self.p.base
-
-            def name(rva):
-                b = p.read(base + rva + 16, 256)
-                return b[4:b.index(b"@@")].decode("ascii")          # .?AV<name>@@
-            _sig, _off, _cd, _type, chain = struct.unpack("<IIIii", p.read(p.u64(table - 8), 20))
-            count, bases = struct.unpack("<Ii", p.read(base + chain + 8, 8))
-            if not 0 < count < 200:
-                raise Unreadable(f"no class at {table:#x}")
-            got = self._classes[table] = tuple(
-                name(p.i32(base + p.i32(base + bases + 4 * i))) for i in range(count))
+            got = self._classes[table] = self.p.classes(table, self.at)
         return got
 
     def form(self, *fields) -> tuple:
@@ -441,15 +484,26 @@ class Memory:
         return _CHUNK.unpack(self.p.read(chunk + self.at["Chunk.advancedTiles"], 2048)) \
             if chunk else ()
 
-    def _chain(self, node: int):
-        """The entities on one block of 2 by 2 tiles."""
-        p, after, entity = self.p, self.at["EntityConnector.nextOnTile"], \
-            self.at["EntityConnector.entity"]
+    def _on_blocks(self, surface: int, blocks) -> list:
+        """The entities on blocks of 2 by 2 tiles: their chains are followed side by side, a link
+        of each at a time."""
+        at, chunks, nodes = self.at, {}, []
+        for bx, by in blocks:
+            key = (bx >> 4, by >> 4)
+            if key not in chunks:
+                chunks[key] = self._heads(surface, *key)
+            if chunks[key] and (node := chunks[key][(bx & 15) * 16 + (by & 15)]):
+                nodes.append(node)
+        after, entity = at["EntityConnector.nextOnTile"], at["EntityConnector.entity"]
+        low, n = min(after, entity), abs(after - entity) + 8
+        u64, found = struct.Struct("<Q").unpack_from, {}
         for _ in range(_MOST):
-            if not node:
-                return
-            yield p.u64(node + entity)
-            node = p.u64(node + after)
+            if not nodes:
+                break
+            b = self.p.gather([node + low for node in nodes], n)
+            found.update((u64(b, i + entity - low)[0], None) for i in range(0, len(b), n))
+            nodes = [node for i in range(0, len(b), n) if (node := u64(b, i + after - low)[0])]
+        return list(found)
 
     def _turn(self, table: int, prototype: int):
         """How the class of a virtual table keeps its direction, from its own ``getDirection``:
@@ -458,19 +512,16 @@ class Memory:
         turn = self._turns.get(table)
         if turn is None:
             code_at = p.u64(table + at["slot Entity::getDirection"])
-            code, rva = p.read(code_at, 16), code_at - p.base
+            rva = code_at - p.base
             if rva == at["Turret::getDirection"]:
                 turn = "turret"
             elif rva == at["CargoBay::getDirection"]:
                 turn = "bay"
-            elif code.startswith(b"\xc6\x02\x00\x48\x8b\xc2\xc3"):          # it keeps none
-                turn = -1
-            elif code[:3] == b"\x0f\xb6\x81" and code[7:13] == b"\x88\x02\x48\x8b\xc2\xc3":
-                turn = _U32.unpack_from(code, 3)[0]
-            elif code[:3] == b"\x0f\xb6\x41" and code[4:10] == b"\x88\x02\x48\x8b\xc2\xc3":
-                turn = code[3]
             else:
-                raise Unreadable(f"{self._name(prototype)} keeps its direction in a way not known")
+                turn = p.turn(p.read(code_at, 16))
+                if turn is None:
+                    raise Unreadable(f"{self._name(prototype)} keeps its direction in a way not "
+                                     "known")
             self._turns[table] = turn
         return turn
 
@@ -514,27 +565,6 @@ class Memory:
             self._cells[k] = cell
         return self._cells[k]
 
-    def _seen(self, e: int, force_id: int):
-        """``(cell, name, direction, state)`` of an entity as a reading has it (X1); None for
-        what is not the force's or what a reading passes over."""
-        p, at = self.p, self.at
-        kind = p.u64(e) - p.base
-        if kind == at["TileGhost::`vftable'"]:
-            return None
-        ghost = kind == at["EntityGhost::`vftable'"]
-        body = p.u64(e + at["EntityGhost.innerEntity"]) if ghost else e
-        proto = p.u64(body + at["Entity.prototype"])
-        name = self._name(proto)
-        if not self._catalog.has_entity(name):
-            return None                 # ore, trees, robots: they need have no force at all
-        x, y = struct.unpack("<ii", p.read(e + at["Entity.position"], 8))
-        d = self._direction(body, proto)
-        cell = self._cell(name, x, y, d)
-        if cell is None or p.read(body + at["EntityWithOwner.forceID"], 1)[0] != force_id:
-            return None
-        out = p.u16(e + at["Entity.usageBitMask"]) & at["EntityUsageBitMask.TO_BE_DECONSTRUCTED"]
-        return cell, name, d, GHOST if ghost else ORDERED_OUT if out else STANDING
-
     def _force_id(self, force: str) -> int:
         return self.p.read(self.force(force) + self.at["ForceData.id"], 1)[0]
 
@@ -543,27 +573,57 @@ class Memory:
         ones that stand there, {(cell, name, direction)} of the ones that stand and are not
         ordered out)``. Only the ground under those cells is read: an entity covers its origin
         cell."""
+        p, at = self.p, self.at
         s, fid = self.surface(surface), self._force_id(force)
         want = {(tuple(c[:2]), n) for c, n in pieces}
+        names = {n for _c, n in want}
         ghosts, standing, facing = set(), set(), set()
-        chunks: dict = {}
-        for bx, by in {(c[0] >> 1, c[1] >> 1) for c, _n in want}:
-            key = (bx >> 4, by >> 4)
-            if key not in chunks:
-                chunks[key] = self._heads(s, *key)
-            heads = chunks[key]
-            for e in self._chain(heads[(bx & 15) * 16 + (by & 15)] if heads else 0):
-                got = self._seen(e, fid)
-                if got is None or got[:2] not in want:
-                    continue
-                cell, name, d, state = got
-                if state == GHOST:
-                    ghosts.add((cell, name))
-                else:
-                    standing.add((cell, name))
-                    if state == STANDING:
-                        facing.add((cell, name, d))
+        found = self._on_blocks(s, {(c[0] >> 1, c[1] >> 1) for c, _n in want})
+        # what every entity has, in one copy: ore and trees need have no force at all
+        proto, place, marks = at["Entity.prototype"], at["Entity.position"], at["Entity.usageBitMask"]
+        n = max(proto, place, marks) + 8
+        heads = p.gather(found, n) if found else b""
+        u64 = struct.Struct("<Q").unpack_from
+        ghost, tile = (at[k] + p.base for k in ("EntityGhost::`vftable'", "TileGhost::`vftable'"))
+        kinds = [u64(heads, i)[0] for i in range(0, len(heads), n)]
+        waits = [e for e, kind in zip(found, kinds) if kind == ghost]
+        # a ghost holds the entity it is to be
+        inner = _u64s(p, waits, at["EntityGhost.innerEntity"])
+        body = dict(zip(waits, inner))
+        body_is = dict(zip(inner, _u64s(p, inner, proto)))
+        named, mine = {}, []
+        for k, (e, kind) in enumerate(zip(found, kinds)):
+            if kind == tile:
+                continue
+            is_ = body_is[body[e]] if kind == ghost else u64(heads, k * n + proto)[0]
+            if is_ not in named:
+                named[is_] = self._name(is_)
+            if named[is_] in names:
+                mine.append((k * n, body.get(e), body.get(e) or e, is_))
+        owners = p.gather([b + at["EntityWithOwner.forceID"] for _i, _g, b, _is in mine], 1) \
+            if mine else b""
+        for (i, waiting, b, is_), owner in zip(mine, owners):
+            if owner != fid:
+                continue
+            x, y = struct.unpack_from("<ii", heads, i + place)
+            name, d = named[is_], self._direction(b, is_)
+            cell = self._cell(name, x, y, d)
+            if (cell, name) not in want:
+                continue
+            if waiting:
+                ghosts.add((cell, name))
+                continue
+            standing.add((cell, name))
+            if not struct.unpack_from("<H", heads, i + marks)[0] \
+                    & at["EntityUsageBitMask.TO_BE_DECONSTRUCTED"]:
+                facing.add((cell, name, d))
         return frozenset(ghosts), frozenset(standing), frozenset(facing)
+
+
+def _u64s(p, places, more: int) -> tuple:
+    """The number ``more`` bytes into each of ``places``."""
+    return struct.unpack(f"<{len(places)}Q", p.gather([a + more for a in places], 8)) \
+        if places else ()
 
 
 # -- a game's memory -------------------------------------------------------------------------------
@@ -622,10 +682,11 @@ def _differs(m: Memory, game) -> str:
 
 def of(game):
     """The memory of the game ``game`` is a handle on, or None where it is read through Lua: it
-    runs on another machine or another system, its build has no symbols, ``FK_MEMORY=0`` is set,
+    runs on another machine or another system, its build has no table, ``FK_MEMORY=0`` is set,
     or it did not agree with Lua about a few entities when it was opened."""
     pid = getattr(game, "pid", None)
-    if not pid or os.name != "nt" or os.environ.get("FK_MEMORY") == "0":
+    if not pid or not (os.name == "nt" or sys.platform.startswith("linux")) \
+            or os.environ.get("FK_MEMORY") == "0":
         return None
     got = _OPEN.get(pid)
     if got is None:

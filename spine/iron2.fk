@@ -1,16 +1,29 @@
-# The far iron patch in the east: four rows of drills, each row its own line to the ore trunk (make_iron2.py lays them), where
-# it joins a smelter column's own ore at a splitter, or feeds the fourth column.
+# The far iron patch in the east: four rows of drills, each row its own line to the ore trunk. The four rows are not worth the same (the southern
+# one is a third of the others) and steel lives on one column alone, so a balancer evens them on the way. Under the trunk two join a smelter
+# column's own ore; the third does too and the fourth feeds a column of its own, both by the way under the trunk that fe4.fk brings.
 import OreCell from "field.fk"
+import Rory4, Join from "joins.fk"
+import Port from "mall.fk"
 r1 = Stack<cell=OreCell, item=iron-ore, n=5> @(308, -43, rot 2)
 r2 = Stack<cell=OreCell, item=iron-ore, n=5> @(308, -50, rot 2)
 r3 = Stack<cell=OreCell, item=iron-ore, n=5> @(308, -57, rot 2)
 r4 = Stack<cell=OreCell, item=iron-ore, n=5> @(308, -64, rot 2)
-port o1: out iron-ore @(274, -43, w)
-port o2: out iron-ore @(274, -50, w)
-port o3: out iron-ore @(274, -57, w)
-port o4: out iron-ore @(274, -64, w)
-net a1: r1[-1].o -> o1
-net a2: r2[-1].o -> o2
-net a3: r3[-1].o -> o3
-net a4: r4[-1].o -> o4
-lines = Literal<file="ents/iron2.ent"> @(0, 0)
+bal = Rory4<item=iron-ore> @(160, 31, rot 3)
+j1 = Join @(104, 38)
+j2 = Join @(87, 38)
+p1 = Port @(145, 20)
+p2 = Port @(190, 10)
+p3 = Port @(232, -20)
+p4 = Port @(266, -52)
+port on1: out iron-ore @(104, 37, s) rate=9/s
+port on2: out iron-ore @(88, 37, s) rate=9/s
+port on3: out iron-ore @(76, 30, s) rate=9/s
+port on4: out iron-ore @(63, 31, s) rate=9/s
+net a1: r1[-1].o -> bal.i0
+net a2: r2[-1].o -> bal.i1
+net a3: r3[-1].o -> bal.i2
+net a4: r4[-1].o -> bal.i3
+net z1: bal.o0 -> on1
+net z2: bal.o1 -> on2
+net z3: bal.o2 -> on3
+net z4: bal.o3 -> on4

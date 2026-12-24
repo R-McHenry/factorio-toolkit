@@ -1,0 +1,60 @@
+fkp 3 synth
+inst b module origin 231,88 rot 0 box -1,-1,1,0
+inst b/m literal origin 231,88 rot 0
+inst hc1 module origin 262,121 rot 0 box -1,-1,1,1
+inst hc1/m literal origin 262,121 rot 0
+inst hc2 module origin 257,121 rot 0 box -1,-1,1,1
+inst hc2/m literal origin 257,121 rot 0
+inst hc3 module origin 252,121 rot 0 box -1,-1,1,1
+inst hc3/m literal origin 252,121 rot 0
+inst heavy module origin 254,109 rot 0 box -1,-1,1,1
+inst heavy/m literal origin 254,109 rot 0
+inst hs module origin 254,114 rot 2 box 0,-1,0,0
+inst hs/p literal origin 254,114 rot 2
+inst j module origin 154,153 rot 0 box 0,0,1,0
+inst j/s literal origin 154,153 rot 0
+inst lc1 module origin 246,121 rot 0 box -1,-1,1,1
+inst lc1/m literal origin 246,121 rot 0
+inst lc2 module origin 241,121 rot 0 box -1,-1,1,1
+inst lc2/m literal origin 241,121 rot 0
+inst lc3 module origin 236,121 rot 0 box -1,-1,1,1
+inst lc3/m literal origin 236,121 rot 0
+inst lc4 module origin 231,121 rot 0 box -1,-1,1,1
+inst lc4/m literal origin 231,121 rot 0
+inst light module origin 240,109 rot 0 box -1,-1,1,1
+inst light/m literal origin 240,109 rot 0
+inst ls module origin 240,114 rot 2 box 0,-1,0,0
+inst ls/p literal origin 240,114 rot 2
+inst pl1 module origin 236,133 rot 0 box -1,-1,1,1
+inst pl1/m literal origin 236,133 rot 0
+inst pl2 module origin 241,133 rot 0 box -1,-1,1,1
+inst pl2/m literal origin 241,133 rot 0
+inst pl3 module origin 246,133 rot 0 box -1,-1,1,1
+inst pl3/m literal origin 246,133 rot 0
+inst r1 module origin 235,95 rot 2 box -2,-2,2,2
+inst r1/m literal origin 235,95 rot 2
+inst r2 module origin 245,95 rot 2 box -2,-2,2,2
+inst r2/m literal origin 245,95 rot 2
+inst r3 module origin 255,95 rot 2 box -2,-2,2,2
+inst r3/m literal origin 255,95 rot 2
+inst r4 module origin 265,95 rot 2 box -2,-2,2,2
+inst r4/m literal origin 265,95 rot 2
+net coal
+net gas
+net heavy
+net heavy2
+net light
+net light2
+net plastic
+net starts
+net steam
+net water
+cover power
+cover stands
+e pl1/m/m chemical-plant 236,133 recipe=plastic-bar items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e pl2/m/m chemical-plant 241,133 recipe=plastic-bar items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e pl3/m/m chemical-plant 246,133 recipe=plastic-bar items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e r1/m/m oil-refinery 235,95 S recipe=coal-liquefaction items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e r2/m/m oil-refinery 245,95 S recipe=coal-liquefaction items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e r3/m/m oil-refinery 255,95 S recipe=coal-liquefaction items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'
+e r4/m/m oil-refinery 265,95 S recipe=coal-liquefaction items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'

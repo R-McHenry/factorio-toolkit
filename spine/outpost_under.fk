@@ -1,0 +1,2 @@
+# One port further on from the far stand, for the colony beyond the first one's reach, written by make_outpost.py: see there.
+under = Literal<file="ents/outpost_under.ent"> @(540, -8)

@@ -1,0 +1,37 @@
+# The two northern faces and the short spur supply the same furnace bank.
+# The adjacent old drill depletes early. Check the press from the bus alone.
+module StoneWorks box (61,-21) (77,8) {
+  near = Literal<file="kw_nearstone.ent"> @(0,0)
+  deep = Literal<file="kw_firebox_brick.ent"> @(0,0)
+  row = Literal<file="kw_pitstart.ent"> @(0,0)
+  feed = Literal<file="kw_quarry_line.ent"> @(0,0)
+  kilns = Literal<file="kw_quarry_fire.ent"> @(0,0)
+  press = Literal<file="kw_stonepress.ent"> @(0,0)
+  port north: out stone @cells (63,-19)
+  port face0: out stone @cells (66,-19)
+  port face1: out stone @cells (66,-16)
+  port face2: out stone @cells (66,-13)
+  port face3: out stone @cells (66,-10)
+  port face4: out stone @cells (66,-7)
+  port face5: out stone @cells (66,-4)
+  port fuel: in coal @cells (63,4)
+  port stoneBin: out stone @cells (66,0)
+  port brickBin: out stone-brick @cells (66,0)
+  port shop: in stone @cells (70,0)
+  port charge0: in stone @cells (70,6)
+  port heat0: in coal @cells (70,6)
+  port fired0: out stone-brick @cells (70,6)
+  port charge1: in stone @cells (72,6)
+  port heat1: in coal @cells (72,6)
+  port fired1: out stone-brick @cells (72,6)
+  port charge2: in stone @cells (74,6)
+  port heat2: in coal @cells (74,6)
+  port fired2: out stone-brick @cells (74,6)
+  port charge3: in stone @cells (76,6)
+  port heat3: in coal @cells (76,6)
+  port fired3: out stone-brick @cells (76,6)
+  net rock: north, face0, face1, face2, face3, face4, face5 -> shop rate=0.4/s, stoneBin rate=0.2/s, charge0 rate=0.5/s, charge1 rate=0.5/s, charge2 rate=0.5/s, charge3 rate=0.5/s
+  net coal: fuel -> heat0, heat1, heat2, heat3
+  net bricks: fired0, fired1, fired2, fired3 -> brickBin
+}
+quarry = StoneWorks @(0,0)

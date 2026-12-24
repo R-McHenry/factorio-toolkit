@@ -1,0 +1,21 @@
+4 trains, stations named apart: 144 (state, fatal move) pairs, all of them
+  none   locked up 144 of 144;  every train had the model's booking in 144
+  guard  locked up   0 of 144;  every train had the model's booking in 0
+  half   locked up  72 of 144;  every train had the model's booking in 0
+  late   locked up 144 of 144;  every train had the model's booking in 144
+  257 s
+4 trains, stations called A and B: 144 (state, fatal move) pairs, all of them
+Traceback (most recent call last):
+  File "/home/user/work/guard/t_near.py", line 22, in <module>
+    game.play('2m'); A = wire.snap(); game.play('1m'); B = wire.snap()
+    ^^^^^^^^^^^^^^^
+  File "/home/user/work/guard/game.py", line 23, in play
+    subprocess.run([sys.executable, '-m', 'fk', 'sim', 'play', p, '--fresh', '--record', 'k', '--folder', FOLDER], capture_output=True, text=True, timeout=300, check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python3.12', '-m', 'fk', 'sim', 'play', '/home/user/work/guard/.end.plan', '--fresh', '--record', 'k', '--folder', '/home/user/work/guard/gamefolder']' returned non-zero exit status 2.
+5 trains, stations named apart: 504 (state, fatal move) pairs, all of them
+  none   locked up 504 of 504;  every train had the model's booking in 504
+  guard  locked up 216 of 504;  every train had the model's booking in 0
+  472 s
+5 trains, stations called A and B: 504 (state, fatal move) pairs, all of them

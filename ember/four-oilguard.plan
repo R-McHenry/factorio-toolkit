@@ -1,0 +1,92 @@
+from kilnway_rim497a
+# The orbital construction orders already exist. Rebind the intake to the carried ghosts.
+[
+  game --file kw_threat.lua
+  game --file kw_oilscreen.lua
+  game --file platform.lua state name=Kilnway
+  game --file kw_cargo.lua supply
+  read -15,-13,15,25 on platform-1
+  game --file kw_rimfill.lua fill
+  intake: paste kw_cargo_intake.fkp @0,0 ghosts on platform-1
+  when built intake
+  rimClear: decon -4,-11,4,-10 on platform-1
+  when built rimClear
+  game --file kw_rimfill.lua order
+]
+on modules repeat 95s when have advanced-circuit >= 15 do game --file kw_restock.lua productivity-module advanced-circuit 15 260,76 260,79 260,82 260,85
+on purpleSteel repeat 174s when have steel-plate >= 180 do game --file kw_restock.lua electric-furnace steel-plate 40 253,107 253,110 253,113
+on fuelReserve repeat 380s when have uranium-fuel-cell >= 25 do carry uranium-fuel-cell 5 in @-12,-11 --inventory fuel
+[
+  when research space-science-pack
+  orbitScience: paste kw_cargo_orbit.fkp @0,0 ghosts on platform-1
+  request @311,91 cargo-landing-pad space-science-pack=600
+  request @11,-1 requester-chest military-science-pack=12 chemical-science-pack=100 production-science-pack=24 utility-science-pack=24 space-science-pack=60 automation-science-pack=40 logistic-science-pack=40
+]
+on intakeFilters repeat 45s when time >= 505m do game --file kw_cargo.lua filters
+on spaceMetal repeat 59s when have steel-plate >= 80 and have space-platform-foundation < 230 do game --file kw_restock.lua space-platform-foundation steel-plate 100 346,176 352,176 304,108
+on plasticCoal repeat 57s when have coal >= 100 do game --file kw_restock.lua plastic-bar coal 50 98,96 102,96 106,96
+on moreNuclear repeat 170s when have iron-plate >= 85 and have uranium-fuel-cell < 250 do game --file kw_restock.lua uranium-fuel-cell iron-plate 75 443,56
+on blueBoards repeat 72s when have advanced-circuit >= 9 do game --file kw_restock.lua processing-unit advanced-circuit 10 270,14 270,17 270,20
+on boiler repeat 130s when alert no-fuel boiler >= 2 and have rocket-fuel >= 120 do (
+  carry rocket-fuel 14 in @17,82 --inventory fuel
+  carry rocket-fuel 14 in @17,86 --inventory fuel
+  carry rocket-fuel 14 in @20,82 --inventory fuel
+  carry rocket-fuel 14 in @20,86 --inventory fuel
+  carry rocket-fuel 14 in @23,82 --inventory fuel
+  carry rocket-fuel 14 in @23,86 --inventory fuel
+  carry rocket-fuel 14 in @26,82 --inventory fuel
+  carry rocket-fuel 14 in @26,86 --inventory fuel
+  carry rocket-fuel 14 in @29,82 --inventory fuel
+  carry rocket-fuel 14 in @29,86 --inventory fuel
+  carry rocket-fuel 14 in @32,82 --inventory fuel
+  carry rocket-fuel 14 in @32,86 --inventory fuel
+  carry rocket-fuel 14 in @35,82 --inventory fuel
+  carry rocket-fuel 14 in @35,86 --inventory fuel
+  carry rocket-fuel 14 in @38,82 --inventory fuel
+  carry rocket-fuel 14 in @38,86 --inventory fuel
+)
+# The shops consume the four feeds in parallel. Release full furnaces while
+# the copper belt is backed up. Leave a plate reserve in each stack.
+on attacks repeat 77s when have land-mine >= 60 and robots construction idle >= 50 do game --file kw_assault.lua sweep
+on coalBombs repeat 75s when have land-mine < 1550 do game --file kw_restock.lua explosives coal 40 4,-39 4,-45
+on acidBombs repeat 72s when have land-mine < 1650 do game --file kw_restock.lua explosives sulfur 40 4,-39 4,-45
+on mineSteel repeat 70s when have land-mine < 1550 do game --file kw_restock.lua land-mine steel-plate 20 0,-39 0,-45 8,-39 8,-45
+on coalStore repeat 75s when have coal < 350 do carry coal 140 out @54,51
+on eastAcid repeat 120s when have iron-plate >= 60 do game --file kw_restock.lua sulfuric-acid iron-plate 25 221,32
+on skirt repeat 90s when have land-mine >= 100 do game --file kw_ridge_contact.lua skirt
+on inner repeat 120s when have land-mine >= 35 do game --file kw_ridge_contact.lua works
+on quarry repeat 75s when have land-mine >= 36 do game --file kw_ridge_contact.lua pit
+on flank repeat 90s when have land-mine >= 35 do game --file kw_ridge_contact.lua mill
+on sulfurEast repeat 71s when have sulfur < 120 and have land-mine < 1250 do (
+  carry sulfur 46 out @213,50
+  carry sulfur 30 out @217,32
+)
+on oilApproach repeat 39s when time >= 505m and have land-mine >= 60 do game --file kw_ridge_contact.lua oil
+on boilerApproach repeat 60s when time >= 505m and have land-mine >= 60 do game --file kw_ridge_contact.lua steam
+on extraSteel repeat 161s when have steel-plate < 350 do (
+  carry steel-plate 90 out @487,-56
+  carry steel-plate 90 out @475,-52
+  carry steel-plate 90 out @468,-58
+)
+[
+  at 505m
+  game --file kw_threat.lua
+  game --file kw_rimfill.lua scan
+  game --file kw_oilscreen.lua
+  at 512m
+  game --file kw_threat.lua
+  game --file kw_rimfill.lua scan
+  game --file platform.lua state name=Kilnway
+  at 516m
+  game --file kw_threat.lua
+  game --file kw_rimfill.lua scan
+  game --file platform.lua state name=Kilnway
+  at 521m55s
+  game --file kw_threat.lua
+  game --file kw_rimfill.lua scan
+  game --file platform.lua state name=Kilnway
+  read -15,-13,15,25 on platform-1
+  read -380,-311,590,275
+  save kilnway_oilguard522c
+]
+end 522m

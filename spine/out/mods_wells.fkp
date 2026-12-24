@@ -1,0 +1,82 @@
+fkp 3 wells
+inst over stack origin 224,107 rot 2
+inst over/0 module origin 224,107 rot 2 box 0,0,10,0
+inst over/0/p literal origin 224,107 rot 2
+inst over/1 module origin 213,107 rot 2 box 0,0,10,0
+inst over/1/p literal origin 213,107 rot 2
+inst over/2 module origin 202,107 rot 2 box 0,0,10,0
+inst over/2/p literal origin 202,107 rot 2
+inst port_ module origin 208,129 rot 0 box -2,-2,1,1
+inst port_/p literal origin 208,129 rot 0
+inst up stack origin 225,236 rot 3
+inst up/0 module origin 225,236 rot 3 box 0,0,10,0
+inst up/0/p literal origin 225,236 rot 3
+inst up/1 module origin 225,225 rot 3 box 0,0,10,0
+inst up/1/p literal origin 225,225 rot 3
+inst up/2 module origin 225,214 rot 3 box 0,0,10,0
+inst up/2/p literal origin 225,214 rot 3
+inst up/3 module origin 225,203 rot 3 box 0,0,10,0
+inst up/3/p literal origin 225,203 rot 3
+inst up/4 module origin 225,192 rot 3 box 0,0,10,0
+inst up/4/p literal origin 225,192 rot 3
+inst up/5 module origin 225,181 rot 3 box 0,0,10,0
+inst up/5/p literal origin 225,181 rot 3
+inst up/6 module origin 225,170 rot 3 box 0,0,10,0
+inst up/6/p literal origin 225,170 rot 3
+inst up/7 module origin 225,159 rot 3 box 0,0,10,0
+inst up/7/p literal origin 225,159 rot 3
+inst up/8 module origin 225,148 rot 3 box 0,0,10,0
+inst up/8/p literal origin 225,148 rot 3
+inst up/9 module origin 225,137 rot 3 box 0,0,10,0
+inst up/9/p literal origin 225,137 rot 3
+inst up/10 module origin 225,126 rot 3 box 0,0,10,0
+inst up/10/p literal origin 225,126 rot 3
+inst w1 module origin 168,239 rot 1 box -1,-1,1,1
+inst w1/m literal origin 168,239 rot 1
+inst w2 module origin 173,244 rot 1 box -1,-1,1,1
+inst w2/m literal origin 173,244 rot 1
+inst w3 module origin 176,236 rot 2 box -1,-1,1,1
+inst w3/m literal origin 176,236 rot 2
+inst w4 module origin 176,241 rot 3 box -1,-1,1,1
+inst w4/m literal origin 176,241 rot 3
+inst w5 module origin 186,240 rot 1 box -1,-1,1,1
+inst w5/m literal origin 186,240 rot 1
+inst w6 module origin 192,238 rot 1 box -1,-1,1,1
+inst w6/m literal origin 192,238 rot 1
+net ca
+net cb
+net cc
+net over/0/a
+net over/1/a
+net over/2/a
+net over/mate0.0
+net over/mate0.1
+net up/0/a
+net up/1/a
+net up/2/a
+net up/3/a
+net up/4/a
+net up/5/a
+net up/6/a
+net up/7/a
+net up/8/a
+net up/9/a
+net up/10/a
+net up/mate0.0
+net up/mate0.1
+net up/mate0.2
+net up/mate0.3
+net up/mate0.4
+net up/mate0.5
+net up/mate0.6
+net up/mate0.7
+net up/mate0.8
+net up/mate0.9
+cover power
+cover stands
+e w1/m/m pumpjack 168,239 E items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1}]}}]'
+e w2/m/m pumpjack 173,244 E items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1}]}}]'
+e w3/m/m pumpjack 176,236 S items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1}]}}]'
+e w4/m/m pumpjack 176,241 W items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1}]}}]'
+e w5/m/m pumpjack 186,240 E items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1}]}}]'
+e w6/m/m pumpjack 192,238 E items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":2,"stack":0},{"inventory":2,"stack":1}]}}]'

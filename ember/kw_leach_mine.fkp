@@ -1,6 +1,7 @@
 fkp 3 kw_leach_mine
 inst mine module origin 417,66 rot 0 box 0,0,24,49
 inst mine/field literal origin 417,66 rot 0
+net mine/extraction
 e mine/field/1 electric-mining-drill 422,102 S
 e mine/field/2 electric-mining-drill 422,106
 e mine/field/3 electric-mining-drill 422,110 S

@@ -1,6 +1,7 @@
 fkp 3 kw_headwater_coal
 inst source module origin 51,26 rot 0 box -3,0,30,13
 inst source/tap literal origin 51,26 rot 0
+net source/coal
 w 0 copper source/tap/32 source/tap/33
 w 0 copper source/tap/33 source/tap/34
 e source/tap/1 inserter 51,26 W

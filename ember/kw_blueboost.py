@@ -25,7 +25,7 @@ ARM=(-18,10)
 ORDER="""# Five pickups send engines over the science belt to the robot provider.
 # The first and third are upstream of the starter machines.
 [
-  at 103m
+  at 95m
   when done hatchery
   motorQueue: paste kw_blueboost.fkp @0,0 ghosts strict
   wire @-16,10 passive-provider-chest @-18,13 long-handed-inserter red
@@ -48,15 +48,13 @@ ORDER="""# Five pickups send engines over the science belt to the robot provider
   decon -43,13,-43,13
 ]
 """
-PRIME="""# The six upstream engines fill with gears and pipes first. Give the
-# reserve steel to those presses and keep 45 plates for the next port.
-on motorSteel repeat 60s when time >= 110m and done westMotors and made roboport >= 2 and free steel-plate >= 63 and flow engine-unit < 0.35/s and (robots construction < 850 or flow chemical-science-pack < 0.32/s) do [
-  carry steel-plate 3 in @-43,15
-  carry steel-plate 3 in @-40,15
-  carry steel-plate 3 in @-37,15
-  carry steel-plate 3 in @-34,15
-  carry steel-plate 3 in @-31,15
-  carry steel-plate 3 in @-28,15
+PRIME="""# Keep 45 plates for the next port and request up to three per press.
+on motorSteel repeat 60s when time >= 110m and done westMotors and made roboport >= 2 and free steel-plate >= 63 and flow engine-unit < 0.35/s and (robots construction < 850 or flow chemical-science-pack < 0.32/s) do game --file kw_restock.lua engine-unit steel-plate 3 -43,15 -40,15 -37,15 -34,15 -31,15 -28,15
+# Both presses feed the same mixed belt. Each engine needs two plates
+# for its gear and two more for pipes. Maintain up to 24 sets a minute.
+on motorParts repeat 60s when time >= 102m and flow engine-unit < 24/min and (robots construction < 850 or flow chemical-science-pack < 20/min) do [
+  game --file kw_restock.lua iron-gear-wheel iron-plate 48 -10,20
+  game --file kw_restock.lua pipe iron-plate 48 -10,16
 ]
 """
 
@@ -68,15 +66,15 @@ def paired_steel():
     """Rescue every blocked iron output independently until its belt takes over.
 
     The mixed opening left 593 iron plates on six idle machines at 123m50.
-    Each dispatch releases 50 plates and orders 40 at its paired steel oven.
-    The remaining ten plates stay in circulation for missing inserters.
+    Each dispatch releases 50 plates and orders 20 at its paired steel oven.
+    The remaining thirty plates stay in circulation for presses and inserters.
     """
     seed=['# When the transfer arms lag, lift full iron output into its own steel oven.']
     for i,x in enumerate(PAIRS):
         seed.extend([
-            f'on pairedIron{-x} repeat 150s when time >= {98+i//4}m{15*(i%4):02d}s and done bank and finished @{x},53 >= 60 and finished @{x},48 < 10 do [',
+            f'on pairedIron{-x} repeat 360s when time < 128m and time >= {98+i//4}m{15*(i%4):02d}s and done bank and finished @{x},53 >= 60 and finished @{x},48 < 10 do [',
             f'  carry iron-plate 50 out @{x},53',
-            f'  carry iron-plate 40 in @{x},48 --inventory crafter_input',
+            f'  carry iron-plate 20 in @{x},48 --inventory crafter_input',
             ']',
         ])
     return '\n'.join(seed)+'\n'

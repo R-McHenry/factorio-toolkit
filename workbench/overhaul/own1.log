@@ -1,0 +1,11 @@
+logistic-science-pack 30 things, 35 machines
+Own_bob_tin_plate: 5 things, their modules alone take 295 tiles
+   35x20 {'modules': 5, 'machines': 5, 'nets': 10, 'looked': 5081, 'shared': 0} complete 8.7 s
+Own_bob_tin_plate: 35x20 = 700 tiles, in ['coal', 'angels-ore6'], out ['bob-tin-plate', 'angels-slag', 'bob-quartz', 'angels-stone-crushed'], 9 s
+Own_iron_plate: 2 things, their modules alone take 112 tiles
+   22x12 {'modules': 2, 'machines': 4, 'nets': 4, 'looked': 171, 'shared': 0} complete 2.5 s
+Own_iron_plate: 22x12 = 264 tiles, in ['angels-ore1'], out ['iron-plate', 'angels-stone-crushed'], 2 s
+Own_angels_solid_carbon: 4 things, their modules alone take 140 tiles
+   20x17 {'modules': 4, 'machines': 4, 'nets': 6, 'looked': 423, 'shared': 0} complete 1.2 s
+Own_angels_solid_carbon: 20x17 = 340 tiles, in ['water', 'coal'], out ['angels-solid-carbon'], 2 s
+Own_bob_solder: 9 things, their modules alone take 572 tiles

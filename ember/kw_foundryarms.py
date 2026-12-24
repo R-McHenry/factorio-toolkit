@@ -64,7 +64,7 @@ def build():
     p.put(ARM,-14,44,cap('S','fast-inserter',24))
     p.row(-14,-13,43)
     p.pole(-13,44)
-    p.save(FAST)
+    p.save(FAST, Path(FAST+'.fk').read_text())
 
 
 def legacy_loader():

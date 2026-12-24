@@ -1,0 +1,74 @@
+fkp 3 kw_magazines
+inst first module origin 360,132 rot 0 box -7,-2,7,5
+inst first/base module origin 360,132 rot 0 box -1,-1,1,1
+inst first/base/m literal origin 360,132 rot 0
+inst first/left module origin 356,132 rot 0 box -1,-1,1,1
+inst first/left/m literal origin 356,132 rot 0
+inst first/racks literal origin 360,132 rot 0
+inst first/rear module origin 360,136 rot 0 box -1,-1,1,1
+inst first/rear/m literal origin 360,136 rot 0
+inst first/right module origin 364,132 rot 0 box -1,-1,1,1
+inst first/right/m literal origin 364,132 rot 0
+inst second module origin 360,142 rot 0 box -7,-2,7,5
+inst second/base module origin 360,142 rot 0 box -1,-1,1,1
+inst second/base/m literal origin 360,142 rot 0
+inst second/left module origin 356,142 rot 0 box -1,-1,1,1
+inst second/left/m literal origin 356,142 rot 0
+inst second/racks literal origin 360,142 rot 0
+inst second/rear module origin 360,146 rot 0 box -1,-1,1,1
+inst second/rear/m literal origin 360,146 rot 0
+inst second/right module origin 364,142 rot 0 box -1,-1,1,1
+inst second/right/m literal origin 364,142 rot 0
+net first/blanks
+net first/eastStock
+net first/rearStock
+net first/westStock
+net second/blanks
+net second/eastStock
+net second/rearStock
+net second/westStock
+w 0 copper first/racks/1 first/racks/3
+w 0 copper first/racks/2 first/racks/4
+w 0 copper first/racks/3 first/racks/4
+w 0 copper first/racks/4 first/racks/5
+w 0 copper first/racks/5 second/racks/2
+w 0 copper second/racks/1 second/racks/3
+w 0 copper second/racks/2 second/racks/4
+w 0 copper second/racks/3 second/racks/4
+w 0 copper second/racks/4 second/racks/5
+e first/base/m/m assembling-machine-2 360,132 recipe=firearm-magazine
+e first/left/m/m assembling-machine-2 356,132 recipe=piercing-rounds-magazine
+e first/racks/1 small-electric-pole 356,130
+e first/racks/2 small-electric-pole 364,130
+e first/racks/3 small-electric-pole 358,133
+e first/racks/4 small-electric-pole 362,133
+e first/racks/5 small-electric-pole 362,137
+e first/racks/6 inserter 358,132 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":950,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e first/racks/7 inserter 362,132 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":950,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e first/racks/8 inserter 360,134 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":950,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e first/racks/9 inserter 354,132 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":950,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e first/racks/10 inserter 366,132 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":950,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e first/racks/11 inserter 362,136 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":950,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e first/racks/12 passive-provider-chest 353,132 bar=2
+e first/racks/13 passive-provider-chest 367,132 bar=2
+e first/racks/14 passive-provider-chest 363,136 bar=2
+e first/rear/m/m assembling-machine-2 360,136 recipe=piercing-rounds-magazine
+e first/right/m/m assembling-machine-2 364,132 recipe=piercing-rounds-magazine
+e second/base/m/m assembling-machine-2 360,142 recipe=firearm-magazine
+e second/left/m/m assembling-machine-2 356,142 recipe=piercing-rounds-magazine
+e second/racks/1 small-electric-pole 356,140
+e second/racks/2 small-electric-pole 364,140
+e second/racks/3 small-electric-pole 358,143
+e second/racks/4 small-electric-pole 362,143
+e second/racks/5 small-electric-pole 362,147
+e second/racks/6 inserter 358,142 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":950,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e second/racks/7 inserter 362,142 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":950,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e second/racks/8 inserter 360,144 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":950,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e second/racks/9 inserter 354,142 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":950,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e second/racks/10 inserter 366,142 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":950,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e second/racks/11 inserter 362,146 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":950,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+e second/racks/12 passive-provider-chest 353,142 bar=2
+e second/racks/13 passive-provider-chest 367,142 bar=2
+e second/racks/14 passive-provider-chest 363,146 bar=2
+e second/rear/m/m assembling-machine-2 360,146 recipe=piercing-rounds-magazine
+e second/right/m/m assembling-machine-2 364,142 recipe=piercing-rounds-magazine

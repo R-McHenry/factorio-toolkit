@@ -122,3 +122,93 @@ do: the make script writes `out/NAME_floor.lua` (cells, spans, holes; less the m
   it): the pole that was to feed the second far port stood six cells beyond the first one's robots. `lab/reach.py` works it out from the plan.
 - A silo loads what a ship asks only when a whole rocket load of the item is in stock (one foundry of five never comes, and the ship waits for ever); the request slot's custom minimum payload (minimum_delivery_count) sends what there is. fk's platform words and docs say nothing of it.
 - Two layouts compiled one round the other can cut each other's underground pipes: a pipe that goes down in the column under which a standing pair runs takes its partner, and both lines are dead. Neither compile, judge nor paste says so (Fulgora's boilers had no water for six hours). `lab/cut.py` looks for it in all the plan pastes.
+- One net's search stops at 60,000 cells and says so as "cannot reach ['g0']; it is shut out of the area of ...", which sent me looking for a wall for two hours: a
+  field 440 cells away simply needs `Options(work=3_000_000)`. SPEC U5 has it reported as *limited by setting*. Expected: that, with the setting's name.
+- The router measures every dive at the plain belt's reach, whatever tier the net is given (`problem.py`, `ug="yellow"`): with `tier="fast-transport-belt"`
+  four rows are crossed and five are not, though the fast pair spans six. Expected: the reach of the tier.
+- An output port on the bare half of a splitter is "nowhere to start from": a tap needs a row of belt behind it before the router can take it on.
+- A module's box is shut to nets written outside it unless `cross` names it: right, but a staircase of splitters among lanes needs `cross=("*",)` for every net.
+- The whole bus as one design takes the router over seven minutes, a section of 24 rows ten seconds. Expected: a word on it in `help compile`.
+- A loop that is counted by a tile has no end, and N9 asks every sushi net for one: the finding stands on every ring. (N11 has loops only by way of a buffer.)
+- The judge's `unchecked` found a reader's tile that faced against its belt, which had been in the design for a week. More of that.
+- A roboport's own `request` for construction robots brings none; a hand beside it does.
+- `made`, `have`, `used`, `stands`, `ghosts`, `finished` and the alerts see Nauvis only, and nothing says so when a plan asks them of another planet.
+- A resume with 780 checkpoints in the folder took three minutes before the first line ran. Expected: the newest valid one found by its name, or old ones pruned.
+- A sushi loop's net with one more driver on it (the belt that takes rubbish off the loop, a hand between) never came back from the router; as one placed module with
+  a consuming port it takes seconds. Expected: a finding after some time, with the pair it is working on.
+- A collector or a turret as `ents/single.ent` in a module with an `@cells` port joins a net by a hand of another module: the best news of the week. It is not in the help.
+- "cannot reach ['g0']" for a consumer that stands *upstream* of the only driver of its item, on a belt that is already placed. Expected: "ice.feed lies upstream of c1".
+- A port called `field` or `rounds` at a placed loop's tile works as its driver; that a loop may be driven at any tile is not in the help either.
+- `fk alerts` lists ghosts out of reach, not trees: a belt's ghost stood on under a tree that was ordered out but stood a quarter cell outside the port's square. Expected:
+  the tree under `out-of-reach`, or the ghost with what blocks it.
+- `write_layout`, `complete` and `fk paste` take a copper wire longer than its poles allow (big to small, 7.9 of 7.5) without a word, and the game drops it. Expected: a finding at
+  the compile, or a line in the paste's table.
+- `when built NAME` that waits for long says nothing on the play's log or in `sim status`; what holds it (one ghost, its cell) is known to the play. Expected: a line after ten minutes.
+- A paste over a chunk that is not generated yet is refused whole, for a corner of its box that nothing of it stands on, and then `built NAME` is true at once: the plan went on, cut the near
+  copper's belts for a join to a line that was not there, and starved for an hour. Expected: a refused paste is not built (or stops the play), and the chunks asked for are those under its pieces.
+- A checkpoint's key holds the condition of every top-level `on` line from tick 0, and its action from the first time it fired: a word added to one condition at the end of the plan threw a five-hour
+  replay back to the start, a technology added to a list that had fired at 4h38 threw it back to there. Expected: a trigger counts from its first firing, or `sim play` says which line cost the checkpoint.
+- Old checkpoints are never thrown away, and each start reads them all: 398 files, 2.2 GB, three minutes before the first look.
+
+## A buffer made of belts is not cut like one made of a chest
+`lab/loop/loop.fk`: a sushi ring as a `module Loop buffer`, with `put` and `take` over its box and `count` as its wire port, so that producers and consumers
+join it as they join a chest. `python lab/loop/try.py NAME` compiles the three examples here.
+- `split_chest`: a chest, one net on and a net off for each of two consumers, the router's hands. Complete.
+- `split_ring`: the same with the ring for the chest. `leak o1 o1 reaches the right lane of ~o2/b0`: the first net off is followed along the ring's own
+  belts to where the second leaves it. Expected: M32 and M34, the flow cut at a buffer's port whatever stands on it; the ring's belts judged as the buffer's inside.
+- One net off that names every consumer compiles, with `sushi-end` for each hand that takes off the ring for a maker (three findings; a chest in a like use gives
+  one). I take these to have the same cause; not traced in the code. What I do: any number of nets on, one net off.
+
+## A net for each taker fails where the hands are placed in the design
+`python lab/loop/try.py split_hands`: `split_chest` with its hands in a Literal. `leak o1 o1 is dropped into pipe/m/m, which is a connection of o2 only`, and the other
+way round: each net takes both hands at the chest for its own. An assembler's product to two chests does the same. Expected: a hand that drops into a port of only one of the
+nets is that net's, or a finding that says the hands are the matter. What I do: one net naming both takers.
+
+## A cells port over a hole counts the hole
+A cells port is a filled rectangle (M17), so the port of a ring covers its middle too. A machine in there counts as touching the ring: with its hand onto the ring left out the
+compile is still complete. Expected: a port that may list its cells, or one that counts only cells where the module has something. What I do: makers outside the ring, or a look at the hands inside.
+
+## A module's belt that runs on into another net's belt goes unsaid
+`mall2.fk` at f644d65: `OntoFour` (four hands along a line that ends at the last hand), placed so that the line's end faces the ring of the loop two cells on. The compile is `complete`; in the game
+the copper side-loads onto the ring past every limit. The net `cu` ends at `cu.feed` for the judge, and `loop` is another net, `limited`. Expected: `leak cu reaches ...`, as for a routed belt.
+What I do: the same line running the other way (`OntoFourE`), its end facing nothing.
+
+## A wire whose far pole is not there is dropped without a word
+A paste joins its poles to `+stands` poles. If one of those is not standing, nor a ghost, the wire is left out, and nothing says so when the other file brings the pole an hour later: `out/packs.fkp` before
+`out/mall2.fkp`, three poles dark. Expected: the paste's line names the wires it could not make, and `compare` counts them as lacking. What I do: `lab/hang.py`, from the plan's branches.
+
+## A net written twice is the last one
+`silo.fk` had `net rf: ... -> silo.feed rate=0.2/s` and, two lines below, `net rf: ... -> kept.feed rate=0.1/s`. The compile is `complete` and the first is gone: a silo without a hand for its rocket fuel.
+Expected: a finding, or the two read as one net. What I do: `district` counts the names.
+
+## `--dropped` takes the neighbours too
+`python -m fk remove --dropped copper2.fkp` (the old design's file, on a bench) took 3,682 pieces, the design's own 1,700 among them, with the steelworks, the far iron and the far coal: "a paste standing where the
+layout stands" is any paste with one row on one of the layout's cells, and districts that hang on each other's poles share those. Expected: the rows of pastes of that name, or a line that says which other pastes it
+is about to take from. What I do: always `--of NAME`.
+
+## A free paste over a standing ship floors the space before its collectors
+`paste out/swallow.fkp @0,0 on platform-2` (a bench, no `ghosts`) over the ship as it flew: "foundation under 9 cells pasted", the open cells an asteroid collector needs at its front. The three collectors said
+"no path" from then on, the ship ran out of carbon a leg later and hung over Vulcanus; pasted again, they were refused. What worked: the nine tiles back to empty space by hand, collectors last. The same with `ghosts` ("foundation under 12 cells as ghosts, for the hub to build") over the standing lantern: "no path" at once, before a tile was laid. On a new platform, with the
+floor laid first by its own script, it has not happened.
+
+## A collector with no direction written stops the ground check
+`asteroid-collector 0,0` in an entity file, no letter behind it: the compile is fine, and `check_ground` ends in `TypeError: int() argument must be ... not 'NoneType'` (`facts/platform.py`, `edge_rule`), for the one ship
+of three and not the others. Expected: no direction is north, as for every other entity. What I do: write `N` (`ents/north.ent`).
+
+## A recipe that takes what it makes is one thing to the judge
+`coal-liquefaction` takes 25 heavy oil and gives 90. A module over the refinery with `port heavy: in @m.fluid1` and `port out1: out @m.fluid3`: the router ties each refinery's outlet to its own inlet and calls the net done but for "not connected:
+r1.out1 -> r2.heavy", and with the two sides in nets of their own (`synth.fk`, through a tank) it lays the right pipes and the judge says `leak heavy r1/m/m joins ~starts/p7`, `short r1.out1 ... can carry 0/s`. In the game all four run.
+Expected: the box a port names, not the fluid's name, tells an inlet from an outlet. What I do: two nets, and a look on the bench (`lab/makers.lua coal-liquefaction`).
+
+## Floor has no form in a layout, so it is laid by hand and can be laid twice
+Aquilo wants ice platform on the sea and concrete under whatever melts ice, Gleba wants landfill; a `.fk` has no tiles, so make scripts
+write `out/*_floor.lua` that puts tile ghosts. Run twice before the robots came, it left two equal tile ghosts on a cell, and robots then
+build neither: a hundred of them sat idle for an hour and a half over 700 ghosts with the concrete in store, and `alerts` had no kind for it
+("ghosts whose item is held, within reach, with robots idle"). Expected: a layout may say what floor it stands on, `paste` puts it with the
+rest, and a finding names ghosts that nobody comes for although nothing is missing.
+What I do: the script skips a cell that has its ghost.
+
+## A paste is refused for a corner of its box that nothing in it touches
+`paste out/lasers.fkp`: "not pasted, 9 chunks under it not generated", nine chunks in the south-east corner of the box round 238 pieces; no
+piece stood within three hundred tiles of them. Expected: only the chunks under pieces count.
+What I do: the ring is two files, and the first one's box ends short of that corner.

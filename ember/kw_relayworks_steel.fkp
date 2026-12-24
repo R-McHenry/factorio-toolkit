@@ -1,6 +1,9 @@
 fkp 3 kw_relayworks_steel
 inst site module origin 0,0 rot 0 box -105,61,-73,71
 inst site/row literal origin 0,0 rot 0
+net site/coal
+net site/iron
+net site/steel
 w 0 copper site/row/3 site/row/124
 w 0 copper site/row/112 site/row/113
 w 0 copper site/row/112 site/row/114

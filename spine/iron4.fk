@@ -1,0 +1,13 @@
+# Two more rows of the big iron field (iron3.fk), for the bus: each belt comes up at the head of a row of the nearer field, so its ore runs through that
+# row to the balancer and the four columns, and takes over drill by drill as the nearer field runs dry. Three rows as wide lie south of these two.
+import OreCell from "field.fk"
+import Hop from "joins.fk"
+import Port from "mall.fk"
+r3 = Stack<cell=OreCell, item=iron-ore, n=6> @(563, -63, rot 2)
+r4 = Stack<cell=OreCell, item=iron-ore, n=6> @(563, -56, rot 2)
+h1 = Hop<item=iron-ore> @(308, -57)      # under the copper's, the coal's and the steelworks' lines, onto the row's first tile
+h2 = Hop<item=iron-ore> @(308, -50)
+p1 = Port @(398, -81)                    # between the copper's ports in the north and these lines
+p2 = Port @(446, -81)
+net a: r3[-1].o -> h1.i
+net b: r4[-1].o -> h2.i

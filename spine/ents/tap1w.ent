@@ -1,0 +1,4 @@
+# one belt running south: the stub leaves on the W side
+splitter -1,0 S input_priority=left output_priority=right
+transport-belt 0,1 S
+stub: transport-belt -1,1 W

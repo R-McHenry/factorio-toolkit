@@ -15,9 +15,9 @@ NAME='kw_siegefeed'
 CORE='  primeCore: paste kw_techfeed_core.fkp @0,0 ghosts strict\n'
 OLD='  when built drillCircuits and done primeCore and research fast-inserter and free fast-inserter >= 1'
 NEW='  when time >= 106m and done primeCore and research fast-inserter and have fast-inserter >= 1'
-ORDERS="""# Give the filter arms and the iron tunnel an early place in the build.
+ORDERS="""# Send the copper filter and its receiving belt with the first orders.
 [
-  at 92m05s
+  at 90m
 """ + CORE + """]
 # Split the live drill feed before the gear and board shop. Jump across
 # the board lane to the existing military iron belt. Release the full

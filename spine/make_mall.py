@@ -1,39 +1,32 @@
 import re
 from base import *
-X0, X1, T, B = 46, 86, 147, 153          # the loop's corners
-READ = (X1, 149)                         # the tile that counts it
-with open(os.path.join(HERE, "ents", "mallbelts.ent"), "w") as f:
-    f.write("# written by make_mall.py: the loop (clockwise), and the two product belts\n")
-    loop = [(x, T, "E") for x in range(X0, X1)] + [(X1, y, "S") for y in range(T, B)] \
-        + [(x, B, "W") for x in range(X1, X0, -1)] + [(X0, y, "N") for y in range(B, T, -1)]
-    for x, y, d in loop:
-        if (x, y) != READ:
-            f.write(f"$belt {x},{y} {d}\n")
-    for y in (T - 6, B + 6):
-        for x in range(X0 + 1, X1 + 1):
-            f.write(f"$product {x},{y} E\n")
-    # the lines off the bus: iron (row 150), circuits (151), copper (161)
-    for x in range(89, 93):
-        f.write(f"$belt {x},150 W\n$belt {x},151 W\n")
-    for y in range(147, 151):
-        f.write(f"$belt 88,{y} N\n")
-    f.write("$belt 88,151 S\n$belt 88,152 S\n")
-    for x in range(85, 93):
-        f.write(f"$belt {x},161 W\n")
-    f.write("$belt 84,161 N\nunderground-belt 84,160 N ug=in\nunderground-belt 84,158 N ug=out\n")
-    for y in (157, 156, 155):
-        f.write(f"$belt 84,{y} N\n")
-with open(os.path.join(HERE, "ents", "mallbelts2.ent"), "w") as f:
-    f.write("# written by make_mall.py: the lines of the later parts: brick (row 153), steel (162), stone (163)\n")
-    for x in range(88, 93):
-        f.write(f"$belt {x},153 W\n")
-    for col, row in ((82, 162), (80, 163)):
-        for x in range(col + 1, 93):
-            f.write(f"$belt {x},{row} W\n")
-        for y in range(row, 160, -1):
-            f.write(f"$belt {col},{y} N\n")
-        f.write(f"underground-belt {col},160 N ug=in\nunderground-belt {col},158 N ug=out\n")
-        for y in (157, 156, 155):
-            f.write(f"$belt {col},{y} N\n")
-d, lay = district("mall", pole=WOOD, box=(44, 140, 93, 163))
-part("mall1", d, lay, [p for p in d.instances if "/" not in p and p not in ("outs", "late", "st", "br", "so", "rc", "i9") and not re.fullmatch("s[0-9]+", p)])
+from make_lantern import ent
+
+
+def ring(name, x0, x1, t, b, read):
+    """ents/NAME.ent: a loop's belt, clockwise round x0..x1, t..b, without the tile that counts it"""
+    loop = [(x, t, "E") for x in range(x0, x1)] + [(x1, y, "S") for y in range(t, b)] + [(x, b, "W") for x in range(x1, x0, -1)] + [(x0, y, "N") for y in range(b, t, -1)]
+    ent(name, [f"$belt {x},{y} {d}" for x, y, d in loop if (x, y) != read])
+
+
+if __name__ == "__main__":
+    ring("mallring", 46, 86, 147, 153, (86, 149))
+    ring("ring38", 0, 38, 0, 6, (38, 2))                           # the second mall's and the third's
+    for name, n in (("shelf", 40), ("shelf38", 38)):
+        ent(name, [f"$belt {x},0 E" for x in range(n)])
+    late = ("outs", "stores", "shelfs", "st", "br", "so", "rc", "i9")
+    under = Scoped((), nets=tuple((n, ("shelfs",)) for n in ("copper", "steel", "stone", "brick")))        # these pass under the south shelf
+    d, lay = district("mall", pole=WOOD, box=(44, 140, 93, 163), options=dict(cross=under))
+    first = [p for p in d.instances if "/" not in p and p not in late and not re.fullmatch("s[0-9]+", p)]
+    part("mall1", d, lay, first, nets=["iron", "circuit", "copper"])
+    # two makers whose work is done once the labs and the refineries stand change trade: turrets and magazines for the pickets
+    # ports by the dozen, made while the red circuits run: the far copper's lines want seven, and without copper there are no circuits to make them of;
+    # and drills and machines are kept in the numbers that a field or a rib takes at once: with twenty in the chest the far copper waited an hour for its other fifty
+    arms = select(lay, d, ["n10", "s7", "n8", "s1", "n13", "s10"])
+    new = {"n10": ("lab", "gun-turret", 60), "s7": ("oil-refinery", "firearm-magazine", 200), "n8": ("electric-mining-drill",) * 2 + (80,), "s1": ("assembling-machine-2",) * 2 + (50,),
+           "n13": ("stone-furnace",) * 2 + (150,), "s10": ("roboport",) * 2 + (12,)}
+    for k, e in list(arms.entities.items()):
+        old, item, n = new[k.split("/")[0]]
+        attrs = tuple((a, item if a == "recipe" else re.sub('"constant":[0-9]+', f'"constant":{n}', v).replace(old, item) if a == "logistic_condition" else v) for a, v in e.attrs)
+        arms = arms.with_entities(remove=[k], add=[dataclasses.replace(e, attrs=attrs)])
+    write_layout(arms, os.path.join(OUT, "mall_arms.fkp"))

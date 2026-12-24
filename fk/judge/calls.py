@@ -26,6 +26,7 @@ from . import flat as flatmod
 from . import flow as flowmod
 from . import lanes as lanesmod
 from . import leaks as leaksmod
+from . import offnet as offnetmod
 from . import reach as reachmod
 from . import scope as scopemod
 from . import shortfall as shortmod
@@ -70,7 +71,8 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
     # TEST: J8 a wire or a circuit condition on an inserter changes no verdict: nothing in
     #       fk.judge reads a wire, a signal or a setting's condition
     cat = _catalog(catalog)
-    flat = flatmod.flatten(design, layout, table, unit, edges=_chosen(routed))
+    edges = _chosen(routed)
+    flat = flatmod.flatten(design, layout, table, unit, edges=edges)
     if unit:
         flat = dataclasses.replace(flat, layout=_restrict(layout, unit, flat))
     each = only is None and not unit and _scope
@@ -128,11 +130,18 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
         # still a finding, and the verdict counts it as unresolved
         named = {k for fn in flat.nets for pr in _turned(g, fn) for k in pr}
         for a, b in g.facing:
-            if a not in named and b not in named:
+            if a not in named and b not in named and not flat.inside(a, b):
                 f = _turned_finding(g, a, b, f"{a}, {b}", UNRESOLVED)
                 stray.append(f)
                 found.append(f)
-    verdict = verdict_of(nets, stray)
+    unchecked = 0
+    if only is None and offnetmod.owned(design, flat, g):
+        # J9: the design's own belts no net's items come to: nothing above read them
+        if lg is None:
+            lg = lanesmod.build(g, cat, flat)
+        said, unchecked = offnetmod.findings(g, offnetmod.off_net(design, flat, lg, edges))
+        found += said
+    verdict = verdict_of(nets, stray, unchecked)
     lines.append(verdict.line())
     return Judged(rows=tuple(rows), nets=tuple(nets), verdict=verdict, findings=tuple(found),
                   lines=tuple(lines))

@@ -3,17 +3,29 @@ inst cool1 module origin 10,-14 rot 1 box -2,-2,2,2
 inst cool1/m literal origin 10,-14 rot 1
 inst cool2 module origin 18,-11 rot 3 box -2,-2,2,2
 inst cool2/m literal origin 18,-11 rot 3
+inst fresh module origin 17,2 rot 1 box 0,0,0,0
+inst fresh/l literal origin 17,2 rot 1
 inst fuel module origin -24,-21 rot 0 box -1,-1,1,1
 inst fuel/m literal origin -24,-21 rot 0
+inst grind module origin 15,2 rot 2 box -1,-2,0,1
+inst grind/m literal origin 15,2 rot 2
+inst ground module origin 18,4 rot 2 box 0,0,0,0
+inst ground/r literal origin 18,4 rot 2
 inst gun module origin -1,-20 rot 1 box -2,-2,2,2
 inst gun/m literal origin -1,-20 rot 1
 inst hands literal origin 0,0 rot 0
+inst hearth module origin -15,9 rot 0 box -1,-1,1,1
+inst hearth/m literal origin -15,9 rot 0
 inst hot0 module origin -20,-19 rot 0 box -1,-1,1,1
 inst hot0/m literal origin -20,-19 rot 0
 inst hot1 module origin -20,-23 rot 0 box -1,-1,1,1
 inst hot1/m literal origin -20,-23 rot 0
 inst jack module origin -16,-30 rot 3 box -1,-1,1,1
 inst jack/m literal origin -16,-30 rot 3
+inst k1 module origin -9,3 rot 0 box -1,-1,1,1
+inst k1/m literal origin -9,3 rot 0
+inst k2 module origin -2,3 rot 0 box -1,-1,1,1
+inst k2/m literal origin -2,3 rot 0
 inst ket module origin 4,7 rot 1 box -2,-2,2,2
 inst ket/m literal origin 4,7 rot 1
 inst li1 module origin -9,7 rot 2 box -1,-1,1,1
@@ -32,6 +44,8 @@ inst pk3 module origin 11,-4 rot 1 box -2,-2,2,2
 inst pk3/m literal origin 11,-4 rot 1
 inst pk4 module origin 12,4 rot 3 box -2,-2,2,2
 inst pk4/m literal origin 12,4 rot 3
+inst plat module origin -28,-26 rot 2 box -1,-1,1,1
+inst plat/m literal origin -28,-26 rot 2
 inst quant module origin -5,-14 rot 0 box -2,-2,1,1
 inst quant/m literal origin -5,-14 rot 0
 inst sea module origin -34,-11 rot 3 box 0,0,0,0
@@ -40,6 +54,10 @@ inst spark0 module origin -22,-18 rot 3 box 0,0,0,0
 inst spark0/l literal origin -22,-18 rot 3
 inst spark1 module origin -22,-24 rot 3 box 0,0,0,0
 inst spark1/l literal origin -22,-24 rot 3
+inst spark2 module origin -17,10 rot 3 box 0,0,0,0
+inst spark2/l literal origin -17,10 rot 3
+inst spark3 module origin -16,11 rot 2 box 0,0,0,0
+inst spark3/l literal origin -16,11 rot 2
 inst t1 module origin -13,-23 rot 1 box -1,-2,1,2
 inst t1/m literal origin -13,-23 rot 1
 inst t2 module origin -8,-23 rot 1 box -1,-2,1,2
@@ -53,11 +71,13 @@ inst x0/m literal origin -17,-19 rot 1
 inst x1 module origin -17,-23 rot 1 box -1,-1,1,0
 inst x1/m literal origin -17,-23 rot 1
 net ammonia
+net belt
 net brine
 net cold
 net crude
 net fluor
 net hot
+net rest
 net sol
 net steam0
 net steam1
@@ -75,7 +95,6 @@ w 0 copper hands/brine_pole5 hands/brine_pole6
 w 0 copper hands/brine_pole6 hands/brine_pole7
 w 0 copper hands/brine_pole7 hands/brine_pole8
 w 0 copper hands/brine_pole8 hands/brine_pole9
-w 0 copper hands/brine_pole9 hands/brine_pole10
 w 0 copper hands/fluor_pole0 hands/fluor_pole1
 w 0 copper hands/fluor_pole1 hands/fluor_pole2
 w 0 copper hands/fluor_pole2 hands/fluor_pole3
@@ -90,15 +109,14 @@ e +power/p2 medium-electric-pole 1,7 power=0
 e hands/brine_jack pumpjack 79,2 S
 e hands/brine_pole0 medium-electric-pole 5,15
 e hands/brine_pole1 medium-electric-pole 12,10
-e hands/brine_pole2 medium-electric-pole 20,11
-e hands/brine_pole3 medium-electric-pole 28,7
-e hands/brine_pole4 medium-electric-pole 37,7
-e hands/brine_pole5 medium-electric-pole 46,7
-e hands/brine_pole6 medium-electric-pole 54,7
-e hands/brine_pole7 medium-electric-pole 62,10
-e hands/brine_pole8 medium-electric-pole 70,13
-e hands/brine_pole9 medium-electric-pole 77,8
-e hands/brine_pole10 medium-electric-pole 80,4
+e hands/brine_pole2 medium-electric-pole 20,12
+e hands/brine_pole3 medium-electric-pole 28,8
+e hands/brine_pole4 medium-electric-pole 37,8
+e hands/brine_pole5 medium-electric-pole 46,8
+e hands/brine_pole6 medium-electric-pole 55,8
+e hands/brine_pole7 medium-electric-pole 63,10
+e hands/brine_pole8 medium-electric-pole 71,12
+e hands/brine_pole9 medium-electric-pole 78,7
 e hands/brine_port roboport 58,8
 e hands/fluor_jack pumpjack -50,63
 e hands/fluor_pole0 medium-electric-pole -1,15
@@ -139,17 +157,19 @@ e hands/line_warm14_11 heat-pipe 14,11
 e hands/line_warm14_12 heat-pipe 14,12
 e hands/line_warm14_13 heat-pipe 14,13
 e hands/line_warm14_14 heat-pipe 14,14
-e hands/line_warm16_8 heat-pipe 16,8
-e hands/line_warm17_8 heat-pipe 17,8
-e hands/line_warm18_8 heat-pipe 18,8
-e hands/line_warm19_8 heat-pipe 19,8
-e hands/line_warm20_7 heat-pipe 20,7
-e hands/line_warm20_8 heat-pipe 20,8
-e hands/line_warm21_7 heat-pipe 21,7
+e hands/line_warm15_9 heat-pipe 15,9
+e hands/line_warm16_9 heat-pipe 16,9
+e hands/line_warm17_9 heat-pipe 17,9
+e hands/line_warm18_9 heat-pipe 18,9
+e hands/line_warm19_9 heat-pipe 19,9
+e hands/line_warm20_9 heat-pipe 20,9
+e hands/line_warm21_9 heat-pipe 21,9
 e hands/line_warm22_4 heat-pipe 22,4
 e hands/line_warm22_5 heat-pipe 22,5
 e hands/line_warm22_6 heat-pipe 22,6
 e hands/line_warm22_7 heat-pipe 22,7
+e hands/line_warm22_8 heat-pipe 22,8
+e hands/line_warm22_9 heat-pipe 22,9
 e hands/line_warm23_4 heat-pipe 23,4
 e hands/line_warm24_4 heat-pipe 24,4
 e hands/line_warm25_4 heat-pipe 25,4
@@ -187,7 +207,6 @@ e hands/line_warm53_7 heat-pipe 53,7
 e hands/line_warm53_8 heat-pipe 53,8
 e hands/line_warm54_8 heat-pipe 54,8
 e hands/line_warm54_9 heat-pipe 54,9
-e hands/line_warm55_8 heat-pipe 55,8
 e hands/line_warm55_9 heat-pipe 55,9
 e hands/line_warm55_10 heat-pipe 55,10
 e hands/line_warm56_10 heat-pipe 56,10
@@ -393,15 +412,15 @@ e ~brine/line70 pipe 23,5 net=brine
 e ~brine/line71 pipe 23,6 net=brine
 e ~brine/line72 pipe 23,7 net=brine
 e ~brine/line73 pipe 23,8 net=brine
-e ~brine/line74 pipe 22,8 net=brine
-e ~brine/line75 pipe 21,8 net=brine
-e ~brine/line76 pipe 21,9 net=brine
-e ~brine/line77 pipe 20,9 net=brine
-e ~brine/line78 pipe 19,9 net=brine
-e ~brine/line79 pipe 18,9 net=brine
-e ~brine/line80 pipe 17,9 net=brine
-e ~brine/line81 pipe 16,9 net=brine
-e ~brine/line82 pipe 15,9 net=brine
+e ~brine/line74 pipe 23,9 net=brine
+e ~brine/line75 pipe 23,10 net=brine
+e ~brine/line76 pipe 22,10 net=brine
+e ~brine/line77 pipe 21,10 net=brine
+e ~brine/line78 pipe 20,10 net=brine
+e ~brine/line79 pipe 19,10 net=brine
+e ~brine/line80 pipe 18,10 net=brine
+e ~brine/line81 pipe 17,10 net=brine
+e ~brine/line82 pipe 16,10 net=brine
 e ~brine/line83 pipe 15,10 net=brine
 e ~brine/line84 pipe 15,11 net=brine
 e ~brine/line85 pipe 15,12 net=brine

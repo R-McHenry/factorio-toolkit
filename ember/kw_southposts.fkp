@@ -1,0 +1,16 @@
+fkp 3 kw_southposts
+inst posts literal origin 0,0 rot 0
+w 0 copper posts/1 posts/2
+w 0 copper posts/2 posts/3
+w 0 copper posts/5 posts/6
+w 0 copper posts/8 posts/9
+e posts/1 small-electric-pole -100,76
+e posts/2 small-electric-pole -100,83
+e posts/3 small-electric-pole -100,89
+e posts/4 roboport -103,89
+e posts/5 small-electric-pole -69,80
+e posts/6 small-electric-pole -69,86
+e posts/7 roboport -66,87
+e posts/8 small-electric-pole -15,94
+e posts/9 small-electric-pole -15,100
+e posts/10 roboport -18,99

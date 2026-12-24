@@ -1,4 +1,4 @@
-# written by make_packs.py: the loop, and the end of the purple rib's belt
+# written by make_packs.py: the loop
 transport-belt 96,236 S
 transport-belt 96,237 S
 transport-belt 96,238 S
@@ -118,5 +118,3 @@ transport-belt 97,239 N
 transport-belt 97,238 N
 transport-belt 97,237 N
 transport-belt 97,236 N
-transport-belt 94,254 S
-transport-belt 94,255 S

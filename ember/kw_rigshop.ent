@@ -1,0 +1,14 @@
+inserter 2,-1 E
+inserter 2,0 E
+inserter 2,1 E
+inserter 2,4 E
+inserter 6,-2 S
+inserter 7,-2 S
+inserter -2,4 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+storage-chest -3,4 bar=1
+inserter 6,-6 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+storage-chest 6,-7 bar=2
+small-electric-pole 2,-2
+small-electric-pole 2,2
+small-electric-pole -2,3
+small-electric-pole 8,-4

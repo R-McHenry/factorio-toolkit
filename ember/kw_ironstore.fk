@@ -1,0 +1,16 @@
+# The opening uses two collection bins and two return belts.
+module IronStore box (-76,58) (-65,62) {
+  line = Literal<file="kw_ironstore.ent"> @(0,0)
+  port feed: in iron-plate @(-76,60,w)
+  port steel: out iron-plate @(-65,60,e)
+  port north: out iron-plate @cells (-72,58)
+  port south: out iron-plate @cells (-72,62)
+  port topTap: out iron-plate @cells (-69,58)
+  port bottomTap: out iron-plate @cells (-69,62)
+  port topReturn: in iron-plate @cells (-69,58)
+  port bottomReturn: in iron-plate @cells (-69,62)
+  net distribution: feed -> north, south, topTap, bottomTap, steel
+  net northBin: topReturn -> north
+  net southBin: bottomReturn -> south
+}
+store = IronStore @(0,0)

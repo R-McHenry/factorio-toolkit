@@ -1,0 +1,22 @@
+# The steelworks, east of the third copper column: ore from the big iron field in the far east (iron3.fk), two columns of iron and two of steel behind
+# them, a belt each. Three steel a second and column, twice what the bus gave before: it joins the bus's lane from the east, and goes down the free
+# ground to the makers of platform floor (floors.fk).
+import SmeltCol from "smelt.fk"
+f1 = SmeltCol<plate=iron-plate, ore=iron-ore, on=3.4> @(173, 41)
+f2 = SmeltCol<plate=iron-plate, ore=iron-ore, on=2.3> @(186, 41)
+s1 = SmeltCol<plate=steel-plate, ore=iron-plate, on=1.2> @(199, 41)
+s2 = SmeltCol<plate=steel-plate, ore=iron-plate, on=0.1> @(212, 41)
+port coal: in coal @(172, 41, w) rate=4.6/s
+port o1: in iron-ore @(178, 38, n) rate=15/s
+port o2: in iron-ore @(191, 38, n) rate=15/s
+port lane: out steel-plate @(141, 190, w) rate=4/s
+port floors: out steel-plate @(212, 265, s) rate=4/s
+net c: coal -> f1.coal
+net c1: f1.coal_on -> f2.coal
+net c2: f2.coal_on -> s1.coal
+net c3: s1.coal_on -> s2.coal
+net o1: o1 -> f1.ore
+net o2: o2 -> f2.ore
+net p1: f1.plate -> s1.ore
+net p2: f2.plate -> s2.ore
+net st: s1.plate, s2.plate -> lane, floors

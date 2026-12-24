@@ -95,6 +95,7 @@ paste out/plant.fkp @0,0 ghosts
       paste out/stoneworks.fkp @0,0 ghosts
       paste out/spine_b0.fkp @0,0 ghosts
       paste out/spine_b1.fkp @0,0 ghosts
+      paste out/spine_m2.fkp @0,0 ghosts     # steel as far as the mall
       when built east                    # steel's poles bring the moved roboport its power, and it builds the rest
       steel: paste out/steel.fkp @0,0 ghosts
       decon -3,24,-3,24                  # the splitters' chest: the mall makes them now, and wants a tenth chest
@@ -129,7 +130,7 @@ paste out/plant.fkp @0,0 ghosts
   used: paste out/spent.fkp @0,0 ghosts
   at +4m                                 # the plant's fuel goes into its chest before the store it lies in is taken out
   when built used
-  west1: decon -5,-2,2,-1
+  west1: decon -7,-5,6,-1               # the red packs' hub, and the armoury on it
   west2: decon -9,8,-4,12
   west3: decon -10,17,-2,26
   west4: decon 2,8,4,9
@@ -181,6 +182,19 @@ paste out/plant.fkp @0,0 ghosts
       paste out/spine_b4.fkp @0,0 ghosts     # its coal, steel and bricks
       paste out/strip3.fkp @0,0 ghosts
       guard: paste out/military.fkp @0,0 ghosts
+      # two makers of the mall have done their work, labs and refineries: they make turrets and magazines from now on, for the pickets
+      when built loop and research gun-turret          # before the spider goes out: what it wakes in the west came home behind it, on fifty mines and no turret
+      swap1: decon 74,142,76,146
+      swap2: decon 65,154,65,156
+      swap3: decon 67,154,67,154
+      swap4: decon 66,158,66,158
+      when built swap1 and built swap2 and built swap3 and built swap4
+      arms: paste out/mall_arms.fkp @0,0 ghosts
+      # turrets inside the fence, round every port: mines hold a line, and three that found the gap ate four hundred pieces
+      on inside when done arms and have gun-turret >= 10 and have firearm-magazine >= 60 do [
+        inner1: paste out/pickets1.fkp @0,0 ghosts
+        game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
+      ]
     ]
     [ # the bus from x 98 to 128 lies where no port reaches, and the mall makes none before blue science: the spider builds that stretch,
       # for the military rib and for the blue packs on their way to the labs
@@ -188,14 +202,16 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua go 62,160
       when arrived kit-spider
       game --file spider.lua requests transport-belt=600 underground-belt=80 splitter=25 small-electric-pole=10 inserter=4
-      at +5m
+      at +3m
+      when robots logistic idle >= 7         # the mall's eight carriers bring a piece each a trip: idle, they have filled the trunk
       game --file spider.lua go 118,226      # it still throws out what it does not ask for, so its requests stay until the mines
       at +7m
       game --file spider.lua go 120,200
-      at +7m                                # the mall may not have had all it asked for: home for the rest, and round once more
+      at +7m                                # home for the rest, and round once more
       game --file spider.lua go 62,160
       when arrived kit-spider
-      at +7m
+      at +3m
+      when robots logistic idle >= 7
       game --file spider.lua go 118,226
       at +4m
       game --file spider.lua go 120,200
@@ -204,100 +220,209 @@ paste out/plant.fkp @0,0 ghosts
   when built blue and built guard
   when have roboport >= 1               # the mall makes them, a red circuit at a time
   far: paste out/port4.fkp @0,0 ghosts
+  paste out/mall2_store.fkp @0,0 ghosts                # the last of the kit's ten provider chests, kept for the mall that makes more: other ribs took it, and the mall had nowhere to put its first
   when built far
+  when stands land-mine >= 125          # the west's (guard_west, below): with more ghosts about, half of them still lay unbuilt when the raid came
   mains: paste out/mains.fkp @0,0 ghosts
+  paste out/guard_east.fkp @0,0 ghosts                 # the oil's own port reaches it
   # iron from the far east before any more ribs: the near field runs dry from its south end, and steel, so robots, hang on the third column.
   # Its roboports show the ground, then the drills; last the lines join the columns' own ore, a cut of a minute
   reach: paste out/iron2_lines.fkp @0,0 ghosts
   when built reach
+  # the mines of the north from the far iron's ports, and only then its drills: they came for the drills within minutes and ate fifty
+  paste out/guard_north.fkp @0,0 ghosts
+  at +2m
+  when ghosts land-mine <= 10
   dig: paste out/iron2.fkp @0,0 ghosts
   when built dig
   decon 87,38,87,38
   decon 105,38,105,38
-  decon 75,39,75,39
   join: paste out/iron2_join.fkp @0,0 ghosts
   when built join and research robotics
+  paste out/guard_inner.fkp @0,0 ghosts                # the ribs' west and south, from their own ports
+  # robots first, then copper, then everything else. Forty-seven builders set all there is to set, and for four hours the base lives on 330 copper a minute: with wells, a
+  # second mall and three ribs pasted ahead of it, the far copper came at half past nine and every later thing with it. Its ports, belts and cleared ground lie ready by seven
   frames: paste out/robots.fkp @0,0 ghosts
-  when built frames
-  request @182,218 roboport construction-robot=50      # the ports send for robots as the rib makes them: the swarm grows for as long as it is busy
-  request @97,100 roboport construction-robot=50
-  request @73,150 roboport construction-robot=50
-  ( [ # copper from the far east: the near field feeds one column of the two, and gives out at some twelve hours
-      when done cleared and robots construction >= 70
+  wells2: paste out/wells.fkp @0,0 ghosts                # the southern oil field, four times the starter's: sulfur, so blue packs and batteries, hung on it
+  ( [ # the second half of the red circuits, on the plastic of the southern oil and the copper of the third column
+      when built wells2 and built third and have assembling-machine-2 >= 20
+      reds: paste out/red2.fkp @0,0 ghosts
+      when built reds                       # a rib's inlets are the last to be laid (`gate` in base.py): two items that share a belt must find it whole
+      paste out/red2_in.fkp @0,0 ghosts
+    ]
+    [ # the fourth iron column on the far iron's last line, and the third line into the third column; then two more cells of green circuits
+      when built joint                      # beside the second mall: the steel that makes the mall's first chests comes of it
+      fourth: paste out/fe4.fkp @0,0 ghosts
+      when built fourth
+      fe4: paste out/fe4_in.fkp @0,0 ghosts
+      decon 59,41,59,41
+      decon 65,41,65,41
+      decon 75,39,75,39
+      paste out/fe4_join.fkp @0,0 ghosts
+      when built fe4 and built wide
+      paste out/circuits_more.fkp @0,0 ghosts
+    ]
+    [ # copper from the far east: the near field feeds one column of the two, and gives out at some twelve hours
+      when done cleared and robots construction >= 60
       wide: paste out/copper2_lines.fkp @0,0 ghosts
       when built wide
+      seam: paste out/coal2.fkp @0,0 ghosts      # the coal on that way, for the smelters and the bus: the patch at home gives its last at 8.3 hours
       pit: paste out/copper2.fkp @0,0 ghosts
+      col3: paste out/cu3.fkp @0,0 ghosts
+      when built col3
+      third: paste out/cu3_in.fkp @0,0 ghosts     # the third column, for the red circuits' second half and the structures
       when built pit
       decon 117,37,117,37
       decon 129,37,129,37
-      paste out/copper2_join.fkp @0,0 ghosts
+      joint: paste out/copper2_join.fkp @0,0 ghosts      # two splitters in the lines the base lives on: nothing else is pasted till they stand. They once queued behind two thousand belts, half an hour without copper
+      when built joint and built seam
+      decon 137,46,137,46
+      paste out/coal2_join.fkp @0,0 ghosts
+      when built heavy
+      beyond: paste out/iron3_lines.fkp @0,0 ghosts     # the big iron field beside the copper, and the steelworks it feeds: floor for ships is steel
+      when built beyond and built lake       # first of all on the new plant's power, nine megawatts of drills: steel is what holds the rest up from here on
+      field3: paste out/iron3.fkp @0,0 ghosts
+      cols: paste out/steelworks.fkp @0,0 ghosts
+      when built cols
+      paste out/steelworks_in.fkp @0,0 ghosts
+      when built ring and have fast-underground-belt >= 4        # the third mall's; two more rows of the big field run through the nearer one's, which gives out after sixty hours
+      more4: paste out/iron4_ports.fkp @0,0 ghosts
+      when built more4
+      decon 308,-57,308,-57
+      decon 308,-50,308,-50
+      deep: paste out/iron4.fkp @0,0 ghosts
+      # the copper after the far field's, on the same three lines: that one has two and a half million left at sixteen hours. It goes out six hundred cells
+      # past the fence, so not before there are lasers to go with it: opened at sixteen hours with guns, it lost forty of them in one, and the builders with them
+      when built deep and built nook
+      when time >= 30h and have laser-turret >= 28
+      south4: paste out/copper4_ports.fkp @0,0 ghosts
+      when built south4
+      at +5m                                # its last port shows the ground the rest stands on
+      field4: paste out/copper4_south.fkp @0,0 ghosts
+      when built field4
+      paste out/copper4.fkp @0,0 ghosts
+      decon 280,35,280,35
+      decon 309,28,309,28
+      paste out/copper4_join.fkp @0,0 ghosts
     ]
     [ # blue circuits first, for their slot makes the batteries of the robots above; then purple and yellow science, once copper is plenty
       paste out/strip4.fkp @0,0 ghosts
+      paste out/spine_a5.fkp @0,0 ghosts      # iron, copper and green circuits; b5 has the lanes east of them
       paste out/spine_b5.fkp @0,0 ghosts
       blues: paste out/blues.fkp @0,0 ghosts
-      when built blues and built wide
-      paste out/strip5.fkp @0,0 ghosts
-      paste out/spine_b6.fkp @0,0 ghosts
-      purple: paste out/purple.fkp @0,0 ghosts
-      yellow: paste out/yellow.fkp @0,0 ghosts
-      paste out/packs.fkp @0,0 ghosts    # the labs' loop goes on south; its pad waits for the second mall
+      when built blues and built lake      # the lasting power first: structures for this science and floor for ships took three thousand steel an hour from under four centrifuges that wanted two hundred
+      east7: paste out/yellow.fkp @0,0 ghosts
+      when built east7
+      yellow: paste out/yellow_in.fkp @0,0 ghosts
+      when built yellow      # a hundred red circuits a minute, and four megawatts
+      west6: paste out/purple.fkp @0,0 ghosts
+      paste out/packs.fkp @0,0 ghosts    # the labs' loop goes on south; its pad waits for the second mall, its poles hang on purple's
       turn @96,235 transport-belt S
+      paste out/stone2.fkp @0,0 ghosts    # rails eat stone: the rest of the patch before the first drills stand on bare ground
+      when built west6
+      purple: paste out/purple_in.fkp @0,0 ghosts
     ]
-    [ # the second mall, and lasting power before the kit's fuel runs out: the road east, the uranium and the reactors by the lake
-      paste out/spine_a5.fkp @0,0 ghosts
+    [ # more pickets as the ports come
+      nook: paste out/corner.fkp @0,0 ghosts      # the silo's port ahead of its yard: the fence stood open in the south-east, and that is where they came in
+      when built nook and built blues and have land-mine >= 200
+      paste out/guard_south.fkp @0,0 ghosts
+      inner5: paste out/pickets5.fkp @0,0 ghosts
+      game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
+      when built road
+      at +10m                               # as the last fence: the ports have to have seen all the ground first
+      inner4: paste out/pickets4.fkp @0,0 ghosts
+      game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
+      when built heavy
+      inner3: paste out/pickets3.fkp @0,0 ghosts
+      game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
+    ]
+    [ # the second mall and the third
+      when built joint and robots construction >= 60             # the batteries for more robots first: forty of them on 1400 ghosts take hours over all of it
+      decon 30,14,30,15                     # the haul's two chests, the last of the starter: a port stands there again, the west's
+      paste out/strip5.fkp @0,0 ghosts      # the poles down to it, or it stands dark till copper is in
       paste out/spine_a6.fkp @0,0 ghosts
+      paste out/spine_b6.fkp @0,0 ghosts      # steel, red and blue circuits, brick
       heavy: paste out/mall2.fkp @0,0 ghosts
       when built heavy
-      when have passive-provider-chest >= 6      # the second mall makes them: the ribs' stores for robots
+      carry logistic-robot 30 in @73,270 --name roboport     # what a silo sends up comes by robot; eight carried a base's odds and ends
+      when have passive-provider-chest >= 8      # the second mall makes them: the ribs' stores for robots
       paste out/stores.fkp @0,0 ghosts
       paste out/spine_a7.fkp @0,0 ghosts
       paste out/spine_b7.fkp @0,0 ghosts
       export: paste out/mall3.fkp @0,0 ghosts
-      road: paste out/road.fkp @0,0 ghosts
-      paste out/wares.fkp @0,0 ghosts    # its chests come out of the third mall
-      when built road and research uranium-mining
-      works: paste out/uranium.fkp @0,0 ghosts
-      when built works and research nuclear-power
-      lake: paste out/nuclear.fkp @0,0 ghosts
+      when built export and built yard        # its poles hang on the utility rib's, which the yard waits for
+      paste out/freight.fkp @0,0 ghosts      # iron for the ships by belt to chests beside the silo: by robot from the kiosk each thousand took as long as the rocket
+      when research logistic-system      # the kit's ten asking chests all have work: more of them take packs from orbit, and the third mall makes them
+      paste out/mall3_ask.fkp @0,0 ghosts
+      paste out/refined.fkp @0,0 ghosts
+      paste out/wares.fkp @0,0 ghosts
+      request @49,280 requester-chest concrete=1000      # with the carriers the third mall makes
+      request @73,280 requester-chest concrete=1000
     ]
-    [ # the fourth iron column, on the far iron's last line
-      when have fast-underground-belt >= 4      # the third mall's
-      decon 59,41,59,41
-      decon 65,41,65,41
-      fe4: paste out/fe4.fkp @0,0 ghosts
+    [ # lasting power ahead of all that: the kit's cells burn out at some thirteen hours, and a base in the dark was eaten whole. The road wants only ports,
+      # poles and pipes; the works' first cells go into the kit's chest too, for that asks still, so with them the time is no matter any more
+      when built wells2                    # it starts at their port: eighty pieces, and six ports of the mall's
+      road: paste out/road.fkp @0,0 ghosts
+      when built road and research uranium-mining      # the drills before the centrifuges, which the second mall makes: it is the first ore that opens the way to nuclear power
+      works: paste out/uranium.fkp @0,0 ghosts
+      when built heavy and research nuclear-power       # the pumps come out of the third mall, hours of pipe and turbines need neither them nor the centrifuges
+      lake: paste out/nuclear.fkp @0,0 ghosts
+      when built lake and built export and built wide and built beyond and research laser-turret      # it hangs on the far fields' lines and the third mall's poles
+      ringf: paste out/lasers_far.fkp @0,0 ghosts
+      when built ringf
+      ring: paste out/lasers.fkp @0,0 ghosts     # a ring inside the mines, on the new power: it holds the base when the spider is gone
+      when built ring
+      paste out/nuclear_b.fkp @0,0 ghosts   # the other half of it
+      paste out/thick_south.fkp @0,0 ghosts # the ring's stands south and west of the uranium
+      paste out/thick.fkp @0,0 ghosts       # and a second stand between each two at the corner where most comes
     ]
     [ # the silo sends up whatever a platform's ghosts lack, starter packs too, and brings packs down to the pad
-      when built heavy and built purple and built yellow
+      when built heavy and built yellow and built nook
       yard: paste out/silo.fkp @0,0 ghosts
+      paste out/floors.fkp @0,0 ghosts            # platform floor by the thousand, off the steelworks and the third copper column
+      paste out/more.fkp @0,0 ghosts       # the ships are sent things by the half rocket: more of them into store (make_more.py)
       when built yard
+      decon 47,275,49,277            # the silo's maker: it had laid by a thousand steel for a second one while the reactors waited for heat pipes
       game --file platform.lua create name=lantern
-      when made space-platform-starter-pack >= 1 and finished @230,276 >= 50
-      at +10m
+      when used space-platform-starter-pack >= 1      # used: the rocket with it is up, and only then is there a surface to lay floor on
+      at +2m
       game --file out/lantern_floor.lua surface=platform-1
       orbit: paste out/lantern.fkp @0,0 ghosts on platform-1
+      game --file lua/meter.lua surface=platform-1
       when built orbit
-      wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-1
       game --file out/cargo_nauvis.lua pad=90,290 trip=all      # every pack that comes down, for the labs' loop
-      when research space-platform-thruster
+      game --file lua/first.lua space-platform-thruster      # six studies stand before it, two hours of them
       game --file platform.lua create name=swallow
-      when made space-platform-starter-pack >= 2
-      at +30m
-      game --file out/swallow_floor.lua surface=platform-2
-      at +75m                            # its floor stands before its collectors
+      when used space-platform-starter-pack >= 2
+      at +2m
+      game --file out/swallow_floor.lua surface=platform-2      # the floor goes up while the labs are at its thrusters
+      at +45m                            # and stands before its collectors
+      when research space-platform-thruster
+      game --file lua/first.lua logistic-system uranium-ammo laser-shooting-speed-1 laser-shooting-speed-2 laser-weapons-damage-3 planet-discovery-vulcanus physical-projectile-damage-6      # what the third mall's asking chests and the first landing wait for, and the wall: big biters come, forty lasers an hour went
       ship: paste out/swallow.fkp @0,0 ghosts on platform-2
-      when built ship
-      wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-2
-      game --file platform.lua create name=martin        # a second one like it goes up meanwhile, for Gleba and Aquilo
-      paste out/marks.fkp @0,0 ghosts
+      game --file lua/meter.lua surface=platform-2
+      (
+        [
+          when built ship
+          game --file platform.lua create name=martin        # a second one like it goes up meanwhile, for Gleba and Aquilo
+          paste out/marks.fkp @0,0 ghosts
+          # first the spider: its yard goes up in one trip, then the spider empties its trunk and takes a rocket by itself
+          game --file out/cargo_vulcanus.lua hub=swallow trip=own as=own
+          game --file out/cargo_vulcanus.lua hub=swallow trip=1
+          game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,ice>100,spidertron>0 vulcanus:quiet>36000      # off the moment the spider is aboard: the drop at the plan's end goes to whatever it hangs over
+        ]
+        [
+          when built ring                    # the lasers hold the base from here on; the ship leaves with all of its load, some 28 rockets, and the spider
+          paste out/mark0.fkp @0,0 ghosts    # the mast calls it off its rounds
+          at +62m                            # the last of them: a round is an hour long
+        ]
+      )
       # vulcanus {
-      # first the spider: its yard goes up in one trip, then the spider empties its trunk and takes a rocket by itself
-      game --file out/cargo_vulcanus.lua hub=swallow trip=own as=own
-      game --file out/cargo_vulcanus.lua hub=swallow trip=1
+      when research physical-projectile-damage-6      # the worm heals 2400 a second: at five it took all the rounds of thirty turrets with a quarter of it left
+      when made uranium-rounds-magazine >= 420      # the last of the ship's load, two hours of one machine; the spider goes its rounds until then
       game --file spider.lua requests clear
-      game --file spider.lua go 222,268 222,287
-      game --file lua/route.lua name=swallow nauvis:firearm-magazine>1600,ice>100,spidertron>0 vulcanus:quiet>36000
-      at +3h                             # some 28 rockets, one silo; then the ship leaves the moment the spider is aboard
+      game --file spider.lua go 190,172 222,268 222,287
+      at +5m
       game --file lua/launchers.lua off
       at +2m
       game --file spider.lua trash unrequested=yes
@@ -305,6 +430,10 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua trash unrequested=no
       foldv: game --file spider.lua board x=230 y=276
       at +5m
+      game --file spider.lua board x=230 y=276      # said again, in case no rocket stood ready for it
+      at +10m
+      game --file spider.lua board x=230 y=276
+      when stands spidertron < 1           # a spider still at home has "arrived" too
       latev: game --file spider.lua list
       when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
       paste out/mark1.fkp @0,0 ghosts
@@ -317,8 +446,8 @@ paste out/plant.fkp @0,0 ghosts
       at +5s
       when arrived kit-spider
       at +275s
-      paste out/guns.fkp @-51,-138 ghosts on vulcanus
-      game --file lua/arm.lua surface=vulcanus -60,-146,-42,-130 uranium-rounds-magazine=5
+      guns1v: paste out/guns.fkp @-51,-138 ghosts on vulcanus
+      game --file lua/arm.lua surface=vulcanus -60,-146,-42,-130 uranium-rounds-magazine=8
       at +8m                             # a lap and more: it comes by while the spider stays for bait
       decon -60,-146,-42,-130 on vulcanus
       at +1m                             # the next ground's worm comes through the ore field: the same turrets meet it there, and stay
@@ -326,7 +455,7 @@ paste out/plant.fkp @0,0 ghosts
       at +5s
       when arrived kit-spider
       paste out/guns.fkp @-46,-222 ghosts on vulcanus
-      game --file lua/arm.lua surface=vulcanus -54,-228,-38,-216 uranium-rounds-magazine=5      # a stand costs a dozen turrets and 100 rounds
+      game --file lua/arm.lua surface=vulcanus -54,-228,-38,-216 uranium-rounds-magazine=8      # a stand costs a dozen turrets and 150 rounds
       game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them
       at +3m
       game --file spider.lua go -33,-133 -12,-100 -2,-32
@@ -339,7 +468,7 @@ paste out/plant.fkp @0,0 ghosts
       carry logistic-robot 10 in @8,-38 --name roboport on vulcanus
       game --file out/cargo_vulcanus.lua pad=-10,-42 trip=2
       game --file out/cargo_vulcanus.lua hub=swallow trip=2
-      game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:quiet>60,firearm-magazine>700,ice>100
+      game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:quiet>60,ice>100
       works1: paste out/vulcanus.fkp @0,0 ghosts on vulcanus
       game --file spider.lua go 50,20 100,60 146,72 100,60 50,20 -2,-32     # it shows the ground the lines cross
       when built works1
@@ -384,30 +513,69 @@ paste out/plant.fkp @0,0 ghosts
       # fulgora {
       # its yard comes aboard over Nauvis; the spider rides up from Vulcanus
       game --file out/cargo_fulgora.lua hub=swallow trip=1
-      game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:spidertron>0 fulgora:quiet>36000
+      game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:spidertron>0 fulgora:quiet>36000
       game --file spider.lua go -2,-32
       game --file spider.lua trash unrequested=yes
-      at +2h                             # the silo's margin
+      at +1h                             # for the silo's first rocket
       game --file spider.lua trash unrequested=no
       foldf: game --file spider.lua board x=0 y=-42
       at +5m
+      game --file spider.lua board x=0 y=-42
+      at +10m
+      game --file spider.lua board x=0 y=-42
       latef: game --file spider.lua list
-      when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
-      paste out/mark2.fkp @0,0 ghosts
-      game --file out/cargo_fulgora.lua hub=swallow trip=0
-      game --file spider.lua drop platform=swallow x=-12 y=2 spiders=0 accumulator=54 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2
-      at +30s
-      game --file spider.lua empty x=-12 y=-4 radius=12
-      at +40s
-      yard1f: paste out/fulgora_base.fkp @0,0 ghosts on fulgora
-      at +1m
-      game --file spider.lua go 2,-14       # its robots reach 21 cells: the west side first, then the east
-      when built yard1f
+      game --file lua/first.lua research-speed-3 research-speed-4 research-speed-5 laser-shooting-speed-4 mining-productivity-3      # what needs no yellow pack: the rockets take every structure until coal gives plastic
+      (
+        [ # a nest settled east of the wall, and its raids ate the pickets before it, with a thousand robots an hour that put them back: a stand with its own port, and mines over the nest
+          east1: paste out/outpost.fkp @0,0 ghosts
+          when built east1
+          paste out/sown.fkp @0,0 ghosts
+        ]
+        [
+          when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
+          paste out/mark2.fkp @0,0 ghosts
+          game --file out/cargo_fulgora.lua hub=swallow trip=0
+          game --file spider.lua drop platform=swallow x=-12 y=2 spiders=0 accumulator=54 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2
+          at +30s
+          game --file spider.lua empty x=-12 y=-4 radius=12
+          at +40s
+          yard1f: paste out/fulgora_base.fkp @0,0 ghosts on fulgora
+          at +1m
+          game --file spider.lua go 2,-14       # its robots reach 21 cells: the west side first, then the east
+          when built yard1f
+        ]
+        [ # while the wells are all the plastic there is, the rockets' structures get half of it
+          paste out/share.fkp @0,0 ghosts
+        ]
+        [ # and the same for the nest right under the far field's south side
+          under1: paste out/outpost_far.fkp @0,0 ghosts
+          when built under1
+          paste out/sown_far.fkp @0,0 ghosts
+        ]
+        [ # two big worms sit past the first stand's reach and shoot its robots: a port further on, once what shot at that place is dead
+          at +20m
+          reach1: paste out/outpost_reach.fkp @0,0 ghosts
+          when built reach1
+          paste out/sown_reach.fkp @0,0 ghosts
+        ]
+        [ # the lightning rods' maker went up before its recipe was known, and stood without one
+          paste out/rods.fkp @0,0 ghosts
+          game --file lua/recipe.lua 51,312 lightning-rod
+        ]
+        [ # its pad still asked for all it was ever sent, and took Fulgora's robots, chests and pad out of the hold when the ship came by for the spider
+          game --file out/keep_vulcanus.lua pad=-10,-42 trip=keep only=yes
+        ]
+      )
       carry logistic-robot 10 in @14,-6 --name roboport on fulgora
       game --file out/cargo_fulgora.lua pad=-4,-10 trip=2
       game --file out/cargo_fulgora.lua hub=swallow trip=2
-      game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:loaded,firearm-magazine>1000 fulgora:quiet>60,firearm-magazine>700
+      game --file lua/route.lua name=swallow home=firearm-magazine<1000 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:loaded fulgora:quiet>60
+      game --file lua/first.lua coal-liquefaction      # the first metal packs that land pay for plastic out of coal, before anything else asks for them
+      game --file lua/limit.lua 69,298 30      # the steel chests' store stopped at twenty, and the second trip wants twenty-two of them in one rocket
+      paste out/outpost_coal.fkp @0,0 ghosts      # and a stand at the coal's west end, where every raid out of the north took a dozen drills
       scrap1: paste out/scrap.fkp @0,0 ghosts on fulgora
+      decon 538,-10,538,-10
+      paste out/outpost_under.fkp @0,0 ghosts      # one port further on, toward the colony whose worms shoot the robots over the sown ground
       when built scrap1
       game --file out/cargo_fulgora.lua pad=-4,-10 trip=3
       game --file out/cargo_fulgora.lua hub=swallow trip=3
@@ -424,20 +592,23 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_fulgora.lua hub=swallow trip=keep as=fulgora
       game --file out/cargo_nauvis.lua hub=swallow trip=fulgora as=home2
       twin: paste out/swallow.fkp @0,0 ghosts on platform-3
+      game --file lua/meter.lua surface=platform-3
       when built twin
-      wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-3
       game --file out/cargo_gleba.lua hub=martin trip=own as=own
       # fulgora }
       # gleba {
       # the same once more; the nests north of the works fall to mines before the works' spores reach them
       game --file out/cargo_gleba.lua hub=swallow trip=1
-      game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1600,ice>100 fulgora:spidertron>0 gleba:quiet>36000
+      game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 fulgora:spidertron>0,keeps gleba:quiet>36000
       game --file spider.lua go -5,-3
       game --file spider.lua trash unrequested=yes
-      at +2h
+      at +1h
       game --file spider.lua trash unrequested=no
       foldg: game --file spider.lua board x=6 y=-10
       at +5m
+      game --file spider.lua board x=6 y=-10
+      at +10m
+      game --file spider.lua board x=6 y=-10
       lateg: game --file spider.lua list
       when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
       paste out/mark3.fkp @0,0 ghosts
@@ -462,11 +633,12 @@ paste out/plant.fkp @0,0 ghosts
       game --file lua/launchers.lua rocket 25              # and it shoots by itself what comes within 36 cells, nests too
       game --file out/cargo_gleba.lua pad=-84,-278 trip=2
       game --file out/cargo_gleba.lua hub=martin trip=2
-      game --file lua/route.lua name=martin nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:loaded,firearm-magazine>1000 gleba:quiet>60,firearm-magazine>700
-      game --file lua/route.lua name=swallow nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:loaded,firearm-magazine>1000 fulgora:quiet>60,firearm-magazine>700
-      line1g: paste out/gleba_line.fkp @0,0 ghosts on gleba
+      game --file lua/route.lua name=martin home=firearm-magazine<1000 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:loaded,keeps gleba:quiet>60
+      game --file lua/route.lua name=swallow home=firearm-magazine<1000 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:loaded fulgora:quiet>60
+      heat1g: paste out/gleba_heat.fkp @0,0 ghosts on gleba          # before any more ports: the yard's panels feed one, and with six on them no robot flew
       at +2m
-      # a planet's first techs are the first of each wild thing picked, in this order; the fruit is the first seeds and spoilage
+      # a planet's first techs are the first of each wild thing picked, in this order; the fruit lies till it is spoilage, which the farm towers and the
+      # first nutrients are made of
       game --file spider.lua go -70,-300 -60,-275 -20,-262 12,-250
       at +5s
       when arrived kit-spider
@@ -475,7 +647,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua go 12,-212
       at +5s
       when arrived kit-spider
-      game --file lua/pick.lua gleba 12,-212 jellystem most=27      # more than the first seeds want: it lies till it is spoilage, and ten of that are one nutrient
+      game --file lua/pick.lua gleba 12,-212 jellystem most=27
       at +2m
       game --file spider.lua go 12,-250 -20,-262 -60,-275 -100,-300 -105,-312
       at +5s
@@ -485,94 +657,94 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua go -90,-300
       at +5s
       when arrived kit-spider
-      game --file lua/pick.lua gleba -84,-316 yumako-tree      # the yard took the trees round itself, too early to count for the tech; their fruit serves
+      game --file lua/pick.lua gleba -84,-316 yumako-tree
       at +2m
       game --file spider.lua trash yumako jellynut spoilage iron-ore copper-ore stone
       game --file spider.lua go -76,-284
-      when built line1g
-      game --file out/cargo_gleba.lua pad=-84,-278 trip=3
-      game --file out/cargo_gleba.lua hub=martin trip=3
-      works1g: paste out/gleba.fkp @0,0 ghosts on gleba
-      when built works1g
-      mods1g: paste out/mods_gleba.fkp @0,0 ghosts on gleba
-      when research biochamber               # the first ten nutrients, out of nuts gone bad: an egg that comes sooner has nowhere to go
-      # all that wakes it up has a clock running: fruit lasts an hour, an egg a quarter of one, a nutrient five minutes. So first a fresh load of
-      # jellynuts, then one round for eggs and yumako, whose trees stand behind the two nests north of the works, then the chambers
-      game --file spider.lua go -60,-275 -20,-262 12,-250 26,-212
-      at +5s
-      when arrived kit-spider
-      game --file lua/pick.lua gleba 28,-208 jellystem most=20
-      at +90s
-      game --file spider.lua go 12,-250 -20,-262 -60,-275 -76,-284
-      at +5s
-      when arrived kit-spider
-      game --file spider.lua trash jellynut
+      at +2m
+      when built heat1g                      # the rockets come on the same trip as the heat
+      at +10m                                # and it is warm by then
+      # the nests between the works and the yumako field, before anything is built there. A rocket flies 36 cells and what comes out reaches 25 at most:
+      # it stands 33 off each and lets them come. With thirty rockets, 17 cells from one, it died
       game --file lua/launchers.lua rocket 75
       at +4m
-      game --file spider.lua go -100,-300 -100,-338
+      game --file spider.lua go -100,-300 -98,-328
+      at +5s
+      when arrived kit-spider
+      at +90s
+      game --file spider.lua go -100,-338 -118,-376 -125,-397
+      at +5s
+      when arrived kit-spider
+      at +90s
+      game --file spider.lua go -130,-380 -100,-338 -100,-300 -76,-284
+      # the works first, down to the choppers, and only then what bears: fruit rots in an hour, and the towers pick the wild trees on their plots, some
+      # eight hundred fruit, the moment they have power. Those give the first seeds
+      game --file out/gleba_fill.lua clear
+      at +4m
+      game --file out/gleba_fill.lua
+      at +2m
+      works1g: paste out/gleba.fkp @0,0 ghosts on gleba
+      game --file out/cargo_gleba.lua pad=-84,-278 trip=3
+      game --file out/cargo_gleba.lua hub=martin trip=3
+      # both fields on their own soil: ports and poles, then ground under the belts, then the belts
+      jports1g: paste out/gleba_jelly_ports.fkp @0,0 ghosts on gleba
+      yports1g: paste out/gleba_yumako_ports.fkp @0,0 ghosts on gleba
+      when built jports1g and built yports1g
+      game --file out/gleba_jelly_fill.lua clear
+      game --file out/gleba_yumako_fill.lua clear
+      at +4m
+      game --file out/gleba_jelly_fill.lua
+      game --file out/gleba_yumako_fill.lua
+      when built works1g
+      mods1g: paste out/mods_gleba.fkp @0,0 ghosts on gleba
+      paste out/guard_gleba.fkp @0,0 ghosts on gleba         # lasers round the loop, before the first egg
+      carry spoilage 100 in @-57,-285 --name assembling-machine-2 on gleba      # by hand once: the chest that feeds it comes with the chambers
+      at +6m
+      jelly1g: paste out/gleba_jelly.fkp @0,0 ghosts on gleba
+      yumako1g: paste out/gleba_yumako.fkp @0,0 ghosts on gleba
+      when built jelly1g and built yumako1g      # the towers last: with three hundred belts still to come they had picked the wild trees, and every seed rotted in its fruit
+      jpick1g: paste out/gleba_jelly_tower.fkp @0,0 ghosts on gleba
+      ypick1g: paste out/gleba_yumako_tower.fkp @0,0 ghosts on gleba
+      when built jpick1g and built ypick1g
+      when research biochamber               # the first ten nutrients
+      at +40m                                # fruit runs, seeds go back to the fields; nothing here has a clock running before the first egg
+      # eggs last a quarter of an hour: one nest, straight home, and the chambers
+      game --file lua/launchers.lua rocket 75
+      at +4m
+      game --file spider.lua go -60,-275 -20,-262 12,-300 12,-330 24,-432
       at +5s
       when arrived kit-spider
       at +30s
-      game --file lua/pick.lua gleba -100,-350 item-on-ground
+      game --file spider.lua go 24,-450
+      at +5s
+      when arrived kit-spider
+      at +10s
+      game --file lua/pick.lua gleba 24,-467 item-on-ground
       at +20s
-      game --file spider.lua go -78,-360
+      game --file spider.lua go 24,-432 12,-330 12,-300 -20,-262 -60,-275 -76,-284
       at +5s
       when arrived kit-spider
-      game --file lua/pick.lua gleba -72,-372 yumako-tree
-      at +40s
-      game --file spider.lua go -94,-378
-      at +5s
-      when arrived kit-spider
-      game --file lua/pick.lua gleba -96,-390 yumako-tree
-      at +40s
-      game --file spider.lua go -100,-338 -100,-300 -90,-290
-      at +5s
-      when arrived kit-spider
-      game --file spider.lua trash pentapod-egg yumako jellynut
+      game --file spider.lua trash pentapod-egg
       first1g: paste out/gleba_first.fkp @0,0 ghosts on gleba        # bioflux, the maker of nutrients, a breeder of eggs; the rest lives on them
       when built first1g
-      # the works live. First seeds: chambers for choppers give half as many again, and a load of wild fruit is a field
-      when have biochamber >= 2
+      more1g: paste out/gleba_more.fkp @0,0 ghosts on gleba
+      when built more1g
+      at +10m                                                # chambers for choppers give half as many seeds again
       decon -74,-297,-74,-297 on gleba
       decon -66,-297,-66,-297 on gleba
       at +1m
       chop1g: paste out/gleba_chop.fkp @0,0 ghosts on gleba
       game --file lua/launchers.lua rocket 75
-      when built chop1g
-      game --file spider.lua go -100,-300 -100,-338 -130,-380 -142,-404      # a nest's eggs, and the grove of 17 trees behind it
-      at +5s
-      when arrived kit-spider
-      at +40s
-      game --file lua/pick.lua gleba -149,-420 item-on-ground
-      at +20s
-      game --file spider.lua go -167,-430
-      at +5s
-      when arrived kit-spider
-      game --file lua/pick.lua gleba -167,-433 yumako-tree item-on-ground
-      at +150s
-      game --file spider.lua go -130,-380 -100,-338 -100,-300 -90,-290
-      at +5s
-      when arrived kit-spider
-      game --file spider.lua trash pentapod-egg yumako
-      when research artificial-soil
-      game --file out/gleba_soil.lua
+      at +4m
+      game --file spider.lua go -126,-276 -120,-214          # the nests west and east of the works, a minute or two for each
       at +2m
-      game --file spider.lua go -60,-275 -20,-262 12,-250 26,-212            # and jellystems, on the other side
-      at +5s
-      when arrived kit-spider
-      game --file lua/pick.lua gleba 28,-208 jellystem most=20
-      at +90s
+      game --file spider.lua go -126,-276 -200,-276 -265,-276
+      at +2m
+      game --file spider.lua go -126,-276 -90,-290 -60,-275 -20,-262 40,-170 60,-140
+      at +2m
       game --file spider.lua go 12,-250 -20,-262 -60,-275 -76,-284
-      at +5s
-      when arrived kit-spider
-      game --file spider.lua trash jellynut
-      at +2m
-      game --file spider.lua go -126,-276 -120,-214          # then the nests west and east of the works, a minute or two for each
-      at +2m
-      game --file spider.lua go -126,-276 -90,-290 -60,-275 -20,-262 12,-300 12,-326
-      at +2m
-      game --file spider.lua go 12,-300 -20,-262 -60,-275 -76,-284
-      when made yumako >= 1500                               # the fields bear: packs, fibre, more eggs
+      when research agricultural-science-pack                # twenty-five bioflux
+      at +10m
       cells1g: paste out/gleba_cells.fkp @0,0 ghosts on gleba
       when built cells1g
       game --file out/cargo_gleba.lua pad=-84,-278 trip=4
@@ -585,24 +757,27 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_gleba.lua hub=martin trip=0
       game --file out/cargo_gleba.lua hub=martin trip=keep as=gleba
       game --file out/cargo_nauvis.lua hub=martin trip=gleba as=home
+      game --file lua/route.lua name=martin home=firearm-magazine<500 nauvis:firearm-magazine>1100,ice>100,low-density-structure>60,processing-unit>60 gleba:agricultural-science-pack>450      # straight there and back: the packs spoil in an hour, and "loaded" would wait for a full press and a thousand plates; what it does wait for is its rounds and the parts of the rocket that sends the packs up
+      when stands heating-tower or have heating-tower >= 1
+      paste out/pyre.fkp @0,0 ghosts     # what rots in the pad goes into its fire
       # gleba }
       # aquilo {
       # the far ship: rockets for the big asteroids, made aboard. It takes the spider up from Gleba and calls everywhere on the way
       when research rocket-turret
       game --file platform.lua create name=albatross
-      when made space-platform-starter-pack >= 4      # not on the bench
-      at +30m
+      when used space-platform-starter-pack >= 4      # not on the bench
+      at +2m
       game --file out/albatross_floor.lua surface=platform-4
       at +3h
       hull: paste out/albatross.fkp @0,0 ghosts on platform-4
+      game --file lua/meter.lua surface=platform-4      # on the ghost: with nothing to tell them the crushers filled the hold with ore, and the last four parts had no slot
+      when built hull                                   # and its freight after its parts
       game --file out/cargo_aquilo.lua hub=albatross trip=far as=own
-      when built hull
-      wire @0,0 space-platform-hub @-2,-5 medium-electric-pole red on platform-4
       when research planet-discovery-aquilo
       game --file out/cargo_aquilo.lua hub=albatross trip=1 as=west
       game --file out/cargo_aquilo.lua hub=albatross trip=2
       game --file out/cargo_aquilo.lua hub=albatross trip=3 as=lines
-      game --file lua/route.lua name=albatross nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded fulgora:loaded gleba:spidertron>0 aquilo:quiet>36000      # there and back takes 2200 rockets each way, and it waits for the spider
+      game --file lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps fulgora:loaded,keeps gleba:spidertron>0,keeps aquilo:quiet>36000      # it waits for the spider; over Aquilo it shoots 1100 rockets an hour, and the way home wants 1500
       at +6h
       game --file lua/launchers.lua off                      # it boards empty: launchers, trunk and trash
       game --file spider.lua trash construction-robot unrequested=yes
@@ -610,32 +785,62 @@ paste out/plant.fkp @0,0 ghosts
       game --file spider.lua requests clear trash=no         # an order to throw robots out would ride along
       folda: game --file spider.lua board x=-65 y=-279
       at +5m
+      game --file spider.lua board x=-65 y=-279
+      at +10m
+      game --file spider.lua board x=-65 y=-279
       latea: game --file spider.lua list
       when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
       paste out/mark4.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua hub=albatross trip=0 as=west
-      game --file spider.lua drop platform=albatross x=-20 y=2 spiders=0 concrete=145 medium-electric-pole=29 chemical-plant=3 transport-belt=7 underground-belt=6 fast-inserter=4 inserter=4 storage-chest=4 requester-chest=5
-      game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 passive-provider-chest=1 solar-panel=11 cargo-landing-pad=1 roboport=1 heating-tower=2 pumpjack=1 offshore-pump=1 burner-inserter=2 steam-turbine=2
-      game --file spider.lua drop platform=albatross x=-14 y=10 spiders=0 heat-exchanger=2 pipe-to-ground=18 pipe=41
+      game --file spider.lua drop platform=albatross x=-20 y=2 spiders=0 concrete=208 medium-electric-pole=31 chemical-plant=3 transport-belt=12 underground-belt=6 fast-inserter=6 inserter=6 storage-chest=4 requester-chest=6
+      game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 passive-provider-chest=3 solar-panel=11 cargo-landing-pad=1 roboport=1 heating-tower=3 pumpjack=1 offshore-pump=1 burner-inserter=4 steam-turbine=2
+      game --file spider.lua drop platform=albatross x=-14 y=10 spiders=0 heat-exchanger=2 pipe-to-ground=18 pipe=42 heat-pipe=10 assembling-machine-2=1
+      game --file spider.lua drop platform=albatross x=-20 y=5 spiders=0 rocket-fuel=200
+      game --file spider.lua drop platform=albatross x=-14 y=7 spiders=0 rocket-fuel=200 ice=50
       at +30s
       game --file spider.lua empty x=-17 y=6 radius=10
       at +2m
-      game --file spider.lua go -18,-10
+      game --file spider.lua go -18,-2          # reaches both the pad's far side and the port
       game --file out/aquilo_west_floor.lua
       at +3m
+      pad1a: paste out/aquilo_pad.fkp @0,0 ghosts on aquilo
       west1a: paste out/aquilo_west.fkp @0,0 ghosts on aquilo
+      at +5m
+      when built pad1a                       # the south end first, then a stand for the north one: forty-one cells, and the spider's robots reach twenty-one
+      game --file spider.lua go -18,-16
+      at +6m
+      game --file spider.lua go 2,-16       # and one for the warm line to the east
       when built west1a
-      carry rocket-fuel 10 in @-20,-23 --name heating-tower on aquilo
-      carry rocket-fuel 10 in @-20,-19 --name heating-tower on aquilo
+      game --file spider.lua go -18,-5      # from here its robots reach the towers in the north and the hearth in the south
+      at +10s
+      when arrived kit-spider
+      # sixty warm the two power towers and their exchangers; the rest is the hearth's, whose hands feed it from its chests till solid fuel comes
+      carry rocket-fuel 30 in @-20,-23 --name heating-tower on aquilo
+      carry rocket-fuel 30 in @-20,-19 --name heating-tower on aquilo
+      carry rocket-fuel 20 in @-15,9 --name heating-tower on aquilo
+      carry rocket-fuel 120 in @-18,10 --name requester-chest on aquilo
+      carry rocket-fuel 120 in @-16,12 --name requester-chest on aquilo
+      carry ice 50 in @-24,-14 --name chemical-plant on aquilo      # the first water: each piece is 19 MJ of steam, and its own first ice takes the panels, in this dark, two hours
       carry logistic-robot 10 in @-20,-7 --name roboport on aquilo
-      at +15m                            # warm, and it makes its own fuel
-      game --file spider.lua trash unrequested=yes
       game --file out/cargo_aquilo.lua pad=-28,10 trip=2
       game --file out/cargo_aquilo.lua pad=-28,10 trip=3 as=lines
+      at +10m                            # the hold is empty: home, for the last trip once the works ask for it
+      game --file lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200,low-density-structure>0 vulcanus:loaded,keeps gleba:loaded,keeps fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000
+      at +25m                            # warm, and it makes its own fuel
+      game --file spider.lua requests construction-robot=0:50
+      game --file spider.lua trash unrequested=yes
       game --file out/aquilo_floor.lua
       game --file out/aquilo_lines_floor.lua
       works1a: paste out/aquilo.fkp @0,0 ghosts on aquilo
       at +30m                            # concrete goes on the platforms when they lie
+      game --file out/aquilo_floor.lua
+      game --file out/aquilo_lines_floor.lua
+      paste out/aquilo_lines.fkp @0,0 ghosts on aquilo
+      at +45m                            # the works make an ice platform every forty seconds, and the lines want 148: concrete on those that lie by now,
+      game --file out/aquilo_floor.lua
+      game --file out/aquilo_lines_floor.lua
+      paste out/aquilo_lines.fkp @0,0 ghosts on aquilo          # and the pieces the game would not have over open sea
+      at +45m
       game --file out/aquilo_floor.lua
       game --file out/aquilo_lines_floor.lua
       line1a: paste out/aquilo_lines.fkp @0,0 ghosts on aquilo
@@ -646,7 +851,7 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua pad=-28,10 trip=0 as=lines
       game --file out/cargo_aquilo.lua pad=-28,10 trip=4
       game --file out/cargo_nauvis.lua hub=albatross trip=aquilo as=home
-      game --file lua/route.lua name=albatross nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded gleba:loaded fulgora:loaded,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000
+      game --file lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps gleba:loaded,keeps fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000
       silo1a: paste out/aquilo_silo.fkp @0,0 ghosts on aquilo
       when built silo1a
       decon 19,-25,21,-23 on aquilo
@@ -656,15 +861,28 @@ paste out/plant.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua hub=albatross trip=keep
       # aquilo }
       # edge {
-      # railguns from Aquilo, rounds for the whole way made aboard over Nauvis, and out
-      when research railgun and research stellar-discovery-solar-system-edge
-      game --file out/cargo_aquilo.lua hub=albatross trip=edge as=own
+      # railguns from Aquilo, down to the pad with the packs: the ship gets their places when all seven are here, for with a ghost aboard that nobody else can fill it is never "loaded" over
+      # another planet, and stands there. Rounds for the whole way made aboard over Nauvis, and out
+      when research cryogenic-science-pack
+      game --file lua/first.lua quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge      # before whatever endless study fills the queue
+      when research railgun
+      game --file out/cargo_aquilo.lua pad=90,290 on=nauvis trip=guns as=guns
+      game --file out/cargo_aquilo.lua hub=albatross trip=guns as=guns
+      game --file out/cargo_aquilo.lua hub=albatross trip=gunlift as=gunlift      # each of them fills a rocket: seven more than the works send up otherwise
+      game --file out/cargo_aquilo.lua pad=-28,10 trip=gunlift as=gunlift
+      when have railgun-turret >= 7
+      game --file out/cargo_aquilo.lua pad=90,290 on=nauvis trip=0 as=guns
+      game --file out/cargo_aquilo.lua hub=albatross trip=0 as=guns
+      game --file out/cargo_aquilo.lua hub=albatross trip=0 as=gunlift
+      game --file out/cargo_aquilo.lua pad=-28,10 trip=0 as=gunlift
       rail: paste out/albatross_rail.fkp @0,0 ghosts on platform-4
-      when built rail
+      when built rail and research stellar-discovery-solar-system-edge
+      game --file out/cargo_aquilo.lua hub=albatross trip=edge as=own
       paste out/albatross_full.fkp @0,0 ghosts on platform-4
+      game --file out/cargo_aquilo.lua pad=90,290 on=nauvis trip=left as=left      # down with whatever the trips before left aboard: its slots are for rockets
       game --file out/cargo_aquilo.lua hub=albatross trip=0
       game --file out/cargo_nauvis.lua hub=albatross trip=0 as=home
-      game --file lua/route.lua name=albatross nauvis:loaded,rocket>11800,firearm-magazine>4900,railgun-ammo>690,carbon>200 fulgora:ice>110,carbon>200,thruster-fuel>10000 aquilo:ice>110,thruster-fuel>15000 solar-system-edge:quiet>60
+      game --file lua/route.lua name=albatross nauvis:loaded,rocket>11800,firearm-magazine>4900,railgun-ammo>690,carbon>200 fulgora:keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:ice>110,thruster-fuel>15000 solar-system-edge:quiet>60
       # edge }
     ]
     [ # modules into machines that stand, where the thing made is dear: the second mall holds fifty and makes more as they go
@@ -673,8 +891,13 @@ paste out/plant.fkp @0,0 ghosts
       paste out/mods_labs.fkp @0,0 ghosts
       when built lake and have beacon >= 18 and have speed-module >= 36
       paste out/beacons.fkp @0,0 ghosts
-      when have speed-module >= 6
+      when have speed-module >= 18
+      paste out/mods_wells.fkp @0,0 ghosts
+      paste out/mods_pipes.fkp @0,0 ghosts
+      when have speed-module >= 12 and have productivity-module >= 48
       paste out/mods_oil.fkp @0,0 ghosts
+      paste out/mods_red.fkp @0,0 ghosts
+      paste out/mods_red2.fkp @0,0 ghosts
       when have productivity-module >= 48      # they slow a machine and it draws more: when the lasting power stands
       paste out/mods_blues.fkp @0,0 ghosts
       paste out/mods_purple.fkp @0,0 ghosts
@@ -682,15 +905,50 @@ paste out/plant.fkp @0,0 ghosts
       when have productivity-module >= 48
       paste out/mods_yellow.fkp @0,0 ghosts
       paste out/mods_blue.fkp @0,0 ghosts
+      when have assembling-machine-3 >= 4         # structures are what rockets wait for, and all their makers work all the time
+      paste out/fast_yellow.fkp @0,0 ghosts
     ]
-    [ # mines on the sides the west's fence leaves open, each as soon as ports reach it: raids come in where there are none
-      when have land-mine >= 200
-      paste out/guard_north.fkp @0,0 ghosts
-      paste out/guard_east.fkp @0,0 ghosts
+    [ # mines round the far copper as soon as its ports reach
       when built wide
       paste out/guard_copper.fkp @0,0 ghosts
-      when built yard
-      paste out/guard_south.fkp @0,0 ghosts
+    ]
+    [ # plastic out of coal as soon as the first planet's packs have paid for it: the wells sink all the while, and at a fifth they held up the rockets
+      when research coal-liquefaction and built cols
+      synth: paste out/synth.fkp @0,0 ghosts
+      when built synth
+      decon 155,153,155,153
+      paste out/synth_join.fkp @0,0 ghosts
+      when have productivity-module >= 48
+      paste out/mods_synth.fkp @0,0 ghosts
+    ]
+    [ # and a gun wherever the ports' guns do not reach, the spine and the furnaces first: two spitters among the structures' makers ate belts for an hour, as fast as the robots laid them
+      when built inner3 and have gun-turret >= 20
+      inner6: paste out/pickets6.fkp @0,0 ghosts
+      game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
+      when built inner6 and built more4
+      paste out/pickets7.fkp @0,0 ghosts
+      game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
+    ]
+    [ # lasers off the ends of the robots rib's belts: the wares rib makes them out of chests that only the first space packs unlock, and the far fields could not wait that long
+      when built frames and research laser-turret
+      paste out/lasermaker.fkp @0,0 ghosts
+    ]
+    [ # one maker makes every mine there is, and the sown grounds take four thousand an hour: the same one, a grade faster
+      when built yard and have assembling-machine-3 >= 1 and have speed-module >= 7
+      paste out/fast_oil.fkp @0,0 ghosts
+    ]
+    [ # a nest sat down past the sown ground, just out of its port's reach: mines at the edge for the nearest of its worms, then a port further on, and mines under the rest
+      when research coal-liquefaction and have land-mine >= 60
+      paste out/sown_edge.fkp @0,0 ghosts
+      at +15m
+      reach2: paste out/outpost_east.fkp @0,0 ghosts
+      when built reach2 and have land-mine >= 200
+      paste out/sown_east.fkp @0,0 ghosts
+    ]
+    [ # builders before plastic: their batteries want acid, acid sulfur, and sulfur the petroleum that three plastic plants drank up; forty-four robots were left of two hundred
+      when done reach2 and have land-mine >= 100
+      paste out/yield_oil.fkp @0,0 ghosts
+      paste out/sown_under.fkp @0,0 ghosts      # and the far colony, whose worms shoot most of them
     ]
   )
 ]
@@ -716,8 +974,12 @@ paste out/plant.fkp @0,0 ghosts
   game --file spider.lua trash unrequested=yes
   at +2m
   game --file spider.lua trash unrequested=no
+  carry construction-robot 14 in @97,100 --name roboport      # its own builders, thrown out to ride light, work for the base from now on
   game --file spider.lua requests rocket=300:300
   at +3m                                                # nineteen carriers
+  game --file spider.lua go 150,205 70,225 60,190 62,160 100,215 190,172      # through its own ribs first: whoever got in before the mines is still eating
+  at +5s
+  when arrived kit-spider
   game --file spider.lua go 240,195 265,212             # beside the oil rib, where they settle first
   at +5s
   when arrived kit-spider
@@ -726,10 +988,10 @@ paste out/plant.fkp @0,0 ghosts
   at +5s
   when arrived kit-spider
   at +1m
-  game --file spider.lua go 260,300
+  game --file spider.lua go 260,300 215,325             # and south, below the silo's ground
   at +5s
   when arrived kit-spider
-  at +30s
+  at +90s
   game --file spider.lua go 190,172
   at +5s
   when arrived kit-spider
@@ -760,7 +1022,25 @@ paste out/plant.fkp @0,0 ghosts
   at +5s
   when arrived kit-spider
   at +30s
-  game --file spider.lua go -90,-20 0,20 85,104 190,172
+  game --file spider.lua go -130,-60 -105,-98           # north of the first power plant
+  at +5s
+  when arrived kit-spider
+  at +2m
+  game --file spider.lua go -130,-60 -90,-20 0,20 85,104 190,172
+  at +5s
+  when arrived kit-spider
+  at +2m
+  when have rocket >= 100
+  at +3m
+  game --file spider.lua go 85,104 0,20 -90,-20 -130,-60 -114,-148      # the two nests nearest the first power plant: the first big raid is theirs
+  at +5s
+  when arrived kit-spider
+  at +90s
+  game --file spider.lua go -11,-141
+  at +5s
+  when arrived kit-spider
+  at +90s
+  game --file spider.lua go 0,-60 0,20 85,104 190,172
   at +5s
   when arrived kit-spider
   at +2m
@@ -774,11 +1054,11 @@ paste out/plant.fkp @0,0 ghosts
   at +5s
   when arrived kit-spider
   at +1m
-  game --file spider.lua go 190,360
+  game --file spider.lua go 120,440 45,440              # south-west, where the raids on the ribs come from
   at +5s
   when arrived kit-spider
-  at +30s
-  game --file spider.lua go 190,172
+  at +90s
+  game --file spider.lua go 60,300 190,172
   at +5s
   when arrived kit-spider
   at +2m
@@ -804,7 +1084,7 @@ paste out/plant.fkp @0,0 ghosts
   at +5s
   when arrived kit-spider
   at +1m
-  game --file spider.lua go 440,-150 330,-40
+  game --file spider.lua go 540,-215 590,-140 575,-30 545,20 480,20 330,-40      # round the field and home along its line: a paste whose box holds unseen ground is refused whole
   at +5s
   when arrived kit-spider
   at +30s
@@ -830,28 +1110,124 @@ paste out/plant.fkp @0,0 ghosts
   at +5s
   when arrived kit-spider
   at +30s
-  game --file spider.lua go 85,104 190,172
+  game --file spider.lua go 85,104 120,52                # its place from now on: among the smelters, for whatever gets past the mines
   at +5s
   when arrived kit-spider
   cleared: game --file spider.lua list
-  # and once an hour, till it goes to space, a shorter round where they settle anew
-  on patrol repeat 1h when done cleared and made space-platform-starter-pack < 1 do [
+  # one biter that slips through eats two hundred pieces in half an hour: when anything in the base is hurt, a sweep through all of it
+  on sweep repeat 4m when done cleared and alert damaged >= 6 and stands burner-inserter < 1 do game --file spider.lua go 45,52 -5,-10 30,-30 90,10 200,-15 280,5 235,110 180,215 90,240 100,150 85,104 120,52
+  # and again and again, till it goes to space, a shorter round where they settle anew. A beat starts the round over wherever the spider is, so nothing in it waits on anything but
+  # the clock and the way: it was still standing at home for rockets when the next beat sent it on, and it walked from the far east into the south-east with an empty rack and died
+  on patrol repeat 80m when done cleared and stands burner-inserter < 1 and have rocket >= 200 and arrived kit-spider do [
+    game --file spider.lua go 200,60 330,20 440,-150 585,-205      # beyond the far copper: they came at eleven hours, and ate its drills
+    at +5s
+    when arrived kit-spider
+    at +1m
+    game --file spider.lua go 640,-150               # in reach of what comes from the great colony at 740, fifty tiles short of waking all of it: at 690 it died twice
+    at +5s
+    when arrived kit-spider
+    at +1m
+    game --file spider.lua go 540,-120 330,-40
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go 200,60 120,52          # home for more: the west takes two hundred rockets of three
+    at +5s
+    when arrived kit-spider
+    at +12m
     game --file spider.lua go 240,195 265,212
     at +5s
     when arrived kit-spider
     at +30s
-    game --file spider.lua go 290,320 312,343
+    game --file spider.lua go 259,237
     at +5s
     when arrived kit-spider
     at +30s
-    game --file spider.lua go 240,430
+    game --file spider.lua go 300,180 337,206      # the south-east's: from where the nests are in reach of the rack and their worms are not. In the middle of them it lived for thirty seconds
+    at +5s
+    when arrived kit-spider
+    at +50s
+    game --file spider.lua go 200,60 120,52      # home before the next: each takes half a rack
+    at +5s
+    when arrived kit-spider
+    at +5m
+    when have rocket >= 20
+    game --file spider.lua go 300,180 334,188      # the same one from the north-west
+    at +5s
+    when arrived kit-spider
+    at +40s
+    game --file spider.lua go 300,180 259,237 412,266
     at +5s
     when arrived kit-spider
     at +30s
-    game --file spider.lua go 190,172
+    game --file spider.lua go 200,60 120,52
     at +5s
     when arrived kit-spider
-    at +3m
+    at +5m
+    when have rocket >= 20
+    game --file spider.lua go 190,172 259,237 285,300      # and the great one south of it: a stop outside till its guard has come and died, then its western edge
+    at +5s
+    when arrived kit-spider
+    at +20s
+    game --file spider.lua go 297,318
+    at +5s
+    when arrived kit-spider
+    at +40s
+    game --file spider.lua go 259,237 190,172
+    at +5s
+    when arrived kit-spider
+    game --file spider.lua go 200,60 120,52      # home before every colony of the south: each takes most of a rack, and in one go it came to the last with eighteen rockets and fell
+    at +5s
+    when arrived kit-spider
+    at +5m
+    when have rocket >= 20
+    game --file spider.lua go 190,172 190,400      # a colony is fought in two steps: first from where its guard sees it and comes out
+    at +5s
+    when arrived kit-spider
+    at +10s
+    game --file spider.lua go 190,440      # and then from the middle of it: the rack shoots at what is nearest, and from the edge that is each biter as it hatches, never a nest
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go 190,172 120,52
+    at +5s
+    when arrived kit-spider
+    at +5m
+    when have rocket >= 20
+    game --file spider.lua go 240,330 240,524      # round the southern copper
+    at +5s
+    when arrived kit-spider
+    at +20s
+    game --file spider.lua go 240,558
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go 240,330 190,172 120,52
+    at +5s
+    when arrived kit-spider
+    at +5m
+    when have rocket >= 20
+    game --file spider.lua go 60,300 -20,296      # the south-west's: they came over the ribs' south at eleven hours and a half
+    at +5s
+    when arrived kit-spider
+    at +10s
+    game --file spider.lua go -22,326
+    at +5s
+    when arrived kit-spider
+    at +20s
+    game --file spider.lua go -66,424
+    at +5s
+    when arrived kit-spider
+    at +10s
+    game --file spider.lua go -68,458
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go 60,300 120,52
+    at +5s
+    when arrived kit-spider
+    at +5m
+    when have rocket >= 20
     game --file spider.lua go 85,104 0,20 -90,-20 -122,-40
     at +5s
     when arrived kit-spider
@@ -864,7 +1240,23 @@ paste out/plant.fkp @0,0 ghosts
     at +5s
     when arrived kit-spider
     at +30s
-    game --file spider.lua go -130,-20 87,-200
+    game --file spider.lua go -130,-60 -105,-98
+    at +5s
+    when arrived kit-spider
+    at +1m
+    game --file spider.lua go -130,-60 -114,-158
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go -11,-141
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go 40,-185
+    at +5s
+    when arrived kit-spider
+    at +30s
+    game --file spider.lua go 87,-200
     at +5s
     when arrived kit-spider
     at +30s
@@ -872,34 +1264,72 @@ paste out/plant.fkp @0,0 ghosts
     at +5s
     when arrived kit-spider
     at +30s
-    game --file spider.lua go 330,-40
-    at +5s
-    when arrived kit-spider
-    at +30s
-    game --file spider.lua go 200,60 190,172
+    game --file spider.lua go 200,60 120,52
   ]
 ]
-on keep repeat 5m when alert no-research and built copper do research logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe
-on green repeat 1m when alert no-research and built science do research automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2 research-speed-1 concrete landfill research-speed-2 railway solar-energy electric-energy-accumulators flammables bulk-inserter physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 stronger-explosives-1 efficiency-module automobilism
-on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives battery concrete modules productivity-module speed-module railway mining-productivity-1
+on keep repeat 5m when alert no-research and built copper do research gun-turret logistics logistic-science-pack steel-processing military stone-wall fast-inserter steel-axe
+# research: a line a stage, seven at a time, and when the queue runs dry the uppermost line that has something left fills it first. Mines before anything that
+# only makes the base faster: with the inserter bonus ahead of them they came at five hours and ten minutes, and the raid had come at five
+on armed repeat 1m when alert no-research and built guard do research military-science-pack explosives land-mine rocketry
+on oils repeat 1m when alert no-research and research oil-processing do research plastics sulfur-processing advanced-circuit chemical-science-pack military-2 military-science-pack explosives
+on green repeat 1m when alert no-research and built science do research repair-pack automation-2 fluid-handling oil-gathering electric-energy-distribution-1 advanced-material-processing engine logistics-2 research-speed-1
+on hands repeat 1m when alert no-research and research land-mine do research bulk-inserter inserter-capacity-bonus-1 inserter-capacity-bonus-2 battery      # two items a swing: every rib is compiled for that
+on flown repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1
+on atom repeat 1m when alert no-research and research uranium-processing do research nuclear-power      # the first ore mined opens it; the kit's one reactor is at its forty megawatts an hour after the far copper is in
+on wider repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research concrete uranium-mining physical-projectile-damage-1 weapon-shooting-speed-1 physical-projectile-damage-2 weapon-shooting-speed-2 stronger-explosives-1 processing-unit research-speed-2 worker-robots-speed-2 modules railway landfill flammables productivity-module speed-module solar-energy electric-energy-accumulators efficiency-module automobilism mining-productivity-1
 on cracked when research advanced-oil-processing and built oil do paste out/oil.fkp @0,0 ghosts       # the recipes heavy oil needs
-on armed repeat 1m when alert no-research and built guard do research military-science-pack rocketry advanced-oil-processing lubricant land-mine electric-engine robotics
-on fence when built lake and built dig and have roboport >= 4 and have land-mine >= 300 do paste out/guard.fkp @0,0 ghosts      # the last side, round the lake
-on later repeat 1m when alert no-research and built blue do research advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-1 worker-robots-storage-1 advanced-material-processing-2 processing-unit low-density-structure stronger-explosives-2 physical-projectile-damage-3 weapon-shooting-speed-3 rocketry physical-projectile-damage-4 weapon-shooting-speed-4 uranium-mining nuclear-power production-science-pack utility-science-pack logistic-robotics rocket-fuel rocket-silo worker-robots-speed-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank
-on rich repeat 1m when alert no-research and built purple and built yellow do research automation-3 effect-transmission worker-robots-storage-2 worker-robots-speed-3 military-4 uranium-ammo physical-projectile-damage-6 weapon-shooting-speed-6
-on above repeat 1m when alert no-research and built orbit do research space-platform-thruster logistic-system planet-discovery-vulcanus speed-module-2 productivity-module-2 planet-discovery-fulgora planet-discovery-gleba stronger-explosives-4 stronger-explosives-5 stronger-explosives-6
-on metal repeat 1m when alert no-research and research metallurgic-science-pack do research asteroid-reprocessing
+# the first guns, out of the starter's own armoury (ten red packs of research): round the plant and the first patches, before the cloud has found a nest.
+# Without them the first raid went straight to the reactor, at five and a half hours, and everything within thirty cells went up with it
+on armoury when built fe1 and research gun-turret do guns0: paste out/armoury.fkp @0,0 ghosts
+on shield when done armoury and have gun-turret >= 10 and have firearm-magazine >= 200 do [
+  shield0: paste out/pickets0.fkp @0,0 ghosts
+  game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
+  when built shield0
+  game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
+]
+# the east ribs' guns with the first of those ribs, their rounds ordered in the same breath: a raid out of the east at eight hours found the blue packs with no turret near and ate for half an hour,
+# and the next time seven turrets that stood there empty
+on ingots when built lake do paste out/mall2_steel.fkp @0,0 ghosts      # the freight's store of steel: earlier it took fifteen hundred plates from under the first reactors
+on cistern when have storage-tank >= 2 do paste out/cistern.fkp @0,0 ghosts      # water for ten minutes apiece, inside the fence: the long pipe from the lake gets bitten
+on eastern when done frames and have gun-turret >= 11 and have firearm-magazine >= 150 do [
+  paste out/pickets2.fkp @0,0 ghosts
+  game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20
+]
+on rearm repeat 20m when done shield and have firearm-magazine >= 100 do game --file lua/arm.lua surface=nauvis -110,-200,600,350 firearm-magazine=20      # for one that runs low
+# concrete for four reactors and the silo, by the builders: ten carriers with two apiece would take all of two shifts, and the red circuits of the mall wait behind them
+on grout when built heavy and have concrete >= 500 do carry concrete 400 in @82,275 --name requester-chest      # and for the centrifuges before them
+on pour when built heavy and research nuclear-power and have concrete >= 1000 do [
+  carry concrete 1000 in @73,280 --name requester-chest
+  when made nuclear-reactor >= 2 and have concrete >= 1000
+  carry concrete 1000 in @73,280 --name requester-chest
+]
+on pad when built heavy and research rocket-silo and have concrete >= 1000 and have electric-engine-unit >= 200 do [
+  carry concrete 1000 in @49,280 --name requester-chest
+  carry electric-engine-unit 200 in @80,275 --name requester-chest
+]
+on fence when built road and built dig and have roboport >= 4 and have land-mine >= 300 do [
+  at +15m                               # the ports have just seen the country: two of its chunks were not there yet, and a paste is refused whole
+  paste out/guard.fkp @0,0 ghosts      # the last side, round the lake
+]
+on later repeat 1m when alert no-research and built blue and research inserter-capacity-bonus-2 do research advanced-oil-processing lubricant electric-engine robotics construction-robotics advanced-material-processing-2 uranium-mining processing-unit nuclear-power low-density-structure physical-projectile-damage-3 weapon-shooting-speed-3 rocketry production-science-pack utility-science-pack logistic-robotics rocket-fuel physical-projectile-damage-4 weapon-shooting-speed-4
+# the silo after nuclear power, which waits for its first ore: a queue holds seven, and with the silo's thousand packs among them the reactors came an hour late. Meanwhile the lasers
+on skyward repeat 1m when alert no-research and research nuclear-power do research rocket-silo worker-robots-storage-1 laser-weapons-damage-2 stronger-explosives-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank
+on meanwhile repeat 1m when alert no-research and research weapon-shooting-speed-4 do research laser-turret laser-weapons-damage-1
+on besides repeat 1m when alert no-research and research laser-weapons-damage-1 do research worker-robots-storage-1 laser-weapons-damage-2 stronger-explosives-2 mining-productivity-2 electric-energy-distribution-2 military-3 physical-projectile-damage-5 weapon-shooting-speed-5 explosive-rocketry stronger-explosives-3 tank rocket-silo
+on rich repeat 1m when alert no-research and made production-science-pack >= 50 and made utility-science-pack >= 50 do research military-4 uranium-ammo effect-transmission automation-3 worker-robots-storage-2 worker-robots-speed-3
+on above repeat 1m when alert no-research and built orbit do research space-platform-thruster circuit-network logistic-system planet-discovery-vulcanus physical-projectile-damage-6 weapon-shooting-speed-6 laser-weapons-damage-3 laser-shooting-speed-1 laser-shooting-speed-2 laser-weapons-damage-4 laser-shooting-speed-3 planet-discovery-fulgora planet-discovery-gleba speed-module-2 productivity-module-2 stronger-explosives-4 stronger-explosives-5 stronger-explosives-6
+on metal repeat 1m when alert no-research and research metallurgic-science-pack do research asteroid-reprocessing coal-liquefaction
 on farmed repeat 1m when alert no-research and research agricultural-science-pack do research carbon-fiber rocket-turret stronger-explosives-7 advanced-asteroid-processing
 on worlds repeat 1m when alert no-research and research metallurgic-science-pack and research electromagnetic-science-pack and research agricultural-science-pack do research planet-discovery-aquilo
 on cold repeat 1m when alert no-research and research cryogenic-science-pack do research railgun quantum-processor fusion-reactor stellar-discovery-solar-system-edge
 on west when built far and have roboport >= 2 and have land-mine >= 100 do paste out/guard_west.fkp @0,0 ghosts      # the sides the nests come from first
-# The spider's rides. No condition sees where a ship is, so the word is said again until it takes: the launch every ten minutes (a word said to a ship
-# that is not overhead does nothing), the drop on the other fives (the ship leaves as soon as the spider is aboard, and then only stops where it is wanted),
+# The spider's rides. No condition sees where a ship is, so the word is said again until it takes: the launch every ten minutes (the ship
+# waits for it, and a word said to a ship that is not overhead does nothing), the drop every minute (the ship lies over a planet ten minutes and goes),
 # and the spider unfolded where its pod lies. A radar beside the silo for every planet it stands on
 # (marks.fk) ends all three: `stands` counts what stands on Nauvis, where one radar stands from the beginning.
 # vulcanus {
 on upv repeat 10m when done foldv and stands radar < 2 do game --file spider.lua launch x=230 y=276 platform=swallow
-on downv repeat 10m when done latev and stands radar < 2 do game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=60 uranium-rounds-magazine=300
+on downv repeat 10m when done latev and stands radar < 2 do game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=60 uranium-rounds-magazine=400
 on landv repeat 1m when done latev and stands radar < 2 do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
 # vulcanus }
 # fulgora {
@@ -914,7 +1344,22 @@ on landg repeat 1m when done lateg and stands radar < 4 do game --file spider.lu
 # gleba }
 # aquilo {
 on upa repeat 10m when done folda and stands radar < 5 do game --file spider.lua launch x=-65 y=-279 platform=albatross surface=gleba
-on downa repeat 10m when done latea and stands radar < 5 do game --file spider.lua drop platform=albatross x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=117 rocket-fuel=40
+on downa repeat 10m when done latea and stands radar < 5 do game --file spider.lua drop platform=albatross x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=253 rocket-fuel=40
 on landa repeat 1m when done latea and stands radar < 5 do game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=kit-spider
 # aquilo }
-end 90h
+# the ships over Nauvis: the last few of a kind are asked for by name, or they lie in the store for ever
+on odds repeat 20m when built yard do game --file lua/odds.lua
+# The same four drops again, every minute: a ship lies over a planet ten minutes, and one of ours was gone between two presses.
+# vulcanus {
+on downv2 repeat 1m when done latev and stands radar < 2 do game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=60 uranium-rounds-magazine=400
+# vulcanus }
+# fulgora {
+on downf2 repeat 1m when done latef and stands radar < 3 do game --file spider.lua drop platform=swallow x=-12 y=-10 construction-robot=50 logistic-robot=10 cargo-landing-pad=1 roboport=2 lightning-rod=7
+# fulgora }
+# gleba {
+on downg2 repeat 1m when done lateg and stands radar < 4 do game --file spider.lua drop platform=swallow x=-102 y=-292 construction-robot=50 logistic-robot=10
+# gleba }
+# aquilo {
+on downa2 repeat 1m when done latea and stands radar < 5 do game --file spider.lua drop platform=albatross x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=253 rocket-fuel=40
+# aquilo }
+end 200h

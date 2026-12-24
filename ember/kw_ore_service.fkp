@@ -1,0 +1,92 @@
+fkp 3 kw_ore_service
+inst north module origin 0,0 rot 0
+inst north/processors module origin 270,14 rot 0 box -9,-1,4,57
+inst north/processors/line literal origin 270,14 rot 0
+inst south module origin 0,0 rot 0
+inst south/parts literal origin 0,0 rot 0
+w 0 copper north/processors/line/132 north/processors/line/139
+w 0 copper north/processors/line/132 north/processors/line/140
+w 0 copper north/processors/line/133 north/processors/line/140
+w 0 copper north/processors/line/139 north/processors/line/146
+w 0 copper north/processors/line/140 north/processors/line/147
+w 0 copper north/processors/line/146 north/processors/line/153
+w 0 copper north/processors/line/147 north/processors/line/154
+w 0 copper north/processors/line/153 north/processors/line/160
+w 0 copper north/processors/line/154 north/processors/line/161
+w 0 copper north/processors/line/160 north/processors/line/167
+w 0 copper north/processors/line/161 north/processors/line/168
+w 0 copper north/processors/line/167 north/processors/line/174
+w 0 copper north/processors/line/168 north/processors/line/175
+w 0 copper north/processors/line/174 north/processors/line/181
+w 0 copper north/processors/line/175 north/processors/line/182
+w 0 copper north/processors/line/181 north/processors/line/188
+w 0 copper north/processors/line/182 north/processors/line/189
+w 0 copper north/processors/line/188 north/processors/line/195
+w 0 copper north/processors/line/189 north/processors/line/196
+w 0 copper north/processors/line/195 north/processors/line/218
+w 0 copper north/processors/line/202 north/processors/line/209
+w 0 copper north/processors/line/202 north/processors/line/210
+w 0 copper north/processors/line/203 north/processors/line/210
+w 0 copper north/processors/line/203 north/processors/line/219
+w 0 copper north/processors/line/209 north/processors/line/216
+w 0 copper north/processors/line/210 north/processors/line/217
+w 0 copper north/processors/line/217 north/processors/line/220
+w 0 copper north/processors/line/218 north/processors/line/219
+w 0 copper north/processors/line/220 south/parts/98
+w 0 copper south/parts/97 south/parts/104
+w 0 copper south/parts/98 south/parts/105
+w 0 copper south/parts/104 south/parts/111
+w 0 copper south/parts/105 south/parts/112
+w 0 copper south/parts/111 south/parts/118
+w 0 copper south/parts/112 south/parts/119
+w 0 copper south/parts/118 south/parts/125
+w 0 copper south/parts/119 south/parts/126
+w 0 copper south/parts/125 south/parts/132
+w 0 copper south/parts/126 south/parts/133
+w 0 copper south/parts/132 south/parts/136
+w 0 copper south/parts/133 south/parts/136
+w 0 copper south/parts/136 south/parts/137
+e north/processors/line/132 small-electric-pole 268,15
+e north/processors/line/133 small-electric-pole 272,13
+e north/processors/line/139 small-electric-pole 268,18
+e north/processors/line/140 small-electric-pole 272,16
+e north/processors/line/146 small-electric-pole 268,21
+e north/processors/line/147 small-electric-pole 272,19
+e north/processors/line/153 small-electric-pole 268,24
+e north/processors/line/154 small-electric-pole 272,22
+e north/processors/line/160 small-electric-pole 268,27
+e north/processors/line/161 small-electric-pole 272,25
+e north/processors/line/167 small-electric-pole 268,30
+e north/processors/line/168 small-electric-pole 272,28
+e north/processors/line/174 small-electric-pole 268,33
+e north/processors/line/175 small-electric-pole 272,31
+e north/processors/line/181 small-electric-pole 268,36
+e north/processors/line/182 small-electric-pole 272,34
+e north/processors/line/188 small-electric-pole 268,39
+e north/processors/line/189 small-electric-pole 272,37
+e north/processors/line/195 small-electric-pole 268,42
+e north/processors/line/196 small-electric-pole 272,40
+e north/processors/line/202 small-electric-pole 268,58
+e north/processors/line/203 small-electric-pole 272,56
+e north/processors/line/209 small-electric-pole 268,61
+e north/processors/line/210 small-electric-pole 272,59
+e north/processors/line/216 small-electric-pole 268,64
+e north/processors/line/217 small-electric-pole 272,62
+e north/processors/line/218 small-electric-pole 272,46
+e north/processors/line/219 small-electric-pole 272,51
+e north/processors/line/220 small-electric-pole 272,66
+e south/parts/69 pipe 273,69
+e south/parts/97 small-electric-pole 268,72
+e south/parts/98 small-electric-pole 272,70
+e south/parts/104 small-electric-pole 268,76
+e south/parts/105 small-electric-pole 272,74
+e south/parts/111 small-electric-pole 268,80
+e south/parts/112 small-electric-pole 272,78
+e south/parts/118 small-electric-pole 268,84
+e south/parts/119 small-electric-pole 272,82
+e south/parts/125 small-electric-pole 268,88
+e south/parts/126 small-electric-pole 272,86
+e south/parts/132 small-electric-pole 268,92
+e south/parts/133 small-electric-pole 272,90
+e south/parts/136 small-electric-pole 272,93
+e south/parts/137 small-electric-pole 276,96

@@ -1,0 +1,11 @@
+# The lower belt ends below a pole. A coal belt crosses the upper space.
+module ReturnLift box (0,-2) (0,2) {
+  fixed = Literal<file="kw_returnlift.ent"> @(0,0)
+  port fuel: in coal @(0,-1,w)
+  port kilns: out coal @(0,-1,e)
+  net coal: fuel -> kilns
+  port input: in stone-brick @cells (0,2)
+  port output: out stone-brick @cells (0,-2)
+  net bricks: input rate=0.6/s -> output rate=0.6/s
+}
+lift = ReturnLift @(64,5)

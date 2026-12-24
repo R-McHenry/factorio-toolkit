@@ -1,27 +1,33 @@
 # 480 MW beside the eastern lake: four reactors, an arm of twelve exchangers and twenty-four turbines on each
 # side. Every hand that fuels reads one reactor's temperature, so the four burn together and only when cooler
-# than `below`. The cells come by robot from the makers beside the uranium.
+# than `below`. The cells come by belt from the chest of their maker beside the uranium, under the heat lines, past the hands.
 import Reactor, OffshorePump from "power.fk"
-import Requester from "machines.fk"
 import Port from "mall.fk"
 
 module Fuelled<below = 620> box (-15, -27) (14, -6) {
   a = Literal<file="ents/nuclear_arma.ent"> @(0, 0)
-  c1 = Requester<item=uranium-fuel-cell, count=5> @(-3, -7)
-  c2 = Requester<item=uranium-fuel-cell, count=5> @(2, -7)
+  b1 = Literal<file="ents/tile.ent", belt=transport-belt> @(-3, -7)
+  b2 = Literal<file="ents/tile.ent", belt=transport-belt> @(2, -7)
   set f1: circuit_enabled = true
   set f1: circuit_condition = {first_signal: {type: virtual, name: signal-T}, comparator: "<", constant: $below}
   set f2: circuit_enabled = true
   set f2: circuit_condition = {first_signal: {type: virtual, name: signal-T}, comparator: "<", constant: $below}
+  port cell1: in uranium-fuel-cell @(-3, -7, n)
+  port cell2: in uranium-fuel-cell @(2, -7, n)
   port t1: wire f1.circuit
   port t2: wire f2.circuit
   port water: in water @(1, -27, n)
 }
-module Arm box (-15, -32) (14, -6) {
+module Arm box (-15, -34) (14, -6) {
   a = Literal<file="ents/nuclear_armb.ent"> @(0, 0)
-  port water: in water @(1, -32, n)
+  port water: in water @(1, -34, n)
 }
-port_ = Port @(463, 84)      # its store reaches the fuel hands' chests at y 59
+module Tap box (0, 0) (1, 0) {
+  l = Literal<file="ents/celltap.ent"> @(0, 0)
+  port out: out uranium-fuel-cell @(1, 0, e)
+}
+tap = Tap @(424, 84)         # out of the maker's chest, from which robots still fill the kit's reactor
+port_ = Port @(463, 84)
 r1 = Reactor @(443, 63)
 r2 = Reactor @(448, 63)
 r3 = Reactor @(443, 68)
@@ -37,3 +43,4 @@ p4 = OffshorePump @(485, 71, rot 1)
 p5 = OffshorePump @(484, 73, rot 1)
 wire temp red: r1.temp -> north.t1, north.t2, south.t1, south.t2
 net water: p1.out, p2.out, p3.out, p4.out, p5.out -> north.water, south.water, east.water, west.water
+net cells: tap.out -> south.cell1, south.cell2, north.cell1, north.cell2

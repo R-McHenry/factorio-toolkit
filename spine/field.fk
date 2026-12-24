@@ -1,5 +1,6 @@
-# An ore field's row: drills both sides of one belt running east, a pole's gap after every second drill.
-import Drill from "machines.fk"
+# The rows of an ore field.
+# A row of electric drills: drills both sides of one belt running east, a pole's gap after every second drill.
+import Drill, Requester from "machines.fk"
 
 module OreCell<item, belt = transport-belt> box (0, -3) (6, 3) {
   b = Literal<file="ents/orecell.ent", belt=$belt> @(0, 0)
@@ -10,4 +11,43 @@ module OreCell<item, belt = transport-belt> box (0, -3) (6, 3) {
   port i: in $item @(0, 0, w)
   port o: out $item @(6, 0, e)
   net a: i, n1.out, n2.out, s1.out, s2.out -> o
+}
+
+# The same of big drills, one to a side: their poles stand behind them.
+module BigDrill<item> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/bigdrill.ent", item=$item> @(0, 0)
+  port out: out $item @cells box (-2, -2) (2, 2)
+}
+module BigCell<item, belt = transport-belt> box (0, -5) (4, 5) {
+  b = Literal<file="ents/bigcell.ent", belt=$belt> @(0, 0)
+  n = BigDrill<item=$item> @(2, -3, rot 2)
+  s = BigDrill<item=$item> @(2, 3)
+  port i: in $item @(0, 0, w)
+  port o: out $item @(4, 0, e)
+  net a: i, n.out, s.out -> o
+}
+
+# A short row of electric drills without the pole's gap.
+module DrillPair<item, belt = transport-belt> box (0, -3) (2, 3) {
+  b = Literal<file="ents/paircell.ent", belt=$belt> @(0, 0)
+  n = Drill<item=$item> @(1, -2, rot 2)
+  s = Drill<item=$item> @(1, 2)
+  port i: in $item @(0, 0, w)
+  port o: out $item @(2, 0, e)
+  net a: i, n.out, s.out -> o
+}
+
+# A farm tower with its hands on one side (west, where the ground bears nothing): the fruit goes off along a belt, robots bring seeds. The belt's first
+# tile counts all that is on the line, and the hand waits while it is `most`: a line that stands full brings fruit a third spoilt already, and what is made
+# of it is born as old. A tree keeps its fruit fresh as long as one likes.
+module Farm<item, sows, most, belt = fast-transport-belt> box (-3, -1) (1, 1) {
+  l = Literal<file="ents/farm.ent", belt=$belt> @(0, 0)
+  set b: circuit_read_hand_contents = true
+  set b: circuit_contents_read_mode = 2
+  set hand: circuit_enabled = true
+  set hand: circuit_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $most}
+  port count: wire b.circuit      # to be wired to each other
+  port gate: wire hand.circuit
+  s = Requester<item=$sows, count=10> @(-3, 1)
+  port out: out $item @(-3, 0, w)
 }

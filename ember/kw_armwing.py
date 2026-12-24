@@ -233,7 +233,7 @@ def test(layouts, early=False):
 if __name__=='__main__':
     force(research='none')
     if '--early' in sys.argv:
-        test([read_layout('kw_stores_arms.fkp')],early=True)
+        test([read_layout('kw_armworks.fkp')],early=True)
         sys.exit(0)
     build()
     layouts=check()

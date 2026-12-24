@@ -1,1 +1,7 @@
-parts = Literal<file="kw_westmill_end.ent"> @(0,0)
+module PlateTunnel box (-64,60) (-60,60) {
+  tunnel = Literal<file="kw_westmill_end.ent"> @(0,0)
+  port feed: in iron-plate @(-64,60,w)
+  port steel: out iron-plate @(-60,60,e)
+  net plates: feed -> steel
+}
+link = PlateTunnel @(0,0)

@@ -1,0 +1,9 @@
+30 modules, 1438 tiles in one of each; field 8800
+try 1: {'modules': 30, 'machines': 35, 'nets': 44, 'looked': 152270, 'shared': 10}, all tries looked at 152270, 37.5 s
+NOT complete, 4 problems
+   201.2 s
+   unrouted n23 no route: no pipe route joins @m19.o1.a#in/p to m19/m0/m/m; it is held to the area of m18, m19 (M14), so it has only the room inside that box; it is shut out of the area of m18, m19 (M14): a net written outs
+   no-route n23 not connected: m19/m0.t1 -> m18/m0.f1: no carrier joins them
+   short m18/m0.f1 net n23 (its part m18/x1) asked 7.5/s, the route can carry 0/s there
+   short m19/m0.t1 net n23 (its part m19/y1) asked 7.5/s, the route can carry 0/s there
+   try 1 angels-ingot-lead: every way shuts something else in, last at (65, 21)

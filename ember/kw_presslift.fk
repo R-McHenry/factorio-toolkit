@@ -2,5 +2,6 @@ module CopperLink box (0,0) (0,4) {
   crossing = Literal<file="kw_presslift.ent"> @(0,0)
   port upper: in copper-plate @(0,0,w)
   port lower: out copper-plate @(0,4,s)
+  net copper: upper -> lower
 }
 feed = CopperLink @(-42,27)

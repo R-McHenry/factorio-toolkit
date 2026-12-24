@@ -1,4 +1,10 @@
 module FuelCells box (-1,0) (3,6) {
   shop = Literal<file="kw_leach_cells.ent"> @(0,0)
+  port fuel: out uranium-fuel-cell @cells (0,3)
+  port store: in uranium-fuel-cell @cells (0,0)
+  port excess: in uranium-238 @cells (2,6)
+  port reserve: in uranium-238 @cells (3,6)
+  net cells: fuel -> store
+  net depleted: excess -> reserve
 }
 cells = FuelCells @(443,53)

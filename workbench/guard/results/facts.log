@@ -1,0 +1,61 @@
+W started at the stop                    A0 counts 1 of 1; W wait_signal for B; Z destination_full; Z refused
+W drove in by itself                     A0 counts 1 of 1; W wait_signal for B; Z destination_full; Z refused
+W switched to manual and back            A0 counts 1 of 1; W wait_signal for B; Z left its bay; Z HAS BOOKED A0
+W manual for 2 s, then back              A0 counts 1 of 1; W wait_signal for B; Z left its bay; Z HAS BOOKED A0
+W given its schedule again               A0 counts 1 of 1; W wait_signal for B; Z destination_full; Z refused
+W sent by hand to B again                A0 counts 1 of 1; W wait_signal for B; Z destination_full; Z refused
+a rail on W's way taken up and relaid    A0 counts 1 of 1; W wait_signal for B; Z destination_full; Z refused
+stop A0 renamed and named back           A0 counts 1 of 1; W wait_signal for B; Z destination_full; Z refused
+stop A0 limit put to 0 and back to 1     A0 counts 1 of 1; W wait_signal for B; Z destination_full; Z refused
+stop A0 taken up and built again         A0 counts 1 of 1; W wait_signal for B; Z left its bay; Z HAS BOOKED A0
+W placed in the bay already bound for B  A0 counts 1 of 1; W wait_signal for B; Z left its bay; Z HAS BOOKED A0
+2 built
+12 built
+24 built
+40 built
+signal 2 tiles past the stop: S counts 1; W wait_signal, front at 1, tail at -12; Z destination_full, front at -61
+signal 12 tiles past the stop: S counts 1; W wait_signal, front at 11, tail at -2; Z destination_full, front at -61
+signal 24 tiles past the stop: S counts 1; W wait_signal, front at 23, tail at 10; Z destination_full, front at -61
+signal 40 tiles past the stop: S counts 1; W wait_signal, front at 39, tail at 26; Z destination_full, front at -61
+signal 2 tiles past the stop: S counts 1; W wait_signal, front at 1, tail at -12; Z destination_full, front at -61
+signal 12 tiles past the stop: S counts 1; W wait_signal, front at 11, tail at -2; Z destination_full, front at -61
+signal 24 tiles past the stop: S counts 1; W wait_signal, front at 23, tail at 10; Z destination_full, front at -61
+signal 40 tiles past the stop: S counts 1; W wait_signal, front at 39, tail at 26; Z destination_full, front at -61
+gate signal into the link from the A side at (-13.5, -6.5)
+all B taken, plain   1392378 A:1/1  A:0/1  A:0/1  B:1/1  B:1/1  B:1/1  wait_station>?  wait_station>?  wait_station>?  wait_station>?
+all B taken, guarded 1392378 A:1/1  A:0/1  A:0/1  B:1/0(red=1)  B:1/0(red=1)  B:1/0(red=1)  wait_station>?  wait_station>?  wait_station>?  wait_station>?
+gate shut            1392378 A:1/1(C=1 T=137177)  A:0/1  A:0/1  B:0/1  B:0/1  B:0/1  wait_station>?
+gate signal is reserved_by_circuit_network and sends signal-X=1 signal-green=1
+all B taken, plain   1392438 A:1/1  A:0/1  A:0/1  B:1/1  B:1/1  B:1/1  destination_full>?  wait_station>?  wait_station>?  wait_station>?
+all B taken, guarded 1392438 A:1/1  A:0/1  A:0/1  B:1/0(red=1)  B:1/0(red=1)  B:1/0(red=1)  destination_full>?  wait_station>?  wait_station>?  wait_station>?
+gate shut            1392438 A:1/1(C=1)  A:0/1  A:0/1  B:1/1  B:0/1  B:0/1  on_the_path>B
+gate signal is reserved_by_circuit_network and sends signal-X=1
+all B taken, plain   1392638 A:1/1  A:0/1  A:0/1  B:1/1  B:1/1  B:1/1  destination_full>?  wait_station>?  wait_station>?  wait_station>?
+all B taken, guarded 1392638 A:1/1  A:0/1  A:0/1  B:1/0(red=1)  B:1/0(red=1)  B:1/0(red=1)  destination_full>?  wait_station>?  wait_station>?  wait_station>?
+gate shut            1392638 A:1/1(C=1)  A:0/1  A:0/1  B:1/1  B:0/1  B:0/1  wait_signal>B
+gate signal is reserved_by_circuit_network and sends signal-X=1
+all B taken, plain   1394438 A:1/1  A:0/1  A:0/1  B:1/1  B:1/1  B:1/1  destination_full>?  wait_station>?  wait_station>?  wait_station>?
+all B taken, guarded 1394438 A:1/1  A:0/1  A:0/1  B:1/0(red=1)  B:1/0(red=1)  B:1/0(red=1)  destination_full>?  wait_station>?  wait_station>?  wait_station>?
+gate shut            1394438 A:1/1(C=1)  A:0/1  A:0/1  B:1/1  B:0/1  B:0/1  wait_signal>B
+gate signal is reserved_by_circuit_network and sends signal-X=1
+gate opened
+1394439 A:1/1(C=1)  A:0/1  A:0/1  B:1/1  B:0/1  B:0/1  wait_signal>B
+gate signal is reserved_by_circuit_network and sends
+1394440 A:1/1(C=1)  A:0/1  A:0/1  B:1/1  B:0/1  B:0/1  wait_signal>B
+gate signal is open and sends
+1394441 A:1/1(C=1)  A:0/1  A:0/1  B:1/1  B:0/1  B:0/1  on_the_path>B
+gate signal is reserved and sends signal-yellow=1
+1394442 A:1/1(C=1)  A:0/1  A:0/1  B:1/1  B:0/1  B:0/1  on_the_path>B
+gate signal is reserved and sends signal-yellow=1
+1394502 A:1/1(C=1)  A:0/1  A:0/1  B:1/1  B:0/1  B:0/1  on_the_path>B
+gate signal is reserved and sends signal-yellow=1
+before
+plain-alone#1  first train wait_station, at 25,22 (A0 is at x 25)
+plain-free#1   first train wait_station, at 25,22 (A0 is at x 25)
+guard-alone#1  first train wait_station, at 25,22 (A0 is at x 25)
+guard-free#1   first train wait_station, at 25,22 (A0 is at x 25)
+2 minutes after the switch
+plain-alone#1  first train wait_station, at 25,22 (A0 is at x 25)
+plain-free#1   first train wait_station, at 25,22 (A0 is at x 25)
+guard-alone#1  first train destination_full, at 25,22 (A0 is at x 25)
+guard-free#1   first train wait_station, at 63,-38 (A0 is at x 25)

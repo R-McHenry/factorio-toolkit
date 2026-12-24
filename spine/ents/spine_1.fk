@@ -1,0 +1,142 @@
+# Rows 140 to 163 of the spine, written by make_spine.py from its table: a tap or a load for each line a rib takes or gives, the lanes
+# between them, and the nets that join them. The lanes stand as cells; the lines to the ribs are the router's.
+import Lane from "../lanes.fk"
+import Tap4W, Tap4E, Tap2W, Tap2E, Tap1W, Tap1E, Load2W, Load1E from "../taps.fk"
+
+iron0_140 = Stack<cell=Lane, item=iron-plate, n=6> @(100, 140, rot 1)
+iron1_140 = Stack<cell=Lane, item=iron-plate, n=6> @(101, 140, rot 1)
+iron2_140 = Stack<cell=Lane, item=iron-plate, n=6> @(102, 140, rot 1)
+iron3_140 = Stack<cell=Lane, item=iron-plate, n=6> @(103, 140, rot 1)
+iron_150t = Tap4W<item=iron-plate> @(100, 146)
+iron0_151 = Stack<cell=Lane, item=iron-plate, n=3> @(100, 151, rot 1)
+iron1_151 = Stack<cell=Lane, item=iron-plate, n=3> @(101, 151, rot 1)
+iron2_151 = Stack<cell=Lane, item=iron-plate, n=3> @(102, 151, rot 1)
+iron3_151 = Stack<cell=Lane, item=iron-plate, n=3> @(103, 151, rot 1)
+iron_158t = Tap4E<item=iron-plate> @(100, 154)
+iron0_159 = Stack<cell=Lane, item=iron-plate, n=5> @(100, 159, rot 1)
+iron1_159 = Stack<cell=Lane, item=iron-plate, n=5> @(101, 159, rot 1)
+iron2_159 = Stack<cell=Lane, item=iron-plate, n=5> @(102, 159, rot 1)
+iron3_159 = Stack<cell=Lane, item=iron-plate, n=5> @(103, 159, rot 1)
+copper0_140 = Stack<cell=Lane, item=copper-plate, n=16> @(106, 140, rot 1)
+copper1_140 = Stack<cell=Lane, item=copper-plate, n=16> @(107, 140, rot 1)
+copper2_140 = Stack<cell=Lane, item=copper-plate, n=16> @(108, 140, rot 1)
+copper3_140 = Stack<cell=Lane, item=copper-plate, n=16> @(109, 140, rot 1)
+circuit0_140 = Stack<cell=Lane, item=electronic-circuit, n=9> @(112, 140, rot 1)
+circuit1_140 = Stack<cell=Lane, item=electronic-circuit, n=9> @(113, 140, rot 1)
+circuit_151t = Tap2W<item=electronic-circuit> @(112, 149)
+circuit0_152 = Stack<cell=Lane, item=electronic-circuit, n=12> @(112, 152, rot 1)
+circuit1_152 = Stack<cell=Lane, item=electronic-circuit, n=12> @(113, 152, rot 1)
+plastic0_161 = Stack<cell=Lane, item=plastic-bar, n=3> @(116, 161, rot 1)
+sulfur0_160 = Stack<cell=Lane, item=sulfur, n=4> @(137, 160, rot 1)
+steel0_156 = Stack<cell=Lane, item=steel-plate, n=4> @(119, 156, rot 1)
+coal0_140 = Stack<cell=Lane, item=coal, n=16> @(122, 140, rot 1)
+coal_157t = Tap1E<item=coal> @(122, 156)
+coal0_158 = Stack<cell=Lane, item=coal, n=6> @(122, 158, rot 1)
+stone0_140 = Stack<cell=Lane, item=stone, n=22> @(125, 140, rot 1)
+stone_163t = Tap1W<item=stone> @(125, 162)
+brick0_140 = Stack<cell=Lane, item=stone-brick, n=12> @(128, 140, rot 1)
+brick_153t = Tap1W<item=stone-brick> @(128, 152)
+brick0_154 = Stack<cell=Lane, item=stone-brick, n=10> @(128, 154, rot 1)
+
+port iron_150: out iron-plate @(93, 150, w) rate=3.3/s
+port iron_158: out iron-plate @(152, 158, e) rate=1.0/s
+port iron0_on163: out iron-plate @(100, 163, s) rate=6.75/s
+port iron1_on163: out iron-plate @(101, 163, s) rate=6.75/s
+port iron2_on163: out iron-plate @(102, 163, s) rate=6.75/s
+port iron3_on163: out iron-plate @(103, 163, s) rate=6.75/s
+port iron0_at140: in iron-plate @(100, 140, n) rate=7.83/s
+port iron1_at140: in iron-plate @(101, 140, n) rate=7.83/s
+port iron2_at140: in iron-plate @(102, 140, n) rate=7.83/s
+port iron3_at140: in iron-plate @(103, 140, n) rate=7.83/s
+port copper0_on155: out copper-plate @(106, 155, s) rate=2.5/s
+port copper1_on155: out copper-plate @(107, 155, s) rate=2.5/s
+port copper2_on155: out copper-plate @(108, 155, s) rate=2.5/s
+port copper3_on155: out copper-plate @(109, 155, s) rate=2.5/s
+port copper0_at140: in copper-plate @(106, 140, n) rate=2.5/s
+port copper1_at140: in copper-plate @(107, 140, n) rate=2.5/s
+port copper2_at140: in copper-plate @(108, 140, n) rate=2.5/s
+port copper3_at140: in copper-plate @(109, 140, n) rate=2.5/s
+port circuit_151: out electronic-circuit @(93, 151, w) rate=1.7/s
+port circuit0_on163: out electronic-circuit @(112, 163, s) rate=6.59/s
+port circuit1_on163: out electronic-circuit @(113, 163, s) rate=6.59/s
+port circuit0_at140: in electronic-circuit @(112, 140, n) rate=7.44/s
+port circuit1_at140: in electronic-circuit @(113, 140, n) rate=7.44/s
+port plastic0_on163: out plastic-bar @(116, 163, s) rate=5.5/s
+port plastic_160: in plastic-bar @(152, 160, e) rate=6.0/s
+port sulfur0_on163: out sulfur @(137, 163, s) rate=0.5/s
+port sulfur_159: in sulfur @(152, 159, e) rate=1.0/s
+port steel0_on159: out steel-plate @(119, 159, s) rate=2.5/s
+port steel_155: in steel-plate @(139, 155, e) rate=2.5/s
+port coal_157: out coal @(152, 157, e) rate=3.5/s
+port coal0_on163: out coal @(122, 163, s) rate=1.88/s
+port coal0_at140: in coal @(122, 140, n) rate=5.38/s
+port stone_163: out stone @(93, 163, w) rate=0.8/s
+port stone0_on163: out stone @(125, 163, s) rate=3.5/s
+port stone0_at140: in stone @(125, 140, n) rate=4.3/s
+port brick_153: out stone-brick @(93, 153, w) rate=0.8/s
+port brick0_on163: out stone-brick @(128, 163, s) rate=4.7/s
+port brick0_at140: in stone-brick @(128, 140, n) rate=5.5/s
+
+net iron_150_0: iron0_140[-1].o -> iron_150t.i0
+net iron_150_1: iron1_140[-1].o -> iron_150t.i1
+net iron_150_2: iron2_140[-1].o -> iron_150t.i2
+net iron_150_3: iron3_140[-1].o -> iron_150t.i3
+net iron_150: iron_150t.tap -> iron_150
+net iron0_151: iron_150t.o0 -> iron0_151[0].i
+net iron1_151: iron_150t.o1 -> iron1_151[0].i
+net iron2_151: iron_150t.o2 -> iron2_151[0].i
+net iron3_151: iron_150t.o3 -> iron3_151[0].i
+net iron_158_0: iron0_151[-1].o -> iron_158t.i0
+net iron_158_1: iron1_151[-1].o -> iron_158t.i1
+net iron_158_2: iron2_151[-1].o -> iron_158t.i2
+net iron_158_3: iron3_151[-1].o -> iron_158t.i3
+net iron_158: iron_158t.tap -> iron_158
+net iron0_159: iron_158t.o0 -> iron0_159[0].i
+net iron0_on163: iron0_159[-1].o -> iron0_on163
+net iron1_159: iron_158t.o1 -> iron1_159[0].i
+net iron1_on163: iron1_159[-1].o -> iron1_on163
+net iron2_159: iron_158t.o2 -> iron2_159[0].i
+net iron2_on163: iron2_159[-1].o -> iron2_on163
+net iron3_159: iron_158t.o3 -> iron3_159[0].i
+net iron3_on163: iron3_159[-1].o -> iron3_on163
+net iron0_at140: iron0_at140 -> iron0_140[0].i
+net iron1_at140: iron1_at140 -> iron1_140[0].i
+net iron2_at140: iron2_at140 -> iron2_140[0].i
+net iron3_at140: iron3_at140 -> iron3_140[0].i
+net copper0_on155: copper0_140[-1].o -> copper0_on155
+net copper1_on155: copper1_140[-1].o -> copper1_on155
+net copper2_on155: copper2_140[-1].o -> copper2_on155
+net copper3_on155: copper3_140[-1].o -> copper3_on155
+net copper0_at140: copper0_at140 -> copper0_140[0].i
+net copper1_at140: copper1_at140 -> copper1_140[0].i
+net copper2_at140: copper2_at140 -> copper2_140[0].i
+net copper3_at140: copper3_at140 -> copper3_140[0].i
+net circuit_151_0: circuit0_140[-1].o -> circuit_151t.i0
+net circuit_151_1: circuit1_140[-1].o -> circuit_151t.i1
+net circuit_151: circuit_151t.tap -> circuit_151
+net circuit0_152: circuit_151t.o0 -> circuit0_152[0].i
+net circuit0_on163: circuit0_152[-1].o -> circuit0_on163
+net circuit1_152: circuit_151t.o1 -> circuit1_152[0].i
+net circuit1_on163: circuit1_152[-1].o -> circuit1_on163
+net circuit0_at140: circuit0_at140 -> circuit0_140[0].i
+net circuit1_at140: circuit1_at140 -> circuit1_140[0].i
+net plastic0_on163: plastic0_161[-1].o -> plastic0_on163
+net plastic_160: plastic_160 -> plastic0_161[0].i
+net sulfur0_on163: sulfur0_160[-1].o -> sulfur0_on163
+net sulfur_159: sulfur_159 -> sulfur0_160[0].i
+net steel0_on159: steel0_156[-1].o -> steel0_on159
+net steel_155: steel_155 -> steel0_156[0].i
+net coal_157_0: coal0_140[-1].o -> coal_157t.i0
+net coal_157: coal_157t.tap -> coal_157
+net coal0_158: coal_157t.o0 -> coal0_158[0].i
+net coal0_on163: coal0_158[-1].o -> coal0_on163
+net coal0_at140: coal0_at140 -> coal0_140[0].i
+net stone_163_0: stone0_140[-1].o -> stone_163t.i0
+net stone_163: stone_163t.tap -> stone_163
+net stone0_on163: stone_163t.o0 -> stone0_on163
+net stone0_at140: stone0_at140 -> stone0_140[0].i
+net brick_153_0: brick0_140[-1].o -> brick_153t.i0
+net brick_153: brick_153t.tap -> brick_153
+net brick0_154: brick_153t.o0 -> brick0_154[0].i
+net brick0_on163: brick0_154[-1].o -> brick0_on163
+net brick0_at140: brick0_at140 -> brick0_140[0].i

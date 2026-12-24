@@ -1,28 +1,28 @@
 fkp 3 kw_firstshift_iron
-inst foundryArms module origin 0,0 rot 0
-inst foundryArms/parts literal origin 0,0 rot 0
-inst sideLanes module origin 0,0 rot 0
-inst sideLanes/parts literal origin 0,0 rot 0
-e foundryArms/parts/5 long-handed-inserter -5,46 E
-e foundryArms/parts/6 long-handed-inserter -5,49 E
-e foundryArms/parts/7 long-handed-inserter -5,50 E
-e foundryArms/parts/14 long-handed-inserter -10,43 W
-e foundryArms/parts/15 long-handed-inserter -9,43
-e sideLanes/parts/15 transport-belt -49,8 S
-e sideLanes/parts/16 transport-belt -49,9 S
-e sideLanes/parts/17 transport-belt -49,10 S
-e sideLanes/parts/18 transport-belt -49,11 S
-e sideLanes/parts/19 transport-belt -49,12 S
-e sideLanes/parts/20 transport-belt -49,13 S
-e sideLanes/parts/21 transport-belt -49,14 S
-e sideLanes/parts/22 transport-belt -49,15 S
-e sideLanes/parts/23 transport-belt -49,16 S
-e sideLanes/parts/24 transport-belt -49,17 S
-e sideLanes/parts/25 transport-belt -49,18 S
-e sideLanes/parts/26 transport-belt -49,19 S
-e sideLanes/parts/27 transport-belt -49,20 S
-e sideLanes/parts/28 transport-belt -49,21 S
-e sideLanes/parts/29 transport-belt -49,22 S
-e sideLanes/parts/30 transport-belt -49,23 E
-e sideLanes/parts/31 underground-belt -48,23 E ug=in
-e sideLanes/parts/32 underground-belt -43,23 E ug=out
+inst start module origin 0,0 rot 0 box -49,8,-5,50
+inst start/line literal origin 0,0 rot 0
+net start/copper
+net start/lowerIron
+net start/plates
+net start/upperIron
+e start/line/1 transport-belt -49,8 S
+e start/line/2 transport-belt -49,9 S
+e start/line/3 transport-belt -49,10 S
+e start/line/4 transport-belt -49,11 S
+e start/line/5 transport-belt -49,12 S
+e start/line/6 transport-belt -49,13 S
+e start/line/7 transport-belt -49,14 S
+e start/line/8 transport-belt -49,15 S
+e start/line/9 transport-belt -49,16 S
+e start/line/10 transport-belt -49,17 S
+e start/line/11 transport-belt -49,18 S
+e start/line/12 transport-belt -49,19 S
+e start/line/13 transport-belt -49,20 S
+e start/line/14 transport-belt -49,21 S
+e start/line/15 transport-belt -49,22 S
+e start/line/16 transport-belt -49,23 E
+e start/line/17 underground-belt -48,23 E ug=in
+e start/line/18 underground-belt -43,23 E ug=out
+e start/line/19 long-handed-inserter -5,46 E
+e start/line/20 long-handed-inserter -5,49 E
+e start/line/21 long-handed-inserter -5,50 E

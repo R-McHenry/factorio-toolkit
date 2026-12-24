@@ -288,6 +288,7 @@ def _plain(cat, job, ctx, standing, delta, straight, both=False, tier=0, note=""
                     flow=routemod._net_flow(net, ctx=ctx) if ls.carry_on(ctx.lane_costs) else None)
     lj.any_ids = frozenset({me}) if getattr(job, "any", False) else frozenset()
     lj.link_hands = {p: n for p, (_k, n) in links_of.items() if n}
+    lj.end_flow = dict(getattr(job, "goal_flow", None) or {})
     if start_lane:
         lj.ug_side = True            # the search may place the connector that stops that lane
     if not both and standing is None and needs is None and tap_need is None \
@@ -352,6 +353,9 @@ def _member(cat, job, i, ctx, standing, delta, straight):
     def needs(t, h):
         if alone.get((tuple(t), h)) is None:
             return both
+        ln = job.alone_lane.get((tuple(t), h))
+        if ln is not None:
+            return (me, ls.EMPTY) if ln == "L" else (ls.EMPTY, me)
         return (me, me) if part.starts else (me, ls.EMPTY)
     return _plain(cat, sub, ctx, standing, delta, straight, sub=sub, needs=needs,
                   tap_need=both, tap_net=job.net, direct=False)
@@ -552,6 +556,9 @@ def _asked(cat, job, ctx, delta, flip, standing=None, straight=False, port_lanes
         if side is None:
             return need
         me, part = members[0] if side == "l" else members[1]
+        ln = job.alone_lane.get((tuple(t), h))
+        if ln is not None:
+            return (me, ls.EMPTY) if ln == "L" else (ls.EMPTY, me)
         if part.starts:
             return (me, me)
         return (ls.EMPTY, me) if flip else (me, ls.EMPTY)

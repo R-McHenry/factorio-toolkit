@@ -11,6 +11,8 @@ import re
 import sys
 
 from fk.api import Catalog, asks, elaborate, force, judge, read_layout, standing_layout, write_layout
+from dataclasses import replace
+from fk.circuits.copper import wires_of
 from fk.layout.text import dumps
 from fk.planner import plan as parser
 from kw_techfeed import check
@@ -31,7 +33,9 @@ def assembled(stem, build):
     path = Path(stem+'.fkp')
     if build:
         write_layout(layout,str(path))
-    assert path.read_text()==dumps(layout), stem
+    # FK adds the wire between the two poles on the green pack return.
+    layout=replace(layout,wires=tuple(wires_of(layout,cat)))
+    assert path.read_text()==dumps(layout,cat), stem
     return layout
 
 
@@ -56,6 +60,14 @@ def check_site(name,seconds,build):
     check(build)
     plan = with_booster(Path('kilnway-open.plan').read_text())
     loads = {s:assembled(s,build) for s in (G,R)}
+    if 'paste kw_supply_labline.fkp ' in plan:
+        from kw_firstshift import signatures
+        deployed=read_layout('kw_supply_labline.fkp')
+        ref=loads.pop(R)
+        assert signatures(ref)<=signatures(deployed)
+        assert len(deployed.entities)==len(ref.entities)+4
+        assert set(deployed.nets)==set(ref.nets)
+        loads['kw_supply_labline']=deployed
     added = {}
     tiles = {}
     for stem,l in loads.items():

@@ -1,11 +1,11 @@
 local PLANET = "vulcanus"
 local TRIPS = {
-  ["1"] = {["cargo-landing-pad"] = 1, ["construction-robot"] = 100, ["gun-turret"] = 60, ["inserter"] = 3, ["logistic-robot"] = 60, ["medium-electric-pole"] = 18, ["requester-chest"] = 3, ["roboport"] = 1, ["solar-panel"] = 14, ["storage-chest"] = 3, ["uranium-rounds-magazine"] = 300},
-  ["2"] = {["advanced-circuit"] = 20, ["assembling-machine-2"] = 4, ["chemical-plant"] = 3, ["construction-robot"] = 50, ["electric-engine-unit"] = 20, ["electric-mining-drill"] = 2, ["electronic-circuit"] = 30, ["fast-inserter"] = 10, ["inserter"] = 9, ["logistic-robot"] = 50, ["long-handed-inserter"] = 11, ["lubricant-barrel"] = 2, ["medium-electric-pole"] = 28, ["offshore-pump"] = 1, ["passive-provider-chest"] = 5, ["pipe"] = 66, ["pipe-to-ground"] = 38, ["refined-concrete"] = 20, ["repair-pack"] = 50, ["requester-chest"] = 4, ["roboport"] = 1, ["splitter"] = 3, ["steam-turbine"] = 5, ["steel-plate"] = 50, ["transport-belt"] = 186, ["underground-belt"] = 10},
-  ["3"] = {["advanced-circuit"] = 100, ["big-electric-pole"] = 25, ["electric-engine-unit"] = 100, ["electric-mining-drill"] = 22, ["electronic-circuit"] = 180, ["lubricant-barrel"] = 6, ["medium-electric-pole"] = 32, ["pipe"] = 26, ["pipe-to-ground"] = 12, ["pumpjack"] = 4, ["refined-concrete"] = 120, ["roboport"] = 13, ["steel-plate"] = 300, ["transport-belt"] = 559},
+  ["1"] = {["cargo-landing-pad"] = 1, ["construction-robot"] = 100, ["gun-turret"] = 60, ["inserter"] = 3, ["logistic-robot"] = 60, ["medium-electric-pole"] = 18, ["requester-chest"] = 3, ["roboport"] = 1, ["solar-panel"] = 14, ["storage-chest"] = 3, ["uranium-rounds-magazine"] = 400},
+  ["2"] = {["advanced-circuit"] = 20, ["assembling-machine-2"] = 4, ["chemical-plant"] = 3, ["construction-robot"] = 50, ["electric-engine-unit"] = 20, ["electric-mining-drill"] = 2, ["electronic-circuit"] = 30, ["fast-inserter"] = 10, ["inserter"] = 10, ["logistic-robot"] = 50, ["long-handed-inserter"] = 12, ["lubricant-barrel"] = 2, ["medium-electric-pole"] = 29, ["offshore-pump"] = 1, ["passive-provider-chest"] = 6, ["pipe"] = 66, ["pipe-to-ground"] = 38, ["refined-concrete"] = 20, ["repair-pack"] = 50, ["requester-chest"] = 4, ["roboport"] = 1, ["splitter"] = 3, ["steam-turbine"] = 5, ["steel-plate"] = 50, ["transport-belt"] = 188, ["underground-belt"] = 10},
+  ["3"] = {["advanced-circuit"] = 100, ["big-electric-pole"] = 25, ["electric-engine-unit"] = 100, ["electric-mining-drill"] = 30, ["electronic-circuit"] = 180, ["lubricant-barrel"] = 6, ["medium-electric-pole"] = 34, ["pipe"] = 26, ["pipe-to-ground"] = 12, ["pumpjack"] = 4, ["refined-concrete"] = 120, ["roboport"] = 13, ["steel-plate"] = 300, ["transport-belt"] = 565},
   ["4"] = {["assembling-machine-2"] = 1, ["concrete"] = 1000, ["electric-engine-unit"] = 200, ["fast-inserter"] = 3, ["low-density-structure"] = 100, ["passive-provider-chest"] = 1, ["pipe"] = 100, ["processing-unit"] = 300, ["requester-chest"] = 2, ["rocket-fuel"] = 100, ["steel-plate"] = 1000},
   ["keep"] = {["advanced-circuit"] = 200, ["electric-engine-unit"] = 200, ["electric-mining-drill"] = 10, ["electronic-circuit"] = 200, ["low-density-structure"] = 100, ["lubricant-barrel"] = 5, ["processing-unit"] = 100, ["refined-concrete"] = 100, ["rocket-fuel"] = 100, ["steel-plate"] = 200},
-  ["own"] = {["firearm-magazine"] = 700, ["iron-plate"] = 1000, ["repair-pack"] = 20}}
+  ["own"] = {["firearm-magazine"] = 50, ["gun-turret"] = 2, ["iron-plate"] = 2000, ["repair-pack"] = 20, ["transport-belt"] = 20}}
 local FROM = {["foundry"] = "vulcanus", ["big-mining-drill"] = "vulcanus", ["tungsten-carbide"] = "vulcanus", ["tungsten-plate"] = "vulcanus", ["metallurgic-science-pack"] = "vulcanus", ["holmium-plate"] = "fulgora", ["superconductor"] = "fulgora", ["electromagnetic-plant"] = "fulgora", ["recycler"] = "fulgora", ["electromagnetic-science-pack"] = "fulgora", ["biochamber"] = "gleba", ["carbon-fiber"] = "gleba", ["agricultural-science-pack"] = "gleba", ["lithium-plate"] = "aquilo", ["quantum-processor"] = "aquilo", ["railgun-turret"] = "aquilo", ["cryogenic-science-pack"] = "aquilo", ["carbon"] = "aboard"}
 -- One list, as the hub's and the landing pad's own request screens set it (out/cargo_PLANET.lua has PLANET, TRIPS and FROM above this).
 --   hub=PLATFORM trip=N      the platform asks the planets that make them for the trip's items: Nauvis, or what FROM names
@@ -13,13 +13,18 @@ local FROM = {["foundry"] = "vulcanus", ["big-mining-drill"] = "vulcanus", ["tun
 --                            left of them aboard comes down and leaves its slots to the next
 --   trip=0                   and for nothing
 --   as=NAME                  in a section of this name (the trips share one, "trip"), so a standing list lives beside the trips
--- N may be a word: trip=keep is what the planet goes on needing.
+-- N may be a word: trip=keep is what the planet goes on needing; a pad with it asks for all the trips' things too, for a hold full of what nobody asks for
+-- any more has no slot for carbon, and a ship without carbon drifts till it is eaten.
 local kv = ARGS.kv
 local list = kv.trip ~= "0" and TRIPS[kv.trip] or {}
 if kv.trip ~= "0" and not TRIPS[kv.trip] then rcon.print("no trip " .. kv.trip) return end
-if kv.pad and tonumber(kv.trip) then
-  local all = {}
-  for n = 1, tonumber(kv.trip) do for item, count in pairs(TRIPS[tostring(n)]) do all[item] = math.max(all[item] or 0, count) end end
+if kv.pad and (tonumber(kv.trip) or kv.trip == "keep") then
+  local all, n = {}, 1
+  for item, count in pairs(list) do all[item] = count end
+  while TRIPS[tostring(n)] and n <= (tonumber(kv.trip) or n) do
+    for item, count in pairs(TRIPS[tostring(n)]) do all[item] = math.max(all[item] or 0, count) end
+    n = n + 1
+  end
   list = all
 end
 local e

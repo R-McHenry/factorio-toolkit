@@ -79,12 +79,57 @@ if ARGS.words[1]=="reload" then
   order("small-electric-pole",45)
   order("splitter",2)
   order("electric-mining-drill",5)
-elseif ARGS.words[1]=="shuttle" then
+elseif ARGS.words[1]=="foundry" or ARGS.words[1]=="pit" then
+  -- Keep the same drill order alive across the two visits. The first
+  -- dispatch installs the presses while the next drills leave the mall.
+  if ARGS.words[1]=="foundry" then order("assembling-machine-1",10) end
+  order("electric-mining-drill",12)
+  order("transport-belt",170)
+  order("splitter",1)
+  if ARGS.words[1]=="pit" then
+    order("assembling-machine-1",3)
+    order("small-electric-pole",19)
+    order("inserter",24)
+  end
+elseif ARGS.words[1]=="shuttle" or ARGS.words[1]=="shops" then
+  -- One tool shop, five machine presses and four belt and roboport presses.
+  order("assembling-machine-1",ARGS.words[1]=="shops" and 10 or 5)
   order("transport-belt",170)
   order("splitter",1)
   order("electric-mining-drill",3)
+elseif ARGS.words[1]=="west" or ARGS.words[1]=="westWorks" or ARGS.words[1]=="east" then
+  -- Count each reachable ghost once, including jobs in overlapping squares.
+  local west=ARGS.words[1]~="east"
+  -- Keep the original west manifest for replays already in the field.
+  local stops=ARGS.words[1]=="westWorks" and {{-81,39},{-73,63},{-106,62},{-129,67},{-143,75},{-60,26}}
+      or west and {{-72,46},{-76,67},{-106,62},{-129,67},{-143,75},{-60,26}}
+      or {{12,-24},{48,-24},{68,-6},{283,-53},{269,-25},{249,-41},{246,-10},
+          {213,-9},{180,8},{147,9},{114,9},{92,14}}
+  local area=west and {{-163,6},{-39,95}} or {{-7,-73},{306,37}}
+  local jobs={}
+  for _,e in pairs(surface.find_entities_filtered{type="entity-ghost",force=force,area=area}) do
+    local p=e.position
+    for _,q in ipairs(stops) do
+      if math.abs(math.floor(p.x)-q[1])<=18 and math.abs(math.floor(p.y)-q[2])<=18 then
+        local k=e.ghost_name
+        jobs[k]=(jobs[k] or 0)+1
+        break
+      end
+    end
+  end
+  local function load(name,limit)
+    local count=math.min(limit,jobs[name] or 0)
+    if count>0 then order(name,count) end
+  end
+  load("assembling-machine-1",west and 10 or 2)
+  load("electric-mining-drill",west and 9 or 5)
+  load("inserter",30)
+  load("small-electric-pole",18)
+  load("stone-furnace",16)
+  load("splitter",2)
+  load("transport-belt",west and 110 or 170)
 else
-  return reply{error="expected reload or shuttle"}
+  return reply{error="expected reload, foundry, pit, shuttle, shops, west, westWorks or east"}
 end
 if next(asked) then
   if proxy then

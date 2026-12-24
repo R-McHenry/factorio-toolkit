@@ -1,0 +1,33 @@
+module IsotopeStore buffer box (0,0) (0,0) {
+  boxBody = Literal<file="kw_fuelbuffer.ent"> @(0,0)
+  port read: wire boxBody.circuit
+  port charge: in uranium-235, uranium-238 @cells (0,0)
+  port rare: out uranium-235 @cells (0,0)
+  port common: out uranium-238 @cells (0,0)
+}
+module FuelBank box (-1,-3) (22,3) {
+  bank = Literal<file="kw_fuelbank.ent"> @(0,0)
+  port ore: in uranium-ore @(20,3,s)
+  port raw0: in uranium-ore @cells (0,0)
+  port light0: out uranium-235 @cells (0,0)
+  port heavy0: out uranium-238 @cells (0,0)
+  port raw1: in uranium-ore @cells (4,0)
+  port light1: out uranium-235 @cells (4,0)
+  port heavy1: out uranium-238 @cells (4,0)
+  port raw2: in uranium-ore @cells (8,0)
+  port light2: out uranium-235 @cells (8,0)
+  port heavy2: out uranium-238 @cells (8,0)
+  port raw3: in uranium-ore @cells (12,0)
+  port light3: out uranium-235 @cells (12,0)
+  port heavy3: out uranium-238 @cells (12,0)
+  port raw4: in uranium-ore @cells (16,0)
+  port light4: out uranium-235 @cells (16,0)
+  port heavy4: out uranium-238 @cells (16,0)
+  port raw5: in uranium-ore @cells (20,0)
+  port light5: out uranium-235 @cells (20,0)
+  port heavy5: out uranium-238 @cells (20,0)
+  stock = IsotopeStore @(22,-3)
+  net feed: ore -> raw0 rate=0.8/s, raw1 rate=0.8/s, raw2 rate=0.8/s, raw3 rate=0.8/s, raw4 rate=0.8/s, raw5 rate=0.8/s
+  net isotopes limited "All six machines discharge into one steel chest. A full chest halts the bank.": light0, heavy0, light1, heavy1, light2, heavy2, light3, heavy3, light4, heavy4, light5, heavy5 -> stock.charge
+}
+bank = FuelBank @(421,62)

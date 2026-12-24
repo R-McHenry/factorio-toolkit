@@ -1,0 +1,5 @@
+# Ten minutes of water apiece: two tanks on the plant's main, inside the fence. A bite in the long pipe from the lake is mended in five or six, and without
+# them the steam lasts three: the base stood dark, its builders on empty batteries, till the pipe was whole. They touch the main at (-8, -21), and each other.
+import Tank from "power.fk"
+t1 = Tank<fluid=water> @(-6, -20)
+t2 = Tank<fluid=water> @(-3, -18)

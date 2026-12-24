@@ -1,0 +1,11 @@
+plain: start 105.78 min, kind (4, 3)
+     28 s, 3 tried: 104.76 min, kind (4, 3), 29 steps, extra ['effect-transmission', 'electric-mining-drill', 'fast-inserter']
+     42 s, 5 tried: 104.04 min, kind (4, 3), 28 steps, extra ['effect-transmission', 'electric-mining-drill', 'fast-inserter', 'rs-1', 'rs-2']
+     64 s, 9 tried: 103.62 min, kind (4, 3), 29 steps, extra ['effect-transmission', 'electric-mining-drill', 'fast-inserter', 'rs-1', 'rs-2']
+    115 s, 24 tried: 103.53 min, kind (4, 3), 30 steps, extra ['effect-transmission', 'electric-mining-drill', 'fast-inserter', 'rs-1', 'rs-2']
+    135 s, 26 tried: 103.42 min, kind (4, 3), 30 steps, extra ['effect-transmission', 'electric-mining-drill', 'fast-inserter', 'rs-1', 'rs-2']
+    159 s, 28 tried: 103.38 min, kind (4, 3), 30 steps, extra ['effect-transmission', 'electric-mining-drill', 'fast-inserter', 'rs-1', 'rs-2']
+    185 s, 30 tried: 102.81 min, kind (4, 3), 30 steps, extra ['effect-transmission', 'electric-mining-drill', 'fast-inserter', 'rs-1', 'rs-2']
+    259 s, 53 tried: 102.30 min, kind (4, 3), 31 steps, extra ['effect-transmission', 'electric-mining-drill', 'fast-inserter', 'rs-1', 'rs-2']
+    275 s, 56 tried: 101.76 min, kind (4, 3), 31 steps, extra ['effect-transmission', 'electric-mining-drill', 'fast-inserter', 'rs-1', 'rs-2']
+plain: best 101.76 after 56 tried, 35 cut short, 9 better, 0 failed solves, kinds (4, 3): 101.8

@@ -1,13 +1,43 @@
-module CopperShelf box (0,-3) (17,2) {
-  ovens = Literal<file="kw_cured_row.ent"> @(0,0)
-  port supply: in copper-ore, coal @cells (9,2)
-  port plates: out copper-plate @cells (16,-3)
+# The eastbound addition carries the last four inputs. The first five
+# furnaces pick up on the original belt, joined in kw_copperyard.fk.
+module CopperTap box (0,0) (0,0) {
+  belt = Literal<file="kw_curetap.ent"> @(0,0)
+  port ore, coal: out copper-ore | coal @(0,0,e)
 }
-module CopperRiser box (0,-25) (8,0) {
-  spine = Literal<file="kw_cured_riser.ent"> @(0,0)
-  port lower: in copper-plate @(0,0,w)
-  port chips: out copper-plate @(8,-25,e)
+module CopperShelf box (0,-28) (25,2) {
+  ovens = Literal<file="kw_cured_row.ent"> @(0,0)
+  entry = CopperTap @(9,2)
+  port plate0: out copper-plate @cells (1,0)
+  port plate1: out copper-plate @cells (3,0)
+  port plate2: out copper-plate @cells (5,0)
+  port plate3: out copper-plate @cells (7,0)
+  port plate4: out copper-plate @cells (9,0)
+  port plate5: out copper-plate @cells (11,0)
+  port charge5: in copper-ore @cells (11,0)
+  port fire5: in coal @cells (11,0)
+  port plate6: out copper-plate @cells (13,0)
+  port charge6: in copper-ore @cells (13,0)
+  port fire6: in coal @cells (13,0)
+  port plate7: out copper-plate @cells (15,0)
+  port charge7: in copper-ore @cells (15,0)
+  port fire7: in coal @cells (15,0)
+  port plate8: out copper-plate @cells (17,0)
+  port charge8: in copper-ore @cells (17,0)
+  port fire8: in coal @cells (17,0)
+  spine = Literal<file="kw_cured_riser.ent"> @(17,-3)
+  port plates: out copper-plate @(25,-28,e)
+  net ore: entry.ore -> charge5, charge6, charge7, charge8
+  net coal: entry.coal -> fire5, fire6, fire7, fire8
+  net take: plate0, plate1, plate2, plate3, plate4, plate5, plate6, plate7, plate8 -> plates
+}
+module PitTaps box (-2,-1) (21,18) {
+  taps = Literal<file="kw_cured_mines.ent"> @(0,0)
+  port west: out copper-ore @cells (0,0)
+  port south: out copper-ore @cells (20,17)
+  port main: out copper-ore @(-2,0,w)
+  port join: out copper-ore @cells (18,15)
+  net westOre: west -> main
+  net southOre: south -> join
 }
 row = CopperShelf @(-72,0)
-feed = CopperRiser @(-55,-3)
-infill = Literal<file="kw_cured_mines.ent"> @(-56,23)
+infill = PitTaps @(-56,23)

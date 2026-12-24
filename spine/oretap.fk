@@ -1,2 +1,2 @@
-# Iron ore for the concrete maker: a hand and a chest at the head of the first iron column.
+# Iron ore for the concrete maker: a hand and a chest at the head of the first iron column, below the splitter where the far iron joins.
 l = Literal<file="ents/oretap.ent"> @(0, 0)

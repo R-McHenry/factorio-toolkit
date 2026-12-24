@@ -1,1 +1,5 @@
 parts = Literal<file="kw_flightpath_crude.ent"> @(0,0)
+port wells: in crude-oil @(159,231,s)
+port backup: out crude-oil @(159,100,n)
+port advanced: out crude-oil @(159,165,e)
+net crude: wells -> advanced, backup

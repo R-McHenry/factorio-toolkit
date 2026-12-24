@@ -1,0 +1,8 @@
+T 239425
+y-held#1|3082|wait_signal|1.00,-32.00|0.4
+y-held#1|3087|wait_signal|271.00,-32.00|0.4
+y-held#1|3092|wait_signal|198.00,1.00|0.2
+y-held#1|3097|wait_signal|212.00,5.00|0.2
+y-control#1|3102|wait_station|319.00,26.00|3.3
+y-control#1|3107|wait_station|49.00,26.00|3.5
+y-control#1|3112|wait_station|1.00,-38.00|2.7

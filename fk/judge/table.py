@@ -76,14 +76,19 @@ class Verdict:
     design_bound: int = 0
     limited: int = 0
     unresolved: int = 0
+    unchecked: int = 0              # the design's own belts that are on no net (J9)
 
     def line(self) -> str:
         """The verdict line every compile ends with."""
         if self.complete:
             return "verdict: complete"
+        off = f"{self.unchecked} belt{'s' if self.unchecked != 1 else ''} on no net"
+        if self.unchecked and not (self.unrouted or self.leaking or self.design_bound
+                                   or self.limited or self.unresolved):
+            return f"verdict: unchecked ({off})"
         return (f"verdict: short ({self.unrouted} not routed, {self.leaking} leaking, "
                 f"{self.design_bound} design-bound, {self.limited} limited by setting, "
-                f"{self.unresolved} unresolved)")
+                f"{self.unresolved} unresolved" + (f"; {off}" if self.unchecked else "") + ")")
 
 
 @dataclass(frozen=True)
@@ -99,9 +104,10 @@ class Judged(Result):
         return None
 
 
-def verdict_of(nets, extra_findings=()) -> Verdict:
-    """The verdict of a set of judged nets: complete when every net is connected, nothing leaks
-    and every ask is met. ``extra_findings``: findings of the layout no net is named on (a
+def verdict_of(nets, extra_findings=(), unchecked=0) -> Verdict:
+    """The verdict of a set of judged nets: complete when every net is connected, nothing leaks,
+    every ask is met and every belt of the design's own is on a net (``unchecked``: how many are
+    not, J9). ``extra_findings``: findings of the layout no net is named on (a
     ``ug-turned`` pair of the player's pieces, F1), each counted unresolved."""
     from ..report import DESIGN_BOUND, LIMITED, UNRESOLVED
     un = sum(1 for n in nets if not n.routed)
@@ -109,8 +115,9 @@ def verdict_of(nets, extra_findings=()) -> Verdict:
     db = sum(1 for n in nets if n.cls == DESIGN_BOUND)
     li = sum(1 for n in nets if n.cls == LIMITED)
     ur = sum(1 for n in nets if n.cls == UNRESOLVED) + len(tuple(extra_findings))
-    ok = not (un or lk or db or li or ur) and all(n.connected and n.met for n in nets)
-    return Verdict(ok, un, lk, db, li, ur)
+    ok = not (un or lk or db or li or ur or unchecked) \
+        and all(n.connected and n.met for n in nets)
+    return Verdict(ok, un, lk, db, li, ur, unchecked)
 
 # TEST: J5 the line says complete or short with the five counts
 # TEST: O5 an oracle measurement and a judge table have the same row shape

@@ -1,0 +1,14 @@
+fkp 3 kw_westpost
+inst west literal origin 0,0 rot 0
+w 0 copper west/1 west/2
+w 0 copper west/2 west/3
+w 0 copper west/3 west/4
+w 0 copper west/4 west/5
+w 0 copper west/5 west/6
+e west/1 small-electric-pole -315,101
+e west/2 small-electric-pole -322,101
+e west/3 small-electric-pole -329,101
+e west/4 small-electric-pole -336,101
+e west/5 small-electric-pole -343,101
+e west/6 small-electric-pole -343,102
+e west/7 roboport -343,105

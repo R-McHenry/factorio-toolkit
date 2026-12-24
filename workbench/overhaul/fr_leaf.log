@@ -1,0 +1,2 @@
+leaf  0.2/s 120x95: solved at try 2, {'modules': 33, 'machines': 38, 'nets': 48, 'looked': 29821, 'shared': 10}, looked at 29821 in all, 5.0 s, 1640 road tiles; complete in 112.1 s
+end 0

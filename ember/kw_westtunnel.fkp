@@ -3,6 +3,9 @@ inst extension module origin -72,74 rot 0 box -2,-13,8,2
 inst extension/machine module origin -72,75 rot 0 box -1,-1,1,1
 inst extension/machine/m literal origin -72,75 rot 0
 inst extension/parts literal origin -72,74 rot 0
+net extension/beltLine
+net extension/ironLine
+net extension/pickup
 w 0 copper extension/parts/23 extension/parts/24
 e extension/machine/m/m assembling-machine-1 -72,75 recipe=underground-belt
 e extension/parts/1 inserter -64,61 filters='[{"index":1,"name":"iron-plate"}]' use_filters=true

@@ -1,7 +1,7 @@
 """Faster FK construction observations for Kilnway. Run as kw_field.py.
 
-Project construction geometry from position rows and reuse a paused
-observation until the next action. FK retains scheduling and recording.
+Use FK's native construction observation. Reuse a paused reading across
+consecutive deliveries. FK retains scheduling and recording.
 Inventory is always refreshed after a command. An unchanged construction
 footprint can be reused for consecutive deliveries on a single paused tick.
 """
@@ -14,6 +14,7 @@ from unittest.mock import patch
 
 from fk.facts.catalog import Catalog
 from fk.geom import boundary
+from fk.planner import conditions, glance
 import kw_field as field
 
 
@@ -208,19 +209,37 @@ def same_tick(play, tick, read, act):
         with patch.object(field.record, 'sample', PendingSample):
             return act(action)
 
+    pieces = glance.pieces
+
+    def paused_pieces(game, wanted):
+        # FK can return nearby cells too. Match the entire query, even if
+        # one pending stamp has just finished and the new set is smaller.
+        key = ('pieces', getattr(game, 'pid', id(game)), game.surface,
+               game.force, frozenset(wanted))
+        if key not in tiles:
+            tiles[key] = pieces(game, wanted)
+        return tiles[key]
+
     scope = _paused.set(tiles)
     try:
-        with patch.object(field.driver, 'unbuilt', StampChecks()):
+        with patch.object(field.driver, 'unbuilt', StampChecks()), \
+             patch.object(glance, 'pieces', paused_pieces):
             return _native_look(play, tick, observe, perform)
     finally:
         _paused.reset(scope)
+
+
+_asks = lru_cache(maxsize=8192)(conditions.asks_of)
 
 
 def install():
     _checked.clear()
     _cell.cache_clear()
     _catalog.cache_clear()
-    field.driver._look_of = look
+    # Pending pieces now come from FK directly. The older position-only
+    # projection above remains available to the offline comparison tests.
+    field.driver._look_of = field._look
+    conditions.asks_of = _asks
     field.cp.resume_point = field.recent
     field.driver.Play.look = same_tick
 

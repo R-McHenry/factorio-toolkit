@@ -1,0 +1,5 @@
+module Whole box (-4, -34) (35, 35) {
+  l = Literal<file="tee.ent"> @(0, 0)
+}
+box (-10, -40) (41, 41)
+w = Whole @(0, 0)

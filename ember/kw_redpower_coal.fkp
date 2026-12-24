@@ -1,6 +1,7 @@
 fkp 3 kw_redpower_coal
 inst west module origin -62,56 rot 0 box -2,-29,0,1
 inst west/tap literal origin -62,56 rot 0
+net west/fuel
 e west/tap/1 inserter -62,56 E filters='[{"index":1,"name":"coal"}]' use_filters=true
 e west/tap/2 transport-belt -63,56 W
 e west/tap/3 transport-belt -64,56

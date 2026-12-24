@@ -1,0 +1,157 @@
+fkp 3 freight
+inst k1 module origin 211,286 rot 0 box 0,0,0,2
+inst k1/b literal origin 211,286 rot 0
+inst k1/c literal origin 211,288 rot 0
+inst k1/l literal origin 211,287 rot 0
+inst k2 module origin 212,286 rot 0 box 0,0,0,2
+inst k2/b literal origin 212,286 rot 0
+inst k2/c literal origin 212,288 rot 0
+inst k2/l literal origin 212,287 rot 0
+inst k3 module origin 213,286 rot 0 box 0,0,0,2
+inst k3/b literal origin 213,286 rot 0
+inst k3/c literal origin 213,288 rot 0
+inst k3/l literal origin 213,287 rot 0
+inst k4 module origin 214,286 rot 0 box 0,0,0,2
+inst k4/b literal origin 214,286 rot 0
+inst k4/c literal origin 214,288 rot 0
+inst k4/l literal origin 214,287 rot 0
+net fe
+cover power
+cover stands
+w 0 copper +power/p0 +power/p4
+w 0 copper +power/p0 +stands/p216_283
+w 0 copper +power/p1 +power/p2
+w 0 copper +power/p1 +stands/p139_280
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p3 +stands/p160_276
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p4 +stands/p206_276
+w 0 copper +power/p5 +stands/p190_279
+w 0 copper +power/p6 +power/p7
+w 0 copper +power/p6 +stands/p166_276
+w 0 copper +power/p7 +power/p8
+w 0 copper +power/p8 +stands/p188_279
+w 0 copper +stands/p160_276 +stands/p166_276
+w 0 copper +stands/p188_279 +stands/p190_279
+w 0 copper +stands/p202_276 +stands/p206_276
+e +power/p0 medium-electric-pole 212,289 power=0
+e +power/p1 medium-electric-pole 145,284 power=0
+e +power/p2 medium-electric-pole 154,284 power=0
+e +power/p3 medium-electric-pole 156,284 power=0
+e +power/p4 medium-electric-pole 205,284 power=0
+e +power/p5 medium-electric-pole 196,284 power=0
+e +power/p6 medium-electric-pole 170,284 power=0
+e +power/p7 medium-electric-pole 179,284 power=0
+e +power/p8 medium-electric-pole 183,284 power=0
+e +stands/p139_280 small-electric-pole 139,280
+e +stands/p160_276 medium-electric-pole 160,276
+e +stands/p166_276 medium-electric-pole 166,276
+e +stands/p188_279 medium-electric-pole 188,279
+e +stands/p190_279 medium-electric-pole 190,279
+e +stands/p202_276 medium-electric-pole 202,276
+e +stands/p206_276 medium-electric-pole 206,276
+e +stands/p216_283 big-electric-pole 216,283
+e k1/b/b transport-belt 211,286 S
+e k1/c/m passive-provider-chest 211,288
+e k1/l/h fast-inserter 211,287 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e k2/b/b transport-belt 212,286 S
+e k2/c/m passive-provider-chest 212,288
+e k2/l/h fast-inserter 212,287 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e k3/b/b transport-belt 213,286 S
+e k3/c/m passive-provider-chest 213,288
+e k3/l/h fast-inserter 213,287 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e k4/b/b transport-belt 214,286 S
+e k4/c/m passive-provider-chest 214,288
+e k4/l/h fast-inserter 214,287 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":6000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e ~fe/b0 transport-belt 141,290 E net=fe
+e ~fe/b1 transport-belt 142,290 E net=fe
+e ~fe/b2 transport-belt 143,290 E net=fe
+e ~fe/b3 transport-belt 144,290 E net=fe
+e ~fe/b4 transport-belt 145,290 E net=fe
+e ~fe/b5 transport-belt 146,290 E net=fe
+e ~fe/b6 transport-belt 147,290 E net=fe
+e ~fe/b7 transport-belt 148,290 E net=fe
+e ~fe/b8 transport-belt 149,290 E net=fe
+e ~fe/b9 transport-belt 150,290 E net=fe
+e ~fe/b10 transport-belt 151,290 E net=fe
+e ~fe/b11 transport-belt 152,290 E net=fe
+e ~fe/b12 transport-belt 153,290 E net=fe
+e ~fe/b13 transport-belt 154,290 E net=fe
+e ~fe/b14 transport-belt 155,290 E net=fe
+e ~fe/b15 transport-belt 156,290 E net=fe
+e ~fe/b16 transport-belt 157,290 E net=fe
+e ~fe/b17 transport-belt 158,290 E net=fe
+e ~fe/b18 transport-belt 159,290 E net=fe
+e ~fe/b19 transport-belt 160,290 E net=fe
+e ~fe/b20 transport-belt 161,290 E net=fe
+e ~fe/b21 transport-belt 162,290 E net=fe
+e ~fe/b22 transport-belt 163,290 E net=fe
+e ~fe/b23 transport-belt 164,290 E net=fe
+e ~fe/b24 transport-belt 165,290 E net=fe
+e ~fe/b25 transport-belt 166,290 E net=fe
+e ~fe/b26 transport-belt 167,290 E net=fe
+e ~fe/b27 transport-belt 168,290 E net=fe
+e ~fe/b28 transport-belt 169,290 E net=fe
+e ~fe/b29 transport-belt 170,290 E net=fe
+e ~fe/b30 transport-belt 171,290 E net=fe
+e ~fe/b31 transport-belt 172,290 E net=fe
+e ~fe/b32 transport-belt 173,290 E net=fe
+e ~fe/b33 transport-belt 174,290 E net=fe
+e ~fe/b34 transport-belt 175,290 E net=fe
+e ~fe/b35 transport-belt 176,290 E net=fe
+e ~fe/b36 transport-belt 183,290 E net=fe
+e ~fe/b37 transport-belt 184,290 E net=fe
+e ~fe/b38 transport-belt 185,290 E net=fe
+e ~fe/b39 transport-belt 186,290 E net=fe
+e ~fe/b40 transport-belt 187,290 E net=fe
+e ~fe/b41 transport-belt 188,290 E net=fe
+e ~fe/b42 transport-belt 189,290 E net=fe
+e ~fe/b43 transport-belt 190,290 E net=fe
+e ~fe/b44 transport-belt 191,290 E net=fe
+e ~fe/b45 transport-belt 192,290 E net=fe
+e ~fe/b46 transport-belt 193,290 E net=fe
+e ~fe/b47 transport-belt 194,290 E net=fe
+e ~fe/b48 transport-belt 195,290 E net=fe
+e ~fe/b49 transport-belt 196,290 E net=fe
+e ~fe/b50 transport-belt 197,290 E net=fe
+e ~fe/b51 transport-belt 198,290 E net=fe
+e ~fe/b52 transport-belt 199,290 E net=fe
+e ~fe/b53 transport-belt 200,290 E net=fe
+e ~fe/b54 transport-belt 201,290 E net=fe
+e ~fe/b55 transport-belt 202,290 E net=fe
+e ~fe/b56 transport-belt 203,290 E net=fe
+e ~fe/b57 transport-belt 204,290 E net=fe
+e ~fe/b58 transport-belt 205,290 E net=fe
+e ~fe/b59 transport-belt 206,290 E net=fe
+e ~fe/b60 transport-belt 207,290 E net=fe
+e ~fe/b61 transport-belt 209,290 E net=fe
+e ~fe/b62 transport-belt 210,290 net=fe
+e ~fe/b63 transport-belt 210,289 net=fe
+e ~fe/b64 transport-belt 210,288 net=fe
+e ~fe/b65 transport-belt 210,287 net=fe
+e ~fe/b66 transport-belt 210,285 E net=fe
+e ~fe/b67 transport-belt 211,285 S net=fe
+e ~fe/b68 transport-belt 209,285 net=fe
+e ~fe/b69 transport-belt 209,284 E net=fe
+e ~fe/b70 transport-belt 210,284 E net=fe
+e ~fe/b71 transport-belt 211,284 E net=fe
+e ~fe/b72 transport-belt 212,284 S net=fe
+e ~fe/b73 transport-belt 212,285 S net=fe
+e ~fe/b74 transport-belt 215,289 net=fe
+e ~fe/b75 transport-belt 215,288 net=fe
+e ~fe/b76 transport-belt 215,287 net=fe
+e ~fe/b77 transport-belt 215,285 W net=fe
+e ~fe/b78 transport-belt 214,285 S net=fe
+e ~fe/b79 transport-belt 216,285 net=fe
+e ~fe/b80 transport-belt 216,284 W net=fe
+e ~fe/b81 transport-belt 215,284 W net=fe
+e ~fe/b82 transport-belt 214,284 W net=fe
+e ~fe/b83 transport-belt 213,284 S net=fe
+e ~fe/b84 transport-belt 213,285 S net=fe
+e ~fe/s0 splitter 208,290 E net=fe
+e ~fe/s1 splitter 210,286 net=fe
+e ~fe/s2 splitter 216,286 net=fe
+e ~fe/u0 underground-belt 177,290 E net=fe ug=in
+e ~fe/u1 underground-belt 182,290 E net=fe ug=out
+e ~fe/u2 underground-belt 209,289 E net=fe ug=in
+e ~fe/u3 underground-belt 214,289 E net=fe ug=out

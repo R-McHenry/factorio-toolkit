@@ -8,7 +8,10 @@ import os
 import sys
 import shutil
 import tempfile
+import threading
+import time
 import unittest
+from unittest import mock
 
 from fk import cli
 from fk.planner import game as PG, record as R
@@ -360,6 +363,74 @@ class PlannerGameTest(unittest.TestCase):
         self.assertEqual(len(move), 1)
         self.assertIn("game.tick_paused = true", move[0])
         self.assertIn("ticks_to_run = 600", move[0])
+
+    def test_K11_run_to_asks_until_no_tick_is_left_and_soon_after(self):
+        class Slow(FakeRcon):
+            """A game that takes a moment for its ticks."""
+            def lua(self, code):
+                if "ticks_to_run = " in code:
+                    self.end = time.monotonic() + 0.2
+                if "rcon.print(game.ticks_to_run)" in code:
+                    self.sent.append(code)
+                    return str(max(0, round((self.end - time.monotonic()) * 3000)))
+                if "rcon.print(game.speed)" in code:
+                    return "1000"
+                return super().lua(code)
+        g = self.planner(Slow(tick=0))
+        t = time.monotonic()
+        self.assertEqual(g.run_to(600), 600)
+        self.assertLess(time.monotonic() - t, 0.2 + 0.1)
+        self.assertLess(len(g.rcon.sent), 100)
+
+    def test_K12_a_save_is_waited_for_until_the_game_has_put_it_in_place(self):
+        g = self.planner()
+        os.makedirs(g.saves_dir)
+        with open(os.path.join(self.dir, "record.jsonl"), "w") as f:
+            f.write("a row\n")
+
+        class Writes(FakeRcon):
+            """Writes a save as the game does: beside its place, then moved there."""
+            def lua(self, code):
+                if "game.server_save" not in code:
+                    return super().lua(code)
+                self.n = getattr(self, "n", 0) + 1
+
+                def write():
+                    time.sleep(0.05)
+                    with open(g.save_path("s1.tmp"), "w") as f:
+                        f.write(f"save {self.n}")
+                        time.sleep(0.05)
+                    os.replace(g.save_path("s1.tmp"), g.save_path("s1"))
+                threading.Thread(target=write).start()
+                return str(self.tick)
+        g.rcon = Writes(tick=77)
+        for n in (1, 2):
+            t = time.monotonic()
+            self.assertEqual(g.save("s1"), 77)
+            self.assertLess(time.monotonic() - t, 0.4)
+            with open(g.save_path("s1")) as f:
+                self.assertEqual(f.read(), f"save {n}")
+        self.assertTrue(os.path.exists(g.record_path("s1")))
+        with mock.patch.object(PG, "SAVE_S", 0.05), self.assertRaises(PG.link.LinkError):
+            g.rcon = FakeRcon()
+            g.save("s2")
+
+    def test_X17_a_file_the_game_writes_is_read_once_it_is_whole(self):
+        g = self.planner()
+        path = os.path.join(g.script_output, "fk", "a.json")
+        os.makedirs(os.path.dirname(path))
+
+        def write():
+            with open(path, "w") as f:
+                f.write('{"a": [1, ')
+                f.flush()
+                time.sleep(0.1)
+                f.write("2.5]}")
+        threading.Thread(target=write).start()
+        self.assertEqual(json.loads(g.read_script_output("fk/a.json")), {"a": [1, 2.5]})
+        self.assertFalse(os.path.exists(path))
+        with self.assertRaises(PG.link.LinkError):
+            g.read_script_output("fk/a.json", 0.02)
 
     def test_K11_run_to_now_moves_nothing(self):
         g = self.planner(FakeRcon(tick=100))

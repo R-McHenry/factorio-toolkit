@@ -257,8 +257,10 @@ acid=connected(flow,(276,69))
 assert {(420,y) for y in (102,106,110,114)}<=acid
 assert not acid.intersection(found)
 isotopes=[(x,62) for x in range(421,442,4)]
+assert props[443,59][0]=='steel-chest'
+route((443,59),[(443,56)])
 for q in isotopes:
-    route(q,[(443,56)])
+    route(q,[(443,59)])
     assert q in powered
 for x in range(422,435,3):
     for y in range(102,115,4):

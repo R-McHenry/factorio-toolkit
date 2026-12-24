@@ -51,6 +51,9 @@ ORDER="""# The western gear shop starts from one delivery. That first craft call
 ]
 on lineAM2 repeat 25s when done linePress and finished @-70,46 >= 1 and have assembling-machine-2 < 8 do carry assembling-machine-2 6 out @-70,46
 on lineAM1 repeat 35s when done linePress and finished @-74,46 >= 3 and have assembling-machine-1 < 4 do carry assembling-machine-1 4 out @-74,46
+# When the big banks are being built, the western upgrade press can
+# take its steel from the port reserve. Twenty steel makes ten AM2s.
+on lineSteel repeat 120s when done linePress and ghosts assembling-machine-2 >= 18 and have assembling-machine-1 >= 5 and free steel-plate >= 40 do carry steel-plate 20 in @-70,46
 # The western steel row has one slow outlet per furnace. Empty the three
 # remote furnaces while those arms are under construction.
 on lineSteel48 repeat 180s when time >= 104m and time < 145m and finished @-48,48 >= 8 and have steel-plate < 48 do carry steel-plate 20 out @-48,48

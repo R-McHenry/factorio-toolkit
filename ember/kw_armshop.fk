@@ -1,0 +1,39 @@
+# Join the issued pieces at their actual world coordinates. The nets span
+# the press, shared bin and both machine boundaries in one FK design.
+module WestArmShop box (-49,8) (-4,51) {
+  supply = Literal<file="kw_firstshift_iron.ent"> @(0,0)
+  row = Literal<file="kw_twintap_run.ent"> @(-8,40)
+  assist = Literal<file="kw_crate_wire.ent"> @(0,0)
+  link = Literal<file="kw_doublehand.ent"> @(-8,43)
+  product = Literal<file="kw_foundryarms_iron.ent"> @(0,0)
+  port trunk: in copper-plate @(-49,8,n)
+  port mill: out copper-plate @cells (-43,23)
+  port tap: in copper-plate @cells box (-12,38) (-11,38)
+  port wound: in copper-plate @cells (-12,40)
+  port cable: out copper-cable @cells (-12,40)
+  port wireIn: in copper-cable @cells (-8,40)
+  port boardMetal: in iron-plate @cells (-5,40)
+  port reserve: in iron-plate @(-4,41,e)
+  port boardPress: in iron-plate @cells (-8,40)
+  port boards: out electronic-circuit @cells (-8,40)
+  port reserveBin: out electronic-circuit @cells (-8,43)
+  port circuits: in electronic-circuit @cells (-8,46)
+  port feed: in iron-plate @cells (-5,46)
+  port plates: in iron-plate @cells (-8,46)
+  port gearMetal: in iron-plate @cells box (-5,49) (-5,50)
+  port blanks: in iron-plate @cells (-8,50)
+  port wheels: out iron-gear-wheel @cells (-8,50)
+  port gears: in iron-gear-wheel @cells (-8,46)
+  port arms: out inserter @cells (-8,46)
+  port bin: out inserter @cells (-8,43)
+  net spine: trunk -> mill
+  net copper: tap -> wound rate=1.245/s
+  net cableLine: cable rate=2.49/s -> wireIn rate=2.49/s
+  net boardIron: boardMetal, reserve -> boardPress rate=0.83/s
+  net primary: feed -> plates rate=0.83/s
+  net gearIron: gearMetal -> blanks rate=1.66/s
+  net gearLine: wheels rate=0.83/s -> gears rate=0.83/s
+  net transfer: boards rate=0.83/s -> circuits rate=0.83/s, reserveBin
+  net orders: arms rate=0.83/s -> bin rate=0.83/s
+}
+shop = WestArmShop @(0,0)

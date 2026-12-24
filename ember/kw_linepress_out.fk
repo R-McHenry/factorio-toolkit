@@ -1,1 +1,10 @@
-output = Literal<file="kw_linepress_out.ent"> @(-72,48)
+module MachineOutputs box (-1,0) (1,0) {
+  hands = Literal<file="kw_linepress_out.ent"> @(0,0)
+  port first: in assembling-machine-1 @(-1,0,n)
+  port second: in assembling-machine-2 @(1,0,n)
+  port basic: out assembling-machine-1 @(-1,0,s)
+  port upgraded: out assembling-machine-2 @(1,0,s)
+  net basicArm: first -> basic
+  net upgradeArm: second -> upgraded
+}
+output = MachineOutputs @(-72,48)

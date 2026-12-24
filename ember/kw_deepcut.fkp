@@ -1,0 +1,38 @@
+fkp 3 kw_deepcut
+inst pit module origin 0,0 rot 0 box -18,62,-3,77
+inst pit/bank literal origin 0,0 rot 0
+inst pit/riser literal origin 0,0 rot 0
+net pit/fuel
+net pit/iron
+e pit/bank/1 electric-mining-drill -10,72 S
+e pit/bank/2 electric-mining-drill -7,72 S
+e pit/bank/3 electric-mining-drill -4,72 S
+e pit/bank/4 electric-mining-drill -12,76
+e pit/bank/5 electric-mining-drill -9,76
+e pit/bank/6 electric-mining-drill -6,76
+e pit/bank/7 transport-belt -4,74 W
+e pit/bank/8 transport-belt -5,74 W
+e pit/bank/9 transport-belt -6,74 W
+e pit/bank/10 transport-belt -7,74 W
+e pit/bank/11 transport-belt -8,74 W
+e pit/bank/12 transport-belt -9,74 W
+e pit/bank/13 transport-belt -10,74 W
+e pit/bank/14 transport-belt -11,74 W
+e pit/bank/15 transport-belt -12,74
+e pit/bank/16 transport-belt -12,73
+e pit/bank/17 transport-belt -12,72 W
+e pit/bank/18 underground-belt -13,72 W ug=in
+e pit/bank/19 underground-belt -17,72 W ug=out
+e pit/bank/20 transport-belt -18,72
+e pit/bank/21 transport-belt -18,71 E
+e pit/bank/22 transport-belt -17,71
+e pit/bank/23 transport-belt -16,71 W
+e pit/bank/24 inserter -16,69 S
+e pit/bank/25 small-electric-pole -15,69
+e pit/bank/26 transport-belt -16,68
+e pit/bank/27 transport-belt -16,67
+e pit/bank/28 transport-belt -16,66
+e pit/bank/29 transport-belt -16,65
+e pit/bank/30 transport-belt -16,64
+e pit/bank/31 transport-belt -16,63
+e pit/bank/32 transport-belt -16,62 E

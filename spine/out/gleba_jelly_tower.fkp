@@ -1,0 +1,11 @@
+fkp 3 gleba_jelly
+inst f module origin -10,-240 rot 0 box -3,-1,1,1
+inst f/l literal origin -10,-240 rot 0
+inst f/s module origin -13,-239 rot 0 box 0,0,0,0
+inst f/s/m literal origin -13,-239 rot 0
+inst p1 module origin -24,-262 rot 0 box -2,-2,1,1
+inst p1/p literal origin -24,-262 rot 0
+net a
+cover power
+cover stands
+e f/l/t agricultural-tower -10,-240

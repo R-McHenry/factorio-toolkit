@@ -1,1 +1,46 @@
-parts = Literal<file="kw_scholar_motors.ent"> @(0,0)
+module MotorRow box (-44,12) (-33,18) {
+  # Two presses extend the mixed input belt. The next two pick up
+  # directly from existing belts along the edge of the module.
+  parts = Literal<file="kw_scholar_motors.ent"> @(0,0)
+  port gears: in iron-gear-wheel @cells (-38,18)
+  port pipes: in pipe @cells (-38,18)
+  port engines: out engine-unit @cells (-37,12)
+  port side0: in steel-plate @cells (-42,17)
+  port steel0: in steel-plate @cells (-43,15)
+  port gear0: in iron-gear-wheel @cells (-43,15)
+  port pipe0: in pipe @cells (-43,15)
+  port motor0: out engine-unit @cells (-43,15)
+  net steelLine0: side0 -> steel0
+  port side1: in steel-plate @cells (-39,17)
+  port steel1: in steel-plate @cells (-40,15)
+  port gear1: in iron-gear-wheel @cells (-40,15)
+  port pipe1: in pipe @cells (-40,15)
+  port motor1: out engine-unit @cells (-40,15)
+  net steelLine1: side1 -> steel1
+  port side2: in steel-plate @cells (-36,17)
+  port steel2: in steel-plate @cells (-37,15)
+  port gear2: in iron-gear-wheel @cells (-37,15)
+  port pipe2: in pipe @cells (-37,15)
+  port motor2: out engine-unit @cells (-37,15)
+  net steelLine2: side2 -> steel2
+  port side3: in steel-plate @cells (-33,17)
+  port steel3: in steel-plate @cells (-34,15)
+  port gear3: in iron-gear-wheel @cells (-34,15)
+  port pipe3: in pipe @cells (-34,15)
+  port motor3: out engine-unit @cells (-34,15)
+  net steelLine3: side3 -> steel3
+  net gearsIn: gears -> gear0, gear1
+  net pipesIn: pipes -> pipe0, pipe1
+  port gearTap2: in iron-gear-wheel @cells (-37,17)
+  port pipeTap2: in pipe @cells (-37,17)
+  port gearTap3: in iron-gear-wheel @cells (-34,17)
+  port pipeTap3: in pipe @cells (-34,17)
+  net nearGears: gearTap2 -> gear2
+  net nearPipes: pipeTap2 -> pipe2
+  net farGears: gearTap3 -> gear3
+  net farPipes: pipeTap3 -> pipe3
+  port returnTap: out engine-unit @cells (-34,13)
+  net enginesOut: motor0, motor1, motor2 -> engines
+  net direct: motor3 -> returnTap
+}
+row = MotorRow @(0,0)

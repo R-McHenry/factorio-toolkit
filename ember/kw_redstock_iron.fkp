@@ -1,6 +1,7 @@
 fkp 3 kw_redstock_iron
 inst overflow module origin -33,-26 rot 0 box 0,-9,27,0
 inst overflow/line literal origin -33,-26 rot 0
+net overflow/plates
 w 0 copper overflow/line/34 overflow/line/35
 e overflow/line/1 transport-belt -33,-26
 e overflow/line/2 underground-belt -33,-27 ug=in

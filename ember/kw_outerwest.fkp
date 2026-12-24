@@ -1,0 +1,48 @@
+fkp 3 kw_outerwest
+inst relay literal origin 0,0 rot 0
+w 0 copper relay/4 relay/5
+w 0 copper relay/5 relay/6
+w 0 copper relay/6 relay/7
+w 0 copper relay/7 relay/8
+w 0 copper relay/8 relay/9
+w 0 copper relay/9 relay/10
+w 0 copper relay/10 relay/11
+w 0 copper relay/11 relay/12
+w 0 copper relay/12 relay/13
+w 0 copper relay/13 relay/14
+w 0 copper relay/14 relay/15
+w 0 copper relay/15 relay/16
+w 0 copper relay/16 relay/17
+w 0 copper relay/17 relay/18
+w 0 copper relay/18 relay/19
+w 0 copper relay/19 relay/20
+w 0 copper relay/20 relay/21
+w 0 copper relay/21 relay/22
+w 0 copper relay/22 relay/23
+w 0 copper relay/23 relay/24
+w 0 copper relay/24 relay/25
+e relay/1 roboport -205,7
+e relay/2 roboport -254,7
+e relay/3 roboport -303,7
+e relay/4 small-electric-pole -160,10
+e relay/5 small-electric-pole -167,10
+e relay/6 small-electric-pole -174,10
+e relay/7 small-electric-pole -181,10
+e relay/8 small-electric-pole -188,10
+e relay/9 small-electric-pole -195,10
+e relay/10 small-electric-pole -202,10
+e relay/11 small-electric-pole -209,10
+e relay/12 small-electric-pole -216,10
+e relay/13 small-electric-pole -223,10
+e relay/14 small-electric-pole -230,10
+e relay/15 small-electric-pole -237,10
+e relay/16 small-electric-pole -244,10
+e relay/17 small-electric-pole -251,10
+e relay/18 small-electric-pole -258,10
+e relay/19 small-electric-pole -265,10
+e relay/20 small-electric-pole -272,10
+e relay/21 small-electric-pole -279,10
+e relay/22 small-electric-pole -286,10
+e relay/23 small-electric-pole -293,10
+e relay/24 small-electric-pole -300,10
+e relay/25 small-electric-pole -307,10

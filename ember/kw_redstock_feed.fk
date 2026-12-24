@@ -1,6 +1,7 @@
 module RedStockOverflow box (0,-1) (19,0) {
   line = Literal<file="kw_redstock_feed.ent"> @(0,0)
   port west: in iron-plate @(0,0,w)
-  port tap: out iron-plate @(19,-1,s)
+  port tap: out iron-plate @cells (19,-1)
+  net iron: west -> tap
 }
 overflow = RedStockOverflow @(38,-30)

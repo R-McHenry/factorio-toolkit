@@ -1,0 +1,3 @@
+# a red pair under seven cells: in at the east end, out at the west
+i: fast-underground-belt 7,0 W ug=in
+o: fast-underground-belt 0,0 W ug=out

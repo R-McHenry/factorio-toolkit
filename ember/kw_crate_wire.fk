@@ -1,1 +1,10 @@
-parts = Literal<file="kw_crate_wire.ent"> @(0,0)
+module WireAssist box (-11,38) (-10,41) {
+  arms = Literal<file="kw_crate_wire.ent"> @(0,0)
+  port supply: in copper-plate @(-11,38,n)
+  port winding: out copper-plate @cells (-11,38)
+  port spool: in copper-cable @cells (-10,41)
+  port circuit: out copper-cable @(-10,41,e)
+  net plate: supply -> winding
+  net wireFeed: spool -> circuit
+}
+boom = WireAssist @(0,0)

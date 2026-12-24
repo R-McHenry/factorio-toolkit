@@ -1,6 +1,7 @@
 fkp 3 kw_motorsupply
 inst bridge module origin -55,69 rot 0 box 0,-26,25,0
 inst bridge/line literal origin -55,69 rot 0
+net bridge/steel
 e bridge/line/1 inserter -55,69 W
 e bridge/line/2 small-electric-pole -55,68
 e bridge/line/3 transport-belt -54,69 E

@@ -1,6 +1,36 @@
 fkp 3 uranium
+inst c1 module origin 421,90 rot 0 box -1,-1,1,1
+inst c1/m literal origin 421,90 rot 0
+inst c2 module origin 424,90 rot 0 box -1,-1,1,1
+inst c2/m literal origin 424,90 rot 0
+inst c3 module origin 427,90 rot 0 box -1,-1,1,1
+inst c3/m literal origin 427,90 rot 0
+inst c4 module origin 430,90 rot 0 box -1,-1,1,1
+inst c4/m literal origin 430,90 rot 0
 inst iron module origin 417,84 rot 0 box 0,0,0,0
 inst iron/m literal origin 417,84 rot 0
+inst maker module origin 420,84 rot 0 box -1,-1,1,1
+inst maker/m literal origin 420,84 rot 0
+inst o1 module origin 412,89 rot 0 box 0,0,0,0
+inst o1/m literal origin 412,89 rot 0
+inst o2 module origin 412,90 rot 0 box 0,0,0,0
+inst o2/m literal origin 412,90 rot 0
+inst o3 module origin 412,91 rot 0 box 0,0,0,0
+inst o3/m literal origin 412,91 rot 0
+inst o4 module origin 412,92 rot 0 box 0,0,0,0
+inst o4/m literal origin 412,92 rot 0
+inst o5 module origin 412,93 rot 0 box 0,0,0,0
+inst o5/m literal origin 412,93 rot 0
+inst o6 module origin 412,94 rot 0 box 0,0,0,0
+inst o6/m literal origin 412,94 rot 0
+inst o7 module origin 412,95 rot 0 box 0,0,0,0
+inst o7/m literal origin 412,95 rot 0
+inst o8 module origin 412,96 rot 0 box 0,0,0,0
+inst o8/m literal origin 412,96 rot 0
+inst o9 module origin 412,97 rot 0 box 0,0,0,0
+inst o9/m literal origin 412,97 rot 0
+inst o10 module origin 412,98 rot 0 box 0,0,0,0
+inst o10/m literal origin 412,98 rot 0
 inst row stack origin 441,104 rot 2
 inst row/0 module origin 441,104 rot 2 box 0,-3,6,3
 inst row/0/b literal origin 441,104 rot 2
@@ -38,6 +68,8 @@ inst row/2/s2/m literal origin 423,102 rot 2
 inst works module origin 0,0 rot 0 box 412,83,431,104
 inst works/l literal origin 0,0 rot 0
 net acid
+net made
+net ore
 net row/0/a
 net row/1/a
 net row/2/a
@@ -56,7 +88,6 @@ w 0 copper +power/p4 +power/p6
 w 0 copper +power/p5 +power/p7
 w 0 copper +power/p6 +power/p8
 w 0 copper +power/p10 +stands/p416_84
-w 0 copper +stands/p399_73 +stands/p416_84
 e +power/p0 medium-electric-pole 424,86 power=0
 e +power/p1 medium-electric-pole 416,95 power=0
 e +power/p2 medium-electric-pole 427,94 power=0
@@ -68,9 +99,23 @@ e +power/p7 medium-electric-pole 442,102 power=0
 e +power/p8 medium-electric-pole 423,95 power=0
 e +power/p9 medium-electric-pole 428,88 power=0
 e +power/p10 medium-electric-pole 420,86 power=0
-e +stands/p399_73 big-electric-pole 399,73
 e +stands/p416_84 big-electric-pole 416,84
+e c1/m/m centrifuge 421,90 recipe=uranium-processing
+e c2/m/m centrifuge 424,90 recipe=uranium-processing
+e c3/m/m centrifuge 427,90 recipe=uranium-processing
+e c4/m/m centrifuge 430,90 recipe=uranium-processing
 e iron/m/m requester-chest 417,84 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
+e maker/m/m assembling-machine-2 420,84 recipe=uranium-fuel-cell
+e o1/m/m passive-provider-chest 412,89
+e o2/m/m steel-chest 412,90
+e o3/m/m steel-chest 412,91
+e o4/m/m steel-chest 412,92
+e o5/m/m steel-chest 412,93
+e o6/m/m steel-chest 412,94
+e o7/m/m steel-chest 412,95
+e o8/m/m steel-chest 412,96
+e o9/m/m steel-chest 412,97
+e o10/m/m steel-chest 412,98
 e row/0/b/1 transport-belt 441,104 W
 e row/0/b/2 transport-belt 440,104 W
 e row/0/b/3 transport-belt 439,104 W
@@ -135,67 +180,51 @@ e works/l/22 transport-belt 428,93 E
 e works/l/23 transport-belt 429,93 E
 e works/l/24 transport-belt 430,93 E
 e works/l/25 transport-belt 431,93 E
-e works/l/26 centrifuge 421,90 recipe=uranium-processing
-e works/l/28 inserter 421,88 S
-e works/l/29 centrifuge 424,90 recipe=uranium-processing
-e works/l/31 inserter 424,88 S
-e works/l/32 centrifuge 427,90 recipe=uranium-processing
-e works/l/34 inserter 427,88 S
-e works/l/35 centrifuge 430,90 recipe=uranium-processing
-e works/l/37 inserter 430,88 S
-e works/l/38 transport-belt 431,87 W
-e works/l/39 transport-belt 430,87 W
-e works/l/40 transport-belt 429,87 W
-e works/l/41 transport-belt 428,87 W
-e works/l/42 transport-belt 427,87 W
-e works/l/43 transport-belt 426,87 W
-e works/l/44 transport-belt 425,87 W
-e works/l/45 transport-belt 424,87 W
-e works/l/46 transport-belt 423,87 W
-e works/l/47 transport-belt 422,87 W
-e works/l/48 transport-belt 421,87 W
-e works/l/49 transport-belt 420,87 W
-e works/l/50 transport-belt 419,87 W
-e works/l/51 transport-belt 418,87 W
-e works/l/52 transport-belt 417,87 W
-e works/l/53 transport-belt 416,87 W
-e works/l/54 transport-belt 415,87 W
-e works/l/55 transport-belt 414,87 S
-e works/l/56 transport-belt 414,88 S
-e works/l/57 transport-belt 414,89 S
-e works/l/58 transport-belt 414,90 S
-e works/l/59 transport-belt 414,91 S
-e works/l/60 transport-belt 414,92 S
-e works/l/61 transport-belt 414,93 S
-e works/l/62 transport-belt 414,94 S
-e works/l/63 transport-belt 414,95 S
-e works/l/64 transport-belt 414,96 S
-e works/l/65 transport-belt 414,97 S
-e works/l/66 transport-belt 414,98 S
-e works/l/67 inserter 413,89 E
-e works/l/68 steel-chest 412,89
-e works/l/69 inserter 413,90 E
-e works/l/70 steel-chest 412,90
-e works/l/71 inserter 413,91 E
-e works/l/72 steel-chest 412,91
-e works/l/73 inserter 413,92 E
-e works/l/74 steel-chest 412,92
-e works/l/75 inserter 413,93 E
-e works/l/76 steel-chest 412,93
-e works/l/77 inserter 413,94 E
-e works/l/78 steel-chest 412,94
-e works/l/79 inserter 413,95 E
-e works/l/80 steel-chest 412,95
-e works/l/81 inserter 413,96 E
-e works/l/82 steel-chest 412,96
-e works/l/83 inserter 413,97 E
-e works/l/84 steel-chest 412,97
-e works/l/85 inserter 413,98 E
-e works/l/86 steel-chest 412,98
-e works/l/90 inserter 418,84 W
-e works/l/91 inserter 422,84 W
-e works/l/92 passive-provider-chest 423,84
-e works/l/a assembling-machine-2 420,84 recipe=uranium-fuel-cell
+e works/l/27 inserter 421,88 S
+e works/l/29 inserter 424,88 S
+e works/l/31 inserter 427,88 S
+e works/l/33 inserter 430,88 S
+e works/l/34 transport-belt 430,87 W
+e works/l/35 transport-belt 429,87 W
+e works/l/36 transport-belt 428,87 W
+e works/l/37 transport-belt 427,87 W
+e works/l/38 transport-belt 426,87 W
+e works/l/39 transport-belt 425,87 W
+e works/l/40 transport-belt 424,87 W
+e works/l/41 transport-belt 423,87 W
+e works/l/42 transport-belt 422,87 W
+e works/l/43 transport-belt 421,87 W
+e works/l/44 transport-belt 420,87 W
+e works/l/45 transport-belt 419,87 W
+e works/l/46 transport-belt 418,87 W
+e works/l/47 transport-belt 417,87 W
+e works/l/48 transport-belt 416,87 W
+e works/l/49 transport-belt 415,87 W
+e works/l/50 transport-belt 414,87 S
+e works/l/51 transport-belt 414,88 S
+e works/l/52 transport-belt 414,89 S
+e works/l/53 transport-belt 414,90 S
+e works/l/54 transport-belt 414,91 S
+e works/l/55 transport-belt 414,92 S
+e works/l/56 transport-belt 414,93 S
+e works/l/57 transport-belt 414,94 S
+e works/l/58 transport-belt 414,95 S
+e works/l/59 transport-belt 414,96 S
+e works/l/60 transport-belt 414,97 S
+e works/l/61 transport-belt 414,98 S
+e works/l/62 inserter 413,89 E
+e works/l/63 inserter 413,90 E
+e works/l/64 inserter 413,91 E
+e works/l/65 inserter 413,92 E
+e works/l/66 inserter 413,93 E
+e works/l/67 inserter 413,94 E
+e works/l/68 inserter 413,95 E
+e works/l/69 inserter 413,96 E
+e works/l/70 inserter 413,97 E
+e works/l/71 inserter 413,98 E
+e works/l/74 inserter 418,84 W
+e works/l/75 inserter 422,84 W
+e works/l/76 passive-provider-chest 423,84
 e works/l/h0 inserter 421,92 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"uranium-fuel-cell","type":"item"}}'
 e works/l/h1 inserter 424,92 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"uranium-fuel-cell","type":"item"}}'
 e works/l/h2 inserter 427,92 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"uranium-fuel-cell","type":"item"}}'

@@ -363,10 +363,12 @@ class World:
         self.makes = {k: [i for i in m.makes if not cat.is_fluid(i)]
                       for k, m in flat.machines.items() if m.makes and not m.extra.get("port")}
         self.starts, self.goals, self.goal_of = [], {}, {}
+        self.goal_flow = {}                 # {net: {goal tile: items/s}} (``NetJob.goal_flow``)
         for key, j in js.items():
             if j.fluid or j.skip is not None:
                 continue
             self.goal_of[key] = [(tuple(t), int(h)) for t, h in j.goals]
+            self.goal_flow[key] = dict(j.goal_flow)
             for part in (j.parts or (j,)):
                 names = fkpmod.net_names(part.net) or [part.net]
                 items = self.items_of(part.net)
@@ -511,6 +513,34 @@ class HostView:
                 poison.add(pick)
         return poison, lent, picked
 
+    def _over_lane(self, g, net, tiles):
+        """The tiles of ``tiles`` where ``net`` may not board (H1, N2): a rider has one lane of
+        its host from there on, and the belt ends of its own past that tile ask more than the
+        lane carries. An ore net of 15/s boards the coal's belt after the coal has split, never
+        before."""
+        # TEST: H1 N2 tests/test_router_end_lanes.py (one lane order: ore above a lane's rate)
+        from .lanes import lane_rate
+        asks = {t: r for t, r in self.world.goal_flow.get(net, {}).items() if r > 0}
+        if len(asks) < 2:
+            return set()
+        past = {}                           # {carrier key: the net's ends on it or past it}
+        for t in asks:
+            seen, todo = set(), [g.at.get(t)]
+            while todo:
+                k = todo.pop()
+                if k is None or k in seen or k not in g.nodes or g.nodes[k].kind not in _BELTS:
+                    continue
+                seen.add(k)
+                past.setdefault(k, set()).add(t)
+                todo += [a for a, _via in g.pred.get(k, ())]
+        out = set()
+        for k, ts in past.items():
+            n = g.nodes[k]
+            if self.world.cat.has_entity(n.name) and sum(asks[t] for t in ts) > \
+                    lane_rate(self.world.cat, n.name) * (1 + 1e-6):
+                out |= {(int(t[0]), int(t[1])) for t in n.tiles}
+        return out & tiles
+
     def _build(self, net):
         from . import lanesearch as ls
         from .lanes import lane_rate
@@ -563,6 +593,7 @@ class HostView:
                 spare[t] = tuple(rate if i == _EMPTY else 0.0 for i in ids)
         tiles = {r[0] for r in rows}
         poison, lent, picked = self._picks(g, by_key, net, mine, cons, tiles)
+        poison |= self._over_lane(g, net, tiles)
         # the belts of the net's own that stand behind a belt end of it (a template's feed):
         # entered from the side up to the first tile a hand picks from, where the net's flow
         # is known to fit one lane (a side-load puts it all on the near lane)

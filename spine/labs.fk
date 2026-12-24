@@ -1,7 +1,7 @@
 # The labs (rib W2) on one sushi loop of every pack: down the service strip past the science ribs' ends,
 # back up beside it, and through the rib. A new pack is an Onto and a Reader beside its rib's end.
 import Lab from "machines.fk"
-import Reader, Onto from "sushi.fk"
+import Reader, Onto, OntoLine from "sushi.fk"
 param n = 6
 param hand = inserter
 
@@ -17,6 +17,14 @@ module LabCell<hand, belt = transport-belt> box (-1, -8) (1, 9) {
 module Belts box (45, 175) (97, 235) {
   l = Literal<file="ents/labbelts.ent"> @(0, 0)
 }
+# the end of the red and green rib's belt, a lane each, beside the two hands that empty it
+module Ends box (0, 0) (0, 1) {
+  b = Literal<file="ents/labends.ent"> @(0, 0)
+  port g_i, r_i: in logistic-science-pack | automation-science-pack @(0, 0, w)
+  port g_o, r_o: out logistic-science-pack | automation-science-pack @(0, 1, s)
+  net g: g_i -> g_o
+  net r: r_i -> r_o
+}
 module Poles box (94, 157) (94, 235) {
   p = Literal<file="ents/labpoles.ent"> @(0, 0)
 }
@@ -24,6 +32,7 @@ loop = Belts @(0, 0)
 strip = Poles @(0, 0)
 
 r1 = Reader @(96, 195)
+ends = Ends @(94, 195)
 red = Onto<item=automation-science-pack, limit=120, hand=$hand> @(95, 195, rot 3)
 green = Onto<item=logistic-science-pack, limit=120, hand=$hand> @(95, 196, rot 3)
 wire c1 red: r1.count -> red.gate, green.gate
@@ -31,6 +40,11 @@ r2 = Reader @(96, 208)
 blue = Onto<item=chemical-science-pack, limit=120, hand=$hand> @(98, 208, rot 1)      # off the spine's row of packs
 wire c2 red: r2.count -> blue.gate
 r3 = Reader @(96, 226)
-mil = Onto<item=military-science-pack, limit=60, hand=$hand> @(95, 226, rot 3)
+mil = OntoLine<item=military-science-pack, limit=60, hand=$hand> @(95, 226, rot 3)
 wire c3 red: r3.count -> mil.gate
 row = Stack<cell=LabCell, hand=$hand, n=$n, along=west_o> @(91, 175)
+port green_, red_: in logistic-science-pack | automation-science-pack @(94, 195, w)
+port mil_: in military-science-pack @(94, 226, w) rate=0.3/s
+net g: green_ -> ends.g_i
+net r: red_ -> ends.r_i
+net m: mil_ -> mil.feed

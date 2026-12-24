@@ -1,41 +1,43 @@
 fkp 3 kw_armfeed
-inst parts literal origin 0,0 rot 0
-w 0 copper parts/37 parts/38
-e parts/1 splitter 8,57 E
-e parts/2 transport-belt 9,39
-e parts/3 transport-belt 9,40
-e parts/4 transport-belt 9,41
-e parts/5 transport-belt 9,42
-e parts/6 transport-belt 9,43
-e parts/7 transport-belt 9,44
-e parts/8 transport-belt 9,45
-e parts/9 transport-belt 9,46
-e parts/10 transport-belt 9,47
-e parts/11 transport-belt 9,48
-e parts/12 transport-belt 9,49
-e parts/13 transport-belt 9,50
-e parts/14 transport-belt 9,51
-e parts/15 transport-belt 9,52
-e parts/16 transport-belt 9,53
-e parts/17 transport-belt 9,54
-e parts/18 transport-belt 9,55
-e parts/19 transport-belt 9,56
-e parts/20 transport-belt 9,38 E
-e parts/21 transport-belt 10,38 E
-e parts/22 transport-belt 11,38
-e parts/23 long-handed-inserter 11,36 S
-e parts/24 transport-belt 11,34
-e parts/25 inserter 11,33 S
-e parts/26 transport-belt 11,37 E
-e parts/27 transport-belt 12,37 E
-e parts/28 transport-belt 13,37 E
-e parts/29 transport-belt 14,37 E
-e parts/30 splitter 15,37 E
-e parts/31 transport-belt 16,37 E
-e parts/32 transport-belt 17,37
-e parts/33 underground-belt 17,36 ug=in
-e parts/34 underground-belt 17,31 ug=out
-e parts/35 inserter 18,31 W
-e parts/36 small-electric-pole 7,55
-e parts/37 small-electric-pole 10,34
-e parts/38 small-electric-pole 16,30
+inst supply module origin 0,0 rot 0 box 7,30,18,57
+inst supply/parts literal origin 0,0 rot 0
+net supply/iron
+w 0 copper supply/parts/37 supply/parts/38
+e supply/parts/1 splitter 8,57 E
+e supply/parts/2 transport-belt 9,39
+e supply/parts/3 transport-belt 9,40
+e supply/parts/4 transport-belt 9,41
+e supply/parts/5 transport-belt 9,42
+e supply/parts/6 transport-belt 9,43
+e supply/parts/7 transport-belt 9,44
+e supply/parts/8 transport-belt 9,45
+e supply/parts/9 transport-belt 9,46
+e supply/parts/10 transport-belt 9,47
+e supply/parts/11 transport-belt 9,48
+e supply/parts/12 transport-belt 9,49
+e supply/parts/13 transport-belt 9,50
+e supply/parts/14 transport-belt 9,51
+e supply/parts/15 transport-belt 9,52
+e supply/parts/16 transport-belt 9,53
+e supply/parts/17 transport-belt 9,54
+e supply/parts/18 transport-belt 9,55
+e supply/parts/19 transport-belt 9,56
+e supply/parts/20 transport-belt 9,38 E
+e supply/parts/21 transport-belt 10,38 E
+e supply/parts/22 transport-belt 11,38
+e supply/parts/23 long-handed-inserter 11,36 S
+e supply/parts/24 transport-belt 11,34
+e supply/parts/25 inserter 11,33 S
+e supply/parts/26 transport-belt 11,37 E
+e supply/parts/27 transport-belt 12,37 E
+e supply/parts/28 transport-belt 13,37 E
+e supply/parts/29 transport-belt 14,37 E
+e supply/parts/30 splitter 15,37 E
+e supply/parts/31 transport-belt 16,37 E
+e supply/parts/32 transport-belt 17,37
+e supply/parts/33 underground-belt 17,36 ug=in
+e supply/parts/34 underground-belt 17,31 ug=out
+e supply/parts/35 inserter 18,31 W
+e supply/parts/36 small-electric-pole 7,55
+e supply/parts/37 small-electric-pole 10,34
+e supply/parts/38 small-electric-pole 16,30

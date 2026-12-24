@@ -1,0 +1,9 @@
+# The rest of the stone patch: a row of drills north of the first four and one more cell east of them, on a belt that joins theirs
+# from the side below. The first four empty the ground under them in some fifteen hours; round them lies ten times as much.
+import OreCell from "field.fk"
+
+row = Stack<cell=OreCell, item=stone, n=2> @(59, -17)
+col = Stack<cell=OreCell, item=stone, n=1> @(73, -12, rot 1)
+port stone: out stone @(67, -5, w)
+net a: row[-1].o -> col[0].i
+net b: col[-1].o -> stone

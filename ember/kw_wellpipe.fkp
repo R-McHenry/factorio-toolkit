@@ -1,0 +1,90 @@
+fkp 3 kw_wellpipe
+inst site module origin -127,60 rot 0
+inst site/bin module origin -111,70 rot 0 box 0,0,0,0
+inst site/bin/m literal origin -111,70 rot 0
+inst site/bore module origin -117,57 rot 0 box 0,0,0,4
+inst site/bore/path literal origin -117,57 rot 0
+inst site/ends module origin -114,70 rot 0 box -1,-1,1,1
+inst site/ends/m literal origin -114,70 rot 0
+inst site/furnace0 module origin -126,64 rot 0 box -1,-1,0,0
+inst site/furnace0/m literal origin -126,64 rot 0
+inst site/furnace1 module origin -124,64 rot 0 box -1,-1,0,0
+inst site/furnace1/m literal origin -124,64 rot 0
+inst site/furnace2 module origin -121,64 rot 0 box -1,-1,0,0
+inst site/furnace2/m literal origin -121,64 rot 0
+inst site/furnace3 module origin -119,64 rot 0 box -1,-1,0,0
+inst site/furnace3/m literal origin -119,64 rot 0
+inst site/line literal origin -127,60 rot 0
+inst site/taps literal origin -127,60 rot 0
+inst site/tube module origin -118,70 rot 0 box -1,-1,1,1
+inst site/tube/m literal origin -118,70 rot 0
+net site/bore/fuel
+net site/coal
+net site/collect
+net site/direct
+net site/iron
+net site/ore
+w 0 copper site/line/43 site/line/44
+w 0 copper site/line/43 site/line/46
+w 0 copper site/line/44 site/line/47
+w 0 copper site/line/45 site/line/46
+w 0 copper site/line/47 site/line/48
+w 0 copper site/line/48 site/line/49
+w 0 copper site/line/49 site/line/50
+e site/bin/m/m storage-chest -111,70
+e site/ends/m/m assembling-machine-1 -114,70 recipe=pipe-to-ground
+e site/furnace0/m/m stone-furnace -126,64 recipe=iron-plate fuel=coal
+e site/furnace1/m/m stone-furnace -124,64 recipe=iron-plate fuel=coal
+e site/furnace2/m/m stone-furnace -121,64 recipe=iron-plate fuel=coal
+e site/furnace3/m/m stone-furnace -119,64 recipe=iron-plate fuel=coal
+e site/line/1 transport-belt -127,61 W
+e site/line/2 transport-belt -126,61 W
+e site/line/3 transport-belt -125,61 W
+e site/line/4 transport-belt -124,61 W
+e site/line/5 transport-belt -123,61 W
+e site/line/6 transport-belt -122,61 W
+e site/line/7 transport-belt -121,61 W
+e site/line/8 transport-belt -120,61 W
+e site/line/9 transport-belt -119,61 W
+e site/line/10 inserter -118,61 E
+e site/line/11 long-handed-inserter -127,62
+e site/line/12 inserter -126,62
+e site/line/13 inserter -126,65
+e site/line/14 long-handed-inserter -125,62
+e site/line/15 inserter -124,62
+e site/line/16 inserter -124,65
+e site/line/17 long-handed-inserter -122,62
+e site/line/18 inserter -121,62
+e site/line/19 inserter -121,65
+e site/line/20 long-handed-inserter -120,62
+e site/line/21 inserter -119,62
+e site/line/22 inserter -119,65
+e site/line/23 transport-belt -126,66 E
+e site/line/24 transport-belt -125,66 E
+e site/line/25 transport-belt -124,66 E
+e site/line/26 transport-belt -123,66 E
+e site/line/27 transport-belt -122,66 E
+e site/line/28 transport-belt -121,66 E
+e site/line/29 transport-belt -120,66 E
+e site/line/30 transport-belt -119,66 S
+e site/line/31 transport-belt -119,67 E
+e site/line/32 transport-belt -118,67 E
+e site/line/33 transport-belt -117,67 E
+e site/line/34 transport-belt -116,67 E
+e site/line/35 transport-belt -115,67 E
+e site/line/36 transport-belt -114,67 E
+e site/line/37 inserter -118,68
+e site/line/38 inserter -117,68
+e site/line/39 inserter -114,68
+e site/line/40 inserter -116,69 W
+e site/line/41 inserter -116,70 W
+e site/line/42 inserter -112,70 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":180,"first_signal":{"name":"pipe-to-ground","type":"item"}}'
+e site/line/43 small-electric-pole -123,62
+e site/line/44 small-electric-pole -118,62
+e site/line/45 small-electric-pole -127,65
+e site/line/46 small-electric-pole -123,65
+e site/line/47 small-electric-pole -118,65
+e site/line/48 small-electric-pole -119,68
+e site/line/49 small-electric-pole -116,68
+e site/line/50 small-electric-pole -112,68
+e site/tube/m/m assembling-machine-1 -118,70 recipe=pipe

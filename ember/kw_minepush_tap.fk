@@ -2,5 +2,9 @@ module MineIron box (0,0) (10,0) {
   parts = Literal<file="kw_minepush_tap.ent"> @(0,0)
   port rounds: in iron-plate @(0,0,s)
   port grenade: in iron-plate @(10,0,s)
+  port magPress: out iron-plate @cells (0,0)
+  port bombPress: out iron-plate @cells (10,0)
+  net bullets: rounds -> magPress rate=0.3/s
+  net explosives: grenade -> bombPress rate=0.375/s
 }
 tap = MineIron @(36,18)

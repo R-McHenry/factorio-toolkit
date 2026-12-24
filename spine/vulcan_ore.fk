@@ -1,2 +1,11 @@
-# written by make_vulcanus.py: a field on Vulcanus and its line to the works
-all = Literal<file="ents/vulcan_ore.ent"> @(0, 0)
+# Vulcanus: the tungsten field and its line to the works. The roboports carry the network out to it.
+import BigCell from "field.fk"
+import Port from "mall.fk"
+r = Stack<cell=BigCell, item=tungsten-ore, n=5> @(-59, -236)
+p1 = Port @(-36, -228)
+p2 = Port @(-33, -187)
+p3 = Port @(-31, -156)
+p4 = Port @(-33, -133)
+p5 = Port @(-33, -101)
+port on: out tungsten-ore @(-26, -90, e) rate=5/s
+net a: r[-1].o -> on

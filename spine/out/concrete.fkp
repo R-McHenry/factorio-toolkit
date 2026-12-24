@@ -14,39 +14,16 @@ w 0 copper +power/p0 +power/p1
 w 0 copper +power/p0 +power/p2
 w 0 copper +power/p1 +power/p3
 w 0 copper +power/p2 +stands/p139_105
-w 0 copper +stands/p135_88 +stands/p135_92
-w 0 copper +stands/p135_92 +stands/p139_92
-w 0 copper +stands/p139_92 +stands/p139_98
 w 0 copper +stands/p139_98 +stands/p139_105
-w 0 copper +stands/p139_105 +stands/p139_112
-w 0 copper +stands/p139_112 +stands/p140_117
-w 0 copper +stands/p140_117 +stands/p145_116
-w 0 copper +stands/p145_116 +stands/p152_117
 e +power/p0 small-electric-pole 149,102 power=0
 e +power/p1 small-electric-pole 152,105 power=0
 e +power/p2 small-electric-pole 145,102 power=0
 e +power/p3 small-electric-pole 154,102 power=0
-e +stands/p135_88 small-electric-pole 135,88
-e +stands/p135_92 small-electric-pole 135,92
-e +stands/p139_92 small-electric-pole 139,92
 e +stands/p139_98 small-electric-pole 139,98
 e +stands/p139_105 small-electric-pole 139,105
-e +stands/p139_112 small-electric-pole 139,112
-e +stands/p140_117 small-electric-pole 140,117
-e +stands/p145_116 small-electric-pole 145,116
-e +stands/p152_117 small-electric-pole 152,117
 e c/a/3 passive-provider-chest 150,101
 e c/a/a assembling-machine-2 147,101 recipe=concrete
-e c/a/out inserter 149,101 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1500,"first_signal":{"name":"concrete","type":"item"}}'
-e fine/l/2 inserter 150,102
-e fine/l/3 requester-chest 151,101 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'
-e fine/l/4 inserter 151,102
-e fine/l/5 assembling-machine-2 154,104 recipe=iron-stick
-e fine/l/6 inserter 152,104 E
-e fine/l/7 requester-chest 157,104 request_filters='{"sections":[{"filters":[{"comparator":"=","count":50,"index":1,"name":"iron-plate","quality":"normal"}],"index":1}]}'
-e fine/l/8 inserter 156,104 E
-e fine/l/9 inserter 150,106 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"refined-concrete"},"comparator":"<","constant":500}'
-e fine/l/r assembling-machine-2 150,104 W recipe=refined-concrete
+e c/a/out inserter 149,101 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":4000,"first_signal":{"name":"concrete","type":"item"}}'
 e ore/m/m requester-chest 143,100 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"iron-ore","quality":"normal"}],"index":1}]}'
 e ~b/b0 transport-belt 141,104 E net=b
 e ~b/b1 transport-belt 142,104 E net=b

@@ -1,0 +1,14 @@
+small-electric-pole -4,-2
+small-electric-pole 4,-2
+small-electric-pole -2,1
+small-electric-pole 2,1
+small-electric-pole 2,5
+inserter -2,0 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":950,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+inserter 2,0 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":950,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+inserter 0,2 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":950,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+inserter -6,0 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":950,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+inserter 6,0 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":950,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+inserter 2,4 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":950,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}'
+passive-provider-chest -7,0 bar=2
+passive-provider-chest 7,0 bar=2
+passive-provider-chest 3,4 bar=2

@@ -1,0 +1,36 @@
+import Assembler from "machines.fk"
+
+# Bots keep the five bins stocked. One 45/min magazine machine
+# feeds three 7.5/min piercing-rounds machines by direct insertion.
+module MagazineShop box (-7,-3) (7,5) {
+  base = Assembler<entity=assembling-machine-2,recipe=firearm-magazine> @(0,0)
+  left = Assembler<entity=assembling-machine-2,recipe=piercing-rounds-magazine> @(-4,0)
+  right = Assembler<entity=assembling-machine-2,recipe=piercing-rounds-magazine> @(4,0)
+  rear = Assembler<entity=assembling-machine-2,recipe=piercing-rounds-magazine> @(0,4)
+  racks = Literal<file="kw_magazines.ent"> @(0,0)
+  supply = Literal<file="kw_magloader.ent"> @(0,0)
+  port spare: in iron-plate @cells (-1,-3)
+  port iron: in iron-plate @cells (0,-3)
+  port cuWest: in copper-plate @cells (-4,3)
+  port feWest: in steel-plate @cells (-4,3)
+  net sheetWest: cuWest rate=0.25/s -> left.feed
+  net alloyWest: feWest rate=0.125/s -> left.feed
+  port cuEast: in copper-plate @cells (4,3)
+  port feEast: in steel-plate @cells (4,3)
+  net sheetEast: cuEast rate=0.25/s -> right.feed
+  net alloyEast: feEast rate=0.125/s -> right.feed
+  port cuRear: in copper-plate @cells (-3,4)
+  port feRear: in steel-plate @cells (-3,4)
+  net sheetRear: cuRear rate=0.25/s -> rear.feed
+  net alloyRear: feRear rate=0.125/s -> rear.feed
+  net plates: iron rate=1.5/s, spare rate=1.5/s -> base.feed
+  port westBin: out piercing-rounds-magazine @cells (-7,0)
+  port eastBin: out piercing-rounds-magazine @cells (7,0)
+  port rearBin: out piercing-rounds-magazine @cells (3,4)
+  net blanks: base.take -> left.feed, right.feed, rear.feed
+  net westStock: left.take -> westBin rate=0.125/s
+  net eastStock: right.take -> eastBin rate=0.125/s
+  net rearStock: rear.take -> rearBin rate=0.125/s
+}
+first = MagazineShop @(360,132)
+second = MagazineShop @(360,142)

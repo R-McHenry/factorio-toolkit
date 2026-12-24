@@ -1,0 +1,5 @@
+fkp 3 kw_burrow
+inst link module origin 167,-60 rot 0 box 0,0,0,5
+net link/copper
+e ~link/copper/u0 underground-belt 167,-60 S net=link/copper ug=in
+e ~link/copper/u1 underground-belt 167,-55 S net=link/copper ug=out

@@ -5,7 +5,7 @@ Check both plans with PYTHONPATH=C:/fk python -B kw_cured.py from ember.
 from dataclasses import replace
 from collections import Counter
 from pathlib import Path
-import re
+import re, sys
 
 from fk.api import force
 from fk.judge import carriers, lanes
@@ -13,14 +13,14 @@ from fk.layout.text import dumps
 from fk.planner import plan as parser
 from kw_masonry import terrain
 from kw_presslift import CAT, stamp, compiled
+from kw_firstshift import signatures, joins
 
 STEM='kw_cured'
 ANCHOR='# Reserve one half of the copper split for the northern trunk.'
 ORDER="""# Extend the end of the mixed belt by eight tiles. The nine new furnaces
 # feed the left lane at the northern bend. The original feed keeps the right.
 [
-  at 104m
-  when done westRelay and done copperInfill and (finished @-8,46 >= 50 or time >= 114m)
+  when done west and done copperInfill
   northCopperRow: paste kw_cured.fkp @0,0 ghosts strict
   wire @-71,3 small-electric-pole @-71,-2 small-electric-pole copper
   wire @-63,3 small-electric-pole @-63,-2 small-electric-pole copper
@@ -101,10 +101,18 @@ def verify(path):
     topology(rows)
 
 
-def check():
+def check(build=False):
     force(research='none')
     l=compiled(STEM)
-    assert dumps(l,CAT)==Path(STEM+'.fkp').read_text()
+    previous=stamp(STEM)
+    expected=dumps(l,CAT)
+    target=Path(STEM+'.fkp')
+    if build:
+        # Renaming a child or adding an FK net leaves both issued orders intact.
+        assert signatures(l)==signatures(previous) and joins(l)==joins(previous)
+        target.write_text(expected,encoding='utf8')
+        stamp.cache_clear()
+    assert expected==target.read_text(encoding='utf8')
     ore_line=next(s for s in Path('ember2survey.txt').read_text().splitlines() if s.startswith('resource copper-ore'))
     ore={(int(x),int(y)):int(n) for x,y,n in re.findall(r'(-?\d+),(-?\d+)=(\d+)',ore_line)}
     for x,y in [(-56,23),(-36,40)]:
@@ -115,4 +123,4 @@ def check():
 
 
 if __name__=='__main__':
-    check()
+    check('--build' in sys.argv)

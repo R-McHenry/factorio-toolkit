@@ -1,0 +1,4 @@
+transport-belt 0,2 N
+transport-belt 0,-2 N
+transport-belt 0,-1 E
+small-electric-pole 0,1

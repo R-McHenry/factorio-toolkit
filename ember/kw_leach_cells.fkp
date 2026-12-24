@@ -1,6 +1,8 @@
 fkp 3 kw_leach_cells
 inst cells module origin 443,53 rot 0 box -1,0,3,6
 inst cells/shop literal origin 443,53 rot 0
+net cells/cells
+net cells/depleted
 w 0 copper cells/shop/7 cells/shop/8
 e cells/shop/1 assembling-machine-2 443,56 recipe=uranium-fuel-cell
 e cells/shop/2 inserter 443,58 S

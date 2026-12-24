@@ -1,0 +1,566 @@
+interface One<item> {
+  a: out $item
+}
+
+module K_angels_coal_crushed box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=angels-ore-crusher, recipe=angels-coal-crushed> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out angels-coal-crushed @cells box (-1, -1) (1, 1)
+}
+module M_angels_coal_crushed_1 box (0, 0) (4, 6) {
+  socket i0: One<item=coal> @(0, 0, w)
+  plug o0: One<item=angels-coal-crushed> @(4, 6, e)
+  m0 = K_angels_coal_crushed @(2, 3)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_angels_coal_crushed_1.ent"> @(0, 0)
+}
+module K_angels_dirt_water_separation box (-2, -2) (2, 2) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=angels-electrolyser, recipe=angels-dirt-water-separation> @(0, 0)
+  port f0: in water @cells box (-2, -2) (2, 2)
+  port t0: out angels-slag @cells box (-2, -2) (2, 2)
+  port t1: out angels-gas-oxygen @cells box (-2, -2) (2, 2)
+  port t2: out angels-gas-hydrogen @cells box (-2, -2) (2, 2)
+}
+module M_angels_dirt_water_separation_1 box (0, 0) (6, 8) {
+  socket i0: One<item=water> @(0, 0, w)
+  plug o0: One<item=angels-slag> @(6, 8, e)
+  plug o1: One<item=angels-gas-oxygen> @(6, 0, e)
+  plug o2: One<item=angels-gas-hydrogen> @(6, 2, e)
+  m0 = K_angels_dirt_water_separation @(3, 4)
+  net x0: i0.a -> m0.f0
+  net y0: m0.t0 -> o0.a
+  net y1: m0.t1 -> o1.a
+  net y2: m0.t2 -> o2.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_angels_dirt_water_separation_1.ent"> @(0, 0)
+}
+module K_angels_ingot_lead box (-2, -2) (2, 2) {
+  m = Literal<file="/home/user/work/overhaul/ents/burner.ent", entity=angels-blast-furnace, recipe=angels-ingot-lead, fuel=coal> @(0, 0)
+  port feed: in @cells box (-2, -2) (2, 2)
+  port f1: in angels-gas-oxygen @cells box (-2, -2) (2, 2)
+  port t0: out angels-ingot-lead @cells box (-2, -2) (2, 2)
+  port t1: out angels-gas-sulfur-dioxide @cells box (-2, -2) (2, 2)
+}
+module M_angels_ingot_lead_1 box (0, 0) (7, 9) {
+  socket i0: One<item=bob-lead-ore> @(0, 0, w)
+  socket i1: One<item=angels-gas-oxygen> @(0, 1, w)
+  socket i2: One<item=coal> @(0, 2, w)
+  plug o0: One<item=angels-ingot-lead> @(7, 9, e)
+  plug o1: One<item=angels-gas-sulfur-dioxide> @(7, 0, e)
+  m0 = K_angels_ingot_lead @(3, 4)
+  net x0: i0.a -> m0.feed
+  net x1: i1.a -> m0.f1
+  net x2: i2.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  net y1: m0.t1 -> o1.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_angels_ingot_lead_1.ent"> @(0, 0)
+}
+module K_angels_ingot_tin box (-2, -2) (2, 2) {
+  m = Literal<file="/home/user/work/overhaul/ents/burner.ent", entity=angels-blast-furnace, recipe=angels-ingot-tin, fuel=coal> @(0, 0)
+  port feed: in @cells box (-2, -2) (2, 2)
+  port t0: out angels-ingot-tin @cells box (-2, -2) (2, 2)
+}
+module M_angels_ingot_tin_1 box (0, 0) (6, 8) {
+  socket i0: One<item=bob-tin-ore> @(0, 0, w)
+  socket i1: One<item=coal> @(0, 1, w)
+  plug o0: One<item=angels-ingot-tin> @(6, 8, e)
+  m0 = K_angels_ingot_tin @(3, 4)
+  net x0: i0.a -> m0.feed
+  net x1: i1.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_angels_ingot_tin_1.ent"> @(0, 0)
+}
+module K_angels_liquid_molten_solder box (-2, -2) (2, 2) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=angels-induction-furnace, recipe=angels-liquid-molten-solder> @(0, 0)
+  port feed: in @cells box (-2, -2) (2, 2)
+  port t0: out angels-liquid-molten-solder @cells box (-2, -2) (2, 2)
+}
+module M_angels_liquid_molten_solder_1 box (0, 0) (6, 8) {
+  socket i0: One<item=angels-ingot-lead> @(0, 0, w)
+  socket i1: One<item=angels-ingot-tin> @(0, 1, w)
+  plug o0: One<item=angels-liquid-molten-solder> @(6, 8, e)
+  m0 = K_angels_liquid_molten_solder @(3, 4)
+  net x0: i0.a -> m0.feed
+  net x1: i1.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_angels_liquid_molten_solder_1.ent"> @(0, 0)
+}
+module K_angels_liquid_molten_tin box (-2, -2) (2, 2) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=angels-induction-furnace, recipe=angels-liquid-molten-tin> @(0, 0)
+  port feed: in @cells box (-2, -2) (2, 2)
+  port t0: out angels-liquid-molten-tin @cells box (-2, -2) (2, 2)
+}
+module M_angels_liquid_molten_tin_1 box (0, 0) (6, 8) {
+  socket i0: One<item=angels-ingot-tin> @(0, 0, w)
+  plug o0: One<item=angels-liquid-molten-tin> @(6, 8, e)
+  m0 = K_angels_liquid_molten_tin @(3, 4)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_angels_liquid_molten_tin_1.ent"> @(0, 0)
+}
+module K_angels_ore1_crushed box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=angels-ore-crusher, recipe=angels-ore1-crushed> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out angels-ore1-crushed @cells box (-1, -1) (1, 1)
+  port t1: out angels-stone-crushed @cells box (-1, -1) (1, 1)
+}
+module M_angels_ore1_crushed_1 box (0, 0) (4, 6) {
+  socket i0: One<item=angels-ore1> @(0, 0, w)
+  plug o0: One<item=angels-ore1-crushed> @(4, 6, e)
+  plug o1: One<item=angels-stone-crushed> @(4, 0, e)
+  m0 = K_angels_ore1_crushed @(2, 3)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  net y1: m0.t1 -> o1.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_angels_ore1_crushed_1.ent"> @(0, 0)
+}
+module K_angels_ore3_crushed box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=angels-ore-crusher, recipe=angels-ore3-crushed> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out angels-ore3-crushed @cells box (-1, -1) (1, 1)
+  port t1: out angels-stone-crushed @cells box (-1, -1) (1, 1)
+}
+module M_angels_ore3_crushed_1 box (0, 0) (4, 6) {
+  socket i0: One<item=angels-ore3> @(0, 0, w)
+  plug o0: One<item=angels-ore3-crushed> @(4, 6, e)
+  plug o1: One<item=angels-stone-crushed> @(4, 0, e)
+  m0 = K_angels_ore3_crushed @(2, 3)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  net y1: m0.t1 -> o1.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_angels_ore3_crushed_1.ent"> @(0, 0)
+}
+module K_angels_ore5_crushed box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=angels-ore-crusher, recipe=angels-ore5-crushed> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out angels-ore5-crushed @cells box (-1, -1) (1, 1)
+  port t1: out angels-stone-crushed @cells box (-1, -1) (1, 1)
+}
+module M_angels_ore5_crushed_1 box (0, 0) (4, 6) {
+  socket i0: One<item=angels-ore5> @(0, 0, w)
+  plug o0: One<item=angels-ore5-crushed> @(4, 6, e)
+  plug o1: One<item=angels-stone-crushed> @(4, 0, e)
+  m0 = K_angels_ore5_crushed @(2, 3)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  net y1: m0.t1 -> o1.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_angels_ore5_crushed_1.ent"> @(0, 0)
+}
+module K_angels_ore5_crushed_processing box (-3, -3) (3, 3) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=angels-ore-sorting-facility, recipe=angels-ore5-crushed-processing> @(0, 0)
+  port feed: in @cells box (-3, -3) (3, 3)
+  port t0: out angels-slag @cells box (-3, -3) (3, 3)
+  port t1: out bob-lead-ore @cells box (-3, -3) (3, 3)
+  port t2: out bob-nickel-ore @cells box (-3, -3) (3, 3)
+}
+module M_angels_ore5_crushed_processing_1 box (0, 0) (8, 10) {
+  socket i0: One<item=angels-ore5-crushed> @(0, 0, w)
+  plug o0: One<item=angels-slag> @(8, 10, e)
+  plug o1: One<item=bob-lead-ore> @(8, 9, e)
+  plug o2: One<item=bob-nickel-ore> @(8, 8, e)
+  m0 = K_angels_ore5_crushed_processing @(4, 5)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  net y1: m0.t1 -> o1.a
+  net y2: m0.t2 -> o2.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_angels_ore5_crushed_processing_1.ent"> @(0, 0)
+}
+module K_angels_ore6_crushed box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=angels-ore-crusher, recipe=angels-ore6-crushed> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out angels-ore6-crushed @cells box (-1, -1) (1, 1)
+  port t1: out angels-stone-crushed @cells box (-1, -1) (1, 1)
+}
+module M_angels_ore6_crushed_1 box (0, 0) (4, 6) {
+  socket i0: One<item=angels-ore6> @(0, 0, w)
+  plug o0: One<item=angels-ore6-crushed> @(4, 6, e)
+  plug o1: One<item=angels-stone-crushed> @(4, 0, e)
+  m0 = K_angels_ore6_crushed @(2, 3)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  net y1: m0.t1 -> o1.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_angels_ore6_crushed_1.ent"> @(0, 0)
+}
+module K_angels_ore6_crushed_processing box (-3, -3) (3, 3) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=angels-ore-sorting-facility, recipe=angels-ore6-crushed-processing> @(0, 0)
+  port feed: in @cells box (-3, -3) (3, 3)
+  port t0: out angels-slag @cells box (-3, -3) (3, 3)
+  port t1: out bob-tin-ore @cells box (-3, -3) (3, 3)
+  port t2: out bob-quartz @cells box (-3, -3) (3, 3)
+}
+module M_angels_ore6_crushed_processing_1 box (0, 0) (8, 10) {
+  socket i0: One<item=angels-ore6-crushed> @(0, 0, w)
+  plug o0: One<item=angels-slag> @(8, 10, e)
+  plug o1: One<item=bob-tin-ore> @(8, 9, e)
+  plug o2: One<item=bob-quartz> @(8, 8, e)
+  m0 = K_angels_ore6_crushed_processing @(4, 5)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  net y1: m0.t1 -> o1.a
+  net y2: m0.t2 -> o2.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_angels_ore6_crushed_processing_1.ent"> @(0, 0)
+}
+module K_angels_plate_tin box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=angels-casting-machine, recipe=angels-plate-tin> @(0, 0)
+  port f0: in angels-liquid-molten-tin @cells box (-1, -1) (1, 1)
+  port t0: out bob-tin-plate @cells box (-1, -1) (1, 1)
+}
+module M_angels_plate_tin_1 box (0, 0) (4, 6) {
+  socket i0: One<item=angels-liquid-molten-tin> @(0, 0, w)
+  plug o0: One<item=bob-tin-plate> @(4, 6, e)
+  m0 = K_angels_plate_tin @(2, 3)
+  net x0: i0.a -> m0.f0
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_angels_plate_tin_1.ent"> @(0, 0)
+}
+module K_angels_solder box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=angels-casting-machine, recipe=angels-solder> @(0, 0)
+  port f0: in angels-liquid-molten-solder @cells box (-1, -1) (1, 1)
+  port t0: out bob-solder @cells box (-1, -1) (1, 1)
+}
+module M_angels_solder_1 box (0, 0) (4, 6) {
+  socket i0: One<item=angels-liquid-molten-solder> @(0, 0, w)
+  plug o0: One<item=bob-solder> @(4, 6, e)
+  m0 = K_angels_solder @(2, 3)
+  net x0: i0.a -> m0.f0
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_angels_solder_1.ent"> @(0, 0)
+}
+module K_angels_solid_carbon box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=angels-liquifier, recipe=angels-solid-carbon> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port f1: in steam @cells box (-1, -1) (1, 1)
+  port t0: out angels-solid-carbon @cells box (-1, -1) (1, 1)
+}
+module M_angels_solid_carbon_1 box (0, 0) (4, 6) {
+  socket i0: One<item=angels-solid-coke> @(0, 0, w)
+  socket i1: One<item=steam> @(0, 1, w)
+  plug o0: One<item=angels-solid-carbon> @(4, 6, e)
+  m0 = K_angels_solid_carbon @(2, 3)
+  net x0: i0.a -> m0.feed
+  net x1: i1.a -> m0.f1
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_angels_solid_carbon_1.ent"> @(0, 0)
+}
+module K_angels_solid_coke box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=electric-furnace, recipe=angels-solid-coke> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out angels-solid-coke @cells box (-1, -1) (1, 1)
+}
+module M_angels_solid_coke_1 box (0, 0) (4, 6) {
+  socket i0: One<item=angels-coal-crushed> @(0, 0, w)
+  plug o0: One<item=angels-solid-coke> @(4, 6, e)
+  m0 = K_angels_solid_coke @(2, 3)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_angels_solid_coke_1.ent"> @(0, 0)
+}
+module K_angels_steam_water box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=angels-electric-boiler, recipe=angels-steam-water> @(0, 0)
+  port f0: in water @cells box (-1, -1) (1, 1)
+  port t0: out steam @cells box (-1, -1) (1, 1)
+}
+module M_angels_steam_water_1 box (0, 0) (4, 6) {
+  socket i0: One<item=water> @(0, 0, w)
+  plug o0: One<item=steam> @(4, 6, e)
+  m0 = K_angels_steam_water @(2, 3)
+  net x0: i0.a -> m0.f0
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_angels_steam_water_1.ent"> @(0, 0)
+}
+module K_angels_wire_tin box (-1, -1) (0, 0) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=bob-electronics-machine-1, recipe=angels-wire-tin> @(0, 0)
+  port feed: in @cells box (-1, -1) (0, 0)
+  port t0: out bob-tinned-copper-cable @cells box (-1, -1) (0, 0)
+}
+module M_angels_wire_tin_1 box (0, 0) (4, 5) {
+  socket i0: One<item=copper-cable> @(0, 0, w)
+  socket i1: One<item=bob-tin-plate> @(0, 1, w)
+  plug o0: One<item=bob-tinned-copper-cable> @(4, 5, e)
+  m0 = K_angels_wire_tin @(2, 3)
+  net x0: i0.a -> m0.feed
+  net x1: i1.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_angels_wire_tin_1.ent"> @(0, 0)
+}
+module K_bob_basic_circuit_board box (-1, -1) (0, 0) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=bob-electronics-machine-1, recipe=bob-basic-circuit-board> @(0, 0)
+  port feed: in @cells box (-1, -1) (0, 0)
+  port t0: out bob-basic-circuit-board @cells box (-1, -1) (0, 0)
+}
+module M_bob_basic_circuit_board_1 box (0, 0) (3, 5) {
+  socket i0: One<item=bob-wooden-board> @(0, 0, w)
+  socket i1: One<item=copper-cable> @(0, 1, w)
+  plug o0: One<item=bob-basic-circuit-board> @(3, 5, e)
+  m0 = K_bob_basic_circuit_board @(2, 3)
+  net x0: i0.a -> m0.feed
+  net x1: i1.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_bob_basic_circuit_board_1.ent"> @(0, 0)
+}
+module K_bob_basic_electronic_components box (-1, -1) (0, 0) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=bob-electronics-machine-1, recipe=bob-basic-electronic-components> @(0, 0)
+  port feed: in @cells box (-1, -1) (0, 0)
+  port t0: out bob-basic-electronic-components @cells box (-1, -1) (0, 0)
+}
+module M_bob_basic_electronic_components_1 box (0, 0) (3, 5) {
+  socket i0: One<item=bob-tinned-copper-cable> @(0, 0, w)
+  socket i1: One<item=angels-solid-carbon> @(0, 1, w)
+  plug o0: One<item=bob-basic-electronic-components> @(3, 5, e)
+  m0 = K_bob_basic_electronic_components @(2, 3)
+  net x0: i0.a -> m0.feed
+  net x1: i1.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_bob_basic_electronic_components_1.ent"> @(0, 0)
+}
+module K_bob_basic_transport_belt box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=assembling-machine-1, recipe=bob-basic-transport-belt> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out bob-basic-transport-belt @cells box (-1, -1) (1, 1)
+}
+module M_bob_basic_transport_belt_1 box (0, 0) (4, 6) {
+  socket i0: One<item=iron-gear-wheel> @(0, 0, w)
+  socket i1: One<item=iron-plate> @(0, 1, w)
+  plug o0: One<item=bob-basic-transport-belt> @(4, 6, e)
+  m0 = K_bob_basic_transport_belt @(2, 3)
+  net x0: i0.a -> m0.feed
+  net x1: i1.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_bob_basic_transport_belt_1.ent"> @(0, 0)
+}
+module K_bob_wooden_board box (-1, -1) (0, 0) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=bob-electronics-machine-1, recipe=bob-wooden-board> @(0, 0)
+  port feed: in @cells box (-1, -1) (0, 0)
+  port t0: out bob-wooden-board @cells box (-1, -1) (0, 0)
+}
+module M_bob_wooden_board_1 box (0, 0) (3, 5) {
+  socket i0: One<item=wood> @(0, 0, w)
+  plug o0: One<item=bob-wooden-board> @(3, 5, e)
+  m0 = K_bob_wooden_board @(2, 3)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_bob_wooden_board_1.ent"> @(0, 0)
+}
+module K_copper_cable box (-1, -1) (0, 0) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=bob-electronics-machine-1, recipe=copper-cable> @(0, 0)
+  port feed: in @cells box (-1, -1) (0, 0)
+  port t0: out copper-cable @cells box (-1, -1) (0, 0)
+}
+module M_copper_cable_1 box (0, 0) (3, 5) {
+  socket i0: One<item=copper-plate> @(0, 0, w)
+  plug o0: One<item=copper-cable> @(3, 5, e)
+  m0 = K_copper_cable @(2, 3)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_copper_cable_1.ent"> @(0, 0)
+}
+module K_copper_plate box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=electric-furnace, recipe=copper-plate> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out copper-plate @cells box (-1, -1) (1, 1)
+}
+module M_copper_plate_2 box (0, 0) (7, 6) {
+  socket i0: One<item=angels-ore3-crushed> @(0, 0, w)
+  plug o0: One<item=copper-plate> @(7, 6, e)
+  m0 = K_copper_plate @(2, 3)
+  m1 = K_copper_plate @(5, 3)
+  net x0: i0.a -> m0.feed, m1.feed
+  net y0: m0.t0, m1.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_copper_plate_2.ent"> @(0, 0)
+}
+module K_electronic_circuit box (-1, -1) (0, 0) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=bob-electronics-machine-1, recipe=electronic-circuit> @(0, 0)
+  port feed: in @cells box (-1, -1) (0, 0)
+  port t0: out electronic-circuit @cells box (-1, -1) (0, 0)
+}
+module M_electronic_circuit_1 box (0, 0) (3, 6) {
+  socket i0: One<item=bob-basic-electronic-components> @(0, 0, w)
+  socket i1: One<item=bob-wooden-board> @(0, 1, w)
+  socket i2: One<item=bob-solder> @(0, 2, w)
+  plug o0: One<item=electronic-circuit> @(3, 6, e)
+  m0 = K_electronic_circuit @(2, 4)
+  net x0: i0.a -> m0.feed
+  net x1: i1.a -> m0.feed
+  net x2: i2.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_electronic_circuit_1.ent"> @(0, 0)
+}
+module K_inserter box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=assembling-machine-1, recipe=inserter> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out inserter @cells box (-1, -1) (1, 1)
+}
+module M_inserter_1 box (0, 0) (4, 7) {
+  socket i0: One<item=iron-gear-wheel> @(0, 0, w)
+  socket i1: One<item=bob-basic-circuit-board> @(0, 1, w)
+  socket i2: One<item=iron-plate> @(0, 2, w)
+  plug o0: One<item=inserter> @(4, 7, e)
+  m0 = K_inserter @(2, 3)
+  net x0: i0.a -> m0.feed
+  net x1: i1.a -> m0.feed
+  net x2: i2.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_inserter_1.ent"> @(0, 0)
+}
+module K_iron_gear_wheel box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=assembling-machine-1, recipe=iron-gear-wheel> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out iron-gear-wheel @cells box (-1, -1) (1, 1)
+}
+module M_iron_gear_wheel_1 box (0, 0) (4, 6) {
+  socket i0: One<item=iron-plate> @(0, 0, w)
+  plug o0: One<item=iron-gear-wheel> @(4, 6, e)
+  m0 = K_iron_gear_wheel @(2, 3)
+  net x0: i0.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_iron_gear_wheel_1.ent"> @(0, 0)
+}
+module K_iron_plate box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=electric-furnace, recipe=iron-plate> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out iron-plate @cells box (-1, -1) (1, 1)
+}
+module M_iron_plate_3 box (0, 0) (10, 6) {
+  socket i0: One<item=angels-ore1-crushed> @(0, 0, w)
+  plug o0: One<item=iron-plate> @(10, 6, e)
+  m0 = K_iron_plate @(2, 3)
+  m1 = K_iron_plate @(5, 3)
+  m2 = K_iron_plate @(8, 3)
+  net x0: i0.a -> m0.feed, m1.feed, m2.feed
+  net y0: m0.t0, m1.t0, m2.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_iron_plate_3.ent"> @(0, 0)
+}
+module K_logistic_science_pack box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=assembling-machine-1, recipe=logistic-science-pack> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out logistic-science-pack @cells box (-1, -1) (1, 1)
+}
+module M_logistic_science_pack_3 box (0, 0) (10, 10) {
+  socket i0: One<item=electronic-circuit> @(0, 0, w)
+  socket i1: One<item=transport-belt> @(0, 1, w)
+  socket i2: One<item=inserter> @(0, 2, w)
+  plug o0: One<item=logistic-science-pack> @(10, 10, e)
+  m0 = K_logistic_science_pack @(2, 6)
+  m1 = K_logistic_science_pack @(5, 6)
+  m2 = K_logistic_science_pack @(8, 6)
+  net x0: i0.a -> m0.feed, m1.feed, m2.feed
+  net x1: i1.a -> m0.feed, m1.feed, m2.feed
+  net x2: i2.a -> m0.feed, m1.feed, m2.feed
+  net y0: m0.t0, m1.t0, m2.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_logistic_science_pack_3.ent"> @(0, 0)
+}
+module K_transport_belt box (-1, -1) (1, 1) {
+  m = Literal<file="/home/user/work/overhaul/ents/crafter.ent", entity=assembling-machine-1, recipe=transport-belt> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port t0: out transport-belt @cells box (-1, -1) (1, 1)
+}
+module M_transport_belt_1 box (0, 0) (4, 7) {
+  socket i0: One<item=iron-gear-wheel> @(0, 0, w)
+  socket i1: One<item=bob-basic-transport-belt> @(0, 1, w)
+  socket i2: One<item=bob-tin-plate> @(0, 2, w)
+  plug o0: One<item=transport-belt> @(4, 7, e)
+  m0 = K_transport_belt @(2, 3)
+  net x0: i0.a -> m0.feed
+  net x1: i1.a -> m0.feed
+  net x2: i2.a -> m0.feed
+  net y0: m0.t0 -> o0.a
+  laid = Literal<file="/home/user/work/overhaul/baked/M_transport_belt_1.ent"> @(0, 0)
+}
+box (0, 0) (119, 94)
+port pack: out logistic-science-pack @(119, 31, e) rate=0.2/s
+port in4: in angels-ore1 @(0, 11, w)
+port in7: in wood @(0, 7, w)
+port in13: in coal @(0, 32, w)
+port in17: in water @(0, 23, w)
+port in22: in angels-ore3 @(0, 40, w)
+port in31: in angels-ore6 @(0, 53, w)
+port in34: in angels-ore5 @(0, 55, w)
+port in38: in water @(0, 61, w)
+port in41: in coal @(0, 19, w)
+port by42: out angels-stone-crushed @(119, 1, e) rate=1.917/s
+port by43: out angels-gas-sulfur-dioxide @(119, 34, e) rate=0.1667/s
+port by44: out angels-slag @(119, 37, e) rate=0.3002/s
+port by45: out bob-quartz @(119, 46, e) rate=0.2613/s
+port by46: out bob-nickel-ore @(119, 50, e) rate=0.03333/s
+port by47: out angels-gas-hydrogen @(119, 53, e) rate=0.2222/s
+m0 = M_logistic_science_pack_3 @(108, 21)
+m1 = M_inserter_1 @(99, 3)
+m2 = M_iron_plate_3 @(12, 16, rot 3)
+m3 = M_angels_ore1_crushed_1 @(5, 11)
+m4 = M_electronic_circuit_1 @(112, 16, rot 1)
+m5 = M_bob_wooden_board_1 @(4, 6, rot 3)
+m6 = M_transport_belt_1 @(95, 15)
+m7 = M_iron_gear_wheel_1 @(90, 9)
+m8 = M_angels_solder_1 @(39, 13, rot 3)
+m9 = M_angels_liquid_molten_solder_1 @(31, 20, rot 3)
+m10 = M_angels_ingot_tin_1 @(24, 29, rot 3)
+m11 = M_bob_basic_electronic_components_1 @(118, 11, rot 1)
+m12 = M_angels_solid_carbon_1 @(21, 11, rot 3)
+m13 = M_angels_steam_water_1 @(16, 22, rot 3)
+m14 = M_angels_wire_tin_1 @(102, 28)
+m15 = M_copper_cable_1 @(77, 23)
+m16 = M_copper_plate_2 @(34, 31, rot 3)
+m17 = M_angels_ore3_crushed_1 @(3, 39, rot 3)
+m18 = M_angels_ingot_lead_1 @(24, 44, rot 3)
+m19 = M_angels_plate_tin_1 @(74, 11)
+m20 = M_angels_liquid_molten_tin_1 @(47, 18, rot 3)
+m21 = M_angels_ingot_tin_1 @(54, 34, rot 2)
+m22 = M_bob_basic_transport_belt_1 @(83, 23, rot 3)
+m23 = M_bob_basic_circuit_board_1 @(31, 10, rot 3)
+m24 = M_angels_ore6_crushed_processing_1 @(11, 45, rot 3)
+m25 = M_angels_ore6_crushed_1 @(5, 52, rot 3)
+m26 = M_angels_ore5_crushed_processing_1 @(15, 60, rot 3)
+m27 = M_angels_ore5_crushed_1 @(8, 55)
+m28 = M_iron_gear_wheel_1 @(28, 19, rot 2)
+m29 = M_iron_gear_wheel_1 @(90, 36, rot 2)
+m30 = M_angels_dirt_water_separation_1 @(27, 60, rot 3)
+m31 = M_angels_solid_coke_1 @(9, 29, rot 3)
+m32 = M_angels_coal_crushed_1 @(13, 20, rot 1)
+net n0: m0.o0.a -> pack
+net n1: m1.o0.a -> m0.i2.a
+net n2: m2.o0.a -> m1.i2.a, m7.i0.a, m22.i1.a, m28.i0.a, m29.i0.a
+net n3: m3.o0.a -> m2.i0.a
+net n4: in4 -> m3.i0.a
+net n5: m4.o0.a -> m0.i0.a
+net n6: m5.o0.a -> m4.i1.a, m23.i0.a
+net n7: in7 -> m5.i0.a
+net n8: m6.o0.a -> m0.i1.a
+net n9: m7.o0.a -> m6.i0.a
+net n10: m8.o0.a -> m4.i2.a
+net n11: m9.o0.a -> m8.i0.a
+net n12: m10.o0.a -> m9.i1.a
+net n13: in13 -> m10.i1.a, m18.i2.a, m21.i1.a
+net n14: m11.o0.a -> m4.i0.a
+net n15: m12.o0.a -> m11.i1.a
+net n16: m13.o0.a -> m12.i1.a
+net n17: in17 -> m13.i0.a
+net n18: m14.o0.a -> m11.i0.a
+net n19: m15.o0.a -> m14.i0.a, m23.i1.a
+net n20: m16.o0.a -> m15.i0.a
+net n21: m17.o0.a -> m16.i0.a
+net n22: in22 -> m17.i0.a
+net n23: m18.o0.a -> m9.i0.a
+net n24: m19.o0.a -> m6.i2.a, m14.i1.a
+net n25: m20.o0.a -> m19.i0.a
+net n26: m21.o0.a -> m20.i0.a
+net n27: m22.o0.a -> m6.i1.a
+net n28: m23.o0.a -> m1.i1.a
+net n29: m24.o1.a -> m10.i0.a, m21.i0.a
+net n30: m25.o0.a -> m24.i0.a
+net n31: in31 -> m25.i0.a
+net n32: m26.o1.a -> m18.i0.a
+net n33: m27.o0.a -> m26.i0.a
+net n34: in34 -> m27.i0.a
+net n35: m28.o0.a -> m1.i0.a
+net n36: m29.o0.a -> m22.i0.a
+net n37: m30.o1.a -> m18.i1.a
+net n38: in38 -> m30.i0.a
+net n39: m31.o0.a -> m12.i0.a
+net n40: m32.o0.a -> m31.i0.a
+net n41: in41 -> m32.i0.a
+net n42: m3.o1.a, m17.o1.a, m25.o1.a, m27.o1.a -> by42
+net n43: m18.o1.a -> by43
+net n44: m24.o0.a, m26.o0.a, m30.o0.a -> by44
+net n45: m24.o2.a -> by45
+net n46: m26.o2.a -> by46
+net n47: m30.o2.a -> by47

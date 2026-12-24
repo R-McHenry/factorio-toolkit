@@ -1,0 +1,36 @@
+fkp 3 kw_rigshop
+inst shop module origin -81,39 rot 0 box -3,-7,8,5
+inst shop/drill module origin -81,43 rot 0 box -1,-1,1,1
+inst shop/drill/m literal origin -81,43 rot 0
+inst shop/motor module origin -81,39 rot 0 box -1,-1,1,1
+inst shop/motor/m literal origin -81,39 rot 0
+inst shop/pickups literal origin -81,39 rot 0
+inst shop/spares module origin -75,35 rot 0 box -1,-1,1,1
+inst shop/spares/m literal origin -75,35 rot 0
+net shop/casing
+net shop/export
+net shop/gears
+net shop/plate
+net shop/rigs
+net shop/surplus
+w 0 copper shop/pickups/11 shop/pickups/12
+w 0 copper shop/pickups/11 shop/pickups/14
+w 0 copper shop/pickups/12 shop/pickups/13
+e shop/drill/m/m assembling-machine-1 -81,43 recipe=electric-mining-drill
+e shop/motor/m/m assembling-machine-1 -81,39 recipe=iron-gear-wheel
+e shop/pickups/1 inserter -79,38 E
+e shop/pickups/2 inserter -79,39 E
+e shop/pickups/3 inserter -79,40 E
+e shop/pickups/4 inserter -79,43 E
+e shop/pickups/5 inserter -75,37 S
+e shop/pickups/6 inserter -74,37 S
+e shop/pickups/7 inserter -83,43 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e shop/pickups/8 storage-chest -84,43 bar=1
+e shop/pickups/9 inserter -75,33 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e shop/pickups/10 storage-chest -75,32 bar=2
+e shop/pickups/11 small-electric-pole -79,37
+e shop/pickups/12 small-electric-pole -79,41
+e shop/pickups/13 small-electric-pole -83,42
+e shop/pickups/14 small-electric-pole -73,35
+e shop/spares/m/m assembling-machine-1 -75,35 recipe=iron-gear-wheel
+e ~shop/gears/i0 inserter -82,41 net=shop/gears

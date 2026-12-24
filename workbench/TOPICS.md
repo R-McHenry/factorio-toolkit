@@ -45,8 +45,8 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
 ## Running
 
 - **Keystone, a run planned from both ends** (goal in `GOAL.md`, facts and setup in `REFERENCE.md`; the first brief is `KICKOFF.md`, and `KICKOFF-REVIEW.md` says what was wrong with it): its own cloud session, with its work on the branch `claude/keystone-run`.
-  The goal is the whole plan: one half forward from the kit, the other backward from the win, meeting in the middle, then played once.
-  It decides by itself when the plan is ready. Restarted on December 23 with a new brief; the branch `claude/keystone` holds the few minutes
+  The goal is the whole plan: any part of it can be worked on at any moment, reasoning from both ends, then it is played once.
+  It decides by itself when the plan is ready. Restarted on December 23 with a new brief, and on December 24 with a five-sentence goal and its earlier work to read; the branch `claude/keystone` holds the few minutes
   of the first start and can go.
 
 ## Open
@@ -89,13 +89,26 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
   each kind instead of one best plan.
 - **Measured (`ways/`):** beacons, modules, machines and quality. The formula fits 300 random set-ups in the game. For the EM plant a rare one beats a legendary one on
   solar power for good, and on coal until legendary has run about a day (an hour, late in the game); assemblers and foundries are worth
-  taking to legendary. Millions of combinations a recipe come down to a few hundred or thousand worth offering to the planner. Not joined to the time plan yet.
+  taking to legendary. Millions of combinations a recipe come down to a few hundred or thousand worth offering to the planner. Joined to the time plan in `plan2/`, below.
 - **The link to space:** the program puts a price on every item at every moment; the module search could use those prices, and hand
   back real modules with their real size as new ways.
 
+## Built: the time plan with modules, beacons, better machines and quality (`plan2/`, pictures `worth.png`, `story.png`)
+
+- **One rocket** (half a second a thing placed): 89.9 minutes with modules, 92.6 without. Beacons and assembler 3 add nothing. At one a tick, 42.9 and 43.4.
+- **200,000 processing units:** 400 minutes with none of them, 382 with modules, 337 with beacons, 313 with assembler 3, 290 with quality up to rare.
+  EM plants from a guessed Fulgora trip, without quality: 247, or 260 with the trip twice as long and the metal four times dearer.
+- **The order of technologies matters most:** 106 minutes in the first order, 90 in the best, with the same choices. A choice can only be priced once the order is good.
+- **The random search over kinds of plans did not beat plain improvement;** it was hardly tested (three seeds, 270 seconds each).
+- All times are plans that hold, not bounds. Every quoted plan was solved and checked again.
+- **Left:** quality together with EM plants (the solver gives up), the order of technologies for the large goal, whole machines, ore that runs out,
+  the one-beacon-for-twelve layout tried on ore. The time one base takes to build another, from Keystone's trials, is a real number to check it against.
+
 ## For Rory
 
-- Push the newest toolkit, with the Linux update, and Tern's folder. The mating patch then gets moved onto it.
+- Push Tern's folder. (The newest toolkit, 0.4.2 with the Linux update, is on `main`; `claude/mating-and-keystone` and `claude/rails` sit on it, tested.
+  `claude/overhaul` is still on 0.4.0.)
+- Say when the two branches may go into `main`, and under which version number.
 - Decide whether to save this setup for future sessions.
 - Voice bot and local MCP servers: at the computer, update the Claude app and check its Remote Control settings
   (Settings, Claude Code, Remote Control). Its four folders are listed, but not offered to cloud sessions yet.

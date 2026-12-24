@@ -14,7 +14,7 @@ from kw_headwater import SUPPLY
 def rig(fast=False):
     stamps={tag:(stem,int(x),int(y)) for tag,stem,x,y in
             re.findall(r'^  (\w+): paste ([\w-]+)\.fkp @(-?\d+),(-?\d+)',Path('kilnway.plan').read_text(),re.M)}
-    site=read_layout('kw_stores_arms.fkp')
+    site=read_layout('kw_armworks.fkp')
     extra=[]
     def add(name,x,y,d=None,a=()):
         extra.append(site.entity(f'test/arm{len(extra)}',name,x,y,d,a))

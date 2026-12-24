@@ -98,23 +98,6 @@ w 0 copper +power/p13 +power/p15
 w 0 copper +power/p16 +power/p17
 w 0 copper +power/p16 +power/p19
 w 0 copper +power/p18 +power/p20
-w 0 copper +stands/p145_116 +stands/p145_118
-w 0 copper +stands/p145_118 +stands/p145_122
-w 0 copper +stands/p145_122 +stands/p145_126
-w 0 copper +stands/p145_126 +stands/p145_130
-w 0 copper +stands/p145_130 +stands/p145_134
-w 0 copper +stands/p145_134 +stands/p145_138
-w 0 copper +stands/p145_134 +stands/p152_133
-w 0 copper +stands/p145_138 +stands/p145_142
-w 0 copper +stands/p145_142 +stands/p145_146
-w 0 copper +stands/p145_146 +stands/p145_150
-w 0 copper +stands/p145_150 +stands/p145_152
-w 0 copper +stands/p152_117 +stands/p152_121
-w 0 copper +stands/p152_121 +stands/p152_127
-w 0 copper +stands/p152_127 +stands/p152_133
-w 0 copper +stands/p152_133 +stands/p152_139
-w 0 copper +stands/p152_139 +stands/p152_145
-w 0 copper +stands/p152_145 +stands/p152_151
 w hw red heavy/m/m hs/p/m
 w lw red light/m/m ls/p/m
 e +power/p0 small-electric-pole 190,149 power=0
@@ -139,23 +122,6 @@ e +power/p18 small-electric-pole 184,138 power=0
 e +power/p19 small-electric-pole 186,126 power=0
 e +power/p20 small-electric-pole 188,142 power=0
 e +power/p21 small-electric-pole 172,147 power=0
-e +stands/p145_116 small-electric-pole 145,116
-e +stands/p145_118 small-electric-pole 145,118
-e +stands/p145_122 small-electric-pole 145,122
-e +stands/p145_126 small-electric-pole 145,126
-e +stands/p145_130 small-electric-pole 145,130
-e +stands/p145_134 small-electric-pole 145,134
-e +stands/p145_138 small-electric-pole 145,138
-e +stands/p145_142 small-electric-pole 145,142
-e +stands/p145_146 small-electric-pole 145,146
-e +stands/p145_150 small-electric-pole 145,150
-e +stands/p145_152 small-electric-pole 145,152
-e +stands/p152_117 small-electric-pole 152,117
-e +stands/p152_121 small-electric-pole 152,121
-e +stands/p152_127 small-electric-pole 152,127
-e +stands/p152_133 small-electric-pole 152,133
-e +stands/p152_139 small-electric-pole 152,139
-e +stands/p152_145 small-electric-pole 152,145
 e +stands/p152_151 small-electric-pole 152,151
 e ac1/m/m chemical-plant 182,152 recipe=sulfuric-acid
 e acid/m/m storage-tank 197,145

@@ -1,0 +1,25 @@
+from kilnway_oilguard522c
+[
+  game --file kw_triplet.lua request
+  at +35s
+  game --file kw_triplet.lua check
+  at +45s
+  game --file kw_triplet.lua check
+  at 524m55s
+  game --file kw_triplet.lua finish
+  game --file kw_rimfill.lua scan
+  game --file kw_threat.lua
+  game --file platform.lua state name=Kilnway
+  read -15,-13,15,25 on platform-1
+  read -380,-311,590,275
+  save kilnway_triplet525a
+]
+on filters repeat 30s when time >= 522m do game --file kw_cargo.lua filters
+on oilApproach repeat 45s when have land-mine >= 60 do game --file kw_ridge_contact.lua oil
+on coalFeed repeat 57s when have coal >= 100 do game --file kw_restock.lua plastic-bar coal 50 98,96 102,96 106,96
+[
+  when research space-science-pack
+  orbitScience: paste kw_cargo_orbit.fkp @0,0 ghosts on platform-1
+  request @11,-1 requester-chest military-science-pack=12 chemical-science-pack=100 production-science-pack=24 utility-science-pack=24 space-science-pack=60 automation-science-pack=40 logistic-science-pack=40
+]
+end 525m

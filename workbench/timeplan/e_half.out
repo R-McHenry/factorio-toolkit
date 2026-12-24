@@ -1,0 +1,9 @@
+start 109 min: (np.float64(1.0), np.float64(0.0), 'Optimal') 3.6 s
+  13 s: hoped 101.0 min, holds at 103.0 (1.000, late 0.000) trust 0.25 
+  24 s: hoped 101.0 min, holds at 103.0 (1.000, late 0.000) trust 0.30 no
+  35 s: hoped 101.2 min, holds at 103.2 (1.000, late 0.000) trust 0.15 no
+  46 s: hoped 101.3 min, holds at 103.3 (1.000, late 0.000) trust 0.07 no
+  54 s: hoped 101.4 min, holds at 101.4 (1.000, late 0.001) trust 0.04 
+  65 s: hoped 101.3 min, holds at 103.3 (1.000, late 0.000) trust 0.04 no
+  73 s: hoped 101.3 min, holds at 101.3 (1.000, late 0.000) trust 0.02 
+best 101.3 min (np.float64(0.9999999998490944), np.float64(0.0004989258705138016), 'Optimal')

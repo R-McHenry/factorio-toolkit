@@ -1,14 +1,56 @@
-# Gleba: agricultural science round one loop of what spoils: nutrients, bioflux, eggs, seeds. Fruit comes on one belt,
-# yumako and jellynut a lane each, past the two choppers and on to a heating tower, so it never stands. Chopped fruit goes
-# from machine to machine by hand; the nutrient maker feeds the two egg chambers at its sides. Every hand onto the loop
-# stops at its item's limit, and spoilage and spare seeds leave the loop for a second heating tower. No fruit is burnt: only chopped
-# fruit gives seeds, and a field lives on them.
+# Gleba: agricultural science round one loop of what spoils: nutrients, bioflux, eggs, seeds. Each fruit comes on a line of its own and ends at its
+# chopper; what has rotted there goes into stock. Chopped fruit goes from machine to machine by hand; the nutrient maker feeds the two egg
+# chambers at its sides. Every hand onto the loop stops at its item's limit, and spoilage and spare seeds leave the loop for the fire. No fruit is
+# burnt: only chopped fruit gives seeds, and a field lives on them.
 import Biochamber, FluidPump, Spark, Tower from "cast.fk"
 import OffshorePump, HeatExchanger, SteamTurbine from "power.fk"
-import Assembler from "machines.fk"
+import Assembler, Requester from "machines.fk"
 import Reader, Onto from "sushi.fk"
+import Buffer from "buffer.fk"
+param belt = fast-transport-belt
+
+module Ring<belt> box (0, 0) (21, 6) {
+  l = Literal<file="ents/ringgleba.ent", belt=$belt> @(0, 0)       # clockwise, the reader its second tile up the west side
+}
+# A chopper with the end of its fruit's line: one hand takes the fruit off the last tile, another what has rotted there.
+module Chopper<recipe, item, belt = transport-belt> box (-1, -3) (2, 1) {
+  l = Literal<file="ents/mouth.ent", belt=$belt> @(0, -3)
+  m = Assembler<entity=assembling-machine-3, recipe=$recipe> @(0, 0)
+  port feed: in $item @(0, -3, n)
+  port take: out @cells box (-1, -1) (1, 1)
+  net a: feed -> m.feed
+}
+# Where the loop's rubbish is dropped, and its way to the towers' hands, which burn whatever comes.
+module Ash box (0, -18) (3, 0) {
+  l = Literal<file="ents/ash.ent"> @(0, 0)
+  port feed: in spoilage, yumako-seed, jellynut-seed @(0, 0, w)
+}
+
+# 23 MW: two heating towers, an exchanger and two turbines each; rocket fuel starts them, by a hand
+# that needs no power: from cold it takes thirty (a tower and its exchangers hold some 13 MJ a degree)
+# It stands first of all: the ports of the fields hang on it, and the yard's panels feed one port, no more.
+module Heat box (-56, -316) (-35, -306) {
+  l = Literal<file="ents/gleba_heat.ent"> @(0, 0)
+  hot1 = Tower @(-54, -310)
+  hot0 = Tower @(-54, -314)
+  spark = Spark<below=530, fuel=[{index: 1, name: rocket-fuel, quality: normal, comparator: "="}], hand=burner-inserter> @(-54, -308, rot 2)
+  nuts = Spark<below=650, fuel=[{index: 1, name: spoilage, quality: normal, comparator: "="}], hand=inserter> @(-56, -310, rot 3)      # the other tower lives on the same ash
+  wire temp red: hot1.temp -> spark.gate, nuts.gate
+  x1 = HeatExchanger @(-51, -310, rot 1)
+  x0 = HeatExchanger @(-51, -314, rot 1)
+  t1 = SteamTurbine @(-47, -310, rot 1)
+  t2 = SteamTurbine @(-42, -310, rot 1)
+  t3 = SteamTurbine @(-47, -314, rot 1)
+  t4 = SteamTurbine @(-42, -314, rot 1)
+  lake = FluidPump<fluid=water> @(-36, -312)
+  net cool: lake.out -> x1.water, x0.water
+  net steam1: x1.steam -> t1.steam, t2.steam
+  net steam0: x0.steam -> t3.steam, t4.steam
+}
 
 hands = Literal<file="ents/gleba.ent"> @(0, 0)
+ring = Ring<belt=$belt> @(-79, -294)
+ash = Ash @(-60, -296)
 
 # A hand that takes anything, and works while the loop's count of `item` is under (or over) `limit`.
 module Gate<item, limit, op = "<", hand = inserter> box (0, 0) (0, 0) {
@@ -46,9 +88,9 @@ module Spare<makes, stock, over, hand = inserter> box (0, 0) (0, 0) {
 # the north row, west to east: carbon fiber, mash, bioflux, jelly, rocket fuel. The choppers are assemblers, which burn no nutrients: they
 # give seeds and chopped fruit before anything lives here, and the first nutrients of all go to bioflux and to the maker of more
 fiber = Biochamber<recipe=carbon-fiber> @(-78, -297)
-mash = Assembler<entity=assembling-machine-3, recipe=yumako-processing> @(-74, -297)
+mash = Chopper<recipe=yumako-processing, item=yumako> @(-74, -297)
 flux = Biochamber<recipe=bioflux> @(-70, -297)
-jelly = Assembler<entity=assembling-machine-3, recipe=jellynut-processing> @(-66, -297)
+jelly = Chopper<recipe=jellynut-processing, item=jellynut> @(-66, -297)
 fuel = Biochamber<recipe=rocket-fuel-from-jelly> @(-62, -297)
 
 # inside the loop: eggs, nutrients, eggs, packs
@@ -57,7 +99,7 @@ food = Biochamber<recipe=nutrients-from-bioflux> @(-73, -291)
 egg2 = Biochamber<recipe=pentapod-egg> @(-69, -291)
 pack = Biochamber<recipe=agricultural-science-pack> @(-63, -291)
 
-count = Reader<belt=fast-transport-belt> @(-79, -289, rot 2)
+count = Reader<belt=$belt> @(-79, -289, rot 2)
 flux_out = Gate<item=bioflux, limit=40, hand=fast-inserter> @(-69, -295)
 food_out = Gate<item=nutrients, limit=80, hand=bulk-inserter> @(-73, -289)
 egg1_in = Onto<item=pentapod-egg, limit=8> @(-78, -293)
@@ -67,29 +109,26 @@ first_in = Gate<item=nutrients, limit=20> @(-58, -287, rot 2)
 egg_in = Onto<item=pentapod-egg, limit=6> @(-80, -292, rot 3)
 carbon_in = Onto<item=carbon, limit=4> @(-57, -290, rot 1)
 chamber_in = Spare<makes=biochamber, stock=2, over=12> @(-66, -287)
-soil_in = Spare<makes=artificial-yumako-soil, stock=60, over=40, hand=fast-inserter> @(-60, -287)
 seeds1 = Drain<item=yumako-seed, limit=8> @(-59, -295, rot 2)
 seeds2 = Drain<item=jellynut-seed, limit=8> @(-58, -295, rot 2)
-wire loop red: count.count -> flux_out.gate, food_out.gate, egg1_in.gate, egg2_in.gate, pack_in.gate, first_in.gate, egg_in.gate, carbon_in.gate, seeds1.gate, seeds2.gate, chamber_in.gate, soil_in.gate
+wire loop red: count.count -> flux_out.gate, food_out.gate, egg1_in.gate, egg2_in.gate, pack_in.gate, first_in.gate, egg_in.gate, carbon_in.gate, seeds1.gate, seeds2.gate, chamber_in.gate
 
 # water off the shore in the north-east
 shore = FluidPump<fluid=water> @(-55, -303, rot 1)
 net water: shore.out -> egg1.in2, egg2.in2, fuel.in2
 
-# 23 MW: two heating towers, an exchanger and two turbines each; rocket fuel starts them, by a hand
-# that needs no power: from cold it takes thirty (a tower and its exchangers hold some 13 MJ a degree)
-hot1 = Tower @(-54, -310)
-hot0 = Tower @(-54, -314)
-spark = Spark<below=530, fuel=[{index: 1, name: rocket-fuel, quality: normal, comparator: "="}], hand=burner-inserter> @(-54, -308, rot 2)
-nuts = Spark<below=650, fuel=[{index: 1, name: spoilage, quality: normal, comparator: "="}, {index: 2, name: wood, quality: normal, comparator: "="}], hand=long-handed-inserter> @(-56, -310, rot 3)      # the jellynut's tower cuts wild trees too
-wire temp red: hot1.temp -> spark.gate, nuts.gate
-x1 = HeatExchanger @(-51, -310, rot 1)
-x0 = HeatExchanger @(-51, -314, rot 1)
-t1 = SteamTurbine @(-47, -310, rot 1)
-t2 = SteamTurbine @(-42, -310, rot 1)
-t3 = SteamTurbine @(-47, -314, rot 1)
-t4 = SteamTurbine @(-42, -314, rot 1)
-lake = FluidPump<fluid=water> @(-36, -312)
-net cool: lake.out -> x1.water, x0.water
-net steam1: x1.steam -> t1.steam, t2.steam
-net steam0: x0.steam -> t3.steam, t4.steam
+heat = Heat @(0, 0)
+
+# into stock: seeds for the towers, what the works export
+seeds = Buffer<entity=passive-provider-chest> @(-81, -291)
+fibre = Buffer<entity=passive-provider-chest> @(-81, -293)
+tins = Buffer<entity=passive-provider-chest> @(-68, -286)
+
+# rubbish in stock beyond what the works may want to start again on goes into the fire too
+rot = Requester<item=spoilage, count=50> @(-59, -306)
+
+port yumako: in yumako @(-81, -300, w)
+port jellynut: in jellynut @(-55, -300, e)
+net yumako: yumako -> mash.feed
+net jellynut: jellynut -> jelly.feed
+net life limited "a hand onto the loop stops while the reader counts its limit; the ash belt ends in a fire": mash.take, jelly.take, flux.take, food.take, egg1.take, egg2.take, fuel.take, fiber.take -> flux.feed, food.feed, egg1.feed, egg2.feed, fuel.feed, fiber.feed, pack.feed, seeds.fill, fibre.fill, tins.fill, ash.feed

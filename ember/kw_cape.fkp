@@ -1,0 +1,35 @@
+fkp 3 kw_cape
+inst line literal origin 0,0 rot 0
+w 0 copper line/4 line/5
+w 0 copper line/6 line/7
+w 0 copper line/7 line/8
+w 0 copper line/8 line/9
+w 0 copper line/9 line/10
+w 0 copper line/10 line/11
+w 0 copper line/11 line/12
+w 0 copper line/12 line/13
+w 0 copper line/13 line/14
+w 0 copper line/14 line/15
+w 0 copper line/15 line/16
+w 0 copper line/16 line/17
+w 0 copper line/17 line/18
+w 0 copper line/18 line/19
+e line/1 roboport -320,7
+e line/2 roboport -312,56
+e line/3 roboport -312,105
+e line/4 small-electric-pole -314,10
+e line/5 small-electric-pole -321,10
+e line/6 small-electric-pole -308,17
+e line/7 small-electric-pole -308,24
+e line/8 small-electric-pole -308,31
+e line/9 small-electric-pole -308,38
+e line/10 small-electric-pole -308,45
+e line/11 small-electric-pole -308,52
+e line/12 small-electric-pole -308,59
+e line/13 small-electric-pole -308,66
+e line/14 small-electric-pole -308,73
+e line/15 small-electric-pole -308,80
+e line/16 small-electric-pole -308,87
+e line/17 small-electric-pole -308,94
+e line/18 small-electric-pole -308,101
+e line/19 small-electric-pole -308,108

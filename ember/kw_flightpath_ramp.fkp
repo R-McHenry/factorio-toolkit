@@ -1,5 +1,7 @@
 fkp 3 kw_flightpath_ramp
 inst parts literal origin 0,0 rot 0
+net masonry
+net paving
 e parts/1 transport-belt 269,113 S
 e parts/2 transport-belt 269,114 S
 e parts/3 transport-belt 270,114 S

@@ -1,0 +1,8 @@
+small-electric-pole 1,2
+small-electric-pole 3,-2
+small-electric-pole 8,1
+pipe 10,2
+pipe 10,3
+transport-belt -1,5 E
+transport-belt 0,5 E
+transport-belt 1,5 E

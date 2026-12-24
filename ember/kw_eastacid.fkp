@@ -1,0 +1,84 @@
+fkp 3 EastAcidWorks
+area box 0,0,33,23
+inst acid module origin 31,7 rot 0 box -1,-1,1,1
+inst acid/m literal origin 31,7 rot 0
+inst plant literal origin 0,0 rot 0
+inst yellow module origin 27,7 rot 0 box -1,-1,1,1
+inst yellow/m literal origin 27,7 rot 0
+net acidLine
+net iron
+net petroleum
+net sulfur
+net water
+w 0 copper plant/34 plant/35
+w 0 copper plant/35 plant/36
+w 0 copper plant/36 plant/37
+e acid/m/m chemical-plant 31,7 recipe=sulfuric-acid
+e plant/1 pipe 24,12
+e plant/2 pipe-to-ground 24,11 S
+e plant/3 pipe-to-ground 24,4
+e plant/4 pipe 24,3
+e plant/5 pipe 25,3
+e plant/6 pipe 26,3
+e plant/7 pipe 26,4
+e plant/8 pipe 26,5
+e plant/9 pipe-to-ground 27,3 W
+e plant/10 pipe-to-ground 29,3 E
+e plant/11 pipe 30,3
+e plant/12 pipe 30,4
+e plant/13 pipe 30,5
+e plant/14 pipe 25,22
+e plant/15 pipe 25,23
+e plant/16 pipe 26,23
+e plant/17 pipe-to-ground 26,22 S
+e plant/18 pipe-to-ground 26,12
+e plant/19 pipe-to-ground 26,11 S
+e plant/20 pipe-to-ground 26,1
+e plant/21 pipe 26,0
+e plant/22 pipe 27,0
+e plant/23 pipe 28,0
+e plant/24 pipe 28,1
+e plant/25 pipe 28,2
+e plant/26 pipe 28,3
+e plant/27 pipe 28,4
+e plant/28 pipe 28,5
+e plant/29 pipe-to-ground 32,9
+e plant/30 pipe-to-ground 32,16 S
+e plant/31 fast-inserter 29,7 W
+e plant/32 inserter 30,9 S
+e plant/33 transport-belt 30,10
+e plant/34 small-electric-pole 15,13
+e plant/35 small-electric-pole 21,10
+e plant/36 small-electric-pole 25,9
+e plant/37 small-electric-pole 29,9
+e yellow/m/m chemical-plant 27,7 recipe=sulfur
+e ~iron/b0 transport-belt 0,14 E net=iron
+e ~iron/b1 transport-belt 1,14 E net=iron
+e ~iron/b2 transport-belt 2,14 E net=iron
+e ~iron/b3 transport-belt 3,14 E net=iron
+e ~iron/b4 transport-belt 4,14 E net=iron
+e ~iron/b5 transport-belt 5,14 E net=iron
+e ~iron/b6 transport-belt 6,14 E net=iron
+e ~iron/b7 transport-belt 7,14 E net=iron
+e ~iron/b8 transport-belt 8,14 E net=iron
+e ~iron/b9 transport-belt 15,14 E net=iron
+e ~iron/b10 transport-belt 16,14 E net=iron
+e ~iron/b11 transport-belt 17,14 E net=iron
+e ~iron/b12 transport-belt 18,14 E net=iron
+e ~iron/b13 transport-belt 19,14 E net=iron
+e ~iron/b14 transport-belt 20,14 E net=iron
+e ~iron/b15 transport-belt 21,14 E net=iron
+e ~iron/b16 transport-belt 22,14 E net=iron
+e ~iron/b17 transport-belt 23,14 E net=iron
+e ~iron/b18 transport-belt 24,14 E net=iron
+e ~iron/b19 transport-belt 25,14 E net=iron
+e ~iron/b20 transport-belt 26,14 E net=iron
+e ~iron/b21 transport-belt 27,14 E net=iron
+e ~iron/b22 transport-belt 28,14 E net=iron
+e ~iron/b23 transport-belt 29,14 E net=iron
+e ~iron/b24 transport-belt 30,14 net=iron
+e ~iron/b25 transport-belt 30,13 net=iron
+e ~iron/b26 transport-belt 30,12 net=iron
+e ~iron/b27 transport-belt 30,11 net=iron
+e ~iron/u0 underground-belt 9,14 E net=iron ug=in
+e ~iron/u1 underground-belt 14,14 E net=iron ug=out

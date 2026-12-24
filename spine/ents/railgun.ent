@@ -1,0 +1,2 @@
+# written by make_lantern.py
+m: railgun-turret 0,0 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'

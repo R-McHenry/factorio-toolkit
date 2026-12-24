@@ -1,0 +1,3 @@
+# The same stand at the coal's west end, written by make_outpost.py: see there.
+import Stand from "outpost.fk"
+coal = Stand @(360, -158)

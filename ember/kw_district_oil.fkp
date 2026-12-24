@@ -11,6 +11,8 @@ inst wells module origin 0,0 rot 0
 inst wells/block literal origin 159,232 rot 0
 net dockRefining/heavy
 net dockRefining/light
+net header/crude
+net wells/field
 w 0 copper distill/block/2 distill/block/4
 w 0 copper distill/block/4 distill/block/6
 w 0 copper distill/block/6 distill/block/8

@@ -1,1 +1,19 @@
 parts = Literal<file="kw_flightpath_paving.ent"> @(0,0)
+port ore: in iron-ore @(274,106,w)
+port brick: in stone-brick @(274,107,w)
+port hose: in water @(278,104,w)
+port press1: in iron-ore, stone-brick @cells (278,110)
+port press2: in iron-ore, stone-brick @cells (282,110)
+port press3: in iron-ore, stone-brick @cells (286,110)
+port tap1: in water @cells (278,110)
+port tap2: in water @cells (282,110)
+port tap3: in water @cells (286,110)
+port first: out concrete @cells (278,110)
+port second: out concrete @cells (282,110)
+port third: out concrete @cells (286,110)
+port stock: out concrete @(270,113,w)
+port surplus: out stone-brick @(271,114,w)
+net iron: ore -> press1, press2, press3
+net masonry: brick -> press1, press2, press3, surplus
+net waterline: hose -> tap1, tap2, tap3
+net finished: first, second, third -> stock

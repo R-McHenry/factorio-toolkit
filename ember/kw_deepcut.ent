@@ -1,0 +1,32 @@
+electric-mining-drill -10,72 S
+electric-mining-drill -7,72 S
+electric-mining-drill -4,72 S
+electric-mining-drill -12,76 N
+electric-mining-drill -9,76 N
+electric-mining-drill -6,76 N
+transport-belt -4,74 W
+transport-belt -5,74 W
+transport-belt -6,74 W
+transport-belt -7,74 W
+transport-belt -8,74 W
+transport-belt -9,74 W
+transport-belt -10,74 W
+transport-belt -11,74 W
+transport-belt -12,74 N
+transport-belt -12,73 N
+transport-belt -12,72 W
+underground-belt -13,72 W ug=in
+underground-belt -17,72 W ug=out
+transport-belt -18,72 N
+transport-belt -18,71 E
+transport-belt -17,71 N
+transport-belt -16,71 W
+inserter -16,69 S
+small-electric-pole -15,69
+transport-belt -16,68 N
+transport-belt -16,67 N
+transport-belt -16,66 N
+transport-belt -16,65 N
+transport-belt -16,64 N
+transport-belt -16,63 N
+transport-belt -16,62 E

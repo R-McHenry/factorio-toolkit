@@ -1,4 +1,6 @@
 fkp 3 kw_westmill_end
-inst parts literal origin 0,0 rot 0
-e parts/1 underground-belt -64,60 E ug=in
-e parts/2 underground-belt -60,60 E ug=out
+inst link module origin 0,0 rot 0 box -64,60,-60,60
+inst link/tunnel literal origin 0,0 rot 0
+net link/plates
+e link/tunnel/1 underground-belt -64,60 E ug=in
+e link/tunnel/2 underground-belt -60,60 E ug=out

@@ -45,6 +45,10 @@ __all__ = ["LOOK_TICKS", "State", "Play", "play", "undone_lines", "hm", "perform
 LOOK_TICKS = 600        # K7: every 10 game seconds, unless the play names another
 #: a play saves a checkpoint after a look in which something was done, at most this often
 CHECKPOINT_TICKS = 3600
+#: the actions after which every piece stands, waits as a ghost or is ordered out as before, and
+#: faces as it did
+LEAVES_STANDING = frozenset(("carry", "request", "recipe", "research", "wire", "cut", "warn",
+                             "read", "walk", "compare"))
 
 
 def hm(tick) -> str:
@@ -109,10 +113,9 @@ def unbuilt(s, look: C.Look) -> tuple:
             & look.standing_cells]
     out += [("upgrade",) + p for p in (s.upgrading or frozenset()) & look.standing_cells]
     out += [("turned", c, n) for c, n, d in turned if (c, n, d) not in look.standing_facing
-            and not (n == "pipe" and any((x, y) == (c, n)
-                                         for x, y, _ in look.standing_facing))]
+            and not (n == "pipe" and (c, n) in look.facing)]
     if s.intended:
-        facing = {(c, n): d for c, n, d in look.standing_facing}
+        facing = look.facing
         waiting = {(c, n) for _, c, n in out}
         # a furnace pasted facing east has its ghost on one cell and stands on another
         pasted_on = {(c, n): tuple(p) + tuple(c[2:]) for c, n, p in s.moved}
@@ -164,6 +167,8 @@ class Play:
         self._by_row: dict = {}         # id(State) -> index in _actions
         self._views: list = []
         self._made: list = []           # [(tick, {item: made})] for flow tests, last 60 s (K3)
+        self.stood: dict = {}           # surface -> (tick, the pieces read, what there was of
+                                        # them), since the last action that could change it
         self.root = self._build(plan.body, (), None, 0)
 
     # -- the tree ---------------------------------------------------------------------------
@@ -734,7 +739,7 @@ def perform(game, a: Action, *, base_dir: str = ".", echo=None):
             area = _area(rest[0])
         else:
             from ..facts.catalog import Catalog
-            box = lay.box(Catalog.load())
+            box = lay.box(Catalog.shared())
             if box is None:
                 raise Misuse(f"{args[0]} has no entities to compare")
             area = (box[0] + x, box[1] + y, box[2] + x, box[3] + y)
@@ -753,7 +758,11 @@ def _look_of(game, play_: Play, row) -> C.Look:
     for c, n in play_.pending_built():
         by_surface.setdefault(c[2] if len(c) > 2 else None, set()).add((tuple(c[:2]), n))
     for surface, wanted in by_surface.items():
-        got = glance.pieces(on_surface(game, surface), wanted)
+        had = play_.stood.get(surface)
+        if had is None or had[0] != row.tick or not wanted <= had[1]:
+            had = play_.stood[surface] = (row.tick, wanted,
+                                          glance.pieces(on_surface(game, surface), wanted))
+        got = had[2]
         if surface:
             got = [_tag(part, surface) for part in got]
         ghosts, standing, facing = ghosts | got[0], standing | got[1], facing | got[2]
@@ -831,11 +840,20 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
     resumed = None
     if plan.start and resume:
         resumed = checkpoints.resume_point(plan, folder, base_dir=base_dir)
+    if plan.start:
+        gone, size = checkpoints.clear_old(folder, resumed.save if resumed else plan.start)  # K38
+        if gone:
+            say(f"play: cleared {gone} checkpoints not used for "
+                f"{checkpoints.hours(checkpoints.lifetime())} ({size / 1e9:.2f} GB); one that "
+                "`fk sim checkpoints PLAN --keep TIME` names stays for "
+                f"{checkpoints.hours(checkpoints.LONGEST)}")
+    game.wake()                                 # K11: fast from its first reads
     if resumed is not None:
         game.load(resumed.save)
         say(f"play: resumed from checkpoint {resumed.save} at tick {resumed.tick}")
     elif plan.start:
         game.load(plan.start)
+    rows = checkpoints.Rows(folder, resumed)
     now = game.tick()
     start = resumed.start_tick if resumed else now
     p = Play(plan, start, look)
@@ -902,9 +920,8 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
             capitals.append(row)
             cap_last[0] = row["tick"]
 
-    def take_record():
-        return PlayRecord(p.actions, tuple(intervals), p.views, undone_lines(p),
-                          None, tuple(capitals))
+    def so_far():
+        return PlayRecord(p.actions, tuple(intervals), p.views, (), None, tuple(capitals))
 
     kept = [None]               # what the record's file holds of the play so far (K37)
 
@@ -913,8 +930,7 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
         is asked for is taken (K6). True: the play ends here."""
         if record:
             try:
-                kept[0] = rec.keep(PlayRecord(p.actions, tuple(intervals), p.views, (), None,
-                                              tuple(capitals)), record, kept[0])
+                kept[0] = rec.keep(so_far(), record, kept[0])
             except OSError:             # the file is held: these rows go with the next turn's
                 pass
         why = stop(now) if stop is not None else None
@@ -941,6 +957,8 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
             res = perform(game, a, base_dir=base_dir, echo=say)
             acting[0] = None
             cur[0] = None               # what it did is there for what is read after it
+            if a.word not in LEAVES_STANDING:
+                p.stood.clear()
             say(f"[{a.line:>3}] {hm(t):>9} tick {t:>8}  {a.text}")
             return res
         n = len(p.actions) + len(p.views)
@@ -987,7 +1005,8 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
                 ended, acted = look_at(now)
                 if acted and plan.start and now - last_cp[0] >= CHECKPOINT_TICKS:
                     checkpoints.save(game, plan, p.states(), now, folder, snapshot=p.snapshot(),
-                                     record=take_record(), start_tick=start, base_dir=base_dir)
+                                     record=so_far(), start_tick=start, base_dir=base_dir,
+                                     rows=rows)
                     last_cp[0] = now
             else:
                 sample_now()
@@ -999,7 +1018,7 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
         capital_now(now, force_row=True)    # the game as the play ends is a capital read too
         if plan.start:
             checkpoints.save(game, plan, p.states(), now, folder, snapshot=p.snapshot(),
-                             record=take_record(), start_tick=start, base_dir=base_dir)
+                             record=so_far(), start_tick=start, base_dir=base_dir, rows=rows)
     except Exception as exc:
         a = acting[0]
         failed = (f"line {a.line} `{a.text}`: " if a is not None else "") + \
@@ -1007,7 +1026,7 @@ def play(plan, game, *, record=None, resume: bool = True, echo=None, base_dir: s
              else str(exc))
         raise
     finally:
-        final = dataclasses.replace(take_record(), ended=now, stopped=failed)
+        final = dataclasses.replace(so_far(), undone=undone_lines(p), ended=now, stopped=failed)
         if failed:
             say(f"sim: the play stopped at {hm(now)}: {failed}")
         for line in final.undone:

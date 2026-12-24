@@ -29,7 +29,7 @@ function, and prints what it returned. Nothing is computed here.
 The write commands act on the live game, or on the planner with ``--sim`` (K17). A command that
 reads or writes a game takes ``--folder DIR`` (the game folder, default the current one).
 ``fk CMD --help`` says each command's words. The exit code is 0 when the command found nothing
-wrong, 1 when it returned findings (a compile: the verdict is short), 2 when it was used wrongly
+wrong, 1 when it returned findings (a compile: the verdict is not complete), 2 when it was used wrongly
 or the source did not read, 3 for a compile that was stopped.
 """
 from __future__ import annotations
@@ -599,7 +599,9 @@ def cmd_sim(args) -> int:
     the last read (K36). ``stop`` ends a play that runs (K6); with none running it stops the
     planner. ``run TIME`` plays a plan of one line, ``end +TIME``.
     ``table`` prints a record's table from its file alone, with no game (K28), also of a play
-    that has not ended (K37)."""
+    that has not ended (K37).
+    ``checkpoints`` lists the folder's checkpoints by age; ``--keep`` has one kept longer than the
+    others and ``--clear`` removes the old ones (K38). It needs no game either."""
     from .planner import (background as pback, game as pgame, plan as pplan, play as pplay,
                           record as prec)
     try:                                    # a line as it is made, also into a pipe
@@ -611,11 +613,12 @@ def cmd_sim(args) -> int:
         print(line, flush=True)
     p = _parser("sim", "The planner: a private copy of the run's game (K10). "
                 "start | stop | play PLAN | save NAME | load NAME | saves | compare A B | "
-                "table RECORD | status | read | run TIME. One play runs at a time: `stop` ends "
-                "it, and with no play running stops the planner.")
+                "table RECORD | status | read | run TIME | checkpoints. One play runs at a "
+                "time: `stop` ends it, and with no play running stops the planner.")
     p.add_argument("word", choices=("start", "stop", "play", "save", "load", "saves", "compare",
-                                    "table", "status", "read", "run"))
-    p.add_argument("names", nargs="*", help="PLAN, NAME, the two records to compare, the "
+                                    "table", "status", "read", "run", "checkpoints"))
+    p.add_argument("names", nargs="*", help="PLAN (play; checkpoints --keep), NAME, the two "
+                   "records to compare, the "
                    "record to print, or run's game time (10m)")
     p.add_argument("--robot-ticks", type=int, default=0, help="play, run: sample robots every N ticks into a new .robots.jsonl file")
     p.add_argument("--new-record", action="store_true",
@@ -652,9 +655,19 @@ def cmd_sim(args) -> int:
                    "FOLDER/plays (default: the plan's file name)")
     p.add_argument("--fresh", action="store_true", help="play: do not resume from a checkpoint")
     p.add_argument("--check", action="store_true", help="play: only parse and check the plan")
+    p.add_argument("--clear", action="store_true", help="checkpoints: remove the ones not used "
+                   "for as long as --older says, with their save states")
+    p.add_argument("--older", metavar="TIME", help="checkpoints: how long without use is old "
+                   "(12h; default: 1h, or the hours env FK_CHECKPOINT_HOURS says)")
+    p.add_argument("--keep", action="append", default=[], metavar="WHICH", help="checkpoints: "
+                   "keep this one longer than the others: its name, or with a PLAN a game time "
+                   "(3h15m), for the last one by then that it resumes from. May be given again")
+    p.add_argument("--for", dest="for_", metavar="TIME", help="checkpoints --keep: how long "
+                   "after its last use, 24h at most (default: 24h)")
     p.add_argument("--folder", default=".", help=argparse.SUPPRESS if served() is not None
                    else "the game folder (default: here)")
-    o = p.parse_args(args)
+    # intermixed: Python 3.12.3 refuses a name after an option else (`play --folder F PLAN`)
+    o = p.parse_intermixed_args(args)
     folder = os.path.abspath(o.folder)
 
     def need(n):
@@ -691,6 +704,8 @@ def cmd_sim(args) -> int:
         if rec.ended is None:               # K37: the file has no end row yet
             print("  the play has not ended: these are its rows so far")
         return OK
+    if o.word == "checkpoints":
+        return _checkpoints(folder, o.older, o.clear, o.keep, o.for_, *o.names[:1])
     if o.word == "status":
         s = pback.status(folder)
         for line in s["lines"]:
@@ -837,6 +852,70 @@ def cmd_sim(args) -> int:
     else:
         for name in game.saves():
             print(name)
+    return OK
+
+
+def _checkpoints(folder, older, clear, keep=(), for_=None, plan=None) -> int:
+    """fk sim checkpoints [--older TIME] [--clear] [[PLAN] --keep WHICH [--for TIME]] (K38)."""
+    import time
+    from .planner import checkpoints as cps, plan as pplan, record as prec
+    try:
+        life = pplan.ticks_of(older) / 60 if older else cps.lifetime()
+    except ValueError as exc:
+        raise _misuse(f"--older: {exc}") from None
+
+    def when(name):
+        tick = cps.tick_of(folder, name)
+        return f"{name}" if tick is None else f"{name}, at {prec._hms(tick)}"
+
+    def named(which):
+        if which.startswith(cps.PREFIX):
+            return which
+        tick = pplan.ticks_of(which)
+        if plan is None:
+            raise ValueError(f"{which} asks for the plan: fk sim checkpoints PLAN --keep {which}")
+        with open(plan, encoding="utf-8") as f:
+            name = cps.at(pplan.parse(f.read()), folder, tick,
+                          base_dir=os.path.dirname(os.path.abspath(plan)))
+        if name is None:
+            raise ValueError(f"{plan} resumes from no checkpoint by {which}")
+        return name
+    if (for_ or plan) and not keep:
+        raise _misuse(f"{'--for' if for_ else 'PLAN'} goes with --keep WHICH")
+    try:
+        long = pplan.ticks_of(for_) / 60 if for_ else cps.LONGEST
+        for name in [named(w) for w in keep]:
+            cps.keep(folder, name, long)
+            print(f"{when(name)}: kept for {cps.hours(long)} after its last use")
+    except (OSError, ValueError, pplan.PlanError) as exc:
+        raise _misuse(f"--keep: {exc}") from None
+    if keep and not clear:
+        return OK
+    now, have, rows = time.time(), cps.kept(folder), cps.shared(folder)
+
+    def gb(of):
+        return f"{sum(c.size for c in of) / 1e9:.2f} GB"
+    print(f"{len(have)} checkpoints, {gb(have)}"
+          + (f"; the rows they share, {gb(rows)}" if rows else ""))
+    edges, since = (1, 6, 12, 24, 48, 96), 0
+    for h in (*edges, float("inf")):
+        of = [c for c in have if since * 3600 <= max(0, now - c.used) < h * 3600]
+        if of:
+            print(f"  used {f'{since} to {h} hours' if h in edges else f'over {since} hours'} ago: "
+                  f"{len(of)}, {gb(of)}")
+        since = h
+    for c in have:
+        if c.life:
+            print(f"  asked to be kept for {cps.hours(c.life)}: {when(c.name)}")
+    if not older and not life:
+        print("they are kept for good (FK_CHECKPOINT_HOURS=0)")
+        return OK
+    if clear:
+        n, size = cps.clear(folder, now, life)
+        print(f"removed {n} not used for {cps.hours(life)}: {size / 1e9:.2f} GB")
+    else:
+        old, old_rows = cps.unused(folder, now, life)
+        print(f"--clear removes {len(old)} not used for {cps.hours(life)}: {gb(old + old_rows)}")
     return OK
 
 

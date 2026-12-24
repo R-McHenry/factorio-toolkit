@@ -1,0 +1,33 @@
+   0.000 2026-12-24 00:19:12; Factorio 2.1.28 (build 88205, linux64, headless, space-age)
+   0.066 Operating system: Linux (Ubuntu 24.04)
+   0.066 Program arguments: "/home/user/factorio-2.1.28/factorio/bin/x64/factorio" "--config" "sa/config.ini" "--mod-directory" "sa/mods" "--dump-data" 
+   0.066 Config path: /home/user/work/timeplan/sa/config.ini
+   0.066 Read data path: /home/user/factorio-2.1.28/factorio/data
+   0.066 Write data path: /home/user/work/timeplan/sa/write [56628/258019MB]
+   0.066 Binaries path: /home/user/factorio-2.1.28/factorio/bin
+   0.079 System info: [CPU: Intel(R) Xeon(R) Processor @ 2.30GHz, 4 cores, RAM: 16087 MB]
+   0.079 Environment: DISPLAY=<unset> WAYLAND_DISPLAY=<unset> DESKTOP_SESSION=<unset> XDG_SESSION_DESKTOP=<unset> XDG_CURRENT_DESKTOP=<unset> SDL_VIDEO_DRIVER=<unset> SDL_ENABLE_STEAM_SCREEN_KEYBOARD=<unset> SteamDeck=<unset> __GL_FSAA_MODE=<unset> __GL_LOG_MAX_ANISO=<unset> __GL_SYNC_TO_VBLANK=<unset> __GL_SORT_FBCONFIGS=<unset> __GL_YIELD=<unset>
+   0.082 Running in headless mode
+   0.082 Audio is disabled
+   0.119 Info ModManager.cpp:455: FeatureFlag: expansion, expansion-shaders, freezing, quality, rail-bridges, segmented-units, space-travel, spoiling
+   0.123 Loading mod core 0.0.0 (data.lua)
+   0.149 Loading mod base 2.1.28 (data.lua)
+   0.522 Loading mod elevated-rails 2.1.28 (data.lua)
+   0.652 Loading mod recycler 2.1.28 (data.lua)
+   0.742 Loading mod quality 2.1.28 (data.lua)
+   0.843 Loading mod space-age 2.1.28 (data.lua)
+   1.209 Loading mod base 2.1.28 (data-updates.lua)
+   1.307 Loading mod recycler 2.1.28 (data-updates.lua)
+   1.415 Loading mod quality 2.1.28 (data-updates.lua)
+   1.531 Loading mod space-age 2.1.28 (data-updates.lua)
+   1.891 Checksum for core: 2148909959
+   1.891 Checksum of base: 3616331504
+   1.891 Checksum of elevated-rails: 1429039930
+   1.891 Checksum of recycler: 3293728126
+   1.891 Checksum of quality: 4220722184
+   1.891 Checksum of space-age: 3372184328
+   2.800 Prototype list checksum: 4281504388
+   6.718 Info PlayerData.cpp:582: Local player-data.json unavailable
+   6.720 Info GlobalContext.cpp:1349: Resetting config.
+   6.721 Factorio initialised
+   6.854 Goodbye

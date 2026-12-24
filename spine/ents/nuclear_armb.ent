@@ -1,4 +1,8 @@
 # written by make_nuclear.py
+heat-pipe -1,-33 N
+heat-pipe 0,-33 N
+heat-pipe -1,-32 N
+heat-pipe 0,-32 N
 heat-pipe -1,-31 N
 heat-pipe 0,-31 N
 heat-pipe -1,-30 N
@@ -51,45 +55,45 @@ heat-pipe -1,-7 N
 heat-pipe 0,-7 N
 heat-pipe -1,-6 N
 heat-pipe 0,-6 N
-heat-exchanger 1,-30 E
-heat-exchanger -2,-30 W
-steam-turbine 5,-30 E
-steam-turbine 10,-30 E
-steam-turbine -6,-30 W
-steam-turbine -11,-30 W
-heat-exchanger 1,-27 E
-heat-exchanger -2,-27 W
-steam-turbine 5,-27 E
-steam-turbine 10,-27 E
-steam-turbine -6,-27 W
-steam-turbine -11,-27 W
-heat-exchanger 1,-24 E
-heat-exchanger -2,-24 W
-steam-turbine 5,-24 E
-steam-turbine 10,-24 E
-steam-turbine -6,-24 W
-steam-turbine -11,-24 W
-heat-exchanger 1,-21 E
-heat-exchanger -2,-21 W
-steam-turbine 5,-21 E
-steam-turbine 10,-21 E
-steam-turbine -6,-21 W
-steam-turbine -11,-21 W
-heat-exchanger 1,-18 E
-heat-exchanger -2,-18 W
-steam-turbine 5,-18 E
-steam-turbine 10,-18 E
-steam-turbine -6,-18 W
-steam-turbine -11,-18 W
-heat-exchanger 1,-15 E
-heat-exchanger -2,-15 W
-steam-turbine 5,-15 E
-steam-turbine 10,-15 E
-steam-turbine -6,-15 W
-steam-turbine -11,-15 W
-pipe -2,-32
-pipe -1,-32
-pipe 0,-32
-pipe 1,-32
-substation 14,-22
-substation -14,-22
+heat-exchanger 1,-32 E
+heat-exchanger -2,-32 W
+steam-turbine 5,-32 E
+steam-turbine 10,-32 E
+steam-turbine -6,-32 W
+steam-turbine -11,-32 W
+heat-exchanger 1,-29 E
+heat-exchanger -2,-29 W
+steam-turbine 5,-29 E
+steam-turbine 10,-29 E
+steam-turbine -6,-29 W
+steam-turbine -11,-29 W
+heat-exchanger 1,-26 E
+heat-exchanger -2,-26 W
+steam-turbine 5,-26 E
+steam-turbine 10,-26 E
+steam-turbine -6,-26 W
+steam-turbine -11,-26 W
+heat-exchanger 1,-23 E
+heat-exchanger -2,-23 W
+steam-turbine 5,-23 E
+steam-turbine 10,-23 E
+steam-turbine -6,-23 W
+steam-turbine -11,-23 W
+heat-exchanger 1,-20 E
+heat-exchanger -2,-20 W
+steam-turbine 5,-20 E
+steam-turbine 10,-20 E
+steam-turbine -6,-20 W
+steam-turbine -11,-20 W
+heat-exchanger 1,-17 E
+heat-exchanger -2,-17 W
+steam-turbine 5,-17 E
+steam-turbine 10,-17 E
+steam-turbine -6,-17 W
+steam-turbine -11,-17 W
+pipe -2,-34
+pipe -1,-34
+pipe 0,-34
+pipe 1,-34
+substation 14,-24
+substation -14,-24

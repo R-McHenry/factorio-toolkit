@@ -2,5 +2,17 @@ import MineIron from "kw_minepush_tap.fk"
 module DirectTransfers box (-7,-2) (3,2) {
   iron = MineIron @(-7,2)
   parts = Literal<file="kw_mineunlock_direct.ent"> @(0,0)
+  port magazines: in firearm-magazine @cells (-6,0)
+  port reload: out firearm-magazine @cells (-6,0)
+  port rounds: in piercing-rounds-magazine @cells (-2,0)
+  port feed: out piercing-rounds-magazine @cells (-2,0)
+  port bombs: in grenade @cells (2,0)
+  port charge: out grenade @cells (2,0)
+  port wall: in stone-wall @(0,-2,n)
+  port blocks: out stone-wall @cells (0,-2)
+  net load: magazines -> reload rate=0.075/s
+  net ammo: rounds -> feed rate=0.075/s
+  net ordnance: bombs -> charge rate=0.075/s
+  net masonry: wall -> blocks rate=0.15/s
 }
 work = DirectTransfers @(43,16)

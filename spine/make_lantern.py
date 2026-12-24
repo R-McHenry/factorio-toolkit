@@ -12,10 +12,9 @@ def aim(*sizes):
     return " ignore-unprioritised=true priority-list='[" + ",".join(f'"{n}"' for n in names) + "]'"
 
 
-ent("crush", ["crusher 0,-7 N recipe=$recipe", "in: inserter -1,-5 S", "inserter 0,-5 N"])
+ent("crush", ["m: crusher 0,-7 N recipe=$recipe", "in: inserter -1,-5 S", "inserter 0,-5 N"])
 ent("bench", ["in: inserter -1,4 N", "inserter 0,4 S"])
 ent("catch", ["c: asteroid-collector 2,0 E", "o: inserter 0,0 E"])
-ent("common", ["c: asteroid-collector 2,0 E", "m: inserter 0,-1 E", "k: inserter 0,1 E"])
 ent("kiln", ["electric-furnace 0,6", "in: inserter -1,4 N", "inserter 0,4 S"])
 panels = [(-6, -7), (5, -7), (-9, -7), (8, -7), (-6, 6), (-9, 6), (6, 6), (9, 6), (-2, 9), (2, 9)]
 poles = ["post: medium-electric-pole -2,-5", "medium-electric-pole 1,-5", "medium-electric-pole -2,4", "medium-electric-pole 1,4",
@@ -90,7 +89,7 @@ def floor(name, layout):
 def ship(name, box, keep=(), later=None):
     """Compile a platform: its fluids by the router, its wires, and the ground its paste lays under it. `keep`: cells its
     pipes stay off. `later`: {file: how the keys of its pieces start}, pasted by itself when they are made."""
-    force(research="all")
+    force(research=HANDS)
     d = elaborate(os.path.join(HERE, name + ".fk"))
     say, base = [f for f in d.findings if not f.warning], standing_layout(d)
     hub = rect(-4, -4, 3, 3)
@@ -115,7 +114,8 @@ def ship(name, box, keep=(), later=None):
     write_layout(lay, os.path.join(OUT, name + ".fkp"))
     print(f"{name}: {len(lay.entities)} entities, {len(laid)} floor, {bill(w.layout)}")
     for f in say:
-        print("  ", f.code, f.where, f.msg[:240])
+        if f.code != "sushi-end":                 # a chunk belt ends overboard
+            print("  ", f.code, f.where, f.msg[:240])
 
 
 if __name__ == "__main__":

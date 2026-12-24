@@ -1,0 +1,4 @@
+local s=game.surfaces.nauvis
+for _,n in pairs{'nuclear-reactor','steam-turbine','steam-engine','boiler','heat-exchanger','solar-panel','accumulator'} do local t=s.find_entities_filtered{name=n} if #t>0 then local st={} for _,e in pairs(t) do st[e.status]=(st[e.status] or 0)+1 end rcon.print(n..' '..#t..' '..serpent.line(st)..' at '..t[1].position.x..','..t[1].position.y..' fuel '..(t[1].get_fuel_inventory() and serpent.line(t[1].get_fuel_inventory().get_contents()) or '-')) end end
+local c={} for _,m in pairs(s.find_entities_filtered{type={'assembling-machine','furnace','mining-drill'}}) do local k=m.type..' '..m.status c[k]=(c[k] or 0)+1 end rcon.print(serpent.line(c))
+local k=game.forces.player.get_kill_count_statistics(s).output_counts local o={} for n,v in pairs(k) do o[#o+1]=n..'='..v end rcon.print(table.concat(o,' '))

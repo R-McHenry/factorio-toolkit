@@ -1,0 +1,11 @@
+# The far coal, on the far copper's way and under its ports: two rows of drills, a lane each, along the copper lines to the coal that goes down to the
+# bus, where they join it at a splitter. The patch at home is then the smelters' alone, and when it is dry they burn this.
+import OreCell from "field.fk"
+import Join from "joins.fk"
+r1 = Stack<cell=OreCell, item=coal, n=5> @(410, -145, rot 2)
+r2 = Stack<cell=OreCell, item=coal, n=5> @(410, -160, rot 2)
+j = Join @(137, 46)
+port on: out coal @(138, 45, s) rate=9/s
+port smelt: out coal @(156, 41, e) rate=6/s        # the third copper column's and the steelworks'
+port home: out coal @(57, 40, s) rate=5/s          # back west along row 40, onto the head of the smelters' own row: the patch at home is a third of a million, and dry by the sixtieth hour
+net a: r1[-1].o rate=7.5/s, r2[-1].o rate=7.5/s -> on, smelt, home

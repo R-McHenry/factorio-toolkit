@@ -3,8 +3,8 @@ import SmeltCol from "smelt.fk"
 param n = 20
 
 col = SmeltCol<plate=steel-plate, ore=iron-plate, n=$n, on=0.1> @(141, 108)
-port iron: in iron-plate @(140, 106, w) rate=12.5/s
-port coal: in coal @(140, 108, w) rate=2/s
+port iron: in iron-plate @(141, 106, w) rate=12.5/s
+port coal: in coal @(141, 108, w) rate=2/s
 port steel: out steel-plate @(140, 155, w) rate=2.5/s
 net a: iron -> col.ore
 net b: coal -> col.coal

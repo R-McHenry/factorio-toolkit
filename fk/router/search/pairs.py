@@ -63,7 +63,7 @@ def merge(flat, js):
             job.owners += part.owners
             job.anchors.update(part.anchors)
         job.parts = (left, right, pair)
-        job.alone = _alone_ends(flat, pair, a, b)
+        job.alone, job.alone_lane = _alone_ends(flat, pair, a, b)
         # 2.0.48: a pair that comes in paired (a stack cell's paired port drives the pair itself)
         # needs no driver of each lane's own
         missing = [] if pair.starts else [p.net for p in (left, right) if not p.drivers()]
@@ -74,10 +74,20 @@ def merge(flat, js):
 
 
 def _alone_ends(flat, pair, a, b):
-    """{(goal tile, heading): "l" | "r"} the pair's belt ends that take one net's item alone (a
-    column's one-item pass-through ``b_out`` beside the cells' paired port: 3.2.4's pair-leak).
-    The pair's consumers come to its job under the pair's name, so the port says which."""
-    out = {}
+    """({(goal tile, heading): "l" | "r"} the pair's belt ends that take one net's item alone (a
+    column's one-item pass-through ``b_out`` beside the cells' paired port: 3.2.4's pair-leak),
+    {(goal tile, heading): "L" | "R"} those of them that are one lane of their belt).
+    The pair's consumers come to its job under the pair's name, so the net each end was posed
+    for says which (``flat.pair_ends``), or the port."""
+    # TEST: F1 H1 tests/test_router_end_lanes.py (a pair with an end of one net alone)
+    out, lane = {}, {}
+    for goal, key in pair.goal_key.items():
+        nets = (getattr(flat, "pair_ends", None) or {}).get(pair.net, {}).get(key, {})
+        if len(nets) == 1 and next(iter(nets)) in (a, b):
+            net, lanes = next(iter(nets.items()))
+            out[goal] = "l" if net == a else "r"
+            if len(lanes) == 1 and next(iter(lanes)) in ("L", "R"):
+                lane[goal] = next(iter(lanes))
     items = {"l": set(flat.nets[a].items) if a in flat.nets else set(),
              "r": set(flat.nets[b].items) if b in flat.nets else set()}
     for name, rows in pair.anchors.items():
@@ -91,7 +101,7 @@ def _alone_ends(flat, pair, a, b):
         for row in rows:
             if row[0] == "in" and len(row) == 2:          # a belt end: (side, (tile, heading))
                 out[(tuple(row[1][0]), row[1][1])] = side[0]
-    return out
+    return out, lane
 
 
 def _step(t, h, k=1):

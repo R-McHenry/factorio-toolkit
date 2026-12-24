@@ -1,44 +1,43 @@
 # The mall (rib W1): one sushi loop of parts. Intermediates are made inside it, products outside it, each
 # until the network holds its limit; the products leave on two belts into the chests at the east end.
 # A new product is one more Make on either side; a new part is an Onto at the loop's east end.
-import Reader, Onto, OntoAsk, Inner, Make from "sushi.fk"
-import Chest from "machines.fk"
+import Reader, OntoLine, OntoFour, OntoAsk, Inner, Make from "sushi.fk"
+import Buffer from "buffer.fk"
 param m = assembling-machine-1
 param hand = inserter
 param belt = transport-belt
 
-module Belts<belt> box (45, 140) (92, 161) {
-  l = Literal<file="ents/mallbelts.ent", belt=$belt, product=transport-belt> @(0, 0)
+module Ring<belt> box (46, 147) (86, 153) {
+  l = Literal<file="ents/mallring.ent", belt=$belt> @(0, 0)       # clockwise; the reader is its last tile
 }
-module Late<belt> box (80, 153) (92, 163) {
-  l = Literal<file="ents/mallbelts2.ent", belt=$belt> @(0, 0)
+module Shelf box (0, 0) (39, 0) {
+  l = Literal<file="ents/shelf.ent", belt=transport-belt> @(0, 0)       # the belt a side's products leave on
 }
-module Out box (0, 0) (1, 0) {
+module Out box (0, 0) (0, 0) {
   h = Literal<file="ents/hand.ent", hand=fast-inserter> @(0, 0, rot 3)
-  c = Chest<entity=passive-provider-chest> @(1, 0)
 }
 module Port box (-2, -2) (1, 1) {
   p = Literal<file="ents/single.ent", entity=roboport> @(0, 0)
 }
-loop = Belts<belt=$belt> @(0, 0)
+loop = Ring<belt=$belt> @(0, 0)
 read = Reader<belt=$belt> @(86, 149)
+shelfn = Shelf @(47, 141)
+shelfs = Shelf @(47, 159)
 outn = Out @(87, 141)
 outs = Out @(87, 159)
+storen = Buffer<entity=passive-provider-chest> @(88, 141)
+stores = Buffer<entity=passive-provider-chest> @(88, 159)
 port_ = Port @(73, 150)
 
 # parts off the bus
-fe1 = Onto<item=iron-plate, limit=100, hand=$hand> @(87, 147, rot 1)
-fe2 = Onto<item=iron-plate, limit=100, hand=$hand> @(87, 148, rot 1)
-fe3 = Onto<item=iron-plate, limit=100, hand=$hand> @(87, 149, rot 1)
-fe4 = Onto<item=iron-plate, limit=100, hand=$hand> @(87, 150, rot 1)
-gc1 = Onto<item=electronic-circuit, limit=60, hand=$hand> @(87, 151, rot 1)
-gc2 = Onto<item=electronic-circuit, limit=60, hand=$hand> @(87, 152, rot 1)
-cu1 = Onto<item=copper-plate, limit=40, hand=$hand> @(84, 154, rot 2)
-late = Late<belt=$belt> @(0, 0)
-br = Onto<item=stone-brick, limit=40, hand=$hand> @(87, 153, rot 1)
-st = Onto<item=steel-plate, limit=60, hand=$hand> @(82, 154, rot 2)
-so = Onto<item=stone, limit=30, hand=$hand> @(80, 154, rot 2)
-rc = OntoAsk<item=advanced-circuit, limit=45, count=50, hand=$hand> @(85, 150, rot 3)      # robots bring it: a few roboports
+fe = OntoFour<item=iron-plate, limit=80, hand=$hand, belt=$belt> @(87, 147, rot 1)
+gc1 = OntoLine<item=electronic-circuit, limit=50, hand=$hand> @(87, 152, rot 1)
+gc2 = OntoLine<item=electronic-circuit, limit=50, hand=$hand> @(87, 153, rot 1)
+cu1 = OntoLine<item=copper-plate, limit=35, hand=$hand> @(84, 154, rot 2)
+br = OntoLine<item=stone-brick, limit=25, hand=$hand> @(86, 154, rot 2)
+st = OntoLine<item=steel-plate, limit=45, hand=$hand> @(82, 154, rot 2)
+so = OntoLine<item=stone, limit=15, hand=$hand> @(80, 154, rot 2)
+rc = OntoAsk<item=advanced-circuit, limit=25, count=100, hand=$hand> @(85, 150, rot 3)      # robots bring it: a few roboports
 
 # parts made inside the loop
 i1 = Inner<recipe=iron-gear-wheel, limit=60, m=$m, hand=$hand> @(49, 150)
@@ -52,15 +51,15 @@ i8 = Inner<recipe=assembling-machine-1, limit=4, m=$m, hand=$hand> @(78, 150)
 i9 = Inner<recipe=engine-unit, limit=4, m=$m, hand=$hand> @(81, 150)
 
 # products, north side
-n1 = Make<recipe=transport-belt, limit=400, m=$m, hand=$hand> @(48, 147)
-n2 = Make<recipe=underground-belt, limit=50, m=$m, hand=$hand> @(51, 147)
+n1 = Make<recipe=transport-belt, limit=800, m=$m, hand=$hand> @(48, 147)
+n2 = Make<recipe=underground-belt, limit=100, m=$m, hand=$hand> @(51, 147)
 n3 = Make<recipe=splitter, limit=50, m=$m, hand=$hand> @(54, 147)
 n4 = Make<recipe=inserter, limit=200, m=$m, hand=$hand> @(57, 147)
 n5 = Make<recipe=long-handed-inserter, limit=50, m=$m, hand=$hand> @(60, 147)
-n6 = Make<recipe=fast-inserter, limit=50, m=$m, hand=$hand> @(63, 147)
+n6 = Make<recipe=fast-inserter, limit=120, m=$m, hand=$hand> @(63, 147)
 n7 = Make<recipe=assembling-machine-1, limit=20, m=$m, hand=$hand> @(66, 147)
 n8 = Make<recipe=electric-mining-drill, limit=20, m=$m, hand=$hand> @(69, 147)
-n9 = Make<recipe=medium-electric-pole, limit=50, m=$m, hand=$hand> @(72, 147)
+n9 = Make<recipe=medium-electric-pole, limit=100, m=$m, hand=$hand> @(72, 147)
 n10 = Make<recipe=lab, limit=10, m=$m, hand=$hand> @(75, 147)
 n11 = Make<recipe=pipe, limit=200, m=$m, hand=$hand> @(78, 147)
 n12 = Make<recipe=pipe-to-ground, limit=50, m=$m, hand=$hand> @(81, 147)
@@ -76,9 +75,26 @@ s6 = Make<recipe=chemical-plant, limit=10, m=$m, hand=$hand> @(63, 153, rot 2)
 s7 = Make<recipe=oil-refinery, limit=5, m=$m, hand=$hand> @(66, 153, rot 2)
 s8 = Make<recipe=repair-pack, limit=50, m=$m, hand=$hand> @(69, 153, rot 2)
 s9 = Make<recipe=radar, limit=5, m=$m, hand=$hand> @(72, 153, rot 2)
-s10 = Make<recipe=roboport, limit=2, m=$m, hand=$hand> @(75, 153, rot 2)
+s10 = Make<recipe=roboport, limit=4, m=$m, hand=$hand> @(75, 153, rot 2)
 s11 = Make<recipe=pump, limit=5, m=$m, hand=$hand> @(78, 153, rot 2)
 
 # a red wire for what the mall starts with, a green one for the later parts, so that each is whole by itself
-wire counts red: read.count -> fe1.gate, fe2.gate, fe3.gate, fe4.gate, gc1.gate, gc2.gate, cu1.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate, i7.gate, i8.gate
+wire counts red: read.count -> fe.g1, fe.g2, fe.g3, fe.g4, gc1.gate, gc2.gate, cu1.gate, i1.gate, i2.gate, i3.gate, i4.gate, i5.gate, i6.gate, i7.gate, i8.gate
 wire late green: read.count -> br.gate, st.gate, so.gate, rc.gate, i9.gate
+
+# the lines off the bus
+port iron: in iron-plate @(92, 150, e) rate=3.3/s
+port circuit: in electronic-circuit @(92, 151, e) rate=1.7/s
+port brick: in stone-brick @(92, 153, e) rate=0.8/s
+port copper: in copper-plate @(92, 161, e) rate=0.8/s
+port steel: in steel-plate @(92, 162, e) rate=0.8/s
+port stone: in stone @(92, 163, e) rate=0.8/s
+net iron: iron -> fe.feed
+net circuit: circuit -> gc1.feed rate=0.85/s, gc2.feed rate=0.85/s
+net brick: brick -> br.feed
+net copper: copper -> cu1.feed
+net steel: steel -> st.feed
+net stone: stone -> so.feed
+net loop limited "a hand onto the loop stops while the reader counts its limit": i1.take, i2.take, i3.take, i4.take, i5.take, i6.take, i7.take, i8.take, i9.take -> i1.feed, i2.feed, i3.feed, i4.feed, i5.feed, i6.feed, i7.feed, i8.feed, i9.feed, n1.feed, n2.feed, n3.feed, n4.feed, n5.feed, n6.feed, n7.feed, n8.feed, n9.feed, n10.feed, n11.feed, n12.feed, n13.feed, s1.feed, s2.feed, s3.feed, s4.feed, s5.feed, s6.feed, s7.feed, s8.feed, s9.feed, s10.feed, s11.feed
+net north limited "a maker stops while the network holds its limit": n1.take, n2.take, n3.take, n4.take, n5.take, n6.take, n7.take, n8.take, n9.take, n10.take, n11.take, n12.take, n13.take -> storen.fill
+net south limited "a maker stops while the network holds its limit": s1.take, s2.take, s3.take, s4.take, s5.take, s6.take, s7.take, s8.take, s9.take, s10.take, s11.take -> stores.fill

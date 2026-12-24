@@ -1,0 +1,34 @@
+import Assembler from "machines.fk"
+
+# One copper tap supplies the entire wing. The steel lane runs past both pairs.
+module DeckShop box (-10,-10) (7,15) {
+  feed = Literal<file="kw_orbitpush_line.ent"> @(0,0)
+  port plateA: in copper-plate @cells (-7,-8)
+  port plateB: in copper-plate @cells (-7,-7)
+  port top: out space-platform-foundation @cells (0,-5)
+  port middle: out space-platform-foundation @cells (0,5)
+  port bottom: out space-platform-foundation @cells (0,15)
+  hands0 = Literal<file="kw_orbitpush_pair.ent"> @(0,0)
+  spool0 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(4,0)
+  north0 = Assembler<entity=assembling-machine-2,recipe=space-platform-foundation> @(0,-2)
+  south0 = Assembler<entity=assembling-machine-2,recipe=space-platform-foundation> @(0,2)
+  port upper0: in steel-plate @cells (-2,-2)
+  port lower0: in steel-plate @cells (-2,2)
+  net strand0: spool0.take -> north0.feed, south0.feed
+  net steelTop0: upper0 rate=1.5/s -> north0.feed
+  net steelBottom0: lower0 rate=1.5/s -> south0.feed
+  hands1 = Literal<file="kw_orbitpush_pair.ent"> @(0,10)
+  spool1 = Assembler<entity=assembling-machine-2,recipe=copper-cable> @(4,10)
+  north1 = Assembler<entity=assembling-machine-2,recipe=space-platform-foundation> @(0,8)
+  south1 = Assembler<entity=assembling-machine-2,recipe=space-platform-foundation> @(0,12)
+  port upper1: in steel-plate @cells (-2,8)
+  port lower1: in steel-plate @cells (-2,12)
+  net strand1: spool1.take -> north1.feed, south1.feed
+  net steelTop1: upper1 rate=1.5/s -> north1.feed
+  net steelBottom1: lower1 rate=1.5/s -> south1.feed
+  net copper: plateA rate=1.5/s, plateB rate=1.5/s -> spool0.feed, spool1.feed
+  net northDrop: north0.take -> top rate=0.075/s
+  net centreDrop: south0.take, north1.take -> middle rate=0.15/s
+  net southDrop: south1.take -> bottom rate=0.075/s
+}
+shop = DeckShop @(319,-36)

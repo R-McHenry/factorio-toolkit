@@ -1,11 +1,14 @@
 fkp 3 labs
 inst blue module origin 98,208 rot 1 box 0,0,0,0
 inst blue/l literal origin 98,208 rot 1
+inst ends module origin 94,195 rot 0 box 0,0,0,1
+inst ends/b literal origin 94,195 rot 0
 inst green module origin 95,196 rot 3 box 0,0,0,0
 inst green/l literal origin 95,196 rot 3
 inst loop module origin 0,0 rot 0 box 45,175,97,235
 inst loop/l literal origin 0,0 rot 0
-inst mil module origin 95,226 rot 3 box 0,0,0,0
+inst mil module origin 95,226 rot 3 box 0,-1,0,0
+inst mil/b literal origin 94,226 rot 3
 inst mil/l literal origin 95,226 rot 3
 inst r1 module origin 96,195 rot 0 box 0,0,0,0
 inst r1/r literal origin 96,195 rot 0
@@ -78,6 +81,11 @@ inst row/5/s2 module origin 76,183 rot 0 box -1,-1,1,1
 inst row/5/s2/m literal origin 76,183 rot 0
 inst strip module origin 0,0 rot 0 box 94,157,94,235
 inst strip/p literal origin 0,0 rot 0
+net ends/g
+net ends/r
+net g
+net m
+net r
 net row/mate0.0
 net row/mate0.1
 net row/mate0.2

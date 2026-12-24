@@ -1,0 +1,3 @@
+# bash lab/watch_ship.sh BENCH SHIP TIMES: a line whenever the ship's place or rounds change, looked at every few seconds
+cd /c/fk/spine; export PYTHONPATH=C:/fk
+for i in $(seq $3); do python -m fk game "for _,p in pairs(game.forces.player.platforms) do if p.name=='$2' then local h=p.hub rcon.print(string.format('%.2f h %s rec %d speed %d rounds %d plates %d ore %d', game.tick/216000, p.space_location and p.space_location.name or 'under way', p.schedule and p.schedule.current or 0, p.speed*60, h.get_item_count('firearm-magazine'), h.get_item_count('iron-plate'), h.get_item_count('iron-ore'))) end end" --sim --folder C:/fk/.game/spine-$1; sleep 3; done

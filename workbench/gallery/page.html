@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drive session gallery</title>
+<meta name="claude:search" content="A picture gallery and written summary of one long Factorio Toolkit work session: a planned run to the solar system edge, modules that snap together, train intersections, a factory search, a time planner and a quality study. Scroll through it, or tap any picture to see it full size. Blueprint-blue look with a drawn spaceship at the top.">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e2135);--ink:light-dark(#14283c,#e8f1fa);--soft:light-dark(#50677e,#a5bdd4);--blue:light-dark(#1f5f9e,#1b4f86);--mid:#2f74b8;--pale:light-dark(#e7f0f9,#16304b);--line:light-dark(#c4d7ea,#2a4a6b);--hot:light-dark(#c93a1b,#ff8a6e);--done:light-dark(#1f5f9e,#6fb1ee);--test:light-dark(#8fbde6,#35689a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Titillium Web","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px);font-weight:700}h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;max-width:24ch}h3{font-size:21px;font-weight:700;line-height:1.2}
+p{margin:.7em 0;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+.hero{background:var(--blue);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero p{font-size:18px}.hero figure{margin:0}.ship{display:block;width:100%;height:auto;max-height:78vh}
+.ship path{fill:#cfe4f7}.ship .floor{fill:#2f74b8}.ship .wall{fill:#8db9e2}.ship .belt{fill:#dcebf9}.ship .hand{fill:#fff}.ship .rail,.ship .hub{fill:#fff}.ship .rocket{fill:#ff6b4a}.ship .gun{fill:#ffb8a3}.ship .bay{fill:#6fa8dc}.ship .thrust{fill:#123a63}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font-size:15px}.key span{display:flex;align-items:center;gap:7px}.key i{width:13px;height:13px;flex:none}
+nav{position:static;background:var(--pale);border-bottom:1px solid var(--line)}nav div{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}nav a{flex:none;padding:12px 10px;min-height:44px;font-weight:600;font-size:16px;text-decoration:none}nav a:hover{text-decoration:underline}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+.alt{background:var(--pale)}
+.do{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px;margin-top:26px}.do p{margin:.35em 0 0}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:22px;margin:28px 0}.nums b{display:block;font-size:clamp(34px,4vw,48px);line-height:1;color:var(--hot);font-weight:700}.nums span{display:block;margin-top:6px;font-size:16px;line-height:1.35}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:28px;align-items:start}.pics .wide{grid-column:1/-1}@media(max-width:760px){.pics{grid-template-columns:minmax(0,1fr)}.hero .in{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}.pic{display:block;width:100%;padding:10px;border:1px solid var(--line);background:#fff;cursor:zoom-in}.pic img{display:block;width:100%;height:auto}
+.pic:focus-visible,nav a:focus-visible,dialog button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+figcaption{margin-top:10px;font-size:16px;line-height:1.45;max-width:70ch}figcaption b{font-weight:700}
+.rows{margin-top:22px;display:grid;gap:7px}.row{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) 92px;gap:14px;align-items:center;font-size:16px;line-height:1.25}.row .t{position:relative;height:18px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/calc(100%/26*5) 100%}.row .t i{position:absolute;top:1px;bottom:1px;min-width:4px}.row em{font-style:normal;color:var(--soft);font-size:15px;text-align:end;white-space:nowrap}
+.played{background:var(--done)}.tested{background:var(--test)}.guess{border:2px solid var(--test)}
+.bars .t{background:none;height:24px}.bars .t i{left:0;background:var(--mid)}.bars .best .t i{background:var(--hot)}.bars .best em{color:var(--hot);font-weight:700}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px}.row .t{grid-column:1/-1;grid-row:2}.row{margin-bottom:5px}}
+.mapw{background:var(--blue);padding:clamp(10px,2vw,24px)}.map{display:block;width:100%;height:auto}.map path{fill:#cfe4f7}.map .belt{fill:#8db9e2}.map .make,.map .chest{fill:#fff}.map .chem{fill:#ffb8a3}.map .melt{fill:#ff6b4a}.map .pipe{fill:#5f9ad0}
+ul{padding-inline-start:1.2em;max-width:70ch}li{margin:.4em 0}code{font:15px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:8px 56px}
+.src{color:var(--soft);font-size:15px}
+dialog{border:0;padding:0;width:96vw;height:94vh;max-width:none;max-height:none;background:#fff}dialog::backdrop{background:#0b1a2acc}dialog .sc{width:100%;height:100%;overflow:auto}dialog img{display:block;max-width:none}dialog button{position:absolute;top:10px;right:22px;min-height:44px;padding:0 18px;border:0;background:#14283c;color:#fff;font:600 16px "Titillium Web",sans-serif;cursor:pointer}
+</style></head><body>
+<header class="hero band"><div class="in"><div>
+<h1>What we built while you drove</h1>
+<p>The big run now has a complete plan from the starting kit to the solar system edge, about 25 hours of game time. Its railgun ship has made the whole trip twice in two tries.</p>
+<p>Alongside it, the toolkit learned to snap modules together and to route and signal trains. A search now designs small factories by itself, and a planner works out what to build when.</p>
+<p>December 23 and 24, 2026</p>
+</div><figure>%%SHIP%%
+<figcaption><div class="key"><span><i style="background:#fff"></i>20 railguns</span><span><i style="background:#ff6b4a"></i>20 rocket launchers</span><span><i style="background:#ffb8a3"></i>42 gun turrets</span><span><i style="background:#6fa8dc"></i>31 cargo bays</span><span><i style="background:#123a63"></i>4 thrusters</span></div>
+The ship, drawn from its real layout: 60 by 63 tiles, bow at the top.</figcaption></figure></div></header>
+<nav aria-label="Sections"><div><a href="#you">For you</a><a href="#run">Big run</a><a href="#modules">Modules</a><a href="#trains">Trains</a><a href="#search">Factory search</a><a href="#planner">Time planner</a><a href="#quality">Quality</a><a href="#where">Where it is</a></div></nav>
+<main>
+<section class="band" id="you"><div class="in"><h2>Three things wait on you</h2><div class="do">
+<div><h3>Tern's folder</h3><p>The Linux update is on GitHub, but this folder isn't yet. Push it too, so the big run can learn from that game.</p></div>
+<div><h3>Two choices for the train work</h3><p>The longest train the toolkit should plan for (24 tiles now), and which version number the merged release gets.</p></div>
+<div><h3>One old branch</h3><p><code>claude/keystone</code> holds only the first few minutes of the big run. You can delete it.</p></div>
+</div></div></section>
+
+<section class="band alt" id="run"><div class="in"><h2>The big run has a whole plan, and robots have built 11 of its 26 stages</h2>
+<p>It plans the entire game before playing it. Any part is open at any time, and what each test teaches goes back into the plan. The real run hasn't started. These are its own reports; I read them but didn't rerun its tests.</p>
+<div class="nums"><div><b>2 of 2</b><span>flights from home to the edge, 86.5 minutes each, nothing lost for good</span></div><div><b>57 min</b><span>for its blue science base to build the far iron stage by itself</span></div><div><b>122 to 60</b><span>minutes to build the far copper mine, with 100 robots instead of 40</span></div><div><b>590</b><span>rocket launches in the plan, 410 of them for the ship</span></div></div>
+<h3>The plan, hour by hour</h3><p class="key"><span><i class="played"></i>built by robots in a game</span><span><i class="tested"></i>tested with free buildings</span><span><i class="guess"></i>estimated</span></p>
+<div class="rows" id="plan"></div>
+<div class="two"><ul><li><b>The ship still gets help.</b> It was built and loaded for free, with free power and fuel. Making those on board isn't drawn yet.</li><li><b>Labs were the largest gap.</b> Twelve labs do less than half the research the plan counted on. Robots have since built 18 more in a test game, and research ran five times as fast.</li></ul>
+<ul><li><b>The far copper mine gets attacked</b> soon after it starts. It needs a standing guard, which is tested but not in the plan yet.</li><li><b>Most late stages are still estimates</b>, good to about a factor of two.</li></ul></div>
+<div class="pics"><figure class="wide"><div class="mapw">%%BASE%%</div><figcaption><b>The rocket parts factory.</b> White squares are assemblers, pale red is oil and chemistry, bright red is furnaces. Set down whole on the base, it makes about 18 low density structures and 18 processing units a minute, and it finished a rocket in the silo.</figcaption></figure></div>
+</div></section>
+
+<section class="band" id="modules"><div class="in"><h2>Modules now join by touching</h2>
+<p>Two modules with matching ports can stand edge to edge, and the toolkit treats that as the connection. Ports, box size and length can all be parameters, so a straight can stretch to fit its gap.</p>
+<div class="pics" data-p="mating,belts,loops"></div>
+</div></section>
+
+<section class="band alt" id="trains"><div class="in"><h2>Trains: the toolkit lays the track and places the signals</h2>
+<p>Track is a kind of connection now, with single and double rail ports. In the game, all 259 test pieces came out right, and three trains made 45 arrivals in three minutes.</p>
+<h3>Trains a minute through one intersection</h3><div class="rows bars" id="junc"></div>
+<div class="pics" data-p="junctions2,routes,guard,junctions"></div></div></section>
+
+<section class="band" id="search"><div class="in"><h2>A search that designs small factories</h2>
+<p>Ask for a rate of science. It writes small modules, places them, and the toolkit lays the belts. In the game, each one made exactly what was asked. Then it packs its own answers into bigger modules and builds with those.</p>
+<div class="pics" data-p="search,green"></div>
+<div class="two"><ul><li><b>Double track:</b> the same search core, knowing nothing about rails, matched the dedicated track router on 20 of 21 fields and tied on the other. With parts it found itself, it was cheaper on all 21, by up to 8%.</li></ul><ul><li><b>Not there yet:</b> on Bob's and Angel's, factories made from its own large modules always came out one road or pipe short. Seablock doesn't load on the current versions of those mods.</li><li><b>A toolkit fault found and fixed:</b> a filter set on an inserter never reached the game. The fix is tested and confirmed there.</li></ul></div></div></section>
+
+<section class="band alt" id="planner"><div class="in"><h2>Research order beats modules for one rocket; a big goal needs everything</h2>
+<p>The planner models a factory that builds itself: how many of each machine stand at every moment, all from one shared stock. For one rocket, the same choices took 106 minutes in the first research order and 90 in the best one. Modules save under three minutes, and beacons save nothing.</p>
+<div class="pics" data-p="story"></div>
+<h3 style="margin-top:36px">Minutes to make 200,000 processing units</h3><div class="rows bars" id="big"></div>
+<p>The EM plant row rests on guesses about the trip to Fulgora. With a trip twice as long and metal four times dearer it takes 260 minutes. Quality together with EM plants has no answer yet, because the solver gives up on it.</p>
+<h3 style="margin-top:28px">Minutes to a rocket, by how fast things can be placed</h3><div class="rows bars" id="pace"></div>
+<p>These three are from the first version. With modules and a better research order, the first two have come down to 90 and 43.</p><p>All the times are optimistic: machines can be fractions, nothing has a place on the map, and ore never runs out.</p>
+<p><b>Belts, without drawing a layout:</b> one belt that touches 100 assemblers needs at least 116 tiles. Plain straight rows need 150.</p></div></section>
+
+<section class="band" id="quality"><div class="in"><h2>Rare is the sweet spot for EM plants; foundries are worth taking to legendary</h2>
+<p>I worked out every mix of machine, module, beacon and quality, and checked the formula against 300 random setups in the game. It matched all of them.</p>
+<div class="pics" data-p="cost,best"></div></div></section>
+
+<section class="band alt" id="where"><div class="in"><h2>Everything is on GitHub</h2>
+<div class="two"><ul><li><code>claude/mating-and-keystone</code>: modules that join, the inserter filter fix, and every study in <code>workbench/</code></li><li><code>claude/rails</code>: rail ports and train nets</li><li><code>claude/overhaul</code>: loading Bob's and Angel's</li><li><code>claude/keystone-run</code>: the big run, still working</li></ul>
+<div><p><b>Ready to merge:</b> the module and train branches now sit on your newest toolkit, 0.4.2. All tests pass on both, and the train network still runs in the game.</p><p><b>Not started:</b> the universal belt router, train stackers, slanted and raised rail ports, and a time planner that counts whole machines and inserters.</p></div></div></div></section>
+</main>
+<dialog id="big-pic" aria-label="Picture at full size"><div class="sc"><img alt=""></div><button type="button">Close</button></dialog>
+<script>{
+const $=s=>document.querySelector(s);
+const plan=[["Opening from the kit",0,.3,"p"],["Near fields, smelted in place",.3,.6,"p"],["Mall",.6,1.1,"p"],["Red and green science",1.1,1.5,"p"],["Steel, brick, stone",1.5,1.9,"p"],["Oil and blue science",1.9,3.1,"p"],["Reactor's other half",3.1,3.3,"p"],["Far iron and a real smelter",3.3,4.3,"p"],["Raid on the nests",4.3,5.7,"p"],["18 more labs",4.3,4.8,"p"],["Nuclear power",4.3,5.5,"g"],["Robot works",4.8,5.7,"g"],["Far copper",5.7,6.7,"p"],["Science doubled, 60 labs",6.7,7.7,"g"],["Rocket parts",6.7,7.7,"t"],["First silo and space science",7.7,8.9,"g"],["Second oil, next iron field",8.9,9.9,"g"],["Vulcanus",8.9,12.5,"g"],["Fulgora",8.9,12.5,"g"],["Gleba",8.9,14,"g"],["Home rebuilt with foundries",12.5,15,"g"],["Biolabs",15,15.7,"g"],["Aquilo",15.7,19.2,"g"],["The ship's research",19.2,21.2,"g"],["Shipyard",21.2,23.2,"g"],["The voyage",23.2,25.2,"t"]];
+const K={p:"played",t:"tested",g:"guess"},W={p:"built by robots",t:"tested with free buildings",g:"estimated"};
+$("#plan").innerHTML=plan.map(([n,a,b,k])=>`<div class="row"><span>${n}</span><span class="t" role="img" aria-label="${W[k]}"><i class="${K[k]}" style="left:${a/26*100}%;width:${(b-a)/26*100}%"></i></span><em>${a} to ${b} h</em></div>`).join("");
+const bars=(id,rows,unit)=>{const m=Math.max(...rows.map(r=>r[1]));$(id).innerHTML=rows.map(([n,v,b])=>`<div class="row${b?" best":""}"><span>${n}</span><span class="t"><i style="width:${v/m*100}%"></i></span><em>${v}${unit}</em></div>`).join("")};
+bars("#junc",[["Four-way as it was, 30 tiles",23.6],["Best with one track each way, 54 tiles",40.1],["Raised, no crossings, 106 tiles",41.9],["Two tracks each way, 42 tiles",65.1,1]],"");
+bars("#big",[["No modules, beacons or assembler 3",400],["Modules",382],["Beacons too",337],["Assembler 3 too",313],["Quality up to rare too",290],["EM plants instead of quality",247,1]]," min");
+bars("#pace",[["Half a second a thing, like a person",101],["One thing a tick, like a script",59],["No build time, instant delivery",45]]," min");
+const P={mating:["Two joined routes, each piece a module","<b>A bus route and a sushi road.</b> Each colour is a module. The toolkit worked out the lengths marked “fit”."],
+loops:["Sushi roads with and without splitters","<b>Two intersections with one port.</b> Without splitters, a closed block makes two loops that never mix (orange). One splitter intersection joins them again.","wide"],
+belts:["Bus, science and sushi test cases","<b>Your belt test cases:</b> the four-belt bus with a split and a merge, the science pair, and the sushi road with turns and dead ends."],
+junctions2:["Bigger junctions, flat and raised","<b>The bigger intersections.</b> Each colour is one signal block. The two-track middle one is the one to use, with at least 28 tiles of road after the lane change. The raised one is no faster with mixed traffic.","wide"],
+routes:["Track laid around walls by the router","<b>Track laid by the toolkit</b> around obstacles, single and as a pair."],
+guard:["One wire that guards a station","<b>The deadlock guard:</b> one wire per station, so it takes a booking only while its bay is empty. The game already prevents most of these lock-ups, so it's only for odd cases."],
+junctions:["The first signalled junctions","<b>The first round.</b> Six signals took the T from about 25 to 38 trains a minute. The 30-tile four-way has no room for useful ones.","wide"],
+search:["Red and green science found by the search","<b>Red and green science.</b> Left: 12 red and 15 green a minute from small modules. Right: 48 and 60 a minute, built from modules it wrote itself.","wide"],
+green:["Green science in Bob's and Angel's","<b>Bob's and Angel's green science from raw ore,</b> 15 a minute in the modded game. It chose the recipes, handled the fluids and led the by-products away.","wide"],
+story:["Machines and modules over the 90-minute rocket plan","<b>The best rocket plan found:</b> 90 minutes, placing something every half second.","wide"],
+cost:["Cost of each quality level","<b>What quality costs.</b> A legendary EM plant costs 288 times a normal one when legendary is new, and 40 times late in the game."],
+best:["Best quality for EM plants and foundries","<b>Which quality wins,</b> by hours of use and price of power. On solar, a rare EM plant stays ahead of a legendary one."]};
+const F={green:"overhaul-green"},S=%%SIZES%%;
+document.querySelectorAll("[data-p]").forEach(d=>d.innerHTML=d.dataset.p.split(",").map(k=>{const[a,c,w]=P[k],f=F[k]||k;return`<figure class="${w||""}"><button type="button" class="pic" data-f="${f}" aria-label="Open full size: ${a}"><img src="img/${f}.webp" width="${S[f][0]}" height="${S[f][1]}" alt="${a}"></button><figcaption>${c}</figcaption></figure>`}).join(""));
+const dlg=$("#big-pic"),im=dlg.querySelector("img");
+document.addEventListener("click",e=>{const b=e.target.closest(".pic");if(b){im.src=`img/${b.dataset.f}.webp`;im.alt=b.querySelector("img").alt;dlg.showModal();dlg.querySelector(".sc").scrollTo(0,0)}else if(e.target===dlg||e.target.closest("dialog button"))dlg.close()});
+}</script></body></html>

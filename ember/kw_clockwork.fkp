@@ -1,0 +1,14 @@
+fkp 3 kw_clockwork
+inst arms module origin 0,0 rot 0 box -5,0,5,9
+inst arms/gears module origin 4,5 rot 0 box -1,-1,1,1
+inst arms/gears/m literal origin 4,5 rot 0
+inst arms/reserve module origin 4,8 rot 0 box 0,0,0,0
+inst arms/reserve/m literal origin 4,8 rot 0
+inst arms/starter literal origin -4,6 rot 0
+inst arms/store literal origin 0,0 rot 0
+net arms/finished
+net arms/wheels
+e arms/gears/m/m assembling-machine-1 4,5 recipe=iron-gear-wheel
+e arms/reserve/m/m storage-chest 4,8
+e ~arms/wheels/i0 inserter 4,7 net=arms/wheels
+e ~arms/wheels/i1 inserter 2,5 E net=arms/wheels

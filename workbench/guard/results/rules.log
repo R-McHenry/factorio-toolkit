@@ -1,0 +1,29 @@
+
+4 trains: 9591 states, 108 dead, 108 doomed, 108 with a train that can never move
+  last move into a dead state: {'move': 144}; every dead state has both link tracks held: True
+  rule   states  dead starved | events held, all its states | from any live state: dead entered, new starved | random play 20 x 3000: trips  steps with a hold  events held  died
+  none     9591   108     108 |       0 of  26964   0.00% |                    144                       0 |      349           0.00%        0.00%    18/20
+  ideal    9483     0       0 |     144 of  26964   0.53% |                      0                       0 |      999           0.18%        0.05%     0/20
+  exact    9339     0       0 |     504 of  26820   1.88% |                      0                       0 |      999           0.40%        0.10%     0/20
+  gate2    8907     0      72 |     648 of  26244   2.47% |                      0                      72 |      975           0.41%        0.10%     2/20
+  gate1    8871    72     108 |     684 of  25920   2.64% |                     72                      36 |      489           0.96%        0.26%    15/20
+  gateL    9447    72     576 |     864 of  26820   3.22% |                     72                     504 |       99           0.36%        0.12%    20/20
+  gate0    8871    72     468 |    1512 of  25920   5.83% |                     72                     504 |       68           1.78%        0.67%    20/20
+  book1    4848     0       0 |    1278 of  15093   8.47% |                    144                       0 |      999          36.70%       11.83%     0/20
+  book2    2481     0       0 |    1404 of   8622  16.28% |                    144                       0 |      999          60.27%       20.45%     0/20
+  through   4641     0       0 |    1692 of  15462  10.94% |                      0                     864 |      999          16.63%        4.94%     0/20
+
+5 trains: 7782 states, 432 dead, 432 doomed, 432 with a train that can never move
+  last move into a dead state: {'move': 504}; every dead state has both link tracks held: True
+  rule   states  dead starved | events held, all its states | from any live state: dead entered, new starved | random play 20 x 3000: trips  steps with a hold  events held  died
+  none     7782   432     432 |       0 of  18270   0.00% |                    504                       0 |      226           0.00%        0.00%    19/20
+  ideal    7350     0       0 |     504 of  18126   2.78% |                      0                       0 |      999           0.37%        0.11%     0/20
+  exact    5982     0     288 |    1656 of  15750  10.51% |                      0                     432 |      317           1.10%        0.35%    18/20
+  gate2    4542     0     504 |    2016 of  12762  15.80% |                      0                     864 |      189           1.06%        0.35%    20/20
+  gate1    4722   180     468 |    1332 of  12618  10.56% |                    252                     504 |      171           1.59%        0.55%    20/20
+  gateL    6342   216    1440 |    1908 of  15840  12.05% |                    252                    1404 |       49           1.40%        0.68%    20/20
+  gate0    4722   180     864 |    1800 of  12618  14.27% |                    252                    1440 |       36           3.91%        1.88%    20/20
+  book1    1248     0       0 |     720 of   3564  20.20% |                    504                       0 |     1000          26.65%       15.23%     0/20
+  book2     330     0       0 |     288 of    990  29.09% |                    504                       0 |     1000          40.98%       25.13%     0/20
+  through   1266     0       0 |    1152 of   4086  28.19% |                      0                    2088 |      999          20.52%        8.46%     0/20
+17 s

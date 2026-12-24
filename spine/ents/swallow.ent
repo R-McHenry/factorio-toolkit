@@ -1,10 +1,10 @@
 # written by make_lantern.py
-asteroid-collector -6,-14 N
-long-handed-inserter -6,-12 N
-asteroid-collector -1,-14 N
-long-handed-inserter -1,-12 N
-asteroid-collector 4,-14 N
+long-handed-inserter 1,-12 N
 long-handed-inserter 4,-12 N
+long-handed-inserter 7,-12 N
+transport-belt 7,-10 W
+transport-belt 6,-10 W
+transport-belt 5,-10 W
 transport-belt 4,-10 W
 transport-belt 3,-10 W
 transport-belt 2,-10 W
@@ -31,28 +31,18 @@ inserter -11,-3 E
 cm: inserter -3,-9 N use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":400}'
 cc: inserter 0,-9 N use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":100}'
 co: inserter 3,-9 N use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":200}'
-gun-turret -10,-13
-inserter -10,-12 S
-gun-turret -8,-13
-inserter -8,-12 S
-gun-turret -3,-13
-inserter -3,-12 S
-gun-turret 2,-13
-inserter 2,-12 S
-gun-turret 7,-13
-inserter 7,-12 S
-gun-turret 10,-13
-inserter 10,-12 S
-gun-turret -8,-7
+fast-inserter -10,-12 S
+fast-inserter -8,-12 S
+fast-inserter -6,-12 S
+fast-inserter -4,-12 S
+fast-inserter -2,-12 S
+fast-inserter 10,-12 S
 long-handed-inserter -8,-9 N
-gun-turret -6,-7
 long-handed-inserter -6,-9 N
-gun-turret 6,-6
 long-handed-inserter 6,-9 N
-gun-turret 8,-6
 long-handed-inserter 8,-9 N
-gun1: inserter 4,-1 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
-gun2: inserter 4,0 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
+gun1: fast-inserter 4,-1 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
+gun2: fast-inserter 4,0 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
 transport-belt 5,-1 E
 underground-belt 6,-1 E ug=in
 underground-belt 8,-1 E ug=out
@@ -144,32 +134,26 @@ transport-belt -8,21 W
 transport-belt -9,21 W
 transport-belt -10,21 W
 transport-belt -11,21 W
-gun-turret 13,-5
-inserter 11,-5 W
-gun-turret -14,-5
-inserter -13,-5 E
-gun-turret 13,-8
-inserter 11,-8 W
-gun-turret -14,-8
-inserter -13,-8 E
-gun-turret 10,24
-inserter 10,22 N
-gun-turret -10,24
-inserter -10,22 N
-mag: assembling-machine-2 -3,6 recipe=firearm-magazine
-inserter -3,4 S
+fast-inserter 11,-5 W
+fast-inserter -13,-5 E
+fast-inserter 11,-8 W
+fast-inserter -13,-8 E
+fast-inserter 10,22 N
+fast-inserter -10,22 N
+mag: assembling-machine-2 -3,6 recipe=firearm-magazine items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
 kiln: electric-furnace 3,6
 kiln2: electric-furnace 0,6
-plates: inserter -4,4 N use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":1700}'
+made: fast-inserter -3,4 S circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"firearm-magazine"},"comparator":"<","constant":1700}'
+plates: fast-inserter -4,4 N use_filters=true filters='[{"index":1,"name":"iron-plate","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":">","constant":250}'
 ore: inserter 3,4 N use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":60}'
 ore2: inserter 0,4 N use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]' circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":">","constant":60}'
-plate: inserter 2,4 S circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":200}'
-plate2: inserter -1,4 S circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":200}'
+plate: inserter 2,4 S circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":400}'
+plate2: inserter -1,4 S circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":400}'
 cargo-bay -6,4
 cargo-bay -6,8
 cargo-bay -10,8
-solar-panel -9,12
-solar-panel -6,12
+cargo-bay -6,12
+cargo-bay -10,12
 solar-panel -3,12
 solar-panel 2,12
 solar-panel 5,12
@@ -186,6 +170,8 @@ solar-panel -3,18
 solar-panel 2,18
 solar-panel 5,18
 solar-panel 8,18
+solar-panel 8,6
+solar-panel 8,9
 substation 0,15
 post: medium-electric-pole -2,-5
 medium-electric-pole 1,-5

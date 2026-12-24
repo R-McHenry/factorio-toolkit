@@ -1,4 +1,0 @@
-# written by make_lantern.py
-c: asteroid-collector 2,0 E
-m: inserter 0,-1 E
-k: inserter 0,1 E

@@ -1,0 +1,2 @@
+# Gun turrets inside the fence, four round each port: what slips past the mines meets one within thirty cells wherever it goes.
+turrets = Literal<file="ents/pickets.ent"> @(0, 0)

@@ -1,0 +1,16 @@
+module EarlyMaterials box (-49,8) (-5,50) {
+  line = Literal<file="kw_firstshift_iron.ent"> @(0,0)
+  port supply: in copper-plate @(-49,8,n)
+  port shop: out copper-plate @cells (-43,23)
+  port feed: in iron-plate @(-5,46,e)
+  port press: out iron-plate @cells (-5,46)
+  port upper: in iron-plate @(-5,49,e)
+  port lower: in iron-plate @(-5,50,e)
+  port gearA: out iron-plate @cells (-5,49)
+  port gearB: out iron-plate @cells (-5,50)
+  net copper: supply -> shop
+  net plates: feed -> press
+  net upperIron: upper -> gearA
+  net lowerIron: lower -> gearB
+}
+start = EarlyMaterials @(0,0)

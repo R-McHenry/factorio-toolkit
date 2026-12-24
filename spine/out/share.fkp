@@ -1,0 +1,3 @@
+fkp 3 share
+inst even literal origin 0,0 rot 0
+e even/1 splitter 116,171 S input_priority=right

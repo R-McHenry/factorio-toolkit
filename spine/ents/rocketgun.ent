@@ -1,0 +1,2 @@
+# written by make_lantern.py
+m: rocket-turret 0,0 N ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'

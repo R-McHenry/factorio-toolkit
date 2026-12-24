@@ -1,0 +1,71 @@
+fkp 3 kw_outreach
+inst posts literal origin 0,0 rot 0
+w 0 copper posts/1 posts/2
+w 0 copper posts/2 posts/3
+w 0 copper posts/3 posts/4
+w 0 copper posts/4 posts/5
+w 0 copper posts/5 posts/6
+w 0 copper posts/6 posts/7
+w 0 copper posts/7 posts/8
+w 0 copper posts/8 posts/9
+w 0 copper posts/9 posts/10
+w 0 copper posts/10 posts/11
+w 0 copper posts/11 posts/12
+w 0 copper posts/12 posts/13
+w 0 copper posts/13 posts/14
+w 0 copper posts/14 posts/15
+w 0 copper posts/15 posts/16
+w 0 copper posts/16 posts/17
+w 0 copper posts/17 posts/18
+w 0 copper posts/18 posts/19
+w 0 copper posts/19 posts/20
+w 0 copper posts/20 posts/21
+w 0 copper posts/22 posts/23
+w 0 copper posts/23 posts/24
+w 0 copper posts/24 posts/25
+w 0 copper posts/25 posts/26
+w 0 copper posts/26 posts/27
+w 0 copper posts/27 posts/28
+w 0 copper posts/28 posts/29
+w 0 copper posts/29 posts/30
+w 0 copper posts/30 posts/31
+w 0 copper posts/31 posts/32
+w 0 copper posts/32 posts/33
+e posts/1 small-electric-pole 447,25
+e posts/2 small-electric-pole 453,25
+e posts/3 small-electric-pole 459,25
+e posts/4 small-electric-pole 466,25
+e posts/5 small-electric-pole 472,25
+e posts/6 small-electric-pole 478,25
+e posts/7 small-electric-pole 484,25
+e posts/8 small-electric-pole 490,25
+e posts/9 small-electric-pole 496,25
+e posts/10 small-electric-pole 502,25
+e posts/11 small-electric-pole 508,25
+e posts/12 small-electric-pole 514,25
+e posts/13 small-electric-pole 520,25
+e posts/14 small-electric-pole 526,25
+e posts/15 small-electric-pole 532,25
+e posts/16 small-electric-pole 538,25
+e posts/17 small-electric-pole 544,25
+e posts/18 small-electric-pole 550,25
+e posts/19 small-electric-pole 556,25
+e posts/20 small-electric-pole 562,25
+e posts/21 small-electric-pole 568,25
+e posts/22 small-electric-pole 517,-158
+e posts/23 small-electric-pole 520,-164
+e posts/24 small-electric-pole 520,-170
+e posts/25 small-electric-pole 520,-176
+e posts/26 small-electric-pole 520,-182
+e posts/27 small-electric-pole 520,-188
+e posts/28 small-electric-pole 520,-194
+e posts/29 small-electric-pole 520,-200
+e posts/30 small-electric-pole 520,-206
+e posts/31 small-electric-pole 520,-212
+e posts/32 small-electric-pole 520,-218
+e posts/33 small-electric-pole 520,-224
+e posts/34 roboport 492,22
+e posts/35 roboport 540,22
+e posts/36 roboport 567,22
+e posts/37 roboport 517,-198
+e posts/38 roboport 517,-224

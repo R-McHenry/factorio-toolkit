@@ -1,0 +1,105 @@
+fkp 3 kw_pit_south
+inst pit module origin 0,0 rot 0 box -160,58,-117,88
+inst pit/row literal origin 0,0 rot 0
+net pit/ore
+w 0 copper pit/row/75 pit/row/76
+w 0 copper pit/row/76 pit/row/77
+w 0 copper pit/row/77 pit/row/86
+w 0 copper pit/row/78 pit/row/80
+w 0 copper pit/row/78 pit/row/81
+w 0 copper pit/row/79 pit/row/81
+w 0 copper pit/row/79 pit/row/82
+w 0 copper pit/row/80 pit/row/83
+w 0 copper pit/row/81 pit/row/84
+w 0 copper pit/row/82 pit/row/85
+w 0 copper pit/row/83 pit/row/86
+w 0 copper pit/row/84 pit/row/87
+w 0 copper pit/row/85 pit/row/88
+e pit/row/1 electric-mining-drill -156,82 S
+e pit/row/2 electric-mining-drill -156,86
+e pit/row/3 electric-mining-drill -153,82 S
+e pit/row/4 electric-mining-drill -153,86
+e pit/row/5 electric-mining-drill -150,82 S
+e pit/row/6 electric-mining-drill -150,86
+e pit/row/7 electric-mining-drill -147,82 S
+e pit/row/8 electric-mining-drill -147,86
+e pit/row/9 electric-mining-drill -144,82 S
+e pit/row/10 electric-mining-drill -144,86
+e pit/row/11 transport-belt -156,84 E
+e pit/row/12 transport-belt -155,84 E
+e pit/row/13 transport-belt -154,84 E
+e pit/row/14 transport-belt -153,84 E
+e pit/row/15 transport-belt -152,84 E
+e pit/row/16 transport-belt -151,84 E
+e pit/row/17 transport-belt -150,84 E
+e pit/row/18 transport-belt -149,84 E
+e pit/row/19 transport-belt -148,84 E
+e pit/row/20 transport-belt -147,84 E
+e pit/row/21 transport-belt -146,84 E
+e pit/row/22 transport-belt -145,84 E
+e pit/row/23 transport-belt -144,84 E
+e pit/row/24 transport-belt -143,84 E
+e pit/row/25 transport-belt -142,84 E
+e pit/row/26 transport-belt -141,78
+e pit/row/27 transport-belt -141,79
+e pit/row/28 transport-belt -141,80
+e pit/row/29 transport-belt -141,81
+e pit/row/30 transport-belt -141,82
+e pit/row/31 transport-belt -141,83
+e pit/row/32 transport-belt -141,84
+e pit/row/33 transport-belt -141,77 E
+e pit/row/34 transport-belt -140,77 E
+e pit/row/35 transport-belt -139,77 E
+e pit/row/36 transport-belt -138,61
+e pit/row/37 transport-belt -138,62
+e pit/row/38 transport-belt -138,63
+e pit/row/39 transport-belt -138,64
+e pit/row/40 transport-belt -138,65
+e pit/row/41 transport-belt -138,66
+e pit/row/42 transport-belt -138,67
+e pit/row/43 transport-belt -138,68
+e pit/row/44 transport-belt -138,69
+e pit/row/45 transport-belt -138,70
+e pit/row/46 transport-belt -138,71
+e pit/row/47 transport-belt -138,72
+e pit/row/48 transport-belt -138,73
+e pit/row/49 transport-belt -138,74
+e pit/row/50 transport-belt -138,75
+e pit/row/51 transport-belt -138,76
+e pit/row/52 transport-belt -138,77
+e pit/row/53 transport-belt -138,60 E
+e pit/row/54 transport-belt -137,60 E
+e pit/row/55 transport-belt -136,60 E
+e pit/row/56 transport-belt -135,60 E
+e pit/row/57 transport-belt -134,60 E
+e pit/row/58 transport-belt -133,60 E
+e pit/row/59 transport-belt -132,60 E
+e pit/row/60 transport-belt -131,60 E
+e pit/row/61 transport-belt -130,60 E
+e pit/row/62 transport-belt -129,60 E
+e pit/row/63 transport-belt -128,60 E
+e pit/row/64 transport-belt -127,60 E
+e pit/row/65 transport-belt -126,60 E
+e pit/row/66 transport-belt -125,60 E
+e pit/row/67 transport-belt -124,60 E
+e pit/row/68 transport-belt -123,60 E
+e pit/row/69 transport-belt -122,60 E
+e pit/row/70 transport-belt -121,60 E
+e pit/row/71 transport-belt -120,60 E
+e pit/row/72 transport-belt -119,60 E
+e pit/row/73 transport-belt -118,60 E
+e pit/row/74 transport-belt -117,60 E
+e pit/row/75 small-electric-pole -128,61
+e pit/row/76 small-electric-pole -130,68
+e pit/row/77 small-electric-pole -136,72
+e pit/row/78 small-electric-pole -160,76
+e pit/row/79 small-electric-pole -160,84
+e pit/row/80 small-electric-pole -154,72
+e pit/row/81 small-electric-pole -154,80
+e pit/row/82 small-electric-pole -154,88
+e pit/row/83 small-electric-pole -148,72
+e pit/row/84 small-electric-pole -148,80
+e pit/row/85 small-electric-pole -148,88
+e pit/row/86 small-electric-pole -142,72
+e pit/row/87 small-electric-pole -142,80
+e pit/row/88 small-electric-pole -142,88

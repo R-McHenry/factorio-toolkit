@@ -1,0 +1,8 @@
+$belt 0,-1 E
+h1: $hand 0,0 N
+$belt 1,-1 E
+h2: $hand 1,0 N
+$belt 2,-1 E
+h3: $hand 2,0 N
+$belt 3,-1 E
+h4: $hand 3,0 N
