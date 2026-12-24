@@ -3680,40 +3680,48 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have steel-plate >= 14
       carry steel-plate 14 in @289,189 --name steel-chest --slot 12
       when made barrel >= 24
+      recipe @286,190 assembling-machine-2 cargo-bay
+      when have steel-plate >= 40
+      carry steel-plate 40 in @289,189 --name steel-chest --slot 13
+      when have processing-unit >= 10
+      carry processing-unit 10 in @289,190 --name steel-chest --slot 42
+      when have low-density-structure >= 40
+      carry low-density-structure 40 in @289,191 --name steel-chest --slot 27
+      when made cargo-bay >= 9
       recipe @286,190 assembling-machine-2 fast-transport-belt
       when have iron-gear-wheel >= 600
-      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 13
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 14
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 15
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 16
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 17
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 18
-      when have iron-gear-wheel >= 600
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 19
+      when have iron-gear-wheel >= 600
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 20
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 21
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 22
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 23
       carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 24
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 25
       when have transport-belt >= 240
-      carry transport-belt 100 in @289,190 --name steel-chest --slot 42
       carry transport-belt 100 in @289,190 --name steel-chest --slot 43
-      carry transport-belt 40 in @289,190 --name steel-chest --slot 44
+      carry transport-belt 100 in @289,190 --name steel-chest --slot 44
+      carry transport-belt 40 in @289,190 --name steel-chest --slot 45
       when made fast-transport-belt >= 580
       recipe @286,190 assembling-machine-2 fast-underground-belt
       when have iron-gear-wheel >= 120
-      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 25
-      carry iron-gear-wheel 20 in @289,189 --name steel-chest --slot 26
+      carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 26
+      carry iron-gear-wheel 20 in @289,189 --name steel-chest --slot 27
       when have underground-belt >= 6
-      carry underground-belt 6 in @289,190 --name steel-chest --slot 45
+      carry underground-belt 6 in @289,190 --name steel-chest --slot 46
       when made fast-underground-belt >= 6
       recipe @286,190 assembling-machine-2 fast-splitter
       when have iron-gear-wheel >= 30
-      carry iron-gear-wheel 30 in @289,189 --name steel-chest --slot 27
+      carry iron-gear-wheel 30 in @289,189 --name steel-chest --slot 28
       when have electronic-circuit >= 30
-      carry electronic-circuit 30 in @289,190 --name steel-chest --slot 46
+      carry electronic-circuit 30 in @289,190 --name steel-chest --slot 47
       when have splitter >= 3
-      carry splitter 3 in @289,191 --name steel-chest --slot 27
+      carry splitter 3 in @289,191 --name steel-chest --slot 28
       when made fast-splitter >= 4
       m10_hb: paste out/heavybarrel.fkp @0,0 ghosts      # the first heavy oil goes to the coal in barrels
       when built m10_hb
@@ -3897,6 +3905,11 @@ paste out/opening_frame.fkp @0,0 ghosts
       paste out/copper_share.fkp @0,0 ghosts force      # the two copper lines shared out (the third beside them is coal): the foundries take half of one, and the drills of the other stand
       sv_m10b: save m10b
     ]
+    [ when made cargo-bay >= 9      # and two bays more for the lime rounds: calcite, plates, fuel and the parts of four rockets filled her 199 slots, and the last parts never came aboard
+      game --file lua/wider.lua surface=platform-2 box=-16,14,-13,21
+      at +5m
+      paste out/wider2.fkp @0,0 ghosts on platform-2
+    ]
     [ when have big-mining-drill >= 12 and made fast-transport-belt >= 580 and made fast-underground-belt >= 6 and made fast-splitter >= 4      # the third iron, before the near field is worked out (make_farore.py)
       m10_fm: paste out/farore_mine.fkp @0,0 ghosts force
       m10_fw: paste out/farore_way.fkp @0,0 ghosts force
@@ -3974,18 +3987,18 @@ paste out/opening_frame.fkp @0,0 ghosts
       when built m11_hb
       recipe @286,190 assembling-machine-2 requester-chest
       when have steel-chest >= 24
-      carry steel-chest 24 in @289,189 --name steel-chest --slot 28
-      when have electronic-circuit >= 72
-      carry electronic-circuit 72 in @289,190 --name steel-chest --slot 47
-      when have advanced-circuit >= 24
-      carry advanced-circuit 24 in @289,191 --name steel-chest --slot 28
-      at +4m
-      when have steel-chest >= 24
       carry steel-chest 24 in @289,189 --name steel-chest --slot 29
       when have electronic-circuit >= 72
       carry electronic-circuit 72 in @289,190 --name steel-chest --slot 0
       when have advanced-circuit >= 24
       carry advanced-circuit 24 in @289,191 --name steel-chest --slot 29
+      at +4m
+      when have steel-chest >= 24
+      carry steel-chest 24 in @289,189 --name steel-chest --slot 30
+      when have electronic-circuit >= 72
+      carry electronic-circuit 72 in @289,190 --name steel-chest --slot 1
+      when have advanced-circuit >= 24
+      carry advanced-circuit 24 in @289,191 --name steel-chest --slot 30
       when made requester-chest >= 122
       m11_s0: paste out/shop_frame.fkp @0,0 ghosts
       m11_s1: paste out/shop.fkp @0,0 ghosts
