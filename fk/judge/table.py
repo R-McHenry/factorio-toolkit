@@ -77,18 +77,24 @@ class Verdict:
     limited: int = 0
     unresolved: int = 0
     unchecked: int = 0              # the design's own belts that are on no net (J9)
+    source: int = 0                 # errors in the design's source: part of what it says is not in the layout (J5)
 
     def line(self) -> str:
         """The verdict line every compile ends with."""
         if self.complete:
             return "verdict: complete"
+        wrong = f"{self.source} error{'s' if self.source != 1 else ''} in the design's source"
+        if self.source and not (self.unrouted or self.leaking or self.design_bound or self.limited
+                                or self.unresolved or self.unchecked):
+            return f"verdict: in error ({wrong})"
         off = f"{self.unchecked} belt{'s' if self.unchecked != 1 else ''} on no net"
         if self.unchecked and not (self.unrouted or self.leaking or self.design_bound
-                                   or self.limited or self.unresolved):
+                                   or self.limited or self.unresolved or self.source):
             return f"verdict: unchecked ({off})"
         return (f"verdict: short ({self.unrouted} not routed, {self.leaking} leaking, "
                 f"{self.design_bound} design-bound, {self.limited} limited by setting, "
-                f"{self.unresolved} unresolved" + (f"; {off}" if self.unchecked else "") + ")")
+                f"{self.unresolved} unresolved" + (f"; {off}" if self.unchecked else "")
+                + (f"; {wrong}" if self.source else "") + ")")
 
 
 @dataclass(frozen=True)
@@ -104,20 +110,34 @@ class Judged(Result):
         return None
 
 
-def verdict_of(nets, extra_findings=(), unchecked=0) -> Verdict:
+#: findings of a design that say how it would run, not that part of its source is missing from the layout. What a
+#: circuit's wires and signals say changes no verdict either (J8)
+_ADVICE = frozenset({"unlimited", "limited-text", "sushi-end", "buffer-wire", "signal"})
+
+
+def source_errors(design) -> tuple:
+    """The findings of a design's elaboration that leave part of what its source says out of the layout, or in a wrong
+    place (J5): an instance with no place, a port off its edge, a net's end that is not there."""
+    return tuple(f for f in getattr(design, "findings", ()) or () if not f.warning
+                 and f.code not in _ADVICE and not f.code.startswith("wire-"))
+
+
+def verdict_of(nets, extra_findings=(), unchecked=0, source=0) -> Verdict:
     """The verdict of a set of judged nets: complete when every net is connected, nothing leaks,
     every ask is met and every belt of the design's own is on a net (``unchecked``: how many are
     not, J9). ``extra_findings``: findings of the layout no net is named on (a
-    ``ug-turned`` pair of the player's pieces, F1), each counted unresolved."""
+    ``ug-turned`` pair of the player's pieces, F1), each counted unresolved. ``source``: how many errors the
+    design's source has (``source_errors``)."""
     from ..report import DESIGN_BOUND, LIMITED, UNRESOLVED
     un = sum(1 for n in nets if not n.routed)
     lk = sum(1 for n in nets if n.leaks)
     db = sum(1 for n in nets if n.cls == DESIGN_BOUND)
     li = sum(1 for n in nets if n.cls == LIMITED)
     ur = sum(1 for n in nets if n.cls == UNRESOLVED) + len(tuple(extra_findings))
-    ok = not (un or lk or db or li or ur or unchecked) \
+    ok = not (un or lk or db or li or ur or unchecked or source) \
         and all(n.connected and n.met for n in nets)
-    return Verdict(ok, un, lk, db, li, ur, unchecked)
+    return Verdict(ok, un, lk, db, li, ur, unchecked, source)
+    # TEST: J5 tests/test_judge_source_errors.py an instance with no place, a port off its edge, a net's end that is not there
 
 # TEST: J5 the line says complete or short with the five counts
 # TEST: O5 an oracle measurement and a judge table have the same row shape

@@ -31,7 +31,7 @@ from . import reach as reachmod
 from . import scope as scopemod
 from . import shortfall as shortmod
 from .ends import Ends, find_ends, sushi_ends
-from .table import Judged, JudgeNet, JudgeRow, verdict_of
+from .table import Judged, JudgeNet, JudgeRow, source_errors, verdict_of
 
 __all__ = ["judge", "judge_unit", "judge_net", "net_met", "net_carried", "ends"]
 
@@ -148,7 +148,7 @@ def judge(design, layout, table, *, routed=None, options=None, catalog=None,
             lg = lanesmod.build(g, cat, flat)
         said, unchecked = offnetmod.findings(g, offnetmod.off_net(design, flat, lg, edges))
         found += said
-    verdict = verdict_of(nets, stray, unchecked)
+    verdict = verdict_of(nets, stray, unchecked, 0 if only or unit else len(source_errors(design)))
     lines.append(verdict.line())
     return Judged(rows=tuple(rows), nets=tuple(nets), verdict=verdict, findings=tuple(found),
                   lines=tuple(lines))

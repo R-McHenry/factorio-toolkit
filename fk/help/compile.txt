@@ -6,7 +6,8 @@ fk help compile: a make script
     t = asks(d)                            # what each net must carry
     r = route(d, standing_layout(d), t, options=Options(keep_off=off))
     j = judge(d, r.layout, t, routed=r)    # does every net get what it asks?
-    print(j.verdict)                       # complete=True, or the findings say why (`unchecked`: belts on no net)
+    print(j.verdict)                       # complete=True, or the findings say why (`unchecked`: belts on no net;
+                                           # `source`: errors in the .fk, so part of it is not in the layout)
     for f in j.findings:
         if not f.warning: print(f.code, f.where, f.msg)
     write_layout(r.layout, "x.fkp")        # the layout a plan pastes
