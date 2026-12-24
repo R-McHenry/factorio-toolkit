@@ -88,3 +88,5 @@
 - **A two-by-two piece's anchor is its lower right cell; a cliff refuses a ghost without a word** (`cl.lua`-style maps show both).
 - **A worm of Vulcanus is fought from the ground beside its own** (`lua/edge.lua`): turrets there do not wake it, a compact block of 14 by 12 with plain magazines wins four times of four at damage 4, a long shallow one two of three. A cargo pod holds ten stacks.
 - **A box ordered out takes the spider in it along**: it is marked, stands still for ever and its robots with it. Order round it. And it does not cross lava: the way west from 14,-139 goes round by -12,-100.
+- **A start from a stage's save leaves out what that stage's plan still had to say.** R1's second load of circuits never came, and M3 waited half an hour for two chests. Rehearse with the stage before in the plan.
+- **Every far works needs a guard on every side with nests behind it** (`lua/threat.lua X,Y` lists nests, worms, stands and their rounds by distance): M8b was open to the south, where eleven nests lay 80 cells off, and lost half of itself at hour 8.6. One strike from a depot on that side took them all for three turrets.

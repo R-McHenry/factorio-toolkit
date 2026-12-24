@@ -1,4 +1,4 @@
-# The run, r1 to m7, in one plan (written by make_run.py)
+# The run, r1 to fulgora, in one plan (written by make_run.py)
 from l1b
 # ---- r1
 [ # ring: the guns round home, before anything else (written by make_raid.py): the first raid comes at 4.9 hours, and turrets are made from 4.5 on
@@ -184,59 +184,95 @@ decon 25,-6,25,-6
       arms_w: paste out/arms_walls.fkp @0,0 ghosts
       arms_k: paste out/arms_packs.fkp @0,0 ghosts
     ]
-    [ when built arms_k      # the rounds: magazines, steel and copper in two lots
-      when have firearm-magazine >= 280 and have steel-plate >= 140
-      carry firearm-magazine 280 in @39,123 --name steel-chest
-      carry steel-plate 140 in @39,124 --name steel-chest
-      when have copper-plate >= 280
-      carry copper-plate 280 in @39,125 --name steel-chest
-      at +25m
-      when have firearm-magazine >= 280 and have steel-plate >= 140
-      carry firearm-magazine 280 in @39,123 --name steel-chest
-      carry steel-plate 140 in @39,124 --name steel-chest
-      when have copper-plate >= 280
-      carry copper-plate 280 in @39,125 --name steel-chest
+    [ when built arms_k      # the rounds: magazines, steel and copper in four lots
+      when have firearm-magazine >= 600 and have steel-plate >= 100
+      carry firearm-magazine 200 in @39,123 --name steel-chest
+      carry steel-plate 100 in @39,124 --name steel-chest
+      when have copper-plate >= 200
+      carry copper-plate 200 in @39,125 --name steel-chest
+      at +15m
+      when have firearm-magazine >= 600 and have steel-plate >= 100
+      carry firearm-magazine 200 in @39,123 --name steel-chest
+      carry steel-plate 100 in @39,124 --name steel-chest
+      when have copper-plate >= 200
+      carry copper-plate 200 in @39,125 --name steel-chest
+      at +15m
+      when have firearm-magazine >= 600 and have steel-plate >= 100
+      carry firearm-magazine 200 in @39,123 --name steel-chest
+      carry steel-plate 100 in @39,124 --name steel-chest
+      when have copper-plate >= 200
+      carry copper-plate 200 in @39,125 --name steel-chest
+      at +15m
+      when have firearm-magazine >= 600 and have steel-plate >= 100
+      carry firearm-magazine 200 in @39,123 --name steel-chest
+      carry steel-plate 100 in @39,124 --name steel-chest
+      when have copper-plate >= 200
+      carry copper-plate 200 in @39,125 --name steel-chest
     ]
     [ when built arms_g and built arms_w and built arms_k
-      when have grenade >= 140 and have stone-wall >= 280
-      carry grenade 70 in @39,127 --name steel-chest
-      carry stone-wall 140 in @39,128 --name steel-chest
-      carry grenade 70 in @39,120 --name steel-chest
-      carry stone-wall 140 in @39,121 --name steel-chest
+      when have grenade >= 100 and have stone-wall >= 200
+      carry grenade 50 in @39,127 --name steel-chest
+      carry stone-wall 100 in @39,128 --name steel-chest
+      carry grenade 50 in @39,120 --name steel-chest
+      carry stone-wall 100 in @39,121 --name steel-chest
       at +1m
-      when have grenade >= 140 and have stone-wall >= 280
-      carry grenade 70 in @39,127 --name steel-chest
-      carry stone-wall 140 in @39,128 --name steel-chest
-      carry grenade 70 in @39,120 --name steel-chest
-      carry stone-wall 140 in @39,121 --name steel-chest
+      when have grenade >= 100 and have stone-wall >= 200
+      carry grenade 50 in @39,127 --name steel-chest
+      carry stone-wall 100 in @39,128 --name steel-chest
+      carry grenade 50 in @39,120 --name steel-chest
+      carry stone-wall 100 in @39,121 --name steel-chest
       at +1m
-      when have grenade >= 140 and have stone-wall >= 280
-      carry grenade 70 in @39,127 --name steel-chest
-      carry stone-wall 140 in @39,128 --name steel-chest
-      carry grenade 70 in @39,120 --name steel-chest
-      carry stone-wall 140 in @39,121 --name steel-chest
+      when have grenade >= 100 and have stone-wall >= 200
+      carry grenade 50 in @39,127 --name steel-chest
+      carry stone-wall 100 in @39,128 --name steel-chest
+      carry grenade 50 in @39,120 --name steel-chest
+      carry stone-wall 100 in @39,121 --name steel-chest
       at +1m
-      when have grenade >= 140 and have stone-wall >= 280
-      carry grenade 70 in @39,127 --name steel-chest
-      carry stone-wall 140 in @39,128 --name steel-chest
-      carry grenade 70 in @39,120 --name steel-chest
-      carry stone-wall 140 in @39,121 --name steel-chest
+      when have grenade >= 100 and have stone-wall >= 200
+      carry grenade 50 in @39,127 --name steel-chest
+      carry stone-wall 100 in @39,128 --name steel-chest
+      carry grenade 50 in @39,120 --name steel-chest
+      carry stone-wall 100 in @39,121 --name steel-chest
+      at +1m
+      when have grenade >= 100 and have stone-wall >= 200
+      carry grenade 50 in @39,127 --name steel-chest
+      carry stone-wall 100 in @39,128 --name steel-chest
+      carry grenade 50 in @39,120 --name steel-chest
+      carry stone-wall 100 in @39,121 --name steel-chest
+      at +1m
+      when have grenade >= 100 and have stone-wall >= 200
+      carry grenade 50 in @39,127 --name steel-chest
+      carry stone-wall 100 in @39,128 --name steel-chest
+      carry grenade 50 in @39,120 --name steel-chest
+      carry stone-wall 100 in @39,121 --name steel-chest
+      at +1m
+      when have grenade >= 100 and have stone-wall >= 200
+      carry grenade 50 in @39,127 --name steel-chest
+      carry stone-wall 100 in @39,128 --name steel-chest
+      carry grenade 50 in @39,120 --name steel-chest
+      carry stone-wall 100 in @39,121 --name steel-chest
+      at +1m
+      when have grenade >= 100 and have stone-wall >= 200
+      carry grenade 50 in @39,127 --name steel-chest
+      carry stone-wall 100 in @39,128 --name steel-chest
+      carry grenade 50 in @39,120 --name steel-chest
+      carry stone-wall 100 in @39,121 --name steel-chest
     ]
-    [ when made grenade >= 560
+    [ when made grenade >= 800
       decon -23,86,-23,86
       decon -17,86,-17,86
     ]
-    [ when made stone-wall >= 1120
+    [ when made stone-wall >= 1600
       decon 81,-9,81,-9
     ]
     [ when made military-science-pack >= 200 and research rocket-silo
-      game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-4 physical-projectile-damage-4
+      game --file ../spine/lua/first.lua physical-projectile-damage-3 weapon-shooting-speed-4 physical-projectile-damage-4 physical-projectile-damage-5
     ]
-    [ when made military-science-pack >= 1120
+    [ when made military-science-pack >= 1600
       sv_arms: save arms
     ]
-    [ when research physical-projectile-damage-4 and research weapon-shooting-speed-4
-      sv_arms4: save arms4
+    [ when research physical-projectile-damage-5 and research weapon-shooting-speed-4
+      sv_arms5: save arms5
     ]
   )
 ]
@@ -304,6 +340,8 @@ decon 25,-6,25,-6
       wire @298,-69 medium-electric-pole @305,-71 big-electric-pole copper      # M1's last pole to the first big one
       m3_o0: paste out/guns12.fkp @352,-60 ghosts force
       game --file lua/arm.lua 351,-61,359,-55 firearm-magazine=20
+      m3_o9: paste out/guns12.fkp @286,-83 ghosts force      # every raid out of the north comes down on the belts here, between the mine's two stands
+      game --file lua/arm.lua 285,-84,293,-78 firearm-magazine=25
       when built m3_n and built m3_o0
       m3_ap: paste out/creep_a.fkp @0,0 ghosts force
       m3_ag: paste out/guns12.fkp @356,-27 ghosts force      # stays
@@ -324,7 +362,7 @@ decon 25,-6,25,-6
       at +2m
       game --file lua/creep.lua go port=352,-30 blocks=3 rounds=16
       at +3m
-      game --file lua/creep.lua back port=352,-30 keep=311,-61,320,-54;351,-61,360,-54;395,-61,404,-54;355,-28,364,-21
+      game --file lua/creep.lua back port=352,-30 keep=311,-61,320,-54;351,-61,360,-54;285,-84,294,-77;395,-61,404,-54;355,-28,364,-21
       decon 351,-34,352,-34
       m3_r: paste out/m3_ports_far.fkp @0,0 ghosts force
       sv_m3r: save m3r
@@ -342,7 +380,7 @@ decon 25,-6,25,-6
       at +2m
       game --file lua/creep.lua go port=488,-100 blocks=5 rounds=16
       at +3m
-      game --file lua/creep.lua back port=488,-100 keep=543,-109,552,-102;507,-161,516,-154;421,-151,430,-144;453,-126,462,-119;501,-115,510,-108
+      game --file lua/creep.lua back port=488,-100 keep=455,-51,464,-44;483,-47,492,-40;509,-44,518,-37;537,-46,546,-39;543,-109,552,-102;507,-161,516,-154;421,-151,430,-144;453,-126,462,-119;501,-115,510,-108
       decon 490,-105,491,-105
       m3_k0: paste out/guns12.fkp @564,-158 ghosts force
       game --file lua/arm.lua 563,-159,571,-153 firearm-magazine=8
@@ -496,9 +534,23 @@ decon 25,-6,25,-6
   (
     decon 506,-142,506,-142                    # for the splitter into M3's copper ore
     paste out/m8_frame.fkp @0,0 ghosts force
-    [ m8_l: paste out/m8_trunk.fkp @0,0 ghosts force
-      m8_r: paste out/m8_ports.fkp @0,0 ghosts force
+    [ m8_r: paste out/m8_ports.fkp @0,0 ghosts force
       when built m8_r
+      # south (written by make_creep.py)
+      m8_cp: paste out/creep_c.fkp @0,0 ghosts force
+      when built m8_cp
+      when have passive-provider-chest >= 2
+      m8_cd: paste out/depot_c.fkp @0,0 ghosts force
+      when built m8_cd
+      when have gun-turret >= 60 and have firearm-magazine >= 1020
+      carry gun-turret 60 in @525,-45 --name passive-provider-chest
+      carry firearm-magazine 1020 in @526,-45 --name passive-provider-chest
+      at +2m
+      game --file lua/creep.lua go port=528,-48 blocks=5 rounds=16
+      at +3m
+      m8_so: game --file lua/around.lua 528,-30 60
+      # end of south
+      m8_l: paste out/m8_trunk.fkp @0,0 ghosts force
       paste out/m8_drillpoles.fkp @0,0 ghosts
       m8_m: paste out/m8_mine.fkp @0,0 ghosts force
       paste out/yard_frame.fkp @0,0 ghosts     # light for the trunk's end, and for M6's benches
@@ -508,6 +560,26 @@ decon 25,-6,25,-6
       sv_m8b: save m8b
       when made space-platform-foundation >= 300
       sv_m8: save m8
+    ]
+    [ when done m8_so                             # (written by make_creep.py) the second strike and the stands, while the works go up
+      when have gun-turret >= 48 and have firearm-magazine >= 816
+      carry gun-turret 48 in @525,-45 --name passive-provider-chest
+      carry firearm-magazine 816 in @526,-45 --name passive-provider-chest
+      at +2m
+      game --file lua/creep.lua go port=528,-48 blocks=4 rounds=16
+      at +3m
+      game --file lua/creep.lua back port=528,-48 keep=483,-47,492,-40;509,-44,518,-37;537,-46,546,-39;563,-61,572,-54;543,-109,552,-102;501,-115,510,-108
+      decon 525,-45,526,-45
+      m8_sg0: paste out/guns12.fkp @456,-50 ghosts force
+      game --file lua/arm.lua 455,-51,463,-45 firearm-magazine=12
+      m8_sg1: paste out/guns12.fkp @484,-46 ghosts force
+      game --file lua/arm.lua 483,-47,491,-41 firearm-magazine=12
+      m8_sg2: paste out/guns12.fkp @510,-43 ghosts force
+      game --file lua/arm.lua 509,-44,517,-38 firearm-magazine=12
+      m8_sg3: paste out/guns12.fkp @538,-45 ghosts force
+      game --file lua/arm.lua 537,-46,545,-40 firearm-magazine=12
+      m8_sg4: paste out/guns12.fkp @564,-60 ghosts force
+      game --file lua/arm.lua 563,-61,571,-55 firearm-magazine=12
     ]
   )
 ]
@@ -754,7 +826,7 @@ decon 25,-6,25,-6
       recipe @286,190 assembling-machine-2 iron-gear-wheel
       when have iron-plate >= 700
       carry iron-plate 700 in @289,189 --name steel-chest
-      when made iron-gear-wheel >= 350
+      when have iron-gear-wheel >= 350
       recipe @286,190 assembling-machine-2 steam-turbine
       when have copper-plate >= 200
       carry copper-plate 200 in @289,189 --name steel-chest
@@ -778,7 +850,7 @@ decon 25,-6,25,-6
       recipe @286,194 assembling-machine-2 iron-stick
       when have iron-plate >= 60
       carry iron-plate 60 in @289,193 --name steel-chest
-      when made iron-stick >= 120
+      when have iron-stick >= 120
       recipe @286,194 assembling-machine-2 cargo-landing-pad
       when have steel-plate >= 25
       carry steel-plate 25 in @289,193 --name steel-chest
@@ -812,9 +884,9 @@ decon 25,-6,25,-6
       paste out/rounds_up.fkp @0,0 ghosts on platform-2
       game --file out/cargo_vulcanus.lua hub=swallow trip=own as=own
       game --file out/cargo_vulcanus.lua hub=swallow trip=1
-      m7_sent: game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>3150,ice>100,spidertron>0 vulcanus:quiet>36000
+      m7_sent: game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>2500,ice>100,spidertron>0 vulcanus:quiet>36000
     ]
-    [ when research physical-projectile-damage-4 and research weapon-shooting-speed-4 and research planet-discovery-vulcanus and done m7_sent      # below that the worm wins
+    [ when research physical-projectile-damage-5 and research weapon-shooting-speed-4 and research planet-discovery-vulcanus and done m7_sent      # below that the worm wins
       game --file spider.lua requests clear
       game --file spider.lua go 150,120 200,150 278,188
       at +5m
@@ -831,11 +903,9 @@ decon 25,-6,25,-6
       game --file spider.lua drop platform=swallow x=-2 y=-20 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=14 storage-chest=3 medium-electric-pole=18 requester-chest=3 inserter=3
       at +30s
       game --file spider.lua empty x=0 y=-10 radius=6
-      game --file spider.lua drop platform=swallow x=0 y=-14 spiders=0 firearm-magazine=750
+      game --file spider.lua drop platform=swallow x=0 y=-14 spiders=0 firearm-magazine=800
       at +20s
-      game --file spider.lua drop platform=swallow x=3 y=-14 spiders=0 firearm-magazine=750
-      at +20s
-      game --file spider.lua drop platform=swallow x=6 y=-14 spiders=0 firearm-magazine=750
+      game --file spider.lua drop platform=swallow x=3 y=-14 spiders=0 firearm-magazine=800
       at +20s
       at +20s
       game --file spider.lua empty x=0 y=-10 radius=10
@@ -844,7 +914,7 @@ decon 25,-6,25,-6
       at +5s
       when arrived kit-spider
       m7_wh0: paste out/worm_block.fkp @0,-150 ghosts force on vulcanus
-      game --file ../spine/lua/arm.lua surface=vulcanus 0,-150,27,-127 firearm-magazine=9
+      game --file ../spine/lua/arm.lua surface=vulcanus 0,-150,27,-131 firearm-magazine=9
       when built m7_wh0
       at +7m
       m7_wh1: paste out/worm_bait.fkp @4,-162 ghosts force on vulcanus
@@ -876,13 +946,14 @@ decon 25,-6,25,-6
       carry logistic-robot 10 in @8,-38 --name roboport on vulcanus
       game --file out/cargo_vulcanus.lua pad=-10,-42 trip=rounds as=rounds
       game --file out/cargo_vulcanus.lua pad=-10,-42 trip=2
+      paste out/rounds_as.fkp @0,0 ghosts on platform-2      # the press back to its 1,700: `loaded` waits for the plates it would go on eating
+      game --file out/cargo_vulcanus.lua hub=swallow trip=home as=own
       game --file out/cargo_vulcanus.lua hub=swallow trip=2
-      game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>2400,ice>100 vulcanus:quiet>60,ice>100
+      game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:quiet>60,ice>100
       m7_works1: paste ../spine/out/vulcanus.fkp @0,0 ghosts on vulcanus
       game --file spider.lua go 50,20 100,60 146,72 100,60 50,20 -2,-32     # it shows the ground the lines cross
       when built m7_works1
       game --file out/cargo_vulcanus.lua pad=-10,-42 trip=3
-      game --file out/cargo_vulcanus.lua hub=swallow trip=home as=own
       game --file out/cargo_vulcanus.lua hub=swallow trip=3
       m7_coal1v: paste ../spine/out/vulcan_coal.fkp @0,0 ghosts on vulcanus
       m7_lime1v: paste ../spine/out/vulcan_calcite.fkp @0,0 ghosts on vulcanus
@@ -895,12 +966,15 @@ decon 25,-6,25,-6
       game --file spider.lua trash gun-turret firearm-magazine      # into the works' store
       when built m7_wo
       at +3m
-      m7_wt: paste out/worm_guns.fkp @-58,-232 ghosts force on vulcanus
-      game --file ../spine/lua/arm.lua surface=vulcanus -58,-232,-27,-213 firearm-magazine=8
-      when built m7_wt
-      at +4m
+      m7_wt: paste out/worm_guns.fkp @-34,-182 ghosts force on vulcanus
+      game --file ../spine/lua/arm.lua surface=vulcanus -34,-182,-3,-169 firearm-magazine=10
+      at +12m
+      m7_wu: paste out/worm_bait.fkp @-26,-200 ghosts force on vulcanus
+      game --file ../spine/lua/arm.lua surface=vulcanus -26,-200,-19,-199 firearm-magazine=10
+      at +15m      # its round takes nine
       game --file out/cargo_vulcanus.lua pad=-10,-42 trip=0 as=rounds
-      game --file spider.lua go -12,-100 -33,-133 -42,-200
+      decon -34,-182,-3,-169 on vulcanus
+      game --file spider.lua go -12,-100 -33,-133 -42,-212
       at +5s
       when arrived kit-spider
       game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them
@@ -939,6 +1013,153 @@ decon 25,-6,25,-6
     ]
   )
 ]
+# ---- fulgora
+[ when built sv_m7
+  (
+    [ # the yard, bench b: gears first, then what is made of them; and rods
+      recipe @286,190 assembling-machine-2 iron-gear-wheel
+      when have iron-plate >= 2800
+      carry iron-plate 2800 in @289,189 --name steel-chest
+      when have iron-gear-wheel >= 1400
+      recipe @286,190 assembling-machine-2 fast-transport-belt
+      when have iron-gear-wheel >= 1300
+      carry iron-gear-wheel 1300 in @289,189 --name steel-chest
+      when have transport-belt >= 260
+      carry transport-belt 260 in @289,190 --name steel-chest
+      when made fast-transport-belt >= 260
+      recipe @286,190 assembling-machine-2 iron-gear-wheel
+      when have iron-plate >= 1000
+      carry iron-plate 1000 in @289,189 --name steel-chest
+      when have iron-gear-wheel >= 500
+      recipe @286,190 assembling-machine-2 steam-engine
+      when have iron-plate >= 80
+      carry iron-plate 80 in @289,189 --name steel-chest
+      when have iron-gear-wheel >= 64
+      carry iron-gear-wheel 64 in @289,190 --name steel-chest
+      when have pipe >= 40
+      carry pipe 40 in @289,191 --name steel-chest
+      when made steam-engine >= 8
+      recipe @286,190 assembling-machine-2 fast-splitter
+      when have iron-gear-wheel >= 10
+      carry iron-gear-wheel 10 in @289,189 --name steel-chest
+      when have electronic-circuit >= 10
+      carry electronic-circuit 10 in @289,190 --name steel-chest
+      when have splitter >= 1
+      carry splitter 1 in @289,191 --name steel-chest
+      when made fast-splitter >= 1
+      recipe @286,190 assembling-machine-2 iron-gear-wheel
+      when have iron-plate >= 1660
+      carry iron-plate 1660 in @289,189 --name steel-chest
+    ]
+    [ # bench c
+      recipe @286,194 assembling-machine-2 copper-cable
+      when have copper-plate >= 120
+      carry copper-plate 120 in @289,193 --name steel-chest
+      when have copper-cable >= 240
+      recipe @286,194 assembling-machine-2 lightning-rod
+      when have steel-plate >= 144
+      carry steel-plate 144 in @289,193 --name steel-chest
+      when have copper-cable >= 216
+      carry copper-cable 216 in @289,194 --name steel-chest
+      when have stone-brick >= 72
+      carry stone-brick 72 in @289,195 --name steel-chest
+      when made lightning-rod >= 18
+      recipe @286,194 assembling-machine-2 boiler
+      when have pipe >= 16
+      carry pipe 16 in @289,193 --name steel-chest
+      when have stone-furnace >= 4
+      carry stone-furnace 4 in @289,194 --name steel-chest
+      when made boiler >= 4
+      recipe @286,194 assembling-machine-2 substation
+      when have steel-plate >= 30
+      carry steel-plate 30 in @289,193 --name steel-chest
+      when have copper-cable >= 18
+      carry copper-cable 18 in @289,194 --name steel-chest
+      when have advanced-circuit >= 15
+      carry advanced-circuit 15 in @289,195 --name steel-chest
+      when made substation >= 4
+      recipe @286,194 assembling-machine-2 requester-chest
+      when have steel-chest >= 6
+      carry steel-chest 6 in @289,193 --name steel-chest
+      when have electronic-circuit >= 18
+      carry electronic-circuit 18 in @289,194 --name steel-chest
+      when have advanced-circuit >= 6
+      carry advanced-circuit 6 in @289,195 --name steel-chest
+      when made requester-chest >= 22
+      recipe @286,194 assembling-machine-2 storage-chest
+      when have steel-chest >= 4
+      carry steel-chest 4 in @289,193 --name steel-chest
+      when have electronic-circuit >= 12
+      carry electronic-circuit 12 in @289,194 --name steel-chest
+      when have advanced-circuit >= 4
+      carry advanced-circuit 4 in @289,195 --name steel-chest
+    ]
+    [ # the silo's maker: accumulators
+      fulgora_bt: paste out/fulgora_tap.fkp @0,0 ghosts
+      recipe @66,37 assembling-machine-2 accumulator
+      when have iron-plate >= 240
+      carry iron-plate 240 in @69,36 --name steel-chest
+      when have battery >= 600
+      carry battery 600 in @69,37 --name steel-chest
+    ]
+    [ # and the bulk hands, with the last of the gears
+      when made accumulator >= 120
+      recipe @66,37 assembling-machine-2 bulk-inserter
+      when have iron-gear-wheel >= 360
+      carry iron-gear-wheel 360 in @69,36 --name steel-chest
+      when have electronic-circuit >= 360
+      carry electronic-circuit 360 in @69,37 --name steel-chest
+      when have fast-inserter >= 24
+      carry fast-inserter 24 in @69,38 --name steel-chest
+      at +2m
+      when have advanced-circuit >= 24
+      carry advanced-circuit 24 in @69,38 --name steel-chest
+    ]
+    [ when research planet-discovery-fulgora
+      game --file out/cargo_fulgora.lua hub=swallow trip=1
+      game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:spidertron>0 fulgora:quiet>36000
+      game --file spider.lua go -2,-32
+      game --file spider.lua trash unrequested=yes
+      at +1h
+      game --file spider.lua trash unrequested=no
+      fulgora_foldf: game --file spider.lua list
+      at +25m
+      fulgora_latef: game --file spider.lua list
+      when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
+      paste out/fulgora_mark.fkp @0,0 ghosts
+      game --file out/cargo_fulgora.lua hub=swallow trip=0
+      game --file spider.lua drop platform=swallow x=-12 y=2 spiders=0 accumulator=54 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2
+      at +30s
+      game --file spider.lua empty x=-12 y=-4 radius=12
+      at +40s
+      fulgora_yard1f: paste ../spine/out/fulgora_base.fkp @0,0 ghosts on fulgora
+      at +1m
+      game --file spider.lua go 2,-14       # its robots reach 21 cells: the west side first, then the east
+      when built fulgora_yard1f
+      carry logistic-robot 10 in @14,-6 --name roboport on fulgora
+      game --file out/cargo_fulgora.lua pad=-4,-10 trip=2
+      game --file out/cargo_fulgora.lua hub=swallow trip=2
+      game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<1000 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:loaded fulgora:quiet>60
+      fulgora_scrap1: paste ../spine/out/scrap.fkp @0,0 ghosts on fulgora
+      when built fulgora_scrap1
+      game --file out/cargo_fulgora.lua pad=-4,-10 trip=3
+      game --file out/cargo_fulgora.lua hub=swallow trip=3
+      fulgora_works1f: paste ../spine/out/fulgora.fkp @0,0 ghosts on fulgora
+      when built fulgora_works1f
+      game --file out/cargo_fulgora.lua pad=-4,-10 trip=4
+      game --file out/cargo_fulgora.lua hub=swallow trip=4
+      fulgora_silo1f: paste ../spine/out/fulgora_silo.fkp @0,0 ghosts on fulgora
+      when built fulgora_silo1f
+      decon 13,-14,17,-12 on fulgora                # the silo's maker: left standing, it hoards the rockets' parts for a second one
+      decon 14,-11,14,-10 on fulgora
+      game --file out/cargo_fulgora.lua pad=-4,-10 trip=keep
+      game --file out/cargo_fulgora.lua hub=swallow trip=0
+      game --file out/cargo_fulgora.lua hub=swallow trip=keep as=fulgora
+      game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=fulgora as=home2
+      sv_fulgora: save fulgora
+    ]
+  )
+]
 on r1_keep repeat 1m when alert no-research do research concrete flammables low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining
 on r1_guns when research research-speed-2 do research weapon-shooting-speed-1 physical-projectile-damage-1 weapon-shooting-speed-2      # the raid's, before the rocket's; the queue holds seven
 on r1_more when research weapon-shooting-speed-1 do research physical-projectile-damage-2 mining-productivity-1
@@ -959,6 +1180,11 @@ on ship_keep repeat 1m when alert no-research and built sv_m6p do research space
 on m7_keep repeat 1m when alert no-research and built sv_m6s do research space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba
 on m7_boardv repeat 5m when done m7_foldv and stands spidertron >= 1 and built sv_m6s do game --file spider.lua board x=286 y=178
 on m7_upv repeat 10m when done m7_foldv and stands radar < 1 and built sv_m6s do game --file lua/spider.lua launch x=286 y=178 platform=swallow with=spidertron
-on m7_downv repeat 10m when done m7_latev and stands radar < 1 and built sv_m6s do game --file lua/spider.lua drop platform=swallow over=vulcanus x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=230
+on m7_downv repeat 10m when done m7_latev and stands radar < 1 and built sv_m6s do game --file lua/spider.lua drop platform=swallow over=vulcanus x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=190
 on m7_landv repeat 1m when done m7_latev and stands radar < 1 and built sv_m6s do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
+on fulgora_keep repeat 1m when alert no-research and built sv_m7 do research planet-discovery-fulgora electric-energy-accumulators bulk-inserter logistics-2 planet-discovery-gleba
+on fulgora_boardf repeat 5m when done fulgora_foldf and stands radar < 2 and built sv_m7 do game --file spider.lua board x=0 y=-42
+on fulgora_upf repeat 10m when done fulgora_foldf and stands radar < 2 and built sv_m7 do game --file lua/spider.lua launch x=0 y=-42 platform=swallow surface=vulcanus with=spidertron
+on fulgora_downf repeat 10m when done fulgora_latef and stands radar < 2 and built sv_m7 do game --file lua/spider.lua drop platform=swallow over=fulgora x=-12 y=-10 construction-robot=50 logistic-robot=10 cargo-landing-pad=1 roboport=2 lightning-rod=7
+on fulgora_landf repeat 1m when done fulgora_latef and stands radar < 2 and built sv_m7 do game --file spider.lua deploy surface=fulgora x=-12 y=-10 radius=6 label=kit-spider
 end +1800m
