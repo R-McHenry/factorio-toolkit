@@ -1,0 +1,6 @@
+2. path found again while its bay shows yellow: before on_the_path B limit 0 count 1 | recalculated true | then ['on_the_path B limit 0 count 1', 'on_the_path B limit 0 count 1', 'on_the_path B limit 0 count 1', 'on_the_path B limit 0 count 1']
+   10 s later arrive_station A limit 0 count 1
+0. detector with two trains allowed: ticks seen 561
+1. two trains ready d ticks apart for one bay: ticks with two trains counted at a stop {-4: 0, -3: 0, -2: 0, -1: 0, 0: 0, 1: 0, 2: 0, 3: 0, 4: 0} | trains bound for B0 / counted / limit same#-4=1/1/0 same#-3=1/1/0 same#-2=1/1/0 same#-1=1/1/0 same#0=0/1/0 same#1=0/1/0 same#2=0/1/0 same#3=0/1/0 same#4=0/1/0
+3. in step: trips [302, 247, 302, 247, 302, 247, 302, 247] ; ticks with two trains counted at a stop 0 ; locked 0
+72 s

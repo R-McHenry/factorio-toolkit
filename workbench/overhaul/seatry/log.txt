@@ -1,0 +1,139 @@
+   0.000 2026-12-24 01:19:11; Factorio 2.1.28 (build 88205, linux64, headless, space-age)
+   0.048 Operating system: Linux (Ubuntu 24.04)
+   0.048 Program arguments: "/home/user/factorio-2.1.28/factorio/bin/x64/factorio" "--config" "seatry/config.ini" "--mod-directory" "seatry/mods" "--dump-data" 
+   0.048 Config path: /home/user/work/overhaul/seatry/config.ini
+   0.048 Read data path: /home/user/factorio-2.1.28/factorio/data
+   0.048 Write data path: /home/user/work/overhaul/seatry/write [56536/258019MB]
+   0.048 Binaries path: /home/user/factorio-2.1.28/factorio/bin
+   0.064 System info: [CPU: Intel(R) Xeon(R) Processor @ 2.30GHz, 4 cores, RAM: 16087 MB]
+   0.064 Environment: DISPLAY=<unset> WAYLAND_DISPLAY=<unset> DESKTOP_SESSION=<unset> XDG_SESSION_DESKTOP=<unset> XDG_CURRENT_DESKTOP=<unset> SDL_VIDEO_DRIVER=<unset> SDL_ENABLE_STEAM_SCREEN_KEYBOARD=<unset> SteamDeck=<unset> __GL_FSAA_MODE=<unset> __GL_LOG_MAX_ANISO=<unset> __GL_SYNC_TO_VBLANK=<unset> __GL_SORT_FBCONFIGS=<unset> __GL_YIELD=<unset>
+   0.073 Running in headless mode
+   0.073 Audio is disabled
+   0.144 Info ModManager.cpp:455: FeatureFlag: 
+   0.146 Loading mod settings bobinserters 3.0.0 (settings.lua)
+   0.159 Loading mod settings boblibrary 3.0.2 (settings.lua)
+   0.159 Loading mod settings bobenemies 3.0.1 (settings.lua)
+   0.160 Loading mod settings bobores 3.0.1 (settings.lua)
+   0.162 Loading mod settings bobplates 3.0.3 (settings.lua)
+   0.163 Loading mod settings bobassembly 3.0.3 (settings.lua)
+   0.163 Loading mod settings bobelectronics 3.0.1 (settings.lua)
+   0.167 Loading mod settings boblogistics 3.0.3 (settings.lua)
+   0.167 Loading mod settings bobmining 3.0.2 (settings.lua)
+   0.168 Loading mod settings bobpower 3.0.2 (settings.lua)
+   0.171 Loading mod settings bobrevamp 3.0.1 (settings.lua)
+   0.175 Loading mod settings bobtech 3.0.1 (settings.lua)
+   0.175 Loading mod settings bobwarfare 3.0.3 (settings.lua)
+   0.179 Loading mod settings bobmodules 3.0.1 (settings.lua)
+   0.183 Loading mod settings bobvehicleequipment 3.0.1 (settings.lua)
+   0.183 Loading mod settings angelsrefining 2.1.4 (settings.lua)
+   0.184 Loading mod settings angelsaddons-mobility 2.1.2 (settings.lua)
+   0.187 Loading mod settings angelsinfiniteores 2.1.0 (settings.lua)
+   0.191 Loading mod settings angelspetrochem 2.1.4 (settings.lua)
+   0.191 Loading mod settings angelsaddons-storage 2.1.2 (settings.lua)
+   0.196 Loading mod settings angelsbioprocessing 2.1.3 (settings.lua)
+   0.197 Loading mod settings SeaBlock 2.0.0 (settings.lua)
+   0.198 Loading mod settings bobenemies 3.0.1 (settings-updates.lua)
+   0.198 Loading mod settings bobplates 3.0.3 (settings-updates.lua)
+   0.199 Loading mod settings boblogistics 3.0.3 (settings-updates.lua)
+   0.200 Loading mod settings angelsrefining 2.1.4 (settings-updates.lua)
+   0.200 Loading mod settings angelsaddons-mobility 2.1.2 (settings-updates.lua)
+   0.203 Loading mod settings angelspetrochem 2.1.4 (settings-updates.lua)
+   0.207 Loading mod settings angelsaddons-storage 2.1.2 (settings-updates.lua)
+   0.207 Loading mod settings angelssmelting 2.1.2 (settings-updates.lua)
+   0.211 Loading mod settings angelsbioprocessing 2.1.3 (settings-updates.lua)
+   0.215 Loading mod settings SeaBlock 2.0.0 (settings-updates.lua)
+   0.215 Script @__SeaBlock__/settings-updates.lua:23: Error: missing setting angels-disable-bobs-electrolysers
+   0.215 Script @__SeaBlock__/settings-updates.lua:23: Error: missing setting angels-disable-bobs-chemical-plants
+   0.215 Script @__SeaBlock__/settings-updates.lua:23: Error: missing setting angels-enable-acids
+   0.215 Script @__SeaBlock__/settings-updates.lua:23: Error: missing setting angels-enable-converter
+   0.215 Script @__SeaBlock__/settings-updates.lua:23: Error: missing setting angels-starting-resource-base
+   0.215 Script @__SeaBlock__/settings-updates.lua:23: Error: missing setting bobmods-library-technology-cleanup
+   0.215 Script @__SeaBlock__/settings-updates.lua:23: Error: missing setting bobmods-plates-nuclearupdate
+   0.222 Loading mod core 0.0.0 (data.lua)
+   0.256 Loading mod base 2.1.28 (data.lua)
+   0.553 Loading mod bobinserters 3.0.0 (data.lua)
+   0.588 Loading mod boblibrary 3.0.2 (data.lua)
+   0.627 Loading mod bobenemies 3.0.1 (data.lua)
+   0.784 Loading mod bobores 3.0.1 (data.lua)
+   0.847 Loading mod bobplates 3.0.3 (data.lua)
+   0.940 Loading mod bobassembly 3.0.3 (data.lua)
+   1.047 Loading mod bobelectronics 3.0.1 (data.lua)
+   1.146 Loading mod bobgreenhouse 3.0.2 (data.lua)
+   1.246 Loading mod boblogistics 3.0.3 (data.lua)
+   1.442 Loading mod bobmining 3.0.2 (data.lua)
+   1.569 Loading mod bobpower 3.0.2 (data.lua)
+   1.751 Loading mod bobrevamp 3.0.1 (data.lua)
+   1.902 Loading mod bobtech 3.0.1 (data.lua)
+   2.033 Loading mod bobwarfare 3.0.3 (data.lua)
+   2.235 Loading mod bobequipment 3.0.0 (data.lua)
+   2.362 Loading mod bobmodules 3.0.1 (data.lua)
+   2.519 Loading mod bobvehicleequipment 3.0.1 (data.lua)
+   2.708 Loading mod angelsrefining 2.1.4 (data.lua)
+   2.960 Loading mod angelsaddons-mobility 2.1.2 (data.lua)
+   3.156 Loading mod angelsinfiniteores 2.1.0 (data.lua)
+   3.316 Loading mod angelspetrochem 2.1.4 (data.lua)
+   3.549 Loading mod angelsaddons-storage 2.1.2 (data.lua)
+   3.728 Loading mod angelssmelting 2.1.2 (data.lua)
+   3.977 Loading mod angelsbioprocessing 2.1.3 (data.lua)
+   4.220 Loading mod SeaBlock 2.0.0 (data.lua)
+   4.409 Loading mod base 2.1.28 (data-updates.lua)
+   4.622 Loading mod bobinserters 3.0.0 (data-updates.lua)
+   4.794 Loading mod bobenemies 3.0.1 (data-updates.lua)
+   4.968 Loading mod bobores 3.0.1 (data-updates.lua)
+   5.164 Loading mod bobplates 3.0.3 (data-updates.lua)
+   5.382 Loading mod bobassembly 3.0.3 (data-updates.lua)
+   5.590 Loading mod bobelectronics 3.0.1 (data-updates.lua)
+   5.810 Loading mod bobgreenhouse 3.0.2 (data-updates.lua)
+   6.050 Loading mod boblogistics 3.0.3 (data-updates.lua)
+   6.254 Loading mod bobmining 3.0.2 (data-updates.lua)
+   6.450 Loading mod bobpower 3.0.2 (data-updates.lua)
+   6.666 Loading mod bobrevamp 3.0.1 (data-updates.lua)
+   6.867 Loading mod bobtech 3.0.1 (data-updates.lua)
+   7.062 Loading mod bobwarfare 3.0.3 (data-updates.lua)
+   7.264 Loading mod bobequipment 3.0.0 (data-updates.lua)
+   7.486 Loading mod bobmodules 3.0.1 (data-updates.lua)
+   7.743 Loading mod bobvehicleequipment 3.0.1 (data-updates.lua)
+   7.939 Loading mod angelsrefining 2.1.4 (data-updates.lua)
+   8.358 Loading mod angelsaddons-mobility 2.1.2 (data-updates.lua)
+   8.842 Loading mod angelsinfiniteores 2.1.0 (data-updates.lua)
+   9.177 Loading mod angelspetrochem 2.1.4 (data-updates.lua)
+   9.574 Loading mod angelsaddons-storage 2.1.2 (data-updates.lua)
+   9.827 Loading mod angelssmelting 2.1.2 (data-updates.lua)
+  10.016 Loading mod angelsbioprocessing 2.1.3 (data-updates.lua)
+  10.185 Loading mod SeaBlock 2.0.0 (data-updates.lua)
+  10.187 Script @__SeaBlock__/lib.lua:104: Warning : seablock.lib.moveeffect - Effect angels-algae-brown-burning not found in tech angels-bio-processing-green
+  10.187 Script @__SeaBlock__/lib.lua:105: stack traceback:
+	__SeaBlock__/lib.lua:105: in function 'moveeffect'
+	__SeaBlock__/data-updates/algae.lua:14: in main chunk
+	[C]: in function 'require'
+	__SeaBlock__/data-updates.lua:1: in main chunk
+  10.187 Script @__SeaBlock__/lib.lua:104: Warning : seablock.lib.moveeffect - Effect angels-algae-brown-burning-wash not found in tech angels-bio-processing-green
+  10.187 Script @__SeaBlock__/lib.lua:105: stack traceback:
+	__SeaBlock__/lib.lua:105: in function 'moveeffect'
+	__SeaBlock__/data-updates/algae.lua:26: in main chunk
+	[C]: in function 'require'
+	__SeaBlock__/data-updates.lua:1: in main chunk
+  10.187 Script @__boblibrary__/technology-functions.lua:656: stack traceback:
+	__boblibrary__/technology-functions.lua:656: in function 'add_prerequisite'
+	__SeaBlock__/data-updates/building-prerequisites.lua:59: in main chunk
+	[C]: in function 'require'
+	__SeaBlock__/data-updates.lua:2: in main chunk
+  10.187 Script @__boblibrary__/error-functions.lua:19: Prerequisite technology bob-tungsten-alloy-processing does not exist.
+  10.188 Script @__SeaBlock__/lib.lua:164: Warning : seablock.lib.substingredient - can't find recipe : bob-carbon
+  10.188 Script @__SeaBlock__/lib.lua:165: stack traceback:
+	__SeaBlock__/lib.lua:165: in function 'substingredient'
+	__SeaBlock__/data-updates/coal.lua:10: in main chunk
+	[C]: in function 'require'
+	__SeaBlock__/data-updates.lua:5: in main chunk
+  10.188 Script @__SeaBlock__/lib.lua:104: Warning : seablock.lib.moveeffect - Effect angels-pellet-coke not found in tech angels-coal-cracking
+  10.188 Script @__SeaBlock__/lib.lua:105: stack traceback:
+	__SeaBlock__/lib.lua:105: in function 'moveeffect'
+	__SeaBlock__/data-updates/coal.lua:21: in main chunk
+	[C]: in function 'require'
+	__SeaBlock__/data-updates.lua:5: in main chunk
+  10.423 Error Util.cpp:81: Failed to load mod "SeaBlock": __SeaBlock__/data-updates/coal.lua:26: attempt to index field 'bob-carbon' (a nil value)
+stack traceback:
+	__SeaBlock__/data-updates/coal.lua:26: in main chunk
+	[C]: in function 'require'
+	__SeaBlock__/data-updates.lua:5: in main chunk
+  10.432 Goodbye

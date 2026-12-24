@@ -1,0 +1,11 @@
+module Jct box (-2, -14) (15, 15) {
+  l = Literal<file="jct.ent"> @(0, 0)
+}
+module Road box (0, 0) (15, 5) {
+  l = Literal<file="road.ent"> @(0, 0)
+}
+box (-60, -60) (60, 60)
+c = Jct @(0, 0)
+rn = Road @(-2, -15, rot 3)
+re = Road @(16, -2, rot 0)
+rs = Road @(3, 16, rot 1)

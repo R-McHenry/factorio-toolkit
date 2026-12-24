@@ -1,0 +1,8 @@
+early 3585 columns 740 rows
+prices settled to 0.0018 2.0 s
+electromagnetic-plant {'normal': [3246.24, 2952.57, 5208.6], 'uncommon': [33663.63, 30625.32, 54385.9], 'rare': [188936.25, 171873.11, 305259.7]}
+assembling-machine-3 {'normal': [202.75, 145.2, 447.0], 'uncommon': [1537.8, 1263.83, 3416.1], 'rare': [8237.38, 7059.32, 17773.0]}
+speed-module-3 {}
+productivity-module-3 {'normal': [675.71, 514.9, 1144.2], 'uncommon': [3310.19, 1829.73, 8599.3], 'rare': [13722.05, 8740.47, 40080.1]}
+beacon {'normal': [150.98, 92.12, 454.9], 'uncommon': [984.76, 665.83, 3436.3], 'rare': [4574.27, 3177.33, 16595.5]}
+8.5 s

@@ -1,0 +1,17 @@
+5 trains, stations named apart: 504 (state, fatal move) pairs, all of them
+  guard  locked up  72 of 504;  every train had the model's booking in 0
+  204 s
+5 trains, stations named apart: 504 (state, fatal move) pairs, 32 drawn at random
+  none   locked up  32 of 32;  every train had the model's booking in 32
+  half   locked up  16 of 32;  every train had the model's booking in 0
+  late   locked up  32 of 32;  every train had the model's booking in 32
+  35 s
+4 trains, stations called A and B: 144 (state, fatal move) pairs, all of them
+  none   locked up   0 of 144;  every train had the model's booking in 144;  one train or more, not all, at the same spot a minute later: 28
+  guard  locked up   0 of 144;  every train had the model's booking in 0;  one train or more, not all, at the same spot a minute later: 28
+  late   locked up   0 of 144;  every train had the model's booking in 144;  one train or more, not all, at the same spot a minute later: 24
+  253 s
+5 trains, stations called A and B: 504 (state, fatal move) pairs, all of them
+  none   locked up 374 of 504;  every train had the model's booking in 504;  one train or more, not all, at the same spot a minute later: 5
+  guard  locked up   0 of 504;  every train had the model's booking in 0;  one train or more, not all, at the same spot a minute later: 9
+  485 s

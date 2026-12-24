@@ -1,0 +1,9 @@
+module One2 box (0, -4) (13, 1) {
+  l = Literal<file="one2.ent"> @(0, 0)
+}
+module Two2 box (12, -10) (19, -3) {
+  l = Literal<file="two2.ent"> @(0, 0)
+}
+box (-30, -40) (40, 30)
+a = One2 @(0, 0)
+b = Two2 @(0, 0)

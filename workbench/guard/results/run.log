@@ -1,0 +1,22 @@
+4 trains, 10 copies of each, 20 minutes, waits at a stop 0.5 to 5 s
+  none     trips a copy  370.9 (sd 19.6, 349 to 402);  fuel  1083 MJ (sd 31);  locked up 0;  ticks with two trains counted at a stop 0
+  guard    trips a copy  371.0 (sd 19.5, 349 to 402);  fuel  1083 MJ (sd 31);  locked up 0;  ticks with two trains counted at a stop 0
+  through  trips a copy  219.3 (sd 0.5, 219 to 220);  fuel   600 MJ (sd 1);  locked up 0;  ticks with two trains counted at a stop 0
+  guard less none, same seed: +0.1 trips (+0.0%), standard error 0.1 (0.0%)
+  through less none, same seed: -151.6 trips (-40.9%), standard error 6.1 (1.7%)
+  82 s
+5 trains, 10 copies of each, 20 minutes, waits at a stop 0.5 to 5 s
+  none     trips a copy  317.4 (sd 3.0, 314 to 325);  fuel   970 MJ (sd 5);  locked up 0;  ticks with two trains counted at a stop 0
+  guard    trips a copy  316.6 (sd 3.2, 314 to 325);  fuel   968 MJ (sd 5);  locked up 0;  ticks with two trains counted at a stop 0
+  through  trips a copy  223.5 (sd 0.5, 223 to 224);  fuel   587 MJ (sd 2);  locked up 0;  ticks with two trains counted at a stop 0
+  guard less none, same seed: -0.8 trips (-0.3%), standard error 0.2 (0.1%)
+  through less none, same seed: -93.9 trips (-29.6%), standard error 1.0 (0.3%)
+  90 s
+5 trains, 12 copies of each arm, hands for 10 minutes and then 5 without
+  none   locked up 0 of 12;  times a train was struck 265;  trips a copy 241.1 (238 to 245)
+  guard  locked up 0 of 12;  times a train was struck 271;  trips a copy 237.9 (237 to 243)
+  137 s
+4 trains, 12 copies of each arm, hands for 10 minutes and then 5 without
+  none   locked up 0 of 12;  times a train was struck 209;  trips a copy 282.3 (264 to 304)
+  guard  locked up 0 of 12;  times a train was struck 196;  trips a copy 281.8 (262 to 304)
+  116 s

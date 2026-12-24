@@ -1,0 +1,33 @@
+logistic-science-pack 30 things, 35 machines
+5.0 min, logistic-science-pack at 1.25 of the plan
+  angels-ore5-crushed-processing                 6.6 a min, plan at this pace     2.5  x2.64 {'angels-ore5-crushed': 4} -> {'angels-slag': 1, 'bob-lead-ore': 2, 'bob-nickel-ore': 1}
+  angels-ore5-crushed                           12.6 a min, plan at this pace     5.0  x2.52 {'angels-ore5': 2} -> {'angels-ore5-crushed': 2, 'angels-stone-crushed': 1}
+  angels-ingot-lead                              0.4 a min, plan at this pace     0.2  x1.92 {'bob-lead-ore': 24, 'angels-gas-oxygen': 60, 'coal': 0.15} -> {'angels-ingot-lead': 24, 'angels-gas-sulfur-dioxide': 60}
+  angels-dirt-water-separation                   0.8 a min, plan at this pace     0.4  x1.92 {'water': 100} -> {'angels-slag': 1, 'angels-gas-oxygen': 30, 'angels-gas-hydrogen': 40}
+  angels-ore6-crushed-processing                30.0 a min, plan at this pace    19.6  x1.53 {'angels-ore6-crushed': 4} -> {'angels-slag': 1, 'bob-tin-ore': 2, 'bob-quartz': 1}
+  angels-ore6-crushed                           60.0 a min, plan at this pace    39.2  x1.53 {'angels-ore6': 2} -> {'angels-ore6-crushed': 2, 'angels-stone-crushed': 1}
+  angels-ore1-crushed                           77.4 a min, plan at this pace    64.7  x1.20 {'angels-ore1': 2} -> {'angels-ore1-crushed': 2, 'angels-stone-crushed': 1}
+  iron-plate                                    51.4 a min, plan at this pace    43.1  x1.19 {'angels-ore1-crushed': 3} -> {'iron-plate': 2}
+  angels-liquid-molten-tin                       3.0 a min, plan at this pace     2.9  x1.05 {'angels-ingot-tin': 12} -> {'angels-liquid-molten-tin': 120}
+  copper-cable                                  48.2 a min, plan at this pace    46.5  x1.04 {'copper-plate': 1} -> {'copper-cable': 2}
+  angels-plate-tin                               8.8 a min, plan at this pace     8.6  x1.03 {'angels-liquid-molten-tin': 40} -> {'bob-tin-plate': 4}
+  bob-basic-circuit-board                       15.4 a min, plan at this pace    15.0  x1.03 {'bob-wooden-board': 1, 'copper-cable': 3} -> {'bob-basic-circuit-board': 1}
+  angels-ore3-crushed                           35.4 a min, plan at this pace    34.9  x1.02 {'angels-ore3': 2} -> {'angels-ore3-crushed': 2, 'angels-stone-crushed': 1}
+  inserter                                      15.2 a min, plan at this pace    15.0  x1.01 {'iron-gear-wheel': 1, 'bob-basic-circuit-board': 1, 'iron-plate': 1} -> {'inserter': 1}
+  iron-gear-wheel                               34.0 a min, plan at this pace    33.8  x1.01 {'iron-plate': 2} -> {'iron-gear-wheel': 1}
+  logistic-science-pack                         15.0 a min, plan at this pace    15.0  x1.00 {'electronic-circuit': 1, 'transport-belt': 1, 'inserter': 1} -> {'logistic-science-pack': 1}
+  bob-basic-electronic-components               12.0 a min, plan at this pace    12.0  x1.00 {'bob-tinned-copper-cable': 2, 'angels-solid-carbon': 1} -> {'bob-basic-electronic-components': 5}
+  copper-plate                                  23.2 a min, plan at this pace    23.2  x1.00 {'angels-ore3-crushed': 3} -> {'copper-plate': 2}
+  bob-wooden-board                              29.6 a min, plan at this pace    30.0  x0.99 {'wood': 1} -> {'bob-wooden-board': 1}
+  angels-liquid-molten-solder                    0.4 a min, plan at this pace     0.4  x0.96 {'angels-ingot-lead': 12, 'angels-ingot-tin': 12} -> {'angels-liquid-molten-solder': 240}
+  transport-belt                                 7.2 a min, plan at this pace     7.5  x0.96 {'iron-gear-wheel': 2, 'bob-basic-transport-belt': 1, 'bob-tin-plate': 2} -> {'transport-belt': 2}
+  bob-basic-transport-belt                       3.6 a min, plan at this pace     3.8  x0.96 {'iron-gear-wheel': 1, 'iron-plate': 1} -> {'bob-basic-transport-belt': 2}
+  electronic-circuit                            14.4 a min, plan at this pace    15.0  x0.96 {'bob-basic-electronic-components': 4, 'bob-wooden-board': 1, 'bob-solder': 1} -> {'electronic-circuit': 1}
+  angels-solder                                  2.4 a min, plan at this pace     2.5  x0.96 {'angels-liquid-molten-solder': 40} -> {'bob-solder': 6}
+  angels-wire-tin                                4.6 a min, plan at this pace     4.8  x0.96 {'copper-cable': 10, 'bob-tin-plate': 4} -> {'bob-tinned-copper-cable': 5}
+  angels-solid-carbon                            3.6 a min, plan at this pace     4.0  x0.90 {'angels-solid-coke': 2, 'steam': 30} -> {'angels-solid-carbon': 3}
+  angels-solid-coke                              3.6 a min, plan at this pace     4.0  x0.90 {'angels-coal-crushed': 2} -> {'angels-solid-coke': 2}
+  angels-coal-crushed                            3.6 a min, plan at this pace     4.0  x0.90 {'coal': 1} -> {'angels-coal-crushed': 2}
+  angels-steam-water                             2.6 a min, plan at this pace     3.0  x0.87 {'water': 40} -> {'steam': 40}
+  angels-ingot-tin                               1.4 a min, plan at this pace     1.6  x0.86 {'bob-tin-ore': 24, 'coal': 0.15} -> {'angels-ingot-tin': 24}
+end

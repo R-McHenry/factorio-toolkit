@@ -1,0 +1,2 @@
+mid   0.2/s 120x95: solved at try 3, {'modules': 26, 'machines': 52, 'nets': 45, 'looked': 86068, 'shared': 6}, looked at 144225 in all, 22.3 s, 1809 road tiles; NOT ['unrouted n23 no route: routed, but the judge says: m17/laid/7 joins ~n23/p5 (net n23); it is shut out of the area of m15, m16, m17 (M14): a net written outside a module reaches it only at its edge ports, unless the scrip', 'no-route n23 not connected: m17/m0.t0 -> m16/m0.f0: no carrier joins them' in 191.8 s
+end 124

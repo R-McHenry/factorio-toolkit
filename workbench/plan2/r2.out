@@ -1,0 +1,30 @@
+m3 0.5 steps 29
+  start 131.8 min, goal 1.0000, late 0.0000 (1 s)
+     4 s: hoped 113.72, holds at 114.86 (1.0000, late 0.0000), trust 0.25, 165 new ways 
+     7 s: hoped 110.39, holds at 112.61 (1.0000, late 0.0000), trust 0.30, 100 new ways 
+    13 s: hoped 108.94, holds at 114.46 (1.0000, late 0.0000), trust 0.36, 38 new ways no
+    16 s: hoped 110.72, holds at 111.82 (1.0000, late 0.0000), trust 0.14, 5 new ways 
+    19 s: hoped 110.04, holds at 111.14 (1.0000, late 0.0000), trust 0.17, 4 new ways 
+    23 s: hoped 109.16, holds at 110.25 (1.0000, late 0.0000), trust 0.21, 11 new ways 
+    28 s: hoped 108.63, holds at 109.72 (1.0000, late 0.0000), trust 0.25, 1 new ways 
+    32 s: hoped 108.01, holds at 110.18 (1.0000, late 0.0000), trust 0.30, 3 new ways no
+    36 s: hoped 108.82, holds at 109.91 (1.0000, late 0.0000), trust 0.12, 2 new ways no
+    39 s: hoped 109.21, holds at 110.30 (1.0000, late 0.0000), trust 0.05, 0 new ways no
+    42 s: hoped 109.37, holds at 110.46 (1.0000, late 0.0000), trust 0.02, 0 new ways no
+m3 0.5 best 109.72 0.9999999999999966 3.1824549335421165e-13 ways used 297
+mb3 0.5 steps 29
+  start 131.8 min, goal 1.0000, late 0.0000 (2 s)
+     6 s: hoped 113.38, holds at 114.52 (1.0000, late 0.0000), trust 0.25, 204 new ways 
+    10 s: hoped 109.35, holds at 111.55 (1.0000, late 0.0000), trust 0.30, 163 new ways 
+    16 s: hoped 107.61, holds at 109.77 (1.0000, late 0.0000), trust 0.36, 148 new ways 
+    22 s: hoped 105.82, holds at 111.19 (1.0000, late 0.0000), trust 0.40, 93 new ways no
+    25 s: hoped 107.27, holds at 108.34 (1.0000, late 0.0000), trust 0.16, 40 new ways 
+    28 s: hoped 106.38, holds at 107.44 (1.0000, late 0.0000), trust 0.19, 35 new ways 
+    31 s: hoped 105.45, holds at 106.51 (1.0000, late 0.0000), trust 0.23, 12 new ways 
+    35 s: hoped 104.82, holds at 106.93 (1.0000, late 0.0000), trust 0.28, 8 new ways no
+    37 s: hoped 105.58, holds at 106.64 (1.0000, late 0.0000), trust 0.11, 5 new ways no
+    40 s: hoped 105.94, holds at 107.00 (1.0000, late 0.0000), trust 0.04, 5 new ways no
+    42 s: hoped 106.10, holds at 106.10 (1.0000, late 0.0005), trust 0.02, 3 new ways 
+    44 s: hoped 105.99, holds at 105.99 (1.0000, late 0.0006), trust 0.02, 0 new ways 
+    46 s: hoped 105.88, holds at 105.88 (1.0000, late 0.0006), trust 0.03, 0 new ways 
+mb3 0.5 best 105.88 0.9999999999994056 0.00045375137792062097 ways used 181

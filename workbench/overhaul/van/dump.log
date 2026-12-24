@@ -1,0 +1,22 @@
+   0.000 2026-12-24 00:04:38; Factorio 2.1.28 (build 88205, linux64, headless, space-age)
+   0.014 Operating system: Linux (Ubuntu 24.04)
+   0.014 Program arguments: "/home/user/factorio-2.1.28/factorio/bin/x64/factorio" "--config" "van/config.ini" "--mod-directory" "van/mods" "--dump-data" 
+   0.014 Config path: /home/user/work/overhaul/van/config.ini
+   0.014 Read data path: /home/user/factorio-2.1.28/factorio/data
+   0.014 Write data path: /home/user/work/overhaul/van/write [57166/258019MB]
+   0.014 Binaries path: /home/user/factorio-2.1.28/factorio/bin
+   0.025 System info: [CPU: Intel(R) Xeon(R) Processor @ 2.30GHz, 4 cores, RAM: 16087 MB]
+   0.025 Environment: DISPLAY=<unset> WAYLAND_DISPLAY=<unset> DESKTOP_SESSION=<unset> XDG_SESSION_DESKTOP=<unset> XDG_CURRENT_DESKTOP=<unset> SDL_VIDEO_DRIVER=<unset> SDL_ENABLE_STEAM_SCREEN_KEYBOARD=<unset> SteamDeck=<unset> __GL_FSAA_MODE=<unset> __GL_LOG_MAX_ANISO=<unset> __GL_SYNC_TO_VBLANK=<unset> __GL_SORT_FBCONFIGS=<unset> __GL_YIELD=<unset>
+   0.027 Running in headless mode
+   0.027 Audio is disabled
+   0.050 Info ModManager.cpp:455: FeatureFlag: 
+   0.053 Loading mod core 0.0.0 (data.lua)
+   0.067 Loading mod base 2.1.28 (data.lua)
+   0.221 Loading mod base 2.1.28 (data-updates.lua)
+   0.281 Checksum for core: 2148909959
+   0.281 Checksum of base: 3616331504
+   0.448 Prototype list checksum: 2955447631
+   1.548 Info PlayerData.cpp:582: Local player-data.json unavailable
+   1.548 Info GlobalContext.cpp:1349: Resetting config.
+   1.548 Factorio initialised
+   1.593 Goodbye

@@ -1,0 +1,17 @@
+84 modules, 4916 tiles in one of each; field 10200
+   try 0 angels-solid-coke at (27, 0): closed in, 85 places
+try 2: {'modules': 36, 'machines': 43, 'nets': 56, 'looked': 89004, 'shared': 10}, all tries looked at 123784, 6.6 s
+NOT complete, 8 problems
+   80.3 s
+   unrouted n24 no route: routed, but the judge says: m19/laid/12 joins ~n24/p3 (net n24); it is shut out of the area of m18, m19 (M14): a net written outside a module reaches it only at its edge ports, unless the script na
+   no-route n24 not connected: m19/m0.t0 -> m18/m0.f0: no carrier joins them
+   short m18/m0.f0 net n24 (its part m18/x0) asked 10/s, the route can carry 0/s there
+   short m19/m0.t0 net n24 (its part m19/y0) asked 10/s, the route can carry 0/s there
+   unrouted n43 no route: no pipe route joins @m26.i1.a/p to @m34.o1.a/p; it is shut out of the area of m12, m26, m34 (M14): a net written outside a module reaches it only at its edge ports, unless the script names it in Op
+   no-route n43 not connected: m34/m0.t1 -> m26/m0.f1: no carrier joins them
+   short m26/m0.f1 net n43 (its part m26/x1) asked 7.5/s, the route can carry 0/s there
+   short m34/m0.t1 net n43 (its part m34/y1) asked 7.5/s, the route can carry 0/s there
+try 3: {'modules': 40, 'machines': 51, 'nets': 55, 'looked': 45774, 'shared': 12}, all tries looked at 169558, 90.4 s
+complete
+   48.8 s
+end 0

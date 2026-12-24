@@ -1,0 +1,9 @@
+kinds: start 106.17 min, kind (4, 3)
+     32 s, 3 tried: 103.37 min, kind (3, 3), 30 steps, extra ['automation-3', 'effect-transmission', 'electric-mining-drill']
+     47 s, 4 tried: 99.34 min, kind (3, 3), 29 steps, extra ['automation-3', 'effect-transmission', 'electric-mining-drill', 'nuclear-fuel-reprocessing', 'nuclear-power', 'uranium-mining', 'uranium-processing']
+     62 s, 5 tried: 95.94 min, kind (3, 3), 29 steps, extra ['automation-3', 'effect-transmission', 'electric-mining-drill', 'uranium-mining', 'uranium-processing']
+     93 s, 7 tried: 95.42 min, kind (3, 3), 30 steps, extra ['automation-3', 'effect-transmission', 'electric-mining-drill', 'uranium-mining', 'uranium-processing']
+    122 s, 10 tried: 95.37 min, kind (3, 3), 30 steps, extra ['automation-3', 'effect-transmission', 'electric-mining-drill', 'uranium-mining', 'uranium-processing']
+    204 s, 26 tried: 95.27 min, kind (3, 3), 30 steps, extra ['automation-3', 'effect-transmission', 'electric-mining-drill', 'uranium-mining', 'uranium-processing']
+    234 s, 31 tried: 95.16 min, kind (3, 3), 31 steps, extra ['automation-3', 'effect-transmission', 'electric-mining-drill', 'uranium-mining', 'uranium-processing']
+kinds: best 95.16 after 43 tried, 21 cut short, 7 better, 0 failed solves, kinds (3, 3): 95.2, (4, 3): 103.9
