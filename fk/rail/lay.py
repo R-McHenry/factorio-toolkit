@@ -127,6 +127,11 @@ class _Lay:
             self.say("no-track", t.net, f"{self.name(t)} has {why}", t,
                      advice="write lines of two ports, or stand a module with the junction between them")
             return rec(FAILED, reason=why)
+        if len({len(self.d.rail_ports[p].tracks) for p in t.ports}) > 1:
+            why = "one of its ports has one track and the other two"
+            self.say("no-track", t.net, f"{self.name(t)}: {why} (RL10)", t,
+                     advice="stand a module between them that goes from two tracks to one")
+            return rec(FAILED, reason=why)
         (a, a_in), (b_in, b) = at[0], at[1]
         two = len(self.d.rail_ports[t.ports[0]].tracks) == 2
         try:
@@ -183,7 +188,7 @@ class _Lay:
             n = nets.get((j.x, j.y, j.h % 8))
             if j in done or n is None:
                 continue
-            here = [k for f in (j, j.back) for g in (False, True) for k in [self.ways.signals.get(T.signal(f, g))] if k]
+            here = [k for k in (self.ways.signal(j), self.ways.signal(j.back)) if k]
             who = f"{self.out[j][2]} and {self.into[j][2]}".replace(" .", " ").lstrip(".")
             if here:
                 self.say("track-signal", n, f"{here[0]} stands where {who} meet: the toolkit stands the signals at a rail "

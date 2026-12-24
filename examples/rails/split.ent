@@ -1,0 +1,10 @@
+straight-rail 0,1 E
+straight-rail 2,1 E
+straight-rail 4,1 E
+straight-rail 6,1 E
+straight-rail 8,1 E
+straight-rail 10,1 E
+straight-rail 12,1 E
+curved-rail-a 1,1 SE
+half-diagonal-rail 6,3 SE
+curved-rail-a 12,4 NW

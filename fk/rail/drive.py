@@ -20,7 +20,7 @@ class Ways:
             if cat.is_rail(e.name):
                 self.lay(key, P.piece_of(e, node, cat))
             elif e.name in SIGNALS:
-                self.signals[(*cat.centre_of(e.name, e.piece.xy(node), e.piece.dir(node)), e.piece.dir(node))] = key
+                self.signals[P.centre(e, node, cat)] = key
 
     def lay(self, key, p):
         try:
@@ -33,7 +33,7 @@ class Ways:
 
     def signal(self, j):
         """The signal a train crossing ``j`` obeys, or None."""
-        return self.signals.get(T.signal(j)) or self.signals.get(T.signal(j, facing=True))
+        return next((self.signals[at] for at in T.places(j) if at in self.signals), None)
 
     def shut(self, j):
         """The signal that lets no train cross ``j`` this way: one for the other way alone."""

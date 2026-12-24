@@ -65,10 +65,6 @@ def track(el, st, file, path):
     if len(ports) != len(set(ports)):
         el.find("rail-net", net, "a line of a train net names a port once", st.line, file)
     ports = tuple(dict.fromkeys(ports))
-    if len({len(el.rail_ports[p].tracks) for p in ports}) > 1:
-        el.find("rail-net", net, "a line joins ports of one kind, all of one track or all of two: "
-                + ", ".join(f"{p} has {len(el.rail_ports[p].tracks)}" for p in ports), st.line, file,
-                advice="a module that goes from two tracks to one stands between them")
     if ports:
         el.tracks.append(M.Track(net, path, ports, st.wait, line=st.line, file=file))
 
@@ -149,43 +145,31 @@ def _way(a, b, ports, on):
 
 def _grid(el):
     """RL2: every rail and rail port on the two-tile grid."""
-    off = {}                                            # instance path -> the moves its rails ask for
-
-    def add(inst, want):
-        while inst:
-            off.setdefault(inst, set()).add(want)
-            inst = inst.rsplit("/", 1)[0] if "/" in inst else ""
-    rail_of = {}
+    moves, seen = [], {}
     for key, e in el.entities.items():
         if el.cat.is_rail(e.name):
-            p = P.piece_of(e, el.root, el.cat)
-            owner = key.rsplit("/", 1)[0]
-            add(owner, T.off_grid(p))
-            rail_of.setdefault(owner, f"its {e.name} at {e.piece.xy(el.root)[0]},{e.piece.xy(el.root)[1]}")
+            owner, (x, y) = key.rsplit("/", 1)[0], e.piece.xy(el.root)
+            moves.append((owner, T.off_grid(P.piece_of(e, el.root, el.cat))))
+            seen.setdefault(owner, f"its {e.name} at {x},{y}")
     for p in el.rail_ports.values():
-        j = P.joints(p, el.root)[0][1]
-        want = T.off_joint(j)
-        add(p.instance, want)
-        rail_of.setdefault(p.instance, f"its rail port {p.name}")
+        want = T.off_joint(P.joints(p, el.root)[0][1])
+        moves.append((p.instance, want))
+        seen.setdefault(p.instance, f"its rail port {p.name}")
         if want != (0, 0) and not p.instance:
             (x, y), side = p.tracks[0][2][0].at(el.root)
             el.find("rail-grid", p.path, f"the rail port {p.name} is off the two-tile grid the game stands "
-                    f"rails on (RL2)", p.line, p.file, advice=f"write it at @({x + want[0]}, {y + want[1]}, {side})")
-    bad = {i for i, s in off.items() if s != {(0, 0)}}
-    for i in sorted(bad):
-        if len(off[i]) > 1:
-            if not any(b.startswith(i + "/") for b in bad):
-                el.find("rail-grid", i, "its rails are on no one grid of two tiles: some are a tile off the "
-                        "others (RL2)", el.instances[i].line, _file(el, i))
-            continue
-        if any(i.startswith(b + "/") and len(off[b]) == 1 for b in bad):
-            continue                                    # the instance round it is a tile off, all of it
+                    "rails on (RL2)", p.line, p.file, advice=f"write it at @({x + want[0]}, {y + want[1]}, {side})")
+    for i, by in P.blame(moves):
         inst = el.instances[i]
-        dx, dy = next(iter(off[i]))
+        if by is None:
+            el.find("rail-grid", i, "its rails are on no one grid of two tiles: some are a tile off the "
+                    "others (RL2)", inst.line, _file(el, i))
+            continue
+        dx, dy = by
         if inst.parent and el.root.find(f"{el.root.name}/{inst.parent}").to_world().rot % 2:
             dx, dy = dy, dx
         turn = f", rot {inst.at.rot}" if inst.at.rot else ""
-        what = next(v for k, v in rail_of.items() if k == i or k.startswith(i + "/"))
+        what = next(v for k, v in seen.items() if k == i or k.startswith(i + "/"))
         el.find("rail-grid", i, f"{i} stands at {inst.at.x},{inst.at.y}, which puts {what} off the "
                 "two-tile grid the game stands rails on: the game would move them by a tile (RL2)",
                 inst.line, _file(el, i), advice=f"@({inst.at.x + dx}, {inst.at.y + dy}{turn})")

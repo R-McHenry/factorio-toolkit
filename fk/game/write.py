@@ -322,6 +322,14 @@ def paste(game, layout, at=(0, 0, 0), *, name: str = "", ghosts: bool | None = N
     want = placed(layout, at)
     pasted = tuple((tuple(want.xy(e)), e.name, k) for k, e in sorted(want.entities.items()))
     by = name or layout.name or "paste"
+    from ..rail.ports import off_grid
+    off = off_grid(want, catalog)
+    if off:                                             # RL2: the game would move the rails, not the signals
+        (dx, dy), rot = off[0][1], f",{at[2]}" if len(at) > 2 and at[2] else ""
+        return _finish(game, "paste", {"name": by, "at": list(at), "entities": 0}, by=by, findings=(Finding(
+            "rail-grid", by, f"{len(off)} rails would stand off the two-tile grid of the game, {off[0][0]} among "
+            "them: nothing pasted (RL2)", step="paste", advice=f"@{at[0] + dx},{at[1] + dy}{rot}"),),
+            lines=(f"paste {by}: not pasted, its rails would be off the grid",))
     if not want.entities:
         return _finish(game, "paste", {"name": by, "at": list(at)}, by=by)
     sending, cut = _with_pole_set(game, layout, at, want, catalog)

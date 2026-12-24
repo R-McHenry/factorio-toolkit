@@ -93,7 +93,7 @@ def overlap(p, q) -> bool:
 
 def hits(p, x, y) -> bool:
     """Whether a signal centred at (x, y) collides with piece ``p``."""
-    return turn(x - p.x, y - p.y, -(p.d // 4) % 4) in D.HITS[p.name, p.d % 4]
+    return turn(x - p.x, y - p.y, -(p.d // 4) % 4) in D.HITS.get((p.name, p.d % 4), ())
 
 
 def signal(j, facing=False):
@@ -101,6 +101,11 @@ def signal(j, facing=False):
     signal of a track used both ways."""
     x, y, d = D.OPPOSITE[(j[2] + 8) % 16] if facing else D.SIGNAL[j[2]]
     return j[0] + x, j[1] + y, d
+
+
+def places(j):
+    """Every place a signal that a train crossing ``j`` obeys may stand: its centre and direction."""
+    return [(j[0] + x, j[1] + y, d) for x, y, d in D.PLACES[j[2]]]
 
 
 _ENDS = {(n, d): (Joint(-px, -py, (h + 8) % 16), Joint(gx - px, gy - py, gh))

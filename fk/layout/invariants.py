@@ -3,7 +3,9 @@
 The writer refuses a layout that breaks one, and this is the only thing that stops a compile by
 itself. The invariants are:
 
-- two entities on one cell (two rail pieces may share one: the game builds them overlapping);
+- two entities on one cell (two rail pieces may share one: the game builds them overlapping; a rail
+  signal may share one with a rail where the game lets it, as measured: RL3);
+- a rail off the two-tile grid (RL2);
 - an entity outside its module's area (the owner instance's ``InstRec.area``, placed by the
   record's origin and turn); and any entity, the player's, a route's or a cover's, outside the
   design's own area (``Layout.area``, the top level's ``box``: M13) when the layout states one;
@@ -38,6 +40,9 @@ CARRIERS = ("transport-belt", "underground-belt", "splitter", "inserter", "pipe"
             "pipe-to-ground", "pump", "loader")
 #: the carriers with two lanes, whose ``net`` may name a net per lane (``iron|copper``)
 LANE_KINDS = ("transport-belt", "underground-belt", "splitter", "loader")
+
+#: what stands beside rails, and may share a cell with one (RL3)
+SIGNALS = ("rail-signal", "rail-chain-signal")
 
 _ATTR_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.\-]*")
 _SPACE = re.compile(r"\s")
@@ -193,7 +198,9 @@ def invariants(layout, catalog) -> tuple:
             other = taken.get(c)
             if other is not None:
                 pair = (e.name, layout.entities[other].name)
-                if not (any(catalog.is_rail(n) for n in pair) and all(catalog.is_rail(n) or n in ("rail-signal", "rail-chain-signal") for n in pair)):  # PROBE
+                # rails cross, and a signal beside a rail is measured below (RL3)
+                rails = sum(catalog.is_rail(n) for n in pair)
+                if not (rails == 2 or rails and any(n in SIGNALS for n in pair)):
                     out.append(_bad(key, f"cell {c[0]},{c[1]} is already {other}"))
             else:
                 taken[c] = key
@@ -206,7 +213,41 @@ def invariants(layout, catalog) -> tuple:
                 out.append(_bad(key, f"{e.name} at {', '.join(f'{x},{y}' for x, y in off[:4])}"
                                      + (" ..." if len(off) > 4 else "")
                                      + f" is outside the design's area {top_text}"))
+    if catalog is not None:
+        out += _rails(layout, catalog)
     return tuple(out)
+
+
+def _rails(layout, catalog) -> list:
+    """RL2: rails off the two-tile grid; RL3: signals that stand on a rail."""
+    if not any(catalog.is_rail(e.name) for e in layout.entities.values()):
+        return []
+    from ..rail import ports, track
+    out, off = [], dict(ports.off_grid(layout, catalog))
+    moves = [(key_owner(k), off.get(k, (0, 0))) for k, e in layout.entities.items() if catalog.is_rail(e.name)]
+    for path, by in ports.blame(moves) if off else ():
+        rec = layout.insts.get(path)
+        to = "" if by is None or rec is None or "/" in path else \
+            f": the nearest place for {path} is @({rec.x + by[0]}, {rec.y + by[1]}{f', rot {rec.rot}' if rec.rot else ''})"
+        out.append(_bad(path, "its rails are off the two-tile grid the game stands rails on" + to))
+    near = {}                                           # a square of 8 cells -> the rails in and about it
+    signals = []
+    for key, e in layout.entities.items():
+        if e.piece.node is not layout.node or not catalog.has_entity(e.name):
+            continue
+        if catalog.is_rail(e.name):
+            p = ports.piece_of(e, layout.node, catalog)
+            for i in (-1, 0, 1):
+                for k in (-1, 0, 1):
+                    near.setdefault((p.x // 8 + i, p.y // 8 + k), []).append((key, p))
+        elif e.name in SIGNALS:
+            signals.append((key, *ports.centre(e, layout.node, catalog)[:2]))
+    for key, x, y in sorted(signals):
+        for other, p in near.get((int(x // 8), int(y // 8)), ()):
+            if track.hits(p, x, y):
+                out.append(_bad(key, f"the signal stands on the rail {other}: the game would not let it"))
+                break
+    return out
 
 
 def _top_frame(layout):
