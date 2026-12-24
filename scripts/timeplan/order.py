@@ -97,8 +97,7 @@ def shorten(P: Program, T, p, clock, *, reach=0.5, near=0.05, twice=True, say=No
     flat = 0
     while clock.left > 0 and reach > 0.01:
         try:
-            if P.spread(p):
-                p = P.solve(T, p.dt)
+            grown = P.spread(p)                         # its factory asks for longer ways: ``p`` no longer counts
             hoped = P.solve(T, p.dt, p.N, reach)
             if P.price(hoped):                          # ways with modules that would pay
                 hoped = P.solve(T, p.dt, p.N, reach)
@@ -110,6 +109,13 @@ def shorten(P: Program, T, p, clock, *, reach=0.5, near=0.05, twice=True, say=No
             reach *= 0.4
             continue
         want, have = p.merit - hoped.merit, p.merit - got.merit
+        if grown:
+            if say:
+                say(f"    {clock.spent:5.1f} s: longer ways: hoped {hoped.merit:.2f}, got {got.merit:.2f} ({got.minutes:.1f} min, "
+                    f"{got.owed:.3f} owed, {got.done:.3f} of the goal), reach {reach:.2f}")
+            reach = min(0.5, reach * (1.0 if got.merit - hoped.merit < 0.05 * hoped.minutes else 0.7))
+            p = got
+            continue
         if say:
             say(f"    {clock.spent:5.1f} s: {p.merit:.2f} min, hoped {hoped.merit:.2f}, got {got.merit:.2f} "
                 f"({got.minutes:.1f} min, {got.owed:.3f} owed, {got.done:.3f} of the goal), reach {reach:.2f}")
@@ -140,10 +146,10 @@ def cut_long(P: Program, T, p, steps):
 
 def settle(P: Program, p, sound=lambda q: True):
     """The plan with every debt paid: its lengths stretched as little as it takes, with nothing done that
-    need not be, and ``sound(plan)``: what the audit says of it. None where 30% does not do; one that
+    need not be, and ``sound(plan)``: what the audit says of it. None where three times as long does not do; one that
     holds here and is not sound is given back all the same, for the audit to name what is wrong."""
     grow, q, held = 1.0005, None, None
-    while grow < 1.3:
+    while grow < 3.0:
         try:
             P.spread(q or p, more=True)
             q = P.solve(p.T, p.dt * grow, neat=q or p)
