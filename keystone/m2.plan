@@ -29,7 +29,7 @@ p: paste out/m2_ports.fkp @0,0 ghosts
   at +4m
   when have copper-plate >= 260
   carry copper-plate 250 in @150,178 --name passive-provider-chest
-  when made gun-turret >= 140 and made firearm-magazine >= 1150 and research physical-projectile-damage-2
+  when made gun-turret >= 146 and made firearm-magazine >= 1150 and research physical-projectile-damage-2
   save m2w
   game --file spider.lua requests gun-turret=56 firearm-magazine=800 construction-robot=24
   at +3m
@@ -233,30 +233,32 @@ p: paste out/m2_ports.fkp @0,0 ghosts
   game --file spider.lua go 300,0 140,150
   save m2
 ]
-[ when built w and research gun-turret      # the standing guards take the works' first 84 turrets
+[ when built w and research gun-turret      # the standing guards take the works' first 90 turrets
   h0: paste out/guns12.fkp @312,-60 ghosts force
   game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=8
   h1: paste out/guns12.fkp @266,-73 ghosts force
   game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=8
-  e0: paste out/guns6.fkp @90,-44 ghosts force
+  e0: paste out/guns6.fkp @-66,35 ghosts force
+  game --file lua/arm.lua -67,34,-61,38 firearm-magazine=5
+  e1: paste out/guns6.fkp @90,-44 ghosts force
   game --file lua/arm.lua 89,-45,95,-41 firearm-magazine=5
-  e1: paste out/guns6.fkp @170,-62 ghosts force
+  e2: paste out/guns6.fkp @170,-62 ghosts force
   game --file lua/arm.lua 169,-63,175,-59 firearm-magazine=5
-  e2: paste out/guns6.fkp @20,-42 ghosts force
+  e3: paste out/guns6.fkp @20,-42 ghosts force
   game --file lua/arm.lua 19,-43,25,-39 firearm-magazine=5
-  e3: paste out/guns6.fkp @-66,30 ghosts force
+  e4: paste out/guns6.fkp @-66,30 ghosts force
   game --file lua/arm.lua -67,29,-61,33 firearm-magazine=5
-  e4: paste out/guns6.fkp @-50,95 ghosts force
+  e5: paste out/guns6.fkp @-50,95 ghosts force
   game --file lua/arm.lua -51,94,-45,98 firearm-magazine=5
-  e5: paste out/guns6.fkp @20,125 ghosts force
+  e6: paste out/guns6.fkp @20,125 ghosts force
   game --file lua/arm.lua 19,124,25,128 firearm-magazine=5
-  e6: paste out/guns6.fkp @120,172 ghosts force
+  e7: paste out/guns6.fkp @120,172 ghosts force
   game --file lua/arm.lua 119,171,125,175 firearm-magazine=5
-  e7: paste out/guns6.fkp @215,0 ghosts force
+  e8: paste out/guns6.fkp @215,0 ghosts force
   game --file lua/arm.lua 214,-1,220,3 firearm-magazine=5
-  e8: paste out/guns6.fkp @40,60 ghosts force
+  e9: paste out/guns6.fkp @40,60 ghosts force
   game --file lua/arm.lua 39,59,45,63 firearm-magazine=5
-  e9: paste out/guns6.fkp @130,9 ghosts force
+  e10: paste out/guns6.fkp @130,9 ghosts force
   game --file lua/arm.lua 129,8,135,12 firearm-magazine=5
 ]
 [ decon 19,0,19,0                          # chests: the bench that makes them (make_chestbench.py) starts from the yard's idle one
@@ -274,7 +276,7 @@ p: paste out/m2_ports.fkp @0,0 ghosts
   paste out/copper_tap.fkp @0,0 ghosts        # plates for the turrets off R1's copper belt, idle now that its robots are made
   paste out/silotaps.fkp @0,0 ghosts          # brick and steel for the silo gather in the robots' stock from here on (make_siloworks.py)
 ]
-[ when made gun-turret >= 140             # copper for the far copper's own 72 turrets, made while the raid is on
+[ when made gun-turret >= 146             # copper for the far copper's own 72 turrets, made while the raid is on
   at +4m
   when have copper-plate >= 260
   carry copper-plate 250 in @150,178 --name passive-provider-chest

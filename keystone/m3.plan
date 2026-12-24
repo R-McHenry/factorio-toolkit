@@ -1,5 +1,34 @@
 # M0 and M3 from ghosts, by M2's robots out of what the base makes: the reactor's other half, then the far copper and coal.
 from m2
+[ # guards: rounds for every turret that holds fewer than 12 (written by make_raid.py)
+  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=20 below=12
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=20 below=12
+  game --file lua/arm.lua -67,34,-61,38 firearm-magazine=20 below=12
+  game --file lua/arm.lua 89,-45,95,-41 firearm-magazine=20 below=12
+  game --file lua/arm.lua 169,-63,175,-59 firearm-magazine=20 below=12
+  game --file lua/arm.lua 19,-43,25,-39 firearm-magazine=20 below=12
+  game --file lua/arm.lua -67,29,-61,33 firearm-magazine=20 below=12
+  game --file lua/arm.lua -51,94,-45,98 firearm-magazine=20 below=12
+  game --file lua/arm.lua 19,124,25,128 firearm-magazine=20 below=12
+  game --file lua/arm.lua 119,171,125,175 firearm-magazine=20 below=12
+  game --file lua/arm.lua 214,-1,220,3 firearm-magazine=20 below=12
+  game --file lua/arm.lua 39,59,45,63 firearm-magazine=20 below=12
+  game --file lua/arm.lua 129,8,135,12 firearm-magazine=20 below=12
+  at +25m
+  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=20 below=12
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=20 below=12
+  game --file lua/arm.lua -67,34,-61,38 firearm-magazine=20 below=12
+  game --file lua/arm.lua 89,-45,95,-41 firearm-magazine=20 below=12
+  game --file lua/arm.lua 169,-63,175,-59 firearm-magazine=20 below=12
+  game --file lua/arm.lua 19,-43,25,-39 firearm-magazine=20 below=12
+  game --file lua/arm.lua -67,29,-61,33 firearm-magazine=20 below=12
+  game --file lua/arm.lua -51,94,-45,98 firearm-magazine=20 below=12
+  game --file lua/arm.lua 19,124,25,128 firearm-magazine=20 below=12
+  game --file lua/arm.lua 119,171,125,175 firearm-magazine=20 below=12
+  game --file lua/arm.lua 214,-1,220,3 firearm-magazine=20 below=12
+  game --file lua/arm.lua 39,59,45,63 firearm-magazine=20 below=12
+  game --file lua/arm.lua 129,8,135,12 firearm-magazine=20 below=12
+]
 [ decon 92,111,92,112                     # the mall's iron end dripped onto its brick (l1.plan does this too)
   decon 92,114,92,115
   at +40s
