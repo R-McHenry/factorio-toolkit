@@ -46,6 +46,11 @@ What a thousand units of pollution **that nests have taken up** cost with no res
 The later the enemy, the more pollution one attacker costs it, so mines get cheaper with time while rounds without research get dearer: two dozen times as many yellow magazines from the start to the end. By then
 a factory that has only yellow rounds pollutes more by making them than they answer for.
 
+## Mines alone as a wall, and against nests
+
+The brief that came of it is `docs/LANDMINES.md`. `strips.py` prints which depths of field held one wave (`strips.jsonl`), `again.py` sends ten waves with robots putting mines back (`again.jsonl`, on the siege of the combat study),
+`buildings.py` lays mines against nests and worms.
+
 ## What is not in it
 
 Turrets and walls themselves, repairs, what falls, and nests that are cleared or that spread. Pollution comes from the start, not from mines far out that may lie nearer to nests. Fire and lasers, which `combat/README.md` finds cheap, are

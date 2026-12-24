@@ -11,6 +11,7 @@ A step is three files:
     compile   a make script: elaborate, route, judge, covers, write_layout, growing a layout
     plan      the plan language: blocks, waits, conditions, actions, saves
     capital   what you own, how much of it works, and how fast it grows
+    mines     defence: why land mines come first, how many and how to lay them
     errors    what a finding means and what usually fixes it
     tools     calls that answer questions (ratio, rates, bill, raw cost), looking at a game
 

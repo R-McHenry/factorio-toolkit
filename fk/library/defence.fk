@@ -2,7 +2,7 @@
 #
 # Robots are what fight for a force without characters: they construct what a paste pastes and, once a
 # turret or a mine is destroyed, its ghost if the force leaves ghosts of what dies. Landmines are
-# the cheap way: robots construct them from stock and construct them again after they go off. A plan sees what
+# the defence to build first (`fk help mines`: 3 raw units a tile of front hold 200 biters up to evolution 0.7 with no turret): robots construct them from stock and construct them again after they go off. A plan sees what
 # was lost and what waits for material by its alerts (`alert lost land-mine >= 1`, `alert
 # no-material`, K25) and keeps mines in stock (`have land-mine >= 50`).
 #
