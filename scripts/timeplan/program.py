@@ -370,14 +370,16 @@ class Program:
                 out.append((np.array(js), float(many) + sum(have.get(self.kinds[j], 0) for j in js)))
         return out
 
-    def spread(self, p) -> bool:
-        """With ``carry``: how far an item goes in each step, from what stands in the plan ``p``. True
-        where that is further than ``p`` was solved with, so that it must be solved again to hold."""
+    def spread(self, p, more=False) -> bool:
+        """With ``carry``: how far an item goes in each step, from what stands in the plan ``p`` (``more``:
+        and no less than before, so that solving again comes to an end). True where that is further than
+        ``p`` was solved with: it must be solved again to hold."""
         if not self.carry:
             return False
         near = not self.far_enough(p)
         tiles = np.array([k.tiles for k in self.w.kinds.values()])
-        self.far = np.array([way_across(a) for a in p.N @ tiles])
+        far = np.array([way_across(a) for a in p.N @ tiles])
+        self.far = np.maximum(far, self.far) if more else far
         return near
 
     def far_enough(self, p) -> bool:

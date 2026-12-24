@@ -149,7 +149,7 @@ def helpers(need, state, allow, without, goal, learn) -> dict:
 # -- the plan ------------------------------------------------------------------------------------------------
 
 def plan(goal, state: State | None = None, *, place=None, allow=ALLOW, without=(), extras=None,
-         carry=True, well=200.0, seconds=90.0, search=0.0, seed=1, say=None) -> Timetable:
+         carry=True, well=200.0, seconds=100.0, search=0.0, seed=1, say=None) -> Timetable:
     """The timetable that meets ``goal`` (``"rocket-part=100"``, a technology's name, or {item: how
     many}) soonest from ``state`` (default a bare character).
 
@@ -186,7 +186,8 @@ def plan(goal, state: State | None = None, *, place=None, allow=ALLOW, without=(
     share = helpers(need, state, allow, without, items, learn)
     data, asked, better = find.find(items, learn, state, need=need, share=share, extras=extras, allow=allow,
                                     without=without, place=place, carry=carry, well=well, seconds=seconds,
-                                    search=search, seed=seed, say=say)
+                                    search=search, seed=seed, say=say,
+                                    sound=lambda x: not audit(_short(x)))
     data = _short(data)
     broken = audit(data)
     if broken:

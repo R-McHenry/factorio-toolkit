@@ -5840,8 +5840,11 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
   twentieth of the player's time.
 - **An inserter better than the first moves nothing before its technology.** The audit found the program feeding machines with fast
   inserters nobody had. It also found the last thousandths of a machine lost in writing the plan down.
-- **Carrying is on by itself**: 0 minutes for a rocket, 15 of 126 for 20,000 processing units.
+- **Carrying is on by itself**: nothing for a rocket, 15 minutes of 126 for 20,000 processing units.
 - **Checked against the older plans.** The base game alone (facts read without Space Age), a rocket of 100 parts, half a second a
-  thing: 79.6 minutes, where the plans it grew from had 89.9 after a long search. Part of that is their rocket silo at 3.99 MW.
+  thing: 79.8 minutes in two minutes of looking, where the plans it grew from had 89.9 after a long search. Part of that is their rocket
+  silo at 3.99 MW.
+- **What the audit lets pass:** three parts in ten thousand, and a lack under a hundredth of an item: the solver's own exactness. A
+  plan it refuses is stretched a little and tried again before the refusal is shown.
 - **Whole machines, places and travel are not in it.** Nor quality, recycling, nuclear power (the kit's plant counts as power that is
   there) and other planets.
