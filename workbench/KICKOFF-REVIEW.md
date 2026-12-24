@@ -46,16 +46,17 @@ There were at least six versions in a little over two hours, each a patch on the
 | what | in the goal |
 |---|---|
 | Planned nearly all the way; the real run comes at the end; no pressure, ten hours is fine | 1, 5 |
-| Both ends: from the opening, and backward from winning | 2 |
+| **The main idea: any part of the plan can be worked on at any moment. No wording may suggest that the work moves forward through the game** | 2, and checked everywhere |
+| Both ends: from the opening, and backward from winning | 1, 2 |
 | A much larger ship, late technology, railguns | 2 |
 | All the research that ship needs, and factories sized to deliver in a reasonable time, which the run chooses | 2 |
 | A sense of what lies between; the ends connected, in a hand plan that is easy to fill out completely | 3 |
 | A cycle, not a gate: factories are small pieces fitted in gradually, and what each one teaches goes back into the whole plan | 3 |
 | Free to design a factory of any stage, with free items | 3, 4 |
-| Now and then skip ahead: a whole base pasted down as if the game had gone to plan, to see how it runs | 4, and how in `REFERENCE.md` |
-| And from such a base, how long it takes to build the next, larger one | 4, and how in `REFERENCE.md` |
+| Now and then try a whole base from anywhere in the plan, pasted down as the plan says it should stand, to see how it runs | 4, and how in `REFERENCE.md` |
+| And from such a base, how long it takes to build the larger one that rests on it | 4, and how in `REFERENCE.md` |
 | Finished modules as the pieces of the final plan | 3 |
-| Each thing resting on what comes before it | 5 |
+| Each stage resting on others that really give what it needs | 5 |
 | No list of first steps, no waiting for approval | left out on purpose |
 | The other three runs, fair play, setup, how to report | `REFERENCE.md` |
 | Port mating | nowhere, on purpose |
