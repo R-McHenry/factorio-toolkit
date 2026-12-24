@@ -7,7 +7,7 @@ src = open(os.path.join(HERE, S, "out", "cargo_vulcanus.lua")).read()
 GUNS, PODS, EACH = 190, 2, 9      # the first fight takes 140 turrets with nine rounds each at damage 5 (lab/worm.sh: 112 win with 60 left, 84 lose); the second 112 with ten
 ROUNDS = PODS * 800      # a cargo pod holds ten stacks: the rounds come down behind the spider in pods of their own
 src = src.replace('["gun-turret"] = 60, ["inserter"] = 3', f'["gun-turret"] = {GUNS}, ["inserter"] = 3').replace(', ["uranium-rounds-magazine"] = 400', "")
-src = src.replace('["iron-plate"] = 2000', '["iron-plate"] = 7500').replace('["own"] = {', '["home"] = {["firearm-magazine"] = 50, ["gun-turret"] = 2, ["iron-plate"] = 2000, ["transport-belt"] = 20},\n  ["rounds"] = {["firearm-magazine"] = 800, ["gun-turret"] = 40},\n  ["own"] = {')      # plates for the fight's rounds go up a thousand to a rocket, 250 magazines; magazines fifty
+src = src.replace('["iron-plate"] = 2000', '["iron-plate"] = 7500').replace('["own"] = {', '["home"] = {["firearm-magazine"] = 50, ["gun-turret"] = 2, ["iron-plate"] = 1500, ["transport-belt"] = 20},\n  ["rounds"] = {["firearm-magazine"] = 800, ["gun-turret"] = 40},\n  ["own"] = {')      # plates for the fight's rounds go up a thousand to a rocket, 250 magazines; magazines fifty
 src = src.replace('["2"] = {', '["2"] = {["gun-turret"] = 40, ', 1).replace('["carbon"] = "aboard"', '["carbon"] = "aboard", ["firearm-magazine"] = "aboard"')
 src = src.replace(', ["repair-pack"] = 20', '')      # twenty in one list and fifty in another: the rest falls below the least load, and `loaded` waits for ever
 i = src.index('["keep"]'); src = src[:i] + src[i:].replace('["advanced-circuit"] = 200', '["advanced-circuit"] = 100', 1)      # the stock keeps 130
