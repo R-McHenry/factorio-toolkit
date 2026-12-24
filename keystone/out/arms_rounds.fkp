@@ -17,8 +17,8 @@ e h11 inserter 31,126 W
 e s11 steel-chest 30,126
 e h12 inserter 31,127 W
 e s12 steel-chest 30,127
-e p medium-electric-pole 32,123
-e q medium-electric-pole 35,123
+e p medium-electric-pole 32,122
+e q medium-electric-pole 32,124
 e old medium-electric-pole 40,122
 w 0 copper p q
-w 0 copper q old
+w 0 copper p old

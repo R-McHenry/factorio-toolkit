@@ -22,7 +22,8 @@ if __name__ == "__main__":
     for x, y in GUARD:
         hit = {(x + a, y + b) for a in range(-1, 9) for b in range(-1, 7)} & busy
         if hit: print("guard", (x, y), "on something:", sorted(hit)[:4])
-    P = ["# M10: the launch yard (written by make_m10.py)", "from fulgora",
+    ROBOTS = ["[ # carriers: eighty were all in the air once the yard asked too. The robot works by M6 makes six a minute when its hand may go on", "  game --file ../spine/lua/limit.lua 218,188 100"] + [q for x, y in ((302, 172), (240, 115), (195, -28), (232, 18), (278, -24)) for q in ("  when have logistic-robot >= 50", f"  carry logistic-robot 50 in @{x},{y} --name roboport")] + ["]"]
+    P = ["# M10: the launch yard (written by make_m10.py)", "from fulgora", *ROBOTS,
       "[ # refineries, tanks and what else nobody makes yet, on the yard's second bench"] + goods("b", "oil-refinery", 6, [("steel-plate", 90)], [("iron-gear-wheel", 60), ("electronic-circuit", 60)], [("pipe", 60), ("stone-brick", 60)]) + goods("b", "storage-tank", 2, [("iron-plate", 40)], [("steel-plate", 10)]) + goods("b", "offshore-pump", 5, [("iron-gear-wheel", 2)], [("pipe", 3)]) + goods("b", "boiler", 12, [("pipe", 8)], [("stone-furnace", 2)]) + goods("b", "barrel", 24, [("steel-plate", 14)]) + [
       "  hb: paste out/heavybarrel.fkp @0,0 ghosts      # the first heavy oil goes to the coal in barrels", "  when built hb", "  carry barrel 10 in @278,117 --name steel-chest", "]",
       "[ # three silos, one after the other, where the first was made"] + [q for k in (2, 3, 4) for q in silo(k)] + ["  recipe @66,37 assembling-machine-2 asteroid-collector", "]",

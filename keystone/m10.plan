@@ -1,5 +1,18 @@
 # M10: the launch yard (written by make_m10.py)
 from fulgora
+[ # carriers: eighty were all in the air once the yard asked too. The robot works by M6 makes six a minute when its hand may go on
+  game --file ../spine/lua/limit.lua 218,188 100
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @302,172 --name roboport
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @240,115 --name roboport
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @195,-28 --name roboport
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @232,18 --name roboport
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @278,-24 --name roboport
+]
 [ # refineries, tanks and what else nobody makes yet, on the yard's second bench
   recipe @286,190 assembling-machine-2 oil-refinery
   when have steel-plate >= 90

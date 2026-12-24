@@ -22,7 +22,7 @@ if __name__ == "__main__":
     lim = "connect_to_logistic_network=true logistic_condition='{\"comparator\":\"<\",\"constant\":3000,\"first_signal\":{\"name\":\"piercing-rounds-magazine\",\"type\":\"item\"}}'"
     # two makers of piercing rounds of their own, west of the arms bench: its own two never finished their packs while the belt was full, and the guard waited for them past hour 12
     R = [l for k, y in enumerate((120, 126)) for l in [f"m{k} assembling-machine-2 33,{y} recipe=piercing-rounds-magazine", f"o{k} inserter 35,{y} W {lim}", f"c{k} passive-provider-chest 36,{y}"] + [q for i, d in enumerate((-1, 0, 1)) for q in (f"h{k}{i} inserter 31,{y + d} W", f"s{k}{i} steel-chest 30,{y + d}")]]
-    open(os.path.join(OUT, "arms_rounds.fkp"), "w").write("fkp 3 arms_rounds\n" + "".join(f"e {l}\n" for l in R + ["p medium-electric-pole 32,123", "q medium-electric-pole 35,123", "old medium-electric-pole 40,122"]) + "w 0 copper p q\nw 0 copper q old\n")
+    open(os.path.join(OUT, "arms_rounds.fkp"), "w").write("fkp 3 arms_rounds\n" + "".join(f"e {l}\n" for l in R + ["p medium-electric-pole 32,122", "q medium-electric-pole 32,124", "old medium-electric-pole 40,122"]) + "w 0 copper p q\nw 0 copper p old\n")      # both rows of hands in reach: at 123 the outermost of each three stood dark, and no round was ever made
     c = lambda item, n, y: f"  carry {item} {n} in @30,{y} --name steel-chest"
     L = ["# The guard of the second half (written by make_guard.py)", "from m8b",
          "[ # rounds of the better kind, five hundred at a time to a maker", "  p: paste out/arms_rounds.fkp @0,0 ghosts", "  when built p and research military-2"]
