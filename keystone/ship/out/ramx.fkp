@@ -1473,27 +1473,27 @@ e hull/p/way fast-transport-belt 0,5 S circuit_contents_read_mode=2 circuit_read
 e loads/l/d decider-combinator 10,21 decider_conditions='{"conditions":[{"comparator":">","first_signal":{"name":"signal-each","type":"virtual"},"first_signal_networks":{"green":false,"red":true},"second_signal":{"name":"signal-each","type":"virtual"},"second_signal_networks":{"green":true,"red":false}}],"outputs":[{"copy_count_from_input":false,"signal":{"name":"signal-each","type":"virtual"}}]}'
 e loads/l/k constant-combinator 9,21 sections='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"explosives","quality":"normal","type":"item"},{"comparator":"=","count":36,"index":2,"name":"steel-plate","quality":"normal","type":"item"},{"comparator":"=","count":10,"index":3,"name":"firearm-magazine","quality":"normal","type":"item"},{"comparator":"=","count":8,"index":4,"name":"iron-ore","quality":"normal","type":"item"}],"index":1}]}'
 e oxid/m/m chemical-plant 19,16 E recipe=advanced-thruster-oxidizer
-e p1/l/a fast-inserter -16,14 circuit_condition='{"comparator":"<","constant":2600,"first_signal":{"name":"railgun-ammo","type":"item"}}' circuit_enabled=true
+e p1/l/a fast-inserter -16,14 circuit_condition='{"comparator":"<","constant":2900,"first_signal":{"name":"railgun-ammo","type":"item"}}' circuit_enabled=true
 e p1/l/m assembling-machine-3 -15,16 recipe=railgun-ammo items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e p1/l/o fast-inserter -15,18
 e p1/l/p medium-electric-pole -15,14
 e p1/l/q medium-electric-pole -14,18
-e p2/l/a fast-inserter -13,14 circuit_condition='{"comparator":"<","constant":2600,"first_signal":{"name":"railgun-ammo","type":"item"}}' circuit_enabled=true
+e p2/l/a fast-inserter -13,14 circuit_condition='{"comparator":"<","constant":2900,"first_signal":{"name":"railgun-ammo","type":"item"}}' circuit_enabled=true
 e p2/l/m assembling-machine-3 -12,16 recipe=railgun-ammo items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e p2/l/o fast-inserter -12,18
 e p2/l/p medium-electric-pole -12,14
 e p2/l/q medium-electric-pole -11,18
-e p3/l/a fast-inserter -10,14 circuit_condition='{"comparator":"<","constant":2600,"first_signal":{"name":"railgun-ammo","type":"item"}}' circuit_enabled=true
+e p3/l/a fast-inserter -10,14 circuit_condition='{"comparator":"<","constant":2900,"first_signal":{"name":"railgun-ammo","type":"item"}}' circuit_enabled=true
 e p3/l/m assembling-machine-3 -9,16 recipe=railgun-ammo items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e p3/l/o fast-inserter -9,18
 e p3/l/p medium-electric-pole -9,14
 e p3/l/q medium-electric-pole -8,18
-e p4/l/a fast-inserter -7,14 circuit_condition='{"comparator":"<","constant":2600,"first_signal":{"name":"railgun-ammo","type":"item"}}' circuit_enabled=true
+e p4/l/a fast-inserter -7,14 circuit_condition='{"comparator":"<","constant":2900,"first_signal":{"name":"railgun-ammo","type":"item"}}' circuit_enabled=true
 e p4/l/m assembling-machine-3 -6,16 recipe=railgun-ammo items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e p4/l/o fast-inserter -6,18
 e p4/l/p medium-electric-pole -6,14
 e p4/l/q medium-electric-pole -5,18
-e p5/l/a fast-inserter -4,14 circuit_condition='{"comparator":"<","constant":8500,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}' circuit_enabled=true
+e p5/l/a fast-inserter -4,14 circuit_condition='{"comparator":"<","constant":7500,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}' circuit_enabled=true
 e p5/l/m assembling-machine-3 -3,16 recipe=piercing-rounds-magazine items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e p5/l/o fast-inserter -3,18
 e p5/l/p medium-electric-pole -3,14
@@ -1513,7 +1513,7 @@ e p8/l/m assembling-machine-3 9,16 recipe=rocket items='[{"id":{"name":"efficien
 e p8/l/o fast-inserter 9,18
 e p8/l/p medium-electric-pole 9,14
 e p8/l/q medium-electric-pole 10,18
-e p9/l/a fast-inserter 11,14 circuit_condition='{"comparator":"<","constant":8500,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}' circuit_enabled=true
+e p9/l/a fast-inserter 11,14 circuit_condition='{"comparator":"<","constant":7500,"first_signal":{"name":"piercing-rounds-magazine","type":"item"}}' circuit_enabled=true
 e p9/l/m assembling-machine-3 12,16 recipe=piercing-rounds-magazine items='[{"id":{"name":"efficiency-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'
 e p9/l/o fast-inserter 12,18
 e p9/l/p medium-electric-pole 12,14

@@ -13,7 +13,7 @@ The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what 
 | albatross (the far freighter) | **on a bench** by her own plan on M11's base: hull in an hour, all that Nauvis gives for the first trips in two |
 | Aquilo | **on a bench** from the landing by its own plan: works in 3:40, silo 5:25, then 24 cryogenic packs a minute, or 13 and 15 quantum processors, on 18 MW |
 | Ram, hull and engine room (`ship/ramx.fk`) | **flown** whole from Nauvis on her own power, fuel, water and presses: every flight so far arrived (`notes/ship.md`) |
-| Ram's yard and load (`make_ramplan.py`) | **on a bench** by her own plan on M11's base: floor in minutes from stock, hull in 40 minutes; the presses need some five hours, and 650 carriers |
+| Ram's yard, load and voyage (`make_ramplan.py`) | **on a bench** by her own plan on M11's base, from the first tile **to the edge**: hull in 40 minutes, some five hours of pressing with 650 carriers, 92 minutes of flight; whole floor, 19 of 20 railguns |
 
 ## What this evening's plays overturned
 - **Home falls at hours 17 to 19 without a second ring.** Twice. Eight turrets a stand, piercing rounds and firing speed 5 from M8b on (`make_guard.py`): losses a tenth. Its rounds' makers must have their own two assemblers, and all six hands inside a pole's reach.
@@ -33,8 +33,7 @@ the yard's fuel hung on its gas; 350 carriers are too few for Ram; marks of the 
 
 ## What to do next
 1. See the chain (`.game/raid3`) through Vulcanus, Fulgora, Gleba, M10, M11 and on, by its plan alone.
-2. Ram's load on the bench to its end (`.game/run`, `lab/rambench.py`), then her flight from there.
-3. The whole from the kit, in one play. Only then the real run.
+2. The whole from the kit, in one play. Only then the real run.
 
 ## On another machine
 `keystone/setup.sh`, then `export FK_FACTORIO=$HOME/factorio-2.1.28/factorio/bin/x64/factorio FK_CHECKPOINT_HOURS=0` (the second keeps every checkpoint: a play deletes old ones otherwise) in each shell. Saves live in `.game/`, not in git. To have them again, about 45 minutes of real time:
