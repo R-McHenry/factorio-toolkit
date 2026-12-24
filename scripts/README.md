@@ -34,6 +34,37 @@ assembling-machine-1 in 10x7, 15 logistic-science-pack a minute, complete (2 sha
 
 Coverage: (being measured)
 
+**arrange** (a factory arranged from modules). `python3.12 -m scripts.arrange automation-science-pack=60/min
+logistic-science-pack=60/min --raw iron-plate --raw copper-plate --area 90x50 -o science.fk`, or `arrange(goals={item: rate},
+raw={item: belts of it, or the rows it comes in at}, area=(columns, rows), *, research=None, belt=None, inserter=None, avoid=(),
+keep_off=(), tries=12, seconds=600)`. The toolkit places no machine, and this does not change that: the script writes a design the
+player reads, moves about and compiles. It chooses a recipe for each thing from the raw things down (the fewest tiles of machine for
+one a second, all the way; `avoid=` leaves a recipe out), has `author` write a module for each at the rate it is wanted (a belt for each
+item, `duty=` for the part each machine is asked), and looks for places: it walks backwards from what is wanted, a road piece or a
+module at a step, until each road starts at the west edge or splits off a road of the same thing that has enough to spare. A raw
+thing comes in on the belts there are of it (`--raw iron-plate=2`, or `--raw iron-plate@10,11` for the rows) and is split
+between what takes it; a by-product leaves by the east edge, and where half of it covers a later need that need takes from it. No road
+carries more than a belt, or a lane where hands load it; a thing wanted beyond that has more modules. Then the whole is compiled, each
+module's cell laid once, and the next arrangement is tried until the toolkit's verdict is complete and every machine has power.
+Without `area` it takes about five times the modules' own tiles, and more after each fourth try. Returns `Arranged(text, complete, short, size, layout,
+makings, placed, roads, raw, left, offer, tries)`; one that is not complete is the arrangement with the least wrong, and `short` says what that is.
+`make_script(source, layout)` (`--make FILE`) is a make script for it. What cannot be done is a `CannotArrange`: "1100 iron-plate a minute are needed and 1
+transport-belt of it brings 900: bring 2, or ask for less"; it says so too of a thing nothing makes and of an area with no arrangement. Example: the
+command above prints a line for each module and
+
+    try 1: 90x50, 7 modules, 9 roads, looked at 1867 places; complete (17.1 s)
+    science.fk: complete
+
+and the file ends in the ports on its edges, a line for where each module stands and a net for each road:
+
+    port iron_plate_in: in iron-plate @(0, 24, w)
+    make_transport_belt = TransportBelt @(16, 23)
+    net road_iron_plate: iron_plate_in -> make_transport_belt.iron_plate, make_iron_gear_wheel.iron_plate, make_inserter.iron_plate, make_electronic_circuit.iron_plate
+
+@@GAME@@
+What it does not do: raw things from any side but the west, two things on one road, recipes that take what they make (they are
+left out of the choice), a flow of one thing beyond what one module gives to one taker, the smallest or the cheapest factory.
+
 **alone** (the prototype's `alone`, `fk lab`, `standin`). `alone(source, kind, params=None, *,
 rates=None, options=Options(), committed=None, game=None, research=None, ticks=3600)` compiles one
 module kind by itself in its own frame (B9: what `route_module` does, step by step so rates can

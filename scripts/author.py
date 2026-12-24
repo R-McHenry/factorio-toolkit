@@ -1,4 +1,23 @@
-"""A small `.fk` module written from a recipe, tried from small shapes to larger ones until the toolkit compiles one complete."""
+"""A small `.fk` module written from a recipe, tried from small shapes to larger ones until the toolkit compiles one complete.
+Uses only ``fk.api`` (B18).
+
+    python3.12 -m scripts.author logistic-science-pack 15/min -o green.fk --make make_green.py
+
+    from scripts.author import author
+    m = author("logistic-science-pack", "15/min")       # or 0.25/s, 900/h; the kinds: machine=, belt=, inserter=, fuel=, research=
+    m.write("green.fk")
+    m.ports["inserter"]                                  # End(item, out, cell, side, rate, fluid)
+
+The toolkit places no machine (R5), and this keeps it so: the script writes source, which the player reads, changes and compiles
+like their own. What it writes is a cell, one machine with the belts and pipes that pass it from west to east, a ``Stack`` of ``n``
+cells, and a port for each thing taken or made. A row that is too long turns back: the next row is fed by the end of the one above it,
+turned about, so no line crosses another and none is split. The nets are written and the router lays them.
+
+- ``make_plan``: the machine, how many, and what passes each: two solids to a belt, one a lane, where a lane carries each.
+- ``shapes``: every way to pass those lines above and below the machine, the most promising first.
+- ``write``: one shape as source; ``compile_source``: its verdict, with poles.
+- ``author``: the first shape that is complete with two machines and then with all of them.
+"""
 from __future__ import annotations
 
 import argparse
@@ -49,6 +68,8 @@ class Kinds:
             if not is_recycling(r):
                 for p in r["products"]:
                     self.makes.setdefault(p["name"], []).append(r["name"])
+        self.hands = self._hands()              # {electric inserter: how far it reaches}
+        self.belts = self._belts()              # every belt there is to build, the slowest first
 
     def closure(self, tech):
         """A technology with all that comes before it."""
@@ -85,8 +106,7 @@ class Kinds:
         return [e for e in self.cat.entities() if cats & set(e.get("crafting_categories") or ()) and e.get("placed_by")
                 and name in (None, e["name"])]
 
-    def hands(self):
-        """{electric inserter: how far it reaches}."""
+    def _hands(self):
         out = {}
         for e in self.cat.entities():
             if e["type"] == "inserter" and (e.get("energy") or {}).get("source") == "electric":
@@ -95,9 +115,8 @@ class Kinds:
                     out[e["name"]] = max(abs(px), abs(py))
         return out
 
-    def belts(self):
-        """Every belt there is to build, the slowest first; not one whose underground is shorter than the router's tunnels, which are
-        the plain game's (Bob's first belt)."""
+    def _belts(self):
+        """Not one whose underground is shorter than the router's tunnels, which are the plain game's (Bob's first belt)."""
         def tunnel(b):
             return self.cat.entity(self.cat.tier_mate(b, "underground")).get("max_distance") or 0
         return sorted((e["name"] for e in self.cat.entities() if e["type"] == "transport-belt" and tunnel(e["name"]) >= 5),
@@ -175,6 +194,10 @@ class Offer:
     hands: tuple
     poles: tuple
 
+    @property
+    def belt(self):
+        return self.belts[0]
+
 
 _OWN = [None]                   # the research stated here, where the script stated none
 
@@ -182,14 +205,14 @@ _OWN = [None]                   # the research stated here, where the script sta
 def offer(kinds, recipes, *, machine=None, belt=None, inserter=None, research=None):
     """The research stated (``research``, else the script's own ``force``), or where there is none the least that gives the
     recipes, a machine for each, belts, hands and pipes; and what is there to build with it. States it (``force``)."""
-    k, cat, hands = kinds, kinds.cat, kinds.hands()
+    k, cat, hands = kinds, kinds.cat, kinds.hands
     if inserter is not None:
         inserter = (inserter,) if isinstance(inserter, str) else tuple(inserter)
         for h in inserter:
             if h not in hands:
                 raise CannotAuthor(f"{h} is no electric inserter: {', '.join(hands)} are", "wrong-inserter")
-    if belt is not None and belt not in k.belts():
-        raise CannotAuthor(f"{belt} is no belt: {', '.join(k.belts())} are", "wrong-belt")
+    if belt is not None and belt not in k.belts:
+        raise CannotAuthor(f"{belt} is no belt: {', '.join(k.belts)} are", "wrong-belt")
     stated = force_stated()
     if research is None and stated is not None and stated.research != _OWN[0]:
         research = stated.research
@@ -201,7 +224,7 @@ def offer(kinds, recipes, *, machine=None, belt=None, inserter=None, research=No
             if not any(w <= done for w in k.recipe_ways(name)):
                 raise CannotAuthor(f"{name} is not researched: it comes with {' or '.join(sorted(k.unlock[name]))}", "not-researched")
     else:
-        low = belt or k.belts()[0]
+        low = belt or k.belts[0]
         ways = [k.recipe_ways(name) for name in recipes]
         ways += [[w for e in k.crafters(cat.recipe(name), machine) for w in k.entity_ways(e["name"])] for name in recipes]
         ways += [[w for h, n in hands.items() if n == reach for w in k.entity_ways(h)] for reach in (1, 2)]
@@ -217,7 +240,7 @@ def offer(kinds, recipes, *, machine=None, belt=None, inserter=None, research=No
         raise CannotAuthor("no electric inserter is researched: electronics gives the first", "not-researched")
     poles = tuple(p["name"] for p in sorted(cat.electric_poles(), key=lambda p: p["max_wire_distance"])
                   if p["tile_width"] == 1 and k.has(p["name"], done))
-    return Offer(research, done, [belt] if belt else [b for b in k.belts() if k.has(b, done)], inserter, poles)
+    return Offer(research, done, [belt] if belt else [b for b in k.belts if k.has(b, done)], inserter, poles)
 
 
 def find_recipe(k, what):
@@ -254,8 +277,8 @@ def make_plan(what, rate, *, machine=None, belt=None, inserter=None, fuel=None, 
         fuel = fuel or ("coal" if "coal" in burns else min(burns, default=None))
         if fuel not in burns:
             raise CannotAuthor(f"{e['name']} does not burn {fuel}: it burns {', '.join(burns)}", "wrong-fuel")
-    else:
-        fuel = ""
+    elif fuel:
+        raise CannotAuthor(f"{e['name']} burns no fuel: name a machine= that does, or leave fuel= out", "wrong-fuel")
     needs, makes = figures(k, name, e["name"], fuel)
     more = [i for i in makes if makes[i] > needs.get(i, 0)]         # the rate is of the item asked, else of the first it gives
     if not more:
@@ -268,7 +291,7 @@ def make_plan(what, rate, *, machine=None, belt=None, inserter=None, fuel=None, 
         makes = {}                                  # the parts stay in the silo
     asked = rate_of(rate)
     least = max(1, math.ceil(asked / net - 1e-6))
-    p = Plan(name, product, e["name"], least, 0, needs, makes, fuel, o.belts[0], o.hands, o.poles, o.research, [], k, exact)
+    p = Plan(name, product, e["name"], least, 0, needs, makes, fuel or "", o.belts[0], o.hands, o.poles, o.research, [], k, exact)
 
     def load(count, duty):
         """The plan with this many machines working this part of the time; False where a flow is more than its belt."""
@@ -279,6 +302,7 @@ def make_plan(what, rate, *, machine=None, belt=None, inserter=None, fuel=None, 
             if p.lines is not None:
                 return True
         return False
+
     def part(count):
         return min(1.0, math.ceil(asked / net / count * 10000 - 1e-6) / 10000)
     fast = load(least, part(least) if exact else 1.0)
@@ -357,15 +381,14 @@ def figures(k, recipe, machine, fuel):
     T, lib, kind = machine_source(k, recipe, machine, fuel, machine, fuel)
     takes = dict.fromkeys([i["name"] for i in r["ingredients"]] + ([fuel] if fuel else []))
     gives = dict.fromkeys(i["name"] for i in r["products"])
+    silo = cat.kind(machine) == "rocket-silo"                   # what it makes stays in it
     body = [f"  m = {kind} @(0, 0)"]
-    for a, (q, out) in enumerate([(q, False) for q in takes] + [(q, True) for q in gives]):
+    for a, (q, out) in enumerate([(q, False) for q in takes] + [(q, True) for q in gives if not silo]):
         port = port_name(q, out and q in takes) if cat.is_fluid(q) else take_port(r, q) if out else "feed"
-        side = "9, e" if out else "-9, w"
-        body.append(f"  port p{a}: {'out' if out else 'in'} {q} @({side.split(',')[0]}, {a - 9}, {side[-1]})")
-        body.append(f"  net n{a}: m.{port} -> p{a}" if out else f"  net n{a}: p{a} -> m.{port}")
-    silo = cat.kind(machine) == "rocket-silo"
-    if silo:
-        body = [l for l in body if "m.take" not in l and "m.made_" not in l and " out " not in l]
+        if out:
+            body += [f"  port p{a}: out {q} @(9, {a - 9}, e)", f"  net n{a}: m.{port} -> p{a}"]
+        else:
+            body += [f"  port p{a}: in {q} @(-9, {a - 9}, w)", f"  net n{a}: p{a} -> m.{port}"]
     text = "\n".join(([f'import {lib} from "machines.fk"'] if lib else []) + T + ["module One box (-9, -9) (9, 9) {", *body, "}", ""])
     with tempfile.TemporaryDirectory(prefix="fk-author-") as tmp:
         with open(os.path.join(tmp, "one.fk"), "w", encoding="utf-8") as f:
@@ -450,7 +473,7 @@ def hands_for(p, line, far):
     further out a branch to a hand of its own."""
     hand = force_stated()
     fast = [p.kinds.cat.inserter_throughput(h) * (hand.bulk_hand if p.kinds.cat.entity(h).get("bulk") else hand.hand)
-            for h in p.hands if p.kinds.hands()[h] == (2 if far == 2 else 1)]
+            for h in p.hands if p.kinds.hands[h] == (2 if far == 2 else 1)]
     if not fast:
         return 99
     n = math.ceil(line.flow / max(fast) - 0.03)                 # one hand for two items while one is enough
@@ -532,8 +555,9 @@ class End:
     fluid: bool
 
 
-def times(n, k):
-    return f"{k} * ${n}" if k != 1 else f"${n}"
+def along(k, more):
+    """``k`` cells for each machine of a row, and some more, as an expression of ``$n``."""
+    return (f"{k} * $n" if k != 1 else "$n") + (f" {'+' if more > 0 else '-'} {abs(more)}" if more else "")
 
 
 def write(p, s, rows, per, last):
@@ -566,7 +590,7 @@ def write(p, s, rows, per, last):
         return "$fuel" if i == p.fuel and i not in {x["name"] for x in cat.recipe(p.recipe)["ingredients"]} else i
 
     # the cell: one machine and the lines past it
-    T += [f"# one machine and what passes it, west to east; cells stand side by side and their belts join",
+    T += ["# one machine and what passes it, west to east; cells stand side by side and their belts join",
           f"module {name}Cell<{', '.join(par)}> box ({cx0}, {cy0}) ({cx1}, {cy1}) {{",
           f"  m = {m} @(0, 0{turn})"]
     for l in lines:
@@ -583,12 +607,10 @@ def write(p, s, rows, per, last):
     any_pipe_out = any(l.fluid and l.out for l in lines)
     west = s.turn if rows > 2 else 1 if rows == 2 or any_pipe_out else 0
     east = s.turn if rows > 1 else 1
-    n_ = "n"
-    x_end = f"{times(n_, W)} + {west + east - 1}" if west + east != 1 else times(n_, W)
+    x_end = along(W, west + east - 1)
     var = [f"n = {per}"] + ([f"last = {last}"] if last != per else [])
-    done = ", ".join(par)
     ways = ["machine=$machine"] + (["fuel=$fuel"] if p.fuel else []) + (["duty=$duty"] if p.duty < 1 or p.exact else [])
-    T += [f"# `n` machines a row" + (f", {rows} rows: each row is fed by the end of the one above it, turned about" if rows > 1 else "")
+    T += ["# `n` machines a row" + (f", {rows} rows: each row is fed by the end of the one above it, turned about" if rows > 1 else "")
           + ("; `last` in the last row" if last != per else ""),
           f"module {name}<{', '.join(var + par)}> box (0, 0) ({x_end}, {rows * H - 1}) {{"]
     ends = {}
@@ -601,7 +623,7 @@ def write(p, s, rows, per, last):
         if i % 2 == 0:
             pos = f"@({west - cx0}, {i * H - cy0})"
         else:
-            pos = f"@({times(n_, W)}{west - 1 + cx0:+d}, {i * H + cy1}, rot 2)".replace("+0", "").replace("+", " + ").replace("-", " - ", 1) if west - 1 + cx0 else f"@({times(n_, W)}, {i * H + cy1}, rot 2)"
+            pos = f"@({along(W, west - 1 + cx0)}, {i * H + cy1}, rot 2)"
         body.append(f"  {rn} = Stack<cell={name}Cell, n=${cnt}, {', '.join(ways)}> {pos}")
     total = per * (rows - 1) + last
 
@@ -626,8 +648,7 @@ def write(p, s, rows, per, last):
     T += ports + body + nets + ["}", ""]
     head = header(p, name, total, ends)
     imp = [f'import {lib} from "machines.fk"', ""] if lib else []
-    size = (full, rows * H)
-    return "\n".join(head + imp + T[:-1]) + "\n", name, size, ends
+    return "\n".join(head + imp + T[:-1]) + "\n", name, (full, rows * H), ends
 
 
 def header(p, name, total, ends):

@@ -54,6 +54,11 @@ Scripts that write source for you to read, change and compile
                                      port for each thing it takes and makes, tried from small
                                      shapes to large until one compiles complete. --machine, --belt,
                                      --inserter, --fuel and --research choose the kinds
+    python -m scripts.arrange automation-science-pack=60/min logistic-science-pack=60/min \
+        --raw iron-plate --raw copper-plate --area 90x50 -o science.fk --make make_science.py
+                                     a whole factory: recipes from the raw things down, a module for
+                                     each, roads between them. --raw ITEM=2 for two belts of it,
+                                     ITEM@10,11 for the rows of the west edge they come in at
 
 A play's record as a table, with other items, fewer rows or a script's columns:
 

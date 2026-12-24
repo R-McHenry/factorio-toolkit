@@ -1,4 +1,24 @@
-"""A factory arranged from modules: what is wanted, what comes in and an area -> one `.fk` that the toolkit compiles complete."""
+"""A factory arranged from modules: what is wanted, what comes in and an area -> one `.fk` that the toolkit compiles complete.
+Uses only ``fk.api`` and the other scripts (B18).
+
+    python3.12 -m scripts.arrange automation-science-pack=30/min logistic-science-pack=30/min --raw iron-plate --raw copper-plate \\
+        --area 80x45 -o science.fk --make make_science.py
+
+    from scripts.arrange import arrange
+    f = arrange({"logistic-science-pack": "30/min"}, {"iron-plate": 1, "copper-plate": [20]}, (70, 40))
+    f.write("green.fk")
+    f.complete, f.short                                 # the toolkit's verdict on all of it, and what is wrong where it is not
+
+The toolkit places no machine (R5), and this keeps it so: the script writes a design, which the player reads, moves about and
+compiles. Raw things come in on the west edge, on the belts there are of each (a number, or the rows), and what is made leaves by
+the east edge.
+
+- ``choose``: a recipe for each thing, the fewest tiles of machine from the raw things down, and how much of it is wanted;
+  ``share_out``: how many modules that is, no road carrying more than a belt.
+- ``write_parts``: the modules, by ``scripts.author``.
+- ``Search``: one arrangement, walked backwards from what is wanted; ``source``: it as a design; ``compile_design``: its verdict.
+- ``arrange``: the first arrangement that is complete, else the one with the least wrong.
+"""
 from __future__ import annotations
 
 import argparse
@@ -69,14 +89,14 @@ def cheapest(k, raw, done, avoid=()):
             book[r["name"]] = got[0], got[1], needs, makes
             for i in needs:
                 use[i].append(r["name"])
-    cost, how, best, done_, heap = {}, {}, {}, set(), [(0.05 if cat.is_fluid(i) else 1.0, i) for i in raw]
+    cost, how, best, settled, heap = {}, {}, {}, set(), [(0.05 if cat.is_fluid(i) else 1.0, i) for i in raw]
     wait = {n: len(b[2]) for n, b in book.items()}
     heapq.heapify(heap)
     while heap:
         v, p = heapq.heappop(heap)
-        if p in done_:
+        if p in settled:
             continue
-        done_.add(p)
+        settled.add(p)
         cost[p] = v
         for n in use[p]:
             wait[n] -= 1
@@ -84,14 +104,14 @@ def cheapest(k, raw, done, avoid=()):
                 continue
             e, _fuel, needs, makes = book[n]
             for o in makes:
-                if o in done_ or o in raw:
+                if o in settled or o in raw:
                     continue
                 w = (e["tile_width"] * e["tile_height"] + 14 + 8 * (len(makes) - 1) + 2 * len(needs)
                      + sum(cost[q] * a for q, a in needs.items())) / makes[o]
                 if w < best.get(o, math.inf):
                     best[o], how[o] = w, n
                     heapq.heappush(heap, (w, o))
-    return {p: (cost[p], how.get(p)) for p in done_}
+    return {p: (cost[p], how.get(p)) for p in settled}
 
 
 def choose(goals, raw, *, kinds, research=None, belt=None, inserter=None, avoid=()):
@@ -131,15 +151,14 @@ def choose(goals, raw, *, kinds, research=None, belt=None, inserter=None, avoid=
     def plan():
         """How much of each thing is wanted with ``lean`` taken from by-products: ({item: Making}, each after all that take it;
         what is wanted of everything; what is made of each by-product)."""
-        order = []
+        order, seen = [], set()
 
         def visit(p):
-            if p in how and p not in lean and p not in order_:
-                order_.add(p)
+            if p in how and p not in lean and p not in seen:
+                seen.add(p)
                 for q in made_of(p).needs:
                     visit(q)
                 order.append(p)
-        order_ = set()
         for g in goals:
             visit(g)
         want, spare = collections.Counter(goals), collections.Counter()
@@ -728,6 +747,11 @@ def source(s, goals, title, plan, keep_off=()):
     return "\n".join([*head, "", *imp, "", *(m + "\n" for m in mods.values()), f"box (0, 0) ({s.W - 1}, {s.H - 1})", *ports, *stands, *nets]) + "\n"
 
 
+def cells_of(text):
+    """The kinds of module a design's rows are stacked from: each is laid once, for all its copies."""
+    return sorted(set(re.findall(r"^module (\w+Cell)<", text, re.M)))
+
+
 def compile_design(text, o, size, keep_off=(), *, seconds=300):
     """The design compiled with what the research offers, and powered -> (the verdict, what is wrong, the layout)."""
     t0 = time.time()
@@ -738,8 +762,7 @@ def compile_design(text, o, size, keep_off=(), *, seconds=300):
         with open(f, "w", encoding="utf-8") as fh:
             fh.write(text)
         e = Effort(lanes=True, ground=True, inserters=o.hands, tier=o.belts[0])
-        got = route_hierarchy(f, options=Options(effort=Scoped(e), keep_off=off), kinds=set(re.findall(r"^module (\w+Cell)<", text, re.M)),
-                              stop=lambda: time.time() - t0 > seconds)
+        got = route_hierarchy(f, options=Options(effort=Scoped(e), keep_off=off), kinds=cells_of(text), stop=lambda: time.time() - t0 > seconds)
     d, r = got.design, got.routed
     j = judge(d, r.layout, got.table, routed=r)
     bad = [f"{x.code} {x.where} {x.msg}" for x in (*d.findings, *j.findings) if not x.warning]
@@ -771,9 +794,30 @@ class Arranged:
     lines: tuple = ()
 
     def write(self, path):
+        """The source into a file -> its path."""
         with open(path, "w", encoding="utf-8") as f:
             f.write(self.text)
         return path
+
+    def make_script(self, source, layout):
+        """The text of a make script that compiles the file ``source`` into ``layout``: each module's cell is laid once."""
+        w, h = self.size
+        return f'''from fk.api import *
+from scripts.hierarchy import route_hierarchy
+
+force(research={research_text(self.offer.research)})
+outside = frozenset((x, y) for x in range(-8, {w + 8}) for y in range(-8, {h + 8}) if not (0 <= x < {w} and 0 <= y < {h}))
+effort = {effort_text(self.offer)}
+r = route_hierarchy("{source}", options=Options(effort=Scoped(effort), keep_off=outside), kinds={cells_of(self.text)!r})
+j = judge(r.design, r.routed.layout, r.table, routed=r.routed)
+print(j.verdict)
+for f in j.findings:
+    if not f.warning:
+        print(f.code, f.where, f.msg)
+layout = r.routed.layout
+poles = place_poles(layout, keep_off=outside, pole={list(self.offer.poles)!r}, standing=[k for k, e in layout.entities.items() if "electric-pole" in e.name])
+write_layout(merge(layout, poles.layout), "{layout}")
+'''
 
 
 def write_parts(k, o, makings, W, show):
@@ -870,13 +914,7 @@ def headline(goals, takes, left, s, o):
            f"makes a minute: {say(goals)}", f"takes a minute: {say(takes)}"]
     if any(v > 1e-9 for v in left.values()):
         out.append(f"by-products that have to be taken away, or what makes them stops: {say({i: v for i, v in left.items() if v > 1e-9})}")
-    return out + [f"compiled with force(research={research_text(o.research)}) and", effort_text(dataclasses.replace(_Kinds(), belt=o.belts[0], hands=o.hands))]
-
-
-@dataclasses.dataclass
-class _Kinds:
-    belt: str = ""
-    hands: tuple = ()
+    return out + [f"compiled with force(research={research_text(o.research)}) and", effort_text(o)]
 
 
 def main(argv=None):
@@ -885,6 +923,7 @@ def main(argv=None):
     a.add_argument("--raw", action="append", required=True, help="ITEM or ITEM=BELTS or ITEM@ROW,ROW: what comes in on the west edge")
     a.add_argument("--area", help="COLUMNSxROWS (default: as large as it needs)")
     a.add_argument("-o", "--out", default="factory.fk")
+    a.add_argument("--make", metavar="FILE", help="also write a make script for it")
     a.add_argument("--layout", metavar="FILE", help="also write the compiled layout (.fkp)")
     a.add_argument("--research")
     a.add_argument("--belt")
@@ -905,6 +944,9 @@ def main(argv=None):
         print(e)
         return 1
     m.write(q.out)
+    if q.make:
+        with open(q.make, "w", encoding="utf-8") as f:
+            f.write(m.make_script(os.path.basename(q.out), os.path.basename(q.out).removesuffix(".fk") + ".fkp"))
     if q.layout:
         write_layout(m.layout, q.layout)
     print(f"{q.out}: " + ("complete" if m.complete else "NOT complete:"), *(m.short[:12]), sep="\n  " if not m.complete else "")
