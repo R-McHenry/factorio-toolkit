@@ -4,6 +4,7 @@ The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what 
 the real base before it. **Bench**: alone, on free input. *Estimated*: arithmetic. The real run has not been started, and most stages after M4 are not drawn.
 
 ## The hand plan
+**Oil runs down** (12 % of what is left in an hour of pumping): the sketch now steps through it, and from M10 on nearly all oil has to come from coal: 24 refineries on 48 coal a second.
 `sketch.py` holds the whole run as data and checks it (needs, flows, research, and since this session launches against silos); `python3.12 keystone/sketch.py` rewrites `SKETCH.md`. 25 stages, about 25 hours, 590 launches, no holes. It checks needs, flows, launches against silos, research against labs, and each planet's packs against the time left for them.
 Changed on 24 December, second session:
 - **Purple and yellow science moved behind foundries** (M4 to M10). Nothing before Vulcanus and Fulgora asks for them in the game's tree. M4 now makes only rocket parts. Both old iron holes closed by this.
@@ -25,7 +26,9 @@ Changed on 24 December, second session:
 | M4: rocket parts, robots, silo | **whole-base test** on M1 with M3 and stand-ins S7 to S9: 18 structures and 17 to 19 processing units a minute, with rocket fuel to match, while the robot works beside them filled its chest of 50 robots; on the drawing before the last coal drills **a finished rocket stood in the silo**. Not built from ghosts yet (`m4.plan` is written, never played) |
 | M10, M12: LowDensity, Processors, Quantum, FusionPlant | modules on the **bench**; the stages round them *estimated* |
 | M7, M8, M12: Vulcanus, Fulgora, Aquilo | Spine's works **measured free on our map's planets**; nothing of our own drawn |
-| M5, M6, M9, M8b, M11, M13, B2, L1, L2, R1 | *estimated*, nothing sited |
+| L1: science at full work | **played from M1**: 6 minutes, saved at 4:22 |
+| R1: robot works, home's oil on advanced refining | **played from L1**: 116 robots at 5:00, 160 at 5:07; plastic tripled |
+| M5, M6, M9, M8b, M11, M13, B2, L2 | *estimated*, nothing sited |
 | B1: the voyage | the ship built and loaded free: **from Nauvis by Fulgora and Aquilo to the edge in 86.5 minutes, 2 of 2 with every railgun, gun and bay and the whole floor** |
 
 ## The ship
@@ -37,7 +40,7 @@ Changed on 24 December, second session:
 
 ## What to do next
 In no order; the plan is open from both ends.
-- **L1 and R1** on the base as played: the cheapest hours in the plan. Join M1's belts (156..159,92) to the bus, labs, SwarmWorks. Looked at, not drawn: the old iron trunk carries plates on one lane only,
+- ~~L1 and R1~~: both played, see `cards.md`. As it looked before: Join M1's belts (156..159,92) to the bus, labs, SwarmWorks. Looked at, not drawn: the old iron trunk carries plates on one lane only,
   and a belt coming down on 100,96 would fill the other (row 96 from the west is free to it). M1's belts are shut in by M3's columns on the west (153..155), so the way out is south, off M2's belt at x 159. Moving M3's columns before M3 is built would open a shorter one.
 - **A standing guard for the far copper.** Free test: six stands of twelve turrets (`guard_free.plan`) kept every belt and drill for 50 minutes, but the mine was idle for most of it. Not a stage yet.
 - **M4 from ghosts** (`m4.plan`, never played). Concrete and the silo's own maker are not drawn.

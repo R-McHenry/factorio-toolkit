@@ -141,7 +141,7 @@ p: paste out/m2_ports.fkp @0,0 ghosts
   game --file spider.lua go 440,-60 300,0 140,150
   save m2
 ]
-[ when made construction-robot >= 110      # R1's last line: this play starts before it
+[ when made construction-robot >= 50      # R1's last line, and `made` counts from this play's start
   decon 164,-48,164,-48
 ]
 on more when research weapon-shooting-speed-1 do research physical-projectile-damage-2      # the queue holds seven, and M1 left two in it
