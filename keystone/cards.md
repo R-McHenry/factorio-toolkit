@@ -51,13 +51,19 @@ The slow part is the trunks: 330 belts take 12 minutes from one bench. Kit poles
 | **Leaves** | **150 iron and 130 copper plates a minute once the mall is full; no stone at all** |
 | **Shown by** | `lab/chain.sh` from the kit, five layers, each exit 0 |
 
-## F5. Steel, brick and stone (drawn, not played)
+## F5. Steel, brick and stone
 | | |
 |---|---|
-| **Gives** | *30 steel and 18 brick a minute into the mall, stone for the robots; from the mall medium and big poles, better assemblers, and the parts of an oil works* |
-| **Needs, once** | *8 + 2 furnaces, 3 drills, about 150 belts; two requester chests out of F1's yard* |
-| **Needs, running** | *150 iron a minute, which is what F4 leaves* |
+| **Gives** | **30 steel and 30 brick a minute into the mall, stone for the robots; in stock 90 medium poles, 6 big ones, 40 steel furnaces, 42 pipes to ground, better assemblers; a refinery's parts are still to come** |
+| **Needs, once** | 10 furnaces, 3 drills, about 300 belts; two requester chests out of F1's yard |
+| **Needs, running** | **150 iron a minute** |
+| **Costs its neighbour** | **green science falls to 14 to 28 a minute while the mall fills**: there is not iron for all three |
+| **Shown by** | `steel.plan` from F4's save, exit 0, saved at 1:51:20 |
 | **Still standing in** | nothing |
+
+## F6. Oil, plastic, sulfur and red circuits (being drawn)
+*For 30 blue packs a minute: 90 plastic, 15 sulfur and 45 red circuits a minute, which take 19 petroleum gas a second. Three refineries on basic oil make 27
+from 60 crude; the three near wells give about 90.* First use: red circuits for roboports, 45 each, without which nothing can be built beyond x 152 or y 164.
 
 ## The gap
 Between F3 and B2: all science, steel, oil, the far ore, the silo and four planets. In layers, about eight are missing. In numbers, B3 wants

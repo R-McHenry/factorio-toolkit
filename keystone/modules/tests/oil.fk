@@ -1,0 +1,12 @@
+import OilWorks from "../oil.fk"
+param n = 1
+o = OilWorks @(0, 0)
+port crude: in crude-oil @(-1, 14, w) rate=60/s
+port water: in water @(-1, 18, w) rate=30/s
+port coal: in coal @(-1, 21, w) rate=0.75/s
+port plastic, sulfur: out plastic-bar | sulfur @(32, 23, e)
+net a: crude -> o.crude
+net b: water -> o.water
+net c: coal -> o.coal
+net d: o.plastic -> plastic
+net e: o.sulfur -> sulfur

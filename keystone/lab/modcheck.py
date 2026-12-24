@@ -3,7 +3,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from base import *
 name, (key, vals) = sys.argv[1], sys.argv[2].split("=")
-force(research="logistics"); os.makedirs(os.path.join(ROOT, ".game", "mod"), exist_ok=True); bad = 0
+force(research=os.environ.get("KNOW", "logistics").split(",") if "KNOW" in os.environ else "logistics"); os.makedirs(os.path.join(ROOT, ".game", "mod"), exist_ok=True); bad = 0
 for v in vals.split(","):
     d = elaborate(os.path.join(HERE, "modules", "tests", name + ".fk"), {key: int(v)}); t = asks(d)
     r = route(d, standing_layout(d), t, options=Options(effort=Scoped(Effort(lanes=True, ground=True, inserters=("inserter", "long-handed-inserter"), tier="transport-belt")))); j = judge(d, r.layout, t, routed=r)
