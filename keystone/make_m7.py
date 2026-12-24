@@ -7,8 +7,9 @@ src = open(os.path.join(HERE, S, "out", "cargo_vulcanus.lua")).read()
 GUNS, PODS, EACH = 230, 3, 9      # the first fight takes 168 turrets with nine rounds each and costs some 50 of them (lab/worm.sh, four wins of four); the second stand 160 with eight
 ROUNDS = PODS * 750      # a cargo pod holds ten stacks: the rounds come down behind the spider in pods of their own
 src = src.replace('["gun-turret"] = 60, ["inserter"] = 3', f'["gun-turret"] = {GUNS}, ["inserter"] = 3').replace(', ["uranium-rounds-magazine"] = 400', "")
-src = src.replace('["iron-plate"] = 2000', '["iron-plate"] = 9000').replace('["own"] = {', '["home"] = {["firearm-magazine"] = 50, ["gun-turret"] = 2, ["iron-plate"] = 2000, ["repair-pack"] = 20, ["transport-belt"] = 20},\n  ["rounds"] = {["firearm-magazine"] = 1500, ["gun-turret"] = 40},\n  ["own"] = {')      # plates for the fight's rounds go up a thousand to a rocket, 250 magazines; magazines fifty
+src = src.replace('["iron-plate"] = 2000', '["iron-plate"] = 9000').replace('["own"] = {', '["home"] = {["firearm-magazine"] = 50, ["gun-turret"] = 2, ["iron-plate"] = 2000, ["transport-belt"] = 20},\n  ["rounds"] = {["firearm-magazine"] = 800, ["gun-turret"] = 40},\n  ["own"] = {')      # plates for the fight's rounds go up a thousand to a rocket, 250 magazines; magazines fifty
 src = src.replace('["2"] = {', '["2"] = {["gun-turret"] = 40, ', 1).replace('["carbon"] = "aboard"', '["carbon"] = "aboard", ["firearm-magazine"] = "aboard"')
+src = src.replace(', ["repair-pack"] = 20', '')      # twenty in one list and fifty in another: the rest falls below the least load, and `loaded` waits for ever
 assert f'= {GUNS}' in src and "uranium" not in src
 open(os.path.join(OUT, "cargo_vulcanus.lua"), "w").write(src)
 stand = lambda name, w, h: open(os.path.join(OUT, name + ".fkp"), "w").write(f"fkp 3 {name}\n" + "".join(f"e g{i}_{j} gun-turret {2 * i + 1},{2 * j + 1}\n" for i in range(w) for j in range(h)))
@@ -22,7 +23,7 @@ def walk(*way): return ["game --file spider.lua go " + " ".join("%d,%d" % q for 
 fight = walk((14, -60), (14, -139)) + [f"wh0: paste out/worm_block.fkp @{A1[0]},{A1[1]} ghosts force on vulcanus", f"{ARM} {box(A1, 14, 12)} firearm-magazine={EACH}", "when built wh0", "at +7m",
     f"wh1: paste out/worm_bait.fkp @{BAIT[0]},{BAIT[1]} ghosts force on vulcanus", f"{ARM} {box(BAIT, 4, 1)} firearm-magazine=10", "when built wh1", "at +40s"] + walk((14, -95)) + ["at +7m      # its round takes four"] + walk((14, -139)) + [f"decon {b} on vulcanus" for b in ("0,-163,10,-127", "18,-163,28,-127", "11,-163,17,-145", "11,-135,17,-127")] + ["at +6m"]      # four boxes round the spider: one it stands in takes it out too, and it stands still for ever
 fight += walk((14, -95), (-12, -60))
-# The second stand, when the works stand and the ship has brought 1,500 rounds more. Two worms walk past the tungsten every few minutes, and the spider's twenty robots took four minutes to load a stand there;
+# The second stand, when the works stand and the ship has brought 800 rounds more. Two worms walk past the tungsten every few minutes, and the spider's twenty robots took four minutes to load a stand there;
 # so the ore line's first ports go up before (off the rounds), and the works' own robots, some 150, bring it all in one flight.
 ore = open(os.path.join(HERE, S, "out", "vulcan_ore.fkp")).read().split("\n")
 E = {l.split()[1]: l for l in ore if l.startswith("e ") and l.split()[2] in ("roboport", "big-electric-pole", "medium-electric-pole") and int(l.split()[3].split(",")[1]) > -200}
@@ -32,13 +33,13 @@ second = ["wo: paste out/ore_way.fkp @0,0 ghosts force on vulcanus", "game --fil
     f"wt: paste out/worm_guns.fkp @{A2[0]},{A2[1]} ghosts force on vulcanus", f"{ARM} {box(A2, 16, 10)} firearm-magazine=8", "when built wt", "at +4m", "game --file out/cargo_vulcanus.lua pad=-10,-42 trip=0 as=rounds"] + walk((-12, -100), (-33, -133), (-42, -200)) + ["game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them", "at +3m"]
 SILO = (286, 178)
 R |= {"requester-chest": {"steel-chest": 1, "electronic-circuit": 3, "advanced-circuit": 1}, "storage-chest": {"steel-chest": 1, "electronic-circuit": 3, "advanced-circuit": 1}, "barrel": {"steel-plate": 1}, "iron-gear-wheel": {"iron-plate": 2},
-      "steam-turbine": {"copper-plate": 50, "iron-gear-wheel": 50, "pipe": 20}, "iron-stick": {"iron-plate": 1}, "repair-pack": {"iron-gear-wheel": 2, "electronic-circuit": 2}}
+      "steam-turbine": {"copper-plate": 50, "iron-gear-wheel": 50, "pipe": 20}, "iron-stick": {"iron-plate": .5}, "repair-pack": {"iron-gear-wheel": 2, "electronic-circuit": 2}}
 def mix(item, n, y): return [f"  when have {item} >= {n}", f"  carry {item} {n} in @59,37 --name steel-chest"]
 # K1 of the silo's maker: concrete for the last trip and for the refined, then the refined; and the barrels filled beside R1's lubricant
 fkp = lambda name, ents, wires=(): open(os.path.join(OUT, name + ".fkp"), "w").write(f"fkp 3 {name}\n" + "".join(f"e {l}\n" for l in ents) + "".join(f"w 0 copper {w}\n" for w in wires))
 fkp("m7_home", ["h inserter 62,39 N", "c passive-provider-chest 62,40", "f assembling-machine-2 117,2 recipe=lubricant-barrel", "i inserter 116,4 S", "ic steel-chest 116,5", "o inserter 118,4 N", "oc passive-provider-chest 118,5", "p medium-electric-pole 117,6", "q medium-electric-pole 114,-2"], ["p q"])
 home = ["[ # what the trips carry and nothing here makes yet", "  h: paste out/m7_home.fkp @0,0 ghosts"] + job("b", "solar-panel", 14, 42) + job("b", "requester-chest", 16, 16) + job("b", "storage-chest", 6, 6) + job("b", "iron-gear-wheel", 350, 350) + job("b", "steam-turbine", 4, 4) + job("b", "repair-pack", 70, 70)
-other = ["[ when built h"] + job("c", "barrel", 10, 10) + ["  carry barrel 10 in @116,5 --name steel-chest"] + job("c", "iron-stick", 60, 120) + job("c", "cargo-landing-pad", 1, 2)
+other = ["[ when built h"] + job("c", "barrel", 10, 10) + ["  carry barrel 10 in @116,5 --name steel-chest"] + job("c", "iron-stick", 120, 120) + job("c", "cargo-landing-pad", 1, 2)
 conc = ["[ when built h", "  when have stone-brick >= 500 and have iron-ore >= 130", "  carry stone-brick 500 in @59,37 --name steel-chest", "  carry iron-ore 130 in @59,37 --name steel-chest", "  at +5m", "  when have stone-brick >= 160", "  carry stone-brick 160 in @59,37 --name steel-chest", "  when have concrete >= 1290 and have iron-stick >= 112", "  recipe @62,37 assembling-machine-2 refined-concrete"] + mix("concrete", 280, 0) + mix("iron-stick", 112, 0) + mix("steel-plate", 14, 0) + ["]"]
 carriers = ["[ when built h and have advanced-circuit >= 120      # carriers for the planet: M4's robot works make them still", "  carry advanced-circuit 120 in @217,185 --name steel-chest", "  when have advanced-circuit >= 120", "  at +12m", "  carry advanced-circuit 120 in @217,185 --name steel-chest", "]"]
 t = open(os.path.join(HERE, S, "spine.plan")).read().split("\n")
@@ -60,10 +61,9 @@ for l in land:
     if s.startswith("when arrived kit-spider ") and "three beats" in s: out += ["  " + s, "  paste out/m7_mark.fkp @0,0 ghosts      # a radar by the silo: it ends the three beats"]; continue
     s = s.replace("go -33,-133 -12,-100 -2,-32", "go -2,-32").replace("uranium-rounds-magazine", "firearm-magazine")
     if s.endswith("pad=-10,-42 trip=2"): out.append("  game --file out/cargo_vulcanus.lua pad=-10,-42 trip=rounds as=rounds")
-    if s.endswith("hub=swallow trip=3"): out.append("  game --file out/cargo_vulcanus.lua hub=swallow trip=home as=own")
-    if "nauvis:loaded,firearm-magazine>1600" in s and "trip=home" not in str(out): s = s.replace(">1600", ">2400")
+    if s.endswith("hub=swallow trip=2"): out += ["  paste out/rounds_as.fkp @0,0 ghosts on platform-2      # the press back to its 1,700: `loaded` waits for the plates it would go on eating", "  game --file out/cargo_vulcanus.lua hub=swallow trip=home as=own"]
     s = s.replace("222,268 222,287", f"{SILO[0] - 8},{SILO[1] + 10}").replace("190,172", "150,120 200,150").replace("board x=230 y=276", f"board x={SILO[0]} y={SILO[1]}")
-    if not re.search(r"cargo_vulcanus", s): s = re.sub(r"\bout/(?!worm_|m7_|rounds_up|ore_way)", S + "/out/", s)
+    if not re.search(r"cargo_vulcanus", s): s = re.sub(r"\bout/(?!worm_|m7_|rounds_|ore_way)", S + "/out/", s)
     s = s.replace("lua/arm.lua", S + "/lua/arm.lua").replace("lua/route.lua", S + "/lua/route.lua").replace("out/cargo_nauvis.lua", S + "/out/cargo_nauvis.lua")
     s = s.replace("--file lua/", f"--file {S}/lua/").replace(f"{S}/{S}", S).replace("../spine/../spine", "../spine")
     out.append("  " + s)
@@ -72,7 +72,8 @@ up = [f"on boardv repeat 5m when done foldv and stands spidertron >= 1 do game -
       f"on downv repeat 10m when done latev and stands radar < 1 do game --file lua/spider.lua drop platform=swallow over=vulcanus x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret={GUNS}",
       "on landv repeat 1m when done latev and stands radar < 1 do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider"]
 fkp("m7_tap", ["h fast-inserter 280,152 S", "c passive-provider-chest 280,151"])      # plates for the ship beside the silo: carriers bring two at a time, and the base's stock lies 240 cells off
-fkp("rounds_up", ["made fast-inserter -3,4 S circuit_condition='{\"first_signal\":{\"type\":\"item\",\"name\":\"firearm-magazine\"},\"comparator\":\"<\",\"constant\":%d}' circuit_enabled=true" % (ROUNDS + 1200)])
+press = lambda n: ["made fast-inserter -3,4 S circuit_condition='{\"first_signal\":{\"type\":\"item\",\"name\":\"firearm-magazine\"},\"comparator\":\"<\",\"constant\":%d}' circuit_enabled=true" % n]
+fkp("rounds_up", press(ROUNDS + 1200)); fkp("rounds_as", press(1700))
 fly = ["[ # the ship asks for its own needs and the first trip, and its magazine press goes past its 1,700", "  paste out/m7_tap.fkp @0,0 ghosts", "  paste out/rounds_up.fkp @0,0 ghosts on platform-2", *("  " + l.replace("lua/route.lua", S + "/lua/route.lua") for l in own), "]"]
 trip = ["[ when research physical-projectile-damage-4 and research weapon-shooting-speed-4 and research planet-discovery-vulcanus and done sent      # below that the worm wins"] + out + ["  save m7", "]"]
 if __name__ == "__main__":

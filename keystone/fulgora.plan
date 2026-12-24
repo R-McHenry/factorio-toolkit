@@ -1,0 +1,150 @@
+# M8: Fulgora (written by make_fulgora.py)
+from m7
+[ # the yard, bench b: gears first, then what is made of them; and rods
+  recipe @286,190 assembling-machine-2 iron-gear-wheel
+  when have iron-plate >= 2800
+  carry iron-plate 2800 in @289,189 --name steel-chest
+  when have iron-gear-wheel >= 1400
+  recipe @286,190 assembling-machine-2 fast-transport-belt
+  when have iron-gear-wheel >= 1300
+  carry iron-gear-wheel 1300 in @289,189 --name steel-chest
+  when have transport-belt >= 260
+  carry transport-belt 260 in @289,190 --name steel-chest
+  when made fast-transport-belt >= 260
+  recipe @286,190 assembling-machine-2 iron-gear-wheel
+  when have iron-plate >= 1000
+  carry iron-plate 1000 in @289,189 --name steel-chest
+  when have iron-gear-wheel >= 500
+  recipe @286,190 assembling-machine-2 steam-engine
+  when have iron-plate >= 80
+  carry iron-plate 80 in @289,189 --name steel-chest
+  when have iron-gear-wheel >= 64
+  carry iron-gear-wheel 64 in @289,190 --name steel-chest
+  when have pipe >= 40
+  carry pipe 40 in @289,191 --name steel-chest
+  when made steam-engine >= 8
+  recipe @286,190 assembling-machine-2 fast-splitter
+  when have iron-gear-wheel >= 10
+  carry iron-gear-wheel 10 in @289,189 --name steel-chest
+  when have electronic-circuit >= 10
+  carry electronic-circuit 10 in @289,190 --name steel-chest
+  when have splitter >= 1
+  carry splitter 1 in @289,191 --name steel-chest
+  when made fast-splitter >= 1
+  recipe @286,190 assembling-machine-2 iron-gear-wheel
+  when have iron-plate >= 1660
+  carry iron-plate 1660 in @289,189 --name steel-chest
+]
+[ # bench c
+  recipe @286,194 assembling-machine-2 copper-cable
+  when have copper-plate >= 120
+  carry copper-plate 120 in @289,193 --name steel-chest
+  when have copper-cable >= 240
+  recipe @286,194 assembling-machine-2 lightning-rod
+  when have steel-plate >= 144
+  carry steel-plate 144 in @289,193 --name steel-chest
+  when have copper-cable >= 216
+  carry copper-cable 216 in @289,194 --name steel-chest
+  when have stone-brick >= 72
+  carry stone-brick 72 in @289,195 --name steel-chest
+  when made lightning-rod >= 18
+  recipe @286,194 assembling-machine-2 boiler
+  when have pipe >= 16
+  carry pipe 16 in @289,193 --name steel-chest
+  when have stone-furnace >= 4
+  carry stone-furnace 4 in @289,194 --name steel-chest
+  when made boiler >= 4
+  recipe @286,194 assembling-machine-2 substation
+  when have steel-plate >= 30
+  carry steel-plate 30 in @289,193 --name steel-chest
+  when have copper-cable >= 18
+  carry copper-cable 18 in @289,194 --name steel-chest
+  when have advanced-circuit >= 15
+  carry advanced-circuit 15 in @289,195 --name steel-chest
+  when made substation >= 4
+  recipe @286,194 assembling-machine-2 requester-chest
+  when have steel-chest >= 6
+  carry steel-chest 6 in @289,193 --name steel-chest
+  when have electronic-circuit >= 18
+  carry electronic-circuit 18 in @289,194 --name steel-chest
+  when have advanced-circuit >= 6
+  carry advanced-circuit 6 in @289,195 --name steel-chest
+  when made requester-chest >= 22
+  recipe @286,194 assembling-machine-2 storage-chest
+  when have steel-chest >= 4
+  carry steel-chest 4 in @289,193 --name steel-chest
+  when have electronic-circuit >= 12
+  carry electronic-circuit 12 in @289,194 --name steel-chest
+  when have advanced-circuit >= 4
+  carry advanced-circuit 4 in @289,195 --name steel-chest
+]
+[ # the silo's maker: accumulators
+  bt: paste out/fulgora_tap.fkp @0,0 ghosts
+  recipe @66,37 assembling-machine-2 accumulator
+  when have iron-plate >= 240
+  carry iron-plate 240 in @69,36 --name steel-chest
+  when have battery >= 600
+  carry battery 600 in @69,37 --name steel-chest
+]
+[ # and the bulk hands, with the last of the gears
+  when made accumulator >= 120
+  recipe @66,37 assembling-machine-2 bulk-inserter
+  when have iron-gear-wheel >= 360
+  carry iron-gear-wheel 360 in @69,36 --name steel-chest
+  when have electronic-circuit >= 360
+  carry electronic-circuit 360 in @69,37 --name steel-chest
+  when have fast-inserter >= 24
+  carry fast-inserter 24 in @69,38 --name steel-chest
+  at +2m
+  when have advanced-circuit >= 24
+  carry advanced-circuit 24 in @69,38 --name steel-chest
+]
+[ when research planet-discovery-fulgora
+  game --file out/cargo_fulgora.lua hub=swallow trip=1
+  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:spidertron>0 fulgora:quiet>36000
+  game --file spider.lua go -2,-32
+  game --file spider.lua trash unrequested=yes
+  at +1h
+  game --file spider.lua trash unrequested=no
+  foldf: game --file spider.lua list
+  at +25m
+  latef: game --file spider.lua list
+  when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
+  paste out/fulgora_mark.fkp @0,0 ghosts
+  game --file out/cargo_fulgora.lua hub=swallow trip=0
+  game --file spider.lua drop platform=swallow x=-12 y=2 spiders=0 accumulator=54 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2
+  at +30s
+  game --file spider.lua empty x=-12 y=-4 radius=12
+  at +40s
+  yard1f: paste ../spine/out/fulgora_base.fkp @0,0 ghosts on fulgora
+  at +1m
+  game --file spider.lua go 2,-14       # its robots reach 21 cells: the west side first, then the east
+  when built yard1f
+  carry logistic-robot 10 in @14,-6 --name roboport on fulgora
+  game --file out/cargo_fulgora.lua pad=-4,-10 trip=2
+  game --file out/cargo_fulgora.lua hub=swallow trip=2
+  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<1000 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:loaded fulgora:quiet>60
+  scrap1: paste ../spine/out/scrap.fkp @0,0 ghosts on fulgora
+  when built scrap1
+  game --file out/cargo_fulgora.lua pad=-4,-10 trip=3
+  game --file out/cargo_fulgora.lua hub=swallow trip=3
+  works1f: paste ../spine/out/fulgora.fkp @0,0 ghosts on fulgora
+  when built works1f
+  game --file out/cargo_fulgora.lua pad=-4,-10 trip=4
+  game --file out/cargo_fulgora.lua hub=swallow trip=4
+  silo1f: paste ../spine/out/fulgora_silo.fkp @0,0 ghosts on fulgora
+  when built silo1f
+  decon 13,-14,17,-12 on fulgora                # the silo's maker: left standing, it hoards the rockets' parts for a second one
+  decon 14,-11,14,-10 on fulgora
+  game --file out/cargo_fulgora.lua pad=-4,-10 trip=keep
+  game --file out/cargo_fulgora.lua hub=swallow trip=0
+  game --file out/cargo_fulgora.lua hub=swallow trip=keep as=fulgora
+  game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=fulgora as=home2
+  save fulgora
+]
+on keep repeat 1m when alert no-research do research planet-discovery-fulgora electric-energy-accumulators bulk-inserter logistics-2 planet-discovery-gleba
+on boardf repeat 5m when done foldf and stands radar < 2 do game --file spider.lua board x=0 y=-42
+on upf repeat 10m when done foldf and stands radar < 2 do game --file lua/spider.lua launch x=0 y=-42 platform=swallow surface=vulcanus with=spidertron
+on downf repeat 10m when done latef and stands radar < 2 do game --file lua/spider.lua drop platform=swallow over=fulgora x=-12 y=-10 construction-robot=50 logistic-robot=10 cargo-landing-pad=1 roboport=2 lightning-rod=7
+on landf repeat 1m when done latef and stands radar < 2 do game --file spider.lua deploy surface=fulgora x=-12 y=-10 radius=6 label=kit-spider
+end +600m

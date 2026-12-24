@@ -15,7 +15,8 @@ R = {"space-platform-starter-pack": {"space-platform-foundation": 60, "steel-pla
 def job(bench, item, n, total):
     """A recipe set, its goods carried in one chest each, and the wait until `total` of the item have been made in all."""
     (x, y), chests = B[bench]; out = [f"  recipe @{x},{y} assembling-machine-2 {item}"]
-    for (cx, cy), (g, k) in zip(chests, [q for q in R[item].items() if q[0] != "concrete"]): out += [f"  when have {g} >= {k * n}", f"  carry {g} {k * n} in @{cx},{cy} --name steel-chest"]
+    for (cx, cy), (g, k) in zip(chests, [q for q in R[item].items() if q[0] != "concrete"]): out += [f"  when have {g} >= {int(k * n)}", f"  carry {g} {int(k * n)} in @{cx},{cy} --name steel-chest"]
+    if item in ("iron-gear-wheel", "iron-stick", "copper-cable"): return out + [f"  when have {item} >= {n}"]      # the mall has made thousands of these for itself: only the stock tells
     return out + [f"  when made {item} >= {total}"]
 def block(lines):
     """A block of the plan; a wait at its end would wait for nothing."""

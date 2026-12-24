@@ -81,8 +81,10 @@ game --file lua/lend.lua 98,85 storage-chest=3
   game --file lua/lend.lua 109,18 electronic-circuit=30 fast-inserter=10 inserter=10 logistic-robot=50 long-handed-inserter=12 lubricant-barrel=2 medium-electric-pole=29
   game --file lua/lend.lua 113,8 offshore-pump=1 passive-provider-chest=6 pipe=66 pipe-to-ground=38 refined-concrete=20 repair-pack=50 requester-chest=4
   game --file lua/lend.lua 98,85 roboport=1 splitter=3 steam-turbine=5 steel-plate=50 transport-belt=188 underground-belt=10
+  paste out/rounds_as.fkp @0,0 ghosts on platform-2      # the press back to its 1,700: `loaded` waits for the plates it would go on eating
+  game --file out/cargo_vulcanus.lua hub=swallow trip=home as=own
   game --file out/cargo_vulcanus.lua hub=swallow trip=2
-  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>2400,ice>100 vulcanus:quiet>60,ice>100
+  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:quiet>60,ice>100
   works1: paste ../spine/out/vulcanus.fkp @0,0 ghosts on vulcanus
   game --file spider.lua go 50,20 100,60 146,72 100,60 50,20 -2,-32     # it shows the ground the lines cross
   when built works1
@@ -91,7 +93,6 @@ game --file lua/lend.lua 98,85 storage-chest=3
   game --file lua/lend.lua 109,18 electronic-circuit=180 lubricant-barrel=6 medium-electric-pole=34 pipe=26
   game --file lua/lend.lua 113,8 pipe-to-ground=12 pumpjack=4 refined-concrete=120 roboport=13
   game --file lua/lend.lua 98,85 steel-plate=300 transport-belt=565
-  game --file out/cargo_vulcanus.lua hub=swallow trip=home as=own
   game --file out/cargo_vulcanus.lua hub=swallow trip=3
   coal1v: paste ../spine/out/vulcan_coal.fkp @0,0 ghosts on vulcanus
   lime1v: paste ../spine/out/vulcan_calcite.fkp @0,0 ghosts on vulcanus

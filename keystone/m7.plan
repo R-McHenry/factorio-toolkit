@@ -29,7 +29,7 @@ from m6s
   recipe @286,190 assembling-machine-2 iron-gear-wheel
   when have iron-plate >= 700
   carry iron-plate 700 in @289,189 --name steel-chest
-  when made iron-gear-wheel >= 350
+  when have iron-gear-wheel >= 350
   recipe @286,190 assembling-machine-2 steam-turbine
   when have copper-plate >= 200
   carry copper-plate 200 in @289,189 --name steel-chest
@@ -53,7 +53,7 @@ from m6s
   recipe @286,194 assembling-machine-2 iron-stick
   when have iron-plate >= 60
   carry iron-plate 60 in @289,193 --name steel-chest
-  when made iron-stick >= 120
+  when have iron-stick >= 120
   recipe @286,194 assembling-machine-2 cargo-landing-pad
   when have steel-plate >= 25
   carry steel-plate 25 in @289,193 --name steel-chest
@@ -151,13 +151,14 @@ from m6s
   carry logistic-robot 10 in @8,-38 --name roboport on vulcanus
   game --file out/cargo_vulcanus.lua pad=-10,-42 trip=rounds as=rounds
   game --file out/cargo_vulcanus.lua pad=-10,-42 trip=2
+  paste out/rounds_as.fkp @0,0 ghosts on platform-2      # the press back to its 1,700: `loaded` waits for the plates it would go on eating
+  game --file out/cargo_vulcanus.lua hub=swallow trip=home as=own
   game --file out/cargo_vulcanus.lua hub=swallow trip=2
-  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>2400,ice>100 vulcanus:quiet>60,ice>100
+  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:quiet>60,ice>100
   works1: paste ../spine/out/vulcanus.fkp @0,0 ghosts on vulcanus
   game --file spider.lua go 50,20 100,60 146,72 100,60 50,20 -2,-32     # it shows the ground the lines cross
   when built works1
   game --file out/cargo_vulcanus.lua pad=-10,-42 trip=3
-  game --file out/cargo_vulcanus.lua hub=swallow trip=home as=own
   game --file out/cargo_vulcanus.lua hub=swallow trip=3
   coal1v: paste ../spine/out/vulcan_coal.fkp @0,0 ghosts on vulcanus
   lime1v: paste ../spine/out/vulcan_calcite.fkp @0,0 ghosts on vulcanus
