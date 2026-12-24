@@ -47,13 +47,13 @@ paste out/fuel_tap.fkp @0,0 ghosts
 [ # what the trips carry and nothing here makes yet
   h: paste out/m7_home.fkp @0,0 ghosts
   recipe @286,190 assembling-machine-2 solar-panel
-  when have copper-plate >= 70
-  carry copper-plate 70 in @289,189 --name steel-chest
-  when have steel-plate >= 70
-  carry steel-plate 70 in @289,190 --name steel-chest
-  when have electronic-circuit >= 210
-  carry electronic-circuit 210 in @289,191 --name steel-chest
-  when made solar-panel >= 42
+  when have copper-plate >= 145
+  carry copper-plate 145 in @289,189 --name steel-chest
+  when have steel-plate >= 145
+  carry steel-plate 145 in @289,190 --name steel-chest
+  when have electronic-circuit >= 435
+  carry electronic-circuit 435 in @289,191 --name steel-chest
+  when made solar-panel >= 57
   recipe @286,190 assembling-machine-2 requester-chest
   when have steel-chest >= 8
   carry steel-chest 8 in @289,189 --name steel-chest

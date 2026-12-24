@@ -34,7 +34,7 @@ fill = ["[ # ground for the wet places: fifty stone to a cell"]
 for k in range(1, 6): fill += job("a", "landfill", 38, 38 * k)
 two = ["[ # bench c"] + pad(4) + job("c", "boiler", 6, 10) + job("c", "heat-pipe", 18, 24) + job("c", "burner-inserter", 1, 1) + ["  when research heating-tower      # opened by the first copper stromatolite the spider picks: the ship waits over Nauvis for them"] + job("c", "heating-tower", 3, 3)[:-1] + [
     "  when have concrete >= 60", "  carry concrete 60 in @289,195 --name steel-chest", "]"]
-one = ["[ # bench b"] + job("b", "requester-chest", 7, 56) + job("b", "requester-chest", 7, 63) + job("b", "storage-chest", 4, 14) + job("b", "solar-panel", 11, 53) + job("b", "heat-exchanger", 2, 5) + job("b", "steam-turbine", 4, 20) + ["  when research productivity-module"] + job("b", "productivity-module", 8, 8) + job("b", "repair-pack", 200, 450)
+one = ["[ # bench b"] + job("b", "requester-chest", 7, 56) + job("b", "requester-chest", 7, 63) + job("b", "storage-chest", 4, 14) + job("b", "solar-panel", 11, 68) + job("b", "heat-exchanger", 2, 5) + job("b", "steam-turbine", 4, 20) + ["  when research productivity-module"] + job("b", "productivity-module", 8, 8) + job("b", "repair-pack", 200, 450)
 t = open(os.path.join(HERE, S, "spine.plan")).read().split("\n")
 i0 = next(i for i, l in enumerate(t) if l.strip() == "# gleba {"); i1 = next(i for i, l in enumerate(t) if l.strip() == "# gleba }"); L = t[i0:i1]
 at = lambda what, k=0: next(i for i, l in enumerate(L) if what in l and i >= k)
