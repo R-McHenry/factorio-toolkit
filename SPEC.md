@@ -561,7 +561,7 @@ Rails are left out.
   splitter that would send it on). One that does not
   settle within a stated bound of game time says so in its result.
 - **O5.** An oracle measurement has the same shape as the judge's table: asked against got,
-  for each connection.
+  for each connection. It can be written to a file as data.
 - **O6.** In Lua mode the design's entities stand in the oracle with no route between them. A
   toolkit script moves each net's items from its drivers to its consumers. Nothing limits a move
   except the room the consumer has. Supply and sinks are set as in O2.
@@ -661,6 +661,12 @@ Rails are left out.
 - **L4.** A layout converts to a blueprint and back without change.
 - **L5.** A layout file whose first line names the layout and leaves
   the version out (`fkp NAME`) is read as the current version.
+- **L6.** A layout that is written names the design it was made from: a line under its header
+  with the source's path as seen from the layout's folder, the parameters it was elaborated with,
+  the module where it is not the file's own, the research stated, and `edited` where the script
+  changed the design after elaborating it. A design the script did not read from a file has no
+  such line. The line is a comment to every step, and a player may write it by hand in a layout
+  that lacks it.
 
 **Invariants**
 
@@ -742,6 +748,39 @@ Rails are left out.
   for that (B16).
 - **V9.** A picture is a report. No step takes one as input, so reuse (section 9) does not
   cover pictures.
+
+**The atlas.** A factory as one page to explore: its map, and for each piece what the design, the
+judge, the play and a reading say of it.
+
+- **V10.** A bundle is a folder of JSON files that describe one factory, in the format
+  `docs/BUNDLE.md` gives. `fk atlas` and the call `atlas` write it from files, or from the design
+  and the layout a script holds. A part that cannot be had is listed as missing, with the reason
+  and what supplies it. It is never written empty.
+- **V11.** For a block whose design is known the bundle holds the steps' own results: the judge's
+  table, nets, findings and duties, the load of every lane, the covers' areas and the wires.
+  Nothing is worked out a second way.
+- **V12.** A bundle is kept in place. Written again, it changes only the files whose contents
+  changed, and a page never sees a file half written.
+- **V13.** A whole base is one bundle, from a game's record of what was pasted. Each paste is a
+  block, and each piece belongs to the paste that put it there, as the record says. A piece that a
+  later paste replaced or a removal took away is listed apart from what stands.
+- **V14.** A layout's design is the one its own line names (L6), else a source of the layout's
+  name beside it, in the folder above or in a folder beside its own. A design found by its name that does not give the
+  layout's instances is not used, and the block says why it has no figures.
+- **V15.** Blocks are judged beside the page, in several processes: the page opens before they are
+  done, and the manifest says which wait. Layouts of one design are judged together, as one. A
+  result is kept in the bundle and used again until its layout, its source, its parameters or its
+  research changes.
+- **V16.** `fk atlas` takes any of these, in any order, and tells them apart by what they hold: a
+  source, a layout, a folder of layouts, a game folder, a game's or a play's record, a plan, a
+  saved reading, a terrain file, a file of measured rates.
+- **V17.** A reading's states are matched to the map by cell and name. What the reading has and the
+  map lacks is listed with it. A reading alone is a map of its own.
+- **V18.** `fk atlas` serves the page and the bundle on this machine only, and runs until it is
+  stopped. The icons are read from the installed game as they are asked for and are kept nowhere.
+  It starts no game and reads no running one.
+- **V19.** While it is served, a bundle follows its inputs: when a file it was made from changes,
+  the parts that depend on it are written again and the open pages are told which.
 
 ## 15. The planner and its plans
 

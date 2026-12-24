@@ -6,7 +6,7 @@ function, and prints what it returned. Nothing is computed here.
     fk compile [SCRIPT | SOURCE.fk] [--fresh] [--background] | fk compile status|stop|wait     B5, B6
     fk seeds LAYOUT NET                                                               S5
     fk picture LAYOUT [--box X0,Y0,X1,Y1] [--zoom N] [--terrain FILE] [--empty]       V1
-    fk atlas PATH ... [-o DIR] [--background] | fk atlas status | stop                AT1, AT7-AT10
+    fk atlas PATH ... [-o DIR] [--background] | fk atlas status | stop                V10, V16-V19
     fk ratio ITEM RATE                                                                K24
     fk rates SOURCE [--output PORT=RATE]                                              K24
     fk terrain read AREA -o FILE                                                      Z2
@@ -322,7 +322,7 @@ def cmd_atlas(args) -> int:
         print("\n".join(f"stopped {s['name']} ({s['url']})" for s in ended) or "no page is served")
         return OK
     p = _parser("atlas", "Write a factory as a folder of data and show it as a page to explore, "
-                "until stopped (AT1, AT9). `fk atlas status` lists the pages that are served, `fk "
+                "until stopped (V10, V18). `fk atlas status` lists the pages that are served, `fk "
                 "atlas stop [NAME|PORT|all]` ends them.")
     p.add_argument("paths", nargs="*", metavar="PATH",
                    help="a source or its layout, a folder of layouts, a game folder, a play's "
@@ -998,7 +998,11 @@ def cmd_oracle(args) -> int:
                    "without one each drill stands on the resource it names")
     p.add_argument("--research", help="the force's research (F2, required): none (inserter "
                    "hand 1, belt stack 1), all, or technologies NAME,NAME,...")
+    p.add_argument("-o", "--output", metavar="FILE", help="measure: write the figures to a file "
+                   "too, as data (O5); fk atlas shows them beside the design's own")
     o = p.parse_args(args)
+    if o.output and o.word == "lua":
+        raise _misuse("fk oracle lua measures no layout: -o goes with fk oracle measure")
     api.force(research=o.research)          # F2: stated, never assumed (none given: NoForce)
     design = api.elaborate(o.source)
     table = api.asks(design)
@@ -1009,10 +1013,12 @@ def cmd_oracle(args) -> int:
                                           research=o.research), "lua mode")
     if not o.layout:
         raise _misuse("fk oracle measure SOURCE LAYOUT: name the layout")
-    return _oracle_lines(api.measure(design, api.read_layout(o.layout), table, ticks=o.ticks,
-                                     warmup=o.warmup, factorio=o.factorio, terrain=terrain,
-                                     research=o.research),
-                         "oracle")
+    m = api.measure(design, api.read_layout(o.layout), table, ticks=o.ticks, warmup=o.warmup,
+                    factorio=o.factorio, terrain=terrain, research=o.research)
+    if o.output:
+        from .atlas.inputs import write_measured
+        write_measured(m, o.layout, o.output)
+    return _oracle_lines(m, "oracle")
 
 
 def cmd_corpus(args) -> int:

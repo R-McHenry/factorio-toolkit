@@ -1,0 +1,36 @@
+fk help atlas: a factory as a page to explore
+
+    fk atlas x.fkp                 one layout, with its design, rates, lanes and covers
+    fk atlas out                   every layout in a folder
+    fk atlas GAME_FOLDER           a whole base: what every paste put there, and the run over time
+    fk atlas out GAME_FOLDER       the same, with the layouts it was pasted from
+    fk atlas x.fkp reading.json    with what each machine did when `fk read AREA -o reading.json` ran
+
+It opens in the browser as soon as there is a map; the blocks' figures follow as they are judged.
+It runs until Ctrl-C. When a file it was made from changes (you compiled again, the play went on)
+the open page changes too. It starts no game and reads no running one.
+
+    --background       serve it from a process of its own; then fk atlas status, fk atlas stop
+    --write            write the data and serve nothing
+    -o DIR             where the data goes (default out/atlas/NAME, or the game folder's atlas)
+    --research R       none, all or NAME,NAME: for a layout that does not say its own
+    fk atlas --help    every word
+
+It takes, in any order: a source, a layout, a folder of layouts, a game folder, a play's record
+(plays/NAME.jsonl), a plan, a saved reading, a terrain file (fk terrain read AREA -o ground.txt),
+measured rates (fk oracle measure SOURCE LAYOUT -o rates.json). What it does not have it lists as
+missing, with the command that supplies it.
+
+"NAME.fk read with its defaults gives another design"
+    The layout was made with parameters the file does not tell. Compile it again: a layout says
+    what it was made from on its second line. Or write that line yourself, the path as seen from
+    the layout's folder:
+        # from ../column.fk research=all params='{"coal": 6.2, "x": 100}'
+
+In a make script, with what the script holds (a design it changed among them):
+
+    from fk.api import atlas
+    a = atlas(design=d, layout=layout, table=table)      # writes out/atlas/NAME, judged
+    print("\n".join(a.lines))                            # a.path, a.blocks, a.missing
+
+The data is a folder of JSON files; docs/BUNDLE.md says what each holds.

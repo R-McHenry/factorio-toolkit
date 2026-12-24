@@ -13,6 +13,7 @@ A step is three files:
     capital   what you own, how much of it works, and how fast it grows
     errors    what a finding means and what usually fixes it
     tools     calls that answer questions (ratio, rates, bill, raw cost), looking at a game
+    atlas     a layout, a base or a whole run as a page to explore in the browser
 
   fk note TOPIC TEXT  adds a line to your notes page on a topic or a command (notes/TOPIC.md);
                       a page shows under the help it is named for

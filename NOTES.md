@@ -5715,3 +5715,45 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
 - On Ubuntu `python3` is a link to `python3.12`. Six tests of `test_server_state` and
   `test_planner_record` hold the name of the running executable against `sys.executable`, and fail
   under `python3`; under `python3.12` they pass.
+
+## A layout names its design (L6)
+
+- `elaborate` in `fk.api` notes what it was given (`fk.layout.made`: source, parameters, module,
+  research) on the design's root node; `write_layout` puts it in the file, and `load` notes it on the
+  layout's own node, so a layout read and written again keeps it. It is a comment line: older fk and
+  every step skip it, and it is in no key and no hash of what stands.
+- `edited` is set by the calls that return a changed design (`design/edit.py`). The parameters then
+  do not give the design again; the atlas shows what the source gives and how many pieces differ.
+- In Spine, 137 of 142 blocks were found with no such line, by the layout's name and default
+  parameters. The other five are `column.fk`, which has parameters without a default. Compiled
+  again by the same make script, they have the line and their figures.
+
+## The atlas (V10 to V19)
+
+- **The format is `docs/BUNDLE.md`.** One row for each entity, and every other file names entities by
+  row. A key is not unique in a base: Spine repeats 7,622.
+- **A paste's block (V13).** A record's row has the layout's name and the tick; the play's action
+  with the same two has the file and the place. Names repeat (`fkp 3 column` is five files), so a
+  record without its play finds a file by its name and by the cells of its keys.
+- **Replaced pieces.** The record keeps a piece until a write takes it away. A later paste's ghost
+  over it has the game remove it, and the record lists both: 66 cells in Spine. The atlas takes the
+  later one as standing.
+- **Judging (V15).** The judge takes two thirds of a block's time (4.4 s for the steelworks). A job
+  is one design with every layout of it on the surface, so a design whose routes are in a second file
+  is judged whole. The key is the layouts' and parameters' content; the sources a job read are kept
+  with its result by sha. A process each, below normal priority, a quarter of the processors and at
+  most 6.
+- **Findings about poles and robots** are of one block: its power comes from the block beside it. On a
+  base those the surface answers are left out.
+- **The rates of the bundle are the steps' own (V11).** `judge.flow.loads` is new and public: the load
+  of each lane in the max flow the judge works out for a net and dropped.
+- **Research** of a layout that does not state its own is `--research`, else what the play had done
+  of what changes a hand or the belt stack.
+- **The server (V18)** answers `127.0.0.1` and `localhost` only, by the `Host` header too: another
+  site's page can point a name of its own at this address. `/bundle/store` is not served.
+- **Its inputs are looked at by time and size once a second**, or less often where looking takes long
+  (Spine: 0.35 s for 160 files), at most a twentieth of the time.
+- **Two servers never write one folder:** a second `fk atlas` on the same bundle opens the first one's
+  page.
+- `docs/BUNDLE.md` is a copy with additions of the page's own `viewer/BUNDLE.md`, where the format
+  was agreed.

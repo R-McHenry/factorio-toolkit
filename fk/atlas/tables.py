@@ -1,5 +1,5 @@
 """The bundle's own forms: numbers, words by number, and files that are whole when a page reads
-them (AT1, AT3)."""
+them (V10, V12)."""
 from __future__ import annotations
 
 import json
@@ -82,6 +82,8 @@ class Folder:
                 time.sleep(0.05)
         if rel not in self.changed:
             self.changed.append(rel)
+        if rel in self.gone:
+            self.gone.remove(rel)
         return rel
 
     def drop(self, rel: str):
@@ -89,6 +91,8 @@ class Folder:
         try:
             os.remove(self.full(rel))
             self.gone.append(rel)
+            if rel in self.changed:
+                self.changed.remove(rel)
         except OSError:
             pass
 

@@ -1,4 +1,4 @@
-"""A bundle: the folder of JSON a page reads, made from files and kept as they are (AT1, AT3).
+"""A bundle: the folder of JSON a page reads, made from files and kept as they are (V10, V12).
 
 ``Bundle(folder, inputs).refresh()`` writes the map, the ground, the play and the manifest at once,
 and asks for the blocks' figures; each block's files follow as it is judged (``take``), so a base
@@ -229,6 +229,11 @@ class Bundle:
             surfaces = {}
         else:
             raise Misuse("atlas: nothing was named", advice="fk atlas FILE ... (fk help atlas)")
+        past = {}
+        for s, rows in surfaces.items() if i.record else ():
+            past[s] = base.replaced(rows, self.catalog)
+            some = {id(r) for r in past[s]}
+            surfaces[s] = [r for r in rows if id(r) not in some]
         surfaces = {s: rows for s, rows in surfaces.items() if rows}
         for g in self.grounds:
             surfaces.setdefault(g.surface, [])
@@ -247,9 +252,12 @@ class Bundle:
             self.row_at[s] = {(r.x, r.y, r.name): n for n, r in enumerate(rows)}
             self.man["surfaces"].append({"name": s, "entities": got["entities"], "box": got["box"],
                                          "map": rel, "ground": None, "past": None})
-        if self.play is None:
-            return
-        for s, rows in base.gone(surfaces, self.play, self.layouts, self._resolve, usual).items():
+        if self.play is not None:
+            known = {s: rows + past.get(s, []) for s, rows in surfaces.items()}
+            for s, rows in base.gone(known, self.play, self.layouts, self._resolve, usual).items():
+                past.setdefault(s, []).extend(rows)
+        for s, rows in past.items():
+            rows.sort(key=lambda r: (r.tick or 0, r.y, r.x, r.name))
             row = next((m for m in self.man["surfaces"] if m["name"] == s), None)
             if row is not None and rows:
                 row["past"] = f"past/{_file_word(s)}.json"
@@ -459,7 +467,7 @@ class Bundle:
             return
         got = stand(doc, self._rows_of(first, doc["entities"]), Place(*first.place))
         if got["rates"] is not None:
-            self._measure(got["rates"])
+            self._measure(got["rates"], g["blocks"])
             if sum(b.surface == first.surface for b in self.blocks) > len(blocks):
                 rows = self.rows[first.surface]
                 if first.surface not in self._served:
@@ -484,12 +492,16 @@ class Bundle:
             if got["rates"] is not None:
                 row["verdict"], row["nets"] = got["rates"]["verdict"], len(got["rates"]["nets"])
 
-    def _measure(self, rates):
-        """The rates a test game measured, by port and role."""
+    def _measure(self, rates, blocks):
+        """The rates a test game measured, by port and role, where they are of one of ``blocks``
+        (a file that does not say whose they are is taken for any)."""
+        files = {os.path.splitext(os.path.basename(b.file))[0] for b in blocks if b.file}
         got = {}
         for p in self.inputs.measured:
             with open(p, encoding="utf-8") as f:
                 doc = json.load(f)
+            if isinstance(doc, dict) and doc["measured"] not in files:
+                continue
             for r in doc if isinstance(doc, list) else doc["rows"]:
                 got[r["port"], r["role"]] = r["got"]
         if got:
@@ -504,6 +516,10 @@ class Bundle:
             for g in self.asked.get(key, ()):
                 if not self._kept(g):               # its source changed as it was judged
                     self._sig, self._again = None, True
+            if self._sig is not None:           # the files it read are known now, not changed
+                had = {r[0] for r in self._sig[1]}
+                new = [r for r in self._sources_now() if r[0] not in had]
+                self._sig = (self._sig[0], sorted(self._sig[1] + new))
             if self.asked.get(key):
                 self._write_manifest(self.man)
             self._begun.notify_all()
@@ -602,6 +618,6 @@ def _version() -> str:
     from .. import __version__
     return __version__
 
-# TEST: AT1 tests/test_atlas_base.py the manifest names every file and every part that is missing
-# TEST: AT3 tests/test_atlas_base.py a second refresh writes nothing; a changed input changes its
+# TEST: V10 tests/test_atlas_base.py the manifest names every file and every part that is missing
+# TEST: V12 tests/test_atlas_base.py a second refresh writes nothing; a changed input changes its
 #       own files only; a block that is gone leaves no file

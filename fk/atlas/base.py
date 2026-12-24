@@ -1,4 +1,4 @@
-"""Everything that stands, as a map's rows, and the pastes it came by, as blocks (AT4).
+"""Everything that stands, as a map's rows, and the pastes it came by, as blocks (V13).
 
 The rows come from the first of these that is given: a game folder's paste record (X17), the
 layouts, a play's record, a reading. The others fill in what it lacks: a layout gives an entity
@@ -18,7 +18,7 @@ from .play import words_of
 from .tables import Place
 
 __all__ = ["Row", "Block", "Layouts", "from_record", "from_layouts", "from_play", "from_reading",
-           "Served", "gone"]
+           "Served", "replaced", "gone"]
 
 
 class Row:
@@ -267,6 +267,24 @@ class Served:
         return not (self.powered(r) if f["step"] == "place_poles" else self.reached(r))
 
 
+def replaced(rows, catalog) -> list:
+    """Of a record's rows, those on a cell of a later paste's piece, each with the later tick as
+    ``gone``: the record lists a piece until something it writes takes it away, and the game took
+    these as the later paste was built."""
+    on, out = {}, {}
+    for r in sorted(rows, key=lambda r: r.tick or 0):
+        b = r.box or (catalog.box(r.name, (r.x, r.y), 0) if catalog.has_entity(r.name)
+                      else (r.x, r.y, r.x, r.y))
+        for y in range(b[1], b[3] + 1):
+            for x in range(b[0], b[2] + 1):
+                old = on.get((x, y))
+                if old is not None and (old.tick or 0) < (r.tick or 0):
+                    old.gone = r.tick
+                    out[id(old)] = old
+                on[x, y] = r
+    return list(out.values())
+
+
 def gone(surfaces: dict, play, layouts: Layouts, resolve, usual: str) -> dict:
     """{surface: [Row]} of what a play pasted that no longer stands, each with the tick an action
     took it away or ordered it out (-1 where only the record shows it is gone). A play that went
@@ -298,5 +316,5 @@ def gone(surfaces: dict, play, layouts: Layouts, resolve, usual: str) -> dict:
     return {s: sorted((r for r in rows if r.gone < 0 or r.gone > r.tick),
                       key=lambda r: (r.tick, r.y, r.x, r.name)) for s, rows in out.items()}
 
-# TEST: AT4 tests/test_atlas_base.py each row of a record finds the layout file of its paste, two
+# TEST: V13 tests/test_atlas_base.py each row of a record finds the layout file of its paste, two
 #       pastes of one name among them; a layout pasted elsewhere is a block of its own

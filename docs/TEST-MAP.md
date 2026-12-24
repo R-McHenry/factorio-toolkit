@@ -8,12 +8,12 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 199 |
-| Tests | 2218 |
+| Test files | 204 |
+| Tests | 2246 |
 | Of them xfail | 1 |
 | Tests naming no id | 37 |
-| Promises in SPEC.md | 294 |
-| Promises a test names | 282 |
+| Promises in SPEC.md | 305 |
+| Promises a test names | 293 |
 | Promises no test names | 12 |
 
 ## By part
@@ -29,11 +29,11 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 7. What stands | 7 | 7 | 0 | 64 |
 | 8. Sharing a belt | 4 | 4 | 0 | 50 |
 | 9. Reuse | 6 | 6 | 0 | 43 |
-| 10. The make script | 33 | 30 | 3 | 249 |
+| 10. The make script | 33 | 30 | 3 | 250 |
 | 11. Default policies | 2 | 2 | 0 | 56 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
-| 13. The layout and the game | 11 | 10 | 1 | 205 |
-| 14. Pictures | 9 | 9 | 0 | 24 |
+| 13. The layout and the game | 12 | 11 | 1 | 210 |
+| 14. Pictures | 19 | 19 | 0 | 48 |
 | 15. The planner and its plans | 38 | 38 | 0 | 377 |
 | 16. Covers | 14 | 14 | 0 | 109 |
 | 17. The language | 42 | 41 | 1 | 297 |
@@ -209,7 +209,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | O2 | 25 | test_game_live_p58_alone.py (1), test_oracle_lua_moves.py (2), test_oracle_p32_generated.py (7), test_oracle_report.py (8), test_oracle_standin.py (4), test_oracle_steady_fill.py (2), test_planner_p34_rate_plan.py (1) |
 | O3 | 2 | test_oracle_report.py (2) |
 | O4 | 43 | test_oracle_p60_short_fill.py (8), test_oracle_report.py (16), test_oracle_steady.py (11), test_oracle_steady_fill.py (8) |
-| O5 | 8 | test_oracle_lua_moves.py (4), test_oracle_report.py (4) |
+| O5 | 9 | test_atlas_base.py (1), test_oracle_lua_moves.py (4), test_oracle_report.py (4) |
 | O6 | 8 | test_oracle_lua_moves.py (8) |
 | O7 | 9 | test_corpus_score.py (1), test_oracle_lua_moves.py (2), test_oracle_report.py (5), test_planner_p34_rate_plan.py (1) |
 | O8 | - | - |
@@ -242,6 +242,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | L3 | 11 | test_inst_shape.py (2), test_layout.py (7), test_layout_box.py (2) |
 | L4 | 9 | test_circuits_p33_ride.py (1), test_covers_beacon_modules.py (1), test_game_compare.py (1), test_layout.py (5), test_p59_splitter_settings.py (1) |
 | L5 | 1 | test_layout.py (1) |
+| L6 | 5 | test_atlas_base.py (1), test_layout_made.py (4) |
 | I1 | 27 | test_astra_rates.py (1), test_compile_p26_promises.py (1), test_inst_shape.py (2), test_layout.py (12), test_layout_box.py (8), test_router_box.py (1), test_router_p40_bus_parts.py (2) |
 | W1 | 5 | test_w1.py (5) |
 | F1 | 109 | test_filtered_pick.py (1), test_judge_busy_lane.py (8), test_judge_lanes.py (4), test_judge_moving_lane.py (1), test_judge_p62_splitter_filter.py (8), test_judge_pair_capacity.py (4), test_judge_pair_seed.py (2), test_judge_pass18_lane_merge.py (1), test_judge_pass18_pair_feed_take.py (2), test_judge_pass24_driver_waits.py (2), test_judge_pass24_split_share.py (1), test_lanes_graph.py (18), test_lanes_physics.py (27), test_p59_splitter_settings.py (1), test_router_busy_lane.py (1), test_router_calls.py (1), test_router_end_lanes.py (4), test_router_p38_lane_stop.py (3), test_router_p38_two_partners.py (2), test_router_p40_lone_exits.py (4), test_router_p43_widebal.py (1), test_router_p55_connector.py (1), test_router_pass18_lane_merge.py (3), test_router_pass18_pair_feed_take.py (2), test_router_pass18_stone_reason.py (2), test_router_pass25_pair_two_feeds.py (4), test_router_pass25_uneven.py (1) |
@@ -262,6 +263,16 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | V7 | 2 | test_picture_p26.py (2) |
 | V8 | 4 | test_picture_p26.py (1), test_picture_p28_viewer.py (3) |
 | V9 | 2 | test_picture_p26.py (2) |
+| V10 | 6 | test_atlas_base.py (3), test_atlas_cli.py (3) |
+| V11 | 3 | test_atlas_base.py (1), test_atlas_block.py (2) |
+| V12 | 1 | test_atlas_base.py (1) |
+| V13 | 2 | test_atlas_base.py (2) |
+| V14 | 3 | test_atlas_base.py (2), test_atlas_block.py (1) |
+| V15 | 2 | test_atlas_base.py (2) |
+| V16 | 3 | test_atlas_cli.py (3) |
+| V17 | 1 | test_atlas_base.py (1) |
+| V18 | 2 | test_atlas_serve.py (2) |
+| V19 | 2 | test_atlas_base.py (1), test_atlas_serve.py (1) |
 
 ### 15. The planner and its plans
 
@@ -461,6 +472,10 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_astra_delivery.py | 1 | 0 | K16 X1 X13 X20 | K16 X1 X13 X20 |
 | test_astra_live.py | 1 | 0 | K16 X1 Y13 | - |
 | test_astra_rates.py | 7 | 0 | I1 K19 K24 K37 X1 X3 X20 | - |
+| test_atlas_base.py | 12 | 0 | L6 O5 V10 V11 V12 V13 V14 V15 V17 V19 | O5 V10 V12 V13 V14 V15 V16 V17 |
+| test_atlas_block.py | 3 | 0 | V11 V14 | V11 V14 |
+| test_atlas_cli.py | 6 | 0 | V10 V16 | V16 |
+| test_atlas_serve.py | 3 | 0 | V18 V19 | V18 V19 |
 | test_catalog_types.py | 4 | 0 | Q4 Q9 | Q4 Q9 |
 | test_circuits.py | 33 | 0 | M18 M26 M28 Q6 Q9 U4 Y1 Y2 Y3 Y4 Y5 Y6 Y7 Y8 Y9 Y10 Y11 Y12 Y13 | Y1 Y2 Y3 Y4 Y5 Y6 Y7 Y8 Y9 Y10 Y11 Y12 Y13 |
 | test_circuits_p26.py | 3 | 0 | X15 Y15 | Y15 Y16 |
@@ -546,6 +561,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_lang_tier_mate.py | 9 | 0 | M4 M8 M27 M35 M36 | F2 M27 M36 |
 | test_layout.py | 40 | 0 | B4 G7 G9 G12 G17 G18 G19 G23 G25 G26 I1 L1 L2 L3 L4 L5 | B4 G17 G18 G19 I1 L1 L2 L3 L4 |
 | test_layout_box.py | 14 | 0 | G17 G26 I1 L3 M13 | I1 M13 |
+| test_layout_made.py | 4 | 0 | L6 | L6 |
 | test_library_p49_stock.py | 8 | 0 | M29 Y5 Y6 Y7 Y8 Y9 | M29 Y4 Y5 Y6 Y7 Y8 |
 | test_library_power.py | 3 | 0 | M41 M42 N5 | M41 N5 |
 | test_look.py | 2 | 0 | X19 | X19 |

@@ -1,4 +1,4 @@
-"""The design a layout file came from (AT5).
+"""The design a layout file came from (V14).
 
 A layout a compile writes names its source, parameters and research on its second line (L6). An
 older one does not: its name is its source's file name (B4), so ``find`` looks for that file near
@@ -47,8 +47,8 @@ def _below(folder: str, name: str, deep: int):
 
 def find(path: str, given=()) -> tuple:
     """``(Made or None, why)`` for a layout file: what its own line says, else a source named as
-    it is among ``given`` (paths of ``.fk`` files), in its folder or up to two folders above it,
-    or one folder below any of those."""
+    it is among ``given`` (paths of ``.fk`` files), in its folder, the folder above, or a folder
+    beside its own."""
     came = made.read(path)
     if came is not None:
         if os.path.isfile(came.source):
@@ -66,11 +66,10 @@ def find(path: str, given=()) -> tuple:
         if os.path.basename(g) == want:
             return made.Made(os.path.abspath(g)), ""
     folder = os.path.dirname(os.path.abspath(path))
-    for _up in range(3):
-        got = _below(folder, want, 1)
+    for near, deep in ((folder, 0), (os.path.dirname(folder), 1)):
+        got = _below(near, want, deep)
         if got:
             return made.Made(got), ""
-        folder = os.path.dirname(folder)
     return None, (f"no {want} is near it, and the layout does not say where its source is "
                   "(a layout compiled now does: `# from FILE.fk params='{...}'` on its second line)")
 
@@ -93,5 +92,5 @@ def fits(design, layout) -> tuple:
         return False, f"{same} of its {len(own)} machines stand in the design", len(own) - same
     return True, "", len(own) - same
 
-# TEST: AT5 tests/test_atlas_base.py a layout with no line of its source finds NAME.fk beside or
+# TEST: V14 tests/test_atlas_base.py a layout with no line of its source finds NAME.fk beside or
 #       above it; one whose instances stand elsewhere than the design's is not taken for it

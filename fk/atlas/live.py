@@ -37,5 +37,5 @@ def live(reading, row_at, n: int) -> dict:
                    "items": items.rows}
     return out
 
-# TEST: AT8 tests/test_atlas_base.py a reading's states go to the map's rows by cell and name, and
+# TEST: V17 tests/test_atlas_base.py a reading's states go to the map's rows by cell and name, and
 #       what the map does not hold is in ``others``

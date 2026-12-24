@@ -1,4 +1,4 @@
-"""Atlas: a factory as one page to explore (AT1-AT9).
+"""Atlas: a factory as one page to explore (V10-V18).
 
 ``atlas`` writes a **bundle**: a folder of JSON files that says what a design, a base, a play and a
 reading hold, joined by the entity. The page in ``page/`` draws it, and ``fk atlas`` serves the two

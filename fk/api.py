@@ -43,6 +43,7 @@ from .circuits import place as _place
 from .circuits.place import Wired
 from .circuits import ride as _ride
 from .picture.picture import picture as _picture
+from .atlas.call import atlas as _atlas
 from .picture.picture import Picture
 from .facts.catalog import Catalog                         # the game's data: Catalog.load() (B18)
 from .terrain import Terrain, load as _tload                # Z3: one call gives the contents
@@ -187,6 +188,7 @@ checks = _step("checks")(_checks)                           # B10
 patch = _step("patch")(_patch)                              # B14
 write_layout = _step("write_layout", save=False)(_write_layout)   # B3, B4, I1
 picture = _step("picture", save=False)(_picture)      # V7, V9
+atlas = _step("atlas", save=False)(_atlas)                  # V10: a factory as a page's data
 ratio = _step("ratio")(_ratio)                              # K24
 rate_plan = _step("rate_plan")(_rate_plan)                  # K24: the rates a built design runs at
 

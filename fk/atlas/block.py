@@ -1,4 +1,4 @@
-"""What fk knows about one design and its layout, as the bundle's four parts (AT2).
+"""What fk knows about one design and its layout, as the bundle's four parts (V11).
 
 ``analyse`` runs the steps a make script runs (asks, judge, the rate plan) and reads what they
 work on: the lane graph, what each net puts through each lane, the areas of the covers. An
@@ -372,5 +372,5 @@ def stand(doc: dict, rows: list, place=HERE) -> dict:
         out["lanes"] = {**doc["lanes"], "row": [row(n) for n in doc["lanes"]["row"]]}
     return out
 
-# TEST: AT2 tests/test_atlas_block.py an analysis holds the judge's own rows and the lanes' loads;
+# TEST: V11 tests/test_atlas_block.py an analysis holds the judge's own rows and the lanes' loads;
 #       ``stand`` names the map's rows and turns every position with the paste

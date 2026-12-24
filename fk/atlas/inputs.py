@@ -1,4 +1,4 @@
-"""What a player names on the command line, told apart by what each file holds (AT7)."""
+"""What a player names on the command line, told apart by what each file holds (V16)."""
 from __future__ import annotations
 
 import gzip
@@ -198,5 +198,20 @@ def _plan_near(out: Inputs) -> str | None:
             return os.path.join(folder, name)
     return None
 
-# TEST: AT7 tests/test_atlas_cli.py each kind of file is taken for what it is, in any order; one
+def write_measured(m, layout: str, path: str):
+    """An oracle's measurement as a file (O5): each connection's ask and what it got, and the name
+    of the layout file they belong to."""
+    doc = {"measured": os.path.splitext(os.path.basename(layout))[0], "ticks": m.ticks,
+           "game": m.game_version,
+           "rows": [{"net": r.net, "port": r.port, "role": r.role, "asked": r.asked, "got": r.got}
+                    for r in m.rows]}
+    folder = os.path.dirname(os.path.abspath(path))
+    os.makedirs(folder, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(doc, f, indent=1)
+        f.write("\n")
+
+# TEST: O5 tests/test_atlas_base.py a measurement written to a file is read back by the bundle, for
+#       its own layout only
+# TEST: V16 tests/test_atlas_cli.py each kind of file is taken for what it is, in any order; one
 #       fk does not write is refused with the list of what it takes

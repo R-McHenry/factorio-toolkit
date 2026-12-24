@@ -1,4 +1,4 @@
-"""The page, its bundle and the game's icons on this machine (AT9, AT10).
+"""The page, its bundle and the game's icons on this machine (V18, V19).
 
 One process serves one bundle on ``127.0.0.1`` until it is stopped. Its addresses:
 
@@ -229,7 +229,7 @@ class Server:
             if changed or gone:
                 first = [f for f in changed if f == "manifest.json"]
                 self._send("changed", {"files": first + sorted(set(changed) - set(first)),
-                                       "gone": sorted(set(gone) - set(changed))})
+                                       "gone": sorted(gone)})
             now = self.bundle.progress()
             if now != self._last:
                 self._last = now
@@ -355,6 +355,6 @@ class _Handler(BaseHTTPRequestHandler):
                 pass
         return None
 
-# TEST: AT9 tests/test_atlas_serve.py the page, the bundle and an icon are served; a path that leaves
+# TEST: V18 tests/test_atlas_serve.py the page, the bundle and an icon are served; a path that leaves
 #       their folders, the store and another host's name are not
-# TEST: AT10 tests/test_atlas_serve.py an input that changes reaches an open page as `changed`
+# TEST: V19 tests/test_atlas_serve.py an input that changes reaches an open page as `changed`

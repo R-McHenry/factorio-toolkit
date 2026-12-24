@@ -1,4 +1,4 @@
-"""Blocks judged apart from the page: a job each, several processes, results kept (AT6).
+"""Blocks judged apart from the page: a job each, several processes, results kept (V15).
 
 A **job** is one design and the layouts of it that stand together: a script may write one design
 as several files, and what one of them makes another carries away, so they are judged as one.
@@ -196,9 +196,17 @@ class Pool:
         with self._lock:
             self._ended, self.waiting = True, []
             self._lock.notify_all()
-        for p in self._procs:
-            if p.poll() is None:
+            for p in self._procs:
                 p.kill()
+        for t in self._threads:
+            t.join(5)
+        for p in self._procs:
+            p.wait()
+            for pipe in (p.stdin, p.stdout):
+                try:
+                    pipe.close()
+                except OSError:             # words it had not read
+                    pass
 
     def _start(self):
         flags = {}
@@ -208,10 +216,13 @@ class Pool:
         env = dict(os.environ, PYTHONIOENCODING="utf-8")
         env["PYTHONPATH"] = os.pathsep.join(
             [here] + [p for p in env.get("PYTHONPATH", "").split(os.pathsep) if p])
-        p = subprocess.Popen([sys.executable, "-m", "fk.atlas.work"], stdin=subprocess.PIPE,
-                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env,
-                             encoding="utf-8", **flags)
-        self._procs.append(p)
+        with self._lock:
+            if self._ended:                 # closed since the job was taken: nothing would end it
+                raise OSError("the pool is closed")
+            p = subprocess.Popen([sys.executable, "-m", "fk.atlas.work"], stdin=subprocess.PIPE,
+                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env,
+                                 encoding="utf-8", **flags)
+            self._procs.append(p)
         return p
 
     def _run(self):
@@ -244,5 +255,5 @@ class Pool:
 if __name__ == "__main__":
     main()
 
-# TEST: AT6 tests/test_atlas_base.py two files of one design are judged as one; a second run
+# TEST: V15 tests/test_atlas_base.py two files of one design are judged as one; a second run
 #       judges nothing again; a changed source is judged again

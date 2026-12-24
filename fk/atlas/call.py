@@ -1,4 +1,4 @@
-"""``atlas``: the bundle as one call (AT1), for a make script and for ``fk atlas``."""
+"""``atlas``: the bundle as one call (V10), for a make script and for ``fk atlas``."""
 from __future__ import annotations
 
 import os
@@ -78,7 +78,7 @@ def _size(folder) -> int:
 
 def atlas(*paths, out: str | None = None, design=None, layout=None, table=None, judged=None,
           routed=None, title: str | None = None, research=None, workers: int | None = None) -> Atlas:
-    """Write the bundle a page reads (AT1), whole: every block is judged when it returns.
+    """Write the bundle a page reads (V10), whole: every block is judged when it returns.
 
     ``paths`` are what ``fk atlas`` takes: sources, layouts, a game folder, a play's record, a
     reading, a terrain file. A script that holds a ``design`` and its ``layout`` gives them, and what
@@ -177,5 +177,5 @@ def start(args, paths, out=None, seconds: float = 60.0) -> Result:
         raise Misuse("\n".join(lines) or f"atlas: it ended with exit code {p.poll()}")
     return Result(lines=lines)
 
-# TEST: AT1 tests/test_atlas_base.py a script's own design and layout make a block with no source
+# TEST: V10 tests/test_atlas_base.py a script's own design and layout make a block with no source
 #       read again
