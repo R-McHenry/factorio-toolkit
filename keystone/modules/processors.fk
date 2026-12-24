@@ -6,6 +6,7 @@ module Plant<recipe> box (-2, -2) (1, 1) {
   port take: out @cells box (-2, -2) (1, 1)
   port in1: in @m.fluid1
   port in2: in @m.fluid2
+  port out1: out @m.fluid3
 }
 # Processors
 #   copper    in, west side, row 3    6.8 a second (plates)      plastic   in, west side, row 19   1.1 a second

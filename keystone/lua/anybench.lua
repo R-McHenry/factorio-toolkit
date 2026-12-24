@@ -1,14 +1,18 @@
 -- the bench only: bare ground and power for a module, and hands from endless chests onto its input belts at a stated rate.
 -- ARGS: setup X,Y W H RESEARCH...  |  feed X,Y  ITEM@DX,DY,HANDS ...   (a west-side input at DX,DY of the module; 0.83 a second for each hand, fast ones 2.3 with a trailing f)
 local s, F = game.surfaces.nauvis, game.forces.player
+-- a platform called "bench" is used in nauvis's place where one stands (setup with on=space makes it): for what only works in thin air
+if ARGS.kv.on == "space" then local p = F.create_space_platform{name = "bench", planet = "nauvis", starter_pack = "space-platform-starter-pack"} p.apply_starter_pack() end
+for _, p in pairs(F.platforms) do if p.name == "bench" then s = p.surface end end
+local ground = s.platform and "space-platform-foundation" or "grass-1"
 local x, y = ARGS.words[2]:match("(-?%d+),(-?%d+)") x, y = tonumber(x), tonumber(y)
 if ARGS.words[1] == "setup" then
   local w, h = tonumber(ARGS.words[3]), tonumber(ARGS.words[4])
-  s.request_to_generate_chunks({x + w / 2, y + h / 2}, 3) s.force_generate_chunk_requests()
+  if not s.platform then s.request_to_generate_chunks({x + w / 2, y + h / 2}, 3) s.force_generate_chunk_requests() end
   for _, e in pairs(s.find_entities_filtered{area = {{x - 14, y - 6}, {x + w + 6, y + h + 6}}, type = {"tree", "simple-entity", "resource", "cliff"}}) do e.destroy() end
-  local t = {} for i = x - 14, x + w + 6 do for j = y - 6, y + h + 6 do t[#t + 1] = {name = "grass-1", position = {i, j}} end end s.set_tiles(t)
+  local t = {} for i = x - 14, x + w + 6 do for j = y - 6, y + h + 6 do t[#t + 1] = {name = ground, position = {i, j}} end end s.set_tiles(t)
   if ARGS.words[5] == "ALL" then F.research_all_technologies() else for i = 5, #ARGS.words do F.technologies[ARGS.words[i]].researched = true end end
-  rcon.print("ground ready")
+  rcon.print("ground ready on " .. s.name)
 else
   s.create_entity{name = "electric-energy-interface", position = {x - 13, y + 1}, force = F}
   for i = 3, #ARGS.words do local fluid, fx, fy = ARGS.words[i]:match("^~([%w-]+)@(-?%d+),(-?%d+)")      -- ~FLUID@DX,DY: an endless pipe at that cell

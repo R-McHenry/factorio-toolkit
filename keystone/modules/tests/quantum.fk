@@ -1,0 +1,19 @@
+# with its cooler: what comes back hot goes round again
+import Quantum from "../quantum.fk"
+import Cooler from "../fusion.fk"
+param n = 3
+q = Quantum<n=$n> @(0, 0)
+c = Cooler @(8, 24)
+port sc, cf: in superconductor | carbon-fiber @(-1, -5, w)
+port pu, wc: in processing-unit | tungsten-carbide @(-1, 1, w)
+port cold: in fluoroketone-cold @(-1, 19, w) rate=2/s
+port li: in lithium-plate @(-1, 8, w) rate=0.5/s
+port out: out quantum-processor @(8 * $n + 4, 9, e)
+net a: pu -> q.pu
+net b: wc -> q.wc
+net d: sc -> q.sc
+net e: cf -> q.cf
+net f: li -> q.li
+net g: cold, c.cold -> q.cold
+net h: q.hot -> c.hot
+net o: q.out -> out

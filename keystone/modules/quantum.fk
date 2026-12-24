@@ -1,0 +1,49 @@
+# Quantum: quantum processors in n electromagnetic plants, 0.1 a second each. Only where the air is thin: Aquilo, or a platform.
+#   in, west side:  row 0 superconductor | carbon fibre      row 1 processing units | tungsten carbide      row 8 lithium plate
+#                   0.067 a second of each for a plant, lithium 0.133; row 5 cold fluoroketone (0.67 a second for a plant, less what a Cooler gives back)
+#   out, east side: row 9 quantum processors, row 11 hot fluoroketone, half of what went in
+import Plant from "processors.fk"
+import Tank from "power.fk"
+module QuantumCell box (-4, -5) (3, 6) {
+  b = Literal<file="ents/qcell.ent"> @(0, 0)
+  q = Plant<recipe=quantum-processor> @(0, 0)
+  port sc, cf: in superconductor | carbon-fiber @(-4, -5, w)
+  port sco, cfo: out superconductor | carbon-fiber @(3, -5, e)
+  port pu, wc: in processing-unit | tungsten-carbide @(-4, -4, w)
+  port puo, wco: out processing-unit | tungsten-carbide @(3, -4, e)
+  port li: in lithium-plate @(-4, 3, w)
+  port lio: out lithium-plate @(3, 3, e)
+  port p_i: in quantum-processor @(-4, 4, w)
+  port p_o: out quantum-processor @(3, 4, e)
+  port k_i: in fluoroketone-cold @(-4, 0, w)
+  port k_o: out fluoroketone-cold @(3, 0, e)
+  port h_i: in fluoroketone-hot @(-4, 6, w)
+  port h_o: out fluoroketone-hot @(3, 6, e)
+  net s: sc -> sco, q.feed
+  net f: cf -> cfo, q.feed
+  net p: pu -> puo, q.feed
+  net w: wc -> wco, q.feed
+  net l: li -> lio, q.feed
+  net o: p_i, q.take -> p_o
+  net k: k_i -> k_o, q.in1
+  net h: h_i, q.out1 -> h_o
+}
+module Quantum<n = 3> box (0, 0) (8 * $n + 3, 11) {
+  t = Tank<fluid=fluoroketone-cold> @(8 * $n + 2, 5)      # the cold line ends in a store: 25,000 is hours of work
+  row = Stack<cell=QuantumCell, n=$n, along=p_o> @(4, 5)
+  port sc, cf: in superconductor | carbon-fiber @(0, 0, w)
+  port pu, wc: in processing-unit | tungsten-carbide @(0, 1, w)
+  port cold: in fluoroketone-cold @(0, 5, w)
+  port li: in lithium-plate @(0, 8, w)
+  port out: out quantum-processor @(8 * $n + 3, 9, e)
+  port hot: out fluoroketone-hot @(8 * $n + 3, 11, e)
+  net a: sc -> row[0].sc
+  net b: cf -> row[0].cf
+  net c: pu -> row[0].pu
+  net d: wc -> row[0].wc
+  net e: li -> row[0].li
+  net f: cold -> row[0].k_i
+  net g: row[-1].p_o -> out
+  net h: row[-1].h_o -> hot
+  net t_: row[-1].k_o -> t.fill
+}

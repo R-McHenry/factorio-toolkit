@@ -18,6 +18,8 @@ One line each. **Finished** means: stands anywhere, ports and rates written, par
 | **BluePacks**<m, engines, n> | `modules/blue.fk` | blue packs from red circuits, sulfur, iron and steel | **finished** at n = 8, engines = 7: 30 a minute for 7 minutes, at -120,-140 |
 | **LowDensity** | `modules/cast.fk` | low density structures cast in foundries from ore, calcite and plastic: the middle's hinge (M9) | **finished** at its one size: 51 a minute (0.85 a second) for 7 minutes against 0.8 drawn and 0.6 wanted, 10 to 11 MW, no modules or beacons, at -120,-140 |
 | **Processors** | `modules/processors.fk` | processing units from copper and iron plates, plastic and acid in nine electromagnetic plants (M9) | **finished** at its one size: 35 a minute for 7 minutes against 36 drawn, 14 MW, no modules or beacons, at -120,-140 |
+| FusionPlant | `modules/fusion.fk` | one fusion reactor, two generators, its own cooler: a closed loop | **works**: 68 MW at a load of 60, 100 MW at a load of 120, coolant level at 454 throughout, at -120,-140. Not by itself yet: it wants 1,000 cold fluoroketone and 10 MW to start; the cells were put in by hand |
+| Quantum<n> | `modules/quantum.fk` | quantum processors in thin air, 0.1 a second a plant | compiles complete at 1 and 3; on its bench, a platform |
 | Reader, Board, Inside, Outside | `modules/loop.fk` | the pieces a mall is written from | parts of FirstMall, not used alone |
 | Bench, PitPair | `opening.fk` | the opening's robot-fed makers and burner pits | scaffolding of F1; shown only there |
 

@@ -1,0 +1,56 @@
+# rows -5 and -4: the far and the near belt; 3 lithium; 4 what is made
+transport-belt -4,-5 E
+transport-belt -4,-4 E
+transport-belt -4,3 E
+transport-belt -4,4 E
+transport-belt -3,-5 E
+transport-belt -3,-4 E
+transport-belt -3,3 E
+transport-belt -3,4 E
+transport-belt -2,-5 E
+transport-belt -2,-4 E
+transport-belt -2,3 E
+transport-belt -2,4 E
+transport-belt -1,-5 E
+transport-belt -1,-4 E
+transport-belt -1,3 E
+transport-belt -1,4 E
+transport-belt 0,-5 E
+transport-belt 0,-4 E
+transport-belt 0,3 E
+transport-belt 0,4 E
+transport-belt 1,-5 E
+transport-belt 1,-4 E
+transport-belt 1,3 E
+transport-belt 1,4 E
+transport-belt 2,-5 E
+transport-belt 2,-4 E
+transport-belt 2,3 E
+transport-belt 2,4 E
+transport-belt 3,-5 E
+transport-belt 3,-4 E
+transport-belt 3,3 E
+transport-belt 3,4 E
+near: inserter -1,-3 N
+far: long-handed-inserter 0,-3 N
+li: inserter -2,2 S
+out: long-handed-inserter -1,2 N
+# cold: to the plant's west side, and on to the next cell under the machine (a pipe-to-ground's direction is its open side)
+pipe -4,0
+pipe -3,0
+pipe -4,1
+pipe-to-ground -3,1 W
+pipe-to-ground 2,1 E
+pipe 3,1
+pipe 3,0
+# hot: out of the south side, under both belts, to the row below
+pipe-to-ground 0,2 N
+pipe-to-ground 0,5 S
+pipe -4,6
+pipe -3,6
+pipe -2,6
+pipe -1,6
+pipe 0,6
+pipe 1,6
+pipe 2,6
+pipe 3,6

@@ -1,5 +1,6 @@
 -- the bench only: a drain at the end of a belt, the way its last tile runs, to measure what arrives. ARGS: X,Y ... (the belts' last cells)
 local s, F = game.surfaces.nauvis, game.forces.player
+for _, p in pairs(F.platforms) do if p.name == "bench" then s = p.surface end end
 for _, w in ipairs(ARGS.words) do
   local x, y = w:match("(-?%d+),(-?%d+)") x, y = tonumber(x), tonumber(y)
   local b = s.find_entities_filtered{position = {x + 0.5, y + 0.5}, type = "transport-belt"}[1]

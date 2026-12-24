@@ -17,12 +17,17 @@ for a big one with no research. A turret fires every 170 ticks, turns 36 degrees
 So width with guns to match is worth more than a small target, and some research is the difference between arriving and arriving whole. Now flying: launchers on medium ones only; no
 launchers but uranium rounds; and a faster one.
 
-## What ours must do (to be drawn)
-1. 60 wide, 20 or more railguns at the bow and 4 a side, guns behind them, launchers behind those.
-2. **Every feed is a dead end that stands full**, not a ring: from the hub outward along each row, a lane for each round. A full belt is a store by every gun, and nothing waits for a lap.
-3. Its rounds are made aboard from steel, explosives and cable, later from crushed asteroids: finished they are 700 of 810 launches.
-4. Power from fusion: 5 MW on the average for the railguns, but each wants 10 MW while it loads.
-5. It leaves each stop on fuel *and* oxidizer.
+## Ram, our ship (`ship/ram.py`), the whole way from Nauvis by Fulgora and Aquilo
+Every gun is fed from the hold by belts that end and stand full. Power (40 MW) and fuel are still stand-ins.
+
+| flight | guns: railguns, guns, launchers | research | speed on the last leg | how it went |
+|---|---|---|---|---|
+| ram1 | 28, 20, 10 | billed | 40 | whole to 30 % of the last leg; **lost** at about 75 %. One hand loaded all rockets and fell behind |
+| ram1n | 28, 20, 10 | none | 39 | **lost** at about 53 %, launchers running dry from 23 % on |
+| ram2b | 28, 30, 20, railguns also at medium asteroids | billed and hand stacks | 28 | **lost** at 33 % with not a scratch before: 1,756 railgun rounds gone, the guns empty |
+| ram2 | 28, 30, 20 | billed and hand stacks | 28 | whole at 50 %; still flying |
+
+What that settled: railguns shoot at big and huge only; three hands for the rockets; spares in the hold, since a platform builds again what it has the parts for.
 
 ## The earlier flights
 Four with Spine's Albatross, all lost: `cards.md`. Their lesson holds: thousands of rounds were left each time; launchers were at their ceiling and one ring belt starved the guns.
