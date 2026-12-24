@@ -7,13 +7,13 @@ The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what 
 | stages | standing |
 |---|---|
 | kit to M6 (white packs, the freighter) | **played** in one chain several times; in the last one (`.game/raid2`, `run_r1b.plan`) M6 stood at 11:15 with 17 turrets lost an hour |
-| M7 Vulcanus, Fulgora, Gleba | each **on a bench** from the landing on; in the chain Vulcanus is being played now |
-| M10, the launch yard: liquefaction, rocket fuel, structures, both Processors, three more silos | **on a bench** from its own plan, on the save m6s: whole, 28 launches an hour's parts at first |
-| M11: plastic from coal, yellow, purple, the parts shop, the floor works | **on a bench**: plastic 570 a minute, structures 60, yellow 38, purple 25 while the quarry's stone lasts out; from its own plan being played now |
-| albatross (the far freighter) | Spine's ship, flown; its yard *drawn* |
+| M7 Vulcanus, Fulgora, Gleba | each **on a bench** from the landing on. In the chain: the first (`.game/raid2`) beat both worms and lost some seven hours to faults since mended; the second (`.game/raid3`, `run_m7c.plan`, from the save m6s, nothing done by hand but two pastes that now stand in M6) flew at 13:11 |
+| M10, the launch yard | **on a bench** from its own plan: whole; 37 rocket parts a minute with its gas in the fuel, 43 launches an hour |
+| M11: plastic from coal, yellow, purple, the parts shop, the floor works, explosives | **on a bench** from its own plan, whole: plastic 570 a minute, structures 60, yellow 38, purple 34, explosives 150, floor 15 beside the far field's 18; it eats 17 calcite a minute |
+| albatross (the far freighter) | **on a bench** by her own plan on M11's base: hull in an hour, all that Nauvis gives for the first trips in two |
 | Aquilo | **on a bench** from the landing by its own plan: works in 3:40, silo 5:25, then 24 cryogenic packs a minute, or 13 and 15 quantum processors, on 18 MW |
 | Ram, hull and engine room (`ship/ramx.fk`) | **flown** whole from Nauvis on her own power, fuel, water and presses: every flight so far arrived (`notes/ship.md`) |
-| Ram's yard and load (`make_ramplan.py`) | *drawn* |
+| Ram's yard and load (`make_ramplan.py`) | **on a bench** by her own plan on M11's base: floor in minutes from stock, hull in 40 minutes; the presses need some five hours, and 650 carriers |
 
 ## What this evening's plays overturned
 - **Home falls at hours 17 to 19 without a second ring.** Twice. Eight turrets a stand, piercing rounds and firing speed 5 from M8b on (`make_guard.py`): losses a tenth. Its rounds' makers must have their own two assemblers, and all six hands inside a pole's reach.
@@ -27,11 +27,14 @@ The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what 
 - **Platform floor is the great cost** (Albatross 2,000 tiles, Ram 4,020 and spares): the floor works cast 9 steel a second from ore, and plates and cable for Ram's presses after.
 - **Aquilo wanted two more wells and speed modules**, no power plant; quantum processors five modules in their one plant.
 
+## What the benches of M11 to Ram overturned (24 December)
+`notes/lessons.md` has each with its cause. In short: home's fields run dry one by one (iron 12 h, the coal for the mall's steel 17 h); the near iron field feeds everything at home while the far one stands idle; a silo sends nothing while the hold has no room for a whole rocket;
+the yard's fuel hung on its gas; 350 carriers are too few for Ram; marks of the form `made X >= N` count from the kit on. New checks: `lab/made.py`, `lab/techcheck.py`, and two looks at a running game, `lua/starved.lua` and `lua/lacks.lua`.
+
 ## What to do next
-1. See the chain (`.game/raid2`) through Vulcanus, Fulgora and Gleba, freight and all, and past hour 20 at home.
-2. M11's bench to its end; a reading of the base with it standing; the explosives works (`Boom` in `modules/liquefy.fk`: Ram's presses eat 19,000) on the plastic's pipes.
-3. Albatross and Ram built by their plans on a bench: requests, order of loading, times.
-4. The whole from the kit, in one play. Only then the real run.
+1. See the chain (`.game/raid3`) through Vulcanus, Fulgora, Gleba, M10, M11 and on, by its plan alone.
+2. Ram's load on the bench to its end (`.game/run`, `lab/rambench.py`), then her flight from there.
+3. The whole from the kit, in one play. Only then the real run.
 
 ## On another machine
 `keystone/setup.sh`, then `export FK_FACTORIO=$HOME/factorio-2.1.28/factorio/bin/x64/factorio FK_CHECKPOINT_HOURS=0` (the second keeps every checkpoint: a play deletes old ones otherwise) in each shell. Saves live in `.game/`, not in git. To have them again, about 45 minutes of real time:
