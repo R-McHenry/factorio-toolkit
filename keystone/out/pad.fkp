@@ -1,0 +1,9 @@
+fkp 3 pad
+e d0 cargo-landing-pad 38,157
+e d1 fast-inserter 42,157 W use_filters=true filters='[{"index":1,"name":"space-science-pack","quality":"normal","comparator":"="}]'
+e d2 transport-belt 43,157 E
+e d3 underground-belt 44,157 E ug=in
+e d4 underground-belt 46,157 E ug=out
+e d5 transport-belt 47,157 S
+e d6 transport-belt 47,158 S
+e d7 transport-belt 47,159 S

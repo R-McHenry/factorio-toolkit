@@ -43,7 +43,8 @@ y: paste out/yard.fkp @0,0 ghosts
   when have stone-brick >= 10
   carry stone-brick 10 in @289,195 --name steel-chest
 ]
-[ when made space-science-pack >= 50
+[ when built y and made asteroid-collector >= 4 and made crusher >= 3 and made solar-panel >= 10
+  at +25m
   save m6
 ]
 end +180m

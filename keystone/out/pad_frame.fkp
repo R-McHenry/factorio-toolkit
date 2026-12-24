@@ -1,0 +1,6 @@
+fkp 3 pad_frame
+e a small-electric-pole 51,157
+e b medium-electric-pole 49,157
+e c medium-electric-pole 43,158
+w 0 copper a b
+w 0 copper b c
