@@ -1,6 +1,7 @@
 """The study's bench: many cases at once in one private game, each on a surface of its own.
 
-A case is a corridor of land with the void on both sides, so that a wave cannot walk round. The defence stands at its middle
+A wall holds when every enemy is dead within 75 seconds and nothing of the base has fallen: longer than that, and spitters
+stand in a hole where no gun is left. A case is a corridor of land with the void on both sides, so that a wave cannot walk round. The defence stands at its middle
 (y >= 0 is the defended side), six assembling machines stand 24 tiles behind the front as the base, and the wave comes from the
 north. Turrets are fed by hand once a second, as an inserter or a pipe would; power is there for the asking and is metered.
 
@@ -23,14 +24,10 @@ storage.fk_waves = storage.fk_waves or {} storage.bench = storage.bench or {}
 local out = {}
 for _, c in ipairs(C) do
   local W, L, B = c.w / 2, c.len, 48
-  local s = game.create_surface(c.id, {width = c.w + 64, height = 2 * L + 64, default_enable_all_autoplace_controls = false,
+  local s = game.create_surface(c.id, {width = c.w, height = 2 * L, default_enable_all_autoplace_controls = false,
     autoplace_settings = {entity = {treat_missing_as_default = false, settings = {}}, decorative = {treat_missing_as_default = false, settings = {}}}, cliff_settings = {richness = 0}})
   s.generate_with_lab_tiles = true s.always_day = true s.peaceful_mode = false s.no_enemies_mode = false
   s.request_to_generate_chunks({0, 0}, math.ceil(L / 32) + 1) s.force_generate_chunk_requests()
-  local void = {}
-  for x = -W - 32, W + 31 do for y = -L - 32, L + 31 do
-    if x < -W or x >= W or y < -L or y >= B then void[#void + 1] = {name = 'out-of-map', position = {x, y}} end end end
-  s.set_tiles(void, false)
   local f = game.forces[c.stage]
   if not f then f = game.create_force(c.stage)
     local function get(t) for _, p in pairs(t.prerequisites) do if not p.researched then get(p) end end t.researched = true end
@@ -101,7 +98,9 @@ for id, b in pairs(storage.bench) do if not b.done then
   end
   if game.tick %% %d < 60 then for _, u in pairs(stray) do b.stray[u.unit_number] = true
     u.commandable.set_command{type = defines.command.attack_area, destination = b.goal, radius = 16, distraction = defines.distraction.by_enemy} end end
-  out[id] = alive
+  local hit = 0 for _, l in pairs(storage.fk_waves[b.s.index].lost) do if l[1] == 'assembling-machine-1' then hit = 1 end end
+  local up = #b.turrets == 0 for _, t in pairs(b.turrets) do up = up or t.valid end if not up then hit = 1 end
+  out[id] = {alive, hit}
 end end rcon.print(helpers.table_to_json(out))"""
 
 READ = """local out = {}
@@ -182,11 +181,13 @@ def one_game(args):
         live, t, wave = dict(ids), 0, {i: 1 for i in ids}
         while live:
             _tick(o, STEP); t += STEP
-            alive = json.loads(o._send(TICK % 300))
+            now = json.loads(o._send(TICK % 300))
+            alive = {i: v[0] for i, v in now.items()}
             over = []
             for i in live:
-                if alive.get(i, 0) and t < limit * wave[i]: continue
-                if wave[i] < live[i]["waves"] and not alive.get(i, 0):
+                hit = now[i][1]
+                if alive[i] and t < limit * wave[i] and not hit: continue
+                if wave[i] < live[i]["waves"] and not alive[i] and not hit:
                     wave[i] += 1
                     _lua(o, SPAWN, {i: units({**live[i], "seed": live[i]["seed"] + 1000 * wave[i]})})
                     continue
@@ -217,10 +218,10 @@ def row(c, g, alive):
                 sent=g["sent"], killed=sum(dict(g["killed"] or {}).values()), alive=alive, base=base, lost=lost, first=first, placed=placed,
                 turrets=sum(v for k, v in lost.items() if "turret" in k), hurt=round(g["hurt"]), mags=g["mags"], oil=round(g["oil"]),
                 MJ=round(g["J"] / 1e6, 1), secs=round((g["last"] or 0) / 60, 1),
-                held=not alive and not base)
+                held=not alive and not base and not (g['sent'] or 0) - sum(dict(g['killed'] or {}).values()))
 
 
-def run(cases, limit=4 * 3600, cores=4, batch=None, say=True):
+def run(cases, limit=75 * 60, cores=4, batch=None, say=True):
     """Every case, big waves spread evenly over the games. -> rows, in no order."""
     t0 = time.time()
     order = sorted(cases, key=lambda c: -c["n"])
@@ -239,3 +240,38 @@ def save(rows, name):
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", name + ".jsonl")
     with open(p, "a") as f:
         for r in rows: f.write(json.dumps(r) + "\n")
+
+
+def ladder(designs, stage, sizes=(25, 50, 100, 200, 400, 800), seeds=(1, 2, 3), name=None, **kw):
+    """Each design against growing waves, until one that no seed survives. -> all rows; saved under ``name`` as they come."""
+    live, rows = list(designs), []
+    for n in sizes:
+        if not live: break
+        got = run([case(d, n, kw.get("evo", STAGES[stage]["evo"]), stage, seed=s, **{k: v for k, v in kw.items() if k != "evo"}) for d in live for s in seeds], say=False)
+        rows += got
+        if name: save(got, name)
+        live = [d for d in live if any(r["held"] for r in got if r["name"] == d[0])]
+    return rows
+
+
+def table(rows, sizes=None):
+    """A line a design: at each size, how many seeds held, and the turrets and walls lost on average."""
+    sizes = sizes or sorted({r["n"] for r in rows})
+    names = list(dict.fromkeys(r["name"] for r in rows))
+    out = []
+    for nm in names:
+        cells = []
+        for n in sizes:
+            g = [r for r in rows if r["name"] == nm and r["n"] == n]
+            if not g: cells.append("-"); continue
+            h = sum(r["held"] for r in g); k = len(g)
+            tl = sum(r["turrets"] for r in g) / k; wl = sum(r["lost"].get("stone-wall", 0) for r in g) / k
+            cells.append(f"{h}/{k} {tl:.0f}t {wl:.0f}w" if h else "lost")
+        out.append((nm, cells))
+    return out
+
+
+def show(rows, sizes=None):
+    sizes = sizes or sorted({r["n"] for r in rows})
+    print(f"{'':44}" + "".join(f"{n:>14}" for n in sizes))
+    for nm, cells in table(rows, sizes): print(f"{nm:44}" + "".join(f"{c:>14}" for c in cells))
