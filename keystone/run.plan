@@ -3768,6 +3768,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 18
       when have electric-engine-unit >= 50
       carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 19
+      when have rocket-silo >= 1
       recipe @66,37 assembling-machine-2 rocket-silo
       recipe @62,37 assembling-machine-2 concrete
       when have stone-brick >= 250
@@ -3813,6 +3814,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 23
       when have electric-engine-unit >= 50
       carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 24
+      when have rocket-silo >= 2
       recipe @66,37 assembling-machine-2 rocket-silo
       recipe @62,37 assembling-machine-2 concrete
       when have stone-brick >= 250
@@ -3858,6 +3860,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 28
       when have electric-engine-unit >= 50
       carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 29
+      when have rocket-silo >= 3
       recipe @66,37 assembling-machine-2 asteroid-collector
     ]
     [ # the ground, which was taken in M7 (make_front.py): what is missing of it
@@ -3901,7 +3904,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_yard.lua hub=swallow trip=0 as=yardd
       sv_farore: save farore
     ]
-    [ when made rocket-silo >= 4
+    [ when have rocket-silo >= 3
       m10_d1: paste out/m10d_frame.fkp @0,0 ghosts
       m10_d2: paste out/m10d.fkp @0,0 ghosts
     ]

@@ -138,6 +138,7 @@ game --file ../spine/lua/limit.lua 304,185 6000
   carry electric-engine-unit 50 in @69,38 --name steel-chest
   when have electric-engine-unit >= 50
   carry electric-engine-unit 50 in @69,38 --name steel-chest
+  when have rocket-silo >= 1
   recipe @66,37 assembling-machine-2 rocket-silo
   recipe @62,37 assembling-machine-2 concrete
   when have stone-brick >= 250
@@ -171,6 +172,7 @@ game --file ../spine/lua/limit.lua 304,185 6000
   carry electric-engine-unit 50 in @69,38 --name steel-chest
   when have electric-engine-unit >= 50
   carry electric-engine-unit 50 in @69,38 --name steel-chest
+  when have rocket-silo >= 2
   recipe @66,37 assembling-machine-2 rocket-silo
   recipe @62,37 assembling-machine-2 concrete
   when have stone-brick >= 250
@@ -204,6 +206,7 @@ game --file ../spine/lua/limit.lua 304,185 6000
   carry electric-engine-unit 50 in @69,38 --name steel-chest
   when have electric-engine-unit >= 50
   carry electric-engine-unit 50 in @69,38 --name steel-chest
+  when have rocket-silo >= 3
   recipe @66,37 assembling-machine-2 asteroid-collector
 ]
 [ # the ground, which was taken in M7 (make_front.py): what is missing of it
@@ -247,7 +250,7 @@ game --file ../spine/lua/limit.lua 304,185 6000
   game --file out/cargo_yard.lua hub=swallow trip=0 as=yardd
   save farore
 ]
-[ when made rocket-silo >= 4
+[ when have rocket-silo >= 3
   d1: paste out/m10d_frame.fkp @0,0 ghosts
   d2: paste out/m10d.fkp @0,0 ghosts
 ]
