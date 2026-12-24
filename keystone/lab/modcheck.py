@@ -3,10 +3,10 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from base import *
 name, (key, vals) = sys.argv[1], sys.argv[2].split("=")
-force(research=os.environ.get("KNOW", "logistics").split(",") if "KNOW" in os.environ else "logistics"); os.makedirs(os.path.join(ROOT, ".game", "mod"), exist_ok=True); bad = 0
+force(research="all" if os.environ.get("KNOW") == "all" else os.environ.get("KNOW", "logistics").split(",")); os.makedirs(os.path.join(ROOT, ".game", "mod"), exist_ok=True); bad = 0
 for v in vals.split(","):
     d = elaborate(os.path.join(HERE, "modules", "tests", name + ".fk"), {key: int(v)}); t = asks(d)
-    r = route(d, standing_layout(d), t, options=Options(effort=Scoped(Effort(lanes=True, ground=True, inserters=("inserter", "long-handed-inserter", "fast-inserter"), tier="transport-belt")))); j = judge(d, r.layout, t, routed=r)
+    r = route(d, standing_layout(d), t, options=Options(effort=Scoped(Effort(lanes=True, ground=True, inserters=("inserter", "long-handed-inserter", "fast-inserter") + (("bulk-inserter", "stack-inserter") if os.environ.get("KNOW") == "all" else ()), tier=os.environ.get("TIER", "transport-belt"))))); j = judge(d, r.layout, t, routed=r)
     f = [x for x in (*d.findings, *j.findings) if not x.warning]; bad += bool(f) or not j.verdict.complete
     w = place_wires(d, r.layout, pole=POLE); f += [x for x in w.findings if not x.warning]; bad += bool(w.findings and f)
     c = place_poles(w.layout, pole=POLE, standing=[k for k, e in w.layout.entities.items() if is_pole(e)]); lay = merge(w.layout, c.layout)

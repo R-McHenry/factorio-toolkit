@@ -1,0 +1,35 @@
+# Molten metal and what is cast from it.
+# A foundry (5x5): two fluid inputs on its south edge at x = -1 and 1, two outputs on the north edge.
+module Foundry<recipe> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/works.ent", entity=foundry, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-2, -2) (2, 2)
+  port take: out @cells box (-2, -2) (2, 2)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+  port out2: out @m.fluid4
+}
+# LowDensity: low density structures from ore, calcite and plastic, 0.8 a second, no modules or beacons (0.6 is what the ship and its launches ask).
+#   copper ore   in, west side, row 24   8.9 a second       plastic   in, west side, row 3    2.7 a second
+#   iron ore     in, west side, row 27   2.9 a second       calcite   in, west side, row 30   0.24 a second
+#   out          east side, row 3        0.8 a second
+# Five foundries, 12.5 MW. Its molten metal is made and used inside.
+module LowDensity box (0, 0) (37, 31) {
+  l1 = Foundry<recipe=casting-low-density-structure> @(11, 8)
+  l2 = Foundry<recipe=casting-low-density-structure> @(21, 8)
+  c1 = Foundry<recipe=copper-ore-melting> @(8, 20)
+  c2 = Foundry<recipe=copper-ore-melting> @(17, 20)
+  i1 = Foundry<recipe=iron-ore-melting> @(26, 20)
+  port plastic: in plastic-bar @(0, 3, w)
+  port copper: in copper-ore @(0, 24, w)
+  port iron: in iron-ore @(0, 27, w)
+  port calcite: in calcite @(0, 30, w)
+  port out: out low-density-structure @(37, 3, e)
+  net pl: plastic -> l1.feed, l2.feed
+  net cu: copper -> c1.feed, c2.feed
+  net fe: iron -> i1.feed
+  net ca: calcite -> c1.feed, c2.feed, i1.feed
+  net mc: c1.out1, c1.out2, c2.out1, c2.out2 -> l1.in2, l2.in2
+  net mi: i1.out1, i1.out2 -> l1.in1, l2.in1
+  net o: l1.take, l2.take -> out
+}

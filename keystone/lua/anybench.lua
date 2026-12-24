@@ -7,7 +7,7 @@ if ARGS.words[1] == "setup" then
   s.request_to_generate_chunks({x + w / 2, y + h / 2}, 3) s.force_generate_chunk_requests()
   for _, e in pairs(s.find_entities_filtered{area = {{x - 14, y - 6}, {x + w + 6, y + h + 6}}, type = {"tree", "simple-entity", "resource", "cliff"}}) do e.destroy() end
   local t = {} for i = x - 14, x + w + 6 do for j = y - 6, y + h + 6 do t[#t + 1] = {name = "grass-1", position = {i, j}} end end s.set_tiles(t)
-  for i = 5, #ARGS.words do F.technologies[ARGS.words[i]].researched = true end
+  if ARGS.words[5] == "ALL" then F.research_all_technologies() else for i = 5, #ARGS.words do F.technologies[ARGS.words[i]].researched = true end end
   rcon.print("ground ready")
 else
   s.create_entity{name = "electric-energy-interface", position = {x - 13, y + 1}, force = F}
