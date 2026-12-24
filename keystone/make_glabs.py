@@ -1,0 +1,34 @@
+"""Sixteen labs on Gleba. Its packs are worth what is left of their hour, and on Nauvis they came three quarters gone: a load of eight hundred made half a study of five hundred. No other pack spoils, so those fly to Gleba, and what Gleba makes is studied where it is made, 33 a minute; the way to the edge eats 12,000 of them.
+Two blocks west of the works, on dry ground inside the north-west port's reach: a row of labs, hands, chests, hands, labs; each chest feeds the lab above and the one below. Writes out/glabs_a.fkp, glabs_b.fkp (mark: when a stands, the load is down) and out/cargo_glabs.lua."""
+from base import *
+FAR = {"metallurgic-science-pack": "vulcanus", "electromagnetic-science-pack": "fulgora"}
+HOME = ["automation-science-pack", "logistic-science-pack", "chemical-science-pack", "space-science-pack", "production-science-pack", "utility-science-pack", "military-science-pack"]
+ASK = {**{p: 100 for p in HOME + list(FAR) + ["cryogenic-science-pack"]}, "agricultural-science-pack": 10}
+FIL = "request_filters='{\"sections\":[{\"filters\":[" + ",".join('{"comparator":"=","count":%d,"index":%d,"name":"%s","quality":"normal"}' % (n, i + 1, p) for i, (p, n) in enumerate(ASK.items())) + "],\"index\":1}]}'"
+def block(cells, y, poles, tag):      # (lab's middle x, chest's x), the chests' row
+    out = []
+    for i, (x, c) in enumerate(cells):
+        out += [f"{tag}u{i} lab {x},{y - 3}", f"{tag}d{i} lab {x},{y + 3}", f"{tag}c{i} requester-chest {c},{y} {FIL}", f"{tag}i{i} fast-inserter {c},{y - 1} S", f"{tag}j{i} fast-inserter {c},{y + 1} N"]
+    return out + [f"{tag}p{i} medium-electric-pole {px},{py}" for i, (px, py) in enumerate(poles)]
+WEST = block([(x, x) for x in (-121, -118, -115, -112)], -282, [(-119, -282), (-113, -282)], "w")
+EAST = block([(-105, -105), (-102, -102)], -288, [(-108, -289), (-104, -288)], "e") + block([(-105, -105), (-102, -103)], -279, [(-104, -279)], "f") + ["old medium-electric-pole -102,-278"]
+GOODS = {"lab": 16, "requester-chest": 8, "fast-inserter": 16, "medium-electric-pole": 6}
+lua = lambda d: "{" + ", ".join(f'["{k}"] = {v}' for k, v in d.items()) + "}"
+def cargo():
+    src = open(os.path.join(OUT, "cargo_gleba.lua")).read(); i, j = src.index("local TRIPS = {"), src.index("local FROM = ")
+    trips = {"labs": GOODS, "stock": {**{p: 1000 for p in HOME + list(FAR) + ["cryogenic-science-pack"]}}, "load": {**{p: 1800 for p in HOME}, "military-science-pack": 1000, **{p: 1000 for p in FAR}}, "fiber": {"carbon-fiber": 100}}
+    return src[:i] + "local TRIPS = {" + ", ".join(f'["{k}"] = {lua(v)}' for k, v in trips.items()) + "}\n" + src[j:]
+def plan():
+    """The plan's lines. The pad's own stock and the ship's load each lie in a list of their own; the packs of Gleba stay there."""
+    L = "  game --file out/cargo_glabs.lua "
+    return ["[ # sixteen labs on Gleba, whose packs do not keep (make_glabs.py), when purple works", "  when finished @56,-106 >= 5", L + "hub=swallow trip=labs as=glabs", L + "pad=-84,-278 trip=labs as=glabs", "  ga: paste out/glabs_a.fkp @0,0 ghosts force on gleba", "  gb: paste out/glabs_b.fkp @0,0 ghosts force on gleba",
+      L + "pad=-84,-278 trip=stock as=packs", L + "hub=swallow trip=load as=packs", L + "hub=swallow trip=fiber as=home3      # and none of Gleba's packs go home", 
+      "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200), ("chemical-science-pack", 900), ("space-science-pack", 900)], "calcite>1900,", full=True),
+      "  when built ga", L + "hub=swallow trip=0 as=glabs", "  when built gb", L + "pad=-84,-278 trip=0 as=glabs", "  save glabs", "]"]
+if __name__ == "__main__":
+    for n, E in (("a", EAST), ("b", WEST)):
+        ids = [l.split()[0] for l in E]; pol = [i for i in ids if "p" in i and "medium" in next(l for l in E if l.startswith(i + " "))] 
+        w = [("ep0", "ep1"), ("ep1", "fp0"), ("fp0", "old")] if n == "a" else [("wp0", "wp1"), ("wp1", "far")]
+        extra = [] if n == "a" else ["far medium-electric-pole -108,-289"]
+        open(os.path.join(OUT, f"glabs_{n}.fkp"), "w").write(f"fkp 3 glabs_{n}\n" + "".join(f"e {l}\n" for l in E + extra) + "".join(f"w 0 copper {p} {q}\n" for p, q in w)); print(n, len(E))
+    open(os.path.join(OUT, "cargo_glabs.lua"), "w").write(cargo())

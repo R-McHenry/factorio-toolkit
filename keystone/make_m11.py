@@ -1,5 +1,6 @@
 """M11: plastic from coal, purple and yellow science: m11.plan, from the save m10. Drawn by make_m11a/b/c.py, benched together (lab/m11bench.py): purple 25 a minute, yellow till the processing units ran out, structures 37 a minute."""
 from base import *
+import make_glabs
 from make_m10 import GUARD, goods
 from make_gasfuel import GAS
 MORE = [(316, -242), (262, -234), (206, -222), (174, -196), (418, -174), (148, -118), (100, -130), (60, -130), (22, -120), (22, -78)]
@@ -17,9 +18,7 @@ if __name__ == "__main__":
     P += [paste("s0", "shop_frame"), paste("s1", "shop"), "  when built s0 and built s1", "  when finished @203,-126 >= 2      # the yard makes its fuel: the first barrels were its own", "  decon 338,-121,338,-121      # the yard's own unbarrelling asks no more: the next heavy oil is the plastic works'", "  when have barrel >= 10", "  carry barrel 10 in @278,117 --name steel-chest", "  decon 59,37,59,37", "  decon 62,39,62,39", "  recipe @62,37 assembling-machine-2 concrete", "  at +1m", "  paste out/concrete_auto.fkp @0,0 ghosts", "  decon 65,36,67,38", "  decon 69,33,69,33", "  decon 66,35,66,35", "  recipe @66,33 assembling-machine-2 refined-concrete", "  at +1m", "  paste out/refined_auto.fkp @0,0 ghosts", "  decon 39,120,39,121", "  decon 39,123,39,125", "  decon 39,127,39,128", "  at +1m", "  paste out/arms_auto.fkp @0,0 ghosts      # and the arms bench feeds itself", "  paste out/arms_cap.fkp @0,0 ghosts force      # up to three thousand packs", "  save shop", "]"]
     P += ["[ # eighteen foundries more from Vulcanus", "  game --file out/cargo_yard.lua hub=swallow trip=more as=yardv", "  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1500 foundry=18 electromagnetic-plant=8", "]"]
     open(os.path.join(OUT, "pad_bays.fkp"), "w").write("fkp 3 pad_bays\n" + "".join(f"e b{k} cargo-bay {x},{y}\n" for k, (x, y) in enumerate([(32, 155), (32, 159), (28, 155), (28, 159), (36, 151), (40, 151), (36, 163), (40, 163)])))
-    P += ["[ # eight cargo bays to the landing pad: its eighty slots hold six thousand white packs and little else, and calcite alone wants sixty, Ram's ice seventy", "  when done s1 and have cargo-bay >= 8", "  pb: paste out/pad_bays.fkp @0,0 ghosts force", "  when built pb", "  request @38,157 cargo-landing-pad space-science-pack=6000 " + PACKS + " carbon-fiber=200 calcite=3000 tungsten-plate=1200 foundry=18 electromagnetic-plant=8",
-          "  game --file out/cargo_yard.lua hub=swallow trip=packs as=packs      # and two thousand of each planet's packs a round (base.py, threeround)", "  game --file out/cargo_packs.lua pad=-84,-278 trip=parts as=packs", "  game --file out/cargo_packs.lua hub=swallow trip=parts as=packp",
-          "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200)], "calcite>1900,", full=True), "]"]
+    P += ["[ # eight cargo bays to the landing pad: its eighty slots hold six thousand white packs and little else, and calcite alone wants sixty, Ram's ice seventy", "  when done s1 and have cargo-bay >= 8", "  pb: paste out/pad_bays.fkp @0,0 ghosts force", "  when built pb", "  request @38,157 cargo-landing-pad space-science-pack=6000 " + PACKS + " carbon-fiber=200 calcite=3000 tungsten-plate=1200 foundry=18 electromagnetic-plant=8", "]"]
     P += ["[ # the new ground and its guards, taken in M7 (make_front.py): what is missing", paste("p", "m11a_ports"), paste("f", "m11a_frame"), paste("q", "m11b_ports"), paste("r", "m11b_frame"), "  when built p and built f and built q and built r", "  save m11p"]
     for x, y in MORE: P += ["  when have gun-turret >= 12", f"  paste out/guns12.fkp @{x},{y} ghosts force", f"  game --file lua/arm.lua {x - 1},{y - 1},{x + 7},{y + 5} firearm-magazine=15", "  at +1m"]
     P = P[:-1] + ["]"]
@@ -30,5 +29,6 @@ if __name__ == "__main__":
           "  when have chemical-plant >= 6", paste("x", "m11e_frame", " force"), paste("i", "m11e", " force"), "  when built x and built i", paste("j", "m11e_coal", " force"), "  save m11", "]"]
     from make_artillery import ART
     P += ART
+    P += make_glabs.plan()
     P += ["on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 mining-productivity-2", "end +900m", ""]
     open(os.path.join(HERE, "m11.plan"), "w").write("\n".join(P)); print(len(P), "lines")

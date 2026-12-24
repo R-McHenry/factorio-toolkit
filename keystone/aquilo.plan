@@ -84,7 +84,7 @@ from albatross
   game --file out/cargo_aquilo.lua pad=-28,10 trip=0 as=lines
   game --file out/cargo_aquilo.lua pad=-28,10 trip=4
   game --file ../spine/out/cargo_nauvis.lua hub=albatross trip=aquilo as=home4
-  game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps gleba:loaded,keeps fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000
+  game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000 gleba:loaded,quiet>60
   silo1a: paste ../spine/out/aquilo_silo.fkp @0,0 ghosts on aquilo
   when built silo1a
   decon 19,-25,21,-23 on aquilo
@@ -92,7 +92,7 @@ from albatross
   decon 20,-27,20,-26 on aquilo
   game --file out/cargo_aquilo.lua pad=-28,10 trip=keep
   game --file out/cargo_aquilo.lua hub=albatross trip=keep
-  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=2000 electromagnetic-science-pack=2000 agricultural-science-pack=2000 cryogenic-science-pack=2000 carbon-fiber=200 calcite=3000
+  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 carbon-fiber=200 calcite=3000
   save aquilo
 ]
 [ when built brine and research quantum-processor and research speed-module-2

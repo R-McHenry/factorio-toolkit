@@ -54,11 +54,7 @@ from m10
   when done s1 and have cargo-bay >= 8
   pb: paste out/pad_bays.fkp @0,0 ghosts force
   when built pb
-  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=2000 electromagnetic-science-pack=2000 agricultural-science-pack=2000 carbon-fiber=200 calcite=3000 tungsten-plate=1200 foundry=18 electromagnetic-plant=8
-  game --file out/cargo_yard.lua hub=swallow trip=packs as=packs      # and two thousand of each planet's packs a round (base.py, threeround)
-  game --file out/cargo_packs.lua pad=-84,-278 trip=parts as=packs
-  game --file out/cargo_packs.lua hub=swallow trip=parts as=packp
-  game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200 vulcanus:metallurgic-science-pack>1500,calcite>1900,quiet>60,ice>100 gleba:agricultural-science-pack>1500 fulgora:electromagnetic-science-pack>1500,quiet>60
+  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 foundry=18 electromagnetic-plant=8
 ]
 [ # the new ground and its guards, taken in M7 (make_front.py): what is missing
   p: paste out/m11a_ports.fkp @0,0 ghosts
@@ -201,6 +197,22 @@ from m10
   when built as
   game --file out/cargo_yard.lua hub=swallow trip=0 as=yards
   save guns
+]
+[ # sixteen labs on Gleba, whose packs do not keep (make_glabs.py), when purple works
+  when finished @56,-106 >= 5
+  game --file out/cargo_glabs.lua hub=swallow trip=labs as=glabs
+  game --file out/cargo_glabs.lua pad=-84,-278 trip=labs as=glabs
+  ga: paste out/glabs_a.fkp @0,0 ghosts force on gleba
+  gb: paste out/glabs_b.fkp @0,0 ghosts force on gleba
+  game --file out/cargo_glabs.lua pad=-84,-278 trip=stock as=packs
+  game --file out/cargo_glabs.lua hub=swallow trip=load as=packs
+  game --file out/cargo_glabs.lua hub=swallow trip=fiber as=home3      # and none of Gleba's packs go home
+  game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200,chemical-science-pack>900,space-science-pack>900 vulcanus:metallurgic-science-pack>1500,calcite>1900,quiet>60,ice>100 gleba:quiet>60 fulgora:electromagnetic-science-pack>1500,quiet>60
+  when built ga
+  game --file out/cargo_glabs.lua hub=swallow trip=0 as=glabs
+  when built gb
+  game --file out/cargo_glabs.lua pad=-84,-278 trip=0 as=glabs
+  save glabs
 ]
 on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 mining-productivity-2
 end +900m

@@ -46,10 +46,13 @@ if __name__ == "__main__":
       "  when built hull", "  game --file out/cargo_aquilo.lua hub=albatross trip=far as=own", "  save albatross", "]",
       f"on study repeat 1m when alert no-research do research circuit-network automation-3 {STUDY} speed-module", "end +1200m", ""]
     put("../albatross.plan", "\n".join(ship))
-    pad = "  request @38,157 cargo-landing-pad space-science-pack=6000 " + PACKS + " cryogenic-science-pack=2000 carbon-fiber=200 calcite=3000"
+    pad = "  request @38,157 cargo-landing-pad space-science-pack=6000 " + PACKS + " carbon-fiber=200 calcite=3000"
     k = next(i for i, l in enumerate(out) if "cells1a: paste" in l)
     out[k:k] = ["  game --file out/aquilo_brine_floor.lua", "  at +6m", "  game --file out/aquilo_brine_floor.lua      # concrete on the platform that lies by now", "  at +6m", "  brine: paste out/aquilo_brine.fkp @0,0 ghosts on aquilo"]
     k = next(i for i, l in enumerate(out) if "paste" in l and "aquilo_lines.fkp" in l); again = [l.strip().split(": ", 1)[-1] for l in out if "aquilo.fkp" in l or "aquilo_west.fkp" in l]
     out[k:k] = ["  " + l + "      # and again: a belt's one tile was refused before its floor lay; ice stood, ammonia with it, and the towers went cold" for l in again]
+    # her standing round, once Aquilo has its silo: Aquilo, then Gleba, where the labs stand (make_glabs.py) and her cryogenic packs come down, then home
+    k = max(i for i, l in enumerate(out) if "route.lua" in l and "aquilo:quiet>60" in l); r = out[k]; g = " gleba:loaded,keeps"; assert g in r and r.rstrip().endswith("thruster-fuel>15000"), r
+    out[k] = r.replace(g, "").rstrip() + " gleba:loaded,quiet>60"
     plan = ["# M12: Aquilo (written by make_aquilo.py)", "from albatross", "[ when research planet-discovery-aquilo"] + out + [pad, "  save aquilo", "]", "[ when built brine and research quantum-processor and research speed-module-2", "  paste out/aquilo_quant.fkp @0,0 ghosts on aquilo", "]", "on study2 repeat 1m when alert no-research do research quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge"] + beats + ["end +1800m", ""]
     put("../aquilo.plan", "\n".join(plan)); print(len(ship), len(plan), "lines")

@@ -4036,11 +4036,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when done m11_s1 and have cargo-bay >= 8
       m11_pb: paste out/pad_bays.fkp @0,0 ghosts force
       when built m11_pb
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=2000 electromagnetic-science-pack=2000 agricultural-science-pack=2000 carbon-fiber=200 calcite=3000 tungsten-plate=1200 foundry=18 electromagnetic-plant=8
-      game --file out/cargo_yard.lua hub=swallow trip=packs as=packs      # and two thousand of each planet's packs a round (base.py, threeround)
-      game --file out/cargo_packs.lua pad=-84,-278 trip=parts as=packs
-      game --file out/cargo_packs.lua hub=swallow trip=parts as=packp
-      game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200 vulcanus:metallurgic-science-pack>1500,calcite>1900,quiet>60,ice>100 gleba:agricultural-science-pack>1500 fulgora:electromagnetic-science-pack>1500,quiet>60
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 foundry=18 electromagnetic-plant=8
     ]
     [ # the new ground and its guards, taken in M7 (make_front.py): what is missing
       m11_p: paste out/m11a_ports.fkp @0,0 ghosts
@@ -4184,6 +4180,22 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_yard.lua hub=swallow trip=0 as=yards
       sv_guns: save guns
     ]
+    [ # sixteen labs on Gleba, whose packs do not keep (make_glabs.py), when purple works
+      when finished @56,-106 >= 5
+      game --file out/cargo_glabs.lua hub=swallow trip=labs as=glabs
+      game --file out/cargo_glabs.lua pad=-84,-278 trip=labs as=glabs
+      m11_ga: paste out/glabs_a.fkp @0,0 ghosts force on gleba
+      m11_gb: paste out/glabs_b.fkp @0,0 ghosts force on gleba
+      game --file out/cargo_glabs.lua pad=-84,-278 trip=stock as=packs
+      game --file out/cargo_glabs.lua hub=swallow trip=load as=packs
+      game --file out/cargo_glabs.lua hub=swallow trip=fiber as=home3      # and none of Gleba's packs go home
+      game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200,chemical-science-pack>900,space-science-pack>900 vulcanus:metallurgic-science-pack>1500,calcite>1900,quiet>60,ice>100 gleba:quiet>60 fulgora:electromagnetic-science-pack>1500,quiet>60
+      when built m11_ga
+      game --file out/cargo_glabs.lua hub=swallow trip=0 as=glabs
+      when built m11_gb
+      game --file out/cargo_glabs.lua pad=-84,-278 trip=0 as=glabs
+      sv_glabs: save glabs
+    ]
   )
 ]
 # ---- albatross
@@ -4293,7 +4305,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_aquilo.lua pad=-28,10 trip=0 as=lines
       game --file out/cargo_aquilo.lua pad=-28,10 trip=4
       game --file ../spine/out/cargo_nauvis.lua hub=albatross trip=aquilo as=home4
-      game --file lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps gleba:loaded,keeps fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000
+      game --file lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000 gleba:loaded,quiet>60
       aquilo_silo1a: paste ../spine/out/aquilo_silo.fkp @0,0 ghosts on aquilo
       when built aquilo_silo1a
       decon 19,-25,21,-23 on aquilo
@@ -4301,7 +4313,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       decon 20,-27,20,-26 on aquilo
       game --file out/cargo_aquilo.lua pad=-28,10 trip=keep
       game --file out/cargo_aquilo.lua hub=albatross trip=keep
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=2000 electromagnetic-science-pack=2000 agricultural-science-pack=2000 cryogenic-science-pack=2000 carbon-fiber=200 calcite=3000
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 carbon-fiber=200 calcite=3000
       sv_aquilo: save aquilo
     ]
     [ when built aquilo_brine and research quantum-processor and research speed-module-2
@@ -4334,7 +4346,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # Aquilo's railguns and ice, home with the packs
       when research railgun
       game --file out/cargo_guns.lua hub=albatross trip=guns as=guns
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=2000 electromagnetic-science-pack=2000 agricultural-science-pack=2000 cryogenic-science-pack=2000 carbon-fiber=400 calcite=3000 railgun-turret=30 ice=3500 carbon=300
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 carbon-fiber=400 calcite=3000 railgun-turret=30 ice=3500 carbon=300
     ]
     [ # the presses have filled her hold: 2,900 railgun rounds, 12,500 rockets and 7,500 magazines beside what lies on the belts, and not a study missing
       when built ram_hull and research stellar-discovery-solar-system-edge
