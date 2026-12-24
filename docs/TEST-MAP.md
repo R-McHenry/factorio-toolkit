@@ -8,12 +8,12 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 212 |
-| Tests | 2359 |
+| Test files | 213 |
+| Tests | 2369 |
 | Of them xfail | 1 |
 | Tests naming no id | 60 |
-| Promises in SPEC.md | 318 |
-| Promises a test names | 306 |
+| Promises in SPEC.md | 319 |
+| Promises a test names | 307 |
 | Promises no test names | 12 |
 
 ## By part
@@ -23,20 +23,20 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | Preamble | 3 | 1 | 2 | 2 |
 | 2. Geometry | 26 | 26 | 0 | 140 |
 | 3. Who decides what | 7 | 6 | 1 | 24 |
-| 4. Nets | 14 | 14 | 0 | 116 |
+| 4. Nets | 14 | 14 | 0 | 117 |
 | 5. Asks | 9 | 9 | 0 | 77 |
 | 6. Judging and the verdict | 10 | 10 | 0 | 126 |
 | 7. What stands | 7 | 7 | 0 | 68 |
 | 8. Sharing a belt | 4 | 4 | 0 | 50 |
 | 9. Reuse | 6 | 6 | 0 | 43 |
-| 10. The make script | 34 | 31 | 3 | 259 |
+| 10. The make script | 34 | 31 | 3 | 260 |
 | 11. Default policies | 2 | 2 | 0 | 58 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 11 | 10 | 1 | 206 |
 | 14. Pictures | 10 | 10 | 0 | 29 |
 | 15. The planner and its plans | 38 | 38 | 0 | 377 |
 | 16. Covers | 14 | 14 | 0 | 109 |
-| 17. The language | 47 | 46 | 1 | 333 |
+| 17. The language | 48 | 47 | 1 | 343 |
 | 18. Working with a game | 23 | 23 | 0 | 274 |
 | 19. Circuits | 20 | 18 | 2 | 98 |
 | 20. Terrain | 9 | 7 | 2 | 59 |
@@ -111,7 +111,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | N8 | 5 | test_judge_lanes.py (1), test_sushi.py (4) |
 | N9 | 6 | test_filtered_pick.py (1), test_sushi.py (5) |
 | N10 | 26 | test_corpus_sushi.py (4), test_filtered_pick.py (1), test_judge_lanes.py (2), test_oracle_sushi.py (14), test_router_sushi_edge.py (1), test_sushi.py (4) |
-| N11 | 1 | test_sushi.py (1) |
+| N11 | 2 | test_library_belts.py (1), test_sushi.py (1) |
 | N12 | 2 | test_sushi.py (2) |
 | N13 | 3 | test_filtered_pick.py (1), test_sushi.py (2) |
 | E1 | 3 | test_judge_lanes.py (3) |
@@ -189,7 +189,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | B6 | 12 | test_compile_api.py (1), test_compile_context.py (10), test_runner_pass_plan.py (1) |
 | B7 | 1 | test_compile_api.py (1) |
 | B8 | 1 | test_router_calls.py (1) |
-| B9 | 15 | test_game_live_p58_alone.py (1), test_judge_core.py (2), test_router_calls.py (2), test_router_kept_cells.py (2), test_router_p44_hierarchy.py (6), test_scripts_p50_recipes.py (2) |
+| B9 | 16 | test_game_live_p58_alone.py (1), test_judge_core.py (2), test_library_belts.py (1), test_router_calls.py (2), test_router_kept_cells.py (2), test_router_p44_hierarchy.py (6), test_scripts_p50_recipes.py (2) |
 | B10 | 7 | test_compile_context.py (5), test_design_p29_seeds_add_net.py (1), test_power_kinds_budget.py (1) |
 | B11 | 6 | test_design_power_search_edit.py (6) |
 | B12 | 17 | test_design_p29_seeds_add_net.py (3), test_design_p52_remove.py (5), test_design_power_search_edit.py (5), test_rails.py (1), test_scripts_p50_recipes.py (3) |
@@ -333,7 +333,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | Promise | Tests | Files |
 |---|---|---|
 | M1 | 2 | test_lang_parser.py (2) |
-| M2 | 5 | test_design_elaborate.py (2), test_design_faces.py (1), test_lang_parser.py (2) |
+| M2 | 6 | test_design_elaborate.py (2), test_design_faces.py (1), test_lang_parser.py (2), test_library_belts.py (1) |
 | M3 | 4 | test_design_elaborate.py (1), test_design_stack.py (1), test_lang_parser.py (2) |
 | M4 | 21 | test_design_elaborate.py (1), test_lang_expr.py (3), test_lang_p17_kind_param.py (1), test_lang_p18_modules.py (1), test_lang_p19_fluid_box.py (1), test_lang_parser.py (13), test_lang_tier_mate.py (1) |
 | M5 | 5 | test_design_elaborate.py (2), test_lang_parser.py (3) |
@@ -370,8 +370,9 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | M46 | 6 | test_design_faces.py (5), test_rails.py (1) |
 | M47 | 8 | test_design_faces.py (7), test_rails.py (1) |
 | M48 | 7 | test_design_faces.py (6), test_rails.py (1) |
-| M49 | 5 | test_design_faces.py (4), test_rails.py (1) |
-| M29 | 5 | test_design_elaborate.py (2), test_lang_p19_fluid_box.py (1), test_lang_parser.py (1), test_library_p49_stock.py (1) |
+| M49 | 6 | test_design_faces.py (4), test_library_belts.py (1), test_rails.py (1) |
+| M50 | 7 | test_library_belts.py (7) |
+| M29 | 7 | test_design_elaborate.py (2), test_lang_p19_fluid_box.py (1), test_lang_parser.py (1), test_library_belts.py (2), test_library_p49_stock.py (1) |
 | M30 | 9 | test_compile_store.py (2), test_design_elaborate.py (4), test_lang_p18_modules.py (1), test_lang_parser.py (2) |
 | M31 | 4 | test_covers_power.py (3), test_design_power_search_edit.py (1) |
 | M40 | - | - |
@@ -580,6 +581,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_lang_tier_mate.py | 9 | 0 | M4 M8 M27 M35 M36 | F2 M27 M36 |
 | test_layout.py | 40 | 0 | B4 G7 G9 G12 G17 G18 G19 G23 G25 G26 I1 L1 L2 L3 L4 L5 | B4 G17 G18 G19 I1 L1 L2 L3 L4 |
 | test_layout_box.py | 14 | 0 | G17 G26 I1 L3 M13 | I1 M13 |
+| test_library_belts.py | 10 | 0 | B9 M2 M29 M49 M50 N11 | M50 |
 | test_library_p49_stock.py | 8 | 0 | M29 Y5 Y6 Y7 Y8 Y9 | M29 Y4 Y5 Y6 Y7 Y8 |
 | test_library_power.py | 3 | 0 | M41 M42 N5 | M41 N5 |
 | test_look.py | 2 | 0 | X19 | X19 |

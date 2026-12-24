@@ -11,7 +11,7 @@ and the nets are ordinary nets: nothing after elaboration knows of faces.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from fractions import Fraction
 
 from ..geom import cells as C
@@ -37,6 +37,7 @@ class Face:
     even: bool                     # the interface is its own mate (M46)
     limits: tuple = ()             # ((lane, text or None), ...): the lanes written `limited` (N8)
     wide: int = 1                  # the tiles of a lane: 2 where they are tracks, a rail port (RL5)
+    row: object = field(default=None, compare=False)            # the interface as a parameter's value (M50)
 
     def limited(self, lane):
         """The words `limited "TEXT"` a net on this lane carries."""
@@ -95,12 +96,48 @@ def _env(el, params, vals, file, where=""):
 
 def _number(e, env):
     """An expression's exact value, a fraction too: ``fit`` looks between the whole sizes."""
-    return X.evaluate(e, {k: v for k, v in env.items()
-                          if isinstance(v, (int, float, Fraction, X.Unset))})
+    return X.evaluate(e, X.numbers(env))
+
+
+def taken(mod) -> list:
+    """M50: the parameters of a module that name the interface of its faces."""
+    return list(dict.fromkeys(st.kind[1:] for st in mod.body if isinstance(st, S.Face) and st.kind.startswith("$")))
+
+
+def named(el, mod, env, where, line, file) -> bool:
+    """M50: whether each of them does name one; where not, it is said, and nothing of the module is placed."""
+    bad = [p for p in taken(mod) if not hasattr(env.get(p), "tiles")]
+    for p in bad:
+        if not isinstance(env.get(p), X.Unset):                 # that one is said already (M11)
+            el.find("no-interface", where, f"{p}={env.get(p)} is not an interface where it is written: {mod.name}'s "
+                    f"faces take ${p} for theirs (M50)", line, file, advice=f"<{p}=NAME>, of an interface the file writes or imports")
+    return not bad
+
+
+def given(el, value, file):
+    """An interface named from outside the source, as ``Name`` or ``Name<param=value>``: what an ``Instance`` keeps of it (M50)."""
+    if not isinstance(value, str) or hasattr(value, "tiles"):
+        return value
+    from .elaborate import row
+    name, _, rest = value.partition("<")
+    at = {s.interfaces[name] for f, s in sorted(el.source.scopes.items(), key=lambda kv: kv[0] != file) if name in s.interfaces}
+    here = el.source.scopes[file].interfaces.get(name) or el.source.scopes[el.source.top].interfaces.get(name)
+    if here is None and len(at) != 1:
+        return value
+    vals = dict(kv.split("=", 1) for kv in rest.rstrip(">").split(", ") if "=" in kv)
+    whole = lambda v: int(v) if v.lstrip("-").isdigit() else v                                          # noqa: E731
+    return row(name, *(here or at.pop()), {k: whole(v) for k, v in vals.items()})
 
 
 def interface(el, st: S.Face, file, env):
     """(interface, its environment, its id) of a written face, or None where there is no such."""
+    if st.kind.startswith("$"):                                 # M50
+        r = env.get(st.kind[1:])
+        if not hasattr(r, "tiles"):
+            return None
+        ifile, idef = el.source.scopes[r.file].interfaces[r.name]
+        ienv = _env(el, idef.params, r.vals, ifile, st.name)
+        return idef, ienv, (ifile, idef.name, tuple(sorted((k, str(v)) for k, v in ienv.items())))
     got = el.source.scopes[file].interfaces.get(st.kind)
     if got is None:
         return None
@@ -135,11 +172,13 @@ def face_of(el, st: S.Face, file, env):
         if st.role == "socket":
             dx, dy = -dx, -dy
         wide = 1 + idef.tracks
-        return Face(st.name, st.role, st.kind, fid, st.at.side,
+        from .elaborate import row
+        return Face(st.name, st.role, idef.name, fid, st.at.side,
                     tuple((ln.name, ln.at, *((x + t * dx, y + t * dy) for t in
                                              (ln.at, ln.at + wide - 1))) for ln in idef.lanes),
                     _even(idef, ienv, el),
-                    tuple((ln.name, ln.limit) for ln in idef.lanes if ln.limited), wide)
+                    tuple((ln.name, ln.limit) for ln in idef.lanes if ln.limited), wide,
+                    row(idef.name, fid[0], idef, ienv))
     return _quiet(el, look)
 
 
@@ -324,6 +363,7 @@ def _stand(el, st, scope, file, path, cpath, node, env, pending):
     else:
         base, mfile, mod, args = el.resolve_kind(st.kind, st.args, scope)
     written = args
+    base_ = base
     if base == "Stack":                                     # a Stack stands by a face of its first cell
         if at.to is not None:
             raise _No("a Stack stands by one face, of its first cell: it has no far end to fit",
@@ -337,6 +377,12 @@ def _stand(el, st, scope, file, path, cpath, node, env, pending):
                   "" if base is None else "put it in a module that has them")
     target, inside = _target(el, at.target, path, node, pending)
     goal = _target(el, at.to, path, node, pending) if at.to is not None else None
+    free = [p for p in taken(mod) if p not in args and not any(q.name == p and q.has_default for q in mod.params)]
+    if len(free) > 1:
+        raise _No(f"{mod.name} takes {len(free)} interfaces, and @{at.target} says one (M50)",
+                  "write " + " and ".join(f"{p}=NAME" for p in free[1:]))
+    taken_ = dict.fromkeys(free, target.row)                    # M50: the interface of the face it stands against
+    args, written = {**args, **taken_}, {**written, **taken_}
     sizes = [k for k, v in args.items() if isinstance(v, S.Word) and v.text == FIT]
     vals = _quiet(el, lambda: {k: el.value(v, env, cpath, st.line, file=file)
                                for k, v in args.items() if k not in sizes})
@@ -355,8 +401,8 @@ def _stand(el, st, scope, file, path, cpath, node, env, pending):
     near = _choose(mine, target, inside, at.by, mod.name, at.target, at.to_by)
     if goal is None:
         x, y, k = place(near, target, inside)
-        got = _placed(st, written, {}, x, y, k)
-        if written is not args and "along" not in written:      # a Stack grows away from the face it stands by
+        got = _placed(st, written, {}, x, y, k, free)
+        if base_ == "Stack" and "along" not in written:      # a Stack grows away from the face it stands by
             from .stack import rail_mating
             far = [n for a, b, _step in rail_mating(mine) for n, m in ((a, b), (b, a)) if m == near.name]
             got = replace(got, args=(*got.args, *(("along", S.Word(n)) for n in far)))
@@ -378,7 +424,7 @@ def _stand(el, st, scope, file, path, cpath, node, env, pending):
     _in_order(el, mod, mfile, {**vals, **z}, z, at)
     for k, v in z.items():
         el.values.append(X.Value(f"{cpath} {k}", FIT, int(v), st.line))                # M12
-    return _placed(st, args, z, *p)
+    return _placed(st, args, z, *p, free)
 
 
 def _solve(name, sizes, one, miss, at):
@@ -442,9 +488,9 @@ def _sizes(z):
     return ", ".join(f"{k}={int(v)}" for k, v in z.items())
 
 
-def _placed(st, args, z, x, y, k):
+def _placed(st, args, z, x, y, k, more=()):
     num = lambda v: X.make(("num", Fraction(v)), st.line)          # noqa: E731
-    new = tuple((n, num(z[n]) if n in z else v) for n, v in args.items() if n in dict(st.args) or n in z)
+    new = tuple((n, num(z[n]) if n in z else v) for n, v in args.items() if n in dict(st.args) or n in z or n in more)
     return replace(st, at=S.Place(int(x), int(y), int(k)), args=new)
 
 

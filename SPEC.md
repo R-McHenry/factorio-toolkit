@@ -245,7 +245,7 @@ Rails stand on a grid of their own, of two tiles: part 21.
   so for that net. The carriers needed for the sum of its rates are not worked out.
 - **N11.** A loop is a sushi net whose end buffer has an out port that drives the same net. The
   judge traces no flow through a buffer, so a loop is judged as any net from the buffer's out
-  port to its in port.
+  port to its in port. A road of nets that meet port to port all the way round has no end and needs none.
 - **N12.** A set name stands for several items wherever items are listed: `all` is every item,
   `fuel` is every fuel (`fuel CATEGORY` for one fuel category), and either may carry quality
   levels (`all@rare`). It is shorthand for writing the items out.
@@ -1121,7 +1121,8 @@ poles, roboports and beacons.
 
 - **M1.** Source is `.fk` text. A file holds module definitions, kind definitions, parameters,
   and the statements of its top level, which is itself a design.
-- **M2.** `import NAME from "FILE"` brings in a module, a kind or an interface of another file.
+- **M2.** `import NAME from "FILE"` brings in a module, a kind or an interface of another file: the one beside
+  this file, else the library's. A file never imports itself, so one with a library file's name can use that one.
 - **M3.** Every instance, port and net has a path: its own name after the names of the instances
   it stands inside. A path is stable across compiles. A make script names things by path.
 - **M4.** A line the parser refuses says the line to write instead.
@@ -1139,7 +1140,7 @@ poles, roboports and beacons.
 - **M8.** A module or a file may declare parameters, each with or without a default. `$name`
   stands for the parameter's value.
 - **M9.** A number may be written as an expression over parameters: `+ - * /`, parentheses,
-  `ceil`, `floor`, `min`, `max`. An expression has no conditions, no loops and no calls into a
+  `ceil`, `floor`, `min`, `max`, `width` (M50). An expression has no conditions, no loops and no calls into a
   game or a catalog.
 - **M10.** Where a whole number is expected, an expression that gives a fraction is an error
   that names `ceil` and `floor` (G23). A unit is written outside the expression: `rate=($columns
@@ -1318,6 +1319,12 @@ poles, roboports and beacons.
   a written net names is left to that net. Faces that touch and do not meet are an error that names
   both. A net whose ends are whole faces, `net run: i -> o`, is a net for each lane, by the lanes'
   names. A face that meets nothing is open, and its ports are reported as any unused port is (M22).
+- **M50.** A module may take the interface of its faces as a parameter: `module Run<of, length=4>` with `socket i: $of
+  @(0, 0, w)`. The parameter holds the name of an interface, read in the file where the word is written.
+  `width($of)` in an expression is the tiles the interface takes along an edge. An instance placed by a face (M47) need not say
+  it: it is the interface of that face, with its parameters' values. A value that names no interface is an error, and
+  where a module takes more than one, all but one are written. The library's runs, turns and steps of a bus
+  (`belts.fk`) and its sushi crossings (`sushi.fk`) are written so.
 
 **The library and free data**
 

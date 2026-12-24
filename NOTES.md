@@ -5898,3 +5898,18 @@ Found while modules were written for every recipe of the game (`scripts/author.p
 - **Left out:** packing its own answers into bigger modules. It made the first search shorter only where they covered nearly
   everything, and took a third more machines, since nothing is shared between them. The modules here grow with the rate instead.
 
+## A module that takes any bus (M50): `belts.fk`, `sushi.fk`
+
+- **Why.** Every design with a bus carried its own Straight, Right and Left, alike but for the interface's name. A module may now have its
+  faces' interface as a parameter, and one that stands against a face takes that face's. `width($of)` is the one new word an expression has.
+- **The value is a word that knows its interface** (`elaborate.Row`): the file it was written in and, where it came with a face, its parameters'
+  values. An `Instance` keeps the text, `Bus` or `Bus<n=4>`, and that is enough to elaborate its module alone (B9): the file that is
+  given is looked in first, then every file of the source where only one has the name.
+- **No default is guessed over.** A parameter with a default keeps it; only one with no value takes the face's. Where a module takes two interfaces,
+  one is written.
+- `examples/mating` uses the library now; `bus.fk`, `road.fk` and the two entity lists are gone from it, and `sushi.fk` there is `crossroad.fk`. The four sushi roads
+  come out entity for entity as before.
+- **A road closed on itself has no end** (N11), so `sushi-end` no longer names one. **A face that meets nothing is named** (`open-face`, M49): the spec
+  said so and only a Stack's cells and rail ports were. A sushi road left open compiled complete with nothing to say.
+- **A file never imports itself** (M2): a design called `sushi.fk` can use the library's.
+- Steps to the side: with fewer than 3 tiles more than the bus is wide the router did not lay six belts without going underground.

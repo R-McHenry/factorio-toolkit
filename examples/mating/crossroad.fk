@@ -1,0 +1,19 @@
+# A closed sushi road: a four-way junction, an arm on each side, a dead end on each arm.
+import Run from "belts.fk"
+import Junction, End from "sushi.fk"
+
+interface Road {
+  there: in iron-plate, copper-plate, iron-gear-wheel limited "the feeders stop at a count"
+  back: out iron-plate, copper-plate, iron-gear-wheel limited "the feeders stop at a count"
+}
+
+box (-20, -20) (30, 30)
+j = Junction<of=Road> @(0, 0)
+an = Run<length=5> @j.n by i
+ae = Run<length=6> @j.e by i
+as = Run<length=7> @j.s by i
+aw = Run<length=8> @j.w by i
+en = End @an.o
+ee = End @ae.o
+es = End @as.o
+ew = End @aw.o

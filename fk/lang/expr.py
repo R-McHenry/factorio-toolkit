@@ -1,7 +1,7 @@
 """Number expressions over parameters (M8-M12).
 
-An expression has ``+ - * /``, parentheses, ``ceil``, ``floor``, ``min``, ``max`` and ``$name``
-(M9). It has no conditions, no loops and no calls into a game or a catalog. Arithmetic is exact
+An expression has ``+ - * /``, parentheses, ``ceil``, ``floor``, ``min``, ``max``, ``$name`` and
+``width($name)``, the tiles an interface takes (M50) (M9). It has no conditions, no loops and no calls into a game or a catalog. Arithmetic is exact
 (``fractions.Fraction``), so a whole number is known to be whole.
 """
 from __future__ import annotations
@@ -11,7 +11,7 @@ from fractions import Fraction
 
 from .syntax import Expr
 
-__all__ = ["FUNCTIONS", "UNITS", "make", "text_of_tree", "Unset", "Value", "parse_expr", "evaluate", "whole", "params_of"]
+__all__ = ["numbers", "FUNCTIONS", "UNITS", "make", "text_of_tree", "Unset", "Value", "parse_expr", "evaluate", "whole", "params_of"]
 
 FUNCTIONS = ("ceil", "floor", "min", "max")
 
@@ -67,6 +67,8 @@ def text_of_tree(t, parent: int = 0) -> str:
         return _num_text(t[1])
     if k == "param":
         return "$" + t[1]
+    if k == "width":
+        return f"width(${t[1]})"
     if k == "neg":
         inner = text_of_tree(t[1], 3)
         return "-" + inner
@@ -119,9 +121,17 @@ def parse_expr(tokens, pos: int = 0):
             return e
         if t.kind == "word":
             if peek(1).text == "(" and peek(1).kind == "op":
+                if t.text == "width":                           # M50
+                    next_()
+                    next_()
+                    p = next_()
+                    if p.kind != "param" or peek().text != ")":
+                        fail(tokens, p, "width( ) takes the parameter that names an interface (M50)", "width($of)")
+                    next_()
+                    return ("width", p.text[1:])
                 if t.text not in FUNCTIONS:
                     fail(tokens, t, f"{t.text}(...) is not a function of an expression (M9)",
-                         "an expression has + - * /, parentheses, ceil, floor, min and max; "
+                         "an expression has + - * /, parentheses, ceil, floor, min, max and width($param); "
                          "no conditions, loops or calls")
                 next_()
                 next_()
@@ -192,7 +202,7 @@ def params_of(expr: Expr) -> tuple:
     out = []
 
     def walk(t):
-        if t[0] == "param":
+        if t[0] in ("param", "width"):
             if t[1] not in out:
                 out.append(t[1])
         elif t[0] == "call":
@@ -203,6 +213,11 @@ def params_of(expr: Expr) -> tuple:
                 walk(a)
     walk(expr.tree)
     return tuple(out)
+
+
+def numbers(env) -> dict:
+    """What of an environment an expression can use: its numbers, its interfaces (``width($of)``, M50), and what has no value."""
+    return {k: v for k, v in env.items() if isinstance(v, (int, float, Fraction, Unset)) or hasattr(v, "tiles")}
 
 
 def evaluate(expr: Expr, env: dict):
@@ -218,6 +233,8 @@ def evaluate(expr: Expr, env: dict):
             return Fraction(t[1])
         if k == "param":
             return Fraction(env[t[1]])
+        if k == "width":
+            return Fraction(env[t[1]].tiles)
         if k == "neg":
             return -ev(t[1])
         if k == "call":

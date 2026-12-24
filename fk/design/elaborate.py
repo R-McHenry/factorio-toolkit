@@ -64,6 +64,22 @@ class _Named(str):
     first. It is a plain ``str`` in every other use; an Instance keeps it as a plain ``str``."""
 
 
+class Row(_Named):
+    """A word that names an interface (M50): ``vals`` holds its parameters' values where they came with a face, and
+    ``tiles`` is what it takes of an edge. As plain text it is ``Name`` or ``Name<param=value>``."""
+
+    vals = None
+    tiles = 0
+
+
+def row(name, file, idef, vals=None):
+    """The ``Row`` of an interface of ``file``."""
+    text = name + ("<" + ", ".join(f"{k}={v}" for k, v in vals.items()) + ">" if vals else "")
+    r = Row(text)
+    r.file, r.vals, r.tiles, r.name = file, dict(vals or {}), idef.lanes[-1].at + 1 + idef.tracks, name
+    return r
+
+
 def _plain(v):
     return str(v) if isinstance(v, _Named) else v
 
@@ -126,12 +142,13 @@ class _Elab:
         """A written value under ``env``: an Expr, a Rate, a word or text with ``$name`` in it, a
         nest of those. Returns the plain value, or ``X.Unset``. A bare word given ``file`` (where
         it was written) comes back as a ``_Named``, so it can be read as a kind there (M37)."""
+        if isinstance(v, _Named):                       # a value already
+            return v
         if isinstance(v, S.Expr):
             if v.tree[0] == "param":                    # a bare $name: any kind of value
                 got = env.get(v.tree[1], X.Unset((v.tree[1],)))
             else:
-                got = X.evaluate(v, {k: x for k, x in env.items()
-                                     if isinstance(x, (int, float, Fraction, X.Unset))})
+                got = X.evaluate(v, X.numbers(env))
             got = _num(got)
             if X.params_of(v) and where:
                 self.values.append(X.Value(where, v.text, got, line or v.line))     # M12
@@ -175,8 +192,10 @@ class _Elab:
             return X.Unset(tuple(bad)) if bad else out
         return v
 
-    @staticmethod
-    def _named(text, file):
+    def _named(self, text, file):
+        scope = self.source.scopes.get(file)
+        if scope is not None and text in scope.interfaces:
+            return row(text, *scope.interfaces[text])           # M50
         w = _Named(text)
         w.file = file
         return w
@@ -184,8 +203,7 @@ class _Elab:
     def repeat_count(self, rep, env, where, line):
         """The count of ``NAME * N`` in a list (M38): a whole number of 0 or more, or Unset."""
         try:
-            got = X.whole(rep.count, {k: x for k, x in env.items()
-                                      if isinstance(x, (int, float, Fraction, X.Unset))},
+            got = X.whole(rep.count, X.numbers(env),
                           f"the count of {rep}")
         except ValueError as err:                       # M10: never rounded
             self.find("fraction", where or rep.word.text, str(err), line)
@@ -204,8 +222,7 @@ class _Elab:
         if not isinstance(e, S.Expr):
             return e
         try:
-            got = X.whole(e, {k: x for k, x in env.items()
-                              if isinstance(x, (int, float, Fraction, X.Unset))}, what)
+            got = X.whole(e, X.numbers(env), what)
         except ValueError as err:
             self.find("fraction", where, str(err), line, file)
             return None
@@ -420,6 +437,8 @@ class _Elab:
                 self.find("no-param", cpath, f"{mod.name}{named} has no parameter {k}", line, mfile,
                           advice=f"{mod.name}'s parameters: "
                           + (", ".join(p.name for p in mod.params) or "none") if via else "")
+        if not facemod.named(self, mod, env, cpath, line, mfile):                  # M50
+            return
         area = self.area(mod.area, env, child, cpath, mfile)
         self.instances[cpath] = M.Instance(
             cpath, M.MODULE, mod.name, tuple(sorted((k, _plain(v)) for k, v in env.items()
@@ -1009,11 +1028,12 @@ class _Elab:
                 self.find("limited-text", name, "a sushi net's `limited` says what limits "
                           "what goes onto it", line,
                           advice=f'net {head.path.rsplit("/", 1)[-1]} limited "TEXT": ...')
-            ends, good, taken, onward = [], [], set(), False                    # N9
+            ends, good, taken, onward, last = [], [], set(), False, False       # N9
             for n in nets:
                 for c in n.connections:
                     if c.role != M.CONSUMER or uses[c.port] > 1:
                         continue
+                    last = True
                     port = self.ports[c.port]
                     buf = self.is_buffer(port.instance) and n.scope != port.instance
                     written = [i for lane in port.items for i in lane]
@@ -1033,7 +1053,7 @@ class _Elab:
                           "nowhere to go", ln,
                           advice="end the belt at a buffer's port that takes every item: "
                           "`port fill: in all @w` in a `module NAME buffer`")
-            if not good and not onward:
+            if last and not good and not onward:        # a road closed on itself has no end and needs none (N11)
                 nowhere = [i for i in items if i not in taken] or items
                 self.find("sushi-end", name, f"no end of sushi net {name} is a port of a "
                           f"buffer taking every item: {', '.join(nowhere)} "
@@ -1073,6 +1093,21 @@ class _Elab:
                 self.find("unmated", f"{sp}[{text}].{name}",
                           f"port {name} of {len(ks)} of the {n} cells ({text}) neither mates nor "
                           "is named by a net", cells[0][1], warning=True)
+
+        # TEST: M49 tests/test_library_belts.py a face that meets nothing is named once, with its lanes
+        for path, faces in sorted(self.faces.items()):
+            inst = self.instances.get(path)
+            if inst is None or inst.parent in self.stacks:
+                continue
+            for f in faces.values():
+                lanes = [ln[0] for ln in f.lanes if f.wide == 1 and not any(
+                    used(f"{path}.{f.name}.{ln[0]}{half}", path) for half in ("", ".l", ".r"))]
+                if lanes:
+                    what = f"{path}.{f.name} meets nothing" if len(lanes) == len(f.lanes) else \
+                        f"{', '.join(lanes)} of {path}.{f.name} join nothing"
+                    self.find("open-face", f"{path}.{f.name}", f"{what} and no net names "
+                              + ("them" if len(lanes) > 1 else "it") + ": what comes there stops (M49)", inst.line, inst.file,
+                              advice="stand a module against it, or name its lanes in a net", warning=True)
 
 
     def off_edge(self, top_area=None):
@@ -1215,7 +1250,8 @@ def elaborate(source, params: dict | None = None, *, catalog=None,
     env = {}
     for p in top.params:                                        # M8, M11
         if p.name in given:
-            env[p.name] = given.pop(p.name)
+            env[p.name] = facemod.given(el, given.pop(p.name), topfile) if any(
+                p.name == q for q in facemod.taken(top)) else given.pop(p.name)
         elif p.has_default:
             env[p.name] = el.value(p.default, env, f"${p.name}", p.line,
                                    file=topfile)
