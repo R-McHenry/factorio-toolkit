@@ -1,0 +1,31 @@
+fkp 3 art_sites
+e nwg artillery-turret 109,-82
+e nwi fast-inserter 109,-80 S
+e nwc requester-chest 109,-79 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"artillery-shell","quality":"normal"}],"index":1}]}'
+e nwq medium-electric-pole 110,-80
+e nws medium-electric-pole 109,-86
+e ng artillery-turret 291,-156
+e ni fast-inserter 291,-154 S
+e nc requester-chest 291,-153 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"artillery-shell","quality":"normal"}],"index":1}]}'
+e nq medium-electric-pole 292,-154
+e ns medium-electric-pole 291,-152
+e neg artillery-turret 473,-100
+e nei fast-inserter 473,-98 S
+e nec requester-chest 473,-97 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"artillery-shell","quality":"normal"}],"index":1}]}'
+e neq medium-electric-pole 474,-98
+e nes medium-electric-pole 470,-92
+e swg artillery-turret 92,165
+e swi fast-inserter 92,167 S
+e swc requester-chest 92,168 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"artillery-shell","quality":"normal"}],"index":1}]}'
+e swq medium-electric-pole 93,167
+e sws medium-electric-pole 87,167
+e seg artillery-turret 396,172
+e sei fast-inserter 396,174 S
+e sec requester-chest 396,175 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"artillery-shell","quality":"normal"}],"index":1}]}'
+e seq medium-electric-pole 397,174
+e ses big-electric-pole 399,168
+w 0 copper nws nwq
+w 0 copper ns nq
+w 0 copper nes neq
+w 0 copper sws swq
+w 0 copper ses seq

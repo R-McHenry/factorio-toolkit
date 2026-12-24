@@ -1,0 +1,23 @@
+fkp 3 art_bench
+e s0 medium-electric-pole 200,168
+e gam assembling-machine-2 200,173 recipe=artillery-turret
+e gaa fast-inserter 199,171 N
+e gao inserter 201,171 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2,"first_signal":{"name":"artillery-turret","type":"item"}}'
+e gar requester-chest 199,170 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":10,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"tungsten-plate","quality":"normal"},{"comparator":"=","count":60,"index":4,"name":"refined-concrete","quality":"normal"}],"index":1}]}'
+e gap passive-provider-chest 201,170
+e gaq medium-electric-pole 200,171
+e grm assembling-machine-2 203,173 recipe=radar
+e gra fast-inserter 202,171 N
+e gro inserter 204,171 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"radar","type":"item"}}'
+e grr requester-chest 202,170 request_filters='{"sections":[{"filters":[{"comparator":"=","count":80,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":40,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e grp passive-provider-chest 204,170
+e grq medium-electric-pole 203,171
+e gsm assembling-machine-2 206,173 recipe=artillery-shell
+e gsa fast-inserter 205,171 N
+e gso inserter 207,171 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"artillery-shell","type":"item"}}'
+e gsr requester-chest 205,170 request_filters='{"sections":[{"filters":[{"comparator":"=","count":64,"index":1,"name":"explosives","quality":"normal"},{"comparator":"=","count":8,"index":2,"name":"calcite","quality":"normal"},{"comparator":"=","count":32,"index":3,"name":"tungsten-plate","quality":"normal"},{"comparator":"=","count":8,"index":4,"name":"radar","quality":"normal"}],"index":1}]}'
+e gsp passive-provider-chest 207,170
+e gsq medium-electric-pole 206,171
+w 0 copper s0 gaq
+w 0 copper gaq grq
+w 0 copper grq gsq

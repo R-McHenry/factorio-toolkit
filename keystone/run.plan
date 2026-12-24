@@ -4030,7 +4030,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       when done m11_s1 and have cargo-bay >= 8
       m11_pb: paste out/pad_bays.fkp @0,0 ghosts force
       when built m11_pb
-      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=3000 foundry=18 electromagnetic-plant=8
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 foundry=18 electromagnetic-plant=8
     ]
     [ # the new ground and its guards, taken in M7 (make_front.py): what is missing
       m11_p: paste out/m11a_ports.fkp @0,0 ghosts
@@ -4138,6 +4138,22 @@ paste out/opening_frame.fkp @0,0 ghosts
       when built m11_x and built m11_i
       m11_j: paste out/m11e_coal.fkp @0,0 ghosts force
       sv_m11: save m11
+    ]
+    [ # artillery (make_artillery.py): the study as soon as there are yellow packs, asked for again in case the queue pushed it out
+      when research utility-science-pack and made utility-science-pack >= 20
+      game --file ../spine/lua/first.lua military-3 military-4 artillery      # to the queue's front
+      game --file out/cargo_yard.lua hub=swallow trip=shells as=yards
+      paste out/art_bench.fkp @0,0 ghosts
+      at +30m
+      game --file ../spine/lua/first.lua military-3 military-4 artillery      # to the queue's front
+      at +1h
+      game --file ../spine/lua/first.lua military-3 military-4 artillery      # to the queue's front
+    ]
+    [ when research artillery and made artillery-turret >= 1
+      m11_as: paste out/art_sites.fkp @0,0 ghosts force
+      when built m11_as
+      game --file out/cargo_yard.lua hub=swallow trip=0 as=yards
+      sv_guns: save guns
     ]
   )
 ]
