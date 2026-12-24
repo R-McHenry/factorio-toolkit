@@ -17,5 +17,6 @@ if __name__ == "__main__":
     district("siloworks", box=(50, 20, 80, 46), stands=Stands("m1.json"), others=r1, research="all", parts={"siloworks": []})
     district("silotaps", box=(90, 80, 120, 100), stands=Stands("m1.json"), research="all", parts={"silotaps": []})
     print("pipes that meet R1's:", strangers(read_layout(os.path.join(OUT, "siloworks.fkp")), [r1[0][0]]))
-    # the tap on M4's processing units: its place is lit by M4's own poles, beside the belt that ends at the silo
-    open(os.path.join(OUT, "m4_tap.fkp"), "w").write('fkp 3 m4_tap\ne h inserter 247,132 N connect_to_logistic_network=true logistic_condition=\'{"comparator":"<","constant":230,"first_signal":{"name":"processing-unit","type":"item"}}\'\ne c passive-provider-chest 247,133\n')
+    # what the silo's maker and the yard take from belts: processing units and structures beside M4's belts to the silo, green circuits off R1's works, which rests; each up to a stock
+    T = [("247,132", "N", "247,133", "processing-unit", 230), ("277,170", "S", "277,169", "low-density-structure", 400), ("144,-48", "S", "144,-49", "electronic-circuit", 500)]
+    open(os.path.join(OUT, "m4_tap.fkp"), "w").write("fkp 3 m4_tap\n" + "".join(f"e h{i} inserter {h} {d} connect_to_logistic_network=true logistic_condition='{{\"comparator\":\"<\",\"constant\":{n},\"first_signal\":{{\"name\":\"{item}\",\"type\":\"item\"}}}}'\ne c{i} passive-provider-chest {c}\n" for i, (h, d, c, item, n) in enumerate(T)))

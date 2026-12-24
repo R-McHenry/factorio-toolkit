@@ -106,6 +106,7 @@ from m2
   paste out/m0_frame.fkp @0,0 ghosts
   hop: paste out/m0_hop.fkp @0,0 ghosts
   heat: paste out/m0.fkp @0,0 ghosts
+  paste out/spent.fkp @0,0 ghosts          # a hand that takes the spent cells out: with fifty of them in it the reactor stops, fuel or no fuel (hour 9.4)
   when built hop and built heat
   save m0
 ]
@@ -156,7 +157,7 @@ paste out/m3_frame.fkp @0,0 ghosts force
   c3: paste out/guns12.fkp @380,-128 ghosts force      # the far coal's
   game --file lua/arm.lua 379,-129,387,-123 firearm-magazine=10
 ]
-on keep repeat 1m when alert no-research do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3
+on keep repeat 1m when alert no-research do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3 solar-energy
 on then repeat 1m when alert no-research and research research-speed-3 do research modules speed-module productivity-module research-speed-4 mining-productivity-2 logistics-2 electric-energy-distribution-2
 on last repeat 1m when alert no-research and research electric-energy-distribution-2 do research stone-wall military-2 military-science-pack explosives stronger-explosives-1 production-science-pack utility-science-pack
 end 720m

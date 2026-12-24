@@ -1,0 +1,14 @@
+fkp 3 yard_frame
+e p0 medium-electric-pole 297,167
+e p1 medium-electric-pole 296,175
+e p2 medium-electric-pole 301,182
+e p3 medium-electric-pole 294,184
+e p4 medium-electric-pole 293,191
+e p5 medium-electric-pole 288,192
+e p6 medium-electric-pole 284,192
+w 0 copper p0 p1
+w 0 copper p1 p2
+w 0 copper p2 p3
+w 0 copper p3 p4
+w 0 copper p4 p5
+w 0 copper p5 p6

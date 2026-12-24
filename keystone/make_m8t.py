@@ -14,7 +14,7 @@ for b, e in WAY + [(B, "W")]:
     leg = trail(a, b, walls - {a}, d, e); w += leg if not w else leg[1:]; walls |= {c for c, _, _ in leg}; a, d = b, e
 L = belts(w)
 C = "connect_to_logistic_network=true logistic_condition='{\"comparator\":\"<\",\"constant\":1100,\"first_signal\":{\"name\":\"space-platform-foundation\",\"type\":\"item\"}}'"
-END = [f"inserter {x},185 S {C}" for x in (303, 304)] + ["passive-provider-chest 303,184", "passive-provider-chest 304,184"]      # lit by M4's pole at 305,182
+END = [f"inserter {x},185 S {C}" for x in (303, 304)] + ["passive-provider-chest 303,184", "passive-provider-chest 304,184"]      # lit by the yard's poles (make_m6.py)
 if __name__ == "__main__":
     print(len(w), "cells, corners", [w[i][0] for i in range(1, len(w)) if w[i][1] != w[i - 1][1]], "undergrounds", sum(k == "in" for _, _, k in w), "| out of reach", sum(dark(c) for c, _, _ in w))
     def write(n, lines): open(os.path.join(OUT, n + ".fkp"), "w").write(f"fkp 3 {n}\n" + "".join(f"e e{k} {l}\n" for k, l in enumerate(lines)))

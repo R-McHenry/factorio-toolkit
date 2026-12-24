@@ -1,0 +1,58 @@
+# M6: the first platform and white science (written by make_m6.py)
+from m8
+paste out/yard_frame.fkp @0,0 ghosts
+[ # the starter pack, the first rocket
+  game --file platform.lua create name=lantern
+  recipe @66,37 assembling-machine-2 space-platform-starter-pack
+  when have space-platform-foundation >= 60
+  carry space-platform-foundation 60 in @69,36 --name steel-chest
+  when have steel-plate >= 20
+  carry steel-plate 20 in @69,37 --name steel-chest
+  when have processing-unit >= 20
+  carry processing-unit 20 in @69,38 --name steel-chest
+  when made space-platform-starter-pack >= 1
+  when used space-platform-starter-pack >= 1
+  at +2m
+  save m6b
+  game --file ../spine/out/lantern_floor.lua surface=platform-1      # its floor goes first
+  o: paste ../spine/out/lantern.fkp @0,0 ghosts on platform-1
+  game --file ../spine/lua/meter.lua surface=platform-1
+  recipe @66,37 assembling-machine-2 asteroid-collector
+  when have processing-unit >= 20
+  carry processing-unit 20 in @69,36 --name steel-chest
+  when have electric-engine-unit >= 32
+  carry electric-engine-unit 32 in @69,37 --name steel-chest
+  when have low-density-structure >= 80
+  carry low-density-structure 80 in @69,38 --name steel-chest
+]
+y: paste out/yard.fkp @0,0 ghosts
+[ when built y and research solar-energy and used space-platform-starter-pack >= 1
+  recipe @286,190 assembling-machine-2 solar-panel
+  when have copper-plate >= 50
+  carry copper-plate 50 in @289,189 --name steel-chest
+  when have steel-plate >= 50
+  carry steel-plate 50 in @289,190 --name steel-chest
+  when have electronic-circuit >= 150
+  carry electronic-circuit 150 in @289,191 --name steel-chest
+]
+[ when built y and used space-platform-starter-pack >= 1
+  recipe @286,194 assembling-machine-2 crusher
+  when have steel-plate >= 30
+  carry steel-plate 30 in @289,193 --name steel-chest
+  when have electric-engine-unit >= 30
+  carry electric-engine-unit 30 in @289,194 --name steel-chest
+  when have low-density-structure >= 60
+  carry low-density-structure 60 in @289,195 --name steel-chest
+  when made crusher >= 3
+  recipe @286,194 assembling-machine-2 electric-furnace
+  when have steel-plate >= 10
+  carry steel-plate 10 in @289,193 --name steel-chest
+  when have advanced-circuit >= 5
+  carry advanced-circuit 5 in @289,194 --name steel-chest
+  when have stone-brick >= 10
+  carry stone-brick 10 in @289,195 --name steel-chest
+]
+[ when made space-science-pack >= 50
+  save m6
+]
+end +180m

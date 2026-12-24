@@ -1,0 +1,49 @@
+# bench: M6's station from the save m6b, floor lent
+from m6b
+paste out/m4_tap.fkp @0,0 ghosts
+paste out/spent.fkp @0,0 ghosts
+paste out/yard_frame.fkp @0,0 ghosts
+research solar-energy
+[ at +1s
+  game --file ../spine/out/lantern_floor.lua surface=platform-1      # its floor goes first
+  o: paste ../spine/out/lantern.fkp @0,0 ghosts on platform-1
+  game --file ../spine/lua/meter.lua surface=platform-1
+  recipe @66,37 assembling-machine-2 asteroid-collector
+  when have processing-unit >= 20
+  carry processing-unit 20 in @69,36 --name steel-chest
+  when have electric-engine-unit >= 32
+  carry electric-engine-unit 32 in @69,37 --name steel-chest
+  when have low-density-structure >= 80
+  carry low-density-structure 80 in @69,38 --name steel-chest
+]
+y: paste out/yard.fkp @0,0 ghosts
+[ when built y and research solar-energy
+  recipe @286,190 assembling-machine-2 solar-panel
+  when have copper-plate >= 50
+  carry copper-plate 50 in @289,189 --name steel-chest
+  when have steel-plate >= 50
+  carry steel-plate 50 in @289,190 --name steel-chest
+  when have electronic-circuit >= 150
+  carry electronic-circuit 150 in @289,191 --name steel-chest
+]
+[ when built y
+  recipe @286,194 assembling-machine-2 crusher
+  when have steel-plate >= 30
+  carry steel-plate 30 in @289,193 --name steel-chest
+  when have electric-engine-unit >= 30
+  carry electric-engine-unit 30 in @289,194 --name steel-chest
+  when have low-density-structure >= 60
+  carry low-density-structure 60 in @289,195 --name steel-chest
+  when made crusher >= 3
+  recipe @286,194 assembling-machine-2 electric-furnace
+  when have steel-plate >= 10
+  carry steel-plate 10 in @289,193 --name steel-chest
+  when have advanced-circuit >= 5
+  carry advanced-circuit 5 in @289,194 --name steel-chest
+  when have stone-brick >= 10
+  carry stone-brick 10 in @289,195 --name steel-chest
+]
+[ when made space-science-pack >= 50
+  save m6
+]
+end +180m

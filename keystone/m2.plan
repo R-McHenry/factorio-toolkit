@@ -2,9 +2,9 @@
 from r1
 [ game --file spider.lua go 140,150
   paste out/ahead_m3.fkp @0,0 ghosts          # the mall stocks up for M3 while the raid is on (make_ahead.py)
-  when made gun-turret >= 256 and made firearm-magazine >= 2800 and research physical-projectile-damage-2
+  when made gun-turret >= 290 and made firearm-magazine >= 3000 and research physical-projectile-damage-2
   save m2w
-  game --file spider.lua requests gun-turret=56 firearm-magazine=800 construction-robot=24
+  game --file spider.lua requests gun-turret=90 firearm-magazine=1000 construction-robot=24
   at +3m
   game --file spider.lua state
   game --file spider.lua go 300,0
@@ -18,6 +18,8 @@ from r1
   at +60s
   game --file spider.lua go 370,14
   g1: paste out/guns12.fkp @377,-3 ghosts force
+  paste out/guns4.fkp @363,15 ghosts force
+  game --file lua/arm.lua 363,15,366,18 firearm-magazine=15
   game --file lua/arm.lua 376,-4,384,2 firearm-magazine=15
   at +45s
   game --file lua/arm.lua 376,-4,384,2 firearm-magazine=10
@@ -48,6 +50,8 @@ from r1
   at +90s
   game --file spider.lua go 476,-23
   g4: paste out/guns12.fkp @483,-40 ghosts force
+  paste out/guns4.fkp @469,-22 ghosts force
+  game --file lua/arm.lua 469,-22,472,-19 firearm-magazine=15
   game --file lua/arm.lua 482,-41,490,-35 firearm-magazine=15
   at +45s
   game --file lua/arm.lua 482,-41,490,-35 firearm-magazine=10
@@ -78,6 +82,8 @@ from r1
   at +90s
   game --file spider.lua go 490,-174
   g7: paste out/guns12.fkp @497,-191 ghosts force
+  paste out/guns4.fkp @483,-173 ghosts force
+  game --file lua/arm.lua 483,-173,486,-170 firearm-magazine=15
   game --file lua/arm.lua 496,-192,504,-186 firearm-magazine=15
   at +45s
   game --file lua/arm.lua 496,-192,504,-186 firearm-magazine=10
@@ -108,6 +114,8 @@ from r1
   at +90s
   game --file spider.lua go 463,-239
   g10: paste out/guns12.fkp @470,-256 ghosts force
+  paste out/guns4.fkp @456,-238 ghosts force
+  game --file lua/arm.lua 456,-238,459,-235 firearm-magazine=15
   game --file lua/arm.lua 469,-257,477,-251 firearm-magazine=15
   at +45s
   game --file lua/arm.lua 469,-257,477,-251 firearm-magazine=10
@@ -138,6 +146,8 @@ from r1
   at +90s
   game --file spider.lua go 401,-215
   g13: paste out/guns12.fkp @408,-232 ghosts force
+  paste out/guns4.fkp @394,-214 ghosts force
+  game --file lua/arm.lua 394,-214,397,-211 firearm-magazine=15
   game --file lua/arm.lua 407,-233,415,-227 firearm-magazine=15
   at +45s
   game --file lua/arm.lua 407,-233,415,-227 firearm-magazine=10
@@ -160,6 +170,8 @@ from r1
   at +60s
   game --file spider.lua go 388,-94
   g15: paste out/guns12.fkp @395,-111 ghosts force
+  paste out/guns4.fkp @381,-93 ghosts force
+  game --file lua/arm.lua 381,-93,384,-90 firearm-magazine=15
   game --file lua/arm.lua 394,-112,402,-106 firearm-magazine=15
   at +45s
   game --file lua/arm.lua 394,-112,402,-106 firearm-magazine=10
@@ -190,6 +202,8 @@ from r1
   at +90s
   game --file spider.lua go 247,-165
   g18: paste out/guns12.fkp @254,-182 ghosts force
+  paste out/guns4.fkp @240,-164 ghosts force
+  game --file lua/arm.lua 240,-164,243,-161 firearm-magazine=15
   game --file lua/arm.lua 253,-183,261,-177 firearm-magazine=15
   at +45s
   game --file lua/arm.lua 253,-183,261,-177 firearm-magazine=10

@@ -6,6 +6,7 @@ paste out/m8_frame.fkp @0,0 ghosts force
   when built r
   paste out/m8_drillpoles.fkp @0,0 ghosts
   m: paste out/m8_mine.fkp @0,0 ghosts force
+  paste out/yard_frame.fkp @0,0 ghosts     # light for the trunk's end, and for M6's benches
   t: paste out/m8_tap.fkp @0,0 ghosts
   l: paste out/m8_trunk.fkp @0,0 ghosts force
   w: paste out/m8.fkp @0,0 ghosts force

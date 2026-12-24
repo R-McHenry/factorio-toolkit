@@ -1,3 +1,7 @@
 fkp 3 m4_tap
-e h inserter 247,132 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":230,"first_signal":{"name":"processing-unit","type":"item"}}'
-e c passive-provider-chest 247,133
+e h0 inserter 247,132 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":230,"first_signal":{"name":"processing-unit","type":"item"}}'
+e c0 passive-provider-chest 247,133
+e h1 inserter 277,170 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"low-density-structure","type":"item"}}'
+e c1 passive-provider-chest 277,169
+e h2 inserter 144,-48 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":500,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e c2 passive-provider-chest 144,-49

@@ -190,7 +190,7 @@ paste out/m4_frame.fkp @0,0 ghosts force
   carry logistic-robot 30 in @302,172 --name roboport
   save m4c
 ]
-on keep repeat 1m when alert no-research do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3 logistic-robotics
+on keep repeat 1m when alert no-research do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3 solar-energy logistic-robotics
 on then repeat 1m when alert no-research and research research-speed-3 do research modules speed-module productivity-module research-speed-4 mining-productivity-2 logistics-2 electric-energy-distribution-2
 on last repeat 1m when alert no-research and research electric-energy-distribution-2 do research stone-wall military-2 military-science-pack explosives stronger-explosives-1 production-science-pack utility-science-pack
 end 960m

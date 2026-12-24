@@ -1,0 +1,19 @@
+# written by a make script
+assembling-machine-2 286,190
+fast-inserter 288,189 E
+fast-inserter 288,190 E
+fast-inserter 288,191 E
+steel-chest 289,189
+steel-chest 289,190
+steel-chest 289,191
+inserter 284,190 E
+passive-provider-chest 283,190
+assembling-machine-2 286,194
+fast-inserter 288,193 E
+fast-inserter 288,194 E
+fast-inserter 288,195 E
+steel-chest 289,193
+steel-chest 289,194
+steel-chest 289,195
+inserter 284,194 E
+passive-provider-chest 283,194

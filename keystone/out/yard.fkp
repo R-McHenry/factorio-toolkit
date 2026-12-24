@@ -1,0 +1,19 @@
+fkp 3 yard
+e y0 assembling-machine-2 286,190
+e y1 fast-inserter 288,189 E
+e y2 fast-inserter 288,190 E
+e y3 fast-inserter 288,191 E
+e y4 steel-chest 289,189
+e y5 steel-chest 289,190
+e y6 steel-chest 289,191
+e y7 inserter 284,190 E
+e y8 passive-provider-chest 283,190
+e y9 assembling-machine-2 286,194
+e y10 fast-inserter 288,193 E
+e y11 fast-inserter 288,194 E
+e y12 fast-inserter 288,195 E
+e y13 steel-chest 289,193
+e y14 steel-chest 289,194
+e y15 steel-chest 289,195
+e y16 inserter 284,194 E
+e y17 passive-provider-chest 283,194
