@@ -8,11 +8,13 @@ from f5
   decon 31,0,31,0
   decon 25,6,25,6
 ]
-research automation-2 fast-inserter electric-energy-distribution-1 advanced-material-processing engine fluid-handling oil-gathering plastics sulfur-processing advanced-circuit battery chemical-science-pack advanced-oil-processing lubricant electric-engine robotics construction-robotics
+research automation-2 fast-inserter electric-energy-distribution-1 advanced-material-processing engine fluid-handling oil-gathering battery
 paste out/oil_frame.fkp @0,0 ghosts
 paste out/blue_frame.fkp @0,0 ghosts
 [ c: paste out/coal2.fkp @0,0 ghosts
   o: paste out/oil.fkp @0,0 ghosts               # the pumpjacks' first oil is what unlocks the refineries
+  when research oil-processing                   # an event, not packs: nothing behind it can be queued before it
+  research plastics sulfur-processing advanced-circuit battery chemical-science-pack advanced-oil-processing lubricant electric-engine robotics construction-robotics
   when research plastics
   b: paste out/blue.fkp @0,0 ghosts
   when built c and built o and built b and made chemical-science-pack >= 50
@@ -20,4 +22,4 @@ paste out/blue_frame.fkp @0,0 ghosts
   when research construction-robotics
   save f6
 ]
-end 330m
+end 270m

@@ -28,3 +28,5 @@
   stock for what is *missing* as well as for what is there.
 - The parked spider's robots help take things down, and what they take goes into its trunk, not the base's store. One requester chest lost that way kept steel from starting for
   an hour. It walks clear (21 cells) before anything scarce comes out.
+- A technology behind a trigger (first crude, first uranium, first rock) cannot be queued before the trigger has fired, and the line says so only in the record. Research lines
+  are cut at every trigger, with a `when research` between. 29 of the 86 are triggers, so this comes back on every planet.

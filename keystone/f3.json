@@ -2,7 +2,7 @@
  "area": [
   -58,
   -34,
-  106,
+  112,
   125
  ],
  "entities": [
@@ -2933,15 +2933,7 @@
   },
   {
    "attrs": [],
-   "d": 8,
-   "key": "?/100,100,transport-belt",
-   "name": "transport-belt",
-   "x": 100,
-   "y": 100
-  },
-  {
-   "attrs": [],
-   "d": 8,
+   "d": 12,
    "key": "?/100,101,transport-belt",
    "name": "transport-belt",
    "x": 100,
@@ -2949,51 +2941,11 @@
   },
   {
    "attrs": [],
-   "d": 8,
-   "key": "?/100,102,transport-belt",
-   "name": "transport-belt",
-   "x": 100,
-   "y": 102
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/100,103,transport-belt",
-   "name": "transport-belt",
-   "x": 100,
-   "y": 103
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/100,104,transport-belt",
-   "name": "transport-belt",
-   "x": 100,
-   "y": 104
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/100,105,transport-belt",
-   "name": "transport-belt",
-   "x": 100,
-   "y": 105
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/100,106,splitter",
-   "name": "splitter",
-   "x": 100,
-   "y": 106
-  },
-  {
-   "attrs": [],
    "d": 12,
-   "key": "?/100,107,transport-belt",
+   "key": "?/100,113,transport-belt",
    "name": "transport-belt",
    "x": 100,
-   "y": 107
+   "y": 113
   },
   {
    "attrs": [],
@@ -3021,7 +2973,7 @@
   },
   {
    "attrs": [],
-   "d": 8,
+   "d": 4,
    "key": "?/100,98,transport-belt",
    "name": "transport-belt",
    "x": 100,
@@ -3029,163 +2981,19 @@
   },
   {
    "attrs": [],
-   "d": 8,
-   "key": "?/100,99,transport-belt",
-   "name": "transport-belt",
-   "x": 100,
-   "y": 99
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/101,107,transport-belt",
+   "d": 12,
+   "key": "?/101,101,transport-belt",
    "name": "transport-belt",
    "x": 101,
-   "y": 107
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/101,108,transport-belt",
-   "name": "transport-belt",
-   "x": 101,
-   "y": 108
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/101,109,transport-belt",
-   "name": "transport-belt",
-   "x": 101,
-   "y": 109
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/101,110,transport-belt",
-   "name": "transport-belt",
-   "x": 101,
-   "y": 110
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/101,111,transport-belt",
-   "name": "transport-belt",
-   "x": 101,
-   "y": 111
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/101,112,transport-belt",
-   "name": "transport-belt",
-   "x": 101,
-   "y": 112
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/101,113,transport-belt",
-   "name": "transport-belt",
-   "x": 101,
-   "y": 113
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/101,114,transport-belt",
-   "name": "transport-belt",
-   "x": 101,
-   "y": 114
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/101,115,transport-belt",
-   "name": "transport-belt",
-   "x": 101,
-   "y": 115
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/101,116,transport-belt",
-   "name": "transport-belt",
-   "x": 101,
-   "y": 116
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/101,117,transport-belt",
-   "name": "transport-belt",
-   "x": 101,
-   "y": 117
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/101,118,transport-belt",
-   "name": "transport-belt",
-   "x": 101,
-   "y": 118
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/101,119,transport-belt",
-   "name": "transport-belt",
-   "x": 101,
-   "y": 119
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/101,120,transport-belt",
-   "name": "transport-belt",
-   "x": 101,
-   "y": 120
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/101,121,transport-belt",
-   "name": "transport-belt",
-   "x": 101,
-   "y": 121
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/101,122,transport-belt",
-   "name": "transport-belt",
-   "x": 101,
-   "y": 122
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/101,123,transport-belt",
-   "name": "transport-belt",
-   "x": 101,
-   "y": 123
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/101,124,transport-belt",
-   "name": "transport-belt",
-   "x": 101,
-   "y": 124
+   "y": 101
   },
   {
    "attrs": [],
    "d": 12,
-   "key": "?/101,125,transport-belt",
+   "key": "?/101,113,transport-belt",
    "name": "transport-belt",
    "x": 101,
-   "y": 125
+   "y": 113
   },
   {
    "attrs": [],
@@ -3196,15 +3004,26 @@
    "y": 95
   },
   {
-   "attrs": [
-    [
-     "ug",
-     "in"
-    ]
-   ],
+   "attrs": [],
+   "d": 4,
+   "key": "?/101,98,transport-belt",
+   "name": "transport-belt",
+   "x": 101,
+   "y": 98
+  },
+  {
+   "attrs": [],
    "d": 12,
-   "key": "?/102,113,underground-belt",
-   "name": "underground-belt",
+   "key": "?/102,101,transport-belt",
+   "name": "transport-belt",
+   "x": 102,
+   "y": 101
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/102,113,transport-belt",
+   "name": "transport-belt",
    "x": 102,
    "y": 113
   },
@@ -3215,6 +3034,30 @@
    "name": "transport-belt",
    "x": 102,
    "y": 95
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/102,99,splitter",
+   "name": "splitter",
+   "x": 102,
+   "y": 99
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/103,100,transport-belt",
+   "name": "transport-belt",
+   "x": 103,
+   "y": 100
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/103,101,transport-belt",
+   "name": "transport-belt",
+   "x": 103,
+   "y": 101
   },
   {
    "attrs": [],
@@ -3234,6 +3077,22 @@
   },
   {
    "attrs": [],
+   "d": 4,
+   "key": "?/103,98,transport-belt",
+   "name": "transport-belt",
+   "x": 103,
+   "y": 98
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/103,99,transport-belt",
+   "name": "transport-belt",
+   "x": 103,
+   "y": 99
+  },
+  {
+   "attrs": [],
    "d": 12,
    "key": "?/104,113,transport-belt",
    "name": "transport-belt",
@@ -3250,11 +3109,11 @@
   },
   {
    "attrs": [],
-   "d": 8,
-   "key": "?/105,112,splitter",
-   "name": "splitter",
-   "x": 105,
-   "y": 112
+   "d": 4,
+   "key": "?/104,98,transport-belt",
+   "name": "transport-belt",
+   "x": 104,
+   "y": 98
   },
   {
    "attrs": [],
@@ -3266,6 +3125,102 @@
   },
   {
    "attrs": [],
+   "d": 8,
+   "key": "?/105,114,transport-belt",
+   "name": "transport-belt",
+   "x": 105,
+   "y": 114
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/105,115,transport-belt",
+   "name": "transport-belt",
+   "x": 105,
+   "y": 115
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/105,116,transport-belt",
+   "name": "transport-belt",
+   "x": 105,
+   "y": 116
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/105,117,transport-belt",
+   "name": "transport-belt",
+   "x": 105,
+   "y": 117
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/105,118,transport-belt",
+   "name": "transport-belt",
+   "x": 105,
+   "y": 118
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/105,119,transport-belt",
+   "name": "transport-belt",
+   "x": 105,
+   "y": 119
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/105,120,transport-belt",
+   "name": "transport-belt",
+   "x": 105,
+   "y": 120
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/105,121,transport-belt",
+   "name": "transport-belt",
+   "x": 105,
+   "y": 121
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/105,122,transport-belt",
+   "name": "transport-belt",
+   "x": 105,
+   "y": 122
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/105,123,transport-belt",
+   "name": "transport-belt",
+   "x": 105,
+   "y": 123
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/105,124,transport-belt",
+   "name": "transport-belt",
+   "x": 105,
+   "y": 124
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/105,125,transport-belt",
+   "name": "transport-belt",
+   "x": 105,
+   "y": 125
+  },
+  {
+   "attrs": [],
    "d": 4,
    "key": "?/105,95,transport-belt",
    "name": "transport-belt",
@@ -3274,15 +3229,28 @@
   },
   {
    "attrs": [],
-   "d": 8,
-   "key": "?/106,100,transport-belt",
+   "d": 4,
+   "key": "?/105,98,transport-belt",
    "name": "transport-belt",
+   "x": 105,
+   "y": 98
+  },
+  {
+   "attrs": [
+    [
+     "ug",
+     "out"
+    ]
+   ],
+   "d": 8,
+   "key": "?/106,100,underground-belt",
+   "name": "underground-belt",
    "x": 106,
    "y": 100
   },
   {
    "attrs": [],
-   "d": 8,
+   "d": 4,
    "key": "?/106,101,transport-belt",
    "name": "transport-belt",
    "x": 106,
@@ -3290,179 +3258,11 @@
   },
   {
    "attrs": [],
-   "d": 8,
-   "key": "?/106,102,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 102
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,103,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 103
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,104,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 104
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,105,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 105
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,106,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 106
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,107,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 107
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,108,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 108
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,109,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 109
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,110,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 110
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,111,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 111
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,113,transport-belt",
-   "name": "transport-belt",
+   "d": 12,
+   "key": "?/106,113,splitter",
+   "name": "splitter",
    "x": 106,
    "y": 113
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,114,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 114
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,115,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 115
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,116,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 116
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,117,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 117
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,118,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 118
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,119,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 119
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,120,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 120
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,121,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 121
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,122,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 122
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,123,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 123
-  },
-  {
-   "attrs": [],
-   "d": 8,
-   "key": "?/106,124,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 124
   },
   {
    "attrs": [],
@@ -3481,24 +3281,21 @@
    "y": 95
   },
   {
-   "attrs": [],
+   "attrs": [
+    [
+     "ug",
+     "in"
+    ]
+   ],
    "d": 8,
-   "key": "?/106,96,transport-belt",
-   "name": "transport-belt",
+   "key": "?/106,96,underground-belt",
+   "name": "underground-belt",
    "x": 106,
    "y": 96
   },
   {
    "attrs": [],
-   "d": 8,
-   "key": "?/106,97,transport-belt",
-   "name": "transport-belt",
-   "x": 106,
-   "y": 97
-  },
-  {
-   "attrs": [],
-   "d": 8,
+   "d": 4,
    "key": "?/106,98,transport-belt",
    "name": "transport-belt",
    "x": 106,
@@ -3506,11 +3303,163 @@
   },
   {
    "attrs": [],
-   "d": 8,
-   "key": "?/106,99,transport-belt",
+   "d": 4,
+   "key": "?/107,101,transport-belt",
    "name": "transport-belt",
-   "x": 106,
-   "y": 99
+   "x": 107,
+   "y": 101
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/107,113,transport-belt",
+   "name": "transport-belt",
+   "x": 107,
+   "y": 113
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/107,98,transport-belt",
+   "name": "transport-belt",
+   "x": 107,
+   "y": 98
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/108,102,splitter",
+   "name": "splitter",
+   "x": 108,
+   "y": 102
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/108,112,transport-belt",
+   "name": "transport-belt",
+   "x": 108,
+   "y": 112
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/108,113,transport-belt",
+   "name": "transport-belt",
+   "x": 108,
+   "y": 113
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/108,98,transport-belt",
+   "name": "transport-belt",
+   "x": 108,
+   "y": 98
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/109,101,transport-belt",
+   "name": "transport-belt",
+   "x": 109,
+   "y": 101
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/109,102,transport-belt",
+   "name": "transport-belt",
+   "x": 109,
+   "y": 102
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/109,103,transport-belt",
+   "name": "transport-belt",
+   "x": 109,
+   "y": 103
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/109,104,transport-belt",
+   "name": "transport-belt",
+   "x": 109,
+   "y": 104
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/109,105,transport-belt",
+   "name": "transport-belt",
+   "x": 109,
+   "y": 105
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/109,106,transport-belt",
+   "name": "transport-belt",
+   "x": 109,
+   "y": 106
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/109,107,transport-belt",
+   "name": "transport-belt",
+   "x": 109,
+   "y": 107
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/109,108,transport-belt",
+   "name": "transport-belt",
+   "x": 109,
+   "y": 108
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/109,109,transport-belt",
+   "name": "transport-belt",
+   "x": 109,
+   "y": 109
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/109,110,transport-belt",
+   "name": "transport-belt",
+   "x": 109,
+   "y": 110
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/109,111,transport-belt",
+   "name": "transport-belt",
+   "x": 109,
+   "y": 111
+  },
+  {
+   "attrs": [],
+   "d": 12,
+   "key": "?/109,112,transport-belt",
+   "name": "transport-belt",
+   "x": 109,
+   "y": 112
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/109,98,transport-belt",
+   "name": "transport-belt",
+   "x": 109,
+   "y": 98
   },
   {
    "attrs": [],
@@ -3527,6 +3476,54 @@
    "name": "transport-belt",
    "x": 11,
    "y": 97
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/110,101,transport-belt",
+   "name": "transport-belt",
+   "x": 110,
+   "y": 101
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/110,98,transport-belt",
+   "name": "transport-belt",
+   "x": 110,
+   "y": 98
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/111,101,transport-belt",
+   "name": "transport-belt",
+   "x": 111,
+   "y": 101
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/111,98,transport-belt",
+   "name": "transport-belt",
+   "x": 111,
+   "y": 98
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/112,101,transport-belt",
+   "name": "transport-belt",
+   "x": 112,
+   "y": 101
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/112,98,transport-belt",
+   "name": "transport-belt",
+   "x": 112,
+   "y": 98
   },
   {
    "attrs": [],
@@ -10156,6 +10153,54 @@
   {
    "attrs": [],
    "d": 8,
+   "key": "?/94,101,transport-belt",
+   "name": "transport-belt",
+   "x": 94,
+   "y": 101
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/94,102,transport-belt",
+   "name": "transport-belt",
+   "x": 94,
+   "y": 102
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/94,103,transport-belt",
+   "name": "transport-belt",
+   "x": 94,
+   "y": 103
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/94,104,transport-belt",
+   "name": "transport-belt",
+   "x": 94,
+   "y": 104
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/94,105,transport-belt",
+   "name": "transport-belt",
+   "x": 94,
+   "y": 105
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/94,106,transport-belt",
+   "name": "transport-belt",
+   "x": 94,
+   "y": 106
+  },
+  {
+   "attrs": [],
+   "d": 8,
    "key": "?/94,107,transport-belt",
    "name": "transport-belt",
    "x": 94,
@@ -10172,8 +10217,8 @@
   {
    "attrs": [],
    "d": 8,
-   "key": "?/94,109,transport-belt",
-   "name": "transport-belt",
+   "key": "?/94,109,splitter",
+   "name": "splitter",
    "x": 94,
    "y": 109
   },
@@ -10186,10 +10231,15 @@
    "y": 110
   },
   {
-   "attrs": [],
+   "attrs": [
+    [
+     "ug",
+     "out"
+    ]
+   ],
    "d": 12,
-   "key": "?/94,113,transport-belt",
-   "name": "transport-belt",
+   "key": "?/94,113,underground-belt",
+   "name": "underground-belt",
    "x": 94,
    "y": 113
   },
@@ -10212,18 +10262,138 @@
   {
    "attrs": [],
    "d": 12,
-   "key": "?/95,107,transport-belt",
+   "key": "?/95,101,transport-belt",
    "name": "transport-belt",
    "x": 95,
-   "y": 107
+   "y": 101
   },
   {
    "attrs": [],
-   "d": 12,
+   "d": 8,
+   "key": "?/95,110,transport-belt",
+   "name": "transport-belt",
+   "x": 95,
+   "y": 110
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/95,111,transport-belt",
+   "name": "transport-belt",
+   "x": 95,
+   "y": 111
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/95,112,transport-belt",
+   "name": "transport-belt",
+   "x": 95,
+   "y": 112
+  },
+  {
+   "attrs": [],
+   "d": 8,
    "key": "?/95,113,transport-belt",
    "name": "transport-belt",
    "x": 95,
    "y": 113
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/95,114,transport-belt",
+   "name": "transport-belt",
+   "x": 95,
+   "y": 114
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/95,115,transport-belt",
+   "name": "transport-belt",
+   "x": 95,
+   "y": 115
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/95,116,transport-belt",
+   "name": "transport-belt",
+   "x": 95,
+   "y": 116
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/95,117,transport-belt",
+   "name": "transport-belt",
+   "x": 95,
+   "y": 117
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/95,118,transport-belt",
+   "name": "transport-belt",
+   "x": 95,
+   "y": 118
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/95,119,transport-belt",
+   "name": "transport-belt",
+   "x": 95,
+   "y": 119
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/95,120,transport-belt",
+   "name": "transport-belt",
+   "x": 95,
+   "y": 120
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/95,121,transport-belt",
+   "name": "transport-belt",
+   "x": 95,
+   "y": 121
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/95,122,transport-belt",
+   "name": "transport-belt",
+   "x": 95,
+   "y": 122
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/95,123,transport-belt",
+   "name": "transport-belt",
+   "x": 95,
+   "y": 123
+  },
+  {
+   "attrs": [],
+   "d": 8,
+   "key": "?/95,124,transport-belt",
+   "name": "transport-belt",
+   "x": 95,
+   "y": 124
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/95,125,transport-belt",
+   "name": "transport-belt",
+   "x": 95,
+   "y": 125
   },
   {
    "attrs": [],
@@ -10244,18 +10414,18 @@
   {
    "attrs": [],
    "d": 12,
-   "key": "?/96,107,transport-belt",
+   "key": "?/96,101,transport-belt",
    "name": "transport-belt",
    "x": 96,
-   "y": 107
+   "y": 101
   },
   {
    "attrs": [],
-   "d": 12,
-   "key": "?/96,113,transport-belt",
+   "d": 4,
+   "key": "?/96,125,transport-belt",
    "name": "transport-belt",
    "x": 96,
-   "y": 113
+   "y": 125
   },
   {
    "attrs": [],
@@ -10276,23 +10446,18 @@
   {
    "attrs": [],
    "d": 12,
-   "key": "?/97,107,transport-belt",
+   "key": "?/97,101,transport-belt",
    "name": "transport-belt",
    "x": 97,
-   "y": 107
+   "y": 101
   },
   {
-   "attrs": [
-    [
-     "ug",
-     "out"
-    ]
-   ],
-   "d": 12,
-   "key": "?/97,113,underground-belt",
-   "name": "underground-belt",
+   "attrs": [],
+   "d": 4,
+   "key": "?/97,125,transport-belt",
+   "name": "transport-belt",
    "x": 97,
-   "y": 113
+   "y": 125
   },
   {
    "attrs": [],
@@ -10313,10 +10478,10 @@
   {
    "attrs": [],
    "d": 12,
-   "key": "?/98,107,transport-belt",
+   "key": "?/98,101,transport-belt",
    "name": "transport-belt",
    "x": 98,
-   "y": 107
+   "y": 101
   },
   {
    "attrs": [
@@ -10330,6 +10495,14 @@
    "name": "roboport",
    "x": 98,
    "y": 110
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/98,125,transport-belt",
+   "name": "transport-belt",
+   "x": 98,
+   "y": 125
   },
   {
    "attrs": [],
@@ -10350,10 +10523,31 @@
   {
    "attrs": [],
    "d": 12,
-   "key": "?/99,107,transport-belt",
+   "key": "?/99,101,transport-belt",
    "name": "transport-belt",
    "x": 99,
-   "y": 107
+   "y": 101
+  },
+  {
+   "attrs": [
+    [
+     "ug",
+     "in"
+    ]
+   ],
+   "d": 12,
+   "key": "?/99,113,underground-belt",
+   "name": "underground-belt",
+   "x": 99,
+   "y": 113
+  },
+  {
+   "attrs": [],
+   "d": 4,
+   "key": "?/99,125,transport-belt",
+   "name": "transport-belt",
+   "x": 99,
+   "y": 125
   },
   {
    "attrs": [],
@@ -10678,7 +10872,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.12013888888810194,
+   "progress": 0.35972222222142197,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -10693,13 +10887,7 @@
     85.5
    ],
    "grid": null,
-   "holds": [
-    [
-     "hand",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -10725,11 +10913,6 @@
      "lane1",
      "coal",
      4
-    ],
-    [
-     "lane2",
-     "iron-plate",
-     3
     ]
    ],
    "key": null,
@@ -11186,7 +11369,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.7034722222214344,
+   "progress": 0.9013888888880868,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -11451,6 +11634,11 @@
      "lane1",
      "coal",
      4
+    ],
+    [
+     "lane2",
+     "iron-plate",
+     3
     ]
    ],
    "key": null,
@@ -11566,7 +11754,7 @@
     [
      "lane2",
      "iron-plate",
-     3
+     2
     ]
    ],
    "key": null,
@@ -11727,7 +11915,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.28680555555476706,
+   "progress": 0.5993055555547292,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -11735,7 +11923,7 @@
   },
   "?/-16,84,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "waiting_for_source_items",
    "drop": [
     "transport-belt",
     -15.5,
@@ -11768,11 +11956,6 @@
      "lane1",
      "coal",
      4
-    ],
-    [
-     "lane2",
-     "iron-plate",
-     2
     ]
    ],
    "key": null,
@@ -12051,7 +12234,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.16701388888801452,
+   "progress": 0.14097222222139447,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -12163,9 +12346,19 @@
      3
     ],
     [
+     "lane4",
+     "iron-plate",
+     2
+    ],
+    [
      "lane5",
      "coal",
      2
+    ],
+    [
+     "lane8",
+     "iron-plate",
+     1
     ]
    ],
    "key": null,
@@ -12311,6 +12504,11 @@
      "lane1",
      "coal",
      4
+    ],
+    [
+     "lane2",
+     "iron-plate",
+     2
     ]
    ],
    "key": null,
@@ -12384,7 +12582,7 @@
     [
      "lane2",
      "iron-plate",
-     3
+     2
     ]
    ],
    "key": null,
@@ -12483,7 +12681,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.22951388888761254,
+   "progress": 0.35451388888755825,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -12524,11 +12722,6 @@
      "lane1",
      "coal",
      4
-    ],
-    [
-     "lane2",
-     "iron-plate",
-     1
     ]
    ],
    "key": null,
@@ -12708,7 +12901,7 @@
     [
      "roboport_robot",
      "logistic-robot",
-     24
+     27
     ]
    ],
    "key": null,
@@ -12864,7 +13057,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.7711805555542779,
+   "progress": 0.896180555554223,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -12999,6 +13192,11 @@
      "lane1",
      "coal",
      4
+    ],
+    [
+     "lane2",
+     "iron-plate",
+     2
     ]
    ],
    "key": null,
@@ -13085,11 +13283,6 @@
      "lane1",
      "coal",
      4
-    ],
-    [
-     "lane2",
-     "iron-plate",
-     2
     ]
    ],
    "key": null,
@@ -13188,7 +13381,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.3128472222209442,
+   "progress": 0.43784722222088934,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -13196,7 +13389,7 @@
   },
   "?/-28,84,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "waiting_for_source_items",
    "drop": [
     "transport-belt",
     -27.5,
@@ -13406,7 +13599,7 @@
     [
      "lane2",
      "iron-plate",
-     3
+     4
     ]
    ],
    "key": null,
@@ -13591,7 +13784,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.8545138888876089,
+   "progress": 0.9795138888875542,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -14642,7 +14835,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.05243055555489685,
+   "progress": 0.31805555555487786,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -14657,13 +14850,7 @@
     85.5
    ],
    "grid": null,
-   "holds": [
-    [
-     "hand",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -14693,7 +14880,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     2
     ]
    ],
    "key": null,
@@ -15476,7 +15663,7 @@
     [
      "crafter_output",
      "copper-plate",
-     76
+     40
     ]
    ],
    "key": null,
@@ -15484,7 +15671,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.10972222222196762,
+   "progress": 0.2034722222219736,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -15492,7 +15679,7 @@
   },
   "?/-49,29,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "waiting_for_space_in_destination",
    "drop": [
     "transport-belt",
     -48.5,
@@ -15535,7 +15722,7 @@
     [
      "lane2",
      "copper-plate",
-     3
+     4
     ]
    ],
    "key": null,
@@ -15655,11 +15842,6 @@
      "lane1",
      "coal",
      4
-    ],
-    [
-     "lane2",
-     "iron-plate",
-     1
     ]
    ],
    "key": null,
@@ -15712,7 +15894,7 @@
     [
      "lane2",
      "copper-plate",
-     2
+     4
     ]
    ],
    "key": null,
@@ -15781,6 +15963,11 @@
      "lane1",
      "coal",
      4
+    ],
+    [
+     "lane2",
+     "copper-plate",
+     4
     ]
    ],
    "key": null,
@@ -15796,7 +15983,7 @@
   },
   "?/-52,25,electric-mining-drill": {
    "awaits": [],
-   "doing": "working",
+   "doing": "waiting_for_space_in_destination",
    "drop": [],
    "grid": null,
    "holds": [],
@@ -15833,7 +16020,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.4586805555546209,
+   "progress": 0.6409722222212947,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -15874,6 +16061,11 @@
      "lane1",
      "coal",
      4
+    ],
+    [
+     "lane2",
+     "copper-plate",
+     1
     ]
    ],
    "key": null,
@@ -16014,7 +16206,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.08888888888756181,
+   "progress": 0.21388888888750754,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -16029,13 +16221,7 @@
     30.5
    ],
    "grid": null,
-   "holds": [
-    [
-     "hand",
-     "copper-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -16061,6 +16247,11 @@
      "lane1",
      "coal",
      4
+    ],
+    [
+     "lane2",
+     "copper-plate",
+     1
     ]
    ],
    "key": null,
@@ -16493,7 +16684,7 @@
     [
      "chest",
      "inserter",
-     53
+     57
     ]
    ],
    "key": null,
@@ -16649,7 +16840,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.7711805555548141,
+   "progress": 0.8388888888881336,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -17386,6 +17577,11 @@
      "lane1",
      "coal",
      4
+    ],
+    [
+     "lane2",
+     "iron-plate",
+     3
     ]
    ],
    "key": null,
@@ -17482,7 +17678,7 @@
     [
      "lane2",
      "iron-plate",
-     3
+     4
     ]
    ],
    "key": null,
@@ -17616,7 +17812,7 @@
     [
      "chest",
      "iron-plate",
-     30
+     31
     ],
     [
      "chest",
@@ -17758,7 +17954,7 @@
     [
      "chest",
      "assembling-machine-1",
-     3
+     4
     ]
    ],
    "key": null,
@@ -17865,13 +18061,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     2
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -17962,28 +18152,11 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/100,100,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
    "holds": [
     [
      "lane2",
      "iron-plate",
-     4
+     3
     ]
    ],
    "key": null,
@@ -18006,131 +18179,6 @@
     [
      "lane2",
      "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/100,102,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/100,103,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/100,104,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/100,105,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/100,106,splitter": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane4",
-     "iron-plate",
-     3
-    ],
-    [
-     "lane6",
-     "iron-plate",
-     2
-    ],
-    [
-     "lane8",
-     "iron-plate",
      2
     ]
    ],
@@ -18145,7 +18193,7 @@
    "state": "standing",
    "upgrade": null
   },
-  "?/100,107,transport-belt": {
+  "?/100,113,transport-belt": {
    "awaits": [],
    "doing": "working",
    "drop": [],
@@ -18153,8 +18201,8 @@
    "holds": [
     [
      "lane2",
-     "iron-plate",
-     2
+     "copper-plate",
+     4
     ]
    ],
    "key": null,
@@ -18177,7 +18225,7 @@
     [
      "lane2",
      "iron-plate",
-     5
+     2
     ]
    ],
    "key": null,
@@ -18219,7 +18267,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     1
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -18240,168 +18294,30 @@
     [
      "lane2",
      "iron-plate",
+     3
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/101,101,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
      2
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/100,99,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/101,107,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/101,108,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/101,109,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/101,110,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/101,111,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/101,112,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
     ]
    ],
    "key": null,
@@ -18423,284 +18339,8 @@
    "holds": [
     [
      "lane2",
-     "iron-plate",
+     "copper-plate",
      4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/101,114,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/101,115,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/101,116,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/101,117,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/101,118,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/101,119,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/101,120,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/101,121,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/101,122,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/101,123,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/101,124,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/101,125,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     2
     ]
    ],
    "key": null,
@@ -18737,21 +18377,62 @@
    "state": "standing",
    "upgrade": null
   },
-  "?/102,113,underground-belt": {
+  "?/101,98,transport-belt": {
    "awaits": [],
-   "doing": "",
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/102,101,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/102,113,transport-belt": {
+   "awaits": [],
+   "doing": "working",
    "drop": [],
    "grid": null,
    "holds": [
     [
      "lane2",
      "copper-plate",
-     2
-    ],
-    [
-     "lane4",
-     "copper-plate",
-     20
+     4
     ]
    ],
    "key": null,
@@ -18775,6 +18456,75 @@
      "lane2",
      "copper-plate",
      4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/102,99,splitter": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane6",
+     "iron-plate",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/103,100,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/103,101,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     1
     ]
    ],
    "key": null,
@@ -18834,6 +18584,46 @@
    "state": "standing",
    "upgrade": null
   },
+  "?/103,98,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/103,99,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
   "?/104,113,transport-belt": {
    "awaits": [],
    "doing": "working",
@@ -18880,7 +18670,7 @@
    "state": "standing",
    "upgrade": null
   },
-  "?/105,112,splitter": {
+  "?/104,98,transport-belt": {
    "awaits": [],
    "doing": "working",
    "drop": [],
@@ -18888,18 +18678,8 @@
    "holds": [
     [
      "lane2",
-     "copper-plate",
-     3
-    ],
-    [
-     "lane6",
-     "copper-plate",
-     2
-    ],
-    [
-     "lane8",
-     "copper-plate",
-     2
+     "iron-plate",
+     4
     ]
    ],
    "key": null,
@@ -18922,7 +18702,283 @@
     [
      "lane2",
      "copper-plate",
-     2
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/105,114,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/105,115,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/105,116,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/105,117,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/105,118,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/105,119,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/105,120,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/105,121,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/105,122,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/105,123,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/105,124,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/105,125,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     5
     ]
    ],
    "key": null,
@@ -18959,7 +19015,7 @@
    "state": "standing",
    "upgrade": null
   },
-  "?/106,100,transport-belt": {
+  "?/105,98,transport-belt": {
    "awaits": [],
    "doing": "working",
    "drop": [],
@@ -18967,8 +19023,31 @@
    "holds": [
     [
      "lane2",
-     "copper-plate",
+     "iron-plate",
      4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/106,100,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     2
     ]
    ],
    "key": null,
@@ -18991,7 +19070,7 @@
     [
      "lane2",
      "copper-plate",
-     4
+     5
     ]
    ],
    "key": null,
@@ -19005,499 +19084,26 @@
    "state": "standing",
    "upgrade": null
   },
-  "?/106,102,transport-belt": {
+  "?/106,113,splitter": {
    "awaits": [],
    "doing": "working",
    "drop": [],
    "grid": null,
    "holds": [
     [
-     "lane2",
+     "lane4",
      "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,103,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
+     3
+    ],
     [
-     "lane2",
+     "lane6",
      "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,104,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
+     2
+    ],
     [
-     "lane2",
+     "lane8",
      "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,105,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,106,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,107,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,108,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,109,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,110,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,111,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,113,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,114,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,115,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,116,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,117,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,118,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,119,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,120,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,121,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,122,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,123,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,124,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "copper-plate",
-     4
+     2
     ]
    ],
    "key": null,
@@ -19520,7 +19126,7 @@
     [
      "lane2",
      "copper-plate",
-     4
+     2
     ]
    ],
    "key": null,
@@ -19557,39 +19163,21 @@
    "state": "standing",
    "upgrade": null
   },
-  "?/106,96,transport-belt": {
+  "?/106,96,underground-belt": {
    "awaits": [],
-   "doing": "working",
+   "doing": "",
    "drop": [],
    "grid": null,
    "holds": [
     [
      "lane2",
      "copper-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/106,97,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
+     2
+    ],
     [
-     "lane2",
+     "lane4",
      "copper-plate",
-     4
+     16
     ]
    ],
    "key": null,
@@ -19611,6 +19199,29 @@
    "holds": [
     [
      "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/107,101,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
      "copper-plate",
      4
     ]
@@ -19626,7 +19237,7 @@
    "state": "standing",
    "upgrade": null
   },
-  "?/106,99,transport-belt": {
+  "?/107,113,transport-belt": {
    "awaits": [],
    "doing": "working",
    "drop": [],
@@ -19635,6 +19246,430 @@
     [
      "lane2",
      "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/107,98,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/108,102,splitter": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     3
+    ],
+    [
+     "lane6",
+     "copper-plate",
+     2
+    ],
+    [
+     "lane8",
+     "copper-plate",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/108,112,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     5
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/108,113,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/108,98,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/109,101,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/109,102,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/109,103,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/109,104,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/109,105,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/109,106,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/109,107,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/109,108,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/109,109,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/109,110,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/109,111,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/109,112,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/109,98,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
      4
     ]
    ],
@@ -19681,7 +19716,145 @@
     [
      "lane2",
      "iron-plate",
-     1
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/110,101,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/110,98,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/111,101,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/111,98,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/112,101,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/112,98,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
     ]
    ],
    "key": null,
@@ -19797,13 +19970,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -19944,7 +20111,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     1
     ]
    ],
    "key": null,
@@ -20066,7 +20233,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     3
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -20127,7 +20300,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -20232,13 +20405,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -20389,7 +20556,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     2
     ]
    ],
    "key": null,
@@ -20500,7 +20667,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     1
     ]
    ],
    "key": null,
@@ -20652,6 +20819,11 @@
    "grid": null,
    "holds": [
     [
+     "crafter_input",
+     "iron-plate",
+     1
+    ],
+    [
      "crafter_output",
      "iron-gear-wheel",
      4
@@ -20713,7 +20885,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     3
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -20774,7 +20952,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -20978,7 +21156,7 @@
     [
      "chest",
      "copper-cable",
-     31
+     30
     ]
    ],
    "key": null,
@@ -21042,13 +21220,8 @@
    "holds": [
     [
      "crafter_input",
-     "iron-plate",
-     3
-    ],
-    [
-     "crafter_input",
      "copper-cable",
-     1
+     8
     ],
     [
      "crafter_output",
@@ -21160,13 +21333,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -21252,7 +21419,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     1
     ]
    ],
    "key": null,
@@ -21338,7 +21505,7 @@
     [
      "crafter_output",
      "copper-cable",
-     6
+     8
     ]
    ],
    "key": null,
@@ -21361,7 +21528,7 @@
     [
      "lane2",
      "copper-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -22856,7 +23023,7 @@
     [
      "lane2",
      "copper-plate",
-     5
+     4
     ]
    ],
    "key": null,
@@ -22875,7 +23042,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     3
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -22961,7 +23134,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -22984,12 +23157,12 @@
     [
      "crafter_input",
      "iron-plate",
-     2
+     3
     ],
     [
      "crafter_output",
      "transport-belt",
-     8
+     6
     ]
    ],
    "key": null,
@@ -23040,12 +23213,12 @@
     [
      "chest",
      "underground-belt",
-     14
+     12
     ],
     [
      "chest",
      "splitter",
-     6
+     4
     ],
     [
      "chest",
@@ -23073,7 +23246,7 @@
     [
      "lane2",
      "iron-plate",
-     3
+     4
     ]
    ],
    "key": null,
@@ -23254,13 +23427,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -23321,7 +23488,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     1
     ]
    ],
    "key": null,
@@ -23443,7 +23610,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     3
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -23487,7 +23660,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -23586,13 +23759,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -23636,7 +23803,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     1
     ]
    ],
    "key": null,
@@ -23747,7 +23914,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     2
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -23768,7 +23941,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -23821,13 +23994,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -23844,7 +24011,13 @@
    "doing": "normal",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "chest",
+     "inserter",
+     2
+    ]
+   ],
    "key": null,
    "net": null,
    "network": 4,
@@ -23888,7 +24061,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     4
     ]
    ],
    "key": null,
@@ -23911,7 +24084,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -23964,13 +24137,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -24014,7 +24181,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     4
     ]
    ],
    "key": null,
@@ -24056,7 +24223,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     3
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -24134,7 +24307,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -24250,13 +24423,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -24300,7 +24467,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     1
     ]
    ],
    "key": null,
@@ -24323,7 +24490,7 @@
     [
      "chest",
      "coal",
-     1425
+     1470
     ]
    ],
    "key": null,
@@ -24363,7 +24530,7 @@
     [
      "chest",
      "coal",
-     1457
+     1502
     ]
    ],
    "key": null,
@@ -24468,7 +24635,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     3
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -24563,7 +24736,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -24725,13 +24898,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -24875,7 +25042,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -24898,12 +25065,12 @@
     [
      "lane1",
      "iron-gear-wheel",
-     2
+     3
     ],
     [
      "lane1",
-     "copper-cable",
-     2
+     "electronic-circuit",
+     1
     ]
    ],
    "key": null,
@@ -24925,8 +25092,18 @@
    "holds": [
     [
      "lane1",
-     "copper-cable",
-     4
+     "transport-belt",
+     1
+    ],
+    [
+     "lane1",
+     "pipe",
+     1
+    ],
+    [
+     "lane1",
+     "iron-gear-wheel",
+     2
     ],
     [
      "lane2",
@@ -24953,12 +25130,17 @@
    "holds": [
     [
      "lane1",
-     "iron-gear-wheel",
+     "inserter",
      1
     ],
     [
      "lane1",
-     "copper-cable",
+     "pipe",
+     1
+    ],
+    [
+     "lane2",
+     "iron-plate",
      2
     ]
    ],
@@ -24981,18 +25163,13 @@
    "holds": [
     [
      "lane1",
+     "transport-belt",
+     1
+    ],
+    [
+     "lane1",
      "iron-gear-wheel",
-     1
-    ],
-    [
-     "lane1",
-     "copper-cable",
-     1
-    ],
-    [
-     "lane1",
-     "electronic-circuit",
-     1
+     2
     ],
     [
      "lane2",
@@ -25019,12 +25196,32 @@
    "holds": [
     [
      "lane1",
+     "inserter",
+     1
+    ],
+    [
+     "lane1",
+     "iron-gear-wheel",
+     1
+    ],
+    [
+     "lane1",
      "copper-cable",
-     3
+     1
+    ],
+    [
+     "lane1",
+     "electronic-circuit",
+     1
     ],
     [
      "lane2",
      "iron-plate",
+     1
+    ],
+    [
+     "lane2",
+     "copper-plate",
      1
     ]
    ],
@@ -25047,23 +25244,28 @@
    "holds": [
     [
      "lane1",
+     "pipe",
+     1
+    ],
+    [
+     "lane1",
      "iron-gear-wheel",
      1
     ],
     [
      "lane1",
      "copper-cable",
-     2
-    ],
-    [
-     "lane1",
-     "electronic-circuit",
      1
     ],
     [
      "lane2",
      "wood",
      1
+    ],
+    [
+     "lane2",
+     "iron-plate",
+     3
     ]
    ],
    "key": null,
@@ -25085,17 +25287,22 @@
    "holds": [
     [
      "lane1",
-     "inserter",
+     "iron-gear-wheel",
      1
     ],
     [
      "lane1",
-     "iron-gear-wheel",
+     "copper-cable",
      2
     ],
     [
      "lane1",
-     "copper-cable",
+     "electronic-circuit",
+     1
+    ],
+    [
+     "lane2",
+     "copper-plate",
      1
     ]
    ],
@@ -25192,7 +25399,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     1
     ]
    ],
    "key": null,
@@ -25256,13 +25463,23 @@
    "holds": [
     [
      "lane1",
-     "iron-gear-wheel",
+     "transport-belt",
      1
     ],
     [
      "lane1",
-     "copper-cable",
-     3
+     "iron-gear-wheel",
+     2
+    ],
+    [
+     "lane2",
+     "iron-plate",
+     1
+    ],
+    [
+     "lane2",
+     "copper-plate",
+     1
     ]
    ],
    "key": null,
@@ -25278,7 +25495,7 @@
   },
   "?/51,111,inserter": {
    "awaits": [],
-   "doing": "waiting_for_space_in_destination",
+   "doing": "working",
    "drop": [
     "assembling-machine-1",
     52.5,
@@ -25309,18 +25526,23 @@
    "holds": [
     [
      "lane1",
+     "pipe",
+     1
+    ],
+    [
+     "lane1",
+     "iron-gear-wheel",
+     1
+    ],
+    [
+     "lane1",
      "copper-cable",
      2
     ],
     [
-     "lane1",
-     "electronic-circuit",
-     1
-    ],
-    [
      "lane2",
-     "wood",
-     1
+     "iron-plate",
+     2
     ]
    ],
    "key": null,
@@ -25336,20 +25558,14 @@
   },
   "?/51,117,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "waiting_for_source_items",
    "drop": [
     "assembling-machine-1",
     52.5,
     119.5
    ],
    "grid": null,
-   "holds": [
-    [
-     "hand",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -25391,7 +25607,7 @@
     [
      "chest",
      "coal",
-     496
+     526
     ]
    ],
    "key": null,
@@ -25507,7 +25723,7 @@
     [
      "crafter_output",
      "transport-belt",
-     9
+     8
     ]
    ],
    "key": null,
@@ -25529,18 +25745,23 @@
    "holds": [
     [
      "lane1",
-     "copper-cable",
+     "pipe",
      1
     ],
     [
      "lane1",
-     "electronic-circuit",
-     1
+     "iron-gear-wheel",
+     2
     ],
     [
      "lane2",
      "iron-plate",
-     1
+     2
+    ],
+    [
+     "lane2",
+     "copper-plate",
+     2
     ]
    ],
    "key": null,
@@ -25556,19 +25777,14 @@
   },
   "?/52,113,assembling-machine-1": {
    "awaits": [],
-   "doing": "full_output",
+   "doing": "working",
    "drop": [],
    "grid": null,
    "holds": [
     [
-     "crafter_input",
-     "iron-plate",
-     1
-    ],
-    [
      "crafter_output",
      "iron-gear-wheel",
-     3
+     1
     ]
    ],
    "key": null,
@@ -25576,7 +25792,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0,
+   "progress": 0.35,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -25584,7 +25800,7 @@
   },
   "?/52,115,inserter": {
    "awaits": [],
-   "doing": "disabled_by_control_behavior",
+   "doing": "working",
    "drop": [
     "transport-belt",
     52.5,
@@ -25615,17 +25831,17 @@
    "holds": [
     [
      "lane1",
-     "inserter",
-     1
-    ],
-    [
-     "lane1",
      "iron-gear-wheel",
-     1
+     2
     ],
     [
      "lane1",
      "copper-cable",
+     1
+    ],
+    [
+     "lane1",
+     "electronic-circuit",
      1
     ],
     [
@@ -25654,17 +25870,12 @@
     [
      "crafter_input",
      "transport-belt",
-     1
+     3
     ],
     [
      "crafter_input",
      "iron-plate",
-     11
-    ],
-    [
-     "crafter_output",
-     "underground-belt",
-     1
+     21
     ]
    ],
    "key": null,
@@ -25680,20 +25891,14 @@
   },
   "?/52,121,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "waiting_for_source_items",
    "drop": [
     "transport-belt",
     52.5,
     122.5
    ],
    "grid": null,
-   "holds": [
-    [
-     "hand",
-     "underground-belt",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -25777,7 +25982,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     3
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -25839,23 +26050,28 @@
    "holds": [
     [
      "lane1",
+     "transport-belt",
+     1
+    ],
+    [
+     "lane1",
+     "inserter",
+     1
+    ],
+    [
+     "lane1",
      "iron-gear-wheel",
      2
     ],
     [
-     "lane1",
-     "copper-cable",
-     1
-    ],
-    [
-     "lane1",
-     "electronic-circuit",
+     "lane2",
+     "iron-plate",
      1
     ],
     [
      "lane2",
-     "iron-plate",
-     2
+     "copper-plate",
+     1
     ]
    ],
    "key": null,
@@ -25871,7 +26087,7 @@
   },
   "?/53,111,inserter": {
    "awaits": [],
-   "doing": "waiting_for_space_in_destination",
+   "doing": "working",
    "drop": [
     "assembling-machine-1",
     52.5,
@@ -25902,8 +26118,8 @@
    "holds": [
     [
      "lane1",
-     "iron-gear-wheel",
-     2
+     "pipe",
+     1
     ],
     [
      "lane1",
@@ -25911,13 +26127,13 @@
      1
     ],
     [
-     "lane2",
-     "iron-plate",
+     "lane1",
+     "electronic-circuit",
      1
     ],
     [
      "lane2",
-     "copper-plate",
+     "iron-plate",
      2
     ]
    ],
@@ -25941,13 +26157,7 @@
     119.5
    ],
    "grid": null,
-   "holds": [
-    [
-     "hand",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -26012,7 +26222,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -26075,19 +26285,14 @@
    "grid": null,
    "holds": [
     [
-     "lane1",
-     "iron-gear-wheel",
-     1
-    ],
-    [
-     "lane1",
-     "copper-cable",
+     "lane2",
+     "iron-plate",
      2
     ],
     [
      "lane2",
-     "iron-plate",
-     2
+     "copper-plate",
+     1
     ]
    ],
    "key": null,
@@ -26167,11 +26372,6 @@
     [
      "lane2",
      "iron-plate",
-     1
-    ],
-    [
-     "lane2",
-     "copper-plate",
      1
     ]
    ],
@@ -26385,13 +26585,13 @@
    "holds": [
     [
      "lane1",
-     "iron-gear-wheel",
-     3
+     "pipe",
+     1
     ],
     [
-     "lane2",
-     "iron-plate",
-     1
+     "lane1",
+     "iron-gear-wheel",
+     2
     ]
    ],
    "key": null,
@@ -26407,14 +26607,19 @@
   },
   "?/55,113,assembling-machine-1": {
    "awaits": [],
-   "doing": "full_output",
+   "doing": "working",
    "drop": [],
    "grid": null,
    "holds": [
     [
+     "crafter_input",
+     "copper-plate",
+     2
+    ],
+    [
      "crafter_output",
      "copper-cable",
-     6
+     7
     ]
    ],
    "key": null,
@@ -26422,7 +26627,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0,
+   "progress": 0.36666666666666803,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -26430,20 +26635,14 @@
   },
   "?/55,115,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "disabled_by_control_behavior",
    "drop": [
     "transport-belt",
     55.5,
     116.5
    ],
    "grid": null,
-   "holds": [
-    [
-     "hand",
-     "copper-cable",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -26467,13 +26666,18 @@
    "holds": [
     [
      "lane1",
+     "pipe",
+     1
+    ],
+    [
+     "lane1",
      "iron-gear-wheel",
-     3
+     1
     ],
     [
      "lane1",
      "electronic-circuit",
-     1
+     2
     ],
     [
      "lane2",
@@ -26506,12 +26710,12 @@
     [
      "crafter_input",
      "transport-belt",
-     5
+     7
     ],
     [
      "crafter_input",
      "iron-plate",
-     8
+     7
     ],
     [
      "crafter_output",
@@ -26617,13 +26821,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -26684,23 +26882,8 @@
    "grid": null,
    "holds": [
     [
-     "lane1",
-     "iron-gear-wheel",
-     1
-    ],
-    [
-     "lane1",
-     "copper-cable",
-     2
-    ],
-    [
-     "lane1",
-     "electronic-circuit",
-     1
-    ],
-    [
      "lane2",
-     "iron-plate",
+     "copper-plate",
      1
     ]
    ],
@@ -26717,20 +26900,14 @@
   },
   "?/56,111,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "waiting_for_space_in_destination",
    "drop": [
     "assembling-machine-1",
     55.5,
     113.5
    ],
    "grid": null,
-   "holds": [
-    [
-     "hand",
-     "copper-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -26776,8 +26953,8 @@
     ],
     [
      "lane1",
-     "copper-cable",
-     2
+     "iron-gear-wheel",
+     1
     ],
     [
      "lane1",
@@ -26880,7 +27057,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     1
     ]
    ],
    "key": null,
@@ -26944,17 +27121,22 @@
    "holds": [
     [
      "lane1",
+     "pipe",
+     1
+    ],
+    [
+     "lane1",
      "iron-gear-wheel",
      1
     ],
     [
      "lane1",
      "copper-cable",
-     3
+     1
     ],
     [
      "lane2",
-     "iron-plate",
+     "copper-plate",
      1
     ]
    ],
@@ -26978,13 +27160,7 @@
     113.5
    ],
    "grid": null,
-   "holds": [
-    [
-     "hand",
-     "copper-cable",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -27008,12 +27184,12 @@
    "holds": [
     [
      "lane1",
-     "iron-gear-wheel",
+     "copper-cable",
      2
     ],
     [
      "lane2",
-     "copper-plate",
+     "iron-plate",
      1
     ]
    ],
@@ -27183,18 +27359,13 @@
    "holds": [
     [
      "crafter_input",
-     "iron-plate",
-     2
-    ],
-    [
-     "crafter_input",
      "iron-gear-wheel",
-     11
+     12
     ],
     [
      "crafter_input",
      "electronic-circuit",
-     4
+     7
     ],
     [
      "crafter_output",
@@ -27221,13 +27392,18 @@
    "holds": [
     [
      "lane1",
+     "transport-belt",
+     1
+    ],
+    [
+     "lane1",
      "iron-gear-wheel",
      1
     ],
     [
      "lane1",
      "electronic-circuit",
-     2
+     1
     ]
    ],
    "key": null,
@@ -27243,18 +27419,18 @@
   },
   "?/58,113,assembling-machine-1": {
    "awaits": [],
-   "doing": "item_ingredient_shortage",
+   "doing": "working",
    "drop": [],
    "grid": null,
    "holds": [
     [
      "crafter_input",
      "iron-plate",
-     3
+     2
     ],
     [
-     "crafter_input",
-     "copper-cable",
+     "crafter_output",
+     "electronic-circuit",
      2
     ]
    ],
@@ -27263,7 +27439,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0,
+   "progress": 0.4333333333333333,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -27271,7 +27447,7 @@
   },
   "?/58,115,inserter": {
    "awaits": [],
-   "doing": "waiting_for_source_items",
+   "doing": "disabled_by_control_behavior",
    "drop": [
     "transport-belt",
     58.5,
@@ -27302,18 +27478,23 @@
    "holds": [
     [
      "lane1",
-     "copper-cable",
+     "transport-belt",
+     1
+    ],
+    [
+     "lane1",
+     "iron-gear-wheel",
+     1
+    ],
+    [
+     "lane1",
+     "electronic-circuit",
      1
     ],
     [
      "lane2",
      "iron-plate",
      1
-    ],
-    [
-     "lane2",
-     "copper-plate",
-     2
     ]
    ],
    "key": null,
@@ -27336,12 +27517,12 @@
     [
      "crafter_input",
      "iron-plate",
-     1
+     3
     ],
     [
      "crafter_output",
      "transport-belt",
-     10
+     6
     ]
    ],
    "key": null,
@@ -27425,7 +27606,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     3
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -27487,13 +27674,18 @@
    "holds": [
     [
      "lane1",
+     "pipe",
+     1
+    ],
+    [
+     "lane1",
      "iron-gear-wheel",
-     4
+     2
     ],
     [
      "lane2",
-     "iron-plate",
-     2
+     "copper-plate",
+     1
     ]
    ],
    "key": null,
@@ -27509,20 +27701,14 @@
   },
   "?/59,111,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "waiting_for_source_items",
    "drop": [
     "assembling-machine-1",
     58.5,
     113.5
    ],
    "grid": null,
-   "holds": [
-    [
-     "hand",
-     "copper-cable",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -27546,8 +27732,8 @@
    "holds": [
     [
      "lane1",
-     "iron-gear-wheel",
-     3
+     "pipe",
+     1
     ],
     [
      "lane1",
@@ -27555,9 +27741,14 @@
      1
     ],
     [
+     "lane1",
+     "electronic-circuit",
+     1
+    ],
+    [
      "lane2",
      "iron-plate",
-     1
+     3
     ]
    ],
    "key": null,
@@ -27645,7 +27836,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -27668,7 +27859,7 @@
     [
      "chest",
      "transport-belt",
-     114
+     113
     ]
    ],
    "key": null,
@@ -27714,11 +27905,6 @@
     [
      "chest",
      "storage-chest",
-     2
-    ],
-    [
-     "chest",
-     "iron-plate",
      2
     ]
    ],
@@ -27770,7 +27956,7 @@
     [
      "chest",
      "iron-plate",
-     398
+     400
     ]
    ],
    "key": null,
@@ -27851,17 +28037,12 @@
    "holds": [
     [
      "lane1",
-     "iron-gear-wheel",
-     2
-    ],
-    [
-     "lane2",
-     "iron-plate",
+     "inserter",
      1
     ],
     [
-     "lane2",
-     "copper-plate",
+     "lane1",
+     "iron-gear-wheel",
      1
     ]
    ],
@@ -27914,22 +28095,12 @@
     ],
     [
      "lane1",
-     "inserter",
+     "iron-gear-wheel",
      1
     ],
     [
      "lane1",
      "copper-cable",
-     1
-    ],
-    [
-     "lane2",
-     "iron-plate",
-     2
-    ],
-    [
-     "lane2",
-     "copper-plate",
      1
     ]
    ],
@@ -28077,17 +28248,17 @@
     [
      "crafter_input",
      "iron-plate",
-     3
+     4
     ],
     [
      "crafter_input",
      "iron-gear-wheel",
-     8
+     7
     ],
     [
      "crafter_input",
      "electronic-circuit",
-     4
+     3
     ],
     [
      "crafter_output",
@@ -28130,9 +28301,14 @@
    "grid": null,
    "holds": [
     [
+     "lane1",
+     "electronic-circuit",
+     1
+    ],
+    [
      "lane2",
      "iron-plate",
-     2
+     1
     ],
     [
      "lane2",
@@ -28176,20 +28352,14 @@
   },
   "?/61,115,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "disabled_by_control_behavior",
    "drop": [
     "transport-belt",
     61.5,
     116.5
    ],
    "grid": null,
-   "holds": [
-    [
-     "hand",
-     "copper-cable",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -28213,18 +28383,18 @@
    "holds": [
     [
      "lane1",
-     "iron-gear-wheel",
-     3
+     "pipe",
+     1
     ],
     [
-     "lane1",
-     "copper-cable",
+     "lane2",
+     "wood",
      1
     ],
     [
      "lane2",
      "iron-plate",
-     3
+     2
     ]
    ],
    "key": null,
@@ -28252,7 +28422,7 @@
     [
      "crafter_input",
      "iron-gear-wheel",
-     3
+     2
     ],
     [
      "crafter_output",
@@ -28341,13 +28511,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -28410,16 +28574,6 @@
     [
      "lane1",
      "iron-gear-wheel",
-     2
-    ],
-    [
-     "lane1",
-     "copper-cable",
-     1
-    ],
-    [
-     "lane1",
-     "electronic-circuit",
      1
     ],
     [
@@ -28430,7 +28584,7 @@
     [
      "lane2",
      "copper-plate",
-     2
+     1
     ]
    ],
    "key": null,
@@ -28476,8 +28630,23 @@
    "grid": null,
    "holds": [
     [
+     "lane1",
+     "transport-belt",
+     1
+    ],
+    [
+     "lane1",
+     "iron-gear-wheel",
+     1
+    ],
+    [
      "lane2",
      "iron-plate",
+     1
+    ],
+    [
+     "lane2",
+     "copper-plate",
      2
     ]
    ],
@@ -28522,7 +28691,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "underground-belt",
+     1
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -28566,7 +28741,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     1
     ]
    ],
    "key": null,
@@ -28630,13 +28805,13 @@
    "holds": [
     [
      "lane1",
-     "iron-gear-wheel",
+     "electronic-circuit",
      1
     ],
     [
      "lane2",
-     "iron-plate",
-     3
+     "copper-plate",
+     1
     ]
    ],
    "key": null,
@@ -28652,7 +28827,7 @@
   },
   "?/63,111,inserter": {
    "awaits": [],
-   "doing": "waiting_for_space_in_destination",
+   "doing": "waiting_for_source_items",
    "drop": [
     "assembling-machine-1",
     64.5,
@@ -28700,18 +28875,23 @@
    "holds": [
     [
      "lane1",
-     "transport-belt",
+     "iron-gear-wheel",
      1
     ],
     [
      "lane1",
      "copper-cable",
-     3
+     1
+    ],
+    [
+     "lane1",
+     "electronic-circuit",
+     2
     ],
     [
      "lane2",
      "iron-plate",
-     3
+     2
     ],
     [
      "lane2",
@@ -28909,21 +29089,6 @@
     [
      "lane1",
      "iron-gear-wheel",
-     2
-    ],
-    [
-     "lane1",
-     "electronic-circuit",
-     1
-    ],
-    [
-     "lane2",
-     "iron-plate",
-     2
-    ],
-    [
-     "lane2",
-     "copper-plate",
      1
     ]
    ],
@@ -28940,16 +29105,10 @@
   },
   "?/64,113,assembling-machine-1": {
    "awaits": [],
-   "doing": "full_output",
+   "doing": "item_ingredient_shortage",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "crafter_output",
-     "iron-gear-wheel",
-     3
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -28963,7 +29122,7 @@
   },
   "?/64,115,inserter": {
    "awaits": [],
-   "doing": "disabled_by_control_behavior",
+   "doing": "waiting_for_source_items",
    "drop": [
     "transport-belt",
     64.5,
@@ -28994,7 +29153,7 @@
    "holds": [
     [
      "lane1",
-     "iron-gear-wheel",
+     "pipe",
      1
     ],
     [
@@ -29003,19 +29162,14 @@
      1
     ],
     [
-     "lane1",
-     "electronic-circuit",
-     1
-    ],
-    [
-     "lane2",
-     "wood",
-     1
-    ],
-    [
      "lane2",
      "iron-plate",
-     3
+     1
+    ],
+    [
+     "lane2",
+     "copper-plate",
+     1
     ]
    ],
    "key": null,
@@ -29092,7 +29246,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "underground-belt",
+     1
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -29149,7 +29309,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     3
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -29215,14 +29381,9 @@
      1
     ],
     [
-     "lane2",
-     "iron-plate",
-     1
-    ],
-    [
-     "lane2",
-     "copper-plate",
-     1
+     "lane1",
+     "iron-gear-wheel",
+     2
     ]
    ],
    "key": null,
@@ -29238,7 +29399,7 @@
   },
   "?/65,111,inserter": {
    "awaits": [],
-   "doing": "waiting_for_space_in_destination",
+   "doing": "waiting_for_source_items",
    "drop": [
     "assembling-machine-1",
     64.5,
@@ -29291,23 +29452,13 @@
     ],
     [
      "lane1",
-     "iron-gear-wheel",
+     "electronic-circuit",
      1
-    ],
-    [
-     "lane1",
-     "copper-cable",
-     2
-    ],
-    [
-     "lane2",
-     "iron-plate",
-     3
     ],
     [
      "lane2",
      "copper-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -29412,7 +29563,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -29476,18 +29627,8 @@
    "holds": [
     [
      "lane1",
-     "copper-cable",
-     2
-    ],
-    [
-     "lane2",
-     "wood",
+     "electronic-circuit",
      1
-    ],
-    [
-     "lane2",
-     "iron-plate",
-     2
     ],
     [
      "lane2",
@@ -29539,22 +29680,17 @@
    "holds": [
     [
      "lane1",
-     "iron-gear-wheel",
+     "pipe",
      1
     ],
     [
-     "lane2",
-     "wood",
+     "lane1",
+     "electronic-circuit",
      1
     ],
     [
      "lane2",
      "iron-plate",
-     1
-    ],
-    [
-     "lane2",
-     "copper-plate",
      1
     ]
    ],
@@ -29701,13 +29837,18 @@
    "holds": [
     [
      "crafter_input",
-     "iron-gear-wheel",
+     "iron-plate",
      3
+    ],
+    [
+     "crafter_input",
+     "iron-gear-wheel",
+     2
     ],
     [
      "crafter_output",
      "long-handed-inserter",
-     4
+     3
     ]
    ],
    "key": null,
@@ -29746,17 +29887,12 @@
    "holds": [
     [
      "lane1",
-     "pipe",
-     1
-    ],
-    [
-     "lane1",
      "iron-gear-wheel",
      1
     ],
     [
      "lane2",
-     "iron-plate",
+     "copper-plate",
      1
     ]
    ],
@@ -29773,19 +29909,14 @@
   },
   "?/67,113,assembling-machine-1": {
    "awaits": [],
-   "doing": "working",
+   "doing": "full_output",
    "drop": [],
    "grid": null,
    "holds": [
     [
-     "crafter_input",
-     "copper-plate",
-     1
-    ],
-    [
      "crafter_output",
      "copper-cable",
-     6
+     7
     ]
    ],
    "key": null,
@@ -29793,7 +29924,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.7833333333333355,
+   "progress": 0,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -29801,20 +29932,14 @@
   },
   "?/67,115,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "disabled_by_control_behavior",
    "drop": [
     "transport-belt",
     67.5,
     116.5
    ],
    "grid": null,
-   "holds": [
-    [
-     "hand",
-     "copper-cable",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -29838,18 +29963,23 @@
    "holds": [
     [
      "lane1",
-     "iron-gear-wheel",
-     2
+     "transport-belt",
+     1
     ],
     [
      "lane1",
-     "copper-cable",
-     2
+     "electronic-circuit",
+     1
+    ],
+    [
+     "lane2",
+     "iron-plate",
+     1
     ],
     [
      "lane2",
      "copper-plate",
-     3
+     2
     ]
    ],
    "key": null,
@@ -29950,13 +30080,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -30017,24 +30141,9 @@
    "grid": null,
    "holds": [
     [
-     "lane1",
-     "iron-gear-wheel",
-     1
-    ],
-    [
-     "lane1",
-     "electronic-circuit",
-     1
-    ],
-    [
-     "lane2",
-     "iron-plate",
-     2
-    ],
-    [
      "lane2",
      "copper-plate",
-     1
+     3
     ]
    ],
    "key": null,
@@ -30081,7 +30190,7 @@
    "holds": [
     [
      "lane1",
-     "transport-belt",
+     "pipe",
      1
     ],
     [
@@ -30090,9 +30199,9 @@
      1
     ],
     [
-     "lane2",
-     "copper-plate",
-     2
+     "lane1",
+     "electronic-circuit",
+     1
     ]
    ],
    "key": null,
@@ -30180,7 +30289,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     1
     ]
    ],
    "key": null,
@@ -30244,23 +30353,8 @@
    "holds": [
     [
      "lane1",
-     "pipe",
+     "transport-belt",
      1
-    ],
-    [
-     "lane1",
-     "copper-cable",
-     1
-    ],
-    [
-     "lane2",
-     "wood",
-     1
-    ],
-    [
-     "lane2",
-     "iron-plate",
-     3
     ]
    ],
    "key": null,
@@ -30276,7 +30370,7 @@
   },
   "?/69,111,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "waiting_for_space_in_destination",
    "drop": [
     "assembling-machine-1",
     70.5,
@@ -30307,12 +30401,12 @@
    "holds": [
     [
      "lane1",
-     "copper-cable",
-     2
+     "transport-belt",
+     1
     ],
     [
      "lane2",
-     "copper-plate",
+     "wood",
      1
     ]
    ],
@@ -30443,13 +30537,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -30470,7 +30558,7 @@
     [
      "roboport_robot",
      "construction-robot",
-     13
+     9
     ]
    ],
    "key": null,
@@ -30535,7 +30623,7 @@
     [
      "crafter_output",
      "pipe",
-     6
+     7
     ]
    ],
    "key": null,
@@ -30556,9 +30644,24 @@
    "grid": null,
    "holds": [
     [
-     "lane2",
-     "iron-plate",
+     "lane1",
+     "iron-gear-wheel",
      1
+    ],
+    [
+     "lane1",
+     "copper-cable",
+     1
+    ],
+    [
+     "lane1",
+     "electronic-circuit",
+     1
+    ],
+    [
+     "lane2",
+     "copper-plate",
+     4
     ]
    ],
    "key": null,
@@ -30574,19 +30677,19 @@
   },
   "?/70,113,assembling-machine-1": {
    "awaits": [],
-   "doing": "item_ingredient_shortage",
+   "doing": "full_output",
    "drop": [],
    "grid": null,
    "holds": [
     [
      "crafter_input",
      "iron-plate",
-     3
+     1
     ],
     [
-     "crafter_input",
-     "copper-cable",
-     2
+     "crafter_output",
+     "electronic-circuit",
+     4
     ]
    ],
    "key": null,
@@ -30602,7 +30705,7 @@
   },
   "?/70,115,inserter": {
    "awaits": [],
-   "doing": "waiting_for_source_items",
+   "doing": "disabled_by_control_behavior",
    "drop": [
     "transport-belt",
     70.5,
@@ -30633,22 +30736,17 @@
    "holds": [
     [
      "lane1",
-     "transport-belt",
-     1
-    ],
-    [
-     "lane1",
      "pipe",
-     1
-    ],
-    [
-     "lane1",
-     "iron-gear-wheel",
      1
     ],
     [
      "lane2",
      "iron-plate",
+     1
+    ],
+    [
+     "lane2",
+     "copper-plate",
      1
     ]
    ],
@@ -30773,7 +30871,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     3
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -30834,24 +30938,9 @@
    "grid": null,
    "holds": [
     [
-     "lane1",
-     "pipe",
-     1
-    ],
-    [
-     "lane1",
-     "iron-gear-wheel",
-     1
-    ],
-    [
-     "lane2",
-     "iron-plate",
-     1
-    ],
-    [
      "lane2",
      "copper-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -30867,7 +30956,7 @@
   },
   "?/71,111,inserter": {
    "awaits": [],
-   "doing": "waiting_for_source_items",
+   "doing": "waiting_for_space_in_destination",
    "drop": [
     "assembling-machine-1",
     70.5,
@@ -30899,17 +30988,17 @@
     [
      "lane1",
      "iron-gear-wheel",
-     2
+     1
+    ],
+    [
+     "lane1",
+     "electronic-circuit",
+     3
     ],
     [
      "lane2",
      "iron-plate",
-     1
-    ],
-    [
-     "lane2",
-     "copper-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -30997,7 +31086,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -31060,19 +31149,19 @@
    "grid": null,
    "holds": [
     [
+     "lane1",
+     "iron-gear-wheel",
+     3
+    ],
+    [
      "lane2",
      "wood",
      1
     ],
     [
      "lane2",
-     "iron-plate",
-     1
-    ],
-    [
-     "lane2",
      "copper-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -31136,13 +31225,18 @@
    "holds": [
     [
      "lane1",
-     "transport-belt",
+     "pipe",
      1
     ],
     [
      "lane1",
-     "copper-cable",
+     "iron-gear-wheel",
      1
+    ],
+    [
+     "lane2",
+     "iron-plate",
+     3
     ]
    ],
    "key": null,
@@ -31351,22 +31445,12 @@
     [
      "lane1",
      "iron-gear-wheel",
-     1
-    ],
-    [
-     "lane1",
-     "electronic-circuit",
-     1
-    ],
-    [
-     "lane2",
-     "iron-plate",
      2
     ],
     [
      "lane2",
      "copper-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -31387,19 +31471,9 @@
    "grid": null,
    "holds": [
     [
-     "crafter_input",
-     "iron-plate",
-     3
-    ],
-    [
-     "crafter_input",
-     "iron-gear-wheel",
-     2
-    ],
-    [
      "crafter_output",
      "inserter",
-     3
+     4
     ]
    ],
    "key": null,
@@ -31445,9 +31519,9 @@
    "grid": null,
    "holds": [
     [
-     "lane1",
-     "iron-gear-wheel",
-     1
+     "lane2",
+     "iron-plate",
+     3
     ]
    ],
    "key": null,
@@ -31476,6 +31550,11 @@
      "crafter_input",
      "iron-gear-wheel",
      20
+    ],
+    [
+     "crafter_input",
+     "electronic-circuit",
+     10
     ]
    ],
    "key": null,
@@ -31576,13 +31655,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -31644,13 +31717,8 @@
    "holds": [
     [
      "lane1",
-     "pipe",
-     1
-    ],
-    [
-     "lane2",
-     "copper-plate",
-     1
+     "iron-gear-wheel",
+     4
     ]
    ],
    "key": null,
@@ -31711,7 +31779,18 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane1",
+     "copper-cable",
+     2
+    ],
+    [
+     "lane2",
+     "iron-plate",
+     3
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -31797,7 +31876,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     1
     ]
    ],
    "key": null,
@@ -31830,14 +31909,20 @@
   },
   "?/75,109,inserter": {
    "awaits": [],
-   "doing": "waiting_for_source_items",
+   "doing": "working",
    "drop": [
     "assembling-machine-1",
     76.5,
     107.5
    ],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "hand",
+     "iron-gear-wheel",
+     1
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -31858,7 +31943,18 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane1",
+     "iron-gear-wheel",
+     1
+    ],
+    [
+     "lane2",
+     "copper-plate",
+     2
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -31872,7 +31968,7 @@
   },
   "?/75,111,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "waiting_for_space_in_destination",
    "drop": [
     "assembling-machine-1",
     76.5,
@@ -31903,13 +31999,23 @@
    "holds": [
     [
      "lane1",
-     "inserter",
+     "transport-belt",
+     1
+    ],
+    [
+     "lane1",
+     "pipe",
+     1
+    ],
+    [
+     "lane1",
+     "copper-cable",
      1
     ],
     [
      "lane2",
      "iron-plate",
-     1
+     3
     ]
    ],
    "key": null,
@@ -31925,7 +32031,7 @@
   },
   "?/75,117,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "waiting_for_source_items",
    "drop": [
     "assembling-machine-1",
     76.5,
@@ -32078,18 +32184,13 @@
    "holds": [
     [
      "crafter_input",
-     "transport-belt",
-     2
-    ],
-    [
-     "crafter_input",
      "iron-gear-wheel",
-     10
+     17
     ],
     [
      "crafter_input",
      "electronic-circuit",
-     14
+     11
     ]
    ],
    "key": null,
@@ -32127,14 +32228,14 @@
    "grid": null,
    "holds": [
     [
-     "lane2",
-     "wood",
+     "lane1",
+     "copper-cable",
      1
     ],
     [
      "lane2",
-     "iron-plate",
-     1
+     "copper-plate",
+     2
     ]
    ],
    "key": null,
@@ -32150,14 +32251,19 @@
   },
   "?/76,113,assembling-machine-1": {
    "awaits": [],
-   "doing": "working",
+   "doing": "full_output",
    "drop": [],
    "grid": null,
    "holds": [
     [
      "crafter_input",
-     "iron-plate",
+     "iron-gear-wheel",
      2
+    ],
+    [
+     "crafter_output",
+     "transport-belt",
+     7
     ]
    ],
    "key": null,
@@ -32165,7 +32271,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.06666666666666667,
+   "progress": 0,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -32173,7 +32279,7 @@
   },
   "?/76,115,inserter": {
    "awaits": [],
-   "doing": "waiting_for_source_items",
+   "doing": "working",
    "drop": [
     "transport-belt",
     76.5,
@@ -32204,17 +32310,12 @@
    "holds": [
     [
      "lane1",
-     "pipe",
+     "electronic-circuit",
      1
     ],
     [
      "lane2",
      "iron-plate",
-     1
-    ],
-    [
-     "lane2",
-     "copper-plate",
      2
     ]
    ],
@@ -32248,7 +32349,7 @@
     [
      "crafter_input",
      "electronic-circuit",
-     8
+     10
     ]
    ],
    "key": null,
@@ -32332,7 +32433,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     3
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -32363,7 +32470,7 @@
   },
   "?/77,109,inserter": {
    "awaits": [],
-   "doing": "waiting_for_source_items",
+   "doing": "working",
    "drop": [
     "assembling-machine-1",
     76.5,
@@ -32394,8 +32501,8 @@
    "holds": [
     [
      "lane2",
-     "iron-plate",
-     3
+     "copper-plate",
+     1
     ]
    ],
    "key": null,
@@ -32411,7 +32518,7 @@
   },
   "?/77,111,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "waiting_for_space_in_destination",
    "drop": [
     "assembling-machine-1",
     76.5,
@@ -32442,13 +32549,18 @@
    "holds": [
     [
      "lane1",
-     "inserter",
+     "pipe",
      1
+    ],
+    [
+     "lane1",
+     "electronic-circuit",
+     2
     ],
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -32509,7 +32621,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "underground-belt",
+     1
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -32553,7 +32671,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -32572,7 +32690,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane1",
+     "lab",
+     1
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -32616,9 +32740,24 @@
    "grid": null,
    "holds": [
     [
+     "lane1",
+     "iron-gear-wheel",
+     2
+    ],
+    [
+     "lane1",
+     "copper-cable",
+     1
+    ],
+    [
      "lane2",
      "iron-plate",
-     2
+     1
+    ],
+    [
+     "lane2",
+     "copper-plate",
+     1
     ]
    ],
    "key": null,
@@ -32641,13 +32780,7 @@
     113.5
    ],
    "grid": null,
-   "holds": [
-    [
-     "hand",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -32671,23 +32804,18 @@
    "holds": [
     [
      "lane1",
-     "pipe",
+     "inserter",
      1
     ],
     [
      "lane1",
-     "electronic-circuit",
+     "copper-cable",
      1
     ],
     [
      "lane2",
      "iron-plate",
-     2
-    ],
-    [
-     "lane2",
-     "copper-plate",
-     2
+     1
     ]
    ],
    "key": null,
@@ -32872,9 +33000,9 @@
    "grid": null,
    "holds": [
     [
-     "lane2",
-     "iron-plate",
-     2
+     "lane1",
+     "iron-gear-wheel",
+     1
     ]
    ],
    "key": null,
@@ -32897,12 +33025,12 @@
     [
      "crafter_input",
      "iron-plate",
-     1
+     2
     ],
     [
      "crafter_output",
      "pipe",
-     1
+     2
     ]
    ],
    "key": null,
@@ -32910,7 +33038,7 @@
    "network": null,
    "path": null,
    "pickup": [],
-   "progress": 0.1166666666666695,
+   "progress": 0.8500000000000025,
    "recorded": false,
    "requests": [],
    "state": "standing",
@@ -32918,7 +33046,7 @@
   },
   "?/79,115,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "disabled_by_control_behavior",
    "drop": [
     "transport-belt",
     79.5,
@@ -32948,28 +33076,8 @@
    "grid": null,
    "holds": [
     [
-     "lane1",
-     "inserter",
-     1
-    ],
-    [
-     "lane1",
-     "iron-gear-wheel",
-     1
-    ],
-    [
-     "lane1",
-     "copper-cable",
-     1
-    ],
-    [
      "lane2",
      "iron-plate",
-     1
-    ],
-    [
-     "lane2",
-     "copper-plate",
      2
     ]
    ],
@@ -33047,7 +33155,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "underground-belt",
+     1
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -33087,13 +33201,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -33205,7 +33313,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     1
     ]
    ],
    "key": null,
@@ -33268,9 +33376,19 @@
    "grid": null,
    "holds": [
     [
-     "lane2",
-     "iron-plate",
-     3
+     "lane1",
+     "inserter",
+     1
+    ],
+    [
+     "lane1",
+     "iron-gear-wheel",
+     1
+    ],
+    [
+     "lane1",
+     "copper-cable",
+     1
     ]
    ],
    "key": null,
@@ -33338,8 +33456,13 @@
      1
     ],
     [
+     "lane1",
+     "copper-cable",
+     1
+    ],
+    [
      "lane2",
-     "copper-plate",
+     "iron-plate",
      2
     ]
    ],
@@ -33428,7 +33551,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     1
     ]
    ],
    "key": null,
@@ -33489,7 +33612,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane1",
+     "copper-cable",
+     2
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -33510,7 +33639,13 @@
     113.5
    ],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "hand",
+     "iron-plate",
+     1
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -33534,23 +33669,13 @@
    "holds": [
     [
      "lane1",
-     "inserter",
-     1
-    ],
-    [
-     "lane1",
-     "iron-gear-wheel",
-     1
+     "electronic-circuit",
+     2
     ],
     [
      "lane2",
      "iron-plate",
-     2
-    ],
-    [
-     "lane2",
-     "copper-plate",
-     2
+     3
     ]
    ],
    "key": null,
@@ -33657,13 +33782,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane1",
-     "lab",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -33748,12 +33867,17 @@
    "holds": [
     [
      "lane1",
-     "inserter",
+     "iron-gear-wheel",
      1
     ],
     [
-     "lane2",
-     "iron-plate",
+     "lane1",
+     "copper-cable",
+     2
+    ],
+    [
+     "lane1",
+     "electronic-circuit",
      1
     ]
    ],
@@ -33777,12 +33901,12 @@
     [
      "crafter_input",
      "iron-plate",
-     4
+     5
     ],
     [
      "crafter_input",
      "iron-gear-wheel",
-     15
+     16
     ],
     [
      "crafter_input",
@@ -33838,18 +33962,13 @@
      1
     ],
     [
-     "lane1",
-     "electronic-circuit",
+     "lane2",
+     "wood",
      1
     ],
     [
      "lane2",
      "iron-plate",
-     1
-    ],
-    [
-     "lane2",
-     "copper-plate",
      2
     ]
    ],
@@ -33873,7 +33992,7 @@
     [
      "crafter_input",
      "iron-plate",
-     30
+     31
     ],
     [
      "crafter_input",
@@ -33967,7 +34086,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     3
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -34028,8 +34153,13 @@
    "grid": null,
    "holds": [
     [
+     "lane1",
+     "copper-cable",
+     1
+    ],
+    [
      "lane2",
-     "copper-plate",
+     "wood",
      1
     ]
    ],
@@ -34077,13 +34207,13 @@
    "holds": [
     [
      "lane1",
-     "iron-gear-wheel",
+     "inserter",
      1
     ],
     [
      "lane2",
      "iron-plate",
-     1
+     3
     ],
     [
      "lane2",
@@ -34176,7 +34306,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -34239,9 +34369,9 @@
    "grid": null,
    "holds": [
     [
-     "lane2",
-     "wood",
-     1
+     "lane1",
+     "copper-cable",
+     3
     ]
    ],
    "key": null,
@@ -34257,7 +34387,7 @@
   },
   "?/84,111,inserter": {
    "awaits": [],
-   "doing": "waiting_for_space_in_destination",
+   "doing": "waiting_for_source_items",
    "drop": [
     "assembling-machine-1",
     85.5,
@@ -34289,7 +34419,12 @@
     [
      "lane1",
      "copper-cable",
-     1
+     2
+    ],
+    [
+     "lane2",
+     "iron-plate",
+     3
     ]
    ],
    "key": null,
@@ -34428,7 +34563,7 @@
     [
      "crafter_input",
      "assembling-machine-1",
-     3
+     1
     ],
     [
      "crafter_input",
@@ -34460,7 +34595,12 @@
    "holds": [
     [
      "lane1",
-     "inserter",
+     "iron-gear-wheel",
+     1
+    ],
+    [
+     "lane1",
+     "copper-cable",
      1
     ],
     [
@@ -34485,13 +34625,7 @@
    "doing": "recipe_not_researched",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "crafter_input",
-     "iron-plate",
-     4
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -34543,6 +34677,11 @@
      "lane2",
      "iron-plate",
      2
+    ],
+    [
+     "lane2",
+     "copper-plate",
+     1
     ]
    ],
    "key": null,
@@ -34618,13 +34757,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -34702,8 +34835,18 @@
    "grid": null,
    "holds": [
     [
+     "lane1",
+     "inserter",
+     1
+    ],
+    [
+     "lane1",
+     "copper-cable",
+     1
+    ],
+    [
      "lane2",
-     "copper-plate",
+     "wood",
      1
     ]
    ],
@@ -34720,7 +34863,7 @@
   },
   "?/86,111,inserter": {
    "awaits": [],
-   "doing": "waiting_for_space_in_destination",
+   "doing": "waiting_for_source_items",
    "drop": [
     "assembling-machine-1",
     85.5,
@@ -34752,6 +34895,21 @@
     [
      "lane1",
      "copper-cable",
+     1
+    ],
+    [
+     "lane1",
+     "electronic-circuit",
+     1
+    ],
+    [
+     "lane2",
+     "iron-plate",
+     1
+    ],
+    [
+     "lane2",
+     "copper-plate",
      1
     ]
    ],
@@ -34800,7 +34958,7 @@
     [
      "chest",
      "wood",
-     21
+     20
     ]
    ],
    "key": null,
@@ -34868,7 +35026,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     1
     ]
    ],
    "key": null,
@@ -34931,6 +35089,11 @@
    "grid": null,
    "holds": [
     [
+     "lane1",
+     "copper-cable",
+     1
+    ],
+    [
      "lane2",
      "copper-plate",
      1
@@ -34955,8 +35118,18 @@
    "holds": [
     [
      "lane1",
-     "electronic-circuit",
+     "copper-cable",
+     2
+    ],
+    [
+     "lane2",
+     "wood",
      1
+    ],
+    [
+     "lane2",
+     "iron-plate",
+     2
     ],
     [
      "lane2",
@@ -35089,12 +35262,7 @@
     [
      "crafter_input",
      "pipe",
-     22
-    ],
-    [
-     "crafter_input",
-     "iron-plate",
-     1
+     3
     ]
    ],
    "key": null,
@@ -35116,12 +35284,12 @@
    "holds": [
     [
      "lane1",
-     "inserter",
-     1
+     "copper-cable",
+     2
     ],
     [
-     "lane2",
-     "wood",
+     "lane1",
+     "electronic-circuit",
      1
     ]
    ],
@@ -35160,13 +35328,18 @@
    "grid": null,
    "holds": [
     [
-     "lane2",
-     "iron-plate",
+     "lane1",
+     "inserter",
      1
     ],
     [
+     "lane1",
+     "electronic-circuit",
+     2
+    ],
+    [
      "lane2",
-     "copper-plate",
+     "iron-plate",
      1
     ]
    ],
@@ -35290,7 +35463,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     3
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -35353,6 +35532,11 @@
     [
      "lane1",
      "copper-cable",
+     2
+    ],
+    [
+     "lane2",
+     "wood",
      1
     ]
    ],
@@ -35375,18 +35559,18 @@
    "holds": [
     [
      "lane1",
-     "electronic-circuit",
-     1
+     "copper-cable",
+     3
     ],
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ],
     [
      "lane2",
      "copper-plate",
-     3
+     2
     ]
    ],
    "key": null,
@@ -35449,7 +35633,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -35534,8 +35718,13 @@
    "holds": [
     [
      "lane1",
-     "inserter",
-     1
+     "copper-cable",
+     2
+    ],
+    [
+     "lane1",
+     "electronic-circuit",
+     2
     ]
    ],
    "key": null,
@@ -35555,6 +35744,163 @@
    "drop": [],
    "grid": null,
    "holds": [
+    [
+     "lane1",
+     "inserter",
+     1
+    ],
+    [
+     "lane1",
+     "copper-cable",
+     1
+    ],
+    [
+     "lane2",
+     "iron-plate",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/90,112,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane1",
+     "copper-cable",
+     2
+    ],
+    [
+     "lane1",
+     "electronic-circuit",
+     1
+    ],
+    [
+     "lane2",
+     "iron-plate",
+     1
+    ],
+    [
+     "lane2",
+     "copper-plate",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/90,113,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane1",
+     "copper-cable",
+     1
+    ],
+    [
+     "lane2",
+     "iron-plate",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/90,114,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane1",
+     "inserter",
+     1
+    ],
+    [
+     "lane1",
+     "copper-cable",
+     1
+    ],
+    [
+     "lane1",
+     "electronic-circuit",
+     1
+    ],
+    [
+     "lane2",
+     "wood",
+     1
+    ],
+    [
+     "lane2",
+     "iron-plate",
+     1
+    ],
+    [
+     "lane2",
+     "copper-plate",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/90,115,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane1",
+     "copper-cable",
+     2
+    ],
+    [
+     "lane1",
+     "electronic-circuit",
+     1
+    ],
     [
      "lane2",
      "iron-plate",
@@ -35577,118 +35923,6 @@
    "state": "standing",
    "upgrade": null
   },
-  "?/90,112,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     2
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/90,113,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane1",
-     "electronic-circuit",
-     1
-    ],
-    [
-     "lane2",
-     "iron-plate",
-     1
-    ],
-    [
-     "lane2",
-     "copper-plate",
-     2
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/90,114,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     2
-    ],
-    [
-     "lane2",
-     "copper-plate",
-     1
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/90,115,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane1",
-     "electronic-circuit",
-     1
-    ],
-    [
-     "lane2",
-     "copper-plate",
-     2
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
   "?/90,116,transport-belt": {
    "awaits": [],
    "doing": "working",
@@ -35697,7 +35931,22 @@
    "holds": [
     [
      "lane1",
-     "assembling-machine-1",
+     "copper-cable",
+     1
+    ],
+    [
+     "lane1",
+     "electronic-circuit",
+     1
+    ],
+    [
+     "lane2",
+     "iron-plate",
+     1
+    ],
+    [
+     "lane2",
+     "copper-plate",
      1
     ]
    ],
@@ -35796,14 +36045,20 @@
   },
   "?/91,110,fast-inserter": {
    "awaits": [],
-   "doing": "disabled_by_control_behavior",
+   "doing": "working",
    "drop": [
     "transport-belt",
     90.5,
     110.5
    ],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "hand",
+     "iron-plate",
+     1
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -35821,7 +36076,7 @@
   },
   "?/91,111,fast-inserter": {
    "awaits": [],
-   "doing": "disabled_by_control_behavior",
+   "doing": "waiting_for_source_items",
    "drop": [
     "transport-belt",
     90.5,
@@ -35878,7 +36133,13 @@
     113.5
    ],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "hand",
+     "copper-plate",
+     1
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -35896,14 +36157,20 @@
   },
   "?/91,114,inserter": {
    "awaits": [],
-   "doing": "working",
+   "doing": "waiting_for_space_in_destination",
    "drop": [
     "transport-belt",
     90.5,
     114.5
    ],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "hand",
+     "copper-plate",
+     1
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -35997,13 +36264,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -36024,12 +36285,12 @@
     [
      "chest",
      "transport-belt",
-     279
+     296
     ],
     [
      "chest",
      "inserter",
-     140
+     131
     ],
     [
      "chest",
@@ -36039,17 +36300,12 @@
     [
      "chest",
      "small-electric-pole",
-     96
+     98
     ],
     [
      "chest",
      "pipe",
      60
-    ],
-    [
-     "chest",
-     "pipe-to-ground",
-     4
     ],
     [
      "chest",
@@ -36064,7 +36320,7 @@
     [
      "chest",
      "assembling-machine-1",
-     21
+     18
     ],
     [
      "chest",
@@ -36092,7 +36348,7 @@
     [
      "lane2",
      "iron-plate",
-     5
+     3
     ]
    ],
    "key": null,
@@ -36111,13 +36367,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -36230,22 +36480,22 @@
     [
      "chest",
      "transport-belt",
-     106
+     108
     ],
     [
      "chest",
      "underground-belt",
-     18
+     28
     ],
     [
      "chest",
      "splitter",
-     25
+     28
     ],
     [
      "chest",
      "inserter",
-     13
+     3
     ]
    ],
    "key": null,
@@ -36291,7 +36541,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     1
     ]
    ],
    "key": null,
@@ -36448,76 +36698,7 @@
    "state": "standing",
    "upgrade": null
   },
-  "?/94,107,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/94,108,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/94,109,transport-belt": {
-   "awaits": [],
-   "doing": "working",
-   "drop": [],
-   "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
-   "key": null,
-   "net": null,
-   "network": null,
-   "path": null,
-   "pickup": [],
-   "progress": null,
-   "recorded": false,
-   "requests": [],
-   "state": "standing",
-   "upgrade": null
-  },
-  "?/94,110,transport-belt": {
+  "?/94,101,transport-belt": {
    "awaits": [],
    "doing": "working",
    "drop": [],
@@ -36540,7 +36721,41 @@
    "state": "standing",
    "upgrade": null
   },
-  "?/94,113,transport-belt": {
+  "?/94,102,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/94,103,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/94,104,transport-belt": {
    "awaits": [],
    "doing": "working",
    "drop": [],
@@ -36548,8 +36763,157 @@
    "holds": [
     [
      "lane2",
-     "copper-plate",
+     "iron-plate",
+     3
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/94,105,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
      4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/94,106,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/94,107,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     1
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/94,108,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/94,109,splitter": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane6",
+     "iron-plate",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/94,110,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/94,113,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     2
     ]
    ],
    "key": null,
@@ -36591,7 +36955,13 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [],
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     3
+    ]
+   ],
    "key": null,
    "net": null,
    "network": null,
@@ -36603,7 +36973,76 @@
    "state": "standing",
    "upgrade": null
   },
-  "?/95,107,transport-belt": {
+  "?/95,101,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     2
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/95,110,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/95,111,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/95,112,transport-belt": {
    "awaits": [],
    "doing": "working",
    "drop": [],
@@ -36634,8 +37073,284 @@
    "holds": [
     [
      "lane2",
-     "copper-plate",
+     "iron-plate",
      4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/95,114,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/95,115,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/95,116,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/95,117,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/95,118,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/95,119,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/95,120,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/95,121,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/95,122,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/95,123,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/95,124,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/95,125,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     5
     ]
    ],
    "key": null,
@@ -36681,7 +37396,7 @@
     [
      "lane2",
      "iron-plate",
-     1
+     2
     ]
    ],
    "key": null,
@@ -36695,7 +37410,7 @@
    "state": "standing",
    "upgrade": null
   },
-  "?/96,107,transport-belt": {
+  "?/96,101,transport-belt": {
    "awaits": [],
    "doing": "working",
    "drop": [],
@@ -36718,7 +37433,7 @@
    "state": "standing",
    "upgrade": null
   },
-  "?/96,113,transport-belt": {
+  "?/96,125,transport-belt": {
    "awaits": [],
    "doing": "working",
    "drop": [],
@@ -36726,7 +37441,7 @@
    "holds": [
     [
      "lane2",
-     "copper-plate",
+     "iron-plate",
      4
     ]
    ],
@@ -36781,7 +37496,7 @@
    "state": "standing",
    "upgrade": null
   },
-  "?/97,107,transport-belt": {
+  "?/97,101,transport-belt": {
    "awaits": [],
    "doing": "working",
    "drop": [],
@@ -36790,7 +37505,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     2
     ]
    ],
    "key": null,
@@ -36804,16 +37519,16 @@
    "state": "standing",
    "upgrade": null
   },
-  "?/97,113,underground-belt": {
+  "?/97,125,transport-belt": {
    "awaits": [],
-   "doing": "",
+   "doing": "working",
    "drop": [],
    "grid": null,
    "holds": [
     [
      "lane2",
-     "copper-plate",
-     2
+     "iron-plate",
+     4
     ]
    ],
    "key": null,
@@ -36855,13 +37570,7 @@
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     1
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -36873,18 +37582,12 @@
    "state": "standing",
    "upgrade": null
   },
-  "?/98,107,transport-belt": {
+  "?/98,101,transport-belt": {
    "awaits": [],
    "doing": "working",
    "drop": [],
    "grid": null,
-   "holds": [
-    [
-     "lane2",
-     "iron-plate",
-     4
-    ]
-   ],
+   "holds": [],
    "key": null,
    "net": null,
    "network": null,
@@ -36905,17 +37608,40 @@
     [
      "roboport_robot",
      "logistic-robot",
-     18
+     15
     ],
     [
      "roboport_robot",
      "construction-robot",
-     27
+     31
     ]
    ],
    "key": null,
    "net": null,
    "network": 4,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/98,125,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "iron-plate",
+     4
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
    "path": null,
    "pickup": [],
    "progress": null,
@@ -36956,7 +37682,7 @@
     [
      "lane2",
      "iron-plate",
-     4
+     1
     ]
    ],
    "key": null,
@@ -36970,7 +37696,52 @@
    "state": "standing",
    "upgrade": null
   },
-  "?/99,107,transport-belt": {
+  "?/99,101,transport-belt": {
+   "awaits": [],
+   "doing": "working",
+   "drop": [],
+   "grid": null,
+   "holds": [],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/99,113,underground-belt": {
+   "awaits": [],
+   "doing": "",
+   "drop": [],
+   "grid": null,
+   "holds": [
+    [
+     "lane2",
+     "copper-plate",
+     2
+    ],
+    [
+     "lane4",
+     "copper-plate",
+     20
+    ]
+   ],
+   "key": null,
+   "net": null,
+   "network": null,
+   "path": null,
+   "pickup": [],
+   "progress": null,
+   "recorded": false,
+   "requests": [],
+   "state": "standing",
+   "upgrade": null
+  },
+  "?/99,125,transport-belt": {
    "awaits": [],
    "doing": "working",
    "drop": [],
@@ -37091,7 +37862,7 @@
   ]
  ],
  "surface": "nauvis",
- "tick": 254400,
+ "tick": 259800,
  "wires": [
   [
    "1",
