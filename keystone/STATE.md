@@ -7,7 +7,7 @@ The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what 
 | stages | standing |
 |---|---|
 | kit to M6 (white packs, the freighter) | **played** in one chain several times; in the last one (`.game/raid2`, `run_r1b.plan`) M6 stood at 11:15 with 17 turrets lost an hour |
-| M7 Vulcanus, Fulgora, Gleba | each **on a bench** from the landing on. In the chain: the first (`.game/raid2`) beat both worms and lost some seven hours to faults since mended; the second (`.game/raid3`, `run_m7c.plan`, from the save m6s, nothing done by hand but two pastes that now stand in M6) flew at 13:11 |
+| M7 Vulcanus, Fulgora, Gleba | **played through in the chain** (`.game/raid3`): Vulcanus stood at 18:51, Fulgora at 33:18, Gleba at 41:46, with some goods lent where the older plan had run dry. Every cause of those halts is mended in `run.plan`; the chain from the kit (`.game/full`) goes over the same ground with them, two to three hours ahead at Vulcanus |
 | M10, the launch yard | **on a bench** from its own plan: whole; 37 rocket parts a minute with its gas in the fuel, 43 launches an hour |
 | M11: plastic from coal, yellow, purple, the parts shop, the floor works, explosives | **on a bench** from its own plan, whole: plastic 570 a minute, structures 60, yellow 38, purple 34, explosives 150, floor 15 beside the far field's 18; it eats 17 calcite a minute |
 | albatross (the far freighter) | **on a bench** by her own plan on M11's base: hull in an hour, all that Nauvis gives for the first trips in two |
@@ -27,12 +27,21 @@ The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what 
 - **Platform floor is the great cost** (Albatross 2,000 tiles, Ram 4,020 and spares): the floor works cast 9 steel a second from ore, and plates and cable for Ram's presses after.
 - **Aquilo wanted two more wells and speed modules**, no power plant; quantum processors five modules in their one plant.
 
+## What the chain overturned (24 December, evening)
+`notes/lessons.md` has the causes. In short:
+- **Ground is held, not won back** (`make_front.py`). At hours 11 to 14 the nests round the mines, the pocket at 460,10 and the northern ground of M10 and M11 are few and weak: ports, one round of strikes in steps, guards. At evolution .66 the same strikes cost two hundred turrets an hour. The full run lost 23 turrets between hours 11 and 13.
+- **Depots at the far ports** (`out/front.fkp`), builders topped up there, 300 carriers from M7 on, turrets and ports made out of the robots' store (`out/arms_more.fkp`).
+- **The freighter**: finishes unloading when low on rounds; goes on to the next trip's list when one has landed (`base.py`, `ahead`); standing lists hold only what has a maker; the round goes Vulcanus, Gleba, Fulgora with plates for the press.
+- **Home runs dry of more things**: stone for the robots (`out/stone_pit.fkp`), copper for the robot works by hour 33 (`make_robotcopper.py`).
+- **Gleba and M10 share benches**: M10 waits.
+- `lab/chain_from.py STAGE` goes on from an older save with today's plan; `lua/unseen.lua` finds chests no robot reaches.
+
 ## What the benches of M11 to Ram overturned (24 December)
 `notes/lessons.md` has each with its cause. In short: home's fields run dry one by one (iron 12 h, the coal for the mall's steel 17 h); the near iron field feeds everything at home while the far one stands idle; a silo sends nothing while the hold has no room for a whole rocket;
 the yard's fuel hung on its gas; 350 carriers are too few for Ram; marks of the form `made X >= N` count from the kit on. New checks: `lab/made.py`, `lab/techcheck.py`, and two looks at a running game, `lua/starved.lua` and `lua/lacks.lua`.
 
 ## What to do next
-1. See the chain (`.game/raid3`) through Vulcanus, Fulgora, Gleba, M10, M11 and on, by its plan alone.
+1. See the chain (`.game/raid3`) through M10, M11 and on, and the run from the kit (`.game/full`) through M7 and all after it, by its plan alone.
 2. The whole from the kit, in one play. Only then the real run.
 
 ## On another machine
