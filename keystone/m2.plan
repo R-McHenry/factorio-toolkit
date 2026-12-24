@@ -400,7 +400,7 @@ from r1
   when have copper-plate >= 260
   carry copper-plate 250 in @150,178 --name passive-provider-chest
 ]
-[ when made construction-robot >= 330      # R1's last line; `made` counts what the save had made too
+[ when made construction-robot >= 700      # R1's last line; `made` counts what the save had made too
   decon 164,-48,164,-48
 ]
 on more when research weapon-shooting-speed-1 do research physical-projectile-damage-2 mining-productivity-1

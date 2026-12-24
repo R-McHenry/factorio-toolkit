@@ -143,7 +143,7 @@ from r1
   when have copper-plate >= 260
   carry copper-plate 250 in @150,178 --name passive-provider-chest
 ]
-[ when made construction-robot >= 330      # R1's last line; `made` counts what the save had made too
+[ when made construction-robot >= 700      # R1's last line; `made` counts what the save had made too
   decon 164,-48,164,-48
 ]
 on more when research weapon-shooting-speed-1 do research physical-projectile-damage-2 mining-productivity-1
@@ -220,21 +220,6 @@ s: paste out/m3_smelt.fkp @0,0 ghosts force
   game --file lua/arm.lua 501,-115,509,-109 firearm-magazine=8
   when built r and built k0 and built k1 and built k2 and built k3 and built k4 and built k5 and built c0 and built c1 and built c2 and built c3 and built o1 and built o2 and built o3
   bp: paste out/creep_b.fkp @0,0 ghosts force
-  when built bp
-  b0: paste out/guns12.fkp @478,-78 ghosts force
-  game --file lua/arm.lua 477,-79,485,-73 firearm-magazine=20
-  when built b0
-  at +90s
-  game --file lua/arm.lua 477,-79,485,-73 firearm-magazine=20 below=8
-  at +60s
-  b1: paste out/guns12.fkp @478,-62 ghosts force
-  game --file lua/arm.lua 477,-63,485,-57 firearm-magazine=20
-  when built b1
-  at +90s
-  game --file lua/arm.lua 477,-63,485,-57 firearm-magazine=20 below=8
-  at +60s
-  decon 477,-79,484,-74
-  decon 477,-63,484,-58
   save m3g
   l: paste out/m3_long.fkp @0,0 ghosts force
   m: paste out/m3_mine.fkp @0,0 ghosts force
@@ -245,7 +230,27 @@ s: paste out/m3_smelt.fkp @0,0 ghosts force
   at +20s
   save m3b
 ]
+[ when built bp                            # (written by make_creep.py)
+  e0: paste out/guns12.fkp @478,-78 ghosts force
+  game --file lua/arm.lua 477,-79,485,-73 firearm-magazine=20
+  when built e0
+  e1: paste out/guns12.fkp @478,-64 ghosts force
+  game --file lua/arm.lua 477,-65,485,-59 firearm-magazine=25
+  when built e1
+  at +2m
+  e2: paste out/guns12.fkp @470,-54 ghosts force
+  game --file lua/arm.lua 469,-55,477,-49 firearm-magazine=25
+  when built e2
+  at +4m
+  game --file lua/arm.lua 469,-79,486,-48 firearm-magazine=25 below=12
+  at +4m
+  game --file lua/foelist.lua 440,-100,560,0
+  decon 477,-79,484,-74
+  decon 477,-65,484,-60
+  decon 469,-55,476,-50
+]
 on keep repeat 1m when alert no-research do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3 solar-energy
 on then repeat 1m when alert no-research and research research-speed-3 do research modules speed-module productivity-module research-speed-4 mining-productivity-2 logistics-2 electric-energy-distribution-2
 on last repeat 1m when alert no-research and research electric-energy-distribution-2 do research stone-wall military-2 military-science-pack explosives stronger-explosives-1 production-science-pack utility-science-pack
+on idle repeat 1m when alert no-research and research utility-science-pack do research bulk-inserter inserter-capacity-bonus-1 laser inserter-capacity-bonus-2 inserter-capacity-bonus-3 electric-energy-accumulators
 end 720m

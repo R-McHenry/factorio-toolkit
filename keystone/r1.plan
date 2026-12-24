@@ -147,7 +147,7 @@ f: paste out/r1_frame.fkp @0,0 ghosts
   decon 43,-41,47,-37
   when made construction-robot >= 60
   save r1
-  when made construction-robot >= 330
+  when made construction-robot >= 700
   decon 164,-48,164,-48                 # enough: no more robots into the port; the chest fills with a hundred and the works rests
 ]
 on keep repeat 1m when alert no-research do research concrete flammables low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining
