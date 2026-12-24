@@ -11,7 +11,7 @@ for v in vals.split(","):
     r = route(d, standing_layout(d), t, options=Options(effort=Scoped(nets=alone, default=Effort(lanes=True, ground=True, inserters=("inserter", "long-handed-inserter", "fast-inserter") + (("bulk-inserter", "stack-inserter") if os.environ.get("KNOW") == "all" else ()), tier=os.environ.get("TIER", "transport-belt"))))); j = judge(d, r.layout, t, routed=r)
     f = [x for x in (*d.findings, *j.findings) if not x.warning]; bad += bool(f) or not j.verdict.complete
     w = place_wires(d, r.layout, pole=POLE); f += [x for x in w.findings if not x.warning]; bad += bool(w.findings and f)
-    c = place_poles(w.layout, pole=POLE, standing=[k for k, e in w.layout.entities.items() if is_pole(e)]); lay = merge(w.layout, c.layout)
+    c = place_poles(w.layout, pole=POLE, standing=[k for k, e in w.layout.entities.items() if is_pole(e)]); lay = plain_names(merge(w.layout, c.layout))
     write_layout(lay, os.path.join(ROOT, ".game", "mod", f"{name}-{key}{v}.fkp"))
     print(name, key, v, "complete" if j.verdict.complete else j.verdict, len(lay.entities), "pieces"); [print("   ", x.code, x.where, x.msg[:300]) for x in f[:6]]
 sys.exit(bool(bad))

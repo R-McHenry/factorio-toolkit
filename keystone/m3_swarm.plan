@@ -1,0 +1,34 @@
+# m3.plan again with 60 more robots, a stand-in for a robot works that runs before M3: what are robots worth?
+from m2
+game --file lua/swarm.lua 60
+research concrete flammables low-density-structure processing-unit rocket-fuel rocket-silo
+[ decon -20,-28,-20,-28                    # the old joints of the oil works' water line, under the new turbines
+  decon -11,-28,-10,-28
+  at +20s
+  paste out/m0_frame.fkp @0,0 ghosts
+  hop: paste out/m0_hop.fkp @0,0 ghosts
+  heat: paste out/m0.fkp @0,0 ghosts
+  when built hop and built heat
+  save m0s
+]
+paste out/m3_frame.fkp @0,0 ghosts force
+[ r: paste out/m3_ports.fkp @0,0 ghosts force
+  wire @298,-69 medium-electric-pole @305,-71 big-electric-pole copper      # M1's last pole to the first big one
+  when built r
+  save m3rs
+]
+[ at +4m                                   # the compile joins the furnaces' poles to M1's by 169,10 alone, which only the port they feed could reach
+  wire @185,10 medium-electric-pole @185,19 medium-electric-pole copper
+]
+[ decon 191,16,191,17
+  when built r                             # the ports first: with 2,700 other pieces waiting they came last, and nothing beyond them can be built
+  s: paste out/m3_smelt.fkp @0,0 ghosts force
+  l: paste out/m3_long.fkp @0,0 ghosts force
+  m: paste out/m3_mine.fkp @0,0 ghosts force
+  when built s and built l and built m and built r
+  save m3bs
+  at +2m
+  save m3s
+]
+on keep repeat 1m when alert no-research and research rocket-silo do research nuclear-power
+end 460m

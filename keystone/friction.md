@@ -27,4 +27,4 @@ Where the toolkit got in the way: the command, what it said, what I expected, wh
   `Scoped(nets=((name, Effort(lanes=False)),))` for either net changed nothing. What works: that item handed over directly, machine to machine.
 - `place_poles` joins a new group of poles to the standing grid by one wire, wherever it likes: M3's ran through a pole that only the roboport behind it could build, so neither ever came (45 minutes of play). Expected: a pole
   within a standing port's reach, or a word. What I do: look which wire makes the join, and add one in the plan. **The same check is due on M4's frame before it is built from ghosts.**
-
+  Later: `plain_names()` in `base.py` rewrites the label (`d:p2` to `d`) before the file is written; the judge still calls the shared lane a leak of `d` into `d:p2`.

@@ -21,14 +21,14 @@ Written by `sketch.py`, which holds the data and checks it. Rates are items a se
 | M8 | Fulgora | 9.9 to 13.5 | electro 1, holmium 0.6 | - | em-plants superconductor holmium-known | 30 | 1000 | its own |  |
 | M9 | Gleba | 9.9 to 15.0 | agri 1, carbonfibre 0.4 | - | biolab-eggs bioflux carbon-known | 30 | 1500 | its own |  |
 | M8b | The second far oil and the next iron field | 9.9 to 10.9 | crude 153, iron 30 | power 10 |  |  |  | -202,-618 (4.6M); 460,-224 |  |
-| M10 | Home rebuilt with foundries and plants: purple and yellow for the first time, 60 of each pack | 13.5 to 16.0 | iron 50, copper 45, lds 0.85, pu 1.17, rf 0.6, launch 0.0125, red 0.5, green 0.5, blue 0.5, purple 1, yellow 1, white 0.5, steel 5 | iron 36, copper 42, crude 115, power 165 | four-silos beacons electric-furnaces | 10 | 1500 | beside the silos; the bus's south | LowDensity (0.85/s measured), 2 x Processors (0.585/s each, measured) |
+| M10 | Home rebuilt with foundries and plants: purple and yellow for the first time, 60 of each pack | 13.5 to 16.0 | iron 50, copper 45, lds 0.8, pu 1.17, rf 0.8, launch 0.016, red 0.5, green 0.5, blue 0.5, purple 1, yellow 1, white 0.5, steel 5 | iron 36, copper 42, crude 220, power 165 | four-silos beacons electric-furnaces | 10 | 1500 | beside the silos; the bus's south | LowDensity (0.85/s measured), 2 x Processors, RocketFuel, four silos: benched together, 58 launches an hour on 13 iron, 21 copper and 140 crude a second |
 | M11 | Biolabs | 16.0 to 16.7 | - | power 20 | biolabs |  | 4500 | where the labs were |  |
 | M12 | A ship for Aquilo, and Aquilo | 16.7 to 20.2 | cryo 1, lithium 0.8, quantum 0.3, power 100 | pu 0.2 | quantum fusion | 70 | 10000 | its own | FusionPlant (100 MW measured), Quantum (0.3/s measured) |
 | M13 | The ship's research | 20.2 to 21.7 | - | - | railgun edge-known |  | 12500 | the biolabs |  |
-| B2 | The shipyard: Ram built and loaded | 21.7 to 25.7 | - | lds 0.61, pu 0.61 | ram | 530 |  | over Nauvis | Ram: 3,780 floor, 20 railguns; its own power, fluids and ammunition not drawn |
-| B1 | The voyage | 25.7 to 27.7 | - | - | THE-EDGE |  |  | Fulgora, Aquilo, the edge | flown whole from Nauvis: 86.5 minutes, 2 of 2 without a loss, on stand-ins S1 to S6 |
+| B2 | The shipyard: Ram built and loaded | 21.7 to 23.7 | - | lds 0.61, pu 0.61 | ram | 410 |  | over Nauvis | Ram: 3,780 floor, 20 railguns; its own power, fluids and ammunition not drawn |
+| B1 | The voyage | 23.7 to 25.7 | - | - | THE-EDGE |  |  | Fulgora, Aquilo, the edge | flown whole from Nauvis: 86.5 minutes, 2 of 2 without a loss, on stand-ins S1 to S6 |
 
-**It ends at hour 28** with 710 launches and 41,500 units of research.
+**It ends at hour 26** with 590 launches and 41,500 units of research.
 
 ## Holes the check finds: 0
 

@@ -1,0 +1,3 @@
+-- the bench only, after "research ALL": takes back what the hand plan does not buy: every recipe and mining productivity technology. Lists them.
+local F, o = game.forces.player, {} for n, t in pairs(F.technologies) do if n:find("%-productivity") and t.researched or n:find("%-productivity") and t.level > 1 then t.researched = false o[#o + 1] = n end end F.reset_technology_effects()
+local r = {} for _, n in ipairs{"rocket-part", "low-density-structure", "processing-unit", "rocket-fuel"} do r[#r + 1] = n .. " " .. F.recipes[n].productivity_bonus end rcon.print(#o .. " taken back; bonus now " .. table.concat(r, ", "))

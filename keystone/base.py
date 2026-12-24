@@ -19,6 +19,16 @@ def is_pole(e): return e.name.endswith("electric-pole") or e.name == "substation
 def cells(lay): return {tuple(c) for e in lay.entities.values() for c in lay.cells(CAT, e)}
 def bill(lay): return ", ".join(f"{l.item} {l.count:g}" for l in bill_of(lay).lines)
 
+def plain_names(lay):
+    """A hand that serves two nets names a net from outside its module by one of its parts (`d:p2`), which write_layout refuses (friction.md). The label alone is changed, to `d`."""
+    import re
+    fix = {}
+    for k, e in lay.entities.items():
+        a = dict(e.attrs); n = a.get("net")
+        if isinstance(n, str) and "+" in n and ":p" in n:
+            a["net"] = re.sub(r":p\d+", "", n); fix[k] = dataclasses.replace(e, attrs=type(e.attrs)(a) if isinstance(e.attrs, dict) else tuple(a.items()))
+    return dataclasses.replace(lay, entities={**lay.entities, **fix}) if fix else lay
+
 def built_from(ports, c): return any(px - 55 <= c[0] < px + 55 and py - 55 <= c[1] < py + 55 for px, py in ports)
 
 class Stands:
@@ -55,7 +65,7 @@ def district(name, box, stands, parts, src=None, params=None, research="none", t
     for r in stands.readings:
         lay, ps, _ = join_standing(lay, r); keys += ps
     c = place_poles(lay, pole=pole, standing=keys + own, keep_off=off); say += [f for f in c.findings if not f.warning]
-    lay = merge(lay, c.layout)
+    lay = plain_names(merge(lay, c.layout))
     old = {k for k in lay.entities if k in set(keys)}
     other = {k for r in stands.readings for k in lay.entities if k.startswith("stands") or k.startswith("+stands")}
     poles = {k for k, e in lay.entities.items() if is_pole(e) and not k.startswith("=")}      # a pole that only carries a signal wire (=NET/p1) goes with the machines, not into the frame
