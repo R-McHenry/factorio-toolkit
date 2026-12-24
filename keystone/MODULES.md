@@ -12,7 +12,7 @@ One line each. **Finished** means: stands anywhere, ports and rates written, par
 | **FirstMall** | `modules/mall.fk`, written by `modules/make_malls.py` | basic building goods from iron and copper plates, each to a limit; the products are a table | **finished**: alone on bare ground at -103,-61 every limit was met by 50 minutes, labs last; and in the chain from the kit. With fast iron hands every limit is met by 30 minutes |
 | **RedGreen**<m> | `modules/redgreen.fk` | red and green packs from iron and copper plates | **finished**: 30 and 30 a minute, steady for 7 minutes, at -120,-130. Test: `modules/tests/redgreen.fk`, `lab/rgbench.sh` |
 | LabRow<p1, p2, n, use> | `modules/labs.fk` | labs on one belt of two packs | compiles complete at 12; its proof is F4's play |
-| SmeltRow<makes, from, n> | `modules/smelt.fk` | furnaces on a belt with coal: steel, or plates from ore | compiles complete at 8 and 16; benches playing |
+| **SmeltRow**<makes, from, n> | `modules/smelt.fk` | furnaces on a belt with coal: steel, or plates from ore | **finished** for steel: 30 a minute at n = 8 and 60 at 16 (as worked out), steady for 7 minutes, at -110,-120 and 90,-150. Test: `modules/tests/smelt.fk`, `lab/bench.sh`. Plates from ore not benched |
 | Reader, Board, Inside, Outside | `modules/loop.fk` | the pieces a mall is written from | parts of FirstMall, not used alone |
 | Bench, PitPair | `opening.fk` | the opening's robot-fed makers and burner pits | scaffolding of F1; shown only there |
 

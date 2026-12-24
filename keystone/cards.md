@@ -50,6 +50,11 @@ The slow part is the trunks: 330 belts take 12 minutes from one bench. Kit poles
 | **Needs, running** | *225 iron and 75 copper plates a minute* |
 | **Shown by** | `science.plan` from F4a's save: playing |
 
+## F5. Steel, and a second mall for what needs it (next, not placed)
+Medium poles, better assemblers, and the parts of an oil works. It has to stand within x 152 and y 164, where the kit's last roboports reach.
+*Eight furnaces make 30 steel a minute from 150 iron.* With the mall at full work and science at 225 that is more than the 375 there is, so either the mall
+rests while steel is made (it does, once full) or the far iron comes first. **To settle by play.**
+
 ## The gap
 Between F3 and B2: all science, steel, oil, the far ore, the silo and four planets. In layers, about eight are missing. In numbers, B3 wants
 53 iron ore and 40 copper ore a second at full flow, and the shelves give 6.3 and 3.4.
