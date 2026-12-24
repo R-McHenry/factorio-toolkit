@@ -8,7 +8,7 @@ One process serves one bundle on ``127.0.0.1`` until it is stopped. Its addresse
 - ``/events``: server-sent events. ``changed``, ``{"files": [...], "gone": [...]}``: bundle files
   written or taken away, the manifest first; ``working``, ``{"done", "waiting", "now"}``: how far the
   blocks are judged, sent at the start and whenever it moves; ``trouble``, ``{"why"}``: an input that
-  cannot be read as it is now (the bundle stays as it was);
+  cannot be read as it is now (the bundle stays as it was), and with an empty ``why`` once it can;
 - ``/want/BLOCK``: judge this block next (a page asks when one is opened).
 
 Each server keeps a small file in the computer's temporary folder (``where``): ``fk atlas status``
@@ -149,6 +149,7 @@ class Server:
         self._http = self._file = None
         self._news = threading.Event()
         self._last = None
+        self.trouble = ""               # why an input cannot be read just now
         bundle.told = self._news.set
 
     # -- its address ---------------------------------------------------------------------------
@@ -181,7 +182,6 @@ class Server:
     def run(self):
         """Keep the bundle as its inputs are, until ``fk atlas stop``, ``close`` or Ctrl-C."""
         wait = self.every
-        trouble = None
         try:
             while not self._over.wait(wait):
                 if not os.path.exists(self._file):
@@ -192,16 +192,17 @@ class Server:
                         if self._over.wait(0.3):            # let a writer finish its files
                             break
                         self.bundle.refresh()
-                    trouble = None
+                    why = ""
                 except Exception as exc:                    # a file half written, or gone
                     why = f"{type(exc).__name__}: {exc}"
-                    if why != trouble:
-                        self._send("trouble", {"why": why})
-                        self.say(f"atlas: {why}; the page stays as it was")
-                    trouble = why
+                if why != self.trouble:
+                    self.trouble = why
+                    self._send("trouble", {"why": why})
+                    self.say(f"atlas: {why}; the page stays as it was" if why
+                             else "atlas: every input can be read again")
                 # a look costs a little for each file: never more than a twentieth of the time
                 wait = max(self.every, min(20.0, 20 * (time.perf_counter() - t))
-                           if trouble is None else 3.0)
+                           if not self.trouble else 3.0)
         finally:
             self.close()
 
@@ -258,6 +259,8 @@ class Server:
         try:
             write(b"retry: 1000\n\nevent: working\ndata: "
                   + json.dumps(self.bundle.progress()).encode() + b"\n\n")
+            if self.trouble:
+                write(b"event: trouble\ndata: " + json.dumps({"why": self.trouble}).encode() + b"\n\n")
             while not self._over.is_set():
                 try:
                     text = q.get(timeout=15)

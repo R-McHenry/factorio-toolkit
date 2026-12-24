@@ -66,19 +66,39 @@ class Served(unittest.TestCase):
         self.assertFalse(self.runs.is_alive())
         self.assertEqual(serve.running(), [])
 
-    def test_V19_an_open_page_is_told_what_changed(self):
+    def events(self):
+        """(event, data) as an open page is told them."""
         c = http.client.HTTPConnection("127.0.0.1", self.server.port, timeout=60)
         self.addCleanup(c.close)
         c.request("GET", "/events")
-        r = c.getresponse()
-        K.compile_to(self.dir, "one", {"item": "stone"})
-        event, files = None, set()
-        while "blocks/one/rates.json" not in files:
+        r, event = c.getresponse(), None
+        while True:
             line = r.fp.readline().decode().strip()
             if line.startswith("event: "):
                 event = line[7:]
-            elif line.startswith("data: ") and event == "changed":
-                files |= set(json.loads(line[6:])["files"])
+            elif line.startswith("data: "):
+                yield event, json.loads(line[6:])
+
+    def test_V19_an_input_that_cannot_be_read_and_then_can_is_said(self):
+        path = os.path.join(self.dir, "out", "one.fkp")
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        page = self.events()
+        next(page)                                      # it is connected
+        K.write(path, text + "no such line\n")
+        self.assertTrue(next(d["why"] for e, d in page if e == "trouble"))
+        self.assertTrue(next(d["why"] for e, d in self.events() if e == "trouble"))
+        K.write(path, text)
+        self.assertEqual(next(d["why"] for e, d in page if e == "trouble"), "")
+
+    def test_V19_an_open_page_is_told_what_changed(self):
+        page, files = self.events(), set()
+        next(page)
+        K.compile_to(self.dir, "one", {"item": "stone"})
+        while "blocks/one/rates.json" not in files:
+            event, data = next(page)
+            if event == "changed":
+                files |= set(data["files"])
         self.assertIn("manifest.json", files)
         design = json.loads(self.get("/bundle/blocks/one/design.json")[1])
         self.assertIn([["stone"]], [p["items"] for p in design["ports"]])

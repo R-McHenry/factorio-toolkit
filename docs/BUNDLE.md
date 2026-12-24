@@ -157,7 +157,8 @@ not known, only the count.
 - `GET /events`, server-sent events. `changed {files, gone}`: paths in the bundle that were written, the manifest
   first, and those taken away. `working {done, waiting, now}`: how many blocks are judged, how many wait, the ids
   of those being judged; sent when a page connects and whenever it moves. `trouble {why}`: an input cannot be read
-  as it is; the bundle stays as it was.
+  as it is; the bundle stays as it was. It is sent again with an empty `why` once every input can be read, and to
+  a page that connects while there is trouble.
 - `GET /want/BLOCK`: judge this block before the others (204).
 
 ## Changing it
