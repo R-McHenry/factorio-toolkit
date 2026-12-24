@@ -82,10 +82,11 @@ from m6s
   at +12m
   carry advanced-circuit 120 in @217,185 --name steel-chest
 ]
-[ # the ship asks for its own needs and the first trip
+[ # the ship asks for its own needs and the first trip, and its magazine press goes past its 1,700
+  paste out/rounds_up.fkp @0,0 ghosts on platform-2
   game --file out/cargo_vulcanus.lua hub=swallow trip=own as=own
   game --file out/cargo_vulcanus.lua hub=swallow trip=1
-  sent: game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>3600,ice>100,spidertron>0 vulcanus:quiet>36000
+  sent: game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>2800,ice>100,spidertron>0 vulcanus:quiet>36000
 ]
 [ when research physical-projectile-damage-4 and research weapon-shooting-speed-4 and research planet-discovery-vulcanus and done sent      # below that the worm wins
   game --file spider.lua requests clear
@@ -104,6 +105,7 @@ from m6s
   latev: game --file spider.lua list
   when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
   paste out/m7_mark.fkp @0,0 ghosts      # a radar by the silo: it ends the three beats
+  game --file out/cargo_vulcanus.lua hub=swallow trip=home as=own
   game --file out/cargo_vulcanus.lua hub=swallow trip=0
   game --file spider.lua drop platform=swallow x=-2 y=-20 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=14 storage-chest=3 medium-electric-pole=18 requester-chest=3 inserter=3
   at +30s
@@ -113,16 +115,16 @@ from m6s
   at +5s
   when arrived kit-spider
   at +275s
-  guns1v: paste out/worm_guns.fkp @-56,-143 ghosts on vulcanus
-  game --file ../spine/lua/arm.lua surface=vulcanus -57,-144,-28,-119 firearm-magazine=10
+  guns1v: paste out/worm_guns.fkp @-58,-145 ghosts force on vulcanus
+  game --file ../spine/lua/arm.lua surface=vulcanus -59,-146,-26,-121 firearm-magazine=6
   at +8m                             # a lap and more: it comes by while the spider stays for bait
-  decon -57,-144,-28,-119 on vulcanus
+  decon -59,-146,-26,-121 on vulcanus
   at +1m                             # the next ground's worm comes through the ore field: the same turrets meet it there, and stay
   game --file spider.lua go -33,-133 -42,-212
   at +5s
   when arrived kit-spider
-  paste out/worm_guns.fkp @-58,-232 ghosts on vulcanus
-  game --file ../spine/lua/arm.lua surface=vulcanus -59,-233,-30,-208 firearm-magazine=10      # a stand costs a dozen turrets and 150 rounds
+  paste out/worm_guns.fkp @-58,-232 ghosts force on vulcanus
+  game --file ../spine/lua/arm.lua surface=vulcanus -59,-233,-26,-208 firearm-magazine=6      # a stand costs a dozen turrets and 150 rounds
   game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them
   at +3m
   game --file spider.lua go -33,-133 -12,-100 -2,-32
@@ -179,7 +181,7 @@ from m6s
 ]
 on keep repeat 1m when alert no-research do research space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba
 on upv repeat 10m when done foldv and stands radar < 1 do game --file spider.lua launch x=286 y=178 platform=swallow
-on downv repeat 10m when done latev and stands radar < 1 do game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=220 firearm-magazine=2700
+on downv repeat 10m when done latev and stands radar < 1 do game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=240 firearm-magazine=1900
 on landv repeat 1m when done latev and stands radar < 1 do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
 on tour repeat 20m when time > 330m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=20 below=12      # a round of all guards as long as the run lasts: whoever holds fewer than 12 gets more
 end +600m
