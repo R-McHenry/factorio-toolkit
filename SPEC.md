@@ -576,6 +576,11 @@ Rails stand on a grid of their own, of two tiles: part 21.
   resource, its cells and amount, stand-in or the given terrain), what each supplied driver gave
   by item and amount, the ingredients it put into machines freely, and the research it granted.
   The report is part of the measurement and is printed with it.
+- **O9.** The oracle runs trains on a layout: so many, made of the carriages the call names, each from a stop of its
+  own. A train is sent to one of the stops that have room for it, stands there for the seconds asked, and is sent on; a stop
+  is taken until its train is out of it. The result counts the arrivals at each stop and a minute, and says for what share of the
+  time the trains drove, were held at a signal, stood at a stop or had no free stop to go to. A train that stands for good, a stop
+  no train came to and two stops with no way between them are findings. Cargo is not part of it.
 
 ## 11. Default policies
 
@@ -1207,7 +1212,9 @@ poles, roboports and beacons.
   others (a belt that flows the other way): it mates backwards, and gives the opposite step.
   `along=PORT` names the port the Stack grows across; naming an `in` port grows it upstream, so
   the end the items leave by stays where it is as COUNT rises. A Stack of none stands and holds
-  nothing; a Stack of one needs no mating.
+  nothing; a Stack of one needs no mating. Two rail ports on opposite sides (RL5) mate as well. A
+  track has no direction, so where only rail ports mate the Stack grows to the right or down
+  unless `along=` says.
 - **M22.** A cell's other ports are named by index: `s[k].p`, `s[-1].p` for the last cell,
   `s[*].p` for every cell. A port that neither mates nor is named by a net is reported as a
   warning.
@@ -1288,7 +1295,7 @@ poles, roboports and beacons.
   them. `@o` is the module's own face `o`, which the instance's face then stands on, crossed the same way.
   Where more than one face can meet, `by NAME` says which; the toolkit does not pick. Two faces meet
   only when they are of one interface with the same parameters. The order the instances are written in does
-  not matter.
+  not matter. A Stack stands by a face of its first cell and grows away from it.
 - **M48.** `g = Straight<length=fit> @s.o to t.i` gives `length` the one value at which the far face
   of `g` meets `t.i` (`to t.i by NAME` says which face). The value is found from the formulas of the faces
   (M9), before anything is placed, and is reported like any other (M12). At most two sizes may be
@@ -1669,7 +1676,7 @@ the toolkit does not hold them.
 
 ## 21. Rails
 
-Ground rails, their signals and the ports trains cross. Raised rails are left out, and so are rail
+Ground rails, junctions, their signals and the ports trains cross. Raised rails are left out, and so are rail
 ports at an angle to their edge.
 
 **Rails and their grid**
@@ -1679,9 +1686,10 @@ ports at an angle to their edge.
 - **RL2.** A rail or a rail port that is off that grid, once its module is placed, is an error. It names the
   instance and the nearest place that puts it right. A layout off the grid is not written (I1), and one
   that holds rails is not pasted an odd number of tiles from where it stands: the game would move the rails
-  by a tile and leave the signals.
+  by a tile and leave the signals. Instances that stand against a misplaced one are not named too, and a rail
+  port that is off the grid of its module's other ports is named with its own place.
 - **RL3.** Rails may lie across one another. A rail signal may stand where the game lets it stand beside a
-  rail, as measured for each kind and direction, and nowhere else.
+  rail, as measured for each kind of rail and each direction of rail and signal, and nowhere else.
 
 **Rail ports**
 
@@ -1696,9 +1704,12 @@ ports at an angle to their edge.
 
 **The train net**
 
-- **RL6.** `track NAME: a.e, b.w` is a line of a train net: it names rail ports, with no arrow, no items and no
+- **RL6.** `track NAME: a.e, b.w` is a line of a train net: it names rail ports, with no items and no
   rate. It says that a train can drive from each of them to each other, by the ways the ports allow. A line may
-  name one port, which is then on the net.
+  name one port, which is then on the net. `track NAME: w, n -> s, e` asks for the ways from each port before the
+  arrow to each after it, and for none back; `w -> w` is a way back out by the port the train came in by. A module's
+  own line may also name a train stop of its Literal: the track ends there, where the front of a stopped train
+  stands, and a train can drive to the stop and back.
 - **RL7.** A train net's name belongs to its module, and no net of items there may have it. Lines of one name in
   one module are one net, each line owing its own ports. Nets are joined where a port of one is a port of the other and where rail ports meet:
   the whole is a network, called by the name of its outermost net. Where rail ports meet that no line names
@@ -1713,16 +1724,28 @@ ports at an angle to their edge.
   box of the module the line is written in, outside the boxes of others (M14), and clear of everything that
   stands. The rails are route pieces of the network (N2). It never crosses a standing track. Where rails already
   begin at one of the ports, it lays nothing.
-- **RL10.** A line that it cannot lay is a finding with the reason. More than two ports that standing rails do not
-  join need a module with a junction in it: the toolkit says so and does not design one.
+- **RL10.** Where the lines of a net on its module's own ports ask for ways that meet (more than two ports, an
+  arrow, one track against two, two roads that cross), the step designs a junction in the module's box: a track for
+  every way, each of a shape of its own, so chosen that as many pairs of ways as it finds can be driven at once
+  (RL15), and the shorter track among equals. The ports may stand anywhere on the edge. What it finds is the same
+  however the module is turned, and is designed once for all its copies. Ways that meet are laid in no other place:
+  between modules a line has two ports of one kind. A line that cannot be laid is a finding with the reason, the way
+  that has no track and what would make room for it.
 - **RL11.** `track NAME wait: ...` says that a train may stop on the track of that line and hold up no other. A
   line without it may not be waited in. Two tracks side by side that the toolkit laid may be waited in when each is
-  as long as the longest train, a length the script gives; one track used both ways may not.
+  as long as the longest train, a length the script gives; one track used both ways only
+  where it ends at a train stop. Nor may a train wait where ways meet.
 - **RL12.** Where a rail port is crossed, the step stands the signals: for each way a train may cross, a rail signal
   into a track it may wait in and a chain signal into any other. A track used both ways has two, exactly opposite
   one another. Two long tracks the toolkit laid get rail signals along them, a train's length or more apart. The
   signals are route pieces of the network and are never written by hand at a port; where there is no room for one, or
   one stands there already, it is a finding.
+
+- **RL15.** Inside a module where no train may wait, the step stands chain signals, so that trains whose ways do not
+  touch drive at once: the fewest that let through every pair of ways that signals could let through, each where the
+  game would let a player put it. Where the signals for all those pairs are in each other's way, it adds pairs while it
+  can. It does so for rails it laid and for rails a Literal brings in; where a signal stands in the module already, it
+  adds none. It reports for each junction the ways, the pairs that can be driven at once and the most its track allows.
 
 **The judge**
 
@@ -1730,4 +1753,7 @@ ports at an angle to their edge.
   the way each is crossed, past every signal on the way: a signal on one side of a track alone lets trains by one
   way only. A line inside a module is judged on what stands in the module. Where a line is not met, the judge says
   which way is missing and where the track stops, and the verdict counts it (J5).
-- **RL14.** A rail port with no rail at it inside its module is a finding.
+- **RL14.** A rail port with no rail at it inside its module is a finding, unless a line of that module says it
+  already.
+- **RL16.** Every train stop that rails join to others can be reached from each of them, by a train that may leave its
+  stop either way; one that cannot is a finding with the stops it is cut off from, as is a stop with no rail beside it.

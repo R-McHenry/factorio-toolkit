@@ -161,7 +161,8 @@ def text_of(node, indent: str = "") -> str:
             last = ln.at + ln.track
         return "\n".join(out + ["}"])
     if isinstance(n, S.Track):
-        return f"track {n.name}{' wait' * n.wait}: " + ", ".join(str(p) for p in n.ports)
+        ends = [", ".join(str(p) for p in ps) for ps in (n.ports, n.to) if ps]
+        return f"track {n.name}{' wait' * n.wait}: " + " -> ".join(ends)
     if isinstance(n, S.Data):
         return _data(n)
     if isinstance(n, S.Import):

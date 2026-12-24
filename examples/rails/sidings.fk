@@ -1,0 +1,19 @@
+# A highway of two one-way tracks, and side roads of one track that leave it where the factories want them, each with a
+# row of stations. The side roads are not in line with each other, and no two are the same distance apart: `at` says where.
+import Straight, Branch, Fork, Station, Loop, Line from "rail.fk"
+
+box (-80, -60) (300, 160)
+
+west = Loop @(-39, -3, rot 2)
+a = Branch<len=60, at=17> @west.w by w
+b = Branch<len=90, at=63> @a.e by w
+east = Loop @b.e by w
+
+# two stations on the first side road, three on the second
+s1 = Stack<cell=Fork, n=2> @a.s by w
+iron = Station<name="Iron"> @s1[0].s by line
+copper = Station<name="Copper"> @s1[1].s by line
+s2 = Stack<cell=Fork, n=3> @b.s by e
+gears = Station<name="Gears"> @s2[0].s by line
+cable = Station<name="Cable"> @s2[1].s by line
+steel = Station<name="Steel"> @s2[2].s by line

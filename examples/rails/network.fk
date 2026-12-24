@@ -1,12 +1,12 @@
 # A T with a road and a station on each arm. Two arms are modules that touch; the third is reached by a track the
-# compile lays, round what stands in its way.
-import Straight, Tee, Split, Station from "rails.fk"
+# compile lays, round what stands in its way. No rail and no signal is written: the compile lays the junction too.
+import Straight, Tee, Split, Station from "rail.fk"
 
 module Rock box (0, 0) (9, 13) { }
 
 box (-40, -100) (150, 100)
 
-t = Tee @(0, 0)
+t = Tee @(-12, -14)
 
 rn = Straight<n=14> @t.n by w
 xn = Split @rn.e by road
@@ -17,8 +17,8 @@ xs = Split @rs.e by road
 south = Station<name="South"> @xs.line
 
 re = Straight<n=14> @t.e by w
-rock = Rock @(66, -4)
-xe = Split @(91, 21, rot 2)
+rock = Rock @(68, -4)
+xe = Split @(93, 21, rot 2)
 east = Station<name="East"> @xe.line
 
 track main: re.e, xe.road

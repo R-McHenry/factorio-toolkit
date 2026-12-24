@@ -5795,6 +5795,26 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
   faces, a double track of 39 tiles laid round an obstacle, three stations. Built, and again as ghosts: 259 of 259 pieces in
   their place and direction. 26 of 26 signals on a rail. 18 rail blocks, the same division of the rails as the layout gives.
   Three trains of three cars, four minutes: 64 arrivals, every train at every station at least five times, none stuck.
-- **Not covered:** ports at an angle, raised rails, a junction designed by the toolkit, a track across a standing one, a Stack
-  whose cells hold rail ports, `fk oracle` on trains.
-- The version is `0.4.2+rails`, since saved results are keyed on it.
+- **Not covered:** ports at an angle, raised rails, a track across a standing one, `fk oracle` on trains.
+
+## Rails: junctions the toolkit designs, and the signals in them (RL6, RL10, RL15)
+
+- **A junction is a module's lines and nothing else.** `track main: n, e, s, w` in a box with four rail ports used to be refused
+  (RL10). It is now laid. The other choice was a kind of its own with a size; lines and ports say it already, and say what a size cannot:
+  which ways there are, and where on the edge the ports stand.
+- **How it is designed** (`rail/junction.py`). Each way gets up to 48 shapes: how long it keeps to its lane before it turns, and how far the
+  lane is moved aside first. Ways that are the same but for a turn share a shape. Few combinations are all looked at; of many, one kind of
+  way is changed at a time from five starts. The score is the pairs of ways that can be driven at once if every joint that can hold a
+  signal does; then the length. A way the shapes do not reach is laid by the router (`route.py`).
+- **What it found.** Four roads in 30 tiles with 26 of 66 pairs at once, the most any crossing of these roads can have; the hand-made
+  30-tile one had none, and 26 took 54 tiles. The straight lanes are moved 2 tiles aside, so that signals fit beside the left turns.
+  In the game (2.1.28): every one of the 66 pairs driven at once or not as the model says, at 30, 38 and 42 tiles.
+  49.5 trains a minute (sd 3.0) go through the 30, against 23.6 for the hand-made one; 45.5 (5.2) at 38, 43.8 (3.1) at 42, 40.4 (1.9) for the T.
+- **The signals** (`rail/signals.py`): every joint a signal could cut gives the smallest blocks; the fewest cuts that keep the pairs
+  apart are solved for exactly, a smallest set that meets every tie found.
+- **A signal's own direction matters at one spot beside each `curved-rail-a`** (`raildata.HITS_FACING`). The table had been measured with
+  the signal facing north. 21 random junctions, 9,334 places asked of the game one by one: 19 differed before, none now.
+- **A train stop ends a track** (RL6): `track main wait: line, stop`. So a station has a length and no rail in its source.
+- **Rail ports in a Stack** mate like belts (M21). A Stack may now stand by a face of its first cell (M47), belts too.
+- **One finding for one mistake:** what stands against a misplaced module is off by the same tile and is not named again.
+- `examples/rails` holds no rail any more; `parts.py` and its entity lists are gone, and the modules are the library's `rail.fk`.

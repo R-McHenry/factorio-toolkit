@@ -22,7 +22,7 @@ The grammar (the parser's docstring has it in full)::
               | '@' 'cells' ('(' e ',' e ')')+ | '@' 'cells' 'box' '(' e ',' e ')' '(' e ',' e ')'   # M17
               | '@' entity '.' 'fluid' N                                                 # M39 a fluid box
     net      := 'net' name word* ':' conns '->' conns data?                               # M23, M24
-    track    := 'track' name 'wait'? ':' ref (',' ref)*                                  # RL6, RL11
+    track    := 'track' name 'wait'? ':' ref (',' ref)* ('->' ref (',' ref)*)?           # RL6, RL11
     word     := reach | 'hold' | 'limited' STRING?                                        # N3, S5, N8
     conn     := ref ('rate' '=' rate)? 'intermittent'? ('duty' '=' e)?                    # A5, A6, M25, A2
     power    := 'power' name ':' ref '->' ref                                             # M26
@@ -364,10 +364,12 @@ class Face:
 
 @dataclass(frozen=True)
 class Track:
-    """``track NAME [wait]: PORT, PORT`` (RL6): the rail ports a train can drive between."""
+    """``track NAME [wait]: PORT, PORT`` (RL6): the rail ports a train can drive between. With ``-> PORT, PORT``: from
+    each of ``ports`` to each of ``to``, and no way back is asked for."""
     name: str
     ports: tuple                   # (Ref, ...)
     wait: bool = False             # RL11: a train may stop on the track that joins them
+    to: tuple = ()                 # (Ref, ...)
     line: int = 0
 
 

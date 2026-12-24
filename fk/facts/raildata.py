@@ -295,6 +295,11 @@ HITS = {
     ('straight-rail', 0): ((-0.5, -0.5), (-0.5, 0.5), (0.5, -0.5), (0.5, 0.5)),
     ('straight-rail', 2): ((-1.5, 0.5), (-0.5, -0.5), (-0.5, 0.5), (-0.5, 1.5), (0.5, -1.5), (0.5, -0.5), (0.5, 0.5), (1.5, -0.5)),
 }
+#: (piece, direction 0..3) -> one more centre, which it collides with for a signal of these directions alone, modulo 4
+HITS_FACING = {
+    ('curved-rail-a', 0): ((-1.5, -1.5), (1, 2)),
+    ('curved-rail-a', 2): ((1.5, -1.5), (2, 3)),
+}
 #: heading -> every place, from the joint, a signal that a train crossing it obeys may stand: x, y, direction
 PLACES = {
     0: ((1.5, 0.5, 8), (1.5, -0.5, 8)),

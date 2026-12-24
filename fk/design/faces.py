@@ -305,7 +305,9 @@ def stand(el, st: S.Inst, scope, file, path, node, env, pending):
     Raises ``_Wait`` where it stands by an instance not elaborated yet. None: reported."""
     cpath = el.child_path(path, st.name)
     try:
-        return _stand(el, st, scope, file, path, cpath, node, env, pending)
+        got = _stand(el, st, scope, file, path, cpath, node, env, pending)
+        el.stood_by[cpath] = el.child_path(path, st.at.target.parts[0][0]) if st.at.target.port else path
+        return got
     except _No as e:
         el.find("mate", cpath, str(e) + " (M47)" * ("(M" not in str(e)), st.line, file,
                 advice=e.advice)
@@ -321,6 +323,14 @@ def _stand(el, st, scope, file, path, cpath, node, env, pending):
         base, mfile, mod, args = el.named_kind(word, st.args, scope)
     else:
         base, mfile, mod, args = el.resolve_kind(st.kind, st.args, scope)
+    written = args
+    if base == "Stack":                                     # a Stack stands by a face of its first cell
+        if at.to is not None:
+            raise _No("a Stack stands by one face, of its first cell: it has no far end to fit",
+                      f"write its n, and @{at.target} alone")
+        cell = _quiet(el, lambda: el.value(args["cell"], env, cpath, st.line, file=file)) if "cell" in args else None
+        base, mfile, mod, more = el.named_kind(cell, (), scope) if isinstance(cell, str) else (None, mfile, mod, {})
+        args = {**more, **{k: v for k, v in args.items() if k not in ("cell", "n", "along")}}
     if base != "module":
         raise _No(f"{st.kind} is " + ("not a module here" if base is None else f"a {base}")
                   + ": only a module has plugs and sockets",
@@ -345,7 +355,12 @@ def _stand(el, st, scope, file, path, cpath, node, env, pending):
     near = _choose(mine, target, inside, at.by, mod.name, at.target, at.to_by)
     if goal is None:
         x, y, k = place(near, target, inside)
-        return _placed(st, args, {}, x, y, k)
+        got = _placed(st, written, {}, x, y, k)
+        if written is not args and "along" not in written:      # a Stack grows away from the face it stands by
+            from .stack import rail_mating
+            far = [n for a, b, _step in rail_mating(mine) for n, m in ((a, b), (b, a)) if m == near.name]
+            got = replace(got, args=(*got.args, *(("along", S.Word(n)) for n in far)))
+        return got
     far = _choose(mine, goal[0], goal[1], at.to_by, mod.name, at.to, near.name)
 
     def miss(z):

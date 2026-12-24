@@ -21,7 +21,7 @@ function, and prints what it returned. Nothing is computed here.
     fk sim start|stop|play PLAN|save NAME|load NAME|saves|compare A B                 K6, K10-K12, K23
     fk sim play PLAN --background | fk sim status | read [--all] | run TIME           K36
     fk sim table RECORD [--items A,B] [--columns N] [--step N] [--with FILE.py]       K28
-    fk oracle measure SOURCE LAYOUT | fk oracle lua SOURCE                            O2, O6
+    fk oracle measure SOURCE LAYOUT | lua SOURCE | trains SOURCE LAYOUT               O2, O6, O9
     fk corpus [NAME ...]                                                              C1
     fk check power|power-budget|robots|beacons LAYOUT                                 Q11, Q14
     fk help [TOPIC | commands] | fk note TOPIC TEXT ...                               B23-B25
@@ -934,12 +934,13 @@ def _oracle_lines(m, what: str) -> int:
 
 
 def cmd_oracle(args) -> int:
-    """fk oracle measure SOURCE LAYOUT | fk oracle lua SOURCE (O2, O6)."""
+    """fk oracle measure SOURCE LAYOUT | fk oracle lua SOURCE | fk oracle trains SOURCE LAYOUT (O2, O6, O9)."""
     from . import api
     p = _parser("oracle", "measure SOURCE LAYOUT: build a layout in the oracle's bare world and "
                 "measure asked against got (O2, O5). lua SOURCE: the design's own figure with "
-                "no route (O6, O7).")
-    p.add_argument("word", choices=("measure", "lua"))
+                "no route (O6, O7). trains SOURCE LAYOUT: trains sent from stop to stop, their arrivals and "
+                "what holds them up (O9).")
+    p.add_argument("word", choices=("measure", "lua", "trains"))
     p.add_argument("source")
     p.add_argument("layout", nargs="?")
     p.add_argument("--ticks", type=int, default=3600)
@@ -949,7 +950,21 @@ def cmd_oracle(args) -> int:
                    "without one each drill stands on the resource it names")
     p.add_argument("--research", help="the force's research (F2, required): none (inserter "
                    "hand 1, belt stack 1), all, or technologies NAME,NAME,...")
+    p.add_argument("--trains", type=int, help="trains: how many (default: three for every five the stops have room for)")
+    p.add_argument("--train", default="LCL", help="trains: one train front to back, L locomotive, C cargo wagon, F fluid "
+                   "wagon (LCL)")
+    p.add_argument("--minutes", type=float, default=5, help="trains: minutes of the game that are counted (5)")
+    p.add_argument("--fuel", default="coal", help="trains: what the locomotives burn (coal)")
+    p.add_argument("--seed", type=int, default=1, help="trains: another number, other orders")
     o = p.parse_args(args)
+    if o.word == "trains":                  # O9: no hand moves an item, so no research is asked
+        if not o.layout:
+            raise _misuse("fk oracle trains SOURCE LAYOUT: name the layout")
+        got = api.run_trains(api.elaborate(o.source), api.read_layout(o.layout), trains=o.trains, train=o.train,
+                             minutes=o.minutes, fuel=o.fuel, seed=o.seed, factorio=o.factorio)
+        for line in got.lines:
+            print(line)
+        return _code(got)
     api.force(research=o.research)          # F2: stated, never assumed (none given: NoForce)
     design = api.elaborate(o.source)
     table = api.asks(design)
@@ -1053,7 +1068,8 @@ _WHAT = {
     "compare": ("fk compare LAYOUT [@X,Y]", "what stands against a layout"),
     "sim": ("fk sim play PLAN [--background] | status | read | stop | table RECORD",
             "play a plan on the planner; look in on it; print a play's table"),
-    "oracle": ("fk oracle measure SOURCE LAYOUT", "measure a layout in a bare test world"),
+    "oracle": ("fk oracle measure SOURCE LAYOUT", "measure a layout in a bare test world; "
+               "`trains`: run trains on it"),
     "corpus": ("fk corpus [NAME ...]", "route and measure the stored designs"),
     "check": ("fk check power|power-budget|robots|beacons LAYOUT", "a cover's check on a layout"),
     "game": ("fk game LUA | fk game --file NAME [WORD ...]", "run Lua in the game"),

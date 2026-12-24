@@ -79,7 +79,7 @@ _FORMS = {
     "interface": "interface Name<param, ...> { lane: out ITEMS [@TILES] [rate=RATE] "
                  "[limited \"TEXT\"] ... }   |   interface Name { line: track }   |   "
                  "interface Name { come: in track   go: out track @4 }",
-    "track": "track name [wait]: a.e, b.w",
+    "track": "track name [wait]: a.e, b.w   or, one way, track name: a.e -> b.w, c.n",
     "plug": "plug name: Interface<param=value, ...> @(x, y, side)",
     "socket": "socket name: Interface<param=value, ...> @(x, y, side)",
     "seed": "seed NET: transport-belt 3,4 e",
@@ -826,19 +826,23 @@ class _Parser:
                           limit)
 
     def track(self) -> syntax.Track:
-        """``track NAME [wait]: PORT, PORT`` (RL6)."""
+        """``track NAME [wait]: PORT, PORT`` or, one way, ``PORT, PORT -> PORT, PORT`` (RL6)."""
         line = self.expect("track").line
         name = self.name("a train net")
         form = f"track {name.text}: a.e, b.w"
         wait = self.accept("wait") is not None if self.at("wait") else False
         self.expect(":", "':' after the train net's name; the one word it takes is `wait` (RL6)", form)
-        ports = [self.ref()]
-        while self.accept(","):
-            ports.append(self.ref())
+        def refs():
+            out = [self.ref()]
+            while self.accept(","):
+                out.append(self.ref())
+            return tuple(out)
+        ports = refs()
+        to = refs() if self.accept("->") else ()
         if self.at("->") or self.at("rate"):
-            self.err(self.peek(), f"train net {name.text} has rail ports only, with commas between "
-                     "them: no arrow, no items and no rate (RL6)", form)
-        return syntax.Track(name.text, tuple(ports), wait, line)
+            self.err(self.peek(), f"train net {name.text} has rail ports only, with commas between them and at most "
+                     "one arrow: no items and no rate (RL6)", form)
+        return syntax.Track(name.text, ports, wait, to, line)
 
     def power(self) -> syntax.PowerNet:
         line = self.expect("power").line

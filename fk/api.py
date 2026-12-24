@@ -34,7 +34,7 @@ from .router import Options, Effort, Obstacles, Routed, RouteRec, UnitRec, Plan
 from .router.options import Scoped
 from .router import calls as _router, standing as _standing, seeds as _seeds
 from .rail import lay as _rlay
-from .rail.lay import Tracked, TrackRec
+from .rail.lay import Tracked, TrackRec, JunctionRec
 from .judge import Judged, JudgeRow, JudgeNet, Verdict
 from .judge import calls as _judge
 from .judge.ends import Ends, EndRow
@@ -54,6 +54,7 @@ from .oracle.oracle import Oracle, measure
 from .force import force, Force, NoForce                    # F2: the compile states its force
 from .force import stated as force_stated
 from .oracle.lua_mode import lua_mode
+from .oracle.trains import run_trains, TrainRun            # O9
 from .oracle.oracle import Measurement
 
 # -- the steps (B8) --------------------------------------------------------------------------

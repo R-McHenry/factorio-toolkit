@@ -1,4 +1,4 @@
-"""Rail ports, train nets, the track laid for them, its signals, and the judge of them (SPEC part 21, RL1-RL14)."""
+"""Rail ports, train nets, the track laid for them, its signals, and the judge of them (SPEC part 21, RL1-RL15)."""
 import os
 import unittest
 
@@ -104,6 +104,19 @@ class TheGrid(unittest.TestCase):
         good = compile(src + "x = Two @(0, 0, rot 1)\n")
         self.assertEqual([f.where for f in only(d, "rail-grid")] + [f.where for f in only(good, "rail-grid")], ["x"])
 
+    def test_RL2_what_stands_against_a_misplaced_one_is_not_named_too(self):
+        d = compile(KIT + "a = Straight<n=15> @(0, 0)\nb = Straight<n=15> @a.e by w\nc = Turn @b.e by w\n")
+        self.assertEqual([f.where for f in only(d, "rail-grid")], ["a"])
+
+    def test_RL2_a_port_off_the_grid_of_the_others(self):
+        src = "module M box (0, 0) (39, %d) {\n  plug w: Road @(0, 6, w)\n  plug e: Road @(39, 1, e)\n" \
+              "  plug s: Line @(%d, %d, s)\n  track main: w, e, s\n}\na = M @(0, 1)\nb = M @(100, 1)\n"
+        d = compile(KIT + src % (29, 16, 29))
+        f, = only(d, "rail-grid")                                   # once, for both copies
+        self.assertEqual(f.where, "a.s")
+        self.assertIn("@(17, 30, s)", f.advice)
+        self.assertEqual(only(compile(KIT + src % (30, 17, 30)), "rail-grid"), [])
+
     def test_RL2_rails_on_two_grids_are_told_so(self):
         d = compile("module M box (0, 0) (9, 9) {\n  l = Literal<file=\"r.ent\"> @(0, 0)\n}\na = M @(0, 0)\n",
                     files={"r.ent": "straight-rail 0,1 E\nstraight-rail 3,1 E\n"})
@@ -137,10 +150,11 @@ class TheGrid(unittest.TestCase):
     def test_RL3_a_signal_stands_where_the_game_lets_it(self):
         # the cell beside a curve that a belt could not take, and the same signal a tile nearer the rail
         p = T.Piece("curved-rail-a", 1, 4, 0)
-        near = sorted((x, y) for x, y in T.cells(p) if not T.hits(p, x + 0.5, y + 0.5))
+        self.assertEqual([T.hits(p, -0.5, 2.5, d) for d in range(4)], [False, True, True, False])      # by its direction too
+        near = sorted((x, y) for x, y in T.cells(p) if not any(T.hits(p, x + 0.5, y + 0.5, d) for d in range(16)))
         self.assertTrue(near)
         ox, oy = CAT.origin_of(p.name, p.x, p.y, p.d)
-        on = next((x, y) for x, y in T.cells(p) if T.hits(p, x + 0.5, y + 0.5))
+        on = next((x, y) for x, y in T.cells(p) if T.hits(p, x + 0.5, y + 0.5, 0))
         head = f"fkp 3 t\ninst a module origin 0,0 rot 0\ne a/1 curved-rail-a {ox},{oy}\n"
         for (x, y), n in ((near[0], 0), (on, 1)):
             got = invariants(text.loads(head + f"e a/2 rail-signal {x},{y}\n"), CAT)
@@ -199,13 +213,44 @@ class RailPorts(unittest.TestCase):
 
 class TrainNets(unittest.TestCase):
     def test_RL6_a_line_has_ports_and_nothing_else(self):
-        for bad in ("a.e -> b.w", "a.e rate=1/s"):
+        for bad in ("a.e -> b.w -> c.n", "a.e rate=1/s"):
             with self.assertRaises(FkSyntaxError) as got:
                 parse("track main: " + bad)
             self.assertIn("RL6", str(got.exception))
         d = compile(KIT + "a = Straight<n=15> @(0, 1)\ntrack main: a.x\nnet i: a.e -> a.w\n")
         self.assertEqual(len(only(d, "no-rail-port")), 1)
         self.assertEqual(len(only(d, "face-net")), 1)
+
+    def test_RL6_a_line_with_an_arrow_is_one_way(self):
+        text_ = "track main: w, n -> s, e\ntrack main: w -> w\n"
+        self.assertEqual(text_of(parse(text_)).strip(), text_.strip())
+        d = compile(KIT + SLIP + "a = Slip @(0, 1)\n")
+        self.assertEqual([t.ways for t in d.tracks if t.to], [(("a.w", "a.s"),), (("a.s", "a.e"),)])
+        t = lay_tracks(d, d.layout)
+        self.assertTrue(verdict(d, t.layout).verdict.complete)
+        W = Ways(t.layout, CAT)
+        at = lambda p, f: f(d.rail_ports["a." + p], d.root)                                  # noqa: E731
+        self.assertIsNone(W.drive(at("w", P.enters), at("s", P.leaves))[1])
+        self.assertIsNotNone(W.drive(at("e", P.enters), at("s", P.leaves))[1])                # not asked, not laid
+
+    def test_RL6_a_line_that_ends_at_a_stop(self):
+        ents = {"stop.ent": "stop: train-stop 0,3 E\n"}
+        src = """module Bay<n> box (0, 0) (2 * $n - 1, 4) {
+  s = Literal<file="stop.ent"> @(2 * $n - 2, 1)
+  plug line: Line @(0, 2, w)
+  track main wait: line, stop
+}
+"""
+        for n, short in ((14, 0), (8, 1)):
+            for rot, at in ((0, "0, 1"), (1, "0, 0")):
+                d, t = lay(src + f"a = Bay<n={n}> @({at}, rot {rot})\n", ents)
+                self.assertEqual(only(d, "rail-grid"), [])
+                self.assertEqual(len(only(t, "track-short")), short)
+                rec, = t.lines_laid
+                self.assertEqual((rec.state, rec.length, rec.wait), ("laid", 2.0 * n, not short))
+                self.assertTrue(verdict(d, t.layout).verdict.complete)
+        gone = t.layout.with_entities(remove=[k for k, e in t.layout.entities.items() if CAT.is_rail(e.name)][-1:])
+        self.assertIn("to a.stop", only(verdict(d, gone), "no-drive")[0].msg)
 
     def test_RL7_names_are_a_modules_own_and_nets_join_where_ports_meet(self):
         d = compile(KIT + "a = Straight<n=15> @(0, 1)\nb = Turn @a.e by w\nc = Straight<n=15> @(100, 101)\n"
@@ -291,7 +336,7 @@ class Laying(unittest.TestCase):
 
     def test_RL10_what_it_cannot_lay_is_said(self):
         d, t = lay(self.TWO + "c = Straight<n=15> @(0, 101)\ntrack main: a.e, b.w, c.e\n")
-        self.assertIn("junction", only(t, "no-track")[0].msg)
+        self.assertIn("3 ports: ways that meet are laid inside a module", only(t, "no-track")[0].msg)
         self.assertFalse(verdict(d, t.layout).verdict.complete)
         d, t = lay("a = Straight<n=15> @(0, 1)\nb = Single<n=9> @(100, 1)\ntrack main: a.e, b.w\n")
         self.assertIn("one track", only(t, "no-track")[0].msg)
@@ -345,12 +390,191 @@ b = Straight<n=15> @a.e by w
         t = lay_tracks(d, d.layout)
         self.assertEqual((d.findings, t.findings), ((), ()))
         self.assertEqual(len(t.layout.entities), 259)
+        self.assertEqual(pairs(t, "t"), (6, 6, 6, 6))
         self.assertTrue(verdict(d, t.layout).verdict.complete)
         W = Ways(t.layout, CAT)
         # out of the junction a train may wait, into it it may not
         self.assertEqual({n: W.signals and t.layout.entities[W.signal(j)].name for n, j in (
             ("out", P.leaves(d.rail_ports["t.n"], d.root)), ("in", P.enters(d.rail_ports["t.n"], d.root)))},
             {"out": "rail-signal", "in": "rail-chain-signal"})
+
+
+SLIP = """module Slip box (0, 0) (59, 30) {
+  plug w: Road @(0, 6, w)
+  plug e: Road @(59, 1, e)
+  plug s: Road @(27, 30, s)
+  track main: w, e
+  track main: w -> s
+  track main: s -> e
+}
+"""
+
+
+def pairs(t, name):
+    j, = [j for j in t.junctions if j.module == name]
+    return j.ways, j.pairs, j.most, j.signals
+
+
+class Junctions(unittest.TestCase):
+    LIB = "import Cross, Tee, Over, Split, Branch, Fork, Station, Loop, Bend, Straight from \"rail.fk\"\n"
+
+    def lib(self, source):
+        d = compile(self.LIB + source)
+        self.assertEqual(only(d, "rail-grid") + only(d, "mate"), [])
+        t = lay_tracks(d, d.layout)
+        self.assertEqual(t.findings, ())
+        self.assertEqual(invariants(t.layout, CAT), ())
+        self.assertTrue(verdict(d, t.layout).verdict.complete)
+        return d, t
+
+    def test_RL10_RL15_four_roads_with_every_pair_there_can_be(self):
+        d, t = self.lib("c = Cross @(0, 0)\nt = Tee @(100, 0)\n")
+        self.assertEqual(pairs(t, "c"), (12, 26, 26, 24))
+        self.assertEqual(pairs(t, "t"), (6, 6, 6, 6))
+        self.assertEqual({k for e, k in ((e, e.name) for e in t.layout.entities.values()) if "signal" in k}, {"rail-chain-signal"})
+
+    def test_RL10_every_module_of_the_library_is_laid(self):
+        d, t = self.lib("o = Over @(-60, 0)\ns = Split @(50, 0)\nb = Branch<len=60, at=31> @(100, 0)\nl = Loop @(200, 0)\n"
+                        "q = Bend @(260, 0)\nr = Straight<n=14> @q.s by w\nh = Station<name=\"A\", n=20> @s.line by line\n")
+        self.assertEqual({r.state for r in t.lines_laid if "main" in r.net}, {"laid", "carried"})
+        self.assertEqual(pairs(t, "b"), (6, 3, 3, 2))
+        self.assertEqual(pairs(t, "o")[:2], (4, 2))
+
+    def test_RL10_ports_anywhere_on_the_edge(self):
+        d, t = lay("""module Two box (0, -1) (89, 46) {
+  plug w: Road @(0, 26, w)
+  plug e: Road @(89, 21, e)
+  plug s: Line @(21, 46, s)
+  plug n: Line @(62, -1, n)
+  track main: w -> s, e
+  track main: e -> n, w
+  track main: s -> w
+  track main: n -> e
+}
+a = Two @(0, 1)
+""")
+        self.assertEqual(only(d, "rail-grid"), [])
+        self.assertTrue(verdict(d, t.layout).verdict.complete)
+        inside = P.within(d.instances["a"].area, d.root)
+        self.assertTrue(all(inside(c) for e in t.layout.entities.values() for c in t.layout.cells(CAT, e)))
+
+    def test_RL10_G26_turned_it_is_the_same_and_designed_once(self):
+        from unittest import mock
+        from fk.rail import lay as L
+        L._KEPT.clear()
+        with mock.patch.object(L, "design_junction", wraps=L.design_junction) as made:
+            d, t = self.lib("a = Branch @(0, 0)\nb = Branch @(101, 0, rot 1)\nc = Branch @(201, 101, rot 2)\ne = Branch @(300, 101, rot 3)\n")
+        self.assertEqual(made.call_count, 1)
+        got = []
+        for n, k in zip("abce", range(4)):
+            j = P.leaves(d.rail_ports[n + ".w"], d.root)
+            got.append({(e.name, *T.turn(x - j.x, y - j.y, -k), (q - 4 * k) % (8 if e.name in T.SYMMETRIC else 16))
+                        for e in t.layout.entities.values() if e.owner == f"~{n}/main" for x, y, q in [P.centre(e, d.root, CAT)]})
+        self.assertEqual(got[1:], got[:1] * 3)
+
+    def test_RL10_no_room_is_said_with_the_way_and_what_it_takes(self):
+        src = "module M box (0, 0) (39, 30) {\n  plug w: Road @(0, 6, w)\n  plug e: Road @(39, 1, e)\n  plug s: Line @(%d, 30, s)\n%s}\na = M @(0, 1)\n"
+        d, t = lay(src % (7, "  track main: w, e, s\n"))
+        f, = only(t, "no-track")
+        self.assertIn("from s to w", f.msg)
+        self.assertIn("a quarter turn takes 13 tiles", f.advice)
+        self.assertEqual(only(verdict(d, t.layout), "track-end"), [])                       # RL14: the line says it
+        d, t = lay(src % (21, "  plug s2: Line @(33, 30, s)\n  track main: s, s2\n  track main: w, e\n"))
+        self.assertIn("a way back out on the side it came in by", only(t, "no-track")[0].advice)
+
+    def test_RL11_no_train_waits_where_ways_meet(self):
+        d, t = lay(SLIP.replace("track main: w -> s", "track main wait: w -> s") + "a = Slip @(0, 1)\n")
+        self.assertIn("no train may wait where ways meet", only(t, "no-track")[0].msg)
+
+    def test_RL10_B17_a_junction_is_kept_by_the_compile(self):
+        import tempfile
+        from unittest import mock
+        from fk.compile import context
+        from fk.rail import lay as L
+        d = compile(self.LIB + "a = Branch @(0, 0)\n")
+        with tempfile.TemporaryDirectory() as out:
+            run = context.Run(out, echo=lambda *_: None)
+            with mock.patch.object(context, "current", lambda: run):
+                first = lay_tracks(d, d.layout)
+                with mock.patch.object(L, "design_junction", None):
+                    again = lay_tracks(d, d.layout)
+        self.assertEqual(first.layout.entities, again.layout.entities)
+
+
+class InnerSignals(unittest.TestCase):
+    TEE = """module Mine box (0, 0) (29, 29) {
+  l = Literal<file="tee.ent"> @(0, 0)
+  plug n: Road @(12, 0, n)
+  plug e: Road @(29, 12, e)
+  plug s: Road @(17, 29, s)
+  track main: n, e, s
+}
+a = Mine @(0, 0)
+"""
+
+    def rails(self, *more):
+        d, t = Junctions().lib("t = Tee @(0, 0)\n")
+        rows = [f"{e.name} {'{},{}'.format(*e.piece.xy(d.root))} {'N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW'.split()[e.piece.dir(d.root)]}"
+                for e in t.layout.entities.values() if CAT.is_rail(e.name)]
+        return {"tee.ent": "\n".join([*rows, *more]) + "\n"}
+
+    def test_RL15_the_rails_of_a_literal_get_their_signals(self):
+        d, t = lay(self.TEE, self.rails())
+        self.assertEqual({r.state for r in t.lines_laid}, {"carried"})
+        self.assertEqual(pairs(t, "a"), (6, 6, 6, 6))
+        self.assertEqual(set(signals(t).values()), {"rail-chain-signal"})
+        self.assertTrue(verdict(d, t.layout).verdict.complete)
+
+    def test_RL15_the_players_own_are_left_as_they_are(self):
+        d, t = lay(self.TEE, self.rails())
+        (x, y, q), _name = sorted(signals(t).items())[0]
+        cx, cy = CAT.origin_of("rail-chain-signal", x, y, q)
+        one = f"rail-chain-signal {cx},{cy} " + "N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW".split()[q]
+        d, t = lay(self.TEE, self.rails(one))
+        self.assertEqual(pairs(t, "a")[3], 0)
+        self.assertLess(pairs(t, "a")[1], 6)
+
+    def test_RL15_a_place_that_is_taken_is_left(self):
+        want = signals(lay(self.TEE, self.rails())[1])
+        x, y, _q = sorted(want)[0]
+        d, t = lay(self.TEE, self.rails(), keep_off={(int(x // 1), int(y // 1))})
+        self.assertNotIn((x, y), {at[:2] for at in signals(t)})
+        self.assertEqual(only(t, "track-signal"), [])
+
+    def test_RL15_the_blocks_of_a_plain_crossing(self):
+        from fk.rail.signals import Yard, inner
+        pieces, ways = {}, {}
+        for n, j in (("we", T.Joint(0, 1, 4)), ("ew", T.Joint(20, -3, 12)), ("ns", T.Joint(7, -10, 8)), ("sn", T.Joint(11, 10, 0))):
+            ps, js = T.run(j, "S" * 10)
+            pieces.update((p, p) for p in ps)
+            ways[n] = tuple(js)
+        y = Yard(pieces, ways, {})
+        self.assertEqual(len(set(y.blocks(()).values())), 1)
+        self.assertEqual(y.together(()), [])
+        places, got = inner(y)
+        self.assertEqual(got, [("ew", "we"), ("ns", "sn")])
+        self.assertEqual(got, y.apart())
+        self.assertEqual(len(places), 4)
+
+
+class Stacks(unittest.TestCase):
+    def test_M21_RL5_rail_ports_mate_in_a_stack(self):
+        d = compile(KIT + "a = Stack<cell=Single, n=3> @(0, 1)\n".replace("cell=Single", "cell=Five") + "kind Five = Single<n=5>\n"
+                    "b = Stack<cell=Five, n=3, along=w> @(100, 1)\n")
+        self.assertEqual(only(d, "stack"), [])
+        self.assertEqual([d.instances[f"{s}/2"].at.x for s in "ab"], [20, -20])
+        self.assertEqual({t.net for t in d.tracks if t.made}, {"a/meet0.0", "a/meet0.1", "b/meet0.0", "b/meet0.1"})
+        t = lay_tracks(d, d.layout)
+        self.assertTrue(verdict(d, t.layout).verdict.complete)
+
+    def test_M47_a_stack_stands_by_its_first_cell_and_grows_away(self):
+        d = compile(KIT + "kind Five = Single<n=5>\na = Single<n=9> @(0, 1)\nb = Stack<cell=Five, n=2> @a.e by w\n"
+                    "c = Stack<cell=Five, n=2> @a.w by e\n")
+        self.assertEqual(only(d, "mate") + only(d, "stack") + only(d, "rail-grid"), [])
+        self.assertEqual([P.joints(d.rail_ports[p], d.root)[0][1].x for p in ("b/1.e", "c/1.w")], [38, -20])
+        d = compile(KIT + "kind Five = Single<n=5>\na = Single<n=9> @(0, 1)\nz = Single<n=9> @(100, 1)\n"
+                    "b = Stack<cell=Five, n=2> @a.e by w to z.w\n")
+        self.assertIn("stands by one face", only(d, "mate")[0].msg)
 
 
 class Judging(unittest.TestCase):
@@ -390,6 +614,43 @@ class Judging(unittest.TestCase):
         got = verdict(d, t.layout)
         self.assertEqual({f.where for f in only(got, "track-end")}, {"b.w"})
         self.assertFalse(got.verdict.complete)
+
+
+    def test_RL16_a_stop_that_cannot_be_reached(self):
+        src = """interface Up { go: in track  come: out track @4 }
+module Bay box (0, -1) (27, 3) {
+  s = Literal<file="stop.ent"> @(26, 0)
+  plug line: Line @(0, 1, w)
+  track main wait: line, stop
+}
+module Half box (0, -1) (29, 28) {
+  plug w: Line @(0, 14, w)
+  plug n: Line @(14, -1, n)
+  plug s: Line @(15, 28, s)
+  track main: w -> n, s
+  track main: n -> s
+}
+h = Half @(0, 1)
+a = Bay @h.w by line
+b = Bay @h.n by line
+c = Bay @h.s by line
+"""
+        d, t = lay(src, {"stop.ent": "stop: train-stop 0,3 E\n"})
+        self.assertEqual(only(d, "rail-grid"), [])
+        self.assertEqual(only(verdict(d, t.layout), "stop-cut-off"), [])                     # one track, driven both ways
+        w = Ways(t.layout, CAT)
+        j = P.leaves(d.rail_ports["h.n"], d.root)
+        x, y, q = T.signal(j)                                                               # and now up to b alone
+        at = [k for at, k in w.signals.items() if k == w.signal(j.back)]
+        f = only(verdict(d, t.layout.with_entities(remove=at)), "stop-cut-off")
+        self.assertEqual([g.where for g in f], ["b/s/stop"])
+        self.assertIn("to a/s/stop, c/s/stop", f[0].msg)
+
+    def test_RL16_a_stop_with_no_rail_beside_it(self):
+        d, t = lay("module M box (0, 0) (9, 9) {\n  s = Literal<file=\"stop.ent\"> @(0, 0)\n}\nm = M @(0, 20)\n"
+                   "a = Straight<n=15> @(0, 1)\n", {"stop.ent": "train-stop 0,3 E\n"})
+        f, = only(verdict(d, t.layout), "stop-off-track")
+        self.assertEqual(f.where, "m/s/1")
 
 
 class TheRouter(unittest.TestCase):

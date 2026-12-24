@@ -25,7 +25,7 @@ def port(el, st, idef, face, file, path, node):
     pp = f"{path}.{st.name}"
     el.rail_ports[pp] = M.RailPort(pp, path, st.name, tuple(
         (ln.name, _way_of(ln.way, st.role), tuple(node.edge(int(x), int(y), face.side) for x, y in ends))
-        for ln, (_n, _t, *ends) in zip(idef.lanes, face.lanes)), st.line, file)
+        for ln, (_n, _t, *ends) in zip(idef.lanes, face.lanes)), line=st.line, file=file)
 
 
 def _named(el, ref, path, where, line, file):
@@ -47,7 +47,7 @@ def _named(el, ref, path, where, line, file):
         got = [f"{c}.{ref.port}" for c in cells]
     out = []
     for pp in got:
-        if pp in el.rail_ports:
+        if pp in el.rail_ports or (ref.port is None and _stop(el, name, path, line, file)):
             out.append(pp)
             continue
         own = pp.rsplit(".", 1)[0]
@@ -58,15 +58,32 @@ def _named(el, ref, path, where, line, file):
     return out
 
 
+def _stop(el, name, path, line, file):
+    """RL9: a train stop of the module's Literal as the end of a track: a rail port no train crosses."""
+    key = el.names.get(path, {}).get(name)
+    e = el.entities.get(key)
+    if e is None or el.cat.entity(e.name).get("type") != "train-stop":
+        return False
+    x, y, d = P.centre(e, el.root, el.cat)
+    j = T.stop_joint(int(x), int(y), d)
+    side = "nesw"[j.h // 4]
+    a, b = {"n": ((-1, 0), (0, 0)), "s": ((-1, -1), (0, -1)), "e": ((-1, -1), (-1, 0)), "w": ((0, -1), (0, 0))}[side]
+    pp = f"{path}.{name}"
+    el.rail_ports[pp] = M.RailPort(pp, path, name, (
+        (name, "both", tuple(el.root.edge(j.x + dx, j.y + dy, side) for dx, dy in (a, b))),), key, line, file)
+    return True
+
+
 def track(el, st, file, path):
     """RL6: one line of a train net."""
     net = el.net_path(path, st.name)
-    ports = [pp for r in st.ports for pp in _named(el, r, path, net, st.line, file)]
-    if len(ports) != len(set(ports)):
-        el.find("rail-net", net, "a line of a train net names a port once", st.line, file)
-    ports = tuple(dict.fromkeys(ports))
+    ports, to = ([pp for r in refs for pp in _named(el, r, path, net, st.line, file)] for refs in (st.ports, st.to))
+    if len(ports) != len(set(ports)) or len(to) != len(set(to)):
+        el.find("rail-net", net, "a line of a train net names a port once, or once on each side of its arrow", st.line, file)
+    start, to = tuple(dict.fromkeys(ports)), tuple(dict.fromkeys(to))
+    ports = tuple(dict.fromkeys(start + to))
     if ports:
-        el.tracks.append(M.Track(net, path, ports, st.wait, line=st.line, file=file))
+        el.tracks.append(M.Track(net, path, ports, st.wait, start=start if to else (), to=to, line=st.line, file=file))
 
 
 def meet(el, path, a, b, name, line, file):
@@ -169,11 +186,15 @@ def _grid(el):
             (x, y), side = p.tracks[0][2][0].at(el.root)
             el.find("rail-grid", p.path, f"the rail port {p.name} is off the two-tile grid the game stands "
                     "rails on (RL2)", p.line, p.file, advice=f"write it at @({x + want[0]}, {y + want[1]}, {side})")
-    for i, by in P.blame(moves):
+    blamed = dict(P.blame(moves))
+    for i, by in blamed.items():
         inst = el.instances[i]
+        if by is not None and blamed.get(el.stood_by.get(i)) == by:
+            continue                                    # it stands against one that is off, and moves with it
         if by is None:
-            el.find("rail-grid", i, "its rails are on no one grid of two tiles: some are a tile off the "
-                    "others (RL2)", inst.line, _file(el, i))
+            if not _odd_ports(el, i):
+                el.find("rail-grid", i, "its rails are on no one grid of two tiles: some are a tile off the "
+                        "others (RL2)", inst.line, _file(el, i))
             continue
         dx, dy = by
         if inst.parent and el.root.find(f"{el.root.name}/{inst.parent}").to_world().rot % 2:
@@ -183,6 +204,32 @@ def _grid(el):
         el.find("rail-grid", i, f"{i} stands at {inst.at.x},{inst.at.y}, which puts {what} off the "
                 "two-tile grid the game stands rails on: the game would move them by a tile (RL2)",
                 inst.line, _file(el, i), advice=f"@({inst.at.x + dx}, {inst.at.y + dy}{turn})")
+
+
+def _odd_ports(el, i):
+    """RL2: the rail ports of a module that are a tile off its other ones, each with its place. Said once for a kind."""
+    node = el.root.find(f"{el.root.name}/{i}")
+    ports, by = [p for p in el.rail_ports.values() if p.instance == i and not p.stop], {}
+    for p in ports:
+        by.setdefault(T.off_joint(P.joints(p, node)[0][1]), []).append(p)
+    if len(by) < 2:
+        return False
+    right = max(by, key=lambda w: (len(by[w]), -ports.index(by[w][0])))
+    good = " and ".join(p.name for p in by[right][:3])
+    for want, odd in by.items():
+        for p in odd if want != right else ():
+            if (p.file, p.line) in el.odd_ports:
+                continue
+            el.odd_ports.add((p.file, p.line))
+            (x, y), side = p.tracks[0][2][0].at(node)
+            dx, dy = (want[0] - right[0]) % 2, (want[1] - right[1]) % 2
+            deep = dy if side in "ns" else dx               # off across its edge: the edge itself has to move
+            out = 1 if side in "es" else -1
+            at = (x + dx, y + dy * out) if side in "ns" else (x + dx * out, y + dy)
+            el.find("rail-grid", p.path, f"the rail port {p.name} is a tile off the grid of two tiles that {good} "
+                    f"{'is' if len(by[right]) == 1 else 'are'} on (RL2)", p.line, p.file, advice=f"write it at @({at[0]}, {at[1]}, {side})"
+                    + (", with the edge of the box there: a tile further out, or a tile further in" if deep else ""))
+    return True
 
 
 def _file(el, path):
@@ -195,7 +242,7 @@ def _edge(el, top):
     """RL5: a rail port stands on the edge of its module's area."""
     for p in el.rail_ports.values():
         a = el.instances[p.instance].area if p.instance else top
-        if a is None:
+        if a is None or p.stop:
             continue
         inside = P.within(a, el.root)
         for lane, _way, edges in p.tracks:
@@ -216,6 +263,6 @@ def _open(el):
     """M22 for rail ports: one of an instance that no line names and that meets no other."""
     named = {p for t in el.tracks for p in t.ports if t.scope != el.rail_ports[p].instance}
     for p in el.rail_ports.values():
-        if p.instance and p.path not in named:
+        if p.instance and p.path not in named and not p.stop:
             el.find("open-port", p.path, f"the rail port {p.name} meets no other and is on no train net",
                     p.line, p.file, warning=True)

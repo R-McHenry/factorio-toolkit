@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from ..geom import cells as C
 
-__all__ = ["mating", "step_of", "index"]
+__all__ = ["mating", "rail_mating", "step_of", "index"]
 
 
 def mating(ports, node) -> tuple:
@@ -53,7 +53,32 @@ def mating(ports, node) -> tuple:
     return pairs, msgs
 
 
-def step_of(pairs, node, along: str | None = None) -> tuple:
+def rail_mating(faces) -> list:
+    """The pairs of a cell module's rail ports that meet when one cell stands after another (M21, RL5):
+    ``[(name, name of the one it meets, step)]``. A track has no direction the way a belt has, so each step is the
+    one to the right or down."""
+    out, used = [], set()
+    rails = sorted((f for f in faces.values() if f.wide > 1), key=lambda f: f.name)
+    for a in rails:
+        if a.side not in "es" or a.name in used:
+            continue
+        sx, sy = C.side_step(a.side)
+        cands = []
+        for b in rails:
+            if b.name not in used and b.side == C.turn_side(a.side, 2) and a.meets(b):
+                steps = {(int(x[2][0] + sx - y[2][0]), int(x[2][1] + sy - y[2][1])) for x, y in zip(a.lanes, a.partner(b))}
+                if len(steps) == 1:
+                    step = steps.pop()
+                    across = step[0] * sy - step[1] * sx
+                    cands.append((abs(across), b.name, step))
+        if cands:
+            _across, b, step = min(cands)
+            out.append((a.name, b, step))
+            used |= {a.name, b}
+    return out
+
+
+def step_of(pairs, node, along: str | None = None, rails=()) -> tuple:
     """The step from one cell to the next: ``((dx, dy) or None, [forward, ...], [messages])``,
     in the Stack's own cells.
 
@@ -73,9 +98,13 @@ def step_of(pairs, node, along: str | None = None) -> tuple:
         (ix, iy), _ = i.edge.at(node)
         sx, sy = C.side_step(oside)
         steps.append((ox + sx - ix, oy + sy - iy))     # next cell's in edge on this cell's out edge
-    if not steps:
+    if not steps and not rails:
         return None, [], []
     base = None
+    if along is not None or not steps:
+        for a, b, s in rails:
+            if along in (a, b) or (along is None and base is None):
+                base = (-s[0], -s[1]) if along == b else s
     if along is not None:
         for (o, i), s in zip(pairs, steps):
             # a pair port is named by its own name or a lane's (G14): `along=ab_out`
@@ -86,8 +115,8 @@ def step_of(pairs, node, along: str | None = None) -> tuple:
         if base is None:
             return None, [], [f"along={along}: no mating port of the cell has that name; the "
                               "mating ports are " + ", ".join(sorted(
-                                  p.name for pair in pairs for p in pair))]
-    else:
+                                  [p.name for pair in pairs for p in pair] + [n for r in rails for n in r[:2]]))]
+    elif steps:
         # The step follows from the mating (M21): where every pair gives one step or its
         # opposite, the step most pairs give is the Stack's and the others mate backwards. Only
         # an even split leaves the way the Stack grows unsaid, and along= says it.
@@ -101,6 +130,9 @@ def step_of(pairs, node, along: str | None = None) -> tuple:
                                   + ", ".join(f"{o.name}->{i.name} {s}"
                                               for (o, i), s in zip(pairs, steps))
                                   + "; write along=<port> to say which port the Stack grows across"]
+    for a, b, s in rails:
+        if s not in (base, (-base[0], -base[1])):
+            return None, [], [f"the rail ports {a} and {b} give the step {s}, neither {base} nor its opposite"]
     if base == (0, 0):
         return None, [], ["the mating gives a step of (0, 0)"]
     forward = []

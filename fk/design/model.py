@@ -191,28 +191,45 @@ class Setting:
 class RailPort:
     """Where the track crosses the edge of a module (RL5). ``tracks`` is ((lane, way, (Edge, Edge)),
     ...): a track is two tiles wide, so it crosses the edges of two cells; ``way`` is ``in``,
-    ``out`` or ``both``. ``fk.rail.ports`` gives the points and headings."""
+    ``out`` or ``both``. ``fk.rail.ports`` gives the points and headings. Or the end of a track at a
+    train stop of the module (RL9): ``stop`` is that entity's key, and the edge is the one the
+    front of a stopped train stands at."""
     path: str
     instance: str = ""
     name: str = ""
     tracks: tuple = ()
+    stop: str = ""
     line: int = 0
     file: str = field(default="", metadata=NOKEY)
 
 
 @dataclass(frozen=True)
 class Track:
-    """One line of a train net (RL6): a train can drive between any two of ``ports``. ``net`` is
-    the net's path, the same for every line of the name; ``joined`` is its network, named by
-    the outermost net (RL7). ``made``: joined where two rail ports meet, with no line written."""
+    """One line of a train net (RL6): a train can drive between any two of ``ports`` or, where ``to``
+    names some of them, from each of ``start`` to each of those. ``net`` is the net's path, the
+    same for every line of the name; ``joined`` is its network, named by the outermost net (RL7).
+    ``made``: joined where two rail ports meet, with no line written."""
     net: str
     scope: str = ""
     ports: tuple = ()               # rail port paths
     wait: bool = False              # RL11
     made: bool = False
     joined: str = ""
+    start: tuple = ()               # the ports before the arrow of a line that is one way
+    to: tuple = ()                  # and those after it; one port on both sides is a way back
     line: int = 0
     file: str = field(default="", metadata=NOKEY)
+
+    @property
+    def ways(self) -> tuple:
+        """((from, to), ...): the ways the line asks for."""
+        if self.to:
+            return tuple((p, q) for p in self.start for q in self.to)
+        return tuple((p, q) for p in self.ports for q in self.ports if p != q)
+
+    def __str__(self):
+        name = lambda ps: ", ".join(p.lstrip(".") for p in ps)                                          # noqa: E731
+        return f"track {self.net}: " + (f"{name(self.start)} -> {name(self.to)}" if self.to else name(self.ports))
 
 
 @dataclass(frozen=True)

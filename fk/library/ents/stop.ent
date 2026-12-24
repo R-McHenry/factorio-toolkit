@@ -1,0 +1,2 @@
+# a train stop at the end of a track that runs east on rows 0 and 1 (rail.fk)
+stop: train-stop 0,3 E

@@ -221,8 +221,8 @@ def block_signals(joints, pieces, free, others=(), every=24.0):
         gone += p.length
         if since < every or total - gone < every:
             continue
-        x, y, _ = signal(j)
-        if free((math.floor(x), math.floor(y))) and not any(abs(q.x - x) < 6 and abs(q.y - y) < 6 and hits(q, x, y) for q in near):
+        x, y, d = signal(j)
+        if free((math.floor(x), math.floor(y))) and not any(abs(q.x - x) < 6 and abs(q.y - y) < 6 and hits(q, x, y, d) for q in near):
             out.append(j)
             since = 0.0
     return out

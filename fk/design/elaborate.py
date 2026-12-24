@@ -112,6 +112,8 @@ class _Elab:
         self.face_ports = set()         # the ports a plug or a socket made (M46)
         self.rail_ports = {}            # path -> model.RailPort (RL5)
         self.tracks = []                # model.Track, a line each (RL6)
+        self.odd_ports = set()          # the rail ports said to be off their module's grid (RL2)
+        self.stood_by = {}              # an instance placed by a face -> the instance whose face it is (M47)
         self.pairs = {}                 # pair port path -> (its left lane's port, its right's) (G14)
 
     # -- findings and values -----------------------------------------------------------------
@@ -516,7 +518,10 @@ class _Elab:
                              st.line)
         ports0 = [p for p in self.ports.values() if p.instance == f"{cpath}/0"]
         pairs, found = stackmod.mating(ports0, c0)
-        step, forward, found2 = stackmod.step_of(pairs, c0, along if isinstance(along, str) else None)
+        rails = stackmod.rail_mating(self.faces.get(f"{cpath}/0", {}))
+        if rails:
+            found = []
+        step, forward, found2 = stackmod.step_of(pairs, c0, along if isinstance(along, str) else None, rails)
         if n == 1:                      # one cell needs no step, so no mating either
             return
         for msg in found + found2:
@@ -528,6 +533,10 @@ class _Elab:
             ck = child.child(str(k), k * dx, k * dy, 0)
             self.module_instance(str(k), mod, mfile, f"{cpath}/{k}", cpath, ck,
                                  Transform(k * dx, k * dy, 0), cell_vals, st.line)
+        for i, (a, b, s) in enumerate(rails):                   # RL7: one of its own for each pair of rail ports
+            for k in range(n - 1):
+                one, two = (k, k + 1) if s == (dx, dy) else (k + 1, k)
+                railmod.meet(self, cpath, (f"{cpath}/{one}", a), (f"{cpath}/{two}", b), f"meet{i}.{k}", st.line, file)
         for i, (out, inn) in enumerate(pairs):                  # one net for each mated pair
             for k in range(n - 1):
                 # forward: cell k's out meets cell k+1's in; backward: cell k+1's out, cell k's in

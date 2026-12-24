@@ -1,7 +1,7 @@
 -- fk-oracle: the oracle's bare world (SPEC O1-O5; fk/oracle/oracle.py).
 --
--- No freeplay, no player, no handler beyond on_init and the lane feeds' on_tick. At game
--- creation it makes:
+-- No freeplay, no player, no handler beyond on_init, the lane feeds' on_tick and the count of the
+-- trains a test has put down (storage.fk_trains, fk/oracle/trains.py). At game creation it makes:
 --   * the surface "oracle": lab tiles everywhere, nothing autoplaced (no ore, trees, water,
 --     cliffs or enemies), a fixed seed, always day, peaceful;
 --   * the force "oracle": every recipe enabled, no technology researched (fk.oracle may
@@ -42,7 +42,78 @@ local function feed_lanes()
   end
 end
 
-script.on_event(defines.events.on_tick, feed_lanes)
+-- The trains of a test (O9). Each is sent to a stop with room for it, one of them at random; when it has stood there its
+-- time it is sent on. A stop is taken from when a train is sent to it until that train is out of it again, as the game keeps it. A stop it has no way to is noted and not tried again from there. How long it is in each state is counted
+-- at the tick it changes, and so is each arrival.
+local function out_of(r)
+  local p, far = r.left.pos, 7 * #r.train.carriages
+  for _, c in ipairs(r.train.carriages) do
+    local x, y = c.position.x - p.x, c.position.y - p.y
+    if x * x + y * y < far * far then return false end
+  end
+  return true
+end
+
+local function send_trains()
+  local d = storage.fk_trains
+  if not d then return end
+  local now = game.tick
+  local room
+  for _, r in pairs(d.trains) do
+    if r.due and now >= r.due and r.train.valid then room = {} end
+  end
+  if not room then return end
+  for _, s in ipairs(d.stops) do room[s.backer_name] = (room[s.backer_name] or 0) + s.trains_limit end
+  for _, r in pairs(d.trains) do
+    if r.train.valid then
+      if r.left and out_of(r) then r.left = nil end
+      room[r.to] = room[r.to] - 1
+      if r.left then room[r.left.name] = room[r.left.name] - 1 end
+    end
+  end
+  for _, r in pairs(d.trains) do
+    if r.due and now >= r.due and r.train.valid then
+      local names = {}
+      for n, k in pairs(room) do
+        if n ~= r.at and k > 0 and not d.no_way[r.at .. "\n" .. n] then names[#names + 1] = n end
+      end
+      table.sort(names)
+      if #names == 0 then
+        r.none = r.none or now
+        r.due = now + 30
+      else
+        r.to = names[d.dice(#names)]
+        room[r.to] = room[r.to] - 1
+        r.left = {name = r.at, pos = r.stood}
+        if r.none then r.idle = r.idle + now - math.max(r.none, d.from); r.none = nil end
+        r.due = nil
+        r.train.schedule = {current = 1, records = {{station = r.to, wait_conditions = {{type = "time", ticks = 4000000, compare_type = "and"}}}}}
+        r.train.manual_mode = false
+      end
+    end
+  end
+end
+
+script.on_event(defines.events.on_tick, function()
+  feed_lanes()
+  send_trains()
+end)
+
+script.on_event(defines.events.on_train_changed_state, function(e)
+  local d = storage.fk_trains
+  local r = d and d.trains[e.train.id]
+  if not r then return end
+  r.spent[r.state] = (r.spent[r.state] or 0) + e.tick - math.max(r.since, d.from)
+  r.state, r.since = e.train.state, e.tick
+  if r.state == defines.train_state.wait_station and e.train.station then
+    r.at, r.stood = e.train.station.backer_name, e.train.station.position
+    r.due = e.tick + d.wait
+    d.arrivals[#d.arrivals + 1] = {i = r.i, tick = e.tick, stop = r.at}
+  elseif r.state == defines.train_state.no_path and r.to ~= r.at then
+    d.no_way[r.at .. "\n" .. r.to] = true
+    r.due = e.tick + 1
+  end
+end)
 
 script.on_init(function()
   local ms = game.map_settings

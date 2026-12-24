@@ -241,10 +241,10 @@ def _rails(layout, catalog) -> list:
                 for k in (-1, 0, 1):
                     near.setdefault((p.x // 8 + i, p.y // 8 + k), []).append((key, p))
         elif e.name in SIGNALS:
-            signals.append((key, *ports.centre(e, layout.node, catalog)[:2]))
-    for key, x, y in sorted(signals):
+            signals.append((key, *ports.centre(e, layout.node, catalog)))
+    for key, x, y, d in sorted(signals):
         for other, p in near.get((int(x // 8), int(y // 8)), ()):
-            if track.hits(p, x, y):
+            if track.hits(p, x, y, d):
                 out.append(_bad(key, f"the signal stands on the rail {other}: the game would not let it"))
                 break
     return out

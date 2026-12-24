@@ -712,7 +712,7 @@ A route piece the player owns, from a ``seed`` line or a script call (S4).
 
 ### `RailPort`
 
-Where the track crosses the edge of a module (RL5). ``tracks`` is ((lane, way, (Edge, Edge)), ...): a track is two tiles wide, so it crosses the edges of two cells; ``way`` is ``in``, ``out`` or ``both``. ``fk.rail.ports`` gives the points and headings.
+Where the track crosses the edge of a module (RL5). ``tracks`` is ((lane, way, (Edge, Edge)), ...): a track is two tiles wide, so it crosses the edges of two cells; ``way`` is ``in``, ``out`` or ``both``. ``fk.rail.ports`` gives the points and headings. Or the end of a track at a train stop of the module (RL9): ``stop`` is that entity's key, and the edge is the one the front of a stopped train stands at.
 
 | field | type | default |
 |---|---|---|
@@ -720,12 +720,13 @@ Where the track crosses the edge of a module (RL5). ``tracks`` is ((lane, way, (
 | `instance` | `str` | `''` |
 | `name` | `str` | `''` |
 | `tracks` | `tuple` | `()` |
+| `stop` | `str` | `''` |
 | `line` | `int` | `0` |
 | `file` | `str` | `''` |
 
 ### `Track`
 
-One line of a train net (RL6): a train can drive between any two of ``ports``. ``net`` is the net's path, the same for every line of the name; ``joined`` is its network, named by the outermost net (RL7). ``made``: joined where two rail ports meet, with no line written.
+One line of a train net (RL6): a train can drive between any two of ``ports`` or, where ``to`` names some of them, from each of ``start`` to each of those. ``net`` is the net's path, the same for every line of the name; ``joined`` is its network, named by the outermost net (RL7). ``made``: joined where two rail ports meet, with no line written.
 
 | field | type | default |
 |---|---|---|
@@ -735,6 +736,8 @@ One line of a train net (RL6): a train can drive between any two of ``ports``. `
 | `wait` | `bool` | `False` |
 | `made` | `bool` | `False` |
 | `joined` | `str` | `''` |
+| `start` | `tuple` | `()` |
+| `to` | `tuple` | `()` |
 | `line` | `int` | `0` |
 | `file` | `str` | `''` |
 
@@ -938,6 +941,7 @@ The layout with its tracks and their signals.
 | `lines` | `tuple` | `()` |
 | `layout` | `object` | `None` |
 | `lines_laid` | `tuple` | `()` |
+| `junctions` | `tuple` | `()` |
 
 ### `TrackRec`
 
@@ -952,6 +956,20 @@ What the step did for one line of a train net.
 | `length` | `float` | `0.0` |
 | `wait` | `bool` | `False` |
 | `reason` | `str` | `''` |
+| `text` | `str` | `''` |
+
+### `JunctionRec`
+
+A module whose ways meet, and what its signals make of it (RL15).
+
+| field | type | default |
+|---|---|---|
+| `module` | `str` |  |
+| `ways` | `int` |  |
+| `pairs` | `int` |  |
+| `most` | `int` |  |
+| `signals` | `int` |  |
+| `laid` | `bool` | `False` |
 
 ### `Judged`
 
@@ -1222,6 +1240,23 @@ A step needs the force's hand size and the compile stated no force.
 NoForce(msg: str = '', *args, advice: str = '')
 ```
 
+### `TrainRun`
+
+What trains did on a layout (O9).
+
+| field | type | default |
+|---|---|---|
+| `findings` | `tuple` | `()` |
+| `lines` | `tuple` | `()` |
+| `trains` | `int` | `0` |
+| `ticks` | `int` | `0` |
+| `arrivals` | `int` | `0` |
+| `stops` | `tuple` | `()` |
+| `rate` | `float` | `0.0` |
+| `shares` | `tuple` | `()` |
+| `stuck` | `tuple` | `()` |
+| `game_version` | `str` | `''` |
+
 ### `Measurement`
 
 Asked against got for each connection (O5): ``rows`` are ``fk.judge.table.JudgeRow`` values whose ``together`` (or ``alone``, for an intermittent connection) is measured.
@@ -1473,6 +1508,14 @@ lua_mode(design, table, *, ticks: int = 3600, warmup: int = 1800, factorio=None,
 ```
 
 Run a design in Lua mode (O6): its own entities in the oracle, its nets carried by script. Windows of ``ticks`` run (after ``warmup`` ticks) until the figures of the last ``settle_n`` windows are within ``settle_tol`` of the ``settle_n`` before (or one item) and the machines' inputs have stopped filling, or ``settle_max`` ticks have run (default ten windows, at least an hour of game time); a move every ``every`` ticks. -> a ``Measurement``: one row for each row of the ask table the script could move items for, from the mean of the last ``settle_n`` windows; ``unmoved`` lists the others (O7); a line for each recipe says how many machines ran it and what they made. ``terrain`` is the ground (``Oracle.paste``), ``research`` the force's (``Oracle``; None: the force the compile stated, F2); the first line names the force. The script moves items into and out of each machine itself, past every inserter, the player's included: the separation is between the machines that process and the connectors, and inserters are always the router's (the owner, 2026-12-13).
+
+### `run_trains`
+
+```python
+run_trains(design, layout, *, trains=None, train='LCL', minutes=5, warmup=1, fuel='coal', wait=5, seed=1, factorio=None, research='all', catalog=None) -> TrainRun
+```
+
+Put trains on a layout in the oracle and count what they do (O9).
 
 ### `join_standing`
 
@@ -1820,4 +1863,4 @@ Write a ``Terrain`` to its plain-text file (``fk.terrain.file``), the file ``rea
 
 ## Everything, in one list
 
-`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Obstacles`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerBudget`, `PowerNet`, `RailPort`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `Reading`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Seen`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Track`, `TrackRec`, `Tracked`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `capital_reads`, `check_beacons`, `check_ground`, `check_power`, `check_power_budget`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `edge_rule`, `elaborate`, `empty_space_of`, `ends`, `finding`, `force`, `force_stated`, `foundation_of`, `foundation_over_rule`, `functools`, `hand_cells`, `hold`, `join_standing`, `judge`, `judge_net`, `judge_unit`, `lay_tracks`, `layout_dumps`, `layout_loads`, `lua_mode`, `material_cost`, `measure`, `merge`, `module_effects`, `not_flowing`, `out_dir`, `parse_plan`, `patch`, `picture`, `place_beacons`, `place_into`, `place_poles`, `place_roboports`, `place_routes`, `place_wires`, `plan_routes`, `platform_ground`, `play`, `power_budget`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `qualities`, `quality_roll`, `rate_plan`, `ratio`, `read_alerts`, `read_layout`, `read_plan`, `read_reading`, `read_record`, `read_terrain`, `reading_nets`, `record_table`, `remove_instance`, `remove_net`, `route`, `route_module`, `route_net`, `route_unit`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `standing_tier`, `start_planner`, `stop_on`, `stop_requested`, `surface_allows`, `table_columns`, `tech_cost`, `technologies`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `upgrades_in_place`, `with_foundation`, `write_layout`, `write_terrain`
+`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `JunctionRec`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Obstacles`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerBudget`, `PowerNet`, `RailPort`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `Reading`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Seen`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Track`, `TrackRec`, `Tracked`, `TrainRun`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `capital_reads`, `check_beacons`, `check_ground`, `check_power`, `check_power_budget`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `edge_rule`, `elaborate`, `empty_space_of`, `ends`, `finding`, `force`, `force_stated`, `foundation_of`, `foundation_over_rule`, `functools`, `hand_cells`, `hold`, `join_standing`, `judge`, `judge_net`, `judge_unit`, `lay_tracks`, `layout_dumps`, `layout_loads`, `lua_mode`, `material_cost`, `measure`, `merge`, `module_effects`, `not_flowing`, `out_dir`, `parse_plan`, `patch`, `picture`, `place_beacons`, `place_into`, `place_poles`, `place_roboports`, `place_routes`, `place_wires`, `plan_routes`, `platform_ground`, `play`, `power_budget`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `qualities`, `quality_roll`, `rate_plan`, `ratio`, `read_alerts`, `read_layout`, `read_plan`, `read_reading`, `read_record`, `read_terrain`, `reading_nets`, `record_table`, `remove_instance`, `remove_net`, `route`, `route_module`, `route_net`, `route_unit`, `run_trains`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `standing_tier`, `start_planner`, `stop_on`, `stop_requested`, `surface_allows`, `table_columns`, `tech_cost`, `technologies`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `upgrades_in_place`, `with_foundation`, `write_layout`, `write_terrain`

@@ -20,6 +20,9 @@ folder names a library module (M6).
 - ``stock.fk``     run-time decisions on the logistic network's stock, combinators and wires in
                    source (M40): StockReader, Bill, Gate, Refill, Drain, Duty, NetMaker,
                    NetTaker
+- ``rail.fk``       trains (part 21): the interfaces Road and Line; Straight, Single, Bend and Loop; the
+                   junctions Cross, Tee, Over, Split, Branch and Fork; Station. No rail is in it:
+                   the compile lays and signals every one
 - ``defence.fk``   turrets and landmines: GunTurret, LaserTurret, LandMine, MineStrip, MineBand
 - ``ents/``        the entity lists the modules' Literals bring in
 - ``spider.lua``   the spider driven by plan lines (``game --file spider.lua go X,Y``, X14)

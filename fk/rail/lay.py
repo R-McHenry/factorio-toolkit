@@ -1,10 +1,12 @@
-"""fk.rail.lay: the step that lays the track the train nets ask for and stands its signals (RL9-RL12)."""
+"""fk.rail.lay: the step that lays the track the train nets ask for and stands its signals (RL9-RL12, RL15)."""
 from __future__ import annotations
 
 # TEST: RL9 RL10 tests/test_rails.py Laying: what is laid, what it keeps off, what it cannot lay
+# TEST: RL10 RL15 tests/test_rails.py Junctions, InnerSignals: a module of three ports or more, and what stands in it
 # TEST: RL11 RL12 tests/test_rails.py Laying: which signal stands where, and what stops one
 
 import math
+import re
 from dataclasses import dataclass
 
 from ..layout.record import net_owner, owner_kind
@@ -12,10 +14,13 @@ from ..report import Finding, Result
 from . import ports as P
 from . import track as T
 from .drive import SIGNALS, Ways, keeper, line_ends, pairs
+from .junction import Way, design as design_junction
 from .route import NoRoute, block_signals, route
+from .signals import Yard, axis, inner
 
 CARRIED, LAID, FAILED = "carried", "laid", "failed"
 TRAIN = 24          # tiles: three cars
+TURN = 13           # tiles: what the shortest quarter turn takes, each way
 MARGIN = 64         # how far past everything that stands a track may go where no box is stated
 
 
@@ -29,6 +34,18 @@ class TrackRec:
     length: float = 0.0             # of the track laid, in tiles
     wait: bool = False              # a train may wait in it (RL11)
     reason: str = ""
+    text: str = ""                  # the line as it was written, with whole paths
+
+
+@dataclass(frozen=True)
+class JunctionRec:
+    """A module whose ways meet, and what its signals make of it (RL15)."""
+    module: str                     # the instance
+    ways: int
+    pairs: int                      # pairs of ways that can be driven at once
+    most: int                       # the pairs that share no rail and nowhere overlap: no signals could give more
+    signals: int                    # the chain signals the step stood inside
+    laid: bool = False              # the step designed its track (RL10)
 
 
 @dataclass(frozen=True)
@@ -36,6 +53,7 @@ class Tracked(Result):
     """The layout with its tracks and their signals."""
     layout: object = None
     lines_laid: tuple = ()          # (TrackRec, ...)
+    junctions: tuple = ()           # (JunctionRec, ...)
 
 
 class _Lay:
@@ -47,7 +65,7 @@ class _Lay:
                                                 and e.owner[1:] in names])
         self.ways = Ways(self.lay, cat)
         self.off = frozenset(off)
-        self.found, self.count, self.add = [], {}, []
+        self.found, self.count, self.add, self.new = [], {}, [], {}
         self.taken = {}                                         # cell -> key, but for rails
         self.rails = set()                                      # the cells of rails
         for key, e in self.lay.entities.items():
@@ -64,8 +82,8 @@ class _Lay:
             deep = p.instance.count("/") + 1 if p.instance else 0
             inner = [t for t in design.tracks if t.scope == p.instance and p.path in t.ports]
             self._side(P.leaves(p, node), P.enters(p, node), deep, any(t.wait for t in inner), p.path)
-        self.kept = {_cell(T.signal(j, f)) for t in design.tracks for p in t.ports for j in self._joints(p) for f in (False, True)
-                     if not f or j.back in self._joints(p)}
+        self.kept = {_cell(T.signal(j, f)) for t in design.tracks for p in t.ports if not design.rail_ports[p].stop
+                     for j in self._joints(p) for f in (False, True) if not f or j.back in self._joints(p)}
 
     def _joints(self, path):
         p = self.d.rail_ports[path]
@@ -84,7 +102,15 @@ class _Lay:
         key = f"{net_owner(net)}/{mark}{n}"
         e = self.lay.entity(key, name, *self.cat.origin_of(name, x, y, d), d)
         self.add.append(e)
+        self.new[key] = e
         return key
+
+    def keep(self, scope):
+        """``keeper`` with what the step has laid itself."""
+        stood = keeper(self.d, self.lay, self.cat, scope)
+        area = self.d.instances[scope].area if scope else None
+        inside = P.within(area, self.node) if area is not None else lambda c: True
+        return lambda k: stood(k) if k not in self.new else all(inside(c) for c in self.lay.cells(self.cat, self.new[k]))
 
     # -- the track ----------------------------------------------------------------------------------
     def blocked(self, scope):
@@ -112,29 +138,27 @@ class _Lay:
 
     def line(self, t):
         """RL9, RL10: one line."""
-        rec = lambda state, **kw: TrackRec(t.net, t.ports, state, t.joined, **kw)                       # noqa: E731
-        keep = keeper(self.d, self.lay, self.cat, t.scope)
-        laid = {k for k in self.ways.pieces if k not in self.lay.entities}
-        got = [self.ways.drive(a, b, lambda k: k in laid or keep(k))[0] for _p, _q, a, b in pairs(self.d, t, self.node)]
+        rec = lambda state, **kw: TrackRec(t.net, t.ports, state, t.joined, text=str(t), **kw)                       # noqa: E731
+        keep = self.keep(t.scope)
+        got = [self.ways.drive(a, b, lambda k: k in self.new or keep(k))[0] for _p, _q, a, b in pairs(self.d, t, self.node)]
         if all(g is not None for g in got):
             if t.wait and got and min(got) < self.train:
-                self.say("track-short", t.net, f"a train may wait on {self.name(t)}, and it is {min(got):.0f} tiles long, "
+                self.say("track-short", t.net, f"a train may wait on {t}, and it is {min(got):.0f} tiles long, "
                          f"shorter than the longest train, {self.train:g} (RL11)", t, warning=True)
             return rec(CARRIED, length=min(got, default=0.0), wait=t.wait)
         at = [line_ends(self.d.rail_ports[p], t.scope, self.node) for p in t.ports]
+        if t.wait and self.meets(t):
+            return rec(FAILED, reason=self.junction(t))
         if any(j in self.ways.on for on, leave in at for j in (on, leave.back)):
             return rec(FAILED, reason="rails begin at its ports and do not join them")          # the judge says where
-        if len(t.ports) > 2:
-            why = (f"{len(t.ports)} ports, and no rails join them: a junction is a module, with a rail port for each, "
-                   "and the toolkit does not design one (RL10)")
-            self.say("no-track", t.net, f"{self.name(t)} has {why}", t,
-                     advice="write lines of two ports, or stand a module with the junction between them")
-            return rec(FAILED, reason=why)
-        if len({len(self.d.rail_ports[p].tracks) for p in t.ports}) > 1:
-            why = "one of its ports has one track and the other two"
-            self.say("no-track", t.net, f"{self.name(t)}: {why} (RL10)", t,
-                     advice="stand a module between them that goes from two tracks to one")
-            return rec(FAILED, reason=why)
+        if any(T.off_joint(j) != (0, 0) for ends in at for j in ends):
+            return rec(FAILED, reason="a port of it is off the two-tile grid")              # the design's finding says where
+        if self.meets(t):
+            why = self.junctions.get((t.scope, t.net)) or self.junction(t)
+            self.junctions[t.scope, t.net] = why
+            if isinstance(why, str):
+                return rec(FAILED, reason=why)
+            return rec(LAID, length=min(self.ways.drive(a, b, keep)[0] for _p, _q, a, b in pairs(self.d, t, self.node)))
         (a, a_in), (b_in, b) = at[0], at[1]
         two = len(self.d.rail_ports[t.ports[0]].tracks) == 2
         try:
@@ -147,32 +171,144 @@ class _Lay:
                 self.ways.lay(self.stand(t.joined, p.name, p.x, p.y, p.d, "r"), p)
                 self.rails |= T.cells(p)
         long = min(sum(p.length for p in ps) for ps in r.pieces)
-        wait = two and long >= self.train
+        ends = any(self.d.rail_ports[p].stop for p in t.ports)
+        wait = (two or ends) and long >= self.train
         if t.wait and not wait:
-            self.say("track-short", t.net, f"no train can wait on {self.name(t)}: " + (
-                f"it is {long:.0f} tiles long, and the longest train {self.train:g}" if two else
-                "one track used both ways is never waited on") + " (RL11)", t, warning=True)
+            self.say("track-short", t.net, f"no train can wait on {t}: " + (
+                f"it is {long:.0f} tiles long, and the longest train {self.train:g}" if two or ends else
+                "one track used both ways is never waited on, unless it ends at a stop") + " (RL11)", t, warning=True)
         deep = (t.scope.count("/") + 1 if t.scope else 0) + 0.5
-        self._side(b, a, deep, wait, self.name(t))
-        self._side(a_in, b_in, deep, wait, self.name(t))
+        self._side(b, a, deep, wait, str(t))
+        self._side(a_in, b_in, deep, wait, str(t))
         if two:
             self.long.append((t.joined, r))
         return rec(LAID, length=long, wait=wait)
 
-    @staticmethod
-    def name(t):
-        return f"track {t.net}: " + ", ".join(p.lstrip(".") for p in t.ports)
+    # -- a junction ---------------------------------------------------------------------------------
+    def own(self, t):
+        """Whether a line is between its module's own ports."""
+        return all(self.d.rail_ports[p].instance == t.scope for p in t.ports)
+
+    def meets(self, t):
+        """Whether more is asked of the line's net here than a road from one port to another (RL10)."""
+        if len(t.ports) > 2 or t.to or len({len(self.d.rail_ports[p].tracks) for p in t.ports}) > 1:
+            return True
+        return not t.wait and self.own(t) and len(self.group(t)) > 1
+
+    def group(self, t):
+        """The lines laid together with ``t``: those of its net on its module's own ports, but for the roads trains wait on."""
+        return [o for o in self.d.tracks if o.net == t.net and o.scope == t.scope and not o.wait and o.ways and self.own(o)]
+
+    def junction(self, t):
+        """RL10: lay the track of a module whose ways meet. What was laid, or why not."""
+        name, area = str(t), self.d.instances[t.scope].area if t.scope else self.lay.area
+
+        def no(why, advice, f=t):
+            self.say("no-track", t.net, f"{name}: {why} (RL10)", f, advice=advice)
+            return why
+        if not self.own(t) or area is None:
+            what = (f"{len(t.ports)} ports" if len(t.ports) > 2 else "one of its ports has one track and the other two"
+                    if not t.to else "a way in one direction alone")
+            return no(f"{what}: ways that meet are laid inside a module, with a box to lay them in and a rail port for each",
+                      "write a module with a box, these ports on its edge and this line in it, and stand it between them")
+        if t.wait:
+            return no("no train may wait where ways meet", "take `wait` off the line")
+        group, ways = self.group(t), {}
+        for o in group:
+            for p, q, a, b in pairs(self.d, o, self.node):
+                ways[a, b] = Way(f"{p.rsplit('.', 1)[-1]}>{q.rsplit('.', 1)[-1]}", a, b)
+        begun = [o for o in group for p in o.ports for j in self._joints(p) if j in self.ways.on and j.back in self.ways.on]
+        if begun:
+            return "rails begin at some of its ports"
+        cells = P.cells_of(area, self.node)
+        free = self.room_for_inner(area)
+        try:
+            got = _in_frame(_turned_by(self.node, t.scope), ways.values(), self.blocked(t.scope), self.held(group),
+                            frozenset(filter(free, cells)))
+        except NoRoute as err:
+            w = next((w for w in ways.values() if w.name == getattr(err, "way", None)), None)
+            advice = "make the box larger, move its ports, or leave out ways no train needs"
+            if w is not None and (w.b.h - w.a.h) % 16 == 8:
+                advice = ("a way back out on the side it came in by needs room for a whole turn: where no train needs it, "
+                          f"write the ways you want: track {t.net.split('/')[-1]}: {w.name.split('>')[0]} -> ...")
+            elif w is not None and (w.b.h - w.a.h) % 8 == 4 and min(abs(w.b.x - w.a.x), abs(w.b.y - w.a.y)) < TURN:
+                advice = (f"a quarter turn takes {TURN} tiles along and {TURN} across, and here it has "
+                          f"{abs(w.b.x - w.a.x)} by {abs(w.b.y - w.a.y)}: move the port, or make the box larger")
+            return no(f"no track in the module's box {err}", advice)
+        for p in got.pieces:
+            self.ways.lay(self.stand(t.joined, p.name, p.x, p.y, p.d, "r"), p)
+            self.rails |= T.cells(p)
+        return got
+
+    def held(self, lines):
+        """{joint: places}: where the signals of the lines' ports may stand (RL12)."""
+        out = {}
+        for t in lines:
+            for p in t.ports:
+                js = self._joints(p)
+                for j in js:
+                    out[j] = [] if self.d.rail_ports[p].stop else \
+                        [T.signal(j)] + ([T.signal(j, facing=True)] if j.back in js else [])
+        return out
+
+    def room_for_inner(self, area):
+        """The test of a cell for a signal inside a module."""
+        inside = P.within(area, self.node) if area is not None else self.inside
+        return lambda c: c not in self.taken and c not in self.off and c not in self.kept and inside(c)
+
+    def inner(self, scope):
+        """RL15: the chain signals inside a module where no train may wait."""
+        lines = [t for t in self.d.tracks if t.scope == scope and t.ways and self.own(t)]
+        through = [t for t in lines if not t.wait]
+        if not through:
+            return
+        deeper = {p.instance for p in self.d.rail_ports.values() if p.instance != scope and
+                  (not scope or p.instance.startswith(scope + "/"))}
+        keep = self.keep(scope)
+        mine = {k: p for k, p in self.ways.pieces.items() if keep(k) and not any(k.startswith(d + "/") for d in deeper)}
+        yard = Yard(mine, {}, {})
+        ways, wait = {}, set()
+        for t in lines:
+            for p, q, a, b in pairs(self.d, t, self.node):
+                js = yard.shortest(a, b)
+                if js and t.wait:
+                    wait.update(map(axis, js))
+                elif js:
+                    ways[p, q] = js
+        if len(ways) < 2:
+            return
+        laid = next((g for t in through if not isinstance(g := self.junctions.get((scope, t.net), ""), str)), None)
+        area = self.d.instances[scope].area if scope else self.lay.area
+        yard = Yard(mine, ways, self.held(lines), self.room_for_inner(area))
+        apart = len(yard.apart())
+        own = [k for at, k in self.ways.signals.items() if keep(k)]
+        if own:                                                 # the player's: they are left as they are
+            cuts = [axis(j) for js in ways.values() for j in js if self.ways.signal(j) or self.ways.signal(j.back)]
+            places, pairs_ = {}, yard.together(cuts)
+        elif laid is not None:
+            places, pairs_ = laid.signals, laid.pairs
+        elif len(yard.together(())) == apart:
+            places, pairs_ = {}, yard.together(())
+        else:
+            for j in wait:
+                yard.places.pop(j, None)
+            places, pairs_ = inner(yard)
+        net = through[0].joined
+        for at in sorted(places.values()):
+            self.signal(net, at, False)
+        if len(ways) > 2:
+            self.met.append(JunctionRec(scope, len(ways), len(pairs_), apart, len(places), laid is not None))
 
     # -- its signals --------------------------------------------------------------------------------
     def room(self, at):
         """Why no signal may stand at ``at``, or None (RL3)."""
-        x, y, _d = at
+        x, y, d = at
         c = _cell(at)
         if c in self.taken:
             return self.taken[c]
         if c in self.off or not self.inside(c):
             return "no ground of the design"
-        return next((k for k, p in self.ways.pieces.items() if abs(p.x - x) < 6 and abs(p.y - y) < 6 and T.hits(p, x, y)), None)
+        return next((k for k, p in self.ways.pieces.items() if abs(p.x - x) < 6 and abs(p.y - y) < 6 and T.hits(p, x, y, d)), None)
 
     def signal(self, net, at, wait):
         self.taken[_cell(at)] = key = self.stand(net, SIGNALS[not wait], *at, "s")
@@ -225,20 +361,74 @@ class _Lay:
                     self.signal(n, T.signal(j), True)
 
     def run(self):
-        self.long = []
+        self.long, self.met, self.junctions = [], [], {}
         lines = sorted(self.d.tracks, key=lambda t: -(t.scope.count("/") + 1 if t.scope else 0))
-        recs = [self.line(t) for t in lines if len(t.ports) > 1]
+        recs = [self.line(t) for t in lines if t.ways]
+        for scope in sorted({t.scope for t in self.d.tracks}):
+            self.inner(scope)
         self.signals()
         lay = self.lay.with_entities(add=self.add)
         lay = lay._replace(nets=tuple(sorted(set(lay.nets) | {e.owner[1:] for e in self.add})))
         laid = [r for r in recs if r.state == LAID]
         said = [f"{len(self.add)} pieces: {len(laid)} of {len(recs)} lines laid, "
                 f"{sum(r.state == CARRIED for r in recs)} joined already, {sum(e.name in SIGNALS for e in self.add)} signals"]
-        said += [f"  track {r.net}: {', '.join(p.lstrip('.') for p in r.ports)}: {r.state}"
+        said += [f"  {r.text}: {r.state}"
                  + (f", {r.length:.0f} tiles" if r.length else "") + (", a train may wait on it" if r.wait else "")
                  + (f" ({r.reason})" if r.reason else "") for r in recs]
-        return Tracked(layout=lay, lines_laid=tuple(recs), findings=tuple(self.found),
+        said += [f"  junction {m.module or 'here'}: {m.ways} ways, {m.pairs} pairs of them can be driven at once"
+                 + (f" of the {m.most} its track allows" if m.pairs < m.most else "")
+                 + (f", {m.signals} chain signals inside" if m.signals else "") for m in self.met]
+        return Tracked(layout=lay, lines_laid=tuple(recs), junctions=tuple(self.met), findings=tuple(self.found),
                        lines=tuple(said + [f.text() for f in self.found]))
+
+
+def _turned_by(node, scope):
+    """How many quarter turns a module stands turned by."""
+    return node.find(f"{node.name}/{scope}").to_node(node).rot if scope else 0
+
+
+_KEPT = {}
+
+
+def _in_frame(k, ways, blocked, held, free):
+    """The junction of a module that stands turned by ``k``, designed as if it were not (G26), and once for all of its
+    copies: a design is kept like the result of a step (U1)."""
+    ways = sorted(ways)
+    js = [T.turned(j, -k) for w in ways for j in (w.a, w.b)]
+    dx, dy = min(j.x for j in js) // 2 * 2, min(j.y for j in js) // 2 * 2
+    xs, ys = [c[0] for c in free], [c[1] for c in free]
+    near = {(x, y) for x, y in blocked if min(xs) - 8 <= x <= max(xs) + 8 and min(ys) - 8 <= y <= max(ys) + 8} if free else blocked
+    inward = lambda j: T.Joint(*(v - o for v, o in zip(T.turned(j, -k), (dx, dy, 0))))                  # noqa: E731
+    cells = lambda cs: frozenset((x - dx, y - dy) for x, y in T.turned_cells(cs, -k))                   # noqa: E731
+
+    def place(at):
+        x, y = T.turn(at[0], at[1], -k)
+        return x - dx, y - dy, (at[2] - 4 * k) % 16
+    data = (tuple(Way(w.name, inward(w.a), inward(w.b)) for w in ways), cells(near),
+            {inward(j): [place(at) for at in ats] for j, ats in held.items()}, cells(free))
+    from ..compile import content, context
+    key = content.key("junction", content.code_key(), *data)
+    run = context.current()
+    got = run.store.get("junction", key) if run is not None else _KEPT.get(key)
+    if got is None:
+        try:
+            got = design_junction(data[0], data[1], data[2], data[3].__contains__)
+        except NoRoute as err:                              # its places are the frame's: said as they are written
+            def there(m):
+                x, y = T.turn(int(m[1]) + dx, int(m[2]) + dy, k)
+                return f"{x},{y}"
+            no = NoRoute(re.sub(r"(-?\d+),(-?\d+)", there, str(err)))
+            no.way = getattr(err, "way", None)
+            raise no from None
+        if run is not None:
+            run.store.put("junction", key, got)
+        else:
+            _KEPT[key] = got
+    out = lambda j: T.turned(T.Joint(j.x + dx, j.y + dy, j.h), k)                                       # noqa: E731
+    return got._replace(
+        pieces=tuple(T.turned(T.Piece(p.name, p.x + dx, p.y + dy, p.d), k) for p in got.pieces),
+        ways={n: tuple(map(out, js)) for n, js in got.ways.items()},
+        signals={out(j): (*T.turn(x + dx, y + dy, k), (d + 4 * k) % 16) for j, (x, y, d) in got.signals.items()})
 
 
 def _cell(at):

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 # TEST: RL1 RL3 tests/test_rails.py TheGrid: one place for each rail; a signal clear of the rails
 
+import functools
 from typing import NamedTuple
 
 from fk.facts import raildata as D
@@ -109,9 +110,20 @@ def overlap(p, q) -> bool:
     return turn(q.x - p.x, q.y - p.y, k) in D.CLASH.get((p.name, p.d % 4, q.name, e % 8 if q.name in SYMMETRIC else e), ())
 
 
-def hits(p, x, y) -> bool:
-    """Whether a signal centred at (x, y) collides with piece ``p``."""
-    return turn(x - p.x, y - p.y, -(p.d // 4) % 4) in D.HITS.get((p.name, p.d % 4), ())
+@functools.lru_cache(maxsize=1 << 16)
+def shut(p):
+    """The places a signal cannot stand for piece ``p``: ({centre}, its one centre that some directions alone collide at or
+    None, those directions modulo 4)."""
+    k, key = p.d // 4 % 4, (p.name, p.d % 4)
+    at = lambda c: (p.x + turn(*c, k)[0], p.y + turn(*c, k)[1])                                         # noqa: E731
+    one, ways = D.HITS_FACING.get(key, (None, ()))
+    return frozenset(map(at, D.HITS.get(key, ()))), at(one) if one else None, ways
+
+
+def hits(p, x, y, d) -> bool:
+    """Whether a signal centred at (x, y) with direction ``d`` collides with piece ``p``."""
+    always, one, ways = shut(p)
+    return (x, y) in always or ((x, y) == one and d % 4 in ways)
 
 
 def signal(j, facing=False):
@@ -119,6 +131,13 @@ def signal(j, facing=False):
     signal of a track used both ways."""
     x, y, d = D.OPPOSITE[(j[2] + 8) % 16] if facing else D.SIGNAL[j[2]]
     return j[0] + x, j[1] + y, d
+
+
+def stop_joint(x, y, d):
+    """The joint the front of a train stands at when it is stopped by a train stop centred at (x, y): the stop is
+    right of the track, its direction the train's."""
+    dx, dy = turn(-2, -1, d // 4)
+    return Joint(x + dx, y + dy, d)
 
 
 def places(j):

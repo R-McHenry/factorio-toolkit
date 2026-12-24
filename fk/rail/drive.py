@@ -70,6 +70,33 @@ class Ways:
         return None, min(stuck, key=lambda s: (math.hypot(s[0].x - b.x, s[0].y - b.y), s[0]))[1]
 
 
+    def reach(self, *starts):
+        """Every joint a train can come to from these, as it crosses it."""
+        seen, todo = set(starts), list(starts)
+        for j in todo:
+            if self.shut(j):
+                continue
+            for to, _k in self.on.get(j, ()):
+                if to not in seen:
+                    seen.add(to)
+                    todo.append(to)
+        return seen
+
+    def together(self):
+        """{joint, whichever way it is crossed: the network of rails it is in}."""
+        up = {}
+
+        def find(a):
+            while up.setdefault(a, a) != a:
+                up[a] = up[up[a]]
+                a = up[a]
+            return a
+        for p in self.pieces.values():
+            a, b = (min(j, j.back) for j in T.ends_of(p))
+            up[find(a)] = find(b)
+        return {a: find(a) for a in list(up)}
+
+
 def line_ends(port, scope, node):
     """(the joint where a train comes onto a line of ``scope`` at this port, the joint where it leaves the
     line there): a module's own port is crossed inward to come onto its line, a port of one inside it outward."""
@@ -97,4 +124,4 @@ def keeper(design, layout, cat, scope):
 def pairs(design, t, node):
     """[(from port, to port, joint, joint)]: the drives a line owes (RL6)."""
     at = {p: line_ends(design.rail_ports[p], t.scope, node) for p in t.ports}
-    return [(p, q, at[p][0], at[q][1]) for p in t.ports for q in t.ports if p != q]
+    return [(p, q, at[p][0], at[q][1]) for p, q in t.ways]
