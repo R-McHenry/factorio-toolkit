@@ -1,0 +1,3 @@
+-- BENCH ONLY: things into the first storage of a planet's network: ITEM=N...
+local s=game.surfaces.vulcanus local c=s.find_entities_filtered{name={'storage-chest','passive-provider-chest'},area={{100,20},{140,60}}} local i=1 for k,v in pairs(ARGS.kv) do local n=tonumber(v) while n>0 and i<=#c do local m=c[i].insert{name=k,count=n} n=n-m if n>0 then i=i+1 end end end
+for _,p in pairs(s.find_entities_filtered{name='roboport'}) do p.insert{name='logistic-robot',count=20} p.insert{name='construction-robot',count=20} end rcon.print('ok')

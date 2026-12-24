@@ -1,0 +1,7 @@
+# two rows of one side of a smelter column whose feed runs $dir and whose plates leave $odir
+$belt 0,0 $dir
+$belt 0,-1 $dir
+hi: $hand 1,0 W
+ho: $hand 4,0 W
+$belt 5,0 $odir
+$belt 5,-1 $odir

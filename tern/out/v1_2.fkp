@@ -1,0 +1,147 @@
+fkp 3 b_v1
+inst a module origin 118,30 rot 0 box -3,-1,3,1
+inst a/h literal origin 118,30 rot 0
+inst b module origin 118,34 rot 0 box -3,-1,3,1
+inst b/h literal origin 118,34 rot 0
+inst barrel module origin 127,34 rot 0 box -3,-1,3,1
+inst barrel/h literal origin 127,34 rot 0
+inst c1 module origin 168,70 rot 0 box -1,-1,1,1
+inst c1/m literal origin 168,70 rot 0
+inst c2 module origin 171,70 rot 0 box -1,-1,1,1
+inst c2/m literal origin 171,70 rot 0
+inst carb module origin 127,30 rot 0 box -3,-1,3,1
+inst carb/h literal origin 127,30 rot 0
+inst cc module origin 160,44 rot 0 box -4,-2,2,2
+inst cc/h literal origin 160,44 rot 0
+inst ci module origin 160,22 rot 0 box -4,-2,2,2
+inst ci/h literal origin 160,22 rot 0
+inst fc module origin 171,47 rot 2 box -3,-2,2,2
+inst fc/h literal origin 171,47 rot 2
+inst fi module origin 167,31 rot 0 box -2,-2,3,2
+inst fi/h literal origin 167,31 rot 0
+inst found module origin 127,38 rot 0 box -3,-1,3,1
+inst found/h literal origin 127,38 rot 0
+inst g1 module origin 113,-49 rot 0 box -1,-1,1,1
+inst g1/m literal origin 113,-49 rot 0
+inst g2 module origin 114,-45 rot 0 box -1,-1,1,1
+inst g2/m literal origin 114,-45 rot 0
+inst op module origin 172,38 rot 1 box 0,0,0,0
+inst op/m literal origin 172,38 rot 1
+inst pn module origin 160,36 rot 0 box -1,-1,1,1
+inst pn/m literal origin 160,36 rot 0
+inst rf literal origin 138,30 rot 0
+inst rp literal origin 138,30 rot 0
+inst s1 module origin 133,23 rot 0 box -1,-1,1,1
+inst s1/m literal origin 133,23 rot 0
+inst s2 module origin 136,23 rot 0 box -1,-1,1,1
+inst s2/m literal origin 136,23 rot 0
+inst s3 module origin 139,23 rot 0 box -1,-1,1,1
+inst s3/m literal origin 139,23 rot 0
+inst s4 module origin 142,23 rot 0 box -1,-1,1,1
+inst s4/m literal origin 142,23 rot 0
+inst st literal origin 141,27 rot 0
+inst t1 module origin 150,37 rot 0 box -1,-2,1,2
+inst t1/m literal origin 150,37 rot 0
+inst t2 module origin 146,37 rot 0 box -1,-2,1,2
+inst t2/m literal origin 146,37 rot 0
+inst t3 module origin 142,37 rot 0 box -1,-2,1,2
+inst t3/m literal origin 142,37 rot 0
+inst t4 module origin 138,37 rot 0 box -1,-2,1,2
+inst t4/m literal origin 138,37 rot 0
+net acid
+net calcite
+net copper
+net iron
+net lava
+net lube
+net steam
+cover power
+cover stands
+w 0 copper +power/p5 +power/p9
+w 0 copper +power/p7 +power/p13
+w 0 copper +power/p7 +power/p16
+w 0 copper +power/p10 +power/p15
+w 0 copper +power/p15 +power/p16
+e +power/p5 medium-electric-pole 160,39 power=0
+e +power/p7 medium-electric-pole 174,48 power=0
+e +power/p9 medium-electric-pole 154,42 power=0
+e +power/p10 medium-electric-pole 167,66 power=0
+e +power/p13 medium-electric-pole 170,40 power=0
+e +power/p15 medium-electric-pole 163,58 power=0
+e +power/p16 medium-electric-pole 166,50 power=0
+e c1/m/m electric-mining-drill 168,70 resource=calcite
+e c2/m/m electric-mining-drill 171,70 resource=calcite
+e cc/h/c passive-provider-chest 156,45
+e cc/h/hout fast-inserter 157,45 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"copper-plate","type":"item"}}'
+e fc/h/h fast-inserter 174,47 W
+e op/m/m offshore-pump 172,38 E
+e pn/m/m chemical-plant 160,36 recipe=acid-neutralisation
+e ~calcite/b0 transport-belt 168,68 E net=calcite
+e ~calcite/b1 transport-belt 169,68 E net=calcite
+e ~calcite/b2 transport-belt 170,68 E net=calcite
+e ~calcite/b3 transport-belt 171,68 net=calcite
+e ~calcite/b4 transport-belt 171,67 net=calcite
+e ~calcite/b5 transport-belt 171,66 net=calcite
+e ~calcite/b6 transport-belt 171,65 net=calcite
+e ~calcite/b7 transport-belt 171,64 net=calcite
+e ~calcite/b8 transport-belt 171,63 net=calcite
+e ~calcite/b9 transport-belt 171,62 net=calcite
+e ~calcite/b10 transport-belt 171,61 net=calcite
+e ~calcite/b11 transport-belt 171,60 net=calcite
+e ~calcite/b12 transport-belt 171,59 net=calcite
+e ~calcite/b13 transport-belt 171,52 net=calcite
+e ~calcite/b14 transport-belt 171,51 W net=calcite
+e ~calcite/b15 transport-belt 170,51 W net=calcite
+e ~calcite/b16 transport-belt 169,51 W net=calcite
+e ~calcite/b17 transport-belt 168,51 net=calcite
+e ~calcite/b18 transport-belt 168,50 net=calcite
+e ~calcite/b19 transport-belt 168,49 net=calcite
+e ~calcite/b20 transport-belt 168,48 net=calcite
+e ~calcite/b21 transport-belt 168,47 net=calcite
+e ~calcite/b22 transport-belt 168,46 net=calcite
+e ~calcite/b23 transport-belt 168,45 net=calcite
+e ~calcite/b24 transport-belt 168,44 net=calcite
+e ~calcite/b25 transport-belt 168,43 net=calcite
+e ~calcite/b26 transport-belt 168,42 net=calcite
+e ~calcite/b27 transport-belt 168,41 net=calcite
+e ~calcite/b28 transport-belt 168,40 net=calcite
+e ~calcite/b29 transport-belt 168,39 net=calcite
+e ~calcite/b30 transport-belt 168,38 net=calcite
+e ~calcite/b31 transport-belt 168,37 net=calcite
+e ~calcite/b32 transport-belt 168,36 W net=calcite
+e ~calcite/b33 transport-belt 167,36 W net=calcite
+e ~calcite/b34 transport-belt 166,36 W net=calcite
+e ~calcite/b35 transport-belt 165,36 W net=calcite
+e ~calcite/b36 transport-belt 164,36 W net=calcite
+e ~calcite/i0 long-handed-inserter 171,50 S net=calcite
+e ~calcite/i2 long-handed-inserter 162,36 E net=calcite
+e ~calcite/u0 underground-belt 171,58 net=calcite ug=in
+e ~calcite/u1 underground-belt 171,53 net=calcite ug=out
+e ~copper/g0 pipe-to-ground 162,51 W net=copper
+e ~copper/g1 pipe-to-ground 172,51 E net=copper
+e ~copper/p0 pipe 159,47 net=copper
+e ~copper/p1 pipe 159,48 net=copper
+e ~copper/p2 pipe 159,49 net=copper
+e ~copper/p3 pipe 159,50 net=copper
+e ~copper/p4 pipe 159,51 net=copper
+e ~copper/p5 pipe 160,51 net=copper
+e ~copper/p6 pipe 161,51 net=copper
+e ~copper/p7 pipe 173,51 net=copper
+e ~copper/p8 pipe 173,50 net=copper
+e ~copper/p9 pipe 172,50 net=copper
+e ~lava/p0 pipe 172,44 net=lava
+e ~lava/p1 pipe 172,43 net=lava
+e ~lava/p2 pipe 172,42 net=lava
+e ~lava/p3 pipe 172,41 net=lava
+e ~lava/p4 pipe 172,40 net=lava
+e ~lava/p5 pipe 172,39 net=lava
+e ~lava/p6 pipe 171,39 net=lava
+e ~lava/p7 pipe 171,38 net=lava
+e ~lava/p14 pipe 170,36 net=lava
+e ~lava/p15 pipe 170,37 net=lava
+e ~lava/p16 pipe 170,38 net=lava
+e ~steam/g0 pipe-to-ground 151,40 W net=steam
+e ~steam/g1 pipe-to-ground 158,40 E net=steam
+e ~steam/p1 pipe 159,40 net=steam
+e ~steam/p2 pipe 159,39 net=steam
+e ~steam/p3 pipe 159,38 net=steam

@@ -1,0 +1,4 @@
+# what changes with a slot's program
+m: $entity 0,0 recipe=$recipe
+hout: fast-inserter 2,1 W
+req: requester-chest 3,-1

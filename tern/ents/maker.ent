@@ -1,0 +1,3 @@
+# the hands of a robot-fed machine: requester at 0,0, machine at 3,0, chest at 6,0
+hin: $hand 1,0 W
+hout: $hand 5,0 W

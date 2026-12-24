@@ -1,0 +1,50 @@
+fkp 3 b_plant2
+inst plant module origin -21,-17 rot 2 box -3,-14,3,-3
+inst plant/c literal origin -21,-17 rot 2
+inst plant/e1 module origin -23,-10 rot 2 box -1,-2,1,2
+inst plant/e1/m literal origin -23,-10 rot 2
+inst plant/e2 module origin -23,-5 rot 2 box -1,-2,1,2
+inst plant/e2/m literal origin -23,-5 rot 2
+inst plant/east module origin -23,-14 rot 2 box -1,-1,1,0
+inst plant/east/m literal origin -23,-14 rot 2
+inst plant/w1 module origin -19,-10 rot 2 box -1,-2,1,2
+inst plant/w1/m literal origin -19,-10 rot 2
+inst plant/w2 module origin -19,-5 rot 2 box -1,-2,1,2
+inst plant/w2/m literal origin -19,-5 rot 2
+inst plant/west module origin -19,-14 rot 2 box -1,-1,1,0
+inst plant/west/m literal origin -19,-14 rot 2
+inst t module origin -26,-19 rot 0 box 0,0,0,0
+inst t/p literal origin -26,-19 rot 0
+net plant/steam_e
+net plant/steam_w
+net water
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p17
+w 0 copper +stands/p9 +stands/p10
+w 0 copper +stands/p15 +stands/p16
+w 0 copper +stands/p16 +stands/p17
+w 0 copper +stands/p16 +stands/p41
+e +power/p0 small-electric-pole -21,-8 power=0
+e +stands/p9 medium-electric-pole -17,-20
+e +stands/p10 medium-electric-pole -11,-14
+e +stands/p15 medium-electric-pole -28,-17
+e +stands/p16 medium-electric-pole -25,-11
+e +stands/p17 medium-electric-pole -17,-9
+e +stands/p41 medium-electric-pole -30,-4
+e plant/c/1 pipe -21,-14 S
+e plant/e1/m/m steam-turbine -23,-10 S
+e plant/e2/m/m steam-turbine -23,-5 S
+e plant/east/m/m heat-exchanger -23,-14 S
+e plant/w1/m/m steam-turbine -19,-10 S
+e plant/w2/m/m steam-turbine -19,-5 S
+e plant/west/m/m heat-exchanger -19,-14 S
+e t/p/1 pipe -26,-19
+e ~water/g0 pipe-to-ground -18,-16 E net=water
+e ~water/g1 pipe-to-ground -25,-16 W net=water
+e ~water/p0 pipe -17,-14 S net=water
+e ~water/p1 pipe -17,-15 S net=water
+e ~water/p2 pipe -17,-16 S net=water
+e ~water/p3 pipe -26,-16 S net=water
+e ~water/p4 pipe -26,-17 S net=water
+e ~water/p5 pipe -26,-18 S net=water

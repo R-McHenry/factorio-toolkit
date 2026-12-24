@@ -1,0 +1,264 @@
+fkp 3 b_oil
+inst c literal origin 0,0 rot 0
+inst crude literal origin 0,0 rot 0
+inst gas literal origin 0,0 rot 0
+inst h literal origin 0,0 rot 0
+inst j1 module origin 6,-10 rot 0 box -1,-1,1,1
+inst j1/m literal origin 6,-10 rot 0
+inst j2 module origin 11,-10 rot 0 box -1,-1,1,1
+inst j2/m literal origin 11,-10 rot 0
+inst j3 module origin 16,-10 rot 0 box -1,-1,1,1
+inst j3/m literal origin 16,-10 rot 0
+inst mine stack origin 49,60 rot 1
+inst mine/0 module origin 49,60 rot 1 box -3,-6,3,0
+inst mine/0/c literal origin 49,60 rot 1
+inst pl module origin 89,33 rot 0 box -1,-1,1,1
+inst pl/m literal origin 89,33 rot 0
+inst r1 module origin 90,-22 rot 2 box -2,-2,2,2
+inst r1/m literal origin 90,-22 rot 2
+inst r2 module origin 98,-22 rot 2 box -2,-2,2,2
+inst r2/m literal origin 98,-22 rot 2
+inst su module origin 106,-6 rot 0 box -1,-1,1,1
+inst su/m literal origin 106,-6 rot 0
+inst water literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p4
+w 0 copper +power/p1 +power/p5
+w 0 copper +power/p2 +power/p6
+w 0 copper +power/p3 +stands/p20
+w 0 copper +power/p4 +power/p8
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p6 +power/p9
+w 0 copper +power/p7 +stands/p98
+w 0 copper +power/p7 mine/0/c/p
+w 0 copper +power/p8 +stands/p277
+w 0 copper +power/p9 +power/p10
+w 0 copper +power/p10 +stands/p167
+w 0 copper +stands/p20 +stands/p21
+w 0 copper +stands/p20 +stands/p22
+w 0 copper +stands/p21 +stands/p26
+w 0 copper +stands/p61 +stands/p98
+w 0 copper +stands/p167 +stands/p168
+w 0 copper +stands/p277 +stands/p278
+e +power/p0 small-electric-pole 89,31 power=0
+e +power/p1 small-electric-pole 104,-4 power=0
+e +power/p2 small-electric-pole 94,-18 power=0
+e +power/p3 small-electric-pole 14,-9 power=0
+e +power/p4 small-electric-pole 85,32 power=0
+e +power/p5 small-electric-pole 98,-4 power=0
+e +power/p6 small-electric-pole 96,-11 power=0
+e +power/p7 small-electric-pole 52,54 power=0
+e +power/p8 small-electric-pole 81,26 power=0
+e +power/p9 small-electric-pole 89,-10 power=0
+e +power/p10 small-electric-pole 82,-8 power=0
+e +stands/p20 medium-electric-pole 11,-4
+e +stands/p21 medium-electric-pole 19,-4
+e +stands/p22 medium-electric-pole 6,-8
+e +stands/p24 medium-electric-pole 2,-10
+e +stands/p25 medium-electric-pole 2,-6
+e +stands/p26 medium-electric-pole 23,-5
+e +stands/p61 small-electric-pole 41,52
+e +stands/p98 small-electric-pole 48,52
+e +stands/p167 small-electric-pole 75,-6
+e +stands/p168 small-electric-pole 75,-3
+e +stands/p188 small-electric-pole 71,-18
+e +stands/p240 small-electric-pole 40,73
+e +stands/p277 small-electric-pole 74,26
+e +stands/p278 small-electric-pole 72,19
+e c/1 transport-belt 56,60 E
+e c/2 transport-belt 57,60 E
+e c/3 transport-belt 58,60 E
+e c/4 transport-belt 59,60 E
+e c/5 transport-belt 61,60 E
+e c/6 transport-belt 62,60 E
+e c/7 transport-belt 63,60 E
+e c/8 transport-belt 64,60 E
+e c/9 transport-belt 65,60 E
+e c/10 transport-belt 66,60 E
+e c/11 transport-belt 67,60 E
+e c/12 transport-belt 68,60 E
+e c/13 transport-belt 69,60 E
+e c/14 transport-belt 70,60 E
+e c/15 transport-belt 71,60 E
+e c/16 transport-belt 72,60 E
+e c/17 transport-belt 73,60 E
+e c/18 transport-belt 74,60 E
+e c/19 transport-belt 75,60 E
+e c/20 transport-belt 76,60 E
+e c/21 transport-belt 77,60 E
+e c/22 transport-belt 78,60 E
+e c/23 underground-belt 79,60 E ug=in
+e c/24 underground-belt 81,60 E ug=out
+e c/25 transport-belt 82,60 E
+e c/26 underground-belt 83,60 E ug=in
+e c/27 underground-belt 85,60 E ug=out
+e c/28 transport-belt 86,60 E
+e c/29 transport-belt 87,60 E
+e c/30 transport-belt 88,60 E
+e c/31 transport-belt 89,60 E
+e c/32 transport-belt 90,60 E
+e c/33 transport-belt 91,60 E
+e c/34 transport-belt 92,60
+e c/35 transport-belt 92,59
+e c/36 transport-belt 92,58
+e c/37 transport-belt 92,57
+e c/38 transport-belt 92,56
+e c/39 transport-belt 92,55
+e c/40 transport-belt 92,54
+e c/41 transport-belt 92,53
+e c/42 transport-belt 92,52
+e c/43 transport-belt 92,51
+e c/44 transport-belt 92,50
+e c/45 transport-belt 92,49
+e c/46 transport-belt 92,48
+e c/47 transport-belt 92,47
+e c/48 transport-belt 92,46
+e c/49 transport-belt 92,45
+e c/50 transport-belt 92,44
+e c/51 transport-belt 92,43
+e c/52 transport-belt 92,42
+e c/53 transport-belt 92,40
+e c/54 transport-belt 92,39
+e c/55 transport-belt 92,38
+e c/56 transport-belt 92,37
+e c/57 transport-belt 92,36
+e c/58 transport-belt 92,35
+e c/59 transport-belt 92,34
+e c/60 transport-belt 92,33
+e c/61 transport-belt 92,32
+e c/62 splitter 93,41
+e c/63 splitter 60,61 E
+e crude/1 pipe 7,-12
+e crude/2 pipe-to-ground 8,-12 W
+e crude/3 pipe-to-ground 11,-12 E
+e crude/4 pipe 12,-12
+e crude/5 pipe-to-ground 13,-12 W
+e crude/6 pipe-to-ground 16,-12 E
+e crude/7 pipe 17,-12
+e crude/8 pipe-to-ground 17,-13 S
+e crude/9 pipe-to-ground 17,-23
+e crude/10 pipe-to-ground 17,-24 S
+e crude/11 pipe-to-ground 17,-27
+e crude/12 pipe 17,-28
+e crude/13 pipe-to-ground 18,-28 W
+e crude/14 pipe-to-ground 28,-28 E
+e crude/15 pipe-to-ground 29,-28 W
+e crude/16 pipe-to-ground 39,-28 E
+e crude/17 pipe-to-ground 40,-28 W
+e crude/18 pipe-to-ground 50,-28 E
+e crude/19 pipe-to-ground 51,-28 W
+e crude/20 pipe-to-ground 61,-28 E
+e crude/21 pipe-to-ground 62,-28 W
+e crude/22 pipe-to-ground 72,-28 E
+e crude/23 pipe-to-ground 73,-28 W
+e crude/24 pipe-to-ground 83,-28 E
+e crude/25 pipe-to-ground 84,-28 W
+e crude/26 pipe-to-ground 88,-28 E
+e crude/27 pipe 89,-28
+e crude/28 pipe-to-ground 89,-27
+e crude/29 pipe-to-ground 89,-26 S
+e crude/30 pipe 89,-25
+e crude/31 pipe-to-ground 90,-28 W
+e crude/32 pipe-to-ground 96,-28 E
+e crude/33 pipe 97,-28
+e crude/34 pipe-to-ground 97,-27
+e crude/35 pipe-to-ground 97,-26 S
+e crude/36 pipe 97,-25
+e gas/1 pipe 107,-8
+e gas/2 pipe-to-ground 107,-9 S
+e gas/3 pipe-to-ground 107,-15
+e gas/4 pipe 107,-16
+e gas/5 pipe-to-ground 106,-16 E
+e gas/6 pipe-to-ground 97,-16 W
+e gas/7 pipe 96,-16
+e gas/8 pipe-to-ground 95,-16 E
+e gas/9 pipe-to-ground 89,-16 W
+e gas/10 pipe 88,-16
+e gas/11 pipe-to-ground 87,-16 E
+e gas/12 pipe-to-ground 79,-16 W
+e gas/13 pipe 78,-16
+e gas/14 pipe-to-ground 78,-15
+e gas/15 pipe-to-ground 78,-13 S
+e gas/16 pipe 78,-12
+e gas/17 pipe-to-ground 78,-11
+e gas/18 pipe-to-ground 78,-1 S
+e gas/19 pipe-to-ground 78,0
+e gas/20 pipe-to-ground 78,10 S
+e gas/21 pipe-to-ground 78,11
+e gas/22 pipe-to-ground 78,21 S
+e gas/23 pipe-to-ground 78,22
+e gas/24 pipe-to-ground 78,30 S
+e gas/25 pipe 78,31
+e gas/26 pipe-to-ground 79,31 W
+e gas/27 pipe-to-ground 87,31 E
+e gas/28 pipe 88,31
+e gas/29 pipe 88,-19
+e gas/30 pipe-to-ground 88,-18
+e gas/31 pipe-to-ground 88,-17 S
+e gas/32 pipe 96,-19
+e gas/33 pipe-to-ground 96,-18
+e gas/34 pipe-to-ground 96,-17 S
+e h/1 inserter 91,33 E
+e h/2 inserter 87,32 E
+e h/3 inserter 87,33 E
+e h/4 inserter 87,34 E
+e h/5 inserter 106,-4
+e j1/m/m pumpjack 6,-10
+e j2/m/m pumpjack 11,-10
+e j3/m/m pumpjack 16,-10
+e mine/0/c/1 transport-belt 49,60 E
+e mine/0/c/2 transport-belt 50,60 E
+e mine/0/c/3 transport-belt 51,60 E
+e mine/0/c/4 transport-belt 52,60 E
+e mine/0/c/5 transport-belt 53,60 E
+e mine/0/c/6 transport-belt 54,60 E
+e mine/0/c/7 transport-belt 55,60 E
+e mine/0/c/e1 electric-mining-drill 50,62
+e mine/0/c/e2 electric-mining-drill 54,62
+e mine/0/c/p small-electric-pole 52,61 E
+e mine/0/c/w1 electric-mining-drill 50,58 S
+e mine/0/c/w2 electric-mining-drill 54,58 S
+e pl/m/m chemical-plant 89,33 recipe=plastic-bar
+e r1/m/m oil-refinery 90,-22 S recipe=basic-oil-processing
+e r2/m/m oil-refinery 98,-22 S recipe=basic-oil-processing
+e su/m/m chemical-plant 106,-6 recipe=sulfur
+e water/1 offshore-pump -23,-42 W
+e water/2 pipe -22,-42
+e water/3 pipe -22,-41
+e water/4 pipe -22,-40
+e water/5 pipe-to-ground -21,-40 W
+e water/6 pipe-to-ground -11,-40 E
+e water/7 pipe-to-ground -10,-40 W
+e water/8 pipe-to-ground 0,-40 E
+e water/9 pipe-to-ground 1,-40 W
+e water/10 pipe-to-ground 11,-40 E
+e water/11 pipe-to-ground 12,-40 W
+e water/12 pipe-to-ground 22,-40 E
+e water/13 pipe-to-ground 23,-40 W
+e water/14 pipe-to-ground 33,-40 E
+e water/15 pipe-to-ground 34,-40 W
+e water/16 pipe-to-ground 44,-40 E
+e water/17 pipe-to-ground 45,-40 W
+e water/18 pipe-to-ground 55,-40 E
+e water/19 pipe-to-ground 56,-40 W
+e water/20 pipe-to-ground 66,-40 E
+e water/21 pipe-to-ground 67,-40 W
+e water/22 pipe-to-ground 77,-40 E
+e water/23 pipe-to-ground 78,-40 W
+e water/24 pipe-to-ground 88,-40 E
+e water/25 pipe-to-ground 89,-40 W
+e water/26 pipe-to-ground 99,-40 E
+e water/27 pipe-to-ground 100,-40 W
+e water/28 pipe-to-ground 104,-40 E
+e water/29 pipe 105,-40
+e water/30 pipe-to-ground 105,-39
+e water/31 pipe-to-ground 105,-29 S
+e water/32 pipe-to-ground 105,-28
+e water/33 pipe-to-ground 105,-25 S
+e water/34 pipe 105,-24
+e water/35 pipe-to-ground 105,-23
+e water/36 pipe-to-ground 105,-13 S
+e water/37 pipe-to-ground 105,-12
+e water/38 pipe-to-ground 105,-9 S
+e water/39 pipe 105,-8

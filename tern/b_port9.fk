@@ -1,0 +1,2 @@
+# the first port of all, taken up from beside the reactor: the eastern iron stands round here
+l = Literal<file="ents/port9.ent"> @(0, 0)

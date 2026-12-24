@@ -1,0 +1,15 @@
+# lubricant before light oil: a tank on the heavy oil's line, and the cracker runs only on what stands above four thousand in it.
+# (Both drew on one pipe, and while the plastics stood still for want of copper the cracker had it all: seventeen robots from 85 to 120m)
+import Tank from "power.fk"
+import TapE from "yard.fk"
+module Cracker box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=chemical-plant, recipe=heavy-oil-cracking> @(0, 0)
+  set m: circuit_enabled = true
+  set m: circuit_condition = {first_signal: {type: fluid, name: heavy-oil}, comparator: ">", constant: 4000}
+  port read: wire m.circuit
+}
+hc = Cracker @(117, 66)
+tank = Tank<fluid=heavy-oil> @(124, 66)
+tap = TapE<fluid=heavy-oil> @(121, 62)
+net heavy: tap.out -> tank.fill
+wire level red: tank.read -> hc.read

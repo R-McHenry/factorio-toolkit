@@ -1,0 +1,279 @@
+fkp 3 b_rparts
+inst dock module origin 154,50 rot 0 box -2,-2,1,1
+inst dock/m literal origin 154,50 rot 0
+inst gas module origin 128,52 rot 0 box 0,0,0,0
+inst gas/p literal origin 128,52 rot 0
+inst heads literal origin 0,0 rot 0
+inst lds stack origin 141,54 rot 0
+inst lds/0 module origin 141,54 rot 0 box 0,-1,7,1
+inst lds/0/h literal origin 141,54 rot 0
+inst lds/0/m module origin 144,54 rot 0 box -1,-1,1,1
+inst lds/0/m/m literal origin 144,54 rot 0
+inst lds/0/o module origin 148,55 rot 0 box 0,0,0,0
+inst lds/0/o/m literal origin 148,55 rot 0
+inst lds/1 module origin 141,57 rot 0 box 0,-1,7,1
+inst lds/1/h literal origin 141,57 rot 0
+inst lds/1/m module origin 144,57 rot 0 box -1,-1,1,1
+inst lds/1/m/m literal origin 144,57 rot 0
+inst lds/1/o module origin 148,58 rot 0 box 0,0,0,0
+inst lds/1/o/m literal origin 148,58 rot 0
+inst lds/2 module origin 141,60 rot 0 box 0,-1,7,1
+inst lds/2/h literal origin 141,60 rot 0
+inst lds/2/m module origin 144,60 rot 0 box -1,-1,1,1
+inst lds/2/m/m literal origin 144,60 rot 0
+inst lds/2/o module origin 148,61 rot 0 box 0,0,0,0
+inst lds/2/o/m literal origin 148,61 rot 0
+inst lds/3 module origin 141,63 rot 0 box 0,-1,7,1
+inst lds/3/h literal origin 141,63 rot 0
+inst lds/3/m module origin 144,63 rot 0 box -1,-1,1,1
+inst lds/3/m/m literal origin 144,63 rot 0
+inst lds/3/o module origin 148,64 rot 0 box 0,0,0,0
+inst lds/3/o/m literal origin 148,64 rot 0
+inst lds/4 module origin 141,66 rot 0 box 0,-1,7,1
+inst lds/4/h literal origin 141,66 rot 0
+inst lds/4/m module origin 144,66 rot 0 box -1,-1,1,1
+inst lds/4/m/m literal origin 144,66 rot 0
+inst lds/4/o module origin 148,67 rot 0 box 0,0,0,0
+inst lds/4/o/m literal origin 148,67 rot 0
+inst lds/5 module origin 141,69 rot 0 box 0,-1,7,1
+inst lds/5/h literal origin 141,69 rot 0
+inst lds/5/m module origin 144,69 rot 0 box -1,-1,1,1
+inst lds/5/m/m literal origin 144,69 rot 0
+inst lds/5/o module origin 148,70 rot 0 box 0,0,0,0
+inst lds/5/o/m literal origin 148,70 rot 0
+inst plant module origin 144,50 rot 2 box -1,-1,1,1
+inst plant/m literal origin 144,50 rot 2
+inst top module origin 134,34 rot 0 box 0,-1,1,1
+inst top/b literal origin 134,34 rot 0
+net coal
+net copper
+net copper2
+net gas
+net lds/mate0.0
+net lds/mate0.1
+net lds/mate0.2
+net lds/mate0.3
+net lds/mate0.4
+net lds/mate1.0
+net lds/mate1.1
+net lds/mate1.2
+net lds/mate1.3
+net lds/mate1.4
+net steel
+cover power
+cover stands
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p0 +power/p4
+w 0 copper +power/p1 +power/p5
+w 0 copper +power/p1 +power/p6
+w 0 copper +power/p2 +power/p4
+w 0 copper +power/p2 +power/p8
+w 0 copper +power/p2 +power/p9
+w 0 copper +power/p3 +power/p5
+w 0 copper +power/p3 +power/p7
+w 0 copper +power/p7 +stands/p1012
+w 0 copper +power/p10 +stands/p1017
+w 0 copper +stands/p377 +stands/p381
+w 0 copper +stands/p377 +stands/p634
+w 0 copper +stands/p379 +stands/p380
+w 0 copper +stands/p379 +stands/p623
+w 0 copper +stands/p380 +stands/p381
+w 0 copper +stands/p380 +stands/p635
+w 0 copper +stands/p381 +stands/p384
+w 0 copper +stands/p381 +stands/p402
+w 0 copper +stands/p402 +stands/p900
+w 0 copper +stands/p621 +stands/p622
+w 0 copper +stands/p622 +stands/p623
+w 0 copper +stands/p623 +stands/p900
+w 0 copper +stands/p900 +stands/p901
+w 0 copper +stands/p1011 +stands/p1014
+w 0 copper +stands/p1011 +stands/p1016
+w 0 copper +stands/p1012 +stands/p1014
+w 0 copper +stands/p1015 +stands/p1016
+w 0 copper +stands/p1015 +stands/p1017
+w 0 copper +stands/p1017 +stands/p1018
+e +power/p0 small-electric-pole 146,60 power=0
+e +power/p1 small-electric-pole 146,66 power=0
+e +power/p2 small-electric-pole 146,52 power=0
+e +power/p3 small-electric-pole 142,59 power=0
+e +power/p4 small-electric-pole 146,57 power=0
+e +power/p5 small-electric-pole 142,64 power=0
+e +power/p6 small-electric-pole 144,71 power=0
+e +power/p7 small-electric-pole 142,56 power=0
+e +power/p8 small-electric-pole 150,53 power=0
+e +power/p9 small-electric-pole 142,50 power=0
+e +power/p10 small-electric-pole 128,37 power=0
+e +stands/p301 medium-electric-pole 119,25
+e +stands/p377 small-electric-pole 116,39
+e +stands/p379 small-electric-pole 126,42
+e +stands/p380 small-electric-pole 124,41
+e +stands/p381 small-electric-pole 121,35
+e +stands/p384 small-electric-pole 117,32
+e +stands/p399 small-electric-pole 119,43
+e +stands/p402 small-electric-pole 123,31
+e +stands/p621 small-electric-pole 146,42
+e +stands/p622 small-electric-pole 139,40
+e +stands/p623 small-electric-pole 132,38
+e +stands/p634 small-electric-pole 116,38
+e +stands/p635 medium-electric-pole 124,39
+e +stands/p900 small-electric-pole 130,31
+e +stands/p901 small-electric-pole 137,30
+e +stands/p1011 small-electric-pole 139,41
+e +stands/p1012 small-electric-pole 136,53
+e +stands/p1014 small-electric-pole 134,46
+e +stands/p1015 small-electric-pole 135,28
+e +stands/p1016 small-electric-pole 137,34
+e +stands/p1017 small-electric-pole 128,30
+e +stands/p1018 small-electric-pole 121,28
+e dock/m/m roboport 154,50
+e gas/p/1 pipe 128,52
+e heads/b0 transport-belt 147,46 S
+e heads/b1 transport-belt 147,47 S
+e heads/b2 transport-belt 147,48 S
+e heads/b3 transport-belt 147,49 S
+e heads/b4 transport-belt 147,50 S
+e heads/b5 transport-belt 147,51 S
+e heads/b6 transport-belt 147,52 S
+e heads/co fast-inserter 144,48
+e heads/pl fast-inserter 146,50 W
+e heads/pl2 fast-inserter 146,51 W
+e heads/sb transport-belt 129,35 S
+e heads/st long-handed-inserter 127,35 W filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]' use_filters=true
+e lds/0/h/1 transport-belt 141,53 S
+e lds/0/h/2 transport-belt 141,54 S
+e lds/0/h/3 transport-belt 141,55 S
+e lds/0/h/4 transport-belt 147,53 S
+e lds/0/h/5 transport-belt 147,54 S
+e lds/0/h/6 transport-belt 147,55 S
+e lds/0/h/7 fast-inserter 142,54 W
+e lds/0/h/8 fast-inserter 146,53 E
+e lds/0/h/out long-handed-inserter 146,55 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":300}'
+e lds/0/m/m/m assembling-machine-2 144,54 recipe=low-density-structure
+e lds/0/o/m/m passive-provider-chest 148,55
+e lds/1/h/1 transport-belt 141,56 S
+e lds/1/h/2 transport-belt 141,57 S
+e lds/1/h/3 transport-belt 141,58 S
+e lds/1/h/4 transport-belt 147,56 S
+e lds/1/h/5 transport-belt 147,57 S
+e lds/1/h/6 transport-belt 147,58 S
+e lds/1/h/7 fast-inserter 142,57 W
+e lds/1/h/8 fast-inserter 146,56 E
+e lds/1/h/out long-handed-inserter 146,58 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":300}'
+e lds/1/m/m/m assembling-machine-2 144,57 recipe=low-density-structure
+e lds/1/o/m/m passive-provider-chest 148,58
+e lds/2/h/1 transport-belt 141,59 S
+e lds/2/h/2 transport-belt 141,60 S
+e lds/2/h/3 transport-belt 141,61 S
+e lds/2/h/4 transport-belt 147,59 S
+e lds/2/h/5 transport-belt 147,60 S
+e lds/2/h/6 transport-belt 147,61 S
+e lds/2/h/7 fast-inserter 142,60 W
+e lds/2/h/8 fast-inserter 146,59 E
+e lds/2/h/out long-handed-inserter 146,61 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":300}'
+e lds/2/m/m/m assembling-machine-2 144,60 recipe=low-density-structure
+e lds/2/o/m/m passive-provider-chest 148,61
+e lds/3/h/1 transport-belt 141,62 S
+e lds/3/h/2 transport-belt 141,63 S
+e lds/3/h/3 transport-belt 141,64 S
+e lds/3/h/4 transport-belt 147,62 S
+e lds/3/h/5 transport-belt 147,63 S
+e lds/3/h/6 transport-belt 147,64 S
+e lds/3/h/7 fast-inserter 142,63 W
+e lds/3/h/8 fast-inserter 146,62 E
+e lds/3/h/out long-handed-inserter 146,64 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":300}'
+e lds/3/m/m/m assembling-machine-2 144,63 recipe=low-density-structure
+e lds/3/o/m/m passive-provider-chest 148,64
+e lds/4/h/1 transport-belt 141,65 S
+e lds/4/h/2 transport-belt 141,66 S
+e lds/4/h/3 transport-belt 141,67 S
+e lds/4/h/4 transport-belt 147,65 S
+e lds/4/h/5 transport-belt 147,66 S
+e lds/4/h/6 transport-belt 147,67 S
+e lds/4/h/7 fast-inserter 142,66 W
+e lds/4/h/8 fast-inserter 146,65 E
+e lds/4/h/out long-handed-inserter 146,67 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":300}'
+e lds/4/m/m/m assembling-machine-2 144,66 recipe=low-density-structure
+e lds/4/o/m/m passive-provider-chest 148,67
+e lds/5/h/1 transport-belt 141,68 S
+e lds/5/h/2 transport-belt 141,69 S
+e lds/5/h/3 transport-belt 141,70 S
+e lds/5/h/4 transport-belt 147,68 S
+e lds/5/h/5 transport-belt 147,69 S
+e lds/5/h/6 transport-belt 147,70 S
+e lds/5/h/7 fast-inserter 142,69 W
+e lds/5/h/8 fast-inserter 146,68 E
+e lds/5/h/out long-handed-inserter 146,70 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":300}'
+e lds/5/m/m/m assembling-machine-2 144,69 recipe=low-density-structure
+e lds/5/o/m/m passive-provider-chest 148,70
+e plant/m/m chemical-plant 144,50 S recipe=plastic-bar
+e top/b/1 transport-belt 134,33 S
+e top/b/2 transport-belt 134,34 S
+e top/b/3 transport-belt 134,35 S
+e top/b/4 transport-belt 135,34 W
+e ~coal/b0 transport-belt 113,41 E net=coal
+e ~coal/b1 transport-belt 114,41 E net=coal
+e ~coal/b2 transport-belt 115,41 E net=coal
+e ~coal/b3 transport-belt 116,41 E net=coal
+e ~coal/b4 transport-belt 117,41 E net=coal
+e ~coal/b5 transport-belt 118,41 E net=coal
+e ~coal/b6 transport-belt 119,41 E net=coal
+e ~coal/b7 transport-belt 120,41 E net=coal
+e ~coal/b8 transport-belt 121,41 E net=coal
+e ~coal/b9 transport-belt 122,41 E net=coal
+e ~coal/b10 transport-belt 129,41 E net=coal
+e ~coal/b11 transport-belt 130,41 E net=coal
+e ~coal/b12 transport-belt 131,41 E net=coal
+e ~coal/b13 transport-belt 132,41 S net=coal
+e ~coal/b14 transport-belt 132,47 E net=coal
+e ~coal/b15 transport-belt 133,47 E net=coal
+e ~coal/b16 transport-belt 134,47 E net=coal
+e ~coal/b17 transport-belt 135,47 E net=coal
+e ~coal/b18 transport-belt 136,47 E net=coal
+e ~coal/b19 transport-belt 143,47 E net=coal
+e ~coal/b20 transport-belt 144,47 S net=coal
+e ~coal/u0 underground-belt 123,41 E net=coal ug=in
+e ~coal/u1 underground-belt 128,41 E net=coal ug=out
+e ~coal/u2 underground-belt 132,42 S net=coal ug=in
+e ~coal/u3 underground-belt 132,46 S net=coal ug=out
+e ~coal/u4 underground-belt 137,47 E net=coal ug=in
+e ~coal/u5 underground-belt 142,47 E net=coal ug=out
+e ~copper2/b0 transport-belt 134,36 S net=copper2
+e ~copper2/b1 transport-belt 134,37 S net=copper2
+e ~copper2/b2 transport-belt 134,44 S net=copper2
+e ~copper2/b3 transport-belt 134,51 S net=copper2
+e ~copper2/b4 transport-belt 134,52 E net=copper2
+e ~copper2/b5 transport-belt 141,52 S net=copper2
+e ~copper2/u0 underground-belt 134,38 S net=copper2 ug=in
+e ~copper2/u1 underground-belt 134,43 S net=copper2 ug=out
+e ~copper2/u2 underground-belt 134,45 S net=copper2 ug=in
+e ~copper2/u3 underground-belt 134,50 S net=copper2 ug=out
+e ~copper2/u4 underground-belt 135,52 E net=copper2 ug=in
+e ~copper2/u5 underground-belt 140,52 E net=copper2 ug=out
+e ~copper/b0 transport-belt 138,32 W net=copper
+e ~copper/b1 transport-belt 137,32 W net=copper
+e ~copper/b2 transport-belt 136,32 W net=copper
+e ~copper/b3 transport-belt 135,32 W net=copper
+e ~copper/b4 transport-belt 134,32 S net=copper
+e ~gas/g0 pipe-to-ground 144,52 E net=gas
+e ~gas/g1 pipe-to-ground 137,52 W net=gas
+e ~gas/g2 pipe-to-ground 136,52 E net=gas
+e ~gas/g3 pipe-to-ground 130,52 W net=gas
+e ~gas/p0 pipe 145,52 net=gas
+e ~gas/p1 pipe 129,52 net=gas
+e ~steel/b0 transport-belt 129,36 S net=steel
+e ~steel/b1 transport-belt 129,37 S net=steel
+e ~steel/b2 transport-belt 129,38 E net=steel
+e ~steel/b3 transport-belt 136,38 S net=steel
+e ~steel/b4 transport-belt 136,39 S net=steel
+e ~steel/b5 transport-belt 136,46 E net=steel
+e ~steel/b6 transport-belt 143,46 E net=steel
+e ~steel/b7 transport-belt 144,46 E net=steel
+e ~steel/b8 transport-belt 145,46 E net=steel
+e ~steel/b9 transport-belt 146,46 S net=steel
+e ~steel/b10 transport-belt 146,47 E net=steel
+e ~steel/u0 underground-belt 130,38 E net=steel ug=in
+e ~steel/u1 underground-belt 135,38 E net=steel ug=out
+e ~steel/u2 underground-belt 136,40 S net=steel ug=in
+e ~steel/u3 underground-belt 136,45 S net=steel ug=out
+e ~steel/u4 underground-belt 137,46 E net=steel ug=in
+e ~steel/u5 underground-belt 142,46 E net=steel ug=out

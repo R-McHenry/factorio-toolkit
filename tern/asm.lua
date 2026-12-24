@@ -1,0 +1,6 @@
+-- asm.lua X0 Y0 X1 Y1: crafting machines in the box by recipe and state, with what they hold when short
+local a=ARGS.words local s=game.surfaces[1] local st={} for n,v in pairs(defines.entity_status) do st[v]=n end local t={}
+for _,e in pairs(s.find_entities_filtered{type={'assembling-machine','furnace','rocket-silo'},area={{a[1]+0,a[2]+0},{a[3]+0,a[4]+0}},force='player'}) do local r=e.get_recipe() local k=(r and r.name or '-') t[k]=t[k] or {n=0,st={},made=0,ex={}} local q=t[k] q.n=q.n+1 q.made=q.made+e.products_finished q.st[st[e.status] or '?']=(q.st[st[e.status] or '?'] or 0)+1
+ if #q.ex<2 and st[e.status]:find('short') then local o={} for i=1,3 do local v=e.get_inventory(i) if v then for _,c in pairs(v.get_contents()) do o[#o+1]=c.name:sub(1,14)..'='..c.count end end end for f,n in pairs(e.get_fluid_contents()) do o[#o+1]=f..'='..math.floor(n) end q.ex[#q.ex+1]=math.floor(e.position.x)..','..math.floor(e.position.y)..'['..table.concat(o,' ')..']' end end
+for k,q in pairs(t) do rcon.print(k..' x'..q.n..' made '..q.made..' '..serpent.line(q.st)..' '..table.concat(q.ex,' ')) end
+local g={} for _,e in pairs(s.find_entities_filtered{type='entity-ghost',area={{a[1]+0,a[2]+0},{a[3]+0,a[4]+0}}}) do g[e.ghost_name]=(g[e.ghost_name] or 0)+1 end rcon.print('ghosts '..serpent.line(g))

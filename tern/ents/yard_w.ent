@@ -1,0 +1,24 @@
+pipe-to-ground 106,-24 W
+pipe-to-ground 116,-24 E
+pipe-to-ground 117,-24 W
+pipe-to-ground 126,-24 E
+pipe 127,-24
+pipe-to-ground 127,-23 N
+pipe-to-ground 127,-13 S
+pipe-to-ground 127,-12 N
+pipe-to-ground 127,-2 S
+pipe-to-ground 127,-1 N
+pipe-to-ground 127,3 S
+pipe 127,4
+pipe-to-ground 127,5 N
+pipe-to-ground 127,15 S
+pipe-to-ground 127,16 N
+pipe-to-ground 127,26 S
+pipe-to-ground 127,27 N
+pipe-to-ground 127,37 S
+pipe-to-ground 127,38 N
+pipe-to-ground 127,44 S
+pipe 127,45
+pipe-to-ground 127,46 N
+pipe-to-ground 127,48 S
+pipe 127,49

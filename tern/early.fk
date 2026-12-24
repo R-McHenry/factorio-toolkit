@@ -1,0 +1,102 @@
+# early.fk: the pieces of the first minutes, robot-fed or fed by nothing but their drills.
+import Furnace, BurnerDrill, Chest, Assembler, Lab, Requester from "machines.fk"
+
+# four furnaces round one provider chest: plates go straight from furnace to network
+module Kiln<recipe, fuel = coal, chest = passive-provider-chest> box (-3, -3) (3, 3) {
+  h = Literal<file="ents/kiln.ent"> @(0, 0)
+  c = Chest<entity=$chest> @(0, 0)
+  n = Furnace<recipe=$recipe, fuel=$fuel> @(0, -2)
+  s = Furnace<recipe=$recipe, fuel=$fuel> @(0, 3)
+  e = Furnace<recipe=$recipe, fuel=$fuel> @(3, 0)
+  w = Furnace<recipe=$recipe, fuel=$fuel> @(-2, 0)
+}
+
+# a kiln with a burner drill dropping ore into each furnace
+module MineKiln<recipe, ore, fuel = coal, chest = storage-chest> box (-5, -5) (5, 5) {
+  k = Kiln<recipe=$recipe, fuel=$fuel, chest=$chest> @(0, 0)
+  dn = BurnerDrill<item=$ore, fuel=$fuel> @(-1, -5, rot 2)
+  ds = BurnerDrill<item=$ore, fuel=$fuel> @(0, 5)
+  de = BurnerDrill<item=$ore, fuel=$fuel> @(5, -1, rot 3)
+  dw = BurnerDrill<item=$ore, fuel=$fuel> @(-5, 0, rot 1)
+}
+
+# three burner drills dropping straight into one provider chest (the west side stays open)
+module Pit<ore, fuel = coal> box (-1, -2) (2, 2) {
+  c = Chest<entity=storage-chest> @(0, 0)
+  dn = BurnerDrill<item=$ore, fuel=$fuel> @(-1, -2, rot 2)
+  de = BurnerDrill<item=$ore, fuel=$fuel> @(2, -1, rot 3)
+  ds = BurnerDrill<item=$ore, fuel=$fuel> @(1, 2)
+}
+
+# one machine fed by robots, its product in a provider
+module Maker<recipe, entity = assembling-machine-1, hand = fast-inserter> box (0, -1) (6, 1) {
+  h = Literal<file="ents/maker.ent", hand=$hand> @(0, 0)
+  req = Chest<entity=requester-chest> @(0, 0)
+  m = Assembler<entity=$entity, recipe=$recipe> @(3, 0)
+  out = Chest<entity=passive-provider-chest> @(6, 0)
+}
+
+module Dock<entity = roboport> box (-2, -2) (1, 1) {
+  m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
+}
+
+# a pair of burner drills on the ore, each dropping into a furnace that hands onto a plate belt
+# running north between them: two rows tall, for a Stack along the belt
+module KilnPair<recipe, ore, fuel = coal> box (-5, -1) (5, 0) {
+  b = Literal<file="ents/kilnpair.ent"> @(0, 0)
+  fw = Furnace<recipe=$recipe, fuel=$fuel> @(-2, 0)
+  fe = Furnace<recipe=$recipe, fuel=$fuel> @(3, 0)
+  dw = BurnerDrill<item=$ore, fuel=$fuel> @(-5, 0, rot 1)
+  de = BurnerDrill<item=$ore, fuel=$fuel> @(5, -1, rot 3)
+  port p_in: in $recipe @(0, 0, s)
+  port p_out: out $recipe @(0, -1, n)
+  net p: p_in, fw.take, fe.take -> p_out
+}
+
+# one requester chest feeding four labs
+module LabHub<item = automation-science-pack, count = 8> box (-4, -4) (4, 4) {
+  r = Literal<file="ents/requester.ent", item=$item, count=$count> @(0, 0)
+  h = Literal<file="ents/labhub.ent"> @(0, 0)
+  n = Lab @(0, -3)
+  s = Lab @(0, 3)
+  e = Lab @(3, 0)
+  w = Lab @(-3, 0)
+}
+
+# plates off a passing belt into the network while it holds fewer than `limit`: a hand north of the chest
+module Tap<item, limit = 200, hand = inserter> box (0, 0) (0, 1) {
+  h = Literal<file="ents/tap.ent", hand=$hand> @(0, 0)
+  set hand: connect_to_logistic_network = true
+  set hand: logistic_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+}
+
+# the same off a belt that carries more than one thing
+module TapF<item, limit = 200, hand = inserter> box (0, 0) (0, 1) {
+  h = Literal<file="ents/tap.ent", hand=$hand> @(0, 0)
+  set hand: use_filters = true
+  set hand: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set hand: connect_to_logistic_network = true
+  set hand: logistic_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+}
+
+# circuits for the network from robots' copper and iron: the cable goes straight across
+module CableCircuit<limit = 200, entity = assembling-machine-1, hand = inserter> box (0, -1) (6, 5) {
+  h = Literal<file="ents/cc.ent", hand=$hand> @(0, 0)
+  rc = Requester<item=copper-plate, count=40> @(0, 0)
+  w = Assembler<entity=$entity, recipe=copper-cable> @(3, 0)
+  rf = Requester<item=iron-plate, count=20> @(0, 4)
+  m = Assembler<entity=$entity, recipe=electronic-circuit> @(3, 4)
+  out = Chest<entity=passive-provider-chest> @(6, 4)
+  set hout: connect_to_logistic_network = true
+  set hout: logistic_condition = {first_signal: {type: item, name: electronic-circuit}, comparator: "<", constant: $limit}
+}
+
+# two robot-fed machines round one requester, a chest at either end
+module Duo<recipe, req, entity = assembling-machine-1, hand = inserter, chest = storage-chest> box (0, -1) (12, 1) {
+  h = Literal<file="ents/duo.ent", hand=$hand> @(0, 0)
+  w = Assembler<entity=$entity, recipe=$recipe> @(3, 0)
+  ow = Chest<entity=$chest> @(0, 0)
+  e = Assembler<entity=$entity, recipe=$recipe> @(9, 0)
+  oe = Chest<entity=$chest> @(12, 0)
+  set ra: request_filters = $req
+}

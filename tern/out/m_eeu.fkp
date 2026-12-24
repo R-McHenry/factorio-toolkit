@@ -1,0 +1,5 @@
+fkp 3 m_eeu
+e m0 assembling-machine-2 176,35 S recipe=electric-engine-unit items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m1 assembling-machine-2 172,35 S recipe=electric-engine-unit items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m2 assembling-machine-2 168,35 S recipe=electric-engine-unit items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m3 assembling-machine-2 164,35 S recipe=electric-engine-unit items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'

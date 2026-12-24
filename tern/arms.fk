@@ -1,0 +1,19 @@
+# arms.fk: rounds and turrets off a belt of iron. Out of asking chests they took three hundred plates and gears a minute, one to a flight, and
+# all fifty carriers were in the air for them from 48m to 80m: every load of the spider's left on its clock, half empty. (One giving chest for both: chests
+# of that kind come at 80m, and the block takes over the pair that stood at the maker it replaces)
+import Assembler, Chest from "machines.fk"
+module ArmsCell<turrets = 60, rounds = 200> box (-1, -3) (11, 3) {
+  h = Literal<file="ents/turcell.ent"> @(0, 0)
+  g = Assembler<entity=assembling-machine-2, recipe=iron-gear-wheel> @(0, 0)
+  t = Assembler<entity=assembling-machine-2, recipe=gun-turret> @(4, 0)
+  m = Assembler<entity=assembling-machine-2, recipe=firearm-magazine> @(10, 0)
+  c = Chest<entity=passive-provider-chest> @(7, 0)
+  set h/req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: copper-plate, quality: normal, comparator: "=", count: 40}]}]}
+  set h/hout: connect_to_logistic_network = true
+  set h/hout: logistic_condition = {first_signal: {type: item, name: gun-turret}, comparator: "<", constant: $turrets}
+  set h/hm: connect_to_logistic_network = true
+  set h/hm: logistic_condition = {first_signal: {type: item, name: firearm-magazine}, comparator: "<", constant: $rounds}
+  port fe_in: in iron-plate @(11, 3, e)
+  net fe: fe_in -> g.feed, t.feed, m.feed rate=2/s
+  net gears: g.take -> t.feed
+}

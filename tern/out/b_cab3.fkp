@@ -1,0 +1,9 @@
+fkp 3 b_cab3
+inst h literal origin 94,27 rot 2
+inst m module origin 94,27 rot 0 box -1,-1,1,1
+inst m/m literal origin 94,27 rot 0
+cover power
+cover stands
+e h/back fast-inserter 94,25 S
+e h/far long-handed-inserter 95,25
+e m/m/m assembling-machine-2 94,27 recipe=copper-cable

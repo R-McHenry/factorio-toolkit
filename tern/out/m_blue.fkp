@@ -1,0 +1,13 @@
+fkp 3 m_blue
+e m0 assembling-machine-2 86,-6 recipe=chemical-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m1 assembling-machine-2 89,-6 recipe=chemical-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m2 assembling-machine-2 92,-6 recipe=chemical-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m3 assembling-machine-2 95,-6 recipe=chemical-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m4 assembling-machine-2 98,-6 recipe=chemical-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m5 assembling-machine-2 101,-6 recipe=chemical-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m6 assembling-machine-2 86,1 S recipe=chemical-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m7 assembling-machine-2 89,1 S recipe=chemical-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m8 assembling-machine-2 92,1 S recipe=chemical-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m9 assembling-machine-2 95,1 S recipe=chemical-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m10 assembling-machine-2 98,1 S recipe=chemical-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m11 assembling-machine-2 101,1 S recipe=chemical-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'

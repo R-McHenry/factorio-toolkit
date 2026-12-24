@@ -1,0 +1,4 @@
+# a casting foundry, facing as its module does, with a hand and a chest of the network's at its west side
+m: foundry 0,0 recipe=$recipe
+hout: fast-inserter -3,1 E
+c: passive-provider-chest -4,1

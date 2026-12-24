@@ -1,0 +1,14 @@
+asteroid-collector working 3
+assembling-machine-2 item_ingredient_shortage 2
+fast-inserter waiting_for_source_items 2
+medium-electric-pole nil 7
+inserter waiting_for_source_items 8
+space-platform-hub working 1
+fast-inserter disabled_by_control_behavior 1
+solar-panel working 6
+electric-furnace no_ingredients 1
+inserter disabled_by_control_behavior 2
+crusher item_ingredient_shortage 2
+crusher full_output 1
+inserter waiting_for_space_in_destination 1
+inserter working 1

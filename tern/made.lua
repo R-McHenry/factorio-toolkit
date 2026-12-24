@@ -1,0 +1,1 @@
+local s=game.surfaces[1] local f=game.forces.player.get_item_production_statistics(s) local o={} for n,c in pairs(f.input_counts) do if c>4 then o[#o+1]={c,n..' '..c..'/'..math.floor(f.output_counts[n] or 0)} end end table.sort(o,function(a,b) return a[1]>b[1] end) local t={} for i=1,math.min(#o,40) do t[#t+1]=o[i][2] end rcon.print(table.concat(t,'; '))

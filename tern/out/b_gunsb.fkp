@@ -1,0 +1,7 @@
+fkp 3 b_gunsb
+inst l literal origin 0,0 rot 0
+e l/1 gun-turret -34,62
+e l/2 gun-turret -34,64
+e l/3 gun-turret -32,62
+e l/4 gun-turret -34,66
+e l/5 gun-turret -32,64

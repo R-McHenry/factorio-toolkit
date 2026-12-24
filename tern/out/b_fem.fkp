@@ -1,0 +1,79 @@
+fkp 3 b_fem
+inst m1 stack origin -20,88 rot 0
+inst m1/0 module origin -20,88 rot 0 box -3,-6,3,0
+inst m1/0/c literal origin -20,88 rot 0
+inst m2 stack origin -34,77 rot 0
+inst m2/0 module origin -34,77 rot 0 box -3,-6,3,0
+inst m2/0/c literal origin -34,77 rot 0
+inst m2/1 module origin -34,84 rot 0 box -3,-6,3,0
+inst m2/1/c literal origin -34,84 rot 0
+inst r literal origin 0,0 rot 0
+net m2/mate0.0
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p105
+w 0 copper +power/p0 m2/0/c/p
+w 0 copper +stands/p28 +stands/p29
+w 0 copper +stands/p29 +stands/p31
+w 0 copper +stands/p87 +stands/p106
+w 0 copper +stands/p87 m1/0/c/p
+w 0 copper +stands/p106 +stands/p107
+w 0 copper +stands/p109 +stands/p115
+w 0 copper m2/0/c/p m2/1/c/p
+e +power/p0 small-electric-pole -32,68 power=0
+e +stands/p28 medium-electric-pole -8,73
+e +stands/p29 medium-electric-pole -8,81
+e +stands/p31 medium-electric-pole -8,83
+e +stands/p83 small-electric-pole -30,59
+e +stands/p87 small-electric-pole -19,78
+e +stands/p105 small-electric-pole -26,71
+e +stands/p106 small-electric-pole -26,78
+e +stands/p107 small-electric-pole -26,85
+e +stands/p109 small-electric-pole -22,57
+e +stands/p115 small-electric-pole -25,57
+e m1/0/c/1 transport-belt -20,88
+e m1/0/c/2 transport-belt -20,87
+e m1/0/c/3 transport-belt -20,86
+e m1/0/c/4 transport-belt -20,85
+e m1/0/c/5 transport-belt -20,84
+e m1/0/c/6 transport-belt -20,83
+e m1/0/c/7 transport-belt -20,82
+e m1/0/c/e1 electric-mining-drill -18,87 W
+e m1/0/c/e2 electric-mining-drill -18,83 W
+e m1/0/c/p small-electric-pole -19,85
+e m1/0/c/w1 electric-mining-drill -22,87 E
+e m1/0/c/w2 electric-mining-drill -22,83 E
+e m2/0/c/1 transport-belt -34,77
+e m2/0/c/2 transport-belt -34,76
+e m2/0/c/3 transport-belt -34,75
+e m2/0/c/4 transport-belt -34,74
+e m2/0/c/5 transport-belt -34,73
+e m2/0/c/6 transport-belt -34,72
+e m2/0/c/7 transport-belt -34,71
+e m2/0/c/e1 electric-mining-drill -32,76 W
+e m2/0/c/e2 electric-mining-drill -32,72 W
+e m2/0/c/p small-electric-pole -33,74
+e m2/0/c/w1 electric-mining-drill -36,76 E
+e m2/0/c/w2 electric-mining-drill -36,72 E
+e m2/1/c/1 transport-belt -34,84
+e m2/1/c/2 transport-belt -34,83
+e m2/1/c/3 transport-belt -34,82
+e m2/1/c/4 transport-belt -34,81
+e m2/1/c/5 transport-belt -34,80
+e m2/1/c/6 transport-belt -34,79
+e m2/1/c/7 transport-belt -34,78
+e m2/1/c/e1 electric-mining-drill -32,83 W
+e m2/1/c/e2 electric-mining-drill -32,79 W
+e m2/1/c/p small-electric-pole -33,81
+e m2/1/c/w1 electric-mining-drill -36,83 E
+e m2/1/c/w2 electric-mining-drill -36,79 E
+e r/1 transport-belt -34,70
+e r/2 transport-belt -34,69
+e r/3 transport-belt -34,68
+e r/4 transport-belt -34,67 E
+e r/5 transport-belt -33,67 E
+e r/6 transport-belt -32,67 E
+e r/7 transport-belt -31,67 E
+e r/8 transport-belt -30,67 E
+e r/9 transport-belt -29,67 E
+e r/10 transport-belt -28,67 E

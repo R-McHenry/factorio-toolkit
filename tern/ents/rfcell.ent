@@ -1,0 +1,3 @@
+# solid fuel from the plant into the rocket fuel machine, and that into the chest (an inserter faces the side it picks from)
+inserter 2,0 E
+inserter -2,0 E

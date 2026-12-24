@@ -1,0 +1,4 @@
+# two kilns for the kit's ore, loaded by robots
+import Kiln from "early.fk"
+k1 = Kiln<recipe=iron-plate, chest=storage-chest> @(1, -4)
+k2 = Kiln<recipe=iron-plate, chest=storage-chest> @(1, -12)

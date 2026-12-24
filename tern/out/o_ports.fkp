@@ -1,0 +1,90 @@
+fkp 3 o_ports
+inst r4 module origin 3,4 rot 0 box -2,-2,1,1
+inst r4/m literal origin 3,4 rot 0
+inst r6 module origin 24,7 rot 0 box -2,-2,1,1
+inst r6/m literal origin 24,7 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +stands/p27
+w 0 copper +power/p1 +stands/p33
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p2 +stands/p32
+w 0 copper +power/p3 +stands/p1
+w 0 copper +stands/p0 +stands/p1
+w 0 copper +stands/p0 +stands/p2
+w 0 copper +stands/p0 +stands/p6
+w 0 copper +stands/p1 +stands/p3
+w 0 copper +stands/p2 +stands/p3
+w 0 copper +stands/p2 +stands/p4
+w 0 copper +stands/p3 +stands/p5
+w 0 copper +stands/p4 +stands/p5
+w 0 copper +stands/p4 +stands/p23
+w 0 copper +stands/p6 +stands/p13
+w 0 copper +stands/p7 +stands/p8
+w 0 copper +stands/p8 +stands/p9
+w 0 copper +stands/p9 +stands/p10
+w 0 copper +stands/p10 +stands/p11
+w 0 copper +stands/p11 +stands/p12
+w 0 copper +stands/p12 +stands/p13
+w 0 copper +stands/p14 +stands/p15
+w 0 copper +stands/p15 +stands/p16
+w 0 copper +stands/p16 +stands/p17
+w 0 copper +stands/p17 +stands/p18
+w 0 copper +stands/p18 +stands/p19
+w 0 copper +stands/p19 +stands/p22
+w 0 copper +stands/p19 +stands/p24
+w 0 copper +stands/p19 +stands/p25
+w 0 copper +stands/p20 +stands/p21
+w 0 copper +stands/p20 +stands/p22
+w 0 copper +stands/p21 +stands/p23
+w 0 copper +stands/p21 +stands/p26
+w 0 copper +stands/p28 +stands/p29
+w 0 copper +stands/p28 +stands/p30
+w 0 copper +stands/p29 +stands/p31
+w 0 copper +stands/p30 +stands/p35
+w 0 copper +stands/p32 +stands/p33
+w 0 copper +stands/p33 +stands/p34
+w 0 copper +stands/p34 +stands/p35
+e +power/p0 medium-electric-pole 9,50 power=0
+e +power/p1 medium-electric-pole 5,48 power=0
+e +power/p2 medium-electric-pole -3,28 power=0
+e +power/p3 medium-electric-pole 2,21 power=0
+e +stands/p0 medium-electric-pole 10,14
+e +stands/p1 medium-electric-pole 10,18
+e +stands/p2 medium-electric-pole 14,14
+e +stands/p3 medium-electric-pole 14,18
+e +stands/p4 medium-electric-pole 21,13
+e +stands/p5 medium-electric-pole 21,17
+e +stands/p6 medium-electric-pole 8,11
+e +stands/p7 medium-electric-pole -25,-33
+e +stands/p8 medium-electric-pole -21,-25
+e +stands/p9 medium-electric-pole -17,-20
+e +stands/p10 medium-electric-pole -11,-14
+e +stands/p11 medium-electric-pole -6,-7
+e +stands/p12 medium-electric-pole -2,1
+e +stands/p13 medium-electric-pole 4,6
+e +stands/p14 medium-electric-pole -28,-25
+e +stands/p15 medium-electric-pole -28,-17
+e +stands/p16 medium-electric-pole -25,-11
+e +stands/p17 medium-electric-pole -17,-9
+e +stands/p18 medium-electric-pole -8,-9
+e +stands/p19 medium-electric-pole 0,-8
+e +stands/p20 medium-electric-pole 11,-4
+e +stands/p21 medium-electric-pole 19,-4
+e +stands/p22 medium-electric-pole 6,-8
+e +stands/p23 medium-electric-pole 21,4
+e +stands/p24 medium-electric-pole 2,-10
+e +stands/p25 medium-electric-pole 2,-6
+e +stands/p26 medium-electric-pole 23,-5
+e +stands/p27 medium-electric-pole 17,54
+e +stands/p28 medium-electric-pole -8,73
+e +stands/p29 medium-electric-pole -8,81
+e +stands/p30 medium-electric-pole -8,71
+e +stands/p31 medium-electric-pole -8,83
+e +stands/p32 medium-electric-pole -3,37
+e +stands/p33 medium-electric-pole -3,46
+e +stands/p34 medium-electric-pole -3,55
+e +stands/p35 medium-electric-pole -3,64
+e r4/m/m roboport 3,4
+e r6/m/m roboport 24,7

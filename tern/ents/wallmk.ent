@@ -1,0 +1,7 @@
+wi: inserter 67,-16 W
+transport-belt 68,-16 E
+transport-belt 69,-16 E
+inserter 70,-16 W
+wo: inserter 72,-18 S
+storage-chest 72,-19
+small-electric-pole 71,-18

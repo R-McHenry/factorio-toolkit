@@ -1,0 +1,59 @@
+fkp 3 o_mall_b
+inst am2 module origin 37,46 rot 2 box -1,-2,1,2
+inst am2/h literal origin 37,46 rot 2
+inst am2/m module origin 37,46 rot 2 box -1,-1,1,1
+inst am2/m/m literal origin 37,46 rot 2
+inst b_sp module origin 31,39 rot 2 box 0,0,0,0
+inst b_sp/p literal origin 31,39 rot 2
+inst b_ug module origin 35,39 rot 0 box 0,0,0,0
+inst b_ug/p literal origin 35,39 rot 0
+inst belt2 module origin 29,46 rot 2 box -1,-2,1,2
+inst belt2/h literal origin 29,46 rot 2
+inst belt2/m module origin 29,46 rot 2 box -1,-1,1,1
+inst belt2/m/m literal origin 29,46 rot 2
+inst cu literal origin 0,0 rot 0
+inst g3 module origin 17,39 rot 0 box -1,-1,1,2
+inst g3/h literal origin 17,39 rot 0
+inst g3/m module origin 17,39 rot 0 box -1,-1,1,1
+inst g3/m/m literal origin 17,39 rot 0
+inst gt module origin 44,42 rot 3 box 0,0,0,1
+inst gt/h literal origin 44,42 rot 3
+inst inj literal origin 0,0 rot 0
+inst ins2 module origin 33,46 rot 2 box -1,-3,1,2
+inst ins2/c module origin 33,49 rot 2 box 0,0,0,0
+inst ins2/c/m literal origin 33,49 rot 2
+inst ins2/h literal origin 33,46 rot 2
+inst ins2/m module origin 33,46 rot 2 box -1,-1,1,1
+inst ins2/m/m literal origin 33,46 rot 2
+inst links literal origin 0,0 rot 0
+inst long module origin 21,46 rot 2 box -1,-2,1,2
+inst long/h literal origin 21,46 rot 2
+inst long/m module origin 21,46 rot 2 box -1,-1,1,1
+inst long/m/m literal origin 21,46 rot 2
+inst p3 module origin 23,46 rot 2 box 0,0,0,0
+inst p3/p literal origin 23,46 rot 2
+inst split module origin 29,39 rot 0 box -1,-2,1,2
+inst split/h literal origin 29,39 rot 0
+inst split/m module origin 29,39 rot 0 box -1,-1,1,1
+inst split/m/m literal origin 29,39 rot 0
+inst ug module origin 37,39 rot 0 box -1,-2,1,2
+inst ug/h literal origin 37,39 rot 0
+inst ug/m module origin 37,39 rot 0 box -1,-1,1,1
+inst ug/m/m literal origin 37,39 rot 0
+cover power
+cover stands
+e cu/15 transport-belt 3,34 S
+e cu/16 transport-belt 3,35 S
+e cu/17 transport-belt 3,36 S
+e cu/18 transport-belt 3,37 S
+e cu/19 transport-belt 3,38 S
+e cu/20 transport-belt 3,39 S
+e cu/21 transport-belt 3,40 S
+e cu/22 transport-belt 3,41 S
+e cu/23 transport-belt 3,42 S
+e cu/24 transport-belt 3,43 S
+e cu/25 transport-belt 3,44 S
+e cu/26 transport-belt 3,45 E
+e cu/27 transport-belt 4,45 E
+e cu/28 transport-belt 5,45 E
+e cu/29 transport-belt 6,45 E

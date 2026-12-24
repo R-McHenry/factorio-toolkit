@@ -1,0 +1,3 @@
+hin: $hand -1,2 S
+hin2: $hand 0,2 S
+hout: $back 1,2 N

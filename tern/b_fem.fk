@@ -1,0 +1,6 @@
+# more ore for the first two iron columns, whose 48 furnaces eat 900 a minute and whose 20 drills dig 600:
+# a third cell under the first mine, and a column of two west of the second, joining its road from the side
+import MineCell from "grow.fk"
+m1 = Stack<cell=MineCell, ore=iron-ore, n=1, along=s> @(-20, 88)
+m2 = Stack<cell=MineCell, ore=iron-ore, n=2, along=s> @(-34, 77)
+r = Literal<file="ents/fem.ent"> @(0, 0)

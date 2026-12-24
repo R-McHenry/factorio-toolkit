@@ -1,0 +1,337 @@
+fkp 3 b_steel
+inst east stack origin 41,94 rot 0
+inst east/0 module origin 41,94 rot 0 box 0,-1,5,0
+inst east/0/c literal origin 41,94 rot 0
+inst east/0/f module origin 44,94 rot 0 box -1,-1,0,0
+inst east/0/f/m literal origin 44,94 rot 0
+inst east/1 module origin 41,92 rot 0 box 0,-1,5,0
+inst east/1/c literal origin 41,92 rot 0
+inst east/1/f module origin 44,92 rot 0 box -1,-1,0,0
+inst east/1/f/m literal origin 44,92 rot 0
+inst east/2 module origin 41,90 rot 0 box 0,-1,5,0
+inst east/2/c literal origin 41,90 rot 0
+inst east/2/f module origin 44,90 rot 0 box -1,-1,0,0
+inst east/2/f/m literal origin 44,90 rot 0
+inst east/3 module origin 41,88 rot 0 box 0,-1,5,0
+inst east/3/c literal origin 41,88 rot 0
+inst east/3/f module origin 44,88 rot 0 box -1,-1,0,0
+inst east/3/f/m literal origin 44,88 rot 0
+inst east/4 module origin 41,86 rot 0 box 0,-1,5,0
+inst east/4/c literal origin 41,86 rot 0
+inst east/4/f module origin 44,86 rot 0 box -1,-1,0,0
+inst east/4/f/m literal origin 44,86 rot 0
+inst east/5 module origin 41,84 rot 0 box 0,-1,5,0
+inst east/5/c literal origin 41,84 rot 0
+inst east/5/f module origin 44,84 rot 0 box -1,-1,0,0
+inst east/5/f/m literal origin 44,84 rot 0
+inst east/6 module origin 41,82 rot 0 box 0,-1,5,0
+inst east/6/c literal origin 41,82 rot 0
+inst east/6/f module origin 44,82 rot 0 box -1,-1,0,0
+inst east/6/f/m literal origin 44,82 rot 0
+inst east/7 module origin 41,80 rot 0 box 0,-1,5,0
+inst east/7/c literal origin 41,80 rot 0
+inst east/7/f module origin 44,80 rot 0 box -1,-1,0,0
+inst east/7/f/m literal origin 44,80 rot 0
+inst east/8 module origin 41,78 rot 0 box 0,-1,5,0
+inst east/8/c literal origin 41,78 rot 0
+inst east/8/f module origin 44,78 rot 0 box -1,-1,0,0
+inst east/8/f/m literal origin 44,78 rot 0
+inst east/9 module origin 41,76 rot 0 box 0,-1,5,0
+inst east/9/c literal origin 41,76 rot 0
+inst east/9/f module origin 44,76 rot 0 box -1,-1,0,0
+inst east/9/f/m literal origin 44,76 rot 0
+inst east/10 module origin 41,74 rot 0 box 0,-1,5,0
+inst east/10/c literal origin 41,74 rot 0
+inst east/10/f module origin 44,74 rot 0 box -1,-1,0,0
+inst east/10/f/m literal origin 44,74 rot 0
+inst east/11 module origin 41,72 rot 0 box 0,-1,5,0
+inst east/11/c literal origin 41,72 rot 0
+inst east/11/f module origin 44,72 rot 0 box -1,-1,0,0
+inst east/11/f/m literal origin 44,72 rot 0
+inst inn literal origin 0,0 rot 0
+inst out literal origin 0,0 rot 0
+inst tap module origin 35,75 rot 1 box 0,0,0,1
+inst tap/h literal origin 35,75 rot 1
+inst west stack origin 41,94 rot 0
+inst west/0 module origin 41,94 rot 0 box -5,-1,-1,0
+inst west/0/c literal origin 41,94 rot 0
+inst west/0/f module origin 39,94 rot 0 box -1,-1,0,0
+inst west/0/f/m literal origin 39,94 rot 0
+inst west/1 module origin 41,92 rot 0 box -5,-1,-1,0
+inst west/1/c literal origin 41,92 rot 0
+inst west/1/f module origin 39,92 rot 0 box -1,-1,0,0
+inst west/1/f/m literal origin 39,92 rot 0
+inst west/2 module origin 41,90 rot 0 box -5,-1,-1,0
+inst west/2/c literal origin 41,90 rot 0
+inst west/2/f module origin 39,90 rot 0 box -1,-1,0,0
+inst west/2/f/m literal origin 39,90 rot 0
+inst west/3 module origin 41,88 rot 0 box -5,-1,-1,0
+inst west/3/c literal origin 41,88 rot 0
+inst west/3/f module origin 39,88 rot 0 box -1,-1,0,0
+inst west/3/f/m literal origin 39,88 rot 0
+inst west/4 module origin 41,86 rot 0 box -5,-1,-1,0
+inst west/4/c literal origin 41,86 rot 0
+inst west/4/f module origin 39,86 rot 0 box -1,-1,0,0
+inst west/4/f/m literal origin 39,86 rot 0
+inst west/5 module origin 41,84 rot 0 box -5,-1,-1,0
+inst west/5/c literal origin 41,84 rot 0
+inst west/5/f module origin 39,84 rot 0 box -1,-1,0,0
+inst west/5/f/m literal origin 39,84 rot 0
+inst west/6 module origin 41,82 rot 0 box -5,-1,-1,0
+inst west/6/c literal origin 41,82 rot 0
+inst west/6/f module origin 39,82 rot 0 box -1,-1,0,0
+inst west/6/f/m literal origin 39,82 rot 0
+inst west/7 module origin 41,80 rot 0 box -5,-1,-1,0
+inst west/7/c literal origin 41,80 rot 0
+inst west/7/f module origin 39,80 rot 0 box -1,-1,0,0
+inst west/7/f/m literal origin 39,80 rot 0
+inst west/8 module origin 41,78 rot 0 box -5,-1,-1,0
+inst west/8/c literal origin 41,78 rot 0
+inst west/8/f module origin 39,78 rot 0 box -1,-1,0,0
+inst west/8/f/m literal origin 39,78 rot 0
+inst west/9 module origin 41,76 rot 0 box -5,-1,-1,0
+inst west/9/c literal origin 41,76 rot 0
+inst west/9/f module origin 39,76 rot 0 box -1,-1,0,0
+inst west/9/f/m literal origin 39,76 rot 0
+inst west/10 module origin 41,74 rot 0 box -5,-1,-1,0
+inst west/10/c literal origin 41,74 rot 0
+inst west/10/f module origin 39,74 rot 0 box -1,-1,0,0
+inst west/10/f/m literal origin 39,74 rot 0
+inst west/11 module origin 41,72 rot 0 box -5,-1,-1,0
+inst west/11/c literal origin 41,72 rot 0
+inst west/11/f module origin 39,72 rot 0 box -1,-1,0,0
+inst west/11/f/m literal origin 39,72 rot 0
+net east/mate0.0
+net east/mate0.1
+net east/mate0.2
+net east/mate0.3
+net east/mate0.4
+net east/mate0.5
+net east/mate0.6
+net east/mate0.7
+net east/mate0.8
+net east/mate0.9
+net east/mate0.10
+net west/mate0.0
+net west/mate0.1
+net west/mate0.2
+net west/mate0.3
+net west/mate0.4
+net west/mate0.5
+net west/mate0.6
+net west/mate0.7
+net west/mate0.8
+net west/mate0.9
+net west/mate0.10
+e east/0/c/1 transport-belt 41,94 S
+e east/0/c/2 transport-belt 41,93 S
+e east/0/c/5 transport-belt 46,94
+e east/0/c/6 transport-belt 46,93
+e east/0/c/hi inserter 42,94 W
+e east/0/c/ho inserter 45,94 W
+e east/0/f/m/m stone-furnace 44,94 recipe=steel-plate fuel=coal
+e east/1/c/1 transport-belt 41,92 S
+e east/1/c/2 transport-belt 41,91 S
+e east/1/c/5 transport-belt 46,92
+e east/1/c/6 transport-belt 46,91
+e east/1/c/hi inserter 42,92 W
+e east/1/c/ho inserter 45,92 W
+e east/1/f/m/m stone-furnace 44,92 recipe=steel-plate fuel=coal
+e east/2/c/1 transport-belt 41,90 S
+e east/2/c/2 transport-belt 41,89 S
+e east/2/c/5 transport-belt 46,90
+e east/2/c/6 transport-belt 46,89
+e east/2/c/hi inserter 42,90 W
+e east/2/c/ho inserter 45,90 W
+e east/2/f/m/m stone-furnace 44,90 recipe=steel-plate fuel=coal
+e east/3/c/1 transport-belt 41,88 S
+e east/3/c/2 transport-belt 41,87 S
+e east/3/c/5 transport-belt 46,88
+e east/3/c/6 transport-belt 46,87
+e east/3/c/hi inserter 42,88 W
+e east/3/c/ho inserter 45,88 W
+e east/3/f/m/m stone-furnace 44,88 recipe=steel-plate fuel=coal
+e east/4/c/1 transport-belt 41,86 S
+e east/4/c/2 transport-belt 41,85 S
+e east/4/c/5 transport-belt 46,86
+e east/4/c/6 transport-belt 46,85
+e east/4/c/hi inserter 42,86 W
+e east/4/c/ho inserter 45,86 W
+e east/4/f/m/m stone-furnace 44,86 recipe=steel-plate fuel=coal
+e east/5/c/1 transport-belt 41,84 S
+e east/5/c/2 transport-belt 41,83 S
+e east/5/c/5 transport-belt 46,84
+e east/5/c/6 transport-belt 46,83
+e east/5/c/hi inserter 42,84 W
+e east/5/c/ho inserter 45,84 W
+e east/5/f/m/m stone-furnace 44,84 recipe=steel-plate fuel=coal
+e east/6/c/1 transport-belt 41,82 S
+e east/6/c/2 transport-belt 41,81 S
+e east/6/c/5 transport-belt 46,82
+e east/6/c/6 transport-belt 46,81
+e east/6/c/hi inserter 42,82 W
+e east/6/c/ho inserter 45,82 W
+e east/6/f/m/m stone-furnace 44,82 recipe=steel-plate fuel=coal
+e east/7/c/1 transport-belt 41,80 S
+e east/7/c/2 transport-belt 41,79 S
+e east/7/c/5 transport-belt 46,80
+e east/7/c/6 transport-belt 46,79
+e east/7/c/hi inserter 42,80 W
+e east/7/c/ho inserter 45,80 W
+e east/7/f/m/m stone-furnace 44,80 recipe=steel-plate fuel=coal
+e east/8/c/1 transport-belt 41,78 S
+e east/8/c/2 transport-belt 41,77 S
+e east/8/c/5 transport-belt 46,78
+e east/8/c/6 transport-belt 46,77
+e east/8/c/hi inserter 42,78 W
+e east/8/c/ho inserter 45,78 W
+e east/8/f/m/m stone-furnace 44,78 recipe=steel-plate fuel=coal
+e east/9/c/1 transport-belt 41,76 S
+e east/9/c/2 transport-belt 41,75 S
+e east/9/c/5 transport-belt 46,76
+e east/9/c/6 transport-belt 46,75
+e east/9/c/hi inserter 42,76 W
+e east/9/c/ho inserter 45,76 W
+e east/9/f/m/m stone-furnace 44,76 recipe=steel-plate fuel=coal
+e east/10/c/1 transport-belt 41,74 S
+e east/10/c/2 transport-belt 41,73 S
+e east/10/c/5 transport-belt 46,74
+e east/10/c/6 transport-belt 46,73
+e east/10/c/hi inserter 42,74 W
+e east/10/c/ho inserter 45,74 W
+e east/10/f/m/m stone-furnace 44,74 recipe=steel-plate fuel=coal
+e east/11/c/1 transport-belt 41,72 S
+e east/11/c/2 transport-belt 41,71 S
+e east/11/c/5 transport-belt 46,72
+e east/11/c/6 transport-belt 46,71
+e east/11/c/hi inserter 42,72 W
+e east/11/c/ho inserter 45,72 W
+e east/11/f/m/m stone-furnace 44,72 recipe=steel-plate fuel=coal
+e inn/1 transport-belt 41,67 S
+e inn/2 transport-belt 41,68 S
+e inn/3 transport-belt 41,69 S
+e inn/4 transport-belt 41,70 S
+e inn/5 transport-belt 35,54 S
+e inn/6 transport-belt 35,55 S
+e inn/7 transport-belt 35,56 S
+e inn/8 transport-belt 35,57 S
+e inn/9 transport-belt 35,58 S
+e inn/10 transport-belt 35,59 S
+e inn/11 transport-belt 35,60 S
+e inn/12 transport-belt 35,61 S
+e inn/13 transport-belt 35,62 S
+e inn/14 transport-belt 35,63 S
+e inn/15 transport-belt 35,64 E
+e inn/16 transport-belt 36,64 E
+e inn/17 transport-belt 37,64 E
+e inn/18 transport-belt 38,64 E
+e inn/19 transport-belt 39,64 E
+e inn/20 transport-belt 40,64 E
+e inn/21 transport-belt 41,64 E
+e inn/22 transport-belt 42,64 E
+e inn/23 transport-belt 43,64 S
+e inn/24 transport-belt 43,65 S
+e inn/25 transport-belt 43,66 S
+e inn/26 transport-belt 43,67 W
+e inn/27 transport-belt 42,67 W
+e out/1 transport-belt 36,70 E
+e out/2 transport-belt 37,70 E
+e out/3 transport-belt 38,70 E
+e out/4 transport-belt 39,70 E
+e out/5 underground-belt 40,70 E ug=in
+e out/6 underground-belt 42,70 E ug=out
+e out/7 transport-belt 43,70 E
+e out/8 transport-belt 44,70 E
+e out/9 transport-belt 45,70 E
+e out/10 transport-belt 46,70 E
+e out/11 transport-belt 47,70 E
+e out/12 transport-belt 48,70 E
+e out/13 transport-belt 49,70 E
+e out/14 transport-belt 50,70 E
+e out/15 transport-belt 51,70 E
+e out/16 transport-belt 52,70 E
+e out/17 transport-belt 53,70 E
+e out/18 transport-belt 54,70 E
+e out/19 transport-belt 55,70 E
+e out/20 transport-belt 56,70 E
+e out/21 transport-belt 57,70 E
+e out/22 transport-belt 58,70 E
+e out/23 transport-belt 59,70 E
+e out/24 transport-belt 60,70 E
+e out/25 transport-belt 61,70 E
+e out/26 transport-belt 62,70 E
+e out/27 transport-belt 63,70 E
+e out/28 transport-belt 64,70 E
+e out/29 transport-belt 65,70 E
+e out/30 transport-belt 66,70 E
+e out/31 transport-belt 67,70 E
+e out/32 transport-belt 68,70 E
+e out/33 transport-belt 69,70 E
+e out/34 transport-belt 70,70 E
+e out/35 transport-belt 71,70 E
+e out/36 transport-belt 72,70 E
+e out/37 transport-belt 73,70 E
+e out/38 transport-belt 74,70 E
+e out/39 transport-belt 75,70 E
+e tap/h/2 storage-chest 34,75 E
+e tap/h/hand fast-inserter 35,75 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"steel-plate","type":"item"}}'
+e west/0/c/3 transport-belt 36,94
+e west/0/c/4 transport-belt 36,93
+e west/0/c/hi inserter 40,94 E
+e west/0/c/ho inserter 37,94 E
+e west/0/f/m/m stone-furnace 39,94 recipe=steel-plate fuel=coal
+e west/1/c/3 transport-belt 36,92
+e west/1/c/4 transport-belt 36,91
+e west/1/c/hi inserter 40,92 E
+e west/1/c/ho inserter 37,92 E
+e west/1/f/m/m stone-furnace 39,92 recipe=steel-plate fuel=coal
+e west/2/c/3 transport-belt 36,90
+e west/2/c/4 transport-belt 36,89
+e west/2/c/hi inserter 40,90 E
+e west/2/c/ho inserter 37,90 E
+e west/2/f/m/m stone-furnace 39,90 recipe=steel-plate fuel=coal
+e west/3/c/3 transport-belt 36,88
+e west/3/c/4 transport-belt 36,87
+e west/3/c/hi inserter 40,88 E
+e west/3/c/ho inserter 37,88 E
+e west/3/f/m/m stone-furnace 39,88 recipe=steel-plate fuel=coal
+e west/4/c/3 transport-belt 36,86
+e west/4/c/4 transport-belt 36,85
+e west/4/c/hi inserter 40,86 E
+e west/4/c/ho inserter 37,86 E
+e west/4/f/m/m stone-furnace 39,86 recipe=steel-plate fuel=coal
+e west/5/c/3 transport-belt 36,84
+e west/5/c/4 transport-belt 36,83
+e west/5/c/hi inserter 40,84 E
+e west/5/c/ho inserter 37,84 E
+e west/5/f/m/m stone-furnace 39,84 recipe=steel-plate fuel=coal
+e west/6/c/3 transport-belt 36,82
+e west/6/c/4 transport-belt 36,81
+e west/6/c/hi inserter 40,82 E
+e west/6/c/ho inserter 37,82 E
+e west/6/f/m/m stone-furnace 39,82 recipe=steel-plate fuel=coal
+e west/7/c/3 transport-belt 36,80
+e west/7/c/4 transport-belt 36,79
+e west/7/c/hi inserter 40,80 E
+e west/7/c/ho inserter 37,80 E
+e west/7/f/m/m stone-furnace 39,80 recipe=steel-plate fuel=coal
+e west/8/c/3 transport-belt 36,78
+e west/8/c/4 transport-belt 36,77
+e west/8/c/hi inserter 40,78 E
+e west/8/c/ho inserter 37,78 E
+e west/8/f/m/m stone-furnace 39,78 recipe=steel-plate fuel=coal
+e west/9/c/3 transport-belt 36,76
+e west/9/c/4 transport-belt 36,75
+e west/9/c/hi inserter 40,76 E
+e west/9/c/ho inserter 37,76 E
+e west/9/f/m/m stone-furnace 39,76 recipe=steel-plate fuel=coal
+e west/10/c/3 transport-belt 36,74
+e west/10/c/4 transport-belt 36,73
+e west/10/c/hi inserter 40,74 E
+e west/10/c/ho inserter 37,74 E
+e west/10/f/m/m stone-furnace 39,74 recipe=steel-plate fuel=coal
+e west/11/c/3 transport-belt 36,72
+e west/11/c/4 transport-belt 36,71
+e west/11/c/hi inserter 40,72 E
+e west/11/c/ho inserter 37,72 E
+e west/11/f/m/m stone-furnace 39,72 recipe=steel-plate fuel=coal

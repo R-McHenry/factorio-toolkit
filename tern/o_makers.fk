@@ -1,0 +1,4 @@
+import Maker from "early.fk"
+m1 = Maker<recipe=iron-gear-wheel> @(12, -7)
+m2 = Maker<recipe=copper-cable> @(12, -4)
+m3 = Maker<recipe=stone-furnace> @(12, -1)

@@ -1,0 +1,5 @@
+# the west side of the same column, out on a belt of its own to the bus
+import SmeltW from "grow.fk"
+param rows = 12
+west = Stack<cell=SmeltW, recipe=iron-plate, n=$rows, along=n> @(-11, 58)
+road = Literal<file="ents/fe32.ent"> @(0, 0)

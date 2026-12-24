@@ -1,0 +1,3 @@
+# a second pipe maker half way down the engine row: the last three makers of eleven stood without pipes
+import FarNear from "science.fk"
+pipe = FarNear<entity=assembling-machine-2, recipe=pipe> @(108, 7)

@@ -1,0 +1,131 @@
+fkp 3 o_mall_b
+inst am2 module origin 37,46 rot 2 box -1,-2,1,2
+inst am2/h literal origin 37,46 rot 2
+inst am2/m module origin 37,46 rot 2 box -1,-1,1,1
+inst am2/m/m literal origin 37,46 rot 2
+inst b_sp module origin 31,39 rot 2 box 0,0,0,0
+inst b_sp/p literal origin 31,39 rot 2
+inst b_ug module origin 35,39 rot 0 box 0,0,0,0
+inst b_ug/p literal origin 35,39 rot 0
+inst belt2 module origin 29,46 rot 2 box -1,-2,1,2
+inst belt2/h literal origin 29,46 rot 2
+inst belt2/m module origin 29,46 rot 2 box -1,-1,1,1
+inst belt2/m/m literal origin 29,46 rot 2
+inst cu literal origin 0,0 rot 0
+inst g3 module origin 17,39 rot 0 box -1,-1,1,2
+inst g3/h literal origin 17,39 rot 0
+inst g3/m module origin 17,39 rot 0 box -1,-1,1,1
+inst g3/m/m literal origin 17,39 rot 0
+inst inj literal origin 0,0 rot 0
+inst ins2 module origin 33,46 rot 2 box -1,-3,1,2
+inst ins2/c module origin 33,49 rot 2 box 0,0,0,0
+inst ins2/c/m literal origin 33,49 rot 2
+inst ins2/h literal origin 33,46 rot 2
+inst ins2/m module origin 33,46 rot 2 box -1,-1,1,1
+inst ins2/m/m literal origin 33,46 rot 2
+inst links literal origin 0,0 rot 0
+inst long module origin 21,46 rot 2 box -1,-2,1,2
+inst long/h literal origin 21,46 rot 2
+inst long/m module origin 21,46 rot 2 box -1,-1,1,1
+inst long/m/m literal origin 21,46 rot 2
+inst p3 module origin 23,46 rot 2 box 0,0,0,0
+inst p3/p literal origin 23,46 rot 2
+inst split module origin 29,39 rot 0 box -1,-2,1,2
+inst split/h literal origin 29,39 rot 0
+inst split/m module origin 29,39 rot 0 box -1,-1,1,1
+inst split/m/m literal origin 29,39 rot 0
+inst ug module origin 37,39 rot 0 box -1,-2,1,2
+inst ug/h literal origin 37,39 rot 0
+inst ug/m module origin 37,39 rot 0 box -1,-1,1,1
+inst ug/m/m literal origin 37,39 rot 0
+e am2/h/far long-handed-inserter 36,44
+e am2/h/near inserter 38,44
+e am2/h/near2 inserter 37,44
+e am2/h/out inserter 37,48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e am2/m/m/m assembling-machine-1 37,46 S recipe=electric-mining-drill
+e b_sp/p/hand inserter 31,39 E
+e b_ug/p/hand fast-inserter 35,39 W
+e belt2/h/near long-handed-inserter 30,44
+e belt2/h/near2 long-handed-inserter 28,44
+e belt2/h/out fast-inserter 29,48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"transport-belt","type":"item"}}'
+e belt2/m/m/m assembling-machine-1 29,46 S recipe=transport-belt
+e cu/1 transport-belt 11,25 E
+e cu/2 transport-belt 12,25
+e cu/3 transport-belt 12,24 E
+e cu/4 transport-belt 13,24 S
+e cu/5 underground-belt 13,25 S ug=in
+e cu/6 underground-belt 13,29 S ug=out
+e cu/7 underground-belt 13,30 S ug=in
+e cu/8 underground-belt 13,33 S ug=out
+e cu/9 transport-belt 13,34 W
+e cu/10 transport-belt 12,34 W
+e cu/11 underground-belt 11,34 W ug=in
+e cu/12 underground-belt 9,34 W ug=out
+e cu/13 underground-belt 8,34 W ug=in
+e cu/14 underground-belt 4,34 W ug=out
+e cu/15 transport-belt 3,34 S
+e cu/16 transport-belt 3,35 S
+e cu/17 transport-belt 3,36 S
+e cu/18 transport-belt 3,37 S
+e cu/19 transport-belt 3,38 S
+e cu/20 transport-belt 3,39 S
+e cu/21 transport-belt 3,40 S
+e cu/22 transport-belt 3,41 S
+e cu/23 transport-belt 3,42 S
+e cu/24 transport-belt 3,43 S
+e cu/25 transport-belt 3,44 S
+e cu/26 transport-belt 3,45 E
+e cu/27 transport-belt 4,45 E
+e cu/28 transport-belt 5,45 E
+e cu/29 transport-belt 6,45 E
+e g3/h/hin fast-inserter 16,41 S
+e g3/h/hout fast-inserter 18,41
+e g3/m/m/m assembling-machine-1 17,39 recipe=iron-gear-wheel
+e inj/1 transport-belt 19,33 S
+e inj/2 transport-belt 19,34 S
+e inj/3 transport-belt 19,35 S
+e inj/4 transport-belt 19,36 S
+e inj/5 transport-belt 19,37 S
+e inj/6 transport-belt 19,38 S
+e inj/7 transport-belt 19,39 S
+e inj/8 transport-belt 19,40 S
+e inj/9 transport-belt 19,41 S
+e ins2/c/m/m passive-provider-chest 33,49 S
+e ins2/h/far long-handed-inserter 32,44
+e ins2/h/near inserter 34,44
+e ins2/h/near2 inserter 33,44
+e ins2/h/out inserter 33,48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"inserter","type":"item"}}'
+e ins2/m/m/m assembling-machine-1 33,46 S recipe=inserter
+e links/1 transport-belt 29,36 E
+e links/2 transport-belt 30,36 E
+e links/3 transport-belt 31,36 E
+e links/4 inserter 32,36 W
+e links/5 transport-belt 37,36 W
+e links/6 transport-belt 36,36 W
+e links/7 transport-belt 35,36 W
+e links/8 inserter 34,36 E
+e links/9 transport-belt 21,49 E
+e links/10 transport-belt 22,49 E
+e links/11 transport-belt 23,49 E
+e links/12 inserter 24,49 W
+e links/13 transport-belt 37,49 W
+e links/14 transport-belt 36,49 W
+e links/15 transport-belt 35,49 W
+e links/16 inserter 34,49 E
+e links/17 transport-belt 29,49 W
+e links/18 transport-belt 28,49 W
+e links/19 transport-belt 27,49 W
+e links/20 inserter 26,49 E
+e long/h/near long-handed-inserter 22,44
+e long/h/near2 long-handed-inserter 20,44
+e long/h/out inserter 21,48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+e long/m/m/m assembling-machine-1 21,46 S recipe=long-handed-inserter
+e p3/p/hand inserter 23,46 E
+e split/h/far long-handed-inserter 30,41 S
+e split/h/near inserter 28,41 S
+e split/h/out inserter 29,37 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"splitter","type":"item"}}'
+e split/m/m/m assembling-machine-1 29,39 recipe=splitter
+e ug/h/near inserter 36,41 S
+e ug/h/near2 inserter 38,41 S
+e ug/h/out inserter 37,37 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"underground-belt","type":"item"}}'
+e ug/m/m/m assembling-machine-1 37,39 recipe=underground-belt

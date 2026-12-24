@@ -1,0 +1,62 @@
+transport-belt 255,-35 E
+transport-belt 256,-35 E
+transport-belt 257,-35 E
+transport-belt 258,-35 E
+transport-belt 259,-35 E
+transport-belt 260,-35 E
+transport-belt 261,-35 E
+transport-belt 262,-35 E
+transport-belt 263,-35 E
+transport-belt 264,-35 E
+transport-belt 265,-35 E
+transport-belt 266,-35 E
+transport-belt 267,-35 E
+transport-belt 268,-35 E
+transport-belt 269,-35 E
+transport-belt 270,-35 E
+splitter 272,-39 W
+transport-belt 271,-38 S
+transport-belt 271,-37 S
+transport-belt 271,-36 S
+transport-belt 271,-35 S
+transport-belt 271,-34 S
+transport-belt 271,-33 S
+transport-belt 271,-32 S
+transport-belt 271,-31 S
+transport-belt 271,-30 S
+transport-belt 271,-29 S
+transport-belt 271,-28 S
+transport-belt 271,-27 S
+transport-belt 271,-26 S
+transport-belt 271,-25 S
+transport-belt 271,-24 S
+transport-belt 271,-23 S
+transport-belt 271,-22 S
+transport-belt 271,-21 S
+transport-belt 271,-20 S
+transport-belt 271,-19 S
+transport-belt 271,-18 S
+underground-belt 271,-17 S ug=in
+underground-belt 271,-15 S ug=out
+transport-belt 271,-14 S
+transport-belt 271,-13 S
+transport-belt 271,-12 S
+transport-belt 271,-11 S
+underground-belt 271,-10 S ug=in
+underground-belt 271,-7 S ug=out
+transport-belt 271,-6 S
+transport-belt 271,-5 S
+transport-belt 271,-4 S
+transport-belt 271,-3 S
+transport-belt 271,-2 S
+transport-belt 271,-1 S
+transport-belt 271,0 S
+transport-belt 271,1 S
+transport-belt 271,2 S
+underground-belt 271,3 S ug=in
+underground-belt 271,5 S ug=out
+transport-belt 271,6 S
+transport-belt 271,7 S
+transport-belt 271,8 S
+transport-belt 271,9 S
+transport-belt 271,10 S

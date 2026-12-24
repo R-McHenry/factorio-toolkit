@@ -1,0 +1,223 @@
+fkp 3 b_rfuel
+inst row stack origin 136,92 rot 0
+inst row/0 module origin 136,92 rot 0 box -8,-2,1,1
+inst row/0/h literal origin 136,92 rot 0
+inst row/0/o module origin 129,92 rot 0 box 0,0,0,0
+inst row/0/o/m literal origin 129,92 rot 0
+inst row/0/r module origin 132,92 rot 0 box -1,-1,1,1
+inst row/0/r/m literal origin 132,92 rot 0
+inst row/0/s module origin 136,92 rot 0 box -1,-1,1,1
+inst row/0/s/m literal origin 136,92 rot 0
+inst row/1 module origin 136,96 rot 0 box -8,-2,1,1
+inst row/1/h literal origin 136,96 rot 0
+inst row/1/o module origin 129,96 rot 0 box 0,0,0,0
+inst row/1/o/m literal origin 129,96 rot 0
+inst row/1/r module origin 132,96 rot 0 box -1,-1,1,1
+inst row/1/r/m literal origin 132,96 rot 0
+inst row/1/s module origin 136,96 rot 0 box -1,-1,1,1
+inst row/1/s/m literal origin 136,96 rot 0
+inst row/2 module origin 136,100 rot 0 box -8,-2,1,1
+inst row/2/h literal origin 136,100 rot 0
+inst row/2/o module origin 129,100 rot 0 box 0,0,0,0
+inst row/2/o/m literal origin 129,100 rot 0
+inst row/2/r module origin 132,100 rot 0 box -1,-1,1,1
+inst row/2/r/m literal origin 132,100 rot 0
+inst row/2/s module origin 136,100 rot 0 box -1,-1,1,1
+inst row/2/s/m literal origin 136,100 rot 0
+inst row/3 module origin 136,104 rot 0 box -8,-2,1,1
+inst row/3/h literal origin 136,104 rot 0
+inst row/3/o module origin 129,104 rot 0 box 0,0,0,0
+inst row/3/o/m literal origin 129,104 rot 0
+inst row/3/r module origin 132,104 rot 0 box -1,-1,1,1
+inst row/3/r/m literal origin 132,104 rot 0
+inst row/3/s module origin 136,104 rot 0 box -1,-1,1,1
+inst row/3/s/m literal origin 136,104 rot 0
+inst row/4 module origin 136,108 rot 0 box -8,-2,1,1
+inst row/4/h literal origin 136,108 rot 0
+inst row/4/o module origin 129,108 rot 0 box 0,0,0,0
+inst row/4/o/m literal origin 129,108 rot 0
+inst row/4/r module origin 132,108 rot 0 box -1,-1,1,1
+inst row/4/r/m literal origin 132,108 rot 0
+inst row/4/s module origin 136,108 rot 0 box -1,-1,1,1
+inst row/4/s/m literal origin 136,108 rot 0
+inst row/5 module origin 136,112 rot 0 box -8,-2,1,1
+inst row/5/h literal origin 136,112 rot 0
+inst row/5/o module origin 129,112 rot 0 box 0,0,0,0
+inst row/5/o/m literal origin 129,112 rot 0
+inst row/5/r module origin 132,112 rot 0 box -1,-1,1,1
+inst row/5/r/m literal origin 132,112 rot 0
+inst row/5/s module origin 136,112 rot 0 box -1,-1,1,1
+inst row/5/s/m literal origin 136,112 rot 0
+inst tap module origin 116,69 rot 0 box 0,0,0,0
+inst tap/p literal origin 116,69 rot 0
+net light
+net row/0/l
+net row/1/l
+net row/2/l
+net row/3/l
+net row/4/l
+net row/5/l
+net row/mate0.0
+net row/mate0.1
+net row/mate0.2
+net row/mate0.3
+net row/mate0.4
+cover power
+cover stands
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p0 +power/p4
+w 0 copper +power/p1 +power/p2
+w 0 copper +power/p1 +power/p7
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p4 +power/p6
+w 0 copper +power/p5 +power/p7
+w 0 copper +power/p6 +power/p9
+w 0 copper +power/p8 +power/p9
+w 0 copper +power/p9 +power/p10
+w 0 copper +power/p10 +power/p11
+w 0 copper +power/p11 +power/p12
+w 0 copper +power/p12 +stands/p1053
+w 0 copper +stands/p334 +stands/p335
+w 0 copper +stands/p335 +stands/p336
+w 0 copper +stands/p336 +stands/p337
+w 0 copper +stands/p337 +stands/p338
+w 0 copper +stands/p338 +stands/p339
+w 0 copper +stands/p339 +stands/p340
+w 0 copper +stands/p340 +stands/p341
+w 0 copper +stands/p341 +stands/p342
+w 0 copper +stands/p1048 +stands/p1052
+w 0 copper +stands/p1048 +stands/p1053
+e +power/p0 small-electric-pole 134,101 power=0
+e +power/p1 small-electric-pole 134,109 power=0
+e +power/p2 small-electric-pole 132,114 power=0
+e +power/p3 small-electric-pole 134,103 power=0
+e +power/p4 small-electric-pole 130,101 power=0
+e +power/p5 small-electric-pole 130,103 power=0
+e +power/p6 small-electric-pole 130,97 power=0
+e +power/p7 small-electric-pole 130,107 power=0
+e +power/p8 small-electric-pole 136,94 power=0
+e +power/p9 small-electric-pole 130,93 power=0
+e +power/p10 small-electric-pole 130,86 power=0
+e +power/p11 small-electric-pole 132,79 power=0
+e +power/p12 small-electric-pole 138,75 power=0
+e +stands/p334 small-electric-pole 124,69
+e +stands/p335 small-electric-pole 124,76
+e +stands/p336 small-electric-pole 124,83
+e +stands/p337 small-electric-pole 124,90
+e +stands/p338 small-electric-pole 124,97
+e +stands/p339 small-electric-pole 124,104
+e +stands/p340 small-electric-pole 124,111
+e +stands/p341 small-electric-pole 124,118
+e +stands/p342 small-electric-pole 124,125
+e +stands/p1048 small-electric-pole 146,66
+e +stands/p1052 small-electric-pole 142,64
+e +stands/p1053 small-electric-pole 144,71
+e row/0/h/1 inserter 134,92 E
+e row/0/h/out inserter 130,92 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":300}'
+e row/0/o/m/m passive-provider-chest 129,92
+e row/0/r/m/m assembling-machine-2 132,92 recipe=rocket-fuel
+e row/0/s/m/m chemical-plant 136,92 recipe=solid-fuel-from-light-oil
+e row/1/h/1 inserter 134,96 E
+e row/1/h/out inserter 130,96 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":300}'
+e row/1/o/m/m passive-provider-chest 129,96
+e row/1/r/m/m assembling-machine-2 132,96 recipe=rocket-fuel
+e row/1/s/m/m chemical-plant 136,96 recipe=solid-fuel-from-light-oil
+e row/2/h/1 inserter 134,100 E
+e row/2/h/out inserter 130,100 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":300}'
+e row/2/o/m/m passive-provider-chest 129,100
+e row/2/r/m/m assembling-machine-2 132,100 recipe=rocket-fuel
+e row/2/s/m/m chemical-plant 136,100 recipe=solid-fuel-from-light-oil
+e row/3/h/1 inserter 134,104 E
+e row/3/h/out inserter 130,104 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":300}'
+e row/3/o/m/m passive-provider-chest 129,104
+e row/3/r/m/m assembling-machine-2 132,104 recipe=rocket-fuel
+e row/3/s/m/m chemical-plant 136,104 recipe=solid-fuel-from-light-oil
+e row/4/h/1 inserter 134,108 E
+e row/4/h/out inserter 130,108 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":300}'
+e row/4/o/m/m passive-provider-chest 129,108
+e row/4/r/m/m assembling-machine-2 132,108 recipe=rocket-fuel
+e row/4/s/m/m chemical-plant 136,108 recipe=solid-fuel-from-light-oil
+e row/5/h/1 inserter 134,112 E
+e row/5/h/out inserter 130,112 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":300}'
+e row/5/o/m/m passive-provider-chest 129,112
+e row/5/r/m/m assembling-machine-2 132,112 recipe=rocket-fuel
+e row/5/s/m/m chemical-plant 136,112 recipe=solid-fuel-from-light-oil
+e tap/p/1 pipe 116,69
+e ~light/g0 pipe-to-ground 125,88 S net=light
+e ~light/g1 pipe-to-ground 125,78 net=light
+e ~light/g2 pipe-to-ground 125,77 S net=light
+e ~light/g3 pipe-to-ground 125,71 net=light
+e ~light/g4 pipe-to-ground 124,70 E net=light
+e ~light/g5 pipe-to-ground 117,70 W net=light
+e ~light/p0 pipe 128,89 S net=light
+e ~light/p1 pipe 127,89 S net=light
+e ~light/p1.p0 pipe 128,93 S net=light
+e ~light/p1.p1 pipe 128,92 S net=light
+e ~light/p1.p2 pipe 128,91 S net=light
+e ~light/p1.p3 pipe 128,90 S net=light
+e ~light/p1.p4 pipe 132,90 S net=light
+e ~light/p1.p5 pipe 131,90 S net=light
+e ~light/p1.p6 pipe 130,90 S net=light
+e ~light/p1.p7 pipe 129,90 S net=light
+e ~light/p1.p8 pipe 135,90 S net=light
+e ~light/p1.p9 pipe 134,90 S net=light
+e ~light/p1.p10 pipe 133,90 S net=light
+e ~light/p2 pipe 126,89 S net=light
+e ~light/p2.p0 pipe 128,97 S net=light
+e ~light/p2.p1 pipe 128,96 S net=light
+e ~light/p2.p2 pipe 128,95 S net=light
+e ~light/p2.p3 pipe 128,94 S net=light
+e ~light/p2.p4 pipe 132,94 S net=light
+e ~light/p2.p5 pipe 131,94 S net=light
+e ~light/p2.p6 pipe 130,94 S net=light
+e ~light/p2.p7 pipe 129,94 S net=light
+e ~light/p2.p8 pipe 135,94 S net=light
+e ~light/p2.p9 pipe 134,94 S net=light
+e ~light/p2.p10 pipe 133,94 S net=light
+e ~light/p3 pipe 125,89 S net=light
+e ~light/p3.p0 pipe 128,101 S net=light
+e ~light/p3.p1 pipe 128,100 S net=light
+e ~light/p3.p2 pipe 128,99 S net=light
+e ~light/p3.p3 pipe 128,98 S net=light
+e ~light/p3.p4 pipe 132,98 S net=light
+e ~light/p3.p5 pipe 131,98 S net=light
+e ~light/p3.p6 pipe 130,98 S net=light
+e ~light/p3.p7 pipe 129,98 S net=light
+e ~light/p3.p8 pipe 135,98 S net=light
+e ~light/p3.p9 pipe 134,98 S net=light
+e ~light/p3.p10 pipe 133,98 S net=light
+e ~light/p4 pipe 125,70 S net=light
+e ~light/p4.p0 pipe 128,105 S net=light
+e ~light/p4.p1 pipe 128,104 S net=light
+e ~light/p4.p2 pipe 128,103 S net=light
+e ~light/p4.p3 pipe 128,102 S net=light
+e ~light/p4.p4 pipe 132,102 S net=light
+e ~light/p4.p5 pipe 131,102 S net=light
+e ~light/p4.p6 pipe 130,102 S net=light
+e ~light/p4.p7 pipe 129,102 S net=light
+e ~light/p4.p8 pipe 135,102 S net=light
+e ~light/p4.p9 pipe 134,102 S net=light
+e ~light/p4.p10 pipe 133,102 S net=light
+e ~light/p5 pipe 116,70 S net=light
+e ~light/p5.p0 pipe 128,109 S net=light
+e ~light/p5.p1 pipe 128,108 S net=light
+e ~light/p5.p2 pipe 128,107 S net=light
+e ~light/p5.p3 pipe 128,106 S net=light
+e ~light/p5.p4 pipe 132,106 S net=light
+e ~light/p5.p5 pipe 131,106 S net=light
+e ~light/p5.p6 pipe 130,106 S net=light
+e ~light/p5.p7 pipe 129,106 S net=light
+e ~light/p5.p8 pipe 135,106 S net=light
+e ~light/p5.p9 pipe 134,106 S net=light
+e ~light/p5.p10 pipe 133,106 S net=light
+e ~light/p6.p0 pipe 128,113 S net=light
+e ~light/p6.p1 pipe 128,112 S net=light
+e ~light/p6.p2 pipe 128,111 S net=light
+e ~light/p6.p3 pipe 128,110 S net=light
+e ~light/p6.p4 pipe 132,110 S net=light
+e ~light/p6.p5 pipe 131,110 S net=light
+e ~light/p6.p6 pipe 130,110 S net=light
+e ~light/p6.p7 pipe 129,110 S net=light
+e ~light/p6.p8 pipe 135,110 S net=light
+e ~light/p6.p9 pipe 134,110 S net=light
+e ~light/p6.p10 pipe 133,110 S net=light

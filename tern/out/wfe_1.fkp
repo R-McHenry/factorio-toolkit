@@ -1,0 +1,121 @@
+fkp 3 b_wfe
+inst m1 stack origin -154,73 rot 2
+inst m1/0 module origin -154,73 rot 2 box -3,-6,3,0
+inst m1/0/c literal origin -154,73 rot 2
+inst m1/1 module origin -154,80 rot 2 box -3,-6,3,0
+inst m1/1/c literal origin -154,80 rot 2
+inst m2 stack origin -145,73 rot 2
+inst m2/0 module origin -145,73 rot 2 box -3,-6,3,0
+inst m2/0/c literal origin -145,73 rot 2
+inst m2/1 module origin -145,80 rot 2 box -3,-6,3,0
+inst m2/1/c literal origin -145,80 rot 2
+inst ore literal origin 0,0 rot 0
+inst poles literal origin 0,0 rot 0
+net m1/mate0.0
+net m2/mate0.0
+cover power
+cover stands
+w 0 copper +power/p0 m1/0/c/p
+w 0 copper +power/p0 m2/0/c/p
+w 0 copper m1/0/c/p m1/1/c/p
+w 0 copper m2/0/c/p m2/1/c/p
+w 0 copper m2/1/c/p poles/2
+w 0 copper poles/1 poles/2
+w 0 copper poles/2 poles/3
+w 0 copper poles/3 poles/4
+w 0 copper poles/4 poles/5
+e +power/p0 small-electric-pole -151,71 power=0
+e m1/0/c/1 transport-belt -154,73 S
+e m1/0/c/2 transport-belt -154,74 S
+e m1/0/c/3 transport-belt -154,75 S
+e m1/0/c/4 transport-belt -154,76 S
+e m1/0/c/5 transport-belt -154,77 S
+e m1/0/c/6 transport-belt -154,78 S
+e m1/0/c/7 transport-belt -154,79 S
+e m1/0/c/e1 electric-mining-drill -156,74 E
+e m1/0/c/e2 electric-mining-drill -156,78 E
+e m1/0/c/p small-electric-pole -155,76 S
+e m1/0/c/w1 electric-mining-drill -152,74 W
+e m1/0/c/w2 electric-mining-drill -152,78 W
+e m1/1/c/1 transport-belt -154,80 S
+e m1/1/c/2 transport-belt -154,81 S
+e m1/1/c/3 transport-belt -154,82 S
+e m1/1/c/4 transport-belt -154,83 S
+e m1/1/c/5 transport-belt -154,84 S
+e m1/1/c/6 transport-belt -154,85 S
+e m1/1/c/7 transport-belt -154,86 S
+e m1/1/c/e1 electric-mining-drill -156,81 E
+e m1/1/c/e2 electric-mining-drill -156,85 E
+e m1/1/c/p small-electric-pole -155,83 S
+e m1/1/c/w1 electric-mining-drill -152,81 W
+e m1/1/c/w2 electric-mining-drill -152,85 W
+e m2/0/c/1 transport-belt -145,73 S
+e m2/0/c/2 transport-belt -145,74 S
+e m2/0/c/3 transport-belt -145,75 S
+e m2/0/c/4 transport-belt -145,76 S
+e m2/0/c/5 transport-belt -145,77 S
+e m2/0/c/6 transport-belt -145,78 S
+e m2/0/c/7 transport-belt -145,79 S
+e m2/0/c/e1 electric-mining-drill -147,74 E
+e m2/0/c/e2 electric-mining-drill -147,78 E
+e m2/0/c/p small-electric-pole -146,76 S
+e m2/0/c/w1 electric-mining-drill -143,74 W
+e m2/0/c/w2 electric-mining-drill -143,78 W
+e m2/1/c/1 transport-belt -145,80 S
+e m2/1/c/2 transport-belt -145,81 S
+e m2/1/c/3 transport-belt -145,82 S
+e m2/1/c/4 transport-belt -145,83 S
+e m2/1/c/5 transport-belt -145,84 S
+e m2/1/c/6 transport-belt -145,85 S
+e m2/1/c/7 transport-belt -145,86 S
+e m2/1/c/e1 electric-mining-drill -147,81 E
+e m2/1/c/e2 electric-mining-drill -147,85 E
+e m2/1/c/p small-electric-pole -146,83 S
+e m2/1/c/w1 electric-mining-drill -143,81 W
+e m2/1/c/w2 electric-mining-drill -143,85 W
+e ore/1 transport-belt -154,87 S
+e ore/2 transport-belt -154,88 S
+e ore/3 transport-belt -154,89 S
+e ore/4 transport-belt -145,87 S
+e ore/5 transport-belt -145,88 S
+e ore/6 transport-belt -145,89 S
+e ore/7 transport-belt -154,90 E
+e ore/8 transport-belt -153,90 E
+e ore/9 transport-belt -152,90 E
+e ore/10 transport-belt -151,90 E
+e ore/11 transport-belt -150,90 E
+e ore/12 transport-belt -149,90 E
+e ore/13 transport-belt -148,90 E
+e ore/14 transport-belt -147,90 E
+e ore/15 transport-belt -146,90 E
+e ore/16 transport-belt -145,90 E
+e ore/17 transport-belt -144,90 E
+e ore/18 transport-belt -143,90 E
+e ore/19 transport-belt -142,90 E
+e ore/20 transport-belt -141,90 E
+e ore/21 transport-belt -140,90 E
+e ore/22 transport-belt -139,90 E
+e ore/23 transport-belt -138,90 E
+e ore/24 transport-belt -137,90 E
+e ore/25 transport-belt -136,90 E
+e ore/26 transport-belt -135,90 E
+e ore/27 transport-belt -134,90 E
+e ore/28 transport-belt -133,90 E
+e ore/29 transport-belt -132,90 E
+e ore/30 transport-belt -131,90 E
+e ore/31 transport-belt -130,90 E
+e ore/32 transport-belt -129,90 E
+e ore/33 transport-belt -128,90 E
+e ore/34 transport-belt -127,90 E
+e ore/35 transport-belt -126,90 E
+e ore/36 transport-belt -125,90 E
+e ore/37 transport-belt -124,90 E
+e ore/38 transport-belt -123,90 E
+e ore/39 transport-belt -122,90 E
+e ore/40 transport-belt -121,90 E
+e ore/41 transport-belt -120,90 E
+e poles/1 small-electric-pole -150,89
+e poles/2 small-electric-pole -143,89
+e poles/3 small-electric-pole -136,89
+e poles/4 small-electric-pole -129,89
+e poles/5 small-electric-pole -122,89

@@ -1,0 +1,95 @@
+fkp 3 b_labs3
+inst l literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p5
+w 0 copper +power/p1 +stands/p173
+w 0 copper +power/p2 +power/p6
+w 0 copper +power/p2 +stands/p175
+w 0 copper +power/p3 +stands/p171
+w 0 copper +power/p4 +power/p7
+w 0 copper +power/p4 +stands/p38
+w 0 copper +power/p5 +stands/p174
+w 0 copper +stands/p37 +stands/p38
+w 0 copper +stands/p38 +stands/p39
+w 0 copper +stands/p39 +stands/p178
+w 0 copper +stands/p59 +stands/p189
+w 0 copper +stands/p59 +stands/p191
+w 0 copper +stands/p138 +stands/p159
+w 0 copper +stands/p145 +stands/p159
+w 0 copper +stands/p145 +stands/p172
+w 0 copper +stands/p165 +stands/p166
+w 0 copper +stands/p165 +stands/p171
+w 0 copper +stands/p165 +stands/p173
+w 0 copper +stands/p166 +stands/p174
+w 0 copper +stands/p169 +stands/p170
+w 0 copper +stands/p169 +stands/p171
+w 0 copper +stands/p171 +stands/p172
+w 0 copper +stands/p175 +stands/p176
+w 0 copper +stands/p175 +stands/p177
+w 0 copper +stands/p175 +stands/p180
+w 0 copper +stands/p176 +stands/p179
+w 0 copper +stands/p177 +stands/p178
+e +power/p0 small-electric-pole 44,1 power=0
+e +power/p1 small-electric-pole 49,-10 power=0
+e +power/p2 small-electric-pole 38,1 power=0
+e +power/p3 small-electric-pole 55,-10 power=0
+e +power/p4 small-electric-pole 44,-10 power=0
+e +power/p5 small-electric-pole 46,1 power=0
+e +power/p6 small-electric-pole 35,1 power=0
+e +power/p7 small-electric-pole 41,-10 power=0
+e +stands/p26 medium-electric-pole 23,-5
+e +stands/p37 medium-electric-pole 51,-18
+e +stands/p38 medium-electric-pole 43,-14
+e +stands/p39 medium-electric-pole 35,-11
+e +stands/p59 small-electric-pole 59,-17
+e +stands/p138 medium-electric-pole 50,12
+e +stands/p145 small-electric-pole 55,3
+e +stands/p149 small-electric-pole 58,13
+e +stands/p159 small-electric-pole 54,9
+e +stands/p162 small-electric-pole 28,11
+e +stands/p165 small-electric-pole 51,-6
+e +stands/p166 small-electric-pole 51,-3
+e +stands/p169 small-electric-pole 63,-6
+e +stands/p170 small-electric-pole 63,-3
+e +stands/p171 small-electric-pole 57,-6
+e +stands/p172 small-electric-pole 57,-3
+e +stands/p173 small-electric-pole 48,-6
+e +stands/p174 small-electric-pole 48,-3
+e +stands/p175 small-electric-pole 39,-3
+e +stands/p176 small-electric-pole 39,-6
+e +stands/p177 small-electric-pole 33,-3
+e +stands/p178 small-electric-pole 33,-6
+e +stands/p179 small-electric-pole 42,-6
+e +stands/p180 small-electric-pole 42,-3
+e +stands/p189 small-electric-pole 64,-15
+e +stands/p191 small-electric-pole 57,-18
+e +stands/p441 small-electric-pole 30,-16
+e l/1 lab 33,-12
+e l/2 lab 39,-12
+e l/3 lab 42,-12
+e l/4 lab 45,-12
+e l/5 lab 48,-12
+e l/6 lab 51,-12
+e l/7 lab 54,-12
+e l/8 lab 57,-12
+e l/9 inserter 33,-10 S
+e l/10 inserter 39,-10 S
+e l/11 inserter 42,-10 S
+e l/12 inserter 45,-10 S
+e l/13 inserter 48,-10 S
+e l/14 inserter 51,-10 S
+e l/15 inserter 54,-10 S
+e l/16 inserter 57,-10 S
+e l/17 lab 33,3
+e l/18 lab 36,3
+e l/19 lab 39,3
+e l/20 lab 42,3
+e l/21 lab 45,3
+e l/22 lab 48,3
+e l/23 inserter 33,1
+e l/24 inserter 36,1
+e l/25 inserter 39,1
+e l/26 inserter 42,1
+e l/27 inserter 45,1
+e l/28 inserter 48,1

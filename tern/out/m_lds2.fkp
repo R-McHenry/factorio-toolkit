@@ -1,0 +1,7 @@
+fkp 3 m_lds2
+e m0 assembling-machine-2 144,54 recipe=low-density-structure items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m1 assembling-machine-2 144,57 recipe=low-density-structure items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m2 assembling-machine-2 144,60 recipe=low-density-structure items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m3 assembling-machine-2 144,63 recipe=low-density-structure items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m4 assembling-machine-2 144,66 recipe=low-density-structure items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m5 assembling-machine-2 144,69 recipe=low-density-structure items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'

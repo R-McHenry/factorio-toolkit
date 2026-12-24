@@ -1,0 +1,2 @@
+local s=game.surfaces.nauvis local t,c={}, {} for _,e in pairs(s.find_entities_filtered{name={"storage-tank","oil-refinery","chemical-plant"}}) do local st for k,v in pairs(defines.entity_status) do if v==e.status then st=k end end local r=e.type~="storage-tank" and e.get_recipe() local k=e.name.." "..(r and r.name or "").." "..tostring(st) c[k]=(c[k] or 0)+1 for n,a in pairs(e.get_fluid_contents()) do t[k.." "..n]=(t[k.." "..n] or 0)+math.floor(a) end end
+for k,v in pairs(c) do rcon.print(v.."x "..k) end for k,v in pairs(t) do rcon.print("   "..k.." = "..v) end

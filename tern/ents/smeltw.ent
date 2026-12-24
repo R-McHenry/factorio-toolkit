@@ -1,0 +1,5 @@
+# the west side: a hand into the furnace, a hand out onto its own belt
+hi: $hand -1,0 E
+ho: $hand -4,0 E
+$belt -5,0 N
+$belt -5,-1 N

@@ -1,0 +1,3 @@
+fkp 3 bluprio0
+inst l literal origin 0,0 rot 0
+e l/1 splitter 83,17 W output_priority=none

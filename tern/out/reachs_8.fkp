@@ -1,0 +1,43 @@
+fkp 3 b_reachs
+inst r1 module origin -29,2 rot 0 box -2,-2,1,1
+inst r1/m literal origin -29,2 rot 0
+inst r2 module origin -76,34 rot 0 box -2,-2,1,1
+inst r2/m literal origin -76,34 rot 0
+inst r3 module origin -114,55 rot 0 box -2,-2,1,1
+inst r3/m literal origin -114,55 rot 0
+inst r4 module origin -163,56 rot 0 box -2,-2,1,1
+inst r4/m literal origin -163,56 rot 0
+inst r5 module origin -212,56 rot 0 box -2,-2,1,1
+inst r5/m literal origin -212,56 rot 0
+inst r6 module origin -261,56 rot 0 box -2,-2,1,1
+inst r6/m literal origin -261,56 rot 0
+inst r7 module origin -306,56 rot 0 box -2,-2,1,1
+inst r7/m literal origin -306,56 rot 0
+inst r8 module origin -350,57 rot 0 box -2,-2,1,1
+inst r8/m literal origin -350,57 rot 0
+inst r9 module origin -366,106 rot 0 box -2,-2,1,1
+inst r9/m literal origin -366,106 rot 0
+inst r10 module origin -366,152 rot 0 box -2,-2,1,1
+inst r10/m literal origin -366,152 rot 0
+inst r11 module origin -378,196 rot 0 box -2,-2,1,1
+inst r11/m literal origin -378,196 rot 0
+cover power
+cover stands
+w 0 copper +power/p4 +power/p21
+w 0 copper +power/p21 +power/p22
+w 0 copper +power/p22 +power/p23
+w 0 copper +power/p22 +power/p34
+w 0 copper +power/p23 +power/p24
+w 0 copper +power/p24 +power/p25
+w 0 copper +power/p25 +power/p26
+w 0 copper +power/p26 +stands/power_p2
+e +power/p4 small-electric-pole -347,59 power=0
+e +power/p21 small-electric-pole -340,61 power=0
+e +power/p22 small-electric-pole -333,63 power=0
+e +power/p23 small-electric-pole -326,65 power=0
+e +power/p24 small-electric-pole -319,67 power=0
+e +power/p25 small-electric-pole -312,69 power=0
+e +power/p26 small-electric-pole -309,63 power=0
+e +power/p34 small-electric-pole -337,69 power=0
+e +stands/power_p2 small-electric-pole -303,59 power=0
+e r8/m/m roboport -350,57

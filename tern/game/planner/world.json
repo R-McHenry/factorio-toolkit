@@ -1,0 +1,27 @@
+{
+ "surface": "nauvis",
+ "force": "player",
+ "kickoff": {
+  "seed": 1587552559,
+  "kit": "C:\\fk\\fk\\library\\kit\\kickoff.lua",
+  "player": true,
+  "report": {
+   "ok": true,
+   "failed": [],
+   "nature_cleared": 0,
+   "built": 16,
+   "robots": 100,
+   "oil_wells": 3,
+   "chests": 6,
+   "short": [],
+   "robot_speed_bonus": 0.35,
+   "robot_cargo_bonus": 1,
+   "spider": {
+    "x": 14,
+    "y": 4,
+    "robots": 10
+   },
+   "tick": 25
+  }
+ }
+}

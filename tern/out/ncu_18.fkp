@@ -1,0 +1,189 @@
+fkp 3 b_ncu
+inst coal literal origin 0,0 rot 0
+inst east stack origin 137,60 rot 0
+inst east/0 module origin 137,60 rot 0 box 0,-1,5,0
+inst east/0/c literal origin 137,60 rot 0
+inst east/0/f module origin 140,60 rot 0 box -1,-1,0,0
+inst east/0/f/m literal origin 140,60 rot 0
+inst east/1 module origin 137,58 rot 0 box 0,-1,5,0
+inst east/1/c literal origin 137,58 rot 0
+inst east/1/f module origin 140,58 rot 0 box -1,-1,0,0
+inst east/1/f/m literal origin 140,58 rot 0
+inst east/2 module origin 137,56 rot 0 box 0,-1,5,0
+inst east/2/c literal origin 137,56 rot 0
+inst east/2/f module origin 140,56 rot 0 box -1,-1,0,0
+inst east/2/f/m literal origin 140,56 rot 0
+inst east/3 module origin 137,54 rot 0 box 0,-1,5,0
+inst east/3/c literal origin 137,54 rot 0
+inst east/3/f module origin 140,54 rot 0 box -1,-1,0,0
+inst east/3/f/m literal origin 140,54 rot 0
+inst east/4 module origin 137,52 rot 0 box 0,-1,5,0
+inst east/4/c literal origin 137,52 rot 0
+inst east/4/f module origin 140,52 rot 0 box -1,-1,0,0
+inst east/4/f/m literal origin 140,52 rot 0
+inst east/5 module origin 137,50 rot 0 box 0,-1,5,0
+inst east/5/c literal origin 137,50 rot 0
+inst east/5/f module origin 140,50 rot 0 box -1,-1,0,0
+inst east/5/f/m literal origin 140,50 rot 0
+inst east/6 module origin 137,48 rot 0 box 0,-1,5,0
+inst east/6/c literal origin 137,48 rot 0
+inst east/6/f module origin 140,48 rot 0 box -1,-1,0,0
+inst east/6/f/m literal origin 140,48 rot 0
+inst east/7 module origin 137,46 rot 0 box 0,-1,5,0
+inst east/7/c literal origin 137,46 rot 0
+inst east/7/f module origin 140,46 rot 0 box -1,-1,0,0
+inst east/7/f/m literal origin 140,46 rot 0
+inst east/8 module origin 137,44 rot 0 box 0,-1,5,0
+inst east/8/c literal origin 137,44 rot 0
+inst east/8/f module origin 140,44 rot 0 box -1,-1,0,0
+inst east/8/f/m literal origin 140,44 rot 0
+inst east/9 module origin 137,42 rot 0 box 0,-1,5,0
+inst east/9/c literal origin 137,42 rot 0
+inst east/9/f module origin 140,42 rot 0 box -1,-1,0,0
+inst east/9/f/m literal origin 140,42 rot 0
+inst east/10 module origin 137,40 rot 0 box 0,-1,5,0
+inst east/10/c literal origin 137,40 rot 0
+inst east/10/f module origin 140,40 rot 0 box -1,-1,0,0
+inst east/10/f/m literal origin 140,40 rot 0
+inst east/11 module origin 137,38 rot 0 box 0,-1,5,0
+inst east/11/c literal origin 137,38 rot 0
+inst east/11/f module origin 140,38 rot 0 box -1,-1,0,0
+inst east/11/f/m literal origin 140,38 rot 0
+inst m1 stack origin 21,-212 rot 2
+inst m1/0 module origin 21,-212 rot 2 box -3,-6,3,0
+inst m1/0/c literal origin 21,-212 rot 2
+inst m1/1 module origin 21,-219 rot 2 box -3,-6,3,0
+inst m1/1/c literal origin 21,-219 rot 2
+inst m2 stack origin 28,-212 rot 2
+inst m2/0 module origin 28,-212 rot 2 box -3,-6,3,0
+inst m2/0/c literal origin 28,-212 rot 2
+inst m2/1 module origin 28,-219 rot 2 box -3,-6,3,0
+inst m2/1/c literal origin 28,-219 rot 2
+inst ore literal origin 0,0 rot 0
+inst out literal origin 0,0 rot 0
+inst poles literal origin 0,0 rot 0
+inst west stack origin 137,60 rot 0
+inst west/0 module origin 137,60 rot 0 box -5,-1,-1,0
+inst west/0/c literal origin 137,60 rot 0
+inst west/0/f module origin 135,60 rot 0 box -1,-1,0,0
+inst west/0/f/m literal origin 135,60 rot 0
+inst west/1 module origin 137,58 rot 0 box -5,-1,-1,0
+inst west/1/c literal origin 137,58 rot 0
+inst west/1/f module origin 135,58 rot 0 box -1,-1,0,0
+inst west/1/f/m literal origin 135,58 rot 0
+inst west/2 module origin 137,56 rot 0 box -5,-1,-1,0
+inst west/2/c literal origin 137,56 rot 0
+inst west/2/f module origin 135,56 rot 0 box -1,-1,0,0
+inst west/2/f/m literal origin 135,56 rot 0
+inst west/3 module origin 137,54 rot 0 box -5,-1,-1,0
+inst west/3/c literal origin 137,54 rot 0
+inst west/3/f module origin 135,54 rot 0 box -1,-1,0,0
+inst west/3/f/m literal origin 135,54 rot 0
+inst west/4 module origin 137,52 rot 0 box -5,-1,-1,0
+inst west/4/c literal origin 137,52 rot 0
+inst west/4/f module origin 135,52 rot 0 box -1,-1,0,0
+inst west/4/f/m literal origin 135,52 rot 0
+inst west/5 module origin 137,50 rot 0 box -5,-1,-1,0
+inst west/5/c literal origin 137,50 rot 0
+inst west/5/f module origin 135,50 rot 0 box -1,-1,0,0
+inst west/5/f/m literal origin 135,50 rot 0
+inst west/6 module origin 137,48 rot 0 box -5,-1,-1,0
+inst west/6/c literal origin 137,48 rot 0
+inst west/6/f module origin 135,48 rot 0 box -1,-1,0,0
+inst west/6/f/m literal origin 135,48 rot 0
+inst west/7 module origin 137,46 rot 0 box -5,-1,-1,0
+inst west/7/c literal origin 137,46 rot 0
+inst west/7/f module origin 135,46 rot 0 box -1,-1,0,0
+inst west/7/f/m literal origin 135,46 rot 0
+inst west/8 module origin 137,44 rot 0 box -5,-1,-1,0
+inst west/8/c literal origin 137,44 rot 0
+inst west/8/f module origin 135,44 rot 0 box -1,-1,0,0
+inst west/8/f/m literal origin 135,44 rot 0
+inst west/9 module origin 137,42 rot 0 box -5,-1,-1,0
+inst west/9/c literal origin 137,42 rot 0
+inst west/9/f module origin 135,42 rot 0 box -1,-1,0,0
+inst west/9/f/m literal origin 135,42 rot 0
+inst west/10 module origin 137,40 rot 0 box -5,-1,-1,0
+inst west/10/c literal origin 137,40 rot 0
+inst west/10/f module origin 135,40 rot 0 box -1,-1,0,0
+inst west/10/f/m literal origin 135,40 rot 0
+inst west/11 module origin 137,38 rot 0 box -5,-1,-1,0
+inst west/11/c literal origin 137,38 rot 0
+inst west/11/f module origin 135,38 rot 0 box -1,-1,0,0
+inst west/11/f/m literal origin 135,38 rot 0
+net east/mate0.0
+net east/mate0.1
+net east/mate0.2
+net east/mate0.3
+net east/mate0.4
+net east/mate0.5
+net east/mate0.6
+net east/mate0.7
+net east/mate0.8
+net east/mate0.9
+net east/mate0.10
+net m1/mate0.0
+net m2/mate0.0
+net west/mate0.0
+net west/mate0.1
+net west/mate0.2
+net west/mate0.3
+net west/mate0.4
+net west/mate0.5
+net west/mate0.6
+net west/mate0.7
+net west/mate0.8
+net west/mate0.9
+net west/mate0.10
+cover power
+cover stands
+e coal/63 transport-belt 103,84 E
+e coal/64 transport-belt 104,84 E
+e coal/65 transport-belt 105,84 E
+e coal/66 transport-belt 106,84 E
+e coal/67 transport-belt 107,84 E
+e coal/68 transport-belt 108,84 E
+e coal/69 transport-belt 109,84 E
+e coal/70 transport-belt 110,84 E
+e coal/71 transport-belt 111,84 E
+e coal/72 transport-belt 112,84 E
+e coal/73 transport-belt 113,84 E
+e coal/74 transport-belt 114,84 E
+e coal/75 transport-belt 115,84 E
+e coal/76 transport-belt 116,84 E
+e coal/77 transport-belt 117,84 E
+e coal/78 transport-belt 118,84 E
+e coal/79 transport-belt 119,84 E
+e coal/80 transport-belt 120,84 E
+e coal/81 transport-belt 121,84 E
+e coal/82 transport-belt 122,84 E
+e coal/83 transport-belt 123,84 E
+e coal/84 transport-belt 124,84 E
+e coal/85 underground-belt 125,84 E ug=in
+e coal/86 underground-belt 128,84 E ug=out
+e coal/87 transport-belt 129,84 E
+e coal/88 transport-belt 130,84 E
+e coal/89 transport-belt 131,84 E
+e coal/90 transport-belt 132,84 E
+e coal/91 transport-belt 133,84 E
+e coal/92 transport-belt 134,84 E
+e coal/93 transport-belt 135,84 E
+e coal/94 transport-belt 136,84
+e coal/95 transport-belt 136,83
+e coal/96 transport-belt 136,82
+e coal/97 transport-belt 136,81
+e coal/98 transport-belt 136,80
+e coal/99 transport-belt 136,79
+e coal/100 transport-belt 136,78
+e coal/101 transport-belt 136,77
+e coal/102 transport-belt 136,76
+e coal/103 transport-belt 136,75
+e coal/104 transport-belt 136,74
+e coal/105 transport-belt 136,73
+e coal/106 transport-belt 136,72
+e coal/107 transport-belt 136,70
+e coal/108 transport-belt 136,69
+e coal/109 transport-belt 136,68
+e coal/110 transport-belt 136,67
+e coal/111 transport-belt 136,66
+e coal/116 splitter 137,71

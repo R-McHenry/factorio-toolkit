@@ -1,0 +1,4 @@
+# the depot road. Forty robots placed a hundred and fifty parts a minute while the work lay round the mall and twenty-five once it
+# lay a hundred and seventy tiles off: two thousand belts, two hundred drills and as many furnaces lay in the mall's chests at 69m
+# with the eastern iron half built. Robots take from the chest nearest to the ghost, so the belt does the carrying
+l = Literal<file="ents/road.ent"> @(0, 0)

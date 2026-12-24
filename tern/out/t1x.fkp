@@ -1,0 +1,284 @@
+fkp 3 b_t2
+inst r stack origin 24,0 rot 0
+inst r/0 module origin 24,0 rot 0 box -1,-7,1,4
+inst r/0/c module origin 24,0 rot 0 box -1,-1,1,1
+inst r/0/c/m literal origin 24,0 rot 0
+inst r/0/h literal origin 24,0 rot 0
+inst r/0/w module origin 24,-4 rot 0 box -1,-1,1,1
+inst r/0/w/m literal origin 24,-4 rot 0
+inst r/1 module origin 21,0 rot 0 box -1,-7,1,4
+inst r/1/c module origin 21,0 rot 0 box -1,-1,1,1
+inst r/1/c/m literal origin 21,0 rot 0
+inst r/1/h literal origin 21,0 rot 0
+inst r/1/w module origin 21,-4 rot 0 box -1,-1,1,1
+inst r/1/w/m literal origin 21,-4 rot 0
+inst r/2 module origin 18,0 rot 0 box -1,-7,1,4
+inst r/2/c module origin 18,0 rot 0 box -1,-1,1,1
+inst r/2/c/m literal origin 18,0 rot 0
+inst r/2/h literal origin 18,0 rot 0
+inst r/2/w module origin 18,-4 rot 0 box -1,-1,1,1
+inst r/2/w/m literal origin 18,-4 rot 0
+inst r/3 module origin 15,0 rot 0 box -1,-7,1,4
+inst r/3/c module origin 15,0 rot 0 box -1,-1,1,1
+inst r/3/c/m literal origin 15,0 rot 0
+inst r/3/h literal origin 15,0 rot 0
+inst r/3/w module origin 15,-4 rot 0 box -1,-1,1,1
+inst r/3/w/m literal origin 15,-4 rot 0
+inst r/4 module origin 12,0 rot 0 box -1,-7,1,4
+inst r/4/c module origin 12,0 rot 0 box -1,-1,1,1
+inst r/4/c/m literal origin 12,0 rot 0
+inst r/4/h literal origin 12,0 rot 0
+inst r/4/w module origin 12,-4 rot 0 box -1,-1,1,1
+inst r/4/w/m literal origin 12,-4 rot 0
+inst r/5 module origin 9,0 rot 0 box -1,-7,1,4
+inst r/5/c module origin 9,0 rot 0 box -1,-1,1,1
+inst r/5/c/m literal origin 9,0 rot 0
+inst r/5/h literal origin 9,0 rot 0
+inst r/5/w module origin 9,-4 rot 0 box -1,-1,1,1
+inst r/5/w/m literal origin 9,-4 rot 0
+inst r/6 module origin 6,0 rot 0 box -1,-7,1,4
+inst r/6/c module origin 6,0 rot 0 box -1,-1,1,1
+inst r/6/c/m literal origin 6,0 rot 0
+inst r/6/h literal origin 6,0 rot 0
+inst r/6/w module origin 6,-4 rot 0 box -1,-1,1,1
+inst r/6/w/m literal origin 6,-4 rot 0
+inst r/7 module origin 3,0 rot 0 box -1,-7,1,4
+inst r/7/c module origin 3,0 rot 0 box -1,-1,1,1
+inst r/7/c/m literal origin 3,0 rot 0
+inst r/7/h literal origin 3,0 rot 0
+inst r/7/w module origin 3,-4 rot 0 box -1,-1,1,1
+inst r/7/w/m literal origin 3,-4 rot 0
+net cu
+net fe
+net o
+net r/0/cu
+net r/0/fe
+net r/0/k
+net r/0/o
+net r/1/cu
+net r/1/fe
+net r/1/k
+net r/1/o
+net r/2/cu
+net r/2/fe
+net r/2/k
+net r/2/o
+net r/3/cu
+net r/3/fe
+net r/3/k
+net r/3/o
+net r/4/cu
+net r/4/fe
+net r/4/k
+net r/4/o
+net r/5/cu
+net r/5/fe
+net r/5/k
+net r/5/o
+net r/6/cu
+net r/6/fe
+net r/6/k
+net r/6/o
+net r/7/cu
+net r/7/fe
+net r/7/k
+net r/7/o
+net r/mate0.0
+net r/mate0.1
+net r/mate0.2
+net r/mate0.3
+net r/mate0.4
+net r/mate0.5
+net r/mate0.6
+net r/mate1.0
+net r/mate1.1
+net r/mate1.2
+net r/mate1.3
+net r/mate1.4
+net r/mate1.5
+net r/mate1.6
+net r/mate2.0
+net r/mate2.1
+net r/mate2.2
+net r/mate2.3
+net r/mate2.4
+net r/mate2.5
+net r/mate2.6
+e r/0/c/m/m assembling-machine-2 24,0 recipe=electronic-circuit
+e r/0/h/1 transport-belt 23,-7 W
+e r/0/h/2 transport-belt 24,-7 W
+e r/0/h/3 transport-belt 25,-7 W
+e r/0/h/4 fast-inserter 24,-6
+e r/0/h/5 fast-inserter 23,-2
+e r/0/h/6 fast-inserter 24,-2
+e r/0/h/7 long-handed-inserter 23,2 S
+e r/0/h/8 fast-inserter 25,2
+e r/0/h/9 transport-belt 23,3 E
+e r/0/h/10 transport-belt 24,3 E
+e r/0/h/11 transport-belt 25,3 E
+e r/0/h/12 transport-belt 23,4 W
+e r/0/h/13 transport-belt 24,4 W
+e r/0/h/14 transport-belt 25,4 W
+e r/0/w/m/m assembling-machine-2 24,-4 recipe=copper-cable
+e r/1/c/m/m assembling-machine-2 21,0 recipe=electronic-circuit
+e r/1/h/1 transport-belt 20,-7 W
+e r/1/h/2 transport-belt 21,-7 W
+e r/1/h/3 transport-belt 22,-7 W
+e r/1/h/4 fast-inserter 21,-6
+e r/1/h/5 fast-inserter 20,-2
+e r/1/h/6 fast-inserter 21,-2
+e r/1/h/7 long-handed-inserter 20,2 S
+e r/1/h/8 fast-inserter 22,2
+e r/1/h/9 transport-belt 20,3 E
+e r/1/h/10 transport-belt 21,3 E
+e r/1/h/11 transport-belt 22,3 E
+e r/1/h/12 transport-belt 20,4 W
+e r/1/h/13 transport-belt 21,4 W
+e r/1/h/14 transport-belt 22,4 W
+e r/1/w/m/m assembling-machine-2 21,-4 recipe=copper-cable
+e r/2/c/m/m assembling-machine-2 18,0 recipe=electronic-circuit
+e r/2/h/1 transport-belt 17,-7 W
+e r/2/h/2 transport-belt 18,-7 W
+e r/2/h/3 transport-belt 19,-7 W
+e r/2/h/4 fast-inserter 18,-6
+e r/2/h/5 fast-inserter 17,-2
+e r/2/h/6 fast-inserter 18,-2
+e r/2/h/7 long-handed-inserter 17,2 S
+e r/2/h/8 fast-inserter 19,2
+e r/2/h/9 transport-belt 17,3 E
+e r/2/h/10 transport-belt 18,3 E
+e r/2/h/11 transport-belt 19,3 E
+e r/2/h/12 transport-belt 17,4 W
+e r/2/h/13 transport-belt 18,4 W
+e r/2/h/14 transport-belt 19,4 W
+e r/2/w/m/m assembling-machine-2 18,-4 recipe=copper-cable
+e r/3/c/m/m assembling-machine-2 15,0 recipe=electronic-circuit
+e r/3/h/1 transport-belt 14,-7 W
+e r/3/h/2 transport-belt 15,-7 W
+e r/3/h/3 transport-belt 16,-7 W
+e r/3/h/4 fast-inserter 15,-6
+e r/3/h/5 fast-inserter 14,-2
+e r/3/h/6 fast-inserter 15,-2
+e r/3/h/7 long-handed-inserter 14,2 S
+e r/3/h/8 fast-inserter 16,2
+e r/3/h/9 transport-belt 14,3 E
+e r/3/h/10 transport-belt 15,3 E
+e r/3/h/11 transport-belt 16,3 E
+e r/3/h/12 transport-belt 14,4 W
+e r/3/h/13 transport-belt 15,4 W
+e r/3/h/14 transport-belt 16,4 W
+e r/3/w/m/m assembling-machine-2 15,-4 recipe=copper-cable
+e r/4/c/m/m assembling-machine-2 12,0 recipe=electronic-circuit
+e r/4/h/1 transport-belt 11,-7 W
+e r/4/h/2 transport-belt 12,-7 W
+e r/4/h/3 transport-belt 13,-7 W
+e r/4/h/4 fast-inserter 12,-6
+e r/4/h/5 fast-inserter 11,-2
+e r/4/h/6 fast-inserter 12,-2
+e r/4/h/7 long-handed-inserter 11,2 S
+e r/4/h/8 fast-inserter 13,2
+e r/4/h/9 transport-belt 11,3 E
+e r/4/h/10 transport-belt 12,3 E
+e r/4/h/11 transport-belt 13,3 E
+e r/4/h/12 transport-belt 11,4 W
+e r/4/h/13 transport-belt 12,4 W
+e r/4/h/14 transport-belt 13,4 W
+e r/4/w/m/m assembling-machine-2 12,-4 recipe=copper-cable
+e r/5/c/m/m assembling-machine-2 9,0 recipe=electronic-circuit
+e r/5/h/1 transport-belt 8,-7 W
+e r/5/h/2 transport-belt 9,-7 W
+e r/5/h/3 transport-belt 10,-7 W
+e r/5/h/4 fast-inserter 9,-6
+e r/5/h/5 fast-inserter 8,-2
+e r/5/h/6 fast-inserter 9,-2
+e r/5/h/7 long-handed-inserter 8,2 S
+e r/5/h/8 fast-inserter 10,2
+e r/5/h/9 transport-belt 8,3 E
+e r/5/h/10 transport-belt 9,3 E
+e r/5/h/11 transport-belt 10,3 E
+e r/5/h/12 transport-belt 8,4 W
+e r/5/h/13 transport-belt 9,4 W
+e r/5/h/14 transport-belt 10,4 W
+e r/5/w/m/m assembling-machine-2 9,-4 recipe=copper-cable
+e r/6/c/m/m assembling-machine-2 6,0 recipe=electronic-circuit
+e r/6/h/1 transport-belt 5,-7 W
+e r/6/h/2 transport-belt 6,-7 W
+e r/6/h/3 transport-belt 7,-7 W
+e r/6/h/4 fast-inserter 6,-6
+e r/6/h/5 fast-inserter 5,-2
+e r/6/h/6 fast-inserter 6,-2
+e r/6/h/7 long-handed-inserter 5,2 S
+e r/6/h/8 fast-inserter 7,2
+e r/6/h/9 transport-belt 5,3 E
+e r/6/h/10 transport-belt 6,3 E
+e r/6/h/11 transport-belt 7,3 E
+e r/6/h/12 transport-belt 5,4 W
+e r/6/h/13 transport-belt 6,4 W
+e r/6/h/14 transport-belt 7,4 W
+e r/6/w/m/m assembling-machine-2 6,-4 recipe=copper-cable
+e r/7/c/m/m assembling-machine-2 3,0 recipe=electronic-circuit
+e r/7/h/1 transport-belt 2,-7 W
+e r/7/h/2 transport-belt 3,-7 W
+e r/7/h/3 transport-belt 4,-7 W
+e r/7/h/4 fast-inserter 3,-6
+e r/7/h/5 fast-inserter 2,-2
+e r/7/h/6 fast-inserter 3,-2
+e r/7/h/7 long-handed-inserter 2,2 S
+e r/7/h/8 fast-inserter 4,2
+e r/7/h/9 transport-belt 2,3 E
+e r/7/h/10 transport-belt 3,3 E
+e r/7/h/11 transport-belt 4,3 E
+e r/7/h/12 transport-belt 2,4 W
+e r/7/h/13 transport-belt 3,4 W
+e r/7/h/14 transport-belt 4,4 W
+e r/7/w/m/m assembling-machine-2 3,-4 recipe=copper-cable
+e ~cu/b0 transport-belt 40,-7 W net=cu
+e ~cu/b1 transport-belt 39,-7 W net=cu
+e ~cu/b2 transport-belt 38,-7 W net=cu
+e ~cu/b3 transport-belt 37,-7 W net=cu
+e ~cu/b4 transport-belt 36,-7 W net=cu
+e ~cu/b5 transport-belt 35,-7 W net=cu
+e ~cu/b6 transport-belt 34,-7 W net=cu
+e ~cu/b7 transport-belt 33,-7 W net=cu
+e ~cu/b8 transport-belt 32,-7 W net=cu
+e ~cu/b9 transport-belt 31,-7 W net=cu
+e ~cu/b10 transport-belt 30,-7 W net=cu
+e ~cu/b11 transport-belt 29,-7 W net=cu
+e ~cu/b12 transport-belt 28,-7 W net=cu
+e ~cu/b13 transport-belt 27,-7 W net=cu
+e ~cu/b14 transport-belt 26,-7 W net=cu
+e ~fe/b0 transport-belt 40,4 W net=fe
+e ~fe/b1 transport-belt 39,4 W net=fe
+e ~fe/b2 transport-belt 38,4 W net=fe
+e ~fe/b3 transport-belt 37,4 W net=fe
+e ~fe/b4 transport-belt 36,4 W net=fe
+e ~fe/b5 transport-belt 35,4 W net=fe
+e ~fe/b6 transport-belt 34,4 W net=fe
+e ~fe/b7 transport-belt 27,4 W net=fe
+e ~fe/b8 transport-belt 26,4 W net=fe
+e ~fe/u0 underground-belt 33,4 W net=fe ug=in
+e ~fe/u1 underground-belt 28,4 W net=fe ug=out
+e ~o/b0 transport-belt 26,3 E net=o
+e ~o/b1 transport-belt 27,3 E net=o
+e ~o/b2 transport-belt 28,3 E net=o
+e ~o/b3 transport-belt 29,3 E net=o
+e ~o/b4 transport-belt 30,3 E net=o
+e ~o/b5 transport-belt 31,3 E net=o
+e ~o/b6 transport-belt 32,3 S net=o
+e ~o/b7 transport-belt 32,4 S net=o
+e ~o/b8 transport-belt 32,5 S net=o
+e ~o/b9 transport-belt 32,6 S net=o
+e ~o/b10 transport-belt 32,7 S net=o
+e ~o/b11 transport-belt 32,8 S net=o
+e ~o/b12 transport-belt 32,9 S net=o
+e ~o/b13 transport-belt 32,10 S net=o
+e ~o/b14 transport-belt 32,11 S net=o
+e ~o/b15 transport-belt 32,12 E net=o
+e ~o/b16 transport-belt 33,12 E net=o
+e ~o/b17 transport-belt 34,12 E net=o
+e ~o/b18 transport-belt 35,12 E net=o
+e ~o/b19 transport-belt 36,12 E net=o
+e ~o/b20 transport-belt 37,12 E net=o
+e ~o/b21 transport-belt 38,12 E net=o
+e ~o/b22 transport-belt 39,12 E net=o
+e ~o/b23 transport-belt 40,12 E net=o

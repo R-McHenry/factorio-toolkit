@@ -1,0 +1,30 @@
+# the yard, first half: sulfur feeds acid and explosives by hand, acid two battery plants whose
+# batteries ride up onto the steel belt; landmines from explosives and that belt's far end
+import ChemPlant, Assembler, Chest from "machines.fk"
+import TapW, TapN, FluidAsm from "yard.fk"
+import TapF from "early.fk"
+p = Literal<file="ents/yard_p.ent"> @(0, 0)
+i = Literal<file="ents/yard_i.ent"> @(0, 0)
+s = Literal<file="ents/yard_s.ent"> @(0, 0)
+c = Literal<file="ents/yard_c.ent"> @(0, 0)
+w = Literal<file="ents/yard_w.ent"> @(0, 0)
+h = Literal<file="ents/yard_hands.ent"> @(0, 0)
+b1 = ChemPlant<recipe=battery> @(100, 37, rot 2)
+b2 = ChemPlant<recipe=battery> @(108, 37, rot 2)
+acid = ChemPlant<recipe=sulfuric-acid> @(100, 46, rot 2)
+sul = ChemPlant<recipe=sulfur> @(104, 46, rot 2)
+exp = ChemPlant<recipe=explosives> @(108, 46, rot 2)
+mine = Assembler<entity=assembling-machine-2, recipe=land-mine> @(112, 45)
+minec = Chest<entity=storage-chest> @(125, 43)
+set h/mineout: connect_to_logistic_network = true
+set h/mineout: logistic_condition = {first_signal: {type: item, name: land-mine}, comparator: "<", constant: 400}
+wat = TapW<fluid=water> @(126, 49)
+gas = TapN<fluid=petroleum-gas> @(106, 51)
+# (the processing units stand from the start, for the acid's sake; their hands come with b_rkt)
+pu1 = FluidAsm<recipe=processing-unit> @(113, 37, rot 2)
+pu2 = FluidAsm<recipe=processing-unit> @(119, 37, rot 2)
+net acid: acid.out1 -> b1.in1, b2.in1, pu1.fl, pu2.fl
+net water: wat.out -> acid.in1, sul.in1, exp.in1
+net gas: gas.out -> sul.in2
+# advanced circuits for the network off the engines' belt
+adv = TapF<item=advanced-circuit, limit=200> @(96, 38, rot 3)

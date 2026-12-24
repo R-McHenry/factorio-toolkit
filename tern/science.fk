@@ -1,0 +1,63 @@
+# science.fk: cells of the circuit block, the science row and the labs
+import Assembler, Lab from "machines.fk"
+# one circuit machine under its cable machine, three wide; circuits leave east, copper and iron run west
+module CirCell<entity = assembling-machine-1, belt = transport-belt, hand = inserter, long = long-handed-inserter> box (-1, -7) (1, 4) {
+  h = Literal<file="ents/circell.ent", belt=$belt, hand=$hand, long=$long> @(0, 0)
+  w = Assembler<entity=$entity, recipe=copper-cable> @(0, -4)
+  c = Assembler<entity=$entity, recipe=electronic-circuit> @(0, 0)
+  port e: in all @(1, 4, e)
+  port o: out all @(-1, 4, w)
+}
+# gears back onto the near belt's far lane, by three plain hands
+module Gear3<entity = assembling-machine-1, hand = inserter, back = inserter> box (-1, -1) (1, 2) {
+  h = Literal<file="ents/onbelt3.ent", hand=$hand, back=$back> @(0, 0)
+  m = Assembler<entity=$entity, recipe=iron-gear-wheel> @(0, 0)
+}
+# a row machine: a hand from the near belt, one from the far, the product straight ahead
+# with its piece of the product belt, so that they stack; dir is the belt's way before the piece is turned
+module RowMake<recipe, dir = E, belt = transport-belt, entity = assembling-machine-1, near = inserter, far = long-handed-inserter, out = inserter> box (-1, -3) (1, 2) {
+  h = Literal<file="ents/rowmake.ent", near=$near, far=$far, out=$out> @(0, 0)
+  b = Literal<file="ents/outbelt.ent", belt=$belt, dir=$dir> @(0, 0)
+  port w: in all @(-1, -3, w)
+  port e: out all @(1, -3, e)
+  m = Assembler<entity=$entity, recipe=$recipe> @(0, 0)
+}
+module RowMake2<recipe, entity = assembling-machine-1, near = inserter, far = long-handed-inserter, out = inserter> box (-1, -2) (1, 2) {
+  h = Literal<file="ents/make2.ent", near=$near, far=$far, out=$out> @(0, 0)
+  m = Assembler<entity=$entity, recipe=$recipe> @(0, 0)
+}
+# one hand in, one hand out
+module One<recipe, dir = E, belt = transport-belt, entity = assembling-machine-1, hand = inserter> box (-1, -3) (1, 2) {
+  h = Literal<file="ents/one.ent", hand=$hand> @(0, 0)
+  b = Literal<file="ents/outbelt.ent", belt=$belt, dir=$dir> @(0, 0)
+  port w: in all @(-1, -3, w)
+  port e: out all @(1, -3, e)
+  m = Assembler<entity=$entity, recipe=$recipe> @(0, 0)
+}
+# a lab with a hand to the near pack belt and one to the far
+module LabTwo<dir = W, belt = transport-belt, entity = lab, near = inserter, far = long-handed-inserter> box (-1, -3) (1, 1) {
+  h = Literal<file="ents/labhands.ent", near=$near, far=$far> @(0, 0)
+  b = Literal<file="ents/outbelt.ent", belt=$belt, dir=$dir> @(0, 0)
+  port w: in all @(-1, -3, w)
+  port e: out all @(1, -3, e)
+  m = Lab<entity=$entity> @(0, 0)
+}
+module BeltE<belt = transport-belt> box (0, 0) (0, 0) {
+  b = Literal<file="ents/belt_e.ent", belt=$belt> @(0, 0)
+  port w: in all @(0, 0, w)
+  port e: out all @(0, 0, e)
+}
+# a row machine without its product belt, for one that another row lays
+module RowBare<recipe, entity = assembling-machine-1, near = inserter, far = long-handed-inserter, out = inserter> box (-1, -2) (1, 2) {
+  h = Literal<file="ents/rowmake.ent", near=$near, far=$far, out=$out> @(0, 0)
+  m = Assembler<entity=$entity, recipe=$recipe> @(0, 0)
+  port w: in all @(-1, 0, w)
+  port e: out all @(1, 0, e)
+}
+# takes from the far belt and hands back onto the near one, by two hands
+module FarNear<recipe, entity = assembling-machine-1, far = long-handed-inserter, back = inserter> box (-1, -1) (1, 2) {
+  h = Literal<file="ents/farnear.ent", far=$far, back=$back> @(0, 0)
+  m = Assembler<entity=$entity, recipe=$recipe> @(0, 0)
+  port w: in all @(-1, 0, w)
+  port e: out all @(1, 0, e)
+}

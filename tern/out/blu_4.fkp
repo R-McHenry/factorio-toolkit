@@ -1,0 +1,223 @@
+fkp 3 b_blue
+inst a literal origin 0,0 rot 0
+inst adv stack origin 91,20 rot 0
+inst adv/0 module origin 91,20 rot 0 box -1,-3,1,2
+inst adv/0/b literal origin 91,20 rot 0
+inst adv/0/h literal origin 91,20 rot 0
+inst adv/0/m module origin 91,20 rot 0 box -1,-1,1,1
+inst adv/0/m/m literal origin 91,20 rot 0
+inst adv/1 module origin 94,20 rot 0 box -1,-3,1,2
+inst adv/1/b literal origin 94,20 rot 0
+inst adv/1/h literal origin 94,20 rot 0
+inst adv/1/m module origin 94,20 rot 0 box -1,-1,1,1
+inst adv/1/m/m literal origin 94,20 rot 0
+inst adv/2 module origin 97,20 rot 0 box -1,-3,1,2
+inst adv/2/b literal origin 97,20 rot 0
+inst adv/2/h literal origin 97,20 rot 0
+inst adv/2/m module origin 97,20 rot 0 box -1,-1,1,1
+inst adv/2/m/m literal origin 97,20 rot 0
+inst adv/3 module origin 100,20 rot 0 box -1,-3,1,2
+inst adv/3/b literal origin 100,20 rot 0
+inst adv/3/h literal origin 100,20 rot 0
+inst adv/3/m module origin 100,20 rot 0 box -1,-1,1,1
+inst adv/3/m/m literal origin 100,20 rot 0
+inst adv/4 module origin 103,20 rot 0 box -1,-3,1,2
+inst adv/4/b literal origin 103,20 rot 0
+inst adv/4/h literal origin 103,20 rot 0
+inst adv/4/m module origin 103,20 rot 0 box -1,-1,1,1
+inst adv/4/m/m literal origin 103,20 rot 0
+inst adv/5 module origin 106,20 rot 0 box -1,-3,1,2
+inst adv/5/b literal origin 106,20 rot 0
+inst adv/5/h literal origin 106,20 rot 0
+inst adv/5/m module origin 106,20 rot 0 box -1,-1,1,1
+inst adv/5/m/m literal origin 106,20 rot 0
+inst adv/6 module origin 109,20 rot 0 box -1,-3,1,2
+inst adv/6/b literal origin 109,20 rot 0
+inst adv/6/h literal origin 109,20 rot 0
+inst adv/6/m module origin 109,20 rot 0 box -1,-1,1,1
+inst adv/6/m/m literal origin 109,20 rot 0
+inst adv/7 module origin 112,20 rot 0 box -1,-3,1,2
+inst adv/7/b literal origin 112,20 rot 0
+inst adv/7/h literal origin 112,20 rot 0
+inst adv/7/m module origin 112,20 rot 0 box -1,-1,1,1
+inst adv/7/m/m literal origin 112,20 rot 0
+inst adv/8 module origin 115,20 rot 0 box -1,-3,1,2
+inst adv/8/b literal origin 115,20 rot 0
+inst adv/8/h literal origin 115,20 rot 0
+inst adv/8/m module origin 115,20 rot 0 box -1,-1,1,1
+inst adv/8/m/m literal origin 115,20 rot 0
+inst adv/9 module origin 118,20 rot 0 box -1,-3,1,2
+inst adv/9/b literal origin 118,20 rot 0
+inst adv/9/h literal origin 118,20 rot 0
+inst adv/9/m module origin 118,20 rot 0 box -1,-1,1,1
+inst adv/9/m/m literal origin 118,20 rot 0
+inst adv/10 module origin 121,20 rot 0 box -1,-3,1,2
+inst adv/10/b literal origin 121,20 rot 0
+inst adv/10/h literal origin 121,20 rot 0
+inst adv/10/m module origin 121,20 rot 0 box -1,-1,1,1
+inst adv/10/m/m literal origin 121,20 rot 0
+inst b literal origin 0,0 rot 0
+inst cable stack origin 88,27 rot 2
+inst cable/0 module origin 88,27 rot 2 box -1,-1,1,2
+inst cable/0/h literal origin 88,27 rot 2
+inst cable/0/m module origin 88,27 rot 2 box -1,-1,1,1
+inst cable/0/m/m literal origin 88,27 rot 2
+inst cable/1 module origin 91,27 rot 2 box -1,-1,1,2
+inst cable/1/h literal origin 91,27 rot 2
+inst cable/1/m module origin 91,27 rot 2 box -1,-1,1,1
+inst cable/1/m/m literal origin 91,27 rot 2
+inst eng stack origin 91,14 rot 2
+inst eng/0 module origin 91,14 rot 2 box -1,-2,1,2
+inst eng/0/h literal origin 91,14 rot 2
+inst eng/0/m module origin 91,14 rot 2 box -1,-1,1,1
+inst eng/0/m/m literal origin 91,14 rot 2
+inst eng/1 module origin 94,14 rot 2 box -1,-2,1,2
+inst eng/1/h literal origin 94,14 rot 2
+inst eng/1/m module origin 94,14 rot 2 box -1,-1,1,1
+inst eng/1/m/m literal origin 94,14 rot 2
+inst eng/2 module origin 97,14 rot 2 box -1,-2,1,2
+inst eng/2/h literal origin 97,14 rot 2
+inst eng/2/m module origin 97,14 rot 2 box -1,-1,1,1
+inst eng/2/m/m literal origin 97,14 rot 2
+inst eng/3 module origin 100,14 rot 2 box -1,-2,1,2
+inst eng/3/h literal origin 100,14 rot 2
+inst eng/3/m module origin 100,14 rot 2 box -1,-1,1,1
+inst eng/3/m/m literal origin 100,14 rot 2
+inst eng/4 module origin 103,14 rot 2 box -1,-2,1,2
+inst eng/4/h literal origin 103,14 rot 2
+inst eng/4/m module origin 103,14 rot 2 box -1,-1,1,1
+inst eng/4/m/m literal origin 103,14 rot 2
+inst eng/5 module origin 106,14 rot 2 box -1,-2,1,2
+inst eng/5/h literal origin 106,14 rot 2
+inst eng/5/m module origin 106,14 rot 2 box -1,-1,1,1
+inst eng/5/m/m literal origin 106,14 rot 2
+inst eng/6 module origin 109,14 rot 2 box -1,-2,1,2
+inst eng/6/h literal origin 109,14 rot 2
+inst eng/6/m module origin 109,14 rot 2 box -1,-1,1,1
+inst eng/6/m/m literal origin 109,14 rot 2
+inst eng/7 module origin 112,14 rot 2 box -1,-2,1,2
+inst eng/7/h literal origin 112,14 rot 2
+inst eng/7/m module origin 112,14 rot 2 box -1,-1,1,1
+inst eng/7/m/m literal origin 112,14 rot 2
+inst eng/8 module origin 115,14 rot 2 box -1,-2,1,2
+inst eng/8/h literal origin 115,14 rot 2
+inst eng/8/m module origin 115,14 rot 2 box -1,-1,1,1
+inst eng/8/m/m literal origin 115,14 rot 2
+inst eng/9 module origin 118,14 rot 2 box -1,-2,1,2
+inst eng/9/h literal origin 118,14 rot 2
+inst eng/9/m module origin 118,14 rot 2 box -1,-1,1,1
+inst eng/9/m/m literal origin 118,14 rot 2
+inst eng/10 module origin 121,14 rot 2 box -1,-2,1,2
+inst eng/10/h literal origin 121,14 rot 2
+inst eng/10/m module origin 121,14 rot 2 box -1,-1,1,1
+inst eng/10/m/m literal origin 121,14 rot 2
+inst i literal origin 0,0 rot 0
+inst m literal origin 0,0 rot 0
+inst p literal origin 0,0 rot 0
+inst pipe stack origin 88,7 rot 0
+inst pipe/0 module origin 88,7 rot 0 box -1,-1,1,2
+inst pipe/0/h literal origin 88,7 rot 0
+inst pipe/0/m module origin 88,7 rot 0 box -1,-1,1,1
+inst pipe/0/m/m literal origin 88,7 rot 0
+inst s literal origin 0,0 rot 0
+net adv/mate0.0
+net adv/mate0.1
+net adv/mate0.2
+net adv/mate0.3
+net adv/mate0.4
+net adv/mate0.5
+net adv/mate0.6
+net adv/mate0.7
+net adv/mate0.8
+net adv/mate0.9
+net cable/mate0.0
+net eng/mate0.0
+net eng/mate0.1
+net eng/mate0.2
+net eng/mate0.3
+net eng/mate0.4
+net eng/mate0.5
+net eng/mate0.6
+net eng/mate0.7
+net eng/mate0.8
+net eng/mate0.9
+cover power
+cover stands
+e i/1 transport-belt 76,68 E
+e i/2 transport-belt 77,68 E
+e i/3 transport-belt 78,68 E
+e i/4 transport-belt 79,68 E
+e i/5 transport-belt 80,68
+e i/6 transport-belt 80,67
+e i/7 transport-belt 80,66
+e i/8 transport-belt 80,65
+e i/9 transport-belt 80,64
+e i/10 transport-belt 80,63
+e i/11 transport-belt 80,62
+e i/12 transport-belt 80,61
+e i/13 transport-belt 80,60
+e i/14 transport-belt 80,59
+e i/15 transport-belt 80,58
+e i/16 transport-belt 80,57
+e i/17 transport-belt 80,56
+e i/18 transport-belt 80,55
+e i/19 transport-belt 80,54
+e i/20 transport-belt 80,53
+e i/21 transport-belt 80,52
+e i/22 transport-belt 80,51
+e i/23 transport-belt 80,49
+e i/24 transport-belt 80,48
+e i/25 transport-belt 80,47
+e i/26 transport-belt 80,46
+e i/27 transport-belt 80,45
+e i/28 transport-belt 80,44
+e i/29 transport-belt 80,43
+e i/30 transport-belt 80,42
+e i/31 transport-belt 80,41
+e i/32 transport-belt 80,40
+e i/33 transport-belt 80,39
+e i/34 transport-belt 80,38
+e i/35 transport-belt 80,37
+e i/64 splitter 81,50
+e s/1 transport-belt 76,70 E
+e s/2 transport-belt 77,70 E
+e s/3 transport-belt 78,70 E
+e s/4 transport-belt 79,70 E
+e s/5 transport-belt 80,70 E
+e s/6 transport-belt 81,70 E
+e s/7 transport-belt 82,70 E
+e s/8 transport-belt 83,70 E
+e s/9 transport-belt 84,70
+e s/10 transport-belt 84,69
+e s/11 transport-belt 84,68
+e s/12 transport-belt 84,67
+e s/13 transport-belt 84,66
+e s/14 transport-belt 84,65
+e s/15 transport-belt 84,64
+e s/16 transport-belt 84,63
+e s/17 transport-belt 84,62
+e s/18 transport-belt 84,61
+e s/19 transport-belt 84,60
+e s/20 transport-belt 84,59
+e s/21 transport-belt 84,58
+e s/22 transport-belt 84,57
+e s/23 transport-belt 84,56
+e s/24 transport-belt 84,55
+e s/25 transport-belt 84,54
+e s/26 transport-belt 84,53
+e s/27 transport-belt 84,52
+e s/28 transport-belt 84,51
+e s/29 transport-belt 84,49
+e s/30 transport-belt 84,48
+e s/31 transport-belt 84,47
+e s/32 transport-belt 84,46
+e s/33 transport-belt 84,45
+e s/34 transport-belt 84,44
+e s/35 transport-belt 84,43
+e s/36 transport-belt 84,42
+e s/37 transport-belt 84,41
+e s/38 transport-belt 84,40
+e s/39 transport-belt 84,39
+e s/40 transport-belt 84,38
+e s/41 transport-belt 84,37
+e s/105 splitter 85,50

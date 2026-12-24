@@ -1,0 +1,9 @@
+fkp 3 b_eg
+inst g module origin 93,7 rot 0 box -1,-1,1,1
+inst g/m literal origin 93,7 rot 0
+inst h literal origin 0,0 rot 0
+cover power
+cover stands
+e g/m/m assembling-machine-1 93,7 recipe=iron-gear-wheel
+e h/1 long-handed-inserter 92,9
+e h/2 long-handed-inserter 93,9 S

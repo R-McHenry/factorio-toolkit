@@ -1,0 +1,19 @@
+# blue science: engines (north) and advanced circuits (south) hand onto one belt between them, which
+# runs west and up to the packs. N1 y=11 iron|gears, N2 y=10 steel|pipes; S1 y=23 circuits|copper,
+# S2 y=24 cable|plastic; M y=17 advanced circuits|engines; packs round M y=-2 and sulfur y=-3
+import RowMake, RowBare, FarNear, One from "science.fk"
+import ChemPlant from "machines.fk"
+param mk = assembling-machine-1
+param n = 11
+a = Literal<file="ents/blue_a.ent"> @(0, 0)
+b = Literal<file="ents/blue_b.ent"> @(0, 0)
+i = Literal<file="ents/blue_i.ent"> @(0, 0)
+s = Literal<file="ents/blue_s.ent"> @(0, 0)
+m = Literal<file="ents/blue_m.ent"> @(0, 0)
+p = Literal<file="ents/blue_p.ent"> @(0, 0)
+pipe = Stack<cell=FarNear, entity=$mk, recipe=pipe, n=1, along=e> @(88, 7)
+cable = Stack<cell=FarNear, entity=$mk, recipe=copper-cable, n=2, along=w> @(88, 27, rot 2)
+eng = Stack<cell=RowBare, entity=$mk, recipe=engine-unit, n=$n, along=w> @(91, 14, rot 2)
+adv = Stack<cell=RowMake, entity=$mk, recipe=advanced-circuit, dir=W, n=$n, along=e> @(91, 20)
+set a/fs: filter = {name: iron-plate, quality: normal, comparator: "="}
+set a/fs: output_priority = left

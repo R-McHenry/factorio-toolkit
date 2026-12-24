@@ -1,0 +1,8 @@
+# the second circuit block, in the east: six cells on the eastern iron's first column and the northern
+# copper, turned about so that all three belts meet at its west end
+import CirCell from "science.fk"
+import Tap from "early.fk"
+l = Literal<file="ents/ecir.ent"> @(0, 0)
+row = Stack<cell=CirCell, entity=assembling-machine-2, hand=fast-inserter, n=6, along=o> @(150, -8, rot 2)
+# circuits for the network, on their way past the port
+t = Tap<item=electronic-circuit, limit=400, hand=fast-inserter> @(127, 8, rot 1)

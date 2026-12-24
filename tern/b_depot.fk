@@ -1,0 +1,2 @@
+# the chests at the end of the depot road
+l = Literal<file="ents/depot.ent"> @(0, 0)

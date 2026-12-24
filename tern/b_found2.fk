@@ -1,0 +1,14 @@
+# the second yard of platform ground, east of the home's mines: four makers on one belt with steel on one lane and copper on the other (the second
+# steel works' road), and a port of its own that joins the home's network. The copper that is left goes on to the makers of low density structures, which
+# stood dry: a rocket is three thousand copper, a thousand of it in fifty structures
+import FoundC, YardEnd from "nets.fk"
+import Dock from "early.fk"
+port road: in all @(216, 6, n)
+port cu: out copper-plate @(172, 11, w)
+y = Stack<cell=FoundC, n=2, along=out> @(216, 9)
+e = YardEnd @(216, 24)
+d = Dock @(204, 14)
+t = Literal<file="ents/found2_poles.ent"> @(0, 0)
+net road: road -> y[0].in rate=9/s
+net on: y[-1].out -> e.in rate=9/s
+net cu: e.cu -> cu rate=5/s

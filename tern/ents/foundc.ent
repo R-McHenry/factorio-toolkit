@@ -1,0 +1,16 @@
+# two makers of platform ground, one either side of a belt that runs south with steel on one lane and copper on the other; stack them `along=out`
+transport-belt 0,-1 S
+transport-belt 0,0 S
+transport-belt 0,1 S
+transport-belt 0,2 S
+transport-belt 0,3 S
+transport-belt 0,4 S
+transport-belt 0,5 S
+fast-inserter 1,0 W
+fast-inserter 1,4 W
+fast-inserter 3,2 S
+inserter 5,0 W logistic_condition='{"first_signal":{"type":"item","name":"space-platform-foundation"},"comparator":"<","constant":400}' connect_to_logistic_network=true
+fast-inserter -1,0 E
+fast-inserter -1,4 E
+fast-inserter -3,2 S
+inserter -5,0 E logistic_condition='{"first_signal":{"type":"item","name":"space-platform-foundation"},"comparator":"<","constant":400}' connect_to_logistic_network=true

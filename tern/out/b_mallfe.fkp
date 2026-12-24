@@ -1,0 +1,11 @@
+fkp 3 b_mallfe
+inst sp module origin 30,34 rot 0 box 0,-1,0,0
+inst sp/s literal origin 30,34 rot 0
+net feed
+e sp/s/1 splitter 30,33 W
+e ~feed/b0 transport-belt 23,33 W net=feed
+e ~feed/b1 transport-belt 22,33 W net=feed
+e ~feed/b2 transport-belt 21,33 W net=feed
+e ~feed/b3 transport-belt 20,33 W net=feed
+e ~feed/u0 underground-belt 29,33 W net=feed ug=in
+e ~feed/u1 underground-belt 24,33 W net=feed ug=out

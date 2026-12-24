@@ -1,0 +1,1 @@
+local t={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type={"unit-spawner","turret"},force="enemy",area={{300,-320},{700,140}}}) do t[#t+1]=e.name..":"..math.floor(e.position.x)..","..math.floor(e.position.y) end table.sort(t) rcon.print(table.concat(t," "))

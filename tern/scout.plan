@@ -1,0 +1,15 @@
+from zr
+[ at +1s
+  game --file spider.lua go -250,60
+  when arrived kit-spider or time >= 1h10m
+  game --file spider.lua go -300,330
+  when arrived kit-spider or time >= 1h12m
+  game --file spider.lua go -60,420
+  when arrived kit-spider or time >= 1h14m
+  game --file spider.lua go 260,380
+  when arrived kit-spider or time >= 1h16m
+  game --file spider.lua go 420,200
+  when arrived kit-spider or time >= 1h18m
+  game --file spider.lua go 300,60
+]
+end +10m

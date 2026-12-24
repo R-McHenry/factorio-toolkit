@@ -1,0 +1,105 @@
+play: resumed from checkpoint play-03013a06da77 at tick 15300
+play: from tick 15300, ending at tick 18025 (0h05m)
+[120]  0h04m17s tick    15420  paste out/p_furnace.fkp @12,-1 ghosts
+[124]  0h04m59s tick    17940  paste out/p_burner.fkp @12,-1 ghosts
+[153]     0h05m tick    18025  paste out/f_k2.fkp @0,0 ghosts
+sim: line 56 never done: when built mall; at 0h05m it waited on: built mall (0)
+sim: line 58 never done: at +2s; it never started: it waits on line 57
+sim: line 59 never done: paste out/p_cable.fkp @12,-7 ghosts; it never started: it waits on line 58
+sim: line 61 never done: paste out/p_pole.fkp @12,11 ghosts; it never started: it waits on line 59
+sim: line 84 never done: when made electronic-circuit >= 70; at 0h05m it waited on: made electronic-circuit >= 70 (51)
+sim: line 86 never done: at +2s; it never started: it waits on line 85
+sim: line 87 never done: paste out/p_cable.fkp @12,-4 ghosts; it never started: it waits on line 86
+sim: line 88 never done: when made copper-cable >= 300; it never started: it waits on line 87
+sim: line 90 never done: at +2s; it never started: it waits on line 89
+sim: line 91 never done: paste out/p_circuit.fkp @12,-4 ghosts; it never started: it waits on line 90
+sim: line 92 never done: when built mall; it never started: it waits on line 91
+sim: line 94 never done: at +2s; it never started: it waits on line 93
+sim: line 95 never done: paste out/p_lab.fkp @12,-4 ghosts; it never started: it waits on line 94
+sim: line 96 never done: when made lab >= 4; it never started: it waits on line 95
+sim: line 98 never done: at +2s; it never started: it waits on line 97
+sim: line 99 never done: paste out/p_circuit.fkp @12,-4 ghosts; it never started: it waits on line 98
+sim: line 100 never done: when built cir; it never started: it waits on line 99
+sim: line 102 never done: at +2s; it never started: it waits on line 101
+sim: line 103 never done: paste out/p_labs.fkp @12,-4 ghosts; it never started: it waits on line 102
+sim: line 125 never done: when made burner-mining-drill >= 14; at 0h05m it waited on: made burner-mining-drill >= 14 (8)
+sim: line 127 never done: at +2s; it never started: it waits on line 126
+sim: line 128 never done: paste out/p_am1.fkp @12,-1 ghosts; it never started: it waits on line 127
+sim: line 129 never done: when made assembling-machine-1 >= 11; it never started: it waits on line 128
+sim: line 131 never done: at +2s; it never started: it waits on line 130
+sim: line 132 never done: paste out/p_furnace.fkp @12,-1 ghosts; it never started: it waits on line 131
+sim: line 145 never done: when made burner-mining-drill >= 13; at 0h05m it waited on: made burner-mining-drill >= 13 (8)
+sim: line 146 never done: paste out/o_mall_a.fkp @0,0 ghosts; it never started: it waits on line 145
+sim: line 147 never done: when built mall; it never started: it waits on line 146
+sim: line 148 never done: paste out/o_mall_b.fkp @0,0 ghosts; it never started: it waits on line 147
+sim: line 160 never done: when built mall and research electric-mining-drill; at 0h05m it waited on: built mall (0), research electric-mining-drill (0)
+sim: line 161 never done: paste out/b_coal.fkp @0,0 ghosts; it never started: it waits on line 160
+sim: line 162 never done: paste out/o_stone.fkp @0,0 ghosts; it never started: it waits on line 161
+sim: line 164 never done: paste out/b_cu1.fkp @0,0 ghosts; it never started: it waits on line 162
+sim: line 165 never done: when built cu1; it never started: it waits on line 164
+sim: line 166 never done: paste out/b_fe1.fkp @0,0 ghosts; it never started: it waits on line 165
+sim: line 167 never done: when built fe1; it never started: it waits on line 166
+sim: line 168 never done: paste out/b_cir.fkp @0,0 ghosts; it never started: it waits on line 167
+sim: line 169 never done: paste out/b_fe1w.fkp @0,0 ghosts; it never started: it waits on line 168
+sim: line 170 never done: when built fe1w; it never started: it waits on line 169
+sim: line 171 never done: paste out/b_fe2.fkp @0,0 ghosts; it never started: it waits on line 170
+sim: line 172 never done: paste out/b_cu1w.fkp @0,0 ghosts; it never started: it waits on line 171
+sim: line 173 never done: when built cir; it never started: it waits on line 172
+sim: line 174 never done: paste out/b_sci.fkp @0,0 ghosts; it never started: it waits on line 173
+sim: line 175 never done: game --file clear.lua 47,1,64,28; it never started: it waits on line 174
+sim: line 176 never done: when made lab >= 14; it never started: it waits on line 175
+sim: line 177 never done: paste out/b_labs.fkp @0,0 ghosts; it never started: it waits on line 176
+undone: sim: line 56 never done: when built mall; at 0h05m it waited on: built mall (0)
+undone: sim: line 57 never done: turn @13,-7 fast-inserter E; it never started: it waits on line 56
+undone: sim: line 58 never done: at +2s; it never started: it waits on line 57
+undone: sim: line 59 never done: paste out/p_cable.fkp @12,-7 ghosts; it never started: it waits on line 58
+undone: sim: line 61 never done: paste out/p_pole.fkp @12,11 ghosts; it never started: it waits on line 59
+undone: sim: line 84 never done: when made electronic-circuit >= 70; at 0h05m it waited on: made electronic-circuit >= 70 (51)
+undone: sim: line 85 never done: turn @13,-4 fast-inserter E; it never started: it waits on line 84
+undone: sim: line 86 never done: at +2s; it never started: it waits on line 85
+undone: sim: line 87 never done: paste out/p_cable.fkp @12,-4 ghosts; it never started: it waits on line 86
+undone: sim: line 88 never done: when made copper-cable >= 300; it never started: it waits on line 87
+undone: sim: line 89 never done: turn @13,-4 fast-inserter E; it never started: it waits on line 88
+undone: sim: line 90 never done: at +2s; it never started: it waits on line 89
+undone: sim: line 91 never done: paste out/p_circuit.fkp @12,-4 ghosts; it never started: it waits on line 90
+undone: sim: line 92 never done: when built mall; it never started: it waits on line 91
+undone: sim: line 93 never done: turn @13,-4 fast-inserter E; it never started: it waits on line 92
+undone: sim: line 94 never done: at +2s; it never started: it waits on line 93
+undone: sim: line 95 never done: paste out/p_lab.fkp @12,-4 ghosts; it never started: it waits on line 94
+undone: sim: line 96 never done: when made lab >= 4; it never started: it waits on line 95
+undone: sim: line 97 never done: turn @13,-4 fast-inserter E; it never started: it waits on line 96
+undone: sim: line 98 never done: at +2s; it never started: it waits on line 97
+undone: sim: line 99 never done: paste out/p_circuit.fkp @12,-4 ghosts; it never started: it waits on line 98
+undone: sim: line 100 never done: when built cir; it never started: it waits on line 99
+undone: sim: line 101 never done: turn @13,-4 fast-inserter E; it never started: it waits on line 100
+undone: sim: line 102 never done: at +2s; it never started: it waits on line 101
+undone: sim: line 103 never done: paste out/p_labs.fkp @12,-4 ghosts; it never started: it waits on line 102
+undone: sim: line 125 never done: when made burner-mining-drill >= 14; at 0h05m it waited on: made burner-mining-drill >= 14 (8)
+undone: sim: line 126 never done: turn @13,-1 fast-inserter E; it never started: it waits on line 125
+undone: sim: line 127 never done: at +2s; it never started: it waits on line 126
+undone: sim: line 128 never done: paste out/p_am1.fkp @12,-1 ghosts; it never started: it waits on line 127
+undone: sim: line 129 never done: when made assembling-machine-1 >= 11; it never started: it waits on line 128
+undone: sim: line 130 never done: turn @13,-1 fast-inserter E; it never started: it waits on line 129
+undone: sim: line 131 never done: at +2s; it never started: it waits on line 130
+undone: sim: line 132 never done: paste out/p_furnace.fkp @12,-1 ghosts; it never started: it waits on line 131
+undone: sim: line 145 never done: when made burner-mining-drill >= 13; at 0h05m it waited on: made burner-mining-drill >= 13 (8)
+undone: sim: line 146 never done: paste out/o_mall_a.fkp @0,0 ghosts; it never started: it waits on line 145
+undone: sim: line 147 never done: when built mall; it never started: it waits on line 146
+undone: sim: line 148 never done: paste out/o_mall_b.fkp @0,0 ghosts; it never started: it waits on line 147
+undone: sim: line 160 never done: when built mall and research electric-mining-drill; at 0h05m it waited on: built mall (0), research electric-mining-drill (0)
+undone: sim: line 161 never done: paste out/b_coal.fkp @0,0 ghosts; it never started: it waits on line 160
+undone: sim: line 162 never done: paste out/o_stone.fkp @0,0 ghosts; it never started: it waits on line 161
+undone: sim: line 164 never done: paste out/b_cu1.fkp @0,0 ghosts; it never started: it waits on line 162
+undone: sim: line 165 never done: when built cu1; it never started: it waits on line 164
+undone: sim: line 166 never done: paste out/b_fe1.fkp @0,0 ghosts; it never started: it waits on line 165
+undone: sim: line 167 never done: when built fe1; it never started: it waits on line 166
+undone: sim: line 168 never done: paste out/b_cir.fkp @0,0 ghosts; it never started: it waits on line 167
+undone: sim: line 169 never done: paste out/b_fe1w.fkp @0,0 ghosts; it never started: it waits on line 168
+undone: sim: line 170 never done: when built fe1w; it never started: it waits on line 169
+undone: sim: line 171 never done: paste out/b_fe2.fkp @0,0 ghosts; it never started: it waits on line 170
+undone: sim: line 172 never done: paste out/b_cu1w.fkp @0,0 ghosts; it never started: it waits on line 171
+undone: sim: line 173 never done: when built cir; it never started: it waits on line 172
+undone: sim: line 174 never done: paste out/b_sci.fkp @0,0 ghosts; it never started: it waits on line 173
+undone: sim: line 175 never done: game --file clear.lua 47,1,64,28; it never started: it waits on line 174
+undone: sim: line 176 never done: when made lab >= 14; it never started: it waits on line 175
+undone: sim: line 177 never done: paste out/b_labs.fkp @0,0 ghosts; it never started: it waits on line 176

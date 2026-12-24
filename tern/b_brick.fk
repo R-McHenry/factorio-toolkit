@@ -1,0 +1,16 @@
+# stone brick beside the stone pit: one furnace off its first chest, fuelled by robots
+import Furnace, Assembler from "machines.fk"
+h = Literal<file="ents/brick.ent"> @(0, 0)
+f = Furnace<recipe=stone-brick, fuel=coal> @(64, -16)
+# and two more with a drill each straight into the furnace, their bricks into the same chest: a hundred military packs are
+# five hundred and ten bricks, and one furnace was at them until fifty-two minutes
+f2 = Furnace<recipe=stone-brick, fuel=coal> @(67, -18)
+f3 = Furnace<recipe=stone-brick, fuel=coal> @(67, -13)
+d = Literal<file="ents/brick2.ent"> @(0, 0)
+# the walls beside their bricks: a hundred of them are fifty trips to the military pair, their bricks two hundred and sixty
+w = Literal<file="ents/wallmk.ent"> @(0, 0)
+wm = Assembler<entity=assembling-machine-1, recipe=stone-wall> @(72, -16)
+set wi: connect_to_logistic_network = true
+set wi: logistic_condition = {first_signal: {type: item, name: stone-brick}, comparator: ">", constant: 60}
+set wo: connect_to_logistic_network = true
+set wo: logistic_condition = {first_signal: {type: item, name: stone-wall}, comparator: "<", constant: 110}

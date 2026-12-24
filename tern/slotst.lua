@@ -1,0 +1,5 @@
+-- a slot's asking chest at X,Y: what it asks and holds; the hands beside it and what they hold
+local w=ARGS.words local s=game.surfaces[1]
+for _,e in pairs(s.find_entities_filtered{position={tonumber(w[1]),tonumber(w[2])},radius=5,type={'logistic-container','inserter'}}) do
+ if e.name=='requester-chest' then local t={} local p=e.get_logistic_point(defines.logistic_member_index.logistic_container) for _,q in pairs(p.sections) do for _,f in pairs(q.filters) do if f.value then t[#t+1]=f.value.name..'>='..(f.min or 0) end end end rcon.print('req '..e.position.x..','..e.position.y..' asks '..table.concat(t,' ')) end
+ local h={} if e.type=='inserter' then h[1]=e.held_stack.valid_for_read and e.held_stack.name or 'nothing' rcon.print(e.name..' '..e.position.x..','..e.position.y..' dir '..e.direction..' holds '..h[1]) else for _,c in pairs(e.get_inventory(1).get_contents()) do h[#h+1]=c.name..'='..c.count end rcon.print(e.name..' '..e.position.x..','..e.position.y..' '..table.concat(h,' ')) end end

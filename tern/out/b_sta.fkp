@@ -1,0 +1,106 @@
+fkp 3 b_sta
+inst c1 module origin -7,-3 rot 3 box -2,-2,2,2
+inst c1/m literal origin -7,-3 rot 3
+inst c2 module origin -7,3 rot 3 box -2,-2,2,2
+inst c2/m literal origin -7,3 rot 3
+inst c3 module origin 6,-4 rot 1 box -2,-2,2,2
+inst c3/m literal origin 6,-4 rot 1
+inst c4 module origin 6,2 rot 1 box -2,-2,2,2
+inst c4/m literal origin 6,2 rot 1
+inst east module origin 7,5 rot 0 box -1,-1,1,1
+inst east/m literal origin 7,5 rot 0
+inst f_in module origin -5,0 rot 1 box 0,0,0,0
+inst f_in/m literal origin -5,0 rot 1
+inst f_out module origin -5,-1 rot 3 box 0,0,0,0
+inst f_out/m literal origin -5,-1 rot 3
+inst fe module origin -7,0 rot 0 box -1,-1,1,1
+inst fe/m literal origin -7,0 rot 0
+inst gc module origin -1,-5 rot 2 box -1,0,1,2
+inst gc/m literal origin -1,-5 rot 2
+inst gm module origin -4,-5 rot 2 box -1,0,1,2
+inst gm/m literal origin -4,-5 rot 2
+inst go module origin 2,-5 rot 2 box -1,0,1,2
+inst go/m literal origin 2,-5 rot 2
+inst n1 module origin -4,-10 rot 0 box -1,-1,1,1
+inst n1/m literal origin -4,-10 rot 0
+inst n2 module origin -1,-10 rot 0 box -1,-1,1,1
+inst n2/m literal origin -1,-10 rot 0
+inst n3 module origin 2,-10 rot 0 box -1,-1,1,1
+inst n3/m literal origin 2,-10 rot 0
+inst p1 module origin -3,4 rot 0 box -1,0,1,3
+inst p1/a literal origin -3,4 rot 0
+inst p2 module origin 0,4 rot 0 box -1,0,1,3
+inst p2/a literal origin 0,4 rot 0
+inst p3 module origin 3,4 rot 0 box -1,0,1,3
+inst p3/a literal origin 3,4 rot 0
+inst p4 module origin 4,-1 rot 3 box -1,0,1,3
+inst p4/a literal origin 4,-1 rot 3
+inst s1 module origin -3,9 rot 0 box -1,-1,1,1
+inst s1/m literal origin -3,9 rot 0
+inst s2 module origin 0,9 rot 0 box -1,-1,1,1
+inst s2/m literal origin 0,9 rot 0
+inst s3 module origin 3,9 rot 0 box -1,-1,1,1
+inst s3/m literal origin 3,9 rot 0
+inst west module origin -7,6 rot 0 box -1,-1,1,1
+inst west/m literal origin -7,6 rot 0
+cover power
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p1 +power/p4
+w 0 copper +power/p1 +power/p6
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p2 +power/p6
+w 0 copper +power/p5 +power/p6
+w stock red c1/m/h f_in/m/h
+w stock red c1/m/h gm/m/i
+w stock red c2/m/h f_in/m/h
+w stock red c3/m/h c4/m/h
+w stock red c3/m/h go/m/i
+w stock red gc/m/i gm/m/i
+w stock red gc/m/i go/m/i
+e +power/p0 medium-electric-pole 0,-8 power=0
+e +power/p1 medium-electric-pole -5,2 power=0
+e +power/p2 medium-electric-pole 4,3 power=0
+e +power/p3 medium-electric-pole 4,-2 power=0
+e +power/p4 medium-electric-pole -5,-2 power=0
+e +power/p5 medium-electric-pole 0,11 power=0
+e +power/p6 medium-electric-pole 1,4 power=0
+e c1/m/c asteroid-collector -7,-3 W chunk-filter='["carbonic-asteroid-chunk"]'
+e c1/m/h fast-inserter -5,-3 W circuit_condition='{"comparator":"<","constant":12,"first_signal":{"name":"carbonic-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e c2/m/c asteroid-collector -7,3 W chunk-filter='["metallic-asteroid-chunk"]'
+e c2/m/h fast-inserter -5,3 W circuit_condition='{"comparator":"<","constant":12,"first_signal":{"name":"metallic-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e c3/m/c asteroid-collector 6,-4 E chunk-filter='["oxide-asteroid-chunk"]'
+e c3/m/h fast-inserter 4,-4 E circuit_condition='{"comparator":"<","constant":12,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
+e c4/m/c asteroid-collector 6,2 E chunk-filter='["oxide-asteroid-chunk"]'
+e c4/m/h fast-inserter 4,2 E circuit_condition='{"comparator":"<","constant":12,"first_signal":{"name":"oxide-asteroid-chunk","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
+e east/m/m solar-panel 7,5
+e f_in/m/h inserter -5,0 E circuit_condition='{"comparator":"<","constant":100,"first_signal":{"name":"iron-plate","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"iron-ore","quality":"normal"}]' use_filters=true
+e f_out/m/h inserter -5,-1 W
+e fe/m/f electric-furnace -7,0 items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e gc/m/c crusher -1,-7 W recipe=carbonic-asteroid-crushing
+e gc/m/i inserter 0,-5 S circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"carbon","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"carbonic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e gc/m/o inserter -1,-5
+e gm/m/c crusher -4,-7 W recipe=metallic-asteroid-crushing
+e gm/m/i inserter -3,-5 S circuit_condition='{"comparator":"<","constant":120,"first_signal":{"name":"iron-ore","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"metallic-asteroid-chunk","quality":"normal"}]' use_filters=true
+e gm/m/o inserter -4,-5
+e go/m/c crusher 2,-7 W recipe=oxide-asteroid-crushing
+e go/m/i inserter 3,-5 S circuit_condition='{"comparator":"<","constant":60,"first_signal":{"name":"ice","type":"item"}}' circuit_enabled=true filters='[{"comparator":"=","index":1,"name":"oxide-asteroid-chunk","quality":"normal"}]' use_filters=true
+e go/m/o inserter 2,-5
+e n1/m/m solar-panel -4,-10
+e n2/m/m solar-panel -1,-10
+e n3/m/m solar-panel 2,-10
+e p1/a/i inserter -4,4
+e p1/a/m assembling-machine-2 -3,6 recipe=space-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e p1/a/o inserter -3,4 S
+e p2/a/i inserter -1,4
+e p2/a/m assembling-machine-2 0,6 recipe=space-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e p2/a/o inserter 0,4 S
+e p3/a/i inserter 2,4
+e p3/a/m assembling-machine-2 3,6 recipe=space-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e p3/a/o inserter 3,4 S
+e p4/a/i inserter 4,0 W
+e p4/a/m assembling-machine-2 6,-1 W recipe=space-science-pack items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e p4/a/o inserter 4,-1 E
+e s1/m/m solar-panel -3,9
+e s2/m/m solar-panel 0,9
+e s3/m/m solar-panel 3,9
+e west/m/m solar-panel -7,6

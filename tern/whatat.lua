@@ -1,0 +1,1 @@
+local w=ARGS.words for i=1,#w,2 do local o={} for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{position={tonumber(w[i])+.5,tonumber(w[i+1])+.5},radius=.7}) do o[#o+1]=e.name..(e.type=='entity-ghost' and ' '..e.ghost_name or '') end rcon.print(w[i]..','..w[i+1]..' '..table.concat(o,' ')) end

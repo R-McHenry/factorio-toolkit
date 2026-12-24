@@ -1,0 +1,4 @@
+local s=game.surfaces[1] local x0,y0,x1,y1=ARGS.words[1]:match("^(-?%d+),(-?%d+),(-?%d+),(-?%d+)$") local a={{tonumber(x0),tonumber(y0)},{tonumber(x1),tonumber(y1)}}
+local o={} for _,e in pairs(s.find_entities_filtered{area=a,force='enemy',type={'unit-spawner','turret'}}) do o[#o+1]=e.name:sub(1,8)..math.floor(e.position.x)..','..math.floor(e.position.y)..'('..math.floor(e.health)..')' end
+local sp=s.find_entities_filtered{name='spidertron'}[1]
+rcon.print('nest '..#o..' units '..s.count_entities_filtered{area=a,force='enemy',type='unit'}..' mines '..s.count_entities_filtered{name='land-mine'}..' ghosts '..s.count_entities_filtered{type='entity-ghost',area=a}..' trunk '..sp.get_inventory(defines.inventory.spider_trunk).get_item_count('land-mine')..' cr '..sp.get_inventory(defines.inventory.spider_trunk).get_item_count('construction-robot')..' hp '..math.floor(sp.health)..' '..table.concat(o,' '))

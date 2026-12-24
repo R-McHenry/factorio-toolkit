@@ -1,0 +1,2 @@
+# seven more coal drills, for the furnaces of the northern copper and the eastern iron
+l = Literal<file="ents/coal3.ent"> @(0, 0)

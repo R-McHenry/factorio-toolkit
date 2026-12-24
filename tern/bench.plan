@@ -1,0 +1,43 @@
+# bench.plan: everything after the first forty-eight minutes, at once and free (test bench only)
+from bench1
+[
+remove -55,19,-48,27
+remove -55,28,-53,30
+remove -51,28,-48,30
+remove -52,29,-52,30
+remove -46,19,-43,30
+remove -47,24,-47,30
+remove 1,2,4,5
+b_port: paste out/b_port.fkp @0,0
+b_plant2: paste out/b_plant2.fkp @0,0
+b_cu2m: paste out/b_cu2m.fkp @0,0
+b_cu1w: paste out/b_cu1w.fkp @0,0
+b_ncu: paste out/b_ncu.fkp @0,0
+b_oil: paste out/b_oil.fkp @0,0
+b_blue: paste out/b_blue.fkp @0,0
+b_packs: paste out/b_packs.fkp @0,0
+b_ref: paste out/b_ref.fkp @0,0
+b_field: paste out/b_field.fkp @0,0
+b_yard: paste out/b_yard.fkp @0,0
+b_port2: paste out/b_port2.fkp @0,0
+b_bots: paste out/b_bots.fkp @0,0
+b_adv: paste out/b_adv.fkp @0,0
+at +20s
+b_rkt: paste out/b_rkt.fkp @0,0
+b_fuelc: paste out/b_fuelc.fkp @0,0
+b_rib: paste out/b_rib.fkp @0,0
+b_sci2: paste out/b_sci2.fkp @0,0
+b_packs2: paste out/b_packs2.fkp @0,0
+b_blue2: paste out/b_blue2.fkp @0,0
+b_cir2: paste out/b_cir2.fkp @0,0
+b_ecir: paste out/b_ecir.fkp @0,0
+b_coal3: paste out/b_coal3.fkp @0,0
+b_efe: paste out/b_efe.fkp @0,0
+remove 12,3,12,7
+remove 24,-4,24,-4
+remove 7,47,7,47
+b_heavy: paste out/b_heavy.fkp @0,0
+b_silo: paste out/b_silo.fkp @0,0
+]
+research advanced-material-processing-2 productivity-module electric-energy-distribution-1 kovarex-enrichment-process laser
+end +32m

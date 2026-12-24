@@ -1,0 +1,19 @@
+fkp 3 b_gsouth
+inst g1 module origin -7,97 rot 0 box -1,-1,0,0
+inst g1/m literal origin -7,97 rot 0
+inst g2 module origin 19,108 rot 0 box -1,-1,0,0
+inst g2/m literal origin 19,108 rot 0
+inst g3 module origin 38,107 rot 0 box -1,-1,0,0
+inst g3/m literal origin 38,107 rot 0
+inst g4 module origin 48,109 rot 0 box -1,-1,0,0
+inst g4/m literal origin 48,109 rot 0
+inst g5 module origin 64,108 rot 0 box -1,-1,0,0
+inst g5/m literal origin 64,108 rot 0
+inst g6 module origin 69,102 rot 0 box -1,-1,0,0
+inst g6/m literal origin 69,102 rot 0
+e g1/m/m gun-turret -7,97 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e g2/m/m gun-turret 19,108 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e g3/m/m gun-turret 38,107 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e g4/m/m gun-turret 48,109 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e g5/m/m gun-turret 64,108 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e g6/m/m gun-turret 69,102 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'

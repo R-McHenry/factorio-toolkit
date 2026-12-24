@@ -1,0 +1,3 @@
+play: from tick 174000, ending at tick 175500 (0h48m45s)
+[  2]  0h48m20s tick   174000  game --file r0.lua
+[  5]  0h48m40s tick   175200  game --file r0.lua

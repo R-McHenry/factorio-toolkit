@@ -1,0 +1,86 @@
+fkp 3 b_brick
+inst d literal origin 0,0 rot 0
+inst f module origin 64,-16 rot 0 box -1,-1,0,0
+inst f2 module origin 67,-18 rot 0 box -1,-1,0,0
+inst f2/m literal origin 67,-18 rot 0
+inst f3 module origin 67,-13 rot 0 box -1,-1,0,0
+inst f3/m literal origin 67,-13 rot 0
+inst f/m literal origin 64,-16 rot 0
+inst h literal origin 0,0 rot 0
+inst w literal origin 0,0 rot 0
+inst wm module origin 72,-16 rot 0 box -1,-1,1,1
+inst wm/m literal origin 72,-16 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p59
+w 0 copper +power/p0 d/5
+w 0 copper +power/p1 +stands/p86
+w 0 copper +power/p1 +stands/p103
+w 0 copper +stands/p59 +stands/p60
+w 0 copper +stands/p75 +stands/p123
+w 0 copper +stands/p76 +stands/p77
+w 0 copper +stands/p76 +stands/p109
+w 0 copper +stands/p80 +stands/p86
+w 0 copper +stands/p80 +stands/p99
+w 0 copper +stands/p82 +stands/p85
+w 0 copper +stands/p91 +stands/p93
+w 0 copper +stands/p99 +stands/p117
+w 0 copper +stands/p102 +stands/p108
+w 0 copper +stands/p103 +stands/p109
+w 0 copper +stands/p115 +stands/p117
+w 0 copper +stands/p163 +stands/p164
+w 0 copper +stands/p163 +stands/p167
+w 0 copper +stands/p163 +stands/p169
+w 0 copper +stands/p167 +stands/p168
+w 0 copper +stands/p169 +stands/p170
+w 0 copper +stands/p169 +stands/p171
+w 0 copper +stands/p171 +stands/p172
+w 0 copper d/5 w/7
+e +power/p0 small-electric-pole 64,-15 power=0
+e +power/p1 small-electric-pole -21,64 power=0
+e +stands/p59 small-electric-pole 59,-17
+e +stands/p60 small-electric-pole 55,-23
+e +stands/p75 small-electric-pole -33,55
+e +stands/p76 small-electric-pole -28,55
+e +stands/p77 small-electric-pole -30,59
+e +stands/p80 small-electric-pole -19,71
+e +stands/p82 medium-electric-pole -10,53
+e +stands/p85 medium-electric-pole -10,55
+e +stands/p86 medium-electric-pole -15,66
+e +stands/p91 small-electric-pole -15,55
+e +stands/p93 small-electric-pole -15,57
+e +stands/p99 small-electric-pole -26,71
+e +stands/p102 small-electric-pole -22,53
+e +stands/p103 small-electric-pole -22,57
+e +stands/p108 small-electric-pole -25,53
+e +stands/p109 small-electric-pole -25,57
+e +stands/p115 small-electric-pole -33,74
+e +stands/p117 small-electric-pole -32,68
+e +stands/p123 small-electric-pole -33,57
+e +stands/p163 small-electric-pole 69,-6
+e +stands/p164 small-electric-pole 69,-3
+e +stands/p167 small-electric-pole 75,-6
+e +stands/p168 small-electric-pole 75,-3
+e +stands/p169 small-electric-pole 63,-6
+e +stands/p170 small-electric-pole 63,-3
+e +stands/p171 small-electric-pole 57,-6
+e +stands/p172 small-electric-pole 57,-3
+e d/1 electric-mining-drill 69,-19 W
+e d/2 electric-mining-drill 69,-14 W
+e d/3 inserter 66,-17
+e d/4 inserter 66,-15 S
+e d/5 small-electric-pole 68,-17
+e f2/m/m stone-furnace 67,-18 recipe=stone-brick fuel=coal
+e f3/m/m stone-furnace 67,-13 recipe=stone-brick fuel=coal
+e f/m/m stone-furnace 64,-16 recipe=stone-brick fuel=coal
+e h/1 inserter 62,-16 W
+e h/2 inserter 65,-16 W
+e h/3 storage-chest 66,-16
+e w/2 transport-belt 68,-16 E
+e w/3 transport-belt 69,-16 E
+e w/4 inserter 70,-16 W
+e w/6 storage-chest 72,-19
+e w/7 small-electric-pole 71,-18
+e w/wi inserter 67,-16 W connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":60,"first_signal":{"name":"stone-brick","type":"item"}}'
+e w/wo inserter 72,-18 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":110,"first_signal":{"name":"stone-wall","type":"item"}}'
+e wm/m/m assembling-machine-1 72,-16 recipe=stone-wall

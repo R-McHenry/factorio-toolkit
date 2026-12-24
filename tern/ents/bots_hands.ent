@@ -1,0 +1,25 @@
+# row centre y=30: robots, frames, electric engines side by side, handing on through the gaps
+# circuits from y=27 for all of them
+inserter 96,28 N
+inserter 100,28 N
+inserter 104,28 N
+inserter 108,28 N
+inserter 112,28 N
+inserter 116,28 N
+inserter 120,28 N
+# frames take steel and batteries from y=33, electric engines take engines from y=34
+inserter 100,32 S
+inserter 108,32 S
+inserter 116,32 S
+long-handed-inserter 103,32 S
+long-handed-inserter 119,32 S
+# through the gaps
+inserter 98,30 E
+inserter 102,30 E
+inserter 106,30 W
+inserter 110,30 W
+inserter 114,30 E
+inserter 118,30 E
+# robots out
+rout: inserter 96,32 N
+rout2: inserter 112,32 N

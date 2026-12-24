@@ -1,0 +1,31 @@
+fkp 3 b_ginner
+inst g1 module origin -37,68 rot 0 box -1,-1,0,0
+inst g1/m literal origin -37,68 rot 0
+inst g2 module origin -36,92 rot 0 box -1,-1,0,0
+inst g2/m literal origin -36,92 rot 0
+inst g3 module origin 23,62 rot 0 box -1,-1,0,0
+inst g3/m literal origin 23,62 rot 0
+inst g4 module origin 17,60 rot 0 box -1,-1,0,0
+inst g4/m literal origin 17,60 rot 0
+inst g5 module origin 62,56 rot 0 box -1,-1,0,0
+inst g5/m literal origin 62,56 rot 0
+inst g6 module origin 79,78 rot 0 box -1,-1,0,0
+inst g6/m literal origin 79,78 rot 0
+inst g7 module origin 109,63 rot 0 box -1,-1,0,0
+inst g7/m literal origin 109,63 rot 0
+inst g8 module origin 120,65 rot 0 box -1,-1,0,0
+inst g8/m literal origin 120,65 rot 0
+inst g9 module origin 150,48 rot 0 box -1,-1,0,0
+inst g9/m literal origin 150,48 rot 0
+inst g10 module origin 174,27 rot 0 box -1,-1,0,0
+inst g10/m literal origin 174,27 rot 0
+e g1/m/m gun-turret -37,68
+e g2/m/m gun-turret -36,92
+e g3/m/m gun-turret 23,62
+e g4/m/m gun-turret 17,60
+e g5/m/m gun-turret 62,56
+e g6/m/m gun-turret 79,78
+e g7/m/m gun-turret 109,63
+e g8/m/m gun-turret 120,65
+e g9/m/m gun-turret 150,48
+e g10/m/m gun-turret 174,27

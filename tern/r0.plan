@@ -1,0 +1,7 @@
+from start
+[ game --file r0.lua
+  carry construction-robot 10 out @8,8 --inventory roboport_robot
+  at +20s
+  game --file r0.lua
+]
+end +25s

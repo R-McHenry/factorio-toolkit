@@ -1,0 +1,2 @@
+-- the spider's panel: its launchers fire by themselves at what comes within thirty-six tiles, nobody aboard
+for _,s in pairs(game.surfaces) do for _,v in pairs(s.find_entities_filtered{name='spidertron'}) do v.vehicle_automatic_targeting_parameters={auto_target_without_gunner=true,auto_target_with_gunner=true} rcon.print('fires by itself, '..v.get_inventory(defines.inventory.spider_ammo).get_item_count('rocket')..' rockets aboard') end end

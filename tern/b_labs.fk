@@ -1,0 +1,5 @@
+# twenty labs along two pack belts: red and green on y=-4, blue and what follows on y=-5
+import LabTwo from "science.fk"
+param n = 10
+south = Stack<cell=LabTwo, n=$n, along=e> @(48, -1)
+north = Stack<cell=LabTwo, dir=E, n=$n, along=w> @(48, -8, rot 2)

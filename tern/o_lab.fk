@@ -1,0 +1,2 @@
+import LabHub from "early.fk"
+hub = LabHub @(24, -4)

@@ -1,0 +1,12 @@
+# undergrounds and pipes for the network off the south's iron road. The mall's own makers of both stand last on its iron
+# lane and got a sixth of what they ate; nine undergrounds kept oil, blue science and the yard unfinished for twenty minutes
+import Assembler from "machines.fk"
+param mk = assembling-machine-1
+g = Assembler<entity=$mk, recipe=iron-gear-wheel> @(55, 31)
+b = Assembler<entity=$mk, recipe=transport-belt> @(59, 31)
+u = Assembler<entity=$mk, recipe=underground-belt> @(63, 31)
+h = Literal<file="ents/ugs.ent"> @(0, 0)
+set h/ou: connect_to_logistic_network = true
+set h/ou: logistic_condition = {first_signal: {type: item, name: underground-belt}, comparator: "<", constant: 40}
+set h/op: connect_to_logistic_network = true
+set h/op: logistic_condition = {first_signal: {type: item, name: pipe}, comparator: "<", constant: 200}

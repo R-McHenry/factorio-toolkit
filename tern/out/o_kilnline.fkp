@@ -1,0 +1,340 @@
+fkp 3 o_kilnline
+inst kilns stack origin -9,68 rot 0
+inst kilns/0 module origin -9,68 rot 0 box -5,-1,5,0
+inst kilns/0/b literal origin -9,68 rot 0
+inst kilns/0/de module origin -4,67 rot 3 box -1,-1,0,0
+inst kilns/0/de/m literal origin -4,67 rot 3
+inst kilns/0/dw module origin -14,68 rot 1 box -1,-1,0,0
+inst kilns/0/dw/m literal origin -14,68 rot 1
+inst kilns/0/fe module origin -6,68 rot 0 box -1,-1,0,0
+inst kilns/0/fe/m literal origin -6,68 rot 0
+inst kilns/0/fw module origin -11,68 rot 0 box -1,-1,0,0
+inst kilns/0/fw/m literal origin -11,68 rot 0
+inst kilns/1 module origin -9,70 rot 0 box -5,-1,5,0
+inst kilns/1/b literal origin -9,70 rot 0
+inst kilns/1/de module origin -4,69 rot 3 box -1,-1,0,0
+inst kilns/1/de/m literal origin -4,69 rot 3
+inst kilns/1/dw module origin -14,70 rot 1 box -1,-1,0,0
+inst kilns/1/dw/m literal origin -14,70 rot 1
+inst kilns/1/fe module origin -6,70 rot 0 box -1,-1,0,0
+inst kilns/1/fe/m literal origin -6,70 rot 0
+inst kilns/1/fw module origin -11,70 rot 0 box -1,-1,0,0
+inst kilns/1/fw/m literal origin -11,70 rot 0
+inst kilns/2 module origin -9,72 rot 0 box -5,-1,5,0
+inst kilns/2/b literal origin -9,72 rot 0
+inst kilns/2/de module origin -4,71 rot 3 box -1,-1,0,0
+inst kilns/2/de/m literal origin -4,71 rot 3
+inst kilns/2/dw module origin -14,72 rot 1 box -1,-1,0,0
+inst kilns/2/dw/m literal origin -14,72 rot 1
+inst kilns/2/fe module origin -6,72 rot 0 box -1,-1,0,0
+inst kilns/2/fe/m literal origin -6,72 rot 0
+inst kilns/2/fw module origin -11,72 rot 0 box -1,-1,0,0
+inst kilns/2/fw/m literal origin -11,72 rot 0
+inst kilns/3 module origin -9,74 rot 0 box -5,-1,5,0
+inst kilns/3/b literal origin -9,74 rot 0
+inst kilns/3/de module origin -4,73 rot 3 box -1,-1,0,0
+inst kilns/3/de/m literal origin -4,73 rot 3
+inst kilns/3/dw module origin -14,74 rot 1 box -1,-1,0,0
+inst kilns/3/dw/m literal origin -14,74 rot 1
+inst kilns/3/fe module origin -6,74 rot 0 box -1,-1,0,0
+inst kilns/3/fe/m literal origin -6,74 rot 0
+inst kilns/3/fw module origin -11,74 rot 0 box -1,-1,0,0
+inst kilns/3/fw/m literal origin -11,74 rot 0
+inst kilns/4 module origin -9,76 rot 0 box -5,-1,5,0
+inst kilns/4/b literal origin -9,76 rot 0
+inst kilns/4/de module origin -4,75 rot 3 box -1,-1,0,0
+inst kilns/4/de/m literal origin -4,75 rot 3
+inst kilns/4/dw module origin -14,76 rot 1 box -1,-1,0,0
+inst kilns/4/dw/m literal origin -14,76 rot 1
+inst kilns/4/fe module origin -6,76 rot 0 box -1,-1,0,0
+inst kilns/4/fe/m literal origin -6,76 rot 0
+inst kilns/4/fw module origin -11,76 rot 0 box -1,-1,0,0
+inst kilns/4/fw/m literal origin -11,76 rot 0
+inst kilns/5 module origin -9,78 rot 0 box -5,-1,5,0
+inst kilns/5/b literal origin -9,78 rot 0
+inst kilns/5/de module origin -4,77 rot 3 box -1,-1,0,0
+inst kilns/5/de/m literal origin -4,77 rot 3
+inst kilns/5/dw module origin -14,78 rot 1 box -1,-1,0,0
+inst kilns/5/dw/m literal origin -14,78 rot 1
+inst kilns/5/fe module origin -6,78 rot 0 box -1,-1,0,0
+inst kilns/5/fe/m literal origin -6,78 rot 0
+inst kilns/5/fw module origin -11,78 rot 0 box -1,-1,0,0
+inst kilns/5/fw/m literal origin -11,78 rot 0
+inst kilns/6 module origin -9,80 rot 0 box -5,-1,5,0
+inst kilns/6/b literal origin -9,80 rot 0
+inst kilns/6/de module origin -4,79 rot 3 box -1,-1,0,0
+inst kilns/6/de/m literal origin -4,79 rot 3
+inst kilns/6/dw module origin -14,80 rot 1 box -1,-1,0,0
+inst kilns/6/dw/m literal origin -14,80 rot 1
+inst kilns/6/fe module origin -6,80 rot 0 box -1,-1,0,0
+inst kilns/6/fe/m literal origin -6,80 rot 0
+inst kilns/6/fw module origin -11,80 rot 0 box -1,-1,0,0
+inst kilns/6/fw/m literal origin -11,80 rot 0
+inst kilns/7 module origin -9,82 rot 0 box -5,-1,5,0
+inst kilns/7/b literal origin -9,82 rot 0
+inst kilns/7/de module origin -4,81 rot 3 box -1,-1,0,0
+inst kilns/7/de/m literal origin -4,81 rot 3
+inst kilns/7/dw module origin -14,82 rot 1 box -1,-1,0,0
+inst kilns/7/dw/m literal origin -14,82 rot 1
+inst kilns/7/fe module origin -6,82 rot 0 box -1,-1,0,0
+inst kilns/7/fe/m literal origin -6,82 rot 0
+inst kilns/7/fw module origin -11,82 rot 0 box -1,-1,0,0
+inst kilns/7/fw/m literal origin -11,82 rot 0
+inst kilns/8 module origin -9,84 rot 0 box -5,-1,5,0
+inst kilns/8/b literal origin -9,84 rot 0
+inst kilns/8/de module origin -4,83 rot 3 box -1,-1,0,0
+inst kilns/8/de/m literal origin -4,83 rot 3
+inst kilns/8/dw module origin -14,84 rot 1 box -1,-1,0,0
+inst kilns/8/dw/m literal origin -14,84 rot 1
+inst kilns/8/fe module origin -6,84 rot 0 box -1,-1,0,0
+inst kilns/8/fe/m literal origin -6,84 rot 0
+inst kilns/8/fw module origin -11,84 rot 0 box -1,-1,0,0
+inst kilns/8/fw/m literal origin -11,84 rot 0
+inst kilns/9 module origin -9,86 rot 0 box -5,-1,5,0
+inst kilns/9/b literal origin -9,86 rot 0
+inst kilns/9/de module origin -4,85 rot 3 box -1,-1,0,0
+inst kilns/9/de/m literal origin -4,85 rot 3
+inst kilns/9/dw module origin -14,86 rot 1 box -1,-1,0,0
+inst kilns/9/dw/m literal origin -14,86 rot 1
+inst kilns/9/fe module origin -6,86 rot 0 box -1,-1,0,0
+inst kilns/9/fe/m literal origin -6,86 rot 0
+inst kilns/9/fw module origin -11,86 rot 0 box -1,-1,0,0
+inst kilns/9/fw/m literal origin -11,86 rot 0
+inst road module origin 0,0 rot 0 box -9,32,7,66
+inst road/r literal origin 0,0 rot 0
+inst t1 module origin 0,34 rot 0 box 0,0,0,1
+inst t1/h literal origin 0,34 rot 0
+inst t2 module origin -2,34 rot 0 box 0,0,0,1
+inst t2/h literal origin -2,34 rot 0
+net kilns/0/p
+net kilns/1/p
+net kilns/2/p
+net kilns/3/p
+net kilns/4/p
+net kilns/5/p
+net kilns/6/p
+net kilns/7/p
+net kilns/8/p
+net kilns/9/p
+net kilns/mate0.0
+net kilns/mate0.1
+net kilns/mate0.2
+net kilns/mate0.3
+net kilns/mate0.4
+net kilns/mate0.5
+net kilns/mate0.6
+net kilns/mate0.7
+net kilns/mate0.8
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p1 +power/p3
+w 0 copper +power/p2 +power/p7
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p6 +power/p7
+w 0 copper +stands/p0 +stands/p1
+w 0 copper +stands/p0 +stands/p6
+w 0 copper +stands/p2 +stands/p3
+w 0 copper +stands/p2 +stands/p4
+w 0 copper +stands/p3 +stands/p5
+w 0 copper +stands/p4 +stands/p5
+w 0 copper +stands/p4 +stands/p23
+w 0 copper +stands/p6 +stands/p13
+w 0 copper +stands/p7 +stands/p8
+w 0 copper +stands/p8 +stands/p9
+w 0 copper +stands/p9 +stands/p10
+w 0 copper +stands/p10 +stands/p11
+w 0 copper +stands/p11 +stands/p12
+w 0 copper +stands/p12 +stands/p13
+w 0 copper +stands/p14 +stands/p15
+w 0 copper +stands/p15 +stands/p16
+w 0 copper +stands/p16 +stands/p17
+w 0 copper +stands/p17 +stands/p18
+w 0 copper +stands/p18 +stands/p19
+w 0 copper +stands/p19 +stands/p22
+w 0 copper +stands/p19 +stands/p24
+w 0 copper +stands/p19 +stands/p25
+w 0 copper +stands/p20 +stands/p21
+w 0 copper +stands/p20 +stands/p22
+w 0 copper +stands/p21 +stands/p23
+w 0 copper +stands/p21 +stands/p26
+e +power/p0 medium-electric-pole -8,73 power=0
+e +power/p1 medium-electric-pole -8,81 power=0
+e +power/p2 medium-electric-pole -8,71 power=0
+e +power/p3 medium-electric-pole -8,83 power=0
+e +power/p4 medium-electric-pole -3,37 power=0
+e +power/p5 medium-electric-pole -3,46 power=0
+e +power/p6 medium-electric-pole -3,55 power=0
+e +power/p7 medium-electric-pole -3,64 power=0
+e +stands/p0 medium-electric-pole 10,14
+e +stands/p1 medium-electric-pole 10,18
+e +stands/p2 medium-electric-pole 14,14
+e +stands/p3 medium-electric-pole 14,18
+e +stands/p4 medium-electric-pole 21,13
+e +stands/p5 medium-electric-pole 21,17
+e +stands/p6 medium-electric-pole 8,11
+e +stands/p7 medium-electric-pole -25,-33
+e +stands/p8 medium-electric-pole -21,-25
+e +stands/p9 medium-electric-pole -17,-20
+e +stands/p10 medium-electric-pole -11,-14
+e +stands/p11 medium-electric-pole -6,-7
+e +stands/p12 medium-electric-pole -2,1
+e +stands/p13 medium-electric-pole 4,6
+e +stands/p14 medium-electric-pole -28,-25
+e +stands/p15 medium-electric-pole -28,-17
+e +stands/p16 medium-electric-pole -25,-11
+e +stands/p17 medium-electric-pole -17,-9
+e +stands/p18 medium-electric-pole -8,-9
+e +stands/p19 medium-electric-pole 0,-8
+e +stands/p20 medium-electric-pole 11,-4
+e +stands/p21 medium-electric-pole 19,-4
+e +stands/p22 medium-electric-pole 6,-8
+e +stands/p23 medium-electric-pole 21,4
+e +stands/p24 medium-electric-pole 2,-10
+e +stands/p25 medium-electric-pole 2,-6
+e +stands/p26 medium-electric-pole 23,-5
+e +stands/p27 medium-electric-pole 17,54
+e kilns/0/b/1 transport-belt -9,68
+e kilns/0/b/2 transport-belt -9,67
+e kilns/0/b/he inserter -8,68 E
+e kilns/0/b/hw inserter -10,68 W
+e kilns/0/de/m/m burner-mining-drill -4,67 W fuel=coal resource=iron-ore
+e kilns/0/dw/m/m burner-mining-drill -14,68 E fuel=coal resource=iron-ore
+e kilns/0/fe/m/m stone-furnace -6,68 recipe=iron-plate fuel=coal
+e kilns/0/fw/m/m stone-furnace -11,68 recipe=iron-plate fuel=coal
+e kilns/1/b/1 transport-belt -9,70
+e kilns/1/b/2 transport-belt -9,69
+e kilns/1/b/he inserter -8,70 E
+e kilns/1/b/hw inserter -10,70 W
+e kilns/1/de/m/m burner-mining-drill -4,69 W fuel=coal resource=iron-ore
+e kilns/1/dw/m/m burner-mining-drill -14,70 E fuel=coal resource=iron-ore
+e kilns/1/fe/m/m stone-furnace -6,70 recipe=iron-plate fuel=coal
+e kilns/1/fw/m/m stone-furnace -11,70 recipe=iron-plate fuel=coal
+e kilns/2/b/1 transport-belt -9,72
+e kilns/2/b/2 transport-belt -9,71
+e kilns/2/b/he inserter -8,72 E
+e kilns/2/b/hw inserter -10,72 W
+e kilns/2/de/m/m burner-mining-drill -4,71 W fuel=coal resource=iron-ore
+e kilns/2/dw/m/m burner-mining-drill -14,72 E fuel=coal resource=iron-ore
+e kilns/2/fe/m/m stone-furnace -6,72 recipe=iron-plate fuel=coal
+e kilns/2/fw/m/m stone-furnace -11,72 recipe=iron-plate fuel=coal
+e kilns/3/b/1 transport-belt -9,74
+e kilns/3/b/2 transport-belt -9,73
+e kilns/3/b/he inserter -8,74 E
+e kilns/3/b/hw inserter -10,74 W
+e kilns/3/de/m/m burner-mining-drill -4,73 W fuel=coal resource=iron-ore
+e kilns/3/dw/m/m burner-mining-drill -14,74 E fuel=coal resource=iron-ore
+e kilns/3/fe/m/m stone-furnace -6,74 recipe=iron-plate fuel=coal
+e kilns/3/fw/m/m stone-furnace -11,74 recipe=iron-plate fuel=coal
+e kilns/4/b/1 transport-belt -9,76
+e kilns/4/b/2 transport-belt -9,75
+e kilns/4/b/he inserter -8,76 E
+e kilns/4/b/hw inserter -10,76 W
+e kilns/4/de/m/m burner-mining-drill -4,75 W fuel=coal resource=iron-ore
+e kilns/4/dw/m/m burner-mining-drill -14,76 E fuel=coal resource=iron-ore
+e kilns/4/fe/m/m stone-furnace -6,76 recipe=iron-plate fuel=coal
+e kilns/4/fw/m/m stone-furnace -11,76 recipe=iron-plate fuel=coal
+e kilns/5/b/1 transport-belt -9,78
+e kilns/5/b/2 transport-belt -9,77
+e kilns/5/b/he inserter -8,78 E
+e kilns/5/b/hw inserter -10,78 W
+e kilns/5/de/m/m burner-mining-drill -4,77 W fuel=coal resource=iron-ore
+e kilns/5/dw/m/m burner-mining-drill -14,78 E fuel=coal resource=iron-ore
+e kilns/5/fe/m/m stone-furnace -6,78 recipe=iron-plate fuel=coal
+e kilns/5/fw/m/m stone-furnace -11,78 recipe=iron-plate fuel=coal
+e kilns/6/b/1 transport-belt -9,80
+e kilns/6/b/2 transport-belt -9,79
+e kilns/6/b/he inserter -8,80 E
+e kilns/6/b/hw inserter -10,80 W
+e kilns/6/de/m/m burner-mining-drill -4,79 W fuel=coal resource=iron-ore
+e kilns/6/dw/m/m burner-mining-drill -14,80 E fuel=coal resource=iron-ore
+e kilns/6/fe/m/m stone-furnace -6,80 recipe=iron-plate fuel=coal
+e kilns/6/fw/m/m stone-furnace -11,80 recipe=iron-plate fuel=coal
+e kilns/7/b/1 transport-belt -9,82
+e kilns/7/b/2 transport-belt -9,81
+e kilns/7/b/he inserter -8,82 E
+e kilns/7/b/hw inserter -10,82 W
+e kilns/7/de/m/m burner-mining-drill -4,81 W fuel=coal resource=iron-ore
+e kilns/7/dw/m/m burner-mining-drill -14,82 E fuel=coal resource=iron-ore
+e kilns/7/fe/m/m stone-furnace -6,82 recipe=iron-plate fuel=coal
+e kilns/7/fw/m/m stone-furnace -11,82 recipe=iron-plate fuel=coal
+e kilns/8/b/1 transport-belt -9,84
+e kilns/8/b/2 transport-belt -9,83
+e kilns/8/b/he inserter -8,84 E
+e kilns/8/b/hw inserter -10,84 W
+e kilns/8/de/m/m burner-mining-drill -4,83 W fuel=coal resource=iron-ore
+e kilns/8/dw/m/m burner-mining-drill -14,84 E fuel=coal resource=iron-ore
+e kilns/8/fe/m/m stone-furnace -6,84 recipe=iron-plate fuel=coal
+e kilns/8/fw/m/m stone-furnace -11,84 recipe=iron-plate fuel=coal
+e kilns/9/b/1 transport-belt -9,86
+e kilns/9/b/2 transport-belt -9,85
+e kilns/9/b/he inserter -8,86 E
+e kilns/9/b/hw inserter -10,86 W
+e kilns/9/de/m/m burner-mining-drill -4,85 W fuel=coal resource=iron-ore
+e kilns/9/dw/m/m burner-mining-drill -14,86 E fuel=coal resource=iron-ore
+e kilns/9/fe/m/m stone-furnace -6,86 recipe=iron-plate fuel=coal
+e kilns/9/fw/m/m stone-furnace -11,86 recipe=iron-plate fuel=coal
+e road/r/1 transport-belt -9,66
+e road/r/2 transport-belt -9,65
+e road/r/3 transport-belt -9,64 E
+e road/r/4 transport-belt -8,64 E
+e road/r/5 transport-belt -7,64 E
+e road/r/6 transport-belt -6,64
+e road/r/7 transport-belt -6,63
+e road/r/8 transport-belt -6,62
+e road/r/9 transport-belt -6,61
+e road/r/10 transport-belt -6,60
+e road/r/11 transport-belt -6,59
+e road/r/12 transport-belt -6,58
+e road/r/13 transport-belt -6,57
+e road/r/14 transport-belt -6,56
+e road/r/15 transport-belt -6,55
+e road/r/16 transport-belt -6,54
+e road/r/17 transport-belt -6,53
+e road/r/18 transport-belt -6,52
+e road/r/19 transport-belt -6,51
+e road/r/20 transport-belt -6,50
+e road/r/21 transport-belt -6,49
+e road/r/22 transport-belt -6,48
+e road/r/23 transport-belt -6,47
+e road/r/24 transport-belt -6,46
+e road/r/25 transport-belt -6,45
+e road/r/26 transport-belt -6,44
+e road/r/27 transport-belt -6,43
+e road/r/28 transport-belt -6,42
+e road/r/29 transport-belt -6,41
+e road/r/30 transport-belt -6,40
+e road/r/31 transport-belt -6,39
+e road/r/32 transport-belt -6,38
+e road/r/33 transport-belt -6,37
+e road/r/34 transport-belt -6,36
+e road/r/35 transport-belt -6,35
+e road/r/36 transport-belt -6,34
+e road/r/37 transport-belt -6,33 E
+e road/r/38 transport-belt -5,33 E
+e road/r/39 transport-belt -3,33 E
+e road/r/40 transport-belt -2,33 E
+e road/r/41 transport-belt -1,33 E
+e road/r/42 transport-belt 0,33 E
+e road/r/43 transport-belt 1,33 E
+e road/r/44 transport-belt 2,33 E
+e road/r/45 transport-belt 3,33 E
+e road/r/46 transport-belt 4,33 E
+e road/r/47 transport-belt 5,33 E
+e road/r/48 transport-belt 6,33 E
+e road/r/49 transport-belt 7,33 S
+e road/r/50 transport-belt 7,34 S
+e road/r/51 transport-belt 7,35 S
+e road/r/52 transport-belt 7,36 S
+e road/r/53 transport-belt 7,37 S
+e road/r/54 transport-belt 7,38 S
+e road/r/55 transport-belt 7,39 S
+e road/r/56 transport-belt 7,40 S
+e road/r/57 transport-belt 7,41 S
+e road/r/58 splitter -4,33 E
+e t1/h/2 storage-chest 0,35
+e t1/h/hand inserter 0,34 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-plate","type":"item"}}'
+e t2/h/2 storage-chest -2,35
+e t2/h/hand fast-inserter -2,34 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"iron-plate","type":"item"}}'

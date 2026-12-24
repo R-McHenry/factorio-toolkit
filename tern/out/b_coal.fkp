@@ -1,0 +1,116 @@
+fkp 3 b_coal
+inst row stack origin 44,53 rot 3
+inst row/0 module origin 44,53 rot 3 box -3,-6,3,0
+inst row/0/c literal origin 44,53 rot 3
+inst tap module origin 13,56 rot 1 box 0,0,0,1
+inst tap2 module origin 2,63 rot 0 box 0,0,0,1
+inst tap2/h literal origin 2,63 rot 0
+inst tap/h literal origin 13,56 rot 1
+inst trunk literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p27
+w 0 copper +power/p1 +stands/p35
+w 0 copper +power/p2 +stands/p60
+w 0 copper +power/p2 row/0/c/p
+w 0 copper +stands/p27 +stands/p36
+w 0 copper +stands/p34 +stands/p35
+w 0 copper +stands/p36 +stands/p37
+w 0 copper +stands/p36 +stands/p54
+w 0 copper +stands/p54 +stands/p57
+w 0 copper +stands/p55 +stands/p58
+w 0 copper +stands/p55 +stands/p60
+w 0 copper +stands/p55 +stands/p61
+w 0 copper +stands/p57 +stands/p58
+w 0 copper +stands/p57 +stands/p59
+w 0 copper +stands/p59 +stands/p62
+e +power/p0 medium-electric-pole 16,54 power=0
+e +power/p1 medium-electric-pole 5,65 power=0
+e +power/p2 medium-electric-pole 35,50 power=0
+e +stands/p27 medium-electric-pole 17,54
+e +stands/p34 medium-electric-pole -3,55
+e +stands/p35 medium-electric-pole -3,64
+e +stands/p36 medium-electric-pole 9,50
+e +stands/p37 medium-electric-pole 5,48
+e +stands/p54 medium-electric-pole 13,44
+e +stands/p55 medium-electric-pole 31,40
+e +stands/p57 medium-electric-pole 21,44
+e +stands/p58 medium-electric-pole 23,40
+e +stands/p59 medium-electric-pole 23,45
+e +stands/p60 medium-electric-pole 35,46
+e +stands/p61 medium-electric-pole 35,38
+e +stands/p62 medium-electric-pole 27,46
+e row/0/c/1 transport-belt 44,53 W
+e row/0/c/2 transport-belt 43,53 W
+e row/0/c/3 transport-belt 42,53 W
+e row/0/c/4 transport-belt 41,53 W
+e row/0/c/5 transport-belt 40,53 W
+e row/0/c/6 transport-belt 39,53 W
+e row/0/c/7 transport-belt 38,53 W
+e row/0/c/e1 electric-mining-drill 43,51 S
+e row/0/c/e2 electric-mining-drill 39,51 S
+e row/0/c/p small-electric-pole 41,52 W
+e row/0/c/w1 electric-mining-drill 43,55
+e row/0/c/w2 electric-mining-drill 39,55
+e tap2/h/2 storage-chest 2,64
+e tap2/h/hand fast-inserter 2,63 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"coal","type":"item"}}'
+e tap/h/2 storage-chest 12,56 E
+e tap/h/hand fast-inserter 13,56 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":100,"first_signal":{"name":"coal","type":"item"}}'
+e trunk/1 transport-belt 37,53 W
+e trunk/2 transport-belt 35,53 W
+e trunk/3 transport-belt 34,53 W
+e trunk/4 transport-belt 33,53 W
+e trunk/5 transport-belt 32,53 W
+e trunk/6 transport-belt 31,53 W
+e trunk/7 transport-belt 30,53 W
+e trunk/8 transport-belt 28,53 W
+e trunk/9 transport-belt 27,53 W
+e trunk/10 transport-belt 26,53 W
+e trunk/11 transport-belt 25,53 W
+e trunk/12 transport-belt 24,53 W
+e trunk/13 transport-belt 23,53 W
+e trunk/14 transport-belt 22,53 W
+e trunk/15 transport-belt 21,53 W
+e trunk/16 transport-belt 20,53 W
+e trunk/17 transport-belt 19,53 W
+e trunk/18 transport-belt 18,53 W
+e trunk/19 transport-belt 17,53 W
+e trunk/20 transport-belt 16,53 W
+e trunk/21 transport-belt 15,53 W
+e trunk/22 transport-belt 14,53 S
+e trunk/23 transport-belt 14,54 S
+e trunk/24 transport-belt 14,55 S
+e trunk/25 transport-belt 14,56 S
+e trunk/26 transport-belt 14,57 S
+e trunk/27 transport-belt 14,59 S
+e trunk/28 transport-belt 14,60 S
+e trunk/29 transport-belt 14,61 S
+e trunk/30 transport-belt 14,62 W
+e trunk/31 transport-belt 13,62 W
+e trunk/32 transport-belt 12,62 W
+e trunk/33 transport-belt 11,62 W
+e trunk/34 transport-belt 10,62 W
+e trunk/35 transport-belt 9,62 W
+e trunk/36 transport-belt 8,62 W
+e trunk/37 transport-belt 7,62 W
+e trunk/38 transport-belt 6,62 W
+e trunk/39 transport-belt 5,62 W
+e trunk/40 transport-belt 4,62 W
+e trunk/41 transport-belt 3,62 W
+e trunk/42 transport-belt 2,62 W
+e trunk/43 transport-belt 1,62 W
+e trunk/44 transport-belt 0,62 W
+e trunk/45 transport-belt -1,62 W
+e trunk/46 transport-belt -2,62 W
+e trunk/47 transport-belt -3,62 W
+e trunk/48 transport-belt -4,62 W
+e trunk/49 underground-belt -5,62 W ug=in
+e trunk/50 underground-belt -7,62 W ug=out
+e trunk/51 transport-belt -8,62 W
+e trunk/52 transport-belt -10,62 W
+e trunk/53 splitter 14,58 S
+e trunk/54 splitter 29,53 W
+e trunk/55 splitter 36,53 W
+e trunk/56 splitter -9,61 W
+e trunk/57 transport-belt -10,61
+e trunk/58 transport-belt -10,60 W

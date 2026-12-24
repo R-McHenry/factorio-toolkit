@@ -1,0 +1,3 @@
+# a collector and its one hand into the hub
+c: asteroid-collector 0,0 N
+h: fast-inserter 0,2 N use_filters=true circuit_enabled=true

@@ -1,0 +1,4 @@
+from v59
+[ paste out/cirprio.fkp @0,0 ghosts
+]
+end +5s

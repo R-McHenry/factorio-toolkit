@@ -1,0 +1,646 @@
+fkp 3 b_blue
+inst a literal origin 0,0 rot 0
+inst adv stack origin 91,20 rot 0
+inst adv/0 module origin 91,20 rot 0 box -1,-3,1,2
+inst adv/0/b literal origin 91,20 rot 0
+inst adv/0/h literal origin 91,20 rot 0
+inst adv/0/m module origin 91,20 rot 0 box -1,-1,1,1
+inst adv/0/m/m literal origin 91,20 rot 0
+inst adv/1 module origin 94,20 rot 0 box -1,-3,1,2
+inst adv/1/b literal origin 94,20 rot 0
+inst adv/1/h literal origin 94,20 rot 0
+inst adv/1/m module origin 94,20 rot 0 box -1,-1,1,1
+inst adv/1/m/m literal origin 94,20 rot 0
+inst adv/2 module origin 97,20 rot 0 box -1,-3,1,2
+inst adv/2/b literal origin 97,20 rot 0
+inst adv/2/h literal origin 97,20 rot 0
+inst adv/2/m module origin 97,20 rot 0 box -1,-1,1,1
+inst adv/2/m/m literal origin 97,20 rot 0
+inst adv/3 module origin 100,20 rot 0 box -1,-3,1,2
+inst adv/3/b literal origin 100,20 rot 0
+inst adv/3/h literal origin 100,20 rot 0
+inst adv/3/m module origin 100,20 rot 0 box -1,-1,1,1
+inst adv/3/m/m literal origin 100,20 rot 0
+inst adv/4 module origin 103,20 rot 0 box -1,-3,1,2
+inst adv/4/b literal origin 103,20 rot 0
+inst adv/4/h literal origin 103,20 rot 0
+inst adv/4/m module origin 103,20 rot 0 box -1,-1,1,1
+inst adv/4/m/m literal origin 103,20 rot 0
+inst adv/5 module origin 106,20 rot 0 box -1,-3,1,2
+inst adv/5/b literal origin 106,20 rot 0
+inst adv/5/h literal origin 106,20 rot 0
+inst adv/5/m module origin 106,20 rot 0 box -1,-1,1,1
+inst adv/5/m/m literal origin 106,20 rot 0
+inst adv/6 module origin 109,20 rot 0 box -1,-3,1,2
+inst adv/6/b literal origin 109,20 rot 0
+inst adv/6/h literal origin 109,20 rot 0
+inst adv/6/m module origin 109,20 rot 0 box -1,-1,1,1
+inst adv/6/m/m literal origin 109,20 rot 0
+inst adv/7 module origin 112,20 rot 0 box -1,-3,1,2
+inst adv/7/b literal origin 112,20 rot 0
+inst adv/7/h literal origin 112,20 rot 0
+inst adv/7/m module origin 112,20 rot 0 box -1,-1,1,1
+inst adv/7/m/m literal origin 112,20 rot 0
+inst adv/8 module origin 115,20 rot 0 box -1,-3,1,2
+inst adv/8/b literal origin 115,20 rot 0
+inst adv/8/h literal origin 115,20 rot 0
+inst adv/8/m module origin 115,20 rot 0 box -1,-1,1,1
+inst adv/8/m/m literal origin 115,20 rot 0
+inst adv/9 module origin 118,20 rot 0 box -1,-3,1,2
+inst adv/9/b literal origin 118,20 rot 0
+inst adv/9/h literal origin 118,20 rot 0
+inst adv/9/m module origin 118,20 rot 0 box -1,-1,1,1
+inst adv/9/m/m literal origin 118,20 rot 0
+inst adv/10 module origin 121,20 rot 0 box -1,-3,1,2
+inst adv/10/b literal origin 121,20 rot 0
+inst adv/10/h literal origin 121,20 rot 0
+inst adv/10/m module origin 121,20 rot 0 box -1,-1,1,1
+inst adv/10/m/m literal origin 121,20 rot 0
+inst b literal origin 0,0 rot 0
+inst cable stack origin 88,27 rot 2
+inst cable/0 module origin 88,27 rot 2 box -1,-1,1,2
+inst cable/0/h literal origin 88,27 rot 2
+inst cable/0/m module origin 88,27 rot 2 box -1,-1,1,1
+inst cable/0/m/m literal origin 88,27 rot 2
+inst cable/1 module origin 91,27 rot 2 box -1,-1,1,2
+inst cable/1/h literal origin 91,27 rot 2
+inst cable/1/m module origin 91,27 rot 2 box -1,-1,1,1
+inst cable/1/m/m literal origin 91,27 rot 2
+inst eng stack origin 91,14 rot 2
+inst eng/0 module origin 91,14 rot 2 box -1,-2,1,2
+inst eng/0/h literal origin 91,14 rot 2
+inst eng/0/m module origin 91,14 rot 2 box -1,-1,1,1
+inst eng/0/m/m literal origin 91,14 rot 2
+inst eng/1 module origin 94,14 rot 2 box -1,-2,1,2
+inst eng/1/h literal origin 94,14 rot 2
+inst eng/1/m module origin 94,14 rot 2 box -1,-1,1,1
+inst eng/1/m/m literal origin 94,14 rot 2
+inst eng/2 module origin 97,14 rot 2 box -1,-2,1,2
+inst eng/2/h literal origin 97,14 rot 2
+inst eng/2/m module origin 97,14 rot 2 box -1,-1,1,1
+inst eng/2/m/m literal origin 97,14 rot 2
+inst eng/3 module origin 100,14 rot 2 box -1,-2,1,2
+inst eng/3/h literal origin 100,14 rot 2
+inst eng/3/m module origin 100,14 rot 2 box -1,-1,1,1
+inst eng/3/m/m literal origin 100,14 rot 2
+inst eng/4 module origin 103,14 rot 2 box -1,-2,1,2
+inst eng/4/h literal origin 103,14 rot 2
+inst eng/4/m module origin 103,14 rot 2 box -1,-1,1,1
+inst eng/4/m/m literal origin 103,14 rot 2
+inst eng/5 module origin 106,14 rot 2 box -1,-2,1,2
+inst eng/5/h literal origin 106,14 rot 2
+inst eng/5/m module origin 106,14 rot 2 box -1,-1,1,1
+inst eng/5/m/m literal origin 106,14 rot 2
+inst eng/6 module origin 109,14 rot 2 box -1,-2,1,2
+inst eng/6/h literal origin 109,14 rot 2
+inst eng/6/m module origin 109,14 rot 2 box -1,-1,1,1
+inst eng/6/m/m literal origin 109,14 rot 2
+inst eng/7 module origin 112,14 rot 2 box -1,-2,1,2
+inst eng/7/h literal origin 112,14 rot 2
+inst eng/7/m module origin 112,14 rot 2 box -1,-1,1,1
+inst eng/7/m/m literal origin 112,14 rot 2
+inst eng/8 module origin 115,14 rot 2 box -1,-2,1,2
+inst eng/8/h literal origin 115,14 rot 2
+inst eng/8/m module origin 115,14 rot 2 box -1,-1,1,1
+inst eng/8/m/m literal origin 115,14 rot 2
+inst eng/9 module origin 118,14 rot 2 box -1,-2,1,2
+inst eng/9/h literal origin 118,14 rot 2
+inst eng/9/m module origin 118,14 rot 2 box -1,-1,1,1
+inst eng/9/m/m literal origin 118,14 rot 2
+inst eng/10 module origin 121,14 rot 2 box -1,-2,1,2
+inst eng/10/h literal origin 121,14 rot 2
+inst eng/10/m module origin 121,14 rot 2 box -1,-1,1,1
+inst eng/10/m/m literal origin 121,14 rot 2
+inst i literal origin 0,0 rot 0
+inst m literal origin 0,0 rot 0
+inst p literal origin 0,0 rot 0
+inst pipe stack origin 88,7 rot 0
+inst pipe/0 module origin 88,7 rot 0 box -1,-1,1,2
+inst pipe/0/h literal origin 88,7 rot 0
+inst pipe/0/m module origin 88,7 rot 0 box -1,-1,1,1
+inst pipe/0/m/m literal origin 88,7 rot 0
+inst s literal origin 0,0 rot 0
+net adv/mate0.0
+net adv/mate0.1
+net adv/mate0.2
+net adv/mate0.3
+net adv/mate0.4
+net adv/mate0.5
+net adv/mate0.6
+net adv/mate0.7
+net adv/mate0.8
+net adv/mate0.9
+net cable/mate0.0
+net eng/mate0.0
+net eng/mate0.1
+net eng/mate0.2
+net eng/mate0.3
+net eng/mate0.4
+net eng/mate0.5
+net eng/mate0.6
+net eng/mate0.7
+net eng/mate0.8
+net eng/mate0.9
+e a/1 transport-belt 72,15 E
+e a/2 transport-belt 73,15 E
+e a/3 underground-belt 74,15 E ug=in
+e a/4 underground-belt 78,15 E ug=out
+e a/5 transport-belt 79,15
+e a/6 transport-belt 79,14
+e a/7 transport-belt 79,12
+e a/8 transport-belt 79,11 E
+e a/9 transport-belt 80,11 E
+e a/10 transport-belt 81,11 E
+e a/11 transport-belt 82,11 E
+e a/12 transport-belt 83,11 E
+e a/13 transport-belt 84,11 E
+e a/14 transport-belt 85,11 E
+e a/15 transport-belt 86,11 E
+e a/16 transport-belt 87,11 E
+e a/17 transport-belt 88,11 E
+e a/18 transport-belt 89,11 E
+e a/19 transport-belt 90,11 E
+e a/20 transport-belt 91,11 E
+e a/21 transport-belt 92,11 E
+e a/22 transport-belt 93,11 E
+e a/23 transport-belt 94,11 E
+e a/24 transport-belt 95,11 E
+e a/25 transport-belt 96,11 E
+e a/26 transport-belt 97,11 E
+e a/27 transport-belt 98,11 E
+e a/28 transport-belt 99,11 E
+e a/29 transport-belt 100,11 E
+e a/30 transport-belt 101,11 E
+e a/31 transport-belt 102,11 E
+e a/32 transport-belt 103,11 E
+e a/33 transport-belt 104,11 E
+e a/34 transport-belt 105,11 E
+e a/35 transport-belt 106,11 E
+e a/36 transport-belt 107,11 E
+e a/37 transport-belt 108,11 E
+e a/38 transport-belt 109,11 E
+e a/39 transport-belt 110,11 E
+e a/40 transport-belt 111,11 E
+e a/41 transport-belt 112,11 E
+e a/42 transport-belt 113,11 E
+e a/43 transport-belt 114,11 E
+e a/44 transport-belt 115,11 E
+e a/45 transport-belt 116,11 E
+e a/46 transport-belt 117,11 E
+e a/47 transport-belt 118,11 E
+e a/48 transport-belt 119,11 E
+e a/49 transport-belt 120,11 E
+e a/50 transport-belt 121,11 E
+e a/51 transport-belt 122,11 E
+e a/fs splitter 79,13 filter='{"comparator":"=","name":"iron-plate","quality":"normal"}' output_priority=left
+e adv/0/b/1 transport-belt 90,17 W
+e adv/0/b/2 transport-belt 91,17 W
+e adv/0/b/3 transport-belt 92,17 W
+e adv/0/h/far long-handed-inserter 92,22 S
+e adv/0/h/near inserter 90,22 S
+e adv/0/h/out inserter 91,18 S
+e adv/0/m/m/m assembling-machine-2 91,20 recipe=advanced-circuit
+e adv/1/b/1 transport-belt 93,17 W
+e adv/1/b/2 transport-belt 94,17 W
+e adv/1/b/3 transport-belt 95,17 W
+e adv/1/h/far long-handed-inserter 95,22 S
+e adv/1/h/near inserter 93,22 S
+e adv/1/h/out inserter 94,18 S
+e adv/1/m/m/m assembling-machine-2 94,20 recipe=advanced-circuit
+e adv/2/b/1 transport-belt 96,17 W
+e adv/2/b/2 transport-belt 97,17 W
+e adv/2/b/3 transport-belt 98,17 W
+e adv/2/h/far long-handed-inserter 98,22 S
+e adv/2/h/near inserter 96,22 S
+e adv/2/h/out inserter 97,18 S
+e adv/2/m/m/m assembling-machine-2 97,20 recipe=advanced-circuit
+e adv/3/b/1 transport-belt 99,17 W
+e adv/3/b/2 transport-belt 100,17 W
+e adv/3/b/3 transport-belt 101,17 W
+e adv/3/h/far long-handed-inserter 101,22 S
+e adv/3/h/near inserter 99,22 S
+e adv/3/h/out inserter 100,18 S
+e adv/3/m/m/m assembling-machine-2 100,20 recipe=advanced-circuit
+e adv/4/b/1 transport-belt 102,17 W
+e adv/4/b/2 transport-belt 103,17 W
+e adv/4/b/3 transport-belt 104,17 W
+e adv/4/h/far long-handed-inserter 104,22 S
+e adv/4/h/near inserter 102,22 S
+e adv/4/h/out inserter 103,18 S
+e adv/4/m/m/m assembling-machine-2 103,20 recipe=advanced-circuit
+e adv/5/b/1 transport-belt 105,17 W
+e adv/5/b/2 transport-belt 106,17 W
+e adv/5/b/3 transport-belt 107,17 W
+e adv/5/h/far long-handed-inserter 107,22 S
+e adv/5/h/near inserter 105,22 S
+e adv/5/h/out inserter 106,18 S
+e adv/5/m/m/m assembling-machine-2 106,20 recipe=advanced-circuit
+e adv/6/b/1 transport-belt 108,17 W
+e adv/6/b/2 transport-belt 109,17 W
+e adv/6/b/3 transport-belt 110,17 W
+e adv/6/h/far long-handed-inserter 110,22 S
+e adv/6/h/near inserter 108,22 S
+e adv/6/h/out inserter 109,18 S
+e adv/6/m/m/m assembling-machine-2 109,20 recipe=advanced-circuit
+e adv/7/b/1 transport-belt 111,17 W
+e adv/7/b/2 transport-belt 112,17 W
+e adv/7/b/3 transport-belt 113,17 W
+e adv/7/h/far long-handed-inserter 113,22 S
+e adv/7/h/near inserter 111,22 S
+e adv/7/h/out inserter 112,18 S
+e adv/7/m/m/m assembling-machine-2 112,20 recipe=advanced-circuit
+e adv/8/b/1 transport-belt 114,17 W
+e adv/8/b/2 transport-belt 115,17 W
+e adv/8/b/3 transport-belt 116,17 W
+e adv/8/h/far long-handed-inserter 116,22 S
+e adv/8/h/near inserter 114,22 S
+e adv/8/h/out inserter 115,18 S
+e adv/8/m/m/m assembling-machine-2 115,20 recipe=advanced-circuit
+e adv/9/b/1 transport-belt 117,17 W
+e adv/9/b/2 transport-belt 118,17 W
+e adv/9/b/3 transport-belt 119,17 W
+e adv/9/h/far long-handed-inserter 119,22 S
+e adv/9/h/near inserter 117,22 S
+e adv/9/h/out inserter 118,18 S
+e adv/9/m/m/m assembling-machine-2 118,20 recipe=advanced-circuit
+e adv/10/b/1 transport-belt 120,17 W
+e adv/10/b/2 transport-belt 121,17 W
+e adv/10/b/3 transport-belt 122,17 W
+e adv/10/h/far long-handed-inserter 122,22 S
+e adv/10/h/near inserter 120,22 S
+e adv/10/h/out inserter 121,18 S
+e adv/10/m/m/m assembling-machine-2 121,20 recipe=advanced-circuit
+e b/1 transport-belt 72,16 E
+e b/2 transport-belt 73,16 E
+e b/3 underground-belt 74,16 E ug=in
+e b/4 underground-belt 78,16 E ug=out
+e b/5 transport-belt 79,16 S
+e b/6 transport-belt 79,17 S
+e b/7 transport-belt 79,18 S
+e b/8 transport-belt 79,19 S
+e b/9 transport-belt 79,20 S
+e b/10 transport-belt 79,21 S
+e b/11 transport-belt 79,22 S
+e b/12 transport-belt 79,23 E
+e b/13 transport-belt 80,23 E
+e b/14 transport-belt 81,23 E
+e b/15 transport-belt 82,23 E
+e b/16 transport-belt 83,23 E
+e b/17 transport-belt 84,23 E
+e b/18 transport-belt 85,23 E
+e b/19 transport-belt 86,23 E
+e b/20 transport-belt 87,23 E
+e b/21 transport-belt 88,23 E
+e b/22 transport-belt 89,23 E
+e b/23 transport-belt 90,23 E
+e b/24 transport-belt 91,23 E
+e b/25 transport-belt 92,23 E
+e b/26 transport-belt 93,23 E
+e b/27 transport-belt 94,23 E
+e b/28 transport-belt 95,23 E
+e b/29 transport-belt 96,23 E
+e b/30 transport-belt 97,23 E
+e b/31 transport-belt 98,23 E
+e b/32 transport-belt 99,23 E
+e b/33 transport-belt 100,23 E
+e b/34 transport-belt 101,23 E
+e b/35 transport-belt 102,23 E
+e b/36 transport-belt 103,23 E
+e b/37 transport-belt 104,23 E
+e b/38 transport-belt 105,23 E
+e b/39 transport-belt 106,23 E
+e b/40 transport-belt 107,23 E
+e b/41 transport-belt 108,23 E
+e b/42 transport-belt 109,23 E
+e b/43 transport-belt 110,23 E
+e b/44 transport-belt 111,23 E
+e b/45 transport-belt 112,23 E
+e b/46 transport-belt 113,23 E
+e b/47 transport-belt 114,23 E
+e b/48 transport-belt 115,23 E
+e b/49 transport-belt 116,23 E
+e b/50 transport-belt 117,23 E
+e b/51 transport-belt 118,23 E
+e b/52 transport-belt 119,23 E
+e b/53 transport-belt 120,23 E
+e b/54 transport-belt 121,23 E
+e b/55 transport-belt 122,23 E
+e cable/0/h/back inserter 88,25 S
+e cable/0/h/back2 inserter 87,25 S
+e cable/0/h/far long-handed-inserter 89,25
+e cable/0/m/m/m assembling-machine-2 88,27 S recipe=copper-cable
+e cable/1/h/back inserter 91,25 S
+e cable/1/h/back2 inserter 90,25 S
+e cable/1/h/far long-handed-inserter 92,25
+e cable/1/m/m/m assembling-machine-2 91,27 S recipe=copper-cable
+e eng/0/h/far long-handed-inserter 90,12
+e eng/0/h/near inserter 92,12
+e eng/0/h/out inserter 91,16
+e eng/0/m/m/m assembling-machine-2 91,14 S recipe=engine-unit
+e eng/1/h/far long-handed-inserter 93,12
+e eng/1/h/near inserter 95,12
+e eng/1/h/out inserter 94,16
+e eng/1/m/m/m assembling-machine-2 94,14 S recipe=engine-unit
+e eng/2/h/far long-handed-inserter 96,12
+e eng/2/h/near inserter 98,12
+e eng/2/h/out inserter 97,16
+e eng/2/m/m/m assembling-machine-2 97,14 S recipe=engine-unit
+e eng/3/h/far long-handed-inserter 99,12
+e eng/3/h/near inserter 101,12
+e eng/3/h/out inserter 100,16
+e eng/3/m/m/m assembling-machine-2 100,14 S recipe=engine-unit
+e eng/4/h/far long-handed-inserter 102,12
+e eng/4/h/near inserter 104,12
+e eng/4/h/out inserter 103,16
+e eng/4/m/m/m assembling-machine-2 103,14 S recipe=engine-unit
+e eng/5/h/far long-handed-inserter 105,12
+e eng/5/h/near inserter 107,12
+e eng/5/h/out inserter 106,16
+e eng/5/m/m/m assembling-machine-2 106,14 S recipe=engine-unit
+e eng/6/h/far long-handed-inserter 108,12
+e eng/6/h/near inserter 110,12
+e eng/6/h/out inserter 109,16
+e eng/6/m/m/m assembling-machine-2 109,14 S recipe=engine-unit
+e eng/7/h/far long-handed-inserter 111,12
+e eng/7/h/near inserter 113,12
+e eng/7/h/out inserter 112,16
+e eng/7/m/m/m assembling-machine-2 112,14 S recipe=engine-unit
+e eng/8/h/far long-handed-inserter 114,12
+e eng/8/h/near inserter 116,12
+e eng/8/h/out inserter 115,16
+e eng/8/m/m/m assembling-machine-2 115,14 S recipe=engine-unit
+e eng/9/h/far long-handed-inserter 117,12
+e eng/9/h/near inserter 119,12
+e eng/9/h/out inserter 118,16
+e eng/9/m/m/m assembling-machine-2 118,14 S recipe=engine-unit
+e eng/10/h/far long-handed-inserter 120,12
+e eng/10/h/near inserter 122,12
+e eng/10/h/out inserter 121,16
+e eng/10/m/m/m assembling-machine-2 121,14 S recipe=engine-unit
+e i/1 transport-belt 76,68 E
+e i/2 transport-belt 77,68 E
+e i/3 transport-belt 78,68 E
+e i/4 transport-belt 79,68 E
+e i/5 transport-belt 80,68
+e i/6 transport-belt 80,67
+e i/7 transport-belt 80,66
+e i/8 transport-belt 80,65
+e i/9 transport-belt 80,64
+e i/10 transport-belt 80,63
+e i/11 transport-belt 80,62
+e i/12 transport-belt 80,61
+e i/13 transport-belt 80,60
+e i/14 transport-belt 80,59
+e i/15 transport-belt 80,58
+e i/16 transport-belt 80,57
+e i/17 transport-belt 80,56
+e i/18 transport-belt 80,55
+e i/19 transport-belt 80,54
+e i/20 transport-belt 80,53
+e i/21 transport-belt 80,52
+e i/22 transport-belt 80,51
+e i/23 transport-belt 80,49
+e i/24 transport-belt 80,48
+e i/25 transport-belt 80,47
+e i/26 transport-belt 80,46
+e i/27 transport-belt 80,45
+e i/28 transport-belt 80,44
+e i/29 transport-belt 80,43
+e i/30 transport-belt 80,42
+e i/31 transport-belt 80,41
+e i/32 transport-belt 80,40
+e i/33 transport-belt 80,39
+e i/34 transport-belt 80,38
+e i/35 transport-belt 80,37
+e i/36 transport-belt 80,36
+e i/37 transport-belt 80,35
+e i/38 transport-belt 80,34
+e i/39 transport-belt 80,33
+e i/40 transport-belt 80,32
+e i/41 transport-belt 80,31
+e i/42 transport-belt 80,30
+e i/43 transport-belt 80,29
+e i/44 transport-belt 80,28
+e i/45 transport-belt 80,27
+e i/46 transport-belt 80,26
+e i/47 underground-belt 80,25 ug=in
+e i/48 underground-belt 80,21 ug=out
+e i/49 transport-belt 80,20
+e i/50 transport-belt 80,19
+e i/51 underground-belt 80,18 ug=in
+e i/52 underground-belt 80,16 ug=out
+e i/53 transport-belt 80,15
+e i/54 transport-belt 80,14
+e i/55 transport-belt 80,13
+e i/56 underground-belt 80,12 ug=in
+e i/57 underground-belt 80,9 ug=out
+e i/58 transport-belt 80,8
+e i/59 transport-belt 80,7 E
+e i/60 transport-belt 81,7 S
+e i/61 transport-belt 81,8 S
+e i/62 transport-belt 81,9 S
+e i/63 transport-belt 81,10 S
+e i/64 splitter 81,50
+e m/1 transport-belt 89,17 W
+e m/2 transport-belt 88,17 W
+e m/3 transport-belt 87,17 W
+e m/4 transport-belt 86,17 W
+e m/5 transport-belt 85,17 W
+e m/6 transport-belt 84,17 W
+e m/7 transport-belt 82,17
+e m/8 transport-belt 82,16
+e m/9 transport-belt 82,15
+e m/10 transport-belt 82,14
+e m/11 transport-belt 82,13
+e m/12 underground-belt 82,12 ug=in
+e m/13 underground-belt 82,9 ug=out
+e m/14 transport-belt 82,8
+e m/15 transport-belt 82,7
+e m/16 transport-belt 82,6
+e m/17 transport-belt 82,5
+e m/18 transport-belt 82,4
+e m/19 transport-belt 82,3
+e m/20 transport-belt 82,2
+e m/21 transport-belt 82,1
+e m/22 transport-belt 82,0
+e m/23 transport-belt 82,-1
+e m/24 transport-belt 82,-2 E
+e m/25 transport-belt 83,-2 E
+e m/26 transport-belt 84,-2 E
+e m/27 transport-belt 85,-2 E
+e m/28 transport-belt 86,-2 E
+e m/29 transport-belt 87,-2 E
+e m/30 transport-belt 88,-2 E
+e m/31 transport-belt 89,-2 E
+e m/32 transport-belt 90,-2 E
+e m/33 transport-belt 91,-2 E
+e m/34 transport-belt 92,-2 E
+e m/35 transport-belt 93,-2 E
+e m/36 transport-belt 94,-2 E
+e m/37 transport-belt 95,-2 E
+e m/38 transport-belt 96,-2 E
+e m/39 transport-belt 97,-2 E
+e m/40 transport-belt 98,-2 E
+e m/41 transport-belt 99,-2 E
+e m/42 transport-belt 100,-2 E
+e m/43 transport-belt 101,-2 E
+e m/44 transport-belt 102,-2 E
+e m/45 transport-belt 103,-2 E
+e m/46 splitter 83,17 W
+e p/1 transport-belt 86,34
+e p/2 transport-belt 86,33
+e p/3 transport-belt 86,32
+e p/4 transport-belt 86,31
+e p/5 transport-belt 86,30
+e p/6 transport-belt 86,29
+e p/7 transport-belt 86,28
+e p/8 transport-belt 86,27
+e p/9 transport-belt 86,26
+e p/10 transport-belt 86,25
+e p/11 transport-belt 85,24 E
+e p/12 transport-belt 86,24 E
+e p/13 transport-belt 87,24 E
+e p/14 transport-belt 88,24 E
+e p/15 transport-belt 89,24 E
+e p/16 transport-belt 90,24 E
+e p/17 transport-belt 91,24 E
+e p/18 transport-belt 92,24 E
+e p/19 transport-belt 93,24 E
+e p/20 transport-belt 94,24 E
+e p/21 transport-belt 95,24 E
+e p/22 transport-belt 96,24 E
+e p/23 transport-belt 97,24 E
+e p/24 transport-belt 98,24 E
+e p/25 transport-belt 99,24 E
+e p/26 transport-belt 100,24 E
+e p/27 transport-belt 101,24 E
+e p/28 transport-belt 102,24 E
+e p/29 transport-belt 103,24 E
+e p/30 transport-belt 104,24 E
+e p/31 transport-belt 105,24 E
+e p/32 transport-belt 106,24 E
+e p/33 transport-belt 107,24 E
+e p/34 transport-belt 108,24 E
+e p/35 transport-belt 109,24 E
+e p/36 transport-belt 110,24 E
+e p/37 transport-belt 111,24 E
+e p/38 transport-belt 112,24 E
+e p/39 transport-belt 113,24 E
+e p/40 transport-belt 114,24 E
+e p/41 transport-belt 115,24 E
+e p/42 transport-belt 116,24 E
+e p/43 transport-belt 117,24 E
+e p/44 transport-belt 118,24 E
+e p/45 transport-belt 119,24 E
+e p/46 transport-belt 120,24 E
+e p/47 transport-belt 121,24 E
+e p/48 transport-belt 122,24 E
+e pipe/0/h/back inserter 88,9
+e pipe/0/h/back2 inserter 89,9
+e pipe/0/h/far long-handed-inserter 87,9 S
+e pipe/0/m/m/m assembling-machine-2 88,7 recipe=pipe
+e s/1 transport-belt 76,70 E
+e s/2 transport-belt 77,70 E
+e s/3 transport-belt 78,70 E
+e s/4 transport-belt 79,70 E
+e s/5 transport-belt 80,70 E
+e s/6 transport-belt 81,70 E
+e s/7 transport-belt 82,70 E
+e s/8 transport-belt 83,70 E
+e s/9 transport-belt 84,70
+e s/10 transport-belt 84,69
+e s/11 transport-belt 84,68
+e s/12 transport-belt 84,67
+e s/13 transport-belt 84,66
+e s/14 transport-belt 84,65
+e s/15 transport-belt 84,64
+e s/16 transport-belt 84,63
+e s/17 transport-belt 84,62
+e s/18 transport-belt 84,61
+e s/19 transport-belt 84,60
+e s/20 transport-belt 84,59
+e s/21 transport-belt 84,58
+e s/22 transport-belt 84,57
+e s/23 transport-belt 84,56
+e s/24 transport-belt 84,55
+e s/25 transport-belt 84,54
+e s/26 transport-belt 84,53
+e s/27 transport-belt 84,52
+e s/28 transport-belt 84,51
+e s/29 transport-belt 84,49
+e s/30 transport-belt 84,48
+e s/31 transport-belt 84,47
+e s/32 transport-belt 84,46
+e s/33 transport-belt 84,45
+e s/34 transport-belt 84,44
+e s/35 transport-belt 84,43
+e s/36 transport-belt 84,42
+e s/37 transport-belt 84,41
+e s/38 transport-belt 84,40
+e s/39 transport-belt 84,39
+e s/40 transport-belt 84,38
+e s/41 transport-belt 84,37
+e s/42 transport-belt 84,36
+e s/43 transport-belt 84,35
+e s/44 transport-belt 84,34
+e s/45 transport-belt 84,33
+e s/46 transport-belt 84,32
+e s/47 transport-belt 84,31
+e s/48 transport-belt 84,30
+e s/49 transport-belt 84,29
+e s/50 transport-belt 84,28
+e s/51 transport-belt 84,27
+e s/52 transport-belt 84,26
+e s/53 underground-belt 84,25 ug=in
+e s/54 underground-belt 84,21 ug=out
+e s/55 transport-belt 84,20
+e s/56 transport-belt 84,19
+e s/57 underground-belt 84,18 ug=in
+e s/58 underground-belt 84,16 ug=out
+e s/59 transport-belt 84,15
+e s/60 transport-belt 84,14
+e s/61 transport-belt 84,13
+e s/62 underground-belt 84,12 ug=in
+e s/63 underground-belt 84,10 ug=out
+e s/64 transport-belt 84,9 E
+e s/65 transport-belt 85,9 E
+e s/66 transport-belt 86,9 S
+e s/67 transport-belt 85,10 E
+e s/68 transport-belt 86,10 E
+e s/69 transport-belt 87,10 E
+e s/70 transport-belt 88,10 E
+e s/71 transport-belt 89,10 E
+e s/72 transport-belt 90,10 E
+e s/73 transport-belt 91,10 E
+e s/74 transport-belt 92,10 E
+e s/75 transport-belt 93,10 E
+e s/76 transport-belt 94,10 E
+e s/77 transport-belt 95,10 E
+e s/78 transport-belt 96,10 E
+e s/79 transport-belt 97,10 E
+e s/80 transport-belt 98,10 E
+e s/81 transport-belt 99,10 E
+e s/82 transport-belt 100,10 E
+e s/83 transport-belt 101,10 E
+e s/84 transport-belt 102,10 E
+e s/85 transport-belt 103,10 E
+e s/86 transport-belt 104,10 E
+e s/87 transport-belt 105,10 E
+e s/88 transport-belt 106,10 E
+e s/89 transport-belt 107,10 E
+e s/90 transport-belt 108,10 E
+e s/91 transport-belt 109,10 E
+e s/92 transport-belt 110,10 E
+e s/93 transport-belt 111,10 E
+e s/94 transport-belt 112,10 E
+e s/95 transport-belt 113,10 E
+e s/96 transport-belt 114,10 E
+e s/97 transport-belt 115,10 E
+e s/98 transport-belt 116,10 E
+e s/99 transport-belt 117,10 E
+e s/100 transport-belt 118,10 E
+e s/101 transport-belt 119,10 E
+e s/102 transport-belt 120,10 E
+e s/103 transport-belt 121,10 E
+e s/104 transport-belt 122,10 E
+e s/105 splitter 85,50

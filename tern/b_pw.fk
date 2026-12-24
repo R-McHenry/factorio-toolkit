@@ -1,0 +1,12 @@
+# steam in the east, thirty-six megawatts beside the kit's reactor: two rows of ten cells back to back over their coal, off the
+# northern end of the patch that the steel and the circuits burn from, water from the lake above
+import OffshorePump from "power.fk"
+import MineN, SteamPair from "nets.fk"
+m1 = Stack<cell=MineN, ore=coal, n=2, along=p_out> @(385, -153)
+m2 = Stack<cell=MineN, ore=coal, n=2, along=p_out> @(392, -153)
+north = Stack<cell=SteamPair, n=5, along=fuel_out> @(370, -190)
+south = Stack<cell=SteamPair, n=5, along=fuel_out> @(403, -184, rot 2)
+pump = OffshorePump @(394, -220, rot 0)
+net water: pump.out -> north[0].water
+net water2: north[-1].water_out -> south[0].water
+net coal: m1[-1].p_out, m2[-1].p_out -> north[0].fuel_in rate=4/s, south[0].fuel_in rate=4/s

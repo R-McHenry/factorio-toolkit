@@ -1,0 +1,23 @@
+in: long-handed-inserter 59,-16 E
+out: inserter 56,-18 S
+transport-belt 56,-19 N
+transport-belt 56,-20 N
+transport-belt 56,-21 E
+transport-belt 57,-21 E
+transport-belt 58,-21 E
+transport-belt 59,-21 E
+transport-belt 60,-21 E
+transport-belt 61,-21 E
+transport-belt 62,-21 E
+transport-belt 63,-21 E
+transport-belt 64,-21 E
+transport-belt 65,-21 E
+transport-belt 66,-21 E
+transport-belt 67,-21 E
+transport-belt 68,-21 E
+transport-belt 69,-21 E
+transport-belt 70,-21 E
+transport-belt 71,-21 E
+transport-belt 72,-21 E
+small-electric-pole 57,-18
+to: inserter 72,-20 N

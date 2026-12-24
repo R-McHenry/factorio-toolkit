@@ -1,0 +1,134 @@
+fkp 3 b_red3
+inst t1 module origin 151,90 rot 0 box 0,0,1,0
+inst t1/h literal origin 151,90 rot 0
+inst t2 module origin 151,93 rot 0 box 0,0,1,0
+inst t2/h literal origin 151,93 rot 0
+inst t3 module origin 151,101 rot 0 box 0,0,1,0
+inst t3/h literal origin 151,101 rot 0
+net a
+net b
+net green
+net red
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p1072
+w 0 copper +power/p1 +stands/p1071
+w 0 copper +power/p2 +stands/p1053
+w 0 copper +power/p2 +stands/p1083
+w 0 copper +stands/p1048 +stands/p1052
+w 0 copper +stands/p1048 +stands/p1053
+w 0 copper +stands/p1053 +stands/p1070
+w 0 copper +stands/p1069 +stands/p1070
+w 0 copper +stands/p1071 +stands/p1077
+w 0 copper +stands/p1071 +stands/p1084
+w 0 copper +stands/p1072 +stands/p1078
+w 0 copper +stands/p1072 +stands/p1080
+w 0 copper +stands/p1073 +stands/p1076
+w 0 copper +stands/p1074 +stands/p1080
+w 0 copper +stands/p1074 +stands/p1083
+w 0 copper +stands/p1076 +stands/p1084
+w 0 copper +stands/p1077 +stands/p1085
+w 0 copper +stands/p1078 +stands/p1085
+e +power/p0 small-electric-pole 151,92 power=0
+e +power/p1 small-electric-pole 151,99 power=0
+e +power/p2 small-electric-pole 144,76 power=0
+e +stands/p1048 small-electric-pole 146,66
+e +stands/p1052 small-electric-pole 142,64
+e +stands/p1053 small-electric-pole 144,71
+e +stands/p1069 small-electric-pole 132,79
+e +stands/p1070 small-electric-pole 138,75
+e +stands/p1071 small-electric-pole 148,100
+e +stands/p1072 small-electric-pole 148,92
+e +stands/p1073 small-electric-pole 148,111
+e +stands/p1074 small-electric-pole 145,83
+e +stands/p1076 small-electric-pole 145,105
+e +stands/p1077 small-electric-pole 145,98
+e +stands/p1078 small-electric-pole 144,91
+e +stands/p1080 small-electric-pole 148,89
+e +stands/p1083 small-electric-pole 148,81
+e +stands/p1084 small-electric-pole 148,103
+e +stands/p1085 small-electric-pole 142,96
+e t1/h/1 inserter 151,90 W
+e t1/h/2 transport-belt 152,90
+e t2/h/1 inserter 151,93 W
+e t2/h/2 transport-belt 152,93
+e t3/h/1 inserter 151,101 W
+e t3/h/2 transport-belt 152,101
+e ~a/b0 transport-belt 152,100 net=a
+e ~a/b1 transport-belt 152,99 net=a
+e ~a/b2 transport-belt 152,98 net=a
+e ~a/b3 transport-belt 152,97 net=a
+e ~a/b4 transport-belt 152,96 net=a
+e ~a/b5 transport-belt 152,95 net=a
+e ~a/b6 transport-belt 152,94 net=a
+e ~b/b0 transport-belt 152,92 net=b
+e ~b/b1 transport-belt 152,91 net=b
+e ~green/b0 transport-belt 156,47 S net=green
+e ~green/b1 transport-belt 156,48 S net=green
+e ~green/b2 transport-belt 156,49 S net=green
+e ~green/b3 transport-belt 156,50 S net=green
+e ~green/b4 transport-belt 156,51 S net=green
+e ~green/b5 transport-belt 156,58 S net=green
+e ~green/b6 transport-belt 156,59 S net=green
+e ~green/b7 transport-belt 156,60 S net=green
+e ~green/b8 transport-belt 156,61 S net=green
+e ~green/b9 transport-belt 156,68 S net=green
+e ~green/b10 transport-belt 156,75 W net=green
+e ~green/b11 transport-belt 155,75 W net=green
+e ~green/b12 transport-belt 154,75 W net=green
+e ~green/b13 transport-belt 153,75 W net=green
+e ~green/b14 transport-belt 152,75 W net=green
+e ~green/b15 transport-belt 151,75 W net=green
+e ~green/b16 transport-belt 139,75 S net=green
+e ~green/b17 transport-belt 139,76 S net=green
+e ~green/b18 transport-belt 139,77 S net=green
+e ~green/b19 transport-belt 139,78 S net=green
+e ~green/b20 transport-belt 139,79 E net=green
+e ~green/b21 transport-belt 140,79 E net=green
+e ~green/b22 transport-belt 141,79 E net=green
+e ~green/b23 transport-belt 142,79 E net=green
+e ~green/u0 underground-belt 156,52 S net=green ug=in
+e ~green/u1 underground-belt 156,57 S net=green ug=out
+e ~green/u2 underground-belt 156,62 S net=green ug=in
+e ~green/u3 underground-belt 156,67 S net=green ug=out
+e ~green/u4 underground-belt 156,69 S net=green ug=in
+e ~green/u5 underground-belt 156,74 S net=green ug=out
+e ~green/u6 underground-belt 150,75 W net=green ug=in
+e ~green/u7 underground-belt 145,75 W net=green ug=out
+e ~green/u8 underground-belt 144,75 W net=green ug=in
+e ~green/u9 underground-belt 140,75 W net=green ug=out
+e ~red/b0 transport-belt 152,89 net=red
+e ~red/b1 transport-belt 152,88 net=red
+e ~red/b2 transport-belt 152,87 net=red
+e ~red/b3 transport-belt 152,86 net=red
+e ~red/b4 transport-belt 152,85 net=red
+e ~red/b5 transport-belt 152,84 net=red
+e ~red/b6 transport-belt 152,83 net=red
+e ~red/b7 transport-belt 152,70 net=red
+e ~red/b8 transport-belt 152,69 net=red
+e ~red/b9 transport-belt 152,68 net=red
+e ~red/b10 transport-belt 152,67 net=red
+e ~red/b11 transport-belt 152,66 net=red
+e ~red/b12 transport-belt 152,65 net=red
+e ~red/b13 transport-belt 152,64 E net=red
+e ~red/b14 transport-belt 153,64 net=red
+e ~red/b15 transport-belt 153,63 net=red
+e ~red/b16 transport-belt 153,62 net=red
+e ~red/b17 transport-belt 153,61 net=red
+e ~red/b18 transport-belt 153,60 net=red
+e ~red/b19 transport-belt 153,59 net=red
+e ~red/b20 transport-belt 153,46 net=red
+e ~red/b21 transport-belt 153,45 net=red
+e ~red/b22 transport-belt 153,44 net=red
+e ~red/b23 transport-belt 153,43 E net=red
+e ~red/b24 transport-belt 160,43 S net=red
+e ~red/u0 underground-belt 152,82 net=red ug=in
+e ~red/u1 underground-belt 152,77 net=red ug=out
+e ~red/u2 underground-belt 152,76 net=red ug=in
+e ~red/u3 underground-belt 152,71 net=red ug=out
+e ~red/u4 underground-belt 153,58 net=red ug=in
+e ~red/u5 underground-belt 153,53 net=red ug=out
+e ~red/u6 underground-belt 153,52 net=red ug=in
+e ~red/u7 underground-belt 153,47 net=red ug=out
+e ~red/u8 underground-belt 154,43 E net=red ug=in
+e ~red/u9 underground-belt 159,43 E net=red ug=out

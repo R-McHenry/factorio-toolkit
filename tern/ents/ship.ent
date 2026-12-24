@@ -1,0 +1,184 @@
+asteroid-collector -3,-7 N
+inserter -4,-5 N circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"metallic-asteroid-chunk"},"comparator":"<","constant":8}' use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]'
+inserter -3,-5 N circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"carbonic-asteroid-chunk"},"comparator":"<","constant":8}' use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]'
+inserter -2,-5 N circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"oxide-asteroid-chunk"},"comparator":"<","constant":8}' use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]'
+asteroid-collector 2,-7 N
+inserter 1,-5 N circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"metallic-asteroid-chunk"},"comparator":"<","constant":8}' use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]'
+inserter 2,-5 N circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"carbonic-asteroid-chunk"},"comparator":"<","constant":8}' use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]'
+inserter 3,-5 N circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"oxide-asteroid-chunk"},"comparator":"<","constant":8}' use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]'
+crusher -4,6 E recipe=metallic-asteroid-crushing
+inserter -4,4 N circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":200}' use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]'
+inserter -3,4 S
+crusher -1,6 E recipe=carbonic-asteroid-crushing
+inserter -1,4 N circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":200}' use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]'
+inserter 0,4 S
+crusher 2,6 E recipe=oxide-asteroid-crushing
+inserter 2,4 N circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":200}' use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]'
+inserter 3,4 S
+chemical-plant -7,-3 N recipe=ice-melting
+chemical-plant -7,2 N recipe=thruster-fuel
+inserter -5,-3 E use_filters=true filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]'
+inserter -5,2 E use_filters=true filters='[{"index":1,"name":"carbon","quality":"normal","comparator":"="}]'
+pipe -8,-1
+pipe -8,0
+chemical-plant 7,-3 N recipe=ice-melting
+chemical-plant 7,2 N recipe=thruster-oxidizer
+long-handed-inserter 4,-3 W use_filters=true filters='[{"index":1,"name":"ice","quality":"normal","comparator":"="}]'
+long-handed-inserter 4,2 W use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]'
+pipe 6,-1
+pipe 6,0
+pipe -8,4
+pipe -8,5
+pipe -8,6
+pipe -8,7
+pipe -8,8
+pipe -7,8
+pipe -6,8
+pipe -5,8
+pipe 6,4
+pipe 6,5
+pipe 6,6
+pipe 6,7
+pipe 6,8
+pipe 5,8
+pipe 4,8
+pipe 3,8
+pipe 2,8
+pipe 1,8
+pipe 0,8
+pipe 4,9
+pipe 4,10
+thruster -2,10 N
+thruster 2,12 N
+inserter -5,0 E use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
+underground-belt -6,0 W ug=in
+underground-belt -11,0 W ug=out
+transport-belt -12,0 N
+transport-belt -12,-1 N
+transport-belt -12,-2 N
+transport-belt -12,-3 N
+transport-belt -12,-4 N
+transport-belt -12,-5 N
+transport-belt -12,-6 N
+transport-belt -12,-7 N
+transport-belt -12,-8 N
+transport-belt -12,-9 N
+transport-belt -12,-10 N
+transport-belt -12,-11 N
+transport-belt -12,-12 N
+inserter -13,-3 E
+gun-turret -14,-3
+inserter -11,-3 W
+gun-turret -9,-3
+inserter -13,-7 E
+gun-turret -14,-7
+inserter -11,-7 W
+gun-turret -9,-7
+inserter -13,-11 E
+gun-turret -14,-11
+inserter -11,-11 W
+gun-turret -9,-11
+inserter 4,0 W use_filters=true filters='[{"index":1,"name":"firearm-magazine","quality":"normal","comparator":"="}]'
+underground-belt 5,0 E ug=in
+underground-belt 10,0 E ug=out
+transport-belt 11,0 E
+transport-belt 12,0 N
+transport-belt 12,-1 N
+transport-belt 12,-2 N
+transport-belt 12,-3 N
+transport-belt 12,-4 N
+transport-belt 12,-5 N
+transport-belt 12,-6 N
+transport-belt 12,-7 N
+transport-belt 12,-8 N
+transport-belt 12,-9 N
+transport-belt 12,-10 N
+transport-belt 12,-11 N
+transport-belt 12,-12 N
+inserter 11,-3 E
+gun-turret 10,-3
+inserter 13,-3 W
+gun-turret 15,-3
+inserter 11,-7 E
+gun-turret 10,-7
+inserter 13,-7 W
+gun-turret 15,-7
+inserter 11,-11 E
+gun-turret 10,-11
+inserter 13,-11 W
+gun-turret 15,-11
+medium-electric-pole -5,-5
+medium-electric-pole 4,-5
+medium-electric-pole -5,4
+medium-electric-pole 4,4
+medium-electric-pole -10,-5
+medium-electric-pole 10,-5
+medium-electric-pole -10,-9
+medium-electric-pole 10,-9
+medium-electric-pole -10,-1
+medium-electric-pole 10,-1
+medium-electric-pole -5,-1
+medium-electric-pole 4,-1
+medium-electric-pole -9,5
+medium-electric-pole 8,4
+solar-panel -14,4
+solar-panel -11,4
+solar-panel 10,4
+solar-panel 13,4
+solar-panel -14,7
+solar-panel -11,7
+solar-panel 10,7
+solar-panel 13,7
+solar-panel -11,10
+solar-panel 10,10
+transport-belt -10,0 N
+transport-belt -9,0 N
+transport-belt 9,0 N
+transport-belt -11,-2 N
+transport-belt -11,-1 N
+transport-belt -10,-2 N
+transport-belt -9,-2 N
+transport-belt -9,-1 N
+transport-belt -7,-1 N
+transport-belt -7,0 N
+transport-belt -7,4 N
+transport-belt -7,5 N
+transport-belt -7,6 N
+transport-belt -7,7 N
+transport-belt -6,-1 N
+transport-belt -6,4 N
+transport-belt -6,5 N
+transport-belt -6,6 N
+transport-belt -6,7 N
+transport-belt -5,7 N
+transport-belt -4,7 N
+transport-belt -3,7 N
+transport-belt -2,7 N
+transport-belt -1,7 N
+transport-belt 0,7 N
+transport-belt 0,9 N
+transport-belt 1,7 N
+transport-belt 1,9 N
+transport-belt 2,7 N
+transport-belt 2,9 N
+transport-belt 3,7 N
+transport-belt 3,9 N
+transport-belt 4,5 N
+transport-belt 4,6 N
+transport-belt 4,7 N
+transport-belt 5,1 N
+transport-belt 5,2 N
+transport-belt 5,3 N
+transport-belt 5,4 N
+transport-belt 5,5 N
+transport-belt 5,6 N
+transport-belt 5,7 N
+transport-belt 7,-1 N
+transport-belt 7,0 N
+transport-belt 8,-1 N
+transport-belt 8,0 N
+transport-belt 9,-2 N
+transport-belt 9,-1 N
+transport-belt 10,-2 N
+transport-belt 11,-2 N
+transport-belt 11,-1 N

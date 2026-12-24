@@ -1,0 +1,17 @@
+from s1
+[ at +1s
+  game --file givehub.lua
+  game --file unpause.lua
+  orb: paste out/b_sta.fkp @0,0 ghosts on platform-1
+  when built orb or time >= 1h35m
+  wire @0,0 space-platform-hub @-4,-5 inserter red on platform-1
+  at +5m
+  game --file hub.lua
+  at +5m
+  game --file hub.lua
+  at +5m
+  game --file hub.lua
+  at +5m
+  game --file hub.lua
+]
+end +22m

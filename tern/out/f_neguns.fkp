@@ -1,0 +1,25 @@
+fkp 3 b_neguns
+inst g1 module origin 104,-28 rot 0 box -1,-1,0,0
+inst g1/m literal origin 104,-28 rot 0
+inst g2 module origin 110,-28 rot 0 box -1,-1,0,0
+inst g2/m literal origin 110,-28 rot 0
+inst g3 module origin 116,-28 rot 0 box -1,-1,0,0
+inst g3/m literal origin 116,-28 rot 0
+inst g4 module origin 122,-28 rot 0 box -1,-1,0,0
+inst g4/m literal origin 122,-28 rot 0
+inst g5 module origin 128,-28 rot 0 box -1,-1,0,0
+inst g5/m literal origin 128,-28 rot 0
+inst g6 module origin 134,-28 rot 0 box -1,-1,0,0
+inst g6/m literal origin 134,-28 rot 0
+inst g7 module origin 140,-28 rot 0 box -1,-1,0,0
+inst g7/m literal origin 140,-28 rot 0
+inst g8 module origin 146,-28 rot 0 box -1,-1,0,0
+inst g8/m literal origin 146,-28 rot 0
+e g1/m/m gun-turret 104,-28 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e g2/m/m gun-turret 110,-28 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e g3/m/m gun-turret 116,-28 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e g4/m/m gun-turret 122,-28 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e g5/m/m gun-turret 128,-28 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e g6/m/m gun-turret 134,-28 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e g7/m/m gun-turret 140,-28 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e g8/m/m gun-turret 146,-28 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'

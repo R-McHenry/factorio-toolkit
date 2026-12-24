@@ -1,0 +1,32 @@
+fkp 3 b_field
+inst j1 module origin 186,234 rot 2 box -1,-1,1,1
+inst j1/m literal origin 186,234 rot 2
+inst j2 module origin 192,238 rot 3 box -1,-1,1,1
+inst j2/m literal origin 192,238 rot 3
+inst j3 module origin 186,240 rot 0 box -1,-1,1,1
+inst j3/m literal origin 186,240 rot 0
+inst j4 module origin 176,236 rot 2 box -1,-1,1,1
+inst j4/m literal origin 176,236 rot 2
+inst j5 module origin 176,241 rot 0 box -1,-1,1,1
+inst j5/m literal origin 176,241 rot 0
+inst j6 module origin 168,239 rot 0 box -1,-1,1,1
+inst j6/m literal origin 168,239 rot 0
+inst j7 module origin 173,244 rot 0 box -1,-1,1,1
+inst j7/m literal origin 173,244 rot 0
+inst line literal origin 0,0 rot 0
+inst trunk literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +stands/line_10 line/11
+w 0 copper line/11 line/12
+w 0 copper line/12 line/13
+w 0 copper line/13 line/14
+e +stands/line_10 small-electric-pole 124,125
+e line/11 small-electric-pole 124,132
+e line/12 small-electric-pole 124,139
+e line/13 small-electric-pole 124,146
+e line/14 small-electric-pole 124,153
+e trunk/45 pipe-to-ground 126,148
+e trunk/46 pipe-to-ground 126,147 S
+e trunk/47 pipe-to-ground 126,137
+e trunk/48 pipe-to-ground 126,136 S

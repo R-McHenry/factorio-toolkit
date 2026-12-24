@@ -1,0 +1,19 @@
+# the network's own row on the south's iron road (y 34, running west): two gear machines round one chest, and pipes to ground
+# with a pipe machine on either side. The makers' gears came by robot, two plates a gear and never enough: the stock
+# stood at none from the 22nd minute to the 62nd, and with it the turrets, the jacks, the second assemblers and the oil
+import Assembler from "machines.fk"
+param mk = assembling-machine-1
+param l_gear = 150
+param l_ptg = 120
+g1 = Assembler<entity=$mk, recipe=iron-gear-wheel> @(34, 31)
+g2 = Assembler<entity=$mk, recipe=iron-gear-wheel> @(40, 31)
+p1 = Assembler<entity=$mk, recipe=pipe> @(43, 31)
+q = Assembler<entity=$mk, recipe=pipe-to-ground> @(47, 31)
+p2 = Assembler<entity=$mk, recipe=pipe> @(51, 31)
+h = Literal<file="ents/net.ent"> @(0, 0)
+set h/og1: connect_to_logistic_network = true
+set h/og1: logistic_condition = {first_signal: {type: item, name: iron-gear-wheel}, comparator: "<", constant: $l_gear}
+set h/og2: connect_to_logistic_network = true
+set h/og2: logistic_condition = {first_signal: {type: item, name: iron-gear-wheel}, comparator: "<", constant: $l_gear}
+set h/oq: connect_to_logistic_network = true
+set h/oq: logistic_condition = {first_signal: {type: item, name: pipe-to-ground}, comparator: "<", constant: $l_ptg}

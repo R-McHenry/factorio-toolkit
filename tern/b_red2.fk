@@ -1,0 +1,27 @@
+# advanced circuits for the network, off the ends of the structures' two belts: eight makers, sixty a minute, with their own cable. (Blue science takes
+# all that the first row makes; ports, modules and the silo's two hundred processing units stood at nothing from 97 to 148m)
+import Assembler, Chest from "machines.fk"
+import Dock from "early.fk"
+import SideE from "nets.fk"
+module RedCell box (0, 0) (7, 10) {
+  a = Assembler<entity=assembling-machine-2, recipe=advanced-circuit> @(3, 1)
+  c = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(3, 5)
+  b = Assembler<entity=assembling-machine-2, recipe=advanced-circuit> @(3, 9)
+  h = Literal<file="ents/redcell.ent"> @(0, 0)
+  oa = Chest<entity=passive-provider-chest> @(7, 2)
+  ob = Chest<entity=passive-provider-chest> @(7, 10)
+  port cu_in: in all @(0, 0, n)
+  port cu_out: out all @(0, 10, s)
+  port sp_in: in all @(6, 0, n)
+  port sp_out: out all @(6, 10, s)
+}
+port cu: in all @(141, 71, n)
+port sp: in all @(147, 71, n)
+# (the port between the fuel makers and these reaches the chests of both)
+dock = Dock @(140, 98)
+row = Stack<cell=RedCell, n=4, along=cu_out> @(143, 80)
+# (and copper of its own at the head: what the structures leave is not enough for its cable)
+top = SideE @(143, 78)
+net copper: cu -> top.in
+net copper2: top.out -> row[0].cu_in
+net plastic: sp -> row[0].sp_in

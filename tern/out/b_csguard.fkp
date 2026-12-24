@@ -1,0 +1,37 @@
+fkp 3 b_csguard
+inst g1 module origin -405,212 rot 0 box -1,-1,0,0
+inst g1/m literal origin -405,212 rot 0
+inst g2 module origin -405,219 rot 0 box -1,-1,0,0
+inst g2/m literal origin -405,219 rot 0
+inst g3 module origin -405,226 rot 0 box -1,-1,0,0
+inst g3/m literal origin -405,226 rot 0
+inst g4 module origin -405,233 rot 0 box -1,-1,0,0
+inst g4/m literal origin -405,233 rot 0
+inst g5 module origin -399,239 rot 0 box -1,-1,0,0
+inst g5/m literal origin -399,239 rot 0
+inst g6 module origin -391,239 rot 0 box -1,-1,0,0
+inst g6/m literal origin -391,239 rot 0
+inst g7 module origin -381,228 rot 0 box -1,-1,0,0
+inst g7/m literal origin -381,228 rot 0
+inst g8 module origin -405,198 rot 0 box -1,-1,0,0
+inst g8/m literal origin -405,198 rot 0
+inst g9 module origin -411,215 rot 0 box -1,-1,0,0
+inst g9/m literal origin -411,215 rot 0
+inst g10 module origin -411,222 rot 0 box -1,-1,0,0
+inst g10/m literal origin -411,222 rot 0
+inst g11 module origin -411,229 rot 0 box -1,-1,0,0
+inst g11/m literal origin -411,229 rot 0
+inst g12 module origin -384,239 rot 0 box -1,-1,0,0
+inst g12/m literal origin -384,239 rot 0
+e g1/m/m gun-turret -405,212
+e g2/m/m gun-turret -405,219
+e g3/m/m gun-turret -405,226
+e g4/m/m gun-turret -405,233
+e g5/m/m gun-turret -399,239
+e g6/m/m gun-turret -391,239
+e g7/m/m gun-turret -381,228
+e g8/m/m gun-turret -405,198
+e g9/m/m gun-turret -411,215
+e g10/m/m gun-turret -411,222
+e g11/m/m gun-turret -411,229
+e g12/m/m gun-turret -384,239

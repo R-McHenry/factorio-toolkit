@@ -1,0 +1,5 @@
+# a roboport by the copper field and a burner kiln in it: a plate a second for the robots to fetch
+# until the copper column stands
+import Dock, MineKiln from "early.fk"
+r5 = Dock @(-38, 20)
+kiln = MineKiln<recipe=copper-plate, ore=copper-ore> @(-49, 25)

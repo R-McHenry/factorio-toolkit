@@ -1,0 +1,82 @@
+fkp 3 b_v1
+inst a module origin 118,30 rot 0 box -3,-1,3,1
+inst a/h literal origin 118,30 rot 0
+inst b module origin 118,34 rot 0 box -3,-1,3,1
+inst b/h literal origin 118,34 rot 0
+inst barrel module origin 127,34 rot 0 box -3,-1,3,1
+inst barrel/h literal origin 127,34 rot 0
+inst c1 module origin 168,70 rot 0 box -1,-1,1,1
+inst c1/m literal origin 168,70 rot 0
+inst c2 module origin 171,70 rot 0 box -1,-1,1,1
+inst c2/m literal origin 171,70 rot 0
+inst carb module origin 127,30 rot 0 box -3,-1,3,1
+inst carb/h literal origin 127,30 rot 0
+inst cc module origin 160,44 rot 0 box -4,-2,2,2
+inst cc/h literal origin 160,44 rot 0
+inst ci module origin 160,22 rot 0 box -4,-2,2,2
+inst ci/h literal origin 160,22 rot 0
+inst fc module origin 171,47 rot 2 box -3,-2,2,2
+inst fc/h literal origin 171,47 rot 2
+inst fi module origin 167,31 rot 0 box -2,-2,3,2
+inst fi/h literal origin 167,31 rot 0
+inst found module origin 127,38 rot 0 box -3,-1,3,1
+inst found/h literal origin 127,38 rot 0
+inst g1 module origin 113,-49 rot 0 box -1,-1,1,1
+inst g1/m literal origin 113,-49 rot 0
+inst g2 module origin 114,-45 rot 0 box -1,-1,1,1
+inst g2/m literal origin 114,-45 rot 0
+inst op module origin 172,38 rot 1 box 0,0,0,0
+inst op/m literal origin 172,38 rot 1
+inst pn module origin 160,36 rot 0 box -1,-1,1,1
+inst pn/m literal origin 160,36 rot 0
+inst rf literal origin 138,30 rot 0
+inst rp literal origin 138,30 rot 0
+inst s1 module origin 133,23 rot 0 box -1,-1,1,1
+inst s1/m literal origin 133,23 rot 0
+inst s2 module origin 136,23 rot 0 box -1,-1,1,1
+inst s2/m literal origin 136,23 rot 0
+inst s3 module origin 139,23 rot 0 box -1,-1,1,1
+inst s3/m literal origin 139,23 rot 0
+inst s4 module origin 142,23 rot 0 box -1,-1,1,1
+inst s4/m literal origin 142,23 rot 0
+inst st literal origin 141,27 rot 0
+inst t1 module origin 150,37 rot 0 box -1,-2,1,2
+inst t1/m literal origin 150,37 rot 0
+inst t2 module origin 146,37 rot 0 box -1,-2,1,2
+inst t2/m literal origin 146,37 rot 0
+inst t3 module origin 142,37 rot 0 box -1,-2,1,2
+inst t3/m literal origin 142,37 rot 0
+inst t4 module origin 138,37 rot 0 box -1,-2,1,2
+inst t4/m literal origin 138,37 rot 0
+net acid
+net calcite
+net copper
+net iron
+net lava
+net lube
+net steam
+cover power
+cover stands
+w 0 copper +power/p11 +power/p17
+w 0 copper +power/p17 +power/p18
+w 0 copper +power/p18 +power/p19
+w 0 copper +power/p19 +stands/power_p20
+e +power/p11 medium-electric-pole 117,-45 power=0
+e +power/p17 medium-electric-pole 122,-38 power=0
+e +power/p18 medium-electric-pole 122,-29 power=0
+e +power/p19 medium-electric-pole 126,-21 power=0
+e +stands/power_p20 medium-electric-pole 130,-13 power=0
+e g1/m/m pumpjack 113,-49
+e g2/m/m pumpjack 114,-45
+e ~acid/g11 pipe-to-ground 116,-27 net=acid
+e ~acid/g12 pipe-to-ground 116,-28 S net=acid
+e ~acid/g13 pipe-to-ground 116,-37 net=acid
+e ~acid/g14 pipe-to-ground 116,-38 S net=acid
+e ~acid/g15 pipe-to-ground 116,-46 net=acid
+e ~acid/p0 pipe 115,-47 net=acid
+e ~acid/p1 pipe 115,-48 net=acid
+e ~acid/p2 pipe 115,-49 net=acid
+e ~acid/p3 pipe 115,-50 net=acid
+e ~acid/p4 pipe 115,-51 net=acid
+e ~acid/p5 pipe 114,-51 net=acid
+e ~acid/p8 pipe 116,-47 net=acid

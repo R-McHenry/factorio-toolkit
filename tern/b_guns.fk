@@ -1,0 +1,2 @@
+# a dozen guns along the north, for the time before the nests are cleared; robots carry their rounds
+l = Literal<file="ents/guns.ent"> @(0, 0)

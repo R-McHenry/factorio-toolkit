@@ -1,0 +1,386 @@
+fkp 3 b_cu1
+inst east stack origin -32,58 rot 0
+inst east/0 module origin -32,58 rot 0 box 0,-1,5,0
+inst east/0/c literal origin -32,58 rot 0
+inst east/0/f module origin -29,58 rot 0 box -1,-1,0,0
+inst east/0/f/m literal origin -29,58 rot 0
+inst east/1 module origin -32,56 rot 0 box 0,-1,5,0
+inst east/1/c literal origin -32,56 rot 0
+inst east/1/f module origin -29,56 rot 0 box -1,-1,0,0
+inst east/1/f/m literal origin -29,56 rot 0
+inst east/2 module origin -32,54 rot 0 box 0,-1,5,0
+inst east/2/c literal origin -32,54 rot 0
+inst east/2/f module origin -29,54 rot 0 box -1,-1,0,0
+inst east/2/f/m literal origin -29,54 rot 0
+inst east/3 module origin -32,52 rot 0 box 0,-1,5,0
+inst east/3/c literal origin -32,52 rot 0
+inst east/3/f module origin -29,52 rot 0 box -1,-1,0,0
+inst east/3/f/m literal origin -29,52 rot 0
+inst east/4 module origin -32,50 rot 0 box 0,-1,5,0
+inst east/4/c literal origin -32,50 rot 0
+inst east/4/f module origin -29,50 rot 0 box -1,-1,0,0
+inst east/4/f/m literal origin -29,50 rot 0
+inst east/5 module origin -32,48 rot 0 box 0,-1,5,0
+inst east/5/c literal origin -32,48 rot 0
+inst east/5/f module origin -29,48 rot 0 box -1,-1,0,0
+inst east/5/f/m literal origin -29,48 rot 0
+inst east/6 module origin -32,46 rot 0 box 0,-1,5,0
+inst east/6/c literal origin -32,46 rot 0
+inst east/6/f module origin -29,46 rot 0 box -1,-1,0,0
+inst east/6/f/m literal origin -29,46 rot 0
+inst east/7 module origin -32,44 rot 0 box 0,-1,5,0
+inst east/7/c literal origin -32,44 rot 0
+inst east/7/f module origin -29,44 rot 0 box -1,-1,0,0
+inst east/7/f/m literal origin -29,44 rot 0
+inst east/8 module origin -32,42 rot 0 box 0,-1,5,0
+inst east/8/c literal origin -32,42 rot 0
+inst east/8/f module origin -29,42 rot 0 box -1,-1,0,0
+inst east/8/f/m literal origin -29,42 rot 0
+inst east/9 module origin -32,40 rot 0 box 0,-1,5,0
+inst east/9/c literal origin -32,40 rot 0
+inst east/9/f module origin -29,40 rot 0 box -1,-1,0,0
+inst east/9/f/m literal origin -29,40 rot 0
+inst east/10 module origin -32,38 rot 0 box 0,-1,5,0
+inst east/10/c literal origin -32,38 rot 0
+inst east/10/f module origin -29,38 rot 0 box -1,-1,0,0
+inst east/10/f/m literal origin -29,38 rot 0
+inst east/11 module origin -32,36 rot 0 box 0,-1,5,0
+inst east/11/c literal origin -32,36 rot 0
+inst east/11/f module origin -29,36 rot 0 box -1,-1,0,0
+inst east/11/f/m literal origin -29,36 rot 0
+inst mine stack origin -53,34 rot 1
+inst mine/0 module origin -53,34 rot 1 box -3,-6,3,0
+inst mine/0/c literal origin -53,34 rot 1
+inst mine/1 module origin -46,34 rot 1 box -3,-6,3,0
+inst mine/1/c literal origin -46,34 rot 1
+inst out literal origin 0,0 rot 0
+inst road literal origin 0,0 rot 0
+inst t1 module origin 0,25 rot 2 box 0,0,0,1
+inst t1/h literal origin 0,25 rot 2
+inst trunk literal origin 0,0 rot 0
+net east/mate0.0
+net east/mate0.1
+net east/mate0.2
+net east/mate0.3
+net east/mate0.4
+net east/mate0.5
+net east/mate0.6
+net east/mate0.7
+net east/mate0.8
+net east/mate0.9
+net east/mate0.10
+net mine/mate0.0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p1 +power/p6
+w 0 copper +power/p2 +power/p13
+w 0 copper +power/p3 +power/p4
+w 0 copper +power/p3 +power/p5
+w 0 copper +power/p4 +power/p7
+w 0 copper +power/p5 +power/p8
+w 0 copper +power/p6 +power/p9
+w 0 copper +power/p7 +power/p10
+w 0 copper +power/p10 +power/p11
+w 0 copper +power/p12 +stands/p50
+w 0 copper +power/p12 mine/0/c/p
+w 0 copper +power/p13 mine/1/c/p
+w 0 copper mine/0/c/p mine/1/c/p
+e +power/p0 small-electric-pole -33,43 power=0
+e +power/p1 small-electric-pole -33,47 power=0
+e +power/p2 small-electric-pole -33,39 power=0
+e +power/p3 small-electric-pole -28,43 power=0
+e +power/p4 small-electric-pole -28,47 power=0
+e +power/p5 small-electric-pole -28,39 power=0
+e +power/p6 small-electric-pole -33,51 power=0
+e +power/p7 small-electric-pole -28,51 power=0
+e +power/p8 small-electric-pole -30,34 power=0
+e +power/p9 small-electric-pole -33,55 power=0
+e +power/p10 small-electric-pole -28,55 power=0
+e +power/p11 small-electric-pole -30,59 power=0
+e +power/p12 small-electric-pole -52,28 power=0
+e +power/p13 small-electric-pole -36,37 power=0
+e +stands/p50 medium-electric-pole -47,23
+e east/0/c/1 transport-belt -32,58
+e east/0/c/2 transport-belt -32,57
+e east/0/c/5 transport-belt -27,58
+e east/0/c/6 transport-belt -27,57
+e east/0/c/hi inserter -31,58 W
+e east/0/c/ho inserter -28,58 W
+e east/0/f/m/m stone-furnace -29,58 recipe=copper-plate fuel=coal
+e east/1/c/1 transport-belt -32,56
+e east/1/c/2 transport-belt -32,55
+e east/1/c/5 transport-belt -27,56
+e east/1/c/6 transport-belt -27,55
+e east/1/c/hi inserter -31,56 W
+e east/1/c/ho inserter -28,56 W
+e east/1/f/m/m stone-furnace -29,56 recipe=copper-plate fuel=coal
+e east/2/c/1 transport-belt -32,54
+e east/2/c/2 transport-belt -32,53
+e east/2/c/5 transport-belt -27,54
+e east/2/c/6 transport-belt -27,53
+e east/2/c/hi inserter -31,54 W
+e east/2/c/ho inserter -28,54 W
+e east/2/f/m/m stone-furnace -29,54 recipe=copper-plate fuel=coal
+e east/3/c/1 transport-belt -32,52
+e east/3/c/2 transport-belt -32,51
+e east/3/c/5 transport-belt -27,52
+e east/3/c/6 transport-belt -27,51
+e east/3/c/hi inserter -31,52 W
+e east/3/c/ho inserter -28,52 W
+e east/3/f/m/m stone-furnace -29,52 recipe=copper-plate fuel=coal
+e east/4/c/1 transport-belt -32,50
+e east/4/c/2 transport-belt -32,49
+e east/4/c/5 transport-belt -27,50
+e east/4/c/6 transport-belt -27,49
+e east/4/c/hi inserter -31,50 W
+e east/4/c/ho inserter -28,50 W
+e east/4/f/m/m stone-furnace -29,50 recipe=copper-plate fuel=coal
+e east/5/c/1 transport-belt -32,48
+e east/5/c/2 transport-belt -32,47
+e east/5/c/5 transport-belt -27,48
+e east/5/c/6 transport-belt -27,47
+e east/5/c/hi inserter -31,48 W
+e east/5/c/ho inserter -28,48 W
+e east/5/f/m/m stone-furnace -29,48 recipe=copper-plate fuel=coal
+e east/6/c/1 transport-belt -32,46
+e east/6/c/2 transport-belt -32,45
+e east/6/c/5 transport-belt -27,46
+e east/6/c/6 transport-belt -27,45
+e east/6/c/hi inserter -31,46 W
+e east/6/c/ho inserter -28,46 W
+e east/6/f/m/m stone-furnace -29,46 recipe=copper-plate fuel=coal
+e east/7/c/1 transport-belt -32,44
+e east/7/c/2 transport-belt -32,43
+e east/7/c/5 transport-belt -27,44
+e east/7/c/6 transport-belt -27,43
+e east/7/c/hi inserter -31,44 W
+e east/7/c/ho inserter -28,44 W
+e east/7/f/m/m stone-furnace -29,44 recipe=copper-plate fuel=coal
+e east/8/c/1 transport-belt -32,42
+e east/8/c/2 transport-belt -32,41
+e east/8/c/5 transport-belt -27,42
+e east/8/c/6 transport-belt -27,41
+e east/8/c/hi inserter -31,42 W
+e east/8/c/ho inserter -28,42 W
+e east/8/f/m/m stone-furnace -29,42 recipe=copper-plate fuel=coal
+e east/9/c/1 transport-belt -32,40
+e east/9/c/2 transport-belt -32,39
+e east/9/c/5 transport-belt -27,40
+e east/9/c/6 transport-belt -27,39
+e east/9/c/hi inserter -31,40 W
+e east/9/c/ho inserter -28,40 W
+e east/9/f/m/m stone-furnace -29,40 recipe=copper-plate fuel=coal
+e east/10/c/1 transport-belt -32,38
+e east/10/c/2 transport-belt -32,37
+e east/10/c/5 transport-belt -27,38
+e east/10/c/6 transport-belt -27,37
+e east/10/c/hi inserter -31,38 W
+e east/10/c/ho inserter -28,38 W
+e east/10/f/m/m stone-furnace -29,38 recipe=copper-plate fuel=coal
+e east/11/c/1 transport-belt -32,36
+e east/11/c/2 transport-belt -32,35
+e east/11/c/5 transport-belt -27,36
+e east/11/c/6 transport-belt -27,35
+e east/11/c/hi inserter -31,36 W
+e east/11/c/ho inserter -28,36 W
+e east/11/f/m/m stone-furnace -29,36 recipe=copper-plate fuel=coal
+e mine/0/c/1 transport-belt -53,34 E
+e mine/0/c/2 transport-belt -52,34 E
+e mine/0/c/3 transport-belt -51,34 E
+e mine/0/c/4 transport-belt -50,34 E
+e mine/0/c/5 transport-belt -49,34 E
+e mine/0/c/6 transport-belt -48,34 E
+e mine/0/c/7 transport-belt -47,34 E
+e mine/0/c/e1 electric-mining-drill -52,36
+e mine/0/c/e2 electric-mining-drill -48,36
+e mine/0/c/p small-electric-pole -50,35 E
+e mine/0/c/w1 electric-mining-drill -52,32 S
+e mine/0/c/w2 electric-mining-drill -48,32 S
+e mine/1/c/1 transport-belt -46,34 E
+e mine/1/c/2 transport-belt -45,34 E
+e mine/1/c/3 transport-belt -44,34 E
+e mine/1/c/4 transport-belt -43,34 E
+e mine/1/c/5 transport-belt -42,34 E
+e mine/1/c/6 transport-belt -41,34 E
+e mine/1/c/7 transport-belt -40,34 E
+e mine/1/c/e1 electric-mining-drill -45,36
+e mine/1/c/e2 electric-mining-drill -41,36
+e mine/1/c/p small-electric-pole -43,35 E
+e mine/1/c/w1 electric-mining-drill -45,32 S
+e mine/1/c/w2 electric-mining-drill -41,32 S
+e out/1 transport-belt -27,34
+e out/2 transport-belt -27,33
+e out/3 transport-belt -27,32
+e out/4 transport-belt -27,31
+e out/5 transport-belt -27,30
+e out/6 transport-belt -27,29
+e out/7 transport-belt -27,28
+e out/8 transport-belt -27,27 E
+e out/9 transport-belt -26,27 E
+e out/10 transport-belt -25,27 E
+e out/11 transport-belt -24,27 E
+e out/12 transport-belt -23,27 E
+e out/13 transport-belt -22,27 E
+e out/14 transport-belt -21,27 E
+e out/15 transport-belt -20,27 E
+e out/16 transport-belt -19,27 E
+e out/17 transport-belt -18,27 E
+e out/18 transport-belt -17,27 E
+e out/19 transport-belt -16,27 E
+e out/20 transport-belt -15,27 E
+e out/21 transport-belt -13,27 E
+e out/22 transport-belt -12,27 E
+e out/23 transport-belt -11,27 E
+e out/24 transport-belt -10,27 E
+e out/25 transport-belt -9,27 E
+e out/26 transport-belt -8,27 E
+e out/27 transport-belt -7,27 E
+e out/28 transport-belt -6,27 E
+e out/29 transport-belt -5,27 E
+e out/30 transport-belt -4,27 E
+e out/31 transport-belt -3,27 E
+e out/32 transport-belt -2,27 E
+e out/33 transport-belt -1,27 E
+e out/34 transport-belt 0,27 E
+e out/35 transport-belt 1,27 E
+e out/36 transport-belt 2,27 E
+e out/37 transport-belt 3,27 E
+e out/38 transport-belt 4,27 E
+e out/39 transport-belt 5,27 E
+e out/40 transport-belt 6,27 E
+e out/41 transport-belt 7,27 E
+e out/42 transport-belt 8,27 E
+e out/43 transport-belt 9,27 E
+e out/44 transport-belt 10,27 E
+e out/45 transport-belt 11,27 E
+e out/46 transport-belt 12,27 E
+e out/47 transport-belt 13,27 E
+e out/48 transport-belt 14,27 E
+e out/49 transport-belt 15,27 E
+e out/50 transport-belt 16,27 E
+e out/51 transport-belt 17,27 E
+e out/52 transport-belt 18,27 E
+e out/53 transport-belt 19,27 E
+e out/54 transport-belt 20,27 E
+e out/55 transport-belt 21,27 E
+e out/56 transport-belt 22,27 E
+e out/57 transport-belt 23,27 E
+e out/58 transport-belt 24,27 E
+e out/59 transport-belt 25,27 E
+e out/60 transport-belt 26,27 E
+e out/61 transport-belt 28,27 E
+e out/62 transport-belt 29,27 E
+e out/63 transport-belt 30,27 E
+e out/64 transport-belt 31,27 E
+e out/65 transport-belt -15,26 E
+e out/66 transport-belt -13,26 E
+e out/67 transport-belt -12,26 E
+e out/68 transport-belt -10,26 E
+e out/69 transport-belt -9,26 E
+e out/70 transport-belt -8,26 E
+e out/71 transport-belt -7,26 E
+e out/72 transport-belt -6,26 E
+e out/73 transport-belt -5,26 E
+e out/74 transport-belt -4,26 E
+e out/75 transport-belt -3,26 E
+e out/76 transport-belt -2,26 E
+e out/77 transport-belt -1,26 E
+e out/78 transport-belt 0,26 E
+e out/79 transport-belt 1,26 E
+e out/80 transport-belt 2,26 E
+e out/81 transport-belt 3,26 E
+e out/82 transport-belt 4,26 E
+e out/83 transport-belt 5,26 E
+e out/84 transport-belt 6,26 E
+e out/85 transport-belt 7,26 E
+e out/86 transport-belt 8,26 E
+e out/87 transport-belt 9,26 E
+e out/88 transport-belt 11,26 E
+e out/89 transport-belt 12,26 E
+e out/90 transport-belt 13,26 E
+e out/91 transport-belt 14,26 E
+e out/92 transport-belt 15,26 E
+e out/93 transport-belt 16,26 E
+e out/94 transport-belt 17,26 E
+e out/95 transport-belt 18,26 E
+e out/96 transport-belt 19,26 E
+e out/97 transport-belt 20,26 E
+e out/98 transport-belt 21,26 E
+e out/99 transport-belt 22,26 E
+e out/100 transport-belt 23,26 E
+e out/101 transport-belt 24,26 E
+e out/102 transport-belt 25,26 E
+e out/103 transport-belt 26,26 E
+e out/104 transport-belt 28,26 E
+e out/105 transport-belt 29,26 E
+e out/106 transport-belt 30,26 E
+e out/107 transport-belt 31,26 E
+e out/108 splitter -14,27 E
+e out/109 splitter 27,27 E
+e out/110 splitter -11,26 E
+e out/111 splitter 10,26 E
+e road/1 transport-belt -39,34 S
+e road/2 transport-belt -39,35 S
+e road/3 transport-belt -39,36 S
+e road/4 transport-belt -39,37 S
+e road/5 transport-belt -39,38 S
+e road/6 transport-belt -39,39 S
+e road/7 transport-belt -39,40 S
+e road/8 transport-belt -39,41 S
+e road/9 transport-belt -39,42 S
+e road/10 transport-belt -39,43 S
+e road/11 transport-belt -39,44 S
+e road/12 transport-belt -39,45 S
+e road/13 transport-belt -39,46 S
+e road/14 transport-belt -39,47 S
+e road/15 transport-belt -39,48 S
+e road/16 transport-belt -39,49 S
+e road/17 transport-belt -39,50 S
+e road/18 transport-belt -39,51 S
+e road/19 transport-belt -39,52 S
+e road/20 transport-belt -39,53 S
+e road/21 transport-belt -39,54 S
+e road/22 transport-belt -39,55 S
+e road/23 transport-belt -39,56 S
+e road/24 transport-belt -39,57 S
+e road/25 transport-belt -39,58 S
+e road/26 transport-belt -39,59 S
+e road/27 transport-belt -39,60 E
+e road/28 transport-belt -38,60 E
+e road/29 transport-belt -37,60 E
+e road/30 transport-belt -36,60 E
+e road/31 transport-belt -35,60 E
+e road/32 transport-belt -34,60 E
+e road/33 transport-belt -33,60 E
+e road/34 transport-belt -32,60
+e road/35 transport-belt -32,59
+e t1/h/2 storage-chest 0,24 S
+e t1/h/hand inserter 0,25 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":300,"first_signal":{"name":"copper-plate","type":"item"}}'
+e trunk/1 transport-belt -11,62 W
+e trunk/2 transport-belt -12,62 W
+e trunk/3 transport-belt -13,62 W
+e trunk/4 transport-belt -14,62 W
+e trunk/5 transport-belt -15,62 W
+e trunk/6 transport-belt -16,62 W
+e trunk/7 transport-belt -17,62 W
+e trunk/8 transport-belt -18,62 W
+e trunk/9 transport-belt -20,62 W
+e trunk/10 transport-belt -21,62 W
+e trunk/11 transport-belt -22,62 W
+e trunk/12 transport-belt -23,62 W
+e trunk/13 transport-belt -24,62 W
+e trunk/14 transport-belt -25,62 W
+e trunk/15 transport-belt -26,62 W
+e trunk/16 transport-belt -27,62 W
+e trunk/17 transport-belt -28,62 W
+e trunk/18 transport-belt -29,62 W
+e trunk/19 transport-belt -30,62 W
+e trunk/20 splitter -19,61 W
+e trunk/21 transport-belt -20,61
+e trunk/22 transport-belt -20,60 W
+e trunk/23 transport-belt -31,62
+e trunk/24 transport-belt -31,61
+e trunk/25 transport-belt -31,60 W

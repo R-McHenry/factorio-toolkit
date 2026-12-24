@@ -1,0 +1,2 @@
+# the circuit block's splitter, the block first: at an hour it took half of a lane it could eat whole
+l = Literal<file="ents/cirprio.ent"> @(0, 0)

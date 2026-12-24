@@ -1,0 +1,6 @@
+# the reactor's other half: the kit's last two exchangers and four turbines, twenty megawatts more
+import PlantNorth from "plant.fk"
+import TapS from "yard.fk"
+plant = PlantNorth @(-21, -17, rot 2)
+t = TapS<fluid=water> @(-26, -19)
+net water: t.out -> plant.water

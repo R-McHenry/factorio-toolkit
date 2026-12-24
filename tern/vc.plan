@@ -1,0 +1,5 @@
+from zq
+[ at +1s
+  carry rocket 200 in @25,45 --name spidertron --inventory spider_ammo
+]
+end +30s

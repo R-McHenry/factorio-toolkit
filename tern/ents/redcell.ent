@@ -1,0 +1,33 @@
+# two makers of advanced circuits with a cable maker between them, between two belts running south: circuits and copper on the west one, plastic on the
+# east one; what they make goes over the eastern belt into chests
+transport-belt 0,0 S
+transport-belt 0,1 S
+transport-belt 0,2 S
+transport-belt 0,3 S
+transport-belt 0,4 S
+transport-belt 0,5 S
+transport-belt 0,6 S
+transport-belt 0,7 S
+transport-belt 0,8 S
+transport-belt 0,9 S
+transport-belt 0,10 S
+transport-belt 6,0 S
+transport-belt 6,1 S
+transport-belt 6,2 S
+transport-belt 6,3 S
+transport-belt 6,4 S
+transport-belt 6,5 S
+transport-belt 6,6 S
+transport-belt 6,7 S
+transport-belt 6,8 S
+transport-belt 6,9 S
+transport-belt 6,10 S
+inserter 1,1 W
+fast-inserter 1,5 W
+inserter 1,9 W
+inserter 5,0 E
+inserter 5,8 E
+inserter 3,3 S
+inserter 3,7 N
+o1: long-handed-inserter 5,2 W logistic_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":400}' connect_to_logistic_network=true
+o2: long-handed-inserter 5,10 W logistic_condition='{"first_signal":{"type":"item","name":"advanced-circuit"},"comparator":"<","constant":400}' connect_to_logistic_network=true

@@ -1,0 +1,3 @@
+-- ghosts (what fell) by 50-tile square and the enemies near them
+local s=game.surfaces.nauvis local o={} for _,e in pairs(s.find_entities_filtered{type='entity-ghost'}) do local k=math.floor(e.position.x/50)*50 ..','..math.floor(e.position.y/50)*50 o[k]=(o[k] or 0)+1 end for k,v in pairs(o) do rcon.print('ghosts '..k..' '..v) end
+local b={} for _,e in pairs(s.find_entities_filtered{force='enemy',area={{-650,-420},{800,420}}}) do local k=math.floor(e.position.x/50)*50 ..','..math.floor(e.position.y/50)*50 b[k]=b[k] or {0,0,0} local i=e.type=='unit-spawner' and 1 or e.type=='turret' and 2 or 3 b[k][i]=b[k][i]+1 end for k,v in pairs(b) do rcon.print('enemy '..k..' nests '..v[1]..' worms '..v[2]..' units '..v[3]) end

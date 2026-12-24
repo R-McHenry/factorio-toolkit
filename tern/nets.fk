@@ -1,0 +1,330 @@
+# nets.fk: cells that carry their own nets, so that a part is wired by naming its ports
+import SteamCell from "power.fk"
+import Drill, Furnace from "machines.fk"
+import GunTurret from "defence.fk"
+import Assembler, Chest from "machines.fk"
+# four electric drills either side of a belt that runs north; stack them `along=n` (or turned)
+module MineN<ore> box (-3, -6) (3, 0) {
+  b = Literal<file="ents/minebelt.ent"> @(0, 0)
+  w1 = Drill<entity=electric-mining-drill, item=$ore> @(-2, -1, rot 1)
+  e1 = Drill<entity=electric-mining-drill, item=$ore> @(2, -1, rot 3)
+  w2 = Drill<entity=electric-mining-drill, item=$ore> @(-2, -5, rot 1)
+  e2 = Drill<entity=electric-mining-drill, item=$ore> @(2, -5, rot 3)
+  port p_in: in $ore @(0, 0, s)
+  port p_out: out $ore @(0, -6, n)
+  net p: p_in, w1.out, e1.out, w2.out, e2.out -> p_out
+}
+# two furnaces either side of a feed that runs south, ore on its left lane and fuel on its right, and a plate belt outside each
+module SmeltPair<recipe, ore, out, fuel = coal, furnace = stone-furnace, belt = transport-belt, hand = inserter> box (-5, -1) (5, 0) {
+  c = Literal<file="ents/smeltpair.ent", belt=$belt, hand=$hand> @(0, 0)
+  w = Furnace<entity=$furnace, recipe=$recipe, fuel=$fuel> @(-2, 0)
+  e = Furnace<entity=$furnace, recipe=$recipe, fuel=$fuel> @(3, 0)
+  port ore_in, fuel_in: in $ore | $fuel @(0, -1, n)
+  port ore_out, fuel_out: out $ore | $fuel @(0, 0, s)
+  port w_in: in $out @(-5, -1, n)
+  port w_out: out $out @(-5, 0, s)
+  port e_in: in $out @(5, -1, n)
+  port e_out: out $out @(5, 0, s)
+  net ore: ore_in -> ore_out, w.feed, e.feed
+  net fuel: fuel_in -> fuel_out, w.feed, e.feed
+  net pw: w_in, w.take -> w_out
+  net pe: e_in, e.take -> e_out
+}
+# the head of a feed: a whole belt of $l comes in from the east onto the left lane, $r comes down on the right one
+module LaneSide<l, r, belt = transport-belt> box (0, -1) (1, 0) {
+  c = Literal<file="ents/laneside.ent", belt=$belt> @(0, 0)
+  port l_in: in $l @(1, 0, e)
+  port r_in: in $r @(0, -1, nR)
+  port l_out, r_out: out $l | $r @(0, 0, s)
+  net l: l_in -> l_out
+  net r: r_in -> r_out
+}
+# the head of a feed from two whole belts: $l from the east onto the left lane, $r from the west onto the right one
+module LanePair<l, r, belt = transport-belt> box (-1, 0) (1, 0) {
+  c = Literal<file="ents/lanepair.ent", belt=$belt> @(0, 0)
+  port l_in: in $l @(1, 0, e)
+  port r_in: in $r @(-1, 0, w)
+  port l_out, r_out: out $l | $r @(0, 0, s)
+  net l: l_in -> l_out
+  net r: r_in -> r_out
+}
+# two gun turrets either side of a belt of rounds; stack them `along=r_out`
+module GunCell<ammo = firearm-magazine, belt = transport-belt, hand = inserter> box (-3, -1) (3, 0) {
+  c = Literal<file="ents/guncell.ent", belt=$belt, hand=$hand> @(0, 0)
+  w = GunTurret<ammo=$ammo, use=0.05> @(-2, 0)
+  e = GunTurret<ammo=$ammo, use=0.05> @(3, 0)
+  port r_in: in $ammo @(0, -1, n)
+  port r_out: out $ammo @(0, 0, s)
+  net r: r_in -> r_out, w.ammo, e.ammo
+}
+# a hand that picks up from the north and puts down to the south, onto a net's belt
+module HandS<hand = inserter> box (0, 0) (0, 0) {
+  h = Literal<file="ents/hand_n.ent", hand=$hand> @(0, 0)
+  port put: out space-science-pack @(0, 0, s)
+}
+# one kind of thing off a belt that carries two: a filtered hand, picking up from the south
+module Only<item, hand = fast-inserter> box (0, 0) (0, 0) {
+  h = Literal<file="ents/hand_s.ent", hand=$hand> @(0, 0)
+  set h: use_filters = true
+  set h: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  port take: in $item @(0, 0, s) rate=2/s
+  port put: out $item @(0, 0, n)
+}
+# -- the general makers on the mall's belts (y=3: iron | gears, y=4: circuits | copper, both east; y=-3: steel | pipe, west)
+module SlotA<recipe, limit, req, entity = assembling-machine-1> box (-1, -3) (3, 4) {
+  h = Literal<file="ents/slota.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  set hg: use_filters = true
+  set hg: filters = [{index: 1, name: iron-gear-wheel, quality: normal, comparator: "="}, {index: 2, name: iron-plate, quality: normal, comparator: "="}]
+  set hc: use_filters = true
+  set hc: filters = [{index: 1, name: electronic-circuit, quality: normal, comparator: "="}, {index: 2, name: copper-plate, quality: normal, comparator: "="}]
+  set hs: use_filters = true
+  set hs: filters = [{index: 1, name: steel-plate, quality: normal, comparator: "="}]
+  set hp: use_filters = true
+  set hp: filters = [{index: 1, name: pipe, quality: normal, comparator: "="}]
+  set hout: connect_to_logistic_network = true
+  set hout: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
+  set req: request_filters = $req
+  port a_in: in all @(-1, 3, w)
+  port a_out: out all @(3, 3, e)
+  port b_in: in all @(-1, 4, w)
+  port b_out: out all @(3, 4, e)
+  port c_in: in all @(3, -3, e)
+  port c_out: out all @(-1, -3, w)
+}
+module SlotB<recipe, limit, entity = assembling-machine-1, chest = storage-chest> box (-1, -2) (4, 1) {
+  h = Literal<file="ents/slotb.ent", entity=$entity, recipe=$recipe, chest=$chest> @(0, 0)
+  set hc: use_filters = true
+  set hc: filters = [{index: 1, name: copper-plate, quality: normal, comparator: "="}]
+  set hi: use_filters = true
+  set hi: filters = [{index: 1, name: iron-plate, quality: normal, comparator: "="}]
+  set hg: use_filters = true
+  set hg: filters = [{index: 1, name: iron-gear-wheel, quality: normal, comparator: "="}]
+  set hout: connect_to_logistic_network = true
+  set hout: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
+}
+module PipeHead<entity = assembling-machine-1> box (-1, -3) (1, 3) {
+  h = Literal<file="ents/pipehead.ent", entity=$entity> @(0, 0)
+  set hi: use_filters = true
+  set hi: filters = [{index: 1, name: iron-plate, quality: normal, comparator: "="}]
+  port a_in: in all @(-1, 3, w)
+  port steel_in: in steel-plate @(1, -3, eL)
+  port c_out: out all @(-1, -3, w)
+}
+module Spur<item> box (0, -1) (0, 0) {
+  s = Literal<file="ents/spur.ent"> @(0, 0)
+  port on: in $item @(0, 0, w)
+  port off: out $item @(0, 0, e)
+  port up: out $item @(0, -1, e)
+}
+# the end of a two-lane feed: a filtered hand lifts the right lane's kind off it, and what is left of the other stops there.
+# (taken at its ports, with no net inside: the checker does not read a hand's filter, and followed the ore through it)
+module EndTap<l, r> box (0, 0) (0, 1) {
+  c = Literal<file="ents/endtap.ent"> @(0, 0)
+  set c/h: use_filters = true
+  set c/h: filters = [{index: 1, name: $r, quality: normal, comparator: "="}]
+  port l_in: in $l @(0, 0, nL) rate=0.0001/s
+  port r_in: in $r @(0, 0, nR) rate=0.6/s
+  port put: out $r @(0, 1, s) rate=2/s
+}
+# ore to steel in one column: ore and coal onto one feed, `n` pairs of furnaces make plates of it, a filtered hand passes the coal
+# on, and the plates run the second `n` pairs. A lane of ore (7.5/s) is a lane of plates and a steel plate and a half a second
+module SteelLine<n = 12, furnace = stone-furnace> box (-5, 0) (5, 57) {
+  h1 = LanePair<l=iron-ore, r=coal> @(0, 0)
+  s1 = Stack<cell=SmeltPair, recipe=iron-plate, ore=iron-ore, out=iron-plate, furnace=$furnace, n=$n, along=ore_out> @(0, 2)
+  keep = EndTap<l=iron-ore, r=coal> @(0, 25)
+  h2 = LanePair<l=iron-plate, r=coal> @(0, 32)
+  s2 = Stack<cell=SmeltPair, recipe=steel-plate, ore=iron-plate, out=steel-plate, furnace=$furnace, n=$n, along=ore_out> @(0, 34)
+  port ore: in iron-ore @(5, 0, e)
+  port coal: in coal @(-5, 0, w)
+  port steel_w: out steel-plate @(-5, 57, s)
+  port steel_e: out steel-plate @(5, 57, s)
+  net ore: ore -> h1.l_in rate=7.5/s
+  net coal: coal -> h1.r_in
+  net feedl: h1.l_out -> s1[0].ore_in
+  net feedr: h1.r_out -> s1[0].fuel_in
+  net fuel1: s1[-1].fuel_out -> keep.r_in
+  net ore1: s1[-1].ore_out -> keep.l_in
+  net fuel2: keep.put -> h2.r_in rate=0.6/s
+  net plates: s1[-1].w_out, s1[-1].e_out -> h2.l_in rate=7.5/s
+  net feed2l: h2.l_out -> s2[0].ore_in
+  net feed2r: h2.r_out -> s2[0].fuel_in
+  net sw: s2[-1].w_out -> steel_w
+  net se: s2[-1].e_out -> steel_e
+}
+# a maker of platform ground with its own cable machine, under a road of steel three tiles north of its middle; copper goes past
+# its east side on one lane of a belt, northwards here and southwards in `FoundS`
+module Found box (-3, -2) (7, 1) {
+  fo = Assembler<entity=assembling-machine-2, recipe=space-platform-foundation> @(0, 0)
+  cab = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(4, 0)
+  store = Chest<entity=passive-provider-chest> @(-3, 0)
+  h = Literal<file="ents/found.ent"> @(0, 0)
+  b = Literal<file="ents/found_n.ent"> @(0, 0)
+  port cu_in: in all @(7, 1, s)
+  port cu_out: out all @(7, -1, n)
+}
+module FoundS box (-3, -2) (7, 1) {
+  fo = Assembler<entity=assembling-machine-2, recipe=space-platform-foundation> @(0, 0)
+  cab = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(4, 0)
+  store = Chest<entity=passive-provider-chest> @(-3, 0)
+  h = Literal<file="ents/found.ent"> @(0, 0)
+  b = Literal<file="ents/found_s.ent"> @(0, 0)
+  port cu_in: in all @(7, -1, n)
+  port cu_out: out all @(7, 1, s)
+}
+# the same with its chest behind it, where a yard's port ends beside the machine (a hand outside every network never moves)
+module FoundT box (-1, -2) (7, 3) {
+  fo = Assembler<entity=assembling-machine-2, recipe=space-platform-foundation> @(0, 0)
+  cab = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(4, 0)
+  store = Chest<entity=passive-provider-chest> @(0, 3)
+  h = Literal<file="ents/found_out_s.ent"> @(0, 0)
+  b = Literal<file="ents/found_n.ent"> @(0, 0)
+  port cu_in: in all @(7, 1, s)
+  port cu_out: out all @(7, -1, n)
+}
+# an assembler with its fluid box and its hands' ports (the library's has no fluid, the yard's no feed)
+module WetAsm<recipe, entity = assembling-machine-2> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-1, -1) (1, 1)
+  port take: out @cells box (-1, -1) (1, 1)
+  port fl: in @m.fluid1
+}
+# a maker of processing units between two belts: circuits on the near one, which runs west, advanced circuits on the far one,
+# which runs east; acid from below. Stack them `along=g_out`
+module PuCell box (-1, -4) (2, 3) {
+  h = Literal<file="ents/pucell.ent"> @(0, 0)
+  p = WetAsm<recipe=processing-unit> @(0, 0, rot 2)
+  port g_in: in all @(2, -3, e)
+  port g_out: out all @(-1, -3, w)
+  port r_in: in all @(-1, -4, w)
+  port r_out: out all @(2, -4, e)
+  port fl: in sulfuric-acid @(0, 3, s)
+  net a: fl -> p.fl
+}
+# the same cell for electric engines, off the same two belts: circuits near, engines on the far belt's other lane, lubricant from below.
+# Three hundred in stock (a silo takes two hundred)
+module EeuCell box (-1, -4) (2, 3) {
+  h = Literal<file="ents/eeucell.ent"> @(0, 0)
+  p = WetAsm<recipe=electric-engine-unit> @(0, 0, rot 2)
+  port g_in: in all @(2, -3, e)
+  port g_out: out all @(-1, -3, w)
+  port r_in: in all @(-1, -4, w)
+  port r_out: out all @(2, -4, e)
+  port fl: in lubricant @(0, 3, s)
+  net a: fl -> p.fl
+}
+# a fast hand that lifts $item off a standing belt just north of it onto a belt of its own that runs south
+module HandTap<item> box (0, 0) (0, 1) {
+  h = Literal<file="ents/handtap.ent"> @(0, 0)
+  port out: out $item @(0, 1, s)
+}
+# ore to plates in one column: `n` pairs of furnaces, one lane of ore (7.5/s feeds twelve pairs), both plate belts out at the foot
+module PlateLine<ore, plate, n = 12, furnace = stone-furnace> box (-5, 0) (5, 28) {
+  h1 = LanePair<l=$ore, r=coal> @(0, 0)
+  s1 = Stack<cell=SmeltPair, recipe=$plate, ore=$ore, out=$plate, furnace=$furnace, n=$n, along=ore_out> @(0, 2)
+  port ore: in $ore @(5, 0, e)
+  port coal: in coal @(-5, 0, w)
+  port out_w: out $plate @(-5, 28, s)
+  port out_e: out $plate @(5, 28, s)
+  net ore: ore -> h1.l_in
+  net coal: coal -> h1.r_in
+  net feedl: h1.l_out -> s1[0].ore_in
+  net feedr: h1.r_out -> s1[0].fuel_in
+  net pw: s1[-1].w_out -> out_w
+  net pe: s1[-1].e_out -> out_e
+}
+# a cable machine that hands straight into a circuit machine; stack them `along=cu_out` (they run west, the circuits east)
+module CirCellN<entity = assembling-machine-2, belt = transport-belt, hand = fast-inserter, long = long-handed-inserter> box (-1, -7) (1, 4) {
+  h = Literal<file="ents/circelln.ent", belt=$belt, hand=$hand, long=$long> @(0, 0)
+  w = Assembler<entity=$entity, recipe=copper-cable> @(0, -4)
+  c = Assembler<entity=$entity, recipe=electronic-circuit> @(0, 0)
+  port cu_in: in copper-plate @(1, -7, e)
+  port cu_out: out copper-plate @(-1, -7, w)
+  port fe_in: in iron-plate @(1, 4, e)
+  port fe_out: out iron-plate @(-1, 4, w)
+  port o_in: in electronic-circuit @(-1, 3, w)
+  port o_out: out electronic-circuit @(1, 3, e)
+  net cu: cu_in -> cu_out, w.feed rate=1.5/s
+  net fe: fe_in -> fe_out, c.feed rate=1/s
+  net k: w.take -> c.feed
+  net o: o_in, c.take rate=1/s -> o_out
+}
+# a place a long road goes through, two belts running west: a net of three hundred and seventy tiles was more than one search found
+module Way<item> box (0, 0) (1, 0) {
+  b = Literal<file="ents/way.ent"> @(0, 0)
+  port in: in $item @(1, 0, e)
+  port out: out $item @(0, 0, w)
+}
+# two whole belts, one onto each lane of a road that runs south: $l comes in from the east, $r from the west
+module LaneJoin<l, r> box (-1, 0) (1, 0) {
+  b = Literal<file="ents/lanepair.ent", belt=transport-belt> @(0, 0)
+  port l_in: in $l @(1, 0, e)
+  port r_in: in $r @(-1, 0, w)
+  port out: out all @(0, 0, s)
+}
+# two makers of low density structures on a belt with copper on its far or near lane, three a minute each; steel and plastic, seven a
+# minute for every twenty copper, by robot into the one chest between them
+module LdsPair box (-4, -1) (3, 7) {
+  a = Assembler<entity=assembling-machine-2, recipe=low-density-structure> @(0, 0)
+  b = Assembler<entity=assembling-machine-2, recipe=low-density-structure> @(0, 6)
+  h = Literal<file="ents/ldspair.ent"> @(0, 0)
+  oa = Chest<entity=passive-provider-chest> @(-3, 0)
+  ob = Chest<entity=passive-provider-chest> @(-3, 6)
+  port cu_in: in all @(3, -1, n)
+  port cu_out: out all @(3, 7, s)
+}
+# two steam cells and a tile between them and the next pair, for the pole that takes their power: side by side without it, the inner
+# engines of a row are on no network
+module SteamPair box (-1, -11) (5, 2) {
+  a = SteamCell<fuel=coal> @(0, 0)
+  b = SteamCell<fuel=coal> @(3, 0)
+  g = Literal<file="ents/steamgap.ent"> @(0, 0)
+  port water: in water @(-1, 0, w)
+  port water_out: out water @(5, 0, e)
+  port fuel_in: in coal @(-1, 2, w)
+  port fuel_out: out coal @(5, 2, e)
+  net f1: fuel_in -> a.fuel_in
+  net f2: a.fuel_out -> b.fuel_in
+  net f3: b.fuel_out -> fuel_out
+  net w1: water -> a.water, b.water, water_out
+}
+# two electric drills across a belt that runs north, three tiles of it: for ground too short for the four of MineN
+module MineP<ore> box (-3, -2) (3, 0) {
+  b = Literal<file="ents/minebelt3.ent"> @(0, 0)
+  w = Drill<entity=electric-mining-drill, item=$ore> @(-2, -1, rot 1)
+  e = Drill<entity=electric-mining-drill, item=$ore> @(2, -1, rot 3)
+  port p_in: in $ore @(0, 0, s)
+  port p_out: out $ore @(0, -2, n)
+  net p: p_in, w.out, e.out -> p_out
+}
+# a road running south that keeps its two lanes and has the left one topped up from the east: the far circuits' belt carries copper there
+module SideE box (0, -1) (1, 1) {
+  b = Literal<file="ents/sidejoin.ent"> @(0, 0)
+  port in: in all @(0, -1, n)
+  port side: in copper-plate @(1, 0, e)
+  port out: out all @(0, 1, s)
+}
+# two makers of platform ground, one either side of a belt that carries both metals south; stack them `along=out`
+module FoundC box (-6, -1) (6, 5) {
+  b = Literal<file="ents/foundc.ent"> @(0, 0)
+  fe = Assembler<entity=assembling-machine-2, recipe=space-platform-foundation> @(3, 0)
+  ce = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(3, 4)
+  fw = Assembler<entity=assembling-machine-2, recipe=space-platform-foundation> @(-3, 0)
+  cw = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(-3, 4)
+  se = Chest<entity=passive-provider-chest> @(6, 0)
+  sw = Chest<entity=passive-provider-chest> @(-6, 0)
+  port in: in all @(0, -1, n)
+  port out: out all @(0, 5, s)
+}
+# where a belt of steel and copper ends: the copper goes on, the steel stays
+module YardEnd box (-1, 0) (2, 2) {
+  b = Literal<file="ents/yardend.ent"> @(0, 0)
+  st = Chest<entity=passive-provider-chest> @(2, 2)
+  port in: in all @(0, 0, n)
+  port cu: out copper-plate @(-1, 2, s)
+}
+# out of the chest just west of it onto a belt running north; what the belt does not take stays in the chest for the network
+module ChestTap box (0, 0) (1, 0) {
+  h = Literal<file="ents/chesttap.ent"> @(0, 0)
+  port b_in: in all @(1, 0, s)
+  port b_out: out all @(1, 0, n)
+}

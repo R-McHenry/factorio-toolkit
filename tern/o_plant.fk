@@ -1,0 +1,15 @@
+# the kit's power by the lake. Two boilers stand on the pump itself, each with a turbine of its own:
+# steam before the first minute, one for the roboport's chargers and one for the makers, while the
+# reactor warms. The reactor's water passes through the boilers. Its fuel chest is in the first
+# roboport's reach.
+import OffshorePump, Boiler, SteamTurbine from "power.fk"
+import PlantSouth from "plant.fk"
+pump = OffshorePump @(-33, -33, rot 0)
+ba = Boiler<fuel=coal> @(-33, -31, rot 1)
+bb = Boiler<fuel=coal> @(-33, -28, rot 1)
+ta = SteamTurbine @(-29, -31, rot 1)
+tb = SteamTurbine @(-29, -28, rot 1)
+plant = PlantSouth @(-21, -17, rot 2)
+net water: pump.out -> ba.water, bb.water, plant.water
+net steam_a: ba.steam -> ta.steam
+net steam_b: bb.steam -> tb.steam

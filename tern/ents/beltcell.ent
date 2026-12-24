@@ -1,0 +1,20 @@
+transport-belt -4,44 N
+transport-belt -4,43 N
+transport-belt -4,42 N
+transport-belt -4,41 N
+transport-belt -4,40 N
+transport-belt -4,39 N
+transport-belt -4,38 N
+inserter -5,39 W
+inserter -5,41 W
+inserter -5,43 W
+inserter -5,44 W
+assembling-machine-1 -1,42 recipe=iron-gear-wheel
+assembling-machine-1 -1,38 recipe=transport-belt
+fast-inserter -1,40 S
+small-electric-pole -3,40
+inserter -3,41 W
+inserter -3,42 W
+inserter -3,43 W
+inserter -3,38 W
+inserter 0,36 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"transport-belt"},"comparator":"<","constant":300}'

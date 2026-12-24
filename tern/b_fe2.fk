@@ -1,0 +1,9 @@
+# iron: the mining column at x=-27 and the smelter column at x=-21; its east plates share x=-16
+import MineCell, SmeltE, SmeltW from "grow.fk"
+param n = 3
+param rows = 12
+mine = Stack<cell=MineCell, ore=iron-ore, n=$n, along=s> @(-27, 74)
+road = Literal<file="ents/orein21.ent"> @(0, 0)
+east = Stack<cell=SmeltE, recipe=iron-plate, n=$rows, along=n> @(-21, 58)
+west = Stack<cell=SmeltW, recipe=iron-plate, n=$rows, along=n> @(-21, 58)
+out = Literal<file="ents/fe31.ent"> @(0, 0)

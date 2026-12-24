@@ -1,0 +1,5 @@
+from bench3
+ew: paste out/b_ew.fkp @0,0
+pw: paste out/b_pw.fkp @0,0
+d2: paste out/b_d2.fkp @0,0
+end +9m

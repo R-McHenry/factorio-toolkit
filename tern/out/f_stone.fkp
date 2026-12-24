@@ -1,0 +1,17 @@
+fkp 3 o_stone
+inst dock module origin 50,-14 rot 0 box -2,-2,1,1
+inst dock/m literal origin 50,-14 rot 0
+inst pit module origin 62,-12 rot 0 box -1,-2,2,2
+inst pit/c module origin 62,-12 rot 0 box 0,0,0,0
+inst pit/c/m literal origin 62,-12 rot 0
+inst pit/de module origin 64,-13 rot 3 box -1,-1,0,0
+inst pit/de/m literal origin 64,-13 rot 3
+inst pit/dn module origin 61,-14 rot 2 box -1,-1,0,0
+inst pit/dn/m literal origin 61,-14 rot 2
+inst pit/ds module origin 63,-10 rot 0 box -1,-1,0,0
+inst pit/ds/m literal origin 63,-10 rot 0
+cover power
+cover stands
+e pit/de/m/m burner-mining-drill 64,-13 W fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=stone
+e pit/dn/m/m burner-mining-drill 61,-14 S fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=stone
+e pit/ds/m/m burner-mining-drill 63,-10 fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=stone

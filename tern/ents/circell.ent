@@ -1,0 +1,15 @@
+# cable straight into circuits: copper on the north belt, circuits out and iron in on the south pair
+$belt -1,-7 W
+$belt 0,-7 W
+$belt 1,-7 W
+cin: $hand 0,-6 N
+c1: $hand -1,-2 N
+c2: $hand 0,-2 N
+iin: $long -1,2 S
+cout: $hand 1,2 N
+$belt -1,3 E
+$belt 0,3 E
+$belt 1,3 E
+$belt -1,4 W
+$belt 0,4 W
+$belt 1,4 W

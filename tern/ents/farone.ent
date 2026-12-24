@@ -1,0 +1,3 @@
+# a maker that takes from the far belt and hands back onto the near one by a single fast hand (a pole stands where the second would)
+far: long-handed-inserter -1,2 S
+back: fast-inserter 0,2 N

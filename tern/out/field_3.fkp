@@ -1,0 +1,38 @@
+fkp 3 b_field
+inst j1 module origin 186,234 rot 2 box -1,-1,1,1
+inst j1/m literal origin 186,234 rot 2
+inst j2 module origin 192,238 rot 3 box -1,-1,1,1
+inst j2/m literal origin 192,238 rot 3
+inst j3 module origin 186,240 rot 0 box -1,-1,1,1
+inst j3/m literal origin 186,240 rot 0
+inst j4 module origin 176,236 rot 2 box -1,-1,1,1
+inst j4/m literal origin 176,236 rot 2
+inst j5 module origin 176,241 rot 0 box -1,-1,1,1
+inst j5/m literal origin 176,241 rot 0
+inst j6 module origin 168,239 rot 0 box -1,-1,1,1
+inst j6/m literal origin 168,239 rot 0
+inst j7 module origin 173,244 rot 0 box -1,-1,1,1
+inst j7/m literal origin 173,244 rot 0
+inst line literal origin 0,0 rot 0
+inst trunk literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +stands/line_22 line/21
+w 0 copper line/17 line/18
+w 0 copper line/18 line/19
+w 0 copper line/19 line/20
+w 0 copper line/20 line/21
+e +stands/line_22 small-electric-pole 124,209
+e line/17 small-electric-pole 124,174
+e line/18 small-electric-pole 124,181
+e line/19 small-electric-pole 124,188
+e line/20 small-electric-pole 124,195
+e line/21 small-electric-pole 124,202
+e trunk/35 pipe-to-ground 126,203
+e trunk/36 pipe-to-ground 126,202 S
+e trunk/37 pipe-to-ground 126,192
+e trunk/38 pipe-to-ground 126,191 S
+e trunk/39 pipe-to-ground 126,181
+e trunk/40 pipe-to-ground 126,180 S
+e trunk/41 pipe-to-ground 126,170
+e trunk/42 pipe-to-ground 126,169 S

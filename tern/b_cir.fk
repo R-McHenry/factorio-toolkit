@@ -1,0 +1,12 @@
+# the circuit block: cable straight into circuits, fed from the bus rows below it, out along row y=28
+import CirCell from "science.fk"
+import Tap from "early.fk"
+param n = 8
+param mk = assembling-machine-1
+param hd = inserter
+inn = Literal<file="ents/cir_in.ent"> @(0, 0)
+row = Stack<cell=CirCell, entity=$mk, hand=$hd, n=$n, along=o> @(-13, 16)
+out = Literal<file="ents/cir_out.ent"> @(0, 0)
+mall = Literal<file="ents/cir_mall.ent"> @(0, 0)
+# circuits for the network
+t1 = Tap<item=electronic-circuit, limit=200, hand=fast-inserter> @(16, 29)

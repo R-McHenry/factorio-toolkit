@@ -1,0 +1,26 @@
+# circuits from the big eastern patches, ore to circuits on the spot: two lines of copper plates and one of iron into six cells,
+# and one belt home, circuits on one lane for the processing units and copper on the other for the platforms' ground. (A silo and five rockets are eleven thousand
+# circuits, an hour of all that the home block makes)
+import MineN, PlateLine, CirCellN, LaneJoin, Way from "nets.fk"
+port home: out all @(171, -6, s)
+c1 = Stack<cell=MineN, ore=copper-ore, n=4, along=p_out> @(536, -157, rot 2)
+c2 = Stack<cell=MineN, ore=copper-ore, n=4, along=p_out> @(543, -157, rot 2)
+f1 = Stack<cell=MineN, ore=iron-ore, n=2, along=p_out> @(532, -72)
+f2 = Stack<cell=MineN, ore=iron-ore, n=2, along=p_out> @(539, -72)
+k1 = Stack<cell=MineN, ore=coal, n=2, along=p_out> @(399, -157, rot 2)
+k2 = Stack<cell=MineN, ore=coal, n=2, along=p_out> @(378, -157, rot 2)
+p1 = PlateLine<ore=copper-ore, plate=copper-plate, n=12> @(500, -117)
+p2 = PlateLine<ore=copper-ore, plate=copper-plate, n=12> @(486, -117)
+p3 = PlateLine<ore=iron-ore, plate=iron-plate, n=9> @(472, -117)
+row = Stack<cell=CirCellN, n=6, along=cu_out> @(474, -74, rot 2)
+j = LaneJoin<l=copper-plate, r=electronic-circuit> @(450, -60)
+way = Way<item=all> @(320, -30)
+net ore1: c1[-1].p_out -> p1.ore rate=7.5/s
+net ore2: c2[-1].p_out -> p2.ore rate=7.5/s
+net ore3: f1[-1].p_out, f2[-1].p_out -> p3.ore rate=6/s
+net coal: k1[-1].p_out, k2[-1].p_out -> p1.coal rate=0.6/s, p2.coal rate=0.6/s, p3.coal rate=0.5/s
+net cu: p1.out_w, p1.out_e, p2.out_w, p2.out_e -> row[0].cu_in rate=8.5/s, j.l_in rate=6/s
+net fe: p3.out_w, p3.out_e -> row[0].fe_in
+net circuits: row[0].o_out -> j.r_in rate=6/s
+net home1: j.out -> way.in
+net home2: way.out -> home

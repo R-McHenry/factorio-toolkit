@@ -1,0 +1,2 @@
+in: $hand 0,2 S
+out: $hand 0,-2 S

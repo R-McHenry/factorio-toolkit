@@ -1,0 +1,20 @@
+# low density structures: six machines between a copper belt and a belt of plastic | steel
+import Assembler, Chest from "machines.fk"
+import Tap from "early.fk"
+module Pair<recipe, entity = assembling-machine-2> box (-1, -1) (1, 7) {
+  a = Assembler<entity=$entity, recipe=$recipe> @(0, 0)
+  b = Assembler<entity=$entity, recipe=$recipe> @(0, 6)
+  c = Chest<entity=passive-provider-chest> @(0, 3)
+}
+p1 = Pair<recipe=low-density-structure> @(135, 8)
+p2 = Pair<recipe=low-density-structure> @(135, 17)
+p3 = Pair<recipe=low-density-structure> @(135, 26)
+cu = Literal<file="ents/rib_cu.ent"> @(0, 0)
+# the blue row's belt carries cable beside the plastic: only the plastic goes on
+pl = Literal<file="ents/rib_pl.ent"> @(0, 0)
+set pl/fs: filter = {name: plastic-bar, quality: normal, comparator: "="}
+set pl/fs: output_priority = right
+st = Literal<file="ents/rib_st.ent"> @(0, 0)
+h = Literal<file="ents/rib_hands.ent"> @(0, 0)
+# steel for the network: silo, chests, platform tiles
+t = Tap<item=steel-plate, limit=800, hand=fast-inserter> @(141, 4)

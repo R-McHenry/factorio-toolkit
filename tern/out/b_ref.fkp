@@ -1,0 +1,110 @@
+fkp 3 b_ref
+inst hands literal origin 0,0 rot 0
+inst pipes literal origin 0,0 rot 0
+inst pl module origin 89,37 rot 2 box -1,-1,1,1
+inst pl/m literal origin 89,37 rot 2
+inst r1 module origin 97,56 rot 0 box -2,-2,2,2
+inst r1/r module origin 97,56 rot 0 box -2,-2,2,2
+inst r1/r/m literal origin 97,56 rot 0
+inst r2 module origin 104,56 rot 0 box -2,-2,2,2
+inst r2/r module origin 104,56 rot 0 box -2,-2,2,2
+inst r2/r/m literal origin 104,56 rot 0
+inst r3 module origin 111,56 rot 0 box -2,-2,2,2
+inst r3/r module origin 111,56 rot 0 box -2,-2,2,2
+inst r3/r/m literal origin 111,56 rot 0
+inst r4 module origin 118,56 rot 0 box -2,-2,2,2
+inst r4/r module origin 118,56 rot 0 box -2,-2,2,2
+inst r4/r/m literal origin 118,56 rot 0
+inst r5 module origin 125,56 rot 0 box -2,-2,2,2
+inst r5/r module origin 125,56 rot 0 box -2,-2,2,2
+inst r5/r/m literal origin 125,56 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p0 +power/p10
+w 0 copper +power/p1 +power/p5
+w 0 copper +power/p1 +power/p6
+w 0 copper +power/p2 +power/p4
+w 0 copper +power/p2 +power/p5
+w 0 copper +power/p3 +stands/p280
+w 0 copper +power/p6 +power/p7
+w 0 copper +power/p7 +power/p8
+w 0 copper +power/p8 +power/p9
+w 0 copper +power/p9 +power/p10
+w 0 copper +stands/p280 +stands/p284
+w 0 copper +stands/p280 +stands/p309
+w 0 copper +stands/p284 +stands/p288
+w 0 copper +stands/p294 +stands/p309
+e +power/p0 small-electric-pole 89,39 power=0
+e +power/p1 small-electric-pole 101,52 power=0
+e +power/p2 small-electric-pole 114,53 power=0
+e +power/p3 small-electric-pole 89,35 power=0
+e +power/p4 small-electric-pole 121,53 power=0
+e +power/p5 small-electric-pole 108,52 power=0
+e +power/p6 small-electric-pole 94,52 power=0
+e +power/p7 small-electric-pole 87,51 power=0
+e +power/p8 small-electric-pole 81,51 power=0
+e +power/p9 small-electric-pole 77,45 power=0
+e +power/p10 small-electric-pole 83,41 power=0
+e +stands/p280 small-electric-pole 89,31
+e +stands/p284 small-electric-pole 85,32
+e +stands/p288 small-electric-pole 81,26
+e +stands/p294 medium-electric-pole 93,25
+e +stands/p309 medium-electric-pole 92,29
+e hands/1 inserter 91,37 E
+e hands/2 inserter 87,36 E
+e hands/3 inserter 87,37 E
+e hands/4 inserter 87,38 E
+e hands/5 transport-belt 86,38
+e hands/6 transport-belt 86,37
+e hands/7 transport-belt 86,36
+e hands/8 transport-belt 86,35
+e pipes/1 pipe 98,59
+e pipes/2 pipe 98,60
+e pipes/3 pipe-to-ground 99,60 W
+e pipes/4 pipe-to-ground 104,60 E
+e pipes/5 pipe 105,60
+e pipes/6 pipe-to-ground 106,60 W
+e pipes/7 pipe-to-ground 111,60 E
+e pipes/8 pipe 112,60
+e pipes/9 pipe-to-ground 113,60 W
+e pipes/10 pipe-to-ground 118,60 E
+e pipes/11 pipe 119,60
+e pipes/12 pipe-to-ground 120,60 W
+e pipes/13 pipe-to-ground 125,60 E
+e pipes/14 pipe 126,60
+e pipes/15 pipe 105,59
+e pipes/16 pipe 112,59
+e pipes/17 pipe 119,59
+e pipes/18 pipe 126,59
+e pipes/19 pipe 127,52
+e pipes/20 pipe-to-ground 126,52 E
+e pipes/21 pipe-to-ground 121,52 W
+e pipes/22 pipe 120,52
+e pipes/23 pipe-to-ground 119,52 E
+e pipes/24 pipe-to-ground 114,52 W
+e pipes/25 pipe 113,52
+e pipes/26 pipe-to-ground 112,52 E
+e pipes/27 pipe-to-ground 107,52 W
+e pipes/28 pipe 106,52
+e pipes/29 pipe-to-ground 105,52 E
+e pipes/30 pipe-to-ground 100,52 W
+e pipes/31 pipe 99,52
+e pipes/32 pipe-to-ground 98,52 E
+e pipes/33 pipe-to-ground 91,52 W
+e pipes/34 pipe 90,52
+e pipes/35 pipe-to-ground 90,51 S
+e pipes/36 pipe-to-ground 90,41
+e pipes/37 pipe 90,40
+e pipes/38 pipe 90,39
+e pipes/39 pipe 99,53
+e pipes/40 pipe 106,53
+e pipes/41 pipe 113,53
+e pipes/42 pipe 120,53
+e pipes/43 pipe 127,53
+e pl/m/m chemical-plant 89,37 S recipe=plastic-bar
+e r1/r/m/m oil-refinery 97,56 recipe=basic-oil-processing
+e r2/r/m/m oil-refinery 104,56 recipe=basic-oil-processing
+e r3/r/m/m oil-refinery 111,56 recipe=basic-oil-processing
+e r4/r/m/m oil-refinery 118,56 recipe=basic-oil-processing
+e r5/r/m/m oil-refinery 125,56 recipe=basic-oil-processing

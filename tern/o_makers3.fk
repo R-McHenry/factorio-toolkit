@@ -1,0 +1,4 @@
+# two robot-fed red pack machines, until a belt makes them
+import Duo from "early.fk"
+param req = {sections: [{index: 1, filters: [{index: 1, name: iron-gear-wheel, quality: normal, comparator: "=", count: 10}, {index: 2, name: copper-plate, quality: normal, comparator: "=", count: 10}]}]}
+reds = Duo<recipe=automation-science-pack, req=$req> @(12, 11)

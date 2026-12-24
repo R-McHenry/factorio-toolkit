@@ -1,0 +1,2 @@
+local s=game.surfaces.nauvis for _,e in pairs(s.find_entities_filtered{name='requester-chest'}) do local t={} local p=e.get_logistic_point(defines.logistic_member_index.logistic_container) if p then for _,sec in pairs(p.sections) do for _,f in pairs(sec.filters) do if f.value then t[#t+1]=f.value.name..f.min end end end end rcon.print(e.position.x..','..e.position.y..' '..table.concat(t,' ')) end
+rcon.print('stock '..s.find_logistic_network_by_position({59,39},'player').get_item_count('requester-chest'))

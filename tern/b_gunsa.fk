@@ -1,0 +1,2 @@
+# a battery, not a line: seven that shoot at once where the swarms come in
+l = Literal<file="ents/gunsa.ent"> @(0, 0)

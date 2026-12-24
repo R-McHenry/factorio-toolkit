@@ -1,0 +1,4 @@
+# two whole belts laid onto the two lanes of a feed that starts here: from the east the left lane, from the west the right one
+$belt 0,0 S
+$belt 1,0 W
+$belt -1,0 E

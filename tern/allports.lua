@@ -1,0 +1,2 @@
+local s=game.surfaces.nauvis local o,g={}, {} for _,e in pairs(s.find_entities_filtered{name='roboport'}) do if e.position.x>250 then o[#o+1]=math.floor(e.position.x)..','..math.floor(e.position.y)..'(net'..(e.logistic_network and e.logistic_network.network_id or '-')..' '..(e.energy>1e6 and 'on' or 'off')..')' end end
+for _,e in pairs(s.find_entities_filtered{ghost_name='roboport'}) do g[#g+1]=math.floor(e.position.x)..','..math.floor(e.position.y) end rcon.print('stand '..table.concat(o,' ')..' | ghosts '..table.concat(g,' '))

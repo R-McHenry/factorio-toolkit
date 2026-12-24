@@ -1,0 +1,101 @@
+4266 play_b.py:<module>
+4266 prof.py:<module>
+4235 play.py:play
+4235 api.py:play
+2399 play.py:look_at
+1846 play.py:look
+1599 link.py:command
+1599 link.py:lua
+1533 link.py:_readn
+1533 link.py:_recv
+1335 play.py:read
+1335 fastlook.py:look_of
+1182 game.py:read_output
+1182 link.py:read_output
+1173 fastlook.py:sets
+945 record.py:sample
+945 record.py:_sample
+930 game.py:run_to
+833 play.py:fresh
+627 game.py:lua
+535 game.py:read_script_output
+514 record.py:<lambda>
+482 play.py:act
+482 play.py:_act
+449 checkpoints.py:save
+349 game.py:save
+217 game.py:load
+210 link.py:read_file
+198 server.py:start
+198 server.py:_start
+198 game.py:_boot
+174 socket.py:create_connection
+174 link.py:__init__
+157 play.py:_look_of
+150 record.py:probe
+107 play.py:perform
+106 link.py:lua_text
+96 catalog.py:load
+91 plan.py:unknown_names
+83 plan.py:check_names
+74 play.py:capital_now
+74 capital.py:read
+68 __init__.py:dump
+66 link.py:_send
+48 write.py:paste
+39 play.py:sample_now
+36 play.py:turn
+36 record.py:keep
+31 <frozen importlib._bootstrap>:_call_with_frames_removed
+31 <frozen importlib._bootstrap>:_find_and_load_unlocked
+31 <frozen importlib._bootstrap>:_find_and_load
+30 <frozen importlib._bootstrap>:_load_unlocked
+30 <frozen importlib._bootstrap_external>:exec_module
+30 game.py:tick
+29 threading.py:join
+29 threading.py:_wait_for_tstate_lock
+29 subprocess.py:communicate
+29 subprocess.py:_communicate
+29 subprocess.py:run
+27 api.py:<module>
+
+957 link.py:_readn:131 < link.py:_recv:138 < link.py:command:148 < link.py:lua:153 < link.py:read_output:212 < game.py:read_output:49 < fastlook.py:sets:31
+864 game.py:run_to:182 < play.py:play:972 < api.py:play:316 < play_b.py:<module>:16 < prof.py:<module>:17
+412 link.py:_readn:131 < link.py:_recv:138 < link.py:command:148 < link.py:lua:153 < game.py:lua:44 < record.py:_sample:346 < record.py:sample:371
+279 game.py:read_script_output:125 < record.py:<lambda>:331 < record.py:_sample:348 < record.py:sample:371 < play.py:look_at:922 < play.py:play:978 < api.py:play:316
+203 game.py:read_script_output:125 < record.py:<lambda>:331 < record.py:_sample:348 < record.py:sample:371 < play.py:act:934 < play.py:_act:400 < play.py:look:389
+174 link.py:__init__:113 < server.py:_start:375 < server.py:start:338 < game.py:_boot:156 < game.py:load:233 < play.py:play:844 < api.py:play:316
+172 game.py:save:216 < checkpoints.py:save:109 < play.py:play:980 < api.py:play:316 < play_b.py:<module>:16 < prof.py:<module>:17
+171 game.py:save:209 < checkpoints.py:save:109 < play.py:play:980 < api.py:play:316 < play_b.py:<module>:16 < prof.py:<module>:17
+126 link.py:read_file:188 < link.py:read_output:217 < game.py:read_output:49 < fastlook.py:sets:31 < fastlook.py:look_of:48 < play.py:read:928 < play.py:fresh:351
+74 link.py:read_file:188 < link.py:read_output:217 < game.py:read_output:49 < fastlook.py:sets:31 < fastlook.py:look_of:48 < play.py:read:928 < play.py:look:395
+68 __init__.py:dump:180 < checkpoints.py:save:116 < play.py:play:980 < api.py:play:316 < play_b.py:<module>:16 < prof.py:<module>:17
+64 catalog.py:load:125 < plan.py:unknown_names:327 < plan.py:check_names:689 < play.py:play:837 < api.py:play:316 < play_b.py:<module>:16 < prof.py:<module>:17
+63 link.py:lua_text:90 < record.py:probe:392 < play.py:_look_of:787 < fastlook.py:look_of:46 < play.py:read:928 < play.py:look:395 < play.py:look_at:938
+52 link.py:_readn:131 < link.py:_recv:138 < link.py:command:148 < link.py:lua:153 < game.py:lua:44 < capital.py:read:61 < play.py:capital_now:892
+41 link.py:_readn:131 < link.py:_recv:138 < link.py:command:148 < link.py:lua:153 < game.py:lua:44 < record.py:probe:394 < play.py:_look_of:787
+40 link.py:lua_text:90 < record.py:probe:392 < play.py:_look_of:787 < fastlook.py:look_of:46 < play.py:read:928 < play.py:fresh:351 < play.py:look:373
+33 record.py:keep:827 < play.py:turn:911 < play.py:play:955 < api.py:play:316 < play_b.py:<module>:16 < prof.py:<module>:17
+33 link.py:_readn:131 < link.py:_recv:138 < link.py:command:148 < link.py:lua:153 < game.py:lua:44 < game.py:run_to:179 < play.py:play:972
+22 link.py:_send:125 < link.py:command:147 < link.py:lua:153 < game.py:lua:44 < game.py:tick:142 < game.py:run_to:168 < play.py:play:972
+19 game.py:read_script_output:125 < capital.py:read:63 < play.py:capital_now:892 < play.py:play:976 < api.py:play:316 < play_b.py:<module>:16 < prof.py:<module>:17
+18 subprocess.py:_communicate:1628 < subprocess.py:communicate:1209 < subprocess.py:run:550 < server.py:kill:146 < game.py:stop:271 < game.py:load:232 < play.py:play:844
+17 play.py:lua_file:553 < play.py:_lua_file:560 < play.py:perform:671 < play.py:act:932 < play.py:_act:400 < play.py:look:389 < play.py:look_at:938
+16 link.py:_readn:131 < link.py:_recv:138 < link.py:command:148 < link.py:lua:153 < game.py:lua:44 < write.py:lua:945 < play.py:perform:674
+13 game.py:read_script_output:125 < record.py:<lambda>:331 < record.py:_sample:348 < record.py:sample:371 < play.py:sample_now:870 < play.py:look_at:924 < play.py:play:978
+12 server.py:_start:383 < server.py:start:338 < game.py:_boot:156 < game.py:load:233 < play.py:play:844 < api.py:play:316 < play_b.py:<module>:16
+12 link.py:_send:125 < link.py:command:147 < link.py:lua:153 < game.py:lua:44 < record.py:_sample:346 < record.py:sample:371 < play.py:look_at:922
+11 catalog.py:load:129 < plan.py:unknown_names:327 < plan.py:check_names:689 < play.py:play:837 < api.py:play:316 < play_b.py:<module>:16 < prof.py:<module>:17
+11 subprocess.py:_communicate:1628 < subprocess.py:communicate:1209 < subprocess.py:run:550 < server.py:_launch_apart:199 < server.py:_start:360 < server.py:start:338 < game.py:_boot:156
+10 content.py:file_key:56 < checkpoints.py:_file_key:74 < checkpoints.py:<genexpr>:91 < checkpoints.py:_key:91 < checkpoints.py:key_at:98 < checkpoints.py:save:107 < play.py:play:980
+8 text.py:load:396 < play.py:perform:637 < play.py:act:932 < play.py:_act:400 < play.py:look:389 < play.py:look_at:938 < play.py:play:978
+8 link.py:_send:125 < link.py:command:147 < link.py:lua:153 < link.py:read_output:212 < game.py:read_output:49 < fastlook.py:sets:31 < fastlook.py:look_of:48
+7 link.py:_send:125 < link.py:command:147 < link.py:lua:153 < game.py:lua:44 < record.py:_sample:346 < record.py:sample:371 < play.py:act:934
+7 link.py:_readn:131 < link.py:_recv:138 < link.py:command:148 < link.py:lua:153 < link.py:read_output:212 < game.py:read_output:49 < read.py:read:71
+7 record.py:save:90 < write.py:_finish:135 < write.py:paste:441 < play.py:perform:638 < play.py:act:932 < play.py:_act:400 < play.py:look:389
+7 game.py:read_script_output:125 < record.py:<lambda>:331 < record.py:_sample:348 < record.py:sample:371 < play.py:sample_now:870 < play.py:play:984 < api.py:play:316
+6 catalog.py:load:125 < plan.py:unknown_names:327 < play.py:perform:614 < play.py:act:932 < play.py:_act:400 < play.py:look:389 < play.py:look_at:938
+6 record.py:load:70 < write.py:_finish:134 < write.py:paste:441 < play.py:perform:638 < play.py:act:932 < play.py:_act:400 < play.py:look:389
+6 link.py:_send:125 < link.py:command:147 < link.py:lua:153 < game.py:lua:44 < record.py:probe:394 < play.py:_look_of:787 < fastlook.py:look_of:46
+6 content.py:file_key:57 < checkpoints.py:_file_key:74 < checkpoints.py:<genexpr>:91 < checkpoints.py:_key:91 < checkpoints.py:key_at:98 < checkpoints.py:save:107 < play.py:play:980
+6 catalog.py:load:125 < write.py:_catalog:82 < write.py:paste:312 < play.py:perform:638 < play.py:act:932 < play.py:_act:400 < play.py:look:389

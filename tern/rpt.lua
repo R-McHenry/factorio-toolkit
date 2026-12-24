@@ -1,0 +1,1 @@
+local s=game.surfaces.vulcanus local p=s.find_entities_filtered{name="roboport"}[1] local q=p.get_logistic_point(defines.logistic_member_index.roboport_requester) rcon.print(tostring(q)) local sp=p.get_logistic_sections and p.get_logistic_sections() rcon.print("sections "..tostring(sp)..(sp and (" n "..sp.sections_count) or ""))

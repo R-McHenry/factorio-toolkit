@@ -1,0 +1,2 @@
+near: $near -1,-2 N
+far: $far 1,-2 N

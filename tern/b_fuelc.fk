@@ -1,0 +1,4 @@
+import Chest from "machines.fk"
+c = Chest<entity=passive-provider-chest> @(85, 66)
+c2 = Chest<entity=passive-provider-chest> @(85, 70)
+c3 = Chest<entity=passive-provider-chest> @(85, 74)

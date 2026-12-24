@@ -1,0 +1,11 @@
+# the north-east corner, by which the northern nests' swarms came round their guarded mine and into the refineries at 65m: eight
+# guns in one line, each covered by the two on either side
+import GunTurret from "defence.fk"
+g1 = GunTurret @(104, -28)
+g2 = GunTurret @(110, -28)
+g3 = GunTurret @(116, -28)
+g4 = GunTurret @(122, -28)
+g5 = GunTurret @(128, -28)
+g6 = GunTurret @(134, -28)
+g7 = GunTurret @(140, -28)
+g8 = GunTurret @(146, -28)

@@ -1,0 +1,34 @@
+fkp 3 b_wfe
+inst m1 stack origin -154,73 rot 2
+inst m1/0 module origin -154,73 rot 2 box -3,-6,3,0
+inst m1/0/c literal origin -154,73 rot 2
+inst m1/1 module origin -154,80 rot 2 box -3,-6,3,0
+inst m1/1/c literal origin -154,80 rot 2
+inst m2 stack origin -145,73 rot 2
+inst m2/0 module origin -145,73 rot 2 box -3,-6,3,0
+inst m2/0/c literal origin -145,73 rot 2
+inst m2/1 module origin -145,80 rot 2 box -3,-6,3,0
+inst m2/1/c literal origin -145,80 rot 2
+inst ore literal origin 0,0 rot 0
+inst poles literal origin 0,0 rot 0
+net m1/mate0.0
+net m2/mate0.0
+cover power
+cover stands
+w 0 copper +stands/poles_5 poles/6
+w 0 copper poles/6 poles/7
+e +stands/poles_5 small-electric-pole -122,89
+e ore/42 transport-belt -119,90 E
+e ore/43 transport-belt -118,90 E
+e ore/44 transport-belt -117,90 E
+e ore/45 transport-belt -116,90 E
+e ore/46 transport-belt -115,90 E
+e ore/47 transport-belt -114,90 E
+e ore/48 transport-belt -113,90 E
+e ore/49 transport-belt -112,90 E
+e ore/50 transport-belt -111,90 E
+e ore/51 transport-belt -110,90 E
+e ore/52 transport-belt -109,90 E
+e ore/53 transport-belt -108,90 E
+e poles/6 small-electric-pole -115,89
+e poles/7 small-electric-pole -108,89

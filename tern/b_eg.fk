@@ -1,0 +1,5 @@
+# the engine row's own gear machine: iron off its belt (y=11), gears back onto that belt's other lane. What the science row had
+# left over was next to nothing, and eleven engine machines stood with pipes and steel in hand from 58m
+import Assembler from "machines.fk"
+g = Assembler<entity=assembling-machine-1, recipe=iron-gear-wheel> @(93, 7)
+h = Literal<file="ents/eg.ent"> @(0, 0)

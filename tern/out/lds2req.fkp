@@ -1,0 +1,106 @@
+fkp 3 b_pu
+inst ac module origin 132,39 rot 0 box 0,0,0,0
+inst ac/p literal origin 132,39 rot 0
+inst eeu stack origin 176,35 rot 0
+inst eeu/0 module origin 176,35 rot 0 box -1,-4,2,3
+inst eeu/0/h literal origin 176,35 rot 0
+inst eeu/0/p module origin 176,35 rot 2 box -1,-1,1,1
+inst eeu/0/p/m literal origin 176,35 rot 2
+inst eeu/1 module origin 172,35 rot 0 box -1,-4,2,3
+inst eeu/1/h literal origin 172,35 rot 0
+inst eeu/1/p module origin 172,35 rot 2 box -1,-1,1,1
+inst eeu/1/p/m literal origin 172,35 rot 2
+inst eeu/2 module origin 168,35 rot 0 box -1,-4,2,3
+inst eeu/2/h literal origin 168,35 rot 0
+inst eeu/2/p module origin 168,35 rot 2 box -1,-1,1,1
+inst eeu/2/p/m literal origin 168,35 rot 2
+inst eeu/3 module origin 164,35 rot 0 box -1,-4,2,3
+inst eeu/3/h literal origin 164,35 rot 0
+inst eeu/3/p module origin 164,35 rot 2 box -1,-1,1,1
+inst eeu/3/p/m literal origin 164,35 rot 2
+inst lds module origin 168,13 rot 0 box -4,-1,3,7
+inst lds2 module origin 168,22 rot 0 box -4,-1,3,7
+inst lds2/a module origin 168,22 rot 0 box -1,-1,1,1
+inst lds2/a/m literal origin 168,22 rot 0
+inst lds2/b module origin 168,28 rot 0 box -1,-1,1,1
+inst lds2/b/m literal origin 168,28 rot 0
+inst lds2/h literal origin 168,22 rot 0
+inst lds2/oa module origin 165,22 rot 0 box 0,0,0,0
+inst lds2/oa/m literal origin 165,22 rot 0
+inst lds2/ob module origin 165,28 rot 0 box 0,0,0,0
+inst lds2/ob/m literal origin 165,28 rot 0
+inst lds/a module origin 168,13 rot 0 box -1,-1,1,1
+inst lds/a/m literal origin 168,13 rot 0
+inst lds/b module origin 168,19 rot 0 box -1,-1,1,1
+inst lds/b/m literal origin 168,19 rot 0
+inst lds/h literal origin 168,13 rot 0
+inst lds/oa module origin 165,13 rot 0 box 0,0,0,0
+inst lds/oa/m literal origin 165,13 rot 0
+inst lds/ob module origin 165,19 rot 0 box 0,0,0,0
+inst lds/ob/m literal origin 165,19 rot 0
+inst lub module origin 125,32 rot 3 box 0,0,0,0
+inst lub/p literal origin 125,32 rot 3
+inst plastic module origin 87,29 rot 3 box 0,0,0,1
+inst plastic/h literal origin 87,29 rot 3
+inst row stack origin 160,35 rot 0
+inst row/0 module origin 160,35 rot 0 box -1,-4,2,3
+inst row/0/h literal origin 160,35 rot 0
+inst row/0/p module origin 160,35 rot 2 box -1,-1,1,1
+inst row/0/p/m literal origin 160,35 rot 2
+inst row/1 module origin 156,35 rot 0 box -1,-4,2,3
+inst row/1/h literal origin 156,35 rot 0
+inst row/1/p module origin 156,35 rot 2 box -1,-1,1,1
+inst row/1/p/m literal origin 156,35 rot 2
+inst row/2 module origin 152,35 rot 0 box -1,-4,2,3
+inst row/2/h literal origin 152,35 rot 0
+inst row/2/p module origin 152,35 rot 2 box -1,-1,1,1
+inst row/2/p/m literal origin 152,35 rot 2
+inst row/3 module origin 148,35 rot 0 box -1,-4,2,3
+inst row/3/h literal origin 148,35 rot 0
+inst row/3/p module origin 148,35 rot 2 box -1,-1,1,1
+inst row/3/p/m literal origin 148,35 rot 2
+inst row/4 module origin 144,35 rot 0 box -1,-4,2,3
+inst row/4/h literal origin 144,35 rot 0
+inst row/4/p module origin 144,35 rot 2 box -1,-1,1,1
+inst row/4/p/m literal origin 144,35 rot 2
+inst row/5 module origin 140,35 rot 0 box -1,-4,2,3
+inst row/5/h literal origin 140,35 rot 0
+inst row/5/p module origin 140,35 rot 2 box -1,-1,1,1
+inst row/5/p/m literal origin 140,35 rot 2
+net acid
+net eeu/0/a
+net eeu/1/a
+net eeu/2/a
+net eeu/3/a
+net eeu/mate0.0
+net eeu/mate0.1
+net eeu/mate0.2
+net eeu/mate1.0
+net eeu/mate1.1
+net eeu/mate1.2
+net green
+net green2
+net lubricant
+net mix
+net mix2
+net red
+net red2
+net row/0/a
+net row/1/a
+net row/2/a
+net row/3/a
+net row/4/a
+net row/5/a
+net row/mate0.0
+net row/mate0.1
+net row/mate0.2
+net row/mate0.3
+net row/mate0.4
+net row/mate1.0
+net row/mate1.1
+net row/mate1.2
+net row/mate1.3
+net row/mate1.4
+cover power
+cover stands
+e lds2/h/16 requester-chest 168,25 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":40},{"index":2,"name":"plastic-bar","quality":"normal","comparator":"=","count":100}]}]}'

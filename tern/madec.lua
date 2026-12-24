@@ -1,0 +1,2 @@
+-- what has been made, of the mall's things
+local f=game.forces.player.get_item_production_statistics('nauvis') local t={} for _,n in ipairs{'iron-plate','iron-gear-wheel','transport-belt','inserter','gun-turret','steel-plate','electronic-circuit','logistic-science-pack','automation-science-pack','firearm-magazine','underground-belt','assembling-machine-1','electric-mining-drill'} do t[#t+1]=n:sub(1,12)..'='..f.get_input_count(n) end rcon.print(string.format('%.1f ',game.tick/3600)..table.concat(t,' '))

@@ -1,0 +1,3 @@
+fkp 3 oreprio
+inst l literal origin 0,0 rot 0
+e l/1 splitter -51,-12 N output_priority=left

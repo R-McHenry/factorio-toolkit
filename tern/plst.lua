@@ -1,0 +1,3 @@
+local s=game.surfaces[ARGS and ARGS.words[1] or "platform-1"] local c={} for _,e in pairs(s.find_entities_filtered{force="player"}) do local st="-" for k,v in pairs(defines.entity_status) do if v==e.status then st=k end end local k=e.name.." "..st c[k]=(c[k] or 0)+1 end for k,v in pairs(c) do rcon.print(v.." "..k) end rcon.print("chunks "..#s.find_asteroid_chunks_filtered{})
+local e=s.find_entities_filtered{type="electric-pole"}[1] if e then local t=e.electric_network_statistics rcon.print("out "..serpent.line(t.output_counts):sub(1,200)) end
+for _,e in pairs(s.find_entities_filtered{type="asteroid-collector"}) do rcon.print(e.position.x..","..e.position.y.." d"..e.direction.." "..serpent.line(e.get_inventory(1) and e.get_inventory(1).get_contents() or {})) end

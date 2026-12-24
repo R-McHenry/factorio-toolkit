@@ -1,0 +1,25 @@
+fkp 3 b_plguns
+inst e1 module origin -11,-41 rot 0 box -1,-1,0,0
+inst e1/m literal origin -11,-41 rot 0
+inst e2 module origin -12,-36 rot 0 box -1,-1,0,0
+inst e2/m literal origin -12,-36 rot 0
+inst e3 module origin -8,-41 rot 0 box -1,-1,0,0
+inst e3/m literal origin -8,-41 rot 0
+inst e4 module origin -8,-36 rot 0 box -1,-1,0,0
+inst e4/m literal origin -8,-36 rot 0
+inst w1 module origin -46,-27 rot 0 box -1,-1,0,0
+inst w1/m literal origin -46,-27 rot 0
+inst w2 module origin -46,-23 rot 0 box -1,-1,0,0
+inst w2/m literal origin -46,-23 rot 0
+inst w3 module origin -41,-27 rot 0 box -1,-1,0,0
+inst w3/m literal origin -41,-27 rot 0
+inst w4 module origin -41,-23 rot 0 box -1,-1,0,0
+inst w4/m literal origin -41,-23 rot 0
+e e1/m/m gun-turret -11,-41
+e e2/m/m gun-turret -12,-36
+e e3/m/m gun-turret -8,-41
+e e4/m/m gun-turret -8,-36
+e w1/m/m gun-turret -46,-27
+e w2/m/m gun-turret -46,-23
+e w3/m/m gun-turret -41,-27
+e w4/m/m gun-turret -41,-23

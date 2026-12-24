@@ -1,0 +1,10 @@
+# the first plastics plant on the new refineries' gas too: its own two refineries live off three old wells, and from 120m it stood with eight
+# units of gas while the new ones were full, and every advanced circuit waited for plastic
+import TapN from "yard.fk"
+module IntoE<fluid> box (0, 0) (0, 0) {
+  p = Literal<file="ents/onepipe.ent"> @(0, 0)
+  port in: in $fluid @(0, 0, e)
+}
+from = TapN<fluid=petroleum-gas> @(91, 40)
+to = IntoE<fluid=petroleum-gas> @(88, 30)
+net gas: from.out -> to.in

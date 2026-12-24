@@ -1,0 +1,14 @@
+from rk1
+[ carry space-platform-starter-pack 1 in @105,78 --name rocket-silo --inventory rocket_silo_attached_cargo_unit
+  at +40s
+  game --file platform.lua launch name=P1 x=105 y=78
+  at +40s
+  carry solar-panel 4 in @105,78 --name rocket-silo --inventory rocket_silo_attached_cargo_unit
+  carry inserter 10 in @105,78 --name rocket-silo --inventory rocket_silo_attached_cargo_unit
+  carry space-platform-foundation 20 in @105,78 --name rocket-silo --inventory rocket_silo_attached_cargo_unit
+  at +50s
+  game --file spider.lua launch x=105 y=78 platform=P1
+  at +30s
+  game --file platform.lua state name=P1
+]
+end +4m

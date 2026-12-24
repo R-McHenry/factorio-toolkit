@@ -1,0 +1,2 @@
+m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=engine-unit> @(91, 14)
+set m/m: modules = [speed-module * 2]

@@ -1,0 +1,2 @@
+-- TECH...: what each costs, what it waits for, whether it is known
+local f=game.forces.player for _,n in pairs(ARGS.words) do local t=f.technologies[n] if t then local p={} for k,q in pairs(t.prerequisites) do p[#p+1]=k..(q.researched and '' or '*') end local i={} for _,g in pairs(t.research_unit_ingredients) do i[#i+1]=g.name:sub(1,4)..g.amount end rcon.print(n..' '..t.research_unit_count..'x'..(t.research_unit_energy/60)..'s '..table.concat(i,' ')..' <- '..table.concat(p,',')..(t.researched and ' KNOWN' or '')) else rcon.print(n..' ?') end end

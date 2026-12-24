@@ -1,0 +1,7 @@
+fkp 3 m_pu
+e m0 assembling-machine-2 160,35 S recipe=processing-unit items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m1 assembling-machine-2 156,35 S recipe=processing-unit items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m2 assembling-machine-2 152,35 S recipe=processing-unit items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m3 assembling-machine-2 148,35 S recipe=processing-unit items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m4 assembling-machine-2 144,35 S recipe=processing-unit items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m5 assembling-machine-2 140,35 S recipe=processing-unit items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'

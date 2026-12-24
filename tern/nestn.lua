@@ -1,0 +1,4 @@
+local s=game.surfaces[1] local o={}
+for w in string.gmatch("a,80,-260,95,-245 b,82,-305,103,-285 c,218,-272,231,-250 d,-245,-160,-234,-142 w,-370,-30,-345,-4 e,475,-50,502,-30 f,490,-206,512,-181 h,467,-270,489,-245","%S+") do local n,x0,y0,x1,y1=w:match("(%a),(-?%d+),(-?%d+),(-?%d+),(-?%d+)") o[#o+1]=n..s.count_entities_filtered{force='enemy',type={'unit-spawner','turret'},area={{tonumber(x0),tonumber(y0)},{tonumber(x1),tonumber(y1)}}} end
+local sp=s.find_entities_filtered{name='spidertron'}[1] local i=sp.get_inventory(defines.inventory.spider_trunk)
+rcon.print('N '..math.floor(game.tick/60)..'s '..table.concat(o,' ')..' spider '..math.floor(sp.position.x)..','..math.floor(sp.position.y)..' hp '..math.floor(sp.health)..' mines '..i.get_item_count('land-mine')..' cr '..i.get_item_count('construction-robot')..' ghosts '..s.count_entities_filtered{type='entity-ghost',radius=30,position=sp.position})

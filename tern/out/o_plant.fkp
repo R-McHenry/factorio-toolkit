@@ -1,0 +1,63 @@
+fkp 3 o_plant
+inst ba module origin -33,-31 rot 1 box -1,-1,1,0
+inst ba/m literal origin -33,-31 rot 1
+inst bb module origin -33,-28 rot 1 box -1,-1,1,0
+inst bb/m literal origin -33,-28 rot 1
+inst plant module origin -21,-17 rot 2 box -4,-2,3,14
+inst plant/c literal origin -21,-17 rot 2
+inst plant/e1 module origin -23,-24 rot 0 box -1,-2,1,2
+inst plant/e1/m literal origin -23,-24 rot 0
+inst plant/e2 module origin -23,-29 rot 0 box -1,-2,1,2
+inst plant/e2/m literal origin -23,-29 rot 0
+inst plant/east module origin -23,-20 rot 0 box -1,-1,1,0
+inst plant/east/m literal origin -23,-20 rot 0
+inst plant/reactor module origin -21,-17 rot 2 box -2,-2,2,2
+inst plant/reactor/m literal origin -21,-17 rot 2
+inst plant/w1 module origin -19,-24 rot 0 box -1,-2,1,2
+inst plant/w1/m literal origin -19,-24 rot 0
+inst plant/w2 module origin -19,-29 rot 0 box -1,-2,1,2
+inst plant/w2/m literal origin -19,-29 rot 0
+inst plant/west module origin -19,-20 rot 0 box -1,-1,1,0
+inst plant/west/m literal origin -19,-20 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst ta module origin -29,-31 rot 1 box -1,-2,1,2
+inst ta/m literal origin -29,-31 rot 1
+inst tb module origin -29,-28 rot 1 box -1,-2,1,2
+inst tb/m literal origin -29,-28 rot 1
+net plant/steam_e
+net plant/steam_w
+net steam_a
+net steam_b
+net water
+w plant/temp red plant/c/feed plant/reactor/m/m
+e ba/m/m boiler -33,-31 E fuel=coal
+e bb/m/m boiler -33,-28 E fuel=coal
+e plant/c/3 pipe -21,-20 S
+e plant/c/feed inserter -18,-17 E circuit_condition='{"comparator":"<","constant":650,"first_signal":{"name":"signal-T","type":"virtual"}}' circuit_enabled=true
+e plant/c/req requester-chest -17,-17 S request_filters='{"sections":[{"filters":[{"comparator":"=","count":1,"index":1,"name":"uranium-fuel-cell","quality":"normal"}],"index":1}]}'
+e plant/e1/m/m steam-turbine -23,-24
+e plant/e2/m/m steam-turbine -23,-29
+e plant/east/m/m heat-exchanger -23,-20
+e plant/reactor/m/m nuclear-reactor -21,-17 S fuel=uranium-fuel-cell read_temperature=true temperature_signal='{"name":"signal-T","type":"virtual"}'
+e plant/w1/m/m steam-turbine -19,-24
+e plant/w2/m/m steam-turbine -19,-29
+e plant/west/m/m heat-exchanger -19,-20
+e pump/m/m offshore-pump -33,-33
+e ta/m/m steam-turbine -29,-31 E
+e tb/m/m steam-turbine -29,-28 E
+e ~water/p0 pipe -25,-20 S net=water
+e ~water/p1 pipe -26,-20 S net=water
+e ~water/p2 pipe -27,-20 S net=water
+e ~water/p3 pipe -28,-20 S net=water
+e ~water/p4 pipe -29,-20 S net=water
+e ~water/p5 pipe -30,-20 S net=water
+e ~water/p6 pipe -31,-20 S net=water
+e ~water/p7 pipe -32,-20 S net=water
+e ~water/p8 pipe -32,-21 S net=water
+e ~water/p9 pipe -32,-22 S net=water
+e ~water/p10 pipe -32,-23 S net=water
+e ~water/p11 pipe -32,-24 S net=water
+e ~water/p12 pipe -32,-25 S net=water
+e ~water/p13 pipe -32,-26 S net=water
+e ~water/p14 pipe -33,-26 S net=water

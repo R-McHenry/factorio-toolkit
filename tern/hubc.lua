@@ -1,0 +1,1 @@
+for _,q in pairs(game.forces.player.platforms) do local inv=q.hub.get_inventory(defines.inventory.hub_main) local c={} for _,v in pairs(inv.get_contents()) do c[#c+1]=v.name..' '..v.count end rcon.print(q.name..' '..#inv..' free '..inv.count_empty_stacks()..': '..table.concat(c,', ')) end

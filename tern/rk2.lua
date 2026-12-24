@@ -1,0 +1,2 @@
+local s=game.surfaces.nauvis local e for _,v in pairs(s.find_entities_filtered{name='spidertron'}) do e=v end local p=e.position local near={} for _,b in pairs(s.find_entities_filtered{force='enemy',position=p,radius=60}) do if b.type~='fire' and b.type~='sticker' and b.type~='stream' then near[b.name]=(near[b.name] or 0)+1 end end
+rcon.print(string.format('%.2f',game.tick/3600)..' at '..math.floor(p.x)..','..math.floor(p.y)..' hp '..math.floor(e.health)..' rockets '..e.get_inventory(defines.inventory.spider_ammo).get_item_count('rocket')..' '..serpent.line(near))

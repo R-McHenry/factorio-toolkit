@@ -1,0 +1,1 @@
+local o={} for _,p in pairs(game.surfaces.nauvis.find_entities_filtered{name="roboport"}) do local v=p.get_inventory(defines.inventory.roboport_robot) o[#o+1]=math.floor(p.position.x)..","..math.floor(p.position.y).." "..serpent.line((function() local t={} for _,c in pairs(v.get_contents()) do t[c.name:sub(1,5)]=c.count end return t end)()) end rcon.print(table.concat(o,"  "))

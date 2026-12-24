@@ -1,0 +1,44 @@
+# pieces of the yard: an assembler with its fluid box as a port, and a pipe end other pieces join
+module FluidAsm<recipe, entity = assembling-machine-2> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  port fl: in @m.fluid1
+}
+# the last pipe of a standing line (it meets that line by itself): what flows out of it westward or
+# northward, or into it
+module TapW<fluid> box (0, 0) (0, 0) {
+  p = Literal<file="ents/onepipe.ent"> @(0, 0)
+  port out: out $fluid @(0, 0, w)
+}
+module TapN<fluid> box (0, 0) (0, 0) {
+  p = Literal<file="ents/onepipe.ent"> @(0, 0)
+  port out: out $fluid @(0, 0, n)
+}
+module IntoN<fluid> box (0, 0) (0, 0) {
+  p = Literal<file="ents/onepipe.ent"> @(0, 0)
+  port in: in $fluid @(0, 0, n)
+}
+module TapS<fluid> box (0, 0) (0, 0) {
+  p = Literal<file="ents/onepipe.ent"> @(0, 0)
+  port out: out $fluid @(0, 0, s)
+}
+module IntoS<fluid> box (0, 0) (0, 0) {
+  p = Literal<file="ents/onepipe.ent"> @(0, 0)
+  port in: in $fluid @(0, 0, s)
+}
+module TapE<fluid> box (0, 0) (0, 0) {
+  p = Literal<file="ents/onepipe.ent"> @(0, 0)
+  port out: out $fluid @(0, 0, e)
+}
+module IntoW<fluid> box (0, 0) (0, 0) {
+  p = Literal<file="ents/onepipe.ent"> @(0, 0)
+  port in: in $fluid @(0, 0, w)
+}
+
+# a tap that reaches over the belt beside it: ITEM off the far belt, two cells north, into a chest two south
+module TapL<item, limit = 100> box (0, 0) (0, 2) {
+  h = Literal<file="ents/tapl.ent"> @(0, 0)
+  set hand: use_filters = true
+  set hand: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set hand: connect_to_logistic_network = true
+  set hand: logistic_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+}

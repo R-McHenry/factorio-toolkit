@@ -1,0 +1,32 @@
+transport-belt -55,27 E
+transport-belt -54,27 E
+transport-belt -53,27 E
+transport-belt -52,27 E
+transport-belt -51,27 E
+transport-belt -50,27 E
+transport-belt -49,27 E
+electric-mining-drill -54,25 S resource=copper-ore
+electric-mining-drill -54,29 N resource=copper-ore
+electric-mining-drill -50,25 S resource=copper-ore
+electric-mining-drill -50,29 N resource=copper-ore
+transport-belt -48,27 E
+transport-belt -47,27 E
+transport-belt -46,27 E
+transport-belt -45,27 E
+transport-belt -44,27 E
+transport-belt -43,27 E
+transport-belt -42,27 E
+electric-mining-drill -47,25 S resource=copper-ore
+electric-mining-drill -47,29 N resource=copper-ore
+electric-mining-drill -43,25 S resource=copper-ore
+electric-mining-drill -43,29 N resource=copper-ore
+small-electric-pole -45,28
+transport-belt -41,27 E
+transport-belt -40,27 E
+transport-belt -39,27 S
+transport-belt -39,28 S
+transport-belt -39,29 S
+transport-belt -39,30 S
+transport-belt -39,31 S
+transport-belt -39,32 S
+transport-belt -39,33 S

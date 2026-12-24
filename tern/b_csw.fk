@@ -1,0 +1,15 @@
+# the copper of the south-west, eight million at (-405,215): thirty-two drills, one full belt of ore home. One lane of it fills the northern
+# column by the circuits, whose furnaces stood empty, the other a second column west of it, whose plates go onto the free lane of the
+# copper row (y=26). Coal by a hand off the northern column's own feed
+import MineN, PlateLine, HandTap, Way from "nets.fk"
+port north: out copper-ore @(-39, -22, s)
+port row26: out copper-plate @(-38, 25, s)
+ma = Stack<cell=MineN, ore=copper-ore, n=4, along=p_out> @(-391, 232)
+mb = Stack<cell=MineN, ore=copper-ore, n=4, along=p_out> @(-398, 232)
+way = Way<item=copper-ore> @(-110, 60, rot 2)
+p1 = PlateLine<ore=copper-ore, plate=copper-plate> @(-60, -14)
+coal = HandTap<item=coal> @(-48, 2, rot 1)
+net ore: ma[-1].p_out, mb[-1].p_out -> way.in rate=15/s
+net ore2: way.out -> p1.ore rate=7.5/s, north rate=7.5/s
+net fuel: coal.out -> p1.coal rate=0.6/s
+net plates: p1.out_w, p1.out_e -> row26 rate=7.5/s

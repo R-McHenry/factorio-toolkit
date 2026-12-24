@@ -1,0 +1,31 @@
+fkp 3 o_kilns
+inst k1 module origin 1,-4 rot 0 box -3,-3,3,3
+inst k1/c module origin 1,-4 rot 0 box 0,0,0,0
+inst k1/c/m literal origin 1,-4 rot 0
+inst k1/e module origin 4,-4 rot 0 box -1,-1,0,0
+inst k1/e/m literal origin 4,-4 rot 0
+inst k1/h literal origin 1,-4 rot 0
+inst k1/n module origin 1,-6 rot 0 box -1,-1,0,0
+inst k1/n/m literal origin 1,-6 rot 0
+inst k1/s module origin 1,-1 rot 0 box -1,-1,0,0
+inst k1/s/m literal origin 1,-1 rot 0
+inst k1/w module origin -1,-4 rot 0 box -1,-1,0,0
+inst k1/w/m literal origin -1,-4 rot 0
+inst k2 module origin 1,-12 rot 0 box -3,-3,3,3
+inst k2/c module origin 1,-12 rot 0 box 0,0,0,0
+inst k2/c/m literal origin 1,-12 rot 0
+inst k2/e module origin 4,-12 rot 0 box -1,-1,0,0
+inst k2/e/m literal origin 4,-12 rot 0
+inst k2/h literal origin 1,-12 rot 0
+inst k2/n module origin 1,-14 rot 0 box -1,-1,0,0
+inst k2/n/m literal origin 1,-14 rot 0
+inst k2/s module origin 1,-9 rot 0 box -1,-1,0,0
+inst k2/s/m literal origin 1,-9 rot 0
+inst k2/w module origin -1,-12 rot 0 box -1,-1,0,0
+inst k2/w/m literal origin -1,-12 rot 0
+cover power
+cover stands
+e k1/e/m/m stone-furnace 4,-4 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":4}]}},{"id":{"name":"iron-ore"},"items":{"in_inventory":[{"inventory":2,"stack":0,"count":50}]}}]'
+e k1/n/m/m stone-furnace 1,-6 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":4}]}},{"id":{"name":"iron-ore"},"items":{"in_inventory":[{"inventory":2,"stack":0,"count":50}]}}]'
+e k1/s/m/m stone-furnace 1,-1 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":4}]}},{"id":{"name":"iron-ore"},"items":{"in_inventory":[{"inventory":2,"stack":0,"count":50}]}}]'
+e k1/w/m/m stone-furnace -1,-4 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":4}]}},{"id":{"name":"iron-ore"},"items":{"in_inventory":[{"inventory":2,"stack":0,"count":50}]}}]'

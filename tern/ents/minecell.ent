@@ -1,0 +1,13 @@
+# seven cells of a mining column: a belt north between four electric drills, one pole in the gap row
+$belt 0,0 N
+$belt 0,-1 N
+$belt 0,-2 N
+$belt 0,-3 N
+$belt 0,-4 N
+$belt 0,-5 N
+$belt 0,-6 N
+w1: electric-mining-drill -2,-1 E
+e1: electric-mining-drill 2,-1 W
+w2: electric-mining-drill -2,-5 E
+e2: electric-mining-drill 2,-5 W
+p: $pole 1,-3

@@ -1,0 +1,38 @@
+crusher -3,-7 N recipe=metallic-asteroid-crushing
+inserter -4,-5 S circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-ore"},"comparator":"<","constant":120}' use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]'
+inserter -3,-5 N
+crusher 0,-7 N recipe=carbonic-asteroid-crushing
+inserter -1,-5 S circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"carbon"},"comparator":"<","constant":60}' use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]'
+inserter 0,-5 N
+crusher 3,-7 N recipe=oxide-asteroid-crushing
+inserter 2,-5 S circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"ice"},"comparator":"<","constant":60}' use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]'
+inserter 3,-5 N
+assembling-machine-2 -3,6 recipe=space-science-pack
+inserter -4,4 N
+inserter -3,4 S
+assembling-machine-2 0,6 recipe=space-science-pack
+inserter -1,4 N
+inserter 0,4 S
+assembling-machine-2 3,6 recipe=space-science-pack
+inserter 2,4 N
+inserter 3,4 S
+electric-furnace -7,-2
+inserter -5,-3 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"iron-plate"},"comparator":"<","constant":100}' use_filters=true filters='[{"index":1,"name":"iron-ore","quality":"normal","comparator":"="}]'
+inserter -5,-2 W
+asteroid-collector 6,-3 E
+inserter 4,-4 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"metallic-asteroid-chunk"},"comparator":"<","constant":4}' use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]'
+inserter 4,-3 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"carbonic-asteroid-chunk"},"comparator":"<","constant":4}' use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]'
+inserter 4,-2 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"oxide-asteroid-chunk"},"comparator":"<","constant":4}' use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]'
+asteroid-collector 6,2 E
+inserter 4,1 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"metallic-asteroid-chunk"},"comparator":"<","constant":4}' use_filters=true filters='[{"index":1,"name":"metallic-asteroid-chunk","quality":"normal","comparator":"="}]'
+inserter 4,2 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"carbonic-asteroid-chunk"},"comparator":"<","constant":4}' use_filters=true filters='[{"index":1,"name":"carbonic-asteroid-chunk","quality":"normal","comparator":"="}]'
+inserter 4,3 E circuit_enabled=true circuit_condition='{"first_signal":{"type":"item","name":"oxide-asteroid-chunk"},"comparator":"<","constant":4}' use_filters=true filters='[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]'
+solar-panel -7,1
+solar-panel -7,4
+solar-panel 6,-6
+solar-panel 6,6
+medium-electric-pole -2,-5
+medium-electric-pole 4,-5
+medium-electric-pole -5,0
+medium-electric-pole -2,4
+medium-electric-pole 4,4

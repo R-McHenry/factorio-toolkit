@@ -1,0 +1,2 @@
+-- where the stores hold an item, the fullest first
+local s=game.surfaces[1] for _,it in pairs(ARGS.words) do local t={} for _,e in pairs(s.find_entities_filtered{type={'logistic-container','container'},force='player'}) do local n=e.get_inventory(defines.inventory.chest).get_item_count(it) if n>0 then t[#t+1]={n,e.name:sub(1,9)..' '..e.position.x..','..e.position.y} end end table.sort(t,function(a,b) return a[1]>b[1] end) local o={} for i=1,math.min(6,#t) do o[i]=t[i][2]..'='..t[i][1] end rcon.print(it..': '..table.concat(o,' | ')) end

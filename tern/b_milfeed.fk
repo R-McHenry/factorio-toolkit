@@ -1,0 +1,4 @@
+# military packs to the laboratories by belt: the idle logistic robots fill a requester, a hand puts them on the free belt of the
+# blue ones. Ordered into forty labs by hand they are the construction robots' work, and those had four hundred ghosts first
+l = Literal<file="ents/milfeed.ent"> @(0, 0)
+set l/rq: request_filters = {sections: [{index: 1, filters: [{index: 1, name: military-science-pack, quality: normal, comparator: "=", count: 20}]}]}

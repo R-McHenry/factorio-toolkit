@@ -1,0 +1,4 @@
+local s=game.surfaces[1]
+for _,p in pairs(s.find_entities_filtered{name='roboport'}) do local i=p.get_inventory(defines.inventory.roboport_robot) rcon.print('port '..p.position.x..','..p.position.y..' '..p.energy..' '..serpent.line(i.get_contents())) end
+for _,n in pairs(game.forces.player.logistic_networks.nauvis or {}) do rcon.print('net '..n.available_construction_robots..'/'..n.all_construction_robots..' storage '..n.get_item_count('construction-robot')..' storages '..#n.storages..' providers '..#n.providers) for _,c in pairs(n.storages) do rcon.print(c.name..c.position.x..','..c.position.y..' free '..(c.get_inventory(1) and c.get_inventory(1).count_empty_stacks() or -1)) end end
+for _,p in pairs(s.find_entities_filtered{name='item-request-proxy'}) do rcon.print('proxy '..serpent.line(p.removal_plan)..serpent.line(p.insert_plan)) end

@@ -1,0 +1,4 @@
+fast-inserter 0,-2 N
+inserter 2,0 E
+fast-inserter 6,0 E
+out: inserter 0,2 N logistic_condition='{"first_signal":{"type":"item","name":"space-platform-foundation"},"comparator":"<","constant":300}' connect_to_logistic_network=true

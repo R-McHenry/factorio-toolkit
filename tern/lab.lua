@@ -1,0 +1,3 @@
+local s=game.surfaces[1] local f=game.forces.player local st={} for n,v in pairs(defines.entity_status) do st[v]=n end
+rcon.print(string.format('%.1f %s %.2f',game.tick/3600,f.current_research and f.current_research.name or '-',f.research_progress)) local q={} for _,t in pairs(f.research_queue) do q[#q+1]=t.name end rcon.print(table.concat(q,' '))
+for _,e in pairs(s.find_entities_filtered{type='lab'}) do local o={} for _,i in pairs(e.get_inventory(defines.inventory.lab_input).get_contents()) do o[#o+1]=i.name:sub(1,5)..'='..i.count end rcon.print(math.floor(e.position.x)..','..math.floor(e.position.y)..' '..st[e.status]..' '..table.concat(o,' ')) end

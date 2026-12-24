@@ -1,0 +1,20 @@
+# a road of copper: the western smelters' plates go to one lane of the circuits' belt and twenty-four furnaces of them stood full, while the structures'
+# and the second red row shared what was left of one lane at the other end of the home. Four hundred and fifty a minute, round the north
+import Way from "nets.fk"
+tap = Literal<file="ents/cur_tap.ent"> @(0, 0)
+port west: in copper-plate @(-56, 20, n)
+# (one end at the head of the structures' belt, one at the head of the second red row's)
+port east: out copper-plate @(136, 34, w)
+port east2: out copper-plate @(145, 78, w)
+# (places it goes through: behind the smelters, between the northern column and the reactor, west of the laboratories, north of them, the north-eastern corner)
+a = Way<item=copper-plate> @(-68, -25, rot 2)
+b = Way<item=copper-plate> @(-36, -18, rot 3)
+c = Way<item=copper-plate> @(22, -14, rot 1)
+d = Way<item=copper-plate> @(40, -26, rot 2)
+e = Way<item=copper-plate> @(133, -20, rot 3)
+net r1: west -> a.in rate=7/s
+net r2: a.out -> b.in rate=7/s
+net r3: b.out -> c.in rate=7/s
+net r4: c.out -> d.in rate=7/s
+net r5: d.out -> e.in rate=7/s
+net r6: e.out -> east, east2 rate=7/s

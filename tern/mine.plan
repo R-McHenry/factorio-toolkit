@@ -1,0 +1,20 @@
+from bench0
+[ at +1s
+  game --file spider.lua requests clear trash=no
+  at +1s
+  game --file fillm.lua
+  game --file spider.lua go 484,-62
+  when arrived kit-spider
+  at +2s
+  m1: paste out/mines_e.fkp @0,0 ghosts
+  at +15s
+  game --file nestc.lua 470,-60,510,-20
+  m2: paste out/mines_e.fkp @0,0 ghosts
+  at +15s
+  game --file nestc.lua 470,-60,510,-20
+  m3: paste out/mines_e.fkp @0,0 ghosts
+  at +20s
+  game --file nestc.lua 470,-60,510,-20
+]
+on s repeat 3s when time >= 1s do game --file nestc.lua 470,-60,510,-20
+end +90s

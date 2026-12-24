@@ -1,0 +1,1 @@
+local s=game.surfaces.nauvis local o={} for _,w in ipairs(ARGS.words) do local x,y=w:match("(-?%d+),(-?%d+)") local n=s.find_logistic_network_by_position({x+.5,y+.5},"player") o[#o+1]=w.."="..(n and #n.cells or "none") end for _,r in pairs(s.find_entities_filtered{name="roboport"}) do o[#o+1]="port "..r.position.x..","..r.position.y end rcon.print(table.concat(o," "))

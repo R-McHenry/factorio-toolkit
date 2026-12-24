@@ -1,0 +1,15 @@
+# the east's iron smelted at home: one full belt of ore from the patch at (290,-55), forty-eight furnaces south of the yard, coal
+# by a hand off the trunk, and nine hundred plates a minute into the science row's road at (67,66), which the south's iron leaves
+# to the steel and the yard. (Every furnace at home was busy and drills stood waiting from 50m on)
+import MineN, PlateLine, HandTap, Way from "nets.fk"
+port road: out iron-plate @(68, 66, w)
+ma = Stack<cell=MineN, ore=iron-ore, n=4, along=p_out> @(287, -66, rot 2)
+mb = Stack<cell=MineN, ore=iron-ore, n=4, along=p_out> @(294, -66, rot 2)
+p1 = PlateLine<ore=iron-ore, plate=iron-plate> @(53, 73)
+p2 = PlateLine<ore=iron-ore, plate=iron-plate> @(67, 73)
+coal = HandTap<item=coal> @(72, 61)
+way = Way<item=iron-ore> @(178, 73)
+net ore: ma[-1].p_out, mb[-1].p_out -> way.in rate=15/s
+net ore2: way.out -> p1.ore rate=7.5/s, p2.ore rate=7.5/s
+net coal: coal.out -> p1.coal rate=0.6/s, p2.coal rate=0.6/s
+net plates: p1.out_w, p1.out_e, p2.out_w, p2.out_e -> road rate=15/s

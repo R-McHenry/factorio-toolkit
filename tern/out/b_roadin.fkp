@@ -1,0 +1,7 @@
+fkp 3 b_roadin
+inst l literal origin 0,0 rot 0
+e l/1 transport-belt 21,36
+e l/2 transport-belt 25,36
+e l/3 transport-belt 33,36
+e l/4 transport-belt 33,49 S
+e l/5 transport-belt 33,50 S

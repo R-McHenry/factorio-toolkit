@@ -1,0 +1,5 @@
+transport-belt 93,40 N
+underground-belt 93,39 E ug=in
+underground-belt 96,39 E ug=out
+transport-belt 97,39 S
+transport-belt 97,40 S

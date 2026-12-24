@@ -1,0 +1,17 @@
+fkp 3 b_brick
+inst d literal origin 0,0 rot 0
+inst f module origin 64,-16 rot 0 box -1,-1,0,0
+inst f2 module origin 67,-18 rot 0 box -1,-1,0,0
+inst f2/m literal origin 67,-18 rot 0
+inst f3 module origin 67,-13 rot 0 box -1,-1,0,0
+inst f3/m literal origin 67,-13 rot 0
+inst f/m literal origin 64,-16 rot 0
+inst h literal origin 0,0 rot 0
+inst w literal origin 0,0 rot 0
+inst wm module origin 72,-16 rot 0 box -1,-1,1,1
+inst wm/m literal origin 72,-16 rot 0
+cover power
+cover stands
+e f2/m/m stone-furnace 67,-18 recipe=stone-brick fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e f3/m/m stone-furnace 67,-13 recipe=stone-brick fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e f/m/m stone-furnace 64,-16 recipe=stone-brick fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'

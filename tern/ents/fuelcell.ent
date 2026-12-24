@@ -1,0 +1,2 @@
+inserter -2,0 E
+out: inserter -6,0 E logistic_condition='{"first_signal":{"type":"item","name":"rocket-fuel"},"comparator":"<","constant":300}' connect_to_logistic_network=true

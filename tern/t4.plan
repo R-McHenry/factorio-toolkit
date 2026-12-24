@@ -1,0 +1,7 @@
+from v30
+[ decon 7,47,7,47
+  paste out/b_mlab.fkp @0,0 ghosts
+]
+[ paste out/b_ug.fkp @0,0 ghosts
+]
+end +5m

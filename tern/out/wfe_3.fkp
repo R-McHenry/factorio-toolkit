@@ -1,0 +1,64 @@
+fkp 3 b_wfe
+inst m1 stack origin -154,73 rot 2
+inst m1/0 module origin -154,73 rot 2 box -3,-6,3,0
+inst m1/0/c literal origin -154,73 rot 2
+inst m1/1 module origin -154,80 rot 2 box -3,-6,3,0
+inst m1/1/c literal origin -154,80 rot 2
+inst m2 stack origin -145,73 rot 2
+inst m2/0 module origin -145,73 rot 2 box -3,-6,3,0
+inst m2/0/c literal origin -145,73 rot 2
+inst m2/1 module origin -145,80 rot 2 box -3,-6,3,0
+inst m2/1/c literal origin -145,80 rot 2
+inst ore literal origin 0,0 rot 0
+inst poles literal origin 0,0 rot 0
+net m1/mate0.0
+net m2/mate0.0
+cover power
+cover stands
+w 0 copper +stands/poles_7 poles/8
+w 0 copper poles/8 poles/9
+w 0 copper poles/9 poles/10
+w 0 copper poles/10 poles/11
+w 0 copper poles/11 poles/12
+e +stands/poles_7 small-electric-pole -108,89
+e ore/54 transport-belt -107,90 E
+e ore/55 transport-belt -106,90 E
+e ore/56 transport-belt -105,90 E
+e ore/57 transport-belt -104,90 E
+e ore/58 transport-belt -103,90 E
+e ore/59 transport-belt -102,90 E
+e ore/60 transport-belt -101,90 E
+e ore/61 transport-belt -100,90 E
+e ore/62 transport-belt -99,90 E
+e ore/63 transport-belt -98,90 E
+e ore/64 transport-belt -97,90 E
+e ore/65 transport-belt -96,90 E
+e ore/66 transport-belt -95,90 E
+e ore/67 transport-belt -94,90 E
+e ore/68 transport-belt -93,90 E
+e ore/69 transport-belt -92,90 E
+e ore/70 transport-belt -91,90 E
+e ore/71 transport-belt -90,90 E
+e ore/72 transport-belt -89,90 E
+e ore/73 transport-belt -88,90 E
+e ore/74 transport-belt -87,90 E
+e ore/75 transport-belt -86,90 E
+e ore/76 transport-belt -85,90 E
+e ore/77 transport-belt -84,90 E
+e ore/78 transport-belt -83,90 E
+e ore/79 transport-belt -82,90 E
+e ore/80 transport-belt -81,90 E
+e ore/81 transport-belt -80,90 E
+e ore/82 transport-belt -79,90 E
+e ore/83 transport-belt -78,90 E
+e ore/84 transport-belt -77,90 E
+e ore/85 transport-belt -76,90 E
+e ore/86 transport-belt -75,90 E
+e ore/87 transport-belt -74,90 E
+e ore/88 transport-belt -73,90 E
+e ore/89 transport-belt -72,90 E
+e poles/8 small-electric-pole -101,89
+e poles/9 small-electric-pole -94,89
+e poles/10 small-electric-pole -87,89
+e poles/11 small-electric-pole -80,89
+e poles/12 small-electric-pole -73,89

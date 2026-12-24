@@ -1,0 +1,20 @@
+# copper from the northern patch to the circuits: sixteen drills, a column of 24 furnaces beside the circuit block, and its
+# plates onto the west end of the cable machines' belt, where five of the eight saw none
+import MineN, SmeltPair, LaneSide, Only from "nets.fk"
+module CableWest box (-35, 9) (-22, 9) {
+  c = Literal<file="ents/cabw.ent"> @(0, 0)
+  port plates: in copper-plate @(-35, 9, w)
+}
+# what the home column's feed carries past its last furnace: coal on the right lane
+port spare: in coal @(-32, 33, sR) rate=0.7/s
+m1 = Stack<cell=MineN, ore=copper-ore, n=2, along=p_out> @(21, -212, rot 2)
+m2 = Stack<cell=MineN, ore=copper-ore, n=2, along=p_out> @(28, -212, rot 2)
+col = Stack<cell=SmeltPair, recipe=copper-plate, ore=copper-ore, out=copper-plate, n=12, along=ore_out> @(-41, -15)
+head = LaneSide<l=copper-ore, r=coal> @(-41, -17)
+cab = CableWest @(0, 0)
+net ore: m1[-1].p_out, m2[-1].p_out -> head.l_in
+net fuel: spare -> head.r_in rate=0.7/s
+net plates: col[-1].w_out, col[-1].e_out -> cab.plates rate=7.5/s
+# (the head stands on the first cell: its two lanes go straight on)
+net feedl: head.l_out -> col[0].ore_in
+net feedr: head.r_out -> col[0].fuel_in

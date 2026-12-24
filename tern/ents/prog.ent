@@ -1,0 +1,5 @@
+req: requester-chest 0,0
+hin: $hand 1,0 W
+m: $entity 3,0 recipe=$recipe
+hout: $hand 5,0 W
+out: passive-provider-chest 6,0

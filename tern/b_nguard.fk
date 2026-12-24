@@ -1,0 +1,10 @@
+# the guard of the northern copper mine: four guns on either side of the drills, each in reach of the others
+import GunTurret from "defence.fk"
+w1 = GunTurret @(16, -211)
+w2 = GunTurret @(16, -208)
+w3 = GunTurret @(16, -205)
+w4 = GunTurret @(16, -202)
+e1 = GunTurret @(34, -211)
+e2 = GunTurret @(34, -208)
+e3 = GunTurret @(34, -205)
+e4 = GunTurret @(34, -202)

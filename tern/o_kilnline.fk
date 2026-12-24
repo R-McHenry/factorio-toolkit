@@ -1,0 +1,11 @@
+# the first iron: twenty burner drills into twenty furnaces, their plates on the belt that becomes the
+# smelter column's, the bus row's and the mall's
+import KilnPair, Tap from "early.fk"
+param n = 10
+module Road box (-9, 32) (7, 66) {
+  r = Literal<file="ents/ironroad.ent"> @(0, 0)
+}
+road = Road @(0, 0)
+kilns = Stack<cell=KilnPair, recipe=iron-plate, ore=iron-ore, n=$n, along=p_in> @(-9, 68)
+t1 = Tap<item=iron-plate> @(0, 34)
+t2 = Tap<item=iron-plate, hand=fast-inserter> @(-2, 34)

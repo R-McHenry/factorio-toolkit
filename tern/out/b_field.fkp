@@ -1,0 +1,175 @@
+fkp 3 b_field
+inst j1 module origin 186,234 rot 2 box -1,-1,1,1
+inst j1/m literal origin 186,234 rot 2
+inst j2 module origin 192,238 rot 3 box -1,-1,1,1
+inst j2/m literal origin 192,238 rot 3
+inst j3 module origin 186,240 rot 0 box -1,-1,1,1
+inst j3/m literal origin 186,240 rot 0
+inst j4 module origin 176,236 rot 2 box -1,-1,1,1
+inst j4/m literal origin 176,236 rot 2
+inst j5 module origin 176,241 rot 0 box -1,-1,1,1
+inst j5/m literal origin 176,241 rot 0
+inst j6 module origin 168,239 rot 0 box -1,-1,1,1
+inst j6/m literal origin 168,239 rot 0
+inst j7 module origin 173,244 rot 0 box -1,-1,1,1
+inst j7/m literal origin 173,244 rot 0
+inst line literal origin 0,0 rot 0
+inst trunk literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p1 +power/p3
+w 0 copper +power/p1 +power/p5
+w 0 copper +power/p2 +power/p4
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p4 line/32
+w 0 copper +power/p6 +stands/p326
+w 0 copper +power/p6 line/1
+w 0 copper +stands/p324 +stands/p326
+w 0 copper line/1 line/2
+w 0 copper line/2 line/3
+w 0 copper line/3 line/4
+w 0 copper line/4 line/5
+w 0 copper line/5 line/6
+w 0 copper line/6 line/7
+w 0 copper line/7 line/8
+w 0 copper line/8 line/9
+w 0 copper line/9 line/10
+w 0 copper line/10 line/11
+w 0 copper line/11 line/12
+w 0 copper line/12 line/13
+w 0 copper line/13 line/14
+w 0 copper line/14 line/15
+w 0 copper line/15 line/16
+w 0 copper line/16 line/17
+w 0 copper line/17 line/18
+w 0 copper line/18 line/19
+w 0 copper line/19 line/20
+w 0 copper line/20 line/21
+w 0 copper line/21 line/22
+w 0 copper line/22 line/23
+w 0 copper line/23 line/24
+w 0 copper line/24 line/25
+w 0 copper line/25 line/26
+w 0 copper line/26 line/27
+w 0 copper line/27 line/28
+w 0 copper line/28 line/29
+w 0 copper line/29 line/30
+w 0 copper line/30 line/31
+w 0 copper line/31 line/32
+e +power/p0 small-electric-pole 189,237 power=0
+e +power/p1 small-electric-pole 179,239 power=0
+e +power/p2 small-electric-pole 171,241 power=0
+e +power/p3 small-electric-pole 183,233 power=0
+e +power/p4 small-electric-pole 169,234 power=0
+e +power/p5 small-electric-pole 175,233 power=0
+e +power/p6 small-electric-pole 122,55 power=0
+e +stands/p324 small-electric-pole 114,53
+e +stands/p326 small-electric-pole 121,53
+e j1/m/m pumpjack 186,234 S
+e j2/m/m pumpjack 192,238 W
+e j3/m/m pumpjack 186,240
+e j4/m/m pumpjack 176,236 S
+e j5/m/m pumpjack 176,241
+e j6/m/m pumpjack 168,239
+e j7/m/m pumpjack 173,244
+e line/1 small-electric-pole 124,62
+e line/2 small-electric-pole 124,69
+e line/3 small-electric-pole 124,76
+e line/4 small-electric-pole 124,83
+e line/5 small-electric-pole 124,90
+e line/6 small-electric-pole 124,97
+e line/7 small-electric-pole 124,104
+e line/8 small-electric-pole 124,111
+e line/9 small-electric-pole 124,118
+e line/10 small-electric-pole 124,125
+e line/11 small-electric-pole 124,132
+e line/12 small-electric-pole 124,139
+e line/13 small-electric-pole 124,146
+e line/14 small-electric-pole 124,153
+e line/15 small-electric-pole 124,160
+e line/16 small-electric-pole 124,167
+e line/17 small-electric-pole 124,174
+e line/18 small-electric-pole 124,181
+e line/19 small-electric-pole 124,188
+e line/20 small-electric-pole 124,195
+e line/21 small-electric-pole 124,202
+e line/22 small-electric-pole 124,209
+e line/23 small-electric-pole 124,216
+e line/24 small-electric-pole 124,223
+e line/25 small-electric-pole 124,230
+e line/26 small-electric-pole 124,234
+e line/27 small-electric-pole 131,234
+e line/28 small-electric-pole 138,234
+e line/29 small-electric-pole 145,234
+e line/30 small-electric-pole 152,234
+e line/31 small-electric-pole 159,234
+e line/32 small-electric-pole 166,234
+e trunk/1 pipe 190,237
+e trunk/2 pipe 190,238
+e trunk/3 pipe-to-ground 189,238 E
+e trunk/4 pipe-to-ground 188,238 W
+e trunk/5 pipe 187,238
+e trunk/6 pipe 186,238
+e trunk/7 pipe 185,238
+e trunk/8 pipe-to-ground 184,238 E
+e trunk/9 pipe-to-ground 178,238 W
+e trunk/10 pipe 177,238
+e trunk/11 pipe 176,238
+e trunk/12 pipe 175,238
+e trunk/13 pipe 174,238
+e trunk/14 pipe 173,238
+e trunk/15 pipe 172,238
+e trunk/16 pipe 172,237
+e trunk/17 pipe 172,236
+e trunk/18 pipe-to-ground 171,236 E
+e trunk/19 pipe-to-ground 170,236 W
+e trunk/20 pipe 169,236
+e trunk/21 pipe-to-ground 168,236 E
+e trunk/22 pipe-to-ground 158,236 W
+e trunk/23 pipe-to-ground 157,236 E
+e trunk/24 pipe-to-ground 147,236 W
+e trunk/25 pipe-to-ground 146,236 E
+e trunk/26 pipe-to-ground 136,236 W
+e trunk/27 pipe-to-ground 135,236 E
+e trunk/28 pipe-to-ground 127,236 W
+e trunk/29 pipe 126,236
+e trunk/30 pipe-to-ground 126,235 S
+e trunk/31 pipe-to-ground 126,225
+e trunk/32 pipe-to-ground 126,224 S
+e trunk/33 pipe-to-ground 126,214
+e trunk/34 pipe-to-ground 126,213 S
+e trunk/35 pipe-to-ground 126,203
+e trunk/36 pipe-to-ground 126,202 S
+e trunk/37 pipe-to-ground 126,192
+e trunk/38 pipe-to-ground 126,191 S
+e trunk/39 pipe-to-ground 126,181
+e trunk/40 pipe-to-ground 126,180 S
+e trunk/41 pipe-to-ground 126,170
+e trunk/42 pipe-to-ground 126,169 S
+e trunk/43 pipe-to-ground 126,159
+e trunk/44 pipe-to-ground 126,158 S
+e trunk/45 pipe-to-ground 126,148
+e trunk/46 pipe-to-ground 126,147 S
+e trunk/47 pipe-to-ground 126,137
+e trunk/48 pipe-to-ground 126,136 S
+e trunk/49 pipe-to-ground 126,126
+e trunk/50 pipe-to-ground 126,125 S
+e trunk/51 pipe-to-ground 126,115
+e trunk/52 pipe-to-ground 126,114 S
+e trunk/53 pipe-to-ground 126,104
+e trunk/54 pipe-to-ground 126,103 S
+e trunk/55 pipe-to-ground 126,93
+e trunk/56 pipe-to-ground 126,92 S
+e trunk/57 pipe-to-ground 126,82
+e trunk/58 pipe-to-ground 126,81 S
+e trunk/59 pipe-to-ground 126,71
+e trunk/60 pipe-to-ground 126,70 S
+e trunk/61 pipe-to-ground 126,61
+e trunk/62 pipe 185,236
+e trunk/63 pipe 185,237
+e trunk/64 pipe 177,239
+e trunk/65 pipe 174,242
+e trunk/66 pipe-to-ground 174,241 S
+e trunk/67 pipe-to-ground 174,239
+e trunk/68 pipe 169,237

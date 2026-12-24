@@ -1,0 +1,5 @@
+# ten more labs west along the same two pack belts
+import LabTwo from "science.fk"
+param n = 5
+south = Stack<cell=LabTwo, n=$n, along=e> @(33, -1)
+north = Stack<cell=LabTwo, dir=E, n=$n, along=w> @(33, -8, rot 2)

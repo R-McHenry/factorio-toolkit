@@ -1,0 +1,2 @@
+# the chest halfway along the depot road, by the port at (75,29)
+l = Literal<file="ents/mid.ent"> @(0, 0)

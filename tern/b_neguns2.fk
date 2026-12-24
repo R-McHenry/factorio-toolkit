@@ -1,0 +1,10 @@
+# a second row before the first, in its gaps: eight guns in one line were walked over at 69m, and the swarm went on into the blue row
+import GunTurret from "defence.fk"
+g1 = GunTurret @(101, -32)
+g2 = GunTurret @(107, -32)
+g3 = GunTurret @(113, -32)
+g4 = GunTurret @(119, -32)
+g5 = GunTurret @(125, -32)
+g6 = GunTurret @(131, -32)
+g7 = GunTurret @(137, -32)
+g8 = GunTurret @(143, -32)

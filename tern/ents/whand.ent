@@ -1,0 +1,4 @@
+# a maker that robots fill by order (an item asked for in its own slots), a hand, a giving chest
+m: $entity 0,0 recipe=$recipe
+hout: fast-inserter 2,0 W
+out: passive-provider-chest 3,0

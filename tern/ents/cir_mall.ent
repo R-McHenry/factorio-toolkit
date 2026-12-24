@@ -1,0 +1,20 @@
+splitter 8,29 E
+transport-belt 9,29 E
+transport-belt 10,29 S
+underground-belt 10,30 S ug=in
+underground-belt 10,33 S ug=out
+transport-belt 10,34 S
+transport-belt 10,35 W
+transport-belt 9,35 W
+underground-belt 8,35 W ug=in
+underground-belt 6,35 W ug=out
+transport-belt 5,35 S
+transport-belt 5,36 S
+transport-belt 5,37 S
+transport-belt 5,38 S
+transport-belt 5,39 S
+transport-belt 5,40 S
+transport-belt 5,41 S
+transport-belt 5,42 S
+transport-belt 5,43 E
+transport-belt 5,34 S

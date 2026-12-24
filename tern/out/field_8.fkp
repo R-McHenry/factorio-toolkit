@@ -1,0 +1,66 @@
+fkp 3 b_field
+inst j1 module origin 186,234 rot 2 box -1,-1,1,1
+inst j1/m literal origin 186,234 rot 2
+inst j2 module origin 192,238 rot 3 box -1,-1,1,1
+inst j2/m literal origin 192,238 rot 3
+inst j3 module origin 186,240 rot 0 box -1,-1,1,1
+inst j3/m literal origin 186,240 rot 0
+inst j4 module origin 176,236 rot 2 box -1,-1,1,1
+inst j4/m literal origin 176,236 rot 2
+inst j5 module origin 176,241 rot 0 box -1,-1,1,1
+inst j5/m literal origin 176,241 rot 0
+inst j6 module origin 168,239 rot 0 box -1,-1,1,1
+inst j6/m literal origin 168,239 rot 0
+inst j7 module origin 173,244 rot 0 box -1,-1,1,1
+inst j7/m literal origin 173,244 rot 0
+inst line literal origin 0,0 rot 0
+inst trunk literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p0 line/25
+w 0 copper +power/p1 +power/p2
+w 0 copper +stands/line_23 line/24
+w 0 copper line/24 line/25
+e +power/p0 medium-electric-pole 172,240 power=0
+e +power/p1 medium-electric-pole 188,237 power=0
+e +power/p2 medium-electric-pole 180,236 power=0
+e +stands/line_23 medium-electric-pole 151,234
+e j1/m/m pumpjack 186,234 S
+e j3/m/m pumpjack 186,240
+e j4/m/m pumpjack 176,236 S
+e j5/m/m pumpjack 176,241
+e j6/m/m pumpjack 168,239
+e j7/m/m pumpjack 173,244
+e line/24 medium-electric-pole 160,234
+e line/25 medium-electric-pole 168,234
+e trunk/1 pipe 190,237
+e trunk/2 pipe 190,238
+e trunk/3 pipe-to-ground 189,238 E
+e trunk/4 pipe-to-ground 188,238 W
+e trunk/5 pipe 187,238
+e trunk/6 pipe 186,238
+e trunk/7 pipe 185,238
+e trunk/8 pipe-to-ground 184,238 E
+e trunk/9 pipe-to-ground 178,238 W
+e trunk/10 pipe 177,238
+e trunk/11 pipe 176,238
+e trunk/12 pipe 175,238
+e trunk/13 pipe 174,238
+e trunk/14 pipe 173,238
+e trunk/15 pipe 172,238
+e trunk/16 pipe 172,237
+e trunk/17 pipe 172,236
+e trunk/18 pipe-to-ground 171,236 E
+e trunk/19 pipe-to-ground 170,236 W
+e trunk/20 pipe 169,236
+e trunk/21 pipe-to-ground 168,236 E
+e trunk/22 pipe-to-ground 158,236 W
+e trunk/23 pipe-to-ground 157,236 E
+e trunk/62 pipe 185,236
+e trunk/63 pipe 185,237
+e trunk/64 pipe 177,239
+e trunk/65 pipe 174,242
+e trunk/66 pipe-to-ground 174,241 S
+e trunk/67 pipe-to-ground 174,239
+e trunk/68 pipe 169,237

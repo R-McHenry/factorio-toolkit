@@ -1,0 +1,5 @@
+# four chests for what robots take up
+a: storage-chest 0,0
+b: storage-chest 1,0
+c: storage-chest 2,0
+d: storage-chest 3,0

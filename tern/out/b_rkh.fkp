@@ -1,0 +1,6 @@
+fkp 3 b_rkh
+inst h literal origin 0,0 rot 0
+e h/b transport-belt 112,41 E
+e h/h long-handed-inserter 111,43
+e h/i underground-belt 109,41 E ug=in
+e h/o underground-belt 111,41 E ug=out

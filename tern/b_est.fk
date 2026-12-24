@@ -1,0 +1,15 @@
+# the east's first works: iron from the patch at (290,-55) and coal from the one at (390,-150), smelted to plates and the plates to
+# steel in two lines, a hundred and eighty bars a minute, for the heavy yard: a silo takes a thousand, a platform's ground
+# four thousand
+import MineN, SteelLine from "nets.fk"
+port heavy: out steel-plate @(181, 3, w)
+ma = Stack<cell=MineN, ore=iron-ore, n=3, along=p_out> @(280, -63, rot 2)
+mb = Stack<cell=MineN, ore=iron-ore, n=3, along=p_out> @(301, -64, rot 2)
+mc = Stack<cell=MineN, ore=iron-ore, n=2, along=p_out> @(308, -59, rot 2)
+k1 = Stack<cell=MineN, ore=coal, n=2, along=p_out> @(385, -150, rot 2)
+k2 = Stack<cell=MineN, ore=coal, n=2, along=p_out> @(392, -150, rot 2)
+la = SteelLine @(192, -64)
+lb = SteelLine @(208, -64)
+net ore: ma[-1].p_out, mb[-1].p_out, mc[-1].p_out -> la.ore rate=7.5/s, lb.ore rate=7.5/s
+net coal: k1[-1].p_out, k2[-1].p_out -> la.coal rate=1.2/s, lb.coal rate=1.2/s
+net steel: la.steel_w, la.steel_e, lb.steel_w, lb.steel_e -> heavy

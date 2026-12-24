@@ -1,0 +1,1 @@
+local w=ARGS.words for _,e in pairs(game.surfaces.nauvis.find_entities_filtered{type='splitter',position={tonumber(w[1]),tonumber(w[2])},radius=2}) do rcon.print(e.position.x..','..e.position.y..' dir '..e.direction..' filter '..(e.splitter_filter and (e.splitter_filter.name or 'none') or '-')..' out '..e.splitter_output_priority..' in '..e.splitter_input_priority) end

@@ -1,0 +1,31 @@
+small-electric-pole -5,49
+small-electric-pole -2,51
+small-electric-pole 1,37
+inserter -5,48 W
+inserter -2,48 W
+inserter -5,50 W
+inserter -2,50 W
+inserter -5,52 W
+inserter -2,52 W
+transport-belt -1,52 N
+transport-belt -1,51 N
+transport-belt -1,50 N
+transport-belt -1,49 N
+transport-belt -1,48 N
+transport-belt -1,47 N
+transport-belt -1,46 N
+transport-belt -1,45 E
+transport-belt 0,45 E
+transport-belt 1,45 E
+transport-belt 2,45 N
+transport-belt 2,44 N
+transport-belt 2,43 N
+transport-belt 2,42 N
+transport-belt 2,41 N
+transport-belt 2,40 N
+transport-belt 2,39 N
+transport-belt 2,38 N
+transport-belt 2,37 N
+transport-belt 2,36 N
+transport-belt 2,35 N
+inserter 1,35 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":150}'

@@ -1,0 +1,2 @@
+# gears and belts off the first iron column (ents_gen.py: beltcell), into the makers' iron chest
+c = Literal<file="ents/beltcell.ent"> @(0, 0)

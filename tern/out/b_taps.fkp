@@ -1,0 +1,5 @@
+fkp 3 b_taps
+inst t1 module origin 0,34 rot 0 box 0,0,0,1
+inst t1/h literal origin 0,34 rot 0
+e t1/h/2 storage-chest 0,35
+e t1/h/hand fast-inserter 0,34 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"iron-plate","type":"item"}}'

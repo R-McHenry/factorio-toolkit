@@ -1,0 +1,6 @@
+# pipes for the network at the mall row's end (the oil wants a pipe for every tile of its lines); they
+# ride with the undergrounds to the belt machine's chest
+import MakeNearB from "mall.fk"
+param mk = assembling-machine-1
+pipe = MakeNearB<entity=$mk, recipe=pipe, limit=200, near=inserter> @(41, 39)
+l = Literal<file="ents/pipes_link.ent"> @(0, 0)

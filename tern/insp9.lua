@@ -1,0 +1,3 @@
+local s=game.surfaces[1] local N={} for k,v in pairs(defines.entity_status) do N[v]=k end
+for _,e in pairs(s.find_entities_filtered{name='fast-inserter',area={{77,-19},{80,-16}}}) do  rcon.print(tostring(N[e.status])..' pick '..serpent.line(e.pickup_position)..' '..tostring(e.pickup_target and e.pickup_target.name)..' drop '..serpent.line(e.drop_position)..' '..tostring(e.drop_target and e.drop_target.name)..' e '..e.energy) end
+for _,p in pairs(s.find_entities_filtered{type='electric-pole',area={{66,-20},{84,-5}}}) do rcon.print(p.name..' '..p.position.x..','..p.position.y..' net '..tostring(p.electric_network_id)) end

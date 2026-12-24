@@ -1,0 +1,7 @@
+fkp 3 b_port9
+inst l literal origin 0,0 rot 0
+cover stands
+w 0 copper +stands/a l/2
+e +stands/a small-electric-pole 148,27
+e l/1 roboport 156,20
+e l/2 small-electric-pole 153,23

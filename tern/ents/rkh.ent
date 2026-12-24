@@ -1,0 +1,5 @@
+# the rocket maker's iron: the yard's coal and iron belt goes on under a pipe, and a long hand takes the plates off it
+i: underground-belt 109,41 E ug=in
+o: underground-belt 111,41 E ug=out
+b: transport-belt 112,41 E
+h: long-handed-inserter 111,43 N

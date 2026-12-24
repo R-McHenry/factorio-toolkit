@@ -1,0 +1,34 @@
+fkp 3 b_milfeed
+inst l literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p167
+w 0 copper +stands/p163 +stands/p164
+w 0 copper +stands/p163 +stands/p167
+w 0 copper +stands/p167 +stands/p168
+w 0 copper +stands/p167 +stands/p290
+w 0 copper +stands/p187 +stands/p188
+w 0 copper +stands/p289 +stands/p290
+w 0 copper +stands/p290 +stands/p320
+w 0 copper +stands/p311 +stands/p313
+e +power/p0 small-electric-pole 77,-11 power=0
+e +stands/p163 small-electric-pole 69,-6
+e +stands/p164 small-electric-pole 69,-3
+e +stands/p167 small-electric-pole 75,-6
+e +stands/p168 small-electric-pole 75,-3
+e +stands/p187 small-electric-pole 68,-17
+e +stands/p188 small-electric-pole 71,-18
+e +stands/p289 small-electric-pole 89,-10
+e +stands/p290 small-electric-pole 82,-8
+e +stands/p311 small-electric-pole 89,-4
+e +stands/p313 small-electric-pole 86,-1
+e +stands/p320 small-electric-pole 84,-6
+e l/3 transport-belt 78,-10 S
+e l/4 transport-belt 78,-9 S
+e l/5 transport-belt 78,-8 S
+e l/6 transport-belt 78,-7 S
+e l/7 transport-belt 78,-6 S
+e l/8 transport-belt 78,-5 W
+e l/9 transport-belt 77,-5 W
+e l/fast inserter 77,-10 W
+e l/rq requester-chest 76,-10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":20,"index":1,"name":"military-science-pack","quality":"normal"}],"index":1}]}'

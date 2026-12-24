@@ -1,0 +1,41 @@
+pipe 128,-24
+pipe-to-ground 129,-24 W
+pipe-to-ground 139,-24 E
+pipe-to-ground 140,-24 W
+pipe-to-ground 150,-24 E
+pipe-to-ground 151,-24 W
+pipe-to-ground 161,-24 E
+pipe-to-ground 162,-24 W
+pipe-to-ground 172,-24 E
+pipe-to-ground 173,-24 W
+pipe-to-ground 183,-24 E
+pipe-to-ground 184,-24 W
+pipe-to-ground 194,-24 E
+pipe-to-ground 195,-24 W
+pipe-to-ground 205,-24 E
+pipe-to-ground 206,-24 W
+pipe-to-ground 213,-24 E
+pipe 214,-24
+pipe-to-ground 214,-23 N
+pipe-to-ground 214,-21 S
+pipe 214,-20
+pipe-to-ground 215,-20 W
+pipe-to-ground 225,-20 E
+pipe-to-ground 226,-20 W
+pipe-to-ground 236,-20 E
+pipe-to-ground 237,-20 W
+pipe-to-ground 247,-20 E
+pipe-to-ground 248,-20 W
+pipe-to-ground 258,-20 E
+pipe-to-ground 259,-20 W
+pipe-to-ground 269,-20 E
+pipe-to-ground 270,-20 W
+pipe-to-ground 280,-20 E
+pipe-to-ground 281,-20 W
+pipe-to-ground 291,-20 E
+pipe-to-ground 292,-20 W
+pipe-to-ground 294,-20 E
+pipe 295,-20
+pipe-to-ground 295,-19 N
+pipe-to-ground 295,-9 S
+pipe 295,-8

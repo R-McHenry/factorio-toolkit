@@ -1,0 +1,128 @@
+fkp 3 b_yard
+inst acid module origin 100,46 rot 2 box -1,-1,1,1
+inst acid/m literal origin 100,46 rot 2
+inst adv module origin 96,38 rot 3 box 0,0,0,1
+inst adv/h literal origin 96,38 rot 3
+inst b1 module origin 100,37 rot 2 box -1,-1,1,1
+inst b1/m literal origin 100,37 rot 2
+inst b2 module origin 108,37 rot 2 box -1,-1,1,1
+inst b2/m literal origin 108,37 rot 2
+inst c literal origin 0,0 rot 0
+inst exp module origin 108,46 rot 2 box -1,-1,1,1
+inst exp/m literal origin 108,46 rot 2
+inst gas module origin 106,51 rot 0 box 0,0,0,0
+inst gas/p literal origin 106,51 rot 0
+inst h literal origin 0,0 rot 0
+inst i literal origin 0,0 rot 0
+inst mine module origin 112,45 rot 0 box -1,-1,1,1
+inst mine/m literal origin 112,45 rot 0
+inst minec module origin 125,43 rot 0 box 0,0,0,0
+inst minec/m literal origin 125,43 rot 0
+inst p literal origin 0,0 rot 0
+inst pu1 module origin 113,37 rot 2 box -1,-1,1,1
+inst pu1/m literal origin 113,37 rot 2
+inst pu2 module origin 119,37 rot 2 box -1,-1,1,1
+inst pu2/m literal origin 119,37 rot 2
+inst s literal origin 0,0 rot 0
+inst sul module origin 104,46 rot 2 box -1,-1,1,1
+inst sul/m literal origin 104,46 rot 2
+inst w literal origin 0,0 rot 0
+inst wat module origin 126,49 rot 0 box 0,0,0,0
+inst wat/p literal origin 126,49 rot 0
+net acid
+net gas
+net water
+cover power
+cover stands
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p0 +power/p6
+w 0 copper +power/p3 +power/p4
+w 0 copper +power/p6 +stands/p327
+w 0 copper +power/p7 +power/p8
+w 0 copper +stands/p323 +stands/p327
+w 0 copper +stands/p324 +stands/p326
+w 0 copper +stands/p324 +stands/p327
+e +power/p0 small-electric-pole 110,43 power=0
+e +power/p3 small-electric-pole 104,44 power=0
+e +power/p4 small-electric-pole 102,43 power=0
+e +power/p6 small-electric-pole 110,46 power=0
+e +power/p7 small-electric-pole 126,42 power=0
+e +power/p8 small-electric-pole 124,41 power=0
+e +stands/p323 small-electric-pole 101,52
+e +stands/p324 small-electric-pole 114,53
+e +stands/p326 small-electric-pole 121,53
+e +stands/p327 small-electric-pole 108,52
+e exp/m/m chemical-plant 108,46 S recipe=explosives
+e gas/p/1 pipe 106,51
+e h/10 inserter 106,46 W
+e h/12 inserter 110,45 W
+e h/14 transport-belt 112,48 E
+e h/15 transport-belt 113,48 E
+e h/16 transport-belt 114,48 E
+e h/17 transport-belt 115,48 E
+e h/18 transport-belt 116,48 E
+e h/19 transport-belt 117,48 E
+e h/20 transport-belt 118,48 E
+e h/21 transport-belt 119,48 E
+e h/22 transport-belt 120,48 E
+e h/23 transport-belt 121,48 E
+e h/24 transport-belt 122,48 E
+e h/25 transport-belt 123,48 E
+e h/26 transport-belt 124,48 E
+e h/27 transport-belt 125,48
+e h/28 transport-belt 125,47
+e h/29 transport-belt 125,46
+e h/31 transport-belt 125,45
+e h/mineout inserter 125,44 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"land-mine","type":"item"}}'
+e h/mineup inserter 112,47
+e mine/m/m assembling-machine-2 112,45 recipe=land-mine
+e minec/m/m storage-chest 125,43
+e sul/m/m chemical-plant 104,46 S recipe=sulfur
+e w/1 pipe-to-ground 106,-24 W
+e w/2 pipe-to-ground 116,-24 E
+e w/3 pipe-to-ground 117,-24 W
+e w/4 pipe-to-ground 126,-24 E
+e w/5 pipe 127,-24
+e w/6 pipe-to-ground 127,-23
+e w/7 pipe-to-ground 127,-13 S
+e w/8 pipe-to-ground 127,-12
+e w/9 pipe-to-ground 127,-2 S
+e w/10 pipe-to-ground 127,-1
+e w/11 pipe-to-ground 127,3 S
+e w/12 pipe 127,4
+e w/13 pipe-to-ground 127,5
+e w/14 pipe-to-ground 127,15 S
+e w/15 pipe-to-ground 127,16
+e w/16 pipe-to-ground 127,26 S
+e w/17 pipe-to-ground 127,27
+e w/18 pipe-to-ground 127,37 S
+e w/19 pipe-to-ground 127,38
+e w/20 pipe-to-ground 127,44 S
+e w/21 pipe 127,45
+e w/22 pipe-to-ground 127,46
+e w/23 pipe-to-ground 127,48 S
+e w/24 pipe 127,49
+e wat/p/1 pipe 126,49
+e ~gas/p0 pipe 103,48 E net=gas
+e ~gas/p1 pipe 103,49 E net=gas
+e ~gas/p2 pipe 103,50 E net=gas
+e ~gas/p3 pipe 104,50 E net=gas
+e ~gas/p4 pipe 105,50 E net=gas
+e ~gas/p5 pipe 106,50 E net=gas
+e ~water/g0 pipe-to-ground 111,49 W net=water
+e ~water/g1 pipe-to-ground 121,49 E net=water
+e ~water/g2 pipe-to-ground 106,48 W net=water
+e ~water/g3 pipe-to-ground 108,48 E net=water
+e ~water/g4 pipe-to-ground 101,49 W net=water
+e ~water/g5 pipe-to-ground 108,49 E net=water
+e ~water/p0 pipe 109,48 E net=water
+e ~water/p1 pipe 109,49 E net=water
+e ~water/p2 pipe 110,49 E net=water
+e ~water/p3 pipe 122,49 E net=water
+e ~water/p4 pipe 123,49 E net=water
+e ~water/p5 pipe 124,49 E net=water
+e ~water/p6 pipe 125,49 E net=water
+e ~water/p7 pipe 105,48 E net=water
+e ~water/p8 pipe 101,48 E net=water
+e ~water/p9 pipe 100,48 E net=water
+e ~water/p10 pipe 100,49 E net=water

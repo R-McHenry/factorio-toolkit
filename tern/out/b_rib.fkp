@@ -1,0 +1,207 @@
+fkp 3 b_rib
+inst cu literal origin 0,0 rot 0
+inst h literal origin 0,0 rot 0
+inst p1 module origin 135,8 rot 0 box -1,-1,1,7
+inst p1/a module origin 135,8 rot 0 box -1,-1,1,1
+inst p1/a/m literal origin 135,8 rot 0
+inst p1/b module origin 135,14 rot 0 box -1,-1,1,1
+inst p1/b/m literal origin 135,14 rot 0
+inst p1/c module origin 135,11 rot 0 box 0,0,0,0
+inst p1/c/m literal origin 135,11 rot 0
+inst p2 module origin 135,17 rot 0 box -1,-1,1,7
+inst p2/a module origin 135,17 rot 0 box -1,-1,1,1
+inst p2/a/m literal origin 135,17 rot 0
+inst p2/b module origin 135,23 rot 0 box -1,-1,1,1
+inst p2/b/m literal origin 135,23 rot 0
+inst p2/c module origin 135,20 rot 0 box 0,0,0,0
+inst p2/c/m literal origin 135,20 rot 0
+inst p3 module origin 135,26 rot 0 box -1,-1,1,7
+inst p3/a module origin 135,26 rot 0 box -1,-1,1,1
+inst p3/a/m literal origin 135,26 rot 0
+inst p3/b module origin 135,32 rot 0 box -1,-1,1,1
+inst p3/b/m literal origin 135,32 rot 0
+inst p3/c module origin 135,29 rot 0 box 0,0,0,0
+inst p3/c/m literal origin 135,29 rot 0
+inst pl literal origin 0,0 rot 0
+inst st literal origin 0,0 rot 0
+inst t module origin 141,4 rot 0 box 0,0,0,1
+inst t/h literal origin 141,4 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p5
+w 0 copper +power/p1 +power/p3
+w 0 copper +power/p1 +power/p6
+w 0 copper +power/p2 +power/p4
+w 0 copper +power/p2 +power/p5
+w 0 copper +power/p3 +power/p7
+w 0 copper +power/p4 +power/p8
+w 0 copper +power/p7 +stands/p456
+w 0 copper +stands/p379 +stands/p380
+w 0 copper +stands/p379 +stands/p448
+w 0 copper +stands/p380 +stands/p381
+w 0 copper +stands/p380 +stands/p400
+w 0 copper +stands/p381 +stands/p404
+w 0 copper +stands/p442 +stands/p449
+w 0 copper +stands/p442 +stands/p456
+w 0 copper +stands/p449 +stands/p560
+e +power/p0 small-electric-pole 136,19 power=0
+e +power/p1 small-electric-pole 137,24 power=0
+e +power/p2 small-electric-pole 136,12 power=0
+e +power/p3 small-electric-pole 136,30 power=0
+e +power/p4 small-electric-pole 135,6 power=0
+e +power/p5 small-electric-pole 133,16 power=0
+e +power/p6 small-electric-pole 133,24 power=0
+e +power/p7 small-electric-pole 134,30 power=0
+e +power/p8 small-electric-pole 139,6 power=0
+e +stands/p379 small-electric-pole 126,42
+e +stands/p380 small-electric-pole 124,41
+e +stands/p381 small-electric-pole 121,35
+e +stands/p400 medium-electric-pole 124,39
+e +stands/p404 small-electric-pole 123,31
+e +stands/p405 small-electric-pole 121,22
+e +stands/p442 small-electric-pole 136,39
+e +stands/p448 small-electric-pole 131,42
+e +stands/p449 small-electric-pole 143,40
+e +stands/p456 small-electric-pole 131,36
+e +stands/p560 small-electric-pole 146,40
+e cu/1 transport-belt 132,23
+e cu/2 transport-belt 132,22
+e cu/3 transport-belt 132,21
+e cu/4 transport-belt 132,20
+e cu/5 transport-belt 132,19
+e cu/6 transport-belt 132,18
+e cu/7 transport-belt 132,17
+e cu/8 transport-belt 132,16
+e cu/9 transport-belt 132,15
+e cu/10 transport-belt 132,14
+e cu/11 transport-belt 132,13
+e cu/12 transport-belt 132,12
+e cu/13 transport-belt 132,11
+e cu/14 transport-belt 132,10
+e cu/15 transport-belt 132,9
+e cu/16 transport-belt 132,8
+e cu/17 transport-belt 132,7
+e cu/18 transport-belt 132,6
+e cu/19 transport-belt 132,5
+e h/1 fast-inserter 133,8 W
+e h/2 inserter 137,8 E
+e h/3 inserter 135,10
+e h/4 fast-inserter 133,14 W
+e h/5 inserter 137,14 E
+e h/6 inserter 135,12 S
+e h/7 fast-inserter 133,17 W
+e h/8 inserter 137,17 E
+e h/9 inserter 135,19
+e h/10 fast-inserter 133,23 W
+e h/11 inserter 137,23 E
+e h/12 inserter 135,21 S
+e h/13 fast-inserter 133,26 W
+e h/14 inserter 137,26 E
+e h/15 inserter 135,28
+e h/16 fast-inserter 133,32 W
+e h/17 inserter 137,32 E
+e h/18 inserter 135,30 S
+e p1/a/m/m assembling-machine-2 135,8 recipe=low-density-structure
+e p1/b/m/m assembling-machine-2 135,14 recipe=low-density-structure
+e p1/c/m/m passive-provider-chest 135,11
+e p2/a/m/m assembling-machine-2 135,17 recipe=low-density-structure
+e p2/b/m/m assembling-machine-2 135,23 recipe=low-density-structure
+e p2/c/m/m passive-provider-chest 135,20
+e p3/a/m/m assembling-machine-2 135,26 recipe=low-density-structure
+e p3/b/m/m assembling-machine-2 135,32 recipe=low-density-structure
+e p3/c/m/m passive-provider-chest 135,29
+e pl/2 transport-belt 123,24 E
+e pl/3 underground-belt 124,24 E ug=in
+e pl/4 underground-belt 129,24 E ug=out
+e pl/5 transport-belt 130,24
+e pl/6 underground-belt 130,23 ug=in
+e pl/7 underground-belt 130,20 ug=out
+e pl/8 transport-belt 130,18
+e pl/9 transport-belt 130,17
+e pl/10 transport-belt 130,16
+e pl/11 transport-belt 130,15
+e pl/12 transport-belt 130,14
+e pl/13 transport-belt 130,13
+e pl/14 transport-belt 130,12
+e pl/15 transport-belt 130,11
+e pl/16 transport-belt 130,10
+e pl/17 transport-belt 130,9
+e pl/18 transport-belt 130,8
+e pl/19 transport-belt 130,7
+e pl/20 transport-belt 130,6
+e pl/21 transport-belt 130,5
+e pl/22 transport-belt 130,4
+e pl/23 transport-belt 130,3
+e pl/24 transport-belt 130,2 E
+e pl/25 transport-belt 131,2 E
+e pl/26 transport-belt 132,2 E
+e pl/27 transport-belt 133,2 E
+e pl/28 transport-belt 134,2 E
+e pl/29 transport-belt 135,2 E
+e pl/30 transport-belt 136,2 E
+e pl/31 transport-belt 137,2 E
+e pl/32 transport-belt 138,2 S
+e pl/33 transport-belt 138,3 S
+e pl/34 transport-belt 138,4 S
+e pl/35 transport-belt 138,5 S
+e pl/36 transport-belt 138,6 S
+e pl/37 transport-belt 138,7 S
+e pl/38 transport-belt 138,8 S
+e pl/39 transport-belt 138,9 S
+e pl/40 transport-belt 138,10 S
+e pl/41 transport-belt 138,11 S
+e pl/42 transport-belt 138,12 S
+e pl/43 transport-belt 138,13 S
+e pl/44 transport-belt 138,14 S
+e pl/45 transport-belt 138,15 S
+e pl/46 transport-belt 138,16 S
+e pl/47 transport-belt 138,17 S
+e pl/48 transport-belt 138,18 S
+e pl/49 transport-belt 138,19 S
+e pl/50 transport-belt 138,20 S
+e pl/51 transport-belt 138,21 S
+e pl/52 transport-belt 138,22 S
+e pl/53 transport-belt 138,23 S
+e pl/54 transport-belt 138,24 S
+e pl/55 transport-belt 138,25 S
+e pl/56 transport-belt 138,26 S
+e pl/57 transport-belt 138,27 S
+e pl/58 transport-belt 138,28 S
+e pl/59 transport-belt 138,29 S
+e pl/60 transport-belt 138,30 S
+e pl/61 transport-belt 138,31 S
+e pl/62 transport-belt 138,32 S
+e pl/63 transport-belt 138,33 S
+e pl/fs splitter 130,19 filter='{"comparator":"=","name":"plastic-bar","quality":"normal"}' output_priority=right
+e st/1 transport-belt 170,3 W
+e st/2 transport-belt 169,3 W
+e st/3 transport-belt 168,3 W
+e st/4 transport-belt 167,3 W
+e st/5 transport-belt 166,3 W
+e st/6 transport-belt 165,3 W
+e st/7 transport-belt 164,3 W
+e st/8 transport-belt 163,3 W
+e st/9 transport-belt 162,3 W
+e st/10 transport-belt 161,3 W
+e st/11 transport-belt 160,3 W
+e st/12 transport-belt 159,3 W
+e st/13 transport-belt 158,3 W
+e st/14 transport-belt 157,3 W
+e st/15 transport-belt 156,3 W
+e st/16 transport-belt 155,3 W
+e st/17 transport-belt 154,3 W
+e st/18 transport-belt 153,3 W
+e st/19 transport-belt 152,3 W
+e st/20 transport-belt 151,3 W
+e st/21 transport-belt 150,3 W
+e st/22 transport-belt 149,3 W
+e st/23 underground-belt 148,3 W ug=in
+e st/24 underground-belt 144,3 W ug=out
+e st/25 transport-belt 143,3 W
+e st/26 transport-belt 142,3 W
+e st/27 transport-belt 141,3 W
+e st/28 transport-belt 140,3 W
+e st/29 transport-belt 139,3 W
+e t/h/2 storage-chest 141,5
+e t/h/hand fast-inserter 141,4 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":800,"first_signal":{"name":"steel-plate","type":"item"}}'

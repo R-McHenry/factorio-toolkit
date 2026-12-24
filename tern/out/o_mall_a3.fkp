@@ -1,0 +1,313 @@
+fkp 3 o_mall_a
+inst am1 module origin 21,39 rot 0 box -1,-3,1,2
+inst am1/c module origin 21,36 rot 0 box 0,0,0,0
+inst am1/c/m literal origin 21,36 rot 0
+inst am1/h literal origin 21,39 rot 0
+inst am1/m module origin 21,39 rot 0 box -1,-1,1,1
+inst am1/m/m literal origin 21,39 rot 0
+inst belt module origin 33,39 rot 0 box -1,-3,1,2
+inst belt/c module origin 33,36 rot 0 box 0,0,0,0
+inst belt/c/m literal origin 33,36 rot 0
+inst belt/h literal origin 33,39 rot 0
+inst belt/m module origin 33,39 rot 0 box -1,-1,1,1
+inst belt/m/m literal origin 33,39 rot 0
+inst belts stack origin 8,42 rot 0
+inst belts/0 module origin 8,42 rot 0 box 0,0,0,1
+inst belts/0/b literal origin 8,42 rot 0
+inst belts/1 module origin 9,42 rot 0 box 0,0,0,1
+inst belts/1/b literal origin 9,42 rot 0
+inst belts/2 module origin 10,42 rot 0 box 0,0,0,1
+inst belts/2/b literal origin 10,42 rot 0
+inst belts/3 module origin 11,42 rot 0 box 0,0,0,1
+inst belts/3/b literal origin 11,42 rot 0
+inst belts/4 module origin 12,42 rot 0 box 0,0,0,1
+inst belts/4/b literal origin 12,42 rot 0
+inst belts/5 module origin 13,42 rot 0 box 0,0,0,1
+inst belts/5/b literal origin 13,42 rot 0
+inst belts/6 module origin 14,42 rot 0 box 0,0,0,1
+inst belts/6/b literal origin 14,42 rot 0
+inst belts/7 module origin 15,42 rot 0 box 0,0,0,1
+inst belts/7/b literal origin 15,42 rot 0
+inst belts/8 module origin 16,42 rot 0 box 0,0,0,1
+inst belts/8/b literal origin 16,42 rot 0
+inst belts/9 module origin 17,42 rot 0 box 0,0,0,1
+inst belts/9/b literal origin 17,42 rot 0
+inst belts/10 module origin 18,42 rot 0 box 0,0,0,1
+inst belts/10/b literal origin 18,42 rot 0
+inst belts/11 module origin 19,42 rot 0 box 0,0,0,1
+inst belts/11/b literal origin 19,42 rot 0
+inst belts/12 module origin 20,42 rot 0 box 0,0,0,1
+inst belts/12/b literal origin 20,42 rot 0
+inst belts/13 module origin 21,42 rot 0 box 0,0,0,1
+inst belts/13/b literal origin 21,42 rot 0
+inst belts/14 module origin 22,42 rot 0 box 0,0,0,1
+inst belts/14/b literal origin 22,42 rot 0
+inst belts/15 module origin 23,42 rot 0 box 0,0,0,1
+inst belts/15/b literal origin 23,42 rot 0
+inst belts/16 module origin 24,42 rot 0 box 0,0,0,1
+inst belts/16/b literal origin 24,42 rot 0
+inst belts/17 module origin 25,42 rot 0 box 0,0,0,1
+inst belts/17/b literal origin 25,42 rot 0
+inst belts/18 module origin 26,42 rot 0 box 0,0,0,1
+inst belts/18/b literal origin 26,42 rot 0
+inst belts/19 module origin 27,42 rot 0 box 0,0,0,1
+inst belts/19/b literal origin 27,42 rot 0
+inst belts/20 module origin 28,42 rot 0 box 0,0,0,1
+inst belts/20/b literal origin 28,42 rot 0
+inst belts/21 module origin 29,42 rot 0 box 0,0,0,1
+inst belts/21/b literal origin 29,42 rot 0
+inst belts/22 module origin 30,42 rot 0 box 0,0,0,1
+inst belts/22/b literal origin 30,42 rot 0
+inst belts/23 module origin 31,42 rot 0 box 0,0,0,1
+inst belts/23/b literal origin 31,42 rot 0
+inst belts/24 module origin 32,42 rot 0 box 0,0,0,1
+inst belts/24/b literal origin 32,42 rot 0
+inst belts/25 module origin 33,42 rot 0 box 0,0,0,1
+inst belts/25/b literal origin 33,42 rot 0
+inst belts/26 module origin 34,42 rot 0 box 0,0,0,1
+inst belts/26/b literal origin 34,42 rot 0
+inst belts/27 module origin 35,42 rot 0 box 0,0,0,1
+inst belts/27/b literal origin 35,42 rot 0
+inst belts/28 module origin 36,42 rot 0 box 0,0,0,1
+inst belts/28/b literal origin 36,42 rot 0
+inst belts/29 module origin 37,42 rot 0 box 0,0,0,1
+inst belts/29/b literal origin 37,42 rot 0
+inst belts/30 module origin 38,42 rot 0 box 0,0,0,1
+inst belts/30/b literal origin 38,42 rot 0
+inst belts/31 module origin 39,42 rot 0 box 0,0,0,1
+inst belts/31/b literal origin 39,42 rot 0
+inst belts/32 module origin 40,42 rot 0 box 0,0,0,1
+inst belts/32/b literal origin 40,42 rot 0
+inst belts/33 module origin 41,42 rot 0 box 0,0,0,1
+inst belts/33/b literal origin 41,42 rot 0
+inst belts/34 module origin 42,42 rot 0 box 0,0,0,1
+inst belts/34/b literal origin 42,42 rot 0
+inst belts/35 module origin 43,42 rot 0 box 0,0,0,1
+inst belts/35/b literal origin 43,42 rot 0
+inst c1 module origin 13,46 rot 2 box -1,-1,1,2
+inst c1/h literal origin 13,46 rot 2
+inst c1/m module origin 13,46 rot 2 box -1,-1,1,1
+inst c1/m/m literal origin 13,46 rot 2
+inst cu module origin 7,47 rot 0 box 0,0,0,0
+inst cu/m literal origin 7,47 rot 0
+inst drill module origin 25,39 rot 0 box -1,-3,1,2
+inst drill/c module origin 25,36 rot 0 box 0,0,0,0
+inst drill/c/m literal origin 25,36 rot 0
+inst drill/h literal origin 25,39 rot 0
+inst drill/m module origin 25,39 rot 0 box -1,-1,1,1
+inst drill/m/m literal origin 25,39 rot 0
+inst g1 module origin 9,39 rot 0 box -1,-1,1,2
+inst g1/h literal origin 9,39 rot 0
+inst g1/m module origin 9,39 rot 0 box -1,-1,1,1
+inst g1/m/m literal origin 9,39 rot 0
+inst g2 module origin 13,39 rot 0 box -1,-1,1,2
+inst g2/h literal origin 13,39 rot 0
+inst g2/m module origin 13,39 rot 0 box -1,-1,1,1
+inst g2/m/m literal origin 13,39 rot 0
+inst head module origin 0,0 rot 0 box 6,42,7,46
+inst head/h literal origin 0,0 rot 0
+inst ins module origin 25,46 rot 2 box -1,-3,1,2
+inst ins/c module origin 25,49 rot 2 box 0,0,0,0
+inst ins/c/m literal origin 25,49 rot 2
+inst ins/h literal origin 25,46 rot 2
+inst ins/m module origin 25,46 rot 2 box -1,-1,1,1
+inst ins/m/m literal origin 25,46 rot 2
+inst p1 module origin 11,46 rot 0 box 0,0,0,0
+inst p1/p literal origin 11,46 rot 0
+inst p2 module origin 15,46 rot 2 box 0,0,0,0
+inst p2/p literal origin 15,46 rot 2
+inst w1 module origin 9,46 rot 2 box -1,-1,1,2
+inst w1/h literal origin 9,46 rot 2
+inst w1/m module origin 9,46 rot 2 box -1,-1,1,1
+inst w1/m/m literal origin 9,46 rot 2
+inst w2 module origin 17,46 rot 2 box -1,-1,1,2
+inst w2/h literal origin 17,46 rot 2
+inst w2/m module origin 17,46 rot 2 box -1,-1,1,1
+inst w2/m/m literal origin 17,46 rot 2
+net belts/mate0.0
+net belts/mate0.1
+net belts/mate0.2
+net belts/mate0.3
+net belts/mate0.4
+net belts/mate0.5
+net belts/mate0.6
+net belts/mate0.7
+net belts/mate0.8
+net belts/mate0.9
+net belts/mate0.10
+net belts/mate0.11
+net belts/mate0.12
+net belts/mate0.13
+net belts/mate0.14
+net belts/mate0.15
+net belts/mate0.16
+net belts/mate0.17
+net belts/mate0.18
+net belts/mate0.19
+net belts/mate0.20
+net belts/mate0.21
+net belts/mate0.22
+net belts/mate0.23
+net belts/mate0.24
+net belts/mate0.25
+net belts/mate0.26
+net belts/mate0.27
+net belts/mate0.28
+net belts/mate0.29
+net belts/mate0.30
+net belts/mate0.31
+net belts/mate0.32
+net belts/mate0.33
+net belts/mate0.34
+net belts/mate1.0
+net belts/mate1.1
+net belts/mate1.2
+net belts/mate1.3
+net belts/mate1.4
+net belts/mate1.5
+net belts/mate1.6
+net belts/mate1.7
+net belts/mate1.8
+net belts/mate1.9
+net belts/mate1.10
+net belts/mate1.11
+net belts/mate1.12
+net belts/mate1.13
+net belts/mate1.14
+net belts/mate1.15
+net belts/mate1.16
+net belts/mate1.17
+net belts/mate1.18
+net belts/mate1.19
+net belts/mate1.20
+net belts/mate1.21
+net belts/mate1.22
+net belts/mate1.23
+net belts/mate1.24
+net belts/mate1.25
+net belts/mate1.26
+net belts/mate1.27
+net belts/mate1.28
+net belts/mate1.29
+net belts/mate1.30
+net belts/mate1.31
+net belts/mate1.32
+net belts/mate1.33
+net belts/mate1.34
+e am1/c/m/m passive-provider-chest 21,36
+e am1/h/far long-handed-inserter 22,41 S
+e am1/h/near fast-inserter 20,41 S
+e am1/h/out inserter 21,37 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"assembling-machine-1","type":"item"}}'
+e am1/m/m/m assembling-machine-1 21,39 recipe=assembling-machine-1
+e belt/c/m/m passive-provider-chest 33,36
+e belt/h/near fast-inserter 32,41 S
+e belt/h/near2 fast-inserter 34,41 S
+e belt/h/out fast-inserter 33,37 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":450,"first_signal":{"name":"transport-belt","type":"item"}}'
+e belt/m/m/m assembling-machine-1 33,39 recipe=transport-belt
+e belts/0/b/1 transport-belt 8,42 E
+e belts/0/b/2 transport-belt 8,43 E
+e belts/1/b/1 transport-belt 9,42 E
+e belts/1/b/2 transport-belt 9,43 E
+e belts/2/b/1 transport-belt 10,42 E
+e belts/2/b/2 transport-belt 10,43 E
+e belts/3/b/1 transport-belt 11,42 E
+e belts/3/b/2 transport-belt 11,43 E
+e belts/4/b/1 transport-belt 12,42 E
+e belts/4/b/2 transport-belt 12,43 E
+e belts/5/b/1 transport-belt 13,42 E
+e belts/5/b/2 transport-belt 13,43 E
+e belts/6/b/1 transport-belt 14,42 E
+e belts/6/b/2 transport-belt 14,43 E
+e belts/7/b/1 transport-belt 15,42 E
+e belts/7/b/2 transport-belt 15,43 E
+e belts/8/b/1 transport-belt 16,42 E
+e belts/8/b/2 transport-belt 16,43 E
+e belts/9/b/1 transport-belt 17,42 E
+e belts/9/b/2 transport-belt 17,43 E
+e belts/10/b/1 transport-belt 18,42 E
+e belts/10/b/2 transport-belt 18,43 E
+e belts/11/b/1 transport-belt 19,42 E
+e belts/11/b/2 transport-belt 19,43 E
+e belts/12/b/1 transport-belt 20,42 E
+e belts/12/b/2 transport-belt 20,43 E
+e belts/13/b/1 transport-belt 21,42 E
+e belts/13/b/2 transport-belt 21,43 E
+e belts/14/b/1 transport-belt 22,42 E
+e belts/14/b/2 transport-belt 22,43 E
+e belts/15/b/1 transport-belt 23,42 E
+e belts/15/b/2 transport-belt 23,43 E
+e belts/16/b/1 transport-belt 24,42 E
+e belts/16/b/2 transport-belt 24,43 E
+e belts/17/b/1 transport-belt 25,42 E
+e belts/17/b/2 transport-belt 25,43 E
+e belts/18/b/1 transport-belt 26,42 E
+e belts/18/b/2 transport-belt 26,43 E
+e belts/19/b/1 transport-belt 27,42 E
+e belts/19/b/2 transport-belt 27,43 E
+e belts/20/b/1 transport-belt 28,42 E
+e belts/20/b/2 transport-belt 28,43 E
+e belts/21/b/1 transport-belt 29,42 E
+e belts/21/b/2 transport-belt 29,43 E
+e belts/22/b/1 transport-belt 30,42 E
+e belts/22/b/2 transport-belt 30,43 E
+e belts/23/b/1 transport-belt 31,42 E
+e belts/23/b/2 transport-belt 31,43 E
+e belts/24/b/1 transport-belt 32,42 E
+e belts/24/b/2 transport-belt 32,43 E
+e belts/25/b/1 transport-belt 33,42 E
+e belts/25/b/2 transport-belt 33,43 E
+e belts/26/b/1 transport-belt 34,42 E
+e belts/26/b/2 transport-belt 34,43 E
+e belts/27/b/1 transport-belt 35,42 E
+e belts/27/b/2 transport-belt 35,43 E
+e belts/28/b/1 transport-belt 36,42 E
+e belts/28/b/2 transport-belt 36,43 E
+e belts/29/b/1 transport-belt 37,42 E
+e belts/29/b/2 transport-belt 37,43 E
+e belts/30/b/1 transport-belt 38,42 E
+e belts/30/b/2 transport-belt 38,43 E
+e belts/31/b/1 transport-belt 39,42 E
+e belts/31/b/2 transport-belt 39,43 E
+e belts/32/b/1 transport-belt 40,42 E
+e belts/32/b/2 transport-belt 40,43 E
+e belts/33/b/1 transport-belt 41,42 E
+e belts/33/b/2 transport-belt 41,43 E
+e belts/34/b/1 transport-belt 42,42 E
+e belts/34/b/2 transport-belt 42,43 E
+e belts/35/b/1 transport-belt 43,42 E
+e belts/35/b/2 transport-belt 43,43 E
+e c1/h/hin long-handed-inserter 14,44
+e c1/h/hout fast-inserter 12,44 S
+e c1/m/m/m assembling-machine-1 13,46 S recipe=electronic-circuit
+e cu/m/m requester-chest 7,47 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e drill/c/m/m passive-provider-chest 25,36
+e drill/h/far long-handed-inserter 26,41 S
+e drill/h/near inserter 24,41 S
+e drill/h/near2 inserter 25,41 S
+e drill/h/out inserter 25,37 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e drill/m/m/m assembling-machine-1 25,39 recipe=electric-mining-drill
+e g1/h/hin fast-inserter 8,41 S
+e g1/h/hout fast-inserter 10,41
+e g1/m/m/m assembling-machine-1 9,39 recipe=iron-gear-wheel
+e g2/h/hin fast-inserter 12,41 S
+e g2/h/hout fast-inserter 14,41
+e g2/m/m/m assembling-machine-1 13,39 recipe=iron-gear-wheel
+e head/h/1 transport-belt 6,42 E
+e head/h/2 transport-belt 7,42 E
+e head/h/3 transport-belt 6,43 E
+e head/h/4 transport-belt 7,43 E
+e head/h/5 transport-belt 7,45
+e head/h/6 transport-belt 7,44
+e head/h/hand fast-inserter 7,46 S
+e ins/c/m/m passive-provider-chest 25,49 S
+e ins/h/far long-handed-inserter 24,44
+e ins/h/near fast-inserter 26,44
+e ins/h/near2 fast-inserter 25,44
+e ins/h/out inserter 25,48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"inserter","type":"item"}}'
+e ins/m/m/m assembling-machine-1 25,46 S recipe=inserter
+e p1/p/hand fast-inserter 11,46 W
+e p2/p/hand inserter 15,46 E
+e w1/h/hin fast-inserter 10,44
+e w1/m/m/m assembling-machine-1 9,46 S recipe=copper-cable
+e w2/h/hin fast-inserter 18,44
+e w2/m/m/m assembling-machine-1 17,46 S recipe=copper-cable

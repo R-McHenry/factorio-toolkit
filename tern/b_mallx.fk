@@ -1,0 +1,27 @@
+# the mall goes on east: three general makers on its belts of gears and circuits and on a third belt of steel and pipe. Fed by robots, thirty of the fifty flew gears and plates to three machines, a refinery took a minute and
+# a half, and the spider waited four minutes for its load
+import Belts2, OnBelt from "mall.fk"
+import SlotA, PipeHead, Spur from "nets.fk"
+param am1 = {sections: [{index: 1, filters: [{index: 1, name: assembling-machine-1, quality: normal, comparator: "=", count: 6}]}]}
+param none = {sections: [{index: 1, filters: []}]}
+gap = Stack<cell=Belts2, n=4, along=a_out> @(44, 42)
+# (the row's three gear makers are eaten bare by its drills, belts and hands: the third slot had none in ten minutes)
+gears = OnBelt<recipe=iron-gear-wheel> @(46, 39)
+# (turrets until the first well flows and refineries can be made)
+s1 = SlotA<recipe=gun-turret, limit=30, req=$none> @(49, 39)
+# (steel and pipes come down the third belt from the east: the pumps' maker stands first on it, or the assemblers' takes every bar)
+s3 = SlotA<recipe=assembling-machine-2, limit=40, req=$am1> @(54, 39)
+s2 = SlotA<recipe=pumpjack, limit=8, req=$none> @(59, 39)
+ph = PipeHead @(64, 39)
+sp = Spur<item=steel-plate> @(64, 70)
+net a1: gap[-1].a_out -> s1.a_in
+net a2: s1.a_out -> s3.a_in
+net a3: s3.a_out -> s2.a_in
+net a4: s2.a_out -> ph.a_in
+net b1: gap[-1].b_out -> s1.b_in
+net b2: s1.b_out -> s3.b_in
+net b3: s3.b_out -> s2.b_in
+net c1: ph.c_out -> s2.c_in
+net c2: s2.c_out -> s3.c_in
+net c3: s3.c_out -> s1.c_in
+net steel: sp.up -> ph.steel_in rate=1/s

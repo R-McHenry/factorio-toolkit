@@ -1,0 +1,26 @@
+# the eastern field again, for circuits alone: a line of copper plates and one of iron, south of the iron patch, into a row of five
+# cells, and a belt home. (Its other copper column went to the platforms' ground and the structures.) (The first field's belt gives four hundred and fifty a minute on its one lane of circuits, and
+# that is what the processing units make: twenty-two a minute)
+import MineN, PlateLine, CirCellN, LaneJoin, Way from "nets.fk"
+port home: out all @(203, 2, w)
+c4 = Stack<cell=MineN, ore=copper-ore, n=3, along=p_out> @(529, -154, rot 2)
+f3 = Stack<cell=MineN, ore=iron-ore, n=3, along=p_out> @(547, -89, rot 2)
+p6 = PlateLine<ore=iron-ore, plate=iron-plate, n=9> @(512, -56)
+p7 = PlateLine<ore=copper-ore, plate=copper-plate, n=12> @(498, -56)
+ra = Stack<cell=CirCellN, n=5, along=cu_out> @(494, -14, rot 2)
+j = LaneJoin<l=electronic-circuit, r=electronic-circuit> @(470, -12)
+w1 = Way<item=all> @(400, -8)
+w2 = Way<item=all> @(300, -4)
+tap = Literal<file="ents/eci2_tap.ent"> @(0, 0)
+port coal: in coal @(422, -118, w)
+w3 = Way<item=coal> @(442, -72, rot 2)
+net ore4: c4[-1].p_out -> p7.ore rate=6/s
+net fe3: f3[-1].p_out -> p6.ore rate=5/s
+net cua: p7.out_w, p7.out_e -> ra[0].cu_in rate=7.5/s
+net fea: p6.out_w, p6.out_e -> ra[0].fe_in rate=5/s
+net oa: ra[0].o_out -> j.r_in rate=5/s
+net home1: j.out -> w1.in
+net home2: w1.out -> w2.in
+net home3: w2.out -> home
+net coal1: coal -> w3.in
+net coal2: w3.out -> p6.coal rate=0.5/s, p7.coal rate=0.6/s

@@ -1,0 +1,3 @@
+fkp 3 m_found
+e m0 assembling-machine-2 164,6 recipe=space-platform-foundation items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m1 assembling-machine-2 178,0 S recipe=space-platform-foundation items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'

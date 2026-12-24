@@ -1,0 +1,22 @@
+# four more makers of rocket fuel: three made four and a half a minute, and a rocket takes fifty. A plant makes the solid fuel and hands it
+# to the machine that adds more oil
+import ChemPlant, Chest from "machines.fk"
+import FluidAsm, TapE from "yard.fk"
+rf1 = FluidAsm<recipe=rocket-fuel> @(89, 79)
+sf1 = ChemPlant<recipe=solid-fuel-from-light-oil> @(93, 79)
+c1 = Chest<entity=passive-provider-chest> @(86, 79)
+h1 = Literal<file="ents/rfcell.ent"> @(89, 79)
+rf2 = FluidAsm<recipe=rocket-fuel> @(89, 83)
+sf2 = ChemPlant<recipe=solid-fuel-from-light-oil> @(93, 83)
+c2 = Chest<entity=passive-provider-chest> @(86, 83)
+h2 = Literal<file="ents/rfcell.ent"> @(89, 83)
+rf3 = FluidAsm<recipe=rocket-fuel> @(89, 89)
+sf3 = ChemPlant<recipe=solid-fuel-from-light-oil> @(93, 89)
+c3 = Chest<entity=passive-provider-chest> @(86, 89)
+h3 = Literal<file="ents/rfcell.ent"> @(89, 89)
+rf4 = FluidAsm<recipe=rocket-fuel> @(89, 93)
+sf4 = ChemPlant<recipe=solid-fuel-from-light-oil> @(93, 93)
+c4 = Chest<entity=passive-provider-chest> @(86, 93)
+h4 = Literal<file="ents/rfcell.ent"> @(89, 93)
+tap = TapE<fluid=light-oil> @(104, 69, rot 2)
+net light: tap.out -> rf1.fl, sf1.in1, rf2.fl, sf2.in1, rf3.fl, sf3.in1, rf4.fl, sf4.in1

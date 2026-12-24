@@ -1,0 +1,73 @@
+transport-belt 85,49 N
+transport-belt 85,48 N
+transport-belt 85,47 N
+transport-belt 85,46 N
+transport-belt 85,45 N
+transport-belt 85,44 N
+transport-belt 85,43 N
+transport-belt 85,42 E
+transport-belt 86,42 E
+transport-belt 87,42 E
+transport-belt 88,42 E
+transport-belt 89,42 E
+transport-belt 90,42 E
+underground-belt 91,42 E ug=in
+underground-belt 93,42 E ug=out
+transport-belt 94,42 N
+transport-belt 94,41 N
+transport-belt 94,40 N
+transport-belt 94,39 N
+transport-belt 94,38 N
+transport-belt 94,37 N
+transport-belt 94,36 N
+transport-belt 94,35 N
+transport-belt 94,34 N
+transport-belt 93,33 E
+transport-belt 94,33 E
+underground-belt 95,33 E ug=in
+underground-belt 99,33 E ug=out
+transport-belt 100,33 E
+transport-belt 101,33 E
+transport-belt 102,33 E
+transport-belt 103,33 E
+transport-belt 104,33 E
+transport-belt 105,33 E
+transport-belt 106,33 E
+transport-belt 107,33 E
+transport-belt 108,33 E
+transport-belt 109,33 E
+underground-belt 110,33 E ug=in
+underground-belt 114,33 E ug=out
+transport-belt 115,33 E
+transport-belt 116,33 E
+transport-belt 117,33 E
+transport-belt 118,33 E
+transport-belt 119,33 E
+transport-belt 120,33 E
+transport-belt 121,33 E
+transport-belt 122,33 E
+transport-belt 123,33 E
+transport-belt 124,33 E
+transport-belt 125,33 S
+transport-belt 125,34 S
+transport-belt 125,35 S
+transport-belt 125,36 S
+transport-belt 125,37 S
+transport-belt 125,38 S
+underground-belt 125,39 S ug=in
+underground-belt 125,41 S ug=out
+transport-belt 125,42 W
+transport-belt 124,42 W
+transport-belt 123,42 W
+transport-belt 122,42 W
+transport-belt 121,42 W
+transport-belt 120,42 W
+transport-belt 119,42 W
+transport-belt 118,42 W
+transport-belt 117,42 W
+transport-belt 116,42 W
+transport-belt 115,42 W
+transport-belt 114,42 W
+transport-belt 113,42 W
+transport-belt 112,42 W
+transport-belt 111,42 W

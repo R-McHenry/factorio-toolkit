@@ -1,0 +1,4 @@
+local s=game.surfaces[1] local o={} for _,e in pairs(s.find_entities_filtered{name={'requester-chest','buffer-chest'}}) do local r='' local p=e.get_requester_point() if p then for _,c in pairs(p.sections) do for _,f in pairs(c.filters) do if f.value then r=r..' '..(f.value.name)..'='..(f.min or 0) end end end end rcon.print(math.floor(e.position.x)..','..math.floor(e.position.y)..r) end
+for _,e in pairs(s.find_entities_filtered{type='entity-ghost',ghost_name='requester-chest'}) do rcon.print('GHOST '..math.floor(e.position.x)..','..math.floor(e.position.y)) end
+for _,e in pairs(s.find_entities_filtered{type={'logistic-container','container'}}) do local n=e.get_item_count('requester-chest') if n>0 then rcon.print('in '..e.name..' '..math.floor(e.position.x)..','..math.floor(e.position.y)..' '..n) end end
+local sp=s.find_entities_filtered{name={'kit-spider','spidertron'}}[1] if sp then rcon.print('spider holds '..sp.get_item_count('requester-chest')) end

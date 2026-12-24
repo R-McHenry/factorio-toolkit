@@ -1,0 +1,10 @@
+from ship0
+[ a: paste out/nil.fkp @0,0 ghosts
+  when built a
+  warn "nil is built"
+  at +5s
+  b: paste out/nil.fkp @0,0 ghosts
+  when built b or time >= 100h
+  warn "again"
+]
+end +20s

@@ -1,0 +1,47 @@
+# opening.fk: what the kit builds in its first minute. The plant, a second roboport by the iron,
+# two kilns for the kit's ore, two kilns with burner drills on the ore, coal and stone drills,
+# and three robot-fed machines.
+import Furnace, BurnerDrill, Chest, Assembler, Lab from "machines.fk"
+import StarterPlant, OffshorePump from "power.fk"
+
+# four furnaces round one provider chest: plates go straight from furnace to network
+module Kiln<recipe, fuel = coal, chest = passive-provider-chest> box (-3, -3) (3, 3) {
+  h = Literal<file="ents/kiln.ent"> @(0, 0)
+  c = Chest<entity=$chest> @(0, 0)
+  n = Furnace<recipe=$recipe, fuel=$fuel> @(0, -2)
+  s = Furnace<recipe=$recipe, fuel=$fuel> @(0, 3)
+  e = Furnace<recipe=$recipe, fuel=$fuel> @(3, 0)
+  w = Furnace<recipe=$recipe, fuel=$fuel> @(-2, 0)
+}
+
+# a kiln with a burner drill dropping ore into each furnace
+module MineKiln<recipe, ore, fuel = coal> box (-5, -5) (5, 5) {
+  k = Kiln<recipe=$recipe, fuel=$fuel> @(0, 0)
+  dn = BurnerDrill<item=$ore, fuel=$fuel> @(-1, -5, rot 2)
+  ds = BurnerDrill<item=$ore, fuel=$fuel> @(0, 5)
+  de = BurnerDrill<item=$ore, fuel=$fuel> @(4, 0, rot 3)
+  dw = BurnerDrill<item=$ore, fuel=$fuel> @(-4, -1, rot 1)
+}
+
+# burner drills dropping straight into a provider chest: north and south of it
+module Pit2<ore, fuel = coal> box (-1, -2) (0, 2) {
+  c = Chest<entity=passive-provider-chest> @(0, 0)
+  dn = BurnerDrill<item=$ore, fuel=$fuel> @(-1, -2, rot 2)
+  ds = BurnerDrill<item=$ore, fuel=$fuel> @(1, 2)
+}
+
+# one machine fed by robots, its product in a provider
+module Maker<recipe, entity = assembling-machine-1> box (0, -1) (6, 1) {
+  h = Literal<file="ents/maker.ent"> @(0, 0)
+  req = Chest<entity=requester-chest> @(0, 0)
+  m = Assembler<entity=$entity, recipe=$recipe> @(3, 0)
+  out = Chest<entity=passive-provider-chest> @(6, 0)
+}
+
+plant = StarterPlant @(-12, -14)
+pump = OffshorePump @(-33, -33, rot 0)
+net water: pump.out -> plant.water
+
+m1 = Maker<recipe=iron-gear-wheel> @(12, -7)
+m2 = Maker<recipe=copper-cable> @(12, -4)
+m3 = Maker<recipe=stone-furnace> @(12, -1)

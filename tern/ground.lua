@@ -1,0 +1,1 @@
+local s=game.surfaces[ARGS.words[1]] local g={} for _,e in pairs(s.find_entities_filtered{name='item-on-ground'}) do g[e.stack.name]=(g[e.stack.name] or 0)+e.stack.count end rcon.print(serpent.line(g))

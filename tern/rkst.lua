@@ -1,0 +1,1 @@
+local s=game.surfaces.nauvis local c=s.find_entities_filtered{name={"storage-chest","passive-provider-chest"},position={27,45},radius=20} local n=300 for _,k in pairs(c) do if n>0 then n=n-k.insert{name="rocket",count=n} end end rcon.print("left "..n.." chests "..#c)

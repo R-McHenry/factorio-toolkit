@@ -1,0 +1,3 @@
+fkp 3 b_prio
+inst s literal origin 0,0 rot 0
+e s/1 splitter -4,33 E output_priority=right

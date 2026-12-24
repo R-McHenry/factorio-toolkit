@@ -1,0 +1,12 @@
+fkp 3 b_fuelc
+inst c module origin 85,66 rot 0 box 0,0,0,0
+inst c2 module origin 85,70 rot 0 box 0,0,0,0
+inst c2/m literal origin 85,70 rot 0
+inst c3 module origin 85,74 rot 0 box 0,0,0,0
+inst c3/m literal origin 85,74 rot 0
+inst c/m literal origin 85,66 rot 0
+cover power
+cover stands
+e c2/m/m passive-provider-chest 85,70
+e c3/m/m passive-provider-chest 85,74
+e c/m/m passive-provider-chest 85,66

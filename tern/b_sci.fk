@@ -1,0 +1,19 @@
+# the red and green science row. Belt A (y=15) iron | gears, belt B (y=16) circuits | copper; gears,
+# belts and inserters on the north side, red packs on the south, green packs round belt G (y=8);
+# the packs meet on the road at x=77, green on its west lane, red on its east
+import Gear3, RowMake, RowMake2, One, BeltE from "science.fk"
+param mk = assembling-machine-1
+inn = Literal<file="ents/sci_in.ent"> @(0, 0)
+a = Stack<cell=BeltE, n=38> @(34, 15)
+b = Stack<cell=BeltE, n=38> @(34, 16)
+# (their hands are fast, in and out: a plain one swings fifty times a minute, and three of them held green at fifty)
+g1 = Gear3<entity=$mk, hand=fast-inserter, back=fast-inserter> @(36, 12)
+g2 = Gear3<entity=$mk, hand=fast-inserter, back=fast-inserter> @(40, 12)
+g3 = Gear3<entity=$mk, hand=fast-inserter, back=fast-inserter> @(44, 12)
+belt = RowMake2<entity=$mk, recipe=transport-belt, far=inserter> @(48, 12)
+ins = RowMake2<entity=$mk, recipe=inserter, near=fast-inserter, out=long-handed-inserter> @(52, 12)
+gb = Literal<file="ents/sci_g.ent"> @(0, 0)
+red = Stack<cell=RowMake, entity=$mk, recipe=automation-science-pack, dir=W, n=11, along=w> @(36, 19, rot 2)
+greenn = Stack<cell=One, entity=$mk, recipe=logistic-science-pack, n=6> @(54, 5)
+greens = Stack<cell=One, entity=$mk, recipe=logistic-science-pack, dir=W, n=6, along=w> @(57, 11, rot 2)
+out = Literal<file="ents/sci_out.ent"> @(0, 0)

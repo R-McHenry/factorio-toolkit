@@ -1,0 +1,164 @@
+fkp 3 o_kilnline
+inst kilns stack origin -9,68 rot 0
+inst kilns/0 module origin -9,68 rot 0 box -5,-1,5,0
+inst kilns/0/b literal origin -9,68 rot 0
+inst kilns/0/de module origin -4,67 rot 3 box -1,-1,0,0
+inst kilns/0/de/m literal origin -4,67 rot 3
+inst kilns/0/dw module origin -14,68 rot 1 box -1,-1,0,0
+inst kilns/0/dw/m literal origin -14,68 rot 1
+inst kilns/0/fe module origin -6,68 rot 0 box -1,-1,0,0
+inst kilns/0/fe/m literal origin -6,68 rot 0
+inst kilns/0/fw module origin -11,68 rot 0 box -1,-1,0,0
+inst kilns/0/fw/m literal origin -11,68 rot 0
+inst kilns/1 module origin -9,70 rot 0 box -5,-1,5,0
+inst kilns/1/b literal origin -9,70 rot 0
+inst kilns/1/de module origin -4,69 rot 3 box -1,-1,0,0
+inst kilns/1/de/m literal origin -4,69 rot 3
+inst kilns/1/dw module origin -14,70 rot 1 box -1,-1,0,0
+inst kilns/1/dw/m literal origin -14,70 rot 1
+inst kilns/1/fe module origin -6,70 rot 0 box -1,-1,0,0
+inst kilns/1/fe/m literal origin -6,70 rot 0
+inst kilns/1/fw module origin -11,70 rot 0 box -1,-1,0,0
+inst kilns/1/fw/m literal origin -11,70 rot 0
+inst kilns/2 module origin -9,72 rot 0 box -5,-1,5,0
+inst kilns/2/b literal origin -9,72 rot 0
+inst kilns/2/de module origin -4,71 rot 3 box -1,-1,0,0
+inst kilns/2/de/m literal origin -4,71 rot 3
+inst kilns/2/dw module origin -14,72 rot 1 box -1,-1,0,0
+inst kilns/2/dw/m literal origin -14,72 rot 1
+inst kilns/2/fe module origin -6,72 rot 0 box -1,-1,0,0
+inst kilns/2/fe/m literal origin -6,72 rot 0
+inst kilns/2/fw module origin -11,72 rot 0 box -1,-1,0,0
+inst kilns/2/fw/m literal origin -11,72 rot 0
+inst kilns/3 module origin -9,74 rot 0 box -5,-1,5,0
+inst kilns/3/b literal origin -9,74 rot 0
+inst kilns/3/de module origin -4,73 rot 3 box -1,-1,0,0
+inst kilns/3/de/m literal origin -4,73 rot 3
+inst kilns/3/dw module origin -14,74 rot 1 box -1,-1,0,0
+inst kilns/3/dw/m literal origin -14,74 rot 1
+inst kilns/3/fe module origin -6,74 rot 0 box -1,-1,0,0
+inst kilns/3/fe/m literal origin -6,74 rot 0
+inst kilns/3/fw module origin -11,74 rot 0 box -1,-1,0,0
+inst kilns/3/fw/m literal origin -11,74 rot 0
+inst kilns/4 module origin -9,76 rot 0 box -5,-1,5,0
+inst kilns/4/b literal origin -9,76 rot 0
+inst kilns/4/de module origin -4,75 rot 3 box -1,-1,0,0
+inst kilns/4/de/m literal origin -4,75 rot 3
+inst kilns/4/dw module origin -14,76 rot 1 box -1,-1,0,0
+inst kilns/4/dw/m literal origin -14,76 rot 1
+inst kilns/4/fe module origin -6,76 rot 0 box -1,-1,0,0
+inst kilns/4/fe/m literal origin -6,76 rot 0
+inst kilns/4/fw module origin -11,76 rot 0 box -1,-1,0,0
+inst kilns/4/fw/m literal origin -11,76 rot 0
+inst kilns/5 module origin -9,78 rot 0 box -5,-1,5,0
+inst kilns/5/b literal origin -9,78 rot 0
+inst kilns/5/de module origin -4,77 rot 3 box -1,-1,0,0
+inst kilns/5/de/m literal origin -4,77 rot 3
+inst kilns/5/dw module origin -14,78 rot 1 box -1,-1,0,0
+inst kilns/5/dw/m literal origin -14,78 rot 1
+inst kilns/5/fe module origin -6,78 rot 0 box -1,-1,0,0
+inst kilns/5/fe/m literal origin -6,78 rot 0
+inst kilns/5/fw module origin -11,78 rot 0 box -1,-1,0,0
+inst kilns/5/fw/m literal origin -11,78 rot 0
+inst kilns/6 module origin -9,80 rot 0 box -5,-1,5,0
+inst kilns/6/b literal origin -9,80 rot 0
+inst kilns/6/de module origin -4,79 rot 3 box -1,-1,0,0
+inst kilns/6/de/m literal origin -4,79 rot 3
+inst kilns/6/dw module origin -14,80 rot 1 box -1,-1,0,0
+inst kilns/6/dw/m literal origin -14,80 rot 1
+inst kilns/6/fe module origin -6,80 rot 0 box -1,-1,0,0
+inst kilns/6/fe/m literal origin -6,80 rot 0
+inst kilns/6/fw module origin -11,80 rot 0 box -1,-1,0,0
+inst kilns/6/fw/m literal origin -11,80 rot 0
+inst kilns/7 module origin -9,82 rot 0 box -5,-1,5,0
+inst kilns/7/b literal origin -9,82 rot 0
+inst kilns/7/de module origin -4,81 rot 3 box -1,-1,0,0
+inst kilns/7/de/m literal origin -4,81 rot 3
+inst kilns/7/dw module origin -14,82 rot 1 box -1,-1,0,0
+inst kilns/7/dw/m literal origin -14,82 rot 1
+inst kilns/7/fe module origin -6,82 rot 0 box -1,-1,0,0
+inst kilns/7/fe/m literal origin -6,82 rot 0
+inst kilns/7/fw module origin -11,82 rot 0 box -1,-1,0,0
+inst kilns/7/fw/m literal origin -11,82 rot 0
+inst kilns/8 module origin -9,84 rot 0 box -5,-1,5,0
+inst kilns/8/b literal origin -9,84 rot 0
+inst kilns/8/de module origin -4,83 rot 3 box -1,-1,0,0
+inst kilns/8/de/m literal origin -4,83 rot 3
+inst kilns/8/dw module origin -14,84 rot 1 box -1,-1,0,0
+inst kilns/8/dw/m literal origin -14,84 rot 1
+inst kilns/8/fe module origin -6,84 rot 0 box -1,-1,0,0
+inst kilns/8/fe/m literal origin -6,84 rot 0
+inst kilns/8/fw module origin -11,84 rot 0 box -1,-1,0,0
+inst kilns/8/fw/m literal origin -11,84 rot 0
+inst kilns/9 module origin -9,86 rot 0 box -5,-1,5,0
+inst kilns/9/b literal origin -9,86 rot 0
+inst kilns/9/de module origin -4,85 rot 3 box -1,-1,0,0
+inst kilns/9/de/m literal origin -4,85 rot 3
+inst kilns/9/dw module origin -14,86 rot 1 box -1,-1,0,0
+inst kilns/9/dw/m literal origin -14,86 rot 1
+inst kilns/9/fe module origin -6,86 rot 0 box -1,-1,0,0
+inst kilns/9/fe/m literal origin -6,86 rot 0
+inst kilns/9/fw module origin -11,86 rot 0 box -1,-1,0,0
+inst kilns/9/fw/m literal origin -11,86 rot 0
+inst road module origin 0,0 rot 0 box -9,33,7,66
+inst road/r literal origin 0,0 rot 0
+net kilns/0/p
+net kilns/1/p
+net kilns/2/p
+net kilns/3/p
+net kilns/4/p
+net kilns/5/p
+net kilns/6/p
+net kilns/7/p
+net kilns/8/p
+net kilns/9/p
+net kilns/mate0.0
+net kilns/mate0.1
+net kilns/mate0.2
+net kilns/mate0.3
+net kilns/mate0.4
+net kilns/mate0.5
+net kilns/mate0.6
+net kilns/mate0.7
+net kilns/mate0.8
+cover power
+e kilns/0/de/m/m burner-mining-drill -4,67 W fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/0/dw/m/m burner-mining-drill -14,68 E fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/0/fe/m/m stone-furnace -6,68 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/0/fw/m/m stone-furnace -11,68 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/1/de/m/m burner-mining-drill -4,69 W fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/1/dw/m/m burner-mining-drill -14,70 E fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/1/fe/m/m stone-furnace -6,70 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/1/fw/m/m stone-furnace -11,70 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/2/de/m/m burner-mining-drill -4,71 W fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/2/dw/m/m burner-mining-drill -14,72 E fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/2/fe/m/m stone-furnace -6,72 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/2/fw/m/m stone-furnace -11,72 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/3/de/m/m burner-mining-drill -4,73 W fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/3/dw/m/m burner-mining-drill -14,74 E fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/3/fe/m/m stone-furnace -6,74 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/3/fw/m/m stone-furnace -11,74 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/4/de/m/m burner-mining-drill -4,75 W fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/4/dw/m/m burner-mining-drill -14,76 E fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/4/fe/m/m stone-furnace -6,76 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/4/fw/m/m stone-furnace -11,76 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/5/de/m/m burner-mining-drill -4,77 W fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/5/dw/m/m burner-mining-drill -14,78 E fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/5/fe/m/m stone-furnace -6,78 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/5/fw/m/m stone-furnace -11,78 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/6/de/m/m burner-mining-drill -4,79 W fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/6/dw/m/m burner-mining-drill -14,80 E fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/6/fe/m/m stone-furnace -6,80 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/6/fw/m/m stone-furnace -11,80 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/7/de/m/m burner-mining-drill -4,81 W fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/7/dw/m/m burner-mining-drill -14,82 E fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/7/fe/m/m stone-furnace -6,82 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/7/fw/m/m stone-furnace -11,82 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/8/de/m/m burner-mining-drill -4,83 W fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/8/dw/m/m burner-mining-drill -14,84 E fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/8/fe/m/m stone-furnace -6,84 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/8/fw/m/m stone-furnace -11,84 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/9/de/m/m burner-mining-drill -4,85 W fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/9/dw/m/m burner-mining-drill -14,86 E fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=iron-ore
+e kilns/9/fe/m/m stone-furnace -6,86 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e kilns/9/fw/m/m stone-furnace -11,86 recipe=iron-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'

@@ -1,0 +1,5 @@
+# two rows of the kiln line: the plate belt north, a hand from each furnace onto it
+transport-belt 0,0 N
+transport-belt 0,-1 N
+hw: inserter -1,0 W
+he: inserter 1,0 E

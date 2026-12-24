@@ -1,0 +1,10 @@
+fkp 3 sweep_b1
+inst t literal origin 0,0 rot 0
+e t/1 gun-turret 82,-265 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e t/2 gun-turret 86,-265 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e t/3 gun-turret 90,-265 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e t/4 gun-turret 94,-265 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e t/5 gun-turret 98,-265 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e t/6 gun-turret 84,-262 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e t/7 gun-turret 88,-262 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'
+e t/8 gun-turret 92,-262 items='[{"id":{"name":"firearm-magazine"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":10}]}}]'

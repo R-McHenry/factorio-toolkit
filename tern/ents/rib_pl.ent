@@ -1,0 +1,63 @@
+fs: splitter 130,19 N
+transport-belt 123,24 E
+underground-belt 124,24 E ug=in
+underground-belt 129,24 E ug=out
+transport-belt 130,24 N
+underground-belt 130,23 N ug=in
+underground-belt 130,20 N ug=out
+transport-belt 130,18 N
+transport-belt 130,17 N
+transport-belt 130,16 N
+transport-belt 130,15 N
+transport-belt 130,14 N
+transport-belt 130,13 N
+transport-belt 130,12 N
+transport-belt 130,11 N
+transport-belt 130,10 N
+transport-belt 130,9 N
+transport-belt 130,8 N
+transport-belt 130,7 N
+transport-belt 130,6 N
+transport-belt 130,5 N
+transport-belt 130,4 N
+transport-belt 130,3 N
+transport-belt 130,2 E
+transport-belt 131,2 E
+transport-belt 132,2 E
+transport-belt 133,2 E
+transport-belt 134,2 E
+transport-belt 135,2 E
+transport-belt 136,2 E
+transport-belt 137,2 E
+transport-belt 138,2 S
+transport-belt 138,3 S
+transport-belt 138,4 S
+transport-belt 138,5 S
+transport-belt 138,6 S
+transport-belt 138,7 S
+transport-belt 138,8 S
+transport-belt 138,9 S
+transport-belt 138,10 S
+transport-belt 138,11 S
+transport-belt 138,12 S
+transport-belt 138,13 S
+transport-belt 138,14 S
+transport-belt 138,15 S
+transport-belt 138,16 S
+transport-belt 138,17 S
+transport-belt 138,18 S
+transport-belt 138,19 S
+transport-belt 138,20 S
+transport-belt 138,21 S
+transport-belt 138,22 S
+transport-belt 138,23 S
+transport-belt 138,24 S
+transport-belt 138,25 S
+transport-belt 138,26 S
+transport-belt 138,27 S
+transport-belt 138,28 S
+transport-belt 138,29 S
+transport-belt 138,30 S
+transport-belt 138,31 S
+transport-belt 138,32 S
+transport-belt 138,33 S

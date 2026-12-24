@@ -1,0 +1,3 @@
+# four more drills on the east end of the coal row
+import MineCell from "grow.fk"
+row = Stack<cell=MineCell, ore=coal, n=1, along=s> @(51, 53, rot 3)

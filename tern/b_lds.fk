@@ -1,0 +1,7 @@
+# low density structures at the west end of the advanced circuits' two belts: copper off y=23, plastic
+# off y=24; the two steel plates each takes come by robot
+import Assembler, Chest, Requester from "machines.fk"
+m = Assembler<entity=assembling-machine-2, recipe=low-density-structure> @(94, 27)
+c = Chest<entity=passive-provider-chest> @(93, 30)
+r = Requester<item=steel-plate, count=40> @(94, 30)
+h = Literal<file="ents/lds_hands.ent"> @(0, 0)

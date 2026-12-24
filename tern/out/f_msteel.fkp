@@ -1,0 +1,13 @@
+fkp 3 b_msteel
+inst f1 module origin -3,49 rot 0 box -1,-1,0,0
+inst f1/m literal origin -3,49 rot 0
+inst f2 module origin -3,51 rot 0 box -1,-1,0,0
+inst f2/m literal origin -3,51 rot 0
+inst f3 module origin -3,53 rot 0 box -1,-1,0,0
+inst f3/m literal origin -3,53 rot 0
+inst l literal origin 0,0 rot 0
+cover power
+cover stands
+e f1/m/m stone-furnace -3,49 recipe=steel-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e f2/m/m stone-furnace -3,51 recipe=steel-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'
+e f3/m/m stone-furnace -3,53 recipe=steel-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]'

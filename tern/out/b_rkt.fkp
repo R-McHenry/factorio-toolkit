@@ -1,0 +1,55 @@
+fkp 3 b_rkt
+inst eec module origin 123,30 rot 0 box 0,0,0,0
+inst eec/m literal origin 123,30 rot 0
+inst h literal origin 0,0 rot 0
+inst puc module origin 116,37 rot 0 box 0,0,0,0
+inst puc/m literal origin 116,37 rot 0
+cover power
+cover stands
+w 0 copper +stands/p372 +stands/p374
+w 0 copper +stands/p372 +stands/p375
+w 0 copper +stands/p372 +stands/p377
+w 0 copper +stands/p372 +stands/p378
+w 0 copper +stands/p372 +stands/p400
+w 0 copper +stands/p374 +stands/p401
+w 0 copper +stands/p377 +stands/p381
+w 0 copper +stands/p377 h/9
+w 0 copper +stands/p379 +stands/p380
+w 0 copper +stands/p379 +stands/p623
+w 0 copper +stands/p380 +stands/p381
+w 0 copper +stands/p380 h/10
+w 0 copper +stands/p381 +stands/p384
+w 0 copper +stands/p381 +stands/p402
+w 0 copper +stands/p382 +stands/p386
+w 0 copper +stands/p382 +stands/p387
+w 0 copper +stands/p384 +stands/p387
+w 0 copper +stands/p399 +stands/p400
+e +stands/p372 small-electric-pole 110,43
+e +stands/p374 small-electric-pole 106,37
+e +stands/p375 small-electric-pole 104,44
+e +stands/p377 small-electric-pole 116,39
+e +stands/p378 small-electric-pole 110,46
+e +stands/p379 small-electric-pole 126,42
+e +stands/p380 small-electric-pole 124,41
+e +stands/p381 small-electric-pole 121,35
+e +stands/p382 small-electric-pole 110,31
+e +stands/p384 small-electric-pole 117,32
+e +stands/p386 small-electric-pole 106,31
+e +stands/p387 small-electric-pole 113,32
+e +stands/p399 small-electric-pole 119,43
+e +stands/p400 small-electric-pole 114,43
+e +stands/p401 small-electric-pole 111,37
+e +stands/p402 small-electric-pole 123,31
+e +stands/p623 small-electric-pole 132,38
+e eec/m/m passive-provider-chest 123,30
+e h/1 inserter 112,35
+e h/2 inserter 112,39 S
+e h/3 inserter 114,39 S
+e h/4 inserter 115,37 W
+e h/5 inserter 120,35
+e h/6 fast-inserter 118,39 S
+e h/7 inserter 117,37 E
+e h/9 small-electric-pole 116,38
+e h/10 medium-electric-pole 124,39
+e h/eeo inserter 122,30 W
+e puc/m/m passive-provider-chest 116,37

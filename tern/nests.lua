@@ -1,0 +1,1 @@
+local s=game.surfaces[1] local t={} for _,e in pairs(s.find_entities_filtered{type={'unit-spawner'},force='enemy'}) do t[#t+1]=math.floor(e.position.x)..','..math.floor(e.position.y) end table.sort(t) rcon.print(table.concat(t,' '))

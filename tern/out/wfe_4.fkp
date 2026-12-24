@@ -1,0 +1,56 @@
+fkp 3 b_wfe
+inst m1 stack origin -154,73 rot 2
+inst m1/0 module origin -154,73 rot 2 box -3,-6,3,0
+inst m1/0/c literal origin -154,73 rot 2
+inst m1/1 module origin -154,80 rot 2 box -3,-6,3,0
+inst m1/1/c literal origin -154,80 rot 2
+inst m2 stack origin -145,73 rot 2
+inst m2/0 module origin -145,73 rot 2 box -3,-6,3,0
+inst m2/0/c literal origin -145,73 rot 2
+inst m2/1 module origin -145,80 rot 2 box -3,-6,3,0
+inst m2/1/c literal origin -145,80 rot 2
+inst ore literal origin 0,0 rot 0
+inst poles literal origin 0,0 rot 0
+net m1/mate0.0
+net m2/mate0.0
+cover power
+cover stands
+w 0 copper +stands/poles_12 poles/13
+w 0 copper poles/13 poles/14
+w 0 copper poles/14 poles/15
+w 0 copper poles/15 poles/16
+e +stands/poles_12 small-electric-pole -73,89
+e ore/90 transport-belt -71,90 E
+e ore/91 transport-belt -70,90 E
+e ore/92 transport-belt -69,90 E
+e ore/93 transport-belt -68,90 E
+e ore/94 transport-belt -67,90 E
+e ore/95 transport-belt -66,90 E
+e ore/96 transport-belt -65,90 E
+e ore/97 transport-belt -64,90 E
+e ore/98 transport-belt -63,90 E
+e ore/99 transport-belt -62,90 E
+e ore/100 transport-belt -61,90 E
+e ore/101 transport-belt -60,90 E
+e ore/102 transport-belt -59,90 E
+e ore/103 transport-belt -58,90 E
+e ore/104 transport-belt -57,90 E
+e ore/105 transport-belt -56,90 E
+e ore/106 transport-belt -55,90 E
+e ore/107 transport-belt -54,90 E
+e ore/108 transport-belt -53,90 E
+e ore/109 transport-belt -52,90 E
+e ore/110 transport-belt -51,90 E
+e ore/111 transport-belt -50,90 E
+e ore/112 transport-belt -49,90 E
+e ore/113 transport-belt -48,90 E
+e ore/114 transport-belt -47,90 E
+e ore/115 transport-belt -46,90 E
+e ore/116 transport-belt -45,90 E
+e ore/117 transport-belt -44,90 E
+e ore/118 transport-belt -43,90 E
+e ore/119 transport-belt -42,90 E
+e poles/13 small-electric-pole -66,89
+e poles/14 small-electric-pole -59,89
+e poles/15 small-electric-pole -52,89
+e poles/16 small-electric-pole -45,89

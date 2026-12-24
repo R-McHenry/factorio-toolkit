@@ -1,0 +1,49 @@
+fkp 3 b_silomk
+inst con module origin 123,7 rot 0 box 0,0,0,0
+inst con/m literal origin 123,7 rot 0
+inst out module origin 87,51 rot 0 box 0,0,0,0
+inst out/m literal origin 87,51 rot 0
+inst rs literal origin 0,0 rot 0
+inst s module origin 87,54 rot 0 box -1,-1,1,1
+inst s/m literal origin 87,54 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p342
+w 0 copper +power/p1 +stands/p287
+w 0 copper +stands/p251 +stands/p254
+w 0 copper +stands/p254 +stands/p267
+w 0 copper +stands/p259 +stands/p261
+w 0 copper +stands/p261 +stands/p342
+w 0 copper +stands/p282 +stands/p287
+w 0 copper +stands/p282 +stands/p339
+w 0 copper +stands/p282 +stands/p344
+w 0 copper +stands/p287 +stands/p288
+w 0 copper +stands/p288 +stands/p289
+w 0 copper +stands/p338 +stands/p344
+e +power/p0 small-electric-pole 121,6 power=0
+e +power/p1 small-electric-pole 91,53 power=0
+e +stands/p251 medium-electric-pole 111,18
+e +stands/p254 medium-electric-pole 117,18
+e +stands/p259 medium-electric-pole 111,9
+e +stands/p261 medium-electric-pole 119,9
+e +stands/p267 medium-electric-pole 119,18
+e +stands/p282 small-electric-pole 101,52
+e +stands/p287 small-electric-pole 94,52
+e +stands/p288 small-electric-pole 88,51
+e +stands/p289 small-electric-pole 81,51
+e +stands/p291 small-electric-pole 83,41
+e +stands/p325 small-electric-pole 102,43
+e +stands/p338 small-electric-pole 99,64
+e +stands/p339 small-electric-pole 98,51
+e +stands/p342 small-electric-pole 120,7
+e +stands/p344 small-electric-pole 100,58
+e +stands/p356 small-electric-pole 91,45
+e con/m/m passive-provider-chest 123,7
+e out/m/m passive-provider-chest 87,51
+e rs/1 fast-inserter 89,54 E
+e rs/2 inserter 87,52 S
+e rs/3 requester-chest 90,54 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":200},{"index":2,"name":"electric-engine-unit","quality":"normal","comparator":"=","count":200},{"index":3,"name":"pipe","quality":"normal","comparator":"=","count":100},{"index":4,"name":"concrete","quality":"normal","comparator":"=","count":1000},{"index":5,"name":"steel-plate","quality":"normal","comparator":"=","count":1000}]}]}'
+e rs/4 inserter 121,4 W
+e rs/5 inserter 123,6
+e rs/6 requester-chest 120,4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone-brick","quality":"normal","comparator":"=","count":50},{"index":2,"name":"iron-ore","quality":"normal","comparator":"=","count":20}]}]}'
+e s/m/m assembling-machine-2 87,54 recipe=rocket-silo

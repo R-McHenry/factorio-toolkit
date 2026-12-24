@@ -1,0 +1,2 @@
+# the iron road's fork again, with a setting: the mall's branch first, what it leaves to the science row
+s = Literal<file="ents/prio.ent"> @(0, 0)

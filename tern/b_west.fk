@@ -1,0 +1,12 @@
+# the west side: rounds are made at the end of the circuit block's iron belt and ride to two batteries, sixteen guns; a band
+# of mines lies before the southern one
+import GunCell from "nets.fk"
+import MineBand from "defence.fk"
+import Assembler from "machines.fk"
+port iron: in iron-plate @(-35, 20, eL) rate=1/s
+mag = Assembler<entity=assembling-machine-1, recipe=firearm-magazine> @(-38, 19)
+a = Stack<cell=GunCell, n=4, along=r_out> @(-43, 16, rot 2)
+c = Stack<cell=GunCell, n=4, along=r_out> @(-43, 49)
+net iron: iron -> mag.feed
+net rounds: mag.take -> a[0].r_in, c[0].r_in
+mines = MineBand @(-43, 58, rot 1)

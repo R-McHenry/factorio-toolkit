@@ -1,0 +1,5 @@
+# a belt of rounds between two guns, a hand to each
+$belt 0,-1 S
+$belt 0,0 S
+$hand -1,0 E
+$hand 1,0 W

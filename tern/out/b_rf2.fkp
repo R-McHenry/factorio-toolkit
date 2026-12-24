@@ -1,0 +1,127 @@
+fkp 3 b_rf2
+inst c1 module origin 86,79 rot 0 box 0,0,0,0
+inst c1/m literal origin 86,79 rot 0
+inst c2 module origin 86,83 rot 0 box 0,0,0,0
+inst c2/m literal origin 86,83 rot 0
+inst c3 module origin 86,89 rot 0 box 0,0,0,0
+inst c3/m literal origin 86,89 rot 0
+inst c4 module origin 86,93 rot 0 box 0,0,0,0
+inst c4/m literal origin 86,93 rot 0
+inst h1 literal origin 89,79 rot 0
+inst h2 literal origin 89,83 rot 0
+inst h3 literal origin 89,89 rot 0
+inst h4 literal origin 89,93 rot 0
+inst rf1 module origin 89,79 rot 0 box -1,-1,1,1
+inst rf1/m literal origin 89,79 rot 0
+inst rf2 module origin 89,83 rot 0 box -1,-1,1,1
+inst rf2/m literal origin 89,83 rot 0
+inst rf3 module origin 89,89 rot 0 box -1,-1,1,1
+inst rf3/m literal origin 89,89 rot 0
+inst rf4 module origin 89,93 rot 0 box -1,-1,1,1
+inst rf4/m literal origin 89,93 rot 0
+inst sf1 module origin 93,79 rot 0 box -1,-1,1,1
+inst sf1/m literal origin 93,79 rot 0
+inst sf2 module origin 93,83 rot 0 box -1,-1,1,1
+inst sf2/m literal origin 93,83 rot 0
+inst sf3 module origin 93,89 rot 0 box -1,-1,1,1
+inst sf3/m literal origin 93,89 rot 0
+inst sf4 module origin 93,93 rot 0 box -1,-1,1,1
+inst sf4/m literal origin 93,93 rot 0
+inst tap module origin 104,69 rot 2 box 0,0,0,0
+inst tap/p literal origin 104,69 rot 2
+net light
+cover power
+cover stands
+w 0 copper +power/p0 +power/p5
+w 0 copper +power/p0 +power/p7
+w 0 copper +power/p1 +power/p3
+w 0 copper +power/p1 +power/p4
+w 0 copper +power/p2 +power/p7
+w 0 copper +power/p4 +power/p7
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p6 +stands/p389
+w 0 copper +stands/p389 +stands/p394
+w 0 copper +stands/p390 +stands/p391
+w 0 copper +stands/p390 +stands/p398
+w 0 copper +stands/p391 +stands/p394
+w 0 copper +stands/p392 +stands/p398
+e +power/p0 small-electric-pole 91,82 power=0
+e +power/p1 small-electric-pole 91,90 power=0
+e +power/p2 small-electric-pole 85,81 power=0
+e +power/p3 small-electric-pole 89,95 power=0
+e +power/p4 small-electric-pole 87,90 power=0
+e +power/p5 small-electric-pole 93,81 power=0
+e +power/p6 small-electric-pole 90,75 power=0
+e +power/p7 small-electric-pole 87,84 power=0
+e +stands/p389 small-electric-pole 90,73
+e +stands/p390 small-electric-pole 92,68
+e +stands/p391 small-electric-pole 87,68
+e +stands/p392 small-electric-pole 100,63
+e +stands/p394 small-electric-pole 87,72
+e +stands/p398 small-electric-pole 96,69
+e +stands/p405 small-electric-pole 104,73
+e +stands/p486 small-electric-pole 73,80
+e c1/m/m passive-provider-chest 86,79
+e c2/m/m passive-provider-chest 86,83
+e c3/m/m passive-provider-chest 86,89
+e c4/m/m passive-provider-chest 86,93
+e h1/1 inserter 91,79 E
+e h1/2 inserter 87,79 E
+e h2/1 inserter 91,83 E
+e h2/2 inserter 87,83 E
+e h3/1 inserter 91,89 E
+e h3/2 inserter 87,89 E
+e h4/1 inserter 91,93 E
+e h4/2 inserter 87,93 E
+e rf1/m/m assembling-machine-2 89,79 recipe=rocket-fuel
+e rf2/m/m assembling-machine-2 89,83 recipe=rocket-fuel
+e rf3/m/m assembling-machine-2 89,89 recipe=rocket-fuel
+e rf4/m/m assembling-machine-2 89,93 recipe=rocket-fuel
+e sf1/m/m chemical-plant 93,79 recipe=solid-fuel-from-light-oil
+e sf2/m/m chemical-plant 93,83 recipe=solid-fuel-from-light-oil
+e sf3/m/m chemical-plant 93,89 recipe=solid-fuel-from-light-oil
+e sf4/m/m chemical-plant 93,93 recipe=solid-fuel-from-light-oil
+e tap/p/1 pipe 104,69 S
+e ~light/g0 pipe-to-ground 93,77 W net=light
+e ~light/g1 pipe-to-ground 96,77 E net=light
+e ~light/g2 pipe-to-ground 97,76 S net=light
+e ~light/g3 pipe-to-ground 97,70 net=light
+e ~light/g4 pipe-to-ground 98,69 W net=light
+e ~light/g5 pipe-to-ground 102,69 E net=light
+e ~light/g6 pipe-to-ground 91,80 S net=light
+e ~light/g7 pipe-to-ground 91,78 net=light
+e ~light/g8 pipe-to-ground 86,87 S net=light
+e ~light/g9 pipe-to-ground 86,82 net=light
+e ~light/p0 pipe 92,77 W net=light
+e ~light/p1 pipe 97,77 W net=light
+e ~light/p2 pipe 97,69 W net=light
+e ~light/p3 pipe 103,69 W net=light
+e ~light/p4 pipe 89,77 W net=light
+e ~light/p5 pipe 90,77 W net=light
+e ~light/p6 pipe 91,77 W net=light
+e ~light/p7 pipe 89,81 W net=light
+e ~light/p8 pipe 90,81 W net=light
+e ~light/p9 pipe 91,81 W net=light
+e ~light/p10 pipe 92,81 W net=light
+e ~light/p11 pipe 89,87 W net=light
+e ~light/p12 pipe 88,87 W net=light
+e ~light/p13 pipe 87,87 W net=light
+e ~light/p14 pipe 87,88 W net=light
+e ~light/p15 pipe 86,88 W net=light
+e ~light/p16 pipe 86,81 W net=light
+e ~light/p17 pipe 87,81 W net=light
+e ~light/p18 pipe 88,81 W net=light
+e ~light/p19 pipe 92,87 W net=light
+e ~light/p20 pipe 91,87 W net=light
+e ~light/p21 pipe 90,87 W net=light
+e ~light/p22 pipe 89,91 W net=light
+e ~light/p23 pipe 88,91 W net=light
+e ~light/p24 pipe 87,91 W net=light
+e ~light/p25 pipe 86,91 W net=light
+e ~light/p26 pipe 85,91 W net=light
+e ~light/p27 pipe 85,90 W net=light
+e ~light/p28 pipe 85,89 W net=light
+e ~light/p29 pipe 85,88 W net=light
+e ~light/p30 pipe 92,91 W net=light
+e ~light/p31 pipe 91,91 W net=light
+e ~light/p32 pipe 90,91 W net=light

@@ -1,0 +1,77 @@
+fkp 3 b_ug
+inst b module origin 59,31 rot 0 box -1,-1,1,1
+inst b/m literal origin 59,31 rot 0
+inst g module origin 55,31 rot 0 box -1,-1,1,1
+inst g/m literal origin 55,31 rot 0
+inst h literal origin 0,0 rot 0
+inst u module origin 63,31 rot 0 box -1,-1,1,1
+inst u/m literal origin 63,31 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p0 +power/p4
+w 0 copper +power/p1 +power/p3
+w 0 copper +power/p2 +stands/p184
+w 0 copper +power/p4 +stands/p151
+w 0 copper +stands/p139 +stands/p151
+w 0 copper +stands/p140 +stands/p150
+w 0 copper +stands/p140 +stands/p153
+w 0 copper +stands/p140 +stands/p156
+w 0 copper +stands/p141 +stands/p152
+w 0 copper +stands/p141 +stands/p155
+w 0 copper +stands/p149 +stands/p150
+w 0 copper +stands/p150 +stands/p154
+w 0 copper +stands/p151 +stands/p152
+w 0 copper +stands/p155 +stands/p158
+w 0 copper +stands/p181 +stands/p182
+w 0 copper +stands/p181 +stands/p183
+w 0 copper +stands/p183 +stands/p186
+w 0 copper +stands/p184 +stands/p186
+e +power/p0 small-electric-pole 57,32 power=0
+e +power/p1 small-electric-pole 61,30 power=0
+e +power/p2 small-electric-pole 50,29 power=0
+e +power/p3 small-electric-pole 61,32 power=0
+e +power/p4 small-electric-pole 55,25 power=0
+e +stands/p139 small-electric-pole 54,17
+e +stands/p140 small-electric-pole 63,17
+e +stands/p141 small-electric-pole 48,17
+e +stands/p149 small-electric-pole 58,13
+e +stands/p150 small-electric-pole 60,17
+e +stands/p151 small-electric-pole 55,21
+e +stands/p152 small-electric-pole 50,21
+e +stands/p153 small-electric-pole 64,13
+e +stands/p154 small-electric-pole 61,21
+e +stands/p155 small-electric-pole 44,21
+e +stands/p156 small-electric-pole 68,19
+e +stands/p158 small-electric-pole 38,21
+e +stands/p181 small-electric-pole 39,39
+e +stands/p182 small-electric-pole 41,41
+e +stands/p183 small-electric-pole 41,33
+e +stands/p184 small-electric-pole 49,32
+e +stands/p186 small-electric-pole 45,30
+e b/m/m assembling-machine-1 59,31 recipe=transport-belt
+e g/m/m assembling-machine-1 55,31 recipe=iron-gear-wheel
+e h/8 transport-belt 63,28 W
+e h/9 transport-belt 62,28 W
+e h/10 transport-belt 61,28 W
+e h/11 transport-belt 60,28 W
+e h/12 transport-belt 59,28 W
+e h/13 transport-belt 58,28 W
+e h/14 transport-belt 57,28 W
+e h/15 transport-belt 56,28 W
+e h/16 transport-belt 55,28 W
+e h/17 transport-belt 54,28 W
+e h/18 transport-belt 53,28 W
+e h/19 transport-belt 52,28 W
+e h/20 transport-belt 51,28 W
+e h/21 transport-belt 50,28 W
+e h/22 transport-belt 49,28 W
+e h/23 inserter 48,28 E
+e h/hb inserter 59,33 S
+e h/hg inserter 55,33 S
+e h/hu inserter 63,33 S
+e h/op inserter 51,29 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"pipe","type":"item"}}'
+e h/ou inserter 63,29 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"underground-belt","type":"item"}}'
+e h/xb inserter 61,31 W
+e h/xg inserter 57,31 W
+e u/m/m assembling-machine-1 63,31 recipe=underground-belt

@@ -1,0 +1,88 @@
+fkp 3 b_coal4
+inst h stack origin 36,60 rot 1
+inst h/0 module origin 36,60 rot 1 box -3,-2,3,0
+inst h/0/b literal origin 36,60 rot 1
+inst h/0/e module origin 37,62 rot 0 box -1,-1,1,1
+inst h/0/e/m literal origin 37,62 rot 0
+inst h/0/w module origin 37,58 rot 2 box -1,-1,1,1
+inst h/0/w/m literal origin 37,58 rot 2
+inst h/1 module origin 39,60 rot 1 box -3,-2,3,0
+inst h/1/b literal origin 39,60 rot 1
+inst h/1/e module origin 40,62 rot 0 box -1,-1,1,1
+inst h/1/e/m literal origin 40,62 rot 0
+inst h/1/w module origin 40,58 rot 2 box -1,-1,1,1
+inst h/1/w/m literal origin 40,58 rot 2
+inst m module origin 42,60 rot 1 box -3,-6,3,0
+inst m/b literal origin 42,60 rot 1
+inst m/e1 module origin 43,62 rot 0 box -1,-1,1,1
+inst m/e1/m literal origin 43,62 rot 0
+inst m/e2 module origin 47,62 rot 0 box -1,-1,1,1
+inst m/e2/m literal origin 47,62 rot 0
+inst m/w1 module origin 43,58 rot 2 box -1,-1,1,1
+inst m/w1/m literal origin 43,58 rot 2
+inst m/w2 module origin 47,58 rot 2 box -1,-1,1,1
+inst m/w2/m literal origin 47,58 rot 2
+net coal
+net h/0/p
+net h/1/p
+net h/mate0.0
+net m/p
+net out
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p279
+w 0 copper +power/p1 +power/p3
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p2 +stands/p61
+w 0 copper +stands/p55 +stands/p63
+w 0 copper +stands/p61 +stands/p63
+w 0 copper +stands/p61 +stands/p98
+w 0 copper +stands/p98 +stands/p287
+w 0 copper +stands/p223 +stands/p228
+w 0 copper +stands/p223 +stands/p234
+w 0 copper +stands/p232 +stands/p240
+w 0 copper +stands/p234 +stands/p245
+w 0 copper +stands/p239 +stands/p505
+w 0 copper +stands/p240 +stands/p245
+w 0 copper +stands/p279 +stands/p287
+e +power/p0 small-electric-pole 45,59 power=0
+e +power/p1 small-electric-pole 40,65 power=0
+e +power/p2 small-electric-pole 37,56 power=0
+e +power/p3 small-electric-pole 34,61 power=0
+e +stands/p55 medium-electric-pole 35,46
+e +stands/p57 medium-electric-pole 27,46
+e +stands/p61 small-electric-pole 41,52
+e +stands/p63 medium-electric-pole 35,50
+e +stands/p98 small-electric-pole 48,52
+e +stands/p223 small-electric-pole 32,76
+e +stands/p226 small-electric-pole 25,71
+e +stands/p228 small-electric-pole 30,73
+e +stands/p232 small-electric-pole 40,75
+e +stands/p234 small-electric-pole 35,76
+e +stands/p239 small-electric-pole 47,74
+e +stands/p240 small-electric-pole 40,73
+e +stands/p245 small-electric-pole 37,73
+e +stands/p279 small-electric-pole 52,61
+e +stands/p287 small-electric-pole 52,54
+e +stands/p505 small-electric-pole 49,77
+e h/0/b/1 transport-belt 36,60 E
+e h/0/b/2 transport-belt 37,60 E
+e h/0/b/3 transport-belt 38,60 E
+e h/0/e/m/m electric-mining-drill 37,62 resource=coal
+e h/0/w/m/m electric-mining-drill 37,58 S resource=coal
+e h/1/b/1 transport-belt 39,60 E
+e h/1/b/2 transport-belt 40,60 E
+e h/1/b/3 transport-belt 41,60 E
+e h/1/e/m/m electric-mining-drill 40,62 resource=coal
+e h/1/w/m/m electric-mining-drill 40,58 S resource=coal
+e m/b/1 transport-belt 42,60 E
+e m/b/2 transport-belt 43,60 E
+e m/b/3 transport-belt 44,60 E
+e m/b/4 transport-belt 45,60 E
+e m/b/5 transport-belt 46,60 E
+e m/b/6 transport-belt 47,60 E
+e m/b/7 transport-belt 48,60 E
+e m/e1/m/m electric-mining-drill 43,62 resource=coal
+e m/e2/m/m electric-mining-drill 47,62 resource=coal
+e m/w1/m/m electric-mining-drill 43,58 S resource=coal
+e m/w2/m/m electric-mining-drill 47,58 S resource=coal

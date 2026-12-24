@@ -1,0 +1,29 @@
+# the depot road: robots take a part from the chest nearest to its ghost, so a belt carries what the mall makes past a chest by the
+# port at (75,29) and on to two at the edge of the port at (125,20), beside the eastern works. (Drawn by hand it crossed the smelters that came
+# after it, and poured belts and pipes into the science row's iron)
+import Way from "nets.fk"
+module Row box (0, 0) (44, 0) {
+  b = Literal<file="ents/mallrow.ent"> @(0, 0)
+  port side: in all @(6, 0, s)
+  port out: out all @(44, 0, e)
+}
+# the mall's southern chests, whose hands drop on this
+module South box (0, 0) (8, 1) {
+  b = Literal<file="ents/mallsouth.ent"> @(0, 0)
+  port out: out all @(2, 1, n)
+}
+module Halt box (0, 0) (0, 3) {
+  b = Literal<file="ents/depend.ent"> @(0, 0)
+  port in: in all @(0, 3, s)
+}
+row = Row @(21, 35)
+mid = Way<item=all> @(71, 40, rot 3)
+end = Halt @(147, 41)
+south = South @(25, 50)
+net r0: south.out -> row.side
+net r1: row.out -> mid.in
+w1 = Way<item=all> @(84, 86, rot 2)
+w2 = Way<item=all> @(128, 80, rot 1)
+net r2: mid.out -> w1.in
+net r3: w1.out -> w2.in
+net r4: w2.out -> end.in

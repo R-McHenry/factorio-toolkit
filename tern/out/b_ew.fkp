@@ -1,0 +1,4861 @@
+fkp 3 b_ew
+inst ce1 stack origin 452,-148 rot 0
+inst ce1/0 module origin 452,-148 rot 0 box 0,-1,5,0
+inst ce1/0/c literal origin 452,-148 rot 0
+inst ce1/0/f module origin 455,-148 rot 0 box -1,-1,0,0
+inst ce1/0/f/m literal origin 455,-148 rot 0
+inst ce1/1 module origin 452,-150 rot 0 box 0,-1,5,0
+inst ce1/1/c literal origin 452,-150 rot 0
+inst ce1/1/f module origin 455,-150 rot 0 box -1,-1,0,0
+inst ce1/1/f/m literal origin 455,-150 rot 0
+inst ce1/2 module origin 452,-152 rot 0 box 0,-1,5,0
+inst ce1/2/c literal origin 452,-152 rot 0
+inst ce1/2/f module origin 455,-152 rot 0 box -1,-1,0,0
+inst ce1/2/f/m literal origin 455,-152 rot 0
+inst ce1/3 module origin 452,-154 rot 0 box 0,-1,5,0
+inst ce1/3/c literal origin 452,-154 rot 0
+inst ce1/3/f module origin 455,-154 rot 0 box -1,-1,0,0
+inst ce1/3/f/m literal origin 455,-154 rot 0
+inst ce1/4 module origin 452,-156 rot 0 box 0,-1,5,0
+inst ce1/4/c literal origin 452,-156 rot 0
+inst ce1/4/f module origin 455,-156 rot 0 box -1,-1,0,0
+inst ce1/4/f/m literal origin 455,-156 rot 0
+inst ce1/5 module origin 452,-158 rot 0 box 0,-1,5,0
+inst ce1/5/c literal origin 452,-158 rot 0
+inst ce1/5/f module origin 455,-158 rot 0 box -1,-1,0,0
+inst ce1/5/f/m literal origin 455,-158 rot 0
+inst ce1/6 module origin 452,-160 rot 0 box 0,-1,5,0
+inst ce1/6/c literal origin 452,-160 rot 0
+inst ce1/6/f module origin 455,-160 rot 0 box -1,-1,0,0
+inst ce1/6/f/m literal origin 455,-160 rot 0
+inst ce1/7 module origin 452,-162 rot 0 box 0,-1,5,0
+inst ce1/7/c literal origin 452,-162 rot 0
+inst ce1/7/f module origin 455,-162 rot 0 box -1,-1,0,0
+inst ce1/7/f/m literal origin 455,-162 rot 0
+inst ce1/8 module origin 452,-164 rot 0 box 0,-1,5,0
+inst ce1/8/c literal origin 452,-164 rot 0
+inst ce1/8/f module origin 455,-164 rot 0 box -1,-1,0,0
+inst ce1/8/f/m literal origin 455,-164 rot 0
+inst ce1/9 module origin 452,-166 rot 0 box 0,-1,5,0
+inst ce1/9/c literal origin 452,-166 rot 0
+inst ce1/9/f module origin 455,-166 rot 0 box -1,-1,0,0
+inst ce1/9/f/m literal origin 455,-166 rot 0
+inst ce1/10 module origin 452,-168 rot 0 box 0,-1,5,0
+inst ce1/10/c literal origin 452,-168 rot 0
+inst ce1/10/f module origin 455,-168 rot 0 box -1,-1,0,0
+inst ce1/10/f/m literal origin 455,-168 rot 0
+inst ce1/11 module origin 452,-170 rot 0 box 0,-1,5,0
+inst ce1/11/c literal origin 452,-170 rot 0
+inst ce1/11/f module origin 455,-170 rot 0 box -1,-1,0,0
+inst ce1/11/f/m literal origin 455,-170 rot 0
+inst ce2 stack origin 465,-148 rot 0
+inst ce2/0 module origin 465,-148 rot 0 box 0,-1,5,0
+inst ce2/0/c literal origin 465,-148 rot 0
+inst ce2/0/f module origin 468,-148 rot 0 box -1,-1,0,0
+inst ce2/0/f/m literal origin 468,-148 rot 0
+inst ce2/1 module origin 465,-150 rot 0 box 0,-1,5,0
+inst ce2/1/c literal origin 465,-150 rot 0
+inst ce2/1/f module origin 468,-150 rot 0 box -1,-1,0,0
+inst ce2/1/f/m literal origin 468,-150 rot 0
+inst ce2/2 module origin 465,-152 rot 0 box 0,-1,5,0
+inst ce2/2/c literal origin 465,-152 rot 0
+inst ce2/2/f module origin 468,-152 rot 0 box -1,-1,0,0
+inst ce2/2/f/m literal origin 468,-152 rot 0
+inst ce2/3 module origin 465,-154 rot 0 box 0,-1,5,0
+inst ce2/3/c literal origin 465,-154 rot 0
+inst ce2/3/f module origin 468,-154 rot 0 box -1,-1,0,0
+inst ce2/3/f/m literal origin 468,-154 rot 0
+inst ce2/4 module origin 465,-156 rot 0 box 0,-1,5,0
+inst ce2/4/c literal origin 465,-156 rot 0
+inst ce2/4/f module origin 468,-156 rot 0 box -1,-1,0,0
+inst ce2/4/f/m literal origin 468,-156 rot 0
+inst ce2/5 module origin 465,-158 rot 0 box 0,-1,5,0
+inst ce2/5/c literal origin 465,-158 rot 0
+inst ce2/5/f module origin 468,-158 rot 0 box -1,-1,0,0
+inst ce2/5/f/m literal origin 468,-158 rot 0
+inst ce2/6 module origin 465,-160 rot 0 box 0,-1,5,0
+inst ce2/6/c literal origin 465,-160 rot 0
+inst ce2/6/f module origin 468,-160 rot 0 box -1,-1,0,0
+inst ce2/6/f/m literal origin 468,-160 rot 0
+inst ce2/7 module origin 465,-162 rot 0 box 0,-1,5,0
+inst ce2/7/c literal origin 465,-162 rot 0
+inst ce2/7/f module origin 468,-162 rot 0 box -1,-1,0,0
+inst ce2/7/f/m literal origin 468,-162 rot 0
+inst ce2/8 module origin 465,-164 rot 0 box 0,-1,5,0
+inst ce2/8/c literal origin 465,-164 rot 0
+inst ce2/8/f module origin 468,-164 rot 0 box -1,-1,0,0
+inst ce2/8/f/m literal origin 468,-164 rot 0
+inst ce2/9 module origin 465,-166 rot 0 box 0,-1,5,0
+inst ce2/9/c literal origin 465,-166 rot 0
+inst ce2/9/f module origin 468,-166 rot 0 box -1,-1,0,0
+inst ce2/9/f/m literal origin 468,-166 rot 0
+inst ce2/10 module origin 465,-168 rot 0 box 0,-1,5,0
+inst ce2/10/c literal origin 465,-168 rot 0
+inst ce2/10/f module origin 468,-168 rot 0 box -1,-1,0,0
+inst ce2/10/f/m literal origin 468,-168 rot 0
+inst ce2/11 module origin 465,-170 rot 0 box 0,-1,5,0
+inst ce2/11/c literal origin 465,-170 rot 0
+inst ce2/11/f module origin 468,-170 rot 0 box -1,-1,0,0
+inst ce2/11/f/m literal origin 468,-170 rot 0
+inst ce3 stack origin 478,-148 rot 0
+inst ce3/0 module origin 478,-148 rot 0 box 0,-1,5,0
+inst ce3/0/c literal origin 478,-148 rot 0
+inst ce3/0/f module origin 481,-148 rot 0 box -1,-1,0,0
+inst ce3/0/f/m literal origin 481,-148 rot 0
+inst ce3/1 module origin 478,-150 rot 0 box 0,-1,5,0
+inst ce3/1/c literal origin 478,-150 rot 0
+inst ce3/1/f module origin 481,-150 rot 0 box -1,-1,0,0
+inst ce3/1/f/m literal origin 481,-150 rot 0
+inst ce3/2 module origin 478,-152 rot 0 box 0,-1,5,0
+inst ce3/2/c literal origin 478,-152 rot 0
+inst ce3/2/f module origin 481,-152 rot 0 box -1,-1,0,0
+inst ce3/2/f/m literal origin 481,-152 rot 0
+inst ce3/3 module origin 478,-154 rot 0 box 0,-1,5,0
+inst ce3/3/c literal origin 478,-154 rot 0
+inst ce3/3/f module origin 481,-154 rot 0 box -1,-1,0,0
+inst ce3/3/f/m literal origin 481,-154 rot 0
+inst ce3/4 module origin 478,-156 rot 0 box 0,-1,5,0
+inst ce3/4/c literal origin 478,-156 rot 0
+inst ce3/4/f module origin 481,-156 rot 0 box -1,-1,0,0
+inst ce3/4/f/m literal origin 481,-156 rot 0
+inst ce3/5 module origin 478,-158 rot 0 box 0,-1,5,0
+inst ce3/5/c literal origin 478,-158 rot 0
+inst ce3/5/f module origin 481,-158 rot 0 box -1,-1,0,0
+inst ce3/5/f/m literal origin 481,-158 rot 0
+inst ce3/6 module origin 478,-160 rot 0 box 0,-1,5,0
+inst ce3/6/c literal origin 478,-160 rot 0
+inst ce3/6/f module origin 481,-160 rot 0 box -1,-1,0,0
+inst ce3/6/f/m literal origin 481,-160 rot 0
+inst ce3/7 module origin 478,-162 rot 0 box 0,-1,5,0
+inst ce3/7/c literal origin 478,-162 rot 0
+inst ce3/7/f module origin 481,-162 rot 0 box -1,-1,0,0
+inst ce3/7/f/m literal origin 481,-162 rot 0
+inst ce3/8 module origin 478,-164 rot 0 box 0,-1,5,0
+inst ce3/8/c literal origin 478,-164 rot 0
+inst ce3/8/f module origin 481,-164 rot 0 box -1,-1,0,0
+inst ce3/8/f/m literal origin 481,-164 rot 0
+inst ce3/9 module origin 478,-166 rot 0 box 0,-1,5,0
+inst ce3/9/c literal origin 478,-166 rot 0
+inst ce3/9/f module origin 481,-166 rot 0 box -1,-1,0,0
+inst ce3/9/f/m literal origin 481,-166 rot 0
+inst ce3/10 module origin 478,-168 rot 0 box 0,-1,5,0
+inst ce3/10/c literal origin 478,-168 rot 0
+inst ce3/10/f module origin 481,-168 rot 0 box -1,-1,0,0
+inst ce3/10/f/m literal origin 481,-168 rot 0
+inst ce3/11 module origin 478,-170 rot 0 box 0,-1,5,0
+inst ce3/11/c literal origin 478,-170 rot 0
+inst ce3/11/f module origin 481,-170 rot 0 box -1,-1,0,0
+inst ce3/11/f/m literal origin 481,-170 rot 0
+inst ce4 stack origin 491,-148 rot 0
+inst ce4/0 module origin 491,-148 rot 0 box 0,-1,5,0
+inst ce4/0/c literal origin 491,-148 rot 0
+inst ce4/0/f module origin 494,-148 rot 0 box -1,-1,0,0
+inst ce4/0/f/m literal origin 494,-148 rot 0
+inst ce4/1 module origin 491,-150 rot 0 box 0,-1,5,0
+inst ce4/1/c literal origin 491,-150 rot 0
+inst ce4/1/f module origin 494,-150 rot 0 box -1,-1,0,0
+inst ce4/1/f/m literal origin 494,-150 rot 0
+inst ce4/2 module origin 491,-152 rot 0 box 0,-1,5,0
+inst ce4/2/c literal origin 491,-152 rot 0
+inst ce4/2/f module origin 494,-152 rot 0 box -1,-1,0,0
+inst ce4/2/f/m literal origin 494,-152 rot 0
+inst ce4/3 module origin 491,-154 rot 0 box 0,-1,5,0
+inst ce4/3/c literal origin 491,-154 rot 0
+inst ce4/3/f module origin 494,-154 rot 0 box -1,-1,0,0
+inst ce4/3/f/m literal origin 494,-154 rot 0
+inst ce4/4 module origin 491,-156 rot 0 box 0,-1,5,0
+inst ce4/4/c literal origin 491,-156 rot 0
+inst ce4/4/f module origin 494,-156 rot 0 box -1,-1,0,0
+inst ce4/4/f/m literal origin 494,-156 rot 0
+inst ce4/5 module origin 491,-158 rot 0 box 0,-1,5,0
+inst ce4/5/c literal origin 491,-158 rot 0
+inst ce4/5/f module origin 494,-158 rot 0 box -1,-1,0,0
+inst ce4/5/f/m literal origin 494,-158 rot 0
+inst ce4/6 module origin 491,-160 rot 0 box 0,-1,5,0
+inst ce4/6/c literal origin 491,-160 rot 0
+inst ce4/6/f module origin 494,-160 rot 0 box -1,-1,0,0
+inst ce4/6/f/m literal origin 494,-160 rot 0
+inst ce4/7 module origin 491,-162 rot 0 box 0,-1,5,0
+inst ce4/7/c literal origin 491,-162 rot 0
+inst ce4/7/f module origin 494,-162 rot 0 box -1,-1,0,0
+inst ce4/7/f/m literal origin 494,-162 rot 0
+inst ce4/8 module origin 491,-164 rot 0 box 0,-1,5,0
+inst ce4/8/c literal origin 491,-164 rot 0
+inst ce4/8/f module origin 494,-164 rot 0 box -1,-1,0,0
+inst ce4/8/f/m literal origin 494,-164 rot 0
+inst ce4/9 module origin 491,-166 rot 0 box 0,-1,5,0
+inst ce4/9/c literal origin 491,-166 rot 0
+inst ce4/9/f module origin 494,-166 rot 0 box -1,-1,0,0
+inst ce4/9/f/m literal origin 494,-166 rot 0
+inst ce4/10 module origin 491,-168 rot 0 box 0,-1,5,0
+inst ce4/10/c literal origin 491,-168 rot 0
+inst ce4/10/f module origin 494,-168 rot 0 box -1,-1,0,0
+inst ce4/10/f/m literal origin 494,-168 rot 0
+inst ce4/11 module origin 491,-170 rot 0 box 0,-1,5,0
+inst ce4/11/c literal origin 491,-170 rot 0
+inst ce4/11/f module origin 494,-170 rot 0 box -1,-1,0,0
+inst ce4/11/f/m literal origin 494,-170 rot 0
+inst cm1 stack origin 549,-157 rot 3
+inst cm1/0 module origin 549,-157 rot 3 box -3,-6,3,0
+inst cm1/0/c literal origin 549,-157 rot 3
+inst cm1/1 module origin 542,-157 rot 3 box -3,-6,3,0
+inst cm1/1/c literal origin 542,-157 rot 3
+inst cm1/2 module origin 535,-157 rot 3 box -3,-6,3,0
+inst cm1/2/c literal origin 535,-157 rot 3
+inst cm2 stack origin 553,-150 rot 3
+inst cm2/0 module origin 553,-150 rot 3 box -3,-6,3,0
+inst cm2/0/c literal origin 553,-150 rot 3
+inst cm2/1 module origin 546,-150 rot 3 box -3,-6,3,0
+inst cm2/1/c literal origin 546,-150 rot 3
+inst cm2/2 module origin 539,-150 rot 3 box -3,-6,3,0
+inst cm2/2/c literal origin 539,-150 rot 3
+inst cm2/3 module origin 532,-150 rot 3 box -3,-6,3,0
+inst cm2/3/c literal origin 532,-150 rot 3
+inst cm3 stack origin 553,-143 rot 3
+inst cm3/0 module origin 553,-143 rot 3 box -3,-6,3,0
+inst cm3/0/c literal origin 553,-143 rot 3
+inst cm3/1 module origin 546,-143 rot 3 box -3,-6,3,0
+inst cm3/1/c literal origin 546,-143 rot 3
+inst cm3/2 module origin 539,-143 rot 3 box -3,-6,3,0
+inst cm3/2/c literal origin 539,-143 rot 3
+inst cm3/3 module origin 532,-143 rot 3 box -3,-6,3,0
+inst cm3/3/c literal origin 532,-143 rot 3
+inst cm4 stack origin 553,-136 rot 3
+inst cm4/0 module origin 553,-136 rot 3 box -3,-6,3,0
+inst cm4/0/c literal origin 553,-136 rot 3
+inst cm4/1 module origin 546,-136 rot 3 box -3,-6,3,0
+inst cm4/1/c literal origin 546,-136 rot 3
+inst cm4/2 module origin 539,-136 rot 3 box -3,-6,3,0
+inst cm4/2/c literal origin 539,-136 rot 3
+inst cm4/3 module origin 532,-136 rot 3 box -3,-6,3,0
+inst cm4/3/c literal origin 532,-136 rot 3
+inst coal literal origin 0,0 rot 0
+inst cu_coal literal origin 0,0 rot 0
+inst cu_ore literal origin 0,0 rot 0
+inst cu_out literal origin 0,0 rot 0
+inst cw1 stack origin 452,-148 rot 0
+inst cw1/0 module origin 452,-148 rot 0 box -5,-1,-1,0
+inst cw1/0/c literal origin 452,-148 rot 0
+inst cw1/0/f module origin 450,-148 rot 0 box -1,-1,0,0
+inst cw1/0/f/m literal origin 450,-148 rot 0
+inst cw1/1 module origin 452,-150 rot 0 box -5,-1,-1,0
+inst cw1/1/c literal origin 452,-150 rot 0
+inst cw1/1/f module origin 450,-150 rot 0 box -1,-1,0,0
+inst cw1/1/f/m literal origin 450,-150 rot 0
+inst cw1/2 module origin 452,-152 rot 0 box -5,-1,-1,0
+inst cw1/2/c literal origin 452,-152 rot 0
+inst cw1/2/f module origin 450,-152 rot 0 box -1,-1,0,0
+inst cw1/2/f/m literal origin 450,-152 rot 0
+inst cw1/3 module origin 452,-154 rot 0 box -5,-1,-1,0
+inst cw1/3/c literal origin 452,-154 rot 0
+inst cw1/3/f module origin 450,-154 rot 0 box -1,-1,0,0
+inst cw1/3/f/m literal origin 450,-154 rot 0
+inst cw1/4 module origin 452,-156 rot 0 box -5,-1,-1,0
+inst cw1/4/c literal origin 452,-156 rot 0
+inst cw1/4/f module origin 450,-156 rot 0 box -1,-1,0,0
+inst cw1/4/f/m literal origin 450,-156 rot 0
+inst cw1/5 module origin 452,-158 rot 0 box -5,-1,-1,0
+inst cw1/5/c literal origin 452,-158 rot 0
+inst cw1/5/f module origin 450,-158 rot 0 box -1,-1,0,0
+inst cw1/5/f/m literal origin 450,-158 rot 0
+inst cw1/6 module origin 452,-160 rot 0 box -5,-1,-1,0
+inst cw1/6/c literal origin 452,-160 rot 0
+inst cw1/6/f module origin 450,-160 rot 0 box -1,-1,0,0
+inst cw1/6/f/m literal origin 450,-160 rot 0
+inst cw1/7 module origin 452,-162 rot 0 box -5,-1,-1,0
+inst cw1/7/c literal origin 452,-162 rot 0
+inst cw1/7/f module origin 450,-162 rot 0 box -1,-1,0,0
+inst cw1/7/f/m literal origin 450,-162 rot 0
+inst cw1/8 module origin 452,-164 rot 0 box -5,-1,-1,0
+inst cw1/8/c literal origin 452,-164 rot 0
+inst cw1/8/f module origin 450,-164 rot 0 box -1,-1,0,0
+inst cw1/8/f/m literal origin 450,-164 rot 0
+inst cw1/9 module origin 452,-166 rot 0 box -5,-1,-1,0
+inst cw1/9/c literal origin 452,-166 rot 0
+inst cw1/9/f module origin 450,-166 rot 0 box -1,-1,0,0
+inst cw1/9/f/m literal origin 450,-166 rot 0
+inst cw1/10 module origin 452,-168 rot 0 box -5,-1,-1,0
+inst cw1/10/c literal origin 452,-168 rot 0
+inst cw1/10/f module origin 450,-168 rot 0 box -1,-1,0,0
+inst cw1/10/f/m literal origin 450,-168 rot 0
+inst cw1/11 module origin 452,-170 rot 0 box -5,-1,-1,0
+inst cw1/11/c literal origin 452,-170 rot 0
+inst cw1/11/f module origin 450,-170 rot 0 box -1,-1,0,0
+inst cw1/11/f/m literal origin 450,-170 rot 0
+inst cw2 stack origin 465,-148 rot 0
+inst cw2/0 module origin 465,-148 rot 0 box -5,-1,-1,0
+inst cw2/0/c literal origin 465,-148 rot 0
+inst cw2/0/f module origin 463,-148 rot 0 box -1,-1,0,0
+inst cw2/0/f/m literal origin 463,-148 rot 0
+inst cw2/1 module origin 465,-150 rot 0 box -5,-1,-1,0
+inst cw2/1/c literal origin 465,-150 rot 0
+inst cw2/1/f module origin 463,-150 rot 0 box -1,-1,0,0
+inst cw2/1/f/m literal origin 463,-150 rot 0
+inst cw2/2 module origin 465,-152 rot 0 box -5,-1,-1,0
+inst cw2/2/c literal origin 465,-152 rot 0
+inst cw2/2/f module origin 463,-152 rot 0 box -1,-1,0,0
+inst cw2/2/f/m literal origin 463,-152 rot 0
+inst cw2/3 module origin 465,-154 rot 0 box -5,-1,-1,0
+inst cw2/3/c literal origin 465,-154 rot 0
+inst cw2/3/f module origin 463,-154 rot 0 box -1,-1,0,0
+inst cw2/3/f/m literal origin 463,-154 rot 0
+inst cw2/4 module origin 465,-156 rot 0 box -5,-1,-1,0
+inst cw2/4/c literal origin 465,-156 rot 0
+inst cw2/4/f module origin 463,-156 rot 0 box -1,-1,0,0
+inst cw2/4/f/m literal origin 463,-156 rot 0
+inst cw2/5 module origin 465,-158 rot 0 box -5,-1,-1,0
+inst cw2/5/c literal origin 465,-158 rot 0
+inst cw2/5/f module origin 463,-158 rot 0 box -1,-1,0,0
+inst cw2/5/f/m literal origin 463,-158 rot 0
+inst cw2/6 module origin 465,-160 rot 0 box -5,-1,-1,0
+inst cw2/6/c literal origin 465,-160 rot 0
+inst cw2/6/f module origin 463,-160 rot 0 box -1,-1,0,0
+inst cw2/6/f/m literal origin 463,-160 rot 0
+inst cw2/7 module origin 465,-162 rot 0 box -5,-1,-1,0
+inst cw2/7/c literal origin 465,-162 rot 0
+inst cw2/7/f module origin 463,-162 rot 0 box -1,-1,0,0
+inst cw2/7/f/m literal origin 463,-162 rot 0
+inst cw2/8 module origin 465,-164 rot 0 box -5,-1,-1,0
+inst cw2/8/c literal origin 465,-164 rot 0
+inst cw2/8/f module origin 463,-164 rot 0 box -1,-1,0,0
+inst cw2/8/f/m literal origin 463,-164 rot 0
+inst cw2/9 module origin 465,-166 rot 0 box -5,-1,-1,0
+inst cw2/9/c literal origin 465,-166 rot 0
+inst cw2/9/f module origin 463,-166 rot 0 box -1,-1,0,0
+inst cw2/9/f/m literal origin 463,-166 rot 0
+inst cw2/10 module origin 465,-168 rot 0 box -5,-1,-1,0
+inst cw2/10/c literal origin 465,-168 rot 0
+inst cw2/10/f module origin 463,-168 rot 0 box -1,-1,0,0
+inst cw2/10/f/m literal origin 463,-168 rot 0
+inst cw2/11 module origin 465,-170 rot 0 box -5,-1,-1,0
+inst cw2/11/c literal origin 465,-170 rot 0
+inst cw2/11/f module origin 463,-170 rot 0 box -1,-1,0,0
+inst cw2/11/f/m literal origin 463,-170 rot 0
+inst cw3 stack origin 478,-148 rot 0
+inst cw3/0 module origin 478,-148 rot 0 box -5,-1,-1,0
+inst cw3/0/c literal origin 478,-148 rot 0
+inst cw3/0/f module origin 476,-148 rot 0 box -1,-1,0,0
+inst cw3/0/f/m literal origin 476,-148 rot 0
+inst cw3/1 module origin 478,-150 rot 0 box -5,-1,-1,0
+inst cw3/1/c literal origin 478,-150 rot 0
+inst cw3/1/f module origin 476,-150 rot 0 box -1,-1,0,0
+inst cw3/1/f/m literal origin 476,-150 rot 0
+inst cw3/2 module origin 478,-152 rot 0 box -5,-1,-1,0
+inst cw3/2/c literal origin 478,-152 rot 0
+inst cw3/2/f module origin 476,-152 rot 0 box -1,-1,0,0
+inst cw3/2/f/m literal origin 476,-152 rot 0
+inst cw3/3 module origin 478,-154 rot 0 box -5,-1,-1,0
+inst cw3/3/c literal origin 478,-154 rot 0
+inst cw3/3/f module origin 476,-154 rot 0 box -1,-1,0,0
+inst cw3/3/f/m literal origin 476,-154 rot 0
+inst cw3/4 module origin 478,-156 rot 0 box -5,-1,-1,0
+inst cw3/4/c literal origin 478,-156 rot 0
+inst cw3/4/f module origin 476,-156 rot 0 box -1,-1,0,0
+inst cw3/4/f/m literal origin 476,-156 rot 0
+inst cw3/5 module origin 478,-158 rot 0 box -5,-1,-1,0
+inst cw3/5/c literal origin 478,-158 rot 0
+inst cw3/5/f module origin 476,-158 rot 0 box -1,-1,0,0
+inst cw3/5/f/m literal origin 476,-158 rot 0
+inst cw3/6 module origin 478,-160 rot 0 box -5,-1,-1,0
+inst cw3/6/c literal origin 478,-160 rot 0
+inst cw3/6/f module origin 476,-160 rot 0 box -1,-1,0,0
+inst cw3/6/f/m literal origin 476,-160 rot 0
+inst cw3/7 module origin 478,-162 rot 0 box -5,-1,-1,0
+inst cw3/7/c literal origin 478,-162 rot 0
+inst cw3/7/f module origin 476,-162 rot 0 box -1,-1,0,0
+inst cw3/7/f/m literal origin 476,-162 rot 0
+inst cw3/8 module origin 478,-164 rot 0 box -5,-1,-1,0
+inst cw3/8/c literal origin 478,-164 rot 0
+inst cw3/8/f module origin 476,-164 rot 0 box -1,-1,0,0
+inst cw3/8/f/m literal origin 476,-164 rot 0
+inst cw3/9 module origin 478,-166 rot 0 box -5,-1,-1,0
+inst cw3/9/c literal origin 478,-166 rot 0
+inst cw3/9/f module origin 476,-166 rot 0 box -1,-1,0,0
+inst cw3/9/f/m literal origin 476,-166 rot 0
+inst cw3/10 module origin 478,-168 rot 0 box -5,-1,-1,0
+inst cw3/10/c literal origin 478,-168 rot 0
+inst cw3/10/f module origin 476,-168 rot 0 box -1,-1,0,0
+inst cw3/10/f/m literal origin 476,-168 rot 0
+inst cw3/11 module origin 478,-170 rot 0 box -5,-1,-1,0
+inst cw3/11/c literal origin 478,-170 rot 0
+inst cw3/11/f module origin 476,-170 rot 0 box -1,-1,0,0
+inst cw3/11/f/m literal origin 476,-170 rot 0
+inst cw4 stack origin 491,-148 rot 0
+inst cw4/0 module origin 491,-148 rot 0 box -5,-1,-1,0
+inst cw4/0/c literal origin 491,-148 rot 0
+inst cw4/0/f module origin 489,-148 rot 0 box -1,-1,0,0
+inst cw4/0/f/m literal origin 489,-148 rot 0
+inst cw4/1 module origin 491,-150 rot 0 box -5,-1,-1,0
+inst cw4/1/c literal origin 491,-150 rot 0
+inst cw4/1/f module origin 489,-150 rot 0 box -1,-1,0,0
+inst cw4/1/f/m literal origin 489,-150 rot 0
+inst cw4/2 module origin 491,-152 rot 0 box -5,-1,-1,0
+inst cw4/2/c literal origin 491,-152 rot 0
+inst cw4/2/f module origin 489,-152 rot 0 box -1,-1,0,0
+inst cw4/2/f/m literal origin 489,-152 rot 0
+inst cw4/3 module origin 491,-154 rot 0 box -5,-1,-1,0
+inst cw4/3/c literal origin 491,-154 rot 0
+inst cw4/3/f module origin 489,-154 rot 0 box -1,-1,0,0
+inst cw4/3/f/m literal origin 489,-154 rot 0
+inst cw4/4 module origin 491,-156 rot 0 box -5,-1,-1,0
+inst cw4/4/c literal origin 491,-156 rot 0
+inst cw4/4/f module origin 489,-156 rot 0 box -1,-1,0,0
+inst cw4/4/f/m literal origin 489,-156 rot 0
+inst cw4/5 module origin 491,-158 rot 0 box -5,-1,-1,0
+inst cw4/5/c literal origin 491,-158 rot 0
+inst cw4/5/f module origin 489,-158 rot 0 box -1,-1,0,0
+inst cw4/5/f/m literal origin 489,-158 rot 0
+inst cw4/6 module origin 491,-160 rot 0 box -5,-1,-1,0
+inst cw4/6/c literal origin 491,-160 rot 0
+inst cw4/6/f module origin 489,-160 rot 0 box -1,-1,0,0
+inst cw4/6/f/m literal origin 489,-160 rot 0
+inst cw4/7 module origin 491,-162 rot 0 box -5,-1,-1,0
+inst cw4/7/c literal origin 491,-162 rot 0
+inst cw4/7/f module origin 489,-162 rot 0 box -1,-1,0,0
+inst cw4/7/f/m literal origin 489,-162 rot 0
+inst cw4/8 module origin 491,-164 rot 0 box -5,-1,-1,0
+inst cw4/8/c literal origin 491,-164 rot 0
+inst cw4/8/f module origin 489,-164 rot 0 box -1,-1,0,0
+inst cw4/8/f/m literal origin 489,-164 rot 0
+inst cw4/9 module origin 491,-166 rot 0 box -5,-1,-1,0
+inst cw4/9/c literal origin 491,-166 rot 0
+inst cw4/9/f module origin 489,-166 rot 0 box -1,-1,0,0
+inst cw4/9/f/m literal origin 489,-166 rot 0
+inst cw4/10 module origin 491,-168 rot 0 box -5,-1,-1,0
+inst cw4/10/c literal origin 491,-168 rot 0
+inst cw4/10/f module origin 489,-168 rot 0 box -1,-1,0,0
+inst cw4/10/f/m literal origin 489,-168 rot 0
+inst cw4/11 module origin 491,-170 rot 0 box -5,-1,-1,0
+inst cw4/11/c literal origin 491,-170 rot 0
+inst cw4/11/f module origin 489,-170 rot 0 box -1,-1,0,0
+inst cw4/11/f/m literal origin 489,-170 rot 0
+inst fe_coal literal origin 0,0 rot 0
+inst fe_ore literal origin 0,0 rot 0
+inst fe_out literal origin 0,0 rot 0
+inst ie1 stack origin 452,-60 rot 0
+inst ie1/0 module origin 452,-60 rot 0 box 0,-1,5,0
+inst ie1/0/c literal origin 452,-60 rot 0
+inst ie1/0/f module origin 455,-60 rot 0 box -1,-1,0,0
+inst ie1/0/f/m literal origin 455,-60 rot 0
+inst ie1/1 module origin 452,-62 rot 0 box 0,-1,5,0
+inst ie1/1/c literal origin 452,-62 rot 0
+inst ie1/1/f module origin 455,-62 rot 0 box -1,-1,0,0
+inst ie1/1/f/m literal origin 455,-62 rot 0
+inst ie1/2 module origin 452,-64 rot 0 box 0,-1,5,0
+inst ie1/2/c literal origin 452,-64 rot 0
+inst ie1/2/f module origin 455,-64 rot 0 box -1,-1,0,0
+inst ie1/2/f/m literal origin 455,-64 rot 0
+inst ie1/3 module origin 452,-66 rot 0 box 0,-1,5,0
+inst ie1/3/c literal origin 452,-66 rot 0
+inst ie1/3/f module origin 455,-66 rot 0 box -1,-1,0,0
+inst ie1/3/f/m literal origin 455,-66 rot 0
+inst ie1/4 module origin 452,-68 rot 0 box 0,-1,5,0
+inst ie1/4/c literal origin 452,-68 rot 0
+inst ie1/4/f module origin 455,-68 rot 0 box -1,-1,0,0
+inst ie1/4/f/m literal origin 455,-68 rot 0
+inst ie1/5 module origin 452,-70 rot 0 box 0,-1,5,0
+inst ie1/5/c literal origin 452,-70 rot 0
+inst ie1/5/f module origin 455,-70 rot 0 box -1,-1,0,0
+inst ie1/5/f/m literal origin 455,-70 rot 0
+inst ie1/6 module origin 452,-72 rot 0 box 0,-1,5,0
+inst ie1/6/c literal origin 452,-72 rot 0
+inst ie1/6/f module origin 455,-72 rot 0 box -1,-1,0,0
+inst ie1/6/f/m literal origin 455,-72 rot 0
+inst ie1/7 module origin 452,-74 rot 0 box 0,-1,5,0
+inst ie1/7/c literal origin 452,-74 rot 0
+inst ie1/7/f module origin 455,-74 rot 0 box -1,-1,0,0
+inst ie1/7/f/m literal origin 455,-74 rot 0
+inst ie1/8 module origin 452,-76 rot 0 box 0,-1,5,0
+inst ie1/8/c literal origin 452,-76 rot 0
+inst ie1/8/f module origin 455,-76 rot 0 box -1,-1,0,0
+inst ie1/8/f/m literal origin 455,-76 rot 0
+inst ie1/9 module origin 452,-78 rot 0 box 0,-1,5,0
+inst ie1/9/c literal origin 452,-78 rot 0
+inst ie1/9/f module origin 455,-78 rot 0 box -1,-1,0,0
+inst ie1/9/f/m literal origin 455,-78 rot 0
+inst ie1/10 module origin 452,-80 rot 0 box 0,-1,5,0
+inst ie1/10/c literal origin 452,-80 rot 0
+inst ie1/10/f module origin 455,-80 rot 0 box -1,-1,0,0
+inst ie1/10/f/m literal origin 455,-80 rot 0
+inst ie1/11 module origin 452,-82 rot 0 box 0,-1,5,0
+inst ie1/11/c literal origin 452,-82 rot 0
+inst ie1/11/f module origin 455,-82 rot 0 box -1,-1,0,0
+inst ie1/11/f/m literal origin 455,-82 rot 0
+inst ie2 stack origin 465,-60 rot 0
+inst ie2/0 module origin 465,-60 rot 0 box 0,-1,5,0
+inst ie2/0/c literal origin 465,-60 rot 0
+inst ie2/0/f module origin 468,-60 rot 0 box -1,-1,0,0
+inst ie2/0/f/m literal origin 468,-60 rot 0
+inst ie2/1 module origin 465,-62 rot 0 box 0,-1,5,0
+inst ie2/1/c literal origin 465,-62 rot 0
+inst ie2/1/f module origin 468,-62 rot 0 box -1,-1,0,0
+inst ie2/1/f/m literal origin 468,-62 rot 0
+inst ie2/2 module origin 465,-64 rot 0 box 0,-1,5,0
+inst ie2/2/c literal origin 465,-64 rot 0
+inst ie2/2/f module origin 468,-64 rot 0 box -1,-1,0,0
+inst ie2/2/f/m literal origin 468,-64 rot 0
+inst ie2/3 module origin 465,-66 rot 0 box 0,-1,5,0
+inst ie2/3/c literal origin 465,-66 rot 0
+inst ie2/3/f module origin 468,-66 rot 0 box -1,-1,0,0
+inst ie2/3/f/m literal origin 468,-66 rot 0
+inst ie2/4 module origin 465,-68 rot 0 box 0,-1,5,0
+inst ie2/4/c literal origin 465,-68 rot 0
+inst ie2/4/f module origin 468,-68 rot 0 box -1,-1,0,0
+inst ie2/4/f/m literal origin 468,-68 rot 0
+inst ie2/5 module origin 465,-70 rot 0 box 0,-1,5,0
+inst ie2/5/c literal origin 465,-70 rot 0
+inst ie2/5/f module origin 468,-70 rot 0 box -1,-1,0,0
+inst ie2/5/f/m literal origin 468,-70 rot 0
+inst ie2/6 module origin 465,-72 rot 0 box 0,-1,5,0
+inst ie2/6/c literal origin 465,-72 rot 0
+inst ie2/6/f module origin 468,-72 rot 0 box -1,-1,0,0
+inst ie2/6/f/m literal origin 468,-72 rot 0
+inst ie2/7 module origin 465,-74 rot 0 box 0,-1,5,0
+inst ie2/7/c literal origin 465,-74 rot 0
+inst ie2/7/f module origin 468,-74 rot 0 box -1,-1,0,0
+inst ie2/7/f/m literal origin 468,-74 rot 0
+inst ie2/8 module origin 465,-76 rot 0 box 0,-1,5,0
+inst ie2/8/c literal origin 465,-76 rot 0
+inst ie2/8/f module origin 468,-76 rot 0 box -1,-1,0,0
+inst ie2/8/f/m literal origin 468,-76 rot 0
+inst ie2/9 module origin 465,-78 rot 0 box 0,-1,5,0
+inst ie2/9/c literal origin 465,-78 rot 0
+inst ie2/9/f module origin 468,-78 rot 0 box -1,-1,0,0
+inst ie2/9/f/m literal origin 468,-78 rot 0
+inst ie2/10 module origin 465,-80 rot 0 box 0,-1,5,0
+inst ie2/10/c literal origin 465,-80 rot 0
+inst ie2/10/f module origin 468,-80 rot 0 box -1,-1,0,0
+inst ie2/10/f/m literal origin 468,-80 rot 0
+inst ie2/11 module origin 465,-82 rot 0 box 0,-1,5,0
+inst ie2/11/c literal origin 465,-82 rot 0
+inst ie2/11/f module origin 468,-82 rot 0 box -1,-1,0,0
+inst ie2/11/f/m literal origin 468,-82 rot 0
+inst ie3 stack origin 478,-60 rot 0
+inst ie3/0 module origin 478,-60 rot 0 box 0,-1,5,0
+inst ie3/0/c literal origin 478,-60 rot 0
+inst ie3/0/f module origin 481,-60 rot 0 box -1,-1,0,0
+inst ie3/0/f/m literal origin 481,-60 rot 0
+inst ie3/1 module origin 478,-62 rot 0 box 0,-1,5,0
+inst ie3/1/c literal origin 478,-62 rot 0
+inst ie3/1/f module origin 481,-62 rot 0 box -1,-1,0,0
+inst ie3/1/f/m literal origin 481,-62 rot 0
+inst ie3/2 module origin 478,-64 rot 0 box 0,-1,5,0
+inst ie3/2/c literal origin 478,-64 rot 0
+inst ie3/2/f module origin 481,-64 rot 0 box -1,-1,0,0
+inst ie3/2/f/m literal origin 481,-64 rot 0
+inst ie3/3 module origin 478,-66 rot 0 box 0,-1,5,0
+inst ie3/3/c literal origin 478,-66 rot 0
+inst ie3/3/f module origin 481,-66 rot 0 box -1,-1,0,0
+inst ie3/3/f/m literal origin 481,-66 rot 0
+inst ie3/4 module origin 478,-68 rot 0 box 0,-1,5,0
+inst ie3/4/c literal origin 478,-68 rot 0
+inst ie3/4/f module origin 481,-68 rot 0 box -1,-1,0,0
+inst ie3/4/f/m literal origin 481,-68 rot 0
+inst ie3/5 module origin 478,-70 rot 0 box 0,-1,5,0
+inst ie3/5/c literal origin 478,-70 rot 0
+inst ie3/5/f module origin 481,-70 rot 0 box -1,-1,0,0
+inst ie3/5/f/m literal origin 481,-70 rot 0
+inst ie3/6 module origin 478,-72 rot 0 box 0,-1,5,0
+inst ie3/6/c literal origin 478,-72 rot 0
+inst ie3/6/f module origin 481,-72 rot 0 box -1,-1,0,0
+inst ie3/6/f/m literal origin 481,-72 rot 0
+inst ie3/7 module origin 478,-74 rot 0 box 0,-1,5,0
+inst ie3/7/c literal origin 478,-74 rot 0
+inst ie3/7/f module origin 481,-74 rot 0 box -1,-1,0,0
+inst ie3/7/f/m literal origin 481,-74 rot 0
+inst ie3/8 module origin 478,-76 rot 0 box 0,-1,5,0
+inst ie3/8/c literal origin 478,-76 rot 0
+inst ie3/8/f module origin 481,-76 rot 0 box -1,-1,0,0
+inst ie3/8/f/m literal origin 481,-76 rot 0
+inst ie3/9 module origin 478,-78 rot 0 box 0,-1,5,0
+inst ie3/9/c literal origin 478,-78 rot 0
+inst ie3/9/f module origin 481,-78 rot 0 box -1,-1,0,0
+inst ie3/9/f/m literal origin 481,-78 rot 0
+inst ie3/10 module origin 478,-80 rot 0 box 0,-1,5,0
+inst ie3/10/c literal origin 478,-80 rot 0
+inst ie3/10/f module origin 481,-80 rot 0 box -1,-1,0,0
+inst ie3/10/f/m literal origin 481,-80 rot 0
+inst ie3/11 module origin 478,-82 rot 0 box 0,-1,5,0
+inst ie3/11/c literal origin 478,-82 rot 0
+inst ie3/11/f module origin 481,-82 rot 0 box -1,-1,0,0
+inst ie3/11/f/m literal origin 481,-82 rot 0
+inst ie4 stack origin 491,-60 rot 0
+inst ie4/0 module origin 491,-60 rot 0 box 0,-1,5,0
+inst ie4/0/c literal origin 491,-60 rot 0
+inst ie4/0/f module origin 494,-60 rot 0 box -1,-1,0,0
+inst ie4/0/f/m literal origin 494,-60 rot 0
+inst ie4/1 module origin 491,-62 rot 0 box 0,-1,5,0
+inst ie4/1/c literal origin 491,-62 rot 0
+inst ie4/1/f module origin 494,-62 rot 0 box -1,-1,0,0
+inst ie4/1/f/m literal origin 494,-62 rot 0
+inst ie4/2 module origin 491,-64 rot 0 box 0,-1,5,0
+inst ie4/2/c literal origin 491,-64 rot 0
+inst ie4/2/f module origin 494,-64 rot 0 box -1,-1,0,0
+inst ie4/2/f/m literal origin 494,-64 rot 0
+inst ie4/3 module origin 491,-66 rot 0 box 0,-1,5,0
+inst ie4/3/c literal origin 491,-66 rot 0
+inst ie4/3/f module origin 494,-66 rot 0 box -1,-1,0,0
+inst ie4/3/f/m literal origin 494,-66 rot 0
+inst ie4/4 module origin 491,-68 rot 0 box 0,-1,5,0
+inst ie4/4/c literal origin 491,-68 rot 0
+inst ie4/4/f module origin 494,-68 rot 0 box -1,-1,0,0
+inst ie4/4/f/m literal origin 494,-68 rot 0
+inst ie4/5 module origin 491,-70 rot 0 box 0,-1,5,0
+inst ie4/5/c literal origin 491,-70 rot 0
+inst ie4/5/f module origin 494,-70 rot 0 box -1,-1,0,0
+inst ie4/5/f/m literal origin 494,-70 rot 0
+inst ie4/6 module origin 491,-72 rot 0 box 0,-1,5,0
+inst ie4/6/c literal origin 491,-72 rot 0
+inst ie4/6/f module origin 494,-72 rot 0 box -1,-1,0,0
+inst ie4/6/f/m literal origin 494,-72 rot 0
+inst ie4/7 module origin 491,-74 rot 0 box 0,-1,5,0
+inst ie4/7/c literal origin 491,-74 rot 0
+inst ie4/7/f module origin 494,-74 rot 0 box -1,-1,0,0
+inst ie4/7/f/m literal origin 494,-74 rot 0
+inst ie4/8 module origin 491,-76 rot 0 box 0,-1,5,0
+inst ie4/8/c literal origin 491,-76 rot 0
+inst ie4/8/f module origin 494,-76 rot 0 box -1,-1,0,0
+inst ie4/8/f/m literal origin 494,-76 rot 0
+inst ie4/9 module origin 491,-78 rot 0 box 0,-1,5,0
+inst ie4/9/c literal origin 491,-78 rot 0
+inst ie4/9/f module origin 494,-78 rot 0 box -1,-1,0,0
+inst ie4/9/f/m literal origin 494,-78 rot 0
+inst ie4/10 module origin 491,-80 rot 0 box 0,-1,5,0
+inst ie4/10/c literal origin 491,-80 rot 0
+inst ie4/10/f module origin 494,-80 rot 0 box -1,-1,0,0
+inst ie4/10/f/m literal origin 494,-80 rot 0
+inst ie4/11 module origin 491,-82 rot 0 box 0,-1,5,0
+inst ie4/11/c literal origin 491,-82 rot 0
+inst ie4/11/f module origin 494,-82 rot 0 box -1,-1,0,0
+inst ie4/11/f/m literal origin 494,-82 rot 0
+inst im1 stack origin 554,-80 rot 3
+inst im1/0 module origin 554,-80 rot 3 box -3,-6,3,0
+inst im1/0/c literal origin 554,-80 rot 3
+inst im1/1 module origin 547,-80 rot 3 box -3,-6,3,0
+inst im1/1/c literal origin 547,-80 rot 3
+inst im1/2 module origin 540,-80 rot 3 box -3,-6,3,0
+inst im1/2/c literal origin 540,-80 rot 3
+inst im1/3 module origin 533,-80 rot 3 box -3,-6,3,0
+inst im1/3/c literal origin 533,-80 rot 3
+inst im2 stack origin 554,-73 rot 3
+inst im2/0 module origin 554,-73 rot 3 box -3,-6,3,0
+inst im2/0/c literal origin 554,-73 rot 3
+inst im2/1 module origin 547,-73 rot 3 box -3,-6,3,0
+inst im2/1/c literal origin 547,-73 rot 3
+inst im2/2 module origin 540,-73 rot 3 box -3,-6,3,0
+inst im2/2/c literal origin 540,-73 rot 3
+inst im2/3 module origin 533,-73 rot 3 box -3,-6,3,0
+inst im2/3/c literal origin 533,-73 rot 3
+inst im3 stack origin 554,-66 rot 3
+inst im3/0 module origin 554,-66 rot 3 box -3,-6,3,0
+inst im3/0/c literal origin 554,-66 rot 3
+inst im3/1 module origin 547,-66 rot 3 box -3,-6,3,0
+inst im3/1/c literal origin 547,-66 rot 3
+inst im3/2 module origin 540,-66 rot 3 box -3,-6,3,0
+inst im3/2/c literal origin 540,-66 rot 3
+inst im3/3 module origin 533,-66 rot 3 box -3,-6,3,0
+inst im3/3/c literal origin 533,-66 rot 3
+inst im4 stack origin 554,-59 rot 3
+inst im4/0 module origin 554,-59 rot 3 box -3,-6,3,0
+inst im4/0/c literal origin 554,-59 rot 3
+inst im4/1 module origin 547,-59 rot 3 box -3,-6,3,0
+inst im4/1/c literal origin 547,-59 rot 3
+inst im4/2 module origin 540,-59 rot 3 box -3,-6,3,0
+inst im4/2/c literal origin 540,-59 rot 3
+inst im4/3 module origin 533,-59 rot 3 box -3,-6,3,0
+inst im4/3/c literal origin 533,-59 rot 3
+inst iw1 stack origin 452,-60 rot 0
+inst iw1/0 module origin 452,-60 rot 0 box -5,-1,-1,0
+inst iw1/0/c literal origin 452,-60 rot 0
+inst iw1/0/f module origin 450,-60 rot 0 box -1,-1,0,0
+inst iw1/0/f/m literal origin 450,-60 rot 0
+inst iw1/1 module origin 452,-62 rot 0 box -5,-1,-1,0
+inst iw1/1/c literal origin 452,-62 rot 0
+inst iw1/1/f module origin 450,-62 rot 0 box -1,-1,0,0
+inst iw1/1/f/m literal origin 450,-62 rot 0
+inst iw1/2 module origin 452,-64 rot 0 box -5,-1,-1,0
+inst iw1/2/c literal origin 452,-64 rot 0
+inst iw1/2/f module origin 450,-64 rot 0 box -1,-1,0,0
+inst iw1/2/f/m literal origin 450,-64 rot 0
+inst iw1/3 module origin 452,-66 rot 0 box -5,-1,-1,0
+inst iw1/3/c literal origin 452,-66 rot 0
+inst iw1/3/f module origin 450,-66 rot 0 box -1,-1,0,0
+inst iw1/3/f/m literal origin 450,-66 rot 0
+inst iw1/4 module origin 452,-68 rot 0 box -5,-1,-1,0
+inst iw1/4/c literal origin 452,-68 rot 0
+inst iw1/4/f module origin 450,-68 rot 0 box -1,-1,0,0
+inst iw1/4/f/m literal origin 450,-68 rot 0
+inst iw1/5 module origin 452,-70 rot 0 box -5,-1,-1,0
+inst iw1/5/c literal origin 452,-70 rot 0
+inst iw1/5/f module origin 450,-70 rot 0 box -1,-1,0,0
+inst iw1/5/f/m literal origin 450,-70 rot 0
+inst iw1/6 module origin 452,-72 rot 0 box -5,-1,-1,0
+inst iw1/6/c literal origin 452,-72 rot 0
+inst iw1/6/f module origin 450,-72 rot 0 box -1,-1,0,0
+inst iw1/6/f/m literal origin 450,-72 rot 0
+inst iw1/7 module origin 452,-74 rot 0 box -5,-1,-1,0
+inst iw1/7/c literal origin 452,-74 rot 0
+inst iw1/7/f module origin 450,-74 rot 0 box -1,-1,0,0
+inst iw1/7/f/m literal origin 450,-74 rot 0
+inst iw1/8 module origin 452,-76 rot 0 box -5,-1,-1,0
+inst iw1/8/c literal origin 452,-76 rot 0
+inst iw1/8/f module origin 450,-76 rot 0 box -1,-1,0,0
+inst iw1/8/f/m literal origin 450,-76 rot 0
+inst iw1/9 module origin 452,-78 rot 0 box -5,-1,-1,0
+inst iw1/9/c literal origin 452,-78 rot 0
+inst iw1/9/f module origin 450,-78 rot 0 box -1,-1,0,0
+inst iw1/9/f/m literal origin 450,-78 rot 0
+inst iw1/10 module origin 452,-80 rot 0 box -5,-1,-1,0
+inst iw1/10/c literal origin 452,-80 rot 0
+inst iw1/10/f module origin 450,-80 rot 0 box -1,-1,0,0
+inst iw1/10/f/m literal origin 450,-80 rot 0
+inst iw1/11 module origin 452,-82 rot 0 box -5,-1,-1,0
+inst iw1/11/c literal origin 452,-82 rot 0
+inst iw1/11/f module origin 450,-82 rot 0 box -1,-1,0,0
+inst iw1/11/f/m literal origin 450,-82 rot 0
+inst iw2 stack origin 465,-60 rot 0
+inst iw2/0 module origin 465,-60 rot 0 box -5,-1,-1,0
+inst iw2/0/c literal origin 465,-60 rot 0
+inst iw2/0/f module origin 463,-60 rot 0 box -1,-1,0,0
+inst iw2/0/f/m literal origin 463,-60 rot 0
+inst iw2/1 module origin 465,-62 rot 0 box -5,-1,-1,0
+inst iw2/1/c literal origin 465,-62 rot 0
+inst iw2/1/f module origin 463,-62 rot 0 box -1,-1,0,0
+inst iw2/1/f/m literal origin 463,-62 rot 0
+inst iw2/2 module origin 465,-64 rot 0 box -5,-1,-1,0
+inst iw2/2/c literal origin 465,-64 rot 0
+inst iw2/2/f module origin 463,-64 rot 0 box -1,-1,0,0
+inst iw2/2/f/m literal origin 463,-64 rot 0
+inst iw2/3 module origin 465,-66 rot 0 box -5,-1,-1,0
+inst iw2/3/c literal origin 465,-66 rot 0
+inst iw2/3/f module origin 463,-66 rot 0 box -1,-1,0,0
+inst iw2/3/f/m literal origin 463,-66 rot 0
+inst iw2/4 module origin 465,-68 rot 0 box -5,-1,-1,0
+inst iw2/4/c literal origin 465,-68 rot 0
+inst iw2/4/f module origin 463,-68 rot 0 box -1,-1,0,0
+inst iw2/4/f/m literal origin 463,-68 rot 0
+inst iw2/5 module origin 465,-70 rot 0 box -5,-1,-1,0
+inst iw2/5/c literal origin 465,-70 rot 0
+inst iw2/5/f module origin 463,-70 rot 0 box -1,-1,0,0
+inst iw2/5/f/m literal origin 463,-70 rot 0
+inst iw2/6 module origin 465,-72 rot 0 box -5,-1,-1,0
+inst iw2/6/c literal origin 465,-72 rot 0
+inst iw2/6/f module origin 463,-72 rot 0 box -1,-1,0,0
+inst iw2/6/f/m literal origin 463,-72 rot 0
+inst iw2/7 module origin 465,-74 rot 0 box -5,-1,-1,0
+inst iw2/7/c literal origin 465,-74 rot 0
+inst iw2/7/f module origin 463,-74 rot 0 box -1,-1,0,0
+inst iw2/7/f/m literal origin 463,-74 rot 0
+inst iw2/8 module origin 465,-76 rot 0 box -5,-1,-1,0
+inst iw2/8/c literal origin 465,-76 rot 0
+inst iw2/8/f module origin 463,-76 rot 0 box -1,-1,0,0
+inst iw2/8/f/m literal origin 463,-76 rot 0
+inst iw2/9 module origin 465,-78 rot 0 box -5,-1,-1,0
+inst iw2/9/c literal origin 465,-78 rot 0
+inst iw2/9/f module origin 463,-78 rot 0 box -1,-1,0,0
+inst iw2/9/f/m literal origin 463,-78 rot 0
+inst iw2/10 module origin 465,-80 rot 0 box -5,-1,-1,0
+inst iw2/10/c literal origin 465,-80 rot 0
+inst iw2/10/f module origin 463,-80 rot 0 box -1,-1,0,0
+inst iw2/10/f/m literal origin 463,-80 rot 0
+inst iw2/11 module origin 465,-82 rot 0 box -5,-1,-1,0
+inst iw2/11/c literal origin 465,-82 rot 0
+inst iw2/11/f module origin 463,-82 rot 0 box -1,-1,0,0
+inst iw2/11/f/m literal origin 463,-82 rot 0
+inst iw3 stack origin 478,-60 rot 0
+inst iw3/0 module origin 478,-60 rot 0 box -5,-1,-1,0
+inst iw3/0/c literal origin 478,-60 rot 0
+inst iw3/0/f module origin 476,-60 rot 0 box -1,-1,0,0
+inst iw3/0/f/m literal origin 476,-60 rot 0
+inst iw3/1 module origin 478,-62 rot 0 box -5,-1,-1,0
+inst iw3/1/c literal origin 478,-62 rot 0
+inst iw3/1/f module origin 476,-62 rot 0 box -1,-1,0,0
+inst iw3/1/f/m literal origin 476,-62 rot 0
+inst iw3/2 module origin 478,-64 rot 0 box -5,-1,-1,0
+inst iw3/2/c literal origin 478,-64 rot 0
+inst iw3/2/f module origin 476,-64 rot 0 box -1,-1,0,0
+inst iw3/2/f/m literal origin 476,-64 rot 0
+inst iw3/3 module origin 478,-66 rot 0 box -5,-1,-1,0
+inst iw3/3/c literal origin 478,-66 rot 0
+inst iw3/3/f module origin 476,-66 rot 0 box -1,-1,0,0
+inst iw3/3/f/m literal origin 476,-66 rot 0
+inst iw3/4 module origin 478,-68 rot 0 box -5,-1,-1,0
+inst iw3/4/c literal origin 478,-68 rot 0
+inst iw3/4/f module origin 476,-68 rot 0 box -1,-1,0,0
+inst iw3/4/f/m literal origin 476,-68 rot 0
+inst iw3/5 module origin 478,-70 rot 0 box -5,-1,-1,0
+inst iw3/5/c literal origin 478,-70 rot 0
+inst iw3/5/f module origin 476,-70 rot 0 box -1,-1,0,0
+inst iw3/5/f/m literal origin 476,-70 rot 0
+inst iw3/6 module origin 478,-72 rot 0 box -5,-1,-1,0
+inst iw3/6/c literal origin 478,-72 rot 0
+inst iw3/6/f module origin 476,-72 rot 0 box -1,-1,0,0
+inst iw3/6/f/m literal origin 476,-72 rot 0
+inst iw3/7 module origin 478,-74 rot 0 box -5,-1,-1,0
+inst iw3/7/c literal origin 478,-74 rot 0
+inst iw3/7/f module origin 476,-74 rot 0 box -1,-1,0,0
+inst iw3/7/f/m literal origin 476,-74 rot 0
+inst iw3/8 module origin 478,-76 rot 0 box -5,-1,-1,0
+inst iw3/8/c literal origin 478,-76 rot 0
+inst iw3/8/f module origin 476,-76 rot 0 box -1,-1,0,0
+inst iw3/8/f/m literal origin 476,-76 rot 0
+inst iw3/9 module origin 478,-78 rot 0 box -5,-1,-1,0
+inst iw3/9/c literal origin 478,-78 rot 0
+inst iw3/9/f module origin 476,-78 rot 0 box -1,-1,0,0
+inst iw3/9/f/m literal origin 476,-78 rot 0
+inst iw3/10 module origin 478,-80 rot 0 box -5,-1,-1,0
+inst iw3/10/c literal origin 478,-80 rot 0
+inst iw3/10/f module origin 476,-80 rot 0 box -1,-1,0,0
+inst iw3/10/f/m literal origin 476,-80 rot 0
+inst iw3/11 module origin 478,-82 rot 0 box -5,-1,-1,0
+inst iw3/11/c literal origin 478,-82 rot 0
+inst iw3/11/f module origin 476,-82 rot 0 box -1,-1,0,0
+inst iw3/11/f/m literal origin 476,-82 rot 0
+inst iw4 stack origin 491,-60 rot 0
+inst iw4/0 module origin 491,-60 rot 0 box -5,-1,-1,0
+inst iw4/0/c literal origin 491,-60 rot 0
+inst iw4/0/f module origin 489,-60 rot 0 box -1,-1,0,0
+inst iw4/0/f/m literal origin 489,-60 rot 0
+inst iw4/1 module origin 491,-62 rot 0 box -5,-1,-1,0
+inst iw4/1/c literal origin 491,-62 rot 0
+inst iw4/1/f module origin 489,-62 rot 0 box -1,-1,0,0
+inst iw4/1/f/m literal origin 489,-62 rot 0
+inst iw4/2 module origin 491,-64 rot 0 box -5,-1,-1,0
+inst iw4/2/c literal origin 491,-64 rot 0
+inst iw4/2/f module origin 489,-64 rot 0 box -1,-1,0,0
+inst iw4/2/f/m literal origin 489,-64 rot 0
+inst iw4/3 module origin 491,-66 rot 0 box -5,-1,-1,0
+inst iw4/3/c literal origin 491,-66 rot 0
+inst iw4/3/f module origin 489,-66 rot 0 box -1,-1,0,0
+inst iw4/3/f/m literal origin 489,-66 rot 0
+inst iw4/4 module origin 491,-68 rot 0 box -5,-1,-1,0
+inst iw4/4/c literal origin 491,-68 rot 0
+inst iw4/4/f module origin 489,-68 rot 0 box -1,-1,0,0
+inst iw4/4/f/m literal origin 489,-68 rot 0
+inst iw4/5 module origin 491,-70 rot 0 box -5,-1,-1,0
+inst iw4/5/c literal origin 491,-70 rot 0
+inst iw4/5/f module origin 489,-70 rot 0 box -1,-1,0,0
+inst iw4/5/f/m literal origin 489,-70 rot 0
+inst iw4/6 module origin 491,-72 rot 0 box -5,-1,-1,0
+inst iw4/6/c literal origin 491,-72 rot 0
+inst iw4/6/f module origin 489,-72 rot 0 box -1,-1,0,0
+inst iw4/6/f/m literal origin 489,-72 rot 0
+inst iw4/7 module origin 491,-74 rot 0 box -5,-1,-1,0
+inst iw4/7/c literal origin 491,-74 rot 0
+inst iw4/7/f module origin 489,-74 rot 0 box -1,-1,0,0
+inst iw4/7/f/m literal origin 489,-74 rot 0
+inst iw4/8 module origin 491,-76 rot 0 box -5,-1,-1,0
+inst iw4/8/c literal origin 491,-76 rot 0
+inst iw4/8/f module origin 489,-76 rot 0 box -1,-1,0,0
+inst iw4/8/f/m literal origin 489,-76 rot 0
+inst iw4/9 module origin 491,-78 rot 0 box -5,-1,-1,0
+inst iw4/9/c literal origin 491,-78 rot 0
+inst iw4/9/f module origin 489,-78 rot 0 box -1,-1,0,0
+inst iw4/9/f/m literal origin 489,-78 rot 0
+inst iw4/10 module origin 491,-80 rot 0 box -5,-1,-1,0
+inst iw4/10/c literal origin 491,-80 rot 0
+inst iw4/10/f module origin 489,-80 rot 0 box -1,-1,0,0
+inst iw4/10/f/m literal origin 489,-80 rot 0
+inst iw4/11 module origin 491,-82 rot 0 box -5,-1,-1,0
+inst iw4/11/c literal origin 491,-82 rot 0
+inst iw4/11/f module origin 489,-82 rot 0 box -1,-1,0,0
+inst iw4/11/f/m literal origin 489,-82 rot 0
+inst km stack origin 382,-145 rot 1
+inst km/0 module origin 382,-145 rot 1 box -3,-6,3,0
+inst km/0/c literal origin 382,-145 rot 1
+inst km/1 module origin 389,-145 rot 1 box -3,-6,3,0
+inst km/1/c literal origin 389,-145 rot 1
+inst km/2 module origin 396,-145 rot 1 box -3,-6,3,0
+inst km/2/c literal origin 396,-145 rot 1
+inst km/3 module origin 403,-145 rot 1 box -3,-6,3,0
+inst km/3/c literal origin 403,-145 rot 1
+inst road literal origin 0,0 rot 0
+net ce1/mate0.0
+net ce1/mate0.1
+net ce1/mate0.2
+net ce1/mate0.3
+net ce1/mate0.4
+net ce1/mate0.5
+net ce1/mate0.6
+net ce1/mate0.7
+net ce1/mate0.8
+net ce1/mate0.9
+net ce1/mate0.10
+net ce2/mate0.0
+net ce2/mate0.1
+net ce2/mate0.2
+net ce2/mate0.3
+net ce2/mate0.4
+net ce2/mate0.5
+net ce2/mate0.6
+net ce2/mate0.7
+net ce2/mate0.8
+net ce2/mate0.9
+net ce2/mate0.10
+net ce3/mate0.0
+net ce3/mate0.1
+net ce3/mate0.2
+net ce3/mate0.3
+net ce3/mate0.4
+net ce3/mate0.5
+net ce3/mate0.6
+net ce3/mate0.7
+net ce3/mate0.8
+net ce3/mate0.9
+net ce3/mate0.10
+net ce4/mate0.0
+net ce4/mate0.1
+net ce4/mate0.2
+net ce4/mate0.3
+net ce4/mate0.4
+net ce4/mate0.5
+net ce4/mate0.6
+net ce4/mate0.7
+net ce4/mate0.8
+net ce4/mate0.9
+net ce4/mate0.10
+net cm1/mate0.0
+net cm1/mate0.1
+net cm2/mate0.0
+net cm2/mate0.1
+net cm2/mate0.2
+net cm3/mate0.0
+net cm3/mate0.1
+net cm3/mate0.2
+net cm4/mate0.0
+net cm4/mate0.1
+net cm4/mate0.2
+net cw1/mate0.0
+net cw1/mate0.1
+net cw1/mate0.2
+net cw1/mate0.3
+net cw1/mate0.4
+net cw1/mate0.5
+net cw1/mate0.6
+net cw1/mate0.7
+net cw1/mate0.8
+net cw1/mate0.9
+net cw1/mate0.10
+net cw2/mate0.0
+net cw2/mate0.1
+net cw2/mate0.2
+net cw2/mate0.3
+net cw2/mate0.4
+net cw2/mate0.5
+net cw2/mate0.6
+net cw2/mate0.7
+net cw2/mate0.8
+net cw2/mate0.9
+net cw2/mate0.10
+net cw3/mate0.0
+net cw3/mate0.1
+net cw3/mate0.2
+net cw3/mate0.3
+net cw3/mate0.4
+net cw3/mate0.5
+net cw3/mate0.6
+net cw3/mate0.7
+net cw3/mate0.8
+net cw3/mate0.9
+net cw3/mate0.10
+net cw4/mate0.0
+net cw4/mate0.1
+net cw4/mate0.2
+net cw4/mate0.3
+net cw4/mate0.4
+net cw4/mate0.5
+net cw4/mate0.6
+net cw4/mate0.7
+net cw4/mate0.8
+net cw4/mate0.9
+net cw4/mate0.10
+net ie1/mate0.0
+net ie1/mate0.1
+net ie1/mate0.2
+net ie1/mate0.3
+net ie1/mate0.4
+net ie1/mate0.5
+net ie1/mate0.6
+net ie1/mate0.7
+net ie1/mate0.8
+net ie1/mate0.9
+net ie1/mate0.10
+net ie2/mate0.0
+net ie2/mate0.1
+net ie2/mate0.2
+net ie2/mate0.3
+net ie2/mate0.4
+net ie2/mate0.5
+net ie2/mate0.6
+net ie2/mate0.7
+net ie2/mate0.8
+net ie2/mate0.9
+net ie2/mate0.10
+net ie3/mate0.0
+net ie3/mate0.1
+net ie3/mate0.2
+net ie3/mate0.3
+net ie3/mate0.4
+net ie3/mate0.5
+net ie3/mate0.6
+net ie3/mate0.7
+net ie3/mate0.8
+net ie3/mate0.9
+net ie3/mate0.10
+net ie4/mate0.0
+net ie4/mate0.1
+net ie4/mate0.2
+net ie4/mate0.3
+net ie4/mate0.4
+net ie4/mate0.5
+net ie4/mate0.6
+net ie4/mate0.7
+net ie4/mate0.8
+net ie4/mate0.9
+net ie4/mate0.10
+net im1/mate0.0
+net im1/mate0.1
+net im1/mate0.2
+net im2/mate0.0
+net im2/mate0.1
+net im2/mate0.2
+net im3/mate0.0
+net im3/mate0.1
+net im3/mate0.2
+net im4/mate0.0
+net im4/mate0.1
+net im4/mate0.2
+net iw1/mate0.0
+net iw1/mate0.1
+net iw1/mate0.2
+net iw1/mate0.3
+net iw1/mate0.4
+net iw1/mate0.5
+net iw1/mate0.6
+net iw1/mate0.7
+net iw1/mate0.8
+net iw1/mate0.9
+net iw1/mate0.10
+net iw2/mate0.0
+net iw2/mate0.1
+net iw2/mate0.2
+net iw2/mate0.3
+net iw2/mate0.4
+net iw2/mate0.5
+net iw2/mate0.6
+net iw2/mate0.7
+net iw2/mate0.8
+net iw2/mate0.9
+net iw2/mate0.10
+net iw3/mate0.0
+net iw3/mate0.1
+net iw3/mate0.2
+net iw3/mate0.3
+net iw3/mate0.4
+net iw3/mate0.5
+net iw3/mate0.6
+net iw3/mate0.7
+net iw3/mate0.8
+net iw3/mate0.9
+net iw3/mate0.10
+net iw4/mate0.0
+net iw4/mate0.1
+net iw4/mate0.2
+net iw4/mate0.3
+net iw4/mate0.4
+net iw4/mate0.5
+net iw4/mate0.6
+net iw4/mate0.7
+net iw4/mate0.8
+net iw4/mate0.9
+net iw4/mate0.10
+net km/mate0.0
+net km/mate0.1
+net km/mate0.2
+cover power
+cover stands
+w 0 copper +power/p0 +power/p6
+w 0 copper +power/p0 +power/p21
+w 0 copper +power/p0 +power/p51
+w 0 copper +power/p1 +power/p7
+w 0 copper +power/p1 +power/p22
+w 0 copper +power/p1 +power/p51
+w 0 copper +power/p2 +power/p23
+w 0 copper +power/p3 +power/p8
+w 0 copper +power/p3 +power/p24
+w 0 copper +power/p4 +power/p9
+w 0 copper +power/p4 +power/p25
+w 0 copper +power/p4 +power/p53
+w 0 copper +power/p5 +power/p26
+w 0 copper +power/p6 +power/p12
+w 0 copper +power/p6 +power/p27
+w 0 copper +power/p7 +power/p13
+w 0 copper +power/p7 +power/p28
+w 0 copper +power/p8 +power/p15
+w 0 copper +power/p8 +power/p30
+w 0 copper +power/p8 +power/p52
+w 0 copper +power/p9 +power/p17
+w 0 copper +power/p9 +power/p31
+w 0 copper +power/p10 +power/p16
+w 0 copper +power/p10 +power/p32
+w 0 copper +power/p10 +power/p55
+w 0 copper +power/p11 +power/p34
+w 0 copper +power/p12 +power/p35
+w 0 copper +power/p13 +power/p36
+w 0 copper +power/p14 +power/p37
+w 0 copper +power/p15 +power/p38
+w 0 copper +power/p16 +power/p19
+w 0 copper +power/p16 +power/p39
+w 0 copper +power/p17 +power/p40
+w 0 copper +power/p18 +power/p42
+w 0 copper +power/p19 +power/p43
+w 0 copper +power/p20 +power/p44
+w 0 copper +power/p22 +power/p53
+w 0 copper +power/p23 +power/p29
+w 0 copper +power/p23 +power/p60
+w 0 copper +power/p25 +power/p55
+w 0 copper +power/p26 +power/p33
+w 0 copper +power/p27 +power/p64
+w 0 copper +power/p29 +power/p37
+w 0 copper +power/p29 +power/p52
+w 0 copper +power/p30 +power/p54
+w 0 copper +power/p33 +power/p42
+w 0 copper +power/p33 +power/p54
+w 0 copper +power/p33 +power/p56
+w 0 copper +power/p34 +power/p41
+w 0 copper +power/p34 +power/p50
+w 0 copper +power/p41 +power/p44
+w 0 copper +power/p41 +power/p56
+w 0 copper +power/p43 +power/p65
+w 0 copper +power/p45 cm1/0/c/p
+w 0 copper +power/p45 cm2/0/c/p
+w 0 copper +power/p46 +power/p47
+w 0 copper +power/p46 km/3/c/p
+w 0 copper +power/p47 +power/p48
+w 0 copper +power/p48 +power/p49
+w 0 copper +power/p49 +power/p50
+w 0 copper +power/p51 +power/p72
+w 0 copper +power/p57 +power/p58
+w 0 copper +power/p57 cm4/3/c/p
+w 0 copper +power/p58 +power/p59
+w 0 copper +power/p59 +power/p60
+w 0 copper +power/p59 +power/p67
+w 0 copper +power/p61 +power/p62
+w 0 copper +power/p61 im4/3/c/p
+w 0 copper +power/p62 +power/p63
+w 0 copper +power/p63 +power/p64
+w 0 copper +power/p65 +power/p66
+w 0 copper +power/p66 road/547
+w 0 copper +power/p67 +power/p68
+w 0 copper +power/p68 +power/p69
+w 0 copper +power/p69 +power/p70
+w 0 copper +power/p70 +power/p71
+w 0 copper +power/p71 +power/p72
+w 0 copper +stands/p416 +stands/p417
+w 0 copper +stands/p416 +stands/p537
+w 0 copper +stands/p416 road/562
+w 0 copper +stands/p417 +stands/p418
+w 0 copper +stands/p418 road/563
+w 0 copper +stands/p419 +stands/p420
+w 0 copper +stands/p419 +stands/p537
+w 0 copper +stands/p420 +stands/p421
+w 0 copper +stands/p421 +stands/p422
+w 0 copper +stands/p422 +stands/p457
+w 0 copper +stands/p537 road/561
+w 0 copper cm1/0/c/p cm1/1/c/p
+w 0 copper cm1/1/c/p cm1/2/c/p
+w 0 copper cm2/0/c/p cm2/1/c/p
+w 0 copper cm2/0/c/p cm3/0/c/p
+w 0 copper cm2/1/c/p cm2/2/c/p
+w 0 copper cm2/1/c/p cm3/1/c/p
+w 0 copper cm2/2/c/p cm2/3/c/p
+w 0 copper cm2/2/c/p cm3/2/c/p
+w 0 copper cm2/3/c/p cm3/3/c/p
+w 0 copper cm3/0/c/p cm4/0/c/p
+w 0 copper cm3/1/c/p cm4/1/c/p
+w 0 copper cm3/2/c/p cm4/2/c/p
+w 0 copper cm3/3/c/p cm4/3/c/p
+w 0 copper im1/0/c/p im1/1/c/p
+w 0 copper im1/0/c/p im2/0/c/p
+w 0 copper im1/1/c/p im1/2/c/p
+w 0 copper im1/1/c/p im2/1/c/p
+w 0 copper im1/2/c/p im1/3/c/p
+w 0 copper im1/2/c/p im2/2/c/p
+w 0 copper im1/3/c/p im2/3/c/p
+w 0 copper im2/0/c/p im3/0/c/p
+w 0 copper im2/1/c/p im3/1/c/p
+w 0 copper im2/2/c/p im3/2/c/p
+w 0 copper im2/3/c/p im3/3/c/p
+w 0 copper im3/0/c/p im4/0/c/p
+w 0 copper im3/1/c/p im4/1/c/p
+w 0 copper im3/2/c/p im4/2/c/p
+w 0 copper im3/3/c/p im4/3/c/p
+w 0 copper km/0/c/p km/1/c/p
+w 0 copper km/1/c/p km/2/c/p
+w 0 copper km/2/c/p km/3/c/p
+w 0 copper road/547 road/548
+w 0 copper road/548 road/549
+w 0 copper road/549 road/550
+w 0 copper road/550 road/551
+w 0 copper road/551 road/552
+w 0 copper road/552 road/553
+w 0 copper road/553 road/554
+w 0 copper road/554 road/555
+w 0 copper road/555 road/556
+w 0 copper road/556 road/557
+w 0 copper road/557 road/558
+w 0 copper road/558 road/559
+w 0 copper road/559 road/560
+w 0 copper road/560 road/561
+e +power/p0 medium-electric-pole 490,-79 power=0
+e +power/p1 medium-electric-pole 479,-79 power=0
+e +power/p2 medium-electric-pole 490,-151 power=0
+e +power/p3 medium-electric-pole 479,-151 power=0
+e +power/p4 medium-electric-pole 466,-79 power=0
+e +power/p5 medium-electric-pole 466,-151 power=0
+e +power/p6 medium-electric-pole 490,-71 power=0
+e +power/p7 medium-electric-pole 479,-71 power=0
+e +power/p8 medium-electric-pole 479,-159 power=0
+e +power/p9 medium-electric-pole 466,-71 power=0
+e +power/p10 medium-electric-pole 453,-79 power=0
+e +power/p11 medium-electric-pole 453,-151 power=0
+e +power/p12 medium-electric-pole 490,-63 power=0
+e +power/p13 medium-electric-pole 479,-63 power=0
+e +power/p14 medium-electric-pole 490,-167 power=0
+e +power/p15 medium-electric-pole 479,-167 power=0
+e +power/p16 medium-electric-pole 453,-71 power=0
+e +power/p17 medium-electric-pole 466,-63 power=0
+e +power/p18 medium-electric-pole 466,-167 power=0
+e +power/p19 medium-electric-pole 453,-63 power=0
+e +power/p20 medium-electric-pole 453,-167 power=0
+e +power/p21 medium-electric-pole 492,-79 power=0
+e +power/p22 medium-electric-pole 477,-79 power=0
+e +power/p23 medium-electric-pole 492,-151 power=0
+e +power/p24 medium-electric-pole 477,-151 power=0
+e +power/p25 medium-electric-pole 464,-79 power=0
+e +power/p26 medium-electric-pole 464,-151 power=0
+e +power/p27 medium-electric-pole 492,-71 power=0
+e +power/p28 medium-electric-pole 477,-71 power=0
+e +power/p29 medium-electric-pole 492,-159 power=0
+e +power/p30 medium-electric-pole 477,-159 power=0
+e +power/p31 medium-electric-pole 464,-71 power=0
+e +power/p32 medium-electric-pole 451,-79 power=0
+e +power/p33 medium-electric-pole 464,-159 power=0
+e +power/p34 medium-electric-pole 451,-151 power=0
+e +power/p35 medium-electric-pole 492,-63 power=0
+e +power/p36 medium-electric-pole 477,-63 power=0
+e +power/p37 medium-electric-pole 492,-167 power=0
+e +power/p38 medium-electric-pole 477,-167 power=0
+e +power/p39 medium-electric-pole 451,-71 power=0
+e +power/p40 medium-electric-pole 464,-63 power=0
+e +power/p41 medium-electric-pole 451,-159 power=0
+e +power/p42 medium-electric-pole 464,-167 power=0
+e +power/p43 medium-electric-pole 451,-63 power=0
+e +power/p44 medium-electric-pole 451,-167 power=0
+e +power/p45 medium-electric-pole 550,-158 power=0
+e +power/p46 medium-electric-pole 411,-139 power=0
+e +power/p47 medium-electric-pole 419,-135 power=0
+e +power/p48 medium-electric-pole 427,-139 power=0
+e +power/p49 medium-electric-pole 435,-143 power=0
+e +power/p50 medium-electric-pole 443,-147 power=0
+e +power/p51 medium-electric-pole 484,-85 power=0
+e +power/p52 medium-electric-pole 487,-159 power=0
+e +power/p53 medium-electric-pole 471,-85 power=0
+e +power/p54 medium-electric-pole 469,-159 power=0
+e +power/p55 medium-electric-pole 458,-85 power=0
+e +power/p56 medium-electric-pole 456,-159 power=0
+e +power/p57 medium-electric-pole 522,-139 power=0
+e +power/p58 medium-electric-pole 513,-139 power=0
+e +power/p59 medium-electric-pole 504,-139 power=0
+e +power/p60 medium-electric-pole 500,-147 power=0
+e +power/p61 medium-electric-pole 523,-60 power=0
+e +power/p62 medium-electric-pole 514,-60 power=0
+e +power/p63 medium-electric-pole 505,-60 power=0
+e +power/p64 medium-electric-pole 500,-67 power=0
+e +power/p65 medium-electric-pole 442,-63 power=0
+e +power/p66 medium-electric-pole 438,-71 power=0
+e +power/p67 medium-electric-pole 499,-132 power=0
+e +power/p68 medium-electric-pole 493,-126 power=0
+e +power/p69 medium-electric-pole 489,-118 power=0
+e +power/p70 medium-electric-pole 485,-110 power=0
+e +power/p71 medium-electric-pole 481,-102 power=0
+e +power/p72 medium-electric-pole 484,-94 power=0
+e +stands/p416 small-electric-pole 298,-64
+e +stands/p417 small-electric-pole 291,-64
+e +stands/p418 small-electric-pole 284,-64
+e +stands/p419 small-electric-pole 301,-57
+e +stands/p420 small-electric-pole 294,-57
+e +stands/p421 small-electric-pole 287,-57
+e +stands/p422 small-electric-pole 280,-57
+e +stands/p457 small-electric-pole 275,-58
+e +stands/p537 small-electric-pole 302,-64
+e ce1/0/c/1 transport-belt 452,-148
+e ce1/0/c/2 transport-belt 452,-149
+e ce1/0/c/5 transport-belt 457,-148
+e ce1/0/c/6 transport-belt 457,-149
+e ce1/0/c/hi inserter 453,-148 W
+e ce1/0/c/ho inserter 456,-148 W
+e ce1/0/f/m/m stone-furnace 455,-148 recipe=copper-plate fuel=coal
+e ce1/1/c/1 transport-belt 452,-150
+e ce1/1/c/2 transport-belt 452,-151
+e ce1/1/c/5 transport-belt 457,-150
+e ce1/1/c/6 transport-belt 457,-151
+e ce1/1/c/hi inserter 453,-150 W
+e ce1/1/c/ho inserter 456,-150 W
+e ce1/1/f/m/m stone-furnace 455,-150 recipe=copper-plate fuel=coal
+e ce1/2/c/1 transport-belt 452,-152
+e ce1/2/c/2 transport-belt 452,-153
+e ce1/2/c/5 transport-belt 457,-152
+e ce1/2/c/6 transport-belt 457,-153
+e ce1/2/c/hi inserter 453,-152 W
+e ce1/2/c/ho inserter 456,-152 W
+e ce1/2/f/m/m stone-furnace 455,-152 recipe=copper-plate fuel=coal
+e ce1/3/c/1 transport-belt 452,-154
+e ce1/3/c/2 transport-belt 452,-155
+e ce1/3/c/5 transport-belt 457,-154
+e ce1/3/c/6 transport-belt 457,-155
+e ce1/3/c/hi inserter 453,-154 W
+e ce1/3/c/ho inserter 456,-154 W
+e ce1/3/f/m/m stone-furnace 455,-154 recipe=copper-plate fuel=coal
+e ce1/4/c/1 transport-belt 452,-156
+e ce1/4/c/2 transport-belt 452,-157
+e ce1/4/c/5 transport-belt 457,-156
+e ce1/4/c/6 transport-belt 457,-157
+e ce1/4/c/hi inserter 453,-156 W
+e ce1/4/c/ho inserter 456,-156 W
+e ce1/4/f/m/m stone-furnace 455,-156 recipe=copper-plate fuel=coal
+e ce1/5/c/1 transport-belt 452,-158
+e ce1/5/c/2 transport-belt 452,-159
+e ce1/5/c/5 transport-belt 457,-158
+e ce1/5/c/6 transport-belt 457,-159
+e ce1/5/c/hi inserter 453,-158 W
+e ce1/5/c/ho inserter 456,-158 W
+e ce1/5/f/m/m stone-furnace 455,-158 recipe=copper-plate fuel=coal
+e ce1/6/c/1 transport-belt 452,-160
+e ce1/6/c/2 transport-belt 452,-161
+e ce1/6/c/5 transport-belt 457,-160
+e ce1/6/c/6 transport-belt 457,-161
+e ce1/6/c/hi inserter 453,-160 W
+e ce1/6/c/ho inserter 456,-160 W
+e ce1/6/f/m/m stone-furnace 455,-160 recipe=copper-plate fuel=coal
+e ce1/7/c/1 transport-belt 452,-162
+e ce1/7/c/2 transport-belt 452,-163
+e ce1/7/c/5 transport-belt 457,-162
+e ce1/7/c/6 transport-belt 457,-163
+e ce1/7/c/hi inserter 453,-162 W
+e ce1/7/c/ho inserter 456,-162 W
+e ce1/7/f/m/m stone-furnace 455,-162 recipe=copper-plate fuel=coal
+e ce1/8/c/1 transport-belt 452,-164
+e ce1/8/c/2 transport-belt 452,-165
+e ce1/8/c/5 transport-belt 457,-164
+e ce1/8/c/6 transport-belt 457,-165
+e ce1/8/c/hi inserter 453,-164 W
+e ce1/8/c/ho inserter 456,-164 W
+e ce1/8/f/m/m stone-furnace 455,-164 recipe=copper-plate fuel=coal
+e ce1/9/c/1 transport-belt 452,-166
+e ce1/9/c/2 transport-belt 452,-167
+e ce1/9/c/5 transport-belt 457,-166
+e ce1/9/c/6 transport-belt 457,-167
+e ce1/9/c/hi inserter 453,-166 W
+e ce1/9/c/ho inserter 456,-166 W
+e ce1/9/f/m/m stone-furnace 455,-166 recipe=copper-plate fuel=coal
+e ce1/10/c/1 transport-belt 452,-168
+e ce1/10/c/2 transport-belt 452,-169
+e ce1/10/c/5 transport-belt 457,-168
+e ce1/10/c/6 transport-belt 457,-169
+e ce1/10/c/hi inserter 453,-168 W
+e ce1/10/c/ho inserter 456,-168 W
+e ce1/10/f/m/m stone-furnace 455,-168 recipe=copper-plate fuel=coal
+e ce1/11/c/1 transport-belt 452,-170
+e ce1/11/c/2 transport-belt 452,-171
+e ce1/11/c/5 transport-belt 457,-170
+e ce1/11/c/6 transport-belt 457,-171
+e ce1/11/c/hi inserter 453,-170 W
+e ce1/11/c/ho inserter 456,-170 W
+e ce1/11/f/m/m stone-furnace 455,-170 recipe=copper-plate fuel=coal
+e ce2/0/c/1 transport-belt 465,-148
+e ce2/0/c/2 transport-belt 465,-149
+e ce2/0/c/5 transport-belt 470,-148
+e ce2/0/c/6 transport-belt 470,-149
+e ce2/0/c/hi inserter 466,-148 W
+e ce2/0/c/ho inserter 469,-148 W
+e ce2/0/f/m/m stone-furnace 468,-148 recipe=copper-plate fuel=coal
+e ce2/1/c/1 transport-belt 465,-150
+e ce2/1/c/2 transport-belt 465,-151
+e ce2/1/c/5 transport-belt 470,-150
+e ce2/1/c/6 transport-belt 470,-151
+e ce2/1/c/hi inserter 466,-150 W
+e ce2/1/c/ho inserter 469,-150 W
+e ce2/1/f/m/m stone-furnace 468,-150 recipe=copper-plate fuel=coal
+e ce2/2/c/1 transport-belt 465,-152
+e ce2/2/c/2 transport-belt 465,-153
+e ce2/2/c/5 transport-belt 470,-152
+e ce2/2/c/6 transport-belt 470,-153
+e ce2/2/c/hi inserter 466,-152 W
+e ce2/2/c/ho inserter 469,-152 W
+e ce2/2/f/m/m stone-furnace 468,-152 recipe=copper-plate fuel=coal
+e ce2/3/c/1 transport-belt 465,-154
+e ce2/3/c/2 transport-belt 465,-155
+e ce2/3/c/5 transport-belt 470,-154
+e ce2/3/c/6 transport-belt 470,-155
+e ce2/3/c/hi inserter 466,-154 W
+e ce2/3/c/ho inserter 469,-154 W
+e ce2/3/f/m/m stone-furnace 468,-154 recipe=copper-plate fuel=coal
+e ce2/4/c/1 transport-belt 465,-156
+e ce2/4/c/2 transport-belt 465,-157
+e ce2/4/c/5 transport-belt 470,-156
+e ce2/4/c/6 transport-belt 470,-157
+e ce2/4/c/hi inserter 466,-156 W
+e ce2/4/c/ho inserter 469,-156 W
+e ce2/4/f/m/m stone-furnace 468,-156 recipe=copper-plate fuel=coal
+e ce2/5/c/1 transport-belt 465,-158
+e ce2/5/c/2 transport-belt 465,-159
+e ce2/5/c/5 transport-belt 470,-158
+e ce2/5/c/6 transport-belt 470,-159
+e ce2/5/c/hi inserter 466,-158 W
+e ce2/5/c/ho inserter 469,-158 W
+e ce2/5/f/m/m stone-furnace 468,-158 recipe=copper-plate fuel=coal
+e ce2/6/c/1 transport-belt 465,-160
+e ce2/6/c/2 transport-belt 465,-161
+e ce2/6/c/5 transport-belt 470,-160
+e ce2/6/c/6 transport-belt 470,-161
+e ce2/6/c/hi inserter 466,-160 W
+e ce2/6/c/ho inserter 469,-160 W
+e ce2/6/f/m/m stone-furnace 468,-160 recipe=copper-plate fuel=coal
+e ce2/7/c/1 transport-belt 465,-162
+e ce2/7/c/2 transport-belt 465,-163
+e ce2/7/c/5 transport-belt 470,-162
+e ce2/7/c/6 transport-belt 470,-163
+e ce2/7/c/hi inserter 466,-162 W
+e ce2/7/c/ho inserter 469,-162 W
+e ce2/7/f/m/m stone-furnace 468,-162 recipe=copper-plate fuel=coal
+e ce2/8/c/1 transport-belt 465,-164
+e ce2/8/c/2 transport-belt 465,-165
+e ce2/8/c/5 transport-belt 470,-164
+e ce2/8/c/6 transport-belt 470,-165
+e ce2/8/c/hi inserter 466,-164 W
+e ce2/8/c/ho inserter 469,-164 W
+e ce2/8/f/m/m stone-furnace 468,-164 recipe=copper-plate fuel=coal
+e ce2/9/c/1 transport-belt 465,-166
+e ce2/9/c/2 transport-belt 465,-167
+e ce2/9/c/5 transport-belt 470,-166
+e ce2/9/c/6 transport-belt 470,-167
+e ce2/9/c/hi inserter 466,-166 W
+e ce2/9/c/ho inserter 469,-166 W
+e ce2/9/f/m/m stone-furnace 468,-166 recipe=copper-plate fuel=coal
+e ce2/10/c/1 transport-belt 465,-168
+e ce2/10/c/2 transport-belt 465,-169
+e ce2/10/c/5 transport-belt 470,-168
+e ce2/10/c/6 transport-belt 470,-169
+e ce2/10/c/hi inserter 466,-168 W
+e ce2/10/c/ho inserter 469,-168 W
+e ce2/10/f/m/m stone-furnace 468,-168 recipe=copper-plate fuel=coal
+e ce2/11/c/1 transport-belt 465,-170
+e ce2/11/c/2 transport-belt 465,-171
+e ce2/11/c/5 transport-belt 470,-170
+e ce2/11/c/6 transport-belt 470,-171
+e ce2/11/c/hi inserter 466,-170 W
+e ce2/11/c/ho inserter 469,-170 W
+e ce2/11/f/m/m stone-furnace 468,-170 recipe=copper-plate fuel=coal
+e ce3/0/c/1 transport-belt 478,-148
+e ce3/0/c/2 transport-belt 478,-149
+e ce3/0/c/5 transport-belt 483,-148
+e ce3/0/c/6 transport-belt 483,-149
+e ce3/0/c/hi inserter 479,-148 W
+e ce3/0/c/ho inserter 482,-148 W
+e ce3/0/f/m/m stone-furnace 481,-148 recipe=copper-plate fuel=coal
+e ce3/1/c/1 transport-belt 478,-150
+e ce3/1/c/2 transport-belt 478,-151
+e ce3/1/c/5 transport-belt 483,-150
+e ce3/1/c/6 transport-belt 483,-151
+e ce3/1/c/hi inserter 479,-150 W
+e ce3/1/c/ho inserter 482,-150 W
+e ce3/1/f/m/m stone-furnace 481,-150 recipe=copper-plate fuel=coal
+e ce3/2/c/1 transport-belt 478,-152
+e ce3/2/c/2 transport-belt 478,-153
+e ce3/2/c/5 transport-belt 483,-152
+e ce3/2/c/6 transport-belt 483,-153
+e ce3/2/c/hi inserter 479,-152 W
+e ce3/2/c/ho inserter 482,-152 W
+e ce3/2/f/m/m stone-furnace 481,-152 recipe=copper-plate fuel=coal
+e ce3/3/c/1 transport-belt 478,-154
+e ce3/3/c/2 transport-belt 478,-155
+e ce3/3/c/5 transport-belt 483,-154
+e ce3/3/c/6 transport-belt 483,-155
+e ce3/3/c/hi inserter 479,-154 W
+e ce3/3/c/ho inserter 482,-154 W
+e ce3/3/f/m/m stone-furnace 481,-154 recipe=copper-plate fuel=coal
+e ce3/4/c/1 transport-belt 478,-156
+e ce3/4/c/2 transport-belt 478,-157
+e ce3/4/c/5 transport-belt 483,-156
+e ce3/4/c/6 transport-belt 483,-157
+e ce3/4/c/hi inserter 479,-156 W
+e ce3/4/c/ho inserter 482,-156 W
+e ce3/4/f/m/m stone-furnace 481,-156 recipe=copper-plate fuel=coal
+e ce3/5/c/1 transport-belt 478,-158
+e ce3/5/c/2 transport-belt 478,-159
+e ce3/5/c/5 transport-belt 483,-158
+e ce3/5/c/6 transport-belt 483,-159
+e ce3/5/c/hi inserter 479,-158 W
+e ce3/5/c/ho inserter 482,-158 W
+e ce3/5/f/m/m stone-furnace 481,-158 recipe=copper-plate fuel=coal
+e ce3/6/c/1 transport-belt 478,-160
+e ce3/6/c/2 transport-belt 478,-161
+e ce3/6/c/5 transport-belt 483,-160
+e ce3/6/c/6 transport-belt 483,-161
+e ce3/6/c/hi inserter 479,-160 W
+e ce3/6/c/ho inserter 482,-160 W
+e ce3/6/f/m/m stone-furnace 481,-160 recipe=copper-plate fuel=coal
+e ce3/7/c/1 transport-belt 478,-162
+e ce3/7/c/2 transport-belt 478,-163
+e ce3/7/c/5 transport-belt 483,-162
+e ce3/7/c/6 transport-belt 483,-163
+e ce3/7/c/hi inserter 479,-162 W
+e ce3/7/c/ho inserter 482,-162 W
+e ce3/7/f/m/m stone-furnace 481,-162 recipe=copper-plate fuel=coal
+e ce3/8/c/1 transport-belt 478,-164
+e ce3/8/c/2 transport-belt 478,-165
+e ce3/8/c/5 transport-belt 483,-164
+e ce3/8/c/6 transport-belt 483,-165
+e ce3/8/c/hi inserter 479,-164 W
+e ce3/8/c/ho inserter 482,-164 W
+e ce3/8/f/m/m stone-furnace 481,-164 recipe=copper-plate fuel=coal
+e ce3/9/c/1 transport-belt 478,-166
+e ce3/9/c/2 transport-belt 478,-167
+e ce3/9/c/5 transport-belt 483,-166
+e ce3/9/c/6 transport-belt 483,-167
+e ce3/9/c/hi inserter 479,-166 W
+e ce3/9/c/ho inserter 482,-166 W
+e ce3/9/f/m/m stone-furnace 481,-166 recipe=copper-plate fuel=coal
+e ce3/10/c/1 transport-belt 478,-168
+e ce3/10/c/2 transport-belt 478,-169
+e ce3/10/c/5 transport-belt 483,-168
+e ce3/10/c/6 transport-belt 483,-169
+e ce3/10/c/hi inserter 479,-168 W
+e ce3/10/c/ho inserter 482,-168 W
+e ce3/10/f/m/m stone-furnace 481,-168 recipe=copper-plate fuel=coal
+e ce3/11/c/1 transport-belt 478,-170
+e ce3/11/c/2 transport-belt 478,-171
+e ce3/11/c/5 transport-belt 483,-170
+e ce3/11/c/6 transport-belt 483,-171
+e ce3/11/c/hi inserter 479,-170 W
+e ce3/11/c/ho inserter 482,-170 W
+e ce3/11/f/m/m stone-furnace 481,-170 recipe=copper-plate fuel=coal
+e ce4/0/c/1 transport-belt 491,-148
+e ce4/0/c/2 transport-belt 491,-149
+e ce4/0/c/5 transport-belt 496,-148
+e ce4/0/c/6 transport-belt 496,-149
+e ce4/0/c/hi inserter 492,-148 W
+e ce4/0/c/ho inserter 495,-148 W
+e ce4/0/f/m/m stone-furnace 494,-148 recipe=copper-plate fuel=coal
+e ce4/1/c/1 transport-belt 491,-150
+e ce4/1/c/2 transport-belt 491,-151
+e ce4/1/c/5 transport-belt 496,-150
+e ce4/1/c/6 transport-belt 496,-151
+e ce4/1/c/hi inserter 492,-150 W
+e ce4/1/c/ho inserter 495,-150 W
+e ce4/1/f/m/m stone-furnace 494,-150 recipe=copper-plate fuel=coal
+e ce4/2/c/1 transport-belt 491,-152
+e ce4/2/c/2 transport-belt 491,-153
+e ce4/2/c/5 transport-belt 496,-152
+e ce4/2/c/6 transport-belt 496,-153
+e ce4/2/c/hi inserter 492,-152 W
+e ce4/2/c/ho inserter 495,-152 W
+e ce4/2/f/m/m stone-furnace 494,-152 recipe=copper-plate fuel=coal
+e ce4/3/c/1 transport-belt 491,-154
+e ce4/3/c/2 transport-belt 491,-155
+e ce4/3/c/5 transport-belt 496,-154
+e ce4/3/c/6 transport-belt 496,-155
+e ce4/3/c/hi inserter 492,-154 W
+e ce4/3/c/ho inserter 495,-154 W
+e ce4/3/f/m/m stone-furnace 494,-154 recipe=copper-plate fuel=coal
+e ce4/4/c/1 transport-belt 491,-156
+e ce4/4/c/2 transport-belt 491,-157
+e ce4/4/c/5 transport-belt 496,-156
+e ce4/4/c/6 transport-belt 496,-157
+e ce4/4/c/hi inserter 492,-156 W
+e ce4/4/c/ho inserter 495,-156 W
+e ce4/4/f/m/m stone-furnace 494,-156 recipe=copper-plate fuel=coal
+e ce4/5/c/1 transport-belt 491,-158
+e ce4/5/c/2 transport-belt 491,-159
+e ce4/5/c/5 transport-belt 496,-158
+e ce4/5/c/6 transport-belt 496,-159
+e ce4/5/c/hi inserter 492,-158 W
+e ce4/5/c/ho inserter 495,-158 W
+e ce4/5/f/m/m stone-furnace 494,-158 recipe=copper-plate fuel=coal
+e ce4/6/c/1 transport-belt 491,-160
+e ce4/6/c/2 transport-belt 491,-161
+e ce4/6/c/5 transport-belt 496,-160
+e ce4/6/c/6 transport-belt 496,-161
+e ce4/6/c/hi inserter 492,-160 W
+e ce4/6/c/ho inserter 495,-160 W
+e ce4/6/f/m/m stone-furnace 494,-160 recipe=copper-plate fuel=coal
+e ce4/7/c/1 transport-belt 491,-162
+e ce4/7/c/2 transport-belt 491,-163
+e ce4/7/c/5 transport-belt 496,-162
+e ce4/7/c/6 transport-belt 496,-163
+e ce4/7/c/hi inserter 492,-162 W
+e ce4/7/c/ho inserter 495,-162 W
+e ce4/7/f/m/m stone-furnace 494,-162 recipe=copper-plate fuel=coal
+e ce4/8/c/1 transport-belt 491,-164
+e ce4/8/c/2 transport-belt 491,-165
+e ce4/8/c/5 transport-belt 496,-164
+e ce4/8/c/6 transport-belt 496,-165
+e ce4/8/c/hi inserter 492,-164 W
+e ce4/8/c/ho inserter 495,-164 W
+e ce4/8/f/m/m stone-furnace 494,-164 recipe=copper-plate fuel=coal
+e ce4/9/c/1 transport-belt 491,-166
+e ce4/9/c/2 transport-belt 491,-167
+e ce4/9/c/5 transport-belt 496,-166
+e ce4/9/c/6 transport-belt 496,-167
+e ce4/9/c/hi inserter 492,-166 W
+e ce4/9/c/ho inserter 495,-166 W
+e ce4/9/f/m/m stone-furnace 494,-166 recipe=copper-plate fuel=coal
+e ce4/10/c/1 transport-belt 491,-168
+e ce4/10/c/2 transport-belt 491,-169
+e ce4/10/c/5 transport-belt 496,-168
+e ce4/10/c/6 transport-belt 496,-169
+e ce4/10/c/hi inserter 492,-168 W
+e ce4/10/c/ho inserter 495,-168 W
+e ce4/10/f/m/m stone-furnace 494,-168 recipe=copper-plate fuel=coal
+e ce4/11/c/1 transport-belt 491,-170
+e ce4/11/c/2 transport-belt 491,-171
+e ce4/11/c/5 transport-belt 496,-170
+e ce4/11/c/6 transport-belt 496,-171
+e ce4/11/c/hi inserter 492,-170 W
+e ce4/11/c/ho inserter 495,-170 W
+e ce4/11/f/m/m stone-furnace 494,-170 recipe=copper-plate fuel=coal
+e cm1/0/c/1 transport-belt 549,-157 W
+e cm1/0/c/2 transport-belt 548,-157 W
+e cm1/0/c/3 transport-belt 547,-157 W
+e cm1/0/c/4 transport-belt 546,-157 W
+e cm1/0/c/5 transport-belt 545,-157 W
+e cm1/0/c/6 transport-belt 544,-157 W
+e cm1/0/c/7 transport-belt 543,-157 W
+e cm1/0/c/e1 electric-mining-drill 548,-159 S
+e cm1/0/c/e2 electric-mining-drill 544,-159 S
+e cm1/0/c/p small-electric-pole 546,-158 W
+e cm1/0/c/w1 electric-mining-drill 548,-155
+e cm1/0/c/w2 electric-mining-drill 544,-155
+e cm1/1/c/1 transport-belt 542,-157 W
+e cm1/1/c/2 transport-belt 541,-157 W
+e cm1/1/c/3 transport-belt 540,-157 W
+e cm1/1/c/4 transport-belt 539,-157 W
+e cm1/1/c/5 transport-belt 538,-157 W
+e cm1/1/c/6 transport-belt 537,-157 W
+e cm1/1/c/7 transport-belt 536,-157 W
+e cm1/1/c/e1 electric-mining-drill 541,-159 S
+e cm1/1/c/e2 electric-mining-drill 537,-159 S
+e cm1/1/c/p small-electric-pole 539,-158 W
+e cm1/1/c/w1 electric-mining-drill 541,-155
+e cm1/1/c/w2 electric-mining-drill 537,-155
+e cm1/2/c/1 transport-belt 535,-157 W
+e cm1/2/c/2 transport-belt 534,-157 W
+e cm1/2/c/3 transport-belt 533,-157 W
+e cm1/2/c/4 transport-belt 532,-157 W
+e cm1/2/c/5 transport-belt 531,-157 W
+e cm1/2/c/6 transport-belt 530,-157 W
+e cm1/2/c/7 transport-belt 529,-157 W
+e cm1/2/c/e1 electric-mining-drill 534,-159 S
+e cm1/2/c/e2 electric-mining-drill 530,-159 S
+e cm1/2/c/p small-electric-pole 532,-158 W
+e cm1/2/c/w1 electric-mining-drill 534,-155
+e cm1/2/c/w2 electric-mining-drill 530,-155
+e cm2/0/c/1 transport-belt 553,-150 W
+e cm2/0/c/2 transport-belt 552,-150 W
+e cm2/0/c/3 transport-belt 551,-150 W
+e cm2/0/c/4 transport-belt 550,-150 W
+e cm2/0/c/5 transport-belt 549,-150 W
+e cm2/0/c/6 transport-belt 548,-150 W
+e cm2/0/c/7 transport-belt 547,-150 W
+e cm2/0/c/e1 electric-mining-drill 552,-152 S
+e cm2/0/c/e2 electric-mining-drill 548,-152 S
+e cm2/0/c/p small-electric-pole 550,-151 W
+e cm2/0/c/w1 electric-mining-drill 552,-148
+e cm2/0/c/w2 electric-mining-drill 548,-148
+e cm2/1/c/1 transport-belt 546,-150 W
+e cm2/1/c/2 transport-belt 545,-150 W
+e cm2/1/c/3 transport-belt 544,-150 W
+e cm2/1/c/4 transport-belt 543,-150 W
+e cm2/1/c/5 transport-belt 542,-150 W
+e cm2/1/c/6 transport-belt 541,-150 W
+e cm2/1/c/7 transport-belt 540,-150 W
+e cm2/1/c/e1 electric-mining-drill 545,-152 S
+e cm2/1/c/e2 electric-mining-drill 541,-152 S
+e cm2/1/c/p small-electric-pole 543,-151 W
+e cm2/1/c/w1 electric-mining-drill 545,-148
+e cm2/1/c/w2 electric-mining-drill 541,-148
+e cm2/2/c/1 transport-belt 539,-150 W
+e cm2/2/c/2 transport-belt 538,-150 W
+e cm2/2/c/3 transport-belt 537,-150 W
+e cm2/2/c/4 transport-belt 536,-150 W
+e cm2/2/c/5 transport-belt 535,-150 W
+e cm2/2/c/6 transport-belt 534,-150 W
+e cm2/2/c/7 transport-belt 533,-150 W
+e cm2/2/c/e1 electric-mining-drill 538,-152 S
+e cm2/2/c/e2 electric-mining-drill 534,-152 S
+e cm2/2/c/p small-electric-pole 536,-151 W
+e cm2/2/c/w1 electric-mining-drill 538,-148
+e cm2/2/c/w2 electric-mining-drill 534,-148
+e cm2/3/c/1 transport-belt 532,-150 W
+e cm2/3/c/2 transport-belt 531,-150 W
+e cm2/3/c/3 transport-belt 530,-150 W
+e cm2/3/c/4 transport-belt 529,-150 W
+e cm2/3/c/5 transport-belt 528,-150 W
+e cm2/3/c/6 transport-belt 527,-150 W
+e cm2/3/c/7 transport-belt 526,-150 W
+e cm2/3/c/e1 electric-mining-drill 531,-152 S
+e cm2/3/c/e2 electric-mining-drill 527,-152 S
+e cm2/3/c/p small-electric-pole 529,-151 W
+e cm2/3/c/w1 electric-mining-drill 531,-148
+e cm2/3/c/w2 electric-mining-drill 527,-148
+e cm3/0/c/1 transport-belt 553,-143 W
+e cm3/0/c/2 transport-belt 552,-143 W
+e cm3/0/c/3 transport-belt 551,-143 W
+e cm3/0/c/4 transport-belt 550,-143 W
+e cm3/0/c/5 transport-belt 549,-143 W
+e cm3/0/c/6 transport-belt 548,-143 W
+e cm3/0/c/7 transport-belt 547,-143 W
+e cm3/0/c/e1 electric-mining-drill 552,-145 S
+e cm3/0/c/e2 electric-mining-drill 548,-145 S
+e cm3/0/c/p small-electric-pole 550,-144 W
+e cm3/0/c/w1 electric-mining-drill 552,-141
+e cm3/0/c/w2 electric-mining-drill 548,-141
+e cm3/1/c/1 transport-belt 546,-143 W
+e cm3/1/c/2 transport-belt 545,-143 W
+e cm3/1/c/3 transport-belt 544,-143 W
+e cm3/1/c/4 transport-belt 543,-143 W
+e cm3/1/c/5 transport-belt 542,-143 W
+e cm3/1/c/6 transport-belt 541,-143 W
+e cm3/1/c/7 transport-belt 540,-143 W
+e cm3/1/c/e1 electric-mining-drill 545,-145 S
+e cm3/1/c/e2 electric-mining-drill 541,-145 S
+e cm3/1/c/p small-electric-pole 543,-144 W
+e cm3/1/c/w1 electric-mining-drill 545,-141
+e cm3/1/c/w2 electric-mining-drill 541,-141
+e cm3/2/c/1 transport-belt 539,-143 W
+e cm3/2/c/2 transport-belt 538,-143 W
+e cm3/2/c/3 transport-belt 537,-143 W
+e cm3/2/c/4 transport-belt 536,-143 W
+e cm3/2/c/5 transport-belt 535,-143 W
+e cm3/2/c/6 transport-belt 534,-143 W
+e cm3/2/c/7 transport-belt 533,-143 W
+e cm3/2/c/e1 electric-mining-drill 538,-145 S
+e cm3/2/c/e2 electric-mining-drill 534,-145 S
+e cm3/2/c/p small-electric-pole 536,-144 W
+e cm3/2/c/w1 electric-mining-drill 538,-141
+e cm3/2/c/w2 electric-mining-drill 534,-141
+e cm3/3/c/1 transport-belt 532,-143 W
+e cm3/3/c/2 transport-belt 531,-143 W
+e cm3/3/c/3 transport-belt 530,-143 W
+e cm3/3/c/4 transport-belt 529,-143 W
+e cm3/3/c/5 transport-belt 528,-143 W
+e cm3/3/c/6 transport-belt 527,-143 W
+e cm3/3/c/7 transport-belt 526,-143 W
+e cm3/3/c/e1 electric-mining-drill 531,-145 S
+e cm3/3/c/e2 electric-mining-drill 527,-145 S
+e cm3/3/c/p small-electric-pole 529,-144 W
+e cm3/3/c/w1 electric-mining-drill 531,-141
+e cm3/3/c/w2 electric-mining-drill 527,-141
+e cm4/0/c/1 transport-belt 553,-136 W
+e cm4/0/c/2 transport-belt 552,-136 W
+e cm4/0/c/3 transport-belt 551,-136 W
+e cm4/0/c/4 transport-belt 550,-136 W
+e cm4/0/c/5 transport-belt 549,-136 W
+e cm4/0/c/6 transport-belt 548,-136 W
+e cm4/0/c/7 transport-belt 547,-136 W
+e cm4/0/c/e1 electric-mining-drill 552,-138 S
+e cm4/0/c/e2 electric-mining-drill 548,-138 S
+e cm4/0/c/p small-electric-pole 550,-137 W
+e cm4/0/c/w1 electric-mining-drill 552,-134
+e cm4/0/c/w2 electric-mining-drill 548,-134
+e cm4/1/c/1 transport-belt 546,-136 W
+e cm4/1/c/2 transport-belt 545,-136 W
+e cm4/1/c/3 transport-belt 544,-136 W
+e cm4/1/c/4 transport-belt 543,-136 W
+e cm4/1/c/5 transport-belt 542,-136 W
+e cm4/1/c/6 transport-belt 541,-136 W
+e cm4/1/c/7 transport-belt 540,-136 W
+e cm4/1/c/e1 electric-mining-drill 545,-138 S
+e cm4/1/c/e2 electric-mining-drill 541,-138 S
+e cm4/1/c/p small-electric-pole 543,-137 W
+e cm4/1/c/w1 electric-mining-drill 545,-134
+e cm4/1/c/w2 electric-mining-drill 541,-134
+e cm4/2/c/1 transport-belt 539,-136 W
+e cm4/2/c/2 transport-belt 538,-136 W
+e cm4/2/c/3 transport-belt 537,-136 W
+e cm4/2/c/4 transport-belt 536,-136 W
+e cm4/2/c/5 transport-belt 535,-136 W
+e cm4/2/c/6 transport-belt 534,-136 W
+e cm4/2/c/7 transport-belt 533,-136 W
+e cm4/2/c/e1 electric-mining-drill 538,-138 S
+e cm4/2/c/e2 electric-mining-drill 534,-138 S
+e cm4/2/c/p small-electric-pole 536,-137 W
+e cm4/2/c/w1 electric-mining-drill 538,-134
+e cm4/2/c/w2 electric-mining-drill 534,-134
+e cm4/3/c/1 transport-belt 532,-136 W
+e cm4/3/c/2 transport-belt 531,-136 W
+e cm4/3/c/3 transport-belt 530,-136 W
+e cm4/3/c/4 transport-belt 529,-136 W
+e cm4/3/c/5 transport-belt 528,-136 W
+e cm4/3/c/6 transport-belt 527,-136 W
+e cm4/3/c/7 transport-belt 526,-136 W
+e cm4/3/c/e1 electric-mining-drill 531,-138 S
+e cm4/3/c/e2 electric-mining-drill 527,-138 S
+e cm4/3/c/p small-electric-pole 529,-137 W
+e cm4/3/c/w1 electric-mining-drill 531,-134
+e cm4/3/c/w2 electric-mining-drill 527,-134
+e coal/1 transport-belt 410,-145 E
+e coal/2 transport-belt 411,-145 E
+e coal/3 transport-belt 412,-145 E
+e coal/4 transport-belt 413,-145 E
+e coal/5 transport-belt 414,-145 E
+e coal/6 transport-belt 415,-145 E
+e coal/7 transport-belt 416,-145 E
+e coal/8 transport-belt 417,-145 E
+e coal/9 transport-belt 418,-145 E
+e coal/10 transport-belt 419,-145 E
+e coal/11 transport-belt 420,-145 E
+e coal/12 transport-belt 421,-145 E
+e coal/13 transport-belt 422,-145 E
+e coal/14 transport-belt 423,-145 E
+e coal/15 transport-belt 424,-145 E
+e coal/16 transport-belt 425,-145 E
+e coal/17 transport-belt 426,-145 E
+e coal/18 transport-belt 427,-145 E
+e coal/19 transport-belt 428,-145 S
+e coal/20 transport-belt 428,-144 S
+e coal/21 transport-belt 428,-143 S
+e coal/22 transport-belt 428,-142 S
+e coal/23 transport-belt 428,-141 S
+e coal/24 transport-belt 428,-140 S
+e coal/25 transport-belt 428,-139 S
+e coal/26 splitter 428,-138 S
+e coal/27 transport-belt 429,-137 E
+e coal/28 transport-belt 430,-137 E
+e coal/29 transport-belt 431,-137 E
+e coal/30 underground-belt 432,-137 E ug=in
+e coal/31 underground-belt 435,-137 E ug=out
+e coal/32 transport-belt 428,-137 S
+e coal/33 transport-belt 428,-136 S
+e coal/34 transport-belt 428,-135 S
+e coal/35 transport-belt 428,-134 S
+e coal/36 transport-belt 428,-133 S
+e coal/37 transport-belt 428,-132 S
+e coal/38 transport-belt 428,-131 S
+e coal/39 transport-belt 428,-130 S
+e coal/40 transport-belt 428,-129 S
+e coal/41 transport-belt 428,-128 S
+e coal/42 transport-belt 428,-127 S
+e coal/43 transport-belt 428,-126 S
+e coal/44 transport-belt 428,-125 S
+e coal/45 transport-belt 428,-124 S
+e coal/46 transport-belt 428,-123 S
+e coal/47 transport-belt 428,-122 S
+e coal/48 transport-belt 428,-121 S
+e coal/49 transport-belt 428,-120 S
+e coal/50 transport-belt 428,-119 S
+e coal/51 transport-belt 428,-118 S
+e coal/52 transport-belt 428,-117 S
+e coal/53 transport-belt 428,-116 S
+e coal/54 transport-belt 428,-115 S
+e coal/55 transport-belt 428,-114 S
+e coal/56 transport-belt 428,-113 S
+e coal/57 transport-belt 428,-112 S
+e coal/58 transport-belt 428,-111 S
+e coal/59 transport-belt 428,-110 S
+e coal/60 transport-belt 428,-109 S
+e coal/61 transport-belt 428,-108 S
+e coal/62 transport-belt 428,-107 S
+e coal/63 transport-belt 428,-106 S
+e coal/64 transport-belt 428,-105 S
+e coal/65 transport-belt 428,-104 S
+e coal/66 transport-belt 428,-103 S
+e coal/67 transport-belt 428,-102 S
+e coal/68 transport-belt 428,-101 S
+e coal/69 transport-belt 428,-100 S
+e coal/70 transport-belt 428,-99 S
+e coal/71 transport-belt 428,-98 S
+e coal/72 transport-belt 428,-97 S
+e coal/73 transport-belt 428,-96 S
+e coal/74 transport-belt 428,-95 S
+e coal/75 transport-belt 428,-94 S
+e coal/76 transport-belt 428,-93 S
+e coal/77 transport-belt 428,-92 S
+e coal/78 transport-belt 428,-91 S
+e coal/79 transport-belt 428,-90 S
+e coal/80 underground-belt 428,-89 S ug=in
+e coal/81 underground-belt 428,-84 S ug=out
+e coal/82 transport-belt 428,-83 S
+e coal/83 transport-belt 428,-82 S
+e coal/84 transport-belt 428,-81 S
+e coal/85 transport-belt 428,-80 S
+e coal/86 transport-belt 428,-79 S
+e coal/87 transport-belt 428,-78 S
+e coal/88 transport-belt 428,-77 S
+e coal/89 transport-belt 428,-76 S
+e coal/90 transport-belt 428,-75 S
+e coal/91 transport-belt 428,-74 S
+e coal/92 transport-belt 428,-73 S
+e coal/93 transport-belt 428,-72 S
+e coal/94 transport-belt 428,-70 S
+e coal/95 transport-belt 428,-69 S
+e coal/96 transport-belt 428,-68 S
+e coal/97 underground-belt 428,-67 S ug=in
+e coal/98 underground-belt 428,-62 S ug=out
+e coal/99 transport-belt 428,-61 S
+e coal/100 transport-belt 428,-60 S
+e coal/101 transport-belt 428,-59 S
+e coal/102 transport-belt 428,-58 S
+e coal/103 transport-belt 428,-57 S
+e coal/104 transport-belt 428,-56 S
+e coal/105 transport-belt 428,-55 S
+e coal/106 transport-belt 428,-54 S
+e coal/107 transport-belt 428,-53 S
+e coal/108 transport-belt 428,-52 S
+e coal/109 transport-belt 428,-51 S
+e coal/110 transport-belt 428,-50 S
+e coal/111 transport-belt 428,-49 E
+e cu_coal/1 transport-belt 436,-137 E
+e cu_coal/2 transport-belt 437,-137 E
+e cu_coal/3 transport-belt 438,-137 E
+e cu_coal/4 transport-belt 439,-137 E
+e cu_coal/5 transport-belt 440,-137 E
+e cu_coal/6 transport-belt 441,-137 E
+e cu_coal/7 transport-belt 442,-137 E
+e cu_coal/8 transport-belt 443,-137 E
+e cu_coal/9 transport-belt 444,-137 E
+e cu_coal/10 transport-belt 446,-137 E
+e cu_coal/11 transport-belt 447,-137 E
+e cu_coal/12 transport-belt 448,-137 E
+e cu_coal/13 transport-belt 449,-137 E
+e cu_coal/14 transport-belt 450,-137 E
+e cu_coal/15 transport-belt 451,-137 E
+e cu_coal/16 transport-belt 452,-137 E
+e cu_coal/17 transport-belt 453,-137 E
+e cu_coal/18 transport-belt 454,-137 E
+e cu_coal/19 transport-belt 455,-137 E
+e cu_coal/20 transport-belt 456,-137 E
+e cu_coal/21 transport-belt 457,-137 E
+e cu_coal/22 transport-belt 459,-137 E
+e cu_coal/23 transport-belt 460,-137 E
+e cu_coal/24 transport-belt 461,-137 E
+e cu_coal/25 transport-belt 462,-137 E
+e cu_coal/26 transport-belt 463,-137 E
+e cu_coal/27 transport-belt 464,-137 E
+e cu_coal/28 transport-belt 465,-137 E
+e cu_coal/29 transport-belt 466,-137 E
+e cu_coal/30 transport-belt 467,-137 E
+e cu_coal/31 transport-belt 468,-137 E
+e cu_coal/32 transport-belt 469,-137 E
+e cu_coal/33 transport-belt 470,-137 E
+e cu_coal/34 transport-belt 472,-137 E
+e cu_coal/35 transport-belt 473,-137 E
+e cu_coal/36 transport-belt 474,-137 E
+e cu_coal/37 transport-belt 475,-137 E
+e cu_coal/38 transport-belt 476,-137 E
+e cu_coal/39 transport-belt 477,-137 E
+e cu_coal/40 transport-belt 478,-137 E
+e cu_coal/41 transport-belt 479,-137 E
+e cu_coal/42 transport-belt 480,-137 E
+e cu_coal/43 transport-belt 481,-137 E
+e cu_coal/44 transport-belt 482,-137 E
+e cu_coal/45 transport-belt 483,-137 E
+e cu_coal/46 transport-belt 484,-137 E
+e cu_coal/47 splitter 445,-137 E
+e cu_coal/48 splitter 458,-137 E
+e cu_coal/49 splitter 471,-137 E
+e cu_coal/50 transport-belt 485,-137
+e cu_coal/51 transport-belt 446,-138
+e cu_coal/52 underground-belt 446,-139 ug=in
+e cu_coal/53 underground-belt 446,-144 ug=out
+e cu_coal/54 transport-belt 446,-145
+e cu_coal/55 transport-belt 446,-146 E
+e cu_coal/56 transport-belt 447,-146 E
+e cu_coal/57 transport-belt 448,-146 E
+e cu_coal/58 transport-belt 449,-146 E
+e cu_coal/59 transport-belt 450,-146 E
+e cu_coal/60 transport-belt 451,-146 E
+e cu_coal/61 transport-belt 459,-138
+e cu_coal/62 underground-belt 459,-139 ug=in
+e cu_coal/63 underground-belt 459,-144 ug=out
+e cu_coal/64 transport-belt 459,-145
+e cu_coal/65 transport-belt 459,-146 E
+e cu_coal/66 transport-belt 460,-146 E
+e cu_coal/67 transport-belt 461,-146 E
+e cu_coal/68 transport-belt 462,-146 E
+e cu_coal/69 transport-belt 463,-146 E
+e cu_coal/70 transport-belt 464,-146 E
+e cu_coal/71 transport-belt 472,-138
+e cu_coal/72 underground-belt 472,-139 ug=in
+e cu_coal/73 underground-belt 472,-144 ug=out
+e cu_coal/74 transport-belt 472,-145
+e cu_coal/75 transport-belt 472,-146 E
+e cu_coal/76 transport-belt 473,-146 E
+e cu_coal/77 transport-belt 474,-146 E
+e cu_coal/78 transport-belt 475,-146 E
+e cu_coal/79 transport-belt 476,-146 E
+e cu_coal/80 transport-belt 477,-146 E
+e cu_coal/81 transport-belt 485,-138
+e cu_coal/82 underground-belt 485,-139 ug=in
+e cu_coal/83 underground-belt 485,-144 ug=out
+e cu_coal/84 transport-belt 485,-145
+e cu_coal/85 transport-belt 485,-146 E
+e cu_coal/86 transport-belt 486,-146 E
+e cu_coal/87 transport-belt 487,-146 E
+e cu_coal/88 transport-belt 488,-146 E
+e cu_coal/89 transport-belt 489,-146 E
+e cu_coal/90 transport-belt 490,-146 E
+e cu_ore/1 transport-belt 528,-157 W
+e cu_ore/2 transport-belt 527,-157 W
+e cu_ore/3 transport-belt 526,-157 W
+e cu_ore/4 transport-belt 525,-157 W
+e cu_ore/5 transport-belt 524,-157 W
+e cu_ore/6 transport-belt 523,-157 W
+e cu_ore/7 transport-belt 522,-157 W
+e cu_ore/8 transport-belt 521,-157 W
+e cu_ore/9 transport-belt 520,-157 S
+e cu_ore/10 transport-belt 520,-156 S
+e cu_ore/11 transport-belt 520,-155 S
+e cu_ore/12 transport-belt 520,-154 S
+e cu_ore/13 transport-belt 520,-153 S
+e cu_ore/14 transport-belt 520,-152 S
+e cu_ore/15 transport-belt 520,-151 S
+e cu_ore/16 transport-belt 520,-150 S
+e cu_ore/17 transport-belt 520,-149 S
+e cu_ore/18 transport-belt 520,-148 S
+e cu_ore/19 transport-belt 520,-147 S
+e cu_ore/20 transport-belt 520,-146 S
+e cu_ore/21 transport-belt 520,-145 S
+e cu_ore/22 transport-belt 520,-144 S
+e cu_ore/23 transport-belt 520,-143 W
+e cu_ore/24 transport-belt 519,-143 W
+e cu_ore/25 transport-belt 518,-143 W
+e cu_ore/26 transport-belt 517,-143 W
+e cu_ore/27 transport-belt 516,-143 W
+e cu_ore/28 transport-belt 515,-143 W
+e cu_ore/29 transport-belt 514,-143 W
+e cu_ore/30 transport-belt 513,-143 W
+e cu_ore/31 transport-belt 512,-143 W
+e cu_ore/32 transport-belt 511,-143 W
+e cu_ore/33 transport-belt 510,-143 W
+e cu_ore/34 transport-belt 509,-143 W
+e cu_ore/35 transport-belt 508,-143 W
+e cu_ore/36 transport-belt 507,-143 W
+e cu_ore/37 transport-belt 506,-143 W
+e cu_ore/38 transport-belt 505,-143 W
+e cu_ore/39 transport-belt 504,-143 W
+e cu_ore/40 transport-belt 503,-143 W
+e cu_ore/41 transport-belt 502,-143 W
+e cu_ore/42 transport-belt 501,-143 W
+e cu_ore/43 transport-belt 500,-143 W
+e cu_ore/44 transport-belt 499,-143 W
+e cu_ore/45 transport-belt 498,-143 W
+e cu_ore/46 transport-belt 497,-143 W
+e cu_ore/47 transport-belt 496,-143 W
+e cu_ore/48 transport-belt 495,-143 W
+e cu_ore/49 transport-belt 494,-143 W
+e cu_ore/50 transport-belt 493,-143
+e cu_ore/51 transport-belt 493,-144
+e cu_ore/52 transport-belt 493,-145
+e cu_ore/53 transport-belt 493,-146 W
+e cu_ore/54 transport-belt 492,-146 W
+e cu_ore/55 transport-belt 491,-146
+e cu_ore/56 transport-belt 491,-147
+e cu_ore/57 transport-belt 525,-150 W
+e cu_ore/58 transport-belt 524,-150 W
+e cu_ore/59 transport-belt 523,-150 W
+e cu_ore/60 transport-belt 522,-150 W
+e cu_ore/61 transport-belt 521,-150 S
+e cu_ore/62 transport-belt 521,-149 S
+e cu_ore/63 transport-belt 521,-148 S
+e cu_ore/64 transport-belt 521,-147 S
+e cu_ore/65 transport-belt 521,-146 S
+e cu_ore/66 transport-belt 521,-145 S
+e cu_ore/67 transport-belt 521,-144 S
+e cu_ore/68 transport-belt 521,-143 S
+e cu_ore/69 transport-belt 521,-142 W
+e cu_ore/70 transport-belt 520,-142 W
+e cu_ore/71 transport-belt 519,-142 W
+e cu_ore/72 transport-belt 518,-142 W
+e cu_ore/73 transport-belt 517,-142 W
+e cu_ore/74 transport-belt 516,-142 W
+e cu_ore/75 transport-belt 515,-142 W
+e cu_ore/76 transport-belt 514,-142 W
+e cu_ore/77 transport-belt 513,-142 W
+e cu_ore/78 transport-belt 512,-142 W
+e cu_ore/79 transport-belt 511,-142 W
+e cu_ore/80 transport-belt 510,-142 W
+e cu_ore/81 transport-belt 509,-142 W
+e cu_ore/82 transport-belt 508,-142 W
+e cu_ore/83 transport-belt 507,-142 W
+e cu_ore/84 transport-belt 506,-142 W
+e cu_ore/85 transport-belt 505,-142 W
+e cu_ore/86 transport-belt 504,-142 W
+e cu_ore/87 transport-belt 503,-142 W
+e cu_ore/88 transport-belt 502,-142 W
+e cu_ore/89 transport-belt 501,-142 W
+e cu_ore/90 transport-belt 500,-142 W
+e cu_ore/91 transport-belt 499,-142 W
+e cu_ore/92 transport-belt 498,-142 W
+e cu_ore/93 transport-belt 497,-142 W
+e cu_ore/94 transport-belt 496,-142 W
+e cu_ore/95 transport-belt 495,-142 W
+e cu_ore/96 transport-belt 494,-142 W
+e cu_ore/97 transport-belt 493,-142 W
+e cu_ore/98 transport-belt 492,-142 W
+e cu_ore/99 transport-belt 491,-142 W
+e cu_ore/100 transport-belt 490,-142 W
+e cu_ore/101 transport-belt 489,-142 W
+e cu_ore/102 transport-belt 488,-142 W
+e cu_ore/103 transport-belt 487,-142 W
+e cu_ore/104 transport-belt 486,-142 W
+e cu_ore/105 transport-belt 485,-142 W
+e cu_ore/106 transport-belt 484,-142 W
+e cu_ore/107 transport-belt 483,-142 W
+e cu_ore/108 transport-belt 482,-142 W
+e cu_ore/109 transport-belt 481,-142 W
+e cu_ore/110 transport-belt 480,-142
+e cu_ore/111 transport-belt 480,-143
+e cu_ore/112 transport-belt 480,-144
+e cu_ore/113 transport-belt 480,-145
+e cu_ore/114 transport-belt 480,-146 W
+e cu_ore/115 transport-belt 479,-146 W
+e cu_ore/116 transport-belt 478,-146
+e cu_ore/117 transport-belt 478,-147
+e cu_ore/118 transport-belt 525,-143 W
+e cu_ore/119 transport-belt 524,-143 W
+e cu_ore/120 transport-belt 523,-143 W
+e cu_ore/121 transport-belt 522,-143 S
+e cu_ore/122 transport-belt 522,-142 S
+e cu_ore/123 transport-belt 522,-141 W
+e cu_ore/124 transport-belt 521,-141 W
+e cu_ore/125 transport-belt 520,-141 W
+e cu_ore/126 transport-belt 519,-141 W
+e cu_ore/127 transport-belt 518,-141 W
+e cu_ore/128 transport-belt 517,-141 W
+e cu_ore/129 transport-belt 516,-141 W
+e cu_ore/130 transport-belt 515,-141 W
+e cu_ore/131 transport-belt 514,-141 W
+e cu_ore/132 transport-belt 513,-141 W
+e cu_ore/133 transport-belt 512,-141 W
+e cu_ore/134 transport-belt 511,-141 W
+e cu_ore/135 transport-belt 510,-141 W
+e cu_ore/136 transport-belt 509,-141 W
+e cu_ore/137 transport-belt 508,-141 W
+e cu_ore/138 transport-belt 507,-141 W
+e cu_ore/139 transport-belt 506,-141 W
+e cu_ore/140 transport-belt 505,-141 W
+e cu_ore/141 transport-belt 504,-141 W
+e cu_ore/142 transport-belt 503,-141 W
+e cu_ore/143 transport-belt 502,-141 W
+e cu_ore/144 transport-belt 501,-141 W
+e cu_ore/145 transport-belt 500,-141 W
+e cu_ore/146 transport-belt 499,-141 W
+e cu_ore/147 transport-belt 498,-141 W
+e cu_ore/148 transport-belt 497,-141 W
+e cu_ore/149 transport-belt 496,-141 W
+e cu_ore/150 transport-belt 495,-141 W
+e cu_ore/151 transport-belt 494,-141 W
+e cu_ore/152 transport-belt 493,-141 W
+e cu_ore/153 transport-belt 492,-141 W
+e cu_ore/154 transport-belt 491,-141 W
+e cu_ore/155 transport-belt 490,-141 W
+e cu_ore/156 transport-belt 489,-141 W
+e cu_ore/157 transport-belt 488,-141 W
+e cu_ore/158 transport-belt 487,-141 W
+e cu_ore/159 transport-belt 486,-141 W
+e cu_ore/160 transport-belt 485,-141 W
+e cu_ore/161 transport-belt 484,-141 W
+e cu_ore/162 transport-belt 483,-141 W
+e cu_ore/163 transport-belt 482,-141 W
+e cu_ore/164 transport-belt 481,-141 W
+e cu_ore/165 transport-belt 480,-141 W
+e cu_ore/166 transport-belt 479,-141 W
+e cu_ore/167 transport-belt 478,-141 W
+e cu_ore/168 transport-belt 477,-141 W
+e cu_ore/169 transport-belt 476,-141 W
+e cu_ore/170 transport-belt 475,-141 W
+e cu_ore/171 transport-belt 474,-141 W
+e cu_ore/172 transport-belt 473,-141 W
+e cu_ore/173 transport-belt 472,-141 W
+e cu_ore/174 transport-belt 471,-141 W
+e cu_ore/175 transport-belt 470,-141 W
+e cu_ore/176 transport-belt 469,-141 W
+e cu_ore/177 transport-belt 468,-141 W
+e cu_ore/178 transport-belt 467,-141
+e cu_ore/179 transport-belt 467,-142
+e cu_ore/180 transport-belt 467,-143
+e cu_ore/181 transport-belt 467,-144
+e cu_ore/182 transport-belt 467,-145
+e cu_ore/183 transport-belt 467,-146 W
+e cu_ore/184 transport-belt 466,-146 W
+e cu_ore/185 transport-belt 465,-146
+e cu_ore/186 transport-belt 465,-147
+e cu_ore/187 transport-belt 525,-136 W
+e cu_ore/188 transport-belt 524,-136 W
+e cu_ore/189 transport-belt 523,-136
+e cu_ore/190 transport-belt 523,-137
+e cu_ore/191 transport-belt 523,-138
+e cu_ore/192 transport-belt 523,-139
+e cu_ore/193 transport-belt 523,-140 W
+e cu_ore/194 transport-belt 522,-140 W
+e cu_ore/195 transport-belt 521,-140 W
+e cu_ore/196 transport-belt 520,-140 W
+e cu_ore/197 transport-belt 519,-140 W
+e cu_ore/198 transport-belt 518,-140 W
+e cu_ore/199 transport-belt 517,-140 W
+e cu_ore/200 transport-belt 516,-140 W
+e cu_ore/201 transport-belt 515,-140 W
+e cu_ore/202 transport-belt 514,-140 W
+e cu_ore/203 transport-belt 513,-140 W
+e cu_ore/204 transport-belt 512,-140 W
+e cu_ore/205 transport-belt 511,-140 W
+e cu_ore/206 transport-belt 510,-140 W
+e cu_ore/207 transport-belt 509,-140 W
+e cu_ore/208 transport-belt 508,-140 W
+e cu_ore/209 transport-belt 507,-140 W
+e cu_ore/210 transport-belt 506,-140 W
+e cu_ore/211 transport-belt 505,-140 W
+e cu_ore/212 transport-belt 504,-140 W
+e cu_ore/213 transport-belt 503,-140 W
+e cu_ore/214 transport-belt 502,-140 W
+e cu_ore/215 transport-belt 501,-140 W
+e cu_ore/216 transport-belt 500,-140 W
+e cu_ore/217 transport-belt 499,-140 W
+e cu_ore/218 transport-belt 498,-140 W
+e cu_ore/219 transport-belt 497,-140 W
+e cu_ore/220 transport-belt 496,-140 W
+e cu_ore/221 transport-belt 495,-140 W
+e cu_ore/222 transport-belt 494,-140 W
+e cu_ore/223 transport-belt 493,-140 W
+e cu_ore/224 transport-belt 492,-140 W
+e cu_ore/225 transport-belt 491,-140 W
+e cu_ore/226 transport-belt 490,-140 W
+e cu_ore/227 transport-belt 489,-140 W
+e cu_ore/228 transport-belt 488,-140 W
+e cu_ore/229 transport-belt 487,-140 W
+e cu_ore/230 transport-belt 486,-140 W
+e cu_ore/231 transport-belt 485,-140 W
+e cu_ore/232 transport-belt 484,-140 W
+e cu_ore/233 transport-belt 483,-140 W
+e cu_ore/234 transport-belt 482,-140 W
+e cu_ore/235 transport-belt 481,-140 W
+e cu_ore/236 transport-belt 480,-140 W
+e cu_ore/237 transport-belt 479,-140 W
+e cu_ore/238 transport-belt 478,-140 W
+e cu_ore/239 transport-belt 477,-140 W
+e cu_ore/240 transport-belt 476,-140 W
+e cu_ore/241 transport-belt 475,-140 W
+e cu_ore/242 transport-belt 474,-140 W
+e cu_ore/243 transport-belt 473,-140 W
+e cu_ore/244 transport-belt 472,-140 W
+e cu_ore/245 transport-belt 471,-140 W
+e cu_ore/246 transport-belt 470,-140 W
+e cu_ore/247 transport-belt 469,-140 W
+e cu_ore/248 transport-belt 468,-140 W
+e cu_ore/249 transport-belt 467,-140 W
+e cu_ore/250 transport-belt 466,-140 W
+e cu_ore/251 transport-belt 465,-140 W
+e cu_ore/252 transport-belt 464,-140 W
+e cu_ore/253 transport-belt 463,-140 W
+e cu_ore/254 transport-belt 462,-140 W
+e cu_ore/255 transport-belt 461,-140 W
+e cu_ore/256 transport-belt 460,-140 W
+e cu_ore/257 transport-belt 459,-140 W
+e cu_ore/258 transport-belt 458,-140 W
+e cu_ore/259 transport-belt 457,-140 W
+e cu_ore/260 transport-belt 456,-140 W
+e cu_ore/261 transport-belt 455,-140 W
+e cu_ore/262 transport-belt 454,-140
+e cu_ore/263 transport-belt 454,-141
+e cu_ore/264 transport-belt 454,-142
+e cu_ore/265 transport-belt 454,-143
+e cu_ore/266 transport-belt 454,-144
+e cu_ore/267 transport-belt 454,-145
+e cu_ore/268 transport-belt 454,-146 W
+e cu_ore/269 transport-belt 453,-146 W
+e cu_ore/270 transport-belt 452,-146
+e cu_ore/271 transport-belt 452,-147
+e cu_out/1 transport-belt 460,-172
+e cu_out/2 transport-belt 460,-173
+e cu_out/3 transport-belt 460,-174
+e cu_out/4 transport-belt 470,-172
+e cu_out/5 transport-belt 470,-173
+e cu_out/6 transport-belt 470,-174
+e cu_out/7 transport-belt 447,-172
+e cu_out/8 transport-belt 447,-173
+e cu_out/9 underground-belt 447,-174 ug=in
+e cu_out/10 underground-belt 447,-176 ug=out
+e cu_out/11 transport-belt 447,-177 E
+e cu_out/12 transport-belt 448,-177 S
+e cu_out/13 transport-belt 448,-176 S
+e cu_out/14 transport-belt 457,-172
+e cu_out/15 transport-belt 457,-173
+e cu_out/16 underground-belt 457,-174 ug=in
+e cu_out/17 underground-belt 457,-176 ug=out
+e cu_out/18 transport-belt 457,-177 E
+e cu_out/19 transport-belt 458,-177 S
+e cu_out/20 transport-belt 458,-176 S
+e cu_out/21 transport-belt 471,-175 W
+e cu_out/22 transport-belt 470,-175 W
+e cu_out/23 transport-belt 469,-175 W
+e cu_out/24 transport-belt 468,-175 W
+e cu_out/25 transport-belt 467,-175 W
+e cu_out/26 transport-belt 466,-175 W
+e cu_out/27 transport-belt 465,-175 W
+e cu_out/28 transport-belt 464,-175 W
+e cu_out/29 transport-belt 463,-175 W
+e cu_out/30 transport-belt 462,-175 W
+e cu_out/31 transport-belt 461,-175 W
+e cu_out/32 transport-belt 460,-175 W
+e cu_out/33 transport-belt 459,-175 W
+e cu_out/34 transport-belt 458,-175 W
+e cu_out/35 transport-belt 457,-175 W
+e cu_out/36 transport-belt 456,-175 W
+e cu_out/37 transport-belt 455,-175 W
+e cu_out/38 transport-belt 454,-175 W
+e cu_out/39 transport-belt 453,-175 W
+e cu_out/40 transport-belt 452,-175 W
+e cu_out/41 transport-belt 451,-175 W
+e cu_out/42 transport-belt 450,-175 W
+e cu_out/43 transport-belt 449,-175 W
+e cu_out/44 transport-belt 448,-175 W
+e cu_out/45 transport-belt 447,-175 W
+e cu_out/46 transport-belt 446,-175 W
+e cu_out/47 transport-belt 445,-175 W
+e cu_out/48 transport-belt 444,-175 W
+e cu_out/49 transport-belt 443,-175 W
+e cu_out/50 transport-belt 442,-175 W
+e cu_out/51 transport-belt 441,-175 W
+e cu_out/52 transport-belt 440,-175 W
+e cu_out/53 transport-belt 439,-175 W
+e cu_out/54 transport-belt 438,-175 W
+e cu_out/55 transport-belt 437,-175 W
+e cu_out/56 transport-belt 436,-175 W
+e cu_out/57 transport-belt 435,-175 W
+e cu_out/58 transport-belt 434,-175 S
+e cu_out/59 transport-belt 434,-174 S
+e cu_out/60 transport-belt 434,-173 S
+e cu_out/61 transport-belt 434,-172 S
+e cu_out/62 transport-belt 434,-171 S
+e cu_out/63 transport-belt 434,-170 S
+e cu_out/64 transport-belt 434,-169 S
+e cu_out/65 transport-belt 434,-168 S
+e cu_out/66 transport-belt 434,-167 S
+e cu_out/67 transport-belt 434,-166 S
+e cu_out/68 transport-belt 434,-165 S
+e cu_out/69 transport-belt 434,-164 S
+e cu_out/70 transport-belt 434,-163 S
+e cu_out/71 transport-belt 434,-162 S
+e cu_out/72 transport-belt 434,-161 S
+e cu_out/73 transport-belt 434,-160 S
+e cu_out/74 transport-belt 434,-159 S
+e cu_out/75 transport-belt 434,-158 S
+e cu_out/76 transport-belt 434,-157 S
+e cu_out/77 transport-belt 434,-156 S
+e cu_out/78 transport-belt 434,-155 S
+e cu_out/79 transport-belt 434,-154 S
+e cu_out/80 transport-belt 434,-153 S
+e cu_out/81 transport-belt 434,-152 S
+e cu_out/82 transport-belt 434,-151 S
+e cu_out/83 transport-belt 434,-150 S
+e cu_out/84 transport-belt 434,-149 S
+e cu_out/85 transport-belt 434,-148 S
+e cu_out/86 transport-belt 434,-147 S
+e cu_out/87 transport-belt 434,-146 S
+e cu_out/88 transport-belt 434,-145 S
+e cu_out/89 transport-belt 434,-144 S
+e cu_out/90 transport-belt 434,-143 S
+e cu_out/91 transport-belt 434,-142 S
+e cu_out/92 transport-belt 434,-141 S
+e cu_out/93 transport-belt 434,-140 S
+e cu_out/94 transport-belt 434,-139 S
+e cu_out/95 transport-belt 434,-138 S
+e cu_out/96 transport-belt 434,-137 S
+e cu_out/97 transport-belt 434,-136 S
+e cu_out/98 transport-belt 434,-135 S
+e cu_out/99 transport-belt 434,-134 S
+e cu_out/100 transport-belt 434,-133 S
+e cu_out/101 transport-belt 434,-132 S
+e cu_out/102 transport-belt 434,-131 S
+e cu_out/103 transport-belt 434,-130 S
+e cu_out/104 transport-belt 434,-129 S
+e cu_out/105 transport-belt 434,-128 S
+e cu_out/106 transport-belt 434,-127 S
+e cu_out/107 transport-belt 434,-126 S
+e cu_out/108 transport-belt 434,-125 S
+e cu_out/109 transport-belt 434,-124 S
+e cu_out/110 transport-belt 434,-123 S
+e cu_out/111 transport-belt 434,-122 S
+e cu_out/112 transport-belt 434,-121 S
+e cu_out/113 transport-belt 434,-120 S
+e cu_out/114 transport-belt 434,-119 S
+e cu_out/115 transport-belt 434,-118 S
+e cu_out/116 transport-belt 434,-117 S
+e cu_out/117 transport-belt 434,-116 S
+e cu_out/118 transport-belt 434,-115 S
+e cu_out/119 transport-belt 434,-114 S
+e cu_out/120 transport-belt 434,-113 S
+e cu_out/121 transport-belt 434,-112 S
+e cu_out/122 transport-belt 434,-111 S
+e cu_out/123 transport-belt 434,-110 S
+e cu_out/124 transport-belt 434,-109 S
+e cu_out/125 transport-belt 434,-108 S
+e cu_out/126 transport-belt 434,-107 S
+e cu_out/127 transport-belt 434,-106 S
+e cu_out/128 transport-belt 434,-105 S
+e cu_out/129 transport-belt 434,-104 S
+e cu_out/130 transport-belt 434,-103 S
+e cu_out/131 transport-belt 434,-102 S
+e cu_out/132 transport-belt 434,-101 S
+e cu_out/133 transport-belt 434,-100 S
+e cu_out/134 transport-belt 434,-99 S
+e cu_out/135 transport-belt 434,-98 S
+e cu_out/136 transport-belt 434,-97 S
+e cu_out/137 transport-belt 434,-96 S
+e cu_out/138 transport-belt 434,-95 S
+e cu_out/139 transport-belt 434,-94 S
+e cu_out/140 transport-belt 434,-93 S
+e cu_out/141 transport-belt 434,-92 S
+e cu_out/142 transport-belt 434,-91 S
+e cu_out/143 transport-belt 434,-90 S
+e cu_out/144 transport-belt 434,-89 S
+e cu_out/145 transport-belt 434,-88 S
+e cu_out/146 transport-belt 434,-87 S
+e cu_out/147 transport-belt 434,-86 S
+e cu_out/148 transport-belt 434,-85 S
+e cu_out/149 transport-belt 434,-84 S
+e cu_out/150 transport-belt 434,-83 S
+e cu_out/151 transport-belt 434,-82 S
+e cu_out/152 transport-belt 434,-81 S
+e cu_out/153 transport-belt 434,-80 S
+e cu_out/154 transport-belt 434,-79 S
+e cu_out/155 transport-belt 434,-78 S
+e cu_out/156 transport-belt 434,-77 S
+e cu_out/157 transport-belt 434,-76 S
+e cu_out/158 transport-belt 434,-75 S
+e cu_out/159 transport-belt 434,-74 S
+e cu_out/160 transport-belt 434,-73 S
+e cu_out/161 transport-belt 434,-72 S
+e cu_out/162 transport-belt 434,-71 S
+e cu_out/163 transport-belt 434,-70 S
+e cu_out/164 transport-belt 434,-69 S
+e cu_out/165 transport-belt 434,-68 S
+e cu_out/166 transport-belt 434,-67 S
+e cu_out/167 transport-belt 434,-66 S
+e cu_out/168 transport-belt 486,-172
+e cu_out/169 transport-belt 486,-173
+e cu_out/170 transport-belt 486,-174
+e cu_out/171 transport-belt 496,-172
+e cu_out/172 transport-belt 496,-173
+e cu_out/173 transport-belt 496,-174
+e cu_out/174 transport-belt 473,-172
+e cu_out/175 transport-belt 473,-173
+e cu_out/176 underground-belt 473,-174 ug=in
+e cu_out/177 underground-belt 473,-176 ug=out
+e cu_out/178 transport-belt 473,-177 E
+e cu_out/179 transport-belt 474,-177 S
+e cu_out/180 transport-belt 474,-176 S
+e cu_out/181 transport-belt 483,-172
+e cu_out/182 transport-belt 483,-173
+e cu_out/183 underground-belt 483,-174 ug=in
+e cu_out/184 underground-belt 483,-176 ug=out
+e cu_out/185 transport-belt 483,-177 E
+e cu_out/186 transport-belt 484,-177 S
+e cu_out/187 transport-belt 484,-176 S
+e cu_out/188 transport-belt 497,-175 W
+e cu_out/189 transport-belt 496,-175 W
+e cu_out/190 transport-belt 495,-175 W
+e cu_out/191 transport-belt 494,-175 W
+e cu_out/192 transport-belt 493,-175 W
+e cu_out/193 transport-belt 492,-175 W
+e cu_out/194 transport-belt 491,-175 W
+e cu_out/195 transport-belt 490,-175 W
+e cu_out/196 transport-belt 489,-175 W
+e cu_out/197 transport-belt 488,-175 W
+e cu_out/198 transport-belt 487,-175 W
+e cu_out/199 transport-belt 486,-175 W
+e cu_out/200 transport-belt 485,-175 W
+e cu_out/201 transport-belt 484,-175 W
+e cu_out/202 transport-belt 483,-175 W
+e cu_out/203 transport-belt 482,-175 W
+e cu_out/204 transport-belt 481,-175 W
+e cu_out/205 transport-belt 480,-175 W
+e cu_out/206 transport-belt 479,-175 W
+e cu_out/207 transport-belt 478,-175 W
+e cu_out/208 transport-belt 477,-175 W
+e cu_out/209 transport-belt 476,-175 W
+e cu_out/210 transport-belt 475,-175 W
+e cu_out/211 transport-belt 474,-175 W
+e cu_out/212 transport-belt 473,-175 W
+e cu_out/213 transport-belt 472,-175
+e cu_out/214 transport-belt 472,-176
+e cu_out/215 transport-belt 472,-177
+e cu_out/216 transport-belt 472,-178
+e cu_out/217 transport-belt 472,-179 W
+e cu_out/218 transport-belt 471,-179 W
+e cu_out/219 transport-belt 470,-179 W
+e cu_out/220 transport-belt 469,-179 W
+e cu_out/221 transport-belt 468,-179 W
+e cu_out/222 transport-belt 467,-179 W
+e cu_out/223 transport-belt 466,-179 W
+e cu_out/224 transport-belt 465,-179 W
+e cu_out/225 transport-belt 464,-179 W
+e cu_out/226 transport-belt 463,-179 W
+e cu_out/227 transport-belt 462,-179 W
+e cu_out/228 transport-belt 461,-179 W
+e cu_out/229 transport-belt 460,-179 W
+e cu_out/230 transport-belt 459,-179 W
+e cu_out/231 transport-belt 458,-179 W
+e cu_out/232 transport-belt 457,-179 W
+e cu_out/233 transport-belt 456,-179 W
+e cu_out/234 transport-belt 455,-179 W
+e cu_out/235 transport-belt 454,-179 W
+e cu_out/236 transport-belt 453,-179 W
+e cu_out/237 transport-belt 452,-179 W
+e cu_out/238 transport-belt 451,-179 W
+e cu_out/239 transport-belt 450,-179 W
+e cu_out/240 transport-belt 449,-179 W
+e cu_out/241 transport-belt 448,-179 W
+e cu_out/242 transport-belt 447,-179 W
+e cu_out/243 transport-belt 446,-179 W
+e cu_out/244 transport-belt 445,-179 W
+e cu_out/245 transport-belt 444,-179 W
+e cu_out/246 transport-belt 443,-179 W
+e cu_out/247 transport-belt 442,-179 W
+e cu_out/248 transport-belt 441,-179 W
+e cu_out/249 transport-belt 440,-179 W
+e cu_out/250 transport-belt 439,-179 W
+e cu_out/251 transport-belt 438,-179 W
+e cu_out/252 transport-belt 437,-179 W
+e cu_out/253 transport-belt 436,-179 W
+e cu_out/254 transport-belt 435,-179 W
+e cu_out/255 transport-belt 434,-179 W
+e cu_out/256 transport-belt 433,-179 S
+e cu_out/257 transport-belt 433,-178 S
+e cu_out/258 transport-belt 433,-177 S
+e cu_out/259 transport-belt 433,-176 S
+e cu_out/260 transport-belt 433,-175 S
+e cu_out/261 transport-belt 433,-174 S
+e cu_out/262 transport-belt 433,-173 S
+e cu_out/263 transport-belt 433,-172 S
+e cu_out/264 transport-belt 433,-171 S
+e cu_out/265 transport-belt 433,-170 S
+e cu_out/266 transport-belt 433,-169 S
+e cu_out/267 transport-belt 433,-168 S
+e cu_out/268 transport-belt 433,-167 S
+e cu_out/269 transport-belt 433,-166 S
+e cu_out/270 transport-belt 433,-165 S
+e cu_out/271 transport-belt 433,-164 S
+e cu_out/272 transport-belt 433,-163 S
+e cu_out/273 transport-belt 433,-162 S
+e cu_out/274 transport-belt 433,-161 S
+e cu_out/275 transport-belt 433,-160 S
+e cu_out/276 transport-belt 433,-159 S
+e cu_out/277 transport-belt 433,-158 S
+e cu_out/278 transport-belt 433,-157 S
+e cu_out/279 transport-belt 433,-156 S
+e cu_out/280 transport-belt 433,-155 S
+e cu_out/281 transport-belt 433,-154 S
+e cu_out/282 transport-belt 433,-153 S
+e cu_out/283 transport-belt 433,-152 S
+e cu_out/284 transport-belt 433,-151 S
+e cu_out/285 transport-belt 433,-150 S
+e cu_out/286 transport-belt 433,-149 S
+e cu_out/287 transport-belt 433,-148 S
+e cu_out/288 transport-belt 433,-147 S
+e cu_out/289 transport-belt 433,-146 S
+e cu_out/290 transport-belt 433,-145 S
+e cu_out/291 transport-belt 433,-144 S
+e cu_out/292 transport-belt 433,-143 S
+e cu_out/293 transport-belt 433,-142 S
+e cu_out/294 transport-belt 433,-141 S
+e cu_out/295 transport-belt 433,-140 S
+e cu_out/296 transport-belt 433,-139 S
+e cu_out/297 transport-belt 433,-138 S
+e cu_out/298 transport-belt 433,-137 S
+e cu_out/299 transport-belt 433,-136 S
+e cu_out/300 transport-belt 433,-135 S
+e cu_out/301 transport-belt 433,-134 S
+e cu_out/302 transport-belt 433,-133 S
+e cu_out/303 transport-belt 433,-132 S
+e cu_out/304 transport-belt 433,-131 S
+e cu_out/305 transport-belt 433,-130 S
+e cu_out/306 transport-belt 433,-129 S
+e cu_out/307 transport-belt 433,-128 S
+e cu_out/308 transport-belt 433,-127 S
+e cu_out/309 transport-belt 433,-126 S
+e cu_out/310 transport-belt 433,-125 S
+e cu_out/311 transport-belt 433,-124 S
+e cu_out/312 transport-belt 433,-123 S
+e cu_out/313 transport-belt 433,-122 S
+e cu_out/314 transport-belt 433,-121 S
+e cu_out/315 transport-belt 433,-120 S
+e cu_out/316 transport-belt 433,-119 S
+e cu_out/317 transport-belt 433,-118 S
+e cu_out/318 transport-belt 433,-117 S
+e cu_out/319 transport-belt 433,-116 S
+e cu_out/320 transport-belt 433,-115 S
+e cu_out/321 transport-belt 433,-114 S
+e cu_out/322 transport-belt 433,-113 S
+e cu_out/323 transport-belt 433,-112 S
+e cu_out/324 transport-belt 433,-111 S
+e cu_out/325 transport-belt 433,-110 S
+e cu_out/326 transport-belt 433,-109 S
+e cu_out/327 transport-belt 433,-108 S
+e cu_out/328 transport-belt 433,-107 S
+e cu_out/329 transport-belt 433,-106 S
+e cu_out/330 transport-belt 433,-105 S
+e cu_out/331 transport-belt 433,-104 S
+e cu_out/332 transport-belt 433,-103 S
+e cu_out/333 transport-belt 433,-102 S
+e cu_out/334 transport-belt 433,-101 S
+e cu_out/335 transport-belt 433,-100 S
+e cu_out/336 transport-belt 433,-99 S
+e cu_out/337 transport-belt 433,-98 S
+e cu_out/338 transport-belt 433,-97 S
+e cu_out/339 transport-belt 433,-96 S
+e cu_out/340 transport-belt 433,-95 S
+e cu_out/341 transport-belt 433,-94 S
+e cu_out/342 transport-belt 433,-93 S
+e cu_out/343 transport-belt 433,-92 S
+e cu_out/344 transport-belt 433,-91 S
+e cu_out/345 transport-belt 433,-90 S
+e cu_out/346 transport-belt 433,-89 S
+e cu_out/347 transport-belt 433,-88 S
+e cu_out/348 transport-belt 433,-87 S
+e cu_out/349 transport-belt 433,-86 S
+e cu_out/350 transport-belt 433,-85 S
+e cu_out/351 transport-belt 433,-84 S
+e cu_out/352 transport-belt 433,-83 S
+e cu_out/353 transport-belt 433,-82 S
+e cu_out/354 transport-belt 433,-81 S
+e cu_out/355 transport-belt 433,-80 S
+e cu_out/356 transport-belt 433,-79 S
+e cu_out/357 transport-belt 433,-78 S
+e cu_out/358 transport-belt 433,-77 S
+e cu_out/359 transport-belt 433,-76 S
+e cu_out/360 transport-belt 433,-75 S
+e cu_out/361 transport-belt 433,-74 S
+e cu_out/362 transport-belt 433,-73 S
+e cu_out/363 transport-belt 433,-72 S
+e cu_out/364 transport-belt 433,-71 S
+e cu_out/365 transport-belt 433,-70 S
+e cu_out/366 transport-belt 433,-69 S
+e cu_out/367 transport-belt 433,-68 S
+e cu_out/368 transport-belt 433,-67 S
+e cw1/0/c/3 transport-belt 447,-148
+e cw1/0/c/4 transport-belt 447,-149
+e cw1/0/c/hi inserter 451,-148 E
+e cw1/0/c/ho inserter 448,-148 E
+e cw1/0/f/m/m stone-furnace 450,-148 recipe=copper-plate fuel=coal
+e cw1/1/c/3 transport-belt 447,-150
+e cw1/1/c/4 transport-belt 447,-151
+e cw1/1/c/hi inserter 451,-150 E
+e cw1/1/c/ho inserter 448,-150 E
+e cw1/1/f/m/m stone-furnace 450,-150 recipe=copper-plate fuel=coal
+e cw1/2/c/3 transport-belt 447,-152
+e cw1/2/c/4 transport-belt 447,-153
+e cw1/2/c/hi inserter 451,-152 E
+e cw1/2/c/ho inserter 448,-152 E
+e cw1/2/f/m/m stone-furnace 450,-152 recipe=copper-plate fuel=coal
+e cw1/3/c/3 transport-belt 447,-154
+e cw1/3/c/4 transport-belt 447,-155
+e cw1/3/c/hi inserter 451,-154 E
+e cw1/3/c/ho inserter 448,-154 E
+e cw1/3/f/m/m stone-furnace 450,-154 recipe=copper-plate fuel=coal
+e cw1/4/c/3 transport-belt 447,-156
+e cw1/4/c/4 transport-belt 447,-157
+e cw1/4/c/hi inserter 451,-156 E
+e cw1/4/c/ho inserter 448,-156 E
+e cw1/4/f/m/m stone-furnace 450,-156 recipe=copper-plate fuel=coal
+e cw1/5/c/3 transport-belt 447,-158
+e cw1/5/c/4 transport-belt 447,-159
+e cw1/5/c/hi inserter 451,-158 E
+e cw1/5/c/ho inserter 448,-158 E
+e cw1/5/f/m/m stone-furnace 450,-158 recipe=copper-plate fuel=coal
+e cw1/6/c/3 transport-belt 447,-160
+e cw1/6/c/4 transport-belt 447,-161
+e cw1/6/c/hi inserter 451,-160 E
+e cw1/6/c/ho inserter 448,-160 E
+e cw1/6/f/m/m stone-furnace 450,-160 recipe=copper-plate fuel=coal
+e cw1/7/c/3 transport-belt 447,-162
+e cw1/7/c/4 transport-belt 447,-163
+e cw1/7/c/hi inserter 451,-162 E
+e cw1/7/c/ho inserter 448,-162 E
+e cw1/7/f/m/m stone-furnace 450,-162 recipe=copper-plate fuel=coal
+e cw1/8/c/3 transport-belt 447,-164
+e cw1/8/c/4 transport-belt 447,-165
+e cw1/8/c/hi inserter 451,-164 E
+e cw1/8/c/ho inserter 448,-164 E
+e cw1/8/f/m/m stone-furnace 450,-164 recipe=copper-plate fuel=coal
+e cw1/9/c/3 transport-belt 447,-166
+e cw1/9/c/4 transport-belt 447,-167
+e cw1/9/c/hi inserter 451,-166 E
+e cw1/9/c/ho inserter 448,-166 E
+e cw1/9/f/m/m stone-furnace 450,-166 recipe=copper-plate fuel=coal
+e cw1/10/c/3 transport-belt 447,-168
+e cw1/10/c/4 transport-belt 447,-169
+e cw1/10/c/hi inserter 451,-168 E
+e cw1/10/c/ho inserter 448,-168 E
+e cw1/10/f/m/m stone-furnace 450,-168 recipe=copper-plate fuel=coal
+e cw1/11/c/3 transport-belt 447,-170
+e cw1/11/c/4 transport-belt 447,-171
+e cw1/11/c/hi inserter 451,-170 E
+e cw1/11/c/ho inserter 448,-170 E
+e cw1/11/f/m/m stone-furnace 450,-170 recipe=copper-plate fuel=coal
+e cw2/0/c/3 transport-belt 460,-148
+e cw2/0/c/4 transport-belt 460,-149
+e cw2/0/c/hi inserter 464,-148 E
+e cw2/0/c/ho inserter 461,-148 E
+e cw2/0/f/m/m stone-furnace 463,-148 recipe=copper-plate fuel=coal
+e cw2/1/c/3 transport-belt 460,-150
+e cw2/1/c/4 transport-belt 460,-151
+e cw2/1/c/hi inserter 464,-150 E
+e cw2/1/c/ho inserter 461,-150 E
+e cw2/1/f/m/m stone-furnace 463,-150 recipe=copper-plate fuel=coal
+e cw2/2/c/3 transport-belt 460,-152
+e cw2/2/c/4 transport-belt 460,-153
+e cw2/2/c/hi inserter 464,-152 E
+e cw2/2/c/ho inserter 461,-152 E
+e cw2/2/f/m/m stone-furnace 463,-152 recipe=copper-plate fuel=coal
+e cw2/3/c/3 transport-belt 460,-154
+e cw2/3/c/4 transport-belt 460,-155
+e cw2/3/c/hi inserter 464,-154 E
+e cw2/3/c/ho inserter 461,-154 E
+e cw2/3/f/m/m stone-furnace 463,-154 recipe=copper-plate fuel=coal
+e cw2/4/c/3 transport-belt 460,-156
+e cw2/4/c/4 transport-belt 460,-157
+e cw2/4/c/hi inserter 464,-156 E
+e cw2/4/c/ho inserter 461,-156 E
+e cw2/4/f/m/m stone-furnace 463,-156 recipe=copper-plate fuel=coal
+e cw2/5/c/3 transport-belt 460,-158
+e cw2/5/c/4 transport-belt 460,-159
+e cw2/5/c/hi inserter 464,-158 E
+e cw2/5/c/ho inserter 461,-158 E
+e cw2/5/f/m/m stone-furnace 463,-158 recipe=copper-plate fuel=coal
+e cw2/6/c/3 transport-belt 460,-160
+e cw2/6/c/4 transport-belt 460,-161
+e cw2/6/c/hi inserter 464,-160 E
+e cw2/6/c/ho inserter 461,-160 E
+e cw2/6/f/m/m stone-furnace 463,-160 recipe=copper-plate fuel=coal
+e cw2/7/c/3 transport-belt 460,-162
+e cw2/7/c/4 transport-belt 460,-163
+e cw2/7/c/hi inserter 464,-162 E
+e cw2/7/c/ho inserter 461,-162 E
+e cw2/7/f/m/m stone-furnace 463,-162 recipe=copper-plate fuel=coal
+e cw2/8/c/3 transport-belt 460,-164
+e cw2/8/c/4 transport-belt 460,-165
+e cw2/8/c/hi inserter 464,-164 E
+e cw2/8/c/ho inserter 461,-164 E
+e cw2/8/f/m/m stone-furnace 463,-164 recipe=copper-plate fuel=coal
+e cw2/9/c/3 transport-belt 460,-166
+e cw2/9/c/4 transport-belt 460,-167
+e cw2/9/c/hi inserter 464,-166 E
+e cw2/9/c/ho inserter 461,-166 E
+e cw2/9/f/m/m stone-furnace 463,-166 recipe=copper-plate fuel=coal
+e cw2/10/c/3 transport-belt 460,-168
+e cw2/10/c/4 transport-belt 460,-169
+e cw2/10/c/hi inserter 464,-168 E
+e cw2/10/c/ho inserter 461,-168 E
+e cw2/10/f/m/m stone-furnace 463,-168 recipe=copper-plate fuel=coal
+e cw2/11/c/3 transport-belt 460,-170
+e cw2/11/c/4 transport-belt 460,-171
+e cw2/11/c/hi inserter 464,-170 E
+e cw2/11/c/ho inserter 461,-170 E
+e cw2/11/f/m/m stone-furnace 463,-170 recipe=copper-plate fuel=coal
+e cw3/0/c/3 transport-belt 473,-148
+e cw3/0/c/4 transport-belt 473,-149
+e cw3/0/c/hi inserter 477,-148 E
+e cw3/0/c/ho inserter 474,-148 E
+e cw3/0/f/m/m stone-furnace 476,-148 recipe=copper-plate fuel=coal
+e cw3/1/c/3 transport-belt 473,-150
+e cw3/1/c/4 transport-belt 473,-151
+e cw3/1/c/hi inserter 477,-150 E
+e cw3/1/c/ho inserter 474,-150 E
+e cw3/1/f/m/m stone-furnace 476,-150 recipe=copper-plate fuel=coal
+e cw3/2/c/3 transport-belt 473,-152
+e cw3/2/c/4 transport-belt 473,-153
+e cw3/2/c/hi inserter 477,-152 E
+e cw3/2/c/ho inserter 474,-152 E
+e cw3/2/f/m/m stone-furnace 476,-152 recipe=copper-plate fuel=coal
+e cw3/3/c/3 transport-belt 473,-154
+e cw3/3/c/4 transport-belt 473,-155
+e cw3/3/c/hi inserter 477,-154 E
+e cw3/3/c/ho inserter 474,-154 E
+e cw3/3/f/m/m stone-furnace 476,-154 recipe=copper-plate fuel=coal
+e cw3/4/c/3 transport-belt 473,-156
+e cw3/4/c/4 transport-belt 473,-157
+e cw3/4/c/hi inserter 477,-156 E
+e cw3/4/c/ho inserter 474,-156 E
+e cw3/4/f/m/m stone-furnace 476,-156 recipe=copper-plate fuel=coal
+e cw3/5/c/3 transport-belt 473,-158
+e cw3/5/c/4 transport-belt 473,-159
+e cw3/5/c/hi inserter 477,-158 E
+e cw3/5/c/ho inserter 474,-158 E
+e cw3/5/f/m/m stone-furnace 476,-158 recipe=copper-plate fuel=coal
+e cw3/6/c/3 transport-belt 473,-160
+e cw3/6/c/4 transport-belt 473,-161
+e cw3/6/c/hi inserter 477,-160 E
+e cw3/6/c/ho inserter 474,-160 E
+e cw3/6/f/m/m stone-furnace 476,-160 recipe=copper-plate fuel=coal
+e cw3/7/c/3 transport-belt 473,-162
+e cw3/7/c/4 transport-belt 473,-163
+e cw3/7/c/hi inserter 477,-162 E
+e cw3/7/c/ho inserter 474,-162 E
+e cw3/7/f/m/m stone-furnace 476,-162 recipe=copper-plate fuel=coal
+e cw3/8/c/3 transport-belt 473,-164
+e cw3/8/c/4 transport-belt 473,-165
+e cw3/8/c/hi inserter 477,-164 E
+e cw3/8/c/ho inserter 474,-164 E
+e cw3/8/f/m/m stone-furnace 476,-164 recipe=copper-plate fuel=coal
+e cw3/9/c/3 transport-belt 473,-166
+e cw3/9/c/4 transport-belt 473,-167
+e cw3/9/c/hi inserter 477,-166 E
+e cw3/9/c/ho inserter 474,-166 E
+e cw3/9/f/m/m stone-furnace 476,-166 recipe=copper-plate fuel=coal
+e cw3/10/c/3 transport-belt 473,-168
+e cw3/10/c/4 transport-belt 473,-169
+e cw3/10/c/hi inserter 477,-168 E
+e cw3/10/c/ho inserter 474,-168 E
+e cw3/10/f/m/m stone-furnace 476,-168 recipe=copper-plate fuel=coal
+e cw3/11/c/3 transport-belt 473,-170
+e cw3/11/c/4 transport-belt 473,-171
+e cw3/11/c/hi inserter 477,-170 E
+e cw3/11/c/ho inserter 474,-170 E
+e cw3/11/f/m/m stone-furnace 476,-170 recipe=copper-plate fuel=coal
+e cw4/0/c/3 transport-belt 486,-148
+e cw4/0/c/4 transport-belt 486,-149
+e cw4/0/c/hi inserter 490,-148 E
+e cw4/0/c/ho inserter 487,-148 E
+e cw4/0/f/m/m stone-furnace 489,-148 recipe=copper-plate fuel=coal
+e cw4/1/c/3 transport-belt 486,-150
+e cw4/1/c/4 transport-belt 486,-151
+e cw4/1/c/hi inserter 490,-150 E
+e cw4/1/c/ho inserter 487,-150 E
+e cw4/1/f/m/m stone-furnace 489,-150 recipe=copper-plate fuel=coal
+e cw4/2/c/3 transport-belt 486,-152
+e cw4/2/c/4 transport-belt 486,-153
+e cw4/2/c/hi inserter 490,-152 E
+e cw4/2/c/ho inserter 487,-152 E
+e cw4/2/f/m/m stone-furnace 489,-152 recipe=copper-plate fuel=coal
+e cw4/3/c/3 transport-belt 486,-154
+e cw4/3/c/4 transport-belt 486,-155
+e cw4/3/c/hi inserter 490,-154 E
+e cw4/3/c/ho inserter 487,-154 E
+e cw4/3/f/m/m stone-furnace 489,-154 recipe=copper-plate fuel=coal
+e cw4/4/c/3 transport-belt 486,-156
+e cw4/4/c/4 transport-belt 486,-157
+e cw4/4/c/hi inserter 490,-156 E
+e cw4/4/c/ho inserter 487,-156 E
+e cw4/4/f/m/m stone-furnace 489,-156 recipe=copper-plate fuel=coal
+e cw4/5/c/3 transport-belt 486,-158
+e cw4/5/c/4 transport-belt 486,-159
+e cw4/5/c/hi inserter 490,-158 E
+e cw4/5/c/ho inserter 487,-158 E
+e cw4/5/f/m/m stone-furnace 489,-158 recipe=copper-plate fuel=coal
+e cw4/6/c/3 transport-belt 486,-160
+e cw4/6/c/4 transport-belt 486,-161
+e cw4/6/c/hi inserter 490,-160 E
+e cw4/6/c/ho inserter 487,-160 E
+e cw4/6/f/m/m stone-furnace 489,-160 recipe=copper-plate fuel=coal
+e cw4/7/c/3 transport-belt 486,-162
+e cw4/7/c/4 transport-belt 486,-163
+e cw4/7/c/hi inserter 490,-162 E
+e cw4/7/c/ho inserter 487,-162 E
+e cw4/7/f/m/m stone-furnace 489,-162 recipe=copper-plate fuel=coal
+e cw4/8/c/3 transport-belt 486,-164
+e cw4/8/c/4 transport-belt 486,-165
+e cw4/8/c/hi inserter 490,-164 E
+e cw4/8/c/ho inserter 487,-164 E
+e cw4/8/f/m/m stone-furnace 489,-164 recipe=copper-plate fuel=coal
+e cw4/9/c/3 transport-belt 486,-166
+e cw4/9/c/4 transport-belt 486,-167
+e cw4/9/c/hi inserter 490,-166 E
+e cw4/9/c/ho inserter 487,-166 E
+e cw4/9/f/m/m stone-furnace 489,-166 recipe=copper-plate fuel=coal
+e cw4/10/c/3 transport-belt 486,-168
+e cw4/10/c/4 transport-belt 486,-169
+e cw4/10/c/hi inserter 490,-168 E
+e cw4/10/c/ho inserter 487,-168 E
+e cw4/10/f/m/m stone-furnace 489,-168 recipe=copper-plate fuel=coal
+e cw4/11/c/3 transport-belt 486,-170
+e cw4/11/c/4 transport-belt 486,-171
+e cw4/11/c/hi inserter 490,-170 E
+e cw4/11/c/ho inserter 487,-170 E
+e cw4/11/f/m/m stone-furnace 489,-170 recipe=copper-plate fuel=coal
+e fe_coal/1 transport-belt 429,-49 E
+e fe_coal/2 transport-belt 430,-49 E
+e fe_coal/3 transport-belt 431,-49 E
+e fe_coal/4 transport-belt 432,-49 E
+e fe_coal/5 transport-belt 433,-49 E
+e fe_coal/6 transport-belt 434,-49 E
+e fe_coal/7 transport-belt 435,-49 E
+e fe_coal/8 transport-belt 436,-49 E
+e fe_coal/9 transport-belt 437,-49 E
+e fe_coal/10 transport-belt 438,-49 E
+e fe_coal/11 transport-belt 439,-49 E
+e fe_coal/12 transport-belt 440,-49 E
+e fe_coal/13 transport-belt 441,-49 E
+e fe_coal/14 transport-belt 442,-49 E
+e fe_coal/15 transport-belt 443,-49 E
+e fe_coal/16 transport-belt 444,-49 E
+e fe_coal/17 transport-belt 446,-49 E
+e fe_coal/18 transport-belt 447,-49 E
+e fe_coal/19 transport-belt 448,-49 E
+e fe_coal/20 transport-belt 449,-49 E
+e fe_coal/21 transport-belt 450,-49 E
+e fe_coal/22 transport-belt 451,-49 E
+e fe_coal/23 transport-belt 452,-49 E
+e fe_coal/24 transport-belt 453,-49 E
+e fe_coal/25 transport-belt 454,-49 E
+e fe_coal/26 transport-belt 455,-49 E
+e fe_coal/27 transport-belt 456,-49 E
+e fe_coal/28 transport-belt 457,-49 E
+e fe_coal/29 transport-belt 459,-49 E
+e fe_coal/30 transport-belt 460,-49 E
+e fe_coal/31 transport-belt 461,-49 E
+e fe_coal/32 transport-belt 462,-49 E
+e fe_coal/33 transport-belt 463,-49 E
+e fe_coal/34 transport-belt 464,-49 E
+e fe_coal/35 transport-belt 465,-49 E
+e fe_coal/36 transport-belt 466,-49 E
+e fe_coal/37 transport-belt 467,-49 E
+e fe_coal/38 transport-belt 468,-49 E
+e fe_coal/39 transport-belt 469,-49 E
+e fe_coal/40 transport-belt 470,-49 E
+e fe_coal/41 transport-belt 472,-49 E
+e fe_coal/42 transport-belt 473,-49 E
+e fe_coal/43 transport-belt 474,-49 E
+e fe_coal/44 transport-belt 475,-49 E
+e fe_coal/45 transport-belt 476,-49 E
+e fe_coal/46 transport-belt 477,-49 E
+e fe_coal/47 transport-belt 478,-49 E
+e fe_coal/48 transport-belt 479,-49 E
+e fe_coal/49 transport-belt 480,-49 E
+e fe_coal/50 transport-belt 481,-49 E
+e fe_coal/51 transport-belt 482,-49 E
+e fe_coal/52 transport-belt 483,-49 E
+e fe_coal/53 transport-belt 484,-49 E
+e fe_coal/54 splitter 445,-49 E
+e fe_coal/55 splitter 458,-49 E
+e fe_coal/56 splitter 471,-49 E
+e fe_coal/57 transport-belt 485,-49
+e fe_coal/58 transport-belt 446,-50
+e fe_coal/59 underground-belt 446,-51 ug=in
+e fe_coal/60 underground-belt 446,-56 ug=out
+e fe_coal/61 transport-belt 446,-57
+e fe_coal/62 transport-belt 446,-58 E
+e fe_coal/63 transport-belt 447,-58 E
+e fe_coal/64 transport-belt 448,-58 E
+e fe_coal/65 transport-belt 449,-58 E
+e fe_coal/66 transport-belt 450,-58 E
+e fe_coal/67 transport-belt 451,-58 E
+e fe_coal/68 transport-belt 459,-50
+e fe_coal/69 underground-belt 459,-51 ug=in
+e fe_coal/70 underground-belt 459,-56 ug=out
+e fe_coal/71 transport-belt 459,-57
+e fe_coal/72 transport-belt 459,-58 E
+e fe_coal/73 transport-belt 460,-58 E
+e fe_coal/74 transport-belt 461,-58 E
+e fe_coal/75 transport-belt 462,-58 E
+e fe_coal/76 transport-belt 463,-58 E
+e fe_coal/77 transport-belt 464,-58 E
+e fe_coal/78 transport-belt 472,-50
+e fe_coal/79 underground-belt 472,-51 ug=in
+e fe_coal/80 underground-belt 472,-56 ug=out
+e fe_coal/81 transport-belt 472,-57
+e fe_coal/82 transport-belt 472,-58 E
+e fe_coal/83 transport-belt 473,-58 E
+e fe_coal/84 transport-belt 474,-58 E
+e fe_coal/85 transport-belt 475,-58 E
+e fe_coal/86 transport-belt 476,-58 E
+e fe_coal/87 transport-belt 477,-58 E
+e fe_coal/88 transport-belt 485,-50
+e fe_coal/89 underground-belt 485,-51 ug=in
+e fe_coal/90 underground-belt 485,-56 ug=out
+e fe_coal/91 transport-belt 485,-57
+e fe_coal/92 transport-belt 485,-58 E
+e fe_coal/93 transport-belt 486,-58 E
+e fe_coal/94 transport-belt 487,-58 E
+e fe_coal/95 transport-belt 488,-58 E
+e fe_coal/96 transport-belt 489,-58 E
+e fe_coal/97 transport-belt 490,-58 E
+e fe_ore/1 transport-belt 526,-80 W
+e fe_ore/2 transport-belt 525,-80 W
+e fe_ore/3 transport-belt 524,-80 W
+e fe_ore/4 transport-belt 523,-80 W
+e fe_ore/5 transport-belt 522,-80 W
+e fe_ore/6 transport-belt 521,-80 W
+e fe_ore/7 transport-belt 520,-80 S
+e fe_ore/8 transport-belt 520,-79 S
+e fe_ore/9 transport-belt 520,-78 S
+e fe_ore/10 transport-belt 520,-77 S
+e fe_ore/11 transport-belt 520,-76 S
+e fe_ore/12 transport-belt 520,-75 S
+e fe_ore/13 transport-belt 520,-74 S
+e fe_ore/14 transport-belt 520,-73 S
+e fe_ore/15 transport-belt 520,-72 S
+e fe_ore/16 transport-belt 520,-71 S
+e fe_ore/17 transport-belt 520,-70 S
+e fe_ore/18 transport-belt 520,-69 S
+e fe_ore/19 transport-belt 520,-68 S
+e fe_ore/20 transport-belt 520,-67 S
+e fe_ore/21 transport-belt 520,-66 S
+e fe_ore/22 transport-belt 520,-65 S
+e fe_ore/23 transport-belt 520,-64 S
+e fe_ore/24 transport-belt 520,-63 S
+e fe_ore/25 transport-belt 520,-62 S
+e fe_ore/26 transport-belt 520,-61 S
+e fe_ore/27 transport-belt 520,-60 S
+e fe_ore/28 transport-belt 520,-59 S
+e fe_ore/29 transport-belt 520,-58 S
+e fe_ore/30 transport-belt 520,-57 S
+e fe_ore/31 transport-belt 520,-56 S
+e fe_ore/32 transport-belt 520,-55 W
+e fe_ore/33 transport-belt 519,-55 W
+e fe_ore/34 transport-belt 518,-55 W
+e fe_ore/35 transport-belt 517,-55 W
+e fe_ore/36 transport-belt 516,-55 W
+e fe_ore/37 transport-belt 515,-55 W
+e fe_ore/38 transport-belt 514,-55 W
+e fe_ore/39 transport-belt 513,-55 W
+e fe_ore/40 transport-belt 512,-55 W
+e fe_ore/41 transport-belt 511,-55 W
+e fe_ore/42 transport-belt 510,-55 W
+e fe_ore/43 transport-belt 509,-55 W
+e fe_ore/44 transport-belt 508,-55 W
+e fe_ore/45 transport-belt 507,-55 W
+e fe_ore/46 transport-belt 506,-55 W
+e fe_ore/47 transport-belt 505,-55 W
+e fe_ore/48 transport-belt 504,-55 W
+e fe_ore/49 transport-belt 503,-55 W
+e fe_ore/50 transport-belt 502,-55 W
+e fe_ore/51 transport-belt 501,-55 W
+e fe_ore/52 transport-belt 500,-55 W
+e fe_ore/53 transport-belt 499,-55 W
+e fe_ore/54 transport-belt 498,-55 W
+e fe_ore/55 transport-belt 497,-55 W
+e fe_ore/56 transport-belt 496,-55 W
+e fe_ore/57 transport-belt 495,-55 W
+e fe_ore/58 transport-belt 494,-55 W
+e fe_ore/59 transport-belt 493,-55
+e fe_ore/60 transport-belt 493,-56
+e fe_ore/61 transport-belt 493,-57
+e fe_ore/62 transport-belt 493,-58 W
+e fe_ore/63 transport-belt 492,-58 W
+e fe_ore/64 transport-belt 491,-58
+e fe_ore/65 transport-belt 491,-59
+e fe_ore/66 transport-belt 526,-73 W
+e fe_ore/67 transport-belt 525,-73 W
+e fe_ore/68 transport-belt 524,-73 W
+e fe_ore/69 transport-belt 523,-73 W
+e fe_ore/70 transport-belt 522,-73 W
+e fe_ore/71 transport-belt 521,-73 S
+e fe_ore/72 transport-belt 521,-72 S
+e fe_ore/73 transport-belt 521,-71 S
+e fe_ore/74 transport-belt 521,-70 S
+e fe_ore/75 transport-belt 521,-69 S
+e fe_ore/76 transport-belt 521,-68 S
+e fe_ore/77 transport-belt 521,-67 S
+e fe_ore/78 transport-belt 521,-66 S
+e fe_ore/79 transport-belt 521,-65 S
+e fe_ore/80 transport-belt 521,-64 S
+e fe_ore/81 transport-belt 521,-63 S
+e fe_ore/82 transport-belt 521,-62 S
+e fe_ore/83 transport-belt 521,-61 S
+e fe_ore/84 transport-belt 521,-60 S
+e fe_ore/85 transport-belt 521,-59 S
+e fe_ore/86 transport-belt 521,-58 S
+e fe_ore/87 transport-belt 521,-57 S
+e fe_ore/88 transport-belt 521,-56 S
+e fe_ore/89 transport-belt 521,-55 S
+e fe_ore/90 transport-belt 521,-54 W
+e fe_ore/91 transport-belt 520,-54 W
+e fe_ore/92 transport-belt 519,-54 W
+e fe_ore/93 transport-belt 518,-54 W
+e fe_ore/94 transport-belt 517,-54 W
+e fe_ore/95 transport-belt 516,-54 W
+e fe_ore/96 transport-belt 515,-54 W
+e fe_ore/97 transport-belt 514,-54 W
+e fe_ore/98 transport-belt 513,-54 W
+e fe_ore/99 transport-belt 512,-54 W
+e fe_ore/100 transport-belt 511,-54 W
+e fe_ore/101 transport-belt 510,-54 W
+e fe_ore/102 transport-belt 509,-54 W
+e fe_ore/103 transport-belt 508,-54 W
+e fe_ore/104 transport-belt 507,-54 W
+e fe_ore/105 transport-belt 506,-54 W
+e fe_ore/106 transport-belt 505,-54 W
+e fe_ore/107 transport-belt 504,-54 W
+e fe_ore/108 transport-belt 503,-54 W
+e fe_ore/109 transport-belt 502,-54 W
+e fe_ore/110 transport-belt 501,-54 W
+e fe_ore/111 transport-belt 500,-54 W
+e fe_ore/112 transport-belt 499,-54 W
+e fe_ore/113 transport-belt 498,-54 W
+e fe_ore/114 transport-belt 497,-54 W
+e fe_ore/115 transport-belt 496,-54 W
+e fe_ore/116 transport-belt 495,-54 W
+e fe_ore/117 transport-belt 494,-54 W
+e fe_ore/118 transport-belt 493,-54 W
+e fe_ore/119 transport-belt 492,-54 W
+e fe_ore/120 transport-belt 491,-54 W
+e fe_ore/121 transport-belt 490,-54 W
+e fe_ore/122 transport-belt 489,-54 W
+e fe_ore/123 transport-belt 488,-54 W
+e fe_ore/124 transport-belt 487,-54 W
+e fe_ore/125 transport-belt 486,-54 W
+e fe_ore/126 transport-belt 485,-54 W
+e fe_ore/127 transport-belt 484,-54 W
+e fe_ore/128 transport-belt 483,-54 W
+e fe_ore/129 transport-belt 482,-54 W
+e fe_ore/130 transport-belt 481,-54 W
+e fe_ore/131 transport-belt 480,-54
+e fe_ore/132 transport-belt 480,-55
+e fe_ore/133 transport-belt 480,-56
+e fe_ore/134 transport-belt 480,-57
+e fe_ore/135 transport-belt 480,-58 W
+e fe_ore/136 transport-belt 479,-58 W
+e fe_ore/137 transport-belt 478,-58
+e fe_ore/138 transport-belt 478,-59
+e fe_ore/139 transport-belt 526,-66 W
+e fe_ore/140 transport-belt 525,-66 W
+e fe_ore/141 transport-belt 524,-66 W
+e fe_ore/142 transport-belt 523,-66 W
+e fe_ore/143 transport-belt 522,-66 S
+e fe_ore/144 transport-belt 522,-65 S
+e fe_ore/145 transport-belt 522,-64 S
+e fe_ore/146 transport-belt 522,-63 S
+e fe_ore/147 transport-belt 522,-62 S
+e fe_ore/148 transport-belt 522,-61 S
+e fe_ore/149 transport-belt 522,-60 S
+e fe_ore/150 transport-belt 522,-59 S
+e fe_ore/151 transport-belt 522,-58 S
+e fe_ore/152 transport-belt 522,-57 S
+e fe_ore/153 transport-belt 522,-56 S
+e fe_ore/154 transport-belt 522,-55 S
+e fe_ore/155 transport-belt 522,-54 S
+e fe_ore/156 transport-belt 522,-53 W
+e fe_ore/157 transport-belt 521,-53 W
+e fe_ore/158 transport-belt 520,-53 W
+e fe_ore/159 transport-belt 519,-53 W
+e fe_ore/160 transport-belt 518,-53 W
+e fe_ore/161 transport-belt 517,-53 W
+e fe_ore/162 transport-belt 516,-53 W
+e fe_ore/163 transport-belt 515,-53 W
+e fe_ore/164 transport-belt 514,-53 W
+e fe_ore/165 transport-belt 513,-53 W
+e fe_ore/166 transport-belt 512,-53 W
+e fe_ore/167 transport-belt 511,-53 W
+e fe_ore/168 transport-belt 510,-53 W
+e fe_ore/169 transport-belt 509,-53 W
+e fe_ore/170 transport-belt 508,-53 W
+e fe_ore/171 transport-belt 507,-53 W
+e fe_ore/172 transport-belt 506,-53 W
+e fe_ore/173 transport-belt 505,-53 W
+e fe_ore/174 transport-belt 504,-53 W
+e fe_ore/175 transport-belt 503,-53 W
+e fe_ore/176 transport-belt 502,-53 W
+e fe_ore/177 transport-belt 501,-53 W
+e fe_ore/178 transport-belt 500,-53 W
+e fe_ore/179 transport-belt 499,-53 W
+e fe_ore/180 transport-belt 498,-53 W
+e fe_ore/181 transport-belt 497,-53 W
+e fe_ore/182 transport-belt 496,-53 W
+e fe_ore/183 transport-belt 495,-53 W
+e fe_ore/184 transport-belt 494,-53 W
+e fe_ore/185 transport-belt 493,-53 W
+e fe_ore/186 transport-belt 492,-53 W
+e fe_ore/187 transport-belt 491,-53 W
+e fe_ore/188 transport-belt 490,-53 W
+e fe_ore/189 transport-belt 489,-53 W
+e fe_ore/190 transport-belt 488,-53 W
+e fe_ore/191 transport-belt 487,-53 W
+e fe_ore/192 transport-belt 486,-53 W
+e fe_ore/193 transport-belt 485,-53 W
+e fe_ore/194 transport-belt 484,-53 W
+e fe_ore/195 transport-belt 483,-53 W
+e fe_ore/196 transport-belt 482,-53 W
+e fe_ore/197 transport-belt 481,-53 W
+e fe_ore/198 transport-belt 480,-53 W
+e fe_ore/199 transport-belt 479,-53 W
+e fe_ore/200 transport-belt 478,-53 W
+e fe_ore/201 transport-belt 477,-53 W
+e fe_ore/202 transport-belt 476,-53 W
+e fe_ore/203 transport-belt 475,-53 W
+e fe_ore/204 transport-belt 474,-53 W
+e fe_ore/205 transport-belt 473,-53 W
+e fe_ore/206 transport-belt 472,-53 W
+e fe_ore/207 transport-belt 471,-53 W
+e fe_ore/208 transport-belt 470,-53 W
+e fe_ore/209 transport-belt 469,-53 W
+e fe_ore/210 transport-belt 468,-53 W
+e fe_ore/211 transport-belt 467,-53
+e fe_ore/212 transport-belt 467,-54
+e fe_ore/213 transport-belt 467,-55
+e fe_ore/214 transport-belt 467,-56
+e fe_ore/215 transport-belt 467,-57
+e fe_ore/216 transport-belt 467,-58 W
+e fe_ore/217 transport-belt 466,-58 W
+e fe_ore/218 transport-belt 465,-58
+e fe_ore/219 transport-belt 465,-59
+e fe_ore/220 transport-belt 526,-59 W
+e fe_ore/221 transport-belt 525,-59 W
+e fe_ore/222 transport-belt 524,-59 W
+e fe_ore/223 transport-belt 523,-59 S
+e fe_ore/224 transport-belt 523,-58 S
+e fe_ore/225 transport-belt 523,-57 S
+e fe_ore/226 transport-belt 523,-56 S
+e fe_ore/227 transport-belt 523,-55 S
+e fe_ore/228 transport-belt 523,-54 S
+e fe_ore/229 transport-belt 523,-53 S
+e fe_ore/230 transport-belt 523,-52 W
+e fe_ore/231 transport-belt 522,-52 W
+e fe_ore/232 transport-belt 521,-52 W
+e fe_ore/233 transport-belt 520,-52 W
+e fe_ore/234 transport-belt 519,-52 W
+e fe_ore/235 transport-belt 518,-52 W
+e fe_ore/236 transport-belt 517,-52 W
+e fe_ore/237 transport-belt 516,-52 W
+e fe_ore/238 transport-belt 515,-52 W
+e fe_ore/239 transport-belt 514,-52 W
+e fe_ore/240 transport-belt 513,-52 W
+e fe_ore/241 transport-belt 512,-52 W
+e fe_ore/242 transport-belt 511,-52 W
+e fe_ore/243 transport-belt 510,-52 W
+e fe_ore/244 transport-belt 509,-52 W
+e fe_ore/245 transport-belt 508,-52 W
+e fe_ore/246 transport-belt 507,-52 W
+e fe_ore/247 transport-belt 506,-52 W
+e fe_ore/248 transport-belt 505,-52 W
+e fe_ore/249 transport-belt 504,-52 W
+e fe_ore/250 transport-belt 503,-52 W
+e fe_ore/251 transport-belt 502,-52 W
+e fe_ore/252 transport-belt 501,-52 W
+e fe_ore/253 transport-belt 500,-52 W
+e fe_ore/254 transport-belt 499,-52 W
+e fe_ore/255 transport-belt 498,-52 W
+e fe_ore/256 transport-belt 497,-52 W
+e fe_ore/257 transport-belt 496,-52 W
+e fe_ore/258 transport-belt 495,-52 W
+e fe_ore/259 transport-belt 494,-52 W
+e fe_ore/260 transport-belt 493,-52 W
+e fe_ore/261 transport-belt 492,-52 W
+e fe_ore/262 transport-belt 491,-52 W
+e fe_ore/263 transport-belt 490,-52 W
+e fe_ore/264 transport-belt 489,-52 W
+e fe_ore/265 transport-belt 488,-52 W
+e fe_ore/266 transport-belt 487,-52 W
+e fe_ore/267 transport-belt 486,-52 W
+e fe_ore/268 transport-belt 485,-52 W
+e fe_ore/269 transport-belt 484,-52 W
+e fe_ore/270 transport-belt 483,-52 W
+e fe_ore/271 transport-belt 482,-52 W
+e fe_ore/272 transport-belt 481,-52 W
+e fe_ore/273 transport-belt 480,-52 W
+e fe_ore/274 transport-belt 479,-52 W
+e fe_ore/275 transport-belt 478,-52 W
+e fe_ore/276 transport-belt 477,-52 W
+e fe_ore/277 transport-belt 476,-52 W
+e fe_ore/278 transport-belt 475,-52 W
+e fe_ore/279 transport-belt 474,-52 W
+e fe_ore/280 transport-belt 473,-52 W
+e fe_ore/281 transport-belt 472,-52 W
+e fe_ore/282 transport-belt 471,-52 W
+e fe_ore/283 transport-belt 470,-52 W
+e fe_ore/284 transport-belt 469,-52 W
+e fe_ore/285 transport-belt 468,-52 W
+e fe_ore/286 transport-belt 467,-52 W
+e fe_ore/287 transport-belt 466,-52 W
+e fe_ore/288 transport-belt 465,-52 W
+e fe_ore/289 transport-belt 464,-52 W
+e fe_ore/290 transport-belt 463,-52 W
+e fe_ore/291 transport-belt 462,-52 W
+e fe_ore/292 transport-belt 461,-52 W
+e fe_ore/293 transport-belt 460,-52 W
+e fe_ore/294 transport-belt 459,-52 W
+e fe_ore/295 transport-belt 458,-52 W
+e fe_ore/296 transport-belt 457,-52 W
+e fe_ore/297 transport-belt 456,-52 W
+e fe_ore/298 transport-belt 455,-52 W
+e fe_ore/299 transport-belt 454,-52
+e fe_ore/300 transport-belt 454,-53
+e fe_ore/301 transport-belt 454,-54
+e fe_ore/302 transport-belt 454,-55
+e fe_ore/303 transport-belt 454,-56
+e fe_ore/304 transport-belt 454,-57
+e fe_ore/305 transport-belt 454,-58 W
+e fe_ore/306 transport-belt 453,-58 W
+e fe_ore/307 transport-belt 452,-58
+e fe_ore/308 transport-belt 452,-59
+e fe_out/1 transport-belt 460,-84
+e fe_out/2 transport-belt 460,-85
+e fe_out/3 transport-belt 460,-86
+e fe_out/4 transport-belt 470,-84
+e fe_out/5 transport-belt 470,-85
+e fe_out/6 transport-belt 470,-86
+e fe_out/7 transport-belt 447,-84
+e fe_out/8 transport-belt 447,-85
+e fe_out/9 underground-belt 447,-86 ug=in
+e fe_out/10 underground-belt 447,-88 ug=out
+e fe_out/11 transport-belt 447,-89 E
+e fe_out/12 transport-belt 448,-89 S
+e fe_out/13 transport-belt 448,-88 S
+e fe_out/14 transport-belt 457,-84
+e fe_out/15 transport-belt 457,-85
+e fe_out/16 underground-belt 457,-86 ug=in
+e fe_out/17 underground-belt 457,-88 ug=out
+e fe_out/18 transport-belt 457,-89 E
+e fe_out/19 transport-belt 458,-89 S
+e fe_out/20 transport-belt 458,-88 S
+e fe_out/21 transport-belt 471,-87 W
+e fe_out/22 transport-belt 470,-87 W
+e fe_out/23 transport-belt 469,-87 W
+e fe_out/24 transport-belt 468,-87 W
+e fe_out/25 transport-belt 467,-87 W
+e fe_out/26 transport-belt 466,-87 W
+e fe_out/27 transport-belt 465,-87 W
+e fe_out/28 transport-belt 464,-87 W
+e fe_out/29 transport-belt 463,-87 W
+e fe_out/30 transport-belt 462,-87 W
+e fe_out/31 transport-belt 461,-87 W
+e fe_out/32 transport-belt 460,-87 W
+e fe_out/33 transport-belt 459,-87 W
+e fe_out/34 transport-belt 458,-87 W
+e fe_out/35 transport-belt 457,-87 W
+e fe_out/36 transport-belt 456,-87 W
+e fe_out/37 transport-belt 455,-87 W
+e fe_out/38 transport-belt 454,-87 W
+e fe_out/39 transport-belt 453,-87 W
+e fe_out/40 transport-belt 452,-87 W
+e fe_out/41 transport-belt 451,-87 W
+e fe_out/42 transport-belt 450,-87 W
+e fe_out/43 transport-belt 449,-87 W
+e fe_out/44 transport-belt 448,-87 W
+e fe_out/45 transport-belt 447,-87 W
+e fe_out/46 transport-belt 446,-87 W
+e fe_out/47 transport-belt 445,-87 W
+e fe_out/48 transport-belt 444,-87 W
+e fe_out/49 transport-belt 443,-87 W
+e fe_out/50 transport-belt 442,-87 W
+e fe_out/51 transport-belt 441,-87 W
+e fe_out/52 transport-belt 440,-87 W
+e fe_out/53 transport-belt 439,-87 W
+e fe_out/54 transport-belt 438,-87 W
+e fe_out/55 transport-belt 437,-87 S
+e fe_out/56 transport-belt 437,-86 S
+e fe_out/57 transport-belt 437,-85 S
+e fe_out/58 transport-belt 437,-84 S
+e fe_out/59 transport-belt 437,-83 S
+e fe_out/60 transport-belt 437,-82 S
+e fe_out/61 transport-belt 437,-81 S
+e fe_out/62 transport-belt 437,-80 S
+e fe_out/63 transport-belt 437,-79 S
+e fe_out/64 transport-belt 437,-78 S
+e fe_out/65 transport-belt 437,-77 S
+e fe_out/66 transport-belt 437,-76 S
+e fe_out/67 transport-belt 437,-75 S
+e fe_out/68 transport-belt 437,-74 S
+e fe_out/69 transport-belt 437,-73 S
+e fe_out/70 transport-belt 437,-72 S
+e fe_out/71 transport-belt 437,-71 S
+e fe_out/72 transport-belt 437,-70 S
+e fe_out/73 transport-belt 437,-69 S
+e fe_out/74 transport-belt 437,-68 S
+e fe_out/75 transport-belt 437,-67 S
+e fe_out/76 transport-belt 437,-66 S
+e fe_out/77 transport-belt 437,-65 S
+e fe_out/78 transport-belt 437,-64 S
+e fe_out/79 transport-belt 486,-84
+e fe_out/80 transport-belt 486,-85
+e fe_out/81 transport-belt 486,-86
+e fe_out/82 transport-belt 496,-84
+e fe_out/83 transport-belt 496,-85
+e fe_out/84 transport-belt 496,-86
+e fe_out/85 transport-belt 473,-84
+e fe_out/86 transport-belt 473,-85
+e fe_out/87 underground-belt 473,-86 ug=in
+e fe_out/88 underground-belt 473,-88 ug=out
+e fe_out/89 transport-belt 473,-89 E
+e fe_out/90 transport-belt 474,-89 S
+e fe_out/91 transport-belt 474,-88 S
+e fe_out/92 transport-belt 483,-84
+e fe_out/93 transport-belt 483,-85
+e fe_out/94 underground-belt 483,-86 ug=in
+e fe_out/95 underground-belt 483,-88 ug=out
+e fe_out/96 transport-belt 483,-89 E
+e fe_out/97 transport-belt 484,-89 S
+e fe_out/98 transport-belt 484,-88 S
+e fe_out/99 transport-belt 497,-87 W
+e fe_out/100 transport-belt 496,-87 W
+e fe_out/101 transport-belt 495,-87 W
+e fe_out/102 transport-belt 494,-87 W
+e fe_out/103 transport-belt 493,-87 W
+e fe_out/104 transport-belt 492,-87 W
+e fe_out/105 transport-belt 491,-87 W
+e fe_out/106 transport-belt 490,-87 W
+e fe_out/107 transport-belt 489,-87 W
+e fe_out/108 transport-belt 488,-87 W
+e fe_out/109 transport-belt 487,-87 W
+e fe_out/110 transport-belt 486,-87 W
+e fe_out/111 transport-belt 485,-87 W
+e fe_out/112 transport-belt 484,-87 W
+e fe_out/113 transport-belt 483,-87 W
+e fe_out/114 transport-belt 482,-87 W
+e fe_out/115 transport-belt 481,-87 W
+e fe_out/116 transport-belt 480,-87 W
+e fe_out/117 transport-belt 479,-87 W
+e fe_out/118 transport-belt 478,-87 W
+e fe_out/119 transport-belt 477,-87 W
+e fe_out/120 transport-belt 476,-87 W
+e fe_out/121 transport-belt 475,-87 W
+e fe_out/122 transport-belt 474,-87 W
+e fe_out/123 transport-belt 473,-87 W
+e fe_out/124 transport-belt 472,-87
+e fe_out/125 transport-belt 472,-88
+e fe_out/126 transport-belt 472,-89
+e fe_out/127 transport-belt 472,-90
+e fe_out/128 transport-belt 472,-91 W
+e fe_out/129 transport-belt 471,-91 W
+e fe_out/130 transport-belt 470,-91 W
+e fe_out/131 transport-belt 469,-91 W
+e fe_out/132 transport-belt 468,-91 W
+e fe_out/133 transport-belt 467,-91 W
+e fe_out/134 transport-belt 466,-91 W
+e fe_out/135 transport-belt 465,-91 W
+e fe_out/136 transport-belt 464,-91 W
+e fe_out/137 transport-belt 463,-91 W
+e fe_out/138 transport-belt 462,-91 W
+e fe_out/139 transport-belt 461,-91 W
+e fe_out/140 transport-belt 460,-91 W
+e fe_out/141 transport-belt 459,-91 W
+e fe_out/142 transport-belt 458,-91 W
+e fe_out/143 transport-belt 457,-91 W
+e fe_out/144 transport-belt 456,-91 W
+e fe_out/145 transport-belt 455,-91 W
+e fe_out/146 transport-belt 454,-91 W
+e fe_out/147 transport-belt 453,-91 W
+e fe_out/148 transport-belt 452,-91 W
+e fe_out/149 transport-belt 451,-91 W
+e fe_out/150 transport-belt 450,-91 W
+e fe_out/151 transport-belt 449,-91 W
+e fe_out/152 transport-belt 448,-91 W
+e fe_out/153 transport-belt 447,-91 W
+e fe_out/154 transport-belt 446,-91 W
+e fe_out/155 transport-belt 445,-91 W
+e fe_out/156 transport-belt 444,-91 W
+e fe_out/157 transport-belt 443,-91 W
+e fe_out/158 transport-belt 442,-91 W
+e fe_out/159 transport-belt 441,-91 W
+e fe_out/160 transport-belt 440,-91 W
+e fe_out/161 transport-belt 439,-91 W
+e fe_out/162 transport-belt 438,-91 W
+e fe_out/163 transport-belt 437,-91 W
+e fe_out/164 transport-belt 436,-91 S
+e fe_out/165 transport-belt 436,-90 S
+e fe_out/166 transport-belt 436,-89 S
+e fe_out/167 transport-belt 436,-88 S
+e fe_out/168 transport-belt 436,-87 S
+e fe_out/169 transport-belt 436,-86 S
+e fe_out/170 transport-belt 436,-85 S
+e fe_out/171 transport-belt 436,-84 S
+e fe_out/172 transport-belt 436,-83 S
+e fe_out/173 transport-belt 436,-82 S
+e fe_out/174 transport-belt 436,-81 S
+e fe_out/175 transport-belt 436,-80 S
+e fe_out/176 transport-belt 436,-79 S
+e fe_out/177 transport-belt 436,-78 S
+e fe_out/178 transport-belt 436,-77 S
+e fe_out/179 transport-belt 436,-76 S
+e fe_out/180 transport-belt 436,-75 S
+e fe_out/181 transport-belt 436,-74 S
+e fe_out/182 transport-belt 436,-73 S
+e fe_out/183 transport-belt 436,-72 S
+e fe_out/184 transport-belt 436,-71 S
+e fe_out/185 transport-belt 436,-70 S
+e fe_out/186 transport-belt 436,-69 S
+e fe_out/187 transport-belt 436,-68 S
+e fe_out/188 transport-belt 436,-67 S
+e fe_out/189 transport-belt 436,-66 S
+e fe_out/190 transport-belt 436,-65 S
+e ie1/0/c/1 transport-belt 452,-60
+e ie1/0/c/2 transport-belt 452,-61
+e ie1/0/c/5 transport-belt 457,-60
+e ie1/0/c/6 transport-belt 457,-61
+e ie1/0/c/hi inserter 453,-60 W
+e ie1/0/c/ho inserter 456,-60 W
+e ie1/0/f/m/m stone-furnace 455,-60 recipe=iron-plate fuel=coal
+e ie1/1/c/1 transport-belt 452,-62
+e ie1/1/c/2 transport-belt 452,-63
+e ie1/1/c/5 transport-belt 457,-62
+e ie1/1/c/6 transport-belt 457,-63
+e ie1/1/c/hi inserter 453,-62 W
+e ie1/1/c/ho inserter 456,-62 W
+e ie1/1/f/m/m stone-furnace 455,-62 recipe=iron-plate fuel=coal
+e ie1/2/c/1 transport-belt 452,-64
+e ie1/2/c/2 transport-belt 452,-65
+e ie1/2/c/5 transport-belt 457,-64
+e ie1/2/c/6 transport-belt 457,-65
+e ie1/2/c/hi inserter 453,-64 W
+e ie1/2/c/ho inserter 456,-64 W
+e ie1/2/f/m/m stone-furnace 455,-64 recipe=iron-plate fuel=coal
+e ie1/3/c/1 transport-belt 452,-66
+e ie1/3/c/2 transport-belt 452,-67
+e ie1/3/c/5 transport-belt 457,-66
+e ie1/3/c/6 transport-belt 457,-67
+e ie1/3/c/hi inserter 453,-66 W
+e ie1/3/c/ho inserter 456,-66 W
+e ie1/3/f/m/m stone-furnace 455,-66 recipe=iron-plate fuel=coal
+e ie1/4/c/1 transport-belt 452,-68
+e ie1/4/c/2 transport-belt 452,-69
+e ie1/4/c/5 transport-belt 457,-68
+e ie1/4/c/6 transport-belt 457,-69
+e ie1/4/c/hi inserter 453,-68 W
+e ie1/4/c/ho inserter 456,-68 W
+e ie1/4/f/m/m stone-furnace 455,-68 recipe=iron-plate fuel=coal
+e ie1/5/c/1 transport-belt 452,-70
+e ie1/5/c/2 transport-belt 452,-71
+e ie1/5/c/5 transport-belt 457,-70
+e ie1/5/c/6 transport-belt 457,-71
+e ie1/5/c/hi inserter 453,-70 W
+e ie1/5/c/ho inserter 456,-70 W
+e ie1/5/f/m/m stone-furnace 455,-70 recipe=iron-plate fuel=coal
+e ie1/6/c/1 transport-belt 452,-72
+e ie1/6/c/2 transport-belt 452,-73
+e ie1/6/c/5 transport-belt 457,-72
+e ie1/6/c/6 transport-belt 457,-73
+e ie1/6/c/hi inserter 453,-72 W
+e ie1/6/c/ho inserter 456,-72 W
+e ie1/6/f/m/m stone-furnace 455,-72 recipe=iron-plate fuel=coal
+e ie1/7/c/1 transport-belt 452,-74
+e ie1/7/c/2 transport-belt 452,-75
+e ie1/7/c/5 transport-belt 457,-74
+e ie1/7/c/6 transport-belt 457,-75
+e ie1/7/c/hi inserter 453,-74 W
+e ie1/7/c/ho inserter 456,-74 W
+e ie1/7/f/m/m stone-furnace 455,-74 recipe=iron-plate fuel=coal
+e ie1/8/c/1 transport-belt 452,-76
+e ie1/8/c/2 transport-belt 452,-77
+e ie1/8/c/5 transport-belt 457,-76
+e ie1/8/c/6 transport-belt 457,-77
+e ie1/8/c/hi inserter 453,-76 W
+e ie1/8/c/ho inserter 456,-76 W
+e ie1/8/f/m/m stone-furnace 455,-76 recipe=iron-plate fuel=coal
+e ie1/9/c/1 transport-belt 452,-78
+e ie1/9/c/2 transport-belt 452,-79
+e ie1/9/c/5 transport-belt 457,-78
+e ie1/9/c/6 transport-belt 457,-79
+e ie1/9/c/hi inserter 453,-78 W
+e ie1/9/c/ho inserter 456,-78 W
+e ie1/9/f/m/m stone-furnace 455,-78 recipe=iron-plate fuel=coal
+e ie1/10/c/1 transport-belt 452,-80
+e ie1/10/c/2 transport-belt 452,-81
+e ie1/10/c/5 transport-belt 457,-80
+e ie1/10/c/6 transport-belt 457,-81
+e ie1/10/c/hi inserter 453,-80 W
+e ie1/10/c/ho inserter 456,-80 W
+e ie1/10/f/m/m stone-furnace 455,-80 recipe=iron-plate fuel=coal
+e ie1/11/c/1 transport-belt 452,-82
+e ie1/11/c/2 transport-belt 452,-83
+e ie1/11/c/5 transport-belt 457,-82
+e ie1/11/c/6 transport-belt 457,-83
+e ie1/11/c/hi inserter 453,-82 W
+e ie1/11/c/ho inserter 456,-82 W
+e ie1/11/f/m/m stone-furnace 455,-82 recipe=iron-plate fuel=coal
+e ie2/0/c/1 transport-belt 465,-60
+e ie2/0/c/2 transport-belt 465,-61
+e ie2/0/c/5 transport-belt 470,-60
+e ie2/0/c/6 transport-belt 470,-61
+e ie2/0/c/hi inserter 466,-60 W
+e ie2/0/c/ho inserter 469,-60 W
+e ie2/0/f/m/m stone-furnace 468,-60 recipe=iron-plate fuel=coal
+e ie2/1/c/1 transport-belt 465,-62
+e ie2/1/c/2 transport-belt 465,-63
+e ie2/1/c/5 transport-belt 470,-62
+e ie2/1/c/6 transport-belt 470,-63
+e ie2/1/c/hi inserter 466,-62 W
+e ie2/1/c/ho inserter 469,-62 W
+e ie2/1/f/m/m stone-furnace 468,-62 recipe=iron-plate fuel=coal
+e ie2/2/c/1 transport-belt 465,-64
+e ie2/2/c/2 transport-belt 465,-65
+e ie2/2/c/5 transport-belt 470,-64
+e ie2/2/c/6 transport-belt 470,-65
+e ie2/2/c/hi inserter 466,-64 W
+e ie2/2/c/ho inserter 469,-64 W
+e ie2/2/f/m/m stone-furnace 468,-64 recipe=iron-plate fuel=coal
+e ie2/3/c/1 transport-belt 465,-66
+e ie2/3/c/2 transport-belt 465,-67
+e ie2/3/c/5 transport-belt 470,-66
+e ie2/3/c/6 transport-belt 470,-67
+e ie2/3/c/hi inserter 466,-66 W
+e ie2/3/c/ho inserter 469,-66 W
+e ie2/3/f/m/m stone-furnace 468,-66 recipe=iron-plate fuel=coal
+e ie2/4/c/1 transport-belt 465,-68
+e ie2/4/c/2 transport-belt 465,-69
+e ie2/4/c/5 transport-belt 470,-68
+e ie2/4/c/6 transport-belt 470,-69
+e ie2/4/c/hi inserter 466,-68 W
+e ie2/4/c/ho inserter 469,-68 W
+e ie2/4/f/m/m stone-furnace 468,-68 recipe=iron-plate fuel=coal
+e ie2/5/c/1 transport-belt 465,-70
+e ie2/5/c/2 transport-belt 465,-71
+e ie2/5/c/5 transport-belt 470,-70
+e ie2/5/c/6 transport-belt 470,-71
+e ie2/5/c/hi inserter 466,-70 W
+e ie2/5/c/ho inserter 469,-70 W
+e ie2/5/f/m/m stone-furnace 468,-70 recipe=iron-plate fuel=coal
+e ie2/6/c/1 transport-belt 465,-72
+e ie2/6/c/2 transport-belt 465,-73
+e ie2/6/c/5 transport-belt 470,-72
+e ie2/6/c/6 transport-belt 470,-73
+e ie2/6/c/hi inserter 466,-72 W
+e ie2/6/c/ho inserter 469,-72 W
+e ie2/6/f/m/m stone-furnace 468,-72 recipe=iron-plate fuel=coal
+e ie2/7/c/1 transport-belt 465,-74
+e ie2/7/c/2 transport-belt 465,-75
+e ie2/7/c/5 transport-belt 470,-74
+e ie2/7/c/6 transport-belt 470,-75
+e ie2/7/c/hi inserter 466,-74 W
+e ie2/7/c/ho inserter 469,-74 W
+e ie2/7/f/m/m stone-furnace 468,-74 recipe=iron-plate fuel=coal
+e ie2/8/c/1 transport-belt 465,-76
+e ie2/8/c/2 transport-belt 465,-77
+e ie2/8/c/5 transport-belt 470,-76
+e ie2/8/c/6 transport-belt 470,-77
+e ie2/8/c/hi inserter 466,-76 W
+e ie2/8/c/ho inserter 469,-76 W
+e ie2/8/f/m/m stone-furnace 468,-76 recipe=iron-plate fuel=coal
+e ie2/9/c/1 transport-belt 465,-78
+e ie2/9/c/2 transport-belt 465,-79
+e ie2/9/c/5 transport-belt 470,-78
+e ie2/9/c/6 transport-belt 470,-79
+e ie2/9/c/hi inserter 466,-78 W
+e ie2/9/c/ho inserter 469,-78 W
+e ie2/9/f/m/m stone-furnace 468,-78 recipe=iron-plate fuel=coal
+e ie2/10/c/1 transport-belt 465,-80
+e ie2/10/c/2 transport-belt 465,-81
+e ie2/10/c/5 transport-belt 470,-80
+e ie2/10/c/6 transport-belt 470,-81
+e ie2/10/c/hi inserter 466,-80 W
+e ie2/10/c/ho inserter 469,-80 W
+e ie2/10/f/m/m stone-furnace 468,-80 recipe=iron-plate fuel=coal
+e ie2/11/c/1 transport-belt 465,-82
+e ie2/11/c/2 transport-belt 465,-83
+e ie2/11/c/5 transport-belt 470,-82
+e ie2/11/c/6 transport-belt 470,-83
+e ie2/11/c/hi inserter 466,-82 W
+e ie2/11/c/ho inserter 469,-82 W
+e ie2/11/f/m/m stone-furnace 468,-82 recipe=iron-plate fuel=coal
+e ie3/0/c/1 transport-belt 478,-60
+e ie3/0/c/2 transport-belt 478,-61
+e ie3/0/c/5 transport-belt 483,-60
+e ie3/0/c/6 transport-belt 483,-61
+e ie3/0/c/hi inserter 479,-60 W
+e ie3/0/c/ho inserter 482,-60 W
+e ie3/0/f/m/m stone-furnace 481,-60 recipe=iron-plate fuel=coal
+e ie3/1/c/1 transport-belt 478,-62
+e ie3/1/c/2 transport-belt 478,-63
+e ie3/1/c/5 transport-belt 483,-62
+e ie3/1/c/6 transport-belt 483,-63
+e ie3/1/c/hi inserter 479,-62 W
+e ie3/1/c/ho inserter 482,-62 W
+e ie3/1/f/m/m stone-furnace 481,-62 recipe=iron-plate fuel=coal
+e ie3/2/c/1 transport-belt 478,-64
+e ie3/2/c/2 transport-belt 478,-65
+e ie3/2/c/5 transport-belt 483,-64
+e ie3/2/c/6 transport-belt 483,-65
+e ie3/2/c/hi inserter 479,-64 W
+e ie3/2/c/ho inserter 482,-64 W
+e ie3/2/f/m/m stone-furnace 481,-64 recipe=iron-plate fuel=coal
+e ie3/3/c/1 transport-belt 478,-66
+e ie3/3/c/2 transport-belt 478,-67
+e ie3/3/c/5 transport-belt 483,-66
+e ie3/3/c/6 transport-belt 483,-67
+e ie3/3/c/hi inserter 479,-66 W
+e ie3/3/c/ho inserter 482,-66 W
+e ie3/3/f/m/m stone-furnace 481,-66 recipe=iron-plate fuel=coal
+e ie3/4/c/1 transport-belt 478,-68
+e ie3/4/c/2 transport-belt 478,-69
+e ie3/4/c/5 transport-belt 483,-68
+e ie3/4/c/6 transport-belt 483,-69
+e ie3/4/c/hi inserter 479,-68 W
+e ie3/4/c/ho inserter 482,-68 W
+e ie3/4/f/m/m stone-furnace 481,-68 recipe=iron-plate fuel=coal
+e ie3/5/c/1 transport-belt 478,-70
+e ie3/5/c/2 transport-belt 478,-71
+e ie3/5/c/5 transport-belt 483,-70
+e ie3/5/c/6 transport-belt 483,-71
+e ie3/5/c/hi inserter 479,-70 W
+e ie3/5/c/ho inserter 482,-70 W
+e ie3/5/f/m/m stone-furnace 481,-70 recipe=iron-plate fuel=coal
+e ie3/6/c/1 transport-belt 478,-72
+e ie3/6/c/2 transport-belt 478,-73
+e ie3/6/c/5 transport-belt 483,-72
+e ie3/6/c/6 transport-belt 483,-73
+e ie3/6/c/hi inserter 479,-72 W
+e ie3/6/c/ho inserter 482,-72 W
+e ie3/6/f/m/m stone-furnace 481,-72 recipe=iron-plate fuel=coal
+e ie3/7/c/1 transport-belt 478,-74
+e ie3/7/c/2 transport-belt 478,-75
+e ie3/7/c/5 transport-belt 483,-74
+e ie3/7/c/6 transport-belt 483,-75
+e ie3/7/c/hi inserter 479,-74 W
+e ie3/7/c/ho inserter 482,-74 W
+e ie3/7/f/m/m stone-furnace 481,-74 recipe=iron-plate fuel=coal
+e ie3/8/c/1 transport-belt 478,-76
+e ie3/8/c/2 transport-belt 478,-77
+e ie3/8/c/5 transport-belt 483,-76
+e ie3/8/c/6 transport-belt 483,-77
+e ie3/8/c/hi inserter 479,-76 W
+e ie3/8/c/ho inserter 482,-76 W
+e ie3/8/f/m/m stone-furnace 481,-76 recipe=iron-plate fuel=coal
+e ie3/9/c/1 transport-belt 478,-78
+e ie3/9/c/2 transport-belt 478,-79
+e ie3/9/c/5 transport-belt 483,-78
+e ie3/9/c/6 transport-belt 483,-79
+e ie3/9/c/hi inserter 479,-78 W
+e ie3/9/c/ho inserter 482,-78 W
+e ie3/9/f/m/m stone-furnace 481,-78 recipe=iron-plate fuel=coal
+e ie3/10/c/1 transport-belt 478,-80
+e ie3/10/c/2 transport-belt 478,-81
+e ie3/10/c/5 transport-belt 483,-80
+e ie3/10/c/6 transport-belt 483,-81
+e ie3/10/c/hi inserter 479,-80 W
+e ie3/10/c/ho inserter 482,-80 W
+e ie3/10/f/m/m stone-furnace 481,-80 recipe=iron-plate fuel=coal
+e ie3/11/c/1 transport-belt 478,-82
+e ie3/11/c/2 transport-belt 478,-83
+e ie3/11/c/5 transport-belt 483,-82
+e ie3/11/c/6 transport-belt 483,-83
+e ie3/11/c/hi inserter 479,-82 W
+e ie3/11/c/ho inserter 482,-82 W
+e ie3/11/f/m/m stone-furnace 481,-82 recipe=iron-plate fuel=coal
+e ie4/0/c/1 transport-belt 491,-60
+e ie4/0/c/2 transport-belt 491,-61
+e ie4/0/c/5 transport-belt 496,-60
+e ie4/0/c/6 transport-belt 496,-61
+e ie4/0/c/hi inserter 492,-60 W
+e ie4/0/c/ho inserter 495,-60 W
+e ie4/0/f/m/m stone-furnace 494,-60 recipe=iron-plate fuel=coal
+e ie4/1/c/1 transport-belt 491,-62
+e ie4/1/c/2 transport-belt 491,-63
+e ie4/1/c/5 transport-belt 496,-62
+e ie4/1/c/6 transport-belt 496,-63
+e ie4/1/c/hi inserter 492,-62 W
+e ie4/1/c/ho inserter 495,-62 W
+e ie4/1/f/m/m stone-furnace 494,-62 recipe=iron-plate fuel=coal
+e ie4/2/c/1 transport-belt 491,-64
+e ie4/2/c/2 transport-belt 491,-65
+e ie4/2/c/5 transport-belt 496,-64
+e ie4/2/c/6 transport-belt 496,-65
+e ie4/2/c/hi inserter 492,-64 W
+e ie4/2/c/ho inserter 495,-64 W
+e ie4/2/f/m/m stone-furnace 494,-64 recipe=iron-plate fuel=coal
+e ie4/3/c/1 transport-belt 491,-66
+e ie4/3/c/2 transport-belt 491,-67
+e ie4/3/c/5 transport-belt 496,-66
+e ie4/3/c/6 transport-belt 496,-67
+e ie4/3/c/hi inserter 492,-66 W
+e ie4/3/c/ho inserter 495,-66 W
+e ie4/3/f/m/m stone-furnace 494,-66 recipe=iron-plate fuel=coal
+e ie4/4/c/1 transport-belt 491,-68
+e ie4/4/c/2 transport-belt 491,-69
+e ie4/4/c/5 transport-belt 496,-68
+e ie4/4/c/6 transport-belt 496,-69
+e ie4/4/c/hi inserter 492,-68 W
+e ie4/4/c/ho inserter 495,-68 W
+e ie4/4/f/m/m stone-furnace 494,-68 recipe=iron-plate fuel=coal
+e ie4/5/c/1 transport-belt 491,-70
+e ie4/5/c/2 transport-belt 491,-71
+e ie4/5/c/5 transport-belt 496,-70
+e ie4/5/c/6 transport-belt 496,-71
+e ie4/5/c/hi inserter 492,-70 W
+e ie4/5/c/ho inserter 495,-70 W
+e ie4/5/f/m/m stone-furnace 494,-70 recipe=iron-plate fuel=coal
+e ie4/6/c/1 transport-belt 491,-72
+e ie4/6/c/2 transport-belt 491,-73
+e ie4/6/c/5 transport-belt 496,-72
+e ie4/6/c/6 transport-belt 496,-73
+e ie4/6/c/hi inserter 492,-72 W
+e ie4/6/c/ho inserter 495,-72 W
+e ie4/6/f/m/m stone-furnace 494,-72 recipe=iron-plate fuel=coal
+e ie4/7/c/1 transport-belt 491,-74
+e ie4/7/c/2 transport-belt 491,-75
+e ie4/7/c/5 transport-belt 496,-74
+e ie4/7/c/6 transport-belt 496,-75
+e ie4/7/c/hi inserter 492,-74 W
+e ie4/7/c/ho inserter 495,-74 W
+e ie4/7/f/m/m stone-furnace 494,-74 recipe=iron-plate fuel=coal
+e ie4/8/c/1 transport-belt 491,-76
+e ie4/8/c/2 transport-belt 491,-77
+e ie4/8/c/5 transport-belt 496,-76
+e ie4/8/c/6 transport-belt 496,-77
+e ie4/8/c/hi inserter 492,-76 W
+e ie4/8/c/ho inserter 495,-76 W
+e ie4/8/f/m/m stone-furnace 494,-76 recipe=iron-plate fuel=coal
+e ie4/9/c/1 transport-belt 491,-78
+e ie4/9/c/2 transport-belt 491,-79
+e ie4/9/c/5 transport-belt 496,-78
+e ie4/9/c/6 transport-belt 496,-79
+e ie4/9/c/hi inserter 492,-78 W
+e ie4/9/c/ho inserter 495,-78 W
+e ie4/9/f/m/m stone-furnace 494,-78 recipe=iron-plate fuel=coal
+e ie4/10/c/1 transport-belt 491,-80
+e ie4/10/c/2 transport-belt 491,-81
+e ie4/10/c/5 transport-belt 496,-80
+e ie4/10/c/6 transport-belt 496,-81
+e ie4/10/c/hi inserter 492,-80 W
+e ie4/10/c/ho inserter 495,-80 W
+e ie4/10/f/m/m stone-furnace 494,-80 recipe=iron-plate fuel=coal
+e ie4/11/c/1 transport-belt 491,-82
+e ie4/11/c/2 transport-belt 491,-83
+e ie4/11/c/5 transport-belt 496,-82
+e ie4/11/c/6 transport-belt 496,-83
+e ie4/11/c/hi inserter 492,-82 W
+e ie4/11/c/ho inserter 495,-82 W
+e ie4/11/f/m/m stone-furnace 494,-82 recipe=iron-plate fuel=coal
+e im1/0/c/1 transport-belt 554,-80 W
+e im1/0/c/2 transport-belt 553,-80 W
+e im1/0/c/3 transport-belt 552,-80 W
+e im1/0/c/4 transport-belt 551,-80 W
+e im1/0/c/5 transport-belt 550,-80 W
+e im1/0/c/6 transport-belt 549,-80 W
+e im1/0/c/7 transport-belt 548,-80 W
+e im1/0/c/e1 electric-mining-drill 553,-82 S
+e im1/0/c/e2 electric-mining-drill 549,-82 S
+e im1/0/c/p small-electric-pole 551,-81 W
+e im1/0/c/w1 electric-mining-drill 553,-78
+e im1/0/c/w2 electric-mining-drill 549,-78
+e im1/1/c/1 transport-belt 547,-80 W
+e im1/1/c/2 transport-belt 546,-80 W
+e im1/1/c/3 transport-belt 545,-80 W
+e im1/1/c/4 transport-belt 544,-80 W
+e im1/1/c/5 transport-belt 543,-80 W
+e im1/1/c/6 transport-belt 542,-80 W
+e im1/1/c/7 transport-belt 541,-80 W
+e im1/1/c/e1 electric-mining-drill 546,-82 S
+e im1/1/c/e2 electric-mining-drill 542,-82 S
+e im1/1/c/p small-electric-pole 544,-81 W
+e im1/1/c/w1 electric-mining-drill 546,-78
+e im1/1/c/w2 electric-mining-drill 542,-78
+e im1/2/c/1 transport-belt 540,-80 W
+e im1/2/c/2 transport-belt 539,-80 W
+e im1/2/c/3 transport-belt 538,-80 W
+e im1/2/c/4 transport-belt 537,-80 W
+e im1/2/c/5 transport-belt 536,-80 W
+e im1/2/c/6 transport-belt 535,-80 W
+e im1/2/c/7 transport-belt 534,-80 W
+e im1/2/c/e1 electric-mining-drill 539,-82 S
+e im1/2/c/e2 electric-mining-drill 535,-82 S
+e im1/2/c/p small-electric-pole 537,-81 W
+e im1/2/c/w1 electric-mining-drill 539,-78
+e im1/2/c/w2 electric-mining-drill 535,-78
+e im1/3/c/1 transport-belt 533,-80 W
+e im1/3/c/2 transport-belt 532,-80 W
+e im1/3/c/3 transport-belt 531,-80 W
+e im1/3/c/4 transport-belt 530,-80 W
+e im1/3/c/5 transport-belt 529,-80 W
+e im1/3/c/6 transport-belt 528,-80 W
+e im1/3/c/7 transport-belt 527,-80 W
+e im1/3/c/e1 electric-mining-drill 532,-82 S
+e im1/3/c/e2 electric-mining-drill 528,-82 S
+e im1/3/c/p small-electric-pole 530,-81 W
+e im1/3/c/w1 electric-mining-drill 532,-78
+e im1/3/c/w2 electric-mining-drill 528,-78
+e im2/0/c/1 transport-belt 554,-73 W
+e im2/0/c/2 transport-belt 553,-73 W
+e im2/0/c/3 transport-belt 552,-73 W
+e im2/0/c/4 transport-belt 551,-73 W
+e im2/0/c/5 transport-belt 550,-73 W
+e im2/0/c/6 transport-belt 549,-73 W
+e im2/0/c/7 transport-belt 548,-73 W
+e im2/0/c/e1 electric-mining-drill 553,-75 S
+e im2/0/c/e2 electric-mining-drill 549,-75 S
+e im2/0/c/p small-electric-pole 551,-74 W
+e im2/0/c/w1 electric-mining-drill 553,-71
+e im2/0/c/w2 electric-mining-drill 549,-71
+e im2/1/c/1 transport-belt 547,-73 W
+e im2/1/c/2 transport-belt 546,-73 W
+e im2/1/c/3 transport-belt 545,-73 W
+e im2/1/c/4 transport-belt 544,-73 W
+e im2/1/c/5 transport-belt 543,-73 W
+e im2/1/c/6 transport-belt 542,-73 W
+e im2/1/c/7 transport-belt 541,-73 W
+e im2/1/c/e1 electric-mining-drill 546,-75 S
+e im2/1/c/e2 electric-mining-drill 542,-75 S
+e im2/1/c/p small-electric-pole 544,-74 W
+e im2/1/c/w1 electric-mining-drill 546,-71
+e im2/1/c/w2 electric-mining-drill 542,-71
+e im2/2/c/1 transport-belt 540,-73 W
+e im2/2/c/2 transport-belt 539,-73 W
+e im2/2/c/3 transport-belt 538,-73 W
+e im2/2/c/4 transport-belt 537,-73 W
+e im2/2/c/5 transport-belt 536,-73 W
+e im2/2/c/6 transport-belt 535,-73 W
+e im2/2/c/7 transport-belt 534,-73 W
+e im2/2/c/e1 electric-mining-drill 539,-75 S
+e im2/2/c/e2 electric-mining-drill 535,-75 S
+e im2/2/c/p small-electric-pole 537,-74 W
+e im2/2/c/w1 electric-mining-drill 539,-71
+e im2/2/c/w2 electric-mining-drill 535,-71
+e im2/3/c/1 transport-belt 533,-73 W
+e im2/3/c/2 transport-belt 532,-73 W
+e im2/3/c/3 transport-belt 531,-73 W
+e im2/3/c/4 transport-belt 530,-73 W
+e im2/3/c/5 transport-belt 529,-73 W
+e im2/3/c/6 transport-belt 528,-73 W
+e im2/3/c/7 transport-belt 527,-73 W
+e im2/3/c/e1 electric-mining-drill 532,-75 S
+e im2/3/c/e2 electric-mining-drill 528,-75 S
+e im2/3/c/p small-electric-pole 530,-74 W
+e im2/3/c/w1 electric-mining-drill 532,-71
+e im2/3/c/w2 electric-mining-drill 528,-71
+e im3/0/c/1 transport-belt 554,-66 W
+e im3/0/c/2 transport-belt 553,-66 W
+e im3/0/c/3 transport-belt 552,-66 W
+e im3/0/c/4 transport-belt 551,-66 W
+e im3/0/c/5 transport-belt 550,-66 W
+e im3/0/c/6 transport-belt 549,-66 W
+e im3/0/c/7 transport-belt 548,-66 W
+e im3/0/c/e1 electric-mining-drill 553,-68 S
+e im3/0/c/e2 electric-mining-drill 549,-68 S
+e im3/0/c/p small-electric-pole 551,-67 W
+e im3/0/c/w1 electric-mining-drill 553,-64
+e im3/0/c/w2 electric-mining-drill 549,-64
+e im3/1/c/1 transport-belt 547,-66 W
+e im3/1/c/2 transport-belt 546,-66 W
+e im3/1/c/3 transport-belt 545,-66 W
+e im3/1/c/4 transport-belt 544,-66 W
+e im3/1/c/5 transport-belt 543,-66 W
+e im3/1/c/6 transport-belt 542,-66 W
+e im3/1/c/7 transport-belt 541,-66 W
+e im3/1/c/e1 electric-mining-drill 546,-68 S
+e im3/1/c/e2 electric-mining-drill 542,-68 S
+e im3/1/c/p small-electric-pole 544,-67 W
+e im3/1/c/w1 electric-mining-drill 546,-64
+e im3/1/c/w2 electric-mining-drill 542,-64
+e im3/2/c/1 transport-belt 540,-66 W
+e im3/2/c/2 transport-belt 539,-66 W
+e im3/2/c/3 transport-belt 538,-66 W
+e im3/2/c/4 transport-belt 537,-66 W
+e im3/2/c/5 transport-belt 536,-66 W
+e im3/2/c/6 transport-belt 535,-66 W
+e im3/2/c/7 transport-belt 534,-66 W
+e im3/2/c/e1 electric-mining-drill 539,-68 S
+e im3/2/c/e2 electric-mining-drill 535,-68 S
+e im3/2/c/p small-electric-pole 537,-67 W
+e im3/2/c/w1 electric-mining-drill 539,-64
+e im3/2/c/w2 electric-mining-drill 535,-64
+e im3/3/c/1 transport-belt 533,-66 W
+e im3/3/c/2 transport-belt 532,-66 W
+e im3/3/c/3 transport-belt 531,-66 W
+e im3/3/c/4 transport-belt 530,-66 W
+e im3/3/c/5 transport-belt 529,-66 W
+e im3/3/c/6 transport-belt 528,-66 W
+e im3/3/c/7 transport-belt 527,-66 W
+e im3/3/c/e1 electric-mining-drill 532,-68 S
+e im3/3/c/e2 electric-mining-drill 528,-68 S
+e im3/3/c/p small-electric-pole 530,-67 W
+e im3/3/c/w1 electric-mining-drill 532,-64
+e im3/3/c/w2 electric-mining-drill 528,-64
+e im4/0/c/1 transport-belt 554,-59 W
+e im4/0/c/2 transport-belt 553,-59 W
+e im4/0/c/3 transport-belt 552,-59 W
+e im4/0/c/4 transport-belt 551,-59 W
+e im4/0/c/5 transport-belt 550,-59 W
+e im4/0/c/6 transport-belt 549,-59 W
+e im4/0/c/7 transport-belt 548,-59 W
+e im4/0/c/e1 electric-mining-drill 553,-61 S
+e im4/0/c/e2 electric-mining-drill 549,-61 S
+e im4/0/c/p small-electric-pole 551,-60 W
+e im4/0/c/w1 electric-mining-drill 553,-57
+e im4/0/c/w2 electric-mining-drill 549,-57
+e im4/1/c/1 transport-belt 547,-59 W
+e im4/1/c/2 transport-belt 546,-59 W
+e im4/1/c/3 transport-belt 545,-59 W
+e im4/1/c/4 transport-belt 544,-59 W
+e im4/1/c/5 transport-belt 543,-59 W
+e im4/1/c/6 transport-belt 542,-59 W
+e im4/1/c/7 transport-belt 541,-59 W
+e im4/1/c/e1 electric-mining-drill 546,-61 S
+e im4/1/c/e2 electric-mining-drill 542,-61 S
+e im4/1/c/p small-electric-pole 544,-60 W
+e im4/1/c/w1 electric-mining-drill 546,-57
+e im4/1/c/w2 electric-mining-drill 542,-57
+e im4/2/c/1 transport-belt 540,-59 W
+e im4/2/c/2 transport-belt 539,-59 W
+e im4/2/c/3 transport-belt 538,-59 W
+e im4/2/c/4 transport-belt 537,-59 W
+e im4/2/c/5 transport-belt 536,-59 W
+e im4/2/c/6 transport-belt 535,-59 W
+e im4/2/c/7 transport-belt 534,-59 W
+e im4/2/c/e1 electric-mining-drill 539,-61 S
+e im4/2/c/e2 electric-mining-drill 535,-61 S
+e im4/2/c/p small-electric-pole 537,-60 W
+e im4/2/c/w1 electric-mining-drill 539,-57
+e im4/2/c/w2 electric-mining-drill 535,-57
+e im4/3/c/1 transport-belt 533,-59 W
+e im4/3/c/2 transport-belt 532,-59 W
+e im4/3/c/3 transport-belt 531,-59 W
+e im4/3/c/4 transport-belt 530,-59 W
+e im4/3/c/5 transport-belt 529,-59 W
+e im4/3/c/6 transport-belt 528,-59 W
+e im4/3/c/7 transport-belt 527,-59 W
+e im4/3/c/e1 electric-mining-drill 532,-61 S
+e im4/3/c/e2 electric-mining-drill 528,-61 S
+e im4/3/c/p small-electric-pole 530,-60 W
+e im4/3/c/w1 electric-mining-drill 532,-57
+e im4/3/c/w2 electric-mining-drill 528,-57
+e iw1/0/c/3 transport-belt 447,-60
+e iw1/0/c/4 transport-belt 447,-61
+e iw1/0/c/hi inserter 451,-60 E
+e iw1/0/c/ho inserter 448,-60 E
+e iw1/0/f/m/m stone-furnace 450,-60 recipe=iron-plate fuel=coal
+e iw1/1/c/3 transport-belt 447,-62
+e iw1/1/c/4 transport-belt 447,-63
+e iw1/1/c/hi inserter 451,-62 E
+e iw1/1/c/ho inserter 448,-62 E
+e iw1/1/f/m/m stone-furnace 450,-62 recipe=iron-plate fuel=coal
+e iw1/2/c/3 transport-belt 447,-64
+e iw1/2/c/4 transport-belt 447,-65
+e iw1/2/c/hi inserter 451,-64 E
+e iw1/2/c/ho inserter 448,-64 E
+e iw1/2/f/m/m stone-furnace 450,-64 recipe=iron-plate fuel=coal
+e iw1/3/c/3 transport-belt 447,-66
+e iw1/3/c/4 transport-belt 447,-67
+e iw1/3/c/hi inserter 451,-66 E
+e iw1/3/c/ho inserter 448,-66 E
+e iw1/3/f/m/m stone-furnace 450,-66 recipe=iron-plate fuel=coal
+e iw1/4/c/3 transport-belt 447,-68
+e iw1/4/c/4 transport-belt 447,-69
+e iw1/4/c/hi inserter 451,-68 E
+e iw1/4/c/ho inserter 448,-68 E
+e iw1/4/f/m/m stone-furnace 450,-68 recipe=iron-plate fuel=coal
+e iw1/5/c/3 transport-belt 447,-70
+e iw1/5/c/4 transport-belt 447,-71
+e iw1/5/c/hi inserter 451,-70 E
+e iw1/5/c/ho inserter 448,-70 E
+e iw1/5/f/m/m stone-furnace 450,-70 recipe=iron-plate fuel=coal
+e iw1/6/c/3 transport-belt 447,-72
+e iw1/6/c/4 transport-belt 447,-73
+e iw1/6/c/hi inserter 451,-72 E
+e iw1/6/c/ho inserter 448,-72 E
+e iw1/6/f/m/m stone-furnace 450,-72 recipe=iron-plate fuel=coal
+e iw1/7/c/3 transport-belt 447,-74
+e iw1/7/c/4 transport-belt 447,-75
+e iw1/7/c/hi inserter 451,-74 E
+e iw1/7/c/ho inserter 448,-74 E
+e iw1/7/f/m/m stone-furnace 450,-74 recipe=iron-plate fuel=coal
+e iw1/8/c/3 transport-belt 447,-76
+e iw1/8/c/4 transport-belt 447,-77
+e iw1/8/c/hi inserter 451,-76 E
+e iw1/8/c/ho inserter 448,-76 E
+e iw1/8/f/m/m stone-furnace 450,-76 recipe=iron-plate fuel=coal
+e iw1/9/c/3 transport-belt 447,-78
+e iw1/9/c/4 transport-belt 447,-79
+e iw1/9/c/hi inserter 451,-78 E
+e iw1/9/c/ho inserter 448,-78 E
+e iw1/9/f/m/m stone-furnace 450,-78 recipe=iron-plate fuel=coal
+e iw1/10/c/3 transport-belt 447,-80
+e iw1/10/c/4 transport-belt 447,-81
+e iw1/10/c/hi inserter 451,-80 E
+e iw1/10/c/ho inserter 448,-80 E
+e iw1/10/f/m/m stone-furnace 450,-80 recipe=iron-plate fuel=coal
+e iw1/11/c/3 transport-belt 447,-82
+e iw1/11/c/4 transport-belt 447,-83
+e iw1/11/c/hi inserter 451,-82 E
+e iw1/11/c/ho inserter 448,-82 E
+e iw1/11/f/m/m stone-furnace 450,-82 recipe=iron-plate fuel=coal
+e iw2/0/c/3 transport-belt 460,-60
+e iw2/0/c/4 transport-belt 460,-61
+e iw2/0/c/hi inserter 464,-60 E
+e iw2/0/c/ho inserter 461,-60 E
+e iw2/0/f/m/m stone-furnace 463,-60 recipe=iron-plate fuel=coal
+e iw2/1/c/3 transport-belt 460,-62
+e iw2/1/c/4 transport-belt 460,-63
+e iw2/1/c/hi inserter 464,-62 E
+e iw2/1/c/ho inserter 461,-62 E
+e iw2/1/f/m/m stone-furnace 463,-62 recipe=iron-plate fuel=coal
+e iw2/2/c/3 transport-belt 460,-64
+e iw2/2/c/4 transport-belt 460,-65
+e iw2/2/c/hi inserter 464,-64 E
+e iw2/2/c/ho inserter 461,-64 E
+e iw2/2/f/m/m stone-furnace 463,-64 recipe=iron-plate fuel=coal
+e iw2/3/c/3 transport-belt 460,-66
+e iw2/3/c/4 transport-belt 460,-67
+e iw2/3/c/hi inserter 464,-66 E
+e iw2/3/c/ho inserter 461,-66 E
+e iw2/3/f/m/m stone-furnace 463,-66 recipe=iron-plate fuel=coal
+e iw2/4/c/3 transport-belt 460,-68
+e iw2/4/c/4 transport-belt 460,-69
+e iw2/4/c/hi inserter 464,-68 E
+e iw2/4/c/ho inserter 461,-68 E
+e iw2/4/f/m/m stone-furnace 463,-68 recipe=iron-plate fuel=coal
+e iw2/5/c/3 transport-belt 460,-70
+e iw2/5/c/4 transport-belt 460,-71
+e iw2/5/c/hi inserter 464,-70 E
+e iw2/5/c/ho inserter 461,-70 E
+e iw2/5/f/m/m stone-furnace 463,-70 recipe=iron-plate fuel=coal
+e iw2/6/c/3 transport-belt 460,-72
+e iw2/6/c/4 transport-belt 460,-73
+e iw2/6/c/hi inserter 464,-72 E
+e iw2/6/c/ho inserter 461,-72 E
+e iw2/6/f/m/m stone-furnace 463,-72 recipe=iron-plate fuel=coal
+e iw2/7/c/3 transport-belt 460,-74
+e iw2/7/c/4 transport-belt 460,-75
+e iw2/7/c/hi inserter 464,-74 E
+e iw2/7/c/ho inserter 461,-74 E
+e iw2/7/f/m/m stone-furnace 463,-74 recipe=iron-plate fuel=coal
+e iw2/8/c/3 transport-belt 460,-76
+e iw2/8/c/4 transport-belt 460,-77
+e iw2/8/c/hi inserter 464,-76 E
+e iw2/8/c/ho inserter 461,-76 E
+e iw2/8/f/m/m stone-furnace 463,-76 recipe=iron-plate fuel=coal
+e iw2/9/c/3 transport-belt 460,-78
+e iw2/9/c/4 transport-belt 460,-79
+e iw2/9/c/hi inserter 464,-78 E
+e iw2/9/c/ho inserter 461,-78 E
+e iw2/9/f/m/m stone-furnace 463,-78 recipe=iron-plate fuel=coal
+e iw2/10/c/3 transport-belt 460,-80
+e iw2/10/c/4 transport-belt 460,-81
+e iw2/10/c/hi inserter 464,-80 E
+e iw2/10/c/ho inserter 461,-80 E
+e iw2/10/f/m/m stone-furnace 463,-80 recipe=iron-plate fuel=coal
+e iw2/11/c/3 transport-belt 460,-82
+e iw2/11/c/4 transport-belt 460,-83
+e iw2/11/c/hi inserter 464,-82 E
+e iw2/11/c/ho inserter 461,-82 E
+e iw2/11/f/m/m stone-furnace 463,-82 recipe=iron-plate fuel=coal
+e iw3/0/c/3 transport-belt 473,-60
+e iw3/0/c/4 transport-belt 473,-61
+e iw3/0/c/hi inserter 477,-60 E
+e iw3/0/c/ho inserter 474,-60 E
+e iw3/0/f/m/m stone-furnace 476,-60 recipe=iron-plate fuel=coal
+e iw3/1/c/3 transport-belt 473,-62
+e iw3/1/c/4 transport-belt 473,-63
+e iw3/1/c/hi inserter 477,-62 E
+e iw3/1/c/ho inserter 474,-62 E
+e iw3/1/f/m/m stone-furnace 476,-62 recipe=iron-plate fuel=coal
+e iw3/2/c/3 transport-belt 473,-64
+e iw3/2/c/4 transport-belt 473,-65
+e iw3/2/c/hi inserter 477,-64 E
+e iw3/2/c/ho inserter 474,-64 E
+e iw3/2/f/m/m stone-furnace 476,-64 recipe=iron-plate fuel=coal
+e iw3/3/c/3 transport-belt 473,-66
+e iw3/3/c/4 transport-belt 473,-67
+e iw3/3/c/hi inserter 477,-66 E
+e iw3/3/c/ho inserter 474,-66 E
+e iw3/3/f/m/m stone-furnace 476,-66 recipe=iron-plate fuel=coal
+e iw3/4/c/3 transport-belt 473,-68
+e iw3/4/c/4 transport-belt 473,-69
+e iw3/4/c/hi inserter 477,-68 E
+e iw3/4/c/ho inserter 474,-68 E
+e iw3/4/f/m/m stone-furnace 476,-68 recipe=iron-plate fuel=coal
+e iw3/5/c/3 transport-belt 473,-70
+e iw3/5/c/4 transport-belt 473,-71
+e iw3/5/c/hi inserter 477,-70 E
+e iw3/5/c/ho inserter 474,-70 E
+e iw3/5/f/m/m stone-furnace 476,-70 recipe=iron-plate fuel=coal
+e iw3/6/c/3 transport-belt 473,-72
+e iw3/6/c/4 transport-belt 473,-73
+e iw3/6/c/hi inserter 477,-72 E
+e iw3/6/c/ho inserter 474,-72 E
+e iw3/6/f/m/m stone-furnace 476,-72 recipe=iron-plate fuel=coal
+e iw3/7/c/3 transport-belt 473,-74
+e iw3/7/c/4 transport-belt 473,-75
+e iw3/7/c/hi inserter 477,-74 E
+e iw3/7/c/ho inserter 474,-74 E
+e iw3/7/f/m/m stone-furnace 476,-74 recipe=iron-plate fuel=coal
+e iw3/8/c/3 transport-belt 473,-76
+e iw3/8/c/4 transport-belt 473,-77
+e iw3/8/c/hi inserter 477,-76 E
+e iw3/8/c/ho inserter 474,-76 E
+e iw3/8/f/m/m stone-furnace 476,-76 recipe=iron-plate fuel=coal
+e iw3/9/c/3 transport-belt 473,-78
+e iw3/9/c/4 transport-belt 473,-79
+e iw3/9/c/hi inserter 477,-78 E
+e iw3/9/c/ho inserter 474,-78 E
+e iw3/9/f/m/m stone-furnace 476,-78 recipe=iron-plate fuel=coal
+e iw3/10/c/3 transport-belt 473,-80
+e iw3/10/c/4 transport-belt 473,-81
+e iw3/10/c/hi inserter 477,-80 E
+e iw3/10/c/ho inserter 474,-80 E
+e iw3/10/f/m/m stone-furnace 476,-80 recipe=iron-plate fuel=coal
+e iw3/11/c/3 transport-belt 473,-82
+e iw3/11/c/4 transport-belt 473,-83
+e iw3/11/c/hi inserter 477,-82 E
+e iw3/11/c/ho inserter 474,-82 E
+e iw3/11/f/m/m stone-furnace 476,-82 recipe=iron-plate fuel=coal
+e iw4/0/c/3 transport-belt 486,-60
+e iw4/0/c/4 transport-belt 486,-61
+e iw4/0/c/hi inserter 490,-60 E
+e iw4/0/c/ho inserter 487,-60 E
+e iw4/0/f/m/m stone-furnace 489,-60 recipe=iron-plate fuel=coal
+e iw4/1/c/3 transport-belt 486,-62
+e iw4/1/c/4 transport-belt 486,-63
+e iw4/1/c/hi inserter 490,-62 E
+e iw4/1/c/ho inserter 487,-62 E
+e iw4/1/f/m/m stone-furnace 489,-62 recipe=iron-plate fuel=coal
+e iw4/2/c/3 transport-belt 486,-64
+e iw4/2/c/4 transport-belt 486,-65
+e iw4/2/c/hi inserter 490,-64 E
+e iw4/2/c/ho inserter 487,-64 E
+e iw4/2/f/m/m stone-furnace 489,-64 recipe=iron-plate fuel=coal
+e iw4/3/c/3 transport-belt 486,-66
+e iw4/3/c/4 transport-belt 486,-67
+e iw4/3/c/hi inserter 490,-66 E
+e iw4/3/c/ho inserter 487,-66 E
+e iw4/3/f/m/m stone-furnace 489,-66 recipe=iron-plate fuel=coal
+e iw4/4/c/3 transport-belt 486,-68
+e iw4/4/c/4 transport-belt 486,-69
+e iw4/4/c/hi inserter 490,-68 E
+e iw4/4/c/ho inserter 487,-68 E
+e iw4/4/f/m/m stone-furnace 489,-68 recipe=iron-plate fuel=coal
+e iw4/5/c/3 transport-belt 486,-70
+e iw4/5/c/4 transport-belt 486,-71
+e iw4/5/c/hi inserter 490,-70 E
+e iw4/5/c/ho inserter 487,-70 E
+e iw4/5/f/m/m stone-furnace 489,-70 recipe=iron-plate fuel=coal
+e iw4/6/c/3 transport-belt 486,-72
+e iw4/6/c/4 transport-belt 486,-73
+e iw4/6/c/hi inserter 490,-72 E
+e iw4/6/c/ho inserter 487,-72 E
+e iw4/6/f/m/m stone-furnace 489,-72 recipe=iron-plate fuel=coal
+e iw4/7/c/3 transport-belt 486,-74
+e iw4/7/c/4 transport-belt 486,-75
+e iw4/7/c/hi inserter 490,-74 E
+e iw4/7/c/ho inserter 487,-74 E
+e iw4/7/f/m/m stone-furnace 489,-74 recipe=iron-plate fuel=coal
+e iw4/8/c/3 transport-belt 486,-76
+e iw4/8/c/4 transport-belt 486,-77
+e iw4/8/c/hi inserter 490,-76 E
+e iw4/8/c/ho inserter 487,-76 E
+e iw4/8/f/m/m stone-furnace 489,-76 recipe=iron-plate fuel=coal
+e iw4/9/c/3 transport-belt 486,-78
+e iw4/9/c/4 transport-belt 486,-79
+e iw4/9/c/hi inserter 490,-78 E
+e iw4/9/c/ho inserter 487,-78 E
+e iw4/9/f/m/m stone-furnace 489,-78 recipe=iron-plate fuel=coal
+e iw4/10/c/3 transport-belt 486,-80
+e iw4/10/c/4 transport-belt 486,-81
+e iw4/10/c/hi inserter 490,-80 E
+e iw4/10/c/ho inserter 487,-80 E
+e iw4/10/f/m/m stone-furnace 489,-80 recipe=iron-plate fuel=coal
+e iw4/11/c/3 transport-belt 486,-82
+e iw4/11/c/4 transport-belt 486,-83
+e iw4/11/c/hi inserter 490,-82 E
+e iw4/11/c/ho inserter 487,-82 E
+e iw4/11/f/m/m stone-furnace 489,-82 recipe=iron-plate fuel=coal
+e km/0/c/1 transport-belt 382,-145 E
+e km/0/c/2 transport-belt 383,-145 E
+e km/0/c/3 transport-belt 384,-145 E
+e km/0/c/4 transport-belt 385,-145 E
+e km/0/c/5 transport-belt 386,-145 E
+e km/0/c/6 transport-belt 387,-145 E
+e km/0/c/7 transport-belt 388,-145 E
+e km/0/c/e1 electric-mining-drill 383,-143
+e km/0/c/e2 electric-mining-drill 387,-143
+e km/0/c/p small-electric-pole 385,-144 E
+e km/0/c/w1 electric-mining-drill 383,-147 S
+e km/0/c/w2 electric-mining-drill 387,-147 S
+e km/1/c/1 transport-belt 389,-145 E
+e km/1/c/2 transport-belt 390,-145 E
+e km/1/c/3 transport-belt 391,-145 E
+e km/1/c/4 transport-belt 392,-145 E
+e km/1/c/5 transport-belt 393,-145 E
+e km/1/c/6 transport-belt 394,-145 E
+e km/1/c/7 transport-belt 395,-145 E
+e km/1/c/e1 electric-mining-drill 390,-143
+e km/1/c/e2 electric-mining-drill 394,-143
+e km/1/c/p small-electric-pole 392,-144 E
+e km/1/c/w1 electric-mining-drill 390,-147 S
+e km/1/c/w2 electric-mining-drill 394,-147 S
+e km/2/c/1 transport-belt 396,-145 E
+e km/2/c/2 transport-belt 397,-145 E
+e km/2/c/3 transport-belt 398,-145 E
+e km/2/c/4 transport-belt 399,-145 E
+e km/2/c/5 transport-belt 400,-145 E
+e km/2/c/6 transport-belt 401,-145 E
+e km/2/c/7 transport-belt 402,-145 E
+e km/2/c/e1 electric-mining-drill 397,-143
+e km/2/c/e2 electric-mining-drill 401,-143
+e km/2/c/p small-electric-pole 399,-144 E
+e km/2/c/w1 electric-mining-drill 397,-147 S
+e km/2/c/w2 electric-mining-drill 401,-147 S
+e km/3/c/1 transport-belt 403,-145 E
+e km/3/c/2 transport-belt 404,-145 E
+e km/3/c/3 transport-belt 405,-145 E
+e km/3/c/4 transport-belt 406,-145 E
+e km/3/c/5 transport-belt 407,-145 E
+e km/3/c/6 transport-belt 408,-145 E
+e km/3/c/7 transport-belt 409,-145 E
+e km/3/c/e1 electric-mining-drill 404,-143
+e km/3/c/e2 electric-mining-drill 408,-143
+e km/3/c/p small-electric-pole 406,-144 E
+e km/3/c/w1 electric-mining-drill 404,-147 S
+e km/3/c/w2 electric-mining-drill 408,-147 S
+e road/1 transport-belt 434,-65 W
+e road/2 transport-belt 433,-65 W
+e road/3 transport-belt 432,-65 W
+e road/4 transport-belt 431,-65 W
+e road/5 transport-belt 430,-65 W
+e road/6 transport-belt 429,-65 W
+e road/7 transport-belt 428,-65 W
+e road/8 transport-belt 427,-65 W
+e road/9 transport-belt 426,-65 W
+e road/10 transport-belt 425,-65 W
+e road/11 transport-belt 424,-65 W
+e road/12 transport-belt 423,-65 W
+e road/13 transport-belt 422,-65 W
+e road/14 transport-belt 421,-65 W
+e road/15 transport-belt 420,-65 W
+e road/16 transport-belt 419,-65 W
+e road/17 transport-belt 418,-65 W
+e road/18 transport-belt 417,-65 W
+e road/19 transport-belt 416,-65 W
+e road/20 transport-belt 415,-65 W
+e road/21 transport-belt 414,-65 W
+e road/22 transport-belt 413,-65 W
+e road/23 transport-belt 412,-65 W
+e road/24 transport-belt 411,-65 W
+e road/25 transport-belt 410,-65 W
+e road/26 transport-belt 409,-65 W
+e road/27 transport-belt 408,-65 W
+e road/28 underground-belt 407,-65 W ug=in
+e road/29 underground-belt 404,-65 W ug=out
+e road/30 transport-belt 403,-65 W
+e road/31 transport-belt 402,-65 W
+e road/32 transport-belt 401,-65 W
+e road/33 transport-belt 400,-65 W
+e road/34 transport-belt 399,-65 W
+e road/35 transport-belt 398,-65 W
+e road/36 transport-belt 397,-65 W
+e road/37 transport-belt 396,-65 W
+e road/38 transport-belt 395,-65 W
+e road/39 transport-belt 394,-65 W
+e road/40 transport-belt 393,-65 W
+e road/41 transport-belt 392,-65 W
+e road/42 transport-belt 391,-65 W
+e road/43 transport-belt 390,-65 W
+e road/44 transport-belt 389,-65 W
+e road/45 transport-belt 388,-65 W
+e road/46 transport-belt 387,-65 W
+e road/47 transport-belt 386,-65 W
+e road/48 transport-belt 385,-65 W
+e road/49 transport-belt 384,-65 W
+e road/50 transport-belt 383,-65 W
+e road/51 transport-belt 382,-65 W
+e road/52 transport-belt 381,-65 W
+e road/53 transport-belt 380,-65 W
+e road/54 transport-belt 379,-65 W
+e road/55 transport-belt 378,-65 W
+e road/56 transport-belt 377,-65 W
+e road/57 transport-belt 376,-65 W
+e road/58 transport-belt 375,-65 W
+e road/59 transport-belt 374,-65 W
+e road/60 transport-belt 373,-65 W
+e road/61 transport-belt 372,-65 W
+e road/62 transport-belt 371,-65 W
+e road/63 transport-belt 370,-65 W
+e road/64 transport-belt 369,-65 W
+e road/65 transport-belt 368,-65 W
+e road/66 transport-belt 367,-65 W
+e road/67 transport-belt 366,-65 W
+e road/68 transport-belt 365,-65 W
+e road/69 transport-belt 364,-65 W
+e road/70 transport-belt 363,-65 W
+e road/71 transport-belt 362,-65 W
+e road/72 transport-belt 361,-65 W
+e road/73 transport-belt 360,-65 W
+e road/74 transport-belt 359,-65 W
+e road/75 transport-belt 358,-65 W
+e road/76 transport-belt 357,-65 W
+e road/77 transport-belt 356,-65 W
+e road/78 transport-belt 355,-65 W
+e road/79 transport-belt 354,-65 W
+e road/80 transport-belt 353,-65 W
+e road/81 transport-belt 352,-65 W
+e road/82 transport-belt 351,-65 W
+e road/83 transport-belt 350,-65 W
+e road/84 transport-belt 349,-65 W
+e road/85 transport-belt 348,-65 W
+e road/86 transport-belt 347,-65 W
+e road/87 transport-belt 346,-65 W
+e road/88 transport-belt 345,-65 W
+e road/89 transport-belt 344,-65 W
+e road/90 transport-belt 343,-65 W
+e road/91 transport-belt 342,-65 W
+e road/92 transport-belt 341,-65 W
+e road/93 transport-belt 340,-65 W
+e road/94 transport-belt 339,-65 W
+e road/95 transport-belt 338,-65 W
+e road/96 transport-belt 337,-65 W
+e road/97 transport-belt 336,-65 W
+e road/98 underground-belt 335,-65 W ug=in
+e road/99 underground-belt 332,-65 W ug=out
+e road/100 transport-belt 331,-65 W
+e road/101 transport-belt 330,-65 W
+e road/102 transport-belt 329,-65 W
+e road/103 transport-belt 328,-65 W
+e road/104 transport-belt 327,-65 W
+e road/105 transport-belt 326,-65 W
+e road/106 transport-belt 325,-65 W
+e road/107 transport-belt 324,-65 W
+e road/108 transport-belt 323,-65 W
+e road/109 transport-belt 322,-65 W
+e road/110 transport-belt 433,-66 W
+e road/111 transport-belt 432,-66 W
+e road/112 transport-belt 431,-66 W
+e road/113 transport-belt 430,-66 W
+e road/114 transport-belt 429,-66 W
+e road/115 transport-belt 428,-66 W
+e road/116 transport-belt 427,-66 W
+e road/117 transport-belt 426,-66 W
+e road/118 transport-belt 425,-66 W
+e road/119 transport-belt 424,-66 W
+e road/120 transport-belt 423,-66 W
+e road/121 transport-belt 422,-66 W
+e road/122 transport-belt 421,-66 W
+e road/123 transport-belt 420,-66 W
+e road/124 transport-belt 419,-66 W
+e road/125 transport-belt 418,-66 W
+e road/126 transport-belt 417,-66 W
+e road/127 transport-belt 416,-66 W
+e road/128 transport-belt 415,-66 W
+e road/129 transport-belt 414,-66 W
+e road/130 transport-belt 413,-66 W
+e road/131 transport-belt 412,-66 W
+e road/132 transport-belt 411,-66 W
+e road/133 transport-belt 410,-66 W
+e road/134 transport-belt 409,-66 W
+e road/135 transport-belt 408,-66 W
+e road/136 underground-belt 407,-66 W ug=in
+e road/137 underground-belt 404,-66 W ug=out
+e road/138 transport-belt 403,-66 W
+e road/139 transport-belt 402,-66 W
+e road/140 transport-belt 401,-66 W
+e road/141 transport-belt 400,-66 W
+e road/142 transport-belt 399,-66 W
+e road/143 transport-belt 398,-66 W
+e road/144 transport-belt 397,-66 W
+e road/145 transport-belt 396,-66 W
+e road/146 transport-belt 395,-66 W
+e road/147 transport-belt 394,-66 W
+e road/148 transport-belt 393,-66 W
+e road/149 transport-belt 392,-66 W
+e road/150 transport-belt 391,-66 W
+e road/151 transport-belt 390,-66 W
+e road/152 transport-belt 389,-66 W
+e road/153 transport-belt 388,-66 W
+e road/154 transport-belt 387,-66 W
+e road/155 transport-belt 386,-66 W
+e road/156 transport-belt 385,-66 W
+e road/157 transport-belt 384,-66 W
+e road/158 transport-belt 383,-66 W
+e road/159 transport-belt 382,-66 W
+e road/160 transport-belt 381,-66 W
+e road/161 transport-belt 380,-66 W
+e road/162 transport-belt 379,-66 W
+e road/163 transport-belt 378,-66 W
+e road/164 transport-belt 377,-66 W
+e road/165 transport-belt 376,-66 W
+e road/166 transport-belt 375,-66 W
+e road/167 transport-belt 374,-66 W
+e road/168 transport-belt 373,-66 W
+e road/169 transport-belt 372,-66 W
+e road/170 transport-belt 371,-66 W
+e road/171 transport-belt 370,-66 W
+e road/172 transport-belt 369,-66 W
+e road/173 transport-belt 368,-66 W
+e road/174 transport-belt 367,-66 W
+e road/175 transport-belt 366,-66 W
+e road/176 transport-belt 365,-66 W
+e road/177 transport-belt 364,-66 W
+e road/178 transport-belt 363,-66 W
+e road/179 transport-belt 362,-66 W
+e road/180 transport-belt 361,-66 W
+e road/181 transport-belt 360,-66 W
+e road/182 transport-belt 359,-66 W
+e road/183 transport-belt 358,-66 W
+e road/184 transport-belt 357,-66 W
+e road/185 transport-belt 356,-66 W
+e road/186 transport-belt 355,-66 W
+e road/187 transport-belt 354,-66 W
+e road/188 transport-belt 353,-66 W
+e road/189 transport-belt 352,-66 W
+e road/190 transport-belt 351,-66 W
+e road/191 transport-belt 350,-66 W
+e road/192 transport-belt 349,-66 W
+e road/193 transport-belt 348,-66 W
+e road/194 transport-belt 347,-66 W
+e road/195 transport-belt 346,-66 W
+e road/196 transport-belt 345,-66 W
+e road/197 transport-belt 344,-66 W
+e road/198 transport-belt 343,-66 W
+e road/199 transport-belt 342,-66 W
+e road/200 transport-belt 341,-66 W
+e road/201 transport-belt 340,-66 W
+e road/202 transport-belt 339,-66 W
+e road/203 transport-belt 338,-66 W
+e road/204 transport-belt 337,-66 W
+e road/205 transport-belt 336,-66 W
+e road/206 underground-belt 335,-66 W ug=in
+e road/207 underground-belt 332,-66 W ug=out
+e road/208 transport-belt 331,-66 W
+e road/209 transport-belt 330,-66 W
+e road/210 transport-belt 329,-66 W
+e road/211 transport-belt 328,-66 W
+e road/212 transport-belt 327,-66 W
+e road/213 transport-belt 326,-66 W
+e road/214 transport-belt 325,-66 W
+e road/215 transport-belt 324,-66 W
+e road/216 transport-belt 323,-66 W
+e road/217 transport-belt 322,-66 W
+e road/218 transport-belt 436,-64 W
+e road/219 transport-belt 435,-64 W
+e road/220 transport-belt 434,-64 W
+e road/221 transport-belt 433,-64 W
+e road/222 transport-belt 432,-64 W
+e road/223 transport-belt 431,-64 W
+e road/224 transport-belt 430,-64 W
+e road/225 transport-belt 429,-64 W
+e road/226 transport-belt 428,-64 W
+e road/227 transport-belt 427,-64 W
+e road/228 transport-belt 426,-64 W
+e road/229 transport-belt 425,-64 W
+e road/230 transport-belt 424,-64 W
+e road/231 transport-belt 423,-64 W
+e road/232 transport-belt 422,-64 W
+e road/233 transport-belt 421,-64 W
+e road/234 transport-belt 420,-64 W
+e road/235 transport-belt 419,-64 W
+e road/236 transport-belt 418,-64 W
+e road/237 transport-belt 417,-64 W
+e road/238 transport-belt 416,-64 W
+e road/239 transport-belt 415,-64 W
+e road/240 transport-belt 414,-64 W
+e road/241 transport-belt 413,-64 W
+e road/242 transport-belt 412,-64 W
+e road/243 transport-belt 411,-64 W
+e road/244 transport-belt 410,-64 W
+e road/245 transport-belt 409,-64 W
+e road/246 transport-belt 408,-64 W
+e road/247 underground-belt 407,-64 W ug=in
+e road/248 underground-belt 404,-64 W ug=out
+e road/249 transport-belt 403,-64 W
+e road/250 transport-belt 402,-64 W
+e road/251 transport-belt 401,-64 W
+e road/252 transport-belt 400,-64 W
+e road/253 transport-belt 399,-64 W
+e road/254 transport-belt 398,-64 W
+e road/255 transport-belt 397,-64 W
+e road/256 transport-belt 396,-64 W
+e road/257 transport-belt 395,-64 W
+e road/258 transport-belt 394,-64 W
+e road/259 transport-belt 393,-64 W
+e road/260 transport-belt 392,-64 W
+e road/261 transport-belt 391,-64 W
+e road/262 transport-belt 390,-64 W
+e road/263 transport-belt 389,-64 W
+e road/264 transport-belt 388,-64 W
+e road/265 transport-belt 387,-64 W
+e road/266 transport-belt 386,-64 W
+e road/267 transport-belt 385,-64 W
+e road/268 transport-belt 384,-64 W
+e road/269 transport-belt 383,-64 W
+e road/270 transport-belt 382,-64 W
+e road/271 transport-belt 381,-64 W
+e road/272 transport-belt 380,-64 W
+e road/273 transport-belt 379,-64 W
+e road/274 transport-belt 378,-64 W
+e road/275 transport-belt 377,-64 W
+e road/276 transport-belt 376,-64 W
+e road/277 transport-belt 375,-64 W
+e road/278 transport-belt 374,-64 W
+e road/279 transport-belt 373,-64 W
+e road/280 transport-belt 372,-64 W
+e road/281 transport-belt 371,-64 W
+e road/282 transport-belt 370,-64 W
+e road/283 transport-belt 369,-64 W
+e road/284 transport-belt 368,-64 W
+e road/285 transport-belt 367,-64 W
+e road/286 transport-belt 366,-64 W
+e road/287 transport-belt 365,-64 W
+e road/288 transport-belt 364,-64 W
+e road/289 transport-belt 363,-64 W
+e road/290 transport-belt 362,-64 W
+e road/291 transport-belt 361,-64 W
+e road/292 transport-belt 360,-64 W
+e road/293 transport-belt 359,-64 W
+e road/294 transport-belt 358,-64 W
+e road/295 transport-belt 357,-64 W
+e road/296 transport-belt 356,-64 W
+e road/297 transport-belt 355,-64 W
+e road/298 transport-belt 354,-64 W
+e road/299 transport-belt 353,-64 W
+e road/300 transport-belt 352,-64 W
+e road/301 transport-belt 351,-64 W
+e road/302 transport-belt 350,-64 W
+e road/303 transport-belt 349,-64 W
+e road/304 transport-belt 348,-64 W
+e road/305 transport-belt 347,-64 W
+e road/306 transport-belt 346,-64 W
+e road/307 transport-belt 345,-64 W
+e road/308 transport-belt 344,-64 W
+e road/309 transport-belt 343,-64 W
+e road/310 transport-belt 342,-64 W
+e road/311 transport-belt 341,-64 W
+e road/312 transport-belt 340,-64 W
+e road/313 transport-belt 339,-64 W
+e road/314 transport-belt 338,-64 W
+e road/315 transport-belt 337,-64 W
+e road/316 transport-belt 336,-64 W
+e road/317 underground-belt 335,-64 W ug=in
+e road/318 underground-belt 332,-64 W ug=out
+e road/319 transport-belt 331,-64 W
+e road/320 transport-belt 330,-64 W
+e road/321 transport-belt 329,-64 W
+e road/322 transport-belt 328,-64 W
+e road/323 transport-belt 327,-64 W
+e road/324 transport-belt 326,-64 W
+e road/325 transport-belt 325,-64 W
+e road/326 transport-belt 324,-64 W
+e road/327 transport-belt 323,-64 W
+e road/328 transport-belt 322,-64 W
+e road/329 transport-belt 437,-63 W
+e road/330 transport-belt 436,-63 W
+e road/331 transport-belt 435,-63 W
+e road/332 transport-belt 434,-63 W
+e road/333 transport-belt 433,-63 W
+e road/334 transport-belt 432,-63 W
+e road/335 transport-belt 431,-63 W
+e road/336 transport-belt 430,-63 W
+e road/337 transport-belt 429,-63 W
+e road/338 transport-belt 428,-63 W
+e road/339 transport-belt 427,-63 W
+e road/340 transport-belt 426,-63 W
+e road/341 transport-belt 425,-63 W
+e road/342 transport-belt 424,-63 W
+e road/343 transport-belt 423,-63 W
+e road/344 transport-belt 422,-63 W
+e road/345 transport-belt 421,-63 W
+e road/346 transport-belt 420,-63 W
+e road/347 transport-belt 419,-63 W
+e road/348 transport-belt 418,-63 W
+e road/349 transport-belt 417,-63 W
+e road/350 transport-belt 416,-63 W
+e road/351 transport-belt 415,-63 W
+e road/352 transport-belt 414,-63 W
+e road/353 transport-belt 413,-63 W
+e road/354 transport-belt 412,-63 W
+e road/355 transport-belt 411,-63 W
+e road/356 transport-belt 410,-63 W
+e road/357 transport-belt 409,-63 W
+e road/358 transport-belt 408,-63 W
+e road/359 underground-belt 407,-63 W ug=in
+e road/360 underground-belt 404,-63 W ug=out
+e road/361 transport-belt 403,-63 W
+e road/362 transport-belt 402,-63 W
+e road/363 transport-belt 401,-63 W
+e road/364 transport-belt 400,-63 W
+e road/365 transport-belt 399,-63 W
+e road/366 transport-belt 398,-63 W
+e road/367 transport-belt 397,-63 W
+e road/368 transport-belt 396,-63 W
+e road/369 transport-belt 395,-63 W
+e road/370 transport-belt 394,-63 W
+e road/371 transport-belt 393,-63 W
+e road/372 transport-belt 392,-63 W
+e road/373 transport-belt 391,-63 W
+e road/374 transport-belt 390,-63 W
+e road/375 transport-belt 389,-63 W
+e road/376 transport-belt 388,-63 W
+e road/377 transport-belt 387,-63 W
+e road/378 transport-belt 386,-63 W
+e road/379 transport-belt 385,-63 W
+e road/380 transport-belt 384,-63 W
+e road/381 transport-belt 383,-63 W
+e road/382 transport-belt 382,-63 W
+e road/383 transport-belt 381,-63 W
+e road/384 transport-belt 380,-63 W
+e road/385 transport-belt 379,-63 W
+e road/386 transport-belt 378,-63 W
+e road/387 transport-belt 377,-63 W
+e road/388 transport-belt 376,-63 W
+e road/389 transport-belt 375,-63 W
+e road/390 transport-belt 374,-63 W
+e road/391 transport-belt 373,-63 W
+e road/392 transport-belt 372,-63 W
+e road/393 transport-belt 371,-63 W
+e road/394 transport-belt 370,-63 W
+e road/395 transport-belt 369,-63 W
+e road/396 transport-belt 368,-63 W
+e road/397 transport-belt 367,-63 W
+e road/398 transport-belt 366,-63 W
+e road/399 transport-belt 365,-63 W
+e road/400 transport-belt 364,-63 W
+e road/401 transport-belt 363,-63 W
+e road/402 transport-belt 362,-63 W
+e road/403 transport-belt 361,-63 W
+e road/404 transport-belt 360,-63 W
+e road/405 transport-belt 359,-63 W
+e road/406 transport-belt 358,-63 W
+e road/407 transport-belt 357,-63 W
+e road/408 transport-belt 356,-63 W
+e road/409 transport-belt 355,-63 W
+e road/410 transport-belt 354,-63 W
+e road/411 transport-belt 353,-63 W
+e road/412 transport-belt 352,-63 W
+e road/413 transport-belt 351,-63 W
+e road/414 transport-belt 350,-63 W
+e road/415 transport-belt 349,-63 W
+e road/416 transport-belt 348,-63 W
+e road/417 transport-belt 347,-63 W
+e road/418 transport-belt 346,-63 W
+e road/419 transport-belt 345,-63 W
+e road/420 transport-belt 344,-63 W
+e road/421 transport-belt 343,-63 W
+e road/422 transport-belt 342,-63 W
+e road/423 transport-belt 341,-63 W
+e road/424 transport-belt 340,-63 W
+e road/425 transport-belt 339,-63 W
+e road/426 transport-belt 338,-63 W
+e road/427 transport-belt 337,-63 W
+e road/428 transport-belt 336,-63 W
+e road/429 underground-belt 335,-63 W ug=in
+e road/430 underground-belt 332,-63 W ug=out
+e road/431 transport-belt 331,-63 W
+e road/432 transport-belt 330,-63 W
+e road/433 transport-belt 329,-63 W
+e road/434 transport-belt 328,-63 W
+e road/435 transport-belt 327,-63 W
+e road/436 transport-belt 326,-63 W
+e road/437 transport-belt 325,-63 W
+e road/438 transport-belt 324,-63 W
+e road/439 transport-belt 323,-63 W
+e road/440 transport-belt 322,-63 W
+e road/441 splitter 427,-71 S
+e road/442 transport-belt 427,-70 S
+e road/443 transport-belt 427,-69 S
+e road/444 transport-belt 427,-68 S
+e road/445 transport-belt 427,-67 W
+e road/446 transport-belt 426,-67 W
+e road/447 transport-belt 425,-67 W
+e road/448 transport-belt 424,-67 W
+e road/449 transport-belt 423,-67 W
+e road/450 transport-belt 422,-67 W
+e road/451 transport-belt 421,-67 W
+e road/452 transport-belt 420,-67 W
+e road/453 transport-belt 419,-67 W
+e road/454 transport-belt 418,-67 W
+e road/455 transport-belt 417,-67 W
+e road/456 transport-belt 416,-67 W
+e road/457 transport-belt 415,-67 W
+e road/458 transport-belt 414,-67 W
+e road/459 transport-belt 413,-67 W
+e road/460 transport-belt 412,-67 W
+e road/461 transport-belt 411,-67 W
+e road/462 transport-belt 410,-67 W
+e road/463 transport-belt 409,-67 W
+e road/464 transport-belt 408,-67 W
+e road/465 underground-belt 407,-67 W ug=in
+e road/466 underground-belt 404,-67 W ug=out
+e road/467 transport-belt 403,-67 W
+e road/468 transport-belt 402,-67 W
+e road/469 transport-belt 401,-67 W
+e road/470 transport-belt 400,-67 W
+e road/471 transport-belt 399,-67 W
+e road/472 transport-belt 398,-67 W
+e road/473 transport-belt 397,-67 W
+e road/474 transport-belt 396,-67 W
+e road/475 transport-belt 395,-67 W
+e road/476 transport-belt 394,-67 W
+e road/477 transport-belt 393,-67 W
+e road/478 transport-belt 392,-67 W
+e road/479 transport-belt 391,-67 W
+e road/480 transport-belt 390,-67 W
+e road/481 transport-belt 389,-67 W
+e road/482 transport-belt 388,-67 W
+e road/483 transport-belt 387,-67 W
+e road/484 transport-belt 386,-67 W
+e road/485 transport-belt 385,-67 W
+e road/486 transport-belt 384,-67 W
+e road/487 transport-belt 383,-67 W
+e road/488 transport-belt 382,-67 W
+e road/489 transport-belt 381,-67 W
+e road/490 transport-belt 380,-67 W
+e road/491 transport-belt 379,-67 W
+e road/492 transport-belt 378,-67 W
+e road/493 transport-belt 377,-67 W
+e road/494 transport-belt 376,-67 W
+e road/495 transport-belt 375,-67 W
+e road/496 transport-belt 374,-67 W
+e road/497 transport-belt 373,-67 W
+e road/498 transport-belt 372,-67 W
+e road/499 transport-belt 371,-67 W
+e road/500 transport-belt 370,-67 W
+e road/501 transport-belt 369,-67 W
+e road/502 transport-belt 368,-67 W
+e road/503 transport-belt 367,-67 W
+e road/504 transport-belt 366,-67 W
+e road/505 transport-belt 365,-67 W
+e road/506 transport-belt 364,-67 W
+e road/507 transport-belt 363,-67 W
+e road/508 transport-belt 362,-67 W
+e road/509 transport-belt 361,-67 W
+e road/510 transport-belt 360,-67 W
+e road/511 transport-belt 359,-67 W
+e road/512 transport-belt 358,-67 W
+e road/513 transport-belt 357,-67 W
+e road/514 transport-belt 356,-67 W
+e road/515 transport-belt 355,-67 W
+e road/516 transport-belt 354,-67 W
+e road/517 transport-belt 353,-67 W
+e road/518 transport-belt 352,-67 W
+e road/519 transport-belt 351,-67 W
+e road/520 transport-belt 350,-67 W
+e road/521 transport-belt 349,-67 W
+e road/522 transport-belt 348,-67 W
+e road/523 transport-belt 347,-67 W
+e road/524 transport-belt 346,-67 W
+e road/525 transport-belt 345,-67 W
+e road/526 transport-belt 344,-67 W
+e road/527 transport-belt 343,-67 W
+e road/528 transport-belt 342,-67 W
+e road/529 transport-belt 341,-67 W
+e road/530 transport-belt 340,-67 W
+e road/531 transport-belt 339,-67 W
+e road/532 transport-belt 338,-67 W
+e road/533 transport-belt 337,-67 W
+e road/534 transport-belt 336,-67 W
+e road/535 underground-belt 335,-67 W ug=in
+e road/536 underground-belt 332,-67 W ug=out
+e road/537 transport-belt 331,-67 W
+e road/538 transport-belt 330,-67 W
+e road/539 transport-belt 329,-67 W
+e road/540 transport-belt 328,-67 W
+e road/541 transport-belt 327,-67 W
+e road/542 transport-belt 326,-67 W
+e road/543 transport-belt 325,-67 W
+e road/544 transport-belt 324,-67 W
+e road/545 transport-belt 323,-67 W
+e road/546 transport-belt 322,-67 W
+e road/547 medium-electric-pole 430,-68
+e road/548 medium-electric-pole 421,-68
+e road/549 medium-electric-pole 412,-68
+e road/550 medium-electric-pole 403,-68
+e road/551 medium-electric-pole 394,-68
+e road/552 medium-electric-pole 385,-68
+e road/553 medium-electric-pole 376,-68
+e road/554 medium-electric-pole 367,-68
+e road/555 medium-electric-pole 358,-68
+e road/556 medium-electric-pole 349,-68
+e road/557 medium-electric-pole 340,-68
+e road/558 medium-electric-pole 331,-68
+e road/559 medium-electric-pole 322,-68
+e road/560 medium-electric-pole 313,-68
+e road/561 medium-electric-pole 304,-68
+e road/562 medium-electric-pole 295,-68
+e road/563 medium-electric-pole 286,-68

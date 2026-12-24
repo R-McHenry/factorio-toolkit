@@ -1,0 +1,5 @@
+-- ore and what stands on it: ORE x0 y0 x1 y1. '.' none, digit = ore in thousands (9 = 9k+), D drill, b belt, p pole, # other
+local w=ARGS.words local s=game.surfaces[1] local x0,y0,x1,y1=tonumber(w[2]),tonumber(w[3]),tonumber(w[4]),tonumber(w[5]) local g={}
+for _,e in pairs(s.find_entities_filtered{name=w[1],area={{x0,y0},{x1+1,y1+1}}}) do g[math.floor(e.position.x)..','..math.floor(e.position.y)]=tostring(math.min(9,math.floor(e.amount/1000))) end
+for _,e in pairs(s.find_entities_filtered{force='player',area={{x0,y0},{x1+1,y1+1}}}) do local c=e.type=='mining-drill' and 'D' or e.type:find('belt') and 'b' or e.type=='electric-pole' and 'p' or '#' if e.type~='entity-ghost' then local b=e.bounding_box for x=math.floor(b.left_top.x+.01),math.ceil(b.right_bottom.x-.01)-1 do for y=math.floor(b.left_top.y+.01),math.ceil(b.right_bottom.y-.01)-1 do g[x..','..y]=c end end end end
+for y=y0,y1 do local r={} for x=x0,x1 do r[#r+1]=g[x..','..y] or (s.get_tile(x,y).collides_with('player') and '~' or '.') end rcon.print(string.format('%4d ',y)..table.concat(r)) end

@@ -1,0 +1,3 @@
+fkp 3 ma0
+inst s literal origin 0,0 rot 0
+e s/1 splitter 18,33 E output_priority=none

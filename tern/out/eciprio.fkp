@@ -1,0 +1,3 @@
+fkp 3 eciprio
+inst l literal origin 0,0 rot 0
+e l/1 splitter 471,-68 S output_priority=left

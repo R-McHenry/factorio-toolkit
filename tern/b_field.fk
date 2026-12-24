@@ -1,0 +1,12 @@
+# the far oil field: seven wells round (180,238), 979% together, about 98 crude a second. One trunk
+# runs west and then north up x=126 to the refineries; the medium poles walk beside it
+import Pumpjack from "machines.fk"
+j1 = Pumpjack @(186, 234, rot 2)
+j2 = Pumpjack @(192, 238, rot 3)
+j3 = Pumpjack @(186, 240)
+j4 = Pumpjack @(176, 236, rot 2)
+j5 = Pumpjack @(176, 241)
+j6 = Pumpjack @(168, 239)
+j7 = Pumpjack @(173, 244)
+trunk = Literal<file="ents/field_pipe.ent"> @(0, 0)
+line = Literal<file="ents/field_poles.ent"> @(0, 0)

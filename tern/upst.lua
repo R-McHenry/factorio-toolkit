@@ -1,0 +1,8 @@
+-- the belts that feed the one at X,Y: upstream walk, N steps: position name lanes' counts; stops where two feed one (prints both)
+local s=game.surfaces.nauvis local x,y,n=tonumber(ARGS.words[1]),tonumber(ARGS.words[2]),tonumber(ARGS.words[3] or 60) local function at(x,y) return s.find_entities_filtered{position={x+.5,y+.5},type={'transport-belt','underground-belt','splitter'}}[1] end
+local function show(e) local o={} for i=1,2 do local l=e.get_transport_line(i) local t={} for _,c in pairs(l.get_contents()) do t[#t+1]=c.name:sub(1,8)..c.count end o[i]=table.concat(t,'+') end return math.floor(e.position.x)..','..math.floor(e.position.y)..(e.type=='splitter' and ' SPL ' or e.type=='underground-belt' and ' ug ' or ' ')..'['..o[1]..'|'..o[2]..']' end
+local e=at(x,y) local seen={} local out={} local lastk
+for i=1,n do if not e or seen[e.unit_number] then out[#out+1]='end' break end seen[e.unit_number]=1 local t=show(e) local k=t:match('%[.*') if k~=lastk or e.type=='splitter' then out[#out+1]=t end lastk=k
+ local nb={} if e.type=='underground-belt' and e.belt_to_ground_type=='output' then local d=e.direction local vx,vy=(d==4 and -1 or d==12 and 1 or 0),(d==0 and 1 or d==8 and -1 or 0) for k=1,9 do local q=at(math.floor(e.position.x)+vx*k,math.floor(e.position.y)+vy*k) if q and q.type=='underground-belt' and q.name==e.name and q.direction==d and q.belt_to_ground_type=='input' then nb={q} break end end else nb=e.belt_neighbours.inputs end
+ if #nb>1 then local q={} for _,b in pairs(nb) do q[#q+1]=show(b) end out[#out+1]='  <'..table.concat(q,' & ')..'>' end e=nb[1] end
+rcon.print(table.concat(out,'  '))

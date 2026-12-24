@@ -1,0 +1,49 @@
+fkp 3 b_furn
+inst l literal origin 0,0 rot 0
+inst m module origin 56,-16 rot 0 box -1,-1,1,1
+inst m/m literal origin 56,-16 rot 0
+cover power
+cover stands
+w 0 copper +stands/p37 +stands/p60
+w 0 copper +stands/p59 +stands/p60
+w 0 copper +stands/p59 +stands/p189
+w 0 copper +stands/p59 l/22
+w 0 copper +stands/p163 +stands/p169
+w 0 copper +stands/p165 +stands/p171
+w 0 copper +stands/p165 +stands/p173
+w 0 copper +stands/p169 +stands/p171
+w 0 copper +stands/p187 +stands/p189
+e +stands/p37 medium-electric-pole 51,-18
+e +stands/p59 small-electric-pole 59,-17
+e +stands/p60 small-electric-pole 55,-23
+e +stands/p163 small-electric-pole 69,-6
+e +stands/p165 small-electric-pole 51,-6
+e +stands/p169 small-electric-pole 63,-6
+e +stands/p171 small-electric-pole 57,-6
+e +stands/p173 small-electric-pole 48,-6
+e +stands/p187 small-electric-pole 68,-17
+e +stands/p189 small-electric-pole 64,-15
+e l/3 transport-belt 56,-19
+e l/4 transport-belt 56,-20
+e l/5 transport-belt 56,-21 E
+e l/6 transport-belt 57,-21 E
+e l/7 transport-belt 58,-21 E
+e l/8 transport-belt 59,-21 E
+e l/9 transport-belt 60,-21 E
+e l/10 transport-belt 61,-21 E
+e l/11 transport-belt 62,-21 E
+e l/12 transport-belt 63,-21 E
+e l/13 transport-belt 64,-21 E
+e l/14 transport-belt 65,-21 E
+e l/15 transport-belt 66,-21 E
+e l/16 transport-belt 67,-21 E
+e l/17 transport-belt 68,-21 E
+e l/18 transport-belt 69,-21 E
+e l/19 transport-belt 70,-21 E
+e l/20 transport-belt 71,-21 E
+e l/21 transport-belt 72,-21 E
+e l/22 small-electric-pole 57,-18
+e l/in long-handed-inserter 59,-16 E
+e l/out inserter 56,-18 S
+e l/to inserter 72,-20 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":260,"first_signal":{"name":"stone-furnace","type":"item"}}'
+e m/m/m assembling-machine-1 56,-16 recipe=stone-furnace

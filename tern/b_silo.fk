@@ -1,0 +1,3 @@
+# the silo, south of the crackers' west end, its parts by robot
+import Assembler, Chest, Requester from "machines.fk"
+s = Literal<file="ents/silo.ent"> @(0, 0)

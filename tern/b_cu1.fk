@@ -1,0 +1,12 @@
+# copper: a mining row at y=34 east to x=-39, down to the smelter column at x=-32, whose east side
+# puts plates on row y=27; both bus rows stand, and a fast hand takes plates for the network
+import MineCell, SmeltEB from "grow.fk"
+import Tap from "early.fk"
+param n = 2
+param rows = 12
+mine = Stack<cell=MineCell, ore=copper-ore, n=$n, along=n> @(-53, 34, rot 1)
+trunk = Literal<file="ents/coaltrunk2.ent"> @(0, 0)
+road = Literal<file="ents/orein32.ent"> @(0, 0)
+east = Stack<cell=SmeltEB, recipe=copper-plate, n=$rows, along=n> @(-32, 58)
+out = Literal<file="ents/cu2627.ent"> @(0, 0)
+t1 = Tap<item=copper-plate, limit=300> @(0, 25, rot 2)

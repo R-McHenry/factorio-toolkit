@@ -1,0 +1,96 @@
+fkp 3 o_kilns
+inst k1 module origin 1,-4 rot 0 box -3,-3,3,3
+inst k1/c module origin 1,-4 rot 0 box 0,0,0,0
+inst k1/c/m literal origin 1,-4 rot 0
+inst k1/e module origin 4,-4 rot 0 box -1,-1,0,0
+inst k1/e/m literal origin 4,-4 rot 0
+inst k1/h literal origin 1,-4 rot 0
+inst k1/n module origin 1,-6 rot 0 box -1,-1,0,0
+inst k1/n/m literal origin 1,-6 rot 0
+inst k1/s module origin 1,-1 rot 0 box -1,-1,0,0
+inst k1/s/m literal origin 1,-1 rot 0
+inst k1/w module origin -1,-4 rot 0 box -1,-1,0,0
+inst k1/w/m literal origin -1,-4 rot 0
+inst k2 module origin 1,-12 rot 0 box -3,-3,3,3
+inst k2/c module origin 1,-12 rot 0 box 0,0,0,0
+inst k2/c/m literal origin 1,-12 rot 0
+inst k2/e module origin 4,-12 rot 0 box -1,-1,0,0
+inst k2/e/m literal origin 4,-12 rot 0
+inst k2/h literal origin 1,-12 rot 0
+inst k2/n module origin 1,-14 rot 0 box -1,-1,0,0
+inst k2/n/m literal origin 1,-14 rot 0
+inst k2/s module origin 1,-9 rot 0 box -1,-1,0,0
+inst k2/s/m literal origin 1,-9 rot 0
+inst k2/w module origin -1,-12 rot 0 box -1,-1,0,0
+inst k2/w/m literal origin -1,-12 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p19
+w 0 copper +power/p1 +stands/p19
+w 0 copper +stands/p0 +stands/p1
+w 0 copper +stands/p0 +stands/p6
+w 0 copper +stands/p2 +stands/p3
+w 0 copper +stands/p2 +stands/p4
+w 0 copper +stands/p3 +stands/p5
+w 0 copper +stands/p4 +stands/p5
+w 0 copper +stands/p4 +stands/p23
+w 0 copper +stands/p6 +stands/p13
+w 0 copper +stands/p7 +stands/p8
+w 0 copper +stands/p8 +stands/p9
+w 0 copper +stands/p9 +stands/p10
+w 0 copper +stands/p10 +stands/p11
+w 0 copper +stands/p11 +stands/p12
+w 0 copper +stands/p12 +stands/p13
+w 0 copper +stands/p14 +stands/p15
+w 0 copper +stands/p15 +stands/p16
+w 0 copper +stands/p16 +stands/p17
+w 0 copper +stands/p17 +stands/p18
+w 0 copper +stands/p18 +stands/p19
+w 0 copper +stands/p19 +stands/p22
+w 0 copper +stands/p20 +stands/p21
+w 0 copper +stands/p20 +stands/p22
+w 0 copper +stands/p21 +stands/p23
+e +power/p0 medium-electric-pole 2,-10 power=0
+e +power/p1 medium-electric-pole 2,-6 power=0
+e +stands/p0 medium-electric-pole 10,14
+e +stands/p1 medium-electric-pole 10,18
+e +stands/p2 medium-electric-pole 14,14
+e +stands/p3 medium-electric-pole 14,18
+e +stands/p4 medium-electric-pole 21,13
+e +stands/p5 medium-electric-pole 21,17
+e +stands/p6 medium-electric-pole 8,11
+e +stands/p7 medium-electric-pole -25,-33
+e +stands/p8 medium-electric-pole -21,-25
+e +stands/p9 medium-electric-pole -17,-20
+e +stands/p10 medium-electric-pole -11,-14
+e +stands/p11 medium-electric-pole -6,-7
+e +stands/p12 medium-electric-pole -2,1
+e +stands/p13 medium-electric-pole 4,6
+e +stands/p14 medium-electric-pole -28,-25
+e +stands/p15 medium-electric-pole -28,-17
+e +stands/p16 medium-electric-pole -25,-11
+e +stands/p17 medium-electric-pole -17,-9
+e +stands/p18 medium-electric-pole -8,-9
+e +stands/p19 medium-electric-pole 0,-8
+e +stands/p20 medium-electric-pole 11,-4
+e +stands/p21 medium-electric-pole 19,-4
+e +stands/p22 medium-electric-pole 6,-8
+e +stands/p23 medium-electric-pole 21,4
+e k1/c/m/m storage-chest 1,-4
+e k1/e/m/m stone-furnace 4,-4 recipe=iron-plate fuel=coal
+e k1/h/he inserter 2,-4 E
+e k1/h/hn inserter 1,-5
+e k1/h/hs inserter 1,-3 S
+e k1/h/hw inserter 0,-4 W
+e k1/n/m/m stone-furnace 1,-6 recipe=iron-plate fuel=coal
+e k1/s/m/m stone-furnace 1,-1 recipe=iron-plate fuel=coal
+e k1/w/m/m stone-furnace -1,-4 recipe=iron-plate fuel=coal
+e k2/c/m/m storage-chest 1,-12
+e k2/e/m/m stone-furnace 4,-12 recipe=iron-plate fuel=coal
+e k2/h/he inserter 2,-12 E
+e k2/h/hn inserter 1,-13
+e k2/h/hs inserter 1,-11 S
+e k2/h/hw inserter 0,-12 W
+e k2/n/m/m stone-furnace 1,-14 recipe=iron-plate fuel=coal
+e k2/s/m/m stone-furnace 1,-9 recipe=iron-plate fuel=coal
+e k2/w/m/m stone-furnace -1,-12 recipe=iron-plate fuel=coal

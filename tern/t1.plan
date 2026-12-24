@@ -1,0 +1,9 @@
+from v58
+[ at 57m30s
+  decon 44,34,44,34
+  at +12s
+  tail: paste out/b_tail.fkp @0,0 ghosts
+  at +25s
+  paste out/b_tail.fkp @0,0 ghosts
+]
+end +4m

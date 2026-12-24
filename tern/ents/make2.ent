@@ -1,0 +1,4 @@
+near: $near -1,2 S
+near2: $near 0,2 S
+far: $far 1,2 S
+out: $out 0,-2 S

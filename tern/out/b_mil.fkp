@@ -1,0 +1,67 @@
+fkp 3 b_mil
+inst g module origin 11,54 rot 0 box -1,-1,1,1
+inst g/m literal origin 11,54 rot 0
+inst h literal origin 0,0 rot 0
+inst m module origin 11,50 rot 0 box -1,-1,1,1
+inst m/m literal origin 11,50 rot 0
+inst rq literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +stands/p27 +stands/p31
+w 0 copper +stands/p27 +stands/p62
+w 0 copper +stands/p29 +stands/p30
+w 0 copper +stands/p29 +stands/p32
+w 0 copper +stands/p31 +stands/p32
+w 0 copper +stands/p31 +stands/p49
+w 0 copper +stands/p31 h/25
+w 0 copper +stands/p49 +stands/p51
+w 0 copper +stands/p49 +stands/p52
+w 0 copper +stands/p52 +stands/p53
+w 0 copper +stands/p52 +stands/p54
+w 0 copper +stands/p53 +stands/p58
+w 0 copper +stands/p62 +stands/p213
+w 0 copper +stands/p62 h/26
+e +stands/p27 medium-electric-pole 17,54
+e +stands/p29 medium-electric-pole -3,46
+e +stands/p30 medium-electric-pole -3,55
+e +stands/p31 medium-electric-pole 9,50
+e +stands/p32 medium-electric-pole 5,48
+e +stands/p49 medium-electric-pole 13,44
+e +stands/p51 medium-electric-pole 11,41
+e +stands/p52 medium-electric-pole 21,44
+e +stands/p53 medium-electric-pole 23,40
+e +stands/p54 medium-electric-pole 23,45
+e +stands/p58 medium-electric-pole 21,41
+e +stands/p62 medium-electric-pole 16,54
+e +stands/p94 small-electric-pole -3,40
+e +stands/p96 small-electric-pole -2,51
+e +stands/p213 small-electric-pole 11,59
+e g/m/m assembling-machine-1 11,54 recipe=grenade
+e h/2 transport-belt 19,46 S
+e h/3 transport-belt 19,47 S
+e h/4 transport-belt 19,48 W
+e h/5 transport-belt 18,48 W
+e h/6 transport-belt 17,48 W
+e h/7 transport-belt 16,48 W
+e h/8 transport-belt 15,48 W
+e h/9 transport-belt 14,48 W
+e h/10 underground-belt 13,48 W ug=in
+e h/11 underground-belt 9,48 W ug=out
+e h/12 transport-belt 8,48 S
+e h/13 transport-belt 8,49 S
+e h/14 transport-belt 8,50 S
+e h/15 transport-belt 8,51 S
+e h/16 transport-belt 8,52 S
+e h/17 transport-belt 8,53 S
+e h/18 transport-belt 8,54 S
+e h/19 inserter 9,54 W
+e h/20 inserter 13,54 E
+e h/21 inserter 11,52 S
+e h/22 inserter 11,48
+e h/24 storage-chest 14,50
+e h/25 small-electric-pole 9,52
+e h/26 small-electric-pole 13,52
+e h/hi long-handed-inserter 19,44 filters='[{"comparator":"=","index":1,"name":"iron-plate","quality":"normal"}]' use_filters=true
+e h/po inserter 13,50 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":170,"first_signal":{"name":"military-science-pack","type":"item"}}'
+e m/m/m assembling-machine-1 11,50 recipe=military-science-pack
+e rq/ra requester-chest 11,47 request_filters='{"sections":[{"filters":[{"comparator":"=","count":10,"index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":20,"index":2,"name":"stone-wall","quality":"normal"}],"index":1}]}'

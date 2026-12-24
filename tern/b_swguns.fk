@@ -1,0 +1,7 @@
+# the south-west corner: at 75m two dozen biters ate the drills and the pole at (-33,81), past the southern battery's reach, and the
+# far western field went dark with them
+import GunTurret from "defence.fk"
+g1 = GunTurret @(-47, 76)
+g2 = GunTurret @(-42, 76)
+g3 = GunTurret @(-47, 81)
+g4 = GunTurret @(-42, 81)

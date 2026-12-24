@@ -1,0 +1,29 @@
+fkp 3 o_south
+inst coal module origin 35,58 rot 0 box -1,-2,2,2
+inst coal2 module origin 41,60 rot 0 box -1,-2,2,2
+inst coal2/c module origin 41,60 rot 0 box 0,0,0,0
+inst coal2/c/m literal origin 41,60 rot 0
+inst coal2/de module origin 43,59 rot 3 box -1,-1,0,0
+inst coal2/de/m literal origin 43,59 rot 3
+inst coal2/dn module origin 40,58 rot 2 box -1,-1,0,0
+inst coal2/dn/m literal origin 40,58 rot 2
+inst coal2/ds module origin 42,62 rot 0 box -1,-1,0,0
+inst coal2/ds/m literal origin 42,62 rot 0
+inst coal/c module origin 35,58 rot 0 box 0,0,0,0
+inst coal/c/m literal origin 35,58 rot 0
+inst coal/de module origin 37,57 rot 3 box -1,-1,0,0
+inst coal/de/m literal origin 37,57 rot 3
+inst coal/dn module origin 34,56 rot 2 box -1,-1,0,0
+inst coal/dn/m literal origin 34,56 rot 2
+inst coal/ds module origin 36,60 rot 0 box -1,-1,0,0
+inst coal/ds/m literal origin 36,60 rot 0
+inst dock module origin 18,57 rot 0 box -2,-2,1,1
+inst dock/m literal origin 18,57 rot 0
+cover power
+cover stands
+e coal2/de/m/m burner-mining-drill 43,59 W fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=coal
+e coal2/dn/m/m burner-mining-drill 40,58 S fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=coal
+e coal2/ds/m/m burner-mining-drill 42,62 fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=coal
+e coal/de/m/m burner-mining-drill 37,57 W fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=coal
+e coal/dn/m/m burner-mining-drill 34,56 S fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=coal
+e coal/ds/m/m burner-mining-drill 36,60 fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":5}]}}]' resource=coal

@@ -1,0 +1,1 @@
+local w=ARGS.words local e=game.surfaces[1].find_entity('roboport',{tonumber(w[1]),tonumber(w[2])}) if e then rcon.print('energy '..e.energy..' net '..tostring(e.logistic_network and e.logistic_network.network_id)..' el '..tostring(e.electric_network_id)..' status '..tostring(e.status)) for k,v in pairs(defines.entity_status) do if v==e.status then rcon.print(k) end end end

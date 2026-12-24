@@ -1,0 +1,8 @@
+# eight more drills at the head of the yard's coal belt: six fed the plastic, the explosives and the science row's furnaces, and the
+# plants stood without coal half of the time
+import MineN, MineP from "nets.fk"
+port yard: out coal @(48, 60, e)
+h = Stack<cell=MineP, ore=coal, n=2, along=p_out> @(36, 60, rot 1)
+m = MineN<ore=coal> @(42, 60, rot 1)
+net coal: h[-1].p_out -> m.p_in
+net out: m.p_out -> yard

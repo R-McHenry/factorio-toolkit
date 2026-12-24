@@ -1,0 +1,28 @@
+# the mall row, first half: x 8..43, y 36..49. The machines that make the rest: gears, circuits,
+# belts, inserters, drills and assemblers
+import Belts2, OnBelt, Circuit, Cable, Make, Make2, MakeNear, Pass from "mall.fk"
+import Requester from "machines.fk"
+param mk = assembling-machine-1
+# how much of each the network keeps: little while iron is short, more once the first column stands
+param l_drill = 20
+param l_belt = 150
+param l_am = 2
+param l_ins = 30
+param am_near = inserter
+module Head box (6, 42) (7, 46) {
+  h = Literal<file="ents/mallhead.ent"> @(0, 0)
+}
+head = Head @(0, 0)
+cu = Requester<item=copper-plate, count=60> @(7, 47)
+belts = Stack<cell=Belts2, n=36> @(8, 42)
+g1 = OnBelt<entity=$mk, recipe=iron-gear-wheel> @(9, 39)
+g2 = OnBelt<entity=$mk, recipe=iron-gear-wheel> @(13, 39)
+drill = Make2<entity=$mk, recipe=electric-mining-drill, limit=$l_drill> @(25, 39)
+belt = MakeNear<entity=$mk, recipe=transport-belt, limit=$l_belt> @(33, 39)
+am1 = Make<entity=$mk, recipe=assembling-machine-1, limit=$l_am, near=$am_near> @(21, 39)
+w1 = Cable<entity=$mk> @(9, 46, rot 2)
+c1 = Circuit<entity=$mk> @(13, 46, rot 2)
+p1 = Pass<hand=fast-inserter> @(11, 46)
+ins = Make2<entity=$mk, recipe=inserter, limit=$l_ins, near=$am_near> @(25, 46, rot 2)
+w2 = Cable<entity=$mk> @(17, 46, rot 2)
+p2 = Pass @(15, 46, rot 2)

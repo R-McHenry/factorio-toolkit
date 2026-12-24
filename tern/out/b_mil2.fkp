@@ -1,0 +1,53 @@
+fkp 3 b_mil2
+inst g module origin 17,51 rot 0 box -1,-1,1,1
+inst g/m literal origin 17,51 rot 0
+inst h literal origin 0,0 rot 0
+inst m module origin 21,51 rot 0 box -1,-1,1,1
+inst m/m literal origin 21,51 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +stands/p27
+w 0 copper +stands/p27 +stands/p31
+w 0 copper +stands/p27 +stands/p62
+w 0 copper +stands/p31 +stands/p49
+w 0 copper +stands/p31 +stands/p247
+w 0 copper +stands/p49 +stands/p51
+w 0 copper +stands/p49 +stands/p52
+w 0 copper +stands/p50 +stands/p53
+w 0 copper +stands/p50 +stands/p55
+w 0 copper +stands/p50 +stands/p56
+w 0 copper +stands/p52 +stands/p53
+w 0 copper +stands/p52 +stands/p54
+w 0 copper +stands/p53 +stands/p58
+w 0 copper +stands/p54 +stands/p57
+w 0 copper +stands/p55 +stands/p63
+w 0 copper +stands/p62 +stands/p213
+w 0 copper +stands/p62 +stands/p248
+e +power/p0 small-electric-pole 19,50 power=0
+e +power/p1 small-electric-pole 23,50 power=0
+e +stands/p27 medium-electric-pole 17,54
+e +stands/p31 medium-electric-pole 9,50
+e +stands/p49 medium-electric-pole 13,44
+e +stands/p50 medium-electric-pole 31,40
+e +stands/p51 medium-electric-pole 11,41
+e +stands/p52 medium-electric-pole 21,44
+e +stands/p53 medium-electric-pole 23,40
+e +stands/p54 medium-electric-pole 23,45
+e +stands/p55 medium-electric-pole 35,46
+e +stands/p56 medium-electric-pole 35,38
+e +stands/p57 medium-electric-pole 27,46
+e +stands/p58 medium-electric-pole 21,41
+e +stands/p62 medium-electric-pole 16,54
+e +stands/p63 medium-electric-pole 35,50
+e +stands/p213 small-electric-pole 11,59
+e +stands/p247 small-electric-pole 9,52
+e +stands/p248 small-electric-pole 13,52
+e g/m/m assembling-machine-1 17,51 recipe=grenade
+e h/1 fast-inserter 17,49
+e h/2 inserter 19,51 W
+e h/3 inserter 20,49
+e h/5 storage-chest 24,51
+e h/po inserter 23,51 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"military-science-pack","type":"item"}}'
+e h/ra requester-chest 20,48 request_filters='{"sections":[{"filters":[{"comparator":"=","count":6,"index":1,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":12,"index":2,"name":"stone-wall","quality":"normal"}],"index":1}]}'
+e m/m/m assembling-machine-1 21,51 recipe=military-science-pack

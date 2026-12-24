@@ -1,0 +1,2 @@
+fkp 3 m_silo
+e m0 rocket-silo 105,78 recipe=rocket-part items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2},{"inventory":4,"stack":3}]}}]'

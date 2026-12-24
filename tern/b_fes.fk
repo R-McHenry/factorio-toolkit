@@ -1,0 +1,2 @@
+# the south's iron to the science row (ents_gen.py)
+l = Literal<file="ents/fes.ent"> @(0, 0)

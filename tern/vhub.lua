@@ -1,0 +1,4 @@
+-- BENCH ONLY: the spider folded into the hub of platform S1, and the landing's load beside it: ITEM=N...
+local p for _,q in pairs(game.forces.player.platforms) do if q.name==(ARGS.words[1] or 'S1') then p=q end end local inv=p.hub.get_inventory(defines.inventory.hub_main) inv.clear()
+for _,s in pairs(game.surfaces) do for _,e in pairs(s.find_entities_filtered{name='spidertron'}) do for _,k in pairs{'spider_trunk','spider_trash','spider_ammo'} do e.get_inventory(defines.inventory[k]).clear() end local ok=e.mine{inventory=inv,force=true,raise_destroyed=true} rcon.print('spider aboard '..tostring(ok)) end end
+local lost={} for k,v in pairs(ARGS.kv) do local m=inv.insert{name=k,count=tonumber(v)} if m<tonumber(v) then lost[#lost+1]=k..(tonumber(v)-m) end end rcon.print('did not fit: '..table.concat(lost,' ')..' free '..inv.count_empty_stacks()..' of '..#inv)

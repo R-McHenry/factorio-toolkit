@@ -1,0 +1,28 @@
+lab 33,-12
+lab 39,-12
+lab 42,-12
+lab 45,-12
+lab 48,-12
+lab 51,-12
+lab 54,-12
+lab 57,-12
+inserter 33,-10 S
+inserter 39,-10 S
+inserter 42,-10 S
+inserter 45,-10 S
+inserter 48,-10 S
+inserter 51,-10 S
+inserter 54,-10 S
+inserter 57,-10 S
+lab 33,3
+lab 36,3
+lab 39,3
+lab 42,3
+lab 45,3
+lab 48,3
+inserter 33,1 N
+inserter 36,1 N
+inserter 39,1 N
+inserter 42,1 N
+inserter 45,1 N
+inserter 48,1 N

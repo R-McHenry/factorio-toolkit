@@ -1,0 +1,55 @@
+# sweep.plan: bench trial of the turret creep (test bench only)
+from sweep2
+[ game --file spider.lua requests clear trash=no construction-robot=20 gun-turret=16 firearm-magazine=400
+  game --file spider.lua go 87,-208
+  when arrived kit-spider
+  a1: paste out/sweep_a1.fkp @0,0 ghosts
+  at +20s
+  game --file spider.lua go 87,-226
+  when arrived kit-spider
+  a2: paste out/sweep_a2.fkp @0,0 ghosts
+  at +45s
+  decon 76,-223,97,-217
+  at +20s
+  decon 76,-240,96,-233
+  at +30s
+  game --file spider.lua go 90,-250
+  when arrived kit-spider
+  b1: paste out/sweep_b1.fkp @0,0 ghosts
+  at +20s
+  game --file spider.lua go 90,-270
+  when arrived kit-spider
+  b2: paste out/sweep_b2.fkp @0,0 ghosts
+  at +45s
+  decon 80,-267,100,-260
+  at +20s
+  decon 80,-284,100,-277
+  at +30s
+  game --file spider.lua go 222,-215
+  when arrived kit-spider
+  c1: paste out/sweep_c1.fkp @0,0 ghosts
+  at +20s
+  game --file spider.lua go 222,-236
+  when arrived kit-spider
+  c2: paste out/sweep_c2.fkp @0,0 ghosts
+  at +45s
+  decon 212,-231,232,-224
+  at +20s
+  decon 212,-251,232,-244
+  at +30s
+  game --file spider.lua go -200,-150
+  when arrived kit-spider
+  d1: paste out/sweep_d1.fkp @0,0 ghosts
+  at +20s
+  game --file spider.lua go -217,-150
+  when arrived kit-spider
+  d2: paste out/sweep_d2.fkp @0,0 ghosts
+  at +45s
+  decon -214,-160,-207,-141
+  at +20s
+  decon -229,-160,-222,-141
+  at +30s
+  game --file spider.lua go 40,-30
+]
+on look repeat 10s when time >= 1s do game --file foes.lua -330 -330 260 -100
+end +11m

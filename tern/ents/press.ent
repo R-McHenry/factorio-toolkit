@@ -1,0 +1,4 @@
+# an assembler between two hands at the hub: one brings, one takes
+m: assembling-machine-2 0,2 recipe=$recipe
+i: inserter -1,0 N
+o: inserter 0,0 S

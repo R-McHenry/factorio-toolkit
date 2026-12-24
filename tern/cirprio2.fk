@@ -1,0 +1,2 @@
+# the plates of the middle column pass right beside the circuit block's belt: one splitter over the two, the block first
+l = Literal<file="ents/cirprio2.ent"> @(0, 0)

@@ -1,0 +1,23 @@
+fkp 3 b_depot
+inst l literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 +power/p2
+w 0 copper +power/p2 +stands/p379
+w 0 copper +stands/p379 +stands/p380
+w 0 copper +stands/p380 +stands/p381
+w 0 copper +stands/p380 +stands/p400
+w 0 copper +stands/p381 +stands/p404
+e +power/p0 small-electric-pole 146,42 power=0
+e +power/p1 small-electric-pole 139,40 power=0
+e +power/p2 small-electric-pole 132,38 power=0
+e +stands/p379 small-electric-pole 126,42
+e +stands/p380 small-electric-pole 124,41
+e +stands/p381 small-electric-pole 121,35
+e +stands/p400 medium-electric-pole 124,39
+e +stands/p404 small-electric-pole 123,31
+e l/1 fast-inserter 146,43 E
+e l/2 passive-provider-chest 145,43
+e l/3 fast-inserter 146,41 E
+e l/4 passive-provider-chest 145,41

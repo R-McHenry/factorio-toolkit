@@ -1,0 +1,15 @@
+from orb0
+[ orbit: paste out/b_orbit.fkp @0,0 ghosts on platform-1
+  when built orbit
+  wire @0,0 space-platform-hub @-4,-5 inserter red on platform-1
+  wire @0,0 space-platform-hub @-1,-5 inserter red on platform-1
+  wire @0,0 space-platform-hub @2,-5 inserter red on platform-1
+  wire @0,0 space-platform-hub @-5,-3 inserter red on platform-1
+  wire @0,0 space-platform-hub @4,-4 inserter red on platform-1
+  wire @0,0 space-platform-hub @4,-3 inserter red on platform-1
+  wire @0,0 space-platform-hub @4,-2 inserter red on platform-1
+  wire @0,0 space-platform-hub @4,1 inserter red on platform-1
+  wire @0,0 space-platform-hub @4,2 inserter red on platform-1
+  wire @0,0 space-platform-hub @4,3 inserter red on platform-1
+]
+end +12m

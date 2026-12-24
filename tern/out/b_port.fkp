@@ -1,0 +1,26 @@
+fkp 3 b_port
+inst r7 module origin 75,29 rot 0 box -2,-2,1,1
+inst r7/m literal origin 75,29 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 +stands/p156
+w 0 copper +stands/p140 +stands/p150
+w 0 copper +stands/p140 +stands/p153
+w 0 copper +stands/p140 +stands/p156
+w 0 copper +stands/p143 +stands/p144
+w 0 copper +stands/p143 +stands/p153
+w 0 copper +stands/p144 +stands/p157
+w 0 copper +stands/p150 +stands/p154
+e +power/p0 small-electric-pole 74,26 power=0
+e +power/p1 small-electric-pole 72,19 power=0
+e +stands/p140 small-electric-pole 63,17
+e +stands/p143 small-electric-pole 64,9
+e +stands/p144 small-electric-pole 70,9
+e +stands/p150 small-electric-pole 60,17
+e +stands/p153 small-electric-pole 64,13
+e +stands/p154 small-electric-pole 61,21
+e +stands/p156 small-electric-pole 68,19
+e +stands/p157 small-electric-pole 70,13
+e +stands/p273 small-electric-pole 61,30
+e r7/m/m roboport 75,29

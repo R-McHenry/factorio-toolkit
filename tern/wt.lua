@@ -1,0 +1,1 @@
+local o={} for _,n in ipairs(ARGS.words) do local p=prototypes.item[n] if p then o[#o+1]=n.." "..string.format("%.1f",p.weight/1000).."kg x"..math.floor(1000000/p.weight).." st"..p.stack_size end end rcon.print(table.concat(o,"\n"))

@@ -1,0 +1,6 @@
+# the furnaces' maker beside the stone pit's chest, its road round the drills to the walls' chest
+import Assembler from "machines.fk"
+l = Literal<file="ents/furnmk.ent"> @(0, 0)
+m = Assembler<entity=assembling-machine-1, recipe=stone-furnace> @(56, -16)
+set to: connect_to_logistic_network = true
+set to: logistic_condition = {first_signal: {type: item, name: stone-furnace}, comparator: "<", constant: 260}

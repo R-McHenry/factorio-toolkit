@@ -1,0 +1,51 @@
+# modules for a world of lava: metal comes out of the rock already molten, and is poured into what it is to be
+# a foundry (5x5): two fluid boxes in on its south edge, two out on its north, and solid parts at any cell
+module Foundry<recipe> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/crafter.ent", entity=foundry, recipe=$recipe> @(0, 0)
+  port feed: in @cells box (-2, -2) (2, 2)
+  port take: out @cells box (-2, -2) (2, 2)
+  port in1: in @m.fluid1
+  port in2: in @m.fluid2
+  port out1: out @m.fluid3
+}
+# one on the shore, the lava four cells east of its middle: what stone comes of it goes back where it came from
+module LavaFoundry<recipe> box (-2, -2) (3, 2) {
+  h = Literal<file="ents/lavaf.ent", recipe=$recipe> @(0, 0)
+  port feed: in calcite @cells box (-2, -2) (2, 2)
+  port lava: in @m.fluid1
+  port metal: out @m.fluid3
+}
+# the same turned round (`rot 2`): lava in from the north, metal out to the south, the shore still east
+module LavaFoundryS<recipe> box (-3, -2) (2, 2) {
+  h = Literal<file="ents/lavafs.ent", recipe=$recipe> @(0, 0)
+  port feed: in calcite @cells box (-2, -2) (2, 2)
+  port lava: in @m.fluid1
+  port metal: out @m.fluid3
+}
+# one that casts for the network: its hand stops at `limit` of what it makes
+module Caster<recipe, item, limit> box (-4, -2) (2, 2) {
+  h = Literal<file="ents/castp.ent", recipe=$recipe> @(0, 0)
+  set hout: connect_to_logistic_network = true
+  set hout: logistic_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  port metal: in @m.fluid1
+}
+# a robot-fed maker, with or without a fluid
+module RSlot<recipe, item, limit, want, entity = assembling-machine-2> box (-3, -1) (3, 1) {
+  h = Literal<file="ents/rslot.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  set req: request_filters = $want
+  set hout: connect_to_logistic_network = true
+  set hout: logistic_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+}
+module WetSlot<recipe, item, limit, want, entity = assembling-machine-2> box (-3, -1) (3, 1) {
+  h = Literal<file="ents/rslot.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  set req: request_filters = $want
+  set hout: connect_to_logistic_network = true
+  set hout: logistic_condition = {first_signal: {type: item, name: $item}, comparator: "<", constant: $limit}
+  port fl: in @m.fluid1
+}
+# lubricant out of its barrels, and the empty ones back to the network
+module Unbarrel box (-3, -1) (3, 1) {
+  h = Literal<file="ents/rslot.ent", entity=assembling-machine-2, recipe=empty-lubricant-barrel> @(0, 0)
+  set req: request_filters = {sections: [{index: 1, filters: [{index: 1, name: lubricant-barrel, quality: normal, comparator: "=", count: 2}]}]}
+  port lube: out @m.fluid2
+}

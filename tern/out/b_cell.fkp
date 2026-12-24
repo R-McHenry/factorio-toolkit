@@ -1,0 +1,48 @@
+fkp 3 b_cell
+inst c literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +stands/p32 +stands/p33
+w 0 copper +stands/p32 +stands/p38
+w 0 copper +stands/p32 c/15
+w 0 copper +stands/p33 +stands/p37
+w 0 copper +stands/p33 +stands/p89
+w 0 copper +stands/p36 +stands/p37
+w 0 copper +stands/p89 +stands/p90
+w 0 copper +stands/p90 +stands/p96
+w 0 copper +stands/p93 +stands/p94
+w 0 copper +stands/p93 +stands/p95
+w 0 copper +stands/p94 +stands/p96
+w 0 copper +stands/p96 +stands/p98
+e +stands/p32 medium-electric-pole -3,37
+e +stands/p33 medium-electric-pole -3,46
+e +stands/p36 medium-electric-pole 9,50
+e +stands/p37 medium-electric-pole 5,48
+e +stands/p38 medium-electric-pole -3,28
+e +stands/p89 medium-electric-pole -10,45
+e +stands/p90 medium-electric-pole -10,39
+e +stands/p93 small-electric-pole -15,47
+e +stands/p94 small-electric-pole -15,43
+e +stands/p95 small-electric-pole -15,51
+e +stands/p96 small-electric-pole -15,39
+e +stands/p98 small-electric-pole -15,37
+e c/1 transport-belt -4,44
+e c/2 transport-belt -4,43
+e c/3 transport-belt -4,42
+e c/4 transport-belt -4,41
+e c/5 transport-belt -4,40
+e c/6 transport-belt -4,39
+e c/7 transport-belt -4,38
+e c/8 inserter -5,39 W
+e c/9 inserter -5,41 W
+e c/10 inserter -5,43 W
+e c/11 inserter -5,44 W
+e c/12 assembling-machine-1 -1,42 recipe=iron-gear-wheel
+e c/13 assembling-machine-1 -1,38 recipe=transport-belt
+e c/14 fast-inserter -1,40 S
+e c/15 small-electric-pole -3,40
+e c/16 inserter -3,41 W
+e c/17 inserter -3,42 W
+e c/18 inserter -3,43 W
+e c/19 inserter -3,38 W
+e c/20 inserter 0,36 S connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"transport-belt"},"comparator":"<","constant":300}'

@@ -1,0 +1,25 @@
+# a gear machine, a belt machine and an underground machine in a row on the south's iron road (y 34), hand to hand;
+# undergrounds and the pipe machine's spare pipes go back west on y 28 into the chest of the pipes to ground
+hg: inserter 55,33 S
+hb: inserter 59,33 S
+hu: inserter 63,33 S
+xg: inserter 57,31 W
+xb: inserter 61,31 W
+ou: inserter 63,29 S
+op: inserter 51,29 S
+transport-belt 63,28 W
+transport-belt 62,28 W
+transport-belt 61,28 W
+transport-belt 60,28 W
+transport-belt 59,28 W
+transport-belt 58,28 W
+transport-belt 57,28 W
+transport-belt 56,28 W
+transport-belt 55,28 W
+transport-belt 54,28 W
+transport-belt 53,28 W
+transport-belt 52,28 W
+transport-belt 51,28 W
+transport-belt 50,28 W
+transport-belt 49,28 W
+inserter 48,28 E

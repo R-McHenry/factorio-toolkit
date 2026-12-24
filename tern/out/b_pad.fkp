@@ -1,0 +1,51 @@
+fkp 3 b_pad
+inst h module origin 78,-18 rot 0 box 0,0,0,0
+inst h2 module origin 78,-6 rot 0 box 0,0,0,0
+inst h2/h literal origin 78,-6 rot 0
+inst h/h literal origin 78,-18 rot 0
+inst pad literal origin 74,-26 rot 0
+net s
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p167
+w 0 copper +power/p1 +stands/p188
+w 0 copper +stands/p163 +stands/p164
+w 0 copper +stands/p163 +stands/p167
+w 0 copper +stands/p167 +stands/p168
+w 0 copper +stands/p167 +stands/p290
+w 0 copper +stands/p187 +stands/p188
+w 0 copper +stands/p187 +stands/p189
+w 0 copper +stands/p289 +stands/p290
+w 0 copper +stands/p290 +stands/p320
+w 0 copper +stands/p311 +stands/p313
+w 0 copper +stands/p313 +stands/p318
+e +power/p0 small-electric-pole 78,-8 power=0
+e +power/p1 small-electric-pole 76,-16 power=0
+e +stands/p147 small-electric-pole 67,3
+e +stands/p163 small-electric-pole 69,-6
+e +stands/p164 small-electric-pole 69,-3
+e +stands/p167 small-electric-pole 75,-6
+e +stands/p168 small-electric-pole 75,-3
+e +stands/p187 small-electric-pole 68,-17
+e +stands/p188 small-electric-pole 71,-18
+e +stands/p189 small-electric-pole 64,-15
+e +stands/p289 small-electric-pole 89,-10
+e +stands/p290 small-electric-pole 82,-8
+e +stands/p311 small-electric-pole 89,-4
+e +stands/p313 small-electric-pole 86,-1
+e +stands/p318 small-electric-pole 88,3
+e +stands/p320 small-electric-pole 84,-6
+e h2/h/h fast-inserter 78,-6
+e h/h/h fast-inserter 78,-18
+e pad/m cargo-landing-pad 78,-22
+e ~s/b0 transport-belt 78,-17 E net=s
+e ~s/b1 transport-belt 79,-17 E net=s
+e ~s/b2 transport-belt 80,-17 S net=s
+e ~s/b3 transport-belt 80,-16 S net=s
+e ~s/b4 transport-belt 80,-15 S net=s
+e ~s/b5 transport-belt 80,-14 S net=s
+e ~s/b6 transport-belt 80,-13 S net=s
+e ~s/b7 transport-belt 80,-12 S net=s
+e ~s/b8 transport-belt 80,-11 S net=s
+e ~s/b9 transport-belt 80,-10 W net=s
+e ~s/b10 transport-belt 79,-10 W net=s

@@ -1,0 +1,97 @@
+# what a flying platform is made of: machines handed in and out of the hub, whose contents every hand reads on one red wire; gun wings;
+# engines. The hub is not in the file (the starter pack brings it): the cells -4..3 both ways are its own
+import ChemPlant from "machines.fk"
+# takes $item out of the hub (or off a collector) while the hub holds fewer than $keep of $of
+module In<item, of, keep, hand = inserter> box (0, 0) (0, 0) {
+  m = Literal<file="ents/hand1.ent", hand=$hand> @(0, 0)
+  set h: use_filters = true
+  set h: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+  set h: circuit_enabled = true
+  set h: circuit_condition = {first_signal: {type: item, name: $of}, comparator: "<", constant: $keep}
+  port read: wire h.circuit
+}
+# always: the only thing of its machine that the hub takes, or $item out of the hub
+module Out<hand = inserter> box (0, 0) (0, 0) {
+  m = Literal<file="ents/hand1.ent", hand=$hand> @(0, 0)
+}
+module Only<item, hand = inserter> box (0, 0) (0, 0) {
+  m = Literal<file="ents/hand1.ent", hand=$hand> @(0, 0)
+  set h: use_filters = true
+  set h: filters = [{index: 1, name: $item, quality: normal, comparator: "="}]
+}
+module Plain<entity, recipe = none> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=$entity, recipe=$recipe> @(0, 0)
+}
+module Bare<entity> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/single.ent", entity=$entity> @(0, 0)
+}
+# a collector and its hand into the hub: it catches one kind only. (Open to all three, three of them stood full of metal and carbon with
+# thirty-nine chunks each, and no ice could be caught.) It faces north, the hub is south of it
+module Catch<lump, keep = 12> box (-2, -2) (2, 2) {
+  m = Literal<file="ents/catch.ent"> @(0, 0)
+  set c: chunk-filter = [$lump]
+  set h: filters = [{index: 1, name: $lump, quality: normal, comparator: "="}]
+  set h: circuit_condition = {first_signal: {type: item, name: $lump}, comparator: "<", constant: $keep}
+  port read: wire h.circuit
+}
+# a crusher under the hub. One hand gives it a chunk while the hub is short of its product, the other while the tank is short of $fluid:
+# what flies is fed from the crusher and not from the hub, and with four hundred carbon in the hub the first ship's fuel stopped.
+# Back to the hub go the chunks that a crusher spares, and $back
+module Crush<recipe, chunk, product, back, keep = 400, fluid = thruster-fuel, fill = 12000> box (-1, 0) (1, 2) {
+  m = Literal<file="ents/crush.ent", recipe=$recipe> @(0, 0)
+  set i: filters = [{index: 1, name: $chunk, quality: normal, comparator: "="}]
+  set i: circuit_condition = {first_signal: {type: item, name: $product}, comparator: "<", constant: $keep}
+  set j: filters = [{index: 1, name: $chunk, quality: normal, comparator: "="}]
+  set j: circuit_condition = {first_signal: {type: fluid, name: $fluid}, comparator: "<", constant: $fill}
+  set o: filters = [{index: 1, name: $chunk, quality: normal, comparator: "="}, {index: 2, name: $back, quality: normal, comparator: "="}]
+  port read: wire i.circuit
+  port read2: wire j.circuit
+}
+# four rungs of guns either side of a belt that runs north: rounds out of the hub by the hand at the foot of it
+import GunTurret from "defence.fk"
+module Rung box (-3, -1) (2, 0) {
+  b = Literal<file="ents/rung.ent"> @(0, 0)
+  w = GunTurret @(-2, 0)
+  e = GunTurret @(3, 0)
+  port in: in firearm-magazine @(0, 0, s)
+  port out: out firearm-magazine @(0, -1, n)
+}
+# an engine: its two mouths each side join inside it, so one side is enough
+module Engine box (-2, -2) (1, 2) {
+  m = Literal<file="ents/thruster.ent"> @(0, 0)
+  port fuel_w: in thruster-fuel @(-2, -2, w)
+  port fuel_e: in thruster-fuel @(1, 0, e)
+  port ox_e: in thruster-oxidizer @(1, -2, e)
+  port ox_w: in thruster-oxidizer @(-2, 0, w)
+}
+# a furnace with two speed modules
+module Smelter box (-1, -1) (1, 1) {
+  m = Literal<file="ents/efurn.ent"> @(0, 0)
+  set f: modules = [speed-module * 2]
+}
+# a crusher of a station, which feeds the hub alone
+module Grind<recipe, chunk, product, keep> box (-1, 0) (1, 2) {
+  m = Literal<file="ents/grind.ent", recipe=$recipe> @(0, 0)
+  set i: filters = [{index: 1, name: $chunk, quality: normal, comparator: "="}]
+  set i: circuit_condition = {first_signal: {type: item, name: $product}, comparator: "<", constant: $keep}
+  port read: wire i.circuit
+}
+# an assembler at the hub with two speed modules in it
+module Press<recipe> box (-1, 0) (1, 3) {
+  a = Literal<file="ents/press.ent", recipe=$recipe> @(0, 0)
+  set m: modules = [speed-module * 2]
+}
+# an assembler with a pipe under it: it empties barrels into the water, or makes what needs no water once its recipe is turned
+module Wet<recipe> box (-1, -1) (1, 1) {
+  m = Literal<file="ents/crafter.ent", entity=assembling-machine-2, recipe=$recipe> @(0, 0)
+  port wet: out @m.fluid2
+}
+# out of the hub, one of two things, whichever the machine takes, while the hub holds fewer than $keep of $of
+module In2<item, other, of, keep, hand = inserter> box (0, 0) (0, 0) {
+  m = Literal<file="ents/hand1.ent", hand=$hand> @(0, 0)
+  set h: use_filters = true
+  set h: filters = [{index: 1, name: $item, quality: normal, comparator: "="}, {index: 2, name: $other, quality: normal, comparator: "="}]
+  set h: circuit_enabled = true
+  set h: circuit_condition = {first_signal: {type: item, name: $of}, comparator: "<", constant: $keep}
+  port read: wire h.circuit
+}

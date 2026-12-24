@@ -1,0 +1,123 @@
+fkp 3 b_reache
+inst r1 module origin 168,-12 rot 0 box -2,-2,1,1
+inst r1/m literal origin 168,-12 rot 0
+inst r2 module origin 217,-33 rot 0 box -2,-2,1,1
+inst r2/m literal origin 217,-33 rot 0
+inst r3 module origin 261,-24 rot 0 box -2,-2,1,1
+inst r3/m literal origin 261,-24 rot 0
+inst r4 module origin 308,-26 rot 0 box -2,-2,1,1
+inst r4/m literal origin 308,-26 rot 0
+inst r5 module origin 354,-26 rot 0 box -2,-2,1,1
+inst r5/m literal origin 354,-26 rot 0
+inst r6 module origin 401,-34 rot 0 box -2,-2,1,1
+inst r6/m literal origin 401,-34 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p6
+w 0 copper +power/p0 +power/p22
+w 0 copper +power/p1 +power/p10
+w 0 copper +power/p1 +power/p16
+w 0 copper +power/p2 +power/p11
+w 0 copper +power/p2 +power/p42
+w 0 copper +power/p3 +power/p17
+w 0 copper +power/p3 +power/p28
+w 0 copper +power/p4 +power/p23
+w 0 copper +power/p5 +power/p29
+w 0 copper +power/p5 +power/p36
+w 0 copper +power/p6 +power/p7
+w 0 copper +power/p7 +power/p8
+w 0 copper +power/p8 +power/p9
+w 0 copper +power/p9 +power/p10
+w 0 copper +power/p11 +power/p12
+w 0 copper +power/p12 +power/p13
+w 0 copper +power/p13 +power/p14
+w 0 copper +power/p14 +power/p15
+w 0 copper +power/p15 +power/p16
+w 0 copper +power/p17 +power/p18
+w 0 copper +power/p18 +power/p19
+w 0 copper +power/p19 +power/p20
+w 0 copper +power/p20 +power/p21
+w 0 copper +power/p21 +power/p22
+w 0 copper +power/p23 +power/p24
+w 0 copper +power/p24 +power/p25
+w 0 copper +power/p25 +power/p26
+w 0 copper +power/p26 +power/p27
+w 0 copper +power/p27 +power/p28
+w 0 copper +power/p29 +power/p30
+w 0 copper +power/p30 +power/p31
+w 0 copper +power/p31 +power/p32
+w 0 copper +power/p32 +power/p33
+w 0 copper +power/p33 +stands/p526
+w 0 copper +power/p34 +power/p35
+w 0 copper +power/p34 +stands/p402
+w 0 copper +power/p34 +stands/p623
+w 0 copper +power/p35 +stands/p640
+w 0 copper +power/p36 +power/p37
+w 0 copper +power/p37 +power/p38
+w 0 copper +power/p38 +power/p39
+w 0 copper +power/p39 +power/p40
+w 0 copper +power/p40 +power/p41
+w 0 copper +power/p41 +power/p42
+w 0 copper +stands/p301 +stands/p403
+w 0 copper +stands/p381 +stands/p402
+w 0 copper +stands/p640 +stands/p648
+w 0 copper +stands/p640 +stands/p652
+e +power/p0 small-electric-pole 304,-26 power=0
+e +power/p1 small-electric-pole 264,-26 power=0
+e +power/p2 small-electric-pole 220,-31 power=0
+e +power/p3 small-electric-pole 350,-26 power=0
+e +power/p4 small-electric-pole 397,-31 power=0
+e +power/p5 small-electric-pole 171,-16 power=0
+e +power/p6 small-electric-pole 297,-24 power=0
+e +power/p7 small-electric-pole 290,-22 power=0
+e +power/p8 small-electric-pole 283,-20 power=0
+e +power/p9 small-electric-pole 276,-18 power=0
+e +power/p10 small-electric-pole 270,-22 power=0
+e +power/p11 small-electric-pole 224,-25 power=0
+e +power/p12 small-electric-pole 229,-20 power=0
+e +power/p13 small-electric-pole 236,-18 power=0
+e +power/p14 small-electric-pole 243,-20 power=0
+e +power/p15 small-electric-pole 250,-22 power=0
+e +power/p16 small-electric-pole 257,-24 power=0
+e +power/p17 small-electric-pole 343,-24 power=0
+e +power/p18 small-electric-pole 336,-22 power=0
+e +power/p19 small-electric-pole 329,-20 power=0
+e +power/p20 small-electric-pole 322,-18 power=0
+e +power/p21 small-electric-pole 315,-17 power=0
+e +power/p22 small-electric-pole 310,-22 power=0
+e +power/p23 small-electric-pole 390,-29 power=0
+e +power/p24 small-electric-pole 383,-27 power=0
+e +power/p25 small-electric-pole 376,-25 power=0
+e +power/p26 small-electric-pole 369,-23 power=0
+e +power/p27 small-electric-pole 362,-21 power=0
+e +power/p28 small-electric-pole 357,-26 power=0
+e +power/p29 small-electric-pole 170,-9 power=0
+e +power/p30 small-electric-pole 168,-2 power=0
+e +power/p31 small-electric-pole 166,5 power=0
+e +power/p32 small-electric-pole 160,9 power=0
+e +power/p33 small-electric-pole 153,11 power=0
+e +power/p34 small-electric-pole 130,31 power=0
+e +power/p35 small-electric-pole 137,30 power=0
+e +power/p36 small-electric-pole 178,-14 power=0
+e +power/p37 small-electric-pole 185,-12 power=0
+e +power/p38 small-electric-pole 191,-15 power=0
+e +power/p39 small-electric-pole 198,-15 power=0
+e +power/p40 small-electric-pole 204,-19 power=0
+e +power/p41 small-electric-pole 209,-23 power=0
+e +power/p42 small-electric-pole 214,-27 power=0
+e +stands/p301 medium-electric-pole 119,25
+e +stands/p381 small-electric-pole 121,35
+e +stands/p402 small-electric-pole 123,31
+e +stands/p403 small-electric-pole 121,22
+e +stands/p526 small-electric-pole 146,12
+e +stands/p623 small-electric-pole 132,38
+e +stands/p635 medium-electric-pole 124,39
+e +stands/p640 small-electric-pole 142,35
+e +stands/p648 small-electric-pole 146,35
+e +stands/p652 small-electric-pole 141,37
+e r1/m/m roboport 168,-12
+e r2/m/m roboport 217,-33
+e r3/m/m roboport 261,-24
+e r4/m/m roboport 308,-26
+e r5/m/m roboport 354,-26
+e r6/m/m roboport 401,-34

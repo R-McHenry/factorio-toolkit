@@ -1,0 +1,6 @@
+fast-inserter 89,54 E
+inserter 87,52 S
+requester-chest 90,54 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":200},{"index":2,"name":"electric-engine-unit","quality":"normal","comparator":"=","count":200},{"index":3,"name":"pipe","quality":"normal","comparator":"=","count":100},{"index":4,"name":"concrete","quality":"normal","comparator":"=","count":1000},{"index":5,"name":"steel-plate","quality":"normal","comparator":"=","count":1000}]}]}'
+inserter 121,4 W
+inserter 123,6 N
+requester-chest 120,4 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone-brick","quality":"normal","comparator":"=","count":50},{"index":2,"name":"iron-ore","quality":"normal","comparator":"=","count":20}]}]}'

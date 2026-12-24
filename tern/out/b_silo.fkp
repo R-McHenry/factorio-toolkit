@@ -1,0 +1,21 @@
+fkp 3 b_silo
+inst s literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 +stands/p392
+w 0 copper +stands/p390 +stands/p398
+w 0 copper +stands/p392 +stands/p396
+w 0 copper +stands/p392 +stands/p398
+w 0 copper +stands/p395 +stands/p397
+e +power/p0 small-electric-pole 104,73 power=0
+e +power/p1 small-electric-pole 105,66 power=0
+e +stands/p390 small-electric-pole 92,68
+e +stands/p392 small-electric-pole 100,63
+e +stands/p395 small-electric-pole 114,64
+e +stands/p396 small-electric-pole 94,59
+e +stands/p397 small-electric-pole 114,57
+e +stands/p398 small-electric-pole 96,69
+e s/1 rocket-silo 105,78 recipe=rocket-part
+e s/2 fast-inserter 105,73
+e s/3 requester-chest 105,72 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":20},{"index":2,"name":"low-density-structure","quality":"normal","comparator":"=","count":20},{"index":3,"name":"rocket-fuel","quality":"normal","comparator":"=","count":20}]}]}'

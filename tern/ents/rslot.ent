@@ -1,0 +1,6 @@
+# a robot-fed maker: an asking chest, a hand, the machine, a hand, a giving chest
+req: requester-chest -3,0
+hin: fast-inserter -2,0 W
+m: $entity 0,0 recipe=$recipe
+hout: fast-inserter 2,0 W
+out: passive-provider-chest 3,0

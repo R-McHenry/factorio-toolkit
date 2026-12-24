@@ -1,0 +1,2 @@
+# nothing: a mark that a clock has run out (a paste of it is built at once)
+l = Literal<file="ents/nil.ent"> @(0, 0)

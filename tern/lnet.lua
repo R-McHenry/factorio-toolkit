@@ -1,0 +1,2 @@
+local w=ARGS.words local s=game.surfaces[1] local x,y=tonumber(w[1]),tonumber(w[2])
+local n=s.find_logistic_network_by_position({x+.5,y+.5},'player') if not n then rcon.print('no network') else rcon.print('net '..n.network_id..' log '..n.available_logistic_robots..'/'..n.all_logistic_robots..' con '..n.available_construction_robots..'/'..n.all_construction_robots..' cells '..#n.cells) for i=3,#w do rcon.print(w[i]..' '..n.get_item_count(w[i])) end end

@@ -1,0 +1,74 @@
+splitter 24,32 E
+transport-belt 25,31 E
+transport-belt 25,32 E
+splitter 26,31 E
+splitter 32,26 E
+transport-belt 27,30 E
+transport-belt 28,30 N
+underground-belt 28,29 N ug=in
+underground-belt 28,24 N ug=out
+transport-belt 28,23 N
+transport-belt 28,22 N
+transport-belt 28,21 N
+transport-belt 28,20 N
+transport-belt 28,19 N
+transport-belt 28,18 N
+transport-belt 28,17 N
+transport-belt 28,16 N
+transport-belt 28,15 N
+transport-belt 28,14 N
+transport-belt 28,13 E
+transport-belt 29,13 E
+transport-belt 30,13 E
+transport-belt 32,13 E
+transport-belt 33,13 S
+transport-belt 33,14 S
+splitter 31,13 E
+medium-electric-pole 42,14
+medium-electric-pole 50,12
+transport-belt 32,12 N
+transport-belt 32,11 N
+transport-belt 32,10 E
+transport-belt 33,10 E
+transport-belt 34,10 E
+transport-belt 35,10 E
+transport-belt 36,10 E
+transport-belt 37,10 E
+transport-belt 38,10 E
+transport-belt 39,10 E
+transport-belt 40,10 E
+transport-belt 41,10 E
+transport-belt 42,10 E
+transport-belt 43,10 E
+transport-belt 44,10 E
+transport-belt 45,10 E
+transport-belt 46,10 S
+transport-belt 46,11 S
+transport-belt 46,12 S
+transport-belt 46,13 S
+transport-belt 46,14 S
+transport-belt 32,15 E
+transport-belt 33,15 E
+transport-belt 29,28 S
+transport-belt 29,29 E
+transport-belt 30,29 N
+underground-belt 30,28 N ug=in
+underground-belt 30,25 N ug=out
+transport-belt 30,24 N
+transport-belt 30,23 N
+transport-belt 30,22 N
+transport-belt 30,21 E
+transport-belt 33,25 N
+transport-belt 33,24 N
+transport-belt 33,23 N
+transport-belt 33,22 N
+transport-belt 33,21 W
+transport-belt 32,21 W
+transport-belt 31,21 N
+transport-belt 31,20 N
+transport-belt 31,19 N
+transport-belt 31,18 N
+transport-belt 31,17 N
+transport-belt 31,16 E
+transport-belt 32,16 E
+transport-belt 33,16 E

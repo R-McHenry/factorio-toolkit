@@ -1,0 +1,7 @@
+fkp 3 m_fuel2
+e m0 assembling-machine-2 132,92 recipe=rocket-fuel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m1 assembling-machine-2 132,96 recipe=rocket-fuel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m2 assembling-machine-2 132,100 recipe=rocket-fuel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m3 assembling-machine-2 132,104 recipe=rocket-fuel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m4 assembling-machine-2 132,108 recipe=rocket-fuel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'
+e m5 assembling-machine-2 132,112 recipe=rocket-fuel items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'

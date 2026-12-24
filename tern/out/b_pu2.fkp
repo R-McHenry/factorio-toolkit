@@ -1,0 +1,311 @@
+fkp 3 b_pu2
+inst ac module origin 158,40 rot 0 box 0,0,0,0
+inst ac/p literal origin 158,40 rot 0
+inst row stack origin 178,50 rot 0
+inst row/0 module origin 178,50 rot 0 box -1,-4,2,3
+inst row/0/h literal origin 178,50 rot 0
+inst row/0/p module origin 178,50 rot 2 box -1,-1,1,1
+inst row/0/p/m literal origin 178,50 rot 2
+inst row/1 module origin 174,50 rot 0 box -1,-4,2,3
+inst row/1/h literal origin 174,50 rot 0
+inst row/1/p module origin 174,50 rot 2 box -1,-1,1,1
+inst row/1/p/m literal origin 174,50 rot 2
+inst row/2 module origin 170,50 rot 0 box -1,-4,2,3
+inst row/2/h literal origin 170,50 rot 0
+inst row/2/p module origin 170,50 rot 2 box -1,-1,1,1
+inst row/2/p/m literal origin 170,50 rot 2
+inst row/3 module origin 166,50 rot 0 box -1,-4,2,3
+inst row/3/h literal origin 166,50 rot 0
+inst row/3/p module origin 166,50 rot 2 box -1,-1,1,1
+inst row/3/p/m literal origin 166,50 rot 2
+inst row/4 module origin 162,50 rot 0 box -1,-4,2,3
+inst row/4/h literal origin 162,50 rot 0
+inst row/4/p module origin 162,50 rot 2 box -1,-1,1,1
+inst row/4/p/m literal origin 162,50 rot 2
+inst row/5 module origin 158,50 rot 0 box -1,-4,2,3
+inst row/5/h literal origin 158,50 rot 0
+inst row/5/p module origin 158,50 rot 2 box -1,-1,1,1
+inst row/5/p/m literal origin 158,50 rot 2
+net acid
+net green
+net red
+net row/0/a
+net row/1/a
+net row/2/a
+net row/3/a
+net row/4/a
+net row/5/a
+net row/mate0.0
+net row/mate0.1
+net row/mate0.2
+net row/mate0.3
+net row/mate0.4
+net row/mate1.0
+net row/mate1.1
+net row/mate1.2
+net row/mate1.3
+net row/mate1.4
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p1 +power/p3
+w 0 copper +power/p3 +stands/p1055
+w 0 copper +stands/p636 +stands/p644
+w 0 copper +stands/p636 +stands/p645
+w 0 copper +stands/p638 +stands/p645
+w 0 copper +stands/p638 +stands/p648
+w 0 copper +stands/p640 +stands/p648
+w 0 copper +stands/p640 +stands/p652
+w 0 copper +stands/p1049 +stands/p1051
+w 0 copper +stands/p1049 +stands/p1055
+w 0 copper +stands/p1049 +stands/p1056
+e +power/p0 medium-electric-pole 168,49 power=0
+e +power/p1 medium-electric-pole 160,49 power=0
+e +power/p2 medium-electric-pole 176,49 power=0
+e +power/p3 medium-electric-pole 152,46 power=0
+e +stands/p621 small-electric-pole 146,42
+e +stands/p636 small-electric-pole 158,35
+e +stands/p638 small-electric-pole 150,35
+e +stands/p640 small-electric-pole 142,35
+e +stands/p644 small-electric-pole 162,35
+e +stands/p645 small-electric-pole 154,35
+e +stands/p648 small-electric-pole 146,35
+e +stands/p652 small-electric-pole 141,37
+e +stands/p1049 small-electric-pole 146,52
+e +stands/p1051 small-electric-pole 146,57
+e +stands/p1054 small-electric-pole 142,56
+e +stands/p1055 small-electric-pole 150,53
+e +stands/p1056 small-electric-pole 142,50
+e ac/p/1 pipe 158,40
+e row/0/h/1 transport-belt 177,47 W
+e row/0/h/2 transport-belt 178,47 W
+e row/0/h/3 transport-belt 179,47 W
+e row/0/h/4 transport-belt 180,47 W
+e row/0/h/5 transport-belt 177,46 E
+e row/0/h/6 transport-belt 178,46 E
+e row/0/h/7 transport-belt 179,46 E
+e row/0/h/8 transport-belt 180,46 E
+e row/0/h/9 fast-inserter 178,48
+e row/0/h/10 long-handed-inserter 179,48
+e row/0/h/12 passive-provider-chest 177,53
+e row/0/h/13 pipe 178,52
+e row/0/h/14 pipe 178,53
+e row/0/h/out inserter 177,52 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":1000}'
+e row/0/p/m/m assembling-machine-2 178,50 S recipe=processing-unit
+e row/1/h/1 transport-belt 173,47 W
+e row/1/h/2 transport-belt 174,47 W
+e row/1/h/3 transport-belt 175,47 W
+e row/1/h/4 transport-belt 176,47 W
+e row/1/h/5 transport-belt 173,46 E
+e row/1/h/6 transport-belt 174,46 E
+e row/1/h/7 transport-belt 175,46 E
+e row/1/h/8 transport-belt 176,46 E
+e row/1/h/9 fast-inserter 174,48
+e row/1/h/10 long-handed-inserter 175,48
+e row/1/h/12 passive-provider-chest 173,53
+e row/1/h/13 pipe 174,52
+e row/1/h/14 pipe 174,53
+e row/1/h/out inserter 173,52 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":1000}'
+e row/1/p/m/m assembling-machine-2 174,50 S recipe=processing-unit
+e row/2/h/1 transport-belt 169,47 W
+e row/2/h/2 transport-belt 170,47 W
+e row/2/h/3 transport-belt 171,47 W
+e row/2/h/4 transport-belt 172,47 W
+e row/2/h/5 transport-belt 169,46 E
+e row/2/h/6 transport-belt 170,46 E
+e row/2/h/7 transport-belt 171,46 E
+e row/2/h/8 transport-belt 172,46 E
+e row/2/h/9 fast-inserter 170,48
+e row/2/h/10 long-handed-inserter 171,48
+e row/2/h/12 passive-provider-chest 169,53
+e row/2/h/13 pipe 170,52
+e row/2/h/14 pipe 170,53
+e row/2/h/out inserter 169,52 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":1000}'
+e row/2/p/m/m assembling-machine-2 170,50 S recipe=processing-unit
+e row/3/h/1 transport-belt 165,47 W
+e row/3/h/2 transport-belt 166,47 W
+e row/3/h/3 transport-belt 167,47 W
+e row/3/h/4 transport-belt 168,47 W
+e row/3/h/5 transport-belt 165,46 E
+e row/3/h/6 transport-belt 166,46 E
+e row/3/h/7 transport-belt 167,46 E
+e row/3/h/8 transport-belt 168,46 E
+e row/3/h/9 fast-inserter 166,48
+e row/3/h/10 long-handed-inserter 167,48
+e row/3/h/12 passive-provider-chest 165,53
+e row/3/h/13 pipe 166,52
+e row/3/h/14 pipe 166,53
+e row/3/h/out inserter 165,52 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":1000}'
+e row/3/p/m/m assembling-machine-2 166,50 S recipe=processing-unit
+e row/4/h/1 transport-belt 161,47 W
+e row/4/h/2 transport-belt 162,47 W
+e row/4/h/3 transport-belt 163,47 W
+e row/4/h/4 transport-belt 164,47 W
+e row/4/h/5 transport-belt 161,46 E
+e row/4/h/6 transport-belt 162,46 E
+e row/4/h/7 transport-belt 163,46 E
+e row/4/h/8 transport-belt 164,46 E
+e row/4/h/9 fast-inserter 162,48
+e row/4/h/10 long-handed-inserter 163,48
+e row/4/h/12 passive-provider-chest 161,53
+e row/4/h/13 pipe 162,52
+e row/4/h/14 pipe 162,53
+e row/4/h/out inserter 161,52 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":1000}'
+e row/4/p/m/m assembling-machine-2 162,50 S recipe=processing-unit
+e row/5/h/1 transport-belt 157,47 W
+e row/5/h/2 transport-belt 158,47 W
+e row/5/h/3 transport-belt 159,47 W
+e row/5/h/4 transport-belt 160,47 W
+e row/5/h/5 transport-belt 157,46 E
+e row/5/h/6 transport-belt 158,46 E
+e row/5/h/7 transport-belt 159,46 E
+e row/5/h/8 transport-belt 160,46 E
+e row/5/h/9 fast-inserter 158,48
+e row/5/h/10 long-handed-inserter 159,48
+e row/5/h/12 passive-provider-chest 157,53
+e row/5/h/13 pipe 158,52
+e row/5/h/14 pipe 158,53
+e row/5/h/out inserter 157,52 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"processing-unit"},"comparator":"<","constant":1000}'
+e row/5/p/m/m assembling-machine-2 158,50 S recipe=processing-unit
+e ~acid/g0 pipe-to-ground 155,53 S net=acid
+e ~acid/g1 pipe-to-ground 155,43 net=acid
+e ~acid/p0 pipe 158,54 W net=acid
+e ~acid/p1 pipe 157,54 W net=acid
+e ~acid/p2 pipe 156,54 W net=acid
+e ~acid/p3 pipe 155,54 W net=acid
+e ~acid/p4 pipe 155,42 W net=acid
+e ~acid/p5 pipe 156,42 W net=acid
+e ~acid/p6 pipe 157,42 W net=acid
+e ~acid/p7 pipe 158,42 W net=acid
+e ~acid/p8 pipe 158,41 W net=acid
+e ~acid/p9 pipe 162,54 W net=acid
+e ~acid/p10 pipe 162,55 W net=acid
+e ~acid/p11 pipe 161,55 W net=acid
+e ~acid/p12 pipe 160,55 W net=acid
+e ~acid/p13 pipe 159,55 W net=acid
+e ~acid/p14 pipe 158,55 W net=acid
+e ~acid/p15 pipe 166,54 W net=acid
+e ~acid/p16 pipe 166,55 W net=acid
+e ~acid/p17 pipe 165,55 W net=acid
+e ~acid/p18 pipe 164,55 W net=acid
+e ~acid/p19 pipe 163,55 W net=acid
+e ~acid/p20 pipe 170,54 W net=acid
+e ~acid/p21 pipe 169,54 W net=acid
+e ~acid/p22 pipe 168,54 W net=acid
+e ~acid/p23 pipe 167,54 W net=acid
+e ~acid/p24 pipe 174,54 W net=acid
+e ~acid/p25 pipe 173,54 W net=acid
+e ~acid/p26 pipe 172,54 W net=acid
+e ~acid/p27 pipe 171,54 W net=acid
+e ~acid/p28 pipe 178,54 W net=acid
+e ~acid/p29 pipe 177,54 W net=acid
+e ~acid/p30 pipe 176,54 W net=acid
+e ~acid/p31 pipe 175,54 W net=acid
+e ~green/b0 transport-belt 202,2 W net=green
+e ~green/b1 transport-belt 201,2 S net=green
+e ~green/b2 transport-belt 201,3 S net=green
+e ~green/b3 transport-belt 201,4 S net=green
+e ~green/b4 transport-belt 201,5 S net=green
+e ~green/b5 transport-belt 201,6 S net=green
+e ~green/b6 transport-belt 201,7 S net=green
+e ~green/b7 transport-belt 201,8 S net=green
+e ~green/b8 transport-belt 201,9 S net=green
+e ~green/b9 transport-belt 201,10 S net=green
+e ~green/b10 transport-belt 201,11 S net=green
+e ~green/b11 transport-belt 201,12 S net=green
+e ~green/b12 transport-belt 201,13 S net=green
+e ~green/b13 transport-belt 201,14 S net=green
+e ~green/b14 transport-belt 201,15 S net=green
+e ~green/b15 transport-belt 201,16 S net=green
+e ~green/b16 transport-belt 201,17 S net=green
+e ~green/b17 transport-belt 201,18 S net=green
+e ~green/b18 transport-belt 201,19 S net=green
+e ~green/b19 transport-belt 201,20 S net=green
+e ~green/b20 transport-belt 201,21 S net=green
+e ~green/b21 transport-belt 201,22 S net=green
+e ~green/b22 transport-belt 201,23 S net=green
+e ~green/b23 transport-belt 201,24 S net=green
+e ~green/b24 transport-belt 201,25 S net=green
+e ~green/b25 transport-belt 201,26 S net=green
+e ~green/b26 transport-belt 201,27 S net=green
+e ~green/b27 transport-belt 201,28 S net=green
+e ~green/b28 transport-belt 201,29 S net=green
+e ~green/b29 transport-belt 201,30 S net=green
+e ~green/b30 transport-belt 201,31 S net=green
+e ~green/b31 transport-belt 201,32 S net=green
+e ~green/b32 transport-belt 201,33 S net=green
+e ~green/b33 transport-belt 201,34 S net=green
+e ~green/b34 transport-belt 201,35 S net=green
+e ~green/b35 transport-belt 201,36 S net=green
+e ~green/b36 transport-belt 201,37 S net=green
+e ~green/b37 transport-belt 201,38 S net=green
+e ~green/b38 transport-belt 201,39 S net=green
+e ~green/b39 transport-belt 201,40 S net=green
+e ~green/b40 transport-belt 201,41 S net=green
+e ~green/b41 transport-belt 201,42 S net=green
+e ~green/b42 transport-belt 201,43 S net=green
+e ~green/b43 transport-belt 201,44 S net=green
+e ~green/b44 transport-belt 201,45 S net=green
+e ~green/b45 transport-belt 201,46 S net=green
+e ~green/b46 transport-belt 201,47 W net=green
+e ~green/b47 transport-belt 200,47 W net=green
+e ~green/b48 transport-belt 199,47 W net=green
+e ~green/b49 transport-belt 198,47 W net=green
+e ~green/b50 transport-belt 197,47 W net=green
+e ~green/b51 transport-belt 196,47 W net=green
+e ~green/b52 transport-belt 195,47 W net=green
+e ~green/b53 transport-belt 194,47 W net=green
+e ~green/b54 transport-belt 193,47 W net=green
+e ~green/b55 transport-belt 192,47 W net=green
+e ~green/b56 transport-belt 191,47 W net=green
+e ~green/b57 transport-belt 190,47 W net=green
+e ~green/b58 transport-belt 183,47 W net=green
+e ~green/b59 transport-belt 182,47 W net=green
+e ~green/b60 transport-belt 181,47 W net=green
+e ~green/u0 underground-belt 189,47 W net=green ug=in
+e ~green/u1 underground-belt 184,47 W net=green ug=out
+e ~red/b0 transport-belt 182,31 S net=red
+e ~red/b1 transport-belt 182,32 S net=red
+e ~red/b2 transport-belt 182,33 S net=red
+e ~red/b3 transport-belt 182,34 S net=red
+e ~red/b4 transport-belt 182,35 S net=red
+e ~red/b5 transport-belt 182,36 S net=red
+e ~red/b6 transport-belt 182,37 S net=red
+e ~red/b7 transport-belt 182,38 S net=red
+e ~red/b8 transport-belt 182,39 S net=red
+e ~red/b9 transport-belt 182,40 S net=red
+e ~red/b10 transport-belt 182,41 S net=red
+e ~red/b11 transport-belt 182,42 S net=red
+e ~red/b12 transport-belt 182,43 S net=red
+e ~red/b13 transport-belt 182,44 W net=red
+e ~red/b14 transport-belt 181,44 W net=red
+e ~red/b15 transport-belt 180,44 W net=red
+e ~red/b16 transport-belt 179,44 W net=red
+e ~red/b17 transport-belt 178,44 W net=red
+e ~red/b18 transport-belt 177,44 W net=red
+e ~red/b19 transport-belt 176,44 W net=red
+e ~red/b20 transport-belt 175,44 W net=red
+e ~red/b21 transport-belt 174,44 W net=red
+e ~red/b22 transport-belt 173,44 W net=red
+e ~red/b23 transport-belt 172,44 W net=red
+e ~red/b24 transport-belt 171,44 W net=red
+e ~red/b25 transport-belt 170,44 W net=red
+e ~red/b26 transport-belt 169,44 W net=red
+e ~red/b27 transport-belt 168,44 W net=red
+e ~red/b28 transport-belt 167,44 W net=red
+e ~red/b29 transport-belt 166,44 W net=red
+e ~red/b30 transport-belt 165,44 W net=red
+e ~red/b31 transport-belt 164,44 W net=red
+e ~red/b32 transport-belt 163,44 W net=red
+e ~red/b33 transport-belt 162,44 W net=red
+e ~red/b34 transport-belt 161,44 W net=red
+e ~red/b35 transport-belt 160,44 W net=red
+e ~red/b36 transport-belt 159,44 W net=red
+e ~red/b37 transport-belt 158,44 W net=red
+e ~red/b38 transport-belt 157,44 W net=red
+e ~red/b39 transport-belt 156,44 S net=red
+e ~red/b40 transport-belt 156,45 S net=red
+e ~red/b41 transport-belt 156,46 E net=red
+e ~red/u0 underground-belt 179,31 E net=red ug=in
+e ~red/u1 underground-belt 181,31 E net=red ug=out

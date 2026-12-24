@@ -1,0 +1,3 @@
+paste out/sc1.fkp @0,0 ghosts
+paste out/ma1.fkp @0,0 ghosts
+end +3m

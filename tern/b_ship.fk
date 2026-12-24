@@ -1,0 +1,43 @@
+# the ship: what is caught on three sides goes into the hub, and out of it come the fuel, the rounds for sixteen guns and what makes them.
+# Bow north. The rounds are made aboard: a lump of metal is twenty ore, ten plates or so, five magazines
+import In, Out, Only, Plain, Bare, Catch, Crush, Rung, Engine, Smelter from "ship.fk"
+import ChemPlant from "machines.fk"
+import Tank from "power.fk"
+# collectors: bow, port, starboard
+cn = Catch<lump=metallic-asteroid-chunk> @(-1, -7)
+cw = Catch<lump=carbonic-asteroid-chunk> @(-7, -1, rot 3)
+ce = Catch<lump=oxide-asteroid-chunk> @(6, -1, rot 1)
+# crushers under the stern, and under each what it feeds
+kc = Crush<recipe=carbonic-asteroid-crushing, chunk=carbonic-asteroid-chunk, product=carbon, back=carbonic-asteroid-chunk> @(-3, 4)
+km = Crush<recipe=metallic-asteroid-crushing, chunk=metallic-asteroid-chunk, product=iron-ore, back=iron-ore, fluid=thruster-oxidizer> @(0, 4)
+ko = Crush<recipe=oxide-asteroid-crushing, chunk=oxide-asteroid-chunk, product=ice, back=oxide-asteroid-chunk> @(3, 4)
+hf = Only<item=carbon> @(-4, 7)
+hx = Only<item=iron-ore> @(0, 7)
+hi = Only<item=ice> @(4, 7)
+fu = ChemPlant<recipe=thruster-fuel> @(-5, 9)
+ox = ChemPlant<recipe=thruster-oxidizer> @(0, 9)
+me = ChemPlant<recipe=ice-melting> @(5, 9, rot 2)
+# a tank of each between the plants and the engines: they fill while the ship lies in orbit, and one filling is a trip
+tf = Tank<fluid=thruster-fuel> @(-6, 14)
+to = Tank<fluid=thruster-oxidizer> @(0, 14)
+# engines
+# (one: with two it flew at 190 km/s, and the rounds could not reach the guns as fast as the rocks came)
+t1 = Engine @(-3, 20)
+net water: me.out1 -> fu.in1, ox.in1
+net fuel: fu.out1 -> tf.fill, t1.fuel_w
+net oxidizer: ox.out1 -> to.fill, t1.ox_e
+# ore to plates to port, plates to rounds to starboard
+fe = Smelter @(-7, 3)
+f_in = In<item=iron-ore, of=iron-plate, keep=100> @(-5, 2, rot 1)
+f_out = Out @(-5, 3, rot 3)
+am = Plain<entity=assembling-machine-2, recipe=firearm-magazine> @(6, 3)
+a_in = In<item=iron-plate, of=firearm-magazine, keep=900> @(4, 2, rot 3)
+a_out = Out @(4, 3, rot 1)
+# guns up both sides of the bow
+gw = Only<item=firearm-magazine, hand=fast-inserter> @(-5, -4, rot 1)
+ge = Only<item=firearm-magazine, hand=fast-inserter> @(4, -4, rot 3)
+foot = Literal<file="ents/feet.ent"> @(0, 0)
+wing_w = Stack<cell=Rung, n=4, along=out> @(-6, -5)
+wing_e = Stack<cell=Rung, n=4, along=out> @(5, -5)
+sun = Literal<file="ents/suns.ent"> @(0, 0)
+wire stock red: cn.read -> cw.read, ce.read, km.read, km.read2, kc.read, kc.read2, ko.read, ko.read2, tf.read, to.read, f_in.read, a_in.read

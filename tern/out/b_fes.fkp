@@ -1,0 +1,79 @@
+fkp 3 b_fes
+inst l literal origin 0,0 rot 0
+cover power
+cover stands
+e l/1 transport-belt 67,67
+e l/2 transport-belt 67,66
+e l/3 transport-belt 67,65
+e l/4 transport-belt 67,64
+e l/5 transport-belt 67,63
+e l/6 transport-belt 67,62
+e l/7 underground-belt 67,61 ug=in
+e l/8 underground-belt 67,59 ug=out
+e l/9 transport-belt 67,58
+e l/10 transport-belt 67,57
+e l/11 transport-belt 67,56
+e l/12 transport-belt 67,55
+e l/13 transport-belt 67,54
+e l/14 transport-belt 67,53
+e l/15 transport-belt 67,52
+e l/16 transport-belt 67,51
+e l/17 transport-belt 67,50
+e l/18 transport-belt 67,49
+e l/19 transport-belt 67,48
+e l/20 transport-belt 67,47
+e l/21 transport-belt 67,46
+e l/22 transport-belt 67,45
+e l/23 transport-belt 67,44
+e l/24 transport-belt 67,43
+e l/25 transport-belt 67,42
+e l/26 transport-belt 67,41
+e l/27 transport-belt 67,40
+e l/28 transport-belt 67,39
+e l/29 transport-belt 67,38
+e l/30 transport-belt 67,37
+e l/31 transport-belt 67,36
+e l/32 transport-belt 67,35
+e l/33 transport-belt 67,34 W
+e l/34 transport-belt 66,34 W
+e l/35 transport-belt 65,34 W
+e l/36 transport-belt 64,34 W
+e l/37 transport-belt 63,34 W
+e l/38 transport-belt 62,34 W
+e l/39 transport-belt 61,34 W
+e l/40 transport-belt 60,34 W
+e l/41 transport-belt 59,34 W
+e l/42 transport-belt 58,34 W
+e l/43 transport-belt 57,34 W
+e l/44 transport-belt 56,34 W
+e l/45 transport-belt 55,34 W
+e l/46 transport-belt 54,34 W
+e l/47 transport-belt 53,34 W
+e l/48 transport-belt 52,34 W
+e l/49 transport-belt 51,34 W
+e l/50 transport-belt 50,34 W
+e l/51 transport-belt 49,34 W
+e l/52 transport-belt 48,34 W
+e l/53 transport-belt 47,34 W
+e l/54 transport-belt 46,34 W
+e l/55 transport-belt 45,34 W
+e l/56 transport-belt 44,34 W
+e l/57 transport-belt 43,34 W
+e l/58 transport-belt 42,34 W
+e l/59 transport-belt 41,34 W
+e l/60 transport-belt 40,34 W
+e l/61 transport-belt 39,34 W
+e l/62 transport-belt 38,34 W
+e l/63 transport-belt 37,34 W
+e l/64 transport-belt 36,34 W
+e l/65 transport-belt 35,34 W
+e l/66 transport-belt 34,34 W
+e l/67 transport-belt 33,34 W
+e l/68 transport-belt 32,34 W
+e l/69 transport-belt 31,34 W
+e l/70 transport-belt 30,34 W
+e l/71 transport-belt 29,34 W
+e l/72 transport-belt 28,34
+e l/73 transport-belt 28,33
+e l/74 transport-belt 28,32
+e l/75 transport-belt 28,31

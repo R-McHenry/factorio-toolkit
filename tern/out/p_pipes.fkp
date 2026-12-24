@@ -1,0 +1,14 @@
+fkp 3 prog_pipes
+inst p module origin 0,0 rot 0 box 0,-1,12,1
+inst p/e module origin 9,0 rot 0 box -1,-1,1,1
+inst p/e/m literal origin 9,0 rot 0
+inst p/h literal origin 0,0 rot 0
+inst p/w module origin 3,0 rot 0 box -1,-1,1,1
+inst p/w/m literal origin 3,0 rot 0
+e p/e/m/m assembling-machine-1 9,0 recipe=pipe-to-ground
+e p/h/he inserter 7,0 W
+e p/h/hoe inserter 11,0 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"pipe-to-ground","type":"item"}}'
+e p/h/how inserter 1,0 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"pipe","type":"item"}}'
+e p/h/hw inserter 5,0 E
+e p/h/ra requester-chest 6,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"pipe","quality":"normal"}],"index":1}]}'
+e p/w/m/m assembling-machine-1 3,0 recipe=pipe

@@ -1,0 +1,5 @@
+local s=game.surfaces[1] local st={} for k,v in pairs(defines.entity_status) do st[v]=k end
+local q={} for _,e in pairs(s.find_entities_filtered{force='player',type={'inserter','mining-drill','assembling-machine','lab','furnace','roboport'}}) do local k=st[e.status] if k=='no_power' or k=='not_plugged_in_electric_network' or k=='no_fuel' or k=='low_power' then local kk=k..' '..e.name..' '..math.floor(e.position.x/20)*20 ..','..math.floor(e.position.y/20)*20 q[kk]=(q[kk] or 0)+1 end end
+local t={} for k,v in pairs(q) do t[#t+1]=k..' x'..v end table.sort(t) for _,l in pairs(t) do rcon.print(l) end
+local nets={} for _,p in pairs(s.find_entities_filtered{force='player',type='electric-pole'}) do local n=p.electric_network_id nets[n]=nets[n] or {0,1e9,1e9,-1e9,-1e9} local a=nets[n] a[1]=a[1]+1 a[2]=math.min(a[2],p.position.x) a[3]=math.min(a[3],p.position.y) a[4]=math.max(a[4],p.position.x) a[5]=math.max(a[5],p.position.y) end
+for n,a in pairs(nets) do rcon.print('net '..n..' poles '..a[1]..' box '..table.concat({a[2],a[3],a[4],a[5]},' ')) end

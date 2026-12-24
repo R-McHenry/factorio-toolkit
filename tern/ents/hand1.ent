@@ -1,0 +1,2 @@
+# one hand at the origin: $hand, facing the side it picks from
+h: $hand 0,0 N

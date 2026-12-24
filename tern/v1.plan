@@ -1,0 +1,9 @@
+from d0
+[ at +1s
+  game --file mkplan.lua
+  game --file vprep.lua
+  paste out/b_v1.fkp @0,0 on vulcanus
+  at +1s
+  game --file vstock.lua carbon=300 tungsten-ore=600 steel-plate=400 electronic-circuit=300 refined-concrete=200 lubricant-barrel=8 pipe=100
+]
+end +4m

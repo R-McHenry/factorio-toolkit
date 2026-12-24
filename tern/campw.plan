@@ -1,0 +1,26 @@
+from z61
+[ game --file spider.lua requests clear trash=no
+  at +1s
+  game --file fillw.lua
+  game --file spider.lua go 28,33
+  when arrived kit-spider
+  game --file spider.lua go -203,-10
+  when arrived kit-spider
+  paste out/mines_g.fkp @0,0 ghosts
+  at +17s
+  game --file spider.lua go -207,-6
+  when arrived kit-spider
+  paste out/mines_g.fkp @0,0 ghosts
+  at +20s
+  game --file spider.lua go -340,-16
+  when arrived kit-spider
+  paste out/mines_w.fkp @0,0 ghosts
+  at +17s
+  game --file spider.lua go -346,-16
+  when arrived kit-spider
+  paste out/mines_w.fkp @0,0 ghosts
+  at +20s
+  game --file nestw.lua
+]
+on s repeat 10s when time >= 1s do game --file nestw.lua
+end +3m30s

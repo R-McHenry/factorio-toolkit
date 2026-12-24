@@ -1,0 +1,7 @@
+# the mall's share of the east's iron: the science row's road goes by it on its last forty tiles, carries nine hundred plates a minute from the
+# hour the east's smelters stand, and the row eats half. The mall's second feed (19, 33) takes the rest onto its own iron lane, where gears,
+# assemblers, turrets and laboratories stood waiting for plates from 60m on
+import SpurW from "goods.fk"
+port mall: out iron-plate @(20, 33, w)
+sp = SpurW<item=iron-plate> @(30, 34)
+net feed: sp.up -> mall

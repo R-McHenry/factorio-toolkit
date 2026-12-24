@@ -1,0 +1,43 @@
+# the first works on Vulcanus: acid from two geysers makes steam over calcite, lava makes iron and copper, and robots feed the makers
+import ChemPlant, Pumpjack, Drill from "machines.fk"
+import OffshorePump, SteamTurbine, SolarPanel from "power.fk"
+import LavaFoundry, LavaFoundryS, Caster, RSlot, WetSlot, Unbarrel from "vulc.fk"
+# acid, seventy tiles north
+g1 = Pumpjack<fluid=sulfuric-acid> @(113, -49)
+g2 = Pumpjack<fluid=sulfuric-acid> @(114, -45)
+# steam, five hundred degrees of it, for four turbines (one geyser would carry six)
+pn = ChemPlant<recipe=acid-neutralisation> @(160, 36)
+t1 = SteamTurbine @(150, 37)
+t2 = SteamTurbine @(146, 37)
+t3 = SteamTurbine @(142, 37)
+t4 = SteamTurbine @(138, 37)
+s1 = SolarPanel @(133, 23)
+s2 = SolarPanel @(136, 23)
+s3 = SolarPanel @(139, 23)
+s4 = SolarPanel @(142, 23)
+# calcite, for the steam and the lava
+c1 = Drill<item=calcite> @(168, 70)
+c2 = Drill<item=calcite> @(171, 70)
+# iron and copper off the shore, and two that cast
+op = OffshorePump @(172, 38, rot 1)
+fi = LavaFoundry<recipe=molten-iron-from-lava> @(167, 31)
+fc = LavaFoundryS<recipe=molten-copper-from-lava> @(171, 47, rot 2)
+ci = Caster<recipe=casting-iron, item=iron-plate, limit=400> @(160, 22)
+cc = Caster<recipe=casting-copper, item=copper-plate, limit=400> @(160, 44)
+# makers
+carb = WetSlot<recipe=tungsten-carbide, item=tungsten-carbide, limit=200, want={sections: [{index: 1, filters: [{index: 1, name: carbon, quality: normal, comparator: "=", count: 40}, {index: 2, name: tungsten-ore, quality: normal, comparator: "=", count: 80}]}]}> @(127, 30)
+barrel = Unbarrel @(127, 34)
+found = WetSlot<recipe=foundry, item=foundry, limit=4, want={sections: [{index: 1, filters: [{index: 1, name: steel-plate, quality: normal, comparator: "=", count: 100}, {index: 2, name: electronic-circuit, quality: normal, comparator: "=", count: 60}, {index: 3, name: tungsten-carbide, quality: normal, comparator: "=", count: 100}, {index: 4, name: refined-concrete, quality: normal, comparator: "=", count: 40}]}]}> @(127, 38)
+a = RSlot<recipe=pipe-to-ground, item=pipe-to-ground, limit=40, want={sections: [{index: 1, filters: [{index: 1, name: iron-plate, quality: normal, comparator: "=", count: 20}, {index: 2, name: pipe, quality: normal, comparator: "=", count: 40}]}]}> @(118, 30)
+b = RSlot<recipe=transport-belt, item=transport-belt, limit=200, want={sections: [{index: 1, filters: [{index: 1, name: iron-plate, quality: normal, comparator: "=", count: 20}, {index: 2, name: iron-gear-wheel, quality: normal, comparator: "=", count: 20}]}]}> @(118, 34)
+rp = Literal<file="ents/roboport.ent"> @(138, 30)
+# robots for the port out of the chests: a port cannot fetch its own first builders, nor take them out of the spider that works them
+rf = Literal<file="ents/portfeed.ent"> @(138, 30)
+st = Literal<file="ents/stores.ent"> @(141, 27)
+net acid: g1.out, g2.out -> pn.in1, carb.fl
+net steam: pn.out1 -> t1.steam, t2.steam, t3.steam, t4.steam
+net calcite: c1.out, c2.out -> pn.feed, fi.feed, fc.feed
+net lava: op.out -> fi.lava, fc.lava
+net iron: fi.metal -> ci.metal
+net copper: fc.metal -> cc.metal
+net lube: barrel.lube -> found.fl

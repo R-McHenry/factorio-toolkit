@@ -1,0 +1,44 @@
+transport-belt 160,36 E
+transport-belt 161,36 E
+transport-belt 162,36 E
+transport-belt 163,36 E
+underground-belt 164,36 E ug=in
+underground-belt 166,36 E ug=out
+transport-belt 167,36 E
+transport-belt 168,36 E
+transport-belt 169,36 E
+transport-belt 170,36 N
+transport-belt 170,35 N
+transport-belt 170,34 W
+transport-belt 169,34 W
+transport-belt 168,34 W
+transport-belt 167,34 W
+transport-belt 166,34 W
+transport-belt 165,34 N
+transport-belt 173,36 E
+transport-belt 174,36 E
+transport-belt 175,36 E
+transport-belt 176,36 E
+underground-belt 177,36 E ug=in
+underground-belt 179,36 E ug=out
+transport-belt 180,36 E
+transport-belt 181,36 E
+transport-belt 182,36 E
+transport-belt 183,36 N
+transport-belt 183,35 N
+transport-belt 183,34 W
+transport-belt 182,34 W
+transport-belt 181,34 W
+transport-belt 180,34 W
+transport-belt 179,34 W
+transport-belt 178,34 N
+transport-belt 157,36 W
+transport-belt 156,36 W
+transport-belt 155,36 W
+transport-belt 154,36 W
+underground-belt 153,36 W ug=in
+underground-belt 151,36 W ug=out
+transport-belt 150,36 W
+transport-belt 149,36 W
+transport-belt 148,36 W
+transport-belt 147,36 N

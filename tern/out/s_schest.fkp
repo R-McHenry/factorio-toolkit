@@ -1,0 +1,6 @@
+fkp 3 slot_schest
+inst p module origin 0,0 rot 0 box -1,-1,3,1
+inst p/h literal origin 0,0 rot 0
+e p/h/hout fast-inserter 2,1 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"steel-chest","type":"item"}}'
+e p/h/m assembling-machine-1 0,0 recipe=steel-chest
+e p/h/req requester-chest 3,-1 request_filters='{"sections":[{"filters":[],"index":1}]}'

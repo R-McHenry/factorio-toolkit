@@ -1,0 +1,99 @@
+from d0
+[ at +1s
+  game --file mkplan.lua
+  game --file vtech.lua
+  game --file vhub.lua S1 construction-robot=45 logistic-robot=20 assembling-machine-2=6 chemical-plant=1 electric-mining-drill=2 fast-inserter=17 long-handed-inserter=4 medium-electric-pole=30 offshore-pump=1 passive-provider-chest=8 pipe=70 pipe-to-ground=32 pumpjack=2 requester-chest=6 roboport=1 solar-panel=6 steam-turbine=4 transport-belt=42 underground-belt=2 storage-chest=4 steel-plate=250 electronic-circuit=500 refined-concrete=80 lubricant-barrel=4 carbon=200
+  game --file spider.lua drop platform=S1 x=140 y=42 spiders=1 construction-robot=45
+  at +25s
+  game --file spider.lua deploy surface=vulcanus x=140 y=42 radius=6 label=kit-spider
+  game --file spider.lua drop platform=S1 x=134 y=46 spiders=0 logistic-robot=20 assembling-machine-2=6 chemical-plant=1 electric-mining-drill=2 fast-inserter=17 long-handed-inserter=4 medium-electric-pole=30 offshore-pump=1 passive-provider-chest=8 pipe=70
+  at +4s
+  game --file spider.lua drop platform=S1 x=138 y=46 spiders=0 pipe-to-ground=32 pumpjack=2 requester-chest=6 roboport=1 solar-panel=6 steam-turbine=4 transport-belt=42 underground-belt=2 storage-chest=4
+  at +4s
+  at +22s
+  game --file spider.lua empty x=140 y=46 radius=14
+  at +63s
+  game --file spider.lua requests clear trash=no
+  game --file spider.lua go 132,24
+  when arrived kit-spider
+  v11: paste out/v1_1.fkp @0,0 ghosts on vulcanus
+  v11c: paste out/nil.fkp @0,0 ghosts
+  when built v11 or built v11t
+  at +6s
+  game --file spider.lua go 156,54
+  when arrived kit-spider
+  v12: paste out/v1_2.fkp @0,0 ghosts on vulcanus
+  v12c: paste out/nil.fkp @0,0 ghosts
+  when built v12 or built v12t
+  at +6s
+  game --file spider.lua go 156,36
+  when arrived kit-spider
+  v13: paste out/v1_3.fkp @0,0 ghosts on vulcanus
+  v13c: paste out/nil.fkp @0,0 ghosts
+  when built v13 or built v13t
+  at +6s
+  game --file spider.lua go 126,0
+  when arrived kit-spider
+  v14: paste out/v1_4.fkp @0,0 ghosts on vulcanus
+  v14c: paste out/nil.fkp @0,0 ghosts
+  when built v14 or built v14t
+  at +6s
+  game --file spider.lua go 126,-36
+  when arrived kit-spider
+  v15: paste out/v1_5.fkp @0,0 ghosts on vulcanus
+  v15c: paste out/nil.fkp @0,0 ghosts
+  when built v15 or built v15t
+  at +6s
+  game --file spider.lua go 140,38
+  when arrived kit-spider
+  carry logistic-robot 20 in @138,30 --name roboport --inventory roboport_robot on vulcanus
+  at +8s
+  game --file spider.lua requests clear construction-robot=20:20 trash=yes
+  at +18s
+  game --file spider.lua drop platform=S1 x=134 y=46 spiders=0 steel-plate=250 electronic-circuit=500 refined-concrete=80 lubricant-barrel=4 carbon=100
+  at +4s
+  game --file spider.lua drop platform=S1 x=138 y=46 spiders=0 carbon=100
+  at +4s
+  at +22s
+  game --file spider.lua empty x=138 y=46 radius=14
+  v1f: paste out/v1f.fkp @0,0 ghosts on vulcanus
+  game --file spider.lua go 165,-22
+  when arrived kit-spider
+  game --file spider.lua clear x=165 y=-22 radius=19
+  at +20s
+  game --file spider.lua go 142,36
+  when arrived kit-spider
+  game --file spider.lua requests clear construction-robot=20:20 trash=yes
+  at +20s
+  game --file spider.lua state
+  game --file spider.lua go 125,65
+  when arrived kit-spider
+  game --file spider.lua clear x=125 y=65 radius=19
+  at +20s
+  game --file spider.lua go 142,36
+  when arrived kit-spider
+  game --file spider.lua requests clear construction-robot=20:20 trash=yes
+  at +20s
+  game --file spider.lua state
+]
+[ when built v11c
+  at +124s
+  v11t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built v12c
+  at +128s
+  v12t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built v13c
+  at +70s
+  v13t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built v14c
+  at +53s
+  v14t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built v15c
+  at +63s
+  v15t: paste out/nil.fkp @0,0 ghosts
+]
+end +19m

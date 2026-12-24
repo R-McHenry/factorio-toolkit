@@ -1,0 +1,3 @@
+local s=game.surfaces[1] local q={} local st={} for k,v in pairs(defines.robot_order_type) do st[v]=k end
+for _,r in pairs(s.find_entities_filtered{name='logistic-robot'}) do local o=r.robot_order_queue[1] local t='-' if o then local tg=o.target t=(st[o.type] or o.type)..' '..tostring(o.target_item and (o.target_item.name.name or o.target_item.name))..' '..(tg and tg.valid and tg.name..'@'..math.floor(tg.position.x)..','..math.floor(tg.position.y) or '?') end q[t]=(q[t] or 0)+1 end
+local l={} for k,v in pairs(q) do l[#l+1]={v,k} end table.sort(l,function(a,b) return a[1]>b[1] end) for i=1,math.min(25,#l) do rcon.print(l[i][1]..'x '..l[i][2]) end

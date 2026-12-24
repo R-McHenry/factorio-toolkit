@@ -1,0 +1,5 @@
+# the stone's two electric drills, over the chest the burner pair fills already
+import Drill, Chest from "machines.fk"
+c = Chest<entity=storage-chest> @(61, -16)
+n = Drill<entity=electric-mining-drill, item=stone> @(61, -18, rot 2)
+s = Drill<entity=electric-mining-drill, item=stone> @(61, -14)

@@ -1,0 +1,12 @@
+# copper from the northern patch: sixteen drills, a road to a column of 24 furnaces beside the yard, and
+# the plates into the yard's own copper line, so that the science row's belt keeps all of the first column's
+import MineCell, SmeltEB, SmeltW from "grow.fk"
+param rows = 12
+m1 = Stack<cell=MineCell, ore=copper-ore, n=2, along=s> @(21, -212, rot 2)
+m2 = Stack<cell=MineCell, ore=copper-ore, n=2, along=s> @(28, -212, rot 2)
+ore = Literal<file="ents/ncu_ore.ent"> @(0, 0)
+coal = Literal<file="ents/ncu_coal.ent"> @(0, 0)
+east = Stack<cell=SmeltEB, recipe=copper-plate, n=$rows, along=n> @(137, 60)
+west = Stack<cell=SmeltW, recipe=copper-plate, n=$rows, along=n> @(137, 60)
+out = Literal<file="ents/ncu_out.ent"> @(0, 0)
+poles = Literal<file="ents/ncu_poles.ent"> @(0, 0)

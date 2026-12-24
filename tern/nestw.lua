@@ -1,0 +1,4 @@
+local s=game.surfaces[1] local o={}
+for _,e in pairs(s.find_entities_filtered{force='enemy',type={'unit-spawner','turret'},area={{-420,-220},{-150,150}}}) do o[#o+1]=e.name:sub(1,9)..math.floor(e.position.x)..','..math.floor(e.position.y)..'h'..math.floor(e.health) end
+local sp=s.find_entities_filtered{name='spidertron'}[1] local i=sp.get_inventory(defines.inventory.spider_trunk)
+rcon.print('N '..math.floor(game.tick/60)..'s '..table.concat(o,' ')..' units '..s.count_entities_filtered{force='enemy',type='unit',area={{-420,-220},{-150,150}}}..' spider '..math.floor(sp.position.x)..','..math.floor(sp.position.y)..' hp '..math.floor(sp.health)..' mines '..i.get_item_count('land-mine')..' cr '..i.get_item_count('construction-robot')..' ghosts '..s.count_entities_filtered{type='entity-ghost',radius=30,position=sp.position})

@@ -1,0 +1,9 @@
+# where the platforms' packs come down: a landing pad north of the packs' rows, one hand, and a belt onto the road the military packs
+# took. At its foot a second hand sets them on the far lane of the laboratories' belt, which the blue ones leave free (a belt that runs
+# into it from the side puts them on the blue lane, and that one is full). No chest that asks and no robot in it
+import HandS from "nets.fk"
+pad = Literal<file="ents/pad.ent"> @(74, -26)
+h = HandS<hand=fast-inserter> @(78, -18)
+h2 = HandS<hand=fast-inserter> @(78, -6)
+port sci: out space-science-pack @(79, -10, w)
+net s: h.put -> sci

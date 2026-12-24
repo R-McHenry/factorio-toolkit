@@ -1,0 +1,10 @@
+fkp 3 b_mid
+inst l literal origin 0,0 rot 0
+cover stands
+w 0 copper +stands/a l/3
+w 0 copper l/3 l/4
+e +stands/a small-electric-pole 74,26
+e l/1 fast-inserter 72,41 W
+e l/2 passive-provider-chest 73,41
+e l/3 small-electric-pole 74,33
+e l/4 small-electric-pole 74,40

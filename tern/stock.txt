@@ -1,0 +1,49 @@
+stock: 48 items at tick 174660
+water                        fluids 7905.1
+petroleum-gas                fluids 3680
+copper-plate                 belts 2016  chests 505  hands 14  machines 986
+coal                         belts 2259  chests 348  machines 731
+iron-plate                   belts 1676  chests 565  hands 28  machines 326
+steam                        fluids 2392.4
+iron-ore                     belts 1936  chests 2  hands 11  machines 147
+electronic-circuit           belts 646  chests 279  hands 3  machines 72
+wood                         chests 834
+transport-belt               belts 24  chests 528  hands 3  machines 62
+iron-gear-wheel              belts 204  chests 228  hands 3  machines 138
+steel-plate                  belts 417  chests 24  hands 6  machines 123
+copper-ore                   belts 508  hands 2  machines 37
+inserter                     belts 91  chests 267  hands 2  machines 27
+pipe                         belts 1  chests 189  machines 45
+automation-science-pack      belts 81  chests 64  hands 1  machines 60
+stone-furnace                belts 1  chests 184
+copper-cable                 chests 22  hands 4  machines 142
+small-electric-pole          chests 120  machines 7
+pipe-to-ground               chests 120  machines 6
+long-handed-inserter         chests 100  machines 3
+uranium-fuel-cell            chests 90
+crude-oil                    fluids 85.9
+stone                        chests 70  machines 7
+logistic-science-pack        belts 21  hands 1  machines 49
+stone-brick                  belts 1  chests 62  hands 1  machines 5
+military-science-pack        chests 68
+electric-mining-drill        chests 60  hands 1
+stone-wall                   chests 48  machines 4
+underground-belt             chests 42  machines 4
+assembling-machine-1         chests 36  machines 3
+burner-mining-drill          chests 32
+heat-pipe                    chests 30
+plastic-bar                  belts 15  hands 3  machines 10
+piercing-rounds-magazine     chests 12  machines 2
+medium-electric-pole         chests 13
+splitter                     chests 10  machines 2
+depleted-uranium-fuel-cell   machines 9
+pumpjack                     chests 8
+lab                          chests 4  machines 2
+chemical-plant               chests 5
+heat-exchanger               chests 4
+grenade                      machines 3
+gun-turret                   chests 3
+oil-refinery                 chests 2
+active-provider-chest        chests 1
+iron-chest                   chests 1
+offshore-pump                chests 1

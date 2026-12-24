@@ -1,0 +1,3 @@
+-- units by 20-tile box, nests, guns
+local s=game.surfaces[1] local t={} for _,u in pairs(s.find_entities_filtered{force='enemy',type='unit'}) do local k=math.floor(u.position.x/20)*20 ..','..math.floor(u.position.y/20)*20 ..' '..u.name t[k]=(t[k] or 0)+1 end local o={} for k,v in pairs(t) do o[#o+1]=v..'x '..k end table.sort(o) rcon.print(string.format('%.1fm ',game.tick/3600)..table.concat(o,' | '))
+local q={} for _,g in pairs(s.find_entities_filtered{name='gun-turret'}) do local i=g.get_inventory(defines.inventory.turret_ammo) q[#q+1]=math.floor(g.position.x)..','..math.floor(g.position.y)..' hp'..math.floor(g.health)..' am'..i.get_item_count()..' k'..g.kills end rcon.print('GUNS '..table.concat(q,' ; '))

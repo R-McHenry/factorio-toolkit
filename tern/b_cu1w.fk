@@ -1,0 +1,5 @@
+# the west side of the copper column, out to row y=26
+import SmeltW from "grow.fk"
+param rows = 12
+west = Stack<cell=SmeltW, recipe=copper-plate, n=$rows, along=n> @(-32, 58)
+road = Literal<file="ents/cu26w.ent"> @(0, 0)

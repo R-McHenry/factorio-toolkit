@@ -1,0 +1,2 @@
+-- BENCH ONLY
+local s=game.surfaces.nauvis for _,x in pairs{87,91} do for _,y in pairs{33,37} do local i=s.find_entities_filtered{position={x+0.5,y+0.5},type="inserter"}[1] if i then rcon.print(x..","..y.." "..i.name.." dir "..i.direction.." st "..i.status.." held "..(i.held_stack.valid_for_read and i.held_stack.name or "-")) if ARGS.words[1] then local d,f=i.direction,i.force i.destroy() s.create_entity{name="fast-inserter",position={x+0.5,y+0.5},direction=d,force=f} end end end end

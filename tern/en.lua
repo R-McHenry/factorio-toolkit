@@ -1,0 +1,4 @@
+local r=prototypes.entity['construction-robot'] local o={}
+for _,k in pairs{'energy_per_move','energy_per_tick','speed','max_energy','min_to_charge','max_to_charge','speed_multiplier_when_out_of_energy','logistic_parameters'} do local ok,v=pcall(function() return r[k] end) if ok then o[#o+1]=k..'='..serpent.line(v) end end rcon.print(table.concat(o,' '))
+local q=prototypes.equipment['personal-roboport-equipment'] rcon.print(serpent.line(q.logistic_parameters))
+local sp=game.surfaces[1].find_entities_filtered{name='spidertron'}[1] local g=sp.grid rcon.print('grid avail '..g.available_in_batteries..' gen '..g.get_generator_energy()*60) local t={} for _,e in pairs(g.equipment) do t[#t+1]=e.name:sub(1,5)..math.floor(e.energy/1000)..'/'..math.floor(e.max_energy/1000) end rcon.print(table.concat(t,' '))

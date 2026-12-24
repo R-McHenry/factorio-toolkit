@@ -1,0 +1,33 @@
+# a second steel works, on the northern of the two far iron patches (five million): four lines of ore to steel, three hundred and sixty bars a minute, a line of
+# copper plates beside them, and one road home with steel on one lane and copper on the other, to the second yard of platform ground. (A platform's ground is
+# twenty bars a tile, two platforms six hundred and forty tiles: thirteen thousand bars, an hour of all that the home and the first works make together)
+import MineN, SteelLine, PlateLine, LaneJoin, Way from "nets.fk"
+port yard: out all @(216, 5, s)
+m1 = Stack<cell=MineN, ore=iron-ore, n=3, along=p_out> @(473, -214, rot 2)
+m2 = Stack<cell=MineN, ore=iron-ore, n=4, along=p_out> @(481, -221, rot 2)
+m3 = Stack<cell=MineN, ore=iron-ore, n=4, along=p_out> @(489, -221, rot 2)
+m4 = Stack<cell=MineN, ore=iron-ore, n=4, along=p_out> @(497, -221, rot 2)
+k = Stack<cell=MineN, ore=coal, n=2, along=p_out> @(408, -150, rot 2)
+k2 = MineN<ore=coal> @(403, -158)
+mc = Stack<cell=MineN, ore=copper-ore, n=4, along=p_out> @(550, -130)
+l1 = SteelLine @(446, -190)
+l2 = SteelLine @(460, -190)
+l3 = SteelLine @(474, -190)
+l4 = SteelLine @(512, -206)
+lc = PlateLine<ore=copper-ore, plate=copper-plate, n=12> @(535, -200)
+j = LaneJoin<l=steel-plate, r=copper-plate> @(433, -126)
+w1 = Way<item=all> @(433, -80, rot 3)
+w2 = Way<item=all> @(400, -4)
+w3 = Way<item=all> @(300, 0)
+net o1: m1[-1].p_out -> l1.ore rate=6/s
+net o2: m2[-1].p_out -> l2.ore rate=7.5/s
+net o3: m3[-1].p_out -> l3.ore rate=7.5/s
+net o4: m4[-1].p_out -> l4.ore rate=7.5/s
+net oc: mc[-1].p_out -> lc.ore rate=7.5/s
+net coal: k[-1].p_out, k2.p_out -> l1.coal rate=1.2/s, l2.coal rate=1.2/s, l3.coal rate=1.2/s, l4.coal rate=1.2/s, lc.coal rate=0.6/s
+net steel: l1.steel_w, l1.steel_e, l2.steel_w, l2.steel_e, l3.steel_w, l3.steel_e, l4.steel_w, l4.steel_e -> j.l_in rate=6/s
+net copper: lc.out_w, lc.out_e -> j.r_in rate=7/s
+net home1: j.out -> w1.in
+net home2: w1.out -> w2.in
+net home3: w2.out -> w3.in
+net home4: w3.out -> yard

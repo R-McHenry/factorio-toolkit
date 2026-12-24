@@ -1,0 +1,64 @@
+transport-belt 76,68 E
+transport-belt 77,68 E
+transport-belt 78,68 E
+transport-belt 79,68 E
+transport-belt 80,68 N
+transport-belt 80,67 N
+transport-belt 80,66 N
+transport-belt 80,65 N
+transport-belt 80,64 N
+transport-belt 80,63 N
+transport-belt 80,62 N
+transport-belt 80,61 N
+transport-belt 80,60 N
+transport-belt 80,59 N
+transport-belt 80,58 N
+transport-belt 80,57 N
+transport-belt 80,56 N
+transport-belt 80,55 N
+transport-belt 80,54 N
+transport-belt 80,53 N
+transport-belt 80,52 N
+transport-belt 80,51 N
+transport-belt 80,49 N
+transport-belt 80,48 N
+transport-belt 80,47 N
+transport-belt 80,46 N
+transport-belt 80,45 N
+transport-belt 80,44 N
+transport-belt 80,43 N
+transport-belt 80,42 N
+transport-belt 80,41 N
+transport-belt 80,40 N
+transport-belt 80,39 N
+transport-belt 80,38 N
+transport-belt 80,37 N
+transport-belt 80,36 N
+transport-belt 80,35 N
+transport-belt 80,34 N
+transport-belt 80,33 N
+transport-belt 80,32 N
+transport-belt 80,31 N
+transport-belt 80,30 N
+transport-belt 80,29 N
+transport-belt 80,28 N
+transport-belt 80,27 N
+transport-belt 80,26 N
+underground-belt 80,25 N ug=in
+underground-belt 80,21 N ug=out
+transport-belt 80,20 N
+transport-belt 80,19 N
+underground-belt 80,18 N ug=in
+underground-belt 80,16 N ug=out
+transport-belt 80,15 N
+transport-belt 80,14 N
+transport-belt 80,13 N
+underground-belt 80,12 N ug=in
+underground-belt 80,9 N ug=out
+transport-belt 80,8 N
+transport-belt 80,7 E
+transport-belt 81,7 S
+transport-belt 81,8 S
+transport-belt 81,9 S
+transport-belt 81,10 S
+splitter 81,50 N

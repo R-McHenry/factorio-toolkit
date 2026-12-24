@@ -1,0 +1,3 @@
+# a foundry on lava's shore, the lava east: its stone goes into the lava by a hand
+m: foundry 0,0 recipe=$recipe
+h: fast-inserter 3,0 W

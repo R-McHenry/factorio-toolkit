@@ -1,0 +1,13 @@
+# five refineries on the far field's crude, their gas to a second plastics plant beside the first
+import Refinery, ChemPlant from "machines.fk"
+module Ref box (-2, -2) (2, 2) {
+  r = Refinery<recipe=basic-oil-processing> @(0, 0)
+}
+r1 = Ref @(97, 56)
+r2 = Ref @(104, 56)
+r3 = Ref @(111, 56)
+r4 = Ref @(118, 56)
+r5 = Ref @(125, 56)
+pipes = Literal<file="ents/ref_pipe.ent"> @(0, 0)
+pl = ChemPlant<recipe=plastic-bar> @(89, 37, rot 2)
+hands = Literal<file="ents/plast2_hands.ent"> @(0, 0)

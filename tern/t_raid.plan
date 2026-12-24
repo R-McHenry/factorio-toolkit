@@ -1,0 +1,26 @@
+from zz
+[ when time >= 1m
+  game --file spider.lua go 118,38
+  when arrived kit-spider
+  game --file spider.lua requests clear trash=no construction-robot=20 rocket=200
+  game --file autofire.lua
+  at +30s
+  game --file spammo.lua
+  at +30s
+  game --file spammo.lua
+  at +30s
+  game --file spammo.lua
+  game --file spider.lua go -453,252
+  when arrived kit-spider
+  game --file spammo.lua
+  at +20s
+  game --file spammo.lua
+  game --file spot.lua -453,252 40
+  at +20s
+  game --file spammo.lua
+  game --file spot.lua -453,252 40
+  at +20s
+  game --file spammo.lua
+  game --file spot.lua -453,252 40
+]
+end +5m

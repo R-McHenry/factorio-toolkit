@@ -1,0 +1,57 @@
+from bench0
+[ game --file spider.lua requests clear trash=no
+  at +1s
+  game --file fillm.lua
+  game --file spider.lua go 87,-200
+  game --file spider.lua go 87,-229
+  when arrived kit-spider
+  paste out/mines_a.fkp @0,0 ghosts
+  at +17s
+  game --file spider.lua go 87,-236
+  when arrived kit-spider
+  paste out/mines_a.fkp @0,0 ghosts
+  at +20s
+  game --file spider.lua go 92,-271
+  when arrived kit-spider
+  paste out/mines_b.fkp @0,0 ghosts
+  at +17s
+  game --file spider.lua go 92,-280
+  when arrived kit-spider
+  paste out/mines_b.fkp @0,0 ghosts
+  at +20s
+  game --file spider.lua go 224,-238
+  when arrived kit-spider
+  paste out/mines_c.fkp @0,0 ghosts
+  at +17s
+  game --file spider.lua go 224,-246
+  when arrived kit-spider
+  paste out/mines_c.fkp @0,0 ghosts
+  at +20s
+  game --file spider.lua go 478,-232
+  when arrived kit-spider
+  paste out/mines_h.fkp @0,0 ghosts
+  at +17s
+  game --file spider.lua go 478,-243
+  when arrived kit-spider
+  paste out/mines_h.fkp @0,0 ghosts
+  at +20s
+  game --file spider.lua go 501,-166
+  when arrived kit-spider
+  paste out/mines_f.fkp @0,0 ghosts
+  at +17s
+  game --file spider.lua go 501,-177
+  when arrived kit-spider
+  paste out/mines_f.fkp @0,0 ghosts
+  at +20s
+  game --file spider.lua go 488,-62
+  when arrived kit-spider
+  paste out/mines_e.fkp @0,0 ghosts
+  at +17s
+  game --file spider.lua go 488,-55
+  when arrived kit-spider
+  paste out/mines_e.fkp @0,0 ghosts
+  at +20s
+  game --file nestn.lua
+]
+on s repeat 20s when time >= 1s do game --file nestn.lua
+end +6m30s

@@ -1,0 +1,33 @@
+fkp 3 o_plant
+inst ba module origin -33,-31 rot 1 box -1,-1,1,0
+inst ba/m literal origin -33,-31 rot 1
+inst bb module origin -33,-28 rot 1 box -1,-1,1,0
+inst bb/m literal origin -33,-28 rot 1
+inst plant module origin -21,-17 rot 2 box -4,-2,3,14
+inst plant/c literal origin -21,-17 rot 2
+inst plant/e1 module origin -23,-24 rot 0 box -1,-2,1,2
+inst plant/e1/m literal origin -23,-24 rot 0
+inst plant/e2 module origin -23,-29 rot 0 box -1,-2,1,2
+inst plant/e2/m literal origin -23,-29 rot 0
+inst plant/east module origin -23,-20 rot 0 box -1,-1,1,0
+inst plant/east/m literal origin -23,-20 rot 0
+inst plant/reactor module origin -21,-17 rot 2 box -2,-2,2,2
+inst plant/reactor/m literal origin -21,-17 rot 2
+inst plant/w1 module origin -19,-24 rot 0 box -1,-2,1,2
+inst plant/w1/m literal origin -19,-24 rot 0
+inst plant/w2 module origin -19,-29 rot 0 box -1,-2,1,2
+inst plant/w2/m literal origin -19,-29 rot 0
+inst plant/west module origin -19,-20 rot 0 box -1,-1,1,0
+inst plant/west/m literal origin -19,-20 rot 0
+inst pump module origin -33,-33 rot 0 box 0,0,0,0
+inst pump/m literal origin -33,-33 rot 0
+inst ta module origin -29,-31 rot 1 box -1,-2,1,2
+inst ta/m literal origin -29,-31 rot 1
+inst tb module origin -29,-28 rot 1 box -1,-2,1,2
+inst tb/m literal origin -29,-28 rot 1
+net plant/steam_e
+net plant/steam_w
+net steam_a
+net steam_b
+net water
+e bb/m/m boiler -33,-28 E fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":15}]}}]'

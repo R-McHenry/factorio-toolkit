@@ -1,0 +1,4 @@
+# the taps for iron and circuits again, with a rocket's load for their limits (what stands keeps standing, its hand's number changes)
+import Tap from "early.fk"
+t1 = Tap<item=iron-plate, limit=1500, hand=fast-inserter> @(0, 34)
+t2 = Tap<item=electronic-circuit, limit=700, hand=fast-inserter> @(16, 29)

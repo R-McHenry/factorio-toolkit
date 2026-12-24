@@ -1,0 +1,7 @@
+-- the grids: every electric network by its poles, with what feeds it, and the generators' state
+local s=game.surfaces[1] local st={} for n,v in pairs(defines.entity_status) do st[v]=n end
+local N={} for _,e in pairs(s.find_entities_filtered{type='electric-pole'}) do local i=e.electric_network_id or 0 N[i]=N[i] or {n=0,e=e,c={}} N[i].n=N[i].n+1 end
+local T={} for _,e in pairs(s.find_entities_filtered{name={'steam-turbine','steam-engine','solar-panel','accumulator','boiler','heat-exchanger','nuclear-reactor','offshore-pump','roboport','assembling-machine-1','lab','electric-mining-drill'}}) do local i=e.electric_network_id or -1 T[i]=T[i] or {} local k=e.name..':'..(st[e.status] or '?') T[i][k]=(T[i][k] or 0)+1 end
+for i,q in pairs(N) do local fl=q.e.electric_network_statistics local o={} for k,v in pairs(T[i] or {}) do o[#o+1]=k..'='..v end if q.n>3 or #o>0 then rcon.print('grid '..i..' poles '..q.n..' at '..math.floor(q.e.position.x)..','..math.floor(q.e.position.y)..' | '..table.concat(o,' ')) end end
+local o={} for k,v in pairs(T[-1] or {}) do o[#o+1]=k..'='..v end rcon.print('no grid: '..table.concat(o,' '))
+for _,e in pairs(s.find_entities_filtered{name={'nuclear-reactor','heat-exchanger'}}) do rcon.print(e.name..' '..e.position.x..','..e.position.y..' heat '..math.floor(e.temperature or 0)..' fuel '..serpent.line(e.get_fuel_inventory() and e.get_fuel_inventory().get_contents() or {}):sub(1,80)..' '..(st[e.status] or '?')) end

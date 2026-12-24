@@ -1,0 +1,3 @@
+# the same foundry to be turned round: its metal comes out to the south then, the lava still east
+m: foundry 0,0 recipe=$recipe
+h: fast-inserter -3,0 E

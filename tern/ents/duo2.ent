@@ -1,0 +1,5 @@
+how: inserter 1,0 E
+hw: inserter 5,0 E
+he: inserter 7,0 W
+hoe: inserter 11,0 W
+ra: requester-chest 6,0

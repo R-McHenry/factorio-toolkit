@@ -1,0 +1,20 @@
+fkp 3 b_reachg
+inst r1 module origin 503,-152 rot 0 box -2,-2,1,1
+inst r1/m literal origin 503,-152 rot 0
+inst r2 module origin 485,-172 rot 0 box -2,-2,1,1
+inst r2/m literal origin 485,-172 rot 0
+inst t literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p1 +power/p3
+w 0 copper +power/p1 t/4
+w 0 copper +power/p2 +power/p3
+w 0 copper +stands/t_3 t/4
+e +power/p0 small-electric-pole 488,-169 power=0
+e +power/p1 small-electric-pole 499,-156 power=0
+e +power/p2 small-electric-pole 490,-162 power=0
+e +power/p3 small-electric-pole 497,-163 power=0
+e +stands/t_3 small-electric-pole 495,-144
+e r2/m/m roboport 485,-172
+e t/4 small-electric-pole 494,-151

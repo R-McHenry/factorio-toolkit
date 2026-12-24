@@ -1,0 +1,7 @@
+# iron: the mining column at x=-6 and the smelter column at x=26, sharing the belt at x=21
+import MineCell, SideE, SideW0 from "grow.fk"
+param rows = 12
+mine = Stack<cell=MineCell, ore=iron-ore, n=3, along=s> @(-6, 73)
+inn = Literal<file="ents/fe4_in.ent"> @(0, 0)
+east = Stack<cell=SideE, recipe=iron-plate, n=$rows, along=n> @(26, 94)
+west = Stack<cell=SideW0, recipe=iron-plate, n=$rows, along=n> @(26, 94)

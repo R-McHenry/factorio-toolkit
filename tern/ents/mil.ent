@@ -1,0 +1,26 @@
+hi: long-handed-inserter 19,44 N
+transport-belt 19,46 S
+transport-belt 19,47 S
+transport-belt 19,48 W
+transport-belt 18,48 W
+transport-belt 17,48 W
+transport-belt 16,48 W
+transport-belt 15,48 W
+transport-belt 14,48 W
+underground-belt 13,48 W ug=in
+underground-belt 9,48 W ug=out
+transport-belt 8,48 S
+transport-belt 8,49 S
+transport-belt 8,50 S
+transport-belt 8,51 S
+transport-belt 8,52 S
+transport-belt 8,53 S
+transport-belt 8,54 S
+inserter 9,54 W
+inserter 13,54 E
+inserter 11,52 S
+inserter 11,48 N
+po: inserter 13,50 W
+storage-chest 14,50
+small-electric-pole 9,52
+small-electric-pole 13,52

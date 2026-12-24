@@ -1,0 +1,68 @@
+pipe 190,237
+pipe 190,238
+pipe-to-ground 189,238 E
+pipe-to-ground 188,238 W
+pipe 187,238
+pipe 186,238
+pipe 185,238
+pipe-to-ground 184,238 E
+pipe-to-ground 178,238 W
+pipe 177,238
+pipe 176,238
+pipe 175,238
+pipe 174,238
+pipe 173,238
+pipe 172,238
+pipe 172,237
+pipe 172,236
+pipe-to-ground 171,236 E
+pipe-to-ground 170,236 W
+pipe 169,236
+pipe-to-ground 168,236 E
+pipe-to-ground 158,236 W
+pipe-to-ground 157,236 E
+pipe-to-ground 147,236 W
+pipe-to-ground 146,236 E
+pipe-to-ground 136,236 W
+pipe-to-ground 135,236 E
+pipe-to-ground 127,236 W
+pipe 126,236
+pipe-to-ground 126,235 S
+pipe-to-ground 126,225 N
+pipe-to-ground 126,224 S
+pipe-to-ground 126,214 N
+pipe-to-ground 126,213 S
+pipe-to-ground 126,203 N
+pipe-to-ground 126,202 S
+pipe-to-ground 126,192 N
+pipe-to-ground 126,191 S
+pipe-to-ground 126,181 N
+pipe-to-ground 126,180 S
+pipe-to-ground 126,170 N
+pipe-to-ground 126,169 S
+pipe-to-ground 126,159 N
+pipe-to-ground 126,158 S
+pipe-to-ground 126,148 N
+pipe-to-ground 126,147 S
+pipe-to-ground 126,137 N
+pipe-to-ground 126,136 S
+pipe-to-ground 126,126 N
+pipe-to-ground 126,125 S
+pipe-to-ground 126,115 N
+pipe-to-ground 126,114 S
+pipe-to-ground 126,104 N
+pipe-to-ground 126,103 S
+pipe-to-ground 126,93 N
+pipe-to-ground 126,92 S
+pipe-to-ground 126,82 N
+pipe-to-ground 126,81 S
+pipe-to-ground 126,71 N
+pipe-to-ground 126,70 S
+pipe-to-ground 126,61 N
+pipe 185,236
+pipe 185,237
+pipe 177,239
+pipe 174,242
+pipe-to-ground 174,241 S
+pipe-to-ground 174,239 N
+pipe 169,237

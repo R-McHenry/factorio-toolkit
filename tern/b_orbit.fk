@@ -1,0 +1,2 @@
+# the station over Nauvis (orbit_gen.py): stands round the hub at the origin, no belts
+l = Literal<file="ents/orbit.ent"> @(0, 0)

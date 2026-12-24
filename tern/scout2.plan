@@ -1,0 +1,103 @@
+from zr
+[ at +1s
+  game --file spider.lua go -300,150
+  when arrived kit-spider or time >= 1h10m
+  game --file spider.lua go -430,220
+  when arrived kit-spider or time >= 1h12m
+  game --file spider.lua go -600,60
+  when arrived kit-spider or time >= 1h14m
+  game --file spider.lua go -480,-200
+  when arrived kit-spider or time >= 1h16m
+  game --file spider.lua go -200,-420
+  when arrived kit-spider or time >= 1h18m
+  game --file spider.lua go 100,-480
+  when arrived kit-spider or time >= 1h20m
+  game --file spider.lua go 300,-420
+  when arrived kit-spider or time >= 1h22m
+  game --file heal.lua x
+]
+[ at +1s
+  at +20s
+  game --file heal.lua x
+  at +40s
+  game --file heal.lua x
+  at +60s
+  game --file heal.lua x
+  at +80s
+  game --file heal.lua x
+  at +100s
+  game --file heal.lua x
+  at +120s
+  game --file heal.lua x
+  at +140s
+  game --file heal.lua x
+  at +160s
+  game --file heal.lua x
+  at +180s
+  game --file heal.lua x
+  at +200s
+  game --file heal.lua x
+  at +220s
+  game --file heal.lua x
+  at +240s
+  game --file heal.lua x
+  at +260s
+  game --file heal.lua x
+  at +280s
+  game --file heal.lua x
+  at +300s
+  game --file heal.lua x
+  at +320s
+  game --file heal.lua x
+  at +340s
+  game --file heal.lua x
+  at +360s
+  game --file heal.lua x
+  at +380s
+  game --file heal.lua x
+  at +400s
+  game --file heal.lua x
+  at +420s
+  game --file heal.lua x
+  at +440s
+  game --file heal.lua x
+  at +460s
+  game --file heal.lua x
+  at +480s
+  game --file heal.lua x
+  at +500s
+  game --file heal.lua x
+  at +520s
+  game --file heal.lua x
+  at +540s
+  game --file heal.lua x
+  at +560s
+  game --file heal.lua x
+  at +580s
+  game --file heal.lua x
+  at +600s
+  game --file heal.lua x
+  at +620s
+  game --file heal.lua x
+  at +640s
+  game --file heal.lua x
+  at +660s
+  game --file heal.lua x
+  at +680s
+  game --file heal.lua x
+  at +700s
+  game --file heal.lua x
+  at +720s
+  game --file heal.lua x
+  at +740s
+  game --file heal.lua x
+  at +760s
+  game --file heal.lua x
+  at +780s
+  game --file heal.lua x
+  at +800s
+  game --file heal.lua x
+  at +820s
+  game --file heal.lua x
+]
+end +15m

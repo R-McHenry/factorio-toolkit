@@ -1,0 +1,1 @@
+local s=game.surfaces[ARGS.words[1]] local g={} local x0,y0,x1,y1=1e9,1e9,-1e9,-1e9 for _,e in pairs(s.find_entities_filtered{to_be_deconstructed=true}) do g[e.name]=(g[e.name] or 0)+1 x0=math.min(x0,e.position.x) x1=math.max(x1,e.position.x) y0=math.min(y0,e.position.y) y1=math.max(y1,e.position.y) end rcon.print(serpent.line(g)) rcon.print(x0..','..y0..' '..x1..','..y1)

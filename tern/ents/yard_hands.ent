@@ -1,0 +1,36 @@
+# batteries: copper off the near belt (y=40), iron off the far one (y=41), up onto the steel's belt
+inserter 100,39 S
+long-handed-inserter 99,39 S
+long-handed-inserter 100,35 S
+inserter 108,39 S
+long-handed-inserter 107,39 S
+long-handed-inserter 108,35 S
+# acid: iron from y=41, sulfur from the plant beside; explosives the same with coal
+long-handed-inserter 100,43 N
+inserter 102,46 E
+long-handed-inserter 108,43 N
+inserter 106,46 W
+# landmines: steel off y=42, explosives from the plant beside
+inserter 112,43 N
+inserter 110,45 W
+mineup: inserter 112,47 N
+# the mines ride to a chest inside the port's area: at (112,48) three hundred and twenty lay where no robot could fetch one,
+# and the spider went to the western nests without any
+transport-belt 112,48 E
+transport-belt 113,48 E
+transport-belt 114,48 E
+transport-belt 115,48 E
+transport-belt 116,48 E
+transport-belt 117,48 E
+transport-belt 118,48 E
+transport-belt 119,48 E
+transport-belt 120,48 E
+transport-belt 121,48 E
+transport-belt 122,48 E
+transport-belt 123,48 E
+transport-belt 124,48 E
+transport-belt 125,48 N
+transport-belt 125,47 N
+transport-belt 125,46 N
+mineout: inserter 125,44 S
+transport-belt 125,45 N

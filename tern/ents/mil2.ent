@@ -1,0 +1,6 @@
+fast-inserter 17,49 N
+inserter 19,51 W
+inserter 20,49 N
+po: inserter 23,51 W
+storage-chest 24,51
+ra: requester-chest 20,48

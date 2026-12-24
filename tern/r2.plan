@@ -1,0 +1,14 @@
+from bench0
+[ at +20s
+  game --file r3.lua
+  game --file spider.lua go 60,60
+  at +20s
+  carry construction-robot 10 out @8,8 --inventory roboport_robot
+  at +1s
+  game --file r3.lua
+  at +3s
+  game --file r3.lua
+  at +5s
+  game --file r3.lua
+]
+end +55s

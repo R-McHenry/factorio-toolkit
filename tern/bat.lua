@@ -1,0 +1,3 @@
+local s=game.surfaces[1] local st={} for n,v in pairs(defines.entity_status) do st[v]=n end
+for _,e in pairs(s.find_entities_filtered{name='chemical-plant'}) do local r=e.get_recipe() rcon.print((r and r.name or '-')..' '..e.position.x..','..e.position.y..' '..st[e.status]..' '..e.products_finished..'  '..serpent.line(e.get_fluid_contents())) end
+local f=game.forces.player.get_item_production_statistics(s) for _,i in pairs{'battery','construction-robot','flying-robot-frame','sulfur','explosives','plastic-bar','advanced-circuit','chemical-science-pack','electric-engine-unit'} do rcon.print(i..' '..f.get_input_count(i)..' '..math.floor(f.get_flow_count{name=i,category='input',precision_index=defines.flow_precision_index.ten_minutes,count=false}*10)/10) end

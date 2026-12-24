@@ -1,0 +1,2 @@
+-- BENCH ONLY: every ghost built, later research in
+local s=game.surfaces.nauvis local n=0 for _,g in pairs(s.find_entities_filtered{type="entity-ghost"}) do if g.ghost_name~="land-mine" and g.revive() then n=n+1 end end local f=game.forces.player for _,t in ipairs{"concrete","rocket-fuel","flammables","processing-unit","low-density-structure","rocket-silo","electric-engine"} do f.technologies[t].researched=true end rcon.print("revived "..n.." left "..s.count_entities_filtered{type="entity-ghost"})

@@ -1,0 +1,262 @@
+fkp 3 o_mall_b
+inst am2 module origin 37,46 rot 2 box -1,-2,1,2
+inst am2/h literal origin 37,46 rot 2
+inst am2/m module origin 37,46 rot 2 box -1,-1,1,1
+inst am2/m/m literal origin 37,46 rot 2
+inst b_sp module origin 31,39 rot 2 box 0,0,0,0
+inst b_sp/p literal origin 31,39 rot 2
+inst b_ug module origin 35,39 rot 0 box 0,0,0,0
+inst b_ug/p literal origin 35,39 rot 0
+inst belt2 module origin 29,46 rot 2 box -1,-2,1,2
+inst belt2/h literal origin 29,46 rot 2
+inst belt2/m module origin 29,46 rot 2 box -1,-1,1,1
+inst belt2/m/m literal origin 29,46 rot 2
+inst cu literal origin 0,0 rot 0
+inst g3 module origin 17,39 rot 0 box -1,-1,1,2
+inst g3/h literal origin 17,39 rot 0
+inst g3/m module origin 17,39 rot 0 box -1,-1,1,1
+inst g3/m/m literal origin 17,39 rot 0
+inst inj literal origin 0,0 rot 0
+inst ins2 module origin 33,46 rot 2 box -1,-3,1,2
+inst ins2/c module origin 33,49 rot 2 box 0,0,0,0
+inst ins2/c/m literal origin 33,49 rot 2
+inst ins2/h literal origin 33,46 rot 2
+inst ins2/m module origin 33,46 rot 2 box -1,-1,1,1
+inst ins2/m/m literal origin 33,46 rot 2
+inst links literal origin 0,0 rot 0
+inst long module origin 21,46 rot 2 box -1,-2,1,2
+inst long/h literal origin 21,46 rot 2
+inst long/m module origin 21,46 rot 2 box -1,-1,1,1
+inst long/m/m literal origin 21,46 rot 2
+inst p3 module origin 23,46 rot 2 box 0,0,0,0
+inst p3/p literal origin 23,46 rot 2
+inst split module origin 29,39 rot 0 box -1,-2,1,2
+inst split/h literal origin 29,39 rot 0
+inst split/m module origin 29,39 rot 0 box -1,-1,1,1
+inst split/m/m literal origin 29,39 rot 0
+inst ug module origin 37,39 rot 0 box -1,-2,1,2
+inst ug/h literal origin 37,39 rot 0
+inst ug/m module origin 37,39 rot 0 box -1,-1,1,1
+inst ug/m/m literal origin 37,39 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p55
+w 0 copper +power/p1 +stands/p55
+w 0 copper +power/p2 +stands/p59
+w 0 copper +power/p3 +stands/p58
+w 0 copper +stands/p0 +stands/p1
+w 0 copper +stands/p0 +stands/p2
+w 0 copper +stands/p0 +stands/p6
+w 0 copper +stands/p1 +stands/p3
+w 0 copper +stands/p1 +stands/p39
+w 0 copper +stands/p1 +stands/p41
+w 0 copper +stands/p2 +stands/p3
+w 0 copper +stands/p2 +stands/p4
+w 0 copper +stands/p3 +stands/p5
+w 0 copper +stands/p4 +stands/p5
+w 0 copper +stands/p4 +stands/p23
+w 0 copper +stands/p6 +stands/p13
+w 0 copper +stands/p7 +stands/p8
+w 0 copper +stands/p8 +stands/p9
+w 0 copper +stands/p9 +stands/p10
+w 0 copper +stands/p10 +stands/p11
+w 0 copper +stands/p11 +stands/p12
+w 0 copper +stands/p12 +stands/p13
+w 0 copper +stands/p12 +stands/p53
+w 0 copper +stands/p14 +stands/p15
+w 0 copper +stands/p15 +stands/p16
+w 0 copper +stands/p16 +stands/p17
+w 0 copper +stands/p16 +stands/p46
+w 0 copper +stands/p17 +stands/p18
+w 0 copper +stands/p18 +stands/p19
+w 0 copper +stands/p19 +stands/p22
+w 0 copper +stands/p19 +stands/p24
+w 0 copper +stands/p19 +stands/p25
+w 0 copper +stands/p20 +stands/p21
+w 0 copper +stands/p20 +stands/p22
+w 0 copper +stands/p21 +stands/p23
+w 0 copper +stands/p21 +stands/p26
+w 0 copper +stands/p23 +stands/p52
+w 0 copper +stands/p26 +stands/p45
+w 0 copper +stands/p27 +stands/p36
+w 0 copper +stands/p28 +stands/p29
+w 0 copper +stands/p28 +stands/p30
+w 0 copper +stands/p29 +stands/p31
+w 0 copper +stands/p30 +stands/p35
+w 0 copper +stands/p32 +stands/p33
+w 0 copper +stands/p32 +stands/p38
+w 0 copper +stands/p33 +stands/p34
+w 0 copper +stands/p33 +stands/p37
+w 0 copper +stands/p34 +stands/p35
+w 0 copper +stands/p36 +stands/p37
+w 0 copper +stands/p36 +stands/p54
+w 0 copper +stands/p38 +stands/p39
+w 0 copper +stands/p40 +stands/p41
+w 0 copper +stands/p42 +stands/p43
+w 0 copper +stands/p43 +stands/p44
+w 0 copper +stands/p44 +stands/p45
+w 0 copper +stands/p46 +stands/p47
+w 0 copper +stands/p47 +stands/p48
+w 0 copper +stands/p48 +stands/p49
+w 0 copper +stands/p49 +stands/p51
+w 0 copper +stands/p50 +stands/p51
+w 0 copper +stands/p54 +stands/p56
+w 0 copper +stands/p54 +stands/p57
+w 0 copper +stands/p55 +stands/p58
+w 0 copper +stands/p57 +stands/p58
+w 0 copper +stands/p57 +stands/p59
+e +power/p0 medium-electric-pole 35,46 power=0
+e +power/p1 medium-electric-pole 35,38 power=0
+e +power/p2 medium-electric-pole 27,46 power=0
+e +power/p3 medium-electric-pole 21,41 power=0
+e +stands/p0 medium-electric-pole 10,14
+e +stands/p1 medium-electric-pole 10,18
+e +stands/p2 medium-electric-pole 14,14
+e +stands/p3 medium-electric-pole 14,18
+e +stands/p4 medium-electric-pole 21,13
+e +stands/p5 medium-electric-pole 21,17
+e +stands/p6 medium-electric-pole 8,11
+e +stands/p7 medium-electric-pole -25,-33
+e +stands/p8 medium-electric-pole -21,-25
+e +stands/p9 medium-electric-pole -17,-20
+e +stands/p10 medium-electric-pole -11,-14
+e +stands/p11 medium-electric-pole -6,-7
+e +stands/p12 medium-electric-pole -2,1
+e +stands/p13 medium-electric-pole 4,6
+e +stands/p14 medium-electric-pole -28,-25
+e +stands/p15 medium-electric-pole -28,-17
+e +stands/p16 medium-electric-pole -25,-11
+e +stands/p17 medium-electric-pole -17,-9
+e +stands/p18 medium-electric-pole -8,-9
+e +stands/p19 medium-electric-pole 0,-8
+e +stands/p20 medium-electric-pole 11,-4
+e +stands/p21 medium-electric-pole 19,-4
+e +stands/p22 medium-electric-pole 6,-8
+e +stands/p23 medium-electric-pole 21,4
+e +stands/p24 medium-electric-pole 2,-10
+e +stands/p25 medium-electric-pole 2,-6
+e +stands/p26 medium-electric-pole 23,-5
+e +stands/p27 medium-electric-pole 17,54
+e +stands/p28 medium-electric-pole -8,73
+e +stands/p29 medium-electric-pole -8,81
+e +stands/p30 medium-electric-pole -8,71
+e +stands/p31 medium-electric-pole -8,83
+e +stands/p32 medium-electric-pole -3,37
+e +stands/p33 medium-electric-pole -3,46
+e +stands/p34 medium-electric-pole -3,55
+e +stands/p35 medium-electric-pole -3,64
+e +stands/p36 medium-electric-pole 9,50
+e +stands/p37 medium-electric-pole 5,48
+e +stands/p38 medium-electric-pole -3,28
+e +stands/p39 medium-electric-pole 2,21
+e +stands/p40 medium-electric-pole 13,28
+e +stands/p41 medium-electric-pole 10,20
+e +stands/p42 medium-electric-pole 51,-18
+e +stands/p43 medium-electric-pole 43,-14
+e +stands/p44 medium-electric-pole 35,-11
+e +stands/p45 medium-electric-pole 27,-13
+e +stands/p46 medium-electric-pole -30,-4
+e +stands/p47 medium-electric-pole -34,4
+e +stands/p48 medium-electric-pole -36,12
+e +stands/p49 medium-electric-pole -36,17
+e +stands/p50 medium-electric-pole -47,23
+e +stands/p51 medium-electric-pole -44,15
+e +stands/p52 medium-electric-pole 15,5
+e +stands/p53 medium-electric-pole -6,5
+e +stands/p54 medium-electric-pole 13,44
+e +stands/p55 medium-electric-pole 31,40
+e +stands/p56 medium-electric-pole 11,41
+e +stands/p57 medium-electric-pole 21,44
+e +stands/p58 medium-electric-pole 23,40
+e +stands/p59 medium-electric-pole 23,45
+e am2/h/far long-handed-inserter 36,44
+e am2/h/near inserter 38,44
+e am2/h/near2 inserter 37,44
+e am2/h/out inserter 37,48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e am2/m/m/m assembling-machine-1 37,46 S recipe=electric-mining-drill
+e b_sp/p/hand inserter 31,39 E
+e b_ug/p/hand fast-inserter 35,39 W
+e belt2/h/near long-handed-inserter 30,44
+e belt2/h/near2 long-handed-inserter 28,44
+e belt2/h/out fast-inserter 29,48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"transport-belt","type":"item"}}'
+e belt2/m/m/m assembling-machine-1 29,46 S recipe=transport-belt
+e cu/1 transport-belt 11,25 E
+e cu/2 transport-belt 12,25
+e cu/3 transport-belt 12,24 E
+e cu/4 transport-belt 13,24 S
+e cu/5 underground-belt 13,25 S ug=in
+e cu/6 underground-belt 13,29 S ug=out
+e cu/7 underground-belt 13,30 S ug=in
+e cu/8 underground-belt 13,33 S ug=out
+e cu/9 transport-belt 13,34 W
+e cu/10 transport-belt 12,34 W
+e cu/11 underground-belt 11,34 W ug=in
+e cu/12 underground-belt 9,34 W ug=out
+e cu/13 underground-belt 8,34 W ug=in
+e cu/14 underground-belt 4,34 W ug=out
+e cu/15 transport-belt 3,34 S
+e cu/16 transport-belt 3,35 S
+e cu/17 transport-belt 3,36 S
+e cu/18 transport-belt 3,37 S
+e cu/19 transport-belt 3,38 S
+e cu/20 transport-belt 3,39 S
+e cu/21 transport-belt 3,40 S
+e cu/22 transport-belt 3,41 S
+e cu/23 transport-belt 3,42 S
+e cu/24 transport-belt 3,43 S
+e cu/25 transport-belt 3,44 S
+e cu/26 transport-belt 3,45 E
+e cu/27 transport-belt 4,45 E
+e cu/28 transport-belt 5,45 E
+e cu/29 transport-belt 6,45 E
+e g3/h/hin fast-inserter 16,41 S
+e g3/h/hout fast-inserter 18,41
+e g3/m/m/m assembling-machine-1 17,39 recipe=iron-gear-wheel
+e inj/1 transport-belt 19,33 S
+e inj/2 transport-belt 19,34 S
+e inj/3 transport-belt 19,35 S
+e inj/4 transport-belt 19,36 S
+e inj/5 transport-belt 19,37 S
+e inj/6 transport-belt 19,38 S
+e inj/7 transport-belt 19,39 S
+e inj/8 transport-belt 19,40 S
+e inj/9 transport-belt 19,41 S
+e ins2/c/m/m passive-provider-chest 33,49 S
+e ins2/h/far long-handed-inserter 32,44
+e ins2/h/near inserter 34,44
+e ins2/h/near2 inserter 33,44
+e ins2/h/out inserter 33,48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"inserter","type":"item"}}'
+e ins2/m/m/m assembling-machine-1 33,46 S recipe=inserter
+e links/1 transport-belt 29,36 E
+e links/2 transport-belt 30,36 E
+e links/3 transport-belt 31,36 E
+e links/4 inserter 32,36 W
+e links/5 transport-belt 37,36 W
+e links/6 transport-belt 36,36 W
+e links/7 transport-belt 35,36 W
+e links/8 inserter 34,36 E
+e links/9 transport-belt 21,49 E
+e links/10 transport-belt 22,49 E
+e links/11 transport-belt 23,49 E
+e links/12 inserter 24,49 W
+e links/13 transport-belt 37,49 W
+e links/14 transport-belt 36,49 W
+e links/15 transport-belt 35,49 W
+e links/16 inserter 34,49 E
+e links/17 transport-belt 29,49 W
+e links/18 transport-belt 28,49 W
+e links/19 transport-belt 27,49 W
+e links/20 inserter 26,49 E
+e long/h/near long-handed-inserter 22,44
+e long/h/near2 long-handed-inserter 20,44
+e long/h/out inserter 21,48 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":30,"first_signal":{"name":"long-handed-inserter","type":"item"}}'
+e long/m/m/m assembling-machine-1 21,46 S recipe=long-handed-inserter
+e p3/p/hand inserter 23,46 E
+e split/h/far long-handed-inserter 30,41 S
+e split/h/near inserter 28,41 S
+e split/h/out inserter 29,37 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":10,"first_signal":{"name":"splitter","type":"item"}}'
+e split/m/m/m assembling-machine-1 29,39 recipe=splitter
+e ug/h/near inserter 36,41 S
+e ug/h/near2 inserter 38,41 S
+e ug/h/out inserter 37,37 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"underground-belt","type":"item"}}'
+e ug/m/m/m assembling-machine-1 37,39 recipe=underground-belt

@@ -1,0 +1,5 @@
+# the second roboport, between the smelters and the iron, and two coal pits in its reach
+import Dock, Pit from "early.fk"
+dock = Dock @(18, 57)
+coal = Pit<ore=coal> @(35, 58)
+coal2 = Pit<ore=coal> @(41, 60)

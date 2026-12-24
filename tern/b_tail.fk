@@ -1,0 +1,2 @@
+# the mall's last makers, fed from the east (ents_gen.py)
+l = Literal<file="ents/malltail.ent"> @(0, 0)

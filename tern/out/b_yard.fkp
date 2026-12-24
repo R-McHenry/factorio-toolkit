@@ -1,0 +1,397 @@
+fkp 3 b_yard
+inst acid module origin 100,46 rot 2 box -1,-1,1,1
+inst acid/m literal origin 100,46 rot 2
+inst adv module origin 96,38 rot 3 box 0,0,0,1
+inst adv/h literal origin 96,38 rot 3
+inst b1 module origin 100,37 rot 2 box -1,-1,1,1
+inst b1/m literal origin 100,37 rot 2
+inst b2 module origin 108,37 rot 2 box -1,-1,1,1
+inst b2/m literal origin 108,37 rot 2
+inst c literal origin 0,0 rot 0
+inst exp module origin 108,46 rot 2 box -1,-1,1,1
+inst exp/m literal origin 108,46 rot 2
+inst gas module origin 106,51 rot 0 box 0,0,0,0
+inst gas/p literal origin 106,51 rot 0
+inst h literal origin 0,0 rot 0
+inst i literal origin 0,0 rot 0
+inst mine module origin 112,45 rot 0 box -1,-1,1,1
+inst mine/m literal origin 112,45 rot 0
+inst minec module origin 125,43 rot 0 box 0,0,0,0
+inst minec/m literal origin 125,43 rot 0
+inst p literal origin 0,0 rot 0
+inst pu1 module origin 113,37 rot 2 box -1,-1,1,1
+inst pu1/m literal origin 113,37 rot 2
+inst pu2 module origin 119,37 rot 2 box -1,-1,1,1
+inst pu2/m literal origin 119,37 rot 2
+inst s literal origin 0,0 rot 0
+inst sul module origin 104,46 rot 2 box -1,-1,1,1
+inst sul/m literal origin 104,46 rot 2
+inst w literal origin 0,0 rot 0
+inst wat module origin 126,49 rot 0 box 0,0,0,0
+inst wat/p literal origin 126,49 rot 0
+net acid
+net gas
+net water
+cover power
+cover stands
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p0 +power/p5
+w 0 copper +power/p0 +power/p6
+w 0 copper +power/p1 +power/p4
+w 0 copper +power/p3 +power/p4
+w 0 copper +power/p5 +power/p9
+w 0 copper +power/p6 +stands/p327
+w 0 copper +power/p7 +power/p8
+w 0 copper +power/p8 +power/p9
+w 0 copper +stands/p280 +stands/p309
+w 0 copper +stands/p280 +stands/p325
+w 0 copper +stands/p294 +stands/p309
+w 0 copper +stands/p322 +stands/p325
+w 0 copper +stands/p323 +stands/p327
+w 0 copper +stands/p323 +stands/p328
+w 0 copper +stands/p324 +stands/p326
+w 0 copper +stands/p324 +stands/p327
+w 0 copper +stands/p326 +stands/p371
+e +power/p0 small-electric-pole 110,43 power=0
+e +power/p1 small-electric-pole 98,37 power=0
+e +power/p2 small-electric-pole 106,37 power=0
+e +power/p3 small-electric-pole 104,44 power=0
+e +power/p4 small-electric-pole 102,43 power=0
+e +power/p5 small-electric-pole 116,39 power=0
+e +power/p6 small-electric-pole 110,46 power=0
+e +power/p7 small-electric-pole 126,42 power=0
+e +power/p8 small-electric-pole 124,41 power=0
+e +power/p9 small-electric-pole 121,35 power=0
+e +stands/p280 small-electric-pole 89,31
+e +stands/p294 medium-electric-pole 93,25
+e +stands/p297 medium-electric-pole 104,25
+e +stands/p299 medium-electric-pole 111,25
+e +stands/p301 medium-electric-pole 119,25
+e +stands/p309 medium-electric-pole 92,29
+e +stands/p322 small-electric-pole 89,39
+e +stands/p323 small-electric-pole 101,52
+e +stands/p324 small-electric-pole 114,53
+e +stands/p325 small-electric-pole 89,35
+e +stands/p326 small-electric-pole 121,53
+e +stands/p327 small-electric-pole 108,52
+e +stands/p328 small-electric-pole 94,52
+e +stands/p371 small-electric-pole 122,55
+e acid/m/m chemical-plant 100,46 S recipe=sulfuric-acid
+e adv/h/2 storage-chest 97,38 W
+e adv/h/hand inserter 96,38 W connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"advanced-circuit","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"advanced-circuit","type":"item"}}' use_filters=true
+e b1/m/m chemical-plant 100,37 S recipe=battery
+e b2/m/m chemical-plant 108,37 S recipe=battery
+e c/1 transport-belt 93,40
+e c/2 underground-belt 93,39 E ug=in
+e c/3 underground-belt 96,39 E ug=out
+e c/4 transport-belt 97,39 S
+e c/5 transport-belt 97,40 S
+e exp/m/m chemical-plant 108,46 S recipe=explosives
+e gas/p/1 pipe 106,51
+e h/1 inserter 100,39 S
+e h/2 long-handed-inserter 99,39 S
+e h/3 long-handed-inserter 100,35 S
+e h/4 inserter 108,39 S
+e h/5 long-handed-inserter 107,39 S
+e h/6 long-handed-inserter 108,35 S
+e h/7 long-handed-inserter 100,43
+e h/8 inserter 102,46 E
+e h/9 long-handed-inserter 108,43
+e h/10 inserter 106,46 W
+e h/11 inserter 112,43
+e h/12 inserter 110,45 W
+e h/14 transport-belt 112,48 E
+e h/15 transport-belt 113,48 E
+e h/16 transport-belt 114,48 E
+e h/17 transport-belt 115,48 E
+e h/18 transport-belt 116,48 E
+e h/19 transport-belt 117,48 E
+e h/20 transport-belt 118,48 E
+e h/21 transport-belt 119,48 E
+e h/22 transport-belt 120,48 E
+e h/23 transport-belt 121,48 E
+e h/24 transport-belt 122,48 E
+e h/25 transport-belt 123,48 E
+e h/26 transport-belt 124,48 E
+e h/27 transport-belt 125,48
+e h/28 transport-belt 125,47
+e h/29 transport-belt 125,46
+e h/31 transport-belt 125,45
+e h/mineout inserter 125,44 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":400,"first_signal":{"name":"land-mine","type":"item"}}'
+e h/mineup inserter 112,47
+e i/1 transport-belt 81,49
+e i/2 transport-belt 81,48
+e i/3 transport-belt 81,47
+e i/4 transport-belt 81,46
+e i/5 transport-belt 81,45
+e i/6 transport-belt 81,44 E
+e i/7 transport-belt 82,44 E
+e i/8 underground-belt 83,44 E ug=in
+e i/9 underground-belt 86,44 E ug=out
+e i/10 transport-belt 87,44 E
+e i/11 transport-belt 88,44 E
+e i/12 transport-belt 89,44 E
+e i/13 transport-belt 90,44 E
+e i/14 underground-belt 91,44 E ug=in
+e i/15 underground-belt 93,44 E ug=out
+e i/16 transport-belt 94,44 E
+e i/17 transport-belt 95,44 E
+e i/18 transport-belt 96,44 E
+e i/19 transport-belt 97,44
+e i/20 transport-belt 97,43
+e i/21 transport-belt 97,42
+e i/22 transport-belt 96,41 E
+e i/23 transport-belt 97,41 E
+e i/24 transport-belt 98,41 E
+e i/25 transport-belt 99,41 E
+e i/26 transport-belt 100,41 E
+e i/27 transport-belt 101,41 E
+e i/28 transport-belt 102,41 E
+e i/29 transport-belt 103,41 E
+e i/30 transport-belt 104,41 E
+e i/31 transport-belt 105,41 E
+e i/32 transport-belt 106,41 E
+e i/33 transport-belt 107,41 E
+e i/34 transport-belt 108,41 E
+e i/35 transport-belt 109,41 E
+e mine/m/m assembling-machine-2 112,45 recipe=land-mine
+e minec/m/m storage-chest 125,43
+e p/1 transport-belt 123,23 E
+e p/2 transport-belt 124,23 E
+e p/3 transport-belt 125,23 S
+e p/4 transport-belt 125,24 S
+e p/5 splitter 125,25 S
+e p/6 transport-belt 125,26 S
+e p/7 transport-belt 125,27 W
+e p/8 transport-belt 124,27 W
+e p/9 transport-belt 123,27 W
+e p/10 transport-belt 122,27 W
+e p/11 transport-belt 121,27 W
+e p/12 transport-belt 120,27 W
+e p/13 transport-belt 119,27 W
+e p/14 transport-belt 118,27 W
+e p/15 transport-belt 117,27 W
+e p/16 transport-belt 116,27 W
+e p/17 transport-belt 115,27 W
+e p/18 transport-belt 114,27 W
+e p/19 transport-belt 113,27 W
+e p/20 transport-belt 112,27 W
+e p/21 transport-belt 111,27 W
+e p/22 transport-belt 110,27 W
+e p/23 transport-belt 109,27 W
+e p/24 transport-belt 108,27 W
+e p/25 transport-belt 107,27 W
+e p/26 transport-belt 106,27 W
+e p/27 transport-belt 105,27 W
+e p/28 transport-belt 104,27 W
+e p/29 transport-belt 103,27 W
+e p/30 transport-belt 102,27 W
+e p/31 transport-belt 101,27 W
+e p/32 transport-belt 100,27 W
+e p/33 transport-belt 99,27 W
+e p/34 transport-belt 98,27 W
+e p/35 transport-belt 97,27 W
+e p/36 transport-belt 96,27 W
+e p/37 transport-belt 126,26 S
+e p/38 transport-belt 126,27 S
+e p/39 transport-belt 126,28 S
+e p/40 transport-belt 126,29 S
+e p/41 transport-belt 126,30 S
+e p/42 transport-belt 126,31 S
+e p/43 transport-belt 126,32 S
+e p/44 transport-belt 126,33 S
+e p/45 transport-belt 126,34 S
+e p/46 transport-belt 126,35 S
+e p/47 transport-belt 126,36 S
+e p/48 transport-belt 126,37 S
+e p/49 transport-belt 126,38 S
+e p/50 transport-belt 126,39 S
+e p/51 transport-belt 126,40 W
+e p/52 transport-belt 125,40 W
+e p/53 transport-belt 124,40 W
+e p/54 transport-belt 123,40 W
+e p/55 transport-belt 122,40 W
+e p/56 transport-belt 121,40 W
+e p/57 transport-belt 120,40 W
+e p/58 transport-belt 119,40 W
+e p/59 transport-belt 118,40 W
+e p/60 transport-belt 117,40 W
+e p/61 transport-belt 116,40 W
+e p/62 transport-belt 115,40 W
+e p/63 transport-belt 114,40 W
+e p/64 transport-belt 113,40 W
+e p/65 transport-belt 112,40 W
+e p/66 transport-belt 111,40 W
+e p/67 transport-belt 110,40 W
+e p/68 transport-belt 109,40 W
+e p/69 transport-belt 108,40 W
+e p/70 transport-belt 107,40 W
+e p/71 transport-belt 106,40 W
+e p/72 transport-belt 105,40 W
+e p/73 transport-belt 104,40 W
+e p/74 transport-belt 103,40 W
+e p/75 transport-belt 102,40 W
+e p/76 transport-belt 101,40 W
+e p/77 transport-belt 100,40 W
+e p/78 transport-belt 99,40 W
+e pu1/m/m assembling-machine-2 113,37 S recipe=processing-unit
+e pu2/m/m assembling-machine-2 119,37 S recipe=processing-unit
+e s/1 transport-belt 85,49
+e s/2 transport-belt 85,48
+e s/3 transport-belt 85,47
+e s/4 transport-belt 85,46
+e s/5 transport-belt 85,45
+e s/6 transport-belt 85,44
+e s/7 transport-belt 85,43
+e s/8 transport-belt 85,42 E
+e s/9 transport-belt 86,42 E
+e s/10 transport-belt 87,42 E
+e s/11 transport-belt 88,42 E
+e s/12 transport-belt 89,42 E
+e s/13 transport-belt 90,42 E
+e s/14 underground-belt 91,42 E ug=in
+e s/15 underground-belt 93,42 E ug=out
+e s/16 transport-belt 94,42
+e s/17 transport-belt 94,41
+e s/18 transport-belt 94,40
+e s/19 transport-belt 94,39
+e s/20 transport-belt 94,38
+e s/21 transport-belt 94,37
+e s/22 transport-belt 94,36
+e s/23 transport-belt 94,35
+e s/24 transport-belt 94,34
+e s/25 transport-belt 93,33 E
+e s/26 transport-belt 94,33 E
+e s/27 underground-belt 95,33 E ug=in
+e s/28 underground-belt 99,33 E ug=out
+e s/29 transport-belt 100,33 E
+e s/30 transport-belt 101,33 E
+e s/31 transport-belt 102,33 E
+e s/32 transport-belt 103,33 E
+e s/33 transport-belt 104,33 E
+e s/34 transport-belt 105,33 E
+e s/35 transport-belt 106,33 E
+e s/36 transport-belt 107,33 E
+e s/37 transport-belt 108,33 E
+e s/38 transport-belt 109,33 E
+e s/39 underground-belt 110,33 E ug=in
+e s/40 underground-belt 114,33 E ug=out
+e s/41 transport-belt 115,33 E
+e s/42 transport-belt 116,33 E
+e s/43 transport-belt 117,33 E
+e s/44 transport-belt 118,33 E
+e s/45 transport-belt 119,33 E
+e s/46 transport-belt 120,33 E
+e s/47 transport-belt 121,33 E
+e s/48 transport-belt 122,33 E
+e s/49 transport-belt 123,33 E
+e s/50 transport-belt 124,33 E
+e s/51 transport-belt 125,33 S
+e s/52 transport-belt 125,34 S
+e s/53 transport-belt 125,35 S
+e s/54 transport-belt 125,36 S
+e s/55 transport-belt 125,37 S
+e s/56 transport-belt 125,38 S
+e s/57 underground-belt 125,39 S ug=in
+e s/58 underground-belt 125,41 S ug=out
+e s/59 transport-belt 125,42 W
+e s/60 transport-belt 124,42 W
+e s/61 transport-belt 123,42 W
+e s/62 transport-belt 122,42 W
+e s/63 transport-belt 121,42 W
+e s/64 transport-belt 120,42 W
+e s/65 transport-belt 119,42 W
+e s/66 transport-belt 118,42 W
+e s/67 transport-belt 117,42 W
+e s/68 transport-belt 116,42 W
+e s/69 transport-belt 115,42 W
+e s/70 transport-belt 114,42 W
+e s/71 transport-belt 113,42 W
+e s/72 transport-belt 112,42 W
+e s/73 transport-belt 111,42 W
+e sul/m/m chemical-plant 104,46 S recipe=sulfur
+e w/1 pipe-to-ground 106,-24 W
+e w/2 pipe-to-ground 116,-24 E
+e w/3 pipe-to-ground 117,-24 W
+e w/4 pipe-to-ground 126,-24 E
+e w/5 pipe 127,-24
+e w/6 pipe-to-ground 127,-23
+e w/7 pipe-to-ground 127,-13 S
+e w/8 pipe-to-ground 127,-12
+e w/9 pipe-to-ground 127,-2 S
+e w/10 pipe-to-ground 127,-1
+e w/11 pipe-to-ground 127,3 S
+e w/12 pipe 127,4
+e w/13 pipe-to-ground 127,5
+e w/14 pipe-to-ground 127,15 S
+e w/15 pipe-to-ground 127,16
+e w/16 pipe-to-ground 127,26 S
+e w/17 pipe-to-ground 127,27
+e w/18 pipe-to-ground 127,37 S
+e w/19 pipe-to-ground 127,38
+e w/20 pipe-to-ground 127,44 S
+e w/21 pipe 127,45
+e w/22 pipe-to-ground 127,46
+e w/23 pipe-to-ground 127,48 S
+e w/24 pipe 127,49
+e wat/p/1 pipe 126,49
+e ~acid/g0 pipe-to-ground 103,39 net=acid
+e ~acid/g1 pipe-to-ground 103,43 S net=acid
+e ~acid/g2 pipe-to-ground 110,38 E net=acid
+e ~acid/g3 pipe-to-ground 104,38 W net=acid
+e ~acid/g4 pipe-to-ground 113,39 net=acid
+e ~acid/g5 pipe-to-ground 113,49 S net=acid
+e ~acid/g6 pipe-to-ground 111,51 E net=acid
+e ~acid/g7 pipe-to-ground 103,51 W net=acid
+e ~acid/g8 pipe-to-ground 102,50 S net=acid
+e ~acid/g9 pipe-to-ground 102,45 net=acid
+e ~acid/g10 pipe-to-ground 120,39 W net=acid
+e ~acid/g11 pipe-to-ground 130,39 E net=acid
+e ~acid/g12 pipe-to-ground 131,40 net=acid
+e ~acid/g13 pipe-to-ground 131,49 S net=acid
+e ~acid/g14 pipe-to-ground 130,50 E net=acid
+e ~acid/g15 pipe-to-ground 120,50 W net=acid
+e ~acid/g16 pipe-to-ground 119,50 E net=acid
+e ~acid/g17 pipe-to-ground 114,50 W net=acid
+e ~acid/p0 pipe 101,39 E net=acid
+e ~acid/p1 pipe 102,39 E net=acid
+e ~acid/p2 pipe 102,38 E net=acid
+e ~acid/p3 pipe 103,38 E net=acid
+e ~acid/p4 pipe 103,44 E net=acid
+e ~acid/p5 pipe 102,44 E net=acid
+e ~acid/p6 pipe 101,44 E net=acid
+e ~acid/p7 pipe 109,39 E net=acid
+e ~acid/p8 pipe 110,39 E net=acid
+e ~acid/p9 pipe 111,39 E net=acid
+e ~acid/p10 pipe 111,38 E net=acid
+e ~acid/p11 pipe 113,50 E net=acid
+e ~acid/p12 pipe 112,50 E net=acid
+e ~acid/p13 pipe 112,51 E net=acid
+e ~acid/p14 pipe 102,51 E net=acid
+e ~acid/p15 pipe 119,39 E net=acid
+e ~acid/p16 pipe 131,39 E net=acid
+e ~acid/p17 pipe 131,50 E net=acid
+e ~gas/p0 pipe 103,48 E net=gas
+e ~gas/p1 pipe 103,49 E net=gas
+e ~gas/p2 pipe 103,50 E net=gas
+e ~gas/p3 pipe 104,50 E net=gas
+e ~gas/p4 pipe 105,50 E net=gas
+e ~gas/p5 pipe 106,50 E net=gas
+e ~water/g0 pipe-to-ground 111,49 W net=water
+e ~water/g1 pipe-to-ground 121,49 E net=water
+e ~water/g2 pipe-to-ground 106,48 W net=water
+e ~water/g3 pipe-to-ground 108,48 E net=water
+e ~water/g4 pipe-to-ground 101,49 W net=water
+e ~water/g5 pipe-to-ground 108,49 E net=water
+e ~water/p0 pipe 109,48 E net=water
+e ~water/p1 pipe 109,49 E net=water
+e ~water/p2 pipe 110,49 E net=water
+e ~water/p3 pipe 122,49 E net=water
+e ~water/p4 pipe 123,49 E net=water
+e ~water/p5 pipe 124,49 E net=water
+e ~water/p6 pipe 125,49 E net=water
+e ~water/p7 pipe 105,48 E net=water
+e ~water/p8 pipe 101,48 E net=water
+e ~water/p9 pipe 100,48 E net=water
+e ~water/p10 pipe 100,49 E net=water

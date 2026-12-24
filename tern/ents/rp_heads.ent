@@ -1,0 +1,13 @@
+# the parts block's heads: a long hand that takes steel over the yard's belts, the coal's hand and the plastic's
+st: long-handed-inserter 127,35 W filters='[{"index":1,"name":"steel-plate","quality":"normal","comparator":"="}]' use_filters=true
+sb: transport-belt 129,35 S
+co: fast-inserter 144,48 N
+pl: fast-inserter 146,50 W
+pl2: fast-inserter 146,51 W
+b0: transport-belt 147,46 S
+b1: transport-belt 147,47 S
+b2: transport-belt 147,48 S
+b3: transport-belt 147,49 S
+b4: transport-belt 147,50 S
+b5: transport-belt 147,51 S
+b6: transport-belt 147,52 S

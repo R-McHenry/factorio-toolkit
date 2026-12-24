@@ -1,0 +1,14 @@
+fkp 3 b_gas2
+inst from module origin 91,40 rot 0 box 0,0,0,0
+inst from/p literal origin 91,40 rot 0
+inst to module origin 88,30 rot 0 box 0,0,0,0
+inst to/p literal origin 88,30 rot 0
+net gas
+e from/p/1 pipe 91,40
+e to/p/1 pipe 88,30
+e ~gas/g0 pipe-to-ground 91,31 net=gas
+e ~gas/g1 pipe-to-ground 91,38 S net=gas
+e ~gas/p0 pipe 89,30 S net=gas
+e ~gas/p1 pipe 90,30 S net=gas
+e ~gas/p2 pipe 91,30 S net=gas
+e ~gas/p3 pipe 91,39 S net=gas

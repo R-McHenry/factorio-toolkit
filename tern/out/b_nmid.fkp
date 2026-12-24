@@ -1,0 +1,25 @@
+fkp 3 b_nmid
+inst g1 module origin 24,-46 rot 0 box -1,-1,0,0
+inst g1/m literal origin 24,-46 rot 0
+inst g2 module origin 32,-46 rot 0 box -1,-1,0,0
+inst g2/m literal origin 32,-46 rot 0
+inst g3 module origin 40,-49 rot 0 box -1,-1,0,0
+inst g3/m literal origin 40,-49 rot 0
+inst g4 module origin 28,-42 rot 0 box -1,-1,0,0
+inst g4/m literal origin 28,-42 rot 0
+inst g5 module origin 36,-42 rot 0 box -1,-1,0,0
+inst g5/m literal origin 36,-42 rot 0
+inst g6 module origin 57,-44 rot 0 box -1,-1,0,0
+inst g6/m literal origin 57,-44 rot 0
+inst g7 module origin 70,-42 rot 0 box -1,-1,0,0
+inst g7/m literal origin 70,-42 rot 0
+inst g8 module origin 82,-38 rot 0 box -1,-1,0,0
+inst g8/m literal origin 82,-38 rot 0
+e g1/m/m gun-turret 24,-46
+e g2/m/m gun-turret 32,-46
+e g3/m/m gun-turret 40,-49
+e g4/m/m gun-turret 28,-42
+e g5/m/m gun-turret 36,-42
+e g6/m/m gun-turret 57,-44
+e g7/m/m gun-turret 70,-42
+e g8/m/m gun-turret 82,-38

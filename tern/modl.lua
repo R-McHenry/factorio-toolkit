@@ -1,0 +1,1 @@
+local s=game.surfaces.nauvis local m=s.find_entities_filtered{type="assembling-machine",position={91.5,14.5}}[1] rcon.print(m.name.." "..serpent.line(m.get_module_inventory().get_contents()).." speed "..m.crafting_speed.." proxies "..s.count_entities_filtered{name="item-request-proxy"})

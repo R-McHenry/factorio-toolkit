@@ -1,0 +1,12 @@
+# grenades where coal and iron pass on belts, straight into the military packs: by robots they were two hundred and fifty
+# trips of coal from fifty tiles off. Robots bring the rounds and the walls
+import Assembler from "machines.fk"
+h = Literal<file="ents/mil.ent"> @(0, 0)
+g = Assembler<entity=assembling-machine-1, recipe=grenade> @(11, 54)
+m = Assembler<entity=assembling-machine-1, recipe=military-science-pack> @(11, 50)
+rq = Literal<file="ents/milreq.ent"> @(0, 0)
+set hi: use_filters = true
+set hi: filters = [{index: 1, name: iron-plate, quality: normal, comparator: "="}]
+set po: connect_to_logistic_network = true
+set po: logistic_condition = {first_signal: {type: item, name: military-science-pack}, comparator: "<", constant: 170}
+set ra: request_filters = {sections: [{index: 1, filters: [{index: 1, name: piercing-rounds-magazine, quality: normal, comparator: "=", count: 10}, {index: 2, name: stone-wall, quality: normal, comparator: "=", count: 20}]}]}

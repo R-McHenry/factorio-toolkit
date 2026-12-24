@@ -1,0 +1,212 @@
+fkp 3 b_ncu
+inst coal literal origin 0,0 rot 0
+inst east stack origin 137,60 rot 0
+inst east/0 module origin 137,60 rot 0 box 0,-1,5,0
+inst east/0/c literal origin 137,60 rot 0
+inst east/0/f module origin 140,60 rot 0 box -1,-1,0,0
+inst east/0/f/m literal origin 140,60 rot 0
+inst east/1 module origin 137,58 rot 0 box 0,-1,5,0
+inst east/1/c literal origin 137,58 rot 0
+inst east/1/f module origin 140,58 rot 0 box -1,-1,0,0
+inst east/1/f/m literal origin 140,58 rot 0
+inst east/2 module origin 137,56 rot 0 box 0,-1,5,0
+inst east/2/c literal origin 137,56 rot 0
+inst east/2/f module origin 140,56 rot 0 box -1,-1,0,0
+inst east/2/f/m literal origin 140,56 rot 0
+inst east/3 module origin 137,54 rot 0 box 0,-1,5,0
+inst east/3/c literal origin 137,54 rot 0
+inst east/3/f module origin 140,54 rot 0 box -1,-1,0,0
+inst east/3/f/m literal origin 140,54 rot 0
+inst east/4 module origin 137,52 rot 0 box 0,-1,5,0
+inst east/4/c literal origin 137,52 rot 0
+inst east/4/f module origin 140,52 rot 0 box -1,-1,0,0
+inst east/4/f/m literal origin 140,52 rot 0
+inst east/5 module origin 137,50 rot 0 box 0,-1,5,0
+inst east/5/c literal origin 137,50 rot 0
+inst east/5/f module origin 140,50 rot 0 box -1,-1,0,0
+inst east/5/f/m literal origin 140,50 rot 0
+inst east/6 module origin 137,48 rot 0 box 0,-1,5,0
+inst east/6/c literal origin 137,48 rot 0
+inst east/6/f module origin 140,48 rot 0 box -1,-1,0,0
+inst east/6/f/m literal origin 140,48 rot 0
+inst east/7 module origin 137,46 rot 0 box 0,-1,5,0
+inst east/7/c literal origin 137,46 rot 0
+inst east/7/f module origin 140,46 rot 0 box -1,-1,0,0
+inst east/7/f/m literal origin 140,46 rot 0
+inst east/8 module origin 137,44 rot 0 box 0,-1,5,0
+inst east/8/c literal origin 137,44 rot 0
+inst east/8/f module origin 140,44 rot 0 box -1,-1,0,0
+inst east/8/f/m literal origin 140,44 rot 0
+inst east/9 module origin 137,42 rot 0 box 0,-1,5,0
+inst east/9/c literal origin 137,42 rot 0
+inst east/9/f module origin 140,42 rot 0 box -1,-1,0,0
+inst east/9/f/m literal origin 140,42 rot 0
+inst east/10 module origin 137,40 rot 0 box 0,-1,5,0
+inst east/10/c literal origin 137,40 rot 0
+inst east/10/f module origin 140,40 rot 0 box -1,-1,0,0
+inst east/10/f/m literal origin 140,40 rot 0
+inst east/11 module origin 137,38 rot 0 box 0,-1,5,0
+inst east/11/c literal origin 137,38 rot 0
+inst east/11/f module origin 140,38 rot 0 box -1,-1,0,0
+inst east/11/f/m literal origin 140,38 rot 0
+inst m1 stack origin 21,-212 rot 2
+inst m1/0 module origin 21,-212 rot 2 box -3,-6,3,0
+inst m1/0/c literal origin 21,-212 rot 2
+inst m1/1 module origin 21,-219 rot 2 box -3,-6,3,0
+inst m1/1/c literal origin 21,-219 rot 2
+inst m2 stack origin 28,-212 rot 2
+inst m2/0 module origin 28,-212 rot 2 box -3,-6,3,0
+inst m2/0/c literal origin 28,-212 rot 2
+inst m2/1 module origin 28,-219 rot 2 box -3,-6,3,0
+inst m2/1/c literal origin 28,-219 rot 2
+inst ore literal origin 0,0 rot 0
+inst out literal origin 0,0 rot 0
+inst poles literal origin 0,0 rot 0
+inst west stack origin 137,60 rot 0
+inst west/0 module origin 137,60 rot 0 box -5,-1,-1,0
+inst west/0/c literal origin 137,60 rot 0
+inst west/0/f module origin 135,60 rot 0 box -1,-1,0,0
+inst west/0/f/m literal origin 135,60 rot 0
+inst west/1 module origin 137,58 rot 0 box -5,-1,-1,0
+inst west/1/c literal origin 137,58 rot 0
+inst west/1/f module origin 135,58 rot 0 box -1,-1,0,0
+inst west/1/f/m literal origin 135,58 rot 0
+inst west/2 module origin 137,56 rot 0 box -5,-1,-1,0
+inst west/2/c literal origin 137,56 rot 0
+inst west/2/f module origin 135,56 rot 0 box -1,-1,0,0
+inst west/2/f/m literal origin 135,56 rot 0
+inst west/3 module origin 137,54 rot 0 box -5,-1,-1,0
+inst west/3/c literal origin 137,54 rot 0
+inst west/3/f module origin 135,54 rot 0 box -1,-1,0,0
+inst west/3/f/m literal origin 135,54 rot 0
+inst west/4 module origin 137,52 rot 0 box -5,-1,-1,0
+inst west/4/c literal origin 137,52 rot 0
+inst west/4/f module origin 135,52 rot 0 box -1,-1,0,0
+inst west/4/f/m literal origin 135,52 rot 0
+inst west/5 module origin 137,50 rot 0 box -5,-1,-1,0
+inst west/5/c literal origin 137,50 rot 0
+inst west/5/f module origin 135,50 rot 0 box -1,-1,0,0
+inst west/5/f/m literal origin 135,50 rot 0
+inst west/6 module origin 137,48 rot 0 box -5,-1,-1,0
+inst west/6/c literal origin 137,48 rot 0
+inst west/6/f module origin 135,48 rot 0 box -1,-1,0,0
+inst west/6/f/m literal origin 135,48 rot 0
+inst west/7 module origin 137,46 rot 0 box -5,-1,-1,0
+inst west/7/c literal origin 137,46 rot 0
+inst west/7/f module origin 135,46 rot 0 box -1,-1,0,0
+inst west/7/f/m literal origin 135,46 rot 0
+inst west/8 module origin 137,44 rot 0 box -5,-1,-1,0
+inst west/8/c literal origin 137,44 rot 0
+inst west/8/f module origin 135,44 rot 0 box -1,-1,0,0
+inst west/8/f/m literal origin 135,44 rot 0
+inst west/9 module origin 137,42 rot 0 box -5,-1,-1,0
+inst west/9/c literal origin 137,42 rot 0
+inst west/9/f module origin 135,42 rot 0 box -1,-1,0,0
+inst west/9/f/m literal origin 135,42 rot 0
+inst west/10 module origin 137,40 rot 0 box -5,-1,-1,0
+inst west/10/c literal origin 137,40 rot 0
+inst west/10/f module origin 135,40 rot 0 box -1,-1,0,0
+inst west/10/f/m literal origin 135,40 rot 0
+inst west/11 module origin 137,38 rot 0 box -5,-1,-1,0
+inst west/11/c literal origin 137,38 rot 0
+inst west/11/f module origin 135,38 rot 0 box -1,-1,0,0
+inst west/11/f/m literal origin 135,38 rot 0
+net east/mate0.0
+net east/mate0.1
+net east/mate0.2
+net east/mate0.3
+net east/mate0.4
+net east/mate0.5
+net east/mate0.6
+net east/mate0.7
+net east/mate0.8
+net east/mate0.9
+net east/mate0.10
+net m1/mate0.0
+net m2/mate0.0
+net west/mate0.0
+net west/mate0.1
+net west/mate0.2
+net west/mate0.3
+net west/mate0.4
+net west/mate0.5
+net west/mate0.6
+net west/mate0.7
+net west/mate0.8
+net west/mate0.9
+net west/mate0.10
+cover power
+cover stands
+w 0 copper +power/p15 m2/0/c/p
+w 0 copper +power/p15 poles/1
+w 0 copper +stands/poles_4 poles/3
+w 0 copper m1/0/c/p m1/1/c/p
+w 0 copper m1/0/c/p m2/0/c/p
+w 0 copper m1/1/c/p m2/1/c/p
+w 0 copper poles/1 poles/2
+w 0 copper poles/2 poles/3
+e +power/p15 small-electric-pole 29,-205 power=0
+e +stands/poles_4 small-electric-pole 30,-177
+e m1/0/c/1 transport-belt 21,-212 S
+e m1/0/c/2 transport-belt 21,-211 S
+e m1/0/c/3 transport-belt 21,-210 S
+e m1/0/c/4 transport-belt 21,-209 S
+e m1/0/c/5 transport-belt 21,-208 S
+e m1/0/c/6 transport-belt 21,-207 S
+e m1/0/c/7 transport-belt 21,-206 S
+e m1/0/c/p small-electric-pole 20,-209 S
+e m1/1/c/4 transport-belt 21,-216 S
+e m1/1/c/5 transport-belt 21,-215 S
+e m1/1/c/6 transport-belt 21,-214 S
+e m1/1/c/7 transport-belt 21,-213 S
+e m1/1/c/p small-electric-pole 20,-216 S
+e m2/0/c/1 transport-belt 28,-212 S
+e m2/0/c/2 transport-belt 28,-211 S
+e m2/0/c/3 transport-belt 28,-210 S
+e m2/0/c/4 transport-belt 28,-209 S
+e m2/0/c/5 transport-belt 28,-208 S
+e m2/0/c/6 transport-belt 28,-207 S
+e m2/0/c/7 transport-belt 28,-206 S
+e m2/0/c/p small-electric-pole 27,-209 S
+e m2/1/c/4 transport-belt 28,-216 S
+e m2/1/c/5 transport-belt 28,-215 S
+e m2/1/c/6 transport-belt 28,-214 S
+e m2/1/c/7 transport-belt 28,-213 S
+e m2/1/c/p small-electric-pole 27,-216 S
+e ore/1 transport-belt 21,-205 S
+e ore/2 transport-belt 21,-204 S
+e ore/3 transport-belt 21,-203 E
+e ore/4 transport-belt 22,-203 E
+e ore/5 transport-belt 23,-203 E
+e ore/6 transport-belt 24,-203 E
+e ore/7 transport-belt 25,-203 E
+e ore/8 transport-belt 26,-203 E
+e ore/9 transport-belt 27,-203 E
+e ore/10 transport-belt 28,-205 S
+e ore/11 transport-belt 28,-204 S
+e ore/12 transport-belt 28,-203 S
+e ore/13 transport-belt 28,-202 S
+e ore/14 transport-belt 28,-201 S
+e ore/15 transport-belt 28,-200 S
+e ore/16 transport-belt 28,-199 S
+e ore/17 transport-belt 28,-198 S
+e ore/18 transport-belt 28,-197 S
+e ore/19 transport-belt 28,-196 S
+e ore/20 transport-belt 28,-195 S
+e ore/21 transport-belt 28,-194 S
+e ore/22 transport-belt 28,-193 S
+e ore/23 transport-belt 28,-192 S
+e ore/24 transport-belt 28,-191 S
+e ore/25 transport-belt 28,-190 S
+e ore/26 transport-belt 28,-189 S
+e ore/27 transport-belt 28,-188 S
+e ore/28 transport-belt 28,-187 S
+e ore/29 transport-belt 28,-186 S
+e ore/30 transport-belt 28,-185 S
+e ore/31 transport-belt 28,-184 S
+e ore/32 transport-belt 28,-183 S
+e ore/33 transport-belt 28,-182 S
+e ore/34 transport-belt 28,-181 S
+e poles/1 small-electric-pole 30,-198
+e poles/2 small-electric-pole 30,-191
+e poles/3 small-electric-pole 30,-184

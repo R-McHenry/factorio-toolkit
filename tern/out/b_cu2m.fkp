@@ -1,0 +1,51 @@
+fkp 3 b_cu2m
+inst row literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +stands/p45 +stands/p78
+w 0 copper +stands/p45 row/23
+w 0 copper +stands/p64 +stands/p65
+w 0 copper +stands/p64 +stands/p78
+w 0 copper +stands/p65 +stands/p79
+w 0 copper +stands/p68 +stands/p79
+w 0 copper +stands/p68 +stands/p122
+e +stands/p44 medium-electric-pole -36,17
+e +stands/p45 medium-electric-pole -47,23
+e +stands/p64 small-electric-pole -50,35
+e +stands/p65 small-electric-pole -43,35
+e +stands/p68 small-electric-pole -33,39
+e +stands/p78 small-electric-pole -52,28
+e +stands/p79 small-electric-pole -36,37
+e +stands/p122 small-electric-pole -33,37
+e row/1 transport-belt -55,27 E
+e row/2 transport-belt -54,27 E
+e row/3 transport-belt -53,27 E
+e row/4 transport-belt -52,27 E
+e row/5 transport-belt -51,27 E
+e row/6 transport-belt -50,27 E
+e row/7 transport-belt -49,27 E
+e row/8 electric-mining-drill -54,25 S resource=copper-ore
+e row/9 electric-mining-drill -54,29 resource=copper-ore
+e row/10 electric-mining-drill -50,25 S resource=copper-ore
+e row/11 electric-mining-drill -50,29 resource=copper-ore
+e row/12 transport-belt -48,27 E
+e row/13 transport-belt -47,27 E
+e row/14 transport-belt -46,27 E
+e row/15 transport-belt -45,27 E
+e row/16 transport-belt -44,27 E
+e row/17 transport-belt -43,27 E
+e row/18 transport-belt -42,27 E
+e row/19 electric-mining-drill -47,25 S resource=copper-ore
+e row/20 electric-mining-drill -47,29 resource=copper-ore
+e row/21 electric-mining-drill -43,25 S resource=copper-ore
+e row/22 electric-mining-drill -43,29 resource=copper-ore
+e row/23 small-electric-pole -45,28
+e row/24 transport-belt -41,27 E
+e row/25 transport-belt -40,27 E
+e row/26 transport-belt -39,27 S
+e row/27 transport-belt -39,28 S
+e row/28 transport-belt -39,29 S
+e row/29 transport-belt -39,30 S
+e row/30 transport-belt -39,31 S
+e row/31 transport-belt -39,32 S
+e row/32 transport-belt -39,33 S

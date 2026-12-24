@@ -1,0 +1,8 @@
+# the blue packs: six machines either side of the parts belt (y=-2) and the sulfur belt (y=-3)
+import RowMake from "science.fk"
+param mk = assembling-machine-1
+param n = 6
+u = Literal<file="ents/blue_u.ent"> @(0, 0)
+o = Literal<file="ents/blue_o.ent"> @(0, 0)
+north = Stack<cell=RowMake, entity=$mk, recipe=chemical-science-pack, dir=W, n=$n, along=e> @(86, -6)
+south = Stack<cell=RowMake, entity=$mk, recipe=chemical-science-pack, dir=E, n=$n, along=w> @(86, 1, rot 2)

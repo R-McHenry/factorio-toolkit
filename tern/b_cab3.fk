@@ -1,0 +1,5 @@
+# a third cable maker beside the advanced circuits' two: eleven makers of the second kind eat three hundred and thirty cables a minute,
+# with modules four hundred and sixty, and two makers' far hands bring copper for two hundred and ninety
+import Assembler from "machines.fk"
+h = Literal<file="ents/farone.ent"> @(94, 27, rot 2)
+m = Assembler<entity=assembling-machine-2, recipe=copper-cable> @(94, 27)

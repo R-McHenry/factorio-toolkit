@@ -1,0 +1,66 @@
+fkp 3 b_wfe
+inst m1 stack origin -154,73 rot 2
+inst m1/0 module origin -154,73 rot 2 box -3,-6,3,0
+inst m1/0/c literal origin -154,73 rot 2
+inst m1/1 module origin -154,80 rot 2 box -3,-6,3,0
+inst m1/1/c literal origin -154,80 rot 2
+inst m2 stack origin -145,73 rot 2
+inst m2/0 module origin -145,73 rot 2 box -3,-6,3,0
+inst m2/0/c literal origin -145,73 rot 2
+inst m2/1 module origin -145,80 rot 2 box -3,-6,3,0
+inst m2/1/c literal origin -145,80 rot 2
+inst ore literal origin 0,0 rot 0
+inst poles literal origin 0,0 rot 0
+net m1/mate0.0
+net m2/mate0.0
+cover power
+cover stands
+w 0 copper +power/p1 +stands/p116
+w 0 copper +power/p1 poles/17
+w 0 copper +stands/poles_16 poles/17
+e +power/p1 small-electric-pole -39,85 power=0
+e +stands/p116 small-electric-pole -33,81
+e +stands/poles_16 small-electric-pole -45,89
+e ore/120 transport-belt -41,90 E
+e ore/121 transport-belt -40,90 E
+e ore/122 transport-belt -39,90 E
+e ore/123 transport-belt -38,90 E
+e ore/124 transport-belt -37,90 E
+e ore/125 transport-belt -36,90 E
+e ore/126 transport-belt -35,90 E
+e ore/127 transport-belt -34,90 E
+e ore/128 transport-belt -33,90 E
+e ore/129 transport-belt -32,90 E
+e ore/130 transport-belt -31,90 E
+e ore/131 transport-belt -30,90 E
+e ore/132 transport-belt -29,90 E
+e ore/133 transport-belt -28,90 E
+e ore/134 transport-belt -27,90 E
+e ore/135 transport-belt -26,90 E
+e ore/136 transport-belt -25,90 E
+e ore/137 transport-belt -24,90 E
+e ore/138 transport-belt -23,90 E
+e ore/139 transport-belt -22,90 E
+e ore/140 transport-belt -21,90 E
+e ore/141 transport-belt -20,90 E
+e ore/142 transport-belt -19,90 E
+e ore/143 transport-belt -18,90 E
+e ore/144 transport-belt -17,90 E
+e ore/145 transport-belt -16,90 E
+e ore/146 transport-belt -15,90 E
+e ore/147 splitter -14,91 E
+e ore/148 transport-belt -13,90
+e ore/149 transport-belt -13,89
+e ore/150 transport-belt -13,88
+e ore/151 transport-belt -13,91 E
+e ore/152 transport-belt -12,91 E
+e ore/153 transport-belt -11,91 E
+e ore/154 transport-belt -10,91 E
+e ore/155 transport-belt -9,91 E
+e ore/156 transport-belt -8,91 E
+e ore/157 transport-belt -7,91 E
+e ore/158 transport-belt -6,91
+e ore/159 transport-belt -6,90
+e ore/160 transport-belt -6,89
+e ore/161 transport-belt -6,88
+e poles/17 small-electric-pole -38,89

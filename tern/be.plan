@@ -1,0 +1,1848 @@
+# tern.plan (written by make_plan.py)
+from start
+# -- power first. Two boilers make steam on the kit's spare turbines before the first minute, on two
+# grids, the roboport's and the makers'; the reactor stands on its exchangers and is warm at 2m45s
+# ten of the port's forty robots move into the spider before anything is ordered: from its trunk each places
+# twelve parts a minute where it stands, from a port one or two. Both its roboports are full with twenty
+cut @10,14 medium-electric-pole @14,14 medium-electric-pole copper
+cut @10,18 medium-electric-pole @14,18 medium-electric-pole copper
+makers: paste out/o_makers.fkp @0,0 ghosts
+paste out/p_cable.fkp @12,-7 ghosts
+paste out/p_boiler.fkp @12,-4 ghosts
+paste out/p_furnace.fkp @12,-1 ghosts
+plant: paste out/o_plant.fkp @0,0 ghosts
+carry uranium-fuel-cell 1 in @-21,-17
+paste out/f_boil_b.fkp @0,0 ghosts
+paste out/f_boil_a.fkp @0,0 ghosts
+[ when made stone-furnace >= 2
+  kilns: paste out/o_kilns.fkp @0,0 ghosts
+  when made stone-furnace >= 4
+  paste out/f_kilns_fe.fkp @0,0 ghosts
+]
+# -- the first iron line: the spider takes its parts in its own trunk and its ten robots build it
+# where it stands. Burner drills and furnaces need no grid, so this does not wait for steam
+[ game --file spider.lua requests construction-robot=20 transport-belt=80 burner-mining-drill=10 inserter=22 medium-electric-pole=8 coal=100 roboport=1 storage-chest=3
+  game --file spider.lua requests stone-furnace=20
+  when made stone-furnace >= 28
+  at +4s
+  # the coal pit first, then the line: the spider's robots do both, the first roboport's stay home
+  game --file spider.lua go 30,57
+  at +3s
+  south: paste out/o_south.fkp @0,0 ghosts
+  paste out/f_pit.fkp @0,0 ghosts
+  at +10s
+  game --file clear.lua -15,65,5,88
+  line: paste out/o_kilnline.fkp @0,0 ghosts
+  game --file spider.lua go -9,72
+  paste out/f_line.fkp @0,0 ghosts
+  at +45s
+  # its robots refuel the line from its trunk, which logistic robots keep in coal
+  game --file spider.lua go -6,66
+  game --file spider.lua requests clear trash=yes coal=150 construction-robot=20
+  # (and from here it reaches the first iron column's site too: ten robots a few tiles from their work
+  # place more than the network's forty from their ports)
+  when built coal
+  game --file spider.lua requests transport-belt=53 inserter=24 stone-furnace=12 electric-mining-drill=8 small-electric-pole=2 medium-electric-pole=4
+  game --file spider.lua go -13,64
+]
+# (until the electric columns carry the iron)
+[
+  at 3m25s
+  paste out/f_line_d.fkp @0,0 ghosts
+  at 5m10s
+  paste out/f_line_d.fkp @0,0 ghosts
+  at 6m55s
+  paste out/f_line_d.fkp @0,0 ghosts
+  at 8m40s
+  paste out/f_line_d.fkp @0,0 ghosts
+  at 10m25s
+  paste out/f_line_d.fkp @0,0 ghosts
+  at 12m10s
+  paste out/f_line_d.fkp @0,0 ghosts
+  at 13m55s
+  paste out/f_line_d.fkp @0,0 ghosts
+  at 15m40s
+  paste out/f_line_d.fkp @0,0 ghosts
+  at 17m25s
+  paste out/f_line_d.fkp @0,0 ghosts
+  at 19m10s
+  paste out/f_line_d.fkp @0,0 ghosts
+  at 20m55s
+  paste out/f_line_d.fkp @0,0 ghosts
+  at 22m40s
+  paste out/f_line_d.fkp @0,0 ghosts
+  at 24m25s
+  paste out/f_line_d.fkp @0,0 ghosts
+]
+[
+  at 3m20s
+  paste out/f_line_f.fkp @0,0 ghosts
+  at 6m15s
+  paste out/f_line_f.fkp @0,0 ghosts
+  at 9m10s
+  paste out/f_line_f.fkp @0,0 ghosts
+  at 12m05s
+  paste out/f_line_f.fkp @0,0 ghosts
+  at 15m00s
+  paste out/f_line_f.fkp @0,0 ghosts
+  at 17m55s
+  paste out/f_line_f.fkp @0,0 ghosts
+  at 20m50s
+  paste out/f_line_f.fkp @0,0 ghosts
+  at 23m45s
+  paste out/f_line_f.fkp @0,0 ghosts
+]
+[ at 3m20s
+  paste out/f_pit.fkp @0,0 ghosts
+  at 5m
+  paste out/f_pit.fkp @0,0 ghosts
+  at 6m40s
+  paste out/f_pit.fkp @0,0 ghosts
+  at 8m20s
+  paste out/f_pit.fkp @0,0 ghosts
+  # the coal row takes over: the pits go, and their chests are wanted
+  when built coal
+  at +20s
+  decon 32,55,37,61
+  decon 38,57,44,63
+]
+# -- the makers' programs. The first lab opens the red pack's recipe, so labs come first
+[ when made copper-cable >= 60
+  paste out/p_gear.fkp @12,-7 ghosts
+  at +1s
+  turn @13,-7 fast-inserter E
+  at +3s
+  turn @13,-7 fast-inserter W
+  when made iron-gear-wheel >= 75 and made burner-mining-drill >= 6 and time >= 2m48s
+  paste out/p_red.fkp @12,-7 ghosts
+  at +1s
+  turn @13,-7 fast-inserter E
+  at +3s
+  turn @13,-7 fast-inserter W
+  when made automation-science-pack >= 8
+  paste out/p_gear.fkp @12,-7 ghosts
+  at +1s
+  turn @13,-7 fast-inserter E
+  at +3s
+  turn @13,-7 fast-inserter W
+]
+[ when built mall2
+  # the mall's own gears reach the network now: assemblers for the circuit block and the science row
+  paste out/p_am1.fkp @12,-7 ghosts
+  at +1s
+  turn @13,-7 fast-inserter E
+  at +3s
+  turn @13,-7 fast-inserter W
+  # gears for the labs its neighbour makes, then for the turrets: nothing else gives the network any
+  when built cir
+  paste out/p_gear2.fkp @12,-7 ghosts
+  at +1s
+  turn @13,-7 fast-inserter E
+  at +3s
+  turn @13,-7 fast-inserter W
+  # pipes: three hundred undergrounds and as many plain ones for the oil, five pipes in each
+  when made lab >= 30 or made lab >= 24 and time >= 40m
+  paste out/p_pipe.fkp @12,-7 ghosts
+  at +1s
+  turn @13,-7 fast-inserter E
+  at +3s
+  turn @13,-7 fast-inserter W
+  # refineries, its chests filled before their technology is in
+  when research oil-gathering
+  paste out/p_refinery.fkp @12,-7 ghosts
+  at +1s
+  turn @13,-7 fast-inserter E
+  at +3s
+  turn @13,-7 fast-inserter W
+]
+# red packs have nothing left to buy until green ones come: the two robot-fed machines go over to pipes
+[ when research stone-wall and built cir
+  paste out/p_pipes.fkp @12,11 ghosts
+]
+[ when built sci
+  pipes: paste out/b_pipes.fkp @0,0 ghosts
+]
+[ when built mall
+  # wooden poles for the first columns: the medium ones want steel
+  paste out/p_pole.fkp @-10,7 ghosts
+  at +1s
+  turn @-9,7 inserter E
+  at +3s
+  turn @-9,7 inserter W
+  when built cu1 and made small-electric-pole >= 60 and research fast-inserter
+  # a few fast hands first: the kit's twenty are placed, and the circuit block waits for one
+  paste out/p_fast.fkp @-10,7 ghosts
+  at +1s
+  turn @-9,7 inserter E
+  at +3s
+  turn @-9,7 inserter W
+  when made fast-inserter >= 12
+  paste out/p_cable3.fkp @-10,7 ghosts
+  at +1s
+  turn @-9,7 inserter E
+  at +3s
+  turn @-9,7 inserter W
+  # then poles, before anything that wants them is ordered: a hundred and eighty of the wooden ones by the time the
+  # science row stands. Without them it stood dark for nine minutes, eight hundred logs in the chests
+  when have copper-cable >= 100
+  paste out/p_pole.fkp @-10,7 ghosts
+  at +1s
+  turn @-9,7 inserter E
+  at +3s
+  turn @-9,7 inserter W
+  when made small-electric-pole >= 190 and research fast-inserter
+  paste out/p_fast.fkp @-10,7 ghosts
+  at +1s
+  turn @-9,7 inserter E
+  at +3s
+  turn @-9,7 inserter W
+  # two hundred and fifty more for the copper, the oil and the eastern iron
+  when made fast-inserter >= 24
+  paste out/p_pole.fkp @-10,7 ghosts
+  at +1s
+  turn @-9,7 inserter E
+  at +3s
+  turn @-9,7 inserter W
+]
+[ when made boiler >= 2
+  paste out/p_circuit.fkp @12,-4 ghosts
+  at +1s
+  turn @13,-4 fast-inserter E
+  at +3s
+  turn @13,-4 fast-inserter W
+  when made electronic-circuit >= 20
+  paste out/p_lab.fkp @12,-4 ghosts
+  at +1s
+  turn @13,-4 fast-inserter E
+  at +3s
+  turn @13,-4 fast-inserter W
+  labs: paste out/o_lab.fkp @0,0 ghosts
+  when made lab >= 2
+  paste out/p_red.fkp @12,-4 ghosts
+  at +1s
+  turn @13,-4 fast-inserter E
+  at +3s
+  turn @13,-4 fast-inserter W
+  # cable and circuits for the first assemblers, then assemblers: the cable-circuit pair takes over
+  when made automation-science-pack >= 8
+  paste out/p_cable.fkp @12,-4 ghosts
+  at +1s
+  turn @13,-4 fast-inserter E
+  at +3s
+  turn @13,-4 fast-inserter W
+  when made copper-cable >= 115
+  paste out/p_circuit.fkp @12,-4 ghosts
+  at +1s
+  turn @13,-4 fast-inserter E
+  at +3s
+  turn @13,-4 fast-inserter W
+  when built makers2 and made electronic-circuit >= 34
+  paste out/p_am1.fkp @12,-4 ghosts
+  at +1s
+  turn @13,-4 fast-inserter E
+  at +3s
+  turn @13,-4 fast-inserter W
+  # the mall's last hands: the kit's fifty are in the first furnaces by now
+  when made assembling-machine-1 >= 14
+  paste out/p_ins.fkp @12,-4 ghosts
+  at +1s
+  turn @13,-4 fast-inserter E
+  at +3s
+  turn @13,-4 fast-inserter W
+  # cable for the wooden poles
+  when built mall
+  paste out/p_cablep.fkp @12,-4 ghosts
+  at +1s
+  turn @13,-4 fast-inserter E
+  at +3s
+  turn @13,-4 fast-inserter W
+  # hands set the pace until the circuit block stands: the mall's own circuits make sixty a minute and
+  # drills and assemblers eat them, while the pair's sit in the network. A second maker of inserters
+  when built cu1
+  paste out/p_ins3.fkp @12,-4 ghosts
+  at +1s
+  turn @13,-4 fast-inserter E
+  at +3s
+  turn @13,-4 fast-inserter W
+  # the first twenty labs, before the row that feeds them stands
+  when built cir
+  paste out/p_labs.fkp @12,-4 ghosts
+  at +1s
+  turn @13,-4 fast-inserter E
+  at +3s
+  turn @13,-4 fast-inserter W
+]
+[ when made stone-furnace >= 36
+  paste out/p_burner.fkp @12,-1 ghosts
+  at +1s
+  turn @13,-1 fast-inserter E
+  at +3s
+  turn @13,-1 fast-inserter W
+  when made burner-mining-drill >= 7
+  paste out/p_red.fkp @12,-1 ghosts
+  at +1s
+  turn @13,-1 fast-inserter E
+  at +3s
+  turn @13,-1 fast-inserter W
+  when research automation
+  paste out/p_am1.fkp @12,-1 ghosts
+  at +1s
+  turn @13,-1 fast-inserter E
+  at +3s
+  turn @13,-1 fast-inserter W
+  when made assembling-machine-1 >= 3
+  paste out/p_furnace.fkp @12,-1 ghosts
+  at +1s
+  turn @13,-1 fast-inserter E
+  at +3s
+  turn @13,-1 fast-inserter W
+  when made stone-furnace >= 48
+  paste out/p_am1.fkp @12,-1 ghosts
+  at +1s
+  turn @13,-1 fast-inserter E
+  at +3s
+  turn @13,-1 fast-inserter W
+  when made assembling-machine-1 >= 14
+  paste out/p_furnace.fkp @12,-1 ghosts
+  at +1s
+  turn @13,-1 fast-inserter E
+  at +3s
+  turn @13,-1 fast-inserter W
+  # splitters and undergrounds past the kit's: cheap, and a road without its splitter carries nothing
+  # (after the furnaces of the first two iron columns: those want only stone, and with the iron they earn
+  # the rest follows; the other way about, undergrounds waited for iron and the iron for four furnaces)
+  when built cu1 and made stone-furnace >= 124
+  paste out/p_split.fkp @12,-1 ghosts
+  at +1s
+  turn @13,-1 fast-inserter E
+  at +3s
+  turn @13,-1 fast-inserter W
+  when made splitter >= 9
+  paste out/p_ug.fkp @12,-1 ghosts
+  at +1s
+  turn @13,-1 fast-inserter E
+  at +3s
+  turn @13,-1 fast-inserter W
+  when made underground-belt >= 14
+  # the south's and the steel's, and then on for the east's hundred and ninety: stone lies idle
+  paste out/p_furn200.fkp @12,-1 ghosts
+  at +1s
+  turn @13,-1 fast-inserter E
+  at +3s
+  turn @13,-1 fast-inserter W
+]
+on research repeat 10s when alert no-research do research automation electric-mining-drill logistics logistic-science-pack fast-inserter steel-processing stone-wall military gun-turret heavy-armor military-2 military-science-pack engine automation-2 fluid-handling oil-gathering sulfur-processing explosives plastics advanced-circuit chemical-science-pack battery electric-energy-distribution-1 heavy-armor modular-armor research-speed-1 solar-energy solar-panel-equipment advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-2 personal-roboport-equipment processing-unit low-density-structure research-speed-2 flammables rocket-fuel concrete modules speed-module rocket-silo
+# (oil processing opens when the first well flows, not in a laboratory: the queue made before it holds only what
+# did not wait for it)
+[ when research oil-processing
+  research sulfur-processing explosives plastics advanced-circuit chemical-science-pack battery electric-energy-distribution-1 heavy-armor modular-armor research-speed-1 solar-energy solar-panel-equipment advanced-oil-processing lubricant electric-engine robotics construction-robotics worker-robots-speed-2 personal-roboport-equipment processing-unit low-density-structure research-speed-2 flammables rocket-fuel concrete modules speed-module rocket-silo
+]
+# -- steam: one grid again, then the second roboport with the coal, the mall
+[ at 2m48s
+  paste out/o_ports.fkp @0,0 ghosts
+  paste out/o_spine.fkp @0,0 ghosts
+  paste out/l_west.fkp @0,0 ghosts
+  west: paste out/o_west.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 3
+  makers2: paste out/o_makers2.fkp @0,0 ghosts
+  paste out/p_burner2.fkp @-10,7 ghosts
+  when made assembling-machine-1 >= 5
+  paste out/o_makers3.fkp @0,0 ghosts
+  when made assembling-machine-1 >= 7
+  mall: paste out/o_mall_a.fkp @0,0 ghosts
+  when built mall
+  # the mall eats first now: one hand at the network's tap instead of two
+  decon -2,34,-2,35
+]
+[ at 1m55s
+  paste out/f_boil_a.fkp @0,0 ghosts
+]
+[
+  at 4m00s
+  paste out/f_west_d.fkp @0,0 ghosts
+  at 5m45s
+  paste out/f_west_d.fkp @0,0 ghosts
+  at 7m30s
+  paste out/f_west_d.fkp @0,0 ghosts
+  at 9m15s
+  paste out/f_west_d.fkp @0,0 ghosts
+  at 11m00s
+  paste out/f_west_d.fkp @0,0 ghosts
+  at 12m45s
+  paste out/f_west_d.fkp @0,0 ghosts
+  at 14m30s
+  paste out/f_west_d.fkp @0,0 ghosts
+]
+[
+  at 4m10s
+  paste out/f_west_f.fkp @0,0 ghosts
+  at 7m05s
+  paste out/f_west_f.fkp @0,0 ghosts
+  at 10m00s
+  paste out/f_west_f.fkp @0,0 ghosts
+  at 12m55s
+  paste out/f_west_f.fkp @0,0 ghosts
+]
+[ at 2m50s
+  paste out/f_k1.fkp @0,0 ghosts
+  paste out/f_k2.fkp @0,0 ghosts
+  at 5m
+  paste out/f_k2.fkp @0,0 ghosts
+  at 7m
+  paste out/f_k2.fkp @0,0 ghosts
+  # the kit's ore is smelted, and the chests are wanted: none can be made before construction robotics
+  when built fe1
+  decon -2,-15,4,-11
+  decon 0,-9,1,-9
+  decon 0,-7,1,-7
+  decon -2,-5,4,-1
+]
+# -- the permanent raw stage, as the mall makes its drills
+# (not before the mall stands: the columns would take the belts its own belt machine waits for)
+[ when built mall and research electric-mining-drill
+  # coal before all: the burner line goes out without it
+  coal: paste out/b_coal.fkp @0,0 ghosts
+  when built coal
+  # stone first: every furnace is five of it and the kit's is gone by now. Then the iron column, three
+  # hundred plates for two hundred and forty a minute; its parts go to the spider's trunk, so that what
+  # the mall makes next is shared with copper only after it has them
+  stone: paste out/o_stone.fkp @0,0 ghosts
+  fe1: paste out/b_fe1.fkp @0,0 ghosts
+  at +40s
+  # copper: until its column stands every plate is a sixty-tile robot trip from the west kiln
+  cu1: paste out/b_cu1.fkp @0,0 ghosts
+  coal2: paste out/b_coal2.fkp @0,0 ghosts
+]
+# the copper of the mall's lower row, fifteen belts, while belts lie in stock: ordered with the columns' three hundred they
+# stood open from 19 to 24m, and every drill waited for a circuit. (The whole row first was worse: it took the copper
+# column's hands)
+[ when built mall and time >= 17m
+  paste out/o_mall_bcu.fkp @0,0 ghosts
+]
+[ when built cu1 or robots construction idle >= 28 and time >= 14m
+  paste out/o_mall_a2.fkp @0,0 ghosts
+  mall2: paste out/o_mall_b.fkp @0,0 ghosts
+  # iron before everything it buys: the second column earns its own plates back in two minutes
+  when built fe1 or robots construction idle >= 28 and time >= 14m
+  # belts first: every line after this waits for them, and they are cheap
+  cell: paste out/b_cell.fkp @0,0 ghosts
+  fe1w: paste out/b_fe1w.fkp @0,0 ghosts
+  fe2: paste out/b_fe2.fkp @0,0 ghosts
+  fem: paste out/b_fem.fkp @0,0 ghosts
+  when built fe1w
+  cir: paste out/b_cir.fkp @0,0 ghosts
+  msteel: paste out/b_msteel.fkp @0,0 ghosts
+  # eighty-two drills are the four columns' and the copper's: until they are made nothing else is ordered that
+  # takes gears; then the last machine of the row goes over to assemblers and the chests may fill
+  # (ordered with them, at 27m, a row of thirty assemblers and a hundred and fifty hands left seven drills in four
+  # minutes, forty ghosts of drills waiting and a third of the furnaces without ore: a drill is twenty-three plates and digs
+  # thirty a minute)
+  when built cir and built fe4 or time >= 33m
+  paste out/o_mall_a4.fkp @0,0 ghosts
+  paste out/o_mall_b4.fkp @0,0 ghosts
+  taps: paste out/b_taps.fkp @0,0 ghosts
+  sci: paste out/b_sci.fkp @0,0 ghosts
+  game --file clear_g.lua 28,1,78,28
+  at +45s
+  labs20: paste out/b_labs.fkp @0,0 ghosts
+]
+# ten more robots for the spider, once it goes out with trucks of parts: there each places twelve a minute,
+# from a port one or two. They leave the ports in the first lull that finds them docked
+[ when built fe1w and robots construction idle >= 20
+  carry construction-robot 5 out @18,57 --inventory roboport_robot
+  carry construction-robot 5 out @24,7 --inventory roboport_robot
+  at +20s
+  when robots construction idle >= 20
+  carry construction-robot 4 out @8,8 --inventory roboport_robot
+]
+# the spider stays by the burner line while that carries the iron: its fuel is a coal a trip, and forty
+# robots of the network's would do nothing else. Then it follows the building sites with a trunk of parts
+[ when built fe1
+  game --file spider.lua requests clear trash=yes construction-robot=20 electric-mining-drill=9 inserter=38 small-electric-pole=12 splitter=1 stone-furnace=19 transport-belt=106 underground-belt=1
+  game --file spider.lua go 28,33
+  when arrived kit-spider
+  at +45s
+  game --file spider.lua go -22,48
+  when arrived kit-spider
+  at +25s
+  game --file spider.lua go -20,74
+  when arrived kit-spider
+  at +25s
+  game --file spider.lua go -10,40
+  when arrived kit-spider
+  at +20s
+  when built fe1w and time >= 21m50s
+  game --file spider.lua requests clear trash=yes construction-robot=20 electric-mining-drill=9 inserter=38 small-electric-pole=17 splitter=1 stone-furnace=19 transport-belt=173 underground-belt=8
+  game --file spider.lua go 28,33
+  when arrived kit-spider
+  at +45s
+  game --file spider.lua go 14,84
+  when arrived kit-spider
+  at +30s
+  game --file spider.lua go -10,76
+  when arrived kit-spider
+  at +25s
+  game --file spider.lua requests clear trash=yes construction-robot=20 electric-mining-drill=9 inserter=38 small-electric-pole=12 stone-furnace=19 transport-belt=92 underground-belt=1
+  game --file spider.lua go 28,33
+  when arrived kit-spider
+  at +45s
+  game --file spider.lua go 24,84
+  when arrived kit-spider
+  at +30s
+  game --file spider.lua go -6,76
+  when arrived kit-spider
+  at +20s
+  when built cir and built fe4 or time >= 32m
+  game --file spider.lua requests clear trash=yes construction-robot=20 assembling-machine-1=22 inserter=48 long-handed-inserter=10 small-electric-pole=24 splitter=2 transport-belt=210 underground-belt=3
+  game --file spider.lua go 28,33
+  when arrived kit-spider
+  at +45s
+  game --file spider.lua go 40,12
+  when arrived kit-spider
+  at +25s
+  game --file spider.lua go 62,10
+  when arrived kit-spider
+  at +25s
+  game --file spider.lua requests clear trash=yes construction-robot=20 inserter=16 lab=16 long-handed-inserter=16 small-electric-pole=9 transport-belt=48
+  game --file spider.lua go 28,33
+  when arrived kit-spider
+  at +35s
+  game --file spider.lua go 62,-5
+  when arrived kit-spider
+  at +20s
+  game --file spider.lua go 50,-5
+  when arrived kit-spider
+  at +15s
+  # a site of its own: the northern copper, mine, road and smelter, all out of its trunk, then its coal
+  # In two walks, belts and furnaces before hands and drills: the home columns want every drill of the first
+  # eighty-two (five that went out with the spider cost three hundred plates a minute), and three hands it had not
+  # got held it at one spot for six minutes
+  game --file spider.lua requests clear trash=yes construction-robot=20 assembling-machine-1=20 inserter=40 long-handed-inserter=20 medium-electric-pole=15 splitter=3 transport-belt=304 underground-belt=14
+  game --file spider.lua go 28,33
+  when arrived kit-spider
+  at +70s
+  game --file spider.lua go 90,2
+  when arrived kit-spider
+  at +40s
+  game --file spider.lua go 88,30
+  when arrived kit-spider
+  at +45s
+  game --file spider.lua go 98,56
+  when arrived kit-spider
+  at +35s
+  bluet: paste out/nil.fkp @0,0 ghosts
+  game --file spider.lua requests clear trash=yes construction-robot=20 assembling-machine-1=1 assembling-machine-2=1 chemical-plant=4 inserter=6 long-handed-inserter=4 pipe=32 pipe-to-ground=35 small-electric-pole=5 splitter=1 transport-belt=140 underground-belt=11
+  game --file spider.lua go 28,33
+  when arrived kit-spider
+  at +45s
+  game --file spider.lua go 95,38
+  when arrived kit-spider
+  at +40s
+  game --file spider.lua go 118,40
+  when arrived kit-spider
+  at +40s
+  game --file spider.lua go 28,33
+  game --file spider.lua requests clear trash=yes construction-robot=20 transport-belt=148 underground-belt=5 small-electric-pole=7 splitter=2 stone-furnace=8
+  at +60s
+  when arrived kit-spider and have transport-belt >= 40 and have stone-furnace >= 10 and have small-electric-pole >= 10 and have underground-belt >= 1 and have splitter >= 1 or arrived kit-spider and time >= 41m
+  ncugo2: paste out/nil.fkp @0,0 ghosts
+  game --file spider.lua go 78,66
+  when arrived kit-spider
+  ncu2: paste out/ncu_2.fkp @0,0 ghosts
+  game --file clear_g.lua 56,44,100,88
+  when built ncu2 or built ncu2t
+  game --file spider.lua go 84,66
+  when arrived kit-spider
+  ncu3: paste out/ncu_3.fkp @0,0 ghosts
+  game --file clear_g.lua 62,44,106,88
+  when built ncu3 or built ncu3t
+  game --file spider.lua go 120,66
+  when arrived kit-spider
+  ncu4: paste out/ncu_4.fkp @0,0 ghosts
+  game --file clear_g.lua 98,44,142,88
+  when built ncu4 or built ncu4t
+  coal3: paste out/b_coal3.fkp @0,0 ghosts
+  # the eastern iron before the copper: copper stands three hundred in the chests from 36m, iron buys everything
+  game --file spider.lua go 28,33
+  when arrived kit-spider and have small-electric-pole >= 57 and have stone-furnace >= 77 and have transport-belt >= 585 and have underground-belt >= 11 or arrived kit-spider and time >= 45m
+  game --file spider.lua requests clear trash=yes construction-robot=20 small-electric-pole=62 splitter=5 stone-furnace=85 transport-belt=635 underground-belt=13
+  at +88s
+  efego1: paste out/nil.fkp @0,0 ghosts
+  game --file spider.lua go 150,66
+  when arrived kit-spider
+  efe1: paste out/efe_1.fkp @0,0 ghosts
+  game --file clear_g.lua 128,44,172,88
+  when built efe1 or built efe1t
+  game --file spider.lua go 156,54
+  when arrived kit-spider
+  efe2: paste out/efe_2.fkp @0,0 ghosts
+  game --file clear_g.lua 134,32,178,76
+  when built efe2 or built efe2t
+  game --file spider.lua go 174,66
+  when arrived kit-spider
+  efe3: paste out/efe_3.fkp @0,0 ghosts
+  game --file clear_g.lua 152,44,196,88
+  when built efe3 or built efe3t
+  game --file spider.lua go 174,48
+  when arrived kit-spider
+  efe4: paste out/efe_4.fkp @0,0 ghosts
+  game --file clear_g.lua 152,26,196,70
+  when built efe4 or built efe4t
+  # the three northern nests, before the first of them sends settlers (they came at 60m, and by 78m there was no base)
+  game --file spider.lua go 28,33
+  when arrived kit-spider and made land-mine >= 115
+  game --file spider.lua requests clear trash=yes construction-robot=20 land-mine=120
+  at +40s
+  game --file spider.lua go 87,-200
+  game --file spider.lua go 87,-229
+  when arrived kit-spider
+  paste out/mines_a.fkp @0,0 ghosts
+  at +17s
+  game --file spider.lua go 87,-236
+  when arrived kit-spider
+  paste out/mines_a.fkp @0,0 ghosts
+  at +20s
+  game --file spider.lua go 92,-271
+  when arrived kit-spider
+  paste out/mines_b.fkp @0,0 ghosts
+  at +17s
+  game --file spider.lua go 92,-280
+  when arrived kit-spider
+  paste out/mines_b.fkp @0,0 ghosts
+  at +20s
+  game --file spider.lua go 224,-238
+  when arrived kit-spider
+  paste out/mines_c.fkp @0,0 ghosts
+  at +17s
+  game --file spider.lua go 224,-246
+  when arrived kit-spider
+  paste out/mines_c.fkp @0,0 ghosts
+  at +20s
+  game --file spider.lua go 28,33
+  when arrived kit-spider and have small-electric-pole >= 61 and have stone-furnace >= 38 and have transport-belt >= 737 or arrived kit-spider and time >= 66m
+  game --file spider.lua requests clear trash=yes construction-robot=20 small-electric-pole=67 stone-furnace=43 transport-belt=799
+  at +96s
+  efego5: paste out/nil.fkp @0,0 ghosts
+  game --file spider.lua go 174,12
+  when arrived kit-spider
+  efe5: paste out/efe_5.fkp @0,0 ghosts
+  game --file clear_g.lua 152,-10,196,34
+  when built efe5 or built efe5t
+  game --file spider.lua go 174,-12
+  when arrived kit-spider
+  efe6: paste out/efe_6.fkp @0,0 ghosts
+  game --file clear_g.lua 152,-34,196,10
+  when built efe6 or built efe6t
+  game --file spider.lua go 204,-48
+  when arrived kit-spider
+  efe7: paste out/efe_7.fkp @0,0 ghosts
+  game --file clear_g.lua 182,-70,226,-26
+  when built efe7 or built efe7t
+  game --file spider.lua go 240,-48
+  when arrived kit-spider
+  efe8: paste out/efe_8.fkp @0,0 ghosts
+  game --file clear_g.lua 218,-70,262,-26
+  when built efe8 or built efe8t
+  game --file spider.lua go 246,-48
+  when arrived kit-spider
+  efe9: paste out/efe_9.fkp @0,0 ghosts
+  game --file clear_g.lua 224,-70,268,-26
+  when built efe9 or built efe9t
+  game --file spider.lua go 282,-48
+  when arrived kit-spider
+  efe10: paste out/efe_10.fkp @0,0 ghosts
+  game --file clear_g.lua 260,-70,304,-26
+  when built efe10 or built efe10t
+  game --file spider.lua go 288,-48
+  when arrived kit-spider
+  efe11: paste out/efe_11.fkp @0,0 ghosts
+  game --file clear_g.lua 266,-70,310,-26
+  when built efe11 or built efe11t
+  game --file spider.lua go 28,33
+  when arrived kit-spider and have inserter >= 232 and have electric-mining-drill >= 42 or arrived kit-spider and time >= 70m
+  game --file spider.lua requests clear trash=yes construction-robot=20 inserter=253 electric-mining-drill=47
+  at +48s
+  efehgo1: paste out/nil.fkp @0,0 ghosts
+  game --file spider.lua go 150,54
+  when arrived kit-spider
+  efeh1: paste out/efeh_1.fkp @0,0 ghosts
+  game --file clear_g.lua 128,32,172,76
+  when built efeh1 or built efeh1t
+  game --file spider.lua go 168,42
+  when arrived kit-spider
+  efeh2: paste out/efeh_2.fkp @0,0 ghosts
+  game --file clear_g.lua 146,20,190,64
+  when built efeh2 or built efeh2t
+  game --file spider.lua go 168,24
+  when arrived kit-spider
+  efeh3: paste out/efeh_3.fkp @0,0 ghosts
+  game --file clear_g.lua 146,2,190,46
+  when built efeh3 or built efeh3t
+  game --file spider.lua go 288,-48
+  when arrived kit-spider
+  efeh4: paste out/efeh_4.fkp @0,0 ghosts
+  game --file clear_g.lua 266,-70,310,-26
+  when built efeh4 or built efeh4t
+  # the oil field: seven wells and their trunk
+  when made pumpjack >= 10 and have pipe-to-ground >= 48 or made pumpjack >= 10 and time >= 62m
+  game --file spider.lua requests clear trash=yes construction-robot=20 pumpjack=7 pipe-to-ground=50 pipe=25 small-electric-pole=45
+  game --file spider.lua go 60,20
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 181,238
+  when arrived kit-spider
+  at +5s
+  field: paste out/b_field.fkp @0,0 ghosts
+  game --file clear_g.lua 115,60,200,250
+  at +50s
+  game --file spider.lua go 168,238
+  when arrived kit-spider
+  at +40s
+  game --file spider.lua go 146,236
+  when arrived kit-spider
+  at +20s
+  game --file spider.lua go 128,228
+  when arrived kit-spider
+  at +20s
+  game --file spider.lua go 125,204
+  when arrived kit-spider
+  at +15s
+  game --file spider.lua go 125,180
+  when arrived kit-spider
+  at +15s
+  game --file spider.lua go 125,156
+  when arrived kit-spider
+  at +15s
+  game --file spider.lua go 125,132
+  when arrived kit-spider
+  at +15s
+  game --file spider.lua go 125,108
+  when arrived kit-spider
+  at +15s
+  game --file spider.lua go 125,86
+  when arrived kit-spider
+  at +15s
+  game --file spider.lua go 60,20
+  # the nests within the base's reach, one after another, before its smoke is
+  game --file spider.lua go 28,33
+  when arrived kit-spider
+  # the eastern iron's roads and mine
+  game --file spider.lua go 28,33
+  when arrived kit-spider and have small-electric-pole >= 36 and have stone-furnace >= 16 and have transport-belt >= 489 or arrived kit-spider and time >= 70m
+  game --file spider.lua requests clear trash=yes construction-robot=20 small-electric-pole=40 stone-furnace=18 transport-belt=531 splitter=2
+  at +71s
+  ncugo5: paste out/nil.fkp @0,0 ghosts
+  game --file spider.lua go 132,48
+  when arrived kit-spider
+  ncu5: paste out/ncu_5.fkp @0,0 ghosts
+  game --file clear_g.lua 110,26,154,70
+  when built ncu5 or built ncu5t
+  game --file spider.lua go 132,12
+  when arrived kit-spider
+  ncu6: paste out/ncu_6.fkp @0,0 ghosts
+  game --file clear_g.lua 110,-10,154,34
+  when built ncu6 or built ncu6t
+  game --file spider.lua go 132,-18
+  when arrived kit-spider
+  ncu7: paste out/ncu_7.fkp @0,0 ghosts
+  game --file clear_g.lua 110,-40,154,4
+  when built ncu7 or built ncu7t
+  game --file spider.lua go 132,-42
+  when arrived kit-spider
+  ncu8: paste out/ncu_8.fkp @0,0 ghosts
+  game --file clear_g.lua 110,-64,154,-20
+  when built ncu8 or built ncu8t
+  game --file spider.lua go 96,-42
+  when arrived kit-spider
+  ncu9: paste out/ncu_9.fkp @0,0 ghosts
+  game --file clear_g.lua 74,-64,118,-20
+  when built ncu9 or built ncu9t
+  game --file spider.lua go 84,-42
+  when arrived kit-spider
+  ncu10: paste out/ncu_10.fkp @0,0 ghosts
+  game --file clear_g.lua 62,-64,106,-20
+  when built ncu10 or built ncu10t
+  game --file spider.lua go 48,-42
+  when arrived kit-spider
+  ncu11: paste out/ncu_11.fkp @0,0 ghosts
+  game --file clear_g.lua 26,-64,70,-20
+  when built ncu11 or built ncu11t
+  game --file spider.lua go 42,-78
+  when arrived kit-spider
+  ncu12: paste out/ncu_12.fkp @0,0 ghosts
+  game --file clear_g.lua 20,-100,64,-56
+  when built ncu12 or built ncu12t
+  game --file spider.lua go 30,-96
+  when arrived kit-spider
+  ncu13: paste out/ncu_13.fkp @0,0 ghosts
+  game --file clear_g.lua 8,-118,52,-74
+  when built ncu13 or built ncu13t
+  game --file spider.lua go 30,-132
+  when arrived kit-spider
+  ncu14: paste out/ncu_14.fkp @0,0 ghosts
+  game --file clear_g.lua 8,-154,52,-110
+  when built ncu14 or built ncu14t
+  game --file spider.lua go 30,-162
+  when arrived kit-spider
+  ncu15: paste out/ncu_15.fkp @0,0 ghosts
+  game --file clear_g.lua 8,-184,52,-140
+  when built ncu15 or built ncu15t
+  game --file spider.lua go 30,-198
+  when arrived kit-spider
+  ncu16: paste out/ncu_16.fkp @0,0 ghosts
+  game --file clear_g.lua 8,-220,52,-176
+  when built ncu16 or built ncu16t
+  game --file spider.lua go 30,-204
+  when arrived kit-spider
+  ncu17: paste out/ncu_17.fkp @0,0 ghosts
+  game --file clear_g.lua 8,-226,52,-182
+  when built ncu17 or built ncu17t
+  game --file spider.lua go 28,33
+  when arrived kit-spider
+  game --file spider.lua requests clear trash=yes construction-robot=20 small-electric-pole=4
+  at +25s
+  ncugo1: paste out/nil.fkp @0,0 ghosts
+  game --file spider.lua go 30,-18
+  when arrived kit-spider
+  ncu1: paste out/ncu_1.fkp @0,0 ghosts
+  game --file clear_g.lua 8,-40,52,4
+  when built ncu1 or built ncu1t
+  game --file spider.lua go 28,33
+  when arrived kit-spider and have inserter >= 46 and have electric-mining-drill >= 15 or arrived kit-spider and time >= 75m
+  game --file spider.lua requests clear trash=yes construction-robot=20 inserter=51 electric-mining-drill=17
+  at +30s
+  ncuhgo1: paste out/nil.fkp @0,0 ghosts
+  game --file spider.lua go 126,42
+  when arrived kit-spider
+  ncuh1: paste out/ncuh_1.fkp @0,0 ghosts
+  game --file clear_g.lua 104,20,148,64
+  when built ncuh1 or built ncuh1t
+  game --file spider.lua go 36,-204
+  when arrived kit-spider
+  ncuh2: paste out/ncuh_2.fkp @0,0 ghosts
+  game --file clear_g.lua 14,-226,58,-182
+  when built ncuh2 or built ncuh2t
+  # the landmine campaign: six nests in one walk, thirty mines and twenty robots at each, and nothing else
+  # in the robots' reach while they are at it
+  game --file spider.lua go 28,33
+  when arrived kit-spider and made land-mine >= 230 and time >= 60m
+  game --file spider.lua requests clear trash=yes construction-robot=20 land-mine=300
+  at +50s
+  game --file spider.lua go 87,-200
+  game --file spider.lua go 478,-232
+  when arrived kit-spider
+  paste out/mines_h.fkp @0,0 ghosts
+  at +17s
+  game --file spider.lua go 478,-243
+  when arrived kit-spider
+  paste out/mines_h.fkp @0,0 ghosts
+  at +20s
+  game --file spider.lua go 501,-166
+  when arrived kit-spider
+  paste out/mines_f.fkp @0,0 ghosts
+  at +17s
+  game --file spider.lua go 501,-177
+  when arrived kit-spider
+  paste out/mines_f.fkp @0,0 ghosts
+  at +20s
+  game --file spider.lua go 488,-62
+  when arrived kit-spider
+  paste out/mines_e.fkp @0,0 ghosts
+  at +17s
+  game --file spider.lua go 488,-55
+  when arrived kit-spider
+  paste out/mines_e.fkp @0,0 ghosts
+  at +20s
+  # the spider's grid: more power for its robots, one more roboport
+  game --file spider.lua go 28,33
+  when arrived kit-spider and made solar-panel-equipment >= 16 and made personal-roboport-equipment >= 1 or arrived kit-spider and time >= 100m
+  game --file spider.lua equip fission-reactor-equipment personal-roboport-equipment personal-roboport-equipment personal-roboport-equipment solar-panel-equipment solar-panel-equipment solar-panel-equipment solar-panel-equipment solar-panel-equipment solar-panel-equipment solar-panel-equipment solar-panel-equipment solar-panel-equipment solar-panel-equipment solar-panel-equipment solar-panel-equipment solar-panel-equipment solar-panel-equipment solar-panel-equipment solar-panel-equipment
+  # the east: a hundred and forty drills into a hundred and ninety-two furnaces, iron and copper
+  game --file spider.lua go 28,33
+  when arrived kit-spider and have medium-electric-pole >= 87 and have transport-belt >= 2653 and have underground-belt >= 56 and have inserter >= 372 and have splitter >= 7 and have stone-furnace >= 186 and have electric-mining-drill >= 135 and have small-electric-pole >= 33
+  game --file spider.lua requests clear trash=yes construction-robot=30 medium-electric-pole=95 transport-belt=2873 underground-belt=61 inserter=404 splitter=9 stone-furnace=202
+  game --file spider.lua requests electric-mining-drill=148 small-electric-pole=37
+  at +328s
+  ewgo1: paste out/nil.fkp @0,0 ghosts
+  game --file spider.lua go 300,-60
+  when arrived kit-spider
+  ew1: paste out/ew_1.fkp @0,0 ghosts
+  game --file clear_g.lua 278,-82,322,-38
+  when built ew1 or built ew1t
+  game --file spider.lua go 318,-60
+  when arrived kit-spider
+  ew2: paste out/ew_2.fkp @0,0 ghosts
+  game --file clear_g.lua 296,-82,340,-38
+  when built ew2 or built ew2t
+  game --file spider.lua go 354,-60
+  when arrived kit-spider
+  ew3: paste out/ew_3.fkp @0,0 ghosts
+  game --file clear_g.lua 332,-82,376,-38
+  when built ew3 or built ew3t
+  game --file spider.lua go 360,-60
+  when arrived kit-spider
+  ew4: paste out/ew_4.fkp @0,0 ghosts
+  game --file clear_g.lua 338,-82,382,-38
+  when built ew4 or built ew4t
+  game --file spider.lua go 396,-60
+  when arrived kit-spider
+  ew5: paste out/ew_5.fkp @0,0 ghosts
+  game --file clear_g.lua 374,-82,418,-38
+  when built ew5 or built ew5t
+  game --file spider.lua go 432,-60
+  when arrived kit-spider
+  ew6: paste out/ew_6.fkp @0,0 ghosts
+  game --file clear_g.lua 410,-82,454,-38
+  when built ew6 or built ew6t
+  game --file spider.lua go 438,-60
+  when arrived kit-spider
+  ew7: paste out/ew_7.fkp @0,0 ghosts
+  game --file clear_g.lua 416,-82,460,-38
+  when built ew7 or built ew7t
+  game --file spider.lua go 438,-78
+  when arrived kit-spider
+  ew8: paste out/ew_8.fkp @0,0 ghosts
+  game --file clear_g.lua 416,-100,460,-56
+  when built ew8 or built ew8t
+  game --file spider.lua go 420,-90
+  when arrived kit-spider
+  ew9: paste out/ew_9.fkp @0,0 ghosts
+  game --file clear_g.lua 398,-112,442,-68
+  when built ew9 or built ew9t
+  game --file spider.lua go 366,-132
+  when arrived kit-spider
+  ew10: paste out/ew_10.fkp @0,0 ghosts
+  game --file clear_g.lua 344,-154,388,-110
+  when built ew10 or built ew10t
+  game --file spider.lua go 402,-132
+  when arrived kit-spider
+  ew11: paste out/ew_11.fkp @0,0 ghosts
+  game --file clear_g.lua 380,-154,424,-110
+  when built ew11 or built ew11t
+  game --file spider.lua go 414,-132
+  when arrived kit-spider
+  ew12: paste out/ew_12.fkp @0,0 ghosts
+  game --file clear_g.lua 392,-154,436,-110
+  when built ew12 or built ew12t
+  game --file spider.lua go 444,-126
+  when arrived kit-spider
+  ew13: paste out/ew_13.fkp @0,0 ghosts
+  game --file clear_g.lua 422,-148,466,-104
+  when built ew13 or built ew13t
+  game --file spider.lua go 450,-162
+  when arrived kit-spider
+  ew14: paste out/ew_14.fkp @0,0 ghosts
+  game --file clear_g.lua 428,-184,472,-140
+  when built ew14 or built ew14t
+  game --file spider.lua go 474,-156
+  when arrived kit-spider
+  ew15: paste out/ew_15.fkp @0,0 ghosts
+  game --file clear_g.lua 452,-178,496,-134
+  when built ew15 or built ew15t
+  game --file spider.lua go 480,-162
+  when arrived kit-spider
+  ew16: paste out/ew_16.fkp @0,0 ghosts
+  game --file clear_g.lua 458,-184,502,-140
+  when built ew16 or built ew16t
+  game --file spider.lua go 498,-156
+  when arrived kit-spider
+  ew17: paste out/ew_17.fkp @0,0 ghosts
+  game --file clear_g.lua 476,-178,520,-134
+  when built ew17 or built ew17t
+  game --file spider.lua go 534,-144
+  when arrived kit-spider
+  ew18: paste out/ew_18.fkp @0,0 ghosts
+  game --file clear_g.lua 512,-166,556,-122
+  when built ew18 or built ew18t
+  game --file spider.lua go 540,-132
+  when arrived kit-spider
+  ew19: paste out/ew_19.fkp @0,0 ghosts
+  game --file clear_g.lua 518,-154,562,-110
+  when built ew19 or built ew19t
+  game --file spider.lua go 486,-114
+  when arrived kit-spider
+  ew20: paste out/ew_20.fkp @0,0 ghosts
+  game --file clear_g.lua 464,-136,508,-92
+  when built ew20 or built ew20t
+  game --file spider.lua go 480,-120
+  when arrived kit-spider
+  ew21: paste out/ew_21.fkp @0,0 ghosts
+  game --file clear_g.lua 458,-142,502,-98
+  when built ew21 or built ew21t
+  game --file spider.lua go 474,-102
+  when arrived kit-spider
+  ew22: paste out/ew_22.fkp @0,0 ghosts
+  game --file clear_g.lua 452,-124,496,-80
+  when built ew22 or built ew22t
+  game --file spider.lua go 480,-72
+  when arrived kit-spider
+  ew23: paste out/ew_23.fkp @0,0 ghosts
+  game --file clear_g.lua 458,-94,502,-50
+  when built ew23 or built ew23t
+  game --file spider.lua go 474,-66
+  when arrived kit-spider
+  ew24: paste out/ew_24.fkp @0,0 ghosts
+  game --file clear_g.lua 452,-88,496,-44
+  when built ew24 or built ew24t
+  game --file spider.lua go 498,-66
+  when arrived kit-spider
+  ew25: paste out/ew_25.fkp @0,0 ghosts
+  game --file clear_g.lua 476,-88,520,-44
+  when built ew25 or built ew25t
+  game --file spider.lua go 534,-66
+  when arrived kit-spider
+  ew26: paste out/ew_26.fkp @0,0 ghosts
+  game --file clear_g.lua 512,-88,556,-44
+  when built ew26 or built ew26t
+  game --file spider.lua go 540,-66
+  when arrived kit-spider
+  ew27: paste out/ew_27.fkp @0,0 ghosts
+  game --file clear_g.lua 518,-88,562,-44
+  when built ew27 or built ew27t
+  # fifty megawatts of steam on its own coal, by the northern lake
+  game --file spider.lua go 28,33
+  when arrived kit-spider and have electric-mining-drill >= 23 and have medium-electric-pole >= 31 and have transport-belt >= 225 and have boiler >= 27 and have inserter >= 27 and have pipe >= 46 and have steam-engine >= 54
+  game --file spider.lua requests clear trash=yes construction-robot=30 electric-mining-drill=26 medium-electric-pole=34 small-electric-pole=7 transport-belt=244 boiler=30 inserter=30
+  game --file spider.lua requests pipe=51 splitter=2 steam-engine=59 offshore-pump=2
+  at +60s
+  pwgo1: paste out/nil.fkp @0,0 ghosts
+  game --file spider.lua go 396,-150
+  when arrived kit-spider
+  pw1: paste out/pw_1.fkp @0,0 ghosts
+  game --file clear_g.lua 374,-172,418,-128
+  when built pw1 or built pw1t
+  game --file spider.lua go 378,-174
+  when arrived kit-spider
+  pw2: paste out/pw_2.fkp @0,0 ghosts
+  game --file clear_g.lua 356,-196,400,-152
+  when built pw2 or built pw2t
+  game --file spider.lua go 360,-186
+  when arrived kit-spider
+  pw3: paste out/pw_3.fkp @0,0 ghosts
+  game --file clear_g.lua 338,-208,382,-164
+  when built pw3 or built pw3t
+  game --file spider.lua go 396,-204
+  when arrived kit-spider
+  pw4: paste out/pw_4.fkp @0,0 ghosts
+  game --file clear_g.lua 374,-226,418,-182
+  when built pw4 or built pw4t
+  # the second science district, fed by the east
+  game --file spider.lua go 28,33
+  when arrived kit-spider and have transport-belt >= 1681 and have underground-belt >= 32 and have assembling-machine-2 >= 78 and have inserter >= 168 and have long-handed-inserter >= 85 and have medium-electric-pole >= 78 and have pipe >= 15 and have pipe-to-ground >= 87 and have fast-inserter >= 31 and have lab >= 29
+  game --file spider.lua requests clear trash=yes construction-robot=30 transport-belt=1821 underground-belt=36 assembling-machine-2=86 chemical-plant=4 inserter=183 long-handed-inserter=93
+  game --file spider.lua requests medium-electric-pole=86 pipe=17 pipe-to-ground=95 fast-inserter=34 lab=32 splitter=5
+  at +222s
+  d2go1: paste out/nil.fkp @0,0 ghosts
+  game --file spider.lua go 318,-54
+  when arrived kit-spider
+  d21: paste out/d2_1.fkp @0,0 ghosts
+  game --file clear_g.lua 296,-76,340,-32
+  when built d21 or built d21t
+  game --file spider.lua go 306,-48
+  when arrived kit-spider
+  d22: paste out/d2_2.fkp @0,0 ghosts
+  game --file clear_g.lua 284,-70,328,-26
+  when built d22 or built d22t
+  game --file spider.lua go 318,-18
+  when arrived kit-spider
+  d23: paste out/d2_3.fkp @0,0 ghosts
+  game --file clear_g.lua 296,-40,340,4
+  when built d23 or built d23t
+  game --file spider.lua go 306,-6
+  when arrived kit-spider
+  d24: paste out/d2_4.fkp @0,0 ghosts
+  game --file clear_g.lua 284,-28,328,16
+  when built d24 or built d24t
+  game --file spider.lua go 318,24
+  when arrived kit-spider
+  d25: paste out/d2_5.fkp @0,0 ghosts
+  game --file clear_g.lua 296,2,340,46
+  when built d25 or built d25t
+  game --file spider.lua go 294,24
+  when arrived kit-spider
+  d26: paste out/d2_6.fkp @0,0 ghosts
+  game --file clear_g.lua 272,2,316,46
+  when built d26 or built d26t
+  game --file spider.lua go 270,-24
+  when arrived kit-spider
+  d27: paste out/d2_7.fkp @0,0 ghosts
+  game --file clear_g.lua 248,-46,292,-2
+  when built d27 or built d27t
+  game --file spider.lua go 246,-36
+  when arrived kit-spider
+  d28: paste out/d2_8.fkp @0,0 ghosts
+  game --file clear_g.lua 224,-58,268,-14
+  when built d28 or built d28t
+  game --file spider.lua go 234,-24
+  when arrived kit-spider
+  d29: paste out/d2_9.fkp @0,0 ghosts
+  game --file clear_g.lua 212,-46,256,-2
+  when built d29 or built d29t
+  game --file spider.lua go 270,6
+  when arrived kit-spider
+  d210: paste out/d2_10.fkp @0,0 ghosts
+  game --file clear_g.lua 248,-16,292,28
+  when built d210 or built d210t
+  game --file spider.lua go 258,18
+  when arrived kit-spider
+  d211: paste out/d2_11.fkp @0,0 ghosts
+  game --file clear_g.lua 236,-4,280,40
+  when built d211 or built d211t
+  game --file spider.lua go 240,18
+  when arrived kit-spider
+  d212: paste out/d2_12.fkp @0,0 ghosts
+  game --file clear_g.lua 218,-4,262,40
+  when built d212 or built d212t
+  game --file spider.lua go 234,6
+  when arrived kit-spider
+  d213: paste out/d2_13.fkp @0,0 ghosts
+  game --file clear_g.lua 212,-16,256,28
+  when built d213 or built d213t
+  game --file spider.lua go 204,18
+  when arrived kit-spider
+  d214: paste out/d2_14.fkp @0,0 ghosts
+  game --file clear_g.lua 182,-4,226,40
+  when built d214 or built d214t
+  game --file spider.lua go 198,-12
+  when arrived kit-spider
+  d215: paste out/d2_15.fkp @0,0 ghosts
+  game --file clear_g.lua 176,-34,220,10
+  when built d215 or built d215t
+  game --file spider.lua go 192,-18
+  when arrived kit-spider
+  d216: paste out/d2_16.fkp @0,0 ghosts
+  game --file clear_g.lua 170,-40,214,4
+  when built d216 or built d216t
+  game --file spider.lua go 156,-18
+  when arrived kit-spider
+  d217: paste out/d2_17.fkp @0,0 ghosts
+  game --file clear_g.lua 134,-40,178,4
+  when built d217 or built d217t
+  game --file spider.lua go 126,-18
+  when arrived kit-spider
+  d218: paste out/d2_18.fkp @0,0 ghosts
+  game --file clear_g.lua 104,-40,148,4
+  when built d218 or built d218t
+  game --file spider.lua go 60,20
+]
+# -- the south field (b2): the burner line and its road give way to two iron columns and the steel. Its
+# last fuel is burnt by 22m: it digs nothing more, and empty machines are one trip each to take up
+[ when built fe1w and time >= 21m40s
+  brick: paste out/b_brick.fkp @0,0 ghosts
+  decon -14,65,5,66
+  decon -15,67,5,88
+  decon -9,64,-7,64
+  decon -6,59,-6,64
+  decon -3,64,-3,64
+  decon 2,63,2,64
+  at +20s
+  # both columns before the science row: they pay for it. Eight hundred plates a minute for two thousand
+  fe3: paste out/b_fe3.fkp @0,0 ghosts
+  game --file clear_g.lua -30,60,80,98
+  at +40s
+  fe4: paste out/b_fe4.fkp @0,0 ghosts
+  # the south's iron to the science row, seventy belts: the iron road is then the mall's own. (A gear off a
+  # robot-fed maker is three trips, and all fifty robots were at it from 26 to 42m: the mall's own cost none)
+  fes: paste out/b_fes.fkp @0,0 ghosts
+  game --file clear_g.lua 26,28,70,70
+  # steel when it is about to be wanted: the three furnaces by the mall make what the first jacks take, and
+  # twenty-four at it from 33m ate a fifth of the iron for a store nobody drew on before 45m
+  when built fe4 and research fluid-handling or built fe4 and time >= 43m
+  steel: paste out/b_steel.fkp @0,0 ghosts
+]
+# the port by the first makers moves to the bus's east end
+[ when built sci
+  decon 1,2,4,5
+  at +20s
+  port7: paste out/b_port.fkp @0,0 ghosts
+  # the port that was taken up gave its logistic robots back as things in a chest, sixteen of the fifty: into the others
+  when built port7 and have logistic-robot >= 1
+  carry logistic-robot 20 in @24,7 --name roboport --inventory roboport_robot
+]
+# -- oil and blue science (b3): the parts come off the robot-fed makers as their techs open
+# (each set up before its technology is in, its chests full when the recipe opens)
+# (walls from 31m: fifty robots stand idle until 37, and the bricks have been piling up since 26)
+[ when made stone-furnace >= 244 and have stone-brick >= 100
+  paste out/p_wall.fkp @12,-1 ghosts
+  at +1s
+  turn @13,-1 fast-inserter E
+  at +3s
+  turn @13,-1 fast-inserter W
+  when made stone-wall >= 104 and research fluid-handling and made steel-plate >= 40 or research fluid-handling and time >= 48m
+  paste out/p_pumpjack.fkp @12,-1 ghosts
+  at +1s
+  turn @13,-1 fast-inserter E
+  at +3s
+  turn @13,-1 fast-inserter W
+  when made pumpjack >= 10
+  paste out/p_chem.fkp @12,-1 ghosts
+  at +1s
+  turn @13,-1 fast-inserter E
+  at +3s
+  turn @13,-1 fast-inserter W
+]
+[ when built port7 and made pipe-to-ground >= 60 or built port7 and research oil-gathering
+  oil: paste out/b_oil.fkp @0,0 ghosts
+  game --file clear_g.lua -30,-45,130,64
+]
+[ when made lab >= 34 or made lab >= 24 and time >= 40m
+  paste out/p_ptg.fkp @12,-4 ghosts
+  at +1s
+  turn @13,-4 fast-inserter E
+  at +3s
+  turn @13,-4 fast-inserter W
+  # the second makes assemblers of the second kind once there is steel for them, and they take over the
+  # science row: half as many packs again off the same belts
+  when research automation-2 and made steel-plate >= 120 and made pipe-to-ground >= 90 or research automation-2 and time >= 52m
+  paste out/p_am2.fkp @12,-4 ghosts
+  at +1s
+  turn @13,-4 fast-inserter E
+  at +3s
+  turn @13,-4 fast-inserter W
+]
+[ when built labs20
+  labs30: paste out/b_labs2.fkp @0,0 ghosts
+]
+# (a machine keeps a recipe that is still locked, so the rows stand and wait for it)
+[ when built sci
+  blue: paste out/b_blue.fkp @0,0 ghosts
+  packs: paste out/b_packs.fkp @0,0 ghosts
+  game --file clear_g.lua 70,-12,130,75
+]
+# -- the far field (b4): the base's robots build the refineries, the spider the wells and the trunk
+[ when built oil and research oil-processing
+  ref: paste out/b_ref.fkp @0,0 ghosts
+]
+# -- the yard (b5): batteries, explosives and landmines, the robots' own row
+[ when built blue or built bluet
+  yard: paste out/b_yard.fkp @0,0 ghosts
+  ports: paste out/b_port2.fkp @0,0 ghosts
+  game --file clear_g.lua 78,20,130,64
+]
+[ when built yard and made assembling-machine-2 >= 13
+  bots: paste out/b_bots.fkp @0,0 ghosts
+]
+[ when built ref and built yard and research advanced-oil-processing
+  adv: paste out/b_adv.fkp @0,0 ghosts
+]
+# -- the mall's chests: three thousand belts and a hundred and eighty drills for the next doubling
+[ when built sci
+  paste out/o_mall_a3.fkp @0,0 ghosts
+  paste out/o_mall_b3.fkp @0,0 ghosts
+]
+# -- the makers themselves half as fast again
+[ when built sci2 and made assembling-machine-2 >= 22
+  upgrade @15,-7 assembling-machine-1 assembling-machine-2
+  upgrade @15,-4 assembling-machine-1 assembling-machine-2
+  upgrade @15,-1 assembling-machine-1 assembling-machine-2
+  upgrade @-7,7 assembling-machine-1 assembling-machine-2
+  upgrade @15,3 assembling-machine-1 assembling-machine-2
+  upgrade @15,7 assembling-machine-1 assembling-machine-2
+  upgrade @15,11 assembling-machine-1 assembling-machine-2
+  upgrade @21,11 assembling-machine-1 assembling-machine-2
+]
+# -- the reactor's other half, all out of the kit: twenty megawatts more before the rows ask for them
+[ when built sci
+  plant2: paste out/b_plant2.fkp @0,0 ghosts
+]
+# -- copper: the burner line's ground becomes a second mining row, and the column gets its other side, as soon
+# as the first stands: circuits, hands and assemblers all wait for copper while iron piles up
+[ when built cu1 or robots construction idle >= 28 and time >= 14m
+  decon -55,19,-48,27
+  decon -55,28,-53,30
+  decon -51,28,-48,30
+  decon -52,29,-52,30
+  decon -46,19,-43,30
+  decon -47,24,-47,30
+  at +20s
+  cu2m: paste out/b_cu2m.fkp @0,0 ghosts
+  cu1w: paste out/b_cu1w.fkp @0,0 ghosts
+]
+# -- the second assembler, row by row where the packs are made: half as many again off the same belts
+[ when built sci and made assembling-machine-2 >= 14
+  sci2: paste out/b_sci2.fkp @0,0 ghosts
+]
+[ when built packs and built blue and built bots and made assembling-machine-2 >= 46
+  packs2: paste out/b_packs2.fkp @0,0 ghosts
+  when built packs2
+  blue2: paste out/b_blue2.fkp @0,0 ghosts
+]
+# the block's circuits reach the network: the pair by the makers goes over to wooden poles, its own cable
+[ when built cir
+  paste out/p_pole2.fkp @12,3 ghosts
+  at +1s
+  turn @13,7 inserter E
+  at +4s
+  turn @13,7 inserter W
+]
+# -- military: the pair by the makers turns from circuits to grenades and packs, a hundred in all; they
+# go into the labs by hand order, three each, and the landmine jumps the queue for as long as it takes
+[ when built sci or time >= 34m
+  paste out/p_mag60.fkp @-10,7 ghosts
+  at +1s
+  turn @-9,7 inserter E
+  at +3s
+  turn @-9,7 inserter W
+  when made firearm-magazine >= 54 and research military-2
+  paste out/p_pierce.fkp @-10,7 ghosts
+  at +1s
+  turn @-9,7 inserter E
+  at +3s
+  turn @-9,7 inserter W
+  # a dozen guns along the north until the nests are cleared, and ten rounds each
+  when made piercing-rounds-magazine >= 51
+  paste out/p_turret12.fkp @-10,7 ghosts
+  at +1s
+  turn @-9,7 inserter E
+  at +3s
+  turn @-9,7 inserter W
+  guns: paste out/b_guns.fkp @0,0 ghosts
+  game --file clear_g.lua 0,-34,132,0
+  when built guns
+  # its maker of rounds goes on with furnaces for the east
+  paste out/p_mag60.fkp @-10,7 ghosts
+  at +1s
+  turn @-9,7 inserter E
+  at +3s
+  turn @-9,7 inserter W
+  carry firearm-magazine 5 in @3,-16 --name gun-turret
+  carry firearm-magazine 5 in @10,-17 --name gun-turret
+  carry firearm-magazine 5 in @18,-17 --name gun-turret
+  carry firearm-magazine 5 in @24,-16 --name gun-turret
+  carry firearm-magazine 5 in @52,-30 --name gun-turret
+  carry firearm-magazine 5 in @58,-32 --name gun-turret
+  carry firearm-magazine 5 in @65,-32 --name gun-turret
+  carry firearm-magazine 5 in @72,-30 --name gun-turret
+  carry firearm-magazine 5 in @110,-3 --name gun-turret
+  carry firearm-magazine 5 in @116,-4 --name gun-turret
+  carry firearm-magazine 5 in @123,-4 --name gun-turret
+  carry firearm-magazine 5 in @130,-3 --name gun-turret
+  at +2m
+  carry firearm-magazine 5 in @3,-16 --name gun-turret
+  carry firearm-magazine 5 in @10,-17 --name gun-turret
+  carry firearm-magazine 5 in @18,-17 --name gun-turret
+  carry firearm-magazine 5 in @24,-16 --name gun-turret
+  carry firearm-magazine 5 in @52,-30 --name gun-turret
+  carry firearm-magazine 5 in @58,-32 --name gun-turret
+  carry firearm-magazine 5 in @65,-32 --name gun-turret
+  carry firearm-magazine 5 in @72,-30 --name gun-turret
+  carry firearm-magazine 5 in @110,-3 --name gun-turret
+  carry firearm-magazine 5 in @116,-4 --name gun-turret
+  carry firearm-magazine 5 in @123,-4 --name gun-turret
+  carry firearm-magazine 5 in @130,-3 --name gun-turret
+  when made firearm-magazine >= 175 or time >= 62m
+  paste out/p_furn200.fkp @-10,7 ghosts
+  at +1s
+  turn @-9,7 inserter E
+  at +3s
+  turn @-9,7 inserter W
+]
+[ when research military-2 and built brick
+  # the pair's hands may hold cable and wood, which the new machines would not take: out and in again
+  decon 13,3,13,3
+  decon 14,5,14,5
+  decon 16,5,16,5
+  decon 13,7,13,7
+  decon 19,11,19,11
+  at +15s
+  paste out/p_mil.fkp @12,3 ghosts
+  paste out/p_mil2.fkp @12,11 ghosts
+]
+[ when made military-science-pack >= 102 and research explosives and built labs30
+  carry military-science-pack 3 in @24,-7
+  carry military-science-pack 3 in @24,-1
+  carry military-science-pack 3 in @27,-4
+  carry military-science-pack 3 in @21,-4
+  carry military-science-pack 3 in @48,-1
+  carry military-science-pack 3 in @51,-1
+  carry military-science-pack 3 in @54,-1
+  carry military-science-pack 3 in @57,-1
+  carry military-science-pack 3 in @60,-1
+  carry military-science-pack 3 in @63,-1
+  carry military-science-pack 3 in @66,-1
+  carry military-science-pack 3 in @69,-1
+  carry military-science-pack 3 in @72,-1
+  carry military-science-pack 3 in @75,-1
+  carry military-science-pack 3 in @48,-8
+  carry military-science-pack 3 in @51,-8
+  carry military-science-pack 3 in @54,-8
+  carry military-science-pack 3 in @57,-8
+  carry military-science-pack 3 in @60,-8
+  carry military-science-pack 3 in @63,-8
+  carry military-science-pack 3 in @66,-8
+  carry military-science-pack 3 in @69,-8
+  carry military-science-pack 3 in @72,-8
+  carry military-science-pack 3 in @75,-8
+  carry military-science-pack 3 in @33,-1
+  carry military-science-pack 3 in @36,-1
+  carry military-science-pack 3 in @39,-1
+  carry military-science-pack 3 in @42,-1
+  carry military-science-pack 3 in @45,-1
+  carry military-science-pack 3 in @33,-8
+  carry military-science-pack 3 in @36,-8
+  carry military-science-pack 3 in @39,-8
+  carry military-science-pack 3 in @42,-8
+  carry military-science-pack 3 in @45,-8
+  at +60s
+  research land-mine
+]
+# -- robots: chests, ports and the robots themselves, as fast as the frames come
+[ when research construction-robotics and made chemical-plant >= 14
+  paste out/p_schest.fkp @12,-1 ghosts
+  at +1s
+  turn @13,-1 fast-inserter E
+  at +3s
+  turn @13,-1 fast-inserter W
+  when made steel-chest >= 14
+  paste out/p_pass.fkp @12,-1 ghosts
+  at +1s
+  turn @13,-1 fast-inserter E
+  at +3s
+  turn @13,-1 fast-inserter W
+  when made passive-provider-chest >= 10
+  paste out/p_port.fkp @12,-1 ghosts
+  at +1s
+  turn @13,-1 fast-inserter E
+  at +3s
+  turn @13,-1 fast-inserter W
+  # steam for the east: fifty-six engines, twenty-eight boilers
+  when made roboport >= 4
+  paste out/p_engine.fkp @12,-1 ghosts
+  at +1s
+  turn @13,-1 fast-inserter E
+  at +3s
+  turn @13,-1 fast-inserter W
+  when made steam-engine >= 58
+  paste out/p_boil40.fkp @12,-1 ghosts
+  at +1s
+  turn @13,-1 fast-inserter E
+  at +3s
+  turn @13,-1 fast-inserter W
+]
+# the spider's grid: its reactor recharges robots for a hundred and sixty parts a minute, so sixteen solar
+# panels go in, and one more roboport with ten more robots
+[ when research solar-panel-equipment and built bots
+  paste out/p_solar.fkp @12,-7 ghosts
+  at +1s
+  turn @13,-7 fast-inserter E
+  at +3s
+  turn @13,-7 fast-inserter W
+  when made solar-panel >= 18
+  paste out/p_solareq.fkp @12,-7 ghosts
+  at +1s
+  turn @13,-7 fast-inserter E
+  at +3s
+  turn @13,-7 fast-inserter W
+  when made solar-panel-equipment >= 16
+  paste out/p_labs32.fkp @12,-7 ghosts
+  at +1s
+  turn @13,-7 fast-inserter E
+  at +3s
+  turn @13,-7 fast-inserter W
+]
+[ when research personal-roboport-equipment and made military-science-pack >= 102
+  paste out/p_proboport.fkp @12,-4 ghosts
+  at +1s
+  turn @13,-4 fast-inserter E
+  at +3s
+  turn @13,-4 fast-inserter W
+  when made personal-roboport-equipment >= 1
+  paste out/p_am2.fkp @12,-4 ghosts
+  at +1s
+  turn @13,-4 fast-inserter E
+  at +3s
+  turn @13,-4 fast-inserter W
+]
+[ when built adv or time >= 80m
+  paste out/p_mpoles.fkp @12,11 ghosts
+]
+[ when made construction-robot >= 10
+  carry construction-robot 10 in @75,29 --inventory roboport_robot
+  when made construction-robot >= 20
+  carry construction-robot 10 in @75,29 --inventory roboport_robot
+  when made construction-robot >= 30
+  carry construction-robot 10 in @18,57 --inventory roboport_robot
+  when made construction-robot >= 40
+  carry construction-robot 10 in @18,57 --inventory roboport_robot
+  when made construction-robot >= 50
+  carry construction-robot 10 in @24,7 --inventory roboport_robot
+  when made construction-robot >= 60
+  carry construction-robot 10 in @24,7 --inventory roboport_robot
+  when made construction-robot >= 70
+  carry construction-robot 10 in @75,29 --inventory roboport_robot
+  when made construction-robot >= 80
+  carry construction-robot 10 in @50,-15 --inventory roboport_robot
+  when made construction-robot >= 90
+  carry construction-robot 10 in @75,29 --inventory roboport_robot
+  when made construction-robot >= 100
+  carry construction-robot 10 in @50,-15 --inventory roboport_robot
+]
+# -- the rocket's parts, small and early
+[ when built bots and research processing-unit and made passive-provider-chest >= 6
+  rkt: paste out/b_rkt.fkp @0,0 ghosts
+]
+# the copper requester at the mall's head went idle when its belt came: the low density structures want it
+[ when built mall2 and built cu1
+  decon 7,47,7,47
+]
+[ when built packs and research low-density-structure
+  paste out/b_fuelc.fkp @0,0 ghosts
+]
+# the silo's maker fills up while its technology is still in the labs; the first labs' hub and the
+# military pair give their requesters
+[ when built adv and built efeh4 and made military-science-pack >= 102 or built adv and built efeh4 and time >= 100m or built adv and built efeh4t and time >= 100m
+  decon 12,3,12,7
+  decon 24,-4,24,-4
+  heavy: paste out/b_heavy.fkp @0,0 ghosts
+  when research rocket-silo
+  silo: paste out/b_silo.fkp @0,0 ghosts
+  # one is enough: the maker goes on to landing pads, which the silo's parts are not kept from
+  when made rocket-silo >= 1
+  request @158,6 requester-chest processing-unit=10
+  recipe @155,6 assembling-machine-2 cargo-landing-pad
+]
+on brickfuel repeat 3m when built brick do paste out/f_brick.fkp @0,0 ghosts
+on msteelfuel repeat 3m when built msteel do paste out/f_msteel.fkp @0,0 ghosts
+# -- density structures: the rib between the northern copper's plates and the plastic and steel
+[ when built ncuh2 and built packs and research low-density-structure or built ncuh2t and built packs and research low-density-structure
+  rib: paste out/b_rib.fkp @0,0 ghosts
+  # the second circuit block, on the eastern iron's first column: the processing units' own
+  when built rib and built efeh4 or built rib and built efeh4t or robots construction idle >= 28 and built rib
+  ecir: paste out/b_ecir.fkp @0,0 ghosts
+  game --file clear_g.lua 126,-16,175,36
+]
+[ when built ncugo2
+  at +89s
+  ncu2t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ncu2 or built ncu2t
+  at +45s
+  ncu3t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ncu3 or built ncu3t
+  at +113s
+  ncu4t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built efego1
+  at +203s
+  efe1t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built efe1 or built efe1t
+  at +203s
+  efe2t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built efe2 or built efe2t
+  at +152s
+  efe3t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built efe3 or built efe3t
+  at +161s
+  efe4t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built efego5
+  at +306s
+  efe5t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built efe5 or built efe5t
+  at +96s
+  efe6t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built efe6 or built efe6t
+  at +173s
+  efe7t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built efe7 or built efe7t
+  at +125s
+  efe8t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built efe8 or built efe8t
+  at +53s
+  efe9t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built efe9 or built efe9t
+  at +130s
+  efe10t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built efe10 or built efe10t
+  at +48s
+  efe11t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built efehgo1
+  at +119s
+  efeh1t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built efeh1 or built efeh1t
+  at +113s
+  efeh2t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built efeh2 or built efeh2t
+  at +82s
+  efeh3t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built efeh3 or built efeh3t
+  at +94s
+  efeh4t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ncugo5
+  at +147s
+  ncu5t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ncu5 or built ncu5t
+  at +81s
+  ncu6t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ncu6 or built ncu6t
+  at +66s
+  ncu7t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ncu7 or built ncu7t
+  at +82s
+  ncu8t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ncu8 or built ncu8t
+  at +71s
+  ncu9t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ncu9 or built ncu9t
+  at +50s
+  ncu10t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ncu10 or built ncu10t
+  at +74s
+  ncu11t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ncu11 or built ncu11t
+  at +76s
+  ncu12t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ncu12 or built ncu12t
+  at +58s
+  ncu13t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ncu13 or built ncu13t
+  at +74s
+  ncu14t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ncu14 or built ncu14t
+  at +68s
+  ncu15t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ncu15 or built ncu15t
+  at +90s
+  ncu16t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ncu16 or built ncu16t
+  at +45s
+  ncu17t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ncugo1
+  at +50s
+  ncu1t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ncuhgo1
+  at +90s
+  ncuh1t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ncuh1 or built ncuh1t
+  at +94s
+  ncuh2t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ewgo1
+  at +90s
+  ew1t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew1 or built ew1t
+  at +89s
+  ew2t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew2 or built ew2t
+  at +174s
+  ew3t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew3 or built ew3t
+  at +62s
+  ew4t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew4 or built ew4t
+  at +167s
+  ew5t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew5 or built ew5t
+  at +223s
+  ew6t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew6 or built ew6t
+  at +98s
+  ew7t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew7 or built ew7t
+  at +142s
+  ew8t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew8 or built ew8t
+  at +68s
+  ew9t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew9 or built ew9t
+  at +54s
+  ew10t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew10 or built ew10t
+  at +85s
+  ew11t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew11 or built ew11t
+  at +72s
+  ew12t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew12 or built ew12t
+  at +132s
+  ew13t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew13 or built ew13t
+  at +354s
+  ew14t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew14 or built ew14t
+  at +325s
+  ew15t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew15 or built ew15t
+  at +110s
+  ew16t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew16 or built ew16t
+  at +112s
+  ew17t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew17 or built ew17t
+  at +218s
+  ew18t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew18 or built ew18t
+  at +44s
+  ew19t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew19 or built ew19t
+  at +52s
+  ew20t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew20 or built ew20t
+  at +57s
+  ew21t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew21 or built ew21t
+  at +105s
+  ew22t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew22 or built ew22t
+  at +385s
+  ew23t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew23 or built ew23t
+  at +154s
+  ew24t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew24 or built ew24t
+  at +104s
+  ew25t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew25 or built ew25t
+  at +242s
+  ew26t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built ew26 or built ew26t
+  at +52s
+  ew27t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built pwgo1
+  at +177s
+  pw1t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built pw1 or built pw1t
+  at +183s
+  pw2t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built pw2 or built pw2t
+  at +129s
+  pw3t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built pw3 or built pw3t
+  at +71s
+  pw4t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built d2go1
+  at +241s
+  d21t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built d21 or built d21t
+  at +80s
+  d22t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built d22 or built d22t
+  at +66s
+  d23t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built d23 or built d23t
+  at +142s
+  d24t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built d24 or built d24t
+  at +123s
+  d25t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built d25 or built d25t
+  at +199s
+  d26t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built d26 or built d26t
+  at +240s
+  d27t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built d27 or built d27t
+  at +206s
+  d28t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built d28 or built d28t
+  at +170s
+  d29t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built d29 or built d29t
+  at +305s
+  d210t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built d210 or built d210t
+  at +152s
+  d211t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built d211 or built d211t
+  at +127s
+  d212t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built d212 or built d212t
+  at +144s
+  d213t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built d213 or built d213t
+  at +90s
+  d214t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built d214 or built d214t
+  at +61s
+  d215t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built d215 or built d215t
+  at +42s
+  d216t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built d216 or built d216t
+  at +55s
+  d217t: paste out/nil.fkp @0,0 ghosts
+]
+[ when built d217 or built d217t
+  at +50s
+  d218t: paste out/nil.fkp @0,0 ghosts
+]
+
+on sample repeat 15s when time >= 3m20s do game --file mk.lua
+end +62m

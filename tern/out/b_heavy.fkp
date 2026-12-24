@@ -1,0 +1,181 @@
+fkp 3 b_heavy
+inst cc module origin 151,6 rot 3 box -1,-1,1,1
+inst cc/m literal origin 151,6 rot 3
+inst co module origin 151,9 rot 0 box 0,0,0,0
+inst co/m literal origin 151,9 rot 0
+inst cw module origin 128,4 rot 0 box 0,0,0,0
+inst cw/p literal origin 128,4 rot 0
+inst f1 module origin 164,6 rot 0 box -3,-2,7,1
+inst f1/b literal origin 164,6 rot 0
+inst f1/cab module origin 168,6 rot 0 box -1,-1,1,1
+inst f1/cab/m literal origin 168,6 rot 0
+inst f1/fo module origin 164,6 rot 0 box -1,-1,1,1
+inst f1/fo/m literal origin 164,6 rot 0
+inst f1/h literal origin 164,6 rot 0
+inst f1/store module origin 161,6 rot 0 box 0,0,0,0
+inst f1/store/m literal origin 161,6 rot 0
+inst f2 module origin 178,0 rot 2 box -3,-2,7,1
+inst f2/b literal origin 178,0 rot 2
+inst f2/cab module origin 174,0 rot 2 box -1,-1,1,1
+inst f2/cab/m literal origin 174,0 rot 2
+inst f2/fo module origin 178,0 rot 2 box -1,-1,1,1
+inst f2/fo/m literal origin 178,0 rot 2
+inst f2/h literal origin 178,0 rot 2
+inst f2/store module origin 181,0 rot 2 box 0,0,0,0
+inst f2/store/m literal origin 181,0 rot 2
+inst h literal origin 0,0 rot 0
+inst ironore module origin 6,66 rot 0 box 0,0,0,1
+inst ironore/h literal origin 6,66 rot 0
+inst r10 module origin 158,13 rot 0 box -2,-2,1,1
+inst r10/m literal origin 158,13 rot 0
+inst silo module origin 155,6 rot 0 box -1,-1,1,1
+inst silo/m literal origin 155,6 rot 0
+inst so module origin 155,9 rot 0 box 0,0,0,0
+inst so/m literal origin 155,9 rot 0
+net cwater
+net m1
+net m2
+net m3
+net steel
+cover power
+cover stands
+w 0 copper +power/p0 +power/p4
+w 0 copper +power/p0 +power/p5
+w 0 copper +power/p1 +power/p8
+w 0 copper +power/p2 +stands/p526
+w 0 copper +power/p3 +stands/p527
+w 0 copper +power/p4 +stands/p527
+w 0 copper +power/p6 +stands/p525
+w 0 copper +power/p7 +stands/p524
+w 0 copper +power/p8 +stands/p523
+w 0 copper +power/p9 +stands/p212
+w 0 copper +stands/p27 +stands/p62
+w 0 copper +stands/p62 +stands/p213
+w 0 copper +stands/p197 +stands/p199
+w 0 copper +stands/p197 +stands/p206
+w 0 copper +stands/p199 +stands/p211
+w 0 copper +stands/p199 +stands/p212
+w 0 copper +stands/p202 +stands/p211
+w 0 copper +stands/p206 +stands/p209
+w 0 copper +stands/p212 +stands/p213
+w 0 copper +stands/p522 +stands/p523
+w 0 copper +stands/p523 +stands/p524
+w 0 copper +stands/p524 +stands/p525
+w 0 copper +stands/p525 +stands/p526
+w 0 copper +stands/p526 +stands/p527
+w 0 copper +stands/p527 +stands/p528
+w 0 copper +stands/p528 +stands/p529
+e +power/p0 small-electric-pole 153,5 power=0
+e +power/p1 small-electric-pole 176,2 power=0
+e +power/p2 small-electric-pole 162,5 power=0
+e +power/p3 small-electric-pole 156,8 power=0
+e +power/p4 small-electric-pole 152,8 power=0
+e +power/p5 small-electric-pole 151,4 power=0
+e +power/p6 small-electric-pole 168,8 power=0
+e +power/p7 small-electric-pole 170,2 power=0
+e +power/p8 small-electric-pole 179,2 power=0
+e +power/p9 small-electric-pole 8,66 power=0
+e +stands/p27 medium-electric-pole 17,54
+e +stands/p30 medium-electric-pole -3,55
+e +stands/p62 medium-electric-pole 16,54
+e +stands/p197 small-electric-pole 17,77
+e +stands/p199 small-electric-pole 15,73
+e +stands/p202 small-electric-pole 10,76
+e +stands/p206 small-electric-pole 20,77
+e +stands/p209 small-electric-pole 20,73
+e +stands/p211 small-electric-pole 10,74
+e +stands/p212 small-electric-pole 13,66
+e +stands/p213 small-electric-pole 11,59
+e +stands/p522 small-electric-pole 188,2
+e +stands/p523 small-electric-pole 181,4
+e +stands/p524 small-electric-pole 174,6
+e +stands/p525 small-electric-pole 167,8
+e +stands/p526 small-electric-pole 160,10
+e +stands/p527 small-electric-pole 153,10
+e +stands/p528 small-electric-pole 146,12
+e +stands/p529 small-electric-pole 139,14
+e +stands/p592 small-electric-pole 186,-10
+e cc/m/m assembling-machine-2 151,6 W recipe=concrete
+e co/m/m passive-provider-chest 151,9
+e cw/p/1 pipe 128,4
+e f1/b/1 transport-belt 171,5 S
+e f1/b/2 transport-belt 171,6 S
+e f1/b/3 transport-belt 171,7 S
+e f1/cab/m/m assembling-machine-2 168,6 recipe=copper-cable
+e f1/fo/m/m assembling-machine-2 164,6 recipe=space-platform-foundation
+e f1/h/1 fast-inserter 164,4
+e f1/h/2 fast-inserter 166,6 E
+e f1/h/3 fast-inserter 170,6 E
+e f1/h/out inserter 162,6 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"space-platform-foundation"},"comparator":"<","constant":300}'
+e f1/store/m/m passive-provider-chest 161,6
+e f2/b/1 transport-belt 171,1 S
+e f2/b/2 transport-belt 171,0 S
+e f2/b/3 transport-belt 171,-1 S
+e f2/cab/m/m assembling-machine-2 174,0 S recipe=copper-cable
+e f2/fo/m/m assembling-machine-2 178,0 S recipe=space-platform-foundation
+e f2/h/1 fast-inserter 178,2 S
+e f2/h/2 fast-inserter 176,0 W
+e f2/h/3 fast-inserter 172,0 W
+e f2/h/out inserter 180,0 W connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"space-platform-foundation"},"comparator":"<","constant":300}'
+e f2/store/m/m passive-provider-chest 181,0 S
+e h/1 transport-belt 180,3 W
+e h/2 transport-belt 179,3 W
+e h/3 transport-belt 178,3 W
+e h/4 transport-belt 177,3 W
+e h/5 transport-belt 176,3 W
+e h/6 transport-belt 175,3 W
+e h/7 transport-belt 174,3 W
+e h/8 transport-belt 173,3 W
+e h/9 transport-belt 172,3 W
+e h/10 transport-belt 171,3 W
+e h/11 transport-belt 170,3 W
+e h/12 transport-belt 169,3 W
+e h/13 transport-belt 168,3 W
+e h/14 transport-belt 167,3 W
+e h/15 transport-belt 166,3 W
+e h/16 transport-belt 165,3 W
+e h/17 transport-belt 164,3 W
+e h/18 transport-belt 163,3 W
+e h/19 transport-belt 162,3 W
+e h/20 transport-belt 161,3 W
+e h/21 transport-belt 160,3 W
+e h/22 transport-belt 159,3 W
+e h/23 transport-belt 158,3 W
+e h/24 transport-belt 157,3 W
+e h/25 transport-belt 156,3 W
+e h/26 transport-belt 155,3 W
+e h/27 transport-belt 154,3 W
+e h/28 transport-belt 153,3 W
+e h/29 transport-belt 152,3 W
+e h/30 transport-belt 151,3 W
+e h/31 transport-belt 150,3 W
+e h/33 passive-provider-chest 148,3
+e h/34 fast-inserter 155,4
+e h/35 inserter 153,6 W
+e h/36 inserter 155,8
+e h/37 fast-inserter 157,6 E
+e h/38 requester-chest 158,6 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":200},{"index":2,"name":"electric-engine-unit","quality":"normal","comparator":"=","count":200},{"index":3,"name":"pipe","quality":"normal","comparator":"=","count":100}]}]}'
+e h/39 fast-inserter 150,8 S
+e h/40 requester-chest 150,9 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone-brick","quality":"normal","comparator":"=","count":100},{"index":2,"name":"iron-ore","quality":"normal","comparator":"=","count":20}]}]}'
+e h/41 inserter 151,8 connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"concrete"},"comparator":"<","constant":400}'
+e h/so fast-inserter 149,3 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":1500}'
+e ironore/h/2 storage-chest 6,67
+e ironore/h/hand inserter 6,66 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":50,"first_signal":{"name":"iron-ore","type":"item"}}'
+e r10/m/m roboport 158,13
+e silo/m/m assembling-machine-2 155,6 recipe=rocket-silo
+e so/m/m passive-provider-chest 155,9
+e ~cwater/g0 pipe-to-ground 148,6 E net=cwater
+e ~cwater/g1 pipe-to-ground 138,6 W net=cwater
+e ~cwater/g2 pipe-to-ground 137,6 E net=cwater
+e ~cwater/g3 pipe-to-ground 130,6 W net=cwater
+e ~cwater/p0 pipe 149,6 W net=cwater
+e ~cwater/p1 pipe 129,6 W net=cwater
+e ~cwater/p2 pipe 129,5 W net=cwater
+e ~cwater/p3 pipe 129,4 W net=cwater
+e ~m1/u0 underground-belt 171,-5 S net=m1 ug=in
+e ~m1/u1 underground-belt 171,-2 S net=m1 ug=out
+e ~m2/u0 underground-belt 171,2 S net=m2 ug=in
+e ~m2/u1 underground-belt 171,4 S net=m2 ug=out
+e ~m3/b0 transport-belt 171,8 S net=m3
+e ~m3/b1 transport-belt 171,9 S net=m3
+e ~m3/b2 transport-belt 171,10 S net=m3

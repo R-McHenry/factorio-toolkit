@@ -1,0 +1,8 @@
+import CirCellN from "nets.fk"
+port cu: in copper-plate @(40, -7, e) rate=15/s
+port fe: in iron-plate @(40, 4, e) rate=8/s
+port o: out electronic-circuit @(40, 12, e)
+r = Stack<cell=CirCellN, n=8, along=cu_out> @(24, 0)
+net cu: cu -> r[0].cu_in
+net fe: fe -> r[0].fe_in
+net o: r[0].o_out -> o

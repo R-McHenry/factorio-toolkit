@@ -1,0 +1,387 @@
+fkp 3 b_pw
+inst m1 stack origin 385,-153 rot 0
+inst m1/0 module origin 385,-153 rot 0 box -3,-6,3,0
+inst m1/0/b literal origin 385,-153 rot 0
+inst m1/0/e1 module origin 387,-154 rot 3 box -1,-1,1,1
+inst m1/0/e1/m literal origin 387,-154 rot 3
+inst m1/0/e2 module origin 387,-158 rot 3 box -1,-1,1,1
+inst m1/0/e2/m literal origin 387,-158 rot 3
+inst m1/0/w1 module origin 383,-154 rot 1 box -1,-1,1,1
+inst m1/0/w1/m literal origin 383,-154 rot 1
+inst m1/0/w2 module origin 383,-158 rot 1 box -1,-1,1,1
+inst m1/0/w2/m literal origin 383,-158 rot 1
+inst m1/1 module origin 385,-160 rot 0 box -3,-6,3,0
+inst m1/1/b literal origin 385,-160 rot 0
+inst m1/1/e1 module origin 387,-161 rot 3 box -1,-1,1,1
+inst m1/1/e1/m literal origin 387,-161 rot 3
+inst m1/1/e2 module origin 387,-165 rot 3 box -1,-1,1,1
+inst m1/1/e2/m literal origin 387,-165 rot 3
+inst m1/1/w1 module origin 383,-161 rot 1 box -1,-1,1,1
+inst m1/1/w1/m literal origin 383,-161 rot 1
+inst m1/1/w2 module origin 383,-165 rot 1 box -1,-1,1,1
+inst m1/1/w2/m literal origin 383,-165 rot 1
+inst m2 stack origin 392,-153 rot 0
+inst m2/0 module origin 392,-153 rot 0 box -3,-6,3,0
+inst m2/0/b literal origin 392,-153 rot 0
+inst m2/0/e1 module origin 394,-154 rot 3 box -1,-1,1,1
+inst m2/0/e1/m literal origin 394,-154 rot 3
+inst m2/0/e2 module origin 394,-158 rot 3 box -1,-1,1,1
+inst m2/0/e2/m literal origin 394,-158 rot 3
+inst m2/0/w1 module origin 390,-154 rot 1 box -1,-1,1,1
+inst m2/0/w1/m literal origin 390,-154 rot 1
+inst m2/0/w2 module origin 390,-158 rot 1 box -1,-1,1,1
+inst m2/0/w2/m literal origin 390,-158 rot 1
+inst m2/1 module origin 392,-160 rot 0 box -3,-6,3,0
+inst m2/1/b literal origin 392,-160 rot 0
+inst m2/1/e1 module origin 394,-161 rot 3 box -1,-1,1,1
+inst m2/1/e1/m literal origin 394,-161 rot 3
+inst m2/1/e2 module origin 394,-165 rot 3 box -1,-1,1,1
+inst m2/1/e2/m literal origin 394,-165 rot 3
+inst m2/1/w1 module origin 390,-161 rot 1 box -1,-1,1,1
+inst m2/1/w1/m literal origin 390,-161 rot 1
+inst m2/1/w2 module origin 390,-165 rot 1 box -1,-1,1,1
+inst m2/1/w2/m literal origin 390,-165 rot 1
+inst north stack origin 370,-190 rot 0
+inst north/0 module origin 370,-190 rot 0 box -1,-11,5,2
+inst north/0/a module origin 370,-190 rot 0 box -1,-11,1,2
+inst north/0/a/b module origin 370,-190 rot 0 box -1,-1,1,0
+inst north/0/a/b/m literal origin 370,-190 rot 0
+inst north/0/a/c literal origin 370,-190 rot 0
+inst north/0/a/e1 module origin 370,-194 rot 0 box -1,-2,1,2
+inst north/0/a/e1/m literal origin 370,-194 rot 0
+inst north/0/a/e2 module origin 370,-199 rot 0 box -1,-2,1,2
+inst north/0/a/e2/m literal origin 370,-199 rot 0
+inst north/0/b module origin 373,-190 rot 0 box -1,-11,1,2
+inst north/0/b/b module origin 373,-190 rot 0 box -1,-1,1,0
+inst north/0/b/b/m literal origin 373,-190 rot 0
+inst north/0/b/c literal origin 373,-190 rot 0
+inst north/0/b/e1 module origin 373,-194 rot 0 box -1,-2,1,2
+inst north/0/b/e1/m literal origin 373,-194 rot 0
+inst north/0/b/e2 module origin 373,-199 rot 0 box -1,-2,1,2
+inst north/0/b/e2/m literal origin 373,-199 rot 0
+inst north/0/g literal origin 370,-190 rot 0
+inst north/1 module origin 377,-190 rot 0 box -1,-11,5,2
+inst north/1/a module origin 377,-190 rot 0 box -1,-11,1,2
+inst north/1/a/b module origin 377,-190 rot 0 box -1,-1,1,0
+inst north/1/a/b/m literal origin 377,-190 rot 0
+inst north/1/a/c literal origin 377,-190 rot 0
+inst north/1/a/e1 module origin 377,-194 rot 0 box -1,-2,1,2
+inst north/1/a/e1/m literal origin 377,-194 rot 0
+inst north/1/a/e2 module origin 377,-199 rot 0 box -1,-2,1,2
+inst north/1/a/e2/m literal origin 377,-199 rot 0
+inst north/1/b module origin 380,-190 rot 0 box -1,-11,1,2
+inst north/1/b/b module origin 380,-190 rot 0 box -1,-1,1,0
+inst north/1/b/b/m literal origin 380,-190 rot 0
+inst north/1/b/c literal origin 380,-190 rot 0
+inst north/1/b/e1 module origin 380,-194 rot 0 box -1,-2,1,2
+inst north/1/b/e1/m literal origin 380,-194 rot 0
+inst north/1/b/e2 module origin 380,-199 rot 0 box -1,-2,1,2
+inst north/1/b/e2/m literal origin 380,-199 rot 0
+inst north/1/g literal origin 377,-190 rot 0
+inst north/2 module origin 384,-190 rot 0 box -1,-11,5,2
+inst north/2/a module origin 384,-190 rot 0 box -1,-11,1,2
+inst north/2/a/b module origin 384,-190 rot 0 box -1,-1,1,0
+inst north/2/a/b/m literal origin 384,-190 rot 0
+inst north/2/a/c literal origin 384,-190 rot 0
+inst north/2/a/e1 module origin 384,-194 rot 0 box -1,-2,1,2
+inst north/2/a/e1/m literal origin 384,-194 rot 0
+inst north/2/a/e2 module origin 384,-199 rot 0 box -1,-2,1,2
+inst north/2/a/e2/m literal origin 384,-199 rot 0
+inst north/2/b module origin 387,-190 rot 0 box -1,-11,1,2
+inst north/2/b/b module origin 387,-190 rot 0 box -1,-1,1,0
+inst north/2/b/b/m literal origin 387,-190 rot 0
+inst north/2/b/c literal origin 387,-190 rot 0
+inst north/2/b/e1 module origin 387,-194 rot 0 box -1,-2,1,2
+inst north/2/b/e1/m literal origin 387,-194 rot 0
+inst north/2/b/e2 module origin 387,-199 rot 0 box -1,-2,1,2
+inst north/2/b/e2/m literal origin 387,-199 rot 0
+inst north/2/g literal origin 384,-190 rot 0
+inst north/3 module origin 391,-190 rot 0 box -1,-11,5,2
+inst north/3/a module origin 391,-190 rot 0 box -1,-11,1,2
+inst north/3/a/b module origin 391,-190 rot 0 box -1,-1,1,0
+inst north/3/a/b/m literal origin 391,-190 rot 0
+inst north/3/a/c literal origin 391,-190 rot 0
+inst north/3/a/e1 module origin 391,-194 rot 0 box -1,-2,1,2
+inst north/3/a/e1/m literal origin 391,-194 rot 0
+inst north/3/a/e2 module origin 391,-199 rot 0 box -1,-2,1,2
+inst north/3/a/e2/m literal origin 391,-199 rot 0
+inst north/3/b module origin 394,-190 rot 0 box -1,-11,1,2
+inst north/3/b/b module origin 394,-190 rot 0 box -1,-1,1,0
+inst north/3/b/b/m literal origin 394,-190 rot 0
+inst north/3/b/c literal origin 394,-190 rot 0
+inst north/3/b/e1 module origin 394,-194 rot 0 box -1,-2,1,2
+inst north/3/b/e1/m literal origin 394,-194 rot 0
+inst north/3/b/e2 module origin 394,-199 rot 0 box -1,-2,1,2
+inst north/3/b/e2/m literal origin 394,-199 rot 0
+inst north/3/g literal origin 391,-190 rot 0
+inst north/4 module origin 398,-190 rot 0 box -1,-11,5,2
+inst north/4/a module origin 398,-190 rot 0 box -1,-11,1,2
+inst north/4/a/b module origin 398,-190 rot 0 box -1,-1,1,0
+inst north/4/a/b/m literal origin 398,-190 rot 0
+inst north/4/a/c literal origin 398,-190 rot 0
+inst north/4/a/e1 module origin 398,-194 rot 0 box -1,-2,1,2
+inst north/4/a/e1/m literal origin 398,-194 rot 0
+inst north/4/a/e2 module origin 398,-199 rot 0 box -1,-2,1,2
+inst north/4/a/e2/m literal origin 398,-199 rot 0
+inst north/4/b module origin 401,-190 rot 0 box -1,-11,1,2
+inst north/4/b/b module origin 401,-190 rot 0 box -1,-1,1,0
+inst north/4/b/b/m literal origin 401,-190 rot 0
+inst north/4/b/c literal origin 401,-190 rot 0
+inst north/4/b/e1 module origin 401,-194 rot 0 box -1,-2,1,2
+inst north/4/b/e1/m literal origin 401,-194 rot 0
+inst north/4/b/e2 module origin 401,-199 rot 0 box -1,-2,1,2
+inst north/4/b/e2/m literal origin 401,-199 rot 0
+inst north/4/g literal origin 398,-190 rot 0
+inst pump module origin 394,-220 rot 0 box 0,0,0,0
+inst pump/m literal origin 394,-220 rot 0
+inst south stack origin 403,-184 rot 2
+inst south/0 module origin 403,-184 rot 2 box -1,-11,5,2
+inst south/0/a module origin 403,-184 rot 2 box -1,-11,1,2
+inst south/0/a/b module origin 403,-184 rot 2 box -1,-1,1,0
+inst south/0/a/b/m literal origin 403,-184 rot 2
+inst south/0/a/c literal origin 403,-184 rot 2
+inst south/0/a/e1 module origin 403,-180 rot 2 box -1,-2,1,2
+inst south/0/a/e1/m literal origin 403,-180 rot 2
+inst south/0/a/e2 module origin 403,-175 rot 2 box -1,-2,1,2
+inst south/0/a/e2/m literal origin 403,-175 rot 2
+inst south/0/b module origin 400,-184 rot 2 box -1,-11,1,2
+inst south/0/b/b module origin 400,-184 rot 2 box -1,-1,1,0
+inst south/0/b/b/m literal origin 400,-184 rot 2
+inst south/0/b/c literal origin 400,-184 rot 2
+inst south/0/b/e1 module origin 400,-180 rot 2 box -1,-2,1,2
+inst south/0/b/e1/m literal origin 400,-180 rot 2
+inst south/0/b/e2 module origin 400,-175 rot 2 box -1,-2,1,2
+inst south/0/b/e2/m literal origin 400,-175 rot 2
+inst south/0/g literal origin 403,-184 rot 2
+inst south/1 module origin 396,-184 rot 2 box -1,-11,5,2
+inst south/1/a module origin 396,-184 rot 2 box -1,-11,1,2
+inst south/1/a/b module origin 396,-184 rot 2 box -1,-1,1,0
+inst south/1/a/b/m literal origin 396,-184 rot 2
+inst south/1/a/c literal origin 396,-184 rot 2
+inst south/1/a/e1 module origin 396,-180 rot 2 box -1,-2,1,2
+inst south/1/a/e1/m literal origin 396,-180 rot 2
+inst south/1/a/e2 module origin 396,-175 rot 2 box -1,-2,1,2
+inst south/1/a/e2/m literal origin 396,-175 rot 2
+inst south/1/b module origin 393,-184 rot 2 box -1,-11,1,2
+inst south/1/b/b module origin 393,-184 rot 2 box -1,-1,1,0
+inst south/1/b/b/m literal origin 393,-184 rot 2
+inst south/1/b/c literal origin 393,-184 rot 2
+inst south/1/b/e1 module origin 393,-180 rot 2 box -1,-2,1,2
+inst south/1/b/e1/m literal origin 393,-180 rot 2
+inst south/1/b/e2 module origin 393,-175 rot 2 box -1,-2,1,2
+inst south/1/b/e2/m literal origin 393,-175 rot 2
+inst south/1/g literal origin 396,-184 rot 2
+inst south/2 module origin 389,-184 rot 2 box -1,-11,5,2
+inst south/2/a module origin 389,-184 rot 2 box -1,-11,1,2
+inst south/2/a/b module origin 389,-184 rot 2 box -1,-1,1,0
+inst south/2/a/b/m literal origin 389,-184 rot 2
+inst south/2/a/c literal origin 389,-184 rot 2
+inst south/2/a/e1 module origin 389,-180 rot 2 box -1,-2,1,2
+inst south/2/a/e1/m literal origin 389,-180 rot 2
+inst south/2/a/e2 module origin 389,-175 rot 2 box -1,-2,1,2
+inst south/2/a/e2/m literal origin 389,-175 rot 2
+inst south/2/b module origin 386,-184 rot 2 box -1,-11,1,2
+inst south/2/b/b module origin 386,-184 rot 2 box -1,-1,1,0
+inst south/2/b/b/m literal origin 386,-184 rot 2
+inst south/2/b/c literal origin 386,-184 rot 2
+inst south/2/b/e1 module origin 386,-180 rot 2 box -1,-2,1,2
+inst south/2/b/e1/m literal origin 386,-180 rot 2
+inst south/2/b/e2 module origin 386,-175 rot 2 box -1,-2,1,2
+inst south/2/b/e2/m literal origin 386,-175 rot 2
+inst south/2/g literal origin 389,-184 rot 2
+inst south/3 module origin 382,-184 rot 2 box -1,-11,5,2
+inst south/3/a module origin 382,-184 rot 2 box -1,-11,1,2
+inst south/3/a/b module origin 382,-184 rot 2 box -1,-1,1,0
+inst south/3/a/b/m literal origin 382,-184 rot 2
+inst south/3/a/c literal origin 382,-184 rot 2
+inst south/3/a/e1 module origin 382,-180 rot 2 box -1,-2,1,2
+inst south/3/a/e1/m literal origin 382,-180 rot 2
+inst south/3/a/e2 module origin 382,-175 rot 2 box -1,-2,1,2
+inst south/3/a/e2/m literal origin 382,-175 rot 2
+inst south/3/b module origin 379,-184 rot 2 box -1,-11,1,2
+inst south/3/b/b module origin 379,-184 rot 2 box -1,-1,1,0
+inst south/3/b/b/m literal origin 379,-184 rot 2
+inst south/3/b/c literal origin 379,-184 rot 2
+inst south/3/b/e1 module origin 379,-180 rot 2 box -1,-2,1,2
+inst south/3/b/e1/m literal origin 379,-180 rot 2
+inst south/3/b/e2 module origin 379,-175 rot 2 box -1,-2,1,2
+inst south/3/b/e2/m literal origin 379,-175 rot 2
+inst south/3/g literal origin 382,-184 rot 2
+inst south/4 module origin 375,-184 rot 2 box -1,-11,5,2
+inst south/4/a module origin 375,-184 rot 2 box -1,-11,1,2
+inst south/4/a/b module origin 375,-184 rot 2 box -1,-1,1,0
+inst south/4/a/b/m literal origin 375,-184 rot 2
+inst south/4/a/c literal origin 375,-184 rot 2
+inst south/4/a/e1 module origin 375,-180 rot 2 box -1,-2,1,2
+inst south/4/a/e1/m literal origin 375,-180 rot 2
+inst south/4/a/e2 module origin 375,-175 rot 2 box -1,-2,1,2
+inst south/4/a/e2/m literal origin 375,-175 rot 2
+inst south/4/b module origin 372,-184 rot 2 box -1,-11,1,2
+inst south/4/b/b module origin 372,-184 rot 2 box -1,-1,1,0
+inst south/4/b/b/m literal origin 372,-184 rot 2
+inst south/4/b/c literal origin 372,-184 rot 2
+inst south/4/b/e1 module origin 372,-180 rot 2 box -1,-2,1,2
+inst south/4/b/e1/m literal origin 372,-180 rot 2
+inst south/4/b/e2 module origin 372,-175 rot 2 box -1,-2,1,2
+inst south/4/b/e2/m literal origin 372,-175 rot 2
+inst south/4/g literal origin 375,-184 rot 2
+net coal
+net m1/0/p
+net m1/1/p
+net m1/mate0.0
+net m2/0/p
+net m2/1/p
+net m2/mate0.0
+net north/0/a/fuel
+net north/0/a/steam
+net north/0/b/fuel
+net north/0/b/steam
+net north/0/f1
+net north/0/f2
+net north/0/f3
+net north/0/w1
+net north/1/a/fuel
+net north/1/a/steam
+net north/1/b/fuel
+net north/1/b/steam
+net north/1/f1
+net north/1/f2
+net north/1/f3
+net north/1/w1
+net north/2/a/fuel
+net north/2/a/steam
+net north/2/b/fuel
+net north/2/b/steam
+net north/2/f1
+net north/2/f2
+net north/2/f3
+net north/2/w1
+net north/3/a/fuel
+net north/3/a/steam
+net north/3/b/fuel
+net north/3/b/steam
+net north/3/f1
+net north/3/f2
+net north/3/f3
+net north/3/w1
+net north/4/a/fuel
+net north/4/a/steam
+net north/4/b/fuel
+net north/4/b/steam
+net north/4/f1
+net north/4/f2
+net north/4/f3
+net north/4/w1
+net north/mate0.0
+net north/mate0.1
+net north/mate0.2
+net north/mate0.3
+net north/mate1.0
+net north/mate1.1
+net north/mate1.2
+net north/mate1.3
+net south/0/a/fuel
+net south/0/a/steam
+net south/0/b/fuel
+net south/0/b/steam
+net south/0/f1
+net south/0/f2
+net south/0/f3
+net south/0/w1
+net south/1/a/fuel
+net south/1/a/steam
+net south/1/b/fuel
+net south/1/b/steam
+net south/1/f1
+net south/1/f2
+net south/1/f3
+net south/1/w1
+net south/2/a/fuel
+net south/2/a/steam
+net south/2/b/fuel
+net south/2/b/steam
+net south/2/f1
+net south/2/f2
+net south/2/f3
+net south/2/w1
+net south/3/a/fuel
+net south/3/a/steam
+net south/3/b/fuel
+net south/3/b/steam
+net south/3/f1
+net south/3/f2
+net south/3/f3
+net south/3/w1
+net south/4/a/fuel
+net south/4/a/steam
+net south/4/b/fuel
+net south/4/b/steam
+net south/4/f1
+net south/4/f2
+net south/4/f3
+net south/4/w1
+net south/mate0.0
+net south/mate0.1
+net south/mate0.2
+net south/mate0.3
+net south/mate1.0
+net south/mate1.1
+net south/mate1.2
+net south/mate1.3
+net water
+net water2
+cover power
+cover stands
+w 0 copper +power/p18 +power/p29
+w 0 copper +power/p18 +stands/power_p11
+w 0 copper +power/p24 +stands/power_p20
+w 0 copper +power/p29 +stands/power_p30
+e +power/p18 small-electric-pole 370,-179 power=0
+e +power/p24 small-electric-pole 368,-195 power=0
+e +power/p29 small-electric-pole 370,-173 power=0
+e +stands/power_p11 small-electric-pole 377,-179 power=0
+e +stands/power_p20 small-electric-pole 375,-195 power=0
+e +stands/power_p30 small-electric-pole 376,-169 power=0
+e north/0/a/b/m/m boiler 370,-190 fuel=coal
+e north/0/a/c/2 transport-belt 369,-188 E
+e north/0/a/c/3 transport-belt 370,-188 E
+e north/0/a/c/4 transport-belt 371,-188 E
+e north/0/a/c/feed inserter 370,-189 S
+e north/0/a/e1/m/m steam-engine 370,-194
+e north/0/a/e2/m/m steam-engine 370,-199
+e north/0/b/e2/m/m steam-engine 373,-199
+e north/1/a/e2/m/m steam-engine 377,-199
+e north/1/b/e2/m/m steam-engine 380,-199
+e north/2/a/e2/m/m steam-engine 384,-199
+e north/2/b/e2/m/m steam-engine 387,-199
+e north/3/a/e2/m/m steam-engine 391,-199
+e north/3/b/e2/m/m steam-engine 394,-199
+e north/4/a/e2/m/m steam-engine 398,-199
+e north/4/b/e2/m/m steam-engine 401,-199
+e south/4/b/c/4 transport-belt 371,-186 W
+e south/4/g/1 pipe 370,-184 S
+e south/4/g/2 transport-belt 370,-186 W
+e ~coal/b25 transport-belt 371,-172 W net=coal|coal
+e ~coal/b26 transport-belt 370,-172 W net=coal|coal
+e ~coal/b27 transport-belt 369,-172 W net=coal|coal
+e ~coal/b28 transport-belt 368,-172 net=coal|coal
+e ~coal/b29 transport-belt 368,-173 net=coal|coal
+e ~coal/b30 transport-belt 368,-174 net=coal|coal
+e ~coal/b31 transport-belt 368,-175 net=coal|coal
+e ~coal/b32 transport-belt 368,-176 net=coal|coal
+e ~coal/b33 transport-belt 368,-177 net=coal|coal
+e ~coal/b34 transport-belt 368,-178 net=coal|coal
+e ~coal/b35 transport-belt 368,-179 net=coal|coal
+e ~coal/b36 transport-belt 368,-180 net=coal|coal
+e ~coal/b37 transport-belt 368,-181 net=coal|coal
+e ~coal/b38 transport-belt 368,-182 net=coal|coal
+e ~coal/b39 transport-belt 368,-183 net=coal|coal
+e ~coal/b40 transport-belt 368,-184 net=coal|coal
+e ~coal/b41 transport-belt 368,-185 net=coal|coal
+e ~coal/b42 transport-belt 368,-186 net=coal|coal
+e ~coal/b43 transport-belt 368,-187 net=coal|coal
+e ~coal/b44 transport-belt 368,-188 E net=coal|coal
+e ~water/p2.g0 pipe-to-ground 368,-191 S net=water
+e ~water/p2.g1 pipe-to-ground 368,-201 net=water
+e ~water/p2.g2 pipe-to-ground 368,-202 S net=water
+e ~water/p2.p0 pipe 368,-190 E net=water

@@ -1,0 +1,9 @@
+rq: requester-chest 76,-10
+fast: inserter 77,-10 W
+transport-belt 78,-10 S
+transport-belt 78,-9 S
+transport-belt 78,-8 S
+transport-belt 78,-7 S
+transport-belt 78,-6 S
+transport-belt 78,-5 W
+transport-belt 77,-5 W

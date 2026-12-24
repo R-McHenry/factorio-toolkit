@@ -1,0 +1,3 @@
+local s=game.surfaces[1]; local h={}
+for _,r in pairs(s.find_entities_filtered{type="construction-robot"}) do local c=r.get_inventory(defines.inventory.robot_cargo) local st=c[1].valid_for_read and c[1].name..c[1].count or "-"; local q=r.robot_order_queue[1]; local t="none"; if q then local ok,tt=pcall(function() return (q.target and (q.target.type=="entity-ghost" and "G:"..q.target.ghost_name or q.target.name).."@"..math.floor(q.target.position.x)..","..math.floor(q.target.position.y)) or (q.secondary_target and "S:"..q.secondary_target.name) or "?" end) t=q.type..":"..tostring(tt) end
+rcon.print(math.floor(r.position.x)..","..math.floor(r.position.y).." "..st.." "..math.floor(r.energy/1000).."kJ q"..#r.robot_order_queue.." "..t) end

@@ -1,0 +1,4 @@
+-- nests and units by 50-tile square near the works (X0 Y0 X1 Y1), one line; the spider's place and rockets
+local w=ARGS.words local s=game.surfaces.nauvis local b={} for _,e in pairs(s.find_entities_filtered{force='enemy',area={{tonumber(w[1]),tonumber(w[2])},{tonumber(w[3]),tonumber(w[4])}}}) do local k=math.floor(e.position.x/50)*50 ..','..math.floor(e.position.y/50)*50 b[k]=b[k] or {0,0,0} local i=e.type=='unit-spawner' and 1 or e.type=='turret' and 2 or 3 b[k][i]=b[k][i]+1 end
+local t={} for k,v in pairs(b) do t[#t+1]=k..':'..v[1]..'/'..v[2]..'/'..v[3] end table.sort(t) local p='' for _,v in pairs(s.find_entities_filtered{name='spidertron'}) do p=math.floor(v.position.x)..','..math.floor(v.position.y)..' r'..v.get_inventory(defines.inventory.spider_ammo).get_item_count('rocket')..' hp'..math.floor(v.health) end
+rcon.print(string.format('%.1f ',game.tick/3600)..p..' | '..table.concat(t,' '))

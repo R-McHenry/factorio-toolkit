@@ -1,0 +1,32 @@
+# the mall row: x 8..43, y 36..49
+import Belts2, OnBelt, Circuit, Cable, Make, MakeNear, Pass from "mall.fk"
+import Requester from "machines.fk"
+param mk = assembling-machine-1
+module Head box (6, 42) (7, 46) {
+  h = Literal<file="ents/mallhead.ent"> @(0, 0)
+}
+head = Head @(0, 0)
+cu = Requester<item=copper-plate, count=60> @(7, 47)
+belts = Stack<cell=Belts2, n=36> @(8, 42)
+# north row
+g1 = OnBelt<entity=$mk, recipe=iron-gear-wheel> @(9, 39)
+g2 = OnBelt<entity=$mk, recipe=iron-gear-wheel> @(13, 39)
+g3 = OnBelt<entity=$mk, recipe=iron-gear-wheel> @(17, 39)
+ug = MakeNear<entity=$mk, recipe=underground-belt, limit=20, chest=storage-chest, near=inserter> @(21, 39)
+belt = MakeNear<entity=$mk, recipe=transport-belt, limit=200> @(25, 39)
+split = Make<entity=$mk, recipe=splitter, limit=10, chest=storage-chest> @(29, 39)
+drill = Make<entity=$mk, recipe=electric-mining-drill, limit=10> @(33, 39)
+am1 = Make<entity=$mk, recipe=assembling-machine-1, limit=6> @(37, 39)
+b_ug = Pass @(23, 39, rot 2)
+b_sp = Pass @(27, 39)
+# south row
+w1 = Cable<entity=$mk> @(9, 46, rot 2)
+c1 = Circuit<entity=$mk> @(13, 46, rot 2)
+w2 = Cable<entity=$mk> @(17, 46, rot 2)
+p1 = Pass<hand=fast-inserter> @(11, 46)
+p2 = Pass<hand=fast-inserter> @(15, 46, rot 2)
+long = MakeNear<entity=$mk, recipe=long-handed-inserter, limit=10, chest=storage-chest, near=long-handed-inserter> @(21, 46, rot 2)
+ins = Make<entity=$mk, recipe=inserter, limit=50> @(25, 46, rot 2)
+p3 = Pass @(23, 46, rot 2)
+red1 = Make<entity=$mk, recipe=automation-science-pack, limit=20, chest=storage-chest> @(33, 46, rot 2)
+red2 = Make<entity=$mk, recipe=automation-science-pack, limit=20, chest=storage-chest> @(37, 46, rot 2)

@@ -1,0 +1,33 @@
+fkp 3 b_pipes
+inst l literal origin 0,0 rot 0
+inst pipe module origin 41,39 rot 0 box -1,-2,1,2
+inst pipe/h literal origin 41,39 rot 0
+inst pipe/m module origin 41,39 rot 0 box -1,-1,1,1
+inst pipe/m/m literal origin 41,39 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +stands/p61
+w 0 copper +stands/p55 +stands/p60
+w 0 copper +stands/p55 +stands/p61
+w 0 copper +stands/p60 +stands/p69
+w 0 copper +stands/p66 +stands/p69
+w 0 copper +stands/p66 +stands/p104
+e +power/p0 small-electric-pole 39,39 power=0
+e +power/p1 small-electric-pole 41,41 power=0
+e +stands/p55 medium-electric-pole 31,40
+e +stands/p60 medium-electric-pole 35,46
+e +stands/p61 medium-electric-pole 35,38
+e +stands/p62 medium-electric-pole 27,46
+e +stands/p66 small-electric-pole 41,52
+e +stands/p69 medium-electric-pole 35,50
+e +stands/p104 small-electric-pole 48,52
+e l/1 transport-belt 41,36 W
+e l/2 transport-belt 40,36 W
+e l/3 transport-belt 39,36 W
+e l/4 transport-belt 38,36 W
+e l/5 inserter 39,38 E
+e pipe/h/near inserter 40,41 S
+e pipe/h/near2 inserter 42,41 S
+e pipe/h/out inserter 41,37 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"pipe","type":"item"}}'
+e pipe/m/m/m assembling-machine-1 41,39 recipe=pipe

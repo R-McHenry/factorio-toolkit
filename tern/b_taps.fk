@@ -1,0 +1,3 @@
+# the makers' iron tap, once a column stands: a fast hand and a bigger store
+import Tap from "early.fk"
+t1 = Tap<item=iron-plate, limit=400, hand=fast-inserter> @(0, 34)

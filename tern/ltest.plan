@@ -1,0 +1,5 @@
+from bench0
+[ at +1s
+  packs: paste out/b_packs.fkp @0,0 ghosts
+]
+end +4s

@@ -1,0 +1,5 @@
+-- how full the electric buffers of machines are (1 = the grid keeps up), and engines against what they can give
+local s=game.surfaces.nauvis local n,sum,low=0,0,0 for _,e in pairs(s.find_entities_filtered{type={'assembling-machine','lab','roboport'},force='player'}) do if e.electric_buffer_size and e.electric_buffer_size>0 then local r=e.energy/e.electric_buffer_size n=n+1 sum=sum+r if r<.5 then low=low+1 end end end
+rcon.print('machines '..n..' mean fill '..string.format('%.2f',sum/n)..' under half '..low)
+for _,k in pairs{'steam-engine','steam-turbine','boiler','nuclear-reactor','heat-exchanger'} do local c={} for _,e in pairs(s.find_entities_filtered{name=k}) do local st='?' for a,b in pairs(defines.entity_status) do if b==e.status then st=a end end c[st]=(c[st] or 0)+1 end local t={} for a,b in pairs(c) do t[#t+1]=a..' '..b end rcon.print(k..': '..table.concat(t,', ')) end
+for _,e in pairs(s.find_entities_filtered{name='nuclear-reactor'}) do rcon.print('reactor '..e.temperature..' fuel '..e.get_item_count('uranium-fuel-cell')) end

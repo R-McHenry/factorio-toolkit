@@ -1,0 +1,16 @@
+# rocket fuel for the silo: six more makers, each with its own solid fuel, off the light oil that stopped the refineries from 126m on (three makers
+# made four a minute, a rocket takes fifty)
+import ChemPlant, Chest from "machines.fk"
+import FluidAsm, TapS from "yard.fk"
+module FuelCell box (-8, -2) (1, 1) {
+  s = ChemPlant<recipe=solid-fuel-from-light-oil> @(0, 0)
+  r = FluidAsm<recipe=rocket-fuel> @(-4, 0)
+  h = Literal<file="ents/fuelcell.ent"> @(0, 0)
+  o = Chest<entity=passive-provider-chest> @(-7, 0)
+  port light: in light-oil @(-8, -2, n)
+  port light_out: out light-oil @(-8, 1, s)
+  net l: light -> s.in1, r.fl, light_out
+}
+tap = TapS<fluid=light-oil> @(116, 69)
+row = Stack<cell=FuelCell, n=6, along=light_out> @(136, 92)
+net light: tap.out -> row[0].light

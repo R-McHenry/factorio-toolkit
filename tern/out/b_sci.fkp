@@ -1,0 +1,842 @@
+fkp 3 b_sci
+inst a stack origin 34,15 rot 0
+inst a/0 module origin 34,15 rot 0 box 0,0,0,0
+inst a/0/b literal origin 34,15 rot 0
+inst a/1 module origin 35,15 rot 0 box 0,0,0,0
+inst a/1/b literal origin 35,15 rot 0
+inst a/2 module origin 36,15 rot 0 box 0,0,0,0
+inst a/2/b literal origin 36,15 rot 0
+inst a/3 module origin 37,15 rot 0 box 0,0,0,0
+inst a/3/b literal origin 37,15 rot 0
+inst a/4 module origin 38,15 rot 0 box 0,0,0,0
+inst a/4/b literal origin 38,15 rot 0
+inst a/5 module origin 39,15 rot 0 box 0,0,0,0
+inst a/5/b literal origin 39,15 rot 0
+inst a/6 module origin 40,15 rot 0 box 0,0,0,0
+inst a/6/b literal origin 40,15 rot 0
+inst a/7 module origin 41,15 rot 0 box 0,0,0,0
+inst a/7/b literal origin 41,15 rot 0
+inst a/8 module origin 42,15 rot 0 box 0,0,0,0
+inst a/8/b literal origin 42,15 rot 0
+inst a/9 module origin 43,15 rot 0 box 0,0,0,0
+inst a/9/b literal origin 43,15 rot 0
+inst a/10 module origin 44,15 rot 0 box 0,0,0,0
+inst a/10/b literal origin 44,15 rot 0
+inst a/11 module origin 45,15 rot 0 box 0,0,0,0
+inst a/11/b literal origin 45,15 rot 0
+inst a/12 module origin 46,15 rot 0 box 0,0,0,0
+inst a/12/b literal origin 46,15 rot 0
+inst a/13 module origin 47,15 rot 0 box 0,0,0,0
+inst a/13/b literal origin 47,15 rot 0
+inst a/14 module origin 48,15 rot 0 box 0,0,0,0
+inst a/14/b literal origin 48,15 rot 0
+inst a/15 module origin 49,15 rot 0 box 0,0,0,0
+inst a/15/b literal origin 49,15 rot 0
+inst a/16 module origin 50,15 rot 0 box 0,0,0,0
+inst a/16/b literal origin 50,15 rot 0
+inst a/17 module origin 51,15 rot 0 box 0,0,0,0
+inst a/17/b literal origin 51,15 rot 0
+inst a/18 module origin 52,15 rot 0 box 0,0,0,0
+inst a/18/b literal origin 52,15 rot 0
+inst a/19 module origin 53,15 rot 0 box 0,0,0,0
+inst a/19/b literal origin 53,15 rot 0
+inst a/20 module origin 54,15 rot 0 box 0,0,0,0
+inst a/20/b literal origin 54,15 rot 0
+inst a/21 module origin 55,15 rot 0 box 0,0,0,0
+inst a/21/b literal origin 55,15 rot 0
+inst a/22 module origin 56,15 rot 0 box 0,0,0,0
+inst a/22/b literal origin 56,15 rot 0
+inst a/23 module origin 57,15 rot 0 box 0,0,0,0
+inst a/23/b literal origin 57,15 rot 0
+inst a/24 module origin 58,15 rot 0 box 0,0,0,0
+inst a/24/b literal origin 58,15 rot 0
+inst a/25 module origin 59,15 rot 0 box 0,0,0,0
+inst a/25/b literal origin 59,15 rot 0
+inst a/26 module origin 60,15 rot 0 box 0,0,0,0
+inst a/26/b literal origin 60,15 rot 0
+inst a/27 module origin 61,15 rot 0 box 0,0,0,0
+inst a/27/b literal origin 61,15 rot 0
+inst a/28 module origin 62,15 rot 0 box 0,0,0,0
+inst a/28/b literal origin 62,15 rot 0
+inst a/29 module origin 63,15 rot 0 box 0,0,0,0
+inst a/29/b literal origin 63,15 rot 0
+inst a/30 module origin 64,15 rot 0 box 0,0,0,0
+inst a/30/b literal origin 64,15 rot 0
+inst a/31 module origin 65,15 rot 0 box 0,0,0,0
+inst a/31/b literal origin 65,15 rot 0
+inst a/32 module origin 66,15 rot 0 box 0,0,0,0
+inst a/32/b literal origin 66,15 rot 0
+inst a/33 module origin 67,15 rot 0 box 0,0,0,0
+inst a/33/b literal origin 67,15 rot 0
+inst a/34 module origin 68,15 rot 0 box 0,0,0,0
+inst a/34/b literal origin 68,15 rot 0
+inst a/35 module origin 69,15 rot 0 box 0,0,0,0
+inst a/35/b literal origin 69,15 rot 0
+inst a/36 module origin 70,15 rot 0 box 0,0,0,0
+inst a/36/b literal origin 70,15 rot 0
+inst a/37 module origin 71,15 rot 0 box 0,0,0,0
+inst a/37/b literal origin 71,15 rot 0
+inst b stack origin 34,16 rot 0
+inst b/0 module origin 34,16 rot 0 box 0,0,0,0
+inst b/0/b literal origin 34,16 rot 0
+inst b/1 module origin 35,16 rot 0 box 0,0,0,0
+inst b/1/b literal origin 35,16 rot 0
+inst b/2 module origin 36,16 rot 0 box 0,0,0,0
+inst b/2/b literal origin 36,16 rot 0
+inst b/3 module origin 37,16 rot 0 box 0,0,0,0
+inst b/3/b literal origin 37,16 rot 0
+inst b/4 module origin 38,16 rot 0 box 0,0,0,0
+inst b/4/b literal origin 38,16 rot 0
+inst b/5 module origin 39,16 rot 0 box 0,0,0,0
+inst b/5/b literal origin 39,16 rot 0
+inst b/6 module origin 40,16 rot 0 box 0,0,0,0
+inst b/6/b literal origin 40,16 rot 0
+inst b/7 module origin 41,16 rot 0 box 0,0,0,0
+inst b/7/b literal origin 41,16 rot 0
+inst b/8 module origin 42,16 rot 0 box 0,0,0,0
+inst b/8/b literal origin 42,16 rot 0
+inst b/9 module origin 43,16 rot 0 box 0,0,0,0
+inst b/9/b literal origin 43,16 rot 0
+inst b/10 module origin 44,16 rot 0 box 0,0,0,0
+inst b/10/b literal origin 44,16 rot 0
+inst b/11 module origin 45,16 rot 0 box 0,0,0,0
+inst b/11/b literal origin 45,16 rot 0
+inst b/12 module origin 46,16 rot 0 box 0,0,0,0
+inst b/12/b literal origin 46,16 rot 0
+inst b/13 module origin 47,16 rot 0 box 0,0,0,0
+inst b/13/b literal origin 47,16 rot 0
+inst b/14 module origin 48,16 rot 0 box 0,0,0,0
+inst b/14/b literal origin 48,16 rot 0
+inst b/15 module origin 49,16 rot 0 box 0,0,0,0
+inst b/15/b literal origin 49,16 rot 0
+inst b/16 module origin 50,16 rot 0 box 0,0,0,0
+inst b/16/b literal origin 50,16 rot 0
+inst b/17 module origin 51,16 rot 0 box 0,0,0,0
+inst b/17/b literal origin 51,16 rot 0
+inst b/18 module origin 52,16 rot 0 box 0,0,0,0
+inst b/18/b literal origin 52,16 rot 0
+inst b/19 module origin 53,16 rot 0 box 0,0,0,0
+inst b/19/b literal origin 53,16 rot 0
+inst b/20 module origin 54,16 rot 0 box 0,0,0,0
+inst b/20/b literal origin 54,16 rot 0
+inst b/21 module origin 55,16 rot 0 box 0,0,0,0
+inst b/21/b literal origin 55,16 rot 0
+inst b/22 module origin 56,16 rot 0 box 0,0,0,0
+inst b/22/b literal origin 56,16 rot 0
+inst b/23 module origin 57,16 rot 0 box 0,0,0,0
+inst b/23/b literal origin 57,16 rot 0
+inst b/24 module origin 58,16 rot 0 box 0,0,0,0
+inst b/24/b literal origin 58,16 rot 0
+inst b/25 module origin 59,16 rot 0 box 0,0,0,0
+inst b/25/b literal origin 59,16 rot 0
+inst b/26 module origin 60,16 rot 0 box 0,0,0,0
+inst b/26/b literal origin 60,16 rot 0
+inst b/27 module origin 61,16 rot 0 box 0,0,0,0
+inst b/27/b literal origin 61,16 rot 0
+inst b/28 module origin 62,16 rot 0 box 0,0,0,0
+inst b/28/b literal origin 62,16 rot 0
+inst b/29 module origin 63,16 rot 0 box 0,0,0,0
+inst b/29/b literal origin 63,16 rot 0
+inst b/30 module origin 64,16 rot 0 box 0,0,0,0
+inst b/30/b literal origin 64,16 rot 0
+inst b/31 module origin 65,16 rot 0 box 0,0,0,0
+inst b/31/b literal origin 65,16 rot 0
+inst b/32 module origin 66,16 rot 0 box 0,0,0,0
+inst b/32/b literal origin 66,16 rot 0
+inst b/33 module origin 67,16 rot 0 box 0,0,0,0
+inst b/33/b literal origin 67,16 rot 0
+inst b/34 module origin 68,16 rot 0 box 0,0,0,0
+inst b/34/b literal origin 68,16 rot 0
+inst b/35 module origin 69,16 rot 0 box 0,0,0,0
+inst b/35/b literal origin 69,16 rot 0
+inst b/36 module origin 70,16 rot 0 box 0,0,0,0
+inst b/36/b literal origin 70,16 rot 0
+inst b/37 module origin 71,16 rot 0 box 0,0,0,0
+inst b/37/b literal origin 71,16 rot 0
+inst belt module origin 48,12 rot 0 box -1,-2,1,2
+inst belt/h literal origin 48,12 rot 0
+inst belt/m module origin 48,12 rot 0 box -1,-1,1,1
+inst belt/m/m literal origin 48,12 rot 0
+inst g1 module origin 36,12 rot 0 box -1,-1,1,2
+inst g1/h literal origin 36,12 rot 0
+inst g1/m module origin 36,12 rot 0 box -1,-1,1,1
+inst g1/m/m literal origin 36,12 rot 0
+inst g2 module origin 40,12 rot 0 box -1,-1,1,2
+inst g2/h literal origin 40,12 rot 0
+inst g2/m module origin 40,12 rot 0 box -1,-1,1,1
+inst g2/m/m literal origin 40,12 rot 0
+inst g3 module origin 44,12 rot 0 box -1,-1,1,2
+inst g3/h literal origin 44,12 rot 0
+inst g3/m module origin 44,12 rot 0 box -1,-1,1,1
+inst g3/m/m literal origin 44,12 rot 0
+inst gb literal origin 0,0 rot 0
+inst greenn stack origin 54,5 rot 0
+inst greenn/0 module origin 54,5 rot 0 box -1,-3,1,2
+inst greenn/0/b literal origin 54,5 rot 0
+inst greenn/0/h literal origin 54,5 rot 0
+inst greenn/0/m module origin 54,5 rot 0 box -1,-1,1,1
+inst greenn/0/m/m literal origin 54,5 rot 0
+inst greenn/1 module origin 57,5 rot 0 box -1,-3,1,2
+inst greenn/1/b literal origin 57,5 rot 0
+inst greenn/1/h literal origin 57,5 rot 0
+inst greenn/1/m module origin 57,5 rot 0 box -1,-1,1,1
+inst greenn/1/m/m literal origin 57,5 rot 0
+inst greenn/2 module origin 60,5 rot 0 box -1,-3,1,2
+inst greenn/2/b literal origin 60,5 rot 0
+inst greenn/2/h literal origin 60,5 rot 0
+inst greenn/2/m module origin 60,5 rot 0 box -1,-1,1,1
+inst greenn/2/m/m literal origin 60,5 rot 0
+inst greenn/3 module origin 63,5 rot 0 box -1,-3,1,2
+inst greenn/3/b literal origin 63,5 rot 0
+inst greenn/3/h literal origin 63,5 rot 0
+inst greenn/3/m module origin 63,5 rot 0 box -1,-1,1,1
+inst greenn/3/m/m literal origin 63,5 rot 0
+inst greenn/4 module origin 66,5 rot 0 box -1,-3,1,2
+inst greenn/4/b literal origin 66,5 rot 0
+inst greenn/4/h literal origin 66,5 rot 0
+inst greenn/4/m module origin 66,5 rot 0 box -1,-1,1,1
+inst greenn/4/m/m literal origin 66,5 rot 0
+inst greenn/5 module origin 69,5 rot 0 box -1,-3,1,2
+inst greenn/5/b literal origin 69,5 rot 0
+inst greenn/5/h literal origin 69,5 rot 0
+inst greenn/5/m module origin 69,5 rot 0 box -1,-1,1,1
+inst greenn/5/m/m literal origin 69,5 rot 0
+inst greens stack origin 57,11 rot 2
+inst greens/0 module origin 57,11 rot 2 box -1,-3,1,2
+inst greens/0/b literal origin 57,11 rot 2
+inst greens/0/h literal origin 57,11 rot 2
+inst greens/0/m module origin 57,11 rot 2 box -1,-1,1,1
+inst greens/0/m/m literal origin 57,11 rot 2
+inst greens/1 module origin 60,11 rot 2 box -1,-3,1,2
+inst greens/1/b literal origin 60,11 rot 2
+inst greens/1/h literal origin 60,11 rot 2
+inst greens/1/m module origin 60,11 rot 2 box -1,-1,1,1
+inst greens/1/m/m literal origin 60,11 rot 2
+inst greens/2 module origin 63,11 rot 2 box -1,-3,1,2
+inst greens/2/b literal origin 63,11 rot 2
+inst greens/2/h literal origin 63,11 rot 2
+inst greens/2/m module origin 63,11 rot 2 box -1,-1,1,1
+inst greens/2/m/m literal origin 63,11 rot 2
+inst greens/3 module origin 66,11 rot 2 box -1,-3,1,2
+inst greens/3/b literal origin 66,11 rot 2
+inst greens/3/h literal origin 66,11 rot 2
+inst greens/3/m module origin 66,11 rot 2 box -1,-1,1,1
+inst greens/3/m/m literal origin 66,11 rot 2
+inst greens/4 module origin 69,11 rot 2 box -1,-3,1,2
+inst greens/4/b literal origin 69,11 rot 2
+inst greens/4/h literal origin 69,11 rot 2
+inst greens/4/m module origin 69,11 rot 2 box -1,-1,1,1
+inst greens/4/m/m literal origin 69,11 rot 2
+inst greens/5 module origin 72,11 rot 2 box -1,-3,1,2
+inst greens/5/b literal origin 72,11 rot 2
+inst greens/5/h literal origin 72,11 rot 2
+inst greens/5/m module origin 72,11 rot 2 box -1,-1,1,1
+inst greens/5/m/m literal origin 72,11 rot 2
+inst inn literal origin 0,0 rot 0
+inst ins module origin 52,12 rot 0 box -1,-2,1,2
+inst ins/h literal origin 52,12 rot 0
+inst ins/m module origin 52,12 rot 0 box -1,-1,1,1
+inst ins/m/m literal origin 52,12 rot 0
+inst out literal origin 0,0 rot 0
+inst red stack origin 36,19 rot 2
+inst red/0 module origin 36,19 rot 2 box -1,-3,1,2
+inst red/0/b literal origin 36,19 rot 2
+inst red/0/h literal origin 36,19 rot 2
+inst red/0/m module origin 36,19 rot 2 box -1,-1,1,1
+inst red/0/m/m literal origin 36,19 rot 2
+inst red/1 module origin 39,19 rot 2 box -1,-3,1,2
+inst red/1/b literal origin 39,19 rot 2
+inst red/1/h literal origin 39,19 rot 2
+inst red/1/m module origin 39,19 rot 2 box -1,-1,1,1
+inst red/1/m/m literal origin 39,19 rot 2
+inst red/2 module origin 42,19 rot 2 box -1,-3,1,2
+inst red/2/b literal origin 42,19 rot 2
+inst red/2/h literal origin 42,19 rot 2
+inst red/2/m module origin 42,19 rot 2 box -1,-1,1,1
+inst red/2/m/m literal origin 42,19 rot 2
+inst red/3 module origin 45,19 rot 2 box -1,-3,1,2
+inst red/3/b literal origin 45,19 rot 2
+inst red/3/h literal origin 45,19 rot 2
+inst red/3/m module origin 45,19 rot 2 box -1,-1,1,1
+inst red/3/m/m literal origin 45,19 rot 2
+inst red/4 module origin 48,19 rot 2 box -1,-3,1,2
+inst red/4/b literal origin 48,19 rot 2
+inst red/4/h literal origin 48,19 rot 2
+inst red/4/m module origin 48,19 rot 2 box -1,-1,1,1
+inst red/4/m/m literal origin 48,19 rot 2
+inst red/5 module origin 51,19 rot 2 box -1,-3,1,2
+inst red/5/b literal origin 51,19 rot 2
+inst red/5/h literal origin 51,19 rot 2
+inst red/5/m module origin 51,19 rot 2 box -1,-1,1,1
+inst red/5/m/m literal origin 51,19 rot 2
+inst red/6 module origin 54,19 rot 2 box -1,-3,1,2
+inst red/6/b literal origin 54,19 rot 2
+inst red/6/h literal origin 54,19 rot 2
+inst red/6/m module origin 54,19 rot 2 box -1,-1,1,1
+inst red/6/m/m literal origin 54,19 rot 2
+inst red/7 module origin 57,19 rot 2 box -1,-3,1,2
+inst red/7/b literal origin 57,19 rot 2
+inst red/7/h literal origin 57,19 rot 2
+inst red/7/m module origin 57,19 rot 2 box -1,-1,1,1
+inst red/7/m/m literal origin 57,19 rot 2
+inst red/8 module origin 60,19 rot 2 box -1,-3,1,2
+inst red/8/b literal origin 60,19 rot 2
+inst red/8/h literal origin 60,19 rot 2
+inst red/8/m module origin 60,19 rot 2 box -1,-1,1,1
+inst red/8/m/m literal origin 60,19 rot 2
+inst red/9 module origin 63,19 rot 2 box -1,-3,1,2
+inst red/9/b literal origin 63,19 rot 2
+inst red/9/h literal origin 63,19 rot 2
+inst red/9/m module origin 63,19 rot 2 box -1,-1,1,1
+inst red/9/m/m literal origin 63,19 rot 2
+inst red/10 module origin 66,19 rot 2 box -1,-3,1,2
+inst red/10/b literal origin 66,19 rot 2
+inst red/10/h literal origin 66,19 rot 2
+inst red/10/m module origin 66,19 rot 2 box -1,-1,1,1
+inst red/10/m/m literal origin 66,19 rot 2
+net a/mate0.0
+net a/mate0.1
+net a/mate0.2
+net a/mate0.3
+net a/mate0.4
+net a/mate0.5
+net a/mate0.6
+net a/mate0.7
+net a/mate0.8
+net a/mate0.9
+net a/mate0.10
+net a/mate0.11
+net a/mate0.12
+net a/mate0.13
+net a/mate0.14
+net a/mate0.15
+net a/mate0.16
+net a/mate0.17
+net a/mate0.18
+net a/mate0.19
+net a/mate0.20
+net a/mate0.21
+net a/mate0.22
+net a/mate0.23
+net a/mate0.24
+net a/mate0.25
+net a/mate0.26
+net a/mate0.27
+net a/mate0.28
+net a/mate0.29
+net a/mate0.30
+net a/mate0.31
+net a/mate0.32
+net a/mate0.33
+net a/mate0.34
+net a/mate0.35
+net a/mate0.36
+net b/mate0.0
+net b/mate0.1
+net b/mate0.2
+net b/mate0.3
+net b/mate0.4
+net b/mate0.5
+net b/mate0.6
+net b/mate0.7
+net b/mate0.8
+net b/mate0.9
+net b/mate0.10
+net b/mate0.11
+net b/mate0.12
+net b/mate0.13
+net b/mate0.14
+net b/mate0.15
+net b/mate0.16
+net b/mate0.17
+net b/mate0.18
+net b/mate0.19
+net b/mate0.20
+net b/mate0.21
+net b/mate0.22
+net b/mate0.23
+net b/mate0.24
+net b/mate0.25
+net b/mate0.26
+net b/mate0.27
+net b/mate0.28
+net b/mate0.29
+net b/mate0.30
+net b/mate0.31
+net b/mate0.32
+net b/mate0.33
+net b/mate0.34
+net b/mate0.35
+net b/mate0.36
+net greenn/mate0.0
+net greenn/mate0.1
+net greenn/mate0.2
+net greenn/mate0.3
+net greenn/mate0.4
+net greens/mate0.0
+net greens/mate0.1
+net greens/mate0.2
+net greens/mate0.3
+net greens/mate0.4
+net red/mate0.0
+net red/mate0.1
+net red/mate0.2
+net red/mate0.3
+net red/mate0.4
+net red/mate0.5
+net red/mate0.6
+net red/mate0.7
+net red/mate0.8
+net red/mate0.9
+cover power
+cover stands
+w 0 copper +power/p0 +power/p12
+w 0 copper +power/p1 +power/p11
+w 0 copper +power/p1 +power/p14
+w 0 copper +power/p1 +power/p17
+w 0 copper +power/p2 +power/p13
+w 0 copper +power/p2 +power/p16
+w 0 copper +power/p2 inn/28
+w 0 copper +power/p3 +power/p10
+w 0 copper +power/p3 +power/p20
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p4 +power/p14
+w 0 copper +power/p5 +power/p18
+w 0 copper +power/p6 +power/p7
+w 0 copper +power/p6 +power/p20
+w 0 copper +power/p7 +power/p8
+w 0 copper +power/p9 +power/p21
+w 0 copper +power/p9 inn/27
+w 0 copper +power/p10 +power/p11
+w 0 copper +power/p11 +power/p15
+w 0 copper +power/p12 +power/p13
+w 0 copper +power/p16 +power/p19
+w 0 copper +power/p19 +power/p21
+w 0 copper +power/p20 inn/28
+w 0 copper +power/p21 +power/p22
+w 0 copper +power/p22 +power/p23
+w 0 copper +power/p23 +stands/p4
+w 0 copper +stands/p4 +stands/p5
+w 0 copper +stands/p4 +stands/p23
+e +power/p0 small-electric-pole 54,17 power=0
+e +power/p1 small-electric-pole 63,17 power=0
+e +power/p2 small-electric-pole 48,17 power=0
+e +power/p3 small-electric-pole 59,9 power=0
+e +power/p4 small-electric-pole 64,9 power=0
+e +power/p5 small-electric-pole 70,9 power=0
+e +power/p6 small-electric-pole 55,3 power=0
+e +power/p7 small-electric-pole 61,3 power=0
+e +power/p8 small-electric-pole 67,3 power=0
+e +power/p9 small-electric-pole 38,14 power=0
+e +power/p10 small-electric-pole 58,13 power=0
+e +power/p11 small-electric-pole 60,17 power=0
+e +power/p12 small-electric-pole 55,21 power=0
+e +power/p13 small-electric-pole 50,21 power=0
+e +power/p14 small-electric-pole 64,13 power=0
+e +power/p15 small-electric-pole 61,21 power=0
+e +power/p16 small-electric-pole 44,21 power=0
+e +power/p17 small-electric-pole 68,19 power=0
+e +power/p18 small-electric-pole 70,13 power=0
+e +power/p19 small-electric-pole 38,21 power=0
+e +power/p20 small-electric-pole 54,9 power=0
+e +power/p21 small-electric-pole 36,17 power=0
+e +power/p22 small-electric-pole 34,14 power=0
+e +power/p23 small-electric-pole 28,11 power=0
+e +stands/p4 medium-electric-pole 21,13
+e +stands/p5 medium-electric-pole 21,17
+e +stands/p23 medium-electric-pole 21,4
+e a/0/b/1 transport-belt 34,15 E
+e a/1/b/1 transport-belt 35,15 E
+e a/2/b/1 transport-belt 36,15 E
+e a/3/b/1 transport-belt 37,15 E
+e a/4/b/1 transport-belt 38,15 E
+e a/5/b/1 transport-belt 39,15 E
+e a/6/b/1 transport-belt 40,15 E
+e a/7/b/1 transport-belt 41,15 E
+e a/8/b/1 transport-belt 42,15 E
+e a/9/b/1 transport-belt 43,15 E
+e a/10/b/1 transport-belt 44,15 E
+e a/11/b/1 transport-belt 45,15 E
+e a/12/b/1 transport-belt 46,15 E
+e a/13/b/1 transport-belt 47,15 E
+e a/14/b/1 transport-belt 48,15 E
+e a/15/b/1 transport-belt 49,15 E
+e a/16/b/1 transport-belt 50,15 E
+e a/17/b/1 transport-belt 51,15 E
+e a/18/b/1 transport-belt 52,15 E
+e a/19/b/1 transport-belt 53,15 E
+e a/20/b/1 transport-belt 54,15 E
+e a/21/b/1 transport-belt 55,15 E
+e a/22/b/1 transport-belt 56,15 E
+e a/23/b/1 transport-belt 57,15 E
+e a/24/b/1 transport-belt 58,15 E
+e a/25/b/1 transport-belt 59,15 E
+e a/26/b/1 transport-belt 60,15 E
+e a/27/b/1 transport-belt 61,15 E
+e a/28/b/1 transport-belt 62,15 E
+e a/29/b/1 transport-belt 63,15 E
+e a/30/b/1 transport-belt 64,15 E
+e a/31/b/1 transport-belt 65,15 E
+e a/32/b/1 transport-belt 66,15 E
+e a/33/b/1 transport-belt 67,15 E
+e a/34/b/1 transport-belt 68,15 E
+e a/35/b/1 transport-belt 69,15 E
+e a/36/b/1 transport-belt 70,15 E
+e a/37/b/1 transport-belt 71,15 E
+e b/0/b/1 transport-belt 34,16 E
+e b/1/b/1 transport-belt 35,16 E
+e b/2/b/1 transport-belt 36,16 E
+e b/3/b/1 transport-belt 37,16 E
+e b/4/b/1 transport-belt 38,16 E
+e b/5/b/1 transport-belt 39,16 E
+e b/6/b/1 transport-belt 40,16 E
+e b/7/b/1 transport-belt 41,16 E
+e b/8/b/1 transport-belt 42,16 E
+e b/9/b/1 transport-belt 43,16 E
+e b/10/b/1 transport-belt 44,16 E
+e b/11/b/1 transport-belt 45,16 E
+e b/12/b/1 transport-belt 46,16 E
+e b/13/b/1 transport-belt 47,16 E
+e b/14/b/1 transport-belt 48,16 E
+e b/15/b/1 transport-belt 49,16 E
+e b/16/b/1 transport-belt 50,16 E
+e b/17/b/1 transport-belt 51,16 E
+e b/18/b/1 transport-belt 52,16 E
+e b/19/b/1 transport-belt 53,16 E
+e b/20/b/1 transport-belt 54,16 E
+e b/21/b/1 transport-belt 55,16 E
+e b/22/b/1 transport-belt 56,16 E
+e b/23/b/1 transport-belt 57,16 E
+e b/24/b/1 transport-belt 58,16 E
+e b/25/b/1 transport-belt 59,16 E
+e b/26/b/1 transport-belt 60,16 E
+e b/27/b/1 transport-belt 61,16 E
+e b/28/b/1 transport-belt 62,16 E
+e b/29/b/1 transport-belt 63,16 E
+e b/30/b/1 transport-belt 64,16 E
+e b/31/b/1 transport-belt 65,16 E
+e b/32/b/1 transport-belt 66,16 E
+e b/33/b/1 transport-belt 67,16 E
+e b/34/b/1 transport-belt 68,16 E
+e b/35/b/1 transport-belt 69,16 E
+e b/36/b/1 transport-belt 70,16 E
+e b/37/b/1 transport-belt 71,16 E
+e belt/h/far inserter 49,14 S
+e belt/h/near inserter 47,14 S
+e belt/h/near2 inserter 48,14 S
+e belt/h/out inserter 48,10 S
+e belt/m/m/m assembling-machine-1 48,12 recipe=transport-belt
+e g1/h/hin fast-inserter 35,14 S
+e g1/h/hin2 fast-inserter 36,14 S
+e g1/h/hout inserter 37,14
+e g1/m/m/m assembling-machine-1 36,12 recipe=iron-gear-wheel
+e g2/h/hin fast-inserter 39,14 S
+e g2/h/hin2 fast-inserter 40,14 S
+e g2/h/hout inserter 41,14
+e g2/m/m/m assembling-machine-1 40,12 recipe=iron-gear-wheel
+e g3/h/hin inserter 43,14 S
+e g3/h/hin2 inserter 44,14 S
+e g3/h/hout inserter 45,14
+e g3/m/m/m assembling-machine-1 44,12 recipe=iron-gear-wheel
+e gb/1 transport-belt 48,9
+e gb/2 transport-belt 47,8 E
+e gb/3 transport-belt 48,8 E
+e gb/4 transport-belt 49,8 E
+e gb/5 transport-belt 50,8 E
+e gb/6 transport-belt 51,8 E
+e gb/7 transport-belt 52,8 E
+e gb/8 transport-belt 53,8 E
+e gb/9 transport-belt 54,8 E
+e gb/10 transport-belt 55,8 E
+e gb/11 transport-belt 56,8 E
+e gb/12 transport-belt 57,8 E
+e gb/13 transport-belt 58,8 E
+e gb/14 transport-belt 59,8 E
+e gb/15 transport-belt 60,8 E
+e gb/16 transport-belt 61,8 E
+e gb/17 transport-belt 62,8 E
+e gb/18 transport-belt 63,8 E
+e gb/19 transport-belt 64,8 E
+e gb/20 transport-belt 65,8 E
+e gb/21 transport-belt 66,8 E
+e gb/22 transport-belt 67,8 E
+e gb/23 transport-belt 68,8 E
+e gb/24 transport-belt 69,8 E
+e gb/25 transport-belt 70,8 E
+e gb/26 transport-belt 71,8 E
+e gb/27 transport-belt 72,8 E
+e gb/28 transport-belt 73,8 E
+e gb/29 transport-belt 74,8 E
+e greenn/0/b/1 transport-belt 53,2 E
+e greenn/0/b/2 transport-belt 54,2 E
+e greenn/0/b/3 transport-belt 55,2 E
+e greenn/0/h/in inserter 54,7 S
+e greenn/0/h/out inserter 54,3 S
+e greenn/0/m/m/m assembling-machine-1 54,5 recipe=logistic-science-pack
+e greenn/1/b/1 transport-belt 56,2 E
+e greenn/1/b/2 transport-belt 57,2 E
+e greenn/1/b/3 transport-belt 58,2 E
+e greenn/1/h/in inserter 57,7 S
+e greenn/1/h/out inserter 57,3 S
+e greenn/1/m/m/m assembling-machine-1 57,5 recipe=logistic-science-pack
+e greenn/2/b/1 transport-belt 59,2 E
+e greenn/2/b/2 transport-belt 60,2 E
+e greenn/2/b/3 transport-belt 61,2 E
+e greenn/2/h/in inserter 60,7 S
+e greenn/2/h/out inserter 60,3 S
+e greenn/2/m/m/m assembling-machine-1 60,5 recipe=logistic-science-pack
+e greenn/3/b/1 transport-belt 62,2 E
+e greenn/3/b/2 transport-belt 63,2 E
+e greenn/3/b/3 transport-belt 64,2 E
+e greenn/3/h/in inserter 63,7 S
+e greenn/3/h/out inserter 63,3 S
+e greenn/3/m/m/m assembling-machine-1 63,5 recipe=logistic-science-pack
+e greenn/4/b/1 transport-belt 65,2 E
+e greenn/4/b/2 transport-belt 66,2 E
+e greenn/4/b/3 transport-belt 67,2 E
+e greenn/4/h/in inserter 66,7 S
+e greenn/4/h/out inserter 66,3 S
+e greenn/4/m/m/m assembling-machine-1 66,5 recipe=logistic-science-pack
+e greenn/5/b/1 transport-belt 68,2 E
+e greenn/5/b/2 transport-belt 69,2 E
+e greenn/5/b/3 transport-belt 70,2 E
+e greenn/5/h/in inserter 69,7 S
+e greenn/5/h/out inserter 69,3 S
+e greenn/5/m/m/m assembling-machine-1 69,5 recipe=logistic-science-pack
+e greens/0/b/1 transport-belt 58,14 E
+e greens/0/b/2 transport-belt 57,14 E
+e greens/0/b/3 transport-belt 56,14 E
+e greens/0/h/in inserter 57,9
+e greens/0/h/out inserter 57,13
+e greens/0/m/m/m assembling-machine-1 57,11 S recipe=logistic-science-pack
+e greens/1/b/1 transport-belt 61,14 E
+e greens/1/b/2 transport-belt 60,14 E
+e greens/1/b/3 transport-belt 59,14 E
+e greens/1/h/in inserter 60,9
+e greens/1/h/out inserter 60,13
+e greens/1/m/m/m assembling-machine-1 60,11 S recipe=logistic-science-pack
+e greens/2/b/1 transport-belt 64,14 E
+e greens/2/b/2 transport-belt 63,14 E
+e greens/2/b/3 transport-belt 62,14 E
+e greens/2/h/in inserter 63,9
+e greens/2/h/out inserter 63,13
+e greens/2/m/m/m assembling-machine-1 63,11 S recipe=logistic-science-pack
+e greens/3/b/1 transport-belt 67,14 E
+e greens/3/b/2 transport-belt 66,14 E
+e greens/3/b/3 transport-belt 65,14 E
+e greens/3/h/in inserter 66,9
+e greens/3/h/out inserter 66,13
+e greens/3/m/m/m assembling-machine-1 66,11 S recipe=logistic-science-pack
+e greens/4/b/1 transport-belt 70,14 E
+e greens/4/b/2 transport-belt 69,14 E
+e greens/4/b/3 transport-belt 68,14 E
+e greens/4/h/in inserter 69,9
+e greens/4/h/out inserter 69,13
+e greens/4/m/m/m assembling-machine-1 69,11 S recipe=logistic-science-pack
+e greens/5/b/1 transport-belt 73,14 E
+e greens/5/b/2 transport-belt 72,14 E
+e greens/5/b/3 transport-belt 71,14 E
+e greens/5/h/in inserter 72,9
+e greens/5/h/out inserter 72,13
+e greens/5/m/m/m assembling-machine-1 72,11 S recipe=logistic-science-pack
+e inn/1 splitter 24,32 E
+e inn/2 transport-belt 25,31 E
+e inn/3 transport-belt 25,32 E
+e inn/4 splitter 26,31 E
+e inn/5 splitter 32,26 E
+e inn/6 transport-belt 27,30 E
+e inn/7 transport-belt 28,30
+e inn/8 underground-belt 28,29 ug=in
+e inn/9 underground-belt 28,24 ug=out
+e inn/10 transport-belt 28,23
+e inn/11 transport-belt 28,22
+e inn/12 transport-belt 28,21
+e inn/13 transport-belt 28,20
+e inn/14 transport-belt 28,19
+e inn/15 transport-belt 28,18
+e inn/16 transport-belt 28,17
+e inn/17 transport-belt 28,16
+e inn/18 transport-belt 28,15
+e inn/19 transport-belt 28,14
+e inn/20 transport-belt 28,13 E
+e inn/21 transport-belt 29,13 E
+e inn/22 transport-belt 30,13 E
+e inn/23 transport-belt 32,13 E
+e inn/24 transport-belt 33,13 S
+e inn/25 transport-belt 33,14 S
+e inn/26 splitter 31,13 E
+e inn/27 medium-electric-pole 42,14
+e inn/28 medium-electric-pole 50,12
+e inn/29 transport-belt 32,12
+e inn/30 transport-belt 32,11
+e inn/31 transport-belt 32,10 E
+e inn/32 transport-belt 33,10 E
+e inn/33 transport-belt 34,10 E
+e inn/34 transport-belt 35,10 E
+e inn/35 transport-belt 36,10 E
+e inn/36 transport-belt 37,10 E
+e inn/37 transport-belt 38,10 E
+e inn/38 transport-belt 39,10 E
+e inn/39 transport-belt 40,10 E
+e inn/40 transport-belt 41,10 E
+e inn/41 transport-belt 42,10 E
+e inn/42 transport-belt 43,10 E
+e inn/43 transport-belt 44,10 E
+e inn/44 transport-belt 45,10 E
+e inn/45 transport-belt 46,10 S
+e inn/46 transport-belt 46,11 S
+e inn/47 transport-belt 46,12 S
+e inn/48 transport-belt 46,13 S
+e inn/49 transport-belt 46,14 S
+e inn/50 transport-belt 32,15 E
+e inn/51 transport-belt 33,15 E
+e inn/52 transport-belt 29,28 S
+e inn/53 transport-belt 29,29 E
+e inn/54 transport-belt 30,29
+e inn/55 underground-belt 30,28 ug=in
+e inn/56 underground-belt 30,25 ug=out
+e inn/57 transport-belt 30,24
+e inn/58 transport-belt 30,23
+e inn/59 transport-belt 30,22
+e inn/60 transport-belt 30,21 E
+e inn/61 transport-belt 33,25
+e inn/62 transport-belt 33,24
+e inn/63 transport-belt 33,23
+e inn/64 transport-belt 33,22
+e inn/65 transport-belt 33,21 W
+e inn/66 transport-belt 32,21 W
+e inn/67 transport-belt 31,21
+e inn/68 transport-belt 31,20
+e inn/69 transport-belt 31,19
+e inn/70 transport-belt 31,18
+e inn/71 transport-belt 31,17
+e inn/72 transport-belt 31,16 E
+e inn/73 transport-belt 32,16 E
+e inn/74 transport-belt 33,16 E
+e ins/h/far long-handed-inserter 53,14 S
+e ins/h/near fast-inserter 51,14 S
+e ins/h/near2 fast-inserter 52,14 S
+e ins/h/out long-handed-inserter 52,10 S
+e ins/m/m/m assembling-machine-1 52,12 recipe=inserter
+e out/1 transport-belt 68,22 E
+e out/2 transport-belt 69,22 E
+e out/3 transport-belt 70,22 E
+e out/4 transport-belt 71,22 E
+e out/5 transport-belt 72,22 E
+e out/6 transport-belt 73,22 E
+e out/7 transport-belt 74,22 E
+e out/8 transport-belt 75,22 E
+e out/9 transport-belt 76,22 E
+e out/10 transport-belt 77,22
+e out/11 transport-belt 77,21
+e out/12 transport-belt 77,20
+e out/13 transport-belt 77,19
+e out/14 transport-belt 77,18
+e out/15 transport-belt 77,17
+e out/16 transport-belt 77,16
+e out/17 transport-belt 77,15
+e out/18 transport-belt 77,14
+e out/19 transport-belt 77,13
+e out/20 transport-belt 77,12
+e out/21 transport-belt 77,11
+e out/22 transport-belt 77,10
+e out/23 transport-belt 77,9
+e out/24 transport-belt 77,8
+e out/25 transport-belt 77,7
+e out/26 transport-belt 77,6
+e out/27 transport-belt 77,5
+e out/28 transport-belt 77,4
+e out/29 transport-belt 77,3
+e out/30 transport-belt 77,2
+e out/31 transport-belt 77,1
+e out/32 transport-belt 77,0
+e out/33 transport-belt 77,-1
+e out/34 transport-belt 77,-2
+e out/35 transport-belt 77,-3
+e out/36 transport-belt 77,-4 W
+e out/37 transport-belt 74,14 E
+e out/38 transport-belt 75,14 E
+e out/39 transport-belt 76,14 E
+e out/40 transport-belt 71,2 E
+e out/41 transport-belt 72,2 E
+e out/42 transport-belt 73,2 E
+e out/43 transport-belt 74,2 E
+e out/44 transport-belt 75,2 E
+e out/45 transport-belt 76,2 E
+e red/0/b/1 transport-belt 37,22 E
+e red/0/b/2 transport-belt 36,22 E
+e red/0/b/3 transport-belt 35,22 E
+e red/0/h/far long-handed-inserter 35,17
+e red/0/h/near inserter 37,17
+e red/0/h/out inserter 36,21
+e red/0/m/m/m assembling-machine-1 36,19 S recipe=automation-science-pack
+e red/1/b/1 transport-belt 40,22 E
+e red/1/b/2 transport-belt 39,22 E
+e red/1/b/3 transport-belt 38,22 E
+e red/1/h/far long-handed-inserter 38,17
+e red/1/h/near inserter 40,17
+e red/1/h/out inserter 39,21
+e red/1/m/m/m assembling-machine-1 39,19 S recipe=automation-science-pack
+e red/2/b/1 transport-belt 43,22 E
+e red/2/b/2 transport-belt 42,22 E
+e red/2/b/3 transport-belt 41,22 E
+e red/2/h/far long-handed-inserter 41,17
+e red/2/h/near inserter 43,17
+e red/2/h/out inserter 42,21
+e red/2/m/m/m assembling-machine-1 42,19 S recipe=automation-science-pack
+e red/3/b/1 transport-belt 46,22 E
+e red/3/b/2 transport-belt 45,22 E
+e red/3/b/3 transport-belt 44,22 E
+e red/3/h/far long-handed-inserter 44,17
+e red/3/h/near inserter 46,17
+e red/3/h/out inserter 45,21
+e red/3/m/m/m assembling-machine-1 45,19 S recipe=automation-science-pack
+e red/4/b/1 transport-belt 49,22 E
+e red/4/b/2 transport-belt 48,22 E
+e red/4/b/3 transport-belt 47,22 E
+e red/4/h/far long-handed-inserter 47,17
+e red/4/h/near inserter 49,17
+e red/4/h/out inserter 48,21
+e red/4/m/m/m assembling-machine-1 48,19 S recipe=automation-science-pack
+e red/5/b/1 transport-belt 52,22 E
+e red/5/b/2 transport-belt 51,22 E
+e red/5/b/3 transport-belt 50,22 E
+e red/5/h/far long-handed-inserter 50,17
+e red/5/h/near inserter 52,17
+e red/5/h/out inserter 51,21
+e red/5/m/m/m assembling-machine-1 51,19 S recipe=automation-science-pack
+e red/6/b/1 transport-belt 55,22 E
+e red/6/b/2 transport-belt 54,22 E
+e red/6/b/3 transport-belt 53,22 E
+e red/6/h/far long-handed-inserter 53,17
+e red/6/h/near inserter 55,17
+e red/6/h/out inserter 54,21
+e red/6/m/m/m assembling-machine-1 54,19 S recipe=automation-science-pack
+e red/7/b/1 transport-belt 58,22 E
+e red/7/b/2 transport-belt 57,22 E
+e red/7/b/3 transport-belt 56,22 E
+e red/7/h/far long-handed-inserter 56,17
+e red/7/h/near inserter 58,17
+e red/7/h/out inserter 57,21
+e red/7/m/m/m assembling-machine-1 57,19 S recipe=automation-science-pack
+e red/8/b/1 transport-belt 61,22 E
+e red/8/b/2 transport-belt 60,22 E
+e red/8/b/3 transport-belt 59,22 E
+e red/8/h/far long-handed-inserter 59,17
+e red/8/h/near inserter 61,17
+e red/8/h/out inserter 60,21
+e red/8/m/m/m assembling-machine-1 60,19 S recipe=automation-science-pack
+e red/9/b/1 transport-belt 64,22 E
+e red/9/b/2 transport-belt 63,22 E
+e red/9/b/3 transport-belt 62,22 E
+e red/9/h/far long-handed-inserter 62,17
+e red/9/h/near inserter 64,17
+e red/9/h/out inserter 63,21
+e red/9/m/m/m assembling-machine-1 63,19 S recipe=automation-science-pack
+e red/10/b/1 transport-belt 67,22 E
+e red/10/b/2 transport-belt 66,22 E
+e red/10/b/3 transport-belt 65,22 E
+e red/10/h/far long-handed-inserter 65,17
+e red/10/h/near inserter 67,17
+e red/10/h/out inserter 66,21
+e red/10/m/m/m assembling-machine-1 66,19 S recipe=automation-science-pack

@@ -1,0 +1,6 @@
+# what a rocket is made of, begun early and small, off the yard's belts: two processing unit machines between the engines' belt
+# (y=34, advanced circuits) and the circuits' belt (y=40), and the spare electric engines. (The platforms' ground is the heavy yard's)
+import Assembler, Chest from "machines.fk"
+puc = Chest<entity=passive-provider-chest> @(116, 37)
+eec = Chest<entity=passive-provider-chest> @(123, 30)
+h = Literal<file="ents/rkt_hands.ent"> @(0, 0)

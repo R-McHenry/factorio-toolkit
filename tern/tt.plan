@@ -1,0 +1,13 @@
+from zz
+[ turn @-9,7 long-handed-inserter W
+  upgrade @51,38 inserter fast-inserter
+  at +5s
+  turn @51,38 fast-inserter W
+  at +20s
+  turn @51,38 inserter W
+  at +2s
+  turn @51,38 fast-inserter W
+  at +2s
+  turn @51,38 fast-inserter E
+]
+end +60s

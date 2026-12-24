@@ -1,0 +1,65 @@
+transport-belt 11,70 N
+transport-belt 11,69 N
+transport-belt 11,68 E
+transport-belt 12,68 E
+transport-belt 13,68 E
+transport-belt 14,68 E
+underground-belt 15,68 E ug=in
+underground-belt 17,68 E ug=out
+transport-belt 18,68 E
+transport-belt 19,68 E
+underground-belt 20,68 E ug=in
+underground-belt 22,68 E ug=out
+transport-belt 23,68 E
+transport-belt 24,68 E
+underground-belt 25,68 E ug=in
+underground-belt 27,68 E ug=out
+transport-belt 28,68 E
+transport-belt 29,68 E
+transport-belt 30,68 E
+transport-belt 31,68 E
+transport-belt 33,68 E
+transport-belt 34,68 E
+transport-belt 35,68 E
+transport-belt 36,68 E
+transport-belt 37,68 E
+transport-belt 38,68 E
+transport-belt 39,68 E
+underground-belt 40,68 E ug=in
+underground-belt 42,68 E ug=out
+transport-belt 43,68 E
+transport-belt 44,68 E
+transport-belt 45,68 E
+transport-belt 46,68 E
+transport-belt 47,68 E
+transport-belt 48,68 E
+transport-belt 49,68 E
+transport-belt 50,68 E
+transport-belt 51,68 E
+transport-belt 52,68 E
+transport-belt 53,68 E
+transport-belt 54,68 E
+transport-belt 55,68 E
+transport-belt 56,68 E
+transport-belt 57,68 E
+transport-belt 58,68 E
+transport-belt 59,68 E
+transport-belt 60,68 E
+transport-belt 61,68 E
+transport-belt 62,68 E
+transport-belt 63,68 E
+transport-belt 64,68 E
+transport-belt 65,68 E
+transport-belt 67,68 E
+transport-belt 68,68 E
+transport-belt 69,68 E
+transport-belt 70,68 E
+transport-belt 71,68 E
+transport-belt 72,68 E
+transport-belt 73,68 E
+transport-belt 74,68 E
+transport-belt 75,68 E
+splitter 66,68 E
+splitter 32,68 E
+transport-belt 31,70 N
+transport-belt 31,69 N

@@ -1,0 +1,2 @@
+-- status of one kind of machine in a box
+local w=ARGS.words local N={} for k,v in pairs(defines.entity_status) do N[v]=k end local r={} for _,e in pairs(game.surfaces[1].find_entities_filtered{name=w[1],area={{tonumber(w[2]),tonumber(w[3])},{tonumber(w[4]),tonumber(w[5])}}}) do local k=N[e.status] r[k]=(r[k] or 0)+1 end local t={} for k,v in pairs(r) do t[#t+1]=k..'='..v end rcon.print(w[1]..' '..table.concat(t,' '))

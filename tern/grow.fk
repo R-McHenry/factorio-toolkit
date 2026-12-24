@@ -1,0 +1,54 @@
+# grow.fk: the permanent raw stage's cells
+import Furnace, Drill, Chest from "machines.fk"
+# seven rows of a mining column, four electric drills on a belt that runs north
+module MineCell<ore, belt = transport-belt, pole = small-electric-pole> box (-3, -6) (3, 0) {
+  c = Literal<file="ents/minecell.ent", belt=$belt, pole=$pole> @(0, 0)
+  port s: in all @(0, 0, s)
+  port n: out all @(0, -6, n)
+}
+# two rows of a smelter column: ore on the feed belt's west lane, coal on its east lane
+module SmeltE<recipe, belt = transport-belt, hand = inserter, furnace = stone-furnace, fuel = coal> box (0, -1) (4, 0) {
+  c = Literal<file="ents/smelte.ent", belt=$belt, hand=$hand> @(0, 0)
+  f = Furnace<entity=$furnace, recipe=$recipe, fuel=$fuel> @(3, 0)
+  port s: in all @(0, 0, s)
+  port n: out all @(0, -1, n)
+}
+module SmeltW<recipe, belt = transport-belt, hand = inserter, furnace = stone-furnace, fuel = coal> box (-5, -1) (-1, 0) {
+  c = Literal<file="ents/smeltw.ent", belt=$belt, hand=$hand> @(0, 0)
+  f = Furnace<entity=$furnace, recipe=$recipe, fuel=$fuel> @(-2, 0)
+  port s: in all @(-5, 0, s)
+  port n: out all @(-5, -1, n)
+}
+# the east side with an out belt of its own
+module SmeltEB<recipe, belt = transport-belt, hand = inserter, furnace = stone-furnace, fuel = coal> box (0, -1) (5, 0) {
+  c = Literal<file="ents/smelteb.ent", belt=$belt, hand=$hand> @(0, 0)
+  f = Furnace<entity=$furnace, recipe=$recipe, fuel=$fuel> @(3, 0)
+  port s: in all @(0, 0, s)
+  port n: out all @(0, -1, n)
+}
+# two electric drills face to face over a chest, for a Stack east
+module ChestPair<ore, chest = storage-chest> box (-1, -3) (1, 3) {
+  c = Chest<entity=$chest> @(0, 0)
+  n = Drill<entity=electric-mining-drill, item=$ore> @(0, -2, rot 2)
+  s = Drill<entity=electric-mining-drill, item=$ore> @(0, 2)
+}
+# the same two sides for a feed that runs either way: dir the feed's, odir the plates'
+module SideE<recipe, dir = S, odir = N, belt = transport-belt, hand = inserter, furnace = stone-furnace, fuel = coal> box (0, -1) (5, 0) {
+  c = Literal<file="ents/smeltside.ent", belt=$belt, hand=$hand, dir=$dir, odir=$odir> @(0, 0)
+  f = Furnace<entity=$furnace, recipe=$recipe, fuel=$fuel> @(3, 0)
+  port s: in all @(5, 0, s)
+  port n: out all @(5, -1, n)
+}
+module SideW<recipe, odir = N, belt = transport-belt, hand = inserter, furnace = stone-furnace, fuel = coal> box (-5, -1) (-1, 0) {
+  c = Literal<file="ents/smeltsidew.ent", belt=$belt, hand=$hand, odir=$odir> @(0, 0)
+  f = Furnace<entity=$furnace, recipe=$recipe, fuel=$fuel> @(-2, 0)
+  port s: in all @(-5, 0, s)
+  port n: out all @(-5, -1, n)
+}
+# a west side that hands onto the belt its neighbour's east side brought
+module SideW0<recipe, hand = inserter, furnace = stone-furnace, fuel = coal> box (-4, -1) (-1, 0) {
+  c = Literal<file="ents/smeltsidew0.ent", hand=$hand> @(0, 0)
+  f = Furnace<entity=$furnace, recipe=$recipe, fuel=$fuel> @(-2, 0)
+  port s: in all @(-4, 0, s)
+  port n: out all @(-4, -1, n)
+}

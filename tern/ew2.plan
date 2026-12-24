@@ -1,0 +1,96 @@
+from bench3
+[ at +1s
+  game --file fill.lua
+  game --file spider.lua requests clear trash=no
+  ew: paste out/b_ew.fkp @0,0 ghosts
+  game --file spider.lua go 300,-60
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 324,-60
+  when arrived kit-spider
+  at +22s
+  game --file spider.lua go 354,-60
+  when arrived kit-spider
+  at +53s
+  game --file spider.lua go 360,-60
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 390,-60
+  when arrived kit-spider
+  at +50s
+  game --file spider.lua go 396,-60
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 426,-60
+  when arrived kit-spider
+  at +37s
+  game --file spider.lua go 450,-60
+  when arrived kit-spider
+  at +22s
+  game --file spider.lua go 450,-78
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 444,-78
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 420,-96
+  when arrived kit-spider
+  at +14s
+  game --file spider.lua go 372,-132
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 402,-132
+  when arrived kit-spider
+  at +19s
+  game --file spider.lua go 420,-132
+  when arrived kit-spider
+  at +7s
+  game --file spider.lua go 444,-126
+  when arrived kit-spider
+  at +46s
+  game --file spider.lua go 450,-162
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 480,-162
+  when arrived kit-spider
+  at +18s
+  game --file spider.lua go 480,-156
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 462,-132
+  when arrived kit-spider
+  at +10s
+  game --file spider.lua go 468,-120
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 498,-126
+  when arrived kit-spider
+  at +27s
+  game --file spider.lua go 504,-132
+  when arrived kit-spider
+  at +5s
+  game --file spider.lua go 534,-144
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 540,-138
+  when arrived kit-spider
+  at +7s
+  game --file spider.lua go 540,-66
+  when arrived kit-spider
+  at +9s
+  game --file spider.lua go 534,-66
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 504,-60
+  when arrived kit-spider
+  at +25s
+  game --file spider.lua go 480,-66
+  when arrived kit-spider
+  at +60s
+  game --file spider.lua go 480,-90
+  when arrived kit-spider
+  at +24s
+  game --file mk.lua
+]
+on smp repeat 60s when time >= 1m do game --file mk.lua
+end +22m

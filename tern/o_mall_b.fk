@@ -1,0 +1,29 @@
+# the mall row, second half: more gears and cable, undergrounds, splitters, long hands, another inserter and another assembler machine
+import OnBelt, Cable, Make2, MakeB, Make2B, MakeNearB, Pass from "mall.fk"
+param mk = assembling-machine-1
+param l_ug = 20
+# undergrounds, or for a while pipes to ground, with the pipes of the machine beside it
+param r_ug = underground-belt
+param l_long = 30
+param l_belt2 = 400
+param l_ins2 = 50
+# the last machine makes drills until the raw columns have theirs, then assemblers: the same parts go in
+param r_am2 = electric-mining-drill
+param l_am2 = 40
+g3 = OnBelt<entity=$mk, recipe=iron-gear-wheel> @(17, 39)
+ug = MakeNearB<entity=$mk, recipe=$r_ug, limit=$l_ug, near=inserter> @(37, 39)
+split = MakeB<entity=$mk, recipe=splitter, limit=10> @(29, 39)
+b_ug = Pass<hand=fast-inserter> @(35, 39)
+b_sp = Pass @(31, 39, rot 2)
+long = MakeNearB<entity=$mk, recipe=long-handed-inserter, limit=$l_long, near=long-handed-inserter> @(21, 46, rot 2)
+p3 = Pass @(23, 46, rot 2)
+# a second belt machine, iron and gears by long hands from the far belt, into the inserters' chest
+belt2 = MakeNearB<entity=$mk, recipe=transport-belt, limit=$l_belt2, near=long-handed-inserter, out=fast-inserter> @(29, 46, rot 2)
+ins2 = Make2<entity=$mk, recipe=inserter, limit=$l_ins2> @(33, 46, rot 2)
+am2 = Make2B<entity=$mk, recipe=$r_am2, limit=$l_am2> @(37, 46, rot 2)
+cu = Literal<file="ents/cu_mall.ent"> @(0, 0)
+# the network has only the kit's twenty chests until construction robotics: splitters and undergrounds
+# ride to the belt machine's, long hands to the inserters', assemblers to the second inserter machine's
+links = Literal<file="ents/mall_links.ent"> @(0, 0)
+# a second iron feed onto belt A past the gear machines
+inj = Literal<file="ents/mall_inj.ent"> @(0, 0)

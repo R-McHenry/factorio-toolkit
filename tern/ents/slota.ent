@@ -1,0 +1,25 @@
+# a maker's slot: gears off the near belt, circuits off the far one, steel and pipe off the belt above, the rest by robot
+transport-belt -1,3 E
+transport-belt 0,3 E
+transport-belt 1,3 E
+transport-belt 2,3 E
+transport-belt 3,3 E
+transport-belt -1,4 E
+transport-belt 0,4 E
+transport-belt 1,4 E
+transport-belt 2,4 E
+transport-belt 3,4 E
+transport-belt 3,-3 W
+transport-belt 2,-3 W
+transport-belt 1,-3 W
+transport-belt 0,-3 W
+transport-belt -1,-3 W
+m: $entity 0,0 recipe=$recipe
+hg: fast-inserter -1,2 S
+hc: long-handed-inserter 0,2 S
+hs: inserter -1,-2 N
+hp: inserter 0,-2 N
+hin: inserter 2,-1 E
+hout: fast-inserter 2,1 W
+req: requester-chest 3,-1
+out: passive-provider-chest 3,1

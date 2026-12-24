@@ -1,0 +1,20 @@
+from sh2
+[ at +1s
+  game --file magz.lua 400
+  at +90s
+  game --file hub.lua
+  game --file platform.lua go name=S1 to=vulcanus
+  at +40s
+  game --file hub.lua
+  at +40s
+  game --file hub.lua
+  at +40s
+  game --file hub.lua
+  at +40s
+  game --file hub.lua
+  at +40s
+  game --file hub.lua
+  at +60s
+  game --file hub.lua
+]
+end +7m

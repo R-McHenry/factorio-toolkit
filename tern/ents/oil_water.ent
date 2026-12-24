@@ -1,0 +1,39 @@
+offshore-pump -23,-42 W
+pipe -22,-42
+pipe -22,-41
+pipe -22,-40
+pipe-to-ground -21,-40 W
+pipe-to-ground -11,-40 E
+pipe-to-ground -10,-40 W
+pipe-to-ground 0,-40 E
+pipe-to-ground 1,-40 W
+pipe-to-ground 11,-40 E
+pipe-to-ground 12,-40 W
+pipe-to-ground 22,-40 E
+pipe-to-ground 23,-40 W
+pipe-to-ground 33,-40 E
+pipe-to-ground 34,-40 W
+pipe-to-ground 44,-40 E
+pipe-to-ground 45,-40 W
+pipe-to-ground 55,-40 E
+pipe-to-ground 56,-40 W
+pipe-to-ground 66,-40 E
+pipe-to-ground 67,-40 W
+pipe-to-ground 77,-40 E
+pipe-to-ground 78,-40 W
+pipe-to-ground 88,-40 E
+pipe-to-ground 89,-40 W
+pipe-to-ground 99,-40 E
+pipe-to-ground 100,-40 W
+pipe-to-ground 104,-40 E
+pipe 105,-40
+pipe-to-ground 105,-39 N
+pipe-to-ground 105,-29 S
+pipe-to-ground 105,-28 N
+pipe-to-ground 105,-25 S
+pipe 105,-24
+pipe-to-ground 105,-23 N
+pipe-to-ground 105,-13 S
+pipe-to-ground 105,-12 N
+pipe-to-ground 105,-9 S
+pipe 105,-8

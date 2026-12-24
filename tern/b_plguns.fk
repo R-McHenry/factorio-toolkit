@@ -1,0 +1,11 @@
+# the reactor's guard, on both sides of its lake: sixteen from the north-west ate the pumps on the shore at 61m, and with the water
+# went the turbines and everything else
+import GunTurret from "defence.fk"
+w1 = GunTurret @(-46, -27)
+w2 = GunTurret @(-46, -23)
+w3 = GunTurret @(-41, -27)
+w4 = GunTurret @(-41, -23)
+e1 = GunTurret @(-11, -41)
+e2 = GunTurret @(-12, -36)
+e3 = GunTurret @(-8, -41)
+e4 = GunTurret @(-8, -36)

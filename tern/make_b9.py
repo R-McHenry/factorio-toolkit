@@ -1,0 +1,12 @@
+from tern import *
+force(research="none")
+W=load_world('b8')
+W.part('b_coal3','b_coal3.fk',pole='small-electric-pole',free=W.reserved)
+W.part('b_efe','b_efe.fk',pole='small-electric-pole',free=W.reserved)
+W.part('b_rib','b_rib.fk',pole='small-electric-pole',free=W.reserved)
+W.part('b_ecir','b_ecir.fk',pole='small-electric-pole',free=W.reserved)
+W.part('b_heavy','b_heavy.fk',pole='small-electric-pole',free=W.reserved,effort=Effort(ground=True))
+W.part('b_guns','b_guns.fk',poles=False)
+W.part('b_labs3','b_labs3.fk',pole='small-electric-pole',free=W.reserved)
+W.part('b_eg','b_eg.fk',pole='small-electric-pole',free=W.reserved)
+save_world(W,'b9')

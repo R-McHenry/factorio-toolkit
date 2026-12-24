@@ -1,0 +1,16 @@
+fkp 3 b_hcc
+inst hc module origin 117,66 rot 0 box -1,-1,1,1
+inst hc/m literal origin 117,66 rot 0
+inst tank module origin 124,66 rot 0 box -1,-1,1,1
+inst tank/m literal origin 124,66 rot 0
+inst tap module origin 121,62 rot 0 box 0,0,0,0
+inst tap/p literal origin 121,62 rot 0
+net heavy
+w level red hc/m/m tank/m/m
+e hc/m/m chemical-plant 117,66 recipe=heavy-oil-cracking circuit_condition='{"comparator":">","constant":4000,"first_signal":{"name":"heavy-oil","type":"fluid"}}' circuit_enabled=true
+e tank/m/m storage-tank 124,66
+e tap/p/1 pipe 121,62
+e ~heavy/p0 pipe 123,64 W net=heavy
+e ~heavy/p1 pipe 123,63 W net=heavy
+e ~heavy/p2 pipe 123,62 W net=heavy
+e ~heavy/p3 pipe 122,62 W net=heavy

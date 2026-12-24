@@ -1,0 +1,84 @@
+fkp 3 b_cuh
+inst a module origin -58,26 rot 3 box -1,-1,1,1
+inst a/m literal origin -58,26 rot 3
+inst b module origin -58,29 rot 3 box -1,-1,1,1
+inst b/m literal origin -58,29 rot 3
+inst c module origin -58,32 rot 3 box -1,-1,1,1
+inst c/m literal origin -58,32 rot 3
+inst s module origin -44,41 rot 3 box -3,-6,3,0
+inst s/b literal origin -44,41 rot 3
+inst s/e1 module origin -45,39 rot 2 box -1,-1,1,1
+inst s/e1/m literal origin -45,39 rot 2
+inst s/e2 module origin -49,39 rot 2 box -1,-1,1,1
+inst s/e2/m literal origin -49,39 rot 2
+inst s/w1 module origin -45,43 rot 0 box -1,-1,1,1
+inst s/w1/m literal origin -45,43 rot 0
+inst s/w2 module origin -49,43 rot 0 box -1,-1,1,1
+inst s/w2/m literal origin -49,43 rot 0
+net ore
+net s/p
+cover power
+cover stands
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p1 +power/p3
+w 0 copper +power/p1 +power/p4
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p5 +stands/p791
+w 0 copper +stands/p45 +stands/p78
+w 0 copper +stands/p64 +stands/p65
+w 0 copper +stands/p64 +stands/p78
+w 0 copper +stands/p65 +stands/p79
+w 0 copper +stands/p65 +stands/p452
+w 0 copper +stands/p65 +stands/p454
+w 0 copper +stands/p118 +stands/p120
+w 0 copper +stands/p119 +stands/p450
+w 0 copper +stands/p450 +stands/p451
+w 0 copper +stands/p791 +stands/p792
+w 0 copper +stands/p791 +stands/p805
+w 0 copper +stands/p791 +stands/p809
+w 0 copper +stands/p805 +stands/p865
+w 0 copper +stands/p809 +stands/p813
+e +power/p0 small-electric-pole -47,40 power=0
+e +power/p1 small-electric-pole -56,29 power=0
+e +power/p2 small-electric-pole -54,42 power=0
+e +power/p3 small-electric-pole -56,35 power=0
+e +power/p4 small-electric-pole -59,23 power=0
+e +power/p5 small-electric-pole -61,16 power=0
+e +stands/p45 medium-electric-pole -47,23
+e +stands/p64 small-electric-pole -50,35
+e +stands/p65 small-electric-pole -43,35
+e +stands/p78 small-electric-pole -52,28
+e +stands/p79 small-electric-pole -36,37
+e +stands/p118 small-electric-pole -38,46
+e +stands/p119 small-electric-pole -38,52
+e +stands/p120 small-electric-pole -38,42
+e +stands/p450 small-electric-pole -42,50
+e +stands/p451 small-electric-pole -42,54
+e +stands/p452 small-electric-pole -41,38
+e +stands/p454 small-electric-pole -38,30
+e +stands/p791 small-electric-pole -61,9
+e +stands/p792 small-electric-pole -61,5
+e +stands/p805 small-electric-pole -66,8
+e +stands/p809 small-electric-pole -54,8
+e +stands/p813 small-electric-pole -50,4
+e +stands/p865 small-electric-pole -72,12
+e a/m/m electric-mining-drill -58,26 W resource=copper-ore
+e b/m/m electric-mining-drill -58,29 W resource=copper-ore
+e c/m/m electric-mining-drill -58,32 W resource=copper-ore
+e s/b/1 transport-belt -44,41 W
+e s/b/2 transport-belt -45,41 W
+e s/b/3 transport-belt -46,41 W
+e s/b/4 transport-belt -47,41 W
+e s/b/5 transport-belt -48,41 W
+e s/b/6 transport-belt -49,41 W
+e s/b/7 transport-belt -50,41 W
+e s/e1/m/m electric-mining-drill -45,39 S resource=copper-ore
+e s/e2/m/m electric-mining-drill -49,39 S resource=copper-ore
+e s/w1/m/m electric-mining-drill -45,43 resource=copper-ore
+e s/w2/m/m electric-mining-drill -49,43 resource=copper-ore
+e ~ore/b0 transport-belt -57,41 W net=ore
+e ~ore/b1 transport-belt -58,41 W net=ore
+e ~ore/b2 transport-belt -59,41 W net=ore
+e ~ore/u0 underground-belt -51,41 W net=ore ug=in
+e ~ore/u1 underground-belt -56,41 W net=ore ug=out

@@ -1,0 +1,1 @@
+local a=prototypes.item.rocket.get_ammo_type() rcon.print(serpent.line(a):sub(1,600)) rcon.print("speed "..tostring(game.forces.player.get_gun_speed_modifier("rocket")))  local g=prototypes.item["spidertron-rocket-launcher-1"] rcon.print(serpent.line(g.attack_parameters and {range=g.attack_parameters.range,cooldown=g.attack_parameters.cooldown,min=g.attack_parameters.min_range}))

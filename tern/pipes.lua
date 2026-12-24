@@ -1,0 +1,2 @@
+-- which pipes hold a fluid in a box: FLUID x0 y0 x1 y1
+local s=game.surfaces.nauvis local A=ARGS.words local o={} for _,e in pairs(s.find_entities_filtered{name={"pipe","pipe-to-ground","storage-tank"},area={{tonumber(A[2]),tonumber(A[3])},{tonumber(A[4]),tonumber(A[5])}}}) do for n in pairs(e.get_fluid_contents()) do if n==A[1] then o[#o+1]=e.name:sub(1,9).."@"..math.floor(e.position.x)..","..math.floor(e.position.y).."d"..e.direction end end end rcon.print(#o.." "..table.concat(o," "))

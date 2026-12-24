@@ -1,0 +1,10 @@
+# the coal row and the trunk that takes it under the smelters
+import MineCell from "grow.fk"
+import Tap from "early.fk"
+param n = 1
+row = Stack<cell=MineCell, ore=coal, n=$n, along=s> @(44, 53, rot 3)
+trunk = Literal<file="ents/coaltrunk.ent"> @(0, 0)
+# coal off the trunk into the network, for what robots still fuel
+tap = Tap<item=coal, limit=100, hand=fast-inserter> @(13, 56, rot 1)
+# and beside the burner line, so the spider's coal is a five-tile trip and not a fifty-tile one
+tap2 = Tap<item=coal, limit=200, hand=fast-inserter> @(2, 63)

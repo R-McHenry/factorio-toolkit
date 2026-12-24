@@ -1,0 +1,4 @@
+# a whole belt laid onto the left lane of a feed that comes down with something on its right
+$belt 0,-1 S
+$belt 0,0 S
+$belt 1,0 W

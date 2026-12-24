@@ -1,0 +1,23 @@
+from z67
+[ game --file nestw.lua
+  at +25s
+  game --file spider.lua go -203,-10
+  when arrived kit-spider
+  paste out/mines_g.fkp @0,0 ghosts
+  at +17s
+  game --file spider.lua go -207,-6
+  when arrived kit-spider
+  paste out/mines_g.fkp @0,0 ghosts
+  at +20s
+  game --file spider.lua go -340,-16
+  when arrived kit-spider
+  paste out/mines_w.fkp @0,0 ghosts
+  at +17s
+  game --file spider.lua go -346,-16
+  when arrived kit-spider
+  paste out/mines_w.fkp @0,0 ghosts
+  at +20s
+  game --file nestw.lua
+]
+on s repeat 10s when time >= 1s do game --file nestw.lua
+end +3m

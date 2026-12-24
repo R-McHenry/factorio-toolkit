@@ -1,0 +1,11 @@
+# steel: the iron of row y=67 and coal off the trunk's first splitter, 24 furnaces, 1.5 a second
+import SideE, SideW from "grow.fk"
+import Tap from "early.fk"
+param rows = 12
+param l_tap = 200
+param h_tap = inserter
+inn = Literal<file="ents/steel_in.ent"> @(0, 0)
+east = Stack<cell=SideE, recipe=steel-plate, n=$rows, along=n> @(41, 94)
+west = Stack<cell=SideW, recipe=steel-plate, n=$rows, along=n> @(41, 94)
+out = Literal<file="ents/steel_out.ent"> @(0, 0)
+tap = Tap<item=steel-plate, limit=$l_tap, hand=$h_tap> @(35, 75, rot 1)

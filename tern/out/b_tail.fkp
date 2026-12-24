@@ -1,0 +1,18 @@
+fkp 3 b_tail
+inst l literal origin 0,0 rot 0
+cover power
+cover stands
+e l/1 splitter 44,34 W
+e l/2 transport-belt 43,35 S
+e l/3 transport-belt 43,36 S
+e l/4 transport-belt 43,37 S
+e l/5 transport-belt 43,38 S
+e l/6 transport-belt 43,39 S
+e l/7 transport-belt 43,40 S
+e l/8 transport-belt 43,41 S
+e l/9 transport-belt 43,42 W
+e l/10 transport-belt 42,42 W
+e l/11 transport-belt 41,42 W
+e l/12 transport-belt 40,42 W
+e l/13 transport-belt 39,42 W
+e l/14 transport-belt 38,42 W

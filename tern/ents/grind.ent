@@ -1,0 +1,4 @@
+# a crusher three wide: its chunk by i while its product is short, all it makes by o
+c: crusher 0,2 E recipe=$recipe
+i: inserter -1,0 N use_filters=true circuit_enabled=true
+o: inserter 0,0 S

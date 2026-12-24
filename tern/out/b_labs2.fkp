@@ -1,0 +1,153 @@
+fkp 3 b_labs2
+inst north stack origin 33,-8 rot 2
+inst north/0 module origin 33,-8 rot 2 box -1,-3,1,1
+inst north/0/b literal origin 33,-8 rot 2
+inst north/0/h literal origin 33,-8 rot 2
+inst north/0/m module origin 33,-8 rot 2 box -1,-1,1,1
+inst north/0/m/m literal origin 33,-8 rot 2
+inst north/1 module origin 36,-8 rot 2 box -1,-3,1,1
+inst north/1/b literal origin 36,-8 rot 2
+inst north/1/h literal origin 36,-8 rot 2
+inst north/1/m module origin 36,-8 rot 2 box -1,-1,1,1
+inst north/1/m/m literal origin 36,-8 rot 2
+inst north/2 module origin 39,-8 rot 2 box -1,-3,1,1
+inst north/2/b literal origin 39,-8 rot 2
+inst north/2/h literal origin 39,-8 rot 2
+inst north/2/m module origin 39,-8 rot 2 box -1,-1,1,1
+inst north/2/m/m literal origin 39,-8 rot 2
+inst north/3 module origin 42,-8 rot 2 box -1,-3,1,1
+inst north/3/b literal origin 42,-8 rot 2
+inst north/3/h literal origin 42,-8 rot 2
+inst north/3/m module origin 42,-8 rot 2 box -1,-1,1,1
+inst north/3/m/m literal origin 42,-8 rot 2
+inst north/4 module origin 45,-8 rot 2 box -1,-3,1,1
+inst north/4/b literal origin 45,-8 rot 2
+inst north/4/h literal origin 45,-8 rot 2
+inst north/4/m module origin 45,-8 rot 2 box -1,-1,1,1
+inst north/4/m/m literal origin 45,-8 rot 2
+inst south stack origin 33,-1 rot 0
+inst south/0 module origin 33,-1 rot 0 box -1,-3,1,1
+inst south/0/b literal origin 33,-1 rot 0
+inst south/0/h literal origin 33,-1 rot 0
+inst south/0/m module origin 33,-1 rot 0 box -1,-1,1,1
+inst south/0/m/m literal origin 33,-1 rot 0
+inst south/1 module origin 36,-1 rot 0 box -1,-3,1,1
+inst south/1/b literal origin 36,-1 rot 0
+inst south/1/h literal origin 36,-1 rot 0
+inst south/1/m module origin 36,-1 rot 0 box -1,-1,1,1
+inst south/1/m/m literal origin 36,-1 rot 0
+inst south/2 module origin 39,-1 rot 0 box -1,-3,1,1
+inst south/2/b literal origin 39,-1 rot 0
+inst south/2/h literal origin 39,-1 rot 0
+inst south/2/m module origin 39,-1 rot 0 box -1,-1,1,1
+inst south/2/m/m literal origin 39,-1 rot 0
+inst south/3 module origin 42,-1 rot 0 box -1,-3,1,1
+inst south/3/b literal origin 42,-1 rot 0
+inst south/3/h literal origin 42,-1 rot 0
+inst south/3/m module origin 42,-1 rot 0 box -1,-1,1,1
+inst south/3/m/m literal origin 42,-1 rot 0
+inst south/4 module origin 45,-1 rot 0 box -1,-3,1,1
+inst south/4/b literal origin 45,-1 rot 0
+inst south/4/h literal origin 45,-1 rot 0
+inst south/4/m module origin 45,-1 rot 0 box -1,-1,1,1
+inst south/4/m/m literal origin 45,-1 rot 0
+net north/mate0.0
+net north/mate0.1
+net north/mate0.2
+net north/mate0.3
+net south/mate0.0
+net south/mate0.1
+net south/mate0.2
+net south/mate0.3
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p0 +power/p5
+w 0 copper +power/p1 +power/p4
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p3 +stands/p44
+w 0 copper +stands/p26 +stands/p45
+w 0 copper +stands/p42 +stands/p43
+w 0 copper +stands/p43 +stands/p44
+w 0 copper +stands/p44 +stands/p45
+w 0 copper +stands/p171 +stands/p172
+w 0 copper +stands/p171 +stands/p179
+w 0 copper +stands/p172 +stands/p180
+e +power/p0 small-electric-pole 39,-3 power=0
+e +power/p1 small-electric-pole 39,-6 power=0
+e +power/p2 small-electric-pole 33,-3 power=0
+e +power/p3 small-electric-pole 33,-6 power=0
+e +power/p4 small-electric-pole 42,-6 power=0
+e +power/p5 small-electric-pole 42,-3 power=0
+e +stands/p23 medium-electric-pole 21,4
+e +stands/p26 medium-electric-pole 23,-5
+e +stands/p42 medium-electric-pole 51,-18
+e +stands/p43 medium-electric-pole 43,-14
+e +stands/p44 medium-electric-pole 35,-11
+e +stands/p45 medium-electric-pole 27,-13
+e +stands/p165 small-electric-pole 54,9
+e +stands/p171 small-electric-pole 51,-6
+e +stands/p172 small-electric-pole 51,-3
+e +stands/p179 small-electric-pole 48,-6
+e +stands/p180 small-electric-pole 48,-3
+e north/0/b/1 transport-belt 34,-5 W
+e north/0/b/2 transport-belt 33,-5 W
+e north/0/b/3 transport-belt 32,-5 W
+e north/0/h/far long-handed-inserter 32,-6 S
+e north/0/h/near inserter 34,-6 S
+e north/0/m/m/m lab 33,-8 S
+e north/1/b/1 transport-belt 37,-5 W
+e north/1/b/2 transport-belt 36,-5 W
+e north/1/b/3 transport-belt 35,-5 W
+e north/1/h/far long-handed-inserter 35,-6 S
+e north/1/h/near inserter 37,-6 S
+e north/1/m/m/m lab 36,-8 S
+e north/2/b/1 transport-belt 40,-5 W
+e north/2/b/2 transport-belt 39,-5 W
+e north/2/b/3 transport-belt 38,-5 W
+e north/2/h/far long-handed-inserter 38,-6 S
+e north/2/h/near inserter 40,-6 S
+e north/2/m/m/m lab 39,-8 S
+e north/3/b/1 transport-belt 43,-5 W
+e north/3/b/2 transport-belt 42,-5 W
+e north/3/b/3 transport-belt 41,-5 W
+e north/3/h/far long-handed-inserter 41,-6 S
+e north/3/h/near inserter 43,-6 S
+e north/3/m/m/m lab 42,-8 S
+e north/4/b/1 transport-belt 46,-5 W
+e north/4/b/2 transport-belt 45,-5 W
+e north/4/b/3 transport-belt 44,-5 W
+e north/4/h/far long-handed-inserter 44,-6 S
+e north/4/h/near inserter 46,-6 S
+e north/4/m/m/m lab 45,-8 S
+e south/0/b/1 transport-belt 32,-4 W
+e south/0/b/2 transport-belt 33,-4 W
+e south/0/b/3 transport-belt 34,-4 W
+e south/0/h/far long-handed-inserter 34,-3
+e south/0/h/near inserter 32,-3
+e south/0/m/m/m lab 33,-1
+e south/1/b/1 transport-belt 35,-4 W
+e south/1/b/2 transport-belt 36,-4 W
+e south/1/b/3 transport-belt 37,-4 W
+e south/1/h/far long-handed-inserter 37,-3
+e south/1/h/near inserter 35,-3
+e south/1/m/m/m lab 36,-1
+e south/2/b/1 transport-belt 38,-4 W
+e south/2/b/2 transport-belt 39,-4 W
+e south/2/b/3 transport-belt 40,-4 W
+e south/2/h/far long-handed-inserter 40,-3
+e south/2/h/near inserter 38,-3
+e south/2/m/m/m lab 39,-1
+e south/3/b/1 transport-belt 41,-4 W
+e south/3/b/2 transport-belt 42,-4 W
+e south/3/b/3 transport-belt 43,-4 W
+e south/3/h/far long-handed-inserter 43,-3
+e south/3/h/near inserter 41,-3
+e south/3/m/m/m lab 42,-1
+e south/4/b/1 transport-belt 44,-4 W
+e south/4/b/2 transport-belt 45,-4 W
+e south/4/b/3 transport-belt 46,-4 W
+e south/4/h/far long-handed-inserter 46,-3
+e south/4/h/near inserter 44,-3
+e south/4/m/m/m lab 45,-1

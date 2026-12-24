@@ -1,0 +1,9 @@
+  wire @0,0 space-platform-hub @-4,-5 inserter red on SHIP
+  wire @0,0 space-platform-hub @-3,-5 inserter red on SHIP
+  wire @0,0 space-platform-hub @-2,-5 inserter red on SHIP
+  wire @0,0 space-platform-hub @1,-5 inserter red on SHIP
+  wire @0,0 space-platform-hub @2,-5 inserter red on SHIP
+  wire @0,0 space-platform-hub @3,-5 inserter red on SHIP
+  wire @0,0 space-platform-hub @-4,4 inserter red on SHIP
+  wire @0,0 space-platform-hub @-1,4 inserter red on SHIP
+  wire @0,0 space-platform-hub @2,4 inserter red on SHIP

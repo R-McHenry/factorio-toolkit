@@ -1,0 +1,5 @@
+# two rows of a smelter column's east side: the feed belt, a hand into the furnace, a hand out
+$belt 0,0 N
+$belt 0,-1 N
+hi: $hand 1,0 W
+ho: $hand 4,0 W

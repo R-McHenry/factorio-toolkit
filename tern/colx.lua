@@ -1,0 +1,4 @@
+local s=game.surfaces["platform-1"] local e=s.find_entities_filtered{name="asteroid-collector"}[1] e.set_filter(1,"oxide-asteroid-chunk")
+local inv=game.create_inventory(1) inv[1].set_stack("blueprint") inv[1].create_blueprint{surface=s,force="player",area={{e.position.x-1,e.position.y-1},{e.position.x+1,e.position.y+1}}} rcon.print(helpers.decode_string(inv[1].export_stack():sub(2))) 
+inv[1].clear() local function try(f) local j=helpers.table_to_json{blueprint={item="blueprint",version=562954248388608,entities={{entity_number=1,name="asteroid-collector",position={x=0.5,y=0.5},["chunk-filter"]=f}}}} local r=inv[1].import_stack("0"..helpers.encode_string(j)) rcon.print(r.." "..j) end
+try({{index=1,name="oxide-asteroid-chunk"}}) try({{index=1,name="oxide-asteroid-chunk",quality="normal"}}) try(nil) inv.destroy()

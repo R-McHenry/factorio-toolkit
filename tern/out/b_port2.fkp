@@ -1,0 +1,45 @@
+fkp 3 b_port2
+inst r8 module origin 125,20 rot 0 box -2,-2,1,1
+inst r8/m literal origin 125,20 rot 0
+inst r9 module origin 88,47 rot 0 box -2,-2,1,1
+inst r9/m literal origin 88,47 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p301
+w 0 copper +power/p1 +stands/p322
+w 0 copper +stands/p292 +stands/p295
+w 0 copper +stands/p292 +stands/p299
+w 0 copper +stands/p295 +stands/p308
+w 0 copper +stands/p301 +stands/p308
+w 0 copper +stands/p322 +stands/p325
+w 0 copper +stands/p322 +stands/p332
+w 0 copper +stands/p323 +stands/p328
+w 0 copper +stands/p323 +stands/p393
+w 0 copper +stands/p328 +stands/p329
+w 0 copper +stands/p329 +stands/p330
+w 0 copper +stands/p373 +stands/p376
+w 0 copper +stands/p382 +stands/p387
+w 0 copper +stands/p384 +stands/p387
+e +power/p0 small-electric-pole 121,22 power=0
+e +power/p1 small-electric-pole 91,45 power=0
+e +stands/p292 medium-electric-pole 111,18
+e +stands/p295 medium-electric-pole 117,18
+e +stands/p299 medium-electric-pole 111,25
+e +stands/p301 medium-electric-pole 119,25
+e +stands/p308 medium-electric-pole 119,18
+e +stands/p322 small-electric-pole 89,39
+e +stands/p323 small-electric-pole 101,52
+e +stands/p325 small-electric-pole 89,35
+e +stands/p328 small-electric-pole 94,52
+e +stands/p329 small-electric-pole 87,51
+e +stands/p330 small-electric-pole 81,51
+e +stands/p332 small-electric-pole 83,41
+e +stands/p373 small-electric-pole 98,37
+e +stands/p376 small-electric-pole 102,43
+e +stands/p382 small-electric-pole 110,31
+e +stands/p384 small-electric-pole 117,32
+e +stands/p387 small-electric-pole 113,32
+e +stands/p393 small-electric-pole 98,51
+e +stands/p404 small-electric-pole 123,31
+e r8/m/m roboport 125,20
+e r9/m/m roboport 88,47

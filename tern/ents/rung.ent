@@ -1,0 +1,5 @@
+# a rung of a gun wing: two belts running north, a hand each side (it picks from the belt)
+transport-belt 0,0 N
+transport-belt 0,-1 N
+inserter -1,0 E
+inserter 1,0 W

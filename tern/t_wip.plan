@@ -1,0 +1,10 @@
+[ when alert no-robots transport-belt <= 400
+  xa: paste out/nil.fkp @0,0 ghosts
+]
+[ when alert no-robots <= 5
+  xb: paste out/nil.fkp @0,0 ghosts
+]
+[ when alert no-robots <= 400
+  xc: paste out/nil.fkp @0,0 ghosts
+]
+end +20s

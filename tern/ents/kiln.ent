@@ -1,0 +1,5 @@
+# four inserters round one chest at 0,0: each takes a furnace's plates into it
+hn: inserter 0,-1 N
+hs: inserter 0,1 S
+he: inserter 1,0 E
+hw: inserter -1,0 W

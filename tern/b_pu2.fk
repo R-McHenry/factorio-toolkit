@@ -1,0 +1,11 @@
+# six more processing units, on a belt of circuits of their own from the second eastern field; the advanced circuits' belt goes on to them from
+# the electric engines, and the acid from the first six
+import PuCell from "nets.fk"
+import TapS from "yard.fk"
+port green: in all @(202, 2, e)
+port red: in all @(179, 31, w)
+row = Stack<cell=PuCell, n=6, along=g_out> @(178, 50)
+ac = TapS<fluid=sulfuric-acid> @(158, 40)
+net green: green -> row[0].g_in
+net red: red -> row[-1].r_in
+net acid: ac.out -> row[*].fl

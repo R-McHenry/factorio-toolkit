@@ -1,0 +1,10 @@
+# stone from the third minute on: the third roboport by the patch and two burner drills into its chest. The kit's stone is
+# furnaces by the seventh minute, and the electric pair came whenever a drill happened to go there: a column of copper
+# waited three minutes for its seventeen furnaces
+import Dock from "early.fk"
+import Chest, BurnerDrill from "machines.fk"
+dock = Dock @(52, -15)
+# (a storage chest would be the coal row's: it stood three minutes without its one)
+c = Chest<entity=active-provider-chest> @(61, -16)
+w = BurnerDrill<item=stone, fuel=coal> @(59, -15, rot 1)
+e = BurnerDrill<item=stone, fuel=coal> @(63, -17, rot 3)

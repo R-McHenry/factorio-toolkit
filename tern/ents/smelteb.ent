@@ -1,0 +1,7 @@
+# the east side with its own out belt
+$belt 0,0 N
+$belt 0,-1 N
+hi: $hand 1,0 W
+ho: $hand 4,0 W
+$belt 5,0 N
+$belt 5,-1 N

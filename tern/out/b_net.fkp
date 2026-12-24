@@ -1,0 +1,53 @@
+fkp 3 b_net
+inst g1 module origin 34,31 rot 0 box -1,-1,1,1
+inst g1/m literal origin 34,31 rot 0
+inst g2 module origin 40,31 rot 0 box -1,-1,1,1
+inst g2/m literal origin 40,31 rot 0
+inst h literal origin 0,0 rot 0
+inst p1 module origin 43,31 rot 0 box -1,-1,1,1
+inst p1/m literal origin 43,31 rot 0
+inst p2 module origin 51,31 rot 0 box -1,-1,1,1
+inst p2/m literal origin 51,31 rot 0
+inst q module origin 47,31 rot 0 box -1,-1,1,1
+inst q/m literal origin 47,31 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p1 h/pl
+w 0 copper +power/p2 h/pl
+w 0 copper +stands/p55 +stands/p61
+w 0 copper +stands/p61 +stands/p187
+w 0 copper +stands/p157 +stands/p158
+w 0 copper +stands/p161 +stands/p164
+w 0 copper +stands/p187 +stands/p188
+w 0 copper +stands/p187 h/pl
+e +power/p0 small-electric-pole 49,32 power=0
+e +power/p1 small-electric-pole 37,32 power=0
+e +power/p2 small-electric-pole 45,30 power=0
+e +stands/p55 medium-electric-pole 31,40
+e +stands/p61 medium-electric-pole 35,38
+e +stands/p157 small-electric-pole 55,21
+e +stands/p158 small-electric-pole 50,21
+e +stands/p160 small-electric-pole 61,21
+e +stands/p161 small-electric-pole 44,21
+e +stands/p164 small-electric-pole 38,21
+e +stands/p187 small-electric-pole 39,39
+e +stands/p188 small-electric-pole 41,41
+e g1/m/m assembling-machine-1 34,31 recipe=iron-gear-wheel
+e g2/m/m assembling-machine-1 40,31 recipe=iron-gear-wheel
+e h/cg storage-chest 37,31
+e h/cq storage-chest 47,28
+e h/hg1 fast-inserter 35,33 S
+e h/hg2 fast-inserter 39,33 S
+e h/hp1 fast-inserter 43,33 S
+e h/hp2 fast-inserter 51,33 S
+e h/hq inserter 47,33 S
+e h/og1 fast-inserter 36,31 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e h/og2 fast-inserter 38,31 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":150,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e h/oq inserter 47,29 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"pipe-to-ground","type":"item"}}'
+e h/pl small-electric-pole 41,33
+e h/xp1 fast-inserter 45,31 W
+e h/xp2 fast-inserter 49,31 E
+e p1/m/m assembling-machine-1 43,31 recipe=pipe
+e p2/m/m assembling-machine-1 51,31 recipe=pipe
+e q/m/m assembling-machine-1 47,31 recipe=pipe-to-ground

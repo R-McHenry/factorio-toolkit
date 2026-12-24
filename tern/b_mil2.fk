@@ -1,0 +1,9 @@
+# a second pair for grenades and military packs, off the same belt of coal and iron: one pair made nine a minute, and the mines
+# came at 63m, when the second swarm did
+import Assembler from "machines.fk"
+g = Assembler<entity=assembling-machine-1, recipe=grenade> @(17, 51)
+m = Assembler<entity=assembling-machine-1, recipe=military-science-pack> @(21, 51)
+h = Literal<file="ents/mil2.ent"> @(0, 0)
+set h/po: connect_to_logistic_network = true
+set h/po: logistic_condition = {first_signal: {type: item, name: military-science-pack}, comparator: "<", constant: 120}
+set h/ra: request_filters = {sections: [{index: 1, filters: [{index: 1, name: piercing-rounds-magazine, quality: normal, comparator: "=", count: 6}, {index: 2, name: stone-wall, quality: normal, comparator: "=", count: 12}]}]}

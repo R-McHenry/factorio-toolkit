@@ -1,0 +1,2 @@
+# a hand that picks up from the north
+h: $hand 0,0 N

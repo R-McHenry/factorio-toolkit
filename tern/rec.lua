@@ -1,0 +1,1 @@
+for _,n in ipairs(ARGS.words) do local r=prototypes.recipe[n] local a={} for _,i in pairs(r.ingredients) do a[#a+1]=i.name..'='..i.amount end local b={} for _,i in pairs(r.products) do b[#b+1]=i.name..'='..(i.amount or 0) end rcon.print(n..' '..r.energy..'s '..table.concat(a,' ')..' -> '..table.concat(b,' ')) end

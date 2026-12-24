@@ -1,0 +1,31 @@
+# the station over Nauvis: space science out of what drifts by. Three machines stand on each side of the hub and are handed in and out of
+# it; there is not a belt on it. (The first, with two collectors open to every kind and three plain assemblers, made forty packs a minute)
+import Grind, Press, Catch, Smelter, In, Out from "ship.fk"
+import SolarPanel from "power.fk"
+# crushers north
+gm = Grind<recipe=metallic-asteroid-crushing, chunk=metallic-asteroid-chunk, product=iron-ore, keep=120> @(-4, -5, rot 2)
+gc = Grind<recipe=carbonic-asteroid-crushing, chunk=carbonic-asteroid-chunk, product=carbon, keep=60> @(-1, -5, rot 2)
+go = Grind<recipe=oxide-asteroid-crushing, chunk=oxide-asteroid-chunk, product=ice, keep=60> @(2, -5, rot 2)
+# the packs south, and one east
+p1 = Press<recipe=space-science-pack> @(-3, 4)
+p2 = Press<recipe=space-science-pack> @(0, 4)
+p3 = Press<recipe=space-science-pack> @(3, 4)
+p4 = Press<recipe=space-science-pack> @(4, -1, rot 3)
+# collectors east and west: the ice is one chunk in six, and two of the four catch nothing else
+c1 = Catch<lump=carbonic-asteroid-chunk> @(-7, -3, rot 3)
+c2 = Catch<lump=metallic-asteroid-chunk> @(-7, 3, rot 3)
+c3 = Catch<lump=oxide-asteroid-chunk> @(6, -4, rot 1)
+c4 = Catch<lump=oxide-asteroid-chunk> @(6, 2, rot 1)
+# the furnace between the western two
+fe = Smelter @(-7, 0)
+f_in = In<item=iron-ore, of=iron-plate, keep=100> @(-5, 0, rot 1)
+f_out = Out @(-5, -1, rot 3)
+n1 = SolarPanel @(-4, -10)
+n2 = SolarPanel @(-1, -10)
+n3 = SolarPanel @(2, -10)
+s1 = SolarPanel @(-3, 9)
+s2 = SolarPanel @(0, 9)
+s3 = SolarPanel @(3, 9)
+west = SolarPanel @(-7, 6)
+east = SolarPanel @(7, 5)
+wire stock red: gm.read -> gc.read, go.read, c1.read, c2.read, c3.read, c4.read, f_in.read

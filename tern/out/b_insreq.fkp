@@ -1,0 +1,25 @@
+fkp 3 b_insreq
+inst l literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +stands/p277 +stands/p619
+w 0 copper +stands/p331 +stands/p620
+w 0 copper +stands/p585 +stands/p623
+w 0 copper +stands/p590 +stands/p622
+w 0 copper +stands/p621 +stands/p622
+w 0 copper +stands/p622 +stands/p623
+w 0 copper +stands/p623 +stands/p624
+w 0 copper +stands/p624 +stands/p625
+e +stands/p277 small-electric-pole 74,26
+e +stands/p331 small-electric-pole 77,45
+e +stands/p585 small-electric-pole 136,19
+e +stands/p590 small-electric-pole 134,30
+e +stands/p619 small-electric-pole 74,33
+e +stands/p620 small-electric-pole 74,40
+e +stands/p621 small-electric-pole 127,24
+e +stands/p622 small-electric-pole 133,24
+e +stands/p623 small-electric-pole 137,24
+e +stands/p624 small-electric-pole 144,24
+e +stands/p625 small-electric-pole 148,27
+e l/h inserter 47,9 S connect_to_logistic_network=true logistic_condition='{"comparator":">","constant":70,"first_signal":{"name":"inserter","type":"item"}}'
+e l/rq requester-chest 47,10 request_filters='{"sections":[{"filters":[{"comparator":"=","count":30,"index":1,"name":"inserter","quality":"normal"}],"index":1}]}'

@@ -1,0 +1,123 @@
+fkp 3 b_bots
+inst bat module origin 104,35 rot 0 box 0,0,0,2
+inst bat/h literal origin 104,35 rot 0
+inst c1 module origin 96,33 rot 0 box 0,0,0,0
+inst c1/m literal origin 96,33 rot 0
+inst c2 module origin 112,33 rot 0 box 0,0,0,0
+inst c2/m literal origin 112,33 rot 0
+inst e1 module origin 104,30 rot 2 box -1,-1,1,1
+inst e1/m literal origin 104,30 rot 2
+inst e2 module origin 120,30 rot 2 box -1,-1,1,1
+inst e2/m literal origin 120,30 rot 2
+inst f1 module origin 100,30 rot 0 box -1,-1,1,1
+inst f1/m literal origin 100,30 rot 0
+inst f2 module origin 108,30 rot 0 box -1,-1,1,1
+inst f2/m literal origin 108,30 rot 0
+inst f3 module origin 116,30 rot 0 box -1,-1,1,1
+inst f3/m literal origin 116,30 rot 0
+inst h literal origin 0,0 rot 0
+inst m literal origin 0,0 rot 0
+inst r1 module origin 96,30 rot 0 box -1,-1,1,1
+inst r1/m literal origin 96,30 rot 0
+inst r2 module origin 112,30 rot 0 box -1,-1,1,1
+inst r2/m literal origin 112,30 rot 0
+e bat/h/2 storage-chest 104,37
+e bat/h/hand long-handed-inserter 104,35 connect_to_logistic_network=true filters='[{"comparator":"=","index":1,"name":"battery","quality":"normal"}]' logistic_condition='{"comparator":"<","constant":120,"first_signal":{"name":"battery","type":"item"}}' use_filters=true
+e c1/m/m passive-provider-chest 96,33
+e c2/m/m passive-provider-chest 112,33
+e e1/m/m assembling-machine-2 104,30 S recipe=electric-engine-unit
+e e2/m/m assembling-machine-2 120,30 S recipe=electric-engine-unit
+e f1/m/m assembling-machine-2 100,30 recipe=flying-robot-frame
+e f2/m/m assembling-machine-2 108,30 recipe=flying-robot-frame
+e f3/m/m assembling-machine-2 116,30 recipe=flying-robot-frame
+e h/1 inserter 96,28
+e h/2 inserter 100,28
+e h/3 inserter 104,28
+e h/4 inserter 108,28
+e h/5 inserter 112,28
+e h/6 inserter 116,28
+e h/7 inserter 120,28
+e h/8 inserter 100,32 S
+e h/9 inserter 108,32 S
+e h/10 inserter 116,32 S
+e h/11 long-handed-inserter 103,32 S
+e h/12 long-handed-inserter 119,32 S
+e h/13 inserter 98,30 E
+e h/14 inserter 102,30 E
+e h/15 inserter 106,30 W
+e h/16 inserter 110,30 W
+e h/17 inserter 114,30 E
+e h/18 inserter 118,30 E
+e h/rout inserter 96,32
+e h/rout2 inserter 112,32
+e m/1 transport-belt 82,18 S
+e m/2 transport-belt 82,19 S
+e m/3 transport-belt 82,20 S
+e m/4 transport-belt 82,21 S
+e m/5 underground-belt 82,22 S ug=in
+e m/6 underground-belt 82,24 S ug=out
+e m/7 transport-belt 82,25 S
+e m/8 transport-belt 82,26 S
+e m/9 transport-belt 82,27 S
+e m/10 transport-belt 82,28 S
+e m/11 transport-belt 82,29 S
+e m/12 transport-belt 82,30 S
+e m/13 transport-belt 82,31 S
+e m/14 transport-belt 82,32 S
+e m/15 transport-belt 82,33 S
+e m/16 transport-belt 82,34 S
+e m/17 transport-belt 82,35 S
+e m/18 transport-belt 82,36 S
+e m/19 transport-belt 82,37 S
+e m/20 transport-belt 82,38 S
+e m/21 transport-belt 82,39 S
+e m/22 transport-belt 82,40 S
+e m/23 transport-belt 82,41 S
+e m/24 transport-belt 82,42 S
+e m/25 transport-belt 82,43 E
+e m/26 underground-belt 83,43 E ug=in
+e m/27 underground-belt 86,43 E ug=out
+e m/28 transport-belt 87,43 E
+e m/29 transport-belt 88,43 E
+e m/30 transport-belt 89,43 E
+e m/31 transport-belt 90,43 E
+e m/32 underground-belt 91,43 E ug=in
+e m/33 underground-belt 93,43 E ug=out
+e m/34 transport-belt 94,43 E
+e m/35 transport-belt 95,43
+e m/36 transport-belt 95,42
+e m/37 transport-belt 95,41
+e m/38 transport-belt 95,40
+e m/39 transport-belt 95,39
+e m/40 transport-belt 95,38
+e m/41 transport-belt 95,37
+e m/42 transport-belt 95,36
+e m/43 transport-belt 95,35
+e m/44 transport-belt 95,34 E
+e m/45 transport-belt 96,34 E
+e m/46 transport-belt 97,34 E
+e m/47 transport-belt 98,34 E
+e m/48 transport-belt 99,34 E
+e m/49 transport-belt 100,34 E
+e m/50 transport-belt 101,34 E
+e m/51 transport-belt 102,34 E
+e m/52 transport-belt 103,34 E
+e m/53 transport-belt 104,34 E
+e m/54 transport-belt 105,34 E
+e m/55 transport-belt 106,34 E
+e m/56 transport-belt 107,34 E
+e m/57 transport-belt 108,34 E
+e m/58 transport-belt 109,34 E
+e m/59 transport-belt 110,34 E
+e m/60 transport-belt 111,34 E
+e m/61 transport-belt 112,34 E
+e m/62 transport-belt 113,34 E
+e m/63 transport-belt 114,34 E
+e m/64 transport-belt 115,34 E
+e m/65 transport-belt 116,34 E
+e m/66 transport-belt 117,34 E
+e m/67 transport-belt 118,34 E
+e m/68 transport-belt 119,34 E
+e m/69 transport-belt 120,34 E
+e r1/m/m assembling-machine-2 96,30 recipe=construction-robot
+e r2/m/m assembling-machine-2 112,30 recipe=construction-robot

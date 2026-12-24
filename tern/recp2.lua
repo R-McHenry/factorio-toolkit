@@ -1,0 +1,1 @@
+for _,w in pairs(ARGS.words) do local r=game.forces.player.recipes[w] local t='' for _,i in pairs(r.ingredients) do t=t..' '..i.name..'x'..i.amount end rcon.print(w..' enabled '..tostring(r.enabled)..t..' time '..r.energy) end

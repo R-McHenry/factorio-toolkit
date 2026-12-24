@@ -1,0 +1,16 @@
+fkp 3 mines_n2
+inst t literal origin 0,0 rot 0
+e t/1 land-mine -42,-226
+e t/2 land-mine -38,-226
+e t/3 land-mine -34,-226
+e t/4 land-mine -30,-226
+e t/5 land-mine -26,-226
+e t/6 land-mine -22,-226
+e t/7 land-mine -18,-226
+e t/8 land-mine -40,-229
+e t/9 land-mine -36,-229
+e t/10 land-mine -32,-229
+e t/11 land-mine -28,-229
+e t/12 land-mine -24,-229
+e t/13 land-mine -20,-229
+e t/14 land-mine -16,-229

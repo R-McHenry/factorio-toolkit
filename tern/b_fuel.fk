@@ -1,0 +1,7 @@
+# rocket fuel beside the crackers: light oil to solid fuel, handed to the machine that adds more of it
+import ChemPlant, Chest from "machines.fk"
+import FluidAsm, TapW from "yard.fk"
+s = ChemPlant<recipe=solid-fuel-from-light-oil> @(92, 66)
+m = FluidAsm<recipe=rocket-fuel> @(88, 66)
+c = Chest<entity=passive-provider-chest> @(85, 66)
+h = Literal<file="ents/fuel_hands.ent"> @(0, 0)

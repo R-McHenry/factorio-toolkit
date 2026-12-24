@@ -1,0 +1,1 @@
+local pl=prototypes.space_location["nauvis"] rcon.print(serpent.line(pl.asteroid_spawn_definitions)) for _,c in pairs(prototypes.space_connection) do if c.name=="nauvis-vulcanus" then rcon.print(serpent.line(c.asteroid_spawn_definitions):sub(1,1500)) end end

@@ -1,0 +1,12 @@
+from pd
+[ at +1s
+  decon 78,-6,78,-6
+  at +25s
+  pad: paste out/b_pad.fkp @0,0 ghosts
+  when built pad or time >= 1h49m
+  request @78,-22 cargo-landing-pad space-science-pack=400
+  research logistic-system
+  at +4m
+  game --file near.lua 78 -14 6
+]
+end +10m

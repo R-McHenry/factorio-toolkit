@@ -1,0 +1,16 @@
+transport-belt 3,-1 S
+transport-belt 3,0 S
+transport-belt 3,1 S
+transport-belt 3,2 S
+transport-belt 3,3 S
+transport-belt 3,4 S
+transport-belt 3,5 S
+transport-belt 3,6 S
+transport-belt 3,7 S
+fast-inserter 2,0 E
+fast-inserter 2,6 E
+inserter 0,2 S
+inserter 0,4 N
+inserter -2,0 E
+inserter -2,6 E
+requester-chest 0,3 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"steel-plate","quality":"normal","comparator":"=","count":40},{"index":2,"name":"plastic-bar","quality":"normal","comparator":"=","count":100}]}]}'

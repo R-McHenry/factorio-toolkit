@@ -1,0 +1,11 @@
+fkp 3 b_port2
+inst r8 module origin 125,20 rot 0 box -2,-2,1,1
+inst r8/m literal origin 125,20 rot 0
+inst r9 module origin 88,47 rot 0 box -2,-2,1,1
+inst r9/m literal origin 88,47 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +stands/p301
+e +power/p0 small-electric-pole 121,22 power=0
+e +stands/p301 medium-electric-pole 119,25
+e r8/m/m roboport 125,20

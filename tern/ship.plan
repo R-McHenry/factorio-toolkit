@@ -1,0 +1,11 @@
+from s1
+[ at +1s
+  game --file givehub.lua
+  game --file unpause.lua
+  ship: paste out/b_ship.fkp @0,0 ghosts on platform-1
+  game --file floor.lua platform-1 -7,-10,-7,-10 -5,-10,-5,-10 4,-10,4,-10 6,-10,6,-10 -7,-8,-7,-8 6,-8,6,-8 -7,-6,-7,-6 -5,-6,-5,-6 4,-6,4,-6 6,-6,6,-6 5,7,5,7 -3,8,-2,8 -3,9,-2,9 -3,10,-2,10 -5,11,-2,11 -6,12,-6,12 -4,12,-2,12 -4,13,-2,13 -4,14,-2,14 -4,15,-2,15 -4,16,-1,16 -5,17,-1,17
+  when built ship or time >= 1h40m
+  wire @0,0 space-platform-hub @-1,-5 fast-inserter red on platform-1
+  game --file hub.lua
+]
+end +25m

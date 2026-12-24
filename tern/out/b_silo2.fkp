@@ -1,0 +1,63 @@
+fkp 3 b_silo2
+inst s literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 +stands/p1089
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p2 +stands/p1037
+w 0 copper +power/p3 +stands/p1026
+w 0 copper +stands/p272 +stands/p275
+w 0 copper +stands/p273 +stands/p275
+w 0 copper +stands/p287 +stands/p465
+w 0 copper +stands/p333 +stands/p334
+w 0 copper +stands/p334 +stands/p335
+w 0 copper +stands/p335 +stands/p336
+w 0 copper +stands/p405 +stands/p406
+w 0 copper +stands/p457 +stands/p459
+w 0 copper +stands/p459 +stands/p461
+w 0 copper +stands/p1024 +stands/p1025
+w 0 copper +stands/p1025 +stands/p1026
+w 0 copper +stands/p1026 +stands/p1027
+w 0 copper +stands/p1035 +stands/p1036
+w 0 copper +stands/p1036 +stands/p1037
+w 0 copper +stands/p1068 +stands/p1069
+w 0 copper +stands/p1068 +stands/p1089
+w 0 copper +stands/p1087 +stands/p1088
+w 0 copper +stands/p1088 +stands/p1089
+e +power/p0 medium-electric-pole 115,73 power=0
+e +power/p1 medium-electric-pole 123,75 power=0
+e +power/p2 medium-electric-pole 64,43 power=0
+e +power/p3 medium-electric-pole 68,35 power=0
+e +stands/p272 small-electric-pole 57,32
+e +stands/p273 small-electric-pole 61,30
+e +stands/p275 small-electric-pole 61,32
+e +stands/p277 small-electric-pole 74,26
+e +stands/p287 small-electric-pole 52,54
+e +stands/p331 small-electric-pole 77,45
+e +stands/p333 small-electric-pole 124,62
+e +stands/p334 small-electric-pole 124,69
+e +stands/p335 small-electric-pole 124,76
+e +stands/p336 small-electric-pole 124,83
+e +stands/p395 small-electric-pole 114,64
+e +stands/p405 small-electric-pole 104,73
+e +stands/p406 small-electric-pole 105,66
+e +stands/p457 small-electric-pole 56,39
+e +stands/p459 small-electric-pole 61,39
+e +stands/p461 small-electric-pole 62,39
+e +stands/p465 small-electric-pole 59,53
+e +stands/p1024 small-electric-pole 80,24
+e +stands/p1025 small-electric-pole 73,26
+e +stands/p1026 small-electric-pole 66,28
+e +stands/p1027 small-electric-pole 59,29
+e +stands/p1035 small-electric-pole 55,49
+e +stands/p1036 small-electric-pole 59,47
+e +stands/p1037 small-electric-pole 62,50
+e +stands/p1068 small-electric-pole 130,86
+e +stands/p1069 small-electric-pole 132,79
+e +stands/p1087 medium-electric-pole 105,84
+e +stands/p1088 medium-electric-pole 114,84
+e +stands/p1089 medium-electric-pole 123,84
+e s/1 rocket-silo 116,78 recipe=rocket-part
+e s/2 fast-inserter 116,73
+e s/3 requester-chest 116,72 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":20},{"index":2,"name":"low-density-structure","quality":"normal","comparator":"=","count":20},{"index":3,"name":"rocket-fuel","quality":"normal","comparator":"=","count":20}]}]}'

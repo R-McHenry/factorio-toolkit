@@ -1,0 +1,4 @@
+-- every ghost outside the box X0 Y0 X1 Y1, up to 40: name, place, and whether a construction area covers it
+local w=ARGS.words local s=game.surfaces.nauvis local n=0 local f=game.forces.player
+for _,e in pairs(s.find_entities_filtered{type={'entity-ghost'}}) do local x,y=e.position.x,e.position.y if not (x>tonumber(w[1]) and y>tonumber(w[2]) and x<tonumber(w[3]) and y<tonumber(w[4])) then n=n+1 if n<41 then rcon.print(e.ghost_name..' '..math.floor(x)..','..math.floor(y)..(#s.find_logistic_networks_by_construction_area(e.position,f)>0 and ' covered' or ' out of reach')) end end end
+for _,e in pairs(s.find_entities_filtered{to_be_deconstructed=true,area={{-500,-300},{600,300}}}) do n=n+1 if n<60 then rcon.print('DECON '..e.name..' '..math.floor(e.position.x)..','..math.floor(e.position.y)) end end

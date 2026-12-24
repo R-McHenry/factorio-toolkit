@@ -1,0 +1,5 @@
+# three more of the kit's roboports beside the first, once there is steam: forty builders need more
+# than four chargers
+import Dock from "early.fk"
+r4 = Dock @(3, 4)
+r6 = Dock @(24, 7)

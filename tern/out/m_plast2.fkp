@@ -1,0 +1,2 @@
+fkp 3 m_plast2
+e m0 chemical-plant 144,50 S recipe=plastic-bar items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1},{"inventory":4,"stack":2}]}}]'

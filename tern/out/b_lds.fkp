@@ -1,0 +1,17 @@
+fkp 3 b_lds
+inst c module origin 93,30 rot 0 box 0,0,0,0
+inst c/m literal origin 93,30 rot 0
+inst h literal origin 0,0 rot 0
+inst m module origin 94,27 rot 0 box -1,-1,1,1
+inst m/m literal origin 94,27 rot 0
+inst r module origin 94,30 rot 0 box 0,0,0,0
+inst r/m literal origin 94,30 rot 0
+cover power
+cover stands
+e c/m/m passive-provider-chest 93,30
+e h/1 long-handed-inserter 93,25
+e h/2 inserter 94,25
+e h/3 inserter 94,29 S
+e h/4 inserter 93,29
+e m/m/m assembling-machine-2 94,27 recipe=low-density-structure
+e r/m/m requester-chest 94,30 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"steel-plate","quality":"normal"}],"index":1}]}'

@@ -1,0 +1,1 @@
+local s=game.surfaces.nauvis local o={} for _,e in pairs(s.find_entities_filtered{type="roboport"}) do o[#o+1]=math.floor(e.position.x)..","..math.floor(e.position.y).." c"..(e.logistic_network and e.logistic_network.network_id or "-") end rcon.print(table.concat(o," "))

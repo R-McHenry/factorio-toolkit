@@ -1,0 +1,11 @@
+# what ships and landings take along and no belt of the base carries: water in barrels for the engines' fuel, refined concrete for
+# foundries, lubricant in barrels. Robots fill the three by order, water and lubricant come off the yard's own lines
+import WetHand from "goods.fk"
+import TapE from "yard.fk"
+wtap = TapE<fluid=water> @(131, 45)
+ltap = TapE<fluid=lubricant> @(137, 28)
+rc = WetHand<recipe=refined-concrete> @(138, 43)
+wb = WetHand<recipe=water-barrel> @(133, 55)
+lb = WetHand<recipe=lubricant-barrel> @(142, 24)
+net water: wtap.out -> rc.fl, wb.fl
+net lube: ltap.out -> lb.fl

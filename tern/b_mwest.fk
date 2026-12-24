@@ -1,0 +1,2 @@
+# mines along the west edge (mwest.py)
+l = Literal<file="ents/mwest.ent"> @(0, 0)

@@ -1,0 +1,7 @@
+# iron from the small rich patch a hundred and ten tiles west: sixteen drills whose ore joins the feet of the third and
+# the fourth mining column at home. The home field is drilled to its last cell and left eighteen of their furnaces empty
+import MineCell from "grow.fk"
+m1 = Stack<cell=MineCell, ore=iron-ore, n=2, along=n> @(-154, 73, rot 2)
+m2 = Stack<cell=MineCell, ore=iron-ore, n=2, along=n> @(-145, 73, rot 2)
+ore = Literal<file="ents/wfe.ent"> @(0, 0)
+poles = Literal<file="ents/wfe_poles.ent"> @(0, 0)

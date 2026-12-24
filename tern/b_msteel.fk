@@ -1,0 +1,6 @@
+# the first steel: three furnaces off the first iron column's east belt, fuelled by robots
+import Furnace from "machines.fk"
+l = Literal<file="ents/msteel.ent"> @(0, 0)
+f1 = Furnace<recipe=steel-plate, fuel=coal> @(-3, 49)
+f2 = Furnace<recipe=steel-plate, fuel=coal> @(-3, 51)
+f3 = Furnace<recipe=steel-plate, fuel=coal> @(-3, 53)

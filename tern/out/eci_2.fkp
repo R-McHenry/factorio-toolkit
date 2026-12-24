@@ -1,0 +1,775 @@
+fkp 3 b_eci
+inst c1 stack origin 536,-157 rot 2
+inst c1/0 module origin 536,-157 rot 2 box -3,-6,3,0
+inst c1/0/b literal origin 536,-157 rot 2
+inst c1/0/e1 module origin 534,-156 rot 1 box -1,-1,1,1
+inst c1/0/e1/m literal origin 534,-156 rot 1
+inst c1/0/e2 module origin 534,-152 rot 1 box -1,-1,1,1
+inst c1/0/e2/m literal origin 534,-152 rot 1
+inst c1/0/w1 module origin 538,-156 rot 3 box -1,-1,1,1
+inst c1/0/w1/m literal origin 538,-156 rot 3
+inst c1/0/w2 module origin 538,-152 rot 3 box -1,-1,1,1
+inst c1/0/w2/m literal origin 538,-152 rot 3
+inst c1/1 module origin 536,-150 rot 2 box -3,-6,3,0
+inst c1/1/b literal origin 536,-150 rot 2
+inst c1/1/e1 module origin 534,-149 rot 1 box -1,-1,1,1
+inst c1/1/e1/m literal origin 534,-149 rot 1
+inst c1/1/e2 module origin 534,-145 rot 1 box -1,-1,1,1
+inst c1/1/e2/m literal origin 534,-145 rot 1
+inst c1/1/w1 module origin 538,-149 rot 3 box -1,-1,1,1
+inst c1/1/w1/m literal origin 538,-149 rot 3
+inst c1/1/w2 module origin 538,-145 rot 3 box -1,-1,1,1
+inst c1/1/w2/m literal origin 538,-145 rot 3
+inst c1/2 module origin 536,-143 rot 2 box -3,-6,3,0
+inst c1/2/b literal origin 536,-143 rot 2
+inst c1/2/e1 module origin 534,-142 rot 1 box -1,-1,1,1
+inst c1/2/e1/m literal origin 534,-142 rot 1
+inst c1/2/e2 module origin 534,-138 rot 1 box -1,-1,1,1
+inst c1/2/e2/m literal origin 534,-138 rot 1
+inst c1/2/w1 module origin 538,-142 rot 3 box -1,-1,1,1
+inst c1/2/w1/m literal origin 538,-142 rot 3
+inst c1/2/w2 module origin 538,-138 rot 3 box -1,-1,1,1
+inst c1/2/w2/m literal origin 538,-138 rot 3
+inst c1/3 module origin 536,-136 rot 2 box -3,-6,3,0
+inst c1/3/b literal origin 536,-136 rot 2
+inst c1/3/e1 module origin 534,-135 rot 1 box -1,-1,1,1
+inst c1/3/e1/m literal origin 534,-135 rot 1
+inst c1/3/e2 module origin 534,-131 rot 1 box -1,-1,1,1
+inst c1/3/e2/m literal origin 534,-131 rot 1
+inst c1/3/w1 module origin 538,-135 rot 3 box -1,-1,1,1
+inst c1/3/w1/m literal origin 538,-135 rot 3
+inst c1/3/w2 module origin 538,-131 rot 3 box -1,-1,1,1
+inst c1/3/w2/m literal origin 538,-131 rot 3
+inst c2 stack origin 543,-157 rot 2
+inst c2/0 module origin 543,-157 rot 2 box -3,-6,3,0
+inst c2/0/b literal origin 543,-157 rot 2
+inst c2/0/e1 module origin 541,-156 rot 1 box -1,-1,1,1
+inst c2/0/e1/m literal origin 541,-156 rot 1
+inst c2/0/e2 module origin 541,-152 rot 1 box -1,-1,1,1
+inst c2/0/e2/m literal origin 541,-152 rot 1
+inst c2/0/w1 module origin 545,-156 rot 3 box -1,-1,1,1
+inst c2/0/w1/m literal origin 545,-156 rot 3
+inst c2/0/w2 module origin 545,-152 rot 3 box -1,-1,1,1
+inst c2/0/w2/m literal origin 545,-152 rot 3
+inst c2/1 module origin 543,-150 rot 2 box -3,-6,3,0
+inst c2/1/b literal origin 543,-150 rot 2
+inst c2/1/e1 module origin 541,-149 rot 1 box -1,-1,1,1
+inst c2/1/e1/m literal origin 541,-149 rot 1
+inst c2/1/e2 module origin 541,-145 rot 1 box -1,-1,1,1
+inst c2/1/e2/m literal origin 541,-145 rot 1
+inst c2/1/w1 module origin 545,-149 rot 3 box -1,-1,1,1
+inst c2/1/w1/m literal origin 545,-149 rot 3
+inst c2/1/w2 module origin 545,-145 rot 3 box -1,-1,1,1
+inst c2/1/w2/m literal origin 545,-145 rot 3
+inst c2/2 module origin 543,-143 rot 2 box -3,-6,3,0
+inst c2/2/b literal origin 543,-143 rot 2
+inst c2/2/e1 module origin 541,-142 rot 1 box -1,-1,1,1
+inst c2/2/e1/m literal origin 541,-142 rot 1
+inst c2/2/e2 module origin 541,-138 rot 1 box -1,-1,1,1
+inst c2/2/e2/m literal origin 541,-138 rot 1
+inst c2/2/w1 module origin 545,-142 rot 3 box -1,-1,1,1
+inst c2/2/w1/m literal origin 545,-142 rot 3
+inst c2/2/w2 module origin 545,-138 rot 3 box -1,-1,1,1
+inst c2/2/w2/m literal origin 545,-138 rot 3
+inst c2/3 module origin 543,-136 rot 2 box -3,-6,3,0
+inst c2/3/b literal origin 543,-136 rot 2
+inst c2/3/e1 module origin 541,-135 rot 1 box -1,-1,1,1
+inst c2/3/e1/m literal origin 541,-135 rot 1
+inst c2/3/e2 module origin 541,-131 rot 1 box -1,-1,1,1
+inst c2/3/e2/m literal origin 541,-131 rot 1
+inst c2/3/w1 module origin 545,-135 rot 3 box -1,-1,1,1
+inst c2/3/w1/m literal origin 545,-135 rot 3
+inst c2/3/w2 module origin 545,-131 rot 3 box -1,-1,1,1
+inst c2/3/w2/m literal origin 545,-131 rot 3
+inst f1 stack origin 532,-72 rot 0
+inst f1/0 module origin 532,-72 rot 0 box -3,-6,3,0
+inst f1/0/b literal origin 532,-72 rot 0
+inst f1/0/e1 module origin 534,-73 rot 3 box -1,-1,1,1
+inst f1/0/e1/m literal origin 534,-73 rot 3
+inst f1/0/e2 module origin 534,-77 rot 3 box -1,-1,1,1
+inst f1/0/e2/m literal origin 534,-77 rot 3
+inst f1/0/w1 module origin 530,-73 rot 1 box -1,-1,1,1
+inst f1/0/w1/m literal origin 530,-73 rot 1
+inst f1/0/w2 module origin 530,-77 rot 1 box -1,-1,1,1
+inst f1/0/w2/m literal origin 530,-77 rot 1
+inst f1/1 module origin 532,-79 rot 0 box -3,-6,3,0
+inst f1/1/b literal origin 532,-79 rot 0
+inst f1/1/e1 module origin 534,-80 rot 3 box -1,-1,1,1
+inst f1/1/e1/m literal origin 534,-80 rot 3
+inst f1/1/e2 module origin 534,-84 rot 3 box -1,-1,1,1
+inst f1/1/e2/m literal origin 534,-84 rot 3
+inst f1/1/w1 module origin 530,-80 rot 1 box -1,-1,1,1
+inst f1/1/w1/m literal origin 530,-80 rot 1
+inst f1/1/w2 module origin 530,-84 rot 1 box -1,-1,1,1
+inst f1/1/w2/m literal origin 530,-84 rot 1
+inst f2 stack origin 539,-72 rot 0
+inst f2/0 module origin 539,-72 rot 0 box -3,-6,3,0
+inst f2/0/b literal origin 539,-72 rot 0
+inst f2/0/e1 module origin 541,-73 rot 3 box -1,-1,1,1
+inst f2/0/e1/m literal origin 541,-73 rot 3
+inst f2/0/e2 module origin 541,-77 rot 3 box -1,-1,1,1
+inst f2/0/e2/m literal origin 541,-77 rot 3
+inst f2/0/w1 module origin 537,-73 rot 1 box -1,-1,1,1
+inst f2/0/w1/m literal origin 537,-73 rot 1
+inst f2/0/w2 module origin 537,-77 rot 1 box -1,-1,1,1
+inst f2/0/w2/m literal origin 537,-77 rot 1
+inst f2/1 module origin 539,-79 rot 0 box -3,-6,3,0
+inst f2/1/b literal origin 539,-79 rot 0
+inst f2/1/e1 module origin 541,-80 rot 3 box -1,-1,1,1
+inst f2/1/e1/m literal origin 541,-80 rot 3
+inst f2/1/e2 module origin 541,-84 rot 3 box -1,-1,1,1
+inst f2/1/e2/m literal origin 541,-84 rot 3
+inst f2/1/w1 module origin 537,-80 rot 1 box -1,-1,1,1
+inst f2/1/w1/m literal origin 537,-80 rot 1
+inst f2/1/w2 module origin 537,-84 rot 1 box -1,-1,1,1
+inst f2/1/w2/m literal origin 537,-84 rot 1
+inst j module origin 450,-60 rot 0 box -1,0,1,0
+inst j/b literal origin 450,-60 rot 0
+inst k1 stack origin 399,-157 rot 2
+inst k1/0 module origin 399,-157 rot 2 box -3,-6,3,0
+inst k1/0/b literal origin 399,-157 rot 2
+inst k1/0/e1 module origin 397,-156 rot 1 box -1,-1,1,1
+inst k1/0/e1/m literal origin 397,-156 rot 1
+inst k1/0/e2 module origin 397,-152 rot 1 box -1,-1,1,1
+inst k1/0/e2/m literal origin 397,-152 rot 1
+inst k1/0/w1 module origin 401,-156 rot 3 box -1,-1,1,1
+inst k1/0/w1/m literal origin 401,-156 rot 3
+inst k1/0/w2 module origin 401,-152 rot 3 box -1,-1,1,1
+inst k1/0/w2/m literal origin 401,-152 rot 3
+inst k1/1 module origin 399,-150 rot 2 box -3,-6,3,0
+inst k1/1/b literal origin 399,-150 rot 2
+inst k1/1/e1 module origin 397,-149 rot 1 box -1,-1,1,1
+inst k1/1/e1/m literal origin 397,-149 rot 1
+inst k1/1/e2 module origin 397,-145 rot 1 box -1,-1,1,1
+inst k1/1/e2/m literal origin 397,-145 rot 1
+inst k1/1/w1 module origin 401,-149 rot 3 box -1,-1,1,1
+inst k1/1/w1/m literal origin 401,-149 rot 3
+inst k1/1/w2 module origin 401,-145 rot 3 box -1,-1,1,1
+inst k1/1/w2/m literal origin 401,-145 rot 3
+inst k2 stack origin 378,-157 rot 2
+inst k2/0 module origin 378,-157 rot 2 box -3,-6,3,0
+inst k2/0/b literal origin 378,-157 rot 2
+inst k2/0/e1 module origin 376,-156 rot 1 box -1,-1,1,1
+inst k2/0/e1/m literal origin 376,-156 rot 1
+inst k2/0/e2 module origin 376,-152 rot 1 box -1,-1,1,1
+inst k2/0/e2/m literal origin 376,-152 rot 1
+inst k2/0/w1 module origin 380,-156 rot 3 box -1,-1,1,1
+inst k2/0/w1/m literal origin 380,-156 rot 3
+inst k2/0/w2 module origin 380,-152 rot 3 box -1,-1,1,1
+inst k2/0/w2/m literal origin 380,-152 rot 3
+inst k2/1 module origin 378,-150 rot 2 box -3,-6,3,0
+inst k2/1/b literal origin 378,-150 rot 2
+inst k2/1/e1 module origin 376,-149 rot 1 box -1,-1,1,1
+inst k2/1/e1/m literal origin 376,-149 rot 1
+inst k2/1/e2 module origin 376,-145 rot 1 box -1,-1,1,1
+inst k2/1/e2/m literal origin 376,-145 rot 1
+inst k2/1/w1 module origin 380,-149 rot 3 box -1,-1,1,1
+inst k2/1/w1/m literal origin 380,-149 rot 3
+inst k2/1/w2 module origin 380,-145 rot 3 box -1,-1,1,1
+inst k2/1/w2/m literal origin 380,-145 rot 3
+inst p1 module origin 500,-117 rot 0 box -5,0,5,28
+inst p1/h1 module origin 500,-117 rot 0 box -1,0,1,0
+inst p1/h1/c literal origin 500,-117 rot 0
+inst p1/s1 stack origin 500,-115 rot 0
+inst p1/s1/0 module origin 500,-115 rot 0 box -5,-1,5,0
+inst p1/s1/0/c literal origin 500,-115 rot 0
+inst p1/s1/0/e module origin 503,-115 rot 0 box -1,-1,0,0
+inst p1/s1/0/e/m literal origin 503,-115 rot 0
+inst p1/s1/0/w module origin 498,-115 rot 0 box -1,-1,0,0
+inst p1/s1/0/w/m literal origin 498,-115 rot 0
+inst p1/s1/1 module origin 500,-113 rot 0 box -5,-1,5,0
+inst p1/s1/1/c literal origin 500,-113 rot 0
+inst p1/s1/1/e module origin 503,-113 rot 0 box -1,-1,0,0
+inst p1/s1/1/e/m literal origin 503,-113 rot 0
+inst p1/s1/1/w module origin 498,-113 rot 0 box -1,-1,0,0
+inst p1/s1/1/w/m literal origin 498,-113 rot 0
+inst p1/s1/2 module origin 500,-111 rot 0 box -5,-1,5,0
+inst p1/s1/2/c literal origin 500,-111 rot 0
+inst p1/s1/2/e module origin 503,-111 rot 0 box -1,-1,0,0
+inst p1/s1/2/e/m literal origin 503,-111 rot 0
+inst p1/s1/2/w module origin 498,-111 rot 0 box -1,-1,0,0
+inst p1/s1/2/w/m literal origin 498,-111 rot 0
+inst p1/s1/3 module origin 500,-109 rot 0 box -5,-1,5,0
+inst p1/s1/3/c literal origin 500,-109 rot 0
+inst p1/s1/3/e module origin 503,-109 rot 0 box -1,-1,0,0
+inst p1/s1/3/e/m literal origin 503,-109 rot 0
+inst p1/s1/3/w module origin 498,-109 rot 0 box -1,-1,0,0
+inst p1/s1/3/w/m literal origin 498,-109 rot 0
+inst p1/s1/4 module origin 500,-107 rot 0 box -5,-1,5,0
+inst p1/s1/4/c literal origin 500,-107 rot 0
+inst p1/s1/4/e module origin 503,-107 rot 0 box -1,-1,0,0
+inst p1/s1/4/e/m literal origin 503,-107 rot 0
+inst p1/s1/4/w module origin 498,-107 rot 0 box -1,-1,0,0
+inst p1/s1/4/w/m literal origin 498,-107 rot 0
+inst p1/s1/5 module origin 500,-105 rot 0 box -5,-1,5,0
+inst p1/s1/5/c literal origin 500,-105 rot 0
+inst p1/s1/5/e module origin 503,-105 rot 0 box -1,-1,0,0
+inst p1/s1/5/e/m literal origin 503,-105 rot 0
+inst p1/s1/5/w module origin 498,-105 rot 0 box -1,-1,0,0
+inst p1/s1/5/w/m literal origin 498,-105 rot 0
+inst p1/s1/6 module origin 500,-103 rot 0 box -5,-1,5,0
+inst p1/s1/6/c literal origin 500,-103 rot 0
+inst p1/s1/6/e module origin 503,-103 rot 0 box -1,-1,0,0
+inst p1/s1/6/e/m literal origin 503,-103 rot 0
+inst p1/s1/6/w module origin 498,-103 rot 0 box -1,-1,0,0
+inst p1/s1/6/w/m literal origin 498,-103 rot 0
+inst p1/s1/7 module origin 500,-101 rot 0 box -5,-1,5,0
+inst p1/s1/7/c literal origin 500,-101 rot 0
+inst p1/s1/7/e module origin 503,-101 rot 0 box -1,-1,0,0
+inst p1/s1/7/e/m literal origin 503,-101 rot 0
+inst p1/s1/7/w module origin 498,-101 rot 0 box -1,-1,0,0
+inst p1/s1/7/w/m literal origin 498,-101 rot 0
+inst p1/s1/8 module origin 500,-99 rot 0 box -5,-1,5,0
+inst p1/s1/8/c literal origin 500,-99 rot 0
+inst p1/s1/8/e module origin 503,-99 rot 0 box -1,-1,0,0
+inst p1/s1/8/e/m literal origin 503,-99 rot 0
+inst p1/s1/8/w module origin 498,-99 rot 0 box -1,-1,0,0
+inst p1/s1/8/w/m literal origin 498,-99 rot 0
+inst p1/s1/9 module origin 500,-97 rot 0 box -5,-1,5,0
+inst p1/s1/9/c literal origin 500,-97 rot 0
+inst p1/s1/9/e module origin 503,-97 rot 0 box -1,-1,0,0
+inst p1/s1/9/e/m literal origin 503,-97 rot 0
+inst p1/s1/9/w module origin 498,-97 rot 0 box -1,-1,0,0
+inst p1/s1/9/w/m literal origin 498,-97 rot 0
+inst p1/s1/10 module origin 500,-95 rot 0 box -5,-1,5,0
+inst p1/s1/10/c literal origin 500,-95 rot 0
+inst p1/s1/10/e module origin 503,-95 rot 0 box -1,-1,0,0
+inst p1/s1/10/e/m literal origin 503,-95 rot 0
+inst p1/s1/10/w module origin 498,-95 rot 0 box -1,-1,0,0
+inst p1/s1/10/w/m literal origin 498,-95 rot 0
+inst p1/s1/11 module origin 500,-93 rot 0 box -5,-1,5,0
+inst p1/s1/11/c literal origin 500,-93 rot 0
+inst p1/s1/11/e module origin 503,-93 rot 0 box -1,-1,0,0
+inst p1/s1/11/e/m literal origin 503,-93 rot 0
+inst p1/s1/11/w module origin 498,-93 rot 0 box -1,-1,0,0
+inst p1/s1/11/w/m literal origin 498,-93 rot 0
+inst p2 module origin 486,-117 rot 0 box -5,0,5,28
+inst p2/h1 module origin 486,-117 rot 0 box -1,0,1,0
+inst p2/h1/c literal origin 486,-117 rot 0
+inst p2/s1 stack origin 486,-115 rot 0
+inst p2/s1/0 module origin 486,-115 rot 0 box -5,-1,5,0
+inst p2/s1/0/c literal origin 486,-115 rot 0
+inst p2/s1/0/e module origin 489,-115 rot 0 box -1,-1,0,0
+inst p2/s1/0/e/m literal origin 489,-115 rot 0
+inst p2/s1/0/w module origin 484,-115 rot 0 box -1,-1,0,0
+inst p2/s1/0/w/m literal origin 484,-115 rot 0
+inst p2/s1/1 module origin 486,-113 rot 0 box -5,-1,5,0
+inst p2/s1/1/c literal origin 486,-113 rot 0
+inst p2/s1/1/e module origin 489,-113 rot 0 box -1,-1,0,0
+inst p2/s1/1/e/m literal origin 489,-113 rot 0
+inst p2/s1/1/w module origin 484,-113 rot 0 box -1,-1,0,0
+inst p2/s1/1/w/m literal origin 484,-113 rot 0
+inst p2/s1/2 module origin 486,-111 rot 0 box -5,-1,5,0
+inst p2/s1/2/c literal origin 486,-111 rot 0
+inst p2/s1/2/e module origin 489,-111 rot 0 box -1,-1,0,0
+inst p2/s1/2/e/m literal origin 489,-111 rot 0
+inst p2/s1/2/w module origin 484,-111 rot 0 box -1,-1,0,0
+inst p2/s1/2/w/m literal origin 484,-111 rot 0
+inst p2/s1/3 module origin 486,-109 rot 0 box -5,-1,5,0
+inst p2/s1/3/c literal origin 486,-109 rot 0
+inst p2/s1/3/e module origin 489,-109 rot 0 box -1,-1,0,0
+inst p2/s1/3/e/m literal origin 489,-109 rot 0
+inst p2/s1/3/w module origin 484,-109 rot 0 box -1,-1,0,0
+inst p2/s1/3/w/m literal origin 484,-109 rot 0
+inst p2/s1/4 module origin 486,-107 rot 0 box -5,-1,5,0
+inst p2/s1/4/c literal origin 486,-107 rot 0
+inst p2/s1/4/e module origin 489,-107 rot 0 box -1,-1,0,0
+inst p2/s1/4/e/m literal origin 489,-107 rot 0
+inst p2/s1/4/w module origin 484,-107 rot 0 box -1,-1,0,0
+inst p2/s1/4/w/m literal origin 484,-107 rot 0
+inst p2/s1/5 module origin 486,-105 rot 0 box -5,-1,5,0
+inst p2/s1/5/c literal origin 486,-105 rot 0
+inst p2/s1/5/e module origin 489,-105 rot 0 box -1,-1,0,0
+inst p2/s1/5/e/m literal origin 489,-105 rot 0
+inst p2/s1/5/w module origin 484,-105 rot 0 box -1,-1,0,0
+inst p2/s1/5/w/m literal origin 484,-105 rot 0
+inst p2/s1/6 module origin 486,-103 rot 0 box -5,-1,5,0
+inst p2/s1/6/c literal origin 486,-103 rot 0
+inst p2/s1/6/e module origin 489,-103 rot 0 box -1,-1,0,0
+inst p2/s1/6/e/m literal origin 489,-103 rot 0
+inst p2/s1/6/w module origin 484,-103 rot 0 box -1,-1,0,0
+inst p2/s1/6/w/m literal origin 484,-103 rot 0
+inst p2/s1/7 module origin 486,-101 rot 0 box -5,-1,5,0
+inst p2/s1/7/c literal origin 486,-101 rot 0
+inst p2/s1/7/e module origin 489,-101 rot 0 box -1,-1,0,0
+inst p2/s1/7/e/m literal origin 489,-101 rot 0
+inst p2/s1/7/w module origin 484,-101 rot 0 box -1,-1,0,0
+inst p2/s1/7/w/m literal origin 484,-101 rot 0
+inst p2/s1/8 module origin 486,-99 rot 0 box -5,-1,5,0
+inst p2/s1/8/c literal origin 486,-99 rot 0
+inst p2/s1/8/e module origin 489,-99 rot 0 box -1,-1,0,0
+inst p2/s1/8/e/m literal origin 489,-99 rot 0
+inst p2/s1/8/w module origin 484,-99 rot 0 box -1,-1,0,0
+inst p2/s1/8/w/m literal origin 484,-99 rot 0
+inst p2/s1/9 module origin 486,-97 rot 0 box -5,-1,5,0
+inst p2/s1/9/c literal origin 486,-97 rot 0
+inst p2/s1/9/e module origin 489,-97 rot 0 box -1,-1,0,0
+inst p2/s1/9/e/m literal origin 489,-97 rot 0
+inst p2/s1/9/w module origin 484,-97 rot 0 box -1,-1,0,0
+inst p2/s1/9/w/m literal origin 484,-97 rot 0
+inst p2/s1/10 module origin 486,-95 rot 0 box -5,-1,5,0
+inst p2/s1/10/c literal origin 486,-95 rot 0
+inst p2/s1/10/e module origin 489,-95 rot 0 box -1,-1,0,0
+inst p2/s1/10/e/m literal origin 489,-95 rot 0
+inst p2/s1/10/w module origin 484,-95 rot 0 box -1,-1,0,0
+inst p2/s1/10/w/m literal origin 484,-95 rot 0
+inst p2/s1/11 module origin 486,-93 rot 0 box -5,-1,5,0
+inst p2/s1/11/c literal origin 486,-93 rot 0
+inst p2/s1/11/e module origin 489,-93 rot 0 box -1,-1,0,0
+inst p2/s1/11/e/m literal origin 489,-93 rot 0
+inst p2/s1/11/w module origin 484,-93 rot 0 box -1,-1,0,0
+inst p2/s1/11/w/m literal origin 484,-93 rot 0
+inst p3 module origin 472,-117 rot 0 box -5,0,5,28
+inst p3/h1 module origin 472,-117 rot 0 box -1,0,1,0
+inst p3/h1/c literal origin 472,-117 rot 0
+inst p3/s1 stack origin 472,-115 rot 0
+inst p3/s1/0 module origin 472,-115 rot 0 box -5,-1,5,0
+inst p3/s1/0/c literal origin 472,-115 rot 0
+inst p3/s1/0/e module origin 475,-115 rot 0 box -1,-1,0,0
+inst p3/s1/0/e/m literal origin 475,-115 rot 0
+inst p3/s1/0/w module origin 470,-115 rot 0 box -1,-1,0,0
+inst p3/s1/0/w/m literal origin 470,-115 rot 0
+inst p3/s1/1 module origin 472,-113 rot 0 box -5,-1,5,0
+inst p3/s1/1/c literal origin 472,-113 rot 0
+inst p3/s1/1/e module origin 475,-113 rot 0 box -1,-1,0,0
+inst p3/s1/1/e/m literal origin 475,-113 rot 0
+inst p3/s1/1/w module origin 470,-113 rot 0 box -1,-1,0,0
+inst p3/s1/1/w/m literal origin 470,-113 rot 0
+inst p3/s1/2 module origin 472,-111 rot 0 box -5,-1,5,0
+inst p3/s1/2/c literal origin 472,-111 rot 0
+inst p3/s1/2/e module origin 475,-111 rot 0 box -1,-1,0,0
+inst p3/s1/2/e/m literal origin 475,-111 rot 0
+inst p3/s1/2/w module origin 470,-111 rot 0 box -1,-1,0,0
+inst p3/s1/2/w/m literal origin 470,-111 rot 0
+inst p3/s1/3 module origin 472,-109 rot 0 box -5,-1,5,0
+inst p3/s1/3/c literal origin 472,-109 rot 0
+inst p3/s1/3/e module origin 475,-109 rot 0 box -1,-1,0,0
+inst p3/s1/3/e/m literal origin 475,-109 rot 0
+inst p3/s1/3/w module origin 470,-109 rot 0 box -1,-1,0,0
+inst p3/s1/3/w/m literal origin 470,-109 rot 0
+inst p3/s1/4 module origin 472,-107 rot 0 box -5,-1,5,0
+inst p3/s1/4/c literal origin 472,-107 rot 0
+inst p3/s1/4/e module origin 475,-107 rot 0 box -1,-1,0,0
+inst p3/s1/4/e/m literal origin 475,-107 rot 0
+inst p3/s1/4/w module origin 470,-107 rot 0 box -1,-1,0,0
+inst p3/s1/4/w/m literal origin 470,-107 rot 0
+inst p3/s1/5 module origin 472,-105 rot 0 box -5,-1,5,0
+inst p3/s1/5/c literal origin 472,-105 rot 0
+inst p3/s1/5/e module origin 475,-105 rot 0 box -1,-1,0,0
+inst p3/s1/5/e/m literal origin 475,-105 rot 0
+inst p3/s1/5/w module origin 470,-105 rot 0 box -1,-1,0,0
+inst p3/s1/5/w/m literal origin 470,-105 rot 0
+inst p3/s1/6 module origin 472,-103 rot 0 box -5,-1,5,0
+inst p3/s1/6/c literal origin 472,-103 rot 0
+inst p3/s1/6/e module origin 475,-103 rot 0 box -1,-1,0,0
+inst p3/s1/6/e/m literal origin 475,-103 rot 0
+inst p3/s1/6/w module origin 470,-103 rot 0 box -1,-1,0,0
+inst p3/s1/6/w/m literal origin 470,-103 rot 0
+inst p3/s1/7 module origin 472,-101 rot 0 box -5,-1,5,0
+inst p3/s1/7/c literal origin 472,-101 rot 0
+inst p3/s1/7/e module origin 475,-101 rot 0 box -1,-1,0,0
+inst p3/s1/7/e/m literal origin 475,-101 rot 0
+inst p3/s1/7/w module origin 470,-101 rot 0 box -1,-1,0,0
+inst p3/s1/7/w/m literal origin 470,-101 rot 0
+inst p3/s1/8 module origin 472,-99 rot 0 box -5,-1,5,0
+inst p3/s1/8/c literal origin 472,-99 rot 0
+inst p3/s1/8/e module origin 475,-99 rot 0 box -1,-1,0,0
+inst p3/s1/8/e/m literal origin 475,-99 rot 0
+inst p3/s1/8/w module origin 470,-99 rot 0 box -1,-1,0,0
+inst p3/s1/8/w/m literal origin 470,-99 rot 0
+inst row stack origin 474,-74 rot 2
+inst row/0 module origin 474,-74 rot 2 box -1,-7,1,4
+inst row/0/c module origin 474,-74 rot 2 box -1,-1,1,1
+inst row/0/c/m literal origin 474,-74 rot 2
+inst row/0/h literal origin 474,-74 rot 2
+inst row/0/w module origin 474,-70 rot 2 box -1,-1,1,1
+inst row/0/w/m literal origin 474,-70 rot 2
+inst row/1 module origin 477,-74 rot 2 box -1,-7,1,4
+inst row/1/c module origin 477,-74 rot 2 box -1,-1,1,1
+inst row/1/c/m literal origin 477,-74 rot 2
+inst row/1/h literal origin 477,-74 rot 2
+inst row/1/w module origin 477,-70 rot 2 box -1,-1,1,1
+inst row/1/w/m literal origin 477,-70 rot 2
+inst row/2 module origin 480,-74 rot 2 box -1,-7,1,4
+inst row/2/c module origin 480,-74 rot 2 box -1,-1,1,1
+inst row/2/c/m literal origin 480,-74 rot 2
+inst row/2/h literal origin 480,-74 rot 2
+inst row/2/w module origin 480,-70 rot 2 box -1,-1,1,1
+inst row/2/w/m literal origin 480,-70 rot 2
+inst row/3 module origin 483,-74 rot 2 box -1,-7,1,4
+inst row/3/c module origin 483,-74 rot 2 box -1,-1,1,1
+inst row/3/c/m literal origin 483,-74 rot 2
+inst row/3/h literal origin 483,-74 rot 2
+inst row/3/w module origin 483,-70 rot 2 box -1,-1,1,1
+inst row/3/w/m literal origin 483,-70 rot 2
+inst row/4 module origin 486,-74 rot 2 box -1,-7,1,4
+inst row/4/c module origin 486,-74 rot 2 box -1,-1,1,1
+inst row/4/c/m literal origin 486,-74 rot 2
+inst row/4/h literal origin 486,-74 rot 2
+inst row/4/w module origin 486,-70 rot 2 box -1,-1,1,1
+inst row/4/w/m literal origin 486,-70 rot 2
+inst row/5 module origin 489,-74 rot 2 box -1,-7,1,4
+inst row/5/c module origin 489,-74 rot 2 box -1,-1,1,1
+inst row/5/c/m literal origin 489,-74 rot 2
+inst row/5/h literal origin 489,-74 rot 2
+inst row/5/w module origin 489,-70 rot 2 box -1,-1,1,1
+inst row/5/w/m literal origin 489,-70 rot 2
+inst way module origin 320,-30 rot 0 box 0,0,1,0
+inst way/b literal origin 320,-30 rot 0
+net c1/0/p
+net c1/1/p
+net c1/2/p
+net c1/3/p
+net c1/mate0.0
+net c1/mate0.1
+net c1/mate0.2
+net c2/0/p
+net c2/1/p
+net c2/2/p
+net c2/3/p
+net c2/mate0.0
+net c2/mate0.1
+net c2/mate0.2
+net circuits
+net coal
+net cu
+net f1/0/p
+net f1/1/p
+net f1/mate0.0
+net f2/0/p
+net f2/1/p
+net f2/mate0.0
+net fe
+net home1
+net home2
+net k1/0/p
+net k1/1/p
+net k1/mate0.0
+net k2/0/p
+net k2/1/p
+net k2/mate0.0
+net ore1
+net ore2
+net ore3
+net p1/coal
+net p1/feedl
+net p1/feedr
+net p1/h1/l
+net p1/h1/r
+net p1/ore
+net p1/pe
+net p1/pw
+net p1/s1/0/fuel
+net p1/s1/0/ore
+net p1/s1/0/pe
+net p1/s1/0/pw
+net p1/s1/1/fuel
+net p1/s1/1/ore
+net p1/s1/1/pe
+net p1/s1/1/pw
+net p1/s1/2/fuel
+net p1/s1/2/ore
+net p1/s1/2/pe
+net p1/s1/2/pw
+net p1/s1/3/fuel
+net p1/s1/3/ore
+net p1/s1/3/pe
+net p1/s1/3/pw
+net p1/s1/4/fuel
+net p1/s1/4/ore
+net p1/s1/4/pe
+net p1/s1/4/pw
+net p1/s1/5/fuel
+net p1/s1/5/ore
+net p1/s1/5/pe
+net p1/s1/5/pw
+net p1/s1/6/fuel
+net p1/s1/6/ore
+net p1/s1/6/pe
+net p1/s1/6/pw
+net p1/s1/7/fuel
+net p1/s1/7/ore
+net p1/s1/7/pe
+net p1/s1/7/pw
+net p1/s1/8/fuel
+net p1/s1/8/ore
+net p1/s1/8/pe
+net p1/s1/8/pw
+net p1/s1/9/fuel
+net p1/s1/9/ore
+net p1/s1/9/pe
+net p1/s1/9/pw
+net p1/s1/10/fuel
+net p1/s1/10/ore
+net p1/s1/10/pe
+net p1/s1/10/pw
+net p1/s1/11/fuel
+net p1/s1/11/ore
+net p1/s1/11/pe
+net p1/s1/11/pw
+net p1/s1/mate0.0
+net p1/s1/mate0.1
+net p1/s1/mate0.2
+net p1/s1/mate0.3
+net p1/s1/mate0.4
+net p1/s1/mate0.5
+net p1/s1/mate0.6
+net p1/s1/mate0.7
+net p1/s1/mate0.8
+net p1/s1/mate0.9
+net p1/s1/mate0.10
+net p1/s1/mate1.0
+net p1/s1/mate1.1
+net p1/s1/mate1.2
+net p1/s1/mate1.3
+net p1/s1/mate1.4
+net p1/s1/mate1.5
+net p1/s1/mate1.6
+net p1/s1/mate1.7
+net p1/s1/mate1.8
+net p1/s1/mate1.9
+net p1/s1/mate1.10
+net p1/s1/mate2.0
+net p1/s1/mate2.1
+net p1/s1/mate2.2
+net p1/s1/mate2.3
+net p1/s1/mate2.4
+net p1/s1/mate2.5
+net p1/s1/mate2.6
+net p1/s1/mate2.7
+net p1/s1/mate2.8
+net p1/s1/mate2.9
+net p1/s1/mate2.10
+net p1/s1/mate3.0
+net p1/s1/mate3.1
+net p1/s1/mate3.2
+net p1/s1/mate3.3
+net p1/s1/mate3.4
+net p1/s1/mate3.5
+net p1/s1/mate3.6
+net p1/s1/mate3.7
+net p1/s1/mate3.8
+net p1/s1/mate3.9
+net p1/s1/mate3.10
+net p2/coal
+net p2/feedl
+net p2/feedr
+net p2/h1/l
+net p2/h1/r
+net p2/ore
+net p2/pe
+net p2/pw
+net p2/s1/0/fuel
+net p2/s1/0/ore
+net p2/s1/0/pe
+net p2/s1/0/pw
+net p2/s1/1/fuel
+net p2/s1/1/ore
+net p2/s1/1/pe
+net p2/s1/1/pw
+net p2/s1/2/fuel
+net p2/s1/2/ore
+net p2/s1/2/pe
+net p2/s1/2/pw
+net p2/s1/3/fuel
+net p2/s1/3/ore
+net p2/s1/3/pe
+net p2/s1/3/pw
+net p2/s1/4/fuel
+net p2/s1/4/ore
+net p2/s1/4/pe
+net p2/s1/4/pw
+net p2/s1/5/fuel
+net p2/s1/5/ore
+net p2/s1/5/pe
+net p2/s1/5/pw
+net p2/s1/6/fuel
+net p2/s1/6/ore
+net p2/s1/6/pe
+net p2/s1/6/pw
+net p2/s1/7/fuel
+net p2/s1/7/ore
+net p2/s1/7/pe
+net p2/s1/7/pw
+net p2/s1/8/fuel
+net p2/s1/8/ore
+net p2/s1/8/pe
+net p2/s1/8/pw
+net p2/s1/9/fuel
+net p2/s1/9/ore
+net p2/s1/9/pe
+net p2/s1/9/pw
+net p2/s1/10/fuel
+net p2/s1/10/ore
+net p2/s1/10/pe
+net p2/s1/10/pw
+net p2/s1/11/fuel
+net p2/s1/11/ore
+net p2/s1/11/pe
+net p2/s1/11/pw
+net p2/s1/mate0.0
+net p2/s1/mate0.1
+net p2/s1/mate0.2
+net p2/s1/mate0.3
+net p2/s1/mate0.4
+net p2/s1/mate0.5
+net p2/s1/mate0.6
+net p2/s1/mate0.7
+net p2/s1/mate0.8
+net p2/s1/mate0.9
+net p2/s1/mate0.10
+net p2/s1/mate1.0
+net p2/s1/mate1.1
+net p2/s1/mate1.2
+net p2/s1/mate1.3
+net p2/s1/mate1.4
+net p2/s1/mate1.5
+net p2/s1/mate1.6
+net p2/s1/mate1.7
+net p2/s1/mate1.8
+net p2/s1/mate1.9
+net p2/s1/mate1.10
+net p2/s1/mate2.0
+net p2/s1/mate2.1
+net p2/s1/mate2.2
+net p2/s1/mate2.3
+net p2/s1/mate2.4
+net p2/s1/mate2.5
+net p2/s1/mate2.6
+net p2/s1/mate2.7
+net p2/s1/mate2.8
+net p2/s1/mate2.9
+net p2/s1/mate2.10
+net p2/s1/mate3.0
+net p2/s1/mate3.1
+net p2/s1/mate3.2
+net p2/s1/mate3.3
+net p2/s1/mate3.4
+net p2/s1/mate3.5
+net p2/s1/mate3.6
+net p2/s1/mate3.7
+net p2/s1/mate3.8
+net p2/s1/mate3.9
+net p2/s1/mate3.10
+net p3/coal
+net p3/feedl
+net p3/feedr
+net p3/h1/l
+net p3/h1/r
+net p3/ore
+net p3/pe
+net p3/pw
+net p3/s1/0/fuel
+net p3/s1/0/ore
+net p3/s1/0/pe
+net p3/s1/0/pw
+net p3/s1/1/fuel
+net p3/s1/1/ore
+net p3/s1/1/pe
+net p3/s1/1/pw
+net p3/s1/2/fuel
+net p3/s1/2/ore
+net p3/s1/2/pe
+net p3/s1/2/pw
+net p3/s1/3/fuel
+net p3/s1/3/ore
+net p3/s1/3/pe
+net p3/s1/3/pw
+net p3/s1/4/fuel
+net p3/s1/4/ore
+net p3/s1/4/pe
+net p3/s1/4/pw
+net p3/s1/5/fuel
+net p3/s1/5/ore
+net p3/s1/5/pe
+net p3/s1/5/pw
+net p3/s1/6/fuel
+net p3/s1/6/ore
+net p3/s1/6/pe
+net p3/s1/6/pw
+net p3/s1/7/fuel
+net p3/s1/7/ore
+net p3/s1/7/pe
+net p3/s1/7/pw
+net p3/s1/8/fuel
+net p3/s1/8/ore
+net p3/s1/8/pe
+net p3/s1/8/pw
+net p3/s1/mate0.0
+net p3/s1/mate0.1
+net p3/s1/mate0.2
+net p3/s1/mate0.3
+net p3/s1/mate0.4
+net p3/s1/mate0.5
+net p3/s1/mate0.6
+net p3/s1/mate0.7
+net p3/s1/mate1.0
+net p3/s1/mate1.1
+net p3/s1/mate1.2
+net p3/s1/mate1.3
+net p3/s1/mate1.4
+net p3/s1/mate1.5
+net p3/s1/mate1.6
+net p3/s1/mate1.7
+net p3/s1/mate2.0
+net p3/s1/mate2.1
+net p3/s1/mate2.2
+net p3/s1/mate2.3
+net p3/s1/mate2.4
+net p3/s1/mate2.5
+net p3/s1/mate2.6
+net p3/s1/mate2.7
+net p3/s1/mate3.0
+net p3/s1/mate3.1
+net p3/s1/mate3.2
+net p3/s1/mate3.3
+net p3/s1/mate3.4
+net p3/s1/mate3.5
+net p3/s1/mate3.6
+net p3/s1/mate3.7
+net row/0/cu
+net row/0/fe
+net row/0/k
+net row/0/o
+net row/1/cu
+net row/1/fe
+net row/1/k
+net row/1/o
+net row/2/cu
+net row/2/fe
+net row/2/k
+net row/2/o
+net row/3/cu
+net row/3/fe
+net row/3/k
+net row/3/o
+net row/4/cu
+net row/4/fe
+net row/4/k
+net row/4/o
+net row/5/cu
+net row/5/fe
+net row/5/k
+net row/5/o
+net row/mate0.0
+net row/mate0.1
+net row/mate0.2
+net row/mate0.3
+net row/mate0.4
+net row/mate1.0
+net row/mate1.1
+net row/mate1.2
+net row/mate1.3
+net row/mate1.4
+net row/mate2.0
+net row/mate2.1
+net row/mate2.2
+net row/mate2.3
+net row/mate2.4
+cover power
+cover stands
+e ~home2/b128 transport-belt 210,-5 W net=home2
+e ~home2/b129 transport-belt 209,-5 W net=home2
+e ~home2/b130 transport-belt 208,-5 W net=home2
+e ~home2/b131 transport-belt 207,-5 W net=home2
+e ~home2/u2 underground-belt 206,-5 W net=home2 ug=in

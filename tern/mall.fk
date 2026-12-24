@@ -1,0 +1,82 @@
+# mall.fk: the mall row. Two belts run east between two rows of machines:
+#   belt A (north): iron on its north lane, gears on its south lane
+#   belt B (south): circuits on its north lane, copper on its south lane
+# A cell is 4 wide: a machine (3) and a gap for a hand to the next machine or a pole. Every piece
+# below stands with its machine at 0,0, the belts at y=3 (near) and y=4 (far) and its chest at
+# y=-3; the south row is the same pieces turned half round (rot 2), so its near belt is B.
+import Assembler, Chest from "machines.fk"
+
+module Belts2<belt = transport-belt> box (0, 0) (0, 1) {
+  b = Literal<file="ents/belts2.ent", belt=$belt> @(0, 0)
+  port a_in: in all @(0, 0, w)
+  port a_out: out all @(0, 0, e)
+  port b_in: in all @(0, 1, w)
+  port b_out: out all @(0, 1, e)
+}
+
+# gears (or any product of near-belt items) back onto the near belt's far lane
+module OnBelt<recipe, entity = assembling-machine-1, hand = fast-inserter, back = fast-inserter> box (-1, -1) (1, 2) {
+  h = Literal<file="ents/onbelt.ent", hand=$hand, back=$back> @(0, 0)
+  m = Assembler<entity=$entity, recipe=$recipe> @(0, 0)
+}
+
+# circuits: iron from the far belt by a long hand, cable from the machines beside, circuits onto the near belt
+module Circuit<entity = assembling-machine-1, back = fast-inserter> box (-1, -1) (1, 2) {
+  h = Literal<file="ents/circuit.ent", back=$back> @(0, 0)
+  m = Assembler<entity=$entity, recipe=electronic-circuit> @(0, 0)
+}
+
+# cable: copper from the near belt, handed on by a Pass
+module Cable<entity = assembling-machine-1, hand = fast-inserter> box (-1, -1) (1, 2) {
+  h = Literal<file="ents/cable.ent", hand=$hand> @(0, 0)
+  m = Assembler<entity=$entity, recipe=copper-cable> @(0, 0)
+}
+
+# a maker for the network: hands from the near and the far belt, the product to a provider chest
+# while the network holds less than `limit` of it
+module Make<recipe, limit, entity = assembling-machine-1, near = inserter, chest = passive-provider-chest> box (-1, -3) (1, 2) {
+  h = Literal<file="ents/make.ent", near=$near> @(0, 0)
+  m = Assembler<entity=$entity, recipe=$recipe> @(0, 0)
+  c = Chest<entity=$chest> @(0, -3)
+  set out: connect_to_logistic_network = true
+  set out: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
+}
+# the same with two near hands and one to the far belt
+module Make2<recipe, limit, entity = assembling-machine-1, near = inserter, chest = passive-provider-chest> box (-1, -3) (1, 2) {
+  h = Literal<file="ents/make2.ent", near=$near, far=long-handed-inserter, out=inserter> @(0, 0)
+  m = Assembler<entity=$entity, recipe=$recipe> @(0, 0)
+  c = Chest<entity=$chest> @(0, -3)
+  set out: connect_to_logistic_network = true
+  set out: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
+}
+# the same with two near hands and none to the far belt
+module MakeNear<recipe, limit, entity = assembling-machine-1, near = fast-inserter, out = fast-inserter, chest = passive-provider-chest> box (-1, -3) (1, 2) {
+  h = Literal<file="ents/makenear.ent", near=$near, out=$out> @(0, 0)
+  m = Assembler<entity=$entity, recipe=$recipe> @(0, 0)
+  c = Chest<entity=$chest> @(0, -3)
+  set out: connect_to_logistic_network = true
+  set out: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
+}
+# the first and the third again without a chest: they drop on a short belt to a neighbour's
+module MakeB<recipe, limit, entity = assembling-machine-1, near = inserter> box (-1, -2) (1, 2) {
+  h = Literal<file="ents/make.ent", near=$near> @(0, 0)
+  m = Assembler<entity=$entity, recipe=$recipe> @(0, 0)
+  set out: connect_to_logistic_network = true
+  set out: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
+}
+module MakeNearB<recipe, limit, entity = assembling-machine-1, near = fast-inserter, out = inserter> box (-1, -2) (1, 2) {
+  h = Literal<file="ents/makenear.ent", near=$near, out=$out> @(0, 0)
+  m = Assembler<entity=$entity, recipe=$recipe> @(0, 0)
+  set out: connect_to_logistic_network = true
+  set out: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
+}
+module Make2B<recipe, limit, entity = assembling-machine-1, near = inserter> box (-1, -2) (1, 2) {
+  h = Literal<file="ents/make2.ent", near=$near, far=long-handed-inserter, out=inserter> @(0, 0)
+  m = Assembler<entity=$entity, recipe=$recipe> @(0, 0)
+  set out: connect_to_logistic_network = true
+  set out: logistic_condition = {first_signal: {type: item, name: $recipe}, comparator: "<", constant: $limit}
+}
+# a hand in the gap between two machines (turned: rot 0 passes east)
+module Pass<hand = inserter> box (0, 0) (0, 0) {
+  p = Literal<file="ents/pass.ent", hand=$hand> @(0, 0)
+}

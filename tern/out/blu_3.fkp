@@ -1,0 +1,218 @@
+fkp 3 b_blue
+inst a literal origin 0,0 rot 0
+inst adv stack origin 91,20 rot 0
+inst adv/0 module origin 91,20 rot 0 box -1,-3,1,2
+inst adv/0/b literal origin 91,20 rot 0
+inst adv/0/h literal origin 91,20 rot 0
+inst adv/0/m module origin 91,20 rot 0 box -1,-1,1,1
+inst adv/0/m/m literal origin 91,20 rot 0
+inst adv/1 module origin 94,20 rot 0 box -1,-3,1,2
+inst adv/1/b literal origin 94,20 rot 0
+inst adv/1/h literal origin 94,20 rot 0
+inst adv/1/m module origin 94,20 rot 0 box -1,-1,1,1
+inst adv/1/m/m literal origin 94,20 rot 0
+inst adv/2 module origin 97,20 rot 0 box -1,-3,1,2
+inst adv/2/b literal origin 97,20 rot 0
+inst adv/2/h literal origin 97,20 rot 0
+inst adv/2/m module origin 97,20 rot 0 box -1,-1,1,1
+inst adv/2/m/m literal origin 97,20 rot 0
+inst adv/3 module origin 100,20 rot 0 box -1,-3,1,2
+inst adv/3/b literal origin 100,20 rot 0
+inst adv/3/h literal origin 100,20 rot 0
+inst adv/3/m module origin 100,20 rot 0 box -1,-1,1,1
+inst adv/3/m/m literal origin 100,20 rot 0
+inst adv/4 module origin 103,20 rot 0 box -1,-3,1,2
+inst adv/4/b literal origin 103,20 rot 0
+inst adv/4/h literal origin 103,20 rot 0
+inst adv/4/m module origin 103,20 rot 0 box -1,-1,1,1
+inst adv/4/m/m literal origin 103,20 rot 0
+inst adv/5 module origin 106,20 rot 0 box -1,-3,1,2
+inst adv/5/b literal origin 106,20 rot 0
+inst adv/5/h literal origin 106,20 rot 0
+inst adv/5/m module origin 106,20 rot 0 box -1,-1,1,1
+inst adv/5/m/m literal origin 106,20 rot 0
+inst adv/6 module origin 109,20 rot 0 box -1,-3,1,2
+inst adv/6/b literal origin 109,20 rot 0
+inst adv/6/h literal origin 109,20 rot 0
+inst adv/6/m module origin 109,20 rot 0 box -1,-1,1,1
+inst adv/6/m/m literal origin 109,20 rot 0
+inst adv/7 module origin 112,20 rot 0 box -1,-3,1,2
+inst adv/7/b literal origin 112,20 rot 0
+inst adv/7/h literal origin 112,20 rot 0
+inst adv/7/m module origin 112,20 rot 0 box -1,-1,1,1
+inst adv/7/m/m literal origin 112,20 rot 0
+inst adv/8 module origin 115,20 rot 0 box -1,-3,1,2
+inst adv/8/b literal origin 115,20 rot 0
+inst adv/8/h literal origin 115,20 rot 0
+inst adv/8/m module origin 115,20 rot 0 box -1,-1,1,1
+inst adv/8/m/m literal origin 115,20 rot 0
+inst adv/9 module origin 118,20 rot 0 box -1,-3,1,2
+inst adv/9/b literal origin 118,20 rot 0
+inst adv/9/h literal origin 118,20 rot 0
+inst adv/9/m module origin 118,20 rot 0 box -1,-1,1,1
+inst adv/9/m/m literal origin 118,20 rot 0
+inst adv/10 module origin 121,20 rot 0 box -1,-3,1,2
+inst adv/10/b literal origin 121,20 rot 0
+inst adv/10/h literal origin 121,20 rot 0
+inst adv/10/m module origin 121,20 rot 0 box -1,-1,1,1
+inst adv/10/m/m literal origin 121,20 rot 0
+inst b literal origin 0,0 rot 0
+inst cable stack origin 88,27 rot 2
+inst cable/0 module origin 88,27 rot 2 box -1,-1,1,2
+inst cable/0/h literal origin 88,27 rot 2
+inst cable/0/m module origin 88,27 rot 2 box -1,-1,1,1
+inst cable/0/m/m literal origin 88,27 rot 2
+inst cable/1 module origin 91,27 rot 2 box -1,-1,1,2
+inst cable/1/h literal origin 91,27 rot 2
+inst cable/1/m module origin 91,27 rot 2 box -1,-1,1,1
+inst cable/1/m/m literal origin 91,27 rot 2
+inst eng stack origin 91,14 rot 2
+inst eng/0 module origin 91,14 rot 2 box -1,-2,1,2
+inst eng/0/h literal origin 91,14 rot 2
+inst eng/0/m module origin 91,14 rot 2 box -1,-1,1,1
+inst eng/0/m/m literal origin 91,14 rot 2
+inst eng/1 module origin 94,14 rot 2 box -1,-2,1,2
+inst eng/1/h literal origin 94,14 rot 2
+inst eng/1/m module origin 94,14 rot 2 box -1,-1,1,1
+inst eng/1/m/m literal origin 94,14 rot 2
+inst eng/2 module origin 97,14 rot 2 box -1,-2,1,2
+inst eng/2/h literal origin 97,14 rot 2
+inst eng/2/m module origin 97,14 rot 2 box -1,-1,1,1
+inst eng/2/m/m literal origin 97,14 rot 2
+inst eng/3 module origin 100,14 rot 2 box -1,-2,1,2
+inst eng/3/h literal origin 100,14 rot 2
+inst eng/3/m module origin 100,14 rot 2 box -1,-1,1,1
+inst eng/3/m/m literal origin 100,14 rot 2
+inst eng/4 module origin 103,14 rot 2 box -1,-2,1,2
+inst eng/4/h literal origin 103,14 rot 2
+inst eng/4/m module origin 103,14 rot 2 box -1,-1,1,1
+inst eng/4/m/m literal origin 103,14 rot 2
+inst eng/5 module origin 106,14 rot 2 box -1,-2,1,2
+inst eng/5/h literal origin 106,14 rot 2
+inst eng/5/m module origin 106,14 rot 2 box -1,-1,1,1
+inst eng/5/m/m literal origin 106,14 rot 2
+inst eng/6 module origin 109,14 rot 2 box -1,-2,1,2
+inst eng/6/h literal origin 109,14 rot 2
+inst eng/6/m module origin 109,14 rot 2 box -1,-1,1,1
+inst eng/6/m/m literal origin 109,14 rot 2
+inst eng/7 module origin 112,14 rot 2 box -1,-2,1,2
+inst eng/7/h literal origin 112,14 rot 2
+inst eng/7/m module origin 112,14 rot 2 box -1,-1,1,1
+inst eng/7/m/m literal origin 112,14 rot 2
+inst eng/8 module origin 115,14 rot 2 box -1,-2,1,2
+inst eng/8/h literal origin 115,14 rot 2
+inst eng/8/m module origin 115,14 rot 2 box -1,-1,1,1
+inst eng/8/m/m literal origin 115,14 rot 2
+inst eng/9 module origin 118,14 rot 2 box -1,-2,1,2
+inst eng/9/h literal origin 118,14 rot 2
+inst eng/9/m module origin 118,14 rot 2 box -1,-1,1,1
+inst eng/9/m/m literal origin 118,14 rot 2
+inst eng/10 module origin 121,14 rot 2 box -1,-2,1,2
+inst eng/10/h literal origin 121,14 rot 2
+inst eng/10/m module origin 121,14 rot 2 box -1,-1,1,1
+inst eng/10/m/m literal origin 121,14 rot 2
+inst i literal origin 0,0 rot 0
+inst m literal origin 0,0 rot 0
+inst p literal origin 0,0 rot 0
+inst pipe stack origin 88,7 rot 0
+inst pipe/0 module origin 88,7 rot 0 box -1,-1,1,2
+inst pipe/0/h literal origin 88,7 rot 0
+inst pipe/0/m module origin 88,7 rot 0 box -1,-1,1,1
+inst pipe/0/m/m literal origin 88,7 rot 0
+inst s literal origin 0,0 rot 0
+net adv/mate0.0
+net adv/mate0.1
+net adv/mate0.2
+net adv/mate0.3
+net adv/mate0.4
+net adv/mate0.5
+net adv/mate0.6
+net adv/mate0.7
+net adv/mate0.8
+net adv/mate0.9
+net cable/mate0.0
+net eng/mate0.0
+net eng/mate0.1
+net eng/mate0.2
+net eng/mate0.3
+net eng/mate0.4
+net eng/mate0.5
+net eng/mate0.6
+net eng/mate0.7
+net eng/mate0.8
+net eng/mate0.9
+cover power
+cover stands
+w 0 copper +power/p4 +power/p17
+w 0 copper +power/p4 +stands/power_p1
+w 0 copper +power/p10 +power/p17
+w 0 copper +power/p11 +power/p17
+w 0 copper +power/p11 +stands/power_p9
+e +power/p4 medium-electric-pole 117,18 power=0
+e +power/p10 medium-electric-pole 119,25 power=0
+e +power/p11 medium-electric-pole 119,9 power=0
+e +power/p17 medium-electric-pole 119,18 power=0
+e +stands/power_p1 medium-electric-pole 111,18 power=0
+e +stands/power_p9 medium-electric-pole 111,9 power=0
+e a/44 transport-belt 115,11 E
+e a/45 transport-belt 116,11 E
+e a/46 transport-belt 117,11 E
+e a/47 transport-belt 118,11 E
+e a/48 transport-belt 119,11 E
+e a/49 transport-belt 120,11 E
+e a/50 transport-belt 121,11 E
+e a/51 transport-belt 122,11 E
+e adv/8/b/2 transport-belt 115,17 W
+e adv/8/b/3 transport-belt 116,17 W
+e adv/8/h/far long-handed-inserter 116,22 S
+e adv/8/h/out inserter 115,18 S
+e adv/8/m/m/m assembling-machine-1 115,20 recipe=advanced-circuit
+e adv/9/b/1 transport-belt 117,17 W
+e adv/9/b/2 transport-belt 118,17 W
+e adv/9/b/3 transport-belt 119,17 W
+e adv/9/h/far long-handed-inserter 119,22 S
+e adv/9/h/near inserter 117,22 S
+e adv/9/h/out inserter 118,18 S
+e adv/9/m/m/m assembling-machine-1 118,20 recipe=advanced-circuit
+e adv/10/b/1 transport-belt 120,17 W
+e adv/10/b/2 transport-belt 121,17 W
+e adv/10/b/3 transport-belt 122,17 W
+e adv/10/h/far long-handed-inserter 122,22 S
+e adv/10/h/near inserter 120,22 S
+e adv/10/h/out inserter 121,18 S
+e adv/10/m/m/m assembling-machine-1 121,20 recipe=advanced-circuit
+e b/48 transport-belt 115,23 E
+e b/49 transport-belt 116,23 E
+e b/50 transport-belt 117,23 E
+e b/51 transport-belt 118,23 E
+e b/52 transport-belt 119,23 E
+e b/53 transport-belt 120,23 E
+e b/54 transport-belt 121,23 E
+e b/55 transport-belt 122,23 E
+e eng/8/h/near inserter 116,12
+e eng/8/h/out inserter 115,16
+e eng/8/m/m/m assembling-machine-1 115,14 S recipe=engine-unit
+e eng/9/h/far long-handed-inserter 117,12
+e eng/9/h/near inserter 119,12
+e eng/9/h/out inserter 118,16
+e eng/9/m/m/m assembling-machine-1 118,14 S recipe=engine-unit
+e eng/10/h/far long-handed-inserter 120,12
+e eng/10/h/near inserter 122,12
+e eng/10/h/out inserter 121,16
+e eng/10/m/m/m assembling-machine-1 121,14 S recipe=engine-unit
+e p/41 transport-belt 115,24 E
+e p/42 transport-belt 116,24 E
+e p/43 transport-belt 117,24 E
+e p/44 transport-belt 118,24 E
+e p/45 transport-belt 119,24 E
+e p/46 transport-belt 120,24 E
+e p/47 transport-belt 121,24 E
+e p/48 transport-belt 122,24 E
+e s/97 transport-belt 115,10 E
+e s/98 transport-belt 116,10 E
+e s/99 transport-belt 117,10 E
+e s/100 transport-belt 118,10 E
+e s/101 transport-belt 119,10 E
+e s/102 transport-belt 120,10 E
+e s/103 transport-belt 121,10 E
+e s/104 transport-belt 122,10 E

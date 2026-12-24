@@ -1,0 +1,13 @@
+hg1: fast-inserter 35,33 S
+hg2: fast-inserter 39,33 S
+og1: fast-inserter 36,31 W
+og2: fast-inserter 38,31 E
+cg: storage-chest 37,31
+hp1: fast-inserter 43,33 S
+hq: inserter 47,33 S
+hp2: fast-inserter 51,33 S
+xp1: fast-inserter 45,31 W
+xp2: fast-inserter 49,31 E
+oq: inserter 47,29 S
+cq: storage-chest 47,28
+pl: small-electric-pole 41,33

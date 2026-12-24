@@ -1,0 +1,2 @@
+-- finished crafts of every machine, for a difference over a minute: x y recipe count
+local s=game.surfaces[1] local o={} for _,e in pairs(s.find_entities_filtered{type={'assembling-machine','furnace'}}) do local r=(e.type=='furnace' and (e.get_recipe() or (e.previous_recipe and e.previous_recipe.name))) or e.get_recipe() if r then o[#o+1]=e.position.x..' '..e.position.y..' '..r.name..' '..e.products_finished end end rcon.print(table.concat(o,'\n'))

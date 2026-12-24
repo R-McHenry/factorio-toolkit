@@ -1,0 +1,34 @@
+pipe 107,-8
+pipe-to-ground 107,-9 S
+pipe-to-ground 107,-15 N
+pipe 107,-16
+pipe-to-ground 106,-16 E
+pipe-to-ground 97,-16 W
+pipe 96,-16
+pipe-to-ground 95,-16 E
+pipe-to-ground 89,-16 W
+pipe 88,-16
+pipe-to-ground 87,-16 E
+pipe-to-ground 79,-16 W
+pipe 78,-16
+pipe-to-ground 78,-15 N
+pipe-to-ground 78,-13 S
+pipe 78,-12
+pipe-to-ground 78,-11 N
+pipe-to-ground 78,-1 S
+pipe-to-ground 78,0 N
+pipe-to-ground 78,10 S
+pipe-to-ground 78,11 N
+pipe-to-ground 78,21 S
+pipe-to-ground 78,22 N
+pipe-to-ground 78,30 S
+pipe 78,31
+pipe-to-ground 79,31 W
+pipe-to-ground 87,31 E
+pipe 88,31
+pipe 88,-19
+pipe-to-ground 88,-18 N
+pipe-to-ground 88,-17 S
+pipe 96,-19
+pipe-to-ground 96,-18 N
+pipe-to-ground 96,-17 S

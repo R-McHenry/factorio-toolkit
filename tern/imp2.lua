@@ -1,0 +1,6 @@
+local inv=game.create_inventory(1) inv[1].set_stack("blueprint")
+local function t(n,js,ver) local s='{"blueprint":{"item":"blueprint","version":'..(ver or 562949954076673)..',"entities":[{"entity_number":1,"name":"asteroid-collector","position":{"x":6.5,"y":-0.5},"direction":4'..js..'}]}}' local r=inv[1].import_stack("0"..helpers.encode_string(s)) rcon.print(n.." "..r.." "..(inv[1].valid_for_read and inv[1].get_blueprint_entities() and serpent.line(inv[1].get_blueprint_entities()[1]["chunk-filter"]) or "none")) end
+t("plain","") t("idx",',"chunk-filter":[{"index":1,"name":"oxide-asteroid-chunk"}]') t("idx2.1",',"chunk-filter":[{"index":1,"name":"oxide-asteroid-chunk"}]',562954250223620)
+t("str",',"chunk-filter":["oxide-asteroid-chunk"]') t("sig",',"chunk-filter":[{"index":1,"signal":{"type":"asteroid-chunk","name":"oxide-asteroid-chunk"}}]') t("type",',"chunk-filter":[{"index":1,"type":"asteroid-chunk","name":"oxide-asteroid-chunk"}]') t("q",',"chunk-filter":[{"index":1,"name":"oxide-asteroid-chunk","quality":"normal","comparator":"="}]') t("one",',"chunk-filter":[{"index":1,"name":"oxide-asteroid-chunk"}],"result-inventory":null') t("tags",',"chunk-filter":[{"index":1,"name":"oxide-asteroid-chunk"}],"tags":{"src":"a"}',562954250223620)
+t("cb",',"control_behavior":{"set_filter":true}')
+inv.destroy()

@@ -1,0 +1,8 @@
+# robot-fed circuits with the cable machine beside: copper in, two hands of cable across, iron in, circuits out
+hcu: inserter 1,0 W
+c1: inserter 2,2 N
+c2: inserter 4,2 N
+hfe: inserter 1,4 W
+hout: inserter 5,4 W
+rc: requester-chest 0,0
+rf: requester-chest 0,4

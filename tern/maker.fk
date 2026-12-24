@@ -1,0 +1,13 @@
+# one robot-fed maker's program: pasted over a standing maker it sets recipe, request and limit at once
+import Assembler, Chest from "machines.fk"
+param recipe = iron-gear-wheel
+param limit = 50
+param want = []
+param entity = assembling-machine-1
+module Prog box (0, -1) (6, 1) {
+  h = Literal<file="ents/maker.ent"> @(0, 0)
+  req = Chest<entity=requester-chest> @(0, 0)
+  m = Assembler<entity=$entity, recipe=$recipe> @(3, 0)
+  out = Chest<entity=passive-provider-chest> @(6, 0)
+}
+p = Prog @(0, 0)

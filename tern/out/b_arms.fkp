@@ -1,0 +1,124 @@
+fkp 3 b_arms
+inst arms module origin 53,48 rot 0 box -1,-3,11,3
+inst arms/c module origin 60,48 rot 0 box 0,0,0,0
+inst arms/c/m literal origin 60,48 rot 0
+inst arms/g module origin 53,48 rot 0 box -1,-1,1,1
+inst arms/g/m literal origin 53,48 rot 0
+inst arms/h literal origin 53,48 rot 0
+inst arms/m module origin 63,48 rot 0 box -1,-1,1,1
+inst arms/m/m literal origin 63,48 rot 0
+inst arms/t module origin 57,48 rot 0 box -1,-1,1,1
+inst arms/t/m literal origin 57,48 rot 0
+inst sp module origin 67,56 rot 1 box 0,-1,0,0
+inst sp/s literal origin 67,56 rot 1
+net arms/fe
+net arms/gears
+net road
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p3
+w 0 copper +power/p1 +power/p2
+w 0 copper +power/p3 +power/p4
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p5 +stands/p1029
+w 0 copper +stands/p50 +stands/p55
+w 0 copper +stands/p50 +stands/p56
+w 0 copper +stands/p55 +stands/p63
+w 0 copper +stands/p56 +stands/p181
+w 0 copper +stands/p61 +stands/p63
+w 0 copper +stands/p61 +stands/p98
+w 0 copper +stands/p61 +stands/p787
+w 0 copper +stands/p98 +stands/p287
+w 0 copper +stands/p181 +stands/p182
+w 0 copper +stands/p181 +stands/p183
+w 0 copper +stands/p182 +stands/p460
+w 0 copper +stands/p183 +stands/p185
+w 0 copper +stands/p183 +stands/p186
+w 0 copper +stands/p184 +stands/p186
+w 0 copper +stands/p184 +stands/p274
+w 0 copper +stands/p184 +stands/p462
+w 0 copper +stands/p279 +stands/p287
+w 0 copper +stands/p279 +stands/p785
+w 0 copper +stands/p287 +stands/p465
+w 0 copper +stands/p457 +stands/p458
+w 0 copper +stands/p457 +stands/p459
+w 0 copper +stands/p458 +stands/p462
+w 0 copper +stands/p459 +stands/p461
+w 0 copper +stands/p463 +stands/p465
+w 0 copper +stands/p463 +stands/p503
+w 0 copper +stands/p1028 +stands/p1029
+w 0 copper +stands/p1029 +stands/p1030
+w 0 copper +stands/p1030 +stands/p1031
+e +power/p0 small-electric-pole 55,49 power=0
+e +power/p1 small-electric-pole 59,47 power=0
+e +power/p2 small-electric-pole 62,50 power=0
+e +power/p3 small-electric-pole 49,45 power=0
+e +power/p4 small-electric-pole 43,41 power=0
+e +power/p5 small-electric-pole 43,36 power=0
+e +stands/p50 medium-electric-pole 31,40
+e +stands/p55 medium-electric-pole 35,46
+e +stands/p56 medium-electric-pole 35,38
+e +stands/p61 small-electric-pole 41,52
+e +stands/p63 medium-electric-pole 35,50
+e +stands/p98 small-electric-pole 48,52
+e +stands/p181 small-electric-pole 39,39
+e +stands/p182 small-electric-pole 41,41
+e +stands/p183 small-electric-pole 41,33
+e +stands/p184 small-electric-pole 49,32
+e +stands/p185 small-electric-pole 37,32
+e +stands/p186 small-electric-pole 45,30
+e +stands/p274 small-electric-pole 50,29
+e +stands/p276 small-electric-pole 55,25
+e +stands/p279 small-electric-pole 52,61
+e +stands/p287 small-electric-pole 52,54
+e +stands/p457 small-electric-pole 56,39
+e +stands/p458 small-electric-pole 51,39
+e +stands/p459 small-electric-pole 61,39
+e +stands/p460 small-electric-pole 46,41
+e +stands/p461 small-electric-pole 62,39
+e +stands/p462 small-electric-pole 50,37
+e +stands/p463 small-electric-pole 63,59
+e +stands/p465 small-electric-pole 59,53
+e +stands/p503 small-electric-pole 59,59
+e +stands/p785 small-electric-pole 45,59
+e +stands/p787 small-electric-pole 37,56
+e +stands/p1028 small-electric-pole 52,29
+e +stands/p1029 small-electric-pole 45,29
+e +stands/p1030 small-electric-pole 38,27
+e +stands/p1031 small-electric-pole 31,25
+e arms/c/m/m passive-provider-chest 60,48
+e arms/g/m/m assembling-machine-2 53,48 recipe=iron-gear-wheel
+e arms/h/1 transport-belt 64,51 W
+e arms/h/2 transport-belt 63,51 W
+e arms/h/3 transport-belt 62,51 W
+e arms/h/4 transport-belt 61,51 W
+e arms/h/5 transport-belt 60,51 W
+e arms/h/6 transport-belt 59,51 W
+e arms/h/7 transport-belt 58,51 W
+e arms/h/8 transport-belt 57,51 W
+e arms/h/9 transport-belt 56,51 W
+e arms/h/10 transport-belt 55,51 W
+e arms/h/11 transport-belt 54,51 W
+e arms/h/12 transport-belt 53,51 W
+e arms/h/13 transport-belt 52,51 W
+e arms/h/hc fast-inserter 57,46
+e arms/h/hg fast-inserter 53,50 S
+e arms/h/hi fast-inserter 57,50 S
+e arms/h/hm fast-inserter 61,48 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e arms/h/hout inserter 59,48 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"gun-turret","type":"item"}}'
+e arms/h/hr fast-inserter 63,50 S
+e arms/h/hr2 fast-inserter 64,50 S
+e arms/h/over fast-inserter 55,48 W
+e arms/h/req requester-chest 57,45 request_filters='{"sections":[{"filters":[{"comparator":"=","count":40,"index":1,"name":"copper-plate","quality":"normal"}],"index":1}]}'
+e arms/m/m/m assembling-machine-2 63,48 recipe=firearm-magazine
+e arms/t/m/m assembling-machine-2 57,48 recipe=gun-turret
+e sp/s/1 splitter 68,56
+e ~road/b0 transport-belt 68,55 net=road
+e ~road/b1 transport-belt 68,54 net=road
+e ~road/b2 transport-belt 68,53 net=road
+e ~road/b3 transport-belt 68,52 E net=road
+e ~road/b4 transport-belt 69,52 net=road
+e ~road/b5 transport-belt 69,51 W net=road
+e ~road/u0 underground-belt 68,51 W net=road ug=in
+e ~road/u1 underground-belt 65,51 W net=road ug=out

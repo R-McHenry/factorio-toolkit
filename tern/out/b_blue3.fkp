@@ -1,0 +1,11 @@
+fkp 3 b_blue3
+inst pipe module origin 108,7 rot 0 box -1,-1,1,2
+inst pipe/h literal origin 108,7 rot 0
+inst pipe/m module origin 108,7 rot 0 box -1,-1,1,1
+inst pipe/m/m literal origin 108,7 rot 0
+cover power
+cover stands
+e pipe/h/back inserter 108,9
+e pipe/h/back2 inserter 109,9
+e pipe/h/far long-handed-inserter 107,9 S
+e pipe/m/m/m assembling-machine-2 108,7 recipe=pipe

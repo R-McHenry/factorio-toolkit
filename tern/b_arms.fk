@@ -1,0 +1,6 @@
+# rounds and turrets for the guns and the raids, off the east's iron on its way to the science rows
+import ArmsCell from "arms.fk"
+import SpurW from "goods.fk"
+sp = SpurW<item=iron-plate> @(67, 56, rot 1)
+arms = ArmsCell @(53, 48)
+net road: sp.up -> arms.fe_in rate=6/s

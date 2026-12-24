@@ -1,0 +1,25 @@
+fkp 3 b_nguard
+inst e1 module origin 34,-211 rot 0 box -1,-1,0,0
+inst e1/m literal origin 34,-211 rot 0
+inst e2 module origin 34,-208 rot 0 box -1,-1,0,0
+inst e2/m literal origin 34,-208 rot 0
+inst e3 module origin 34,-205 rot 0 box -1,-1,0,0
+inst e3/m literal origin 34,-205 rot 0
+inst e4 module origin 34,-202 rot 0 box -1,-1,0,0
+inst e4/m literal origin 34,-202 rot 0
+inst w1 module origin 16,-211 rot 0 box -1,-1,0,0
+inst w1/m literal origin 16,-211 rot 0
+inst w2 module origin 16,-208 rot 0 box -1,-1,0,0
+inst w2/m literal origin 16,-208 rot 0
+inst w3 module origin 16,-205 rot 0 box -1,-1,0,0
+inst w3/m literal origin 16,-205 rot 0
+inst w4 module origin 16,-202 rot 0 box -1,-1,0,0
+inst w4/m literal origin 16,-202 rot 0
+e e1/m/m gun-turret 34,-211
+e e2/m/m gun-turret 34,-208
+e e3/m/m gun-turret 34,-205
+e e4/m/m gun-turret 34,-202
+e w1/m/m gun-turret 16,-211
+e w2/m/m gun-turret 16,-208
+e w3/m/m gun-turret 16,-205
+e w4/m/m gun-turret 16,-202

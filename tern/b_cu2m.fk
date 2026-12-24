@@ -1,0 +1,3 @@
+# a second mining row for the copper column, over the ground the first burner line leaves: eight drills
+# more onto the same ore road, which fills the column's one lane (a pole of the first row's serves its west cell)
+row = Literal<file="ents/cu2m.ent"> @(0, 0)

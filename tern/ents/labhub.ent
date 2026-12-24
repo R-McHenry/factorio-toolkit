@@ -1,0 +1,4 @@
+hn: inserter 0,-1 S
+hs: inserter 0,1 N
+he: inserter 1,0 W
+hw: inserter -1,0 E

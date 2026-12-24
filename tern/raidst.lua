@@ -1,0 +1,5 @@
+-- a raid's state: the spider's robots (aboard, flying), the enemy about it, mines standing and ordered, robots by place
+local s=game.surfaces.nauvis local e for _,v in pairs(s.find_entities_filtered{name='spidertron'}) do e=v end local p=e.position
+local cell=e.logistic_cell local net=cell.logistic_network local st={} for _,r in pairs(net.construction_robots) do st[#st+1]=math.floor(r.position.x)..','..math.floor(r.position.y) end
+local near={} for _,b in pairs(s.find_entities_filtered{force='enemy',position=p,radius=60}) do near[b.name]=(near[b.name] or 0)+1 end
+rcon.print(string.format('%.2f',game.tick/3600)..' spider '..math.floor(p.x)..','..math.floor(p.y)..' hp '..math.floor(e.health)..' aboard '..net.available_construction_robots..' all '..net.all_construction_robots..' flying '..table.concat(st,' ')..' | mines '..s.count_entities_filtered{name='land-mine',position=p,radius=45}..' ghosts '..s.count_entities_filtered{name='entity-ghost',position=p,radius=45}..' | '..serpent.line(near))

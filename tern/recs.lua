@@ -1,0 +1,5 @@
+-- every machine that makes RECIPE...: where, status, speed, contents, the hands' states around it
+local names={} for k,v in pairs(defines.entity_status) do names[v]=k end local s=game.surfaces[ARGS.kv and ARGS.kv.on or 'nauvis'] local want={} for _,w in pairs(ARGS.words) do want[w]=1 end
+for _,e in pairs(s.find_entities_filtered{type={'assembling-machine','furnace','rocket-silo'}}) do local r=e.get_recipe() or (e.type=='furnace' and e.previous_recipe and e.previous_recipe.name) local n=r and (r.name or r) if n and want[n.name or n] then
+ local c={} for i=1,e.get_max_inventory_index() do local v=e.get_inventory(i) if v then for _,q in pairs(v.get_contents()) do c[#c+1]=q.name:sub(1,9)..q.count end end end
+ rcon.print((n.name or n)..' '..e.name:sub(1,12)..' '..e.position.x..','..e.position.y..' '..tostring(names[e.status])..' v'..string.format('%.2f',e.crafting_speed)..' done '..e.products_finished..' '..table.concat(c,' ')..' '..serpent.line(e.get_fluid_contents and e.get_fluid_contents() or {}):sub(1,80)) end end

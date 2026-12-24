@@ -1,0 +1,31 @@
+transport-belt -11,30 E
+transport-belt -10,30 N
+underground-belt -10,29 N ug=in
+underground-belt -10,24 N ug=out
+transport-belt -10,23 N
+transport-belt -10,22 N
+transport-belt -10,21 N
+transport-belt -10,20 W
+transport-belt -10,25 E
+transport-belt -9,25 E
+transport-belt -8,25 N
+transport-belt -8,24 N
+transport-belt -8,23 N
+transport-belt -8,22 N
+transport-belt -8,21 N
+transport-belt -8,20 N
+transport-belt -8,19 N
+transport-belt -8,18 N
+transport-belt -8,17 N
+transport-belt -8,16 N
+transport-belt -8,15 N
+transport-belt -8,14 N
+transport-belt -8,13 N
+transport-belt -8,12 N
+transport-belt -8,11 N
+transport-belt -8,10 N
+transport-belt -8,9 W
+transport-belt -9,9 W
+transport-belt -10,9 W
+transport-belt -11,9 W
+transport-belt -11,20 W

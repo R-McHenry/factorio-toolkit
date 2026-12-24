@@ -1,0 +1,6 @@
+# the mall's spare inserters onto the green packs' belt: the row's one maker gives fifty-five a minute for ninety packs' worth of
+# machines, and the mall has a hundred and fifty lying about. The hand rests while the stores hold fewer than seventy
+l = Literal<file="ents/insreq.ent"> @(0, 0)
+set l/rq: request_filters = {sections: [{index: 1, filters: [{index: 1, name: inserter, quality: normal, comparator: "=", count: 30}]}]}
+set l/h: connect_to_logistic_network = true
+set l/h: logistic_condition = {first_signal: {type: item, name: inserter}, comparator: ">", constant: 70}

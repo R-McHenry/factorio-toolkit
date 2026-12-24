@@ -1,0 +1,11 @@
+# processing units: advanced circuits from the north, circuits by two hands from the south
+inserter 112,35 N
+inserter 112,39 S
+inserter 114,39 S
+inserter 115,37 W
+inserter 120,35 N
+fast-inserter 118,39 S
+inserter 117,37 E
+eeo: inserter 122,30 W
+small-electric-pole 116,38
+medium-electric-pole 124,39

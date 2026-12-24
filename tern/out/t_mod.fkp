@@ -1,0 +1,3 @@
+fkp 3 t_mod
+inst m literal origin 91,14 rot 0
+e m/m assembling-machine-2 91,14 recipe=engine-unit items='[{"id":{"name":"speed-module"},"items":{"in_inventory":[{"inventory":4,"stack":0},{"inventory":4,"stack":1}]}}]'

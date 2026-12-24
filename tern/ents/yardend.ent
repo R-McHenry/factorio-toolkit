@@ -1,0 +1,6 @@
+# the end of a belt that carries both metals south: a filtered splitter sends the copper on to the west, the steel stops here and a hand gives the network its share
+transport-belt 0,0 S
+sp: splitter -1,1 S output_priority=right filter='{"name":"copper-plate","quality":"normal","comparator":"="}'
+transport-belt -1,2 S
+transport-belt 0,2 S
+fast-inserter 1,2 W logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":800}' connect_to_logistic_network=true

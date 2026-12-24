@@ -1,0 +1,33 @@
+# low density structures by the belt: six makers of low density structures between a belt of copper and one of steel and plastic, with a plastics plant of
+# their own at its head. (The pair on the circuits' road made four a minute, robots bringing the steel and the plastic: a rocket in eleven minutes)
+import Assembler, ChemPlant, Chest from "machines.fk"
+import TapE from "yard.fk"
+import Dock from "early.fk"
+import SideE from "nets.fk"
+module LdsCell box (0, -1) (7, 1) {
+  m = Assembler<entity=assembling-machine-2, recipe=low-density-structure> @(3, 0)
+  h = Literal<file="ents/ldscell.ent"> @(0, 0)
+  o = Chest<entity=passive-provider-chest> @(7, 1)
+  port cu_in: in all @(0, -1, n)
+  port cu_out: out all @(0, 1, s)
+  port sp_in: in all @(6, -1, n)
+  port sp_out: out all @(6, 1, s)
+}
+heads = Literal<file="ents/rp_heads.ent"> @(0, 0)
+# (off the end of the processing units' belt, which brings circuits and copper from the east and went no further: the yard's own lane ran dry at 135m)
+port cu: in all @(138, 32, e)
+top = SideE @(134, 34)
+port steel: in steel-plate @(129, 36, n)
+port coal: in all @(113, 41, w)
+port coal_end: out all @(144, 47, s)
+port steel_end: out steel-plate @(146, 47, e)
+lds = Stack<cell=LdsCell, n=6, along=cu_out> @(141, 54)
+net copper: cu -> top.in
+net copper2: top.out -> lds[0].cu_in
+net steel: steel -> steel_end rate=1/s
+net coal: coal -> coal_end
+plant = ChemPlant<recipe=plastic-bar> @(144, 50, rot 2)
+gas = TapE<fluid=petroleum-gas> @(128, 52)
+net gas: gas.out -> plant.in1
+# (no port reached so far: its chests are the network's, and robots build it)
+dock = Dock @(154, 50)

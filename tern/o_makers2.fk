@@ -1,0 +1,4 @@
+# the first assemblers: a cable machine handing straight into a circuit machine, and a fourth maker
+import Maker, CableCircuit from "early.fk"
+cc = CableCircuit<limit=60> @(12, 3)
+m6 = Maker<recipe=burner-mining-drill, hand=inserter> @(-10, 7)

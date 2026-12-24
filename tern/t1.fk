@@ -1,0 +1,9 @@
+import SmeltPair, LaneSide from "nets.fk"
+port spare: in coal @(-32, 34, sR) rate=0.7/s
+port oreb: in copper-ore @(-26, -20, n) rate=7.5/s
+col = Stack<cell=SmeltPair, recipe=copper-plate, ore=copper-ore, out=copper-plate, n=2, along=ore_out> @(-41, -15)
+head = LaneSide<l=copper-ore, r=coal> @(-41, -17)
+net ore: oreb -> head.l_in
+net fuel: spare -> head.r_in
+net feedl: head.l_out -> col[0].ore_in
+net feedr: head.r_out -> col[0].fuel_in

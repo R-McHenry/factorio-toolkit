@@ -1,0 +1,1 @@
+for _,p in pairs(game.forces.player.platforms) do local c={} for _,e in pairs(p.surface.find_entities_filtered{type={"entity-ghost","tile-ghost"}}) do c[#c+1]=e.ghost_name.."@"..e.position.x..","..e.position.y end rcon.print(p.name.." ghosts "..#c.." "..table.concat(c," ",1,math.min(#c,12))) end

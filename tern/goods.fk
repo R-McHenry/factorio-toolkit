@@ -1,0 +1,12 @@
+# makers with a pipe that are filled by order, a batch at a time: no asking chest
+module WetHand<recipe, entity = assembling-machine-2> box (-1, -1) (3, 1) {
+  h = Literal<file="ents/whand.ent", entity=$entity, recipe=$recipe> @(0, 0)
+  port fl: in @m.fluid1
+}
+# half of a belt that runs west goes off to the north side
+module SpurW<item> box (0, -1) (0, 0) {
+  s = Literal<file="ents/spurw.ent"> @(0, 0)
+  port on: in $item @(0, 0, e)
+  port off: out $item @(0, 0, w)
+  port up: out $item @(0, -1, w)
+}

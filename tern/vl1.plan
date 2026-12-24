@@ -1,0 +1,24 @@
+from d0
+[ at +1s
+  game --file mkplan.lua
+  game --file vtech.lua
+  game --file vhub.lua S1 construction-robot=45 logistic-robot=20 assembling-machine-2=6 chemical-plant=1 electric-mining-drill=2 fast-inserter=16 long-handed-inserter=4 medium-electric-pole=30 offshore-pump=1 passive-provider-chest=8 pipe=70 pipe-to-ground=32 pumpjack=2 requester-chest=5 roboport=1 solar-panel=6 steam-turbine=4 transport-belt=42 underground-belt=2 steel-plate=250 electronic-circuit=500 refined-concrete=80 lubricant-barrel=4 storage-chest=4 carbon=200
+  game --file spider.lua drop platform=S1 x=140 y=42 spiders=1 construction-robot=45
+  at +25s
+  game --file spider.lua deploy surface=vulcanus x=140 y=42 radius=6 label=kit-spider
+  game --file spider.lua drop platform=S1 x=134 y=46 spiders=0 logistic-robot=20 assembling-machine-2=6 chemical-plant=1 electric-mining-drill=2 fast-inserter=16 long-handed-inserter=4 medium-electric-pole=30 offshore-pump=1 passive-provider-chest=8 pipe=70
+  at +4s
+  game --file spider.lua drop platform=S1 x=138 y=46 spiders=0 pipe-to-ground=32 pumpjack=2 requester-chest=5 roboport=1 solar-panel=6 steam-turbine=4 transport-belt=42 underground-belt=2 steel-plate=200
+  at +4s
+  game --file spider.lua drop platform=S1 x=142 y=46 spiders=0 steel-plate=50 electronic-circuit=500 refined-concrete=80 lubricant-barrel=4 storage-chest=4 carbon=150
+  at +4s
+  game --file spider.lua drop platform=S1 x=146 y=46 spiders=0 carbon=50
+  at +4s
+  at +22s
+  game --file spider.lua empty x=140 y=46 radius=14
+  game --file spider.lua requests clear trash=no
+  game --file spider.lua go 156,54
+  when arrived kit-spider
+  v11: paste out/v1_1.fkp @0,0 ghosts on vulcanus
+]
+end +70s

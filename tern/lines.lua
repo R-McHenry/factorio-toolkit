@@ -1,0 +1,3 @@
+-- lines.lua X0 Y0 X1 Y1 ...: furnaces of each box by status, fuel left, and drills
+local w=ARGS.words local s=game.surfaces.nauvis local N={} for k,v in pairs(defines.entity_status) do N[v]=k end
+for i=1,#w,4 do local o={} for _,e in pairs(s.find_entities_filtered{type={'furnace','mining-drill'},area={{tonumber(w[i]),tonumber(w[i+1])},{tonumber(w[i+2]),tonumber(w[i+3])}}}) do local r=e.type=='furnace' and (e.get_recipe() and e.get_recipe().name or 'none') or 'drill' local k=r..' '..(N[e.status] or '?') o[k]=(o[k] or 0)+1 end local t={} for k,v in pairs(o) do t[#t+1]=k..'='..v end table.sort(t) rcon.print(w[i]..','..w[i+1]..': '..table.concat(t,'; ')) end

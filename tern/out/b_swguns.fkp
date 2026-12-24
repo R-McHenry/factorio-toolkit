@@ -1,0 +1,13 @@
+fkp 3 b_swguns
+inst g1 module origin -47,76 rot 0 box -1,-1,0,0
+inst g1/m literal origin -47,76 rot 0
+inst g2 module origin -42,76 rot 0 box -1,-1,0,0
+inst g2/m literal origin -42,76 rot 0
+inst g3 module origin -47,81 rot 0 box -1,-1,0,0
+inst g3/m literal origin -47,81 rot 0
+inst g4 module origin -42,81 rot 0 box -1,-1,0,0
+inst g4/m literal origin -42,81 rot 0
+e g1/m/m gun-turret -47,76
+e g2/m/m gun-turret -42,76
+e g3/m/m gun-turret -47,81
+e g4/m/m gun-turret -42,81

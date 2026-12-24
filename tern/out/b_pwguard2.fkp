@@ -1,0 +1,22 @@
+fkp 3 b_pwguard2
+inst g1 module origin 362,-208 rot 0 box -1,-1,0,0
+inst g1/m literal origin 362,-208 rot 0
+inst g2 module origin 362,-200 rot 0 box -1,-1,0,0
+inst g2/m literal origin 362,-200 rot 0
+inst g3 module origin 362,-193 rot 0 box -1,-1,0,0
+inst g3/m literal origin 362,-193 rot 0
+inst g4 module origin 362,-186 rot 0 box -1,-1,0,0
+inst g4/m literal origin 362,-186 rot 0
+inst g5 module origin 362,-179 rot 0 box -1,-1,0,0
+inst g5/m literal origin 362,-179 rot 0
+inst g6 module origin 362,-172 rot 0 box -1,-1,0,0
+inst g6/m literal origin 362,-172 rot 0
+inst g7 module origin 374,-207 rot 0 box -1,-1,0,0
+inst g7/m literal origin 374,-207 rot 0
+e g1/m/m gun-turret 362,-208
+e g2/m/m gun-turret 362,-200
+e g3/m/m gun-turret 362,-193
+e g4/m/m gun-turret 362,-186
+e g5/m/m gun-turret 362,-179
+e g6/m/m gun-turret 362,-172
+e g7/m/m gun-turret 374,-207

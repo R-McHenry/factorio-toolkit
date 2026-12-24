@@ -1,0 +1,10 @@
+# the home copper's last ground, for the south-western smelter: its ore road runs past the patch's western edge, and its furnaces would
+# stand empty until the far ore has walked four hundred tiles. Three drills put ore on the road itself, a mining row south of the patch joins it
+import MineN from "nets.fk"
+import Drill from "machines.fk"
+port road: out copper-ore @(-59, 41, w)
+a = Drill<entity=electric-mining-drill, item=copper-ore> @(-58, 26, rot 3)
+b = Drill<entity=electric-mining-drill, item=copper-ore> @(-58, 29, rot 3)
+c = Drill<entity=electric-mining-drill, item=copper-ore> @(-58, 32, rot 3)
+s = MineN<ore=copper-ore> @(-44, 41, rot 3)
+net ore: s.p_out -> road rate=2/s

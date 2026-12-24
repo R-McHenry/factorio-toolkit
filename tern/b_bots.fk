@@ -1,0 +1,17 @@
+# the yard, second half: electric engines hand to frames, frames to robots
+import Assembler, Chest from "machines.fk"
+import FluidAsm, TapL from "yard.fk"
+param mk = assembling-machine-2
+m = Literal<file="ents/yard_m.ent"> @(0, 0)
+h = Literal<file="ents/bots_hands.ent"> @(0, 0)
+r1 = Assembler<entity=$mk, recipe=construction-robot> @(96, 30)
+f1 = Assembler<entity=$mk, recipe=flying-robot-frame> @(100, 30)
+e1 = FluidAsm<recipe=electric-engine-unit> @(104, 30, rot 2)
+f2 = Assembler<entity=$mk, recipe=flying-robot-frame> @(108, 30)
+r2 = Assembler<entity=$mk, recipe=construction-robot> @(112, 30)
+f3 = Assembler<entity=$mk, recipe=flying-robot-frame> @(116, 30)
+e2 = FluidAsm<recipe=electric-engine-unit> @(120, 30, rot 2)
+c1 = Chest<entity=passive-provider-chest> @(96, 33)
+c2 = Chest<entity=passive-provider-chest> @(112, 33)
+# batteries for the network: the spider's own roboports are made of them
+bat = TapL<item=battery, limit=120> @(104, 35)

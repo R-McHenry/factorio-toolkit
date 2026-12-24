@@ -1,0 +1,6 @@
+# robot-fed circuits with the cable machine beside: copper in, two hands of cable across, iron in, circuits out
+hcu: $hand 1,0 W
+c1: $hand 2,2 N
+c2: $hand 4,2 N
+hfe: $hand 1,4 W
+hout: $hand 5,4 W

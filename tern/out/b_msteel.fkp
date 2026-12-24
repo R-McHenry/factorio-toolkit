@@ -1,0 +1,87 @@
+fkp 3 b_msteel
+inst f1 module origin -3,49 rot 0 box -1,-1,0,0
+inst f1/m literal origin -3,49 rot 0
+inst f2 module origin -3,51 rot 0 box -1,-1,0,0
+inst f2/m literal origin -3,51 rot 0
+inst f3 module origin -3,53 rot 0 box -1,-1,0,0
+inst f3/m literal origin -3,53 rot 0
+inst l literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +stands/p32 +stands/p33
+w 0 copper +stands/p32 +stands/p38
+w 0 copper +stands/p32 +stands/p100
+w 0 copper +stands/p32 l/3
+w 0 copper +stands/p33 +stands/p34
+w 0 copper +stands/p33 +stands/p37
+w 0 copper +stands/p33 +stands/p89
+w 0 copper +stands/p33 l/1
+w 0 copper +stands/p34 +stands/p91
+w 0 copper +stands/p36 +stands/p37
+w 0 copper +stands/p36 +stands/p54
+w 0 copper +stands/p54 +stands/p56
+w 0 copper +stands/p88 +stands/p91
+w 0 copper +stands/p89 +stands/p90
+w 0 copper +stands/p90 +stands/p96
+w 0 copper +stands/p93 +stands/p94
+w 0 copper +stands/p93 +stands/p95
+w 0 copper +stands/p94 +stands/p96
+w 0 copper +stands/p95 +stands/p97
+w 0 copper +stands/p96 +stands/p98
+w 0 copper +stands/p97 +stands/p99
+w 0 copper l/1 l/2
+e +stands/p32 medium-electric-pole -3,37
+e +stands/p33 medium-electric-pole -3,46
+e +stands/p34 medium-electric-pole -3,55
+e +stands/p36 medium-electric-pole 9,50
+e +stands/p37 medium-electric-pole 5,48
+e +stands/p38 medium-electric-pole -3,28
+e +stands/p40 medium-electric-pole 13,28
+e +stands/p54 medium-electric-pole 13,44
+e +stands/p56 medium-electric-pole 11,41
+e +stands/p88 medium-electric-pole -10,53
+e +stands/p89 medium-electric-pole -10,45
+e +stands/p90 medium-electric-pole -10,39
+e +stands/p91 medium-electric-pole -10,55
+e +stands/p93 small-electric-pole -15,47
+e +stands/p94 small-electric-pole -15,43
+e +stands/p95 small-electric-pole -15,51
+e +stands/p96 small-electric-pole -15,39
+e +stands/p97 small-electric-pole -15,55
+e +stands/p98 small-electric-pole -15,37
+e +stands/p99 small-electric-pole -15,57
+e +stands/p100 small-electric-pole -3,40
+e f1/m/m stone-furnace -3,49 recipe=steel-plate fuel=coal
+e f2/m/m stone-furnace -3,51 recipe=steel-plate fuel=coal
+e f3/m/m stone-furnace -3,53 recipe=steel-plate fuel=coal
+e l/1 small-electric-pole -5,49
+e l/2 small-electric-pole -2,51
+e l/3 small-electric-pole 1,37
+e l/4 inserter -5,48 W
+e l/5 inserter -2,48 W
+e l/6 inserter -5,50 W
+e l/7 inserter -2,50 W
+e l/8 inserter -5,52 W
+e l/9 inserter -2,52 W
+e l/10 transport-belt -1,52
+e l/11 transport-belt -1,51
+e l/12 transport-belt -1,50
+e l/13 transport-belt -1,49
+e l/14 transport-belt -1,48
+e l/15 transport-belt -1,47
+e l/16 transport-belt -1,46
+e l/17 transport-belt -1,45 E
+e l/18 transport-belt 0,45 E
+e l/19 transport-belt 1,45 E
+e l/20 transport-belt 2,45
+e l/21 transport-belt 2,44
+e l/22 transport-belt 2,43
+e l/23 transport-belt 2,42
+e l/24 transport-belt 2,41
+e l/25 transport-belt 2,40
+e l/26 transport-belt 2,39
+e l/27 transport-belt 2,38
+e l/28 transport-belt 2,37
+e l/29 transport-belt 2,36
+e l/30 transport-belt 2,35
+e l/31 inserter 1,35 E connect_to_logistic_network=true logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":150}'

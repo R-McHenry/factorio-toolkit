@@ -1,0 +1,5 @@
+# a platform's ground: steel off the road at y=3 by the machine's own hand, cable from the machine beside it, copper by robots
+fast-inserter 0,-2 N
+fast-inserter 2,0 E
+fast-inserter 6,0 E
+out: inserter -2,0 E logistic_condition='{"first_signal":{"type":"item","name":"space-platform-foundation"},"comparator":"<","constant":300}' connect_to_logistic_network=true

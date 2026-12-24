@@ -1,0 +1,72 @@
+fkp 3 b_coal3
+inst l literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 +stands/p64
+w 0 copper +power/p1 +stands/p99
+w 0 copper +power/p2 +stands/p62
+w 0 copper +power/p3 +stands/p99
+w 0 copper +power/p3 +stands/p246
+w 0 copper +power/p4 +stands/p246
+w 0 copper +stands/p62 +stands/p99
+e +power/p0 small-electric-pole 57,47 power=0
+e +power/p1 small-electric-pole 50,47 power=0
+e +power/p2 small-electric-pole 42,59 power=0
+e +power/p3 small-electric-pole 48,55 power=0
+e +power/p4 small-electric-pole 50,64 power=0
+e +stands/p62 small-electric-pole 41,52
+e +stands/p64 medium-electric-pole 45,46
+e +stands/p99 small-electric-pole 48,52
+e +stands/p246 small-electric-pole 52,61
+e l/1 transport-belt 46,46 E
+e l/2 transport-belt 47,46 E
+e l/3 transport-belt 48,46 E
+e l/4 transport-belt 49,46 E
+e l/5 transport-belt 50,46 E
+e l/6 transport-belt 51,46 E
+e l/7 transport-belt 52,46 E
+e l/8 transport-belt 53,46 E
+e l/9 transport-belt 54,46 E
+e l/10 transport-belt 55,46 E
+e l/11 transport-belt 56,46 E
+e l/12 transport-belt 57,46 E
+e l/13 transport-belt 58,46 E
+e l/14 transport-belt 59,46 E
+e l/15 transport-belt 60,46 E
+e l/16 transport-belt 61,46 E
+e l/17 transport-belt 62,46 E
+e l/18 transport-belt 63,46 S
+e l/19 transport-belt 63,47 S
+e l/20 transport-belt 63,48 S
+e l/21 transport-belt 63,49 S
+e l/22 transport-belt 63,50 S
+e l/23 transport-belt 63,51 S
+e l/24 transport-belt 63,52 S
+e l/25 transport-belt 63,53 S
+e l/26 transport-belt 63,54 S
+e l/27 transport-belt 63,55 S
+e l/28 transport-belt 63,56 S
+e l/29 transport-belt 63,57 S
+e l/30 transport-belt 63,58 S
+e l/31 underground-belt 63,59 S ug=in
+e l/32 underground-belt 63,62 S ug=out
+e l/33 transport-belt 63,63 S
+e l/34 transport-belt 63,64 W
+e l/35 electric-mining-drill 48,44 S
+e l/36 electric-mining-drill 52,44 S
+e l/37 electric-mining-drill 55,44 S
+e l/38 electric-mining-drill 48,48
+e l/39 electric-mining-drill 52,48
+e l/40 electric-mining-drill 55,48
+e l/41 electric-mining-drill 59,48
+e l/42 transport-belt 43,60 E
+e l/43 transport-belt 44,60 E
+e l/44 transport-belt 45,60 E
+e l/45 transport-belt 46,60 E
+e l/46 transport-belt 47,60 E
+e l/47 transport-belt 48,60 E
+e l/48 electric-mining-drill 44,58 S
+e l/49 electric-mining-drill 47,58 S
+e l/50 electric-mining-drill 44,62
+e l/51 electric-mining-drill 47,62

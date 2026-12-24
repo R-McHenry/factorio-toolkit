@@ -1,0 +1,263 @@
+play: from tick 25, ending at tick 223225 (1h02m)
+[  7]     0h00m tick       25  cut @10,14 medium-electric-pole @14,14 medium-electric-pole copper
+[  8]     0h00m tick       25  cut @10,18 medium-electric-pole @14,18 medium-electric-pole copper
+[  9]     0h00m tick       25  paste out/o_makers.fkp @0,0 ghosts
+[ 10]     0h00m tick       25  paste out/p_cable.fkp @12,-7 ghosts
+[ 11]     0h00m tick       25  paste out/p_boiler.fkp @12,-4 ghosts
+[ 12]     0h00m tick       25  paste out/p_furnace.fkp @12,-1 ghosts
+[ 13]     0h00m tick       25  paste out/o_plant.fkp @0,0 ghosts
+[ 15]     0h00m tick       25  paste out/f_boil_b.fkp @0,0 ghosts
+[ 16]     0h00m tick       25  paste out/f_boil_a.fkp @0,0 ghosts
+[ 24]     0h00m tick       25  game --file spider.lua requests construction-robot=20 transport-belt=80 burner-mining-drill=10 inserter=22 medium-electric-pole=8 coal=100 roboport=1 storage-chest=3
+[ 25]     0h00m tick       25  game --file spider.lua requests stone-furnace=20
+[ 18]  0h00m20s tick     1225  paste out/o_kilns.fkp @0,0 ghosts
+[ 20]  0h00m20s tick     1225  paste out/f_kilns_fe.fkp @0,0 ghosts
+[208]  0h00m30s tick     1825  paste out/p_circuit.fkp @12,-4 ghosts
+[111]  0h00m59s tick     3565  paste out/p_gear.fkp @12,-7 ghosts
+[ 29]  0h01m17s tick     4645  game --file spider.lua go 30,57
+[ 31]  0h01m20s tick     4825  paste out/o_south.fkp @0,0 ghosts
+[ 32]  0h01m20s tick     4825  paste out/f_pit.fkp @0,0 ghosts
+[ 34]  0h01m30s tick     5425  game --file clear.lua -15,65,5,88
+[ 35]  0h01m30s tick     5425  paste out/o_kilnline.fkp @0,0 ghosts
+[ 36]  0h01m30s tick     5425  game --file spider.lua go -9,72
+[ 37]  0h01m30s tick     5425  paste out/f_line.fkp @0,0 ghosts
+[276]  0h01m30s tick     5425  paste out/p_burner.fkp @12,-1 ghosts
+[214]  0h01m44s tick     6265  paste out/p_lab.fkp @12,-4 ghosts
+[219]  0h01m48s tick     6505  paste out/o_lab.fkp @0,0 ghosts
+[358]  0h01m55s tick     6900  paste out/f_boil_a.fkp @0,0 ghosts
+[282]  0h02m10s tick     7800  paste out/p_red.fkp @12,-1 ghosts
+[334]  0h02m11s tick     7860  research automation electric-mining-drill logistics logistic-science-pack fast-inserter steel-processing stone-wall military gun-turret heavy-armor military-2 military-science-pack engine automation-2 fluid-handling oil-gathering
+[ 40]  0h02m15s tick     8125  game --file spider.lua go -6,66
+[ 41]  0h02m15s tick     8125  game --file spider.lua requests clear trash=yes coal=150 construction-robot=20
+[221]  0h02m20s tick     8425  paste out/p_red.fkp @12,-4 ghosts
+[117]  0h02m48s tick    10080  paste out/p_red.fkp @12,-7 ghosts
+[342]  0h02m48s tick    10080  paste out/o_ports.fkp @0,0 ghosts
+[343]  0h02m48s tick    10080  paste out/o_spine.fkp @0,0 ghosts
+[344]  0h02m48s tick    10080  paste out/l_west.fkp @0,0 ghosts
+[345]  0h02m48s tick    10080  paste out/o_west.fkp @0,0 ghosts
+[387]  0h02m50s tick    10200  paste out/f_k1.fkp @0,0 ghosts
+[388]  0h02m50s tick    10200  paste out/f_k2.fkp @0,0 ghosts
+[123]  0h03m05s tick    11100  paste out/p_gear.fkp @12,-7 ghosts
+[228]  0h03m05s tick    11100  paste out/p_cable.fkp @12,-4 ghosts
+[ 79]  0h03m20s tick    12000  paste out/f_line_f.fkp @0,0 ghosts
+[ 96]  0h03m20s tick    12000  paste out/f_pit.fkp @0,0 ghosts
+[1847]  0h03m20s tick    12000  game --file mk.lua
+[ 51]  0h03m25s tick    12300  paste out/f_line_d.fkp @0,0 ghosts
+[234]  0h03m35s tick    12900  paste out/p_circuit.fkp @12,-4 ghosts
+[288]  0h03m35s tick    12900  paste out/p_am1.fkp @12,-1 ghosts
+[1847]  0h03m35s tick    12900  game --file mk.lua
+[1847]  0h03m50s tick    13800  game --file mk.lua
+[362]     0h04m tick    14400  paste out/f_west_d.fkp @0,0 ghosts
+[294]  0h04m05s tick    14700  paste out/p_furnace.fkp @12,-1 ghosts
+[347]  0h04m05s tick    14700  paste out/o_makers2.fkp @0,0 ghosts
+[348]  0h04m05s tick    14700  paste out/p_burner2.fkp @-10,7 ghosts
+[1847]  0h04m05s tick    14700  game --file mk.lua
+[378]  0h04m10s tick    15000  paste out/f_west_f.fkp @0,0 ghosts
+[240]  0h04m20s tick    15600  paste out/p_am1.fkp @12,-4 ghosts
+[1847]  0h04m20s tick    15600  game --file mk.lua
+[1847]  0h04m35s tick    16500  game --file mk.lua
+[350]  0h04m40s tick    16800  paste out/o_makers3.fkp @0,0 ghosts
+[1847]  0h04m50s tick    17400  game --file mk.lua
+[300]  0h04m55s tick    17700  paste out/p_am1.fkp @12,-1 ghosts
+[352]  0h04m59s tick    17940  paste out/o_mall_a.fkp @0,0 ghosts
+[ 98]     0h05m tick    18000  paste out/f_pit.fkp @0,0 ghosts
+[390]     0h05m tick    18000  paste out/f_k2.fkp @0,0 ghosts
+[1847]  0h05m05s tick    18300  game --file mk.lua
+[ 53]  0h05m10s tick    18600  paste out/f_line_d.fkp @0,0 ghosts
+[1847]  0h05m20s tick    19200  game --file mk.lua
+[1847]  0h05m35s tick    20100  game --file mk.lua
+[247]  0h05m40s tick    20400  paste out/p_ins.fkp @12,-4 ghosts
+[306]  0h05m40s tick    20400  paste out/p_furnace.fkp @12,-1 ghosts
+[364]  0h05m45s tick    20700  paste out/f_west_d.fkp @0,0 ghosts
+[1847]  0h05m50s tick    21000  game --file mk.lua
+[1847]  0h06m05s tick    21900  game --file mk.lua
+[ 81]  0h06m15s tick    22500  paste out/f_line_f.fkp @0,0 ghosts
+[1847]  0h06m20s tick    22800  game --file mk.lua
+[1847]  0h06m35s tick    23700  game --file mk.lua
+[100]  0h06m40s tick    24000  paste out/f_pit.fkp @0,0 ghosts
+[167]  0h06m50s tick    24600  paste out/p_pole.fkp @-10,7 ghosts
+[254]  0h06m50s tick    24600  paste out/p_cablep.fkp @12,-4 ghosts
+[355]  0h06m50s tick    24600  decon -2,34,-2,35
+[1847]  0h06m50s tick    24600  game --file mk.lua
+[ 55]  0h06m55s tick    24900  paste out/f_line_d.fkp @0,0 ghosts
+[392]     0h07m tick    25200  paste out/f_k2.fkp @0,0 ghosts
+[380]  0h07m05s tick    25500  paste out/f_west_f.fkp @0,0 ghosts
+[1847]  0h07m05s tick    25500  game --file mk.lua
+[1847]  0h07m20s tick    26400  game --file mk.lua
+[366]  0h07m30s tick    27000  paste out/f_west_d.fkp @0,0 ghosts
+[1847]  0h07m35s tick    27300  game --file mk.lua
+[404]  0h07m50s tick    28200  paste out/b_coal.fkp @0,0 ghosts
+[1847]  0h07m50s tick    28200  game --file mk.lua
+[1847]  0h08m05s tick    29100  game --file mk.lua
+[102]  0h08m20s tick    30000  paste out/f_pit.fkp @0,0 ghosts
+[1847]  0h08m20s tick    30000  game --file mk.lua
+[1847]  0h08m35s tick    30900  game --file mk.lua
+[ 57]  0h08m40s tick    31200  paste out/f_line_d.fkp @0,0 ghosts
+[1847]  0h08m50s tick    31800  game --file mk.lua
+[1847]  0h09m05s tick    32700  game --file mk.lua
+[ 83]  0h09m10s tick    33000  paste out/f_line_f.fkp @0,0 ghosts
+[368]  0h09m15s tick    33300  paste out/f_west_d.fkp @0,0 ghosts
+[1847]  0h09m20s tick    33600  game --file mk.lua
+[1847]  0h09m35s tick    34500  game --file mk.lua
+[1847]  0h09m50s tick    35400  game --file mk.lua
+[382]     0h10m tick    36000  paste out/f_west_f.fkp @0,0 ghosts
+[1847]  0h10m05s tick    36300  game --file mk.lua
+[1847]  0h10m20s tick    37200  game --file mk.lua
+[ 59]  0h10m25s tick    37500  paste out/f_line_d.fkp @0,0 ghosts
+[1847]  0h10m35s tick    38100  game --file mk.lua
+[1847]  0h10m50s tick    39000  game --file mk.lua
+[370]     0h11m tick    39600  paste out/f_west_d.fkp @0,0 ghosts
+[1847]  0h11m05s tick    39900  game --file mk.lua
+[1847]  0h11m20s tick    40800  game --file mk.lua
+[1847]  0h11m35s tick    41700  game --file mk.lua
+[1847]  0h11m50s tick    42600  game --file mk.lua
+[ 45]     0h12m tick    43200  game --file spider.lua requests transport-belt=53 inserter=24 stone-furnace=12 electric-mining-drill=8 small-electric-pole=2 medium-electric-pole=4
+[ 46]     0h12m tick    43200  game --file spider.lua go -13,64
+[409]     0h12m tick    43200  paste out/o_stone.fkp @0,0 ghosts
+[410]     0h12m tick    43200  paste out/b_fe1.fkp @0,0 ghosts
+[ 85]  0h12m05s tick    43500  paste out/f_line_f.fkp @0,0 ghosts
+[1847]  0h12m05s tick    43500  game --file mk.lua
+[ 61]  0h12m10s tick    43800  paste out/f_line_d.fkp @0,0 ghosts
+[106]  0h12m20s tick    44400  decon 32,55,37,61
+[107]  0h12m20s tick    44400  decon 38,57,44,63
+[1847]  0h12m20s tick    44400  game --file mk.lua
+[1847]  0h12m35s tick    45300  game --file mk.lua
+[413]  0h12m40s tick    45600  paste out/b_cu1.fkp @0,0 ghosts
+[414]  0h12m40s tick    45600  paste out/b_coal2.fkp @0,0 ghosts
+[372]  0h12m45s tick    45900  paste out/f_west_d.fkp @0,0 ghosts
+[1847]  0h12m50s tick    46200  game --file mk.lua
+[384]  0h12m55s tick    46500  paste out/f_west_f.fkp @0,0 ghosts
+[1847]  0h13m05s tick    47100  game --file mk.lua
+[1847]  0h13m20s tick    48000  game --file mk.lua
+[1847]  0h13m35s tick    48900  game --file mk.lua
+[1847]  0h13m50s tick    49800  game --file mk.lua
+[ 63]  0h13m55s tick    50100  paste out/f_line_d.fkp @0,0 ghosts
+[1847]  0h14m05s tick    50700  game --file mk.lua
+[1847]  0h14m20s tick    51600  game --file mk.lua
+[374]  0h14m30s tick    52200  paste out/f_west_d.fkp @0,0 ghosts
+[1847]  0h14m35s tick    52500  game --file mk.lua
+[1847]  0h14m50s tick    53400  game --file mk.lua
+[ 87]     0h15m tick    54000  paste out/f_line_f.fkp @0,0 ghosts
+[1847]  0h15m05s tick    54300  game --file mk.lua
+[1847]  0h15m20s tick    55200  game --file mk.lua
+[1847]  0h15m35s tick    56100  game --file mk.lua
+[ 65]  0h15m40s tick    56400  paste out/f_line_d.fkp @0,0 ghosts
+[1847]  0h15m50s tick    57000  game --file mk.lua
+[1847]  0h16m05s tick    57900  game --file mk.lua
+[1847]  0h16m20s tick    58800  game --file mk.lua
+[1847]  0h16m35s tick    59700  game --file mk.lua
+[1847]  0h16m50s tick    60600  game --file mk.lua
+[420]     0h17m tick    61200  paste out/o_mall_bcu.fkp @0,0 ghosts
+[1847]  0h17m05s tick    61500  game --file mk.lua
+[1847]  0h17m20s tick    62400  game --file mk.lua
+[ 67]  0h17m25s tick    62700  paste out/f_line_d.fkp @0,0 ghosts
+[1847]  0h17m35s tick    63300  game --file mk.lua
+[1847]  0h17m50s tick    64200  game --file mk.lua
+[ 89]  0h17m55s tick    64500  paste out/f_line_f.fkp @0,0 ghosts
+[395]     0h18m tick    64800  decon -2,-15,4,-11
+[396]     0h18m tick    64800  decon 0,-9,1,-9
+[397]     0h18m tick    64800  decon 0,-7,1,-7
+[398]     0h18m tick    64800  decon -2,-5,4,-1
+[461]     0h18m tick    64800  game --file spider.lua requests clear trash=yes construction-robot=20 electric-mining-drill=9 inserter=38 small-electric-pole=12 splitter=1 stone-furnace=19 transport-belt=106 underground-belt=1
+[462]     0h18m tick    64800  game --file spider.lua go 28,33
+[1847]  0h18m05s tick    65100  game --file mk.lua
+[262]  0h18m15s tick    65700  paste out/p_ins3.fkp @12,-4 ghosts
+[423]  0h18m15s tick    65700  paste out/o_mall_a2.fkp @0,0 ghosts
+[424]  0h18m15s tick    65700  paste out/o_mall_b.fkp @0,0 ghosts
+[428]  0h18m15s tick    65700  paste out/b_cell.fkp @0,0 ghosts
+[429]  0h18m15s tick    65700  paste out/b_fe1w.fkp @0,0 ghosts
+[430]  0h18m15s tick    65700  paste out/b_fe2.fkp @0,0 ghosts
+[431]  0h18m15s tick    65700  paste out/b_fem.fkp @0,0 ghosts
+[1251]  0h18m15s tick    65700  decon -55,19,-48,27
+[1252]  0h18m15s tick    65700  decon -55,28,-53,30
+[1253]  0h18m15s tick    65700  decon -51,28,-48,30
+[1254]  0h18m15s tick    65700  decon -52,29,-52,30
+[1255]  0h18m15s tick    65700  decon -46,19,-43,30
+[1256]  0h18m15s tick    65700  decon -47,24,-47,30
+[1847]  0h18m20s tick    66000  game --file mk.lua
+[1258]  0h18m35s tick    66900  paste out/b_cu2m.fkp @0,0 ghosts
+[1259]  0h18m35s tick    66900  paste out/b_cu1w.fkp @0,0 ghosts
+[1847]  0h18m35s tick    66900  game --file mk.lua
+[465]  0h18m50s tick    67800  game --file spider.lua go -22,48
+[1847]  0h18m50s tick    67800  game --file mk.lua
+[1847]  0h19m05s tick    68700  game --file mk.lua
+[ 69]  0h19m10s tick    69000  paste out/f_line_d.fkp @0,0 ghosts
+[174]  0h19m20s tick    69600  paste out/p_fast.fkp @-10,7 ghosts
+[468]  0h19m20s tick    69600  game --file spider.lua go -20,74
+[1847]  0h19m20s tick    69600  game --file mk.lua
+[1847]  0h19m35s tick    70500  game --file mk.lua
+[471]  0h19m49s tick    71340  game --file spider.lua go -10,40
+[1847]  0h19m50s tick    71400  game --file mk.lua
+[315]     0h20m tick    72000  paste out/p_split.fkp @12,-1 ghosts
+[1847]  0h20m05s tick    72300  game --file mk.lua
+[1847]  0h20m20s tick    73200  game --file mk.lua
+[1847]  0h20m35s tick    74100  game --file mk.lua
+[ 91]  0h20m50s tick    75000  paste out/f_line_f.fkp @0,0 ghosts
+[180]  0h20m50s tick    75000  paste out/p_cable3.fkp @-10,7 ghosts
+[1847]  0h20m50s tick    75000  game --file mk.lua
+[ 71]  0h20m55s tick    75300  paste out/f_line_d.fkp @0,0 ghosts
+[1847]  0h21m05s tick    75900  game --file mk.lua
+[1847]  0h21m20s tick    76800  game --file mk.lua
+[1847]  0h21m35s tick    77700  game --file mk.lua
+[1847]  0h21m50s tick    78600  game --file mk.lua
+[1847]  0h22m05s tick    79500  game --file mk.lua
+[321]  0h22m20s tick    80400  paste out/p_ug.fkp @12,-1 ghosts
+[1847]  0h22m20s tick    80400  game --file mk.lua
+[1847]  0h22m35s tick    81300  game --file mk.lua
+[ 73]  0h22m40s tick    81600  paste out/f_line_d.fkp @0,0 ghosts
+[131]  0h22m50s tick    82200  paste out/p_am1.fkp @12,-7 ghosts
+[1486]  0h22m50s tick    82200  decon 7,47,7,47
+[1847]  0h22m50s tick    82200  game --file mk.lua
+[328]  0h22m54s tick    82440  paste out/p_furn200.fkp @12,-1 ghosts
+[1847]  0h23m05s tick    83100  game --file mk.lua
+[1847]  0h23m20s tick    84000  game --file mk.lua
+[1847]  0h23m35s tick    84900  game --file mk.lua
+[ 93]  0h23m45s tick    85500  paste out/f_line_f.fkp @0,0 ghosts
+[334]  0h23m45s tick    85500  research automation electric-mining-drill logistics logistic-science-pack fast-inserter steel-processing stone-wall military gun-turret heavy-armor military-2 military-science-pack engine automation-2 fluid-handling oil-gathering
+[1847]  0h23m50s tick    85800  game --file mk.lua
+[1847]  0h24m05s tick    86700  game --file mk.lua
+[1847]  0h24m20s tick    87600  game --file mk.lua
+[ 75]  0h24m25s tick    87900  paste out/f_line_d.fkp @0,0 ghosts
+[188]  0h24m30s tick    88200  paste out/p_pole.fkp @-10,7 ghosts
+[1847]  0h24m35s tick    88500  game --file mk.lua
+[433]  0h24m50s tick    89400  paste out/b_cir.fkp @0,0 ghosts
+[434]  0h24m50s tick    89400  paste out/b_msteel.fkp @0,0 ghosts
+[475]  0h24m50s tick    89400  game --file spider.lua requests clear trash=yes construction-robot=20 electric-mining-drill=9 inserter=38 small-electric-pole=17 splitter=1 stone-furnace=19 transport-belt=173 underground-belt=8
+[476]  0h24m50s tick    89400  game --file spider.lua go 28,33
+[1131]  0h24m50s tick    89400  paste out/b_brick.fkp @0,0 ghosts
+[1132]  0h24m50s tick    89400  decon -14,65,5,66
+[1133]  0h24m50s tick    89400  decon -15,67,5,88
+[1134]  0h24m50s tick    89400  decon -9,64,-7,64
+[1135]  0h24m50s tick    89400  decon -6,59,-6,64
+[1136]  0h24m50s tick    89400  decon -3,64,-3,64
+[1137]  0h24m50s tick    89400  decon 2,63,2,64
+[1847]  0h24m50s tick    89400  game --file mk.lua
+[1847]  0h25m05s tick    90300  game --file mk.lua
+[1140]  0h25m10s tick    90600  paste out/b_fe3.fkp @0,0 ghosts
+[1141]  0h25m10s tick    90600  game --file clear_g.lua -30,60,80,98
+[1847]  0h25m20s tick    91200  game --file mk.lua
+[1847]  0h25m35s tick    92100  game --file mk.lua
+[479]  0h25m40s tick    92400  game --file spider.lua go 14,84
+[1143]  0h25m50s tick    93000  paste out/b_fe4.fkp @0,0 ghosts
+[1146]  0h25m50s tick    93000  paste out/b_fes.fkp @0,0 ghosts
+[1147]  0h25m50s tick    93000  game --file clear_g.lua 26,28,70,70
+[1847]  0h25m50s tick    93000  game --file mk.lua
+[1847]  0h26m05s tick    93900  game --file mk.lua
+[482]  0h26m15s tick    94500  game --file spider.lua go -10,76
+[1847]  0h26m20s tick    94800  game --file mk.lua
+[194]  0h26m25s tick    95100  paste out/p_fast.fkp @-10,7 ghosts
+[1847]  0h26m35s tick    95700  game --file mk.lua
+[485]  0h26m45s tick    96300  game --file spider.lua requests clear trash=yes construction-robot=20 electric-mining-drill=9 inserter=38 small-electric-pole=12 stone-furnace=19 transport-belt=92 underground-belt=1
+[486]  0h26m45s tick    96300  game --file spider.lua go 28,33
+[1847]  0h26m50s tick    96600  game --file mk.lua
+[1847]  0h27m05s tick    97500  game --file mk.lua
+[1847]  0h27m20s tick    98400  game --file mk.lua
+[489]  0h27m35s tick    99300  game --file spider.lua go 24,84
+[1847]  0h27m35s tick    99300  game --file mk.lua
+[201]  0h27m50s tick   100200  paste out/p_pole.fkp @-10,7 ghosts
+[1847]  0h27m50s tick   100200  game --file mk.lua
+[1847]  0h28m05s tick   101100  game --file mk.lua
+[492]  0h28m10s tick   101400  game --file spider.lua go -6,76
+[1847]  0h28m20s tick   102000  game --file mk.lua
+[1847]  0h28m35s tick   102900  game --file mk.lua
+done

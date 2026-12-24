@@ -1,0 +1,6 @@
+# the poles that make one grid of the plant, the makers, the south and the kiln line; the first is
+# named here, the rest are the placer's
+module Post box (0, 0) (0, 0) {
+  p = Literal<file="ents/post.ent"> @(0, 0)
+}
+post = Post @(13, 28)

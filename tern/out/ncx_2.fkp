@@ -1,0 +1,458 @@
+fkp 3 b_ncw
+inst cab module origin 0,0 rot 0 box -35,9,-22,9
+inst cab/c literal origin 0,0 rot 0
+inst col stack origin -41,-15 rot 0
+inst col/0 module origin -41,-15 rot 0 box -5,-1,5,0
+inst col/0/c literal origin -41,-15 rot 0
+inst col/0/e module origin -38,-15 rot 0 box -1,-1,0,0
+inst col/0/e/m literal origin -38,-15 rot 0
+inst col/0/w module origin -43,-15 rot 0 box -1,-1,0,0
+inst col/0/w/m literal origin -43,-15 rot 0
+inst col/1 module origin -41,-13 rot 0 box -5,-1,5,0
+inst col/1/c literal origin -41,-13 rot 0
+inst col/1/e module origin -38,-13 rot 0 box -1,-1,0,0
+inst col/1/e/m literal origin -38,-13 rot 0
+inst col/1/w module origin -43,-13 rot 0 box -1,-1,0,0
+inst col/1/w/m literal origin -43,-13 rot 0
+inst col/2 module origin -41,-11 rot 0 box -5,-1,5,0
+inst col/2/c literal origin -41,-11 rot 0
+inst col/2/e module origin -38,-11 rot 0 box -1,-1,0,0
+inst col/2/e/m literal origin -38,-11 rot 0
+inst col/2/w module origin -43,-11 rot 0 box -1,-1,0,0
+inst col/2/w/m literal origin -43,-11 rot 0
+inst col/3 module origin -41,-9 rot 0 box -5,-1,5,0
+inst col/3/c literal origin -41,-9 rot 0
+inst col/3/e module origin -38,-9 rot 0 box -1,-1,0,0
+inst col/3/e/m literal origin -38,-9 rot 0
+inst col/3/w module origin -43,-9 rot 0 box -1,-1,0,0
+inst col/3/w/m literal origin -43,-9 rot 0
+inst col/4 module origin -41,-7 rot 0 box -5,-1,5,0
+inst col/4/c literal origin -41,-7 rot 0
+inst col/4/e module origin -38,-7 rot 0 box -1,-1,0,0
+inst col/4/e/m literal origin -38,-7 rot 0
+inst col/4/w module origin -43,-7 rot 0 box -1,-1,0,0
+inst col/4/w/m literal origin -43,-7 rot 0
+inst col/5 module origin -41,-5 rot 0 box -5,-1,5,0
+inst col/5/c literal origin -41,-5 rot 0
+inst col/5/e module origin -38,-5 rot 0 box -1,-1,0,0
+inst col/5/e/m literal origin -38,-5 rot 0
+inst col/5/w module origin -43,-5 rot 0 box -1,-1,0,0
+inst col/5/w/m literal origin -43,-5 rot 0
+inst col/6 module origin -41,-3 rot 0 box -5,-1,5,0
+inst col/6/c literal origin -41,-3 rot 0
+inst col/6/e module origin -38,-3 rot 0 box -1,-1,0,0
+inst col/6/e/m literal origin -38,-3 rot 0
+inst col/6/w module origin -43,-3 rot 0 box -1,-1,0,0
+inst col/6/w/m literal origin -43,-3 rot 0
+inst col/7 module origin -41,-1 rot 0 box -5,-1,5,0
+inst col/7/c literal origin -41,-1 rot 0
+inst col/7/e module origin -38,-1 rot 0 box -1,-1,0,0
+inst col/7/e/m literal origin -38,-1 rot 0
+inst col/7/w module origin -43,-1 rot 0 box -1,-1,0,0
+inst col/7/w/m literal origin -43,-1 rot 0
+inst col/8 module origin -41,1 rot 0 box -5,-1,5,0
+inst col/8/c literal origin -41,1 rot 0
+inst col/8/e module origin -38,1 rot 0 box -1,-1,0,0
+inst col/8/e/m literal origin -38,1 rot 0
+inst col/8/w module origin -43,1 rot 0 box -1,-1,0,0
+inst col/8/w/m literal origin -43,1 rot 0
+inst col/9 module origin -41,3 rot 0 box -5,-1,5,0
+inst col/9/c literal origin -41,3 rot 0
+inst col/9/e module origin -38,3 rot 0 box -1,-1,0,0
+inst col/9/e/m literal origin -38,3 rot 0
+inst col/9/w module origin -43,3 rot 0 box -1,-1,0,0
+inst col/9/w/m literal origin -43,3 rot 0
+inst col/10 module origin -41,5 rot 0 box -5,-1,5,0
+inst col/10/c literal origin -41,5 rot 0
+inst col/10/e module origin -38,5 rot 0 box -1,-1,0,0
+inst col/10/e/m literal origin -38,5 rot 0
+inst col/10/w module origin -43,5 rot 0 box -1,-1,0,0
+inst col/10/w/m literal origin -43,5 rot 0
+inst col/11 module origin -41,7 rot 0 box -5,-1,5,0
+inst col/11/c literal origin -41,7 rot 0
+inst col/11/e module origin -38,7 rot 0 box -1,-1,0,0
+inst col/11/e/m literal origin -38,7 rot 0
+inst col/11/w module origin -43,7 rot 0 box -1,-1,0,0
+inst col/11/w/m literal origin -43,7 rot 0
+inst ctap module origin -32,34 rot 0 box 0,0,0,0
+inst ctap/h literal origin -32,34 rot 0
+inst head module origin -41,-17 rot 0 box 0,-1,1,0
+inst head/c literal origin -41,-17 rot 0
+inst m1 stack origin 21,-212 rot 2
+inst m1/0 module origin 21,-212 rot 2 box -3,-6,3,0
+inst m1/0/b literal origin 21,-212 rot 2
+inst m1/0/e1 module origin 19,-211 rot 1 box -1,-1,1,1
+inst m1/0/e1/m literal origin 19,-211 rot 1
+inst m1/0/e2 module origin 19,-207 rot 1 box -1,-1,1,1
+inst m1/0/e2/m literal origin 19,-207 rot 1
+inst m1/0/w1 module origin 23,-211 rot 3 box -1,-1,1,1
+inst m1/0/w1/m literal origin 23,-211 rot 3
+inst m1/0/w2 module origin 23,-207 rot 3 box -1,-1,1,1
+inst m1/0/w2/m literal origin 23,-207 rot 3
+inst m1/1 module origin 21,-205 rot 2 box -3,-6,3,0
+inst m1/1/b literal origin 21,-205 rot 2
+inst m1/1/e1 module origin 19,-204 rot 1 box -1,-1,1,1
+inst m1/1/e1/m literal origin 19,-204 rot 1
+inst m1/1/e2 module origin 19,-200 rot 1 box -1,-1,1,1
+inst m1/1/e2/m literal origin 19,-200 rot 1
+inst m1/1/w1 module origin 23,-204 rot 3 box -1,-1,1,1
+inst m1/1/w1/m literal origin 23,-204 rot 3
+inst m1/1/w2 module origin 23,-200 rot 3 box -1,-1,1,1
+inst m1/1/w2/m literal origin 23,-200 rot 3
+inst m2 stack origin 28,-212 rot 2
+inst m2/0 module origin 28,-212 rot 2 box -3,-6,3,0
+inst m2/0/b literal origin 28,-212 rot 2
+inst m2/0/e1 module origin 26,-211 rot 1 box -1,-1,1,1
+inst m2/0/e1/m literal origin 26,-211 rot 1
+inst m2/0/e2 module origin 26,-207 rot 1 box -1,-1,1,1
+inst m2/0/e2/m literal origin 26,-207 rot 1
+inst m2/0/w1 module origin 30,-211 rot 3 box -1,-1,1,1
+inst m2/0/w1/m literal origin 30,-211 rot 3
+inst m2/0/w2 module origin 30,-207 rot 3 box -1,-1,1,1
+inst m2/0/w2/m literal origin 30,-207 rot 3
+inst m2/1 module origin 28,-205 rot 2 box -3,-6,3,0
+inst m2/1/b literal origin 28,-205 rot 2
+inst m2/1/e1 module origin 26,-204 rot 1 box -1,-1,1,1
+inst m2/1/e1/m literal origin 26,-204 rot 1
+inst m2/1/e2 module origin 26,-200 rot 1 box -1,-1,1,1
+inst m2/1/e2/m literal origin 26,-200 rot 1
+inst m2/1/w1 module origin 30,-204 rot 3 box -1,-1,1,1
+inst m2/1/w1/m literal origin 30,-204 rot 3
+inst m2/1/w2 module origin 30,-200 rot 3 box -1,-1,1,1
+inst m2/1/w2/m literal origin 30,-200 rot 3
+net col/0/fuel
+net col/0/ore
+net col/0/pe
+net col/0/pw
+net col/1/fuel
+net col/1/ore
+net col/1/pe
+net col/1/pw
+net col/2/fuel
+net col/2/ore
+net col/2/pe
+net col/2/pw
+net col/3/fuel
+net col/3/ore
+net col/3/pe
+net col/3/pw
+net col/4/fuel
+net col/4/ore
+net col/4/pe
+net col/4/pw
+net col/5/fuel
+net col/5/ore
+net col/5/pe
+net col/5/pw
+net col/6/fuel
+net col/6/ore
+net col/6/pe
+net col/6/pw
+net col/7/fuel
+net col/7/ore
+net col/7/pe
+net col/7/pw
+net col/8/fuel
+net col/8/ore
+net col/8/pe
+net col/8/pw
+net col/9/fuel
+net col/9/ore
+net col/9/pe
+net col/9/pw
+net col/10/fuel
+net col/10/ore
+net col/10/pe
+net col/10/pw
+net col/11/fuel
+net col/11/ore
+net col/11/pe
+net col/11/pw
+net col/mate0.0
+net col/mate0.1
+net col/mate0.2
+net col/mate0.3
+net col/mate0.4
+net col/mate0.5
+net col/mate0.6
+net col/mate0.7
+net col/mate0.8
+net col/mate0.9
+net col/mate0.10
+net col/mate1.0
+net col/mate1.1
+net col/mate1.2
+net col/mate1.3
+net col/mate1.4
+net col/mate1.5
+net col/mate1.6
+net col/mate1.7
+net col/mate1.8
+net col/mate1.9
+net col/mate1.10
+net col/mate2.0
+net col/mate2.1
+net col/mate2.2
+net col/mate2.3
+net col/mate2.4
+net col/mate2.5
+net col/mate2.6
+net col/mate2.7
+net col/mate2.8
+net col/mate2.9
+net col/mate2.10
+net col/mate3.0
+net col/mate3.1
+net col/mate3.2
+net col/mate3.3
+net col/mate3.4
+net col/mate3.5
+net col/mate3.6
+net col/mate3.7
+net col/mate3.8
+net col/mate3.9
+net col/mate3.10
+net feedl
+net feedr
+net fuel
+net fuel0
+net head/l
+net head/r
+net m1/0/p
+net m1/1/p
+net m1/mate0.0
+net m2/0/p
+net m2/1/p
+net m2/mate0.0
+net ore
+net plates
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p10
+w 0 copper +power/p0 +power/p12
+w 0 copper +power/p1 +power/p2
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p2 +power/p11
+w 0 copper +power/p3 +power/p4
+w 0 copper +power/p4 +power/p5
+w 0 copper +power/p11 +power/p14
+w 0 copper +power/p12 +power/p13
+w 0 copper +power/p13 +power/p15
+w 0 copper +power/p14 +stands/p41
+w 0 copper +power/p15 +power/p16
+w 0 copper +power/p16 +power/p17
+w 0 copper +power/p17 +power/p18
+e +power/p0 small-electric-pole -40,-14 power=0
+e +power/p1 small-electric-pole -40,-10 power=0
+e +power/p2 small-electric-pole -40,-6 power=0
+e +power/p3 small-electric-pole -40,-2 power=0
+e +power/p4 small-electric-pole -40,2 power=0
+e +power/p5 small-electric-pole -40,6 power=0
+e +power/p10 small-electric-pole -35,-13 power=0
+e +power/p11 small-electric-pole -35,-7 power=0
+e +power/p12 small-electric-pole -45,-14 power=0
+e +power/p13 small-electric-pole -45,-10 power=0
+e +power/p14 small-electric-pole -35,-3 power=0
+e +power/p15 small-electric-pole -45,-6 power=0
+e +power/p16 small-electric-pole -45,-2 power=0
+e +power/p17 small-electric-pole -45,2 power=0
+e +power/p18 small-electric-pole -45,6 power=0
+e +stands/p41 medium-electric-pole -30,-4
+e col/0/c/1 transport-belt -41,-16 S
+e col/0/c/2 transport-belt -41,-15 S
+e col/0/c/3 transport-belt -46,-16 S
+e col/0/c/4 transport-belt -46,-15 S
+e col/0/c/5 transport-belt -36,-16 S
+e col/0/c/6 transport-belt -36,-15 S
+e col/0/c/7 inserter -42,-15 E
+e col/0/c/8 inserter -45,-15 E
+e col/0/c/9 inserter -40,-15 W
+e col/0/c/10 inserter -37,-15 W
+e col/0/e/m/m stone-furnace -38,-15 recipe=copper-plate fuel=coal
+e col/0/w/m/m stone-furnace -43,-15 recipe=copper-plate fuel=coal
+e col/1/c/1 transport-belt -41,-14 S
+e col/1/c/2 transport-belt -41,-13 S
+e col/1/c/3 transport-belt -46,-14 S
+e col/1/c/4 transport-belt -46,-13 S
+e col/1/c/5 transport-belt -36,-14 S
+e col/1/c/6 transport-belt -36,-13 S
+e col/1/c/7 inserter -42,-13 E
+e col/1/c/8 inserter -45,-13 E
+e col/1/c/9 inserter -40,-13 W
+e col/1/c/10 inserter -37,-13 W
+e col/1/e/m/m stone-furnace -38,-13 recipe=copper-plate fuel=coal
+e col/1/w/m/m stone-furnace -43,-13 recipe=copper-plate fuel=coal
+e col/2/c/1 transport-belt -41,-12 S
+e col/2/c/2 transport-belt -41,-11 S
+e col/2/c/3 transport-belt -46,-12 S
+e col/2/c/4 transport-belt -46,-11 S
+e col/2/c/5 transport-belt -36,-12 S
+e col/2/c/6 transport-belt -36,-11 S
+e col/2/c/7 inserter -42,-11 E
+e col/2/c/8 inserter -45,-11 E
+e col/2/c/9 inserter -40,-11 W
+e col/2/c/10 inserter -37,-11 W
+e col/2/e/m/m stone-furnace -38,-11 recipe=copper-plate fuel=coal
+e col/2/w/m/m stone-furnace -43,-11 recipe=copper-plate fuel=coal
+e col/3/c/1 transport-belt -41,-10 S
+e col/3/c/2 transport-belt -41,-9 S
+e col/3/c/3 transport-belt -46,-10 S
+e col/3/c/4 transport-belt -46,-9 S
+e col/3/c/5 transport-belt -36,-10 S
+e col/3/c/6 transport-belt -36,-9 S
+e col/3/c/7 inserter -42,-9 E
+e col/3/c/8 inserter -45,-9 E
+e col/3/c/9 inserter -40,-9 W
+e col/3/c/10 inserter -37,-9 W
+e col/3/e/m/m stone-furnace -38,-9 recipe=copper-plate fuel=coal
+e col/3/w/m/m stone-furnace -43,-9 recipe=copper-plate fuel=coal
+e col/4/c/1 transport-belt -41,-8 S
+e col/4/c/2 transport-belt -41,-7 S
+e col/4/c/3 transport-belt -46,-8 S
+e col/4/c/4 transport-belt -46,-7 S
+e col/4/c/5 transport-belt -36,-8 S
+e col/4/c/6 transport-belt -36,-7 S
+e col/4/c/7 inserter -42,-7 E
+e col/4/c/8 inserter -45,-7 E
+e col/4/c/9 inserter -40,-7 W
+e col/4/c/10 inserter -37,-7 W
+e col/4/e/m/m stone-furnace -38,-7 recipe=copper-plate fuel=coal
+e col/4/w/m/m stone-furnace -43,-7 recipe=copper-plate fuel=coal
+e col/5/c/1 transport-belt -41,-6 S
+e col/5/c/2 transport-belt -41,-5 S
+e col/5/c/3 transport-belt -46,-6 S
+e col/5/c/4 transport-belt -46,-5 S
+e col/5/c/5 transport-belt -36,-6 S
+e col/5/c/6 transport-belt -36,-5 S
+e col/5/c/7 inserter -42,-5 E
+e col/5/c/8 inserter -45,-5 E
+e col/5/c/9 inserter -40,-5 W
+e col/5/c/10 inserter -37,-5 W
+e col/5/e/m/m stone-furnace -38,-5 recipe=copper-plate fuel=coal
+e col/5/w/m/m stone-furnace -43,-5 recipe=copper-plate fuel=coal
+e col/6/c/1 transport-belt -41,-4 S
+e col/6/c/2 transport-belt -41,-3 S
+e col/6/c/3 transport-belt -46,-4 S
+e col/6/c/4 transport-belt -46,-3 S
+e col/6/c/5 transport-belt -36,-4 S
+e col/6/c/6 transport-belt -36,-3 S
+e col/6/c/7 inserter -42,-3 E
+e col/6/c/8 inserter -45,-3 E
+e col/6/c/9 inserter -40,-3 W
+e col/6/c/10 inserter -37,-3 W
+e col/6/e/m/m stone-furnace -38,-3 recipe=copper-plate fuel=coal
+e col/6/w/m/m stone-furnace -43,-3 recipe=copper-plate fuel=coal
+e col/7/c/1 transport-belt -41,-2 S
+e col/7/c/2 transport-belt -41,-1 S
+e col/7/c/3 transport-belt -46,-2 S
+e col/7/c/4 transport-belt -46,-1 S
+e col/7/c/5 transport-belt -36,-2 S
+e col/7/c/6 transport-belt -36,-1 S
+e col/7/c/7 inserter -42,-1 E
+e col/7/c/8 inserter -45,-1 E
+e col/7/c/9 inserter -40,-1 W
+e col/7/c/10 inserter -37,-1 W
+e col/7/e/m/m stone-furnace -38,-1 recipe=copper-plate fuel=coal
+e col/7/w/m/m stone-furnace -43,-1 recipe=copper-plate fuel=coal
+e col/8/c/1 transport-belt -41,0 S
+e col/8/c/2 transport-belt -41,1 S
+e col/8/c/3 transport-belt -46,0 S
+e col/8/c/4 transport-belt -46,1 S
+e col/8/c/5 transport-belt -36,0 S
+e col/8/c/6 transport-belt -36,1 S
+e col/8/c/7 inserter -42,1 E
+e col/8/c/8 inserter -45,1 E
+e col/8/c/9 inserter -40,1 W
+e col/8/c/10 inserter -37,1 W
+e col/8/e/m/m stone-furnace -38,1 recipe=copper-plate fuel=coal
+e col/8/w/m/m stone-furnace -43,1 recipe=copper-plate fuel=coal
+e col/9/c/1 transport-belt -41,2 S
+e col/9/c/2 transport-belt -41,3 S
+e col/9/c/3 transport-belt -46,2 S
+e col/9/c/4 transport-belt -46,3 S
+e col/9/c/5 transport-belt -36,2 S
+e col/9/c/6 transport-belt -36,3 S
+e col/9/c/7 inserter -42,3 E
+e col/9/c/8 inserter -45,3 E
+e col/9/c/9 inserter -40,3 W
+e col/9/c/10 inserter -37,3 W
+e col/9/e/m/m stone-furnace -38,3 recipe=copper-plate fuel=coal
+e col/9/w/m/m stone-furnace -43,3 recipe=copper-plate fuel=coal
+e col/10/c/1 transport-belt -41,4 S
+e col/10/c/2 transport-belt -41,5 S
+e col/10/c/3 transport-belt -46,4 S
+e col/10/c/4 transport-belt -46,5 S
+e col/10/c/5 transport-belt -36,4 S
+e col/10/c/6 transport-belt -36,5 S
+e col/10/c/7 inserter -42,5 E
+e col/10/c/8 inserter -45,5 E
+e col/10/c/9 inserter -40,5 W
+e col/10/c/10 inserter -37,5 W
+e col/10/e/m/m stone-furnace -38,5 recipe=copper-plate fuel=coal
+e col/10/w/m/m stone-furnace -43,5 recipe=copper-plate fuel=coal
+e col/11/c/1 transport-belt -41,6 S
+e col/11/c/2 transport-belt -41,7 S
+e col/11/c/3 transport-belt -46,6 S
+e col/11/c/4 transport-belt -46,7 S
+e col/11/c/5 transport-belt -36,6 S
+e col/11/c/6 transport-belt -36,7 S
+e col/11/c/7 inserter -42,7 E
+e col/11/c/8 inserter -45,7 E
+e col/11/c/9 inserter -40,7 W
+e col/11/c/10 inserter -37,7 W
+e col/11/e/m/m stone-furnace -38,7 recipe=copper-plate fuel=coal
+e col/11/w/m/m stone-furnace -43,7 recipe=copper-plate fuel=coal
+e head/c/1 transport-belt -41,-18 S
+e head/c/2 transport-belt -41,-17 S
+e head/c/3 transport-belt -40,-17 W
+e ~feedl/b238 transport-belt -39,-21 S net=feedl
+e ~feedl/b239 transport-belt -39,-20 S net=feedl
+e ~feedl/b240 transport-belt -39,-19 S net=feedl
+e ~feedl/b241 transport-belt -39,-18 S net=feedl
+e ~feedl/b242 transport-belt -39,-17 W net=feedl
+e ~feedr/b10 transport-belt -47,11 net=|feedr
+e ~feedr/b11 transport-belt -47,10 net=|feedr
+e ~feedr/b12 transport-belt -47,9 net=|feedr
+e ~feedr/b13 transport-belt -47,8 net=|feedr
+e ~feedr/b14 transport-belt -47,7 net=|feedr
+e ~feedr/b15 transport-belt -47,6 net=|feedr
+e ~feedr/b16 transport-belt -47,5 net=|feedr
+e ~feedr/b17 transport-belt -47,4 net=|feedr
+e ~feedr/b18 transport-belt -47,3 net=|feedr
+e ~feedr/b19 transport-belt -47,2 net=|feedr
+e ~feedr/b20 transport-belt -47,1 net=|feedr
+e ~feedr/b21 transport-belt -47,0 net=|feedr
+e ~feedr/b22 transport-belt -47,-1 net=|feedr
+e ~feedr/b23 transport-belt -47,-2 net=|feedr
+e ~feedr/b24 transport-belt -47,-3 net=|feedr
+e ~feedr/b25 transport-belt -47,-4 net=|feedr
+e ~feedr/b26 transport-belt -47,-5 net=|feedr
+e ~feedr/b27 transport-belt -47,-6 net=|feedr
+e ~feedr/b28 transport-belt -47,-7 net=|feedr
+e ~feedr/b29 transport-belt -47,-8 net=|feedr
+e ~feedr/b30 transport-belt -47,-9 net=|feedr
+e ~feedr/b31 transport-belt -47,-10 net=|feedr
+e ~feedr/b32 transport-belt -47,-11 net=|feedr
+e ~feedr/b33 transport-belt -47,-12 net=|feedr
+e ~feedr/b34 transport-belt -47,-13 net=|feedr
+e ~feedr/b35 transport-belt -47,-14 net=|feedr
+e ~feedr/b36 transport-belt -47,-15 net=|feedr
+e ~feedr/b37 transport-belt -47,-16 net=|feedr
+e ~feedr/b38 transport-belt -47,-17 net=|feedr
+e ~feedr/b39 transport-belt -47,-18 net=|feedr
+e ~feedr/b40 transport-belt -47,-19 E net=|feedr
+e ~feedr/b41 transport-belt -46,-19 E net=|feedr
+e ~feedr/b42 transport-belt -45,-19 E net=|feedr
+e ~feedr/b43 transport-belt -44,-19 E net=|feedr
+e ~feedr/b44 transport-belt -43,-19 E net=|feedr
+e ~feedr/b45 transport-belt -42,-19 E net=|feedr
+e ~feedr/b46 transport-belt -41,-19 S net=|feedr
+e ~plates/b0 transport-belt -36,8 S net=plates
+e ~plates/b1 transport-belt -36,9 E net=plates
+e ~plates/b2 transport-belt -46,8 E net=plates
+e ~plates/b3 transport-belt -45,8 E net=plates
+e ~plates/b4 transport-belt -44,8 E net=plates
+e ~plates/b5 transport-belt -43,8 E net=plates
+e ~plates/u0 underground-belt -42,8 E net=plates ug=in
+e ~plates/u1 underground-belt -37,8 E net=plates ug=out

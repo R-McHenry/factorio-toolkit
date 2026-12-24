@@ -1,0 +1,20 @@
+fkp 3 b_coal2
+inst row stack origin 51,53 rot 3
+inst row/0 module origin 51,53 rot 3 box -3,-6,3,0
+inst row/0/c literal origin 51,53 rot 3
+cover power
+cover stands
+w 0 copper +stands/p66 row/0/c/p
+e +stands/p66 small-electric-pole 41,52
+e row/0/c/1 transport-belt 51,53 W
+e row/0/c/2 transport-belt 50,53 W
+e row/0/c/3 transport-belt 49,53 W
+e row/0/c/4 transport-belt 48,53 W
+e row/0/c/5 transport-belt 47,53 W
+e row/0/c/6 transport-belt 46,53 W
+e row/0/c/7 transport-belt 45,53 W
+e row/0/c/e1 electric-mining-drill 50,51 S
+e row/0/c/e2 electric-mining-drill 46,51 S
+e row/0/c/p small-electric-pole 48,52 W
+e row/0/c/w1 electric-mining-drill 50,55
+e row/0/c/w2 electric-mining-drill 46,55

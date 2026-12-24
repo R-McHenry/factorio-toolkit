@@ -1,0 +1,3 @@
+-- robots out of the home ports into the spider, as the plan's carry and its request do (BENCH: at once): N
+local n=tonumber(ARGS.words[1]) local s=game.surfaces.nauvis local e for _,v in pairs(s.find_entities_filtered{name='spidertron'}) do e=v end local k=0
+for _,p in pairs(s.find_entities_filtered{name='roboport'}) do local i=p.get_inventory(defines.inventory.roboport_robot) while k<n and i.get_item_count('construction-robot')>0 do i.remove{name='construction-robot',count=1} k=k+1 end end e.get_inventory(defines.inventory.spider_trunk).insert{name='construction-robot',count=k} rcon.print('taken '..k)

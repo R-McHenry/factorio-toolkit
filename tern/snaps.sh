@@ -1,0 +1,2 @@
+export PYTHONPATH='C:\fk' G='C:\fk\.game\tern'
+for t in "$@"; do bash s.sh $t > /dev/null 2>&1; echo "=== $t"; python -m fk game --sim --folder "$G" --file robs.lua; python -m fk game --sim --folder "$G" "local s=game.surfaces[1] local g={} for _,e in pairs(s.find_entities_filtered{type='entity-ghost'}) do local k=e.ghost_name g[k]=(g[k] or 0)+1 end rcon.print('ghosts '..serpent.line(g)) local n=s.find_logistic_network_by_position({8,8},'player') local o={} for k in pairs(g) do o[#o+1]=k..'='..n.get_item_count(k) end rcon.print('in stock '..table.concat(o,' '))"; done

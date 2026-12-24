@@ -1,0 +1,90 @@
+transport-belt 436,-137 E
+transport-belt 437,-137 E
+transport-belt 438,-137 E
+transport-belt 439,-137 E
+transport-belt 440,-137 E
+transport-belt 441,-137 E
+transport-belt 442,-137 E
+transport-belt 443,-137 E
+transport-belt 444,-137 E
+transport-belt 446,-137 E
+transport-belt 447,-137 E
+transport-belt 448,-137 E
+transport-belt 449,-137 E
+transport-belt 450,-137 E
+transport-belt 451,-137 E
+transport-belt 452,-137 E
+transport-belt 453,-137 E
+transport-belt 454,-137 E
+transport-belt 455,-137 E
+transport-belt 456,-137 E
+transport-belt 457,-137 E
+transport-belt 459,-137 E
+transport-belt 460,-137 E
+transport-belt 461,-137 E
+transport-belt 462,-137 E
+transport-belt 463,-137 E
+transport-belt 464,-137 E
+transport-belt 465,-137 E
+transport-belt 466,-137 E
+transport-belt 467,-137 E
+transport-belt 468,-137 E
+transport-belt 469,-137 E
+transport-belt 470,-137 E
+transport-belt 472,-137 E
+transport-belt 473,-137 E
+transport-belt 474,-137 E
+transport-belt 475,-137 E
+transport-belt 476,-137 E
+transport-belt 477,-137 E
+transport-belt 478,-137 E
+transport-belt 479,-137 E
+transport-belt 480,-137 E
+transport-belt 481,-137 E
+transport-belt 482,-137 E
+transport-belt 483,-137 E
+transport-belt 484,-137 E
+splitter 445,-137 E
+splitter 458,-137 E
+splitter 471,-137 E
+transport-belt 485,-137 N
+transport-belt 446,-138 N
+underground-belt 446,-139 N ug=in
+underground-belt 446,-144 N ug=out
+transport-belt 446,-145 N
+transport-belt 446,-146 E
+transport-belt 447,-146 E
+transport-belt 448,-146 E
+transport-belt 449,-146 E
+transport-belt 450,-146 E
+transport-belt 451,-146 E
+transport-belt 459,-138 N
+underground-belt 459,-139 N ug=in
+underground-belt 459,-144 N ug=out
+transport-belt 459,-145 N
+transport-belt 459,-146 E
+transport-belt 460,-146 E
+transport-belt 461,-146 E
+transport-belt 462,-146 E
+transport-belt 463,-146 E
+transport-belt 464,-146 E
+transport-belt 472,-138 N
+underground-belt 472,-139 N ug=in
+underground-belt 472,-144 N ug=out
+transport-belt 472,-145 N
+transport-belt 472,-146 E
+transport-belt 473,-146 E
+transport-belt 474,-146 E
+transport-belt 475,-146 E
+transport-belt 476,-146 E
+transport-belt 477,-146 E
+transport-belt 485,-138 N
+underground-belt 485,-139 N ug=in
+underground-belt 485,-144 N ug=out
+transport-belt 485,-145 N
+transport-belt 485,-146 E
+transport-belt 486,-146 E
+transport-belt 487,-146 E
+transport-belt 488,-146 E
+transport-belt 489,-146 E
+transport-belt 490,-146 E

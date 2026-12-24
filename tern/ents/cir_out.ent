@@ -1,0 +1,42 @@
+underground-belt -11,19 E ug=in
+underground-belt -7,19 E ug=out
+transport-belt -6,19 S
+transport-belt -6,20 S
+transport-belt -6,21 S
+transport-belt -6,22 S
+underground-belt -6,23 S ug=in
+underground-belt -6,28 S ug=out
+transport-belt -6,29 E
+transport-belt -5,29 E
+transport-belt -4,29 E
+transport-belt -3,29 E
+transport-belt -2,29 E
+transport-belt -1,29 E
+transport-belt 0,29 E
+transport-belt 1,29 E
+transport-belt 2,29 E
+transport-belt 3,29 E
+transport-belt 4,29 E
+transport-belt 5,29 E
+transport-belt 6,29 E
+transport-belt 7,29 N
+transport-belt 7,28 E
+transport-belt 9,28 E
+transport-belt 10,28 E
+transport-belt 11,28 E
+underground-belt 12,28 E ug=in
+underground-belt 14,28 E ug=out
+transport-belt 15,28 E
+transport-belt 16,28 E
+transport-belt 17,28 E
+transport-belt 18,28 E
+transport-belt 19,28 E
+transport-belt 20,28 E
+transport-belt 21,28 E
+transport-belt 22,28 E
+transport-belt 23,28 E
+transport-belt 24,28 E
+transport-belt 25,28 E
+transport-belt 26,28 E
+transport-belt 27,28 E
+transport-belt 28,28 E

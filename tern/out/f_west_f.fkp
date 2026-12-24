@@ -1,0 +1,30 @@
+fkp 3 o_west
+inst kiln module origin -49,25 rot 0 box -5,-5,5,5
+inst kiln/de module origin -44,24 rot 3 box -1,-1,0,0
+inst kiln/de/m literal origin -44,24 rot 3
+inst kiln/dn module origin -50,20 rot 2 box -1,-1,0,0
+inst kiln/dn/m literal origin -50,20 rot 2
+inst kiln/ds module origin -49,30 rot 0 box -1,-1,0,0
+inst kiln/ds/m literal origin -49,30 rot 0
+inst kiln/dw module origin -54,25 rot 1 box -1,-1,0,0
+inst kiln/dw/m literal origin -54,25 rot 1
+inst kiln/k module origin -49,25 rot 0 box -3,-3,3,3
+inst kiln/k/c module origin -49,25 rot 0 box 0,0,0,0
+inst kiln/k/c/m literal origin -49,25 rot 0
+inst kiln/k/e module origin -46,25 rot 0 box -1,-1,0,0
+inst kiln/k/e/m literal origin -46,25 rot 0
+inst kiln/k/h literal origin -49,25 rot 0
+inst kiln/k/n module origin -49,23 rot 0 box -1,-1,0,0
+inst kiln/k/n/m literal origin -49,23 rot 0
+inst kiln/k/s module origin -49,28 rot 0 box -1,-1,0,0
+inst kiln/k/s/m literal origin -49,28 rot 0
+inst kiln/k/w module origin -51,25 rot 0 box -1,-1,0,0
+inst kiln/k/w/m literal origin -51,25 rot 0
+inst r5 module origin -38,20 rot 0 box -2,-2,1,1
+inst r5/m literal origin -38,20 rot 0
+cover power
+cover stands
+e kiln/k/e/m/m stone-furnace -46,25 recipe=copper-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":4}]}}]'
+e kiln/k/n/m/m stone-furnace -49,23 recipe=copper-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":4}]}}]'
+e kiln/k/s/m/m stone-furnace -49,28 recipe=copper-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":4}]}}]'
+e kiln/k/w/m/m stone-furnace -51,25 recipe=copper-plate fuel=coal items='[{"id":{"name":"coal"},"items":{"in_inventory":[{"inventory":1,"stack":0,"count":4}]}}]'

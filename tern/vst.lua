@@ -1,0 +1,4 @@
+-- the machines of a planet: ON surface, state and contents
+local names={} for k,v in pairs(defines.entity_status) do names[v]=k end local s=game.surfaces[ARGS.words[1]]
+for _,e in pairs(s.find_entities_filtered{force='player',type={'assembling-machine','mining-drill','generator','offshore-pump','logistic-container','container','furnace','lab','roboport'}}) do local c={} for i=1,e.get_max_inventory_index() do local v=e.get_inventory(i) if v then for _,q in pairs(v.get_contents()) do c[#c+1]=q.name:sub(1,12)..q.count end end end
+ local r=e.type=='assembling-machine' and e.get_recipe() rcon.print(e.name:sub(1,14)..' '..math.floor(e.position.x)..','..math.floor(e.position.y)..' '..tostring(names[e.status])..' '..(r and r.name or '')..' '..(e.type=='assembling-machine' and 'done'..e.products_finished or '')..' '..table.concat(c,' ')..' '..serpent.line(e.get_fluid_contents()):sub(1,90)) end

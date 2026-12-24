@@ -1,0 +1,7 @@
+-- the fluids of every tank, thruster and plant on a platform, and what stands idle for want of what
+local s=game.surfaces[ARGS.words[1]] local N={} for k,v in pairs(defines.entity_status) do N[v]=k end
+for _,e in pairs(s.find_entities_filtered{name={'storage-tank','thruster','chemical-plant','crusher'}}) do local t={} for k,v in pairs(e.get_fluid_contents()) do t[#t+1]=k.." "..math.floor(v) end
+ local r='' if e.type=='assembling-machine' or e.type=='furnace' then local q=e.get_recipe() r=q and q.name or '-' r=r..' made '..e.products_finished for _,c in pairs(e.get_inventory(defines.inventory.crafter_input).get_contents()) do r=r..' '..c.name..c.count end end
+ rcon.print(e.name..' '..e.position.x..','..e.position.y..' '..tostring(N[e.status])..' '..r..' | '..table.concat(t,', ')) end
+for _,e in pairs(s.find_entities_filtered{name='assembling-machine-2'}) do local q=e.get_recipe() local r='' for _,c in pairs(e.get_inventory(defines.inventory.crafter_input).get_contents()) do r=r..' '..c.name..c.count end rcon.print('am '..e.position.x..','..e.position.y..' '..(q and q.name or '-')..' made '..e.products_finished..' '..tostring(N[e.status])..r) end
+local st=game.forces.player.get_item_production_statistics(s) for _,i in pairs{'metallic-asteroid-chunk','carbonic-asteroid-chunk','oxide-asteroid-chunk','ice','carbon','iron-ore','iron-plate','space-science-pack','firearm-magazine'} do rcon.print(i..' +'..st.get_input_count(i)..' -'..st.get_output_count(i)) end

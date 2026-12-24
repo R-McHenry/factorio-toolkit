@@ -1,0 +1,13 @@
+# the second field's circuits go on past the second row of processing units to the eight makers of advanced circuits, which stood without any
+# (the first row takes all that comes down the first field's belt); half of what those make comes back onto the second row's belt of them
+import ChestTap from "nets.fk"
+port green: in electronic-circuit @(156, 47, e)
+port greens: out electronic-circuit @(142, 79, e)
+port reds: out advanced-circuit @(160, 43, s)
+t1 = ChestTap @(151, 90)
+t2 = ChestTap @(151, 93)
+t3 = ChestTap @(151, 101)
+net green: green -> greens
+net a: t3.b_out -> t2.b_in
+net b: t2.b_out -> t1.b_in
+net red: t1.b_out -> reds

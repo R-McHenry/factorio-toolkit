@@ -1,0 +1,434 @@
+fkp 3 b_fe2
+inst east stack origin -21,58 rot 0
+inst east/0 module origin -21,58 rot 0 box 0,-1,4,0
+inst east/0/c literal origin -21,58 rot 0
+inst east/0/f module origin -18,58 rot 0 box -1,-1,0,0
+inst east/0/f/m literal origin -18,58 rot 0
+inst east/1 module origin -21,56 rot 0 box 0,-1,4,0
+inst east/1/c literal origin -21,56 rot 0
+inst east/1/f module origin -18,56 rot 0 box -1,-1,0,0
+inst east/1/f/m literal origin -18,56 rot 0
+inst east/2 module origin -21,54 rot 0 box 0,-1,4,0
+inst east/2/c literal origin -21,54 rot 0
+inst east/2/f module origin -18,54 rot 0 box -1,-1,0,0
+inst east/2/f/m literal origin -18,54 rot 0
+inst east/3 module origin -21,52 rot 0 box 0,-1,4,0
+inst east/3/c literal origin -21,52 rot 0
+inst east/3/f module origin -18,52 rot 0 box -1,-1,0,0
+inst east/3/f/m literal origin -18,52 rot 0
+inst east/4 module origin -21,50 rot 0 box 0,-1,4,0
+inst east/4/c literal origin -21,50 rot 0
+inst east/4/f module origin -18,50 rot 0 box -1,-1,0,0
+inst east/4/f/m literal origin -18,50 rot 0
+inst east/5 module origin -21,48 rot 0 box 0,-1,4,0
+inst east/5/c literal origin -21,48 rot 0
+inst east/5/f module origin -18,48 rot 0 box -1,-1,0,0
+inst east/5/f/m literal origin -18,48 rot 0
+inst east/6 module origin -21,46 rot 0 box 0,-1,4,0
+inst east/6/c literal origin -21,46 rot 0
+inst east/6/f module origin -18,46 rot 0 box -1,-1,0,0
+inst east/6/f/m literal origin -18,46 rot 0
+inst east/7 module origin -21,44 rot 0 box 0,-1,4,0
+inst east/7/c literal origin -21,44 rot 0
+inst east/7/f module origin -18,44 rot 0 box -1,-1,0,0
+inst east/7/f/m literal origin -18,44 rot 0
+inst east/8 module origin -21,42 rot 0 box 0,-1,4,0
+inst east/8/c literal origin -21,42 rot 0
+inst east/8/f module origin -18,42 rot 0 box -1,-1,0,0
+inst east/8/f/m literal origin -18,42 rot 0
+inst east/9 module origin -21,40 rot 0 box 0,-1,4,0
+inst east/9/c literal origin -21,40 rot 0
+inst east/9/f module origin -18,40 rot 0 box -1,-1,0,0
+inst east/9/f/m literal origin -18,40 rot 0
+inst east/10 module origin -21,38 rot 0 box 0,-1,4,0
+inst east/10/c literal origin -21,38 rot 0
+inst east/10/f module origin -18,38 rot 0 box -1,-1,0,0
+inst east/10/f/m literal origin -18,38 rot 0
+inst east/11 module origin -21,36 rot 0 box 0,-1,4,0
+inst east/11/c literal origin -21,36 rot 0
+inst east/11/f module origin -18,36 rot 0 box -1,-1,0,0
+inst east/11/f/m literal origin -18,36 rot 0
+inst mine stack origin -27,74 rot 0
+inst mine/0 module origin -27,74 rot 0 box -3,-6,3,0
+inst mine/0/c literal origin -27,74 rot 0
+inst mine/1 module origin -27,81 rot 0 box -3,-6,3,0
+inst mine/1/c literal origin -27,81 rot 0
+inst mine/2 module origin -27,88 rot 0 box -3,-6,3,0
+inst mine/2/c literal origin -27,88 rot 0
+inst out literal origin 0,0 rot 0
+inst road literal origin 0,0 rot 0
+inst west stack origin -21,58 rot 0
+inst west/0 module origin -21,58 rot 0 box -5,-1,-1,0
+inst west/0/c literal origin -21,58 rot 0
+inst west/0/f module origin -23,58 rot 0 box -1,-1,0,0
+inst west/0/f/m literal origin -23,58 rot 0
+inst west/1 module origin -21,56 rot 0 box -5,-1,-1,0
+inst west/1/c literal origin -21,56 rot 0
+inst west/1/f module origin -23,56 rot 0 box -1,-1,0,0
+inst west/1/f/m literal origin -23,56 rot 0
+inst west/2 module origin -21,54 rot 0 box -5,-1,-1,0
+inst west/2/c literal origin -21,54 rot 0
+inst west/2/f module origin -23,54 rot 0 box -1,-1,0,0
+inst west/2/f/m literal origin -23,54 rot 0
+inst west/3 module origin -21,52 rot 0 box -5,-1,-1,0
+inst west/3/c literal origin -21,52 rot 0
+inst west/3/f module origin -23,52 rot 0 box -1,-1,0,0
+inst west/3/f/m literal origin -23,52 rot 0
+inst west/4 module origin -21,50 rot 0 box -5,-1,-1,0
+inst west/4/c literal origin -21,50 rot 0
+inst west/4/f module origin -23,50 rot 0 box -1,-1,0,0
+inst west/4/f/m literal origin -23,50 rot 0
+inst west/5 module origin -21,48 rot 0 box -5,-1,-1,0
+inst west/5/c literal origin -21,48 rot 0
+inst west/5/f module origin -23,48 rot 0 box -1,-1,0,0
+inst west/5/f/m literal origin -23,48 rot 0
+inst west/6 module origin -21,46 rot 0 box -5,-1,-1,0
+inst west/6/c literal origin -21,46 rot 0
+inst west/6/f module origin -23,46 rot 0 box -1,-1,0,0
+inst west/6/f/m literal origin -23,46 rot 0
+inst west/7 module origin -21,44 rot 0 box -5,-1,-1,0
+inst west/7/c literal origin -21,44 rot 0
+inst west/7/f module origin -23,44 rot 0 box -1,-1,0,0
+inst west/7/f/m literal origin -23,44 rot 0
+inst west/8 module origin -21,42 rot 0 box -5,-1,-1,0
+inst west/8/c literal origin -21,42 rot 0
+inst west/8/f module origin -23,42 rot 0 box -1,-1,0,0
+inst west/8/f/m literal origin -23,42 rot 0
+inst west/9 module origin -21,40 rot 0 box -5,-1,-1,0
+inst west/9/c literal origin -21,40 rot 0
+inst west/9/f module origin -23,40 rot 0 box -1,-1,0,0
+inst west/9/f/m literal origin -23,40 rot 0
+inst west/10 module origin -21,38 rot 0 box -5,-1,-1,0
+inst west/10/c literal origin -21,38 rot 0
+inst west/10/f module origin -23,38 rot 0 box -1,-1,0,0
+inst west/10/f/m literal origin -23,38 rot 0
+inst west/11 module origin -21,36 rot 0 box -5,-1,-1,0
+inst west/11/c literal origin -21,36 rot 0
+inst west/11/f module origin -23,36 rot 0 box -1,-1,0,0
+inst west/11/f/m literal origin -23,36 rot 0
+net east/mate0.0
+net east/mate0.1
+net east/mate0.2
+net east/mate0.3
+net east/mate0.4
+net east/mate0.5
+net east/mate0.6
+net east/mate0.7
+net east/mate0.8
+net east/mate0.9
+net east/mate0.10
+net mine/mate0.0
+net mine/mate0.1
+net west/mate0.0
+net west/mate0.1
+net west/mate0.2
+net west/mate0.3
+net west/mate0.4
+net west/mate0.5
+net west/mate0.6
+net west/mate0.7
+net west/mate0.8
+net west/mate0.9
+net west/mate0.10
+cover power
+cover stands
+w 0 copper +power/p0 +power/p6
+w 0 copper +power/p1 +power/p7
+w 0 copper +power/p2 +power/p8
+w 0 copper +power/p3 +power/p9
+w 0 copper +power/p4 +power/p10
+w 0 copper +power/p5 +power/p11
+w 0 copper +power/p6 +stands/p79
+w 0 copper +power/p7 +stands/p82
+w 0 copper +power/p8 +stands/p76
+w 0 copper +power/p9 +stands/p75
+w 0 copper +power/p10 +stands/p75
+w 0 copper +power/p11 +stands/p77
+w 0 copper +stands/p72 +stands/p73
+w 0 copper +stands/p72 +stands/p74
+w 0 copper +stands/p72 +stands/p75
+w 0 copper +stands/p73 +stands/p78
+w 0 copper +stands/p74 +stands/p85
+w 0 copper +stands/p75 +stands/p76
+w 0 copper +stands/p75 +stands/p77
+w 0 copper +stands/p76 +stands/p79
+w 0 copper +stands/p77 +stands/p80
+w 0 copper +stands/p78 +stands/p81
+w 0 copper +stands/p79 +stands/p82
+w 0 copper +stands/p82 +stands/p83
+w 0 copper +stands/p86 +stands/p87
+w 0 copper +stands/p86 +stands/p92
+w 0 copper +stands/p86 mine/0/c/p
+w 0 copper +stands/p87 mine/1/c/p
+w 0 copper +stands/p88 +stands/p91
+w 0 copper +stands/p89 +stands/p90
+w 0 copper +stands/p90 +stands/p96
+w 0 copper +stands/p93 +stands/p94
+w 0 copper +stands/p93 +stands/p95
+w 0 copper +stands/p94 +stands/p96
+w 0 copper +stands/p95 +stands/p97
+w 0 copper +stands/p96 +stands/p98
+w 0 copper +stands/p97 +stands/p99
+w 0 copper mine/1/c/p mine/2/c/p
+e +power/p0 small-electric-pole -22,53 power=0
+e +power/p1 small-electric-pole -22,57 power=0
+e +power/p2 small-electric-pole -22,49 power=0
+e +power/p3 small-electric-pole -22,45 power=0
+e +power/p4 small-electric-pole -22,41 power=0
+e +power/p5 small-electric-pole -22,37 power=0
+e +power/p6 small-electric-pole -25,53 power=0
+e +power/p7 small-electric-pole -25,57 power=0
+e +power/p8 small-electric-pole -25,49 power=0
+e +power/p9 small-electric-pole -25,45 power=0
+e +power/p10 small-electric-pole -25,41 power=0
+e +power/p11 small-electric-pole -25,37 power=0
+e +stands/p72 small-electric-pole -33,43
+e +stands/p73 small-electric-pole -33,47
+e +stands/p74 small-electric-pole -33,39
+e +stands/p75 small-electric-pole -28,43
+e +stands/p76 small-electric-pole -28,47
+e +stands/p77 small-electric-pole -28,39
+e +stands/p78 small-electric-pole -33,51
+e +stands/p79 small-electric-pole -28,51
+e +stands/p80 small-electric-pole -30,34
+e +stands/p81 small-electric-pole -33,55
+e +stands/p82 small-electric-pole -28,55
+e +stands/p83 small-electric-pole -30,59
+e +stands/p85 small-electric-pole -36,37
+e +stands/p86 small-electric-pole -19,71
+e +stands/p87 small-electric-pole -19,78
+e +stands/p88 medium-electric-pole -10,53
+e +stands/p89 medium-electric-pole -10,45
+e +stands/p90 medium-electric-pole -10,39
+e +stands/p91 medium-electric-pole -10,55
+e +stands/p92 medium-electric-pole -15,66
+e +stands/p93 small-electric-pole -15,47
+e +stands/p94 small-electric-pole -15,43
+e +stands/p95 small-electric-pole -15,51
+e +stands/p96 small-electric-pole -15,39
+e +stands/p97 small-electric-pole -15,55
+e +stands/p98 small-electric-pole -15,37
+e +stands/p99 small-electric-pole -15,57
+e east/0/c/1 transport-belt -21,58
+e east/0/c/2 transport-belt -21,57
+e east/0/c/hi inserter -20,58 W
+e east/0/c/ho inserter -17,58 W
+e east/0/f/m/m stone-furnace -18,58 recipe=iron-plate fuel=coal
+e east/1/c/1 transport-belt -21,56
+e east/1/c/2 transport-belt -21,55
+e east/1/c/hi inserter -20,56 W
+e east/1/c/ho inserter -17,56 W
+e east/1/f/m/m stone-furnace -18,56 recipe=iron-plate fuel=coal
+e east/2/c/1 transport-belt -21,54
+e east/2/c/2 transport-belt -21,53
+e east/2/c/hi inserter -20,54 W
+e east/2/c/ho inserter -17,54 W
+e east/2/f/m/m stone-furnace -18,54 recipe=iron-plate fuel=coal
+e east/3/c/1 transport-belt -21,52
+e east/3/c/2 transport-belt -21,51
+e east/3/c/hi inserter -20,52 W
+e east/3/c/ho inserter -17,52 W
+e east/3/f/m/m stone-furnace -18,52 recipe=iron-plate fuel=coal
+e east/4/c/1 transport-belt -21,50
+e east/4/c/2 transport-belt -21,49
+e east/4/c/hi inserter -20,50 W
+e east/4/c/ho inserter -17,50 W
+e east/4/f/m/m stone-furnace -18,50 recipe=iron-plate fuel=coal
+e east/5/c/1 transport-belt -21,48
+e east/5/c/2 transport-belt -21,47
+e east/5/c/hi inserter -20,48 W
+e east/5/c/ho inserter -17,48 W
+e east/5/f/m/m stone-furnace -18,48 recipe=iron-plate fuel=coal
+e east/6/c/1 transport-belt -21,46
+e east/6/c/2 transport-belt -21,45
+e east/6/c/hi inserter -20,46 W
+e east/6/c/ho inserter -17,46 W
+e east/6/f/m/m stone-furnace -18,46 recipe=iron-plate fuel=coal
+e east/7/c/1 transport-belt -21,44
+e east/7/c/2 transport-belt -21,43
+e east/7/c/hi inserter -20,44 W
+e east/7/c/ho inserter -17,44 W
+e east/7/f/m/m stone-furnace -18,44 recipe=iron-plate fuel=coal
+e east/8/c/1 transport-belt -21,42
+e east/8/c/2 transport-belt -21,41
+e east/8/c/hi inserter -20,42 W
+e east/8/c/ho inserter -17,42 W
+e east/8/f/m/m stone-furnace -18,42 recipe=iron-plate fuel=coal
+e east/9/c/1 transport-belt -21,40
+e east/9/c/2 transport-belt -21,39
+e east/9/c/hi inserter -20,40 W
+e east/9/c/ho inserter -17,40 W
+e east/9/f/m/m stone-furnace -18,40 recipe=iron-plate fuel=coal
+e east/10/c/1 transport-belt -21,38
+e east/10/c/2 transport-belt -21,37
+e east/10/c/hi inserter -20,38 W
+e east/10/c/ho inserter -17,38 W
+e east/10/f/m/m stone-furnace -18,38 recipe=iron-plate fuel=coal
+e east/11/c/1 transport-belt -21,36
+e east/11/c/2 transport-belt -21,35
+e east/11/c/hi inserter -20,36 W
+e east/11/c/ho inserter -17,36 W
+e east/11/f/m/m stone-furnace -18,36 recipe=iron-plate fuel=coal
+e mine/0/c/1 transport-belt -27,74
+e mine/0/c/2 transport-belt -27,73
+e mine/0/c/3 transport-belt -27,72
+e mine/0/c/4 transport-belt -27,71
+e mine/0/c/5 transport-belt -27,70
+e mine/0/c/6 transport-belt -27,69
+e mine/0/c/7 transport-belt -27,68
+e mine/0/c/e1 electric-mining-drill -25,73 W
+e mine/0/c/e2 electric-mining-drill -25,69 W
+e mine/0/c/p small-electric-pole -26,71
+e mine/0/c/w1 electric-mining-drill -29,73 E
+e mine/0/c/w2 electric-mining-drill -29,69 E
+e mine/1/c/1 transport-belt -27,81
+e mine/1/c/2 transport-belt -27,80
+e mine/1/c/3 transport-belt -27,79
+e mine/1/c/4 transport-belt -27,78
+e mine/1/c/5 transport-belt -27,77
+e mine/1/c/6 transport-belt -27,76
+e mine/1/c/7 transport-belt -27,75
+e mine/1/c/e1 electric-mining-drill -25,80 W
+e mine/1/c/e2 electric-mining-drill -25,76 W
+e mine/1/c/p small-electric-pole -26,78
+e mine/1/c/w1 electric-mining-drill -29,80 E
+e mine/1/c/w2 electric-mining-drill -29,76 E
+e mine/2/c/1 transport-belt -27,88
+e mine/2/c/2 transport-belt -27,87
+e mine/2/c/3 transport-belt -27,86
+e mine/2/c/4 transport-belt -27,85
+e mine/2/c/5 transport-belt -27,84
+e mine/2/c/6 transport-belt -27,83
+e mine/2/c/7 transport-belt -27,82
+e mine/2/c/e1 electric-mining-drill -25,87 W
+e mine/2/c/e2 electric-mining-drill -25,83 W
+e mine/2/c/p small-electric-pole -26,85
+e mine/2/c/w1 electric-mining-drill -29,87 E
+e mine/2/c/w2 electric-mining-drill -29,83 E
+e out/1 transport-belt -26,34
+e out/2 transport-belt -26,33
+e out/3 transport-belt -26,32
+e out/4 transport-belt -26,31 E
+e out/5 transport-belt -25,31 E
+e out/6 transport-belt -24,31 E
+e out/7 transport-belt -23,31 E
+e out/8 transport-belt -22,31 E
+e out/9 transport-belt -21,31 E
+e out/10 transport-belt -20,31 E
+e out/11 transport-belt -19,31 E
+e out/12 transport-belt -18,31 E
+e out/13 transport-belt -17,31 E
+e out/14 transport-belt -16,31 E
+e out/15 transport-belt -15,31 E
+e out/16 transport-belt -14,31 E
+e out/17 transport-belt -13,31 E
+e out/18 transport-belt -11,31 E
+e out/19 transport-belt -10,31 E
+e out/20 transport-belt -9,31 E
+e out/21 transport-belt -8,31 E
+e out/22 transport-belt -7,31 E
+e out/23 transport-belt -6,31 E
+e out/24 transport-belt -5,31 E
+e out/25 transport-belt -4,31 E
+e out/26 transport-belt -3,31 E
+e out/27 transport-belt -2,31 E
+e out/28 transport-belt -1,31 E
+e out/29 transport-belt 0,31 E
+e out/30 transport-belt 1,31 E
+e out/31 transport-belt 2,31 E
+e out/32 transport-belt 3,31 E
+e out/33 transport-belt 4,31 E
+e out/34 transport-belt 5,31 E
+e out/35 transport-belt 6,31 E
+e out/36 transport-belt 7,31 E
+e out/37 transport-belt 8,31 E
+e out/38 transport-belt 9,31 E
+e out/39 transport-belt 10,31 E
+e out/40 transport-belt 11,31 E
+e out/41 transport-belt 12,31 E
+e out/42 transport-belt 13,31 E
+e out/43 transport-belt 14,31 E
+e out/44 transport-belt 15,31 E
+e out/45 transport-belt 16,31 E
+e out/46 transport-belt 17,31 E
+e out/47 transport-belt 18,31 E
+e out/48 transport-belt 19,31 E
+e out/49 transport-belt 20,31 E
+e out/50 transport-belt 21,31 E
+e out/51 transport-belt 22,31 E
+e out/52 transport-belt 23,31 E
+e out/53 splitter -12,31 E
+e road/1 transport-belt -27,67
+e road/2 transport-belt -27,66
+e road/3 transport-belt -27,65
+e road/4 transport-belt -27,64
+e road/5 underground-belt -27,63 ug=in
+e road/6 underground-belt -27,61 ug=out
+e road/7 transport-belt -27,60 E
+e road/8 transport-belt -26,60 E
+e road/9 transport-belt -25,60 E
+e road/10 transport-belt -24,60 E
+e road/11 transport-belt -23,60 E
+e road/12 transport-belt -22,60 E
+e road/13 transport-belt -21,60
+e road/14 transport-belt -21,59
+e west/0/c/3 transport-belt -26,58
+e west/0/c/4 transport-belt -26,57
+e west/0/c/hi inserter -22,58 E
+e west/0/c/ho inserter -25,58 E
+e west/0/f/m/m stone-furnace -23,58 recipe=iron-plate fuel=coal
+e west/1/c/3 transport-belt -26,56
+e west/1/c/4 transport-belt -26,55
+e west/1/c/hi inserter -22,56 E
+e west/1/c/ho inserter -25,56 E
+e west/1/f/m/m stone-furnace -23,56 recipe=iron-plate fuel=coal
+e west/2/c/3 transport-belt -26,54
+e west/2/c/4 transport-belt -26,53
+e west/2/c/hi inserter -22,54 E
+e west/2/c/ho inserter -25,54 E
+e west/2/f/m/m stone-furnace -23,54 recipe=iron-plate fuel=coal
+e west/3/c/3 transport-belt -26,52
+e west/3/c/4 transport-belt -26,51
+e west/3/c/hi inserter -22,52 E
+e west/3/c/ho inserter -25,52 E
+e west/3/f/m/m stone-furnace -23,52 recipe=iron-plate fuel=coal
+e west/4/c/3 transport-belt -26,50
+e west/4/c/4 transport-belt -26,49
+e west/4/c/hi inserter -22,50 E
+e west/4/c/ho inserter -25,50 E
+e west/4/f/m/m stone-furnace -23,50 recipe=iron-plate fuel=coal
+e west/5/c/3 transport-belt -26,48
+e west/5/c/4 transport-belt -26,47
+e west/5/c/hi inserter -22,48 E
+e west/5/c/ho inserter -25,48 E
+e west/5/f/m/m stone-furnace -23,48 recipe=iron-plate fuel=coal
+e west/6/c/3 transport-belt -26,46
+e west/6/c/4 transport-belt -26,45
+e west/6/c/hi inserter -22,46 E
+e west/6/c/ho inserter -25,46 E
+e west/6/f/m/m stone-furnace -23,46 recipe=iron-plate fuel=coal
+e west/7/c/3 transport-belt -26,44
+e west/7/c/4 transport-belt -26,43
+e west/7/c/hi inserter -22,44 E
+e west/7/c/ho inserter -25,44 E
+e west/7/f/m/m stone-furnace -23,44 recipe=iron-plate fuel=coal
+e west/8/c/3 transport-belt -26,42
+e west/8/c/4 transport-belt -26,41
+e west/8/c/hi inserter -22,42 E
+e west/8/c/ho inserter -25,42 E
+e west/8/f/m/m stone-furnace -23,42 recipe=iron-plate fuel=coal
+e west/9/c/3 transport-belt -26,40
+e west/9/c/4 transport-belt -26,39
+e west/9/c/hi inserter -22,40 E
+e west/9/c/ho inserter -25,40 E
+e west/9/f/m/m stone-furnace -23,40 recipe=iron-plate fuel=coal
+e west/10/c/3 transport-belt -26,38
+e west/10/c/4 transport-belt -26,37
+e west/10/c/hi inserter -22,38 E
+e west/10/c/ho inserter -25,38 E
+e west/10/f/m/m stone-furnace -23,38 recipe=iron-plate fuel=coal
+e west/11/c/3 transport-belt -26,36
+e west/11/c/4 transport-belt -26,35
+e west/11/c/hi inserter -22,36 E
+e west/11/c/ho inserter -25,36 E
+e west/11/f/m/m stone-furnace -23,36 recipe=iron-plate fuel=coal

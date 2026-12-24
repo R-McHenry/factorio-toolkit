@@ -1,0 +1,8 @@
+import SteelLine from "nets.fk"
+port o: in iron-ore @(20, 0, e) rate=7.5/s
+port k: in coal @(-20, 0, w) rate=3/s
+port st: out steel-plate @(0, 66, s)
+la = SteelLine @(0, 0)
+net ore: o -> la.ore
+net coal: k -> la.coal
+net steel: la.steel_w, la.steel_e -> st

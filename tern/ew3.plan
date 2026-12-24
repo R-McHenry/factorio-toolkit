@@ -1,0 +1,89 @@
+from bench3
+[ game --file spider.lua requests clear trash=no
+  at +1s
+  game --file fill3.lua
+  ew1: paste out/ew_1.fkp @0,0 ghosts
+  ew2: paste out/ew_2.fkp @0,0 ghosts
+  ew3: paste out/ew_3.fkp @0,0 ghosts
+  ew4: paste out/ew_4.fkp @0,0 ghosts
+  ew5: paste out/ew_5.fkp @0,0 ghosts
+  ew6: paste out/ew_6.fkp @0,0 ghosts
+  ew7: paste out/ew_7.fkp @0,0 ghosts
+  ew8: paste out/ew_8.fkp @0,0 ghosts
+  ew9: paste out/ew_9.fkp @0,0 ghosts
+  ew10: paste out/ew_10.fkp @0,0 ghosts
+  ew11: paste out/ew_11.fkp @0,0 ghosts
+  ew12: paste out/ew_12.fkp @0,0 ghosts
+  ew13: paste out/ew_13.fkp @0,0 ghosts
+  ew14: paste out/ew_14.fkp @0,0 ghosts
+  ew15: paste out/ew_15.fkp @0,0 ghosts
+  ew16: paste out/ew_16.fkp @0,0 ghosts
+  ew17: paste out/ew_17.fkp @0,0 ghosts
+  ew18: paste out/ew_18.fkp @0,0 ghosts
+  ew19: paste out/ew_19.fkp @0,0 ghosts
+  ew20: paste out/ew_20.fkp @0,0 ghosts
+  ew21: paste out/ew_21.fkp @0,0 ghosts
+  ew22: paste out/ew_22.fkp @0,0 ghosts
+  ew23: paste out/ew_23.fkp @0,0 ghosts
+  ew24: paste out/ew_24.fkp @0,0 ghosts
+  ew25: paste out/ew_25.fkp @0,0 ghosts
+  ew26: paste out/ew_26.fkp @0,0 ghosts
+  ew27: paste out/ew_27.fkp @0,0 ghosts
+  game --file spider.lua go 300,-60
+  when arrived kit-spider and built ew1
+  game --file spider.lua go 318,-60
+  when arrived kit-spider and built ew2
+  game --file spider.lua go 354,-60
+  when arrived kit-spider and built ew3
+  game --file spider.lua go 360,-60
+  when arrived kit-spider and built ew4
+  game --file spider.lua go 396,-60
+  when arrived kit-spider and built ew5
+  game --file spider.lua go 432,-60
+  when arrived kit-spider and built ew6
+  game --file spider.lua go 438,-60
+  when arrived kit-spider and built ew7
+  game --file spider.lua go 438,-78
+  when arrived kit-spider and built ew8
+  game --file spider.lua go 420,-90
+  when arrived kit-spider and built ew9
+  game --file spider.lua go 366,-132
+  when arrived kit-spider and built ew10
+  game --file spider.lua go 402,-132
+  when arrived kit-spider and built ew11
+  game --file spider.lua go 414,-132
+  when arrived kit-spider and built ew12
+  game --file spider.lua go 444,-126
+  when arrived kit-spider and built ew13
+  game --file spider.lua go 450,-162
+  when arrived kit-spider and built ew14
+  game --file spider.lua go 474,-156
+  when arrived kit-spider and built ew15
+  game --file spider.lua go 480,-162
+  when arrived kit-spider and built ew16
+  game --file spider.lua go 498,-156
+  when arrived kit-spider and built ew17
+  game --file spider.lua go 534,-144
+  when arrived kit-spider and built ew18
+  game --file spider.lua go 540,-132
+  when arrived kit-spider and built ew19
+  game --file spider.lua go 486,-114
+  when arrived kit-spider and built ew20
+  game --file spider.lua go 480,-120
+  when arrived kit-spider and built ew21
+  game --file spider.lua go 474,-102
+  when arrived kit-spider and built ew22
+  game --file spider.lua go 480,-72
+  when arrived kit-spider and built ew23
+  game --file spider.lua go 474,-66
+  when arrived kit-spider and built ew24
+  game --file spider.lua go 498,-66
+  when arrived kit-spider and built ew25
+  game --file spider.lua go 534,-66
+  when arrived kit-spider and built ew26
+  game --file spider.lua go 540,-66
+  when arrived kit-spider and built ew27
+  game --file nestn.lua
+]
+on smp repeat 60s when time >= 1m do game --file en2.lua
+end +8m

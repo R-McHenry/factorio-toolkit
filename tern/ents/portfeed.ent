@@ -1,0 +1,3 @@
+# a chest that asks for robots and a hand into the roboport at 0,0
+req: requester-chest -4,0 request_filters='{"sections":[{"filters":[{"comparator":"=","count":25,"index":1,"name":"construction-robot","quality":"normal"}],"index":1}]}'
+h: fast-inserter -3,0 W

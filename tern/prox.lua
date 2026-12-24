@@ -1,0 +1,1 @@
+local s=game.surfaces.nauvis local n=0 for _,e in pairs(s.find_entities_filtered{name="item-request-proxy"}) do n=n+1 if n<12 then rcon.print(e.position.x..","..e.position.y.." "..serpent.line(e.item_requests)) end end rcon.print("proxies "..n.." mags "..s.find_logistic_network_by_position({8,8},"player").get_item_count("firearm-magazine"))

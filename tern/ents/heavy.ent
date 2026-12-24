@@ -1,0 +1,43 @@
+# the steel's road through the yard, and what is left of it for the network
+transport-belt 180,3 W
+transport-belt 179,3 W
+transport-belt 178,3 W
+transport-belt 177,3 W
+transport-belt 176,3 W
+transport-belt 175,3 W
+transport-belt 174,3 W
+transport-belt 173,3 W
+transport-belt 172,3 W
+transport-belt 171,3 W
+transport-belt 170,3 W
+transport-belt 169,3 W
+transport-belt 168,3 W
+transport-belt 167,3 W
+transport-belt 166,3 W
+transport-belt 165,3 W
+transport-belt 164,3 W
+transport-belt 163,3 W
+transport-belt 162,3 W
+transport-belt 161,3 W
+transport-belt 160,3 W
+transport-belt 159,3 W
+transport-belt 158,3 W
+transport-belt 157,3 W
+transport-belt 156,3 W
+transport-belt 155,3 W
+transport-belt 154,3 W
+transport-belt 153,3 W
+transport-belt 152,3 W
+transport-belt 151,3 W
+transport-belt 150,3 W
+so: fast-inserter 149,3 E logistic_condition='{"first_signal":{"type":"item","name":"steel-plate"},"comparator":"<","constant":1500}' connect_to_logistic_network=true
+passive-provider-chest 148,3
+# the silo's maker and the concrete
+fast-inserter 155,4 N
+inserter 153,6 W
+inserter 155,8 N
+fast-inserter 157,6 E
+requester-chest 158,6 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"processing-unit","quality":"normal","comparator":"=","count":200},{"index":2,"name":"electric-engine-unit","quality":"normal","comparator":"=","count":200},{"index":3,"name":"pipe","quality":"normal","comparator":"=","count":100}]}]}'
+fast-inserter 150,8 S
+requester-chest 150,9 request_filters='{"sections":[{"index":1,"filters":[{"index":1,"name":"stone-brick","quality":"normal","comparator":"=","count":100},{"index":2,"name":"iron-ore","quality":"normal","comparator":"=","count":20}]}]}'
+inserter 151,8 N logistic_condition='{"first_signal":{"type":"item","name":"concrete"},"comparator":"<","constant":400}' connect_to_logistic_network=true

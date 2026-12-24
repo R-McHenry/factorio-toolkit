@@ -1,0 +1,8 @@
+# iron: the mining column at x=-20 and the east side of the smelter column at x=-11, whose plates
+# go out on the belt the burner line made
+import MineCell, SmeltE from "grow.fk"
+param n = 2
+param rows = 12
+mine = Stack<cell=MineCell, ore=iron-ore, n=$n, along=s> @(-20, 74)
+road = Literal<file="ents/orein11.ent"> @(0, 0)
+east = Stack<cell=SmeltE, recipe=iron-plate, n=$rows, along=n> @(-11, 58)

@@ -1,0 +1,5 @@
+# a belt running south that takes what comes from the east onto its near lane, the left one
+transport-belt 0,-1 S
+transport-belt 0,0 S
+transport-belt 0,1 S
+transport-belt 1,0 W

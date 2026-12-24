@@ -1,0 +1,4 @@
+# the first port that is no longer needed by the wells' side (r4) stands again east of the bus, for
+# the blue block; it reaches x=129 and y=83
+import Dock from "early.fk"
+r7 = Dock @(75, 29)

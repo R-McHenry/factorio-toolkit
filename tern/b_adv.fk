@@ -1,0 +1,32 @@
+# advanced oil: the five refineries take water and give heavy, light and gas; heavy oil makes the
+# lubricant for the electric engines, what is left of it cracks to light, and light to gas
+import Refinery, ChemPlant from "machines.fk"
+import FluidAsm, TapE, TapW, IntoW from "yard.fk"
+import Tap from "early.fk"
+r1 = Refinery<recipe=advanced-oil-processing> @(97, 56)
+r2 = Refinery<recipe=advanced-oil-processing> @(104, 56)
+r3 = Refinery<recipe=advanced-oil-processing> @(111, 56)
+r4 = Refinery<recipe=advanced-oil-processing> @(118, 56)
+r5 = Refinery<recipe=advanced-oil-processing> @(125, 56)
+lube = ChemPlant<recipe=lubricant> @(97, 48, rot 2)
+e1 = FluidAsm<recipe=electric-engine-unit> @(104, 30, rot 2)
+e2 = FluidAsm<recipe=electric-engine-unit> @(120, 30, rot 2)
+hc = ChemPlant<recipe=heavy-oil-cracking> @(117, 66)
+l1 = ChemPlant<recipe=light-oil-cracking> @(97, 66)
+l2 = ChemPlant<recipe=light-oil-cracking> @(102, 66)
+# light oil also makes solid fuel, handed to the rocket fuel machine that adds more of it
+sf = ChemPlant<recipe=solid-fuel-from-light-oil> @(92, 66)
+rf = FluidAsm<recipe=rocket-fuel> @(88, 66)
+sf2 = ChemPlant<recipe=solid-fuel-from-light-oil> @(92, 70)
+rf2 = FluidAsm<recipe=rocket-fuel> @(88, 70)
+sf3 = ChemPlant<recipe=solid-fuel-from-light-oil> @(92, 74)
+rf3 = FluidAsm<recipe=rocket-fuel> @(88, 74)
+rfh = Literal<file="ents/fuel_hands.ent"> @(0, 0)
+wat = Literal<file="ents/adv_water.ent"> @(0, 0)
+gas = IntoW<fluid=petroleum-gas> @(89, 52)
+wat2 = TapE<fluid=water> @(128, 45)
+net water2: wat2.out -> hc.in1, l1.in1, l2.in1
+net heavy: r1.out1, r2.out1, r3.out1, r4.out1, r5.out1 -> lube.in1, hc.in2
+net light: r1.out2, r2.out2, r3.out2, r4.out2, r5.out2, hc.out1 -> l1.in2, l2.in2, sf.in1, rf.fl, sf2.in1, rf2.fl, sf3.in1, rf3.fl
+net gas: l1.out1, l2.out1 -> gas.in
+net lube: lube.out1 -> e1.fl, e2.fl

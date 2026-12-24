@@ -1,0 +1,11 @@
+# a maker of low density structures between two belts running south: copper on the west one, steel and plastic on the east one; what it makes goes
+# over the eastern belt into a chest
+transport-belt 0,-1 S
+transport-belt 0,0 S
+transport-belt 0,1 S
+transport-belt 6,-1 S
+transport-belt 6,0 S
+transport-belt 6,1 S
+fast-inserter 1,0 W
+fast-inserter 5,-1 E
+out: long-handed-inserter 5,1 W logistic_condition='{"first_signal":{"type":"item","name":"low-density-structure"},"comparator":"<","constant":300}' connect_to_logistic_network=true

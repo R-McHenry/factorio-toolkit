@@ -1,0 +1,30 @@
+pipe 128,49
+pipe 129,49
+pipe-to-ground 129,50 N
+pipe-to-ground 129,60 S
+pipe 129,61
+pipe-to-ground 128,61 E
+pipe-to-ground 125,61 W
+pipe 124,61
+pipe-to-ground 123,61 E
+pipe-to-ground 118,61 W
+pipe 117,61
+pipe-to-ground 116,61 E
+pipe-to-ground 111,61 W
+pipe 110,61
+pipe-to-ground 109,61 E
+pipe-to-ground 104,61 W
+pipe 103,61
+pipe-to-ground 102,61 E
+pipe-to-ground 97,61 W
+pipe 96,61
+pipe 124,60
+pipe 124,59
+pipe 117,60
+pipe 117,59
+pipe 110,60
+pipe 110,59
+pipe 103,60
+pipe 103,59
+pipe 96,60
+pipe 96,59

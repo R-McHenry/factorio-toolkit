@@ -1,0 +1,26 @@
+transport-belt 84,-9 W
+transport-belt 83,-9 W
+transport-belt 82,-9 W
+transport-belt 81,-9 W
+transport-belt 80,-9 S
+transport-belt 80,-8 S
+transport-belt 80,-7 S
+transport-belt 80,-6 S
+transport-belt 80,-5 W
+transport-belt 79,-5 W
+transport-belt 78,-5 W
+transport-belt 84,4 W
+underground-belt 83,4 W ug=in
+underground-belt 81,4 W ug=out
+transport-belt 80,4 W
+transport-belt 79,4 N
+transport-belt 79,3 N
+transport-belt 79,2 N
+transport-belt 79,1 N
+transport-belt 79,0 N
+transport-belt 79,-1 N
+transport-belt 79,-2 N
+transport-belt 79,-3 N
+underground-belt 79,-4 N ug=in
+underground-belt 79,-6 N ug=out
+transport-belt 79,-7 E

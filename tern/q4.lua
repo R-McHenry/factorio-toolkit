@@ -1,0 +1,2 @@
+local r=prototypes.entity["asteroid-collector"].tile_buildability_rules for _,x in pairs(r or {}) do local a,b={}, {} for k in pairs((x.required_tiles or {}).layers or {}) do a[#a+1]=k end for k in pairs((x.colliding_tiles or {}).layers or {}) do b[#b+1]=k end rcon.print(serpent.line(x.area).." req "..table.concat(a,",").." col "..table.concat(b,",")) end
+local s=game.surfaces["platform-1"] for y=-10,-5 do local r={} for x=-6,5 do local t=s.get_tile(x,y).name r[#r+1]=t=="empty-space" and "." or "#" end rcon.print(string.format("%4d ",y)..table.concat(r)) end

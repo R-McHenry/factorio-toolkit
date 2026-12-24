@@ -1,0 +1,3 @@
+-- where the carriers are headed from: the giving chests they stand over is not told, so their places by 20-tile boxes
+local s=game.surfaces[1] local b={} for _,r in pairs(s.find_entities_filtered{name='logistic-robot'}) do local k=math.floor(r.position.x/20)*20 ..','..math.floor(r.position.y/20)*20 b[k]=(b[k] or 0)+1 end local t={} for k,v in pairs(b) do t[#t+1]=k..'='..v end rcon.print(table.concat(t,' '))
+local n=0 for _,p in pairs(s.find_entities_filtered{name='roboport',force='player'}) do rcon.print('port '..p.position.x..','..p.position.y..' charging '..#p.logistic_cell.charging_robots..' waiting '..#p.logistic_cell.to_charge_robots) end

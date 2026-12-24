@@ -1,0 +1,28 @@
+# the heavy yard at the end of the eastern steel road: what takes steel by the thousand stands on its belt, and robots bring only the
+# light parts. What the yard leaves goes to the network
+import Assembler, Chest from "machines.fk"
+import FluidAsm, TapE from "yard.fk"
+import Dock, Tap from "early.fk"
+import Found, FoundS from "nets.fk"
+port steel: in steel-plate @(180, 3, e) rate=3/s
+port mix: in all @(171, -5, n)
+port mix_out: out all @(171, 10, s)
+port steel_end: out steel-plate @(150, 3, w)
+h = Literal<file="ents/heavy.ent"> @(0, 0)
+net steel: steel -> steel_end
+# (its logistic side reaches x=183: both foundation makers' chests)
+r10 = Dock @(158, 13)
+silo = Assembler<entity=assembling-machine-2, recipe=rocket-silo> @(155, 6)
+so = Chest<entity=passive-provider-chest> @(155, 9)
+cc = FluidAsm<recipe=concrete> @(151, 6, rot 3)
+co = Chest<entity=passive-provider-chest> @(151, 9)
+cw = TapE<fluid=water> @(128, 4)
+net cwater: cw.out -> cc.fl
+f1 = FoundS @(164, 6)
+# (turned round, on the road's other side: the belt of circuits and copper goes by both)
+f2 = Found @(178, 0, rot 2)
+net m1: mix -> f2.cu_in
+net m2: f2.cu_out -> f1.cu_in
+net m3: f1.cu_out -> mix_out
+# iron ore for the concrete
+ironore = Tap<item=iron-ore, limit=50> @(6, 66)

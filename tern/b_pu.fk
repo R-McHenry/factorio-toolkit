@@ -1,0 +1,25 @@
+# processing units east of the yard: six makers between the yard's advanced circuits, whose belt goes on eastward, and the eastern
+# circuits, which come past the heavy yard; acid off the yard's own line
+import PuCell, EeuCell, LdsPair from "nets.fk"
+import TapE from "yard.fk"
+import TapF from "early.fk"
+port red: in all @(121, 34, w)
+port green: in all @(171, 11, n)
+row = Stack<cell=PuCell, n=6, along=g_out> @(160, 35)
+ac = TapE<fluid=sulfuric-acid> @(132, 39)
+net red: red -> row[-1].r_in
+# (on its way the belt's copper lane goes past the makers of low density structures: a rocket takes fifty, and nothing made them)
+lds = LdsPair @(168, 13)
+lds2 = LdsPair @(168, 22)
+net mix2: lds.cu_out -> lds2.cu_in
+net mix: green -> lds.cu_in
+net acid: ac.out -> row[*].fl
+# electric engines at the head of the same two belts: the yard's pair makes four a minute, and robots' frames take two of them
+eeu = Stack<cell=EeuCell, n=4, along=g_out> @(176, 35)
+lub = TapE<fluid=lubricant> @(125, 32, rot 3)
+net green: lds2.cu_out -> eeu[0].g_in
+net green2: eeu[-1].g_out -> row[0].g_in
+net red2: row[0].r_out -> eeu[-1].r_in
+net lubricant: lub.out -> eeu[*].fl
+# plastic for them: off the plants' own belt into the network, two hundred in stock (it was on that belt and nowhere else)
+plastic = TapF<item=plastic-bar, limit=200> @(87, 29, rot 3)

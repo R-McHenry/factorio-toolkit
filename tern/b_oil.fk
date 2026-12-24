@@ -1,0 +1,17 @@
+# oil: the three wells by the first base, two refineries north of the packs, the sulfur and the
+# plastics plants, and coal for the plastics from drills of its own
+import Pumpjack, Refinery, ChemPlant from "machines.fk"
+import MineCell from "grow.fk"
+j1 = Pumpjack @(6, -10)
+j2 = Pumpjack @(11, -10)
+j3 = Pumpjack @(16, -10)
+r1 = Refinery<recipe=basic-oil-processing> @(90, -22, rot 2)
+r2 = Refinery<recipe=basic-oil-processing> @(98, -22, rot 2)
+su = ChemPlant<recipe=sulfur> @(106, -6)
+pl = ChemPlant<recipe=plastic-bar> @(89, 33)
+crude = Literal<file="ents/oil_crude.ent"> @(0, 0)
+gas = Literal<file="ents/oil_gas.ent"> @(0, 0)
+h = Literal<file="ents/chemhands.ent"> @(0, 0)
+mine = Stack<cell=MineCell, ore=coal, n=1, along=n> @(49, 60, rot 1)
+c = Literal<file="ents/blue_c.ent"> @(0, 0)
+water = Literal<file="ents/oil_water.ent"> @(0, 0)

@@ -1,0 +1,7 @@
+# a maker's slot under the belts: copper off the near one, iron and gears off the far one
+m: $entity 0,0 recipe=$recipe
+hc: inserter -1,-2 N
+hi: long-handed-inserter 0,-2 N
+hg: long-handed-inserter 1,-2 N
+hout: fast-inserter 2,0 W
+out: $chest 3,0
