@@ -245,9 +245,9 @@ def belt_ends(*files):
 # The least load a silo sends of an item: Spine asks for the count's odd part; ten left aboard from the trip before made ninety of a hundred, and the rocket never went. Half of it
 LEAST = ('math.min(count % whole > 0 and count % whole or whole, math.ceil(whole / 2))', 'math.ceil(math.min(count % whole > 0 and count % whole or whole, math.ceil(whole / 2)) / 2)')
 def least(text):
-    """Spine's cargo script with our least loads, and a margin on each planet's silo: trip 4 is its bill to the piece, but the works round it eat of the same pad. On Vulcanus the silo's maker stood at 794 steel and 183 engines while the ship fetched the whole load again."""
+    """Spine's cargo script with our least loads, and a margin on each planet's silo: trip 4 is its bill to the piece, but the works round it eat of the same pad. On Vulcanus the silo's maker stood at 794 steel and 183 engines while the ship fetched the whole load again; with thirty engines over, ten were short."""
     assert LEAST[0] in text; text = text.replace(*LEAST); k = text.find('["4"] = {')
     if k < 0: return text
     e = text.index("}", k); four = text[k:e]
-    for item, n in (("steel-plate", 1400), ("electric-engine-unit", 230)): four = re.sub(rf'\["{item}"\] = \d+', f'["{item}"] = {n}', four)
+    for item, n in (("steel-plate", 1400), ("electric-engine-unit", 300)): four = re.sub(rf'\["{item}"\] = \d+', f'["{item}"] = {n}', four)
     return text[:k] + four + text[e:]
