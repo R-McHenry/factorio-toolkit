@@ -763,7 +763,9 @@ judge, the play and a reading say of it.
   changed, and a page never sees a file half written.
 - **V13.** A whole base is one bundle, from a game's record of what was pasted. Each paste is a
   block, and each piece belongs to the paste that put it there, as the record says. A piece that a
-  later paste replaced or a removal took away is listed apart from what stands.
+  later paste replaced or a removal took away is listed apart from what stands. With no record, a
+  play says what it pasted, and layouts alone stand at their own cells; one that would stand on
+  another then has a map of its own.
 - **V14.** A layout's design is the one its own line names (L6), else a source of the layout's
   name beside it, in the folder above or in a folder beside its own. A design found by its name that does not give the
   layout's instances is not used, and the block says why it has no figures.

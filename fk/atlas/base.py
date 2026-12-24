@@ -184,16 +184,27 @@ def from_record(record, layouts: Layouts, by_name: dict, resolve, play=None) -> 
 
 
 def from_layouts(files, layouts: Layouts, surface: str, play=None) -> tuple:
-    """The layouts as they were compiled, each at 0,0. A play says when a piece was pasted."""
+    """The layouts as they were compiled, each at 0,0. A play says when a piece was pasted. Two
+    layouts of one spot (versions of a design) cannot stand together: one with more than a tenth
+    of its pieces on those before it has a map of its own, under its file's name."""
     first = {}
     for a in (play.actions if play is not None else ()):
         for c in a["cells"]:
             first.setdefault((c[0][0], c[0][1], c[1]), a)
-    rows, blocks, seen = [], [], set()
+    maps, blocks, seen, held = {surface: []}, [], set(), set()
     for f in files:
-        b = Block(f, surface)
+        some = layouts.entities(f)
+        cells = [{(x, y) for y in range(r[5][1], r[5][3] + 1) for x in range(r[5][0], r[5][2] + 1)}
+                 for r in some]
+        if 10 * sum(not held.isdisjoint(c) for c in cells) > len(some):
+            b = Block(f, os.path.splitext(os.path.basename(f))[0])
+            blocks.append(b)
+            maps[b.surface] = maps.get(b.surface, []) + [Row(*r, b) for r in some]
+            continue
+        held.update(*cells)
+        b, rows = Block(f, surface), maps[surface]
         blocks.append(b)
-        for k, name, x, y, d, box, net, attrs in layouts.entities(f):
+        for k, name, x, y, d, box, net, attrs in some:
             if (x, y, name) in seen:                # a pole two layouts both list
                 continue
             seen.add((x, y, name))
@@ -202,7 +213,7 @@ def from_layouts(files, layouts: Layouts, surface: str, play=None) -> tuple:
             if a is not None:
                 row.paste, row.tick, row.built = a["by"], a["tick"], a["built"]
             rows.append(row)
-    return {surface: rows}, blocks
+    return maps, blocks
 
 
 def from_play(play, layouts: Layouts, resolve, usual: str) -> tuple:

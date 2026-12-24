@@ -170,10 +170,10 @@ class ReadFromAGame(unittest.TestCase):
 
 class NoStepReadsTerrain(unittest.TestCase):
     """Z4: no step reads a terrain file on its own. The modules that may import ``fk.terrain``
-    are the package itself, ``fk.picture`` (V3 draws the ground), ``fk.api`` (Z3's one call)
-    and ``fk.cli`` (``fk terrain read``)."""
+    are the package itself, ``fk.picture`` (V3 draws the ground), ``fk.atlas`` (V16: the file
+    the player names, drawn), ``fk.api`` (Z3's one call) and ``fk.cli`` (``fk terrain read``)."""
 
-    ALLOWED = ("fk/terrain/", "fk/picture/", "fk/api.py", "fk/cli.py")
+    ALLOWED = ("fk/terrain/", "fk/picture/", "fk/atlas/", "fk/api.py", "fk/cli.py")
 
     def importers(self):
         out = []

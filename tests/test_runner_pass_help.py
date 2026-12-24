@@ -44,7 +44,7 @@ class HelpTest(HelpCase):
             self.assertIn(f"  fk {w} ", text + " ", w)
         code, text = self.fk("help", "nothing")
         self.assertEqual(code, cli.MISUSE)
-        self.assertIn("topics: capital, compile, design, errors, plan, start, tools, commands", text)
+        self.assertIn("topics: atlas, capital, compile, design, errors, plan, start, tools, commands", text)
 
 
 class NotesTest(HelpCase):

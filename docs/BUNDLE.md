@@ -30,12 +30,15 @@ live      [{tick, surface, file}]
 missing   [{part, why, how}]
 ```
 
+Layouts given without a game stand at their own cells; one that would stand on another (a version of the same
+design) has a surface of its own, named as its file is, with the same `ground`.
+
 A **block** is one compiled layout. A single design is one block; a base has one for each layout pasted.
 Map, ground and manifest are read first; a block's files when it is looked into.
 
-- `state` is `ready`; `waiting` while it is judged (its files are paths once it is ready); or `none`, when its
-  design is not known: `why` says so and `how` what to do. A block with `none` has a `design.json` of what the
-  layout alone tells (instances by path, wires) and a `cover.json`.
+- `state` is `ready`; `waiting` while it is judged; or `none`, when its design is not known: `why` says so and
+  `how` what to do. A block that waits or has `none` has no rates and no lanes yet, and a `design.json` of what
+  the layout alone tells (instances by path, wires); a block with no layout file at hand has no files at all.
 - `with`: the ids of the blocks it is judged together with. They are layouts of one design and share its files.
 - `file` is the layout, `source`, `params` and `module` the design it is made from, `research` what it is judged
   under. `edited`: the script changed the design after elaborating it. `differs`: how many of its pieces the design
@@ -50,7 +53,7 @@ Map, ground and manifest are read first; a block's files when it is looked into.
 - `attrs` are settings such as `recipe`, `fuel`, `ug` (in or out), `power`, `items` (modules, as text).
 - `tick` is when it was pasted, `built` when the last ghost of its paste was up. fk has no time for a single
   piece, and `-1` in `built` with a `tick` means the paste was never complete.
-- Every row of a map stands. `past/SURFACE.json` has the same columns and one more, `gone`: the pieces a later
+- A game's record says what stands: no cell holds two pieces. `past/SURFACE.json` has the same columns and one more, `gone`: the pieces a later
   paste replaced or a removal took away, and the tick they went. No other file names its rows.
 
 ## `blocks/ID/design.json`: what the source says

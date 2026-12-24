@@ -57,14 +57,22 @@ def summary(b) -> tuple:
     man = b.man
     n = sum(s["entities"] for s in man["surfaces"])
     states = [r["state"] for r in man["blocks"]]
-    where = ", ".join(s["name"] for s in man["surfaces"])
+    maps = [s["name"] for s in man["surfaces"]]
+    where = ", ".join(maps[:4]) + (f" and {len(maps) - 4} more maps" if len(maps) > 4 else "")
     said = f"atlas {man['title']}: {n} entities on {where}"
     if states:
         said += f", {len(states)} block{'s' if len(states) > 1 else ''}"
-        waiting, none = states.count("waiting"), states.count("none")
+        waiting = states.count("waiting")
+        none = sum(r["rates"] is None for r in man["blocks"]) - waiting
         some = [f"{waiting} to judge"] * bool(waiting) + [f"{none} without figures"] * bool(none)
         said += f" ({', '.join(some)})" if some else ""
-    return (said, *(f"no {m['part']}: {m['why']}. {m['how']}" for m in man["missing"]))
+    return (said, *lacks(b))
+
+
+def lacks(b, *parts) -> tuple:
+    """A line for each part a bundle does not have (of ``parts``, where some are named)."""
+    return tuple(f"no {m['part']}: {m['why']}. {m['how']}" for m in b.man["missing"]
+                 if not parts or m["part"] in parts)
 
 
 def _size(folder) -> int:
@@ -145,6 +153,8 @@ def serve(paths, out=None, *, page: str, port: int | None = None, title=None, re
         def moved(now):
             if left[0] and not now["waiting"]:
                 say(f"every block is judged, {time.time() - began:.0f} s after the page opened")
+                for line in lacks(b, "rates"):
+                    say(line)
             left[0] = now["waiting"]
         s.moved = moved
         s.run()

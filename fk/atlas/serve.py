@@ -38,8 +38,13 @@ _TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=
 
 
 def page_dir(given: str | None = None) -> str:
-    """The folder of the page's files: the one named, ``FK_ATLAS_PAGE``, or the toolkit's own."""
-    own = os.path.join(os.path.dirname(os.path.abspath(__file__)), "page")
+    """The folder of the page's files: the one named, ``FK_ATLAS_PAGE``, or the toolkit's own. In
+    a checkout where the page is worked on elsewhere, ``page.path`` (git-ignored) holds its folder."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    own = os.path.join(here, "page")
+    if not os.path.isdir(own) and os.path.isfile(os.path.join(here, "page.path")):
+        with open(os.path.join(here, "page.path"), encoding="utf-8") as f:
+            own = f.read().strip()
     for p in (given, os.environ.get("FK_ATLAS_PAGE"), own):
         if p:
             if os.path.isfile(os.path.join(p, "index.html")):

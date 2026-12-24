@@ -208,7 +208,7 @@ class Bundle:
         from ..terrain.file import load as load_ground
         self.grounds = [load_ground(p) for p in i.grounds]
         usual = self.grounds[0].surface if self.grounds else "nauvis"
-        blocks = []
+        blocks, self.apart = [], set()              # apart: the maps of one layout each
         if i.record:
             from ..game.record import FILE, load
             folder, name = os.path.split(i.record)
@@ -219,10 +219,11 @@ class Bundle:
                 by_name.setdefault(named_by(f), []).append(f)
             surfaces, blocks = base.from_record(load(folder), self.layouts, by_name, self._resolve,
                                                 self.play)
-        elif files:
-            surfaces, blocks = base.from_layouts(files, self.layouts, usual, self.play)
-        elif self.play is not None:
+        elif self.play is not None and not i.layouts:
             surfaces, blocks = base.from_play(self.play, self.layouts, self._resolve, usual)
+        elif files:
+            surfaces, blocks = base.from_layouts(i.layouts or files, self.layouts, usual, self.play)
+            self.apart = set(surfaces) - {usual}
         elif self.readings:
             surfaces = base.from_reading(self.readings[0], self.catalog)
         elif self.grounds:
@@ -284,8 +285,9 @@ class Bundle:
     def _ground(self):
         from .ground import ground
         for t in self.grounds:
-            row = next(m for m in self.man["surfaces"] if m["name"] == t.surface)
-            row["ground"] = row["ground"] or self.out.put(f"ground/{_file_word(t.surface)}.json", ground(t))
+            for row in self.man["surfaces"]:
+                if not row["ground"] and (row["name"] == t.surface or row["name"] in self.apart):
+                    row["ground"] = self.out.put(f"ground/{_file_word(t.surface)}.json", ground(t))
         if not self.grounds:
             self.man["missing"].append(NO_GROUND)
 
@@ -522,6 +524,8 @@ class Bundle:
                 self._sig = (self._sig[0], sorted(self._sig[1] + new))
             if self.asked.get(key):
                 self._write_manifest(self.man)
+            if not any(r["state"] == "waiting" for r in self.lines.values()):
+                self._sweep()                   # what waiting blocks had that share files now
             self._begun.notify_all()
         self.told()
 

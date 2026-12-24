@@ -68,6 +68,18 @@ class Base(unittest.TestCase):
         self.assertEqual([a["by"] for a in p["actions"]], ["one", "two"])
 
 
+    def test_V13_with_no_record_the_play_says_what_stands(self):
+        K.made(self.dir, "out", "game/plays/p.jsonl", out="p")
+        m = K.doc(self.dir, "map", "nauvis.json", out="p")
+        self.assertEqual({k: v for k, v in m.items() if k != "past"}, self.map)
+
+    def test_V13_versions_of_one_spot_have_a_map_each(self):
+        """``one`` and ``two`` both start at 0,0; neither says where it is pasted."""
+        b = K.made(self.dir, "out", out="v")
+        self.assertEqual({s["name"]: s["entities"] for s in b.man["surfaces"]}, {"nauvis": 5, "two": 5})
+        self.assertEqual([r["surface"] for r in b.man["blocks"]], ["nauvis", "two"])
+
+
 class Kept(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -120,6 +132,8 @@ class Kept(unittest.TestCase):
         rows = {r["id"]: r for r in b.man["blocks"]}
         self.assertEqual((rows["one"]["with"], rows["rest"]["with"]), (["rest"], ["one"]))
         self.assertEqual(rows["one"]["verdict"], "verdict: complete")
+        self.assertEqual(rows["one"]["rates"], rows["rest"]["rates"])
+        self.assertEqual(os.listdir(os.path.join(self.dir, "b", "blocks")), ["one"])
 
     def test_V14_a_source_that_gives_another_design_is_not_used(self):
         """No line of its own (an older layout), and defaults that are not what it was made with."""
