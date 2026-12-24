@@ -152,14 +152,19 @@ from m10
   when done s1
   when have logistic-robot >= 50
   carry logistic-robot 50 in @224,-16 --name roboport
+  at +2m
   when have logistic-robot >= 50
   carry logistic-robot 50 in @230,-45 --name roboport
+  at +2m
   when have logistic-robot >= 50
   carry logistic-robot 50 in @167,-47 --name roboport
+  at +2m
   when have logistic-robot >= 50
   carry logistic-robot 50 in @254,-98 --name roboport
+  at +2m
   when have logistic-robot >= 50
   carry logistic-robot 50 in @195,-28 --name roboport
+  at +2m
   when have logistic-robot >= 50
   carry logistic-robot 50 in @278,-24 --name roboport
 ]
