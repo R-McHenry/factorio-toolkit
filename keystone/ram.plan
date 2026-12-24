@@ -19,7 +19,7 @@ from aquilo
 [ # Aquilo's railguns and ice, home with the packs
   when research railgun
   game --file out/cargo_guns.lua hub=albatross trip=guns as=guns
-  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=400 calcite=1000 railgun-turret=34 ice=3500 carbon=300
+  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=400 calcite=1000 railgun-turret=30 ice=3500 carbon=300
 ]
 [ # the presses have filled her hold: 2,600 railgun rounds, 12,500 rockets and 8,500 magazines beside what lies on the belts, and not a study missing
   when built hull and research stellar-discovery-solar-system-edge
