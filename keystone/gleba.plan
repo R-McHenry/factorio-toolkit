@@ -128,7 +128,7 @@ from fulgora
   carry iron-gear-wheel 200 in @289,190 --name steel-chest
   when have pipe >= 80
   carry pipe 80 in @289,191 --name steel-chest
-  when made steam-turbine >= 20
+  when made steam-turbine >= 21
   when research productivity-module
   recipe @286,190 assembling-machine-2 productivity-module
   when have advanced-circuit >= 40

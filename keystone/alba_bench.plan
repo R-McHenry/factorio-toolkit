@@ -1,0 +1,27 @@
+# bench: Albatross's yard on M11's base (written by lab/albabench.py)
+from m11full2
+game --file lua/peace.lua 130,-300,460,-60 20,-160,190,-60
+game --file lua/know.lua electronics steam-power automation-science-pack logistic-science-pack landfill steel-processing advanced-material-processing automation automation-2 engine fluid-handling oil-gathering oil-processing plastics advanced-circuit sulfur-processing chemical-science-pack advanced-material-processing-2 concrete battery advanced-oil-processing lubricant electric-engine robotics logistic-robotics low-density-structure processing-unit flammables rocket-fuel rocket-silo space-platform space-science-pack space-platform-thruster planet-discovery-gleba agriculture jellynut yumako artificial-soil biochamber bioflux bacteria-cultivation bioflux-processing agricultural-science-pack modules productivity-module logistics logistics-2 railway production-science-pack utility-science-pack advanced-asteroid-processing electric-mining-drill planet-discovery-vulcanus calcite-processing tungsten-carbide foundry big-mining-drill tungsten-steel metallurgic-science-pack asteroid-reprocessing electric-energy-distribution-1 electric-energy-accumulators planet-discovery-fulgora recycling holmium-processing electromagnetic-plant electromagnetic-science-pack heating-tower carbon-fiber explosives military military-2 stone-wall military-science-pack rocketry stronger-explosives-1 stronger-explosives-2 rocket-turret planet-discovery-aquilo lithium-processing cryogenic-plant cryogenic-science-pack quantum-processor fusion-reactor railgun stellar-discovery-solar-system-edge efficiency-module stronger-explosives-3 stronger-explosives-4 physical-projectile-damage-6 weapon-shooting-speed-6
+game --file lua/benchstore.lua 209,10 ice=1200 carbon=600 carbon-fiber=1000 uranium-fuel-cell=60 calcite=2000
+[ # its pack and its floor
+  when have space-platform-starter-pack >= 1
+  game --file platform.lua create name=albatross
+  when used space-platform-starter-pack >= 3
+  at +2m
+  game --file ../spine/out/albatross_floor.lua surface=platform-3
+  when research rocket-turret and research assembling-machine-3 and research circuit-network
+  at +90m      # two thousand tiles, fifty to a rocket
+  hull: paste ../spine/out/albatross.fkp @0,0 ghosts on platform-3
+  game --file ../spine/lua/meter.lua surface=platform-3      # on the ghost: with nothing to tell them the crushers filled the hold with ore, and the last four parts had no slot
+  when built hull
+  game --file out/cargo_aquilo.lua hub=albatross trip=far as=own
+  save albatross
+  alba: game --file lua/lacks.lua hub=albatross
+  at +10m
+  game --file out/cargo_aquilo.lua hub=albatross trip=1 as=west
+  game --file out/cargo_aquilo.lua hub=albatross trip=2
+  game --file out/cargo_aquilo.lua hub=albatross trip=3 as=lines
+]
+on lime repeat 60m when time > 0 do game --file lua/lend.lua 113,8 calcite=1000
+on look repeat 10m when time > 0 do game --file lua/lacks.lua hub=albatross
+end +600m

@@ -103,13 +103,13 @@ paste out/fuel_tap.fkp @0,0 ghosts
   carry advanced-circuit 6 in @289,191 --name steel-chest
   when made storage-chest >= 6
   recipe @286,190 assembling-machine-2 steam-turbine
-  when have copper-plate >= 200
-  carry copper-plate 200 in @289,189 --name steel-chest
-  when have iron-gear-wheel >= 200
-  carry iron-gear-wheel 200 in @289,190 --name steel-chest
-  when have pipe >= 80
-  carry pipe 80 in @289,191 --name steel-chest
-  when made steam-turbine >= 4
+  when have copper-plate >= 250
+  carry copper-plate 250 in @289,189 --name steel-chest
+  when have iron-gear-wheel >= 250
+  carry iron-gear-wheel 250 in @289,190 --name steel-chest
+  when have pipe >= 100
+  carry pipe 100 in @289,191 --name steel-chest
+  when made steam-turbine >= 17
   recipe @286,190 assembling-machine-2 repair-pack
   when have iron-gear-wheel >= 500
   carry iron-gear-wheel 500 in @289,189 --name steel-chest
@@ -143,12 +143,12 @@ paste out/fuel_tap.fkp @0,0 ghosts
   carry electronic-circuit 20 in @289,195 --name steel-chest
 ]
 [ when built h
-  when have stone-brick >= 500 and have iron-ore >= 160
+  when have stone-brick >= 500 and have iron-ore >= 190
   carry stone-brick 500 in @59,37 --name steel-chest
-  carry iron-ore 160 in @59,37 --name steel-chest
+  carry iron-ore 190 in @59,37 --name steel-chest
   at +5m
-  when have stone-brick >= 270
-  carry stone-brick 270 in @59,37 --name steel-chest
+  when have stone-brick >= 400
+  carry stone-brick 400 in @59,37 --name steel-chest
   when have concrete >= 1290 and have iron-stick >= 112
   recipe @62,37 assembling-machine-2 refined-concrete
   when have concrete >= 280
