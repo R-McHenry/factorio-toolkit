@@ -1,0 +1,9 @@
+fkp 3 chestbench_frame
+e r medium-electric-pole 107,3
+e a medium-electric-pole 111,10
+e b medium-electric-pole 111,15
+e q medium-electric-pole 113,88
+e t medium-electric-pole 121,85
+w 0 copper r a
+w 0 copper a b
+w 0 copper q t

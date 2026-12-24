@@ -3,3 +3,16 @@ area box -60,-100,320,260
 inst t literal origin 0,0 rot 0
 cover power
 cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 +power/p2
+w 0 copper +power/p2 +power/p3
+w 0 copper +power/p3 +power/p4
+w 0 copper +power/p4 +stands/p48
+w 0 copper +stands/p43 +stands/p48
+e +power/p0 medium-electric-pole 111,11 power=0
+e +power/p1 medium-electric-pole 103,12 power=0
+e +power/p2 medium-electric-pole 94,12 power=0
+e +power/p3 medium-electric-pole 85,12 power=0
+e +power/p4 medium-electric-pole 76,12 power=0
+e +stands/p43 small-electric-pole 67,3
+e +stands/p48 small-electric-pole 69,10

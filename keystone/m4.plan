@@ -1,5 +1,5 @@
 # M4 from ghosts, on M3: rocket parts at 0.3 a second each, robots, and the silo last, since its parts are made here.
-from m3
+from m3b
 decon 163,57,163,57                       # for the coal's splitter
 paste out/m4_frame.fkp @0,0 ghosts force
 [ r: paste out/m4_ports.fkp @0,0 ghosts force
@@ -23,22 +23,25 @@ paste out/m4_frame.fkp @0,0 ghosts force
   paste out/siloworks_frame.fkp @0,0 ghosts
   y: paste out/siloworks.fkp @0,0 ghosts
   when built y and have stone-brick >= 500
-  carry stone-brick 250 in @59,33 --name iron-chest
-  carry stone-brick 250 in @69,29 --name iron-chest
-  carry iron-ore 50 in @59,33 --name iron-chest
-  carry iron-ore 50 in @69,29 --name iron-chest
+  carry stone-brick 250 in @59,37 --name steel-chest
+  carry stone-brick 250 in @69,33 --name steel-chest
+  at +4m                                    # one load at a time into a chest
+  carry iron-ore 50 in @59,37 --name steel-chest
+  carry iron-ore 50 in @69,33 --name steel-chest
   when have steel-plate >= 1000
-  carry steel-plate 500 in @69,32 --name iron-chest
-  carry steel-plate 500 in @69,33 --name iron-chest
+  carry steel-plate 500 in @69,36 --name steel-chest
+  carry steel-plate 500 in @69,37 --name steel-chest
   when have pipe >= 100
-  carry pipe 100 in @69,34 --name iron-chest
+  carry pipe 100 in @69,38 --name steel-chest
 ]
 [ when built m and built y
   paste out/m4_tap.fkp @0,0 ghosts
+  at +2m
   when have electric-engine-unit >= 200
-  carry electric-engine-unit 200 in @69,34 --name iron-chest
+  carry electric-engine-unit 200 in @69,38 --name steel-chest
+  at +2m
   when have processing-unit >= 200
-  carry processing-unit 200 in @69,34 --name iron-chest
+  carry processing-unit 200 in @69,38 --name steel-chest
   when made rocket-silo >= 1
   save m4s
 ]

@@ -1,0 +1,9 @@
+fkp 3 chestbench
+area box -60,-100,320,260
+inst o literal origin 0,0 rot 0
+inst t literal origin 0,0 rot 0
+inst w literal origin 0,0 rot 0
+cover power
+cover stands
+e t/2 passive-provider-chest 120,84
+e t/h inserter 120,85 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"advanced-circuit","type":"item"}}'

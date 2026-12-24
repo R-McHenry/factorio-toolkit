@@ -1,0 +1,13 @@
+fkp 3 chestbench
+area box -60,-100,320,260
+inst o literal origin 0,0 rot 0
+inst t literal origin 0,0 rot 0
+inst w literal origin 0,0 rot 0
+cover power
+cover stands
+e w/1 inserter 114,13 E
+e w/3 inserter 112,15
+e w/5 inserter 110,16 W
+e w/a assembling-machine-2 112,13 recipe=steel-chest
+e w/b assembling-machine-2 112,17 recipe=passive-provider-chest
+e w/i iron-chest 109,16

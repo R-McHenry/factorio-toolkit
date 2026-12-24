@@ -1,0 +1,5 @@
+# written by a make script
+p: inserter 110,18 E
+passive-provider-chest 109,18
+s: inserter 110,13 E
+passive-provider-chest 109,13

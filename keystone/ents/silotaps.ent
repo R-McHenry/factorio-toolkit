@@ -1,5 +1,5 @@
 # written by a make script
 brick: inserter 99,85 E
 passive-provider-chest 98,85
-steel: inserter 114,94 W
-passive-provider-chest 115,94
+steel: inserter 114,8 E
+passive-provider-chest 113,8

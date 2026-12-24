@@ -3,34 +3,33 @@ area box -60,-100,320,260
 inst w literal origin 0,0 rot 0
 cover power
 cover stands
-e w/2 fast-inserter 60,33 W
-e w/4 fast-inserter 64,33 W
-e w/6 fast-inserter 68,29 E
-e w/8 fast-inserter 66,31
-e w/11 fast-inserter 68,32 E
-e w/13 fast-inserter 68,33 E
-e w/15 fast-inserter 68,34 E
-e w/16 inserter 66,35
-e w/18 pipe 65,23
-e w/19 pipe 65,24
-e w/20 pipe 65,25
-e w/21 pipe 65,26
-e w/22 pipe 62,26
-e w/23 pipe 63,26
-e w/24 pipe 64,26
-e w/25 pipe 66,26
-e w/26 pipe 66,27
-e w/27 pipe 62,27
-e w/28 pipe 62,28
-e w/29 pipe 62,29
-e w/30 pipe 62,30
-e w/31 pipe 62,31
-e w/k1 assembling-machine-2 62,33 recipe=concrete
-e w/k2 assembling-machine-2 66,29 recipe=concrete
-e w/o passive-provider-chest 66,36
-e w/p1 iron-chest 59,33
-e w/p3 iron-chest 69,29
-e w/q1 iron-chest 69,32
-e w/q2 iron-chest 69,33
-e w/q3 iron-chest 69,34
-e w/s assembling-machine-2 66,33 recipe=rocket-silo
+e w/2 fast-inserter 60,37 W
+e w/4 fast-inserter 64,37 W
+e w/6 fast-inserter 68,33 E
+e w/8 fast-inserter 66,35
+e w/11 fast-inserter 68,36 E
+e w/13 fast-inserter 68,37 E
+e w/15 fast-inserter 68,38 E
+e w/16 inserter 66,39
+e w/18 pipe-to-ground 65,23
+e w/19 pipe-to-ground 65,29 S
+e w/20 pipe 62,30
+e w/21 pipe 63,30
+e w/22 pipe 64,30
+e w/23 pipe 65,30
+e w/24 pipe 66,30
+e w/25 pipe 66,31
+e w/26 pipe 62,31
+e w/27 pipe 62,32
+e w/28 pipe 62,33
+e w/29 pipe 62,34
+e w/30 pipe 62,35
+e w/k1 assembling-machine-2 62,37 recipe=concrete
+e w/k2 assembling-machine-2 66,33 recipe=concrete
+e w/o passive-provider-chest 66,40
+e w/p1 steel-chest 59,37
+e w/p3 steel-chest 69,33
+e w/q1 steel-chest 69,36
+e w/q2 steel-chest 69,37
+e w/q3 steel-chest 69,38
+e w/s assembling-machine-2 66,37 recipe=rocket-silo

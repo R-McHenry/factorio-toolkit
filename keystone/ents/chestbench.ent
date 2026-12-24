@@ -1,0 +1,7 @@
+# written by a make script
+inserter 114,13 E
+a: assembling-machine-2 112,13 recipe=steel-chest
+inserter 112,15 N
+b: assembling-machine-2 112,17 recipe=passive-provider-chest
+inserter 110,16 W
+i: iron-chest 109,16

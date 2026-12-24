@@ -4,6 +4,6 @@ inst t literal origin 0,0 rot 0
 cover power
 cover stands
 e t/2 passive-provider-chest 98,85
-e t/4 passive-provider-chest 115,94
+e t/4 passive-provider-chest 113,8
 e t/brick inserter 99,85 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":520,"first_signal":{"name":"stone-brick","type":"item"}}'
-e t/steel inserter 114,94 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1050,"first_signal":{"name":"steel-plate","type":"item"}}'
+e t/steel inserter 114,8 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1050,"first_signal":{"name":"steel-plate","type":"item"}}'

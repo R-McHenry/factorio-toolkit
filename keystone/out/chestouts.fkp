@@ -1,0 +1,11 @@
+fkp 3 chestbench
+area box -60,-100,320,260
+inst o literal origin 0,0 rot 0
+inst t literal origin 0,0 rot 0
+inst w literal origin 0,0 rot 0
+cover power
+cover stands
+e o/2 passive-provider-chest 109,18
+e o/4 passive-provider-chest 109,13
+e o/p inserter 110,18 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"passive-provider-chest","type":"item"}}'
+e o/s inserter 110,13 E connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12,"first_signal":{"name":"steel-chest","type":"item"}}'

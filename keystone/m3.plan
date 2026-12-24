@@ -14,7 +14,20 @@ from m2
   when built hop and built heat
   save m0
 ]
-paste out/silotaps.fkp @0,0 ghosts          # brick and steel for the silo gather in the robots' stock from here on (make_siloworks.py)
+[ decon 19,0,19,0                          # chests: the bench that makes them (make_chestbench.py) starts from the yard's idle one
+  paste out/chestbench_frame.fkp @0,0 ghosts
+  b: paste out/chestbench.fkp @0,0 ghosts
+  c: paste out/chesttap.fkp @0,0 ghosts
+  when built b and built c and have advanced-circuit >= 14
+  carry electronic-circuit 42 in @109,16 --name iron-chest
+  at +1m                                    # a second load for the same chest takes the first one's place while that is under way
+  carry advanced-circuit 14 in @109,16 --name iron-chest
+  when made passive-provider-chest >= 2
+  carry passive-provider-chest 2 out @112,17 --name assembling-machine-2
+  u: paste out/chestouts.fkp @0,0 ghosts
+  when built u
+  paste out/silotaps.fkp @0,0 ghosts          # brick and steel for the silo gather in the robots' stock from here on (make_siloworks.py)
+]
 paste out/m3_frame.fkp @0,0 ghosts force
 [ r: paste out/m3_ports.fkp @0,0 ghosts force
   wire @298,-69 medium-electric-pole @305,-71 big-electric-pole copper      # M1's last pole to the first big one

@@ -1,0 +1,12 @@
+# Provider chests and steel chests, which the mall does not make. Steel off R1's own steel belt at 115,13, whose furnaces stand idle once the robots are made; red circuits off its belt at 120,86 into the robots' stock, green from the yard's store; robots carry both into the chest at 109,16 (one red and three green a chest).
+# It starts itself: the yard's idle provider chest from 19,0 is the tap's, and the bench's own first ones stand at its outputs.
+box (-60, -100) (320, 260)
+w = Literal<file="ents/chestbench.ent"> @(0, 0)
+t = Literal<file="ents/chesttap.ent"> @(0, 0)
+o = Literal<file="ents/chestouts.ent"> @(0, 0)
+set t/h: connect_to_logistic_network = true
+set t/h: logistic_condition = {first_signal: {type: item, name: advanced-circuit}, comparator: "<", constant: 60}
+set o/s: connect_to_logistic_network = true
+set o/s: logistic_condition = {first_signal: {type: item, name: steel-chest}, comparator: "<", constant: 12}
+set o/p: connect_to_logistic_network = true
+set o/p: logistic_condition = {first_signal: {type: item, name: passive-provider-chest}, comparator: "<", constant: 20}
