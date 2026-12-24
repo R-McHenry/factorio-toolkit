@@ -1,14 +1,17 @@
-"""fk.rail.judge: is every train net driven as its lines say (RL8, RL13, RL14, RL16)."""
+"""fk.rail.judge: is every train net driven as its lines say (RL8, RL13, RL14, RL16, RL17)."""
 from __future__ import annotations
 
 # TEST: RL13 RL14 tests/test_rails.py Judging: a rail out, a signal the wrong way, a port with no rail
 # TEST: RL16 tests/test_rails.py Judging: a stop that cannot be reached, a stop with no rail
+# TEST: RL17 tests/test_rails.py Judging: a signal half way along a bay
 
 from ..judge.table import JudgeNet
 from ..report import UNRESOLVED, Finding
 from . import ports as P
 from . import track as T
 from .drive import Ways, keeper, pairs
+
+TRAIN = 24                                              # tiles: three cars, as lay_tracks takes the longest train to be
 
 
 def judge_tracks(design, layout, cat):
@@ -61,23 +64,32 @@ def judge_tracks(design, layout, cat):
                 lines.append(f"{name}: a train can drive between them"
                              + (f", the shortest way {short:.0f} tiles" if short else ""))
     stray += _apart(design, ways, node)
-    stray += _stops(ways, layout, cat)
-    found += stray
-    return nets, found, stray, lines + [f.text() for f in stray]
+    at = _stops_at(ways, layout, cat)
+    stray += _stops(ways, at)
+    early = _early(ways, at)
+    found += stray + early
+    return nets, found, stray, lines + [f.text() for f in stray + early]
 
 
-def _stops(ways, layout, cat):
-    """RL16: every stop on one network of rails can be reached from every other."""
+def _stops_at(ways, layout, cat):
+    """{network of rails, or None: [(key of a train stop, the joint where a stopped train's front stands)]}."""
     net, at = ways.together(), {}
     for key, e in layout.entities.items():
         if e.name == "train-stop":
             x, y, d = P.centre(e, layout.node, cat)
             j = T.stop_joint(int(x), int(y), d)
             at.setdefault(net.get(min(j, j.back)), []).append((key, j))
+    return at
+
+
+def _stops(ways, at):
+    """RL16: every stop on one network of rails can be reached from every other."""
     out = [Finding("stop-off-track", key, "no rail ends or runs on beside this train stop, where the front of a stopped train "
                    "would stand (RL16)", step="judge", cls=UNRESOLVED, advice="a stop stands right of the track, as the train "
-                   "comes to it") for key, _j in at.pop(None, ())]
-    for stops in at.values():
+                   "comes to it") for key, _j in at.get(None, ())]
+    for net, stops in at.items():
+        if net is None:
+            continue
         for key, j in stops if len(stops) > 1 else ():
             seen = ways.reach(j, j.back)
             no = [k for k, to in stops if to not in seen]
@@ -86,6 +98,51 @@ def _stops(ways, layout, cat):
                                    + (f" and {len(no) - 3} more" if len(no) > 3 else "") + ", though rails join them (RL16)",
                                    step="judge", cls=UNRESOLVED, advice="a way that is missing at a junction, or a signal on one "
                                    "side of a track alone"))
+    return out
+
+
+def _early(ways, at):
+    """RL17: a train that has left the block of its stop, for which the next one is sent, and stands in that one's way."""
+    out = []
+    for net, stops in at.items():
+        for key, j in stops if net is not None and len(stops) > 1 else ():
+            others = [k for name, to in stops if name != key for k in (to, to.back)]
+            if j not in ways.reach(*others):
+                continue                                # said already (RL16)
+            worst = None
+            for first, stood in _halts(ways, j):
+                far = sum(ways.pieces[k].length for _a, _b, k in stood)
+                shut = {(b.back, a.back) for a, b, _k in stood}
+                if far >= TRAIN and (worst is None or far > worst[0]) and j not in ways.reach(*others, shut=shut):
+                    worst = far, first, stood[-1][1]
+            if worst:
+                far, first, end = worst
+                out.append(Finding("stop-free-early", key, f"the game sends the next train to {key} once the last one is past the signal "
+                                   f"at {first.x},{first.y}, and a train of {far:.0f} tiles or less can then still stand on the one way in, "
+                                   f"before the signal at {end.x},{end.y}: the two can wait for each other for good (RL17)",
+                                   step="judge", warning=True, advice="take the signals off the track between the stop and the place "
+                                   "where trains can pass each other, or make the first a chain signal"))
+    return out
+
+
+def _halts(ways, j):
+    """[(the signal that ends the block of a stop, [(joint, joint, key)])]: the pieces past that signal on which a train that
+    has left the stop can come to stand, up to the signal it waits at. A train passes a chain signal only when it may pass the
+    next one too, so it stands only behind a rail signal it has passed."""
+    out, todo, seen = [], [(s, None, False, ()) for s in (j, j.back)], set()
+    while todo:
+        at, first, may, past = todo.pop()
+        if (at, first, may) in seen or ways.shut(at):
+            continue
+        seen.add((at, first, may))
+        sig = ways.signal(at)
+        if sig:
+            if may:
+                out.append((first, past))
+                continue
+            first, may = first or at, ways.kind[sig] == "rail-signal"
+        for to, k in ways.on.get(at, ()):
+            todo.append((to, first, may, past + ((at, to, k),) if first else ()))
     return out
 
 

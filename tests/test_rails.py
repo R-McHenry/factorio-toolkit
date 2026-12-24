@@ -440,6 +440,24 @@ class Junctions(unittest.TestCase):
         self.assertEqual(pairs(t, "b"), (6, 3, 3, 2))
         self.assertEqual(pairs(t, "o")[:2], (4, 2))
 
+    def test_RL10_RL15_branches_opposite_each_other_or_apart(self):
+        """As many pairs of ways either way, and one design for all that are alike."""
+        d, t = self.lib("import Branches, Forks, Ends from \"rail.fk\"\na = Branches @(0, 0)\nb = Branches<len=36, south=21> @(100, 0)\n"
+                        "c = Forks @(200, 0)\ne = Ends @c.e by w\nf = Forks @(1, 102, rot 1)\n")
+        self.assertEqual([pairs(t, n)[:3] for n in "abcfe"], [(12, 15, 15), (12, 15, 15), (12, 8, 8), (12, 8, 8), (6, 0, 0)])
+
+    def test_RL15_the_example_tree(self):
+        d = elaborate(os.path.join(HERE, "examples", "rails", "tree.fk"))
+        from unittest import mock
+        from fk.rail import lay as L
+        L._KEPT.clear()
+        with mock.patch.object(L, "design_junction", wraps=L.design_junction) as made:
+            t = lay_tracks(d, d.layout)
+        self.assertEqual(made.call_count, 3)                    # Forks, Ends, Split: twelve of them stand
+        got = verdict(d, t.layout)
+        self.assertTrue(got.verdict.complete)
+        self.assertEqual(only(got, "stop-free-early"), [])
+
     def test_RL10_ports_anywhere_on_the_edge(self):
         d, t = lay("""module Two box (0, -1) (89, 46) {
   plug w: Road @(0, 26, w)
@@ -645,6 +663,29 @@ c = Bay @h.s by line
         f = only(verdict(d, t.layout.with_entities(remove=at)), "stop-cut-off")
         self.assertEqual([g.where for g in f], ["b/s/stop"])
         self.assertIn("to a/s/stop, c/s/stop", f[0].msg)
+
+    def test_RL17_a_signal_half_way_along_a_bay(self):
+        """The game frees a stop once its train is out of the stop's block: a signal in the bay ends that block too soon."""
+        d, t = lay("import Ends, Station from \"rail.fk\"\nh = Ends @(0, 0)\na = Station<name=\"A\", n=40> @h.w by line\n"
+                   "b = Station<name=\"B\"> @h.n by line\nc = Station<name=\"C\"> @h.s by line\n")
+        early = lambda layout: only(verdict(d, layout), "stop-free-early")                              # noqa: E731
+        self.assertEqual(early(t.layout), [])
+        way = [P.leaves(d.rail_ports["a.line"], d.root).back]
+        W = Ways(t.layout, CAT)
+        for _ in range(20):
+            way.append(W.on[way[-1]][0][0])
+
+        def at(j, *names):
+            places = (T.signal(j), T.signal(j.back, facing=True))
+            return t.layout.with_entities(add=[t.layout.entity(f"x/{i}", n, *CAT.origin_of(n, *p), p[2])
+                                               for i, (n, p) in enumerate(zip(names, places))])
+        f, = early(at(way[-1], "rail-signal", "rail-signal"))
+        self.assertIn("a train of 40 tiles or less", f.msg)
+        self.assertTrue(f.warning)
+        self.assertEqual(f.where, next(k for k, e in t.layout.entities.items() if e.name == "train-stop" and k.startswith("a/")))
+        self.assertTrue(verdict(d, at(way[-1], "rail-signal", "rail-signal")).verdict.complete)         # a warning
+        self.assertEqual(early(at(way[-1], "rail-signal", "rail-chain-signal")), [])                    # it leaves whole, or stays
+        self.assertEqual(early(at(way[8], "rail-signal", "rail-signal")), [])                           # its tail stays behind
 
     def test_RL16_a_stop_with_no_rail_beside_it(self):
         d, t = lay("module M box (0, 0) (9, 9) {\n  s = Literal<file=\"stop.ent\"> @(0, 0)\n}\nm = M @(0, 20)\n"

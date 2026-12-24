@@ -15,12 +15,14 @@ class Ways:
 
     def __init__(self, layout, cat):
         self.pieces, self.on, self.signals = {}, {}, {}
+        self.kind = {}                                  # key of a signal -> its name
         node = layout.node
         for key, e in layout.entities.items():
             if cat.is_rail(e.name):
                 self.lay(key, P.piece_of(e, node, cat))
             elif e.name in SIGNALS:
                 self.signals[P.centre(e, node, cat)] = key
+                self.kind[key] = e.name
 
     def lay(self, key, p):
         try:
@@ -70,14 +72,14 @@ class Ways:
         return None, min(stuck, key=lambda s: (math.hypot(s[0].x - b.x, s[0].y - b.y), s[0]))[1]
 
 
-    def reach(self, *starts):
-        """Every joint a train can come to from these, as it crosses it."""
+    def reach(self, *starts, shut=()):
+        """Every joint a train can come to from these, as it crosses it, by no step (joint, joint) of ``shut``."""
         seen, todo = set(starts), list(starts)
         for j in todo:
             if self.shut(j):
                 continue
             for to, _k in self.on.get(j, ()):
-                if to not in seen:
+                if to not in seen and (j, to) not in shut:
                     seen.add(to)
                     todo.append(to)
         return seen

@@ -141,10 +141,14 @@ A module of your own is a box, its rail ports and what it owes:
   `in`, `home = Unload<name="Steel", item=iron-ore> ...` a belt port `out`: `net ore: home.out -> smelter.ore`. The
   trains are plan lines (fk help plan), and fk oracle measure --put "at=Mine to=Mine:full+20s,Steel:empty+20s" measures
   the design's rates with them running. One train LCL carries about 8 a second over a short road.
-- `Stack<cell=Fork, n=4> @s.line by w` is a row of four side tracks; a Station stands by `row[k].s`.
+- `Stack<cell=Fork, n=4> @s.line by w` is a row of four side tracks; a Station stands by `row[k].s`. Branches (off a road)
+  and Forks (off one track) have a branch on each side, opposite each other or apart; Ends parts one track in two.
+- Where trains wait decides how many can run. The least track for its traffic is a tree: groups of up to six stations, each
+  on one track with nowhere to wait, and a stretch of road between the groups (examples/rails/tree.fk).
+- The track to a stop is one block, however long. A signal half way along frees the stop for the next train too soon.
 - Rails you bring are a Literal. A port at an angle such as `ne` and raised rails are not supported yet.
-- examples/rails: network.fk is a T with three stations, sidings.fk a highway with side roads, ore.fk a mine and a
-  smelter with ore going by train; SPEC.md part 21 says the rest.
+- examples/rails: network.fk is a T with three stations, sidings.fk a highway with side roads, tree.fk two groups of
+  six stations with one place to wait, ore.fk a mine and a smelter with ore going by train; SPEC.md part 21 says the rest.
 
 Many of one: `row = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal,
 out=iron-plate, n=7, along=p_out> @(-30, 12)`; row[0] is the first cell, row[-1] the last.

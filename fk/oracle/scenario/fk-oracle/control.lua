@@ -43,13 +43,14 @@ local function feed_lanes()
 end
 
 -- The trains of a test (O9). Each is sent to a stop with room for it, one of them at random; when it has stood there its
--- time it is sent on. A stop is taken from when a train is sent to it until that train is out of it again, as the game keeps it. A stop it has no way to is noted and not tried again from there. How long it is in each state is counted
--- at the tick it changes, and so is each arrival.
+-- time it is sent on. A stop is taken from when a train is sent to it until the whole train is out of the block of rails its
+-- stop is in, as the game counts it (RL17). A stop it has no way to is noted and not tried again from there. How long it is
+-- in each state is counted at the tick it changes, and so is each arrival.
 local function out_of(r)
-  local p, far = r.left.pos, 7 * #r.train.carriages
-  for _, c in ipairs(r.train.carriages) do
-    local x, y = c.position.x - p.x, c.position.y - p.y
-    if x * x + y * y < far * far then return false end
+  local rail = r.left.stop.valid and r.left.stop.connected_rail
+  if not rail then return true end
+  for _, e in pairs(r.train.get_rails()) do
+    if e.is_rail_in_same_rail_block_as(rail) then return false end
   end
   return true
 end
@@ -84,7 +85,7 @@ local function send_trains()
       else
         r.to = names[d.dice(#names)]
         room[r.to] = room[r.to] - 1
-        r.left = {name = r.at, pos = r.stood}
+        r.left = {name = r.at, stop = r.stood}
         if r.none then r.idle = r.idle + now - math.max(r.none, d.from); r.none = nil end
         r.due = nil
         r.train.schedule = {current = 1, records = {{station = r.to, wait_conditions = {{type = "time", ticks = 4000000, compare_type = "and"}}}}}
@@ -106,7 +107,7 @@ script.on_event(defines.events.on_train_changed_state, function(e)
   r.spent[r.state] = (r.spent[r.state] or 0) + e.tick - math.max(r.since, d.from)
   r.state, r.since = e.train.state, e.tick
   if r.state == defines.train_state.wait_station and e.train.station then
-    r.at, r.stood = e.train.station.backer_name, e.train.station.position
+    r.at, r.stood = e.train.station.backer_name, e.train.station
     r.due = e.tick + d.wait
     d.arrivals[#d.arrivals + 1] = {i = r.i, tick = e.tick, stop = r.at}
   elseif r.state == defines.train_state.no_path and r.to ~= r.at then

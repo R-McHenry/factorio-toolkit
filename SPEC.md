@@ -578,8 +578,8 @@ Rails stand on a grid of their own, of two tiles: part 21.
   The report is part of the measurement and is printed with it.
 - **O9.** The oracle runs trains on a layout: so many, made of the carriages the call names, each from a stop of its
   own. A train is sent to one of the stops that have room for it, stands there for the seconds asked, and is sent on; a stop
-  is taken until its train is out of it. The result counts the arrivals at each stop and a minute, and says for what share of the
-  time the trains drove, were held at a signal, stood at a stop or had no free stop to go to. A train that stands for good, a stop
+  is taken until its train is out of its block, as in the game (RL17). The result counts the arrivals at each stop and a
+  minute, and says for what share of the time the trains drove, were held at a signal, stood at a stop or had no free stop to go to. A train that stands for good, a stop
   no train came to and two stops with no way between them are findings. These trains carry nothing. A measurement (O2)
   may run with trains as well, each in the words that ask a game for one: what they carry between stations is then in the
   figures, and the result says what each train does.
@@ -1765,3 +1765,7 @@ ports at an angle to their edge.
   already.
 - **RL16.** Every train stop that rails join to others can be reached from each of them, by a train that may leave its
   stop either way; one that cannot is a finding with the stops it is cut off from, as is a stop with no rail beside it.
+- **RL17.** The game counts a train at its stop, and against the stop's limit, until the whole train has left the block of
+  rails the stop is in, and no longer. So the track the toolkit lays to a stop is one block. Where a train that has left that
+  block can still come to stand on the one way in to the stop, the next train is sent while it is in the way, and the two can
+  wait for each other for good: a warning names the stop, the two signals and the longest train that can stand there.

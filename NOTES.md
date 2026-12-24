@@ -5829,6 +5829,16 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
 - **`measure(trains=...)`:** `examples/rails/ore.fk` at 8 ore a second gets 8.000 with one train; at 15 asked one train gives 11.7. Two trains between two
   stops of one place each carry nothing: neither can leave first. `put` says so.
 - **`fk draw`** (V10) is a plan and not a picture: SVG, stdlib only, no game. `fk picture` stays the game's own graphics.
+- **When the game frees a stop** (RL17). A train counts at its stop until no rail under it is in the block of the stop's rail: 4,010 looks at trains
+  leaving bays of 28 to 260 tiles, no difference. In a bay of one block the slot is kept, whatever the length; with a signal half way the next train was
+  sent, and the two stood nose to nose for good. The dispatcher of O9 went by distance and now goes by the block. The judge only warns: with room to
+  pass further on it may go well for a long time.
+- **Branches, Forks, Ends, `examples/rails/tree.fk`**: the tree of `workbench/networks/tree` from library modules. On that bench 33.9 trips a minute (sd 0.5,
+  8 trains) on 1143 tiles, the hand-tuned one 34.1 (0.9) on 1167. The study needed opposite branches to stand 4 to 8 tiles apart for 15 pairs of ways at once and got none
+  with a loading station opposite an unloading one; the designer finds all 15 at any distance, both ways. Every pair of five such modules
+  was driven in the game: as the design says.
+- **The designer tries the next best** where the signals of the best shapes get in each other's way (`junction.TRIES`). One module of 24 had come out as a single block
+  (0 pairs of 15). Copies with different neighbours share one design now: a network of 24 stations is laid in 2 s, before 7.
 - **A road may run at 22.5 degrees** (`route.PAIR`): two tracks 4.47 tiles apart there, the one spacing the grid allows. Of 24 crowded fields
   the router now solves 22, before 21, and each of those 21 costs 0.8 to 9.4% less; it takes about 1.7 times as long, 3 s at the most.
   A search that found its own double-track parts (185 of them, `workbench/modroute`) had shown what there was to gain.

@@ -20,6 +20,7 @@ from .signals import Yard, inner, overlaps
 
 SPREAD = (0, 2, -2, 4, -4)      # how far a lane may be moved aside before the ways cross, in tiles, to the right
 MOST = 48                       # shapes of one way that are looked at, the shortest first
+TRIES = 60                      # choices, the best first, whose signals are placed until one keeps the pairs it promises
 ALL = 400                       # combinations of shapes that are all looked at
 STARTS = ((0, 0), (2, 0), (2, 2), (4, 0), (4, 4))       # where the search starts: how far straight and left ways, and right turns, are moved
 
@@ -111,6 +112,7 @@ class _Search:
         self.kinds = {}                                             # kind of way -> the names of its ways
         self.drawn = {}                                             # (name, steps) -> (pieces, joints)
         self.score, self.over, self.shared = {}, {}, {}
+        self.looked = {}                                            # steps of a choice -> (its score, the choice)
         by, back = {}, {}
         for w in ways:                                              # a track used both ways is one track
             twin = next((o for o in ways if (o.a, o.b) == (w.b.back, w.a.back)), None)
@@ -169,6 +171,7 @@ class _Search:
                 return None
             y = self.yard(choice)
             self.score[key] = len(y.together(y.places)), short, rails
+            self.looked[key] = self.score[key], choice
         return self.score[key]
 
     def apart(self, choice):
@@ -202,32 +205,28 @@ class _Search:
         return best, choice
 
     def run(self):
-        found = {}
         if math.prod(len(fit) for _h, fit, _names in self.kinds.values()) <= ALL:
             top = -1, 0, 0
             for c in itertools.product(*(fit for _h, fit, _names in self.kinds.values())):
                 c = dict(zip(self.kinds, c))
-                v = self.value(c, (top[0] - 1, 0, 0) if top[0] > 0 else (-1, 0, 0))
-                if v is not None:
-                    found[tuple(s.steps for s in c.values())] = v, c
-                    top = max(top, v)
-        for wide, right in STARTS if not found else ():
+                top = max(top, self.value(c, (top[0] - 1, 0, 0) if top[0] > 0 else (-1, 0, 0)) or top)
+        for wide, right in STARTS if not self.looked else ():
             start = {}
             for i, (h, fit, _names) in self.kinds.items():
                 want = -wide if h == 12 else right if h == 4 else wide
                 start[i] = next((s for s in fit if s.spread == want), fit[0])
-            v, c = self.climb(start)
-            found[tuple(c[i].steps for i in self.kinds)] = v, c
-        best = None
-        for v, c in sorted(found.values(), key=lambda vc: vc[0], reverse=True):
-            if best is not None and v[0] <= best[0][0]:
+            self.climb(start)
+        best, tries = None, 0
+        for v, c in sorted(self.looked.values(), key=lambda vc: vc[0], reverse=True):
+            if best is not None and (v[0] <= best[0][0] or tries >= TRIES):
                 break                                               # it cannot have more pairs than cutting everywhere gives
+            tries += 1
             y = self.yard(c)
             ways = {w.name: y.shortest(w.a, w.b) for w in self.ways}
             if ways != y.ways:                                      # a train takes the shortest way there is, by whosever track
                 y = Yard(y.pieces, ways, self.held, self.free)
             lights, pairs = inner(y)
-            v = len(pairs), *self.value(c)[1:]
+            v = len(pairs), *v[1:]
             if best is None or v > best[0]:
                 best = v, y, lights, tuple(pairs)
         _v, y, lights, pairs = best

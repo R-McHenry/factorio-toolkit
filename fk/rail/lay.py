@@ -397,14 +397,16 @@ def _in_frame(k, ways, blocked, held, free):
     js = [T.turned(j, -k) for w in ways for j in (w.a, w.b)]
     dx, dy = min(j.x for j in js) // 2 * 2, min(j.y for j in js) // 2 * 2
     xs, ys = [c[0] for c in free], [c[1] for c in free]
-    near = {(x, y) for x, y in blocked if min(xs) - 8 <= x <= max(xs) + 8 and min(ys) - 8 <= y <= max(ys) + 8} if free else blocked
+    if free:                                                # the ring round the box is shut for all: what lies past it is no part of it
+        x0, x1, y0, y1 = min(xs) - 3, max(xs) + 3, min(ys) - 3, max(ys) + 3
+        blocked = {(x, y) for x, y in blocked if x0 <= x <= x1 and y0 <= y <= y1}
     inward = lambda j: T.Joint(*(v - o for v, o in zip(T.turned(j, -k), (dx, dy, 0))))                  # noqa: E731
     cells = lambda cs: frozenset((x - dx, y - dy) for x, y in T.turned_cells(cs, -k))                   # noqa: E731
 
     def place(at):
         x, y = T.turn(at[0], at[1], -k)
         return x - dx, y - dy, (at[2] - 4 * k) % 16
-    data = (tuple(Way(w.name, inward(w.a), inward(w.b)) for w in ways), cells(near),
+    data = (tuple(Way(w.name, inward(w.a), inward(w.b)) for w in ways), cells(blocked),
             {inward(j): [place(at) for at in ats] for j, ats in held.items()}, cells(free))
     from ..compile import content, context
     key = content.key("junction", content.code_key(), *data)
