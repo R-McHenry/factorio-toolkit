@@ -13,3 +13,6 @@ for l in t[i:j]:
     for n in "234":
         if f"pad=-10,-42 trip={n}" in l: out += lend(n)
 open(H + "/m7_bench.plan", "w").write("\n".join(out + ["on parts repeat 1m when time > 0 do game --file lua/rockets.lua"] + t[j:]))
+# the same from the save m7ready of that bench: rounds and guns aboard, the ship over Nauvis; the spider lies in a pod at home (a rehearsal's mishap) and is unfolded first
+b = "\n".join(out + ["on parts repeat 1m when time > 0 do game --file lua/rockets.lua"] + t[j:]).split("\n"); k = next(i for i, l in enumerate(b) if l.startswith("[ when research physical"))
+b[k] = "[ at +10s"; open(H + "/m7_late.plan", "w").write("\n".join(["# bench: the landing alone, from m7ready (written by lab/m7bench.py)", "from m7ready", "game --file spider.lua deploy surface=nauvis x=0 y=-10 radius=6 label=kit-spider"] + b[k:]).replace("  at +5m\n  at +2m\n  game --file spider.lua trash unrequested=yes", "  at +9m\n  game --file spider.lua trash unrequested=yes", 1).replace("firearm-magazine=750", "firearm-magazine=630"))

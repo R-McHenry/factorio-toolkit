@@ -98,6 +98,7 @@ def district(name, box, stands, parts, src=None, params=None, research="none", t
     off = frozenset(((rect(x0 - 12, y0 - 12, x1 + 12, y1 + 12) - rect(*box)) | stands.cells | HARD | set(keep)) - mine)
     # nothing goes where no roboport builds: 55 cells from one that stands, or that this district brings
     ports = {tuple(l.xy(e)) for l in [base] + [r.layout for r in stands.readings] for e in l.entities.values() if e.name == "roboport"}
+    ports |= {(l.xy(e)[0] + dx, l.xy(e)[1] + dy) for l, (dx, dy) in others for e in l.entities.values() if e.name == "roboport"}
     far = {c for c in rect(*box) if not built_from(ports, c)}
     if mine & far: print("  OUTSIDE every port's reach:", sorted(mine & far)[:8])
     off = off | (far - mine)
@@ -146,7 +147,7 @@ def district(name, box, stands, parts, src=None, params=None, research="none", t
     odd = strangers(lay, [r.layout for r in stands.readings], joins)
     if odd: print("  PIPES THAT MEET STANDING ONES (say which are meant with joins=):", odd[:10])
     print(f"{name}: {len(lay.entities)} pieces;", "clean" if not say else f"{len(say)} findings")
-    for f in sorted(say, key=lambda f: ("unrouted", "no-route", "partly-connected", "short", "leak").index(f.code) if f.code in ("unrouted", "no-route", "partly-connected", "short", "leak") else -1)[:15]: print("   ", f.code, f.where, f.msg[:220])
+    for f in sorted(say, key=lambda f: ("unrouted", "no-route", "partly-connected", "short", "leak").index(f.code) if f.code in ("unrouted", "no-route", "partly-connected", "short", "leak") else 9)[:15]: print("   ", f.code, f.where, f.msg[:220])
     return d, lay
 
 SIDE = {(1, 0): "E", (-1, 0): "W", (0, 1): "S", (0, -1): "N"}

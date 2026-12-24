@@ -1,9 +1,9 @@
 fkp 3 arms_bricks
 e a electric-mining-drill 67,-12 E
 e b electric-mining-drill 72,-12 W
-e f steel-furnace 69,-12
+e f steel-furnace 70,-11
 e c inserter 69,-10 S
-e l long-handed-inserter 70,-10 N
+e l long-handed-inserter 70,-10 N use_filters=true filters='[{"index":1,"name":"stone-brick","quality":"normal","comparator":"="}]'
 e p medium-electric-pole 71,-10
 e q medium-electric-pole 74,-11
 e t67 transport-belt 67,-9 E

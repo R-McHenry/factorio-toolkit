@@ -11,7 +11,7 @@ ent("m8_ports" + TAG, PIECES)
 if __name__ == "__main__":
     keep = set().union(*(cells(read_layout(os.path.join(OUT, n + ".fkp"))) for n in M3)) | {(x + i, y + j) for x, y in GUARD for i in range(-1, 9) for j in range(-1, 7)}
     if TAG: open(os.path.join(HERE, "m8" + TAG + ".fk"), "w").write(open(os.path.join(HERE, "m8.fk")).read().replace("ents/m8_ports.ent", f"ents/m8_ports{TAG}.ent"))
-    d, lay = district("m8" + TAG, box=(385, -148, 570, -40), stands=Stands("m1.json"), keep=keep, research=["logistics", "advanced-material-processing", "electric-energy-distribution-1", "automation-2", "fast-inserter", "rocket-silo"], hands=("inserter", "long-handed-inserter", "fast-inserter"),
+    d, lay = district("m8" + TAG, box=(385, -148, 570, -40), stands=Stands("m1.json"), keep=keep, others=[(read_layout(os.path.join(OUT, "m3_ports.fkp")), (0, 0))], research=["logistics", "advanced-material-processing", "electric-energy-distribution-1", "automation-2", "fast-inserter", "rocket-silo"], hands=("inserter", "long-handed-inserter", "fast-inserter"),
         parts={"m8_ports" + TAG: ["ports"], "m8_mine" + TAG: ["m1", "m2", "m3", "m4", "k"], "m8" + TAG: []})
     # the poles of the drills the compile leaves dark: in the gaps between the cells of each Mine, wired to those it placed
     base = read_layout(os.path.join(OUT, "m8_frame.fkp")); have = {tuple(base.xy(e)): e.name for e in base.entities.values() if is_pole(e)}

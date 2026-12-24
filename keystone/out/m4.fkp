@@ -1209,26 +1209,25 @@ e ~ac/p8 pipe 254,166 W net=ac
 e ~ac/p9 pipe 254,144 W net=ac
 e ~ac/p10 pipe 253,144 W net=ac
 e ~ac/p11 pipe 253,143 W net=ac
-e ~b3|k2/b0 transport-belt 168,140 E net=b3|k2
-e ~b3|k2/b1 transport-belt 169,140 E net=b3|k2
-e ~b3|k2/b2 transport-belt 170,140 E net=b3|k2
-e ~b3|k2/b3 transport-belt 171,140 E net=b3|k2
-e ~b3|k2/b4 transport-belt 172,140 S net=b3|k2
-e ~b3|k2/b5 transport-belt 172,141 S net=b3|k2
-e ~b3|k2/b6 transport-belt 172,142 S net=b3|k2
-e ~b3|k2/b7 transport-belt 172,143 S net=b3|k2
-e ~b3|k2/b8 transport-belt 172,144 S net=b3|k2
-e ~b3|k2/b9 transport-belt 172,145 S net=b3|k2
-e ~b3|k2/b10 transport-belt 172,153 E net=b3|k2
-e ~b3|k2/b11 transport-belt 179,153 E net=b3|k2
-e ~b3|k2/b12 transport-belt 171,153 S net=b3|k2
-e ~b3|k2/b13 transport-belt 171,154 S net=b3|k2
-e ~b3|k2/b14 transport-belt 171,155 S net=b3|k2
-e ~b3|k2/b15 transport-belt 171,156 S net=b3|k2
-e ~b3|k2/b16 transport-belt 171,157 S net=b3|k2
-e ~b3|k2/b17 transport-belt 171,164 E net=b3|k2
-e ~b3|k2/b18 transport-belt 172,164 E net=b3|k2
-e ~b3|k2/b19 transport-belt 179,164 E net=b3|k2
+e ~b3|k2/b0 transport-belt 172,140 S net=b3|k2
+e ~b3|k2/b1 transport-belt 172,141 S net=b3|k2
+e ~b3|k2/b2 transport-belt 172,142 S net=b3|k2
+e ~b3|k2/b3 transport-belt 172,143 S net=b3|k2
+e ~b3|k2/b4 transport-belt 172,144 S net=b3|k2
+e ~b3|k2/b5 transport-belt 172,145 S net=b3|k2
+e ~b3|k2/b6 transport-belt 172,146 S net=b3|k2
+e ~b3|k2/b7 transport-belt 172,153 E net=b3|k2
+e ~b3|k2/b8 transport-belt 173,153 E net=b3|k2
+e ~b3|k2/b9 transport-belt 174,153 E net=b3|k2
+e ~b3|k2/b10 transport-belt 175,153 E net=b3|k2
+e ~b3|k2/b11 transport-belt 176,153 E net=b3|k2
+e ~b3|k2/b12 transport-belt 177,153 E net=b3|k2
+e ~b3|k2/b13 transport-belt 179,153 E net=b3|k2
+e ~b3|k2/b14 transport-belt 179,154 S net=b3|k2
+e ~b3|k2/b15 transport-belt 179,155 S net=b3|k2
+e ~b3|k2/b16 transport-belt 179,156 S net=b3|k2
+e ~b3|k2/b17 transport-belt 179,157 S net=b3|k2
+e ~b3|k2/b18 transport-belt 179,164 E net=b3|k2
 e ~b3|k2/lb0 transport-belt 158,140 E net=b3
 e ~b3|k2/lb1 transport-belt 158,93 S net=b3
 e ~b3|k2/lb2 transport-belt 158,94 S net=b3
@@ -1251,14 +1250,8 @@ e ~b3|k2/lb18 transport-belt 158,116 S net=b3
 e ~b3|k2/lb19 transport-belt 158,117 S net=b3
 e ~b3|k2/lb20 transport-belt 158,124 S net=b3
 e ~b3|k2/lb21 transport-belt 158,125 S net=b3
-e ~b3|k2/lb22 transport-belt 158,126 S net=b3
-e ~b3|k2/lb23 transport-belt 158,127 S net=b3
-e ~b3|k2/lb24 transport-belt 158,128 S net=b3
-e ~b3|k2/lb25 transport-belt 158,129 S net=b3
-e ~b3|k2/lb26 transport-belt 158,130 S net=b3
-e ~b3|k2/lb27 transport-belt 158,137 S net=b3
-e ~b3|k2/lb28 transport-belt 158,138 S net=b3
-e ~b3|k2/lb29 transport-belt 158,139 S net=b3
+e ~b3|k2/lb22 transport-belt 158,138 S net=b3
+e ~b3|k2/lb23 transport-belt 158,139 S net=b3
 e ~b3|k2/lu0 underground-belt 159,140 E net=b3 ug=in
 e ~b3|k2/lu1 underground-belt 163,140 E net=b3 ug=out
 e ~b3|k2/lu2 underground-belt 164,140 E net=b3 ug=in
@@ -1267,70 +1260,65 @@ e ~b3|k2/lu4 underground-belt 158,97 S net=b3 ug=in
 e ~b3|k2/lu5 underground-belt 158,102 S net=b3 ug=out
 e ~b3|k2/lu6 underground-belt 158,118 S net=b3 ug=in
 e ~b3|k2/lu7 underground-belt 158,123 S net=b3 ug=out
-e ~b3|k2/lu8 underground-belt 158,131 S net=b3 ug=in
-e ~b3|k2/lu9 underground-belt 158,136 S net=b3 ug=out
-e ~b3|k2/rb0 transport-belt 166,93 S net=k2
-e ~b3|k2/rb1 transport-belt 166,94 S net=k2
-e ~b3|k2/rb2 transport-belt 166,95 S net=k2
-e ~b3|k2/rb3 transport-belt 166,96 S net=k2
-e ~b3|k2/rb4 transport-belt 166,103 S net=k2
-e ~b3|k2/rb5 transport-belt 166,104 S net=k2
-e ~b3|k2/rb6 transport-belt 166,105 S net=k2
-e ~b3|k2/rb7 transport-belt 166,106 S net=k2
-e ~b3|k2/rb8 transport-belt 166,107 S net=k2
-e ~b3|k2/rb9 transport-belt 166,108 S net=k2
-e ~b3|k2/rb10 transport-belt 166,109 S net=k2
-e ~b3|k2/rb11 transport-belt 166,110 S net=k2
-e ~b3|k2/rb12 transport-belt 166,111 S net=k2
-e ~b3|k2/rb13 transport-belt 166,112 S net=k2
-e ~b3|k2/rb14 transport-belt 166,113 S net=k2
-e ~b3|k2/rb15 transport-belt 166,114 S net=k2
-e ~b3|k2/rb16 transport-belt 166,115 S net=k2
-e ~b3|k2/rb17 transport-belt 166,116 S net=k2
-e ~b3|k2/rb18 transport-belt 166,117 S net=k2
-e ~b3|k2/rb19 transport-belt 166,124 S net=k2
-e ~b3|k2/rb20 transport-belt 166,125 S net=k2
-e ~b3|k2/rb21 transport-belt 166,126 S net=k2
-e ~b3|k2/rb22 transport-belt 166,127 S net=k2
-e ~b3|k2/rb23 transport-belt 166,128 S net=k2
-e ~b3|k2/rb24 transport-belt 166,129 S net=k2
-e ~b3|k2/rb25 transport-belt 166,130 S net=k2
-e ~b3|k2/rb26 transport-belt 166,131 S net=k2
-e ~b3|k2/rb27 transport-belt 166,132 S net=k2
-e ~b3|k2/rb28 transport-belt 166,133 S net=k2
-e ~b3|k2/rb29 transport-belt 166,134 S net=k2
-e ~b3|k2/rb30 transport-belt 166,135 S net=k2
-e ~b3|k2/rb31 transport-belt 166,136 S net=k2
-e ~b3|k2/rb32 transport-belt 166,137 S net=k2
-e ~b3|k2/rb33 transport-belt 166,138 S net=k2
-e ~b3|k2/rb34 transport-belt 166,139 S net=k2
-e ~b3|k2/rb35 transport-belt 166,140 S net=k2
-e ~b3|k2/rb36 transport-belt 166,141 E net=k2
-e ~b3|k2/rb37 transport-belt 167,141 E net=k2
-e ~b3|k2/rb38 transport-belt 168,141 net=k2
+e ~b3|k2/lu8 underground-belt 158,126 S net=b3 ug=in
+e ~b3|k2/lu9 underground-belt 158,131 S net=b3 ug=out
+e ~b3|k2/lu10 underground-belt 158,132 S net=b3 ug=in
+e ~b3|k2/lu11 underground-belt 158,137 S net=b3 ug=out
+e ~b3|k2/rb0 transport-belt 168,141 net=k2
+e ~b3|k2/rb1 transport-belt 166,93 S net=k2
+e ~b3|k2/rb2 transport-belt 166,94 S net=k2
+e ~b3|k2/rb3 transport-belt 166,95 S net=k2
+e ~b3|k2/rb4 transport-belt 166,96 S net=k2
+e ~b3|k2/rb5 transport-belt 166,103 S net=k2
+e ~b3|k2/rb6 transport-belt 166,104 S net=k2
+e ~b3|k2/rb7 transport-belt 166,105 S net=k2
+e ~b3|k2/rb8 transport-belt 166,106 S net=k2
+e ~b3|k2/rb9 transport-belt 166,107 S net=k2
+e ~b3|k2/rb10 transport-belt 166,108 S net=k2
+e ~b3|k2/rb11 transport-belt 166,109 S net=k2
+e ~b3|k2/rb12 transport-belt 166,110 S net=k2
+e ~b3|k2/rb13 transport-belt 166,111 S net=k2
+e ~b3|k2/rb14 transport-belt 166,112 S net=k2
+e ~b3|k2/rb15 transport-belt 166,113 S net=k2
+e ~b3|k2/rb16 transport-belt 166,114 S net=k2
+e ~b3|k2/rb17 transport-belt 166,115 S net=k2
+e ~b3|k2/rb18 transport-belt 166,116 S net=k2
+e ~b3|k2/rb19 transport-belt 166,117 S net=k2
+e ~b3|k2/rb20 transport-belt 166,124 S net=k2
+e ~b3|k2/rb21 transport-belt 166,125 S net=k2
+e ~b3|k2/rb22 transport-belt 166,132 S net=k2
+e ~b3|k2/rb23 transport-belt 166,133 S net=k2
+e ~b3|k2/rb24 transport-belt 166,134 S net=k2
+e ~b3|k2/rb25 transport-belt 166,135 S net=k2
+e ~b3|k2/rb26 transport-belt 166,136 S net=k2
+e ~b3|k2/rb27 transport-belt 166,137 S net=k2
+e ~b3|k2/rb28 transport-belt 166,138 S net=k2
+e ~b3|k2/rb29 transport-belt 166,139 S net=k2
+e ~b3|k2/rb30 transport-belt 166,140 S net=k2
+e ~b3|k2/rb31 transport-belt 166,141 E net=k2
+e ~b3|k2/rb32 transport-belt 167,141 E net=k2
 e ~b3|k2/ru0 underground-belt 166,97 S net=k2 ug=in
 e ~b3|k2/ru1 underground-belt 166,102 S net=k2 ug=out
 e ~b3|k2/ru2 underground-belt 166,118 S net=k2 ug=in
 e ~b3|k2/ru3 underground-belt 166,123 S net=k2 ug=out
-e ~b3|k2/s0 splitter 171,146 S net=b3|k2
-e ~b3|k2/u0 underground-belt 172,147 S net=b3|k2 ug=in
-e ~b3|k2/u1 underground-belt 172,152 S net=b3|k2 ug=out
-e ~b3|k2/u2 underground-belt 173,153 E net=b3|k2 ug=in
-e ~b3|k2/u3 underground-belt 178,153 E net=b3|k2 ug=out
-e ~b3|k2/u4 underground-belt 171,147 S net=b3|k2 ug=in
-e ~b3|k2/u5 underground-belt 171,152 S net=b3|k2 ug=out
-e ~b3|k2/u6 underground-belt 171,158 S net=b3|k2 ug=in
-e ~b3|k2/u7 underground-belt 171,163 S net=b3|k2 ug=out
-e ~b3|k2/u8 underground-belt 173,164 E net=b3|k2 ug=in
-e ~b3|k2/u9 underground-belt 178,164 E net=b3|k2 ug=out
+e ~b3|k2/ru4 underground-belt 166,126 S net=k2 ug=in
+e ~b3|k2/ru5 underground-belt 166,131 S net=k2 ug=out
+e ~b3|k2/s0 splitter 178,154 E net=b3|k2
+e ~b3|k2/u0 underground-belt 168,140 E net=b3|k2 ug=in
+e ~b3|k2/u1 underground-belt 171,140 E net=b3|k2 ug=out
+e ~b3|k2/u2 underground-belt 172,147 S net=b3|k2 ug=in
+e ~b3|k2/u3 underground-belt 172,152 S net=b3|k2 ug=out
+e ~b3|k2/u4 underground-belt 179,158 S net=b3|k2 ug=in
+e ~b3|k2/u5 underground-belt 179,163 S net=b3|k2 ug=out
 e ~b3|k2/z0 transport-belt 157,140 E net=b3
+e ~b3|k2/z1 transport-belt 168,142 net=k2
 e ~b/b0 transport-belt 157,93 S net=b
 e ~b/b1 transport-belt 157,94 S net=b
 e ~b/b2 transport-belt 157,95 S net=b
 e ~b/b3 transport-belt 157,96 S net=b
-e ~b/b4 transport-belt 157,97 S net=b
-e ~b/b5 transport-belt 157,98 S net=b
-e ~b/b6 transport-belt 157,99 S net=b
+e ~b/b4 transport-belt 157,103 S net=b
+e ~b/b5 transport-belt 157,104 S net=b
+e ~b/b6 transport-belt 157,105 S net=b
 e ~b/b7 transport-belt 157,106 S net=b
 e ~b/b8 transport-belt 157,107 S net=b
 e ~b/b9 transport-belt 157,108 S net=b
@@ -1345,135 +1333,139 @@ e ~b/b17 transport-belt 157,116 S net=b
 e ~b/b18 transport-belt 157,117 S net=b
 e ~b/b19 transport-belt 157,124 S net=b
 e ~b/b20 transport-belt 157,125 S net=b
-e ~b/b21 transport-belt 157,126 S net=b
-e ~b/b22 transport-belt 157,127 S net=b
-e ~b/b23 transport-belt 157,128 S net=b
-e ~b/b24 transport-belt 157,135 E net=b
-e ~b/b25 transport-belt 171,135 E net=b
-e ~b/b26 transport-belt 172,135 E net=b
-e ~b/b27 transport-belt 173,135 E net=b
-e ~b/b28 transport-belt 174,135 E net=b
-e ~b/b29 transport-belt 175,135 E net=b
-e ~b/b30 transport-belt 171,136 S net=b
-e ~b/b31 transport-belt 171,137 S net=b
-e ~b/b32 transport-belt 171,138 S net=b
-e ~b/b33 transport-belt 171,145 W net=b
-e ~b/b34 transport-belt 170,145 W net=b
-e ~b/b35 transport-belt 169,145 W net=b
-e ~b/b36 transport-belt 168,145 S net=b
-e ~b/b37 transport-belt 168,146 S net=b
-e ~b/b38 transport-belt 168,154 S net=b
-e ~b/b39 transport-belt 168,155 S net=b
-e ~b/b40 transport-belt 168,156 S net=b
-e ~b/b41 transport-belt 168,157 S net=b
-e ~b/b42 transport-belt 168,164 S net=b
-e ~b/b43 transport-belt 168,171 S net=b
-e ~b/b44 transport-belt 168,172 S net=b
-e ~b/b45 transport-belt 168,173 S net=b
-e ~b/b46 transport-belt 168,174 S net=b
-e ~b/b47 transport-belt 168,175 S net=b
-e ~b/b48 transport-belt 168,176 S net=b
-e ~b/b49 transport-belt 168,177 S net=b
-e ~b/b50 transport-belt 168,178 S net=b
-e ~b/b51 transport-belt 168,179 S net=b
-e ~b/b52 transport-belt 168,180 S net=b
-e ~b/b53 transport-belt 168,181 S net=b
-e ~b/b54 transport-belt 168,182 S net=b
-e ~b/b55 transport-belt 168,183 S net=b
-e ~b/b56 transport-belt 168,184 S net=b
-e ~b/b57 transport-belt 168,185 S net=b
-e ~b/b58 transport-belt 168,186 S net=b
-e ~b/b59 transport-belt 168,187 S net=b
-e ~b/b60 transport-belt 168,188 S net=b
-e ~b/b61 transport-belt 168,189 S net=b
-e ~b/b62 transport-belt 168,190 S net=b
-e ~b/b63 transport-belt 168,191 S net=b
-e ~b/b64 transport-belt 168,192 S net=b
-e ~b/b65 transport-belt 168,193 S net=b
-e ~b/b66 transport-belt 168,194 E net=b
-e ~b/b67 transport-belt 169,194 E net=b
-e ~b/b68 transport-belt 169,154 E net=b
-e ~b/b69 transport-belt 170,154 net=b
-e ~b/b70 transport-belt 170,153 net=b
-e ~b/b71 transport-belt 170,152 net=b
-e ~b/b72 transport-belt 170,151 net=b
-e ~b/b73 transport-belt 170,150 net=b
-e ~b/b74 transport-belt 170,149 E net=b
-e ~b/b75 transport-belt 171,149 E net=b
-e ~b/b76 transport-belt 172,149 E net=b
-e ~b/b77 transport-belt 173,149 E net=b
-e ~b/b78 transport-belt 174,149 E net=b
-e ~b/b79 transport-belt 175,149 E net=b
-e ~b/b80 transport-belt 176,149 E net=b
-e ~b/b81 transport-belt 177,149 E net=b
-e ~b/b82 transport-belt 178,149 E net=b
-e ~b/b83 transport-belt 179,149 E net=b
-e ~b/b84 transport-belt 180,149 E net=b
-e ~b/b85 transport-belt 181,149 E net=b
-e ~b/b86 transport-belt 182,149 E net=b
-e ~b/b87 transport-belt 183,149 E net=b
-e ~b/b88 transport-belt 184,149 E net=b
-e ~b/b89 transport-belt 185,149 E net=b
-e ~b/b90 transport-belt 186,149 E net=b
-e ~b/b91 transport-belt 187,149 E net=b
-e ~b/b92 transport-belt 188,149 E net=b
-e ~b/b93 transport-belt 189,149 E net=b
-e ~b/b94 transport-belt 190,149 E net=b
-e ~b/b95 transport-belt 191,149 E net=b
-e ~b/b96 transport-belt 192,149 E net=b
-e ~b/b97 transport-belt 193,149 E net=b
-e ~b/b98 transport-belt 194,149 E net=b
-e ~b/b99 transport-belt 195,149 E net=b
-e ~b/b100 transport-belt 196,149 E net=b
-e ~b/b101 transport-belt 197,149 E net=b
-e ~b/b102 transport-belt 198,149 E net=b
-e ~b/b103 transport-belt 199,149 E net=b
-e ~b/b104 transport-belt 200,149 E net=b
-e ~b/b105 transport-belt 201,149 E net=b
-e ~b/b106 transport-belt 202,149 E net=b
-e ~b/b107 transport-belt 203,149 E net=b
-e ~b/b108 transport-belt 204,149 E net=b
-e ~b/b109 transport-belt 205,149 E net=b
-e ~b/b110 transport-belt 206,149 E net=b
-e ~b/b111 transport-belt 207,149 E net=b
-e ~b/b112 transport-belt 208,149 E net=b
-e ~b/b113 transport-belt 209,149 E net=b
-e ~b/b114 transport-belt 210,149 E net=b
-e ~b/b115 transport-belt 211,149 E net=b
-e ~b/b116 transport-belt 212,149 E net=b
-e ~b/b117 transport-belt 213,149 E net=b
-e ~b/b118 transport-belt 214,149 E net=b
-e ~b/b119 transport-belt 215,149 E net=b
-e ~b/b120 transport-belt 216,149 E net=b
-e ~b/b121 transport-belt 217,149 E net=b
-e ~b/b122 transport-belt 218,149 E net=b
-e ~b/b123 transport-belt 219,149 E net=b
-e ~b/b124 transport-belt 220,149 E net=b
-e ~b/b125 transport-belt 221,149 E net=b
-e ~b/b126 transport-belt 222,149 E net=b
-e ~b/b127 transport-belt 229,149 E net=b
-e ~b/b128 transport-belt 230,149 E net=b
-e ~b/b129 transport-belt 231,149 E net=b
-e ~b/b130 transport-belt 232,149 E net=b
-e ~b/b131 transport-belt 233,149 E net=b
-e ~b/b132 transport-belt 234,149 E net=b
-e ~b/b133 transport-belt 235,149 E net=b
-e ~b/b134 transport-belt 236,149 E net=b
-e ~b/b135 transport-belt 237,149 E net=b
-e ~b/b136 transport-belt 238,149 E net=b
-e ~b/b137 transport-belt 239,149 E net=b
-e ~b/b138 transport-belt 240,149 E net=b
-e ~b/b139 transport-belt 241,149 E net=b
-e ~b/b140 transport-belt 242,149 E net=b
-e ~b/b141 transport-belt 243,149 E net=b
-e ~b/b142 transport-belt 244,149 E net=b
-e ~b/b143 transport-belt 245,149 E net=b
-e ~b/b144 transport-belt 246,149 E net=b
-e ~b/b145 transport-belt 247,149 S net=b
-e ~b/b146 transport-belt 247,150 S net=b
-e ~b/b147 transport-belt 247,151 S net=b
-e ~b/b148 transport-belt 247,152 S net=b
-e ~b/b149 transport-belt 247,153 E net=b
+e ~b/b21 transport-belt 157,126 W net=b
+e ~b/b22 transport-belt 156,126 S net=b
+e ~b/b23 transport-belt 156,127 E net=b
+e ~b/b24 transport-belt 163,127 E net=b
+e ~b/b25 transport-belt 170,127 E net=b
+e ~b/b26 transport-belt 171,127 E net=b
+e ~b/b27 transport-belt 172,127 E net=b
+e ~b/b28 transport-belt 173,127 E net=b
+e ~b/b29 transport-belt 174,127 E net=b
+e ~b/b30 transport-belt 175,127 S net=b
+e ~b/b31 transport-belt 175,135 E net=b
+e ~b/b32 transport-belt 174,135 S net=b
+e ~b/b33 transport-belt 174,136 S net=b
+e ~b/b34 transport-belt 174,137 S net=b
+e ~b/b35 transport-belt 174,138 S net=b
+e ~b/b36 transport-belt 174,139 S net=b
+e ~b/b37 transport-belt 174,140 S net=b
+e ~b/b38 transport-belt 174,141 S net=b
+e ~b/b39 transport-belt 174,142 S net=b
+e ~b/b40 transport-belt 174,143 S net=b
+e ~b/b41 transport-belt 174,144 S net=b
+e ~b/b42 transport-belt 174,145 W net=b
+e ~b/b43 transport-belt 173,145 S net=b
+e ~b/b44 transport-belt 173,150 E net=b
+e ~b/b45 transport-belt 174,150 E net=b
+e ~b/b46 transport-belt 176,150 E net=b
+e ~b/b47 transport-belt 177,150 E net=b
+e ~b/b48 transport-belt 178,150 E net=b
+e ~b/b49 transport-belt 179,150 net=b
+e ~b/b50 transport-belt 179,149 E net=b
+e ~b/b51 transport-belt 180,149 E net=b
+e ~b/b52 transport-belt 181,149 E net=b
+e ~b/b53 transport-belt 182,149 E net=b
+e ~b/b54 transport-belt 183,149 E net=b
+e ~b/b55 transport-belt 184,149 E net=b
+e ~b/b56 transport-belt 185,149 E net=b
+e ~b/b57 transport-belt 186,149 E net=b
+e ~b/b58 transport-belt 187,149 E net=b
+e ~b/b59 transport-belt 188,149 E net=b
+e ~b/b60 transport-belt 189,149 E net=b
+e ~b/b61 transport-belt 190,149 E net=b
+e ~b/b62 transport-belt 191,149 E net=b
+e ~b/b63 transport-belt 192,149 E net=b
+e ~b/b64 transport-belt 193,149 E net=b
+e ~b/b65 transport-belt 194,149 E net=b
+e ~b/b66 transport-belt 195,149 E net=b
+e ~b/b67 transport-belt 196,149 E net=b
+e ~b/b68 transport-belt 197,149 E net=b
+e ~b/b69 transport-belt 198,149 E net=b
+e ~b/b70 transport-belt 199,149 E net=b
+e ~b/b71 transport-belt 200,149 E net=b
+e ~b/b72 transport-belt 201,149 E net=b
+e ~b/b73 transport-belt 202,149 E net=b
+e ~b/b74 transport-belt 203,149 E net=b
+e ~b/b75 transport-belt 204,149 E net=b
+e ~b/b76 transport-belt 205,149 E net=b
+e ~b/b77 transport-belt 206,149 E net=b
+e ~b/b78 transport-belt 207,149 E net=b
+e ~b/b79 transport-belt 208,149 E net=b
+e ~b/b80 transport-belt 209,149 E net=b
+e ~b/b81 transport-belt 210,149 E net=b
+e ~b/b82 transport-belt 211,149 E net=b
+e ~b/b83 transport-belt 212,149 E net=b
+e ~b/b84 transport-belt 213,149 E net=b
+e ~b/b85 transport-belt 214,149 E net=b
+e ~b/b86 transport-belt 215,149 E net=b
+e ~b/b87 transport-belt 216,149 E net=b
+e ~b/b88 transport-belt 217,149 E net=b
+e ~b/b89 transport-belt 218,149 E net=b
+e ~b/b90 transport-belt 219,149 E net=b
+e ~b/b91 transport-belt 220,149 E net=b
+e ~b/b92 transport-belt 221,149 E net=b
+e ~b/b93 transport-belt 222,149 E net=b
+e ~b/b94 transport-belt 229,149 E net=b
+e ~b/b95 transport-belt 230,149 E net=b
+e ~b/b96 transport-belt 231,149 E net=b
+e ~b/b97 transport-belt 232,149 E net=b
+e ~b/b98 transport-belt 233,149 E net=b
+e ~b/b99 transport-belt 234,149 E net=b
+e ~b/b100 transport-belt 235,149 E net=b
+e ~b/b101 transport-belt 236,149 E net=b
+e ~b/b102 transport-belt 237,149 E net=b
+e ~b/b103 transport-belt 238,149 E net=b
+e ~b/b104 transport-belt 239,149 E net=b
+e ~b/b105 transport-belt 240,149 E net=b
+e ~b/b106 transport-belt 241,149 E net=b
+e ~b/b107 transport-belt 242,149 E net=b
+e ~b/b108 transport-belt 243,149 E net=b
+e ~b/b109 transport-belt 244,149 E net=b
+e ~b/b110 transport-belt 245,149 E net=b
+e ~b/b111 transport-belt 246,149 E net=b
+e ~b/b112 transport-belt 247,149 S net=b
+e ~b/b113 transport-belt 247,150 S net=b
+e ~b/b114 transport-belt 247,151 S net=b
+e ~b/b115 transport-belt 247,152 S net=b
+e ~b/b116 transport-belt 247,153 E net=b
+e ~b/b117 transport-belt 176,151 S net=b
+e ~b/b118 transport-belt 176,152 W net=b
+e ~b/b119 transport-belt 175,152 W net=b
+e ~b/b120 transport-belt 174,152 W net=b
+e ~b/b121 transport-belt 167,152 S net=b
+e ~b/b122 transport-belt 167,153 S net=b
+e ~b/b123 transport-belt 167,154 S net=b
+e ~b/b124 transport-belt 167,155 S net=b
+e ~b/b125 transport-belt 167,156 S net=b
+e ~b/b126 transport-belt 167,157 S net=b
+e ~b/b127 transport-belt 167,164 S net=b
+e ~b/b128 transport-belt 167,171 S net=b
+e ~b/b129 transport-belt 167,172 S net=b
+e ~b/b130 transport-belt 167,173 S net=b
+e ~b/b131 transport-belt 167,174 S net=b
+e ~b/b132 transport-belt 167,175 S net=b
+e ~b/b133 transport-belt 167,176 S net=b
+e ~b/b134 transport-belt 167,177 S net=b
+e ~b/b135 transport-belt 167,178 S net=b
+e ~b/b136 transport-belt 167,179 S net=b
+e ~b/b137 transport-belt 167,180 S net=b
+e ~b/b138 transport-belt 167,181 S net=b
+e ~b/b139 transport-belt 167,182 S net=b
+e ~b/b140 transport-belt 167,183 S net=b
+e ~b/b141 transport-belt 167,184 S net=b
+e ~b/b142 transport-belt 167,185 S net=b
+e ~b/b143 transport-belt 167,186 S net=b
+e ~b/b144 transport-belt 167,187 S net=b
+e ~b/b145 transport-belt 167,188 S net=b
+e ~b/b146 transport-belt 167,189 S net=b
+e ~b/b147 transport-belt 167,190 S net=b
+e ~b/b148 transport-belt 167,191 S net=b
+e ~b/b149 transport-belt 167,192 S net=b
+e ~b/b150 transport-belt 167,193 S net=b
+e ~b/b151 transport-belt 167,194 E net=b
+e ~b/b152 transport-belt 168,194 E net=b
+e ~b/b153 transport-belt 169,194 E net=b
 e ~b/p1.b0 transport-belt 176,135 E net=b
 e ~b/p1.b1 transport-belt 177,135 E net=b
 e ~b/p2.b0 transport-belt 254,153 E net=b
@@ -1542,30 +1534,30 @@ e ~b/p4.u0 underground-belt 180,135 E net=b ug=in
 e ~b/p4.u1 underground-belt 185,135 E net=b ug=out
 e ~b/p4.u2 underground-belt 188,135 net=b ug=in
 e ~b/p4.u3 underground-belt 188,130 net=b ug=out
-e ~b/s0 splitter 170,136 E net=b
-e ~b/s1 splitter 168,153 S net=b
-e ~b/u0 underground-belt 157,100 S net=b ug=in
-e ~b/u1 underground-belt 157,105 S net=b ug=out
+e ~b/s0 splitter 174,134 S net=b
+e ~b/s1 splitter 175,151 E net=b
+e ~b/u0 underground-belt 157,97 S net=b ug=in
+e ~b/u1 underground-belt 157,102 S net=b ug=out
 e ~b/u2 underground-belt 157,118 S net=b ug=in
 e ~b/u3 underground-belt 157,123 S net=b ug=out
-e ~b/u4 underground-belt 157,129 S net=b ug=in
-e ~b/u5 underground-belt 157,134 S net=b ug=out
-e ~b/u6 underground-belt 158,135 E net=b ug=in
-e ~b/u7 underground-belt 163,135 E net=b ug=out
-e ~b/u8 underground-belt 164,135 E net=b ug=in
-e ~b/u9 underground-belt 169,135 E net=b ug=out
-e ~b/u10 underground-belt 171,139 S net=b ug=in
-e ~b/u11 underground-belt 171,144 S net=b ug=out
-e ~b/u12 underground-belt 168,147 S net=b ug=in
-e ~b/u13 underground-belt 168,152 S net=b ug=out
-e ~b/u14 underground-belt 168,158 S net=b ug=in
-e ~b/u15 underground-belt 168,163 S net=b ug=out
-e ~b/u16 underground-belt 168,165 S net=b ug=in
-e ~b/u17 underground-belt 168,170 S net=b ug=out
-e ~b/u18 underground-belt 223,149 E net=b ug=in
-e ~b/u19 underground-belt 228,149 E net=b ug=out
-e ~b/u20 underground-belt 248,153 E net=b ug=in
-e ~b/u21 underground-belt 253,153 E net=b ug=out
+e ~b/u4 underground-belt 157,127 E net=b ug=in
+e ~b/u5 underground-belt 162,127 E net=b ug=out
+e ~b/u6 underground-belt 164,127 E net=b ug=in
+e ~b/u7 underground-belt 169,127 E net=b ug=out
+e ~b/u8 underground-belt 175,128 S net=b ug=in
+e ~b/u9 underground-belt 175,133 S net=b ug=out
+e ~b/u10 underground-belt 173,146 S net=b ug=in
+e ~b/u11 underground-belt 173,149 S net=b ug=out
+e ~b/u12 underground-belt 223,149 E net=b ug=in
+e ~b/u13 underground-belt 228,149 E net=b ug=out
+e ~b/u14 underground-belt 248,153 E net=b ug=in
+e ~b/u15 underground-belt 253,153 E net=b ug=out
+e ~b/u16 underground-belt 173,152 W net=b ug=in
+e ~b/u17 underground-belt 168,152 W net=b ug=out
+e ~b/u18 underground-belt 167,158 S net=b ug=in
+e ~b/u19 underground-belt 167,163 S net=b ug=out
+e ~b/u20 underground-belt 167,165 S net=b ug=in
+e ~b/u21 underground-belt 167,170 S net=b ug=out
 e ~bc/f/b0 transport-belt 198,109 E net=bc/f
 e ~bc/f/b1 transport-belt 199,109 E net=bc/f
 e ~bc/f/b2 transport-belt 200,109 E net=bc/f
@@ -1793,58 +1785,60 @@ e ~c3/b18 transport-belt 155,117 S net=c3
 e ~c3/b19 transport-belt 155,124 S net=c3
 e ~c3/b20 transport-belt 155,125 S net=c3
 e ~c3/b21 transport-belt 155,126 S net=c3
-e ~c3/b22 transport-belt 155,127 E net=c3
-e ~c3/b23 transport-belt 163,127 E net=c3
-e ~c3/b24 transport-belt 170,127 E net=c3
-e ~c3/b25 transport-belt 171,127 E net=c3
-e ~c3/b26 transport-belt 172,127 E net=c3
-e ~c3/b27 transport-belt 173,127 E net=c3
-e ~c3/b28 transport-belt 174,127 E net=c3
-e ~c3/b29 transport-belt 175,127 S net=c3
-e ~c3/b30 transport-belt 175,128 S net=c3
+e ~c3/b22 transport-belt 155,127 S net=c3
+e ~c3/b23 transport-belt 155,128 S net=c3
+e ~c3/b24 transport-belt 155,129 E net=c3
+e ~c3/b25 transport-belt 156,129 E net=c3
+e ~c3/b26 transport-belt 157,129 E net=c3
+e ~c3/b27 transport-belt 171,129 E net=c3
+e ~c3/b28 transport-belt 172,129 E net=c3
+e ~c3/b29 transport-belt 173,129 E net=c3
+e ~c3/b30 transport-belt 174,129 E net=c3
 e ~c3/b31 transport-belt 175,129 E net=c3
-e ~c3/b32 transport-belt 163,128 S net=c3
-e ~c3/b33 transport-belt 163,129 S net=c3
-e ~c3/b34 transport-belt 163,130 S net=c3
-e ~c3/b35 transport-belt 163,131 S net=c3
-e ~c3/b36 transport-belt 163,132 S net=c3
-e ~c3/b37 transport-belt 163,145 S net=c3
-e ~c3/b38 transport-belt 163,146 S net=c3
-e ~c3/b39 transport-belt 163,147 S net=c3
-e ~c3/b40 transport-belt 163,148 S net=c3
-e ~c3/b41 transport-belt 163,149 S net=c3
-e ~c3/b42 transport-belt 163,150 S net=c3
-e ~c3/b43 transport-belt 163,151 S net=c3
-e ~c3/b44 transport-belt 163,152 S net=c3
-e ~c3/b45 transport-belt 163,153 S net=c3
-e ~c3/b46 transport-belt 163,154 S net=c3
-e ~c3/b47 transport-belt 163,155 S net=c3
-e ~c3/b48 transport-belt 163,156 S net=c3
-e ~c3/b49 transport-belt 163,157 S net=c3
-e ~c3/b50 transport-belt 163,164 S net=c3
-e ~c3/b51 transport-belt 163,165 S net=c3
-e ~c3/b52 transport-belt 163,166 S net=c3
-e ~c3/b53 transport-belt 163,167 S net=c3
-e ~c3/b54 transport-belt 163,168 S net=c3
-e ~c3/b55 transport-belt 163,169 S net=c3
-e ~c3/b56 transport-belt 163,170 S net=c3
-e ~c3/b57 transport-belt 163,171 S net=c3
-e ~c3/b58 transport-belt 163,172 S net=c3
-e ~c3/b59 transport-belt 163,173 S net=c3
-e ~c3/b60 transport-belt 163,174 S net=c3
-e ~c3/b61 transport-belt 163,175 S net=c3
-e ~c3/b62 transport-belt 163,176 S net=c3
-e ~c3/b63 transport-belt 163,177 S net=c3
-e ~c3/b64 transport-belt 163,178 S net=c3
-e ~c3/b65 transport-belt 163,179 S net=c3
-e ~c3/b66 transport-belt 163,180 S net=c3
-e ~c3/b67 transport-belt 163,181 S net=c3
-e ~c3/b68 transport-belt 163,182 S net=c3
-e ~c3/b69 transport-belt 163,183 S net=c3
-e ~c3/b70 transport-belt 163,184 S net=c3
-e ~c3/b71 transport-belt 163,185 S net=c3
-e ~c3/b72 transport-belt 163,186 S net=c3
-e ~c3/b73 transport-belt 163,187 E net=c3
+e ~c3/b32 transport-belt 171,130 S net=c3
+e ~c3/b33 transport-belt 171,131 S net=c3
+e ~c3/b34 transport-belt 171,132 S net=c3
+e ~c3/b35 transport-belt 171,133 S net=c3
+e ~c3/b36 transport-belt 171,134 S net=c3
+e ~c3/b37 transport-belt 171,135 S net=c3
+e ~c3/b38 transport-belt 171,136 S net=c3
+e ~c3/b39 transport-belt 171,137 S net=c3
+e ~c3/b40 transport-belt 171,138 S net=c3
+e ~c3/b41 transport-belt 171,145 S net=c3
+e ~c3/b42 transport-belt 171,146 S net=c3
+e ~c3/b43 transport-belt 171,153 S net=c3
+e ~c3/b44 transport-belt 171,154 S net=c3
+e ~c3/b45 transport-belt 171,155 S net=c3
+e ~c3/b46 transport-belt 171,156 S net=c3
+e ~c3/b47 transport-belt 171,157 S net=c3
+e ~c3/b48 transport-belt 171,164 S net=c3
+e ~c3/b49 transport-belt 171,165 S net=c3
+e ~c3/b50 transport-belt 171,166 S net=c3
+e ~c3/b51 transport-belt 171,167 S net=c3
+e ~c3/b52 transport-belt 171,168 S net=c3
+e ~c3/b53 transport-belt 171,169 S net=c3
+e ~c3/b54 transport-belt 171,170 S net=c3
+e ~c3/b55 transport-belt 171,171 S net=c3
+e ~c3/b56 transport-belt 171,172 S net=c3
+e ~c3/b57 transport-belt 171,173 S net=c3
+e ~c3/b58 transport-belt 171,174 S net=c3
+e ~c3/b59 transport-belt 171,175 S net=c3
+e ~c3/b60 transport-belt 171,176 S net=c3
+e ~c3/b61 transport-belt 171,177 S net=c3
+e ~c3/b62 transport-belt 171,178 S net=c3
+e ~c3/b63 transport-belt 171,179 S net=c3
+e ~c3/b64 transport-belt 171,180 S net=c3
+e ~c3/b65 transport-belt 171,181 W net=c3
+e ~c3/b66 transport-belt 170,181 W net=c3
+e ~c3/b67 transport-belt 169,181 W net=c3
+e ~c3/b68 transport-belt 168,181 S net=c3
+e ~c3/b69 transport-belt 168,182 S net=c3
+e ~c3/b70 transport-belt 168,183 S net=c3
+e ~c3/b71 transport-belt 168,184 S net=c3
+e ~c3/b72 transport-belt 168,185 S net=c3
+e ~c3/b73 transport-belt 168,186 S net=c3
+e ~c3/b74 transport-belt 168,187 E net=c3
+e ~c3/b75 transport-belt 169,187 E net=c3
 e ~c3/p1.b0 transport-belt 176,129 E net=c3
 e ~c3/p1.b1 transport-belt 177,129 E net=c3
 e ~c3/p2.b0 transport-belt 170,187 E net=c3
@@ -1892,23 +1886,21 @@ e ~c3/p3.i1 fast-inserter 183,131 net=c3
 e ~c3/p3.i2 fast-inserter 183,138 net=c3
 e ~c3/p3.u0 underground-belt 183,130 S net=c3 ug=in
 e ~c3/p3.u1 underground-belt 183,135 S net=c3 ug=out
-e ~c3/s0 splitter 162,128 E net=c3
+e ~c3/s0 splitter 170,130 E net=c3
 e ~c3/u0 underground-belt 155,97 S net=c3 ug=in
 e ~c3/u1 underground-belt 155,102 S net=c3 ug=out
 e ~c3/u2 underground-belt 155,118 S net=c3 ug=in
 e ~c3/u3 underground-belt 155,123 S net=c3 ug=out
-e ~c3/u4 underground-belt 156,127 E net=c3 ug=in
-e ~c3/u5 underground-belt 161,127 E net=c3 ug=out
-e ~c3/u6 underground-belt 164,127 E net=c3 ug=in
-e ~c3/u7 underground-belt 169,127 E net=c3 ug=out
-e ~c3/u8 underground-belt 163,133 S net=c3 ug=in
-e ~c3/u9 underground-belt 163,138 S net=c3 ug=out
-e ~c3/u10 underground-belt 163,139 S net=c3 ug=in
-e ~c3/u11 underground-belt 163,144 S net=c3 ug=out
-e ~c3/u12 underground-belt 163,158 S net=c3 ug=in
-e ~c3/u13 underground-belt 163,163 S net=c3 ug=out
-e ~c3/u14 underground-belt 164,187 E net=c3 ug=in
-e ~c3/u15 underground-belt 169,187 E net=c3 ug=out
+e ~c3/u4 underground-belt 158,129 E net=c3 ug=in
+e ~c3/u5 underground-belt 163,129 E net=c3 ug=out
+e ~c3/u6 underground-belt 164,129 E net=c3 ug=in
+e ~c3/u7 underground-belt 169,129 E net=c3 ug=out
+e ~c3/u8 underground-belt 171,139 S net=c3 ug=in
+e ~c3/u9 underground-belt 171,144 S net=c3 ug=out
+e ~c3/u10 underground-belt 171,147 S net=c3 ug=in
+e ~c3/u11 underground-belt 171,152 S net=c3 ug=out
+e ~c3/u12 underground-belt 171,158 S net=c3 ug=in
+e ~c3/u13 underground-belt 171,163 S net=c3 ug=out
 e ~c4/b0 transport-belt 160,93 S net=c4
 e ~c4/b1 transport-belt 160,94 S net=c4
 e ~c4/b2 transport-belt 160,95 S net=c4

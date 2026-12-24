@@ -4,15 +4,23 @@ from base import *
 from make_m6 import R, B, job, block
 S = "../spine"
 src = open(os.path.join(HERE, S, "out", "cargo_vulcanus.lua")).read()
-GUNS, ROUNDS, EACH = 240, 1250, 6      # 192 turrets with six rounds each (five win with 147 left, four lose them all); the first fight costs some 45, and so there are enough for a second
+GUNS, PODS, EACH = 230, 3, 9      # the first fight takes 168 turrets with nine rounds each and costs some 50 of them (lab/worm.sh, four wins of four); the second stand 160 with seven
+ROUNDS = PODS * 750      # a cargo pod holds ten stacks: the rounds come down behind the spider in pods of their own
 src = src.replace('["gun-turret"] = 60, ["inserter"] = 3', f'["gun-turret"] = {GUNS}, ["inserter"] = 3').replace(', ["uranium-rounds-magazine"] = 400', "")
-src = src.replace('["iron-plate"] = 2000', '["iron-plate"] = 6000').replace('["own"] = {', '["home"] = {["firearm-magazine"] = 50, ["gun-turret"] = 2, ["iron-plate"] = 2000, ["repair-pack"] = 20, ["transport-belt"] = 20},\n  ["own"] = {')      # plates for the fight's rounds go up a thousand to a rocket, 250 magazines; magazines fifty
+src = src.replace('["iron-plate"] = 2000', '["iron-plate"] = 9000').replace('["own"] = {', '["home"] = {["firearm-magazine"] = 50, ["gun-turret"] = 2, ["iron-plate"] = 2000, ["repair-pack"] = 20, ["transport-belt"] = 20},\n  ["own"] = {')      # plates for the fight's rounds go up a thousand to a rocket, 250 magazines; magazines fifty
 assert f'= {GUNS}' in src and "uranium" not in src
 open(os.path.join(OUT, "cargo_vulcanus.lua"), "w").write(src)
-W, H = 16, 12
-open(os.path.join(OUT, "worm_guns.fkp"), "w").write("fkp 3 worm_guns\n" + "".join(f"e g{i}_{j} gun-turret {2 * i},{2 * j}\n" for i in range(W) for j in range(H)))
-A1, A2 = (-58, -145), (-58, -232)      # the blocks' corners: on the first worm's round, and on the tungsten where the second comes through
-box = lambda a: f"{a[0] - 1},{a[1] - 1},{a[0] + 2 * W},{a[1] + 2 * H}"
+stand = lambda name, w, h: open(os.path.join(OUT, name + ".fkp"), "w").write(f"fkp 3 {name}\n" + "".join(f"e g{i}_{j} gun-turret {2 * i + 1},{2 * j + 1}\n" for i in range(w) for j in range(h)))
+stand("worm_back", 14, 9); stand("worm_front", 14, 3); stand("worm_guns", 16, 10)
+# The first worm's round runs along y -173, and the ground south of y -160 is nobody's (lua/edge.lua). The block stands there, all of it within the 21 cells the spider's robots reach: first the nine rows
+# whose guns do not reach the round, at leisure; then the three in front, which call it. The second worm sleeps far off: its stand is built on its round, over the tungsten, and stays.
+A1, BACK, A2 = (-30, -160), (-30, -154), (-58, -232)
+box = lambda a, w, h: f"{a[0]},{a[1]},{a[0] + 2 * w - 1},{a[1] + 2 * h - 1}"
+ARM = "game --file ../spine/lua/arm.lua surface=vulcanus"
+def walk(*way): return ["game --file spider.lua go " + " ".join("%d,%d" % q for q in way), "at +5s", "when arrived kit-spider"]
+fight = walk((0, -60), (-16, -140)) + [f"wh0: paste out/worm_back.fkp @{BACK[0]},{BACK[1]} ghosts force on vulcanus", f"{ARM} {box(BACK, 14, 9)} firearm-magazine={EACH}", "when built wh0", "at +4m",
+    f"wh1: paste out/worm_front.fkp @{A1[0]},{A1[1]} ghosts force on vulcanus", f"{ARM} {box(A1, 14, 3)} firearm-magazine={EACH}", "at +8m      # its round takes four", f"decon {box(A1, 14, 12)} on vulcanus", "at +4m"]
+fight += walk((-33, -133), (-42, -212)) + [f"wt: paste out/worm_guns.fkp @{A2[0]},{A2[1]} ghosts force on vulcanus", f"{ARM} {box(A2, 16, 10)} firearm-magazine=7", "game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them", "at +5m"]
 SILO = (286, 178)
 R |= {"requester-chest": {"steel-chest": 1, "electronic-circuit": 3, "advanced-circuit": 1}, "storage-chest": {"steel-chest": 1, "electronic-circuit": 3, "advanced-circuit": 1}, "barrel": {"steel-plate": 1}, "iron-gear-wheel": {"iron-plate": 2},
       "steam-turbine": {"copper-plate": 50, "iron-gear-wheel": 50, "pipe": 20}, "iron-stick": {"iron-plate": 1}, "repair-pack": {"iron-gear-wheel": 2, "electronic-circuit": 2}}
@@ -33,6 +41,8 @@ own = [t[a].strip(), t[a + 1].strip(), t[a + 2].strip().split("      #")[0].rstr
 out = []
 f0 = next(i for i, l in enumerate(land) if "foldv:" in l); f1 = next(i for i, l in enumerate(land) if "when stands spidertron < 1" in l)
 land = land[:f0] + ["foldv: game --file spider.lua list      # it boards when a rocket stands ready (the beat at the plan's end)"] + land[f1:]
+w0 = next(i for i, l in enumerate(land) if "go -12,-100 -50,-122" in l) - 1; w1 = next(i for i, l in enumerate(land) if "go -33,-133 -12,-100 -2,-32" in l)
+land = land[:w0] + [q for k in range(PODS) for q in (f"game --file spider.lua drop platform=swallow x={3 * k} y=-14 spiders=0 firearm-magazine=750", "at +20s")] + ["at +20s", "game --file spider.lua empty x=0 y=-10 radius=10", "at +1m"] + fight + land[w1:]
 for l in land:
     s = l.strip()
     if not s or "mark1.fkp" in s or "launchers.lua" in s: continue
@@ -40,18 +50,16 @@ for l in land:
     if s.startswith("when arrived kit-spider ") and "three beats" in s: out += ["  " + s, "  paste out/m7_mark.fkp @0,0 ghosts      # a radar by the silo: it ends the three beats"]; continue
     if s.endswith("hub=swallow trip=0") and "trip=home" not in str(out): out.append("  game --file out/cargo_vulcanus.lua hub=swallow trip=home as=own")
     s = s.replace("222,268 222,287", f"{SILO[0] - 8},{SILO[1] + 10}").replace("190,172", "150,120 200,150").replace("board x=230 y=276", f"board x={SILO[0]} y={SILO[1]}")
-    s = s.replace("out/guns.fkp @-51,-138", f"out/worm_guns.fkp @{A1[0]},{A1[1]}").replace("ghosts on vulcanus", "ghosts force on vulcanus" if "guns.fkp" in s else "ghosts on vulcanus").replace("-60,-146,-42,-130", box(A1)).replace("out/guns.fkp @-46,-222", f"out/worm_guns.fkp @{A2[0]},{A2[1]}").replace("-54,-228,-38,-216", box(A2)).replace("uranium-rounds-magazine", "firearm-magazine").replace("firearm-magazine=8", f"firearm-magazine={EACH}")
-    if not re.search(r"cargo_vulcanus", s): s = re.sub(r"\bout/(?!worm_guns)", S + "/out/", s)
+    if not re.search(r"cargo_vulcanus", s): s = re.sub(r"\bout/(?!worm_|m7_|rounds_up)", S + "/out/", s)
     s = s.replace("lua/arm.lua", S + "/lua/arm.lua").replace("lua/route.lua", S + "/lua/route.lua").replace("out/cargo_nauvis.lua", S + "/out/cargo_nauvis.lua")
     s = s.replace("--file lua/", f"--file {S}/lua/").replace(f"{S}/{S}", S).replace("../spine/../spine", "../spine")
     out.append("  " + s)
-ride = [f"on upv repeat 10m when done foldv and not_landed do game --file spider.lua launch x={SILO[0]} y={SILO[1]} platform=swallow"]
 up = [f"on boardv repeat 5m when done foldv and stands spidertron >= 1 do game --file spider.lua board x={SILO[0]} y={SILO[1]}",
-      f"on upv repeat 10m when done foldv and stands radar < 1 do game --file spider.lua launch x={SILO[0]} y={SILO[1]} platform=swallow",
-      f"on downv repeat 10m when done latev and stands radar < 1 do game --file lua/spider.lua drop platform=swallow over=vulcanus x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret={GUNS} firearm-magazine={ROUNDS}",
+      f"on upv repeat 10m when done foldv and stands radar < 1 do game --file lua/spider.lua launch x={SILO[0]} y={SILO[1]} platform=swallow with=spidertron",
+      f"on downv repeat 10m when done latev and stands radar < 1 do game --file lua/spider.lua drop platform=swallow over=vulcanus x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret={GUNS}",
       "on landv repeat 1m when done latev and stands radar < 1 do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider"]
 fkp("m7_tap", ["h fast-inserter 280,152 S", "c passive-provider-chest 280,151"])      # plates for the ship beside the silo: carriers bring two at a time, and the base's stock lies 240 cells off
-fkp("rounds_up", ["made fast-inserter -3,4 S circuit_condition='{\"first_signal\":{\"type\":\"item\",\"name\":\"firearm-magazine\"},\"comparator\":\"<\",\"constant\":%d}' circuit_enabled=true" % (ROUNDS + 1300)])
+fkp("rounds_up", ["made fast-inserter -3,4 S circuit_condition='{\"first_signal\":{\"type\":\"item\",\"name\":\"firearm-magazine\"},\"comparator\":\"<\",\"constant\":%d}' circuit_enabled=true" % (ROUNDS + 1200)])
 fly = ["[ # the ship asks for its own needs and the first trip, and its magazine press goes past its 1,700", "  paste out/m7_tap.fkp @0,0 ghosts", "  paste out/rounds_up.fkp @0,0 ghosts on platform-2", *("  " + l.replace("lua/route.lua", S + "/lua/route.lua") for l in own), "]"]
 trip = ["[ when research physical-projectile-damage-4 and research weapon-shooting-speed-4 and research planet-discovery-vulcanus and done sent      # below that the worm wins"] + out + ["  save m7", "]"]
 if __name__ == "__main__":

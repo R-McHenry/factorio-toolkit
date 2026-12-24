@@ -9,6 +9,8 @@ upgrade @89,109 inserter fast-inserter
 upgrade @53,117 inserter fast-inserter
 upgrade @51,117 inserter fast-inserter
 upgrade @84,109 inserter fast-inserter
+upgrade @91,104 inserter fast-inserter      # the hands at the ends of the two goods belts: everything the mall makes goes through them
+upgrade @91,122 inserter fast-inserter
 upgrade @86,109 inserter fast-inserter
 paste out/ahead_r1.fkp @0,0 ghosts          # the mall stocks up for R1 from here on: an hour of belts and drills (make_ahead.py)
 [ decon 0,15,0,15                          # the gun works (make_m2.py), as early as it can be: a ring of guns is an hour of its work. Four provider chests of F1's yard, whose benches are gone

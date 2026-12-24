@@ -5,4 +5,8 @@ e c fast-inserter 92,123
 e d passive-provider-chest 92,124
 e p medium-electric-pole 88,119
 e q medium-electric-pole 91,124
+e f fast-inserter 90,103 S
+e g passive-provider-chest 90,102
+e h fast-inserter 90,123 N
+e i passive-provider-chest 90,124
 w 0 copper p q
