@@ -83,10 +83,11 @@ from m6s
   carry advanced-circuit 120 in @217,185 --name steel-chest
 ]
 [ # the ship asks for its own needs and the first trip, and its magazine press goes past its 1,700
+  paste out/m7_tap.fkp @0,0 ghosts
   paste out/rounds_up.fkp @0,0 ghosts on platform-2
   game --file out/cargo_vulcanus.lua hub=swallow trip=own as=own
   game --file out/cargo_vulcanus.lua hub=swallow trip=1
-  sent: game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>2800,ice>100,spidertron>0 vulcanus:quiet>36000
+  sent: game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>2150,ice>100,spidertron>0 vulcanus:quiet>36000
 ]
 [ when research physical-projectile-damage-4 and research weapon-shooting-speed-4 and research planet-discovery-vulcanus and done sent      # below that the worm wins
   game --file spider.lua requests clear
@@ -96,11 +97,7 @@ from m6s
   game --file spider.lua trash unrequested=yes
   at +3m
   game --file spider.lua trash unrequested=no
-  foldv: game --file spider.lua board x=286 y=178
-  at +5m
-  game --file spider.lua board x=286 y=178      # said again, in case no rocket stood ready for it
-  at +10m
-  game --file spider.lua board x=286 y=178
+  foldv: game --file spider.lua list      # it boards when a rocket stands ready (the beat at the plan's end)
   when stands spidertron < 1           # a spider still at home has "arrived" too
   latev: game --file spider.lua list
   when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
@@ -180,8 +177,9 @@ from m6s
   save m7
 ]
 on keep repeat 1m when alert no-research do research space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba
+on boardv repeat 5m when done foldv and stands spidertron >= 1 do game --file spider.lua board x=286 y=178
 on upv repeat 10m when done foldv and stands radar < 1 do game --file spider.lua launch x=286 y=178 platform=swallow
-on downv repeat 10m when done latev and stands radar < 1 do game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=240 firearm-magazine=1900
+on downv repeat 10m when done latev and stands radar < 1 do game --file lua/spider.lua drop platform=swallow over=vulcanus x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=240 firearm-magazine=1250
 on landv repeat 1m when done latev and stands radar < 1 do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
 on tour repeat 20m when time > 330m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=20 below=12      # a round of all guards as long as the run lasts: whoever holds fewer than 12 gets more
 end +600m

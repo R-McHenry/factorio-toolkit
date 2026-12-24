@@ -67,6 +67,7 @@ s: paste out/m3_smelt.fkp @0,0 ghosts force
   ag: paste out/guns12.fkp @356,-27 ghosts force      # stays
   game --file lua/arm.lua 355,-28,363,-22 firearm-magazine=20
   when built ap and built ag
+  when have passive-provider-chest >= 2
   ad: paste out/depot_a.fkp @0,0 ghosts force
   when built ad
   when have gun-turret >= 36 and have firearm-magazine >= 612
@@ -90,6 +91,7 @@ s: paste out/m3_smelt.fkp @0,0 ghosts force
   when built r      # the cluster at 480,-45 before the stands and the mine: robots on their way there fly over it, eight a minute were lost; and with the mine's belts in hand they brought the turrets one by one
   bp: paste out/creep_b.fkp @0,0 ghosts force
   when built bp
+  when have passive-provider-chest >= 2
   bd: paste out/depot_b.fkp @0,0 ghosts force
   when built bd
   when have gun-turret >= 60 and have firearm-magazine >= 1020

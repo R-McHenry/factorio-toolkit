@@ -12,4 +12,4 @@ for l in t[i:j]:
     out.append(l)
     for n in "234":
         if f"pad=-10,-42 trip={n}" in l: out += lend(n)
-open(H + "/m7_bench.plan", "w").write("\n".join(out + t[j:]))
+open(H + "/m7_bench.plan", "w").write("\n".join(out + ["on parts repeat 1m when time > 0 do game --file lua/rockets.lua"] + t[j:]))

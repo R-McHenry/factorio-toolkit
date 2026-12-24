@@ -16,7 +16,7 @@ for t_, c_ in DEPOT.items(): write("depot_" + t_, [f"{k} passive-provider-chest 
 A_GUARD = (356, -27)
 # every stand the plan wants to keep: R1's (the iron mines' and the ring's), the way's own, the far ones. What comes back from an attack is not to take them along
 STANDS = [(int(x), int(y), *((8, 6) if n == "12" else (4, 4))) for n, x, y in re.findall(r"paste out/guns(12|4)\.fkp @(-?\d+),(-?\d+)", open(os.path.join(HERE, "r1.plan")).read())] + [(352, -60, 8, 6)] + [(x, y, 8, 6) for x, y in FAR.values()]
-def depot(tag): return [f"  {tag}d: paste out/depot_{tag}.fkp @0,0 ghosts force", f"  when built {tag}d"]
+def depot(tag): return ["  when have passive-provider-chest >= 2", f"  {tag}d: paste out/depot_{tag}.fkp @0,0 ghosts force", f"  when built {tag}d"]
 def strike(tag, port, blocks=3):
     """From a port with a depot of turrets and rounds beside it (one by one from the base's store they are shot as they come): blocks of twelve at once where the nests are when the order is given (lua/creep.lua). The robots are to have nothing else to do in these minutes."""
     (tx, ty), (rx, ry) = DEPOT[tag]; name, n = "--name passive-provider-chest", 12 * blocks

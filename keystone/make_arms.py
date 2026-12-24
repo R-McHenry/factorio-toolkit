@@ -14,7 +14,7 @@ packs += [f"{k}h{i} inserter 40,{y} W" for k, ys in IN.items() for i, y in enume
 fkp("arms_packs", packs, ["p q", "p t"])
 def carry(item, n, y): return f"  carry {item} {n} in @39,{y} --name steel-chest"
 L = ["# Military packs beside M3 (written by make_arms.py)", "from r1", "b: paste out/arms_bricks.fkp @0,0 ghosts", "game --file ../spine/lua/first.lua stone-wall military-2 military-science-pack      # the queue is full by now: to its front",
-     "[ when research military-science-pack", "  g: paste out/arms_grenades.fkp @0,0 ghosts", "  w: paste out/arms_walls.fkp @0,0 ghosts", "  k: paste out/arms_packs.fkp @0,0 ghosts", "]"]
+     "[ when research military-science-pack and have passive-provider-chest >= 3 and have steel-chest >= 7      # out of stock, not from under the bench that makes them", "  g: paste out/arms_grenades.fkp @0,0 ghosts", "  w: paste out/arms_walls.fkp @0,0 ghosts", "  k: paste out/arms_packs.fkp @0,0 ghosts", "]"]
 half = N // 2
 L += ["[ when built k      # the rounds: magazines, steel and copper in two lots"]
 for i in range(2): L += [f"  when have firearm-magazine >= {half} and have steel-plate >= {half // 2}", carry("firearm-magazine", half, 123), carry("steel-plate", half // 2, 124), f"  when have copper-plate >= {half}", carry("copper-plate", half, 125), "  at +25m"]

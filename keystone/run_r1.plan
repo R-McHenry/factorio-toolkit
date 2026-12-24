@@ -155,12 +155,25 @@ decon 25,-6,25,-6
   when made construction-robot >= 700
   decon 164,-48,164,-48                 # enough: no more robots into the port; the chest fills with a hundred and the works rests
 ]
+[ when built r1_l                              # chests, as soon as the works stand: the bench that makes them (make_chestbench.py) starts from the gun works' first copper tap, whose work R1's belt takes over
+  decon 60,93,60,94
+  paste out/chestbench_frame.fkp @0,0 ghosts
+  r1_b: paste out/chestbench.fkp @0,0 ghosts
+  r1_c: paste out/chesttap.fkp @0,0 ghosts
+  when built r1_b and built r1_c and have advanced-circuit >= 14
+  carry electronic-circuit 42 in @109,16 --name iron-chest
+  at +1m                                    # a second load for the same chest takes the first one's place while that is under way
+  carry advanced-circuit 14 in @109,16 --name iron-chest
+  when made passive-provider-chest >= 2
+  carry passive-provider-chest 2 out @112,17 --name assembling-machine-2
+  r1_u: paste out/chestouts.fkp @0,0 ghosts
+]
 # ---- arms
 [ when built sv_r1
   (
     arms_b: paste out/arms_bricks.fkp @0,0 ghosts
     game --file ../spine/lua/first.lua stone-wall military-2 military-science-pack      # the queue is full by now: to its front
-    [ when research military-science-pack
+    [ when research military-science-pack and have passive-provider-chest >= 3 and have steel-chest >= 7      # out of stock, not from under the bench that makes them
       arms_g: paste out/arms_grenades.fkp @0,0 ghosts
       arms_w: paste out/arms_walls.fkp @0,0 ghosts
       arms_k: paste out/arms_packs.fkp @0,0 ghosts
@@ -229,18 +242,7 @@ decon 25,-6,25,-6
       at +40s
       paste out/mall_fix.fkp @0,0 ghosts
     ]
-    [ decon 60,93,60,94                        # chests: the bench that makes them (make_chestbench.py) starts from the gun works' first copper tap, whose work R1's belt takes over
-      paste out/chestbench_frame.fkp @0,0 ghosts
-      m3_b: paste out/chestbench.fkp @0,0 ghosts
-      m3_c: paste out/chesttap.fkp @0,0 ghosts
-      when built m3_b and built m3_c and have advanced-circuit >= 14
-      carry electronic-circuit 42 in @109,16 --name iron-chest
-      at +1m                                    # a second load for the same chest takes the first one's place while that is under way
-      carry advanced-circuit 14 in @109,16 --name iron-chest
-      when made passive-provider-chest >= 2
-      carry passive-provider-chest 2 out @112,17 --name assembling-machine-2
-      m3_u: paste out/chestouts.fkp @0,0 ghosts
-      when built m3_u
+    [ at +1s
       paste out/copper_tap.fkp @0,0 ghosts        # plates for the turrets off R1's copper belt, idle now that its robots are made
       paste out/mall_more.fkp @0,0 ghosts         # a second chest behind each of the mall's two: with stock for two stages in them they were full, and its benches stood
       paste out/silotaps.fkp @0,0 ghosts          # brick and steel for the silo gather in the robots' stock from here on (make_siloworks.py)
@@ -301,6 +303,7 @@ decon 25,-6,25,-6
       m3_ag: paste out/guns12.fkp @356,-27 ghosts force      # stays
       game --file lua/arm.lua 355,-28,363,-22 firearm-magazine=20
       when built m3_ap and built m3_ag
+      when have passive-provider-chest >= 2
       m3_ad: paste out/depot_a.fkp @0,0 ghosts force
       when built m3_ad
       when have gun-turret >= 36 and have firearm-magazine >= 612
@@ -324,6 +327,7 @@ decon 25,-6,25,-6
       when built m3_r      # the cluster at 480,-45 before the stands and the mine: robots on their way there fly over it, eight a minute were lost; and with the mine's belts in hand they brought the turrets one by one
       m3_bp: paste out/creep_b.fkp @0,0 ghosts force
       when built m3_bp
+      when have passive-provider-chest >= 2
       m3_bd: paste out/depot_b.fkp @0,0 ghosts force
       when built m3_bd
       when have gun-turret >= 60 and have firearm-magazine >= 1020

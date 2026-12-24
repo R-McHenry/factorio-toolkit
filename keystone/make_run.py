@@ -2,11 +2,11 @@
     python3.12 keystone/make_run.py [FIRST [LAST]]     e.g. l1 m6: from the save l1 starts from, for a rehearsal of that stretch"""
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-STAGES = ["opening", "shelf", "mall", "shelf2", "science", "steel", "blue", "m1", "l1", "r1", "arms", "m3", "m4", "m8", "m5a", "m6"]
+STAGES = ["opening", "shelf", "mall", "shelf2", "science", "steel", "blue", "m1", "l1", "r1", "arms", "m3", "m4", "m8", "m5a", "m6", "ship", "m7"]
 def stage(name):
     t = open(os.path.join(HERE, name + ".plan")).read(); start, out, ons = None, [], []
     labels = set(re.findall(r"(?m)^[ \t\[(]*([A-Za-z_]\w*): ", t))
-    ren = lambda c: re.sub(r"\bbuilt (\w+)", lambda m: f"built {name}_{m[1]}" if m[1] in labels else m[0], c)
+    ren = lambda c: re.sub(r"\b(built|done) (\w+)", lambda m: f"{m[1]} {name}_{m[2]}" if m[2] in labels else m[0], c)
     for l in t.split("\n"):
         code, _, note = l.partition("#") if not re.search(r"game --file.*#", l) else (l, "", "")
         if re.match(r"from ", l): start = l.split()[1]; continue

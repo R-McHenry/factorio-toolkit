@@ -2,7 +2,7 @@
 from r1
 b: paste out/arms_bricks.fkp @0,0 ghosts
 game --file ../spine/lua/first.lua stone-wall military-2 military-science-pack      # the queue is full by now: to its front
-[ when research military-science-pack
+[ when research military-science-pack and have passive-provider-chest >= 3 and have steel-chest >= 7      # out of stock, not from under the bench that makes them
   g: paste out/arms_grenades.fkp @0,0 ghosts
   w: paste out/arms_walls.fkp @0,0 ghosts
   k: paste out/arms_packs.fkp @0,0 ghosts
