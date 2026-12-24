@@ -16,6 +16,20 @@ def stage(name):
         if l.startswith("on "): ons.append(ren(re.sub(r"^on (\w+)", rf"on {name}_\1", l)).replace(" do ", f" and built sv_{start} do ", 1) if start else l)
         else: out.append(l)
     return start, out, ons
+STACK = dict((a, int(b)) for a, b in (l.split() for l in open(os.path.join(HERE, "ents", "stacks.txt")) if l.strip()))      # ents/stacks.txt: how many of an item lie in one slot, read from the game
+SLOTS = {"steel-chest": 48, "passive-provider-chest": 48, "iron-chest": 32}
+def slots(L):
+    """Every order into a chest gets slots of its own. Two orders under way to one chest are given the same slots by the game, and what comes second does not fit and goes home: 55 of 500 circuits, half of an ore order."""
+    at, out = {}, []
+    for l in L:
+        m = re.match(r"([ \t\[(]*)carry (\S+) (\d+) in @(\S+) --name (\S+)(.*)$", l)
+        if not m or m[5] not in SLOTS or "on " in m[6].split("#")[0] or "--slot" in l: out.append(l); continue
+        pre, item, n, cell, box, rest = m[1], m[2], int(m[3]), m[4], m[5], m[6]; k = at.get(cell, 0)
+        while n > 0:
+            q = min(n, STACK[item]); out.append(f"{pre}carry {item} {q} in @{cell} --name {box} --slot {k}{rest}"); n -= q; k = (k + 1) % SLOTS[box]
+            pre = re.sub(r"[^ \t]", " ", pre); rest = ""
+        at[cell] = k
+    return out
 def run(first, last):
     names = STAGES[STAGES.index(first):STAGES.index(last) + 1]; L, O, begin = [], [], None
     for n in names:
@@ -28,4 +42,4 @@ if __name__ == "__main__":
     a = sys.argv[1:] or ["opening"]; first, last = a[0], (a + [STAGES[-1]])[1] if len(a) > 1 else STAGES[-1]
     begin, L, O = run(first, last); head = f"# The run, {first} to {last}, in one plan (written by make_run.py)"
     f = os.path.join(HERE, "run.plan" if first == "opening" else f"run_{first}.plan")
-    open(f, "w").write("\n".join([head] + ([f"from {begin}"] if begin else []) + L + O + ["end +1800m", ""])); print(f, len(L), "lines", len(O), "standing orders")
+    open(f, "w").write("\n".join([head] + ([f"from {begin}"] if begin else []) + slots(L) + O + ["end +1800m", ""])); print(f, len(L), "lines", len(O), "standing orders")

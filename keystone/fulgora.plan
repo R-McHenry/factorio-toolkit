@@ -1,5 +1,15 @@
 # M8: Fulgora (written by make_fulgora.py)
 from m7
+[ # concrete for the pad, trip 2 and the silo
+  recipe @62,37 assembling-machine-2 concrete
+  when have stone-brick >= 500 and have iron-ore >= 100
+  carry stone-brick 500 in @59,37 --name steel-chest
+  carry iron-ore 100 in @59,37 --name steel-chest
+  at +5m
+  when have stone-brick >= 250 and have iron-ore >= 50
+  carry stone-brick 250 in @59,37 --name steel-chest
+  carry iron-ore 50 in @59,37 --name steel-chest
+]
 [ # the yard, bench b: belts, engines, a splitter; gears come off R1's works (m4_tap)
   recipe @286,190 assembling-machine-2 fast-transport-belt
   when have iron-gear-wheel >= 1250
@@ -7,6 +17,12 @@ from m7
   when have transport-belt >= 250
   carry transport-belt 250 in @289,190 --name steel-chest
   when made fast-transport-belt >= 250
+  recipe @286,190 assembling-machine-2 offshore-pump
+  when have iron-gear-wheel >= 8
+  carry iron-gear-wheel 8 in @289,189 --name steel-chest
+  when have pipe >= 12
+  carry pipe 12 in @289,190 --name steel-chest
+  when made offshore-pump >= 4
   recipe @286,190 assembling-machine-2 steam-engine
   when have iron-plate >= 80
   carry iron-plate 80 in @289,189 --name steel-chest
@@ -24,6 +40,14 @@ from m7
   carry splitter 1 in @289,191 --name steel-chest
 ]
 [ # bench c
+  recipe @286,194 assembling-machine-2 cargo-landing-pad
+  when have steel-plate >= 25
+  carry steel-plate 25 in @289,193 --name steel-chest
+  when have processing-unit >= 10
+  carry processing-unit 10 in @289,194 --name steel-chest
+  when have concrete >= 200
+  carry concrete 200 in @289,195 --name steel-chest
+  when made cargo-landing-pad >= 3
   recipe @286,194 assembling-machine-2 copper-cable
   when have copper-plate >= 120
   carry copper-plate 120 in @289,193 --name steel-chest
@@ -99,7 +123,7 @@ from m7
   when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
   paste out/fulgora_mark.fkp @0,0 ghosts
   game --file out/cargo_fulgora.lua hub=swallow trip=0
-  game --file spider.lua drop platform=swallow x=-12 y=2 spiders=0 accumulator=54 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2
+  game --file spider.lua drop platform=swallow x=-12 y=2 spiders=0 accumulator=53 storage-chest=3 medium-electric-pole=24 requester-chest=3 inserter=3 substation=2
   at +30s
   game --file spider.lua empty x=-12 y=-4 radius=12
   at +40s
@@ -130,7 +154,7 @@ from m7
   save fulgora
 ]
 on keep repeat 1m when alert no-research do research planet-discovery-fulgora electric-energy-accumulators bulk-inserter logistics-2 planet-discovery-gleba
-on boardf repeat 5m when done foldf and stands radar < 2 do game --file spider.lua board x=0 y=-42
+on boardf repeat 5m when done foldf and stands radar < 2 do game --file lua/spider.lua board x=0 y=-42 surface=vulcanus ship=swallow aboard=accumulator:53,cargo-landing-pad:1,roboport:2,storage-chest:3,requester-chest:3,medium-electric-pole:24,inserter:3,substation:2,lightning-rod:7,construction-robot:50,logistic-robot:10
 on upf repeat 10m when done foldf and stands radar < 2 do game --file lua/spider.lua launch x=0 y=-42 platform=swallow surface=vulcanus with=spidertron
 on downf repeat 10m when done latef and stands radar < 2 do game --file lua/spider.lua drop platform=swallow over=fulgora x=-12 y=-10 construction-robot=50 logistic-robot=10 cargo-landing-pad=1 roboport=2 lightning-rod=7
 on landf repeat 1m when done latef and stands radar < 2 do game --file spider.lua deploy surface=fulgora x=-12 y=-10 radius=6 label=kit-spider

@@ -1,8 +1,9 @@
 -- keystone's copy of fk/library/spider.lua, with a look first, as a player has it on the screen: `drop ... over=PLANET` does nothing while the platform hangs elsewhere,
--- and `launch ... with=ITEM` nothing while the silo's rocket holds none of it.
+-- `launch ... with=ITEM` nothing while the silo's rocket holds none of it, and anything with `ship=P aboard=ITEM:N,ITEM:N` nothing until platform P's hub holds all of that.
 do local a = ARGS.kv
   if a.over then for _, p in pairs(game.forces.player.platforms) do if p.name == a.platform and not (p.space_location and p.space_location.name == a.over) then rcon.print(a.platform .. " is not over " .. a.over .. " yet") return end end end
   if a.with then local n = 0 for _, e in pairs(game.surfaces[a.surface or "nauvis"].find_entities_filtered{name = "rocket-silo", position = {tonumber(a.x), tonumber(a.y)}, radius = 6}) do for _, k in pairs{"rocket_silo_attached_cargo_unit", "rocket_silo_rocket"} do local i = e.get_inventory(defines.inventory[k]) n = n + (i and i.get_item_count(a.with) or 0) end end if n == 0 then rcon.print("no " .. a.with .. " in the rocket yet") return end end
+  if a.aboard then local miss = "the ship" for _, p in pairs(game.forces.player.platforms) do if p.name == a.ship and p.hub then miss = nil for i, n in a.aboard:gmatch("([%w-]+):(%d+)") do if p.hub.get_item_count(i) < tonumber(n) then miss = (miss and miss .. ", " or "") .. i end end end end if miss then rcon.print("not aboard yet: " .. miss) return end end
 end
 -- The spider: a vanilla spidertron driven by plan lines, carried from v5's fkcore/spider.lua
 -- (4.0.39). Run with `game --file spider.lua WORD ...` (X14): the words after the file arrive as
@@ -458,7 +459,7 @@ function I.pods(_)
 end
 
 -- -- the words of the plan line ------------------------------------------------------------------
-local RESERVED = {over = true, with = true, unit = true, x = true, y = true, radius = true, surface = true, platform = true,
+local RESERVED = {over = true, ship = true, aboard = true, with = true, unit = true, x = true, y = true, radius = true, surface = true, platform = true,
                   label = true, spiders = true, trash = true, force = true}
 local A = ARGS or {words = {}, kv = {}}
 local words, kv = A.words or {}, A.kv or {}
