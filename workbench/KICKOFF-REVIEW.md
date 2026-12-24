@@ -49,7 +49,8 @@ There were at least six versions in a little over two hours, each a patch on the
 | Both ends: from the opening, and backward from winning | 2 |
 | A much larger ship, late technology, railguns | 2 |
 | All the research that ship needs, and factories sized to deliver in a reasonable time, which the run chooses | 2 |
-| A sense of what lies between; the ends connected; the only gate | 3 |
+| A sense of what lies between; the ends connected, in a hand plan that is easy to fill out completely | 3 |
+| A cycle, not a gate: factories are small pieces fitted in gradually, and what each one teaches goes back into the whole plan | 3, 4 |
 | Free to design a factory of any stage, with free items | 4 |
 | Finished modules as the pieces of the final plan | 4 |
 | Each thing resting on what comes before it | 5 |

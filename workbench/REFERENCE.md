@@ -75,5 +75,5 @@ Read them and leave them as they are. Pieces from different bases will not join 
 
 ## Telling Rory how it goes
 
-Every hour or so, in a few plain sentences: the sketch as it stands now, what has been shown to work and at which stages, what failed, and what
+Every hour or so, in a few plain sentences: the hand plan as it stands now and what changed in it, what has been shown to work and at which stages, what failed, and what
 comes next. Then carry on without waiting. If Rory writes, that comes first.
