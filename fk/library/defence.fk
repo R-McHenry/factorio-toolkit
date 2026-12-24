@@ -49,10 +49,9 @@ module MineBand<entity = land-mine> box (0, 0) (14, 4) {
 interface Supply<ammo, fluid> { fluid: out $fluid
                                 ammo: out $ammo @4 }
 
-module FireWall<ammo = piercing-rounds-magazine, fluid = crude-oil, gun = gun-turret, belt = transport-belt, hand = inserter,
-                pole = medium-electric-pole> box (0, 0) (7, 9) {
+module FireWall<ammo = piercing-rounds-magazine, fluid = crude-oil, gun = gun-turret, belt = transport-belt, hand = inserter> box (0, 0) (7, 9) {
   w = Literal<file="ents/wall_row.ent"> @(0, 0)
-  c = Literal<file="ents/fire_wall.ent", belt=$belt, hand=$hand, pole=$pole> @(0, 0)
+  c = Literal<file="ents/fire_wall.ent", belt=$belt, hand=$hand> @(0, 0)
   f = FlameTurret<fluid=$fluid> @(4, 4)
   g1 = GunTurret<entity=$gun, ammo=$ammo> @(1, 7)
   g2 = GunTurret<entity=$gun, ammo=$ammo> @(5, 7)

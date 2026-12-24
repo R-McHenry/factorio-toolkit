@@ -1,5 +1,6 @@
 # the carriers of one cell of FireWall (defence.fk), 8 tiles of front, the enemy to the north: the pipe on row 5 that runs through
-# the flamethrower turret, the ammunition belt on row 9, a hand up to each gun turret (an inserter faces the side it picks from), a pole
+# the flamethrower turret, the ammunition belt on row 9, a hand up to each gun turret (an inserter faces
+# the side it picks from); the compile places the poles, on row 8
 pipe 0,5
 pipe 1,5
 pipe 2,5
@@ -16,4 +17,3 @@ $belt 6,9 E
 $belt 7,9 E
 hand1: $hand 1,8 S
 hand2: $hand 5,8 S
-pole: $pole 3,8
