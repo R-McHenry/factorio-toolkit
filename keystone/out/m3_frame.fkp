@@ -770,16 +770,16 @@ w 0 copper +power/p19 +power/p20
 w 0 copper +power/p19 +power/p27
 w 0 copper +power/p20 +power/p21
 w 0 copper +power/p21 +power/p28
-w 0 copper +power/p21 +power/p37
 w 0 copper +power/p22 +power/p39
 w 0 copper +power/p23 +power/p29
 w 0 copper +power/p23 +power/p39
 w 0 copper +power/p25 +power/p32
+w 0 copper +power/p28 +power/p37
 w 0 copper +power/p30 +power/p35
 w 0 copper +power/p33 +power/p34
 w 0 copper +power/p35 +power/p36
 w 0 copper +power/p37 +power/p38
-w 0 copper +power/p38 ports/q6
+w 0 copper +power/p38 ports/q7
 w 0 copper +power/p39 ports/q11
 w 0 copper +stands/p61 +stands/p62
 w 0 copper ports/q0 ports/q1
@@ -830,8 +830,8 @@ e +power/p33 medium-electric-pole 195,-25 power=0
 e +power/p34 medium-electric-pole 186,-25 power=0
 e +power/p35 medium-electric-pole 528,-119 power=0
 e +power/p36 medium-electric-pole 528,-128 power=0
-e +power/p37 medium-electric-pole 397,-138 power=0
-e +power/p38 medium-electric-pole 401,-130 power=0
+e +power/p37 medium-electric-pole 408,-138 power=0
+e +power/p38 medium-electric-pole 417,-138 power=0
 e +power/p39 medium-electric-pole 519,-144 power=0
 e +stands/p61 medium-electric-pole 169,19
 e +stands/p62 medium-electric-pole 177,19
@@ -841,8 +841,8 @@ e ports/q2 big-electric-pole 351,-70
 e ports/q3 big-electric-pole 379,-77
 e ports/q4 big-electric-pole 394,-73
 e ports/q5 big-electric-pole 412,-98
-e ports/q6 big-electric-pole 404,-121
-e ports/q7 big-electric-pole 428,-140
+e ports/q6 big-electric-pole 404,-117
+e ports/q7 big-electric-pole 426,-138
 e ports/q8 big-electric-pole 451,-132
 e ports/q9 big-electric-pole 479,-143
 e ports/q10 big-electric-pole 496,-127

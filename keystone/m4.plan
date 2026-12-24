@@ -9,6 +9,8 @@ paste out/m4_frame.fkp @0,0 ghosts force
 ]
 [ at +30s
   k: paste out/m4_coal_tap.fkp @0,0 ghosts force
+  paste out/m4_coal_frame.fkp @0,0 ghosts
+  z: paste out/m4_silo.fkp @0,0 ghosts
   w: paste out/m4_water.fkp @0,0 ghosts force
   o: paste out/m4_wells.fkp @0,0 ghosts force
   m: paste out/m4.fkp @0,0 ghosts force

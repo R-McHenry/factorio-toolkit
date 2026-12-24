@@ -1,8 +1,17 @@
 fkp 3 m4_coal
-area box 140,40,200,100
+area box -60,-190,600,260
+inst k4 module origin 51,62 rot 2 box -1,-1,1,1
+inst k4/m literal origin 51,62 rot 2
+inst k5 module origin 48,62 rot 2 box -1,-1,1,1
+inst k5/m literal origin 48,62 rot 2
+inst k6 module origin 45,62 rot 2 box -1,-1,1,1
+inst k6/m literal origin 45,62 rot 2
 inst tap literal origin 0,0 rot 0
 cover power
 cover stands
+e k4/m/m electric-mining-drill 51,62 S resource=coal
+e k5/m/m electric-mining-drill 48,62 S resource=coal
+e k6/m/m electric-mining-drill 45,62 S resource=coal
 e tap/1 splitter 163,58 E
 e tap/2 transport-belt 164,58 E
 e tap/3 transport-belt 165,58 S
@@ -42,3 +51,15 @@ e tap/36 transport-belt 165,91 S
 e tap/37 transport-belt 165,92 S
 e tap/38 transport-belt 166,91 S
 e tap/39 transport-belt 166,92 S
+e tap/40 transport-belt 45,64 E
+e tap/41 transport-belt 46,64 E
+e tap/42 transport-belt 47,64 E
+e tap/43 transport-belt 48,64 E
+e tap/44 transport-belt 49,64 E
+e tap/45 transport-belt 50,64 E
+e tap/46 transport-belt 51,64 E
+e tap/47 transport-belt 52,64 E
+e tap/48 transport-belt 53,64 E
+e tap/49 transport-belt 54,64 E
+e tap/50 transport-belt 55,64 E
+e tap/51 transport-belt 56,64

@@ -2,7 +2,7 @@
 from m1
 [ game --file lua/standin.lua nests
   game --file lua/standin.lua power 60 186,64
-  game --file lua/standin.lua know rocket-silo low-density-structure processing-unit advanced-oil-processing lubricant electric-energy-distribution-1
+  game --file lua/standin.lua know construction-robotics rocket-silo low-density-structure processing-unit advanced-oil-processing lubricant electric-energy-distribution-1
   decon 191,16,191,17
   decon 163,57,163,57
   at +30s
@@ -12,12 +12,17 @@ from m1
   paste out/m3_smelt.fkp @0,0 force
   paste out/m3_long.fkp @0,0 force
   wire @298,-69 medium-electric-pole @305,-71 big-electric-pole copper
+  paste out/m2_frame.fkp @0,0 force
+  paste out/m2_ports.fkp @0,0 force
+  wire @185,10 medium-electric-pole @185,19 medium-electric-pole copper
   paste out/m4_frame.fkp @0,0 force
   paste out/m4_ports.fkp @0,0 force
   paste out/m4_wells.fkp @0,0 force
   paste out/m4_water.fkp @0,0 force
   paste out/m4.fkp @0,0 force
+  paste out/m4_silo.fkp @0,0 force
   paste out/m4_coal_tap.fkp @0,0 force
+  paste out/m4_coal_frame.fkp @0,0 force
   at +40m
   save m4
 ]

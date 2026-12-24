@@ -58,7 +58,7 @@ def district(name, box, stands, parts, src=None, params=None, research="none", t
     lay = merge(lay, c.layout)
     old = {k for k in lay.entities if k in set(keys)}
     other = {k for r in stands.readings for k in lay.entities if k.startswith("stands") or k.startswith("+stands")}
-    poles = {k for k, e in lay.entities.items() if is_pole(e)}
+    poles = {k for k, e in lay.entities.items() if is_pole(e) and not k.startswith("=")}      # a pole that only carries a signal wire (=NET/p1) goes with the machines, not into the frame
     ports = {k for k, e in lay.entities.items() if e.name == "roboport" and k not in other}
     def save(file, ks):
         s = lay.with_entities(remove=[k for k in lay.entities if k not in ks])

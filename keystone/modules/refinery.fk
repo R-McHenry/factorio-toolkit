@@ -18,9 +18,9 @@ module Refinery3 box (0, 0) (50, 64) {
   r1 = Refinery<recipe=advanced-oil-processing> @(12, 12, rot 2)
   r2 = Refinery<recipe=advanced-oil-processing> @(22, 12, rot 2)
   r3 = Refinery<recipe=advanced-oil-processing> @(32, 12, rot 2)
-  heavy = Tank<fluid=heavy-oil> @(36, 25)
-  light = Tank<fluid=light-oil> @(22, 25)
-  gas = Tank<fluid=petroleum-gas> @(8, 25)
+  heavy = Tank<fluid=heavy-oil> @(36, 30)
+  light = Tank<fluid=light-oil> @(22, 30)
+  gas = Tank<fluid=petroleum-gas> @(8, 30)
   wire hw red: heavy.read -> hc.gate
   wire lw red: light.read -> lc1.gate, lc2.gate
   hc = Cracker<recipe=heavy-oil-cracking, fluid=heavy-oil, level=5000> @(36, 38)

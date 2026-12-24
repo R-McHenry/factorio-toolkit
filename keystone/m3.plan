@@ -20,7 +20,7 @@ paste out/m3_frame.fkp @0,0 ghosts force
   wire @185,10 medium-electric-pole @185,19 medium-electric-pole copper
 ]
 [ decon 191,16,191,17
-  at +30s
+  when built r                             # the ports first: with 2,700 other pieces waiting they came last, and nothing beyond them can be built
   s: paste out/m3_smelt.fkp @0,0 ghosts force
   l: paste out/m3_long.fkp @0,0 ghosts force
   m: paste out/m3_mine.fkp @0,0 ghosts force

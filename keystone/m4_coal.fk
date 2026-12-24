@@ -1,3 +1,7 @@
 # drawn by make_m4c.py
-box (140, 40) (200, 100)
+import Drill from "machines.fk"
+box (-60, -190) (600, 260)
+k4 = Drill<item=coal> @(51, 62, rot 2)
+k5 = Drill<item=coal> @(48, 62, rot 2)
+k6 = Drill<item=coal> @(45, 62, rot 2)
 tap = Literal<file="ents/m4_coal.ent"> @(0, 0)

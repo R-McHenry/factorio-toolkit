@@ -1,5 +1,16 @@
 fkp 3 m4_coal
-area box 140,40,200,100
+area box -60,-190,600,260
+inst k4 module origin 51,62 rot 2 box -1,-1,1,1
+inst k4/m literal origin 51,62 rot 2
+inst k5 module origin 48,62 rot 2 box -1,-1,1,1
+inst k5/m literal origin 48,62 rot 2
+inst k6 module origin 45,62 rot 2 box -1,-1,1,1
+inst k6/m literal origin 45,62 rot 2
 inst tap literal origin 0,0 rot 0
 cover power
 cover stands
+w 0 copper +power/p0 +stands/p108
+w 0 copper +stands/p108 +stands/p114
+e +power/p0 medium-electric-pole 49,58 power=0
+e +stands/p108 medium-electric-pole 57,58
+e +stands/p114 medium-electric-pole 56,66

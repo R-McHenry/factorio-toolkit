@@ -153,22 +153,18 @@ inst rf/ac1 module origin 284,148 rot 0 box -1,-1,1,1
 inst rf/ac1/m literal origin 284,148 rot 0
 inst rf/acid module origin 298,144 rot 0 box -1,-1,1,1
 inst rf/acid/m literal origin 298,144 rot 0
-inst rf/gas module origin 262,121 rot 0 box -1,-1,1,1
-inst rf/gas/m literal origin 262,121 rot 0
+inst rf/gas module origin 262,126 rot 0 box -1,-1,1,1
+inst rf/gas/m literal origin 262,126 rot 0
 inst rf/hc module origin 290,134 rot 0 box -1,-1,1,1
 inst rf/hc/m literal origin 290,134 rot 0
-inst rf/heavy module origin 290,121 rot 0 box -1,-1,1,1
-inst rf/heavy/m literal origin 290,121 rot 0
-inst rf/hs module origin 290,126 rot 2 box 0,-1,0,0
-inst rf/hs/p literal origin 290,126 rot 2
+inst rf/heavy module origin 290,126 rot 0 box -1,-1,1,1
+inst rf/heavy/m literal origin 290,126 rot 0
 inst rf/lc1 module origin 282,134 rot 0 box -1,-1,1,1
 inst rf/lc1/m literal origin 282,134 rot 0
 inst rf/lc2 module origin 276,134 rot 0 box -1,-1,1,1
 inst rf/lc2/m literal origin 276,134 rot 0
-inst rf/light module origin 276,121 rot 0 box -1,-1,1,1
-inst rf/light/m literal origin 276,121 rot 0
-inst rf/ls module origin 276,126 rot 2 box 0,-1,0,0
-inst rf/ls/p literal origin 276,126 rot 2
+inst rf/light module origin 276,126 rot 0 box -1,-1,1,1
+inst rf/light/m literal origin 276,126 rot 0
 inst rf/lu1 module origin 297,134 rot 0 box -1,-1,1,1
 inst rf/lu1/m literal origin 297,134 rot 0
 inst rf/pl1 module origin 262,148 rot 0 box -1,-1,1,1
@@ -455,10 +451,8 @@ net rf/acid_
 net rf/coal_
 net rf/crude
 net rf/gas_
-net rf/heavy2
 net rf/heavy_
 net rf/iron_
-net rf/light2
 net rf/light_
 net rf/lube_
 net rf/plastic_

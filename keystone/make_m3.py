@@ -38,12 +38,14 @@ for name, a, b, start in (("b", (515, -142), (202, 3), "W"), ("a", (515, -149), 
     w = trail(a, b, bad - {a, b}, start, "S"); ways[name] = w; P(belts(w)); note(belts(w)); bad = bad | {c for c, _, _ in w}
     print(name, len(w), "cells, corners", [w[i][0] for i in range(1, len(w)) if w[i][1] != w[i - 1][1]][:24])
 if __name__ == "__main__":
-    PORTS = [(195, -28), (302, -70), (348, -70), (394, -70), (401, -121), (448, -132), (494, -128), (538, -116)]
+    PORTS = [(195, -28), (302, -70), (348, -70), (394, -70), (401, -117), (448, -132), (494, -128), (538, -116)]
     stop = []
     for p in PORTS:
         q = next((x, y) for r in range(0, 20) for x, y in sorted(rect(p[0] - r, p[1] - r, p[0] + r, p[1] + r), key=lambda c: abs(c[0] - p[0]) + abs(c[1] - p[1])) if not rect(x - 3, y - 3, x + 2, y + 2) & bad)
         stop.append(q); bad = bad | rect(q[0] - 2, q[1] - 2, q[0] + 1, q[1] + 1)
     print("ports", stop, "steps", [max(abs(a[0] - b[0]), abs(a[1] - b[1])) for a, b in zip([(232, 18), (278, -24)] + stop[1:], stop)])
+    far = [(a, b) for a, b in zip([(278, -24)] + stop[1:], stop[1:]) if max(abs(a[0] - b[0]), abs(a[1] - b[1])) > 50]
+    if far: sys.exit(f"roboports more than 50 apart make two networks: {far}")
     way = ways["b"][::-1]; big = poles(way, bad, ports=[p for p in stop[1:]])
     big = [p for i, p in enumerate(big) if not any(max(abs(p[0] - q[0]), abs(p[1] - q[1])) < 2 for q in big[:i])]
     ent("m3_ports", [f"p{i}: roboport {x},{y}" for i, (x, y) in enumerate(stop)] + [f"q{i}: big-electric-pole {x},{y}" for i, (x, y) in enumerate(big)])

@@ -153,22 +153,18 @@ inst rf/ac1 module origin 284,148 rot 0 box -1,-1,1,1
 inst rf/ac1/m literal origin 284,148 rot 0
 inst rf/acid module origin 298,144 rot 0 box -1,-1,1,1
 inst rf/acid/m literal origin 298,144 rot 0
-inst rf/gas module origin 262,121 rot 0 box -1,-1,1,1
-inst rf/gas/m literal origin 262,121 rot 0
+inst rf/gas module origin 262,126 rot 0 box -1,-1,1,1
+inst rf/gas/m literal origin 262,126 rot 0
 inst rf/hc module origin 290,134 rot 0 box -1,-1,1,1
 inst rf/hc/m literal origin 290,134 rot 0
-inst rf/heavy module origin 290,121 rot 0 box -1,-1,1,1
-inst rf/heavy/m literal origin 290,121 rot 0
-inst rf/hs module origin 290,126 rot 2 box 0,-1,0,0
-inst rf/hs/p literal origin 290,126 rot 2
+inst rf/heavy module origin 290,126 rot 0 box -1,-1,1,1
+inst rf/heavy/m literal origin 290,126 rot 0
 inst rf/lc1 module origin 282,134 rot 0 box -1,-1,1,1
 inst rf/lc1/m literal origin 282,134 rot 0
 inst rf/lc2 module origin 276,134 rot 0 box -1,-1,1,1
 inst rf/lc2/m literal origin 276,134 rot 0
-inst rf/light module origin 276,121 rot 0 box -1,-1,1,1
-inst rf/light/m literal origin 276,121 rot 0
-inst rf/ls module origin 276,126 rot 2 box 0,-1,0,0
-inst rf/ls/p literal origin 276,126 rot 2
+inst rf/light module origin 276,126 rot 0 box -1,-1,1,1
+inst rf/light/m literal origin 276,126 rot 0
 inst rf/lu1 module origin 297,134 rot 0 box -1,-1,1,1
 inst rf/lu1/m literal origin 297,134 rot 0
 inst rf/pl1 module origin 262,148 rot 0 box -1,-1,1,1
@@ -455,10 +451,8 @@ net rf/acid_
 net rf/coal_
 net rf/crude
 net rf/gas_
-net rf/heavy2
 net rf/heavy_
 net rf/iron_
-net rf/light2
 net rf/light_
 net rf/lube_
 net rf/plastic_
@@ -541,99 +535,100 @@ w 0 copper +power/p2 +power/p37
 w 0 copper +power/p3 +power/p38
 w 0 copper +power/p4 +power/p36
 w 0 copper +power/p4 +power/p50
-w 0 copper +power/p4 +power/p91
+w 0 copper +power/p4 +power/p92
 w 0 copper +power/p5 +power/p15
 w 0 copper +power/p5 +power/p18
 w 0 copper +power/p6 +power/p21
 w 0 copper +power/p6 +power/p29
 w 0 copper +power/p6 +power/p56
 w 0 copper +power/p7 +power/p13
-w 0 copper +power/p7 +power/p45
+w 0 copper +power/p7 +power/p43
 w 0 copper +power/p8 +power/p63
-w 0 copper +power/p8 +power/p85
+w 0 copper +power/p8 +power/p86
 w 0 copper +power/p9 +power/p26
 w 0 copper +power/p9 +power/p27
-w 0 copper +power/p9 +power/p73
-w 0 copper +power/p9 +power/p83
+w 0 copper +power/p9 +power/p72
+w 0 copper +power/p9 +power/p84
 w 0 copper +power/p10 +power/p55
 w 0 copper +power/p10 +power/p56
-w 0 copper +power/p11 +power/p44
+w 0 copper +power/p11 +power/p42
 w 0 copper +power/p11 +power/p49
-w 0 copper +power/p12 +power/p44
+w 0 copper +power/p12 +power/p42
 w 0 copper +power/p12 +power/p51
-w 0 copper +power/p13 +power/p92
+w 0 copper +power/p13 +power/p93
 w 0 copper +power/p14 +power/p50
-w 0 copper +power/p14 +power/p85
+w 0 copper +power/p14 +power/p86
 w 0 copper +power/p15 +power/p35
 w 0 copper +power/p16 +power/p63
 w 0 copper +power/p17 +power/p39
-w 0 copper +power/p17 +power/p84
+w 0 copper +power/p17 +power/p85
 w 0 copper +power/p18 +power/p33
-w 0 copper +power/p18 +power/p89
+w 0 copper +power/p18 +power/p90
 w 0 copper +power/p19 +power/p35
 w 0 copper +power/p19 +power/p52
 w 0 copper +power/p20 +power/p57
 w 0 copper +power/p22 +power/p64
-w 0 copper +power/p22 +power/p80
+w 0 copper +power/p22 +power/p89
 w 0 copper +power/p23 +power/p62
 w 0 copper +power/p23 +power/p78
 w 0 copper +power/p24 +power/p47
 w 0 copper +power/p24 +power/p78
-w 0 copper +power/p24 +power/p87
+w 0 copper +power/p24 +power/p88
 w 0 copper +power/p25 +power/p48
 w 0 copper +power/p25 +power/p79
 w 0 copper +power/p28 +power/p65
-w 0 copper +power/p28 +power/p92
+w 0 copper +power/p28 +power/p93
 w 0 copper +power/p30 +power/p66
 w 0 copper +power/p31 +power/p49
 w 0 copper +power/p32 +power/p51
-w 0 copper +power/p32 +power/p89
-w 0 copper +power/p34 +power/p91
-w 0 copper +power/p38 +power/p95
-w 0 copper +power/p39 +power/p45
-w 0 copper +power/p39 +power/p76
+w 0 copper +power/p32 +power/p90
+w 0 copper +power/p34 +power/p92
+w 0 copper +power/p38 +power/p96
+w 0 copper +power/p39 +power/p43
+w 0 copper +power/p39 +power/p75
 w 0 copper +power/p40 +power/p68
-w 0 copper +power/p40 +power/p88
-w 0 copper +power/p41 +power/p69
-w 0 copper +power/p41 +power/p75
-w 0 copper +power/p42 +power/p70
-w 0 copper +power/p42 +power/p90
-w 0 copper +power/p43 +power/p67
-w 0 copper +power/p46 +power/p71
-w 0 copper +power/p49 +power/p91
-w 0 copper +power/p51 +power/p83
+w 0 copper +power/p40 +power/p74
+w 0 copper +power/p41 +power/p67
+w 0 copper +power/p44 +power/p69
+w 0 copper +power/p44 +power/p80
+w 0 copper +power/p45 +power/p64
+w 0 copper +power/p45 +power/p77
+w 0 copper +power/p46 +power/p70
+w 0 copper +power/p46 +power/p91
+w 0 copper +power/p49 +power/p92
+w 0 copper +power/p51 +power/p84
 w 0 copper +power/p52 +power/p65
-w 0 copper +power/p53 +power/p72
-w 0 copper +power/p54 +power/p73
-w 0 copper +power/p54 +power/p94
-w 0 copper +power/p56 +power/p84
-w 0 copper +power/p57 +power/p64
-w 0 copper +power/p57 +power/p93
-w 0 copper +power/p58 +power/p76
-w 0 copper +power/p58 +power/p82
-w 0 copper +power/p59 +power/p68
-w 0 copper +power/p59 +power/p71
-w 0 copper +power/p60 +power/p69
-w 0 copper +power/p61 +power/p77
+w 0 copper +power/p53 +power/p71
+w 0 copper +power/p54 +power/p72
+w 0 copper +power/p54 +power/p95
+w 0 copper +power/p56 +power/p85
+w 0 copper +power/p57 +power/p77
+w 0 copper +power/p57 +power/p94
+w 0 copper +power/p58 +power/p75
+w 0 copper +power/p58 +power/p83
+w 0 copper +power/p59 +power/p69
+w 0 copper +power/p60 +power/p68
+w 0 copper +power/p61 +power/p76
 w 0 copper +power/p62 +power/p79
-w 0 copper +power/p63 +power/p72
-w 0 copper +power/p64 +power/p88
+w 0 copper +power/p62 +power/p91
+w 0 copper +power/p63 +power/p71
+w 0 copper +power/p64 +power/p70
 w 0 copper +power/p66 +power/p67
-w 0 copper +power/p67 +power/p81
-w 0 copper +power/p68 +power/p70
-w 0 copper +power/p69 +power/p77
-w 0 copper +power/p74 +power/p75
-w 0 copper +power/p77 +power/p80
-w 0 copper +power/p79 +power/p90
-w 0 copper +power/p81 +power/p82
-w 0 copper +power/p86 +power/p87
-w 0 copper +power/p86 water_/q9
-w 0 copper +power/p93 +power/p94
-w 0 copper +power/p95 +power/p96
+w 0 copper +power/p67 +power/p82
+w 0 copper +power/p68 +power/p76
+w 0 copper +power/p68 +power/p89
+w 0 copper +power/p70 +power/p81
+w 0 copper +power/p73 +power/p74
+w 0 copper +power/p80 +power/p81
+w 0 copper +power/p82 +power/p83
+w 0 copper +power/p87 +power/p88
+w 0 copper +power/p87 water_/q9
+w 0 copper +power/p94 +power/p95
 w 0 copper +power/p96 +power/p97
 w 0 copper +power/p97 +power/p98
 w 0 copper +power/p98 +power/p99
-w 0 copper +power/p99 +stands/p141
+w 0 copper +power/p99 +power/p100
+w 0 copper +power/p100 +stands/p141
 w 0 copper +stands/p140 +stands/p141
 w 0 copper water_/q0 water_/q1
 w 0 copper water_/q0 water_/q9
@@ -680,13 +675,13 @@ e +power/p36 medium-electric-pole 184,121 power=0
 e +power/p37 medium-electric-pole 193,97 power=0
 e +power/p38 medium-electric-pole 184,97 power=0
 e +power/p39 medium-electric-pole 198,205 power=0
-e +power/p40 medium-electric-pole 278,130 power=0
-e +power/p41 medium-electric-pole 279,172 power=0
-e +power/p42 medium-electric-pole 293,130 power=0
-e +power/p43 medium-electric-pole 190,237 power=0
-e +power/p44 medium-electric-pole 208,130 power=0
-e +power/p45 medium-electric-pole 203,202 power=0
-e +power/p46 medium-electric-pole 271,113 power=0
+e +power/p40 medium-electric-pole 279,172 power=0
+e +power/p41 medium-electric-pole 190,237 power=0
+e +power/p42 medium-electric-pole 208,130 power=0
+e +power/p43 medium-electric-pole 203,202 power=0
+e +power/p44 medium-electric-pole 271,113 power=0
+e +power/p45 medium-electric-pole 278,138 power=0
+e +power/p46 medium-electric-pole 293,138 power=0
 e +power/p47 medium-electric-pole 310,154 power=0
 e +power/p48 medium-electric-pole 310,128 power=0
 e +power/p49 medium-electric-pole 200,133 power=0
@@ -704,42 +699,43 @@ e +power/p60 medium-electric-pole 288,171 power=0
 e +power/p61 medium-electric-pole 297,167 power=0
 e +power/p62 medium-electric-pole 309,140 power=0
 e +power/p63 medium-electric-pole 179,157 power=0
-e +power/p64 medium-electric-pole 272,144 power=0
+e +power/p64 medium-electric-pole 280,139 power=0
 e +power/p65 medium-electric-pole 211,178 power=0
 e +power/p66 medium-electric-pole 174,232 power=0
 e +power/p67 medium-electric-pole 183,232 power=0
-e +power/p68 medium-electric-pole 278,121 power=0
-e +power/p69 medium-electric-pole 283,164 power=0
-e +power/p70 medium-electric-pole 286,125 power=0
-e +power/p71 medium-electric-pole 273,109 power=0
-e +power/p72 medium-electric-pole 172,154 power=0
-e +power/p73 medium-electric-pole 239,133 power=0
-e +power/p74 medium-electric-pole 261,172 power=0
-e +power/p75 medium-electric-pole 270,172 power=0
-e +power/p76 medium-electric-pole 198,210 power=0
-e +power/p77 medium-electric-pole 291,161 power=0
+e +power/p68 medium-electric-pole 283,164 power=0
+e +power/p69 medium-electric-pole 273,109 power=0
+e +power/p70 medium-electric-pole 286,133 power=0
+e +power/p71 medium-electric-pole 172,154 power=0
+e +power/p72 medium-electric-pole 239,133 power=0
+e +power/p73 medium-electric-pole 261,172 power=0
+e +power/p74 medium-electric-pole 270,172 power=0
+e +power/p75 medium-electric-pole 198,210 power=0
+e +power/p76 medium-electric-pole 291,161 power=0
+e +power/p77 medium-electric-pole 270,141 power=0
 e +power/p78 medium-electric-pole 312,143 power=0
 e +power/p79 medium-electric-pole 309,131 power=0
-e +power/p80 medium-electric-pole 287,153 power=0
-e +power/p81 medium-electric-pole 183,223 power=0
-e +power/p82 medium-electric-pole 190,218 power=0
-e +power/p83 medium-electric-pole 225,128 power=0
-e +power/p84 medium-electric-pole 192,191 power=0
-e +power/p85 medium-electric-pole 185,145 power=0
-e +power/p86 medium-electric-pole 317,164 power=0
-e +power/p87 medium-electric-pole 317,155 power=0
-e +power/p88 medium-electric-pole 272,135 power=0
-e +power/p89 medium-electric-pole 213,142 power=0
-e +power/p90 medium-electric-pole 301,128 power=0
-e +power/p91 medium-electric-pole 194,127 power=0
-e +power/p92 medium-electric-pole 208,190 power=0
-e +power/p93 medium-electric-pole 256,140 power=0
-e +power/p94 medium-electric-pole 249,135 power=0
-e +power/p95 medium-electric-pole 175,97 power=0
-e +power/p96 medium-electric-pole 167,93 power=0
-e +power/p97 medium-electric-pole 161,89 power=0
-e +power/p98 medium-electric-pole 152,89 power=0
-e +power/p99 medium-electric-pole 148,81 power=0
+e +power/p80 medium-electric-pole 274,121 power=0
+e +power/p81 medium-electric-pole 282,125 power=0
+e +power/p82 medium-electric-pole 183,223 power=0
+e +power/p83 medium-electric-pole 190,218 power=0
+e +power/p84 medium-electric-pole 225,128 power=0
+e +power/p85 medium-electric-pole 192,191 power=0
+e +power/p86 medium-electric-pole 185,145 power=0
+e +power/p87 medium-electric-pole 317,164 power=0
+e +power/p88 medium-electric-pole 317,155 power=0
+e +power/p89 medium-electric-pole 283,155 power=0
+e +power/p90 medium-electric-pole 213,142 power=0
+e +power/p91 medium-electric-pole 301,138 power=0
+e +power/p92 medium-electric-pole 194,127 power=0
+e +power/p93 medium-electric-pole 208,190 power=0
+e +power/p94 medium-electric-pole 256,140 power=0
+e +power/p95 medium-electric-pole 249,135 power=0
+e +power/p96 medium-electric-pole 175,97 power=0
+e +power/p97 medium-electric-pole 167,93 power=0
+e +power/p98 medium-electric-pole 161,89 power=0
+e +power/p99 medium-electric-pole 152,89 power=0
+e +power/p100 medium-electric-pole 148,81 power=0
 e +stands/p140 medium-electric-pole 133,75
 e +stands/p141 medium-electric-pole 142,75
 e water_/q0 big-electric-pole 353,168
