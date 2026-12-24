@@ -7,7 +7,7 @@ AT = (110, -52)                                     # where out/swarm_works.fkp 
 works = {(x + AT[0], y + AT[1]) for x, y in cells(read_layout(os.path.join(OUT, "swarm_works.fkp")))}
 hit = works & (stands_cells := Stands("m1.json").cells | HARD | reserved("l1_iron", "m3_long", "m3_smelt")); print("the works on what stands:", sorted(hit)[:6])
 if __name__ == "__main__":
-    district("r1", box=(14, -60, 172, 60), stands=Stands("m1.json"), joins={(49, -30), (19, -12), (52, -29)}, keep=works | reserved("l1_iron", "m3_long", "m0", "m0_hop"), research=["logistics", "fluid-handling", "automation-2", "fast-inserter", "sulfur-processing", "engine", "electric-engine", "battery", "robotics", "construction-robotics", "lubricant",
+    district("r1", box=(14, -60, 172, 60), stands=Stands("m1.json"), others=[(read_layout(os.path.join(OUT, "swarm_works.fkp")), AT)], joins={(49, -30), (19, -12), (52, -29)}, keep=works | reserved("l1_iron", "m3_long", "m0", "m0_hop"), research=["logistics", "fluid-handling", "automation-2", "fast-inserter", "sulfur-processing", "engine", "electric-engine", "battery", "robotics", "construction-robotics", "lubricant",
         "advanced-oil-processing", "circuit-network", "advanced-material-processing"], hands=("inserter", "long-handed-inserter", "fast-inserter"), parts={"r1_ports": ["ports"], "r1_taps": ["taps"], "r1": []})
     mine = {n: read_layout(os.path.join(OUT, n + ".fkp")) for n in ("r1_ports", "r1_taps", "r1_frame", "r1")}; w = read_layout(os.path.join(OUT, "swarm_works.fkp"))
     for n, l in mine.items(): bad = cells(l) & works; print("  the works on", n, "STAND ON EACH OTHER:" if bad else "apart", sorted(bad)[:6])

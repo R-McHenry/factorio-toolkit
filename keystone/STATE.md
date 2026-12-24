@@ -53,7 +53,7 @@ In no order; the plan is open from both ends.
 - The compile calls eight hands of BlueCircuits short. It is their ceiling at full speed, above what the stage needs.
 
 ## On another machine
-`keystone/setup.sh`, then `export FK_FACTORIO=$HOME/factorio-2.1.28/factorio/bin/x64/factorio` in each shell. Saves live in `.game/`, not in git. To have them again, about 45 minutes of real time:
+`keystone/setup.sh`, then `export FK_FACTORIO=$HOME/factorio-2.1.28/factorio/bin/x64/factorio FK_CHECKPOINT_HOURS=0` (the second keeps every checkpoint: a play deletes old ones otherwise) in each shell. Saves live in `.game/`, not in git. To have them again, about 45 minutes of real time:
 `keystone/lab/chain.sh BENCH` (F1 to F6), then `fk sim play keystone/m1.plan` (5 minutes), `m2.plan` (6), `m3.plan` (13), each with `--fresh --background --folder .game/BENCH`.
 `m1.json` is the reading M0, M2, M3 and M4 are compiled on (`make_m0.py`, `make_m2.py`, `make_m3.py`, `make_m4w.py`, `make_m4c.py`, `make_m4.py`). The free tests: `m3_free.plan`, `m4_free.plan`, `raid.plan` (on the save `m3` that `m3_free.plan` leaves; the real `m3.plan` writes a save of the same name, so use another bench), `guard_free.plan`.
 Ships: `lab/voyage.py`, and `lab/duel.sh` for the hard stretch alone in 40 seconds.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # FirstMall's own test on bare ground at X,Y, started in the background; read it with: mallbench.sh read X,Y
-cd "$(dirname "$0")/../.."; export FK_FACTORIO=${FK_FACTORIO:-$HOME/factorio-2.1.28/factorio/bin/x64/factorio}
+cd "$(dirname "$0")/../.."; export FK_FACTORIO=${FK_FACTORIO:-$HOME/factorio-2.1.28/factorio/bin/x64/factorio} FK_CHECKPOINT_HOURS=${FK_CHECKPOINT_HOURS:-0}
 B=.game/mod-mall; G="--sim --folder $B"
 if [ "$1" = read ]; then at=$2; x=${at%,*} y=${at#*,}
   python3.12 -m fk sim status --folder $B | head -1 | cut -c1-150

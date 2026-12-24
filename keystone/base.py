@@ -81,12 +81,12 @@ def FACING(n, c1, c2, w1, w2, lay, at, others):
         l, d = (lay, at) if w == 0 else others[w - 1]
         e = next(e for e in l.entities.values() if e.name == n and (l.xy(e)[0] + d[0], l.xy(e)[1] + d[1]) == c); o = OPEN["NESW"[(l.dir(e) or 0) // 4]]
         if n == "pipe-to-ground": return (-o[0], -o[1])                    # it opens one way and runs the other
-        return o if dict(e.attrs).get("type", dict(e.attrs).get("io")) in ("input", "in") else (-o[0], -o[1])      # a belt going in runs on ahead, one coming out came from behind
+        return o if dict(e.attrs).get("ug") == "in" else (-o[0], -o[1])      # a belt going in runs on ahead, one coming out came from behind
     s = lambda v: (v > 0) - (v < 0); t = (s(c2[0] - c1[0]), s(c2[1] - c1[1]))
     return way(c1, w1) == t and way(c2, w2) == (-t[0], -t[1])
 
-def district(name, box, stands, parts, src=None, params=None, research="none", tier=None, pole=POLE, keep=(), hands=("inserter", "long-handed-inserter"), ground=True, joins=()):
-    """`joins`: the cells where this district's own pipes are meant to meet standing ones."""
+def district(name, box, stands, parts, src=None, params=None, research="none", tier=None, pole=POLE, keep=(), hands=("inserter", "long-handed-inserter"), ground=True, joins=(), others=()):
+    """`joins`: the cells where this district's own pipes are meant to meet standing ones. `others`: (layout, shift) of drawings pasted beside this one; a route whose undergrounds would pair with theirs is laid again without those cells."""
     force(research=research)
     d = elaborate(os.path.join(HERE, src or name + ".fk"), params)
     say = [f for f in d.findings if not f.warning]
@@ -106,8 +106,13 @@ def district(name, box, stands, parts, src=None, params=None, research="none", t
     lay, routed = base, None
     if d.nets:
         t = asks(d)
-        routed = route(d, base, t, options=Options(keep_off=off, effort=Scoped(Effort(lanes=True, ground=ground, inserters=hands, tier=tier or "transport-belt"))))
-        lay = routed.layout
+        beside = [(r.layout, (0, 0)) for r in stands.readings] + list(others)
+        for again in range(6):
+            routed = route(d, base, t, options=Options(keep_off=off, effort=Scoped(Effort(lanes=True, ground=ground, inserters=hands, tier=tier or "transport-belt"))))
+            lay = routed.layout; bad = crossed(lay, beside)
+            if not bad: break
+            print("  undergrounds that would pair with another drawing's, laid again without", bad); off = off | (set(bad) - mine)
+        else: print("  UNDERGROUNDS STILL PAIR WITH ANOTHER DRAWING'S:", bad)
         j = judge(d, lay, t, routed=routed)
         say += [f for f in j.findings if not f.warning]
     w = place_wires(d, lay, keep_off=off, pole=pole); say += [f for f in w.findings if not f.warning]; lay = w.layout

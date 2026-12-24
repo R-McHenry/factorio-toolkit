@@ -3,7 +3,7 @@
 # The game download and the router build do not depend on each other, so they run together.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-export FK_FACTORIO=${FK_FACTORIO:-$HOME/factorio-2.1.28/factorio/bin/x64/factorio}
+export FK_FACTORIO=${FK_FACTORIO:-$HOME/factorio-2.1.28/factorio/bin/x64/factorio} FK_CHECKPOINT_HOURS=${FK_CHECKPOINT_HOURS:-0}
 get_game() {
   [ -x "$FK_FACTORIO" ] && return 0
   mkdir -p ~/factorio-2.1.28
@@ -19,4 +19,4 @@ wait $g; wait $b
 for bench in "${@:-keystone}"; do
   [ -e ".game/$bench" ] || python3.12 -m fk sim start --kickoff --folder ".game/$bench"
 done
-echo "export FK_FACTORIO=$FK_FACTORIO"
+echo "export FK_FACTORIO=$FK_FACTORIO FK_CHECKPOINT_HOURS=0"

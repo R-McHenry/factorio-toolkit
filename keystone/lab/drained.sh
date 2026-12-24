@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # What a layer really delivers: its save played on in a bench of its own, with drains at the ends of its belts.
 # drained.sh FROM_BENCH SAVE MINUTES ITEMS X,Y ...   -> plates made a minute, on bench drain-SAVE
-set -e; cd "$(dirname "$0")/../.."; export FK_FACTORIO=${FK_FACTORIO:-$HOME/factorio-2.1.28/factorio/bin/x64/factorio}
+set -e; cd "$(dirname "$0")/../.."; export FK_FACTORIO=${FK_FACTORIO:-$HOME/factorio-2.1.28/factorio/bin/x64/factorio} FK_CHECKPOINT_HOURS=${FK_CHECKPOINT_HOURS:-0}
 from=$1 save=$2 min=$3 items=$4; shift 4; B=.game/drain-$save
 [ -e $B ] || python3.12 -m fk sim start --kickoff --folder $B > /dev/null
 cp .game/$from/planner/write/saves/$save.* $B/planner/write/saves/

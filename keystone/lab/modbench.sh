@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Shelf's own test, away from the run's sites: modbench.sh N X,Y ORE PLATE    -> plates a minute out of the port
-cd "$(dirname "$0")/../.."; export FK_FACTORIO=${FK_FACTORIO:-$HOME/factorio-2.1.28/factorio/bin/x64/factorio}
+cd "$(dirname "$0")/../.."; export FK_FACTORIO=${FK_FACTORIO:-$HOME/factorio-2.1.28/factorio/bin/x64/factorio} FK_CHECKPOINT_HOURS=${FK_CHECKPOINT_HOURS:-0}
 n=$1 at=$2 ore=$3 plate=$4; B=.game/mod-$n; G="--sim --folder $B"; x=${at%,*} y=${at#*,}
 [ -e $B/planner ] || python3.12 -m fk sim start --kickoff --folder $B > /dev/null; python3.12 -m fk sim load start --folder $B > /dev/null
 python3.12 -m fk game --file keystone/lua/shelfbench.lua setup $at $n $ore $G

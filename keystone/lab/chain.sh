@@ -2,7 +2,7 @@
 # The joined plan from the kit: each layer is compiled against what the last one really left, then played from its save.
 #   chain.sh BENCH [LAYER ...]      the layers in LAYERS from the first named (default: all). Log: .game/BENCH/chain.log
 # A layer is PLAN:MAKE:SAVE. It stops at the first compile that is not clean or play that does not finish.
-cd "$(dirname "$0")/../.."; export FK_FACTORIO=${FK_FACTORIO:-$HOME/factorio-2.1.28/factorio/bin/x64/factorio}
+cd "$(dirname "$0")/../.."; export FK_FACTORIO=${FK_FACTORIO:-$HOME/factorio-2.1.28/factorio/bin/x64/factorio} FK_CHECKPOINT_HOURS=${FK_CHECKPOINT_HOURS:-0}
 LAYERS="opening:make_opening:f1 shelf:make_shelf:f2 mall:make_mall:f3 shelf2:make_shelf2:f4a science:make_science:f4 steel:make_steel:f5 blue:make_f6:f6"
 B=.game/$1; from=$2; L=$B/chain.log; fk="python3.12 -m fk"
 [ -e $B ] || $fk sim start --kickoff --folder $B > /dev/null

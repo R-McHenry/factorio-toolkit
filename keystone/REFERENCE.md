@@ -65,7 +65,7 @@ Read them and leave them as they are. Pieces from different bases will not join 
 - **This machine is temporary.** Commit and push after every finished step. Saves stay behind when the machine goes, so anything
   you need again must be rebuildable from your files. Write down how long that takes.
 - `keystone/setup.sh` sets up a fresh machine in about a minute: the game (2.1.28), the fast router, and the start map as the save `start`. Every
-  shell then needs `export FK_FACTORIO=$HOME/factorio-2.1.28/factorio/bin/x64/factorio`.
+  shell then needs `export FK_FACTORIO=$HOME/factorio-2.1.28/factorio/bin/x64/factorio FK_CHECKPOINT_HOURS=0` (the second keeps every checkpoint: a play deletes old ones otherwise).
 - The game folder goes under `.game/`, which git ignores. Use a separate one for each bench. Two or three games at once
   is plenty for a four-core machine.
 - `python3.12 -m fk help` is the guide, with pages on designs, make scripts and plans. `fk sim play` plays a plan, `fk sim table` shows
