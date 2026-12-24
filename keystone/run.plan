@@ -2709,6 +2709,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry advanced-circuit 30 in @69,38 --name steel-chest --slot 14
     ]
     [ when research planet-discovery-fulgora
+      game --file out/cargo_vulcanus.lua pad=-10,-42 trip=stay      # only what its works go on needing: she comes by with Fulgora's goods aboard (base.py, least)
       game --file out/cargo_fulgora.lua hub=swallow trip=1
       game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:spidertron>0 fulgora:quiet>36000
       game --file spider.lua go -2,-32

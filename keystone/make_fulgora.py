@@ -43,6 +43,7 @@ def named(l, name):
     if re.search(r"spider\.lua (go|trash|requests|empty|clear|board) ", l) or re.search(r"spider\.lua (go|trash|requests|empty|clear) *$", l):
         code, _, note = l.partition("#"); l = code.rstrip() + f" unit={name}" + (("      # " + note.strip()) if note else "")
     return l.replace("arrived kit-spider", "arrived " + name).replace("label=kit-spider", "label=" + name)
+j = next(i for i, l in enumerate(out) if "hub=swallow trip=1" in l); out.insert(j, "  game --file out/cargo_vulcanus.lua pad=-10,-42 trip=stay      # only what its works go on needing: she comes by with Fulgora's goods aboard (base.py, least)")
 k = next(i for i, l in enumerate(out) if "when arrived kit-spider" in l); out = out[:k] + [named(l, "spider-f") for l in out[k:]]
 RAD = "stands radar < 2"
 beats = [f"on boardf repeat 5m when done foldf and {RAD} do game --file lua/spider.lua board x=0 y=-42 surface=vulcanus ship=swallow aboard=accumulator:53,cargo-landing-pad:1,roboport:2,storage-chest:3,requester-chest:3,medium-electric-pole:24,inserter:3,substation:2,lightning-rod:7,construction-robot:50,logistic-robot:10", f"on upf repeat 10m when done foldf and {RAD} do game --file lua/spider.lua launch x=0 y=-42 platform=swallow surface=vulcanus with=spidertron",
