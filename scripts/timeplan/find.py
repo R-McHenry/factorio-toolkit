@@ -5,6 +5,7 @@ import numpy as np
 
 from fk.api import Misuse
 
+from .attacks import enemies
 from .order import Clock, cut_long, first, prune, search as _search, settle, shorten
 from .program import GaveUp, Program
 from .world import World
@@ -27,6 +28,7 @@ def find(goal, learn, state, *, need, share, extras, allow, without, place, carr
     if extras is None:
         from . import facts, flies, guards
         chosen = {t for t, s in share.items() if s <= (SWARM if flies(facts(), t) or guards(facts(), t) else CHEAP)}
+        chosen -= set(enemies()["research"])         # stopping biters is a small part of a plan: harder rounds and mines are for the search to try
         options = {t for t, s in share.items() if s <= DEAR}
     else:
         chosen = options = set(extras)
