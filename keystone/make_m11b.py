@@ -1,6 +1,6 @@
 """M11b: purple science north of the smelters (m11b.fk), on h17.json; two splitters on the ore belts beside it."""
 from base import *
-PORTS = [(150, -72), (107, -72), (58, -63), (32, -103)]
+PORTS = [(150, -72), (104, -72), (58, -63), (32, -103)]
 ent("m11b_ports", [f"p{i}: roboport {x},{y}" for i, (x, y) in enumerate(PORTS)])
 if __name__ == "__main__":
     others = [(read_layout(os.path.join(OUT, n + ".fkp")), (0, 0)) for n in ("m11a", "m11a_gp", "m11a_mine", "m11a_frame", "m11a_ports")]

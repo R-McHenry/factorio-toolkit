@@ -152,8 +152,12 @@ def district(name, box, stands, parts, src=None, params=None, research="none", t
     for r in stands.readings:
         lay, ps, _ = join_standing(lay, r); keys += ps
     c = place_poles(lay, pole=pole, standing=keys + own, keep_off=off); say += [f for f in c.findings if not f.warning]
-    lay = join_islands(plain_names(merge(lay, c.layout)), off, set(keys))
+    # a pole outside the box only bridges two standing nets that the edge of the reading cut apart
+    lay = merge(lay, c.layout); out = [k for k, e in lay.entities.items() if is_pole(e) and k.startswith('+power') and tuple(lay.xy(e)) not in rect(*box)]
+    lay = dataclasses.replace(lay.with_entities(remove=out), wires=tuple(w for w in lay.wires if w.a not in out and w.b not in out))
+    lay = join_islands(plain_names(lay), off, set(keys))
     old = {k for k in lay.entities if k in set(keys)}
+    there = {tuple(r.layout.xy(e)) for r in stands.readings for e in r.layout.entities.values() if is_pole(e)}; old |= {k for k, e in lay.entities.items() if is_pole(e) and tuple(lay.xy(e)) in there}      # a standing pole outside the joined net is standing all the same: carried along, it stretched a paste over ground nobody has seen, and the whole paste was refused
     other = {k for r in stands.readings for k in lay.entities if k.startswith("stands") or k.startswith("+stands")}
     poles = {k for k, e in lay.entities.items() if is_pole(e) and not k.startswith("=")}      # a pole that only carries a signal wire (=NET/p1) goes with the machines, not into the frame
     ports = {k for k, e in lay.entities.items() if e.name == "roboport" and k not in other}

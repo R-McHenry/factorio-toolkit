@@ -188,6 +188,6 @@ net rg/rc
 cover power
 cover stands
 e ports/p0 roboport 150,-72
-e ports/p1 roboport 107,-72
+e ports/p1 roboport 104,-72
 e ports/p2 roboport 58,-63
 e ports/p3 roboport 32,-103

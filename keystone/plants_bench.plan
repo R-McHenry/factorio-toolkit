@@ -1,0 +1,4 @@
+# bench: how fast Fulgora's own maker makes electromagnetic plants for home, from fu_end
+from fu_end
+game --file ../spine/lua/limit.lua -72,-88 40 surface=fulgora
+end +90m

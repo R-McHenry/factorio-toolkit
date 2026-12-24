@@ -42,48 +42,38 @@ inst c1/row/3/d module origin 399,-153 rot 0 box -1,-1,1,1
 inst c1/row/3/d/m literal origin 399,-153 rot 0
 inst c1/row/3/e module origin 402,-153 rot 0 box -1,-1,1,1
 inst c1/row/3/e/m literal origin 402,-153 rot 0
-inst c2 module origin 377,-162 rot 0 box 0,-3,27,3
-inst c2/row stack origin 377,-162 rot 0
-inst c2/row/0 module origin 377,-162 rot 0 box 0,-3,6,3
-inst c2/row/0/a module origin 378,-164 rot 2 box -1,-1,1,1
-inst c2/row/0/a/m literal origin 378,-164 rot 2
-inst c2/row/0/b literal origin 377,-162 rot 0
-inst c2/row/0/c module origin 381,-164 rot 2 box -1,-1,1,1
-inst c2/row/0/c/m literal origin 381,-164 rot 2
-inst c2/row/0/d module origin 378,-160 rot 0 box -1,-1,1,1
-inst c2/row/0/d/m literal origin 378,-160 rot 0
-inst c2/row/0/e module origin 381,-160 rot 0 box -1,-1,1,1
-inst c2/row/0/e/m literal origin 381,-160 rot 0
-inst c2/row/1 module origin 384,-162 rot 0 box 0,-3,6,3
-inst c2/row/1/a module origin 385,-164 rot 2 box -1,-1,1,1
-inst c2/row/1/a/m literal origin 385,-164 rot 2
-inst c2/row/1/b literal origin 384,-162 rot 0
-inst c2/row/1/c module origin 388,-164 rot 2 box -1,-1,1,1
-inst c2/row/1/c/m literal origin 388,-164 rot 2
-inst c2/row/1/d module origin 385,-160 rot 0 box -1,-1,1,1
-inst c2/row/1/d/m literal origin 385,-160 rot 0
-inst c2/row/1/e module origin 388,-160 rot 0 box -1,-1,1,1
-inst c2/row/1/e/m literal origin 388,-160 rot 0
-inst c2/row/2 module origin 391,-162 rot 0 box 0,-3,6,3
-inst c2/row/2/a module origin 392,-164 rot 2 box -1,-1,1,1
-inst c2/row/2/a/m literal origin 392,-164 rot 2
-inst c2/row/2/b literal origin 391,-162 rot 0
-inst c2/row/2/c module origin 395,-164 rot 2 box -1,-1,1,1
-inst c2/row/2/c/m literal origin 395,-164 rot 2
-inst c2/row/2/d module origin 392,-160 rot 0 box -1,-1,1,1
-inst c2/row/2/d/m literal origin 392,-160 rot 0
-inst c2/row/2/e module origin 395,-160 rot 0 box -1,-1,1,1
-inst c2/row/2/e/m literal origin 395,-160 rot 0
-inst c2/row/3 module origin 398,-162 rot 0 box 0,-3,6,3
-inst c2/row/3/a module origin 399,-164 rot 2 box -1,-1,1,1
-inst c2/row/3/a/m literal origin 399,-164 rot 2
-inst c2/row/3/b literal origin 398,-162 rot 0
-inst c2/row/3/c module origin 402,-164 rot 2 box -1,-1,1,1
-inst c2/row/3/c/m literal origin 402,-164 rot 2
-inst c2/row/3/d module origin 399,-160 rot 0 box -1,-1,1,1
-inst c2/row/3/d/m literal origin 399,-160 rot 0
-inst c2/row/3/e module origin 402,-160 rot 0 box -1,-1,1,1
-inst c2/row/3/e/m literal origin 402,-160 rot 0
+inst c2 module origin 381,-162 rot 0 box 0,-3,20,3
+inst c2/row stack origin 381,-162 rot 0
+inst c2/row/0 module origin 381,-162 rot 0 box 0,-3,6,3
+inst c2/row/0/a module origin 382,-164 rot 2 box -1,-1,1,1
+inst c2/row/0/a/m literal origin 382,-164 rot 2
+inst c2/row/0/b literal origin 381,-162 rot 0
+inst c2/row/0/c module origin 385,-164 rot 2 box -1,-1,1,1
+inst c2/row/0/c/m literal origin 385,-164 rot 2
+inst c2/row/0/d module origin 382,-160 rot 0 box -1,-1,1,1
+inst c2/row/0/d/m literal origin 382,-160 rot 0
+inst c2/row/0/e module origin 385,-160 rot 0 box -1,-1,1,1
+inst c2/row/0/e/m literal origin 385,-160 rot 0
+inst c2/row/1 module origin 388,-162 rot 0 box 0,-3,6,3
+inst c2/row/1/a module origin 389,-164 rot 2 box -1,-1,1,1
+inst c2/row/1/a/m literal origin 389,-164 rot 2
+inst c2/row/1/b literal origin 388,-162 rot 0
+inst c2/row/1/c module origin 392,-164 rot 2 box -1,-1,1,1
+inst c2/row/1/c/m literal origin 392,-164 rot 2
+inst c2/row/1/d module origin 389,-160 rot 0 box -1,-1,1,1
+inst c2/row/1/d/m literal origin 389,-160 rot 0
+inst c2/row/1/e module origin 392,-160 rot 0 box -1,-1,1,1
+inst c2/row/1/e/m literal origin 392,-160 rot 0
+inst c2/row/2 module origin 395,-162 rot 0 box 0,-3,6,3
+inst c2/row/2/a module origin 396,-164 rot 2 box -1,-1,1,1
+inst c2/row/2/a/m literal origin 396,-164 rot 2
+inst c2/row/2/b literal origin 395,-162 rot 0
+inst c2/row/2/c module origin 399,-164 rot 2 box -1,-1,1,1
+inst c2/row/2/c/m literal origin 399,-164 rot 2
+inst c2/row/2/d module origin 396,-160 rot 0 box -1,-1,1,1
+inst c2/row/2/d/m literal origin 396,-160 rot 0
+inst c2/row/2/e module origin 399,-160 rot 0 box -1,-1,1,1
+inst c2/row/2/e/m literal origin 399,-160 rot 0
 inst gp module origin 255,-180 rot 2 box 0,0,66,34
 inst gp/c1 module origin 245,-188 rot 2 box -1,-1,1,1
 inst gp/c1/m literal origin 245,-188 rot 2
@@ -157,10 +147,8 @@ net c2/o
 net c2/row/0/n
 net c2/row/1/n
 net c2/row/2/n
-net c2/row/3/n
 net c2/row/mate0.0
 net c2/row/mate0.1
-net c2/row/mate0.2
 net e
 net g
 net gp/c
@@ -222,47 +210,36 @@ e c1/row/3/b/7 transport-belt 404,-155 W
 e c1/row/3/c/m/m electric-mining-drill 402,-157 S resource=coal
 e c1/row/3/d/m/m electric-mining-drill 399,-153 resource=coal
 e c1/row/3/e/m/m electric-mining-drill 402,-153 resource=coal
-e c2/row/0/a/m/m electric-mining-drill 378,-164 S resource=coal
-e c2/row/0/b/1 transport-belt 377,-162 W
-e c2/row/0/b/2 transport-belt 378,-162 W
-e c2/row/0/b/3 transport-belt 379,-162 W
-e c2/row/0/b/4 transport-belt 380,-162 W
-e c2/row/0/b/5 transport-belt 381,-162 W
-e c2/row/0/b/6 transport-belt 382,-162 W
-e c2/row/0/b/7 transport-belt 383,-162 W
-e c2/row/0/c/m/m electric-mining-drill 381,-164 S resource=coal
-e c2/row/0/d/m/m electric-mining-drill 378,-160 resource=coal
-e c2/row/0/e/m/m electric-mining-drill 381,-160 resource=coal
-e c2/row/1/a/m/m electric-mining-drill 385,-164 S resource=coal
-e c2/row/1/b/1 transport-belt 384,-162 W
-e c2/row/1/b/2 transport-belt 385,-162 W
-e c2/row/1/b/3 transport-belt 386,-162 W
-e c2/row/1/b/4 transport-belt 387,-162 W
-e c2/row/1/b/5 transport-belt 388,-162 W
-e c2/row/1/b/6 transport-belt 389,-162 W
-e c2/row/1/b/7 transport-belt 390,-162 W
-e c2/row/1/c/m/m electric-mining-drill 388,-164 S resource=coal
-e c2/row/1/d/m/m electric-mining-drill 385,-160 resource=coal
-e c2/row/1/e/m/m electric-mining-drill 388,-160 resource=coal
-e c2/row/2/a/m/m electric-mining-drill 392,-164 S resource=coal
-e c2/row/2/b/1 transport-belt 391,-162 W
-e c2/row/2/b/2 transport-belt 392,-162 W
-e c2/row/2/b/3 transport-belt 393,-162 W
-e c2/row/2/b/4 transport-belt 394,-162 W
-e c2/row/2/b/5 transport-belt 395,-162 W
-e c2/row/2/b/6 transport-belt 396,-162 W
-e c2/row/2/b/7 transport-belt 397,-162 W
-e c2/row/2/c/m/m electric-mining-drill 395,-164 S resource=coal
-e c2/row/2/d/m/m electric-mining-drill 392,-160 resource=coal
-e c2/row/2/e/m/m electric-mining-drill 395,-160 resource=coal
-e c2/row/3/a/m/m electric-mining-drill 399,-164 S resource=coal
-e c2/row/3/b/1 transport-belt 398,-162 W
-e c2/row/3/b/2 transport-belt 399,-162 W
-e c2/row/3/b/3 transport-belt 400,-162 W
-e c2/row/3/b/4 transport-belt 401,-162 W
-e c2/row/3/b/5 transport-belt 402,-162 W
-e c2/row/3/b/6 transport-belt 403,-162 W
-e c2/row/3/b/7 transport-belt 404,-162 W
-e c2/row/3/c/m/m electric-mining-drill 402,-164 S resource=coal
-e c2/row/3/d/m/m electric-mining-drill 399,-160 resource=coal
-e c2/row/3/e/m/m electric-mining-drill 402,-160 resource=coal
+e c2/row/0/a/m/m electric-mining-drill 382,-164 S resource=coal
+e c2/row/0/b/1 transport-belt 381,-162 W
+e c2/row/0/b/2 transport-belt 382,-162 W
+e c2/row/0/b/3 transport-belt 383,-162 W
+e c2/row/0/b/4 transport-belt 384,-162 W
+e c2/row/0/b/5 transport-belt 385,-162 W
+e c2/row/0/b/6 transport-belt 386,-162 W
+e c2/row/0/b/7 transport-belt 387,-162 W
+e c2/row/0/c/m/m electric-mining-drill 385,-164 S resource=coal
+e c2/row/0/d/m/m electric-mining-drill 382,-160 resource=coal
+e c2/row/0/e/m/m electric-mining-drill 385,-160 resource=coal
+e c2/row/1/a/m/m electric-mining-drill 389,-164 S resource=coal
+e c2/row/1/b/1 transport-belt 388,-162 W
+e c2/row/1/b/2 transport-belt 389,-162 W
+e c2/row/1/b/3 transport-belt 390,-162 W
+e c2/row/1/b/4 transport-belt 391,-162 W
+e c2/row/1/b/5 transport-belt 392,-162 W
+e c2/row/1/b/6 transport-belt 393,-162 W
+e c2/row/1/b/7 transport-belt 394,-162 W
+e c2/row/1/c/m/m electric-mining-drill 392,-164 S resource=coal
+e c2/row/1/d/m/m electric-mining-drill 389,-160 resource=coal
+e c2/row/1/e/m/m electric-mining-drill 392,-160 resource=coal
+e c2/row/2/a/m/m electric-mining-drill 396,-164 S resource=coal
+e c2/row/2/b/1 transport-belt 395,-162 W
+e c2/row/2/b/2 transport-belt 396,-162 W
+e c2/row/2/b/3 transport-belt 397,-162 W
+e c2/row/2/b/4 transport-belt 398,-162 W
+e c2/row/2/b/5 transport-belt 399,-162 W
+e c2/row/2/b/6 transport-belt 400,-162 W
+e c2/row/2/b/7 transport-belt 401,-162 W
+e c2/row/2/c/m/m electric-mining-drill 399,-164 S resource=coal
+e c2/row/2/d/m/m electric-mining-drill 396,-160 resource=coal
+e c2/row/2/e/m/m electric-mining-drill 399,-160 resource=coal

@@ -42,48 +42,38 @@ inst c1/row/3/d module origin 399,-153 rot 0 box -1,-1,1,1
 inst c1/row/3/d/m literal origin 399,-153 rot 0
 inst c1/row/3/e module origin 402,-153 rot 0 box -1,-1,1,1
 inst c1/row/3/e/m literal origin 402,-153 rot 0
-inst c2 module origin 377,-162 rot 0 box 0,-3,27,3
-inst c2/row stack origin 377,-162 rot 0
-inst c2/row/0 module origin 377,-162 rot 0 box 0,-3,6,3
-inst c2/row/0/a module origin 378,-164 rot 2 box -1,-1,1,1
-inst c2/row/0/a/m literal origin 378,-164 rot 2
-inst c2/row/0/b literal origin 377,-162 rot 0
-inst c2/row/0/c module origin 381,-164 rot 2 box -1,-1,1,1
-inst c2/row/0/c/m literal origin 381,-164 rot 2
-inst c2/row/0/d module origin 378,-160 rot 0 box -1,-1,1,1
-inst c2/row/0/d/m literal origin 378,-160 rot 0
-inst c2/row/0/e module origin 381,-160 rot 0 box -1,-1,1,1
-inst c2/row/0/e/m literal origin 381,-160 rot 0
-inst c2/row/1 module origin 384,-162 rot 0 box 0,-3,6,3
-inst c2/row/1/a module origin 385,-164 rot 2 box -1,-1,1,1
-inst c2/row/1/a/m literal origin 385,-164 rot 2
-inst c2/row/1/b literal origin 384,-162 rot 0
-inst c2/row/1/c module origin 388,-164 rot 2 box -1,-1,1,1
-inst c2/row/1/c/m literal origin 388,-164 rot 2
-inst c2/row/1/d module origin 385,-160 rot 0 box -1,-1,1,1
-inst c2/row/1/d/m literal origin 385,-160 rot 0
-inst c2/row/1/e module origin 388,-160 rot 0 box -1,-1,1,1
-inst c2/row/1/e/m literal origin 388,-160 rot 0
-inst c2/row/2 module origin 391,-162 rot 0 box 0,-3,6,3
-inst c2/row/2/a module origin 392,-164 rot 2 box -1,-1,1,1
-inst c2/row/2/a/m literal origin 392,-164 rot 2
-inst c2/row/2/b literal origin 391,-162 rot 0
-inst c2/row/2/c module origin 395,-164 rot 2 box -1,-1,1,1
-inst c2/row/2/c/m literal origin 395,-164 rot 2
-inst c2/row/2/d module origin 392,-160 rot 0 box -1,-1,1,1
-inst c2/row/2/d/m literal origin 392,-160 rot 0
-inst c2/row/2/e module origin 395,-160 rot 0 box -1,-1,1,1
-inst c2/row/2/e/m literal origin 395,-160 rot 0
-inst c2/row/3 module origin 398,-162 rot 0 box 0,-3,6,3
-inst c2/row/3/a module origin 399,-164 rot 2 box -1,-1,1,1
-inst c2/row/3/a/m literal origin 399,-164 rot 2
-inst c2/row/3/b literal origin 398,-162 rot 0
-inst c2/row/3/c module origin 402,-164 rot 2 box -1,-1,1,1
-inst c2/row/3/c/m literal origin 402,-164 rot 2
-inst c2/row/3/d module origin 399,-160 rot 0 box -1,-1,1,1
-inst c2/row/3/d/m literal origin 399,-160 rot 0
-inst c2/row/3/e module origin 402,-160 rot 0 box -1,-1,1,1
-inst c2/row/3/e/m literal origin 402,-160 rot 0
+inst c2 module origin 381,-162 rot 0 box 0,-3,20,3
+inst c2/row stack origin 381,-162 rot 0
+inst c2/row/0 module origin 381,-162 rot 0 box 0,-3,6,3
+inst c2/row/0/a module origin 382,-164 rot 2 box -1,-1,1,1
+inst c2/row/0/a/m literal origin 382,-164 rot 2
+inst c2/row/0/b literal origin 381,-162 rot 0
+inst c2/row/0/c module origin 385,-164 rot 2 box -1,-1,1,1
+inst c2/row/0/c/m literal origin 385,-164 rot 2
+inst c2/row/0/d module origin 382,-160 rot 0 box -1,-1,1,1
+inst c2/row/0/d/m literal origin 382,-160 rot 0
+inst c2/row/0/e module origin 385,-160 rot 0 box -1,-1,1,1
+inst c2/row/0/e/m literal origin 385,-160 rot 0
+inst c2/row/1 module origin 388,-162 rot 0 box 0,-3,6,3
+inst c2/row/1/a module origin 389,-164 rot 2 box -1,-1,1,1
+inst c2/row/1/a/m literal origin 389,-164 rot 2
+inst c2/row/1/b literal origin 388,-162 rot 0
+inst c2/row/1/c module origin 392,-164 rot 2 box -1,-1,1,1
+inst c2/row/1/c/m literal origin 392,-164 rot 2
+inst c2/row/1/d module origin 389,-160 rot 0 box -1,-1,1,1
+inst c2/row/1/d/m literal origin 389,-160 rot 0
+inst c2/row/1/e module origin 392,-160 rot 0 box -1,-1,1,1
+inst c2/row/1/e/m literal origin 392,-160 rot 0
+inst c2/row/2 module origin 395,-162 rot 0 box 0,-3,6,3
+inst c2/row/2/a module origin 396,-164 rot 2 box -1,-1,1,1
+inst c2/row/2/a/m literal origin 396,-164 rot 2
+inst c2/row/2/b literal origin 395,-162 rot 0
+inst c2/row/2/c module origin 399,-164 rot 2 box -1,-1,1,1
+inst c2/row/2/c/m literal origin 399,-164 rot 2
+inst c2/row/2/d module origin 396,-160 rot 0 box -1,-1,1,1
+inst c2/row/2/d/m literal origin 396,-160 rot 0
+inst c2/row/2/e module origin 399,-160 rot 0 box -1,-1,1,1
+inst c2/row/2/e/m literal origin 399,-160 rot 0
 inst gp module origin 255,-180 rot 2 box 0,0,66,34
 inst gp/c1 module origin 245,-188 rot 2 box -1,-1,1,1
 inst gp/c1/m literal origin 245,-188 rot 2
@@ -157,10 +147,8 @@ net c2/o
 net c2/row/0/n
 net c2/row/1/n
 net c2/row/2/n
-net c2/row/3/n
 net c2/row/mate0.0
 net c2/row/mate0.1
-net c2/row/mate0.2
 net e
 net g
 net gp/c

@@ -1,4 +1,4 @@
-# M11a: plastic from coal for everything that waits for it: the far coal's upper half (32 drills), a Liquefier that gives its gas away, seven crackers and four plastic plants west of it. Water from the lake at 351,-230.
+# M11a: plastic from coal for everything that waits for it: the far coal's upper half (28 drills), a Liquefier that gives its gas away, seven crackers and four plastic plants west of it. Water from the lake at 358,-227.
 import LiquefierGas, GasPlastic from "modules/liquefy.fk"
 import Mine from "modules/mine.fk"
 module Unbarrel box (-3, -1) (1, 1) {
@@ -8,12 +8,12 @@ module Unbarrel box (-3, -1) (1, 1) {
 }
 box (30, -270) (470, 30)
 c1 = Mine<ore=coal, n=4> @(377, -155)
-c2 = Mine<ore=coal, n=4> @(377, -162)
+c2 = Mine<ore=coal, n=3> @(381, -162)
 u = Unbarrel @(352, -210)
 lq = LiquefierGas @(345, -184, rot 2)
 gp = GasPlastic @(255, -180, rot 2)
 ports = Literal<file="ents/m11a_ports.ent"> @(0, 0)
-port water: in water @(351, -228, n) rate=210/s
+port water: in water @(358, -226, n) rate=210/s
 port plastic: out plastic-bar @(186, -210, w) rate=8/s
 net a: c1.out, c2.out -> lq.coal, gp.coal
 net b: water -> lq.water, gp.water
