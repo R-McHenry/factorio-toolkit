@@ -2838,12 +2838,6 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_vulcanus.lua pad=-10,-42 trip=4
       game --file out/cargo_vulcanus.lua hub=swallow trip=4
     ]
-    [ when done m7_silo1v      # landed (base.py, ahead)
-      at +20s
-      m7_l_silo1v: paste out/landed_silo1v.fkp @0,0 ghosts on vulcanus
-      when built m7_l_silo1v or built m7_silo1v
-      game --file out/cargo_vulcanus.lua hub=swallow trip=0
-    ]
   )
 ]
 # ---- fulgora
@@ -3073,12 +3067,6 @@ paste out/opening_frame.fkp @0,0 ghosts
       when built fulgora_l_works1f
       game --file out/cargo_fulgora.lua pad=-4,-10 trip=4
       game --file out/cargo_fulgora.lua hub=swallow trip=4
-    ]
-    [ when done fulgora_silo1f      # landed (base.py, ahead)
-      at +20s
-      fulgora_l_silo1f: paste out/landed_silo1f.fkp @0,0 ghosts on fulgora
-      when built fulgora_l_silo1f or built fulgora_silo1f
-      game --file out/cargo_fulgora.lua hub=swallow trip=0
     ]
   )
 ]
@@ -3611,12 +3599,6 @@ paste out/opening_frame.fkp @0,0 ghosts
       when built gleba_l_yports1g
       game --file out/cargo_gleba.lua pad=-84,-278 trip=4
       game --file out/cargo_gleba.lua hub=swallow trip=4
-    ]
-    [ when done gleba_silo1g      # landed (base.py, ahead)
-      at +20s
-      gleba_l_silo1g: paste out/landed_silo1g.fkp @0,0 ghosts on gleba
-      when built gleba_l_silo1g or built gleba_silo1g
-      game --file out/cargo_gleba.lua hub=swallow trip=0
     ]
   )
 ]

@@ -184,12 +184,6 @@ from m7
   game --file out/cargo_fulgora.lua pad=-4,-10 trip=4
   game --file out/cargo_fulgora.lua hub=swallow trip=4
 ]
-[ when done silo1f      # landed (base.py, ahead)
-  at +20s
-  l_silo1f: paste out/landed_silo1f.fkp @0,0 ghosts on fulgora
-  when built l_silo1f or built silo1f
-  game --file out/cargo_fulgora.lua hub=swallow trip=0
-]
 on keep repeat 1m when alert no-research do research planet-discovery-fulgora electric-energy-accumulators bulk-inserter logistics-2 planet-discovery-gleba
 on boardf repeat 5m when done foldf and stands radar < 2 do game --file lua/spider.lua board x=0 y=-42 surface=vulcanus ship=swallow aboard=accumulator:53,cargo-landing-pad:1,roboport:2,storage-chest:3,requester-chest:3,medium-electric-pole:24,inserter:3,substation:2,lightning-rod:7,construction-robot:50,logistic-robot:10
 on upf repeat 10m when done foldf and stands radar < 2 do game --file lua/spider.lua launch x=0 y=-42 platform=swallow surface=vulcanus with=spidertron

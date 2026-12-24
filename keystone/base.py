@@ -270,7 +270,7 @@ PLATES = "game --file out/cargo_yard.lua hub=swallow trip=round as=round      # 
 
 def ahead(text, cargo, planet, pad, marks):
     """The freighter's list goes on to the next trip as soon as this one has landed, and the pad's too, or she would carry the next load to and fro till the works ask for it. She used to keep the list till the works stood, came home and loaded it all a second time: what the benches had made to the piece was gone, 264 fast belts lay twice on Fulgora and Gleba's fifty never came.
-    MARKS are (the works' paste, its layout, a piece only this trip brings, the list then): one such piece is pasted once more under a name of its own, and when it stands the load is down. (`ghosts` and `stands` count on Nauvis alone.)"""
+    MARKS are (the works' paste, its layout, a piece only this trip brings, the list then): one such piece is pasted once more under a name of its own, and when it stands the load is down. (`ghosts` and `stands` count on Nauvis alone.) Not for the silos' own load: its machine lay in Gleba's store already, the list was cleared with 190 steel missing, and the silo stood."""
     out = []
     for label, layout, piece, trip in marks:
         lines = [f"  game --file out/{cargo}.lua {to} trip={trip}" for to in (f"pad={pad}", "hub=swallow")][trip == "0":]

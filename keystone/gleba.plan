@@ -314,12 +314,6 @@ from fulgora
   game --file out/cargo_gleba.lua pad=-84,-278 trip=4
   game --file out/cargo_gleba.lua hub=swallow trip=4
 ]
-[ when done silo1g      # landed (base.py, ahead)
-  at +20s
-  l_silo1g: paste out/landed_silo1g.fkp @0,0 ghosts on gleba
-  when built l_silo1g or built silo1g
-  game --file out/cargo_gleba.lua hub=swallow trip=0
-]
 on keep repeat 1m when alert no-research do research rocketry productivity-module planet-discovery-gleba
 on boardg repeat 5m when done foldg and stands radar < 3 do game --file lua/spider.lua board x=6 y=-10 unit=spider-f surface=fulgora ship=swallow aboard=cargo-landing-pad:1,roboport:1,solar-panel:11,storage-chest:4,medium-electric-pole:22,requester-chest:4,inserter:5,assembling-machine-2:1,passive-provider-chest:1,rocket:100,construction-robot:50,logistic-robot:10
 on upg repeat 10m when done foldg and stands radar < 3 do game --file lua/spider.lua launch x=6 y=-10 platform=swallow surface=fulgora with=spidertron
