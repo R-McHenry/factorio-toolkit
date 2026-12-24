@@ -38,7 +38,7 @@ DROP = f"game --file lua/spider.lua drop platform=albatross over=aquilo x=-14 y=
 beats = [f"on boarda repeat 5m when done folda and {RAD} do game --file lua/spider.lua board x=-65 y=-279 unit=spider-g surface=gleba ship=albatross aboard={ABOARD}",
          f"on upa repeat 10m when done folda and {RAD} do game --file lua/spider.lua launch x=-65 y=-279 platform=albatross surface=gleba with=spidertron",
          f"on downa repeat 2m when done latea and {RAD} do {DROP}", f"on landa repeat 1m when done latea and {RAD} do game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=spider-a"]
-STUDY = "production-science-pack utility-science-pack stronger-explosives-3 physical-projectile-damage-6 weapon-shooting-speed-6 stronger-explosives-4 carbon-fiber rocket-turret stronger-explosives-6 asteroid-reprocessing advanced-asteroid-processing planet-discovery-aquilo speed-module-2"
+STUDY = "production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 stronger-explosives-3 physical-projectile-damage-6 weapon-shooting-speed-6 stronger-explosives-4 carbon-fiber rocket-turret stronger-explosives-6 asteroid-reprocessing advanced-asteroid-processing planet-discovery-aquilo speed-module-2"
 if __name__ == "__main__":
     ship = ["# M12a: the far freighter (written by make_aquilo.py)", "from shop",
       "[ # its pack and its floor", "  when have space-platform-starter-pack >= 1", "  game --file platform.lua create name=albatross", "  when used space-platform-starter-pack >= 3", "  at +2m", f"  game --file {S}/out/albatross_floor.lua surface={P3}",

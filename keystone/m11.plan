@@ -152,5 +152,5 @@ from m10
   j: paste out/m11e_coal.fkp @0,0 ghosts force
   save m11
 ]
-on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack mining-productivity-2
+on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 mining-productivity-2
 end +900m

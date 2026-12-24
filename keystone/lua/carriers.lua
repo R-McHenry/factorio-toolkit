@@ -1,0 +1,6 @@
+-- where the carriers are: per port, robots charging and waiting to charge; and what all requesters have on the way. A look, nothing changed.
+local s = game.surfaces[ARGS and ARGS.kv.on or "nauvis"] for _, n in pairs(game.forces.player.logistic_networks[s.name] or {}) do if #n.cells > 3 then local c, w, P = 0, 0, {}
+  for _, k in pairs(n.cells) do c = c + k.charging_robot_count w = w + k.to_charge_robot_count if k.to_charge_robot_count > 3 then P[#P + 1] = math.floor(k.owner.position.x) .. "," .. math.floor(k.owner.position.y) .. ":" .. k.to_charge_robot_count end end
+  rcon.print("carriers " .. n.available_logistic_robots .. " free of " .. n.all_logistic_robots .. ", charging " .. c .. ", waiting " .. w .. "  " .. table.concat(P, " ")) end end
+local T, N = {}, {} for _, e in pairs(s.find_entities_filtered{type = {"logistic-container", "rocket-silo", "cargo-landing-pad", "spider-vehicle"}, force = "player"}) do for _, q in pairs(e.get_logistic_point() or {}) do for _, i in pairs(q.targeted_items_deliver or {}) do T[i.name] = (T[i.name] or 0) + i.count end end end
+local K = {} for k in pairs(T) do K[#K + 1] = k end table.sort(K, function(a, b) return T[a] > T[b] end) local r = "" for i = 1, math.min(25, #K) do r = r .. K[i] .. " " .. T[K[i]] .. ", " end rcon.print("on the way: " .. r)
