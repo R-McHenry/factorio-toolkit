@@ -4,6 +4,36 @@ Python a make script can import (`from scripts.alone import alone`) or copy. Eac
 only `fk.api` (B18; `tests/test_compile_api.py` and `tests/test_scripts_p50_imports.py` check it),
 and each runs its own example on a corpus design: `cd C:\fk` then `python -m scripts.<name>`.
 
+**author** (a module written from a recipe). `python3.12 -m scripts.author logistic-science-pack 15/min -o green.fk`, or
+`author(recipe, rate="15/min", *, machine=None, belt=None, inserter=None, fuel=None, research=None, rows=None, width=36,
+pair=True, tries=40, seconds=60)`, writes a small `.fk` that makes one recipe at a rate (`15/min`, `0.25/s`, `900/h`), which the
+player reads, changes and compiles like their own: a cell of one machine with the belts and pipes that pass it, a `Stack` of `n`
+such cells, a box, and a port named for each ingredient and product. The nets are written and the toolkit lays them; the shape
+(which side each belt passes on, how far out, the machine's turn, the free columns) is tried from small to large until one
+compiles complete and has room for its poles. Two solids share a belt, one a lane, where a lane carries each (`pair=False`: a belt
+each); a row longer than `width` tiles turns back under itself; a burner has its fuel beside its ingredients; where the hands
+round a machine cannot serve it at full speed there are more machines, each asked for a part of it (`duty`). The kinds are the
+ones named, else what the research offers: the electric machine that does most on a tile, the slowest belt that carries every flow,
+every electric inserter. The research is `research=`, else the script's own `force(...)`, else the least that gives the recipe, a
+machine for it, belts, hands and pipes; the file's first lines say it. Returns `Authored(text, name, ports={name: End(item, out,
+cell, side, rate, fluid)}, size, count, machine, rate, layout, plan, tried)`; `make_script(source, layout)` (`--make FILE`) is a make script for
+it. What cannot be written is a `CannotAuthor` that says why. Example: the command above prints "LogisticSciencePack: 3
+assembling-machine-1 in 10x7, 15 logistic-science-pack a minute, complete (2 shapes tried)", and the file is
+
+    # one machine and what passes it, west to east; cells stand side by side and their belts join
+    module LogisticSciencePackCell<machine = assembling-machine-1> box (-1, -3) (1, 3) {
+      m = Assembler<entity=$machine, recipe=logistic-science-pack> @(0, 0)
+      port transport_belt_in, inserter_in: in transport-belt | inserter @(-1, -3, w)
+      ...
+    # `n` machines a row
+    module LogisticSciencePack<n = 3, machine = assembling-machine-1> box (0, 0) (3 * $n, 6) {
+      port transport_belt, inserter: in transport-belt | inserter @(0, 0, w)
+      port logistic_science_pack: out logistic-science-pack @(3 * $n, 6, e)
+      row = Stack<cell=LogisticSciencePackCell, n=$n, machine=$machine> @(1, 3)
+      ...
+
+Coverage: (being measured)
+
 **alone** (the prototype's `alone`, `fk lab`, `standin`). `alone(source, kind, params=None, *,
 rates=None, options=Options(), committed=None, game=None, research=None, ticks=3600)` compiles one
 module kind by itself in its own frame (B9: what `route_module` does, step by step so rates can

@@ -8,10 +8,10 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 206 |
-| Tests | 2297 |
+| Test files | 208 |
+| Tests | 2312 |
 | Of them xfail | 1 |
-| Tests naming no id | 38 |
+| Tests naming no id | 52 |
 | Promises in SPEC.md | 313 |
 | Promises a test names | 301 |
 | Promises no test names | 12 |
@@ -30,7 +30,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 8. Sharing a belt | 4 | 4 | 0 | 50 |
 | 9. Reuse | 6 | 6 | 0 | 43 |
 | 10. The make script | 33 | 30 | 3 | 250 |
-| 11. Default policies | 2 | 2 | 0 | 57 |
+| 11. Default policies | 2 | 2 | 0 | 58 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 11 | 10 | 1 | 206 |
 | 14. Pictures | 9 | 9 | 0 | 24 |
@@ -220,7 +220,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | Promise | Tests | Files |
 |---|---|---|
 | P1 | 24 | test_asks.py (12), test_asks_pair.py (6), test_judge_p32_overdelivery.py (3), test_judge_pass24_split_share.py (1), test_merge_p39_merge.py (2) |
-| P2 | 33 | test_judge_busy_lane.py (1), test_router_busy_lane.py (1), test_router_calls.py (9), test_router_fluid_cells.py (1), test_router_p2_link_kinds.py (2), test_router_p40_bus_parts.py (2), test_router_p40_tier_floor.py (4), test_router_p43_standing_tier.py (1), test_router_p44_named_tier.py (4), test_router_p61_named_lane.py (3), test_router_pass18_lane_merge.py (3), test_router_pass25_pair_two_feeds.py (1), test_router_width_tier.py (1) |
+| P2 | 34 | test_judge_busy_lane.py (1), test_router_busy_lane.py (1), test_router_calls.py (9), test_router_fluid_cells.py (1), test_router_mod_tier.py (1), test_router_p2_link_kinds.py (2), test_router_p40_bus_parts.py (2), test_router_p40_tier_floor.py (4), test_router_p43_standing_tier.py (1), test_router_p44_named_tier.py (4), test_router_p61_named_lane.py (3), test_router_pass18_lane_merge.py (3), test_router_pass25_pair_two_feeds.py (1), test_router_width_tier.py (1) |
 
 ### 12. The corpus
 
@@ -626,6 +626,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_router_fluid_merged.py | 2 | 0 | G12 J1 | G12 J1 |
 | test_router_fluid_player.py | 4 | 0 | N5 S3 | M17 N5 S3 |
 | test_router_hand_line.py | 1 | 0 | M17 S3 | M17 N1 S3 |
+| test_router_mod_tier.py | 1 | 0 | P2 | P2 |
 | test_router_obstacles.py | 3 | 0 | - | - |
 | test_router_open_exit.py | 1 | 0 | A9 | A9 |
 | test_router_p26_balance_lane.py | 5 | 0 | C2 G1 N3 | C2 N2 N3 N4 |
@@ -675,6 +676,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_runner_pass_table.py | 18 | 0 | K7 K9 K19 K21 K22 K27 K28 X16 | K7 K27 K28 |
 | test_runner_pass_views.py | 11 | 0 | B18 K21 X1 X2 | X1 X2 |
 | test_s7_patch_seed.py | 9 | 0 | S7 | B12 S3 S4 S7 |
+| test_scripts_author.py | 14 | 0 | - | - |
 | test_scripts_p50_imports.py | 2 | 0 | B18 | B18 |
 | test_scripts_p50_recipes.py | 19 | 0 | B9 B12 B13 G26 K19 | - |
 | test_server_state.py | 8 | 0 | K10 | - |
@@ -694,6 +696,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 - test_oracle_fluid_amount.py: `FluidAmount.test_carry_drops_residue`, `FluidAmount.test_fluid_amount_floor`, `FluidAmount.test_meter_sends_no_residue`, `FluidAmount.test_lua_refuses_small_amounts`
 - test_planner_play_items.py: `Defence.test_the_defence_modules_lay_their_turrets_and_mines`
 - test_router_obstacles.py: `RouterObstacles.test_blocked_allows_underground_tunnel`, `RouterObstacles.test_no_underground_blocks_tunnel_through_tile`, `RouterObstacles.test_ug_ends_avoids_combining_with_existing_underground`
+- test_scripts_author.py: `Author.test_two_solids_share_a_belt_one_a_lane`, `Author.test_the_number_of_machines_is_a_parameter`, `Author.test_a_row_that_is_too_long_turns_back`, `Author.test_a_burner_has_fuel_beside_its_ore`, `Author.test_fluids_in_and_a_solid_out`, `Author.test_by_products_each_leave_by_a_port`, `Author.test_an_item_taken_and_made_has_two_ports_and_the_rate_is_the_gain`, `Author.test_where_hands_cannot_serve_a_machine_there_are_more_machines`, `Author.test_a_recycler_is_emptied_by_hands`, `Author.test_what_is_researched_chooses_the_kinds`, `Author.test_the_player_chooses_the_kinds`, `Author.test_what_cannot_be_done_is_said`, `Author.test_the_make_script_compiles_the_file`, `Author.test_another_data_set`
 - test_scripts_p50_recipes.py: `NetEdit.test_card0035_the_undos_and_rename_leave_nothing`, `Bill.test_capital_values_are_the_prototypes`, `Bill.test_bill_added_and_filters`, `Bill.test_card0036_the_default_rules_are_todays_figures_and_are_printed`, `Bill.test_card0036_a_passed_rule_changes_the_figure_and_the_line`, `Bill.test_tech_total_leaves_out_what_is_researched`, `Quality.test_the_loop_is_the_prototypes`, `Quality.test_card0035_the_loop_runs_on_the_apis_quality_facts`
 - test_server_state.py: `StateFile.test_a_pid_another_program_now_runs_is_no_server`, `StateFile.test_an_old_state_file_with_no_exe_counts_only_a_factorio`, `StateFile.test_the_pid_counts_while_its_own_executable_runs_it`, `StateFile.test_a_dead_pid_is_no_server`, `StateFile.test_a_child_that_ended_is_gone_before_it_is_waited_for`, `StateFile.test_the_image_of_this_process_is_its_executable`
 - test_tools_reword.py: `RewordTest.test_a_dry_run_reports_and_writes_nothing`, `RewordTest.test_each_scope_gets_its_word_and_the_variable_and_the_pin_keep_theirs`, `RewordTest.test_check_fails_until_the_rename_is_done_and_when_an_old_word_comes_back`, `RewordTest.test_an_undecided_word_stops_the_check_and_is_listed_with_its_line`

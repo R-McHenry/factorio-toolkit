@@ -5813,3 +5813,18 @@ Found while modules were written for every recipe of the game (`scripts/author.p
   `machine_sides` has each side; `machine_rates` is still the difference. Coal liquefaction's two heavy-oil boxes were read as one.
 - `Catalog.entities()` and `Catalog.burns(name)` are new calls for scripts: a script could list recipes and not machines or fuels.
 - Saved results are keyed on the version, which this change leaves as it is: whoever merges it names a new one.
+
+## A module written from a recipe (`scripts/author.py`)
+
+- **A cell and a `Stack`, not a row of machines.** The script writes one machine with the lines that pass it and puts `n` of them side by
+  side, so the router lays each cell alone in a small box and the number of machines is a parameter. More rows follow each other: a row is fed by
+  the end of the row above, turned about, so no line crosses another and no splitter is needed.
+- **The verdict is taken of the module by itself** (`elaborate(FILE, module=NAME)`). A module placed in a design with nothing at its ports asks
+  nothing of its inputs, and its verdict is complete whatever its hands carry.
+- **The research where none is stated** is the least that gives the recipe, a machine for it, belts, undergrounds, splitters, hands of both reaches,
+  a pole and, for a fluid, pipes. The file says it. **The fuel** where none is named is coal, else the first the machine burns.
+- **`duty=`** is written only where hands cannot serve a machine at full speed; there are then more machines, each asked for a part.
+- **A recycler** puts all it makes on the tile ahead of it. The module stands a pole there, and hands take each product out.
+- **A column is left free at the end** the lines run out at: a belt that ends at the edge of the box would feed what stands outside it.
+- **The research of Bob's and Angel's data set** was missing, so its technologies were the plain game's: read from the game now (866). The
+  router places the belts a mod adds with their own undergrounds; it stopped with an error on any belt but the game's four.
