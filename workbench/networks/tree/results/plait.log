@@ -1,0 +1,8 @@
+# 6/6 in 80 s
+blocks48s1 blocks48s1 2:2:2: 9473 tiles, 644 signals, spare 1.44
+   32 trains:  64.81 trips a minute (sd 0.44, 2 runs),  6.84 per 1000 tiles,  24.4 s a trip (longest 88), held 21%, idle 0.0, stuck 0, no path 0
+   36 trains:  70.56 trips a minute (sd 0.08, 2 runs),  7.45 per 1000 tiles,  25.0 s a trip (longest 83), held 22%, idle 0.7, stuck 0, no path 0
+   40 trains:  69.94 trips a minute (sd 0.62, 2 runs),  7.38 per 1000 tiles,  25.9 s a trip (longest 150), held 24%, idle 3.9, stuck 0, no path 0
+# 2/2 in 55 s
+blocks48s2 blocks48s2 2:2:2: 9311 tiles, 607 signals, spare 1.41
+   36 trains:  70.31 trips a minute (sd 0.62, 2 runs),  7.55 per 1000 tiles,  25.5 s a trip (longest 92), held 21%, idle 0.4, stuck 0, no path 0

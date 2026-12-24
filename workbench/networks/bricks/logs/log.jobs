@@ -1,0 +1,632 @@
+== python3.12 lab.py trains=18,20 'b24s1 c3' 'b24s1 c4 t1'
+b24s1 c3 [blocks24s1] track 7392 signals 476 (chain 216) mean way 342 through a station 72/288 none 0 {'area': 286560, 'spare': 1.8, 'j': 538}
+   18 trains:  58.25 a minute (sd 0.18),  7.88 per 1000 tiles,  12.9 s a trip (longest 37), held 6%, idle 0.6, stuck 0, no path 0
+   20 trains:  56.50 a minute (sd 0.88),  7.64 per 1000 tiles,  13.2 s a trip (longest 44), held 7%, idle 2.9, stuck 0, no path 0
+b24s1 c4 t1 [blocks24s1] track 7192 signals 466 (chain 234) mean way 322 through a station 0/288 none 0 {'area': 309720, 'spare': 1.94, 'j': 515}
+   18 trains:  52.25 a minute (sd 2.12),  7.26 per 1000 tiles,  14.9 s a trip (longest 68), held 14%, idle 0.6, stuck 0, no path 0
+   20 trains:  52.44 a minute (sd 1.15),  7.29 per 1000 tiles,  14.5 s a trip (longest 51), held 14%, idle 2.9, stuck 0, no path 0
+== python3.12 lab.py trains=9 'b12s1 c2' 'b12s1 c3' 'b12s1 c3 t1'
+b12s1 c2 [blocks12s1] track 3468 signals 224 (chain 102) mean way 271 through a station 0/72 none 0 {'area': 150192, 'spare': 1.85, 'j': 432}
+    9 trains:  35.31 a minute (sd 0.62), 10.19 per 1000 tiles,   9.6 s a trip (longest 23), held 2%, idle 0.4, stuck 0, no path 0
+b12s1 c3 [blocks12s1] track 2697 signals 180 (chain 96) mean way 252 through a station 16/72 none 0 {'area': 140892, 'spare': 1.74, 'j': 374}
+    9 trains:  33.12 a minute (sd 0.53), 12.28 per 1000 tiles,  10.5 s a trip (longest 41), held 6%, idle 0.5, stuck 0, no path 0
+b12s1 c3 t1 [blocks12s1] track 2717 signals 186 (chain 102) mean way 235 through a station 0/72 none 0 {'area': 140892, 'spare': 1.74, 'j': 395}
+    9 trains:  30.56 a minute (sd 0.26), 11.25 per 1000 tiles,  11.2 s a trip (longest 45), held 16%, idle 0.8, stuck 0, no path 0
+== python3.12 lab.py seeds=1 trains=24,32 holds=8 'b48s1 c3 t1' 'b48s1 c4 t1' 'b48s1 c4 p1' 'b48s1 c5 t1' 'b48s1 c4'
+b48s1 c3 t1 [blocks48s1] track 17424 signals 1130 (chain 460) mean way 573 through a station 0/1152 none 0 {'area': 604656, 'spare': 1.89, 'j': 898}
+   24 trains:  46.38 a minute (sd 0.00),  2.66 per 1000 tiles,  25.1 s a trip (longest 134), held 35%, idle 0.0, stuck 0, no path 0
+   32 trains:  46.50 a minute (sd 0.00),  2.67 per 1000 tiles,  35.8 s a trip (longest 129), held 46%, idle 0.0, stuck 0, no path 0
+   held at [(('h1_7', 'h1_7'), 619), (('h2_8', 'h2_8'), 618), (('h2_5', 'h2_5'), 524), (('h1_8', 'h1_8'), 309), (('h2_7', 'h2_7'), 290), (('h2_7', 'j2_718'), 153), (('h2_8', 'j2_796'), 150), (('h1_6', 'j1_718'), 143)]
+b48s1 c4 t1 [blocks48s1] track 16623 signals 1072 (chain 458) mean way 527 through a station 0/1152 none 0 {'area': 663692, 'spare': 2.07, 'j': 823}
+   24 trains:  35.88 a minute (sd 0.00),  2.16 per 1000 tiles,  35.4 s a trip (longest 231), held 50%, idle 0.0, stuck 0, no path 0
+   32 trains:  43.00 a minute (sd 0.00),  2.59 per 1000 tiles,  40.9 s a trip (longest 221), held 56%, idle 0.0, stuck 0, no path 0
+   held at [(('h3_3', 'h3_3'), 860), (('h1_6', 'h1_6'), 758), (('h3_7', 'h3_7'), 408), (('h3_5', 'h3_5'), 365), (('h1_4', 'h1_4'), 348), (('h2_6', 'h2_6'), 287), (('h1_7', 'h1_7'), 242), (('h2_4', 'h2_4'), 156)]
+b48s1 c4 p1 [blocks48s1] track 17334 signals 1110 (chain 476) mean way 526 through a station 0/1152 none 0 {'area': 625664, 'spare': 1.95, 'j': 825}
+   24 trains:  43.75 a minute (sd 0.00),  2.52 per 1000 tiles,  26.8 s a trip (longest 147), held 41%, idle 0.0, stuck 0, no path 0
+   32 trains:  44.38 a minute (sd 0.00),  2.56 per 1000 tiles,  37.1 s a trip (longest 185), held 53%, idle 0.1, stuck 0, no path 0
+   held at [(('h1_7', 'h1_7'), 462), (('h1_9', 'h1_9'), 305), (('h3_4', 'h3_4'), 227), (('h1_5', 'h1_5'), 188), (('h2_8', 'h2_8'), 167), (('h1_3', 'h1_3'), 138), (('h3_8', 'h3_8'), 135), (('h3_5', 'j3_588'), 117)]
+b48s1 c5 t1 [blocks48s1] track 15933 signals 1036 (chain 456) mean way 496 through a station 0/1152 none 0 {'area': 688176, 'spare': 2.15, 'j': 780}
+   24 trains:  33.12 a minute (sd 0.00),  2.08 per 1000 tiles,  38.1 s a trip (longest 294), held 55%, idle 0.0, stuck 0, no path 0
+   32 trains:  35.00 a minute (sd 0.00),  2.20 per 1000 tiles,  47.2 s a trip (longest 390), held 64%, idle 0.2, stuck 0, no path 0
+   held at [(('h4_4', 'h4_4'), 963), (('h1_5', 'h1_5'), 805), (('h4_2', 'h4_2'), 593), (('h4_5', 'h4_5'), 457), (('h2_4', 'h2_4'), 281), (('h2_3', 'j2_408'), 132), (('h3_3', 'j3_408'), 117), (('h4_4', 'j4_468'), 95)]
+b48s1 c4 [blocks48s1] track 16252 signals 1058 (chain 452) mean way 480 through a station 416/1152 none 0 {'area': 637060, 'spare': 1.99, 'j': 764}
+   24 trains:  71.88 a minute (sd 0.00),  4.42 per 1000 tiles,  15.0 s a trip (longest 39), held 5%, idle 0.0, stuck 0, no path 0
+   32 trains:  87.25 a minute (sd 0.00),  5.37 per 1000 tiles,  17.1 s a trip (longest 50), held 8%, idle 0.0, stuck 0, no path 0
+   held at [(('h2_6', 'j2_636'), 34), (('h2_4', 'j2_584'), 34), (('A13', 'v7_0.172z'), 33), (('h2_7', 'j2_708'), 29), (('h1_4', 'j1_584'), 27), (('h2_5', 'j2_584'), 26), (('B39', 'v2_0.44z'), 25), (('h2_7', 'j2_786'), 23)]
+== python3.12 t_joint.py 1; python3.12 t_joint.py 4
+Traceback (most recent call last):
+  File "/home/user/work/networks/bricks/t_joint.py", line 100, in <module>
+    rows = [(n, made(*KINDS[n]), 40, 14, None) for n in names[i:i + 3]]; got = run(rows, copies=2, minutes=5, warm=2)
+                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/work/networks/bricks/t_joint.py", line 48, in run
+    free = {a: list(starts[a]) for a in ports}; go.append(game.runners(s, [(free[a].pop(0), q) for a, q in ls]))
+                                                                            ^^^^^^^^^^^^^^
+IndexError: pop from empty list
+Traceback (most recent call last):
+  File "/home/user/work/networks/bricks/t_joint.py", line 100, in <module>
+    rows = [(n, made(*KINDS[n]), 40, 14, None) for n in names[i:i + 3]]; got = run(rows, copies=2, minutes=5, warm=2)
+                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/work/networks/bricks/t_joint.py", line 48, in run
+    free = {a: list(starts[a]) for a in ports}; go.append(game.runners(s, [(free[a].pop(0), q) for a, q in ls]))
+                                                                            ^^^^^^^^^^^^^^
+IndexError: pop from empty list
+== python3.12 lab.py trains=16,18 'E24 q40' 'E24 r1' 'E24 r1 q40' 'E24 f9'
+E24 q40 [even24] track 6246 signals 384 (chain 226) mean way 340 through a station 48/288 none 0
+   16 trains:  47.56 a minute (sd 0.45),  7.61 per 1000 tiles,  14.8 s a trip (longest 42), held 13%, idle 0.2, stuck 0, no path 0
+   18 trains:  49.94 a minute (sd 3.45),  8.00 per 1000 tiles,  15.8 s a trip (longest 52), held 16%, idle 0.8, stuck 0, no path 0
+E24 r1 [even24] track 6434 signals 408 (chain 240) mean way 443 through a station 0/288 none 0
+   16 trains:  28.12 a minute (sd 2.12),  4.37 per 1000 tiles,  28.9 s a trip (longest 187), held 40%, idle 0.2, stuck 0, no path 0
+   18 trains:  27.94 a minute (sd 3.62),  4.34 per 1000 tiles,  31.4 s a trip (longest 282), held 46%, idle 0.9, stuck 0, no path 0
+E24 r1 q40 [even24] track 5794 signals 352 (chain 240) mean way 389 through a station 0/288 none 0
+   16 trains:   6.00 a minute (sd 1.24),  1.03 per 1000 tiles, 120.0 s a trip (longest 361), held 90%, idle 0.6, stuck 3, no path 0
+   18 trains:   6.93 a minute (sd 2.38),  1.20 per 1000 tiles, 104.0 s a trip (longest 446), held 88%, idle 2.8, stuck 6, no path 0
+E24 f9 [even24] track 7656 signals 472 (chain 274) mean way 377 through a station 0/288 none 0
+   16 trains:  47.75 a minute (sd 0.00),  6.24 per 1000 tiles,  15.1 s a trip (longest 42), held 9%, idle 0.1, stuck 0, no path 0
+   18 trains:  50.25 a minute (sd 0.52),  6.56 per 1000 tiles,  15.7 s a trip (longest 43), held 13%, idle 0.6, stuck 0, no path 0
+== python3.12 lab.py trains=8,9 'E12' 'E12 q40' 'E12 r1' 'E12 r1 q40'
+E12 [even12] track 3390 signals 212 (chain 98) mean way 266 through a station 16/72 none 0
+    8 trains:  31.93 a minute (sd 0.26),  9.43 per 1000 tiles,   9.8 s a trip (longest 28), held 3%, idle 0.1, stuck 0, no path 0
+    9 trains:  32.56 a minute (sd 0.45),  9.61 per 1000 tiles,  10.6 s a trip (longest 28), held 5%, idle 0.5, stuck 0, no path 0
+E12 q40 [even12] track 2910 signals 170 (chain 98) mean way 220 through a station 16/72 none 0
+    8 trains:  31.75 a minute (sd 0.52), 10.91 per 1000 tiles,   9.7 s a trip (longest 26), held 8%, idle 0.2, stuck 0, no path 0
+    9 trains:  33.25 a minute (sd 0.00), 11.43 per 1000 tiles,  10.2 s a trip (longest 29), held 9%, idle 0.7, stuck 0, no path 0
+E12 r1 [even12] track 2847 signals 178 (chain 94) mean way 328 through a station 24/72 none 0
+    8 trains:  25.94 a minute (sd 0.08),  9.11 per 1000 tiles,  12.9 s a trip (longest 33), held 9%, idle 0.2, stuck 0, no path 0
+    9 trains:  26.94 a minute (sd 1.33),  9.46 per 1000 tiles,  13.6 s a trip (longest 37), held 11%, idle 0.6, stuck 0, no path 0
+E12 r1 q40 [even12] track 2367 signals 138 (chain 94) mean way 266 through a station 24/72 none 0
+    8 trains:  25.44 a minute (sd 0.45), 10.75 per 1000 tiles,  13.4 s a trip (longest 38), held 18%, idle 0.2, stuck 0, no path 0
+    9 trains:  16.81 a minute (sd 12.11),  7.11 per 1000 tiles,  31.2 s a trip (longest 352), held 50%, idle 1.4, stuck 0, no path 0
+== python3.12 lab.py seeds=1 trains=24,32 holds=8 'E48' 'E48 r1' 'E48 f0' 'E48 q40'
+E48 [even48] track 14290 signals 920 (chain 544) mean way 514 through a station 0/1152 none 0
+   24 trains:  51.25 a minute (sd 0.00),  3.59 per 1000 tiles,  23.4 s a trip (longest 71), held 21%, idle 0.0, stuck 0, no path 0
+   32 trains:  56.38 a minute (sd 0.00),  3.95 per 1000 tiles,  29.0 s a trip (longest 92), held 31%, idle 0.0, stuck 0, no path 0
+   held at [(('h1_2', 'h1_2'), 118), (('h2_2', 'h2_2'), 116), (('h1_3', 'h1_3'), 108), (('h1_1', 'j1_240'), 98), (('h2_3', 'h2_3'), 96), (('h2_3', 'j2_432'), 94), (('h1_2', 'j1_336'), 91), (('h2_1', 'j2_240'), 88)]
+E48 r1 [even48] track 13998 signals 904 (chain 558) mean way 532 through a station 0/1152 none 0
+   24 trains:  53.50 a minute (sd 0.00),  3.82 per 1000 tiles,  21.9 s a trip (longest 75), held 19%, idle 0.0, stuck 0, no path 0
+   32 trains:  58.62 a minute (sd 0.00),  4.19 per 1000 tiles,  27.9 s a trip (longest 88), held 29%, idle 0.0, stuck 0, no path 0
+   held at [(('h2_1', 'j2_240'), 130), (('h1_2', 'h1_2'), 106), (('h1_1', 'h1_1'), 102), (('h2_2', 'h2_2'), 100), (('h2_4', 'j2_432'), 85), (('h2_3', 'j2_432'), 82), (('h2_3', 'j2_336'), 80), (('h2_3', 'h2_3'), 80)]
+E48 f0 [even48] track 13671 signals 888 (chain 512) mean way 496 through a station 368/1152 none 0
+   24 trains:  68.00 a minute (sd 0.00),  4.97 per 1000 tiles,  16.2 s a trip (longest 46), held 8%, idle 0.0, stuck 0, no path 0
+   32 trains:  80.38 a minute (sd 0.00),  5.88 per 1000 tiles,  19.0 s a trip (longest 56), held 14%, idle 0.1, stuck 0, no path 0
+   held at [(('h1_3', 'j1_432'), 57), (('h1_4', 'j1_432'), 48), (('h2_3', 'j2_432'), 37), (('h1_3', 'j1_336'), 36), (('h1_2', 'j1_240'), 36), (('B3_4', 'v12_0.250a'), 34), (('h1_1', 'j1_240'), 34), (('A2_4', 'v12_0.250a'), 32)]
+E48 q40 [even48] track 13650 signals 864 (chain 544) mean way 480 through a station 0/1152 none 0
+   24 trains:  53.62 a minute (sd 0.00),  3.93 per 1000 tiles,  22.3 s a trip (longest 71), held 21%, idle 0.0, stuck 0, no path 0
+   32 trains:  56.00 a minute (sd 0.00),  4.10 per 1000 tiles,  28.5 s a trip (longest 92), held 32%, idle 0.0, stuck 0, no path 0
+   held at [(('h1_3', 'h1_3'), 135), (('h2_4', 'h2_4'), 120), (('h1_3', 'j1_342'), 114), (('h2_3', 'h2_3'), 108), (('h1_1', 'h1_1'), 100), (('h2_1', 'j2_258'), 90), (('h2_3', 'j2_342'), 88), (('h1_1', 'j1_258'), 86)]
+== python3.12 lab.py seeds=1 trains=32 holds=8 'b48s1 c3 t2' 'b48s1 c4 t2' 'b48s1 c4 t3' 'b48s1 c5 t2'
+b48s1 c3 t2 [blocks48s1] track 17912 signals 1142 (chain 464) mean way 582 through a station 0/1152 none 0 {'area': 708068, 'spare': 2.21, 'j': 916}
+   32 trains:  61.50 a minute (sd 0.00),  3.43 per 1000 tiles,  25.6 s a trip (longest 111), held 31%, idle 0.1, stuck 0, no path 0
+   held at [(('h1_9', 'h1_9'), 490), (('h2_8', 'h2_8'), 205), (('h2_9', 'j2_882'), 122), (('h2_10', 'h2_10'), 122), (('h1_8', 'h1_8'), 122), (('h1_8', 'j1_882'), 111), (('h1_9', 'j1_882'), 107), (('h2_10', 'j2_952'), 107)]
+b48s1 c4 t2 [blocks48s1] track 16574 signals 1072 (chain 466) mean way 495 through a station 0/1152 none 0 {'area': 643680, 'spare': 2.01, 'j': 781}
+   32 trains:  66.25 a minute (sd 0.00),  4.00 per 1000 tiles,  23.8 s a trip (longest 142), held 31%, idle 0.1, stuck 0, no path 0
+   held at [(('h3_2', 'h3_2'), 291), (('h1_5', 'h1_5'), 282), (('h3_1', 'h3_1'), 221), (('h3_3', 'h3_3'), 144), (('h2_4', 'j2_426'), 138), (('h1_4', 'j1_426'), 89), (('h2_4', 'h2_4'), 81), (('h3_2', 'j3_372'), 78)]
+b48s1 c4 t3 [blocks48s1] track 17613 signals 1162 (chain 482) mean way 542 through a station 0/1152 none 0 {'area': 683592, 'spare': 2.14, 'j': 843}
+   32 trains:  63.38 a minute (sd 0.00),  3.60 per 1000 tiles,  25.1 s a trip (longest 163), held 31%, idle 0.0, stuck 0, no path 0
+   held at [(('h3_7', 'h3_7'), 459), (('h1_5', 'h1_5'), 344), (('h3_5', 'h3_5'), 305), (('h2_5', 'h2_5'), 226), (('h2_3', 'h2_3'), 151), (('h1_5', 'j1_604'), 129), (('h2_5', 'j2_654'), 111), (('h2_4', 'j2_604'), 93)]
+b48s1 c5 t2 [blocks48s1] track 16175 signals 1068 (chain 470) mean way 510 through a station 0/1152 none 0 {'area': 616832, 'spare': 1.93, 'j': 786}
+   32 trains:  57.50 a minute (sd 0.00),  3.55 per 1000 tiles,  28.8 s a trip (longest 138), held 40%, idle 0.1, stuck 0, no path 0
+   held at [(('h1_0', 'h1_0'), 251), (('h1_6', 'h1_6'), 231), (('h3_5', 'h3_5'), 188), (('h1_6', 'j1_616'), 135), (('h3_6', 'j3_674'), 126), (('h4_2', 'h4_2'), 119), (('h1_5', 'j1_616'), 117), (('h3_6', 'h3_6'), 104)]
+== python3.12 lab.py seeds=1 trains=32 holds=6 'b48s1 c4 u2' 'b48s1 c4 w2' 'E48 u1' 'E48 w1' 'G48 t0' 'G48 t2' 'b48s1 c4 u9' 'b48s1 c3 u3' 'b48s1 c2'
+b48s1 c4 u2 [blocks48s1] track 16574 signals 1072 (chain 458) mean way 495 through a station 0/1152 none 0 {'area': 643680, 'spare': 2.01, 'j': 781}
+   32 trains:  39.50 a minute (sd 0.00),  2.38 per 1000 tiles,  39.7 s a trip (longest 363), held 66%, idle 0.0, stuck 0, no path 0
+   held at [(('h2_4', 'h2_4'), 687), (('h1_5', 'h1_5'), 473), (('h3_3', 'h3_3'), 392), (('h2_2', 'h2_2'), 379), (('h2_6', 'h2_6'), 344), (('h3_4', 'h3_4'), 239)]
+b48s1 c4 w2 [blocks48s1] track 17034 signals 1090 (chain 458) mean way 505 through a station 0/1152 none 0 {'area': 626208, 'spare': 1.96, 'j': 794}
+   32 trains:  76.50 a minute (sd 0.00),  4.49 per 1000 tiles,  19.9 s a trip (longest 90), held 17%, idle 0.1, stuck 0, no path 0
+   held at [(('h2_7', 'h2_7'), 105), (('h2_7', 'j2_732'), 86), (('h2_7', 'j2_818'), 84), (('h3_6', 'j3_732'), 81), (('v15_0.270u', 'v15_0.270a'), 79), (('h1_7', 'h1_7'), 74)]
+E48 u1 [even48] track 14290 signals 920 (chain 528) mean way 514 through a station 0/1152 none 0
+   32 trains:  69.00 a minute (sd 0.00),  4.83 per 1000 tiles,  23.1 s a trip (longest 93), held 18%, idle 0.1, stuck 0, no path 0
+   held at [(('h2_4', 'h2_4'), 82), (('h2_3', 'h2_3'), 80), (('h2_4', 'j2_432'), 77), (('h1_4', 'h1_4'), 71), (('h2_5', 'j2_528'), 62), (('h1_3', 'h1_3'), 57)]
+E48 w1 [even48] track 15156 signals 920 (chain 528) mean way 515 through a station 0/1152 none 0
+   32 trains:  68.00 a minute (sd 0.00),  4.49 per 1000 tiles,  23.4 s a trip (longest 89), held 18%, idle 0.0, stuck 0, no path 0
+   held at [(('h1_1', 'j1_240'), 66), (('h2_1', 'j2_240'), 63), (('h2_2', 'j2_336'), 58), (('h2_3', 'j2_336'), 53), (('h1_4', 'j1_432'), 52), (('v10_0.242d', 'v10_0.242z'), 49)]
+G48 t0 [even48] track 18915 signals 1244 (chain 658) mean way 513 through a station 720/1152 none 0
+   32 trains:  87.25 a minute (sd 0.00),  4.61 per 1000 tiles,  17.1 s a trip (longest 47), held 6%, idle 0.0, stuck 0, no path 0
+   held at [(('h3_5', 'j3_528'), 28), (('h3_6', 'j3_720'), 28), (('h2_4', 'j2_432'), 24), (('h4_2', 'j4_240'), 23), (('h4_4', 'j4_432'), 22), (('h2_2', 'j2_336'), 19)]
+G48 t2 [even48] track 21577 signals 1756 (chain 1074) mean way 529 through a station 0/1152 none 0
+   32 trains:  92.88 a minute (sd 0.00),  4.30 per 1000 tiles,  15.5 s a trip (longest 39), held 4%, idle 0.1, stuck 0, no path 0
+   held at [(('A2_2', 'v18_0.212a'), 15), (('h4_4', 'j4_432'), 13), (('h2_3', 'j2_432'), 11), (('v36_0.404e', 'v36_0.404a'), 10), (('A4_2', 'v34_0.404a'), 10), (('A3_3', 'v27_0.308z'), 10)]
+b48s1 c4 u9 [blocks48s1] track 21761 signals 1496 (chain 476) mean way 670 through a station 0/1152 none 0 {'area': 1039968, 'spare': 3.25, 'j': 1760}
+Traceback (most recent call last):
+  File "/home/user/work/networks/bricks/lab.py", line 20, in <module>
+    lab(n, S, T, tr, seeds, float(a.get('minutes', 8)), int(a.get('holds', 0)), extra)
+  File "/home/user/work/networks/bricks/lab.py", line 9, in lab
+    q = bench.run([(S, T, n, s) for s in seeds], quiet=True, minutes=minutes); R += q; m = lambda k: st.mean(r[k] for r in q)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/work/networks/bricks/bench.py", line 96, in run
+    if o != 'ok': raise RuntimeError(f'{nm}: {o}')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: blocks48s1-32#0: bad: no room for rail-chain-signal 1781.5,184.5; no room for rail-chain-signal 1784.5,184.5; no room for rail-chain-signal 1769.5,172.5; no room for rail-signal 1770.5,165.5; no room for rail-chain-signal 1784.5,278.5; no room for rail-chain-signal 1781.5,278.5; no room for rail-chain-signal 1821.5,308.5; no room for rail-chain-signal 1824.5,308.5; no room for rail-chain-signal 1769.5,296.5; no room for rail-signal 1770.5,289.5; no room for rail-chain-signal 1796.5,289.5; no room for rail-chain-signal 1795.5,296.5
+== python3.12 t_joint.py 1
+2 copies of each, 5.0 min measured after 2 min; build ['bad: no room for support 2,3', 'bad: no room for support 2,3']
+  T, far turns under the near track  trains/min  25.3 (sd 1.0, 24.6-26.0); a way in has a train before it  70%, one standing  34%; inside 1.11, most 2; stood inside 0, hurt 0; trains standing 54%
+  T, every turn                      trains/min  26.2 (sd 1.1, 25.4-27.0); a way in has a train before it  64%, one standing  27%; inside 0.55, most 2; stood inside 0, hurt 0; trains standing 53%
+  T, near turns                      trains/min  37.0 (sd 1.7, 35.8-38.2); a way in has a train before it  51%, one standing   9%; inside 0.70, most 2; stood inside 0, hurt 0; trains standing 34%
+ROW {"joint": "T, far turns under the near track", "along": 1.0, "wide": 82, "high": 21, "routes": 6, "pairs": 15, "track_allows": 5, "together": 5, "both_lanes": true, "signals": 4, "track": 306, "a_minute": 25.3, "sd": 1.0}
+ROW {"joint": "T, every turn", "along": 1.0, "wide": 26, "high": 17, "routes": 6, "pairs": 15, "track_allows": 3, "together": 3, "both_lanes": true, "signals": 2, "track": 133, "a_minute": 26.2, "sd": 1.1}
+ROW {"joint": "T, near turns", "along": 1.0, "wide": 26, "high": 17, "routes": 4, "pairs": 6, "track_allows": 3, "together": 3, "both_lanes": true, "signals": 0, "track": 91, "a_minute": 37.0, "sd": 1.7}
+2 copies of each, 5.0 min measured after 2 min; build ok
+  T, far turns                       trains/min  29.6 (sd 2.5, 27.8-31.4); a way in has a train before it  60%, one standing  16%; inside 0.61, most 2; stood inside 0, hurt 0; trains standing 50%
+  T, in near, out far                trains/min  28.9 (sd 0.7, 28.4-29.4); a way in has a train before it  36%, one standing   9%; inside 0.44, most 2; stood inside 0, hurt 0; trains standing 49%
+  cross, every turn and over         trains/min  22.3 (sd 1.0, 21.6-23.0); a way in has a train before it  58%, one standing  30%; inside 0.47, most 1; stood inside 0, hurt 0; trains standing 66%
+ROW {"joint": "T, far turns", "along": 1.0, "wide": 26, "high": 17, "routes": 4, "pairs": 6, "track_allows": 1, "together": 1, "both_lanes": true, "signals": 2, "track": 95, "a_minute": 29.6, "sd": 2.5}
+ROW {"joint": "T, in near, out far", "along": 1.0, "wide": 26, "high": 17, "routes": 4, "pairs": 6, "track_allows": 2, "together": 2, "both_lanes": true, "signals": 1, "track": 95, "a_minute": 28.9, "sd": 0.7}
+ROW {"joint": "cross, every turn and over", "along": 1.0, "wide": 26, "high": 30, "routes": 12, "pairs": 66, "track_allows": 15, "together": 0, "both_lanes": false, "signals": 0, "track": 236, "a_minute": 22.3, "sd": 1.0}
+2 copies of each, 5.0 min measured after 2 min; build ok
+  cross, every turn                  trains/min  30.1 (sd 1.6, 29.0-31.2); a way in has a train before it  54%, one standing  21%; inside 0.62, most 2; stood inside 0, hurt 0; trains standing 51%
+  cross, near and over               trains/min  28.1 (sd 1.0, 27.4-28.8); a way in has a train before it  36%, one standing  11%; inside 0.37, most 2; stood inside 0, hurt 0; trains standing 64%
+  cross, near turns                  trains/min  43.7 (sd 1.6, 42.6-44.8); a way in has a train before it  46%, one standing  11%; inside 0.71, most 2; stood inside 0, hurt 0; trains standing 40%
+ROW {"joint": "cross, every turn", "along": 1.0, "wide": 26, "high": 30, "routes": 10, "pairs": 45, "track_allows": 15, "together": 8, "both_lanes": false, "signals": 10, "track": 214, "a_minute": 30.1, "sd": 1.6}
+ROW {"joint": "cross, near and over", "along": 1.0, "wide": 26, "high": 30, "routes": 8, "pairs": 28, "track_allows": 9, "together": 9, "both_lanes": true, "signals": 2, "track": 159, "a_minute": 28.1, "sd": 1.0}
+ROW {"joint": "cross, near turns", "along": 1.0, "wide": 26, "high": 30, "routes": 6, "pairs": 15, "track_allows": 9, "together": 9, "both_lanes": true, "signals": 0, "track": 129, "a_minute": 43.7, "sd": 1.6}
+2 copies of each, 5.0 min measured after 2 min; build ok
+  cross, over only                   trains/min  32.4 (sd 0.0, 32.4-32.4); a way in has a train before it  54%, one standing  11%; inside 0.81, most 2; stood inside 0, hurt 0; trains standing 45%
+  4 apart, every turn                trains/min  35.3 (sd 2.1, 33.8-36.8); a way in has a train before it  54%, one standing  20%; inside 0.86, most 2; stood inside 0, hurt 0; trains standing 52%
+  8 apart, every turn                trains/min  35.7 (sd 2.7, 33.8-37.6); a way in has a train before it  57%, one standing  20%; inside 1.41, most 3; stood inside 70, hurt 0; trains standing 48%
+ROW {"joint": "cross, over only", "along": 1.0, "wide": 26, "high": 30, "routes": 4, "pairs": 6, "track_allows": 1, "together": 1, "both_lanes": true, "signals": 2, "track": 82, "a_minute": 32.4, "sd": 0.0}
+ROW {"joint": "4 apart, every turn", "along": 1.0, "wide": 30, "high": 30, "routes": 10, "pairs": 45, "track_allows": 15, "together": 15, "both_lanes": true, "signals": 14, "track": 222, "a_minute": 35.3, "sd": 2.1}
+ROW {"joint": "8 apart, every turn", "along": 1.0, "wide": 34, "high": 30, "routes": 10, "pairs": 45, "track_allows": 15, "together": 15, "both_lanes": true, "signals": 12, "track": 230, "a_minute": 35.7, "sd": 2.7}
+2 copies of each, 5.0 min measured after 2 min; build ok
+  12 apart, every turn               trains/min  27.7 (sd 2.7, 25.8-29.6); a way in has a train before it  53%, one standing  24%; inside 1.52, most 3; stood inside 111, hurt 0; trains standing 59%
+  16 apart, every turn               trains/min  30.6 (sd 2.5, 28.8-32.4); a way in has a train before it  54%, one standing  24%; inside 1.66, most 3; stood inside 113, hurt 0; trains standing 54%
+  22 apart, every turn and over      trains/min  31.1 (sd 1.0, 30.4-31.8); a way in has a train before it  55%, one standing  23%; inside 1.85, most 3; stood inside 96, hurt 0; trains standing 53%
+ROW {"joint": "12 apart, every turn", "along": 1.0, "wide": 38, "high": 30, "routes": 10, "pairs": 45, "track_allows": 14, "together": 8, "both_lanes": false, "signals": 9, "track": 238, "a_minute": 27.7, "sd": 2.7}
+ROW {"joint": "16 apart, every turn", "along": 1.0, "wide": 42, "high": 30, "routes": 10, "pairs": 45, "track_allows": 14, "together": 12, "both_lanes": true, "signals": 6, "track": 246, "a_minute": 30.6, "sd": 2.5}
+ROW {"joint": "22 apart, every turn and over", "along": 1.0, "wide": 48, "high": 30, "routes": 10, "pairs": 45, "track_allows": 12, "together": 12, "both_lanes": true, "signals": 6, "track": 258, "a_minute": 31.1, "sd": 1.0}
+2 copies of each, 5.0 min measured after 2 min; build ok
+  24 apart, every turn               trains/min  29.9 (sd 0.1, 29.8-30.0); a way in has a train before it  54%, one standing  23%; inside 1.89, most 3; stood inside 93, hurt 0; trains standing 54%
+ROW {"joint": "24 apart, every turn", "along": 1.0, "wide": 50, "high": 30, "routes": 10, "pairs": 45, "track_allows": 12, "together": 12, "both_lanes": true, "signals": 6, "track": 262, "a_minute": 29.9, "sd": 0.1}
+== python3.12 lab.py trains=16,18 holds=5 'G24 t2' 'G24 t0' 'b24s1 c3 u9'; python3.12 lab.py trains=8,9 'G12 t2' 'G12 t0'
+G24 t2 [even24] track 10609 signals 832 (chain 486) mean way 390 through a station 0/288 none 0
+   16 trains:  56.12 a minute (sd 0.18),  5.29 per 1000 tiles,  12.0 s a trip (longest 27), held 2%, idle 0.1, stuck 0, no path 0
+   18 trains:  59.94 a minute (sd 0.45),  5.65 per 1000 tiles,  12.4 s a trip (longest 39), held 3%, idle 0.4, stuck 0, no path 0
+   held at [(('A1_3', 'v9_0.116z'), 23), (('A2_2', 'v14_0.212a'), 22), (('A1_1', 'v7_0.116z'), 18), (('A2_4', 'v16_0.212a'), 13), (('v9_0.116e', 'v9_0.116z'), 13)]
+G24 t0 [even24] track 9278 signals 592 (chain 294) mean way 376 through a station 144/288 none 0
+   16 trains:  52.38 a minute (sd 0.53),  5.64 per 1000 tiles,  13.2 s a trip (longest 49), held 7%, idle 0.1, stuck 0, no path 0
+   18 trains:  53.88 a minute (sd 1.24),  5.80 per 1000 tiles,  14.7 s a trip (longest 54), held 9%, idle 0.5, stuck 0, no path 0
+   held at [(('h2_1', 'j2_240'), 60), (('h2_3', 'j2_432'), 60), (('h2_2', 'j2_336'), 60), (('h2_3', 'j2_336'), 54), (('h2_3', 'h2_3'), 52)]
+b24s1 c3 u9 [blocks24s1] track 7894 signals 512 (chain 226) mean way 346 through a station 0/288 none 0 {'area': 346860, 'spare': 2.18, 'j': 570}
+   16 trains:  53.69 a minute (sd 0.09),  6.80 per 1000 tiles,  12.7 s a trip (longest 31), held 4%, idle 0.1, stuck 0, no path 0
+   18 trains:  58.38 a minute (sd 0.71),  7.39 per 1000 tiles,  12.9 s a trip (longest 36), held 5%, idle 0.5, stuck 0, no path 0
+   held at [(('h2_3', 'j2_484'), 34), (('A16', 'v5_0.142z'), 27), (('A22', 'v10_0.294a'), 24), (('A11', 'v4_0.142z'), 24), (('A16', 'v5_0.142a'), 23)]
+G12 t2 [even12] track 4956 signals 376 (chain 208) mean way 305 through a station 0/72 none 0
+    8 trains:  30.69 a minute (sd 0.27),  6.19 per 1000 tiles,  10.3 s a trip (longest 24), held 1%, idle 0.2, stuck 0, no path 0
+    9 trains:  33.50 a minute (sd 0.17),  6.76 per 1000 tiles,  10.4 s a trip (longest 23), held 1%, idle 0.4, stuck 0, no path 0
+G12 t0 [even12] track 4291 signals 264 (chain 120) mean way 294 through a station 32/72 none 0
+    8 trains:  28.12 a minute (sd 1.24),  6.55 per 1000 tiles,  11.5 s a trip (longest 32), held 8%, idle 0.2, stuck 0, no path 0
+    9 trains:  28.81 a minute (sd 0.27),  6.71 per 1000 tiles,  12.4 s a trip (longest 37), held 11%, idle 0.6, stuck 0, no path 0
+== python3.12 lab.py seeds=1 trains=32,38 holds=6 'b48s1 c4 u9' 'b48s1 c4 w9' 'b48s1 c5 u9' 'b48s1 c2'
+b48s1 c4 u9 [blocks48s1] track 17329 signals 1124 (chain 474) mean way 485 through a station 0/1152 none 0 {'area': 676736, 'spare': 2.11, 'j': 780}
+   32 trains:  89.75 a minute (sd 0.00),  5.18 per 1000 tiles,  16.4 s a trip (longest 52), held 6%, idle 0.0, stuck 0, no path 0
+   38 trains:  93.25 a minute (sd 0.00),  5.38 per 1000 tiles,  19.0 s a trip (longest 56), held 10%, idle 0.9, stuck 0, no path 0
+   held at [(('h2_2', 'j2_436'), 58), (('h1_7', 'j1_754'), 38), (('B34', 'v15_0.340z'), 30), (('h2_3', 'j2_436'), 29), (('B34', 'v15_0.340a'), 27), (('B43', 'v16_0.340a'), 25)]
+b48s1 c4 w9 [blocks48s1] track 18319 signals 1138 (chain 474) mean way 478 through a station 0/1152 none 0 {'area': 645192, 'spare': 2.02, 'j': 767}
+   32 trains:  90.88 a minute (sd 0.00),  4.96 per 1000 tiles,  16.0 s a trip (longest 46), held 6%, idle 0.1, stuck 0, no path 0
+   38 trains:  97.62 a minute (sd 0.00),  5.33 per 1000 tiles,  17.6 s a trip (longest 49), held 8%, idle 1.2, stuck 0, no path 0
+   held at [(('v9_0.188d', 'v9_0.188z'), 36), (('B34', 'v15_0.292a'), 33), (('v14_0.292u', 'v14_0.292a'), 32), (('v15_0.292u', 'v15_0.292a'), 31), (('A7', 'v20_0.422a'), 28), (('v15_0.292d', 'v15_0.292z'), 25)]
+b48s1 c5 u9 [blocks48s1] track 16321 signals 1050 (chain 474) mean way 463 through a station 0/1152 none 0 {'area': 694272, 'spare': 2.17, 'j': 736}
+   32 trains:  88.12 a minute (sd 0.00),  5.40 per 1000 tiles,  16.9 s a trip (longest 53), held 8%, idle 0.0, stuck 0, no path 0
+   38 trains:  92.75 a minute (sd 0.00),  5.68 per 1000 tiles,  18.8 s a trip (longest 86), held 12%, idle 1.0, stuck 0, no path 0
+   held at [(('h3_3', 'j3_492'), 54), (('B34', 'v7_0.186z'), 45), (('h2_4', 'j2_492'), 43), (('v7_0.186p', 'v7_0.186z'), 42), (('h2_6', 'j2_648'), 42), (('h3_3', 'j3_364'), 40)]
+b48s1 c2 [blocks48s1] track 19270 signals 1246 (chain 462) mean way 726 through a station 8/1152 none 0 {'area': 674668, 'spare': 2.11, 'j': 1156}
+   32 trains:  78.12 a minute (sd 0.00),  4.05 per 1000 tiles,  19.8 s a trip (longest 55), held 4%, idle 0.1, stuck 0, no path 0
+   38 trains:  89.12 a minute (sd 0.00),  4.63 per 1000 tiles,  20.1 s a trip (longest 54), held 5%, idle 0.9, stuck 0, no path 0
+   held at [(('h1_11', 'j1_1134'), 32), (('B21', 'v19_0.188a'), 26), (('B43', 'v18_0.188a'), 26), (('A31', 'v5_0.40z'), 26), (('h1_13', 'j1_1194'), 25), (('B9', 'v19_0.188a'), 24)]
+== python3.12 lab.py trains=18 'b24s1 c2' 'b24s1 c3 w1' 'b24s1 c3 w9' 'b24s1 c3 u9 l46'
+b24s1 c2 [blocks24s1] track 8371 signals 544 (chain 222) mean way 405 through a station 0/288 none 0 {'area': 296640, 'spare': 1.86, 'j': 646}
+   18 trains:  58.19 a minute (sd 0.44),  6.95 per 1000 tiles,  13.2 s a trip (longest 41), held 4%, idle 0.4, stuck 0, no path 0
+b24s1 c3 w1 [blocks24s1] track 7892 signals 498 (chain 218) mean way 350 through a station 0/288 none 0 {'area': 337040, 'spare': 2.11, 'j': 567}
+   18 trains:  59.25 a minute (sd 0.18),  7.50 per 1000 tiles,  12.8 s a trip (longest 47), held 6%, idle 0.5, stuck 0, no path 0
+b24s1 c3 w9 [blocks24s1] track 8196 signals 498 (chain 226) mean way 344 through a station 0/288 none 0 {'area': 338444, 'spare': 2.12, 'j': 562}
+   18 trains:  58.81 a minute (sd 0.09),  7.17 per 1000 tiles,  12.8 s a trip (longest 35), held 5%, idle 0.5, stuck 0, no path 0
+b24s1 c3 u9 l46 [blocks24s1] track 8222 signals 500 (chain 214) mean way 346 through a station 0/288 none 0 {'area': 346860, 'spare': 2.18, 'j': 570}
+   18 trains:  55.50 a minute (sd 0.35),  6.75 per 1000 tiles,  13.9 s a trip (longest 50), held 6%, idle 0.4, stuck 0, no path 0
+== python3.12 lab.py seeds=1 trains=36,40 holds=5 'G48 t2' 'E48 f0'
+G48 t2 [even48] track 21577 signals 1756 (chain 1074) mean way 529 through a station 0/1152 none 0
+   36 trains:  96.62 a minute (sd 0.00),  4.48 per 1000 tiles,  17.0 s a trip (longest 47), held 5%, idle 0.4, stuck 0, no path 0
+   40 trains: 103.00 a minute (sd 0.00),  4.77 per 1000 tiles,  17.1 s a trip (longest 54), held 5%, idle 2.1, stuck 0, no path 0
+   held at [(('h2_3', 'j2_432'), 20), (('A1_3', 'v11_0.116z'), 19), (('h2_4', 'j2_432'), 18), (('A2_4', 'v20_0.212z'), 17), (('v28_0.308e', 'v28_0.308a'), 17)]
+E48 f0 [even48] track 13671 signals 888 (chain 512) mean way 496 through a station 368/1152 none 0
+   36 trains:  82.62 a minute (sd 0.00),  6.04 per 1000 tiles,  20.6 s a trip (longest 59), held 18%, idle 0.6, stuck 0, no path 0
+   40 trains:  83.12 a minute (sd 0.00),  6.08 per 1000 tiles,  21.0 s a trip (longest 75), held 17%, idle 4.0, stuck 0, no path 0
+   held at [(('h1_5', 'j1_528'), 78), (('h1_4', 'h1_4'), 60), (('h1_4', 'j1_432'), 60), (('h1_2', 'j1_336'), 57), (('h1_3', 'j1_432'), 55)]
+== python3.12 lab.py trains=8,9 D12 'D12 o4'; python3.12 lab.py trains=16,18 'D24 o4'; python3.12 lab.py seeds=1 trains=32,36 'D48 o4 m3'; python3.12 lab.py trains=9 'R12s1 c2' 'R12s2 c2'
+D12 [even12] track 3603 signals 184 (chain 110) mean way 209 through a station 4/72 none 0
+    8 trains:  30.56 a minute (sd 1.86),  8.48 per 1000 tiles,  10.2 s a trip (longest 33), held 15%, idle 0.2, stuck 0, no path 0
+    9 trains:  31.12 a minute (sd 0.71),  8.64 per 1000 tiles,  10.6 s a trip (longest 42), held 15%, idle 1.0, stuck 0, no path 0
+D12 o4 [even12] track 3606 signals 192 (chain 118) mean way 212 through a station 4/72 none 0
+    8 trains:  30.44 a minute (sd 0.08),  8.44 per 1000 tiles,  10.1 s a trip (longest 33), held 13%, idle 0.3, stuck 0, no path 0
+    9 trains:  31.94 a minute (sd 0.79),  8.86 per 1000 tiles,  10.2 s a trip (longest 34), held 14%, idle 0.8, stuck 0, no path 0
+D24 o4 [even24] track 7350 signals 452 (chain 276) mean way 326 through a station 0/288 none 0
+   16 trains:  46.19 a minute (sd 1.85),  6.29 per 1000 tiles,  15.5 s a trip (longest 51), held 15%, idle 0.2, stuck 0, no path 0
+   18 trains:  48.19 a minute (sd 0.09),  6.55 per 1000 tiles,  16.1 s a trip (longest 53), held 18%, idle 1.0, stuck 0, no path 0
+D48 o4 m3 [even48] track 14907 signals 922 (chain 578) mean way 478 through a station 0/1152 none 0
+   32 trains:  36.12 a minute (sd 0.00),  2.42 per 1000 tiles,  48.6 s a trip (longest 222), held 62%, idle 0.1, stuck 0, no path 0
+   36 trains:  39.00 a minute (sd 0.00),  2.62 per 1000 tiles,  49.5 s a trip (longest 226), held 62%, idle 1.4, stuck 0, no path 0
+R12s1 c2 [rough12s1] track 3705 signals 186 (chain 94) mean way 240 through a station 0/72 none 0 {'roads': 9, 'dead_ends': 0, 'H': [32, 118, 260]}
+    9 trains:  35.62 a minute (sd 1.24),  9.62 per 1000 tiles,   9.4 s a trip (longest 23), held 4%, idle 0.4, stuck 0, no path 0
+R12s2 c2 [rough12s2] track 3859 signals 212 (chain 100) mean way 235 through a station 0/72 none 0 {'roads': 8, 'dead_ends': 0, 'H': [36, 120, 276]}
+    9 trains:  34.06 a minute (sd 0.97),  8.82 per 1000 tiles,   9.8 s a trip (longest 23), held 7%, idle 0.6, stuck 0, no path 0
+== python3.12 lab.py trains=18 'b24s1 c2' 'b24s1 c2 up' 'P24 p200 o100' 'P24 p200 o100 up'; python3.12 lab.py seeds=1,2 trains=38 'b48s1 c2' 'b48s1 c2 up'
+b24s1 c2 [blocks24s1] track 8371 signals 544 (chain 222) mean way 405 through a station 0/288 none 0 {'area': 296640, 'spare': 1.86, 'j': 646}
+   18 trains:  58.19 a minute (sd 0.44),  6.95 per 1000 tiles,  13.2 s a trip (longest 41), held 4%, idle 0.4, stuck 0, no path 0
+b24s1 c2 up [blocks24s1] track 8888 signals 480 (chain 240) mean way 403 through a station 0/288 none 0 {'area': 296640, 'spare': 1.86, 'j': 646}
+Traceback (most recent call last):
+  File "/home/user/work/networks/bricks/lab.py", line 20, in <module>
+    lab(n, S, T, tr, seeds, float(a.get('minutes', 8)), int(a.get('holds', 0)), extra)
+  File "/home/user/work/networks/bricks/lab.py", line 9, in lab
+    q = bench.run([(S, T, n, s) for s in seeds], quiet=True, minutes=minutes); R += q; m = lambda k: st.mean(r[k] for r in q)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/work/networks/bricks/bench.py", line 96, in run
+    if o != 'ok': raise RuntimeError(f'{nm}: {o}')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: blocks24s1-18#0: bad: no room for support 386,3; no room for support 560,3; no room for support 698,3; no room for support 850,3; no room for support 474,115; no room for support 328,283; no room for support 472,283; no room for support 616,283; no room for support 764,283
+b48s1 c2 [blocks48s1] track 19270 signals 1246 (chain 462) mean way 726 through a station 8/1152 none 0 {'area': 674668, 'spare': 2.11, 'j': 1156}
+   38 trains:  88.50 a minute (sd 0.88),  4.59 per 1000 tiles,  20.2 s a trip (longest 76), held 5%, idle 0.9, stuck 0, no path 0
+b48s1 c2 up [blocks48s1] track 20649 signals 1060 (chain 510) mean way 725 through a station 8/1152 none 0 {'does_not_fit': 'rail in or against A8 at 363,13; rail in or against A26 at 1467,287', 'j': 1156}
+Traceback (most recent call last):
+  File "/home/user/work/networks/bricks/lab.py", line 20, in <module>
+    lab(n, S, T, tr, seeds, float(a.get('minutes', 8)), int(a.get('holds', 0)), extra)
+  File "/home/user/work/networks/bricks/lab.py", line 9, in lab
+    q = bench.run([(S, T, n, s) for s in seeds], quiet=True, minutes=minutes); R += q; m = lambda k: st.mean(r[k] for r in q)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/work/networks/bricks/bench.py", line 96, in run
+    if o != 'ok': raise RuntimeError(f'{nm}: {o}')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: blocks48s1-38#0: bad: no room for support 362,3; no room for support 552,3; no room for support 720,3; no room for support 926,3; no room for support 1054,3; no room for support 1196,3; no room for support 1390,3; no room for support 1562,3; no room for support 1716,3; no room for support 1898,3; no room for support 276,133; no room for support 840,133
+== python3.12 lab.py trains=8,9 Y12 'Y12 r1'; python3.12 lab.py trains=16,18 Y24; python3.12 lab.py E6 Y6 e6 e6g
+Y12 [even12] track 3759 signals 236 (chain 134) mean way 275 through a station 0/72 none 0
+    8 trains:  32.94 a minute (sd 0.45),  8.77 per 1000 tiles,   9.2 s a trip (longest 21), held 2%, idle 0.2, stuck 0, no path 0
+    9 trains:  34.31 a minute (sd 0.80),  9.13 per 1000 tiles,   9.7 s a trip (longest 29), held 3%, idle 0.7, stuck 0, no path 0
+Y12 r1 [even12] track 3073 signals 184 (chain 112) mean way 307 through a station 0/72 none 0
+    8 trains:  28.94 a minute (sd 0.08),  9.42 per 1000 tiles,  11.1 s a trip (longest 32), held 8%, idle 0.2, stuck 0, no path 0
+    9 trains:  30.62 a minute (sd 0.18),  9.97 per 1000 tiles,  11.3 s a trip (longest 33), held 8%, idle 0.7, stuck 0, no path 0
+Y24 [even24] track 7177 signals 436 (chain 262) mean way 390 through a station 0/288 none 0
+   16 trains:  53.56 a minute (sd 0.08),  7.46 per 1000 tiles,  12.6 s a trip (longest 35), held 7%, idle 0.2, stuck 0, no path 0
+   18 trains:  55.62 a minute (sd 0.71),  7.75 per 1000 tiles,  13.6 s a trip (longest 43), held 9%, idle 0.8, stuck 0, no path 0
+E6 [even6] track 1457 signals 88 (chain 36) mean way 268 through a station 6/18 none 0
+    4 trains:  16.94 a minute (sd 0.97), 11.62 per 1000 tiles,   8.9 s a trip (longest 24), held 1%, idle 0.1, stuck 0, no path 0
+Y6 [even6] track 1539 signals 94 (chain 48) mean way 190 through a station 0/18 none 0
+    4 trains:  20.44 a minute (sd 0.08), 13.28 per 1000 tiles,   6.5 s a trip (longest 12), held 1%, idle 0.1, stuck 0, no path 0
+e6 [even6] track 1153 signals 64 (chain 36) mean way 209 through a station 6/18 none 0
+    4 trains:  18.12 a minute (sd 1.24), 15.72 per 1000 tiles,   8.2 s a trip (longest 20), held 1%, idle 0.0, stuck 0, no path 0
+e6g [even6] track 1699 signals 88 (chain 48) mean way 179 through a station 0/18 none 0
+    4 trains:  18.25 a minute (sd 0.35), 10.74 per 1000 tiles,   7.6 s a trip (longest 14), held 2%, idle 0.2, stuck 0, no path 0
+== python3.12 lab.py trains=18 'b24s1 c2 up' 'P24 p200 o100' 'P24 p200 o100 up'; python3.12 lab.py seeds=1,2 trains=38 'b48s1 c2 up'; python3.12 t_joint.py 1 'T, far turns under the near track'
+b24s1 c2 up [blocks24s1] track 8888 signals 480 (chain 240) mean way 403 through a station 0/288 none 0 {'area': 296640, 'spare': 1.86, 'j': 646}
+   18 trains:  56.62 a minute (sd 0.18),  6.38 per 1000 tiles,  13.4 s a trip (longest 38), held 4%, idle 0.5, stuck 0, no path 0
+P24 p200 o100 [pitch200] track 9503 signals 660 (chain 222) mean way 511 through a station 0/288 none 0
+   18 trains:  57.13 a minute (sd 0.35),  6.01 per 1000 tiles,  13.4 s a trip (longest 34), held 2%, idle 0.4, stuck 0, no path 0
+P24 p200 o100 up [pitch200] track 10250 signals 562 (chain 248) mean way 508 through a station 0/288 none 0
+   18 trains:  56.19 a minute (sd 0.09),  5.49 per 1000 tiles,  13.8 s a trip (longest 40), held 4%, idle 0.5, stuck 0, no path 0
+b48s1 c2 up [blocks48s1] track 20649 signals 1060 (chain 510) mean way 725 through a station 8/1152 none 0 {'does_not_fit': 'rail in or against A8 at 363,13; rail in or against A26 at 1467,287', 'j': 1156}
+   38 trains:  85.88 a minute (sd 1.94),  4.16 per 1000 tiles,  20.9 s a trip (longest 70), held 8%, idle 0.9, stuck 0, no path 0
+2 copies of each, 5.0 min measured after 2 min; build ok
+  T, far turns under the near track  trains/min  25.3 (sd 1.0, 24.6-26.0); a way in has a train before it  70%, one standing  34%; inside 1.11, most 2; stood inside 0, hurt 0; trains standing 54%
+ROW {"joint": "T, far turns under the near track", "along": 1.0, "wide": 82, "high": 21, "routes": 6, "pairs": 15, "track_allows": 5, "together": 5, "both_lanes": true, "signals": 4, "track": 306, "a_minute": 25.3, "sd": 1.0}
+== python3.12 lab.py trains=18 'P24 p50 o4' 'P24 p60 o4' 'P24 p80 o4' 'P24 p100 o4' 'P24 p130 o4' 'P24 p160 o4' 'P24 p200 o4' 'P24 p100 o50' 'P24 p160 o80' 'P24 p200 o100' 'P24 p100 o0' 'P24 p160 o0' 'P24 p160 o4 g24' 'P24 p160 o4 g200'
+P24 p50 o4 [pitch50] track 4734 signals 328 (chain 260) mean way 211 through a station 0/288 none 0
+   18 trains:  39.94 a minute (sd 0.62),  8.43 per 1000 tiles,  13.2 s a trip (longest 108), held 40%, idle 5.5, stuck 0, no path 0
+P24 p60 o4 [pitch60] track 5034 signals 358 (chain 250) mean way 232 through a station 0/288 none 0
+   18 trains:  64.50 a minute (sd 0.71), 12.81 per 1000 tiles,  10.8 s a trip (longest 59), held 12%, idle 1.0, stuck 0, no path 0
+P24 p80 o4 [pitch80] track 5634 signals 408 (chain 250) mean way 274 through a station 0/288 none 0
+   18 trains:  65.25 a minute (sd 0.52), 11.58 per 1000 tiles,  10.9 s a trip (longest 34), held 7%, idle 0.7, stuck 0, no path 0
+P24 p100 o4 [pitch100] track 6234 signals 448 (chain 250) mean way 316 through a station 0/288 none 0
+   18 trains:  64.06 a minute (sd 0.26), 10.28 per 1000 tiles,  11.4 s a trip (longest 27), held 5%, idle 0.6, stuck 0, no path 0
+P24 p130 o4 [pitch130] track 7134 signals 528 (chain 250) mean way 380 through a station 0/288 none 0
+   18 trains:  61.56 a minute (sd 1.33),  8.63 per 1000 tiles,  12.1 s a trip (longest 34), held 4%, idle 0.5, stuck 0, no path 0
+P24 p160 o4 [pitch160] track 8034 signals 598 (chain 250) mean way 443 through a station 0/288 none 0
+   18 trains:  59.87 a minute (sd 0.35),  7.45 per 1000 tiles,  12.5 s a trip (longest 33), held 3%, idle 0.5, stuck 0, no path 0
+P24 p200 o4 [pitch200] track 9234 signals 708 (chain 250) mean way 527 through a station 0/288 none 0
+   18 trains:  57.87 a minute (sd 1.06),  6.27 per 1000 tiles,  13.3 s a trip (longest 35), held 3%, idle 0.4, stuck 0, no path 0
+P24 p100 o50 [pitch100] track 6403 signals 392 (chain 222) mean way 308 through a station 0/288 none 0
+   18 trains:  64.06 a minute (sd 1.15), 10.01 per 1000 tiles,  11.3 s a trip (longest 41), held 5%, idle 0.6, stuck 0, no path 0
+P24 p160 o80 [pitch160] track 8263 signals 558 (chain 222) mean way 430 through a station 0/288 none 0
+   18 trains:  59.56 a minute (sd 0.26),  7.21 per 1000 tiles,  12.7 s a trip (longest 36), held 2%, idle 0.5, stuck 0, no path 0
+P24 p200 o100 [pitch200] track 9503 signals 660 (chain 222) mean way 511 through a station 0/288 none 0
+   18 trains:  57.13 a minute (sd 0.35),  6.01 per 1000 tiles,  13.4 s a trip (longest 34), held 2%, idle 0.4, stuck 0, no path 0
+P24 p100 o0 [pitch100] track 6226 signals 432 (chain 234) mean way 316 through a station 0/288 none 0
+   18 trains:  60.00 a minute (sd 1.77),  9.64 per 1000 tiles,  12.4 s a trip (longest 41), held 8%, idle 0.6, stuck 0, no path 0
+P24 p160 o0 [pitch160] track 8026 signals 582 (chain 234) mean way 443 through a station 0/288 none 0
+   18 trains:  56.12 a minute (sd 0.53),  7.00 per 1000 tiles,  13.8 s a trip (longest 45), held 6%, idle 0.5, stuck 0, no path 0
+P24 p160 o4 g24 [pitch160] track 8034 signals 478 (chain 250) mean way 443 through a station 0/288 none 0
+   18 trains:  59.44 a minute (sd 0.62),  7.39 per 1000 tiles,  12.7 s a trip (longest 31), held 3%, idle 0.5, stuck 0, no path 0
+P24 p160 o4 g200 [pitch160] track 8034 signals 358 (chain 250) mean way 443 through a station 0/288 none 0
+   18 trains:  58.25 a minute (sd 0.35),  7.25 per 1000 tiles,  12.9 s a trip (longest 42), held 4%, idle 0.5, stuck 0, no path 0
+== python3.12 lab.py trains=18 holds=8 'E24 q40 z1' 'D24 o4 z1' 'b24s1 c3 w1 l200' 'b24s1 c2 l200'
+E24 q40 z1 [even24] track 6762 signals 360 (chain 202) mean way 317 through a station 48/288 none 0
+   18 trains:  54.62 a minute (sd 0.53),  8.07 per 1000 tiles,  14.4 s a trip (longest 48), held 12%, idle 0.4, stuck 0, no path 0
+   held at [(('h1_1', 'j1_248'), 121), (('h1_3', 'j1_328'), 96), (('h1_0', 'j1_168'), 93), (('B2_3', 'v9_0.208a'), 71), (('h1_2', 'j1_328'), 61), (('A0_2', 'v2_0.58z'), 60), (('h1_4', 'j1_408'), 57), (('B0_1', 'v1_0.58z'), 55)]
+D24 o4 z1 [even24] track 7700 signals 412 (chain 236) mean way 312 through a station 0/288 none 0
+   18 trains:  51.06 a minute (sd 1.33),  6.63 per 1000 tiles,  15.2 s a trip (longest 41), held 15%, idle 0.9, stuck 0, no path 0
+   held at [(('h1_2', 'j1_290'), 106), (('h1_1', 'j1_194'), 101), (('A0_2', 'v2_0.52z'), 70), (('B3_4', 'v10_0.222a'), 69), (('B0_1', 'v1_0.52z'), 66), (('B2_3', 'v10_0.222a'), 66), (('A2_2', 'v9_0.222a'), 65), (('B3_2', 'v8_0.222a'), 65)]
+b24s1 c3 w1 l200 [blocks24s1] track 8756 signals 450 (chain 170) mean way 309 through a station 0/288 none 0 {'area': 337040, 'spare': 2.11, 'j': 567}
+   18 trains:  49.19 a minute (sd 0.80),  5.62 per 1000 tiles,  15.9 s a trip (longest 57), held 16%, idle 0.8, stuck 0, no path 0
+   held at [(('h1_2', 'h1_2'), 344), (('h1_2', 'j1_264'), 218), (('h1_1', 'j1_264'), 110), (('h2_2', 'j2_264'), 101), (('h2_1', 'h2_1'), 100), (('v4_0.128d', 'v4_0.128z'), 100), (('h2_1', 'j2_264'), 98), (('v4_0.128u', 'v4_0.128a'), 60)]
+b24s1 c2 l200 [blocks24s1] track 9067 signals 496 (chain 174) mean way 369 through a station 0/288 none 0 {'area': 296640, 'spare': 1.86, 'j': 646}
+   18 trains:  53.06 a minute (sd 0.08),  5.86 per 1000 tiles,  14.6 s a trip (longest 43), held 9%, idle 0.7, stuck 0, no path 0
+   held at [(('A16', 'v9_0.128a'), 89), (('A21', 'v2_0.16z'), 76), (('A2', 'v10_0.128a'), 63), (('A5', 'v9_0.128a'), 62), (('A6', 'v1_0.16z'), 62), (('A18', 'v1_0.16z'), 56), (('B23', 'v8_0.128a'), 54), (('A7', 'v10_0.128a'), 50)]
+== python3.12 lab.py trains=8,9 'b12s2 c2' 'b12s1 c3 w1' 'b12s2 c3 w1'; python3.12 lab.py trains=18,20 'b24s2 c2' 'b24s2 c3 w1' 'R24s1 c3 u9' 'R24s2 c3 u9'
+b12s2 c2 [blocks12s2] track 3544 signals 240 (chain 104) mean way 254 through a station 0/72 none 0 {'area': 153456, 'spare': 1.86, 'j': 426}
+    8 trains:  32.38 a minute (sd 0.18),  9.13 per 1000 tiles,   9.7 s a trip (longest 18), held 3%, idle 0.1, stuck 0, no path 0
+    9 trains:  34.75 a minute (sd 0.52),  9.80 per 1000 tiles,   9.9 s a trip (longest 23), held 3%, idle 0.4, stuck 0, no path 0
+b12s1 c3 w1 [blocks12s1] track 2907 signals 184 (chain 98) mean way 247 through a station 0/72 none 0 {'area': 154660, 'spare': 1.91, 'j': 400}
+    8 trains:  31.50 a minute (sd 0.35), 10.84 per 1000 tiles,  10.1 s a trip (longest 27), held 4%, idle 0.1, stuck 0, no path 0
+    9 trains:  32.81 a minute (sd 0.98), 11.29 per 1000 tiles,  10.7 s a trip (longest 24), held 7%, idle 0.5, stuck 0, no path 0
+b12s2 c3 w1 [blocks12s2] track 2747 signals 180 (chain 98) mean way 219 through a station 0/72 none 0 {'area': 145924, 'spare': 1.77, 'j': 375}
+    8 trains:  30.56 a minute (sd 0.26), 11.12 per 1000 tiles,  10.6 s a trip (longest 28), held 9%, idle 0.1, stuck 0, no path 0
+    9 trains:  31.56 a minute (sd 0.26), 11.49 per 1000 tiles,  10.9 s a trip (longest 32), held 11%, idle 0.6, stuck 0, no path 0
+b24s2 c2 [blocks24s2] track 8607 signals 550 (chain 224) mean way 436 through a station 0/288 none 0 {'area': 327816, 'spare': 1.9, 'j': 682}
+   18 trains:  56.44 a minute (sd 0.45),  6.55 per 1000 tiles,  13.7 s a trip (longest 32), held 3%, idle 0.4, stuck 0, no path 0
+   20 trains:  55.31 a minute (sd 0.98),  6.43 per 1000 tiles,  13.6 s a trip (longest 42), held 4%, idle 2.9, stuck 0, no path 0
+b24s2 c3 w1 [blocks24s2] track 7676 signals 486 (chain 218) mean way 371 through a station 0/288 none 0 {'area': 300756, 'spare': 1.74, 'j': 576}
+   18 trains:  47.69 a minute (sd 0.27),  6.21 per 1000 tiles,  16.8 s a trip (longest 61), held 19%, idle 0.6, stuck 0, no path 0
+   20 trains:  49.25 a minute (sd 0.35),  6.42 per 1000 tiles,  15.7 s a trip (longest 71), held 16%, idle 3.0, stuck 0, no path 0
+R24s1 c3 u9 [rough24s1] track 7906 signals 386 (chain 219) mean way 327 through a station 2/288 none 0 {'roads': 19, 'dead_ends': 3, 'H': [28, 120, 232, 396]}
+   18 trains:  35.88 a minute (sd 12.90),  4.54 per 1000 tiles,  18.1 s a trip (longest 194), held 46%, idle 0.7, stuck 10, no path 0
+   20 trains:  34.69 a minute (sd 0.27),  4.38 per 1000 tiles,  16.1 s a trip (longest 69), held 45%, idle 4.0, stuck 0, no path 0
+R24s2 c3 u9 [rough24s2] track 8550 signals 434 (chain 223) mean way 365 through a station 16/288 none 0 {'roads': 18, 'dead_ends': 1, 'H': [-2, 114, 228, 358]}
+   18 trains:  38.50 a minute (sd 0.17),  4.50 per 1000 tiles,  21.2 s a trip (longest 100), held 39%, idle 1.0, stuck 0, no path 0
+   20 trains:  36.31 a minute (sd 0.27),  4.25 per 1000 tiles,  21.1 s a trip (longest 93), held 37%, idle 4.3, stuck 0, no path 0
+== python3.12 lab.py trains=18 'b24s2 c3 w9'
+b24s2 c3 w9 [blocks24s2] track 7925 signals 488 (chain 224) mean way 349 through a station 0/288 none 0 {'area': 306176, 'spare': 1.78, 'j': 558}
+   18 trains:  60.00 a minute (sd 1.58),  7.57 per 1000 tiles,  12.5 s a trip (longest 36), held 5%, idle 0.5, stuck 0, no path 0
+== python3.12 lab.py seeds=1 trains=38 'b48s2 c2' 'b48s2 c4 w9' 'R48s2 c4 u9' Y48
+b48s2 c2 [blocks48s2] track 19730 signals 1278 (chain 462) mean way 730 through a station 24/1152 none 0 {'area': 703472, 'spare': 2.02, 'j': 1181}
+   38 trains:  90.88 a minute (sd 0.00),  4.61 per 1000 tiles,  19.6 s a trip (longest 52), held 4%, idle 0.8, stuck 0, no path 0
+b48s2 c4 w9 [blocks48s2] track 18667 signals 1142 (chain 474) mean way 514 through a station 0/1152 none 0 {'area': 673164, 'spare': 1.93, 'j': 813}
+   38 trains:  94.75 a minute (sd 0.00),  5.08 per 1000 tiles,  18.5 s a trip (longest 50), held 8%, idle 1.0, stuck 0, no path 0
+== python3.12 t_long.py 40 "G24 t2:18" "G24 t2:22"
+G24 t2           18 trains, 40 min: 55.08 a minute, longest trip 34 s, stuck 0
+G24 t2           22 trains, 40 min: 27.18 a minute, longest trip 20 s, stuck 0
+== python3.12 lab.py seeds=1 trains=38 Y48
+Y48 [even48] track 14653 signals 904 (chain 576) mean way 531 through a station 0/1152 none 0
+   38 trains:  85.25 a minute (sd 0.00),  5.82 per 1000 tiles,  20.8 s a trip (longest 104), held 19%, idle 1.7, stuck 0, no path 0
+== python3.12 t_long.py 40 "G48 t2:40"
+G48 t2           40 trains, 40 min: 88.88 a minute, longest trip 58 s, stuck 0
+== python3.12 t_long.py 40 "b48s1 c4 w9:38"
+b48s1 c4 w9      38 trains, 40 min: 91.6 a minute, longest trip 52 s, stuck 0
+== python3.12 t_long.py 30 'e24 all, 3 passing:14:1' 'e24 all, 3 passing:14:2' 'e24kiss:18:1' 'e24kiss:18:2' 'e24 near+over:14:1' 'e24 near+over:14:2'
+e24 all, 3 passing 14 trains, 30 min: 24.93 a minute, longest trip 324 s, stuck 0
+e24 all, 3 passing 14 trains, 30 min: 24.1 a minute, longest trip 188 s, stuck 0
+e24kiss          18 trains, 30 min: 41.03 a minute, longest trip 68 s, stuck 0
+e24kiss          18 trains, 30 min: 40.53 a minute, longest trip 68 s, stuck 0
+e24 near+over    14 trains, 30 min: 35.3 a minute, longest trip 710 s, stuck 2
+e24 near+over    14 trains, 30 min: 33.13 a minute, longest trip 38 s, stuck 4
+== python3.12 final.py 12 Y6
+Y6             even6          4 trains   20.2 a minute (sd 0.8) track 1539 signals 94 per1000 13.16 secs 6.6 held 0% idle 0.1 stuck 0 spare - lock {'0': None, '100': None, '1000': 6}
+E12 q40        even12         9 trains   32.3 a minute (sd 0.3) track 2910 signals 170 per1000 11.08 secs 10.1 held 13% idle 0.7 stuck 0 spare - lock {'0': 6, '100': 6, '1000': 6}
+Y12            even12         9 trains   34.6 a minute (sd 0.7) track 3759 signals 236 per1000 9.20 secs 9.5 held 3% idle 0.6 stuck 0 spare - lock {'0': 6, '100': 6, '1000': 6}
+b12s1 c2       blocks12s1     9 trains   34.9 a minute (sd 1.1) track 3440 signals 222 per1000 10.15 secs 9.8 held 3% idle 0.4 stuck 0 spare 1.85 lock {'0': None, '100': None, '1000': None}
+b12s2 c2       blocks12s2     9 trains   34.5 a minute (sd 0.4) track 3544 signals 240 per1000 9.75 secs 9.9 held 3% idle 0.4 stuck 0 spare 1.86 lock {'0': None, '100': None, '1000': None}
+R12s1 c2 seed 1 cost 309 through a station 0
+R12s1 c2       rough12s1      9 trains   33.5 a minute (sd 0.3) track 3659 signals 184 per1000 9.15 secs 10.0 held 11% idle 0.7 stuck 0 spare - lock {'0': None, '100': None, '1000': None}
+R12s2 c2 seed 1 cost 305 through a station 0
+R12s2 c2       rough12s2      9 trains   34.5 a minute (sd 0.6) track 4039 signals 216 per1000 8.54 secs 9.8 held 4% idle 0.5 stuck 0 spare - lock {'0': None, '100': None, '1000': None}
+== python3.12 final.py 24
+Y24            even24        18 trains   57.5 a minute (sd 1.1) track 7177 signals 436 per1000 8.01 secs 13.1 held 8% idle 0.7 stuck 0 spare - lock {'0': None, '100': 6, '1000': 6}
+G24 t2         even24        18 trains   59.7 a minute (sd 0.7) track 10609 signals 832 per1000 5.63 secs 12.7 held 3% idle 0.4 stuck 0 spare - lock {'0': 8, '100': 8, '1000': 8}
+b24s1 c2       blocks24s1    18 trains   58.4 a minute (sd 0.3) track 8371 signals 544 per1000 6.98 secs 12.9 held 3% idle 0.5 stuck 0 spare 1.86 lock {'0': None, '100': None, '1000': None}
+b24s2 c2       blocks24s2    18 trains   56.6 a minute (sd 1.3) track 8607 signals 550 per1000 6.58 secs 13.4 held 4% idle 0.5 stuck 0 spare 1.9 lock {'0': None, '100': None, '1000': None}
+b24s1 c3 w9    blocks24s1    18 trains   57.3 a minute (sd 0.5) track 8032 signals 496 per1000 7.13 secs 13.4 held 7% idle 0.5 stuck 0 spare 1.88 lock {'0': 10, '100': 10, '1000': 10}
+b24s2 c3 w9    blocks24s2    18 trains   60.1 a minute (sd 0.3) track 7925 signals 488 per1000 7.58 secs 12.6 held 5% idle 0.4 stuck 0 spare 1.78 lock {'0': 10, '100': 10, '1000': 10}
+== python3.12 final.py R24; python3.12 t_long.py 40 'R24s1 c3 w9:18' 'R24s2 c3 w2:18' 'b24s1 c3 w9:20'
+R24s1 c3 w9    rough24s1     18 trains   51.0 a minute (sd 1.3) track 8363 signals 424 per1000 6.10 secs 15.4 held 18% idle 0.8 stuck 0 spare - lock {'0': 8, '100': 8, '1000': 8}
+R24s2 c3 w2    rough24s2     18 trains   49.8 a minute (sd 1.4) track 9300 signals 448 per1000 5.35 secs 15.7 held 20% idle 0.8 stuck 0 spare - lock {'0': 5, '100': 5, '1000': 5}
+R24s1 c3 w9      18 trains, 40 min: 49.75 a minute, longest trip 48 s, stuck 0
+R24s2 c3 w2      18 trains, 40 min: 50.5 a minute, longest trip 68 s, stuck 0
+b24s1 c3 w9      20 trains, 40 min: 43.7 a minute, longest trip 38 s, stuck 0
+== python3.12 final.py 'R24s1 c3 w2'
+R24s1 c3 w2    rough24s1     18 trains   51.2 a minute (sd 0.8) track 8565 signals 436 per1000 5.98 secs 15.2 held 16% idle 0.8 stuck 0 spare - lock {'0': 13, '100': 13, '1000': 13}
+== python3.12 final.py 48
+Y48            even48        38 trains   85.5 a minute (sd 1.0) track 14653 signals 904 per1000 5.83 secs 20.8 held 19% idle 1.3 stuck 0 spare - lock {'0': 6, '100': 6, '1000': 6}
+G48 t2         even48        40 trains  104.5 a minute (sd 2.2) track 21577 signals 1756 per1000 4.84 secs 16.6 held 5% idle 2.2 stuck 0 spare - lock {'0': 8, '100': 8, '1000': 8}
+b48s1 c2       blocks48s1    38 trains   91.5 a minute (sd 0.5) track 19054 signals 1262 per1000 4.80 secs 19.3 held 5% idle 0.9 stuck 0 spare 1.91 lock {'0': None, '100': None, '1000': None}
+b48s2 c2       blocks48s2    38 trains   89.5 a minute (sd 0.7) track 19730 signals 1278 per1000 4.53 secs 19.9 held 5% idle 0.9 stuck 0 spare 2.02 lock {'0': None, '100': None, '1000': None}
+b48s1 c4 w9    blocks48s1    38 trains   95.3 a minute (sd 2.8) track 18319 signals 1138 per1000 5.20 secs 18.2 held 8% idle 1.0 stuck 0 spare 2.02 lock {'0': 9, '100': 9, '1000': 9}
+b48s2 c4 w9    blocks48s2    38 trains   94.9 a minute (sd 1.6) track 18667 signals 1142 per1000 5.08 secs 18.4 held 8% idle 1.0 stuck 0 spare 1.93 lock {'0': 11, '100': 11, '1000': 11}
+== python3.12 lab.py seeds=1,2 trains=32,38 'R48s2 c4 w3 a1'
+R48s2 c4 w3 a1 [rough48s2] track 18377 signals 870 (chain 563) mean way 530 through a station 0/1152 none 0 {'roads': 40, 'dead_ends': 1, 'H': [24, 108, 242, 358, 562]}
+   32 trains:  49.50 a minute (sd 1.41),  2.70 per 1000 tiles,  33.4 s a trip (longest 342), held 47%, idle 0.1, stuck 0, no path 0
+   38 trains:  36.75 a minute (sd 14.14),  2.00 per 1000 tiles,  52.8 s a trip (longest 442), held 65%, idle 0.8, stuck 1, no path 0
+== python3.12 lab.py trains=18 'E24 o0' 'E24' 'E24 o8' 'E24 o12' 'E24 o20' 'E24 o26'
+E24 o0 [even24] track 6718 signals 408 (chain 210) mean way 377 through a station 48/288 none 0
+   18 trains:  43.94 a minute (sd 0.97),  6.54 per 1000 tiles,  18.9 s a trip (longest 61), held 20%, idle 0.6, stuck 0, no path 0
+E24 [even24] track 6726 signals 424 (chain 226) mean way 376 through a station 48/288 none 0
+   18 trains:  49.31 a minute (sd 0.80),  7.33 per 1000 tiles,  15.9 s a trip (longest 58), held 14%, idle 0.7, stuck 0, no path 0
+E24 o8 [even24] track 6734 signals 406 (chain 218) mean way 376 through a station 48/288 none 0
+   18 trains:  48.25 a minute (sd 1.60),  7.17 per 1000 tiles,  16.4 s a trip (longest 43), held 14%, idle 0.8, stuck 0, no path 0
+E24 o12 [even24] track 6742 signals 394 (chain 206) mean way 376 through a station 48/288 none 0
+   18 trains:  42.25 a minute (sd 1.77),  6.27 per 1000 tiles,  19.1 s a trip (longest 111), held 23%, idle 0.9, stuck 0, no path 0
+E24 o20 [even24] track 6758 signals 372 (chain 194) mean way 375 through a station 48/288 none 0
+   18 trains:  44.38 a minute (sd 2.12),  6.56 per 1000 tiles,  17.9 s a trip (longest 67), held 21%, idle 0.9, stuck 0, no path 0
+E24 o26 [even24] track 6847 signals 376 (chain 198) mean way 355 through a station 24/288 none 0
+   18 trains:  40.88 a minute (sd 0.18),  5.97 per 1000 tiles,  18.8 s a trip (longest 70), held 28%, idle 1.6, stuck 0, no path 0
+== python3.12 final.py 'R48s2'
+R48s2 c4 w3 a1 rough48s2     32 trains   54.2 a minute (sd 10.6) track 18377 signals 870 per1000 2.95 secs 27.7 held 43% idle 0.1 stuck 9 spare - lock {'0': 7, '100': 7, '1000': 7}
+== python3.12 t_long.py 40 'Y12:9' 'Y24:18' 'E12 q40:9'
+Y12              9 trains, 40 min: 31.35 a minute, longest trip 24 s, stuck 0
+Y24              18 trains, 40 min: 52.85 a minute, longest trip 46 s, stuck 0
+E12 q40          9 trains, 40 min: 27.45 a minute, longest trip 184 s, stuck 0
+== python3.12 t_long.py 40 'Y48:38'
+Y48              38 trains, 40 min: 80.95 a minute, longest trip 82 s, stuck 0
+== python3.12 lab.py trains=18 S24 'S24 o8 n2'; python3.12 lab.py seeds=1,2 trains=38 holds=5 S48 'S48 r1' 'S48 o8 n2'
+S24 [even24] track 7620 signals 592 (chain 394) mean way 364 through a station 0/288 none 0
+   18 trains:  55.25 a minute (sd 2.31),  7.25 per 1000 tiles,  13.9 s a trip (longest 45), held 10%, idle 0.6, stuck 0, no path 0
+S24 o8 n2 [even24] track 7719 signals 580 (chain 392) mean way 335 through a station 0/288 none 0
+   18 trains:  53.94 a minute (sd 1.33),  6.99 per 1000 tiles,  14.1 s a trip (longest 46), held 14%, idle 0.9, stuck 0, no path 0
+S48 [even48] track 12927 signals 1004 (chain 698) mean way 505 through a station 0/1152 none 0
+   38 trains:  77.19 a minute (sd 1.32),  5.97 per 1000 tiles,  23.1 s a trip (longest 86), held 26%, idle 1.5, stuck 0, no path 0
+   held at [(('h1_2', 'j1_336'), 190), (('h1_5', 'j1_528'), 184), (('h1_4', 'j1_432'), 166), (('h1_3', 'j1_336'), 151), (('h1_4', 'j1_528'), 149)]
+S48 r1 [even48] track 11255 signals 880 (chain 634) mean way 525 through a station 0/1152 none 0
+   38 trains:  59.38 a minute (sd 2.30),  5.28 per 1000 tiles,  31.1 s a trip (longest 148), held 39%, idle 2.3, stuck 0, no path 0
+   held at [(('h1_2', 'h1_2'), 315), (('h1_1', 'h1_1'), 255), (('h1_3', 'h1_3'), 250), (('h0_3', 'h0_3'), 242), (('h1_3', 'j1_336'), 211)]
+S48 o8 n2 [even48] track 13053 signals 986 (chain 694) mean way 480 through a station 0/1152 none 0
+   38 trains:  73.31 a minute (sd 0.44),  5.62 per 1000 tiles,  24.1 s a trip (longest 122), held 30%, idle 2.4, stuck 0, no path 0
+   held at [(('h1_4', 'j1_432'), 200), (('h2_3', 'h2_3'), 171), (('h1_1', 'j1_240'), 170), (('h0_4', 'h0_4'), 167), (('h1_5', 'j1_528'), 166)]
+== python3.12 t_long.py 30 'e24 near+over, 3 passing:18:1' 'R24s1 c3 u9:18:1' 'R24s1 c3 u9:18:2'
+e24 near+over, 3 passing 18 trains, 30 min: 13.27 a minute, longest trip 468 s, stuck 0
+R24s1 c3 u9      18 trains, 30 min: 46.03 a minute, longest trip 72 s, stuck 0
+R24s1 c3 u9      18 trains, 30 min: 41.73 a minute, longest trip 84 s, stuck 0
+== python3.12 final.py 'S24' 'S48'
+S24 o8 n2      even24        18 trains   55.6 a minute (sd 0.4) track 7719 signals 580 per1000 7.20 secs 13.3 held 11% idle 1.0 stuck 0 spare - lock {'0': None, '100': None, '1000': 6}
+S48 o8 n2      even48        38 trains   74.8 a minute (sd 1.5) track 13053 signals 986 per1000 5.72 secs 23.6 held 30% idle 2.1 stuck 0 spare - lock {'0': None, '100': None, '1000': 6}
+== python3.12 t_long.py 25 'R48s2 c4 w3 a1:32:11' 'R48s2 c4 w3 a1:32:12' 'R48s2 c4 w3 a1:32:13'
+R48s2 c4 w3 a1   32 trains, 25 min: 50.12 a minute, longest trip 240 s, stuck 0
+R48s2 c4 w3 a1   32 trains, 25 min: 58.76 a minute, longest trip 178 s, stuck 0
+R48s2 c4 w3 a1   32 trains, 25 min: 55.76 a minute, longest trip 240 s, stuck 0
+== python3.12 t_long.py 40 "b48s1 c4:38"
+b48s1 c4         38 trains, 40 min: 93.0 a minute, longest trip 58 s, stuck 0
+== python3.12 t_long.py 25 --each 'R48s2 c4 w3 a1:32:13' 'E24 r1 q40:18:2'
+R48s2 c4 w3 a1   32 trains, 25 min: 46.6 a minute, longest trip 413 s, stuck 0
+E24 r1 q40       18 trains, 25 min: 10.08 a minute, longest trip 600 s, stuck 9
+== python3.12 final.py '=b48s1 c4'
+b48s1 c4       blocks48s1    38 trains   98.9 a minute (sd 2.5) track 16424 signals 1068 per1000 6.02 secs 17.5 held 9% idle 1.0 stuck 0 spare 1.97 lock {'0': 4, '100': 4, '1000': 4}
+== python3.12 lab.py trains=18 'D24 o4 n1' 'D24 o4 n2' 'G24 t2 q40' 'b24s1 c4 w1' 'b24s1 c5 w1'
+D24 o4 n1 [even24] track 6925 signals 432 (chain 256) mean way 341 through a station 0/288 none 0
+   18 trains:  47.94 a minute (sd 1.86),  6.92 per 1000 tiles,  16.4 s a trip (longest 53), held 19%, idle 1.0, stuck 0, no path 0
+D24 o4 n2 [even24] track 7509 signals 386 (chain 210) mean way 326 through a station 0/288 none 0
+   18 trains:  34.62 a minute (sd 0.53),  4.61 per 1000 tiles,  23.8 s a trip (longest 84), held 36%, idle 1.4, stuck 0, no path 0
+G24 t2 q40 [even24] track 9809 signals 752 (chain 486) mean way 346 through a station 0/288 none 0
+   18 trains:  61.56 a minute (sd 0.26),  6.28 per 1000 tiles,  12.1 s a trip (longest 32), held 3%, idle 0.5, stuck 0, no path 0
+b24s1 c4 w1 [blocks24s1] track 7136 signals 448 (chain 212) mean way 354 through a station 0/288 none 0 {'area': 343344, 'spare': 2.15, 'j': 559}
+   18 trains:  42.38 a minute (sd 0.71),  5.94 per 1000 tiles,  19.6 s a trip (longest 103), held 29%, idle 0.6, stuck 0, no path 0
+b24s1 c5 w1 [blocks24s1] track 6639 signals 422 (chain 216) mean way 368 through a station 56/288 none 0 {'area': 360836, 'spare': 2.26, 'j': 553}
+   18 trains:  48.69 a minute (sd 0.80),  7.33 per 1000 tiles,  16.4 s a trip (longest 54), held 14%, idle 0.6, stuck 0, no path 0
+== python3.12 final.py R12 R24 R48
+R12s1 c2       rough12s1      9 trains   31.9 a minute (sd 2.0) track 3659 signals 196 per1000 8.71 secs 10.4 held 13% idle 0.8 stuck 0 spare - lock {'0': None, '100': None, '1000': None}
+R12s2 c2       rough12s2      9 trains   35.0 a minute (sd 0.4) track 4039 signals 228 per1000 8.67 secs 9.7 held 3% idle 0.5 stuck 0 spare - lock {'0': None, '100': None, '1000': None}
+R24s2 c3 w2    rough24s2     18 trains   47.6 a minute (sd 1.4) track 9300 signals 480 per1000 5.11 secs 16.5 held 21% idle 1.0 stuck 0 spare - lock {'0': 5, '100': 5, '1000': 5}
+R24s1 c3 w2    rough24s1     18 trains   51.0 a minute (sd 1.4) track 8565 signals 482 per1000 5.95 secs 15.4 held 17% idle 0.7 stuck 0 spare - lock {'0': 13, '100': 13, '1000': 13}
+R48s2 c4 w3 a1 rough48s2     32 trains   58.5 a minute (sd 4.2) track 18377 signals 932 per1000 3.18 secs 27.5 held 36% idle 0.1 stuck 0 spare - lock {'0': 7, '100': 7, '1000': 7}
+== python3.12 lab.py trains=18 'D24' 'D24 o4' 'e24 all+over' 'e24 near+over' 'e24 near+over, 3 passing' 'e24 all, 3 passing'
+D24 [even24] track 7337 signals 434 (chain 254) mean way 330 through a station 0/288 none 0
+   18 trains:  39.00 a minute (sd 1.58),  5.31 per 1000 tiles,  21.8 s a trip (longest 71), held 29%, idle 0.6, stuck 0, no path 0
+D24 o4 [even24] track 7350 signals 468 (chain 292) mean way 330 through a station 0/288 none 0
+   18 trains:  46.63 a minute (sd 1.06),  6.35 per 1000 tiles,  16.9 s a trip (longest 51), held 19%, idle 1.1, stuck 0, no path 0
+e24 all+over [even24] track 7491 signals 388 (chain 208) mean way 330 through a station 0/288 none 0
+   18 trains:  34.81 a minute (sd 1.15),  4.65 per 1000 tiles,  24.9 s a trip (longest 82), held 35%, idle 0.8, stuck 0, no path 0
+e24 near+over [even24] track 6681 signals 378 (chain 198) mean way 392 through a station 120/288 none 0
+   18 trains:  46.69 a minute (sd 11.41),  6.98 per 1000 tiles,  13.8 s a trip (longest 84), held 25%, idle 1.2, stuck 6, no path 0
+e24 near+over, 3 passing [even24] track 7795 signals 358 (chain 268) mean way 565 through a station 0/288 none 0
+   18 trains:  12.82 a minute (sd 1.32),  1.64 per 1000 tiles,  61.2 s a trip (longest 548), held 71%, idle 3.3, stuck 2, no path 0
+e24 all, 3 passing [even24] track 8645 signals 428 (chain 338) mean way 330 through a station 0/288 none 0
+   18 trains:  23.94 a minute (sd 0.26),  2.77 per 1000 tiles,  30.1 s a trip (longest 237), held 58%, idle 3.9, stuck 0, no path 0
+== python3.12 t_long.py 30 --each 'e24 near+over:14:1' 'e24 near+over:14:2' 'e24 near+over:18:1' 'D24 o4:18:1'
+e24 near+over    14 trains, 30 min: 38.7 a minute, longest trip 45 s, stuck 4
+e24 near+over    14 trains, 30 min: 43.77 a minute, longest trip 34 s, stuck 4
+e24 near+over    18 trains, 30 min: 39.97 a minute, longest trip 84 s, stuck 8
+D24 o4           18 trains, 30 min: 46.93 a minute, longest trip 49 s, stuck 0
+== python3.12 t_long.py 30 --each 'Y6:4:11' 'E12 q40:9:11' 'Y12:9:11' 'b12s1 c2:9:11' 'b12s2 c2:9:11' 'R12s1 c2:9:11' 'R12s2 c2:9:11'
+Y6               4 trains, 30 min: 20.43 a minute, longest trip 13 s, stuck 0
+E12 q40          9 trains, 30 min: 32.47 a minute, longest trip 34 s, stuck 0
+Y12              9 trains, 30 min: 34.43 a minute, longest trip 23 s, stuck 0
+b12s1 c2         9 trains, 30 min: 35.3 a minute, longest trip 26 s, stuck 0
+b12s2 c2         9 trains, 30 min: 34.6 a minute, longest trip 22 s, stuck 0
+R12s1 c2         9 trains, 30 min: 31.83 a minute, longest trip 29 s, stuck 0
+R12s2 c2         9 trains, 30 min: 35.17 a minute, longest trip 20 s, stuck 0
+== python3.12 t_long.py 30 --each 'Y24:18:11' 'G24 t2:18:11' 'b24s1 c2:18:11'
+Y24              18 trains, 30 min: 57.43 a minute, longest trip 40 s, stuck 0
+G24 t2           18 trains, 30 min: 59.93 a minute, longest trip 37 s, stuck 0
+b24s1 c2         18 trains, 30 min: 58.13 a minute, longest trip 35 s, stuck 0
+== python3.12 t_long.py 30 --each 'b24s2 c2:18:11' 'b24s1 c3 w9:18:11' 'b24s2 c3 w9:18:11'
+b24s2 c2         18 trains, 30 min: 56.97 a minute, longest trip 44 s, stuck 0
+b24s1 c3 w9      18 trains, 30 min: 58.0 a minute, longest trip 39 s, stuck 0
+b24s2 c3 w9      18 trains, 30 min: 59.87 a minute, longest trip 36 s, stuck 0
+== python3.12 t_long.py 30 --each 'R24s2 c3 w2:18:11' 'R24s1 c3 w2:18:11' 'S24 o8 n2:18:11'
+R24s2 c3 w2      18 trains, 30 min: 49.1 a minute, longest trip 88 s, stuck 0
+R24s1 c3 w2      18 trains, 30 min: 52.43 a minute, longest trip 56 s, stuck 0
+S24 o8 n2        18 trains, 30 min: 55.5 a minute, longest trip 42 s, stuck 0
+== python3.12 t_long.py 30 --each 'Y48:38:11' 'G48 t2:40:11'
+Y48              38 trains, 30 min: 84.5 a minute, longest trip 93 s, stuck 0
+G48 t2           40 trains, 30 min: 103.87 a minute, longest trip 51 s, stuck 0
+== python3.12 t_long.py 30 --each 'b48s1 c2:38:11' 'b48s2 c2:38:11'
+b48s1 c2         38 trains, 30 min: 91.57 a minute, longest trip 64 s, stuck 0
+b48s2 c2         38 trains, 30 min: 89.6 a minute, longest trip 66 s, stuck 0
+== python3.12 t_long.py 30 --each 'b48s1 c4 w9:38:11' 'b48s2 c4 w9:38:11'
+b48s1 c4 w9      38 trains, 30 min: 95.87 a minute, longest trip 61 s, stuck 0
+b48s2 c4 w9      38 trains, 30 min: 94.97 a minute, longest trip 55 s, stuck 0
+== python3.12 t_long.py 30 --each 'R48s2 c4 w3 a1:32:11' 'S48 o8 n2:38:11'
+R48s2 c4 w3 a1   32 trains, 30 min: 54.5 a minute, longest trip 214 s, stuck 0
+S48 o8 n2        38 trains, 30 min: 74.2 a minute, longest trip 183 s, stuck 0
+== python3.12 final.py 'R48s1'
+R48s1 c5 w3 a2 rough48s1     32 trains   64.2 a minute (sd 5.9) track 17870 signals 930 per1000 3.60 secs 25.1 held 33% idle 0.0 stuck 0 spare - lock {'0': 4, '100': 4, '1000': 4}
+== python3.12 t_long.py 30 --each 'b48s1 c4:38:11' 'R48s1 c5 w3 a2:32:11'
+b48s1 c4         38 trains, 30 min: 98.73 a minute, longest trip 58 s, stuck 0
+R48s1 c5 w3 a2   32 trains, 30 min: 62.07 a minute, longest trip 236 s, stuck 0
+== python3.12 t_joint.py 4
+2 copies of each, 5.0 min measured after 2 min; build ok
+  T, far turns under the near track  trains/min  30.4 (sd 0.6, 30.0-30.8); a way in has a train before it  61%, one standing  13%; inside 1.35, most 3; stood inside 0, hurt 0; trains standing 56%
+  T, every turn                      trains/min  35.2 (sd 1.4, 34.2-36.2); a way in has a train before it  51%, one standing  13%; inside 0.58, most 2; stood inside 0, hurt 0; trains standing 45%
+  T, near turns                      trains/min  32.0 (sd 0.6, 31.6-32.4); a way in has a train before it  56%, one standing  12%; inside 0.74, most 2; stood inside 0, hurt 0; trains standing 30%
+ROW {"joint": "T, far turns under the near track", "along": 4.0, "wide": 82, "high": 21, "routes": 6, "pairs": 15, "track_allows": 5, "together": 5, "both_lanes": true, "signals": 4, "track": 306, "a_minute": 30.4, "sd": 0.6}
+ROW {"joint": "T, every turn", "along": 4.0, "wide": 26, "high": 17, "routes": 6, "pairs": 15, "track_allows": 3, "together": 3, "both_lanes": true, "signals": 2, "track": 133, "a_minute": 35.2, "sd": 1.4}
+ROW {"joint": "T, near turns", "along": 4.0, "wide": 26, "high": 17, "routes": 4, "pairs": 6, "track_allows": 3, "together": 3, "both_lanes": true, "signals": 0, "track": 91, "a_minute": 32.0, "sd": 0.6}
+2 copies of each, 5.0 min measured after 2 min; build ok
+  T, far turns                       trains/min  33.8 (sd 0.6, 33.4-34.2); a way in has a train before it  44%, one standing   7%; inside 0.73, most 2; stood inside 0, hurt 0; trains standing 38%
+  T, in near, out far                trains/min  30.4 (sd 0.0, 30.4-30.4); a way in has a train before it  23%, one standing   1%; inside 0.46, most 2; stood inside 0, hurt 0; trains standing 62%
+  cross, every turn and over         trains/min  22.6 (sd 0.6, 22.2-23.0); a way in has a train before it  49%, one standing  25%; inside 0.45, most 1; stood inside 0, hurt 0; trains standing 62%
+ROW {"joint": "T, far turns", "along": 4.0, "wide": 26, "high": 17, "routes": 4, "pairs": 6, "track_allows": 1, "together": 1, "both_lanes": true, "signals": 2, "track": 95, "a_minute": 33.8, "sd": 0.6}
+ROW {"joint": "T, in near, out far", "along": 4.0, "wide": 26, "high": 17, "routes": 4, "pairs": 6, "track_allows": 2, "together": 2, "both_lanes": true, "signals": 1, "track": 95, "a_minute": 30.4, "sd": 0.0}
+ROW {"joint": "cross, every turn and over", "along": 4.0, "wide": 26, "high": 30, "routes": 12, "pairs": 66, "track_allows": 15, "together": 0, "both_lanes": false, "signals": 0, "track": 236, "a_minute": 22.6, "sd": 0.6}
+2 copies of each, 5.0 min measured after 2 min; build ok
+  cross, every turn                  trains/min  18.2 (sd 0.6, 17.8-18.6); a way in has a train before it  50%, one standing  30%; inside 0.36, most 1; stood inside 0, hurt 0; trains standing 71%
+  cross, near and over               trains/min  39.1 (sd 1.0, 38.4-39.8); a way in has a train before it  39%, one standing   7%; inside 0.63, most 2; stood inside 0, hurt 0; trains standing 53%
+  cross, near turns                  trains/min  30.3 (sd 7.2, 25.2-35.4); a way in has a train before it  47%, one standing  16%; inside 0.68, most 2; stood inside 0, hurt 0; trains standing 50%
+ROW {"joint": "cross, every turn", "along": 4.0, "wide": 26, "high": 30, "routes": 10, "pairs": 45, "track_allows": 15, "together": 8, "both_lanes": false, "signals": 10, "track": 214, "a_minute": 18.2, "sd": 0.6}
+ROW {"joint": "cross, near and over", "along": 4.0, "wide": 26, "high": 30, "routes": 8, "pairs": 28, "track_allows": 9, "together": 9, "both_lanes": true, "signals": 2, "track": 159, "a_minute": 39.1, "sd": 1.0}
+ROW {"joint": "cross, near turns", "along": 4.0, "wide": 26, "high": 30, "routes": 6, "pairs": 15, "track_allows": 9, "together": 9, "both_lanes": true, "signals": 0, "track": 129, "a_minute": 30.3, "sd": 7.2}
+2 copies of each, 5.0 min measured after 2 min; build ok
+  cross, over only                   trains/min  32.4 (sd 0.0, 32.4-32.4); a way in has a train before it  54%, one standing  11%; inside 0.81, most 2; stood inside 0, hurt 0; trains standing 45%
+  4 apart, every turn                trains/min  27.5 (sd 1.6, 26.4-28.6); a way in has a train before it  49%, one standing  19%; inside 0.76, most 2; stood inside 0, hurt 0; trains standing 51%
+  8 apart, every turn                trains/min  26.8 (sd 7.4, 21.6-32.0); a way in has a train before it  49%, one standing  21%; inside 1.34, most 3; stood inside 83, hurt 0; trains standing 53%
+ROW {"joint": "cross, over only", "along": 4.0, "wide": 26, "high": 30, "routes": 4, "pairs": 6, "track_allows": 1, "together": 1, "both_lanes": true, "signals": 2, "track": 82, "a_minute": 32.4, "sd": 0.0}
+ROW {"joint": "4 apart, every turn", "along": 4.0, "wide": 30, "high": 30, "routes": 10, "pairs": 45, "track_allows": 15, "together": 15, "both_lanes": true, "signals": 14, "track": 222, "a_minute": 27.5, "sd": 1.6}
+ROW {"joint": "8 apart, every turn", "along": 4.0, "wide": 34, "high": 30, "routes": 10, "pairs": 45, "track_allows": 15, "together": 15, "both_lanes": true, "signals": 12, "track": 230, "a_minute": 26.8, "sd": 7.4}
+2 copies of each, 5.0 min measured after 2 min; build ok
+  12 apart, every turn               trains/min  16.9 (sd 3.5, 14.4-19.4); a way in has a train before it  49%, one standing  30%; inside 1.77, most 3; stood inside 200, hurt 0; trains standing 69%
+  16 apart, every turn               trains/min  26.4 (sd 5.4, 22.6-30.2); a way in has a train before it  50%, one standing  22%; inside 1.76, most 3; stood inside 128, hurt 0; trains standing 56%
+  22 apart, every turn and over      trains/min  22.4 (sd 2.8, 20.4-24.4); a way in has a train before it  48%, one standing  24%; inside 1.93, most 3; stood inside 152, hurt 0; trains standing 60%
+ROW {"joint": "12 apart, every turn", "along": 4.0, "wide": 38, "high": 30, "routes": 10, "pairs": 45, "track_allows": 14, "together": 8, "both_lanes": false, "signals": 9, "track": 238, "a_minute": 16.9, "sd": 3.5}
+ROW {"joint": "16 apart, every turn", "along": 4.0, "wide": 42, "high": 30, "routes": 10, "pairs": 45, "track_allows": 14, "together": 12, "both_lanes": true, "signals": 6, "track": 246, "a_minute": 26.4, "sd": 5.4}
+ROW {"joint": "22 apart, every turn and over", "along": 4.0, "wide": 48, "high": 30, "routes": 10, "pairs": 45, "track_allows": 12, "together": 12, "both_lanes": true, "signals": 6, "track": 258, "a_minute": 22.4, "sd": 2.8}
+2 copies of each, 5.0 min measured after 2 min; build ok
+  24 apart, every turn               trains/min  20.6 (sd 0.3, 20.4-20.8); a way in has a train before it  50%, one standing  27%; inside 1.96, most 4; stood inside 175, hurt 0; trains standing 61%
+ROW {"joint": "24 apart, every turn", "along": 4.0, "wide": 50, "high": 30, "routes": 10, "pairs": 45, "track_allows": 12, "together": 12, "both_lanes": true, "signals": 6, "track": 262, "a_minute": 20.6, "sd": 0.3}
+== python3.12 lab.py seeds=1 trains=66,76 holds=5 'G96 t2' 'b96s1 c6 w9'
+G96 t2 [even96] track 44295 signals 3676 (chain 2302) mean way 717 through a station 0/4608 none 0
+   66 trains: 154.50 a minute (sd 0.00),  3.49 per 1000 tiles,  20.6 s a trip (longest 59), held 5%, idle 0.0, stuck 0, no path 0
+Traceback (most recent call last):
+  File "/home/user/work/networks/bricks/lab.py", line 20, in <module>
+    lab(n, S, T, tr, seeds, float(a.get('minutes', 8)), int(a.get('holds', 0)), extra)
+  File "/home/user/work/networks/bricks/lab.py", line 9, in lab
+    q = bench.run([(S, T, n, s) for s in seeds], quiet=True, minutes=minutes); R += q; m = lambda k: st.mean(r[k] for r in q)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/work/networks/bricks/bench.py", line 95, in run
+    assert n < len(S.sites), 'as many trains as stations'; nm = f'{S.name}-{n}#{i}'; names.append(nm); o = game.build(T, nm)
+                                                                                                           ^^^^^^^^^^^^^^^^^
+  File "/home/user/work/networks/bricks/game.py", line 31, in build
+    return lua(f'''local s=game.create_surface("{name}",{{width=6000,height=3000}}); s.generate_with_lab_tiles=true
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/work/networks/bricks/game.py", line 7, in lua
+    if r.returncode or 'Error' in r.stdout: raise RuntimeError((r.stdout + r.stderr)[-900:])
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: l/fk/game/write.py", line 954, in lua
+    reply = game.lua(code)
+            ^^^^^^^^^^^^^^
+  File "/home/user/work/railport/fk-rail/fk/game/game.py", line 44, in lua
+    return self.rcon.lua(code)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/user/work/railport/fk-rail/fk/game/link.py", line 153, in lua
+    return self.command("/sc " + lua_one_line(code))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/work/railport/fk-rail/fk/game/link.py", line 148, in command
+    return self._recv()[2]
+           ^^^^^^^^^^^^
+  File "/home/user/work/railport/fk-rail/fk/game/link.py", line 138, in _recv
+    (ln,) = struct.unpack("<i", self._readn(4))
+                                ^^^^^^^^^^^^^^
+  File "/home/user/work/railport/fk-rail/fk/game/link.py", line 131, in _readn
+    chunk = self.sock.recv(n - len(buf))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: timed out
+

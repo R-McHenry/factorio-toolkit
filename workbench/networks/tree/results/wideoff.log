@@ -1,0 +1,4 @@
+# 4/4 in 84 s
+even48 even48 h48 wide off: 11077 tiles, 700 signals
+   36 trains:  83.69 trips a minute (sd 1.85, 2 runs),  7.55 per 1000 tiles,  20.5 s a trip (longest 84), held 14%, idle 0.6, stuck 0, no path 0
+   40 trains:  81.62 trips a minute (sd 0.00, 2 runs),  7.37 per 1000 tiles,  21.0 s a trip (longest 70), held 15%, idle 4.3, stuck 0, no path 0

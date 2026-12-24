@@ -1,0 +1,9 @@
+[]
+[]
+# 8/8 in 64 s
+blocks48s1 2 lines, tail 1: 9375 tiles, 543 signals, spare 1.59
+   32 trains:  50.12 trips a minute (sd 0.53, 2 runs),  5.35 per 1000 tiles,  33.0 s a trip (longest 138), held 36%, idle 0.0, stuck 0, no path 0
+   36 trains:  49.00 trips a minute (sd 2.66, 2 runs),  5.23 per 1000 tiles,  38.2 s a trip (longest 215), held 41%, idle 0.4, stuck 0, no path 0
+blocks48s1 2 lines, tail 1, fat: 9488 tiles, 506 signals, spare 1.56
+   32 trains:  54.69 trips a minute (sd 0.80, 2 runs),  5.76 per 1000 tiles,  30.3 s a trip (longest 129), held 27%, idle 0.0, stuck 0, no path 0
+   36 trains:  53.75 trips a minute (sd 1.60, 2 runs),  5.67 per 1000 tiles,  33.9 s a trip (longest 201), held 33%, idle 0.3, stuck 0, no path 0

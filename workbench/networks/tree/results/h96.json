@@ -1,0 +1,114 @@
+[
+{
+"name": "even96 h96",
+"cost": {
+"track": 16126,
+"rails": 6776,
+"signals": 1274,
+"chain": 962,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+962,
+626
+]
+},
+"scene": "even96",
+"trains": 56,
+"seed": 1,
+"trips": 76.38,
+"secs": 38.7,
+"longest": 115,
+"held": 0.21,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 4.74,
+"design": "even96 h96"
+},
+{
+"name": "even96 h96",
+"cost": {
+"track": 16126,
+"rails": 6776,
+"signals": 1274,
+"chain": 962,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+962,
+626
+]
+},
+"scene": "even96",
+"trains": 56,
+"seed": 2,
+"trips": 79.38,
+"secs": 37.5,
+"longest": 108,
+"held": 0.186,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 4.92,
+"design": "even96 h96"
+},
+{
+"name": "even96 h96",
+"cost": {
+"track": 16126,
+"rails": 6776,
+"signals": 1274,
+"chain": 962,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+962,
+626
+]
+},
+"scene": "even96",
+"trains": 64,
+"seed": 1,
+"trips": 86.38,
+"secs": 39.2,
+"longest": 148,
+"held": 0.229,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 5.36,
+"design": "even96 h96"
+},
+{
+"name": "even96 h96",
+"cost": {
+"track": 16126,
+"rails": 6776,
+"signals": 1274,
+"chain": 962,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+962,
+626
+]
+},
+"scene": "even96",
+"trains": 64,
+"seed": 2,
+"trips": 78.88,
+"secs": 43.6,
+"longest": 116,
+"held": 0.249,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 4.89,
+"design": "even96 h96"
+}
+]

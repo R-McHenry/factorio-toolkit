@@ -1,0 +1,15 @@
+e24 near+over [even24] track 6681 signals 362 (chain 182) mean way 388 through a station 120/288 none 0
+   14 trains:  43.38 a minute (sd 3.54),  6.50 per 1000 tiles,  13.1 s a trip (longest 37), held 16%, idle 0.0, stuck 2, no path 0
+   18 trains:  41.19 a minute (sd 12.64),  6.17 per 1000 tiles,  14.2 s a trip (longest 58), held 34%, idle 1.6, stuck 10, no path 0
+e24 near+over, 3 passing [even24] track 7795 signals 342 (chain 252) mean way 560 through a station 0/288 none 0
+   14 trains:  15.56 a minute (sd 0.79),  1.99 per 1000 tiles,  47.4 s a trip (longest 391), held 66%, idle 0.1, stuck 0, no path 0
+   18 trains:  12.62 a minute (sd 0.18),  1.62 per 1000 tiles,  61.2 s a trip (longest 343), held 74%, idle 2.0, stuck 5, no path 0
+e24 all, 3 passing [even24] track 8645 signals 412 (chain 322) mean way 325 through a station 0/288 none 0
+   14 trains:  26.38 a minute (sd 0.00),  3.05 per 1000 tiles,  26.6 s a trip (longest 238), held 56%, idle 0.1, stuck 1, no path 0
+   18 trains:  23.00 a minute (sd 1.41),  2.66 per 1000 tiles,  32.2 s a trip (longest 203), held 63%, idle 2.7, stuck 0, no path 0
+e24 all+over [even24] track 7491 signals 372 (chain 192) mean way 325 through a station 0/288 none 0
+   14 trains:  34.56 a minute (sd 0.97),  4.62 per 1000 tiles,  19.0 s a trip (longest 49), held 25%, idle 0.0, stuck 0, no path 0
+   18 trains:  34.94 a minute (sd 0.08),  4.67 per 1000 tiles,  24.5 s a trip (longest 68), held 34%, idle 0.9, stuck 0, no path 0
+e24 jog, 1 passing [even24] track 7948 signals 452 (chain 306) mean way 326 through a station 0/288 none 0
+   14 trains:  30.50 a minute (sd 1.95),  3.83 per 1000 tiles,  22.9 s a trip (longest 136), held 44%, idle 0.0, stuck 0, no path 0
+   18 trains:  28.56 a minute (sd 1.68),  3.59 per 1000 tiles,  26.1 s a trip (longest 123), held 51%, idle 3.3, stuck 0, no path 0

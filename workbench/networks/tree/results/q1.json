@@ -1,0 +1,2189 @@
+[
+{
+"name": "two tracks, zone in the middle",
+"cost": {
+"track": 1802,
+"rails": 676,
+"signals": 70,
+"chain": 50,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 1,
+"trips": 19.25,
+"secs": 7.6,
+"longest": 16,
+"held": 0.032,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 10.68
+},
+{
+"name": "two tracks, zone in the middle",
+"cost": {
+"track": 1802,
+"rails": 676,
+"signals": 70,
+"chain": 50,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 2,
+"trips": 18.75,
+"secs": 7.8,
+"longest": 14,
+"held": 0.041,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 10.41
+},
+{
+"name": "two tracks, zone in the middle",
+"cost": {
+"track": 1802,
+"rails": 676,
+"signals": 70,
+"chain": 50,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 3,
+"trips": 18.88,
+"secs": 7.7,
+"longest": 16,
+"held": 0.048,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 10.47
+},
+{
+"name": "two tracks, zone in the middle",
+"cost": {
+"track": 1802,
+"rails": 676,
+"signals": 70,
+"chain": 50,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 1,
+"trips": 26.88,
+"secs": 8.4,
+"longest": 23,
+"held": 0.11,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 14.91
+},
+{
+"name": "two tracks, zone in the middle",
+"cost": {
+"track": 1802,
+"rails": 676,
+"signals": 70,
+"chain": 50,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 2,
+"trips": 26.62,
+"secs": 8.5,
+"longest": 23,
+"held": 0.111,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 14.78
+},
+{
+"name": "two tracks, zone in the middle",
+"cost": {
+"track": 1802,
+"rails": 676,
+"signals": 70,
+"chain": 50,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 3,
+"trips": 27.0,
+"secs": 8.4,
+"longest": 19,
+"held": 0.097,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 14.98
+},
+{
+"name": "two tracks, zone in the middle",
+"cost": {
+"track": 1802,
+"rails": 676,
+"signals": 70,
+"chain": 50,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 1,
+"trips": 31.75,
+"secs": 9.4,
+"longest": 25,
+"held": 0.173,
+"idle": 0.38,
+"stuck": 0,
+"nopath": 0,
+"per1000": 17.62
+},
+{
+"name": "two tracks, zone in the middle",
+"cost": {
+"track": 1802,
+"rails": 676,
+"signals": 70,
+"chain": 50,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 2,
+"trips": 31.62,
+"secs": 9.5,
+"longest": 27,
+"held": 0.17,
+"idle": 0.33,
+"stuck": 0,
+"nopath": 0,
+"per1000": 17.55
+},
+{
+"name": "two tracks, zone in the middle",
+"cost": {
+"track": 1802,
+"rails": 676,
+"signals": 70,
+"chain": 50,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 3,
+"trips": 31.5,
+"secs": 9.5,
+"longest": 31,
+"held": 0.181,
+"idle": 0.36,
+"stuck": 0,
+"nopath": 0,
+"per1000": 17.48
+},
+{
+"name": "two tracks, no zone",
+"cost": {
+"track": 1802,
+"rails": 676,
+"signals": 64,
+"chain": 52,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 1,
+"trips": 17.5,
+"secs": 8.9,
+"longest": 27,
+"held": 0.215,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.71
+},
+{
+"name": "two tracks, no zone",
+"cost": {
+"track": 1802,
+"rails": 676,
+"signals": 64,
+"chain": 52,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 2,
+"trips": 16.38,
+"secs": 9.7,
+"longest": 32,
+"held": 0.237,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.09
+},
+{
+"name": "two tracks, no zone",
+"cost": {
+"track": 1802,
+"rails": 676,
+"signals": 64,
+"chain": 52,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 3,
+"trips": 15.38,
+"secs": 10.7,
+"longest": 39,
+"held": 0.296,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 8.53
+},
+{
+"name": "two tracks, no zone",
+"cost": {
+"track": 1802,
+"rails": 676,
+"signals": 64,
+"chain": 52,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 1,
+"trips": 17.38,
+"secs": 15.5,
+"longest": 109,
+"held": 0.524,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.64
+},
+{
+"name": "two tracks, no zone",
+"cost": {
+"track": 1802,
+"rails": 676,
+"signals": 64,
+"chain": 52,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 2,
+"trips": 14.5,
+"secs": 20.2,
+"longest": 150,
+"held": 0.598,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 8.05
+},
+{
+"name": "two tracks, no zone",
+"cost": {
+"track": 1802,
+"rails": 676,
+"signals": 64,
+"chain": 52,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 3,
+"trips": 15.0,
+"secs": 19.0,
+"longest": 292,
+"held": 0.592,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 8.32
+},
+{
+"name": "two tracks, no zone",
+"cost": {
+"track": 1802,
+"rails": 676,
+"signals": 64,
+"chain": 52,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 1,
+"trips": 18.0,
+"secs": 16.8,
+"longest": 80,
+"held": 0.574,
+"idle": 1.45,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.99
+},
+{
+"name": "two tracks, no zone",
+"cost": {
+"track": 1802,
+"rails": 676,
+"signals": 64,
+"chain": 52,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 2,
+"trips": 16.75,
+"secs": 17.9,
+"longest": 157,
+"held": 0.595,
+"idle": 1.54,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.3
+},
+{
+"name": "two tracks, no zone",
+"cost": {
+"track": 1802,
+"rails": 676,
+"signals": 64,
+"chain": 52,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 3,
+"trips": 17.88,
+"secs": 16.9,
+"longest": 148,
+"held": 0.575,
+"idle": 1.44,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.92
+},
+{
+"name": "one track, no zone",
+"cost": {
+"track": 1197,
+"rails": 486,
+"signals": 116,
+"chain": 104,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 1,
+"trips": 16.38,
+"secs": 9.8,
+"longest": 30,
+"held": 0.204,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.68
+},
+{
+"name": "one track, no zone",
+"cost": {
+"track": 1197,
+"rails": 486,
+"signals": 116,
+"chain": 104,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 2,
+"trips": 16.75,
+"secs": 9.4,
+"longest": 29,
+"held": 0.182,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.99
+},
+{
+"name": "one track, no zone",
+"cost": {
+"track": 1197,
+"rails": 486,
+"signals": 116,
+"chain": 104,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 3,
+"trips": 16.62,
+"secs": 9.5,
+"longest": 35,
+"held": 0.188,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.89
+},
+{
+"name": "one track, no zone",
+"cost": {
+"track": 1197,
+"rails": 486,
+"signals": 116,
+"chain": 104,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 1,
+"trips": 19.38,
+"secs": 13.6,
+"longest": 102,
+"held": 0.434,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 16.19
+},
+{
+"name": "one track, no zone",
+"cost": {
+"track": 1197,
+"rails": 486,
+"signals": 116,
+"chain": 104,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 2,
+"trips": 19.88,
+"secs": 13.1,
+"longest": 102,
+"held": 0.428,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 16.6
+},
+{
+"name": "one track, no zone",
+"cost": {
+"track": 1197,
+"rails": 486,
+"signals": 116,
+"chain": 104,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 3,
+"trips": 19.12,
+"secs": 13.8,
+"longest": 103,
+"held": 0.45,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 15.98
+},
+{
+"name": "one track, no zone",
+"cost": {
+"track": 1197,
+"rails": 486,
+"signals": 116,
+"chain": 104,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 1,
+"trips": 18.25,
+"secs": 16.7,
+"longest": 110,
+"held": 0.553,
+"idle": 1.33,
+"stuck": 0,
+"nopath": 0,
+"per1000": 15.25
+},
+{
+"name": "one track, no zone",
+"cost": {
+"track": 1197,
+"rails": 486,
+"signals": 116,
+"chain": 104,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 2,
+"trips": 19.75,
+"secs": 15.2,
+"longest": 115,
+"held": 0.532,
+"idle": 1.2,
+"stuck": 0,
+"nopath": 0,
+"per1000": 16.5
+},
+{
+"name": "one track, no zone",
+"cost": {
+"track": 1197,
+"rails": 486,
+"signals": 116,
+"chain": 104,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 3,
+"trips": 19.62,
+"secs": 16.2,
+"longest": 144,
+"held": 0.541,
+"idle": 1.21,
+"stuck": 0,
+"nopath": 0,
+"per1000": 16.4
+},
+{
+"name": "one track, a zone in the middle",
+"cost": {
+"track": 1315,
+"rails": 536,
+"signals": 122,
+"chain": 102,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 1,
+"trips": 19.25,
+"secs": 7.5,
+"longest": 16,
+"held": 0.022,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 14.64
+},
+{
+"name": "one track, a zone in the middle",
+"cost": {
+"track": 1315,
+"rails": 536,
+"signals": 122,
+"chain": 102,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 2,
+"trips": 19.75,
+"secs": 7.2,
+"longest": 13,
+"held": 0.009,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 15.02
+},
+{
+"name": "one track, a zone in the middle",
+"cost": {
+"track": 1315,
+"rails": 536,
+"signals": 122,
+"chain": 102,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 3,
+"trips": 19.0,
+"secs": 7.7,
+"longest": 14,
+"held": 0.022,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 14.45
+},
+{
+"name": "one track, a zone in the middle",
+"cost": {
+"track": 1315,
+"rails": 536,
+"signals": 122,
+"chain": 102,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 1,
+"trips": 28.25,
+"secs": 7.7,
+"longest": 19,
+"held": 0.04,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 21.48
+},
+{
+"name": "one track, a zone in the middle",
+"cost": {
+"track": 1315,
+"rails": 536,
+"signals": 122,
+"chain": 102,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 2,
+"trips": 27.25,
+"secs": 8.3,
+"longest": 22,
+"held": 0.076,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 20.72
+},
+{
+"name": "one track, a zone in the middle",
+"cost": {
+"track": 1315,
+"rails": 536,
+"signals": 122,
+"chain": 102,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 3,
+"trips": 27.38,
+"secs": 8.2,
+"longest": 18,
+"held": 0.073,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 20.82
+},
+{
+"name": "one track, a zone in the middle",
+"cost": {
+"track": 1315,
+"rails": 536,
+"signals": 122,
+"chain": 102,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 1,
+"trips": 33.12,
+"secs": 8.8,
+"longest": 23,
+"held": 0.112,
+"idle": 0.35,
+"stuck": 0,
+"nopath": 0,
+"per1000": 25.19
+},
+{
+"name": "one track, a zone in the middle",
+"cost": {
+"track": 1315,
+"rails": 536,
+"signals": 122,
+"chain": 102,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 2,
+"trips": 37.12,
+"secs": 7.5,
+"longest": 22,
+"held": 0.059,
+"idle": 0.24,
+"stuck": 0,
+"nopath": 0,
+"per1000": 28.23
+},
+{
+"name": "one track, a zone in the middle",
+"cost": {
+"track": 1315,
+"rails": 536,
+"signals": 122,
+"chain": 102,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+246,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 3,
+"trips": 34.75,
+"secs": 8.1,
+"longest": 24,
+"held": 0.089,
+"idle": 0.38,
+"stuck": 0,
+"nopath": 0,
+"per1000": 26.43
+},
+{
+"name": "two tracks, spread out",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 82,
+"chain": 58,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 1,
+"trips": 18.12,
+"secs": 8.2,
+"longest": 16,
+"held": 0.02,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.51
+},
+{
+"name": "two tracks, spread out",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 82,
+"chain": 58,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 2,
+"trips": 18.75,
+"secs": 7.8,
+"longest": 16,
+"held": 0.023,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.84
+},
+{
+"name": "two tracks, spread out",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 82,
+"chain": 58,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 3,
+"trips": 18.75,
+"secs": 7.9,
+"longest": 15,
+"held": 0.017,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.84
+},
+{
+"name": "two tracks, spread out",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 82,
+"chain": 58,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 1,
+"trips": 26.38,
+"secs": 8.7,
+"longest": 22,
+"held": 0.043,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.84
+},
+{
+"name": "two tracks, spread out",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 82,
+"chain": 58,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 2,
+"trips": 27.0,
+"secs": 8.2,
+"longest": 21,
+"held": 0.043,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 14.17
+},
+{
+"name": "two tracks, spread out",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 82,
+"chain": 58,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 3,
+"trips": 26.38,
+"secs": 8.7,
+"longest": 22,
+"held": 0.042,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.84
+},
+{
+"name": "two tracks, spread out",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 82,
+"chain": 58,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 1,
+"trips": 33.38,
+"secs": 9.1,
+"longest": 27,
+"held": 0.07,
+"idle": 0.16,
+"stuck": 0,
+"nopath": 0,
+"per1000": 17.51
+},
+{
+"name": "two tracks, spread out",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 82,
+"chain": 58,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 2,
+"trips": 31.75,
+"secs": 9.7,
+"longest": 21,
+"held": 0.077,
+"idle": 0.23,
+"stuck": 0,
+"nopath": 0,
+"per1000": 16.66
+},
+{
+"name": "two tracks, spread out",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 82,
+"chain": 58,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 3,
+"trips": 32.38,
+"secs": 9.5,
+"longest": 27,
+"held": 0.08,
+"idle": 0.21,
+"stuck": 0,
+"nopath": 0,
+"per1000": 16.99
+},
+{
+"name": "two tracks, spread out, zone in the middle",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 82,
+"chain": 66,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 1,
+"trips": 17.38,
+"secs": 8.7,
+"longest": 17,
+"held": 0.074,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.12
+},
+{
+"name": "two tracks, spread out, zone in the middle",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 82,
+"chain": 66,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 2,
+"trips": 17.75,
+"secs": 8.6,
+"longest": 20,
+"held": 0.096,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.31
+},
+{
+"name": "two tracks, spread out, zone in the middle",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 82,
+"chain": 66,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 3,
+"trips": 18.88,
+"secs": 7.7,
+"longest": 17,
+"held": 0.039,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.9
+},
+{
+"name": "two tracks, spread out, zone in the middle",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 82,
+"chain": 66,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 1,
+"trips": 24.88,
+"secs": 9.5,
+"longest": 25,
+"held": 0.154,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.05
+},
+{
+"name": "two tracks, spread out, zone in the middle",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 82,
+"chain": 66,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 2,
+"trips": 24.12,
+"secs": 9.9,
+"longest": 30,
+"held": 0.158,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 12.66
+},
+{
+"name": "two tracks, spread out, zone in the middle",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 82,
+"chain": 66,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 3,
+"trips": 24.75,
+"secs": 9.5,
+"longest": 23,
+"held": 0.143,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 12.99
+},
+{
+"name": "two tracks, spread out, zone in the middle",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 82,
+"chain": 66,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 1,
+"trips": 27.5,
+"secs": 11.2,
+"longest": 34,
+"held": 0.26,
+"idle": 0.57,
+"stuck": 0,
+"nopath": 0,
+"per1000": 14.43
+},
+{
+"name": "two tracks, spread out, zone in the middle",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 82,
+"chain": 66,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 2,
+"trips": 27.5,
+"secs": 11.3,
+"longest": 35,
+"held": 0.266,
+"idle": 0.5,
+"stuck": 0,
+"nopath": 0,
+"per1000": 14.43
+},
+{
+"name": "two tracks, spread out, zone in the middle",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 82,
+"chain": 66,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 3,
+"trips": 26.12,
+"secs": 12.3,
+"longest": 36,
+"held": 0.281,
+"idle": 0.53,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.71
+},
+{
+"name": "two tracks, spread out, no zone",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 80,
+"chain": 68,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 1,
+"trips": 15.88,
+"secs": 10.0,
+"longest": 30,
+"held": 0.224,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 8.33
+},
+{
+"name": "two tracks, spread out, no zone",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 80,
+"chain": 68,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 2,
+"trips": 14.5,
+"secs": 11.6,
+"longest": 36,
+"held": 0.304,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 7.61
+},
+{
+"name": "two tracks, spread out, no zone",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 80,
+"chain": 68,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 3,
+"trips": 16.25,
+"secs": 9.7,
+"longest": 26,
+"held": 0.217,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 8.53
+},
+{
+"name": "two tracks, spread out, no zone",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 80,
+"chain": 68,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 1,
+"trips": 19.88,
+"secs": 13.0,
+"longest": 80,
+"held": 0.433,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 10.43
+},
+{
+"name": "two tracks, spread out, no zone",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 80,
+"chain": 68,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 2,
+"trips": 20.12,
+"secs": 12.7,
+"longest": 54,
+"held": 0.426,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 10.56
+},
+{
+"name": "two tracks, spread out, no zone",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 80,
+"chain": 68,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 3,
+"trips": 19.88,
+"secs": 12.9,
+"longest": 82,
+"held": 0.436,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 10.43
+},
+{
+"name": "two tracks, spread out, no zone",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 80,
+"chain": 68,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 1,
+"trips": 18.62,
+"secs": 16.6,
+"longest": 146,
+"held": 0.569,
+"idle": 1.33,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.77
+},
+{
+"name": "two tracks, spread out, no zone",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 80,
+"chain": 68,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 2,
+"trips": 18.25,
+"secs": 17.0,
+"longest": 88,
+"held": 0.571,
+"idle": 1.34,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.58
+},
+{
+"name": "two tracks, spread out, no zone",
+"cost": {
+"track": 1906,
+"rails": 728,
+"signals": 80,
+"chain": 68,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 3,
+"trips": 19.5,
+"secs": 12.7,
+"longest": 155,
+"held": 0.551,
+"idle": 1.19,
+"stuck": 2,
+"nopath": 0,
+"per1000": 10.23
+},
+{
+"name": "one track, spread out, zone in the middle",
+"cost": {
+"track": 1315,
+"rails": 536,
+"signals": 134,
+"chain": 118,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 1,
+"trips": 17.75,
+"secs": 8.6,
+"longest": 17,
+"held": 0.053,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.5
+},
+{
+"name": "one track, spread out, zone in the middle",
+"cost": {
+"track": 1315,
+"rails": 536,
+"signals": 134,
+"chain": 118,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 2,
+"trips": 18.25,
+"secs": 8.2,
+"longest": 16,
+"held": 0.044,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.88
+},
+{
+"name": "one track, spread out, zone in the middle",
+"cost": {
+"track": 1315,
+"rails": 536,
+"signals": 134,
+"chain": 118,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 3,
+"trips": 17.0,
+"secs": 9.2,
+"longest": 18,
+"held": 0.094,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 12.93
+},
+{
+"name": "one track, spread out, zone in the middle",
+"cost": {
+"track": 1315,
+"rails": 536,
+"signals": 134,
+"chain": 118,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 1,
+"trips": 25.25,
+"secs": 9.2,
+"longest": 25,
+"held": 0.123,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 19.2
+},
+{
+"name": "one track, spread out, zone in the middle",
+"cost": {
+"track": 1315,
+"rails": 536,
+"signals": 134,
+"chain": 118,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 2,
+"trips": 26.62,
+"secs": 8.6,
+"longest": 29,
+"held": 0.077,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 20.25
+},
+{
+"name": "one track, spread out, zone in the middle",
+"cost": {
+"track": 1315,
+"rails": 536,
+"signals": 134,
+"chain": 118,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 3,
+"trips": 26.38,
+"secs": 8.6,
+"longest": 22,
+"held": 0.085,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 20.06
+},
+{
+"name": "one track, spread out, zone in the middle",
+"cost": {
+"track": 1315,
+"rails": 536,
+"signals": 134,
+"chain": 118,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 1,
+"trips": 29.62,
+"secs": 10.6,
+"longest": 33,
+"held": 0.177,
+"idle": 0.36,
+"stuck": 0,
+"nopath": 0,
+"per1000": 22.53
+},
+{
+"name": "one track, spread out, zone in the middle",
+"cost": {
+"track": 1315,
+"rails": 536,
+"signals": 134,
+"chain": 118,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 2,
+"trips": 28.75,
+"secs": 10.7,
+"longest": 43,
+"held": 0.206,
+"idle": 0.46,
+"stuck": 0,
+"nopath": 0,
+"per1000": 21.86
+},
+{
+"name": "one track, spread out, zone in the middle",
+"cost": {
+"track": 1315,
+"rails": 536,
+"signals": 134,
+"chain": 118,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+298,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 3,
+"trips": 29.62,
+"secs": 10.5,
+"longest": 31,
+"held": 0.198,
+"idle": 0.37,
+"stuck": 0,
+"nopath": 0,
+"per1000": 22.53
+},
+{
+"name": "one track, spread out, a zone in every gap",
+"cost": {
+"track": 1608,
+"rails": 648,
+"signals": 132,
+"chain": 110,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+390,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 1,
+"trips": 18.0,
+"secs": 8.4,
+"longest": 19,
+"held": 0.006,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 11.19
+},
+{
+"name": "one track, spread out, a zone in every gap",
+"cost": {
+"track": 1608,
+"rails": 648,
+"signals": 132,
+"chain": 110,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+390,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 2,
+"trips": 18.12,
+"secs": 8.2,
+"longest": 17,
+"held": 0.013,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 11.27
+},
+{
+"name": "one track, spread out, a zone in every gap",
+"cost": {
+"track": 1608,
+"rails": 648,
+"signals": 132,
+"chain": 110,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+390,
+98
+]
+},
+"scene": "even12",
+"trains": 4,
+"seed": 3,
+"trips": 18.75,
+"secs": 7.9,
+"longest": 18,
+"held": 0.01,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 11.66
+},
+{
+"name": "one track, spread out, a zone in every gap",
+"cost": {
+"track": 1608,
+"rails": 648,
+"signals": 132,
+"chain": 110,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+390,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 1,
+"trips": 25.5,
+"secs": 9.1,
+"longest": 19,
+"held": 0.037,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 15.86
+},
+{
+"name": "one track, spread out, a zone in every gap",
+"cost": {
+"track": 1608,
+"rails": 648,
+"signals": 132,
+"chain": 110,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+390,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 2,
+"trips": 26.0,
+"secs": 8.9,
+"longest": 23,
+"held": 0.031,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 16.17
+},
+{
+"name": "one track, spread out, a zone in every gap",
+"cost": {
+"track": 1608,
+"rails": 648,
+"signals": 132,
+"chain": 110,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+390,
+98
+]
+},
+"scene": "even12",
+"trains": 6,
+"seed": 3,
+"trips": 26.12,
+"secs": 8.8,
+"longest": 18,
+"held": 0.028,
+"idle": 0.0,
+"stuck": 0,
+"nopath": 0,
+"per1000": 16.25
+},
+{
+"name": "one track, spread out, a zone in every gap",
+"cost": {
+"track": 1608,
+"rails": 648,
+"signals": 132,
+"chain": 110,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+390,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 1,
+"trips": 33.12,
+"secs": 9.1,
+"longest": 26,
+"held": 0.038,
+"idle": 0.3,
+"stuck": 0,
+"nopath": 0,
+"per1000": 20.6
+},
+{
+"name": "one track, spread out, a zone in every gap",
+"cost": {
+"track": 1608,
+"rails": 648,
+"signals": 132,
+"chain": 110,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+390,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 2,
+"trips": 32.12,
+"secs": 9.7,
+"longest": 21,
+"held": 0.048,
+"idle": 0.13,
+"stuck": 0,
+"nopath": 0,
+"per1000": 19.98
+},
+{
+"name": "one track, spread out, a zone in every gap",
+"cost": {
+"track": 1608,
+"rails": 648,
+"signals": 132,
+"chain": 110,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+390,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 3,
+"trips": 32.62,
+"secs": 9.6,
+"longest": 27,
+"held": 0.061,
+"idle": 0.12,
+"stuck": 0,
+"nopath": 0,
+"per1000": 20.29
+}
+]

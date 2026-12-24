@@ -1,0 +1,4 @@
+# 4/4 in 86 s
+even48 even48 h48 plait: 7681 tiles, 630 signals
+   36 trains:  76.75 trips a minute (sd 0.35, 2 runs),  9.99 per 1000 tiles,  22.6 s a trip (longest 62), held 16%, idle 0.7, stuck 0, no path 0
+   40 trains:  73.00 trips a minute (sd 0.00, 2 runs),  9.50 per 1000 tiles,  23.4 s a trip (longest 89), held 18%, idle 5.2, stuck 0, no path 0

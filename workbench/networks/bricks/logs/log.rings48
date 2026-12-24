@@ -1,0 +1,4 @@
+b48s1 c4 ways up to 0 tiles longer: 2 trains can lock, 2 places (581 arrows) ['A38', 'B36']
+b48s1 c4 ways up to 50 tiles longer: 2 trains can lock, 2 places (756 arrows) ['A13', 'B37']
+b48s1 c4 ways up to 200 tiles longer: 2 trains can lock, 2 places (758 arrows) ['A13', 'B37']
+b48s1 c4 ways up to 1000 tiles longer: 2 trains can lock, 2 places (760 arrows) ['A13', 'B37']

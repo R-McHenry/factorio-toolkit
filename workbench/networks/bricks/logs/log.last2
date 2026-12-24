@@ -1,0 +1,2 @@
+b24s1 c2 s2    blocks24s1    18 trains   48.6 a minute (sd 0.7) track 8371 signals 544 per1000 5.80 secs 16.4 held 9% idle 0.7 stuck 0 spare 1.86 lock {'0': None, '100': None, '1000': None}
+b24s1 c2 s1    blocks24s1    18 trains   48.6 a minute (sd 0.7) track 8371 signals 544 per1000 5.80 secs 16.4 held 9% idle 0.7 stuck 0 spare 1.86 lock {'0': None, '100': 12, '1000': 11}

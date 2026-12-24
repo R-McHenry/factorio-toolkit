@@ -1,0 +1,1978 @@
+[
+{
+"name": "blocks12s2",
+"cost": {
+"track": 1999,
+"rails": 771,
+"signals": 143,
+"chain": 119,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+516,
+76
+]
+},
+"scene": "blocks12s2",
+"trains": 7,
+"seed": 1,
+"trips": 30.5,
+"secs": 8.8,
+"longest": 21,
+"held": 0.021,
+"idle": 0.04,
+"stuck": 0,
+"nopath": 0,
+"per1000": 15.26,
+"area": 126148,
+"spare": 1.53,
+"design": "blocks12s2"
+},
+{
+"name": "blocks12s2",
+"cost": {
+"track": 1999,
+"rails": 771,
+"signals": 143,
+"chain": 119,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+516,
+76
+]
+},
+"scene": "blocks12s2",
+"trains": 7,
+"seed": 2,
+"trips": 30.0,
+"secs": 9.0,
+"longest": 18,
+"held": 0.027,
+"idle": 0.03,
+"stuck": 0,
+"nopath": 0,
+"per1000": 15.01,
+"area": 126148,
+"spare": 1.53,
+"design": "blocks12s2"
+},
+{
+"name": "blocks12s2",
+"cost": {
+"track": 1999,
+"rails": 771,
+"signals": 143,
+"chain": 119,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+516,
+76
+]
+},
+"scene": "blocks12s2",
+"trains": 8,
+"seed": 1,
+"trips": 32.75,
+"secs": 9.2,
+"longest": 20,
+"held": 0.032,
+"idle": 0.19,
+"stuck": 0,
+"nopath": 0,
+"per1000": 16.38,
+"area": 126148,
+"spare": 1.53,
+"design": "blocks12s2"
+},
+{
+"name": "blocks12s2",
+"cost": {
+"track": 1999,
+"rails": 771,
+"signals": 143,
+"chain": 119,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+516,
+76
+]
+},
+"scene": "blocks12s2",
+"trains": 8,
+"seed": 2,
+"trips": 32.12,
+"secs": 9.7,
+"longest": 20,
+"held": 0.031,
+"idle": 0.13,
+"stuck": 0,
+"nopath": 0,
+"per1000": 16.07,
+"area": 126148,
+"spare": 1.53,
+"design": "blocks12s2"
+},
+{
+"name": "blocks12s2",
+"cost": {
+"track": 1999,
+"rails": 771,
+"signals": 143,
+"chain": 119,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+516,
+76
+]
+},
+"scene": "blocks12s2",
+"trains": 9,
+"seed": 1,
+"trips": 34.25,
+"secs": 9.8,
+"longest": 29,
+"held": 0.038,
+"idle": 0.56,
+"stuck": 0,
+"nopath": 0,
+"per1000": 17.13,
+"area": 126148,
+"spare": 1.53,
+"design": "blocks12s2"
+},
+{
+"name": "blocks12s2",
+"cost": {
+"track": 1999,
+"rails": 771,
+"signals": 143,
+"chain": 119,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+516,
+76
+]
+},
+"scene": "blocks12s2",
+"trains": 9,
+"seed": 2,
+"trips": 34.12,
+"secs": 9.8,
+"longest": 26,
+"held": 0.045,
+"idle": 0.52,
+"stuck": 0,
+"nopath": 0,
+"per1000": 17.07,
+"area": 126148,
+"spare": 1.53,
+"design": "blocks12s2"
+},
+{
+"name": "blocks24s2",
+"cost": {
+"track": 4338,
+"rails": 1701,
+"signals": 316,
+"chain": 260,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+546,
+260
+]
+},
+"scene": "blocks24s2",
+"trains": 16,
+"seed": 1,
+"trips": 49.75,
+"secs": 14.1,
+"longest": 41,
+"held": 0.089,
+"idle": 0.09,
+"stuck": 0,
+"nopath": 0,
+"per1000": 11.47,
+"area": 250068,
+"spare": 1.45,
+"design": "blocks24s2"
+},
+{
+"name": "blocks24s2",
+"cost": {
+"track": 4338,
+"rails": 1701,
+"signals": 316,
+"chain": 260,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+546,
+260
+]
+},
+"scene": "blocks24s2",
+"trains": 16,
+"seed": 2,
+"trips": 49.62,
+"secs": 14.2,
+"longest": 34,
+"held": 0.094,
+"idle": 0.14,
+"stuck": 0,
+"nopath": 0,
+"per1000": 11.44,
+"area": 250068,
+"spare": 1.45,
+"design": "blocks24s2"
+},
+{
+"name": "blocks24s2",
+"cost": {
+"track": 4338,
+"rails": 1701,
+"signals": 316,
+"chain": 260,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+546,
+260
+]
+},
+"scene": "blocks24s2",
+"trains": 18,
+"seed": 1,
+"trips": 53.62,
+"secs": 14.5,
+"longest": 38,
+"held": 0.091,
+"idle": 0.6,
+"stuck": 0,
+"nopath": 0,
+"per1000": 12.36,
+"area": 250068,
+"spare": 1.45,
+"design": "blocks24s2"
+},
+{
+"name": "blocks24s2",
+"cost": {
+"track": 4338,
+"rails": 1701,
+"signals": 316,
+"chain": 260,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+546,
+260
+]
+},
+"scene": "blocks24s2",
+"trains": 18,
+"seed": 2,
+"trips": 54.25,
+"secs": 14.2,
+"longest": 39,
+"held": 0.081,
+"idle": 0.58,
+"stuck": 0,
+"nopath": 0,
+"per1000": 12.51,
+"area": 250068,
+"spare": 1.45,
+"design": "blocks24s2"
+},
+{
+"name": "blocks24s2",
+"cost": {
+"track": 4338,
+"rails": 1701,
+"signals": 316,
+"chain": 260,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+546,
+260
+]
+},
+"scene": "blocks24s2",
+"trains": 20,
+"seed": 1,
+"trips": 51.25,
+"secs": 14.4,
+"longest": 39,
+"held": 0.075,
+"idle": 3.47,
+"stuck": 0,
+"nopath": 0,
+"per1000": 11.81,
+"area": 250068,
+"spare": 1.45,
+"design": "blocks24s2"
+},
+{
+"name": "blocks24s2",
+"cost": {
+"track": 4338,
+"rails": 1701,
+"signals": 316,
+"chain": 260,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+546,
+260
+]
+},
+"scene": "blocks24s2",
+"trains": 20,
+"seed": 2,
+"trips": 50.12,
+"secs": 14.5,
+"longest": 43,
+"held": 0.086,
+"idle": 3.74,
+"stuck": 0,
+"nopath": 0,
+"per1000": 11.55,
+"area": 250068,
+"spare": 1.45,
+"design": "blocks24s2"
+},
+{
+"name": "blocks48s1",
+"cost": {
+"track": 9437,
+"rails": 3686,
+"signals": 634,
+"chain": 503,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+1066,
+240
+]
+},
+"scene": "blocks48s1",
+"trains": 32,
+"seed": 1,
+"trips": 70.25,
+"secs": 22.2,
+"longest": 59,
+"held": 0.141,
+"idle": 0.02,
+"stuck": 0,
+"nopath": 0,
+"per1000": 7.44,
+"area": 460512,
+"spare": 1.44,
+"design": "blocks48s1"
+},
+{
+"name": "blocks48s1",
+"cost": {
+"track": 9437,
+"rails": 3686,
+"signals": 634,
+"chain": 503,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+1066,
+240
+]
+},
+"scene": "blocks48s1",
+"trains": 32,
+"seed": 2,
+"trips": 70.75,
+"secs": 22.1,
+"longest": 65,
+"held": 0.128,
+"idle": 0.01,
+"stuck": 0,
+"nopath": 0,
+"per1000": 7.5,
+"area": 460512,
+"spare": 1.44,
+"design": "blocks48s1"
+},
+{
+"name": "blocks48s1",
+"cost": {
+"track": 9437,
+"rails": 3686,
+"signals": 634,
+"chain": 503,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+1066,
+240
+]
+},
+"scene": "blocks48s1",
+"trains": 36,
+"seed": 1,
+"trips": 71.0,
+"secs": 24.9,
+"longest": 75,
+"held": 0.202,
+"idle": 0.52,
+"stuck": 0,
+"nopath": 0,
+"per1000": 7.52,
+"area": 460512,
+"spare": 1.44,
+"design": "blocks48s1"
+},
+{
+"name": "blocks48s1",
+"cost": {
+"track": 9437,
+"rails": 3686,
+"signals": 634,
+"chain": 503,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+1066,
+240
+]
+},
+"scene": "blocks48s1",
+"trains": 36,
+"seed": 2,
+"trips": 71.5,
+"secs": 24.7,
+"longest": 94,
+"held": 0.205,
+"idle": 0.46,
+"stuck": 0,
+"nopath": 0,
+"per1000": 7.58,
+"area": 460512,
+"spare": 1.44,
+"design": "blocks48s1"
+},
+{
+"name": "blocks48s1",
+"cost": {
+"track": 9437,
+"rails": 3686,
+"signals": 634,
+"chain": 503,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+1066,
+240
+]
+},
+"scene": "blocks48s1",
+"trains": 40,
+"seed": 1,
+"trips": 70.88,
+"secs": 26.7,
+"longest": 85,
+"held": 0.236,
+"idle": 2.7,
+"stuck": 0,
+"nopath": 0,
+"per1000": 7.51,
+"area": 460512,
+"spare": 1.44,
+"design": "blocks48s1"
+},
+{
+"name": "blocks48s1",
+"cost": {
+"track": 9437,
+"rails": 3686,
+"signals": 634,
+"chain": 503,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+1066,
+240
+]
+},
+"scene": "blocks48s1",
+"trains": 40,
+"seed": 2,
+"trips": 70.12,
+"secs": 26.8,
+"longest": 80,
+"held": 0.225,
+"idle": 2.73,
+"stuck": 0,
+"nopath": 0,
+"per1000": 7.43,
+"area": 460512,
+"spare": 1.44,
+"design": "blocks48s1"
+},
+{
+"name": "blocks48s1 2:4:1",
+"cost": {
+"track": 8641,
+"rails": 3385,
+"signals": 654,
+"chain": 537,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+1066,
+240
+]
+},
+"scene": "blocks48s1",
+"trains": 36,
+"seed": 1,
+"trips": 70.25,
+"secs": 25.2,
+"longest": 93,
+"held": 0.213,
+"idle": 0.76,
+"stuck": 0,
+"nopath": 0,
+"per1000": 8.13,
+"area": 460512,
+"spare": 1.44,
+"design": "blocks48s1 2:4:1"
+},
+{
+"name": "blocks48s1 2:4:1",
+"cost": {
+"track": 8641,
+"rails": 3385,
+"signals": 654,
+"chain": 537,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+1066,
+240
+]
+},
+"scene": "blocks48s1",
+"trains": 36,
+"seed": 2,
+"trips": 67.62,
+"secs": 25.9,
+"longest": 95,
+"held": 0.242,
+"idle": 0.93,
+"stuck": 0,
+"nopath": 0,
+"per1000": 7.83,
+"area": 460512,
+"spare": 1.44,
+"design": "blocks48s1 2:4:1"
+},
+{
+"name": "blocks12s1",
+"cost": {
+"track": 1883,
+"rails": 705,
+"signals": 130,
+"chain": 106,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+384,
+76
+]
+},
+"scene": "blocks12s1",
+"trains": 9,
+"seed": 1,
+"trips": 37.12,
+"secs": 8.5,
+"longest": 21,
+"held": 0.043,
+"idle": 0.62,
+"stuck": 0,
+"nopath": 0,
+"per1000": 19.72,
+"area": 126984,
+"spare": 1.57,
+"design": "blocks12s1"
+},
+{
+"name": "blocks12s1",
+"cost": {
+"track": 1883,
+"rails": 705,
+"signals": 130,
+"chain": 106,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+384,
+76
+]
+},
+"scene": "blocks12s1",
+"trains": 9,
+"seed": 2,
+"trips": 37.88,
+"secs": 8.3,
+"longest": 20,
+"held": 0.038,
+"idle": 0.61,
+"stuck": 0,
+"nopath": 0,
+"per1000": 20.11,
+"area": 126984,
+"spare": 1.57,
+"design": "blocks12s1"
+},
+{
+"name": "blocks12s1",
+"cost": {
+"track": 1883,
+"rails": 705,
+"signals": 130,
+"chain": 106,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+384,
+76
+]
+},
+"scene": "blocks12s1",
+"trains": 10,
+"seed": 1,
+"trips": 30.5,
+"secs": 8.4,
+"longest": 20,
+"held": 0.023,
+"idle": 3.2,
+"stuck": 0,
+"nopath": 0,
+"per1000": 16.2,
+"area": 126984,
+"spare": 1.57,
+"design": "blocks12s1"
+},
+{
+"name": "blocks12s1",
+"cost": {
+"track": 1883,
+"rails": 705,
+"signals": 130,
+"chain": 106,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+384,
+76
+]
+},
+"scene": "blocks12s1",
+"trains": 10,
+"seed": 2,
+"trips": 35.62,
+"secs": 7.2,
+"longest": 15,
+"held": 0.002,
+"idle": 2.75,
+"stuck": 0,
+"nopath": 0,
+"per1000": 18.92,
+"area": 126984,
+"spare": 1.57,
+"design": "blocks12s1"
+},
+{
+"name": "blocks12s2",
+"cost": {
+"track": 2147,
+"rails": 837,
+"signals": 141,
+"chain": 109,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+516,
+76
+]
+},
+"scene": "blocks12s2",
+"trains": 9,
+"seed": 1,
+"trips": 34.0,
+"secs": 9.9,
+"longest": 22,
+"held": 0.035,
+"idle": 0.52,
+"stuck": 0,
+"nopath": 0,
+"per1000": 15.84,
+"area": 126148,
+"spare": 1.53,
+"design": "blocks12s2"
+},
+{
+"name": "blocks12s2",
+"cost": {
+"track": 2147,
+"rails": 837,
+"signals": 141,
+"chain": 109,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+516,
+76
+]
+},
+"scene": "blocks12s2",
+"trains": 9,
+"seed": 2,
+"trips": 34.62,
+"secs": 9.4,
+"longest": 23,
+"held": 0.029,
+"idle": 0.59,
+"stuck": 0,
+"nopath": 0,
+"per1000": 16.13,
+"area": 126148,
+"spare": 1.53,
+"design": "blocks12s2"
+},
+{
+"name": "blocks12s2",
+"cost": {
+"track": 2147,
+"rails": 837,
+"signals": 141,
+"chain": 109,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+516,
+76
+]
+},
+"scene": "blocks12s2",
+"trains": 10,
+"seed": 1,
+"trips": 30.88,
+"secs": 9.6,
+"longest": 20,
+"held": 0.016,
+"idle": 2.49,
+"stuck": 0,
+"nopath": 0,
+"per1000": 14.38,
+"area": 126148,
+"spare": 1.53,
+"design": "blocks12s2"
+},
+{
+"name": "blocks12s2",
+"cost": {
+"track": 2147,
+"rails": 837,
+"signals": 141,
+"chain": 109,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+516,
+76
+]
+},
+"scene": "blocks12s2",
+"trains": 10,
+"seed": 2,
+"trips": 30.0,
+"secs": 8.4,
+"longest": 19,
+"held": 0.022,
+"idle": 3.26,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.97,
+"area": 126148,
+"spare": 1.53,
+"design": "blocks12s2"
+},
+{
+"name": "even24 line24",
+"cost": {
+"track": 3531,
+"rails": 1424,
+"signals": 324,
+"chain": 264,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+460,
+216
+]
+},
+"scene": "even24",
+"trains": 18,
+"seed": 1,
+"trips": 49.88,
+"secs": 15.7,
+"longest": 44,
+"held": 0.152,
+"idle": 0.62,
+"stuck": 0,
+"nopath": 0,
+"per1000": 14.12,
+"design": "even24 line24"
+},
+{
+"name": "even24 line24",
+"cost": {
+"track": 3531,
+"rails": 1424,
+"signals": 324,
+"chain": 264,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+460,
+216
+]
+},
+"scene": "even24",
+"trains": 18,
+"seed": 2,
+"trips": 54.12,
+"secs": 13.8,
+"longest": 41,
+"held": 0.11,
+"idle": 0.96,
+"stuck": 0,
+"nopath": 0,
+"per1000": 15.33,
+"design": "even24 line24"
+},
+{
+"name": "even24 line24",
+"cost": {
+"track": 3531,
+"rails": 1424,
+"signals": 324,
+"chain": 264,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+460,
+216
+]
+},
+"scene": "even24",
+"trains": 20,
+"seed": 1,
+"trips": 49.0,
+"secs": 13.5,
+"longest": 40,
+"held": 0.092,
+"idle": 4.9,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.88,
+"design": "even24 line24"
+},
+{
+"name": "even24 line24",
+"cost": {
+"track": 3531,
+"rails": 1424,
+"signals": 324,
+"chain": 264,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+460,
+216
+]
+},
+"scene": "even24",
+"trains": 20,
+"seed": 2,
+"trips": 50.25,
+"secs": 14.0,
+"longest": 41,
+"held": 0.109,
+"idle": 4.12,
+"stuck": 0,
+"nopath": 0,
+"per1000": 14.23,
+"design": "even24 line24"
+},
+{
+"name": "even24 h24 off",
+"cost": {
+"track": 4059,
+"rails": 1534,
+"signals": 272,
+"chain": 222,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+386,
+250
+]
+},
+"scene": "even24",
+"trains": 18,
+"seed": 1,
+"trips": 53.75,
+"secs": 13.4,
+"longest": 36,
+"held": 0.167,
+"idle": 1.62,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.24,
+"design": "even24 h24 off"
+},
+{
+"name": "even24 h24 off",
+"cost": {
+"track": 4059,
+"rails": 1534,
+"signals": 272,
+"chain": 222,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+386,
+250
+]
+},
+"scene": "even24",
+"trains": 18,
+"seed": 2,
+"trips": 53.5,
+"secs": 13.6,
+"longest": 48,
+"held": 0.161,
+"idle": 1.42,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.18,
+"design": "even24 h24 off"
+},
+{
+"name": "even24 h24 off",
+"cost": {
+"track": 4059,
+"rails": 1534,
+"signals": 272,
+"chain": 222,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+386,
+250
+]
+},
+"scene": "even24",
+"trains": 20,
+"seed": 1,
+"trips": 44.75,
+"secs": 13.1,
+"longest": 36,
+"held": 0.118,
+"idle": 6.47,
+"stuck": 0,
+"nopath": 0,
+"per1000": 11.02,
+"design": "even24 h24 off"
+},
+{
+"name": "even24 h24 off",
+"cost": {
+"track": 4059,
+"rails": 1534,
+"signals": 272,
+"chain": 222,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+386,
+250
+]
+},
+"scene": "even24",
+"trains": 20,
+"seed": 2,
+"trips": 45.5,
+"secs": 12.5,
+"longest": 30,
+"held": 0.118,
+"idle": 6.73,
+"stuck": 0,
+"nopath": 0,
+"per1000": 11.21,
+"design": "even24 h24 off"
+},
+{
+"name": "blocks48s1 2:2:2",
+"cost": {
+"track": 9473,
+"rails": 3694,
+"signals": 644,
+"chain": 513,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+1066,
+240
+]
+},
+"scene": "blocks48s1",
+"trains": 32,
+"seed": 1,
+"trips": 64.5,
+"secs": 24.7,
+"longest": 79,
+"held": 0.21,
+"idle": 0.03,
+"stuck": 0,
+"nopath": 0,
+"per1000": 6.81,
+"area": 460512,
+"spare": 1.44,
+"design": "blocks48s1 2:2:2"
+},
+{
+"name": "blocks48s1 2:2:2",
+"cost": {
+"track": 9473,
+"rails": 3694,
+"signals": 644,
+"chain": 513,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+1066,
+240
+]
+},
+"scene": "blocks48s1",
+"trains": 32,
+"seed": 2,
+"trips": 65.12,
+"secs": 24.2,
+"longest": 88,
+"held": 0.208,
+"idle": 0.06,
+"stuck": 0,
+"nopath": 0,
+"per1000": 6.87,
+"area": 460512,
+"spare": 1.44,
+"design": "blocks48s1 2:2:2"
+},
+{
+"name": "blocks48s1 2:2:2",
+"cost": {
+"track": 9473,
+"rails": 3694,
+"signals": 644,
+"chain": 513,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+1066,
+240
+]
+},
+"scene": "blocks48s1",
+"trains": 36,
+"seed": 1,
+"trips": 70.62,
+"secs": 25.2,
+"longest": 80,
+"held": 0.222,
+"idle": 0.7,
+"stuck": 0,
+"nopath": 0,
+"per1000": 7.46,
+"area": 460512,
+"spare": 1.44,
+"design": "blocks48s1 2:2:2"
+},
+{
+"name": "blocks48s1 2:2:2",
+"cost": {
+"track": 9473,
+"rails": 3694,
+"signals": 644,
+"chain": 513,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+1066,
+240
+]
+},
+"scene": "blocks48s1",
+"trains": 36,
+"seed": 2,
+"trips": 70.5,
+"secs": 24.9,
+"longest": 83,
+"held": 0.209,
+"idle": 0.67,
+"stuck": 0,
+"nopath": 0,
+"per1000": 7.44,
+"area": 460512,
+"spare": 1.44,
+"design": "blocks48s1 2:2:2"
+},
+{
+"name": "blocks48s1 2:2:2",
+"cost": {
+"track": 9473,
+"rails": 3694,
+"signals": 644,
+"chain": 513,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+1066,
+240
+]
+},
+"scene": "blocks48s1",
+"trains": 40,
+"seed": 1,
+"trips": 70.38,
+"secs": 25.6,
+"longest": 150,
+"held": 0.246,
+"idle": 4.18,
+"stuck": 0,
+"nopath": 0,
+"per1000": 7.43,
+"area": 460512,
+"spare": 1.44,
+"design": "blocks48s1 2:2:2"
+},
+{
+"name": "blocks48s1 2:2:2",
+"cost": {
+"track": 9473,
+"rails": 3694,
+"signals": 644,
+"chain": 513,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+1066,
+240
+]
+},
+"scene": "blocks48s1",
+"trains": 40,
+"seed": 2,
+"trips": 69.5,
+"secs": 26.1,
+"longest": 73,
+"held": 0.236,
+"idle": 3.62,
+"stuck": 0,
+"nopath": 0,
+"per1000": 7.34,
+"area": 460512,
+"spare": 1.44,
+"design": "blocks48s1 2:2:2"
+},
+{
+"name": "blocks48s2 2:2:2",
+"cost": {
+"track": 9311,
+"rails": 3665,
+"signals": 607,
+"chain": 474,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+1108,
+240
+]
+},
+"scene": "blocks48s2",
+"trains": 36,
+"seed": 1,
+"trips": 69.88,
+"secs": 26.0,
+"longest": 90,
+"held": 0.203,
+"idle": 0.35,
+"stuck": 0,
+"nopath": 0,
+"per1000": 7.5,
+"area": 489736,
+"spare": 1.41,
+"design": "blocks48s2 2:2:2"
+},
+{
+"name": "blocks48s2 2:2:2",
+"cost": {
+"track": 9311,
+"rails": 3665,
+"signals": 607,
+"chain": 474,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+1108,
+240
+]
+},
+"scene": "blocks48s2",
+"trains": 36,
+"seed": 2,
+"trips": 70.75,
+"secs": 25.0,
+"longest": 92,
+"held": 0.212,
+"idle": 0.52,
+"stuck": 0,
+"nopath": 0,
+"per1000": 7.6,
+"area": 489736,
+"spare": 1.41,
+"design": "blocks48s2 2:2:2"
+},
+{
+"name": "even48 h48 plait",
+"cost": {
+"track": 7681,
+"rails": 3204,
+"signals": 630,
+"chain": 484,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 36,
+"seed": 1,
+"trips": 77.0,
+"secs": 22.7,
+"longest": 53,
+"held": 0.148,
+"idle": 0.41,
+"stuck": 0,
+"nopath": 0,
+"per1000": 10.02,
+"design": "even48 h48 plait"
+},
+{
+"name": "even48 h48 plait",
+"cost": {
+"track": 7681,
+"rails": 3204,
+"signals": 630,
+"chain": 484,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 36,
+"seed": 2,
+"trips": 76.5,
+"secs": 22.5,
+"longest": 62,
+"held": 0.166,
+"idle": 1.01,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.96,
+"design": "even48 h48 plait"
+},
+{
+"name": "even48 h48 plait",
+"cost": {
+"track": 7681,
+"rails": 3204,
+"signals": 630,
+"chain": 484,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 40,
+"seed": 1,
+"trips": 73.0,
+"secs": 23.7,
+"longest": 89,
+"held": 0.173,
+"idle": 4.99,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.5,
+"design": "even48 h48 plait"
+},
+{
+"name": "even48 h48 plait",
+"cost": {
+"track": 7681,
+"rails": 3204,
+"signals": 630,
+"chain": 484,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 40,
+"seed": 2,
+"trips": 73.0,
+"secs": 23.0,
+"longest": 61,
+"held": 0.186,
+"idle": 5.4,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.5,
+"design": "even48 h48 plait"
+},
+{
+"name": "rough48s1 2f",
+"cost": {
+"track": 10870,
+"rails": 4404,
+"signals": 603,
+"chain": 468,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+736,
+470
+]
+},
+"scene": "rough48s1",
+"trains": 32,
+"seed": 1,
+"trips": 63.12,
+"secs": 26.2,
+"longest": 161,
+"held": 0.267,
+"idle": 0.11,
+"stuck": 0,
+"nopath": 0,
+"per1000": 5.81,
+"design": "rough48s1 2f"
+},
+{
+"name": "rough48s1 2f",
+"cost": {
+"track": 10870,
+"rails": 4404,
+"signals": 603,
+"chain": 468,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+736,
+470
+]
+},
+"scene": "rough48s1",
+"trains": 32,
+"seed": 2,
+"trips": 57.88,
+"secs": 27.5,
+"longest": 196,
+"held": 0.317,
+"idle": 0.09,
+"stuck": 0,
+"nopath": 0,
+"per1000": 5.32,
+"design": "rough48s1 2f"
+},
+{
+"name": "rough48s1 2f",
+"cost": {
+"track": 10870,
+"rails": 4404,
+"signals": 603,
+"chain": 468,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+736,
+470
+]
+},
+"scene": "rough48s1",
+"trains": 36,
+"seed": 1,
+"trips": 61.25,
+"secs": 28.2,
+"longest": 93,
+"held": 0.299,
+"idle": 1.7,
+"stuck": 0,
+"nopath": 0,
+"per1000": 5.63,
+"design": "rough48s1 2f"
+},
+{
+"name": "rough48s1 2f",
+"cost": {
+"track": 10870,
+"rails": 4404,
+"signals": 603,
+"chain": 468,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+736,
+470
+]
+},
+"scene": "rough48s1",
+"trains": 36,
+"seed": 2,
+"trips": 60.88,
+"secs": 29.3,
+"longest": 139,
+"held": 0.317,
+"idle": 1.26,
+"stuck": 0,
+"nopath": 0,
+"per1000": 5.6,
+"design": "rough48s1 2f"
+},
+{
+"name": "rough48s1 2f",
+"cost": {
+"track": 10870,
+"rails": 4404,
+"signals": 603,
+"chain": 468,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+736,
+470
+]
+},
+"scene": "rough48s1",
+"trains": 40,
+"seed": 1,
+"trips": 59.88,
+"secs": 26.5,
+"longest": 153,
+"held": 0.272,
+"idle": 8.37,
+"stuck": 0,
+"nopath": 0,
+"per1000": 5.51,
+"design": "rough48s1 2f"
+},
+{
+"name": "rough48s1 2f",
+"cost": {
+"track": 10870,
+"rails": 4404,
+"signals": 603,
+"chain": 468,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+736,
+470
+]
+},
+"scene": "rough48s1",
+"trains": 40,
+"seed": 2,
+"trips": 57.62,
+"secs": 27.6,
+"longest": 108,
+"held": 0.308,
+"idle": 8.33,
+"stuck": 0,
+"nopath": 0,
+"per1000": 5.3,
+"design": "rough48s1 2f"
+},
+{
+"name": "rough48s2 2f",
+"cost": {
+"track": 10012,
+"rails": 3964,
+"signals": 598,
+"chain": 482,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+712,
+444
+]
+},
+"scene": "rough48s2",
+"trains": 32,
+"seed": 1,
+"trips": 61.75,
+"secs": 26.2,
+"longest": 92,
+"held": 0.279,
+"idle": 0.02,
+"stuck": 0,
+"nopath": 0,
+"per1000": 6.17,
+"design": "rough48s2 2f"
+},
+{
+"name": "rough48s2 2f",
+"cost": {
+"track": 10012,
+"rails": 3964,
+"signals": 598,
+"chain": 482,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+712,
+444
+]
+},
+"scene": "rough48s2",
+"trains": 32,
+"seed": 2,
+"trips": 60.38,
+"secs": 26.7,
+"longest": 117,
+"held": 0.318,
+"idle": 0.1,
+"stuck": 0,
+"nopath": 0,
+"per1000": 6.03,
+"design": "rough48s2 2f"
+},
+{
+"name": "rough48s2 2f",
+"cost": {
+"track": 10012,
+"rails": 3964,
+"signals": 598,
+"chain": 482,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+712,
+444
+]
+},
+"scene": "rough48s2",
+"trains": 36,
+"seed": 1,
+"trips": 65.88,
+"secs": 27.3,
+"longest": 123,
+"held": 0.299,
+"idle": 1.02,
+"stuck": 0,
+"nopath": 0,
+"per1000": 6.58,
+"design": "rough48s2 2f"
+},
+{
+"name": "rough48s2 2f",
+"cost": {
+"track": 10012,
+"rails": 3964,
+"signals": 598,
+"chain": 482,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+712,
+444
+]
+},
+"scene": "rough48s2",
+"trains": 36,
+"seed": 2,
+"trips": 61.62,
+"secs": 29.4,
+"longest": 126,
+"held": 0.359,
+"idle": 1.16,
+"stuck": 0,
+"nopath": 0,
+"per1000": 6.16,
+"design": "rough48s2 2f"
+},
+{
+"name": "rough48s2 2f",
+"cost": {
+"track": 10012,
+"rails": 3964,
+"signals": 598,
+"chain": 482,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+712,
+444
+]
+},
+"scene": "rough48s2",
+"trains": 40,
+"seed": 1,
+"trips": 61.62,
+"secs": 27.1,
+"longest": 97,
+"held": 0.302,
+"idle": 7.19,
+"stuck": 0,
+"nopath": 0,
+"per1000": 6.16,
+"design": "rough48s2 2f"
+},
+{
+"name": "rough48s2 2f",
+"cost": {
+"track": 10012,
+"rails": 3964,
+"signals": 598,
+"chain": 482,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+712,
+444
+]
+},
+"scene": "rough48s2",
+"trains": 40,
+"seed": 2,
+"trips": 63.25,
+"secs": 25.7,
+"longest": 116,
+"held": 0.325,
+"idle": 7.83,
+"stuck": 0,
+"nopath": 0,
+"per1000": 6.32,
+"design": "rough48s2 2f"
+},
+{
+"name": "even48 h48 wide",
+"cost": {
+"track": 8959,
+"rails": 3764,
+"signals": 694,
+"chain": 532,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 36,
+"seed": 1,
+"trips": 83.25,
+"secs": 20.4,
+"longest": 62,
+"held": 0.136,
+"idle": 0.69,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.29,
+"design": "even48 h48 wide"
+},
+{
+"name": "even48 h48 wide",
+"cost": {
+"track": 8959,
+"rails": 3764,
+"signals": 694,
+"chain": 532,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 36,
+"seed": 2,
+"trips": 83.88,
+"secs": 20.1,
+"longest": 58,
+"held": 0.138,
+"idle": 1.12,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.36,
+"design": "even48 h48 wide"
+},
+{
+"name": "even48 h48 wide",
+"cost": {
+"track": 8959,
+"rails": 3764,
+"signals": 694,
+"chain": 532,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 40,
+"seed": 1,
+"trips": 81.38,
+"secs": 20.7,
+"longest": 51,
+"held": 0.125,
+"idle": 5.4,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.08,
+"design": "even48 h48 wide"
+},
+{
+"name": "even48 h48 wide",
+"cost": {
+"track": 8959,
+"rails": 3764,
+"signals": 694,
+"chain": 532,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 40,
+"seed": 2,
+"trips": 83.0,
+"secs": 19.9,
+"longest": 47,
+"held": 0.111,
+"idle": 5.56,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.26,
+"design": "even48 h48 wide"
+},
+{
+"name": "even48 h48 wide off",
+"cost": {
+"track": 11077,
+"rails": 4396,
+"signals": 700,
+"chain": 538,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+634,
+386
+]
+},
+"scene": "even48",
+"trains": 36,
+"seed": 1,
+"trips": 82.38,
+"secs": 20.9,
+"longest": 84,
+"held": 0.158,
+"idle": 0.58,
+"stuck": 0,
+"nopath": 0,
+"per1000": 7.44,
+"design": "even48 h48 wide off"
+},
+{
+"name": "even48 h48 wide off",
+"cost": {
+"track": 11077,
+"rails": 4396,
+"signals": 700,
+"chain": 538,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+634,
+386
+]
+},
+"scene": "even48",
+"trains": 36,
+"seed": 2,
+"trips": 85.0,
+"secs": 20.1,
+"longest": 55,
+"held": 0.13,
+"idle": 0.55,
+"stuck": 0,
+"nopath": 0,
+"per1000": 7.67,
+"design": "even48 h48 wide off"
+},
+{
+"name": "even48 h48 wide off",
+"cost": {
+"track": 11077,
+"rails": 4396,
+"signals": 700,
+"chain": 538,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+634,
+386
+]
+},
+"scene": "even48",
+"trains": 40,
+"seed": 1,
+"trips": 81.62,
+"secs": 21.0,
+"longest": 70,
+"held": 0.154,
+"idle": 4.15,
+"stuck": 0,
+"nopath": 0,
+"per1000": 7.37,
+"design": "even48 h48 wide off"
+},
+{
+"name": "even48 h48 wide off",
+"cost": {
+"track": 11077,
+"rails": 4396,
+"signals": 700,
+"chain": 538,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+634,
+386
+]
+},
+"scene": "even48",
+"trains": 40,
+"seed": 2,
+"trips": 81.62,
+"secs": 21.0,
+"longest": 58,
+"held": 0.142,
+"idle": 4.43,
+"stuck": 0,
+"nopath": 0,
+"per1000": 7.37,
+"design": "even48 h48 wide off"
+}
+]

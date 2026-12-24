@@ -1,0 +1,20 @@
+G12 t2 ways up to 0 tiles longer: 8 trains can lock, 12 places (201 arrows) []
+G12 t2 ways up to 50 tiles longer: 8 trains can lock, 12 places (220 arrows) []
+G12 t2 ways up to 200 tiles longer: 8 trains can lock, 12 places (220 arrows) []
+G12 t2 ways up to 1000 tiles longer: 8 trains can lock, 12 places (220 arrows) []
+G24 t2 ways up to 0 tiles longer: 8 trains can lock, 12 places (440 arrows) []
+G24 t2 ways up to 50 tiles longer: 8 trains can lock, 12 places (480 arrows) []
+G24 t2 ways up to 200 tiles longer: 8 trains can lock, 12 places (480 arrows) []
+G24 t2 ways up to 1000 tiles longer: 8 trains can lock, 12 places (480 arrows) []
+b24s1 c3 u9 ways up to 0 tiles longer: 9 trains can lock, 12 places (262 arrows) []
+b24s1 c3 u9 ways up to 50 tiles longer: 9 trains can lock, 12 places (320 arrows) []
+b24s1 c3 u9 ways up to 200 tiles longer: 9 trains can lock, 12 places (330 arrows) []
+b24s1 c3 u9 ways up to 1000 tiles longer: 9 trains can lock, 12 places (330 arrows) []
+E24 ways up to 0 tiles longer: 8 trains can lock, 12 places (246 arrows) ['B1_0', 'A3_1']
+E24 ways up to 50 tiles longer: 8 trains can lock, 12 places (304 arrows) ['B1_0', 'A3_1']
+E24 ways up to 200 tiles longer: 8 trains can lock, 12 places (304 arrows) ['B1_0', 'A3_1']
+E24 ways up to 1000 tiles longer: 8 trains can lock, 12 places (304 arrows) ['B1_0', 'A3_1']
+b24s1 c3 w1 ways up to 0 tiles longer: no circle (236 arrows) 
+b24s1 c3 w1 ways up to 50 tiles longer: no circle (304 arrows) 
+b24s1 c3 w1 ways up to 200 tiles longer: no circle (304 arrows) 
+b24s1 c3 w1 ways up to 1000 tiles longer: no circle (304 arrows) 

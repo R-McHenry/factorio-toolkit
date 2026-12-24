@@ -1,0 +1,164 @@
+[
+{
+"name": "star24",
+"cost": {
+"track": 3517,
+"rails": 1342,
+"signals": 306,
+"chain": 236,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+386,
+242
+]
+},
+"scene": "even24",
+"trains": 16,
+"seed": 1,
+"trips": 48.62,
+"secs": 14.5,
+"longest": 32,
+"held": 0.108,
+"idle": 0.28,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.83
+},
+{
+"name": "star24",
+"cost": {
+"track": 3517,
+"rails": 1342,
+"signals": 306,
+"chain": 236,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+386,
+242
+]
+},
+"scene": "even24",
+"trains": 16,
+"seed": 2,
+"trips": 48.75,
+"secs": 14.3,
+"longest": 38,
+"held": 0.127,
+"idle": 0.17,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.86
+},
+{
+"name": "star24",
+"cost": {
+"track": 3517,
+"rails": 1342,
+"signals": 306,
+"chain": 236,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+386,
+242
+]
+},
+"scene": "even24",
+"trains": 16,
+"seed": 3,
+"trips": 48.88,
+"secs": 14.3,
+"longest": 38,
+"held": 0.123,
+"idle": 0.27,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.9
+},
+{
+"name": "star24",
+"cost": {
+"track": 3517,
+"rails": 1342,
+"signals": 306,
+"chain": 236,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+386,
+242
+]
+},
+"scene": "even24",
+"trains": 18,
+"seed": 1,
+"trips": 51.5,
+"secs": 14.7,
+"longest": 41,
+"held": 0.129,
+"idle": 1.08,
+"stuck": 0,
+"nopath": 0,
+"per1000": 14.64
+},
+{
+"name": "star24",
+"cost": {
+"track": 3517,
+"rails": 1342,
+"signals": 306,
+"chain": 236,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+386,
+242
+]
+},
+"scene": "even24",
+"trains": 18,
+"seed": 2,
+"trips": 50.25,
+"secs": 15.4,
+"longest": 43,
+"held": 0.129,
+"idle": 0.91,
+"stuck": 0,
+"nopath": 0,
+"per1000": 14.29
+},
+{
+"name": "star24",
+"cost": {
+"track": 3517,
+"rails": 1342,
+"signals": 306,
+"chain": 236,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+386,
+242
+]
+},
+"scene": "even24",
+"trains": 18,
+"seed": 3,
+"trips": 49.12,
+"secs": 15.6,
+"longest": 54,
+"held": 0.154,
+"idle": 1.11,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.97
+}
+]

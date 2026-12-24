@@ -1,0 +1,17 @@
+1:0:0:1,3,.25,.24 {'area': 126984, 'spare': 1.57, 'plan': '1:0:0:1,3,.25,.24'} 211 9.086
+1:2:0:1,3,.25,.24 {'area': 126984, 'spare': 1.57, 'plan': '1:2:0:1,3,.25,.24'} 211 9.086
+1:0:0:1,1,.25,.12 {'area': 122682, 'spare': 1.51, 'plan': '1:0:0:1,1,.25,.12'} 232 3.364
+# 16/18 in 115 s
+# 18/18 in 43 s
+blocks12s1 1:0:0:1,3,.25,.24: 1883 tiles, 130 signals, spare 1.57
+    7 trains:  31.25 trips a minute (sd 0.35, 2 runs), 16.59 per 1000 tiles,   8.3 s a trip (longest 23), held 4%, idle 0.0, stuck 0, no path 0
+    8 trains:  34.44 trips a minute (sd 0.62, 2 runs), 18.29 per 1000 tiles,   8.6 s a trip (longest 22), held 4%, idle 0.2, stuck 0, no path 0
+    9 trains:  37.50 trips a minute (sd 0.54, 2 runs), 19.91 per 1000 tiles,   8.4 s a trip (longest 21), held 4%, idle 0.6, stuck 0, no path 0
+blocks12s1 1:2:0:1,3,.25,.24: 1676 tiles, 137 signals, spare 1.57
+    7 trains:  30.87 trips a minute (sd 0.35, 2 runs), 18.42 per 1000 tiles,   8.3 s a trip (longest 23), held 6%, idle 0.1, stuck 0, no path 0
+    8 trains:  33.25 trips a minute (sd 1.41, 2 runs), 19.84 per 1000 tiles,   9.0 s a trip (longest 30), held 7%, idle 0.2, stuck 0, no path 0
+    9 trains:  34.75 trips a minute (sd 0.89, 2 runs), 20.73 per 1000 tiles,   9.2 s a trip (longest 25), held 8%, idle 0.8, stuck 0, no path 0
+blocks12s1 1:0:0:1,1,.25,.12: 1796 tiles, 121 signals, spare 1.51
+    7 trains:  30.44 trips a minute (sd 0.26, 2 runs), 16.95 per 1000 tiles,   8.8 s a trip (longest 23), held 4%, idle 0.0, stuck 0, no path 0
+    8 trains:  34.06 trips a minute (sd 0.26, 2 runs), 18.96 per 1000 tiles,   8.8 s a trip (longest 23), held 3%, idle 0.2, stuck 0, no path 0
+    9 trains:  36.94 trips a minute (sd 0.62, 2 runs), 20.56 per 1000 tiles,   8.8 s a trip (longest 27), held 3%, idle 0.6, stuck 0, no path 0

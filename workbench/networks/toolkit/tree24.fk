@@ -1,0 +1,31 @@
+import Road, Line, Straight, Single, Station from "rail.fk"
+import Branches, Forks, Ends from "lib.fk"
+box (-300, -120) (300, 120)
+module RoadEnds box (0, -14) (15, 19) {
+  plug w: Road @(0, 5, w)
+  plug n: Line @(12, -14, n)
+  plug s: Line @(13, 19, s)
+  track main: w, n, s
+}
+# four stations on a side road
+module Four<a, b, c, d> box (0, -44) (42, 45) {
+  plug w: Line @(0, 1, w)
+  f = Forks @(0, 0)
+  g = Ends @f.e by w
+  s1 = Station<name=$a> @f.n
+  s2 = Station<name=$b> @f.s
+  s3 = Station<name=$c> @g.n
+  s4 = Station<name=$d> @g.s
+  track main: w, f.w
+}
+mid = Branches @(0, 0)
+re = Straight<n=31> @mid.e by w
+rw = Straight<n=31> @mid.w by e
+e = RoadEnds @re.e by w
+w = RoadEnds @rw.w by w
+a = Four<a="A", b="B", c="B", d="A"> @mid.n by w
+b = Four<a="A", b="B", c="B", d="A"> @mid.s by w
+c = Four<a="A", b="B", c="B", d="A"> @e.n by w
+d = Four<a="A", b="B", c="B", d="A"> @e.s by w
+f = Four<a="A", b="B", c="B", d="A"> @w.n by w
+g = Four<a="A", b="B", c="B", d="A"> @w.s by w

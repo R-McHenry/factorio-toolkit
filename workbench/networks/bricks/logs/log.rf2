@@ -1,0 +1,2 @@
+R48s2 c5 w3 a2 seed 2 cost 812 through a station 0
+R48s2 c5 w3 a2 {'roads': 41, 'dead_ends': 0, 'H': [26, 164, 248, 384, 502, 586]} {'mean': 493, 'far': 0, 'none': 0, 'pairs': 1152} track 19370 lock from 4 4

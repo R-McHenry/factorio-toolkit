@@ -1,0 +1,4 @@
+# 2/2 in 72 s
+even6 even6 h6: 452 tiles, 60 signals
+    4 trains:  24.83 trips a minute (sd 0.00, 1 runs), 54.94 per 1000 tiles,   4.7 s a trip (longest 10), held 0%, idle 0.0, stuck 0, no path 0
+    5 trains:  16.67 trips a minute (sd 0.00, 1 runs), 36.87 per 1000 tiles,   4.8 s a trip (longest 7), held 0%, idle 2.3, stuck 0, no path 0

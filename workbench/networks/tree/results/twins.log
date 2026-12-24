@@ -1,0 +1,15 @@
+h6 [] {'track': 768, 'rails': 313, 'signals': 72, 'chain': 60, 'raised': 0, 'ramps': 0, 'supports': 0, 'box': (110, 100)}
+h12 [] {'track': 1695, 'rails': 674, 'signals': 154, 'chain': 122, 'raised': 0, 'ramps': 0, 'supports': 0, 'box': (254, 104)}
+h24 [] {'track': 4003, 'rails': 1626, 'signals': 334, 'chain': 260, 'raised': 0, 'ramps': 0, 'supports': 0, 'box': (392, 250)}
+# 12/14 in 42 s
+# 14/14 in 22 s
+even6x2 h6, two bays a site: 768 tiles, 72 signals
+    6 trains:  26.38 trips a minute (sd 0.53, 2 runs), 34.34 per 1000 tiles,   8.7 s a trip (longest 31), held 26%, idle 0.0, stuck 0, no path 0
+    8 trains:  27.69 trips a minute (sd 0.62, 2 runs), 36.05 per 1000 tiles,  10.6 s a trip (longest 56), held 38%, idle 0.9, stuck 0, no path 0
+even12x2 h12, two bays a site: 1695 tiles, 154 signals
+   12 trains:  35.88 trips a minute (sd 0.71, 2 runs), 21.16 per 1000 tiles,  15.2 s a trip (longest 122), held 40%, idle 0.0, stuck 0, no path 0
+   14 trains:  37.31 trips a minute (sd 1.15, 2 runs), 22.01 per 1000 tiles,  17.3 s a trip (longest 97), held 46%, idle 0.1, stuck 0, no path 0
+   16 trains:  34.88 trips a minute (sd 0.71, 2 runs), 20.58 per 1000 tiles,  19.9 s a trip (longest 123), held 51%, idle 1.3, stuck 0, no path 0
+even24x2 h24, two bays a site: 4003 tiles, 334 signals
+   24 trains:  46.81 trips a minute (sd 0.44, 2 runs), 11.70 per 1000 tiles,  26.0 s a trip (longest 125), held 41%, idle 0.0, stuck 0, no path 0
+   28 trains:  47.62 trips a minute (sd 0.53, 2 runs), 11.89 per 1000 tiles,  30.5 s a trip (longest 216), held 46%, idle 0.1, stuck 0, no path 0

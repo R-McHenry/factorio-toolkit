@@ -1,0 +1,4 @@
+h48 fat off [] {'track': 12001, 'rails': 4720, 'signals': 726, 'chain': 540, 'raised': 0, 'ramps': 0, 'supports': 0, 'box': (642, 392)}
+# 2/2 in 36 s
+even48x2 h48 fat off, two bays a site: 12001 tiles, 726 signals
+   56 trains:  81.19 trips a minute (sd 0.44, 2 runs),  6.77 per 1000 tiles,  36.5 s a trip (longest 197), held 38%, idle 0.0, stuck 0, no path 0

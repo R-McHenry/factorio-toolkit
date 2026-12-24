@@ -1,0 +1,10 @@
+# 12/12 in 89 s
+even48 h48 fat: 7645 tiles, 580 signals
+   32 trains:  74.81 trips a minute (sd 0.80, 2 runs),  9.79 per 1000 tiles,  20.8 s a trip (longest 82), held 13%, idle 0.0, stuck 0, no path 0
+   36 trains:  73.88 trips a minute (sd 1.94, 2 runs),  9.66 per 1000 tiles,  23.2 s a trip (longest 73), held 20%, idle 1.2, stuck 0, no path 0
+even48 h48 fat, two lane changes: 7704 tiles, 588 signals
+   32 trains:  73.44 trips a minute (sd 2.04, 2 runs),  9.54 per 1000 tiles,  21.1 s a trip (longest 67), held 12%, idle 0.1, stuck 0, no path 0
+   36 trains:  77.19 trips a minute (sd 3.80, 2 runs), 10.02 per 1000 tiles,  22.4 s a trip (longest 74), held 15%, idle 0.8, stuck 0, no path 0
+even48 h48: 6878 tiles, 554 signals
+   32 trains:  68.06 trips a minute (sd 4.16, 2 runs),  9.89 per 1000 tiles,  22.9 s a trip (longest 82), held 17%, idle 0.2, stuck 0, no path 0
+   36 trains:  68.69 trips a minute (sd 0.98, 2 runs),  9.99 per 1000 tiles,  25.8 s a trip (longest 94), held 20%, idle 0.7, stuck 0, no path 0

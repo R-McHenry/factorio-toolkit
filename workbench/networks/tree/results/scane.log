@@ -1,0 +1,8 @@
+# 4/4 in 100 s
+rough48s1 rough48s1 2f: 10870 tiles, 569 signals
+   32 trains:  60.88 trips a minute (sd 0.88, 2 runs),  5.60 per 1000 tiles,  26.1 s a trip (longest 137), held 30%, idle 0.0, stuck 0, no path 0
+   36 trains:  49.00 trips a minute (sd 9.19, 2 runs),  4.51 per 1000 tiles,  31.4 s a trip (longest 146), held 51%, idle 0.4, stuck 3, no path 0
+# 4/4 in 69 s
+rough48s2 rough48s2 2f: 10012 tiles, 558 signals
+   32 trains:  63.88 trips a minute (sd 2.65, 2 runs),  6.38 per 1000 tiles,  25.0 s a trip (longest 121), held 29%, idle 0.1, stuck 0, no path 0
+   36 trains:  53.31 trips a minute (sd 11.93, 2 runs),  5.33 per 1000 tiles,  26.6 s a trip (longest 109), held 49%, idle 0.6, stuck 28, no path 0

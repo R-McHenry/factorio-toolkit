@@ -1,0 +1,24 @@
+b12s1 c2 s2    blocks12s1     9 trains   31.4 a minute (sd 0.4) track 3440 signals 222 per1000 9.12 secs 11.3 held 5% idle 0.5 stuck 0 spare 1.85 lock {'0': None, '100': None, '1000': None}
+Traceback (most recent call last):
+  File "/home/user/work/networks/bricks/final.py", line 12, in <module>
+    S, T, x = designs.get(n); R = bench.run([(S, T, t, s) for s in (11, 12, 13)], quiet=True); c = bench.cost(T); w = ways(S, T); m = lambda k: st.mean(r[k] for r in R)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/work/networks/bricks/bench.py", line 97, in run
+    game.lua(start(S, T, nm, n, seed) + 'rcon.print("ok")')
+  File "/home/user/work/networks/bricks/game.py", line 7, in lua
+    if r.returncode or 'Error' in r.stdout: raise RuntimeError((r.stdout + r.stderr)[-900:])
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Traceback (most recent call last):
+  File "<frozen runpy>", line 189, in _run_module_as_main
+  File "<frozen runpy>", line 148, in _get_module_details
+  File "<frozen runpy>", line 112, in _get_module_details
+  File "/home/user/work/railport/fk-rail/fk/__init__.py", line 36
+    >>>>>>> 712c769a
+              ^
+SyntaxError: invalid decimal literal
+
+b24s1 c2 s2      18 trains, 30 min: 48.7 a minute, longest trip 54 s, stuck 0
+b24s1 c2 s1      18 trains, 30 min: 48.7 a minute, longest trip 54 s, stuck 0
+b12s1 c2 s2      9 trains, 30 min: 30.97 a minute, longest trip 31 s, stuck 0
+b48s1 c2 s2    blocks48s1    38 trains   63.5 a minute (sd 1.1) track 19054 signals 1262 per1000 3.33 secs 29.5 held 15% idle 1.4 stuck 0 spare 1.91 lock {'0': None, '100': None, '1000': None}
+b48s1 c2 s2      38 trains, 30 min: 62.5 a minute, longest trip 100 s, stuck 0

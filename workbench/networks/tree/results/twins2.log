@@ -1,0 +1,16 @@
+h24 mix [] {'track': 4273, 'rails': 1722, 'signals': 288, 'chain': 214, 'raised': 0, 'ramps': 0, 'supports': 0, 'box': (392, 250)}
+line24 [] {'track': 4796, 'rails': 1952, 'signals': 372, 'chain': 288, 'raised': 0, 'ramps': 0, 'supports': 0, 'box': (488, 224)}
+h24 two tracks [] {'track': 5001, 'rails': 1934, 'signals': 267, 'chain': 193, 'raised': 0, 'ramps': 0, 'supports': 0, 'box': (392, 250)}
+h12 mix [] {'track': 1826, 'rails': 720, 'signals': 139, 'chain': 107, 'raised': 0, 'ramps': 0, 'supports': 0, 'box': (254, 104)}
+h12 two tracks [] {'track': 2223, 'rails': 834, 'signals': 110, 'chain': 78, 'raised': 0, 'ramps': 0, 'supports': 0, 'box': (254, 104)}
+# 10/10 in 44 s
+even24x2 h24 mix, two bays a site: 4273 tiles, 288 signals
+   26 trains:  49.56 trips a minute (sd 0.08, 2 runs), 11.59 per 1000 tiles,  26.8 s a trip (longest 145), held 45%, idle 0.0, stuck 0, no path 0
+even24x2 line24, two bays a site: 4796 tiles, 372 signals
+   26 trains:  53.31 trips a minute (sd 1.15, 2 runs), 11.12 per 1000 tiles,  24.2 s a trip (longest 99), held 34%, idle 0.0, stuck 0, no path 0
+even24x2 h24 two tracks, two bays a site: 5001 tiles, 267 signals
+   26 trains:  47.50 trips a minute (sd 0.54, 2 runs),  9.50 per 1000 tiles,  28.1 s a trip (longest 195), held 44%, idle 0.0, stuck 0, no path 0
+even12x2 h12 mix, two bays a site: 1826 tiles, 139 signals
+   13 trains:  35.38 trips a minute (sd 0.88, 2 runs), 19.38 per 1000 tiles,  17.2 s a trip (longest 91), held 44%, idle 0.0, stuck 0, no path 0
+even12x2 h12 two tracks, two bays a site: 2223 tiles, 110 signals
+   13 trains:  34.25 trips a minute (sd 0.35, 2 runs), 15.40 per 1000 tiles,  17.3 s a trip (longest 131), held 45%, idle 0.0, stuck 0, no path 0

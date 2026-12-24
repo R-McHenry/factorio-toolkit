@@ -1,0 +1,7 @@
+h12 off [] {'track': 2231, 'rails': 838, 'signals': 138, 'chain': 108, 'raised': 0, 'ramps': 0, 'supports': 0, 'box': (258, 104)}
+h24 off [] {'track': 5148, 'rails': 1974, 'signals': 320, 'chain': 246, 'raised': 0, 'ramps': 0, 'supports': 0, 'box': (392, 258)}
+# 4/4 in 23 s
+even12x2 h12 off, two bays a site: 2231 tiles, 138 signals
+   13 trains:  42.44 trips a minute (sd 0.26, 2 runs), 19.02 per 1000 tiles,  13.1 s a trip (longest 73), held 35%, idle 0.0, stuck 0, no path 0
+even24x2 h24 off, two bays a site: 5148 tiles, 320 signals
+   26 trains:  56.81 trips a minute (sd 0.44, 2 runs), 11.04 per 1000 tiles,  22.4 s a trip (longest 119), held 41%, idle 0.0, stuck 0, no path 0

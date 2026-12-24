@@ -1,0 +1,482 @@
+[
+{
+"name": "2:0:1:1",
+"cost": {
+"track": 5868,
+"rails": 2410,
+"signals": 349,
+"chain": 248,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+682,
+266
+]
+},
+"scene": "blocks24s1",
+"trains": 16,
+"seed": 1,
+"trips": 49.88,
+"secs": 14.3,
+"longest": 29,
+"held": 0.034,
+"idle": 0.12,
+"stuck": 0,
+"nopath": 0,
+"per1000": 8.5,
+"area": 223014,
+"spare": 1.4,
+"plan": "2:0:1:1"
+},
+{
+"name": "2:0:1:1",
+"cost": {
+"track": 5868,
+"rails": 2410,
+"signals": 349,
+"chain": 248,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+682,
+266
+]
+},
+"scene": "blocks24s1",
+"trains": 16,
+"seed": 2,
+"trips": 51.0,
+"secs": 13.8,
+"longest": 40,
+"held": 0.029,
+"idle": 0.1,
+"stuck": 0,
+"nopath": 0,
+"per1000": 8.69,
+"area": 223014,
+"spare": 1.4,
+"plan": "2:0:1:1"
+},
+{
+"name": "2:0:1:1",
+"cost": {
+"track": 5868,
+"rails": 2410,
+"signals": 349,
+"chain": 248,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+682,
+266
+]
+},
+"scene": "blocks24s1",
+"trains": 18,
+"seed": 1,
+"trips": 53.12,
+"secs": 14.8,
+"longest": 32,
+"held": 0.041,
+"idle": 0.45,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.05,
+"area": 223014,
+"spare": 1.4,
+"plan": "2:0:1:1"
+},
+{
+"name": "2:0:1:1",
+"cost": {
+"track": 5868,
+"rails": 2410,
+"signals": 349,
+"chain": 248,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+682,
+266
+]
+},
+"scene": "blocks24s1",
+"trains": 18,
+"seed": 2,
+"trips": 53.12,
+"secs": 14.8,
+"longest": 36,
+"held": 0.039,
+"idle": 0.36,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.05,
+"area": 223014,
+"spare": 1.4,
+"plan": "2:0:1:1"
+},
+{
+"name": "2:0:1:2",
+"cost": {
+"track": 5789,
+"rails": 2404,
+"signals": 341,
+"chain": 233,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+718,
+268
+]
+},
+"scene": "blocks24s1",
+"trains": 16,
+"seed": 1,
+"trips": 48.5,
+"secs": 14.8,
+"longest": 45,
+"held": 0.054,
+"idle": 0.08,
+"stuck": 0,
+"nopath": 0,
+"per1000": 8.38,
+"area": 227606,
+"spare": 1.43,
+"plan": "2:0:1:2"
+},
+{
+"name": "2:0:1:2",
+"cost": {
+"track": 5789,
+"rails": 2404,
+"signals": 341,
+"chain": 233,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+718,
+268
+]
+},
+"scene": "blocks24s1",
+"trains": 16,
+"seed": 2,
+"trips": 46.62,
+"secs": 15.6,
+"longest": 37,
+"held": 0.07,
+"idle": 0.04,
+"stuck": 0,
+"nopath": 0,
+"per1000": 8.05,
+"area": 227606,
+"spare": 1.43,
+"plan": "2:0:1:2"
+},
+{
+"name": "2:0:1:2",
+"cost": {
+"track": 5789,
+"rails": 2404,
+"signals": 341,
+"chain": 233,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+718,
+268
+]
+},
+"scene": "blocks24s1",
+"trains": 18,
+"seed": 1,
+"trips": 50.12,
+"secs": 16.1,
+"longest": 45,
+"held": 0.082,
+"idle": 0.4,
+"stuck": 0,
+"nopath": 0,
+"per1000": 8.66,
+"area": 227606,
+"spare": 1.43,
+"plan": "2:0:1:2"
+},
+{
+"name": "2:0:1:2",
+"cost": {
+"track": 5789,
+"rails": 2404,
+"signals": 341,
+"chain": 233,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+718,
+268
+]
+},
+"scene": "blocks24s1",
+"trains": 18,
+"seed": 2,
+"trips": 51.0,
+"secs": 15.4,
+"longest": 38,
+"held": 0.075,
+"idle": 0.62,
+"stuck": 0,
+"nopath": 0,
+"per1000": 8.81,
+"area": 227606,
+"spare": 1.43,
+"plan": "2:0:1:2"
+},
+{
+"name": "2:2:1:2",
+"cost": {
+"track": 5386,
+"rails": 2230,
+"signals": 325,
+"chain": 234,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+718,
+268
+]
+},
+"scene": "blocks24s1",
+"trains": 16,
+"seed": 1,
+"trips": 46.62,
+"secs": 15.4,
+"longest": 41,
+"held": 0.058,
+"idle": 0.1,
+"stuck": 0,
+"nopath": 0,
+"per1000": 8.66,
+"area": 227606,
+"spare": 1.43,
+"plan": "2:2:1:2"
+},
+{
+"name": "2:2:1:2",
+"cost": {
+"track": 5386,
+"rails": 2230,
+"signals": 325,
+"chain": 234,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+718,
+268
+]
+},
+"scene": "blocks24s1",
+"trains": 16,
+"seed": 2,
+"trips": 48.12,
+"secs": 14.9,
+"longest": 36,
+"held": 0.073,
+"idle": 0.08,
+"stuck": 0,
+"nopath": 0,
+"per1000": 8.94,
+"area": 227606,
+"spare": 1.43,
+"plan": "2:2:1:2"
+},
+{
+"name": "2:2:1:2",
+"cost": {
+"track": 5386,
+"rails": 2230,
+"signals": 325,
+"chain": 234,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+718,
+268
+]
+},
+"scene": "blocks24s1",
+"trains": 18,
+"seed": 1,
+"trips": 49.38,
+"secs": 16.3,
+"longest": 46,
+"held": 0.095,
+"idle": 0.55,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.17,
+"area": 227606,
+"spare": 1.43,
+"plan": "2:2:1:2"
+},
+{
+"name": "2:2:1:2",
+"cost": {
+"track": 5386,
+"rails": 2230,
+"signals": 325,
+"chain": 234,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+718,
+268
+]
+},
+"scene": "blocks24s1",
+"trains": 18,
+"seed": 2,
+"trips": 50.75,
+"secs": 15.8,
+"longest": 51,
+"held": 0.081,
+"idle": 0.37,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.42,
+"area": 227606,
+"spare": 1.43,
+"plan": "2:2:1:2"
+},
+{
+"name": "2:0:0:2",
+"cost": {
+"track": 4655,
+"rails": 1821,
+"signals": 300,
+"chain": 228,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+512,
+284
+]
+},
+"scene": "blocks24s1",
+"trains": 16,
+"seed": 1,
+"trips": 51.75,
+"secs": 13.3,
+"longest": 37,
+"held": 0.049,
+"idle": 0.19,
+"stuck": 0,
+"nopath": 0,
+"per1000": 11.12,
+"area": 241542,
+"spare": 1.52,
+"plan": "2:0:0:2"
+},
+{
+"name": "2:0:0:2",
+"cost": {
+"track": 4655,
+"rails": 1821,
+"signals": 300,
+"chain": 228,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+512,
+284
+]
+},
+"scene": "blocks24s1",
+"trains": 16,
+"seed": 2,
+"trips": 51.25,
+"secs": 13.4,
+"longest": 32,
+"held": 0.051,
+"idle": 0.15,
+"stuck": 0,
+"nopath": 0,
+"per1000": 11.01,
+"area": 241542,
+"spare": 1.52,
+"plan": "2:0:0:2"
+},
+{
+"name": "2:0:0:2",
+"cost": {
+"track": 4655,
+"rails": 1821,
+"signals": 300,
+"chain": 228,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+512,
+284
+]
+},
+"scene": "blocks24s1",
+"trains": 18,
+"seed": 1,
+"trips": 55.25,
+"secs": 14.2,
+"longest": 41,
+"held": 0.062,
+"idle": 0.43,
+"stuck": 0,
+"nopath": 0,
+"per1000": 11.87,
+"area": 241542,
+"spare": 1.52,
+"plan": "2:0:0:2"
+},
+{
+"name": "2:0:0:2",
+"cost": {
+"track": 4655,
+"rails": 1821,
+"signals": 300,
+"chain": 228,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+512,
+284
+]
+},
+"scene": "blocks24s1",
+"trains": 18,
+"seed": 2,
+"trips": 51.5,
+"secs": 15.1,
+"longest": 52,
+"held": 0.097,
+"idle": 0.67,
+"stuck": 0,
+"nopath": 0,
+"per1000": 11.06,
+"area": 241542,
+"spare": 1.52,
+"plan": "2:0:0:2"
+}
+]

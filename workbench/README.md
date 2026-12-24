@@ -13,6 +13,7 @@ those of the machine they were written on.
 | `railkit/` | rail modules that mate, a graph model of them, the same network in the game | done |
 | `junction/` | finely signalled train intersections | done |
 | `guard/` | a circuit guard against train deadlock | done; not needed in normal running |
+| `networks/` | train networks: a tree with waiting zones, a wall of bricks, and both from the toolkit's library | done; `examples/rails/tree.fk` and `wall.fk` |
 | `modroute/` | a search whose steps are modules: roads and factories; `factories.png` is its picture | first results |
 | `overhaul/` | the factory search in Bob's and Angel's mods, from raw ore; its toolkit data is on `claude/overhaul` | red and green work in the game |
 | `ways/` | machines, modules, beacons and quality in Space Age: rules measured, choices priced | done, not joined to the time plan |

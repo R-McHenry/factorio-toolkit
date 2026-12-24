@@ -1,0 +1,326 @@
+[
+{
+"name": "h48 fat",
+"cost": {
+"track": 7645,
+"rails": 3196,
+"signals": 580,
+"chain": 436,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 32,
+"seed": 1,
+"trips": 74.25,
+"secs": 21.1,
+"longest": 82,
+"held": 0.129,
+"idle": 0.05,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.71
+},
+{
+"name": "h48 fat",
+"cost": {
+"track": 7645,
+"rails": 3196,
+"signals": 580,
+"chain": 436,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 32,
+"seed": 2,
+"trips": 75.38,
+"secs": 20.4,
+"longest": 72,
+"held": 0.122,
+"idle": 0.03,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.86
+},
+{
+"name": "h48 fat",
+"cost": {
+"track": 7645,
+"rails": 3196,
+"signals": 580,
+"chain": 436,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 36,
+"seed": 1,
+"trips": 72.5,
+"secs": 24.1,
+"longest": 65,
+"held": 0.206,
+"idle": 1.29,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.48
+},
+{
+"name": "h48 fat",
+"cost": {
+"track": 7645,
+"rails": 3196,
+"signals": 580,
+"chain": 436,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 36,
+"seed": 2,
+"trips": 75.25,
+"secs": 22.4,
+"longest": 73,
+"held": 0.189,
+"idle": 1.17,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.84
+},
+{
+"name": "h48 fat, two lane changes",
+"cost": {
+"track": 7704,
+"rails": 3208,
+"signals": 588,
+"chain": 450,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 32,
+"seed": 1,
+"trips": 72.0,
+"secs": 21.4,
+"longest": 67,
+"held": 0.123,
+"idle": 0.23,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.35
+},
+{
+"name": "h48 fat, two lane changes",
+"cost": {
+"track": 7704,
+"rails": 3208,
+"signals": 588,
+"chain": 450,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 32,
+"seed": 2,
+"trips": 74.88,
+"secs": 20.8,
+"longest": 61,
+"held": 0.112,
+"idle": 0.02,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.72
+},
+{
+"name": "h48 fat, two lane changes",
+"cost": {
+"track": 7704,
+"rails": 3208,
+"signals": 588,
+"chain": 450,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 36,
+"seed": 1,
+"trips": 74.5,
+"secs": 23.5,
+"longest": 74,
+"held": 0.154,
+"idle": 0.65,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.67
+},
+{
+"name": "h48 fat, two lane changes",
+"cost": {
+"track": 7704,
+"rails": 3208,
+"signals": 588,
+"chain": 450,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 36,
+"seed": 2,
+"trips": 79.88,
+"secs": 21.2,
+"longest": 62,
+"held": 0.155,
+"idle": 1.01,
+"stuck": 0,
+"nopath": 0,
+"per1000": 10.37
+},
+{
+"name": "h48",
+"cost": {
+"track": 6878,
+"rails": 2830,
+"signals": 554,
+"chain": 432,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 32,
+"seed": 1,
+"trips": 71.0,
+"secs": 21.6,
+"longest": 64,
+"held": 0.153,
+"idle": 0.11,
+"stuck": 0,
+"nopath": 0,
+"per1000": 10.32
+},
+{
+"name": "h48",
+"cost": {
+"track": 6878,
+"rails": 2830,
+"signals": 554,
+"chain": 432,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 32,
+"seed": 2,
+"trips": 65.12,
+"secs": 24.1,
+"longest": 82,
+"held": 0.191,
+"idle": 0.28,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.47
+},
+{
+"name": "h48",
+"cost": {
+"track": 6878,
+"rails": 2830,
+"signals": 554,
+"chain": 432,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 36,
+"seed": 1,
+"trips": 69.38,
+"secs": 25.4,
+"longest": 94,
+"held": 0.217,
+"idle": 0.86,
+"stuck": 0,
+"nopath": 0,
+"per1000": 10.09
+},
+{
+"name": "h48",
+"cost": {
+"track": 6878,
+"rails": 2830,
+"signals": 554,
+"chain": 432,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+630,
+386
+]
+},
+"scene": "even48",
+"trains": 36,
+"seed": 2,
+"trips": 68.0,
+"secs": 26.2,
+"longest": 78,
+"held": 0.182,
+"idle": 0.51,
+"stuck": 0,
+"nopath": 0,
+"per1000": 9.89
+}
+]

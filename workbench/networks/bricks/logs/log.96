@@ -1,0 +1,8 @@
+b96s1 c6 w9 [blocks96s1] track 39296 signals 2314 (chain 982) mean way 750 through a station 0/4608 none 0 {'area': 1500640, 'spare': 2.2, 'j': 1149}
+   66 trains: 133.00 a minute (sd 0.00),  3.38 per 1000 tiles,  25.1 s a trip (longest 65), held 9%, idle 0.0, stuck 0, no path 0
+   76 trains: 141.25 a minute (sd 0.00),  3.59 per 1000 tiles,  26.8 s a trip (longest 95), held 11%, idle 0.6, stuck 0, no path 0
+   held at [(('v27_0.474u', 'v27_0.474a'), 52), (('v19_0.328d', 'v19_0.328z'), 43), (('v35_0.628u', 'v35_0.628a'), 40), (('h2_6', 'j2_788'), 39), (('h3_7', 'j3_844'), 37)]
+G96 t2 [even96] track 44295 signals 3676 (chain 2302) mean way 717 through a station 0/4608 none 0
+   66 trains: 154.50 a minute (sd 0.00),  3.49 per 1000 tiles,  20.6 s a trip (longest 59), held 5%, idle 0.0, stuck 0, no path 0
+   76 trains: 165.88 a minute (sd 0.00),  3.74 per 1000 tiles,  22.0 s a trip (longest 61), held 7%, idle 0.9, stuck 0, no path 0
+   held at [(('h4_4', 'j4_528'), 33), (('A3_3', 'v39_0.308z'), 30), (('h4_2', 'j4_240'), 28), (('h4_3', 'j4_432'), 28), (('h4_7', 'j4_720'), 27)]

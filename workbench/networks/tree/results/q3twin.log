@@ -1,0 +1,20 @@
+# 12/33 in 36 s
+# 24/33 in 46 s
+# 33/33 in 43 s
+even12 h12: 1147 tiles, 120 signals
+    8 trains:  34.92 trips a minute (sd 0.44, 3 runs), 30.44 per 1000 tiles,   8.3 s a trip (longest 27), held 9%, idle 0.3, stuck 0, no path 0
+    9 trains:  34.09 trips a minute (sd 0.61, 3 runs), 29.72 per 1000 tiles,   9.0 s a trip (longest 23), held 10%, idle 1.1, stuck 0, no path 0
+even12 h12 mix: 1274 tiles, 100 signals
+    8 trains:  34.37 trips a minute (sd 1.11, 3 runs), 26.98 per 1000 tiles,   8.4 s a trip (longest 29), held 9%, idle 0.3, stuck 0, no path 0
+    9 trains:  33.08 trips a minute (sd 0.56, 3 runs), 25.97 per 1000 tiles,   9.1 s a trip (longest 29), held 12%, idle 1.2, stuck 0, no path 0
+even12 h12 two tracks: 1640 tiles, 85 signals
+    8 trains:  32.88 trips a minute (sd 1.21, 3 runs), 20.05 per 1000 tiles,   9.0 s a trip (longest 27), held 13%, idle 0.4, stuck 0, no path 0
+even24 h24: 2946 tiles, 246 signals
+   16 trains:  49.25 trips a minute (sd 0.82, 3 runs), 16.72 per 1000 tiles,  14.2 s a trip (longest 65), held 17%, idle 0.3, stuck 0, no path 0
+   18 trains:  47.75 trips a minute (sd 0.33, 3 runs), 16.21 per 1000 tiles,  15.4 s a trip (longest 57), held 20%, idle 1.8, stuck 0, no path 0
+even24 h24 mix: 3195 tiles, 201 signals
+   16 trains:  48.96 trips a minute (sd 0.50, 3 runs), 15.32 per 1000 tiles,  14.1 s a trip (longest 53), held 18%, idle 0.3, stuck 0, no path 0
+   18 trains:  48.75 trips a minute (sd 0.55, 3 runs), 15.26 per 1000 tiles,  15.1 s a trip (longest 65), held 20%, idle 1.8, stuck 0, no path 0
+even24 line24: 3531 tiles, 324 signals
+   16 trains:  49.88 trips a minute (sd 2.29, 3 runs), 14.12 per 1000 tiles,  14.0 s a trip (longest 39), held 11%, idle 0.2, stuck 0, no path 0
+   18 trains:  52.79 trips a minute (sd 2.53, 3 runs), 14.95 per 1000 tiles,  14.5 s a trip (longest 49), held 12%, idle 0.8, stuck 0, no path 0

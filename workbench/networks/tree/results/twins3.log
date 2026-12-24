@@ -1,0 +1,10 @@
+h48 [] {'track': 9013, 'rails': 3682, 'signals': 708, 'chain': 538, 'raised': 0, 'ramps': 0, 'supports': 0, 'box': (638, 392)}
+h48 fat [] {'track': 9780, 'rails': 4048, 'signals': 734, 'chain': 542, 'raised': 0, 'ramps': 0, 'supports': 0, 'box': (638, 392)}
+h48 fat, two lane changes [] {'track': 9838, 'rails': 4060, 'signals': 742, 'chain': 556, 'raised': 0, 'ramps': 0, 'supports': 0, 'box': (638, 392)}
+# 6/6 in 70 s
+even48x2 h48, two bays a site: 9013 tiles, 708 signals
+   56 trains:  68.25 trips a minute (sd 3.54, 2 runs),  7.57 per 1000 tiles,  44.0 s a trip (longest 245), held 46%, idle 0.0, stuck 0, no path 0
+even48x2 h48 fat, two bays a site: 9780 tiles, 734 signals
+   56 trains:  73.62 trips a minute (sd 1.24, 2 runs),  7.53 per 1000 tiles,  40.5 s a trip (longest 322), held 44%, idle 0.0, stuck 0, no path 0
+even48x2 h48 fat, two lane changes, two bays a site: 9838 tiles, 742 signals
+   56 trains:  76.25 trips a minute (sd 1.41, 2 runs),  7.75 per 1000 tiles,  39.4 s a trip (longest 159), held 36%, idle 0.0, stuck 0, no path 0

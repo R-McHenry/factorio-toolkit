@@ -1,0 +1,29 @@
+b12s1 c2 [blocks12s1] track 3464 signals 226 (chain 102) mean way 274 through a station 0/72 none 0 {'area': 151384, 'spare': 1.87, 'j': 438}
+    6 trains:  25.00 a minute (sd 0.00),  7.22 per 1000 tiles,   9.4 s a trip (longest 17), held 1%, idle 0.0, stuck 0, no path 0
+    8 trains:  33.06 a minute (sd 0.26),  9.54 per 1000 tiles,   9.4 s a trip (longest 20), held 2%, idle 0.1, stuck 0, no path 0
+b12s1 c3 [blocks12s1] track 2733 signals 182 (chain 96) mean way 256 through a station 16/72 none 0 {'area': 142484, 'spare': 1.76, 'j': 378}
+    6 trains:  24.69 a minute (sd 0.44),  9.04 per 1000 tiles,   9.6 s a trip (longest 21), held 3%, idle 0.0, stuck 0, no path 0
+    8 trains:  31.31 a minute (sd 0.44), 11.46 per 1000 tiles,  10.2 s a trip (longest 32), held 5%, idle 0.1, stuck 0, no path 0
+b12s1 c3 t1 [blocks12s1] track 2772 signals 192 (chain 108) mean way 232 through a station 0/72 none 0 {'area': 140892, 'spare': 1.74, 'j': 393}
+    6 trains:  24.75 a minute (sd 1.06),  8.93 per 1000 tiles,   9.4 s a trip (longest 32), held 6%, idle 0.0, stuck 0, no path 0
+    8 trains:  30.19 a minute (sd 0.27), 10.89 per 1000 tiles,  10.4 s a trip (longest 32), held 12%, idle 0.2, stuck 0, no path 0
+b24s1 c2 [blocks24s1] track 8543 signals 554 (chain 222) mean way 401 through a station 0/288 none 0 {'area': 293184, 'spare': 1.84, 'j': 641}
+   12 trains:  42.25 a minute (sd 0.52),  4.95 per 1000 tiles,  12.1 s a trip (longest 32), held 2%, idle 0.0, stuck 0, no path 0
+   16 trains:  54.31 a minute (sd 1.15),  6.36 per 1000 tiles,  12.7 s a trip (longest 34), held 3%, idle 0.1, stuck 0, no path 0
+   held at [(('A22', 'v10_0.172a'), 22), (('A5', 'v9_0.172a'), 21), (('B10', 'v3_0.30z'), 20), (('B1', 'v8_0.172a'), 20), (('A20', 'v1_0.30z'), 16), (('A16', 'v9_0.172a'), 15)]
+b24s1 c3 [blocks24s1] track 7392 signals 476 (chain 216) mean way 342 through a station 72/288 none 0 {'area': 286560, 'spare': 1.8, 'j': 538}
+   12 trains:  43.75 a minute (sd 0.52),  5.92 per 1000 tiles,  11.4 s a trip (longest 36), held 3%, idle 0.0, stuck 0, no path 0
+   16 trains:  54.75 a minute (sd 0.18),  7.40 per 1000 tiles,  12.4 s a trip (longest 35), held 4%, idle 0.1, stuck 0, no path 0
+   held at [(('B10', 'v4_0.146z'), 31), (('A22', 'v10_0.282a'), 30), (('B8', 'v3_0.146z'), 26), (('h1_3', 'j1_418'), 24), (('h1_2', 'j1_366'), 19), (('h2_5', 'j2_500'), 19)]
+b24s1 c3 p1 [blocks24s1] track 8166 signals 516 (chain 230) mean way 350 through a station 0/288 none 0 {'area': 330960, 'spare': 2.08, 'j': 579}
+   12 trains:  41.81 a minute (sd 0.27),  5.12 per 1000 tiles,  12.2 s a trip (longest 31), held 5%, idle 0.0, stuck 0, no path 0
+   16 trains:  51.69 a minute (sd 0.44),  6.33 per 1000 tiles,  13.3 s a trip (longest 50), held 9%, idle 0.1, stuck 0, no path 0
+   held at [(('h1_3', 'j1_354'), 76), (('B10', 'v1_0.24z'), 73), (('h1_2', 'j1_354'), 73), (('h2_2', 'j2_328'), 64), (('h1_5', 'j1_460'), 59), (('A7', 'v10_0.304a'), 44)]
+b24s1 c3 t1 [blocks24s1] track 7762 signals 504 (chain 232) mean way 349 through a station 0/288 none 0 {'area': 325480, 'spare': 2.04, 'j': 564}
+   12 trains:  42.31 a minute (sd 0.27),  5.46 per 1000 tiles,  12.0 s a trip (longest 35), held 4%, idle 0.0, stuck 0, no path 0
+   16 trains:  53.19 a minute (sd 0.80),  6.85 per 1000 tiles,  12.9 s a trip (longest 36), held 7%, idle 0.1, stuck 0, no path 0
+   held at [(('h2_1', 'j2_320'), 53), (('h2_2', 'j2_320'), 43), (('h1_4', 'j1_496'), 41), (('h1_2', 'j1_320'), 37), (('h1_3', 'j1_320'), 36), (('h2_3', 'j2_496'), 31)]
+b24s1 c4 t1 [blocks24s1] track 7192 signals 466 (chain 234) mean way 322 through a station 0/288 none 0 {'area': 309720, 'spare': 1.94, 'j': 515}
+   12 trains:  42.50 a minute (sd 1.58),  5.91 per 1000 tiles,  11.9 s a trip (longest 41), held 6%, idle 0.0, stuck 0, no path 0
+   16 trains:  51.38 a minute (sd 2.12),  7.14 per 1000 tiles,  13.6 s a trip (longest 45), held 11%, idle 0.1, stuck 0, no path 0
+   held at [(('h2_1', 'j2_206'), 97), (('h3_0', 'j3_206'), 72), (('h1_2', 'j1_266'), 66), (('A21', 'v6_0.260a'), 44), (('h3_1', 'j3_206'), 43), (('A11', 'v6_0.260a'), 41)]

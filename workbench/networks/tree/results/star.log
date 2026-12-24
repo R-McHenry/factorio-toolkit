@@ -1,0 +1,4 @@
+# 6/6 in 129 s
+even24 star24: 3517 tiles, 306 signals
+   16 trains:  48.75 trips a minute (sd 0.13, 3 runs), 13.86 per 1000 tiles,  14.4 s a trip (longest 38), held 12%, idle 0.2, stuck 0, no path 0
+   18 trains:  50.29 trips a minute (sd 1.19, 3 runs), 14.30 per 1000 tiles,  15.2 s a trip (longest 54), held 14%, idle 1.0, stuck 0, no path 0

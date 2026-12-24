@@ -2,14 +2,21 @@
 
 ## Built, waiting to be merged
 
-All of it is on the branch `claude/mating-and-keystone`; the test benches and documents are in its `workbench/` folder.
+All of it is on the branch `claude/rails` (0.5.0.dev3, on `main` 0.4.2); the test benches and documents are in its `workbench/` folder.
 
-- **Interfaces and mating in the `.fk` language** (`mating.patch`, made on a copy of 0.4.0): `interface`, `plug`, `socket`,
-  standing a module by its faces, and `length=fit`. Examples in `examples/mating`. Three fixes come with it:
-  belt-only modules are no longer treated as solid ground; loops with belts missing are no longer called complete, and the
-  router now lays them; an open output is no longer assumed to be connected.
-- **Two sushi intersections, one port:** with splitters (a small ring of its own), and without (four belts, one giant loop). Without
-  splitters, a closed block of roads makes a second loop that never mixes; one splitter intersection on the block joins them.
+- **Interfaces and mating in the `.fk` language**: `interface`, `plug`, `socket`, standing a module by its faces, and `length=fit`. Examples in `examples/mating`.
+- **Modules that take any bus** (`belts.fk`): straight, turns and steps to the side, one of each for every interface. Placed against a face they take that face's bus.
+- **Sushi crossings as library parts** (`sushi.fk`), with splitters (a small ring of its own) and without (four belts, one giant loop). Without
+  splitters, a closed block of roads makes a second loop that never mixes; one splitter crossing on the block joins them.
+- **A design with an error in its source is no longer called complete**, and a face that meets nothing is named.
+
+## Built: train networks, tree and brick wall (`networks/`, `examples/rails/tree.fk`, `wall.fk`)
+
+- **Both are built from library parts.** In the game, trips a minute on tiles of track: tree 34 on 1143 for 12 stations, 44 on 2539 for 24; wall 35 on 2613, 62 on 6005, and 94 on 12919 for 48.
+- **The tree takes half the track or less, and ends near 80 trips a minute.** The wall carries more from about 24 stations on.
+- **On factory blocks of any size** the study's wall needs a circuit so that the two stops of a station share one booking; without it the tree carries more, too.
+- **The game frees a station when its train has left the block the stop is in.** A signal half way along a bay locks two trains for good; the judge warns.
+- **Left:** a tree or wall laid round given factory blocks by a script (the studies have planners for it), a shared booking for two stops, longer trains.
 
 ## Built: bigger train intersections (`junction/`, picture `junctions2.png`)
 
@@ -30,23 +37,28 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
   track, picks shapes that let the most trains through at once, and stands every signal, inside too. One-way lines leave out turns nobody needs.
 - **Better than the hand-made ones:** four roads in 30 tiles with every pair of ways there can be at once, 49.5 trains a minute in the game, against 23.6 for the
   old one of that size and 40 for the old 54-tile one.
-- **A library** (`rail.fk`): Straight, Bend, Loop, Cross, Tee, Over, Split, Branch, Fork, Station, Load, Unload. No rail is written in any of them.
+- **A library** (`rail.fk`): Straight, Bend, Loop, Cross, Tee, Over, Split, Branch, Branches, Fork, Forks, Ends, EndRight, EndLeft, EndBoth, Station, Load, Unload. No rail is written in any of them.
 - **Cargo:** Load and Unload join a train to a belt. `train.lua` asks for trains by plan lines, and robots build them from storage with fuel and orders.
 - **Measured with trains running:** `fk oracle trains` counts arrivals and says what holds trains up; `fk oracle measure --put ...` gives a design's rates with
   its trains. One train carried 8 ore a second as asked, 11.7 at the most, over a short road.
 - **Shorter double track:** roads may run at 22.5 degrees. Cheaper on all 21 test fields it could do before, by 0.8 to 9.4%, and one more field solved.
 - **A fault found:** a signal beside a curve fits or not by the way it faces. The old table missed that; 9,334 places now agree with the game.
-- **Left:** two tracks each way, raised track, ports at an angle, a lock-up search for whole networks, stations for longer trains, trains as part of the design
+- **Left:** two tracks each way, raised track, ports at an angle, stations for longer trains, trains as part of the design
   (which train serves which station) instead of plan lines.
 
 ## Built: drawing a layout without the game (`fk draw`, branch `claude/rails`)
 
 - An SVG plan of any layout: machines with recipes, belts with direction and net, hands, rails, signals, stations, modules by name. `--blocks` colours rails by signal block.
 
+## Built: scripts that write factories (`scripts/author.py`, `scripts/arrange.py`)
+
+- **A module from a recipe and a rate**, and **a whole factory from what is wanted**: recipes, modules, places and roads, as source the player reads and changes. All 330 recipes a
+  machine can make in the plain game compile complete. In the game: red and green up to 120 a minute each, red, green and blue 30 each, production science 15, all as asked.
+- Works on Bob's and Angel's with the same code. **Left:** raw things from sides other than the west, two things on one road, recipes that take their own product.
+
 ## Being turned from demos into scripts
 
-- **Planning** (branch `claude/plan-scripts`): which machine, modules, beacons and quality to use for a recipe, and a timetable for a goal from any start.
-- **Writing modules** (branch `claude/author-scripts`): a module from a recipe and a rate, and a factory arranged from such modules, for any set of mods.
+- **Planning** (branch `claude/plan-scripts`, its core is merged): which machine, modules, beacons and quality to use for a recipe (`scripts/ways.py`), and a timetable for a goal from any start (`scripts/timeplan`).
 
 ## Built: finely signalled train intersections (`junction/`)
 
@@ -71,10 +83,7 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
   slot taken until the train has left the bay, so ordinary running never reached a lock-up. One wire per station covers the odd cases (a train
   switched to manual, a stop rebuilt). The dead states counted in `railkit` rest on the wrong premise and need a recount.
 - **Stackers and single-headed trains** as `railkit` modules.
-- **Router faults still there:** ports one row off are joined by a long detour and called complete; a wrong item, or a
-  port that is not on its box's edge, is reported, but the design is still called complete.
-- **Next for interfaces:** one straight and one pair of bends that work for any interface (today each interface needs its
-  own), and rail interfaces in the language.
+- **Router fault still there:** ports one row off are joined by a long detour and called complete.
 - **Universal belt router:** a core that knows only sources, destinations, obstacles and belt physics.
 
 ## Started: search through modules (`modroute/`)
@@ -122,9 +131,8 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
 
 ## For Rory
 
-- Push Tern's folder. (The newest toolkit, 0.4.2 with the Linux update, is on `main`; `claude/mating-and-keystone` and `claude/rails` sit on it, tested.
-  `claude/overhaul` is merged into `claude/rails`.)
-- Say when `claude/rails` may go into `main`. It holds everything: mating, trains, the Bob's and Angel's data, the drawing. It calls itself 0.5.0.dev0.
+- Push Tern's folder. (The newest toolkit, 0.4.2 with the Linux update, is on `main`; `claude/rails` sits on it, tested, with the other branches merged in.)
+- Say when `claude/rails` may go into `main`. It holds everything built here. It calls itself 0.5.0.dev3.
 - Decide whether to save this setup for future sessions.
 - Voice bot and local MCP servers: at the computer, update the Claude app and check its Remote Control settings
   (Settings, Claude Code, Remote Control). Its four folders are listed, but not offered to cloud sessions yet.

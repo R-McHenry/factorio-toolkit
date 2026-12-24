@@ -1,0 +1,78 @@
+rough12s1 1 0 1 3.175 2030 221
+rough12s1 1 0 2 3.175 2030 221
+rough12s1 1 0 3 3.201 2118 237
+rough12s1 1 1 1 3.129 2030 188
+rough12s1 1 1 2 3.129 2030 188
+rough12s1 1 1 3 3.14 2070 194
+rough12s1 2 0 1 3.195 2454 261
+rough12s1 2 0 2 3.183 2360 260
+rough12s1 2 0 3 3.181 2398 253
+rough12s1 2 1 1 3.15 2206 245
+rough12s1 2 1 2 3.163 2408 231
+rough12s1 2 1 3 3.189 2346 208
+rough12s2 1 0 1 3.183 2188 268
+rough12s2 1 0 2 3.204 2198 256
+rough12s2 1 0 3 3.19 2206 273
+rough12s2 1 1 1 3.213 2294 204
+rough12s2 1 1 2 3.219 2298 202
+rough12s2 1 1 3 3.212 2296 203
+rough12s2 2 0 1 3.211 2418 286
+rough12s2 2 0 2 3.233 2502 300
+rough12s2 2 0 3 3.226 2530 286
+rough12s2 2 1 1 3.235 2450 312
+rough12s2 2 1 2 3.233 2696 270
+rough12s2 2 1 3 3.235 2588 289
+rough24s1 2 0 1 3.315 4634 460
+rough24s1 2 0 2 3.245 4472 364
+rough24s1 2 0 3 3.257 4554 374
+rough24s1 2 1 1 3.38 5384 493
+rough24s1 2 1 2 3.452 5150 381
+rough24s1 2 1 3 3.424 5366 473
+rough24s2 2 0 1 no plan without faults (2 lines, turned 0)
+rough24s2 2 0 2 no plan without faults (2 lines, turned 0)
+rough24s2 2 0 3 no plan without faults (2 lines, turned 0)
+rough24s2 2 1 1 3.361 5060 495
+rough24s2 2 1 2 3.379 4870 400
+rough24s2 2 1 3 3.368 5112 501
+rough24s2 1 0 1 no plan without faults (1 lines, turned 0)
+rough24s2 1 0 2 no plan without faults (1 lines, turned 0)
+rough24s2 1 0 3 no plan without faults (1 lines, turned 0)
+rough24s2 1 1 1 no plan without faults (1 lines, turned 1)
+rough24s2 1 1 2 no plan without faults (1 lines, turned 1)
+rough24s2 1 1 3 no plan without faults (1 lines, turned 1)
+rough48s1 2f 0 1 no plan without faults (2 lines, turned 0)
+rough48s1 2f 0 2 no plan without faults (2 lines, turned 0)
+rough48s1 2f 0 3 no plan without faults (2 lines, turned 0)
+rough48s1 2f 1 1 no plan without faults (2 lines, turned 1)
+rough48s1 2f 1 2 no plan without faults (2 lines, turned 1)
+rough48s1 2f 1 3 no plan without faults (2 lines, turned 1)
+rough48s1 3 0 1 3.463 10452 561
+rough48s1 3 0 2 3.445 10126 572
+rough48s1 3 0 3 3.515 10532 573
+rough48s1 3 1 1 3.617 10936 559
+rough48s1 3 1 2 no plan without faults (3 lines, turned 1)
+rough48s1 3 1 3 3.556 11162 515
+rough48s1 2 0 1 no plan without faults (2 lines, turned 0)
+rough48s1 2 0 2 no plan without faults (2 lines, turned 0)
+rough48s1 2 0 3 no plan without faults (2 lines, turned 0)
+rough48s1 2 1 1 no plan without faults (2 lines, turned 1)
+rough48s1 2 1 2 no plan without faults (2 lines, turned 1)
+rough48s1 2 1 3 no plan without faults (2 lines, turned 1)
+rough48s2 2f 0 1 3.6 10062 510
+rough48s2 2f 0 2 3.562 10138 504
+rough48s2 2f 0 3 3.607 10412 504
+rough48s2 2f 1 1 3.821 10700 537
+rough48s2 2f 1 2 no plan without faults (2 lines, turned 1)
+rough48s2 2f 1 3 3.88 10572 577
+rough48s2 3 0 1 3.47 10062 526
+rough48s2 3 0 2 3.46 10504 585
+rough48s2 3 0 3 3.442 10150 581
+rough48s2 3 1 1 3.517 10478 543
+rough48s2 3 1 2 3.568 10580 562
+rough48s2 3 1 3 3.583 10524 584
+rough48s2 2 0 1 3.551 9652 509
+rough48s2 2 0 2 3.561 9578 500
+rough48s2 2 0 3 3.543 9280 513
+rough48s2 2 1 1 3.824 10044 704
+rough48s2 2 1 2 3.796 10182 542
+rough48s2 2 1 3 3.815 10152 530

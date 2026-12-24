@@ -1,0 +1,4 @@
+# 4/4 in 324 s
+even96 even96 h96: 16126 tiles, 1274 signals
+   56 trains:  77.88 trips a minute (sd 2.12, 2 runs),  4.83 per 1000 tiles,  38.1 s a trip (longest 115), held 20%, idle 0.0, stuck 0, no path 0
+   64 trains:  82.63 trips a minute (sd 5.30, 2 runs),  5.12 per 1000 tiles,  41.4 s a trip (longest 148), held 24%, idle 0.0, stuck 0, no path 0

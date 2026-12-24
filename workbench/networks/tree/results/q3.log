@@ -1,0 +1,12 @@
+# 12/42 in 26 s
+# 24/42 in 31 s
+Traceback (most recent call last):
+  File "/home/user/work/networks/tree/q3.py", line 6, in <module>
+    arms.go(sys.argv[1], rows)
+  File "/home/user/work/networks/tree/arms.py", line 16, in go
+    for w, r in zip(part, bench.run([q[1:5] for q in part], quiet=True, **kw)): new.append(dict(name=w[0], cost=bench.cost(w[2]), **r, **(w[5] if len(w) > 5 else {})))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/work/networks/tree/bench.py", line 96, in run
+    if o != 'ok': raise RuntimeError(f'{nm}: {o}')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: even24-12#0: bad: no room for rail-chain-signal 141.5,188.5; no room for rail-chain-signal 141.5,197.5; no room for rail-chain-signal 432.5,188.5; no room for rail-chain-signal 432.5,197.5

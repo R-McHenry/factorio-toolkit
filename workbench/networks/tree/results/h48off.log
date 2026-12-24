@@ -1,0 +1,4 @@
+# 4/4 in 42 s
+even48 h48 fat off: 9822 tiles, 630 signals
+   32 trains:  74.88 trips a minute (sd 0.53, 2 runs),  7.62 per 1000 tiles,  20.7 s a trip (longest 64), held 12%, idle 0.1, stuck 0, no path 0
+   36 trains:  79.25 trips a minute (sd 1.41, 2 runs),  8.07 per 1000 tiles,  22.0 s a trip (longest 80), held 14%, idle 0.5, stuck 0, no path 0

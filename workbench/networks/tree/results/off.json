@@ -1,0 +1,326 @@
+[
+{
+"name": "h12 off",
+"cost": {
+"track": 1686,
+"rails": 618,
+"signals": 116,
+"chain": 98,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+250,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 1,
+"trips": 36.62,
+"secs": 7.6,
+"longest": 17,
+"held": 0.06,
+"idle": 0.3,
+"stuck": 0,
+"nopath": 0,
+"per1000": 21.72
+},
+{
+"name": "h12 off",
+"cost": {
+"track": 1686,
+"rails": 618,
+"signals": 116,
+"chain": 98,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+250,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 2,
+"trips": 36.88,
+"secs": 7.6,
+"longest": 19,
+"held": 0.07,
+"idle": 0.24,
+"stuck": 0,
+"nopath": 0,
+"per1000": 21.87
+},
+{
+"name": "h12 off",
+"cost": {
+"track": 1686,
+"rails": 618,
+"signals": 116,
+"chain": 98,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+250,
+98
+]
+},
+"scene": "even12",
+"trains": 8,
+"seed": 3,
+"trips": 36.62,
+"secs": 7.7,
+"longest": 18,
+"held": 0.064,
+"idle": 0.25,
+"stuck": 0,
+"nopath": 0,
+"per1000": 21.72
+},
+{
+"name": "h12 off",
+"cost": {
+"track": 1686,
+"rails": 618,
+"signals": 116,
+"chain": 98,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+250,
+98
+]
+},
+"scene": "even12",
+"trains": 9,
+"seed": 1,
+"trips": 34.75,
+"secs": 8.7,
+"longest": 21,
+"held": 0.102,
+"idle": 1.05,
+"stuck": 0,
+"nopath": 0,
+"per1000": 20.61
+},
+{
+"name": "h12 off",
+"cost": {
+"track": 1686,
+"rails": 618,
+"signals": 116,
+"chain": 98,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+250,
+98
+]
+},
+"scene": "even12",
+"trains": 9,
+"seed": 2,
+"trips": 35.88,
+"secs": 8.4,
+"longest": 21,
+"held": 0.094,
+"idle": 0.97,
+"stuck": 0,
+"nopath": 0,
+"per1000": 21.28
+},
+{
+"name": "h12 off",
+"cost": {
+"track": 1686,
+"rails": 618,
+"signals": 116,
+"chain": 98,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+250,
+98
+]
+},
+"scene": "even12",
+"trains": 9,
+"seed": 3,
+"trips": 36.0,
+"secs": 8.3,
+"longest": 20,
+"held": 0.089,
+"idle": 1.03,
+"stuck": 0,
+"nopath": 0,
+"per1000": 21.35
+},
+{
+"name": "h24 off",
+"cost": {
+"track": 4059,
+"rails": 1534,
+"signals": 272,
+"chain": 222,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+386,
+250
+]
+},
+"scene": "even24",
+"trains": 16,
+"seed": 1,
+"trips": 49.88,
+"secs": 13.7,
+"longest": 68,
+"held": 0.178,
+"idle": 0.47,
+"stuck": 0,
+"nopath": 0,
+"per1000": 12.29
+},
+{
+"name": "h24 off",
+"cost": {
+"track": 4059,
+"rails": 1534,
+"signals": 272,
+"chain": 222,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+386,
+250
+]
+},
+"scene": "even24",
+"trains": 16,
+"seed": 2,
+"trips": 50.62,
+"secs": 13.6,
+"longest": 45,
+"held": 0.165,
+"idle": 0.31,
+"stuck": 0,
+"nopath": 0,
+"per1000": 12.47
+},
+{
+"name": "h24 off",
+"cost": {
+"track": 4059,
+"rails": 1534,
+"signals": 272,
+"chain": 222,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+386,
+250
+]
+},
+"scene": "even24",
+"trains": 16,
+"seed": 3,
+"trips": 51.12,
+"secs": 13.4,
+"longest": 37,
+"held": 0.151,
+"idle": 0.27,
+"stuck": 0,
+"nopath": 0,
+"per1000": 12.6
+},
+{
+"name": "h24 off",
+"cost": {
+"track": 4059,
+"rails": 1534,
+"signals": 272,
+"chain": 222,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+386,
+250
+]
+},
+"scene": "even24",
+"trains": 18,
+"seed": 1,
+"trips": 53.75,
+"secs": 13.4,
+"longest": 36,
+"held": 0.167,
+"idle": 1.62,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.24
+},
+{
+"name": "h24 off",
+"cost": {
+"track": 4059,
+"rails": 1534,
+"signals": 272,
+"chain": 222,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+386,
+250
+]
+},
+"scene": "even24",
+"trains": 18,
+"seed": 2,
+"trips": 53.5,
+"secs": 13.6,
+"longest": 48,
+"held": 0.161,
+"idle": 1.42,
+"stuck": 0,
+"nopath": 0,
+"per1000": 13.18
+},
+{
+"name": "h24 off",
+"cost": {
+"track": 4059,
+"rails": 1534,
+"signals": 272,
+"chain": 222,
+"raised": 0,
+"ramps": 0,
+"supports": 0,
+"box": [
+386,
+250
+]
+},
+"scene": "even24",
+"trains": 18,
+"seed": 3,
+"trips": 52.62,
+"secs": 13.8,
+"longest": 41,
+"held": 0.169,
+"idle": 1.47,
+"stuck": 0,
+"nopath": 0,
+"per1000": 12.97
+}
+]

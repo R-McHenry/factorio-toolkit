@@ -1,0 +1,25 @@
+import Road, Line from "rail.fk"
+# A road with one track branching off to each side, `north` and `south` tiles from its west end: odd numbers, 13 or more, and
+# 15 or more from the east end. The two may stand opposite each other or apart.
+module Branches<len = 28, north = 13, south = 13> box (0, -14) ($len - 1, 19) {
+  plug w: Road @(0, 5, w)
+  plug e: Road @($len - 1, 0, e)
+  plug n: Line @($north - 1, -14, n)
+  plug s: Line @($south, 19, s)
+  track main: w, e, n, s
+}
+# The same off one track.
+module Forks<len = 26, north = 13, south = 13> box (0, -12) ($len - 1, 13) {
+  plug w: Line @(0, 1, w)
+  plug e: Line @($len - 1, 0, e)
+  plug n: Line @($north - 1, -12, n)
+  plug s: Line @($south, 13, s)
+  track main: w, e, n, s
+}
+# The end of one track in two
+module Ends box (0, -12) (15, 13) {
+  plug w: Line @(0, 1, w)
+  plug n: Line @(12, -12, n)
+  plug s: Line @(13, 13, s)
+  track main: w, n, s
+}

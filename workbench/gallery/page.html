@@ -33,49 +33,57 @@ figcaption{margin-top:10px;font-size:16px;line-height:1.45;max-width:70ch}figcap
 .mapw{background:var(--blue);padding:clamp(10px,2vw,24px)}.map{display:block;width:100%;height:auto}.map path{fill:#cfe4f7}.map .belt{fill:#8db9e2}.map .make,.map .chest{fill:#fff}.map .chem{fill:#ffb8a3}.map .melt{fill:#ff6b4a}.map .pipe{fill:#5f9ad0}
 ul{padding-inline-start:1.2em;max-width:70ch}li{margin:.4em 0}code{font:15px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:8px 56px}
+.scroll{overflow-x:auto;margin-top:18px}table{border-collapse:collapse;font-size:17px;line-height:1.35;width:100%;max-width:560px}td span{color:var(--soft);font-size:15px}th,td{text-align:start;padding:9px 22px 9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-weight:600;color:var(--soft);font-size:15px}td b{color:var(--hot)}
 .src{color:var(--soft);font-size:15px}
 dialog{border:0;padding:0;width:96vw;height:94vh;max-width:none;max-height:none;background:#fff}dialog::backdrop{background:#0b1a2acc}dialog .sc{width:100%;height:100%;overflow:auto}dialog img{display:block;max-width:none}dialog button{position:absolute;top:10px;right:22px;min-height:44px;padding:0 18px;border:0;background:#14283c;color:#fff;font:600 16px "Titillium Web",sans-serif;cursor:pointer}
 </style></head><body>
 <header class="hero band"><div class="in"><div>
 <h1>What we built while you drove</h1>
 <p>The big run now has a complete plan from the starting kit to the solar system edge, about 25 hours of game time. Its railgun ship has made the whole trip twice in two tries.</p>
-<p>Alongside it, the toolkit learned to snap modules together and to route and signal trains. A search now designs small factories by itself, and a planner works out what to build when.</p>
+<p>Alongside it, the toolkit learned to snap modules together, to design train networks with every signal, and to write a whole factory from a list of what you want. A planner works out what to build when.</p>
 <p>December 23 and 24, 2026</p>
 </div><figure>%%SHIP%%
 <figcaption><div class="key"><span><i style="background:#fff"></i>20 railguns</span><span><i style="background:#ff6b4a"></i>20 rocket launchers</span><span><i style="background:#ffb8a3"></i>42 gun turrets</span><span><i style="background:#6fa8dc"></i>31 cargo bays</span><span><i style="background:#123a63"></i>4 thrusters</span></div>
 The ship, drawn from its real layout: 60 by 63 tiles, bow at the top.</figcaption></figure></div></header>
-<nav aria-label="Sections"><div><a href="#you">For you</a><a href="#run">Big run</a><a href="#modules">Modules</a><a href="#trains">Trains</a><a href="#search">Factory search</a><a href="#planner">Time planner</a><a href="#quality">Quality</a><a href="#where">Where it is</a></div></nav>
+<nav aria-label="Sections"><div><a href="#you">For you</a><a href="#run">Big run</a><a href="#modules">Modules</a><a href="#trains">Trains</a><a href="#search">Factories</a><a href="#planner">Time planner</a><a href="#quality">Quality</a><a href="#where">Where it is</a></div></nav>
 <main>
 <section class="band" id="you"><div class="in"><h2>Three things wait on you</h2><div class="do">
-<div><h3>Tern's folder</h3><p>It isn't on GitHub yet. If your laptop session is pushing anyway, add it, so the big run can learn from that game too.</p></div>
-<div><h3>Two choices for the train work</h3><p>The longest train the toolkit should plan for (24 tiles now), and which version number the merged release gets.</p></div>
+<div><h3>Tern's folder</h3><p>The Linux update is on GitHub, but this folder isn't yet. Push it too, so the big run can learn from that game.</p></div>
+<div><h3>Choices for the train work</h3><p>Should a design say which trains serve which stations? How long is the longest train to plan for (24 tiles now)? And may <code>claude/rails</code> go into <code>main</code>?</p></div>
 <div><h3>One old branch</h3><p><code>claude/keystone</code> holds only the first few minutes of the big run. You can delete it.</p></div>
 </div></div></section>
 
-<section class="band alt" id="run"><div class="in"><h2>The big run has a whole plan, and robots have built ten of its 26 stages</h2>
+<section class="band alt" id="run"><div class="in"><h2>The big run has a whole plan, and robots have built 11 of its 26 stages</h2>
 <p>It plans the entire game before playing it. Any part is open at any time, and what each test teaches goes back into the plan. The real run hasn't started. These are its own reports; I read them but didn't rerun its tests.</p>
 <div class="nums"><div><b>2 of 2</b><span>flights from home to the edge, 86.5 minutes each, nothing lost for good</span></div><div><b>57 min</b><span>for its blue science base to build the far iron stage by itself</span></div><div><b>122 to 60</b><span>minutes to build the far copper mine, with 100 robots instead of 40</span></div><div><b>590</b><span>rocket launches in the plan, 410 of them for the ship</span></div></div>
 <h3>The plan, hour by hour</h3><p class="key"><span><i class="played"></i>built by robots in a game</span><span><i class="tested"></i>tested with free buildings</span><span><i class="guess"></i>estimated</span></p>
 <div class="rows" id="plan"></div>
-<div class="two"><ul><li><b>The ship still gets help.</b> It was built and loaded for free, with free power and fuel. Making those on board isn't drawn yet.</li><li><b>Labs were the largest gap.</b> Twelve labs do less than half the research the plan counted on, so it now has two stages that add more.</li></ul>
+<div class="two"><ul><li><b>The ship still gets help.</b> It was built and loaded for free, with free power and fuel. Making those on board isn't drawn yet.</li><li><b>Labs were the largest gap.</b> Twelve labs do less than half the research the plan counted on. Robots have since built 18 more in a test game, and research ran five times as fast.</li></ul>
 <ul><li><b>The far copper mine gets attacked</b> soon after it starts. It needs a standing guard, which is tested but not in the plan yet.</li><li><b>Most late stages are still estimates</b>, good to about a factor of two.</li></ul></div>
 <div class="pics"><figure class="wide"><div class="mapw">%%BASE%%</div><figcaption><b>The rocket parts factory.</b> White squares are assemblers, pale red is oil and chemistry, bright red is furnaces. Set down whole on the base, it makes about 18 low density structures and 18 processing units a minute, and it finished a rocket in the silo.</figcaption></figure></div>
 </div></section>
 
 <section class="band" id="modules"><div class="in"><h2>Modules now join by touching</h2>
-<p>Two modules with matching ports can stand edge to edge, and the toolkit treats that as the connection. Ports, box size and length can all be parameters, so a straight can stretch to fit its gap.</p>
+<p>Two modules with matching ports can stand edge to edge, and the toolkit treats that as the connection. Ports, box size and length can all be parameters, so a straight can stretch to fit its gap. The straights, turns, side steps and sushi crossings are library parts that fit any bus: a part takes the bus of whatever it stands against.</p>
 <div class="pics" data-p="mating,belts,loops"></div>
 </div></section>
 
-<section class="band alt" id="trains"><div class="in"><h2>Trains: the toolkit lays the track and places the signals</h2>
-<p>Track is a kind of connection now, with single and double rail ports. In the game, all 259 test pieces came out right, and three trains made 45 arrivals in three minutes.</p>
+<section class="band alt" id="trains"><div class="in"><h2>Trains: you say what connects, the toolkit designs the rest</h2>
+<p>You write a box, its rail ports and which of them connect. The toolkit lays the track, designs the junction and places every signal. In every junction tested in the game, exactly the routes it promised could run at once.</p>
 <h3>Trains a minute through one intersection</h3><div class="rows bars" id="junc"></div>
-<div class="pics" data-p="junctions2,routes,guard,junctions"></div></div></section>
+<h3 style="margin-top:44px">Tree or brick wall?</h3>
+<p>The tree is your guard setup grown up: groups of stations on one track, with the only waiting places between the groups. The wall is the brick layout: roads across, side roads up and down with the stations on them.</p>
+<div class="scroll"><table><thead><tr><th>Stations</th><th>Tree, a minute</th><th>Brick wall, a minute</th></tr></thead><tbody><tr><td>12</td><td>34 trips<br><span>1,143 tiles</span></td><td>35 trips<br><span>2,613 tiles</span></td></tr><tr><td>24</td><td>44 trips<br><span>2,539 tiles</span></td><td><b>62</b> trips<br><span>6,005 tiles</span></td></tr><tr><td>48</td><td>80 trips<br><span>8,959 tiles</span></td><td><b>94</b> trips<br><span>12,919 tiles</span></td></tr></tbody></table></div>
+<p class="src">Measured in the game. All built from toolkit parts, except the 48-station tree, which comes from a separate study.</p>
+<div class="two"><ul><li><b>The tree saves track,</b> and holds its own on rough ground. It ends near 80 trips a minute, because everything passes one middle.</li><li><b>The wall carries more</b> from about 24 stations on. With two rows of bricks round one middle road it can't lock up.</li></ul>
+<ul><li><b>Raised track gained nothing</b> in the wall.</li><li><b>A signal halfway along a station track is a trap.</b> The game then sends the next train too early, and the two end up nose to nose for good. The toolkit now warns about it.</li></ul></div>
+<div class="pics" data-p="wall,tree,blocks,junctions2,routes,guard"></div></div></section>
 
-<section class="band" id="search"><div class="in"><h2>A search that designs small factories</h2>
-<p>Ask for a rate of science. It writes small modules, places them, and the toolkit lays the belts. In the game, each one made exactly what was asked. Then it packs its own answers into bigger modules and builds with those.</p>
-<div class="pics" data-p="search,green"></div>
-<div class="two"><ul><li><b>Double track:</b> the same search core, knowing nothing about rails, matched the dedicated track router on 20 of 21 fields and tied on the other. With parts it found itself, it was cheaper on all 21, by up to 8%.</li></ul><ul><li><b>Not there yet:</b> on Bob's and Angel's, factories made from its own large modules always came out one road or pipe short. Seablock doesn't load on the current versions of those mods.</li><li><b>A toolkit fault found and fixed:</b> a filter set on an inserter never reached the game. The fix is tested and confirmed there.</li></ul></div></div></section>
+<section class="band" id="search"><div class="in"><h2>Say what you want, and a script writes the factory</h2>
+<p>Give it the items, the rates and what comes in on belts. It picks the recipes, writes a module for each, places them and draws the roads between. You get plain toolkit source to read and change, and the toolkit checks it like any other design.</p>
+<div class="nums"><div><b>330 of 330</b><span>recipes a machine can make in the plain game come out as complete modules</span></div><div><b>120 a minute</b><span>of red and of green science from one factory, as asked</span></div><div><b>30 a minute</b><span>each of red, green and blue science together, as asked</span></div></div>
+<div class="pics" data-p="factory,search,green"></div>
+<div class="two"><ul><li><b>Bob's and Angel's work too,</b> with the same script: red science 12 a minute as asked, green 15 where 12 was asked.</li></ul><ul><li><b>Not there yet:</b> raw materials may only come in from the west, two things can't share a road, and a recipe that needs its own product is left out.</li></ul></div></div></section>
 
 <section class="band alt" id="planner"><div class="in"><h2>Research order beats modules for one rocket; a big goal needs everything</h2>
 <p>The planner models a factory that builds itself: how many of each machine stand at every moment, all from one shared stock. For one rocket, the same choices took 106 minutes in the first research order and 90 in the best one. Modules save under three minutes, and beacons save nothing.</p>
@@ -91,20 +99,24 @@ The ship, drawn from its real layout: 60 by 63 tiles, bow at the top.</figcaptio
 <div class="pics" data-p="cost,best"></div></div></section>
 
 <section class="band alt" id="where"><div class="in"><h2>Everything is on GitHub</h2>
-<div class="two"><ul><li><code>claude/mating-and-keystone</code>: modules that join, the inserter filter fix, and every study in <code>workbench/</code></li><li><code>claude/rails</code>: rail ports and train nets</li><li><code>claude/overhaul</code>: loading Bob's and Angel's</li><li><code>claude/keystone-run</code>: the big run, still working</li></ul>
-<div><p><b>Next, once your new toolkit is on GitHub:</b> move the module and train work onto it, then you can merge.</p><p><b>Not started:</b> the universal belt router, train stackers, slanted and raised rail ports, and a time planner that counts whole machines and inserters.</p></div></div></div></section>
+<div class="two"><ul><li><code>claude/rails</code>: everything built here, in one place, with every study in <code>workbench/</code></li><li><code>claude/keystone-run</code>: the big run, still working</li></ul>
+<div><p><b>Ready to merge:</b> <code>claude/rails</code> sits on your newest toolkit, 0.4.2, and passes all 2,430 tests.</p><p><b>Not started:</b> the universal belt router, two tracks each way as a toolkit part, raised rails, and longer trains.</p></div></div></div></section>
 </main>
 <dialog id="big-pic" aria-label="Picture at full size"><div class="sc"><img alt=""></div><button type="button">Close</button></dialog>
 <script>{
 const $=s=>document.querySelector(s);
-const plan=[["Opening from the kit",0,.3,"p"],["Near fields, smelted in place",.3,.6,"p"],["Mall",.6,1.1,"p"],["Red and green science",1.1,1.5,"p"],["Steel, brick, stone",1.5,1.9,"p"],["Oil and blue science",1.9,3.1,"p"],["Reactor's other half",3.1,3.3,"p"],["Far iron and a real smelter",3.3,4.3,"p"],["Raid on the nests",4.3,5.7,"p"],["18 more labs",4.3,4.8,"g"],["Nuclear power",4.3,5.5,"g"],["Robot works",4.8,5.7,"g"],["Far copper",5.7,6.7,"p"],["Science doubled, 60 labs",6.7,7.7,"g"],["Rocket parts",6.7,7.7,"t"],["First silo and space science",7.7,8.9,"g"],["Second oil, next iron field",8.9,9.9,"g"],["Vulcanus",8.9,12.5,"g"],["Fulgora",8.9,12.5,"g"],["Gleba",8.9,14,"g"],["Home rebuilt with foundries",12.5,15,"g"],["Biolabs",15,15.7,"g"],["Aquilo",15.7,19.2,"g"],["The ship's research",19.2,21.2,"g"],["Shipyard",21.2,23.2,"g"],["The voyage",23.2,25.2,"t"]];
+const plan=[["Opening from the kit",0,.3,"p"],["Near fields, smelted in place",.3,.6,"p"],["Mall",.6,1.1,"p"],["Red and green science",1.1,1.5,"p"],["Steel, brick, stone",1.5,1.9,"p"],["Oil and blue science",1.9,3.1,"p"],["Reactor's other half",3.1,3.3,"p"],["Far iron and a real smelter",3.3,4.3,"p"],["Raid on the nests",4.3,5.7,"p"],["18 more labs",4.3,4.8,"p"],["Nuclear power",4.3,5.5,"g"],["Robot works",4.8,5.7,"g"],["Far copper",5.7,6.7,"p"],["Science doubled, 60 labs",6.7,7.7,"g"],["Rocket parts",6.7,7.7,"t"],["First silo and space science",7.7,8.9,"g"],["Second oil, next iron field",8.9,9.9,"g"],["Vulcanus",8.9,12.5,"g"],["Fulgora",8.9,12.5,"g"],["Gleba",8.9,14,"g"],["Home rebuilt with foundries",12.5,15,"g"],["Biolabs",15,15.7,"g"],["Aquilo",15.7,19.2,"g"],["The ship's research",19.2,21.2,"g"],["Shipyard",21.2,23.2,"g"],["The voyage",23.2,25.2,"t"]];
 const K={p:"played",t:"tested",g:"guess"},W={p:"built by robots",t:"tested with free buildings",g:"estimated"};
 $("#plan").innerHTML=plan.map(([n,a,b,k])=>`<div class="row"><span>${n}</span><span class="t" role="img" aria-label="${W[k]}"><i class="${K[k]}" style="left:${a/26*100}%;width:${(b-a)/26*100}%"></i></span><em>${a} to ${b} h</em></div>`).join("");
 const bars=(id,rows,unit)=>{const m=Math.max(...rows.map(r=>r[1]));$(id).innerHTML=rows.map(([n,v,b])=>`<div class="row${b?" best":""}"><span>${n}</span><span class="t"><i style="width:${v/m*100}%"></i></span><em>${v}${unit}</em></div>`).join("")};
-bars("#junc",[["Four-way as it was, 30 tiles",23.6],["Best with one track each way, 54 tiles",40.1],["Raised, no crossings, 106 tiles",41.9],["Two tracks each way, 42 tiles",65.1,1]],"");
+bars("#junc",[["Four-way as it was, 30 tiles",23.6],["Hand-made, 54 tiles",40.1],["Raised, no crossings, 106 tiles",41.9],["Designed by the toolkit, 30 tiles",49.5],["Two tracks each way, 42 tiles, by hand",65.1,1]],"");
 bars("#big",[["No modules, beacons or assembler 3",400],["Modules",382],["Beacons too",337],["Assembler 3 too",313],["Quality up to rare too",290],["EM plants instead of quality",247,1]]," min");
 bars("#pace",[["Half a second a thing, like a person",101],["One thing a tick, like a script",59],["No build time, instant delivery",45]]," min");
-const P={mating:["Two joined routes, each piece a module","<b>A bus route and a sushi road.</b> Each colour is a module. The toolkit worked out the lengths marked “fit”."],
+const P={wall:["A brick wall of twelve stations","<b>A wall made of toolkit parts.</b> Only the top left corner has a written position. The side roads hang from the road above them, and the stretches between are as long as they come out.","wide"],
+tree:["A tree of twelve stations","<b>A tree made of toolkit parts.</b> Trains wait only on the two-track stretch in the middle (green and blue dots are signals).","wide"],
+blocks:["Forty-eight factory blocks in brick walls","<b>Bricks fitted to factories of any size,</b> from the study: 48 blocks in four rows and in two. These stations have two stops each and need a circuit to share a booking; without one they carry a third less.","wide"],
+factory:["A factory the script arranged","<b>A factory the script arranged by itself</b> for 45 red science, 20 military science and 50 circuits a minute. In the game it made exactly that.","wide"],
+mating:["Two joined routes, each piece a module","<b>A bus route and a sushi road.</b> Each colour is a module. The toolkit worked out the lengths marked “fit”."],
 loops:["Sushi roads with and without splitters","<b>Two intersections with one port.</b> Without splitters, a closed block makes two loops that never mix (orange). One splitter intersection joins them again.","wide"],
 belts:["Bus, science and sushi test cases","<b>Your belt test cases:</b> the four-belt bus with a split and a merge, the science pair, and the sushi road with turns and dead ends."],
 junctions2:["Bigger junctions, flat and raised","<b>The bigger intersections.</b> Each colour is one signal block. The two-track middle one is the one to use, with at least 28 tiles of road after the lane change. The raised one is no faster with mixed traffic.","wide"],

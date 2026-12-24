@@ -1,0 +1,36 @@
+# 4/4 in 34 s
+blocks12s1 blocks12s1: 1883 tiles, 130 signals, spare 1.57
+    9 trains:  37.50 trips a minute (sd 0.54, 2 runs), 19.91 per 1000 tiles,   8.4 s a trip (longest 21), held 4%, idle 0.6, stuck 0, no path 0
+   10 trains:  33.06 trips a minute (sd 3.62, 2 runs), 17.56 per 1000 tiles,   7.8 s a trip (longest 20), held 1%, idle 3.0, stuck 0, no path 0
+# 4/4 in 46 s
+blocks12s2 blocks12s2: 2147 tiles, 141 signals, spare 1.53
+    9 trains:  34.31 trips a minute (sd 0.44, 2 runs), 15.98 per 1000 tiles,   9.7 s a trip (longest 23), held 3%, idle 0.6, stuck 0, no path 0
+   10 trains:  30.44 trips a minute (sd 0.62, 2 runs), 14.18 per 1000 tiles,   9.0 s a trip (longest 20), held 2%, idle 2.9, stuck 0, no path 0
+# 4/4 in 61 s
+even24 even24 line24: 3531 tiles, 324 signals
+   18 trains:  52.00 trips a minute (sd 3.00, 2 runs), 14.72 per 1000 tiles,  14.8 s a trip (longest 44), held 13%, idle 0.8, stuck 0, no path 0
+   20 trains:  49.62 trips a minute (sd 0.88, 2 runs), 14.05 per 1000 tiles,  13.8 s a trip (longest 41), held 10%, idle 4.5, stuck 0, no path 0
+# 4/4 in 71 s
+even24 even24 h24 off: 4059 tiles, 272 signals
+   18 trains:  53.62 trips a minute (sd 0.18, 2 runs), 13.21 per 1000 tiles,  13.5 s a trip (longest 48), held 16%, idle 1.5, stuck 0, no path 0
+   20 trains:  45.12 trips a minute (sd 0.53, 2 runs), 11.12 per 1000 tiles,  12.8 s a trip (longest 36), held 12%, idle 6.6, stuck 0, no path 0
+# 6/6 in 55 s
+rough12s1 rough12s1: 1933 tiles, 122 signals
+    8 trains:  36.19 trips a minute (sd 0.80, 2 runs), 18.72 per 1000 tiles,   8.0 s a trip (longest 20), held 2%, idle 0.1, stuck 0, no path 0
+    9 trains:  37.75 trips a minute (sd 0.35, 2 runs), 19.53 per 1000 tiles,   8.5 s a trip (longest 22), held 3%, idle 0.5, stuck 0, no path 0
+   10 trains:  30.31 trips a minute (sd 1.15, 2 runs), 15.68 per 1000 tiles,   8.4 s a trip (longest 23), held 2%, idle 3.2, stuck 0, no path 0
+# 6/6 in 43 s
+rough12s2 rough12s2: 2091 tiles, 133 signals
+    8 trains:  33.62 trips a minute (sd 0.53, 2 runs), 16.08 per 1000 tiles,   9.1 s a trip (longest 21), held 2%, idle 0.2, stuck 0, no path 0
+    9 trains:  36.44 trips a minute (sd 0.62, 2 runs), 17.43 per 1000 tiles,   9.1 s a trip (longest 19), held 2%, idle 0.5, stuck 0, no path 0
+   10 trains:  30.44 trips a minute (sd 0.08, 2 runs), 14.56 per 1000 tiles,   8.7 s a trip (longest 19), held 2%, idle 3.0, stuck 0, no path 0
+# 6/6 in 36 s
+rough24s1 rough24s1: 4366 tiles, 290 signals
+   16 trains:  50.06 trips a minute (sd 0.62, 2 runs), 11.47 per 1000 tiles,  14.1 s a trip (longest 47), held 10%, idle 0.1, stuck 0, no path 0
+   18 trains:  52.31 trips a minute (sd 1.15, 2 runs), 11.98 per 1000 tiles,  15.1 s a trip (longest 42), held 12%, idle 0.6, stuck 0, no path 0
+   20 trains:  50.56 trips a minute (sd 0.62, 2 runs), 11.58 per 1000 tiles,  14.7 s a trip (longest 40), held 11%, idle 3.3, stuck 0, no path 0
+# 6/6 in 39 s
+rough24s2 rough24s2: 4968 tiles, 296 signals
+   16 trains:  48.00 trips a minute (sd 1.24, 2 runs),  9.66 per 1000 tiles,  15.0 s a trip (longest 41), held 5%, idle 0.1, stuck 0, no path 0
+   18 trains:  49.69 trips a minute (sd 0.80, 2 runs), 10.00 per 1000 tiles,  16.2 s a trip (longest 50), held 7%, idle 0.5, stuck 0, no path 0
+   20 trains:  50.62 trips a minute (sd 0.18, 2 runs), 10.20 per 1000 tiles,  15.9 s a trip (longest 38), held 6%, idle 2.4, stuck 0, no path 0
