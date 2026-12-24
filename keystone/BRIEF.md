@@ -181,3 +181,12 @@ forward half there for now. The next stretch is the backward half and the middle
    standard, benched with stand-ins.
 
 Where a measurement speaks against a point, write down what and why, and go on with what seems right. Reference: `workbench/ways/` on the branch `claude/mating-and-keystone`.
+
+### Additions the same night (relayed again; reworded here)
+
+- **F6 is left as it is**, passing or not: its card says what was measured and what is missing, the rest is a stand-in with a size. Work on the forward half resumes
+  only when the ship, the research or the middle needs an answer from it.
+- **The end game is the ship and all the research before it, and a factory big enough for both in a reasonable time.** So: the full research bill of the ship really chosen
+  (prerequisites and every weapon level it leans on), in packs of each kind and lab time; the late factory sized from it, planet by planet, in packs a minute, labs, ore, power
+  and launches, with several sizes compared, the time to build each counted in, and one chosen with a reason; and those rates set the sizes of the middle's factories.
+- The time the research should take is mine to choose, and to write down with the reason.

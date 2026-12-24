@@ -61,16 +61,18 @@ The slow part is the trunks: 330 belts take 12 minutes from one bench. Kit poles
 | **Shown by** | `steel.plan` from F4's save, exit 0, saved at 1:51:20 |
 | **Still standing in** | nothing |
 
-## F6. Oil, red circuits and the first blue science (being drawn)
-**The gate of the middle game.** A new roboport needs construction robotics, and that costs *350 blue packs, after 775 more red and green*. So oil, red circuits and blue
-science all have to stand inside the kit's reach (x to 152, y to 164, y from -47) and live on what the near fields leave: about 150 iron and 130 copper a minute.
-*At full size (30 blue a minute) they want 360 iron and 225 copper, so until the far ore comes they run at about a third: the 350 packs take half an hour or so.*
-Then each roboport takes 405 iron and 225 copper in all.
-Coal has to grow with it: *101 a minute wanted, 90 dug.*
+## F6. Oil, red circuits, the first blue science (left as it is, 24 December)
+| | |
+|---|---|
+| **Gives** | **29 blue packs a minute on the base** (176 in six minutes, in a play that stopped further on); red circuits 45 a minute. *Meant to give roboports, one a minute at most* |
+| **Needs, running** | iron and copper of the near fields, once the mall is full |
+| **What does not work yet** | no play has reached its end. The last was stopped at 3:03:40 with construction robotics 95 % researched; the maker of roboports has never made one |
+| **Shown by** | `blue.plan` from F5's save: science in one play, 48 to 240 packs in eight minutes in the last |
+| **Still standing in** | S4, the roboports |
 
 ## The gap
-Between F3 and B2: all science, steel, oil, the far ore, the silo and four planets. In layers, about eight are missing. In numbers, B3 wants
-53 iron ore and 40 copper ore a second at full flow, and the shelves give 6.3 and 3.4.
+In outline: `notes/middle.md`, twelve stages between F6 and the ship, all estimates. The late factory is sized in `notes/endgame.md`: 60 packs of each kind a minute, 0.6 rocket parts a second.
+In iron ore a second: F6 stands on 6, the late factory wants 65.
 
 ## B4. Aquilo's flight and works (open)
 Needs *9,000 metallurgic, 8,500 electromagnetic, 12,000 agricultural and 5,500 cryogenic packs* brought to Nauvis's labs or made on the spot.
