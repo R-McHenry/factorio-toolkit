@@ -1,0 +1,81 @@
+"""Ram, the far ship. Writes ents/ram.ent, out/ram.fkp and out/ram_floor.lua. Bow is up (north); the hub stands on 0,0.
+
+The gun deck, from the bow:  row F..F+4 railguns abreast | hands | belt A (railgun rounds left, uranium rounds right) | hands | guns | launchers | hands | belt B (rockets)
+Belt A also runs down both sides to the flanks. Both belts start at the hub, split at the middle and END: they stand full, and every gun has a store beside it."""
+import os, sys
+sys.path[:0] = [os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
+from base import *
+SHIP = os.path.dirname(os.path.abspath(__file__))
+F, X0, X1 = -34, -30, 29                 # the bow's row, the sides
+STERN = 27
+L, taken = [], {}
+def put(line):
+    name, at = line.split()[0 if ":" not in line.split()[0] else 1], line.split()[1 if ":" not in line.split()[0] else 2]
+    if at in taken: sys.exit(f"ram: {line} on {taken[at]}")
+    taken[at] = line; L.append(line)
+def aim(*sizes): return " ignore-unprioritised=true priority-list='[" + ",".join(f'"{s}-{k}-asteroid"' for s in sizes for k in ("metallic", "carbonic", "oxide")) + "]'"
+def only(item): return f" use_filters=true filters='[{{\"index\":1,\"name\":\"{item}\",\"quality\":\"normal\",\"comparator\":\"=\"}}]'"
+RAIL, GUN, ROCKET = aim("huge", "big"), aim("small", "medium"), aim("medium")
+B = "fast-transport-belt"
+mx = lambda x: -1 - x                    # the other side of the ship
+A, C = F + 6, F + 14                     # the two belts' rows
+SIDE_COL = 22                            # the column that takes belt A down to the flanks
+# --- the bow
+for k in range(20): x = X0 + 1 + 3 * k; put(f"railgun-turret {x},{F + 2} N{RAIL}"); put(f"bulk-inserter {x},{F + 5} S")
+for x in range(0, X1 + 1):
+    for side, d in ((x, "E"), (mx(x), "W")):
+        if x == SIDE_COL - 1: continue
+        put(f"{B} {side},{A} {d}")
+s = "input_priority=none"
+put(f"fast-splitter {SIDE_COL - 1},{A + 1} E"); put(f"fast-splitter {mx(SIDE_COL - 1)},{A + 1} W")
+for side in (SIDE_COL, mx(SIDE_COL)):
+    for y in range(A + 1, C - 1): put(f"{B} {side},{y} S")
+    put(f"fast-underground-belt {side},{C - 1} S ug=in"); put(f"fast-underground-belt {side},{C + 1} S ug=out")
+    for y in range(C + 2, STERN - 6): put(f"{B} {side},{y} S")
+guns = [x for x in range(2, 29, 3) if abs(x - SIDE_COL) > 2 and x + 1 != SIDE_COL]
+for x in guns:
+    for g, h in ((x + 1, x), (mx(x), mx(x))): put(f"gun-turret {g},{A + 3}{GUN}"); put(f"inserter {h},{A + 1} N")
+for x in (5, 9, 13, 17, 26):
+    for c in (x, mx(x)): put(f"rocket-turret {c},{F + 11}{ROCKET}"); put(f"inserter {c},{C - 1} S")
+# --- the flanks: railguns and guns by turns along the side column
+for i, y in enumerate(range(C + 5, STERN - 8, 5)):
+    for east in (True, False):
+        col, hx = (SIDE_COL, SIDE_COL + 1) if east else (mx(SIDE_COL), mx(SIDE_COL + 1))
+        pick = "W" if east else "E"
+        if i % 2 == 0: put(f"railgun-turret {SIDE_COL + 4 if east else mx(SIDE_COL + 4)},{y} {'E' if east else 'W'}{RAIL}"); put(f"bulk-inserter {hx},{y} {pick}")
+        else: put(f"gun-turret {SIDE_COL + 3 if east else mx(SIDE_COL + 2)},{y}{GUN}"); put(f"inserter {hx},{y} {pick}")
+# --- from the hub: railgun rounds onto the left lane, uranium onto the right, rockets on a belt of their own
+put("bulk-inserter -1,-5 S" + only("railgun-ammo")); put("bulk-inserter 1,-5 S" + only("uranium-rounds-magazine")); put("bulk-inserter 3,-5 S" + only("rocket"))
+put(f"{B} -1,-6 N"); put(f"{B} -1,-7 E"); put(f"{B} 1,-6 N"); put(f"{B} 1,-7 W")
+for y in range(-7, C + 1, -1): put(f"{B} 0,{y} N")
+put(f"fast-underground-belt 0,{C + 1} N ug=in"); put(f"fast-underground-belt 0,{C - 1} N ug=out")
+for y in range(C - 2, A + 2, -1): put(f"{B} 0,{y} N")
+put(f"fast-splitter -1,{A + 2} N"); put(f"{B} 0,{A + 1} N"); put(f"{B} -1,{A + 1} N")
+for y in range(-6, C + 2, -1): put(f"{B} 3,{y} N")
+put(f"fast-splitter 2,{C + 2} N"); put(f"{B} 3,{C + 1} N"); put(f"{B} 2,{C + 1} N")
+for x in range(3, X1 + 1):
+    if x != SIDE_COL: pass
+for x in range(3, X1 + 1): put(f"{B} {x},{C} E")
+for x in range(2, X0 - 1, -1): put(f"{B} {x},{C} W")
+# --- the hold: two rows of six bays a side... each touches the hub or another bay
+for x in range(6, 21, 4):
+    for y in (-2, 2, 6):
+        for c in (x, -x): put(f"cargo-bay {c},{y}")
+# --- the stern
+for x in (-21, -7, 7, 21): put(f"thruster {x},{STERN - 1} N")
+with open(os.path.join(SHIP, "ents", "ram.ent") if os.path.isdir(os.path.join(SHIP, "ents")) else (os.makedirs(os.path.join(SHIP, "ents")) or os.path.join(SHIP, "ents", "ram.ent")), "w") as f: f.write("# written by ram.py\n" + "\n".join(L) + "\n")
+open(os.path.join(SHIP, "ram.fk"), "w").write(f'# Ram: see ram.py\nhull = Literal<file="ents/ram.ent"> @(0, 0)\n')
+FLOOR = """-- Ram's floor, all of it at once. ARGS surface=platform-N
+local s, t = game.surfaces[ARGS.kv.surface], {} for _, r in ipairs{%s} do for x = r[1], r[3] do for y = r[2], r[4] do if s.get_tile(x, y).name == "empty-space" then t[#t + 1] = {name = "space-platform-foundation", position = {x, y}} end end end end s.set_tiles(t) rcon.print(#t .. " floor")
+"""
+if __name__ == "__main__":
+    force(research="all"); d = elaborate(os.path.join(SHIP, "ram.fk")); lay = standing_layout(d); c = cells(lay)
+    seen = {}
+    for k, e in lay.entities.items():
+        for q in lay.cells(CAT, e):
+            if q in seen: print("OVERLAP", e.name, q, seen[q])
+            seen[tuple(q)] = e.name
+    out = [q for q in c if not (X0 <= q[0] <= X1 and F <= q[1] <= STERN + 1)]; print("outside the hull:", sorted(out)[:6])
+    write_layout(lay, os.path.join(SHIP, "out", "ram.fkp")); open(os.path.join(SHIP, "out", "ram_floor.lua"), "w").write(FLOOR % ("{%d, %d, %d, %d}" % (X0, F, X1, STERN + 1)))
+    from collections import Counter
+    n = Counter(e.name for e in lay.entities.values()); print(dict(n), "floor", (X1 - X0 + 1) * (STERN + 2 - F), "slots", 59 + 20 * n["cargo-bay"]); print("bill", bill(lay))

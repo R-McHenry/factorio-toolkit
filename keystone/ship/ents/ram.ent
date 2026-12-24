@@ -1,0 +1,402 @@
+# written by ram.py
+railgun-turret -29,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter -29,-29 S
+railgun-turret -26,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter -26,-29 S
+railgun-turret -23,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter -23,-29 S
+railgun-turret -20,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter -20,-29 S
+railgun-turret -17,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter -17,-29 S
+railgun-turret -14,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter -14,-29 S
+railgun-turret -11,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter -11,-29 S
+railgun-turret -8,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter -8,-29 S
+railgun-turret -5,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter -5,-29 S
+railgun-turret -2,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter -2,-29 S
+railgun-turret 1,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter 1,-29 S
+railgun-turret 4,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter 4,-29 S
+railgun-turret 7,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter 7,-29 S
+railgun-turret 10,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter 10,-29 S
+railgun-turret 13,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter 13,-29 S
+railgun-turret 16,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter 16,-29 S
+railgun-turret 19,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter 19,-29 S
+railgun-turret 22,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter 22,-29 S
+railgun-turret 25,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter 25,-29 S
+railgun-turret 28,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter 28,-29 S
+fast-transport-belt 0,-28 E
+fast-transport-belt -1,-28 W
+fast-transport-belt 1,-28 E
+fast-transport-belt -2,-28 W
+fast-transport-belt 2,-28 E
+fast-transport-belt -3,-28 W
+fast-transport-belt 3,-28 E
+fast-transport-belt -4,-28 W
+fast-transport-belt 4,-28 E
+fast-transport-belt -5,-28 W
+fast-transport-belt 5,-28 E
+fast-transport-belt -6,-28 W
+fast-transport-belt 6,-28 E
+fast-transport-belt -7,-28 W
+fast-transport-belt 7,-28 E
+fast-transport-belt -8,-28 W
+fast-transport-belt 8,-28 E
+fast-transport-belt -9,-28 W
+fast-transport-belt 9,-28 E
+fast-transport-belt -10,-28 W
+fast-transport-belt 10,-28 E
+fast-transport-belt -11,-28 W
+fast-transport-belt 11,-28 E
+fast-transport-belt -12,-28 W
+fast-transport-belt 12,-28 E
+fast-transport-belt -13,-28 W
+fast-transport-belt 13,-28 E
+fast-transport-belt -14,-28 W
+fast-transport-belt 14,-28 E
+fast-transport-belt -15,-28 W
+fast-transport-belt 15,-28 E
+fast-transport-belt -16,-28 W
+fast-transport-belt 16,-28 E
+fast-transport-belt -17,-28 W
+fast-transport-belt 17,-28 E
+fast-transport-belt -18,-28 W
+fast-transport-belt 18,-28 E
+fast-transport-belt -19,-28 W
+fast-transport-belt 19,-28 E
+fast-transport-belt -20,-28 W
+fast-transport-belt 20,-28 E
+fast-transport-belt -21,-28 W
+fast-transport-belt 22,-28 E
+fast-transport-belt -23,-28 W
+fast-transport-belt 23,-28 E
+fast-transport-belt -24,-28 W
+fast-transport-belt 24,-28 E
+fast-transport-belt -25,-28 W
+fast-transport-belt 25,-28 E
+fast-transport-belt -26,-28 W
+fast-transport-belt 26,-28 E
+fast-transport-belt -27,-28 W
+fast-transport-belt 27,-28 E
+fast-transport-belt -28,-28 W
+fast-transport-belt 28,-28 E
+fast-transport-belt -29,-28 W
+fast-transport-belt 29,-28 E
+fast-transport-belt -30,-28 W
+fast-splitter 21,-27 E
+fast-splitter -22,-27 W
+fast-transport-belt 22,-27 S
+fast-transport-belt 22,-26 S
+fast-transport-belt 22,-25 S
+fast-transport-belt 22,-24 S
+fast-transport-belt 22,-23 S
+fast-transport-belt 22,-22 S
+fast-underground-belt 22,-21 S ug=in
+fast-underground-belt 22,-19 S ug=out
+fast-transport-belt 22,-18 S
+fast-transport-belt 22,-17 S
+fast-transport-belt 22,-16 S
+fast-transport-belt 22,-15 S
+fast-transport-belt 22,-14 S
+fast-transport-belt 22,-13 S
+fast-transport-belt 22,-12 S
+fast-transport-belt 22,-11 S
+fast-transport-belt 22,-10 S
+fast-transport-belt 22,-9 S
+fast-transport-belt 22,-8 S
+fast-transport-belt 22,-7 S
+fast-transport-belt 22,-6 S
+fast-transport-belt 22,-5 S
+fast-transport-belt 22,-4 S
+fast-transport-belt 22,-3 S
+fast-transport-belt 22,-2 S
+fast-transport-belt 22,-1 S
+fast-transport-belt 22,0 S
+fast-transport-belt 22,1 S
+fast-transport-belt 22,2 S
+fast-transport-belt 22,3 S
+fast-transport-belt 22,4 S
+fast-transport-belt 22,5 S
+fast-transport-belt 22,6 S
+fast-transport-belt 22,7 S
+fast-transport-belt 22,8 S
+fast-transport-belt 22,9 S
+fast-transport-belt 22,10 S
+fast-transport-belt 22,11 S
+fast-transport-belt 22,12 S
+fast-transport-belt 22,13 S
+fast-transport-belt 22,14 S
+fast-transport-belt 22,15 S
+fast-transport-belt 22,16 S
+fast-transport-belt 22,17 S
+fast-transport-belt 22,18 S
+fast-transport-belt 22,19 S
+fast-transport-belt 22,20 S
+fast-transport-belt -23,-27 S
+fast-transport-belt -23,-26 S
+fast-transport-belt -23,-25 S
+fast-transport-belt -23,-24 S
+fast-transport-belt -23,-23 S
+fast-transport-belt -23,-22 S
+fast-underground-belt -23,-21 S ug=in
+fast-underground-belt -23,-19 S ug=out
+fast-transport-belt -23,-18 S
+fast-transport-belt -23,-17 S
+fast-transport-belt -23,-16 S
+fast-transport-belt -23,-15 S
+fast-transport-belt -23,-14 S
+fast-transport-belt -23,-13 S
+fast-transport-belt -23,-12 S
+fast-transport-belt -23,-11 S
+fast-transport-belt -23,-10 S
+fast-transport-belt -23,-9 S
+fast-transport-belt -23,-8 S
+fast-transport-belt -23,-7 S
+fast-transport-belt -23,-6 S
+fast-transport-belt -23,-5 S
+fast-transport-belt -23,-4 S
+fast-transport-belt -23,-3 S
+fast-transport-belt -23,-2 S
+fast-transport-belt -23,-1 S
+fast-transport-belt -23,0 S
+fast-transport-belt -23,1 S
+fast-transport-belt -23,2 S
+fast-transport-belt -23,3 S
+fast-transport-belt -23,4 S
+fast-transport-belt -23,5 S
+fast-transport-belt -23,6 S
+fast-transport-belt -23,7 S
+fast-transport-belt -23,8 S
+fast-transport-belt -23,9 S
+fast-transport-belt -23,10 S
+fast-transport-belt -23,11 S
+fast-transport-belt -23,12 S
+fast-transport-belt -23,13 S
+fast-transport-belt -23,14 S
+fast-transport-belt -23,15 S
+fast-transport-belt -23,16 S
+fast-transport-belt -23,17 S
+fast-transport-belt -23,18 S
+fast-transport-belt -23,19 S
+fast-transport-belt -23,20 S
+gun-turret 3,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter 2,-27 N
+gun-turret -3,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter -3,-27 N
+gun-turret 6,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter 5,-27 N
+gun-turret -6,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter -6,-27 N
+gun-turret 9,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter 8,-27 N
+gun-turret -9,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter -9,-27 N
+gun-turret 12,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter 11,-27 N
+gun-turret -12,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter -12,-27 N
+gun-turret 15,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter 14,-27 N
+gun-turret -15,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter -15,-27 N
+gun-turret 18,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter 17,-27 N
+gun-turret -18,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter -18,-27 N
+gun-turret 27,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter 26,-27 N
+gun-turret -27,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter -27,-27 N
+rocket-turret 5,-23 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter 5,-21 S
+rocket-turret -6,-23 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter -6,-21 S
+rocket-turret 9,-23 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter 9,-21 S
+rocket-turret -10,-23 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter -10,-21 S
+rocket-turret 13,-23 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter 13,-21 S
+rocket-turret -14,-23 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter -14,-21 S
+rocket-turret 17,-23 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter 17,-21 S
+rocket-turret -18,-23 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter -18,-21 S
+rocket-turret 26,-23 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter 26,-21 S
+rocket-turret -27,-23 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter -27,-21 S
+railgun-turret 26,-15 E ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter 23,-15 W
+railgun-turret -27,-15 W ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter -24,-15 E
+gun-turret 25,-10 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter 23,-10 W
+gun-turret -25,-10 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter -24,-10 E
+railgun-turret 26,-5 E ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter 23,-5 W
+railgun-turret -27,-5 W ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter -24,-5 E
+gun-turret 25,0 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter 23,0 W
+gun-turret -25,0 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter -24,0 E
+railgun-turret 26,5 E ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter 23,5 W
+railgun-turret -27,5 W ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter -24,5 E
+gun-turret 25,10 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter 23,10 W
+gun-turret -25,10 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+inserter -24,10 E
+railgun-turret 26,15 E ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter 23,15 W
+railgun-turret -27,15 W ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+bulk-inserter -24,15 E
+bulk-inserter -1,-5 S use_filters=true filters='[{"index":1,"name":"railgun-ammo","quality":"normal","comparator":"="}]'
+bulk-inserter 1,-5 S use_filters=true filters='[{"index":1,"name":"uranium-rounds-magazine","quality":"normal","comparator":"="}]'
+bulk-inserter 3,-5 S use_filters=true filters='[{"index":1,"name":"rocket","quality":"normal","comparator":"="}]'
+fast-transport-belt -1,-6 N
+fast-transport-belt -1,-7 E
+fast-transport-belt 1,-6 N
+fast-transport-belt 1,-7 W
+fast-transport-belt 0,-7 N
+fast-transport-belt 0,-8 N
+fast-transport-belt 0,-9 N
+fast-transport-belt 0,-10 N
+fast-transport-belt 0,-11 N
+fast-transport-belt 0,-12 N
+fast-transport-belt 0,-13 N
+fast-transport-belt 0,-14 N
+fast-transport-belt 0,-15 N
+fast-transport-belt 0,-16 N
+fast-transport-belt 0,-17 N
+fast-transport-belt 0,-18 N
+fast-underground-belt 0,-19 N ug=in
+fast-underground-belt 0,-21 N ug=out
+fast-transport-belt 0,-22 N
+fast-transport-belt 0,-23 N
+fast-transport-belt 0,-24 N
+fast-transport-belt 0,-25 N
+fast-splitter -1,-26 N
+fast-transport-belt 0,-27 N
+fast-transport-belt -1,-27 N
+fast-transport-belt 3,-6 N
+fast-transport-belt 3,-7 N
+fast-transport-belt 3,-8 N
+fast-transport-belt 3,-9 N
+fast-transport-belt 3,-10 N
+fast-transport-belt 3,-11 N
+fast-transport-belt 3,-12 N
+fast-transport-belt 3,-13 N
+fast-transport-belt 3,-14 N
+fast-transport-belt 3,-15 N
+fast-transport-belt 3,-16 N
+fast-transport-belt 3,-17 N
+fast-splitter 2,-18 N
+fast-transport-belt 3,-19 N
+fast-transport-belt 2,-19 N
+fast-transport-belt 3,-20 E
+fast-transport-belt 4,-20 E
+fast-transport-belt 5,-20 E
+fast-transport-belt 6,-20 E
+fast-transport-belt 7,-20 E
+fast-transport-belt 8,-20 E
+fast-transport-belt 9,-20 E
+fast-transport-belt 10,-20 E
+fast-transport-belt 11,-20 E
+fast-transport-belt 12,-20 E
+fast-transport-belt 13,-20 E
+fast-transport-belt 14,-20 E
+fast-transport-belt 15,-20 E
+fast-transport-belt 16,-20 E
+fast-transport-belt 17,-20 E
+fast-transport-belt 18,-20 E
+fast-transport-belt 19,-20 E
+fast-transport-belt 20,-20 E
+fast-transport-belt 21,-20 E
+fast-transport-belt 22,-20 E
+fast-transport-belt 23,-20 E
+fast-transport-belt 24,-20 E
+fast-transport-belt 25,-20 E
+fast-transport-belt 26,-20 E
+fast-transport-belt 27,-20 E
+fast-transport-belt 28,-20 E
+fast-transport-belt 29,-20 E
+fast-transport-belt 2,-20 W
+fast-transport-belt 1,-20 W
+fast-transport-belt 0,-20 W
+fast-transport-belt -1,-20 W
+fast-transport-belt -2,-20 W
+fast-transport-belt -3,-20 W
+fast-transport-belt -4,-20 W
+fast-transport-belt -5,-20 W
+fast-transport-belt -6,-20 W
+fast-transport-belt -7,-20 W
+fast-transport-belt -8,-20 W
+fast-transport-belt -9,-20 W
+fast-transport-belt -10,-20 W
+fast-transport-belt -11,-20 W
+fast-transport-belt -12,-20 W
+fast-transport-belt -13,-20 W
+fast-transport-belt -14,-20 W
+fast-transport-belt -15,-20 W
+fast-transport-belt -16,-20 W
+fast-transport-belt -17,-20 W
+fast-transport-belt -18,-20 W
+fast-transport-belt -19,-20 W
+fast-transport-belt -20,-20 W
+fast-transport-belt -21,-20 W
+fast-transport-belt -22,-20 W
+fast-transport-belt -23,-20 W
+fast-transport-belt -24,-20 W
+fast-transport-belt -25,-20 W
+fast-transport-belt -26,-20 W
+fast-transport-belt -27,-20 W
+fast-transport-belt -28,-20 W
+fast-transport-belt -29,-20 W
+fast-transport-belt -30,-20 W
+cargo-bay 6,-2
+cargo-bay -6,-2
+cargo-bay 6,2
+cargo-bay -6,2
+cargo-bay 6,6
+cargo-bay -6,6
+cargo-bay 10,-2
+cargo-bay -10,-2
+cargo-bay 10,2
+cargo-bay -10,2
+cargo-bay 10,6
+cargo-bay -10,6
+cargo-bay 14,-2
+cargo-bay -14,-2
+cargo-bay 14,2
+cargo-bay -14,2
+cargo-bay 14,6
+cargo-bay -14,6
+cargo-bay 18,-2
+cargo-bay -18,-2
+cargo-bay 18,2
+cargo-bay -18,2
+cargo-bay 18,6
+cargo-bay -18,6
+thruster -21,26 N
+thruster -7,26 N
+thruster 7,26 N
+thruster 21,26 N

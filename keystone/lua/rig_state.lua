@@ -5,8 +5,8 @@ local p, o = s.platform, {tick = game.tick} o.d, o.v, o.at, o.way, o.hub = p.dis
 o.used, o.near, o.n, o.kills, o.low = {}, {}, {}, {}, {}
 local st = game.forces.player.get_item_production_statistics(s) for k, v in pairs(st.output_counts) do o.used[k] = v end
 for _, e in pairs(s.find_entities_filtered{type = "asteroid"}) do local k = e.name:match("^(%a+)") o.near[k] = (o.near[k] or 0) + 1 end
-for _, e in pairs(s.find_entities_filtered{force = "player", type = {"ammo-turret", "electric-turret", "thruster"}}) do o.n[e.name] = (o.n[e.name] or 0) + 1
-  if e.type ~= "thruster" then o.kills[e.name] = (o.kills[e.name] or 0) + e.kills end if e.type == "ammo-turret" and e.get_inventory(defines.inventory.turret_ammo).is_empty() then o.low[e.name] = (o.low[e.name] or 0) + 1 end end
+for _, e in pairs(s.find_entities_filtered{force = "player", type = {"ammo-turret", "electric-turret", "thruster", "cargo-bay"}}) do o.n[e.name] = (o.n[e.name] or 0) + 1
+  if e.type ~= "thruster" and e.type ~= "cargo-bay" then o.kills[e.name] = (o.kills[e.name] or 0) + e.kills end if e.type == "ammo-turret" and e.get_inventory(defines.inventory.turret_ammo).is_empty() then o.low[e.name] = (o.low[e.name] or 0) + 1 end end
 o.pieces = s.count_entities_filtered{force = "player"} o.tiles = s.count_tiles_filtered{name = "space-platform-foundation"}
 local i = s.find_entities_filtered{name = "electric-energy-interface"}[1] if i then local e = game.forces.player.get_entity_build_count_statistics and s.find_entities_filtered{name = "substation"}[1] if e then local q = e.electric_network_statistics for k, v in pairs(q.input_counts) do o.used["MJ " .. k] = math.floor(v / 1e6) end end end
 rcon.print(helpers.table_to_json(o))
