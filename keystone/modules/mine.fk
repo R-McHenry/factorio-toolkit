@@ -1,0 +1,19 @@
+# Mine: a field mined densely. n cells of four electric drills on one belt running west: 2 ore a second a cell without bonuses.
+# 7n wide, 7 high (rows -3..3, the belt is row 0); two Mines stand 7 rows apart with nothing lost between them.
+#   out   west side, row 0
+import Drill from "machines.fk"
+module MineCell<ore> box (0, -3) (6, 3) {
+  b = Literal<file="ents/minecell.ent"> @(0, 0)
+  a = Drill<item=$ore> @(1, -2, rot 2)
+  c = Drill<item=$ore> @(4, -2, rot 2)
+  d = Drill<item=$ore> @(1, 2)
+  e = Drill<item=$ore> @(4, 2)
+  port i: in $ore @(6, 0, e)
+  port o: out $ore @(0, 0, w)
+  net n: i, a.out, c.out, d.out, e.out -> o
+}
+module Mine<ore, n = 4> box (0, -3) (7 * $n - 1, 3) {
+  row = Stack<cell=MineCell, ore=$ore, n=$n, along=i> @(0, 0)
+  port out: out $ore @(0, 0, w)
+  net o: row[0].o -> out
+}

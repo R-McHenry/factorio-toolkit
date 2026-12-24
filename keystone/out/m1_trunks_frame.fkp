@@ -1,0 +1,5 @@
+fkp 3 m1_trunks
+area box -60,-100,340,170
+inst trunks literal origin 0,0 rot 0
+cover power
+cover stands

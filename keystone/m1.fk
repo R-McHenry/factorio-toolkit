@@ -1,0 +1,17 @@
+# M1: the far iron. Four Mines on the field at 275..306, -68..-41, each on its own belt to its own row of steel furnaces east of the base; coal from the near field.
+import Mine from "modules/mine.fk"
+import SmeltRow from "modules/smelt.fk"
+import Drill from "machines.fk"
+box (-60, -100) (340, 170)
+m1 = Mine<ore=iron-ore> @(277, -65)
+m2 = Mine<ore=iron-ore> @(276, -58)
+m3 = Mine<ore=iron-ore> @(275, -51)
+m4 = Mine<ore=iron-ore, n=3> @(277, -44)
+s1 = SmeltRow<makes=iron-plate, from=iron-ore, n=12, furnace=steel-furnace> @(187, 20, rot 2)
+s2 = SmeltRow<makes=iron-plate, from=iron-ore, n=12, furnace=steel-furnace> @(187, 29, rot 2)
+s3 = SmeltRow<makes=iron-plate, from=iron-ore, n=12, furnace=steel-furnace> @(187, 38, rot 2)
+s4 = SmeltRow<makes=iron-plate, from=iron-ore, n=12, furnace=steel-furnace> @(187, 47, rot 2)
+k1 = Drill<item=coal> @(54, 58, rot 1)
+k2 = Drill<item=coal> @(54, 61, rot 1)
+k3 = Drill<item=coal> @(54, 55, rot 1)
+ports = Literal<file="ents/m1_ports.ent"> @(0, 0)

@@ -1,0 +1,2233 @@
+fkp 3 m1
+area box -60,-100,340,170
+inst k1 module origin 54,58 rot 1 box -1,-1,1,1
+inst k1/m literal origin 54,58 rot 1
+inst k2 module origin 54,61 rot 1 box -1,-1,1,1
+inst k2/m literal origin 54,61 rot 1
+inst k3 module origin 54,55 rot 1 box -1,-1,1,1
+inst k3/m literal origin 54,55 rot 1
+inst m1 module origin 277,-65 rot 0 box 0,-3,27,3
+inst m1/row stack origin 277,-65 rot 0
+inst m1/row/0 module origin 277,-65 rot 0 box 0,-3,6,3
+inst m1/row/0/a module origin 278,-67 rot 2 box -1,-1,1,1
+inst m1/row/0/a/m literal origin 278,-67 rot 2
+inst m1/row/0/b literal origin 277,-65 rot 0
+inst m1/row/0/c module origin 281,-67 rot 2 box -1,-1,1,1
+inst m1/row/0/c/m literal origin 281,-67 rot 2
+inst m1/row/0/d module origin 278,-63 rot 0 box -1,-1,1,1
+inst m1/row/0/d/m literal origin 278,-63 rot 0
+inst m1/row/0/e module origin 281,-63 rot 0 box -1,-1,1,1
+inst m1/row/0/e/m literal origin 281,-63 rot 0
+inst m1/row/1 module origin 284,-65 rot 0 box 0,-3,6,3
+inst m1/row/1/a module origin 285,-67 rot 2 box -1,-1,1,1
+inst m1/row/1/a/m literal origin 285,-67 rot 2
+inst m1/row/1/b literal origin 284,-65 rot 0
+inst m1/row/1/c module origin 288,-67 rot 2 box -1,-1,1,1
+inst m1/row/1/c/m literal origin 288,-67 rot 2
+inst m1/row/1/d module origin 285,-63 rot 0 box -1,-1,1,1
+inst m1/row/1/d/m literal origin 285,-63 rot 0
+inst m1/row/1/e module origin 288,-63 rot 0 box -1,-1,1,1
+inst m1/row/1/e/m literal origin 288,-63 rot 0
+inst m1/row/2 module origin 291,-65 rot 0 box 0,-3,6,3
+inst m1/row/2/a module origin 292,-67 rot 2 box -1,-1,1,1
+inst m1/row/2/a/m literal origin 292,-67 rot 2
+inst m1/row/2/b literal origin 291,-65 rot 0
+inst m1/row/2/c module origin 295,-67 rot 2 box -1,-1,1,1
+inst m1/row/2/c/m literal origin 295,-67 rot 2
+inst m1/row/2/d module origin 292,-63 rot 0 box -1,-1,1,1
+inst m1/row/2/d/m literal origin 292,-63 rot 0
+inst m1/row/2/e module origin 295,-63 rot 0 box -1,-1,1,1
+inst m1/row/2/e/m literal origin 295,-63 rot 0
+inst m1/row/3 module origin 298,-65 rot 0 box 0,-3,6,3
+inst m1/row/3/a module origin 299,-67 rot 2 box -1,-1,1,1
+inst m1/row/3/a/m literal origin 299,-67 rot 2
+inst m1/row/3/b literal origin 298,-65 rot 0
+inst m1/row/3/c module origin 302,-67 rot 2 box -1,-1,1,1
+inst m1/row/3/c/m literal origin 302,-67 rot 2
+inst m1/row/3/d module origin 299,-63 rot 0 box -1,-1,1,1
+inst m1/row/3/d/m literal origin 299,-63 rot 0
+inst m1/row/3/e module origin 302,-63 rot 0 box -1,-1,1,1
+inst m1/row/3/e/m literal origin 302,-63 rot 0
+inst m2 module origin 276,-58 rot 0 box 0,-3,27,3
+inst m2/row stack origin 276,-58 rot 0
+inst m2/row/0 module origin 276,-58 rot 0 box 0,-3,6,3
+inst m2/row/0/a module origin 277,-60 rot 2 box -1,-1,1,1
+inst m2/row/0/a/m literal origin 277,-60 rot 2
+inst m2/row/0/b literal origin 276,-58 rot 0
+inst m2/row/0/c module origin 280,-60 rot 2 box -1,-1,1,1
+inst m2/row/0/c/m literal origin 280,-60 rot 2
+inst m2/row/0/d module origin 277,-56 rot 0 box -1,-1,1,1
+inst m2/row/0/d/m literal origin 277,-56 rot 0
+inst m2/row/0/e module origin 280,-56 rot 0 box -1,-1,1,1
+inst m2/row/0/e/m literal origin 280,-56 rot 0
+inst m2/row/1 module origin 283,-58 rot 0 box 0,-3,6,3
+inst m2/row/1/a module origin 284,-60 rot 2 box -1,-1,1,1
+inst m2/row/1/a/m literal origin 284,-60 rot 2
+inst m2/row/1/b literal origin 283,-58 rot 0
+inst m2/row/1/c module origin 287,-60 rot 2 box -1,-1,1,1
+inst m2/row/1/c/m literal origin 287,-60 rot 2
+inst m2/row/1/d module origin 284,-56 rot 0 box -1,-1,1,1
+inst m2/row/1/d/m literal origin 284,-56 rot 0
+inst m2/row/1/e module origin 287,-56 rot 0 box -1,-1,1,1
+inst m2/row/1/e/m literal origin 287,-56 rot 0
+inst m2/row/2 module origin 290,-58 rot 0 box 0,-3,6,3
+inst m2/row/2/a module origin 291,-60 rot 2 box -1,-1,1,1
+inst m2/row/2/a/m literal origin 291,-60 rot 2
+inst m2/row/2/b literal origin 290,-58 rot 0
+inst m2/row/2/c module origin 294,-60 rot 2 box -1,-1,1,1
+inst m2/row/2/c/m literal origin 294,-60 rot 2
+inst m2/row/2/d module origin 291,-56 rot 0 box -1,-1,1,1
+inst m2/row/2/d/m literal origin 291,-56 rot 0
+inst m2/row/2/e module origin 294,-56 rot 0 box -1,-1,1,1
+inst m2/row/2/e/m literal origin 294,-56 rot 0
+inst m2/row/3 module origin 297,-58 rot 0 box 0,-3,6,3
+inst m2/row/3/a module origin 298,-60 rot 2 box -1,-1,1,1
+inst m2/row/3/a/m literal origin 298,-60 rot 2
+inst m2/row/3/b literal origin 297,-58 rot 0
+inst m2/row/3/c module origin 301,-60 rot 2 box -1,-1,1,1
+inst m2/row/3/c/m literal origin 301,-60 rot 2
+inst m2/row/3/d module origin 298,-56 rot 0 box -1,-1,1,1
+inst m2/row/3/d/m literal origin 298,-56 rot 0
+inst m2/row/3/e module origin 301,-56 rot 0 box -1,-1,1,1
+inst m2/row/3/e/m literal origin 301,-56 rot 0
+inst m3 module origin 275,-51 rot 0 box 0,-3,27,3
+inst m3/row stack origin 275,-51 rot 0
+inst m3/row/0 module origin 275,-51 rot 0 box 0,-3,6,3
+inst m3/row/0/a module origin 276,-53 rot 2 box -1,-1,1,1
+inst m3/row/0/a/m literal origin 276,-53 rot 2
+inst m3/row/0/b literal origin 275,-51 rot 0
+inst m3/row/0/c module origin 279,-53 rot 2 box -1,-1,1,1
+inst m3/row/0/c/m literal origin 279,-53 rot 2
+inst m3/row/0/d module origin 276,-49 rot 0 box -1,-1,1,1
+inst m3/row/0/d/m literal origin 276,-49 rot 0
+inst m3/row/0/e module origin 279,-49 rot 0 box -1,-1,1,1
+inst m3/row/0/e/m literal origin 279,-49 rot 0
+inst m3/row/1 module origin 282,-51 rot 0 box 0,-3,6,3
+inst m3/row/1/a module origin 283,-53 rot 2 box -1,-1,1,1
+inst m3/row/1/a/m literal origin 283,-53 rot 2
+inst m3/row/1/b literal origin 282,-51 rot 0
+inst m3/row/1/c module origin 286,-53 rot 2 box -1,-1,1,1
+inst m3/row/1/c/m literal origin 286,-53 rot 2
+inst m3/row/1/d module origin 283,-49 rot 0 box -1,-1,1,1
+inst m3/row/1/d/m literal origin 283,-49 rot 0
+inst m3/row/1/e module origin 286,-49 rot 0 box -1,-1,1,1
+inst m3/row/1/e/m literal origin 286,-49 rot 0
+inst m3/row/2 module origin 289,-51 rot 0 box 0,-3,6,3
+inst m3/row/2/a module origin 290,-53 rot 2 box -1,-1,1,1
+inst m3/row/2/a/m literal origin 290,-53 rot 2
+inst m3/row/2/b literal origin 289,-51 rot 0
+inst m3/row/2/c module origin 293,-53 rot 2 box -1,-1,1,1
+inst m3/row/2/c/m literal origin 293,-53 rot 2
+inst m3/row/2/d module origin 290,-49 rot 0 box -1,-1,1,1
+inst m3/row/2/d/m literal origin 290,-49 rot 0
+inst m3/row/2/e module origin 293,-49 rot 0 box -1,-1,1,1
+inst m3/row/2/e/m literal origin 293,-49 rot 0
+inst m3/row/3 module origin 296,-51 rot 0 box 0,-3,6,3
+inst m3/row/3/a module origin 297,-53 rot 2 box -1,-1,1,1
+inst m3/row/3/a/m literal origin 297,-53 rot 2
+inst m3/row/3/b literal origin 296,-51 rot 0
+inst m3/row/3/c module origin 300,-53 rot 2 box -1,-1,1,1
+inst m3/row/3/c/m literal origin 300,-53 rot 2
+inst m3/row/3/d module origin 297,-49 rot 0 box -1,-1,1,1
+inst m3/row/3/d/m literal origin 297,-49 rot 0
+inst m3/row/3/e module origin 300,-49 rot 0 box -1,-1,1,1
+inst m3/row/3/e/m literal origin 300,-49 rot 0
+inst m4 module origin 277,-44 rot 0 box 0,-3,20,3
+inst m4/row stack origin 277,-44 rot 0
+inst m4/row/0 module origin 277,-44 rot 0 box 0,-3,6,3
+inst m4/row/0/a module origin 278,-46 rot 2 box -1,-1,1,1
+inst m4/row/0/a/m literal origin 278,-46 rot 2
+inst m4/row/0/b literal origin 277,-44 rot 0
+inst m4/row/0/c module origin 281,-46 rot 2 box -1,-1,1,1
+inst m4/row/0/c/m literal origin 281,-46 rot 2
+inst m4/row/0/d module origin 278,-42 rot 0 box -1,-1,1,1
+inst m4/row/0/d/m literal origin 278,-42 rot 0
+inst m4/row/0/e module origin 281,-42 rot 0 box -1,-1,1,1
+inst m4/row/0/e/m literal origin 281,-42 rot 0
+inst m4/row/1 module origin 284,-44 rot 0 box 0,-3,6,3
+inst m4/row/1/a module origin 285,-46 rot 2 box -1,-1,1,1
+inst m4/row/1/a/m literal origin 285,-46 rot 2
+inst m4/row/1/b literal origin 284,-44 rot 0
+inst m4/row/1/c module origin 288,-46 rot 2 box -1,-1,1,1
+inst m4/row/1/c/m literal origin 288,-46 rot 2
+inst m4/row/1/d module origin 285,-42 rot 0 box -1,-1,1,1
+inst m4/row/1/d/m literal origin 285,-42 rot 0
+inst m4/row/1/e module origin 288,-42 rot 0 box -1,-1,1,1
+inst m4/row/1/e/m literal origin 288,-42 rot 0
+inst m4/row/2 module origin 291,-44 rot 0 box 0,-3,6,3
+inst m4/row/2/a module origin 292,-46 rot 2 box -1,-1,1,1
+inst m4/row/2/a/m literal origin 292,-46 rot 2
+inst m4/row/2/b literal origin 291,-44 rot 0
+inst m4/row/2/c module origin 295,-46 rot 2 box -1,-1,1,1
+inst m4/row/2/c/m literal origin 295,-46 rot 2
+inst m4/row/2/d module origin 292,-42 rot 0 box -1,-1,1,1
+inst m4/row/2/d/m literal origin 292,-42 rot 0
+inst m4/row/2/e module origin 295,-42 rot 0 box -1,-1,1,1
+inst m4/row/2/e/m literal origin 295,-42 rot 0
+inst ports literal origin 0,0 rot 0
+inst s1 module origin 187,20 rot 2 box -1,-3,22,2
+inst s1/row stack origin 187,20 rot 2
+inst s1/row/0 module origin 187,20 rot 2 box -1,-3,0,2
+inst s1/row/0/c literal origin 187,20 rot 2
+inst s1/row/0/m module origin 187,20 rot 2 box -1,-1,0,0
+inst s1/row/0/m/m literal origin 187,20 rot 2
+inst s1/row/1 module origin 185,20 rot 2 box -1,-3,0,2
+inst s1/row/1/c literal origin 185,20 rot 2
+inst s1/row/1/m module origin 185,20 rot 2 box -1,-1,0,0
+inst s1/row/1/m/m literal origin 185,20 rot 2
+inst s1/row/2 module origin 183,20 rot 2 box -1,-3,0,2
+inst s1/row/2/c literal origin 183,20 rot 2
+inst s1/row/2/m module origin 183,20 rot 2 box -1,-1,0,0
+inst s1/row/2/m/m literal origin 183,20 rot 2
+inst s1/row/3 module origin 181,20 rot 2 box -1,-3,0,2
+inst s1/row/3/c literal origin 181,20 rot 2
+inst s1/row/3/m module origin 181,20 rot 2 box -1,-1,0,0
+inst s1/row/3/m/m literal origin 181,20 rot 2
+inst s1/row/4 module origin 179,20 rot 2 box -1,-3,0,2
+inst s1/row/4/c literal origin 179,20 rot 2
+inst s1/row/4/m module origin 179,20 rot 2 box -1,-1,0,0
+inst s1/row/4/m/m literal origin 179,20 rot 2
+inst s1/row/5 module origin 177,20 rot 2 box -1,-3,0,2
+inst s1/row/5/c literal origin 177,20 rot 2
+inst s1/row/5/m module origin 177,20 rot 2 box -1,-1,0,0
+inst s1/row/5/m/m literal origin 177,20 rot 2
+inst s1/row/6 module origin 175,20 rot 2 box -1,-3,0,2
+inst s1/row/6/c literal origin 175,20 rot 2
+inst s1/row/6/m module origin 175,20 rot 2 box -1,-1,0,0
+inst s1/row/6/m/m literal origin 175,20 rot 2
+inst s1/row/7 module origin 173,20 rot 2 box -1,-3,0,2
+inst s1/row/7/c literal origin 173,20 rot 2
+inst s1/row/7/m module origin 173,20 rot 2 box -1,-1,0,0
+inst s1/row/7/m/m literal origin 173,20 rot 2
+inst s1/row/8 module origin 171,20 rot 2 box -1,-3,0,2
+inst s1/row/8/c literal origin 171,20 rot 2
+inst s1/row/8/m module origin 171,20 rot 2 box -1,-1,0,0
+inst s1/row/8/m/m literal origin 171,20 rot 2
+inst s1/row/9 module origin 169,20 rot 2 box -1,-3,0,2
+inst s1/row/9/c literal origin 169,20 rot 2
+inst s1/row/9/m module origin 169,20 rot 2 box -1,-1,0,0
+inst s1/row/9/m/m literal origin 169,20 rot 2
+inst s1/row/10 module origin 167,20 rot 2 box -1,-3,0,2
+inst s1/row/10/c literal origin 167,20 rot 2
+inst s1/row/10/m module origin 167,20 rot 2 box -1,-1,0,0
+inst s1/row/10/m/m literal origin 167,20 rot 2
+inst s1/row/11 module origin 165,20 rot 2 box -1,-3,0,2
+inst s1/row/11/c literal origin 165,20 rot 2
+inst s1/row/11/m module origin 165,20 rot 2 box -1,-1,0,0
+inst s1/row/11/m/m literal origin 165,20 rot 2
+inst s2 module origin 187,29 rot 2 box -1,-3,22,2
+inst s2/row stack origin 187,29 rot 2
+inst s2/row/0 module origin 187,29 rot 2 box -1,-3,0,2
+inst s2/row/0/c literal origin 187,29 rot 2
+inst s2/row/0/m module origin 187,29 rot 2 box -1,-1,0,0
+inst s2/row/0/m/m literal origin 187,29 rot 2
+inst s2/row/1 module origin 185,29 rot 2 box -1,-3,0,2
+inst s2/row/1/c literal origin 185,29 rot 2
+inst s2/row/1/m module origin 185,29 rot 2 box -1,-1,0,0
+inst s2/row/1/m/m literal origin 185,29 rot 2
+inst s2/row/2 module origin 183,29 rot 2 box -1,-3,0,2
+inst s2/row/2/c literal origin 183,29 rot 2
+inst s2/row/2/m module origin 183,29 rot 2 box -1,-1,0,0
+inst s2/row/2/m/m literal origin 183,29 rot 2
+inst s2/row/3 module origin 181,29 rot 2 box -1,-3,0,2
+inst s2/row/3/c literal origin 181,29 rot 2
+inst s2/row/3/m module origin 181,29 rot 2 box -1,-1,0,0
+inst s2/row/3/m/m literal origin 181,29 rot 2
+inst s2/row/4 module origin 179,29 rot 2 box -1,-3,0,2
+inst s2/row/4/c literal origin 179,29 rot 2
+inst s2/row/4/m module origin 179,29 rot 2 box -1,-1,0,0
+inst s2/row/4/m/m literal origin 179,29 rot 2
+inst s2/row/5 module origin 177,29 rot 2 box -1,-3,0,2
+inst s2/row/5/c literal origin 177,29 rot 2
+inst s2/row/5/m module origin 177,29 rot 2 box -1,-1,0,0
+inst s2/row/5/m/m literal origin 177,29 rot 2
+inst s2/row/6 module origin 175,29 rot 2 box -1,-3,0,2
+inst s2/row/6/c literal origin 175,29 rot 2
+inst s2/row/6/m module origin 175,29 rot 2 box -1,-1,0,0
+inst s2/row/6/m/m literal origin 175,29 rot 2
+inst s2/row/7 module origin 173,29 rot 2 box -1,-3,0,2
+inst s2/row/7/c literal origin 173,29 rot 2
+inst s2/row/7/m module origin 173,29 rot 2 box -1,-1,0,0
+inst s2/row/7/m/m literal origin 173,29 rot 2
+inst s2/row/8 module origin 171,29 rot 2 box -1,-3,0,2
+inst s2/row/8/c literal origin 171,29 rot 2
+inst s2/row/8/m module origin 171,29 rot 2 box -1,-1,0,0
+inst s2/row/8/m/m literal origin 171,29 rot 2
+inst s2/row/9 module origin 169,29 rot 2 box -1,-3,0,2
+inst s2/row/9/c literal origin 169,29 rot 2
+inst s2/row/9/m module origin 169,29 rot 2 box -1,-1,0,0
+inst s2/row/9/m/m literal origin 169,29 rot 2
+inst s2/row/10 module origin 167,29 rot 2 box -1,-3,0,2
+inst s2/row/10/c literal origin 167,29 rot 2
+inst s2/row/10/m module origin 167,29 rot 2 box -1,-1,0,0
+inst s2/row/10/m/m literal origin 167,29 rot 2
+inst s2/row/11 module origin 165,29 rot 2 box -1,-3,0,2
+inst s2/row/11/c literal origin 165,29 rot 2
+inst s2/row/11/m module origin 165,29 rot 2 box -1,-1,0,0
+inst s2/row/11/m/m literal origin 165,29 rot 2
+inst s3 module origin 187,38 rot 2 box -1,-3,22,2
+inst s3/row stack origin 187,38 rot 2
+inst s3/row/0 module origin 187,38 rot 2 box -1,-3,0,2
+inst s3/row/0/c literal origin 187,38 rot 2
+inst s3/row/0/m module origin 187,38 rot 2 box -1,-1,0,0
+inst s3/row/0/m/m literal origin 187,38 rot 2
+inst s3/row/1 module origin 185,38 rot 2 box -1,-3,0,2
+inst s3/row/1/c literal origin 185,38 rot 2
+inst s3/row/1/m module origin 185,38 rot 2 box -1,-1,0,0
+inst s3/row/1/m/m literal origin 185,38 rot 2
+inst s3/row/2 module origin 183,38 rot 2 box -1,-3,0,2
+inst s3/row/2/c literal origin 183,38 rot 2
+inst s3/row/2/m module origin 183,38 rot 2 box -1,-1,0,0
+inst s3/row/2/m/m literal origin 183,38 rot 2
+inst s3/row/3 module origin 181,38 rot 2 box -1,-3,0,2
+inst s3/row/3/c literal origin 181,38 rot 2
+inst s3/row/3/m module origin 181,38 rot 2 box -1,-1,0,0
+inst s3/row/3/m/m literal origin 181,38 rot 2
+inst s3/row/4 module origin 179,38 rot 2 box -1,-3,0,2
+inst s3/row/4/c literal origin 179,38 rot 2
+inst s3/row/4/m module origin 179,38 rot 2 box -1,-1,0,0
+inst s3/row/4/m/m literal origin 179,38 rot 2
+inst s3/row/5 module origin 177,38 rot 2 box -1,-3,0,2
+inst s3/row/5/c literal origin 177,38 rot 2
+inst s3/row/5/m module origin 177,38 rot 2 box -1,-1,0,0
+inst s3/row/5/m/m literal origin 177,38 rot 2
+inst s3/row/6 module origin 175,38 rot 2 box -1,-3,0,2
+inst s3/row/6/c literal origin 175,38 rot 2
+inst s3/row/6/m module origin 175,38 rot 2 box -1,-1,0,0
+inst s3/row/6/m/m literal origin 175,38 rot 2
+inst s3/row/7 module origin 173,38 rot 2 box -1,-3,0,2
+inst s3/row/7/c literal origin 173,38 rot 2
+inst s3/row/7/m module origin 173,38 rot 2 box -1,-1,0,0
+inst s3/row/7/m/m literal origin 173,38 rot 2
+inst s3/row/8 module origin 171,38 rot 2 box -1,-3,0,2
+inst s3/row/8/c literal origin 171,38 rot 2
+inst s3/row/8/m module origin 171,38 rot 2 box -1,-1,0,0
+inst s3/row/8/m/m literal origin 171,38 rot 2
+inst s3/row/9 module origin 169,38 rot 2 box -1,-3,0,2
+inst s3/row/9/c literal origin 169,38 rot 2
+inst s3/row/9/m module origin 169,38 rot 2 box -1,-1,0,0
+inst s3/row/9/m/m literal origin 169,38 rot 2
+inst s3/row/10 module origin 167,38 rot 2 box -1,-3,0,2
+inst s3/row/10/c literal origin 167,38 rot 2
+inst s3/row/10/m module origin 167,38 rot 2 box -1,-1,0,0
+inst s3/row/10/m/m literal origin 167,38 rot 2
+inst s3/row/11 module origin 165,38 rot 2 box -1,-3,0,2
+inst s3/row/11/c literal origin 165,38 rot 2
+inst s3/row/11/m module origin 165,38 rot 2 box -1,-1,0,0
+inst s3/row/11/m/m literal origin 165,38 rot 2
+inst s4 module origin 187,47 rot 2 box -1,-3,22,2
+inst s4/row stack origin 187,47 rot 2
+inst s4/row/0 module origin 187,47 rot 2 box -1,-3,0,2
+inst s4/row/0/c literal origin 187,47 rot 2
+inst s4/row/0/m module origin 187,47 rot 2 box -1,-1,0,0
+inst s4/row/0/m/m literal origin 187,47 rot 2
+inst s4/row/1 module origin 185,47 rot 2 box -1,-3,0,2
+inst s4/row/1/c literal origin 185,47 rot 2
+inst s4/row/1/m module origin 185,47 rot 2 box -1,-1,0,0
+inst s4/row/1/m/m literal origin 185,47 rot 2
+inst s4/row/2 module origin 183,47 rot 2 box -1,-3,0,2
+inst s4/row/2/c literal origin 183,47 rot 2
+inst s4/row/2/m module origin 183,47 rot 2 box -1,-1,0,0
+inst s4/row/2/m/m literal origin 183,47 rot 2
+inst s4/row/3 module origin 181,47 rot 2 box -1,-3,0,2
+inst s4/row/3/c literal origin 181,47 rot 2
+inst s4/row/3/m module origin 181,47 rot 2 box -1,-1,0,0
+inst s4/row/3/m/m literal origin 181,47 rot 2
+inst s4/row/4 module origin 179,47 rot 2 box -1,-3,0,2
+inst s4/row/4/c literal origin 179,47 rot 2
+inst s4/row/4/m module origin 179,47 rot 2 box -1,-1,0,0
+inst s4/row/4/m/m literal origin 179,47 rot 2
+inst s4/row/5 module origin 177,47 rot 2 box -1,-3,0,2
+inst s4/row/5/c literal origin 177,47 rot 2
+inst s4/row/5/m module origin 177,47 rot 2 box -1,-1,0,0
+inst s4/row/5/m/m literal origin 177,47 rot 2
+inst s4/row/6 module origin 175,47 rot 2 box -1,-3,0,2
+inst s4/row/6/c literal origin 175,47 rot 2
+inst s4/row/6/m module origin 175,47 rot 2 box -1,-1,0,0
+inst s4/row/6/m/m literal origin 175,47 rot 2
+inst s4/row/7 module origin 173,47 rot 2 box -1,-3,0,2
+inst s4/row/7/c literal origin 173,47 rot 2
+inst s4/row/7/m module origin 173,47 rot 2 box -1,-1,0,0
+inst s4/row/7/m/m literal origin 173,47 rot 2
+inst s4/row/8 module origin 171,47 rot 2 box -1,-3,0,2
+inst s4/row/8/c literal origin 171,47 rot 2
+inst s4/row/8/m module origin 171,47 rot 2 box -1,-1,0,0
+inst s4/row/8/m/m literal origin 171,47 rot 2
+inst s4/row/9 module origin 169,47 rot 2 box -1,-3,0,2
+inst s4/row/9/c literal origin 169,47 rot 2
+inst s4/row/9/m module origin 169,47 rot 2 box -1,-1,0,0
+inst s4/row/9/m/m literal origin 169,47 rot 2
+inst s4/row/10 module origin 167,47 rot 2 box -1,-3,0,2
+inst s4/row/10/c literal origin 167,47 rot 2
+inst s4/row/10/m module origin 167,47 rot 2 box -1,-1,0,0
+inst s4/row/10/m/m literal origin 167,47 rot 2
+inst s4/row/11 module origin 165,47 rot 2 box -1,-3,0,2
+inst s4/row/11/c literal origin 165,47 rot 2
+inst s4/row/11/m module origin 165,47 rot 2 box -1,-1,0,0
+inst s4/row/11/m/m literal origin 165,47 rot 2
+inst trunks literal origin 0,0 rot 0
+net m1/o
+net m1/row/0/n
+net m1/row/1/n
+net m1/row/2/n
+net m1/row/3/n
+net m1/row/mate0.0
+net m1/row/mate0.1
+net m1/row/mate0.2
+net m2/o
+net m2/row/0/n
+net m2/row/1/n
+net m2/row/2/n
+net m2/row/3/n
+net m2/row/mate0.0
+net m2/row/mate0.1
+net m2/row/mate0.2
+net m3/o
+net m3/row/0/n
+net m3/row/1/n
+net m3/row/2/n
+net m3/row/3/n
+net m3/row/mate0.0
+net m3/row/mate0.1
+net m3/row/mate0.2
+net m4/o
+net m4/row/0/n
+net m4/row/1/n
+net m4/row/2/n
+net m4/row/mate0.0
+net m4/row/mate0.1
+net s1/c
+net s1/f
+net s1/p
+net s1/row/0/fuel
+net s1/row/0/ore
+net s1/row/0/p
+net s1/row/1/fuel
+net s1/row/1/ore
+net s1/row/1/p
+net s1/row/2/fuel
+net s1/row/2/ore
+net s1/row/2/p
+net s1/row/3/fuel
+net s1/row/3/ore
+net s1/row/3/p
+net s1/row/4/fuel
+net s1/row/4/ore
+net s1/row/4/p
+net s1/row/5/fuel
+net s1/row/5/ore
+net s1/row/5/p
+net s1/row/6/fuel
+net s1/row/6/ore
+net s1/row/6/p
+net s1/row/7/fuel
+net s1/row/7/ore
+net s1/row/7/p
+net s1/row/8/fuel
+net s1/row/8/ore
+net s1/row/8/p
+net s1/row/9/fuel
+net s1/row/9/ore
+net s1/row/9/p
+net s1/row/10/fuel
+net s1/row/10/ore
+net s1/row/10/p
+net s1/row/11/fuel
+net s1/row/11/ore
+net s1/row/11/p
+net s1/row/mate0.0
+net s1/row/mate0.1
+net s1/row/mate0.2
+net s1/row/mate0.3
+net s1/row/mate0.4
+net s1/row/mate0.5
+net s1/row/mate0.6
+net s1/row/mate0.7
+net s1/row/mate0.8
+net s1/row/mate0.9
+net s1/row/mate0.10
+net s1/row/mate1.0
+net s1/row/mate1.1
+net s1/row/mate1.2
+net s1/row/mate1.3
+net s1/row/mate1.4
+net s1/row/mate1.5
+net s1/row/mate1.6
+net s1/row/mate1.7
+net s1/row/mate1.8
+net s1/row/mate1.9
+net s1/row/mate1.10
+net s1/row/mate2.0
+net s1/row/mate2.1
+net s1/row/mate2.2
+net s1/row/mate2.3
+net s1/row/mate2.4
+net s1/row/mate2.5
+net s1/row/mate2.6
+net s1/row/mate2.7
+net s1/row/mate2.8
+net s1/row/mate2.9
+net s1/row/mate2.10
+net s2/c
+net s2/f
+net s2/p
+net s2/row/0/fuel
+net s2/row/0/ore
+net s2/row/0/p
+net s2/row/1/fuel
+net s2/row/1/ore
+net s2/row/1/p
+net s2/row/2/fuel
+net s2/row/2/ore
+net s2/row/2/p
+net s2/row/3/fuel
+net s2/row/3/ore
+net s2/row/3/p
+net s2/row/4/fuel
+net s2/row/4/ore
+net s2/row/4/p
+net s2/row/5/fuel
+net s2/row/5/ore
+net s2/row/5/p
+net s2/row/6/fuel
+net s2/row/6/ore
+net s2/row/6/p
+net s2/row/7/fuel
+net s2/row/7/ore
+net s2/row/7/p
+net s2/row/8/fuel
+net s2/row/8/ore
+net s2/row/8/p
+net s2/row/9/fuel
+net s2/row/9/ore
+net s2/row/9/p
+net s2/row/10/fuel
+net s2/row/10/ore
+net s2/row/10/p
+net s2/row/11/fuel
+net s2/row/11/ore
+net s2/row/11/p
+net s2/row/mate0.0
+net s2/row/mate0.1
+net s2/row/mate0.2
+net s2/row/mate0.3
+net s2/row/mate0.4
+net s2/row/mate0.5
+net s2/row/mate0.6
+net s2/row/mate0.7
+net s2/row/mate0.8
+net s2/row/mate0.9
+net s2/row/mate0.10
+net s2/row/mate1.0
+net s2/row/mate1.1
+net s2/row/mate1.2
+net s2/row/mate1.3
+net s2/row/mate1.4
+net s2/row/mate1.5
+net s2/row/mate1.6
+net s2/row/mate1.7
+net s2/row/mate1.8
+net s2/row/mate1.9
+net s2/row/mate1.10
+net s2/row/mate2.0
+net s2/row/mate2.1
+net s2/row/mate2.2
+net s2/row/mate2.3
+net s2/row/mate2.4
+net s2/row/mate2.5
+net s2/row/mate2.6
+net s2/row/mate2.7
+net s2/row/mate2.8
+net s2/row/mate2.9
+net s2/row/mate2.10
+net s3/c
+net s3/f
+net s3/p
+net s3/row/0/fuel
+net s3/row/0/ore
+net s3/row/0/p
+net s3/row/1/fuel
+net s3/row/1/ore
+net s3/row/1/p
+net s3/row/2/fuel
+net s3/row/2/ore
+net s3/row/2/p
+net s3/row/3/fuel
+net s3/row/3/ore
+net s3/row/3/p
+net s3/row/4/fuel
+net s3/row/4/ore
+net s3/row/4/p
+net s3/row/5/fuel
+net s3/row/5/ore
+net s3/row/5/p
+net s3/row/6/fuel
+net s3/row/6/ore
+net s3/row/6/p
+net s3/row/7/fuel
+net s3/row/7/ore
+net s3/row/7/p
+net s3/row/8/fuel
+net s3/row/8/ore
+net s3/row/8/p
+net s3/row/9/fuel
+net s3/row/9/ore
+net s3/row/9/p
+net s3/row/10/fuel
+net s3/row/10/ore
+net s3/row/10/p
+net s3/row/11/fuel
+net s3/row/11/ore
+net s3/row/11/p
+net s3/row/mate0.0
+net s3/row/mate0.1
+net s3/row/mate0.2
+net s3/row/mate0.3
+net s3/row/mate0.4
+net s3/row/mate0.5
+net s3/row/mate0.6
+net s3/row/mate0.7
+net s3/row/mate0.8
+net s3/row/mate0.9
+net s3/row/mate0.10
+net s3/row/mate1.0
+net s3/row/mate1.1
+net s3/row/mate1.2
+net s3/row/mate1.3
+net s3/row/mate1.4
+net s3/row/mate1.5
+net s3/row/mate1.6
+net s3/row/mate1.7
+net s3/row/mate1.8
+net s3/row/mate1.9
+net s3/row/mate1.10
+net s3/row/mate2.0
+net s3/row/mate2.1
+net s3/row/mate2.2
+net s3/row/mate2.3
+net s3/row/mate2.4
+net s3/row/mate2.5
+net s3/row/mate2.6
+net s3/row/mate2.7
+net s3/row/mate2.8
+net s3/row/mate2.9
+net s3/row/mate2.10
+net s4/c
+net s4/f
+net s4/p
+net s4/row/0/fuel
+net s4/row/0/ore
+net s4/row/0/p
+net s4/row/1/fuel
+net s4/row/1/ore
+net s4/row/1/p
+net s4/row/2/fuel
+net s4/row/2/ore
+net s4/row/2/p
+net s4/row/3/fuel
+net s4/row/3/ore
+net s4/row/3/p
+net s4/row/4/fuel
+net s4/row/4/ore
+net s4/row/4/p
+net s4/row/5/fuel
+net s4/row/5/ore
+net s4/row/5/p
+net s4/row/6/fuel
+net s4/row/6/ore
+net s4/row/6/p
+net s4/row/7/fuel
+net s4/row/7/ore
+net s4/row/7/p
+net s4/row/8/fuel
+net s4/row/8/ore
+net s4/row/8/p
+net s4/row/9/fuel
+net s4/row/9/ore
+net s4/row/9/p
+net s4/row/10/fuel
+net s4/row/10/ore
+net s4/row/10/p
+net s4/row/11/fuel
+net s4/row/11/ore
+net s4/row/11/p
+net s4/row/mate0.0
+net s4/row/mate0.1
+net s4/row/mate0.2
+net s4/row/mate0.3
+net s4/row/mate0.4
+net s4/row/mate0.5
+net s4/row/mate0.6
+net s4/row/mate0.7
+net s4/row/mate0.8
+net s4/row/mate0.9
+net s4/row/mate0.10
+net s4/row/mate1.0
+net s4/row/mate1.1
+net s4/row/mate1.2
+net s4/row/mate1.3
+net s4/row/mate1.4
+net s4/row/mate1.5
+net s4/row/mate1.6
+net s4/row/mate1.7
+net s4/row/mate1.8
+net s4/row/mate1.9
+net s4/row/mate1.10
+net s4/row/mate2.0
+net s4/row/mate2.1
+net s4/row/mate2.2
+net s4/row/mate2.3
+net s4/row/mate2.4
+net s4/row/mate2.5
+net s4/row/mate2.6
+net s4/row/mate2.7
+net s4/row/mate2.8
+net s4/row/mate2.9
+net s4/row/mate2.10
+cover power
+cover stands
+e k1/m/m electric-mining-drill 54,58 E resource=coal
+e k2/m/m electric-mining-drill 54,61 E resource=coal
+e k3/m/m electric-mining-drill 54,55 E resource=coal
+e s1/row/0/c/3 transport-belt 188,23 W
+e s1/row/0/c/4 transport-belt 187,23 W
+e s1/row/0/c/5 transport-belt 188,18 W
+e s1/row/0/c/6 transport-belt 187,18 W
+e s1/row/0/c/feed inserter 188,22 S
+e s1/row/0/c/take inserter 188,19 S
+e s1/row/0/m/m/m steel-furnace 187,20 S recipe=iron-plate fuel=coal
+e s1/row/1/c/3 transport-belt 186,23 W
+e s1/row/1/c/4 transport-belt 185,23 W
+e s1/row/1/c/5 transport-belt 186,18 W
+e s1/row/1/c/6 transport-belt 185,18 W
+e s1/row/1/c/feed inserter 186,22 S
+e s1/row/1/c/take inserter 186,19 S
+e s1/row/1/m/m/m steel-furnace 185,20 S recipe=iron-plate fuel=coal
+e s1/row/2/c/3 transport-belt 184,23 W
+e s1/row/2/c/4 transport-belt 183,23 W
+e s1/row/2/c/5 transport-belt 184,18 W
+e s1/row/2/c/6 transport-belt 183,18 W
+e s1/row/2/c/feed inserter 184,22 S
+e s1/row/2/c/take inserter 184,19 S
+e s1/row/2/m/m/m steel-furnace 183,20 S recipe=iron-plate fuel=coal
+e s1/row/3/c/3 transport-belt 182,23 W
+e s1/row/3/c/4 transport-belt 181,23 W
+e s1/row/3/c/5 transport-belt 182,18 W
+e s1/row/3/c/6 transport-belt 181,18 W
+e s1/row/3/c/feed inserter 182,22 S
+e s1/row/3/c/take inserter 182,19 S
+e s1/row/3/m/m/m steel-furnace 181,20 S recipe=iron-plate fuel=coal
+e s1/row/4/c/3 transport-belt 180,23 W
+e s1/row/4/c/4 transport-belt 179,23 W
+e s1/row/4/c/5 transport-belt 180,18 W
+e s1/row/4/c/6 transport-belt 179,18 W
+e s1/row/4/c/feed inserter 180,22 S
+e s1/row/4/c/take inserter 180,19 S
+e s1/row/4/m/m/m steel-furnace 179,20 S recipe=iron-plate fuel=coal
+e s1/row/5/c/3 transport-belt 178,23 W
+e s1/row/5/c/4 transport-belt 177,23 W
+e s1/row/5/c/5 transport-belt 178,18 W
+e s1/row/5/c/6 transport-belt 177,18 W
+e s1/row/5/c/feed inserter 178,22 S
+e s1/row/5/c/take inserter 178,19 S
+e s1/row/5/m/m/m steel-furnace 177,20 S recipe=iron-plate fuel=coal
+e s1/row/6/c/3 transport-belt 176,23 W
+e s1/row/6/c/4 transport-belt 175,23 W
+e s1/row/6/c/5 transport-belt 176,18 W
+e s1/row/6/c/6 transport-belt 175,18 W
+e s1/row/6/c/feed inserter 176,22 S
+e s1/row/6/c/take inserter 176,19 S
+e s1/row/6/m/m/m steel-furnace 175,20 S recipe=iron-plate fuel=coal
+e s1/row/7/c/3 transport-belt 174,23 W
+e s1/row/7/c/4 transport-belt 173,23 W
+e s1/row/7/c/5 transport-belt 174,18 W
+e s1/row/7/c/6 transport-belt 173,18 W
+e s1/row/7/c/feed inserter 174,22 S
+e s1/row/7/c/take inserter 174,19 S
+e s1/row/7/m/m/m steel-furnace 173,20 S recipe=iron-plate fuel=coal
+e s1/row/8/c/3 transport-belt 172,23 W
+e s1/row/8/c/4 transport-belt 171,23 W
+e s1/row/8/c/5 transport-belt 172,18 W
+e s1/row/8/c/6 transport-belt 171,18 W
+e s1/row/8/c/feed inserter 172,22 S
+e s1/row/8/c/take inserter 172,19 S
+e s1/row/8/m/m/m steel-furnace 171,20 S recipe=iron-plate fuel=coal
+e s1/row/9/c/3 transport-belt 170,23 W
+e s1/row/9/c/4 transport-belt 169,23 W
+e s1/row/9/c/5 transport-belt 170,18 W
+e s1/row/9/c/6 transport-belt 169,18 W
+e s1/row/9/c/feed inserter 170,22 S
+e s1/row/9/c/take inserter 170,19 S
+e s1/row/9/m/m/m steel-furnace 169,20 S recipe=iron-plate fuel=coal
+e s1/row/10/c/3 transport-belt 168,23 W
+e s1/row/10/c/4 transport-belt 167,23 W
+e s1/row/10/c/5 transport-belt 168,18 W
+e s1/row/10/c/6 transport-belt 167,18 W
+e s1/row/10/c/feed inserter 168,22 S
+e s1/row/10/c/take inserter 168,19 S
+e s1/row/10/m/m/m steel-furnace 167,20 S recipe=iron-plate fuel=coal
+e s1/row/11/c/3 transport-belt 166,23 W
+e s1/row/11/c/4 transport-belt 165,23 W
+e s1/row/11/c/5 transport-belt 166,18 W
+e s1/row/11/c/6 transport-belt 165,18 W
+e s1/row/11/c/feed inserter 166,22 S
+e s1/row/11/c/take inserter 166,19 S
+e s1/row/11/m/m/m steel-furnace 165,20 S recipe=iron-plate fuel=coal
+e s2/row/0/c/3 transport-belt 188,32 W
+e s2/row/0/c/4 transport-belt 187,32 W
+e s2/row/0/c/5 transport-belt 188,27 W
+e s2/row/0/c/6 transport-belt 187,27 W
+e s2/row/0/c/feed inserter 188,31 S
+e s2/row/0/c/take inserter 188,28 S
+e s2/row/0/m/m/m steel-furnace 187,29 S recipe=iron-plate fuel=coal
+e s2/row/1/c/3 transport-belt 186,32 W
+e s2/row/1/c/4 transport-belt 185,32 W
+e s2/row/1/c/5 transport-belt 186,27 W
+e s2/row/1/c/6 transport-belt 185,27 W
+e s2/row/1/c/feed inserter 186,31 S
+e s2/row/1/c/take inserter 186,28 S
+e s2/row/1/m/m/m steel-furnace 185,29 S recipe=iron-plate fuel=coal
+e s2/row/2/c/3 transport-belt 184,32 W
+e s2/row/2/c/4 transport-belt 183,32 W
+e s2/row/2/c/5 transport-belt 184,27 W
+e s2/row/2/c/6 transport-belt 183,27 W
+e s2/row/2/c/feed inserter 184,31 S
+e s2/row/2/c/take inserter 184,28 S
+e s2/row/2/m/m/m steel-furnace 183,29 S recipe=iron-plate fuel=coal
+e s2/row/3/c/3 transport-belt 182,32 W
+e s2/row/3/c/4 transport-belt 181,32 W
+e s2/row/3/c/5 transport-belt 182,27 W
+e s2/row/3/c/6 transport-belt 181,27 W
+e s2/row/3/c/feed inserter 182,31 S
+e s2/row/3/c/take inserter 182,28 S
+e s2/row/3/m/m/m steel-furnace 181,29 S recipe=iron-plate fuel=coal
+e s2/row/4/c/3 transport-belt 180,32 W
+e s2/row/4/c/4 transport-belt 179,32 W
+e s2/row/4/c/5 transport-belt 180,27 W
+e s2/row/4/c/6 transport-belt 179,27 W
+e s2/row/4/c/feed inserter 180,31 S
+e s2/row/4/c/take inserter 180,28 S
+e s2/row/4/m/m/m steel-furnace 179,29 S recipe=iron-plate fuel=coal
+e s2/row/5/c/3 transport-belt 178,32 W
+e s2/row/5/c/4 transport-belt 177,32 W
+e s2/row/5/c/5 transport-belt 178,27 W
+e s2/row/5/c/6 transport-belt 177,27 W
+e s2/row/5/c/feed inserter 178,31 S
+e s2/row/5/c/take inserter 178,28 S
+e s2/row/5/m/m/m steel-furnace 177,29 S recipe=iron-plate fuel=coal
+e s2/row/6/c/3 transport-belt 176,32 W
+e s2/row/6/c/4 transport-belt 175,32 W
+e s2/row/6/c/5 transport-belt 176,27 W
+e s2/row/6/c/6 transport-belt 175,27 W
+e s2/row/6/c/feed inserter 176,31 S
+e s2/row/6/c/take inserter 176,28 S
+e s2/row/6/m/m/m steel-furnace 175,29 S recipe=iron-plate fuel=coal
+e s2/row/7/c/3 transport-belt 174,32 W
+e s2/row/7/c/4 transport-belt 173,32 W
+e s2/row/7/c/5 transport-belt 174,27 W
+e s2/row/7/c/6 transport-belt 173,27 W
+e s2/row/7/c/feed inserter 174,31 S
+e s2/row/7/c/take inserter 174,28 S
+e s2/row/7/m/m/m steel-furnace 173,29 S recipe=iron-plate fuel=coal
+e s2/row/8/c/3 transport-belt 172,32 W
+e s2/row/8/c/4 transport-belt 171,32 W
+e s2/row/8/c/5 transport-belt 172,27 W
+e s2/row/8/c/6 transport-belt 171,27 W
+e s2/row/8/c/feed inserter 172,31 S
+e s2/row/8/c/take inserter 172,28 S
+e s2/row/8/m/m/m steel-furnace 171,29 S recipe=iron-plate fuel=coal
+e s2/row/9/c/3 transport-belt 170,32 W
+e s2/row/9/c/4 transport-belt 169,32 W
+e s2/row/9/c/5 transport-belt 170,27 W
+e s2/row/9/c/6 transport-belt 169,27 W
+e s2/row/9/c/feed inserter 170,31 S
+e s2/row/9/c/take inserter 170,28 S
+e s2/row/9/m/m/m steel-furnace 169,29 S recipe=iron-plate fuel=coal
+e s2/row/10/c/3 transport-belt 168,32 W
+e s2/row/10/c/4 transport-belt 167,32 W
+e s2/row/10/c/5 transport-belt 168,27 W
+e s2/row/10/c/6 transport-belt 167,27 W
+e s2/row/10/c/feed inserter 168,31 S
+e s2/row/10/c/take inserter 168,28 S
+e s2/row/10/m/m/m steel-furnace 167,29 S recipe=iron-plate fuel=coal
+e s2/row/11/c/3 transport-belt 166,32 W
+e s2/row/11/c/4 transport-belt 165,32 W
+e s2/row/11/c/5 transport-belt 166,27 W
+e s2/row/11/c/6 transport-belt 165,27 W
+e s2/row/11/c/feed inserter 166,31 S
+e s2/row/11/c/take inserter 166,28 S
+e s2/row/11/m/m/m steel-furnace 165,29 S recipe=iron-plate fuel=coal
+e s3/row/0/c/3 transport-belt 188,41 W
+e s3/row/0/c/4 transport-belt 187,41 W
+e s3/row/0/c/5 transport-belt 188,36 W
+e s3/row/0/c/6 transport-belt 187,36 W
+e s3/row/0/c/feed inserter 188,40 S
+e s3/row/0/c/take inserter 188,37 S
+e s3/row/0/m/m/m steel-furnace 187,38 S recipe=iron-plate fuel=coal
+e s3/row/1/c/3 transport-belt 186,41 W
+e s3/row/1/c/4 transport-belt 185,41 W
+e s3/row/1/c/5 transport-belt 186,36 W
+e s3/row/1/c/6 transport-belt 185,36 W
+e s3/row/1/c/feed inserter 186,40 S
+e s3/row/1/c/take inserter 186,37 S
+e s3/row/1/m/m/m steel-furnace 185,38 S recipe=iron-plate fuel=coal
+e s3/row/2/c/3 transport-belt 184,41 W
+e s3/row/2/c/4 transport-belt 183,41 W
+e s3/row/2/c/5 transport-belt 184,36 W
+e s3/row/2/c/6 transport-belt 183,36 W
+e s3/row/2/c/feed inserter 184,40 S
+e s3/row/2/c/take inserter 184,37 S
+e s3/row/2/m/m/m steel-furnace 183,38 S recipe=iron-plate fuel=coal
+e s3/row/3/c/3 transport-belt 182,41 W
+e s3/row/3/c/4 transport-belt 181,41 W
+e s3/row/3/c/5 transport-belt 182,36 W
+e s3/row/3/c/6 transport-belt 181,36 W
+e s3/row/3/c/feed inserter 182,40 S
+e s3/row/3/c/take inserter 182,37 S
+e s3/row/3/m/m/m steel-furnace 181,38 S recipe=iron-plate fuel=coal
+e s3/row/4/c/3 transport-belt 180,41 W
+e s3/row/4/c/4 transport-belt 179,41 W
+e s3/row/4/c/5 transport-belt 180,36 W
+e s3/row/4/c/6 transport-belt 179,36 W
+e s3/row/4/c/feed inserter 180,40 S
+e s3/row/4/c/take inserter 180,37 S
+e s3/row/4/m/m/m steel-furnace 179,38 S recipe=iron-plate fuel=coal
+e s3/row/5/c/3 transport-belt 178,41 W
+e s3/row/5/c/4 transport-belt 177,41 W
+e s3/row/5/c/5 transport-belt 178,36 W
+e s3/row/5/c/6 transport-belt 177,36 W
+e s3/row/5/c/feed inserter 178,40 S
+e s3/row/5/c/take inserter 178,37 S
+e s3/row/5/m/m/m steel-furnace 177,38 S recipe=iron-plate fuel=coal
+e s3/row/6/c/3 transport-belt 176,41 W
+e s3/row/6/c/4 transport-belt 175,41 W
+e s3/row/6/c/5 transport-belt 176,36 W
+e s3/row/6/c/6 transport-belt 175,36 W
+e s3/row/6/c/feed inserter 176,40 S
+e s3/row/6/c/take inserter 176,37 S
+e s3/row/6/m/m/m steel-furnace 175,38 S recipe=iron-plate fuel=coal
+e s3/row/7/c/3 transport-belt 174,41 W
+e s3/row/7/c/4 transport-belt 173,41 W
+e s3/row/7/c/5 transport-belt 174,36 W
+e s3/row/7/c/6 transport-belt 173,36 W
+e s3/row/7/c/feed inserter 174,40 S
+e s3/row/7/c/take inserter 174,37 S
+e s3/row/7/m/m/m steel-furnace 173,38 S recipe=iron-plate fuel=coal
+e s3/row/8/c/3 transport-belt 172,41 W
+e s3/row/8/c/4 transport-belt 171,41 W
+e s3/row/8/c/5 transport-belt 172,36 W
+e s3/row/8/c/6 transport-belt 171,36 W
+e s3/row/8/c/feed inserter 172,40 S
+e s3/row/8/c/take inserter 172,37 S
+e s3/row/8/m/m/m steel-furnace 171,38 S recipe=iron-plate fuel=coal
+e s3/row/9/c/3 transport-belt 170,41 W
+e s3/row/9/c/4 transport-belt 169,41 W
+e s3/row/9/c/5 transport-belt 170,36 W
+e s3/row/9/c/6 transport-belt 169,36 W
+e s3/row/9/c/feed inserter 170,40 S
+e s3/row/9/c/take inserter 170,37 S
+e s3/row/9/m/m/m steel-furnace 169,38 S recipe=iron-plate fuel=coal
+e s3/row/10/c/3 transport-belt 168,41 W
+e s3/row/10/c/4 transport-belt 167,41 W
+e s3/row/10/c/5 transport-belt 168,36 W
+e s3/row/10/c/6 transport-belt 167,36 W
+e s3/row/10/c/feed inserter 168,40 S
+e s3/row/10/c/take inserter 168,37 S
+e s3/row/10/m/m/m steel-furnace 167,38 S recipe=iron-plate fuel=coal
+e s3/row/11/c/3 transport-belt 166,41 W
+e s3/row/11/c/4 transport-belt 165,41 W
+e s3/row/11/c/5 transport-belt 166,36 W
+e s3/row/11/c/6 transport-belt 165,36 W
+e s3/row/11/c/feed inserter 166,40 S
+e s3/row/11/c/take inserter 166,37 S
+e s3/row/11/m/m/m steel-furnace 165,38 S recipe=iron-plate fuel=coal
+e s4/row/0/c/3 transport-belt 188,50 W
+e s4/row/0/c/4 transport-belt 187,50 W
+e s4/row/0/c/5 transport-belt 188,45 W
+e s4/row/0/c/6 transport-belt 187,45 W
+e s4/row/0/c/feed inserter 188,49 S
+e s4/row/0/c/take inserter 188,46 S
+e s4/row/0/m/m/m steel-furnace 187,47 S recipe=iron-plate fuel=coal
+e s4/row/1/c/3 transport-belt 186,50 W
+e s4/row/1/c/4 transport-belt 185,50 W
+e s4/row/1/c/5 transport-belt 186,45 W
+e s4/row/1/c/6 transport-belt 185,45 W
+e s4/row/1/c/feed inserter 186,49 S
+e s4/row/1/c/take inserter 186,46 S
+e s4/row/1/m/m/m steel-furnace 185,47 S recipe=iron-plate fuel=coal
+e s4/row/2/c/3 transport-belt 184,50 W
+e s4/row/2/c/4 transport-belt 183,50 W
+e s4/row/2/c/5 transport-belt 184,45 W
+e s4/row/2/c/6 transport-belt 183,45 W
+e s4/row/2/c/feed inserter 184,49 S
+e s4/row/2/c/take inserter 184,46 S
+e s4/row/2/m/m/m steel-furnace 183,47 S recipe=iron-plate fuel=coal
+e s4/row/3/c/3 transport-belt 182,50 W
+e s4/row/3/c/4 transport-belt 181,50 W
+e s4/row/3/c/5 transport-belt 182,45 W
+e s4/row/3/c/6 transport-belt 181,45 W
+e s4/row/3/c/feed inserter 182,49 S
+e s4/row/3/c/take inserter 182,46 S
+e s4/row/3/m/m/m steel-furnace 181,47 S recipe=iron-plate fuel=coal
+e s4/row/4/c/3 transport-belt 180,50 W
+e s4/row/4/c/4 transport-belt 179,50 W
+e s4/row/4/c/5 transport-belt 180,45 W
+e s4/row/4/c/6 transport-belt 179,45 W
+e s4/row/4/c/feed inserter 180,49 S
+e s4/row/4/c/take inserter 180,46 S
+e s4/row/4/m/m/m steel-furnace 179,47 S recipe=iron-plate fuel=coal
+e s4/row/5/c/3 transport-belt 178,50 W
+e s4/row/5/c/4 transport-belt 177,50 W
+e s4/row/5/c/5 transport-belt 178,45 W
+e s4/row/5/c/6 transport-belt 177,45 W
+e s4/row/5/c/feed inserter 178,49 S
+e s4/row/5/c/take inserter 178,46 S
+e s4/row/5/m/m/m steel-furnace 177,47 S recipe=iron-plate fuel=coal
+e s4/row/6/c/3 transport-belt 176,50 W
+e s4/row/6/c/4 transport-belt 175,50 W
+e s4/row/6/c/5 transport-belt 176,45 W
+e s4/row/6/c/6 transport-belt 175,45 W
+e s4/row/6/c/feed inserter 176,49 S
+e s4/row/6/c/take inserter 176,46 S
+e s4/row/6/m/m/m steel-furnace 175,47 S recipe=iron-plate fuel=coal
+e s4/row/7/c/3 transport-belt 174,50 W
+e s4/row/7/c/4 transport-belt 173,50 W
+e s4/row/7/c/5 transport-belt 174,45 W
+e s4/row/7/c/6 transport-belt 173,45 W
+e s4/row/7/c/feed inserter 174,49 S
+e s4/row/7/c/take inserter 174,46 S
+e s4/row/7/m/m/m steel-furnace 173,47 S recipe=iron-plate fuel=coal
+e s4/row/8/c/3 transport-belt 172,50 W
+e s4/row/8/c/4 transport-belt 171,50 W
+e s4/row/8/c/5 transport-belt 172,45 W
+e s4/row/8/c/6 transport-belt 171,45 W
+e s4/row/8/c/feed inserter 172,49 S
+e s4/row/8/c/take inserter 172,46 S
+e s4/row/8/m/m/m steel-furnace 171,47 S recipe=iron-plate fuel=coal
+e s4/row/9/c/3 transport-belt 170,50 W
+e s4/row/9/c/4 transport-belt 169,50 W
+e s4/row/9/c/5 transport-belt 170,45 W
+e s4/row/9/c/6 transport-belt 169,45 W
+e s4/row/9/c/feed inserter 170,49 S
+e s4/row/9/c/take inserter 170,46 S
+e s4/row/9/m/m/m steel-furnace 169,47 S recipe=iron-plate fuel=coal
+e s4/row/10/c/3 transport-belt 168,50 W
+e s4/row/10/c/4 transport-belt 167,50 W
+e s4/row/10/c/5 transport-belt 168,45 W
+e s4/row/10/c/6 transport-belt 167,45 W
+e s4/row/10/c/feed inserter 168,49 S
+e s4/row/10/c/take inserter 168,46 S
+e s4/row/10/m/m/m steel-furnace 167,47 S recipe=iron-plate fuel=coal
+e s4/row/11/c/3 transport-belt 166,50 W
+e s4/row/11/c/4 transport-belt 165,50 W
+e s4/row/11/c/5 transport-belt 166,45 W
+e s4/row/11/c/6 transport-belt 165,45 W
+e s4/row/11/c/feed inserter 166,49 S
+e s4/row/11/c/take inserter 166,46 S
+e s4/row/11/m/m/m steel-furnace 165,47 S recipe=iron-plate fuel=coal
+e trunks/1 transport-belt 276,-65 W
+e trunks/2 transport-belt 275,-65 W
+e trunks/3 transport-belt 274,-65 W
+e trunks/4 transport-belt 273,-65 W
+e trunks/5 transport-belt 272,-65 W
+e trunks/6 transport-belt 271,-65 W
+e trunks/7 transport-belt 270,-65 W
+e trunks/8 transport-belt 269,-65 W
+e trunks/9 transport-belt 268,-65 W
+e trunks/10 transport-belt 267,-65 W
+e trunks/11 transport-belt 266,-65 W
+e trunks/12 transport-belt 265,-65 W
+e trunks/13 transport-belt 264,-65 S
+e trunks/14 transport-belt 264,-64 S
+e trunks/15 transport-belt 264,-63 S
+e trunks/16 transport-belt 264,-62 S
+e trunks/17 transport-belt 264,-61 S
+e trunks/18 transport-belt 264,-60 S
+e trunks/19 transport-belt 264,-59 S
+e trunks/20 transport-belt 264,-58 S
+e trunks/21 transport-belt 264,-57 S
+e trunks/22 transport-belt 264,-56 S
+e trunks/23 transport-belt 264,-55 S
+e trunks/24 transport-belt 264,-54 S
+e trunks/25 transport-belt 264,-53 S
+e trunks/26 transport-belt 264,-52 S
+e trunks/27 transport-belt 264,-51 S
+e trunks/28 transport-belt 264,-50 S
+e trunks/29 transport-belt 264,-49 S
+e trunks/30 transport-belt 264,-48 S
+e trunks/31 transport-belt 264,-47 S
+e trunks/32 transport-belt 264,-46 S
+e trunks/33 transport-belt 264,-45 S
+e trunks/34 transport-belt 264,-44 S
+e trunks/35 transport-belt 264,-43 S
+e trunks/36 transport-belt 264,-42 S
+e trunks/37 transport-belt 264,-41 S
+e trunks/38 transport-belt 264,-40 S
+e trunks/39 transport-belt 264,-39 S
+e trunks/40 transport-belt 264,-38 S
+e trunks/41 transport-belt 264,-37 S
+e trunks/42 transport-belt 264,-36 S
+e trunks/43 transport-belt 264,-35 S
+e trunks/44 transport-belt 264,-34 S
+e trunks/45 transport-belt 264,-33 S
+e trunks/46 transport-belt 264,-32 S
+e trunks/47 transport-belt 264,-31 S
+e trunks/48 transport-belt 264,-30 S
+e trunks/49 transport-belt 264,-29 S
+e trunks/50 transport-belt 264,-28 S
+e trunks/51 transport-belt 264,-27 S
+e trunks/52 transport-belt 264,-26 S
+e trunks/53 transport-belt 264,-25 S
+e trunks/54 transport-belt 264,-24 S
+e trunks/55 transport-belt 264,-23 S
+e trunks/56 transport-belt 264,-22 S
+e trunks/57 transport-belt 264,-21 S
+e trunks/58 transport-belt 264,-20 S
+e trunks/59 transport-belt 264,-19 S
+e trunks/60 transport-belt 264,-18 S
+e trunks/61 transport-belt 264,-17 S
+e trunks/62 transport-belt 264,-16 S
+e trunks/63 transport-belt 264,-15 S
+e trunks/64 transport-belt 264,-14 S
+e trunks/65 transport-belt 264,-13 S
+e trunks/66 transport-belt 264,-12 S
+e trunks/67 transport-belt 264,-11 S
+e trunks/68 transport-belt 264,-10 S
+e trunks/69 transport-belt 264,-9 S
+e trunks/70 transport-belt 264,-8 S
+e trunks/71 transport-belt 264,-7 S
+e trunks/72 transport-belt 264,-6 S
+e trunks/73 transport-belt 264,-5 S
+e trunks/74 transport-belt 264,-4 S
+e trunks/75 transport-belt 264,-3 S
+e trunks/76 transport-belt 264,-2 S
+e trunks/77 transport-belt 264,-1 S
+e trunks/78 transport-belt 264,0 S
+e trunks/79 transport-belt 264,1 S
+e trunks/80 transport-belt 264,2 S
+e trunks/81 transport-belt 264,3 S
+e trunks/82 transport-belt 264,4 S
+e trunks/83 transport-belt 264,5 S
+e trunks/84 transport-belt 264,6 S
+e trunks/85 transport-belt 264,7 S
+e trunks/86 transport-belt 264,8 S
+e trunks/87 transport-belt 264,9 S
+e trunks/88 transport-belt 264,10 S
+e trunks/89 transport-belt 264,11 S
+e trunks/90 transport-belt 264,12 S
+e trunks/91 transport-belt 264,13 S
+e trunks/92 transport-belt 264,14 S
+e trunks/93 transport-belt 264,15 S
+e trunks/94 transport-belt 264,16 S
+e trunks/95 transport-belt 264,17 S
+e trunks/96 transport-belt 264,18 S
+e trunks/97 transport-belt 264,19 S
+e trunks/98 transport-belt 264,20 S
+e trunks/99 transport-belt 264,21 S
+e trunks/100 transport-belt 264,22 S
+e trunks/101 transport-belt 264,23 S
+e trunks/102 transport-belt 264,24 W
+e trunks/103 transport-belt 263,24 W
+e trunks/104 transport-belt 262,24 W
+e trunks/105 transport-belt 261,24 W
+e trunks/106 transport-belt 260,24 W
+e trunks/107 transport-belt 259,24 W
+e trunks/108 transport-belt 258,24 W
+e trunks/109 transport-belt 257,24 W
+e trunks/110 transport-belt 256,24 W
+e trunks/111 transport-belt 255,24 W
+e trunks/112 transport-belt 254,24 W
+e trunks/113 transport-belt 253,24 W
+e trunks/114 transport-belt 252,24 W
+e trunks/115 transport-belt 251,24 W
+e trunks/116 transport-belt 250,24 W
+e trunks/117 transport-belt 249,24 W
+e trunks/118 transport-belt 248,24 W
+e trunks/119 transport-belt 247,24 W
+e trunks/120 transport-belt 246,24 W
+e trunks/121 transport-belt 245,24 W
+e trunks/122 transport-belt 244,24 W
+e trunks/123 transport-belt 243,24 W
+e trunks/124 transport-belt 242,24 W
+e trunks/125 transport-belt 241,24 W
+e trunks/126 transport-belt 240,24 W
+e trunks/127 transport-belt 239,24 W
+e trunks/128 transport-belt 238,24 W
+e trunks/129 transport-belt 237,24 W
+e trunks/130 transport-belt 236,24 W
+e trunks/131 transport-belt 235,24 W
+e trunks/132 transport-belt 234,24 W
+e trunks/133 transport-belt 233,24 W
+e trunks/134 transport-belt 232,24 W
+e trunks/135 transport-belt 231,24 W
+e trunks/136 transport-belt 230,24 W
+e trunks/137 transport-belt 229,24 W
+e trunks/138 transport-belt 228,24 W
+e trunks/139 transport-belt 227,24 W
+e trunks/140 transport-belt 226,24 W
+e trunks/141 transport-belt 225,24 W
+e trunks/142 transport-belt 224,24 W
+e trunks/143 transport-belt 223,24 W
+e trunks/144 transport-belt 222,24 W
+e trunks/145 transport-belt 221,24 W
+e trunks/146 transport-belt 220,24 W
+e trunks/147 transport-belt 219,24 W
+e trunks/148 transport-belt 218,24 W
+e trunks/149 transport-belt 217,24 W
+e trunks/150 transport-belt 216,24 W
+e trunks/151 transport-belt 215,24 W
+e trunks/152 transport-belt 214,24 W
+e trunks/153 transport-belt 213,24 W
+e trunks/154 transport-belt 212,24 W
+e trunks/155 transport-belt 211,24 W
+e trunks/156 transport-belt 210,24 W
+e trunks/157 transport-belt 209,24 W
+e trunks/158 transport-belt 208,24 W
+e trunks/159 transport-belt 207,24 W
+e trunks/160 transport-belt 206,24 W
+e trunks/161 transport-belt 205,24 W
+e trunks/162 transport-belt 204,24 W
+e trunks/163 transport-belt 203,24 W
+e trunks/164 transport-belt 202,24 W
+e trunks/165 transport-belt 201,24 W
+e trunks/166 transport-belt 200,24 W
+e trunks/167 transport-belt 199,24 W
+e trunks/168 transport-belt 198,24 W
+e trunks/169 transport-belt 197,24 W
+e trunks/170 transport-belt 196,24 W
+e trunks/171 transport-belt 195,24 W
+e trunks/172 transport-belt 194,24 W
+e trunks/173 transport-belt 193,24 W
+e trunks/174 transport-belt 192,24 W
+e trunks/175 transport-belt 191,24 W
+e trunks/176 transport-belt 190,24
+e trunks/177 transport-belt 190,23 W
+e trunks/178 transport-belt 189,23 W
+e trunks/179 transport-belt 275,-58 W
+e trunks/180 transport-belt 274,-58 W
+e trunks/181 transport-belt 273,-58 W
+e trunks/182 transport-belt 272,-58 W
+e trunks/183 transport-belt 271,-58 W
+e trunks/184 transport-belt 270,-58 W
+e trunks/185 transport-belt 269,-58 W
+e trunks/186 transport-belt 268,-58 W
+e trunks/187 transport-belt 267,-58 W
+e trunks/188 transport-belt 266,-58 S
+e trunks/189 transport-belt 266,-57 S
+e trunks/190 transport-belt 266,-56 S
+e trunks/191 transport-belt 266,-55 S
+e trunks/192 transport-belt 266,-54 S
+e trunks/193 transport-belt 266,-53 S
+e trunks/194 transport-belt 266,-52 S
+e trunks/195 transport-belt 266,-51 S
+e trunks/196 transport-belt 266,-50 S
+e trunks/197 transport-belt 266,-49 S
+e trunks/198 transport-belt 266,-48 S
+e trunks/199 transport-belt 266,-47 S
+e trunks/200 transport-belt 266,-46 S
+e trunks/201 transport-belt 266,-45 S
+e trunks/202 transport-belt 266,-44 S
+e trunks/203 transport-belt 266,-43 S
+e trunks/204 transport-belt 266,-42 S
+e trunks/205 transport-belt 266,-41 S
+e trunks/206 transport-belt 266,-40 S
+e trunks/207 transport-belt 266,-39 S
+e trunks/208 transport-belt 266,-38 S
+e trunks/209 transport-belt 266,-37 S
+e trunks/210 transport-belt 266,-36 S
+e trunks/211 transport-belt 266,-35 S
+e trunks/212 transport-belt 266,-34 S
+e trunks/213 transport-belt 266,-33 S
+e trunks/214 transport-belt 266,-32 S
+e trunks/215 transport-belt 266,-31 S
+e trunks/216 transport-belt 266,-30 S
+e trunks/217 transport-belt 266,-29 S
+e trunks/218 transport-belt 266,-28 S
+e trunks/219 transport-belt 266,-27 S
+e trunks/220 transport-belt 266,-26 S
+e trunks/221 transport-belt 266,-25 S
+e trunks/222 transport-belt 266,-24 S
+e trunks/223 transport-belt 266,-23 S
+e trunks/224 transport-belt 266,-22 S
+e trunks/225 transport-belt 266,-21 S
+e trunks/226 transport-belt 266,-20 S
+e trunks/227 transport-belt 266,-19 S
+e trunks/228 transport-belt 266,-18 S
+e trunks/229 transport-belt 266,-17 S
+e trunks/230 transport-belt 266,-16 S
+e trunks/231 transport-belt 266,-15 S
+e trunks/232 transport-belt 266,-14 S
+e trunks/233 transport-belt 266,-13 S
+e trunks/234 transport-belt 266,-12 S
+e trunks/235 transport-belt 266,-11 S
+e trunks/236 transport-belt 266,-10 S
+e trunks/237 transport-belt 266,-9 S
+e trunks/238 transport-belt 266,-8 S
+e trunks/239 transport-belt 266,-7 S
+e trunks/240 transport-belt 266,-6 S
+e trunks/241 transport-belt 266,-5 S
+e trunks/242 transport-belt 266,-4 S
+e trunks/243 transport-belt 266,-3 S
+e trunks/244 transport-belt 266,-2 S
+e trunks/245 transport-belt 266,-1 S
+e trunks/246 transport-belt 266,0 S
+e trunks/247 transport-belt 266,1 S
+e trunks/248 transport-belt 266,2 S
+e trunks/249 transport-belt 266,3 S
+e trunks/250 transport-belt 266,4 S
+e trunks/251 transport-belt 266,5 S
+e trunks/252 transport-belt 266,6 S
+e trunks/253 transport-belt 266,7 S
+e trunks/254 transport-belt 266,8 S
+e trunks/255 transport-belt 266,9 S
+e trunks/256 transport-belt 266,10 S
+e trunks/257 transport-belt 266,11 S
+e trunks/258 transport-belt 266,12 S
+e trunks/259 transport-belt 266,13 S
+e trunks/260 transport-belt 266,14 S
+e trunks/261 transport-belt 266,15 S
+e trunks/262 transport-belt 266,16 S
+e trunks/263 transport-belt 266,17 S
+e trunks/264 transport-belt 266,18 S
+e trunks/265 transport-belt 266,19 S
+e trunks/266 transport-belt 266,20 S
+e trunks/267 transport-belt 266,21 S
+e trunks/268 transport-belt 266,22 S
+e trunks/269 transport-belt 266,23 S
+e trunks/270 transport-belt 266,24 S
+e trunks/271 transport-belt 266,25 S
+e trunks/272 transport-belt 266,26 S
+e trunks/273 transport-belt 266,27 S
+e trunks/274 transport-belt 266,28 S
+e trunks/275 transport-belt 266,29 S
+e trunks/276 transport-belt 266,30 S
+e trunks/277 transport-belt 266,31 S
+e trunks/278 transport-belt 266,32 S
+e trunks/279 transport-belt 266,33 W
+e trunks/280 transport-belt 265,33 W
+e trunks/281 transport-belt 264,33 W
+e trunks/282 transport-belt 263,33 W
+e trunks/283 transport-belt 262,33 W
+e trunks/284 transport-belt 261,33 W
+e trunks/285 transport-belt 260,33 W
+e trunks/286 transport-belt 259,33 W
+e trunks/287 transport-belt 258,33 W
+e trunks/288 transport-belt 257,33 W
+e trunks/289 transport-belt 256,33 W
+e trunks/290 transport-belt 255,33 W
+e trunks/291 transport-belt 254,33 W
+e trunks/292 transport-belt 253,33 W
+e trunks/293 transport-belt 252,33 W
+e trunks/294 transport-belt 251,33 W
+e trunks/295 transport-belt 250,33 W
+e trunks/296 transport-belt 249,33 W
+e trunks/297 transport-belt 248,33 W
+e trunks/298 transport-belt 247,33 W
+e trunks/299 transport-belt 246,33 W
+e trunks/300 transport-belt 245,33 W
+e trunks/301 transport-belt 244,33 W
+e trunks/302 transport-belt 243,33 W
+e trunks/303 transport-belt 242,33 W
+e trunks/304 transport-belt 241,33 W
+e trunks/305 transport-belt 240,33 W
+e trunks/306 transport-belt 239,33 W
+e trunks/307 transport-belt 238,33 W
+e trunks/308 transport-belt 237,33 W
+e trunks/309 transport-belt 236,33 W
+e trunks/310 transport-belt 235,33 W
+e trunks/311 transport-belt 234,33 W
+e trunks/312 transport-belt 233,33 W
+e trunks/313 transport-belt 232,33 W
+e trunks/314 transport-belt 231,33 W
+e trunks/315 transport-belt 230,33 W
+e trunks/316 transport-belt 229,33 W
+e trunks/317 transport-belt 228,33 W
+e trunks/318 transport-belt 227,33 W
+e trunks/319 transport-belt 226,33 W
+e trunks/320 transport-belt 225,33 W
+e trunks/321 transport-belt 224,33 W
+e trunks/322 transport-belt 223,33 W
+e trunks/323 transport-belt 222,33 W
+e trunks/324 transport-belt 221,33 W
+e trunks/325 transport-belt 220,33 W
+e trunks/326 transport-belt 219,33 W
+e trunks/327 transport-belt 218,33 W
+e trunks/328 transport-belt 217,33 W
+e trunks/329 transport-belt 216,33 W
+e trunks/330 transport-belt 215,33 W
+e trunks/331 transport-belt 214,33 W
+e trunks/332 transport-belt 213,33 W
+e trunks/333 transport-belt 212,33 W
+e trunks/334 transport-belt 211,33 W
+e trunks/335 transport-belt 210,33 W
+e trunks/336 transport-belt 209,33 W
+e trunks/337 transport-belt 208,33 W
+e trunks/338 transport-belt 207,33 W
+e trunks/339 transport-belt 206,33 W
+e trunks/340 transport-belt 205,33 W
+e trunks/341 transport-belt 204,33 W
+e trunks/342 transport-belt 203,33 W
+e trunks/343 transport-belt 202,33 W
+e trunks/344 transport-belt 201,33 W
+e trunks/345 transport-belt 200,33 W
+e trunks/346 transport-belt 199,33 W
+e trunks/347 transport-belt 198,33 W
+e trunks/348 transport-belt 197,33 W
+e trunks/349 transport-belt 196,33 W
+e trunks/350 transport-belt 195,33 W
+e trunks/351 transport-belt 194,33 W
+e trunks/352 transport-belt 193,33 W
+e trunks/353 transport-belt 192,33 W
+e trunks/354 transport-belt 191,33 W
+e trunks/355 transport-belt 190,33
+e trunks/356 transport-belt 190,32 W
+e trunks/357 transport-belt 189,32 W
+e trunks/358 transport-belt 274,-51 W
+e trunks/359 transport-belt 273,-51 W
+e trunks/360 transport-belt 272,-51 W
+e trunks/361 transport-belt 271,-51 W
+e trunks/362 transport-belt 270,-51 W
+e trunks/363 transport-belt 269,-51 W
+e trunks/364 transport-belt 268,-51 S
+e trunks/365 transport-belt 268,-50 S
+e trunks/366 transport-belt 268,-49 S
+e trunks/367 transport-belt 268,-48 S
+e trunks/368 transport-belt 268,-47 S
+e trunks/369 transport-belt 268,-46 S
+e trunks/370 transport-belt 268,-45 S
+e trunks/371 transport-belt 268,-44 S
+e trunks/372 transport-belt 268,-43 S
+e trunks/373 transport-belt 268,-42 S
+e trunks/374 transport-belt 268,-41 S
+e trunks/375 transport-belt 268,-40 S
+e trunks/376 transport-belt 268,-39 S
+e trunks/377 transport-belt 268,-38 S
+e trunks/378 transport-belt 268,-37 S
+e trunks/379 transport-belt 268,-36 S
+e trunks/380 transport-belt 268,-35 S
+e trunks/381 transport-belt 268,-34 S
+e trunks/382 transport-belt 268,-33 S
+e trunks/383 transport-belt 268,-32 S
+e trunks/384 transport-belt 268,-31 S
+e trunks/385 transport-belt 268,-30 S
+e trunks/386 transport-belt 268,-29 S
+e trunks/387 transport-belt 268,-28 S
+e trunks/388 transport-belt 268,-27 S
+e trunks/389 transport-belt 268,-26 S
+e trunks/390 transport-belt 268,-25 S
+e trunks/391 transport-belt 268,-24 S
+e trunks/392 transport-belt 268,-23 S
+e trunks/393 transport-belt 268,-22 S
+e trunks/394 transport-belt 268,-21 S
+e trunks/395 transport-belt 268,-20 S
+e trunks/396 transport-belt 268,-19 S
+e trunks/397 transport-belt 268,-18 S
+e trunks/398 transport-belt 268,-17 S
+e trunks/399 transport-belt 268,-16 S
+e trunks/400 transport-belt 268,-15 S
+e trunks/401 transport-belt 268,-14 S
+e trunks/402 transport-belt 268,-13 S
+e trunks/403 transport-belt 268,-12 S
+e trunks/404 transport-belt 268,-11 S
+e trunks/405 transport-belt 268,-10 S
+e trunks/406 transport-belt 268,-9 S
+e trunks/407 transport-belt 268,-8 S
+e trunks/408 transport-belt 268,-7 S
+e trunks/409 transport-belt 268,-6 S
+e trunks/410 transport-belt 268,-5 S
+e trunks/411 transport-belt 268,-4 S
+e trunks/412 transport-belt 268,-3 S
+e trunks/413 transport-belt 268,-2 S
+e trunks/414 transport-belt 268,-1 S
+e trunks/415 transport-belt 268,0 S
+e trunks/416 transport-belt 268,1 S
+e trunks/417 transport-belt 268,2 S
+e trunks/418 transport-belt 268,3 S
+e trunks/419 transport-belt 268,4 S
+e trunks/420 transport-belt 268,5 S
+e trunks/421 transport-belt 268,6 S
+e trunks/422 transport-belt 268,7 S
+e trunks/423 transport-belt 268,8 S
+e trunks/424 transport-belt 268,9 S
+e trunks/425 transport-belt 268,10 S
+e trunks/426 transport-belt 268,11 S
+e trunks/427 transport-belt 268,12 S
+e trunks/428 transport-belt 268,13 S
+e trunks/429 transport-belt 268,14 S
+e trunks/430 transport-belt 268,15 S
+e trunks/431 transport-belt 268,16 S
+e trunks/432 transport-belt 268,17 S
+e trunks/433 transport-belt 268,18 S
+e trunks/434 transport-belt 268,19 S
+e trunks/435 transport-belt 268,20 S
+e trunks/436 transport-belt 268,21 S
+e trunks/437 transport-belt 268,22 S
+e trunks/438 transport-belt 268,23 S
+e trunks/439 transport-belt 268,24 S
+e trunks/440 transport-belt 268,25 S
+e trunks/441 transport-belt 268,26 S
+e trunks/442 transport-belt 268,27 S
+e trunks/443 transport-belt 268,28 S
+e trunks/444 transport-belt 268,29 S
+e trunks/445 transport-belt 268,30 S
+e trunks/446 transport-belt 268,31 S
+e trunks/447 transport-belt 268,32 S
+e trunks/448 transport-belt 268,33 S
+e trunks/449 transport-belt 268,34 S
+e trunks/450 transport-belt 268,35 S
+e trunks/451 transport-belt 268,36 S
+e trunks/452 transport-belt 268,37 S
+e trunks/453 transport-belt 268,38 S
+e trunks/454 transport-belt 268,39 S
+e trunks/455 transport-belt 268,40 S
+e trunks/456 transport-belt 268,41 S
+e trunks/457 transport-belt 268,42 W
+e trunks/458 transport-belt 267,42 W
+e trunks/459 transport-belt 266,42 W
+e trunks/460 transport-belt 265,42 W
+e trunks/461 transport-belt 264,42 W
+e trunks/462 transport-belt 263,42 W
+e trunks/463 transport-belt 262,42 W
+e trunks/464 transport-belt 261,42 W
+e trunks/465 transport-belt 260,42 W
+e trunks/466 transport-belt 259,42 W
+e trunks/467 transport-belt 258,42 W
+e trunks/468 transport-belt 257,42 W
+e trunks/469 transport-belt 256,42 W
+e trunks/470 transport-belt 255,42 W
+e trunks/471 transport-belt 254,42 W
+e trunks/472 transport-belt 253,42 W
+e trunks/473 transport-belt 252,42 W
+e trunks/474 transport-belt 251,42 W
+e trunks/475 transport-belt 250,42 W
+e trunks/476 transport-belt 249,42 W
+e trunks/477 transport-belt 248,42 W
+e trunks/478 transport-belt 247,42 W
+e trunks/479 transport-belt 246,42 W
+e trunks/480 transport-belt 245,42 W
+e trunks/481 transport-belt 244,42 W
+e trunks/482 transport-belt 243,42 W
+e trunks/483 transport-belt 242,42 W
+e trunks/484 transport-belt 241,42 W
+e trunks/485 transport-belt 240,42 W
+e trunks/486 transport-belt 239,42 W
+e trunks/487 transport-belt 238,42 W
+e trunks/488 transport-belt 237,42 W
+e trunks/489 transport-belt 236,42 W
+e trunks/490 transport-belt 235,42 W
+e trunks/491 transport-belt 234,42 W
+e trunks/492 transport-belt 233,42 W
+e trunks/493 transport-belt 232,42 W
+e trunks/494 transport-belt 231,42 W
+e trunks/495 transport-belt 230,42 W
+e trunks/496 transport-belt 229,42 W
+e trunks/497 transport-belt 228,42 W
+e trunks/498 transport-belt 227,42 W
+e trunks/499 transport-belt 226,42 W
+e trunks/500 transport-belt 225,42 W
+e trunks/501 transport-belt 224,42 W
+e trunks/502 transport-belt 223,42 W
+e trunks/503 transport-belt 222,42 W
+e trunks/504 transport-belt 221,42 W
+e trunks/505 transport-belt 220,42 W
+e trunks/506 transport-belt 219,42 W
+e trunks/507 transport-belt 218,42 W
+e trunks/508 transport-belt 217,42 W
+e trunks/509 transport-belt 216,42 W
+e trunks/510 transport-belt 215,42 W
+e trunks/511 transport-belt 214,42 W
+e trunks/512 transport-belt 213,42 W
+e trunks/513 transport-belt 212,42 W
+e trunks/514 transport-belt 211,42 W
+e trunks/515 transport-belt 210,42 W
+e trunks/516 transport-belt 209,42 W
+e trunks/517 transport-belt 208,42 W
+e trunks/518 transport-belt 207,42 W
+e trunks/519 transport-belt 206,42 W
+e trunks/520 transport-belt 205,42 W
+e trunks/521 transport-belt 204,42 W
+e trunks/522 transport-belt 203,42 W
+e trunks/523 transport-belt 202,42 W
+e trunks/524 transport-belt 201,42 W
+e trunks/525 transport-belt 200,42 W
+e trunks/526 transport-belt 199,42 W
+e trunks/527 transport-belt 198,42 W
+e trunks/528 transport-belt 197,42 W
+e trunks/529 transport-belt 196,42 W
+e trunks/530 transport-belt 195,42 W
+e trunks/531 transport-belt 194,42 W
+e trunks/532 transport-belt 193,42 W
+e trunks/533 transport-belt 192,42 W
+e trunks/534 transport-belt 191,42 W
+e trunks/535 transport-belt 190,42
+e trunks/536 transport-belt 190,41 W
+e trunks/537 transport-belt 189,41 W
+e trunks/538 transport-belt 276,-44 W
+e trunks/539 transport-belt 275,-44 W
+e trunks/540 transport-belt 274,-44 W
+e trunks/541 transport-belt 273,-44 W
+e trunks/542 transport-belt 272,-44 W
+e trunks/543 transport-belt 271,-44 W
+e trunks/544 transport-belt 270,-44 S
+e trunks/545 transport-belt 270,-43 S
+e trunks/546 transport-belt 270,-42 S
+e trunks/547 transport-belt 270,-41 S
+e trunks/548 transport-belt 270,-40 S
+e trunks/549 transport-belt 270,-39 S
+e trunks/550 transport-belt 270,-38 S
+e trunks/551 transport-belt 270,-37 S
+e trunks/552 transport-belt 270,-36 S
+e trunks/553 transport-belt 270,-35 S
+e trunks/554 transport-belt 270,-34 S
+e trunks/555 transport-belt 270,-33 S
+e trunks/556 transport-belt 270,-32 S
+e trunks/557 transport-belt 270,-31 S
+e trunks/558 transport-belt 270,-30 S
+e trunks/559 transport-belt 270,-29 S
+e trunks/560 transport-belt 270,-28 S
+e trunks/561 transport-belt 270,-27 S
+e trunks/562 transport-belt 270,-26 S
+e trunks/563 transport-belt 270,-25 S
+e trunks/564 transport-belt 270,-24 S
+e trunks/565 transport-belt 270,-23 S
+e trunks/566 transport-belt 270,-22 S
+e trunks/567 transport-belt 270,-21 S
+e trunks/568 transport-belt 270,-20 S
+e trunks/569 transport-belt 270,-19 S
+e trunks/570 transport-belt 270,-18 S
+e trunks/571 transport-belt 270,-17 S
+e trunks/572 transport-belt 270,-16 S
+e trunks/573 transport-belt 270,-15 S
+e trunks/574 transport-belt 270,-14 S
+e trunks/575 transport-belt 270,-13 S
+e trunks/576 transport-belt 270,-12 S
+e trunks/577 transport-belt 270,-11 S
+e trunks/578 transport-belt 270,-10 S
+e trunks/579 transport-belt 270,-9 S
+e trunks/580 transport-belt 270,-8 S
+e trunks/581 transport-belt 270,-7 S
+e trunks/582 transport-belt 270,-6 S
+e trunks/583 transport-belt 270,-5 S
+e trunks/584 transport-belt 270,-4 S
+e trunks/585 transport-belt 270,-3 S
+e trunks/586 transport-belt 270,-2 S
+e trunks/587 transport-belt 270,-1 S
+e trunks/588 transport-belt 270,0 S
+e trunks/589 transport-belt 270,1 S
+e trunks/590 transport-belt 270,2 S
+e trunks/591 transport-belt 270,3 S
+e trunks/592 transport-belt 270,4 S
+e trunks/593 transport-belt 270,5 S
+e trunks/594 transport-belt 270,6 S
+e trunks/595 transport-belt 270,7 S
+e trunks/596 transport-belt 270,8 S
+e trunks/597 transport-belt 270,9 S
+e trunks/598 transport-belt 270,10 S
+e trunks/599 transport-belt 270,11 S
+e trunks/600 transport-belt 270,12 S
+e trunks/601 transport-belt 270,13 S
+e trunks/602 transport-belt 270,14 S
+e trunks/603 transport-belt 270,15 S
+e trunks/604 transport-belt 270,16 S
+e trunks/605 transport-belt 270,17 S
+e trunks/606 transport-belt 270,18 S
+e trunks/607 transport-belt 270,19 S
+e trunks/608 transport-belt 270,20 S
+e trunks/609 transport-belt 270,21 S
+e trunks/610 transport-belt 270,22 S
+e trunks/611 transport-belt 270,23 S
+e trunks/612 transport-belt 270,24 S
+e trunks/613 transport-belt 270,25 S
+e trunks/614 transport-belt 270,26 S
+e trunks/615 transport-belt 270,27 S
+e trunks/616 transport-belt 270,28 S
+e trunks/617 transport-belt 270,29 S
+e trunks/618 transport-belt 270,30 S
+e trunks/619 transport-belt 270,31 S
+e trunks/620 transport-belt 270,32 S
+e trunks/621 transport-belt 270,33 S
+e trunks/622 transport-belt 270,34 S
+e trunks/623 transport-belt 270,35 S
+e trunks/624 transport-belt 270,36 S
+e trunks/625 transport-belt 270,37 S
+e trunks/626 transport-belt 270,38 S
+e trunks/627 transport-belt 270,39 S
+e trunks/628 transport-belt 270,40 S
+e trunks/629 transport-belt 270,41 S
+e trunks/630 transport-belt 270,42 S
+e trunks/631 transport-belt 270,43 S
+e trunks/632 transport-belt 270,44 S
+e trunks/633 transport-belt 270,45 S
+e trunks/634 transport-belt 270,46 S
+e trunks/635 transport-belt 270,47 S
+e trunks/636 transport-belt 270,48 S
+e trunks/637 transport-belt 270,49 S
+e trunks/638 transport-belt 270,50 S
+e trunks/639 transport-belt 270,51 W
+e trunks/640 transport-belt 269,51 W
+e trunks/641 transport-belt 268,51 W
+e trunks/642 transport-belt 267,51 W
+e trunks/643 transport-belt 266,51 W
+e trunks/644 transport-belt 265,51 W
+e trunks/645 transport-belt 264,51 W
+e trunks/646 transport-belt 263,51 W
+e trunks/647 transport-belt 262,51 W
+e trunks/648 transport-belt 261,51 W
+e trunks/649 transport-belt 260,51 W
+e trunks/650 transport-belt 259,51 W
+e trunks/651 transport-belt 258,51 W
+e trunks/652 transport-belt 257,51 W
+e trunks/653 transport-belt 256,51 W
+e trunks/654 transport-belt 255,51 W
+e trunks/655 transport-belt 254,51 W
+e trunks/656 transport-belt 253,51 W
+e trunks/657 transport-belt 252,51 W
+e trunks/658 transport-belt 251,51 W
+e trunks/659 transport-belt 250,51 W
+e trunks/660 transport-belt 249,51 W
+e trunks/661 transport-belt 248,51 W
+e trunks/662 transport-belt 247,51 W
+e trunks/663 transport-belt 246,51 W
+e trunks/664 transport-belt 245,51 W
+e trunks/665 transport-belt 244,51 W
+e trunks/666 transport-belt 243,51 W
+e trunks/667 transport-belt 242,51 W
+e trunks/668 transport-belt 241,51 W
+e trunks/669 transport-belt 240,51 W
+e trunks/670 transport-belt 239,51 W
+e trunks/671 transport-belt 238,51 W
+e trunks/672 transport-belt 237,51 W
+e trunks/673 transport-belt 236,51 W
+e trunks/674 transport-belt 235,51 W
+e trunks/675 transport-belt 234,51 W
+e trunks/676 transport-belt 233,51 W
+e trunks/677 transport-belt 232,51 W
+e trunks/678 transport-belt 231,51 W
+e trunks/679 transport-belt 230,51 W
+e trunks/680 transport-belt 229,51 W
+e trunks/681 transport-belt 228,51 W
+e trunks/682 transport-belt 227,51 W
+e trunks/683 transport-belt 226,51 W
+e trunks/684 transport-belt 225,51 W
+e trunks/685 transport-belt 224,51 W
+e trunks/686 transport-belt 223,51 W
+e trunks/687 transport-belt 222,51 W
+e trunks/688 transport-belt 221,51 W
+e trunks/689 transport-belt 220,51 W
+e trunks/690 transport-belt 219,51 W
+e trunks/691 transport-belt 218,51 W
+e trunks/692 transport-belt 217,51 W
+e trunks/693 transport-belt 216,51 W
+e trunks/694 transport-belt 215,51 W
+e trunks/695 transport-belt 214,51 W
+e trunks/696 transport-belt 213,51 W
+e trunks/697 transport-belt 212,51 W
+e trunks/698 transport-belt 211,51 W
+e trunks/699 transport-belt 210,51 W
+e trunks/700 transport-belt 209,51 W
+e trunks/701 transport-belt 208,51 W
+e trunks/702 transport-belt 207,51 W
+e trunks/703 transport-belt 206,51 W
+e trunks/704 transport-belt 205,51 W
+e trunks/705 transport-belt 204,51 W
+e trunks/706 transport-belt 203,51 W
+e trunks/707 transport-belt 202,51 W
+e trunks/708 transport-belt 201,51 W
+e trunks/709 transport-belt 200,51 W
+e trunks/710 transport-belt 199,51 W
+e trunks/711 transport-belt 198,51 W
+e trunks/712 transport-belt 197,51 W
+e trunks/713 transport-belt 196,51 W
+e trunks/714 transport-belt 195,51 W
+e trunks/715 transport-belt 194,51 W
+e trunks/716 transport-belt 193,51 W
+e trunks/717 transport-belt 192,51 W
+e trunks/718 transport-belt 191,51 W
+e trunks/719 transport-belt 190,51
+e trunks/720 transport-belt 190,50 W
+e trunks/721 transport-belt 189,50 W
+e trunks/722 transport-belt 56,63
+e trunks/723 transport-belt 56,62
+e trunks/724 transport-belt 56,61
+e trunks/725 transport-belt 56,60
+e trunks/726 transport-belt 56,59
+e trunks/727 transport-belt 56,58
+e trunks/728 transport-belt 56,57 E
+e trunks/729 transport-belt 57,57 E
+e trunks/730 transport-belt 58,57 E
+e trunks/731 transport-belt 59,57 E
+e trunks/732 transport-belt 60,57 E
+e trunks/733 transport-belt 61,57 E
+e trunks/734 transport-belt 62,57 E
+e trunks/735 transport-belt 63,57 E
+e trunks/736 transport-belt 64,57 E
+e trunks/737 transport-belt 65,57 E
+e trunks/738 transport-belt 66,57 E
+e trunks/739 transport-belt 67,57 E
+e trunks/740 transport-belt 68,57 E
+e trunks/741 transport-belt 69,57 E
+e trunks/742 transport-belt 70,57 E
+e trunks/743 transport-belt 71,57 E
+e trunks/744 transport-belt 72,57 E
+e trunks/745 transport-belt 73,57 E
+e trunks/746 transport-belt 74,57 E
+e trunks/747 transport-belt 75,57 E
+e trunks/748 transport-belt 76,57 E
+e trunks/749 transport-belt 77,57 E
+e trunks/750 transport-belt 78,57 E
+e trunks/751 transport-belt 79,57 E
+e trunks/752 transport-belt 80,57 E
+e trunks/753 transport-belt 81,57 E
+e trunks/754 transport-belt 82,57 E
+e trunks/755 transport-belt 83,57 E
+e trunks/756 transport-belt 84,57 E
+e trunks/757 transport-belt 85,57 E
+e trunks/758 transport-belt 86,57 E
+e trunks/759 transport-belt 87,57 E
+e trunks/760 transport-belt 88,57 E
+e trunks/761 transport-belt 89,57 E
+e trunks/762 transport-belt 90,57 E
+e trunks/763 transport-belt 91,57 E
+e trunks/764 transport-belt 92,57 E
+e trunks/765 transport-belt 93,57 E
+e trunks/766 transport-belt 94,57 E
+e trunks/767 transport-belt 95,57 E
+e trunks/768 transport-belt 96,57 E
+e trunks/769 transport-belt 97,57 E
+e trunks/770 transport-belt 98,57 E
+e trunks/771 transport-belt 99,57 E
+e trunks/772 transport-belt 100,57 E
+e trunks/773 transport-belt 101,57 E
+e trunks/774 transport-belt 102,57 E
+e trunks/775 transport-belt 103,57 E
+e trunks/776 transport-belt 104,57 E
+e trunks/777 transport-belt 105,57 E
+e trunks/778 transport-belt 106,57 E
+e trunks/779 transport-belt 107,57 E
+e trunks/780 transport-belt 108,57 E
+e trunks/781 transport-belt 109,57 E
+e trunks/782 transport-belt 110,57 E
+e trunks/783 transport-belt 111,57 E
+e trunks/784 transport-belt 112,57 E
+e trunks/785 transport-belt 113,57 E
+e trunks/786 transport-belt 114,57 E
+e trunks/787 transport-belt 115,57 E
+e trunks/788 transport-belt 116,57 E
+e trunks/789 transport-belt 117,57 E
+e trunks/790 transport-belt 118,57 E
+e trunks/791 transport-belt 119,57 E
+e trunks/792 transport-belt 120,57 E
+e trunks/793 transport-belt 121,57 E
+e trunks/794 transport-belt 122,57 E
+e trunks/795 transport-belt 123,57 E
+e trunks/796 transport-belt 124,57 E
+e trunks/797 transport-belt 125,57 E
+e trunks/798 transport-belt 126,57 E
+e trunks/799 transport-belt 127,57 E
+e trunks/800 transport-belt 128,57 E
+e trunks/801 transport-belt 129,57 E
+e trunks/802 transport-belt 130,57 E
+e trunks/803 transport-belt 131,57 E
+e trunks/804 transport-belt 132,57 E
+e trunks/805 transport-belt 133,57 E
+e trunks/806 transport-belt 134,57 E
+e trunks/807 transport-belt 135,57 E
+e trunks/808 transport-belt 136,57 E
+e trunks/809 transport-belt 137,57 E
+e trunks/810 transport-belt 138,57 E
+e trunks/811 transport-belt 139,57 E
+e trunks/812 transport-belt 140,57 E
+e trunks/813 transport-belt 141,57 E
+e trunks/814 transport-belt 142,57 E
+e trunks/815 transport-belt 143,57 E
+e trunks/816 transport-belt 144,57 E
+e trunks/817 transport-belt 145,57 E
+e trunks/818 transport-belt 146,57 E
+e trunks/819 transport-belt 147,57 E
+e trunks/820 transport-belt 148,57 E
+e trunks/821 transport-belt 149,57 E
+e trunks/822 transport-belt 150,57 E
+e trunks/823 transport-belt 151,57 E
+e trunks/824 transport-belt 152,57 E
+e trunks/825 transport-belt 153,57 E
+e trunks/826 transport-belt 154,57 E
+e trunks/827 underground-belt 155,57 E ug=in
+e trunks/828 underground-belt 160,57 E ug=out
+e trunks/829 transport-belt 161,57 E
+e trunks/830 transport-belt 162,57 E
+e trunks/831 transport-belt 163,57 E
+e trunks/832 transport-belt 164,57 E
+e trunks/833 transport-belt 165,57 E
+e trunks/834 transport-belt 166,57 E
+e trunks/835 transport-belt 167,57 E
+e trunks/836 transport-belt 168,57 E
+e trunks/837 transport-belt 169,57 E
+e trunks/838 transport-belt 170,57 E
+e trunks/839 transport-belt 171,57 E
+e trunks/840 transport-belt 172,57 E
+e trunks/841 transport-belt 173,57 E
+e trunks/842 transport-belt 174,57 E
+e trunks/843 transport-belt 175,57 E
+e trunks/844 transport-belt 176,57 E
+e trunks/845 transport-belt 177,57 E
+e trunks/846 transport-belt 178,57 E
+e trunks/847 transport-belt 179,57 E
+e trunks/848 transport-belt 180,57 E
+e trunks/849 transport-belt 181,57 E
+e trunks/850 transport-belt 182,57 E
+e trunks/851 transport-belt 183,57 E
+e trunks/852 transport-belt 184,57 E
+e trunks/853 transport-belt 185,57 E
+e trunks/854 transport-belt 186,57 E
+e trunks/855 transport-belt 187,57 E
+e trunks/856 transport-belt 188,57 E
+e trunks/857 transport-belt 189,57 E
+e trunks/858 transport-belt 190,57 E
+e trunks/859 transport-belt 191,57 E
+e trunks/860 transport-belt 192,57 E
+e trunks/861 transport-belt 193,57 E
+e trunks/862 transport-belt 194,57 E
+e trunks/863 transport-belt 195,57 E
+e trunks/864 transport-belt 196,57
+e trunks/865 transport-belt 196,56
+e trunks/866 transport-belt 196,55
+e trunks/867 transport-belt 196,54
+e trunks/868 transport-belt 196,53
+e trunks/869 underground-belt 196,52 ug=in
+e trunks/870 underground-belt 196,50 ug=out
+e trunks/871 transport-belt 196,49
+e trunks/872 transport-belt 196,48
+e trunks/873 transport-belt 196,47
+e trunks/874 transport-belt 196,46
+e trunks/875 transport-belt 196,45
+e trunks/876 transport-belt 196,44
+e trunks/877 underground-belt 196,43 ug=in
+e trunks/878 underground-belt 196,41 ug=out
+e trunks/879 transport-belt 196,40
+e trunks/880 transport-belt 196,39
+e trunks/881 transport-belt 196,38
+e trunks/882 transport-belt 196,37
+e trunks/883 transport-belt 196,36
+e trunks/884 transport-belt 196,35
+e trunks/885 underground-belt 196,34 ug=in
+e trunks/886 underground-belt 196,32 ug=out
+e trunks/887 transport-belt 196,31
+e trunks/888 transport-belt 196,30
+e trunks/889 transport-belt 196,29
+e trunks/890 transport-belt 196,28
+e trunks/891 transport-belt 196,27
+e trunks/892 transport-belt 196,26
+e trunks/893 underground-belt 196,25 ug=in
+e trunks/894 underground-belt 196,23 ug=out
+e trunks/895 transport-belt 196,22
+e trunks/896 transport-belt 196,21
+e trunks/897 transport-belt 196,20
+e trunks/898 transport-belt 196,19
+e trunks/899 transport-belt 196,18
+e trunks/900 transport-belt 196,17
+e trunks/901 transport-belt 196,16 W
+e trunks/902 transport-belt 195,16 W
+e trunks/903 transport-belt 194,16 W
+e trunks/904 transport-belt 193,16 W
+e trunks/905 transport-belt 192,16 W
+e trunks/906 transport-belt 191,16 S
+e trunks/907 transport-belt 191,17 S
+e trunks/908 transport-belt 191,18 S
+e trunks/909 transport-belt 191,19 S
+e trunks/910 transport-belt 191,20 S
+e trunks/911 splitter 190,21 S
+e trunks/912 transport-belt 190,22 S
+e trunks/913 underground-belt 191,22 S ug=in
+e trunks/914 underground-belt 191,26 S ug=out
+e trunks/915 transport-belt 191,27 S
+e trunks/916 transport-belt 191,28 S
+e trunks/917 transport-belt 191,29 S
+e trunks/918 splitter 190,30 S
+e trunks/919 transport-belt 190,31 S
+e trunks/920 underground-belt 191,31 S ug=in
+e trunks/921 underground-belt 191,35 S ug=out
+e trunks/922 transport-belt 191,36 S
+e trunks/923 transport-belt 191,37 S
+e trunks/924 transport-belt 191,38 S
+e trunks/925 splitter 190,39 S
+e trunks/926 transport-belt 190,40 S
+e trunks/927 underground-belt 191,40 S ug=in
+e trunks/928 underground-belt 191,44 S ug=out
+e trunks/929 transport-belt 191,45 S
+e trunks/930 transport-belt 191,46 S
+e trunks/931 transport-belt 191,47 S
+e trunks/932 transport-belt 191,48 S
+e trunks/933 transport-belt 191,49 W
+e trunks/934 transport-belt 190,49 S
+e trunks/935 transport-belt 164,18 W
+e trunks/936 transport-belt 163,18 W
+e trunks/937 transport-belt 162,18 W
+e trunks/938 transport-belt 161,18 W
+e trunks/939 transport-belt 160,18 W
+e trunks/940 transport-belt 159,18 W
+e trunks/941 transport-belt 158,18 W
+e trunks/942 transport-belt 157,18 W
+e trunks/943 transport-belt 156,18 S
+e trunks/944 transport-belt 156,19 S
+e trunks/945 transport-belt 156,20 S
+e trunks/946 transport-belt 156,21 S
+e trunks/947 transport-belt 156,22 S
+e trunks/948 transport-belt 156,23 S
+e trunks/949 transport-belt 156,24 S
+e trunks/950 transport-belt 156,25 S
+e trunks/951 transport-belt 156,26 S
+e trunks/952 transport-belt 156,27 S
+e trunks/953 transport-belt 156,28 S
+e trunks/954 transport-belt 156,29 S
+e trunks/955 transport-belt 156,30 S
+e trunks/956 transport-belt 156,31 S
+e trunks/957 transport-belt 156,32 S
+e trunks/958 transport-belt 156,33 S
+e trunks/959 transport-belt 156,34 S
+e trunks/960 transport-belt 156,35 S
+e trunks/961 transport-belt 156,36 S
+e trunks/962 transport-belt 156,37 S
+e trunks/963 transport-belt 156,38 S
+e trunks/964 transport-belt 156,39 S
+e trunks/965 transport-belt 156,40 S
+e trunks/966 transport-belt 156,41 S
+e trunks/967 transport-belt 156,42 S
+e trunks/968 transport-belt 156,43 S
+e trunks/969 transport-belt 156,44 S
+e trunks/970 transport-belt 156,45 S
+e trunks/971 transport-belt 156,46 S
+e trunks/972 transport-belt 156,47 S
+e trunks/973 transport-belt 156,48 S
+e trunks/974 transport-belt 156,49 S
+e trunks/975 transport-belt 156,50 S
+e trunks/976 transport-belt 156,51 S
+e trunks/977 transport-belt 156,52 S
+e trunks/978 transport-belt 156,53 S
+e trunks/979 transport-belt 156,54 S
+e trunks/980 transport-belt 156,55 S
+e trunks/981 transport-belt 156,56 S
+e trunks/982 transport-belt 156,57 S
+e trunks/983 transport-belt 156,58 S
+e trunks/984 transport-belt 156,59 S
+e trunks/985 transport-belt 156,60 S
+e trunks/986 transport-belt 156,61 S
+e trunks/987 transport-belt 156,62 S
+e trunks/988 transport-belt 156,63 S
+e trunks/989 transport-belt 156,64 S
+e trunks/990 transport-belt 156,65 S
+e trunks/991 transport-belt 156,66 S
+e trunks/992 transport-belt 156,67 S
+e trunks/993 transport-belt 156,68 S
+e trunks/994 transport-belt 156,69 S
+e trunks/995 transport-belt 156,70 S
+e trunks/996 transport-belt 156,71 S
+e trunks/997 transport-belt 156,72 S
+e trunks/998 transport-belt 156,73 S
+e trunks/999 transport-belt 156,74 S
+e trunks/1000 transport-belt 156,75 S
+e trunks/1001 transport-belt 156,76 S
+e trunks/1002 transport-belt 156,77 S
+e trunks/1003 transport-belt 156,78 S
+e trunks/1004 transport-belt 156,79 S
+e trunks/1005 transport-belt 156,80 S
+e trunks/1006 transport-belt 156,81 S
+e trunks/1007 transport-belt 156,82 S
+e trunks/1008 transport-belt 156,83 S
+e trunks/1009 transport-belt 156,84 S
+e trunks/1010 transport-belt 156,85 S
+e trunks/1011 transport-belt 156,86 S
+e trunks/1012 transport-belt 156,87 S
+e trunks/1013 transport-belt 156,88 S
+e trunks/1014 transport-belt 156,89 S
+e trunks/1015 transport-belt 156,90 S
+e trunks/1016 transport-belt 156,91 S
+e trunks/1017 transport-belt 156,92 S
+e trunks/1018 transport-belt 164,27 W
+e trunks/1019 transport-belt 163,27 W
+e trunks/1020 transport-belt 162,27 W
+e trunks/1021 transport-belt 161,27 W
+e trunks/1022 transport-belt 160,27 W
+e trunks/1023 transport-belt 159,27 W
+e trunks/1024 transport-belt 158,27 W
+e trunks/1025 transport-belt 157,27 S
+e trunks/1026 transport-belt 157,28 S
+e trunks/1027 transport-belt 157,29 S
+e trunks/1028 transport-belt 157,30 S
+e trunks/1029 transport-belt 157,31 S
+e trunks/1030 transport-belt 157,32 S
+e trunks/1031 transport-belt 157,33 S
+e trunks/1032 transport-belt 157,34 S
+e trunks/1033 transport-belt 157,35 S
+e trunks/1034 transport-belt 157,36 S
+e trunks/1035 transport-belt 157,37 S
+e trunks/1036 transport-belt 157,38 S
+e trunks/1037 transport-belt 157,39 S
+e trunks/1038 transport-belt 157,40 S
+e trunks/1039 transport-belt 157,41 S
+e trunks/1040 transport-belt 157,42 S
+e trunks/1041 transport-belt 157,43 S
+e trunks/1042 transport-belt 157,44 S
+e trunks/1043 transport-belt 157,45 S
+e trunks/1044 transport-belt 157,46 S
+e trunks/1045 transport-belt 157,47 S
+e trunks/1046 transport-belt 157,48 S
+e trunks/1047 transport-belt 157,49 S
+e trunks/1048 transport-belt 157,50 S
+e trunks/1049 transport-belt 157,51 S
+e trunks/1050 transport-belt 157,52 S
+e trunks/1051 transport-belt 157,53 S
+e trunks/1052 transport-belt 157,54 S
+e trunks/1053 transport-belt 157,55 S
+e trunks/1054 transport-belt 157,56 S
+e trunks/1055 transport-belt 157,57 S
+e trunks/1056 transport-belt 157,58 S
+e trunks/1057 transport-belt 157,59 S
+e trunks/1058 transport-belt 157,60 S
+e trunks/1059 transport-belt 157,61 S
+e trunks/1060 transport-belt 157,62 S
+e trunks/1061 transport-belt 157,63 S
+e trunks/1062 transport-belt 157,64 S
+e trunks/1063 transport-belt 157,65 S
+e trunks/1064 transport-belt 157,66 S
+e trunks/1065 transport-belt 157,67 S
+e trunks/1066 transport-belt 157,68 S
+e trunks/1067 transport-belt 157,69 S
+e trunks/1068 transport-belt 157,70 S
+e trunks/1069 transport-belt 157,71 S
+e trunks/1070 transport-belt 157,72 S
+e trunks/1071 transport-belt 157,73 S
+e trunks/1072 transport-belt 157,74 S
+e trunks/1073 transport-belt 157,75 S
+e trunks/1074 transport-belt 157,76 S
+e trunks/1075 transport-belt 157,77 S
+e trunks/1076 transport-belt 157,78 S
+e trunks/1077 transport-belt 157,79 S
+e trunks/1078 transport-belt 157,80 S
+e trunks/1079 transport-belt 157,81 S
+e trunks/1080 transport-belt 157,82 S
+e trunks/1081 transport-belt 157,83 S
+e trunks/1082 transport-belt 157,84 S
+e trunks/1083 transport-belt 157,85 S
+e trunks/1084 transport-belt 157,86 S
+e trunks/1085 transport-belt 157,87 S
+e trunks/1086 transport-belt 157,88 S
+e trunks/1087 transport-belt 157,89 S
+e trunks/1088 transport-belt 157,90 S
+e trunks/1089 transport-belt 157,91 S
+e trunks/1090 transport-belt 157,92 S
+e trunks/1091 transport-belt 164,36 W
+e trunks/1092 transport-belt 163,36 W
+e trunks/1093 transport-belt 162,36 W
+e trunks/1094 transport-belt 161,36 W
+e trunks/1095 transport-belt 160,36 W
+e trunks/1096 transport-belt 159,36 W
+e trunks/1097 transport-belt 158,36 S
+e trunks/1098 transport-belt 158,37 S
+e trunks/1099 transport-belt 158,38 S
+e trunks/1100 transport-belt 158,39 S
+e trunks/1101 transport-belt 158,40 S
+e trunks/1102 transport-belt 158,41 S
+e trunks/1103 transport-belt 158,42 S
+e trunks/1104 transport-belt 158,43 S
+e trunks/1105 transport-belt 158,44 S
+e trunks/1106 transport-belt 158,45 S
+e trunks/1107 transport-belt 158,46 S
+e trunks/1108 transport-belt 158,47 S
+e trunks/1109 transport-belt 158,48 S
+e trunks/1110 transport-belt 158,49 S
+e trunks/1111 transport-belt 158,50 S
+e trunks/1112 transport-belt 158,51 S
+e trunks/1113 transport-belt 158,52 S
+e trunks/1114 transport-belt 158,53 S
+e trunks/1115 transport-belt 158,54 S
+e trunks/1116 transport-belt 158,55 S
+e trunks/1117 transport-belt 158,56 S
+e trunks/1118 transport-belt 158,57 S
+e trunks/1119 transport-belt 158,58 S
+e trunks/1120 transport-belt 158,59 S
+e trunks/1121 transport-belt 158,60 S
+e trunks/1122 transport-belt 158,61 S
+e trunks/1123 transport-belt 158,62 S
+e trunks/1124 transport-belt 158,63 S
+e trunks/1125 transport-belt 158,64 S
+e trunks/1126 transport-belt 158,65 S
+e trunks/1127 transport-belt 158,66 S
+e trunks/1128 transport-belt 158,67 S
+e trunks/1129 transport-belt 158,68 S
+e trunks/1130 transport-belt 158,69 S
+e trunks/1131 transport-belt 158,70 S
+e trunks/1132 transport-belt 158,71 S
+e trunks/1133 transport-belt 158,72 S
+e trunks/1134 transport-belt 158,73 S
+e trunks/1135 transport-belt 158,74 S
+e trunks/1136 transport-belt 158,75 S
+e trunks/1137 transport-belt 158,76 S
+e trunks/1138 transport-belt 158,77 S
+e trunks/1139 transport-belt 158,78 S
+e trunks/1140 transport-belt 158,79 S
+e trunks/1141 transport-belt 158,80 S
+e trunks/1142 transport-belt 158,81 S
+e trunks/1143 transport-belt 158,82 S
+e trunks/1144 transport-belt 158,83 S
+e trunks/1145 transport-belt 158,84 S
+e trunks/1146 transport-belt 158,85 S
+e trunks/1147 transport-belt 158,86 S
+e trunks/1148 transport-belt 158,87 S
+e trunks/1149 transport-belt 158,88 S
+e trunks/1150 transport-belt 158,89 S
+e trunks/1151 transport-belt 158,90 S
+e trunks/1152 transport-belt 158,91 S
+e trunks/1153 transport-belt 158,92 S
+e trunks/1154 transport-belt 164,45 W
+e trunks/1155 transport-belt 163,45 W
+e trunks/1156 transport-belt 162,45 W
+e trunks/1157 transport-belt 161,45 W
+e trunks/1158 transport-belt 160,45 W
+e trunks/1159 transport-belt 159,45 S
+e trunks/1160 transport-belt 159,46 S
+e trunks/1161 transport-belt 159,47 S
+e trunks/1162 transport-belt 159,48 S
+e trunks/1163 transport-belt 159,49 S
+e trunks/1164 transport-belt 159,50 S
+e trunks/1165 transport-belt 159,51 S
+e trunks/1166 transport-belt 159,52 S
+e trunks/1167 transport-belt 159,53 S
+e trunks/1168 transport-belt 159,54 S
+e trunks/1169 transport-belt 159,55 S
+e trunks/1170 transport-belt 159,56 S
+e trunks/1171 transport-belt 159,57 S
+e trunks/1172 transport-belt 159,58 S
+e trunks/1173 transport-belt 159,59 S
+e trunks/1174 transport-belt 159,60 S
+e trunks/1175 transport-belt 159,61 S
+e trunks/1176 transport-belt 159,62 S
+e trunks/1177 transport-belt 159,63 S
+e trunks/1178 transport-belt 159,64 S
+e trunks/1179 transport-belt 159,65 S
+e trunks/1180 transport-belt 159,66 S
+e trunks/1181 transport-belt 159,67 S
+e trunks/1182 transport-belt 159,68 S
+e trunks/1183 transport-belt 159,69 S
+e trunks/1184 transport-belt 159,70 S
+e trunks/1185 transport-belt 159,71 S
+e trunks/1186 transport-belt 159,72 S
+e trunks/1187 transport-belt 159,73 S
+e trunks/1188 transport-belt 159,74 S
+e trunks/1189 transport-belt 159,75 S
+e trunks/1190 transport-belt 159,76 S
+e trunks/1191 transport-belt 159,77 S
+e trunks/1192 transport-belt 159,78 S
+e trunks/1193 transport-belt 159,79 S
+e trunks/1194 transport-belt 159,80 S
+e trunks/1195 transport-belt 159,81 S
+e trunks/1196 transport-belt 159,82 S
+e trunks/1197 transport-belt 159,83 S
+e trunks/1198 transport-belt 159,84 S
+e trunks/1199 transport-belt 159,85 S
+e trunks/1200 transport-belt 159,86 S
+e trunks/1201 transport-belt 159,87 S
+e trunks/1202 transport-belt 159,88 S
+e trunks/1203 transport-belt 159,89 S
+e trunks/1204 transport-belt 159,90 S
+e trunks/1205 transport-belt 159,91 S
+e trunks/1206 transport-belt 159,92 S

@@ -1,0 +1,5 @@
+import Mine from "../mine.fk"
+param n = 4
+m = Mine<ore=iron-ore, n=$n> @(0, 0)
+port out: out iron-ore @(-2, 0, w)
+net a: m.out -> out

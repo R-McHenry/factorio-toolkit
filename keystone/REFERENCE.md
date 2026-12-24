@@ -18,6 +18,13 @@ In a private game you may fill infinity chests, build for free, grant research a
 the real plan would have, so that shortages still show, and keep one list of what is still supplied for free. Only designs, plans and
 measurements leave the test games.
 
+**Skipping ahead.** Any moment of the game can be tried now, as if everything before it had gone to plan. A paste without the word `ghosts` puts a
+whole base there at once, with the research and the stock the hand plan says it would have by then. Two things to learn from it:
+
+- *How does it run?* Paste a whole factory, leave it alone, and compare what it makes and draws with the plan.
+- *How long until the next one?* Paste a base that makes building materials, then give nothing more: it has to build the next, larger base from what
+  it makes itself, with its own robots, from ghosts. The time that takes, and what it ran short of, are what the hours in the hand plan stand on.
+
 ## Fair play, in the real run
 
 It must be a run that a person could have played from the map view.

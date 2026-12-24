@@ -119,3 +119,19 @@ def uncovered(files, ports):
                     and not any(px - 25 <= x < px + 25 and py - 25 <= y < py + 25 for px, py in ports):
                 bad.append((f, e.name, x, y))
     return bad
+
+STEP = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}
+def belt_ends(*files):
+    """Where the belts of these layouts, laid together, give to nothing, to a belt that faces them, or into the side of a splitter: for lines drawn by hand."""
+    at, out = {}, []
+    lays = [read_layout(os.path.join(OUT, f + ".fkp")) for f in files]
+    for l in lays:
+        for e in l.entities.values():
+            for q in l.cells(CAT, e): at[tuple(q)] = (e, l.dir(e) or 0)
+    for (x, y), (e, d) in at.items():
+        if not ("belt" in e.name or "splitter" in e.name) or dict(e.attrs).get("ug") == "in": continue
+        n = at.get((x + STEP[d][0], y + STEP[d][1]))
+        if not n or not ("belt" in n[0].name or "splitter" in n[0].name): out.append((x, y, "ends"))
+        elif n[1] == (d + 8) % 16: out.append((x, y, "HEAD ON"))
+        elif "splitter" in n[0].name and n[1] != d: out.append((x, y, "SIDE OF A SPLITTER"))
+    return sorted(out)

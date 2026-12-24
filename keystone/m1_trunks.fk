@@ -1,0 +1,3 @@
+# M1's long lines, drawn by make_m1.py
+box (-60, -100) (340, 170)
+trunks = Literal<file="ents/m1_trunks.ent"> @(0, 0)
