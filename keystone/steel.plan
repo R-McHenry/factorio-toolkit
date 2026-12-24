@@ -1,7 +1,12 @@
 # F5: the yard's second hub and its lab come out, for their chests; then stone, steel and brick.
 from f4
-decon -12,13,-12,13                      # the old lab's request: twelve others read the belts now
-decon 0,21,0,21                          # the hub of benches the mall has replaced
+[ # the spider first walks off: what its own robots take down goes into its trunk, out of the base's reach
+  game --file spider.lua go 20,-30
+  at +5s
+  when arrived kit-spider
+  decon -12,13,-12,13                      # the old lab's request: twelve others read the belts now
+  decon 0,21,0,21                          # the hub of benches the mall has replaced
+]
 paste out/steel_frame.fkp @0,0 ghosts
 [ q: paste out/quarry.fkp @0,0 ghosts
   s: paste out/steel.fkp @0,0 ghosts

@@ -26,3 +26,5 @@
 - The kit's roboports are spent too, and new ones need red circuits. Until oil runs, everything has to lie within x 152 and y 164.
 - The kit's 200 stone and the loose rocks lasted until F4, then the mall had none, and nothing said so: it had simply stopped making furnaces. After each layer, read the
   stock for what is *missing* as well as for what is there.
+- The parked spider's robots help take things down, and what they take goes into its trunk, not the base's store. One requester chest lost that way kept steel from starting for
+  an hour. It walks clear (21 cells) before anything scarce comes out.
