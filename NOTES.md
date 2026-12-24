@@ -5998,6 +5998,8 @@ Found while modules were written for every recipe of the game (`scripts/author.p
   safe side, a plan is only sound where it brings no stronger attacks than it was solved with, and `settle` never lowers them.
 - **Half the way at a time.** A plan that fears more attacks makes less, is attacked less, and then fears too little. Some never settle: with yellow rounds alone at a high evolution, making
   them pollutes more than they answer for. So `shorten` leaves a plan that has asked for more twelve times (`SWINGS`), and technologies for mines and better rounds are in the second beginning.
+- **What rounds cost beside iron.** The first version shot them out of nothing, and the plan kept to rounds long after mines were known: every mine is a flight, a magazine is none. Now the turret has to be
+  researched, and those that fall are made and put down again, as many as the combat study lost.
 - **The first rule for the share was wrong.** By all that was made so far, it fitted the kickoff's map at three rates; a second map and a fourth rate broke it. By time and mean rate, with one number for the
   ground, it fits seven runs on three maps.
 - **My first bench had Gleba's nests in it.** A surface made from settings that name no planet gets every planet's things; Gleba's nests take up no pollution, and three hours at 10,000 a minute brought nobody.

@@ -65,6 +65,7 @@ def audit(plan, *, slack=SLACK) -> dict:
     stock = Counter(start["stock"])
     known = set(start["technologies"])
     at_war, smoked, gone_by = plan.get("nests") is not None, start.get("polluted", 0.0), start.get("seconds", 0.0)     # made so far
+    unarmed = 0.0
     foul = attacks.enemies()["machines"] if at_war else {}
     made, learned = Counter(), Counter()
     given, here = Counter(), Counter()          # the plan starts with what there is, no more
@@ -319,9 +320,12 @@ def audit(plan, *, slack=SLACK) -> dict:
                 if x not in attacks.WEAPONS:
                     bad[f"{x} stops nobody"] = 1.0
                     continue
-                used = 1000 * n * attacks.toll(x, step["evolution"], known, step["group"])
-                flow[x] -= used
-                laid -= used if x == attacks.MINES else 0.0
+                for y, used in attacks.bill(x, step["evolution"], known, step["group"]).items():
+                    laid -= 1000 * n * used if y == "laid" else 0.0
+                    flow[y] -= 1000 * n * used if y != "laid" else 0.0
+                if x != attacks.MINES and not (opened(attacks.TURRET) or stock[attacks.TURRET] > 0):
+                    unarmed += 1000 * n
+                    rule("rounds are shot before there is a turret", unarmed - 0.2, 1.0)        # a fifth of a unit of pollution is dust
         flow["roboport"] -= built * step.get("trip", 0.0) / PORT_WAY
         carried = sum(n * dict(beside.get(k, {})).get(belt, 0) for k, n in stands.items())
         for k, n in step["puts"].items():

@@ -51,7 +51,8 @@ class Needs(unittest.TestCase):
     def test_the_world_of_a_goal_grows_no_further_than_it_must(self):
         w = world({"logistic-science-pack": 100})
         self.assertEqual(set(w.must), {"electronics", "steam-power", "automation-science-pack",
-                                       "logistic-science-pack"})
+                                       "logistic-science-pack", "gun-turret"})
+        self.assertNotIn("gun-turret", world({"logistic-science-pack": 100}, nests="none").must)
         self.assertNotIn("crude-oil", w.items)
         self.assertIn("burner-mining-drill on iron-ore", w.kinds)       # a drill stays on its ore
         self.assertEqual(real("electric-mining-drill on coal"), "electric-mining-drill")
@@ -300,6 +301,14 @@ class Attacks(unittest.TestCase):
                 techs = [f"physical-projectile-damage-{i}" for i in range(1, 1 + known)]
                 self.assertTrue(0.9 < n * A.magazines(item, evo, techs) / gone < 1.1)
 
+    def test_what_stopping_them_uses_up(self):
+        early, late = (A.bill("firearm-magazine", e) for e in (0.2, 0.7))
+        self.assertEqual(early["gun-turret"], 0)                            # small biters do not reach the turrets
+        self.assertAlmostEqual(late["gun-turret"], 0.03 * A.attackers(0.7))
+        self.assertEqual(late["laid"], late["gun-turret"])
+        mines = A.bill("land-mine", 0.7)
+        self.assertEqual(mines, {"land-mine": A.toll("land-mine", 0.7), "laid": A.toll("land-mine", 0.7)})
+
     def test_where_pollution_goes_and_what_it_brings(self):
         for where, rows in self.CLOUD.items():
             for rate, minutes, share in rows:
@@ -337,6 +346,7 @@ class Attacks(unittest.TestCase):
         self.assertIn("fewer come together", broken(each(lambda s: s.update(group=200))))
         self.assertIn("iron-plate stops nobody", broken(lambda p: p["steps"][-1]["guards"].update({"iron-plate": 1})))
         self.assertIn("firearm-magazine runs short", broken(lambda p: p["steps"][-1]["guards"].update({"firearm-magazine": 9})))
+        self.assertIn("rounds are shot before there is a turret", broken(lambda p: p["steps"][0]["guards"].update({"firearm-magazine": 0.01})))
         self.assertIn("land-mine runs short", broken(lambda p: p["steps"][-1]["guards"].update({"land-mine": 1})))
 
     def test_the_table_says_who_comes_and_what_it_costs(self):

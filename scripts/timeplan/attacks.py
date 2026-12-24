@@ -21,6 +21,10 @@ from fk.api import Misuse
 
 MINES, ROUNDS = "land-mine", ("firearm-magazine", "piercing-rounds-magazine")
 WEAPONS = (MINES, *ROUNDS)
+TURRET = "gun-turret"           # what shoots the rounds
+#: (evolution, turrets that fall for each attacker), straight between: a line of stone with a gun turret every 2 tiles and the research of
+#: its stage, waves of 100 and 200 that it held (``combat/`` on the branch ``claude/combat``)
+FALLEN = ((0.45, 0.0), (0.7, 0.03), (0.95, 0.15))
 MINE = 250.0                    # hit points of one blast, before resistance and research
 GROUP = 50                      # attackers that come together, where nothing says otherwise
 GATHER = 4.0                    # minutes of attackers that come together: what reached the start of two maps (``cloud.jsonl``)
@@ -149,9 +153,26 @@ def magazines(item, evo, techs=()) -> float:
     return 1 / r["shots"] * sum(s * math.ceil(units[u]["hp"] / hurt(hit, units[u]["physical"]) - 1e-9) for u, s in mix(evo))
 
 
+def fallen(evo) -> float:
+    """Gun turrets that fall for each attacker they stop."""
+    for (a, x), (b, y) in zip(FALLEN, FALLEN[1:]):
+        if evo <= b:
+            return x + (y - x) * max(0.0, evo - a) / (b - a)
+    return FALLEN[-1][1]
+
+
+def bill(item, evo, techs=(), group=GROUP) -> dict:
+    """All that stopping a unit of pollution with a weapon uses up, ``laid``: things put down for it."""
+    n = toll(item, evo, techs, group)
+    if item == MINES:
+        return {item: n, "laid": n}
+    lost = attackers(evo) * fallen(evo)
+    return {item: n, TURRET: lost, "laid": lost}
+
+
 def toll(item, evo, techs=(), group=GROUP) -> float:
     """How many of a weapon a unit of pollution costs that nests have taken up."""
     return attackers(evo) * (mines(evo, techs, group) if item == MINES else magazines(item, evo, techs))
 
 
-__all__ = ["MINES", "ROUNDS", "WEAPONS", "NESTS", "nests_of", "GROUP", "known_here", "reaching", "party", "toll", "before", "enemies", "crowd", "mix", "evolution", "attackers", "mines", "magazines", "war"]
+__all__ = ["MINES", "ROUNDS", "WEAPONS", "NESTS", "nests_of", "GROUP", "known_here", "reaching", "party", "toll", "bill", "TURRET", "before", "enemies", "crowd", "mix", "evolution", "attackers", "mines", "magazines", "war"]

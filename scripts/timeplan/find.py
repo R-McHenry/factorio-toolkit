@@ -7,7 +7,7 @@ from fk.api import Misuse
 
 from .attacks import enemies
 from .order import Clock, cut_long, first, prune, search as _search, settle, shorten
-from .program import GaveUp, Program
+from .program import UNARMED, GaveUp, Program
 from .world import World
 
 #: a technology the goal does not need is in the first plan where it costs under this share of it all,
@@ -55,6 +55,8 @@ def find(goal, learn, state, *, need, share, extras, allow, without, place, carr
         try:
             p = _begin(P, T, mine, say)
             p = shorten(P, T, p, mine, near=0.04 * min(p.minutes, 60 + p.minutes / 4), twice=False, say=say)
+            P.fine = (*P.fine[:2], UNARMED[1])
+            p = P.solve(p.T, p.dt)
             if start - w.must and p.owed < 0.5 and p.done > 0.9:
                 p = prune(P, p, options, mine, say=say)
         except (GaveUp, Misuse):
@@ -106,5 +108,5 @@ def _begin(P, T, clock, say):
             break
     if p is None:
         raise Misuse("the solver found no plan at all: fewer things allowed make a smaller program")
-    P.fine = max(P.fine[0], minutes), max(P.fine[1], 5 * minutes)
+    P.fine = max(P.fine[0], minutes), max(P.fine[1], 5 * minutes), P.fine[2]
     return p

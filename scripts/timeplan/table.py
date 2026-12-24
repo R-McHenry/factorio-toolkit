@@ -102,7 +102,8 @@ def fought(data, a=0, z=None) -> tuple:
         evo = s["evolution"]
         for x, n in s["guards"].items():
             come += 1000 * n * attacks.attackers(evo)
-            spent[x] += 1000 * n * attacks.toll(x, evo, known, s["group"])
+            for y, used in attacks.bill(x, evo, known, s["group"]).items():
+                spent[y] += 1000 * n * used if y != "laid" else 0.0
     return come, spent, evo
 
 
@@ -148,9 +149,9 @@ def lines(data, *, seconds=None, asked=0, better=0, every=None, next_steps=None)
     if data.get("nests") is not None:
         come, spent, evo = fought(data)
         out += _wrap("  attacks", f"{come:,.0f} biters, evolution {evo:.2f} at the end; " + (
-            "stopped by " + _join([(x, n) for x, n in spent.most_common() if n >= 0.5], "kinds", 3) + ", made and paid for in the plan"
+            "stopped by " + _join([(x, n) for x, n in spent.most_common() if n >= 0.5] or spent.most_common(1), "kinds", 3) + ", made and paid for in the plan"
             if come >= 1 else "nothing to pay for") + "; " + {v: f"nests are {k}" for k, v in attacks.NESTS.items()}.get(data["nests"], f"the ground takes up {data['nests']:g} a minute")
-            + "; turrets, walls and what falls are not counted")
+            + "; gun turrets are counted as they fall, not the line that has to stand, nor walls")
     given = start.get("given", {})
     for name in sorted({k.partition(" on ")[0] for k in start["machines"] if " on " in k} & set(given)):
         on = [(k.partition(" on ")[2], n) for k, n in start["machines"].items() if k.startswith(name + " on ")]

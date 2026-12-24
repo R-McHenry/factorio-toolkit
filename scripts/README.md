@@ -245,13 +245,13 @@ toolkit does not: `pip install highspy numpy scipy`.
 - **What its pollution costs.** Running machines pollute, the ground takes most of it up, and what reaches a nest comes back as
   biters. The plan makes the land mines and the magazines that stop them, whichever is cheaper at the time, and robots or hands lay
   the mines. Who comes follows from the enemy's evolution, how many one mine reaches from the size of the crowd, and research on
-  either weapon counts. All of it is measured (`workbench/attacks`, `scripts/timeplan/attacks.py`). `--nests` says how near they are: `far`
+  either weapon counts. Rounds need the turret researched, and from evolution 0.45 on turrets that fall are put back. All of it is measured (`workbench/attacks`, `scripts/timeplan/attacks.py`). `--nests` says how near they are: `far`
   (300 tiles, the kickoff's map), `near` (200, as on most maps, and what is taken where nothing is said), `none`, or a number. A factory that stands
   says how far the enemy is: `--evolution 0.4 --hours 6`, or `evolution:` and `hours:` in its file.
 - **What it takes for granted**, said with every plan: machines are real numbers, nothing has a place,
   things are where they are wanted at once but for the belts that carry them (each item once, the mean
   way from the middle of a factory that size; `--no-carry` leaves that out), ore and oil never run
-  out. Turrets, walls and what falls to an attack are not counted, nor is clearing nests. Beside a machine go its inserters, belts and poles; a drill stays on its ore. So a
+  out. Gun turrets are counted as they fall, but not the line that has to stand, nor walls, nor clearing nests. Beside a machine go its inserters, belts and poles; a drill stays on its ore. So a
   plan is a pace to steer by and a list of what comes next. Quality, recycling, nuclear power built by
   the plan and other planets are left out.
 - **What is shown holds.** `scripts/timeplan/audit.py` replays every plan from the game's facts without

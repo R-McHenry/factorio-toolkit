@@ -20,10 +20,13 @@ import numpy as np
 from scipy import sparse as sp
 
 from . import robots as R
-from .attacks import MINES, attackers, evolution, party, reaching, toll
+from .attacks import MINES, TURRET, attackers, bill, evolution, party, reaching
 from .world import FLOWS, TEND, WOOD_PER_S, real
 
 INF = highspy.kHighsInf
+#: minutes a thousand units of pollution cost whose biters are shot before there is a turret: dear, not forbidden, or a first plan with
+#: long steps could make nothing in them and lead nowhere; then so dear that none is left (``find``)
+UNARMED = 20.0, 5000.0
 #: the solver counts in thousandths of a minute: a plate is worth a millionth of one, and must not
 #: drown in what it rounds
 FINELY = 1000.0
@@ -59,13 +62,13 @@ class Plan:
     @property
     def merit(self) -> float:
         """Minutes, and what is missing priced in minutes (``Program.fine``)."""
-        late, missing = self.fine
-        return self.minutes + late * self.owed + missing * (1 - self.done)
+        late, missing, naked = self.fine
+        return self.minutes + late * self.owed + missing * (1 - self.done) + naked * self.unarmed
 
     @property
     def holds(self) -> bool:
-        """The goal is met and every technology is paid for in its step."""
-        return self.done > 0.9999 and self.owed < 1e-4
+        """The goal is met, every technology is paid for in its step, and nobody shoots without a turret."""
+        return self.done > 0.9999 and self.owed < 1e-4 and self.unarmed < 1e-4
 
 
 class Program:
@@ -87,7 +90,7 @@ class Program:
         self.group = np.full(steps, 10.0)                   # how many attackers come together
         #: minutes a whole technology not paid for, and a whole goal not met, cost. A little above
         #: what they would really take: much more, and no plan with a small debt would be a step on
-        self.fine = 60.0, 300.0
+        self.fine = 60.0, 300.0, UNARMED[0]
         self.toil = 0.0                         # minutes a deed of the player costs: ``solve(neat=True)``
         self.solves = 0
         self._tables = {}
@@ -127,7 +130,7 @@ class Program:
             if x in self.row and plain in self.row:
                 add(("use", x), {x: -1.0, plain: 1.0})
         for x in w.guards:                              # what a thousand units of pollution sends, stopped: ``guard``
-            add(("guard", x), {"smoke": 1000.0, x: -1.0, **({"laid": -1.0} if x == MINES else {})})
+            add(("guard", x), {"smoke": 1000.0, x: -1.0, "laid": -1.0, **({} if x == MINES else {TURRET: -1.0})})
         add(("lay", "by hand"), {"laid": 1.0, "player": -self.place})
         self.P = self._matrix(cols)
         self.act = {x: i for i, x in enumerate(self.acts)}
@@ -311,7 +314,8 @@ class Program:
             v[up & ~wood] *= w.digging(known[t])
             v[up & wood] *= WOOD_PER_S * w.digging(known[t]) / w.digging(())
             for a, x in guards:
-                v[(A.col == a) & (A.row != smoke)] *= 1000 * toll(x, self.evo[t], known[t], self.group[t])
+                for y, much in bill(x, self.evo[t], known[t], self.group[t]).items():
+                    v[(A.col == a) & (A.row == self.row[y])] *= 1000 * much
             add(A.row + r0, A.col + o["P"] + t * np_, v)
             add(i_ + r0, o["S"] + t * ni + i_, np.ones(ni))
             add(i_ + r0, o["S"] + (t + 1) * ni + i_, -np.ones(ni))
@@ -377,6 +381,7 @@ class Program:
         for z, (_js, many) in enumerate(pools):
             lo[rows - len(pools) + z] = hi[rows - len(pools) + z] = many
         cl, cu, c = np.zeros(cols), np.full(cols, INF), np.zeros(cols)
+        self.armed = self.from_when(TURRET, window) if w.guards else 0      # rounds stop nobody without a turret
         for t in range(n):
             shut = [j for j, a in enumerate(self.acts) if a[0] == "craft" and window[a[1]][0] > t]
             cu[o["P"] + t * np_ + np.array(shut, int)] = 0
@@ -391,6 +396,8 @@ class Program:
         c[:o["P"]] = 1e-3 * self.toil
         c[o["D"]:o["L"]] = 1 / 60
         c[o["L"]:o["done"]] = self.fine[0]
+        self.bare = [t * np_ + self.act["guard", x] for t in range(min(n, self.armed)) for x in w.guards if x != MINES]
+        c[o["P"] + np.array(self.bare, int)] = self.fine[2]
         cu[o["L"]:o["done"]] = 1.0
         c[o["done"]], cu[o["done"]] = -self.fine[1], 1.0
         self.o, self.ids, self.start, self.tk, self.e2, self.T = o, ids, start, tk, e2, dict(T)
@@ -485,7 +492,7 @@ class Program:
             raise GaveUp(said)
         s = h.getSolution()
         v, y, o, n = np.array(s.col_value), np.array(s.row_dual) / FINELY, self.o, self.n
-        return Plan(T=dict(T), dt=v[o["D"]:o["L"]].copy(), x=v[:o["P"]], P=v[o["P"]:o["S"]].reshape(n, -1),
+        return Plan(unarmed=float(v[o["P"] + np.array(self.bare, int)].sum()), T=dict(T), dt=v[o["D"]:o["L"]].copy(), x=v[:o["P"]], P=v[o["P"]:o["S"]].reshape(n, -1),
                     S=v[o["S"]:o["N"]].reshape(n + 1, self.ni), N=v[o["N"]:o["D"]].reshape(n, self.nk),
                     late=dict(zip(self.tk, v[o["L"]:o["done"]])), done=float(v[o["done"]]) if self.w.goal
                     else 1.0, y=y, ids=self.ids, start=self.start, far=self.far.copy(),

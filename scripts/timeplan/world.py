@@ -325,7 +325,7 @@ class World:
         # power and inserters are always wanted, whatever the goal says of them
         self.small = self._small(item)
         for x in ("steam-engine", "boiler", "offshore-pump", *self.small.values()) + (
-                ("lab",) if self.must | more else ()) + ((A.ROUNDS[0],) if self.attacks else ()):
+                ("lab",) if self.must | more else ()) + ((A.ROUNDS[0], A.TURRET) if self.attacks else ()):
             if x == self.small["fast"]:
                 continue
             self.must |= item.get(x, frozenset()) - self.known
@@ -386,7 +386,7 @@ class World:
             trig = trigger_item(f, t)
             want |= {trig[0]} if trig else set()
         self.guards = tuple(x for x in A.WEAPONS if x in makers and x not in self.without) if self.attacks else ()
-        want |= set(self.guards)
+        want |= {*self.guards, *([A.TURRET] if self.guards else ())}
         recipes, kinds, cats = {}, {}, {"lab"} if any(packs(f, t) for t in self.techs) else set()
         self._power(kinds, recipes, makers)
         self._movers(kinds, recipes, makers)
