@@ -1,0 +1,67 @@
+fkp 3 m11e
+area box 150,-200,290,-140
+inst b module origin 249,-157 rot 2 box 0,0,54,18
+inst b/su module origin 243,-166 rot 2 box -1,-1,1,1
+inst b/su/m literal origin 243,-166 rot 2
+inst b/x1 module origin 232,-167 rot 2 box -1,-1,1,1
+inst b/x1/m literal origin 232,-167 rot 2
+inst b/x2 module origin 224,-167 rot 2 box -1,-1,1,1
+inst b/x2/m literal origin 224,-167 rot 2
+inst b/x3 module origin 216,-167 rot 2 box -1,-1,1,1
+inst b/x3/m literal origin 216,-167 rot 2
+inst b/x4 module origin 208,-167 rot 2 box -1,-1,1,1
+inst b/x4/m literal origin 208,-167 rot 2
+inst b/x5 module origin 200,-167 rot 2 box -1,-1,1,1
+inst b/x5/m literal origin 200,-167 rot 2
+inst st module origin 190,-162 rot 0 box 0,0,0,2
+inst st/l literal origin 190,-162 rot 0
+inst t1 module origin 190,-171 rot 0 box 0,0,2,0
+inst t1/l literal origin 190,-171 rot 0
+inst t2 module origin 190,-168 rot 0 box 0,0,2,0
+inst t2/l literal origin 190,-168 rot 0
+inst t3 module origin 190,-165 rot 0 box 0,0,2,0
+inst t3/l literal origin 190,-165 rot 0
+net a
+net b/c
+net b/g
+net b/o
+net b/s
+net b/w
+net g
+net o
+net o1
+net o2
+net o3
+net t1/a
+net t2/a
+net t3/a
+net w
+cover power
+cover stands
+w 0 copper +power/p0 +power/p4
+w 0 copper +power/p0 +power/p7
+w 0 copper +power/p0 +power/p12
+w 0 copper +power/p1 +power/p2
+w 0 copper +power/p1 +power/p4
+w 0 copper +power/p2 +power/p10
+w 0 copper +power/p3 +power/p7
+w 0 copper +power/p3 +power/p9
+w 0 copper +power/p5 +power/p8
+w 0 copper +power/p5 +power/p10
+w 0 copper +power/p6 +power/p9
+w 0 copper +power/p12 +stands/p35
+w 0 copper +stands/p35 +stands/p36
+e +power/p0 medium-electric-pole 204,-167 power=0
+e +power/p1 medium-electric-pole 220,-167 power=0
+e +power/p2 medium-electric-pole 228,-167 power=0
+e +power/p3 medium-electric-pole 188,-168 power=0
+e +power/p4 medium-electric-pole 212,-167 power=0
+e +power/p5 medium-electric-pole 237,-165 power=0
+e +power/p6 medium-electric-pole 187,-158 power=0
+e +power/p7 medium-electric-pole 196,-167 power=0
+e +power/p8 medium-electric-pole 239,-162 power=0
+e +power/p9 medium-electric-pole 187,-167 power=0
+e +power/p10 medium-electric-pole 233,-173 power=0
+e +power/p12 medium-electric-pole 201,-175 power=0
+e +stands/p35 medium-electric-pole 201,-184
+e +stands/p36 medium-electric-pole 209,-184

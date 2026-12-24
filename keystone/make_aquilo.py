@@ -46,7 +46,7 @@ if __name__ == "__main__":
       "  when built hull", "  game --file out/cargo_aquilo.lua hub=albatross trip=far as=own", "  save albatross", "]",
       f"on study repeat 1m when alert no-research do research {STUDY} circuit-network automation-3 speed-module", "end +1200m", ""]
     put("../albatross.plan", "\n".join(ship))
-    pad = "  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=200 calcite=1000"
+    pad = "  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=200 calcite=3000"
     k = next(i for i, l in enumerate(out) if "cells1a: paste" in l)
     out[k:k] = ["  game --file out/aquilo_brine_floor.lua", "  at +6m", "  game --file out/aquilo_brine_floor.lua      # concrete on the platform that lies by now", "  at +6m", "  brine: paste out/aquilo_brine.fkp @0,0 ghosts on aquilo"]
     k = next(i for i, l in enumerate(out) if "paste" in l and "aquilo_lines.fkp" in l); again = [l.strip().split(": ", 1)[-1] for l in out if "aquilo.fkp" in l or "aquilo_west.fkp" in l]

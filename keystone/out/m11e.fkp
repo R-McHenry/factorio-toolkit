@@ -1,0 +1,256 @@
+fkp 3 m11e
+area box 150,-200,290,-140
+inst b module origin 249,-157 rot 2 box 0,0,54,18
+inst b/su module origin 243,-166 rot 2 box -1,-1,1,1
+inst b/su/m literal origin 243,-166 rot 2
+inst b/x1 module origin 232,-167 rot 2 box -1,-1,1,1
+inst b/x1/m literal origin 232,-167 rot 2
+inst b/x2 module origin 224,-167 rot 2 box -1,-1,1,1
+inst b/x2/m literal origin 224,-167 rot 2
+inst b/x3 module origin 216,-167 rot 2 box -1,-1,1,1
+inst b/x3/m literal origin 216,-167 rot 2
+inst b/x4 module origin 208,-167 rot 2 box -1,-1,1,1
+inst b/x4/m literal origin 208,-167 rot 2
+inst b/x5 module origin 200,-167 rot 2 box -1,-1,1,1
+inst b/x5/m literal origin 200,-167 rot 2
+inst st module origin 190,-162 rot 0 box 0,0,0,2
+inst st/l literal origin 190,-162 rot 0
+inst t1 module origin 190,-171 rot 0 box 0,0,2,0
+inst t1/l literal origin 190,-171 rot 0
+inst t2 module origin 190,-168 rot 0 box 0,0,2,0
+inst t2/l literal origin 190,-168 rot 0
+inst t3 module origin 190,-165 rot 0 box 0,0,2,0
+inst t3/l literal origin 190,-165 rot 0
+net a
+net b/c
+net b/g
+net b/o
+net b/s
+net b/w
+net g
+net o
+net o1
+net o2
+net o3
+net t1/a
+net t2/a
+net t3/a
+net w
+cover power
+cover stands
+e b/su/m/m chemical-plant 243,-166 S recipe=sulfur
+e b/x1/m/m chemical-plant 232,-167 S recipe=explosives
+e b/x2/m/m chemical-plant 224,-167 S recipe=explosives
+e b/x3/m/m chemical-plant 216,-167 S recipe=explosives
+e b/x4/m/m chemical-plant 208,-167 S recipe=explosives
+e b/x5/m/m chemical-plant 200,-167 S recipe=explosives
+e st/l/b transport-belt 190,-162 S
+e st/l/c passive-provider-chest 190,-160
+e st/l/h fast-inserter 190,-161
+e t1/l/b transport-belt 190,-171 S
+e t1/l/c storage-chest 192,-171
+e t1/l/t inserter 191,-171 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"explosives","type":"item"}}'
+e t2/l/b transport-belt 190,-168 S
+e t2/l/c storage-chest 192,-168
+e t2/l/t inserter 191,-168 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"explosives","type":"item"}}'
+e t3/l/b transport-belt 190,-165 S
+e t3/l/c storage-chest 192,-165
+e t3/l/t inserter 191,-165 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":12000,"first_signal":{"name":"explosives","type":"item"}}'
+e ~a/b0 transport-belt 261,-182 W net=a
+e ~a/b1 transport-belt 260,-182 W net=a
+e ~a/b2 transport-belt 259,-182 W net=a
+e ~a/b3 transport-belt 258,-182 S net=a
+e ~a/b4 transport-belt 258,-181 S net=a
+e ~a/b5 transport-belt 258,-180 S net=a
+e ~a/b6 transport-belt 258,-179 S net=a
+e ~a/b7 transport-belt 258,-178 S net=a
+e ~a/b8 transport-belt 258,-177 S net=a
+e ~a/b9 transport-belt 258,-176 S net=a
+e ~a/b10 transport-belt 258,-175 S net=a
+e ~a/b11 transport-belt 258,-174 W net=a
+e ~a/b12 transport-belt 257,-174 W net=a
+e ~a/b13 transport-belt 256,-174 W net=a
+e ~a/b14 transport-belt 255,-174 W net=a
+e ~a/b15 transport-belt 254,-174 W net=a
+e ~a/b16 transport-belt 253,-174 W net=a
+e ~a/b17 transport-belt 252,-174 W net=a
+e ~a/b18 transport-belt 251,-174 W net=a
+e ~a/b19 transport-belt 250,-174 W net=a
+e ~a/p1.b0 transport-belt 249,-174 W net=a
+e ~a/p1.b1 transport-belt 248,-174 W net=a
+e ~a/p1.b2 transport-belt 247,-174 W net=a
+e ~a/p1.b3 transport-belt 246,-174 W net=a
+e ~a/p1.b4 transport-belt 245,-174 W net=a
+e ~a/p1.b5 transport-belt 244,-174 W net=a
+e ~a/p1.b6 transport-belt 243,-174 W net=a
+e ~a/p1.b7 transport-belt 242,-174 W net=a
+e ~a/p1.b8 transport-belt 241,-174 W net=a
+e ~a/p1.b9 transport-belt 240,-174 W net=a
+e ~a/p1.b10 transport-belt 239,-174 W net=a
+e ~a/p1.b11 transport-belt 238,-174 W net=a
+e ~a/p1.b12 transport-belt 237,-174 W net=a
+e ~a/p1.b13 transport-belt 236,-174 S net=a
+e ~a/p1.b14 transport-belt 236,-173 S net=a
+e ~a/p1.b15 transport-belt 236,-172 S net=a
+e ~a/p1.b16 transport-belt 236,-171 S net=a
+e ~a/p1.b17 transport-belt 236,-170 S net=a
+e ~a/p1.b18 transport-belt 236,-169 S net=a
+e ~a/p1.b19 transport-belt 236,-168 W net=a
+e ~a/p1.b20 transport-belt 229,-168 W net=a
+e ~a/p1.b21 transport-belt 228,-168 W net=a
+e ~a/p1.b22 transport-belt 221,-168 W net=a
+e ~a/p1.b23 transport-belt 220,-168 W net=a
+e ~a/p1.b24 transport-belt 213,-168 W net=a
+e ~a/p1.b25 transport-belt 212,-168 W net=a
+e ~a/p1.b26 transport-belt 205,-168 W net=a
+e ~a/p1.b27 transport-belt 204,-168 W net=a
+e ~a/p1.i0 long-handed-inserter 234,-168 E net=a
+e ~a/p1.i1 long-handed-inserter 226,-168 E net=a
+e ~a/p1.i2 long-handed-inserter 218,-168 E net=a
+e ~a/p1.i3 long-handed-inserter 210,-168 E net=a
+e ~a/p1.i4 long-handed-inserter 202,-168 E net=a
+e ~a/p1.u0 underground-belt 235,-168 W net=a ug=in
+e ~a/p1.u1 underground-belt 230,-168 W net=a ug=out
+e ~a/p1.u2 underground-belt 227,-168 W net=a ug=in
+e ~a/p1.u3 underground-belt 222,-168 W net=a ug=out
+e ~a/p1.u4 underground-belt 219,-168 W net=a ug=in
+e ~a/p1.u5 underground-belt 214,-168 W net=a ug=out
+e ~a/p1.u6 underground-belt 211,-168 W net=a ug=in
+e ~a/p1.u7 underground-belt 206,-168 W net=a ug=out
+e ~b/s/b0 transport-belt 238,-166 W net=b/s
+e ~b/s/b1 transport-belt 237,-166 W net=b/s
+e ~b/s/b2 transport-belt 236,-166 W net=b/s
+e ~b/s/b3 transport-belt 229,-166 W net=b/s
+e ~b/s/b4 transport-belt 228,-166 W net=b/s
+e ~b/s/b5 transport-belt 221,-166 W net=b/s
+e ~b/s/b6 transport-belt 220,-166 W net=b/s
+e ~b/s/b7 transport-belt 213,-166 W net=b/s
+e ~b/s/b8 transport-belt 212,-166 W net=b/s
+e ~b/s/b9 transport-belt 205,-166 W net=b/s
+e ~b/s/b10 transport-belt 204,-166 W net=b/s
+e ~b/s/i0 long-handed-inserter 234,-166 E net=b/s
+e ~b/s/i1 long-handed-inserter 226,-166 E net=b/s
+e ~b/s/i2 long-handed-inserter 218,-166 E net=b/s
+e ~b/s/i3 long-handed-inserter 210,-166 E net=b/s
+e ~b/s/i4 long-handed-inserter 202,-166 E net=b/s
+e ~b/s/i5 long-handed-inserter 240,-166 E net=b/s
+e ~b/s/u0 underground-belt 235,-166 W net=b/s ug=in
+e ~b/s/u1 underground-belt 230,-166 W net=b/s ug=out
+e ~b/s/u2 underground-belt 227,-166 W net=b/s ug=in
+e ~b/s/u3 underground-belt 222,-166 W net=b/s ug=out
+e ~b/s/u4 underground-belt 219,-166 W net=b/s ug=in
+e ~b/s/u5 underground-belt 214,-166 W net=b/s ug=out
+e ~b/s/u6 underground-belt 211,-166 W net=b/s ug=in
+e ~b/s/u7 underground-belt 206,-166 W net=b/s ug=out
+e ~g/g0 pipe-to-ground 250,-160 S net=g
+e ~g/g1 pipe-to-ground 250,-170 net=g
+e ~g/g2 pipe-to-ground 250,-171 S net=g
+e ~g/g3 pipe-to-ground 250,-180 net=g
+e ~g/g4 pipe-to-ground 250,-181 S net=g
+e ~g/g5 pipe-to-ground 250,-190 net=g
+e ~g/p0 pipe 250,-159 W net=g
+e ~g/p1 pipe 250,-191 W net=g
+e ~g/p1.g0 pipe-to-ground 243,-159 W net=g
+e ~g/p1.g1 pipe-to-ground 248,-159 E net=g
+e ~g/p1.p0 pipe 242,-164 W net=g
+e ~g/p1.p1 pipe 242,-163 W net=g
+e ~g/p1.p2 pipe 242,-162 W net=g
+e ~g/p1.p3 pipe 242,-161 W net=g
+e ~g/p1.p4 pipe 242,-160 W net=g
+e ~g/p1.p5 pipe 242,-159 W net=g
+e ~g/p1.p6 pipe 249,-159 W net=g
+e ~g/p2 pipe 249,-191 W net=g
+e ~g/p3 pipe 248,-191 W net=g
+e ~g/p4 pipe 247,-191 W net=g
+e ~o/b0 transport-belt 194,-172 W net=o
+e ~o/b1 transport-belt 193,-172 W net=o
+e ~o/b2 transport-belt 192,-172 W net=o
+e ~o/b3 transport-belt 191,-172 W net=o
+e ~o/b4 transport-belt 190,-172 S net=o
+e ~o/p1.b0 transport-belt 231,-172 W net=o
+e ~o/p1.b1 transport-belt 230,-172 W net=o
+e ~o/p1.b2 transport-belt 229,-172 W net=o
+e ~o/p1.b3 transport-belt 228,-172 W net=o
+e ~o/p1.b4 transport-belt 227,-172 W net=o
+e ~o/p1.b5 transport-belt 226,-172 W net=o
+e ~o/p1.b6 transport-belt 225,-172 W net=o
+e ~o/p1.b7 transport-belt 224,-172 W net=o
+e ~o/p1.b8 transport-belt 223,-172 W net=o
+e ~o/p1.b9 transport-belt 222,-172 W net=o
+e ~o/p1.b10 transport-belt 221,-172 W net=o
+e ~o/p1.b11 transport-belt 220,-172 W net=o
+e ~o/p1.b12 transport-belt 219,-172 W net=o
+e ~o/p1.b13 transport-belt 218,-172 W net=o
+e ~o/p1.b14 transport-belt 217,-172 W net=o
+e ~o/p1.b15 transport-belt 216,-172 W net=o
+e ~o/p1.b16 transport-belt 215,-172 W net=o
+e ~o/p1.b17 transport-belt 214,-172 W net=o
+e ~o/p1.b18 transport-belt 213,-172 W net=o
+e ~o/p1.b19 transport-belt 212,-172 W net=o
+e ~o/p1.b20 transport-belt 211,-172 W net=o
+e ~o/p1.b21 transport-belt 210,-172 W net=o
+e ~o/p1.b22 transport-belt 209,-172 W net=o
+e ~o/p1.b23 transport-belt 208,-172 W net=o
+e ~o/p1.b24 transport-belt 207,-172 W net=o
+e ~o/p1.b25 transport-belt 206,-172 W net=o
+e ~o/p1.b26 transport-belt 205,-172 W net=o
+e ~o/p1.b27 transport-belt 204,-172 W net=o
+e ~o/p1.b28 transport-belt 203,-172 W net=o
+e ~o/p1.b29 transport-belt 202,-172 W net=o
+e ~o/p1.b30 transport-belt 201,-172 W net=o
+e ~o/p1.b31 transport-belt 200,-172 W net=o
+e ~o/p1.b32 transport-belt 199,-172 W net=o
+e ~o/p1.b33 transport-belt 198,-172 W net=o
+e ~o/p1.b34 transport-belt 197,-172 W net=o
+e ~o/p1.b35 transport-belt 196,-172 W net=o
+e ~o/p1.b36 transport-belt 195,-172 W net=o
+e ~o/p1.i0 long-handed-inserter 231,-170 S net=o
+e ~o/p1.i1 long-handed-inserter 223,-170 S net=o
+e ~o/p1.i2 long-handed-inserter 215,-170 S net=o
+e ~o/p1.i3 long-handed-inserter 207,-170 S net=o
+e ~o/p1.i4 long-handed-inserter 199,-170 S net=o
+e ~o/p2.b0 transport-belt 190,-170 S net=o
+e ~o/p2.b1 transport-belt 190,-169 S net=o
+e ~o/p3.b0 transport-belt 190,-167 S net=o
+e ~o/p3.b1 transport-belt 190,-166 S net=o
+e ~o/p4.b0 transport-belt 190,-164 S net=o
+e ~o/p4.b1 transport-belt 190,-163 S net=o
+e ~w/g0 pipe-to-ground 253,-163 S net=w
+e ~w/g1 pipe-to-ground 253,-172 net=w
+e ~w/g2 pipe-to-ground 253,-173 S net=w
+e ~w/g3 pipe-to-ground 253,-183 net=w
+e ~w/p0 pipe 250,-162 W net=w
+e ~w/p1 pipe 251,-162 W net=w
+e ~w/p1.g0 pipe-to-ground 235,-163 W net=w
+e ~w/p1.g1 pipe-to-ground 245,-163 E net=w
+e ~w/p1.g2 pipe-to-ground 226,-165 W net=w
+e ~w/p1.g3 pipe-to-ground 232,-165 E net=w
+e ~w/p1.g4 pipe-to-ground 218,-165 W net=w
+e ~w/p1.g5 pipe-to-ground 224,-165 E net=w
+e ~w/p1.g6 pipe-to-ground 210,-165 W net=w
+e ~w/p1.g7 pipe-to-ground 216,-165 E net=w
+e ~w/p1.g8 pipe-to-ground 202,-165 W net=w
+e ~w/p1.g9 pipe-to-ground 208,-165 E net=w
+e ~w/p1.p0 pipe 244,-164 W net=w
+e ~w/p1.p1 pipe 244,-163 W net=w
+e ~w/p1.p2 pipe 244,-162 W net=w
+e ~w/p1.p3 pipe 245,-162 W net=w
+e ~w/p1.p4 pipe 246,-162 W net=w
+e ~w/p1.p5 pipe 247,-162 W net=w
+e ~w/p1.p6 pipe 248,-162 W net=w
+e ~w/p1.p7 pipe 249,-162 W net=w
+e ~w/p1.p8 pipe 233,-165 W net=w
+e ~w/p1.p9 pipe 233,-164 W net=w
+e ~w/p1.p10 pipe 233,-163 W net=w
+e ~w/p1.p11 pipe 234,-163 W net=w
+e ~w/p1.p12 pipe 246,-163 W net=w
+e ~w/p1.p13 pipe 225,-165 W net=w
+e ~w/p1.p14 pipe 217,-165 W net=w
+e ~w/p1.p15 pipe 209,-165 W net=w
+e ~w/p1.p16 pipe 201,-165 W net=w
+e ~w/p2 pipe 252,-162 W net=w
+e ~w/p3 pipe 253,-162 W net=w
+e ~w/p4 pipe 253,-184 W net=w
+e ~w/p5 pipe 253,-185 W net=w
+e ~w/p6 pipe 254,-185 W net=w
+e ~w/p7 pipe 255,-185 W net=w

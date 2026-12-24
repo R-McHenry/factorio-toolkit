@@ -1,0 +1,19 @@
+# M11e: explosives for the Ram's rockets, under the plastic works: coal off the plastic's belt, gas and water off its pipes; four chests keep what is made.
+import Boom from "modules/liquefy.fk"
+import Store, Tap from "modules/store.fk"
+box (150, -200) (290, -140)
+b = Boom @(249, -157, rot 2)
+t1 = Tap<item=explosives, limit=12000> @(190, -171)
+t2 = Tap<item=explosives, limit=12000> @(190, -168)
+t3 = Tap<item=explosives, limit=12000> @(190, -165)
+st = Store<item=explosives> @(190, -162)
+port coal: in coal @(261, -182, e) rate=1.3/s
+port gas: in petroleum-gas @(247, -191, n) rate=19/s
+port water: in water @(255, -185, n) rate=32/s
+net a: coal -> b.coal
+net g: gas -> b.gas
+net w: water -> b.water
+net o: b.out -> t1.i
+net o1: t1.o -> t2.i
+net o2: t2.o -> t3.i
+net o3: t3.o -> st.i

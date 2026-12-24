@@ -36,7 +36,7 @@ from m10
 ]
 [ # eighteen foundries more from Vulcanus
   game --file out/cargo_yard.lua hub=swallow trip=more as=yardv
-  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1000 foundry=18 electromagnetic-plant=8
+  request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=3000 foundry=18 electromagnetic-plant=8
 ]
 [ # the nests round the new ground, then its guards
   game --file lua/creep.lua go port=204,-134 reach=50 blocks=4 rounds=16
@@ -133,6 +133,11 @@ from m10
   when built t and built u
   v: paste out/m11d_ore.fkp @0,0 ghosts force
   paste out/loops.fkp @0,0 ghosts      # and the new ground's poles into a mesh
+  when have chemical-plant >= 6
+  x: paste out/m11e_frame.fkp @0,0 ghosts force
+  i: paste out/m11e.fkp @0,0 ghosts force
+  when built x and built i
+  j: paste out/m11e_coal.fkp @0,0 ghosts force
   save m11
 ]
 on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack mining-productivity-2

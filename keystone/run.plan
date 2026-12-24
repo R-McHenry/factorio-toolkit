@@ -3515,8 +3515,12 @@ paste out/opening_frame.fkp @0,0 ghosts
       when built m10_c1 and built m10_c2
       paste out/m10_tap.fkp @0,0 ghosts      # the robots' red circuits: their old store went with M4's works
       game --file out/cargo_yard.lua hub=swallow trip=0 as=yardf
-      game --file out/cargo_yard.lua hub=swallow trip=calcite as=yardv
-      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1000
+      game --file ../spine/lua/limit.lua 7,-76 2400 surface=vulcanus
+      game --file out/cargo_lime.lua pad=-10,-42 trip=parts as=lime
+      game --file out/cargo_lime.lua hub=swallow trip=parts as=lime
+      game --file out/cargo_yard.lua hub=swallow trip=lime as=yardv
+      game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<500 nauvis:firearm-magazine>1100,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200 vulcanus:metallurgic-science-pack>600,calcite>1900,quiet>60,ice>100 fulgora:electromagnetic-science-pack>300,quiet>60 gleba:agricultural-science-pack>450
+      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=3000
       sv_m10: save m10
     ]
   )
@@ -3560,7 +3564,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     ]
     [ # eighteen foundries more from Vulcanus
       game --file out/cargo_yard.lua hub=swallow trip=more as=yardv
-      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1000 foundry=18 electromagnetic-plant=8
+      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=3000 foundry=18 electromagnetic-plant=8
     ]
     [ # the nests round the new ground, then its guards
       game --file lua/creep.lua go port=204,-134 reach=50 blocks=4 rounds=16
@@ -3657,6 +3661,11 @@ paste out/opening_frame.fkp @0,0 ghosts
       when built m11_t and built m11_u
       m11_v: paste out/m11d_ore.fkp @0,0 ghosts force
       paste out/loops.fkp @0,0 ghosts      # and the new ground's poles into a mesh
+      when have chemical-plant >= 6
+      m11_x: paste out/m11e_frame.fkp @0,0 ghosts force
+      m11_i: paste out/m11e.fkp @0,0 ghosts force
+      when built m11_x and built m11_i
+      m11_j: paste out/m11e_coal.fkp @0,0 ghosts force
       sv_m11: save m11
     ]
   )
@@ -3775,7 +3784,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       decon 20,-27,20,-26 on aquilo
       game --file out/cargo_aquilo.lua pad=-28,10 trip=keep
       game --file out/cargo_aquilo.lua hub=albatross trip=keep
-      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=200 calcite=1000
+      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=200 calcite=3000
       sv_aquilo: save aquilo
     ]
     [ when built aquilo_brine and research quantum-processor and research speed-module-2
@@ -3805,7 +3814,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ # Aquilo's railguns and ice, home with the packs
       when research railgun
       game --file out/cargo_guns.lua hub=albatross trip=guns as=guns
-      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=400 calcite=1000 railgun-turret=30 ice=3500 carbon=300
+      request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=400 calcite=3000 railgun-turret=30 ice=3500 carbon=300
     ]
     [ # the presses have filled her hold: 2,600 railgun rounds, 12,500 rockets and 8,500 magazines beside what lies on the belts, and not a study missing
       when built ram_hull and research stellar-discovery-solar-system-edge
