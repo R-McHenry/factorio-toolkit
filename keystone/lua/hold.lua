@@ -1,0 +1,7 @@
+-- the bench only: what the ship's hub holds, what the hands beside it carry and say, what lies on the belts by kind, what ghosts wait
+local s for _, p in pairs(game.forces.player.platforms) do s = p.surface end local hub = s.platform.hub
+local c = {} for _, v in pairs(hub.get_inventory(defines.inventory.hub_main).get_contents()) do c[#c + 1] = v.name .. " " .. v.count end rcon.print("hub: " .. table.concat(c, ", "))
+local st = {} for k, v in pairs(defines.entity_status) do st[v] = k end
+for _, e in pairs(s.find_entities_filtered{name = "bulk-inserter", area = {{-3, -7}, {7, -1}}}) do rcon.print("hand " .. e.position.x .. "," .. e.position.y .. " " .. (st[e.status] or "?") .. " holds " .. (e.held_stack.valid_for_read and e.held_stack.name .. " " .. e.held_stack.count or "-")) end
+local t = {} for _, e in pairs(s.find_entities_filtered{type = {"transport-belt", "underground-belt", "splitter"}}) do for i = 1, e.get_max_transport_line_index() do for _, v in pairs(e.get_transport_line(i).get_contents()) do local k = v.name .. (e.position.y < -25 and " A" or e.position.y < -17 and e.position.y > -22 and " B" or " other") t[k] = (t[k] or 0) + v.count end end end
+rcon.print("belts: " .. serpent.line(t)) local g = {} for _, e in pairs(s.find_entities_filtered{type = {"entity-ghost", "tile-ghost"}}) do local k = e.ghost_name .. " y" .. math.floor(e.position.y / 5) * 5 g[k] = (g[k] or 0) + 1 end rcon.print("ghosts: " .. serpent.line(g))

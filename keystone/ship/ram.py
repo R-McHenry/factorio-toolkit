@@ -15,14 +15,19 @@ def put(line):
     taken[at] = line; L.append(line)
 def aim(*sizes): return " ignore-unprioritised=true priority-list='[" + ",".join(f'"{s}-{k}-asteroid"' for s in sizes for k in ("metallic", "carbonic", "oxide")) + "]'"
 def only(item): return f" use_filters=true filters='[{{\"index\":1,\"name\":\"{item}\",\"quality\":\"normal\",\"comparator\":\"=\"}}]'"
-MED = "--rails-medium" in sys.argv; NAME = "ramb" if MED else "ram"
+MED = "--rails-medium" in sys.argv; GUNS = "--guns" in sys.argv; NAME = "ramb" if MED else ("ramh" if "--bow" in sys.argv else "ramg") if GUNS else "ram"   # --guns: no launchers, belt B carries uranium rounds to two more rows of guns
 RAIL, GUN, ROCKET = aim(*(("huge", "big", "medium") if MED else ("huge", "big"))), aim("small", "medium"), aim("medium")
 B = "fast-transport-belt"
 mx = lambda x: -1 - x                    # the other side of the ship
 A, C = F + 6, F + 14                     # the two belts' rows
 SIDE_COL = 22                            # the column that takes belt A down to the flanks
 # --- the bow
-for k in range(20): x = X0 + 1 + 3 * k; put(f"railgun-turret {x},{F + 2} N{RAIL}"); put(f"bulk-inserter {x},{F + 5} S")
+if NAME == "ramh":      # --bow: a gun between every two railguns, its top three rows behind theirs, clear of their fire at 36 degrees (lua/friendly.lua: a railgun kills what of ours stands in its line)
+    for k in range(6):
+        for c in (3 + 5 * k, mx(3 + 5 * k)): put(f"railgun-turret {c},{F + 2} N{RAIL}"); put(f"bulk-inserter {c},{F + 5} S")
+        for g, h in ((1 + 5 * k, 5 * k), (mx(5 * k), mx(5 * k))): put(f"gun-turret {g},{F + 4}{GUN}"); put(f"inserter {h},{F + 5} S")
+else:
+  for k in range(20): x = X0 + 1 + 3 * k; put(f"railgun-turret {x},{F + 2} N{RAIL}"); put(f"bulk-inserter {x},{F + 5} S")
 for x in range(0, X1 + 1):
     for side, d in ((x, "E"), (mx(x), "W")):
         if x == SIDE_COL - 1: continue
@@ -36,9 +41,12 @@ for side in (SIDE_COL, mx(SIDE_COL)):
 guns = [x for x in range(2, 29, 2) if abs(x - SIDE_COL) > 2 or x == 24]      # two abreast of every hand; the side column keeps its lane
 for x in guns:
     for g, h in ((x + 1, x), (mx(x), mx(x))): put(f"gun-turret {g},{A + 3}{GUN}"); put(f"inserter {h},{A + 1} N")
-for x in (5, 8, 11, 14, 17, 26):                                   # launchers north of belt B ...
+for x in range(6, 29, 2) if GUNS else ():
+    if abs(x - SIDE_COL) <= 1: continue
+    for g, h in ((x, x), (mx(x - 1), mx(x - 1))): put(f"gun-turret {g},{F + 12}{GUN}"); put(f"inserter {h},{C - 1} S"); put(f"gun-turret {g},{C + 3}{GUN}"); put(f"inserter {h},{C + 1} N")
+for x in () if GUNS else (5, 8, 11, 14, 17, 26):                                   # launchers north of belt B ...
     for c in (x, mx(x)): put(f"rocket-turret {c},{F + 11}{ROCKET}"); put(f"inserter {c},{C - 1} S")
-for x in (7, 11, 15, 27):                                          # ... and south of it
+for x in () if GUNS else (7, 11, 15, 27):                                          # ... and south of it
     for c in (x, mx(x)): put(f"rocket-turret {c},{C + 3}{ROCKET}"); put(f"inserter {c},{C + 1} N")
 # --- the flanks: railguns and guns by turns along the side column
 for i, y in enumerate(range(C + 8, STERN - 8, 5)):
@@ -48,8 +56,8 @@ for i, y in enumerate(range(C + 8, STERN - 8, 5)):
         if i % 2 == 0: put(f"railgun-turret {SIDE_COL + 4 if east else mx(SIDE_COL + 4)},{y} {'E' if east else 'W'}{RAIL}"); put(f"bulk-inserter {hx},{y} {pick}")
         else: put(f"gun-turret {SIDE_COL + 3 if east else mx(SIDE_COL + 2)},{y}{GUN}"); put(f"inserter {hx},{y} {pick}")
 # --- from the hub: railgun rounds onto the left lane, uranium onto the right, rockets on a belt of their own
-put("bulk-inserter -1,-5 S" + only("railgun-ammo")); put("bulk-inserter 1,-5 S" + only("uranium-rounds-magazine")); put("bulk-inserter 3,-5 S" + only("rocket"))
-for y in (-4, -3): put(f"bulk-inserter 4,{y} W" + only("rocket"))      # three hands for the rockets: one fell behind at 170 a minute
+put("bulk-inserter -1,-5 S" + only("railgun-ammo")); put("bulk-inserter 1,-5 S" + only("uranium-rounds-magazine")); B2 = "uranium-rounds-magazine" if GUNS else "rocket"; put("bulk-inserter 3,-5 S" + only(B2))
+for y in (-4, -3): put(f"bulk-inserter 4,{y} W" + only(B2))      # three hands for the rockets: one fell behind at 170 a minute
 put(f"{B} -1,-6 N"); put(f"{B} -1,-7 E"); put(f"{B} 1,-6 N"); put(f"{B} 1,-7 W")
 for y in range(-7, C + 1, -1): put(f"{B} 0,{y} N")
 put(f"fast-underground-belt 0,{C + 1} N ug=in"); put(f"fast-underground-belt 0,{C - 1} N ug=out")
