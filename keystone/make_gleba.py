@@ -47,8 +47,8 @@ for l in ride + ["at +1h", "game --file spider.lua trash unrequested=no", "foldg
     if "vulcanus:loaded,keeps gleba:quiet>60" in s: s = s.replace(" vulcanus:loaded,keeps", "")      # the trips go straight there: what Vulcanus and Fulgora press meanwhile keeps
     if not any(q in s for q in ("cargo_gleba", "gleba_mark", "out/gleba.fkp", "mods_gleba", "guard_gleba")): s = re.sub(r"\bout/", S + "/out/", s)
     s = s.replace("--file lua/", f"--file {S}/lua/")
-    # the last route is a round of all three planets, not there and back: one freighter carries every planet's packs, and what the yard at home still waits for. Gleba comes last, its packs spoil
-    if "gleba:agricultural-science-pack>450" in s: s = s[:s.index("nauvis:")] + "nauvis:firearm-magazine>1100,ice>100,low-density-structure>60,processing-unit>60 vulcanus:metallurgic-science-pack>600,quiet>60,ice>100 fulgora:electromagnetic-science-pack>300,quiet>60 gleba:agricultural-science-pack>450"
+    # the last route is a round of all three planets, not there and back: one freighter carries every planet's packs, and what the yard at home still waits for. Gleba in the middle: base.py, threeround
+    if "gleba:agricultural-science-pack>450" in s: out.append("  " + PLATES); s = "game --file " + threeround([("low-density-structure", 60), ("processing-unit", 60)])
     s = s.replace("launchers.lua rocket 75", "launchers.lua rocket 40").replace("# lasers round", "# turrets round")
     out.append("  " + s)
     if "guard_gleba.fkp" in s:

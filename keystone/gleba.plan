@@ -299,7 +299,8 @@ from fulgora
   game --file out/cargo_gleba.lua hub=swallow trip=0
   game --file out/cargo_gleba.lua hub=swallow trip=keep as=gleba
   game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=gleba as=home3
-  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<500 nauvis:firearm-magazine>1100,ice>100,low-density-structure>60,processing-unit>60 vulcanus:metallurgic-science-pack>600,quiet>60,ice>100 fulgora:electromagnetic-science-pack>300,quiet>60 gleba:agricultural-science-pack>450
+  game --file out/cargo_yard.lua hub=swallow trip=round as=round      # fifteen hundred plates over her own fifteen hundred: the round's rounds
+  game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100,low-density-structure>60,processing-unit>60 vulcanus:metallurgic-science-pack>600,quiet>60,ice>100 gleba:agricultural-science-pack>450 fulgora:electromagnetic-science-pack>300,quiet>60
   request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26 carbon-fiber=100
   save gleba
 ]

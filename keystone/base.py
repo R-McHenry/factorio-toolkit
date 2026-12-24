@@ -260,3 +260,8 @@ def least(text):
         text = text[:k] + keep + text[e:]; text = text.replace('["4"] = {', '["4"] = {["refined-concrete"] = 200, ["lubricant-barrel"] = 20, ', 1)      # ten foundries; more from M11 on, with the lime rounds' parts. The barrels: all thirty go once, and nobody sends the empty ones back; asked for by the list for good they held her over Nauvis
     m = re.search(r'\["keep"\] = (\{[^}]*\})', text)
     return text if not m else text[:m.start()] + f'["stay"] = {m[1]}, ' + text[m.start():]
+
+def threeround(parts, lime=""):
+    """The freighter's round of all three planets: Vulcanus, Gleba, Fulgora and home, four legs of some 430 rounds each. Vulcanus to Fulgora leads back past Nauvis: with Gleba last it was five, and with 1,300 aboard she came to Fulgora with none and went to pieces on the way home. Seventeen hundred rounds, and plates for the press to make seven hundred more on the way."""
+    return "lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100," + ",".join(f"{i}>{n}" for i, n in parts) + f" vulcanus:metallurgic-science-pack>600,{lime}quiet>60,ice>100 gleba:agricultural-science-pack>450 fulgora:electromagnetic-science-pack>300,quiet>60"
+PLATES = "game --file out/cargo_yard.lua hub=swallow trip=round as=round      # fifteen hundred plates over her own fifteen hundred: the round's rounds"
