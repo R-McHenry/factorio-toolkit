@@ -85,13 +85,15 @@ The ship, drawn from its real layout: 60 by 63 tiles, bow at the top.</figcaptio
 <div class="pics" data-p="factory,search,green"></div>
 <div class="two"><ul><li><b>Bob's and Angel's work too,</b> with the same script: red science 12 a minute as asked, green 15 where 12 was asked.</li></ul><ul><li><b>Not there yet:</b> raw materials may only come in from the west, two things can't share a road, and a recipe that needs its own product is left out.</li></ul></div></div></section>
 
-<section class="band alt" id="planner"><div class="in"><h2>Research order beats modules for one rocket; a big goal needs everything</h2>
-<p>The planner models a factory that builds itself: how many of each machine stand at every moment, all from one shared stock. For one rocket, the same choices took 106 minutes in the first research order and 90 in the best one. Modules save under three minutes, and beacons save nothing.</p>
-<div class="pics" data-p="story"></div>
-<h3 style="margin-top:36px">Minutes to make 200,000 processing units</h3><div class="rows bars" id="big"></div>
-<p>The EM plant row rests on guesses about the trip to Fulgora. With a trip twice as long and metal four times dearer it takes 260 minutes. Quality together with EM plants has no answer yet, because the solver gives up on it.</p>
-<h3 style="margin-top:28px">Minutes to a rocket, by how fast things can be placed</h3><div class="rows bars" id="pace"></div>
-<p>These three are from the first version. With modules and a better research order, the first two have come down to 90 and 43.</p><p>All the times are optimistic: machines can be fractions, nothing has a place on the map, and ore never runs out.</p>
+<section class="band alt" id="planner"><div class="in"><h2>How fast a base grows depends on its robots</h2>
+<p>The planner works out what to build, research and make, minute by minute, until a goal is met. Placing used to take a fixed time per thing. Now robots do it as they do in the game: one thing per flight, there and back, charged at roboports. The plan has to make those robots first, and it makes more whenever that pays.</p>
+<h3>Minutes until a rocket silo is researched, from the starting kit, by robots at the start</h3><div class="rows bars" id="robots"></div>
+<h3 style="margin-top:36px">Minutes to make 20,000 processing units from the starting kit</h3><div class="rows bars" id="swarm"></div>
+<p>The faster plan has about 2,600 robots at its peak and puts down 56,000 things. The slower one stops at 9,000.</p>
+<div class="two"><ul><li><b>Measured, not guessed.</b> I timed 10 to 200 robots in the game. More robots over one roboport build no faster: it can only charge so many.</li><li><b>Checked against the big run.</b> With the distance set to match its 40-robot build of the far copper mine, the rule comes out 15 to 30% too fast for 100 and 174 robots.</li></ul>
+<ul><li><b>The other settings matter less.</b> Modules save a rocket plan a minute or two.</li><li><b>All times are optimistic:</b> machines can be fractions, nothing has a place on the map, ore never runs out, and nothing attacks.</li></ul></div>
+<h3 style="margin-top:36px">What each kind of machine is worth: minutes to 200,000 processing units</h3><div class="rows bars" id="big"></div>
+<p>These are from the first version, with a fixed placing time, so read them as a comparison only. The EM plant row rests on guesses about the trip to Fulgora.</p>
 <p><b>Belts, without drawing a layout:</b> one belt that touches 100 assemblers needs at least 116 tiles. Plain straight rows need 150.</p></div></section>
 
 <section class="band" id="quality"><div class="in"><h2>Rare is the sweet spot for EM plants; foundries are worth taking to legendary</h2>
@@ -99,7 +101,7 @@ The ship, drawn from its real layout: 60 by 63 tiles, bow at the top.</figcaptio
 <div class="pics" data-p="cost,best"></div></div></section>
 
 <section class="band alt" id="where"><div class="in"><h2>Everything is on GitHub</h2>
-<div class="two"><ul><li><code>claude/rails</code>: everything built here, in one place, with every study in <code>workbench/</code></li><li><code>claude/keystone-run</code>: the big run, still working</li></ul>
+<div class="two"><ul><li><code>claude/rails</code>: everything built here, in one place, with every study in <code>workbench/</code></li><li><code>claude/keystone-run</code>: the big run, still working</li><li><code>claude/combat</code>: walls against waves of biters, a study that has just begun</li></ul>
 <div><p><b>Ready to merge:</b> <code>claude/rails</code> sits on your newest toolkit, 0.4.2, and passes all 2,430 tests.</p><p><b>Not started:</b> the universal belt router, two tracks each way as a toolkit part, raised rails, and longer trains.</p></div></div></div></section>
 </main>
 <dialog id="big-pic" aria-label="Picture at full size"><div class="sc"><img alt=""></div><button type="button">Close</button></dialog>
@@ -111,7 +113,8 @@ $("#plan").innerHTML=plan.map(([n,a,b,k])=>`<div class="row"><span>${n}</span><s
 const bars=(id,rows,unit)=>{const m=Math.max(...rows.map(r=>r[1]));$(id).innerHTML=rows.map(([n,v,b])=>`<div class="row${b?" best":""}"><span>${n}</span><span class="t"><i style="width:${v/m*100}%"></i></span><em>${v}${unit}</em></div>`).join("")};
 bars("#junc",[["Four-way as it was, 30 tiles",23.6],["Hand-made, 54 tiles",40.1],["Raised, no crossings, 106 tiles",41.9],["Designed by the toolkit, 30 tiles",49.5],["Two tracks each way, 42 tiles, by hand",65.1,1]],"");
 bars("#big",[["No modules, beacons or assembler 3",400],["Modules",382],["Beacons too",337],["Assembler 3 too",313],["Quality up to rare too",290],["EM plants instead of quality",247,1]]," min");
-bars("#pace",[["Half a second a thing, like a person",101],["One thing a tick, like a script",59],["No build time, instant delivery",45]]," min");
+bars("#robots",[["10 robots",76],["25 robots",55],["50 robots, as the kit has",46],["100 robots",41],["200 robots",39,1]]," min");
+bars("#swarm",[["Only the first 50 robots",163],["Free to make more robots",88,1]]," min");
 const P={wall:["A brick wall of twelve stations","<b>A wall made of toolkit parts.</b> Only the top left corner has a written position. The side roads hang from the road above them, and the stretches between are as long as they come out.","wide"],
 tree:["A tree of twelve stations","<b>A tree made of toolkit parts.</b> Trains wait only on the two-track stretch in the middle (green and blue dots are signals).","wide"],
 blocks:["Forty-eight factory blocks in brick walls","<b>Bricks fitted to factories of any size,</b> from the study: 48 blocks in four rows and in two. These stations have two stops each and need a circuit to share a booking; without one they carry a third less.","wide"],

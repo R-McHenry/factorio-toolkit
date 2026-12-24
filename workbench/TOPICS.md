@@ -2,7 +2,7 @@
 
 ## Built, waiting to be merged
 
-All of it is on the branch `claude/rails` (0.5.0.dev3, on `main` 0.4.2); the test benches and documents are in its `workbench/` folder.
+All of it is on the branch `claude/rails` (0.5.0.dev6, on `main` 0.4.2); the test benches and documents are in its `workbench/` folder.
 
 - **Interfaces and mating in the `.fk` language**: `interface`, `plug`, `socket`, standing a module by its faces, and `length=fit`. Examples in `examples/mating`.
 - **Modules that take any bus** (`belts.fk`): straight, turns and steps to the side, one of each for every interface. Placed against a face they take that face's bus.
@@ -56,9 +56,18 @@ All of it is on the branch `claude/rails` (0.5.0.dev3, on `main` 0.4.2); the tes
   machine can make in the plain game compile complete. In the game: red and green up to 120 a minute each, red, green and blue 30 each, production science 15, all as asked.
 - Works on Bob's and Angel's with the same code. **Left:** raw things from sides other than the west, two things on one road, recipes that take their own product.
 
-## Being turned from demos into scripts
+## Built: planning scripts (`scripts/ways.py`, `scripts/timeplan`)
 
-- **Planning** (branch `claude/plan-scripts`, its core is merged): which machine, modules, beacons and quality to use for a recipe (`scripts/ways.py`), and a timetable for a goal from any start (`scripts/timeplan`).
+- **Which machine, modules, beacons and quality** to use for a recipe, at any price of time, energy and ground. The core counts modules and beacons as the game does now: 240 random
+  machines agree; the old rule had the speed wrong in 147 of them.
+- **A timetable for a goal from any start:** what to build, research and make, minute by minute, each plan checked step by step against the game's facts.
+- **How fast a base is built follows from its robots** (`workbench/robots`, measured): a flight for each thing, and roboports to charge them. From the kit, 20,000 processing units take 1:28 with the plan
+  free to make robots, 2:43 with the first 50. The kit has no player's hands, and the plan knows that.
+- **Left:** quality, other planets and nuclear power in the timetable, places on a map, a player who has to walk.
+
+## Running: combat (`claude/combat`, a session of its own)
+
+- Waves of biters against walls of many designs, measured in the game, and in the toolkit a way to spawn waves and a few measured wall defences. Its brief is `combat/BRIEF.md`.
 
 ## Built: finely signalled train intersections (`junction/`)
 
@@ -132,7 +141,7 @@ All of it is on the branch `claude/rails` (0.5.0.dev3, on `main` 0.4.2); the tes
 ## For Rory
 
 - Push Tern's folder. (The newest toolkit, 0.4.2 with the Linux update, is on `main`; `claude/rails` sits on it, tested, with the other branches merged in.)
-- Say when `claude/rails` may go into `main`. It holds everything built here. It calls itself 0.5.0.dev3.
+- Say when `claude/rails` may go into `main`. It holds everything built here. It calls itself 0.5.0.dev6.
 - Decide whether to save this setup for future sessions.
 - Voice bot and local MCP servers: at the computer, update the Claude app and check its Remote Control settings
   (Settings, Claude Code, Remote Control). Its four folders are listed, but not offered to cloud sessions yet.
