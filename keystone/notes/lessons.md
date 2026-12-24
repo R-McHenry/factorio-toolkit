@@ -58,3 +58,10 @@
 - A bench with "research ALL" has productivity the plan never buys. `lua/plain.lua` takes it back.
 - A works that melts the water for its own steam dies of one module too many, and cannot start again. Its load needs a margin, or its melters a source apart.
 - Give a works one thing it lacks for free and look what it does next: brine for nothing showed in ten minutes what Aquilo is worth and what holds it.
+- **A rate that holds for half an hour can still be stock.** Blue science ran at 30 a minute on red circuits made at 12: the belts and chests held an hour's worth. Compare what is made with what is used (`get_flow_count` both ways), not packs alone.
+- **Wells run down**: 12 % of what is left for each hour pumped, to a floor of 2 a second each. Speed modules only pump them out sooner; mining productivity is the one free gain. An oil field is an amount, not a rate.
+- Basic refining gives 45 gas for 100 crude, advanced with cracking 97. Change home over as soon as it is known.
+- The game joins any two pipes that face each other, whatever they carry. The router knows standing pipes only as taken cells: `district(joins=...)` says which are meant and keeps clear of the rest.
+- A roboport missing in the middle makes two networks, and robots born in the far one never leave it. `lua/nets.lua` lists them.
+- A smelter's belt has plates on one lane. A side-load (a dummy belt behind the corner) moves them to the other.
+- A layout that ran on the bench goes into the base as it is; route only the lines to it. The whole site at once did not route.

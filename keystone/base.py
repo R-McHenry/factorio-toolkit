@@ -3,7 +3,9 @@
 A district is one NAME.fk compiled whole, then written as a FRAME (its poles and roboports, wired to what stands) and
 any number of PARTS (everything else, by the instance names in the source). Only a frame ever carries poles, so a part
 can be pasted, taken out and pasted again without touching a wire. Files land in out/."""
-import dataclasses, os, sys
+import dataclasses
+import os, sys
+from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path[:0] = [p for p in (HERE, ROOT) if p not in sys.path]
 from fk.api import *
@@ -60,6 +62,28 @@ def strangers(lay, standing, joins=(), at=(0, 0)):
             o = there.get((x + a, y + b))
             if o is not None and (-a, -b) in openings(*o): out.add(((x, y), (x + a, y + b)))
     return sorted(out)
+
+REACH = {"pipe-to-ground": 10, "underground-belt": 5, "fast-underground-belt": 7, "express-underground-belt": 9}
+def crossed(lay, others, at=(0, 0)):
+    """Undergrounds of `lay` that would pair otherwise once `others` stand there too, or that break a pair of theirs: the game joins the nearest of a kind in line. `others`: (layout, shift). Gives cells of `lay`."""
+    def ends(l, d, who): return [((l.xy(e)[0] + d[0], l.xy(e)[1] + d[1]), e.name, (l.dir(e) or 0) // 4 % 2, who) for e in l.entities.values() if e.name in REACH]
+    mine = ends(lay, at, 0); taken = {c for c, *_ in mine}; theirs = [e for k, (l, d) in enumerate(others) for e in ends(l, d, k + 1) if e[0] not in taken]; out = set()
+    lines = defaultdict(list)
+    for c, n, ax, who in mine + theirs: lines[n, ax, c[0] if ax == 0 else c[1]].append((c[1] if ax == 0 else c[0], who, c))
+    for (n, ax, _), row in lines.items():
+        row.sort()
+        for (a, w1, c1), (b, w2, c2) in zip(row, row[1:]):      # neighbours in a line, of two drawings, near enough to join and facing each other underground
+            if w1 != w2 and 0 in (w1, w2) and b - a <= REACH[n] and (n, c1, c2) and FACING(n, c1, c2, w1, w2, lay, at, others): out.add(c1 if w1 == 0 else c2)
+    return sorted(out)
+def FACING(n, c1, c2, w1, w2, lay, at, others):
+    """Does the end at c1 run underground towards c2, and c2 towards c1?"""
+    def way(c, w):
+        l, d = (lay, at) if w == 0 else others[w - 1]
+        e = next(e for e in l.entities.values() if e.name == n and (l.xy(e)[0] + d[0], l.xy(e)[1] + d[1]) == c); o = OPEN["NESW"[(l.dir(e) or 0) // 4]]
+        if n == "pipe-to-ground": return (-o[0], -o[1])                    # it opens one way and runs the other
+        return o if dict(e.attrs).get("type", dict(e.attrs).get("io")) in ("input", "in") else (-o[0], -o[1])      # a belt going in runs on ahead, one coming out came from behind
+    s = lambda v: (v > 0) - (v < 0); t = (s(c2[0] - c1[0]), s(c2[1] - c1[1]))
+    return way(c1, w1) == t and way(c2, w2) == (-t[0], -t[1])
 
 def district(name, box, stands, parts, src=None, params=None, research="none", tier=None, pole=POLE, keep=(), hands=("inserter", "long-handed-inserter"), ground=True, joins=()):
     """`joins`: the cells where this district's own pipes are meant to meet standing ones."""

@@ -56,44 +56,41 @@ cover power
 cover stands
 w 0 copper +power/p0 +power/p3
 w 0 copper +power/p1 +power/p5
+w 0 copper +power/p1 +power/p15
 w 0 copper +power/p2 +power/p7
-w 0 copper +power/p2 +power/p15
+w 0 copper +power/p2 +power/p11
 w 0 copper +power/p3 +power/p4
 w 0 copper +power/p4 +stands/p112
 w 0 copper +power/p5 +power/p6
 w 0 copper +power/p6 +stands/p48
 w 0 copper +power/p7 +power/p8
 w 0 copper +power/p8 +power/p9
-w 0 copper +power/p9 +stands/p61
-w 0 copper +power/p10 +power/p11
+w 0 copper +power/p9 +power/p10
 w 0 copper +power/p10 ports/5
 w 0 copper +power/p11 +power/p12
 w 0 copper +power/p12 +power/p13
 w 0 copper +power/p13 +power/p14
 w 0 copper +power/p14 +power/p15
 w 0 copper +stands/p43 +stands/p48
-w 0 copper +stands/p61 +stands/p62
 w 0 copper +stands/p112 +stands/p120
 e +power/p0 medium-electric-pole 110,40 power=0
 e +power/p1 medium-electric-pole 90,4 power=0
-e +power/p2 medium-electric-pole 139,4 power=0
+e +power/p2 medium-electric-pole 137,-15 power=0
 e +power/p3 medium-electric-pole 105,47 power=0
 e +power/p4 medium-electric-pole 107,55 power=0
 e +power/p5 medium-electric-pole 85,11 power=0
 e +power/p6 medium-electric-pole 76,11 power=0
-e +power/p7 medium-electric-pole 144,11 power=0
-e +power/p8 medium-electric-pole 152,15 power=0
-e +power/p9 medium-electric-pole 161,15 power=0
+e +power/p7 medium-electric-pole 145,-18 power=0
+e +power/p8 medium-electric-pole 152,-23 power=0
+e +power/p9 medium-electric-pole 156,-31 power=0
 e +power/p10 medium-electric-pole 160,-39 power=0
-e +power/p11 medium-electric-pole 156,-31 power=0
-e +power/p12 medium-electric-pole 152,-23 power=0
-e +power/p13 medium-electric-pole 148,-15 power=0
-e +power/p14 medium-electric-pole 144,-7 power=0
-e +power/p15 medium-electric-pole 139,-5 power=0
+e +power/p11 medium-electric-pole 129,-11 power=0
+e +power/p12 medium-electric-pole 121,-7 power=0
+e +power/p13 medium-electric-pole 114,-2 power=0
+e +power/p14 medium-electric-pole 107,3 power=0
+e +power/p15 medium-electric-pole 98,3 power=0
 e +stands/p43 small-electric-pole 67,3
 e +stands/p48 small-electric-pole 69,10
-e +stands/p61 medium-electric-pole 169,19
-e +stands/p62 medium-electric-pole 177,19
 e +stands/p112 medium-electric-pole 111,63
 e +stands/p120 medium-electric-pole 113,68
 e ports/5 medium-electric-pole 164,-47

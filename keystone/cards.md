@@ -79,6 +79,22 @@ The slow part is the trunks: 330 belts take 12 minutes from one bench. Kit poles
 | **Time to build** | **57 minutes** with F6's 40 robots, all busy; goods never short |
 | **Shown by** | `m1.plan` from F6's save, saved as `m1b` at 4:00:50 and `m1` at 4:15:50 |
 
+## L1. Science at full work
+| | |
+|---|---|
+| **What it is** | 18 more labs beside the twelve, M1's iron onto the old bus, a third copper shelf. `make_l1.py`, `l1_iron.fk`, `l1_labs.fk` |
+| **Gives** | red and green 30 a minute, about 30 units of research a minute (before: 12 and 6). **Blue 30 only while the stock of red circuits lasts**: see R1 |
+| **Time to build** | **6 minutes** from M1's save |
+| **Shown by** | `l1.plan`, saved as `l1b` at 4:22 |
+
+## R1. A robot works, and home's oil put right
+| | |
+|---|---|
+| **What it is** | SwarmWorks at 110,-52 as benched (`out/swarm_works.fkp`), its lines (`r1.fk`), roboports at 95,0, 142,-19 and 167,-47; a hand puts each new robot straight into the last. `make_r1.py` |
+| **Gives** | about 9 robots a minute. The first play had 98 at 4:55, 33 minutes after L1's save, and 200 at 5:10 |
+| **Home's oil** | three wells give 20 crude a second. Basic refining made that into plastic for 12 red circuits a minute where 30 blue packs take 45; the packs came out of stock. R1's one advanced refinery takes all of it, cracks what the robots leave, and sends the gas back into F6's pipe. F6's three basic refineries come out |
+| **Shown by** | `r1.plan` from L1's save |
+
 ## M0. The reactor's other half
 **Played from M2's save: built 50 seconds after the paste.** The oil works' water line hops under the new turbines: `out/m0_hop.fkp`, after three old joints are taken out.
 

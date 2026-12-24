@@ -14,8 +14,7 @@ f: paste out/r1_frame.fkp @0,0 ghosts
   w: paste out/swarm_works.fkp @110,-52 ghosts
   l: paste out/r1.fkp @0,0 ghosts
   when built w and built f
-  wire @139,4 medium-electric-pole @138,6 medium-electric-pole copper      # the works' own poles to the grid
-  wire @160,-45 medium-electric-pole @164,-47 medium-electric-pole copper
+  wire @121,-7 medium-electric-pole @122,-6 medium-electric-pole copper      # the works' own poles to the grid (written by make_r1.py)
   when built w and built l and built t
   save r1b
   at +2m
@@ -28,5 +27,5 @@ f: paste out/r1_frame.fkp @0,0 ghosts
   decon 164,-48,164,-48                 # enough: no more robots into the port; the chest fills with a hundred and the works rests
 ]
 on keep repeat 1m when alert no-research and research rocket-silo do research nuclear-power
-on more when research research-speed-2 do research low-density-structure processing-unit rocket-fuel rocket-silo
+on more when research research-speed-2 do research mining-productivity-1 low-density-structure processing-unit rocket-fuel rocket-silo
 end +100m

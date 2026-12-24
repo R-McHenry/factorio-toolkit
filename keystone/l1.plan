@@ -23,5 +23,5 @@ decon 158,18,158,18
   save l1
 ]
 on keep repeat 1m when alert no-research and research rocket-silo do research nuclear-power
-on more when research research-speed-2 do research low-density-structure processing-unit rocket-fuel rocket-silo
+on more when research research-speed-2 do research mining-productivity-1 low-density-structure processing-unit rocket-fuel rocket-silo
 end +61m
