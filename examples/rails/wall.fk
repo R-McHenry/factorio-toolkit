@@ -1,0 +1,51 @@
+# A wall of bricks: three highways of two one-way tracks, never broken, and between them side roads of one track that trains use both
+# ways, each with two stations in bays across it. The side roads stand where the factories want them: here the lower ones are
+# 8 tiles further on than the upper ones. All stations touch the middle highway, so no train ever changes highway and none can wait
+# for one that waits for it. Twelve stations on 2613 tiles carry 35 trips a minute with 9 trains. A tree (tree.fk) carries as much on
+# less than half the track, but a wall goes on growing: 24 stations made so, six side roads to a course, carry 62.
+#
+# Only the first corner has a cell. The side roads hang from the highway above them, the next highway's joints from the
+# side roads, and the stretches between the joints are as long as they come out.
+import Line, Straight, Fork, Branch, Branches, EndRight, EndLeft, EndBoth, Station from "rail.fk"
+
+box (-60, -10) (200, 200)
+
+# A side road with two bays, one to the west and one below it to the east. Both stations are of one kind, so no train goes from one
+# to the other. It states no box: the bays of neighbours reach past each other.
+module Side<name> {
+  plug n: Line @(0, 0, n)
+  plug s: Line @(1, 51, s)
+  a = Fork<len=26, at=13> @n by w
+  b = Fork<len=26, at=13> @a.e by e
+  west = Station<name=$name> @a.s
+  east = Station<name=$name> @b.s
+}
+
+# the first highway, from west to east
+a1 = EndLeft @(1, 1, rot 2)
+a12 = Straight<n=19> @a1.w by w
+a2 = Branch<len=28, at=13> @a12.e by w
+a23 = Straight<n=19> @a2.e by w
+a3 = EndRight @a23.e by w
+
+ore1 = Side<name="Ore"> @a1.n by n
+plates1 = Side<name="Plates"> @a2.s by n
+ore2 = Side<name="Ore"> @a3.s by n
+
+# the second
+b1 = EndBoth<north=21> @ore1.s by s
+b2 = Branches<len=36, south=21> @plates1.s by n
+b3 = EndBoth<south=21> @ore2.s by n
+b12 = Straight<n=fit> @b1.w by w to b2.w
+b23 = Straight<n=fit> @b2.e by w to b3.w
+
+plates2 = Side<name="Plates"> @b1.n by n
+ore3 = Side<name="Ore"> @b2.s by n
+plates3 = Side<name="Plates"> @b3.s by n
+
+# the third
+c1 = EndRight @plates2.s by s
+c2 = Branch<len=28, at=15> @ore3.s by s
+c3 = EndLeft @plates3.s by n
+c12 = Straight<n=fit> @c1.w by w to c2.e
+c23 = Straight<n=fit> @c2.w by w to c3.w

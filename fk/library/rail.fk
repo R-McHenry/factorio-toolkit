@@ -131,6 +131,26 @@ module Ends box (0, -12) (15, 13) {
   track main: w, n, s
 }
 
+# The end of a road, which goes on as one track: to the right, to the left, or both ways at once. Side roads that begin so
+# and end so at the next road make a wall of bricks (examples/rails/wall.fk).
+module EndRight box (0, -1) (15, 21) {
+  plug w: Road @(0, 5, w)
+  plug s: Line @(13, 21, s)
+  track main: w, s
+}
+module EndLeft box (0, -16) (15, 6) {
+  plug w: Road @(0, 5, w)
+  plug n: Line @(12, -16, n)
+  track main: w, n
+}
+# `north` and `south` as in Branches.
+module EndBoth<north = 13, south = 13> box (0, -14) (max($north, $south) + 2, 19) {
+  plug w: Road @(0, 5, w)
+  plug n: Line @($north - 1, -14, n)
+  plug s: Line @($south, 19, s)
+  track main: w, n, s
+}
+
 # -- stations ----------------------------------------------------------------------------------------------------
 
 # A dead end of 2n tiles with a stop, for one train with a locomotive at each end: it leaves the way it came.

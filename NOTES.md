@@ -5837,6 +5837,10 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
   8 trains) on 1143 tiles, the hand-tuned one 34.1 (0.9) on 1167. The study needed opposite branches to stand 4 to 8 tiles apart for 15 pairs of ways at once and got none
   with a loading station opposite an unloading one; the designer finds all 15 at any distance, both ways. Every pair of five such modules
   was driven in the game: as the design says.
+- **EndRight, EndLeft, EndBoth, `examples/rails/wall.fk`**: the wall of `workbench/networks/bricks` from library modules, one cell written and all else by faces.
+  On the same bench: 12 stations 35.1 trips a minute (sd 0.3) on 2613 tiles; 24 stations, two courses of six side roads 64 apart, 61.9 (1.0) on 6005,
+  where the study's walls gave 34.6 on 3759 and 57.5 on 7177. In three courses 57.9 on 6020. Its through stations are not taken over: they have two stops of one name, and
+  the game would book each of them.
 - **The designer tries the next best** where the signals of the best shapes get in each other's way (`junction.TRIES`). One module of 24 had come out as a single block
   (0 pairs of 15). Copies with different neighbours share one design now: a network of 24 stations is laid in 2 s, before 7.
 - **A road may run at 22.5 degrees** (`route.PAIR`): two tracks 4.47 tiles apart there, the one spacing the grid allows. Of 24 crowded fields

@@ -74,7 +74,7 @@ class Placing(unittest.TestCase):
 @unittest.skipUnless(LIVE, "a real game: set FK_FACTORIO to factorio.exe and FK_LIVE=1")
 class LiveTrains(unittest.TestCase):
     def test_O9_RL15_the_examples_serve_every_station(self):
-        for name, trains, least in (("network", 2, 6), ("sidings", 3, 6), ("tree", 8, 15)):
+        for name, trains, least in (("network", 2, 6), ("sidings", 3, 6), ("tree", 8, 15), ("wall", 9, 15)):
             d, lay = network(name)
             m = X.run_trains(d, lay, trains=trains, minutes=4, catalog=CAT)
             self.assertEqual(m.findings, (), m.lines)

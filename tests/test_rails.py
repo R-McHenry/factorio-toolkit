@@ -458,6 +458,17 @@ class Junctions(unittest.TestCase):
         self.assertTrue(got.verdict.complete)
         self.assertEqual(only(got, "stop-free-early"), [])
 
+    def test_M48_RL10_the_example_wall_hangs_from_one_cell(self):
+        d = elaborate(os.path.join(HERE, "examples", "rails", "wall.fk"))
+        self.assertEqual([f for f in d.findings if not f.warning], [])
+        t = lay_tracks(d, d.layout)
+        self.assertEqual(t.findings, ())
+        got = verdict(d, t.layout)
+        self.assertTrue(got.verdict.complete)
+        self.assertEqual(only(got, "stop-free-early"), [])
+        self.assertEqual(pairs(t, "b2")[:3], (12, 15, 15))
+        self.assertEqual([dict(d.instances[k].params)["n"] for k in ("b12", "b23", "c12", "c23")], [19, 15, 27, 19])
+
     def test_RL10_ports_anywhere_on_the_edge(self):
         d, t = lay("""module Two box (0, -1) (89, 46) {
   plug w: Road @(0, 26, w)
@@ -680,7 +691,7 @@ c = Bay @h.s by line
             return t.layout.with_entities(add=[t.layout.entity(f"x/{i}", n, *CAT.origin_of(n, *p), p[2])
                                                for i, (n, p) in enumerate(zip(names, places))])
         f, = early(at(way[-1], "rail-signal", "rail-signal"))
-        self.assertIn("a train of 40 tiles or less", f.msg)
+        self.assertIn("a train of 24 to 40 tiles", f.msg)
         self.assertTrue(f.warning)
         self.assertEqual(f.where, next(k for k, e in t.layout.entities.items() if e.name == "train-stop" and k.startswith("a/")))
         self.assertTrue(verdict(d, at(way[-1], "rail-signal", "rail-signal")).verdict.complete)         # a warning

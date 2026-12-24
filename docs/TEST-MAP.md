@@ -9,7 +9,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | | |
 |---|---|
 | Test files | 212 |
-| Tests | 2359 |
+| Tests | 2360 |
 | Of them xfail | 1 |
 | Tests naming no id | 60 |
 | Promises in SPEC.md | 318 |
@@ -36,11 +36,11 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 14. Pictures | 10 | 10 | 0 | 29 |
 | 15. The planner and its plans | 38 | 38 | 0 | 377 |
 | 16. Covers | 14 | 14 | 0 | 109 |
-| 17. The language | 47 | 46 | 1 | 333 |
+| 17. The language | 47 | 46 | 1 | 334 |
 | 18. Working with a game | 23 | 23 | 0 | 274 |
 | 19. Circuits | 20 | 18 | 2 | 98 |
 | 20. Terrain | 9 | 7 | 2 | 59 |
-| 21. Rails | 17 | 17 | 0 | 64 |
+| 21. Rails | 17 | 17 | 0 | 65 |
 
 ## By promise
 
@@ -369,7 +369,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | M45 | 3 | test_design_faces.py (3) |
 | M46 | 6 | test_design_faces.py (5), test_rails.py (1) |
 | M47 | 8 | test_design_faces.py (7), test_rails.py (1) |
-| M48 | 7 | test_design_faces.py (6), test_rails.py (1) |
+| M48 | 8 | test_design_faces.py (6), test_rails.py (2) |
 | M49 | 5 | test_design_faces.py (4), test_rails.py (1) |
 | M29 | 5 | test_design_elaborate.py (2), test_lang_p19_fluid_box.py (1), test_lang_parser.py (1), test_library_p49_stock.py (1) |
 | M30 | 9 | test_compile_store.py (2), test_design_elaborate.py (4), test_lang_p18_modules.py (1), test_lang_parser.py (2) |
@@ -460,7 +460,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | RL7 | 4 | test_rails.py (4) |
 | RL8 | 2 | test_rails.py (2) |
 | RL9 | 7 | test_rails.py (7) |
-| RL10 | 9 | test_rails.py (9) |
+| RL10 | 10 | test_rails.py (10) |
 | RL11 | 3 | test_rails.py (3) |
 | RL12 | 6 | test_rails.py (6) |
 | RL15 | 8 | test_oracle_trains.py (1), test_rails.py (7) |
@@ -622,7 +622,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_power_sources.py | 11 | 0 | Q4 Q6 Q10 Q11 | Q4 Q10 Q11 |
 | test_promises_g1_whole_cells.py | 11 | 0 | G1 G3 G23 M13 | G1 G5 G23 |
 | test_promises_n4_balance.py | 8 | 0 | N3 N4 | N3 N4 |
-| test_rails.py | 64 | 0 | B12 B17 G9 G26 I1 M14 M21 M46 M47 M48 M49 RL1 RL2 RL3 RL4 RL5 RL6 RL7 RL8 RL9 RL10 RL11 RL12 RL13 RL14 RL15 RL16 RL17 | RL1 RL2 RL3 RL4 RL5 RL6 RL7 RL8 RL9 RL10 RL11 RL12 RL13 RL14 RL15 |
+| test_rails.py | 65 | 0 | B12 B17 G9 G26 I1 M14 M21 M46 M47 M48 M49 RL1 RL2 RL3 RL4 RL5 RL6 RL7 RL8 RL9 RL10 RL11 RL12 RL13 RL14 RL15 RL16 RL17 | RL1 RL2 RL3 RL4 RL5 RL6 RL7 RL8 RL9 RL10 RL11 RL12 RL13 RL14 RL15 |
 | test_ratio.py | 18 | 0 | A2 F2 K24 M11 | A2 K24 M11 |
 | test_router_belt_only_module.py | 1 | 0 | M14 | M14 |
 | test_router_box.py | 1 | 0 | I1 M13 | I1 M13 M14 |

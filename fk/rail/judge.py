@@ -112,13 +112,17 @@ def _early(ways, at):
             worst = None
             for first, stood in _halts(ways, j):
                 far = sum(ways.pieces[k].length for _a, _b, k in stood)
-                shut = {(b.back, a.back) for a, b, _k in stood}
+                shut, long = set(), 0.0                 # what the shortest such train stands on: the last of it
+                for a, b, k in reversed(stood):
+                    if long < TRAIN:
+                        shut.add((b.back, a.back))
+                        long += ways.pieces[k].length
                 if far >= TRAIN and (worst is None or far > worst[0]) and j not in ways.reach(*others, shut=shut):
                     worst = far, first, stood[-1][1]
             if worst:
                 far, first, end = worst
                 out.append(Finding("stop-free-early", key, f"the game sends the next train to {key} once the last one is past the signal "
-                                   f"at {first.x},{first.y}, and a train of {far:.0f} tiles or less can then still stand on the one way in, "
+                                   f"at {first.x},{first.y}, and a train of {TRAIN} to {far:.0f} tiles can then still stand on the one way in, "
                                    f"before the signal at {end.x},{end.y}: the two can wait for each other for good (RL17)",
                                    step="judge", warning=True, advice="take the signals off the track between the stop and the place "
                                    "where trains can pass each other, or make the first a chain signal"))

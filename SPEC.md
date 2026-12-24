@@ -1772,4 +1772,4 @@ ports at an angle to their edge.
 - **RL17.** The game counts a train at its stop, and against the stop's limit, until the whole train has left the block of
   rails the stop is in, and no longer. So the track the toolkit lays to a stop is one block. Where a train that has left that
   block can still come to stand on the one way in to the stop, the next train is sent while it is in the way, and the two can
-  wait for each other for good: a warning names the stop, the two signals and the longest train that can stand there.
+  wait for each other for good: a warning names the stop, the two signals and how long a train can stand there.

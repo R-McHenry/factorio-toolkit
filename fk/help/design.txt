@@ -145,10 +145,13 @@ A module of your own is a box, its rail ports and what it owes:
   and Forks (off one track) have a branch on each side, opposite each other or apart; Ends parts one track in two.
 - Where trains wait decides how many can run. The least track for its traffic is a tree: groups of up to six stations, each
   on one track with nowhere to wait, and a stretch of road between the groups (examples/rails/tree.fk).
+- A wall of bricks carries more than a tree from about 20 stations on, for twice the track: roads that run across unbroken,
+  and side roads of one track between them with the stations on them (examples/rails/wall.fk). Branches and EndBoth are where
+  a side road goes on below a road, EndRight and EndLeft the corners. Leave 60 tiles from side road to side road.
 - The track to a stop is one block, however long. A signal half way along frees the stop for the next train too soon.
 - Rails you bring are a Literal. A port at an angle such as `ne` and raised rails are not supported yet.
 - examples/rails: network.fk is a T with three stations, sidings.fk a highway with side roads, tree.fk two groups of
-  six stations with one place to wait, ore.fk a mine and a smelter with ore going by train; SPEC.md part 21 says the rest.
+  six stations with one place to wait, wall.fk a wall of bricks, ore.fk a mine and a smelter with ore going by train; SPEC.md part 21 says the rest.
 
 Many of one: `row = Stack<cell=SmeltCell, recipe=iron-plate, ore=iron-ore, fuel=coal,
 out=iron-plate, n=7, along=p_out> @(-30, 12)`; row[0] is the first cell, row[-1] the last.
