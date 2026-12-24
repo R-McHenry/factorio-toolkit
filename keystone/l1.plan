@@ -10,7 +10,7 @@ upgrade @53,117 inserter fast-inserter
 upgrade @51,117 inserter fast-inserter
 upgrade @84,109 inserter fast-inserter
 upgrade @86,109 inserter fast-inserter
-paste out/ahead_m3.fkp @0,0 ghosts          # the mall stocks up for M3 from here on: an hour of belts and drills (make_ahead.py)
+paste out/ahead_r1.fkp @0,0 ghosts          # the mall stocks up for R1 from here on: an hour of belts and drills (make_ahead.py)
 [ decon 0,15,0,15                          # the gun works (make_m2.py), as early as it can be: a ring of guns is an hour of its work. Four provider chests of F1's yard, whose benches are gone
   decon 0,27,0,27
   decon -6,21,-6,21

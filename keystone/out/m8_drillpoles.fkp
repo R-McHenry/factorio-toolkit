@@ -37,6 +37,7 @@ w 0 copper p5 p6
 w 0 copper p12 p13
 w 0 copper p11 p10
 w 0 copper p17 p16
+w 0 copper p3 p4
 w 0 copper p17 p19
 w 0 copper p20 p18
 w 0 copper p5 p12
@@ -50,3 +51,5 @@ w 0 copper p25 p26
 w 0 copper p22 p23
 w 0 copper p26 p27
 w 0 copper p0 p1
+w 0 copper p11 p4
+w 0 copper p2 p6

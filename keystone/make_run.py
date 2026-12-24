@@ -19,7 +19,7 @@ def stage(name):
 def run(first, last):
     names = STAGES[STAGES.index(first):STAGES.index(last) + 1]; L, O, begin = [], [], None
     for n in names:
-        start, out, ons = stage(n); L.append(f"# ---- {n}")
+        start, out, ons = stage(n); ons = [o for o in ons if "_tour " not in o or not any("_tour " in x for x in O)]; L.append(f"# ---- {n}")
         if n == first: begin = start; L += out; O += [o.replace(f" and built sv_{start}", "") for o in ons]
         elif start == begin: L += out; O += [o.replace(f" and built sv_{start}", "") for o in ons]      # two stages from one save run side by side
         else: L += [f"[ when built sv_{start}", "  ("] + ["    " + l for l in out] + ["  )", "]"]; O += ons

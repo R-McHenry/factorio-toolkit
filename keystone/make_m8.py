@@ -18,7 +18,8 @@ if __name__ == "__main__":
     new = {(x, y): "medium-electric-pole" for y in (-90, -83, -76, -69) for x in (534, 541, 548, 555)} | {(383, -141): "medium-electric-pole"}
     hit = {c for x, y in new for c in [(x, y)]} & cells(read_layout(os.path.join(OUT, "m8_mine.fkp"))); print("  drill poles on something:", sorted(hit))
     allp = {**{p: n for p, n in have.items() if any(max(abs(p[0] - x), abs(p[1] - y)) <= 9 for x, y in new)}, **{p: n for p, n in new.items() if p not in have}}
-    key = {p: f"p{i}" for i, p in enumerate(sorted(allp))}; W = [(a, b) for a in new for b in allp if a != b and (b not in new or a < b) and ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** .5 <= 8.9]
+    key = {p: f"p{i}" for i, p in enumerate(sorted(allp))}; W = [(a, b) for a in new for b in allp if a != b and (b not in new or a < b) and ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** .5 <= 9]
+    W += [((525, -75), (525, -69)), ((525, -86), (534, -86))]      # two of the compile's own that it left alone
     # each wire once, and no more of them than joins everything
     seen = {p: p for p in allp}
     def top(p):

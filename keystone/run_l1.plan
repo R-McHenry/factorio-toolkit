@@ -11,7 +11,7 @@ upgrade @53,117 inserter fast-inserter
 upgrade @51,117 inserter fast-inserter
 upgrade @84,109 inserter fast-inserter
 upgrade @86,109 inserter fast-inserter
-paste out/ahead_m3.fkp @0,0 ghosts          # the mall stocks up for M3 from here on: an hour of belts and drills (make_ahead.py)
+paste out/ahead_r1.fkp @0,0 ghosts          # the mall stocks up for R1 from here on: an hour of belts and drills (make_ahead.py)
 [ decon 0,15,0,15                          # the gun works (make_m2.py), as early as it can be: a ring of guns is an hour of its work. Four provider chests of F1's yard, whose benches are gone
   decon 0,27,0,27
   decon -6,21,-6,21
@@ -52,6 +52,7 @@ paste out/ahead_m3.fkp @0,0 ghosts          # the mall stocks up for M3 from her
 [ when built sv_l1b
   (
     [ # ring: the guns round home, before anything else (written by make_raid.py): the first raid comes at 4.9 hours, and turrets are made from 4.5 on
+      when built r1_t
       paste out/guns12.fkp @312,-60 ghosts force
       paste out/guns12.fkp @266,-73 ghosts force
       game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
@@ -181,12 +182,16 @@ paste out/ahead_m3.fkp @0,0 ghosts          # the mall stocks up for M3 from her
     decon 142,57,142,57
     decon 6,21,6,21                             # two provider chests of F1's yard (M2 takes three others)
     decon 25,-6,25,-6
-    r1_f: paste out/r1_frame.fkp @0,0 ghosts
-    [ r1_p: paste out/r1_ports.fkp @0,0 ghosts
-      when built r1_p
+    [ at +20s                                  # these first and alone: behind a thousand other ghosts the copper belt stood cut for half an hour
       r1_t: paste out/r1_taps.fkp @0,0 ghosts
+      when built r1_t
+      r1_f: paste out/r1_frame.fkp @0,0 ghosts
+      r1_p: paste out/r1_ports.fkp @0,0 ghosts
+      when built r1_p
       r1_w: paste out/swarm_works.fkp @110,-52 ghosts
       r1_l: paste out/r1.fkp @0,0 ghosts
+      when built r1_l
+      paste out/ahead_m3.fkp @0,0 ghosts      # and the mall turns to M3's goods
       when built r1_w and built r1_f
       wire @121,-7 medium-electric-pole @122,-6 medium-electric-pole copper      # the works' own poles to the grid (written by make_r1.py)
       when built r1_w and built r1_l and built r1_t
@@ -271,102 +276,6 @@ paste out/ahead_m3.fkp @0,0 ghosts          # the mall stocks up for M3 from her
 # ---- m3
 [ when built sv_r1
   (
-    [ # guards: rounds for every turret that holds fewer than 12 (written by make_raid.py)
-      at +40m
-      game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=20 below=12
-      game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,-30,-71,-27 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,-6,-71,-3 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,18,-71,21 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,42,-71,45 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,66,-71,69 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,90,-71,93 firearm-magazine=20 below=12
-      game --file lua/arm.lua -72,113,-69,116 firearm-magazine=20 below=12
-      game --file lua/arm.lua -53,127,-50,130 firearm-magazine=20 below=12
-      game --file lua/arm.lua -33,141,-30,144 firearm-magazine=20 below=12
-      game --file lua/arm.lua -13,154,-10,157 firearm-magazine=20 below=12
-      game --file lua/arm.lua 8,165,11,168 firearm-magazine=20 below=12
-      game --file lua/arm.lua 30,176,33,179 firearm-magazine=20 below=12
-      game --file lua/arm.lua 54,178,57,181 firearm-magazine=20 below=12
-      game --file lua/arm.lua 77,180,80,183 firearm-magazine=20 below=12
-      game --file lua/arm.lua 101,182,104,185 firearm-magazine=20 below=12
-      game --file lua/arm.lua 125,184,128,187 firearm-magazine=20 below=12
-      game --file lua/arm.lua 149,190,152,193 firearm-magazine=20 below=12
-      game --file lua/arm.lua 163,189,166,192 firearm-magazine=20 below=12
-      game --file lua/arm.lua 197,187,200,190 firearm-magazine=20 below=12
-      game --file lua/arm.lua 217,176,220,179 firearm-magazine=20 below=12
-      game --file lua/arm.lua 233,161,236,164 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,143,247,146 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,116,247,119 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,90,247,93 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,68,247,71 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,44,247,47 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,19,247,22 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,-4,247,-1 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,-28,247,-25 firearm-magazine=20 below=12
-      game --file lua/arm.lua 234,-45,237,-42 firearm-magazine=20 below=12
-      game --file lua/arm.lua 212,-55,215,-52 firearm-magazine=20 below=12
-      game --file lua/arm.lua 193,-66,196,-63 firearm-magazine=20 below=12
-      game --file lua/arm.lua 166,-65,169,-62 firearm-magazine=20 below=12
-      game --file lua/arm.lua 142,-64,145,-61 firearm-magazine=20 below=12
-      game --file lua/arm.lua 118,-63,121,-60 firearm-magazine=20 below=12
-      game --file lua/arm.lua 94,-62,97,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 70,-62,73,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 46,-62,49,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 22,-62,25,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 0,-57,3,-54 firearm-magazine=20 below=12
-      game --file lua/arm.lua -14,-41,-11,-38 firearm-magazine=20 below=12
-      game --file lua/arm.lua -26,-28,-23,-25 firearm-magazine=20 below=12
-      game --file lua/arm.lua -49,-26,-46,-23 firearm-magazine=20 below=12
-      game --file lua/arm.lua -72,-29,-69,-26 firearm-magazine=20 below=12
-      at +25m
-      game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=20 below=12
-      game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,-30,-71,-27 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,-6,-71,-3 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,18,-71,21 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,42,-71,45 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,66,-71,69 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,90,-71,93 firearm-magazine=20 below=12
-      game --file lua/arm.lua -72,113,-69,116 firearm-magazine=20 below=12
-      game --file lua/arm.lua -53,127,-50,130 firearm-magazine=20 below=12
-      game --file lua/arm.lua -33,141,-30,144 firearm-magazine=20 below=12
-      game --file lua/arm.lua -13,154,-10,157 firearm-magazine=20 below=12
-      game --file lua/arm.lua 8,165,11,168 firearm-magazine=20 below=12
-      game --file lua/arm.lua 30,176,33,179 firearm-magazine=20 below=12
-      game --file lua/arm.lua 54,178,57,181 firearm-magazine=20 below=12
-      game --file lua/arm.lua 77,180,80,183 firearm-magazine=20 below=12
-      game --file lua/arm.lua 101,182,104,185 firearm-magazine=20 below=12
-      game --file lua/arm.lua 125,184,128,187 firearm-magazine=20 below=12
-      game --file lua/arm.lua 149,190,152,193 firearm-magazine=20 below=12
-      game --file lua/arm.lua 163,189,166,192 firearm-magazine=20 below=12
-      game --file lua/arm.lua 197,187,200,190 firearm-magazine=20 below=12
-      game --file lua/arm.lua 217,176,220,179 firearm-magazine=20 below=12
-      game --file lua/arm.lua 233,161,236,164 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,143,247,146 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,116,247,119 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,90,247,93 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,68,247,71 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,44,247,47 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,19,247,22 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,-4,247,-1 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,-28,247,-25 firearm-magazine=20 below=12
-      game --file lua/arm.lua 234,-45,237,-42 firearm-magazine=20 below=12
-      game --file lua/arm.lua 212,-55,215,-52 firearm-magazine=20 below=12
-      game --file lua/arm.lua 193,-66,196,-63 firearm-magazine=20 below=12
-      game --file lua/arm.lua 166,-65,169,-62 firearm-magazine=20 below=12
-      game --file lua/arm.lua 142,-64,145,-61 firearm-magazine=20 below=12
-      game --file lua/arm.lua 118,-63,121,-60 firearm-magazine=20 below=12
-      game --file lua/arm.lua 94,-62,97,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 70,-62,73,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 46,-62,49,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 22,-62,25,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 0,-57,3,-54 firearm-magazine=20 below=12
-      game --file lua/arm.lua -14,-41,-11,-38 firearm-magazine=20 below=12
-      game --file lua/arm.lua -26,-28,-23,-25 firearm-magazine=20 below=12
-      game --file lua/arm.lua -49,-26,-46,-23 firearm-magazine=20 below=12
-      game --file lua/arm.lua -72,-29,-69,-26 firearm-magazine=20 below=12
-    ]
     [ decon 92,111,92,112                     # the mall's iron end dripped onto its brick (l1.plan does this too)
       decon 92,114,92,115
       at +40s
@@ -523,131 +432,6 @@ paste out/ahead_m3.fkp @0,0 ghosts          # the mall stocks up for M3 from her
 # ---- m4
 [ when built sv_m3b
   (
-    [ # guards: rounds for every turret that holds fewer than 12 (written by make_raid.py)
-      game --file lua/arm.lua 563,-159,571,-153 firearm-magazine=20 below=12
-      game --file lua/arm.lua 563,-141,571,-135 firearm-magazine=20 below=12
-      game --file lua/arm.lua 561,-123,569,-117 firearm-magazine=20 below=12
-      game --file lua/arm.lua 543,-109,551,-103 firearm-magazine=20 below=12
-      game --file lua/arm.lua 529,-173,537,-167 firearm-magazine=20 below=12
-      game --file lua/arm.lua 507,-161,515,-155 firearm-magazine=20 below=12
-      game --file lua/arm.lua 363,-156,371,-150 firearm-magazine=20 below=12
-      game --file lua/arm.lua 391,-171,399,-165 firearm-magazine=20 below=12
-      game --file lua/arm.lua 421,-151,429,-145 firearm-magazine=20 below=12
-      game --file lua/arm.lua 379,-129,387,-123 firearm-magazine=20 below=12
-      game --file lua/arm.lua 395,-61,403,-55 firearm-magazine=20 below=12
-      game --file lua/arm.lua 453,-126,461,-120 firearm-magazine=20 below=12
-      game --file lua/arm.lua 501,-115,509,-109 firearm-magazine=20 below=12
-      game --file lua/arm.lua 351,-61,359,-55 firearm-magazine=20 below=12
-      game --file lua/arm.lua 355,-28,363,-22 firearm-magazine=20 below=12
-      game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=20 below=12
-      game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,-30,-71,-27 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,-6,-71,-3 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,18,-71,21 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,42,-71,45 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,66,-71,69 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,90,-71,93 firearm-magazine=20 below=12
-      game --file lua/arm.lua -72,113,-69,116 firearm-magazine=20 below=12
-      game --file lua/arm.lua -53,127,-50,130 firearm-magazine=20 below=12
-      game --file lua/arm.lua -33,141,-30,144 firearm-magazine=20 below=12
-      game --file lua/arm.lua -13,154,-10,157 firearm-magazine=20 below=12
-      game --file lua/arm.lua 8,165,11,168 firearm-magazine=20 below=12
-      game --file lua/arm.lua 30,176,33,179 firearm-magazine=20 below=12
-      game --file lua/arm.lua 54,178,57,181 firearm-magazine=20 below=12
-      game --file lua/arm.lua 77,180,80,183 firearm-magazine=20 below=12
-      game --file lua/arm.lua 101,182,104,185 firearm-magazine=20 below=12
-      game --file lua/arm.lua 125,184,128,187 firearm-magazine=20 below=12
-      game --file lua/arm.lua 149,190,152,193 firearm-magazine=20 below=12
-      game --file lua/arm.lua 163,189,166,192 firearm-magazine=20 below=12
-      game --file lua/arm.lua 197,187,200,190 firearm-magazine=20 below=12
-      game --file lua/arm.lua 217,176,220,179 firearm-magazine=20 below=12
-      game --file lua/arm.lua 233,161,236,164 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,143,247,146 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,116,247,119 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,90,247,93 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,68,247,71 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,44,247,47 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,19,247,22 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,-4,247,-1 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,-28,247,-25 firearm-magazine=20 below=12
-      game --file lua/arm.lua 234,-45,237,-42 firearm-magazine=20 below=12
-      game --file lua/arm.lua 212,-55,215,-52 firearm-magazine=20 below=12
-      game --file lua/arm.lua 193,-66,196,-63 firearm-magazine=20 below=12
-      game --file lua/arm.lua 166,-65,169,-62 firearm-magazine=20 below=12
-      game --file lua/arm.lua 142,-64,145,-61 firearm-magazine=20 below=12
-      game --file lua/arm.lua 118,-63,121,-60 firearm-magazine=20 below=12
-      game --file lua/arm.lua 94,-62,97,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 70,-62,73,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 46,-62,49,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 22,-62,25,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 0,-57,3,-54 firearm-magazine=20 below=12
-      game --file lua/arm.lua -14,-41,-11,-38 firearm-magazine=20 below=12
-      game --file lua/arm.lua -26,-28,-23,-25 firearm-magazine=20 below=12
-      game --file lua/arm.lua -49,-26,-46,-23 firearm-magazine=20 below=12
-      game --file lua/arm.lua -72,-29,-69,-26 firearm-magazine=20 below=12
-      at +25m
-      game --file lua/arm.lua 563,-159,571,-153 firearm-magazine=20 below=12
-      game --file lua/arm.lua 563,-141,571,-135 firearm-magazine=20 below=12
-      game --file lua/arm.lua 561,-123,569,-117 firearm-magazine=20 below=12
-      game --file lua/arm.lua 543,-109,551,-103 firearm-magazine=20 below=12
-      game --file lua/arm.lua 529,-173,537,-167 firearm-magazine=20 below=12
-      game --file lua/arm.lua 507,-161,515,-155 firearm-magazine=20 below=12
-      game --file lua/arm.lua 363,-156,371,-150 firearm-magazine=20 below=12
-      game --file lua/arm.lua 391,-171,399,-165 firearm-magazine=20 below=12
-      game --file lua/arm.lua 421,-151,429,-145 firearm-magazine=20 below=12
-      game --file lua/arm.lua 379,-129,387,-123 firearm-magazine=20 below=12
-      game --file lua/arm.lua 395,-61,403,-55 firearm-magazine=20 below=12
-      game --file lua/arm.lua 453,-126,461,-120 firearm-magazine=20 below=12
-      game --file lua/arm.lua 501,-115,509,-109 firearm-magazine=20 below=12
-      game --file lua/arm.lua 351,-61,359,-55 firearm-magazine=20 below=12
-      game --file lua/arm.lua 355,-28,363,-22 firearm-magazine=20 below=12
-      game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=20 below=12
-      game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,-30,-71,-27 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,-6,-71,-3 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,18,-71,21 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,42,-71,45 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,66,-71,69 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,90,-71,93 firearm-magazine=20 below=12
-      game --file lua/arm.lua -72,113,-69,116 firearm-magazine=20 below=12
-      game --file lua/arm.lua -53,127,-50,130 firearm-magazine=20 below=12
-      game --file lua/arm.lua -33,141,-30,144 firearm-magazine=20 below=12
-      game --file lua/arm.lua -13,154,-10,157 firearm-magazine=20 below=12
-      game --file lua/arm.lua 8,165,11,168 firearm-magazine=20 below=12
-      game --file lua/arm.lua 30,176,33,179 firearm-magazine=20 below=12
-      game --file lua/arm.lua 54,178,57,181 firearm-magazine=20 below=12
-      game --file lua/arm.lua 77,180,80,183 firearm-magazine=20 below=12
-      game --file lua/arm.lua 101,182,104,185 firearm-magazine=20 below=12
-      game --file lua/arm.lua 125,184,128,187 firearm-magazine=20 below=12
-      game --file lua/arm.lua 149,190,152,193 firearm-magazine=20 below=12
-      game --file lua/arm.lua 163,189,166,192 firearm-magazine=20 below=12
-      game --file lua/arm.lua 197,187,200,190 firearm-magazine=20 below=12
-      game --file lua/arm.lua 217,176,220,179 firearm-magazine=20 below=12
-      game --file lua/arm.lua 233,161,236,164 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,143,247,146 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,116,247,119 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,90,247,93 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,68,247,71 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,44,247,47 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,19,247,22 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,-4,247,-1 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,-28,247,-25 firearm-magazine=20 below=12
-      game --file lua/arm.lua 234,-45,237,-42 firearm-magazine=20 below=12
-      game --file lua/arm.lua 212,-55,215,-52 firearm-magazine=20 below=12
-      game --file lua/arm.lua 193,-66,196,-63 firearm-magazine=20 below=12
-      game --file lua/arm.lua 166,-65,169,-62 firearm-magazine=20 below=12
-      game --file lua/arm.lua 142,-64,145,-61 firearm-magazine=20 below=12
-      game --file lua/arm.lua 118,-63,121,-60 firearm-magazine=20 below=12
-      game --file lua/arm.lua 94,-62,97,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 70,-62,73,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 46,-62,49,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 22,-62,25,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 0,-57,3,-54 firearm-magazine=20 below=12
-      game --file lua/arm.lua -14,-41,-11,-38 firearm-magazine=20 below=12
-      game --file lua/arm.lua -26,-28,-23,-25 firearm-magazine=20 below=12
-      game --file lua/arm.lua -49,-26,-46,-23 firearm-magazine=20 below=12
-      game --file lua/arm.lua -72,-29,-69,-26 firearm-magazine=20 below=12
-    ]
     decon 163,57,163,57                       # for the coal's splitter
     paste out/m4_frame.fkp @0,0 ghosts force
     [ m4_r: paste out/m4_ports.fkp @0,0 ghosts force
@@ -752,131 +536,6 @@ paste out/ahead_m3.fkp @0,0 ghosts          # the mall stocks up for M3 from her
 # ---- m8
 [ when built sv_m4b
   (
-    [ # guards: rounds for every turret that holds fewer than 12 (written by make_raid.py)
-      game --file lua/arm.lua 563,-159,571,-153 firearm-magazine=20 below=12
-      game --file lua/arm.lua 563,-141,571,-135 firearm-magazine=20 below=12
-      game --file lua/arm.lua 561,-123,569,-117 firearm-magazine=20 below=12
-      game --file lua/arm.lua 543,-109,551,-103 firearm-magazine=20 below=12
-      game --file lua/arm.lua 529,-173,537,-167 firearm-magazine=20 below=12
-      game --file lua/arm.lua 507,-161,515,-155 firearm-magazine=20 below=12
-      game --file lua/arm.lua 363,-156,371,-150 firearm-magazine=20 below=12
-      game --file lua/arm.lua 391,-171,399,-165 firearm-magazine=20 below=12
-      game --file lua/arm.lua 421,-151,429,-145 firearm-magazine=20 below=12
-      game --file lua/arm.lua 379,-129,387,-123 firearm-magazine=20 below=12
-      game --file lua/arm.lua 395,-61,403,-55 firearm-magazine=20 below=12
-      game --file lua/arm.lua 453,-126,461,-120 firearm-magazine=20 below=12
-      game --file lua/arm.lua 501,-115,509,-109 firearm-magazine=20 below=12
-      game --file lua/arm.lua 351,-61,359,-55 firearm-magazine=20 below=12
-      game --file lua/arm.lua 355,-28,363,-22 firearm-magazine=20 below=12
-      game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=20 below=12
-      game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,-30,-71,-27 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,-6,-71,-3 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,18,-71,21 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,42,-71,45 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,66,-71,69 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,90,-71,93 firearm-magazine=20 below=12
-      game --file lua/arm.lua -72,113,-69,116 firearm-magazine=20 below=12
-      game --file lua/arm.lua -53,127,-50,130 firearm-magazine=20 below=12
-      game --file lua/arm.lua -33,141,-30,144 firearm-magazine=20 below=12
-      game --file lua/arm.lua -13,154,-10,157 firearm-magazine=20 below=12
-      game --file lua/arm.lua 8,165,11,168 firearm-magazine=20 below=12
-      game --file lua/arm.lua 30,176,33,179 firearm-magazine=20 below=12
-      game --file lua/arm.lua 54,178,57,181 firearm-magazine=20 below=12
-      game --file lua/arm.lua 77,180,80,183 firearm-magazine=20 below=12
-      game --file lua/arm.lua 101,182,104,185 firearm-magazine=20 below=12
-      game --file lua/arm.lua 125,184,128,187 firearm-magazine=20 below=12
-      game --file lua/arm.lua 149,190,152,193 firearm-magazine=20 below=12
-      game --file lua/arm.lua 163,189,166,192 firearm-magazine=20 below=12
-      game --file lua/arm.lua 197,187,200,190 firearm-magazine=20 below=12
-      game --file lua/arm.lua 217,176,220,179 firearm-magazine=20 below=12
-      game --file lua/arm.lua 233,161,236,164 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,143,247,146 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,116,247,119 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,90,247,93 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,68,247,71 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,44,247,47 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,19,247,22 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,-4,247,-1 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,-28,247,-25 firearm-magazine=20 below=12
-      game --file lua/arm.lua 234,-45,237,-42 firearm-magazine=20 below=12
-      game --file lua/arm.lua 212,-55,215,-52 firearm-magazine=20 below=12
-      game --file lua/arm.lua 193,-66,196,-63 firearm-magazine=20 below=12
-      game --file lua/arm.lua 166,-65,169,-62 firearm-magazine=20 below=12
-      game --file lua/arm.lua 142,-64,145,-61 firearm-magazine=20 below=12
-      game --file lua/arm.lua 118,-63,121,-60 firearm-magazine=20 below=12
-      game --file lua/arm.lua 94,-62,97,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 70,-62,73,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 46,-62,49,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 22,-62,25,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 0,-57,3,-54 firearm-magazine=20 below=12
-      game --file lua/arm.lua -14,-41,-11,-38 firearm-magazine=20 below=12
-      game --file lua/arm.lua -26,-28,-23,-25 firearm-magazine=20 below=12
-      game --file lua/arm.lua -49,-26,-46,-23 firearm-magazine=20 below=12
-      game --file lua/arm.lua -72,-29,-69,-26 firearm-magazine=20 below=12
-      at +25m
-      game --file lua/arm.lua 563,-159,571,-153 firearm-magazine=20 below=12
-      game --file lua/arm.lua 563,-141,571,-135 firearm-magazine=20 below=12
-      game --file lua/arm.lua 561,-123,569,-117 firearm-magazine=20 below=12
-      game --file lua/arm.lua 543,-109,551,-103 firearm-magazine=20 below=12
-      game --file lua/arm.lua 529,-173,537,-167 firearm-magazine=20 below=12
-      game --file lua/arm.lua 507,-161,515,-155 firearm-magazine=20 below=12
-      game --file lua/arm.lua 363,-156,371,-150 firearm-magazine=20 below=12
-      game --file lua/arm.lua 391,-171,399,-165 firearm-magazine=20 below=12
-      game --file lua/arm.lua 421,-151,429,-145 firearm-magazine=20 below=12
-      game --file lua/arm.lua 379,-129,387,-123 firearm-magazine=20 below=12
-      game --file lua/arm.lua 395,-61,403,-55 firearm-magazine=20 below=12
-      game --file lua/arm.lua 453,-126,461,-120 firearm-magazine=20 below=12
-      game --file lua/arm.lua 501,-115,509,-109 firearm-magazine=20 below=12
-      game --file lua/arm.lua 351,-61,359,-55 firearm-magazine=20 below=12
-      game --file lua/arm.lua 355,-28,363,-22 firearm-magazine=20 below=12
-      game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=20 below=12
-      game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,-30,-71,-27 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,-6,-71,-3 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,18,-71,21 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,42,-71,45 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,66,-71,69 firearm-magazine=20 below=12
-      game --file lua/arm.lua -74,90,-71,93 firearm-magazine=20 below=12
-      game --file lua/arm.lua -72,113,-69,116 firearm-magazine=20 below=12
-      game --file lua/arm.lua -53,127,-50,130 firearm-magazine=20 below=12
-      game --file lua/arm.lua -33,141,-30,144 firearm-magazine=20 below=12
-      game --file lua/arm.lua -13,154,-10,157 firearm-magazine=20 below=12
-      game --file lua/arm.lua 8,165,11,168 firearm-magazine=20 below=12
-      game --file lua/arm.lua 30,176,33,179 firearm-magazine=20 below=12
-      game --file lua/arm.lua 54,178,57,181 firearm-magazine=20 below=12
-      game --file lua/arm.lua 77,180,80,183 firearm-magazine=20 below=12
-      game --file lua/arm.lua 101,182,104,185 firearm-magazine=20 below=12
-      game --file lua/arm.lua 125,184,128,187 firearm-magazine=20 below=12
-      game --file lua/arm.lua 149,190,152,193 firearm-magazine=20 below=12
-      game --file lua/arm.lua 163,189,166,192 firearm-magazine=20 below=12
-      game --file lua/arm.lua 197,187,200,190 firearm-magazine=20 below=12
-      game --file lua/arm.lua 217,176,220,179 firearm-magazine=20 below=12
-      game --file lua/arm.lua 233,161,236,164 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,143,247,146 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,116,247,119 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,90,247,93 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,68,247,71 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,44,247,47 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,19,247,22 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,-4,247,-1 firearm-magazine=20 below=12
-      game --file lua/arm.lua 244,-28,247,-25 firearm-magazine=20 below=12
-      game --file lua/arm.lua 234,-45,237,-42 firearm-magazine=20 below=12
-      game --file lua/arm.lua 212,-55,215,-52 firearm-magazine=20 below=12
-      game --file lua/arm.lua 193,-66,196,-63 firearm-magazine=20 below=12
-      game --file lua/arm.lua 166,-65,169,-62 firearm-magazine=20 below=12
-      game --file lua/arm.lua 142,-64,145,-61 firearm-magazine=20 below=12
-      game --file lua/arm.lua 118,-63,121,-60 firearm-magazine=20 below=12
-      game --file lua/arm.lua 94,-62,97,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 70,-62,73,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 46,-62,49,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 22,-62,25,-59 firearm-magazine=20 below=12
-      game --file lua/arm.lua 0,-57,3,-54 firearm-magazine=20 below=12
-      game --file lua/arm.lua -14,-41,-11,-38 firearm-magazine=20 below=12
-      game --file lua/arm.lua -26,-28,-23,-25 firearm-magazine=20 below=12
-      game --file lua/arm.lua -49,-26,-46,-23 firearm-magazine=20 below=12
-      game --file lua/arm.lua -72,-29,-69,-26 firearm-magazine=20 below=12
-    ]
     decon 506,-142,506,-142                    # for the splitter into M3's copper ore
     paste out/m8_frame.fkp @0,0 ghosts force
     [ m8_l: paste out/m8_trunk.fkp @0,0 ghosts force
@@ -1020,6 +679,7 @@ on l1_more when research weapon-shooting-speed-1 do research physical-projectile
 on r1_keep repeat 1m when alert no-research and built sv_l1b do research concrete flammables low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining
 on r1_guns when research research-speed-2 and built sv_l1b do research weapon-shooting-speed-1 physical-projectile-damage-1 weapon-shooting-speed-2      # the raid's, before the rocket's; the queue holds seven
 on r1_more when research weapon-shooting-speed-1 and built sv_l1b do research physical-projectile-damage-2 mining-productivity-1
+on r1_tour repeat 20m when time > 330m and built sv_l1b do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=20 below=12      # a round of all guards as long as the run lasts: whoever holds fewer than 12 gets more
 on arms_keep repeat 1m when alert no-research and built sv_r1 do research research-speed-3 low-density-structure processing-unit
 on m3_more when research weapon-shooting-speed-1 and built sv_r1 do research physical-projectile-damage-2 mining-productivity-1
 on m3_keep repeat 1m when alert no-research and built sv_r1 do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3 solar-energy

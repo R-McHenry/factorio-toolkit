@@ -181,4 +181,5 @@ on keep repeat 1m when alert no-research do research space-platform-thruster pla
 on upv repeat 10m when done foldv and stands radar < 1 do game --file spider.lua launch x=286 y=178 platform=swallow
 on downv repeat 10m when done latev and stands radar < 1 do game --file spider.lua drop platform=swallow x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=220 firearm-magazine=2700
 on landv repeat 1m when done latev and stands radar < 1 do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
+on tour repeat 20m when time > 330m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=20 below=12      # a round of all guards as long as the run lasts: whoever holds fewer than 12 gets more
 end +600m

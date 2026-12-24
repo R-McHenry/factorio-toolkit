@@ -2,6 +2,7 @@
 # Its advanced refinery takes over F6's oil: the three wells give 20 crude a second, which basic refining makes into gas for 14 blue packs a minute, and cracking into twice that. F6's three basic refineries come out.
 from l1b
 [ # ring: the guns round home, before anything else (written by make_raid.py): the first raid comes at 4.9 hours, and turrets are made from 4.5 on
+  when built t
   paste out/guns12.fkp @312,-60 ghosts force
   paste out/guns12.fkp @266,-73 ghosts force
   game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
@@ -131,12 +132,16 @@ decon 28,34,28,34
 decon 142,57,142,57
 decon 6,21,6,21                             # two provider chests of F1's yard (M2 takes three others)
 decon 25,-6,25,-6
-f: paste out/r1_frame.fkp @0,0 ghosts
-[ p: paste out/r1_ports.fkp @0,0 ghosts
-  when built p
+[ at +20s                                  # these first and alone: behind a thousand other ghosts the copper belt stood cut for half an hour
   t: paste out/r1_taps.fkp @0,0 ghosts
+  when built t
+  f: paste out/r1_frame.fkp @0,0 ghosts
+  p: paste out/r1_ports.fkp @0,0 ghosts
+  when built p
   w: paste out/swarm_works.fkp @110,-52 ghosts
   l: paste out/r1.fkp @0,0 ghosts
+  when built l
+  paste out/ahead_m3.fkp @0,0 ghosts      # and the mall turns to M3's goods
   when built w and built f
   wire @121,-7 medium-electric-pole @122,-6 medium-electric-pole copper      # the works' own poles to the grid (written by make_r1.py)
   when built w and built l and built t
@@ -153,4 +158,5 @@ f: paste out/r1_frame.fkp @0,0 ghosts
 on keep repeat 1m when alert no-research do research concrete flammables low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining
 on guns when research research-speed-2 do research weapon-shooting-speed-1 physical-projectile-damage-1 weapon-shooting-speed-2      # the raid's, before the rocket's; the queue holds seven
 on more when research weapon-shooting-speed-1 do research physical-projectile-damage-2 mining-productivity-1
+on tour repeat 20m when time > 330m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=20 below=12      # a round of all guards as long as the run lasts: whoever holds fewer than 12 gets more
 end +100m
