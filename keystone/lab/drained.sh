@@ -9,5 +9,5 @@ python3.12 -m fk sim load $save --folder $B | tail -1
 python3.12 -m fk game --file keystone/lua/drain.lua "$@" --sim --folder $B
 printf '[ at +%sm\n  warn "measured"\n]\nend +%sm\n' "$min" "$((min + 1))" > $B/drain.plan
 python3.12 -m fk sim play $B/drain.plan --fresh --folder $B > $B/drain.out 2>&1 || tail -3 $B/drain.out
-python3.12 -m fk sim table $B/plays/drain.jsonl --items $items | grep "^0h\|^  *time\|^time" | cut -c1-140 | tail -8
+python3.12 -m fk sim table $B/plays/drain.jsonl --items $items | grep "^[0-9]h\|^  *time\|^time" | cut -c1-140 | tail -8
 python3.12 -m fk alerts --sim --folder $B | cut -c1-200

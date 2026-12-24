@@ -8,5 +8,5 @@ python3.12 -m fk paste .game/mod/shelf-n$n.fkp @$at $G | tail -2 | cut -c1-200
 python3.12 -m fk game --file keystone/lua/shelfbench.lua feed $at $n $ore $G
 python3.12 -m fk game --file keystone/lua/drain.lua $((x + 3 * n)),$((y + 6)) $G
 printf '[ at +9m\n  warn "measured"\n]\nend +10m\n' > $B/m.plan; python3.12 -m fk sim play $B/m.plan --fresh --folder $B > $B/m.out 2>&1 || tail -2 $B/m.out
-python3.12 -m fk sim table $B/plays/m.jsonl --items $plate,coal | grep "^0h" | cut -c1-80 | tail -5
+python3.12 -m fk sim table $B/plays/m.jsonl --items $plate,coal | grep "^[0-9]h" | cut -c1-80 | tail -5
 python3.12 -m fk inspect $x,$((y+3)),$((x+3*n)),$((y+4)) $G | grep furnace | sed 's/.*furnace N \([a-z_]*\).*/\1/' | sort | uniq -c; python3.12 -m fk sim stop --folder $B > /dev/null

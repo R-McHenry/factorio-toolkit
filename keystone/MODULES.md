@@ -6,11 +6,13 @@ One line each. **Finished** means: stands anywhere, ports and rates written, par
 |---|---|---|---|
 | Bench | `opening.fk` | one maker on a side of a robot-fed chest, stopping at a stock | parameters yes; no ports by design (robots serve it); shown only inside F1 |
 | PitPair | `opening.fk` | two burner drills over two furnaces, 30 plates a minute | parameters yes; shown only inside F1 |
-| **Shelf**<ore, plate, n> | `modules/shelf.fk` | a field smelts where it lies: n drills into n stone furnaces on one belt, coal in west, plates out east | **finished** at n = 5 and 10: 94 and 188 plates a minute measured (93.75 and 187.5 worked out), at 37,-143 and -103,-61. Test: `modules/tests/shelf.fk`, `lab/modcheck.py`, `lab/modbench.sh`. Copper goes by the same recipe time; not benched |
+| **Shelf**<ore, plate, n> | `modules/shelf.fk` | a field smelts where it lies: n drills into n stone furnaces on one belt, coal in west, plates out east | **finished** at n = 5 and 10: 94 and 188 plates a minute measured (93.75 and 187.5 worked out), at 37,-143 and -103,-61. Test: `modules/tests/shelf.fk`, `lab/modcheck.py`, `lab/modbench.sh`. In F4, copper at 5 and 6 and iron at 10 together: 375 iron and 206 copper, as worked out |
 | **Tap**<item, limit> | `modules/store.fk` | a belt passes; a hand takes from it into the robots' stock, to a limit | **finished**: with a limit of 100 it rested at 122 and then held the stock at 98 to 100. Test: `modules/tests/store.fk` |
 | FromStock<item, per_s, count> | `modules/store.fk` | a robot-filled chest onto a belt, one item | works in the same test; its top rate (0.83 a second, one hand) not measured by itself |
-| **FirstMall** | `modules/mall.fk`, written by `modules/make_malls.py` | basic building goods from iron and copper plates, each to a limit; the products are a table | **finished**: alone on bare ground at -103,-61 every limit was met by 50 minutes, labs last; and in the chain from the kit. Its iron hands were its brake (150 plates a minute); now fast ones, that version is being measured |
-| RedGreen<m> | `modules/redgreen.fk` | red and green packs from iron and copper plates, asked for 30 of each a minute | compiles complete; its bench (`lab/rgbench.sh`) is playing |
+| **FirstMall** | `modules/mall.fk`, written by `modules/make_malls.py` | basic building goods from iron and copper plates, each to a limit; the products are a table | **finished**: alone on bare ground at -103,-61 every limit was met by 50 minutes, labs last; and in the chain from the kit. With fast iron hands every limit is met by 30 minutes |
+| **RedGreen**<m> | `modules/redgreen.fk` | red and green packs from iron and copper plates | **finished**: 30 and 30 a minute, steady for 7 minutes, at -120,-130. Test: `modules/tests/redgreen.fk`, `lab/rgbench.sh` |
+| LabRow<p1, p2, n, use> | `modules/labs.fk` | labs on one belt of two packs | compiles complete at 12; its proof is F4's play |
+| SmeltRow<makes, from, n> | `modules/smelt.fk` | furnaces on a belt with coal: steel, or plates from ore | compiles complete at 8 and 16; benches playing |
 | Reader, Board, Inside, Outside | `modules/loop.fk` | the pieces a mall is written from | parts of FirstMall, not used alone |
 | Bench, PitPair | `opening.fk` | the opening's robot-fed makers and burner pits | scaffolding of F1; shown only there |
 

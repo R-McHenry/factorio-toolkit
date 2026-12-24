@@ -1,0 +1,12 @@
+# SmeltRow: n stone furnaces on a belt that brings `from` on one lane and coal on the other; what they make leaves on a belt of its own.
+#   from, coal  in,  west side, the upper belt, a lane each      steel: 0.3125 iron a second for each furnace; plates: 0.3125 ore
+#   out         out, east side, the lower belt                   steel: 0.0625 a second for each furnace; plates: 0.3125
+import SmeltCell from "rows.fk"
+module SmeltRow<makes, from, n = 8> box (-1, -3) (2 * $n - 2, 2) {
+  row = Stack<cell=SmeltCell, recipe=$makes, ore=$from, fuel=coal, out=$makes, n=$n, along=p_out> @(0, 0)
+  port from, coal: in $from | coal @(-1, -3, w)
+  port out: out $makes @(2 * $n - 2, 2, e)
+  net f: from -> row[0].ore_in
+  net c: coal -> row[0].fuel_in
+  net p: row[-1].p_out -> out
+}

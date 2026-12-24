@@ -1,0 +1,9 @@
+import SmeltRow from "../smelt.fk"
+param n = 8
+s = SmeltRow<makes=steel-plate, from=iron-plate, n=$n> @(0, 0)
+port iron: in iron-plate @(-8, -3, w) rate=(0.3125 * $n)/s
+port coal: in coal @(-8, 1, w) rate=0.5/s
+port out: out steel-plate @(2 * $n - 2, 2, e)
+net a: iron -> s.from
+net b: coal -> s.coal
+net c: s.out -> out
