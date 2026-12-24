@@ -53,7 +53,7 @@ if MODE == 'entities' then
       r.energy = e
       r.circuit_reach = m(p, 'get_max_circuit_wire_distance')
       r.crafting_speed = m(p, 'get_crafting_speed')
-      local rs = g(p, 'researching_speed')
+      local rs = m(p, 'get_researching_speed') or g(p, 'researching_speed')
       if r.crafting_speed or rs then
         local by = {}
         for qn, _ in pairs(prototypes.quality) do
@@ -91,7 +91,7 @@ if MODE == 'entities' then
       r.target_temperature = g(p, 'target_temperature') r.maximum_temperature = g(p, 'maximum_temperature')
       r.fluid_usage_per_tick = g(p, 'fluid_usage_per_tick') or m(p, 'get_fluid_usage_per_tick')
       r.neighbour_bonus = g(p, 'neighbour_bonus')
-      r.researching_speed = g(p, 'researching_speed')
+      r.researching_speed = rs
       rows[#rows + 1] = r
     end
   end

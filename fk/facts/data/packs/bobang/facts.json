@@ -5778,6 +5778,7 @@
    "energy_w": 75000,
    "drain_w": 0,
    "priority": "secondary-input",
+   "researching_speed": 2,
    "module_slots": 4,
    "allowed_effects": [
     "consumption",
@@ -5800,6 +5801,7 @@
    "energy_w": 75000,
    "drain_w": 0,
    "priority": "secondary-input",
+   "researching_speed": 1.5,
    "module_slots": 3,
    "allowed_effects": [
     "consumption",
@@ -7457,6 +7459,7 @@
    "energy_w": 60000,
    "drain_w": 0,
    "priority": "secondary-input",
+   "researching_speed": 1,
    "module_slots": 2,
    "allowed_effects": [
     "consumption",

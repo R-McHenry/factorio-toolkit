@@ -5821,3 +5821,27 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
   for a late factory, most of them a hair apart; the cheapest over a grid of prices, thinned to 2%, gives one to six.
 - **Prices of better qualities** are the plain loop at the last step. A factory that rolls quality in its intermediates pays less.
 - The version is `0.5.0.dev0+work`: saved results are keyed on it, and asks round beacons of a quality are other figures now.
+
+## A plan over time (`scripts/timeplan`)
+
+- **A script, not a command of the core** (R5): it reads the facts, technologies and `machine_work` through `fk.api`. The solver
+  (`highspy`, with `numpy` and `scipy`) is imported only when it plans; without it a line says what to install. The state files, the
+  needs of a goal, the audit and the table need none.
+- **The order of the technologies is found from the goal.** Each gets a step of its own, sorted by how far down its longest chain
+  of prerequisites ends (each link weighs 0.5 + 0.35 log10 of its packs). With the lengths of the steps free only the order
+  matters. Several in one step, by layers, gave 67 minutes for a rocket where this gives 55 in about as many steps; moving
+  `automation` two steps forward was worth ten minutes there.
+- **Lengths** are found by a trust region over linear programs. A debt (a technology not paid for in its step, a goal not met) is
+  priced a little above what it would really take. At five hundred minutes a technology no plan with a small debt was a step on
+  and the lengths crept: 127 minutes after 37 solves, where this price was at 75 after 26.
+- **Prices of modules and beacons are read from the program with free lengths.** With the lengths held and the goal met, time has no price and
+  every module looks worthless. The objective is in thousandths of a minute, or the solver rounds an iron plate away.
+- **A drill stays on its ore**; a machine that crafts may change its recipe for nothing. A hand-fed drill or furnace takes a
+  twentieth of the player's time.
+- **An inserter better than the first moves nothing before its technology.** The audit found the program feeding machines with fast
+  inserters nobody had. It also found the last thousandths of a machine lost in writing the plan down.
+- **Carrying is on by itself**: 0 minutes for a rocket, 15 of 126 for 20,000 processing units.
+- **Checked against the older plans.** The base game alone (facts read without Space Age), a rocket of 100 parts, half a second a
+  thing: 79.6 minutes, where the plans it grew from had 89.9 after a long search. Part of that is their rocket silo at 3.99 MW.
+- **Whole machines, places and travel are not in it.** Nor quality, recycling, nuclear power (the kit's plant counts as power that is
+  there) and other planets.

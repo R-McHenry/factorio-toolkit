@@ -141,6 +141,80 @@ THING=RAW] [--json FILE]`. Example (`python -m scripts.ways processing-unit --sc
       from 100 h: assembling-machine-2@uncommon, 2 productivity@rare
       from 300 h: assembling-machine-2@rare, 2 productivity@rare
 
+**timeplan** (what to build next, and when the goal is met). `python -m scripts.timeplan rocket-part=100`
+finds a plan over time: which technologies at which minute, how many machines of each kind on what,
+what to put down and what to do by hand, until the goal is in store. The goal is items
+(`processing-unit=20000`, several with commas) or a technology's name. It needs a solver, which the
+toolkit does not: `pip install highspy numpy scipy`.
+
+- **Where it starts** (`--from`): `bare` (a new character), `kit` (the kickoff kit, its nuclear plant
+  taken as built), a state file, or a reading of a game (`fk read -o FILE`) with what is researched
+  (`--science logistic`, `--tech automation-2,...`), which a reading does not say. In a running game this
+  prints it: `fk game 'local t={} for n,x in pairs(game.forces.player.technologies) do if x.researched
+  then t[#t+1]=n end end rcon.print(table.concat(t,","))'`. A state file holds `machines:`, `stock:`,
+  `technologies:`, `science:` and `power:` (`scripts/timeplan/state.py` shows one).
+- **What it may use** (`--allow modules,beacons,machines,research`, all of them unless said): beyond what
+  the goal needs, technologies for faster machines, modules, beacons, faster labs and richer drills come
+  in where they pay. The cheap ones start in the plan and are left out one by one where the plan is no
+  longer without them; `--search SECONDS` tries the rest, and other orders. `--without NAME,...` does
+  without a recipe, machine or technology.
+- **The kind of run** (`--place`): seconds of the player's time for each thing put down (0.5; `none`).
+- **What it takes for granted**, said with every plan: machines are real numbers, nothing has a place,
+  things are where they are wanted at once but for the belts that carry them (each item once, the mean
+  way from the middle of a factory that size; `--no-carry` leaves that out), ore and oil never run
+  out, no enemies. Beside a machine go its inserters, belts and poles; a drill stays on its ore. So a
+  plan is a pace to steer by and a list of what comes next. Quality, recycling, nuclear power built by
+  the plan and other planets are left out.
+- **What is shown holds.** `scripts/timeplan/audit.py` replays every plan from the game's facts without
+  the program that found it: stocks, power, fuel, machines at work against those that stand, every
+  technology's science, the player's time. A plan that breaks a rule is refused with the rule's name.
+- From Python: `plan(goal, state, place=, allow=, without=, seconds=, search=)` gives a `Timetable`
+  (`minutes`, `lines`, `data`, `write(path)`); `bare()`, `kit()`, `read(path)`, `of_reading(reading,
+  science=)` give states.
+
+Found on a shared machine with one solver thread (`--seconds 90`): 100 rocket parts from a bare
+character after 52:40, in 121 s; the rocket silo researched from the kit after 25:19, in 108 s; 20,000
+processing units after 2:05:41, in 122 s; 500 logistic science with Bob's and Angel's mods
+(`FK_PACK=bobang`) after 26:27, in 99 s; the example below in 20 s.
+Example, the first lines of `python -m scripts.timeplan chemical-science-pack=1000 --from here.txt`, from
+48 stone furnaces, 24 assembling machines 1, 54 electric drills, 20 steam engines and 10 labs:
+
+    1,000 chemical-science-pack: done after 18:16 (1,720 things put down, 8 technologies)
+      from here.txt; each thing put down takes 0.5 s of the player's time; found in 20 s and checked step by step against
+          the game's facts; more time finds better plans (--search SECONDS)
+      assumes machines are real numbers, nothing has a place, things are where they are wanted at once but for the belts
+             that carry them, ore and oil never run out, no enemies; beside a machine go its inserters, belts and poles;
+             an oil well gives 20 crude oil a second
+      takes your 54 electric-mining-drill to stand on iron-ore (32), coal (12), copper-ore (8.6), stone (2.3)
+
+    build next
+         0:00 to    0:17 put down 16 inserter, 2.5 stone-furnace, 0.5 lab; by hand craft iron-gear-wheel, craft
+                        copper-cable, craft electronic-circuit, craft stone-furnace
+         0:17 to    1:05 learn steel-axe; put down 10 stone-furnace, 10 lab; by hand craft electronic-circuit, craft lab,
+                        craft stone-furnace
+         1:05 to    1:52 learn fast-inserter; put down 13 stone-furnace, 5.7 lab, 5 fast-inserter; by hand craft
+                        electronic-circuit, craft lab, craft stone-furnace, craft fast-inserter
+         1:52 to    3:00 put down 17 electric-mining-drill on iron-ore, 12 electric-mining-drill on copper-ore, 7.7
+                        electric-mining-drill on coal, 4.4 stone-furnace; by hand craft electronic-circuit
+
+    timetable: l learned (when), + put down, = at work at the end of the stretch: what is made and by how many machines
+         0:00 to    1:52 l steel-axe (0:17), fast-inserter (1:05)
+                         + 26 stone-furnace, 17 lab, 16 inserter, 5 fast-inserter
+                         = iron-plate: 45 stone-furnace; iron-ore: 32 electric-mining-drill; research: 21 lab;
+                          automation-science-pack: 16 assembling-machine-1; coal: 12 electric-mining-drill; copper-ore:
+                          8.6 electric-mining-drill; steel-plate: 8.1 stone-furnace; copper-plate: 7.5 stone-furnace;
+                          iron-gear-wheel: 3.4 assembling-machine-1; copper-cable: 3.1 assembling-machine-1; 3 more things
+         1:52 to    4:32 l oil-gathering (3:00), oil-processing (3:31)
+                         + 18 electric-mining-drill on iron-ore, 13 electric-mining-drill on copper-ore, 8.7
+                          electric-mining-drill on coal, 7 assembling-machine-2, 6.3 stone-furnace, 5.1 oil-refinery, 4.8
+                          pumpjack, 1.1 fast-inserter, 0.5 lab
+                         = iron-plate: 58 stone-furnace; iron-ore: 49 electric-mining-drill; research: 27 lab; copper-ore:
+                          21 electric-mining-drill; coal: 20 electric-mining-drill; copper-plate: 13 stone-furnace;
+                          logistic-science-pack: 8.1 assembling-machine-1 + 1.3 assembling-machine-2; steel-plate: 5.5
+                          stone-furnace; copper-cable: 3.8 assembling-machine-1; iron-gear-wheel: 3.3
+                          assembling-machine-1; 11 more things
+          ...
+
 **capital** (the prototype's `capital.score`). `score(reads)` prices each capital read a plan's
 record carries (`fk.api.capital_reads(record)`, pass 51: raw counts taken while the plan runs)
 with `bill.item_value` and sorts it into the prototype's buckets: working (production entities

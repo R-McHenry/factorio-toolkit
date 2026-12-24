@@ -10,6 +10,11 @@ fk help tools: calls that answer questions before you build
                                      from what those science packs open: the few worth having, what
                                      each makes, draws, costs and takes in ground, and the cheapest
 
+    python -m scripts.timeplan rocket-part=100       what to build next and when the goal is met: a
+    python -m scripts.timeplan rocket-silo --from here.txt    plan over time, from a bare character,
+                                     the kit, a file of what stands or a reading. It needs a solver:
+                                     pip install highspy numpy scipy
+
     from fk.api import (ratio, rate_plan, technologies, tech_cost, read_layout, Catalog,
                         machine_work)
     r = ratio("iron-gear-wheel", 5, machines={"crafting": "assembling-machine-1"})

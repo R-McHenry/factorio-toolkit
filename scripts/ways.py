@@ -425,6 +425,14 @@ def layouts(w, h, beacon) -> list:
             (RING, alone, float(alone))]
 
 
+def together(reach, beacon) -> float:
+    """What ``reach`` beacons on one machine come to: each its strength, shared among them. Where
+    the count is not whole (a row in which some machines have one more), the mean of the two."""
+    lo = int(reach)
+    whole = lambda n: n * beacon_share(n, beacon) * beacon_strength(beacon)
+    return whole(lo) + ((reach - lo) * (whole(lo + 1) - whole(lo)) if reach > lo else 0.0)
+
+
 # -- the ways ------------------------------------------------------------------------------------------------
 
 @dataclasses.dataclass(frozen=True)
@@ -669,12 +677,7 @@ def _around(h, m, w, hgt, slots, price) -> list:
             v <= 0 or e in (row.get("allowed_effects") or ()) for e, v in module_effects(k).items())],
             price).values() for m in ms]
         for lay, reach, share in layouts(w, hgt, name)[1:]:
-            lo = int(reach)
-            part = beacon_share(lo, name)
-            if reach > lo:                      # a row where some machines have one more than others
-                part = (part * lo * (lo + 1 - reach)
-                        + beacon_share(lo + 1, name) * (lo + 1) * (reach - lo)) / reach
-            f = reach * part * beacon_strength(b) * n
+            f = together(reach, b) * n
             for k in mods:
                 e = module_effects(k)
                 out.append((lay, reach, share, b, f * e.get("speed", 0.0), f * e.get("consumption", 0.0),

@@ -8,10 +8,10 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 206 |
-| Tests | 2322 |
+| Test files | 207 |
+| Tests | 2349 |
 | Of them xfail | 1 |
-| Tests naming no id | 52 |
+| Tests naming no id | 78 |
 | Promises in SPEC.md | 313 |
 | Promises a test names | 302 |
 | Promises no test names | 11 |
@@ -29,7 +29,7 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 | 7. What stands | 7 | 7 | 0 | 66 |
 | 8. Sharing a belt | 4 | 4 | 0 | 50 |
 | 9. Reuse | 6 | 6 | 0 | 43 |
-| 10. The make script | 33 | 30 | 3 | 250 |
+| 10. The make script | 33 | 30 | 3 | 251 |
 | 11. Default policies | 2 | 2 | 0 | 56 |
 | 12. The corpus | 7 | 7 | 0 | 108 |
 | 13. The layout and the game | 11 | 11 | 0 | 209 |
@@ -198,7 +198,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | B15 | 5 | test_compile_context.py (2), test_compile_p26_promises.py (1), test_compile_p29_patch_targets.py (2) |
 | B16 | 13 | test_api_paths.py (1), test_compile_p29_patch_targets.py (1), test_design_elaborate.py (1), test_design_p52_remove.py (1), test_design_power_search_edit.py (8), test_picture_p26.py (1) |
 | B17 | 10 | test_compile_p29_patch_targets.py (1), test_compile_store.py (9) |
-| B18 | 20 | test_api_p63_platform.py (1), test_circuits_p33_ride.py (1), test_compile_api.py (11), test_facts_p30_cliffs_pumps.py (1), test_planner_upgrade.py (1), test_runner_pass_views.py (1), test_scripts_p50_imports.py (2), test_terrain_p29_cliffs.py (2) |
+| B18 | 21 | test_api_p63_platform.py (1), test_circuits_p33_ride.py (1), test_compile_api.py (11), test_facts_p30_cliffs_pumps.py (1), test_planner_upgrade.py (1), test_runner_pass_views.py (1), test_scripts_p50_imports.py (3), test_terrain_p29_cliffs.py (2) |
 | B19 | 6 | test_compile_store.py (2), test_design_p52_remove.py (1), test_design_power_search_edit.py (2), test_router_calls.py (1) |
 | B20 | 9 | test_compile_api.py (2), test_compile_context.py (4), test_compile_p29_patch_targets.py (1), test_compile_store.py (1), test_design_p29_seeds_add_net.py (1) |
 | B21 | 7 | test_compile_api.py (1), test_compile_context.py (6) |
@@ -672,8 +672,9 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_runner_pass_table.py | 18 | 0 | K7 K9 K19 K21 K22 K27 K28 X16 | K7 K27 K28 |
 | test_runner_pass_views.py | 11 | 0 | B18 K21 X1 X2 | X1 X2 |
 | test_s7_patch_seed.py | 9 | 0 | S7 | B12 S3 S4 S7 |
-| test_scripts_p50_imports.py | 2 | 0 | B18 | B18 |
+| test_scripts_p50_imports.py | 3 | 0 | B18 | B18 |
 | test_scripts_p50_recipes.py | 19 | 0 | B9 B12 B13 G26 K19 | - |
+| test_scripts_timeplan.py | 26 | 0 | - | - |
 | test_scripts_ways.py | 16 | 0 | A2 F3 | A2 |
 | test_server_state.py | 8 | 0 | K10 | - |
 | test_sushi.py | 27 | 0 | G14 J8 M32 M33 M34 M35 N7 N8 N9 N10 N11 N12 N13 | J8 M32 M33 M34 M35 N7 N8 N9 N10 N11 N12 N13 |
@@ -694,6 +695,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 - test_planner_play_items.py: `Defence.test_the_defence_modules_lay_their_turrets_and_mines`
 - test_router_obstacles.py: `RouterObstacles.test_blocked_allows_underground_tunnel`, `RouterObstacles.test_no_underground_blocks_tunnel_through_tile`, `RouterObstacles.test_ug_ends_avoids_combining_with_existing_underground`
 - test_scripts_p50_recipes.py: `NetEdit.test_card0035_the_undos_and_rename_leave_nothing`, `Bill.test_capital_values_are_the_prototypes`, `Bill.test_bill_added_and_filters`, `Bill.test_card0036_the_default_rules_are_todays_figures_and_are_printed`, `Bill.test_card0036_a_passed_rule_changes_the_figure_and_the_line`, `Bill.test_tech_total_leaves_out_what_is_researched`, `Quality.test_the_loop_is_the_prototypes`, `Quality.test_card0035_the_loop_runs_on_the_apis_quality_facts`
+- test_scripts_timeplan.py: `Needs.test_what_a_goal_needs_researched`, `Needs.test_what_is_known_is_not_needed_again`, `Needs.test_the_world_of_a_goal_grows_no_further_than_it_must`, `Needs.test_what_cannot_be_made_is_said`, `Needs.test_goals_as_written`, `States.test_a_state_from_text_and_json`, `States.test_a_mistake_in_a_state_says_where`, `States.test_a_state_from_a_reading`, `States.test_the_kit`, `Audit.test_the_plan_as_found_holds`, `Audit.test_the_goal_short`, `Audit.test_more_running_than_stands`, `Audit.test_a_stock_that_runs_short`, `Audit.test_a_technology_too_early`, `Audit.test_a_technology_before_what_it_needs`, `Audit.test_a_recipe_before_its_technology`, `Audit.test_power_and_fuel_and_time`, `Audit.test_modules_and_machines_that_do_not_fit`, `Audit.test_more_at_the_start_than_there_is`, `Table.test_the_words`, `Table.test_numbers_and_times`, `Table.test_stretches_cover_every_step_once`, `Found.test_from_a_bare_character`, `Found.test_from_what_stands_is_sooner`, `Found.test_a_goal_that_is_met_already`, `NoSolver.test_a_missing_solver_is_one_line_with_what_to_install`
 - test_scripts_ways.py: `Having.test_a_science_pack_opens_what_it_and_those_before_it_research`, `Having.test_a_technology_brings_what_it_needs_first_and_a_level`, `Having.test_nothing_researched`, `Having.test_things_named_in_place_of_technologies`, `Having.test_a_mistake_names_what_is_meant`, `Sums.test_no_combination_of_all_is_cheaper`, `Sums.test_a_row_is_within_near_of_the_cheapest_at_every_price`, `Sums.test_whole_machines_for_a_rate`, `Sums.test_what_stands_for_a_way`, `Beacons.test_the_layouts_as_counted_in_the_game`, `Pricing.test_raw_units_as_the_bill_counts_them`, `Pricing.test_a_given_price_counts_in_what_is_made_of_it`, `Pricing.test_a_better_thing_costs_a_loop_and_no_quality_module_means_none`, `CommandLine.test_the_table_and_a_mistake`
 - test_server_state.py: `StateFile.test_a_pid_another_program_now_runs_is_no_server`, `StateFile.test_an_old_state_file_with_no_exe_counts_only_a_factorio`, `StateFile.test_the_pid_counts_while_its_own_executable_runs_it`, `StateFile.test_a_dead_pid_is_no_server`, `StateFile.test_a_child_that_ended_is_gone_before_it_is_waited_for`, `StateFile.test_the_image_of_this_process_is_its_executable`
 - test_tools_reword.py: `RewordTest.test_a_dry_run_reports_and_writes_nothing`, `RewordTest.test_each_scope_gets_its_word_and_the_variable_and_the_pin_keep_theirs`, `RewordTest.test_check_fails_until_the_rename_is_done_and_when_an_old_word_comes_back`, `RewordTest.test_an_undecided_word_stops_the_check_and_is_listed_with_its_line`
