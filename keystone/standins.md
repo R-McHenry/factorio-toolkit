@@ -1,10 +1,12 @@
 # Stand-ins
 
-What a bench gives that no layer makes yet. Each has a size, and a layer that takes it over. **Open: 4**
+What a bench gives that no layer makes yet. Each has a size, and a layer that takes it over. **Open: 6**
 
 | | stands in for | size | taken over by |
 |---|---|---|---|
-| S1 | what the far ship is loaded with | 10,000 rockets, 5,000 magazines, 600 railgun rounds, 20 fuel cells, 1,500 iron plates, 800 explosives, 1,200 ice, 800 to 2,800 iron ore, small stores | B2, what loads the ship |
-| S2 | the far ship built free, 2,400 floor | one ship | B2, silo and platform parts |
-| S3 | research | the 86 technologies and, by flight, 11 to 19 levels of damage research (the table in cards.md) | B2, science |
+| S1 | what Ram is loaded with | 2,000 railgun rounds, 4,000 uranium magazines, 10,000 rockets, 300 repair packs, 300 floor | M12: made aboard from steel, explosives, cable and uranium rounds |
+| S2 | Ram itself, built free: 3,780 floor, 28 railguns, 20 guns, 10 launchers, 24 bays, 4 thrusters | one ship | M12, the shipyard |
+| S3 | research | the 86 technologies and 12 more levels: railgun speed 2; damage 4, firing speed 4, explosives 4; uranium rounds | M11 |
 | S4 | new roboports, which F6's maker has not yet made | 6 for M1 (each 45 red circuits, 45 steel, 45 gears) | F6, once its play reaches the end |
+| S5 | Ram's power | 40 MW | a fusion plant aboard (to be drawn) |
+| S6 | Ram's thruster fuel and oxidizer | kept at 12 % full, without end: what is burnt is to be measured | collectors, crushers and chemical plants aboard (to be drawn) |

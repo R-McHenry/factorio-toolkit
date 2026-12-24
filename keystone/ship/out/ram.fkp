@@ -99,7 +99,7 @@ e hull/96 fast-transport-belt -29,-28 W
 e hull/97 fast-transport-belt 29,-28 E
 e hull/98 fast-transport-belt -30,-28 W
 e hull/99 fast-splitter 21,-27 E
-e hull/100 fast-splitter -22,-27 W
+e hull/100 fast-splitter -22,-28 W
 e hull/101 fast-transport-belt 22,-27 S
 e hull/102 fast-transport-belt 22,-26 S
 e hull/103 fast-transport-belt 22,-25 S
@@ -295,7 +295,7 @@ e hull/292 fast-transport-belt 0,-22
 e hull/293 fast-transport-belt 0,-23
 e hull/294 fast-transport-belt 0,-24
 e hull/295 fast-transport-belt 0,-25
-e hull/296 fast-splitter -1,-26
+e hull/296 fast-splitter 0,-26
 e hull/297 fast-transport-belt 0,-27
 e hull/298 fast-transport-belt -1,-27
 e hull/299 fast-transport-belt 3,-6
@@ -310,7 +310,7 @@ e hull/307 fast-transport-belt 3,-14
 e hull/308 fast-transport-belt 3,-15
 e hull/309 fast-transport-belt 3,-16
 e hull/310 fast-transport-belt 3,-17
-e hull/311 fast-splitter 2,-18
+e hull/311 fast-splitter 3,-18
 e hull/312 fast-transport-belt 3,-19
 e hull/313 fast-transport-belt 2,-19
 e hull/314 fast-transport-belt 3,-20 E

@@ -1,0 +1,6 @@
+-- why a ship's guns are empty: its hands by state, what its belts hold by row, its power. ARGS: x
+local s for _, p in pairs(game.forces.player.platforms) do s = p.surface end local st = {} for k, v in pairs(defines.entity_status) do st[v] = k end
+local h = {} for _, e in pairs(s.find_entities_filtered{type = "inserter"}) do local k = e.name .. " " .. (st[e.status] or "-") .. (e.held_stack.valid_for_read and " holds " .. e.held_stack.name or "") h[k] = (h[k] or 0) + 1 end for k, v in pairs(h) do rcon.print(v .. " " .. k) end
+local rows = {} for _, b in pairs(s.find_entities_filtered{type = {"transport-belt", "underground-belt", "splitter"}}) do local y = math.floor(b.position.y) rows[y] = rows[y] or {0, {}, {}} rows[y][1] = rows[y][1] + 1 for i = 1, 2 do for _, c in pairs(b.get_transport_line(i).get_contents()) do rows[y][i + 1][c.name] = (rows[y][i + 1][c.name] or 0) + c.count end end end
+for y = -40, 30 do if rows[y] then rcon.print("row " .. y .. ": " .. rows[y][1] .. " belts, left " .. serpent.line(rows[y][2]) .. " right " .. serpent.line(rows[y][3])) end end
+local e = s.find_entities_filtered{name = "electric-energy-interface"}[1] if e then rcon.print("power " .. e.energy .. " status " .. tostring(st[e.status])) end

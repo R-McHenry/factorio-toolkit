@@ -98,7 +98,7 @@ fast-transport-belt -29,-28 W
 fast-transport-belt 29,-28 E
 fast-transport-belt -30,-28 W
 fast-splitter 21,-27 E
-fast-splitter -22,-27 W
+fast-splitter -22,-28 W
 fast-transport-belt 22,-27 S
 fast-transport-belt 22,-26 S
 fast-transport-belt 22,-25 S
@@ -294,7 +294,7 @@ fast-transport-belt 0,-22 N
 fast-transport-belt 0,-23 N
 fast-transport-belt 0,-24 N
 fast-transport-belt 0,-25 N
-fast-splitter -1,-26 N
+fast-splitter 0,-26 N
 fast-transport-belt 0,-27 N
 fast-transport-belt -1,-27 N
 fast-transport-belt 3,-6 N
@@ -309,7 +309,7 @@ fast-transport-belt 3,-14 N
 fast-transport-belt 3,-15 N
 fast-transport-belt 3,-16 N
 fast-transport-belt 3,-17 N
-fast-splitter 2,-18 N
+fast-splitter 3,-18 N
 fast-transport-belt 3,-19 N
 fast-transport-belt 2,-19 N
 fast-transport-belt 3,-20 E

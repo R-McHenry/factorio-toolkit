@@ -27,7 +27,7 @@ for x in range(0, X1 + 1):
         if x == SIDE_COL - 1: continue
         put(f"{B} {side},{A} {d}")
 s = "input_priority=none"
-put(f"fast-splitter {SIDE_COL - 1},{A + 1} E"); put(f"fast-splitter {mx(SIDE_COL - 1)},{A + 1} W")
+put(f"fast-splitter {SIDE_COL - 1},{A + 1} E"); put(f"fast-splitter {mx(SIDE_COL - 1)},{A} W")      # a splitter's anchor: N covers x-1 and x, E y-1 and y, S x and x+1, W y and y+1
 for side in (SIDE_COL, mx(SIDE_COL)):
     for y in range(A + 1, C - 1): put(f"{B} {side},{y} S")
     put(f"fast-underground-belt {side},{C - 1} S ug=in"); put(f"fast-underground-belt {side},{C + 1} S ug=out")
@@ -50,9 +50,9 @@ put(f"{B} -1,-6 N"); put(f"{B} -1,-7 E"); put(f"{B} 1,-6 N"); put(f"{B} 1,-7 W")
 for y in range(-7, C + 1, -1): put(f"{B} 0,{y} N")
 put(f"fast-underground-belt 0,{C + 1} N ug=in"); put(f"fast-underground-belt 0,{C - 1} N ug=out")
 for y in range(C - 2, A + 2, -1): put(f"{B} 0,{y} N")
-put(f"fast-splitter -1,{A + 2} N"); put(f"{B} 0,{A + 1} N"); put(f"{B} -1,{A + 1} N")
+put(f"fast-splitter 0,{A + 2} N"); put(f"{B} 0,{A + 1} N"); put(f"{B} -1,{A + 1} N")
 for y in range(-6, C + 2, -1): put(f"{B} 3,{y} N")
-put(f"fast-splitter 2,{C + 2} N"); put(f"{B} 3,{C + 1} N"); put(f"{B} 2,{C + 1} N")
+put(f"fast-splitter 3,{C + 2} N"); put(f"{B} 3,{C + 1} N"); put(f"{B} 2,{C + 1} N")
 for x in range(3, X1 + 1):
     if x != SIDE_COL: pass
 for x in range(3, X1 + 1): put(f"{B} {x},{C} E")
@@ -77,5 +77,17 @@ if __name__ == "__main__":
             seen[tuple(q)] = e.name
     out = [q for q in c if not (X0 <= q[0] <= X1 and F <= q[1] <= STERN + 1)]; print("outside the hull:", sorted(out)[:6])
     write_layout(lay, os.path.join(SHIP, "out", "ram.fkp")); open(os.path.join(SHIP, "out", "ram_floor.lua"), "w").write(FLOOR % ("{%d, %d, %d, %d}" % (X0, F, X1, STERN + 1)))
+    # every belt gives to a belt, or ends where a hand takes from it
+    at = {tuple(q): e for e in lay.entities.values() for q in lay.cells(CAT, e)}; V = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}; ends = []
+    for e in lay.entities.values():
+        if "belt" in e.name or "splitter" in e.name:
+            if "underground" in e.name and dict(e.attrs).get("ug") == "in": continue
+            d = lay.dir(e) or 0; v = V[d]
+            for q in lay.cells(CAT, e):
+                n = at.get((q[0] + v[0], q[1] + v[1]))
+                if not n or not ("belt" in n.name or "splitter" in n.name): ends.append(tuple(q))
+                elif (lay.dir(n) or 0) == (d + 8) % 16: ends.append((*q, "HEAD ON"))
+                elif "splitter" in n.name and (lay.dir(n) or 0) != d: ends.append((*q, "INTO THE SIDE OF A SPLITTER"))
+    print("belts end at", sorted(ends, key=str))
     from collections import Counter
     n = Counter(e.name for e in lay.entities.values()); print(dict(n), "floor", (X1 - X0 + 1) * (STERN + 2 - F), "slots", 59 + 20 * n["cargo-bay"]); print("bill", bill(lay))
