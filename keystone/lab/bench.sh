@@ -10,4 +10,5 @@ python3.12 -m fk game --file keystone/lua/anybench.lua setup $at $w $h $tech $G
 python3.12 -m fk paste .game/mod/$f.fkp @$at $G > $B/p.txt; tail -1 $B/p.txt
 python3.12 -m fk game --file keystone/lua/anybench.lua feed $at "$@" $G > $B/f.txt; cat $B/f.txt; grep -q "one power" $B/f.txt || exit 1
 python3.12 -m fk game --file keystone/lua/drain.lua $((x + ${out%,*})),$((y + ${out#*,})) $G
+[ -n "$ONLY" ] && python3.12 -m fk game --file keystone/lua/drain_only.lua $((x + ${out%,*})),$((y + ${out#*,})) $ONLY $G
 printf "[ at +$((min - 1))m\n  warn \"measured\"\n]\nend +${min}m\n" > $B/m.plan; python3.12 -m fk sim play $B/m.plan --fresh --background --folder $B > $B/m.out; tail -1 $B/m.out | cut -c1-60

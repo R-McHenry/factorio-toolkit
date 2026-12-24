@@ -1,0 +1,11 @@
+import RedCircuits from "../redcircuits.fk"
+param n = 6
+s = RedCircuits<n=$n> @(0, 0)
+port copper: in copper-plate @(-1, 6, w) rate=3.75/s
+port iron: in iron-plate @(-1, 12, w) rate=1.5/s
+port plastic: in plastic-bar @(-1, 19, w) rate=1.5/s
+port out: out advanced-circuit @(46, 11, e)
+net a: copper -> s.copper
+net b: iron -> s.iron
+net c: plastic -> s.plastic
+net d: s.out -> out

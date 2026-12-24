@@ -1,0 +1,25 @@
+# BluePacks: chemical science from red circuits, sulfur, iron and steel, 30 a minute with assembling-machine-2.
+#   steel    in,  west side, row 3     0.5 a second
+#   iron     in,  west side, row 10    2 a second
+#   red circuits, sulfur   in, west side, row 24, a lane each    0.75 and 0.25 a second
+#   out      east side, row 21         0.5 a second
+import Assembler from "machines.fk"
+import Cell3 from "redcircuits.fk"
+module BluePacks<m = assembling-machine-2, engines = 7, n = 8> box (0, 0) (45, 27) {
+  pi = Assembler<entity=$m, recipe=pipe> @(6, 5)
+  ge = Assembler<entity=$m, recipe=iron-gear-wheel> @(6, 12)
+  eng = Stack<cell=Cell3, m=$m, recipe=engine-unit, l=steel-plate, r=iron-gear-wheel, far=pipe, out=engine-unit, n=$engines> @(17, 6)
+  row = Stack<cell=Cell3, m=$m, recipe=chemical-science-pack, l=advanced-circuit, r=sulfur, far=engine-unit, out=chemical-science-pack, n=$n> @(17, 19)
+  port steel: in steel-plate @(0, 3, w)
+  port iron: in iron-plate @(0, 10, w)
+  port red, sulfur: in advanced-circuit | sulfur @(0, 24, w)
+  port out: out chemical-science-pack @(45, 21, e)
+  net st: steel -> eng[0].l_in
+  net fe: iron -> pi.feed, ge.feed
+  net p: pi.take -> eng[0].f_in
+  net g: ge.take -> eng[0].r_in
+  net e: eng[-1].p_out -> row[0].f_in
+  net r: red -> row[0].l_in
+  net s: sulfur -> row[0].r_in
+  net o: row[-1].p_out -> out
+}

@@ -1,0 +1,41 @@
+# RedCircuits: advanced circuits from plates and plastic, 45 a minute with assembling-machine-2: what 30 blue packs a minute take.
+#   copper   in,  west side, row 6     3.75 a second
+#   iron     in,  west side, row 12    1.5 a second
+#   plastic  in,  west side, row 19    1.5 a second
+#   out           east side, row 11    0.75 a second
+import Assembler from "machines.fk"
+# A maker on three items: two share the near belt, a lane each; a long hand reaches the third on the belt behind it. Rows -4..3.
+module Cell3<m, recipe, l, r, far, out> box (-1, -4) (1, 3) {
+  c = Literal<file="ents/cell3.ent"> @(0, 0)
+  a = Assembler<entity=$m, recipe=$recipe> @(0, 0)
+  port l_in, r_in: in $l | $r @(-1, -3, w)
+  port l_out, r_out: out $l | $r @(1, -3, e)
+  port f_in: in $far @(-1, -4, w)
+  port f_out: out $far @(1, -4, e)
+  port p_in: in $out @(-1, 3, w)
+  port p_out: out $out @(1, 3, e)
+  net l: l_in -> l_out, a.feed
+  net r: r_in -> r_out, a.feed
+  net f: f_in -> f_out, a.feed
+  net p: p_in, a.take -> p_out
+}
+module RedCircuits<m = assembling-machine-2, n = 6> box (0, 0) (45, 22) {
+  c1 = Assembler<entity=$m, recipe=copper-cable> @(6, 3)
+  g1 = Assembler<entity=$m, recipe=electronic-circuit> @(10, 3)
+  c2 = Assembler<entity=$m, recipe=copper-cable> @(6, 10)
+  g2 = Assembler<entity=$m, recipe=electronic-circuit> @(10, 10)
+  c3 = Assembler<entity=$m, recipe=copper-cable> @(6, 17)
+  row = Stack<cell=Cell3, m=$m, recipe=advanced-circuit, l=electronic-circuit, r=plastic-bar, far=copper-cable, out=advanced-circuit, n=$n> @(24, 9)
+  port copper: in copper-plate @(0, 6, w)
+  port iron: in iron-plate @(0, 12, w)
+  port plastic: in plastic-bar @(0, 19, w)
+  port out: out advanced-circuit @(45, 11, e)
+  net cu: copper -> c1.feed, c2.feed, c3.feed
+  net fe: iron -> g1.feed, g2.feed
+  net k1: c1.take -> g1.feed
+  net k2: c2.take -> g2.feed
+  net k3: c3.take -> row[0].f_in
+  net gc: g1.take, g2.take -> row[0].l_in
+  net pl: plastic -> row[0].r_in
+  net o: row[-1].p_out -> out
+}

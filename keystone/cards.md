@@ -61,9 +61,12 @@ The slow part is the trunks: 330 belts take 12 minutes from one bench. Kit poles
 | **Shown by** | `steel.plan` from F4's save, exit 0, saved at 1:51:20 |
 | **Still standing in** | nothing |
 
-## F6. Oil, plastic, sulfur and red circuits (being drawn)
-*For 30 blue packs a minute: 90 plastic, 15 sulfur and 45 red circuits a minute, which take 19 petroleum gas a second. Three refineries on basic oil make 27
-from 60 crude; the three near wells give about 90.* First use: red circuits for roboports, 45 each, without which nothing can be built beyond x 152 or y 164.
+## F6. Oil, red circuits and the first blue science (being drawn)
+**The gate of the middle game.** A new roboport needs construction robotics, and that costs *350 blue packs, after 775 more red and green*. So oil, red circuits and blue
+science all have to stand inside the kit's reach (x to 152, y to 164, y from -47) and live on what the near fields leave: about 150 iron and 130 copper a minute.
+*At full size (30 blue a minute) they want 360 iron and 225 copper, so until the far ore comes they run at about a third: the 350 packs take half an hour or so.*
+Then each roboport takes 405 iron and 225 copper in all.
+Coal has to grow with it: *101 a minute wanted, 90 dug.*
 
 ## The gap
 Between F3 and B2: all science, steel, oil, the far ore, the silo and four planets. In layers, about eight are missing. In numbers, B3 wants
