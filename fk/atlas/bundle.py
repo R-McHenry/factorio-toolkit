@@ -91,7 +91,7 @@ class Bundle:
             workers = max(1, min(6, (os.cpu_count() or 4) // 4))
         self.pool = work.Pool(self.store, workers, self._judged)
         self.lock = threading.RLock()
-        self.play = self._sig = self._map_sig = self._read_sig = None
+        self.play = self.earlier = self._sig = self._map_sig = self._read_sig = None
         self._again = False
         self.grounds, self.readings = [], []
         self.blocks, self.groups, self.rows, self.man = [], {}, {}, {}
@@ -194,8 +194,8 @@ class Bundle:
     def _read_play(self):
         if self.inputs.play:
             if self.play is None:
-                from .play import Play
-                self.play = Play(self.inputs.play)
+                from .play import Earlier, Play
+                self.play, self.earlier = Play(self.inputs.play), Earlier(self.inputs.play)
             self.play.more()
 
     def _read_readings(self):
@@ -218,7 +218,7 @@ class Bundle:
             for f in files:
                 by_name.setdefault(named_by(f), []).append(f)
             surfaces, blocks = base.from_record(load(folder), self.layouts, by_name, self._resolve,
-                                                self.play)
+                                                self.play, self.earlier)
         elif self.play is not None and not i.layouts:
             surfaces, blocks = base.from_play(self.play, self.layouts, self._resolve, usual)
         elif files:

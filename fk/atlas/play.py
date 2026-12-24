@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import gzip
 import json
+import os
 
 from .tables import num
 
-__all__ = ["Play", "words_of"]
+__all__ = ["Play", "Earlier", "words_of"]
 
 _TABLES = ("made", "used", "stands", "ghosts", "stock")
 
@@ -133,6 +134,57 @@ class Play:
                         for a in self.actions],
             "views": self.views, "ended": (self.end or {}).get("tick"),
             "plan": plan.splitlines() if plan else []}
+
+
+class Earlier:
+    """The plays kept beside one: a game goes on from a save, so what stands was pasted in several
+    of them. Each file is read once, for its pastes' names and ticks."""
+
+    def __init__(self, play: str):
+        self.play, self.read = os.path.abspath(play), {}
+
+    @staticmethod
+    def _pastes(path):
+        with (gzip.open if path.endswith(".gz") else open)(path, "rb") as f:
+            for line in f:
+                if b'"action"' in line and (b'"pasted": [[' in line or b'"laid": [[' in line):
+                    try:
+                        r = json.loads(line)
+                    except ValueError:              # a line half written
+                        continue
+                    if r.get("row") == "action" and isinstance(r.get("changed"), dict):
+                        yield r
+
+    def _files(self) -> list:
+        """The other records of plays, the newest first, each with what its file is now."""
+        out, folder = [], os.path.dirname(self.play)
+        for n in os.listdir(folder):
+            p = os.path.join(folder, n)
+            if n.endswith((".jsonl", ".jsonl.gz")) and n not in ("record.jsonl", "writes.jsonl") \
+                    and p != self.play:
+                st = os.stat(p)
+                out.append((st.st_mtime_ns, st.st_size, p))
+        return sorted(out, reverse=True)
+
+    def actions(self, wanted) -> list:
+        """The pastes of ``wanted`` ({(name, tick)}), each from the newest play that has it."""
+        wanted, out = set(wanted), []
+        for *sig, p in self._files() if wanted else ():
+            if not wanted:
+                break
+            had = self.read.get(p)
+            if had is not None and had[0] == sig and wanted.isdisjoint(had[1]):
+                continue
+            has, mine = set(), []
+            for r in self._pastes(p):
+                key = (r["changed"].get("by"), r["changed"].get("tick", r.get("started")))
+                has.add(key)
+                if key in wanted:
+                    mine.append(_action(r))
+            self.read[p] = (sig, has)
+            wanted -= has
+            out += mine
+        return out
 
 
 def _action(r) -> dict:

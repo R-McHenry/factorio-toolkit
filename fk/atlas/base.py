@@ -129,9 +129,10 @@ def _place_by_keys(layouts, path, rows) -> tuple | None:
     return best if votes[best] * 2 > len(some) else None
 
 
-def from_record(record, layouts: Layouts, by_name: dict, resolve, play=None) -> tuple:
+def from_record(record, layouts: Layouts, by_name: dict, resolve, play=None, earlier=None) -> tuple:
     """``({surface: [Row]}, [Block])``. ``by_name``: {a layout's name: [its files]}; ``resolve``: the
-    file a paste's words name, or None."""
+    file a paste's words name, or None; ``earlier``: the plays beside this one, for the pastes it
+    does not have."""
     groups = {}
     for r in record.rows:
         row = Row(r.key, r.name, *r.cell, net=r.net, paste=r.by, tick=r.tick)
@@ -139,6 +140,9 @@ def from_record(record, layouts: Layouts, by_name: dict, resolve, play=None) -> 
     acts = {}
     for a in (play.actions if play is not None else ()):
         if a["cells"]:
+            acts.setdefault((a["by"], a["tick"]), []).append(a)
+    if earlier is not None:
+        for a in earlier.actions({(by, tick) for by, tick, _s in groups} - set(acts)):
             acts.setdefault((a["by"], a["tick"]), []).append(a)
     surfaces, blocks = {}, {}
 

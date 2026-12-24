@@ -763,7 +763,8 @@ judge, the play and a reading say of it.
 - **V12.** A bundle is kept in place. Written again, it changes only the files whose contents
   changed, and a page never sees a file half written.
 - **V13.** A whole base is one bundle, from a game's record of what was pasted. Each paste is a
-  block, and each piece belongs to the paste that put it there, as the record says. A piece that a
+  block, and each piece belongs to the paste that put it there, as the record says. A paste the play
+  does not have is looked for in the plays kept beside it, the newest first. A piece that a
   later paste replaced or a removal took away is listed apart from what stands. With no record, a
   play says what it pasted, and layouts alone stand at their own cells; one that would stand on
   another then has a map of its own.

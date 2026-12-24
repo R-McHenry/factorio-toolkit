@@ -74,6 +74,22 @@ class Base(unittest.TestCase):
         m = K.doc(self.dir, "map", "nauvis.json", out="p")
         self.assertEqual({k: v for k, v in m.items() if k != "past"}, self.map)
 
+    def test_V13_a_paste_of_an_earlier_play_is_found_there(self):
+        """The paste ``a`` put out/one.fkp there; the play that runs went on from a save."""
+        game, new = os.path.join(self.dir, "game"), os.path.join(self.dir, "later")
+
+        def read(*names):
+            with open(os.path.join(game, *names), encoding="utf-8") as f:
+                return [json.loads(line.replace('"by": "one"', '"by": "a"')) for line in f]
+        play = read("plays", "p.jsonl")
+        K.lines(os.path.join(new, "record.jsonl"), read("record.jsonl"))
+        K.lines(os.path.join(new, "plays", "p.jsonl"), play)
+        K.lines(os.path.join(new, "plays", "q.jsonl"), [r for r in play if r["row"] != "action"])
+        b = K.made(self.dir, "out", "later", "later/plays/q.jsonl", out="q")
+        got = {r["file"]: r["verdict"] for r in b.man["blocks"]}
+        self.assertEqual({os.path.basename(f) for f in got}, {"one.fkp", "two.fkp"})
+        self.assertTrue(all(got.values()), got)
+
     def test_V13_versions_of_one_spot_have_a_map_each(self):
         """``one`` and ``two`` both start at 0,0; neither says where it is pasted."""
         b = K.made(self.dir, "out", out="v")
