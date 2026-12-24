@@ -1,6 +1,8 @@
 # M7: Vulcanus (written by make_m7.py)
 from m6s
 game --file ../spine/lua/first.lua radar repair-pack      # small ones the benches wait for
+game --file ../spine/lua/limit.lua 143,-32 320      # electric engines: each planet's silo takes three hundred
+game --file ../spine/lua/limit.lua 199,204 320
 paste out/loops_home.fkp @0,0 ghosts      # more ways round for the grid, which grew as a tree (make_loops.py)
 paste out/mall_up.fkp @0,0 ghosts
 paste out/fuel_tap.fkp @0,0 ghosts
