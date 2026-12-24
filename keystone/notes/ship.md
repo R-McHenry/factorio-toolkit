@@ -35,5 +35,37 @@ So this ship arrived once in three flights at speed 28: it is not reliable.
 
 What that settled: railguns shoot at big and huge only; three hands for the rockets; spares in the hold, since a platform builds again what it has the parts for.
 
+## Ram again (24 December, second session): `ramlw`, the ship as it stands now
+`python3.12 keystone/ship/ram.py --bow --spread --walls` draws it; load and research are LLOAD and LKNOW in `loads.sh`.
+20 railguns (12 at the bow), 42 guns, 20 launchers, 31 bays, 592 stone walls, 3,780 floor.
+
+**What killed the older ones**, seen by looking every 20 seconds:
+- **The hub.** A big asteroid that gets past the bow meets nothing until the hub (5,000 health). Two took it to 265 and the next ended the flight, with nearly every gun standing. That is the "sudden" loss of ram1, ram3f and others.
+- **The bays.** They hang on one another; when one goes, those behind it go too *with what they hold*. Ram3's 7,000 missing rockets were lost that way, not stuck on a belt.
+- **The bow guns stood nine rows back**, so their 18 cells reached 9 beyond the bow.
+- **Our own railguns.** A shot hits everything of ours in its line (measured, `lua/friendly.lua`): nothing may stand before one. Beside one, level with its front, is safe at the widest angle.
+
+**What cured it:** guns between the bow's railguns; stone wall before the hub, before the bow's guns and along the flanks (an asteroid seems to lose to each thing it breaks what that had in health; nobody measured it alone); and spares that last.
+
+| flights | change | arrived |
+|---|---|---|
+| g28 | launchers out, uranium guns instead (74), old bow, old research | lost at 87 % |
+| g66 | the same, damage 6 and speed 6 | lost at 60 % |
+| h66, h66b, h66c, h66d, sp1 | new bow, 86 guns, no launchers | none of 5: 93, 36, 52, 85 and 89 % |
+| h66slow | the same at half the fuel | arrived a wreck, 5 railguns left. Slower is not safer |
+| p66 | the same, piercing rounds (7,700 used) | lost at 96 %, railgun rounds gone |
+| l1, l2 | new bow, launchers back | lost at 44 %; arrived whole |
+| w1 to w3 | walls before the hub | 2 of 3; the hub of w1 and w2 was never hit |
+| x1 to x3 | walls at the bow too, 12,000 rockets | 1 of 3 (x1 stopped by me at 93 %, a ruin; x2 lost at 90 %); both had run out of floor and railguns to rebuild with |
+| **y1 to y3** | spares: 3,500 floor, 14 railguns, 30 launchers, 70 guns, 1,000 walls | **3 of 3**, 99 to 100 % of the floor |
+| v1, v2 | the whole voyage from Nauvis | v1 **arrived in 88 min**, hub unhurt; v2 failing at 72 % when I stopped it: its hold had no room for spare splitters and undergrounds, and bigs came in by the flank, which had no wall yet |
+
+Used by v1 over the whole way: 10,077 rockets, 1,842 railgun rounds, 2,199 uranium magazines. About 900 railgun rounds more lie on belts and in guns.
+Tried without a gain that showed over the noise: more damage research (rockets 6, bullets 7 and 8); other orders of target. Power: railguns lacked a shot's 10 MJ in under one gun of 20 on average, at 40 MW as at 100.
+
+**A quick test:** `lab/duel.sh TAG 0.7 0.88 SHIP SHIP SHIP` starts at 70 % of the last leg and takes 40 seconds for three ships. Runs differ a lot: compare three of each at least.
+
+**Weight.** A rocket lifts 25 uranium magazines and only 20 uranium-238, so pressing them aboard saves nothing. Railgun rounds: 5 finished, or about 50 as steel, cable and explosives. Rockets: 25 finished, or about 250 as plates and explosives.
+
 ## The earlier flights
 Four with Spine's Albatross, all lost: `cards.md`. Their lesson holds: thousands of rounds were left each time; launchers were at their ceiling and one ring belt starved the guns.

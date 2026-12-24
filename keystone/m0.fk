@@ -1,0 +1,15 @@
+# M0: the kit reactor's other 20 MW, after Spine's plant2.fk: two exchangers on its north face, two turbines behind each. Their water meets the plant's pipe (x -8) and passes on west.
+import HeatExchanger, SteamTurbine from "power.fk"
+box (-60, -60) (60, 60)
+e1 = HeatExchanger @(-10, -17)
+e2 = HeatExchanger @(-14, -17)
+t1 = SteamTurbine @(-10, -21)
+t2 = SteamTurbine @(-10, -26)
+t3 = SteamTurbine @(-14, -21)
+t4 = SteamTurbine @(-14, -26)
+module Joint box (0, 0) (0, 0) { p = Literal<file="ents/single.ent", entity=pipe> @(0, 0)
+}
+j = Joint @(-12, -17)
+hop = Literal<file="ents/m0_pipe.ent"> @(0, 0)
+net s1: e1.steam -> t1.steam, t2.steam
+net s2: e2.steam -> t3.steam, t4.steam

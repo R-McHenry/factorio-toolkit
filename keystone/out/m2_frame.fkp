@@ -1,0 +1,47 @@
+fkp 3 m2
+area box -60,-100,600,260
+inst ports literal origin 0,0 rot 0
+inst w module origin 140,172 rot 0 box 0,0,14,12
+inst w/c module origin 150,178 rot 0 box 0,0,0,0
+inst w/c/m literal origin 150,178 rot 0
+inst w/g module origin 145,175 rot 0 box -1,-1,1,1
+inst w/g/m literal origin 145,175 rot 0
+inst w/o literal origin 140,172 rot 0
+inst w/r module origin 150,182 rot 0 box -1,-1,1,1
+inst w/r/m literal origin 150,182 rot 0
+inst w/t module origin 150,175 rot 0 box -1,-1,1,1
+inst w/t/m literal origin 150,175 rot 0
+net a
+net w/c_
+net w/i
+net w/j
+net w/k
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p2 +power/p8
+w 0 copper +power/p3 +power/p5
+w 0 copper +power/p4 +power/p8
+w 0 copper +power/p4 +power/p9
+w 0 copper +power/p5 +power/p6
+w 0 copper +power/p6 +power/p7
+w 0 copper +power/p7 +power/p10
+w 0 copper +power/p9 +power/p10
+w 0 copper +power/p10 +stands/p223
+w 0 copper +stands/p217 +stands/p223
+w 0 copper +stands/p223 +stands/p228
+e +power/p0 medium-electric-pole 146,177 power=0
+e +power/p1 medium-electric-pole 149,180 power=0
+e +power/p2 medium-electric-pole 149,173 power=0
+e +power/p3 medium-electric-pole 141,113 power=0
+e +power/p4 medium-electric-pole 141,159 power=0
+e +power/p5 medium-electric-pole 136,117 power=0
+e +power/p6 medium-electric-pole 136,126 power=0
+e +power/p7 medium-electric-pole 136,135 power=0
+e +power/p8 medium-electric-pole 144,166 power=0
+e +power/p9 medium-electric-pole 137,151 power=0
+e +power/p10 medium-electric-pole 137,142 power=0
+e +stands/p217 small-electric-pole 129,137
+e +stands/p223 small-electric-pole 130,142
+e +stands/p228 small-electric-pole 125,144

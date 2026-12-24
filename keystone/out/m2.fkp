@@ -1,0 +1,188 @@
+fkp 3 m2
+area box -60,-100,600,260
+inst ports literal origin 0,0 rot 0
+inst w module origin 140,172 rot 0 box 0,0,14,12
+inst w/c module origin 150,178 rot 0 box 0,0,0,0
+inst w/c/m literal origin 150,178 rot 0
+inst w/g module origin 145,175 rot 0 box -1,-1,1,1
+inst w/g/m literal origin 145,175 rot 0
+inst w/o literal origin 140,172 rot 0
+inst w/r module origin 150,182 rot 0 box -1,-1,1,1
+inst w/r/m literal origin 150,182 rot 0
+inst w/t module origin 150,175 rot 0 box -1,-1,1,1
+inst w/t/m literal origin 150,175 rot 0
+net a
+net w/c_
+net w/i
+net w/j
+net w/k
+cover power
+cover stands
+e w/c/m/m passive-provider-chest 150,178
+e w/g/m/m assembling-machine-2 145,175 recipe=iron-gear-wheel
+e w/o/m inserter 152,182 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"firearm-magazine","type":"item"}}'
+e w/o/mc passive-provider-chest 153,182
+e w/o/t inserter 152,175 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":45,"first_signal":{"name":"gun-turret","type":"item"}}'
+e w/o/tc passive-provider-chest 153,175
+e w/r/m/m assembling-machine-2 150,182 recipe=firearm-magazine
+e w/t/m/m assembling-machine-2 150,175 recipe=gun-turret
+e ~a/b0 transport-belt 159,93 S net=a
+e ~a/b1 transport-belt 159,94 S net=a
+e ~a/b2 transport-belt 159,95 S net=a
+e ~a/b3 transport-belt 159,96 S net=a
+e ~a/b4 transport-belt 159,103 S net=a
+e ~a/b5 transport-belt 159,104 S net=a
+e ~a/b6 transport-belt 159,105 S net=a
+e ~a/b7 transport-belt 159,106 S net=a
+e ~a/b8 transport-belt 159,107 S net=a
+e ~a/b9 transport-belt 159,108 S net=a
+e ~a/b10 transport-belt 159,109 S net=a
+e ~a/b11 transport-belt 159,110 S net=a
+e ~a/b12 transport-belt 159,111 S net=a
+e ~a/b13 transport-belt 159,112 S net=a
+e ~a/b14 transport-belt 159,113 S net=a
+e ~a/b15 transport-belt 159,114 S net=a
+e ~a/b16 transport-belt 159,115 S net=a
+e ~a/b17 transport-belt 159,116 S net=a
+e ~a/b18 transport-belt 159,117 S net=a
+e ~a/b19 transport-belt 159,124 S net=a
+e ~a/b20 transport-belt 159,125 S net=a
+e ~a/b21 transport-belt 159,126 S net=a
+e ~a/b22 transport-belt 159,127 S net=a
+e ~a/b23 transport-belt 159,128 S net=a
+e ~a/b24 transport-belt 159,129 S net=a
+e ~a/b25 transport-belt 159,130 S net=a
+e ~a/b26 transport-belt 159,131 S net=a
+e ~a/b27 transport-belt 159,132 W net=a
+e ~a/b28 transport-belt 158,132 W net=a
+e ~a/b29 transport-belt 157,132 W net=a
+e ~a/b30 transport-belt 156,132 W net=a
+e ~a/b31 transport-belt 155,132 W net=a
+e ~a/b32 transport-belt 154,132 W net=a
+e ~a/b33 transport-belt 153,132 W net=a
+e ~a/b34 transport-belt 152,132 W net=a
+e ~a/b35 transport-belt 151,132 W net=a
+e ~a/b36 transport-belt 150,132 W net=a
+e ~a/b37 transport-belt 149,132 W net=a
+e ~a/b38 transport-belt 148,132 W net=a
+e ~a/b39 transport-belt 147,132 W net=a
+e ~a/b40 transport-belt 146,132 W net=a
+e ~a/b41 transport-belt 145,132 W net=a
+e ~a/b42 transport-belt 144,132 W net=a
+e ~a/b43 transport-belt 143,132 W net=a
+e ~a/b44 transport-belt 142,132 W net=a
+e ~a/b45 transport-belt 141,132 W net=a
+e ~a/b46 transport-belt 140,132 W net=a
+e ~a/b47 transport-belt 139,132 S net=a
+e ~a/b48 transport-belt 139,133 S net=a
+e ~a/b49 transport-belt 139,134 S net=a
+e ~a/b50 transport-belt 139,135 S net=a
+e ~a/b51 transport-belt 139,136 S net=a
+e ~a/b52 transport-belt 139,137 S net=a
+e ~a/b53 transport-belt 139,138 S net=a
+e ~a/b54 transport-belt 139,139 S net=a
+e ~a/b55 transport-belt 139,140 S net=a
+e ~a/b56 transport-belt 139,141 S net=a
+e ~a/b57 transport-belt 139,142 S net=a
+e ~a/b58 transport-belt 139,143 S net=a
+e ~a/b59 transport-belt 139,144 S net=a
+e ~a/b60 transport-belt 139,145 S net=a
+e ~a/b61 transport-belt 139,146 S net=a
+e ~a/b62 transport-belt 139,147 S net=a
+e ~a/b63 transport-belt 139,148 S net=a
+e ~a/b64 transport-belt 139,149 S net=a
+e ~a/b65 transport-belt 139,150 S net=a
+e ~a/b66 transport-belt 139,151 S net=a
+e ~a/b67 transport-belt 139,152 S net=a
+e ~a/b68 transport-belt 139,153 S net=a
+e ~a/b69 transport-belt 139,154 S net=a
+e ~a/b70 transport-belt 139,155 S net=a
+e ~a/b71 transport-belt 139,156 S net=a
+e ~a/b72 transport-belt 139,157 S net=a
+e ~a/b73 transport-belt 139,158 S net=a
+e ~a/b74 transport-belt 139,159 S net=a
+e ~a/b75 transport-belt 139,160 S net=a
+e ~a/b76 transport-belt 139,161 S net=a
+e ~a/b77 transport-belt 139,162 S net=a
+e ~a/b78 transport-belt 139,163 S net=a
+e ~a/b79 transport-belt 139,164 S net=a
+e ~a/b80 transport-belt 139,165 S net=a
+e ~a/b81 transport-belt 139,166 S net=a
+e ~a/b82 transport-belt 139,167 S net=a
+e ~a/b83 transport-belt 139,168 S net=a
+e ~a/b84 transport-belt 139,169 S net=a
+e ~a/b85 transport-belt 139,170 S net=a
+e ~a/b86 transport-belt 139,171 S net=a
+e ~a/b87 transport-belt 139,172 S net=a
+e ~a/b88 transport-belt 139,173 S net=a
+e ~a/b89 transport-belt 139,175 E net=a
+e ~a/b90 transport-belt 138,175 S net=a
+e ~a/b91 transport-belt 138,176 S net=a
+e ~a/b92 transport-belt 138,177 S net=a
+e ~a/b93 transport-belt 138,178 S net=a
+e ~a/b94 transport-belt 138,179 S net=a
+e ~a/b95 transport-belt 138,180 S net=a
+e ~a/b96 transport-belt 138,181 S net=a
+e ~a/b97 transport-belt 138,182 E net=a
+e ~a/b98 transport-belt 139,182 E net=a
+e ~a/p1.b0 transport-belt 140,175 E net=a
+e ~a/p1.b1 transport-belt 141,175 E net=a
+e ~a/p1.b2 transport-belt 142,175 S net=a
+e ~a/p1.b3 transport-belt 142,176 S net=a
+e ~a/p1.b4 transport-belt 142,177 S net=a
+e ~a/p1.b5 transport-belt 142,178 E net=a
+e ~a/p1.b6 transport-belt 143,178 E net=a
+e ~a/p1.b7 transport-belt 144,178 E net=a
+e ~a/p1.b8 transport-belt 145,178 E net=a
+e ~a/p1.b9 transport-belt 146,178 E net=a
+e ~a/p1.b10 transport-belt 147,178 E net=a
+e ~a/p1.b11 transport-belt 148,178 E net=a
+e ~a/p1.b12 transport-belt 149,178 S net=a
+e ~a/p1.b13 transport-belt 149,179 E net=a
+e ~a/p1.b14 transport-belt 150,179 E net=a
+e ~a/p1.b15 transport-belt 151,179 net=a
+e ~a/p1.b16 transport-belt 151,178 E net=a
+e ~a/p1.b17 transport-belt 152,178 E net=a
+e ~a/p1.b18 transport-belt 153,178 net=a
+e ~a/p1.b19 transport-belt 153,177 net=a
+e ~a/p1.b20 transport-belt 153,176 net=a
+e ~a/p1.i0 inserter 143,175 W net=a
+e ~a/p1.i1 inserter 143,176 W net=a
+e ~a/p1.i2 inserter 144,177 S net=a
+e ~a/p1.i3 inserter 145,177 S net=a
+e ~a/p1.i4 inserter 149,177 S net=a
+e ~a/p1.i5 inserter 151,177 S net=a
+e ~a/p1.i6 inserter 152,176 E net=a
+e ~a/p2.b0 transport-belt 140,182 E net=a
+e ~a/p2.b1 transport-belt 141,182 E net=a
+e ~a/p2.b2 transport-belt 142,182 E net=a
+e ~a/p2.b3 transport-belt 143,182 E net=a
+e ~a/p2.b4 transport-belt 144,182 E net=a
+e ~a/p2.b5 transport-belt 145,182 E net=a
+e ~a/p2.b6 transport-belt 146,182 E net=a
+e ~a/p2.b7 transport-belt 147,182 S net=a
+e ~a/p2.b8 transport-belt 147,183 S net=a
+e ~a/p2.b9 transport-belt 147,184 E net=a
+e ~a/p2.b10 transport-belt 148,184 E net=a
+e ~a/p2.b11 transport-belt 149,184 E net=a
+e ~a/p2.b12 transport-belt 150,184 E net=a
+e ~a/p2.b13 transport-belt 151,184 E net=a
+e ~a/p2.b14 transport-belt 152,184 E net=a
+e ~a/p2.b15 transport-belt 153,184 net=a
+e ~a/p2.b16 transport-belt 153,183 E net=a
+e ~a/p2.b17 transport-belt 154,183 net=a
+e ~a/p2.b18 transport-belt 154,182 net=a
+e ~a/p2.b19 transport-belt 154,181 W net=a
+e ~a/p2.b20 transport-belt 153,181 W net=a
+e ~a/p2.i0 inserter 148,182 W net=a
+e ~a/p2.i1 inserter 148,183 W net=a
+e ~a/p2.i2 inserter 152,183 E net=a
+e ~a/p2.i3 inserter 152,181 E net=a
+e ~a/s0 splitter 138,174 S net=a
+e ~a/u0 underground-belt 159,97 S net=a ug=in
+e ~a/u1 underground-belt 159,102 S net=a ug=out
+e ~a/u2 underground-belt 159,118 S net=a ug=in
+e ~a/u3 underground-belt 159,123 S net=a ug=out
+e ~w/c_/i0 inserter 150,177 S net=w/c_
+e ~w/k/i0 long-handed-inserter 148,176 W net=w/k
+e ~w/k/i1 long-handed-inserter 148,175 W net=w/k

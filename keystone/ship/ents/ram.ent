@@ -7,45 +7,45 @@ gun-turret 1,-30 ignore-unprioritised=true priority-list='["small-metallic-aster
 inserter 0,-29 S
 gun-turret -1,-30 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
 inserter -1,-29 S
-railgun-turret 8,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+railgun-turret 8,-32 N ignore-unprioritised=true priority-list='["big-carbonic-asteroid","big-oxide-asteroid","big-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","huge-metallic-asteroid"]'
 bulk-inserter 8,-29 S
-railgun-turret -9,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+railgun-turret -9,-32 N ignore-unprioritised=true priority-list='["big-carbonic-asteroid","big-oxide-asteroid","big-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","huge-metallic-asteroid"]'
 bulk-inserter -9,-29 S
-gun-turret 6,-30 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret 6,-30 ignore-unprioritised=true priority-list='["medium-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid"]'
 inserter 5,-29 S
-gun-turret -6,-30 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret -6,-30 ignore-unprioritised=true priority-list='["medium-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid"]'
 inserter -6,-29 S
-railgun-turret 13,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+railgun-turret 13,-32 N ignore-unprioritised=true priority-list='["huge-oxide-asteroid","huge-metallic-asteroid","huge-carbonic-asteroid","big-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid"]'
 bulk-inserter 13,-29 S
-railgun-turret -14,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+railgun-turret -14,-32 N ignore-unprioritised=true priority-list='["huge-oxide-asteroid","huge-metallic-asteroid","huge-carbonic-asteroid","big-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid"]'
 bulk-inserter -14,-29 S
-gun-turret 11,-30 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret 11,-30 ignore-unprioritised=true priority-list='["small-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid"]'
 inserter 10,-29 S
-gun-turret -11,-30 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret -11,-30 ignore-unprioritised=true priority-list='["small-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid"]'
 inserter -11,-29 S
-railgun-turret 18,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+railgun-turret 18,-32 N ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
 bulk-inserter 18,-29 S
-railgun-turret -19,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+railgun-turret -19,-32 N ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
 bulk-inserter -19,-29 S
-gun-turret 16,-30 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret 16,-30 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
 inserter 15,-29 S
-gun-turret -16,-30 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret -16,-30 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
 inserter -16,-29 S
-railgun-turret 23,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+railgun-turret 23,-32 N ignore-unprioritised=true priority-list='["huge-carbonic-asteroid","huge-oxide-asteroid","huge-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","big-metallic-asteroid"]'
 bulk-inserter 23,-29 S
-railgun-turret -24,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+railgun-turret -24,-32 N ignore-unprioritised=true priority-list='["huge-carbonic-asteroid","huge-oxide-asteroid","huge-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","big-metallic-asteroid"]'
 bulk-inserter -24,-29 S
-gun-turret 21,-30 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret 21,-30 ignore-unprioritised=true priority-list='["small-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid"]'
 inserter 20,-29 S
-gun-turret -21,-30 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret -21,-30 ignore-unprioritised=true priority-list='["small-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid"]'
 inserter -21,-29 S
-railgun-turret 28,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+railgun-turret 28,-32 N ignore-unprioritised=true priority-list='["big-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","huge-oxide-asteroid","huge-metallic-asteroid","huge-carbonic-asteroid"]'
 bulk-inserter 28,-29 S
-railgun-turret -29,-32 N ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+railgun-turret -29,-32 N ignore-unprioritised=true priority-list='["big-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","huge-oxide-asteroid","huge-metallic-asteroid","huge-carbonic-asteroid"]'
 bulk-inserter -29,-29 S
-gun-turret 26,-30 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret 26,-30 ignore-unprioritised=true priority-list='["medium-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid"]'
 inserter 25,-29 S
-gun-turret -26,-30 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret -26,-30 ignore-unprioritised=true priority-list='["medium-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid"]'
 inserter -26,-29 S
 fast-transport-belt 0,-28 E
 fast-transport-belt -1,-28 W
@@ -205,49 +205,49 @@ gun-turret 3,-25 ignore-unprioritised=true priority-list='["small-metallic-aster
 inserter 2,-27 N
 gun-turret -3,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
 inserter -3,-27 N
-gun-turret 5,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret 5,-25 ignore-unprioritised=true priority-list='["medium-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid"]'
 inserter 4,-27 N
-gun-turret -5,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret -5,-25 ignore-unprioritised=true priority-list='["medium-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid"]'
 inserter -5,-27 N
-gun-turret 7,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret 7,-25 ignore-unprioritised=true priority-list='["small-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid"]'
 inserter 6,-27 N
-gun-turret -7,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret -7,-25 ignore-unprioritised=true priority-list='["small-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid"]'
 inserter -7,-27 N
-gun-turret 9,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret 9,-25 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
 inserter 8,-27 N
-gun-turret -9,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret -9,-25 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
 inserter -9,-27 N
-gun-turret 11,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret 11,-25 ignore-unprioritised=true priority-list='["small-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid"]'
 inserter 10,-27 N
-gun-turret -11,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret -11,-25 ignore-unprioritised=true priority-list='["small-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid"]'
 inserter -11,-27 N
-gun-turret 13,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret 13,-25 ignore-unprioritised=true priority-list='["medium-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid"]'
 inserter 12,-27 N
-gun-turret -13,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret -13,-25 ignore-unprioritised=true priority-list='["medium-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid"]'
 inserter -13,-27 N
 gun-turret 15,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
 inserter 14,-27 N
 gun-turret -15,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
 inserter -15,-27 N
-gun-turret 17,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret 17,-25 ignore-unprioritised=true priority-list='["medium-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid"]'
 inserter 16,-27 N
-gun-turret -17,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret -17,-25 ignore-unprioritised=true priority-list='["medium-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid"]'
 inserter -17,-27 N
-gun-turret 19,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret 19,-25 ignore-unprioritised=true priority-list='["small-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid"]'
 inserter 18,-27 N
-gun-turret -19,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret -19,-25 ignore-unprioritised=true priority-list='["small-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid"]'
 inserter -19,-27 N
-gun-turret 25,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret 25,-25 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
 inserter 24,-27 N
-gun-turret -25,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret -25,-25 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid"]'
 inserter -25,-27 N
-gun-turret 27,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret 27,-25 ignore-unprioritised=true priority-list='["small-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid"]'
 inserter 26,-27 N
-gun-turret -27,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret -27,-25 ignore-unprioritised=true priority-list='["small-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid"]'
 inserter -27,-27 N
-gun-turret 29,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret 29,-25 ignore-unprioritised=true priority-list='["medium-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid"]'
 inserter 28,-27 N
-gun-turret -29,-25 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret -29,-25 ignore-unprioritised=true priority-list='["medium-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid"]'
 inserter -29,-27 N
 rocket-turret 5,-23 ignore-unprioritised=true priority-list='["medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
 inserter 5,-21 S
@@ -297,25 +297,25 @@ gun-turret 25,-7 ignore-unprioritised=true priority-list='["small-metallic-aster
 inserter 23,-7 W
 gun-turret -25,-7 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
 inserter -24,-7 E
-railgun-turret 26,-2 E ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+railgun-turret 26,-2 E ignore-unprioritised=true priority-list='["big-carbonic-asteroid","big-oxide-asteroid","big-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","huge-metallic-asteroid"]'
 bulk-inserter 23,-2 W
-railgun-turret -27,-2 W ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+railgun-turret -27,-2 W ignore-unprioritised=true priority-list='["big-carbonic-asteroid","big-oxide-asteroid","big-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","huge-metallic-asteroid"]'
 bulk-inserter -24,-2 E
-gun-turret 25,3 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret 25,3 ignore-unprioritised=true priority-list='["medium-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid"]'
 inserter 23,3 W
-gun-turret -25,3 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret -25,3 ignore-unprioritised=true priority-list='["medium-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","small-metallic-asteroid"]'
 inserter -24,3 E
-railgun-turret 26,8 E ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+railgun-turret 26,8 E ignore-unprioritised=true priority-list='["huge-oxide-asteroid","huge-metallic-asteroid","huge-carbonic-asteroid","big-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid"]'
 bulk-inserter 23,8 W
-railgun-turret -27,8 W ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+railgun-turret -27,8 W ignore-unprioritised=true priority-list='["huge-oxide-asteroid","huge-metallic-asteroid","huge-carbonic-asteroid","big-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid"]'
 bulk-inserter -24,8 E
-gun-turret 25,13 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret 25,13 ignore-unprioritised=true priority-list='["small-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid"]'
 inserter 23,13 W
-gun-turret -25,13 ignore-unprioritised=true priority-list='["small-metallic-asteroid","small-carbonic-asteroid","small-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid","medium-oxide-asteroid"]'
+gun-turret -25,13 ignore-unprioritised=true priority-list='["small-oxide-asteroid","small-metallic-asteroid","small-carbonic-asteroid","medium-oxide-asteroid","medium-metallic-asteroid","medium-carbonic-asteroid"]'
 inserter -24,13 E
-railgun-turret 26,18 E ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+railgun-turret 26,18 E ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
 bulk-inserter 23,18 W
-railgun-turret -27,18 W ignore-unprioritised=true priority-list='["huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid","big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid"]'
+railgun-turret -27,18 W ignore-unprioritised=true priority-list='["big-metallic-asteroid","big-carbonic-asteroid","big-oxide-asteroid","huge-metallic-asteroid","huge-carbonic-asteroid","huge-oxide-asteroid"]'
 bulk-inserter -24,18 E
 bulk-inserter -1,-5 S use_filters=true filters='[{"index":1,"name":"railgun-ammo","quality":"normal","comparator":"="}]'
 bulk-inserter 1,-5 S use_filters=true filters='[{"index":1,"name":"uranium-rounds-magazine","quality":"normal","comparator":"="}]'
@@ -800,3 +800,257 @@ thruster -21,26 N
 thruster -7,26 N
 thruster 7,26 N
 thruster 21,26 N
+stone-wall 24,-14
+stone-wall -25,-14
+stone-wall 25,-14
+stone-wall -26,-14
+stone-wall 26,-14
+stone-wall -27,-14
+stone-wall 27,-14
+stone-wall -28,-14
+stone-wall 28,-14
+stone-wall -29,-14
+stone-wall 24,-10
+stone-wall -25,-10
+stone-wall 25,-10
+stone-wall -26,-10
+stone-wall 26,-10
+stone-wall -27,-10
+stone-wall 27,-10
+stone-wall -28,-10
+stone-wall 28,-10
+stone-wall -29,-10
+stone-wall 24,-9
+stone-wall -25,-9
+stone-wall 25,-9
+stone-wall -26,-9
+stone-wall 26,-9
+stone-wall -27,-9
+stone-wall 27,-9
+stone-wall -28,-9
+stone-wall 28,-9
+stone-wall -29,-9
+stone-wall 26,-8
+stone-wall -27,-8
+stone-wall 27,-8
+stone-wall -28,-8
+stone-wall 28,-8
+stone-wall -29,-8
+stone-wall 26,-7
+stone-wall -27,-7
+stone-wall 27,-7
+stone-wall -28,-7
+stone-wall 28,-7
+stone-wall -29,-7
+stone-wall 24,-6
+stone-wall -25,-6
+stone-wall 25,-6
+stone-wall -26,-6
+stone-wall 26,-6
+stone-wall -27,-6
+stone-wall 27,-6
+stone-wall -28,-6
+stone-wall 28,-6
+stone-wall -29,-6
+stone-wall 24,-5
+stone-wall -25,-5
+stone-wall 25,-5
+stone-wall -26,-5
+stone-wall 26,-5
+stone-wall -27,-5
+stone-wall 27,-5
+stone-wall -28,-5
+stone-wall 28,-5
+stone-wall -29,-5
+stone-wall 24,-4
+stone-wall -25,-4
+stone-wall 25,-4
+stone-wall -26,-4
+stone-wall 26,-4
+stone-wall -27,-4
+stone-wall 27,-4
+stone-wall -28,-4
+stone-wall 28,-4
+stone-wall -29,-4
+stone-wall 24,0
+stone-wall -25,0
+stone-wall 25,0
+stone-wall -26,0
+stone-wall 26,0
+stone-wall -27,0
+stone-wall 27,0
+stone-wall -28,0
+stone-wall 28,0
+stone-wall -29,0
+stone-wall 24,1
+stone-wall -25,1
+stone-wall 25,1
+stone-wall -26,1
+stone-wall 26,1
+stone-wall -27,1
+stone-wall 27,1
+stone-wall -28,1
+stone-wall 28,1
+stone-wall -29,1
+stone-wall 26,2
+stone-wall -27,2
+stone-wall 27,2
+stone-wall -28,2
+stone-wall 28,2
+stone-wall -29,2
+stone-wall 26,3
+stone-wall -27,3
+stone-wall 27,3
+stone-wall -28,3
+stone-wall 28,3
+stone-wall -29,3
+stone-wall 24,4
+stone-wall -25,4
+stone-wall 25,4
+stone-wall -26,4
+stone-wall 26,4
+stone-wall -27,4
+stone-wall 27,4
+stone-wall -28,4
+stone-wall 28,4
+stone-wall -29,4
+stone-wall 24,5
+stone-wall -25,5
+stone-wall 25,5
+stone-wall -26,5
+stone-wall 26,5
+stone-wall -27,5
+stone-wall 27,5
+stone-wall -28,5
+stone-wall 28,5
+stone-wall -29,5
+stone-wall 24,6
+stone-wall -25,6
+stone-wall 25,6
+stone-wall -26,6
+stone-wall 26,6
+stone-wall -27,6
+stone-wall 27,6
+stone-wall -28,6
+stone-wall 28,6
+stone-wall -29,6
+stone-wall 24,10
+stone-wall -25,10
+stone-wall 25,10
+stone-wall -26,10
+stone-wall 26,10
+stone-wall -27,10
+stone-wall 27,10
+stone-wall -28,10
+stone-wall 28,10
+stone-wall -29,10
+stone-wall 24,11
+stone-wall -25,11
+stone-wall 25,11
+stone-wall -26,11
+stone-wall 26,11
+stone-wall -27,11
+stone-wall 27,11
+stone-wall -28,11
+stone-wall 28,11
+stone-wall -29,11
+stone-wall 26,12
+stone-wall -27,12
+stone-wall 27,12
+stone-wall -28,12
+stone-wall 28,12
+stone-wall -29,12
+stone-wall 26,13
+stone-wall -27,13
+stone-wall 27,13
+stone-wall -28,13
+stone-wall 28,13
+stone-wall -29,13
+stone-wall 24,14
+stone-wall -25,14
+stone-wall 25,14
+stone-wall -26,14
+stone-wall 26,14
+stone-wall -27,14
+stone-wall 27,14
+stone-wall -28,14
+stone-wall 28,14
+stone-wall -29,14
+stone-wall 24,15
+stone-wall -25,15
+stone-wall 25,15
+stone-wall -26,15
+stone-wall 26,15
+stone-wall -27,15
+stone-wall 27,15
+stone-wall -28,15
+stone-wall 28,15
+stone-wall -29,15
+stone-wall 24,16
+stone-wall -25,16
+stone-wall 25,16
+stone-wall -26,16
+stone-wall 26,16
+stone-wall -27,16
+stone-wall 27,16
+stone-wall -28,16
+stone-wall 28,16
+stone-wall -29,16
+stone-wall 24,20
+stone-wall -25,20
+stone-wall 25,20
+stone-wall -26,20
+stone-wall 26,20
+stone-wall -27,20
+stone-wall 27,20
+stone-wall -28,20
+stone-wall 28,20
+stone-wall -29,20
+stone-wall 21,-3
+stone-wall -22,-3
+stone-wall 21,-2
+stone-wall -22,-2
+stone-wall 21,-1
+stone-wall -22,-1
+stone-wall 21,0
+stone-wall -22,0
+stone-wall 21,1
+stone-wall -22,1
+stone-wall 21,2
+stone-wall -22,2
+stone-wall 21,3
+stone-wall -22,3
+stone-wall 21,4
+stone-wall -22,4
+stone-wall 21,5
+stone-wall -22,5
+stone-wall 21,6
+stone-wall -22,6
+stone-wall 21,7
+stone-wall -22,7
+stone-wall 21,8
+stone-wall -22,8
+stone-wall 21,9
+stone-wall -22,9
+stone-wall 21,10
+stone-wall -22,10
+stone-wall 21,11
+stone-wall -22,11
+stone-wall 21,12
+stone-wall -22,12
+stone-wall 21,13
+stone-wall -22,13
+stone-wall 21,14
+stone-wall -22,14
+stone-wall 21,15
+stone-wall -22,15
+stone-wall 21,16
+stone-wall -22,16
+stone-wall 21,17
+stone-wall -22,17
+stone-wall 21,18
+stone-wall -22,18
+stone-wall 21,19
+stone-wall -22,19
+stone-wall 21,20
+stone-wall -22,20

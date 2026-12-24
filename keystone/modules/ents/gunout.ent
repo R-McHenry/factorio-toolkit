@@ -1,0 +1,5 @@
+# two hands into two chests of the robots' stock, each stopping at a limit
+t: inserter 12,3 W
+tc: passive-provider-chest 13,3
+m: inserter 12,10 W
+mc: passive-provider-chest 13,10

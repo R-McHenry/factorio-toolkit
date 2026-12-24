@@ -90,6 +90,7 @@ for x in range(6, 21, 4):
             if c > 0 and y == -2 and x == 6: continue      # the rockets' hands stand there
             put(f"cargo-bay {c},{y}")
 # --- --walls: a big asteroid that passes the bow meets nothing until the hub; it loses to each thing it breaks what that thing had in health (350 a wall)
+L_free = []
 if "--walls" in sys.argv:
     NAME += "w" + ("k" if "--kinds" in sys.argv else "" if "--spread" in sys.argv else "n")
     for y in range(C + 6, -7):
@@ -99,8 +100,25 @@ if "--walls" in sys.argv:
         for k in range(6):
             for x in (5 * k, 5 * k + 1, mx(5 * k), mx(5 * k + 1)):
                 for y in range(F, F + 3): put(f"stone-wall {x},{y}")
+    for y in range(C + 6, STERN - 6):                    # the flanks: behind the front of the railguns there, whose fire goes outward
+        for x in range(24, 29):
+            for c in (x, mx(x)): L_free.append((c, y))
+    for y in range(-3, STERN - 6):                       # between the bays and the side belt
+        for c in (21, mx(21)): L_free.append((c, y))
 # --- the stern
 for x in (-21, -7, 7, 21): put(f"thruster {x},{STERN - 1} N")
+def covered():
+    d = set()
+    for l in L:
+        w = l.split(); n, (x, y) = w[0], map(int, w[1].split(",")); r = {"cargo-bay": (2, 1, 2, 1), "gun-turret": (1, 0, 1, 0), "rocket-turret": (1, 1, 1, 1), "thruster": (2, 2, 4, 4)}.get(n, (0, 0, 0, 0))
+        if n == "railgun-turret": r = (1, 1, 2, 2) if w[2] in "NS" else (2, 2, 1, 1)
+        if n == "fast-splitter": r = (1, 1, 1, 1)
+        d |= {(a, b) for a in range(x - r[0], x + r[1] + 1) for b in range(y - r[2], y + r[3] + 1)}
+    return d
+if L_free:
+    d = covered()
+    for x, y in L_free:
+        if (x, y) not in d: put(f"stone-wall {x},{y}")
 if "--spread" in sys.argv: L = spread(L)
 with open(os.path.join(SHIP, "ents", "ram.ent") if os.path.isdir(os.path.join(SHIP, "ents")) else (os.makedirs(os.path.join(SHIP, "ents")) or os.path.join(SHIP, "ents", "ram.ent")), "w") as f: f.write("# written by ram.py\n" + "\n".join(L) + "\n")
 open(os.path.join(SHIP, "ram.fk"), "w").write(f'# Ram: see ram.py\nhull = Literal<file="ents/ram.ent"> @(0, 0)\n')

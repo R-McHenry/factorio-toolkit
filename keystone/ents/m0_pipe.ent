@@ -1,0 +1,7 @@
+# the oil works' water passes under the new turbines in one hop: these replace the joints at -20, -11 and -10
+pipe -20,-28
+pipe -19,-28
+pipe -18,-28
+pipe-to-ground -17,-28 W
+pipe-to-ground -7,-28 E
+pipe-to-ground -6,-28 W

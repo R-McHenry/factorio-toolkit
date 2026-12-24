@@ -1,0 +1,28 @@
+fkp 3 m0
+area box -60,-60,60,60
+inst e1 module origin -10,-17 rot 0 box -1,-1,1,0
+inst e1/m literal origin -10,-17 rot 0
+inst e2 module origin -14,-17 rot 0 box -1,-1,1,0
+inst e2/m literal origin -14,-17 rot 0
+inst hop literal origin 0,0 rot 0
+inst j module origin -12,-17 rot 0 box 0,0,0,0
+inst j/p literal origin -12,-17 rot 0
+inst t1 module origin -10,-21 rot 0 box -1,-2,1,2
+inst t1/m literal origin -10,-21 rot 0
+inst t2 module origin -10,-26 rot 0 box -1,-2,1,2
+inst t2/m literal origin -10,-26 rot 0
+inst t3 module origin -14,-21 rot 0 box -1,-2,1,2
+inst t3/m literal origin -14,-21 rot 0
+inst t4 module origin -14,-26 rot 0 box -1,-2,1,2
+inst t4/m literal origin -14,-26 rot 0
+net s1
+net s2
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p1 +stands/p29
+w 0 copper +stands/p29 +stands/p34
+e +power/p0 medium-electric-pole -12,-21 power=0
+e +power/p1 medium-electric-pole -12,-20 power=0
+e +stands/p29 medium-electric-pole -12,-11
+e +stands/p34 medium-electric-pole -16,-7
