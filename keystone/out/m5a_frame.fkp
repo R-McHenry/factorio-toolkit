@@ -5,6 +5,9 @@ e p2 big-electric-pole 401,114
 e p3 big-electric-pole 414,108
 e p4 big-electric-pole 416,84
 e port roboport 404,124
+e port2 roboport 411,104
+e s medium-electric-pole 414,104
+w 0 copper p3 s
 e q medium-electric-pole 402,119
 e r medium-electric-pole 407,122
 w 0 copper p0 p1
