@@ -20,8 +20,8 @@ inst brick/row/1/d/m literal origin 63,-13 rot 2
 inst brick/row/1/f module origin 63,-10 rot 0 box -1,-1,0,0
 inst brick/row/1/f/m literal origin 63,-10 rot 0
 inst brick/row/1/h literal origin 63,-14 rot 0
-inst quarry module origin 68,-7 rot 2 box -1,-1,1,1
-inst quarry/m literal origin 68,-7 rot 2
+inst quarry module origin 71,-6 rot 2 box -1,-1,1,1
+inst quarry/m literal origin 71,-6 rot 2
 inst stcoal module origin 112,130 rot 0 box 0,0,2,0
 inst stcoal/l literal origin 112,130 rot 0
 inst steel module origin 118,141 rot 0 box -1,-3,14,2
@@ -152,9 +152,7 @@ w 0 copper +power/p20 +power/p21
 w 0 copper +power/p21 +stands/p83
 w 0 copper +stands/p23 +stands/p31
 w 0 copper +stands/p31 +stands/p36
-w 0 copper +stands/p75 +stands/p83
-w 0 copper +stands/p83 +stands/p86
-w 0 copper +stands/p83 +stands/p89
+w 0 copper +stands/p81 +stands/p83
 e +power/p0 small-electric-pole 61,-10 power=0
 e +power/p1 small-electric-pole 119,137 power=0
 e +power/p2 small-electric-pole 125,137 power=0
@@ -164,9 +162,9 @@ e +power/p5 small-electric-pole 129,137 power=0
 e +power/p6 small-electric-pole 130,142 power=0
 e +power/p7 small-electric-pole 69,10 power=0
 e +power/p8 small-electric-pole 54,7 power=0
-e +power/p9 small-electric-pole 69,-4 power=0
+e +power/p9 small-electric-pole 69,-3 power=0
 e +power/p10 small-electric-pole 111,128 power=0
-e +power/p11 small-electric-pole 67,-11 power=0
+e +power/p11 small-electric-pole 67,-10 power=0
 e +power/p12 small-electric-pole 67,3 power=0
 e +power/p13 small-electric-pole 60,3 power=0
 e +power/p14 small-electric-pole 117,130 power=0
@@ -176,11 +174,9 @@ e +power/p17 small-electric-pole 50,28 power=0
 e +power/p18 small-electric-pole 50,31 power=0
 e +power/p19 small-electric-pole 105,124 power=0
 e +power/p20 small-electric-pole 99,120 power=0
-e +power/p21 small-electric-pole 93,116 power=0
+e +power/p21 small-electric-pole 95,114 power=0
 e +stands/p23 medium-electric-pole 42,32
 e +stands/p31 medium-electric-pole 47,37
 e +stands/p36 medium-electric-pole 47,46
-e +stands/p75 medium-electric-pole 88,107
-e +stands/p83 medium-electric-pole 88,114
-e +stands/p86 medium-electric-pole 80,115
-e +stands/p89 medium-electric-pole 88,119
+e +stands/p81 medium-electric-pole 82,109
+e +stands/p83 medium-electric-pole 88,112
