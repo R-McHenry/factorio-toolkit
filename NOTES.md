@@ -5811,6 +5811,10 @@ Found while modules were written for every recipe of the game (`scripts/author.p
   a flag no caller set any more, so in a call with several modules a pipe could go round outside its own.
 - **An item a recipe takes and makes** was asked at the difference on both sides (coal liquefaction: 13 heavy oil a second in, where it is 5).
   `machine_sides` has each side; `machine_rates` is still the difference. Coal liquefaction's two heavy-oil boxes were read as one.
+- **The routes of a Stack's cells are kept** when they were laid alone and placed at each copy. A port where two cells meet face to face has
+  nothing laid on it, so it was not counted as a port the inside part ends at, and the whole net was laid again: 24 machines took 20 s, now 2.
+- **A road's pipe meets the pipe of a kept part** at the module's port. The kept part has a name of its own in the search, and the pipe outside kept
+  off it as off another fluid's: a road that had to turn at the port found no way.
 - `Catalog.entities()` and `Catalog.burns(name)` are new calls for scripts: a script could list recipes and not machines or fuels.
 - Saved results are keyed on the version, which this change leaves as it is: whoever merges it names a new one.
 

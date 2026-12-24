@@ -505,6 +505,8 @@ class Search:
                         continue
                     cells = frozenset((a, c) for a in range(box[0], box[2] + 1) for c in range(box[1], box[3] + 1))
                     size = 3.0 * max(0, 3 - ran[s]) + p.size[0] * p.size[1] / 4 + 8 * (len(p.outs) - 1)
+                    # what comes from the west has to get round a module that takes it on its east side
+                    size += sum((3, 12, 3, 0)[ends[n][2]] for n, _i in p.ins)
                     for n, main in p.ins:
                         guard = cells | {(c[0] + DIR[c[2]][0] * z, c[1] + DIR[c[2]][1] * z) for q, c in ends.items() if q != n for z in range(2)}
                         rest = sum(min(left(*ends[q][:2], i), 1e6) + 3 for q, i in p.ins if q != n)
@@ -761,7 +763,7 @@ def compile_design(text, o, size, keep_off=(), *, seconds=300):
         f = os.path.join(tmp, "factory.fk")
         with open(f, "w", encoding="utf-8") as fh:
             fh.write(text)
-        e = Effort(lanes=True, ground=True, inserters=o.hands, tier=o.belts[0])
+        e = Effort(lanes=True, ground=True, inserters=o.hands, tier=o.belt)
         got = route_hierarchy(f, options=Options(effort=Scoped(e), keep_off=off), kinds=cells_of(text), stop=lambda: time.time() - t0 > seconds)
     d, r = got.design, got.routed
     j = judge(d, r.layout, got.table, routed=r)
@@ -821,22 +823,19 @@ write_layout(merge(layout, poles.layout), "{layout}")
 
 
 def write_parts(k, o, makings, W, show):
-    """A module for each thing, in one or two shapes."""
+    """A module for each thing, and one of four machines or more in a second shape with a row more: in an odd number of rows what it makes
+    leaves opposite to where its ingredients enter, in an even number beside them."""
     parts = {}
     for m in makings.values():
         t, got = time.time(), []
-        for rows in (1, 2):
+        for more in (0, 1):
             try:
-                a = author(m.recipe, m.each, machine=m.machine, fuel=m.fuel or None, pair=False, product=m.item, exact=True, belt=o.belts[0],
-                           inserter=o.hands, research=o.research, rows=rows if rows > 1 else None, width=max(16, W // 3), kinds=k, seconds=40)
+                got.append(author(m.recipe, m.each, machine=m.machine, fuel=m.fuel or None, pair=False, product=m.item, exact=True, belt=o.belt,
+                                  inserter=o.hands, research=o.research, rows=got[0].rows + 1 if more else None, width=max(16, W // 3), kinds=k, seconds=40))
             except CannotAuthor as e:
-                if not got and (rows == 2 or e.why in ("belt-full", "hands", "too-many-things")):
+                if not more:
                     raise CannotArrange(f"no module for {m.item}: {e}") from None
-                continue
-            if any(a.size == g.size for g in got):
-                break
-            got.append(a)
-            if a.count < 4:
+            if got[0].count < 4:
                 break
         for i, a in enumerate(got):
             key = a.name + ("B" if i else "")
@@ -858,11 +857,11 @@ def arrange(goals, raw, area=None, *, research=None, belt=None, inserter=None, a
     goals = {g: rate_of(r) for g, r in goals.items()}
     fluids = {i for r in k.cat.recipes() for part in ("ingredients", "products") for i in (q["name"] for q in r[part]) if k.cat.is_fluid(i)}
     o, makings, takes, lean = choose(goals, raw, kinds=k, research=research, belt=belt, inserter=inserter, avoid=avoid)
-    cap = k.cat.belt_throughput(o.belts[0])
+    cap = k.cat.belt_throughput(o.belt)
     for i, v in takes.items():
         n = raw[i] if isinstance(raw[i], int) else len(raw[i])
         if i not in fluids and v > n * cap * 1.0001:
-            raise CannotArrange(f"{a_minute(v)} {i} a minute are needed and {plural(n, o.belts[0])} of it "
+            raise CannotArrange(f"{a_minute(v)} {i} a minute are needed and {plural(n, o.belt)} of it "
                                 f"{'brings' if n == 1 else 'bring'} {a_minute(n * cap)}: bring {math.ceil(v / cap)}, or ask for less")
     for i, v in lean.items():
         show(f"{i}: {a_minute(v)}/min, from what {' and '.join(m.recipe for m in makings.values() if i in m.makes)} leaves")

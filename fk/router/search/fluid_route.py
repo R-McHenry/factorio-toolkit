@@ -495,6 +495,12 @@ def _world(flat, lay, cat, nets_all, blocked, box, keep, standing=((), ())):
     for (a, _b), nets in sorted(w.xcon.items()):
         if len(nets) == 1 and a in w.owner and not w.owner[a]:
             w.owner[a] = nets[0]
+        # B9 S2: a kept part's pipe on the cell inside the port (its net is ``<group>:k``) is what the part
+        # outside meets there
+        # TEST: B9 S2 tests/test_router_kept_cells.py a road's pipe meets a module's kept pipes
+        if a in w.owner and w.owner[a] in {n.split(":p")[0] + ":k" for n in nets}:
+            for pair in ((a, _b), (_b, a)):
+                w.xcon[pair] = tuple(sorted({*w.xcon.get(pair, ()), w.owner[a]}))
     return w, owners, g
 
 

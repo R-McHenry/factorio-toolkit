@@ -762,6 +762,7 @@ class Authored:
     tried: int
     plan: Plan
     shape: Shape
+    rows: int = 1
 
     def write(self, path):
         """The source into a file -> its path."""
@@ -808,7 +809,7 @@ def author(recipe, rate="15/min", *, machine=None, belt=None, inserter=None, fue
                 why.append(got.problems)
                 break
         else:
-            return Authored(text, name, p.recipe, p.product, p.machine, p.count, p.rate, ends, size, got.layout, tried, p, s)
+            return Authored(text, name, p.recipe, p.product, p.machine, p.count, p.rate, ends, size, got.layout, tried, p, s, full[0])
     last = why[-1][0] if why else ("no-shape", "no shape to try")
     raise CannotAuthor(f"{p.recipe} x{p.count}: none of {plural(tried, 'shape')} compiled complete; the last: {last[0]} {last[1][:200]}", last[0])
 
