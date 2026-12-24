@@ -4025,6 +4025,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       decon 39,127,39,128
       at +1m
       paste out/arms_auto.fkp @0,0 ghosts      # and the arms bench feeds itself
+      paste out/arms_cap.fkp @0,0 ghosts force      # up to three thousand packs
       sv_shop: save shop
     ]
     [ # eighteen foundries more from Vulcanus
@@ -4106,8 +4107,26 @@ paste out/opening_frame.fkp @0,0 ghosts
       when built m11_z
       sv_m11c: save m11c
     ]
-    [ # three hundred carriers more: with eighty every one was in the air, and what the shop, the yard and yellow asked for waited
+    [ # six hundred carriers more: with eighty every one was in the air, and what the shop, the yard and yellow asked for waited
       when done m11_s1
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @224,-16 --name roboport
+      at +2m
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @230,-45 --name roboport
+      at +2m
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @167,-47 --name roboport
+      at +2m
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @254,-98 --name roboport
+      at +2m
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @195,-28 --name roboport
+      at +2m
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @278,-24 --name roboport
+      at +2m
       when have logistic-robot >= 50
       carry logistic-robot 50 in @224,-16 --name roboport
       at +2m

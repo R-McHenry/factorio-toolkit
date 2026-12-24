@@ -36,4 +36,6 @@ open(os.path.join(OUT, "concrete_auto.fkp"), "w").write(f"fkp 3 concrete_auto\ne
 open(os.path.join(OUT, "refined_auto.fkp"), "w").write(f"fkp 3 refined_auto\ne c requester-chest 69,33 {ask('concrete=20 iron-stick=8 steel-plate=1', 5)}\ne o fast-inserter 66,35 N {LIM('refined-concrete', 600)}\ne p passive-provider-chest 66,36\n")
 # the arms bench's seven chests, asking
 ARMS = {123: "firearm-magazine=100", 124: "steel-plate=50", 125: "copper-plate=100", 127: "grenade=50", 120: "grenade=50", 128: "stone-wall=100", 121: "stone-wall=100"}
+# and its two hands stop at three thousand packs: without a limit a hundred carriers flew coal and bricks across the base while the silos waited for plates
+open(os.path.join(OUT, "arms_cap.fkp"), "w").write(f"fkp 3 arms_cap\ne a inserter 42,130 N {LIM('military-science-pack', 3000)}\ne b inserter 42,118 S {LIM('military-science-pack', 3000)}\n")
 open(os.path.join(OUT, "arms_auto.fkp"), "w").write("fkp 3 arms_auto\n" + "".join(f"e c{y} requester-chest 39,{y} {ask(g, 1)}\n" for y, g in ARMS.items()))
