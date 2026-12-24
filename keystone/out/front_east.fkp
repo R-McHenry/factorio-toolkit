@@ -1,0 +1,7 @@
+fkp 3 front_east
+e s medium-electric-pole 533,-112
+e a big-electric-pole 541,-112
+e b big-electric-pole 569,-112
+e p roboport 573,-112
+w 0 copper s a
+w 0 copper a b

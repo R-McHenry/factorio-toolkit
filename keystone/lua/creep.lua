@@ -1,12 +1,14 @@
 -- A player's look and click, once per call: ghosts of gun turrets where the nests are NOW, from ground a roboport holds. Nothing is made: robots bring turrets and rounds from stock.
 --   go port=X,Y [reach=52] [blocks=3] [gap=15] [rounds=20] [round=firearm-magazine]   blocks of twelve side by side, their middle GAP cells from the nearest worm or nest within REACH+25 of the port; nothing where there is none
 --   both take surface=PLANET (Nauvis if nothing is said)
---   back port=X,Y keep=X0,Y0,X1,Y1[;...] [reach=60]         every gun turret round the port ordered out again, but for those in the boxes KEEP
+--   back port=X,Y keep=X0,Y0,X1,Y1[;...] [reach=60]         every gun turret round the port ordered out again, but for those in the boxes KEEP; far=N: only those with no nest or worm within N, for the next step
 local kv, F = ARGS.kv, game.forces.player local s = game.surfaces[kv.surface or "nauvis"]
 local px, py = kv.port:match("(-?%d+),(-?%d+)") px, py = tonumber(px), tonumber(py) local R = tonumber(kv.reach or 52)
 if ARGS.words[1] == "back" then
   local n, own = 0, storage.creep or {} R = tonumber(kv.reach or 60)      -- only what GO itself ordered: the ring's and the plan's stands are no business of this
-  local function kept(p) for a, b, c, d in kv.keep:gmatch("(-?%d+),(-?%d+),(-?%d+),(-?%d+)") do if p.x >= tonumber(a) and p.x <= c + 1 and p.y >= tonumber(b) and p.y <= d + 1 then return true end end end
+  local function stays(p) for a, b, c, d in kv.keep:gmatch("(-?%d+),(-?%d+),(-?%d+),(-?%d+)") do if p.x >= tonumber(a) and p.x <= c + 1 and p.y >= tonumber(b) and p.y <= d + 1 then return true end end end
+  local far, foes = tonumber(kv.far or 0), kv.far and s.find_entities_filtered{type = {"turret", "unit-spawner"}, force = "enemy", area = {{px - R - 40, py - R - 40}, {px + R + 40, py + R + 40}}} or {}
+  local function kept(p) for _, f in pairs(foes) do if (f.position.x - p.x) ^ 2 + (f.position.y - p.y) ^ 2 < far * far then return true end end return stays(p) end
   for _, e in pairs(s.find_entities_filtered{name = {"gun-turret", "entity-ghost"}, ghost_name = nil, area = {{px - R, py - R}, {px + R, py + R}}, force = F}) do
     if e.name == "gun-turret" or e.ghost_name == "gun-turret" then local at = s.name .. e.position.x .. "," .. e.position.y if own[at] and not kept(e.position) then e.order_deconstruction(F) own[at] = nil n = n + 1 end end end
   rcon.print(n .. " turrets ordered back") return
