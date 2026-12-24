@@ -25,8 +25,8 @@ w: paste out/m5a_way.fkp @0,0 ghosts
   save m5a
 ]
 [ paste out/yard_frame.fkp @0,0 ghosts
+  when made rocket-silo >= 1      # until then all concrete is the silo's, and the bench's hand at 62,39 would take it into stock
   paste out/cent_bench.fkp @0,0 ghosts
-  when made rocket-silo >= 1      # until then all concrete is the silo's
   carry stone-brick 220 in @59,37 --name steel-chest
   at +2m
   carry iron-ore 44 in @59,37 --name steel-chest
