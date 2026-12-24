@@ -18,8 +18,11 @@ Plans that keep every rule (`free.py`) are the other side.
 | seconds for each thing placed | rocket after | things placed |
 |---|---|---|
 | 0.5 (a person) | 101 min | 8,400 |
-| 1/60 (one a tick) | under 79 min, not settled, electric drills left out | 73,000 |
-| 0, and items move for free | under 62 min, not settled, electric drills left out | does not matter |
+| 1/60 (one a tick) | 59 min | 46,700 |
+| 0, and items move for free | 45 min | does not matter |
+
+All three have settled for this order of technologies and 30 steps; another order or finer steps could still beat them. With no build time and free movement the plan uses
+burner drills only (24,700 of them, half fed by hand at no cost): the bare drill is the cheaper one. At one thing a tick it uses electric drills only (2,970).
 
 **Burner against electric drills.** Early plans built only burner drills. First cause: they got their belts for free. Second and real cause: the
 electric drill has a technology of its own that the silo does not need, so the plan did not have it (`EXTRA` in `free.py` now adds it). With it the
