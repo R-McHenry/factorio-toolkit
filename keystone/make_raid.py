@@ -20,14 +20,14 @@ def lines(every=60):
     return out
 if __name__ == "__main__":
     import re
-    TOUR = "on tour repeat 10m when time > 275m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=16 below=6      # a round of all guards as long as the run lasts: whoever holds fewer than 6 gets more (at 12 it took four thousand magazines at once)"
+    TOUR = "on tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)"
     for f in ("r1.plan", "m3.plan", "m4.plan", "m8.plan", "m5a.plan", "m6.plan", "ship.plan", "m7.plan"):      # in each stage for its own play; make_run.py keeps the first
         q = os.path.join(os.path.dirname(os.path.abspath(__file__)), f)
         if not os.path.exists(q): continue
         t = re.sub(r"on tour .*\n", "", re.sub(r"\[ # guards.*?\n\]\n", "", open(q).read(), flags=re.S)); k = t.rindex("\nend ") + 1; open(q, "w").write(t[:k] + TOUR + "\n" + t[k:])
     # R1's plan puts the guns up as soon as its robots are free: the mine's guards first, then the ring from the east round
     order = sorted(RING, key=lambda c: (-(c[0] > 180), -(c[1] < -40), -c[0]))
-    ring = ["  paste out/guns12.fkp @%d,%d ghosts force" % g for g in GUARDS] + ["  game --file lua/arm.lua %d,%d,%d,%d firearm-magazine=10" % (x - 1, y - 1, x + 7, y + 5) for x, y in GUARDS] + [l for x, y in order for l in (f"  paste out/guns4.fkp @{x},{y} ghosts force", f"  game --file lua/arm.lua {x},{y},{x + 3},{y + 3} firearm-magazine=8")] + ["  when built p      # R1's own ports first: six are in stock, and one is made a minute", "  paste out/ring_ports_frame.fkp @0,0 ghosts", "  paste out/ring_ports.fkp @0,0 ghosts"]
+    ring = ["  paste out/guns12.fkp @%d,%d ghosts force" % g for g in GUARDS] + ["  game --file lua/arm.lua %d,%d,%d,%d firearm-magazine=25" % (x - 1, y - 1, x + 7, y + 5) for x, y in GUARDS] + [l for x, y in order for l in (f"  paste out/guns4.fkp @{x},{y} ghosts force", f"  game --file lua/arm.lua {x},{y},{x + 3},{y + 3} firearm-magazine=8")] + ["  when built p      # R1's own ports first: six are in stock, and one is made a minute", "  paste out/ring_ports_frame.fkp @0,0 ghosts", "  paste out/ring_ports.fkp @0,0 ghosts"]
     open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "guns4.fkp"), "w").write("fkp 3 guns4\n" + "".join(f"e t{a}{b} gun-turret {a},{b}\n" for a in (1, 3) for b in (1, 3)))
     q = os.path.join(os.path.dirname(os.path.abspath(__file__)), "r1.plan"); t = re.sub(r"  # ring.*?  # end of the ring\n", "", open(q).read(), flags=re.S)
     t = re.sub(r"\[ # ring.*?  # end of the ring\n\]\n", "", t, flags=re.S)

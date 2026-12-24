@@ -87,3 +87,4 @@
 - **What is swapped into a running belt goes first and alone.** R1's taps were ordered with a thousand other ghosts, and copper stood still for 26 minutes.
 - **A two-by-two piece's anchor is its lower right cell; a cliff refuses a ghost without a word** (`cl.lua`-style maps show both).
 - **A worm of Vulcanus is fought from the ground beside its own** (`lua/edge.lua`): turrets there do not wake it, a compact block of 14 by 12 with plain magazines wins four times of four at damage 4, a long shallow one two of three. A cargo pod holds ten stacks.
+- **A box ordered out takes the spider in it along**: it is marked, stands still for ever and its robots with it. Order round it. And it does not cross lava: the way west from 14,-139 goes round by -12,-100.

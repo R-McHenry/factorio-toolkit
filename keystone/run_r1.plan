@@ -5,8 +5,8 @@ from l1b
   when built r1_t
   paste out/guns12.fkp @312,-60 ghosts force
   paste out/guns12.fkp @266,-73 ghosts force
-  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
-  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
+  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=25
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=25
   paste out/guns4.fkp @234,-45 ghosts force
   game --file lua/arm.lua 234,-45,237,-42 firearm-magazine=8
   paste out/guns4.fkp @212,-55 ghosts force
@@ -167,6 +167,12 @@ decon 25,-6,25,-6
   when made passive-provider-chest >= 2
   carry passive-provider-chest 2 out @112,17 --name assembling-machine-2
   r1_u: paste out/chestouts.fkp @0,0 ghosts
+  when built r1_u
+  r1_gt: paste out/green_tap.fkp @0,0 ghosts   # green circuits off the works' belt into stock: the third chest ever made, for each one more wants three of them
+  when built r1_gt and have electronic-circuit >= 120 and have advanced-circuit >= 40
+  carry electronic-circuit 120 in @109,16 --name iron-chest
+  at +2m
+  carry advanced-circuit 40 in @109,16 --name iron-chest
 ]
 # ---- arms
 [ when built sv_r1
@@ -821,7 +827,6 @@ decon 25,-6,25,-6
       m7_latev: game --file spider.lua list
       when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
       paste out/m7_mark.fkp @0,0 ghosts      # a radar by the silo: it ends the three beats
-      game --file out/cargo_vulcanus.lua hub=swallow trip=home as=own
       game --file out/cargo_vulcanus.lua hub=swallow trip=0
       game --file spider.lua drop platform=swallow x=-2 y=-20 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=14 storage-chest=3 medium-electric-pole=18 requester-chest=3 inserter=3
       at +30s
@@ -835,26 +840,33 @@ decon 25,-6,25,-6
       at +20s
       game --file spider.lua empty x=0 y=-10 radius=10
       at +1m
-      game --file spider.lua go 0,-60 -16,-140
+      game --file spider.lua go 14,-60 14,-139
       at +5s
       when arrived kit-spider
-      m7_wh0: paste out/worm_back.fkp @-30,-154 ghosts force on vulcanus
-      game --file ../spine/lua/arm.lua surface=vulcanus -30,-154,-3,-137 firearm-magazine=9
+      m7_wh0: paste out/worm_block.fkp @0,-150 ghosts force on vulcanus
+      game --file ../spine/lua/arm.lua surface=vulcanus 0,-150,27,-127 firearm-magazine=9
       when built m7_wh0
-      at +4m
-      m7_wh1: paste out/worm_front.fkp @-30,-160 ghosts force on vulcanus
-      game --file ../spine/lua/arm.lua surface=vulcanus -30,-160,-3,-155 firearm-magazine=9
-      at +8m      # its round takes four
-      decon -30,-160,-3,-137 on vulcanus
-      at +4m
-      game --file spider.lua go -33,-133 -42,-212
+      at +7m
+      m7_wh1: paste out/worm_bait.fkp @4,-162 ghosts force on vulcanus
+      game --file ../spine/lua/arm.lua surface=vulcanus 4,-162,11,-161 firearm-magazine=10
+      when built m7_wh1
+      at +40s
+      game --file spider.lua go 14,-95
       at +5s
       when arrived kit-spider
-      m7_wt: paste out/worm_guns.fkp @-58,-232 ghosts force on vulcanus
-      game --file ../spine/lua/arm.lua surface=vulcanus -58,-232,-27,-213 firearm-magazine=7
-      game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them
-      at +5m
-      game --file spider.lua go -33,-133 -12,-100 -2,-32
+      at +7m      # its round takes four
+      game --file spider.lua go 14,-139
+      at +5s
+      when arrived kit-spider
+      decon 0,-163,10,-127 on vulcanus
+      decon 18,-163,28,-127 on vulcanus
+      decon 11,-163,17,-145 on vulcanus
+      decon 11,-135,17,-127 on vulcanus
+      at +6m
+      game --file spider.lua go 14,-95 -12,-60
+      at +5s
+      when arrived kit-spider
+      game --file spider.lua go -2,-32
       at +5s
       when arrived kit-spider
       game --file spider.lua empty x=-2 y=-20 radius=6
@@ -862,18 +874,37 @@ decon 25,-6,25,-6
       m7_yard1: paste ../spine/out/vulcanus_yard.fkp @0,0 ghosts on vulcanus
       when built m7_yard1
       carry logistic-robot 10 in @8,-38 --name roboport on vulcanus
+      game --file out/cargo_vulcanus.lua pad=-10,-42 trip=rounds as=rounds
       game --file out/cargo_vulcanus.lua pad=-10,-42 trip=2
       game --file out/cargo_vulcanus.lua hub=swallow trip=2
-      game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:quiet>60,ice>100
+      game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>2400,ice>100 vulcanus:quiet>60,ice>100
       m7_works1: paste ../spine/out/vulcanus.fkp @0,0 ghosts on vulcanus
       game --file spider.lua go 50,20 100,60 146,72 100,60 50,20 -2,-32     # it shows the ground the lines cross
       when built m7_works1
       game --file out/cargo_vulcanus.lua pad=-10,-42 trip=3
+      game --file out/cargo_vulcanus.lua hub=swallow trip=home as=own
       game --file out/cargo_vulcanus.lua hub=swallow trip=3
       m7_coal1v: paste ../spine/out/vulcan_coal.fkp @0,0 ghosts on vulcanus
       m7_lime1v: paste ../spine/out/vulcan_calcite.fkp @0,0 ghosts on vulcanus
       m7_acid1v: paste ../spine/out/vulcan_acid.fkp @0,0 ghosts on vulcanus
       paste ../spine/out/vulcanus_first.fkp @0,0 ghosts on vulcanus      # iron and the drills' maker: the rocks' ore goes no further than two foundries and a drill or three
+      m7_wo: paste out/ore_way.fkp @0,0 ghosts force on vulcanus
+      game --file spider.lua go -2,-32
+      at +5s
+      when arrived kit-spider
+      game --file spider.lua trash gun-turret firearm-magazine      # into the works' store
+      when built m7_wo
+      at +3m
+      m7_wt: paste out/worm_guns.fkp @-58,-232 ghosts force on vulcanus
+      game --file ../spine/lua/arm.lua surface=vulcanus -58,-232,-27,-213 firearm-magazine=8
+      when built m7_wt
+      at +4m
+      game --file out/cargo_vulcanus.lua pad=-10,-42 trip=0 as=rounds
+      game --file spider.lua go -12,-100 -33,-133 -42,-200
+      at +5s
+      when arrived kit-spider
+      game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them
+      at +3m
       m7_ore1v: paste ../spine/out/vulcan_ore.fkp @0,0 ghosts on vulcanus
       # two more fields of rocks: the first foundry and the first big drill take 70 carbide between them, and the packs' belt fills first
       game --file spider.lua go -33,-133 -42,-212 -72,-226
@@ -889,7 +920,7 @@ decon 25,-6,25,-6
       game --file spider.lua go -33,-133 -10,-70
       at +5s
       when arrived kit-spider
-      game --file spider.lua trash tungsten-ore stone iron-ore copper-ore gun-turret uranium-rounds-magazine
+      game --file spider.lua trash tungsten-ore stone iron-ore copper-ore gun-turret firearm-magazine
       when built m7_ore1v
       m7_cast1v: paste ../spine/out/vulcanus_cast.fkp @0,0 ghosts on vulcanus
       when built m7_coal1v and built m7_acid1v and built m7_lime1v and built m7_cast1v
@@ -911,7 +942,7 @@ decon 25,-6,25,-6
 on r1_keep repeat 1m when alert no-research do research concrete flammables low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining
 on r1_guns when research research-speed-2 do research weapon-shooting-speed-1 physical-projectile-damage-1 weapon-shooting-speed-2      # the raid's, before the rocket's; the queue holds seven
 on r1_more when research weapon-shooting-speed-1 do research physical-projectile-damage-2 mining-productivity-1
-on r1_tour repeat 10m when time > 275m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=16 below=6      # a round of all guards as long as the run lasts: whoever holds fewer than 6 gets more (at 12 it took four thousand magazines at once)
+on r1_tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
 on arms_keep repeat 1m when alert no-research and built sv_r1 do research research-speed-3 low-density-structure processing-unit
 on m3_more when research weapon-shooting-speed-1 and built sv_r1 do research physical-projectile-damage-2 mining-productivity-1
 on m3_keep repeat 1m when alert no-research and built sv_r1 do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3 solar-energy

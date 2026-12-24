@@ -102,7 +102,6 @@ from m6s
   latev: game --file spider.lua list
   when arrived kit-spider              # up, over and down again: the three beats at the plan's end see to it
   paste out/m7_mark.fkp @0,0 ghosts      # a radar by the silo: it ends the three beats
-  game --file out/cargo_vulcanus.lua hub=swallow trip=home as=own
   game --file out/cargo_vulcanus.lua hub=swallow trip=0
   game --file spider.lua drop platform=swallow x=-2 y=-20 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=14 storage-chest=3 medium-electric-pole=18 requester-chest=3 inserter=3
   at +30s
@@ -134,16 +133,15 @@ from m6s
   game --file spider.lua go 14,-139
   at +5s
   when arrived kit-spider
-  decon 4,-162,31,-127 on vulcanus
-  at +5m
-  game --file spider.lua go -33,-133 -42,-212
+  decon 0,-163,10,-127 on vulcanus
+  decon 18,-163,28,-127 on vulcanus
+  decon 11,-163,17,-145 on vulcanus
+  decon 11,-135,17,-127 on vulcanus
+  at +6m
+  game --file spider.lua go 14,-95 -12,-60
   at +5s
   when arrived kit-spider
-  wt: paste out/worm_guns.fkp @-58,-232 ghosts force on vulcanus
-  game --file ../spine/lua/arm.lua surface=vulcanus -58,-232,-27,-213 firearm-magazine=7
-  game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them
-  at +5m
-  game --file spider.lua go -33,-133 -12,-100 -2,-32
+  game --file spider.lua go -2,-32
   at +5s
   when arrived kit-spider
   game --file spider.lua empty x=-2 y=-20 radius=6
@@ -151,18 +149,37 @@ from m6s
   yard1: paste ../spine/out/vulcanus_yard.fkp @0,0 ghosts on vulcanus
   when built yard1
   carry logistic-robot 10 in @8,-38 --name roboport on vulcanus
+  game --file out/cargo_vulcanus.lua pad=-10,-42 trip=rounds as=rounds
   game --file out/cargo_vulcanus.lua pad=-10,-42 trip=2
   game --file out/cargo_vulcanus.lua hub=swallow trip=2
-  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 vulcanus:quiet>60,ice>100
+  game --file ../spine/lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>2400,ice>100 vulcanus:quiet>60,ice>100
   works1: paste ../spine/out/vulcanus.fkp @0,0 ghosts on vulcanus
   game --file spider.lua go 50,20 100,60 146,72 100,60 50,20 -2,-32     # it shows the ground the lines cross
   when built works1
   game --file out/cargo_vulcanus.lua pad=-10,-42 trip=3
+  game --file out/cargo_vulcanus.lua hub=swallow trip=home as=own
   game --file out/cargo_vulcanus.lua hub=swallow trip=3
   coal1v: paste ../spine/out/vulcan_coal.fkp @0,0 ghosts on vulcanus
   lime1v: paste ../spine/out/vulcan_calcite.fkp @0,0 ghosts on vulcanus
   acid1v: paste ../spine/out/vulcan_acid.fkp @0,0 ghosts on vulcanus
   paste ../spine/out/vulcanus_first.fkp @0,0 ghosts on vulcanus      # iron and the drills' maker: the rocks' ore goes no further than two foundries and a drill or three
+  wo: paste out/ore_way.fkp @0,0 ghosts force on vulcanus
+  game --file spider.lua go -2,-32
+  at +5s
+  when arrived kit-spider
+  game --file spider.lua trash gun-turret firearm-magazine      # into the works' store
+  when built wo
+  at +3m
+  wt: paste out/worm_guns.fkp @-58,-232 ghosts force on vulcanus
+  game --file ../spine/lua/arm.lua surface=vulcanus -58,-232,-27,-213 firearm-magazine=8
+  when built wt
+  at +4m
+  game --file out/cargo_vulcanus.lua pad=-10,-42 trip=0 as=rounds
+  game --file spider.lua go -12,-100 -33,-133 -42,-200
+  at +5s
+  when arrived kit-spider
+  game --file spider.lua clear radius=20          # rocks: the first tungsten ore is in them
+  at +3m
   ore1v: paste ../spine/out/vulcan_ore.fkp @0,0 ghosts on vulcanus
   # two more fields of rocks: the first foundry and the first big drill take 70 carbide between them, and the packs' belt fills first
   game --file spider.lua go -33,-133 -42,-212 -72,-226
@@ -178,7 +195,7 @@ from m6s
   game --file spider.lua go -33,-133 -10,-70
   at +5s
   when arrived kit-spider
-  game --file spider.lua trash tungsten-ore stone iron-ore copper-ore gun-turret uranium-rounds-magazine
+  game --file spider.lua trash tungsten-ore stone iron-ore copper-ore gun-turret firearm-magazine
   when built ore1v
   cast1v: paste ../spine/out/vulcanus_cast.fkp @0,0 ghosts on vulcanus
   when built coal1v and built acid1v and built lime1v and built cast1v
@@ -200,5 +217,5 @@ on boardv repeat 5m when done foldv and stands spidertron >= 1 do game --file sp
 on upv repeat 10m when done foldv and stands radar < 1 do game --file lua/spider.lua launch x=286 y=178 platform=swallow with=spidertron
 on downv repeat 10m when done latev and stands radar < 1 do game --file lua/spider.lua drop platform=swallow over=vulcanus x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=230
 on landv repeat 1m when done latev and stands radar < 1 do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
-on tour repeat 10m when time > 275m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=16 below=6      # a round of all guards as long as the run lasts: whoever holds fewer than 6 gets more (at 12 it took four thousand magazines at once)
+on tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
 end +600m

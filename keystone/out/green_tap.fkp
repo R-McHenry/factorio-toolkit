@@ -1,0 +1,3 @@
+fkp 3 green_tap
+e h2 inserter 144,-48 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":200,"first_signal":{"name":"electronic-circuit","type":"item"}}'
+e c2 passive-provider-chest 144,-49

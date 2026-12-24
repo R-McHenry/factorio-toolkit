@@ -19,4 +19,9 @@ b[k] = "[ at +10s"; open(H + "/m7_late.plan", "w").write("\n".join(["# bench: th
 
 # and the fight alone, from the save m7block (the back rows stand loaded), with a look every five seconds
 q = open(H + "/m7_late.plan").read(); k = q.index("  wh1: paste"); q2 = q[:k] + "  save m7block\n" + q[k:]; open(H + "/m7_late.plan", "w").write(q2.replace("\non parts", "\non look repeat 5s when done wh0 do game --file lua/vlook.lua\non parts", 1))
-e = q.index("  game --file spider.lua go -33,-133 -42,-212", k); open(H + "/m7_fight.plan", "w").write("# bench: the first worm, from the save m7block (written by lab/m7bench.py)\nfrom m7block\n[ at +1s\n" + q[k:e] + "  save m7won\n]\non look repeat 5s when time > 0 do game --file lua/vlook.lua\nend +15m\n")
+e = q.index("  game --file spider.lua go 14,-95 -12,-60", k); open(H + "/m7_fight.plan", "w").write("# bench: the first worm, from the save m7block (written by lab/m7bench.py)\nfrom m7block\n[ at +1s\n" + q[k:e] + "  save m7won\n]\non look repeat 5s when time > 0 do game --file lua/vlook.lua\nend +15m\n")
+
+# and everything after the block: the bait, the works, the trips
+a = open(H + "/m7_late.plan").read(); k = a.index("  save m7block\n") + len("  save m7block\n")
+a = "\n".join(l for l in a[k:].split("\n") if not re.match(r"on (upv|boardv|downv|landv) ", l)).replace("done wh0", "time > 0")
+open(H + "/m7_after.plan", "w").write("# bench: from the loaded block on (written by lab/m7bench.py)\nfrom m7block\ngame --file lua/lend.lua 98,85 radar=1 passive-provider-chest=10\n[ at +1s\n" + a)

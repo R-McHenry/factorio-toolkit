@@ -12,8 +12,11 @@ from m7block
   game --file spider.lua go 14,-139
   at +5s
   when arrived kit-spider
-  decon 4,-162,31,-127 on vulcanus
-  at +5m
+  decon 0,-163,10,-127 on vulcanus
+  decon 18,-163,28,-127 on vulcanus
+  decon 11,-163,17,-145 on vulcanus
+  decon 11,-135,17,-127 on vulcanus
+  at +6m
   save m7won
 ]
 on look repeat 5s when time > 0 do game --file lua/vlook.lua
