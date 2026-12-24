@@ -623,6 +623,8 @@ Rails are left out.
   An attribute that is a game setting is named as the game's blueprint names the field (a
   splitter's `input_priority`, `output_priority` and `filter`): the router writes it, the judge
   reads it, and the codec and the game's read carry it, under that one name.
+  An inserter's `filter` is the exception in form: item names with bars between them
+  (`coal|stone`), which the codec turns into the game's whitelist and back.
 - **L2.** A key is `<owner>/<local>`. The owner is an instance path, a net, or a cover
   such as power. A layout matches a game by cell and name, never by the game's unit
   numbers.

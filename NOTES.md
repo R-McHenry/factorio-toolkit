@@ -5546,3 +5546,10 @@ Written on a copy of `15e7b46`, not committed. No game was needed but for the me
   splitters. Measured in the game, half full and full: `loop.fk` (branching roads) is one loop, and in 150 s every item got to
   seven or all eight of its dead ends; `block.fk` (a closed ring) is two loops that never mix, and full, one lane of the inner one
   stood still, with no gap left in it; `block-joined.fk`, with one splitter intersection on the ring, is one system again.
+
+## An inserter's filter reaches the game (L1)
+
+- **The fault.** The router marks a hand that must take one item only (`filter=a|b`) and the judge counts on it, but the blueprint writer kept the
+  mark as a tag of its own, so in the game the hand took anything. Found in Bob's and Angel's mods, where a crusher gives crushed ore and stone and the ore went
+  out with the stone. The plain game had the same fault.
+- **Now** the codec writes it as the game's whitelist and reads it back in the same form.

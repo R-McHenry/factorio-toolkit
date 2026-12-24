@@ -8,10 +8,10 @@ A test's ids are the promise ids its name carries (`test_M38_...`, `test_A4_J2_.
 
 | | |
 |---|---|
-| Test files | 195 |
-| Tests | 2171 |
+| Test files | 196 |
+| Tests | 2172 |
 | Of them xfail | 1 |
-| Tests naming no id | 36 |
+| Tests naming no id | 37 |
 | Promises in SPEC.md | 296 |
 | Promises a test names | 284 |
 | Promises no test names | 12 |
@@ -463,6 +463,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 | test_astra_delivery.py | 1 | 0 | K16 X1 X13 X20 | K16 X1 X13 X20 |
 | test_astra_live.py | 1 | 0 | K16 X1 Y13 | - |
 | test_astra_rates.py | 7 | 0 | I1 K19 K24 K37 X1 X3 X20 | - |
+| test_blueprint_hand_filter.py | 1 | 0 | - | L1 Y12 |
 | test_catalog_types.py | 4 | 0 | Q4 Q9 | Q4 Q9 |
 | test_circuits.py | 33 | 0 | M18 M26 M28 Q6 Q9 U4 Y1 Y2 Y3 Y4 Y5 Y6 Y7 Y8 Y9 Y10 Y11 Y12 Y13 | Y1 Y2 Y3 Y4 Y5 Y6 Y7 Y8 Y9 Y10 Y11 Y12 Y13 |
 | test_circuits_p26.py | 3 | 0 | X15 Y15 | Y15 Y16 |
@@ -653,6 +654,7 @@ Tests: the tests that name the id (xfail among them in brackets); files: where t
 
 ## Tests naming no id
 
+- test_blueprint_hand_filter.py: `HandFilter.test_a_hands_filter_is_the_games_and_comes_back`
 - test_covers_beacon_modules.py: `CoverBeaconModulesTest.test_no_modules_no_items`
 - test_design_p52_remove.py: `QualityFacts.test_the_roll_is_cores`, `QualityFacts.test_qualities_lowest_first_with_the_chain`, `QualityFacts.test_module_effects_at_a_quality`
 - test_facts_p48_core.py: `TechCost.test_lab_trigger_infinite`, `TechCost.test_force_unchanged`, `Platform.test_conditions`, `Platform.test_edge_rules`, `Platform.test_ground_round_trip`, `Platform.test_check`, `DataSet.test_fallback`
