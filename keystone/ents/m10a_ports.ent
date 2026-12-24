@@ -1,7 +1,10 @@
 # written by a make script
-p0: roboport 296,-160
-p1: roboport 252,-134
-p2: roboport 206,-132
-p3: roboport 244,-96
-p4: roboport 344,-178
-p5: roboport 362,-206
+p0: roboport 338,-100
+p1: roboport 254,-98
+p2: roboport 250,-136
+p3: roboport 204,-134
+p4: roboport 192,-92
+p5: roboport 338,-152
+p6: roboport 296,-156
+p7: roboport 344,-178
+p8: roboport 362,-206

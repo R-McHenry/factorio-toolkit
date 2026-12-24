@@ -162,9 +162,12 @@ net rf2/row/mate1.1
 net rf2/row/mate1.2
 cover power
 cover stands
-e ports/p0 roboport 296,-160
-e ports/p1 roboport 252,-134
-e ports/p2 roboport 206,-132
-e ports/p3 roboport 244,-96
-e ports/p4 roboport 344,-178
-e ports/p5 roboport 362,-206
+e ports/p0 roboport 338,-100
+e ports/p1 roboport 254,-98
+e ports/p2 roboport 250,-136
+e ports/p3 roboport 204,-134
+e ports/p4 roboport 192,-92
+e ports/p5 roboport 338,-152
+e ports/p6 roboport 296,-156
+e ports/p7 roboport 344,-178
+e ports/p8 roboport 362,-206

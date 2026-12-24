@@ -116,7 +116,7 @@ from fulgora
   at +12m
   game --file lua/creep.lua go port=344,-178 reach=50 blocks=5 rounds=16
   at +12m
-  game --file lua/creep.lua back port=320,-170 reach=90 keep=299,-159,308,-152;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;335,-159,344,-152;337,-203,346,-196;369,-215,378,-208      # home again
+  game --file lua/creep.lua back port=320,-170 reach=90 keep=299,-159,308,-152;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;315,-168,324,-161;337,-203,346,-196;369,-215,378,-208      # home again
   paste out/guns12.fkp @300,-158 ghosts force
   game --file lua/arm.lua 299,-159,307,-153 firearm-magazine=15
   paste out/guns12.fkp @262,-156 ghosts force
@@ -125,8 +125,8 @@ from fulgora
   game --file lua/arm.lua 213,-143,221,-137 firearm-magazine=15
   paste out/guns12.fkp @198,-104 ghosts force
   game --file lua/arm.lua 197,-105,205,-99 firearm-magazine=15
-  paste out/guns12.fkp @336,-158 ghosts force
-  game --file lua/arm.lua 335,-159,343,-153 firearm-magazine=15
+  paste out/guns12.fkp @316,-167 ghosts force
+  game --file lua/arm.lua 315,-168,323,-162 firearm-magazine=15
   paste out/guns12.fkp @338,-202 ghosts force
   game --file lua/arm.lua 337,-203,345,-197 firearm-magazine=15
   paste out/guns12.fkp @370,-214 ghosts force

@@ -1,5 +1,6 @@
 # M7: Vulcanus (written by make_m7.py)
 from m6s
+game --file ../spine/lua/first.lua radar repair-pack      # small ones the benches wait for
 paste out/mall_up.fkp @0,0 ghosts
 paste out/fuel_tap.fkp @0,0 ghosts
 [ when made requester-chest >= 1 and research logistic-system
@@ -269,6 +270,7 @@ paste out/fuel_tap.fkp @0,0 ghosts
   request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 foundry=5 calcite=1000      # and robots take them to the labs (labs_more)
   save m7
 ]
+on tails repeat 15m when done sent do game --file lua/tails.lua      # the last few of a list
 on keep repeat 1m when alert no-research do research radar repair-pack space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba
 on boardv repeat 5m when done foldv and stands spidertron >= 1 do game --file lua/spider.lua board x=286 y=178 ship=swallow aboard=cargo-landing-pad:1,roboport:1,solar-panel:14,storage-chest:3,requester-chest:3,medium-electric-pole:18,inserter:3,construction-robot:50,logistic-robot:10,gun-turret:190,firearm-magazine:1600
 on upv repeat 10m when done foldv and stands radar < 1 do game --file lua/spider.lua launch x=286 y=178 platform=swallow with=spidertron

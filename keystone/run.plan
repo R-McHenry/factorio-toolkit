@@ -1362,6 +1362,7 @@ paste out/opening_frame.fkp @0,0 ghosts
 # ---- m7
 [ when built sv_m6s
   (
+    game --file ../spine/lua/first.lua radar repair-pack      # small ones the benches wait for
     paste out/mall_up.fkp @0,0 ghosts
     paste out/fuel_tap.fkp @0,0 ghosts
     [ when made requester-chest >= 1 and research logistic-system
@@ -2534,7 +2535,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +12m
       game --file lua/creep.lua go port=344,-178 reach=50 blocks=5 rounds=16
       at +12m
-      game --file lua/creep.lua back port=320,-170 reach=90 keep=299,-159,308,-152;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;335,-159,344,-152;337,-203,346,-196;369,-215,378,-208      # home again
+      game --file lua/creep.lua back port=320,-170 reach=90 keep=299,-159,308,-152;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;315,-168,324,-161;337,-203,346,-196;369,-215,378,-208      # home again
       paste out/guns12.fkp @300,-158 ghosts force
       game --file lua/arm.lua 299,-159,307,-153 firearm-magazine=15
       paste out/guns12.fkp @262,-156 ghosts force
@@ -2543,8 +2544,8 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/arm.lua 213,-143,221,-137 firearm-magazine=15
       paste out/guns12.fkp @198,-104 ghosts force
       game --file lua/arm.lua 197,-105,205,-99 firearm-magazine=15
-      paste out/guns12.fkp @336,-158 ghosts force
-      game --file lua/arm.lua 335,-159,343,-153 firearm-magazine=15
+      paste out/guns12.fkp @316,-167 ghosts force
+      game --file lua/arm.lua 315,-168,323,-162 firearm-magazine=15
       paste out/guns12.fkp @338,-202 ghosts force
       game --file lua/arm.lua 337,-203,345,-197 firearm-magazine=15
       paste out/guns12.fkp @370,-214 ghosts force
@@ -2642,6 +2643,7 @@ on m5a_keep repeat 1m when alert no-research and built sv_m4b do research uraniu
 on react_keep repeat 1m when alert no-research and built sv_m5b do research nuclear-power solar-energy
 on m8_keep repeat 1m when alert no-research and built sv_m4b do research stone-wall military-2 military-science-pack bulk-inserter inserter-capacity-bonus-1
 on ship_keep repeat 1m when alert no-research and built sv_m6p do research space-platform-thruster planet-discovery-vulcanus logistic-system electric-energy-accumulators planet-discovery-fulgora
+on m7_tails repeat 15m when done m7_sent and built sv_m6s do game --file lua/tails.lua      # the last few of a list
 on m7_keep repeat 1m when alert no-research and built sv_m6s do research radar repair-pack space-platform-thruster planet-discovery-vulcanus logistic-system planet-discovery-fulgora planet-discovery-gleba
 on m7_boardv repeat 5m when done m7_foldv and stands spidertron >= 1 and built sv_m6s do game --file lua/spider.lua board x=286 y=178 ship=swallow aboard=cargo-landing-pad:1,roboport:1,solar-panel:14,storage-chest:3,requester-chest:3,medium-electric-pole:18,inserter:3,construction-robot:50,logistic-robot:10,gun-turret:190,firearm-magazine:1600
 on m7_upv repeat 10m when done m7_foldv and stands radar < 1 and built sv_m6s do game --file lua/spider.lua launch x=286 y=178 platform=swallow with=spidertron

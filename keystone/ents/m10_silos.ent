@@ -14,3 +14,4 @@ c2: requester-chest 252,-53 request_filters='{"sections":[{"filters":[{"comparat
 h2: fast-inserter 253,-53 W
 c22: requester-chest 252,-52 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"low-density-structure","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":60,"index":3,"name":"rocket-fuel","quality":"normal"}],"index":1}]}'
 h22: fast-inserter 253,-52 W
+port: roboport 230,-45

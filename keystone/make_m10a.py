@@ -1,7 +1,7 @@
 """M10a: liquefaction and rocket fuel by the far coal (m10a.fk), compiled on h15.json (the base's north side at hour 14.5); the splitter on the coal's trunk and the water's way from the northern lake by hand."""
 from base import *
 from make_m4w import pipe_run
-PORTS = [(296, -160), (252, -134), (206, -132), (244, -96), (344, -178), (362, -206)]
+PORTS = [(338, -100), (254, -98), (250, -136), (204, -134), (192, -92), (338, -152), (296, -156), (344, -178), (362, -206)]      # a chain from 348,-70 and 302,-71, no step over fifty; the four-by-four stands on the map are turrets
 ent("m10a_ports", [f"p{i}: roboport {x},{y}" for i, (x, y) in enumerate(PORTS)])
 WAY = [(367, -222), (356, -222), (356, -124), (353, -124)]
 if __name__ == "__main__":

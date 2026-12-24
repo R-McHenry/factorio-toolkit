@@ -12,7 +12,7 @@ src = src[:i] + 'local TRIPS = {["foundries"] = {["foundry"] = 5, ["calcite"] = 
 assert '["calcite"] = "vulcanus"' in src; put("cargo_yard.lua", least(src))
 fkp("calcite_tap", [f"h inserter 7,-76 W {m7.LIM('calcite', 1500)}", "c passive-provider-chest 8,-76"])
 fkp("heavybarrel", ["m assembling-machine-2 279,114 recipe=heavy-oil-barrel", "h inserter 278,116 S", "c steel-chest 278,117", "o inserter 280,116 N", "oc passive-provider-chest 280,117"])
-GUARD = [(300, -158), (262, -156), (214, -142), (198, -104), (336, -158), (338, -202), (370, -214)]
+GUARD = [(300, -158), (262, -156), (214, -142), (198, -104), (316, -167), (338, -202), (370, -214)]
 def put_in(c, *goods): return [q for g, n in goods for q in (f"  when have {g} >= {min(n, 1000)}", f"  carry {g} {n} in @{c} --name steel-chest")]
 def goods(bench, item, total, *rows):
     (x, y), chests = B[bench]; return [f"  recipe @{x},{y} assembling-machine-2 {item}"] + [q for (cx, cy), row in zip(chests, rows) for q in put_in(f"{cx},{cy}", *row)] + [f"  when made {item} >= {total}"]
