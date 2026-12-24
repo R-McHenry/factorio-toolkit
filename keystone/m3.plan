@@ -114,6 +114,7 @@ from r1
   u: paste out/chestouts.fkp @0,0 ghosts
   when built u
   paste out/copper_tap.fkp @0,0 ghosts        # plates for the turrets off R1's copper belt, idle now that its robots are made
+  paste out/mall_more.fkp @0,0 ghosts         # a second chest behind each of the mall's two: with stock for two stages in them they were full, and its benches stood
   paste out/silotaps.fkp @0,0 ghosts          # brick and steel for the silo gather in the robots' stock from here on (make_siloworks.py)
 ]
 [ at +1s                                   # the gun works' copper goes on

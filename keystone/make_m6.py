@@ -38,7 +38,7 @@ if __name__ == "__main__":
     yard = ["y: paste out/yard.fkp @0,0 ghosts", "[ when built y and research solar-energy and used space-platform-starter-pack >= 1"] + job("b", "solar-panel", 10, 10)
     yard = block(yard) + block([ "[ when built y and used space-platform-starter-pack >= 1"] + job("c", "crusher", 3, 3) + job("c", "electric-furnace", 1, 1))
     end = ["[ when built y and made asteroid-collector >= 4 and made crusher >= 3 and made solar-panel >= 10", "  at +25m", "  save m6", "]", "end +180m", ""]
-    open(os.path.join(HERE, "m6.plan"), "w").write("# M6: the first platform and white science (written by make_m6.py)\n" + "\n".join(block(first + station) + yard + end))
+    open(os.path.join(HERE, "m6.plan"), "w").write("# M6: the first platform and white science (written by make_m6.py)\n" + "\n".join(first + station + down[1:-1] + ["]"] + yard + end))
     # the same on a bench, from the save m6b (a pack launched, floor lent): BENCH.plan
     open(os.path.join(HERE, "m6_bench.plan"), "w").write("# bench: M6's station from the save m6b, floor lent\n" + "\n".join(["from m6b", "paste out/m4_tap.fkp @0,0 ghosts", "paste out/spent.fkp @0,0 ghosts", "paste out/yard_frame.fkp @0,0 ghosts", "research solar-energy", ] + block(["[ at +1s"] + station) + yard + end).replace(" and used space-platform-starter-pack >= 1", ""))
     open(os.path.join(HERE, "m6pad_bench.plan"), "w").write("# bench: the pad and the white packs' way to the labs, from the save m6\n" + "\n".join(["from m6"] + down + ["on keep repeat 1m when alert no-research do research space-platform-thruster planet-discovery-vulcanus logistic-system", "end +60m", ""]))

@@ -1,0 +1,980 @@
+# The run, l1 to m6, in one plan (written by make_run.py)
+from m1
+# ---- l1
+research gun-turret military research-speed-1 research-speed-2 concrete flammables
+decon 158,18,158,18                       # two belts out for the two splitters into M1's plate rows
+decon 162,27,162,27
+paste out/ring.fkp @0,0 ghosts              # twice the iron on the mall's ring, and fast hands on the three benches that eat most (make_ahead.py)
+upgrade @87,109 inserter fast-inserter
+upgrade @89,109 inserter fast-inserter
+upgrade @53,117 inserter fast-inserter
+upgrade @51,117 inserter fast-inserter
+upgrade @84,109 inserter fast-inserter
+upgrade @86,109 inserter fast-inserter
+paste out/ahead_m3.fkp @0,0 ghosts          # the mall stocks up for M3 from here on: an hour of belts and drills (make_ahead.py)
+[ decon 0,15,0,15                          # the gun works (make_m2.py), as early as it can be: a ring of guns is an hour of its work. Four provider chests of F1's yard, whose benches are gone
+  decon 0,27,0,27
+  decon -6,21,-6,21
+  decon 19,0,19,0
+  decon 106,127,106,127                      # a splitter goes into the bus's copper there
+  decon 158,88,159,88                        # and one between two of M1's iron belts
+  paste out/m2_frame.fkp @0,0 ghosts
+  paste out/m2_ports.fkp @0,0 ghosts
+  l1_w: paste out/m2.fkp @0,0 ghosts
+  l1_v: paste out/m2_copper.fkp @0,0 ghosts
+]
+[ at +20s
+  l1_a: paste out/l1_iron.fkp @0,0 ghosts
+  paste out/l1_labs_frame.fkp @0,0 ghosts
+  l1_b: paste out/l1_labs.fkp @0,0 ghosts
+  upgrade @-55,28 stone-furnace steel-furnace
+  upgrade @-55,35 stone-furnace steel-furnace
+  upgrade @-52,28 stone-furnace steel-furnace
+  upgrade @-52,35 stone-furnace steel-furnace
+  upgrade @-49,28 stone-furnace steel-furnace
+  upgrade @-49,35 stone-furnace steel-furnace
+  upgrade @-46,28 stone-furnace steel-furnace
+  upgrade @-46,35 stone-furnace steel-furnace
+  upgrade @-43,28 stone-furnace steel-furnace
+  upgrade @-43,35 stone-furnace steel-furnace
+  upgrade @-40,35 stone-furnace steel-furnace
+  when built l1_a and built l1_b and built l1_w and built l1_v
+  sv_l1b: save l1b
+  at +40m
+  sv_l1: save l1
+]
+[ decon 92,111,92,112                     # the mall's iron end dripped onto its brick, and its copper onto the steel (mall drawn right since; saves from before 24 December have it)
+  decon 92,114,92,115
+  at +40s
+  paste out/mall_fix.fkp @0,0 ghosts
+]
+# ---- r1
+[ when built sv_l1b
+  (
+    [ # ring: the guns round home, before anything else (written by make_raid.py): the first raid comes at 4.9 hours, and turrets are made from 4.5 on
+      paste out/guns12.fkp @312,-60 ghosts force
+      paste out/guns12.fkp @266,-73 ghosts force
+      game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
+      game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
+      paste out/guns4.fkp @234,-45 ghosts force
+      game --file lua/arm.lua 234,-45,237,-42 firearm-magazine=8
+      paste out/guns4.fkp @212,-55 ghosts force
+      game --file lua/arm.lua 212,-55,215,-52 firearm-magazine=8
+      paste out/guns4.fkp @193,-66 ghosts force
+      game --file lua/arm.lua 193,-66,196,-63 firearm-magazine=8
+      paste out/guns4.fkp @244,143 ghosts force
+      game --file lua/arm.lua 244,143,247,146 firearm-magazine=8
+      paste out/guns4.fkp @244,116 ghosts force
+      game --file lua/arm.lua 244,116,247,119 firearm-magazine=8
+      paste out/guns4.fkp @244,90 ghosts force
+      game --file lua/arm.lua 244,90,247,93 firearm-magazine=8
+      paste out/guns4.fkp @244,68 ghosts force
+      game --file lua/arm.lua 244,68,247,71 firearm-magazine=8
+      paste out/guns4.fkp @244,44 ghosts force
+      game --file lua/arm.lua 244,44,247,47 firearm-magazine=8
+      paste out/guns4.fkp @244,19 ghosts force
+      game --file lua/arm.lua 244,19,247,22 firearm-magazine=8
+      paste out/guns4.fkp @244,-4 ghosts force
+      game --file lua/arm.lua 244,-4,247,-1 firearm-magazine=8
+      paste out/guns4.fkp @244,-28 ghosts force
+      game --file lua/arm.lua 244,-28,247,-25 firearm-magazine=8
+      paste out/guns4.fkp @233,161 ghosts force
+      game --file lua/arm.lua 233,161,236,164 firearm-magazine=8
+      paste out/guns4.fkp @217,176 ghosts force
+      game --file lua/arm.lua 217,176,220,179 firearm-magazine=8
+      paste out/guns4.fkp @197,187 ghosts force
+      game --file lua/arm.lua 197,187,200,190 firearm-magazine=8
+      paste out/guns4.fkp @166,-65 ghosts force
+      game --file lua/arm.lua 166,-65,169,-62 firearm-magazine=8
+      paste out/guns4.fkp @142,-64 ghosts force
+      game --file lua/arm.lua 142,-64,145,-61 firearm-magazine=8
+      paste out/guns4.fkp @118,-63 ghosts force
+      game --file lua/arm.lua 118,-63,121,-60 firearm-magazine=8
+      paste out/guns4.fkp @94,-62 ghosts force
+      game --file lua/arm.lua 94,-62,97,-59 firearm-magazine=8
+      paste out/guns4.fkp @70,-62 ghosts force
+      game --file lua/arm.lua 70,-62,73,-59 firearm-magazine=8
+      paste out/guns4.fkp @46,-62 ghosts force
+      game --file lua/arm.lua 46,-62,49,-59 firearm-magazine=8
+      paste out/guns4.fkp @22,-62 ghosts force
+      game --file lua/arm.lua 22,-62,25,-59 firearm-magazine=8
+      paste out/guns4.fkp @0,-57 ghosts force
+      game --file lua/arm.lua 0,-57,3,-54 firearm-magazine=8
+      paste out/guns4.fkp @-14,-41 ghosts force
+      game --file lua/arm.lua -14,-41,-11,-38 firearm-magazine=8
+      paste out/guns4.fkp @163,189 ghosts force
+      game --file lua/arm.lua 163,189,166,192 firearm-magazine=8
+      paste out/guns4.fkp @149,190 ghosts force
+      game --file lua/arm.lua 149,190,152,193 firearm-magazine=8
+      paste out/guns4.fkp @125,184 ghosts force
+      game --file lua/arm.lua 125,184,128,187 firearm-magazine=8
+      paste out/guns4.fkp @101,182 ghosts force
+      game --file lua/arm.lua 101,182,104,185 firearm-magazine=8
+      paste out/guns4.fkp @77,180 ghosts force
+      game --file lua/arm.lua 77,180,80,183 firearm-magazine=8
+      paste out/guns4.fkp @54,178 ghosts force
+      game --file lua/arm.lua 54,178,57,181 firearm-magazine=8
+      paste out/guns4.fkp @30,176 ghosts force
+      game --file lua/arm.lua 30,176,33,179 firearm-magazine=8
+      paste out/guns4.fkp @8,165 ghosts force
+      game --file lua/arm.lua 8,165,11,168 firearm-magazine=8
+      paste out/guns4.fkp @-13,154 ghosts force
+      game --file lua/arm.lua -13,154,-10,157 firearm-magazine=8
+      paste out/guns4.fkp @-26,-28 ghosts force
+      game --file lua/arm.lua -26,-28,-23,-25 firearm-magazine=8
+      paste out/guns4.fkp @-33,141 ghosts force
+      game --file lua/arm.lua -33,141,-30,144 firearm-magazine=8
+      paste out/guns4.fkp @-49,-26 ghosts force
+      game --file lua/arm.lua -49,-26,-46,-23 firearm-magazine=8
+      paste out/guns4.fkp @-53,127 ghosts force
+      game --file lua/arm.lua -53,127,-50,130 firearm-magazine=8
+      paste out/guns4.fkp @-72,113 ghosts force
+      game --file lua/arm.lua -72,113,-69,116 firearm-magazine=8
+      paste out/guns4.fkp @-72,-29 ghosts force
+      game --file lua/arm.lua -72,-29,-69,-26 firearm-magazine=8
+      paste out/guns4.fkp @-74,-30 ghosts force
+      game --file lua/arm.lua -74,-30,-71,-27 firearm-magazine=8
+      paste out/guns4.fkp @-74,-6 ghosts force
+      game --file lua/arm.lua -74,-6,-71,-3 firearm-magazine=8
+      paste out/guns4.fkp @-74,18 ghosts force
+      game --file lua/arm.lua -74,18,-71,21 firearm-magazine=8
+      paste out/guns4.fkp @-74,42 ghosts force
+      game --file lua/arm.lua -74,42,-71,45 firearm-magazine=8
+      paste out/guns4.fkp @-74,66 ghosts force
+      game --file lua/arm.lua -74,66,-71,69 firearm-magazine=8
+      paste out/guns4.fkp @-74,90 ghosts force
+      game --file lua/arm.lua -74,90,-71,93 firearm-magazine=8
+      when built r1_p      # R1's own ports first: six are in stock, and one is made a minute
+      paste out/ring_ports_frame.fkp @0,0 ghosts
+      paste out/ring_ports.fkp @0,0 ghosts
+      # end of the ring
+    ]
+    [ carry copper-plate 130 in @150,178 --name passive-provider-chest      # the gun works' copper: 10 a turret
+      at +4m
+      when have copper-plate >= 260
+      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      at +4m
+      when have copper-plate >= 260
+      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      at +4m
+      when have copper-plate >= 260
+      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      at +4m
+      when have copper-plate >= 260
+      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      at +4m
+      when have copper-plate >= 260
+      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      at +4m
+      when have copper-plate >= 260
+      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      at +4m
+      when have copper-plate >= 260
+      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      at +4m
+      when have copper-plate >= 260
+      carry copper-plate 250 in @150,178 --name passive-provider-chest
+    ]
+    decon 139,27,139,27                       # one belt out for each tap's splitter
+    decon 120,27,120,27
+    decon 28,34,28,34
+    decon 142,57,142,57
+    decon 6,21,6,21                             # two provider chests of F1's yard (M2 takes three others)
+    decon 25,-6,25,-6
+    r1_f: paste out/r1_frame.fkp @0,0 ghosts
+    [ r1_p: paste out/r1_ports.fkp @0,0 ghosts
+      when built r1_p
+      r1_t: paste out/r1_taps.fkp @0,0 ghosts
+      r1_w: paste out/swarm_works.fkp @110,-52 ghosts
+      r1_l: paste out/r1.fkp @0,0 ghosts
+      when built r1_w and built r1_f
+      wire @121,-7 medium-electric-pole @122,-6 medium-electric-pole copper      # the works' own poles to the grid (written by make_r1.py)
+      when built r1_w and built r1_l and built r1_t
+      sv_r1b: save r1b
+      at +2m
+      decon 27,-41,31,-37                   # F6's three basic refineries; a belt runs between them
+      decon 35,-41,39,-37
+      decon 43,-41,47,-37
+      when made construction-robot >= 60
+      sv_r1: save r1
+      when made construction-robot >= 330
+      decon 164,-48,164,-48                 # enough: no more robots into the port; the chest fills with a hundred and the works rests
+    ]
+  )
+]
+# ---- m3
+[ when built sv_r1
+  (
+    [ # guards: rounds for every turret that holds fewer than 12 (written by make_raid.py)
+      at +40m
+      game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=20 below=12
+      game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,-30,-71,-27 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,-6,-71,-3 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,18,-71,21 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,42,-71,45 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,66,-71,69 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,90,-71,93 firearm-magazine=20 below=12
+      game --file lua/arm.lua -72,113,-69,116 firearm-magazine=20 below=12
+      game --file lua/arm.lua -53,127,-50,130 firearm-magazine=20 below=12
+      game --file lua/arm.lua -33,141,-30,144 firearm-magazine=20 below=12
+      game --file lua/arm.lua -13,154,-10,157 firearm-magazine=20 below=12
+      game --file lua/arm.lua 8,165,11,168 firearm-magazine=20 below=12
+      game --file lua/arm.lua 30,176,33,179 firearm-magazine=20 below=12
+      game --file lua/arm.lua 54,178,57,181 firearm-magazine=20 below=12
+      game --file lua/arm.lua 77,180,80,183 firearm-magazine=20 below=12
+      game --file lua/arm.lua 101,182,104,185 firearm-magazine=20 below=12
+      game --file lua/arm.lua 125,184,128,187 firearm-magazine=20 below=12
+      game --file lua/arm.lua 149,190,152,193 firearm-magazine=20 below=12
+      game --file lua/arm.lua 163,189,166,192 firearm-magazine=20 below=12
+      game --file lua/arm.lua 197,187,200,190 firearm-magazine=20 below=12
+      game --file lua/arm.lua 217,176,220,179 firearm-magazine=20 below=12
+      game --file lua/arm.lua 233,161,236,164 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,143,247,146 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,116,247,119 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,90,247,93 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,68,247,71 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,44,247,47 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,19,247,22 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,-4,247,-1 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,-28,247,-25 firearm-magazine=20 below=12
+      game --file lua/arm.lua 234,-45,237,-42 firearm-magazine=20 below=12
+      game --file lua/arm.lua 212,-55,215,-52 firearm-magazine=20 below=12
+      game --file lua/arm.lua 193,-66,196,-63 firearm-magazine=20 below=12
+      game --file lua/arm.lua 166,-65,169,-62 firearm-magazine=20 below=12
+      game --file lua/arm.lua 142,-64,145,-61 firearm-magazine=20 below=12
+      game --file lua/arm.lua 118,-63,121,-60 firearm-magazine=20 below=12
+      game --file lua/arm.lua 94,-62,97,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 70,-62,73,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 46,-62,49,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 22,-62,25,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 0,-57,3,-54 firearm-magazine=20 below=12
+      game --file lua/arm.lua -14,-41,-11,-38 firearm-magazine=20 below=12
+      game --file lua/arm.lua -26,-28,-23,-25 firearm-magazine=20 below=12
+      game --file lua/arm.lua -49,-26,-46,-23 firearm-magazine=20 below=12
+      game --file lua/arm.lua -72,-29,-69,-26 firearm-magazine=20 below=12
+      at +25m
+      game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=20 below=12
+      game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,-30,-71,-27 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,-6,-71,-3 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,18,-71,21 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,42,-71,45 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,66,-71,69 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,90,-71,93 firearm-magazine=20 below=12
+      game --file lua/arm.lua -72,113,-69,116 firearm-magazine=20 below=12
+      game --file lua/arm.lua -53,127,-50,130 firearm-magazine=20 below=12
+      game --file lua/arm.lua -33,141,-30,144 firearm-magazine=20 below=12
+      game --file lua/arm.lua -13,154,-10,157 firearm-magazine=20 below=12
+      game --file lua/arm.lua 8,165,11,168 firearm-magazine=20 below=12
+      game --file lua/arm.lua 30,176,33,179 firearm-magazine=20 below=12
+      game --file lua/arm.lua 54,178,57,181 firearm-magazine=20 below=12
+      game --file lua/arm.lua 77,180,80,183 firearm-magazine=20 below=12
+      game --file lua/arm.lua 101,182,104,185 firearm-magazine=20 below=12
+      game --file lua/arm.lua 125,184,128,187 firearm-magazine=20 below=12
+      game --file lua/arm.lua 149,190,152,193 firearm-magazine=20 below=12
+      game --file lua/arm.lua 163,189,166,192 firearm-magazine=20 below=12
+      game --file lua/arm.lua 197,187,200,190 firearm-magazine=20 below=12
+      game --file lua/arm.lua 217,176,220,179 firearm-magazine=20 below=12
+      game --file lua/arm.lua 233,161,236,164 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,143,247,146 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,116,247,119 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,90,247,93 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,68,247,71 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,44,247,47 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,19,247,22 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,-4,247,-1 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,-28,247,-25 firearm-magazine=20 below=12
+      game --file lua/arm.lua 234,-45,237,-42 firearm-magazine=20 below=12
+      game --file lua/arm.lua 212,-55,215,-52 firearm-magazine=20 below=12
+      game --file lua/arm.lua 193,-66,196,-63 firearm-magazine=20 below=12
+      game --file lua/arm.lua 166,-65,169,-62 firearm-magazine=20 below=12
+      game --file lua/arm.lua 142,-64,145,-61 firearm-magazine=20 below=12
+      game --file lua/arm.lua 118,-63,121,-60 firearm-magazine=20 below=12
+      game --file lua/arm.lua 94,-62,97,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 70,-62,73,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 46,-62,49,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 22,-62,25,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 0,-57,3,-54 firearm-magazine=20 below=12
+      game --file lua/arm.lua -14,-41,-11,-38 firearm-magazine=20 below=12
+      game --file lua/arm.lua -26,-28,-23,-25 firearm-magazine=20 below=12
+      game --file lua/arm.lua -49,-26,-46,-23 firearm-magazine=20 below=12
+      game --file lua/arm.lua -72,-29,-69,-26 firearm-magazine=20 below=12
+    ]
+    [ decon 92,111,92,112                     # the mall's iron end dripped onto its brick (l1.plan does this too)
+      decon 92,114,92,115
+      at +40s
+      paste out/mall_fix.fkp @0,0 ghosts
+    ]
+    [ decon 60,93,60,94                        # chests: the bench that makes them (make_chestbench.py) starts from the gun works' first copper tap, whose work R1's belt takes over
+      paste out/chestbench_frame.fkp @0,0 ghosts
+      m3_b: paste out/chestbench.fkp @0,0 ghosts
+      m3_c: paste out/chesttap.fkp @0,0 ghosts
+      when built m3_b and built m3_c and have advanced-circuit >= 14
+      carry electronic-circuit 42 in @109,16 --name iron-chest
+      at +1m                                    # a second load for the same chest takes the first one's place while that is under way
+      carry advanced-circuit 14 in @109,16 --name iron-chest
+      when made passive-provider-chest >= 2
+      carry passive-provider-chest 2 out @112,17 --name assembling-machine-2
+      m3_u: paste out/chestouts.fkp @0,0 ghosts
+      when built m3_u
+      paste out/copper_tap.fkp @0,0 ghosts        # plates for the turrets off R1's copper belt, idle now that its robots are made
+      paste out/mall_more.fkp @0,0 ghosts         # a second chest behind each of the mall's two: with stock for two stages in them they were full, and its benches stood
+      paste out/silotaps.fkp @0,0 ghosts          # brick and steel for the silo gather in the robots' stock from here on (make_siloworks.py)
+    ]
+    [ at +1s                                   # the gun works' copper goes on
+      at +4m
+      when have copper-plate >= 260
+      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      at +4m
+      when have copper-plate >= 260
+      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      at +4m
+      when have copper-plate >= 260
+      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      at +4m
+      when have copper-plate >= 260
+      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      at +4m
+      when have copper-plate >= 260
+      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      at +4m
+      when have copper-plate >= 260
+      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      at +4m
+      when have copper-plate >= 260
+      carry copper-plate 250 in @150,178 --name passive-provider-chest
+      at +4m
+      when have copper-plate >= 260
+      carry copper-plate 250 in @150,178 --name passive-provider-chest
+    ]
+    [ when made construction-robot >= 330      # R1's last line; `made` counts what the save had made too
+      decon 164,-48,164,-48
+    ]
+    [ decon -20,-28,-20,-28                    # the old joints of the oil works' water line, under the new turbines
+      decon -11,-28,-10,-28
+      at +20s
+      paste out/m0_frame.fkp @0,0 ghosts
+      m3_hop: paste out/m0_hop.fkp @0,0 ghosts
+      m3_heat: paste out/m0.fkp @0,0 ghosts
+      paste out/spent.fkp @0,0 ghosts          # a hand that takes the spent cells out: with fifty of them in it the reactor stops, fuel or no fuel (hour 9.4)
+      when built m3_hop and built m3_heat
+      sv_m0: save m0
+    ]
+    paste out/engines.fkp @0,0 ghosts             # R1's works rests: its engines fill a chest with the silo's 200
+    paste out/ahead_m4.fkp @0,0 ghosts            # the mall's next stock, M4's, made while M3 is built (make_ahead.py)
+    paste out/m3_frame.fkp @0,0 ghosts force
+    [ at +4m                                   # the compile joins the furnaces' poles to M1's by 169,10 alone, which only the port they feed could reach
+      wire @185,10 medium-electric-pole @185,19 medium-electric-pole copper
+    ]
+    m3_s: paste out/m3_smelt.fkp @0,0 ghosts force
+    [ # the way there is taken step by step (written by make_creep.py): near ports, the cluster at 390,3, far ports and their stands, the cluster at 480,-45; then the mine
+      m3_n: paste out/m3_ports_near.fkp @0,0 ghosts force
+      wire @298,-69 medium-electric-pole @305,-71 big-electric-pole copper      # M1's last pole to the first big one
+      m3_o0: paste out/guns12.fkp @352,-60 ghosts force
+      game --file lua/arm.lua 351,-61,359,-55 firearm-magazine=20
+      when built m3_n and built m3_o0
+      m3_ap: paste out/creep_a.fkp @0,0 ghosts force
+      m3_ag: paste out/guns12.fkp @356,-27 ghosts force      # stays
+      game --file lua/arm.lua 355,-28,363,-22 firearm-magazine=20
+      when built m3_ap and built m3_ag
+      m3_a0: paste out/guns12.fkp @361,-3 ghosts force
+      game --file lua/arm.lua 360,-4,368,2 firearm-magazine=20
+      when built m3_a0
+      at +90s
+      game --file lua/arm.lua 360,-4,368,2 firearm-magazine=20 below=8
+      at +60s
+      m3_a1: paste out/guns12.fkp @376,-3 ghosts force
+      game --file lua/arm.lua 375,-4,383,2 firearm-magazine=20
+      when built m3_a1
+      at +90s
+      game --file lua/arm.lua 375,-4,383,2 firearm-magazine=20 below=8
+      at +60s
+      decon 360,-4,367,1
+      decon 375,-4,382,1
+      m3_r: paste out/m3_ports_far.fkp @0,0 ghosts force
+      sv_m3r: save m3r
+      at +2m
+      wire @523,-136 medium-electric-pole @532,-136 medium-electric-pole copper      # the compile joins the far port by a pole only that port can build
+      m3_k0: paste out/guns12.fkp @564,-158 ghosts force
+      game --file lua/arm.lua 563,-159,571,-153 firearm-magazine=8
+      m3_k1: paste out/guns12.fkp @564,-140 ghosts force
+      game --file lua/arm.lua 563,-141,571,-135 firearm-magazine=8
+      m3_k2: paste out/guns12.fkp @562,-122 ghosts force
+      game --file lua/arm.lua 561,-123,569,-117 firearm-magazine=8
+      m3_k3: paste out/guns12.fkp @544,-108 ghosts force
+      game --file lua/arm.lua 543,-109,551,-103 firearm-magazine=8
+      m3_k4: paste out/guns12.fkp @530,-172 ghosts force
+      game --file lua/arm.lua 529,-173,537,-167 firearm-magazine=8
+      m3_k5: paste out/guns12.fkp @508,-160 ghosts force
+      game --file lua/arm.lua 507,-161,515,-155 firearm-magazine=8
+      m3_c0: paste out/guns12.fkp @364,-155 ghosts force
+      game --file lua/arm.lua 363,-156,371,-150 firearm-magazine=8
+      m3_c1: paste out/guns12.fkp @392,-170 ghosts force
+      game --file lua/arm.lua 391,-171,399,-165 firearm-magazine=8
+      m3_c2: paste out/guns12.fkp @422,-150 ghosts force
+      game --file lua/arm.lua 421,-151,429,-145 firearm-magazine=8
+      m3_c3: paste out/guns12.fkp @380,-128 ghosts force
+      game --file lua/arm.lua 379,-129,387,-123 firearm-magazine=8
+      m3_o1: paste out/guns12.fkp @396,-60 ghosts force
+      game --file lua/arm.lua 395,-61,403,-55 firearm-magazine=8
+      m3_o2: paste out/guns12.fkp @454,-125 ghosts force
+      game --file lua/arm.lua 453,-126,461,-120 firearm-magazine=8
+      m3_o3: paste out/guns12.fkp @502,-114 ghosts force
+      game --file lua/arm.lua 501,-115,509,-109 firearm-magazine=8
+      when built m3_r and built m3_k0 and built m3_k1 and built m3_k2 and built m3_k3 and built m3_k4 and built m3_k5 and built m3_c0 and built m3_c1 and built m3_c2 and built m3_c3 and built m3_o1 and built m3_o2 and built m3_o3
+      m3_bp: paste out/creep_b.fkp @0,0 ghosts force
+      when built m3_bp
+      m3_b0: paste out/guns12.fkp @478,-78 ghosts force
+      game --file lua/arm.lua 477,-79,485,-73 firearm-magazine=20
+      when built m3_b0
+      at +90s
+      game --file lua/arm.lua 477,-79,485,-73 firearm-magazine=20 below=8
+      at +60s
+      m3_b1: paste out/guns12.fkp @478,-62 ghosts force
+      game --file lua/arm.lua 477,-63,485,-57 firearm-magazine=20
+      when built m3_b1
+      at +90s
+      game --file lua/arm.lua 477,-63,485,-57 firearm-magazine=20 below=8
+      at +60s
+      decon 477,-79,484,-74
+      decon 477,-63,484,-58
+      sv_m3g: save m3g
+      m3_l: paste out/m3_long.fkp @0,0 ghosts force
+      m3_m: paste out/m3_mine.fkp @0,0 ghosts force
+      when built m3_s and built m3_l and built m3_m and built m3_r
+      decon 191,16,191,17                       # M1's near coal hands this row of furnaces over to the far coal: last, or they stand cold
+      at +20s
+      paste out/m3_hop.fkp @0,0 ghosts force
+      at +20s
+      sv_m3b: save m3b
+    ]
+  )
+]
+# ---- m4
+[ when built sv_m3b
+  (
+    [ # guards: rounds for every turret that holds fewer than 12 (written by make_raid.py)
+      game --file lua/arm.lua 563,-159,571,-153 firearm-magazine=20 below=12
+      game --file lua/arm.lua 563,-141,571,-135 firearm-magazine=20 below=12
+      game --file lua/arm.lua 561,-123,569,-117 firearm-magazine=20 below=12
+      game --file lua/arm.lua 543,-109,551,-103 firearm-magazine=20 below=12
+      game --file lua/arm.lua 529,-173,537,-167 firearm-magazine=20 below=12
+      game --file lua/arm.lua 507,-161,515,-155 firearm-magazine=20 below=12
+      game --file lua/arm.lua 363,-156,371,-150 firearm-magazine=20 below=12
+      game --file lua/arm.lua 391,-171,399,-165 firearm-magazine=20 below=12
+      game --file lua/arm.lua 421,-151,429,-145 firearm-magazine=20 below=12
+      game --file lua/arm.lua 379,-129,387,-123 firearm-magazine=20 below=12
+      game --file lua/arm.lua 395,-61,403,-55 firearm-magazine=20 below=12
+      game --file lua/arm.lua 453,-126,461,-120 firearm-magazine=20 below=12
+      game --file lua/arm.lua 501,-115,509,-109 firearm-magazine=20 below=12
+      game --file lua/arm.lua 351,-61,359,-55 firearm-magazine=20 below=12
+      game --file lua/arm.lua 355,-28,363,-22 firearm-magazine=20 below=12
+      game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=20 below=12
+      game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,-30,-71,-27 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,-6,-71,-3 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,18,-71,21 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,42,-71,45 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,66,-71,69 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,90,-71,93 firearm-magazine=20 below=12
+      game --file lua/arm.lua -72,113,-69,116 firearm-magazine=20 below=12
+      game --file lua/arm.lua -53,127,-50,130 firearm-magazine=20 below=12
+      game --file lua/arm.lua -33,141,-30,144 firearm-magazine=20 below=12
+      game --file lua/arm.lua -13,154,-10,157 firearm-magazine=20 below=12
+      game --file lua/arm.lua 8,165,11,168 firearm-magazine=20 below=12
+      game --file lua/arm.lua 30,176,33,179 firearm-magazine=20 below=12
+      game --file lua/arm.lua 54,178,57,181 firearm-magazine=20 below=12
+      game --file lua/arm.lua 77,180,80,183 firearm-magazine=20 below=12
+      game --file lua/arm.lua 101,182,104,185 firearm-magazine=20 below=12
+      game --file lua/arm.lua 125,184,128,187 firearm-magazine=20 below=12
+      game --file lua/arm.lua 149,190,152,193 firearm-magazine=20 below=12
+      game --file lua/arm.lua 163,189,166,192 firearm-magazine=20 below=12
+      game --file lua/arm.lua 197,187,200,190 firearm-magazine=20 below=12
+      game --file lua/arm.lua 217,176,220,179 firearm-magazine=20 below=12
+      game --file lua/arm.lua 233,161,236,164 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,143,247,146 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,116,247,119 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,90,247,93 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,68,247,71 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,44,247,47 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,19,247,22 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,-4,247,-1 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,-28,247,-25 firearm-magazine=20 below=12
+      game --file lua/arm.lua 234,-45,237,-42 firearm-magazine=20 below=12
+      game --file lua/arm.lua 212,-55,215,-52 firearm-magazine=20 below=12
+      game --file lua/arm.lua 193,-66,196,-63 firearm-magazine=20 below=12
+      game --file lua/arm.lua 166,-65,169,-62 firearm-magazine=20 below=12
+      game --file lua/arm.lua 142,-64,145,-61 firearm-magazine=20 below=12
+      game --file lua/arm.lua 118,-63,121,-60 firearm-magazine=20 below=12
+      game --file lua/arm.lua 94,-62,97,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 70,-62,73,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 46,-62,49,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 22,-62,25,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 0,-57,3,-54 firearm-magazine=20 below=12
+      game --file lua/arm.lua -14,-41,-11,-38 firearm-magazine=20 below=12
+      game --file lua/arm.lua -26,-28,-23,-25 firearm-magazine=20 below=12
+      game --file lua/arm.lua -49,-26,-46,-23 firearm-magazine=20 below=12
+      game --file lua/arm.lua -72,-29,-69,-26 firearm-magazine=20 below=12
+      at +25m
+      game --file lua/arm.lua 563,-159,571,-153 firearm-magazine=20 below=12
+      game --file lua/arm.lua 563,-141,571,-135 firearm-magazine=20 below=12
+      game --file lua/arm.lua 561,-123,569,-117 firearm-magazine=20 below=12
+      game --file lua/arm.lua 543,-109,551,-103 firearm-magazine=20 below=12
+      game --file lua/arm.lua 529,-173,537,-167 firearm-magazine=20 below=12
+      game --file lua/arm.lua 507,-161,515,-155 firearm-magazine=20 below=12
+      game --file lua/arm.lua 363,-156,371,-150 firearm-magazine=20 below=12
+      game --file lua/arm.lua 391,-171,399,-165 firearm-magazine=20 below=12
+      game --file lua/arm.lua 421,-151,429,-145 firearm-magazine=20 below=12
+      game --file lua/arm.lua 379,-129,387,-123 firearm-magazine=20 below=12
+      game --file lua/arm.lua 395,-61,403,-55 firearm-magazine=20 below=12
+      game --file lua/arm.lua 453,-126,461,-120 firearm-magazine=20 below=12
+      game --file lua/arm.lua 501,-115,509,-109 firearm-magazine=20 below=12
+      game --file lua/arm.lua 351,-61,359,-55 firearm-magazine=20 below=12
+      game --file lua/arm.lua 355,-28,363,-22 firearm-magazine=20 below=12
+      game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=20 below=12
+      game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,-30,-71,-27 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,-6,-71,-3 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,18,-71,21 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,42,-71,45 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,66,-71,69 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,90,-71,93 firearm-magazine=20 below=12
+      game --file lua/arm.lua -72,113,-69,116 firearm-magazine=20 below=12
+      game --file lua/arm.lua -53,127,-50,130 firearm-magazine=20 below=12
+      game --file lua/arm.lua -33,141,-30,144 firearm-magazine=20 below=12
+      game --file lua/arm.lua -13,154,-10,157 firearm-magazine=20 below=12
+      game --file lua/arm.lua 8,165,11,168 firearm-magazine=20 below=12
+      game --file lua/arm.lua 30,176,33,179 firearm-magazine=20 below=12
+      game --file lua/arm.lua 54,178,57,181 firearm-magazine=20 below=12
+      game --file lua/arm.lua 77,180,80,183 firearm-magazine=20 below=12
+      game --file lua/arm.lua 101,182,104,185 firearm-magazine=20 below=12
+      game --file lua/arm.lua 125,184,128,187 firearm-magazine=20 below=12
+      game --file lua/arm.lua 149,190,152,193 firearm-magazine=20 below=12
+      game --file lua/arm.lua 163,189,166,192 firearm-magazine=20 below=12
+      game --file lua/arm.lua 197,187,200,190 firearm-magazine=20 below=12
+      game --file lua/arm.lua 217,176,220,179 firearm-magazine=20 below=12
+      game --file lua/arm.lua 233,161,236,164 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,143,247,146 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,116,247,119 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,90,247,93 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,68,247,71 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,44,247,47 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,19,247,22 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,-4,247,-1 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,-28,247,-25 firearm-magazine=20 below=12
+      game --file lua/arm.lua 234,-45,237,-42 firearm-magazine=20 below=12
+      game --file lua/arm.lua 212,-55,215,-52 firearm-magazine=20 below=12
+      game --file lua/arm.lua 193,-66,196,-63 firearm-magazine=20 below=12
+      game --file lua/arm.lua 166,-65,169,-62 firearm-magazine=20 below=12
+      game --file lua/arm.lua 142,-64,145,-61 firearm-magazine=20 below=12
+      game --file lua/arm.lua 118,-63,121,-60 firearm-magazine=20 below=12
+      game --file lua/arm.lua 94,-62,97,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 70,-62,73,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 46,-62,49,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 22,-62,25,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 0,-57,3,-54 firearm-magazine=20 below=12
+      game --file lua/arm.lua -14,-41,-11,-38 firearm-magazine=20 below=12
+      game --file lua/arm.lua -26,-28,-23,-25 firearm-magazine=20 below=12
+      game --file lua/arm.lua -49,-26,-46,-23 firearm-magazine=20 below=12
+      game --file lua/arm.lua -72,-29,-69,-26 firearm-magazine=20 below=12
+    ]
+    decon 163,57,163,57                       # for the coal's splitter
+    paste out/m4_frame.fkp @0,0 ghosts force
+    [ m4_r: paste out/m4_ports.fkp @0,0 ghosts force
+      when built m4_r
+      sv_m4r: save m4r
+      # ring round M4 (written by make_raid.py)
+      paste out/ring2_port.fkp @0,0 ghosts
+      paste out/guns4.fkp @268,84 ghosts force
+      game --file lua/arm.lua 268,84,271,87 firearm-magazine=15
+      paste out/guns4.fkp @337,138 ghosts force
+      game --file lua/arm.lua 337,138,340,141 firearm-magazine=15
+      paste out/guns4.fkp @338,162 ghosts force
+      game --file lua/arm.lua 338,162,341,165 firearm-magazine=15
+      paste out/guns4.fkp @338,186 ghosts force
+      game --file lua/arm.lua 338,186,341,189 firearm-magazine=15
+      paste out/guns4.fkp @318,193 ghosts force
+      game --file lua/arm.lua 318,193,321,196 firearm-magazine=15
+      paste out/guns4.fkp @294,196 ghosts force
+      game --file lua/arm.lua 294,196,297,199 firearm-magazine=15
+      paste out/guns4.fkp @271,199 ghosts force
+      game --file lua/arm.lua 271,199,274,202 firearm-magazine=15
+      paste out/guns4.fkp @251,212 ghosts force
+      game --file lua/arm.lua 251,212,254,215 firearm-magazine=15
+      paste out/guns4.fkp @234,228 ghosts force
+      game --file lua/arm.lua 234,228,237,231 firearm-magazine=15
+      paste out/guns4.fkp @216,244 ghosts force
+      game --file lua/arm.lua 216,244,219,247 firearm-magazine=15
+      paste out/guns4.fkp @196,254 ghosts force
+      game --file lua/arm.lua 196,254,199,257 firearm-magazine=15
+      paste out/guns4.fkp @172,254 ghosts force
+      game --file lua/arm.lua 172,254,175,257 firearm-magazine=15
+      paste out/guns4.fkp @155,246 ghosts force
+      game --file lua/arm.lua 155,246,158,249 firearm-magazine=15
+      paste out/guns4.fkp @152,222 ghosts force
+      game --file lua/arm.lua 152,222,155,225 firearm-magazine=15
+      paste out/guns4.fkp @292,85 ghosts force
+      game --file lua/arm.lua 292,85,295,88 firearm-magazine=15
+      paste out/guns4.fkp @316,85 ghosts force
+      game --file lua/arm.lua 316,85,319,88 firearm-magazine=15
+      paste out/guns4.fkp @336,90 ghosts force
+      game --file lua/arm.lua 336,90,339,93 firearm-magazine=15
+      paste out/guns4.fkp @337,114 ghosts force
+      game --file lua/arm.lua 337,114,340,117 firearm-magazine=15
+      # end of the ring
+    ]
+    [ at +30s
+      m4_k: paste out/m4_coal_tap.fkp @0,0 ghosts force
+      paste out/m4_coal_frame.fkp @0,0 ghosts
+      m4_z: paste out/m4_silo.fkp @0,0 ghosts
+      m4_w: paste out/m4_water.fkp @0,0 ghosts force
+      m4_o: paste out/m4_wells.fkp @0,0 ghosts force
+      m4_m: paste out/m4.fkp @0,0 ghosts force
+      when built m4_k and built m4_w and built m4_o and built m4_m
+      sv_m4b: save m4b
+      when made processing-unit >= 30 and made low-density-structure >= 30 and made rocket-fuel >= 30
+      sv_m4: save m4
+    ]
+    [ at +2m                                   # the silo's own maker, fed by robots (make_siloworks.py)
+      paste out/siloworks_frame.fkp @0,0 ghosts
+      m4_y: paste out/siloworks.fkp @0,0 ghosts
+      when built m4_y and have stone-brick >= 500
+      carry stone-brick 250 in @59,37 --name steel-chest
+      carry stone-brick 250 in @69,33 --name steel-chest
+      at +4m                                    # one load at a time into a chest
+      carry iron-ore 50 in @59,37 --name steel-chest
+      carry iron-ore 50 in @69,33 --name steel-chest
+      when have steel-plate >= 1000
+      carry steel-plate 500 in @69,36 --name steel-chest
+      carry steel-plate 500 in @69,37 --name steel-chest
+      when have pipe >= 100
+      carry pipe 100 in @69,38 --name steel-chest
+    ]
+    [ when built m4_m and built m4_y
+      paste out/m4_tap.fkp @0,0 ghosts
+      at +2m
+      when have electric-engine-unit >= 200
+      carry electric-engine-unit 200 in @69,38 --name steel-chest
+      at +2m
+      when have processing-unit >= 200
+      carry processing-unit 200 in @69,37 --name steel-chest
+      when made rocket-silo >= 1
+      sv_m4s: save m4s
+    ]
+    [ when built m4_m and research logistic-robotics      # carrier robots, which hand the silo what a platform asks for: M4's robot works turns to them, red circuits by robot
+      m4_v: paste out/carriers.fkp @0,0 ghosts
+      recipe @216,188 assembling-machine-2 logistic-robot
+      when built m4_v and have advanced-circuit >= 50
+      carry advanced-circuit 50 in @217,185 --name steel-chest
+      when have advanced-circuit >= 30
+      at +3m
+      carry advanced-circuit 30 in @217,185 --name steel-chest
+      when have logistic-robot >= 30
+      carry logistic-robot 30 in @302,172 --name roboport
+      sv_m4c: save m4c
+    ]
+  )
+]
+# ---- m8
+[ when built sv_m4s
+  (
+    [ # guards: rounds for every turret that holds fewer than 12 (written by make_raid.py)
+      game --file lua/arm.lua 563,-159,571,-153 firearm-magazine=20 below=12
+      game --file lua/arm.lua 563,-141,571,-135 firearm-magazine=20 below=12
+      game --file lua/arm.lua 561,-123,569,-117 firearm-magazine=20 below=12
+      game --file lua/arm.lua 543,-109,551,-103 firearm-magazine=20 below=12
+      game --file lua/arm.lua 529,-173,537,-167 firearm-magazine=20 below=12
+      game --file lua/arm.lua 507,-161,515,-155 firearm-magazine=20 below=12
+      game --file lua/arm.lua 363,-156,371,-150 firearm-magazine=20 below=12
+      game --file lua/arm.lua 391,-171,399,-165 firearm-magazine=20 below=12
+      game --file lua/arm.lua 421,-151,429,-145 firearm-magazine=20 below=12
+      game --file lua/arm.lua 379,-129,387,-123 firearm-magazine=20 below=12
+      game --file lua/arm.lua 395,-61,403,-55 firearm-magazine=20 below=12
+      game --file lua/arm.lua 453,-126,461,-120 firearm-magazine=20 below=12
+      game --file lua/arm.lua 501,-115,509,-109 firearm-magazine=20 below=12
+      game --file lua/arm.lua 351,-61,359,-55 firearm-magazine=20 below=12
+      game --file lua/arm.lua 355,-28,363,-22 firearm-magazine=20 below=12
+      game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=20 below=12
+      game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,-30,-71,-27 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,-6,-71,-3 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,18,-71,21 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,42,-71,45 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,66,-71,69 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,90,-71,93 firearm-magazine=20 below=12
+      game --file lua/arm.lua -72,113,-69,116 firearm-magazine=20 below=12
+      game --file lua/arm.lua -53,127,-50,130 firearm-magazine=20 below=12
+      game --file lua/arm.lua -33,141,-30,144 firearm-magazine=20 below=12
+      game --file lua/arm.lua -13,154,-10,157 firearm-magazine=20 below=12
+      game --file lua/arm.lua 8,165,11,168 firearm-magazine=20 below=12
+      game --file lua/arm.lua 30,176,33,179 firearm-magazine=20 below=12
+      game --file lua/arm.lua 54,178,57,181 firearm-magazine=20 below=12
+      game --file lua/arm.lua 77,180,80,183 firearm-magazine=20 below=12
+      game --file lua/arm.lua 101,182,104,185 firearm-magazine=20 below=12
+      game --file lua/arm.lua 125,184,128,187 firearm-magazine=20 below=12
+      game --file lua/arm.lua 149,190,152,193 firearm-magazine=20 below=12
+      game --file lua/arm.lua 163,189,166,192 firearm-magazine=20 below=12
+      game --file lua/arm.lua 197,187,200,190 firearm-magazine=20 below=12
+      game --file lua/arm.lua 217,176,220,179 firearm-magazine=20 below=12
+      game --file lua/arm.lua 233,161,236,164 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,143,247,146 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,116,247,119 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,90,247,93 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,68,247,71 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,44,247,47 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,19,247,22 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,-4,247,-1 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,-28,247,-25 firearm-magazine=20 below=12
+      game --file lua/arm.lua 234,-45,237,-42 firearm-magazine=20 below=12
+      game --file lua/arm.lua 212,-55,215,-52 firearm-magazine=20 below=12
+      game --file lua/arm.lua 193,-66,196,-63 firearm-magazine=20 below=12
+      game --file lua/arm.lua 166,-65,169,-62 firearm-magazine=20 below=12
+      game --file lua/arm.lua 142,-64,145,-61 firearm-magazine=20 below=12
+      game --file lua/arm.lua 118,-63,121,-60 firearm-magazine=20 below=12
+      game --file lua/arm.lua 94,-62,97,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 70,-62,73,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 46,-62,49,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 22,-62,25,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 0,-57,3,-54 firearm-magazine=20 below=12
+      game --file lua/arm.lua -14,-41,-11,-38 firearm-magazine=20 below=12
+      game --file lua/arm.lua -26,-28,-23,-25 firearm-magazine=20 below=12
+      game --file lua/arm.lua -49,-26,-46,-23 firearm-magazine=20 below=12
+      game --file lua/arm.lua -72,-29,-69,-26 firearm-magazine=20 below=12
+      at +25m
+      game --file lua/arm.lua 563,-159,571,-153 firearm-magazine=20 below=12
+      game --file lua/arm.lua 563,-141,571,-135 firearm-magazine=20 below=12
+      game --file lua/arm.lua 561,-123,569,-117 firearm-magazine=20 below=12
+      game --file lua/arm.lua 543,-109,551,-103 firearm-magazine=20 below=12
+      game --file lua/arm.lua 529,-173,537,-167 firearm-magazine=20 below=12
+      game --file lua/arm.lua 507,-161,515,-155 firearm-magazine=20 below=12
+      game --file lua/arm.lua 363,-156,371,-150 firearm-magazine=20 below=12
+      game --file lua/arm.lua 391,-171,399,-165 firearm-magazine=20 below=12
+      game --file lua/arm.lua 421,-151,429,-145 firearm-magazine=20 below=12
+      game --file lua/arm.lua 379,-129,387,-123 firearm-magazine=20 below=12
+      game --file lua/arm.lua 395,-61,403,-55 firearm-magazine=20 below=12
+      game --file lua/arm.lua 453,-126,461,-120 firearm-magazine=20 below=12
+      game --file lua/arm.lua 501,-115,509,-109 firearm-magazine=20 below=12
+      game --file lua/arm.lua 351,-61,359,-55 firearm-magazine=20 below=12
+      game --file lua/arm.lua 355,-28,363,-22 firearm-magazine=20 below=12
+      game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=20 below=12
+      game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,-30,-71,-27 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,-6,-71,-3 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,18,-71,21 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,42,-71,45 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,66,-71,69 firearm-magazine=20 below=12
+      game --file lua/arm.lua -74,90,-71,93 firearm-magazine=20 below=12
+      game --file lua/arm.lua -72,113,-69,116 firearm-magazine=20 below=12
+      game --file lua/arm.lua -53,127,-50,130 firearm-magazine=20 below=12
+      game --file lua/arm.lua -33,141,-30,144 firearm-magazine=20 below=12
+      game --file lua/arm.lua -13,154,-10,157 firearm-magazine=20 below=12
+      game --file lua/arm.lua 8,165,11,168 firearm-magazine=20 below=12
+      game --file lua/arm.lua 30,176,33,179 firearm-magazine=20 below=12
+      game --file lua/arm.lua 54,178,57,181 firearm-magazine=20 below=12
+      game --file lua/arm.lua 77,180,80,183 firearm-magazine=20 below=12
+      game --file lua/arm.lua 101,182,104,185 firearm-magazine=20 below=12
+      game --file lua/arm.lua 125,184,128,187 firearm-magazine=20 below=12
+      game --file lua/arm.lua 149,190,152,193 firearm-magazine=20 below=12
+      game --file lua/arm.lua 163,189,166,192 firearm-magazine=20 below=12
+      game --file lua/arm.lua 197,187,200,190 firearm-magazine=20 below=12
+      game --file lua/arm.lua 217,176,220,179 firearm-magazine=20 below=12
+      game --file lua/arm.lua 233,161,236,164 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,143,247,146 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,116,247,119 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,90,247,93 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,68,247,71 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,44,247,47 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,19,247,22 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,-4,247,-1 firearm-magazine=20 below=12
+      game --file lua/arm.lua 244,-28,247,-25 firearm-magazine=20 below=12
+      game --file lua/arm.lua 234,-45,237,-42 firearm-magazine=20 below=12
+      game --file lua/arm.lua 212,-55,215,-52 firearm-magazine=20 below=12
+      game --file lua/arm.lua 193,-66,196,-63 firearm-magazine=20 below=12
+      game --file lua/arm.lua 166,-65,169,-62 firearm-magazine=20 below=12
+      game --file lua/arm.lua 142,-64,145,-61 firearm-magazine=20 below=12
+      game --file lua/arm.lua 118,-63,121,-60 firearm-magazine=20 below=12
+      game --file lua/arm.lua 94,-62,97,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 70,-62,73,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 46,-62,49,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 22,-62,25,-59 firearm-magazine=20 below=12
+      game --file lua/arm.lua 0,-57,3,-54 firearm-magazine=20 below=12
+      game --file lua/arm.lua -14,-41,-11,-38 firearm-magazine=20 below=12
+      game --file lua/arm.lua -26,-28,-23,-25 firearm-magazine=20 below=12
+      game --file lua/arm.lua -49,-26,-46,-23 firearm-magazine=20 below=12
+      game --file lua/arm.lua -72,-29,-69,-26 firearm-magazine=20 below=12
+    ]
+    decon 506,-142,506,-142                    # for the splitter into M3's copper ore
+    paste out/m8_frame.fkp @0,0 ghosts force
+    [ m8_l: paste out/m8_trunk.fkp @0,0 ghosts force
+      # creep: the nests at 480,-45 first, from the port M3 left at 488,-100 (written by make_creep.py)
+      m8_e0: paste out/guns12.fkp @478,-78 ghosts force
+      game --file lua/arm.lua 477,-79,485,-73 firearm-magazine=20
+      when built m8_e0
+      m8_e1: paste out/guns12.fkp @478,-64 ghosts force
+      game --file lua/arm.lua 477,-65,485,-59 firearm-magazine=25
+      when built m8_e1
+      at +2m
+      m8_e2: paste out/guns12.fkp @470,-54 ghosts force
+      game --file lua/arm.lua 469,-55,477,-49 firearm-magazine=25
+      when built m8_e2
+      at +3m
+      game --file lua/arm.lua 469,-79,486,-48 firearm-magazine=25 below=12
+      at +3m
+      game --file lua/foelist.lua 440,-100,560,0
+      decon 477,-79,484,-74
+      decon 477,-65,484,-60
+      decon 469,-55,476,-50
+      at +1m
+      sv_m8c: save m8c
+      # end of the creep
+      m8_r: paste out/m8_ports.fkp @0,0 ghosts force
+      when built m8_r
+      paste out/m8_drillpoles.fkp @0,0 ghosts
+      m8_m: paste out/m8_mine.fkp @0,0 ghosts force
+      paste out/yard_frame.fkp @0,0 ghosts     # light for the trunk's end, and for M6's benches
+      m8_t: paste out/m8_tap.fkp @0,0 ghosts
+      m8_w: paste out/m8.fkp @0,0 ghosts force
+      when built m8_m and built m8_l and built m8_w and built m8_t
+      sv_m8b: save m8b
+      when made space-platform-foundation >= 300
+      sv_m8: save m8
+    ]
+  )
+]
+# ---- m5a
+[ when built sv_m8b
+  (
+    paste out/m5a_taps.fkp @0,0 ghosts
+    paste out/m5a_frame.fkp @0,0 ghosts
+    m5a_w: paste out/m5a_way.fkp @0,0 ghosts
+    [ when built m5a_w
+      m5a_g0: paste out/guns12.fkp @388,96 ghosts force
+      game --file lua/arm.lua 387,95,395,101 firearm-magazine=15
+      m5a_g1: paste out/guns12.fkp @420,112 ghosts force
+      game --file lua/arm.lua 419,111,427,117 firearm-magazine=15
+      m5a_g2: paste out/guns12.fkp @448,100 ghosts force
+      game --file lua/arm.lua 447,99,455,105 firearm-magazine=15
+      m5a_g3: paste out/guns12.fkp @396,71 ghosts force
+      game --file lua/arm.lua 395,70,403,76 firearm-magazine=15
+      when built m5a_g0 and built m5a_g1 and built m5a_g2
+      m5a_dr: paste out/m5a_drills.fkp @0,0 ghosts force
+      when built m5a_dr and research uranium-processing
+      m5a_u: paste out/m5a_works.fkp @0,0 ghosts force
+      when built m5a_u
+      sv_m5b: save m5b
+      carry iron-plate 200 in @417,84 --name steel-chest
+      when research nuclear-power and have uranium-fuel-cell >= 40
+      sv_m5a: save m5a
+    ]
+    [ # four centrifuges, their concrete out of the silo works' two makers
+      carry stone-brick 110 in @59,37 --name steel-chest
+      carry stone-brick 110 in @69,33 --name steel-chest
+      at +3m
+      carry iron-ore 22 in @59,37 --name steel-chest
+      carry iron-ore 22 in @69,33 --name steel-chest
+      when research uranium-processing
+      recipe @66,37 assembling-machine-2 centrifuge
+      when have steel-plate >= 200
+      carry steel-plate 200 in @69,36 --name steel-chest
+      when have iron-gear-wheel >= 400
+      carry iron-gear-wheel 400 in @69,37 --name steel-chest
+      when have advanced-circuit >= 400
+      carry advanced-circuit 400 in @69,38 --name steel-chest
+    ]
+  )
+]
+# ---- m6
+[ when built sv_m8
+  (
+    paste out/yard_frame.fkp @0,0 ghosts
+    [ # the starter pack, the first rocket
+      game --file platform.lua create name=lantern
+      recipe @66,37 assembling-machine-2 space-platform-starter-pack
+      when have space-platform-foundation >= 60
+      carry space-platform-foundation 60 in @69,36 --name steel-chest
+      when have steel-plate >= 20
+      carry steel-plate 20 in @69,37 --name steel-chest
+      when have processing-unit >= 20
+      carry processing-unit 20 in @69,38 --name steel-chest
+      when made space-platform-starter-pack >= 1
+      when used space-platform-starter-pack >= 1
+      at +2m
+      sv_m6b: save m6b
+      game --file ../spine/out/lantern_floor.lua surface=platform-1      # its floor goes first
+      m6_o: paste ../spine/out/lantern.fkp @0,0 ghosts on platform-1
+      game --file ../spine/lua/meter.lua surface=platform-1
+      recipe @66,37 assembling-machine-2 asteroid-collector
+      when have processing-unit >= 20
+      carry processing-unit 20 in @69,36 --name steel-chest
+      when have electric-engine-unit >= 32
+      carry electric-engine-unit 32 in @69,37 --name steel-chest
+      when have low-density-structure >= 80
+      carry low-density-structure 80 in @69,38 --name steel-chest
+      when made asteroid-collector >= 4
+      carry stone-brick 60 in @59,37 --name steel-chest
+      carry stone-brick 60 in @69,33 --name steel-chest
+      at +2m
+      carry iron-ore 12 in @59,37 --name steel-chest
+      carry iron-ore 12 in @69,33 --name steel-chest
+      recipe @66,37 assembling-machine-2 cargo-landing-pad
+      when have steel-plate >= 25
+      carry steel-plate 25 in @69,36 --name steel-chest
+      when have processing-unit >= 10
+      carry processing-unit 10 in @69,37 --name steel-chest
+      when made cargo-landing-pad >= 1
+      paste out/pad_frame.fkp @0,0 ghosts
+      m6_l: paste out/pad.fkp @0,0 ghosts
+      when built m6_l
+      request @38,157 cargo-landing-pad space-science-pack=400
+      sv_m6p: save m6p
+    ]
+    m6_y: paste out/yard.fkp @0,0 ghosts
+    [ when built m6_y and research solar-energy and used space-platform-starter-pack >= 1
+      recipe @286,190 assembling-machine-2 solar-panel
+      when have copper-plate >= 50
+      carry copper-plate 50 in @289,189 --name steel-chest
+      when have steel-plate >= 50
+      carry steel-plate 50 in @289,190 --name steel-chest
+      when have electronic-circuit >= 150
+      carry electronic-circuit 150 in @289,191 --name steel-chest
+    ]
+    [ when built m6_y and used space-platform-starter-pack >= 1
+      recipe @286,194 assembling-machine-2 crusher
+      when have steel-plate >= 30
+      carry steel-plate 30 in @289,193 --name steel-chest
+      when have electric-engine-unit >= 30
+      carry electric-engine-unit 30 in @289,194 --name steel-chest
+      when have low-density-structure >= 60
+      carry low-density-structure 60 in @289,195 --name steel-chest
+      when made crusher >= 3
+      recipe @286,194 assembling-machine-2 electric-furnace
+      when have steel-plate >= 10
+      carry steel-plate 10 in @289,193 --name steel-chest
+      when have advanced-circuit >= 5
+      carry advanced-circuit 5 in @289,194 --name steel-chest
+      when have stone-brick >= 10
+      carry stone-brick 10 in @289,195 --name steel-chest
+    ]
+    [ when built m6_y and made asteroid-collector >= 4 and made crusher >= 3 and made solar-panel >= 10
+      at +25m
+      sv_m6: save m6
+    ]
+  )
+]
+on l1_keep repeat 1m when alert no-research do research concrete flammables low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining
+on l1_guns when research research-speed-2 do research weapon-shooting-speed-1 physical-projectile-damage-1 weapon-shooting-speed-2      # the raid's, before the rocket's; the queue holds seven
+on l1_more when research weapon-shooting-speed-1 do research physical-projectile-damage-2 mining-productivity-1
+on r1_keep repeat 1m when alert no-research and built sv_l1b do research concrete flammables low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining
+on r1_guns when research research-speed-2 and built sv_l1b do research weapon-shooting-speed-1 physical-projectile-damage-1 weapon-shooting-speed-2      # the raid's, before the rocket's; the queue holds seven
+on r1_more when research weapon-shooting-speed-1 and built sv_l1b do research physical-projectile-damage-2 mining-productivity-1
+on m3_more when research weapon-shooting-speed-1 and built sv_r1 do research physical-projectile-damage-2 mining-productivity-1
+on m3_keep repeat 1m when alert no-research and built sv_r1 do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3 solar-energy
+on m3_then repeat 1m when alert no-research and research research-speed-3 and built sv_r1 do research modules speed-module productivity-module research-speed-4 mining-productivity-2 logistics-2 electric-energy-distribution-2
+on m3_last repeat 1m when alert no-research and research electric-energy-distribution-2 and built sv_r1 do research stone-wall military-2 military-science-pack explosives stronger-explosives-1 production-science-pack utility-science-pack
+on m4_keep repeat 1m when alert no-research and built sv_m3b do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3 solar-energy logistic-robotics
+on m4_then repeat 1m when alert no-research and research research-speed-3 and built sv_m3b do research modules speed-module productivity-module research-speed-4 mining-productivity-2 logistics-2 electric-energy-distribution-2
+on m4_last repeat 1m when alert no-research and research electric-energy-distribution-2 and built sv_m3b do research stone-wall military-2 military-science-pack explosives stronger-explosives-1 production-science-pack utility-science-pack
+on m8_keep repeat 1m when alert no-research and built sv_m4s do research stone-wall military-2 military-science-pack bulk-inserter inserter-capacity-bonus-1
+on m5a_keep repeat 1m when alert no-research and built sv_m8b do research uranium-mining nuclear-power solar-energy
+end +1800m

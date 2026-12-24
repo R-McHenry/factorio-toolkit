@@ -1,0 +1,8 @@
+fkp 3 mall_more
+e a fast-inserter 92,103 S
+e b passive-provider-chest 92,102
+e c fast-inserter 92,123
+e d passive-provider-chest 92,124
+e p medium-electric-pole 88,119
+e q medium-electric-pole 91,124
+w 0 copper p q

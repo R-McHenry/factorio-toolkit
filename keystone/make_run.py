@@ -1,0 +1,30 @@
+"""The whole run as one plan: run.plan, out of the stages' own. A stage is a group that opens when the save it started from in its own play has been made; its labels get its name in front, so nothing meets another stage's.
+    python3.12 keystone/make_run.py [FIRST [LAST]]     e.g. l1 m6: from the save l1 starts from, for a rehearsal of that stretch"""
+import os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+STAGES = ["opening", "shelf", "mall", "shelf2", "science", "steel", "blue", "m1", "l1", "r1", "m3", "m4", "m8", "m5a", "m6"]
+def stage(name):
+    t = open(os.path.join(HERE, name + ".plan")).read(); start, out, ons = None, [], []
+    labels = set(re.findall(r"(?m)^[ \t\[(]*([A-Za-z_]\w*): ", t))
+    ren = lambda c: re.sub(r"\bbuilt (\w+)", lambda m: f"built {name}_{m[1]}" if m[1] in labels else m[0], c)
+    for l in t.split("\n"):
+        code, _, note = l.partition("#") if not re.search(r"game --file.*#", l) else (l, "", "")
+        if re.match(r"from ", l): start = l.split()[1]; continue
+        if re.match(r"end ", l) or not l.strip() or l.startswith("#"): continue
+        l = re.sub(r"^([ \t\[(]*)([A-Za-z_]\w*): ", lambda m: f"{m[1]}{name}_{m[2]}: ", l)
+        l = re.sub(r"^([ \t\[(]*)save (\w+)", r"\1sv_\2: save \2", l); l = re.sub(r"^([ \t\[(]*)when (.*)", lambda m: m[1] + "when " + ren(m[2]), l)
+        if l.startswith("on "): ons.append(ren(re.sub(r"^on (\w+)", rf"on {name}_\1", l)).replace(" do ", f" and built sv_{start} do ", 1) if start else l)
+        else: out.append(l)
+    return start, out, ons
+def run(first, last):
+    names = STAGES[STAGES.index(first):STAGES.index(last) + 1]; L, O, begin = [], [], None
+    for n in names:
+        start, out, ons = stage(n); L.append(f"# ---- {n}")
+        if n == first: begin = start; L += out; O += [o.replace(f" and built sv_{start}", "") for o in ons]
+        else: L += [f"[ when built sv_{start}", "  ("] + ["    " + l for l in out] + ["  )", "]"]; O += ons
+    return begin, L, O
+if __name__ == "__main__":
+    a = sys.argv[1:] or ["opening"]; first, last = a[0], (a + [STAGES[-1]])[1] if len(a) > 1 else STAGES[-1]
+    begin, L, O = run(first, last); head = f"# The run, {first} to {last}, in one plan (written by make_run.py)"
+    f = os.path.join(HERE, "run.plan" if first == "opening" else f"run_{first}.plan")
+    open(f, "w").write("\n".join([head] + ([f"from {begin}"] if begin else []) + L + O + ["end +1800m", ""])); print(f, len(L), "lines", len(O), "standing orders")

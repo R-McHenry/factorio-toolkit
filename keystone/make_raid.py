@@ -21,9 +21,11 @@ def lines(every=60):
 if __name__ == "__main__":
     tour = [f"  game --file lua/arm.lua {x - 1},{y - 1},{x + w},{y + h} firearm-magazine=20 below=12" for (x, y), w, h in [(g, 7, 5) for g in GUARDS] + [((x + 1, y + 1), 2, 2) for x, y in RING]]
     import re
-    for f in ("m3.plan", "m4.plan"):      # each stage opens with a tour of the guards, and has a second one half way
+    from make_creep import FAR
+    far = [f"  game --file lua/arm.lua {x - 1},{y - 1},{x + 7},{y + 5} firearm-magazine=20 below=12" for x, y in [*FAR.values(), (352, -60), (356, -27)]]      # M3's stands, from M4 on: they are the ones that fight
+    for f in ("m3.plan", "m4.plan", "m8.plan"):      # each stage opens with a tour of the guards, and has a second one half way
         q = os.path.join(os.path.dirname(os.path.abspath(__file__)), f); t = re.sub(r"\[ # guards.*?\n\]\n", "", open(q).read(), flags=re.S)
-        head, rest = t.split("\n", 2)[:2], t.split("\n", 2)[2]; open(q, "w").write("\n".join(head) + "\n[ # guards: rounds for every turret that holds fewer than 12 (written by make_raid.py)\n" + ("  at +40m\n" if f == "m3.plan" else "") + "\n".join(tour) + "\n  at +25m\n" + "\n".join(tour) + "\n]\n" + rest)
+        head, rest = t.split("\n", 2)[:2], t.split("\n", 2)[2]; open(q, "w").write("\n".join(head) + "\n[ # guards: rounds for every turret that holds fewer than 12 (written by make_raid.py)\n" + ("  at +40m\n" if f == "m3.plan" else "") + "\n".join((far if f != "m3.plan" else []) + tour) + "\n  at +25m\n" + "\n".join((far if f != "m3.plan" else []) + tour) + "\n]\n" + rest)
     # R1's plan puts the guns up as soon as its robots are free: the mine's guards first, then the ring from the east round
     order = sorted(RING, key=lambda c: (-(c[0] > 180), -(c[1] < -40), -c[0]))
     ring = ["  paste out/guns12.fkp @%d,%d ghosts force" % g for g in GUARDS] + ["  game --file lua/arm.lua %d,%d,%d,%d firearm-magazine=10" % (x - 1, y - 1, x + 7, y + 5) for x, y in GUARDS] + [l for x, y in order for l in (f"  paste out/guns4.fkp @{x},{y} ghosts force", f"  game --file lua/arm.lua {x},{y},{x + 3},{y + 3} firearm-magazine=8")] + ["  when built p      # R1's own ports first: six are in stock, and one is made a minute", "  paste out/ring_ports_frame.fkp @0,0 ghosts", "  paste out/ring_ports.fkp @0,0 ghosts"]

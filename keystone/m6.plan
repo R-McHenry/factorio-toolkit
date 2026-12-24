@@ -24,6 +24,23 @@ paste out/yard_frame.fkp @0,0 ghosts
   carry electric-engine-unit 32 in @69,37 --name steel-chest
   when have low-density-structure >= 80
   carry low-density-structure 80 in @69,38 --name steel-chest
+  when made asteroid-collector >= 4
+  carry stone-brick 60 in @59,37 --name steel-chest
+  carry stone-brick 60 in @69,33 --name steel-chest
+  at +2m
+  carry iron-ore 12 in @59,37 --name steel-chest
+  carry iron-ore 12 in @69,33 --name steel-chest
+  recipe @66,37 assembling-machine-2 cargo-landing-pad
+  when have steel-plate >= 25
+  carry steel-plate 25 in @69,36 --name steel-chest
+  when have processing-unit >= 10
+  carry processing-unit 10 in @69,37 --name steel-chest
+  when made cargo-landing-pad >= 1
+  paste out/pad_frame.fkp @0,0 ghosts
+  l: paste out/pad.fkp @0,0 ghosts
+  when built l
+  request @38,157 cargo-landing-pad space-science-pack=400
+  save m6p
 ]
 y: paste out/yard.fkp @0,0 ghosts
 [ when built y and research solar-energy and used space-platform-starter-pack >= 1
