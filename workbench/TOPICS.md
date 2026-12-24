@@ -19,13 +19,13 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
 - **A raised-rail four-way with no crossings**, only splits and merges, with the same port as the flat ones. Two routes would then clash only
   when they share a way in or a way out: 42 of 66 pairs could run at once, against 26 on flat track. Needs production science.
 
-## Under way: rails in the toolkit (branch `claude/rails`, notes in `RAILS.md`)
+## Built: rails in the toolkit (branch `claude/rails`, notes in `RAILS.md`)
 
-- **Rail router, built:** joins two rail ports round obstacles, one track or a pair laid together. In the game, 22 of 22 routes over random walls
-  were right, and the game's own train pathfinder drives each one. It does not yet cross other tracks in a tested way.
-- **Being built:** rail ports (straight angles first) that meet by kissing or by routed track, and the train net: a network, not a flow. Nets join
-  where ports meet; two networks are two nets, and joining them is an error.
-- **Later:** slanted ports, raised rails, junctions made by size inside the language.
+- **Rail ports and train nets:** single and double track ports at straight angles. Two ports join by touching, or by track the toolkit lays round
+  obstacles. A `track` line is a network, not a flow; the toolkit places the signals. In the game: 259 of 259 pieces right, and three
+  trains made 45 arrivals in three minutes.
+- **Left:** slanted ports, raised rails, laid track crossing standing track, junctions made by size inside the language.
+- **To decide at the merge:** the longest train it plans for (now 24 tiles), and the version number.
 
 ## Built: finely signalled train intersections (`junction/`)
 
@@ -63,7 +63,21 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
 - It packs its own answers into bigger modules and uses those one level up: four times the science worked the first time that way, and not at
   all from the small ones.
 - **Under way:** the same on Bob's and Angel's (2,187 recipes against 202), which needs choice of recipe, by-products and fluids.
+- **Double track as a test of the general router: passed** (`parts.py`, `railparts.py`). The core knows no rails, only parts and ports. With the
+  parts of the dedicated router: the same track on 20 of the 21 fields it can solve, equal cost on the other. With 185 parts found by itself: cheaper on
+  all 21 (up to 8%), and it solved one of the 3 fields the dedicated router calls closed. All 22 tracks were accepted by the game. It is slower on open fields.
 - **Further out:** a program that plays Factorio by itself.
+
+## Started: planning a whole game over time (`timeplan/`)
+
+- **A factory that builds itself, as one linear program:** at each moment, how many machines stand and what they run, all from one stock.
+  Runs on the base game, to a rocket. Machines are real numbers, nothing has a place, belts take no time.
+- **Next, Space Age:** every machine, quality, module and beacon choice is one more *way* to make a thing, and the program can weigh thousands of
+  ways at once. What it cannot weigh (order of research and planets, what to skip) goes to a random search on top, which keeps the best plan of
+  each kind instead of one best plan.
+- **Under way (`ways/`):** beacons, modules, machines and quality, measured in the game.
+- **The link to space:** the program puts a price on every item at every moment; the module search could use those prices, and hand
+  back real modules with their real size as new ways.
 
 ## For Rory
 
