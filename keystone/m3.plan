@@ -1,5 +1,5 @@
-# M0 and M3 from ghosts, by M2's robots out of what the base makes: the reactor's other half, then the far copper and coal.
-from m2
+# M0 and M3 from ghosts, on R1's base: the reactor's other half, then the far copper and coal, which brings its own guns: ports, then fourteen stands of twelve, then the mine. No raid (make_raid.py had one: it hung on one unarmed spider).
+from r1
 [ # guards: rounds for every turret that holds fewer than 12 (written by make_raid.py)
   game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=20 below=12
   game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=20 below=12
@@ -100,6 +100,51 @@ from m2
   at +40s
   paste out/mall_fix.fkp @0,0 ghosts
 ]
+[ decon 60,93,60,94                        # chests: the bench that makes them (make_chestbench.py) starts from the gun works' first copper tap, whose work R1's belt takes over
+  paste out/chestbench_frame.fkp @0,0 ghosts
+  b: paste out/chestbench.fkp @0,0 ghosts
+  c: paste out/chesttap.fkp @0,0 ghosts
+  when built b and built c and have advanced-circuit >= 14
+  carry electronic-circuit 42 in @109,16 --name iron-chest
+  at +1m                                    # a second load for the same chest takes the first one's place while that is under way
+  carry advanced-circuit 14 in @109,16 --name iron-chest
+  when made passive-provider-chest >= 2
+  carry passive-provider-chest 2 out @112,17 --name assembling-machine-2
+  u: paste out/chestouts.fkp @0,0 ghosts
+  when built u
+  paste out/copper_tap.fkp @0,0 ghosts        # plates for the turrets off R1's copper belt, idle now that its robots are made
+  paste out/silotaps.fkp @0,0 ghosts          # brick and steel for the silo gather in the robots' stock from here on (make_siloworks.py)
+]
+[ at +1s                                   # the gun works' copper goes on
+  at +4m
+  when have copper-plate >= 260
+  carry copper-plate 250 in @150,178 --name passive-provider-chest
+  at +4m
+  when have copper-plate >= 260
+  carry copper-plate 250 in @150,178 --name passive-provider-chest
+  at +4m
+  when have copper-plate >= 260
+  carry copper-plate 250 in @150,178 --name passive-provider-chest
+  at +4m
+  when have copper-plate >= 260
+  carry copper-plate 250 in @150,178 --name passive-provider-chest
+  at +4m
+  when have copper-plate >= 260
+  carry copper-plate 250 in @150,178 --name passive-provider-chest
+  at +4m
+  when have copper-plate >= 260
+  carry copper-plate 250 in @150,178 --name passive-provider-chest
+  at +4m
+  when have copper-plate >= 260
+  carry copper-plate 250 in @150,178 --name passive-provider-chest
+  at +4m
+  when have copper-plate >= 260
+  carry copper-plate 250 in @150,178 --name passive-provider-chest
+]
+[ when made construction-robot >= 210      # R1's last line; `made` counts what the save had made too
+  decon 164,-48,164,-48
+]
+on more when research weapon-shooting-speed-1 do research physical-projectile-damage-2 mining-productivity-1
 [ decon -20,-28,-20,-28                    # the old joints of the oil works' water line, under the new turbines
   decon -11,-28,-10,-28
   at +20s
@@ -121,21 +166,8 @@ paste out/m3_frame.fkp @0,0 ghosts force
 [ at +4m                                   # the compile joins the furnaces' poles to M1's by 169,10 alone, which only the port they feed could reach
   wire @185,10 medium-electric-pole @185,19 medium-electric-pole copper
 ]
-[ when built r                             # the ports first: with 2,700 other pieces waiting they came last, and nothing beyond them can be built
+[ when built r                             # the ports first, then the guns, then the mine: nothing is dug before it is guarded
   s: paste out/m3_smelt.fkp @0,0 ghosts force
-  l: paste out/m3_long.fkp @0,0 ghosts force
-  m: paste out/m3_mine.fkp @0,0 ghosts force
-  when built s and built l and built m and built r
-  decon 191,16,191,17                       # M1's near coal hands this row of furnaces over to the far coal: last, or they stand cold
-  at +20s
-  paste out/m3_hop.fkp @0,0 ghosts force
-  at +20s
-  save m3b
-  at +15m
-  save m3
-]
-[ when built r                             # the field's own guard, from the turrets M2's works made during the raid (guard_free.plan: six stands kept it whole)
-  at +1m
   k0: paste out/guns12.fkp @564,-158 ghosts force
   game --file lua/arm.lua 563,-159,571,-153 firearm-magazine=10
   k1: paste out/guns12.fkp @564,-140 ghosts force
@@ -156,6 +188,26 @@ paste out/m3_frame.fkp @0,0 ghosts force
   game --file lua/arm.lua 421,-151,429,-145 firearm-magazine=10
   c3: paste out/guns12.fkp @380,-128 ghosts force      # the far coal's
   game --file lua/arm.lua 379,-129,387,-123 firearm-magazine=10
+  o0: paste out/guns12.fkp @352,-60 ghosts force      # along the way there
+  game --file lua/arm.lua 351,-61,359,-55 firearm-magazine=10
+  o1: paste out/guns12.fkp @396,-60 ghosts force      # along the way there
+  game --file lua/arm.lua 395,-61,403,-55 firearm-magazine=10
+  o2: paste out/guns12.fkp @454,-125 ghosts force      # along the way there
+  game --file lua/arm.lua 453,-126,461,-120 firearm-magazine=10
+  o3: paste out/guns12.fkp @502,-114 ghosts force      # along the way there
+  game --file lua/arm.lua 501,-115,509,-109 firearm-magazine=10
+  when built k0 and built k1 and built k2 and built k3 and built k4 and built k5 and built c0 and built c1 and built c2 and built c3 and built o0 and built o1 and built o2 and built o3
+  save m3g
+  l: paste out/m3_long.fkp @0,0 ghosts force
+  m: paste out/m3_mine.fkp @0,0 ghosts force
+  when built s and built l and built m and built r
+  decon 191,16,191,17                       # M1's near coal hands this row of furnaces over to the far coal: last, or they stand cold
+  at +20s
+  paste out/m3_hop.fkp @0,0 ghosts force
+  at +20s
+  save m3b
+  at +15m
+  save m3
 ]
 on keep repeat 1m when alert no-research do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3 solar-energy
 on then repeat 1m when alert no-research and research research-speed-3 do research modules speed-module productivity-module research-speed-4 mining-productivity-2 logistics-2 electric-energy-distribution-2
