@@ -1,0 +1,3 @@
+# The silo's own maker, once: two concrete makers and one silo maker between chests that robots fill (carry lines in m4.plan). Water off R1's line at 65,22.
+box (-60, -100) (320, 260)
+w = Literal<file="ents/siloworks.ent"> @(0, 0)

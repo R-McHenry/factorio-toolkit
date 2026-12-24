@@ -1,6 +1,5 @@
 # M4 from ghosts, on M3: rocket parts at 0.3 a second each, robots, and the silo last, since its parts are made here.
 from m3
-research concrete flammables low-density-structure processing-unit rocket-fuel rocket-silo
 decon 163,57,163,57                       # for the coal's splitter
 paste out/m4_frame.fkp @0,0 ghosts force
 [ r: paste out/m4_ports.fkp @0,0 ghosts force
@@ -20,5 +19,30 @@ paste out/m4_frame.fkp @0,0 ghosts force
   when made processing-unit >= 30 and made low-density-structure >= 30 and made rocket-fuel >= 30
   save m4
 ]
-on keep repeat 1m when alert no-research and research rocket-silo do research nuclear-power worker-robots-storage-1
+[ at +2m                                   # the silo's own maker, fed by robots (make_siloworks.py)
+  paste out/siloworks_frame.fkp @0,0 ghosts
+  y: paste out/siloworks.fkp @0,0 ghosts
+  when built y and have stone-brick >= 500
+  carry stone-brick 250 in @59,33 --name iron-chest
+  carry stone-brick 250 in @69,29 --name iron-chest
+  carry iron-ore 50 in @59,33 --name iron-chest
+  carry iron-ore 50 in @69,29 --name iron-chest
+  when have steel-plate >= 1000
+  carry steel-plate 500 in @69,32 --name iron-chest
+  carry steel-plate 500 in @69,33 --name iron-chest
+  when have pipe >= 100
+  carry pipe 100 in @69,34 --name iron-chest
+]
+[ when built m and built y
+  paste out/m4_tap.fkp @0,0 ghosts
+  when have electric-engine-unit >= 200
+  carry electric-engine-unit 200 in @69,34 --name iron-chest
+  when have processing-unit >= 200
+  carry processing-unit 200 in @69,34 --name iron-chest
+  when made rocket-silo >= 1
+  save m4s
+]
+on keep repeat 1m when alert no-research do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3
+on then repeat 1m when alert no-research and research research-speed-3 do research modules speed-module productivity-module research-speed-4 mining-productivity-2 logistics-2 electric-energy-distribution-2
+on last repeat 1m when alert no-research and research electric-energy-distribution-2 do research stone-wall military-2 military-science-pack explosives stronger-explosives-1 production-science-pack utility-science-pack
 end 960m

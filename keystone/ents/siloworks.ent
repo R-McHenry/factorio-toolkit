@@ -1,0 +1,32 @@
+# written by a make script
+p1: iron-chest 59,33
+fast-inserter 60,33 W
+k1: assembling-machine-2 62,33 recipe=concrete
+fast-inserter 64,33 W
+p3: iron-chest 69,29
+fast-inserter 68,29 E
+k2: assembling-machine-2 66,29 recipe=concrete
+fast-inserter 66,31 N
+s: assembling-machine-2 66,33 recipe=rocket-silo
+q1: iron-chest 69,32
+fast-inserter 68,32 E
+q2: iron-chest 69,33
+fast-inserter 68,33 E
+q3: iron-chest 69,34
+fast-inserter 68,34 E
+inserter 66,35 N
+o: passive-provider-chest 66,36
+pipe 65,23
+pipe 65,24
+pipe 65,25
+pipe 65,26
+pipe 62,26
+pipe 63,26
+pipe 64,26
+pipe 66,26
+pipe 66,27
+pipe 62,27
+pipe 62,28
+pipe 62,29
+pipe 62,30
+pipe 62,31

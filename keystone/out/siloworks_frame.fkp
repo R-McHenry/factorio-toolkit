@@ -1,0 +1,16 @@
+fkp 3 siloworks
+area box -60,-100,320,260
+inst w literal origin 0,0 rot 0
+cover power
+cover stands
+w 0 copper +power/p0 +power/p1
+w 0 copper +power/p0 +power/p2
+w 0 copper +power/p2 +stands/p72
+w 0 copper +stands/p66 +stands/p72
+w 0 copper +stands/p72 +stands/p79
+e +power/p0 medium-electric-pole 65,31 power=0
+e +power/p1 medium-electric-pole 63,35 power=0
+e +power/p2 medium-electric-pole 57,27 power=0
+e +stands/p66 small-electric-pole 50,21
+e +stands/p72 small-electric-pole 50,28
+e +stands/p79 small-electric-pole 50,31

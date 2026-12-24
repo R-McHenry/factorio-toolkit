@@ -176,11 +176,11 @@ inserter 41,12 W
 storage-chest 42,12
 transport-belt 43,0 W
 transport-belt 42,0 S
-transport-belt 42,1 S
 transport-belt 43,2 W
 transport-belt 42,2 W
 transport-belt 43,3 W
 transport-belt 42,3 S
-transport-belt 42,4 S
 transport-belt 43,5 W
 transport-belt 42,5 W
+transport-belt 42,1 W
+transport-belt 42,4 W

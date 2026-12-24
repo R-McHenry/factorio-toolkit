@@ -9,7 +9,7 @@ def ring(name, inside, north, south):
     assert len(inside) <= 13 and len(north) <= 13 and len(south) <= 11, "a side of the ring is full"
     r = [l for l in line((0, 0), (40, 0), (40, 6), (0, 6), (0, 0))[:-1] if not l.startswith("transport-belt 40,3 ")]
     r += line((1, -6), (40, -6)) + line((1, 12), (40, 12)) + ["inserter 41,-6 W", "storage-chest 42,-6", "inserter 41,12 W", "storage-chest 42,12"]
-    r += line((43, 0), (42, 0), (42, 1)) + line((43, 2), (42, 2)) + line((43, 3), (42, 3), (42, 4)) + line((43, 5), (42, 5))
+    r += line((43, 0), (42, 0), (42, 1))[:-1] + line((43, 2), (42, 2)) + line((43, 3), (42, 3), (42, 4))[:-1] + line((43, 5), (42, 5)) + ["transport-belt 42,1 W", "transport-belt 42,4 W"]      # the two ends turn to their hands: facing south they dripped iron onto the brick and copper onto the steel, and the brick stood still for good
     open(os.path.join(M, "ents", name.lower() + ".ent"), "w").write("# written by make_malls.py\n" + "\n".join(r) + "\n")
     s, g = [f'  belts = Literal<file="ents/{name.lower()}.ent"> @(0, 0)', "  read = Reader @(40, 3)"], []
     on = [("iron-plate", 100, 41, 0, 1), ("iron-plate", 100, 41, 1, 1), ("stone-brick", 30, 41, 2, 1), ("copper-plate", 60, 41, 3, 1), ("copper-plate", 60, 41, 4, 1), ("steel-plate", 40, 41, 5, 1), ("stone", 30, 38, 7, 2), ("wood", 10, 36, 7, 2)]

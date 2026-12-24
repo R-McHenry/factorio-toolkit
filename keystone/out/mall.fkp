@@ -369,14 +369,14 @@ e mall/belts/174 inserter 91,122 W
 e mall/belts/175 storage-chest 92,122
 e mall/belts/176 transport-belt 93,110 W
 e mall/belts/177 transport-belt 92,110 S
-e mall/belts/178 transport-belt 92,111 S
-e mall/belts/179 transport-belt 93,112 W
-e mall/belts/180 transport-belt 92,112 W
-e mall/belts/181 transport-belt 93,113 W
-e mall/belts/182 transport-belt 92,113 S
-e mall/belts/183 transport-belt 92,114 S
-e mall/belts/184 transport-belt 93,115 W
-e mall/belts/185 transport-belt 92,115 W
+e mall/belts/178 transport-belt 93,112 W
+e mall/belts/179 transport-belt 92,112 W
+e mall/belts/180 transport-belt 93,113 W
+e mall/belts/181 transport-belt 92,113 S
+e mall/belts/182 transport-belt 93,115 W
+e mall/belts/183 transport-belt 92,115 W
+e mall/belts/184 transport-belt 92,111 W
+e mall/belts/185 transport-belt 92,114 W
 e mall/in0/a/m/m assembling-machine-1 52,113 recipe=iron-gear-wheel
 e mall/in0/l/in1 inserter 51,111
 e mall/in0/l/in2 inserter 53,111

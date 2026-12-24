@@ -1,0 +1,3 @@
+fkp 3 m4_tap
+e h inserter 247,132 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":230,"first_signal":{"name":"processing-unit","type":"item"}}'
+e c passive-provider-chest 247,133

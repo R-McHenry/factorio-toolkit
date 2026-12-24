@@ -1,0 +1,5 @@
+fkp 3 silotaps
+area box -60,-100,320,260
+inst t literal origin 0,0 rot 0
+cover power
+cover stands

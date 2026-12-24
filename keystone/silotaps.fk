@@ -1,0 +1,7 @@
+# written by make_siloworks.py: brick and steel into the robots' stock, up to what one silo takes
+box (-60, -100) (320, 260)
+t = Literal<file="ents/silotaps.ent"> @(0, 0)
+set t/brick: connect_to_logistic_network = true
+set t/brick: logistic_condition = {first_signal: {type: item, name: stone-brick}, comparator: "<", constant: 520}
+set t/steel: connect_to_logistic_network = true
+set t/steel: logistic_condition = {first_signal: {type: item, name: steel-plate}, comparator: "<", constant: 1050}
