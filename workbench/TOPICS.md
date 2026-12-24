@@ -79,7 +79,9 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
 - **Next, Space Age:** every machine, quality, module and beacon choice is one more *way* to make a thing, and the program can weigh thousands of
   ways at once. What it cannot weigh (order of research and planets, what to skip) goes to a random search on top, which keeps the best plan of
   each kind instead of one best plan.
-- **Under way (`ways/`):** beacons, modules, machines and quality, measured in the game.
+- **Measured (`ways/`):** beacons, modules, machines and quality. The formula fits 300 random set-ups in the game. For the EM plant a rare one beats a legendary one on
+  solar power for good, and on coal until legendary has run about a day (an hour, late in the game); assemblers and foundries are worth
+  taking to legendary. Millions of combinations a recipe come down to a few hundred or thousand worth offering to the planner. Not joined to the time plan yet.
 - **The link to space:** the program puts a price on every item at every moment; the module search could use those prices, and hand
   back real modules with their real size as new ways.
 

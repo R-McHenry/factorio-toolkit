@@ -1,0 +1,1 @@
+{"3x3": {"star": 12, "alone": 12, "row": 8.0, "doors": 12}, "4x4": {"star": 8, "alone": 12, "row": 8.0, "doors": 16}, "5x5": {"star": 8, "alone": 16, "row": 8.666666666666666, "doors": 20}, "2x4": {"star": 14, "alone": 12, "row": 6.666666666666667, "doors": 12}, "9x9": {"star": 4, "alone": 20, "row": 12.0, "doors": 36}}

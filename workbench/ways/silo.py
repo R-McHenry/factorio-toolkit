@@ -1,0 +1,4 @@
+"""Loose ends: the silo's power, a legendary drill's speed and drain, a legendary recycler, and beacons on a drill and a lab."""
+from g import lua, play
+print(lua('''local o={} for _,n in ipairs{"rocket-silo","assembling-machine-3","recycler","biolab","lab","electric-mining-drill","big-mining-drill","crusher","beacon"} do local p=prototypes.entity[n] for _,q in ipairs{"normal","rare","legendary"} do local function g(f) local ok,v=pcall(f) return ok and tostring(v) or "-" end
+o[#o+1]=n.." "..q.." crafting "..g(function() return p.get_crafting_speed(q) end).." research "..g(function() return p.get_researching_speed(q) end).." max W "..g(function() return p.get_max_energy_usage(q)*60 end).." W "..g(function() return p.energy_usage and p.energy_usage*60 end).." active W "..g(function() return p.active_energy_usage and p.active_energy_usage*60 end).." drain% "..g(function() return p.resource_drain_rate_percent end) end end rcon.print(table.concat(o,"\\n"))'''))

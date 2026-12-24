@@ -1,0 +1,2505 @@
+{
+ "early|electromagnetic-plant|electronic-circuit": {
+  "price": {
+   "normal": 3246.2404,
+   "uncommon": 33663.6315,
+   "rare": 188936.2487
+  },
+  "sun": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": null,
+    "uncommon>rare": null
+   },
+   "extra 10 h": {
+    "normal": 0.0,
+    "uncommon": 0.06912748554596093,
+    "rare": 0.2694911975705916
+   },
+   "extra 50 h": {
+    "normal": 0.0,
+    "uncommon": 0.016074235640828105,
+    "rare": 0.08920727892833469
+   }
+  },
+  "coal": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     134.0,
+     "uncommon"
+    ],
+    [
+     459.4,
+     "rare"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 133.99552696593392,
+    "uncommon>rare": 459.41731346364844
+   },
+   "extra 10 h": {
+    "normal": 0.0,
+    "uncommon": 0.055716541159816835,
+    "rare": 0.20846808154077756
+   },
+   "extra 50 h": {
+    "normal": 0.0,
+    "uncommon": 0.009140098456393853,
+    "rare": 0.046693724557040905
+   }
+  },
+  "sun, floor 100": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": null,
+    "uncommon>rare": null
+   },
+   "extra 10 h": {
+    "normal": 0.0,
+    "uncommon": 0.06279329678627632,
+    "rare": 0.25847242399296344
+   },
+   "extra 50 h": {
+    "normal": 0.0,
+    "uncommon": 0.01543729313677833,
+    "rare": 0.0880094617410343
+   }
+  },
+  "sun, all x0.2": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": null,
+    "uncommon>rare": null
+   },
+   "extra 10 h": {
+    "normal": 0.0,
+    "uncommon": 0.009254532008863725,
+    "rare": 0.07466349199317945
+   },
+   "extra 50 h": {
+    "normal": 0.0,
+    "uncommon": 0.0019670365750750207,
+    "rare": 0.01586961063322745
+   }
+  },
+  "worth of rare at 10 h, sun": 12385.493755021016,
+  "worth of rare at 10 h, coal": 16482.778790602053,
+  "energy price for rare at 10 h": null,
+  "worth of rare at 50 h, sun": 12385.493755021016,
+  "worth of rare at 50 h, coal": 38150.35100747383,
+  "energy price for rare at 50 h": 7.934096665797487
+ },
+ "early|electromagnetic-plant|processing-unit": {
+  "price": {
+   "normal": 3246.2404,
+   "uncommon": 33663.6315,
+   "rare": 188936.2487
+  },
+  "sun": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": null,
+    "uncommon>rare": null
+   },
+   "extra 10 h": {
+    "normal": 0.0,
+    "uncommon": 0.06892226920043965,
+    "rare": 0.2660015891494596
+   },
+   "extra 50 h": {
+    "normal": 0.0,
+    "uncommon": 0.015968547259858523,
+    "rare": 0.0886207395064098
+   }
+  },
+  "coal": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     134.0,
+     "uncommon"
+    ],
+    [
+     442.1,
+     "rare"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 133.99552696593392,
+    "uncommon>rare": 442.06379720285383
+   },
+   "extra 10 h": {
+    "normal": 0.0,
+    "uncommon": 0.05512127163932479,
+    "rare": 0.1967378919658649
+   },
+   "extra 50 h": {
+    "normal": 0.0,
+    "uncommon": 0.009080928656027165,
+    "rare": 0.045919562329671315
+   }
+  },
+  "sun, floor 100": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": null,
+    "uncommon>rare": null
+   },
+   "extra 10 h": {
+    "normal": 0.0,
+    "uncommon": 0.06262980090705672,
+    "rare": 0.2544258828841115
+   },
+   "extra 50 h": {
+    "normal": 0.0,
+    "uncommon": 0.015336052853036186,
+    "rare": 0.08743228135068315
+   }
+  },
+  "sun, all x0.2": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": null,
+    "uncommon>rare": null
+   },
+   "extra 10 h": {
+    "normal": 0.0,
+    "uncommon": 0.009195216924524852,
+    "rare": 0.07418495117443724
+   },
+   "extra 50 h": {
+    "normal": 0.0,
+    "uncommon": 0.0019540464076253095,
+    "rare": 0.01576480887097187
+   }
+  },
+  "worth of rare at 10 h, sun": 12385.493755021016,
+  "worth of rare at 10 h, coal": 16795.124654775485,
+  "energy price for rare at 10 h": null,
+  "worth of rare at 50 h, sun": 12385.493755021016,
+  "worth of rare at 50 h, coal": 39712.080328358046,
+  "energy price for rare at 50 h": 7.934096665797487
+ },
+ "early|electromagnetic-plant|supercapacitor": {
+  "price": {
+   "normal": 3246.2404,
+   "uncommon": 33663.6315,
+   "rare": 188936.2487
+  },
+  "sun": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": null,
+    "uncommon>rare": null
+   },
+   "extra 10 h": {
+    "normal": 0.0,
+    "uncommon": 0.041167022968886746,
+    "rare": 0.1828899111053408
+   },
+   "extra 50 h": {
+    "normal": 0.0,
+    "uncommon": 0.008708450837394466,
+    "rare": 0.048329340208995264
+   }
+  },
+  "coal": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     18.1,
+     "uncommon"
+    ],
+    [
+     119.4,
+     "rare"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 18.093604107387165,
+    "uncommon>rare": 119.3776641714438
+   },
+   "extra 10 h": {
+    "normal": 0.0,
+    "uncommon": 0.011288096167141548,
+    "rare": 0.11147178003694402
+   },
+   "extra 50 h": {
+    "normal": 0.015690498988653934,
+    "uncommon": 0.0,
+    "rare": 0.020446086163229404
+   }
+  },
+  "sun, floor 100": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": null,
+    "uncommon>rare": null
+   },
+   "extra 10 h": {
+    "normal": 0.0,
+    "uncommon": 0.039377163307022345,
+    "rare": 0.17733153328435902
+   },
+   "extra 50 h": {
+    "normal": 0.0,
+    "uncommon": 0.008373278606315981,
+    "rare": 0.04773684975858283
+   }
+  },
+  "sun, all x0.2": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": null,
+    "uncommon>rare": null
+   },
+   "extra 10 h": {
+    "normal": 0.0,
+    "uncommon": 0.005072741936374525,
+    "rare": 0.0409257460655188
+   },
+   "extra 50 h": {
+    "normal": 0.0,
+    "uncommon": 0.0010635135908758642,
+    "rare": 0.008580189511574687
+   }
+  },
+  "worth of rare at 10 h, sun": 12385.493755021016,
+  "worth of rare at 10 h, coal": 41174.37243999384,
+  "energy price for rare at 10 h": null,
+  "worth of rare at 50 h, sun": 12385.493755021016,
+  "worth of rare at 50 h, coal": 105255.3879230702,
+  "energy price for rare at 50 h": 7.934096665797487
+ },
+ "middle|electromagnetic-plant|electronic-circuit": {
+  "price": {
+   "normal": 1516.9619,
+   "uncommon": 6796.4305,
+   "rare": 27341.3987,
+   "epic": 103084.4619
+  },
+  "sun": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": null,
+    "uncommon>rare": null,
+    "rare>epic": null
+   },
+   "extra 10 h": {
+    "normal": 0.0,
+    "uncommon": 0.0016615153464158983,
+    "rare": 0.030539529805721388,
+    "epic": 0.08774086090512423
+   },
+   "extra 50 h": {
+    "normal": 0.0,
+    "uncommon": 0.0003610875284951742,
+    "rare": 0.006636979527601117,
+    "epic": 0.01906821425431038
+   }
+  },
+  "coal": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.8,
+     "uncommon"
+    ],
+    [
+     7.5,
+     "rare"
+    ],
+    [
+     28.7,
+     "uncommon"
+    ],
+    [
+     102.3,
+     "rare"
+    ],
+    [
+     625.2,
+     "epic"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.8312514989890631,
+    "uncommon>rare": 102.33717986325196,
+    "rare>epic": 625.1534353689718
+   },
+   "extra 10 h": {
+    "normal": 0.059922594008222196,
+    "uncommon": 0.009739057793187955,
+    "rare": 0.0,
+    "epic": 0.03841320675287552
+   },
+   "extra 50 h": {
+    "normal": 0.0177965379807159,
+    "uncommon": 0.0,
+    "rare": 0.009067796620773505,
+    "epic": 0.01889247267905625
+   }
+  },
+  "sun, floor 100": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": null,
+    "uncommon>rare": null,
+    "rare>epic": null
+   },
+   "extra 10 h": {
+    "normal": 0.0,
+    "uncommon": 0.0016503155579725703,
+    "rare": 0.02941448443335193,
+    "epic": 0.09113257061130753
+   },
+   "extra 50 h": {
+    "normal": 0.0,
+    "uncommon": 0.00036055575903293224,
+    "rare": 0.006426384160405307,
+    "epic": 0.019910357755903885
+   }
+  },
+  "sun, all x0.2": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.3,
+     "uncommon"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.28281667802300337,
+    "uncommon>rare": null,
+    "rare>epic": null
+   },
+   "extra 10 h": {
+    "normal": 0.0019025687666307523,
+    "uncommon": 0.0,
+    "rare": 0.0042407974625691125,
+    "epic": 0.015106079654883642
+   },
+   "extra 50 h": {
+    "normal": 0.00039968435053183704,
+    "uncommon": 0.0,
+    "rare": 0.0008908904683455621,
+    "epic": 0.0031734272851722256
+   }
+  },
+  "worth of epic at 10 h, sun": 8972.869555479003,
+  "worth of epic at 10 h, coal": 46416.25604415765,
+  "energy price for epic at 10 h": null,
+  "worth of epic at 50 h, sun": 8972.869555479003,
+  "worth of epic at 50 h, coal": 34372.75719230385,
+  "energy price for epic at 50 h": 0.18464249428955448
+ },
+ "middle|electromagnetic-plant|processing-unit": {
+  "price": {
+   "normal": 1516.9619,
+   "uncommon": 6796.4305,
+   "rare": 27341.3987,
+   "epic": 103084.4619
+  },
+  "sun": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.2,
+     "uncommon"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.21599721947827188,
+    "uncommon>rare": null,
+    "rare>epic": null
+   },
+   "extra 10 h": {
+    "normal": 0.006041949045220374,
+    "uncommon": 0.0,
+    "rare": 0.00437866411876997,
+    "epic": 0.032205760005540096
+   },
+   "extra 50 h": {
+    "normal": 0.0012819136899786532,
+    "uncommon": 0.0,
+    "rare": 0.0009290163547654995,
+    "epic": 0.006833060712408301
+   }
+  },
+  "coal": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.3,
+     "uncommon"
+    ],
+    [
+     1.9,
+     "rare"
+    ],
+    [
+     14.4,
+     "epic"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.2618545958474234,
+    "uncommon>rare": 1.8659629231817463,
+    "rare>epic": 14.361196859990796
+   },
+   "extra 10 h": {
+    "normal": 0.0687324198786865,
+    "uncommon": 0.021999160879859092,
+    "rare": 0.0,
+    "epic": 0.0068993345351546775
+   },
+   "extra 50 h": {
+    "normal": 0.041559530433759484,
+    "uncommon": 0.02895034513753547,
+    "rare": 0.01370320501115807,
+    "epic": 0.0
+   }
+  },
+  "sun, floor 100": {
+   "best from": [
+    [
+     0.1,
+     "uncommon"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": null,
+    "rare>epic": null
+   },
+   "extra 10 h": {
+    "normal": 0.006889892271985332,
+    "uncommon": 0.0,
+    "rare": 0.0038251762552066193,
+    "epic": 0.031201942622769874
+   },
+   "extra 50 h": {
+    "normal": 0.00146515050881324,
+    "uncommon": 0.0,
+    "rare": 0.0008134320124864036,
+    "epic": 0.006635160653468475
+   }
+  },
+  "sun, all x0.2": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.1,
+     "uncommon"
+    ],
+    [
+     0.2,
+     "rare"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.1414170170289024,
+    "uncommon>rare": 0.19243361411159807,
+    "rare>epic": null
+   },
+   "extra 10 h": {
+    "normal": 0.002842216756703486,
+    "uncommon": 6.564752756732517e-05,
+    "rare": 0.0,
+    "epic": 0.005039252989631482
+   },
+   "extra 50 h": {
+    "normal": 0.0005919550583379785,
+    "uncommon": 1.3672562417799128e-05,
+    "rare": 0.0,
+    "epic": 0.0010495368766023638
+   }
+  },
+  "worth of epic at 10 h, sun": 31493.120958765576,
+  "worth of epic at 10 h, coal": 85028.08808749676,
+  "energy price for epic at 10 h": 0.36969127071950286,
+  "worth of epic at 50 h, sun": 31493.120958765576,
+  "worth of epic at 50 h, coal": 267381.4080874974,
+  "energy price for epic at 50 h": 0.07316807143427187
+ },
+ "middle|electromagnetic-plant|supercapacitor": {
+  "price": {
+   "normal": 1516.9619,
+   "uncommon": 6796.4305,
+   "rare": 27341.3987,
+   "epic": 103084.4619
+  },
+  "sun": {
+   "best from": [
+    [
+     0.1,
+     "uncommon"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": null,
+    "rare>epic": null
+   },
+   "extra 10 h": {
+    "normal": 0.0019400216125387004,
+    "uncommon": 0.0,
+    "rare": 0.0014059540987325647,
+    "epic": 0.010341012476496658
+   },
+   "extra 50 h": {
+    "normal": 0.00040373795042736305,
+    "uncommon": 0.0,
+    "rare": 0.0002925931456374542,
+    "epic": 0.0021520683870843715
+   }
+  },
+  "coal": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.2,
+     "uncommon"
+    ],
+    [
+     1.9,
+     "rare"
+    ],
+    [
+     14.4,
+     "epic"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.19998772705352863,
+    "uncommon>rare": 1.8659629231817463,
+    "rare>epic": 14.361196859990796
+   },
+   "extra 10 h": {
+    "normal": 0.023955595269107288,
+    "uncommon": 0.007667458751315026,
+    "rare": 0.0,
+    "epic": 0.002404653670597723
+   },
+   "extra 50 h": {
+    "normal": 0.02927474296712318,
+    "uncommon": 0.01380299122038564,
+    "rare": 0.004658200640171861,
+    "epic": 0.0
+   }
+  },
+  "sun, floor 100": {
+   "best from": [
+    [
+     0.1,
+     "uncommon"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": null,
+    "rare>epic": null
+   },
+   "extra 10 h": {
+    "normal": 0.002216630372771311,
+    "uncommon": 0.0,
+    "rare": 0.0012306436057019088,
+    "epic": 0.010038353428009295
+   },
+   "extra 50 h": {
+    "normal": 0.00046164226703737654,
+    "uncommon": 0.0,
+    "rare": 0.00025629762680767776,
+    "epic": 0.002090618395720556
+   }
+  },
+  "sun, all x0.2": {
+   "best from": [
+    [
+     0.1,
+     "rare"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": null
+   },
+   "extra 10 h": {
+    "normal": 0.0008981330193968962,
+    "uncommon": 2.0744446042275655e-05,
+    "rare": 0.0,
+    "epic": 0.001592390690262624
+   },
+   "extra 50 h": {
+    "normal": 0.00018580633554243775,
+    "uncommon": 4.2916243125912246e-06,
+    "rare": 0.0,
+    "epic": 0.00032943480811797876
+   }
+  },
+  "worth of epic at 10 h, sun": 31493.120958765576,
+  "worth of epic at 10 h, coal": 85028.08808749676,
+  "energy price for epic at 10 h": 0.36969127071950286,
+  "worth of epic at 50 h, sun": 31493.120958760905,
+  "worth of epic at 50 h, coal": 267381.4080874881,
+  "energy price for epic at 50 h": 0.07316807143427187
+ },
+ "middle|assembling-machine-3|chemical-science-pack": {
+  "price": {
+   "normal": 66.6511,
+   "uncommon": 201.4321,
+   "rare": 610.8847,
+   "epic": 1637.1131
+  },
+  "sun": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.3,
+     "uncommon"
+    ],
+    [
+     0.4,
+     "rare"
+    ],
+    [
+     0.4,
+     "epic"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.30545682465154333,
+    "uncommon>rare": 0.35631939712285865,
+    "rare>epic": 0.44892512582186067
+   },
+   "extra 10 h": {
+    "normal": 0.047934807279351954,
+    "uncommon": 0.02354477438439817,
+    "rare": 0.008896486093690426,
+    "epic": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.010374713402813374,
+    "uncommon": 0.005095885437663039,
+    "rare": 0.0019255004609961546,
+    "epic": 0.0
+   }
+  },
+  "coal": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.2,
+     "uncommon"
+    ],
+    [
+     0.4,
+     "rare"
+    ],
+    [
+     0.4,
+     "epic"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.19243361411159807,
+    "uncommon>rare": 0.37030695840051414,
+    "rare>epic": 0.4156512558225991
+   },
+   "extra 10 h": {
+    "normal": 0.11056368028303876,
+    "uncommon": 0.05573838027692468,
+    "rare": 0.022024280640413174,
+    "epic": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.08075312121110301,
+    "uncommon": 0.04120513530483039,
+    "rare": 0.016606330698332616,
+    "epic": 0.0
+   }
+  },
+  "sun, floor 100": {
+   "best from": [
+    [
+     0.1,
+     "epic"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": 0.10000000000000002
+   },
+   "extra 10 h": {
+    "normal": 0.0525761474249995,
+    "uncommon": 0.025930598498674184,
+    "rare": 0.009869368997873051,
+    "epic": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.011428033677065574,
+    "uncommon": 0.00563631546666743,
+    "rare": 0.002145221489268989,
+    "epic": 0.0
+   }
+  },
+  "sun, all x0.2": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.1,
+     "epic"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.18516484179121553,
+    "uncommon>rare": 0.13093533273536107,
+    "rare>epic": 0.10000000000000002
+   },
+   "extra 10 h": {
+    "normal": 0.012438632849461895,
+    "uncommon": 0.006161598055152373,
+    "rare": 0.0023631469804856753,
+    "epic": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.002596489525796608,
+    "uncommon": 0.001286196401645956,
+    "rare": 0.000493292667852474,
+    "epic": 0.0
+   }
+  },
+  "worth of epic at 10 h, sun": 6510.1202164669285,
+  "worth of epic at 10 h, coal": 14528.334287499834,
+  "energy price for epic at 10 h": 9.999999999999996e-05,
+  "worth of epic at 50 h, sun": 6510.120216466854,
+  "worth of epic at 50 h, coal": 47909.58178749953,
+  "energy price for epic at 50 h": 9.999999999999996e-05
+ },
+ "middle|foundry|casting-low-density-structure": {
+  "price": {
+   "normal": 136.2401,
+   "uncommon": 540.5626,
+   "rare": 2134.5173,
+   "epic": 8098.4496
+  },
+  "sun": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.6,
+     "rare"
+    ],
+    [
+     1.4,
+     "epic"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.7405684692262441,
+    "uncommon>rare": 0.4848626481239082,
+    "rare>epic": 1.4251026703029983
+   },
+   "extra 10 h": {
+    "normal": 0.0227063759929369,
+    "uncommon": 0.009288426705403419,
+    "rare": 0.002036449563743048,
+    "epic": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.004826701336626105,
+    "uncommon": 0.0019744437248845337,
+    "rare": 0.00043288871083380087,
+    "epic": 0.0
+   }
+  },
+  "coal": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.7,
+     "epic"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.9696657893145525,
+    "uncommon>rare": 0.6597782479539541,
+    "rare>epic": 0.5236770544204654
+   },
+   "extra 10 h": {
+    "normal": 0.08485104301778268,
+    "uncommon": 0.050091762021537756,
+    "rare": 0.03246462249465587,
+    "epic": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.03845620536675676,
+    "uncommon": 0.016074470057953594,
+    "rare": 0.0036526283173858864,
+    "epic": 0.0
+   }
+  },
+  "sun, floor 100": {
+   "best from": [
+    [
+     0.1,
+     "rare"
+    ],
+    [
+     0.4,
+     "epic"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": 0.43196792973341747
+   },
+   "extra 10 h": {
+    "normal": 0.027016345189850632,
+    "uncommon": 0.011626761985242817,
+    "rare": 0.0029654080776206904,
+    "epic": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.005761314976355347,
+    "uncommon": 0.002479441148733219,
+    "rare": 0.0006323819838893741,
+    "epic": 0.0
+   }
+  },
+  "sun, all x0.2": {
+   "best from": [
+    [
+     0.1,
+     "uncommon"
+    ],
+    [
+     0.3,
+     "epic"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.30545682465154333,
+    "rare>epic": 0.20783838185797576
+   },
+   "extra 10 h": {
+    "normal": 0.010582002164455595,
+    "uncommon": 0.004968420936267481,
+    "rare": 0.0016568127653104892,
+    "epic": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.0022071775202461286,
+    "uncommon": 0.0010363054959943163,
+    "rare": 0.00034557542457647195,
+    "epic": 0.0
+   }
+  },
+  "worth of epic at 10 h, sun": 11091.937052523415,
+  "worth of epic at 10 h, coal": 64276.97798749969,
+  "energy price for epic at 10 h": 0.0016070528182616365,
+  "worth of epic at 50 h, sun": 11091.93705252305,
+  "worth of epic at 50 h, coal": 11470.703986718308,
+  "energy price for epic at 50 h": 0.00031806256927941205
+ },
+ "unlock|electromagnetic-plant|electronic-circuit": {
+  "price": {
+   "normal": 1516.9619,
+   "uncommon": 6796.4305,
+   "rare": 27341.3987,
+   "epic": 114537.8196,
+   "legendary": 436166.25
+  },
+  "sun": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": null,
+    "uncommon>rare": null,
+    "rare>epic": null,
+    "epic>legendary": null,
+    "rare>legendary": null
+   },
+   "extra 10 h": {
+    "normal": 0.0,
+    "uncommon": 0.001754265933962884,
+    "rare": 0.027579691178719612,
+    "epic": 0.15577451990663427,
+    "legendary": 0.41591642019075903
+   },
+   "extra 50 h": {
+    "normal": 0.0,
+    "uncommon": 0.0004069264985577803,
+    "rare": 0.006397494784216029,
+    "epic": 0.036134076779851254,
+    "legendary": 0.09647762593125875
+   }
+  },
+  "coal": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     1.0,
+     "uncommon"
+    ],
+    [
+     9.8,
+     "rare"
+    ],
+    [
+     64.5,
+     "epic"
+    ],
+    [
+     102.3,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.9696657893145525,
+    "uncommon>rare": 9.771619672696179,
+    "rare>epic": 64.4710210732388,
+    "epic>legendary": 102.33717986325196,
+    "rare>legendary": 84.41534596012984
+   },
+   "extra 10 h": {
+    "normal": 0.03562379736589927,
+    "uncommon": 0.0019001219799388291,
+    "rare": 0.0,
+    "epic": 0.09063808070909274,
+    "legendary": 0.2821828398987132
+   },
+   "extra 50 h": {
+    "normal": 0.06536935178829983,
+    "uncommon": 0.021984694679460848,
+    "rare": 0.0,
+    "epic": 0.006154518262617925,
+    "legendary": 0.030847336419846272
+   }
+  },
+  "sun, floor 100": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": null,
+    "uncommon>rare": null,
+    "rare>epic": null,
+    "epic>legendary": null,
+    "rare>legendary": null
+   },
+   "extra 10 h": {
+    "normal": 0.0,
+    "uncommon": 0.0011157011336151434,
+    "rare": 0.026061273151662068,
+    "epic": 0.15345725169031454,
+    "legendary": 0.41741606352428295
+   },
+   "extra 50 h": {
+    "normal": 0.0,
+    "uncommon": 0.00026004706537885447,
+    "rare": 0.006074348585777711,
+    "epic": 0.03576773990885984,
+    "legendary": 0.09729112850298094
+   }
+  },
+  "sun, all x0.2": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.3,
+     "uncommon"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.29391883986468875,
+    "uncommon>rare": null,
+    "rare>epic": null,
+    "epic>legendary": null,
+    "rare>legendary": null
+   },
+   "extra 10 h": {
+    "normal": 0.0005069073853212203,
+    "uncommon": 0.0,
+    "rare": 0.003923254461031478,
+    "epic": 0.03145467488915421,
+    "legendary": 0.08794522705156393
+   },
+   "extra 50 h": {
+    "normal": 0.0001079945293922524,
+    "uncommon": 0.0,
+    "rare": 0.0008358331945346187,
+    "epic": 0.006701288855156529,
+    "legendary": 0.018736368186341057
+   }
+  },
+  "worth of legendary at 10 h, sun": 10834.016002062417,
+  "worth of legendary at 10 h, coal": 61223.751641157665,
+  "energy price for legendary at 10 h": null,
+  "worth of legendary at 50 h, sun": 10834.016002062417,
+  "worth of legendary at 50 h, coal": 233366.97109995587,
+  "energy price for legendary at 50 h": null
+ },
+ "unlock|electromagnetic-plant|processing-unit": {
+  "price": {
+   "normal": 1516.9619,
+   "uncommon": 6796.4305,
+   "rare": 27341.3987,
+   "epic": 114537.8196,
+   "legendary": 436166.25
+  },
+  "sun": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.4,
+     "uncommon"
+    ],
+    [
+     1.3,
+     "rare"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.3999509097203666,
+    "uncommon>rare": 1.3194755216767067,
+    "rare>epic": null,
+    "epic>legendary": null,
+    "rare>legendary": null
+   },
+   "extra 10 h": {
+    "normal": 0.015255917118262463,
+    "uncommon": 0.0026840707315529677,
+    "rare": 0.0,
+    "epic": 0.017184622067341504,
+    "legendary": 0.07111485623468461
+   },
+   "extra 50 h": {
+    "normal": 0.003273133999321054,
+    "uncommon": 0.0005758633256804924,
+    "rare": 0.0,
+    "epic": 0.003686934736081282,
+    "legendary": 0.015257585105777238
+   }
+  },
+  "coal": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.4,
+     "uncommon"
+    ],
+    [
+     1.0,
+     "rare"
+    ],
+    [
+     12.3,
+     "epic"
+    ],
+    [
+     29.8,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.3999509097203666,
+    "uncommon>rare": 1.0077306820944616,
+    "rare>epic": 12.31121748203891,
+    "epic>legendary": 29.848079169243288,
+    "rare>legendary": 22.796046373189803
+   },
+   "extra 10 h": {
+    "normal": 0.06316466847656832,
+    "uncommon": 0.021371348706068938,
+    "rare": 0.0,
+    "epic": 0.0028401699907558697,
+    "legendary": 0.03579312308873939
+   },
+   "extra 50 h": {
+    "normal": 0.07429028988365971,
+    "uncommon": 0.03893008250538488,
+    "rare": 0.01786094465829202,
+    "epic": 0.007235925395300935,
+    "legendary": 0.0
+   }
+  },
+  "sun, floor 100": {
+   "best from": [
+    [
+     0.1,
+     "uncommon"
+    ],
+    [
+     1.3,
+     "rare"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 1.2696351276599744,
+    "rare>epic": null,
+    "epic>legendary": null,
+    "rare>legendary": null
+   },
+   "extra 10 h": {
+    "normal": 0.0161265415374241,
+    "uncommon": 0.0030236663183926815,
+    "rare": 0.0,
+    "epic": 0.016923946722998462,
+    "legendary": 0.07047297009630493
+   },
+   "extra 50 h": {
+    "normal": 0.0034639761271688663,
+    "uncommon": 0.0006494825886338429,
+    "rare": 0.0,
+    "epic": 0.0036352585140404514,
+    "legendary": 0.015137572148236522
+   }
+  },
+  "sun, all x0.2": {
+   "best from": [
+    [
+     0.1,
+     "rare"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": null,
+    "epic>legendary": null,
+    "rare>legendary": null
+   },
+   "extra 10 h": {
+    "normal": 0.004949805752186176,
+    "uncommon": 0.0012431761267872599,
+    "rare": 0.0,
+    "epic": 0.0030962850094071737,
+    "legendary": 0.01368582234318838
+   },
+   "extra 50 h": {
+    "normal": 0.0010315879416959994,
+    "uncommon": 0.00025909006656110734,
+    "rare": 0.0,
+    "epic": 0.0006452960862852741,
+    "legendary": 0.0028522592619300013
+   }
+  },
+  "worth of legendary at 10 h, sun": 108281.71851927805,
+  "worth of legendary at 10 h, coal": 254054.75284733376,
+  "energy price for legendary at 10 h": 0.7401959996915644,
+  "worth of legendary at 50 h, sun": 108281.71851927805,
+  "worth of legendary at 50 h, coal": 610055.2040030495,
+  "energy price for legendary at 50 h": 0.15522253574270473
+ },
+ "unlock|electromagnetic-plant|supercapacitor": {
+  "price": {
+   "normal": 1516.9619,
+   "uncommon": 6796.4305,
+   "rare": 27341.3987,
+   "epic": 114537.8196,
+   "legendary": 436166.25
+  },
+  "sun": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.1,
+     "uncommon"
+    ],
+    [
+     0.4,
+     "rare"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.12123054013376525,
+    "uncommon>rare": 0.4156512558225991,
+    "rare>epic": null,
+    "epic>legendary": null,
+    "rare>legendary": null
+   },
+   "extra 10 h": {
+    "normal": 0.004945824035055502,
+    "uncommon": 0.0008701503444858982,
+    "rare": 0.0,
+    "epic": 0.00557109193732197,
+    "legendary": 0.02305476376729776
+   },
+   "extra 50 h": {
+    "normal": 0.001033009045782629,
+    "uncommon": 0.00018174386526359498,
+    "rare": 0.0,
+    "epic": 0.0011636055640780185,
+    "legendary": 0.004815330944085261
+   }
+  },
+  "coal": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.1,
+     "uncommon"
+    ],
+    [
+     0.4,
+     "rare"
+    ],
+    [
+     12.3,
+     "epic"
+    ],
+    [
+     29.8,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.14696843861124467,
+    "uncommon>rare": 0.4156512558225991,
+    "rare>epic": 12.31121748203891,
+    "epic>legendary": 29.848079169243288,
+    "rare>legendary": 22.796046373189803
+   },
+   "extra 10 h": {
+    "normal": 0.02167767767225426,
+    "uncommon": 0.0073344991724821895,
+    "rare": 0.0,
+    "epic": 0.0009747267116086977,
+    "legendary": 0.012283952467649684
+   },
+   "extra 50 h": {
+    "normal": 0.024645827986283342,
+    "uncommon": 0.012915067614112985,
+    "rare": 0.005925374236796621,
+    "epic": 0.002400520618420554,
+    "legendary": 0.0
+   }
+  },
+  "sun, floor 100": {
+   "best from": [
+    [
+     0.1,
+     "uncommon"
+    ],
+    [
+     0.4,
+     "rare"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.3999509097203666,
+    "rare>epic": null,
+    "epic>legendary": null,
+    "rare>legendary": null
+   },
+   "extra 10 h": {
+    "normal": 0.005233338082069716,
+    "uncommon": 0.0009812313480106472,
+    "rare": 0.0,
+    "epic": 0.00549210968011038,
+    "legendary": 0.022869682089347698
+   },
+   "extra 50 h": {
+    "normal": 0.0010934786263612217,
+    "uncommon": 0.00020502315916526292,
+    "rare": 0.0,
+    "epic": 0.001147547598617349,
+    "legendary": 0.004778500483669346
+   }
+  },
+  "sun, all x0.2": {
+   "best from": [
+    [
+     0.1,
+     "rare"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": null,
+    "epic>legendary": null,
+    "rare>legendary": null
+   },
+   "extra 10 h": {
+    "normal": 0.001565017444553618,
+    "uncommon": 0.00039306437918606996,
+    "rare": 0.0,
+    "epic": 0.000978975801402493,
+    "legendary": 0.004327149747380021
+   },
+   "extra 50 h": {
+    "normal": 0.0003238394704074832,
+    "uncommon": 8.133440354574084e-05,
+    "rare": 0.0,
+    "epic": 0.00020257346406649113,
+    "legendary": 0.0008953905833075648
+   }
+  },
+  "worth of legendary at 10 h, sun": 108281.71851927805,
+  "worth of legendary at 10 h, coal": 254054.75284733376,
+  "energy price for legendary at 10 h": 0.7401959996915644,
+  "worth of legendary at 50 h, sun": 108281.71851927805,
+  "worth of legendary at 50 h, coal": 610055.2040030495,
+  "energy price for legendary at 50 h": 0.15522253574270473
+ },
+ "unlock|assembling-machine-3|chemical-science-pack": {
+  "price": {
+   "normal": 66.6511,
+   "uncommon": 201.4321,
+   "rare": 610.8847,
+   "epic": 1790.5682,
+   "legendary": 4542.5085
+  },
+  "sun": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.3,
+     "rare"
+    ],
+    [
+     0.4,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.28281667802300337,
+    "uncommon>rare": 0.2519635929317016,
+    "rare>epic": 0.5878016072274915,
+    "epic>legendary": 0.23328830978641577,
+    "rare>legendary": 0.37030695840051414
+   },
+   "extra 10 h": {
+    "normal": 0.10847663305108068,
+    "uncommon": 0.06547060664028637,
+    "rare": 0.03896875924594689,
+    "epic": 0.021725981287977758,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.02386678254193675,
+    "uncommon": 0.014404694242644789,
+    "rare": 0.008573817943023254,
+    "epic": 0.00478010108099669,
+    "legendary": 0.0
+   }
+  },
+  "coal": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.2,
+     "uncommon"
+    ],
+    [
+     0.3,
+     "rare"
+    ],
+    [
+     0.4,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.19243361411159807,
+    "uncommon>rare": 0.3174477409109194,
+    "rare>epic": 0.5878016072274915,
+    "epic>legendary": 0.2721338768375309,
+    "rare>legendary": 0.3848436109487432
+   },
+   "extra 10 h": {
+    "normal": 0.16393915170238404,
+    "uncommon": 0.09965257400827565,
+    "rare": 0.059835359041915614,
+    "epic": 0.0334465907431063,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.08837178346501373,
+    "uncommon": 0.054112426760624555,
+    "rare": 0.032779633828957655,
+    "epic": 0.018370784922799865,
+    "legendary": 0.0
+   }
+  },
+  "sun, floor 100": {
+   "best from": [
+    [
+     0.1,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": 0.18516484179121553,
+    "epic>legendary": 0.10000000000000002,
+    "rare>legendary": 0.10000000000000002
+   },
+   "extra 10 h": {
+    "normal": 0.11213328303930181,
+    "uncommon": 0.06772422752900509,
+    "rare": 0.040344496478110115,
+    "epic": 0.02249872236552397,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.02472198153695926,
+    "uncommon": 0.014931134246645383,
+    "rare": 0.008894735532715803,
+    "epic": 0.004960284617107735,
+    "legendary": 0.0
+   }
+  },
+  "sun, all x0.2": {
+   "best from": [
+    [
+     0.1,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10800523745162534,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": 0.10000000000000002,
+    "epic>legendary": 0.10000000000000002,
+    "rare>legendary": 0.10000000000000002
+   },
+   "extra 10 h": {
+    "normal": 0.025254966402921353,
+    "uncommon": 0.015267761087186749,
+    "rare": 0.009106103940875299,
+    "epic": 0.005079964470693588,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.005285175465024938,
+    "uncommon": 0.0031951258622355816,
+    "rare": 0.0019056591231383369,
+    "epic": 0.0010630979727062062,
+    "legendary": 0.0
+   }
+  },
+  "worth of legendary at 10 h, sun": 29280.533539330158,
+  "worth of legendary at 10 h, coal": 43969.693596249635,
+  "energy price for legendary at 10 h": 9.999999999999996e-05,
+  "worth of legendary at 50 h, sun": 29280.533539329746,
+  "worth of legendary at 50 h, coal": 105123.27257072274,
+  "energy price for legendary at 50 h": 9.999999999999996e-05
+ },
+ "unlock|foundry|casting-low-density-structure": {
+  "price": {
+   "normal": 136.2401,
+   "uncommon": 540.5626,
+   "rare": 2134.5173,
+   "epic": 8995.2937,
+   "legendary": 35347.3428
+  },
+  "sun": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.4,
+     "rare"
+    ],
+    [
+     1.1,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.5236770544204654,
+    "uncommon>rare": 0.35631939712285865,
+    "rare>epic": 1.1755310738783697,
+    "epic>legendary": 1.0884019160690062,
+    "rare>legendary": 1.0884019160690062
+   },
+   "extra 10 h": {
+    "normal": 0.04316497750834869,
+    "uncommon": 0.02234622676894471,
+    "rare": 0.009948541312210901,
+    "epic": 0.003755171329393958,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.009256382343190817,
+    "uncommon": 0.004791968647753775,
+    "rare": 0.0021333846895912334,
+    "epic": 0.0008052662967872326,
+    "legendary": 0.0
+   }
+  },
+  "coal": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.6,
+     "rare"
+    ],
+    [
+     0.6,
+     "epic"
+    ],
+    [
+     0.7,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 1.047289838236359,
+    "uncommon>rare": 0.2519635929317016,
+    "rare>epic": 0.634856521630522,
+    "epic>legendary": 0.7405684692262441,
+    "rare>legendary": 0.6856782936641742
+   },
+   "extra 10 h": {
+    "normal": 0.1827352030812197,
+    "uncommon": 0.10863958498949344,
+    "rare": 0.06288503071495355,
+    "epic": 0.03364922061690323,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.1411354529357176,
+    "uncommon": 0.09852438627298299,
+    "rare": 0.059331879945524024,
+    "epic": 0.03295675819457511,
+    "legendary": 0.0
+   }
+  },
+  "sun, floor 100": {
+   "best from": [
+    [
+     0.1,
+     "rare"
+    ],
+    [
+     0.4,
+     "epic"
+    ],
+    [
+     0.9,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": 0.4156512558225991,
+    "epic>legendary": 0.8638828442740453,
+    "rare>legendary": 0.7125950633568412
+   },
+   "extra 10 h": {
+    "normal": 0.046046760006822396,
+    "uncommon": 0.024127972756914362,
+    "rare": 0.011041549853719523,
+    "epic": 0.004372410054140907,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.009889725285753936,
+    "uncommon": 0.005182102328865179,
+    "rare": 0.0023714566402952553,
+    "epic": 0.0009390874464505483,
+    "legendary": 0.0
+   }
+  },
+  "sun, all x0.2": {
+   "best from": [
+    [
+     0.1,
+     "uncommon"
+    ],
+    [
+     0.2,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.24244620170823292,
+    "rare>epic": 0.1527377850390714,
+    "epic>legendary": 0.10000000000000002,
+    "rare>legendary": 0.13093533273536107
+   },
+   "extra 10 h": {
+    "normal": 0.014237477876955174,
+    "uncommon": 0.007887453917392095,
+    "rare": 0.004045966601970541,
+    "epic": 0.001892100484232495,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.0029682242202022646,
+    "uncommon": 0.0016443735298952156,
+    "rare": 0.0008435016486689761,
+    "epic": 0.00039446442220247846,
+    "legendary": 0.0
+   }
+  },
+  "worth of legendary at 10 h, sun": 46714.98110856576,
+  "worth of legendary at 10 h, coal": 146392.7192376086,
+  "energy price for legendary at 10 h": 9.999999999999996e-05,
+  "worth of legendary at 50 h, sun": 46714.98110856576,
+  "worth of legendary at 50 h, coal": 594550.0148271864,
+  "energy price for legendary at 50 h": 9.999999999999996e-05
+ },
+ "late|electromagnetic-plant|electronic-circuit": {
+  "price": {
+   "normal": 689.8387,
+   "uncommon": 1631.5688,
+   "rare": 4388.6922,
+   "epic": 11666.2388,
+   "legendary": 27897.4617
+  },
+  "sun": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.1,
+     "uncommon"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.14696843861124467,
+    "uncommon>rare": null,
+    "rare>epic": null,
+    "epic>legendary": null,
+    "rare>legendary": null
+   },
+   "extra 10 h": {
+    "normal": 0.0008308300425634574,
+    "uncommon": 0.0,
+    "rare": 0.0019140509488568824,
+    "epic": 0.013163782891885356,
+    "legendary": 0.025670390301907542
+   },
+   "extra 50 h": {
+    "normal": 0.00017558901095715562,
+    "uncommon": 0.0,
+    "rare": 0.0004045187292391894,
+    "epic": 0.00278205589594549,
+    "legendary": 0.0054252232262708144
+   }
+  },
+  "coal": {
+   "best from": [
+    [
+     0.1,
+     "uncommon"
+    ],
+    [
+     0.7,
+     "rare"
+    ],
+    [
+     2.0,
+     "epic"
+    ],
+    [
+     2.6,
+     "legendary"
+    ],
+    [
+     32.2,
+     "rare"
+    ],
+    [
+     64.5,
+     "epic"
+    ],
+    [
+     75.2,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.7405684692262441,
+    "rare>epic": 64.4710210732388,
+    "epic>legendary": 75.20629269592416,
+    "rare>legendary": 69.63207939763886
+   },
+   "extra 10 h": {
+    "normal": 0.09972926720205999,
+    "uncommon": 0.06194796678580894,
+    "rare": 0.05795685741134382,
+    "epic": 0.03499562615696372,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.03248929877996565,
+    "uncommon": 0.009889316808303183,
+    "rare": 0.0,
+    "epic": 0.002115345037138283,
+    "legendary": 0.0073258618066665004
+   }
+  },
+  "sun, floor 100": {
+   "best from": [
+    [
+     0.1,
+     "uncommon"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": null,
+    "rare>epic": null,
+    "epic>legendary": null,
+    "rare>legendary": null
+   },
+   "extra 10 h": {
+    "normal": 0.0011466667777624284,
+    "uncommon": 0.0,
+    "rare": 0.0011706486035176766,
+    "epic": 0.012722999939302149,
+    "legendary": 0.03035809604115136
+   },
+   "extra 50 h": {
+    "normal": 0.00024375858730363298,
+    "uncommon": 0.0,
+    "rare": 0.0002488566472462761,
+    "epic": 0.0027046571433075872,
+    "legendary": 0.006453528390052421
+   }
+  },
+  "sun, all x0.2": {
+   "best from": [
+    [
+     0.1,
+     "normal"
+    ],
+    [
+     0.1,
+     "rare"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.12598952777950279,
+    "uncommon>rare": 0.10800523745162534,
+    "rare>epic": null,
+    "epic>legendary": null,
+    "rare>legendary": null
+   },
+   "extra 10 h": {
+    "normal": 0.002796366659716165,
+    "uncommon": 0.0005956934245303636,
+    "rare": 0.0,
+    "epic": 0.0009661340084625714,
+    "legendary": 0.0025764967553252305
+   },
+   "extra 50 h": {
+    "normal": 0.0005824749674341323,
+    "uncommon": 0.00012408119187390376,
+    "rare": 0.0,
+    "epic": 0.00020124287820433295,
+    "legendary": 0.000536676711702988
+   }
+  },
+  "worth of legendary at 10 h, sun": 4863.762799819629,
+  "worth of legendary at 10 h, coal": 74882.21745410257,
+  "energy price for legendary at 10 h": 0.06517339604882419,
+  "worth of legendary at 50 h, sun": 4863.762799819629,
+  "worth of legendary at 50 h, coal": 23175.14673801185,
+  "energy price for legendary at 50 h": 0.012898902612533054
+ },
+ "late|electromagnetic-plant|processing-unit": {
+  "price": {
+   "normal": 689.8387,
+   "uncommon": 1631.5688,
+   "rare": 4388.6922,
+   "epic": 11666.2388,
+   "legendary": 27897.4617
+  },
+  "sun": {
+   "best from": [
+    [
+     0.1,
+     "uncommon"
+    ],
+    [
+     0.1,
+     "rare"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.1414170170289024,
+    "rare>epic": null,
+    "epic>legendary": null,
+    "rare>legendary": null
+   },
+   "extra 10 h": {
+    "normal": 0.004340041660745975,
+    "uncommon": 0.0009709695045654332,
+    "rare": 0.0,
+    "epic": 0.0017149898401933594,
+    "legendary": 0.004580675858278482
+   },
+   "extra 50 h": {
+    "normal": 0.0009047294352853008,
+    "uncommon": 0.0002024092762726859,
+    "rare": 0.0,
+    "epic": 0.00035750850128279943,
+    "legendary": 0.0009548922813273908
+   }
+  },
+  "coal": {
+   "best from": [
+    [
+     0.1,
+     "uncommon"
+    ],
+    [
+     0.2,
+     "rare"
+    ],
+    [
+     0.9,
+     "epic"
+    ],
+    [
+     1.1,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.1649648074098021,
+    "rare>epic": 0.8977951553033325,
+    "epic>legendary": 1.0884019160690062,
+    "rare>legendary": 1.0077306820944616
+   },
+   "extra 10 h": {
+    "normal": 0.11184102489479653,
+    "uncommon": 0.0857511597294991,
+    "rare": 0.05014027068799587,
+    "epic": 0.027915404992502557,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.05609015469488421,
+    "uncommon": 0.042477697788554813,
+    "rare": 0.03652114883843316,
+    "epic": 0.030250220239862458,
+    "legendary": 0.0
+   }
+  },
+  "sun, floor 100": {
+   "best from": [
+    [
+     0.1,
+     "rare"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": null,
+    "epic>legendary": null,
+    "rare>legendary": null
+   },
+   "extra 10 h": {
+    "normal": 0.005973728770805042,
+    "uncommon": 0.0016012258313273797,
+    "rare": 0.0,
+    "epic": 0.001277236136137061,
+    "legendary": 0.0035807584685199068
+   },
+   "extra 50 h": {
+    "normal": 0.001247998787059057,
+    "uncommon": 0.00033451935499151375,
+    "rare": 0.0,
+    "epic": 0.00026683319746245715,
+    "legendary": 0.0007480725016013601
+   }
+  },
+  "sun, all x0.2": {
+   "best from": [
+    [
+     0.1,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": 0.10000000000000002,
+    "epic>legendary": 0.10000000000000002,
+    "rare>legendary": 0.10000000000000002
+   },
+   "extra 10 h": {
+    "normal": 0.0029545888258823982,
+    "uncommon": 0.0011204296887366016,
+    "rare": 0.00020280815825435283,
+    "epic": 5.4578163662277746e-05,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.0006120996996268335,
+    "uncommon": 0.0002321184829241485,
+    "rare": 4.201559677685651e-05,
+    "epic": 1.130691258666161e-05,
+    "legendary": 0.0
+   }
+  },
+  "worth of legendary at 10 h, sun": 16446.577220065934,
+  "worth of legendary at 10 h, coal": 120846.83069560332,
+  "energy price for legendary at 10 h": 0.027364399970746668,
+  "worth of legendary at 50 h, sun": 16446.577220065934,
+  "worth of legendary at 50 h, coal": 526460.3679223539,
+  "energy price for legendary at 50 h": 0.005415871378079476
+ },
+ "late|electromagnetic-plant|supercapacitor": {
+  "price": {
+   "normal": 689.8387,
+   "uncommon": 1631.5688,
+   "rare": 4388.6922,
+   "epic": 11666.2388,
+   "legendary": 27897.4617
+  },
+  "sun": {
+   "best from": [
+    [
+     0.1,
+     "rare"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": null,
+    "epic>legendary": null,
+    "rare>legendary": null
+   },
+   "extra 10 h": {
+    "normal": 0.0016690067084366156,
+    "uncommon": 0.0003733960969694028,
+    "rare": 0.0,
+    "epic": 0.0006595166065044289,
+    "legendary": 0.0017615450113734887
+   },
+   "extra 50 h": {
+    "normal": 0.0003456361882101522,
+    "uncommon": 7.732695320905592e-05,
+    "rare": 0.0,
+    "epic": 0.0001365799219268382,
+    "legendary": 0.0003648000334655066
+   }
+  },
+  "coal": {
+   "best from": [
+    [
+     0.1,
+     "rare"
+    ],
+    [
+     0.9,
+     "epic"
+    ],
+    [
+     1.1,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": 0.8977951553033325,
+    "epic>legendary": 1.0884019160690062,
+    "rare>legendary": 1.0077306820944616
+   },
+   "extra 10 h": {
+    "normal": 0.059171603225004255,
+    "uncommon": 0.03514802384349203,
+    "rare": 0.020551692072970917,
+    "epic": 0.01144207639141337,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.05924812865287832,
+    "uncommon": 0.03624363287181964,
+    "rare": 0.02193687373484532,
+    "epic": 0.01229702378436115,
+    "legendary": 0.0
+   }
+  },
+  "sun, floor 100": {
+   "best from": [
+    [
+     0.1,
+     "rare"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": null,
+    "epic>legendary": null,
+    "rare>legendary": null
+   },
+   "extra 10 h": {
+    "normal": 0.0023011417131386658,
+    "uncommon": 0.0006168086456534994,
+    "rare": 0.0,
+    "epic": 0.0004920044854992423,
+    "legendary": 0.0013793449606978037
+   },
+   "extra 50 h": {
+    "normal": 0.0004769451680612935,
+    "uncommon": 0.0001278425841759745,
+    "rare": 0.0,
+    "epic": 0.0001019751024822213,
+    "legendary": 0.0002858893523760564
+   }
+  },
+  "sun, all x0.2": {
+   "best from": [
+    [
+     0.1,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": 0.10000000000000002,
+    "epic>legendary": 0.10000000000000002,
+    "rare>legendary": 0.10000000000000002
+   },
+   "extra 10 h": {
+    "normal": 0.0011307346495628146,
+    "uncommon": 0.00042879356354252884,
+    "rare": 7.76156092323621e-05,
+    "epic": 2.0887312718986806e-05,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.00023360646756409587,
+    "uncommon": 8.858749462770099e-05,
+    "rare": 1.6035157592186877e-05,
+    "epic": 4.315257645215453e-06,
+    "legendary": 0.0
+   }
+  },
+  "worth of legendary at 10 h, sun": 16446.57722006467,
+  "worth of legendary at 10 h, coal": 120846.83069560205,
+  "energy price for legendary at 10 h": 0.027364399970746668,
+  "worth of legendary at 50 h, sun": 16446.577220062143,
+  "worth of legendary at 50 h, coal": 526460.3679223526,
+  "energy price for legendary at 50 h": 0.005415871378079476
+ },
+ "late|assembling-machine-3|chemical-science-pack": {
+  "price": {
+   "normal": 40.4677,
+   "uncommon": 70.1028,
+   "rare": 118.7606,
+   "epic": 213.5931,
+   "legendary": 351.3082
+  },
+  "sun": {
+   "best from": [
+    [
+     0.1,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": 0.10000000000000002,
+    "epic>legendary": 0.10000000000000002,
+    "rare>legendary": 0.10000000000000002
+   },
+   "extra 10 h": {
+    "normal": 0.02526880628180095,
+    "uncommon": 0.015438990852451928,
+    "rare": 0.009348111456277675,
+    "epic": 0.005288503707912673,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.005286080101445378,
+    "uncommon": 0.0032297426883325375,
+    "rare": 0.001955567880969289,
+    "epic": 0.001106322708918528,
+    "legendary": 0.0
+   }
+  },
+  "coal": {
+   "best from": [
+    [
+     0.1,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": 0.10000000000000002,
+    "epic>legendary": 0.10000000000000002,
+    "rare>legendary": 0.10000000000000002
+   },
+   "extra 10 h": {
+    "normal": 0.1411574808579974,
+    "uncommon": 0.0867638244279687,
+    "rare": 0.05281639874531785,
+    "epic": 0.029688574729976214,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.12630421649968748,
+    "uncommon": 0.07770432278012729,
+    "rare": 0.04733953175551453,
+    "epic": 0.02658435431080597,
+    "legendary": 0.0
+   }
+  },
+  "sun, floor 100": {
+   "best from": [
+    [
+     0.1,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": 0.10000000000000002,
+    "epic>legendary": 0.10000000000000002,
+    "rare>legendary": 0.10000000000000002
+   },
+   "extra 10 h": {
+    "normal": 0.03307970934081572,
+    "uncommon": 0.020246288569817805,
+    "rare": 0.012277876417329692,
+    "epic": 0.006933069840741268,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.00694917999657596,
+    "uncommon": 0.004253214624249546,
+    "rare": 0.0025792600630398788,
+    "epic": 0.0014564562752277244,
+    "legendary": 0.0
+   }
+  },
+  "sun, all x0.2": {
+   "best from": [
+    [
+     0.1,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": 0.10000000000000002,
+    "epic>legendary": 0.10000000000000002,
+    "rare>legendary": 0.10000000000000002
+   },
+   "extra 10 h": {
+    "normal": 0.007521713787195017,
+    "uncommon": 0.004606254097063278,
+    "rare": 0.0027947778082337837,
+    "epic": 0.001577189758843911,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.0015577386721417064,
+    "uncommon": 0.0009539501692981123,
+    "rare": 0.0005787954175202614,
+    "epic": 0.0003266342684880019,
+    "legendary": 0.0
+   }
+  },
+  "worth of legendary at 10 h, sun": 3330.9176015313246,
+  "worth of legendary at 10 h, coal": 17916.71819999998,
+  "energy price for legendary at 10 h": 9.999999999999996e-05,
+  "worth of legendary at 50 h, sun": 3330.9176015311655,
+  "worth of legendary at 50 h, coal": 17916.71819999998,
+  "energy price for legendary at 50 h": 9.999999999999996e-05
+ },
+ "late|foundry|casting-low-density-structure": {
+  "price": {
+   "normal": 74.5318,
+   "uncommon": 173.6751,
+   "rare": 435.4604,
+   "epic": 1206.0879,
+   "legendary": 3042.2302
+  },
+  "sun": {
+   "best from": [
+    [
+     0.1,
+     "uncommon"
+    ],
+    [
+     0.1,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.19243361411159807,
+    "rare>epic": 0.13607528864243337,
+    "epic>legendary": 0.10000000000000002,
+    "rare>legendary": 0.10000000000000002
+   },
+   "extra 10 h": {
+    "normal": 0.014558692548545249,
+    "uncommon": 0.008363290463438755,
+    "rare": 0.0046504428914184714,
+    "epic": 0.002529711283673519,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.003033477144991359,
+    "uncommon": 0.0017425912658826093,
+    "rare": 0.0009689752138226648,
+    "epic": 0.0005270955023510826,
+    "legendary": 0.0
+   }
+  },
+  "coal": {
+   "best from": [
+    [
+     0.1,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.13607528864243337,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": 0.10000000000000002,
+    "epic>legendary": 0.10000000000000002,
+    "rare>legendary": 0.10000000000000002
+   },
+   "extra 10 h": {
+    "normal": 0.08566338755484626,
+    "uncommon": 0.046954655999604356,
+    "rare": 0.024301623121206983,
+    "epic": 0.01285928395692748,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.0593467735509674,
+    "uncommon": 0.0352794248542867,
+    "rare": 0.020569215508912997,
+    "epic": 0.011378720184387792,
+    "legendary": 0.0
+   }
+  },
+  "sun, floor 100": {
+   "best from": [
+    [
+     0.1,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.10000000000000002,
+    "rare>epic": 0.10000000000000002,
+    "epic>legendary": 0.10000000000000002,
+    "rare>legendary": 0.10000000000000002
+   },
+   "extra 10 h": {
+    "normal": 0.020123903881543947,
+    "uncommon": 0.011790268459225706,
+    "rare": 0.006740428313094737,
+    "epic": 0.0037033401380339726,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.004205528339751741,
+    "uncommon": 0.002463950753811339,
+    "rare": 0.0014086264007047156,
+    "epic": 0.0007739304457983209,
+    "legendary": 0.0
+   }
+  },
+  "sun, all x0.2": {
+   "best from": [
+    [
+     0.1,
+     "legendary"
+    ]
+   ],
+   "pays after": {
+    "normal>uncommon": 0.10000000000000002,
+    "uncommon>rare": 0.13093533273536107,
+    "rare>epic": 0.10000000000000002,
+    "epic>legendary": 0.10000000000000002,
+    "rare>legendary": 0.10000000000000002
+   },
+   "extra 10 h": {
+    "normal": 0.008653781039217323,
+    "uncommon": 0.005205448546445446,
+    "rare": 0.003082303414298604,
+    "epic": 0.0017140979020915381,
+    "legendary": 0.0
+   },
+   "extra 50 h": {
+    "normal": 0.001793893613930786,
+    "uncommon": 0.0010790683127750444,
+    "rare": 0.0006389489618525701,
+    "epic": 0.0003553255237542796,
+    "legendary": 0.0
+   }
+  },
+  "worth of legendary at 10 h, sun": 7078.367232127892,
+  "worth of legendary at 10 h, coal": 30247.61468857101,
+  "energy price for legendary at 10 h": 9.999999999999996e-05,
+  "worth of legendary at 50 h, sun": 7078.367232126928,
+  "worth of legendary at 50 h, coal": 11883.4407950244,
+  "energy price for legendary at 50 h": 9.999999999999996e-05
+ }
+}
