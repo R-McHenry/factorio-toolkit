@@ -13,6 +13,17 @@ from fulgora
   when have logistic-robot >= 50
   carry logistic-robot 50 in @278,-24 --name roboport
 ]
+[ # a hundred and twenty provider chests more: the shop, the purple and yellow works and Aquilo take them
+  when have advanced-circuit >= 100 and have electronic-circuit >= 200
+  carry advanced-circuit 60 in @109,16 --name iron-chest
+  at +3m
+  carry electronic-circuit 180 in @109,16 --name iron-chest
+  at +20m
+  when have advanced-circuit >= 100 and have electronic-circuit >= 200
+  carry advanced-circuit 60 in @109,16 --name iron-chest
+  at +3m
+  carry electronic-circuit 180 in @109,16 --name iron-chest
+]
 [ # refineries, tanks and what else nobody makes yet, on the yard's second bench
   recipe @286,190 assembling-machine-2 oil-refinery
   when have steel-plate >= 90
@@ -204,6 +215,7 @@ from fulgora
   c1: paste out/m10c_frame.fkp @0,0 ghosts force
   c2: paste out/m10c.fkp @0,0 ghosts force
   when built c1 and built c2
+  paste out/m10_tap.fkp @0,0 ghosts      # the robots' red circuits: their old store went with M4's works
   game --file out/cargo_yard.lua hub=swallow trip=0 as=yardf
   game --file out/cargo_yard.lua hub=swallow trip=calcite as=yardv
   request @38,157 cargo-landing-pad space-science-pack=400 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1000
