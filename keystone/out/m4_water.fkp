@@ -183,9 +183,53 @@ inst rf/r3 module origin 286,108 rot 2 box -2,-2,2,2
 inst rf/r3/m literal origin 286,108 rot 2
 inst rf/su1 module origin 277,148 rot 0 box -1,-1,1,1
 inst rf/su1/m literal origin 277,148 rot 0
+inst rw module origin 170,184 rot 0 box 0,0,50,30
+inst rw/b module origin 186,209 rot 0 box -1,-1,1,1
+inst rw/b/m literal origin 186,209 rot 0
+inst rw/e1 module origin 186,195 rot 0 box -1,-1,1,1
+inst rw/e1/m literal origin 186,195 rot 0
+inst rw/e2 module origin 186,201 rot 0 box -1,-1,1,1
+inst rw/e2/m literal origin 186,201 rot 0
+inst rw/f1 module origin 207,188 rot 0 box -1,-1,1,1
+inst rw/f1/m literal origin 207,188 rot 0
+inst rw/f2 module origin 207,195 rot 0 box -1,-1,1,1
+inst rw/f2/m literal origin 207,195 rot 0
+inst rw/f3 module origin 207,202 rot 0 box -1,-1,1,1
+inst rw/f3/m literal origin 207,202 rot 0
+inst rw/g module origin 180,187 rot 0 box -1,-1,1,1
+inst rw/g/m literal origin 180,187 rot 0
+inst rw/k module origin 176,187 rot 0 box -1,-1,1,1
+inst rw/k/m literal origin 176,187 rot 0
+inst rw/o literal origin 170,184 rot 0
+inst rw/p1 module origin 182,195 rot 0 box -1,-1,1,1
+inst rw/p1/m literal origin 182,195 rot 0
+inst rw/p2 module origin 182,201 rot 0 box -1,-1,1,1
+inst rw/p2/m literal origin 182,201 rot 0
+inst rw/r module origin 216,188 rot 0 box -1,-1,1,1
+inst rw/r/m literal origin 216,188 rot 0
+inst rw/v1 module origin 197,196 rot 0 box -1,-1,1,1
+inst rw/v1/m literal origin 197,196 rot 0
+inst rw/v2 module origin 197,203 rot 0 box -1,-1,1,1
+inst rw/v2/m literal origin 197,203 rot 0
+inst rw/w module origin 176,194 rot 0 box -1,-1,1,1
+inst rw/w/m literal origin 176,194 rot 0
 inst silo module origin 286,178 rot 0 box -4,-4,4,4
 inst silo/m literal origin 286,178 rot 0
 inst st module origin 181,156 rot 0 box -1,-3,8,2
+inst st2 module origin 181,167 rot 0 box -1,-3,4,2
+inst st2/row stack origin 181,167 rot 0
+inst st2/row/0 module origin 181,167 rot 0 box -1,-3,0,2
+inst st2/row/0/c literal origin 181,167 rot 0
+inst st2/row/0/m module origin 181,167 rot 0 box -1,-1,0,0
+inst st2/row/0/m/m literal origin 181,167 rot 0
+inst st2/row/1 module origin 183,167 rot 0 box -1,-3,0,2
+inst st2/row/1/c literal origin 183,167 rot 0
+inst st2/row/1/m module origin 183,167 rot 0 box -1,-1,0,0
+inst st2/row/1/m/m literal origin 183,167 rot 0
+inst st2/row/2 module origin 185,167 rot 0 box -1,-3,0,2
+inst st2/row/2/c literal origin 185,167 rot 0
+inst st2/row/2/m module origin 185,167 rot 0 box -1,-1,0,0
+inst st2/row/2/m/m literal origin 185,167 rot 0
 inst st/row stack origin 181,156 rot 0
 inst st/row/0 module origin 181,156 rot 0 box -1,-3,0,2
 inst st/row/0/c literal origin 181,156 rot 0
@@ -403,6 +447,7 @@ net ld/row/mate6.2
 net ld/s
 net lds
 net li
+net lu
 net pl
 net pl2
 net pu
@@ -420,7 +465,41 @@ net rf/plastic_
 net rf/plasticb
 net rf/sulfur
 net rf/water
+net rw/ac
+net rw/ba
+net rw/cu
+net rw/ee
+net rw/en
+net rw/fe
+net rw/fr
+net rw/gc
+net rw/gw
+net rw/kb
+net rw/lu
+net rw/pi
+net rw/pj
+net rw/s2
+net rw/st
 net s
+net s2
+net st2/c
+net st2/f
+net st2/p
+net st2/row/0/fuel
+net st2/row/0/ore
+net st2/row/0/p
+net st2/row/1/fuel
+net st2/row/1/ore
+net st2/row/1/p
+net st2/row/2/fuel
+net st2/row/2/ore
+net st2/row/2/p
+net st2/row/mate0.0
+net st2/row/mate0.1
+net st2/row/mate1.0
+net st2/row/mate1.1
+net st2/row/mate2.0
+net st2/row/mate2.1
 net st/c
 net st/f
 net st/p

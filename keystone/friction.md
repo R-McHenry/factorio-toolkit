@@ -25,3 +25,6 @@ Where the toolkit got in the way: the command, what it said, what I expected, wh
 - `when built` never comes for a paste whose item nothing can make, and only `fk alerts` says which.
 - `write_layout` raises `malformed ~s/pi/i1: shared inserter names undeclared net c:p1` when a hand serves a net of a module (`s/pi`) and one that comes in from outside (`c`, steel) off the same belt. `route` and `judge` said nothing.
   `Scoped(nets=((name, Effort(lanes=False)),))` for either net changed nothing. What works: that item handed over directly, machine to machine.
+- `place_poles` joins a new group of poles to the standing grid by one wire, wherever it likes: M3's ran through a pole that only the roboport behind it could build, so neither ever came (45 minutes of play). Expected: a pole
+  within a standing port's reach, or a word. What I do: look which wire makes the join, and add one in the plan. **The same check is due on M4's frame before it is built from ghosts.**
+

@@ -4,12 +4,15 @@ import BlueCircuits, Structures, RocketFuel, Silo from "modules/parts.fk"
 import Refinery3 from "modules/refinery.fk"
 import SmeltRow from "modules/smelt.fk"
 import Pumpjack from "machines.fk"
+import RobotWorks from "modules/robots.fk"
 box (-60, -190) (600, 260)
 bc = BlueCircuits @(176, 98)
 st = SmeltRow<makes=steel-plate, from=iron-plate, n=5, furnace=steel-furnace> @(181, 156)
 ld = Structures @(205, 151)
 rf = Refinery3 @(254, 96)
 fu = RocketFuel<n=3> @(316, 122, rot 1)
+st2 = SmeltRow<makes=steel-plate, from=iron-plate, n=3, furnace=steel-furnace> @(181, 167)
+rw = RobotWorks @(170, 184)              # robots, and the silo's 200 electric engines
 silo = Silo @(286, 178)
 w1 = Pumpjack @(186, 234)
 w2 = Pumpjack @(176, 236)
@@ -31,18 +34,20 @@ port coal: in coal @(165, 93, n) rate=3/s
 port coal2: in coal @(166, 93, n) rate=0.5/s
 port water: in water @(320, 163, e) rate=100/s
 net a: fe1 -> bc.iron
-net b: fe2 -> bc.iron2, rf.iron
-net b3: fe3 -> st.from
+net b: fe2 -> bc.iron2, rf.iron, rw.iron
+net b3: fe3 -> st.from, st2.from
 net c1: cu1 -> bc.copper
 net c2: cu2 -> bc.copper3
-net c3: cu3 -> bc.copper2
+net c3: cu3 -> bc.copper2, rw.copper
 net c4: cu4 -> ld.copper
 net k: coal -> rf.coal
-net k2: coal2 -> st.coal
+net k2: coal2 -> st.coal, st2.coal
+net s2: st2.out -> rw.steel, rw.steel2
 net s: st.out -> ld.steel
 net pl: rf.plastic -> ld.plastic
 net pl2: rf.plastic2 -> bc.plastic
-net ac: rf.acid_out -> bc.acid
+net ac: rf.acid_out -> bc.acid, rw.acid
+net lu: rf.lube_out -> rw.lube
 net w: water -> rf.water
 net li: rf.light_out -> fu.light
 net cr: w1.out, w2.out, w3.out, w4.out, w5.out, w6.out, w7.out -> rf.crude

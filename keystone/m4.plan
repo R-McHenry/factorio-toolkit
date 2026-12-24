@@ -1,0 +1,22 @@
+# M4 from ghosts, on M3: rocket parts at 0.3 a second each, robots, and the silo last, since its parts are made here.
+from m3
+research concrete flammables low-density-structure processing-unit rocket-fuel rocket-silo
+decon 163,57,163,57                       # for the coal's splitter
+paste out/m4_frame.fkp @0,0 ghosts force
+[ r: paste out/m4_ports.fkp @0,0 ghosts force
+  when built r
+  save m4r
+]
+[ at +30s
+  k: paste out/m4_coal_tap.fkp @0,0 ghosts force
+  w: paste out/m4_water.fkp @0,0 ghosts force
+  o: paste out/m4_wells.fkp @0,0 ghosts force
+  m: paste out/m4.fkp @0,0 ghosts force
+  when built k and built w and built o and built m
+  save m4b
+  request @146,164 roboport construction-robot=50      # the works' robots join the swarm by the port's own standing order
+  when made processing-unit >= 30 and made low-density-structure >= 30 and made rocket-fuel >= 30
+  save m4
+]
+on keep repeat 1m when alert no-research and research rocket-silo do research nuclear-power worker-robots-storage-1
+end 960m

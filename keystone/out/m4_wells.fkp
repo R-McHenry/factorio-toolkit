@@ -183,9 +183,53 @@ inst rf/r3 module origin 286,108 rot 2 box -2,-2,2,2
 inst rf/r3/m literal origin 286,108 rot 2
 inst rf/su1 module origin 277,148 rot 0 box -1,-1,1,1
 inst rf/su1/m literal origin 277,148 rot 0
+inst rw module origin 170,184 rot 0 box 0,0,50,30
+inst rw/b module origin 186,209 rot 0 box -1,-1,1,1
+inst rw/b/m literal origin 186,209 rot 0
+inst rw/e1 module origin 186,195 rot 0 box -1,-1,1,1
+inst rw/e1/m literal origin 186,195 rot 0
+inst rw/e2 module origin 186,201 rot 0 box -1,-1,1,1
+inst rw/e2/m literal origin 186,201 rot 0
+inst rw/f1 module origin 207,188 rot 0 box -1,-1,1,1
+inst rw/f1/m literal origin 207,188 rot 0
+inst rw/f2 module origin 207,195 rot 0 box -1,-1,1,1
+inst rw/f2/m literal origin 207,195 rot 0
+inst rw/f3 module origin 207,202 rot 0 box -1,-1,1,1
+inst rw/f3/m literal origin 207,202 rot 0
+inst rw/g module origin 180,187 rot 0 box -1,-1,1,1
+inst rw/g/m literal origin 180,187 rot 0
+inst rw/k module origin 176,187 rot 0 box -1,-1,1,1
+inst rw/k/m literal origin 176,187 rot 0
+inst rw/o literal origin 170,184 rot 0
+inst rw/p1 module origin 182,195 rot 0 box -1,-1,1,1
+inst rw/p1/m literal origin 182,195 rot 0
+inst rw/p2 module origin 182,201 rot 0 box -1,-1,1,1
+inst rw/p2/m literal origin 182,201 rot 0
+inst rw/r module origin 216,188 rot 0 box -1,-1,1,1
+inst rw/r/m literal origin 216,188 rot 0
+inst rw/v1 module origin 197,196 rot 0 box -1,-1,1,1
+inst rw/v1/m literal origin 197,196 rot 0
+inst rw/v2 module origin 197,203 rot 0 box -1,-1,1,1
+inst rw/v2/m literal origin 197,203 rot 0
+inst rw/w module origin 176,194 rot 0 box -1,-1,1,1
+inst rw/w/m literal origin 176,194 rot 0
 inst silo module origin 286,178 rot 0 box -4,-4,4,4
 inst silo/m literal origin 286,178 rot 0
 inst st module origin 181,156 rot 0 box -1,-3,8,2
+inst st2 module origin 181,167 rot 0 box -1,-3,4,2
+inst st2/row stack origin 181,167 rot 0
+inst st2/row/0 module origin 181,167 rot 0 box -1,-3,0,2
+inst st2/row/0/c literal origin 181,167 rot 0
+inst st2/row/0/m module origin 181,167 rot 0 box -1,-1,0,0
+inst st2/row/0/m/m literal origin 181,167 rot 0
+inst st2/row/1 module origin 183,167 rot 0 box -1,-3,0,2
+inst st2/row/1/c literal origin 183,167 rot 0
+inst st2/row/1/m module origin 183,167 rot 0 box -1,-1,0,0
+inst st2/row/1/m/m literal origin 183,167 rot 0
+inst st2/row/2 module origin 185,167 rot 0 box -1,-3,0,2
+inst st2/row/2/c literal origin 185,167 rot 0
+inst st2/row/2/m module origin 185,167 rot 0 box -1,-1,0,0
+inst st2/row/2/m/m literal origin 185,167 rot 0
 inst st/row stack origin 181,156 rot 0
 inst st/row/0 module origin 181,156 rot 0 box -1,-3,0,2
 inst st/row/0/c literal origin 181,156 rot 0
@@ -403,6 +447,7 @@ net ld/row/mate6.2
 net ld/s
 net lds
 net li
+net lu
 net pl
 net pl2
 net pu
@@ -420,7 +465,41 @@ net rf/plastic_
 net rf/plasticb
 net rf/sulfur
 net rf/water
+net rw/ac
+net rw/ba
+net rw/cu
+net rw/ee
+net rw/en
+net rw/fe
+net rw/fr
+net rw/gc
+net rw/gw
+net rw/kb
+net rw/lu
+net rw/pi
+net rw/pj
+net rw/s2
+net rw/st
 net s
+net s2
+net st2/c
+net st2/f
+net st2/p
+net st2/row/0/fuel
+net st2/row/0/ore
+net st2/row/0/p
+net st2/row/1/fuel
+net st2/row/1/ore
+net st2/row/1/p
+net st2/row/2/fuel
+net st2/row/2/ore
+net st2/row/2/p
+net st2/row/mate0.0
+net st2/row/mate0.1
+net st2/row/mate1.0
+net st2/row/mate1.1
+net st2/row/mate2.0
+net st2/row/mate2.1
 net st/c
 net st/f
 net st/p
@@ -493,14 +572,14 @@ e ~cr/g28 pipe-to-ground 223,206 net=cr
 e ~cr/g29 pipe-to-ground 223,216 S net=cr
 e ~cr/g30 pipe-to-ground 223,217 net=cr
 e ~cr/g31 pipe-to-ground 223,227 S net=cr
-e ~cr/g32 pipe-to-ground 222,231 E net=cr
-e ~cr/g33 pipe-to-ground 212,231 W net=cr
-e ~cr/g34 pipe-to-ground 211,231 E net=cr
-e ~cr/g35 pipe-to-ground 201,231 W net=cr
-e ~cr/g36 pipe-to-ground 200,231 E net=cr
-e ~cr/g37 pipe-to-ground 190,231 W net=cr
-e ~cr/p0 pipe 187,238 net=cr
-e ~cr/p1 pipe 187,237 net=cr
+e ~cr/g32 pipe-to-ground 222,232 E net=cr
+e ~cr/g33 pipe-to-ground 212,232 W net=cr
+e ~cr/g34 pipe-to-ground 211,232 E net=cr
+e ~cr/g35 pipe-to-ground 201,232 W net=cr
+e ~cr/g36 pipe-to-ground 200,232 E net=cr
+e ~cr/g37 pipe-to-ground 190,232 W net=cr
+e ~cr/p0 pipe 187,238 W net=cr
+e ~cr/p1 pipe 187,237 W net=cr
 e ~cr/p1.g0 pipe-to-ground 265,104 S net=cr
 e ~cr/p1.g1 pipe-to-ground 265,97 net=cr
 e ~cr/p1.g2 pipe-to-ground 264,96 E net=cr
@@ -509,56 +588,56 @@ e ~cr/p1.g4 pipe-to-ground 274,104 E net=cr
 e ~cr/p1.g5 pipe-to-ground 264,104 W net=cr
 e ~cr/p1.g6 pipe-to-ground 284,104 E net=cr
 e ~cr/p1.g7 pipe-to-ground 276,104 W net=cr
-e ~cr/p1.p0 pipe 265,105 net=cr
-e ~cr/p1.p1 pipe 265,96 net=cr
-e ~cr/p1.p2 pipe 257,96 net=cr
-e ~cr/p1.p3 pipe 275,105 net=cr
-e ~cr/p1.p4 pipe 275,104 net=cr
-e ~cr/p1.p5 pipe 263,104 net=cr
-e ~cr/p1.p6 pipe 263,105 net=cr
-e ~cr/p1.p7 pipe 264,105 net=cr
-e ~cr/p1.p8 pipe 285,105 net=cr
-e ~cr/p1.p9 pipe 285,104 net=cr
-e ~cr/p2 pipe 187,236 net=cr
-e ~cr/p3 pipe 188,236 net=cr
-e ~cr/p4 pipe 188,235 net=cr
-e ~cr/p5 pipe 188,234 net=cr
-e ~cr/p6 pipe 188,233 net=cr
-e ~cr/p7 pipe 188,232 net=cr
-e ~cr/p8 pipe 187,232 net=cr
-e ~cr/p9 pipe 193,236 net=cr
-e ~cr/p10 pipe 192,236 net=cr
-e ~cr/p11 pipe 191,236 net=cr
-e ~cr/p12 pipe 190,236 net=cr
-e ~cr/p13 pipe 189,236 net=cr
-e ~cr/p14 pipe 177,234 net=cr
-e ~cr/p15 pipe 177,233 net=cr
-e ~cr/p16 pipe 177,232 net=cr
-e ~cr/p17 pipe 177,239 net=cr
-e ~cr/p18 pipe 177,238 net=cr
-e ~cr/p19 pipe 178,238 net=cr
-e ~cr/p20 pipe 178,237 net=cr
-e ~cr/p21 pipe 178,236 net=cr
-e ~cr/p22 pipe 178,235 net=cr
-e ~cr/p23 pipe 178,234 net=cr
-e ~cr/p24 pipe 174,242 net=cr
-e ~cr/p25 pipe 174,241 net=cr
-e ~cr/p26 pipe 174,240 net=cr
-e ~cr/p27 pipe 174,239 net=cr
-e ~cr/p28 pipe 175,239 net=cr
-e ~cr/p29 pipe 176,239 net=cr
-e ~cr/p30 pipe 169,237 net=cr
-e ~cr/p31 pipe 170,237 net=cr
-e ~cr/p32 pipe 171,237 net=cr
-e ~cr/p33 pipe 172,237 net=cr
-e ~cr/p34 pipe 173,237 net=cr
-e ~cr/p35 pipe 173,238 net=cr
-e ~cr/p36 pipe 173,239 net=cr
-e ~cr/p37 pipe 257,95 net=cr
-e ~cr/p38 pipe 223,95 net=cr
-e ~cr/p39 pipe 223,228 net=cr
-e ~cr/p40 pipe 223,229 net=cr
-e ~cr/p41 pipe 223,230 net=cr
-e ~cr/p42 pipe 223,231 net=cr
-e ~cr/p43 pipe 189,231 net=cr
-e ~cr/p44 pipe 188,231 net=cr
+e ~cr/p1.p0 pipe 265,105 W net=cr
+e ~cr/p1.p1 pipe 265,96 W net=cr
+e ~cr/p1.p2 pipe 257,96 W net=cr
+e ~cr/p1.p3 pipe 275,105 W net=cr
+e ~cr/p1.p4 pipe 275,104 W net=cr
+e ~cr/p1.p5 pipe 263,104 W net=cr
+e ~cr/p1.p6 pipe 263,105 W net=cr
+e ~cr/p1.p7 pipe 264,105 W net=cr
+e ~cr/p1.p8 pipe 285,105 W net=cr
+e ~cr/p1.p9 pipe 285,104 W net=cr
+e ~cr/p2 pipe 187,236 W net=cr
+e ~cr/p3 pipe 188,236 W net=cr
+e ~cr/p4 pipe 188,235 W net=cr
+e ~cr/p5 pipe 188,234 W net=cr
+e ~cr/p6 pipe 188,233 W net=cr
+e ~cr/p7 pipe 188,232 W net=cr
+e ~cr/p8 pipe 187,232 W net=cr
+e ~cr/p9 pipe 193,236 W net=cr
+e ~cr/p10 pipe 192,236 W net=cr
+e ~cr/p11 pipe 191,236 W net=cr
+e ~cr/p12 pipe 190,236 W net=cr
+e ~cr/p13 pipe 189,236 W net=cr
+e ~cr/p14 pipe 177,234 W net=cr
+e ~cr/p15 pipe 177,233 W net=cr
+e ~cr/p16 pipe 177,232 W net=cr
+e ~cr/p17 pipe 177,239 W net=cr
+e ~cr/p18 pipe 177,238 W net=cr
+e ~cr/p19 pipe 178,238 W net=cr
+e ~cr/p20 pipe 178,237 W net=cr
+e ~cr/p21 pipe 178,236 W net=cr
+e ~cr/p22 pipe 178,235 W net=cr
+e ~cr/p23 pipe 178,234 W net=cr
+e ~cr/p24 pipe 174,242 W net=cr
+e ~cr/p25 pipe 174,241 W net=cr
+e ~cr/p26 pipe 174,240 W net=cr
+e ~cr/p27 pipe 174,239 W net=cr
+e ~cr/p28 pipe 175,239 W net=cr
+e ~cr/p29 pipe 176,239 W net=cr
+e ~cr/p30 pipe 169,237 W net=cr
+e ~cr/p31 pipe 170,237 W net=cr
+e ~cr/p32 pipe 171,237 W net=cr
+e ~cr/p33 pipe 172,237 W net=cr
+e ~cr/p34 pipe 173,237 W net=cr
+e ~cr/p35 pipe 173,238 W net=cr
+e ~cr/p36 pipe 173,239 W net=cr
+e ~cr/p37 pipe 257,95 W net=cr
+e ~cr/p38 pipe 223,95 W net=cr
+e ~cr/p39 pipe 223,228 W net=cr
+e ~cr/p40 pipe 223,229 W net=cr
+e ~cr/p41 pipe 223,230 W net=cr
+e ~cr/p42 pipe 223,231 W net=cr
+e ~cr/p43 pipe 223,232 W net=cr
+e ~cr/p44 pipe 189,232 W net=cr
