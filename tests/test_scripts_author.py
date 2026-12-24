@@ -110,6 +110,7 @@ class Author(unittest.TestCase):
                 ("processing-unit", "1/min", (("research", "none"),)): "is not researched",
                 ("iron-plate", "1/min", (("fuel", "stone"),)): "does not burn stone",
                 ("iron-plate-recycling", "1/min", ()): "gives nothing but what it takes",
+                ("loader", "1/min", ()): "no technology gives loader",
                 ("scrap-recycling", "1/min", ()): "13 belts of different things",
                 ("iron-plate", "fast", ()): "write a number and a time"}.items():
             force.clear()

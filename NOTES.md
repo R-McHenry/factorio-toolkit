@@ -5828,3 +5828,21 @@ Found while modules were written for every recipe of the game (`scripts/author.p
 - **A column is left free at the end** the lines run out at: a belt that ends at the edge of the box would feed what stands outside it.
 - **The research of Bob's and Angel's data set** was missing, so its technologies were the plain game's: read from the game now (866). The
   router places the belts a mod adds with their own undergrounds; it stopped with an error on any belt but the game's four.
+- **A recipe no technology gives is refused** (eight in the plain game, the loaders among them; 253 in Bob's and Angel's). The game shows such a
+  machine as "recipe not researched" with every technology done: found when an arranged factory stood still. A furnace works by what is put in it.
+
+## A factory arranged from modules (`scripts/arrange.py`)
+
+- **The search and the compile are apart.** The search places boxes and draws roads by its own rules, and only the places are used: the toolkit
+  lays every road afresh between the modules, and its verdict is the answer. A road the search drew is a sign that there is room, no more.
+- **A belt that comes in is a road like any other.** The search starts as many of them as the player has; whatever else wants the thing splits
+  off a road that has enough to spare. So the flow asked of a belt is known before it is laid, and what is short is said before anything is placed.
+- **How many modules** a thing has follows from its roads: one road comes from one module, and carries a belt, or a lane where hands load it.
+- **A by-product** has a road to the edge, and a later need may take half of what passes there, which is what one splitter gives. Where that
+  covers a need, the thing gets no module. More than half would starve one side or stop the machine that makes it.
+- **Each machine is asked for its part** (`duty=`), so the figures at the raw belts are what the goals take and not what the machines could.
+- **The research where none is stated** is the least that gives the goals; where they cannot be made with that, the least that gives the
+  recipes the choice finds with everything researched.
+- **Left out:** packing its own answers into bigger modules. It made the first search shorter only where they covered nearly
+  everything, and took a third more machines, since nothing is shared between them. The modules here grow with the rate instead.
+

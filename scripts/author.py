@@ -68,6 +68,9 @@ class Kinds:
             if not is_recycling(r):
                 for p in r["products"]:
                     self.makes.setdefault(p["name"], []).append(r["name"])
+        plain = [r for r in self.cat.recipes() if not is_recycling(r)]
+        #: whether the technologies are this data set's own (one with none of its own reads the plain game's)
+        self.told = sum(bool(r.get("enabled")) or r["name"] in self.unlock for r in plain) > 0.6 * len(plain)
         self.hands = self._hands()              # {electric inserter: how far it reaches}
         self.belts = self._belts()              # every belt there is to build, the slowest first
 
@@ -84,9 +87,12 @@ class Kinds:
         return self._closure[tech]
 
     def recipe_ways(self, name):
-        """The sets of technologies that each give a recipe; one empty set where it needs none, or the data has no word."""
+        """The sets of technologies that each give a recipe: one empty set where it needs none, none where nothing ever gives it. A
+        furnace, and a recycler, works by what is put in it, whatever is researched."""
         r = self.cat.recipe(name)
-        return [frozenset()] if r.get("enabled") or name not in self.unlock else [self.closure(t) for t in self.unlock[name]]
+        if r.get("enabled") or not self.told or all(e["type"] == "furnace" for e in self.crafters(r)):
+            return [frozenset()]
+        return [self.closure(t) for t in self.unlock.get(name, ())]
 
     def entity_ways(self, name):
         """The same for an entity: the recipes that make the item it is placed by."""
@@ -266,6 +272,8 @@ def make_plan(what, rate, *, machine=None, belt=None, inserter=None, fuel=None, 
                            f"({', '.join(r.get('categories') or [r.get('category')])})", "no-machine")
     if not k.crafters(r, machine):
         raise CannotAuthor(f"{machine} does not make {name}: {', '.join(e['name'] for e in k.crafters(r))} do", "wrong-machine")
+    if not k.recipe_ways(name):
+        raise CannotAuthor(f"no technology gives {name}: the game never lets a machine make it", "never-given")
     o = offer(k, [name], machine=machine, belt=belt, inserter=inserter, research=research)
     have = [e for e in k.crafters(r, machine) if machine or k.has(e["name"], o.done)]
     if not have:

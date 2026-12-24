@@ -32,7 +32,10 @@ assembling-machine-1 in 10x7, 15 logistic-science-pack a minute, complete (2 sha
       row = Stack<cell=LogisticSciencePackCell, n=$n, machine=$machine> @(1, 3)
       ...
 
-Coverage: (being measured)
+Measured over the plain game with Space Age (three machines of each recipe, or as many as its belts carry): all 330 recipes that a
+technology gives and a machine makes compile complete, 95 in 100 by the second shape, half of them in under a second; the 8 others
+are never given in the game and are refused. Of the 313 recycling recipes 221 compile, 90 give back only what they take, scrap has 13
+things to sort and one has more than the hands carry. Run in the game (`measure`), modules of 27 kinds made what they say.
 
 **arrange** (a factory arranged from modules). `python3.12 -m scripts.arrange automation-science-pack=60/min
 logistic-science-pack=60/min --raw iron-plate --raw copper-plate --area 90x50 -o science.fk`, or `arrange(goals={item: rate},
