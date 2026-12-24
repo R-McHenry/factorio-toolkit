@@ -38,15 +38,15 @@ DROP = f"game --file lua/spider.lua drop platform=albatross over=aquilo x=-14 y=
 beats = [f"on boarda repeat 5m when done folda and {RAD} do game --file lua/spider.lua board x=-65 y=-279 unit=spider-g surface=gleba ship=albatross aboard={ABOARD}",
          f"on upa repeat 10m when done folda and {RAD} do game --file lua/spider.lua launch x=-65 y=-279 platform=albatross surface=gleba with=spidertron",
          f"on downa repeat 2m when done latea and {RAD} do {DROP}", f"on landa repeat 1m when done latea and {RAD} do game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=spider-a"]
-STUDY = "production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 stronger-explosives-3 physical-projectile-damage-6 weapon-shooting-speed-6 stronger-explosives-4 carbon-fiber rocket-turret stronger-explosives-6 asteroid-reprocessing advanced-asteroid-processing planet-discovery-aquilo speed-module-2"
+STUDY = "production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 stronger-explosives-3 carbon-fiber rocket-turret asteroid-reprocessing advanced-asteroid-processing planet-discovery-aquilo physical-projectile-damage-6 weapon-shooting-speed-6 stronger-explosives-4 stronger-explosives-6 speed-module-2"
 if __name__ == "__main__":
     ship = ["# M12a: the far freighter (written by make_aquilo.py)", "from shop",
             "[ # its pack and its floor, when purple works (its first bench at 56,-106): from the shop on her floor took every structure, the freighter waited for hers, and the plants for purple waited in Fulgora for the freighter", "  when finished @56,-106 >= 5", "  when have space-platform-starter-pack >= 1", "  game --file platform.lua create name=albatross", "  when used space-platform-starter-pack >= 3", "  at +2m", f"  game --file {S}/out/albatross_floor.lua surface={P3}",
       "  when research rocket-turret and research automation-3 and research circuit-network", "  at +90m      # two thousand tiles, fifty to a rocket", f"  hull: paste {S}/out/albatross.fkp @0,0 ghosts on {P3}", f"  game --file {S}/lua/meter.lua surface={P3}      # on the ghost: with nothing to tell them the crushers filled the hold with ore, and the last four parts had no slot",
       "  when built hull", "  game --file out/cargo_aquilo.lua hub=albatross trip=far as=own", "  save albatross", "]",
-      f"on study repeat 1m when alert no-research do research {STUDY} circuit-network automation-3 speed-module", "end +1200m", ""]
+      f"on study repeat 1m when alert no-research do research circuit-network automation-3 {STUDY} speed-module", "end +1200m", ""]
     put("../albatross.plan", "\n".join(ship))
-    pad = "  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=200 calcite=3000"
+    pad = "  request @38,157 cargo-landing-pad space-science-pack=6000 " + PACKS + " cryogenic-science-pack=2000 carbon-fiber=200 calcite=3000"
     k = next(i for i, l in enumerate(out) if "cells1a: paste" in l)
     out[k:k] = ["  game --file out/aquilo_brine_floor.lua", "  at +6m", "  game --file out/aquilo_brine_floor.lua      # concrete on the platform that lies by now", "  at +6m", "  brine: paste out/aquilo_brine.fkp @0,0 ghosts on aquilo"]
     k = next(i for i, l in enumerate(out) if "paste" in l and "aquilo_lines.fkp" in l); again = [l.strip().split(": ", 1)[-1] for l in out if "aquilo.fkp" in l or "aquilo_west.fkp" in l]
