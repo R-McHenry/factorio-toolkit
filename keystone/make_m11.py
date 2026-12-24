@@ -2,7 +2,6 @@
 from base import *
 from make_m10 import GUARD, goods
 from make_gasfuel import GAS
-from make_front import rounds, WEST
 MORE = [(316, -242), (262, -234), (206, -222), (174, -196), (418, -174), (148, -118), (100, -130), (60, -130), (22, -120), (22, -78)]
 if __name__ == "__main__":
     F = [read_layout(os.path.join(OUT, n + ".fkp")) for n in "m11a m11a_gp m11a_mine m11a_frame m11a_ports m11a_water m11b m11b_frame m11b_ports m11c m11c_frame m11d m11d_frame m11e m11e_frame shop shop_frame m10a m10a_frame m10a_ports m10b m10b_frame".split()]; busy = set().union(*(cells(l) for l in F)) | Stands("h17.json").cells | HARD
@@ -18,7 +17,7 @@ if __name__ == "__main__":
     P += ["[ # eighteen foundries more from Vulcanus", "  game --file out/cargo_yard.lua hub=swallow trip=more as=yardv", "  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1500 foundry=18 electromagnetic-plant=8", "]"]
     open(os.path.join(OUT, "pad_bays.fkp"), "w").write("fkp 3 pad_bays\n" + "".join(f"e b{k} cargo-bay {x},{y}\n" for k, (x, y) in enumerate([(32, 155), (32, 159), (28, 155), (28, 159), (36, 151), (40, 151), (36, 163), (40, 163)])))
     P += ["[ # eight cargo bays to the landing pad: its eighty slots hold six thousand white packs and little else, and calcite alone wants sixty, Ram's ice seventy", "  when done s1 and have cargo-bay >= 8", "  pb: paste out/pad_bays.fkp @0,0 ghosts force", "  when built pb", "  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=3000 foundry=18 electromagnetic-plant=8", "]"]
-    P += ["[ # the nests round the new ground, then its guards", *rounds(WEST, times=2, keep=[(x, y, 8, 6) for x, y in GUARD + MORE]), "  at +3m", paste("p", "m11a_ports"), paste("f", "m11a_frame"), paste("q", "m11b_ports"), paste("r", "m11b_frame"), "  when built p and built f and built q and built r", "  save m11p"]
+    P += ["[ # the new ground and its guards, taken in M7 (make_front.py): what is missing", paste("p", "m11a_ports"), paste("f", "m11a_frame"), paste("q", "m11b_ports"), paste("r", "m11b_frame"), "  when built p and built f and built q and built r", "  save m11p"]
     for x, y in MORE: P += ["  when have gun-turret >= 12", f"  paste out/guns12.fkp @{x},{y} ghosts force", f"  game --file lua/arm.lua {x - 1},{y - 1},{x + 7},{y + 5} firearm-magazine=15", "  at +1m"]
     P = P[:-1] + ["]"]
     P += ["[ # plastic", "  when built f and built p and done s1 and have fast-transport-belt >= 200 and have oil-refinery >= 6", paste("w", "m11a_water"), paste("g", "m11a_gp"), paste("l", "m11a"), paste("m", "m11a_mine"), "  when built w and built g and built l and built m", *GAS, "  save m11a", "]"]
