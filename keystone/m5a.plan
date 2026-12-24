@@ -1,0 +1,41 @@
+# M5a, the fuel works (written by make_m5a.py): uranium, and cells for the kit's reactor, whose own hundred are gone by hour 12. Its first ore opens nuclear power.
+from m8b
+paste out/m5a_taps.fkp @0,0 ghosts
+paste out/m5a_frame.fkp @0,0 ghosts
+w: paste out/m5a_way.fkp @0,0 ghosts
+[ when built w
+  g0: paste out/guns12.fkp @388,96 ghosts force
+  game --file lua/arm.lua 387,95,395,101 firearm-magazine=15
+  g1: paste out/guns12.fkp @420,112 ghosts force
+  game --file lua/arm.lua 419,111,427,117 firearm-magazine=15
+  g2: paste out/guns12.fkp @448,100 ghosts force
+  game --file lua/arm.lua 447,99,455,105 firearm-magazine=15
+  g3: paste out/guns12.fkp @396,71 ghosts force
+  game --file lua/arm.lua 395,70,403,76 firearm-magazine=15
+  when built g0 and built g1 and built g2
+  dr: paste out/m5a_drills.fkp @0,0 ghosts force
+  when built dr and research uranium-processing
+  u: paste out/m5a_works.fkp @0,0 ghosts force
+  when built u
+  save m5b
+  carry iron-plate 200 in @417,84 --name steel-chest
+  when research nuclear-power and have uranium-fuel-cell >= 40
+  save m5a
+]
+[ # four centrifuges, their concrete out of the silo works' two makers
+  carry stone-brick 110 in @59,37 --name steel-chest
+  carry stone-brick 110 in @69,33 --name steel-chest
+  at +3m
+  carry iron-ore 22 in @59,37 --name steel-chest
+  carry iron-ore 22 in @69,33 --name steel-chest
+  when research uranium-processing
+  recipe @66,37 assembling-machine-2 centrifuge
+  when have steel-plate >= 200
+  carry steel-plate 200 in @69,36 --name steel-chest
+  when have iron-gear-wheel >= 400
+  carry iron-gear-wheel 400 in @69,37 --name steel-chest
+  when have advanced-circuit >= 400
+  carry advanced-circuit 400 in @69,38 --name steel-chest
+]
+on keep repeat 1m when alert no-research do research uranium-mining nuclear-power solar-energy
+end +180m

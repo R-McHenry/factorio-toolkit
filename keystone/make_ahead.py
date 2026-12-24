@@ -11,6 +11,6 @@ def ahead(name, limits, ring={}):
         if m and m[2] in limits: out.append(line[:m.start(1)] + str(limits[m[2]]) + line[m.end(1):]); seen.add(m[2])
     assert seen == set(limits), set(limits) - seen
     open(os.path.join(OUT, name + ".fkp"), "w").write(re.sub(r"\S+\s*$", name + "\n", head) + "".join(out)); print(name, len(out), "hands", limits)
-ahead("ahead_m3", {"transport-belt": 1800, "electric-mining-drill": 85, "steel-furnace": 160, "underground-belt": 60, "inserter": 260})      # furnaces for M8b too: brick comes at 18 a minute
+ahead("ahead_m3", {"transport-belt": 1800, "electric-mining-drill": 85, "steel-furnace": 160, "underground-belt": 60, "inserter": 260, "pipe-to-ground": 130, "pipe": 260})      # furnaces for M8b too: brick comes at 18 a minute
 ahead("ahead_m4", {"transport-belt": 1800, "pipe": 320, "pipe-to-ground": 260, "underground-belt": 170, "fast-inserter": 110, "assembling-machine-2": 66, "long-handed-inserter": 70, "medium-electric-pole": 120, "chemical-plant": 14, "pumpjack": 8, "oil-refinery": 3, "electric-mining-drill": 78, "steel-furnace": 115, "inserter": 260})
 ahead("ring", {}, ring={"iron-plate": 200, "pipe": 40})      # the ring was half empty, and the benches at its end starved

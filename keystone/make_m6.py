@@ -9,6 +9,7 @@ ent("yard", [l for x, y in YARD for l in ([f"assembling-machine-2 {x},{y}"] + [f
 R = {"space-platform-starter-pack": {"space-platform-foundation": 60, "steel-plate": 20, "processing-unit": 20}, "asteroid-collector": {"processing-unit": 5, "electric-engine-unit": 8, "low-density-structure": 20},
      "crusher": {"steel-plate": 10, "electric-engine-unit": 10, "low-density-structure": 20}, "solar-panel": {"copper-plate": 5, "steel-plate": 5, "electronic-circuit": 15}, "electric-furnace": {"steel-plate": 10, "advanced-circuit": 5, "stone-brick": 10},
      "cargo-bay": {"steel-plate": 20, "processing-unit": 5, "low-density-structure": 20}, "thruster": {"steel-plate": 10, "processing-unit": 10, "electric-engine-unit": 5}, "cargo-landing-pad": {"steel-plate": 25, "processing-unit": 10, "concrete": 200},
+     "centrifuge": {"steel-plate": 50, "iron-gear-wheel": 100, "advanced-circuit": 100, "concrete": 100},
      "substation": {"steel-plate": 10, "copper-cable": 6, "advanced-circuit": 5}}
 def job(bench, item, n, total):
     """A recipe set, its goods carried in one chest each, and the wait until `total` of the item have been made in all."""

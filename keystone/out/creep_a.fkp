@@ -1,0 +1,7 @@
+fkp 3 creep_a
+e m big-electric-pole 351,-70
+e a big-electric-pole 344,-44
+e b big-electric-pole 349,-30
+e r roboport 352,-30
+w 0 copper m a
+w 0 copper a b

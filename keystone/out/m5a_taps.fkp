@@ -1,0 +1,6 @@
+fkp 3 m5a_taps
+e h0 inserter 169,155 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1200,"first_signal":{"name":"iron-plate","type":"item"}}'
+e c0 passive-provider-chest 170,155
+e h1 inserter 182,193 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":450,"first_signal":{"name":"iron-gear-wheel","type":"item"}}'
+e c1 passive-provider-chest 183,193
+e h2 inserter 120,85 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":450,"first_signal":{"name":"advanced-circuit","type":"item"}}'

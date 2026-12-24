@@ -1,6 +1,7 @@
 # M0 and M3 from ghosts, on R1's base: the reactor's other half, then the far copper and coal, which brings its own guns: ports, then fourteen stands of twelve, then the mine. No raid (make_raid.py had one: it hung on one unarmed spider).
 from r1
 [ # guards: rounds for every turret that holds fewer than 12 (written by make_raid.py)
+  at +40m
   game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=20 below=12
   game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=20 below=12
   game --file lua/arm.lua -74,-30,-71,-27 firearm-magazine=20 below=12
@@ -141,7 +142,7 @@ from r1
   when have copper-plate >= 260
   carry copper-plate 250 in @150,178 --name passive-provider-chest
 ]
-[ when made construction-robot >= 210      # R1's last line; `made` counts what the save had made too
+[ when made construction-robot >= 330      # R1's last line; `made` counts what the save had made too
   decon 164,-48,164,-48
 ]
 on more when research weapon-shooting-speed-1 do research physical-projectile-damage-2 mining-productivity-1
@@ -158,45 +159,81 @@ on more when research weapon-shooting-speed-1 do research physical-projectile-da
 paste out/engines.fkp @0,0 ghosts             # R1's works rests: its engines fill a chest with the silo's 200
 paste out/ahead_m4.fkp @0,0 ghosts            # the mall's next stock, M4's, made while M3 is built (make_ahead.py)
 paste out/m3_frame.fkp @0,0 ghosts force
-[ r: paste out/m3_ports.fkp @0,0 ghosts force
-  wire @298,-69 medium-electric-pole @305,-71 big-electric-pole copper      # M1's last pole to the first big one
-  when built r
-  save m3r
-]
 [ at +4m                                   # the compile joins the furnaces' poles to M1's by 169,10 alone, which only the port they feed could reach
   wire @185,10 medium-electric-pole @185,19 medium-electric-pole copper
 ]
-[ when built r                             # the ports first, then the guns, then the mine: nothing is dug before it is guarded
-  s: paste out/m3_smelt.fkp @0,0 ghosts force
+s: paste out/m3_smelt.fkp @0,0 ghosts force
+[ # the way there is taken step by step (written by make_creep.py): near ports, the cluster at 390,3, far ports and their stands, the cluster at 480,-45; then the mine
+  n: paste out/m3_ports_near.fkp @0,0 ghosts force
+  wire @298,-69 medium-electric-pole @305,-71 big-electric-pole copper      # M1's last pole to the first big one
+  o0: paste out/guns12.fkp @352,-60 ghosts force
+  game --file lua/arm.lua 351,-61,359,-55 firearm-magazine=20
+  when built n and built o0
+  ap: paste out/creep_a.fkp @0,0 ghosts force
+  ag: paste out/guns12.fkp @356,-27 ghosts force      # stays
+  game --file lua/arm.lua 355,-28,363,-22 firearm-magazine=20
+  when built ap and built ag
+  a0: paste out/guns12.fkp @361,-3 ghosts force
+  game --file lua/arm.lua 360,-4,368,2 firearm-magazine=20
+  when built a0
+  at +90s
+  game --file lua/arm.lua 360,-4,368,2 firearm-magazine=20 below=8
+  at +60s
+  a1: paste out/guns12.fkp @376,-3 ghosts force
+  game --file lua/arm.lua 375,-4,383,2 firearm-magazine=20
+  when built a1
+  at +90s
+  game --file lua/arm.lua 375,-4,383,2 firearm-magazine=20 below=8
+  at +60s
+  decon 360,-4,367,1
+  decon 375,-4,382,1
+  r: paste out/m3_ports_far.fkp @0,0 ghosts force
+  save m3r
+  at +2m
+  wire @523,-136 medium-electric-pole @532,-136 medium-electric-pole copper      # the compile joins the far port by a pole only that port can build
   k0: paste out/guns12.fkp @564,-158 ghosts force
-  game --file lua/arm.lua 563,-159,571,-153 firearm-magazine=10
+  game --file lua/arm.lua 563,-159,571,-153 firearm-magazine=8
   k1: paste out/guns12.fkp @564,-140 ghosts force
-  game --file lua/arm.lua 563,-141,571,-135 firearm-magazine=10
+  game --file lua/arm.lua 563,-141,571,-135 firearm-magazine=8
   k2: paste out/guns12.fkp @562,-122 ghosts force
-  game --file lua/arm.lua 561,-123,569,-117 firearm-magazine=10
+  game --file lua/arm.lua 561,-123,569,-117 firearm-magazine=8
   k3: paste out/guns12.fkp @544,-108 ghosts force
-  game --file lua/arm.lua 543,-109,551,-103 firearm-magazine=10
+  game --file lua/arm.lua 543,-109,551,-103 firearm-magazine=8
   k4: paste out/guns12.fkp @530,-172 ghosts force
-  game --file lua/arm.lua 529,-173,537,-167 firearm-magazine=10
+  game --file lua/arm.lua 529,-173,537,-167 firearm-magazine=8
   k5: paste out/guns12.fkp @508,-160 ghosts force
-  game --file lua/arm.lua 507,-161,515,-155 firearm-magazine=10
-  c0: paste out/guns12.fkp @364,-155 ghosts force      # the far coal's
-  game --file lua/arm.lua 363,-156,371,-150 firearm-magazine=10
-  c1: paste out/guns12.fkp @392,-170 ghosts force      # the far coal's
-  game --file lua/arm.lua 391,-171,399,-165 firearm-magazine=10
-  c2: paste out/guns12.fkp @422,-150 ghosts force      # the far coal's
-  game --file lua/arm.lua 421,-151,429,-145 firearm-magazine=10
-  c3: paste out/guns12.fkp @380,-128 ghosts force      # the far coal's
-  game --file lua/arm.lua 379,-129,387,-123 firearm-magazine=10
-  o0: paste out/guns12.fkp @352,-60 ghosts force      # along the way there
-  game --file lua/arm.lua 351,-61,359,-55 firearm-magazine=10
-  o1: paste out/guns12.fkp @396,-60 ghosts force      # along the way there
-  game --file lua/arm.lua 395,-61,403,-55 firearm-magazine=10
-  o2: paste out/guns12.fkp @454,-125 ghosts force      # along the way there
-  game --file lua/arm.lua 453,-126,461,-120 firearm-magazine=10
-  o3: paste out/guns12.fkp @502,-114 ghosts force      # along the way there
-  game --file lua/arm.lua 501,-115,509,-109 firearm-magazine=10
-  when built k0 and built k1 and built k2 and built k3 and built k4 and built k5 and built c0 and built c1 and built c2 and built c3 and built o0 and built o1 and built o2 and built o3
+  game --file lua/arm.lua 507,-161,515,-155 firearm-magazine=8
+  c0: paste out/guns12.fkp @364,-155 ghosts force
+  game --file lua/arm.lua 363,-156,371,-150 firearm-magazine=8
+  c1: paste out/guns12.fkp @392,-170 ghosts force
+  game --file lua/arm.lua 391,-171,399,-165 firearm-magazine=8
+  c2: paste out/guns12.fkp @422,-150 ghosts force
+  game --file lua/arm.lua 421,-151,429,-145 firearm-magazine=8
+  c3: paste out/guns12.fkp @380,-128 ghosts force
+  game --file lua/arm.lua 379,-129,387,-123 firearm-magazine=8
+  o1: paste out/guns12.fkp @396,-60 ghosts force
+  game --file lua/arm.lua 395,-61,403,-55 firearm-magazine=8
+  o2: paste out/guns12.fkp @454,-125 ghosts force
+  game --file lua/arm.lua 453,-126,461,-120 firearm-magazine=8
+  o3: paste out/guns12.fkp @502,-114 ghosts force
+  game --file lua/arm.lua 501,-115,509,-109 firearm-magazine=8
+  when built r and built k0 and built k1 and built k2 and built k3 and built k4 and built k5 and built c0 and built c1 and built c2 and built c3 and built o1 and built o2 and built o3
+  bp: paste out/creep_b.fkp @0,0 ghosts force
+  when built bp
+  b0: paste out/guns12.fkp @478,-78 ghosts force
+  game --file lua/arm.lua 477,-79,485,-73 firearm-magazine=20
+  when built b0
+  at +90s
+  game --file lua/arm.lua 477,-79,485,-73 firearm-magazine=20 below=8
+  at +60s
+  b1: paste out/guns12.fkp @478,-62 ghosts force
+  game --file lua/arm.lua 477,-63,485,-57 firearm-magazine=20
+  when built b1
+  at +90s
+  game --file lua/arm.lua 477,-63,485,-57 firearm-magazine=20 below=8
+  at +60s
+  decon 477,-79,484,-74
+  decon 477,-63,484,-58
   save m3g
   l: paste out/m3_long.fkp @0,0 ghosts force
   m: paste out/m3_mine.fkp @0,0 ghosts force
@@ -206,8 +243,6 @@ paste out/m3_frame.fkp @0,0 ghosts force
   paste out/m3_hop.fkp @0,0 ghosts force
   at +20s
   save m3b
-  at +15m
-  save m3
 ]
 on keep repeat 1m when alert no-research do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3 solar-energy
 on then repeat 1m when alert no-research and research research-speed-3 do research modules speed-module productivity-module research-speed-4 mining-productivity-2 logistics-2 electric-energy-distribution-2

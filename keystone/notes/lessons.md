@@ -65,3 +65,15 @@
 - A roboport missing in the middle makes two networks, and robots born in the far one never leave it. `lua/nets.lua` lists them.
 - A smelter's belt has plates on one lane. A side-load (a dummy belt behind the corner) moves them to the other.
 - A layout that ran on the bench goes into the base as it is; route only the lines to it. The whole site at once did not route.
+- **Home needs a closed ring before hour 5.** Eleven scattered stands held till hour 7; then biters tore out the poles between the reactor and the base, and the chests with every fuel cell. 44 stands of four turrets, 24 cells apart, let nothing through: 2,500 biters by hour 10. Guns first, whatever else waits.
+- Which nests grow, and where, changes with every small change of the plan. A defence that knows where they come from is no defence.
+- **A plan must not hang on one thing that cannot be had again.** The kit's spider died twice at a spot it had passed twice before.
+- Turrets run dry in an hour of siege. Each stage opens with a tour that fills every one below twelve magazines.
+- **A reactor stops at fifty spent cells in it**, fuel or no fuel: hour 9.4 with the kit's. A hand must take them out.
+- Turrets, belts, furnaces for a stage are made in the stage before: the mall's hands get higher limits by pasting them over themselves. M4 took 36 minutes once nothing was missing.
+- A second `carry` into the same chest takes the place of the first one while that is under way. One load at a time, or a chest each.
+- One lane is half a belt. L1's line gave 7.5 a second until a second plate row was led onto its other lane.
+- A belt's end that faces another belt drips onto it. The mall's iron blocked its brick for good that way; four hours later six furnaces were missing.
+- Robots of a base that builds have no time to carry. What a works needs steadily comes by belt.
+- Platform floor is steel, 20 a piece: a freighter's hull is as much iron as an hour of the far iron.
+- `made` counts nothing that is made in orbit.

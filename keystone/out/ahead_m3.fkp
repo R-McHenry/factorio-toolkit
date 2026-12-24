@@ -2,6 +2,8 @@ fkp 3 ahead_m3
 e mall/n0/l/out inserter 52,105 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1800,"first_signal":{"name":"transport-belt","type":"item"}}'
 e mall/n1/l/out inserter 55,105 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":260,"first_signal":{"name":"inserter","type":"item"}}'
 e mall/n3/l/out inserter 61,105 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":85,"first_signal":{"name":"electric-mining-drill","type":"item"}}'
+e mall/n6/l/out inserter 70,105 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":260,"first_signal":{"name":"pipe","type":"item"}}'
+e mall/n12/l/out inserter 88,105 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":130,"first_signal":{"name":"pipe-to-ground","type":"item"}}'
 e mall/s0/l/out inserter 52,121 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":60,"first_signal":{"name":"underground-belt","type":"item"}}'
 e mall/s2/l/out inserter 58,121 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1800,"first_signal":{"name":"transport-belt","type":"item"}}'
 e mall/s3/l/out inserter 61,121 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":260,"first_signal":{"name":"inserter","type":"item"}}'

@@ -1,6 +1,104 @@
 # R1: the robot works, from ghosts on L1's base. A hand puts each robot into the roboport beside the works, and it is in the swarm.
 # Its advanced refinery takes over F6's oil: the three wells give 20 crude a second, which basic refining makes into gas for 14 blue packs a minute, and cracking into twice that. F6's three basic refineries come out.
 from l1b
+[ # ring: the guns round home, before anything else (written by make_raid.py): the first raid comes at 4.9 hours, and turrets are made from 4.5 on
+  paste out/guns12.fkp @312,-60 ghosts force
+  paste out/guns12.fkp @266,-73 ghosts force
+  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
+  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
+  paste out/ring_ports_frame.fkp @0,0 ghosts
+  paste out/ring_ports.fkp @0,0 ghosts
+  at +1m
+  paste out/guns4.fkp @234,-45 ghosts force
+  game --file lua/arm.lua 234,-45,237,-42 firearm-magazine=8
+  paste out/guns4.fkp @212,-55 ghosts force
+  game --file lua/arm.lua 212,-55,215,-52 firearm-magazine=8
+  paste out/guns4.fkp @193,-66 ghosts force
+  game --file lua/arm.lua 193,-66,196,-63 firearm-magazine=8
+  paste out/guns4.fkp @244,143 ghosts force
+  game --file lua/arm.lua 244,143,247,146 firearm-magazine=8
+  paste out/guns4.fkp @244,116 ghosts force
+  game --file lua/arm.lua 244,116,247,119 firearm-magazine=8
+  paste out/guns4.fkp @244,90 ghosts force
+  game --file lua/arm.lua 244,90,247,93 firearm-magazine=8
+  paste out/guns4.fkp @244,68 ghosts force
+  game --file lua/arm.lua 244,68,247,71 firearm-magazine=8
+  paste out/guns4.fkp @244,44 ghosts force
+  game --file lua/arm.lua 244,44,247,47 firearm-magazine=8
+  paste out/guns4.fkp @244,19 ghosts force
+  game --file lua/arm.lua 244,19,247,22 firearm-magazine=8
+  paste out/guns4.fkp @244,-4 ghosts force
+  game --file lua/arm.lua 244,-4,247,-1 firearm-magazine=8
+  paste out/guns4.fkp @244,-28 ghosts force
+  game --file lua/arm.lua 244,-28,247,-25 firearm-magazine=8
+  paste out/guns4.fkp @233,161 ghosts force
+  game --file lua/arm.lua 233,161,236,164 firearm-magazine=8
+  paste out/guns4.fkp @217,176 ghosts force
+  game --file lua/arm.lua 217,176,220,179 firearm-magazine=8
+  paste out/guns4.fkp @197,187 ghosts force
+  game --file lua/arm.lua 197,187,200,190 firearm-magazine=8
+  paste out/guns4.fkp @166,-65 ghosts force
+  game --file lua/arm.lua 166,-65,169,-62 firearm-magazine=8
+  paste out/guns4.fkp @142,-64 ghosts force
+  game --file lua/arm.lua 142,-64,145,-61 firearm-magazine=8
+  paste out/guns4.fkp @118,-63 ghosts force
+  game --file lua/arm.lua 118,-63,121,-60 firearm-magazine=8
+  paste out/guns4.fkp @94,-62 ghosts force
+  game --file lua/arm.lua 94,-62,97,-59 firearm-magazine=8
+  paste out/guns4.fkp @70,-62 ghosts force
+  game --file lua/arm.lua 70,-62,73,-59 firearm-magazine=8
+  paste out/guns4.fkp @46,-62 ghosts force
+  game --file lua/arm.lua 46,-62,49,-59 firearm-magazine=8
+  paste out/guns4.fkp @22,-62 ghosts force
+  game --file lua/arm.lua 22,-62,25,-59 firearm-magazine=8
+  paste out/guns4.fkp @0,-57 ghosts force
+  game --file lua/arm.lua 0,-57,3,-54 firearm-magazine=8
+  paste out/guns4.fkp @-14,-41 ghosts force
+  game --file lua/arm.lua -14,-41,-11,-38 firearm-magazine=8
+  paste out/guns4.fkp @163,189 ghosts force
+  game --file lua/arm.lua 163,189,166,192 firearm-magazine=8
+  paste out/guns4.fkp @149,190 ghosts force
+  game --file lua/arm.lua 149,190,152,193 firearm-magazine=8
+  paste out/guns4.fkp @125,184 ghosts force
+  game --file lua/arm.lua 125,184,128,187 firearm-magazine=8
+  paste out/guns4.fkp @101,182 ghosts force
+  game --file lua/arm.lua 101,182,104,185 firearm-magazine=8
+  paste out/guns4.fkp @77,180 ghosts force
+  game --file lua/arm.lua 77,180,80,183 firearm-magazine=8
+  paste out/guns4.fkp @54,178 ghosts force
+  game --file lua/arm.lua 54,178,57,181 firearm-magazine=8
+  paste out/guns4.fkp @30,176 ghosts force
+  game --file lua/arm.lua 30,176,33,179 firearm-magazine=8
+  paste out/guns4.fkp @8,165 ghosts force
+  game --file lua/arm.lua 8,165,11,168 firearm-magazine=8
+  paste out/guns4.fkp @-13,154 ghosts force
+  game --file lua/arm.lua -13,154,-10,157 firearm-magazine=8
+  paste out/guns4.fkp @-26,-28 ghosts force
+  game --file lua/arm.lua -26,-28,-23,-25 firearm-magazine=8
+  paste out/guns4.fkp @-33,141 ghosts force
+  game --file lua/arm.lua -33,141,-30,144 firearm-magazine=8
+  paste out/guns4.fkp @-49,-26 ghosts force
+  game --file lua/arm.lua -49,-26,-46,-23 firearm-magazine=8
+  paste out/guns4.fkp @-53,127 ghosts force
+  game --file lua/arm.lua -53,127,-50,130 firearm-magazine=8
+  paste out/guns4.fkp @-72,113 ghosts force
+  game --file lua/arm.lua -72,113,-69,116 firearm-magazine=8
+  paste out/guns4.fkp @-72,-29 ghosts force
+  game --file lua/arm.lua -72,-29,-69,-26 firearm-magazine=8
+  paste out/guns4.fkp @-74,-30 ghosts force
+  game --file lua/arm.lua -74,-30,-71,-27 firearm-magazine=8
+  paste out/guns4.fkp @-74,-6 ghosts force
+  game --file lua/arm.lua -74,-6,-71,-3 firearm-magazine=8
+  paste out/guns4.fkp @-74,18 ghosts force
+  game --file lua/arm.lua -74,18,-71,21 firearm-magazine=8
+  paste out/guns4.fkp @-74,42 ghosts force
+  game --file lua/arm.lua -74,42,-71,45 firearm-magazine=8
+  paste out/guns4.fkp @-74,66 ghosts force
+  game --file lua/arm.lua -74,66,-71,69 firearm-magazine=8
+  paste out/guns4.fkp @-74,90 ghosts force
+  game --file lua/arm.lua -74,90,-71,93 firearm-magazine=8
+  # end of the ring
+]
 [ carry copper-plate 130 in @150,178 --name passive-provider-chest      # the gun works' copper: 10 a turret
   at +4m
   when have copper-plate >= 260
@@ -43,110 +141,13 @@ f: paste out/r1_frame.fkp @0,0 ghosts
   wire @121,-7 medium-electric-pole @122,-6 medium-electric-pole copper      # the works' own poles to the grid (written by make_r1.py)
   when built w and built l and built t
   save r1b
-  # ring: the guns round home (written by make_raid.py)
-  paste out/guns12.fkp @312,-60 ghosts force
-  paste out/guns12.fkp @266,-73 ghosts force
-  game --file lua/arm.lua 311,-61,319,-55 firearm-magazine=10
-  game --file lua/arm.lua 265,-74,273,-68 firearm-magazine=10
-  paste out/ring_ports_frame.fkp @0,0 ghosts
-  paste out/ring_ports.fkp @0,0 ghosts
-  at +1m
-  paste out/guns4.fkp @234,-45 ghosts force
-  game --file lua/arm.lua 234,-45,237,-42 firearm-magazine=10
-  paste out/guns4.fkp @212,-55 ghosts force
-  game --file lua/arm.lua 212,-55,215,-52 firearm-magazine=10
-  paste out/guns4.fkp @193,-66 ghosts force
-  game --file lua/arm.lua 193,-66,196,-63 firearm-magazine=10
-  paste out/guns4.fkp @244,143 ghosts force
-  game --file lua/arm.lua 244,143,247,146 firearm-magazine=10
-  paste out/guns4.fkp @244,116 ghosts force
-  game --file lua/arm.lua 244,116,247,119 firearm-magazine=10
-  paste out/guns4.fkp @244,90 ghosts force
-  game --file lua/arm.lua 244,90,247,93 firearm-magazine=10
-  paste out/guns4.fkp @244,68 ghosts force
-  game --file lua/arm.lua 244,68,247,71 firearm-magazine=10
-  paste out/guns4.fkp @244,44 ghosts force
-  game --file lua/arm.lua 244,44,247,47 firearm-magazine=10
-  paste out/guns4.fkp @244,19 ghosts force
-  game --file lua/arm.lua 244,19,247,22 firearm-magazine=10
-  paste out/guns4.fkp @244,-4 ghosts force
-  game --file lua/arm.lua 244,-4,247,-1 firearm-magazine=10
-  paste out/guns4.fkp @244,-28 ghosts force
-  game --file lua/arm.lua 244,-28,247,-25 firearm-magazine=10
-  paste out/guns4.fkp @233,161 ghosts force
-  game --file lua/arm.lua 233,161,236,164 firearm-magazine=10
-  paste out/guns4.fkp @217,176 ghosts force
-  game --file lua/arm.lua 217,176,220,179 firearm-magazine=10
-  paste out/guns4.fkp @197,187 ghosts force
-  game --file lua/arm.lua 197,187,200,190 firearm-magazine=10
-  paste out/guns4.fkp @166,-65 ghosts force
-  game --file lua/arm.lua 166,-65,169,-62 firearm-magazine=10
-  paste out/guns4.fkp @142,-64 ghosts force
-  game --file lua/arm.lua 142,-64,145,-61 firearm-magazine=10
-  paste out/guns4.fkp @118,-63 ghosts force
-  game --file lua/arm.lua 118,-63,121,-60 firearm-magazine=10
-  paste out/guns4.fkp @94,-62 ghosts force
-  game --file lua/arm.lua 94,-62,97,-59 firearm-magazine=10
-  paste out/guns4.fkp @70,-62 ghosts force
-  game --file lua/arm.lua 70,-62,73,-59 firearm-magazine=10
-  paste out/guns4.fkp @46,-62 ghosts force
-  game --file lua/arm.lua 46,-62,49,-59 firearm-magazine=10
-  paste out/guns4.fkp @22,-62 ghosts force
-  game --file lua/arm.lua 22,-62,25,-59 firearm-magazine=10
-  paste out/guns4.fkp @0,-57 ghosts force
-  game --file lua/arm.lua 0,-57,3,-54 firearm-magazine=10
-  paste out/guns4.fkp @-14,-41 ghosts force
-  game --file lua/arm.lua -14,-41,-11,-38 firearm-magazine=10
-  paste out/guns4.fkp @163,189 ghosts force
-  game --file lua/arm.lua 163,189,166,192 firearm-magazine=10
-  paste out/guns4.fkp @149,190 ghosts force
-  game --file lua/arm.lua 149,190,152,193 firearm-magazine=10
-  paste out/guns4.fkp @125,184 ghosts force
-  game --file lua/arm.lua 125,184,128,187 firearm-magazine=10
-  paste out/guns4.fkp @101,182 ghosts force
-  game --file lua/arm.lua 101,182,104,185 firearm-magazine=10
-  paste out/guns4.fkp @77,180 ghosts force
-  game --file lua/arm.lua 77,180,80,183 firearm-magazine=10
-  paste out/guns4.fkp @54,178 ghosts force
-  game --file lua/arm.lua 54,178,57,181 firearm-magazine=10
-  paste out/guns4.fkp @30,176 ghosts force
-  game --file lua/arm.lua 30,176,33,179 firearm-magazine=10
-  paste out/guns4.fkp @8,165 ghosts force
-  game --file lua/arm.lua 8,165,11,168 firearm-magazine=10
-  paste out/guns4.fkp @-13,154 ghosts force
-  game --file lua/arm.lua -13,154,-10,157 firearm-magazine=10
-  paste out/guns4.fkp @-26,-28 ghosts force
-  game --file lua/arm.lua -26,-28,-23,-25 firearm-magazine=10
-  paste out/guns4.fkp @-33,141 ghosts force
-  game --file lua/arm.lua -33,141,-30,144 firearm-magazine=10
-  paste out/guns4.fkp @-49,-26 ghosts force
-  game --file lua/arm.lua -49,-26,-46,-23 firearm-magazine=10
-  paste out/guns4.fkp @-53,127 ghosts force
-  game --file lua/arm.lua -53,127,-50,130 firearm-magazine=10
-  paste out/guns4.fkp @-72,113 ghosts force
-  game --file lua/arm.lua -72,113,-69,116 firearm-magazine=10
-  paste out/guns4.fkp @-72,-29 ghosts force
-  game --file lua/arm.lua -72,-29,-69,-26 firearm-magazine=10
-  paste out/guns4.fkp @-74,-30 ghosts force
-  game --file lua/arm.lua -74,-30,-71,-27 firearm-magazine=10
-  paste out/guns4.fkp @-74,-6 ghosts force
-  game --file lua/arm.lua -74,-6,-71,-3 firearm-magazine=10
-  paste out/guns4.fkp @-74,18 ghosts force
-  game --file lua/arm.lua -74,18,-71,21 firearm-magazine=10
-  paste out/guns4.fkp @-74,42 ghosts force
-  game --file lua/arm.lua -74,42,-71,45 firearm-magazine=10
-  paste out/guns4.fkp @-74,66 ghosts force
-  game --file lua/arm.lua -74,66,-71,69 firearm-magazine=10
-  paste out/guns4.fkp @-74,90 ghosts force
-  game --file lua/arm.lua -74,90,-71,93 firearm-magazine=10
-  # end of the ring
   at +2m
   decon 27,-41,31,-37                   # F6's three basic refineries; a belt runs between them
   decon 35,-41,39,-37
   decon 43,-41,47,-37
   when made construction-robot >= 60
   save r1
-  when made construction-robot >= 210
+  when made construction-robot >= 330
   decon 164,-48,164,-48                 # enough: no more robots into the port; the chest fills with a hundred and the works rests
 ]
 on keep repeat 1m when alert no-research do research concrete flammables low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining
