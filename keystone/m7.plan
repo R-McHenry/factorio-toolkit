@@ -133,9 +133,9 @@ paste out/fuel_tap.fkp @0,0 ghosts
   when made barrel >= 30
   carry barrel 30 in @116,5 --name steel-chest
   recipe @286,194 assembling-machine-2 iron-stick
-  when have iron-plate >= 110
-  carry iron-plate 110 in @289,193 --name steel-chest
-  when have iron-stick >= 220
+  when have iron-plate >= 150
+  carry iron-plate 150 in @289,193 --name steel-chest
+  when have iron-stick >= 300
   recipe @286,194 assembling-machine-2 cargo-landing-pad
   when have steel-plate >= 25
   carry steel-plate 25 in @289,193 --name steel-chest
@@ -153,20 +153,23 @@ paste out/fuel_tap.fkp @0,0 ghosts
   carry electronic-circuit 20 in @289,195 --name steel-chest
 ]
 [ when built h
-  when have stone-brick >= 500 and have iron-ore >= 210
+  when have stone-brick >= 500 and have iron-ore >= 230
   carry stone-brick 500 in @59,37 --name steel-chest
-  carry iron-ore 210 in @59,37 --name steel-chest
+  carry iron-ore 230 in @59,37 --name steel-chest
   at +5m
   when have stone-brick >= 500
   carry stone-brick 500 in @59,37 --name steel-chest
-  when have concrete >= 1530 and have iron-stick >= 208
+  at +5m
+  when have stone-brick >= 200
+  carry stone-brick 200 in @59,37 --name steel-chest
+  when have concrete >= 1740 and have iron-stick >= 288
   recipe @62,37 assembling-machine-2 refined-concrete
-  when have concrete >= 520
-  carry concrete 520 in @59,37 --name steel-chest
-  when have iron-stick >= 208
-  carry iron-stick 208 in @59,37 --name steel-chest
-  when have steel-plate >= 26
-  carry steel-plate 26 in @59,37 --name steel-chest
+  when have concrete >= 720
+  carry concrete 720 in @59,37 --name steel-chest
+  when have iron-stick >= 288
+  carry iron-stick 288 in @59,37 --name steel-chest
+  when have steel-plate >= 36
+  carry steel-plate 36 in @59,37 --name steel-chest
 ]
 [ when built h and have advanced-circuit >= 120      # carriers for the planet: M4's robot works make them still
   carry advanced-circuit 120 in @217,185 --name steel-chest
@@ -320,4 +323,5 @@ on boardv repeat 5m when done foldv and stands spidertron >= 1 do game --file lu
 on upv repeat 10m when done foldv and stands radar < 1 do game --file lua/spider.lua launch x=286 y=178 platform=swallow with=spidertron
 on downv repeat 10m when done latev and stands radar < 1 do game --file lua/spider.lua drop platform=swallow over=vulcanus x=0 y=-10 construction-robot=50 logistic-robot=10 gun-turret=190
 on landv repeat 1m when done latev and stands radar < 1 do game --file spider.lua deploy surface=vulcanus x=0 y=-10 radius=6 label=kit-spider
+on tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4 better=piercing-rounds-magazine      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
 end +600m
