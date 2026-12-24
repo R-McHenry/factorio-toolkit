@@ -1,0 +1,1485 @@
+# The run from gleba on (written by lab/chain_from.py)
+from fulgora
+[ # the front depots and the strikes, which this save's plan did not know yet
+  game --file lua/benchstore.lua 209,10 buffer-chest=2
+  at +1m
+  front_f: paste out/front.fkp @0,0 ghosts force
+  when built front_f
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=528,-48 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=528,-48 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=528,-48 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=528,-48 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=528,-48 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=528,-48 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=528,-48 reach=70 keep=455,-51,464,-44;483,-47,492,-40;509,-44,518,-37;537,-46,546,-39;563,-61,572,-54;561,-123,570,-116;543,-109,552,-102;453,-126,462,-119;501,-115,510,-108
+  at +4m
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=493,-128 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=493,-128 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=493,-128 reach=70 keep=455,-51,464,-44;563,-61,572,-54;563,-159,572,-152;563,-141,572,-134;561,-123,570,-116;543,-109,552,-102;529,-173,538,-166;507,-161,516,-154;421,-151,430,-144;453,-126,462,-119;501,-115,510,-108
+  at +4m
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=572,-112 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=572,-112 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=572,-112 reach=70 keep=509,-44,518,-37;537,-46,546,-39;563,-61,572,-54;563,-159,572,-152;563,-141,572,-134;561,-123,570,-116;543,-109,552,-102;529,-173,538,-166;507,-161,516,-154;501,-115,510,-108
+  at +4m
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=88,165 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=88,165 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=88,165 reach=70 keep=162,188,167,193;148,189,153,194;124,183,129,188;100,181,105,186;76,179,81,184;53,177,58,182;29,175,34,180
+  at +3h
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=528,-48 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=528,-48 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=528,-48 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=528,-48 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=528,-48 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=528,-48 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=528,-48 reach=70 keep=455,-51,464,-44;483,-47,492,-40;509,-44,518,-37;537,-46,546,-39;563,-61,572,-54;561,-123,570,-116;543,-109,552,-102;453,-126,462,-119;501,-115,510,-108
+  at +4m
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=493,-128 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=493,-128 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=493,-128 reach=70 keep=455,-51,464,-44;563,-61,572,-54;563,-159,572,-152;563,-141,572,-134;561,-123,570,-116;543,-109,552,-102;529,-173,538,-166;507,-161,516,-154;421,-151,430,-144;453,-126,462,-119;501,-115,510,-108
+  at +4m
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=572,-112 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=572,-112 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=572,-112 reach=70 keep=509,-44,518,-37;537,-46,546,-39;563,-61,572,-54;563,-159,572,-152;563,-141,572,-134;561,-123,570,-116;543,-109,552,-102;529,-173,538,-166;507,-161,516,-154;501,-115,510,-108
+  at +4m
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=88,165 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=88,165 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=88,165 reach=70 keep=162,188,167,193;148,189,153,194;124,183,129,188;100,181,105,186;76,179,81,184;53,177,58,182;29,175,34,180
+  at +3h
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=528,-48 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=528,-48 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=528,-48 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=528,-48 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=528,-48 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=528,-48 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=528,-48 reach=70 keep=455,-51,464,-44;483,-47,492,-40;509,-44,518,-37;537,-46,546,-39;563,-61,572,-54;561,-123,570,-116;543,-109,552,-102;453,-126,462,-119;501,-115,510,-108
+  at +4m
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=493,-128 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=493,-128 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=493,-128 reach=70 keep=455,-51,464,-44;563,-61,572,-54;563,-159,572,-152;563,-141,572,-134;561,-123,570,-116;543,-109,552,-102;529,-173,538,-166;507,-161,516,-154;421,-151,430,-144;453,-126,462,-119;501,-115,510,-108
+  at +4m
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=572,-112 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=572,-112 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=572,-112 reach=70 keep=509,-44,518,-37;537,-46,546,-39;563,-61,572,-54;563,-159,572,-152;563,-141,572,-134;561,-123,570,-116;543,-109,552,-102;529,-173,538,-166;507,-161,516,-154;501,-115,510,-108
+  at +4m
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=88,165 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=88,165 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=88,165 reach=70 keep=162,188,167,193;148,189,153,194;124,183,129,188;100,181,105,186;76,179,81,184;53,177,58,182;29,175,34,180
+  at +3h
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=528,-48 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=528,-48 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=528,-48 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=528,-48 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=528,-48 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=528,-48 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=528,-48 reach=70 keep=455,-51,464,-44;483,-47,492,-40;509,-44,518,-37;537,-46,546,-39;563,-61,572,-54;561,-123,570,-116;543,-109,552,-102;453,-126,462,-119;501,-115,510,-108
+  at +4m
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=493,-128 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=493,-128 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=493,-128 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=493,-128 reach=70 keep=455,-51,464,-44;563,-61,572,-54;563,-159,572,-152;563,-141,572,-134;561,-123,570,-116;543,-109,552,-102;529,-173,538,-166;507,-161,516,-154;421,-151,430,-144;453,-126,462,-119;501,-115,510,-108
+  at +4m
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=572,-112 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=572,-112 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=572,-112 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=572,-112 reach=70 keep=509,-44,518,-37;537,-46,546,-39;563,-61,572,-54;563,-159,572,-152;563,-141,572,-134;561,-123,570,-116;543,-109,552,-102;529,-173,538,-166;507,-161,516,-154;501,-115,510,-108
+  at +4m
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=88,165 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=88,165 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=88,165 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=88,165 reach=70 keep=162,188,167,193;148,189,153,194;124,183,129,188;100,181,105,186;76,179,81,184;53,177,58,182;29,175,34,180
+]
+# ---- gleba
+[ # concrete for the pad, the towers and the silo
+  recipe @62,37 assembling-machine-2 concrete
+  when have stone-brick >= 500 and have iron-ore >= 100
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 0
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 1
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 2
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 3
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 4
+  carry iron-ore 50 in @59,37 --name steel-chest --slot 5
+  carry iron-ore 50 in @59,37 --name steel-chest --slot 6
+  at +5m
+  when have stone-brick >= 150 and have iron-ore >= 30
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 7
+  carry stone-brick 50 in @59,37 --name steel-chest --slot 8
+  carry iron-ore 30 in @59,37 --name steel-chest --slot 9
+]
+[ # rockets for the spider: two to a sulfur and a coal, two plates each
+  gleba_rk: paste out/rockets.fkp @0,0 ghosts
+  when built gleba_rk and research rocketry
+  when have sulfur >= 90
+  carry sulfur 50 in @72,35 --name steel-chest --slot 0
+  carry sulfur 40 in @72,35 --name steel-chest --slot 1
+  carry coal 50 in @74,35 --name steel-chest --slot 0
+  carry coal 40 in @74,35 --name steel-chest --slot 1
+  carry iron-plate 100 in @77,35 --name steel-chest --slot 0
+  carry iron-plate 100 in @77,35 --name steel-chest --slot 1
+  carry iron-plate 100 in @77,35 --name steel-chest --slot 2
+  carry iron-plate 60 in @77,35 --name steel-chest --slot 3
+  at +10m
+  when have sulfur >= 90
+  carry sulfur 50 in @72,35 --name steel-chest --slot 2
+  carry sulfur 40 in @72,35 --name steel-chest --slot 3
+  carry coal 50 in @74,35 --name steel-chest --slot 2
+  carry coal 40 in @74,35 --name steel-chest --slot 3
+  carry iron-plate 100 in @77,35 --name steel-chest --slot 4
+  carry iron-plate 100 in @77,35 --name steel-chest --slot 5
+  carry iron-plate 100 in @77,35 --name steel-chest --slot 6
+  carry iron-plate 60 in @77,35 --name steel-chest --slot 7
+]
+[ # ground for the wet places: fifty stone to a cell
+  recipe @66,37 assembling-machine-2 landfill
+  when have stone >= 1900
+  carry stone 50 in @69,36 --name steel-chest --slot 0
+  carry stone 50 in @69,36 --name steel-chest --slot 1
+  carry stone 50 in @69,36 --name steel-chest --slot 2
+  carry stone 50 in @69,36 --name steel-chest --slot 3
+  carry stone 50 in @69,36 --name steel-chest --slot 4
+  carry stone 50 in @69,36 --name steel-chest --slot 5
+  carry stone 50 in @69,36 --name steel-chest --slot 6
+  carry stone 50 in @69,36 --name steel-chest --slot 7
+  carry stone 50 in @69,36 --name steel-chest --slot 8
+  carry stone 50 in @69,36 --name steel-chest --slot 9
+  carry stone 50 in @69,36 --name steel-chest --slot 10
+  carry stone 50 in @69,36 --name steel-chest --slot 11
+  carry stone 50 in @69,36 --name steel-chest --slot 12
+  carry stone 50 in @69,36 --name steel-chest --slot 13
+  carry stone 50 in @69,36 --name steel-chest --slot 14
+  carry stone 50 in @69,36 --name steel-chest --slot 15
+  carry stone 50 in @69,36 --name steel-chest --slot 16
+  carry stone 50 in @69,36 --name steel-chest --slot 17
+  carry stone 50 in @69,36 --name steel-chest --slot 18
+  carry stone 50 in @69,36 --name steel-chest --slot 19
+  carry stone 50 in @69,36 --name steel-chest --slot 20
+  carry stone 50 in @69,36 --name steel-chest --slot 21
+  carry stone 50 in @69,36 --name steel-chest --slot 22
+  carry stone 50 in @69,36 --name steel-chest --slot 23
+  carry stone 50 in @69,36 --name steel-chest --slot 24
+  carry stone 50 in @69,36 --name steel-chest --slot 25
+  carry stone 50 in @69,36 --name steel-chest --slot 26
+  carry stone 50 in @69,36 --name steel-chest --slot 27
+  carry stone 50 in @69,36 --name steel-chest --slot 28
+  carry stone 50 in @69,36 --name steel-chest --slot 29
+  carry stone 50 in @69,36 --name steel-chest --slot 30
+  carry stone 50 in @69,36 --name steel-chest --slot 31
+  carry stone 50 in @69,36 --name steel-chest --slot 32
+  carry stone 50 in @69,36 --name steel-chest --slot 33
+  carry stone 50 in @69,36 --name steel-chest --slot 34
+  carry stone 50 in @69,36 --name steel-chest --slot 35
+  carry stone 50 in @69,36 --name steel-chest --slot 36
+  carry stone 50 in @69,36 --name steel-chest --slot 37
+  when made landfill >= 38
+  recipe @66,37 assembling-machine-2 landfill
+  when have stone >= 1900
+  carry stone 50 in @69,36 --name steel-chest --slot 38
+  carry stone 50 in @69,36 --name steel-chest --slot 39
+  carry stone 50 in @69,36 --name steel-chest --slot 40
+  carry stone 50 in @69,36 --name steel-chest --slot 41
+  carry stone 50 in @69,36 --name steel-chest --slot 42
+  carry stone 50 in @69,36 --name steel-chest --slot 43
+  carry stone 50 in @69,36 --name steel-chest --slot 44
+  carry stone 50 in @69,36 --name steel-chest --slot 45
+  carry stone 50 in @69,36 --name steel-chest --slot 46
+  carry stone 50 in @69,36 --name steel-chest --slot 47
+  carry stone 50 in @69,36 --name steel-chest --slot 0
+  carry stone 50 in @69,36 --name steel-chest --slot 1
+  carry stone 50 in @69,36 --name steel-chest --slot 2
+  carry stone 50 in @69,36 --name steel-chest --slot 3
+  carry stone 50 in @69,36 --name steel-chest --slot 4
+  carry stone 50 in @69,36 --name steel-chest --slot 5
+  carry stone 50 in @69,36 --name steel-chest --slot 6
+  carry stone 50 in @69,36 --name steel-chest --slot 7
+  carry stone 50 in @69,36 --name steel-chest --slot 8
+  carry stone 50 in @69,36 --name steel-chest --slot 9
+  carry stone 50 in @69,36 --name steel-chest --slot 10
+  carry stone 50 in @69,36 --name steel-chest --slot 11
+  carry stone 50 in @69,36 --name steel-chest --slot 12
+  carry stone 50 in @69,36 --name steel-chest --slot 13
+  carry stone 50 in @69,36 --name steel-chest --slot 14
+  carry stone 50 in @69,36 --name steel-chest --slot 15
+  carry stone 50 in @69,36 --name steel-chest --slot 16
+  carry stone 50 in @69,36 --name steel-chest --slot 17
+  carry stone 50 in @69,36 --name steel-chest --slot 18
+  carry stone 50 in @69,36 --name steel-chest --slot 19
+  carry stone 50 in @69,36 --name steel-chest --slot 20
+  carry stone 50 in @69,36 --name steel-chest --slot 21
+  carry stone 50 in @69,36 --name steel-chest --slot 22
+  carry stone 50 in @69,36 --name steel-chest --slot 23
+  carry stone 50 in @69,36 --name steel-chest --slot 24
+  carry stone 50 in @69,36 --name steel-chest --slot 25
+  carry stone 50 in @69,36 --name steel-chest --slot 26
+  carry stone 50 in @69,36 --name steel-chest --slot 27
+  when made landfill >= 76
+  recipe @66,37 assembling-machine-2 landfill
+  when have stone >= 1900
+  carry stone 50 in @69,36 --name steel-chest --slot 28
+  carry stone 50 in @69,36 --name steel-chest --slot 29
+  carry stone 50 in @69,36 --name steel-chest --slot 30
+  carry stone 50 in @69,36 --name steel-chest --slot 31
+  carry stone 50 in @69,36 --name steel-chest --slot 32
+  carry stone 50 in @69,36 --name steel-chest --slot 33
+  carry stone 50 in @69,36 --name steel-chest --slot 34
+  carry stone 50 in @69,36 --name steel-chest --slot 35
+  carry stone 50 in @69,36 --name steel-chest --slot 36
+  carry stone 50 in @69,36 --name steel-chest --slot 37
+  carry stone 50 in @69,36 --name steel-chest --slot 38
+  carry stone 50 in @69,36 --name steel-chest --slot 39
+  carry stone 50 in @69,36 --name steel-chest --slot 40
+  carry stone 50 in @69,36 --name steel-chest --slot 41
+  carry stone 50 in @69,36 --name steel-chest --slot 42
+  carry stone 50 in @69,36 --name steel-chest --slot 43
+  carry stone 50 in @69,36 --name steel-chest --slot 44
+  carry stone 50 in @69,36 --name steel-chest --slot 45
+  carry stone 50 in @69,36 --name steel-chest --slot 46
+  carry stone 50 in @69,36 --name steel-chest --slot 47
+  carry stone 50 in @69,36 --name steel-chest --slot 0
+  carry stone 50 in @69,36 --name steel-chest --slot 1
+  carry stone 50 in @69,36 --name steel-chest --slot 2
+  carry stone 50 in @69,36 --name steel-chest --slot 3
+  carry stone 50 in @69,36 --name steel-chest --slot 4
+  carry stone 50 in @69,36 --name steel-chest --slot 5
+  carry stone 50 in @69,36 --name steel-chest --slot 6
+  carry stone 50 in @69,36 --name steel-chest --slot 7
+  carry stone 50 in @69,36 --name steel-chest --slot 8
+  carry stone 50 in @69,36 --name steel-chest --slot 9
+  carry stone 50 in @69,36 --name steel-chest --slot 10
+  carry stone 50 in @69,36 --name steel-chest --slot 11
+  carry stone 50 in @69,36 --name steel-chest --slot 12
+  carry stone 50 in @69,36 --name steel-chest --slot 13
+  carry stone 50 in @69,36 --name steel-chest --slot 14
+  carry stone 50 in @69,36 --name steel-chest --slot 15
+  carry stone 50 in @69,36 --name steel-chest --slot 16
+  carry stone 50 in @69,36 --name steel-chest --slot 17
+  when made landfill >= 114
+  recipe @66,37 assembling-machine-2 landfill
+  when have stone >= 1900
+  carry stone 50 in @69,36 --name steel-chest --slot 18
+  carry stone 50 in @69,36 --name steel-chest --slot 19
+  carry stone 50 in @69,36 --name steel-chest --slot 20
+  carry stone 50 in @69,36 --name steel-chest --slot 21
+  carry stone 50 in @69,36 --name steel-chest --slot 22
+  carry stone 50 in @69,36 --name steel-chest --slot 23
+  carry stone 50 in @69,36 --name steel-chest --slot 24
+  carry stone 50 in @69,36 --name steel-chest --slot 25
+  carry stone 50 in @69,36 --name steel-chest --slot 26
+  carry stone 50 in @69,36 --name steel-chest --slot 27
+  carry stone 50 in @69,36 --name steel-chest --slot 28
+  carry stone 50 in @69,36 --name steel-chest --slot 29
+  carry stone 50 in @69,36 --name steel-chest --slot 30
+  carry stone 50 in @69,36 --name steel-chest --slot 31
+  carry stone 50 in @69,36 --name steel-chest --slot 32
+  carry stone 50 in @69,36 --name steel-chest --slot 33
+  carry stone 50 in @69,36 --name steel-chest --slot 34
+  carry stone 50 in @69,36 --name steel-chest --slot 35
+  carry stone 50 in @69,36 --name steel-chest --slot 36
+  carry stone 50 in @69,36 --name steel-chest --slot 37
+  carry stone 50 in @69,36 --name steel-chest --slot 38
+  carry stone 50 in @69,36 --name steel-chest --slot 39
+  carry stone 50 in @69,36 --name steel-chest --slot 40
+  carry stone 50 in @69,36 --name steel-chest --slot 41
+  carry stone 50 in @69,36 --name steel-chest --slot 42
+  carry stone 50 in @69,36 --name steel-chest --slot 43
+  carry stone 50 in @69,36 --name steel-chest --slot 44
+  carry stone 50 in @69,36 --name steel-chest --slot 45
+  carry stone 50 in @69,36 --name steel-chest --slot 46
+  carry stone 50 in @69,36 --name steel-chest --slot 47
+  carry stone 50 in @69,36 --name steel-chest --slot 0
+  carry stone 50 in @69,36 --name steel-chest --slot 1
+  carry stone 50 in @69,36 --name steel-chest --slot 2
+  carry stone 50 in @69,36 --name steel-chest --slot 3
+  carry stone 50 in @69,36 --name steel-chest --slot 4
+  carry stone 50 in @69,36 --name steel-chest --slot 5
+  carry stone 50 in @69,36 --name steel-chest --slot 6
+  carry stone 50 in @69,36 --name steel-chest --slot 7
+  when made landfill >= 152
+  recipe @66,37 assembling-machine-2 landfill
+  when have stone >= 1900
+  carry stone 50 in @69,36 --name steel-chest --slot 8
+  carry stone 50 in @69,36 --name steel-chest --slot 9
+  carry stone 50 in @69,36 --name steel-chest --slot 10
+  carry stone 50 in @69,36 --name steel-chest --slot 11
+  carry stone 50 in @69,36 --name steel-chest --slot 12
+  carry stone 50 in @69,36 --name steel-chest --slot 13
+  carry stone 50 in @69,36 --name steel-chest --slot 14
+  carry stone 50 in @69,36 --name steel-chest --slot 15
+  carry stone 50 in @69,36 --name steel-chest --slot 16
+  carry stone 50 in @69,36 --name steel-chest --slot 17
+  carry stone 50 in @69,36 --name steel-chest --slot 18
+  carry stone 50 in @69,36 --name steel-chest --slot 19
+  carry stone 50 in @69,36 --name steel-chest --slot 20
+  carry stone 50 in @69,36 --name steel-chest --slot 21
+  carry stone 50 in @69,36 --name steel-chest --slot 22
+  carry stone 50 in @69,36 --name steel-chest --slot 23
+  carry stone 50 in @69,36 --name steel-chest --slot 24
+  carry stone 50 in @69,36 --name steel-chest --slot 25
+  carry stone 50 in @69,36 --name steel-chest --slot 26
+  carry stone 50 in @69,36 --name steel-chest --slot 27
+  carry stone 50 in @69,36 --name steel-chest --slot 28
+  carry stone 50 in @69,36 --name steel-chest --slot 29
+  carry stone 50 in @69,36 --name steel-chest --slot 30
+  carry stone 50 in @69,36 --name steel-chest --slot 31
+  carry stone 50 in @69,36 --name steel-chest --slot 32
+  carry stone 50 in @69,36 --name steel-chest --slot 33
+  carry stone 50 in @69,36 --name steel-chest --slot 34
+  carry stone 50 in @69,36 --name steel-chest --slot 35
+  carry stone 50 in @69,36 --name steel-chest --slot 36
+  carry stone 50 in @69,36 --name steel-chest --slot 37
+  carry stone 50 in @69,36 --name steel-chest --slot 38
+  carry stone 50 in @69,36 --name steel-chest --slot 39
+  carry stone 50 in @69,36 --name steel-chest --slot 40
+  carry stone 50 in @69,36 --name steel-chest --slot 41
+  carry stone 50 in @69,36 --name steel-chest --slot 42
+  carry stone 50 in @69,36 --name steel-chest --slot 43
+  carry stone 50 in @69,36 --name steel-chest --slot 44
+  carry stone 50 in @69,36 --name steel-chest --slot 45
+]
+[ # bench c
+  recipe @286,194 assembling-machine-2 cargo-landing-pad
+  when have steel-plate >= 25
+  carry steel-plate 25 in @289,193 --name steel-chest --slot 0
+  when have processing-unit >= 10
+  carry processing-unit 10 in @289,194 --name steel-chest --slot 0
+  when have concrete >= 200
+  carry concrete 100 in @289,195 --name steel-chest --slot 0
+  carry concrete 100 in @289,195 --name steel-chest --slot 1
+  when made cargo-landing-pad >= 4
+  recipe @286,194 assembling-machine-2 boiler
+  when have pipe >= 24
+  carry pipe 24 in @289,193 --name steel-chest --slot 1
+  when have stone-furnace >= 6
+  carry stone-furnace 6 in @289,194 --name steel-chest --slot 1
+  when made boiler >= 10
+  recipe @286,194 assembling-machine-2 heat-pipe
+  when have copper-plate >= 360
+  carry copper-plate 100 in @289,193 --name steel-chest --slot 2
+  carry copper-plate 100 in @289,193 --name steel-chest --slot 3
+  carry copper-plate 100 in @289,193 --name steel-chest --slot 4
+  carry copper-plate 60 in @289,193 --name steel-chest --slot 5
+  when have steel-plate >= 180
+  carry steel-plate 100 in @289,194 --name steel-chest --slot 2
+  carry steel-plate 80 in @289,194 --name steel-chest --slot 3
+  when made heat-pipe >= 24
+  recipe @286,194 assembling-machine-2 burner-inserter
+  when have iron-plate >= 1
+  carry iron-plate 1 in @289,193 --name steel-chest --slot 6
+  when have iron-gear-wheel >= 1
+  carry iron-gear-wheel 1 in @289,194 --name steel-chest --slot 4
+  when made burner-inserter >= 1
+  when research heating-tower      # opened by the first copper stromatolite the spider picks: the ship waits over Nauvis for them
+  recipe @286,194 assembling-machine-2 heating-tower
+  when have boiler >= 6
+  carry boiler 6 in @289,193 --name steel-chest --slot 7
+  when have heat-pipe >= 15
+  carry heat-pipe 15 in @289,194 --name steel-chest --slot 5
+  when have concrete >= 60
+  carry concrete 60 in @289,195 --name steel-chest --slot 2
+]
+[ # bench b
+  recipe @286,190 assembling-machine-2 requester-chest
+  when have steel-chest >= 7
+  carry steel-chest 7 in @289,189 --name steel-chest --slot 0
+  when have electronic-circuit >= 21
+  carry electronic-circuit 21 in @289,190 --name steel-chest --slot 0
+  when have advanced-circuit >= 7
+  carry advanced-circuit 7 in @289,191 --name steel-chest --slot 0
+  when made requester-chest >= 62
+  recipe @286,190 assembling-machine-2 requester-chest
+  when have steel-chest >= 7
+  carry steel-chest 7 in @289,189 --name steel-chest --slot 1
+  when have electronic-circuit >= 21
+  carry electronic-circuit 21 in @289,190 --name steel-chest --slot 1
+  when have advanced-circuit >= 7
+  carry advanced-circuit 7 in @289,191 --name steel-chest --slot 1
+  when made requester-chest >= 69
+  recipe @286,190 assembling-machine-2 storage-chest
+  when have steel-chest >= 4
+  carry steel-chest 4 in @289,189 --name steel-chest --slot 2
+  when have electronic-circuit >= 12
+  carry electronic-circuit 12 in @289,190 --name steel-chest --slot 2
+  when have advanced-circuit >= 4
+  carry advanced-circuit 4 in @289,191 --name steel-chest --slot 2
+  when made storage-chest >= 14
+  recipe @286,190 assembling-machine-2 solar-panel
+  when have copper-plate >= 55
+  carry copper-plate 55 in @289,189 --name steel-chest --slot 3
+  when have steel-plate >= 55
+  carry steel-plate 55 in @289,190 --name steel-chest --slot 3
+  when have electronic-circuit >= 165
+  carry electronic-circuit 165 in @289,191 --name steel-chest --slot 3
+  when made solar-panel >= 68
+  recipe @286,190 assembling-machine-2 heat-exchanger
+  when have copper-plate >= 200
+  carry copper-plate 100 in @289,189 --name steel-chest --slot 4
+  carry copper-plate 100 in @289,189 --name steel-chest --slot 5
+  when have steel-plate >= 20
+  carry steel-plate 20 in @289,190 --name steel-chest --slot 4
+  when have pipe >= 20
+  carry pipe 20 in @289,191 --name steel-chest --slot 4
+  when made heat-exchanger >= 5
+  recipe @286,190 assembling-machine-2 steam-turbine
+  when have copper-plate >= 200
+  carry copper-plate 100 in @289,189 --name steel-chest --slot 6
+  carry copper-plate 100 in @289,189 --name steel-chest --slot 7
+  when have iron-gear-wheel >= 200
+  carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 5
+  carry iron-gear-wheel 100 in @289,190 --name steel-chest --slot 6
+  when have pipe >= 80
+  carry pipe 80 in @289,191 --name steel-chest --slot 5
+  when made steam-turbine >= 21
+  when research productivity-module
+  recipe @286,190 assembling-machine-2 productivity-module
+  when have advanced-circuit >= 40
+  carry advanced-circuit 40 in @289,189 --name steel-chest --slot 8
+  when have electronic-circuit >= 40
+  carry electronic-circuit 40 in @289,190 --name steel-chest --slot 7
+  when made productivity-module >= 8
+  recipe @286,190 assembling-machine-2 repair-pack
+  when have iron-gear-wheel >= 400
+  carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 9
+  carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 10
+  carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 11
+  carry iron-gear-wheel 100 in @289,189 --name steel-chest --slot 12
+  when have electronic-circuit >= 400
+  carry electronic-circuit 200 in @289,190 --name steel-chest --slot 8
+  carry electronic-circuit 200 in @289,190 --name steel-chest --slot 9
+]
+[ when research planet-discovery-gleba
+  game --file out/cargo_gleba.lua hub=swallow trip=1
+  game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:loaded,firearm-magazine>1600,ice>100 fulgora:spidertron>0,keeps gleba:quiet>36000
+  game --file spider.lua go -5,-3 unit=spider-f
+  game --file spider.lua trash unrequested=yes unit=spider-f
+  at +1h
+  game --file spider.lua trash unrequested=no unit=spider-f
+  gleba_foldg: game --file spider.lua list
+  at +25m
+  gleba_lateg: game --file spider.lua list
+  when arrived spider-g              # up, over and down again: the three beats at the plan's end see to it
+  paste out/gleba_mark.fkp @0,0 ghosts
+  game --file out/cargo_gleba.lua hub=swallow trip=0
+  game --file spider.lua drop platform=swallow x=-104 y=-280 spiders=0 cargo-landing-pad=1 roboport=1 solar-panel=11 storage-chest=4 medium-electric-pole=22 requester-chest=4 inserter=5 assembling-machine-2=1 passive-provider-chest=1
+  game --file spider.lua drop platform=swallow x=-100 y=-286 spiders=0 rocket=100
+  at +30s
+  game --file spider.lua empty x=-102 y=-286 radius=12 unit=spider-g
+  at +40s
+  gleba_yard1g: paste ../spine/out/gleba_yard.fkp @0,0 ghosts on gleba
+  game --file spider.lua go -94,-286 unit=spider-g
+  at +2m
+  game --file spider.lua go -76,-284 unit=spider-g      # the east side of the yard, out of reach from where it stood
+  when built gleba_yard1g
+  carry logistic-robot 10 in @-70,-285 --name roboport on gleba
+  # it cannot ride armed, and only a port's robots fill its launchers: ten of its own go into the store, and the port sends for them
+  game --file spider.lua requests construction-robot=0:40 unit=spider-g
+  request @-70,-285 roboport construction-robot=10 on gleba
+  game --file spider.lua trash rocket unit=spider-g
+  at +2m
+  game --file spider.lua requests rocket=drop trash=no unit=spider-g      # or it throws out what they load
+  game --file ../spine/lua/launchers.lua rocket 25              # and it shoots by itself what comes within 36 cells, nests too
+  game --file out/cargo_gleba.lua pad=-84,-278 trip=2
+  game --file out/cargo_gleba.lua hub=swallow trip=2
+  game --file lua/route.lua name=swallow home=firearm-magazine<1000 nauvis:loaded,firearm-magazine>1600,ice>100 gleba:quiet>60
+  gleba_heat1g: paste ../spine/out/gleba_heat.fkp @0,0 ghosts on gleba          # before any more ports: the yard's panels feed one, and with six on them no robot flew
+  at +6m      # ten robots of the yard's load its launchers first: at two minutes it walked off empty and died
+  # a planet's first techs are the first of each wild thing picked, in this order; the fruit lies till it is spoilage, which the farm towers and the
+  # first nutrients are made of
+  game --file spider.lua go -70,-300 -60,-275 -20,-262 12,-250 unit=spider-g
+  at +5s
+  when arrived spider-g
+  game --file ../spine/lua/pick.lua gleba 16,-247 iron-stromatolite
+  at +2m
+  game --file spider.lua go 12,-212 unit=spider-g
+  at +5s
+  when arrived spider-g
+  game --file ../spine/lua/pick.lua gleba 12,-212 jellystem most=27
+  at +2m
+  game --file spider.lua go 12,-250 -20,-262 -60,-275 -100,-300 -105,-312 unit=spider-g
+  at +5s
+  when arrived spider-g
+  game --file ../spine/lua/pick.lua gleba -105,-314 copper-stromatolite cuttlepop
+  at +2m
+  game --file spider.lua go -90,-300 unit=spider-g
+  at +5s
+  when arrived spider-g
+  game --file ../spine/lua/pick.lua gleba -84,-316 yumako-tree
+  at +2m
+  game --file spider.lua trash yumako jellynut spoilage iron-ore copper-ore stone unit=spider-g
+  game --file spider.lua go -76,-284 unit=spider-g
+  at +2m
+  when built gleba_heat1g                      # the rockets come on the same trip as the heat
+  at +10m                                # and it is warm by then
+  # the nests between the works and the yumako field, before anything is built there. A rocket flies 36 cells and what comes out reaches 25 at most:
+  # it stands 33 off each and lets them come. With thirty rockets, 17 cells from one, it died
+  game --file ../spine/lua/launchers.lua rocket 40
+  at +4m
+  game --file spider.lua go -100,-300 -98,-328 unit=spider-g
+  at +5s
+  when arrived spider-g
+  at +90s
+  game --file spider.lua go -100,-338 -118,-376 -125,-397 unit=spider-g
+  at +5s
+  when arrived spider-g
+  at +90s
+  game --file spider.lua go -130,-380 -100,-338 -100,-300 -76,-284 unit=spider-g
+  # the works first, down to the choppers, and only then what bears: fruit rots in an hour, and the towers pick the wild trees on their plots, some
+  # eight hundred fruit, the moment they have power. Those give the first seeds
+  game --file ../spine/out/gleba_fill.lua clear
+  at +4m
+  game --file ../spine/out/gleba_fill.lua
+  at +2m
+  gleba_works1g: paste out/gleba.fkp @0,0 ghosts on gleba
+  game --file out/cargo_gleba.lua pad=-84,-278 trip=3
+  game --file out/cargo_gleba.lua hub=swallow trip=3
+  # both fields on their own soil: ports and poles, then ground under the belts, then the belts
+  gleba_jports1g: paste ../spine/out/gleba_jelly_ports.fkp @0,0 ghosts on gleba
+  gleba_yports1g: paste ../spine/out/gleba_yumako_ports.fkp @0,0 ghosts on gleba
+  when built gleba_jports1g and built gleba_yports1g
+  game --file ../spine/out/gleba_jelly_fill.lua clear
+  game --file ../spine/out/gleba_yumako_fill.lua clear
+  at +4m
+  game --file ../spine/out/gleba_jelly_fill.lua
+  game --file ../spine/out/gleba_yumako_fill.lua
+  when built gleba_works1g
+  gleba_mods1g: paste out/mods_gleba.fkp @0,0 ghosts on gleba
+  paste out/guard_gleba.fkp @0,0 ghosts on gleba         # turrets round the loop, before the first egg
+  game --file ../spine/lua/arm.lua surface=gleba -88,-294,-56,-282 firearm-magazine=10
+  carry spoilage 100 in @-57,-285 --name assembling-machine-2 on gleba      # by hand once: the chest that feeds it comes with the chambers
+  at +6m
+  gleba_jelly1g: paste ../spine/out/gleba_jelly.fkp @0,0 ghosts on gleba
+  gleba_yumako1g: paste ../spine/out/gleba_yumako.fkp @0,0 ghosts on gleba
+  when built gleba_jelly1g and built gleba_yumako1g      # the towers last: with three hundred belts still to come they had picked the wild trees, and every seed rotted in its fruit
+  gleba_jpick1g: paste ../spine/out/gleba_jelly_tower.fkp @0,0 ghosts on gleba
+  gleba_ypick1g: paste ../spine/out/gleba_yumako_tower.fkp @0,0 ghosts on gleba
+  when built gleba_jpick1g and built gleba_ypick1g
+  when research biochamber               # the first ten nutrients
+  at +40m                                # fruit runs, seeds go back to the fields; nothing here has a clock running before the first egg
+  # eggs last a quarter of an hour: one nest, straight home, and the chambers
+  game --file ../spine/lua/launchers.lua rocket 40
+  at +4m
+  game --file spider.lua go -60,-275 -20,-262 12,-300 12,-330 24,-432 unit=spider-g
+  at +5s
+  when arrived spider-g
+  at +30s
+  game --file spider.lua go 24,-450 unit=spider-g
+  at +5s
+  when arrived spider-g
+  at +10s
+  game --file ../spine/lua/pick.lua gleba 24,-467 item-on-ground
+  at +20s
+  game --file spider.lua go 24,-432 12,-330 12,-300 -20,-262 -60,-275 -76,-284 unit=spider-g
+  at +5s
+  when arrived spider-g
+  game --file spider.lua trash pentapod-egg unit=spider-g
+  gleba_first1g: paste ../spine/out/gleba_first.fkp @0,0 ghosts on gleba        # bioflux, the maker of nutrients, a breeder of eggs; the rest lives on them
+  when built gleba_first1g
+  gleba_more1g: paste ../spine/out/gleba_more.fkp @0,0 ghosts on gleba
+  when built gleba_more1g
+  at +10m                                                # chambers for choppers give half as many seeds again
+  decon -74,-297,-74,-297 on gleba
+  decon -66,-297,-66,-297 on gleba
+  at +1m
+  gleba_chop1g: paste ../spine/out/gleba_chop.fkp @0,0 ghosts on gleba
+  game --file ../spine/lua/launchers.lua rocket 40
+  at +4m
+  game --file spider.lua go -126,-276 -120,-214 unit=spider-g      # the nests west and east of the works, a minute or two for each
+  at +2m
+  game --file spider.lua go -126,-276 -200,-276 -265,-276 unit=spider-g
+  at +2m
+  game --file spider.lua go -126,-276 -90,-290 -60,-275 -20,-262 40,-170 60,-140 unit=spider-g
+  at +2m
+  game --file spider.lua go 12,-250 -20,-262 -60,-275 -76,-284 unit=spider-g
+  when research agricultural-science-pack                # twenty-five bioflux
+  at +10m
+  gleba_cells1g: paste ../spine/out/gleba_cells.fkp @0,0 ghosts on gleba
+  when built gleba_cells1g
+  game --file out/cargo_gleba.lua pad=-84,-278 trip=4
+  game --file out/cargo_gleba.lua hub=swallow trip=4
+  gleba_silo1g: paste ../spine/out/gleba_silo.fkp @0,0 ghosts on gleba
+  when built gleba_silo1g
+  decon -76,-274,-73,-272 on gleba              # the silo's maker: left standing, it hoards the rockets' parts for a second one
+  decon -72,-273,-72,-272 on gleba
+  game --file out/cargo_gleba.lua pad=-84,-278 trip=keep
+  game --file out/cargo_gleba.lua hub=swallow trip=0
+  game --file out/cargo_gleba.lua hub=swallow trip=keep as=gleba
+  game --file ../spine/out/cargo_nauvis.lua hub=swallow trip=gleba as=home3
+  game --file lua/route.lua name=swallow home=firearm-magazine<500 nauvis:firearm-magazine>1100,ice>100,low-density-structure>60,processing-unit>60 vulcanus:metallurgic-science-pack>600,quiet>60,ice>100 fulgora:electromagnetic-science-pack>300,quiet>60 gleba:agricultural-science-pack>450
+  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 foundry=5 calcite=1000 electromagnetic-plant=26 carbon-fiber=100
+  sv_gleba: save gleba
+]
+# ---- m10
+[ # carriers: eighty were all in the air once the yard asked too. The robot works by M6 makes six a minute when its hand may go on
+  game --file ../spine/lua/limit.lua 218,188 100
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @302,172 --name roboport
+  at +2m
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @240,115 --name roboport
+  at +2m
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @195,-28 --name roboport
+  at +2m
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @232,18 --name roboport
+  at +2m
+  when have logistic-robot >= 50
+  carry logistic-robot 50 in @278,-24 --name roboport
+]
+[ # a hundred and twenty provider chests more: the shop, the purple and yellow works and Aquilo take them
+  when have advanced-circuit >= 100 and have electronic-circuit >= 200
+  carry advanced-circuit 60 in @109,16 --name iron-chest --slot 0
+  at +3m
+  carry electronic-circuit 180 in @109,16 --name iron-chest --slot 1
+  at +20m
+  when have advanced-circuit >= 100 and have electronic-circuit >= 200
+  carry advanced-circuit 60 in @109,16 --name iron-chest --slot 2
+  at +3m
+  carry electronic-circuit 180 in @109,16 --name iron-chest --slot 3
+]
+[ # far coal for the mall's steel, whose pit is dug out by hour 17, and more steel for the robots (make_coalturn2.py)
+  decon 163,57,164,58
+  at +15s
+  paste out/coal_turn2.fkp @0,0 ghosts force
+  paste out/steel_taps.fkp @0,0 ghosts
+]
+game --file ../spine/lua/limit.lua 303,185 6000      # platform floor: the far makers stood at 1,100
+game --file ../spine/lua/limit.lua 304,185 6000
+[ # refineries, tanks and what else nobody makes yet, on the yard's second bench
+  recipe @286,190 assembling-machine-2 oil-refinery
+  when have steel-plate >= 90
+  carry steel-plate 90 in @289,189 --name steel-chest --slot 13
+  when have iron-gear-wheel >= 60
+  carry iron-gear-wheel 60 in @289,190 --name steel-chest --slot 10
+  when have electronic-circuit >= 60
+  carry electronic-circuit 60 in @289,190 --name steel-chest --slot 11
+  when have pipe >= 60
+  carry pipe 60 in @289,191 --name steel-chest --slot 6
+  when have stone-brick >= 60
+  carry stone-brick 60 in @289,191 --name steel-chest --slot 7
+  when made oil-refinery >= 6
+  recipe @286,190 assembling-machine-2 storage-tank
+  when have iron-plate >= 40
+  carry iron-plate 40 in @289,189 --name steel-chest --slot 14
+  when have steel-plate >= 10
+  carry steel-plate 10 in @289,190 --name steel-chest --slot 12
+  when made storage-tank >= 2
+  recipe @286,190 assembling-machine-2 offshore-pump
+  when have iron-gear-wheel >= 2
+  carry iron-gear-wheel 2 in @289,189 --name steel-chest --slot 15
+  when have pipe >= 3
+  carry pipe 3 in @289,190 --name steel-chest --slot 13
+  when made offshore-pump >= 5
+  recipe @286,190 assembling-machine-2 boiler
+  when have pipe >= 8
+  carry pipe 8 in @289,189 --name steel-chest --slot 16
+  when have stone-furnace >= 2
+  carry stone-furnace 2 in @289,190 --name steel-chest --slot 14
+  when made boiler >= 12
+  recipe @286,190 assembling-machine-2 buffer-chest
+  when have steel-chest >= 6
+  carry steel-chest 6 in @289,189 --name steel-chest --slot 17
+  when have electronic-circuit >= 18
+  carry electronic-circuit 18 in @289,190 --name steel-chest --slot 15
+  when have advanced-circuit >= 6
+  carry advanced-circuit 6 in @289,191 --name steel-chest --slot 8
+  when made buffer-chest >= 6
+  recipe @286,190 assembling-machine-2 barrel
+  when have steel-plate >= 14
+  carry steel-plate 14 in @289,189 --name steel-chest --slot 18
+  when made barrel >= 24
+  m10_hb: paste out/heavybarrel.fkp @0,0 ghosts      # the first heavy oil goes to the coal in barrels
+  when built m10_hb
+  carry barrel 10 in @278,117 --name steel-chest --slot 0
+]
+[ # three silos, one after the other, where the first was made
+  recipe @66,37 assembling-machine-2 rocket-silo
+  recipe @62,37 assembling-machine-2 concrete
+  when have stone-brick >= 250
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 10
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 11
+  carry stone-brick 50 in @59,37 --name steel-chest --slot 12
+  when have iron-ore >= 50
+  carry iron-ore 50 in @59,37 --name steel-chest --slot 13
+  when have stone-brick >= 250
+  carry stone-brick 100 in @69,33 --name steel-chest --slot 0
+  carry stone-brick 100 in @69,33 --name steel-chest --slot 1
+  carry stone-brick 50 in @69,33 --name steel-chest --slot 2
+  when have iron-ore >= 50
+  carry iron-ore 50 in @69,33 --name steel-chest --slot 3
+  when have steel-plate >= 500
+  carry steel-plate 100 in @69,36 --name steel-chest --slot 46
+  carry steel-plate 100 in @69,36 --name steel-chest --slot 47
+  carry steel-plate 100 in @69,36 --name steel-chest --slot 0
+  carry steel-plate 100 in @69,36 --name steel-chest --slot 1
+  carry steel-plate 100 in @69,36 --name steel-chest --slot 2
+  at +2m
+  when have steel-plate >= 500
+  carry steel-plate 100 in @69,37 --name steel-chest --slot 0
+  carry steel-plate 100 in @69,37 --name steel-chest --slot 1
+  carry steel-plate 100 in @69,37 --name steel-chest --slot 2
+  carry steel-plate 100 in @69,37 --name steel-chest --slot 3
+  carry steel-plate 100 in @69,37 --name steel-chest --slot 4
+  when have processing-unit >= 200
+  carry processing-unit 100 in @69,37 --name steel-chest --slot 5
+  carry processing-unit 100 in @69,37 --name steel-chest --slot 6
+  when have pipe >= 100
+  carry pipe 100 in @69,38 --name steel-chest --slot 0
+  when have electric-engine-unit >= 200
+  carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 1
+  carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 2
+  carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 3
+  carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 4
+  when made rocket-silo >= 2
+  recipe @66,37 assembling-machine-2 rocket-silo
+  recipe @62,37 assembling-machine-2 concrete
+  when have stone-brick >= 250
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 14
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 15
+  carry stone-brick 50 in @59,37 --name steel-chest --slot 16
+  when have iron-ore >= 50
+  carry iron-ore 50 in @59,37 --name steel-chest --slot 17
+  when have stone-brick >= 250
+  carry stone-brick 100 in @69,33 --name steel-chest --slot 4
+  carry stone-brick 100 in @69,33 --name steel-chest --slot 5
+  carry stone-brick 50 in @69,33 --name steel-chest --slot 6
+  when have iron-ore >= 50
+  carry iron-ore 50 in @69,33 --name steel-chest --slot 7
+  when have steel-plate >= 500
+  carry steel-plate 100 in @69,36 --name steel-chest --slot 3
+  carry steel-plate 100 in @69,36 --name steel-chest --slot 4
+  carry steel-plate 100 in @69,36 --name steel-chest --slot 5
+  carry steel-plate 100 in @69,36 --name steel-chest --slot 6
+  carry steel-plate 100 in @69,36 --name steel-chest --slot 7
+  at +2m
+  when have steel-plate >= 500
+  carry steel-plate 100 in @69,37 --name steel-chest --slot 7
+  carry steel-plate 100 in @69,37 --name steel-chest --slot 8
+  carry steel-plate 100 in @69,37 --name steel-chest --slot 9
+  carry steel-plate 100 in @69,37 --name steel-chest --slot 10
+  carry steel-plate 100 in @69,37 --name steel-chest --slot 11
+  when have processing-unit >= 200
+  carry processing-unit 100 in @69,37 --name steel-chest --slot 12
+  carry processing-unit 100 in @69,37 --name steel-chest --slot 13
+  when have pipe >= 100
+  carry pipe 100 in @69,38 --name steel-chest --slot 5
+  when have electric-engine-unit >= 200
+  carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 6
+  carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 7
+  carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 8
+  carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 9
+  when made rocket-silo >= 3
+  recipe @66,37 assembling-machine-2 rocket-silo
+  recipe @62,37 assembling-machine-2 concrete
+  when have stone-brick >= 250
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 18
+  carry stone-brick 100 in @59,37 --name steel-chest --slot 19
+  carry stone-brick 50 in @59,37 --name steel-chest --slot 20
+  when have iron-ore >= 50
+  carry iron-ore 50 in @59,37 --name steel-chest --slot 21
+  when have stone-brick >= 250
+  carry stone-brick 100 in @69,33 --name steel-chest --slot 8
+  carry stone-brick 100 in @69,33 --name steel-chest --slot 9
+  carry stone-brick 50 in @69,33 --name steel-chest --slot 10
+  when have iron-ore >= 50
+  carry iron-ore 50 in @69,33 --name steel-chest --slot 11
+  when have steel-plate >= 500
+  carry steel-plate 100 in @69,36 --name steel-chest --slot 8
+  carry steel-plate 100 in @69,36 --name steel-chest --slot 9
+  carry steel-plate 100 in @69,36 --name steel-chest --slot 10
+  carry steel-plate 100 in @69,36 --name steel-chest --slot 11
+  carry steel-plate 100 in @69,36 --name steel-chest --slot 12
+  at +2m
+  when have steel-plate >= 500
+  carry steel-plate 100 in @69,37 --name steel-chest --slot 14
+  carry steel-plate 100 in @69,37 --name steel-chest --slot 15
+  carry steel-plate 100 in @69,37 --name steel-chest --slot 16
+  carry steel-plate 100 in @69,37 --name steel-chest --slot 17
+  carry steel-plate 100 in @69,37 --name steel-chest --slot 18
+  when have processing-unit >= 200
+  carry processing-unit 100 in @69,37 --name steel-chest --slot 19
+  carry processing-unit 100 in @69,37 --name steel-chest --slot 20
+  when have pipe >= 100
+  carry pipe 100 in @69,38 --name steel-chest --slot 10
+  when have electric-engine-unit >= 200
+  carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 11
+  carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 12
+  carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 13
+  carry electric-engine-unit 50 in @69,38 --name steel-chest --slot 14
+  when made rocket-silo >= 4
+  recipe @66,37 assembling-machine-2 asteroid-collector
+]
+[ # the ground: two ports, a strike on the nests by the lake, the others and their guards
+  m10_p1: paste out/m10a_frame.fkp @0,0 ghosts
+  m10_p2: paste out/m10a_ports.fkp @0,0 ghosts
+  at +12m
+  when made buffer-chest >= 6
+  m10_p3: paste out/front_north.fkp @0,0 ghosts force      # turrets, rounds and robots lie ready there (make_front.py)
+  when built m10_p3
+  at +10m
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=296,-156 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=296,-156 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=296,-156 reach=70 keep=285,-84,294,-77;363,-156,372,-149;299,-159,308,-152;261,-157,270,-150;315,-168,324,-161;359,-197,368,-190;369,-215,378,-208
+  at +4m
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=296,-156 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=296,-156 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=296,-156 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=296,-156 reach=70 keep=285,-84,294,-77;363,-156,372,-149;299,-159,308,-152;261,-157,270,-150;315,-168,324,-161;359,-197,368,-190;369,-215,378,-208
+  at +4m
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=344,-178 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=344,-178 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=344,-178 reach=70 keep=363,-156,372,-149;391,-171,400,-164;421,-151,430,-144;379,-129,388,-122;299,-159,308,-152;315,-168,324,-161;359,-197,368,-190;369,-215,378,-208
+  at +4m
+  when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+  game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=344,-178 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=344,-178 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+  at +1m
+  game --file lua/creep.lua go port=344,-178 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+  at +3m
+  game --file lua/creep.lua back port=344,-178 reach=70 keep=363,-156,372,-149;391,-171,400,-164;421,-151,430,-144;379,-129,388,-122;299,-159,308,-152;315,-168,324,-161;359,-197,368,-190;369,-215,378,-208
+  at +2m
+  paste out/guns12.fkp @300,-158 ghosts force
+  game --file lua/arm.lua 299,-159,307,-153 firearm-magazine=15
+  paste out/guns12.fkp @262,-156 ghosts force
+  game --file lua/arm.lua 261,-157,269,-151 firearm-magazine=15
+  paste out/guns12.fkp @214,-142 ghosts force
+  game --file lua/arm.lua 213,-143,221,-137 firearm-magazine=15
+  paste out/guns12.fkp @198,-104 ghosts force
+  game --file lua/arm.lua 197,-105,205,-99 firearm-magazine=15
+  paste out/guns12.fkp @316,-167 ghosts force
+  game --file lua/arm.lua 315,-168,323,-162 firearm-magazine=15
+  paste out/guns12.fkp @360,-196 ghosts force
+  game --file lua/arm.lua 359,-197,367,-191 firearm-magazine=15
+  paste out/guns12.fkp @370,-214 ghosts force
+  game --file lua/arm.lua 369,-215,377,-209 firearm-magazine=15
+  when research coal-liquefaction and made oil-refinery >= 6 and built m10_p1 and built m10_p2
+  m10_w: paste out/m10a_water.fkp @0,0 ghosts
+  m10_l: paste out/m10a.fkp @0,0 ghosts
+  m10_f: paste out/m10a_fuel.fkp @0,0 ghosts
+  when built m10_w and built m10_l and built m10_f
+  paste out/m10a_coal.fkp @0,0 ghosts force      # the coal last, off a running trunk
+  sv_m10a: save m10a
+]
+[ when done m10_l and have foundry >= 5 and have calcite >= 200
+  m10_b1: paste out/m10b_frame.fkp @0,0 ghosts
+  m10_b2: paste out/m10b.fkp @0,0 ghosts
+  when built m10_b1 and built m10_b2
+  paste out/m10b_ore.fkp @0,0 ghosts force
+  sv_m10b: save m10b
+]
+[ when made rocket-silo >= 4
+  m10_d1: paste out/m10d_frame.fkp @0,0 ghosts
+  m10_d2: paste out/m10d.fkp @0,0 ghosts
+]
+[ when built m10_d2 and have electromagnetic-plant >= 18 and have processing-unit >= 200      # M4's circuits go only when everything for the new ones lies there
+  m10_ways: paste out/m10c_ways.fkp @0,0 ghosts      # the grid's way round first: the poles that go with them held M4 and the silo
+  when built m10_ways
+  decon 178,97,217,146
+  decon 218,109,224,109
+  decon 224,110,224,125
+  decon 221,120,221,120
+  decon 231,122,234,122
+  decon 223,123,223,123
+  decon 232,123,232,130
+  decon 235,123,235,130
+  decon 237,123,237,123
+  decon 225,124,225,125
+  decon 229,124,231,125
+  decon 233,124,234,129
+  decon 236,124,236,129
+  decon 229,126,229,138
+  decon 231,126,231,129
+  decon 218,128,219,128
+  decon 237,128,237,129
+  decon 218,129,218,130
+  decon 225,129,225,131
+  decon 232,132,232,140
+  decon 235,132,235,140
+  decon 219,133,219,133
+  decon 231,133,231,138
+  decon 233,133,234,138
+  decon 236,133,236,138
+  decon 223,134,228,134
+  decon 218,135,223,135
+  decon 225,136,225,137
+  decon 226,137,226,137
+  decon 230,137,230,138
+  decon 237,139,237,140
+  decon 231,140,231,140
+  decon 233,140,234,140
+  decon 236,140,236,140
+  at +10m
+  m10_c1: paste out/m10c_frame.fkp @0,0 ghosts force
+  m10_c2: paste out/m10c.fkp @0,0 ghosts force
+  when built m10_c1 and built m10_c2
+  paste out/silo_port.fkp @0,0 ghosts
+  paste out/m10_tap.fkp @0,0 ghosts      # the robots' red circuits: their old store went with M4's works
+  game --file out/cargo_yard.lua hub=swallow trip=0 as=yardf
+  game --file ../spine/lua/limit.lua 7,-76 2400 surface=vulcanus
+  game --file out/cargo_lime.lua pad=-10,-42 trip=parts as=lime
+  game --file out/cargo_lime.lua hub=swallow trip=parts as=lime
+  game --file out/cargo_yard.lua hub=swallow trip=lime as=yardv
+  game --file lua/route.lua name=swallow home=firearm-magazine<500 nauvis:firearm-magazine>1100,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200 vulcanus:metallurgic-science-pack>600,calcite>1900,quiet>60,ice>100 fulgora:electromagnetic-science-pack>300,quiet>60 gleba:agricultural-science-pack>450
+  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1500
+  sv_m10: save m10
+]
+# ---- m11
+[ when built sv_m10
+  (
+    [ # the parts shop: forty chests that ask, then it makes what the rest is built of
+      recipe @286,190 assembling-machine-2 requester-chest
+      when have steel-chest >= 24
+      carry steel-chest 24 in @289,189 --name steel-chest --slot 19
+      when have electronic-circuit >= 72
+      carry electronic-circuit 72 in @289,190 --name steel-chest --slot 16
+      when have advanced-circuit >= 24
+      carry advanced-circuit 24 in @289,191 --name steel-chest --slot 9
+      at +4m
+      when have steel-chest >= 24
+      carry steel-chest 24 in @289,189 --name steel-chest --slot 20
+      when have electronic-circuit >= 72
+      carry electronic-circuit 72 in @289,190 --name steel-chest --slot 17
+      when have advanced-circuit >= 24
+      carry advanced-circuit 24 in @289,191 --name steel-chest --slot 10
+      when made requester-chest >= 117
+      m11_s0: paste out/shop_frame.fkp @0,0 ghosts
+      m11_s1: paste out/shop.fkp @0,0 ghosts
+      when built m11_s0 and built m11_s1
+      decon 338,-121,338,-121      # the yard's own unbarrelling asks no more: the next heavy oil is the plastic works'
+      when have barrel >= 10
+      carry barrel 10 in @278,117 --name steel-chest --slot 1
+      decon 59,37,59,37
+      decon 62,39,62,39
+      recipe @62,37 assembling-machine-2 concrete
+      at +1m
+      paste out/concrete_auto.fkp @0,0 ghosts
+      decon 65,36,67,38
+      decon 69,33,69,33
+      decon 66,35,66,35
+      recipe @66,33 assembling-machine-2 refined-concrete
+      at +1m
+      paste out/refined_auto.fkp @0,0 ghosts
+      decon 39,120,39,121
+      decon 39,123,39,125
+      decon 39,127,39,128
+      at +1m
+      paste out/arms_auto.fkp @0,0 ghosts      # and the arms bench feeds itself
+      sv_shop: save shop
+    ]
+    [ # eighteen foundries more from Vulcanus
+      game --file out/cargo_yard.lua hub=swallow trip=more as=yardv
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=1500 foundry=18 electromagnetic-plant=8
+    ]
+    [ # eight cargo bays to the landing pad: its eighty slots hold six thousand white packs and little else, and calcite alone wants sixty, Ram's ice seventy
+      when done m11_s1 and have cargo-bay >= 8
+      m11_pb: paste out/pad_bays.fkp @0,0 ghosts force
+      when built m11_pb
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 carbon-fiber=200 calcite=3000 foundry=18 electromagnetic-plant=8
+    ]
+    [ # the nests round the new ground, then its guards
+      when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=204,-134 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+      at +1m
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=204,-134 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+      at +1m
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=204,-134 reach=70 keep=265,-74,274,-67;211,-56,216,-51;192,-67,197,-62;165,-66,170,-61;141,-65,146,-60;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;173,-197,182,-190;147,-119,156,-112
+      at +4m
+      when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=204,-134 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+      at +1m
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=204,-134 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
+      at +1m
+      game --file lua/creep.lua go port=204,-134 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
+      at +3m
+      game --file lua/creep.lua back port=204,-134 reach=70 keep=265,-74,274,-67;211,-56,216,-51;192,-67,197,-62;165,-66,170,-61;141,-65,146,-60;261,-157,270,-150;213,-143,222,-136;197,-105,206,-98;173,-197,182,-190;147,-119,156,-112
+      at +3m
+      m11_p: paste out/m11a_ports.fkp @0,0 ghosts
+      m11_f: paste out/m11a_frame.fkp @0,0 ghosts
+      m11_q: paste out/m11b_ports.fkp @0,0 ghosts
+      m11_r: paste out/m11b_frame.fkp @0,0 ghosts
+      when built m11_p and built m11_f and built m11_q and built m11_r
+      sv_m11p: save m11p
+      when have gun-turret >= 12
+      paste out/guns12.fkp @316,-242 ghosts force
+      game --file lua/arm.lua 315,-243,323,-237 firearm-magazine=15
+      at +1m
+      when have gun-turret >= 12
+      paste out/guns12.fkp @262,-234 ghosts force
+      game --file lua/arm.lua 261,-235,269,-229 firearm-magazine=15
+      at +1m
+      when have gun-turret >= 12
+      paste out/guns12.fkp @206,-222 ghosts force
+      game --file lua/arm.lua 205,-223,213,-217 firearm-magazine=15
+      at +1m
+      when have gun-turret >= 12
+      paste out/guns12.fkp @174,-196 ghosts force
+      game --file lua/arm.lua 173,-197,181,-191 firearm-magazine=15
+      at +1m
+      when have gun-turret >= 12
+      paste out/guns12.fkp @414,-177 ghosts force
+      game --file lua/arm.lua 413,-178,421,-172 firearm-magazine=15
+      at +1m
+      when have gun-turret >= 12
+      paste out/guns12.fkp @148,-118 ghosts force
+      game --file lua/arm.lua 147,-119,155,-113 firearm-magazine=15
+      at +1m
+      when have gun-turret >= 12
+      paste out/guns12.fkp @100,-130 ghosts force
+      game --file lua/arm.lua 99,-131,107,-125 firearm-magazine=15
+      at +1m
+      when have gun-turret >= 12
+      paste out/guns12.fkp @60,-130 ghosts force
+      game --file lua/arm.lua 59,-131,67,-125 firearm-magazine=15
+      at +1m
+      when have gun-turret >= 12
+      paste out/guns12.fkp @22,-120 ghosts force
+      game --file lua/arm.lua 21,-121,29,-115 firearm-magazine=15
+      at +1m
+      when have gun-turret >= 12
+      paste out/guns12.fkp @22,-78 ghosts force
+      game --file lua/arm.lua 21,-79,29,-73 firearm-magazine=15
+    ]
+    [ # plastic
+      when built m11_f and built m11_p and done m11_s1 and have fast-transport-belt >= 200 and have oil-refinery >= 6
+      m11_w: paste out/m11a_water.fkp @0,0 ghosts
+      m11_g: paste out/m11a_gp.fkp @0,0 ghosts
+      m11_l: paste out/m11a.fkp @0,0 ghosts
+      m11_m: paste out/m11a_mine.fkp @0,0 ghosts
+      when built m11_w and built m11_g and built m11_l and built m11_m
+      recipe @324,-142 chemical-plant solid-fuel-from-petroleum-gas      # the yard's gas into its fuel, no longer into plastic (make_gasfuel.py)
+      decon 325,-148,337,-147
+      decon 258,-146,337,-146
+      decon 258,-145,258,-121
+      at +2m
+      paste out/gas_fuel.fkp @0,0 ghosts
+      sv_m11a: save m11a
+    ]
+    [ # yellow: robots feed it
+      m11_y: paste out/m11c_frame.fkp @0,0 ghosts
+      m11_z: paste out/m11c.fkp @0,0 ghosts
+      when built m11_z
+      sv_m11c: save m11c
+    ]
+    [ # three hundred carriers more: with eighty every one was in the air, and what the shop, the yard and yellow asked for waited
+      when done m11_s1
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @224,-16 --name roboport
+      at +2m
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @230,-45 --name roboport
+      at +2m
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @167,-47 --name roboport
+      at +2m
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @254,-98 --name roboport
+      at +2m
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @195,-28 --name roboport
+      at +2m
+      when have logistic-robot >= 50
+      carry logistic-robot 50 in @278,-24 --name roboport
+    ]
+    [ # purple
+      when built m11_q and built m11_r and have foundry >= 9 and have electromagnetic-plant >= 8 and have bulk-inserter >= 10
+      m11_b: paste out/m11b.fkp @0,0 ghosts
+      when built m11_b
+      m11_o: paste out/m11b_ore.fkp @0,0 ghosts force
+      sv_m11b: save m11b
+      when have foundry >= 9
+      m11_t: paste out/m11d_frame.fkp @0,0 ghosts
+      m11_u: paste out/m11d.fkp @0,0 ghosts
+      when built m11_t and built m11_u
+      m11_v: paste out/m11d_ore.fkp @0,0 ghosts force
+      paste out/loops.fkp @0,0 ghosts      # and the new ground's poles into a mesh
+      when have chemical-plant >= 6
+      m11_x: paste out/m11e_frame.fkp @0,0 ghosts force
+      m11_i: paste out/m11e.fkp @0,0 ghosts force
+      when built m11_x and built m11_i
+      m11_j: paste out/m11e_coal.fkp @0,0 ghosts force
+      sv_m11: save m11
+    ]
+  )
+]
+# ---- albatross
+[ when built sv_shop
+  (
+    [ # its pack and its floor
+      when have space-platform-starter-pack >= 1
+      game --file platform.lua create name=albatross
+      when used space-platform-starter-pack >= 3
+      at +2m
+      game --file ../spine/out/albatross_floor.lua surface=platform-3
+      when research rocket-turret and research automation-3 and research circuit-network
+      at +90m      # two thousand tiles, fifty to a rocket
+      albatross_hull: paste ../spine/out/albatross.fkp @0,0 ghosts on platform-3
+      game --file ../spine/lua/meter.lua surface=platform-3      # on the ghost: with nothing to tell them the crushers filled the hold with ore, and the last four parts had no slot
+      when built albatross_hull
+      game --file out/cargo_aquilo.lua hub=albatross trip=far as=own
+      sv_albatross: save albatross
+    ]
+  )
+]
+# ---- aquilo
+[ when built sv_albatross
+  (
+    [ when research planet-discovery-aquilo
+      game --file out/cargo_aquilo.lua hub=albatross trip=1 as=west
+      game --file out/cargo_aquilo.lua hub=albatross trip=2
+      game --file out/cargo_aquilo.lua hub=albatross trip=3 as=lines
+      game --file lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps fulgora:loaded,keeps gleba:spidertron>0,keeps aquilo:quiet>36000      # it waits for the spider; over Aquilo it shoots 1100 rockets an hour, and the way home wants 1500
+      at +1h
+      game --file ../spine/lua/launchers.lua off                      # it boards empty: launchers, trunk and trash
+      game --file spider.lua trash construction-robot unrequested=yes unit=spider-g
+      at +5m
+      game --file spider.lua requests clear trash=no unit=spider-g      # an order to throw robots out would ride along
+      aquilo_folda: game --file spider.lua list
+      at +5m
+      at +10m
+      aquilo_latea: game --file spider.lua list
+      when arrived spider-a              # up, over and down again: the three beats at the plan's end see to it
+      paste out/aquilo_mark.fkp @0,0 ghosts
+      game --file out/cargo_aquilo.lua hub=albatross trip=0 as=west
+      game --file spider.lua drop platform=albatross x=-20 y=2 spiders=0 concrete=208 medium-electric-pole=31 chemical-plant=3 transport-belt=12 underground-belt=6 fast-inserter=6 inserter=6 storage-chest=4 requester-chest=6
+      game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 passive-provider-chest=3 solar-panel=11 cargo-landing-pad=1 roboport=1 heating-tower=3 pumpjack=1 offshore-pump=1 burner-inserter=4 steam-turbine=2
+      game --file spider.lua drop platform=albatross x=-14 y=10 spiders=0 heat-exchanger=2 pipe-to-ground=18 pipe=42 heat-pipe=10 assembling-machine-2=1
+      game --file spider.lua drop platform=albatross x=-20 y=5 spiders=0 rocket-fuel=200
+      game --file spider.lua drop platform=albatross x=-14 y=7 spiders=0 rocket-fuel=200 ice=50
+      at +30s
+      game --file spider.lua empty x=-17 y=6 radius=10 unit=spider-a
+      at +2m
+      game --file spider.lua go -18,-2 unit=spider-a      # reaches both the pad's far side and the port
+      game --file ../spine/out/aquilo_west_floor.lua
+      at +3m
+      aquilo_pad1a: paste ../spine/out/aquilo_pad.fkp @0,0 ghosts on aquilo
+      aquilo_west1a: paste ../spine/out/aquilo_west.fkp @0,0 ghosts on aquilo
+      at +5m
+      when built aquilo_pad1a                       # the south end first, then a stand for the north one: forty-one cells, and the spider's robots reach twenty-one
+      game --file spider.lua go -18,-16 unit=spider-a
+      at +6m
+      game --file spider.lua go 2,-16 unit=spider-a      # and one for the warm line to the east
+      at +6m
+      game --file spider.lua go -18,-2 unit=spider-a      # back over the south: two pieces of it were left the first time, and the wait below held the spider in the north
+      when built aquilo_west1a
+      game --file spider.lua go -18,-5 unit=spider-a      # from here its robots reach the towers in the north and the hearth in the south
+      at +10s
+      when arrived spider-a
+      carry rocket-fuel 30 in @-20,-23 --name heating-tower on aquilo
+      carry rocket-fuel 30 in @-20,-19 --name heating-tower on aquilo
+      carry rocket-fuel 20 in @-15,9 --name heating-tower on aquilo
+      carry rocket-fuel 120 in @-18,10 --name requester-chest on aquilo
+      carry rocket-fuel 120 in @-16,12 --name requester-chest on aquilo
+      carry ice 50 in @-24,-14 --name chemical-plant on aquilo      # the first water: each piece is 19 MJ of steam, and its own first ice takes the panels, in this dark, two hours
+      carry logistic-robot 10 in @-20,-7 --name roboport on aquilo
+      game --file out/cargo_aquilo.lua pad=-28,10 trip=2
+      game --file out/cargo_aquilo.lua pad=-28,10 trip=3 as=lines
+      at +10m                            # the hold is empty: home, for the last trip once the works ask for it
+      game --file lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200,low-density-structure>0 vulcanus:loaded,keeps gleba:loaded,keeps fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000
+      at +25m                            # warm, and it makes its own fuel
+      game --file spider.lua requests construction-robot=0:50 unit=spider-a
+      game --file spider.lua trash unrequested=yes unit=spider-a
+      game --file ../spine/out/aquilo_floor.lua
+      game --file ../spine/out/aquilo_lines_floor.lua
+      aquilo_works1a: paste ../spine/out/aquilo.fkp @0,0 ghosts on aquilo
+      at +30m                            # concrete goes on the platforms when they lie
+      game --file ../spine/out/aquilo_floor.lua
+      game --file ../spine/out/aquilo_lines_floor.lua
+      paste ../spine/out/aquilo_west.fkp @0,0 ghosts on aquilo      # and again: a belt's one tile was refused before its floor lay; ice stood, ammonia with it, and the towers went cold
+      paste ../spine/out/aquilo.fkp @0,0 ghosts on aquilo      # and again: a belt's one tile was refused before its floor lay; ice stood, ammonia with it, and the towers went cold
+      paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
+      at +45m                            # the works make an ice platform every forty seconds, and the lines want 148: concrete on those that lie by now,
+      game --file ../spine/out/aquilo_floor.lua
+      game --file ../spine/out/aquilo_lines_floor.lua
+      paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo          # and the pieces the game would not have over open sea
+      at +45m
+      game --file ../spine/out/aquilo_floor.lua
+      game --file ../spine/out/aquilo_lines_floor.lua
+      aquilo_line1a: paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
+      when built aquilo_works1a and built aquilo_line1a
+      game --file out/aquilo_brine_floor.lua
+      at +6m
+      game --file out/aquilo_brine_floor.lua      # concrete on the platform that lies by now
+      at +6m
+      aquilo_brine: paste out/aquilo_brine.fkp @0,0 ghosts on aquilo
+      aquilo_cells1a: paste ../spine/out/aquilo_cells.fkp @0,0 ghosts on aquilo
+      game --file out/cargo_aquilo.lua hub=albatross trip=0 as=lines
+      game --file out/cargo_aquilo.lua hub=albatross trip=4
+      game --file out/cargo_aquilo.lua pad=-28,10 trip=0 as=lines
+      game --file out/cargo_aquilo.lua pad=-28,10 trip=4
+      game --file ../spine/out/cargo_nauvis.lua hub=albatross trip=aquilo as=home4
+      game --file lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps gleba:loaded,keeps fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000
+      aquilo_silo1a: paste ../spine/out/aquilo_silo.fkp @0,0 ghosts on aquilo
+      when built aquilo_silo1a
+      decon 19,-25,21,-23 on aquilo
+      decon 19,-22,19,-21 on aquilo
+      decon 20,-27,20,-26 on aquilo
+      game --file out/cargo_aquilo.lua pad=-28,10 trip=keep
+      game --file out/cargo_aquilo.lua hub=albatross trip=keep
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=200 calcite=3000
+      sv_aquilo: save aquilo
+    ]
+    [ when built aquilo_brine and research quantum-processor and research speed-module-2
+      paste out/aquilo_quant.fkp @0,0 ghosts on aquilo
+    ]
+  )
+]
+# ---- ram
+[ when built sv_aquilo
+  (
+    [ # her pack and her floor: four thousand tiles, eighty rockets
+      when have space-platform-starter-pack >= 1
+      game --file platform.lua create name=ram
+      when used space-platform-starter-pack >= 4
+      at +2m
+      game --file ship/out/ramx_floor.lua surface=platform-4
+      at +2h
+      ram_hull: paste ship/out/ramx.fkp @0,0 ghosts on platform-4
+      game --file ../spine/lua/meter.lua surface=platform-4
+      game --file out/cargo_ram.lua hub=ram trip=own as=own
+      at +20m
+      game --file out/cargo_ram.lua hub=ram trip=raw as=raw      # what her presses eat, kept at a level while they press
+      when built ram_hull
+      sv_ramhull: save ramhull
+      at +1h      # fifty rockets of spare floor would stand before the presses' first steel
+      game --file out/cargo_ram.lua hub=ram trip=spares as=spares
+      at +2h
+      game --file out/cargo_ram.lua hub=ram trip=rest as=raw      # what the presses still need, and room for it
+    ]
+    [ # Aquilo's railguns and ice, home with the packs
+      when research railgun
+      game --file out/cargo_guns.lua hub=albatross trip=guns as=guns
+      request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 agricultural-science-pack=400 cryogenic-science-pack=400 carbon-fiber=400 calcite=3000 railgun-turret=30 ice=3500 carbon=300
+    ]
+    [ # the presses have filled her hold: 2,900 railgun rounds, 12,500 rockets and 7,500 magazines beside what lies on the belts, and not a study missing
+      when built ram_hull and research stellar-discovery-solar-system-edge
+      sv_ramready: save ramready      # no fixed hour: her presses stop at their own counts, and the route below lets her go when what the voyage takes is aboard, by name: `loaded` would wait for the last raw steel, which has no room; what raw goods are left she presses on the way
+      ram_sail: game --file lua/route.lua name=ram nauvis:railgun-ammo>2800,rocket>12300,piercing-rounds-magazine>7300,ice>2300,space-platform-foundation>2400,rocket-turret>25,gun-turret>45,railgun-turret>8,repair-pack>350,uranium-fuel-cell>30,carbon>200,calcite>200 fulgora:quiet>120,keeps aquilo:quiet>120,keeps solar-system-edge:quiet>600
+      sv_sail: save sail
+    ]
+  )
+]
+on r1_tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4 better=piercing-rounds-magazine      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
+on m7_tails repeat 15m when time > 1m do game --file lua/tails.lua      # the last few of a list
+on m7_clean repeat 10m when research efficiency-module and made efficiency-module >= 12 do game --file lua/clean.lua efficiency-module electric-mining-drill pumpjack big-mining-drill assembling-machine-2 assembling-machine-1 chemical-plant oil-refinery      # what holds no module yet, drills first, as far as the stock goes
+on gleba_keep repeat 1m when alert no-research do research rocketry productivity-module planet-discovery-gleba
+on gleba_boardg repeat 5m when done gleba_foldg and stands radar < 3 do game --file lua/spider.lua board x=6 y=-10 unit=spider-f surface=fulgora ship=swallow aboard=cargo-landing-pad:1,roboport:1,solar-panel:11,storage-chest:4,medium-electric-pole:22,requester-chest:4,inserter:5,assembling-machine-2:1,passive-provider-chest:1,rocket:100,construction-robot:50,logistic-robot:10
+on gleba_upg repeat 10m when done gleba_foldg and stands radar < 3 do game --file lua/spider.lua launch x=6 y=-10 platform=swallow surface=fulgora with=spidertron
+on gleba_downg repeat 10m when done gleba_lateg and stands radar < 3 do game --file lua/spider.lua drop platform=swallow over=gleba x=-102 y=-292 construction-robot=50 logistic-robot=10
+on gleba_landg repeat 1m when done gleba_lateg and stands radar < 3 do game --file spider.lua deploy surface=gleba x=-102 y=-292 radius=6 label=spider-g
+on m10_keep repeat 1m when alert no-research do research coal-liquefaction
+on m11_keep repeat 1m when alert no-research and built sv_m10 do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 mining-productivity-2
+on albatross_study repeat 1m when alert no-research and built sv_shop do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 stronger-explosives-3 physical-projectile-damage-6 weapon-shooting-speed-6 stronger-explosives-4 carbon-fiber rocket-turret stronger-explosives-6 asteroid-reprocessing advanced-asteroid-processing planet-discovery-aquilo speed-module-2 circuit-network automation-3 speed-module
+on aquilo_study2 repeat 1m when alert no-research and built sv_albatross do research quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge
+on aquilo_boarda repeat 5m when done aquilo_folda and stands radar < 4 and built sv_albatross do game --file lua/spider.lua board x=-65 y=-279 unit=spider-g surface=gleba ship=albatross aboard=cargo-landing-pad:1,roboport:1,concrete:200,heat-pipe:253,rocket-fuel:600,heating-tower:3,chemical-plant:3,medium-electric-pole:30,solar-panel:11,requester-chest:6,storage-chest:3,steam-turbine:2,heat-exchanger:2,offshore-pump:1,pumpjack:1,ice:50,construction-robot:50,logistic-robot:10
+on aquilo_upa repeat 10m when done aquilo_folda and stands radar < 4 and built sv_albatross do game --file lua/spider.lua launch x=-65 y=-279 platform=albatross surface=gleba with=spidertron
+on aquilo_downa repeat 2m when done aquilo_latea and stands radar < 4 and built sv_albatross do game --file lua/spider.lua drop platform=albatross over=aquilo x=-14 y=4 construction-robot=50 logistic-robot=10 heat-pipe=253 rocket-fuel=40
+on aquilo_landa repeat 1m when done aquilo_latea and stands radar < 4 and built sv_albatross do game --file spider.lua deploy surface=aquilo x=-14 y=4 radius=6 label=spider-a
+on ram_edge repeat 1m when done ram_sail and built sv_aquilo do game --file lua/edge_tell.lua
+end +4800m
