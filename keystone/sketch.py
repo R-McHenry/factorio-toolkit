@@ -13,23 +13,23 @@ stage("F3", "Mall", "F2", .5, "", "power=.5", "mall-basic", "bus", mark="m", whe
 stage("F4", "Second shelves; red and green; labs", "F3", .4, "iron=3.1 copper=1.9 red=.5 green=.5", "iron=3.75 copper=1.25 coal=.4 power=2.5", "labs steel-known", "mall-basic", research=300, mark="m", where="bus, slot 2 west", module="RedGreen, LabRow")
 stage("F5", "Steel, brick, stone", "F4", .45, "steel=.5 brick=.5 stone=.5", "power=.5", "poles mall-steel", "steel-known", research=400, mark="m", where="118,141 and the near quarry", module="SmeltRow")
 stage("F6", "Oil, red circuits, blue science", "F5", 1.2, "blue=.5 crude=90 coal=1", "iron=.8 copper=1.7 steel=.5 crude=60 power=6 coal=.7", "oil plastic redcircuits roboports acid", "poles mall-steel", research=1500, mark="m", where="wells at 11,-10; x 46..151, y 62..89", module="OilWorks, RedCircuits, BluePacks, PortWorks")
-stage("M0", "The reactor's other half", "F6", .2, "power=20", "", "", "poles", where="beside the kit's plant: 2 of its exchangers and 4 of its turbines are left in the store")
+stage("M0", "The reactor's other half", "F6", .2, "power=20", "", "", "poles", where="beside the kit's plant: 2 of its exchangers and 4 of its turbines are left in the store", module="drawn (m0.fk), not played")
 stage("M1", "Far iron; ports; a real smelter; robots", "F6 M0", 1, "iron=27 steel=1", "iron=5 power=12 coal=.7", "reach-east robots-many", "roboports", research=900, mark="m", where="275,-67; smelters at the bus head")
-stage("M2", "Defence: the spider armed, mines, military packs", "M1", .7, "military=.5", "iron=3 copper=.2 steel=.5 stone=.4 power=1", "mines walls armed-spider land-cleared", "steel-known plastic", research=700, where="bus, slot 3 west; nests at 87,-300 and 484,-41 first")
+stage("M2", "Defence: the spider armed, mines, military packs", "M1", .7, "military=.5", "iron=3 copper=.2 steel=.5 stone=.4 power=1", "mines walls armed-spider land-cleared", "steel-known plastic", research=600, where="works at 140,172; four nest clusters round 480,-44 to 410,-235", module="GunWorks; the raid (make_raid.py), all four clusters in 40 minutes in rehearsal. Military packs not drawn")
 stage("M5", "Lasting power: uranium and the first four reactors", "M1", 1.2, "power=480", "power=5", "nuclear", "acid reach-east", research=900, where="uranium 418,96; the lake east of it")
-stage("M3", "Far copper and its smelters; the seven wells; stone", "M2", 1.3, "copper=30 coal=15 crude=98 stone=8", "power=15", "lubricant all-oil", "reach-east land-cleared", research=900, where="521,-164; 375,-165; 168,234; 377,315")
-stage("M4", "Rocket parts on plain machines: structures, blue circuits, rocket fuel, 0.3 a second each", "M3", 1, "lds=.3 pu=.3 rf=.3", "iron=11 copper=18 coal=1.5 crude=60 power=20", "processing-units modules", "acid lubricant", research=1000, where="new bus, y 100 to 200")
-stage("M6", "First silo, white science, two freighters", "M4", 1.2, "white=.5 launch=.0055", "lds=.28 pu=.28 rf=.28 power=6", "silo freighters space", "processing-units robots-many", launches=10, research=3000, where="new bus, y 210")
-stage("M7", "Vulcanus", "M6", 2.5, "metal=1 tungsten=.3", "", "foundries tungsten", "freighters armed-spider space", launches=30, research=1000, where="its own")
-stage("M8", "Fulgora", "M6", 2.5, "electro=1 holmium=.6", "", "em-plants superconductor holmium-known", "freighters space", launches=30, research=1000, where="its own")
-stage("M9", "Gleba", "M6", 3, "agri=1 carbonfibre=.4", "", "biolab-eggs bioflux carbon-known", "freighters space armed-spider", launches=30, research=1500, where="its own")
+stage("M3", "Far copper and its smelters; the seven wells; stone", "M2", 1.3, "copper=30 coal=15 crude=98 stone=8", "power=15", "lubricant all-oil", "reach-east land-cleared", research=900, where="521,-164; 375,-165; smelters 165..188,-19..14. Stone at 377,315 not drawn", module="Mine, SmeltRow: 30.6 copper a second measured on M1's base, put down free")
+stage("M4", "Rocket parts on plain machines: structures, blue circuits, rocket fuel, 0.3 a second each", "M3", 1, "lds=.3 pu=.3 rf=.3", "iron=11 copper=18 coal=1.5 crude=60 power=20", "processing-units modules", "acid lubricant", research=1000, where="170..316, 92..245; its own seven wells", module="BlueCircuits, Structures, RocketFuel, Refinery3: 0.37, 0.3 and 0.3 a second measured on M1's base with M3, put down free")
+stage("M6", "First silo, white science, two freighters", "M4", 1.2, "white=.5 launch=.0055", "lds=.28 pu=.28 rf=.28 power=6", "silo freighters space", "processing-units robots-many", launches=10, research=3000, where="286,178", module="Silo (drawn in m4.fk)")
+stage("M7", "Vulcanus", "M6", 3.4, "metal=1 tungsten=.3", "", "foundries tungsten", "freighters armed-spider space", launches=30, research=1000, where="its own")
+stage("M8", "Fulgora", "M6", 3.4, "electro=1 holmium=.6", "", "em-plants superconductor holmium-known", "freighters space", launches=30, research=1000, where="its own")
+stage("M9", "Gleba", "M6", 4.8, "agri=1 carbonfibre=.4", "", "biolab-eggs bioflux carbon-known", "freighters space armed-spider", launches=30, research=1500, where="its own")
 stage("M8b", "The second far oil and the next iron field", "M6", 1, "crude=153 iron=30", "power=10", "", "land-cleared robots-many", where="-202,-618 (4.6M); 460,-224")
 stage("M10", "Home rebuilt with foundries and plants: purple and yellow for the first time, 60 of each pack", "M7 M8 M8b M5", 2.5, "iron=50 copper=45 lds=.85 pu=1.17 rf=.6 launch=.0125 red=.5 green=.5 blue=.5 purple=1 yellow=1 white=.5 steel=5", "iron=36 copper=42 crude=115 power=165", "four-silos beacons electric-furnaces", "foundries em-plants modules nuclear", launches=10, research=1500, where="beside the silos; the bus's south", module="LowDensity (0.85/s measured), 2 x Processors (0.585/s each, measured)")
 stage("M11", "Biolabs", "M9 M10", .7, "", "power=20", "biolabs", "biolab-eggs modules", research=4500, where="where the labs were")
 stage("M12", "A ship for Aquilo, and Aquilo", "M11", 3.5, "cryo=1 lithium=.8 quantum=.3 power=100", "pu=.2", "quantum fusion", "foundries em-plants carbon-known holmium-known four-silos", launches=70, research=10000, where="its own", module="FusionPlant (100 MW measured), Quantum (0.3/s measured)")
 stage("M13", "The ship's research", "M12", 1.5, "", "", "railgun edge-known", "biolabs quantum", research=12500, where="the biolabs")
-stage("B2", "The shipyard: Ram built and loaded", "M13", 4, "", "lds=.61 pu=.61", "ram", "railgun fusion four-silos", launches=170, where="over Nauvis", module="Ram (gun deck and feeds)")
-stage("B1", "The voyage", "B2", 2, "", "", "THE-EDGE", "ram edge-known", mark="e", where="Fulgora, Aquilo, the edge")
+stage("B2", "The shipyard: Ram built and loaded", "M13", 4, "", "lds=.61 pu=.61", "ram", "railgun fusion four-silos", launches=530, where="over Nauvis", module="Ram: 3,780 floor, 20 railguns; its own power, fluids and ammunition not drawn")
+stage("B1", "The voyage", "B2", 2, "", "", "THE-EDGE", "ram edge-known", mark="e", where="Fulgora, Aquilo, the edge", module="flown whole from Nauvis: 86.5 minutes, 2 of 2 without a loss, on stand-ins S1 to S6")
 PACKS = "red green blue purple yellow military white metal electro agri cryo".split()
 def check():
     at, have, flow, holes, end = {}, {}, defaultdict(float), [], {}
@@ -46,6 +46,12 @@ def check():
             flow[k] -= v
             if flow[k] < -1e-6: holes.append(f"{s['id']} ({s['name']}): {k} is short by {-flow[k]:.2g} a second from hour {end[s['id']]:.1f}")
         for n in s["has"]: have.setdefault(n, s["id"])
+    # rockets: what has been asked for by the end of a stage against what the silos standing could have sent by then
+    rate = [(end[s["id"]], s["gives"]["launch"]) for s in S if "launch" in s["gives"]]
+    for s in sorted(S, key=lambda s: end[s["id"]]):
+        if not s["launches"]: continue
+        t = end[s["id"]]; asked = sum(o["launches"] for o in S if end[o["id"]] <= t + 1e-6); sent = sum((t - max(b, 0)) * 3600 * r for b, r in rate if b < t) + (s["launches"] if s["id"] == "M6" else 0)
+        if asked > sent + 1: holes.append(f"{s['id']} ({s['name']}): {asked} launches asked for by hour {t:.1f}, and the silos can have sent {sent:.0f}")
     done, launch = sum(s["research"] for s in S), sum(s["launches"] for s in S)
     if done < 39560: holes.append(f"research: the stages do {done:,} units, the bill is 39,560: {39560 - done:,} have no stage")
     return holes, end, flow, launch, done
