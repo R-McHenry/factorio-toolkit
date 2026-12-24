@@ -1,0 +1,4 @@
+fkp 3 carriers
+e h inserter 217,186 N
+e c steel-chest 217,185
+e o inserter 218,188 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"logistic-robot","type":"item"}}'

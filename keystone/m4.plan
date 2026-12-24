@@ -100,6 +100,45 @@ paste out/m4_frame.fkp @0,0 ghosts force
 [ r: paste out/m4_ports.fkp @0,0 ghosts force
   when built r
   save m4r
+  # ring round M4 (written by make_raid.py)
+  paste out/ring2_port.fkp @0,0 ghosts
+  paste out/guns4.fkp @268,84 ghosts force
+  game --file lua/arm.lua 268,84,271,87 firearm-magazine=15
+  paste out/guns4.fkp @337,138 ghosts force
+  game --file lua/arm.lua 337,138,340,141 firearm-magazine=15
+  paste out/guns4.fkp @338,162 ghosts force
+  game --file lua/arm.lua 338,162,341,165 firearm-magazine=15
+  paste out/guns4.fkp @338,186 ghosts force
+  game --file lua/arm.lua 338,186,341,189 firearm-magazine=15
+  paste out/guns4.fkp @318,193 ghosts force
+  game --file lua/arm.lua 318,193,321,196 firearm-magazine=15
+  paste out/guns4.fkp @294,196 ghosts force
+  game --file lua/arm.lua 294,196,297,199 firearm-magazine=15
+  paste out/guns4.fkp @271,199 ghosts force
+  game --file lua/arm.lua 271,199,274,202 firearm-magazine=15
+  paste out/guns4.fkp @251,212 ghosts force
+  game --file lua/arm.lua 251,212,254,215 firearm-magazine=15
+  paste out/guns4.fkp @234,228 ghosts force
+  game --file lua/arm.lua 234,228,237,231 firearm-magazine=15
+  paste out/guns4.fkp @216,244 ghosts force
+  game --file lua/arm.lua 216,244,219,247 firearm-magazine=15
+  paste out/guns4.fkp @196,254 ghosts force
+  game --file lua/arm.lua 196,254,199,257 firearm-magazine=15
+  paste out/guns4.fkp @172,254 ghosts force
+  game --file lua/arm.lua 172,254,175,257 firearm-magazine=15
+  paste out/guns4.fkp @155,246 ghosts force
+  game --file lua/arm.lua 155,246,158,249 firearm-magazine=15
+  paste out/guns4.fkp @152,222 ghosts force
+  game --file lua/arm.lua 152,222,155,225 firearm-magazine=15
+  paste out/guns4.fkp @292,85 ghosts force
+  game --file lua/arm.lua 292,85,295,88 firearm-magazine=15
+  paste out/guns4.fkp @316,85 ghosts force
+  game --file lua/arm.lua 316,85,319,88 firearm-magazine=15
+  paste out/guns4.fkp @336,90 ghosts force
+  game --file lua/arm.lua 336,90,339,93 firearm-magazine=15
+  paste out/guns4.fkp @337,114 ghosts force
+  game --file lua/arm.lua 337,114,340,117 firearm-magazine=15
+  # end of the ring
 ]
 [ at +30s
   k: paste out/m4_coal_tap.fkp @0,0 ghosts force
@@ -110,7 +149,6 @@ paste out/m4_frame.fkp @0,0 ghosts force
   m: paste out/m4.fkp @0,0 ghosts force
   when built k and built w and built o and built m
   save m4b
-  request @146,164 roboport construction-robot=50      # the works' robots join the swarm by the port's own standing order
   when made processing-unit >= 30 and made low-density-structure >= 30 and made rocket-fuel >= 30
   save m4
 ]
@@ -140,7 +178,19 @@ paste out/m4_frame.fkp @0,0 ghosts force
   when made rocket-silo >= 1
   save m4s
 ]
-on keep repeat 1m when alert no-research do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3
+[ when built m and research logistic-robotics      # carrier robots, which hand the silo what a platform asks for: M4's robot works turns to them, red circuits by robot
+  v: paste out/carriers.fkp @0,0 ghosts
+  recipe @216,188 assembling-machine-2 logistic-robot
+  when built v and have advanced-circuit >= 50
+  carry advanced-circuit 50 in @217,185 --name steel-chest
+  when have advanced-circuit >= 30
+  at +3m
+  carry advanced-circuit 30 in @217,185 --name steel-chest
+  when have logistic-robot >= 30
+  carry logistic-robot 30 in @302,172 --name roboport
+  save m4c
+]
+on keep repeat 1m when alert no-research do research low-density-structure processing-unit rocket-fuel rocket-silo uranium-mining research-speed-3 logistic-robotics
 on then repeat 1m when alert no-research and research research-speed-3 do research modules speed-module productivity-module research-speed-4 mining-productivity-2 logistics-2 electric-energy-distribution-2
 on last repeat 1m when alert no-research and research electric-energy-distribution-2 do research stone-wall military-2 military-science-pack explosives stronger-explosives-1 production-science-pack utility-science-pack
 end 960m

@@ -29,6 +29,12 @@ while True:
     ports.append(best[2:]); new.append(best[2:])
 if __name__ == "__main__":
     print(len(stands), "stands,", 4 * len(stands), "turrets; new ports", new); print(stands)
+    # the second line, round M4 and the seven wells: M4's own roboports reach it, and it closes on the first
+    occ |= {(x + i, y + j) for x, y in stands for i in range(4) for j in range(4)} | {(x + i, y + j) for x, y in new for i in range(-2, 2) for j in range(-2, 2)}
+    LINE2 = [(268, 84), (336, 86), (338, 190), (264, 200), (206, 254), (156, 254), (150, 208)]; PORTS2 = [(168, 168), (194, 224), (214, 176), (248, 140), (258, 176), (302, 172), (350, 168)]
+    two = [s for s in (near(x, y, 4, 4) for x, y in along(LINE2, STEP)) if s]; far = [s for s in two if not any(reach(p, s) for p in PORTS2 + PORTS_NOW + new)]
+    print(len(two), "stands round M4", two, "| out of reach", far); two = [s for s in two if s not in far]
+    open(os.path.join(HERE, "ents", "ring2.txt"), "w").write("\n".join(f"{x},{y}" for x, y in two) + "\n")
     open(os.path.join(HERE, "ents", "ring.txt"), "w").write("\n".join(f"{x},{y}" for x, y in stands) + "\n")
     open(os.path.join(OUT, "ring_guns.fkp"), "w").write("fkp 3 ring_guns\n" + "".join(f"e s{i}t{k} gun-turret {x + dx},{y + dy}\n" for i, (x, y) in enumerate(stands) for k, (dx, dy) in enumerate(((1, 1), (3, 1), (1, 3), (3, 3)))))
     ent("ring_ports", [f"r{i}: roboport {x},{y}" for i, (x, y) in enumerate(new)])

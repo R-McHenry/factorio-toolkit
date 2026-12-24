@@ -29,6 +29,9 @@ if __name__ == "__main__":
     open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "guns4.fkp"), "w").write("fkp 3 guns4\n" + "".join(f"e t{a}{b} gun-turret {a},{b}\n" for a in (1, 3) for b in (1, 3)))
     q = os.path.join(os.path.dirname(os.path.abspath(__file__)), "r1.plan"); t = re.sub(r"  # ring.*?  # end of the ring\n", "", open(q).read(), flags=re.S)
     open(q, "w").write(t.replace("  save r1b\n", "  save r1b\n  # ring: the guns round home (written by make_raid.py)\n" + "\n".join(ring) + "\n  # end of the ring\n", 1))
+    d = os.path.dirname(os.path.abspath(__file__)); two = [tuple(map(int, l.split(","))) for l in open(os.path.join(d, "ents", "ring2.txt")).read().split()] + [(292, 85), (316, 85), (336, 90), (337, 114)]
+    q = os.path.join(d, "m4.plan"); t = re.sub(r"  # ring.*?  # end of the ring\n", "", open(q).read(), flags=re.S)      # the second line, round M4: as soon as its ports stand
+    open(q, "w").write(t.replace("  save m4r\n", "  save m4r\n  # ring round M4 (written by make_raid.py)\n  paste out/ring2_port.fkp @0,0 ghosts\n" + "".join(f"  paste out/guns4.fkp @{x},{y} ghosts force\n  game --file lua/arm.lua {x},{y},{x + 3},{y + 3} firearm-magazine=15\n" for x, y in dict.fromkeys(two)) + "  # end of the ring\n", 1))
     here = os.path.dirname(os.path.abspath(__file__)); w = lambda f, p: open(os.path.join(here, f), "w").write("\n".join(p + [""]))
     w("raid.plan", ["# M2's raid, rehearsed alone on the save m3 (its nests stand). Written by make_raid.py.", "from m3", "[ game --file lua/trunk.lua gun-turret=56 firearm-magazine=800 repair-pack=30 construction-robot=14", "  game --file spider.lua go 300,0"] + ["  " + l for l in lines()] + ["  save raid", "]", "end +40m"])
     w("m2.plan", ["# M2: turrets and rounds made on M1's fourth plate belt, then the raid on the three nest clusters by the far copper. Written by make_raid.py.", "from r1",
