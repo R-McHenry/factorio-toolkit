@@ -13,6 +13,7 @@ else
   s.create_entity{name = "electric-energy-interface", position = {x - 13, y + 1}, force = F}
   for i = 3, #ARGS.words do
     local item, dx, dy, n, f = ARGS.words[i]:match("([%w-]+)@(-?%d+),(-?%d+),(%d+)(f?)") dx, dy, n = tonumber(dx), tonumber(dy), tonumber(n)
+    if s.count_entities_filtered{force = F, area = {{x + dx - 10, y + dy - 2}, {x + dx, y + dy + 3}}} > 0 then rcon.print("NOT A TEST: the feed of " .. item .. " lies on something") return end
     for k = 1, 10 do s.create_entity{name = "transport-belt", position = {x + dx - k + 0.5, y + dy + 0.5}, direction = 4, force = F} end
     for k = 1, n do local up = k % 2 == 1 local px = x + dx - 1 - math.floor((k + 1) / 2) + 0.5
       s.create_entity{name = f == "f" and "fast-inserter" or "inserter", position = {px, y + dy + (up and -0.5 or 1.5)}, direction = up and 0 or 8, force = F}

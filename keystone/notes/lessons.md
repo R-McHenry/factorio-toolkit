@@ -19,3 +19,8 @@
 - `when built` said the mall was done and it had never seen a plate: both trunks' last tiles faced east, the lanes began one cell south. Each layer's test
   has to be something it *made* (`when made`), not that it stands.
 - A mall with its signal wire missing does not stop, it floods: 174 stone on the ring against a limit of 30. A bench that leaves the wires out tests another machine.
+- Three bench faults looked like module faults in one afternoon: split power, missing signal wires, two feeds on the same cells. A bench now says NOT A TEST for the
+  first and the third. Look at the belt before the port when a module measures wrong.
+- Requester chests are a budget of ten until logistic-system, which costs space science. After F4 all ten stand: plant, two hubs, lab, four coal feeds,
+  stone and wood. The next one needed has to come from F1's yard, or the item has to come by belt.
+- The kit's roboports are spent too, and new ones need red circuits. Until oil runs, everything has to lie within x 152 and y 164.
