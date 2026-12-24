@@ -252,5 +252,9 @@ def least(text):
     for item, n in (("steel-plate", 1400), ("electric-engine-unit", 300)): four = re.sub(rf'\["{item}"\] = \d+', f'["{item}"] = {n}', four)
     text = text[:k] + four + text[e:]
     # "keep" makes a planet's pad ask for all its earlier trips' goods too, so that a hold gets rid of leftovers; "stay" is the same list alone, for when the ship calls there with another planet's goods aboard: Vulcanus took the pad, the ports and the robots meant for Fulgora out of her
+    if text.startswith('local PLANET = "vulcanus"'):      # five rockets go up from there at each call (packs, foundries, calcite, drills) and all their parts come from home: with a hundred of each she hung over Vulcanus, "loaded" but for fifty calcite
+        k = text.find('["keep"] = {'); e = text.index("}", k); keep = text[k:e]
+        for item in ("low-density-structure", "processing-unit", "rocket-fuel"): keep = keep.replace(f'["{item}"] = 100', f'["{item}"] = 250'); assert f'["{item}"] = 250' in keep, item
+        text = text[:k] + keep + text[e:]
     m = re.search(r'\["keep"\] = (\{[^}]*\})', text)
     return text if not m else text[:m.start()] + f'["stay"] = {m[1]}, ' + text[m.start():]
