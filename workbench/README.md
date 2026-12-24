@@ -5,7 +5,8 @@ those of the machine they were written on.
 
 | Here | What it is | State |
 |---|---|---|
-| `KICKOFF.md` | the brief of Keystone, a run planned from both ends | running in a session of its own |
+| `GOAL.md`, `REFERENCE.md` | the goal of Keystone, a run planned from both ends, in five sentences; and its facts and setup | running in a session of its own |
+| `KICKOFF.md`, `KICKOFF-REVIEW.md` | its first brief, and what was wrong with it | replaced by the goal |
 | `TOPICS.md` | what is built, open and next | |
 | `RAILS.md`, `railport/` | rails in the toolkit: a first look, its scripts, and two fixes as a patch (not merged) | investigation |
 | `matekit/` | belt modules that mate, and the game tests of the bus and sushi roads | done |

@@ -39,7 +39,7 @@ All of it is on the branch `claude/mating-and-keystone`; the test benches and do
 
 ## Running
 
-- **Keystone, a run planned from both ends** (brief in `KICKOFF.md`): its own cloud session, with its work on the branch `claude/keystone-run`.
+- **Keystone, a run planned from both ends** (goal in `GOAL.md`, facts and setup in `REFERENCE.md`; the first brief is `KICKOFF.md`, and `KICKOFF-REVIEW.md` says what was wrong with it): its own cloud session, with its work on the branch `claude/keystone-run`.
   The goal is the whole plan: one half forward from the kit, the other backward from the win, meeting in the middle, then played once.
   It decides by itself when the plan is ready. Restarted on December 23 with a new brief; the branch `claude/keystone` holds the few minutes
   of the first start and can go.
