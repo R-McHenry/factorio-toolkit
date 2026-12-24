@@ -1,0 +1,17 @@
+# four rows of landmines over 8 tiles of front, two tiles apart and staggered; $entity from the Literal
+m00: $entity 0,0
+m01: $entity 2,0
+m02: $entity 4,0
+m03: $entity 6,0
+m10: $entity 1,2
+m11: $entity 3,2
+m12: $entity 5,2
+m13: $entity 7,2
+m20: $entity 0,4
+m21: $entity 2,4
+m22: $entity 4,4
+m23: $entity 6,4
+m30: $entity 1,6
+m31: $entity 3,6
+m32: $entity 5,6
+m33: $entity 7,6

@@ -13,3 +13,4 @@ native/fkroute/target/
 
 # step stores of compiles (saved step results)
 **/out/store/
+examples/defence/out/

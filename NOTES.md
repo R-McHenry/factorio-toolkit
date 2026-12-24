@@ -5990,3 +5990,14 @@ Found while modules were written for every recipe of the game (`scripts/author.p
 - **Left out:** a player walks nowhere, though the half second is one of a player who stands there; robots of a parked spider; what robots carry
   beside building; trees run out (a run without hands fells them for poles alone).
 
+## Waves of biters against a layout (O10, `fk/oracle/waves.py`)
+
+- **A spawned wave does what a real one does.** 22 first attacks of polluted nests on two walls, and the same units spawned three times each: every real one lost as many turrets as its
+  spawned copies, give or take one of their range (3.0 on average against 3.3). Both cross a line in 3 to 6 seconds, in groups of up to 200 (`combat/real.py`).
+- **The land ends at the layout's sides.** On open land a wave walks round the end of a wall and meets no gun. `closed=False` is there to try that.
+- **A wave has 75 seconds.** A fight is over in 10 to 40. What lives longer stands in a hole where no gun is left, and spits at the stone: the wall has been lost, though the base has not been reached.
+- **Death is written down by the scenario.** Reading what is missing afterwards cannot say when it fell, and a mine that goes off is simply gone.
+- **The game's random generator gives the same numbers for all small seeds.** Two seeds that agree to the last biter are one seed: the seed is multiplied first, as the trains do.
+- **A turret asks for nothing until it shoots,** so an ask table gives a wall's belt a rate of 0. The waves supply an end at its written rate instead, or freely.
+- **Oil fills the pipes first**: 3,200 units for eight turrets, where a wave burns 60 to 220.
+- **The walls bring no poles** (M31). The library's wall takes oil and rounds at one end, so a wall of lasers alone would have no face to join by, and is not there.

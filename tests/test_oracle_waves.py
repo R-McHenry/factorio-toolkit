@@ -103,6 +103,28 @@ class Sending(unittest.TestCase):
         self.assertEqual((count["flamethrower-turret"], count["gun-turret"], count["stone-wall"]), (8, 16, 64))
 
 
+    def test_O10_M47_the_mined_wall_is_the_other_behind_mines(self):
+        d, lay, t, r = wall("mined_wall")
+        self.assertTrue(judge(d, lay, t, routed=r).verdict.complete)
+        mines = {lay.xy(e) for e in lay.entities.values() if e.name == "land-mine"}
+        self.assertEqual(len(mines), 128)
+        self.assertEqual({y for _x, y in mines}, {0, 2, 4, 6})
+        self.assertEqual(min(lay.xy(e)[1] for e in lay.entities.values() if e.name == "stone-wall"), 10)
+
+    def test_O10_B18_the_ladder_of_scripts_hold(self):
+        """It climbs until no seed holds, and prices what a wave takes."""
+        from scripts.hold import holds
+        d, lay, _t, _r = wall()
+
+        def run(design, layout, waves, seed, **kw):
+            n = waves[0]
+            ok = n <= 100 or (n == 200 and seed == 1)
+            return X.WaveRun(held=ok, waves=(X.Wave(size=n, held=ok, lost=(("gun-turret", 1),), ammo=(("piercing-rounds-magazine", 2),), hurt=600, energy=8),))
+        got = holds(d, lay, sizes=(50, 100, 200, 400, 800), run=run)
+        self.assertEqual((got.holds, got.most, got.front, [r.held for r in got.rungs]), (100, False, 64, [3, 3, 1, 0]))
+        self.assertAlmostEqual(got.rungs[0].toll, 50 + 2 * 7.5 + 9 + 2, places=1)
+
+
 @unittest.skipUnless(LIVE, "a real game: set FK_FACTORIO to factorio.exe and FK_LIVE=1")
 class LiveWaves(unittest.TestCase):
     def test_O10_the_example_holds_and_a_wall_with_no_turret_does_not(self):

@@ -598,7 +598,7 @@ Rails stand on a grid of their own, of two tiles: part 21.
   call gives, and they come as the game's own attack groups do, 200 at most in one. The land is as wide as the layout and ends at its sides, so
   that none walks round it, unless the call leaves it open. A base stands behind the layout. A wave is held when all of it is dead in the time asked and the base is
   whole; the first that is not ends the run and is a finding. The result says for each wave who came, how many died, what fell, what is
-  damaged, and the rounds, fluid and energy used. Every death is counted at its tick. Turrets are filled by hand each second with what the call names, or by
+  damaged, and the rounds, fluid and energy used. Every death is counted at its tick. Turrets are filled by hand each second with what the call names, and with fluid until they are full before the first wave, or by
   the design's own nets, which are supplied as in O2, and a turret found with nothing to shoot is a finding. Nothing is mended or replaced between waves.
 
 ## 11. Default policies

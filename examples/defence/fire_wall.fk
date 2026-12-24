@@ -1,9 +1,12 @@
+# 64 tiles of wall from the library: stone, flamethrowers, guns behind them. Oil and rounds come in at the west end; the enemy comes from the north.
+# 56 raw units a tile. Measured (game 2.1.28, 3 seeds a size, combat/README.md): it holds 800 attackers at once at evolution 0.45, 0.7 and 0.95, each with the
+# war research of its time. 200 of them take 110, 300 and 730 raw units from it, rounds, repair and what falls, and about 130 crude oil.
 import FireWall from "defence.fk"
 
-box (0, 0) (63, 9)
+box (0, 0) (63, 13)
 
 wall = Stack<cell=FireWall, n=8> @(0, 0)
-port oil: in crude-oil @(0, 5, w)
-port rounds: in piercing-rounds-magazine @(0, 9, w)
+port oil: in crude-oil @(0, 9, w)
+port rounds: in piercing-rounds-magazine @(0, 13, w)
 net oil: oil -> wall[0].i.fluid
 net rounds: rounds -> wall[0].i.ammo

@@ -211,6 +211,13 @@ def run_waves(design, layout, *, waves=(100,), evolution=0.5, mix=None, side="n"
         feed = _LUA_FEED % (S.lua_q(json.dumps(ammo)), S.lua_q(fluid))
         o._send(feed + "rcon.print(1)")
         o.advance(max(1, int(warmup)) * SECOND, warmup=True)
+        full = None
+        for _ in range(60 if fluid else 0):                     # the pipes between the turrets fill up first: no wave used that
+            now = float(o._send(feed + "rcon.print(w.fluid)"))
+            if full is not None and now - full < 1:
+                break
+            full = now
+            o.advance(SECOND, warmup=True)
         rows, fallen = [], []
         for i, size in enumerate(waves, 1):
             o._send(feed + "rcon.print(1)")

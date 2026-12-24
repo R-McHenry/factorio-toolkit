@@ -46,17 +46,44 @@ module MineBand<entity = land-mine> box (0, 0) (14, 4) {
   m = Literal<file="ents/mine_band.ent", entity=$entity> @(0, 0)
 }
 
-interface Supply<ammo, fluid> { fluid: out $fluid
-                                ammo: out $ammo @4 }
+# -- walls that join end to end ------------------------------------------------------------------------------------
+#
+# Each module is 8 tiles of front with the enemy to the north, and takes its oil and its rounds at its west face and passes them
+# on at its east face, so a wall of any length is a row of them, and what feeds it comes in at one end:
+#
+#   import FireWall from "defence.fk"
+#   wall = Stack<cell=FireWall, n=8> @(0, 0)                      # 64 tiles
+#   net oil: well.out -> wall[0].i.fluid
+#   net rounds: shop.take -> wall[0].i.ammo
+#
+# Two walls meet by their faces (`Stack<cell=FireWall, n=4> @wall[-1].o`). The compile places the poles for the hands. What they hold, measured
+# with `fk oracle waves` and in combat/README.md; `python -m scripts.hold` asks it of a wall of your own. Turn it (`rot 1`: enemy to the
+# east) for the other sides. Nothing here shoots backwards well: a wall that ends in open land is taken from behind.
 
-module FireWall<ammo = piercing-rounds-magazine, fluid = crude-oil, gun = gun-turret, belt = transport-belt, hand = inserter> box (0, 0) (7, 9) {
+# What passes from one length of wall to the next: a pipe, and a belt four tiles behind it.
+interface Supply<ammo, fluid> {
+  fluid: out $fluid
+  ammo: out $ammo @4
+}
+
+# Stone, six free tiles, a flamethrower turret in front of two gun turrets. The flamethrower stands in front
+# because it bears 1400 hit points of the spit that would kill the guns.
+module FireWall<ammo = piercing-rounds-magazine, fluid = crude-oil, gun = gun-turret, belt = transport-belt, hand = inserter> box (0, 0) (7, 13) {
   w = Literal<file="ents/wall_row.ent"> @(0, 0)
   c = Literal<file="ents/fire_wall.ent", belt=$belt, hand=$hand> @(0, 0)
-  f = FlameTurret<fluid=$fluid> @(4, 4)
-  g1 = GunTurret<entity=$gun, ammo=$ammo> @(1, 7)
-  g2 = GunTurret<entity=$gun, ammo=$ammo> @(5, 7)
-  socket i: Supply<ammo=$ammo, fluid=$fluid> @(0, 5, w)
-  plug o: Supply<ammo=$ammo, fluid=$fluid> @(7, 5, e)
+  f = FlameTurret<fluid=$fluid> @(4, 8)
+  g1 = GunTurret<entity=$gun, ammo=$ammo> @(1, 11)
+  g2 = GunTurret<entity=$gun, ammo=$ammo> @(5, 11)
+  socket i: Supply<ammo=$ammo, fluid=$fluid> @(0, 9, w)
+  plug o: Supply<ammo=$ammo, fluid=$fluid> @(7, 9, e)
   net fluid: i.fluid -> o.fluid, f.fluid
   net ammo: i.ammo -> o.ammo, g1.ammo, g2.ammo
+}
+
+# The same behind four rows of mines. Robots have to put the mines back: 50 to 70 of them after 200 attackers.
+module MinedWall<ammo = piercing-rounds-magazine, fluid = crude-oil, gun = gun-turret, belt = transport-belt, hand = inserter> box (0, 0) (7, 23) {
+  m = Literal<file="ents/mine_rows.ent", entity=land-mine> @(0, 0)
+  w = FireWall<ammo=$ammo, fluid=$fluid, gun=$gun, belt=$belt, hand=$hand> @(0, 10)
+  socket i: Supply<ammo=$ammo, fluid=$fluid> @(0, 19, w)
+  plug o: Supply<ammo=$ammo, fluid=$fluid> @(7, 19, e)
 }

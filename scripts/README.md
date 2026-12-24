@@ -416,3 +416,9 @@ Script helpers by the owner's decision, not api calls:
 
 Dropped: naming the oracle's folder. `measure` makes its own temporary folder under
 `C:\fk\.game` with free ports, stops its own server and deletes the folder.
+
+**hold** (how large a wave a defence holds). `python3.12 -m scripts.hold wall.fk wall.fkp --evolution 0.7 --research all --ammo gun-turret=piercing-rounds-magazine
+--fluid crude-oil`, or `holds(design, layout, *, sizes=(25, 50, 100, 200, 400, 800), seeds=3, games=4, **run_waves words)`: `run_waves` (O10) at growing
+sizes, each against a whole wall, several games at once, until a size that no seed holds. It prints for each size how many seeds held, the turrets and stone lost, and the toll in
+raw units (what fell, rounds, repair packs, energy; `toll(wave)` prices one). Returns `Held(holds, most, price, front, rungs, lines)`. Example: `examples/defence/fire_wall.fk` at evolution 0.7
+holds 800 for 1,300 raw units, 56 a tile to build.

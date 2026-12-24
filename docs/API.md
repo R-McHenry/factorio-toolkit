@@ -1279,6 +1279,37 @@ What trains did on a layout (O9).
 | `stuck` | `tuple` | `()` |
 | `game_version` | `str` | `''` |
 
+### `WaveRun`
+
+What waves did to a layout (O10).
+
+| field | type | default |
+|---|---|---|
+| `findings` | `tuple` | `()` |
+| `lines` | `tuple` | `()` |
+| `held` | `bool` | `False` |
+| `waves` | `tuple` | `()` |
+| `lost` | `tuple` | `()` |
+| `game_version` | `str` | `''` |
+
+### `Wave`
+
+One wave and what it took.
+
+| field | type | default |
+|---|---|---|
+| `size` | `int` |  |
+| `mix` | `tuple` | `()` |
+| `killed` | `int` | `0` |
+| `held` | `bool` | `False` |
+| `seconds` | `float` | `0.0` |
+| `lost` | `tuple` | `()` |
+| `base` | `int` | `0` |
+| `hurt` | `float` | `0.0` |
+| `ammo` | `tuple` | `()` |
+| `fluid` | `float` | `0.0` |
+| `energy` | `float` | `0.0` |
+
 ### `Measurement`
 
 Asked against got for each connection (O5): ``rows`` are ``fk.judge.table.JudgeRow`` values whose ``together`` (or ``alone``, for an intermittent connection) is measured.
@@ -1554,6 +1585,14 @@ run_trains(design, layout, *, trains=None, train='LCL', minutes=5, warmup=1, fue
 ```
 
 Put trains on a layout in the oracle and count what they do (O9).
+
+### `run_waves`
+
+```python
+run_waves(design, layout, *, waves=(100,), evolution=0.5, mix=None, side='n', closed=True, base_at=None, ammo=None, fluid='', table=None, seconds=75, warmup=0, distance=60, seed=1, research=None, factorio=None, catalog=None) -> WaveRun
+```
+
+Send waves of biters against a layout in the oracle and say how it held (O10).
 
 ### `join_standing`
 
@@ -1933,4 +1972,4 @@ Write a ``Terrain`` to its plain-text file (``fk.terrain.file``), the file ``rea
 
 ## Everything, in one list
 
-`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Drawing`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `JunctionRec`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Obstacles`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerBudget`, `PowerNet`, `RailPort`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `Reading`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Seen`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Track`, `TrackRec`, `Tracked`, `TrainRun`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Work`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `beacon_share`, `beacon_strength`, `capital_reads`, `check_beacons`, `check_ground`, `check_power`, `check_power_budget`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `draw`, `edge_rule`, `elaborate`, `empty_space_of`, `ends`, `finding`, `force`, `force_stated`, `foundation_of`, `foundation_over_rule`, `functools`, `game_facts`, `hand_cells`, `hold`, `join_standing`, `judge`, `judge_net`, `judge_unit`, `lay_tracks`, `layout_dumps`, `layout_loads`, `lua_mode`, `machine_work`, `material_cost`, `measure`, `merge`, `module_effects`, `not_flowing`, `out_dir`, `parse_plan`, `patch`, `picture`, `place_beacons`, `place_into`, `place_poles`, `place_roboports`, `place_routes`, `place_wires`, `plan_routes`, `platform_ground`, `play`, `power_budget`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `qualities`, `quality_roll`, `rate_plan`, `ratio`, `read_alerts`, `read_layout`, `read_plan`, `read_reading`, `read_record`, `read_terrain`, `reading_nets`, `record_table`, `remove_instance`, `remove_net`, `route`, `route_module`, `route_net`, `route_unit`, `run_trains`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `standing_tier`, `start_planner`, `stop_on`, `stop_requested`, `surface_allows`, `table_columns`, `tech_cost`, `technologies`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `upgrades_in_place`, `with_foundation`, `write_layout`, `write_terrain`
+`ActionRow`, `AskNet`, `AskRow`, `AskTable`, `Box`, `Broken`, `CHECKS`, `Catalog`, `Cell`, `Cells`, `Checked`, `Connection`, `Cover`, `DESIGN_BOUND`, `Design`, `Dir`, `Drawing`, `Edge`, `Effort`, `EndRow`, `Ends`, `Entity`, `Finding`, `Force`, `InstRec`, `Instance`, `IntervalRow`, `JudgeNet`, `JudgeRow`, `Judged`, `JunctionRec`, `LIMITED`, `Layout`, `MachineRun`, `Measurement`, `Misuse`, `Net`, `NoForce`, `Node`, `Obstacles`, `Options`, `Oracle`, `Patched`, `Picture`, `Piece`, `Plan`, `PlanError`, `PlannerGame`, `PlayComparison`, `PlayRecord`, `Port`, `PowerBudget`, `PowerNet`, `RailPort`, `RatePlan`, `RateRow`, `Ratio`, `RatioRow`, `Reading`, `RouteRec`, `Routed`, `Scoped`, `Seed`, `Seen`, `Setting`, `Signal`, `Step`, `Stopped`, `Terrain`, `Track`, `TrackRec`, `Tracked`, `TrainRun`, `Transform`, `UNRESOLVED`, `UnitRec`, `Verdict`, `ViewRow`, `Wave`, `WaveRun`, `WireEnd`, `WireNet`, `WireRec`, `Wired`, `Work`, `Written`, `add_connection`, `add_instance`, `add_net`, `alter`, `asks`, `attach_planner`, `automatic_ask`, `beacon_share`, `beacon_strength`, `capital_reads`, `check_beacons`, `check_ground`, `check_power`, `check_power_budget`, `check_robots`, `checks`, `cliff_blocks`, `compare_plays`, `draw`, `edge_rule`, `elaborate`, `empty_space_of`, `ends`, `finding`, `force`, `force_stated`, `foundation_of`, `foundation_over_rule`, `functools`, `game_facts`, `hand_cells`, `hold`, `join_standing`, `judge`, `judge_net`, `judge_unit`, `lay_tracks`, `layout_dumps`, `layout_loads`, `lua_mode`, `machine_work`, `material_cost`, `measure`, `merge`, `module_effects`, `not_flowing`, `out_dir`, `parse_plan`, `patch`, `picture`, `place_beacons`, `place_into`, `place_poles`, `place_roboports`, `place_routes`, `place_wires`, `plan_routes`, `platform_ground`, `play`, `power_budget`, `power_ids`, `power_poles`, `power_switches`, `pump_places`, `qualities`, `quality_roll`, `rate_plan`, `ratio`, `read_alerts`, `read_layout`, `read_plan`, `read_reading`, `read_record`, `read_terrain`, `reading_nets`, `record_table`, `remove_instance`, `remove_net`, `route`, `route_module`, `route_net`, `route_unit`, `run_trains`, `run_waves`, `say`, `search`, `seed`, `seed_lines`, `select`, `standing_layout`, `standing_tier`, `start_planner`, `stop_on`, `stop_requested`, `surface_allows`, `table_columns`, `tech_cost`, `technologies`, `terrain_from_game`, `turned`, `underground_crosses`, `unhold`, `unroute`, `upgrades_in_place`, `with_foundation`, `write_layout`, `write_terrain`

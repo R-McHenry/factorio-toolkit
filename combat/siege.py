@@ -33,7 +33,7 @@ def siege(args):
     with Oracle(name="siege", research="none") as o:
         bad = _lua(o, NEW, [{**{k: c[k] for k in KEYS if c.get(k) is not None}, "id": "c0"}])
         assert json.loads(bad) == {} or json.loads(bad) == [], bad
-        if robots: _lua(o, ROBOTS, {"id": "c0", "y": 18, "stock": {**{k: 200 for k in placed}, "repair-pack": 100}})
+        if robots: _lua(o, ROBOTS, {"id": "c0", "y": 18, "stock": {**{k: 200 for k in placed}, **({"land-mine": 1000} if "land-mine" in placed else {}), "repair-pack": 100}})
         _tick(o, STEP)
         out = []
         for k in range(count):
