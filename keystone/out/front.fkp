@@ -9,9 +9,17 @@ e bi fast-inserter 538,-114 S circuit_enabled=true circuit_condition='{"comparat
 e bb0 buffer-chest 538,-113 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"gun-turret","quality":"normal"},{"comparator":"=","count":800,"index":2,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"repair-pack","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"construction-robot","quality":"normal"}],"index":1}]}'
 e bb1 buffer-chest 539,-113 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"gun-turret","quality":"normal"},{"comparator":"=","count":800,"index":2,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"repair-pack","quality":"normal"}],"index":1}]}'
 e bq medium-electric-pole 537,-114
-e s0 big-electric-pole 496,-127
-e s1 medium-electric-pole 533,-112
+e cport roboport 88,165 read_robot_stats=true
+e ci fast-inserter 88,167 S circuit_enabled=true circuit_condition='{"comparator":"<","constant":300,"first_signal":{"name":"signal-T","type":"virtual"}}'
+e cb0 buffer-chest 88,168 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"gun-turret","quality":"normal"},{"comparator":"=","count":800,"index":2,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"repair-pack","quality":"normal"},{"comparator":"=","count":20,"index":4,"name":"construction-robot","quality":"normal"}],"index":1}]}'
+e cb1 buffer-chest 89,168 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"gun-turret","quality":"normal"},{"comparator":"=","count":800,"index":2,"name":"piercing-rounds-magazine","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"repair-pack","quality":"normal"}],"index":1}]}'
+e cq medium-electric-pole 87,167
+e s0 medium-electric-pole 92,161
+e s1 big-electric-pole 496,-127
+e s2 medium-electric-pole 533,-112
 w 0 red aport ai
 w 0 red bport bi
-w 0 copper s0 aq
-w 0 copper s1 bq
+w 0 red cport ci
+w 0 copper s0 cq
+w 0 copper s1 aq
+w 0 copper s2 bq

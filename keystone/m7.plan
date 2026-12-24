@@ -105,13 +105,13 @@ paste out/fuel_tap.fkp @0,0 ghosts
   carry advanced-circuit 6 in @289,191 --name steel-chest
   when made requester-chest >= 49
   recipe @286,190 assembling-machine-2 buffer-chest
-  when have steel-chest >= 9
-  carry steel-chest 9 in @289,189 --name steel-chest
-  when have electronic-circuit >= 27
-  carry electronic-circuit 27 in @289,190 --name steel-chest
-  when have advanced-circuit >= 9
-  carry advanced-circuit 9 in @289,191 --name steel-chest
-  when made buffer-chest >= 9
+  when have steel-chest >= 11
+  carry steel-chest 11 in @289,189 --name steel-chest
+  when have electronic-circuit >= 33
+  carry electronic-circuit 33 in @289,190 --name steel-chest
+  when have advanced-circuit >= 11
+  carry advanced-circuit 11 in @289,191 --name steel-chest
+  when made buffer-chest >= 11
   recipe @286,190 assembling-machine-2 storage-chest
   when have steel-chest >= 6
   carry steel-chest 6 in @289,189 --name steel-chest
@@ -324,7 +324,7 @@ paste out/fuel_tap.fkp @0,0 ghosts
 [ when research logistic-system and made requester-chest >= 6
   paste out/clean.fkp @0,0 ghosts      # clean air for the nests' sake (make_clean.py)
 ]
-[ when research logistic-system and made buffer-chest >= 5      # the far ports hold turrets, rounds and robots of their own (make_front.py)
+[ when research logistic-system and made buffer-chest >= 7      # the far ports hold turrets, rounds and robots of their own (make_front.py)
   decon 217,185,217,185      # the carriers' works asks for its own red circuits from here on: hour 21 had ninety-seven carriers and not one free
   at +1m
   paste out/carriers_ask.fkp @0,0 ghosts force
