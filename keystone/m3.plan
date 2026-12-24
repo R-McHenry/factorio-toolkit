@@ -1,6 +1,5 @@
 # M0 and M3 from ghosts, by M2's robots out of what the base makes: the reactor's other half, then the far copper and coal.
 from m2
-research concrete flammables low-density-structure processing-unit rocket-fuel rocket-silo
 [ decon -20,-28,-20,-28                    # the old joints of the oil works' water line, under the new turbines
   decon -11,-28,-10,-28
   at +20s
@@ -29,5 +28,20 @@ paste out/m3_frame.fkp @0,0 ghosts force
   at +15m
   save m3
 ]
-on keep repeat 1m when alert no-research and research rocket-silo do research nuclear-power
+[ when built r                             # the field's own guard, from the turrets M2's works made during the raid (guard_free.plan: six stands kept it whole)
+  at +1m
+  k0: paste out/guns12.fkp @564,-158 ghosts force
+  game --file lua/arm.lua 563,-159,571,-153 firearm-magazine=10
+  k1: paste out/guns12.fkp @564,-140 ghosts force
+  game --file lua/arm.lua 563,-141,571,-135 firearm-magazine=10
+  k2: paste out/guns12.fkp @562,-122 ghosts force
+  game --file lua/arm.lua 561,-123,569,-117 firearm-magazine=10
+  k3: paste out/guns12.fkp @544,-108 ghosts force
+  game --file lua/arm.lua 543,-109,551,-103 firearm-magazine=10
+  k4: paste out/guns12.fkp @530,-172 ghosts force
+  game --file lua/arm.lua 529,-173,537,-167 firearm-magazine=10
+  k5: paste out/guns12.fkp @508,-160 ghosts force
+  game --file lua/arm.lua 507,-161,515,-155 firearm-magazine=10
+]
+on keep repeat 1m when alert no-research do research low-density-structure processing-unit rocket-fuel rocket-silo nuclear-power
 end 720m
