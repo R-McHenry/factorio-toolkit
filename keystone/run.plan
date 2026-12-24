@@ -2563,6 +2563,19 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ when research logistic-system and made requester-chest >= 6
       paste out/clean.fkp @0,0 ghosts      # clean air for the nests' sake (make_clean.py)
     ]
+    [ when have roboport >= 2 and have gun-turret >= 60 and have big-electric-pole >= 4      # the pocket between the mines and the works, while it is empty: at hour 12.0 nothing stood there, at 12.3 nine nests (make_front.py)
+      m7_pb: paste out/pocket_b.fkp @0,0 ghosts force
+      m7_ga: paste out/guns12.fkp @434,-30 ghosts force
+      game --file lua/arm.lua 433,-31,441,-25 firearm-magazine=12
+      m7_gb: paste out/guns12.fkp @453,-30 ghosts force
+      game --file lua/arm.lua 452,-31,460,-25 firearm-magazine=12
+      when built m7_pb and built m7_ga and built m7_gb
+      m7_pc: paste out/pocket_c.fkp @0,0 ghosts force
+      m7_gc: paste out/guns12.fkp @434,20 ghosts force
+      game --file lua/arm.lua 433,19,441,25 firearm-magazine=12
+      m7_gd: paste out/guns12.fkp @453,20 ghosts force
+      game --file lua/arm.lua 452,19,460,25 firearm-magazine=12
+    ]
     [ when research logistic-system and made buffer-chest >= 11      # the far ports hold turrets, rounds and robots of their own (make_front.py)
       decon 217,185,217,185      # the carriers' works asks for its own red circuits from here on: hour 21 had ninety-seven carriers and not one free
       at +1m
@@ -2622,7 +2635,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +3m
       game --file lua/creep.lua back port=528,-48 reach=70 keep=455,-51,464,-44;483,-47,492,-40;509,-44,518,-37;537,-46,546,-39;563,-61,572,-54;561,-123,570,-116;543,-109,552,-102;453,-126,462,-119;501,-115,510,-108
       at +4m
-      m7_pa: paste out/pocket_a.fkp @0,0 ghosts force      # the pocket between the mines and the works (make_front.py)
+      m7_pa: paste out/pocket_a.fkp @0,0 ghosts force
       when built m7_pa
       at +8m
       when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
@@ -2639,27 +2652,6 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/creep.lua go port=440,-60 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
       at +3m
       game --file lua/creep.lua back port=440,-60 reach=70 keep=455,-51,464,-44;483,-47,492,-40;509,-44,518,-37;379,-129,388,-122;395,-61,404,-54;453,-126,462,-119;501,-115,510,-108;433,-31,442,-24;452,-31,461,-24
-      at +2m
-      m7_pb: paste out/pocket_b.fkp @0,0 ghosts force
-      m7_ga: paste out/guns12.fkp @434,-30 ghosts force
-      game --file lua/arm.lua 433,-31,441,-25 firearm-magazine=12
-      m7_gb: paste out/guns12.fkp @453,-30 ghosts force
-      game --file lua/arm.lua 452,-31,460,-25 firearm-magazine=12
-      when built m7_pb and built m7_ga and built m7_gb
-      when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
-      game --file lua/creep.lua go port=448,-28 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua go port=448,-28 reach=55 blocks=3 gap=28 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=448,-28 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
-      at +1m
-      game --file lua/creep.lua go port=448,-28 reach=55 blocks=3 gap=18 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=448,-28 reach=70 far=32 keep=0,0,0,0      # the stands left behind are the next step's turrets
-      at +1m
-      game --file lua/creep.lua go port=448,-28 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
-      at +3m
-      game --file lua/creep.lua back port=448,-28 reach=70 keep=455,-51,464,-44;483,-47,492,-40;509,-44,518,-37;395,-61,404,-54;433,-31,442,-24;452,-31,461,-24;433,19,442,26;452,19,461,26
       at +4m
       when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
       game --file lua/creep.lua go port=448,-28 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
@@ -2675,13 +2667,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/creep.lua go port=448,-28 reach=55 blocks=3 gap=15 rounds=20 round=piercing-rounds-magazine
       at +3m
       game --file lua/creep.lua back port=448,-28 reach=70 keep=455,-51,464,-44;483,-47,492,-40;509,-44,518,-37;395,-61,404,-54;433,-31,442,-24;452,-31,461,-24;433,19,442,26;452,19,461,26
-      at +2m
-      m7_pc: paste out/pocket_c.fkp @0,0 ghosts force
-      m7_gc: paste out/guns12.fkp @434,20 ghosts force
-      game --file lua/arm.lua 433,19,441,25 firearm-magazine=12
-      m7_gd: paste out/guns12.fkp @453,20 ghosts force
-      game --file lua/arm.lua 452,19,460,25 firearm-magazine=12
-      when built m7_pc
+      at +4m
       when have gun-turret >= 96 and have piercing-rounds-magazine >= 1440
       game --file lua/creep.lua go port=448,22 reach=55 blocks=3 gap=40 rounds=20 round=piercing-rounds-magazine
       at +3m

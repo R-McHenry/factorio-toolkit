@@ -41,7 +41,8 @@ def rounds(*ports, **kw): return [l for k, p in enumerate(ports) for l in (["  a
 WAY, P1, P2 = (440, -60), (448, -28), (448, 22)
 HELD = [(434, -30, 8, 6), (453, -30, 8, 6), (434, 20, 8, 6), (453, 20, 8, 6)]
 gun = lambda k, at: [f"  {k}: paste out/guns12.fkp @{at[0]},{at[1]} ghosts force", f"  game --file lua/arm.lua {at[0] - 1},{at[1] - 1},{at[0] + 7},{at[1] + 5} firearm-magazine=12"]
-POCKET = ["  pa: paste out/pocket_a.fkp @0,0 ghosts force      # the pocket between the mines and the works (make_front.py)", "  when built pa", "  at +8m"] + strike(WAY, keep=HELD) + ["  at +2m", "  pb: paste out/pocket_b.fkp @0,0 ghosts force"] + gun("ga", HELD[0]) + gun("gb", HELD[1]) + ["  when built pb and built ga and built gb"] + strike(P1, times=2, keep=HELD) + ["  at +2m", "  pc: paste out/pocket_c.fkp @0,0 ghosts force"] + gun("gc", HELD[2]) + gun("gd", HELD[3]) + ["  when built pc"] + strike(P2, keep=HELD)
+HOLD_IT = ["[ when have roboport >= 2 and have gun-turret >= 60 and have big-electric-pole >= 4      # the pocket between the mines and the works, while it is empty: at hour 12.0 nothing stood there, at 12.3 nine nests (make_front.py)", "  pb: paste out/pocket_b.fkp @0,0 ghosts force"] + gun("ga", HELD[0]) + gun("gb", HELD[1]) + ["  when built pb and built ga and built gb", "  pc: paste out/pocket_c.fkp @0,0 ghosts force"] + gun("gc", HELD[2]) + gun("gd", HELD[3]) + ["]"]
+POCKET = ["  pa: paste out/pocket_a.fkp @0,0 ghosts force", "  when built pa", "  at +8m"] + rounds(WAY, P1, P2, keep=HELD)      # what has settled round it all the same
 PORTS = ((302, 172), (240, 115), (195, -28), (232, 18), (278, -24), (404, 124))
 FRONT = ["[ when research logistic-system and made buffer-chest >= 11      # the far ports hold turrets, rounds and robots of their own (make_front.py)", "  decon 217,185,217,185      # the carriers' works asks for its own red circuits from here on: hour 21 had ninety-seven carriers and not one free", "  at +1m", "  paste out/carriers_ask.fkp @0,0 ghosts force", "  game --file ../spine/lua/limit.lua 218,188 100", "  f: paste out/front.fkp @0,0 ghosts force", "  save front", "]",
          "[ when built f"] + [q for x, y in PORTS for q in ("  when have logistic-robot >= 50", f"  carry logistic-robot 50 in @{x},{y} --name roboport", "  at +2m")][:-1] + ["]",      # the stock must show what left it, or all six orders fall on the first fifty
@@ -52,6 +53,6 @@ if __name__ == "__main__":
     write("front_north", {"a": (LAKE, 1), "b": (NORTH, 1), "c": (WEST, 1)}, [(291, -152, "medium-electric-pole", "aq"), (339, -174, "medium-electric-pole", "bq"), (206, -130, "medium-electric-pole", "cq")])
     fkp("front_east", ["s medium-electric-pole 533,-112", "a big-electric-pole 541,-112", "b big-electric-pole 569,-112", f"p roboport {NE3[0]},{NE3[1]}"], ["s a", "a b"])
     write("pocket_a", {"w": (WAY, 1)}, [(444, -65, "medium-electric-pole", "wq")])
-    fkp("pocket_b", ["s medium-electric-pole 439,-58", "a big-electric-pole 445,-56", "b big-electric-pole 445,-28", f"p roboport {P1[0]},{P1[1]}"], ["s a", "a b"])
+    fkp("pocket_b", ["o medium-electric-pole 444,-65", "s medium-electric-pole 439,-58", "a big-electric-pole 445,-56", "b big-electric-pole 445,-28", f"p roboport {P1[0]},{P1[1]}"], ["o s", "s a", "a b"])
     fkp("pocket_c", ["b big-electric-pole 445,-28", "c big-electric-pole 445,-2", "d big-electric-pole 445,23", f"p roboport {P2[0]},{P2[1]}"], ["b c", "c d"])
     open(os.path.join(OUT, "carriers_ask.fkp"), "w").write(f"fkp 3 carriers\ne c buffer-chest 217,185 {buffer([('advanced-circuit', 60)])}\n")
