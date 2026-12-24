@@ -1,13 +1,14 @@
 {
- "about": "what the toolkit's kickoff kit gives (fk/library/kit/kickoff.lua), read from a fresh kickoff: its six solar panels, and its nuclear plant (fk help start) taken as standing: 20 MW, fuelled for 11 hours",
+ "about": "what the toolkit's kickoff kit gives (fk/library/kit/kickoff.lua), read from a fresh kickoff: a roboport with 40 building robots and the spider's 10, no player's hands, its six solar panels, and its nuclear plant (fk help start) taken as standing: 20 MW, fuelled for 11 hours",
  "power": 20.25,
- "place": 0.1,
+ "hands": false,
  "exact": true,
  "technologies": ["electronics", "steam-power", "worker-robots-speed-1", "worker-robots-storage-1"],
+ "machines": {"roboport": 1, "construction-robot": 50},
  "stock": {"iron-chest": 1, "underground-belt": 20, "splitter": 10, "pipe": 200, "burner-mining-drill": 10,
   "transport-belt": 200, "inserter": 50, "long-handed-inserter": 20, "fast-inserter": 20,
-  "medium-electric-pole": 100, "active-provider-chest": 1, "passive-provider-chest": 10,
-  "storage-chest": 10, "requester-chest": 10, "roboport": 5, "assembling-machine-1": 3, "coal": 200,
-  "stone": 200, "iron-ore": 400, "copper-ore": 400, "iron-plate": 200, "copper-plate": 200,
-  "logistic-robot": 50, "construction-robot": 50, "offshore-pump": 3}
+  "medium-electric-pole": 93, "active-provider-chest": 1, "passive-provider-chest": 10, "storage-chest":
+  10, "requester-chest": 10, "roboport": 5, "assembling-machine-1": 3, "coal": 200, "stone": 200,
+  "iron-ore": 400, "copper-ore": 400, "iron-plate": 200, "copper-plate": 200, "logistic-robot": 50,
+  "offshore-pump": 3}
 }

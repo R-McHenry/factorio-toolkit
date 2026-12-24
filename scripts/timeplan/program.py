@@ -19,6 +19,7 @@ import highspy
 import numpy as np
 from scipy import sparse as sp
 
+from . import robots as R
 from .world import FLOWS, TEND, WOOD_PER_S, real
 
 INF = highspy.kHighsInf
@@ -67,9 +68,9 @@ class Plan:
 
 
 class Program:
-    def __init__(self, world, steps, *, place=0.5, carry=False, threads=1, limit=60.0):
+    def __init__(self, world, steps, *, place=0.5, carry=False, trip=None, threads=1, limit=60.0):
         self.w, self.n, self.place, self.threads, self.limit = world, steps, place, threads, limit
-        self.carry = carry
+        self.carry, self.fixed = carry, trip
         w = world
         self.kinds = tuple(w.kinds)
         names = (*w.items, *FLOWS, *(("N", k) for k in self.kinds), "player", "craft")
@@ -79,6 +80,7 @@ class Program:
         self.ways, self.columns, self.learns, self.index = [], [], [], {}
         self.extra = [set() for _ in range(steps)]          # ways with modules, a set for each step
         self.far = np.zeros(steps)                          # tiles an item travels, where carrying counts
+        self.trip = np.full(steps, R.trip(0, trip))         # tiles a robot flies to where a thing goes
         #: minutes a whole technology not paid for, and a whole goal not met, cost. A little above
         #: what they would really take: much more, and no plan with a small debt would be a step on
         self.fine = 60.0, 300.0
@@ -115,12 +117,26 @@ class Program:
         for k, kind in w.kinds.items():
             d = {i: -float(v) for i, v in kind.beside}
             d[kind.item] = d.get(kind.item, 0.0) - 1.0
-            d["player"] = -self.place * (1 + sum(v for _, v in kind.beside))
+            d["laid"] = -self.things(k)
             add(("put", k), d)
+        for x, plain in w.instead.items():
+            if x in self.row and plain in self.row:
+                add(("use", x), {x: -1.0, plain: 1.0})
+        add(("lay", "by hand"), {"laid": 1.0, "player": -self.place})
         self.P = self._matrix(cols)
         self.act = {x: i for i, x in enumerate(self.acts)}
         self.puts = np.array([self.act["put", k] for k in self.kinds])
         self.digs = np.array([a[0] == "dig" for a in self.acts])
+
+    def things(self, k) -> float:
+        """How many things are put down with one of a kind."""
+        return R.STOWED if k == R.FLYER else 1 + sum(v for _, v in self.w.kinds[k].beside)
+
+    def flights(self, t, known) -> dict:
+        """What a second of one robot's flying comes to in step ``t``: {row: how much of it}."""
+        each, mj = R.flight(self.trip[t], self.w.flying(known))
+        return {self.row["laid"]: 1 / each, self.row["wood"]: 1 / each, self.row["charge"]: mj / each,
+                self.row[R.PORT]: self.trip[t] / R.PORT_WAY / each}
 
     def _matrix(self, cols):
         size = [len(c) for c in cols]
@@ -155,7 +171,7 @@ class Program:
         eased = np.maximum(0.2, 1 + np.array([f.consumption for f in fills])) * part
         beacons = np.array([f.share * w.beacon_power(f.beacon) for f in fills])
         hands = np.maximum(0.0, moved - w.own_hands(kind)) if w.counts_hands(kind) else 0.0 * moved
-        way = moved if not k.moves and not k.cats & {"steam power", "sun"} else 0 * moved
+        way = moved if not k.moves and not k.cats & {"steam power", "sun", "fly", "charge"} else 0 * moved
         got = self._tables[key] = dict(fills=fills, crafts=crafts, more=more, mw=use * eased + (
             drain if use else 0.0) + beacons, burn=burn * eased, hands=hands, moved=way)
         return got
@@ -253,12 +269,17 @@ class Program:
         belts = np.array([dict(k.beside).get(w.small["belt"], 0) for k in w.kinds.values()]) \
             * w.f.cat.belt_throughput(w.small["belt"])
         i_, k_ = np.arange(ni), np.arange(nk)
+        flies = [a for a, way in enumerate(self.ways) if way[0] in ("fly", "fell")]
+        hands = float(w.state.hands)                    # a run may have no player's hands at all
         for t in range(n):
             r0 = t * m
             A = M[:, ids[t]].tocoo()
             v = A.data.copy()
             way = (A.row == carry) & (v < 0)
             v[way] *= self.far[t]
+            if (mine := np.isin(ids[t][A.col], flies)).any():
+                for row, share in self.flights(t, known[t]).items():
+                    v[mine & (A.row == row)] *= share
             add(A.row + r0, A.col + start[t], v)
             A = self.P.tocoo()
             v = A.data.copy()
@@ -271,9 +292,9 @@ class Program:
             add(i_ + r0, o["S"] + (t + 1) * ni + i_, -np.ones(ni))
             add(self.kr + r0, o["N"] + t * nk + k_, np.full(nk, dt[t]))
             add([r0 + player, r0 + craft, r0 + self.row["elec"]], [o["D"] + t] * 3,
-                [1.0, 1.0, w.state.power])
+                [hands, hands, w.state.power])
             if self.far[t]:
-                add([r0 + carry], [o["D"] + t], [WALK])
+                add([r0 + carry], [o["D"] + t], [WALK * hands])
                 add(np.full(nk, r0 + carry), o["N"] + t * nk + k_, belts * dt[t])
             if not held:
                 add(self.kr + r0, np.full(nk, o["D"] + t), near[t])
@@ -299,11 +320,11 @@ class Program:
             if k in w.trigger:                          # opened by making something
                 x, many = w.trigger[k]
                 if x not in gross:
-                    R, Q = M.tocsr()[self.row[x]].toarray().ravel(), self.P.tocsr()[self.row[x]].toarray().ravel()
-                    gross[x] = R, np.array([j for j in np.nonzero(Q > 0)[0] if self.acts[j][0] == "craft"], int), Q
-                R, hand, Q = gross[x]
+                    made_, Q = M.tocsr()[self.row[x]].toarray().ravel(), self.P.tocsr()[self.row[x]].toarray().ravel()
+                    gross[x] = made_, np.array([j for j in np.nonzero(Q > 0)[0] if self.acts[j][0] == "craft"], int), Q
+                made_, hand, Q = gross[x]
                 for t in range(min(T[k], n)):
-                    v = R[ids[t]]
+                    v = made_[ids[t]]
                     j = np.nonzero(v > 0)[0]
                     add(np.full(len(j), e2 + tr[k]), start[t] + j, v[j] / many)
                     add(np.full(len(hand), e2 + tr[k]), o["P"] + t * np_ + hand, Q[hand] / many)
@@ -341,7 +362,7 @@ class Program:
         cu[o["N"]:o["N"] + nk] = stand + spare
         cl[o["D"]:o["L"]] = dt if held else np.maximum(1.0, dt * (1 - reach))
         cu[o["D"]:o["L"]] = dt if held else np.maximum(1.0, dt * (1 + reach))
-        c[o["P"]:o["S"]] = self.toil * np.tile([a[0] != "burn" for a in self.acts], n)
+        c[o["P"]:o["S"]] = self.toil * np.tile([a[0] not in ("burn", "use") for a in self.acts], n)
         c[:o["P"]] = 1e-3 * self.toil
         c[o["D"]:o["L"]] = 1 / 60
         c[o["L"]:o["done"]] = self.fine[0]
@@ -371,21 +392,25 @@ class Program:
         return out
 
     def spread(self, p, more=False) -> bool:
-        """With ``carry``: how far an item goes in each step, from what stands in the plan ``p`` (``more``:
-        and no less than before, so that solving again comes to an end). True where that is further than
-        ``p`` was solved with: it must be solved again to hold."""
-        if not self.carry:
-            return False
+        """How far an item goes in each step (with ``carry``) and how far a robot flies, from what stands in the plan
+        ``p`` (``more``: and no less than before, so that solving again comes to an end). True where that is
+        further than ``p`` was solved with: it must be solved again to hold."""
         near = not self.far_enough(p)
-        tiles = np.array([k.tiles for k in self.w.kinds.values()])
-        far = np.array([way_across(a) for a in p.N @ tiles])
-        self.far = np.maximum(far, self.far) if more else far
+        if not near and not more:
+            return False                                # left as it is: every change costs a plan its balance
+        ground = p.N @ np.array([k.tiles for k in self.w.kinds.values()]) * (1.0 if more else 1.08)     # and room to grow
+        trip = np.array([R.trip(a, self.fixed) for a in ground])
+        self.trip = np.maximum(trip, self.trip) if more else trip
+        if self.carry:
+            far = np.array([way_across(a) for a in ground])
+            self.far = np.maximum(far, self.far) if more else far
         return near
 
     def far_enough(self, p) -> bool:
         """The ways the plan was solved with are no shorter than its factory asks."""
-        tiles = np.array([k.tiles for k in self.w.kinds.values()])
-        return not self.carry or all(way_across(a) <= f * 1.02 for a, f in zip(p.N @ tiles, p.far))
+        ground = p.N @ np.array([k.tiles for k in self.w.kinds.values()])
+        return (not self.carry or all(way_across(a) <= f * 1.02 for a, f in zip(ground, p.far))) and (
+            R.FLYER not in self.w.kinds or all(R.trip(a, self.fixed) <= f * 1.02 for a, f in zip(ground, p.trip)))
 
     def solve(self, T, dt, near=None, reach=0.0, neat=None) -> Plan:
         """Solve; ``near`` (what stands in each step) and ``reach`` (the share a length may move) free
@@ -422,7 +447,8 @@ class Program:
         return Plan(T=dict(T), dt=v[o["D"]:o["L"]].copy(), x=v[:o["P"]], P=v[o["P"]:o["S"]].reshape(n, -1),
                     S=v[o["S"]:o["N"]].reshape(n + 1, self.ni), N=v[o["N"]:o["D"]].reshape(n, self.nk),
                     late=dict(zip(self.tk, v[o["L"]:o["done"]])), done=float(v[o["done"]]) if self.w.goal
-                    else 1.0, y=y, ids=self.ids, start=self.start, far=self.far.copy(), fine=self.fine)
+                    else 1.0, y=y, ids=self.ids, start=self.start, far=self.far.copy(),
+                    trip=self.trip.copy(), fine=self.fine)
 
     # -- ways with modules and beacons --
 
@@ -500,6 +526,7 @@ class Program:
         self.n += 1
         self.extra.insert(t, set(self.extra[t]))
         self.far = np.insert(self.far, t, self.far[t])
+        self.trip = np.insert(self.trip, t, self.trip[t])
 
     # -- reading a plan --
 
@@ -524,14 +551,19 @@ class Program:
                                       "share": fill.share, "modules": dict(fill.inside)}
                 runs.append(run)
             step = {"length": float(p.dt[t]), "opens": sorted(k for k, s in p.T.items() if s == t),
-                    "runs": runs, "crafts": {}, "digs": {}, "burns": {}, "puts": {}}
+                    "runs": runs, "crafts": {}, "digs": {}, "burns": {}, "puts": {}, "lays": {},
+                    "uses": {}}
             for (what, x), v in zip(self.acts, p.P[t]):
                 if v > dust * (0.01 if what == "put" else 1):
-                    step[{"craft": "crafts", "dig": "digs", "burn": "burns", "put": "puts"}[what]][x] = float(v)
+                    step[{"craft": "crafts", "dig": "digs", "burn": "burns", "put": "puts",
+                          "lay": "lays", "use": "uses"}[what]][x] = float(v)
             if p.far[t]:
                 step["way"] = float(p.far[t])
+            if R.FLYER in w.kinds:
+                step["trip"] = float(p.trip[t])
             steps.append(step)
         return {"goal": dict(w.goal), "learn": sorted(w.learn), "place": self.place, "well": w.well,
+                "hands": bool(w.state.hands), "trip": self.fixed,
                 "start": {"machines": {k: float(v) for k, v in zip(self.kinds, p.N[0]) if v > 1e-9},
                           "given": {k: v for k, v in w.state.machines.items() if v},
                           "stock": {k: v for k, v in w.state.stock.items() if v},

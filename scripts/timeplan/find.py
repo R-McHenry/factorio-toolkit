@@ -12,18 +12,21 @@ from .world import World
 #: a technology the goal does not need is in the first plan where it costs under this share of it all,
 #: and is tried by the search under the second
 CHEAP, DEAR = 0.02, 0.5
+#: robots, which change how fast everything stands, are in it up to this share: ``prune`` leaves out what does not pay
+SWARM = 0.3
 TAIL = 6                        # steps after the last technology
 FINER = (1.35, 1.6)             # the steps are cut to so many times their first number
 
 
-def find(goal, learn, state, *, need, share, extras, allow, without, place, carry, well, seconds, search,
-         seed, say, sound):
+def find(goal, learn, state, *, need, share, extras, allow, without, place, carry, trip, well, seconds,
+         search, seed, say, sound):
     """(the timetable as plain data, orders asked, orders kept). ``sound(data)``: the audit's word."""
     say = say or (lambda line: None)
     clock = Clock(seconds)
     f_techs = need[1]
     if extras is None:
-        chosen = {t for t, s in share.items() if s <= CHEAP}
+        from . import facts, flies
+        chosen = {t for t, s in share.items() if s <= (SWARM if flies(facts(), t) else CHEAP)}
         options = {t for t, s in share.items() if s <= DEAR}
     else:
         chosen = options = set(extras)
@@ -32,20 +35,37 @@ def find(goal, learn, state, *, need, share, extras, allow, without, place, carr
                 raise Misuse(f"{t} cannot be researched here")
     w = World(goal, learn, state=state, allow=allow, without=without, extras=chosen | options, well=well,
               need=need)
-    start = set(w.must)
+    more = set(w.must)
     for t in chosen:
-        start |= f_techs[t] - w.known
-    T = first(w, start)
-    n = max(max(T.values(), default=0) + (TAIL if goal else 0), TAIL + 2)
-    if not goal:                            # the plan ends when the last technology opens
-        T[max(T, key=T.get)] = n
-    P = Program(w, n, place=place, carry=carry, limit=max(20.0, seconds / 3))
-    say(f"  {len(w.items)} items, {len(w.recipes)} recipes, {len(T)} technologies, {P.n} steps"
-        + (f"; beside what the goal needs: {', '.join(sorted(start - w.must))}" if start - w.must else ""))
-    p = _begin(P, T, clock, say)
-    p = shorten(P, T, p, clock, near=0.04 * min(p.minutes, 60 + p.minutes / 4), twice=False, say=say)
-    if start - w.must and p.owed < 0.5 and p.done > 0.9:
-        p = prune(P, p, options, clock, say=say)
+        more |= f_techs[t] - w.known
+    best = None
+    # from what the goal needs alone, and with the cheap technologies beside it: small moves lead the two to different
+    # ends, and either may be the better by half
+    for start in [set(w.must)] + [more] * (more != w.must):
+        T = first(w, start)
+        n = max(max(T.values(), default=0) + (TAIL if goal else 0), TAIL + 2)
+        if not goal:                        # the plan ends when the last technology opens
+            T[max(T, key=T.get)] = n
+        P = Program(w, n, place=place, carry=carry, trip=trip, limit=max(20.0, seconds / 3))
+        say(f"  {len(w.items)} items, {len(w.recipes)} recipes, {len(T)} technologies, {P.n} steps"
+            + (f"; beside what the goal needs: {', '.join(sorted(start - w.must))}" if start - w.must else ""))
+        mine = Clock(max(1.0, min(clock.left, seconds * (0.35 if more != w.must else 0.6))))
+        try:
+            p = _begin(P, T, mine, say)
+            p = shorten(P, T, p, mine, near=0.04 * min(p.minutes, 60 + p.minutes / 4), twice=False, say=say)
+            if start - w.must and p.owed < 0.5 and p.done > 0.9:
+                p = prune(P, p, options, mine, say=say)
+        except (GaveUp, Misuse):
+            if best is None and start == more:
+                raise
+            continue
+        if best is None or p.merit < best[1].merit:
+            best = P, p, n
+    if best is None:
+        raise Misuse("the solver found no plan at all: fewer things allowed make a smaller program")
+    P, p, n = best
+    if len(p.T) < len(more) and clock.left > 0.3 * seconds:         # what pays of the rest, one by one
+        p, _asked, _better = _search(P, p, Clock(0.2 * seconds), options=sorted(more - w.must), seed=seed, say=say)
     asked = better = 0
     for times in FINER:
         if search > 0 and times == FINER[-1]:       # a question costs less before the last cut

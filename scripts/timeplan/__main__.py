@@ -19,7 +19,10 @@ def main(argv=None):
                          "reading (fk read -o FILE) with --science or --tech")
     ap.add_argument("--science", help="with a reading or a file: all these packs can research is known")
     ap.add_argument("--tech", help="technologies known, with commas, each with what it needs first")
-    ap.add_argument("--place", help="seconds of the player's time for each thing put down (0.5), or none")
+    ap.add_argument("--place", help="seconds of the player's time for each thing put down by hand (0.5), or none: "
+                                    "putting down costs nothing")
+    ap.add_argument("--trip", type=float, help="tiles from the stock to where robots build (default: grows with the "
+                                               "base, from 30); 200 to 400 for fields far out")
     ap.add_argument("--allow", help=f"what the plan may use beyond the goal's needs: {', '.join(ALLOW)} "
                                     "(all of them), or none")
     ap.add_argument("--without", help="recipes, machines, modules or technologies to do without")
@@ -47,7 +50,7 @@ def main(argv=None):
         for note in state.notes:
             print(f"note: {note}")
         place = None if o.place is None else 0.0 if o.place == "none" else float(o.place)
-        t = plan(",".join(o.goal), state, place=place, allow=ALLOW if o.allow is None else split(o.allow),
+        t = plan(",".join(o.goal), state, place=place, trip=o.trip, allow=ALLOW if o.allow is None else split(o.allow),
                  without=split(o.without), carry=not o.no_carry, well=o.well, seconds=o.seconds, search=o.search,
                  seed=o.seed, say=None if o.quiet else lambda x: print(x, file=sys.stderr, flush=True))
     except (Misuse, OSError, ValueError) as e:

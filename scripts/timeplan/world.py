@@ -3,7 +3,8 @@ the toolkit's facts (``fk.api``) and grown from the goal until nothing is added.
 
 A *way* is one machine on one recipe with one fill of modules and one layout of beacons (``fills``).
 ``FLOWS`` cannot be stored: ``elec`` and ``heat`` (MJ), ``hand`` (items a second carried by inserters
-beyond a machine's own two), ``carry`` (items times tiles of way).
+beyond a machine's own two), ``carry`` (items times tiles of way), ``laid`` (things put down) and
+``charge`` (MJ for robots).
 """
 from __future__ import annotations
 
@@ -15,7 +16,9 @@ from fk.api import (Catalog, Misuse, game_facts, machine_work, module_effects, q
 from scripts._common import needs_first
 from scripts.ways import SIDES, layouts, together
 
-FLOWS = ("elec", "heat", "hand", "carry")
+from .robots import FLYER, PORT, PORT_MW, TREE
+
+FLOWS = ("elec", "heat", "hand", "carry", "laid", "charge")
 #: what the ground of nauvis gives; a data set without Space Age gives all its resources
 NAUVIS = ("iron-ore", "copper-ore", "coal", "stone", "uranium-ore", "crude-oil")
 SPACE_AGE = "space-age"
@@ -26,9 +29,9 @@ TEND = 0.05
 WOOD_PER_S = 4.0                # wood a second from felling trees
 SUN = 0.7                       # a solar panel's mean over a day, of its output at noon
 SUN_STORE = 0.84                # accumulators a panel needs to last the night
-#: seconds of the player's time for a thing placed, where nothing says otherwise
+#: seconds of the player's time for a thing put down by hand, where nothing says otherwise
 PLACE = 0.5
-ALLOW = ("modules", "beacons", "machines", "research")
+ALLOW = ("modules", "beacons", "machines", "research", "robots")
 
 
 def real(kind) -> str:
@@ -322,6 +325,7 @@ class World:
                 continue
             self.must |= item.get(x, frozenset()) - self.known
         self.techs = tuple(sorted(self.must | more))
+        self.instead = self._instead()
         self.settle()
 
     def _small(self, item) -> dict:
@@ -341,6 +345,19 @@ class World:
                     "energy_source") == "electric", "inserter"),
                 "pole": first("electric-pole", usual="small-electric-pole")}
 
+    def _instead(self) -> dict:
+        """{what lies in store: the belt, inserter or pole it stands in for}: a better one that is there goes down
+        beside a machine as the plain one does."""
+        rows, out = self.f.f["entities"], {}
+        for part in ("belt", "inserter", "pole"):
+            plain = self.small[part]
+            for x, n in self.state.stock.items():
+                r = rows.get(x)
+                if r and n and x != plain and x != self.small["fast"] and plain in rows \
+                        and r["type"] == rows[plain]["type"] and r.get("energy_source") == rows[plain].get("energy_source"):
+                    out[x] = plain
+        return out
+
     # -- growing it --
 
     def open(self, r) -> bool:
@@ -356,8 +373,9 @@ class World:
                     makers.setdefault(x, []).append(r)
         fuels = {n: r["fuel_value_j"] / 1e6 for n, r in f.f["fuels"].items()
                  if r["category"] == "chemical" and n in ("coal", "wood", "solid-fuel")}
-        self.fuels = {n: v for n, v in fuels.items() if n in makers or n == "wood"}
-        want = set(self.goal) | {"coal"} & set(self.fuels)
+        # with no player only robots bring wood, a tree a flight: enough to build with, and no forest to burn
+        self.fuels = {n: v for n, v in fuels.items() if n in makers or n == "wood" and self.state.hands}
+        want = set(self.goal) | {"coal"} & set(self.fuels) | set(self.instead)
         for t in self.techs:
             want |= set(packs(f, t))
             trig = trigger_item(f, t)
@@ -365,6 +383,7 @@ class World:
         recipes, kinds, cats = {}, {}, {"lab"} if any(packs(f, t) for t in self.techs) else set()
         self._power(kinds, recipes, makers)
         self._movers(kinds, recipes, makers)
+        self._flyers(kinds, recipes, makers)
         for k in kinds.values():
             cats |= {"water"} if any(i == "offshore-pump" for i, _ in k.beside) else set()
         while True:
@@ -417,10 +436,15 @@ class World:
                            if v.cats & d.cats and self._runs(v, d))
         self.units = {t: units(f, t) for t in self.techs}
         self.trigger = {t: trigger_item(f, t) for t in self.techs if f.techs[t].trigger}
-        self.before = {t: tuple(p for p in f.techs[t].prerequisites if p in self.techs)
-                       for t in self.techs}
+        # what opens before it: what the game asks, and what opens its packs, where a start has skipped that
+        self.before = {t: tuple(dict.fromkeys(
+            p for p in (*f.techs[t].prerequisites, *(o for x in packs(f, t) for o in f.opened.get(x, ())[:1]))
+            if p in self.techs and p != t)) for t in self.techs}
         # opened by digging something with a machine the technology before it gives: two steps on
         self.dug = {t for t in self.techs if (f.techs[t].trigger or {}).get("type") == "mine-entity"}
+        # the first step a technology can open in: with no hands and no machine that crafts, one is put down first
+        self.soonest = 1 if self.state.hands or any(
+            "crafting" in self.kinds[k].cats for k in self.state.machines if k in self.kinds) else 2
         self._fills = {}
 
     def _useful(self, m) -> bool:
@@ -493,7 +517,26 @@ class World:
             recipes["belt"] = self.f._rec("belt", {}, {"carry": self.f.cat.belt_throughput(belt)}, {}, 1.0,
                                           ("belt",))
 
+    def _flyers(self, kinds, recipes, makers):
+        """Construction robots and the roboports that charge them, where there are any or they can be made. What a
+        second of flying builds and takes hangs on the way and the research (``Program.flights``)."""
+        have = lambda n: n in makers or self.state.stock.get(n) or self.state.machines.get(n)
+        if not all(have(n) and n not in self.without and self.f.cat.has_entity(n) for n in (FLYER, PORT)) or not (
+                "robots" in self.allow or not self.state.hands):
+            return
+        kinds[FLYER] = Kind(FLYER, FLYER, frozenset(("fly",)), 1.0, 0, 0)
+        kinds[PORT] = Kind(PORT, PORT, frozenset(("charge",)), 1.0, *self.f.cat.size(PORT),
+                           beside=((self.small["pole"], 1),))
+        recipes["fly"] = self.f._rec("fly", {"charge": 1.0, PORT: 1.0}, {"laid": 1.0}, {}, 1.0, ("fly",))
+        if not self.state.hands:
+            recipes["fell"] = self.f._rec("fell", {"charge": 1.0}, {"wood": TREE}, {}, 1.0, ("fly",))
+        recipes["charge"] = self.f._rec("charge", {"elec": PORT_MW}, {"charge": PORT_MW}, {}, 1.0, ("charge",))
+
     # -- numbers --
+
+    def flying(self, techs) -> float:
+        """What research adds to the speed of robots."""
+        return sum(self.f.techs[t].effects.get("worker-robot-speed", 0.0) for t in techs)
 
     def bonus(self, kind, techs) -> float:
         """What research adds to a kind of machine: a lab's speed, a drill's productivity."""
@@ -553,6 +596,8 @@ class World:
         """(MW drawn at work, MW drain, MW burnt) of one plain machine."""
         row = self.f.f["entities"].get(real(kind)) or {}
         use = float(row.get("energy_w") or 0.0) / 1e6
+        if kind == PORT:                                # what it gives to robots is a flow of its own
+            return use, 0.0, 0.0
         if row.get("burner"):
             return 0.0, 0.0, use / float(row.get("effectivity") or 1.0)
         if row.get("energy_source") != "electric" or row.get("type") in ("generator", "solar-panel"):
@@ -574,7 +619,7 @@ class World:
         (``fast``: fast inserters are to be had) on every tile of two sides."""
         k = self.kinds[kind]
         if k.fed or not k.cats or any(c.startswith(("dig ", "pump ")) for c in k.cats) \
-                or k.moves or k.cats & {"steam power", "sun", "water"}:
+                or k.moves or k.cats & {"steam power", "sun", "water", "fly", "charge"}:
             return float("inf")
         best = self.small["fast" if fast and self.small["fast"] in self.kinds else "inserter"]
         return SIDES * k.width * self.f.cat.inserter_throughput(best) if best in self.kinds else float("inf")

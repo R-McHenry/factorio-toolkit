@@ -38,7 +38,7 @@ def _run(run) -> tuple:
 
 
 #: runs that are no machine a player sets a recipe on
-_QUIET = ("move ", "belt", "steam power", "sun", "pump water")
+_QUIET = ("move ", "belt", "steam power", "sun", "pump water", "fly", "fell", "charge")
 
 
 def _join(items, many_of, limit) -> str:
@@ -74,6 +74,22 @@ def _wrap(head, text, width=118) -> list:
     return out + [line]
 
 
+def _builders(data, steps, a, z) -> str:
+    """How many things went down in a stretch, and by whom; "" where hands did it all and robots are none."""
+    stand = Counter(data["start"]["machines"])
+    for s in steps[:z]:
+        stand.update(s["puts"])
+    if stand["construction-robot"] < 0.5 or z < a:
+        return ""
+    secs = sum(s["length"] for s in steps[a:z + 1]) or 1.0
+    hand = sum(sum((s.get("lays") or {}).values()) for s in steps[a:z + 1])
+    things = sum(n * (0.02 if k == "construction-robot" else 1 + sum(data["beside"].get(k, {}).values()))
+                 for s in steps[a:z + 1] for k, n in s["puts"].items())
+    busy = sum(r["seconds"] for s in steps[a:z + 1] for r in s["runs"] if r["recipe"] in ("fly", "fell")) / secs
+    return f"{many(busy)} of {many(stand['construction-robot'])} robots at work, {max(0.0, things - hand) / secs * 60:,.0f} " \
+        f"things a minute" + (f"; by hand {hand / secs * 60:,.0f}" if hand / secs * 60 >= 0.5 else "")
+
+
 def goal_words(data) -> str:
     return ", ".join([f"{n:,.10g} {x}" for x, n in data["goal"].items()] + list(data["learn"]))
 
@@ -86,8 +102,14 @@ def lines(data, *, seconds=None, asked=0, better=0, every=None, next_steps=None)
     learned = [x for s in steps for x in s["opens"]] + data["opens_at_the_end"]
     out = [f"{goal_words(data)}: done after {clock(total)} ({placed:,.0f} things put down, "
            f"{len(learned)} technolog{'y' if len(learned) == 1 else 'ies'})"]
+    swarm = sum(r["seconds"] for s in steps for r in s["runs"] if r["recipe"] == "fly")
+    trips = [s["trip"] for s in steps if "trip" in s]
+    who = [f"by hand, {data['place']:.3g} s a thing"] if data.get("hands", True) and any(
+        s.get("lays") for s in steps) else []
+    who += [f"by robots, {min(trips):,.0f}" + (f" to {max(trips):,.0f}" if max(trips) > 1.05 * min(trips) else "")
+            + " tiles from the stock"] if swarm else []
     out += _wrap("  from", f"{start['from']}; " + (
-        f"each thing put down takes {data['place']:.3g} s of the player's time" if data["place"]
+        "things are put down " + " and ".join(who or ["by nobody"]) if data["place"] or not data.get("hands", True)
         else "putting things down takes no time")
         + ("" if seconds is None else f"; found in {seconds:.0f} s and checked step by step against the "
            "game's facts" + (f", {asked} other orders tried, {better} kept" if asked else
@@ -122,7 +144,7 @@ def lines(data, *, seconds=None, asked=0, better=0, every=None, next_steps=None)
         out += _wrap(f"  {clock(at):>7} to {clock(at + s['length']):>7}", words or "let it run")
         at += s["length"]
         shown += 1
-    out += ["", "timetable: l learned (when), + put down, = at work at the end of the stretch: what is made "
+    out += ["", "timetable: l learned (when), r who builds, + put down, = at work at the end of the stretch: what is made "
             "and by how many machines"]
     ends, t = [], 0.0
     for s in steps:
@@ -152,7 +174,7 @@ def lines(data, *, seconds=None, asked=0, better=0, every=None, next_steps=None)
         more = len(made) - SHOWN
         doing = "; ".join(f"{what}: " + " + ".join(f"{many(n)} {x}" for x, n in by[:3])
                           for what, by in made[:SHOWN]) + (f"; {more} more thing{'s' * (more > 1)}" if more > 0 else "")
-        rows = [("l", ", ".join(opens)), ("+", _join([(k, n) for k, n in puts.most_common() if n >= 0.05],
+        rows = [("l", ", ".join(opens)), ("r", _builders(data, steps, a, min(z, len(steps) - 2))), ("+", _join([(k, n) for k, n in puts.most_common() if n >= 0.05],
                                                      "kinds", 9)), ("=", doing)]
         for mark, text in rows:
             if text:

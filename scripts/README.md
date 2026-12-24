@@ -230,13 +230,18 @@ toolkit does not: `pip install highspy numpy scipy`.
   (`--science logistic`, `--tech automation-2,...`), which a reading does not say. In a running game this
   prints it: `fk game 'local t={} for n,x in pairs(game.forces.player.technologies) do if x.researched
   then t[#t+1]=n end end rcon.print(table.concat(t,","))'`. A state file holds `machines:`, `stock:`,
-  `technologies:`, `science:` and `power:` (`scripts/timeplan/state.py` shows one).
-- **What it may use** (`--allow modules,beacons,machines,research`, all of them unless said): beyond what
-  the goal needs, technologies for faster machines, modules, beacons, faster labs and richer drills come
-  in where they pay. The cheap ones start in the plan and are left out one by one where the plan is no
+  `technologies:`, `science:`, `power:` and `hands: 0` for a run without a player (`scripts/timeplan/state.py`
+  shows one). The kit is such a run: 50 building robots, a roboport and five more, and no hands.
+- **What it may use** (`--allow modules,beacons,machines,research,robots`, all of them unless said): beyond
+  what the goal needs, technologies for faster machines, modules, beacons, faster labs, richer drills and
+  building robots come in where they pay. The cheap ones start in the plan and are left out one by one where the plan is no
   longer without them; `--search SECONDS` tries the rest, and other orders. `--without NAME,...` does
   without a recipe, machine or technology.
-- **The kind of run** (`--place`): seconds of the player's time for each thing put down (0.5; `none`).
+- **Who builds.** How fast a base grows is not a setting. The player's hands put a thing down in `--place` seconds
+  (0.5; `none`: it costs nothing). A robot flies to each thing and back, one a flight, so robots build as fast as
+  there are robots, as research lets them fly, as far as they have to go and as roboports charge them; and robots
+  and roboports have to be made first. The rule is measured (`workbench/robots`, `scripts/timeplan/robots.py`). The way
+  is 30 tiles at first and grows with the base; `--trip 200` where the fields lie far out.
 - **What it takes for granted**, said with every plan: machines are real numbers, nothing has a place,
   things are where they are wanted at once but for the belts that carry them (each item once, the mean
   way from the middle of a factory that size; `--no-carry` leaves that out), ore and oil never run
@@ -245,8 +250,8 @@ toolkit does not: `pip install highspy numpy scipy`.
   the plan and other planets are left out.
 - **What is shown holds.** `scripts/timeplan/audit.py` replays every plan from the game's facts without
   the program that found it: stocks, power, fuel, machines at work against those that stand, every
-  technology's science, the player's time. A plan that breaks a rule is refused with the rule's name.
-- From Python: `plan(goal, state, place=, allow=, without=, seconds=, search=)` gives a `Timetable`
+  technology's science, the player's time, hands and robots enough for all that is put down. A plan that breaks a rule is refused with the rule's name.
+- From Python: `plan(goal, state, place=, trip=, allow=, without=, seconds=, search=)` gives a `Timetable`
   (`minutes`, `lines`, `data`, `write(path)`); `bare()`, `kit()`, `read(path)`, `of_reading(reading,
   science=)` give states.
 
