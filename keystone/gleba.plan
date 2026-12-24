@@ -112,7 +112,7 @@ from fulgora
   carry steel-plate 55 in @289,190 --name steel-chest
   when have electronic-circuit >= 165
   carry electronic-circuit 165 in @289,191 --name steel-chest
-  when made solar-panel >= 68
+  when made solar-panel >= 73
   recipe @286,190 assembling-machine-2 heat-exchanger
   when have copper-plate >= 200
   carry copper-plate 200 in @289,189 --name steel-chest
