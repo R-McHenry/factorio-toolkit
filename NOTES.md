@@ -5760,4 +5760,5 @@ Version 0.4.0 invalidates cached pre-Astra results (U1).
   verdict stays short, since the design asks for them, and `left_out` says which they are. Pieces
   missing for another reason are told apart: a provider chest that `stores` pastes (`hold=`), and
   the turrets of a layout that is compiled and not pasted yet.
-- `docs/BUNDLE.md` is the format's only home.
+- `docs/BUNDLE.md` is the format's only home, `fk/atlas/page/` the page's, and `docs/PAGE.md` is on
+  the page's files and words. The page has no build step and takes nothing from the internet.

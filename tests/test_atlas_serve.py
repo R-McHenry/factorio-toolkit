@@ -2,6 +2,7 @@
 import http.client
 import json
 import os
+import re
 import tempfile
 import threading
 import unittest
@@ -62,6 +63,29 @@ class Served(unittest.TestCase):
                      "/icons/..%5c..%5csecret.txt", "/icons/../secret.png", f"/bundle/store/{store}"):
             self.assertEqual(self.get(path)[0], 404, path)
         self.assertEqual(self.get("/", host="elsewhere.example")[0], 403)
+
+    def test_V18_the_toolkits_own_page_is_whole(self):
+        """Every file the page names is in its folder, and none is on another machine."""
+        with mock.patch.dict(os.environ):
+            os.environ.pop("FK_ATLAS_PAGE", None)
+            home = serve.page_dir()
+        self.assertEqual(home, os.path.join(os.path.dirname(serve.__file__), "page"))
+        todo, seen = ["index.html"], set()
+        while todo:
+            name = todo.pop()
+            seen.add(name)
+            with open(os.path.join(home, name), encoding="utf-8") as f:
+                text = f.read()
+            self.assertEqual(set(re.findall(r"https?://[^/'\"]+", text)) - {"http://www.w3.org"}, set())
+            links = re.findall(r"""(?:from|import) *\(?["'](\.[^"'\s]+)["']""", text)
+            if name == "index.html":
+                links = re.findall(r'(?:src|href)="(?!data:)([^"]+)"', text)
+            for x in links:
+                to = os.path.normpath(os.path.join(os.path.dirname(name), x)).replace(os.sep, "/")
+                todo += [to] if to not in seen else []
+        have = {os.path.relpath(os.path.join(d, f), home).replace(os.sep, "/")
+                for d, _s, files in os.walk(home) for f in files}
+        self.assertEqual(have, seen)
 
     def test_V18_it_is_listed_while_it_runs_and_stop_ends_it(self):
         st, = serve.running()

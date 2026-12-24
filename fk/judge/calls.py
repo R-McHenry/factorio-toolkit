@@ -547,6 +547,7 @@ def _grade(flat, lg, g, fn, leaks, routed, options, long_runs, quick=False):
         if more > 0:
             what += f" ... {more} more"
         findings.append(Finding("partly-connected" if reached else "no-route", fn.net,
+                                # the atlas's page reads the ends' names from this message
                                 f"not connected: {what}", step="judge", cls=cls))
     for text in leaks:
         findings.append(Finding("leak", fn.net, text, step="judge"))

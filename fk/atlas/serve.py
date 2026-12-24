@@ -38,20 +38,13 @@ _TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=
 
 
 def page_dir(given: str | None = None) -> str:
-    """The folder of the page's files: the one named, ``FK_ATLAS_PAGE``, or the toolkit's own. In
-    a checkout where the page is worked on elsewhere, ``page.path`` (git-ignored) holds its folder."""
-    here = os.path.dirname(os.path.abspath(__file__))
-    own = os.path.join(here, "page")
-    if not os.path.isdir(own) and os.path.isfile(os.path.join(here, "page.path")):
-        with open(os.path.join(here, "page.path"), encoding="utf-8") as f:
-            own = f.read().strip()
-    for p in (given, os.environ.get("FK_ATLAS_PAGE"), own):
-        if p:
-            if os.path.isfile(os.path.join(p, "index.html")):
-                return os.path.abspath(p)
-            raise Misuse(f"atlas: {p} holds no page (index.html)",
-                         advice="--page DIR, or the FK_ATLAS_PAGE variable, names the page's folder")
-    raise AssertionError
+    """The folder of the page's files: the one named, ``FK_ATLAS_PAGE``, or the toolkit's own."""
+    own = os.path.join(os.path.dirname(os.path.abspath(__file__)), "page")
+    p = given or os.environ.get("FK_ATLAS_PAGE") or own
+    if os.path.isfile(os.path.join(p, "index.html")):
+        return os.path.abspath(p)
+    raise Misuse(f"atlas: {p} holds no page (index.html)",
+                 advice="--page DIR, or the FK_ATLAS_PAGE variable, names the page's folder")
 
 
 def icon_dirs(factorio: str | None = None) -> tuple:
@@ -375,4 +368,6 @@ class _Handler(BaseHTTPRequestHandler):
 
 # TEST: V18 tests/test_atlas_serve.py the page, the bundle and an icon are served; a path that leaves
 #       their folders, the store and another host's name are not
+# TEST: V18 tests/test_atlas_serve.py the toolkit's own page has every file it names and names none on
+#       another machine
 # TEST: V19 tests/test_atlas_serve.py an input that changes reaches an open page as `changed`

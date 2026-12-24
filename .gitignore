@@ -15,5 +15,3 @@ native/fkroute/target/
 
 # what `fk atlas` writes beside layouts
 **/out/atlas/
-# the folder of a page that is worked on elsewhere (fk/atlas/serve.py, page_dir)
-fk/atlas/page.path

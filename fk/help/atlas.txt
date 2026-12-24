@@ -16,6 +16,22 @@ the open page changes too. It starts no game and reads no running one.
     --research R       none, all or NAME,NAME: for a layout that does not say its own
     fk atlas --help    every word
 
+On the page:
+
+    drag, wheel          move, zoom
+    point, click         what it is; choose it (click it again, or Esc, to let go)
+    right click          one step out: piece, module, block
+    /                    search: a name, or a condition: recipe=pipe, net met=no, load>=0.99,
+                         verdict=short|left-out|unchecked|not-judged,
+                         net state=not-routed|in-part|left-out|short|leaks|met|joined
+    1 to 7               colour by kind, items, load, asks, duty, live, age
+    f, h                 frame what is chosen; the whole map
+    space, left, right   play the run; the paste before or after
+
+The address holds the whole view (place, colours, what is chosen, the clock): copy it to share it.
+A block whose layout lacks only pieces a script took out of it reads "Complete but for 3 drills
+left out" there; fk's own verdict on it is short.
+
 It takes, in any order: a source, a layout, a folder of layouts, a game folder, a play's record
 (plays/NAME.jsonl), a plan, a saved reading, a terrain file (fk terrain read AREA -o ground.txt),
 measured rates (fk oracle measure SOURCE LAYOUT -o rates.json). What it does not have it lists as
@@ -33,4 +49,5 @@ In a make script, with what the script holds (a design it changed among them):
     a = atlas(design=d, layout=layout, table=table)      # writes out/atlas/NAME, judged
     print("\n".join(a.lines))                            # a.path, a.blocks, a.missing
 
-The data is a folder of JSON files; docs/BUNDLE.md says what each holds.
+The data is a folder of JSON files; docs/BUNDLE.md says what each holds. docs/PAGE.md is on the
+page: its files, and what its figures and words mean.
