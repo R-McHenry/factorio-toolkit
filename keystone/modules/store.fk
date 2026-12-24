@@ -18,3 +18,8 @@ module Tap<item, limit> box (0, 0) (2, 0) {
   port o: out $item @(0, 0, s)
   net a: i -> o
 }
+# Store: a hand from the last tile of a belt into a chest the robots empty: what a works makes, into stock, 2.3 a second at most.
+module Store<item> box (0, 0) (0, 2) {
+  l = Literal<file="ents/shelfend.ent"> @(0, 0)
+  port i: in $item @(0, 0, n)
+}

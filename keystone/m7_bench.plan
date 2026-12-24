@@ -106,7 +106,8 @@ game --file lua/lend.lua 98,85 storage-chest=3
   at +3m
   wt: paste out/worm_guns.fkp @-34,-182 ghosts force on vulcanus
   game --file ../spine/lua/arm.lua surface=vulcanus -34,-182,-3,-169 firearm-magazine=10
-  at +12m
+  when built wt
+  at +9m
   wu: paste out/worm_bait.fkp @-26,-200 ghosts force on vulcanus
   game --file ../spine/lua/arm.lua surface=vulcanus -26,-200,-19,-199 firearm-magazine=10
   at +15m      # its round takes nine

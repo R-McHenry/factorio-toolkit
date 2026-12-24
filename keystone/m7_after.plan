@@ -1,6 +1,9 @@
 # bench: from the loaded block on (written by lab/m7bench.py)
 from m7block
 game --file lua/lend.lua 98,85 radar=1 passive-provider-chest=10
+game --file lua/know.lua physical-projectile-damage-5 repair-pack
+game --file lua/jolt.lua nauvis on 60
+on sky repeat 1m when time > 0 do game --file lua/hubfill.lua hub=swallow
 [ at +1s
   wh1: paste out/worm_bait.fkp @4,-162 ghosts force on vulcanus
   game --file ../spine/lua/arm.lua surface=vulcanus 4,-162,11,-161 firearm-magazine=10
@@ -26,6 +29,7 @@ game --file lua/lend.lua 98,85 radar=1 passive-provider-chest=10
   when arrived kit-spider
   game --file spider.lua empty x=-2 y=-20 radius=6
   at +20s
+  save m7dead1
   yard1: paste ../spine/out/vulcanus_yard.fkp @0,0 ghosts on vulcanus
   when built yard1
   carry logistic-robot 10 in @8,-38 --name roboport on vulcanus
@@ -61,7 +65,9 @@ game --file lua/lend.lua 98,85 radar=1 passive-provider-chest=10
   at +3m
   wt: paste out/worm_guns.fkp @-34,-182 ghosts force on vulcanus
   game --file ../spine/lua/arm.lua surface=vulcanus -34,-182,-3,-169 firearm-magazine=10
-  at +12m
+  when built wt
+  save m7guns
+  at +9m
   wu: paste out/worm_bait.fkp @-26,-200 ghosts force on vulcanus
   game --file ../spine/lua/arm.lua surface=vulcanus -26,-200,-19,-199 firearm-magazine=10
   at +15m      # its round takes nine

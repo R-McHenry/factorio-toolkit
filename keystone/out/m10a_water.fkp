@@ -1,0 +1,28 @@
+fkp 3 m10a_water
+e w0 offshore-pump 367,-223 N
+e w1 pipe 367,-222
+e w2 pipe-to-ground 366,-222 E
+e w3 pipe-to-ground 357,-222 W
+e w4 pipe 356,-222
+e w5 pipe-to-ground 356,-221 N
+e w6 pipe-to-ground 356,-211 S
+e w7 pipe-to-ground 356,-210 N
+e w8 pipe-to-ground 356,-200 S
+e w9 pipe-to-ground 356,-199 N
+e w10 pipe-to-ground 356,-189 S
+e w11 pipe-to-ground 356,-188 N
+e w12 pipe-to-ground 356,-178 S
+e w13 pipe-to-ground 356,-177 N
+e w14 pipe-to-ground 356,-167 S
+e w15 pipe-to-ground 356,-166 N
+e w16 pipe-to-ground 356,-156 S
+e w17 pipe-to-ground 356,-155 N
+e w18 pipe-to-ground 356,-145 S
+e w19 pipe-to-ground 356,-144 N
+e w20 pipe-to-ground 356,-134 S
+e w21 pipe-to-ground 356,-133 N
+e w22 pipe-to-ground 356,-125 S
+e w23 pipe 356,-124
+e w24 pipe 355,-124
+e w25 pipe 354,-124
+e w26 pipe 353,-124

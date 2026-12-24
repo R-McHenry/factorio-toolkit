@@ -1,0 +1,411 @@
+fkp 3 m10a
+area box -60,-240,640,260
+inst lq module origin 334,-84 rot 2 box 0,0,76,62
+inst lq/b1 module origin 328,-89 rot 2 box -1,-1,1,0
+inst lq/b1/m literal origin 328,-89 rot 2
+inst lq/b2 module origin 328,-94 rot 2 box -1,-1,1,0
+inst lq/b2/m literal origin 328,-94 rot 2
+inst lq/hc1 module origin 318,-128 rot 2 box -1,-1,1,1
+inst lq/hc1/m literal origin 318,-128 rot 2
+inst lq/hc2 module origin 310,-128 rot 2 box -1,-1,1,1
+inst lq/hc2/m literal origin 310,-128 rot 2
+inst lq/hc3 module origin 302,-128 rot 2 box -1,-1,1,1
+inst lq/hc3/m literal origin 302,-128 rot 2
+inst lq/hc4 module origin 294,-128 rot 2 box -1,-1,1,1
+inst lq/hc4/m literal origin 294,-128 rot 2
+inst lq/hc5 module origin 286,-128 rot 2 box -1,-1,1,1
+inst lq/hc5/m literal origin 286,-128 rot 2
+inst lq/heavy module origin 298,-110 rot 2 box -1,-1,1,1
+inst lq/heavy/m literal origin 298,-110 rot 2
+inst lq/light module origin 278,-118 rot 2 box -1,-1,1,1
+inst lq/light/m literal origin 278,-118 rot 2
+inst lq/pl module origin 326,-138 rot 2 box -1,-1,1,1
+inst lq/pl/m literal origin 326,-138 rot 2
+inst lq/r1 module origin 318,-92 rot 0 box -2,-2,2,2
+inst lq/r1/m literal origin 318,-92 rot 0
+inst lq/r2 module origin 308,-92 rot 0 box -2,-2,2,2
+inst lq/r2/m literal origin 308,-92 rot 0
+inst lq/r3 module origin 298,-92 rot 0 box -2,-2,2,2
+inst lq/r3/m literal origin 298,-92 rot 0
+inst lq/r4 module origin 288,-92 rot 0 box -2,-2,2,2
+inst lq/r4/m literal origin 288,-92 rot 0
+inst lq/r5 module origin 278,-92 rot 0 box -2,-2,2,2
+inst lq/r5/m literal origin 278,-92 rot 0
+inst lq/r6 module origin 268,-92 rot 0 box -2,-2,2,2
+inst lq/r6/m literal origin 268,-92 rot 0
+inst ports literal origin 0,0 rot 0
+inst rf1 module origin 250,-121 rot 2 box 0,0,51,6
+inst rf1/row stack origin 248,-121 rot 2
+inst rf1/row/0 module origin 248,-121 rot 2 box 0,0,11,5
+inst rf1/row/0/a module origin 247,-123 rot 2 box -1,-1,1,1
+inst rf1/row/0/a/m literal origin 247,-123 rot 2
+inst rf1/row/0/b module origin 239,-123 rot 2 box -1,-1,1,1
+inst rf1/row/0/b/m literal origin 239,-123 rot 2
+inst rf1/row/0/l literal origin 248,-121 rot 2
+inst rf1/row/0/s module origin 243,-123 rot 2 box -1,-1,1,1
+inst rf1/row/0/s/m literal origin 243,-123 rot 2
+inst rf1/row/1 module origin 236,-121 rot 2 box 0,0,11,5
+inst rf1/row/1/a module origin 235,-123 rot 2 box -1,-1,1,1
+inst rf1/row/1/a/m literal origin 235,-123 rot 2
+inst rf1/row/1/b module origin 227,-123 rot 2 box -1,-1,1,1
+inst rf1/row/1/b/m literal origin 227,-123 rot 2
+inst rf1/row/1/l literal origin 236,-121 rot 2
+inst rf1/row/1/s module origin 231,-123 rot 2 box -1,-1,1,1
+inst rf1/row/1/s/m literal origin 231,-123 rot 2
+inst rf1/row/2 module origin 224,-121 rot 2 box 0,0,11,5
+inst rf1/row/2/a module origin 223,-123 rot 2 box -1,-1,1,1
+inst rf1/row/2/a/m literal origin 223,-123 rot 2
+inst rf1/row/2/b module origin 215,-123 rot 2 box -1,-1,1,1
+inst rf1/row/2/b/m literal origin 215,-123 rot 2
+inst rf1/row/2/l literal origin 224,-121 rot 2
+inst rf1/row/2/s module origin 219,-123 rot 2 box -1,-1,1,1
+inst rf1/row/2/s/m literal origin 219,-123 rot 2
+inst rf1/row/3 module origin 212,-121 rot 2 box 0,0,11,5
+inst rf1/row/3/a module origin 211,-123 rot 2 box -1,-1,1,1
+inst rf1/row/3/a/m literal origin 211,-123 rot 2
+inst rf1/row/3/b module origin 203,-123 rot 2 box -1,-1,1,1
+inst rf1/row/3/b/m literal origin 203,-123 rot 2
+inst rf1/row/3/l literal origin 212,-121 rot 2
+inst rf1/row/3/s module origin 207,-123 rot 2 box -1,-1,1,1
+inst rf1/row/3/s/m literal origin 207,-123 rot 2
+inst rf2 module origin 250,-109 rot 2 box 0,0,51,6
+inst rf2/row stack origin 248,-109 rot 2
+inst rf2/row/0 module origin 248,-109 rot 2 box 0,0,11,5
+inst rf2/row/0/a module origin 247,-111 rot 2 box -1,-1,1,1
+inst rf2/row/0/a/m literal origin 247,-111 rot 2
+inst rf2/row/0/b module origin 239,-111 rot 2 box -1,-1,1,1
+inst rf2/row/0/b/m literal origin 239,-111 rot 2
+inst rf2/row/0/l literal origin 248,-109 rot 2
+inst rf2/row/0/s module origin 243,-111 rot 2 box -1,-1,1,1
+inst rf2/row/0/s/m literal origin 243,-111 rot 2
+inst rf2/row/1 module origin 236,-109 rot 2 box 0,0,11,5
+inst rf2/row/1/a module origin 235,-111 rot 2 box -1,-1,1,1
+inst rf2/row/1/a/m literal origin 235,-111 rot 2
+inst rf2/row/1/b module origin 227,-111 rot 2 box -1,-1,1,1
+inst rf2/row/1/b/m literal origin 227,-111 rot 2
+inst rf2/row/1/l literal origin 236,-109 rot 2
+inst rf2/row/1/s module origin 231,-111 rot 2 box -1,-1,1,1
+inst rf2/row/1/s/m literal origin 231,-111 rot 2
+inst rf2/row/2 module origin 224,-109 rot 2 box 0,0,11,5
+inst rf2/row/2/a module origin 223,-111 rot 2 box -1,-1,1,1
+inst rf2/row/2/a/m literal origin 223,-111 rot 2
+inst rf2/row/2/b module origin 215,-111 rot 2 box -1,-1,1,1
+inst rf2/row/2/b/m literal origin 215,-111 rot 2
+inst rf2/row/2/l literal origin 224,-109 rot 2
+inst rf2/row/2/s module origin 219,-111 rot 2 box -1,-1,1,1
+inst rf2/row/2/s/m literal origin 219,-111 rot 2
+inst rf2/row/3 module origin 212,-109 rot 2 box 0,0,11,5
+inst rf2/row/3/a module origin 211,-111 rot 2 box -1,-1,1,1
+inst rf2/row/3/a/m literal origin 211,-111 rot 2
+inst rf2/row/3/b module origin 203,-111 rot 2 box -1,-1,1,1
+inst rf2/row/3/b/m literal origin 203,-111 rot 2
+inst rf2/row/3/l literal origin 212,-109 rot 2
+inst rf2/row/3/s module origin 207,-111 rot 2 box -1,-1,1,1
+inst rf2/row/3/s/m literal origin 207,-111 rot 2
+inst st module origin 192,-116 rot 0 box 0,0,0,2
+inst st/l literal origin 192,-116 rot 0
+net a
+net b
+net c
+net d
+net lq/coal
+net lq/gas
+net lq/heavy
+net lq/light
+net lq/plastic
+net lq/starts
+net lq/steam
+net lq/water
+net rf1/l
+net rf1/o
+net rf1/row/0/f
+net rf1/row/0/li
+net rf1/row/0/p
+net rf1/row/1/f
+net rf1/row/1/li
+net rf1/row/1/p
+net rf1/row/2/f
+net rf1/row/2/li
+net rf1/row/2/p
+net rf1/row/3/f
+net rf1/row/3/li
+net rf1/row/3/p
+net rf1/row/mate0.0
+net rf1/row/mate0.1
+net rf1/row/mate0.2
+net rf1/row/mate1.0
+net rf1/row/mate1.1
+net rf1/row/mate1.2
+net rf2/l
+net rf2/o
+net rf2/row/0/f
+net rf2/row/0/li
+net rf2/row/0/p
+net rf2/row/1/f
+net rf2/row/1/li
+net rf2/row/1/p
+net rf2/row/2/f
+net rf2/row/2/li
+net rf2/row/2/p
+net rf2/row/3/f
+net rf2/row/3/li
+net rf2/row/3/p
+net rf2/row/mate0.0
+net rf2/row/mate0.1
+net rf2/row/mate0.2
+net rf2/row/mate1.0
+net rf2/row/mate1.1
+net rf2/row/mate1.2
+cover power
+cover stands
+e rf1/row/0/a/m/m assembling-machine-2 247,-123 S recipe=rocket-fuel
+e rf1/row/0/b/m/m assembling-machine-2 239,-123 S recipe=rocket-fuel
+e rf1/row/0/l/1 pipe 248,-121 S
+e rf1/row/0/l/2 pipe 247,-121 S
+e rf1/row/0/l/3 pipe 246,-121 S
+e rf1/row/0/l/4 pipe 245,-121 S
+e rf1/row/0/l/5 pipe 244,-121 S
+e rf1/row/0/l/6 pipe 243,-121 S
+e rf1/row/0/l/7 pipe 242,-121 S
+e rf1/row/0/l/8 pipe 241,-121 S
+e rf1/row/0/l/9 pipe 240,-121 S
+e rf1/row/0/l/10 pipe 239,-121 S
+e rf1/row/0/l/11 pipe 238,-121 S
+e rf1/row/0/l/12 pipe 237,-121 S
+e rf1/row/0/l/13 inserter 245,-123 W
+e rf1/row/0/l/14 inserter 241,-123 E
+e rf1/row/0/l/15 inserter 247,-125 S
+e rf1/row/0/l/16 inserter 239,-125 S
+e rf1/row/0/l/17 transport-belt 248,-126 W
+e rf1/row/0/l/18 transport-belt 247,-126 W
+e rf1/row/0/l/19 transport-belt 246,-126 W
+e rf1/row/0/l/20 transport-belt 245,-126 W
+e rf1/row/0/l/21 transport-belt 244,-126 W
+e rf1/row/0/l/22 transport-belt 243,-126 W
+e rf1/row/0/l/23 transport-belt 242,-126 W
+e rf1/row/0/l/24 transport-belt 241,-126 W
+e rf1/row/0/l/25 transport-belt 240,-126 W
+e rf1/row/0/l/26 transport-belt 239,-126 W
+e rf1/row/0/l/27 transport-belt 238,-126 W
+e rf1/row/0/l/28 transport-belt 237,-126 W
+e rf1/row/0/s/m/m chemical-plant 243,-123 S recipe=solid-fuel-from-light-oil
+e rf1/row/1/a/m/m assembling-machine-2 235,-123 S recipe=rocket-fuel
+e rf1/row/1/b/m/m assembling-machine-2 227,-123 S recipe=rocket-fuel
+e rf1/row/1/l/1 pipe 236,-121 S
+e rf1/row/1/l/2 pipe 235,-121 S
+e rf1/row/1/l/3 pipe 234,-121 S
+e rf1/row/1/l/4 pipe 233,-121 S
+e rf1/row/1/l/5 pipe 232,-121 S
+e rf1/row/1/l/6 pipe 231,-121 S
+e rf1/row/1/l/7 pipe 230,-121 S
+e rf1/row/1/l/8 pipe 229,-121 S
+e rf1/row/1/l/9 pipe 228,-121 S
+e rf1/row/1/l/10 pipe 227,-121 S
+e rf1/row/1/l/11 pipe 226,-121 S
+e rf1/row/1/l/12 pipe 225,-121 S
+e rf1/row/1/l/13 inserter 233,-123 W
+e rf1/row/1/l/14 inserter 229,-123 E
+e rf1/row/1/l/15 inserter 235,-125 S
+e rf1/row/1/l/16 inserter 227,-125 S
+e rf1/row/1/l/17 transport-belt 236,-126 W
+e rf1/row/1/l/18 transport-belt 235,-126 W
+e rf1/row/1/l/19 transport-belt 234,-126 W
+e rf1/row/1/l/20 transport-belt 233,-126 W
+e rf1/row/1/l/21 transport-belt 232,-126 W
+e rf1/row/1/l/22 transport-belt 231,-126 W
+e rf1/row/1/l/23 transport-belt 230,-126 W
+e rf1/row/1/l/24 transport-belt 229,-126 W
+e rf1/row/1/l/25 transport-belt 228,-126 W
+e rf1/row/1/l/26 transport-belt 227,-126 W
+e rf1/row/1/l/27 transport-belt 226,-126 W
+e rf1/row/1/l/28 transport-belt 225,-126 W
+e rf1/row/1/s/m/m chemical-plant 231,-123 S recipe=solid-fuel-from-light-oil
+e rf1/row/2/a/m/m assembling-machine-2 223,-123 S recipe=rocket-fuel
+e rf1/row/2/b/m/m assembling-machine-2 215,-123 S recipe=rocket-fuel
+e rf1/row/2/l/1 pipe 224,-121 S
+e rf1/row/2/l/2 pipe 223,-121 S
+e rf1/row/2/l/3 pipe 222,-121 S
+e rf1/row/2/l/4 pipe 221,-121 S
+e rf1/row/2/l/5 pipe 220,-121 S
+e rf1/row/2/l/6 pipe 219,-121 S
+e rf1/row/2/l/7 pipe 218,-121 S
+e rf1/row/2/l/8 pipe 217,-121 S
+e rf1/row/2/l/9 pipe 216,-121 S
+e rf1/row/2/l/10 pipe 215,-121 S
+e rf1/row/2/l/11 pipe 214,-121 S
+e rf1/row/2/l/12 pipe 213,-121 S
+e rf1/row/2/l/13 inserter 221,-123 W
+e rf1/row/2/l/14 inserter 217,-123 E
+e rf1/row/2/l/15 inserter 223,-125 S
+e rf1/row/2/l/16 inserter 215,-125 S
+e rf1/row/2/l/17 transport-belt 224,-126 W
+e rf1/row/2/l/18 transport-belt 223,-126 W
+e rf1/row/2/l/19 transport-belt 222,-126 W
+e rf1/row/2/l/20 transport-belt 221,-126 W
+e rf1/row/2/l/21 transport-belt 220,-126 W
+e rf1/row/2/l/22 transport-belt 219,-126 W
+e rf1/row/2/l/23 transport-belt 218,-126 W
+e rf1/row/2/l/24 transport-belt 217,-126 W
+e rf1/row/2/l/25 transport-belt 216,-126 W
+e rf1/row/2/l/26 transport-belt 215,-126 W
+e rf1/row/2/l/27 transport-belt 214,-126 W
+e rf1/row/2/l/28 transport-belt 213,-126 W
+e rf1/row/2/s/m/m chemical-plant 219,-123 S recipe=solid-fuel-from-light-oil
+e rf1/row/3/a/m/m assembling-machine-2 211,-123 S recipe=rocket-fuel
+e rf1/row/3/b/m/m assembling-machine-2 203,-123 S recipe=rocket-fuel
+e rf1/row/3/l/1 pipe 212,-121 S
+e rf1/row/3/l/2 pipe 211,-121 S
+e rf1/row/3/l/3 pipe 210,-121 S
+e rf1/row/3/l/4 pipe 209,-121 S
+e rf1/row/3/l/5 pipe 208,-121 S
+e rf1/row/3/l/6 pipe 207,-121 S
+e rf1/row/3/l/7 pipe 206,-121 S
+e rf1/row/3/l/8 pipe 205,-121 S
+e rf1/row/3/l/9 pipe 204,-121 S
+e rf1/row/3/l/10 pipe 203,-121 S
+e rf1/row/3/l/11 pipe 202,-121 S
+e rf1/row/3/l/12 pipe 201,-121 S
+e rf1/row/3/l/13 inserter 209,-123 W
+e rf1/row/3/l/14 inserter 205,-123 E
+e rf1/row/3/l/15 inserter 211,-125 S
+e rf1/row/3/l/16 inserter 203,-125 S
+e rf1/row/3/l/17 transport-belt 212,-126 W
+e rf1/row/3/l/18 transport-belt 211,-126 W
+e rf1/row/3/l/19 transport-belt 210,-126 W
+e rf1/row/3/l/20 transport-belt 209,-126 W
+e rf1/row/3/l/21 transport-belt 208,-126 W
+e rf1/row/3/l/22 transport-belt 207,-126 W
+e rf1/row/3/l/23 transport-belt 206,-126 W
+e rf1/row/3/l/24 transport-belt 205,-126 W
+e rf1/row/3/l/25 transport-belt 204,-126 W
+e rf1/row/3/l/26 transport-belt 203,-126 W
+e rf1/row/3/l/27 transport-belt 202,-126 W
+e rf1/row/3/l/28 transport-belt 201,-126 W
+e rf1/row/3/s/m/m chemical-plant 207,-123 S recipe=solid-fuel-from-light-oil
+e rf2/row/0/a/m/m assembling-machine-2 247,-111 S recipe=rocket-fuel
+e rf2/row/0/b/m/m assembling-machine-2 239,-111 S recipe=rocket-fuel
+e rf2/row/0/l/1 pipe 248,-109 S
+e rf2/row/0/l/2 pipe 247,-109 S
+e rf2/row/0/l/3 pipe 246,-109 S
+e rf2/row/0/l/4 pipe 245,-109 S
+e rf2/row/0/l/5 pipe 244,-109 S
+e rf2/row/0/l/6 pipe 243,-109 S
+e rf2/row/0/l/7 pipe 242,-109 S
+e rf2/row/0/l/8 pipe 241,-109 S
+e rf2/row/0/l/9 pipe 240,-109 S
+e rf2/row/0/l/10 pipe 239,-109 S
+e rf2/row/0/l/11 pipe 238,-109 S
+e rf2/row/0/l/12 pipe 237,-109 S
+e rf2/row/0/l/13 inserter 245,-111 W
+e rf2/row/0/l/14 inserter 241,-111 E
+e rf2/row/0/l/15 inserter 247,-113 S
+e rf2/row/0/l/16 inserter 239,-113 S
+e rf2/row/0/l/17 transport-belt 248,-114 W
+e rf2/row/0/l/18 transport-belt 247,-114 W
+e rf2/row/0/l/19 transport-belt 246,-114 W
+e rf2/row/0/l/20 transport-belt 245,-114 W
+e rf2/row/0/l/21 transport-belt 244,-114 W
+e rf2/row/0/l/22 transport-belt 243,-114 W
+e rf2/row/0/l/23 transport-belt 242,-114 W
+e rf2/row/0/l/24 transport-belt 241,-114 W
+e rf2/row/0/l/25 transport-belt 240,-114 W
+e rf2/row/0/l/26 transport-belt 239,-114 W
+e rf2/row/0/l/27 transport-belt 238,-114 W
+e rf2/row/0/l/28 transport-belt 237,-114 W
+e rf2/row/0/s/m/m chemical-plant 243,-111 S recipe=solid-fuel-from-light-oil
+e rf2/row/1/a/m/m assembling-machine-2 235,-111 S recipe=rocket-fuel
+e rf2/row/1/b/m/m assembling-machine-2 227,-111 S recipe=rocket-fuel
+e rf2/row/1/l/1 pipe 236,-109 S
+e rf2/row/1/l/2 pipe 235,-109 S
+e rf2/row/1/l/3 pipe 234,-109 S
+e rf2/row/1/l/4 pipe 233,-109 S
+e rf2/row/1/l/5 pipe 232,-109 S
+e rf2/row/1/l/6 pipe 231,-109 S
+e rf2/row/1/l/7 pipe 230,-109 S
+e rf2/row/1/l/8 pipe 229,-109 S
+e rf2/row/1/l/9 pipe 228,-109 S
+e rf2/row/1/l/10 pipe 227,-109 S
+e rf2/row/1/l/11 pipe 226,-109 S
+e rf2/row/1/l/12 pipe 225,-109 S
+e rf2/row/1/l/13 inserter 233,-111 W
+e rf2/row/1/l/14 inserter 229,-111 E
+e rf2/row/1/l/15 inserter 235,-113 S
+e rf2/row/1/l/16 inserter 227,-113 S
+e rf2/row/1/l/17 transport-belt 236,-114 W
+e rf2/row/1/l/18 transport-belt 235,-114 W
+e rf2/row/1/l/19 transport-belt 234,-114 W
+e rf2/row/1/l/20 transport-belt 233,-114 W
+e rf2/row/1/l/21 transport-belt 232,-114 W
+e rf2/row/1/l/22 transport-belt 231,-114 W
+e rf2/row/1/l/23 transport-belt 230,-114 W
+e rf2/row/1/l/24 transport-belt 229,-114 W
+e rf2/row/1/l/25 transport-belt 228,-114 W
+e rf2/row/1/l/26 transport-belt 227,-114 W
+e rf2/row/1/l/27 transport-belt 226,-114 W
+e rf2/row/1/l/28 transport-belt 225,-114 W
+e rf2/row/1/s/m/m chemical-plant 231,-111 S recipe=solid-fuel-from-light-oil
+e rf2/row/2/a/m/m assembling-machine-2 223,-111 S recipe=rocket-fuel
+e rf2/row/2/b/m/m assembling-machine-2 215,-111 S recipe=rocket-fuel
+e rf2/row/2/l/1 pipe 224,-109 S
+e rf2/row/2/l/2 pipe 223,-109 S
+e rf2/row/2/l/3 pipe 222,-109 S
+e rf2/row/2/l/4 pipe 221,-109 S
+e rf2/row/2/l/5 pipe 220,-109 S
+e rf2/row/2/l/6 pipe 219,-109 S
+e rf2/row/2/l/7 pipe 218,-109 S
+e rf2/row/2/l/8 pipe 217,-109 S
+e rf2/row/2/l/9 pipe 216,-109 S
+e rf2/row/2/l/10 pipe 215,-109 S
+e rf2/row/2/l/11 pipe 214,-109 S
+e rf2/row/2/l/12 pipe 213,-109 S
+e rf2/row/2/l/13 inserter 221,-111 W
+e rf2/row/2/l/14 inserter 217,-111 E
+e rf2/row/2/l/15 inserter 223,-113 S
+e rf2/row/2/l/16 inserter 215,-113 S
+e rf2/row/2/l/17 transport-belt 224,-114 W
+e rf2/row/2/l/18 transport-belt 223,-114 W
+e rf2/row/2/l/19 transport-belt 222,-114 W
+e rf2/row/2/l/20 transport-belt 221,-114 W
+e rf2/row/2/l/21 transport-belt 220,-114 W
+e rf2/row/2/l/22 transport-belt 219,-114 W
+e rf2/row/2/l/23 transport-belt 218,-114 W
+e rf2/row/2/l/24 transport-belt 217,-114 W
+e rf2/row/2/l/25 transport-belt 216,-114 W
+e rf2/row/2/l/26 transport-belt 215,-114 W
+e rf2/row/2/l/27 transport-belt 214,-114 W
+e rf2/row/2/l/28 transport-belt 213,-114 W
+e rf2/row/2/s/m/m chemical-plant 219,-111 S recipe=solid-fuel-from-light-oil
+e rf2/row/3/a/m/m assembling-machine-2 211,-111 S recipe=rocket-fuel
+e rf2/row/3/b/m/m assembling-machine-2 203,-111 S recipe=rocket-fuel
+e rf2/row/3/l/1 pipe 212,-109 S
+e rf2/row/3/l/2 pipe 211,-109 S
+e rf2/row/3/l/3 pipe 210,-109 S
+e rf2/row/3/l/4 pipe 209,-109 S
+e rf2/row/3/l/5 pipe 208,-109 S
+e rf2/row/3/l/6 pipe 207,-109 S
+e rf2/row/3/l/7 pipe 206,-109 S
+e rf2/row/3/l/8 pipe 205,-109 S
+e rf2/row/3/l/9 pipe 204,-109 S
+e rf2/row/3/l/10 pipe 203,-109 S
+e rf2/row/3/l/11 pipe 202,-109 S
+e rf2/row/3/l/12 pipe 201,-109 S
+e rf2/row/3/l/13 inserter 209,-111 W
+e rf2/row/3/l/14 inserter 205,-111 E
+e rf2/row/3/l/15 inserter 211,-113 S
+e rf2/row/3/l/16 inserter 203,-113 S
+e rf2/row/3/l/17 transport-belt 212,-114 W
+e rf2/row/3/l/18 transport-belt 211,-114 W
+e rf2/row/3/l/19 transport-belt 210,-114 W
+e rf2/row/3/l/20 transport-belt 209,-114 W
+e rf2/row/3/l/21 transport-belt 208,-114 W
+e rf2/row/3/l/22 transport-belt 207,-114 W
+e rf2/row/3/l/23 transport-belt 206,-114 W
+e rf2/row/3/l/24 transport-belt 205,-114 W
+e rf2/row/3/l/25 transport-belt 204,-114 W
+e rf2/row/3/l/26 transport-belt 203,-114 W
+e rf2/row/3/l/27 transport-belt 202,-114 W
+e rf2/row/3/l/28 transport-belt 201,-114 W
+e rf2/row/3/s/m/m chemical-plant 207,-111 S recipe=solid-fuel-from-light-oil
+e st/l/b transport-belt 192,-116 S
+e st/l/c passive-provider-chest 192,-114
+e st/l/h fast-inserter 192,-115

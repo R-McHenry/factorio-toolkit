@@ -1,0 +1,17 @@
+# M10a: the launch yard's fuel, out of the far coal: Liquefier west of the trunk that brings the coal down (column 347), eight cells of RocketFuel in two rows west of it, a chest at the end. Water from the lake at 360,-225.
+import Liquefier from "modules/liquefy.fk"
+import RocketFuel from "modules/parts.fk"
+import Store from "modules/store.fk"
+import OffshorePump from "power.fk"
+box (-60, -240) (640, 260)
+lq = Liquefier @(334, -84, rot 2)
+rf1 = RocketFuel<n=4> @(250, -121, rot 2)
+rf2 = RocketFuel<n=4> @(250, -109, rot 2)
+st = Store<item=rocket-fuel> @(192, -116)
+ports = Literal<file="ents/m10a_ports.ent"> @(0, 0)
+port coal: in coal @(346, -110, n) rate=13/s
+port water: in water @(352, -124, e) rate=100/s
+net a: coal -> lq.coal
+net b: water -> lq.water
+net c: lq.light_out -> rf1.light, rf2.light
+net d: rf1.out, rf2.out -> st.i

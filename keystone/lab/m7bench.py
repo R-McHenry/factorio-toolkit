@@ -24,4 +24,4 @@ e = q.index("  game --file spider.lua go 14,-95 -12,-60", k); open(H + "/m7_figh
 # and everything after the block: the bait, the works, the trips
 a = open(H + "/m7_late.plan").read(); k = a.index("  save m7block\n") + len("  save m7block\n")
 a = "\n".join(l for l in a[k:].split("\n") if not re.match(r"on (upv|boardv|downv|landv) ", l)).replace("done wh0", "time > 0")
-open(H + "/m7_after.plan", "w").write("# bench: from the loaded block on (written by lab/m7bench.py)\nfrom m7block\ngame --file lua/lend.lua 98,85 radar=1 passive-provider-chest=10\n[ at +1s\n" + a)
+open(H + "/m7_after.plan", "w").write("# bench: from the loaded block on (written by lab/m7bench.py)\nfrom m7block\ngame --file lua/lend.lua 98,85 radar=1 passive-provider-chest=10\ngame --file lua/know.lua physical-projectile-damage-5 repair-pack\ngame --file lua/jolt.lua nauvis on 60\non sky repeat 1m when time > 0 do game --file lua/hubfill.lua hub=swallow\n[ at +1s\n" + a.replace("  when built wt\n", "  when built wt\n  save m7guns\n").replace("  yard1: paste", "  save m7dead1\n  yard1: paste"))

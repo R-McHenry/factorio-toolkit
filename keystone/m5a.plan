@@ -20,7 +20,7 @@ w: paste out/m5a_way.fkp @0,0 ghosts
   u: paste out/m5a_works.fkp @0,0 ghosts force
   when built u
   save m5b
-  carry iron-plate 200 in @417,84 --name steel-chest
+  carry iron-plate 600 in @417,84 --name steel-chest
   when research nuclear-power and have uranium-fuel-cell >= 40
   save m5a
 ]
@@ -42,5 +42,4 @@ w: paste out/m5a_way.fkp @0,0 ghosts
   carry concrete 400 in @286,183 --name steel-chest
 ]
 on keep repeat 1m when alert no-research do research uranium-mining nuclear-power solar-energy
-on tour repeat 10m when time > 300m do game --file lua/arm.lua -100,-220,620,300 firearm-magazine=12 below=4      # a round of all guards as long as the run lasts: whoever holds fewer than 4 gets more (at 12 it took four thousand magazines at once, at 6 the thousand that the first strike needed)
 end +180m

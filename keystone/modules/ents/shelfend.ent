@@ -1,0 +1,3 @@
+b: transport-belt 0,0 S
+h: fast-inserter 0,1 N
+c: passive-provider-chest 0,2
