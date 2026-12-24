@@ -3371,13 +3371,13 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry advanced-circuit 7 in @289,191 --name steel-chest --slot 19
       when made requester-chest >= 62
       recipe @286,190 assembling-machine-2 requester-chest
-      when have steel-chest >= 7
-      carry steel-chest 7 in @289,189 --name steel-chest --slot 44
-      when have electronic-circuit >= 21
-      carry electronic-circuit 21 in @289,190 --name steel-chest --slot 28
-      when have advanced-circuit >= 7
-      carry advanced-circuit 7 in @289,191 --name steel-chest --slot 20
-      when made requester-chest >= 69
+      when have steel-chest >= 12
+      carry steel-chest 12 in @289,189 --name steel-chest --slot 44
+      when have electronic-circuit >= 36
+      carry electronic-circuit 36 in @289,190 --name steel-chest --slot 28
+      when have advanced-circuit >= 12
+      carry advanced-circuit 12 in @289,191 --name steel-chest --slot 20
+      when made requester-chest >= 74
       recipe @286,190 assembling-machine-2 storage-chest
       when have steel-chest >= 4
       carry steel-chest 4 in @289,189 --name steel-chest --slot 45
@@ -3985,7 +3985,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       carry electronic-circuit 72 in @289,190 --name steel-chest --slot 0
       when have advanced-circuit >= 24
       carry advanced-circuit 24 in @289,191 --name steel-chest --slot 29
-      when made requester-chest >= 117
+      when made requester-chest >= 122
       m11_s0: paste out/shop_frame.fkp @0,0 ghosts
       m11_s1: paste out/shop.fkp @0,0 ghosts
       when built m11_s0 and built m11_s1
