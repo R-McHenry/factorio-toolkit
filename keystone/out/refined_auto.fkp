@@ -1,0 +1,4 @@
+fkp 3 refined_auto
+e c requester-chest 69,33 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"concrete","quality":"normal"},{"comparator":"=","count":40,"index":2,"name":"iron-stick","quality":"normal"},{"comparator":"=","count":5,"index":3,"name":"steel-plate","quality":"normal"}],"index":1}]}'
+e o fast-inserter 66,35 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":600,"first_signal":{"name":"refined-concrete","type":"item"}}'
+e p passive-provider-chest 66,36

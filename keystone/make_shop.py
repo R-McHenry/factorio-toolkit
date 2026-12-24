@@ -32,6 +32,8 @@ if __name__ == "__main__":
     print(i + 1, "makers"); district("shop", box=(200, -46, 262, 6), stands=Stands("h17.json"), research="all", parts={"shop": []})
 # concrete stays at the silo works, where the water is: robots fill its chest too, and its hand keeps 1,500 in stock
 open(os.path.join(OUT, "concrete_auto.fkp"), "w").write(f"fkp 3 concrete_auto\ne c requester-chest 59,37 {ask('stone-brick=5 iron-ore=1', 40)}\ne o inserter 62,39 N {LIM('concrete', 1500)}\n")
+# and refined concrete beside it, which Aquilo's trips take 400 of and nothing made after M7: its hand drops into a chest where the last silo's maker stood
+open(os.path.join(OUT, "refined_auto.fkp"), "w").write(f"fkp 3 refined_auto\ne c requester-chest 69,33 {ask('concrete=20 iron-stick=8 steel-plate=1', 5)}\ne o fast-inserter 66,35 N {LIM('refined-concrete', 600)}\ne p passive-provider-chest 66,36\n")
 # the arms bench's seven chests, asking
 ARMS = {123: "firearm-magazine=100", 124: "steel-plate=50", 125: "copper-plate=100", 127: "grenade=50", 120: "grenade=50", 128: "stone-wall=100", 121: "stone-wall=100"}
 open(os.path.join(OUT, "arms_auto.fkp"), "w").write("fkp 3 arms_auto\n" + "".join(f"e c{y} requester-chest 39,{y} {ask(g, 1)}\n" for y, g in ARMS.items()))

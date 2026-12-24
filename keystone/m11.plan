@@ -27,6 +27,12 @@ from m10
   recipe @62,37 assembling-machine-2 concrete
   at +1m
   paste out/concrete_auto.fkp @0,0 ghosts
+  decon 65,36,67,38
+  decon 69,33,69,33
+  decon 66,35,66,35
+  recipe @66,33 assembling-machine-2 refined-concrete
+  at +1m
+  paste out/refined_auto.fkp @0,0 ghosts
   decon 39,120,39,121
   decon 39,123,39,125
   decon 39,127,39,128
