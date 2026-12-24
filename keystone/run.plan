@@ -3856,8 +3856,8 @@ paste out/opening_frame.fkp @0,0 ghosts
     ]
     [ # the presses have filled her hold: 2,600 railgun rounds, 12,500 rockets and 8,500 magazines beside what lies on the belts, and not a study missing
       when built ram_hull and research stellar-discovery-solar-system-edge
-      sv_ramready: save ramready      # no fixed hour: her presses stop at their own counts, and the route below lets her go when all of it is aboard; what raw goods are left she presses on the way
-      ram_sail: game --file ../spine/lua/route.lua name=ram nauvis:loaded,railgun-ammo>2500,rocket>12300,piercing-rounds-magazine>8300,ice>2500 fulgora:quiet>120,keeps aquilo:quiet>120,keeps solar-system-edge:quiet>600
+      sv_ramready: save ramready      # no fixed hour: her presses stop at their own counts, and the route below lets her go when what the voyage takes is aboard, by name: `loaded` would wait for the last raw steel, which has no room; what raw goods are left she presses on the way
+      ram_sail: game --file ../spine/lua/route.lua name=ram nauvis:railgun-ammo>2500,rocket>12300,piercing-rounds-magazine>8300,ice>2500,space-platform-foundation>2400,rocket-turret>25,gun-turret>45,railgun-turret>8,repair-pack>350,uranium-fuel-cell>30,carbon>200,calcite>200 fulgora:quiet>120,keeps aquilo:quiet>120,keeps solar-system-edge:quiet>600
       sv_sail: save sail
     ]
   )
