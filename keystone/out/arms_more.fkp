@@ -19,6 +19,12 @@ e rpo inserter 195,171 S connect_to_logistic_network=true logistic_condition='{"
 e rpr buffer-chest 193,170 request_filters='{"sections":[{"filters":[{"comparator":"=","count":45,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":45,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":45,"index":3,"name":"advanced-circuit","quality":"normal"}],"index":1}]}'
 e rpp passive-provider-chest 195,170
 e rpq medium-electric-pole 194,171
+e fe0 fast-inserter 175,154 N connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fc0 passive-provider-chest 175,155
+e fe1 fast-inserter 183,152 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fc1 passive-provider-chest 183,151
+e fe2 fast-inserter 186,152 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3000,"first_signal":{"name":"iron-plate","type":"item"}}'
+e fc2 passive-provider-chest 186,151
 w 0 copper s0 t0q
 w 0 copper s0 t1q
 w 0 copper s1 rpq
