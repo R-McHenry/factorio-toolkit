@@ -5654,6 +5654,16 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
     ]
+    [ # heavy oil for the plastic's coal, again and again (make_m11.py)
+      when finished @352,-210 >= 10 and have barrel >= 10
+      carry barrel 10 in @278,117 --name steel-chest --slot 2
+      when finished @352,-210 >= 20 and have barrel >= 10
+      carry barrel 10 in @278,117 --name steel-chest --slot 3
+      when finished @352,-210 >= 30 and have barrel >= 10
+      carry barrel 10 in @278,117 --name steel-chest --slot 4
+      when finished @352,-210 >= 40 and have barrel >= 10
+      carry barrel 10 in @278,117 --name steel-chest --slot 5
+    ]
   )
 ]
 # ---- albatross
