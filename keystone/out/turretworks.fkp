@@ -1,0 +1,15 @@
+fkp 3 turretworks
+e l assembling-machine-2 86,50 recipe=rocket-launcher
+e a fast-inserter 84,50 W
+e b requester-chest 83,50 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"iron-plate","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"electronic-circuit","quality":"normal"}],"index":1}]}'
+e h inserter 88,50 W
+e m assembling-machine-2 90,50 recipe=rocket-turret
+e i fast-inserter 90,48 N
+e c requester-chest 90,47 request_filters='{"sections":[{"filters":[{"comparator":"=","count":60,"index":1,"name":"steel-plate","quality":"normal"},{"comparator":"=","count":60,"index":2,"name":"iron-gear-wheel","quality":"normal"},{"comparator":"=","count":12,"index":3,"name":"processing-unit","quality":"normal"},{"comparator":"=","count":60,"index":4,"name":"carbon-fiber","quality":"normal"}],"index":1}]}'
+e o inserter 92,50 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"rocket-turret","type":"item"}}'
+e p passive-provider-chest 93,50
+e u medium-electric-pole 86,43
+e v medium-electric-pole 85,48
+e w medium-electric-pole 91,48
+w 0 copper u v
+w 0 copper v w

@@ -4742,6 +4742,7 @@ paste out/opening_frame.fkp @0,0 ghosts
     ]
     [ # Gleba's pad: three bays, ten chests
       when built sv_glabs and have cargo-bay >= 3 and have storage-chest >= 5
+      when built gleba_gtur      # five rockets of mines: not before the turrets
       game --file out/cargo_guard.lua hub=swallow trip=first as=bays
       game --file out/cargo_guard.lua pad=-84,-278 trip=first as=bays
       game --file lua/baygleba.lua
@@ -4751,14 +4752,17 @@ paste out/opening_frame.fkp @0,0 ghosts
     ]
     [ # and its rocket turrets
       when built gleba_rw and built sv_glabs and research rocket-turret
-      when have rocket-turret >= 18
+      gleba_tw: paste out/turretworks.fkp @0,0 ghosts
+      when built gleba_tw and have carbon-fiber >= 60      # she is home, by way of Fulgora: the shop wants its plants
       game --file out/cargo_guard.lua hub=swallow trip=guns as=guard
       game --file out/cargo_guard.lua pad=-84,-278 trip=guns as=guard
-      game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100,rocket-turret>17,rocket>300,land-mine>250 gleba:quiet>60
+      game --file out/cargo_glabs.lua hub=swallow trip=0 as=packs      # seven rockets of packs nobody needs before purple
+      game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>1400,ice>100,rocket-turret>17,rocket>300,land-mine>250 gleba:quiet>60
       gleba_gtur: paste out/gguard_turrets.fkp @0,0 ghosts force on gleba
       game --file lua/rocketarm.lua surface=gleba rocket=20
       when built gleba_gtur
       game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:firearm-magazine>1600,iron-plate>2400,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200 vulcanus:metallurgic-science-pack>600,calcite>1900,quiet>60,ice>100 gleba:quiet>60 fulgora:electromagnetic-science-pack>300,quiet>60
+      game --file out/cargo_glabs.lua hub=swallow trip=load1 as=packs
       gleba_gtur2: paste out/gguard_turrets2.fkp @0,0 ghosts force on gleba
       game --file out/cargo_guard2.lua hub=swallow trip=rest as=guard
       game --file out/cargo_guard2.lua pad=-84,-278 trip=rest as=guard
