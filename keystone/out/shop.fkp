@@ -112,7 +112,7 @@ e w/o7 inserter 229,-33 connect_to_logistic_network=true logistic_condition='{"c
 e w/o8 inserter 232,-33 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":20,"first_signal":{"name":"engine-unit","type":"item"}}'
 e w/o9 inserter 235,-33 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"pump","type":"item"}}'
 e w/o10 inserter 238,-33 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":40,"first_signal":{"name":"rocket-launcher","type":"item"}}'
-e w/o11 inserter 241,-33 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"rocket-turret","type":"item"}}'
+e w/o11 inserter 241,-33 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":24,"first_signal":{"name":"rocket-turret","type":"item"}}'
 e w/o12 inserter 208,-27 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":1,"first_signal":{"name":"nuclear-reactor","type":"item"}}'
 e w/o13 inserter 211,-27 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":5,"first_signal":{"name":"heat-exchanger","type":"item"}}'
 e w/o14 inserter 214,-27 connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":8,"first_signal":{"name":"steam-turbine","type":"item"}}'
