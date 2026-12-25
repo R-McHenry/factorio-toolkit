@@ -1,0 +1,7 @@
+fkp 3 white_store
+e r requester-chest 54,163 request_filters='{"sections":[{"filters":[{"comparator":"=","count":1000,"index":1,"name":"space-science-pack","quality":"normal"}],"index":1}]}'
+e h fast-inserter 55,163 W connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":14000,"first_signal":{"name":"space-science-pack","type":"item"}}'
+e c passive-provider-chest 56,163
+e p medium-electric-pole 57,163
+e q medium-electric-pole 65,162
+w 0 copper p q

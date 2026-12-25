@@ -3977,6 +3977,9 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ when built m10_c1 and built m10_c2 and have electromagnetic-plant >= 8      # purple's eight, over and above M10c's eighteen: in the chain the order went off with the eighteen, and purple stood
       game --file out/cargo_yard.lua hub=swallow trip=0 as=yardf
     ]
+    [ when stands requester-chest >= 20 and have requester-chest >= 1      # the station stood still from hour 20 on, the pad full with its six thousand white packs, and the way to the edge eats twice that: a chest for eight thousand more
+      paste out/white_store.fkp @0,0 ghosts
+    ]
   )
 ]
 # ---- m11
