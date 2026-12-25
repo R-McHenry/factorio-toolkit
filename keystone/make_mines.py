@@ -54,7 +54,7 @@ def clear(port, times=3, reach=55):
     """Every nest and worm the port's robots reach, by mines laid beside it."""
     return ["  when have land-mine >= 100"] + [l for k in range(times) for l in ((["  at +3m"] if k else []) + [f"  game --file lua/sow.lua nest port={port[0]},{port[1]} reach={reach} each=4 most=200"])]
 def sow(region, n, name="sown"): return ["  at +5m", f"  when have land-mine >= {n}", f"  game --file out/{name}.lua sown {region}"]
-WORKS = ["[ when research logistic-system      # mines: ground nobody settles on (make_mines.py)", "  game --file ../spine/lua/first.lua explosives land-mine stronger-explosives-2", "]",
+WORKS = ["[ when research logistic-system      # mines: ground nobody settles on (make_mines.py)", "  game --file ../spine/lua/first.lua explosives land-mine      # nothing more: a study that wants military packs stops all labs once nobody makes them; stronger-explosives-2 at the queue head held them for eleven hours", "]",
          "[ when research logistic-system and have requester-chest >= 3 and have roboport >= 1 and have chemical-plant >= 1", "  mw: paste out/mineworks.fkp @0,0 ghosts", "]"]
 def out(*names): return [l for n in names for l in ("  when have roboport >= 1 and have big-electric-pole >= 3", f"  {n}: paste out/{n}.fkp @0,0 ghosts force", f"  when built {n}")]
 HOMES, WELLS, EAST = [(62, 165), (88, 165)], [(194, 224), (258, 176), (302, 172)], [(528, -48), (493, -128), (572, -112)]
@@ -64,6 +64,6 @@ at = lambda n: MORE[n][0]
 TAKE = clear(HOMES[0]) + out("south_out") + all_(SOUTH, 3) + clear(HOMES[1], 1) + sow("south", 400) + all_(WELLS, 2) + out("out_w", "out_x", "out_y") + clear(at("out_w")) + clear(at("out_x")) + clear(at("out_y")) + sow("wells", 500) \
      + all_(EAST, 2) + out("out_e", "out_f", "out_g") + clear(at("out_e")) + clear(at("out_f")) + clear(at("out_g")) + sow("east", 600) + clear((205, -176), 2) + out("out_n") + clear(at("out_n")) + sow("north", 400) + sow("home", 300)
 # and again at set hours, to the run's end: what has settled in reach since, and every third time the field itself
-AGAIN = ["[ when built sv_struck      # the hourly look over the held ground (make_mines.py)"] + [l for k in range(120) for l in ["  at +1h", "  game --file lua/mineround.lua each=4"] + (["  game --file out/sown.lua sown all"] if k % 3 == 2 else [])] + ["]"]
+AGAIN = ["[ when built sv_struck      # the half-hourly look over the held ground: hourly ones met fourteen nests at once, and those cost three hundred builders (make_mines.py)"] + [l for k in range(240) for l in ["  at +30m", "  game --file lua/mineround.lua each=4"] + (["  game --file out/sown.lua sown all"] if k % 6 == 5 else [])] + ["]"]
 if __name__ == "__main__":
     works(); south(); more(); print(sown())

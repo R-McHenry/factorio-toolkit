@@ -353,7 +353,7 @@ paste out/stone_pit.fkp @0,0 ghosts
   carry logistic-robot 50 in @404,124 --name roboport
 ]
 [ when research logistic-system      # mines: ground nobody settles on (make_mines.py)
-  game --file ../spine/lua/first.lua explosives land-mine stronger-explosives-2
+  game --file ../spine/lua/first.lua explosives land-mine      # nothing more: a study that wants military packs stops all labs once nobody makes them; stronger-explosives-2 at the queue head held them for eleven hours
 ]
 [ when research logistic-system and have requester-chest >= 3 and have roboport >= 1 and have chemical-plant >= 1
   mw: paste out/mineworks.fkp @0,0 ghosts
@@ -506,285 +506,525 @@ paste out/stone_pit.fkp @0,0 ghosts
   game --file out/cargo_vulcanus.lua pad=-10,-42 trip=4
   game --file out/cargo_vulcanus.lua hub=swallow trip=4
 ]
-[ when built sv_struck      # the hourly look over the held ground (make_mines.py)
-  at +1h
+[ when built sv_struck      # the half-hourly look over the held ground: hourly ones met fourteen nests at once, and those cost three hundred builders (make_mines.py)
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
   game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
   game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
   game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
   game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
   game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
   game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
   game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
   game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
   game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
   game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
   game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
   game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  game --file out/sown.lua sown all
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
-  game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
   game --file out/sown.lua sown all
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
   game --file lua/mineround.lua each=4
-  at +1h
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  game --file out/sown.lua sown all
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
+  game --file lua/mineround.lua each=4
+  at +30m
   game --file lua/mineround.lua each=4
   game --file out/sown.lua sown all
 ]

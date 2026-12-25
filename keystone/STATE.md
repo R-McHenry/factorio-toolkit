@@ -16,7 +16,7 @@ The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what 
 | Ram's yard, load and voyage (`make_ramplan.py`) | **on a bench** by her own plan on M11's base, from the first tile **to the edge**: hull in 40 minutes, some five hours of pressing with 650 carriers, 92 minutes of flight; whole floor, 19 of 20 railguns |
 
 ## Now (25 December)
-- The replay from the kit by its plan alone, `.game/full2` (`run.plan`), is past hour 17 with the new guard: 116 turrets lost in all, none since hour 13.5. `raid3` and `full` are stopped: Gleba fell in `full` after hour 68 and went dark for good in `raid3` at hour 97. Both causes have their cure in the plan (`make_gguard.py`), benched, not yet played in the chain.
+- The replay from the kit by its plan alone, `.game/full2` (`run.plan`), reached hour 25 with the new guard and 140 turrets lost, but with all labs standing still from hour 14 on (a study without its packs at the queue's head, taken out since); it runs again from hour 11.6. `raid3` and `full` are stopped: Gleba fell in `full` after hour 68 and went dark for good in `raid3` at hour 97. Both causes have their cure in the plan (`make_gguard.py`), benched, not yet played in the chain.
 - Not yet seen in any chain: a cryogenic pack in a lab. The two faults that kept them away are mended (Aquilo's towers burning the silo's fuel; Gleba's full pad).
 - Then quantum processors, railguns, fusion, the study of the edge, Ram's load and voyage.
 

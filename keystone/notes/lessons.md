@@ -153,3 +153,4 @@
 - **A landing pad that is full does not say so.** What is dropped then lies on the ground: 28,000 things round Gleba's pad, 10,500 cryogenic packs among them. And with the storage chests full every builder hangs in the air with something in its hands. Look at the free slots of pads and storage, not only of holds.
 - **Rocket fuel for lighting a tower is asked for ever after** (Aquilo): the four chests burnt what the silo needed, and the ship came home empty.
 - A file used by a play and then changed sends the play back to its first use: new ways go into new files while one runs.
+- **What goes to the head of the queue must have every one of its packs being made.** `stronger-explosives-2` wants military packs; they had run out by hour 14, all labs stood for eleven hours, and I looked at turrets only. `watch.sh`-like looks have to name the study and whether it moves.
