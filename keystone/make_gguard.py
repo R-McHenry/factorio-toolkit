@@ -20,7 +20,7 @@ def lists(trip): return [G + f"hub=swallow trip={trip} as=guard", G + f"pad=-84,
 RING = "  game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba"
 # only once the turrets stand: cleared before that, the first builders woke a nest at 37 cells, it followed them home, and in five minutes nothing stood
 # nine nests had settled within eighty cells of the works at hour 68, hardly one of them in the spores: neighbours, not raiders, and five hundred hit points each
-CLEAR = ["  game --file lua/sow.lua all surface=gleba"]
+CLEAR = ["  game --file lua/mineround.lua surface=gleba"]
 PLAN = ["[ # Gleba's pad and its mines (make_gguard.py)", "  when have cargo-bay >= 3 and have land-mine >= 1000 and have storage-chest >= 5"] + lists("first") + [
         "  game --file out/cargo_gleba.lua pad=-84,-278 trip=keep only=yes      # the works stand: what the trips brought is asked for no more", "  game --file lua/baygleba.lua", "  gbay: paste out/gguard_bays.fkp @0,0 ghosts force on gleba", RING, "  when built gbay", "  at +30m", RING,
         "  when research rocket-turret and built j      # its explosives are the north's (M11e)", "  rw: paste out/rocketworks.fkp @0,0 ghosts", "  when built rw"] + lists("guns") + ["  gtur: paste out/gguard_turrets.fkp @0,0 ghosts force on gleba", "  game --file lua/rocketarm.lua surface=gleba rocket=20", "  when built gtur"] + lists("keep") + [

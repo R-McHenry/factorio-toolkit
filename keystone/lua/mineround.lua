@@ -1,6 +1,8 @@
 -- The hourly look over the held ground, as a player at the map would: mines beside every nest and worm in any port's reach, and what was laid beside one that is gone taken up again if it lies outside the field (more than FIELD cells from every port): left there it is laid anew for ever, for the next nests' idlers.
--- ARGS [surface=PLANET] [each=4] [most=300] [field=38]
-local kv, F = ARGS and ARGS.kv or {}, game.forces.player local s = game.surfaces[kv.surface or "nauvis"] local each, most, field = tonumber(kv.each or 4), tonumber(kv.most or 300), tonumber(kv.field or 38)
+-- A nest is struck by many at once or not at all. Every kind gets the mines its hit points take and one over (a big worm ten: with four it lived, each mine that went off called for one builder more, and every one flew alone into its fire: a thousand in an hour and a half, eight left).
+-- So: the nearest to a port first, as many as the builders at home carry in one flight; and round those that must wait no mine is ordered, and what lies ordered there is called off.
+-- ARGS [surface=PLANET] [most=300] [field=38]
+local kv, F = ARGS and ARGS.kv or {}, game.forces.player local s = game.surfaces[kv.surface or "nauvis"] local most, field = tonumber(kv.most or 300), tonumber(kv.field or 38)
 local P, seen, foes, n, up = {}, {}, {}, 0, 0
 for _, p in pairs(s.find_entities_filtered{name = "roboport", force = F}) do P[#P + 1] = p.position end
 local function put(x, y)
@@ -15,6 +17,13 @@ if not kv.surface then
   for _, e in pairs(s.find_entities_filtered{name = "entity-ghost", ghost_name = "land-mine"}) do if not inside(e.position) and not by(e.position, 7) then e.destroy() up = up + 1 end end
   for _, e in pairs(s.find_entities_filtered{name = "land-mine", force = F}) do if not inside(e.position) and not by(e.position, 7) and not e.to_be_deconstructed() then e.order_deconstruction(F) up = up + 1 end end
 end
-for _, f in pairs(foes) do local k, b = 0, f.bounding_box
-  for r = 1, 3 do for a = 0, 15 do if k < each and n < most then local x, y = f.position.x + ((b.right_bottom.x - b.left_top.x) / 2 + r * .7) * math.cos(a * math.pi / 8 * 5), f.position.y + ((b.right_bottom.y - b.left_top.y) / 2 + r * .7) * math.sin(a * math.pi / 8 * 5) if put(math.floor(x) + .5, math.floor(y) + .5) then k = k + 1 end end end end end
-rcon.print(#foes .. " worms and nests in reach; " .. n .. " mines ordered, " .. up .. " outside the field taken up")
+local free = 0 for _, w in pairs(F.logistic_networks[s.name] or {}) do free = math.max(free, math.min(w.available_construction_robots, w.get_item_count("land-mine"))) end
+local function takes(f) local r = f.prototype.resistances and f.prototype.resistances.explosion or {} local hit = (250 * (1 + F.get_ammo_damage_modifier("landmine")) - (r.decrease or 0)) * (1 - (r.percent or 0)) return math.ceil(f.max_health / hit) + 1 end
+local function off(f) local d = 1e9 for _, q in pairs(P) do d = math.min(d, math.max(math.abs(f.position.x - q.x), math.abs(f.position.y - q.y))) end return d end
+local L = {} for _, f in pairs(foes) do L[#L + 1] = {off(f), f, takes(f)} end table.sort(L, function(a, b) return a[1] < b[1] end)
+local left, struck, wait = math.min(most, free * .8), 0, {}
+for _, q in ipairs(L) do local f, each = q[2], q[3] if left < each then wait[#wait + 1] = f else local k, b = 0, f.bounding_box
+  for r = 1, 3 do for a = 0, 15 do if k < each then local x, y = f.position.x + ((b.right_bottom.x - b.left_top.x) / 2 + r * .7) * math.cos(a * math.pi / 8 * 5), f.position.y + ((b.right_bottom.y - b.left_top.y) / 2 + r * .7) * math.sin(a * math.pi / 8 * 5) if put(math.floor(x) + .5, math.floor(y) + .5) then k = k + 1 end end end end
+  left, struck = left - k, struck + 1 end end
+for _, f in pairs(wait) do for _, e in pairs(s.find_entities_filtered{name = "entity-ghost", ghost_name = "land-mine", position = f.position, radius = 32}) do e.destroy() up = up + 1 end end
+rcon.print(#foes .. " worms and nests in reach, " .. struck .. " struck with " .. n .. " mines by " .. free .. " builders, " .. up .. " taken up or called off")

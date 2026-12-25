@@ -7,14 +7,18 @@ HOME = ["automation-science-pack", "logistic-science-pack", "chemical-science-pa
 ASK = {**{p: 100 for p in HOME + list(FAR) + ["cryogenic-science-pack"]}, "agricultural-science-pack": 10}
 FIL = "request_filters='{\"sections\":[{\"filters\":[" + ",".join('{"comparator":"=","count":%d,"index":%d,"name":"%s","quality":"normal"}' % (n, i + 1, p) for i, (p, n) in enumerate(ASK.items())) + "],\"index\":1}],\"trash_not_requested\":true}'"      # and what rots in them goes away by robot: every pack that spoils keeps a slot to itself, and at hour 125 all 48 were spoilage, the labs without the two packs they waited for
 MOD = "items='[{\"id\":{\"name\":\"productivity-module\"},\"items\":{\"in_inventory\":[{\"inventory\":3,\"stack\":0},{\"inventory\":3,\"stack\":1}]}}]'"      # two in each lab: eight packs in a hundred less of every kind, and the labs are twice as fast as Gleba's packs come
+OUTX = {(-105, -288): -106, (-102, -288): -103, (-105, -279): -106, (-103, -279): -101}      # beside the chest, clear of the poles; one to the east everywhere else
+ROT = "filters='[{\"comparator\":\"=\",\"index\":1,\"name\":\"spoilage\",\"quality\":\"normal\"}]' use_filters=true"
 def block(cells, y, poles, tag):      # (lab's middle x, chest's x), the chests' row
     out = []
     for i, (x, c) in enumerate(cells):
+        o = OUTX.get((c, y), c + 1)      # a pack that rots in a lab lies where the next one should go: fifteen labs of sixteen stood
+        out += [f"{tag}o{i} inserter {o},{y - 1} N {ROT}", f"{tag}k{i} inserter {o},{y + 1} S {ROT}", f"{tag}s{i} passive-provider-chest {o},{y}"]
         out += [f"{tag}u{i} lab {x},{y - 3} {MOD}", f"{tag}d{i} lab {x},{y + 3} {MOD}", f"{tag}c{i} requester-chest {c},{y} {FIL}", f"{tag}i{i} fast-inserter {c},{y - 1} S", f"{tag}j{i} fast-inserter {c},{y + 1} N"]
     return out + [f"{tag}p{i} medium-electric-pole {px},{py}" for i, (px, py) in enumerate(poles)]
 WEST = block([(x, x) for x in (-121, -118, -115, -112)], -282, [(-119, -282), (-113, -282)], "w")
 EAST = block([(-105, -105), (-102, -102)], -288, [(-108, -289), (-104, -288)], "e") + block([(-105, -105), (-102, -103)], -279, [(-104, -279)], "f") + ["old medium-electric-pole -102,-278"]
-GOODS = {"lab": 16, "productivity-module": 32, "requester-chest": 8, "fast-inserter": 16, "medium-electric-pole": 6}
+GOODS = {"lab": 16, "productivity-module": 32, "requester-chest": 8, "fast-inserter": 16, "inserter": 16, "passive-provider-chest": 8, "medium-electric-pole": 6}
 lua = lambda d: "{" + ", ".join(f'["{k}"] = {v}' for k, v in d.items()) + "}"
 def cargo():
     src = open(os.path.join(OUT, "cargo_gleba.lua")).read(); i, j = src.index("local TRIPS = {"), src.index("local FROM = ")

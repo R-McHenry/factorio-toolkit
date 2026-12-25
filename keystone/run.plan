@@ -2853,526 +2853,1006 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_vulcanus.lua pad=-10,-42 trip=4
       game --file out/cargo_vulcanus.lua hub=swallow trip=4
     ]
-    [ when built sv_struck      # the half-hourly look over the held ground: hourly ones met fourteen nests at once, and those cost three hundred builders (make_mines.py)
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+    [ when built sv_struck      # a look every quarter of an hour over the held ground: hourly ones met fourteen nests at once, and those cost three hundred builders (make_mines.py)
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
-      at +30m
-      game --file lua/mineround.lua each=4
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
+      at +15m
+      game --file lua/mineround.lua most=300
       game --file out/sown.lua sown all
     ]
   )
@@ -4857,243 +5337,243 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_guard.lua hub=swallow trip=keep as=guard
       game --file out/cargo_guard.lua pad=-84,-278 trip=keep as=guard
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
       at +1h
       game --file lua/rocketarm.lua surface=gleba rocket=20
-      game --file lua/sow.lua all surface=gleba
+      game --file lua/mineround.lua surface=gleba
       game --file lua/sow.lua ring -200,-440,10,-230 in=4 out=26 step=3 surface=gleba
     ]
   )
