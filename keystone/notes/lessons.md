@@ -143,3 +143,13 @@
 - **What nobody asks for stays in the hold for good**: a thousand spoilage and 360 motors were fourteen slots, and with nine free no rocket of a thousand plates goes in. The home pad asks for them.
 - **The round of packs costs more rounds than the round of trips**: home with four magazines left. Five thousand plates aboard, and she does not leave with fewer than 3,800.
 - **The run from the kit is far ahead of the chain from old saves**: Vulcanus' works 16:32, Fulgora whole 24:16, the launch yard's first works 25:06 (chain: 18:51, 33:18, 44:42).
+
+## Ground and mines (25 December; measured in `lab/mines.md`)
+- **Rory's advice, tried and true: mines do what turrets did, for a hundredth of the price, and best together with more ground.** A nest that took 390 turrets an hour fell to 193 mines. The strikes by turret stands and the artillery are out of the plan; `make_mines.py` is the guard now. `claude/combat` has waves against rows of mines.
+- **Turrets die to neighbours, not to raiders.** No nest stood in smoke in any play. Ask first what lives within 45 cells.
+- **A field must end inside the builders' reach**, with a strip left over: what settles nearest must settle where it can be got at.
+- **Outposts before sowing**: on a grid of four no port finds a place any more.
+- **Gleba had eight gun turrets.** One play lost all of it after hour 68 and I did not see it for twenty-five hours, because I looked at the ship and not at the planet. A look round has to name what *stands* on each planet.
+- **A landing pad that is full does not say so.** What is dropped then lies on the ground: 28,000 things round Gleba's pad, 10,500 cryogenic packs among them. And with the storage chests full every builder hangs in the air with something in its hands. Look at the free slots of pads and storage, not only of holds.
+- **Rocket fuel for lighting a tower is asked for ever after** (Aquilo): the four chests burnt what the silo needed, and the ship came home empty.
+- A file used by a play and then changed sends the play back to its first use: new ways go into new files while one runs.

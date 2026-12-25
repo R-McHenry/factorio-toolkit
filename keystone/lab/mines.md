@@ -17,3 +17,27 @@ Four benches from one save (the play from the kit at hour 16.9, evolution 0.57: 
 - The works: a plant, two benches: 600 mines in ten minutes measured. A mine is a quarter of a steel, half an explosive.
 - Mines on a grid of four leave no room for a port: outposts first, then the sowing.
 - What a wave does to rows of mines, stone and fire is measured on the branch `claude/combat` (`combat/README.md`): eight rows hold 800 attackers at evolution 0.7 for 6 raw units a tile of front.
+
+## What the replay from the kit made of it (`.game/full2`, by its plan alone)
+
+| | Turrets lost to hour 17.1 | Mines an hour, hour 16 on | Builders lost an hour |
+|---|---|---|---|
+| strikes by turret stands (the plan before) | 799 | - | some 50 |
+| mines sown as far as the robots reach | 147, none after hour 14.4 | 800, by hour 26 3,600 | 100, by hour 26 200 |
+| **the field ends 20 cells short of their reach, and an hourly look lays mines beside what has settled in the strip** | **116, none after hour 13.5** | **60 while nothing is new** | **none while nothing is new** |
+
+- Sown to the limit, the next nest sits 8 to 18 cells past the last mine, where no builder gets at it. With a free strip inside the reach it sits down in the strip and costs four mines at the next look.
+- Mines laid beside a nest are taken up when the nest is gone, unless they lie in the field: left out there they are laid anew for ever.
+- A Lua file run without arguments has no `ARGS`: the first hourly look failed for two hours, and only the unchanged count told.
+
+## Gleba (`pent_bench.plan`, from the play `full` at hour 68.4; goods lent)
+
+| Guard | Three staged waves: small, small, medium |
+|---|---|
+| eight gun turrets (the plan before) | all gone in the first; the wave lost nobody |
+| those and mines, one to 9 cells or one to 4 | gone in the first; strafers shoot over the field, stompers walk through; the mines do kill most of the wave |
+| 12 rocket turrets | both small waves without a loss, the medium one through |
+| 20 to 30 rocket turrets and mines, one to 9 | both small ones without a loss; the medium one costs from nothing to all the labs, by luck |
+
+- Nobody sent such waves by himself: with 30 rocket turrets, the ring and an hourly look all stood seven and a half hours on, from the save after which the play lost everything.
+- Nine nests stood within 80 cells, nearly all outside the spores. Clearing them *before* the turrets stood woke one at 37 cells, and in five minutes there was no base.

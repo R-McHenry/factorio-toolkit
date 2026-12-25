@@ -15,6 +15,11 @@ The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what 
 | Ram, hull and engine room (`ship/ramx.fk`) | **flown** whole from Nauvis on her own power, fuel, water and presses: every flight so far arrived (`notes/ship.md`) |
 | Ram's yard, load and voyage (`make_ramplan.py`) | **on a bench** by her own plan on M11's base, from the first tile **to the edge**: hull in 40 minutes, some five hours of pressing with 650 carriers, 92 minutes of flight; whole floor, 19 of 20 railguns |
 
+## Now (25 December)
+- The replay from the kit by its plan alone, `.game/full2` (`run.plan`), is past hour 17 with the new guard: 116 turrets lost in all, none since hour 13.5. `raid3` and `full` are stopped: Gleba fell in `full` after hour 68 and went dark for good in `raid3` at hour 97. Both causes have their cure in the plan (`make_gguard.py`), benched, not yet played in the chain.
+- Not yet seen in any chain: a cryogenic pack in a lab. The two faults that kept them away are mended (Aquilo's towers burning the silo's fuel; Gleba's full pad).
+- Then quantum processors, railguns, fusion, the study of the edge, Ram's load and voyage.
+
 ## What this evening's plays overturned
 - **Home falls at hours 17 to 19 without a second ring.** Twice. Eight turrets a stand, piercing rounds and firing speed 5 from M8b on (`make_guard.py`): losses a tenth. Its rounds' makers must have their own two assemblers, and all six hands inside a pole's reach.
 - **The grid was a tree.** One pole at 271,-37 carried the whole east. `make_loops.py` lays the chains that relieve the most: 18 poles in the north, 52 at home, 11 before M10c clears its ground. The second reactor's southern six turbines had never been joined at all.
