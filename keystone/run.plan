@@ -5708,6 +5708,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file ../spine/lua/limit.lua -16,-75 2000 surface=vulcanus
       game --file ../spine/lua/limit.lua -2,-86 1200 surface=vulcanus
       paste out/aquilo_fuel.fkp @0,0 ghosts on aquilo
+      paste out/aquilo_ketone.fkp @0,0 ghosts on aquilo
       decon 19,-25,21,-23 on aquilo
       decon 19,-22,19,-21 on aquilo
       decon 20,-27,20,-26 on aquilo
@@ -5717,6 +5718,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       sv_aquilo: save aquilo
     ]
     [ when built aquilo_brine and research quantum-processor and research speed-module-2
+      paste out/aquilo_ketone.fkp @0,0 ghosts on aquilo
       paste out/aquilo_quant.fkp @0,0 ghosts on aquilo
     ]
     [ when done aquilo_works1a      # floor and works again, five times more: concrete goes only on a platform that lies, a piece only on its floor, and when the landing drags on the set times above run out before either; one belt missing at 18,0 stopped the ice, the ammonia and the heat
@@ -5758,6 +5760,7 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +30m
       when built aquilo_silo1a
       paste out/aquilo_fuel.fkp @0,0 ghosts on aquilo      # last: the works laid again ask for rocket fuel again
+      paste out/aquilo_ketone.fkp @0,0 ghosts on aquilo
     ]
   )
 ]

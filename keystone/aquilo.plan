@@ -102,6 +102,7 @@ from albatross
   game --file ../spine/lua/limit.lua -16,-75 2000 surface=vulcanus
   game --file ../spine/lua/limit.lua -2,-86 1200 surface=vulcanus
   paste out/aquilo_fuel.fkp @0,0 ghosts on aquilo
+  paste out/aquilo_ketone.fkp @0,0 ghosts on aquilo
   decon 19,-25,21,-23 on aquilo
   decon 19,-22,19,-21 on aquilo
   decon 20,-27,20,-26 on aquilo
@@ -111,6 +112,7 @@ from albatross
   save aquilo
 ]
 [ when built brine and research quantum-processor and research speed-module-2
+  paste out/aquilo_ketone.fkp @0,0 ghosts on aquilo
   paste out/aquilo_quant.fkp @0,0 ghosts on aquilo
 ]
 [ when done works1a      # floor and works again, five times more: concrete goes only on a platform that lies, a piece only on its floor, and when the landing drags on the set times above run out before either; one belt missing at 18,0 stopped the ice, the ammonia and the heat
@@ -152,6 +154,7 @@ from albatross
   at +30m
   when built silo1a
   paste out/aquilo_fuel.fkp @0,0 ghosts on aquilo      # last: the works laid again ask for rocket fuel again
+  paste out/aquilo_ketone.fkp @0,0 ghosts on aquilo
 ]
 on study2 repeat 1m when alert no-research do research quantum-processor railgun fusion-reactor stellar-discovery-solar-system-edge
 on boarda repeat 5m when done folda and stands radar < 4 do game --file lua/spider.lua board x=-65 y=-279 unit=spider-g surface=gleba ship=albatross aboard=cargo-landing-pad:1,roboport:1,concrete:200,heat-pipe:253,rocket-fuel:600,heating-tower:3,chemical-plant:3,medium-electric-pole:30,solar-panel:11,requester-chest:6,storage-chest:3,steam-turbine:2,heat-exchanger:2,offshore-pump:1,pumpjack:1,ice:50,construction-robot:50,logistic-robot:10

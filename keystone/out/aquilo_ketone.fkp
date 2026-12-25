@@ -1,0 +1,16 @@
+fkp 3 aquilo_ketone
+e m cryogenic-plant 4,7 E recipe=fluoroketone circuit_enabled=true circuit_condition='{"comparator":"<","constant":40,"first_signal":{"name":"fluoroketone-cold","type":"fluid"}}'
+e p1 cryogenic-plant -5,-4 E recipe=cryogenic-science-pack connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3500,"first_signal":{"name":"cryogenic-science-pack","type":"item"}}'
+e p2 cryogenic-plant 3,-4 E recipe=cryogenic-science-pack connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3500,"first_signal":{"name":"cryogenic-science-pack","type":"item"}}'
+e p3 cryogenic-plant 11,-4 E recipe=cryogenic-science-pack connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3500,"first_signal":{"name":"cryogenic-science-pack","type":"item"}}'
+e p4 cryogenic-plant 12,4 W recipe=cryogenic-science-pack read_contents=true connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":3500,"first_signal":{"name":"cryogenic-science-pack","type":"item"}}'
+e q electromagnetic-plant -5,-14 recipe=quantum-processor read_contents=true
+e a medium-electric-pole -5,-11
+e b medium-electric-pole 0,-4
+e c medium-electric-pole 7,0
+w 0 copper b c
+w 0 red q a
+w 0 red a b
+w 0 red b c
+w 0 red c m
+w 0 red c p4
