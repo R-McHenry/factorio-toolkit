@@ -24,6 +24,9 @@ def margin():
     """Two rockets of plates more, by a line of their own: over two hours of a round that waited for calcite she came home with 152 rounds left."""
     r = next(l for l in plan()[0] if "route.lua" in l); assert "iron-plate>3800" in r
     return ["[ # two rockets of plates more for the freighter: over a round of two hours, waiting for calcite, she came home with 152 rounds left", "  when finished @56,-106 >= 20", "  game --file out/cargo_yard.lua hub=swallow trip=round as=round2", r.replace("iron-plate>3800", "iron-plate>5200"), "]"]
+def swap():
+    """Productivity in the four processing units' plants (13 more in a hundred from the same copper, all the far field's drills give) and the four silos (16 rockets for 14): with twenty units a rocket's fifth the freighter stood an hour and a half at home for each round. Power: 41 MW of 110 are used."""
+    return ["[ # productivity where the rockets are made of it", "  when finished @56,-106 >= 20 and have productivity-module < 30", "  at +1m"] + goods("b", "productivity-module", 0, [("electronic-circuit", 200)], [("advanced-circuit", 200)])[:-1] + ["  when have productivity-module >= 36", "  game --file lua/swapmods.lua productivity-module recipe=processing-unit", "  game --file lua/swapmods.lua productivity-module name=rocket-silo", "  recipe @286,190 assembling-machine-2 requester-chest", "]"]
 def plan():
     """The plan's lines. The pad's own stock and the ship's load each lie in a list of their own; the packs of Gleba stay there."""
     L = "  game --file out/cargo_glabs.lua "
