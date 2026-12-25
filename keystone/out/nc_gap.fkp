@@ -1,0 +1,7 @@
+fkp 3 nc_gap
+e s big-electric-pole 165,-190
+e a big-electric-pole 138,-192
+e b big-electric-pole 118,-194
+e p roboport 115,-194
+w 0 copper s a
+w 0 copper a b

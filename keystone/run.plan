@@ -5712,6 +5712,10 @@ paste out/opening_frame.fkp @0,0 ghosts
       when built m11_nc_m and have big-mining-drill >= 1 and have speed-module >= 4
       paste out/quarry_two.fkp @0,0 ghosts force
     ]
+    [ # a port over the way's middle (make_northcopper.py)
+      when built m11_nc_o and have roboport >= 1 and have big-electric-pole >= 2
+      paste out/nc_gap.fkp @0,0 ghosts force
+    ]
   )
 ]
 # ---- albatross
