@@ -14,7 +14,7 @@ def more(s, **k):
         n = n.replace("_", "-"); m = re.search(r'\["%s"\] = (\d+)' % n, s); s = s[:m.start(1)] + str(int(m[1]) + c) + s[m.end(1):] if m else s + f', ["{n}"] = {c}'
     return s
 t = t[:i] + more(t[i:j], pumpjack=2, heat_pipe=40, pipe=20, pipe_to_ground=6, medium_electric_pole=3, concrete=80, speed_module_2=11) + t[j:]
-i = t.index('["1"] = {') + 7; t = t[:i] + '["spidertron"] = 1, ' + t[i:]      # Gleba's, which waits in home's pad
+i = t.index('["1"] = {') + 9; t = t[:i] + '["spidertron"] = 1, ' + t[i:]      # Gleba's, which waits in home's pad
 put("cargo_aquilo.lua", least(t))
 fkp("aquilo_mark", ["r radar 309,212"])
 # five speed modules in the one maker of quantum processors: 15 a minute for 6, and 8 MW, which the works have to spare
