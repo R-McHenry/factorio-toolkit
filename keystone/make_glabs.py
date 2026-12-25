@@ -18,7 +18,7 @@ GOODS = {"lab": 16, "productivity-module": 32, "requester-chest": 8, "fast-inser
 lua = lambda d: "{" + ", ".join(f'["{k}"] = {v}' for k, v in d.items()) + "}"
 def cargo():
     src = open(os.path.join(OUT, "cargo_gleba.lua")).read(); i, j = src.index("local TRIPS = {"), src.index("local FROM = ")
-    trips = {"labs": GOODS, "stock": {**{p: 1000 for p in HOME + list(FAR) + ["cryogenic-science-pack"]}}, "load": {**{p: 1800 for p in HOME}, **{p: 1000 for p in FAR}}, "fiber": {"carbon-fiber": 100}, "plates": {"iron-plate": 4500}, "spares": {"electromagnetic-plant": 6, "foundry": 4, "big-mining-drill": 3}}
+    trips = {"labs": GOODS, "stock": {**{p: 1000 for p in HOME + list(FAR)}, "military-science-pack": 600, "cryogenic-science-pack": 2600}, "load": {**{p: 1800 for p in HOME}, **{p: 1000 for p in FAR}}, "fiber": {"carbon-fiber": 100}, "plates": {"iron-plate": 4500}, "spares": {"electromagnetic-plant": 6, "foundry": 4, "big-mining-drill": 3}}
     return src[:i] + "local TRIPS = {" + ", ".join(f'["{k}"] = {lua(v)}' for k, v in trips.items()) + "}\n" + src[j:]
 def swap():
     """Productivity in the four processing units' plants (13 more in a hundred from the same copper, all the far field's drills give) and the four silos (16 rockets for 14): with twenty units a rocket's fifth the freighter stood an hour and a half at home for each round. Power: 41 MW of 110 are used."""
@@ -34,12 +34,12 @@ def copper():
 def plan():
     """The plan's lines. The pad's own stock and the ship's load each lie in a list of their own; the packs of Gleba stay there."""
     L = "  game --file out/cargo_glabs.lua "
-    bays = ["[ # and two bays more for it all: seven kinds from home, eighteen hundred each, filled her 239 slots to the last four", "  when finished @56,-106 >= 5", "  when have cargo-bay >= 2", "  game --file lua/wider.lua surface=platform-2 box=-20,6,-17,13", "  at +5m", "  paste out/wider3.fkp @0,0 ghosts on platform-2", "]"]
+    bays = ["[ # and two bays more for it all: seven kinds from home, eighteen hundred each, filled her 239 slots to the last four", "  when finished @56,-106 >= 5", "  when have cargo-bay >= 2", "  game --file lua/wider.lua surface=platform-2 box=-20,6,-17,13", "  at +5m", "  paste out/wider3.fkp @0,0 ghosts on platform-2", "  at +10m", "  when have cargo-bay >= 2      # and two more: with the tungsten, the calcite nobody took and a round's plates two slots of 279 were free, and she stood two hours for the last three hundred plates", "  game --file lua/wider.lua surface=platform-2 box=-20,14,-17,21", "  at +5m", "  paste out/wider4.fkp @0,0 ghosts on platform-2", "]"]
     mods = ["[ # thirty-two productivity modules for them", "  when made requester-chest >= 122", "  at +1m"] + goods("b", "productivity-module", 40, [("electronic-circuit", 200)], [("advanced-circuit", 200)]) + ["  recipe @286,190 assembling-machine-2 requester-chest", "]"]
     lime = ["[ # big drills into the middle of Vulcanus' calcite: Spine's four small ones stand on its edge and are done after 29,000; in the chain the foundries there and the freighter over them stood still from hour 69 on", "  when have foundry >= 5", "  paste out/calcite_big.fkp @0,0 ghosts on vulcanus", "]"]
     return bays + mods + ["[ # sixteen labs on Gleba, whose packs do not keep (make_glabs.py), when purple works", "  when finished @56,-106 >= 5", L + "hub=swallow trip=labs as=glabs", L + "pad=-84,-278 trip=labs as=glabs", "  ga: paste out/glabs_a.fkp @0,0 ghosts force on gleba", "  gb: paste out/glabs_b.fkp @0,0 ghosts force on gleba",
       L + "pad=-84,-278 trip=stock as=packs", L + "hub=swallow trip=load as=packs", L + "hub=swallow trip=fiber as=home3      # and none of Gleba's packs go home", L + "hub=swallow trip=plates as=round      # and plates for the press: with three and a half thousand she came home from the packs' round with four rounds left, with five from one of two hours with 152", 
-      "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200)], "calcite>1900,", full=True).replace("nauvis:firearm", "nauvis:quiet>240,firearm").replace("iron-plate>2400", "iron-plate>5200"),
+      "  game --file " + threeround([("low-density-structure", 200), ("processing-unit", 200), ("rocket-fuel", 200)], "calcite>1900,", full=True).replace("nauvis:firearm", "nauvis:quiet>240,firearm").replace("iron-plate>2400", "iron-plate>4200"),
       # (she leaves four minutes after the last rocket: a wait for nine hundred blue packs held her for good once they ran out)
       "  when built ga", L + "hub=swallow trip=0 as=glabs", "  when built gb", L + "pad=-84,-278 trip=0 as=glabs", "  save glabs", "]"] + lime
 if __name__ == "__main__":
@@ -52,4 +52,5 @@ if __name__ == "__main__":
     open(os.path.join(OUT, "calcite_big.fkp"), "w").write("fkp 3 calcite_big\n" + "".join(f"e {l}\n" for l in big) + "w 0 copper p0 p1\nw 0 copper p1 p2\n")
     open(os.path.join(OUT, "bigcopper.fkp"), "w").write("fkp 3 bigcopper\ne a big-mining-drill 541,-159 S\ne b big-mining-drill 547,-159 S\ne c big-mining-drill 542,-132 N\ne d big-mining-drill 548,-132 N\n")
     open(os.path.join(OUT, "wider3.fkp"), "w").write("fkp 3 wider3\ne a cargo-bay -18,8\ne b cargo-bay -18,12\n")
+    open(os.path.join(OUT, "wider4.fkp"), "w").write("fkp 3 wider4\ne a cargo-bay -18,16\ne b cargo-bay -18,20\n")
     open(os.path.join(OUT, "cargo_glabs.lua"), "w").write(cargo())

@@ -54,7 +54,7 @@ from m10
   when done s1 and have cargo-bay >= 8
   pb: paste out/pad_bays.fkp @0,0 ghosts force
   when built pb
-  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 foundry=18 electromagnetic-plant=8 spidertron=1
+  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=4000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 foundry=18 electromagnetic-plant=8 spidertron=1
 ]
 [ # the new ground and its guards, taken in M7 (make_front.py): what is missing
   p: paste out/m11a_ports.fkp @0,0 ghosts
@@ -292,6 +292,11 @@ from m10
   game --file lua/wider.lua surface=platform-2 box=-20,6,-17,13
   at +5m
   paste out/wider3.fkp @0,0 ghosts on platform-2
+  at +10m
+  when have cargo-bay >= 2      # and two more: with the tungsten, the calcite nobody took and a round's plates two slots of 279 were free, and she stood two hours for the last three hundred plates
+  game --file lua/wider.lua surface=platform-2 box=-20,14,-17,21
+  at +5m
+  paste out/wider4.fkp @0,0 ghosts on platform-2
 ]
 [ # thirty-two productivity modules for them
   when made requester-chest >= 122
@@ -314,7 +319,7 @@ from m10
   game --file out/cargo_glabs.lua hub=swallow trip=load as=packs
   game --file out/cargo_glabs.lua hub=swallow trip=fiber as=home3      # and none of Gleba's packs go home
   game --file out/cargo_glabs.lua hub=swallow trip=plates as=round      # and plates for the press: with three and a half thousand she came home from the packs' round with four rounds left, with five from one of two hours with 152
-  game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:quiet>240,firearm-magazine>1600,iron-plate>5200,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200 vulcanus:metallurgic-science-pack>1500,calcite>1900,quiet>60,ice>100 gleba:quiet>60 fulgora:electromagnetic-science-pack>1500,quiet>60
+  game --file lua/route.lua name=swallow home=firearm-magazine<600 nauvis:quiet>240,firearm-magazine>1600,iron-plate>4200,ice>100,low-density-structure>200,processing-unit>200,rocket-fuel>200 vulcanus:metallurgic-science-pack>1500,calcite>1900,quiet>60,ice>100 gleba:quiet>60 fulgora:electromagnetic-science-pack>1500,quiet>60
   when built ga
   game --file out/cargo_glabs.lua hub=swallow trip=0 as=glabs
   when built gb
@@ -358,7 +363,7 @@ from m10
   when finished @56,-106 >= 20 and done j
   game --file out/cargo_yard.lua hub=swallow trip=lime as=yardv
   game --file out/cargo_yard.lua hub=swallow trip=drills as=yardd
-  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=1000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 electromagnetic-plant=6 foundry=4 big-mining-drill=5
+  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=4000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 electromagnetic-plant=6 foundry=4 big-mining-drill=5
   when have big-mining-drill >= 4
   bc: paste out/bigcopper.fkp @0,0 ghosts force
 ]

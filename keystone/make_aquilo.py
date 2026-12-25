@@ -16,6 +16,7 @@ def more(s, **k):
 t = t[:i] + more(t[i:j], pumpjack=2, heat_pipe=40, pipe=20, pipe_to_ground=6, medium_electric_pole=3, concrete=80, speed_module_2=11) + t[j:]
 i = t.index('["1"] = {') + 9; t = t[:i] + '["spidertron"] = 1, ' + t[i:]      # Gleba's, which waits in home's pad
 for g in ("tungsten-carbide", "tungsten-plate"): assert f'["{g}"] = "vulcanus"' in t; t = t.replace(f'["{g}"] = "vulcanus"', f'["{g}"] = "nauvis"')      # the freighter brings them home: from Vulcanus to Fulgora Albatross flew back past Nauvis, and a round of six legs cost her all of 6,300 rockets
+i = t.index('["1"] = {'); t = t[:i] + '["cryo"] = {["cryogenic-science-pack"] = 3000}, ' + t[i:]      # two trips for the 5,500 the last studies eat, not three: each is three hours
 put("cargo_aquilo.lua", least(t))
 fkp("aquilo_mark", ["r radar 309,212"])
 # five speed modules in the one maker of quantum processors: 15 a minute for 6, and 8 MW, which the works have to spare
@@ -58,6 +59,7 @@ if __name__ == "__main__":
     k = next(i for i, l in enumerate(out) if "route.lua" in l); a, b = " fulgora:loaded,keeps gleba:spidertron>0,keeps", " gleba:loaded,keeps fulgora:loaded,keeps"; assert a in out[k], out[k]; out[k] = out[k].replace(a, b)
     k = next(i for i, l in enumerate(out) if "route.lua" in l); out[k] = out[k].replace("rocket>4400", "rocket>6400,spidertron>0")
     k = next(i for i, l in enumerate(out) if "requester-chest=6" in l and "drop platform" in l); out[k + 1:k + 1] = ["  game --file spider.lua drop platform=albatross x=-20 y=9 spiders=0 requester-chest=6      # once more: the first pod went down without them, and nothing else brings any before the works stand"]
+    k = next(i for i, l in enumerate(out) if "cargo_nauvis.lua hub=albatross trip=aquilo as=home4" in l); out[k] = "  game --file out/cargo_aquilo.lua hub=albatross trip=cryo as=home4"
     # her standing round: Fulgora, Aquilo, then Gleba, where the labs stand (make_glabs.py) and her cryogenic packs come down, then home: four legs, 600, 1,700, 1,700 and 600 rockets
     TAIL = "fulgora:loaded,keeps,ice>110,carbon>200,thruster-fuel>10000 aquilo:quiet>60,ice>110,thruster-fuel>15000 gleba:loaded,quiet>60"; n = 0
     for k, l in enumerate(out):
