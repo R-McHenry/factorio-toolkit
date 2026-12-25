@@ -4238,6 +4238,11 @@ paste out/opening_frame.fkp @0,0 ghosts
       when built m11_m and have requester-chest >= 4 and have roboport >= 2
       paste out/plastic_hand.fkp @0,0 ghosts
     ]
+    [ # and shut again: these two plants share their green circuits with purple's modules, which fell to half; plastic does the same for the yard
+      when finished @56,-106 >= 20
+      game --file ../spine/lua/limit.lua 126,-95 50
+      game --file ../spine/lua/limit.lua 136,-95 50
+    ]
   )
 ]
 # ---- albatross

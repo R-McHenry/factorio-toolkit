@@ -13,6 +13,7 @@ H = [q for k, x in enumerate((228, 241)) for q in (f"t{k} fast-inserter {x},-207
 H += [q for k, y in enumerate((104, 113, 129, 138)) for q in (f"c{k} requester-chest 206,{y} {ASKP}", f"i{k} fast-inserter 205,{y} E")]
 H += ["ra roboport 206,118", "rb roboport 235,-200"]      # neither end lay in a port's reach
 FIRST = ["[ # plastic from the north for the launch yard's red circuits (make_reds.py)", "  when built m and have requester-chest >= 4 and have roboport >= 2", "  paste out/plastic_hand.fkp @0,0 ghosts", "]"]
+SHUT = ["[ # and shut again: these two plants share their green circuits with purple's modules, which fell to half; plastic does the same for the yard", "  when finished @56,-106 >= 20", "  game --file ../spine/lua/limit.lua 126,-95 50", "  game --file ../spine/lua/limit.lua 136,-95 50", "]"]
 PLAN = ["[ # red circuits from the north for the processing units (make_reds.py)", "  when finished @56,-106 >= 5", "  paste out/reds.fkp @0,0 ghosts", "]"]
 if __name__ == "__main__":
     open(os.path.join(OUT, "plastic_hand.fkp"), "w").write("fkp 3 plastic_hand\n" + "".join(f"e {l}\n" for l in H)); assert '"count":150' in ASKP

@@ -253,5 +253,10 @@ from m10
   when built m and have requester-chest >= 4 and have roboport >= 2
   paste out/plastic_hand.fkp @0,0 ghosts
 ]
+[ # and shut again: these two plants share their green circuits with purple's modules, which fell to half; plastic does the same for the yard
+  when finished @56,-106 >= 20
+  game --file ../spine/lua/limit.lua 126,-95 50
+  game --file ../spine/lua/limit.lua 136,-95 50
+]
 on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 mining-productivity-2
 end +900m
