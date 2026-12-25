@@ -4399,6 +4399,43 @@ paste out/opening_frame.fkp @0,0 ghosts
     [ when built aquilo_brine and research quantum-processor and research speed-module-2
       paste out/aquilo_quant.fkp @0,0 ghosts on aquilo
     ]
+    [ when done aquilo_works1a      # floor and works again, five times more: concrete goes only on a platform that lies, a piece only on its floor, and when the landing drags on the set times above run out before either; one belt missing at 18,0 stopped the ice, the ammonia and the heat
+      at +150m
+      game --file ../spine/out/aquilo_west_floor.lua
+      game --file ../spine/out/aquilo_floor.lua
+      game --file ../spine/out/aquilo_lines_floor.lua
+      paste ../spine/out/aquilo_west.fkp @0,0 ghosts on aquilo
+      paste ../spine/out/aquilo.fkp @0,0 ghosts on aquilo
+      paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
+      at +30m
+      game --file ../spine/out/aquilo_west_floor.lua
+      game --file ../spine/out/aquilo_floor.lua
+      game --file ../spine/out/aquilo_lines_floor.lua
+      paste ../spine/out/aquilo_west.fkp @0,0 ghosts on aquilo
+      paste ../spine/out/aquilo.fkp @0,0 ghosts on aquilo
+      paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
+      at +30m
+      game --file ../spine/out/aquilo_west_floor.lua
+      game --file ../spine/out/aquilo_floor.lua
+      game --file ../spine/out/aquilo_lines_floor.lua
+      paste ../spine/out/aquilo_west.fkp @0,0 ghosts on aquilo
+      paste ../spine/out/aquilo.fkp @0,0 ghosts on aquilo
+      paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
+      at +30m
+      game --file ../spine/out/aquilo_west_floor.lua
+      game --file ../spine/out/aquilo_floor.lua
+      game --file ../spine/out/aquilo_lines_floor.lua
+      paste ../spine/out/aquilo_west.fkp @0,0 ghosts on aquilo
+      paste ../spine/out/aquilo.fkp @0,0 ghosts on aquilo
+      paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
+      at +30m
+      game --file ../spine/out/aquilo_west_floor.lua
+      game --file ../spine/out/aquilo_floor.lua
+      game --file ../spine/out/aquilo_lines_floor.lua
+      paste ../spine/out/aquilo_west.fkp @0,0 ghosts on aquilo
+      paste ../spine/out/aquilo.fkp @0,0 ghosts on aquilo
+      paste ../spine/out/aquilo_lines.fkp @0,0 ghosts on aquilo
+    ]
   )
 ]
 # ---- ram
