@@ -7,6 +7,8 @@ from albatross
   when research planet-discovery-aquilo
   game --file ../spine/lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps gleba:loaded,spidertron>0,keeps fulgora:loaded,keeps aquilo:quiet>36000      # it waits for the spider; over Aquilo it shoots 1100 rockets an hour, and the way home wants 1500
   at +1h
+  game --file spider.lua go -90,-290 -76,-284 unit=spider-g      # back beside the silo (make_glabs.py sent it west)
+  at +3m
   game --file ../spine/lua/launchers.lua off                      # it boards empty: launchers, trunk and trash
   game --file spider.lua trash construction-robot unrequested=yes unit=spider-g
   at +5m

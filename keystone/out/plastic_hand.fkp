@@ -1,0 +1,15 @@
+fkp 3 plastic_hand
+e t0 fast-inserter 228,-207 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"plastic-bar","type":"item"}}'
+e s0 passive-provider-chest 228,-208
+e t1 fast-inserter 241,-207 S connect_to_logistic_network=true logistic_condition='{"comparator":"<","constant":2000,"first_signal":{"name":"plastic-bar","type":"item"}}'
+e s1 passive-provider-chest 241,-208
+e c0 requester-chest 206,104 request_filters='{"sections":[{"filters":[{"comparator":"=","count":150,"index":1,"name":"plastic-bar","quality":"normal"}],"index":1}]}'
+e i0 fast-inserter 205,104 E
+e c1 requester-chest 206,113 request_filters='{"sections":[{"filters":[{"comparator":"=","count":150,"index":1,"name":"plastic-bar","quality":"normal"}],"index":1}]}'
+e i1 fast-inserter 205,113 E
+e c2 requester-chest 206,129 request_filters='{"sections":[{"filters":[{"comparator":"=","count":150,"index":1,"name":"plastic-bar","quality":"normal"}],"index":1}]}'
+e i2 fast-inserter 205,129 E
+e c3 requester-chest 206,138 request_filters='{"sections":[{"filters":[{"comparator":"=","count":150,"index":1,"name":"plastic-bar","quality":"normal"}],"index":1}]}'
+e i3 fast-inserter 205,138 E
+e ra roboport 206,118
+e rb roboport 235,-200

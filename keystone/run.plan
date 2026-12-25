@@ -4230,6 +4230,14 @@ paste out/opening_frame.fkp @0,0 ghosts
       when have foundry >= 5
       paste out/calcite_big.fkp @0,0 ghosts on vulcanus
     ]
+    [ # Gleba's spider goes and stands in the west till Albatross comes for it: beside the egg cells it died in the chain, an hour after the works stood, in the one bad hatching there was; no other one can be had, and Aquilo's landing hangs on it
+      at +10m
+      game --file spider.lua go -90,-290 -126,-276 unit=spider-g
+    ]
+    [ # plastic from the north for the launch yard's red circuits (make_reds.py)
+      when built m11_m and have requester-chest >= 4 and have roboport >= 2
+      paste out/plastic_hand.fkp @0,0 ghosts
+    ]
   )
 ]
 # ---- albatross
@@ -4262,6 +4270,8 @@ paste out/opening_frame.fkp @0,0 ghosts
       when research planet-discovery-aquilo
       game --file lua/route.lua name=albatross home=rocket<2300 nauvis:loaded,rocket>4400,firearm-magazine>1500,carbon>200 vulcanus:loaded,keeps gleba:loaded,spidertron>0,keeps fulgora:loaded,keeps aquilo:quiet>36000      # it waits for the spider; over Aquilo it shoots 1100 rockets an hour, and the way home wants 1500
       at +1h
+      game --file spider.lua go -90,-290 -76,-284 unit=spider-g      # back beside the silo (make_glabs.py sent it west)
+      at +3m
       game --file ../spine/lua/launchers.lua off                      # it boards empty: launchers, trunk and trash
       game --file spider.lua trash construction-robot unrequested=yes unit=spider-g
       at +5m

@@ -245,5 +245,13 @@ from m10
   when have foundry >= 5
   paste out/calcite_big.fkp @0,0 ghosts on vulcanus
 ]
+[ # Gleba's spider goes and stands in the west till Albatross comes for it: beside the egg cells it died in the chain, an hour after the works stood, in the one bad hatching there was; no other one can be had, and Aquilo's landing hangs on it
+  at +10m
+  game --file spider.lua go -90,-290 -126,-276 unit=spider-g
+]
+[ # plastic from the north for the launch yard's red circuits (make_reds.py)
+  when built m and have requester-chest >= 4 and have roboport >= 2
+  paste out/plastic_hand.fkp @0,0 ghosts
+]
 on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 mining-productivity-2
 end +900m

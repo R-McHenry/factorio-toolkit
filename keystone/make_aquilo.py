@@ -53,6 +53,7 @@ if __name__ == "__main__":
     out[k:k] = ["  " + l + "      # and again: a belt's one tile was refused before its floor lay; ice stood, ammonia with it, and the towers went cold" for l in again]
     # the first way out: Gleba, where the spider boards, before Fulgora. From Vulcanus to Fulgora the way leads back past Nauvis: five legs of six hundred rockets, and she stood over Gleba with 2,300, turned home before the spider was up, and would have for ever
     k = next(i for i, l in enumerate(out) if "route.lua" in l); a, b = " fulgora:loaded,keeps gleba:spidertron>0,keeps", " gleba:loaded,spidertron>0,keeps fulgora:loaded,keeps"; assert a in out[k], out[k]; out[k] = out[k].replace(a, b)
+    k = next(i for i, l in enumerate(out) if "launchers.lua off" in l); out[k:k] = ["  game --file spider.lua go -90,-290 -76,-284 unit=spider-g      # back beside the silo (make_glabs.py sent it west)", "  at +3m"]
     # her standing round, once Aquilo has its silo: Aquilo, then Gleba, where the labs stand (make_glabs.py) and her cryogenic packs come down, then home
     k = max(i for i, l in enumerate(out) if "route.lua" in l and "aquilo:quiet>60" in l); r = out[k]; g = " gleba:loaded,keeps"; assert g in r and r.rstrip().endswith("thruster-fuel>15000"), r
     out[k] = r.replace(g, "").rstrip() + " gleba:loaded,quiet>60"
