@@ -222,5 +222,9 @@ from m10
   game --file out/cargo_glabs.lua pad=-84,-278 trip=0 as=glabs
   save glabs
 ]
+[ # red circuits from the north for the processing units (make_reds.py)
+  when finished @56,-106 >= 5
+  paste out/reds.fkp @0,0 ghosts
+]
 on keep repeat 1m when alert no-research do research production-science-pack utility-science-pack worker-robots-storage-2 worker-robots-speed-3 worker-robots-storage-3 mining-productivity-2
 end +900m

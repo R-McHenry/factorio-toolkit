@@ -4207,6 +4207,10 @@ paste out/opening_frame.fkp @0,0 ghosts
       game --file out/cargo_glabs.lua pad=-84,-278 trip=0 as=glabs
       sv_glabs: save glabs
     ]
+    [ # red circuits from the north for the processing units (make_reds.py)
+      when finished @56,-106 >= 5
+      paste out/reds.fkp @0,0 ghosts
+    ]
   )
 ]
 # ---- albatross
