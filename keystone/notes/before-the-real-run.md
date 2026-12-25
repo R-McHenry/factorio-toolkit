@@ -3,3 +3,4 @@
 - base.py LEAST: goods from another planet with count<=5 get least load 1 (h21.5: sixth foundry never sent: list 5 (least 2) + trip's 1; refined concrete out on Vulcanus). Changes cargo_*.lua: whole replay only
 - make_m10.py line 45, goods("b", "barrel", 24, ...): `made` counts from the kit and 30 were made in M7: ask for 54. In the play from the kit (h25.5) no barrel was made, the launch yard's fuel works never got its first heavy oil, and the freighter waited over Nauvis for rocket fuel at 10 a minute. (By hand there at h29.7: recipe barrel, 14 steel, 10 barrels into 278,117.)
 - make_reds.py: for the whole replay leave out PLAN and SHUT (reds.fkp), keep FIRST (plastic_hand): the tap starves purple's modules
+- make_aquilo.py: Albatross' three lists (out[:3]) only once advanced-asteroid-processing and asteroid-reprocessing are known: given at once they took every rocket for two hours (h44.7-46.5) while the freighter waited for plates and Gleba's labs for packs
