@@ -5,7 +5,7 @@ from make_m10 import goods
 FAR = {"metallurgic-science-pack": "vulcanus", "electromagnetic-science-pack": "fulgora"}
 HOME = ["automation-science-pack", "logistic-science-pack", "chemical-science-pack", "space-science-pack", "production-science-pack", "utility-science-pack", "military-science-pack"]
 ASK = {**{p: 100 for p in HOME + list(FAR) + ["cryogenic-science-pack"]}, "agricultural-science-pack": 10}
-FIL = "request_filters='{\"sections\":[{\"filters\":[" + ",".join('{"comparator":"=","count":%d,"index":%d,"name":"%s","quality":"normal"}' % (n, i + 1, p) for i, (p, n) in enumerate(ASK.items())) + "],\"index\":1}]}'"
+FIL = "request_filters='{\"sections\":[{\"filters\":[" + ",".join('{"comparator":"=","count":%d,"index":%d,"name":"%s","quality":"normal"}' % (n, i + 1, p) for i, (p, n) in enumerate(ASK.items())) + "],\"index\":1}],\"trash_not_requested\":true}'"      # and what rots in them goes away by robot: every pack that spoils keeps a slot to itself, and at hour 125 all 48 were spoilage, the labs without the two packs they waited for
 MOD = "items='[{\"id\":{\"name\":\"productivity-module\"},\"items\":{\"in_inventory\":[{\"inventory\":3,\"stack\":0},{\"inventory\":3,\"stack\":1}]}}]'"      # two in each lab: eight packs in a hundred less of every kind, and the labs are twice as fast as Gleba's packs come
 def block(cells, y, poles, tag):      # (lab's middle x, chest's x), the chests' row
     out = []
