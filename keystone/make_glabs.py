@@ -20,6 +20,10 @@ def cargo():
     src = open(os.path.join(OUT, "cargo_gleba.lua")).read(); i, j = src.index("local TRIPS = {"), src.index("local FROM = ")
     trips = {"labs": GOODS, "stock": {**{p: 1000 for p in HOME + list(FAR) + ["cryogenic-science-pack"]}}, "load": {**{p: 1800 for p in HOME}, **{p: 1000 for p in FAR}}, "fiber": {"carbon-fiber": 100}, "plates": {"iron-plate": 3000}}
     return src[:i] + "local TRIPS = {" + ", ".join(f'["{k}"] = {lua(v)}' for k, v in trips.items()) + "}\n" + src[j:]
+def margin():
+    """Two rockets of plates more, by a line of their own: over two hours of a round that waited for calcite she came home with 152 rounds left."""
+    r = next(l for l in plan()[0] if "route.lua" in l); assert "iron-plate>3800" in r
+    return ["[ # two rockets of plates more for the freighter: over a round of two hours, waiting for calcite, she came home with 152 rounds left", "  when finished @56,-106 >= 20", "  game --file out/cargo_yard.lua hub=swallow trip=round as=round2", r.replace("iron-plate>3800", "iron-plate>5200"), "]"]
 def plan():
     """The plan's lines. The pad's own stock and the ship's load each lie in a list of their own; the packs of Gleba stay there."""
     L = "  game --file out/cargo_glabs.lua "
