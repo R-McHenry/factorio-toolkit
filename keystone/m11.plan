@@ -262,7 +262,7 @@ from m10
   when finished @56,-106 >= 20 and done j
   game --file out/cargo_yard.lua hub=swallow trip=lime as=yardv
   game --file out/cargo_yard.lua hub=swallow trip=drills as=yardd
-  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=4000 electric-engine-unit=400 carbon-fiber=200 calcite=3000 tungsten-plate=1200 electromagnetic-plant=6 foundry=4 big-mining-drill=5
+  request @38,157 cargo-landing-pad space-science-pack=6000 metallurgic-science-pack=400 electromagnetic-science-pack=400 spoilage=4000 electric-engine-unit=400 carbon-fiber=600 calcite=3000 tungsten-plate=1200 electromagnetic-plant=6 foundry=4 big-mining-drill=5
   when have big-mining-drill >= 4
   bc: paste out/bigcopper.fkp @0,0 ghosts force
 ]

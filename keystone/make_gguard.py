@@ -5,7 +5,8 @@ import os
 from make_mines import HERE, OUT, ask
 AT = [(-84, -300), (-100, -300), (-69, -302), (-111, -289), (-51, -286), (-120, -300), (-84, -262), (-100, -262), (-66, -262), (-43, -270), (-131, -320), (-150, -335), (-90, -303), (-76, -304), (-104, -306), (-62, -306), (-48, -292), (-40, -282), (-34, -268), (-118, -310), (-116, -275), (-165, -380), (-127, -289), (-128, -279), (-110, -268), (-122, -272), (-130, -302), (-110, -314), (-96, -312), (-129, -312)]
 CHESTS = [-75, -74, -73, -71, -70, -69, -68, -67, -66, -65]
-TRIPS = {"first": {"land-mine": 1000, "cargo-bay": 3, "storage-chest": 10, "landfill": 30}, "guns": {"landfill": 45, "rocket-turret": len(AT), "rocket": 500, "land-mine": 300}, "keep": {"rocket-turret": 3, "rocket": 200, "land-mine": 300}}
+TRIPS = {"first": {"land-mine": 1000, "cargo-bay": 3, "storage-chest": 10, "landfill": 30}, "guns": {"landfill": 45, "rocket-turret": len(AT), "rocket": 500, "land-mine": 300}, "tungsten": {"tungsten-carbide": 1000, "tungsten-plate": 450},      # home's, for Albatross to take on to Aquilo (make_aquilo.py)
+         "keep": {"rocket-turret": 3, "rocket": 200, "land-mine": 300}}
 lua = lambda d: "{" + ", ".join(f'["{k}"] = {v}' for k, v in d.items()) + "}"
 def files():
     put = lambda n, t: open(os.path.join(OUT, n), "w").write(t)

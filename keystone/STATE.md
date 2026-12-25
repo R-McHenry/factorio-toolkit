@@ -18,7 +18,9 @@ The goal is in `GOAL.md`, facts and fair play in `REFERENCE.md`. This says what 
 ## Now (25 December)
 - The replay from the kit by its plan alone, `.game/full2` (`run.plan`), reached hour 25 with the new guard and 140 turrets lost, but with all labs standing still from hour 14 on (a study without its packs at the queue's head, taken out since); it runs again from hour 11.6. `raid3` and `full` are stopped: Gleba fell in `full` after hour 68 and went dark for good in `raid3` at hour 97. Both causes have their cure in the plan (`make_gguard.py`), benched, not yet played in the chain.
 - Cryogenic packs in a lab: seen once, in `raid3` at hour 127, with Gleba restarted, its bays and guard lent. Three faults had kept them away, all mended in the plan: Aquilo's towers burnt the silo's fuel, Gleba's pad was full, its lab chests full of spoilage.
-- Then quantum processors, railguns, fusion, the study of the edge, Ram's load and voyage.
+- **Every study to the solar system's edge done**, for the first time in a chain: `raid3`, hour 134, sixteen labs on Gleba at work once a hand took the rotted packs out of them (2,200 blue and 1,500 purple packs lent for what the full pad had spilt).
+- What Ram still waits for there: walls (no brick works in that old base; the plan has them) and 27 railguns. Those are 3,000 quantum processors, whose goods the standing list to Aquilo never brought; the list, the far stores' limits and two bays are in the plan now (`make_aquilo.py`).
+- Home is quiet since the rounds strike with as many builders as are free, or not at all: hour 16 to 18, three builders and no turret lost.
 
 ## What this evening's plays overturned
 - **Home falls at hours 17 to 19 without a second ring.** Twice. Eight turrets a stand, piercing rounds and firing speed 5 from M8b on (`make_guard.py`): losses a tenth. Its rounds' makers must have their own two assemblers, and all six hands inside a pole's reach.
