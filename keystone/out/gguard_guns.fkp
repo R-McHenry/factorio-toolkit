@@ -1,0 +1,17 @@
+fkp 3 gguard_guns
+e n0 gun-turret -84,-300
+e n1 gun-turret -100,-300
+e n2 gun-turret -69,-302
+e n3 gun-turret -111,-289
+e n4 gun-turret -51,-286
+e n5 gun-turret -120,-300
+e n6 gun-turret -84,-262
+e n7 gun-turret -100,-262
+e n8 gun-turret -66,-262
+e n9 gun-turret -43,-270
+e n10 gun-turret -131,-320
+e n11 gun-turret -150,-335
+e n12 gun-turret -90,-303
+e n13 gun-turret -76,-304
+e n14 gun-turret -104,-306
+e n15 gun-turret -62,-306
