@@ -164,3 +164,6 @@
 - **A change of recipe throws out what lies finished in the bench.** The count was full, the piece still in the slot: one boiler of four, and Fulgora waited eight hours. `make_run.py` (`settle`) puts half a minute before every such change; there were fifty places.
 - **Give up the mines in the shadow of a nest that cannot be reached.** Renewed, they cost 270 builders an hour, twice what is made; taken up, none.
 - **A watch has to name what a stage waits for**, not only that the base is well: the replay stood eight hours behind one boiler with every number I looked at in order. `lua/lacks.lua` over the ship belongs in it.
+- **Look at what a thing weighs before planning who carries it.** A railgun is a whole rocket. Brought home by Albatross and lifted to Ram, thirty are sixty launches; Ram passes Aquilo and takes them there.
+- **A ship's belts get nothing until the hull stands.** The hands' limits read the ring of belts; while it is being laid they read nothing and load without end. Fifty ore on a lane for eight: no steel, nothing pressed for nine hours (`raid3`, hour 142 to 151).
+- **"Quiet for a minute" is shorter than the time between two launches** of a single silo (three minutes): Albatross left Aquilo after the first or second thousand packs of three.
