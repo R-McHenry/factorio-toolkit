@@ -1,23 +1,23 @@
 fkp 3 glabs_a
-e eu0 lab -105,-291
-e ed0 lab -105,-285
+e eu0 lab -105,-291 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e ed0 lab -105,-285 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
 e ec0 requester-chest -105,-288 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":5,"name":"production-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":6,"name":"utility-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":7,"name":"military-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":8,"name":"metallurgic-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":9,"name":"electromagnetic-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":10,"name":"cryogenic-science-pack","quality":"normal"},{"comparator":"=","count":10,"index":11,"name":"agricultural-science-pack","quality":"normal"}],"index":1}]}'
 e ei0 fast-inserter -105,-289 S
 e ej0 fast-inserter -105,-287 N
-e eu1 lab -102,-291
-e ed1 lab -102,-285
+e eu1 lab -102,-291 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e ed1 lab -102,-285 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
 e ec1 requester-chest -102,-288 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":5,"name":"production-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":6,"name":"utility-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":7,"name":"military-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":8,"name":"metallurgic-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":9,"name":"electromagnetic-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":10,"name":"cryogenic-science-pack","quality":"normal"},{"comparator":"=","count":10,"index":11,"name":"agricultural-science-pack","quality":"normal"}],"index":1}]}'
 e ei1 fast-inserter -102,-289 S
 e ej1 fast-inserter -102,-287 N
 e ep0 medium-electric-pole -108,-289
 e ep1 medium-electric-pole -104,-288
-e fu0 lab -105,-282
-e fd0 lab -105,-276
+e fu0 lab -105,-282 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e fd0 lab -105,-276 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
 e fc0 requester-chest -105,-279 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":5,"name":"production-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":6,"name":"utility-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":7,"name":"military-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":8,"name":"metallurgic-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":9,"name":"electromagnetic-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":10,"name":"cryogenic-science-pack","quality":"normal"},{"comparator":"=","count":10,"index":11,"name":"agricultural-science-pack","quality":"normal"}],"index":1}]}'
 e fi0 fast-inserter -105,-280 S
 e fj0 fast-inserter -105,-278 N
-e fu1 lab -102,-282
-e fd1 lab -102,-276
+e fu1 lab -102,-282 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
+e fd1 lab -102,-276 items='[{"id":{"name":"productivity-module"},"items":{"in_inventory":[{"inventory":3,"stack":0},{"inventory":3,"stack":1}]}}]'
 e fc1 requester-chest -103,-279 request_filters='{"sections":[{"filters":[{"comparator":"=","count":100,"index":1,"name":"automation-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":2,"name":"logistic-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":3,"name":"chemical-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":4,"name":"space-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":5,"name":"production-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":6,"name":"utility-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":7,"name":"military-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":8,"name":"metallurgic-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":9,"name":"electromagnetic-science-pack","quality":"normal"},{"comparator":"=","count":100,"index":10,"name":"cryogenic-science-pack","quality":"normal"},{"comparator":"=","count":10,"index":11,"name":"agricultural-science-pack","quality":"normal"}],"index":1}]}'
 e fi1 fast-inserter -103,-280 S
 e fj1 fast-inserter -103,-278 N

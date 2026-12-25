@@ -4190,6 +4190,21 @@ paste out/opening_frame.fkp @0,0 ghosts
       at +5m
       paste out/wider3.fkp @0,0 ghosts on platform-2
     ]
+    [ # thirty-two productivity modules for them
+      when made requester-chest >= 122
+      at +1m
+      recipe @286,190 assembling-machine-2 productivity-module
+      when have electronic-circuit >= 200
+      carry electronic-circuit 200 in @289,189 --name steel-chest --slot 31
+      when have advanced-circuit >= 200
+      carry advanced-circuit 200 in @289,190 --name steel-chest --slot 2
+      when made productivity-module >= 40
+      recipe @286,190 assembling-machine-2 requester-chest
+    ]
+    [ # a big drill on home's stone, which takes half as much out of the ground for a piece: purple eats twelve a pack, a hundred thousand for the way to the edge, and in the chain the field ran dry with half of it made
+      when built m11_b and have big-mining-drill >= 1
+      paste out/quarry_big.fkp @0,0 ghosts force
+    ]
     [ # sixteen labs on Gleba, whose packs do not keep (make_glabs.py), when purple works
       when finished @56,-106 >= 5
       game --file out/cargo_glabs.lua hub=swallow trip=labs as=glabs
